@@ -1,4 +1,4 @@
-"""Minimal GBA mode-0 renderer (text BGs + regular/affine-as-regular OBJs, priorities, WIN0 layer masks, no blending)."""
+"""Minimal GBA mode-0 renderer (text BGs + regular/affine OBJs, priorities, WIN0 layer masks, no blending)."""
 import struct
 from PIL import Image
 
@@ -104,10 +104,11 @@ def render(io, reg, vram, pal, oam):
                 y0 -= 256
             if x0 >= 240:
                 x0 -= 512
-            if dbl:
-                x0 += w // 2
-                y0 += h // 2
-            bpp8 = a0 & 0x2000
+            if aff:
+                # affine: the OAM matrix maps screen offsets from the box centre to texture offsets
+                mi = (a1 >> 9) & 31
+                pa, pb, pc, pd = (struct.unpack_from('<h', oam, (mi * 4 + k) * 8 + 6)[0] for k in range(4))
+                bw, bh = (w * 2, h * 2) if dbl else (w, h)
             hf = (not aff) and (a1 & 0x1000)
             vf = (not aff) and (a1 & 0x2000)
             tile = a2 & 0x3FF
@@ -116,16 +117,22 @@ def render(io, reg, vram, pal, oam):
             mode_ = (a0 >> 10) & 3
             if mode_ == 2:
                 continue  # obj window
-            for yy in range(h):
-                sy = y0 + yy
-                if not 0 <= sy < H:
+            if aff:
+                pix = []
+                for yy in range(bh):
+                    for xx in range(bw):
+                        dx, dy = xx - bw // 2, yy - bh // 2
+                        tx = ((pa * dx + pb * dy) >> 8) + w // 2
+                        ty = ((pc * dx + pd * dy) >> 8) + h // 2
+                        if 0 <= tx < w and 0 <= ty < h:
+                            pix.append((x0 + xx, y0 + yy, tx, ty))
+            else:
+                pix = [(x0 + xx, y0 + yy, (w - 1 - xx) if hf else xx, (h - 1 - yy) if vf else yy)
+                       for yy in range(h) for xx in range(w)]
+            for sx, sy, tx, ty in pix:
+                if not (0 <= sy < H and 0 <= sx < W):
                     continue
-                ty = (h - 1 - yy) if vf else yy
-                for xx in range(w):
-                    sx = x0 + xx
-                    if not 0 <= sx < W:
-                        continue
-                    tx = (w - 1 - xx) if hf else xx
+                if True:
                     if bpp8:
                         tn = tile + ((ty // 8) * (w // 8) * 2 if map1d else (ty // 8) * 32) + (tx // 8) * 2
                         addr = 0x10000 + (tn & 0x3FF) * 32 + (ty & 7) * 8 + (tx & 7)

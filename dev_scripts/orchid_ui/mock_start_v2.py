@@ -25,6 +25,12 @@ import mock_system as M  # noqa: E402
 
 W, H = 240, 160
 PITCH = 18          # icon row pitch
+PITCH_TIGHT = 17    # with 9 or more rows (9 * 17 + 6 = 159 fits the screen)
+TIGHT_FROM = 9
+
+
+def pitch_for(n):
+    return PITCH_TIGHT if n >= TIGHT_FROM else PITCH
 BAND = 3            # accent band on the banner's left edge
 BW = BAND + 2 + 16 + 4   # banner width on screen (flush right)
 LABEL = {"POKéDEX": "POKéDEX", "POKéMON": "POKéMON", "BAG": "BAG", "POKéNAV": "POKéNAV",

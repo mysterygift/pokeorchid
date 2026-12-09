@@ -298,12 +298,16 @@ TAB_OUT = 3                       # selected tab pokes out further
 TABS = [("id", "PASS", "blue"), ("map", "MAP", "green"), ("stamp", "SYMBOLS", "red")]
 
 
-def guilloche(cv, x0, x1, y0, y1, colour=PRINT, step=14):
-    """Security print: two interleaved sine 'ropes' per band, very pale (only on paper pixels)."""
-    for base in range(y0 + 4, y1, step):
+def guilloche(cv, x0, x1, y0, y1, colour=PRINT, step=16):
+    """Security print: two interleaved sine 'ropes' per band, very pale (only on paper pixels).
+    Tile-periodic (24 px across, 32 px down, on absolute coordinates) so the BG2 tiles dedupe."""
+    for base in range(0, H, step):
+        if base + 4 < y0 or base - 4 > y1:
+            continue
+        band = (base // step) % 2
         for ph in (0.0, math.pi):
             for x in range(x0, x1 + 1):
-                y = base + round(2.4 * math.sin(x / 6.0 + ph + base * 0.7))
+                y = base + 8 + round(2.4 * math.sin(x * 2 * math.pi / 24 + ph + band * math.pi / 2))
                 if y0 <= y <= y1 and cv.get(x, y) == PAPER:
                     cv.set(x, y, colour)
 

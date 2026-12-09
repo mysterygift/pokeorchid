@@ -41,7 +41,7 @@ PALETTE = [kit.snap(c) for _, _, c, _ in PAL]
 CMAP = {ch: i for i, ch, _, _ in PAL}
 
 NAMES = ["POKéDEX", "POKéMON", "BAG", "PHONE", "PLAYER", "SAVE",
-         "OPTION", "EXIT", "RETIRE", "REST", "DEXNAV", "DEBUG"]
+         "OPTION", "EXIT", "RETIRE", "REST", "DEXNAV", "DEBUG", "PASS"]
 
 ICONS = {}
 
@@ -287,6 +287,25 @@ ICONS["OPTION"] = [
     "................",
 ]
 ICONS["DEXNAV"] = icon_dexnav()
+# Pokétopia Pass: teal passport book, gold crest + title rule, page edges on the right (mock_pass.PASS_ICON)
+ICONS["PASS"] = [
+    "................",
+    "..kkkkkkkkkkk...",
+    ".kBbbbbbbbbbck..",
+    ".kBbbbyyybbbbkk.",
+    ".kBbbybbbybbbkwk",
+    ".kBbybbybbybbkwk",
+    ".kBbyyyyyyybbkwk",
+    ".kBbybbbbbybbkwk",
+    ".kBbbybbbybbbkwk",
+    ".kBbbbyyybbbbkwk",
+    ".kBbbbbbbbbbbkwk",
+    ".kBbbyyyyybbbkwk",
+    ".kBbbbbbbbbbbkwk",
+    ".kBBBBBBBBBBBkmk",
+    "..kkkkkkkkkkkkk.",
+    "................",
+]
 
 
 def build():
