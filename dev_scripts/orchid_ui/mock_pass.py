@@ -536,20 +536,19 @@ def draw_tabs(out, sel_tab, tab_slide=None):
     for i, (key, name, col) in enumerate(P.TABS):
         sel = i == sel_tab
         y = P.TAB_Y0 + i * P.TAB_PITCH
-        x = P.TAB_X - 4 + (P.TAB_OUT if sel else 0)
-        out.alpha_composite(P.tab_sprite(key, col, sel), (x, y))
+        out.alpha_composite(P.tab_sprite(key, col, sel), (P.TAB_X, y))
 
 
 def render(tab="map", cursor=1, d=SAVE, fade=0.0, scroll=0, content=True, pop=1.0, book=True, tabs=True,
            cur_xy=None, bob=0):
     pal = P.pass_palette(d["gender"])
     out = K.grid_frame(scroll)
-    if tabs:
-        draw_tabs(out, [t[0] for t in P.TABS].index(tab))
     if book:
         b = sheet(pal)
         P.book_base(Canvas(b))
         comp(out, b)
+    if tabs:
+        draw_tabs(out, [t[0] for t in P.TABS].index(tab))   # between the pages: over the leather
     if not content:
         return out
     c = sheet(pal)

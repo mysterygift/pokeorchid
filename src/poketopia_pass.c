@@ -7,7 +7,7 @@
 //        and the pale photo backdrop (pal 2) on PASS                                    pr 1
 //   BG2  the open book: leather, paper pages, gutter, security print, ribbon            pr 1, pal 0
 //   BG3  Orchid grid backdrop, diagonal scroll                                           pr 3, pal 3
-//   OBJ  index tabs (pr 2, tucked under the cover), trainer photo (pr 1, cropped to its frame in software),
+//   OBJ  index tabs (pr 1: between the pages, over the leather; under the cover OBJs), trainer photo (pr 1, cropped to its frame in software),
 //        map markers / gold ring / brackets / symbols / coins (pr 0),
 //        and the affine cover / page leaf: 2x3 OBJs sharing one matrix, pivot on the spine (pr 0, in front).
 // Page turn: the content palettes fade to paper, a blank leaf flips over the spine, the new spread is swapped
@@ -288,16 +288,17 @@ static const u8 sText_Rematch[] = _("Win a rematch");
 static const struct OamData sOam_64x64 = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 0 };
 static const struct OamData sOam_64x32 = { .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 0 };
 static const struct OamData sOam_32x32 = { .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 0 };
-static const struct OamData sOam_32x32_Back = { .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 2 };
+static const struct OamData sOam_Tab = { .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1 };
 static const struct OamData sOam_16x16 = { .shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0 };
 static const struct OamData sOam_8x8 = { .shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 0 };
 static const struct OamData sOam_Photo = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1 };
 
 #define FRAME_ANIM(n, t) static const union AnimCmd sAnim_##n[] = { ANIMCMD_FRAME(t, 0), ANIMCMD_END };
 FRAME_ANIM(T0, 0) FRAME_ANIM(T16, 16) FRAME_ANIM(T32, 32) FRAME_ANIM(T64, 64) FRAME_ANIM(T128, 128)
-FRAME_ANIM(T192, 192) FRAME_ANIM(T256, 256) FRAME_ANIM(T288, 288)
+FRAME_ANIM(T48, 48) FRAME_ANIM(T80, 80) FRAME_ANIM(T192, 192) FRAME_ANIM(T256, 256) FRAME_ANIM(T288, 288)
 static const union AnimCmd *const sAnims_Book[] = { sAnim_T0, sAnim_T64, sAnim_T128, sAnim_T192, sAnim_T256, sAnim_T288 };
-static const union AnimCmd *const sAnims_Tabs[] = { sAnim_T0, sAnim_T16, sAnim_T32 };
+// 0-2 = PASS / MAP / SYMBOLS, 3-5 = the same, 3 px longer (selected)
+static const union AnimCmd *const sAnims_Tabs[] = { sAnim_T0, sAnim_T16, sAnim_T32, sAnim_T48, sAnim_T64, sAnim_T80 };
 
 // the 2x3 group that makes up the cover / leaf (sprite top-left inside the 128x160 art, size)
 static const u8 sBookCells[6][4] = { {0, 0, 64, 64}, {64, 0, 64, 64}, {0, 64, 64, 64}, {64, 64, 64, 64}, {0, 128, 64, 32}, {64, 128, 64, 32} };
@@ -308,7 +309,7 @@ static const struct SpriteTemplate name = { .tileTag = tag, .paletteTag = pal, .
 
 SIMPLE_TEMPLATE(sTemplate_Book64, TAG_BOOK, TAG_BOOK, &sOam_64x64, sAnims_Book);
 SIMPLE_TEMPLATE(sTemplate_Book32, TAG_BOOK, TAG_BOOK, &sOam_64x32, sAnims_Book);
-SIMPLE_TEMPLATE(sTemplate_Tab, TAG_TABS, TAG_TABS, &sOam_32x32_Back, sAnims_Tabs);
+SIMPLE_TEMPLATE(sTemplate_Tab, TAG_TABS, TAG_TABS, &sOam_Tab, sAnims_Tabs);
 SIMPLE_TEMPLATE(sTemplate_Ring, TAG_CURSOR, TAG_CURSOR, &sOam_32x32, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Bracket, TAG_CURSOR, TAG_CURSOR, &sOam_8x8, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Marker, TAG_MARK_A, TAG_MARK_A, &sOam_16x16, gDummySpriteAnimTable);
@@ -1011,8 +1012,9 @@ static void UpdateTabs(bool32 visible)
     {
         struct Sprite *s = &gSprites[sPass->tabIds[i]];
         bool32 sel = (i == sPass->tab);
-        s->x = PASS_TAB_X + (sel ? PASS_TAB_OUT : 0) + 16;
+        s->x = PASS_TAB_X + 16;
         s->y = PASS_TAB_Y0 + i * PASS_TAB_PITCH + 16;
+        StartSpriteAnimIfDifferent(s, i + (sel ? TAB_COUNT : 0));
         s->oam.paletteNum = IndexOfSpritePaletteTag(sel ? TAG_TABS_GOLD : TAG_TABS);
         s->invisible = !visible;
     }
@@ -1120,7 +1122,7 @@ static void LoadPassGraphics(void)
     static const struct SpriteSheet sheets[] =
     {
         { sCoverFront_Gfx, BOOK_SLOT_SIZE, TAG_BOOK },
-        { sTabs_Gfx, 32 * 96 / 2, TAG_TABS },
+        { sTabs_Gfx, 32 * 192 / 2, TAG_TABS },
         { sCursor_Gfx, 32 * 40 / 2, TAG_CURSOR },
         { sMarkers_Gfx, 16 * 16 / 2 * 11, TAG_MARK_A },
         { sMedals_Gfx, 32 * 32 / 2 * 12, TAG_MEDALS },

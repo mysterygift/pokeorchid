@@ -16,7 +16,8 @@ Writes (under the repo root):
   graphics/poketopia_pass/cover_front.png OBJ 2x3 sprites (64x64 x4, 64x32 x2, 1D order), cover / inside / leaf
   graphics/poketopia_pass/cover_inside.png
   graphics/poketopia_pass/leaf.png
-  graphics/poketopia_pass/tabs.png        OBJ 32x32 x3 (PASS, MAP, SYMBOLS); tabs.pal = pal 0 normal, pal 1 gold
+  graphics/poketopia_pass/tabs.png        OBJ 32x32 x6 (PASS, MAP, SYMBOLS, then the same 3 px longer for the selected
+                                          tab); tabs.pal = pal 0 normal, pal 1 gold
   graphics/poketopia_pass/cursor.png      OBJ 32x32 gold ring + 8x8 bracket corner (tabs.pal pal 1)
   graphics/poketopia_pass/markers.png     OBJ 16x16 x11 map markers; markers.pal = pal 0 (A) + pal 1 (B)
   graphics/poketopia_pass/medals.png      OBJ 32x32 x12 symbols (6 facilities x silver, gold)
@@ -346,14 +347,13 @@ TAB_GOLD = [(0, 0, 0), (40, 40, 64), (40, 40, 64)] + list(GOLD_RAMP) * 3
 
 
 def export_tabs():
-    sheet = p_img(32, 96, TAB_PAL)
+    sheet = p_img(32, 192, TAB_PAL)
     cv = Canvas(sheet)
-    for i, (key, _, col) in enumerate(P.TABS):
-        k = TAB_COLS.index(col)
-        L, F, D = 3 + k * 3, 4 + k * 3, 5 + k * 3
-        big_round_box(cv, -6, i * 32, P.TAB_W + 10, P.TAB_H, 4, F, 1, L, D)   # left 4 px tuck under the cover
-        pw, ph = P.pict_size(key)
-        P.pict(cv, 3 + (P.TAB_W - pw + 1) // 2, i * 32 + 1 + (P.TAB_H - 2 - ph + 1) // 2, key, 2, D)
+    for sel in range(2):
+        for i, (key, _, col) in enumerate(P.TABS):
+            k = TAB_COLS.index(col)
+            L, F, D = 3 + k * 3, 4 + k * 3, 5 + k * 3
+            P.draw_tab(cv, 0, (sel * 3 + i) * 32, P.TAB_W + sel * P.TAB_OUT, key, 1, L, F, D, 2)
     save(sheet, os.path.join(OUT, "tabs.png"), TAB_PAL)
     write_jasc(os.path.join(OUT, "tabs.pal"), pad16(TAB_PAL) + pad16(TAB_GOLD))
     # cursor: ring 32x32 (21 px ring centred at 16,16) + bracket corner 8x8, gold = tabs.pal pal 1 (3 L, 4 F, 5 D)
@@ -372,7 +372,7 @@ def export_tabs():
     ring(cc, c, c, r - 2.0, 1, 0.7)
     stamp(cc, 0, 32, P.BRACKET, {"I": 1, "G": 4, "L": 3})
     save(cur, os.path.join(OUT, "cursor.png"), TAB_GOLD)
-    define("PASS_TAB_X", P.TAB_X - 4, "screen x of a tab sprite's left edge (selected: + PASS_TAB_OUT)")
+    define("PASS_TAB_X", P.TAB_X, "screen x of a tab sprite's left edge = the paper edge (tabs sit between the pages)")
     define("PASS_TAB_OUT", P.TAB_OUT)
     define("PASS_TAB_Y0", P.TAB_Y0)
     define("PASS_TAB_PITCH", P.TAB_PITCH)

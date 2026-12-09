@@ -292,8 +292,8 @@ PAGE_T, PAGE_B = 10, 148          # paper rows
 LPAGE = (9, SPINE - 1)            # x range of the left page
 RPAGE = (SPINE, 218)              # x range of the right page
 CLOSED_W = 110                    # closed book: one page + leather
-TAB_X = 220                       # tabs tuck under the cover's right edge
-TAB_Y0, TAB_PITCH, TAB_H, TAB_W = 18, 22, 20, 16
+TAB_X = RPAGE[1] + 1              # tabs come out from between the pages: root at the paper edge, over the leather
+TAB_Y0, TAB_PITCH, TAB_H, TAB_W = 18, 22, 20, 18   # TAB_W = length from the paper edge
 TAB_OUT = 3                       # selected tab pokes out further
 TABS = [("id", "PASS", "blue"), ("map", "MAP", "green"), ("stamp", "SYMBOLS", "red")]
 
@@ -485,17 +485,24 @@ def leaf_image(gender="M"):
 
 
 # ------------------------------------------------------------------ tabs (OBJ, one per spread)
+def draw_tab(cv, x, y, length, key, ink, light, face, dark, fg):
+    """Index tab glued between the pages: flat root at the paper edge (x), lying over the cover's leather,
+    rounded on the right. The root column is in the shade of the page block."""
+    big_round_box(cv, x - 6, y, length + 6, TAB_H, 4, face, ink, light, dark)
+    for yy in range(y + 1, y + TAB_H - 1):
+        cv.set(x, yy, dark)
+    pict_centred(cv, x + 1, y + 1, length - 2, TAB_H - 2, key, fg, dark)
+
+
 def tab_sprite(key, colour, selected):
-    """16x20 index tab: rounded on the right, colour field + white pictogram; gold when selected."""
+    """Index tab (TAB_W x 20, +TAB_OUT when selected): colour field + white pictogram; gold when selected."""
     pal = [(0, 0, 0)] * 16
     light, face, dark = RAMPS[colour] if not selected else ((248, 240, 168), (248, 208, 88), (216, 128, 32))
     pal[1], pal[2], pal[3], pal[4], pal[5] = (40, 40, 64), light, face, dark, (248, 248, 248)
-    im = Image.new("P", (TAB_W + 4, TAB_H), 0)
+    length = TAB_W + (TAB_OUT if selected else 0)
+    im = Image.new("P", (length, TAB_H), 0)
     im.putpalette([c for rgb in [snap(c) for c in pal] for c in rgb] + [0] * 720)
-    cv = Canvas(im)
-    # the left 4 px tuck under the cover edge
-    big_round_box(cv, -6, 0, TAB_W + 10, TAB_H, 4, 3, 1, 2, 4)
-    pict_centred(cv, 3, 1, TAB_W, TAB_H - 2, key, 5 if not selected else 1, 4 if not selected else 4)
+    draw_tab(Canvas(im), 0, 0, length, key, 1, 2, 3, 4, 5 if not selected else 1)
     return K.sheet_rgba(im)
 
 

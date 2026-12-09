@@ -108,7 +108,7 @@ static const u16 sPassParts[PART_COUNT][4] = // x, y, w, h in parts.png
 #define PASS_COVER_H                     150
 #define PASS_LEAF_W                      105
 #define PASS_LEAF_H                      139
-#define PASS_TAB_X                       216  // screen x of a tab sprite's left edge (selected: + PASS_TAB_OUT)
+#define PASS_TAB_X                       219  // screen x of a tab sprite's left edge = the paper edge (tabs sit between the pages)
 #define PASS_TAB_OUT                     3
 #define PASS_TAB_Y0                      18
 #define PASS_TAB_PITCH                   22

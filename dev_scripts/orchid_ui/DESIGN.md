@@ -221,6 +221,8 @@ assets: `export_pass.py` → `graphics/poketopia_pass/`, `src/data/poketopia_pas
 - The Battle Market is held off the island (food market in Bura City): an edge chevron on the map.
 - Map layout is a placeholder until the Battle Park maps exist; the player's head shows only on Pokétopia, at the
   current place (Pokétopia Gate / Corral City mapsecs).
+- Index tabs sit **between the pages**: rooted at the paper edge, over the leather (behind the cover while it
+  swings); the selected tab is gold and 3 px longer (user, 2026-12-09).
 - Cursors: map = gold ring (6-frame ease-out glide, 1 px bob every 8 frames at rest); symbols = gold corner brackets
   + the hovered symbol pops (affine 1.0 → 1.25 → 1.1); PASS = the gold Trainer Card pill.
 - Motion: open = cover zooms in (0.25 → 1, overshoot, 12 f), slides onto the spine (8 f), swings open to the left
