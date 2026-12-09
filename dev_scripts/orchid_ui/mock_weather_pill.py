@@ -130,6 +130,45 @@ STYLES = {
         "........X.",
     ], "UNDERWATER, UNDERWATER_BUBBLES"),
     "indoor": ("Indoors (unchanged)", None, None, "indoor / underground maps keep the purple pin"),
+    # start menu clock pill (bottom left): the cap follows the time of day, not the weather
+    "clock_morning": ("Morning", ((160, 64, 104), (224, 112, 144), (248, 184, 192)), [
+        "....X....",
+        ".X.....X.",
+        "...XXX...",
+        "..XXXXX..",
+        "X.XXXXX.X",
+        ".........",
+        "XXXXXXXXX",
+    ], "TIME_MORNING: sunrise"),
+    "clock_day": ("Day", ((168, 104, 16), (232, 160, 32), (248, 216, 104)), [
+        "....X....",
+        ".X.....X.",
+        "...XXX...",
+        "..XXXXX..",
+        "X.XXXXX.X",
+        "..XXXXX..",
+        "...XXX...",
+        ".X.....X.",
+        "....X....",
+    ], "TIME_DAY: sun"),
+    "clock_evening": ("Evening", ((144, 48, 32), (208, 96, 40), (248, 160, 88)), [
+        "...XXX...",
+        "..XXXXX..",
+        ".XXXXXXX.",
+        ".........",
+        "XXXXXXXXX",
+        ".........",
+        "..XXXXX..",
+    ], "TIME_EVENING: sunset"),
+    "clock_night": ("Night", ((24, 32, 88), (48, 64, 144), (112, 136, 208)), [
+        "..XXX....",
+        ".XXX...X.",
+        "XXX......",
+        "XXX......",
+        "XXX....X.",
+        ".XXX.....",
+        "..XXX....",
+    ], "TIME_NIGHT: moon"),
 }
 ORDER = list(STYLES)
 
