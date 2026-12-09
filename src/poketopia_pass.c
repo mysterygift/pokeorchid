@@ -8,10 +8,13 @@
 //   BG2  the open book: leather, paper pages, gutter, security print, ribbon            pr 1, pal 0
 //   BG3  Orchid grid backdrop, diagonal scroll                                           pr 3, pal 3
 //   OBJ  index tabs (pr 1: between the pages, over the leather; under the cover OBJs), trainer photo (pr 1, cropped to its frame in software),
-//        map markers / gold ring / brackets / symbols / coins (pr 0),
+//        map markers / gold ring / brackets (pr 0), the new stamp landing on the page (pr 0, affine),
 //        and the affine cover / page leaf: 2x3 OBJs sharing one matrix, pivot on the spine (pr 0, in front).
 // Page turn: the content palettes fade to paper, a blank leaf flips over the spine, the new spread is swapped
 // in while it is invisible, then fades back in. The book itself (pal 0) never fades.
+// Stamps (look B, dev_scripts/orchid_ui/stamp_art.py) are parts in the page palette: slate ink = INK / INK_SOFT,
+// gold ink = GOLD_DARK / GOLD, unearned = a faint PAPER_SHADE outline. A stamp you haven't seen yet lands on the
+// page the first time the STAMPS spread opens (VAR_PASS_STAMPS_SEEN remembers which ones you have seen).
 // Page text and parts go through a draw queue that runs within a per-frame time budget (a spread takes several
 // frames to draw), so the leaf keeps flipping while the next spread is drawn; windows reach VRAM only when
 // their page is complete.
@@ -21,6 +24,7 @@
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
+#include "constants/vars.h"
 #include "gpu_regs.h"
 #include "main.h"
 #include "malloc.h"
@@ -63,9 +67,7 @@ static const u16 sTabs_Pal[] = INCGFX_U16("graphics/poketopia_pass/tabs.pal", ".
 static const u8 sCursor_Gfx[] = INCGFX_U8("graphics/poketopia_pass/cursor.png", ".4bpp");
 static const u8 sMarkers_Gfx[] = INCGFX_U8("graphics/poketopia_pass/markers.png", ".4bpp");
 static const u16 sMarkers_Pal[] = INCGFX_U16("graphics/poketopia_pass/markers.pal", ".gbapal");
-static const u8 sMedals_Gfx[] = INCGFX_U8("graphics/poketopia_pass/medals.png", ".4bpp");
-static const u8 sCoins_Gfx[] = INCGFX_U8("graphics/poketopia_pass/coins.png", ".4bpp");
-static const u16 sMedals_Pal[] = INCGFX_U16("graphics/poketopia_pass/medals.pal", ".gbapal");
+static const u8 sStamps_Gfx[] = INCGFX_U8("graphics/poketopia_pass/stamps.png", ".4bpp");
 static const u8 sHeadBrendan_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
 static const u16 sHeadBrendan_Pal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
 static const u8 sHeadMay_Gfx[] = INCGFX_U8("graphics/pokenav/region_map/may_icon.png", ".4bpp");
@@ -83,9 +85,7 @@ static const u16 sHeadMay_Pal[] = INCGFX_U16("graphics/pokenav/region_map/may_ic
 #define TAG_CURSOR      0x7B03  // gold ring + bracket corner (own palette: it fades with the content)
 #define TAG_MARK_A      0x7B04
 #define TAG_MARK_B      0x7B05
-#define TAG_MEDALS      0x7B06
-#define TAG_MEDALS_NONE 0x7B07
-#define TAG_COINS       0x7B08
+#define TAG_STAMP       0x7B06  // the stamp that lands (one 64x64 frame of stamps.png; the book palette)
 #define TAG_HEAD        0x7B09
 #define TAG_PHOTO       0x7B0A
 
@@ -97,7 +97,7 @@ enum
 {
     TAB_PASS,
     TAB_MAP,
-    TAB_SYMBOLS,
+    TAB_STAMPS,
     TAB_COUNT,
 };
 
@@ -148,7 +148,9 @@ enum
 #define PHOTO_SPR_X (PASS_PHOTO_X + PASS_PHOTO_W / 2 - 32)
 #define PHOTO_SPR_Y (PASS_PHOTO_Y - 4)
 #define MAX_CONTENT_SPRITES 24
-#define MAX_DETAIL_SPRITES  4
+#define STAMP_TILES         (64 * 64 / 2)
+#define THUD_LAND           4   // frame the stamp hits the page
+#define THUD_FRAMES         22
 #define MAX_OPS             72
 #define STR_POOL_SIZE       640
 #define QUEUE_BUDGET_LINES  110 // scanlines of work per frame (of 228)
@@ -159,22 +161,18 @@ enum
     OP_PRINT,
     OP_FILL,
     OP_CLEAR,
-    OP_COPY,        // window -> VRAM; the right page also swaps its detail sprites here
-    OP_MEDAL,       // detail sprites: created at the right page's OP_COPY
-    OP_COIN,
+    OP_COPY,        // window -> VRAM
 };
 
 struct DrawOp
 {
     u8 kind;
     u8 win;
-    u8 a;           // part / font / fill colour / facility / gold
-    u8 b;           // state / have
+    u8 a;           // part / font / fill colour
     s16 x, y;       // screen coordinates
     u16 w, h;
     const u8 *str;
     const u8 *colors;
-    bool8 done;
 };
 
 struct PoketopiaPass
@@ -197,16 +195,19 @@ struct PoketopiaPass
     const u8 *pendingSlotGfx;
     u8 bookIds[6];
     u8 bookMatrix;
-    u8 popMatrix;
     u8 tabIds[TAB_COUNT];
     u8 content[MAX_CONTENT_SPRITES];
     u8 contentCount;
-    u8 detail[MAX_DETAIL_SPRITES];
-    u8 detailCount;
     u8 photoId;
     u8 ringId;
     u8 bracketIds[4];
-    u8 medalIds[PASS_FACILITY_COUNT];
+    u8 shown[PASS_FACILITY_COUNT];   // stamp grade drawn on the STAMPS page (an unseen one lands later)
+    u8 thudId;              // the landing stamp sprite, or MAX_SPRITES
+    u8 thudFacility;
+    u8 thudFrame;
+    u8 thudMatrix;
+    u8 thudCoeff;           // landing stamp palette -> paper
+    u8 stampPal;
     u8 here;                // node index the player stands on, or 0xFF
     u8 cursor;
     u8 glideFrame;
@@ -227,7 +228,7 @@ struct PoketopiaPass
 static EWRAM_DATA struct PoketopiaPass *sPass = NULL;
 static EWRAM_DATA void (*sPassExitCallback)(void) = NULL;
 static EWRAM_DATA u8 sPassLastTab = 0;          // 0 = not opened since power-on, else tab + 1
-static EWRAM_DATA u8 sPassLastSymbol = 0;
+static EWRAM_DATA u8 sPassLastStamp = 0;
 
 static void InitPass(bool32 skipOpen);
 static void CB2_SetupPass(void);
@@ -259,13 +260,12 @@ static const u8 sColors_Label[] = {0, PC_LEATHER, PC_PRINT};
 static const u8 sColors_Title[] = {0, PC_LEATHER_DARK, PC_PRINT};
 static const u8 sColors_Soft[] = {0, PC_INK_SOFT, 0};
 static const u8 sColors_Faint[] = {0, PC_PAPER_DARK, 0};
-static const u8 sColors_Stamped[] = {0, PC_LEATHER, 0};
 static const u8 sColors_Name[] = {0, PC_NAME_FG, PC_NAME_SH};
 static const u8 sColors_OnGold[] = {0, PC_INK, PC_GOLD_DARK};
 
 static const u8 sText_Poketopia[] = _("POKéTOPIA");
 static const u8 sText_Pass[] = _("PASS");
-static const u8 sText_Symbols[] = _("SYMBOLS");
+static const u8 sText_Stamps[] = _("STAMPS");
 static const u8 *const sText_Admits[] = {
     COMPOUND_STRING("This pass admits"), COMPOUND_STRING("the bearer to the"), COMPOUND_STRING("Tosa Battle Park."),
 };
@@ -292,12 +292,14 @@ static const struct OamData sOam_Tab = { .shape = SPRITE_SHAPE(32x32), .size = S
 static const struct OamData sOam_16x16 = { .shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0 };
 static const struct OamData sOam_8x8 = { .shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 0 };
 static const struct OamData sOam_Photo = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1 };
+static const struct OamData sOam_Thud = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 0,
+    .affineMode = ST_OAM_AFFINE_DOUBLE };
 
 #define FRAME_ANIM(n, t) static const union AnimCmd sAnim_##n[] = { ANIMCMD_FRAME(t, 0), ANIMCMD_END };
 FRAME_ANIM(T0, 0) FRAME_ANIM(T16, 16) FRAME_ANIM(T32, 32) FRAME_ANIM(T64, 64) FRAME_ANIM(T128, 128)
 FRAME_ANIM(T48, 48) FRAME_ANIM(T80, 80) FRAME_ANIM(T192, 192) FRAME_ANIM(T256, 256) FRAME_ANIM(T288, 288)
 static const union AnimCmd *const sAnims_Book[] = { sAnim_T0, sAnim_T64, sAnim_T128, sAnim_T192, sAnim_T256, sAnim_T288 };
-// 0-2 = PASS / MAP / SYMBOLS, 3-5 = the same, 3 px longer (selected)
+// 0-2 = PASS / MAP / STAMPS, 3-5 = the same, 3 px longer (selected)
 static const union AnimCmd *const sAnims_Tabs[] = { sAnim_T0, sAnim_T16, sAnim_T32, sAnim_T48, sAnim_T64, sAnim_T80 };
 
 // the 2x3 group that makes up the cover / leaf (sprite top-left inside the 128x160 art, size)
@@ -313,8 +315,7 @@ SIMPLE_TEMPLATE(sTemplate_Tab, TAG_TABS, TAG_TABS, &sOam_Tab, sAnims_Tabs);
 SIMPLE_TEMPLATE(sTemplate_Ring, TAG_CURSOR, TAG_CURSOR, &sOam_32x32, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Bracket, TAG_CURSOR, TAG_CURSOR, &sOam_8x8, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Marker, TAG_MARK_A, TAG_MARK_A, &sOam_16x16, gDummySpriteAnimTable);
-SIMPLE_TEMPLATE(sTemplate_Medal, TAG_MEDALS, TAG_MEDALS, &sOam_32x32, gDummySpriteAnimTable);
-SIMPLE_TEMPLATE(sTemplate_Coin, TAG_COINS, TAG_MEDALS, &sOam_16x16, gDummySpriteAnimTable);
+SIMPLE_TEMPLATE(sTemplate_Thud, TAG_STAMP, TAG_STAMP, &sOam_Thud, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Head, TAG_HEAD, TAG_HEAD, &sOam_16x16, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Photo, TAG_PHOTO, TAG_PHOTO, &sOam_Photo, gDummySpriteAnimTable);
 
@@ -340,7 +341,8 @@ static s32 FrameT(u32 f, u32 n)
     return (s32)(f * 256 / n);
 }
 
-// ---------------------------------------------------------------- symbols
+// ---------------------------------------------------------------- stamps
+// Grades double as part offsets: stampPart / miniPart + SYM_* (the vanilla symbol flags back them).
 enum { SYM_NONE, SYM_SILVER, SYM_GOLD };
 
 static u32 SymbolState(u32 facility)
@@ -350,6 +352,27 @@ static u32 SymbolState(u32 facility)
     if (FlagGet(sPassFacilities[facility].silverFlag))
         return SYM_SILVER;
     return SYM_NONE;
+}
+
+// grade the player has already seen on the STAMPS page (bit f = silver, bit 8 + f = gold)
+static u32 SeenState(u32 facility)
+{
+    u16 seen = VarGet(VAR_PASS_STAMPS_SEEN);
+    if (seen & (1 << (8 + facility)))
+        return SYM_GOLD;
+    if (seen & (1 << facility))
+        return SYM_SILVER;
+    return SYM_NONE;
+}
+
+static void MarkSeen(u32 facility, u32 state)
+{
+    u16 seen = VarGet(VAR_PASS_STAMPS_SEEN);
+    if (state >= SYM_SILVER)
+        seen |= 1 << facility;
+    if (state >= SYM_GOLD)
+        seen |= 1 << (8 + facility);
+    VarSet(VAR_PASS_STAMPS_SEEN, seen);
 }
 
 static u32 SymbolPoints(void)
@@ -454,30 +477,6 @@ static void CopyPage(u32 win)
     NewOp(OP_COPY, win);
 }
 
-static void QueueMedal(u32 facility, u32 state, s32 cx, s32 cy)
-{
-    struct DrawOp *op = NewOp(OP_MEDAL, WIN_RIGHT);
-    if (op != NULL)
-    {
-        op->a = facility;
-        op->b = state;
-        op->x = cx;
-        op->y = cy;
-    }
-}
-
-static void QueueCoin(bool32 gold, bool32 have, s32 x, s32 y)
-{
-    struct DrawOp *op = NewOp(OP_COIN, WIN_RIGHT);
-    if (op != NULL)
-    {
-        op->a = gold;
-        op->b = have;
-        op->x = x;
-        op->y = y;
-    }
-}
-
 static void PrintCentred(u32 win, u32 font, s32 cx, s32 y, const u8 *colors, const u8 *str)
 {
     Print(win, font, cx - GetStringWidth(font, str, 0) / 2, y, colors, str);
@@ -531,14 +530,6 @@ static u8 AddContentSprite(const struct SpriteTemplate *template, s32 x, s32 y, 
     return id;
 }
 
-static u8 AddDetailSprite(const struct SpriteTemplate *template, s32 x, s32 y, u8 subpriority)
-{
-    u8 id = CreateSprite(template, x, y, subpriority);
-    if (id != MAX_SPRITES && sPass->detailCount < MAX_DETAIL_SPRITES)
-        sPass->detail[sPass->detailCount++] = id;
-    return id;
-}
-
 static void SetSpriteFrame(u8 id, u32 tileOffset, u16 tag)
 {
     if (id == MAX_SPRITES)
@@ -547,18 +538,9 @@ static void SetSpriteFrame(u8 id, u32 tileOffset, u16 tag)
     gSprites[id].oam.paletteNum = IndexOfSpritePaletteTag(tag);
 }
 
-static void DestroyDetailSprites(void)
-{
-    u32 i;
-    for (i = 0; i < sPass->detailCount; i++)
-        DestroySprite(&gSprites[sPass->detail[i]]);
-    sPass->detailCount = 0;
-}
-
 static void DestroyContentSprites(void)
 {
     u32 i;
-    DestroyDetailSprites();
     for (i = 0; i < sPass->contentCount; i++)
         DestroySprite(&gSprites[sPass->content[i]]);
     sPass->contentCount = 0;
@@ -567,23 +549,6 @@ static void DestroyContentSprites(void)
     sPass->photoId = MAX_SPRITES;
     sPass->ringId = MAX_SPRITES;
     memset(sPass->bracketIds, MAX_SPRITES, sizeof(sPass->bracketIds));
-    memset(sPass->medalIds, MAX_SPRITES, sizeof(sPass->medalIds));
-}
-
-// 24 px symbol (medals.png frame 2 * facility + gold); unearned = the silver one in the slate palette
-static u8 AddMedal(bool32 detail, u32 facility, u32 state, s32 cx, s32 cy)
-{
-    u8 id = detail ? AddDetailSprite(&sTemplate_Medal, cx, cy, 2) : AddContentSprite(&sTemplate_Medal, cx, cy, 2);
-    SetSpriteFrame(id, (facility * 2 + (state == SYM_GOLD)) * 16, state == SYM_NONE ? TAG_MEDALS_NONE : TAG_MEDALS);
-    return id;
-}
-
-// 13 px plain coin, top-left (x, y)
-static void AddSmallCoin(bool32 gold, bool32 have, s32 x, s32 y)
-{
-    // an unearned coin is the silver frame in the slate palette (the gold ramp stays gold in both palettes)
-    u8 id = AddDetailSprite(&sTemplate_Coin, x + 8, y + 8, 2);
-    SetSpriteFrame(id, (gold && have) ? 4 : 0, have ? TAG_MEDALS : TAG_MEDALS_NONE);
 }
 
 // ---------------------------------------------------------------- cursor
@@ -600,32 +565,6 @@ static void CursorTarget(u32 c, s16 *x, s16 *y)
         *y = sPassCells[c][1] - 2;
     }
 }
-
-static void SetMedalPop(s32 scaleQ8)
-{
-    u32 i;
-    for (i = 0; i < PASS_FACILITY_COUNT; i++)
-    {
-        u8 id = sPass->medalIds[i];
-        if (id == MAX_SPRITES)
-            continue;
-        if (i == sPass->cursor && scaleQ8 != 256)
-        {
-            gSprites[id].oam.affineMode = ST_OAM_AFFINE_NORMAL;
-            gSprites[id].oam.matrixNum = sPass->popMatrix;
-            gSprites[id].affineAnimPaused = TRUE;
-        }
-        else
-        {
-            gSprites[id].oam.affineMode = ST_OAM_AFFINE_OFF;
-            gSprites[id].oam.matrixNum = 0;
-        }
-    }
-    SetOamMatrix(sPass->popMatrix, 65536 / scaleQ8, 0, 0, 65536 / scaleQ8);
-}
-
-static const u16 sPops[] = {256, 287, 312, 320, 307, 294, 287, 282};
-#define POP_REST 282
 
 static void UpdateCursorSprites(void)
 {
@@ -649,8 +588,6 @@ static void UpdateCursorSprites(void)
         gSprites[sPass->bracketIds[3]].x = x + w - 8 + 4;
         gSprites[sPass->bracketIds[3]].y = y + h - 8 + 4;
     }
-    if (sPass->tab == TAB_SYMBOLS && sPass->glideFrame >= GLIDE_FRAMES)
-        SetMedalPop(sPass->restFrames < ARRAY_COUNT(sPops) ? sPops[sPass->restFrames] : POP_REST);
 }
 
 static void SnapCursor(void)
@@ -671,8 +608,6 @@ static void GlideCursorTo(u32 c)
     CursorTarget(c, &sPass->toX, &sPass->toY);
     sPass->glideFrame = 0;
     sPass->restFrames = 0;
-    if (sPass->tab == TAB_SYMBOLS)
-        SetMedalPop(256);
 }
 
 static void StepCursor(void)
@@ -694,7 +629,6 @@ static void StepCursor(void)
 
 static void ExecOp(struct DrawOp *op)
 {
-    u32 i;
     const u16 *p;
 
     switch (op->kind)
@@ -715,24 +649,6 @@ static void ExecOp(struct DrawOp *op)
         break;
     case OP_COPY:
         CopyWindowToVram(op->win, COPYWIN_GFX);
-        if (op->win == WIN_RIGHT)
-        {
-            // the page and its detail sprites change together
-            DestroyDetailSprites();
-            for (i = 0; &sPass->ops[i] < op; i++)
-            {
-                struct DrawOp *d = &sPass->ops[i];
-                if (d->done)
-                    continue;
-                if (d->kind == OP_MEDAL)
-                    AddMedal(TRUE, d->a, d->b, d->x, d->y);
-                else if (d->kind == OP_COIN)
-                    AddSmallCoin(d->a, d->b, d->x, d->y);
-                else
-                    continue;
-                d->done = TRUE;
-            }
-        }
         break;
     }
 }
@@ -744,9 +660,7 @@ static void ProcessDrawQueue(bool32 flush)
 
     while (QueueBusy())
     {
-        struct DrawOp *op = &sPass->ops[sPass->opHead++];
-        if (op->kind != OP_MEDAL && op->kind != OP_COIN)
-            ExecOp(op);
+        ExecOp(&sPass->ops[sPass->opHead++]);
         if (!flush && (REG_VCOUNT + 228 - start) % 228 > QUEUE_BUDGET_LINES)
             break;
     }
@@ -830,7 +744,9 @@ static void DrawMapDetails(void)
         for (k = 0; k < 2; k++)
         {
             bool32 have = (st == SYM_GOLD) || (st == SYM_SILVER && k == 0);
-            QueueMedal(info->facility, have ? (k ? SYM_GOLD : SYM_SILVER) : SYM_NONE, rx0 + 31 + k * 30 + 12, 72 + 3 + 12);
+            // a small stamp (no name) for the silver and the gold grade, faint until earned
+            BlitPart(WIN_RIGHT, sPassFacilities[info->facility].miniPart + (have ? SYM_SILVER + k : SYM_NONE),
+                     rx0 + 31 + k * 30, 72 + 5);
         }
         DrawCap(WIN_RIGHT, PART_CAP30, PART_PICT_BRAIN, rx0 + 6, 106);
         Print(WIN_RIGHT, FONT_SMALL, rx0 + 30, 104, sColors_Label, sText_Brain);
@@ -875,30 +791,26 @@ static void DrawMapSpread(void)
     DrawMapDetails();
 }
 
-static void DrawSymbolDetails(void)
+static void DrawStampDetails(void)
 {
     const struct PassFacility *f = &sPassFacilities[sPass->cursor];
-    u32 st = SymbolState(sPass->cursor), k;
-    s32 rx0 = PASS_RPAGE_X0, mcx = (PASS_RPAGE_X0 + PASS_RPAGE_X1) / 2 + 1, mcy = 46;
+    u32 st = sPass->shown[sPass->cursor], k;
+    s32 rx0 = PASS_RPAGE_X0, mcx = (PASS_RPAGE_X0 + PASS_RPAGE_X1) / 2 + 1;
 
     ClearPage(WIN_RIGHT);
     DrawHeader(WIN_RIGHT, f->pict, f->name);
-    BlitPart(WIN_RIGHT, st == SYM_GOLD ? PART_ROS_GOLD : (st == SYM_SILVER ? PART_ROS_SILVER : PART_ROS_NONE), mcx - 15, mcy - 15);
+    BlitPart(WIN_RIGHT, f->stampPart + st, mcx - PASS_STAMP_W / 2, 29);
     if (st != SYM_NONE)
-        QueueMedal(sPass->cursor, st, mcx, mcy);
-    else
-        BlitPart(WIN_RIGHT, f->slotPart, mcx - 11, mcy - 11);
-    if (st != SYM_NONE)
-        PrintCentred(WIN_RIGHT, FONT_NARROW, mcx, 64, sColors_Body, f->symbol);
+        PrintCentred(WIN_RIGHT, FONT_NARROW, mcx, 64, sColors_Body, f->stamp);
     else
         PrintCentred(WIN_RIGHT, FONT_NARROW, mcx, 64, sColors_Faint, sText_Unknown);
-    // how to earn each: first Brain win = silver, a later win = gold
+    // how to earn each: first Brain win = silver stamp, a later win = gold stamp
     for (k = 0; k < 2; k++)
     {
         s32 y = 84 + k * 20;
         bool32 have = (st == SYM_GOLD) || (st == SYM_SILVER && k == 0);
         BlitPart(WIN_RIGHT, PART_ROW17, rx0 + 6, y);
-        QueueCoin(k == 1, have, rx0 + 10, y + 2);
+        BlitPart(WIN_RIGHT, PART_RSTAMP_N + (have ? SYM_SILVER + k : SYM_NONE), rx0 + 11, y + 4);
         Print(WIN_RIGHT, FONT_NARROW, rx0 + 26, y, have ? sColors_Label : sColors_Body, k ? sText_Rematch : sText_BeatBrain);
     }
     DrawCap(WIN_RIGHT, PART_CAP17, PART_PICT_BRAIN, rx0 + 6, 124);
@@ -906,24 +818,26 @@ static void DrawSymbolDetails(void)
     CopyPage(WIN_RIGHT);
 }
 
-static void DrawSymbolsSpread(void)
+static void StampXY(u32 facility, s32 *x, s32 *y)
+{
+    *x = sPassCells[facility][0] + 1 + sPassStampNudge[facility][0];
+    *y = sPassCells[facility][1] + 1 + sPassStampNudge[facility][1];
+}
+
+static void DrawStampsSpread(void)
 {
     u32 i;
 
-    DrawHeader(WIN_LEFT, PART_PICT_STAMP, sText_Symbols);
+    DrawHeader(WIN_LEFT, PART_PICT_STAMP, sText_Stamps);
     for (i = 0; i < PASS_FACILITY_COUNT; i++)
     {
-        s32 x = sPassCells[i][0], y = sPassCells[i][1], mx = x + PASS_CELL_W / 2, my = y + 13;
-        u32 st = SymbolState(i);
-        const u8 *nm = sPassFacilities[i].shortName;
+        s32 x, y;
+        u32 st = SymbolState(i), seen = SeenState(i);
 
-        BlitPart(WIN_LEFT, st ? PART_STAMPBOX : PART_DASHBOX, x, y);
-        Print(WIN_LEFT, FONT_SMALL, x + (PASS_CELL_W - GetStringWidth(FONT_SMALL, nm, 0)) / 2, y + PASS_CELL_H - 15,
-              st ? sColors_Stamped : sColors_Faint, nm);
-        if (st)
-            sPass->medalIds[i] = AddMedal(FALSE, i, st, mx, my);
-        else
-            BlitPart(WIN_LEFT, sPassFacilities[i].slotPart, mx - 11, my - 11);
+        // a grade you haven't seen yet lands on the page later (StartThud)
+        sPass->shown[i] = seen < st ? seen : st;
+        StampXY(i, &x, &y);
+        BlitPart(WIN_LEFT, sPassFacilities[i].stampPart + sPass->shown[i], x, y);
     }
     for (i = 0; i < 4; i++)
     {
@@ -935,7 +849,95 @@ static void DrawSymbolsSpread(void)
         gSprites[id].oam.matrixNum = ((i & 1) ? ST_OAM_HFLIP : 0) | ((i & 2) ? ST_OAM_VFLIP : 0);
     }
     SnapCursor();
-    DrawSymbolDetails();
+    DrawStampDetails();
+}
+
+// ---------------------------------------------------------------- new stamp
+// Scale (Q8) and paper fade per frame: big and pale, lands at THUD_LAND with a 1 px jolt.
+static const u16 sThudScale[] = {435, 371, 307, 241, 256};
+static const u8 sThudFade[] = {11, 7, 3, 0, 0};
+static const s8 sThudJolt[] = {0, 0, 0, 0, 1, -1, 0};
+
+// First earned-but-unseen stamp lands on the page; returns FALSE when there is none.
+static bool32 StartThud(void)
+{
+    u32 i, st;
+    s32 x, y;
+
+    if (sPass->thudId != MAX_SPRITES || sPass->tab != TAB_STAMPS)
+        return FALSE;
+    for (i = 0; i < PASS_FACILITY_COUNT; i++)
+    {
+        st = SymbolState(i);
+        if (st > sPass->shown[i])
+            break;
+    }
+    if (i == PASS_FACILITY_COUNT)
+        return FALSE;
+    CpuFastCopy(sStamps_Gfx + (i * 2 + st - SYM_SILVER) * STAMP_TILES,
+                (void *)(OBJ_VRAM0 + GetSpriteTileStartByTag(TAG_STAMP) * TILE_SIZE_4BPP), STAMP_TILES);
+    StampXY(i, &x, &y);
+    sPass->thudId = CreateSprite(&sTemplate_Thud, x + PASS_STAMP_W / 2, y + PASS_STAMP_H / 2, 0);
+    if (sPass->thudId == MAX_SPRITES)
+        return FALSE;
+    sPass->thudMatrix = AllocOamMatrix();
+    gSprites[sPass->thudId].oam.matrixNum = sPass->thudMatrix;
+    gSprites[sPass->thudId].affineAnimPaused = TRUE;
+    sPass->thudFacility = i;
+    sPass->thudFrame = 0;
+    MarkSeen(i, st);
+    if (sPass->cursor != i)
+    {
+        // the brackets follow the new stamp
+        GlideCursorTo(i);
+        sPassLastStamp = i;
+        DrawStampDetails();
+    }
+    return TRUE;
+}
+
+static void EndThud(void)
+{
+    if (sPass->thudId == MAX_SPRITES)
+        return;
+    DestroySprite(&gSprites[sPass->thudId]);
+    FreeOamMatrix(sPass->thudMatrix);
+    sPass->thudId = MAX_SPRITES;
+    sPass->thudCoeff = 0;
+}
+
+// TRUE while a stamp is landing (input waits)
+static bool32 StepThud(void)
+{
+    u32 f, i;
+    s32 x, y, sc;
+
+    if (sPass->thudId == MAX_SPRITES)
+        return FALSE;
+    f = sPass->thudFrame++;
+    i = sPass->thudFacility;
+    sc = f < ARRAY_COUNT(sThudScale) ? sThudScale[f] : 256;
+    SetOamMatrix(sPass->thudMatrix, 65536 / sc, 0, 0, 65536 / sc);
+    sPass->thudCoeff = f < ARRAY_COUNT(sThudFade) ? sThudFade[f] : 0;
+    StampXY(i, &x, &y);
+    gSprites[sPass->thudId].y = y + PASS_STAMP_H / 2 + (f < ARRAY_COUNT(sThudJolt) ? sThudJolt[f] : 0);
+    if (f == THUD_LAND)
+    {
+        PlaySE(SE_BALL_BOUNCE_1);
+        // the page takes the stamp; the sprite stays on top until the window copy has landed
+        sPass->shown[i] = SymbolState(i);
+        FillRect(WIN_LEFT, 0, x, y, PASS_STAMP_W, PASS_STAMP_H);
+        BlitPart(WIN_LEFT, sPassFacilities[i].stampPart + sPass->shown[i], x, y);
+        CopyPage(WIN_LEFT);
+        if (sPass->cursor == i)
+            DrawStampDetails();
+    }
+    if (f >= THUD_FRAMES)
+    {
+        EndThud();
+        return StartThud(); // the next unseen one, if any
+    }
+    return TRUE;
 }
 
 static void SetBookTilemap(const u32 *tilemap)
@@ -974,10 +976,10 @@ static void DrawSpread(void)
         sPass->cursor = (sPass->here != 0xFF) ? sPass->here : 0;
         DrawMapSpread();
         break;
-    case TAB_SYMBOLS:
+    case TAB_STAMPS:
         SetBookTilemap(sBook_Tilemap);
-        sPass->cursor = sPassLastSymbol < PASS_FACILITY_COUNT ? sPassLastSymbol : 0;
-        DrawSymbolsSpread();
+        sPass->cursor = sPassLastStamp < PASS_FACILITY_COUNT ? sPassLastStamp : 0;
+        DrawStampsSpread();
         break;
     }
     CopyBgTilemapBufferToVram(1);
@@ -1089,6 +1091,7 @@ static void ApplyBlends(void)
         return;
     BlendPalettes((1 << PAL_PAGE) | (1 << PAL_MAP) | ((u32)sPass->contentPalMask << 16), sPass->fadeCoeff, PASS_PAPER_RGB);
     BlendPalette(OBJ_PLTT_ID(sPass->coverPal), 16, sPass->darkCoeff, DARK_RGB);
+    BlendPalette(OBJ_PLTT_ID(sPass->stampPal), 16, max(sPass->fadeCoeff, sPass->thudCoeff), PASS_PAPER_RGB);
 }
 
 // The photo OBJ sits above the book: clear every pixel outside the passport frame.
@@ -1125,8 +1128,7 @@ static void LoadPassGraphics(void)
         { sTabs_Gfx, 32 * 192 / 2, TAG_TABS },
         { sCursor_Gfx, 32 * 40 / 2, TAG_CURSOR },
         { sMarkers_Gfx, 16 * 16 / 2 * 11, TAG_MARK_A },
-        { sMedals_Gfx, 32 * 32 / 2 * 12, TAG_MEDALS },
-        { sCoins_Gfx, 16 * 32 / 2, TAG_COINS },
+        { sStamps_Gfx, STAMP_TILES, TAG_STAMP },
         {}
     };
     static const struct SpritePalette pals[] =
@@ -1137,8 +1139,7 @@ static void LoadPassGraphics(void)
         { sTabs_Pal + 16, TAG_CURSOR },
         { sMarkers_Pal, TAG_MARK_A },
         { sMarkers_Pal + 16, TAG_MARK_B },
-        { sMedals_Pal, TAG_MEDALS },
-        { sMedals_Pal + 16, TAG_MEDALS_NONE },
+        { sBook_Pal, TAG_STAMP },
         {}
     };
 
@@ -1183,9 +1184,9 @@ static void LoadPassGraphics(void)
     LoadSpritePalette(&pal);
 
     sPass->coverPal = IndexOfSpritePaletteTag(TAG_BOOK);
+    sPass->stampPal = IndexOfSpritePaletteTag(TAG_STAMP);
     sPass->contentPalMask = (1 << IndexOfSpritePaletteTag(TAG_CURSOR)) | (1 << IndexOfSpritePaletteTag(TAG_MARK_A))
-                          | (1 << IndexOfSpritePaletteTag(TAG_MARK_B)) | (1 << IndexOfSpritePaletteTag(TAG_MEDALS))
-                          | (1 << IndexOfSpritePaletteTag(TAG_MEDALS_NONE)) | (1 << IndexOfSpritePaletteTag(TAG_HEAD))
+                          | (1 << IndexOfSpritePaletteTag(TAG_MARK_B)) | (1 << IndexOfSpritePaletteTag(TAG_HEAD))
                           | (1 << IndexOfSpritePaletteTag(TAG_PHOTO));
 }
 
@@ -1252,7 +1253,7 @@ static void InitPass(bool32 skipOpen)
     sPass->slot = SLOT_COVER_FRONT;
     sPass->fadeCoeff = 16;
     memset(sPass->bracketIds, MAX_SPRITES, sizeof(sPass->bracketIds));
-    memset(sPass->medalIds, MAX_SPRITES, sizeof(sPass->medalIds));
+    sPass->thudId = MAX_SPRITES;
     gMain.state = 0;
     SetMainCallback2(CB2_SetupPass);
 }
@@ -1293,7 +1294,6 @@ static void CB2_SetupPass(void)
         break;
     case 3:
         sPass->bookMatrix = AllocOamMatrix();
-        sPass->popMatrix = AllocOamMatrix();
         CreatePassSprites();
         PutWindowTilemap(WIN_LEFT);
         PutWindowTilemap(WIN_RIGHT);
@@ -1377,6 +1377,7 @@ static void VBlankCB_Pass(void)
 
 static void FreePass(void)
 {
+    EndThud();
     DestroyContentSprites();
     FreeAllWindowBuffers();
     ResetSpriteData();
@@ -1429,16 +1430,16 @@ static void MapHop(s32 dx, s32 dy)
     }
 }
 
-static void SymbolHop(s32 dx, s32 dy)
+static void StampHop(s32 dx, s32 dy)
 {
     s32 col = sPass->cursor % 2 + dx, row = sPass->cursor / 2 + dy;
     if (col < 0 || col > 1 || row < 0 || row > 2)
         return;
     PlaySE(SE_SELECT);
     GlideCursorTo(row * 2 + col);
-    sPassLastSymbol = sPass->cursor;
+    sPassLastStamp = sPass->cursor;
     QueueReset();
-    DrawSymbolDetails();
+    DrawStampDetails();
 }
 
 static void HandleInput(void)
@@ -1489,9 +1490,9 @@ static void HandleInput(void)
         if (dx || dy)
             MapHop(dx, dy);
         break;
-    case TAB_SYMBOLS:
+    case TAB_STAMPS:
         if (dx || dy)
-            SymbolHop(dx, dy);
+            StampHop(dx, dy);
         break;
     }
 }
@@ -1583,8 +1584,11 @@ static void Task_Pass(u8 taskId)
             sPass->state = STATE_IDLE;
         break;
     case STATE_IDLE:
-        if (!gPaletteFade.active)
-            HandleInput();
+        if (gPaletteFade.active || QueueBusy())
+            break;
+        if (StepThud() || StartThud())
+            break;
+        HandleInput();
         break;
     case STATE_TURN_OUT:
         sPass->fadeCoeff = 16 * f / FADE_FRAMES;

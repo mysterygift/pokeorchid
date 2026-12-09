@@ -16,13 +16,12 @@ Writes (under the repo root):
   graphics/poketopia_pass/cover_front.png OBJ 2x3 sprites (64x64 x4, 64x32 x2, 1D order), cover / inside / leaf
   graphics/poketopia_pass/cover_inside.png
   graphics/poketopia_pass/leaf.png
-  graphics/poketopia_pass/tabs.png        OBJ 32x32 x6 (PASS, MAP, SYMBOLS, then the same 3 px longer for the selected
+  graphics/poketopia_pass/tabs.png        OBJ 32x32 x6 (PASS, MAP, STAMPS, then the same 3 px longer for the selected
                                           tab); tabs.pal = pal 0 normal, pal 1 gold
   graphics/poketopia_pass/cursor.png      OBJ 32x32 gold ring + 8x8 bracket corner (tabs.pal pal 1)
   graphics/poketopia_pass/markers.png     OBJ 16x16 x11 map markers; markers.pal = pal 0 (A) + pal 1 (B)
-  graphics/poketopia_pass/medals.png      OBJ 32x32 x12 symbols (6 facilities x silver, gold)
-  graphics/poketopia_pass/coins.png       OBJ 16x16 x2 plain coins (silver, gold)
-  graphics/poketopia_pass/medals.pal      pal 0 metals, pal 1 the same with silver -> unearned slate
+  graphics/poketopia_pass/stamps.png      OBJ 64x64 x12 stamps (6 facilities x silver, gold; pass palette) for the
+                                          new-stamp moment. The page stamps themselves are parts (look B, stamp_art.py)
   src/data/poketopia_pass.h               generated constants (parts rects, geometry, nodes, cells)
 
 usage: export_pass.py
@@ -39,6 +38,7 @@ from kit import *  # noqa: E402,F401
 from backdrop import GRID_PAL, grid_tile_image  # noqa: E402
 import pass_art as P  # noqa: E402
 import mock_pass as M  # noqa: E402
+import stamp_art as SA  # noqa: E402
 from pass_art import (PAPER, PAPER_SHADE, PAPER_DARK, LEATHER_DARK, LEATHER, LEATHER_LIGHT, PRINT,  # noqa: E402
                       GOLD_DARK, GOLD, GOLD_LIGHT, LPAGE, RPAGE, SPINE)
 from battle_ext import big_round_box, silhouette  # noqa: E402
@@ -153,7 +153,7 @@ def export_map():
 
 
 # ---------------------------------------------------------------- parts sheet (page windows)
-PW = 128          # sheet width
+PW = 136          # sheet width (3 stamps a row)
 PAGE_W = RPAGE[1] - RPAGE[0] - 11      # 93: standard pill width on a page
 
 
@@ -210,34 +210,31 @@ def part_decor(cv):
     P.crest(cv, cx - 15 - ox, 40 - oy, LEATHER, LEATHER_DARK, GOLD, LEATHER_LIGHT, LEATHER, GOLD_DARK)
 
 
-def part_stampbox(cv):
-    M.stamped_box(cv, 0, 0, M.CELL_W, M.CELL_H)
+# Stamps (stamp_art.py, look B): parts in the pass palette, so they blit straight into the page windows.
+STAMP_W, STAMP_H = 44, 34          # SYMBOLS cells + right page
+MINI_W, MINI_H = 26, 20            # MAP details (no name)
+GRADES = (("N", "none"), ("S", "silver"), ("G", "gold"))     # part order: _N, _S, _G (= SYM_NONE / SILVER / GOLD)
 
 
-def part_dashbox(cv):
-    M.dashed_box(cv, 0, 0, M.CELL_W, M.CELL_H, PAPER_SHADE)
+def tone_index(grade, t):
+    if t == "F":
+        return PAPER_SHADE
+    if grade == "gold":
+        return GOLD_DARK if t == "D" else GOLD
+    return INK if t == "D" else INK_SOFT
 
 
-def part_slot(key):
-    return lambda cv: M.empty_slot(cv, 11, 11, key)
-
-
-def part_rosette(state, key=None):
-    """Rosette on the SYMBOLS right page, origin = (mcx - 15, mcy - 15)."""
+def part_stamp(fkey, grade, w, h, label):
     def fn(cv):
-        mcx, mcy = 15, 15
-        for side in (-1, 1):
-            for k in range(14):
-                yy = mcy + 4 + k
-                xx = mcx + side * (4 + k // 3)
-                cv.hline(min(xx, xx + side * 5), max(xx, xx + side * 5), yy, LEATHER if k < 12 else LEATHER_DARK)
-                cv.set(xx, yy, INK)
-                cv.set(xx + side * 6, yy, INK)
-            cv.hline(min(mcx + side * 8, mcx + side * 14), max(mcx + side * 8, mcx + side * 14), mcy + 18, INK)
-        disc(cv, mcx, mcy, 15, GOLD if state == "gold" else (PAPER_SHADE if state == "none" else WHITE), INK)
-        if state == "none":
-            disc(cv, mcx, mcy, 12, PAPER, None)
+        for (x, y), t in SA.tones(fkey, grade, "B", w, h, label).items():
+            cv.set(x, y, tone_index(grade, t))
     return fn
+
+
+def part_rubber(grade):
+    """Status-row icon: the rubber-stamp pictogram in the stamp's ink, faint when not earned."""
+    col = {"none": PAPER_SHADE, "silver": INK, "gold": GOLD_DARK}[grade]
+    return lambda cv: silhouette(cv, 0, 0, P.PICT["stamp"], col, None)
 
 
 PARTS = [
@@ -250,14 +247,16 @@ PARTS = [
     ("BTN_SEL", PAGE_W, 15, part_btn(True)),
     ("GOLD15", PAGE_W, 15, part_pill(15, GOLD, GOLD_LIGHT, GOLD_DARK)),
     ("ROW17", PAGE_W, 17, part_pill(17, PAPER, WHITE, PAPER_SHADE)),
-    ("STAMPBOX", M.CELL_W, M.CELL_H, part_stampbox),
-    ("DASHBOX", M.CELL_W, M.CELL_H, part_dashbox),
-    ("ROS_GOLD", 31, 34, part_rosette("gold")),
-    ("ROS_SILVER", 31, 34, part_rosette("silver")),
-    ("ROS_NONE", 31, 34, part_rosette("none")),
 ]
 for f in P.FACILITIES:
-    PARTS.append(("SLOT_" + f["key"].upper(), 23, 23, part_slot(f["key"])))
+    for g, grade in GRADES:
+        PARTS.append(("STAMP_%s_%s" % (f["key"].upper(), g), STAMP_W, STAMP_H, part_stamp(f["key"], grade, STAMP_W, STAMP_H, True)))
+for f in P.FACILITIES:
+    for g, grade in GRADES:
+        PARTS.append(("MINI_%s_%s" % (f["key"].upper(), g), MINI_W, MINI_H, part_stamp(f["key"], grade, MINI_W, MINI_H, False)))
+for g, grade in GRADES:
+    pw, ph = P.pict_size("stamp")
+    PARTS.append(("RSTAMP_" + g, pw, ph, part_rubber(grade)))
 PICT_KEYS = ["spire", "club", "garden", "market", "factory", "dungeon", "rail", "city", "anchor", "moon",
              "map", "stamp", "bp", "brain"]
 DIG = {"0": ["XXX", "X.X", "X.X", "X.X", "XXX"], "1": [".X.", "XX.", ".X.", ".X.", "XXX"],
@@ -433,59 +432,17 @@ def export_markers():
     define("PASS_CHEVRON_PAL", 0)
 
 
-# ---------------------------------------------------------------- OBJ: symbols
-MEDAL_PAL = [(0, 0, 0), (40, 40, 64)] + P.SILVER + P.GOLDM + [(0, 0, 0)] * 4
-MEDAL_NONE = [(0, 0, 0), (40, 40, 64)] + P.SLATE + P.GOLDM + [(0, 0, 0)] * 4
-
-
-def medal_into(cv, oy, fkey, metal, size=24, off=4):
-    base = 2 if metal == "silver" else 7
-    c = size / 2
-    r = size / 2 - 0.5
-    for y in range(size):
-        for x in range(size):
-            dx, dy = x + 0.5 - c, y + 0.5 - c
-            d = math.hypot(dx, dy)
-            if d > r:
-                continue
-            lit = -(dx + dy) / (r * 1.414)
-            if d > r - 1:
-                v = 1
-            elif d > r - 3:
-                v = base + (0 if lit > 0.35 else (1 if lit > -0.2 else (3 if lit > -0.6 else 4)))
-            elif d > r - 4:
-                v = base + (3 if lit > 0 else 1)
-            else:
-                v = base + (1 if lit > 0.2 else (2 if lit > -0.45 else 3))
-            cv.set(off + x, oy + off + y, v)
-    if fkey:
-        pw, ph = P.pict_size(fkey)
-        px, py = int(c - pw / 2 + 0.5), int(c - ph / 2 + 0.5)
-        silhouette(cv, off + px, oy + off + py, P.PICT[fkey], base, base + 4)
-
-
-def export_medals():
-    sheet = p_img(32, 32 * 12, MEDAL_PAL)
-    cv = Canvas(sheet)
+# ---------------------------------------------------------------- OBJ: new-stamp sprites
+def export_stamps():
+    """64x64 OBJ per facility x (silver, gold), the stamp centred, pass palette (book.pal as an OBJ palette):
+    the one stamp that lands on the page the first time you see it."""
+    sheet = p_img(64, 64 * 12, PASS_PAL)
     for i, f in enumerate(P.FACILITIES):
-        medal_into(cv, (i * 2) * 32, f["key"], "silver")
-        medal_into(cv, (i * 2 + 1) * 32, f["key"], "gold")
-    save(sheet, os.path.join(OUT, "medals.png"), MEDAL_PAL)
-    coins = p_img(16, 32, MEDAL_PAL)
-    cc = Canvas(coins)
-    for k, base in enumerate((2, 7)):
-        for y in range(13):
-            for x in range(13):
-                dx, dy = x + 0.5 - 6.5, y + 0.5 - 6.5
-                dd = math.hypot(dx, dy)
-                if dd > 6.2:
-                    continue
-                lit = -(dx + dy) / 8.5
-                v = 1 if dd > 5.3 else base + (0 if lit > 0.4 else (1 if lit > -0.1 else (2 if lit > -0.5 else 3)))
-                cc.set(x, k * 16 + y, v)
-        cc.set(4, k * 16 + 4, base)
-    save(coins, os.path.join(OUT, "coins.png"), MEDAL_PAL)
-    write_jasc(os.path.join(OUT, "medals.pal"), pad16(MEDAL_PAL) + pad16(MEDAL_NONE))
+        for k, grade in enumerate(("silver", "gold")):
+            part = p_img(STAMP_W, STAMP_H, PASS_PAL)
+            part_stamp(f["key"], grade, STAMP_W, STAMP_H, True)(Canvas(part))
+            sheet.paste(part, ((64 - STAMP_W) // 2, (i * 2 + k) * 64 + (64 - STAMP_H) // 2))
+    save(sheet, os.path.join(OUT, "stamps.png"), PASS_PAL)
 
 
 # ---------------------------------------------------------------- geometry header
@@ -507,6 +464,12 @@ def export_geometry():
     define("PASS_PHOTO_H", h)
     define("PASS_CELL_W", M.CELL_W)
     define("PASS_CELL_H", M.CELL_H)
+    define("PASS_STAMP_W", STAMP_W)
+    define("PASS_STAMP_H", STAMP_H)
+    define("PASS_MINI_W", MINI_W)
+    define("PASS_MINI_H", MINI_H)
+    A.append("static const s8 sPassStampNudge[6][2] = {%s}; // stamp top-left = cell + 1 + nudge" % ", ".join(
+        "{%d, %d}" % SA.NUDGE[f["key"]] for f in P.FACILITIES))
     A.append("static const u8 sPassCells[6][2] = {%s};" % ", ".join("{%d, %d}" % c for c in M.CELLS))
     define("PASS_MAP_X", M.MAP_FRAME[0])
     define("PASS_MAP_Y", M.MAP_FRAME[1])
@@ -528,15 +491,16 @@ def cstr(t):
 
 
 def export_text():
-    A.append("struct PassFacility { const u8 *name; const u8 *shortName; const u8 *symbol; const u8 *brain;"
-             " u16 silverFlag; u16 goldFlag; u8 pict; u8 slotPart; };")
-    A.append("// FACILITIES order; vanilla symbol flags by slot (constants/orchid_facilities.h on battle-facilities)")
+    A.append("struct PassFacility { const u8 *name; const u8 *shortName; const u8 *stamp; const u8 *brain;"
+             " u16 silverFlag; u16 goldFlag; u8 pict; u8 stampPart; u8 miniPart; };"
+             " // stampPart / miniPart: the _N part; + SYM_SILVER / SYM_GOLD for the others")
+    A.append("// FACILITIES order; stamps use the vanilla symbol flags by slot (constants/orchid_facilities.h on battle-facilities)")
     A.append("static const struct PassFacility sPassFacilities[PASS_FACILITY_COUNT] =")
     A.append("{")
     for f in P.FACILITIES:
-        A.append("    {%s, %s, %s, %s, FLAG_SYS_%s_SILVER, FLAG_SYS_%s_GOLD, PART_PICT_%s, PART_SLOT_%s}," % (
+        A.append("    {%s, %s, %s, %s, FLAG_SYS_%s_SILVER, FLAG_SYS_%s_GOLD, PART_PICT_%s, PART_STAMP_%s_N, PART_MINI_%s_N}," % (
             cstr(f["name"]), cstr(f["short"]), cstr(f["symbol"]), cstr(f["brain"]), f["slot"], f["slot"],
-            f["key"].upper(), f["key"].upper()))
+            f["key"].upper(), f["key"].upper(), f["key"].upper()))
     A.append("};")
     places = {p["key"]: p for p in P.PLACES}
     A.append("enum { PASS_PLACE_NONE, %s };" % ", ".join("PASS_PLACE_" + p["key"].upper() for p in P.PLACES))
@@ -567,7 +531,7 @@ def main():
     export_cover()
     export_tabs()
     export_markers()
-    export_medals()
+    export_stamps()
     export_geometry()
     export_text()
     with open(HDR, "w") as f:

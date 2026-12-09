@@ -206,25 +206,25 @@ assets: `export_pass.py` → `graphics/poketopia_pass/`, `src/data/poketopia_pas
   `FLAG_SYS_FRONTIER_PASS` is set (no new flag). **PLAYER always opens the trainer card** now.
 - Start menu: 9 rows use a 17 px pitch (9 × 17 + 6 = 159), fewer rows keep 18 (`mock_start_v2.pitch_for`).
 - Three spreads, one index tab each (gold + 3 px further out when selected): **PASS** (inner cover with crest and
-  perforated serial | data page: photo, name, ID No., BP, symbols n/12 (gold counts 2), Ⓐ Trainer Card, MRZ),
-  **MAP** (island map with facility / place markers | details of the hovered marker), **SYMBOLS** (six stamp spaces |
-  the hovered symbol on a rosette, how to earn silver / gold, the Brain). **No RECORDS** (Record Hall has them),
+  perforated serial | data page: photo, name, ID No., BP, stamps n/12 (gold counts 2), Ⓐ Trainer Card, MRZ),
+  **MAP** (island map with facility / place markers | details of the hovered marker), **STAMPS** (six passport
+  stamps | the hovered stamp, how to earn silver / gold, the Brain; see "Pokétopia Pass: stamps" below). **No RECORDS** (Record Hall has them),
   **no Battle Video**.
-- Controls: L / R turn pages, D-pad hops (map: nearest marker in that direction; symbols: 2 × 3 grid; on PASS
+- Controls: L / R turn pages, D-pad hops (map: nearest marker in that direction; stamps: 2 × 3 grid; on PASS
   ←/→ also turn), A acts (PASS: trainer card), B closes. The first open since power-on lands on PASS, later opens
   on the last page.
 - Trainer card: Ⓐ fades to white into the card; B returns to the open pass on PASS without the cover animation.
 - Facilities ↔ vanilla symbol flags: Spire = TOWER, Club = ARENA, Garden = PIKE, Market = PALACE, Factory =
-  FACTORY, Dungeon = PYRAMID; DOME is a hidden spare. Symbol names: Summit, Groove, Bloom, Spice, Knowledge, Brave.
+  FACTORY, Dungeon = PYRAMID; DOME is a hidden spare. Stamp names: Summit, Groove, Bloom, Spice, Knowledge, Brave Stamp.
   Brains are placeholders except **Orchid Queen** (Garden). Everything is shown up front; only an unearned
-  symbol's name reads ???.
+  stamp's name reads ???.
 - The Battle Market is held off the island (food market in Bura City): an edge chevron on the map.
 - Map layout is a placeholder until the Battle Park maps exist; the player's head shows only on Pokétopia, at the
   current place (Pokétopia Gate / Corral City mapsecs).
 - Index tabs sit **between the pages**: rooted at the paper edge, over the leather (behind the cover while it
   swings); the selected tab is gold and 3 px longer (user, 2026-12-09).
-- Cursors: map = gold ring (6-frame ease-out glide, 1 px bob every 8 frames at rest); symbols = gold corner brackets
-  + the hovered symbol pops (affine 1.0 → 1.25 → 1.1); PASS = the gold Trainer Card pill.
+- Cursors: map = gold ring (6-frame ease-out glide, 1 px bob every 8 frames at rest); stamps = gold corner brackets
+  (no pop: scaling breaks the 1 px ink rules); PASS = the gold Trainer Card pill.
 - Motion: open = cover zooms in (0.25 → 1, overshoot, 12 f), slides onto the spine (8 f), swings open to the left
   (front → inside at the fold, 14 f), content fades in (6 f). Turn = content fades to paper (4 f), a **blank leaf**
   flips over the spine (14 f), new spread fades in (4 f). Close = reverse swing, shrink, fade to black.
@@ -232,13 +232,31 @@ assets: `export_pass.py` → `graphics/poketopia_pass/`, `src/data/poketopia_pas
 ### Pokétopia Pass: implementation (2026-12-09, branch poketopia-pass)
 - BG0 page windows (pal 1 = copy of the book palette, so content fades without the book), BG1 static spread art
   (map in pal 2; PASS inner-cover border + crest in pal 1 and the photo backdrop in pal 2), BG2 book, BG3 grid.
-- Page content = parts blitted from `parts.png` (pill / cap / header blanks, pictograms, stamp boxes, rosettes,
+- Page content = parts blitted from `parts.png` (pill / cap / header blanks, pictograms, stamps,
   serial digits) + text printed over them in the same window (glyph copies are masked, so text never erases art).
 - A spread takes several frames to draw, so drawing goes through a **draw queue** with a per-frame scanline budget;
   windows reach VRAM only when their page is complete. The first spread is drawn (hidden) while the cover swings;
-  later ones while the leaf flips. Detail sprites (coins, rosette medal) swap at the right page's copy.
+  later ones while the leaf flips.
 - Cover / leaf = 2 × 3 OBJs (64x64 ×4, 64x32 ×2) on one double-size affine matrix; one 320-tile slot whose art
   (front / inside / leaf) is copied in VBlank when it changes. While scaled the matrix samples ~1 px wider than the
   placement so the separately rounded sprites never leave seams.
 - The trainer photo is the front pic as an OBJ above the book, cropped to its frame in software.
 - `SetBgAttribute` (priority etc.) only reaches the BG register on the next `ShowBg` — re-show the BG after it.
+
+### Pokétopia Pass: stamps (approved 2026-12-09, look B)
+Review page: https://claude.ai/artifact/WS7BSGsR5kvWZsKCftppco · art: `stamp_art.py` · mockups: `mock_stamps.py`.
+- The facility symbols are **passport stamps** (tab + header STAMPS; Summit / Groove / Bloom / Spice / Knowledge /
+  Brave Stamp). Flags stay the vanilla FLAG_SYS_*_SYMBOL ones.
+- Each facility has its own stamp **shape**: Spire peaked, Club double circle, Garden scalloped, Market notched
+  ticket, Factory octagon, Dungeon arch. Double ink rule + pictogram + short name, upright (tilting broke the text
+  at GBA scale), nudged a pixel off-centre, a little ink wear on the rules.
+- **Look B** (user's pick over A's facility inks + gold seal): silver stamp = slate ink (pass INK / INK_SOFT),
+  gold stamp = gold ink (GOLD_DARK / GOLD) with dots between the rules. Wording: silver stamp / gold stamp.
+- Unearned = a faint dashed outline of that facility's stamp shape and name (PAPER_SHADE).
+- MAP details: a small stamp (no name) per grade; STAMPS right page: the stamp, its name, rubber-stamp icons on the
+  Beat the Brain / Win a rematch rows.
+- **New stamp:** the first time STAMPS opens after you earn one, it lands on the page (large and pale → lands with a
+  1 px jolt and a knock), one after another if several. Seen grades: `VAR_PASS_STAMPS_SEEN` (=
+  VAR_EVER_GRANDE_CITY_STATE; bit f silver, bit 8 + f gold).
+- ROM: stamps are parts in the page palette blitted into the page windows; the landing stamp is one 64x64 affine OBJ
+  (`stamps.png`, book palette).

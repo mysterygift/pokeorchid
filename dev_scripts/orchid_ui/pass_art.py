@@ -66,18 +66,18 @@ RAMPS = {
 # ------------------------------------------------------------------ facilities + places
 # slot = vanilla frontier facility the Orchid facility reuses (constants/orchid_facilities.h)
 FACILITIES = [
-    dict(key="spire", name="BATTLE SPIRE", short="SPIRE", slot="TOWER", col="blue", symbol="Summit Symbol",
+    dict(key="spire", name="BATTLE SPIRE", short="SPIRE", slot="TOWER", col="blue", symbol="Summit Stamp",
          brain="Spire Tycoon", desc="100 puzzle floors.\nThe Tycoon waits\nat the very top."),
-    dict(key="club", name="BATTLE CLUB", short="CLUB", slot="ARENA", col="purple", symbol="Groove Symbol",
+    dict(key="club", name="BATTLE CLUB", short="CLUB", slot="ARENA", col="purple", symbol="Groove Stamp",
          brain="Club Owner", desc="A nightclub streak.\nThe vibe gets wilder\nas the night goes on."),
-    dict(key="garden", name="BATTLE GARDEN", short="GARDEN", slot="PIKE", col="green", symbol="Bloom Symbol",
+    dict(key="garden", name="BATTLE GARDEN", short="GARDEN", slot="PIKE", col="green", symbol="Bloom Stamp",
          brain="Orchid Queen", desc="Catch a team of six\nwith Safari Balls,\nthen beat 7 trainers."),
-    dict(key="market", name="BATTLE MARKET", short="MARKET", slot="PALACE", col="red", symbol="Spice Symbol",
+    dict(key="market", name="BATTLE MARKET", short="MARKET", slot="PALACE", col="red", symbol="Spice Stamp",
          brain="Head Chef", desc="Win ingredients at\nthe stalls, cook the\norder, serve it."),
     dict(key="factory", name="BATTLE FACTORY", short="FACTORY", slot="FACTORY", col="yellow",
-         symbol="Knowledge Symbol", brain="Factory Head", desc="Rent three Pokémon,\nswap after each win.\nNo own team needed."),
+         symbol="Knowledge Stamp", brain="Factory Head", desc="Rent three Pokémon,\nswap after each win.\nNo own team needed."),
     dict(key="dungeon", name="BATTLE DUNGEON", short="DUNGEON", slot="PYRAMID", col="orange",
-         symbol="Brave Symbol", brain="Dungeon Keeper", desc="30 dark floors with\nrelics, shops and a\nminiboss every 7."),
+         symbol="Brave Stamp", brain="Dungeon Keeper", desc="30 dark floors with\nrelics, shops and a\nminiboss every 7."),
 ]
 FAC = {f["key"]: f for f in FACILITIES}
 
@@ -295,7 +295,7 @@ CLOSED_W = 110                    # closed book: one page + leather
 TAB_X = RPAGE[1] + 1              # tabs come out from between the pages: root at the paper edge, over the leather
 TAB_Y0, TAB_PITCH, TAB_H, TAB_W = 18, 22, 20, 18   # TAB_W = length from the paper edge
 TAB_OUT = 3                       # selected tab pokes out further
-TABS = [("id", "PASS", "blue"), ("map", "MAP", "green"), ("stamp", "SYMBOLS", "red")]
+TABS = [("id", "PASS", "blue"), ("map", "MAP", "green"), ("stamp", "STAMPS", "red")]
 
 
 def guilloche(cv, x0, x1, y0, y1, colour=PRINT, step=16):
