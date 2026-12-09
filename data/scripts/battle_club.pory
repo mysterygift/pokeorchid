@@ -127,10 +127,11 @@ script BattleClub_EventScript_NextBattle {
     removeobject(LOCALID_CLUB_OPPONENT)
     setobjectxyperm(LOCALID_CLUB_OPPONENT, 15, 6)
     special(HealPlayerParty)
-    if (var(VAR_TEMP_2) == 2) { // ORCHID_CLUB_GIVE_SYMBOL
+    if (var(VAR_TEMP_2) == 2) { // ORCHID_CLUB_GIVE_SYMBOL: a stamp
+        callnative(OrchidFacility_BufferStamp)
         frontier_givesymbol
         playfanfare(MUS_OBTAIN_SYMBOL)
-        message(format("{PLAYER} received the Club Symbol!"))
+        message(format("{PLAYER}'s Pokétopia Pass got the {STR_VAR_1}!"))
         waitmessage
         waitfanfare
         goto(BattleClub_EventScript_NightOver)

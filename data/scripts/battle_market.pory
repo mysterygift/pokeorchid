@@ -290,9 +290,10 @@ script BattleMarket_EventScript_Serve {
     removeobject(LOCALID_MARKET_DINER)
     setflag(FLAG_TEMP_2)
     if (var(VAR_TEMP_1) == 4) { // ORCHID_MARKET_GIVE_SYMBOL
+        callnative(OrchidFacility_BufferStamp)
         frontier_givesymbol
         playfanfare(MUS_OBTAIN_SYMBOL)
-        message(format("{PLAYER} received the Market Symbol!"))
+        message(format("{PLAYER}'s Pokétopia Pass got the {STR_VAR_1}!"))
         waitmessage
         waitfanfare
     }

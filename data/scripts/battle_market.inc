@@ -645,7 +645,7 @@ BattleMarket_EventScript_Serve_5:
 	compare VAR_TEMP_1, 4
 	goto_if_eq BattleMarket_EventScript_Serve_9
 BattleMarket_EventScript_Serve_8:
-# 299 "data/scripts/battle_market.pory"
+# 300 "data/scripts/battle_market.pory"
 	goto BattleMarket_EventScript_SetOver
 	return
 
@@ -661,66 +661,68 @@ BattleMarket_EventScript_Serve_6:
 
 BattleMarket_EventScript_Serve_9:
 # 293 "data/scripts/battle_market.pory"
-	frontier_givesymbol
+	callnative OrchidFacility_BufferStamp
 # 294 "data/scripts/battle_market.pory"
-	playfanfare MUS_OBTAIN_SYMBOL
+	frontier_givesymbol
 # 295 "data/scripts/battle_market.pory"
-	message BattleMarket_EventScript_Serve_Text_3
+	playfanfare MUS_OBTAIN_SYMBOL
 # 296 "data/scripts/battle_market.pory"
-	waitmessage
+	message BattleMarket_EventScript_Serve_Text_3
 # 297 "data/scripts/battle_market.pory"
+	waitmessage
+# 298 "data/scripts/battle_market.pory"
 	waitfanfare
 	goto BattleMarket_EventScript_Serve_8
 
 
 BattleMarket_EventScript_SetOver::
-# 303 "data/scripts/battle_market.pory"
-	callnative OrchidMarket_GetProgress
 # 304 "data/scripts/battle_market.pory"
-	msgbox BattleMarket_EventScript_SetOver_Text_0, MSGBOX_YESNO
+	callnative OrchidMarket_GetProgress
 # 305 "data/scripts/battle_market.pory"
+	msgbox BattleMarket_EventScript_SetOver_Text_0, MSGBOX_YESNO
+# 306 "data/scripts/battle_market.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq BattleMarket_EventScript_SetOver_2
-# 312 "data/scripts/battle_market.pory"
+# 313 "data/scripts/battle_market.pory"
 	goto BattleMarket_EventScript_Leave
 	return
 
 BattleMarket_EventScript_SetOver_2:
-# 306 "data/scripts/battle_market.pory"
-	callnative OrchidMarket_StartSet
 # 307 "data/scripts/battle_market.pory"
-	msgbox BattleMarket_EventScript_SetOver_Text_1
+	callnative OrchidMarket_StartSet
 # 308 "data/scripts/battle_market.pory"
-	setvar VAR_TEMP_0, 0
+	msgbox BattleMarket_EventScript_SetOver_Text_1
 # 309 "data/scripts/battle_market.pory"
+	setvar VAR_TEMP_0, 0
+# 310 "data/scripts/battle_market.pory"
 	release
 	end
 
 
 BattleMarket_EventScript_Lost::
-# 316 "data/scripts/battle_market.pory"
-	callnative OrchidMarket_GetProgress
 # 317 "data/scripts/battle_market.pory"
-	msgbox BattleMarket_EventScript_Lost_Text_0
+	callnative OrchidMarket_GetProgress
 # 318 "data/scripts/battle_market.pory"
+	msgbox BattleMarket_EventScript_Lost_Text_0
+# 319 "data/scripts/battle_market.pory"
 	goto BattleMarket_EventScript_Leave
 	return
 
 
 BattleMarket_EventScript_Leave::
-# 322 "data/scripts/battle_market.pory"
-	closemessage
 # 323 "data/scripts/battle_market.pory"
-	callnative OrchidMarket_EndRun
+	closemessage
 # 324 "data/scripts/battle_market.pory"
-	special LoadPlayerParty
+	callnative OrchidMarket_EndRun
 # 325 "data/scripts/battle_market.pory"
-	special HealPlayerParty
+	special LoadPlayerParty
 # 326 "data/scripts/battle_market.pory"
-	warp MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY, 19, 8
+	special HealPlayerParty
 # 327 "data/scripts/battle_market.pory"
-	waitstate
+	warp MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY, 19, 8
 # 328 "data/scripts/battle_market.pory"
+	waitstate
+# 329 "data/scripts/battle_market.pory"
 	release
 	end
 
@@ -931,22 +933,23 @@ BattleMarket_EventScript_Serve_Text_2:
 	.string "the wait!$"
 
 BattleMarket_EventScript_Serve_Text_3:
-# 295 "data/scripts/battle_market.pory"
-	.string "{PLAYER} received the Market Symbol!$"
+# 296 "data/scripts/battle_market.pory"
+	.string "{PLAYER}'s Pokétopia Pass got the\n"
+	.string "{STR_VAR_1}!$"
 
 BattleMarket_EventScript_SetOver_Text_0:
-# 304 "data/scripts/battle_market.pory"
+# 305 "data/scripts/battle_market.pory"
 	.string "Chef: Service complete! Services\n"
 	.string "cleared: {STR_VAR_1}. Ready for the\l"
 	.string "next one?$"
 
 BattleMarket_EventScript_SetOver_Text_1:
-# 307 "data/scripts/battle_market.pory"
+# 308 "data/scripts/battle_market.pory"
 	.string "Chef: Your team's had a rest. Here\n"
 	.string "comes the next order!$"
 
 BattleMarket_EventScript_Lost_Text_0:
-# 317 "data/scripts/battle_market.pory"
+# 318 "data/scripts/battle_market.pory"
 	.string "Your team is out of steam... The Market\n"
 	.string "run is over. Services cleared:\l"
 	.string "{STR_VAR_1}.$"

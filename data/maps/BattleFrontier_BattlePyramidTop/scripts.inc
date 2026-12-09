@@ -549,15 +549,15 @@ BattleFrontier_BattlePyramidTop_Text_BrandonFrontierPassPlease:
 # 275 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
 	.string "Well done! You've earned recognition!\n"
 # 276 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
-	.string "Your FRONTIER PASS, please!$"
+	.string "Your POKéTOPIA PASS, please!$"
 # 277 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
 
 # 278 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
 BattleFrontier_BattlePyramidTop_Text_ReceivedBraveSymbol:
 # 279 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
-	.string "The Brave Symbol was embossed on\n"
+	.string "The silver Brave Stamp went into\n"
 # 280 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
-	.string "the FRONTIER PASS!$"
+	.string "the POKéTOPIA PASS!$"
 # 281 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
 
 # 282 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
@@ -633,9 +633,9 @@ BattleFrontier_BattlePyramidTop_Text_BrandonRemarkableHaveThis:
 # 317 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
 BattleFrontier_BattlePyramidTop_Text_BraveSymbolTookGoldenShine:
 # 318 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
-	.string "The Brave Symbol took on\n"
+	.string "The Brave Stamp was stamped\n"
 # 319 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
-	.string "a golden shine!$"
+	.string "again in gold!$"
 # 320 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"
 
 # 321 "data/maps/BattleFrontier_BattlePyramidTop/scripts.pory"

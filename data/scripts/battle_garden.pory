@@ -145,9 +145,10 @@ script BattleGarden_EventScript_NextBattle {
     setobjectxyperm(LOCALID_GARDEN_OPPONENT, 5, 1)
     special(HealPlayerParty)
     if (var(VAR_TEMP_2) == 2) { // ORCHID_GARDEN_GIVE_SYMBOL
+        callnative(OrchidFacility_BufferStamp)
         frontier_givesymbol
         playfanfare(MUS_OBTAIN_SYMBOL)
-        message(format("{PLAYER} received the Garden Symbol!"))
+        message(format("{PLAYER}'s Pokétopia Pass got the {STR_VAR_1}!"))
         waitmessage
         waitfanfare
         goto(BattleGarden_EventScript_SetOver)

@@ -275,19 +275,21 @@ BattleSpire_EventScript_Tycoon_1:
 	compare VAR_RESULT, 2
 	goto_if_eq BattleSpire_EventScript_Tycoon_5
 # 160 "data/scripts/battle_spire.pory"
-	frontier_givesymbol
+	callnative OrchidFacility_BufferStamp
 # 161 "data/scripts/battle_spire.pory"
-	playfanfare MUS_OBTAIN_SYMBOL
+	frontier_givesymbol
 # 162 "data/scripts/battle_spire.pory"
-	message BattleSpire_EventScript_Tycoon_Text_2
+	playfanfare MUS_OBTAIN_SYMBOL
 # 163 "data/scripts/battle_spire.pory"
-	waitmessage
+	message BattleSpire_EventScript_Tycoon_Text_2
 # 164 "data/scripts/battle_spire.pory"
-	waitfanfare
+	waitmessage
 # 165 "data/scripts/battle_spire.pory"
+	waitfanfare
+# 166 "data/scripts/battle_spire.pory"
 	msgbox BattleSpire_EventScript_Tycoon_Text_3
 BattleSpire_EventScript_Tycoon_4:
-# 167 "data/scripts/battle_spire.pory"
+# 168 "data/scripts/battle_spire.pory"
 	goto BattleSpire_EventScript_LeaveSpire
 	return
 
@@ -373,9 +375,10 @@ BattleSpire_EventScript_Tycoon_Text_1:
 	.string "There's nothing left to prove.$"
 
 BattleSpire_EventScript_Tycoon_Text_2:
-# 162 "data/scripts/battle_spire.pory"
-	.string "{PLAYER} received the Spire Symbol!$"
+# 163 "data/scripts/battle_spire.pory"
+	.string "{PLAYER}'s Pokétopia Pass got the\n"
+	.string "{STR_VAR_1}!$"
 
 BattleSpire_EventScript_Tycoon_Text_3:
-# 165 "data/scripts/battle_spire.pory"
+# 166 "data/scripts/battle_spire.pory"
 	.string "Climb again any time. I'll be waiting.$"

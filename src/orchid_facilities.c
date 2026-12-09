@@ -8,6 +8,7 @@
 #include "orchid_facilities.h"
 #include "pokemon.h"
 #include "random.h"
+#include "string_util.h"
 #include "constants/battle_ai.h"
 #include "constants/trainers.h"
 #include "constants/orchid_factory.h"
@@ -281,3 +282,28 @@ u64 OrchidFacility_GetAiFlags(void)
 }
 
 #include "data/battle_frontier/orchid_factory_mons.h"
+
+// ---------------------------------------------------------------- stamps
+// Facility symbols are passport stamps in the Pokétopia Pass: silver for beating the Brain, gold for a
+// rematch win. callnative before frontier_givesymbol: STR_VAR_1 = "silver Bloom Stamp" etc.
+static const u8 *const sStampNames[NUM_FRONTIER_FACILITIES] =
+{
+    [ORCHID_FACILITY_SPIRE]   = COMPOUND_STRING("Summit Stamp"),
+    [ORCHID_FACILITY_SPARE]   = COMPOUND_STRING("Stamp"),
+    [ORCHID_FACILITY_MARKET]  = COMPOUND_STRING("Spice Stamp"),
+    [ORCHID_FACILITY_CLUB]    = COMPOUND_STRING("Groove Stamp"),
+    [ORCHID_FACILITY_FACTORY] = COMPOUND_STRING("Knowledge Stamp"),
+    [ORCHID_FACILITY_GARDEN]  = COMPOUND_STRING("Bloom Stamp"),
+    [ORCHID_FACILITY_DUNGEON] = COMPOUND_STRING("Brave Stamp"),
+};
+
+void OrchidFacility_BufferStamp(void)
+{
+    u32 facility = VarGet(VAR_FRONTIER_FACILITY);
+    u8 *end;
+
+    if (facility >= NUM_FRONTIER_FACILITIES)
+        facility = ORCHID_FACILITY_SPARE;
+    end = StringCopy(gStringVar1, GetPlayerSymbolCountForFacility(facility) == 0 ? COMPOUND_STRING("silver ") : COMPOUND_STRING("gold "));
+    StringCopy(end, sStampNames[facility]);
+}

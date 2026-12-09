@@ -243,11 +243,11 @@ BattleClub_EventScript_NextBattle_9:
 	compare VAR_TEMP_2, 2
 	goto_if_eq BattleClub_EventScript_NextBattle_13
 BattleClub_EventScript_NextBattle_12:
-# 138 "data/scripts/battle_club.pory"
+# 139 "data/scripts/battle_club.pory"
 	compare VAR_TEMP_2, 1
 	goto_if_eq BattleClub_EventScript_NextBattle_16
 BattleClub_EventScript_NextBattle_15:
-# 141 "data/scripts/battle_club.pory"
+# 142 "data/scripts/battle_club.pory"
 	goto BattleClub_EventScript_NextBattle
 	return
 
@@ -268,70 +268,72 @@ BattleClub_EventScript_NextBattle_10:
 
 BattleClub_EventScript_NextBattle_13:
 # 131 "data/scripts/battle_club.pory"
-	frontier_givesymbol
+	callnative OrchidFacility_BufferStamp
 # 132 "data/scripts/battle_club.pory"
-	playfanfare MUS_OBTAIN_SYMBOL
+	frontier_givesymbol
 # 133 "data/scripts/battle_club.pory"
-	message BattleClub_EventScript_NextBattle_Text_4
+	playfanfare MUS_OBTAIN_SYMBOL
 # 134 "data/scripts/battle_club.pory"
-	waitmessage
+	message BattleClub_EventScript_NextBattle_Text_4
 # 135 "data/scripts/battle_club.pory"
-	waitfanfare
+	waitmessage
 # 136 "data/scripts/battle_club.pory"
+	waitfanfare
+# 137 "data/scripts/battle_club.pory"
 	goto BattleClub_EventScript_NightOver
 	goto BattleClub_EventScript_NextBattle_12
 
 BattleClub_EventScript_NextBattle_16:
-# 139 "data/scripts/battle_club.pory"
+# 140 "data/scripts/battle_club.pory"
 	goto BattleClub_EventScript_NightOver
 	goto BattleClub_EventScript_NextBattle_15
 
 
 BattleClub_EventScript_NightOver::
-# 145 "data/scripts/battle_club.pory"
-	callnative OrchidClub_GetStreak
 # 146 "data/scripts/battle_club.pory"
-	msgbox BattleClub_EventScript_NightOver_Text_0, MSGBOX_YESNO
+	callnative OrchidClub_GetStreak
 # 147 "data/scripts/battle_club.pory"
+	msgbox BattleClub_EventScript_NightOver_Text_0, MSGBOX_YESNO
+# 148 "data/scripts/battle_club.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq BattleClub_EventScript_NightOver_2
 BattleClub_EventScript_NightOver_1:
-# 151 "data/scripts/battle_club.pory"
+# 152 "data/scripts/battle_club.pory"
 	goto BattleClub_EventScript_Leave
 	return
 
 BattleClub_EventScript_NightOver_2:
-# 148 "data/scripts/battle_club.pory"
-	msgbox BattleClub_EventScript_NightOver_Text_1
 # 149 "data/scripts/battle_club.pory"
+	msgbox BattleClub_EventScript_NightOver_Text_1
+# 150 "data/scripts/battle_club.pory"
 	goto BattleClub_EventScript_NextBattle
 	goto BattleClub_EventScript_NightOver_1
 
 
 BattleClub_EventScript_Lost::
-# 155 "data/scripts/battle_club.pory"
-	callnative OrchidClub_GetStreak
 # 156 "data/scripts/battle_club.pory"
-	msgbox BattleClub_EventScript_Lost_Text_0
+	callnative OrchidClub_GetStreak
 # 157 "data/scripts/battle_club.pory"
+	msgbox BattleClub_EventScript_Lost_Text_0
+# 158 "data/scripts/battle_club.pory"
 	goto BattleClub_EventScript_Leave
 	return
 
 
 BattleClub_EventScript_Leave::
-# 161 "data/scripts/battle_club.pory"
-	closemessage
 # 162 "data/scripts/battle_club.pory"
-	special LoadPlayerParty
+	closemessage
 # 163 "data/scripts/battle_club.pory"
-	special HealPlayerParty
+	special LoadPlayerParty
 # 164 "data/scripts/battle_club.pory"
-	callnative OrchidClub_EndRun
+	special HealPlayerParty
 # 165 "data/scripts/battle_club.pory"
-	warp MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY, 7, 9
+	callnative OrchidClub_EndRun
 # 166 "data/scripts/battle_club.pory"
-	waitstate
+	warp MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY, 7, 9
 # 167 "data/scripts/battle_club.pory"
+	waitstate
+# 168 "data/scripts/battle_club.pory"
 	releaseall
 	end
 
@@ -398,23 +400,24 @@ BattleClub_EventScript_NextBattle_Text_3:
 	.string "the main act!$"
 
 BattleClub_EventScript_NextBattle_Text_4:
-# 133 "data/scripts/battle_club.pory"
-	.string "{PLAYER} received the Club Symbol!$"
+# 134 "data/scripts/battle_club.pory"
+	.string "{PLAYER}'s Pokétopia Pass got the\n"
+	.string "{STR_VAR_1}!$"
 
 BattleClub_EventScript_NightOver_Text_0:
-# 146 "data/scripts/battle_club.pory"
+# 147 "data/scripts/battle_club.pory"
 	.string "DJ: That's last call! Wins in a row:\n"
 	.string "{STR_VAR_1}. We open again tomorrow\l"
 	.string "night. Keep dancing?$"
 
 BattleClub_EventScript_NightOver_Text_1:
-# 148 "data/scripts/battle_club.pory"
+# 149 "data/scripts/battle_club.pory"
 	.string "DJ: The sun comes up, the sun goes\n"
 	.string "down, and the doors open again. Welcome\l"
 	.string "back!$"
 
 BattleClub_EventScript_Lost_Text_0:
-# 156 "data/scripts/battle_club.pory"
+# 157 "data/scripts/battle_club.pory"
 	.string "DJ: That's the end of your night! Wins\n"
 	.string "in a row: {STR_VAR_1}. Come back and\l"
 	.string "dance again soon!$"

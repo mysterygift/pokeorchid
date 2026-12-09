@@ -10,6 +10,7 @@
 #include "orchid_garden.h"
 #include "orchid_dungeon.h"
 #include "orchid_market.h"
+#include "string_util.h"
 #include "frontier_util.h"
 #include "constants/frontier_util.h"
 #include "safari_zone.h"
@@ -828,4 +829,21 @@ TEST("Orchid Market: serving the dish ends the set; the Head Chef gives the symb
     EXPECT_EQ(OrchidMarket_GetSet(), 3);
     memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts));
     OrchidMarket_EndRun();
+}
+
+TEST("Orchid facilities: symbols are named as silver and gold Pokétopia Pass stamps")
+{
+    VarSet(VAR_FRONTIER_FACILITY, ORCHID_FACILITY_GARDEN);
+    FlagClear(FLAG_SYS_GARDEN_SILVER);
+    FlagClear(FLAG_SYS_GARDEN_GOLD);
+    OrchidFacility_BufferStamp();
+    EXPECT_EQ(StringCompare(gStringVar1, COMPOUND_STRING("silver Bloom Stamp")), 0);
+    FlagSet(FLAG_SYS_GARDEN_SILVER);
+    OrchidFacility_BufferStamp();
+    EXPECT_EQ(StringCompare(gStringVar1, COMPOUND_STRING("gold Bloom Stamp")), 0);
+    VarSet(VAR_FRONTIER_FACILITY, ORCHID_FACILITY_MARKET);
+    FlagClear(FLAG_SYS_MARKET_SILVER);
+    FlagClear(FLAG_SYS_MARKET_GOLD);
+    OrchidFacility_BufferStamp();
+    EXPECT_EQ(StringCompare(gStringVar1, COMPOUND_STRING("silver Spice Stamp")), 0);
 }

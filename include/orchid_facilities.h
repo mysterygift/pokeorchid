@@ -26,6 +26,9 @@ void OrchidFacility_ClearFlatParty(void);
 bool32 OrchidFacility_IsFlatPartyActive(void);
 struct Pokemon *OrchidFacility_UnflattenForSave(struct Pokemon *mon, struct Pokemon *scratch);
 
+// Stamps (facility symbols): STR_VAR_1 = "silver Bloom Stamp" / "gold ...". callnative before frontier_givesymbol.
+void OrchidFacility_BufferStamp(void);
+
 // Difficulty
 enum OrchidFacilityBand OrchidFacility_GetBand(void);
 u64 OrchidFacility_GetAiFlags(void);

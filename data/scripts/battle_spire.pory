@@ -157,9 +157,10 @@ script BattleSpire_EventScript_Tycoon {
     if (var(VAR_RESULT) == 2) {
         msgbox(format("You've conquered the Spire again. There's nothing left to prove."))
     } else {
+        callnative(OrchidFacility_BufferStamp)
         frontier_givesymbol
         playfanfare(MUS_OBTAIN_SYMBOL)
-        message(format("{PLAYER} received the Spire Symbol!"))
+        message(format("{PLAYER}'s Pokétopia Pass got the {STR_VAR_1}!"))
         waitmessage
         waitfanfare
         msgbox(format("Climb again any time. I'll be waiting."))
