@@ -730,6 +730,9 @@ enum StringID
     STRINGID_THICKSMOGLINGERS,
     STRINGID_THICKSMOGCLEARED,
     STRINGID_PKMNPOISONEDBYSMOG,
+    STRINGID_CLUBVIBE, // Orchid: Battle Club vibe boost
+    STRINGID_DUNGEONRELIC, // Orchid: Battle Dungeon relics and curses
+    STRINGID_MARKETMEAL, // Orchid: Battle Market snacks and the served dish
     STRINGID_COUNT
 };
 

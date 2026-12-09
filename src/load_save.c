@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_facilities.h"
 #include "malloc.h"
 #include "berry_powder.h"
 #include "fake_rtc.h"
@@ -183,6 +184,7 @@ void LoadPlayerParty(void)
     int i;
 
     gPartiesCount[B_TRAINER_PLAYER] = *GetSavedPlayerPartyCount();
+    OrchidFacility_ClearFlatParty(); // the save always holds real levels
 
     for (i = 0; i < PARTY_SIZE; i++)
     {

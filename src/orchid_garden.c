@@ -1,0 +1,241 @@
+// Battle Garden: catch a team with Safari Balls, then beat 7 elite trainers with it. Runs in the Battle
+// Pike's slot (ORCHID_FACILITY_GARDEN == FRONTIER_FACILITY_PIKE). Your own party waits at the counter
+// (SavePlayerParty) and every set starts from an empty party: no loaners, even below three.
+//   run.progress = court battles won this run; set = progress / 7
+//   run.data[GARDEN_PHASE] = catching or battling
+// Catch phase: Safari rules on BattleGarden_Field. Every wild Pokémon is a full set from the Orchid
+// competitive pool (gOrchidFactoryMons), at the flat level, so whatever you catch is ready to battle.
+// Each set's beds are drawn from the run seed: tiers 1-2 in the outer beds, tiers 3-4 inside the hedge.
+// Battle phase: frontier trainers with tier 3-4 teams on BattleGarden_Court; the Head Gardener (the
+// Pike's Brain slot) closes sets 3 and 7.
+#include "global.h"
+#include "battle.h"
+#include "battle_frontier.h"
+#include "battle_setup.h"
+#include "event_data.h"
+#include "event_scripts.h"
+#include "frontier_util.h"
+#include "orchid_facilities.h"
+#include "orchid_garden.h"
+#include "pokemon.h"
+#include "random.h"
+#include "safari_zone.h"
+#include "string_util.h"
+#include "constants/battle_frontier.h"
+#include "constants/orchid_factory.h"
+#include "constants/trainers.h"
+
+enum
+{
+    GARDEN_PHASE,
+};
+
+enum
+{
+    PHASE_NONE,
+    PHASE_CATCH,
+    PHASE_BATTLE,
+};
+
+#define GARDEN_KEY_BED     0x4742 // 'GB'
+#define GARDEN_KEY_TRAINER 0x4754 // 'GT'
+#define GARDEN_KEY_MON     0x474D // 'GM'
+
+extern const u8 BattleGarden_EventScript_CatchOver[];
+extern const u8 BattleGarden_EventScript_RetirePrompt[];
+
+static u32 CurrentSet(void)
+{
+    return gSaveBlock3Ptr->facilityRun.progress / ORCHID_GARDEN_BATTLES_PER_SET;
+}
+
+static u32 NextBattle(void)
+{
+    return gSaveBlock3Ptr->facilityRun.progress + 1;
+}
+
+bool32 OrchidGarden_IsCatchPhase(void)
+{
+    return OrchidFacility_IsRunActive(ORCHID_FACILITY_GARDEN)
+        && gSaveBlock3Ptr->facilityRun.data[GARDEN_PHASE] == PHASE_CATCH;
+}
+
+bool32 OrchidGarden_IsBattlePhase(void)
+{
+    return OrchidFacility_IsRunActive(ORCHID_FACILITY_GARDEN)
+        && gSaveBlock3Ptr->facilityRun.data[GARDEN_PHASE] == PHASE_BATTLE
+        && VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_PIKE;
+}
+
+// The set (index into gOrchidFactoryMons) living in one slot of this set's outer or inner beds.
+// Slots are distinct within a bed (a shuffle of the bed's tiers, keyed by the set number).
+u16 OrchidGarden_GetBedSet(bool32 inner, u32 slot)
+{
+    u32 first = inner ? ORCHID_FACTORY_TIER3_FIRST : ORCHID_FACTORY_TIER1_FIRST;
+    u32 last = inner ? ORCHID_FACTORY_TIER4_LAST : ORCHID_FACTORY_TIER2_LAST;
+    u32 key = GARDEN_KEY_BED + (CurrentSet() << 4) + (inner ? 8 : 0);
+
+    return first + OrchidFacility_PermutedIndex(slot, last - first + 1, key);
+}
+
+// CreateWildMon hook during the catch phase: pick a slot of the bed the player is standing in
+void OrchidGarden_CreateWildMon(void)
+{
+    bool32 inner = gSaveBlock1Ptr->pos.y <= ORCHID_GARDEN_INNER_MAX_Y;
+    u32 slot = Random() % (inner ? ORCHID_GARDEN_INNER_SLOTS : ORCHID_GARDEN_OUTER_SLOTS);
+    const struct TrainerMon *set = &gOrchidFactoryMons[OrchidGarden_GetBedSet(inner, slot)];
+    u32 level = OrchidFacility_GetFlatLevel(gSaveBlock3Ptr->facilityRun.lvlMode);
+
+    ZeroEnemyPartyMons();
+    CreateFacilityMon(set, level, 16 + Random() % 16, READ_OTID_FROM_SAVE, 0, &gParties[B_TRAINER_OPPONENT_A][0]);
+}
+
+u16 OrchidGarden_GetOpponent(u32 battle)
+{
+    u32 challenge = min(3 + (battle - 1) / ORCHID_GARDEN_BATTLES_PER_SET, 7u);
+
+    if (battle == ORCHID_GARDEN_SILVER_BATTLE || battle == ORCHID_GARDEN_GOLD_BATTLE)
+        return TRAINER_FRONTIER_BRAIN;
+    return GetScaledFrontierTrainerIdFromRoll(challenge, TRUE, OrchidFacility_Hash(GARDEN_KEY_TRAINER + battle));
+}
+
+// FillFrontierTrainerParty hook: elites bring three tier 3-4 sets (tier 4 only at Lv 100)
+void OrchidGarden_FillOpponentParty(u32 monCount)
+{
+    u32 battle = NextBattle();
+    u32 first = gSaveBlock3Ptr->facilityRun.lvlMode == FRONTIER_LVL_50 ? ORCHID_FACTORY_TIER3_FIRST : ORCHID_FACTORY_TIER4_FIRST;
+    u32 size = ORCHID_FACTORY_TIER4_LAST - first + 1;
+    u32 start = OrchidFacility_RandRange(GARDEN_KEY_MON + battle, size);
+    u32 level = SetFacilityPtrsGetLevel();
+    u32 otId = Random32();
+    u16 chosen[MAX_FRONTIER_PARTY_SIZE];
+    u32 i, j, n = 0;
+
+    for (i = 0; i < size && n < monCount; i++)
+    {
+        const struct TrainerMon *mon = &gOrchidFactoryMons[first + (start + i * 7) % size];
+        for (j = 0; j < n; j++)
+        {
+            const struct TrainerMon *other = &gOrchidFactoryMons[chosen[j]];
+            if (other->species == mon->species || (mon->heldItem != ITEM_NONE && other->heldItem == mon->heldItem))
+                break;
+        }
+        if (j != n)
+            continue;
+        chosen[n] = mon - gOrchidFactoryMons;
+        CreateFacilityMon(mon, level, MAX_PER_STAT_IVS, otId, 0, &gParties[B_TRAINER_OPPONENT_A][n]);
+        n++;
+    }
+}
+
+bool32 OrchidGarden_IsCatchOver(void)
+{
+    return gNumSafariBalls == 0 || CalculatePlayerPartyCount() >= PARTY_SIZE;
+}
+
+// Safari hooks (safari_zone.c): NULL outside the Garden, so the Safari Zone's own scripts run
+const u8 *OrchidGarden_GetSafariEndScript(bool32 retire)
+{
+    if (!OrchidGarden_IsCatchPhase())
+        return NULL;
+    return retire ? BattleGarden_EventScript_RetirePrompt : BattleGarden_EventScript_CatchOver;
+}
+
+// ---- callnatives ----
+
+void OrchidGarden_StartRun(void)
+{
+    OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, gSaveBlock2Ptr->frontier.lvlMode);
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PIKE);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    gSaveBlock2Ptr->frontier.curChallengeBattleNum = 0;
+    OrchidGarden_StartCatchPhase();
+}
+
+// Empties the party and hands out the Safari Balls. The real party is already saved.
+void OrchidGarden_StartCatchPhase(void)
+{
+    ZeroPlayerPartyMons();
+    gPartiesCount[B_TRAINER_PLAYER] = 0;
+    gSaveBlock3Ptr->facilityRun.data[GARDEN_PHASE] = PHASE_CATCH;
+    SetSafariZoneFlag();
+    gNumSafariBalls = ORCHID_GARDEN_SAFARI_BALLS;
+    gSafariZoneStepCounter = ORCHID_GARDEN_STEPS;
+}
+
+// STR_VAR_1 = Pokémon caught, STR_VAR_2 = Safari Balls left
+void OrchidGarden_GetCatchStatus(void)
+{
+    ConvertIntToDecimalStringN(gStringVar1, CalculatePlayerPartyCount(), STR_CONV_MODE_LEFT_ALIGN, 1);
+    ConvertIntToDecimalStringN(gStringVar2, gNumSafariBalls, STR_CONV_MODE_LEFT_ALIGN, 2);
+}
+
+// VAR_RESULT = Pokémon caught (also STR_VAR_1). The catch is healed and flattened for the court.
+void OrchidGarden_EndCatchPhase(void)
+{
+    u32 count = CalculatePlayerPartyCount();
+
+    ResetSafariZoneFlag();
+    gNumSafariBalls = 0;
+    gSafariZoneStepCounter = 0;
+    gSaveBlock3Ptr->facilityRun.data[GARDEN_PHASE] = PHASE_BATTLE;
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PIKE);
+    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 1);
+    gSpecialVar_Result = count;
+}
+
+// Before each court battle: opponent + sprite (VAR_OBJ_GFX_ID_0), STR_VAR_1 = battle of the set,
+// STR_VAR_2 = set number. VAR_RESULT = TRUE when the Head Gardener is up.
+void OrchidGarden_PrepareBattle(void)
+{
+    u32 battle = NextBattle();
+    u32 inSet = (battle - 1) % ORCHID_GARDEN_BATTLES_PER_SET;
+
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PIKE);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    gSaveBlock2Ptr->frontier.curChallengeBattleNum = inSet;
+    SetFacilityPtrsGetLevel();
+    TRAINER_BATTLE_PARAM.opponentA = OrchidGarden_GetOpponent(battle);
+    if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_FRONTIER_BRAIN)
+        SetFrontierBrainObjEventGfx(FRONTIER_FACILITY_PIKE);
+    else
+        SetBattleFacilityTrainerGfxId(TRAINER_BATTLE_PARAM.opponentA, 0);
+    ConvertIntToDecimalStringN(gStringVar1, inSet + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    ConvertIntToDecimalStringN(gStringVar2, CurrentSet() + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = TRAINER_BATTLE_PARAM.opponentA == TRAINER_FRONTIER_BRAIN;
+}
+
+// After a court win. VAR_RESULT = ORCHID_GARDEN_NEXT_BATTLE, _SET_OVER or _GIVE_SYMBOL.
+// The record (pikeRecordStreaks) counts whole sets.
+void OrchidGarden_WinBattle(void)
+{
+    u32 battle = NextBattle();
+    struct OrchidFacilityRun *run = &gSaveBlock3Ptr->facilityRun;
+
+    run->progress++;
+    if (gSaveBlock2Ptr->frontier.pikeRecordStreaks[run->lvlMode] < CurrentSet())
+        gSaveBlock2Ptr->frontier.pikeRecordStreaks[run->lvlMode] = CurrentSet();
+    if (battle == ORCHID_GARDEN_SILVER_BATTLE && !FlagGet(FLAG_SYS_GARDEN_SILVER))
+        gSpecialVar_Result = ORCHID_GARDEN_GIVE_SYMBOL;
+    else if (battle == ORCHID_GARDEN_GOLD_BATTLE && !FlagGet(FLAG_SYS_GARDEN_GOLD))
+        gSpecialVar_Result = ORCHID_GARDEN_GIVE_SYMBOL;
+    else if (run->progress % ORCHID_GARDEN_BATTLES_PER_SET == 0)
+        gSpecialVar_Result = ORCHID_GARDEN_SET_OVER;
+    else
+        gSpecialVar_Result = ORCHID_GARDEN_NEXT_BATTLE;
+}
+
+// STR_VAR_1 = sets cleared this run, VAR_RESULT = the same
+void OrchidGarden_GetSets(void)
+{
+    ConvertIntToDecimalStringN(gStringVar1, CurrentSet(), STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = CurrentSet();
+}
+
+void OrchidGarden_EndRun(void)
+{
+    ResetSafariZoneFlag();
+    gNumSafariBalls = 0;
+    gSafariZoneStepCounter = 0;
+    OrchidFacility_EndRun();
+}

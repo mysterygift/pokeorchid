@@ -177,1286 +177,1296 @@ BattleFrontier_BattlePyramidFloor_EventScript_SetLightRadius::
 # 89 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 BattlePyramid_WarpToNextFloor::
 # 90 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	call BattleFrontier_EventScript_IncrementWinStreak
+	callnative OrchidDungeon_IsActiveScript
 # 91 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	frontier_get FRONTIER_DATA_BATTLE_NUM  @ Floor number
+	goto_if_eq VAR_RESULT, TRUE, BattleDungeon_EventScript_Stairs
 # 92 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	addvar VAR_RESULT, 1
+	call BattleFrontier_EventScript_IncrementWinStreak
 # 93 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
+	frontier_get FRONTIER_DATA_BATTLE_NUM  @ Floor number
 # 94 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	goto_if_eq VAR_RESULT, 7, BattlePyramid_WarpToTop
+	addvar VAR_RESULT, 1
 # 95 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	pyramid_seedfloor
+	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
 # 96 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 0
+	goto_if_eq VAR_RESULT, 7, BattlePyramid_WarpToTop
 # 97 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	setvar VAR_RESULT, 0
+	pyramid_seedfloor
 # 98 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR, 1, 1
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 0
 # 99 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	waitstate
+	setvar VAR_RESULT, 0
 # 100 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	end
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR, 1, 1
 # 101 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 102 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_WarpToTop::
-# 103 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP, 17, 17
-# 104 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	waitstate
+# 102 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	end
+# 103 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 104 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_WarpToTop::
 # 105 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	end
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP, 17, 17
 # 106 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	waitstate
 # 107 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_TrainerBattle::
+	end
 # 108 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	facilitytrainerbattle FACILITY_BATTLE_PYRAMID
+
 # 109 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	pyramid_showhint
+BattlePyramid_TrainerBattle::
 # 110 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	waitmessage
+	facilitytrainerbattle FACILITY_BATTLE_PYRAMID
 # 111 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	waitbuttonpress
+	pyramid_showhint
 # 112 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	closemessage
+	waitmessage
 # 113 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	releaseall
+	waitbuttonpress
 # 114 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	end
+	call BattleDungeon_EventScript_AfterTrainerBattle
 # 115 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	closemessage
 # 116 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_FindItemBall::
+	releaseall
 # 117 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	pyramid_setitem
-# 118 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	callstd STD_FIND_ITEM
-# 119 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	goto_if_eq VAR_0x8007, 0, BattlePyramid_FindItemBallEnd
-# 120 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	pyramid_hideitem
-# 121 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_FindItemBallEnd::
-# 122 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	end
+# 118 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 119 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_FindItemBall::
+# 120 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	callnative OrchidDungeon_TryCurse
+# 121 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	goto_if_eq VAR_RESULT, TRUE, BattleDungeon_EventScript_CursedBall
+# 122 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	pyramid_setitem
 # 123 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	callstd STD_FIND_ITEM
 # 124 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Retire::
+	goto_if_eq VAR_0x8007, 0, BattlePyramid_FindItemBallEnd
 # 125 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	goto BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+	pyramid_hideitem
 # 126 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_FindItemBallEnd::
 # 127 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-@ Also used by Trainer Hill
+	end
 # 128 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattleFacility_TrainerBattle_PlaceholderText:
-# 129 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "This is a sample message.$"
-# 130 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
+# 129 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Retire::
+# 130 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	goto BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
 # 131 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-gText_BattlePyramidConfirmRest::
+
 # 132 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Your BATTLE PYRAMID quest will be\n"
+@ Also used by Trainer Hill
 # 133 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "saved so that you may quit for now.\l"
+BattleFacility_TrainerBattle_PlaceholderText:
 # 134 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Is that okay?$"
+	.string "This is a sample message.$"
 # 135 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 136 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-gText_BattlePyramidConfirmRetire::
+gText_BattlePyramidConfirmRest::
 # 137 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Are you sure you want to quit your\n"
+	.string "Your BATTLE PYRAMID quest will be\n"
 # 138 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "PYRAMID quest?$"
+	.string "saved so that you may quit for now.\l"
 # 139 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "Is that okay?$"
 # 140 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintUp1::
+
 # 141 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "This floor's exit is in\n"
+gText_BattlePyramidConfirmRetire::
 # 142 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "that direction: {UP_ARROW}$"
+	.string "Are you sure you want to quit your\n"
 # 143 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "PYRAMID quest?$"
 # 144 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintLeft1::
+
 # 145 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "This floor's exit is in\n"
+BattlePyramid_Text_ExitHintUp1::
 # 146 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "that direction: {LEFT_ARROW}$"
+	.string "This floor's exit is in\n"
 # 147 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "that direction: {UP_ARROW}$"
 # 148 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintRight1::
+
 # 149 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "This floor's exit is in\n"
+BattlePyramid_Text_ExitHintLeft1::
 # 150 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "that direction: {RIGHT_ARROW}$"
-# 151 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 152 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintDown1::
-# 153 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "This floor's exit is in\n"
+# 151 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "that direction: {LEFT_ARROW}$"
+# 152 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 153 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintRight1::
 # 154 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "that direction: {DOWN_ARROW}$"
+	.string "This floor's exit is in\n"
 # 155 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "that direction: {RIGHT_ARROW}$"
 # 156 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintUp2::
+
 # 157 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit on this floor is in\n"
+BattlePyramid_Text_ExitHintDown1::
 # 158 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the {UP_ARROW} direction.$"
+	.string "This floor's exit is in\n"
 # 159 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "that direction: {DOWN_ARROW}$"
 # 160 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintLeft2::
+
 # 161 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit on this floor is in\n"
+BattlePyramid_Text_ExitHintUp2::
 # 162 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the {LEFT_ARROW} direction.$"
+	.string "The exit on this floor is in\n"
 # 163 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 164 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintRight2::
-# 165 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit on this floor is in\n"
-# 166 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the {RIGHT_ARROW} direction.$"
-# 167 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 168 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintDown2::
-# 169 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit on this floor is in\n"
-# 170 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the {DOWN_ARROW} direction.$"
-# 171 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 172 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintUp3::
-# 173 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit is over\n"
-# 174 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "that {UP_ARROW} way.$"
-# 175 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 176 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintLeft3::
-# 177 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit is over\n"
-# 178 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "that {LEFT_ARROW} way.$"
-# 179 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 180 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintRight3::
-# 181 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit is over\n"
-# 182 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "that {RIGHT_ARROW} way.$"
-# 183 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 184 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintDown3::
-# 185 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit is over\n"
-# 186 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "that {DOWN_ARROW} way.$"
-# 187 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 188 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintUp4::
-# 189 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor, the exit is somewhere\n"
-# 190 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "in the {UP_ARROW} direction.$"
-# 191 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 192 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintLeft4::
-# 193 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor, the exit is somewhere\n"
-# 194 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "in the {LEFT_ARROW} direction.$"
-# 195 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 196 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintRight4::
-# 197 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor, the exit is somewhere\n"
-# 198 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "in the {RIGHT_ARROW} direction.$"
-# 199 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 200 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintDown4::
-# 201 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor, the exit is somewhere\n"
-# 202 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "in the {DOWN_ARROW} direction.$"
-# 203 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 204 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintUp5::
-# 205 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit?\n"
-# 206 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "It's that {UP_ARROW} way.$"
-# 207 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 208 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintLeft5::
-# 209 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit?\n"
-# 210 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "It's that {LEFT_ARROW} way.$"
-# 211 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 212 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintRight5::
-# 213 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit?\n"
-# 214 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "It's that {RIGHT_ARROW} way.$"
-# 215 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 216 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintDown5::
-# 217 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit?\n"
-# 218 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "It's that {DOWN_ARROW} way.$"
-# 219 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 220 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintUp6::
-# 221 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit happens to be in\n"
-# 222 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "the {UP_ARROW} direction.$"
-# 223 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 164 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
-# 224 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintLeft6::
-# 225 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit happens to be in\n"
-# 226 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 165 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintLeft2::
+# 166 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit on this floor is in\n"
+# 167 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "the {LEFT_ARROW} direction.$"
-# 227 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 168 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
-# 228 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintRight6::
-# 229 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit happens to be in\n"
-# 230 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 169 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintRight2::
+# 170 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit on this floor is in\n"
+# 171 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "the {RIGHT_ARROW} direction.$"
-# 231 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 172 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
-# 232 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ExitHintDown6::
-# 233 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "The exit happens to be in\n"
-# 234 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 173 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintDown2::
+# 174 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit on this floor is in\n"
+# 175 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "the {DOWN_ARROW} direction.$"
-# 235 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 176 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
+# 177 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintUp3::
+# 178 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit is over\n"
+# 179 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "that {UP_ARROW} way.$"
+# 180 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 181 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintLeft3::
+# 182 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit is over\n"
+# 183 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "that {LEFT_ARROW} way.$"
+# 184 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 185 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintRight3::
+# 186 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit is over\n"
+# 187 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "that {RIGHT_ARROW} way.$"
+# 188 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 189 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintDown3::
+# 190 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit is over\n"
+# 191 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "that {DOWN_ARROW} way.$"
+# 192 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 193 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintUp4::
+# 194 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "On this floor, the exit is somewhere\n"
+# 195 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "in the {UP_ARROW} direction.$"
+# 196 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 197 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintLeft4::
+# 198 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "On this floor, the exit is somewhere\n"
+# 199 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "in the {LEFT_ARROW} direction.$"
+# 200 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 201 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintRight4::
+# 202 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "On this floor, the exit is somewhere\n"
+# 203 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "in the {RIGHT_ARROW} direction.$"
+# 204 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 205 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintDown4::
+# 206 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "On this floor, the exit is somewhere\n"
+# 207 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "in the {DOWN_ARROW} direction.$"
+# 208 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 209 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintUp5::
+# 210 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit?\n"
+# 211 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "It's that {UP_ARROW} way.$"
+# 212 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 213 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintLeft5::
+# 214 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit?\n"
+# 215 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "It's that {LEFT_ARROW} way.$"
+# 216 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 217 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintRight5::
+# 218 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit?\n"
+# 219 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "It's that {RIGHT_ARROW} way.$"
+# 220 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 221 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintDown5::
+# 222 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit?\n"
+# 223 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "It's that {DOWN_ARROW} way.$"
+# 224 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 225 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintUp6::
+# 226 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit happens to be in\n"
+# 227 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "the {UP_ARROW} direction.$"
+# 228 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 229 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintLeft6::
+# 230 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit happens to be in\n"
+# 231 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "the {LEFT_ARROW} direction.$"
+# 232 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 233 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ExitHintRight6::
+# 234 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "The exit happens to be in\n"
+# 235 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "the {RIGHT_ARROW} direction.$"
 # 236 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_EightItemsRemaining1::
+
 # 237 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Are you looking for items?\p"
+BattlePyramid_Text_ExitHintDown6::
 # 238 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are eight items left to\n"
+	.string "The exit happens to be in\n"
 # 239 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "be found.$"
+	.string "the {DOWN_ARROW} direction.$"
 # 240 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 241 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenItemsRemaining1::
+BattlePyramid_Text_EightItemsRemaining1::
 # 242 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Are you looking for items?\p"
 # 243 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are seven items left to\n"
+	.string "There are eight items left to\n"
 # 244 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "be found.$"
 # 245 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 246 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixItemsRemaining1::
+BattlePyramid_Text_SevenItemsRemaining1::
 # 247 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Are you looking for items?\p"
 # 248 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are six items left to\n"
+	.string "There are seven items left to\n"
 # 249 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "be found.$"
 # 250 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 251 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveItemsRemaining1::
+BattlePyramid_Text_SixItemsRemaining1::
 # 252 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Are you looking for items?\p"
 # 253 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are five items left to\n"
+	.string "There are six items left to\n"
 # 254 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "be found.$"
 # 255 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 256 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourItemsRemaining1::
+BattlePyramid_Text_FiveItemsRemaining1::
 # 257 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Are you looking for items?\p"
 # 258 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are four items left to\n"
+	.string "There are five items left to\n"
 # 259 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "be found.$"
 # 260 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 261 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeItemsRemaining1::
+BattlePyramid_Text_FourItemsRemaining1::
 # 262 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Are you looking for items?\p"
 # 263 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are three items left to\n"
+	.string "There are four items left to\n"
 # 264 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "be found.$"
 # 265 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 266 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoItemsRemaining1::
+BattlePyramid_Text_ThreeItemsRemaining1::
 # 267 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Are you looking for items?\p"
 # 268 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are two items left to\n"
+	.string "There are three items left to\n"
 # 269 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "be found.$"
 # 270 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 271 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneItemRemaining1::
+BattlePyramid_Text_TwoItemsRemaining1::
 # 272 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Are you looking for items?\p"
 # 273 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There is one item left to\n"
+	.string "There are two items left to\n"
 # 274 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "be found.$"
 # 275 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 276 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroItemsRemaining1::
+BattlePyramid_Text_OneItemRemaining1::
 # 277 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Are you looking for items?\p"
 # 278 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There isn't anything left to\n"
+	.string "There is one item left to\n"
 # 279 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "be found!$"
+	.string "be found.$"
 # 280 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 281 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_EightItemsRemaining2::
+BattlePyramid_Text_ZeroItemsRemaining1::
 # 282 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Because you won, I'll tell you\n"
+	.string "Are you looking for items?\p"
 # 283 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a little secret!\p"
+	.string "There isn't anything left to\n"
 # 284 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are eight items\n"
+	.string "be found!$"
 # 285 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "lying around here.$"
+
 # 286 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_EightItemsRemaining2::
 # 287 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenItemsRemaining2::
+	.string "Because you won, I'll tell you\n"
 # 288 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Because you won, I'll tell you\n"
+	.string "a little secret!\p"
 # 289 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a little secret!\p"
+	.string "There are eight items\n"
 # 290 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are seven items left\n"
+	.string "lying around here.$"
 # 291 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "lying around here.$"
+
 # 292 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_SevenItemsRemaining2::
 # 293 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixItemsRemaining2::
+	.string "Because you won, I'll tell you\n"
 # 294 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Because you won, I'll tell you\n"
+	.string "a little secret!\p"
 # 295 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a little secret!\p"
+	.string "There are seven items left\n"
 # 296 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are six items left\n"
+	.string "lying around here.$"
 # 297 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "lying around here.$"
+
 # 298 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_SixItemsRemaining2::
 # 299 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveItemsRemaining2::
+	.string "Because you won, I'll tell you\n"
 # 300 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Because you won, I'll tell you\n"
+	.string "a little secret!\p"
 # 301 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a little secret!\p"
+	.string "There are six items left\n"
 # 302 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are five items left\n"
+	.string "lying around here.$"
 # 303 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "lying around here.$"
+
 # 304 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_FiveItemsRemaining2::
 # 305 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourItemsRemaining2::
+	.string "Because you won, I'll tell you\n"
 # 306 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Because you won, I'll tell you\n"
+	.string "a little secret!\p"
 # 307 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a little secret!\p"
+	.string "There are five items left\n"
 # 308 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are four items left\n"
+	.string "lying around here.$"
 # 309 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "lying around here.$"
+
 # 310 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_FourItemsRemaining2::
 # 311 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeItemsRemaining2::
+	.string "Because you won, I'll tell you\n"
 # 312 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Because you won, I'll tell you\n"
+	.string "a little secret!\p"
 # 313 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a little secret!\p"
+	.string "There are four items left\n"
 # 314 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are three items left\n"
+	.string "lying around here.$"
 # 315 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "lying around here.$"
+
 # 316 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_ThreeItemsRemaining2::
 # 317 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoItemsRemaining2::
+	.string "Because you won, I'll tell you\n"
 # 318 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Because you won, I'll tell you\n"
+	.string "a little secret!\p"
 # 319 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a little secret!\p"
+	.string "There are three items left\n"
 # 320 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are two items left\n"
+	.string "lying around here.$"
 # 321 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "lying around here.$"
+
 # 322 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_TwoItemsRemaining2::
 # 323 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneItemRemaining2::
+	.string "Because you won, I'll tell you\n"
 # 324 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Because you won, I'll tell you\n"
+	.string "a little secret!\p"
 # 325 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a little secret!\p"
+	.string "There are two items left\n"
 # 326 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There is just one item\n"
+	.string "lying around here.$"
 # 327 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "lying around here.$"
+
 # 328 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_OneItemRemaining2::
 # 329 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroItemsRemaining2::
-# 330 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Because you won, I'll tell you\n"
-# 331 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 330 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "a little secret!\p"
+# 331 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "There is just one item\n"
 # 332 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There isn't anything left\n"
-# 333 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "lying around here.$"
-# 334 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 333 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
+# 334 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ZeroItemsRemaining2::
 # 335 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_EightItemsRemaining3::
+	.string "Because you won, I'll tell you\n"
 # 336 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "How's your stock of items holding up?\p"
+	.string "a little secret!\p"
 # 337 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I reckon there are eight items left\n"
+	.string "There isn't anything left\n"
 # 338 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "waiting to be found on this floor.$"
+	.string "lying around here.$"
 # 339 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 340 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenItemsRemaining3::
+BattlePyramid_Text_EightItemsRemaining3::
 # 341 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "How's your stock of items holding up?\p"
 # 342 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I reckon there are seven items left\n"
+	.string "I reckon there are eight items left\n"
 # 343 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "waiting to be found on this floor.$"
 # 344 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 345 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixItemsRemaining3::
+BattlePyramid_Text_SevenItemsRemaining3::
 # 346 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "How's your stock of items holding up?\p"
 # 347 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I reckon there are six items left\n"
+	.string "I reckon there are seven items left\n"
 # 348 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "waiting to be found on this floor.$"
 # 349 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 350 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveItemsRemaining3::
+BattlePyramid_Text_SixItemsRemaining3::
 # 351 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "How's your stock of items holding up?\p"
 # 352 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I reckon there are five items left\n"
+	.string "I reckon there are six items left\n"
 # 353 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "waiting to be found on this floor.$"
 # 354 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 355 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourItemsRemaining3::
+BattlePyramid_Text_FiveItemsRemaining3::
 # 356 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "How's your stock of items holding up?\p"
 # 357 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I reckon there are four items left\n"
+	.string "I reckon there are five items left\n"
 # 358 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "waiting to be found on this floor.$"
 # 359 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 360 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeItemsRemaining3::
+BattlePyramid_Text_FourItemsRemaining3::
 # 361 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "How's your stock of items holding up?\p"
 # 362 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I reckon there are three items left\n"
+	.string "I reckon there are four items left\n"
 # 363 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "waiting to be found on this floor.$"
 # 364 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 365 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoItemsRemaining3::
+BattlePyramid_Text_ThreeItemsRemaining3::
 # 366 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "How's your stock of items holding up?\p"
 # 367 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I reckon there are two items left\n"
+	.string "I reckon there are three items left\n"
 # 368 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "waiting to be found on this floor.$"
 # 369 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 370 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneItemRemaining3::
+BattlePyramid_Text_TwoItemsRemaining3::
 # 371 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "How's your stock of items holding up?\p"
 # 372 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I reckon there's but one item left\n"
+	.string "I reckon there are two items left\n"
 # 373 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "waiting to be found on this floor.$"
 # 374 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 375 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroItemsRemaining3::
+BattlePyramid_Text_OneItemRemaining3::
 # 376 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "How's your stock of items holding up?\p"
 # 377 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I reckon there are no more items\n"
+	.string "I reckon there's but one item left\n"
 # 378 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "waiting to be found on this floor.\l"
+	.string "waiting to be found on this floor.$"
 # 379 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You take care now!$"
+
 # 380 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_ZeroItemsRemaining3::
 # 381 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_EightItemsRemaining4::
+	.string "How's your stock of items holding up?\p"
 # 382 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You're strong, so you've earned\n"
+	.string "I reckon there are no more items\n"
 # 383 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a hint!\p"
+	.string "waiting to be found on this floor.\l"
 # 384 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There appear to be eight more\n"
+	.string "You take care now!$"
 # 385 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "items on the ground.$"
+
 # 386 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_EightItemsRemaining4::
 # 387 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenItemsRemaining4::
+	.string "You're strong, so you've earned\n"
 # 388 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You're strong, so you've earned\n"
+	.string "a hint!\p"
 # 389 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a hint!\p"
+	.string "There appear to be eight more\n"
 # 390 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There appear to be seven more\n"
+	.string "items on the ground.$"
 # 391 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "items on the ground.$"
+
 # 392 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_SevenItemsRemaining4::
 # 393 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixItemsRemaining4::
+	.string "You're strong, so you've earned\n"
 # 394 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You're strong, so you've earned\n"
+	.string "a hint!\p"
 # 395 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a hint!\p"
+	.string "There appear to be seven more\n"
 # 396 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There appear to be six more\n"
+	.string "items on the ground.$"
 # 397 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "items on the ground.$"
+
 # 398 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_SixItemsRemaining4::
 # 399 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveItemsRemaining4::
+	.string "You're strong, so you've earned\n"
 # 400 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You're strong, so you've earned\n"
+	.string "a hint!\p"
 # 401 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a hint!\p"
+	.string "There appear to be six more\n"
 # 402 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There appear to be five more\n"
+	.string "items on the ground.$"
 # 403 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "items on the ground.$"
+
 # 404 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_FiveItemsRemaining4::
 # 405 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourItemsRemaining4::
+	.string "You're strong, so you've earned\n"
 # 406 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You're strong, so you've earned\n"
+	.string "a hint!\p"
 # 407 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a hint!\p"
+	.string "There appear to be five more\n"
 # 408 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There appear to be four more\n"
+	.string "items on the ground.$"
 # 409 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "items on the ground.$"
+
 # 410 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_FourItemsRemaining4::
 # 411 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeItemsRemaining4::
+	.string "You're strong, so you've earned\n"
 # 412 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You're strong, so you've earned\n"
+	.string "a hint!\p"
 # 413 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a hint!\p"
+	.string "There appear to be four more\n"
 # 414 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There appear to be three more\n"
+	.string "items on the ground.$"
 # 415 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "items on the ground.$"
+
 # 416 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_ThreeItemsRemaining4::
 # 417 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoItemsRemaining4::
+	.string "You're strong, so you've earned\n"
 # 418 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You're strong, so you've earned\n"
+	.string "a hint!\p"
 # 419 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a hint!\p"
+	.string "There appear to be three more\n"
 # 420 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There appear to be two more\n"
+	.string "items on the ground.$"
 # 421 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "items on the ground.$"
+
 # 422 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_TwoItemsRemaining4::
 # 423 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneItemRemaining4::
+	.string "You're strong, so you've earned\n"
 # 424 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You're strong, so you've earned\n"
+	.string "a hint!\p"
 # 425 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a hint!\p"
+	.string "There appear to be two more\n"
 # 426 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There appears to be only one more\n"
-# 427 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "item on the ground.$"
-# 428 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 429 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroItemsRemaining4::
-# 430 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You're strong, so you've earned\n"
-# 431 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "a hint!\p"
-# 432 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There appear to be no more\n"
-# 433 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "items on the ground.$"
+# 427 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 428 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_OneItemRemaining4::
+# 429 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "You're strong, so you've earned\n"
+# 430 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "a hint!\p"
+# 431 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "There appears to be only one more\n"
+# 432 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "item on the ground.$"
+# 433 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
 # 434 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+BattlePyramid_Text_ZeroItemsRemaining4::
 # 435 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_EightItemsRemaining5::
+	.string "You're strong, so you've earned\n"
 # 436 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor of the PYRAMID,\n"
+	.string "a hint!\p"
 # 437 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I hear there are eight items…$"
+	.string "There appear to be no more\n"
 # 438 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "items on the ground.$"
 # 439 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenItemsRemaining5::
+
 # 440 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor of the PYRAMID,\n"
+BattlePyramid_Text_EightItemsRemaining5::
 # 441 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I hear there are seven items…$"
+	.string "On this floor of the PYRAMID,\n"
 # 442 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "I hear there are eight items…$"
 # 443 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixItemsRemaining5::
+
 # 444 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor of the PYRAMID,\n"
+BattlePyramid_Text_SevenItemsRemaining5::
 # 445 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I hear there are six items…$"
+	.string "On this floor of the PYRAMID,\n"
 # 446 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "I hear there are seven items…$"
 # 447 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveItemsRemaining5::
+
 # 448 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor of the PYRAMID,\n"
+BattlePyramid_Text_SixItemsRemaining5::
 # 449 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I hear there are five items…$"
+	.string "On this floor of the PYRAMID,\n"
 # 450 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "I hear there are six items…$"
 # 451 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourItemsRemaining5::
+
 # 452 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor of the PYRAMID,\n"
+BattlePyramid_Text_FiveItemsRemaining5::
 # 453 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I hear there are four items…$"
+	.string "On this floor of the PYRAMID,\n"
 # 454 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "I hear there are five items…$"
 # 455 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeItemsRemaining5::
+
 # 456 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor of the PYRAMID,\n"
+BattlePyramid_Text_FourItemsRemaining5::
 # 457 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I hear there are three items…$"
+	.string "On this floor of the PYRAMID,\n"
 # 458 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "I hear there are four items…$"
 # 459 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoItemsRemaining5::
+
 # 460 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor of the PYRAMID,\n"
+BattlePyramid_Text_ThreeItemsRemaining5::
 # 461 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I hear there are two items…$"
+	.string "On this floor of the PYRAMID,\n"
 # 462 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "I hear there are three items…$"
 # 463 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneItemRemaining5::
+
 # 464 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "On this floor of the PYRAMID,\n"
+BattlePyramid_Text_TwoItemsRemaining5::
 # 465 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I hear there is one item…$"
-# 466 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 467 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroItemsRemaining5::
-# 468 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "On this floor of the PYRAMID,\n"
-# 469 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I hear there are no items…$"
-# 470 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 466 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "I hear there are two items…$"
+# 467 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
+# 468 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_OneItemRemaining5::
+# 469 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "On this floor of the PYRAMID,\n"
+# 470 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "I hear there is one item…$"
 # 471 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_EightItemsRemaining6::
+
 # 472 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Have you collected any items?\p"
+BattlePyramid_Text_ZeroItemsRemaining5::
 # 473 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I believe there are eight more\n"
+	.string "On this floor of the PYRAMID,\n"
 # 474 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "items on this floor.$"
+	.string "I hear there are no items…$"
 # 475 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 476 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenItemsRemaining6::
+BattlePyramid_Text_EightItemsRemaining6::
 # 477 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Have you collected any items?\p"
 # 478 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I believe there are seven more\n"
+	.string "I believe there are eight more\n"
 # 479 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "items on this floor.$"
 # 480 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 481 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixItemsRemaining6::
+BattlePyramid_Text_SevenItemsRemaining6::
 # 482 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Have you collected any items?\p"
 # 483 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I believe there are six more\n"
+	.string "I believe there are seven more\n"
 # 484 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "items on this floor.$"
 # 485 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 486 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveItemsRemaining6::
+BattlePyramid_Text_SixItemsRemaining6::
 # 487 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Have you collected any items?\p"
 # 488 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I believe there are five more\n"
+	.string "I believe there are six more\n"
 # 489 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "items on this floor.$"
 # 490 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 491 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourItemsRemaining6::
+BattlePyramid_Text_FiveItemsRemaining6::
 # 492 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Have you collected any items?\p"
 # 493 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I believe there are four more\n"
+	.string "I believe there are five more\n"
 # 494 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "items on this floor.$"
 # 495 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 496 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeItemsRemaining6::
+BattlePyramid_Text_FourItemsRemaining6::
 # 497 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Have you collected any items?\p"
 # 498 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I believe there are three more\n"
+	.string "I believe there are four more\n"
 # 499 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "items on this floor.$"
 # 500 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 501 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoItemsRemaining6::
+BattlePyramid_Text_ThreeItemsRemaining6::
 # 502 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Have you collected any items?\p"
 # 503 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I believe there are two more\n"
+	.string "I believe there are three more\n"
 # 504 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "items on this floor.$"
 # 505 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 506 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneItemRemaining6::
+BattlePyramid_Text_TwoItemsRemaining6::
 # 507 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Have you collected any items?\p"
 # 508 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I believe there is one more\n"
+	.string "I believe there are two more\n"
 # 509 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "item on this floor.$"
+	.string "items on this floor.$"
 # 510 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 511 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroItemsRemaining6::
+BattlePyramid_Text_OneItemRemaining6::
 # 512 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Have you collected any items?\p"
 # 513 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I believe there are no more\n"
+	.string "I believe there is one more\n"
 # 514 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "items on this floor.$"
+	.string "item on this floor.$"
 # 515 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 516 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenTrainersRemaining1::
+BattlePyramid_Text_ZeroItemsRemaining6::
 # 517 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You were really awesome!\p"
+	.string "Have you collected any items?\p"
 # 518 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are still seven tough\n"
+	.string "I believe there are no more\n"
 # 519 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "TRAINERS other than me!$"
+	.string "items on this floor.$"
 # 520 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 521 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixTrainersRemaining1::
+BattlePyramid_Text_SevenTrainersRemaining1::
 # 522 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "You were really awesome!\p"
 # 523 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are still six tough\n"
+	.string "But there are still seven tough\n"
 # 524 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "TRAINERS other than me!$"
 # 525 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 526 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveTrainersRemaining1::
+BattlePyramid_Text_SixTrainersRemaining1::
 # 527 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "You were really awesome!\p"
 # 528 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are still five tough\n"
+	.string "But there are still six tough\n"
 # 529 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "TRAINERS other than me!$"
 # 530 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 531 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourTrainersRemaining1::
+BattlePyramid_Text_FiveTrainersRemaining1::
 # 532 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "You were really awesome!\p"
 # 533 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are still four tough\n"
+	.string "But there are still five tough\n"
 # 534 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "TRAINERS other than me!$"
 # 535 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 536 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeTrainersRemaining1::
+BattlePyramid_Text_FourTrainersRemaining1::
 # 537 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "You were really awesome!\p"
 # 538 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are still three tough\n"
+	.string "But there are still four tough\n"
 # 539 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "TRAINERS other than me!$"
 # 540 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 541 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoTrainersRemaining1::
+BattlePyramid_Text_ThreeTrainersRemaining1::
 # 542 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "You were really awesome!\p"
 # 543 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are still two tough\n"
+	.string "But there are still three tough\n"
 # 544 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "TRAINERS other than me!$"
 # 545 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 546 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneTrainersRemaining1::
+BattlePyramid_Text_TwoTrainersRemaining1::
 # 547 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "You were really awesome!\p"
 # 548 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there's still one tough\n"
+	.string "But there are still two tough\n"
 # 549 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "TRAINER other than me!$"
+	.string "TRAINERS other than me!$"
 # 550 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 551 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroTrainersRemaining1::
+BattlePyramid_Text_OneTrainersRemaining1::
 # 552 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "You were really awesome!\p"
 # 553 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There's no one left that\n"
+	.string "But there's still one tough\n"
 # 554 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "can beat you!$"
+	.string "TRAINER other than me!$"
 # 555 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 556 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenTrainersRemaining2::
+BattlePyramid_Text_ZeroTrainersRemaining1::
 # 557 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "This is so upsetting!\p"
+	.string "You were really awesome!\p"
 # 558 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are seven TRAINERS left!\n"
+	.string "There's no one left that\n"
 # 559 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Someone will humble you!$"
+	.string "can beat you!$"
 # 560 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 561 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixTrainersRemaining2::
+BattlePyramid_Text_SevenTrainersRemaining2::
 # 562 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "This is so upsetting!\p"
 # 563 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are six TRAINERS left!\n"
+	.string "But there are seven TRAINERS left!\n"
 # 564 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Someone will humble you!$"
 # 565 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 566 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveTrainersRemaining2::
+BattlePyramid_Text_SixTrainersRemaining2::
 # 567 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "This is so upsetting!\p"
 # 568 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are five TRAINERS left!\n"
+	.string "But there are six TRAINERS left!\n"
 # 569 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Someone will humble you!$"
 # 570 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 571 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourTrainersRemaining2::
+BattlePyramid_Text_FiveTrainersRemaining2::
 # 572 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "This is so upsetting!\p"
 # 573 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are four TRAINERS left!\n"
+	.string "But there are five TRAINERS left!\n"
 # 574 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Someone will humble you!$"
 # 575 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 576 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeTrainersRemaining2::
+BattlePyramid_Text_FourTrainersRemaining2::
 # 577 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "This is so upsetting!\p"
 # 578 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are three TRAINERS left!\n"
+	.string "But there are four TRAINERS left!\n"
 # 579 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Someone will humble you!$"
 # 580 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 581 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoTrainersRemaining2::
+BattlePyramid_Text_ThreeTrainersRemaining2::
 # 582 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "This is so upsetting!\p"
 # 583 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are two TRAINERS left!\n"
+	.string "But there are three TRAINERS left!\n"
 # 584 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Someone will humble you!$"
 # 585 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 586 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneTrainersRemaining2::
+BattlePyramid_Text_TwoTrainersRemaining2::
 # 587 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "This is so upsetting!\p"
 # 588 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there's one TRAINER left!\n"
+	.string "But there are two TRAINERS left!\n"
 # 589 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "I'm sure you will be humbled!$"
+	.string "Someone will humble you!$"
 # 590 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 591 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroTrainersRemaining2::
+BattlePyramid_Text_OneTrainersRemaining2::
 # 592 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "This is so upsetting!\p"
 # 593 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are no more TRAINERS\n"
+	.string "But there's one TRAINER left!\n"
 # 594 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "who can engage you!$"
+	.string "I'm sure you will be humbled!$"
 # 595 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 596 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenTrainersRemaining3::
+BattlePyramid_Text_ZeroTrainersRemaining2::
 # 597 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "That's pretty impressive!\p"
+	.string "This is so upsetting!\p"
 # 598 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are seven more TRAINERS\n"
+	.string "But there are no more TRAINERS\n"
 # 599 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "on this floor. Can you beat them all?$"
+	.string "who can engage you!$"
 # 600 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 601 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixTrainersRemaining3::
+BattlePyramid_Text_SevenTrainersRemaining3::
 # 602 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "That's pretty impressive!\p"
 # 603 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are six more TRAINERS\n"
+	.string "But there are seven more TRAINERS\n"
 # 604 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "on this floor. Can you beat them all?$"
 # 605 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 606 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveTrainersRemaining3::
+BattlePyramid_Text_SixTrainersRemaining3::
 # 607 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "That's pretty impressive!\p"
 # 608 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are five more TRAINERS\n"
+	.string "But there are six more TRAINERS\n"
 # 609 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "on this floor. Can you beat them all?$"
 # 610 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 611 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourTrainersRemaining3::
+BattlePyramid_Text_FiveTrainersRemaining3::
 # 612 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "That's pretty impressive!\p"
 # 613 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are four more TRAINERS\n"
+	.string "But there are five more TRAINERS\n"
 # 614 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "on this floor. Can you beat them all?$"
 # 615 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 616 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeTrainersRemaining3::
+BattlePyramid_Text_FourTrainersRemaining3::
 # 617 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "That's pretty impressive!\p"
 # 618 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are three more TRAINERS\n"
+	.string "But there are four more TRAINERS\n"
 # 619 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "on this floor. Can you beat them all?$"
 # 620 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 621 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoTrainersRemaining3::
+BattlePyramid_Text_ThreeTrainersRemaining3::
 # 622 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "That's pretty impressive!\p"
 # 623 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there are two more TRAINERS\n"
+	.string "But there are three more TRAINERS\n"
 # 624 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "on this floor. Can you beat them both?$"
+	.string "on this floor. Can you beat them all?$"
 # 625 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 626 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneTrainersRemaining3::
+BattlePyramid_Text_TwoTrainersRemaining3::
 # 627 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "That's pretty impressive!\p"
 # 628 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "But there's still one more TRAINER\n"
+	.string "But there are two more TRAINERS\n"
 # 629 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "on this floor. Can you prevail?$"
+	.string "on this floor. Can you beat them both?$"
 # 630 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 631 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroTrainersRemaining3::
+BattlePyramid_Text_OneTrainersRemaining3::
 # 632 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "That's pretty impressive!\p"
 # 633 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You've gone through all the TRAINERS\n"
+	.string "But there's still one more TRAINER\n"
 # 634 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "on this floor.$"
+	.string "on this floor. Can you prevail?$"
 # 635 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 636 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenTrainersRemaining4::
+BattlePyramid_Text_ZeroTrainersRemaining3::
 # 637 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Maybe you could sweep through\n"
+	.string "That's pretty impressive!\p"
 # 638 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the seven TRAINERS left on this floor.$"
+	.string "You've gone through all the TRAINERS\n"
 # 639 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "on this floor.$"
 # 640 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixTrainersRemaining4::
+
 # 641 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Maybe you could sweep through\n"
+BattlePyramid_Text_SevenTrainersRemaining4::
 # 642 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the six TRAINERS left on this floor.$"
+	.string "Maybe you could sweep through\n"
 # 643 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the seven TRAINERS left on this floor.$"
 # 644 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveTrainersRemaining4::
+
 # 645 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Maybe you could sweep through\n"
+BattlePyramid_Text_SixTrainersRemaining4::
 # 646 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the five TRAINERS left on this floor.$"
+	.string "Maybe you could sweep through\n"
 # 647 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the six TRAINERS left on this floor.$"
 # 648 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourTrainersRemaining4::
+
 # 649 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Maybe you could sweep through\n"
+BattlePyramid_Text_FiveTrainersRemaining4::
 # 650 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the four TRAINERS left on this floor.$"
+	.string "Maybe you could sweep through\n"
 # 651 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the five TRAINERS left on this floor.$"
 # 652 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeTrainersRemaining4::
+
 # 653 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Maybe you could sweep through\n"
+BattlePyramid_Text_FourTrainersRemaining4::
 # 654 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the three TRAINERS left on this floor.$"
-# 655 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 656 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoTrainersRemaining4::
-# 657 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Maybe you could sweep through\n"
+# 655 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "the four TRAINERS left on this floor.$"
+# 656 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 657 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ThreeTrainersRemaining4::
 # 658 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the two TRAINERS left on this floor.$"
+	.string "Maybe you could sweep through\n"
 # 659 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the three TRAINERS left on this floor.$"
 # 660 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneTrainersRemaining4::
+
 # 661 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Maybe you could complete your sweep\n"
+BattlePyramid_Text_TwoTrainersRemaining4::
 # 662 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "with the one TRAINER left on this floor.$"
+	.string "Maybe you could sweep through\n"
 # 663 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the two TRAINERS left on this floor.$"
 # 664 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroTrainersRemaining4::
+
 # 665 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There isn't a single person left who\n"
+BattlePyramid_Text_OneTrainersRemaining4::
 # 666 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "can defeat you now…$"
+	.string "Maybe you could complete your sweep\n"
 # 667 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "with the one TRAINER left on this floor.$"
 # 668 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenTrainersRemaining5::
+
 # 669 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You may have what it takes to beat\n"
+BattlePyramid_Text_ZeroTrainersRemaining4::
 # 670 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the seven expert TRAINERS who remain.$"
+	.string "There isn't a single person left who\n"
 # 671 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "can defeat you now…$"
 # 672 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixTrainersRemaining5::
+
 # 673 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You may have what it takes to beat\n"
+BattlePyramid_Text_SevenTrainersRemaining5::
 # 674 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the six expert TRAINERS who remain.$"
+	.string "You may have what it takes to beat\n"
 # 675 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the seven expert TRAINERS who remain.$"
 # 676 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveTrainersRemaining5::
+
 # 677 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You may have what it takes to beat\n"
+BattlePyramid_Text_SixTrainersRemaining5::
 # 678 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the five expert TRAINERS who remain.$"
+	.string "You may have what it takes to beat\n"
 # 679 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the six expert TRAINERS who remain.$"
 # 680 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourTrainersRemaining5::
+
 # 681 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You may have what it takes to beat\n"
+BattlePyramid_Text_FiveTrainersRemaining5::
 # 682 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the four expert TRAINERS who remain.$"
+	.string "You may have what it takes to beat\n"
 # 683 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the five expert TRAINERS who remain.$"
 # 684 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeTrainersRemaining5::
+
 # 685 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You may have what it takes to beat\n"
+BattlePyramid_Text_FourTrainersRemaining5::
 # 686 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the three expert TRAINERS who remain.$"
+	.string "You may have what it takes to beat\n"
 # 687 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the four expert TRAINERS who remain.$"
 # 688 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoTrainersRemaining5::
+
 # 689 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "You may have what it takes to beat\n"
+BattlePyramid_Text_ThreeTrainersRemaining5::
 # 690 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the two expert TRAINERS who remain.$"
-# 691 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 692 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneTrainersRemaining5::
-# 693 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "You may have what it takes to beat\n"
-# 694 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the one expert TRAINER who remains.$"
-# 695 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 691 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "the three expert TRAINERS who remain.$"
+# 692 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
+# 693 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_TwoTrainersRemaining5::
+# 694 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "You may have what it takes to beat\n"
+# 695 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "the two expert TRAINERS who remain.$"
 # 696 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroTrainersRemaining5::
+
 # 697 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Your skills are beyond reproach.\p"
+BattlePyramid_Text_OneTrainersRemaining5::
 # 698 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There are no more TRAINERS here\n"
+	.string "You may have what it takes to beat\n"
 # 699 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "who have any chance of beating you.$"
+	.string "the one expert TRAINER who remains.$"
 # 700 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
 # 701 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SevenTrainersRemaining6::
+BattlePyramid_Text_ZeroTrainersRemaining5::
 # 702 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Can you keep winning against\n"
+	.string "Your skills are beyond reproach.\p"
 # 703 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the seven remaining TRAINERS?$"
+	.string "There are no more TRAINERS here\n"
 # 704 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "who have any chance of beating you.$"
 # 705 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_SixTrainersRemaining6::
+
 # 706 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Can you keep winning against\n"
+BattlePyramid_Text_SevenTrainersRemaining6::
 # 707 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the six remaining TRAINERS?$"
+	.string "Can you keep winning against\n"
 # 708 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the seven remaining TRAINERS?$"
 # 709 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FiveTrainersRemaining6::
+
 # 710 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Can you keep winning against\n"
+BattlePyramid_Text_SixTrainersRemaining6::
 # 711 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the five remaining TRAINERS?$"
+	.string "Can you keep winning against\n"
 # 712 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the six remaining TRAINERS?$"
 # 713 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_FourTrainersRemaining6::
+
 # 714 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Can you keep winning against\n"
+BattlePyramid_Text_FiveTrainersRemaining6::
 # 715 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the four remaining TRAINERS?$"
+	.string "Can you keep winning against\n"
 # 716 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the five remaining TRAINERS?$"
 # 717 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ThreeTrainersRemaining6::
+
 # 718 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Can you keep winning against\n"
+BattlePyramid_Text_FourTrainersRemaining6::
 # 719 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the three remaining TRAINERS?$"
+	.string "Can you keep winning against\n"
 # 720 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
+	.string "the four remaining TRAINERS?$"
 # 721 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_TwoTrainersRemaining6::
+
 # 722 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "Can you keep winning against\n"
+BattlePyramid_Text_ThreeTrainersRemaining6::
 # 723 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the two remaining TRAINERS?$"
-# 724 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-
-# 725 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_OneTrainersRemaining6::
-# 726 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "Can you keep winning against\n"
-# 727 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "the last remaining TRAINER?$"
-# 728 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+# 724 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "the three remaining TRAINERS?$"
+# 725 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 
+# 726 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_TwoTrainersRemaining6::
+# 727 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "Can you keep winning against\n"
+# 728 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "the two remaining TRAINERS?$"
 # 729 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-BattlePyramid_Text_ZeroTrainersRemaining6::
+
 # 730 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
-	.string "There aren't any TRAINERS left that\n"
+BattlePyramid_Text_OneTrainersRemaining6::
 # 731 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "Can you keep winning against\n"
+# 732 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "the last remaining TRAINER?$"
+# 733 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+
+# 734 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+BattlePyramid_Text_ZeroTrainersRemaining6::
+# 735 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
+	.string "There aren't any TRAINERS left that\n"
+# 736 "data/maps/BattleFrontier_BattlePyramidFloor/scripts.pory"
 	.string "can take you on now…$"

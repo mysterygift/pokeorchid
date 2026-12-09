@@ -1,4 +1,6 @@
 #include "global.h"
+#include "orchid_dungeon.h"
+#include "orchid_facilities.h"
 #include "frontier_util.h"
 #include "easy_chat.h"
 #include "event_data.h"
@@ -981,6 +983,7 @@ static void SetSelectedPartyOrder(void)
     for (i = 0; i < gSpecialVar_0x8005; i++)
         gSelectedOrderFromParty[i] = gSaveBlock2Ptr->frontier.selectedPartyMons[i];
     ReducePlayerPartyToSelectedMons();
+    OrchidFacility_FlattenPlayerParty(); // Orchid: flat Lv 50 / Lv 100 for the challenge
 }
 
 static void DoSoftReset_(void)
@@ -1753,6 +1756,8 @@ u8 GetFrontierBrainStatus(void)
 
     if (battleMode != FRONTIER_MODE_SINGLES)
         return FRONTIER_BRAIN_NOT_READY;
+    if (facility == FRONTIER_FACILITY_PYRAMID && OrchidDungeon_IsActive())
+        return OrchidDungeon_GetBrainStatus(); // Orchid: the Dungeon Master always waits on floor 30
 
     symbolsCount = GetPlayerSymbolCountForFacility(facility);
     switch (symbolsCount)
@@ -2054,8 +2059,7 @@ static void AppendIfValid(enum Species species, enum Item heldItem, u16 hp, enum
         return;
     if (gSpeciesInfo[species].isFrontierBanned)
         return;
-    if (lvlMode == FRONTIER_LVL_50 && monLevel > FRONTIER_MAX_LEVEL_50)
-        return;
+    // Orchid: any level may enter; the challenge sets everyone to the flat level
 
     for (i = 0; i < *count && speciesArray[i] != species; i++)
         ;
@@ -2817,6 +2821,17 @@ u8 GetFrontierTrainerFixedIvs(u16 trainerId)
 }
 
 
+// Orchid: the same pick as GetRandomScaledFrontierTrainerId, from a caller's roll instead of Random(),
+// so seeded facilities (the Spire) choose the same trainer for the same floor.
+u16 GetScaledFrontierTrainerIdFromRoll(u8 challengeNum, bool32 hard, u32 roll)
+{
+    const u16 (*ranges)[2] = hard ? sFrontierTrainerIdRangesHard : sFrontierTrainerIdRanges;
+
+    if (challengeNum > 7)
+        challengeNum = 7;
+    return ranges[challengeNum][0] + roll % (ranges[challengeNum][1] - ranges[challengeNum][0] + 1);
+}
+
 u16 GetRandomScaledFrontierTrainerId(u8 challengeNum, u8 battleNum)
 {
     u16 trainerId;
@@ -3265,7 +3280,10 @@ u8 SetFacilityPtrsGetLevel(void)
     else
     {
         gFacilityTrainers = gBattleFrontierTrainers;
-        gFacilityTrainerMons = gBattleFrontierMons;
+        if (VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_FACTORY)
+            gFacilityTrainerMons = gOrchidFactoryMons;
+        else
+            gFacilityTrainerMons = gBattleFrontierMons;
         return GetFrontierEnemyMonLevel(gSaveBlock2Ptr->frontier.lvlMode);
     }
 }
@@ -3281,9 +3299,7 @@ u8 GetFrontierEnemyMonLevel(enum FrontierLevelMode lvlMode)
         level = FRONTIER_MAX_LEVEL_50;
         break;
     case FRONTIER_LVL_OPEN:
-        level = GetHighestLevelInPlayerParty();
-        if (level < FRONTIER_MIN_LEVEL_OPEN)
-            level = FRONTIER_MIN_LEVEL_OPEN;
+        level = ORCHID_FLAT_LEVEL_100; // Orchid: Open Level is a flat Lv 100
         break;
     }
 

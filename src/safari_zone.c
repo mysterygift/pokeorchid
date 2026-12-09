@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_garden.h"
 #include "battle.h"
 #include "event_data.h"
 #include "field_player_avatar.h"
@@ -86,7 +87,8 @@ bool8 SafariZoneTakeStep(void)
     gSafariZoneStepCounter--;
     if (gSafariZoneStepCounter == 0)
     {
-        ScriptContext_SetupScript(SafariZone_EventScript_TimesUp);
+        const u8 *garden = OrchidGarden_GetSafariEndScript(FALSE); // Orchid: Battle Garden catch phase
+        ScriptContext_SetupScript(garden ? garden : SafariZone_EventScript_TimesUp);
         return TRUE;
     }
     return FALSE;
@@ -94,7 +96,8 @@ bool8 SafariZoneTakeStep(void)
 
 void SafariZoneRetirePrompt(void)
 {
-    ScriptContext_SetupScript(SafariZone_EventScript_RetirePrompt);
+    const u8 *garden = OrchidGarden_GetSafariEndScript(TRUE);
+    ScriptContext_SetupScript(garden ? garden : SafariZone_EventScript_RetirePrompt);
 }
 
 void CB2_EndSafariBattle(void)
@@ -102,6 +105,20 @@ void CB2_EndSafariBattle(void)
     sSafariZonePkblkUses += gBattleResults.pokeblockThrows;
     if (gBattleOutcome == B_OUTCOME_CAUGHT)
         sSafariZoneCaughtMons++;
+    if (OrchidGarden_IsCatchPhase()) // Orchid: the Garden's catch ends at 6 Pokémon or no balls, and stays on the map
+    {
+        if (OrchidGarden_IsCatchOver())
+        {
+            ScriptContext_SetupScript(OrchidGarden_GetSafariEndScript(FALSE));
+            ScriptContext_Stop();
+            SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        }
+        else
+        {
+            SetMainCallback2(CB2_ReturnToField);
+        }
+        return;
+    }
     if (gNumSafariBalls != 0)
     {
         SetMainCallback2(CB2_ReturnToField);

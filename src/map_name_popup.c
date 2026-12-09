@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_pyramid.h"
+#include "orchid_dungeon.h"
 #include "bg.h"
 #include "event_data.h"
 #include "field_weather.h"
@@ -603,6 +604,8 @@ static void ShowMapNamePopUpWindow(void)
             mapDisplayHeaderSource = sBattlePyramid_MapHeaderStrings[gSaveBlock2Ptr->frontier.curChallengeBattleNum];
         }
         StringCopy(withoutPrefixPtr, mapDisplayHeaderSource);
+        if (OrchidDungeon_IsActive())
+            OrchidDungeon_BufferFloorName(withoutPrefixPtr); // Orchid: Battle Dungeon floors 1-30
     }
     else
     {

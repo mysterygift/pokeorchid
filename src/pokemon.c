@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_facilities.h"
 #include "malloc.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -6759,7 +6760,10 @@ u8 *GetSavedPlayerPartyCount(void)
 
 void SavePlayerPartyMon(u32 index, struct Pokemon *mon)
 {
-    gSaveBlock1Ptr->playerParty[index] = *mon;
+    struct Pokemon scratch;
+
+    // Orchid: a Pokémon at a facility's flat level is saved at its real level
+    gSaveBlock1Ptr->playerParty[index] = *OrchidFacility_UnflattenForSave(mon, &scratch);
 }
 
 bool32 IsSpeciesOfType(enum Species species, enum Type type)

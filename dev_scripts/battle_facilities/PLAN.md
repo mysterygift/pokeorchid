@@ -1,0 +1,320 @@
+# Orchid battle facilities: mechanics plan (draft for review)
+
+Scope for now: **mechanics only** (rules, run state, trainer/mon pools, symbols, test maps).
+Art, music, lobby dressing and story hooks come later, after design review.
+
+Facilities:
+
+| Facility | Where | One-line rule |
+|---|---|---|
+| Battle Market | food market (hawker centre kit) | beat stall-holders for ingredients, cook the order, serve it to a critic or the Head Chef |
+| Battle Factory | Tosa Battle Park, Pokétopia | vanilla rental/swap rules, new Orchid set pools |
+| Battle Club | Tosa Battle Park | nightclub streak; random "vibe" effects that grow wilder as the night goes on |
+| Battle Spire | Tosa Battle Park | 3 mons, 100 puzzle floors drawn from 20 layouts, Spire Tycoon at the top |
+| Battle Garden | Tosa Battle Park | catch a team of 6 with Safari Balls, then beat 7 elite trainers with it |
+| Battle Dungeon | Tosa Battle Park | 30-floor Pyramid run with relics, random rooms, a miniboss every 7 floors and rare nurses |
+
+Every facility has **Lv 50** and **Lv 100** modes (flat levels), and a Frontier Brain. Your first win against the Brain gives the **silver** symbol and a later win the **gold** symbol, as in Emerald.
+
+---
+
+## 0. What the engine already gives us
+
+Checked in engine-dev (7b00af3866):
+
+- All 7 vanilla Battle Frontier facilities are still in the code and maps (`BattleFrontier_*`, `BattlePyramidSquare01-16`), including streak records, symbols (`FLAG_SYS_<FACILITY>_SILVER/GOLD`), BP, the Frontier Pass, the Ranking Hall and the facility AI.
+- **Spin tiles are already in the engine**: `MB_SPIN_RIGHT/LEFT/UP/DOWN`, `MB_STOP_SPINNING` and the spin movement in `field_player_avatar.c` came over with the expansion's FRLG import. We only need the arrow metatiles. The FRLG Rocket Hideout tileset can be restored from git history (`97e83ebe6a Add FRLG`).
+- Ice sliding (`MB_ICE`), push-slide tiles (`MB_SLIDE_*`), cracked floor (Sootopolis Gym), Strength boulders and in-map warps already work in Emerald.
+- Trainer Hill (`trainer_hill.c`) loads floor layouts from data into fixed template maps. The Battle Pyramid builds each floor from random 8×8 "squares". These are two working patterns for randomised floors.
+- 882 frontier sets (`gBattleFrontierMons`), plus frontier trainer tables, rental storage (`rentalMons[6]`), the Pyramid bag and the Safari Zone battle type (`BATTLE_TYPE_SAFARI`).
+
+## 1. Shared framework (build first)
+
+### 1a. Facility slots: reuse the vanilla seven (recommended)
+Vanilla save data, symbols, the Frontier Pass and records are all built around 7 facility IDs. If each new facility takes over a vanilla slot, we get streak storage, symbols and BP **for zero new save bytes**:
+
+| Vanilla slot | Becomes | Why this slot |
+|---|---|---|
+| Factory | Battle Factory | same rules |
+| Pyramid | Battle Dungeon | same base (floors, bag, darkness) |
+| Tower | Battle Spire | floor/streak counting, singles |
+| Arena | Battle Club | singles streak, per-battle gimmick hooks |
+| Pike | Battle Garden | already handles wild-mon rooms + rental-style parties |
+| Palace | Battle Market | spare streak slot |
+| Dome | spare | reserve (or keep a classic Battle Tower) |
+
+Symbol flags keep their numbers and get Orchid aliases (`FLAG_SYS_SPIRE_SILVER = FLAG_SYS_TOWER_SILVER`, …), the same aliasing we use for reused trainer/flag slots.
+
+### 1b. Flat levels (Lv 50 / Lv 100)
+- Vanilla modes are `FRONTIER_LVL_50` and `FRONTIER_LVL_OPEN`. Open Level scales opponents to your highest mon, with a minimum of 60. Change Open to a **flat Lv 100**.
+- Your entered mons are copied, **set to exactly 50 or 100** (under-50 mons are scaled up too: decided), and have their stats recalculated for the run. They gain no EXP, and the originals come back untouched afterwards (Gen 4+ style). Opponents and rentals use the same level.
+- One helper (`Orchid_SetFlatLevel(mon, level)`) is shared by every facility.
+
+### 1c. Run state and save space
+Save space is the tight resource, not ROM:
+
+| Block | Free now (approx.) |
+|---|---|
+| SaveBlock1 | ~280 B |
+| SaveBlock2 | ~60 B |
+| SaveBlock3 | ~1.35 KB |
+| ROM | ~6.3 MB (80.3% of 32 MB used) |
+
+- Each run stores a **32-bit seed** and regenerates everything else from it (floor order, encounter tables, Club vibes), so no lists are saved.
+- New per-run fields (~40 B total) go in **SaveBlock3**.
+- Record mixing is dropped (decided), which frees `towerRecords[5]` (~1.2 KB in SaveBlock2) for facility data.
+
+### 1d. Difficulty bands
+- Each facility uses the same table: battles 1-7 → band 1, … and the Brain is a fixed team per silver/gold.
+- AI flags climb with band: `CHECK_BAD_MOVE | TRY_TO_FAINT` → `+ CHECK_VIABILITY` → `+ SMART_SWITCHING | SMART_MON_CHOICES` → `+ OMNISCIENT` at the top. This is one shared table.
+
+---
+
+## 2. Battle Factory
+- Same rental → swap → 7-battle rounds as Emerald, using `battle_factory.c` unchanged apart from data.
+- **New set pools**: `src/data/battle_frontier/orchid_factory_mons.h`. It's generated by a script from Showdown-format sets, so competitive teams can be written or pasted as text. Sets are banded by round:
+  - rounds 1-2: NFE/utility
+  - rounds 3-5: standard OU-tier
+  - rounds 6+: top threats
+  - Orchid customs (#1026+) mixed in
+- Opponents get trainer classes and names from an Orchid pool.
+- Brain: Factory Head equivalent at battles 21 (silver) and 42 (gold), as vanilla.
+- ROM: ~600 sets × ~24 B ≈ 15 KB.
+
+## 3. Battle Club
+**Nightclub streak**: 7 battles per "night", with the clock running 9 PM → 3 AM across the set. Opponents are music and sound teams: sound moves, Punk Rock, Soundproof, Liquid Voice, Throat Spray. The roster could include Toxtricity, Noivern, Exploud, Primarina, Kommo-o, Rillaboom, Meloetta, Chatot, Kricketune and Orchid mons.
+
+**Vibe roll** (the luck element): before each battle a DJ spins a "track" picked by weighted roll from a vibe deck. The odds of strong effects rise each battle of the night. Each vibe pairs a boon with a twist:
+
+| Tier | Example vibes (boon / twist) |
+|---|---|
+| Warm-up (battles 1-2) | your lead +1 Speed · foe lead Drowsy (Yawn on turn 1) · nothing |
+| Peak (3-5) | your team +1 Atk/SpA for 3 turns · **both** sides confused on entry · Sound moves ×1.3 for everyone · Perish-beat (Perish Song fires turn 5) |
+| Last call (6-7) | Focus Energy on your team · foe team Drowsy · lights-out (accuracy −1 both sides) · encore-floor (first move locked for 2 turns) |
+
+- Implementation: one start-of-battle hook (`ApplyClubVibe`) that sets statuses and stat stages, plus the expansion's existing starting-status/field-effect support. It's data-driven (the deck is a table), so tuning is editing numbers.
+- Brain: "Headliner" at battles 21 (silver) and 49 (gold).
+
+## 4. Battle Spire
+**Rules**: choose **3** mons from the party, flat level, singles. Climb **100 floors**. Each floor is a small puzzle with one trainer guarding the stairs. The **Spire Tycoon** waits on floor 100: the first win gives silver, and a win on a later run gives gold with a harder team.
+
+**Floors**:
+- **20 layouts of 20×20 tiles**, one map each (`BattleSpire_Floor01-20`), all on one Spire tileset. Floor 100 is its own map.
+- At the start of a run the seed shuffles the 20 layouts. Floors 1-20 use that order, and each later block of 20 reshuffles, so 100 floors = 5 passes. Trainers and teams come from the floor number, not the layout, so a repeated layout gets a new fight.
+- Exit stairs warp to `next floor = layout[seed, floor+1]` through a dynamic warp. All floors share one script file.
+- Puzzle kinds across the 20 layouts:
+  - ice slide
+  - **spin tiles** (Rocket Hideout style)
+  - teleport pads
+  - Strength boulders
+  - cracked floor
+  - switch doors
+  - mixed floors near the top
+
+**Difficulty**: trainer bands by floor (1-20, 21-40, … 81-99). Teams get more competitive and AI flags climb per §1d.
+
+**Pacing** (decided): HP/PP carry between floors, full heal every 10th floor (a rest floor with a PC and suspend-save). There's no mid-tower Brain; the Tycoon is on floor 100 only.
+
+**Test maps**: I'll first build 4 rough floors (ice, spin, teleport, mixed) on existing tiles, using the ASCII-layout generator and the reachability solver from the Cold Storage job, then the remaining 16 outlines.
+- Tiles: Trainer Hill tileset (frontier look), plus spin arrows restored from the FRLG Rocket Hideout and ice from Shoal Cave / Sootopolis.
+
+ROM: 21 maps × ~0.9 KB ≈ 20 KB, plus scripts.
+
+## 5. Battle Garden
+**Catch phase**: an outdoor garden map with Safari rules (reuses the Safari battle code: throw ball, bait, rock, run), a fixed number of Safari Balls (e.g. 15) and a step limit.
+- The run seed generates the encounter table: species pool per level mode, rarer/stronger species in the inner beds.
+- Each wild mon's moveset is a **random set from the Orchid competitive pool for that species**, so a catch is usable as it is. **Q5.**
+- Caught mons go into the facility party (vanilla `rentalMons` storage). Your own party is stashed, as the Factory does it.
+- The phase ends when you have 6 mons or run out of balls.
+
+**Battle phase**: **7 elite trainers** with competitive sets and band-3/4 AI, using your caught team at the flat level.
+- One full clear = one set, and the streak counts sets.
+- Brain: "Head Gardener" on set 3 (silver) and set 7 (gold).
+- **You can't bring your own Pokémon** into the Garden. You fight only with what you caught.
+- If you catch fewer than 6, you fight with what you have. There are no loaners, even below 3. Catching nothing ends the run as a loss.
+
+## 6. Battle Dungeon (decided 2026-12-09)
+Pyramid core: random square layouts, limited light radius, a separate bag, wild mons and trainers, your own 3 Pokémon at the flat level. Changes:
+
+- **30 floors per run** (vanilla is 7).
+- **Miniboss every 7 floors** (7, 14, 21, 28): a totem-style mon with boosted stats and a pre-battle aura, guarding the stairs. **Floor 30** is the Dungeon Master. Your first clear gives silver, and a clear on a later run gives gold with a harder team, as in the Spire.
+- **Relics**: after each floor, pick 1 of 3 passive perks for the rest of the run. Examples: heal 10% after each battle, +1 Speed on entry, Shell Bell effect team-wide, 1.5× crit chance, the first faint each floor survives at 1 HP. They're stored as a 32-bit mask (32 relics).
+- **Random rooms**:
+  - **Kecleon shop**: spend Dungeon Coins earned from trainers on items and relics.
+  - **Poké Ball pickups**: ordinary item balls on the floor (the Pyramid's existing item-ball objects). Some are **cursed**: instead of an item they put a debuff on your lead Pokémon. You can't tell which until you open one. The curse table is rolled from the seed:
+    - a status condition (poison, burn, paralysis, sleep)
+    - all PP drained from one of the lead's moves
+    - −1 to a stat for the next battle
+    - HP down 25%
+  - The cursed share rises with depth, e.g. 10% of balls on floors 1-10 and 25% on floors 21-30. The stronger curses only appear deeper.
+  - No shrines or merchant swaps (decided).
+- **Nurses are rare**: a Field Nurse who fully heals appears on about 1 floor in 6 (~5 per run). Never two floors in a row, never on a miniboss floor, and never on the floor just before one, so bosses stay a real resource check. Rolled from the run seed.
+- HP/PP carry between floors. There's no other healing apart from items, relics and the rare nurse.
+- Suspend-save on any stairs.
+- No hunger/food timers.
+- Save: floor (u8), relic mask (u32), coins (u16), nurse/room state from the seed ≈ 8 B in SaveBlock3. The Pyramid bag is reused.
+
+## 7. Battle Market: the Curry Cook-Off (approved 2026-12-09, Q-M1/Q-M2)
+A hawker-centre market. You fight the stall-holders for ingredients, cook the curry on the order ticket, and serve it. In most sets the diner is a Food Critic, but on Brain sets it's the **Head Chef**, who is the facility's Frontier Brain. How well you cook decides how hard the 7th battle is.
+
+**Team**: your own Pokémon, flat level. **Doubles with 4** is my recommendation, because none of the other facilities are doubles (**Q-M1**).
+
+### A set ("service") = 6 stall battles + 1 serving battle
+1. **Order ticket.** The run seed draws a curry order:
+   - a **base** (rice, roti, noodles)
+   - a **main** (one of ~12, e.g. fish head, chicken, prawns, tofu, mutton)
+   - a **target flavour** (Spicy / Dry / Sweet / Bitter / Sour, the Gen 3 berry flavours)
+   - a **heat band** (e.g. heat 3-4 of 5)
+
+   Later sets add requirements: a garnish, two mains, or an exact heat.
+2. **Market floor: choose your route.** 8 stalls, and you challenge **6 of them in any order**. Each stall's sign shows what it sells and how tough it is.
+   - Each stall-holder's team type matches the stall: the fishmonger has Water types, the spice merchant Fire, the greengrocer Grass, the dairy Normal (Miltank), the noodle stall Fighting, the fruit stall Bug/Grass, the butcher Dark, the tea stall Psychic.
+   - Beating a stall-holder gives that stall's ingredient.
+3. **Quality.** Each ingredient is graded ★1-3. The base grade comes from the stall's tier. Win without fainting and it goes up a star. Win within the turn target and it gets **Fresh** (+1 score when cooked).
+4. **Spices are Berries.** The spice merchant and fruit stall pay out Berries. Berries already have flavour values in `berry.c`, and they set the curry's flavour and heat (heat = the Spicy total).
+5. **Basket: 6 slots.** You can discard to make room. Every choice costs something: a stall you skip is an ingredient you'll never see this set.
+6. **Snacking (risk/reward).** Between battles you can **eat** an ingredient for a buff in the next battle. It's gone from the recipe afterwards.
+   - The flavour picks the stat, using the Gen 3 nature/flavour links: Spicy → Atk, Dry → SpA, Sweet → Spe, Bitter → SpD, Sour → Def, each +1 at battle start.
+   - Higher quality gives a longer buff (★3 also gives +1 crit stage).
+7. **Market events** (rolled from the seed):
+   - **Rush hour**: after battle 3, two unvisited stalls sell out.
+   - **Rival cook**: a roaming trainer who, if you beat them, hands over their whole basket. If you skip them, they buy out the stall you were about to visit.
+   - **Barter Auntie**: a non-battle stall that swaps 2 of your ingredients for 1 of your choice, once per service.
+   - **Daily special**: a 9th stall with a ★3 rare ingredient, guarded by a tougher trainer (mini-boss).
+8. **Cooking (after battle 6).** At the Chef's counter you pick a base, a main and up to 3 spices/extras from your basket. The score adds up:
+   - **requirements met**: base and main right, garnish if asked
+   - **flavour match**: the dominant flavour of the berries vs the target
+   - **heat in band**
+   - **quality and Fresh bonuses**
+   - a **combo bonus** for listed pairings, e.g. coconut + prawns, or a sour berry with fish
+
+   The dish gets a grade: **C / B / A / S**.
+9. **Serving battle (battle 7).** You serve the dish, then battle the diner. The grade sets the battle:
+
+   | Grade | Effect |
+   |---|---|
+   | S | your team fully healed, diner's lead Drowsy (Yawn), +BP |
+   | A | full heal |
+   | B | half heal |
+   | C | no heal, diner's team +1 Speed ("hangry") |
+   | Order failed (no base or main) | no heal, diner's team +1 to all stats |
+
+### The Head Chef (Frontier Brain)
+- On **set 3 (battle 21, silver)** and **set 7 (battle 49, gold)** the diner is the Head Chef. The order is the Chef's **signature curry**: two mains, a garnish, a narrow heat band and a combo requirement.
+- The gold signature also needs a **secret ingredient** that only the set-7 daily special stall sells. Its mini-boss is the Chef's **Sous Chef**.
+- The grade table above applies to the Chef too, so a great curry is your best weapon against the Brain.
+
+### Recipe book (keeps between runs)
+- Every curry you serve at **A or better** (base × main × flavour) is logged.
+- Completion milestones give BP and titles, and the full book gives a cosmetic reward. It costs 8 B of permanent storage (64 entries).
+
+### Implementation notes
+- **~24 ingredients** in a small data table (name, category, flavour vector, stall). They're *not* real items, so the bag stays clean and item ROM isn't spent.
+- Each ingredient borrows the icon of an existing item (Moomoo Milk, Big/Tiny Mushroom, Honey, Sweet Heart, Lava Cookie…), so there's no new art for the mechanics pass. The expansion here has no Gen 8 curry ingredient items.
+- Run save: basket 6 × 1 B (5-bit id + 2-bit quality + Fresh) + visited-stall mask + snack buff + set index ≈ 10 B in SaveBlock3. The order comes from the seed.
+- The cooking and basket UI starts as script menus (multichoice lists + text). The proper Orchid screens go through design review later.
+- Market map: one hawker-centre room using the existing kit, with 8 stall counters + the Chef's counter. It's a placeholder layout first.
+
+---
+
+## 8. Build order
+1. Framework: slots + aliases, flat levels, seed/run state, difficulty table, symbol hand-out.
+2. **Factory** (data swap, proves the framework).
+3. **Spire** (maps + puzzles; most map work, so start early).
+4. **Club** (vibe hook).
+5. **Garden** (Safari + party plumbing).
+6. **Dungeon** (Pyramid + relics/events/minibosses).
+7. **Market** (ingredient + cooking system).
+
+Each step goes in its own branch from engine-dev, is tested in the headless harness with targeted tests only, and is merged one at a time.
+
+## 9. ROM estimate
+| Item | Size |
+|---|---|
+| New C (facility logic, hooks) | ~40-60 KB |
+| Set pools (Factory/Garden/Club/elite trainers) | ~30-50 KB |
+| Spire maps + scripts | ~25 KB |
+| Dungeon/Garden/Club/Market maps (reuse vanilla frontier maps first) | ~10 KB |
+| **Total** | **~0.1-0.15 MB of ~6.3 MB free** |
+
+Scripts are small, so the real budget is music and graphics. Facility art goes through design review later.
+
+## 10. Decisions (2026-12-09)
+- Battle Market: ingredients from stall trainers, cook a curry, serve it to the Head Chef (Brain). Detailed in §7, approved.
+- Record mixing: dropped.
+- Flat level: scale up and down.
+- Spire: carry HP/PP, heal + suspend every 10th floor, Tycoon only at 100.
+- Garden: competitive-pool movesets; no loaners; no own Pokémon.
+- Dungeon: 30 floors, relics, Kecleon shop, cursed Poké Ball pickups (status, PP drain, stat drop, HP loss), miniboss every 7 floors, rare nurses.
+
+## 11. Answered (2026-12-09)
+- **Q-M1** Battle Market team: the player's own Pokémon, **doubles with 6**.
+- **Q-M2** Market draft as written in §7: yes.
+- **Q7** Facility slot mapping as in §1a: yes.
+- **Q8** Brain names and teams: placeholders for now, story pass later.
+
+## 12. Build log
+- **Pokétopia test maps**: a Battle Park Gate building in Pokétopia Gate leads into the old frontier
+  reception gate, so the vanilla frontier exterior and lobbies serve as the Battle Park for now.
+- **Factory**: `factory_sets.txt` (80 sets, 4 tiers) -> `factory_sets.py` -> `gOrchidFactoryMons`.
+  Every set is checked against learnsets and abilities.
+- **Spire** (first pass): `spire_floors.py` builds 4 puzzle floors, the Rest floor and the Top on the
+  **Trainer Hill tileset**, each checked by a solver. The Tower lobby's singles counter is the Spire
+  Guide. The engine has no FRLG tilesets in Emerald builds (the Rocket Hideout spin tiles and Silph
+  Co pads only compile for FireRed), so the first floors use Trainer Hill slide arrows, hop bars and
+  coord-event teleport pads. Still to do: 16 more layouts; ice and true spin floors, which need a
+  Spire tileset (port the Hideout spinners + stop tile, and ice; the unused RS Mossdeep Gym tileset,
+  `gTileset_Unused2`, has Hoenn-style slide/walk arrows, switches and a warp pad); suspend-save on
+  the Rest floor (saving is off in the Spire for now); Tycoon name and team.
+- **Club** (first pass): the Arena lobby counter is the Club Guide. The night is one script on
+  `BattleClub_Floor` (reuses the Arena battle room layout, DJ + dancers). `orchid_club.c` has an
+  18-track vibe deck: lead stat stages go through the totem-boost queue ("The beat hits X!") and
+  field effects through the trainer starting-status flags. Opponents are frontier trainers with
+  teams from `club_sets.txt` (36 music/dance sets, 3 tiers; `factory_sets.py --pool club`). Heal
+  after every battle; after 7 wins you keep dancing or leave; the Headliner (Arena Brain slot,
+  placeholder Greta data) is battles 21 and 49. Still to do: a real club tileset, volatile vibes
+  (Yawn, confusion, Focus Energy, Perish beat), Sound-move boost, suspend between nights,
+  Headliner name and team.
+- **Garden** (first pass): the Pike lobby counter is the Garden Guide. Your party is saved and the
+  party is emptied; `BattleGarden_Field` (garden_maps.py, General tileset blocks) runs Safari mode
+  with 15 balls and 400 steps. A `CreateWildMon` hook makes every wild Pokémon a full Factory-pool
+  set at the flat level: tiers 1-2 in the outer beds, 3-4 past the hedge, 8 + 5 species per set from
+  the run seed. Catching ends at 6, no balls, no steps, the gardener or RETIRE. Catch nothing = run
+  over. `BattleGarden_Court` (Tower battle room layout): 7 elites with tier 3-4 teams, heal between
+  battles, then catch a fresh team for the next set. Head Gardener (Pike Brain slot, placeholder) on
+  battles 21 and 49. The record counts sets. Still to do: flowers/hedge art, Head Gardener name and team,
+  bait/rock effects tuned for the beds.
+- **Dungeon** (first pass): the Pyramid lobby starts a Dungeon run (`OrchidDungeon_StartRun` after
+  `pyramid_init`), and the run ends when results are recorded. The Pyramid's random floors, light, bag,
+  wild Pokémon and trainers are kept. 30 floors: `curChallengeBattleNum` cycles 0-6 for the Pyramid's
+  tables (layouts, palettes, pickups, the start menu pips), and the real floor is run data. The popup and
+  chip read "Floor N", and floor 30 is "Dungeon Depths". Every staircase offers 1 of 3 relics
+  (`dynmultichoice`), 15 relics: after-battle heal/PP/cure, lead +1 stat, double coins, Lantern
+  (+16 light), Clover (half the curses), Purity Amulet, Phoenix Plume, Vigor Root. Guardians on
+  the stairs of 7/14/21/28: a tier 3-4 Factory set at the flat level with a totem aura (+1 to 1-5
+  stats). Its win is read from the guardian fainting, because the Pyramid's ON_RESUME clears the outcome.
+  Trainers pay 2-4 coins. The Kecleon shop (about 1 floor in 5) and the Field Nurse (about 1 in 6,
+  never back to back, never on or just before a guardian floor) take over the floor's last item balls.
+  Cursed balls: 10/18/25% by depth, with nastier curses deeper. The Dungeon Master (the Pyramid Brain
+  slot, placeholder Brandon text) always waits on floor 30: silver, then gold, then rematches.
+  Still to do: Dungeon text for the lobby/top (still Pyramid/Brandon), the engine relics (crit, Shell
+  Bell, survive a faint), rest-floor suspend on stairs, and a Kecleon/nurse room look instead of a
+  swapped item ball.
+- **Market** (first pass): both Palace lobby counters are the Market Guide. Your own party (all of it,
+  2+ Pokémon) is saved and flattened, and battles are doubles. `BattleMarket_Floor` (market_maps.py)
+  reuses LAYOUT_HAWKER_CENTRE with the 8 stall-holders at its counters and the Chef in the aisle. The
+  order ticket (seeded): today's noodle-stall base, a main some stall sells, a flavour and a heat band.
+  Each stall sells one seeded ingredient, easy or tough, and its team takes the stall's types first
+  (Factory pool, falling back to the tier). An ingredient gets ★1 (★2 from a tough stall), +★ for no
+  faints, and fresh for a win in under 5 turns. The basket holds 6, and a 7th asks you to drop one.
+  Rush hour: after the 3rd stall, two seeded stalls sell out. The Chef menu: order ticket, snack (the
+  flavour's stat +1, ★3 gives +2, next battle, both your battlers), Cook (pot of up to 5, toggle list).
+  Score: base 20, main 30, flavour 25, heat 15, 3 per ★, 3 per fresh, combos 10. No base or no main =
+  failed order. B 70, A 95, S 120. Serving: Food Critic, or the Head Chef (Brain slot) on battles 21/49.
+  S = full heal and the diner's lead -1 Speed, A = full heal, B = half HP, C = diner +1 Speed,
+  failed = diner +1 to all. A or better logs main × flavour in `marketRecipeBook` (40 of 64 bits).
+  HP and PP carry through a service, and the team heals when the next service starts.
+  Changes from §7, to revisit: S uses -1 Speed instead of Yawn, a ★3 snack gives +2 instead of a crit
+  stage, and the recipe book drops the base. Stall-holders battle under frontier trainer names/pics.
+  Not built yet: rival cook, Barter Auntie, daily special, the Head Chef's signature order and secret
+  ingredient, recipe-book milestones, Market text for the lobby.
