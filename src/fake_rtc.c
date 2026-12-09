@@ -30,11 +30,25 @@ struct SiiRtcInfo *FakeRtc_GetCurrentTime(void)
 #endif
 }
 
+// A save made before the fake clock existed holds no valid date there (SaveBlock3 grew).
+// Restart the clock at 10:00, as a new game does, and drop the old real-RTC local time offset.
+static void FakeRtc_RepairIfInvalid(struct SiiRtcInfo *fakeRtc)
+{
+    if (fakeRtc->month >= MONTH_JAN && fakeRtc->month <= MONTH_DEC && fakeRtc->day != 0
+     && fakeRtc->hour < HOURS_PER_DAY && fakeRtc->minute < MINUTES_PER_HOUR && fakeRtc->second < SECONDS_PER_MINUTE)
+        return;
+    FakeRtc_ManuallySetTime(0, 10, 0, 0);
+    memset(&gSaveBlock2Ptr->localTimeOffset, 0, sizeof(gSaveBlock2Ptr->localTimeOffset));
+}
+
 void FakeRtc_GetRawInfo(struct SiiRtcInfo *rtc)
 {
     struct SiiRtcInfo *fakeRtc = FakeRtc_GetCurrentTime();
     if (fakeRtc != NULL)
+    {
+        FakeRtc_RepairIfInvalid(fakeRtc);
         memcpy(rtc, fakeRtc, sizeof(struct SiiRtcInfo));
+    }
 }
 
 void FakeRtc_TickTimeForward(void)
@@ -116,6 +130,8 @@ void FakeRtc_ManuallySetTime(u32 day, u32 hour, u32 minute, u32 second)
 
 u32 FakeRtc_GetSecondsRatio(void)
 {
+    if (OW_FAKE_RTC_SPEED != 0)
+        return OW_FAKE_RTC_SPEED;
     return (OW_ALTERED_TIME_RATIO == GEN_8_PLA)   ? 60 :
            (OW_ALTERED_TIME_RATIO == GEN_9)       ? 20 :
            (OW_ALTERED_TIME_RATIO == TIME_DEBUG)  ?  1 :

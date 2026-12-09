@@ -35,6 +35,7 @@
 #include "pokenav.h"
 #include "rotom_phone.h"
 #include "region_map.h"
+#include "rtc.h"
 #include "safari_zone.h"
 #include "save.h"
 #include "scanline_effect.h"
@@ -93,6 +94,8 @@ enum
 #define TAG_OSM_PILL         0x6E28 // location pill (drawn at runtime)
 #define TAG_OSM_OBJ_PAL      (0x6E29 | BLEND_IMMUNE_FLAG) // start_obj.pal: banner, tab
 #define TAG_OSM_PILL_PAL     (0x6E2A | BLEND_IMMUNE_FLAG) // start_obj.pal with the cap ramp of the current weather: location pill
+#define TAG_OSM_CLOCK        0x6E2B // clock pill, bottom left (drawn at runtime)
+#define TAG_OSM_CLOCK_PAL    (0x6E2C | BLEND_IMMUNE_FLAG) // start_obj.pal with the cap ramp of the time of day: clock pill
 
 // Start menu v2: the tab and the location pill are drawn into an off-screen window, then copied to OBJ tiles.
 #define OSM2_CANVAS_W        16 // tiles
@@ -162,6 +165,9 @@ EWRAM_DATA static u8 sOrchidBannerCount = 0;
 EWRAM_DATA static u8 sOrchidTabSpriteIds[2] = {0};
 EWRAM_DATA static u8 sOrchidPillSpriteIds[2] = {0};
 EWRAM_DATA static bool8 sOrchidPillShown = FALSE;
+EWRAM_DATA static u8 sOrchidClockSpriteId = 0;
+EWRAM_DATA static bool8 sOrchidClockShown = FALSE;
+EWRAM_DATA static s8 sOrchidClockMinute = 0; // the minute on show; redrawn when the in-game clock moves on
 EWRAM_DATA static s16 sOrchidBannerY = 0;
 EWRAM_DATA static u8 sOrchidSlideTaskId = 0;
 EWRAM_DATA static bool8 sOrchidSlideIn = FALSE; // slide in on the next open (a fresh START press)
@@ -611,6 +617,12 @@ static const struct SpriteTemplate sSpriteTemplate_OrchidPill =
     .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
 };
 
+static const struct SpriteTemplate sSpriteTemplate_OrchidClock =
+{
+    .tileTag = TAG_OSM_CLOCK, .paletteTag = TAG_OSM_CLOCK_PAL, .oam = &sOam_OrchidTab, .anims = sAnims_OrchidTab,
+    .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+
 static const struct WindowTemplate sOrchidCanvasTemplate =
 {
     .bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = OSM2_CANVAS_W, .height = OSM2_CANVAS_H,
@@ -790,6 +802,80 @@ static void OrchidStartMenu_DestroyPill(void)
     sOrchidPillShown = FALSE;
 }
 
+// Clock pill: the location pill's twin in the bottom-left corner (mirrored 9 px margin), the in-game time
+// with a cap that follows the time of day. It slides in from the left with the location pill and redraws
+// itself whenever the minute changes (the fake clock runs OW_FAKE_RTC_SPEED times faster than real time).
+#define OSM2_CLOCK_SPRITE_Y (DISPLAY_HEIGHT - OSM2_PILL_Y - 14 - 1) // sprite top: box bottom 9 px above the edge
+
+static const u8 sOrchidClockCaps[TIMES_OF_DAY_COUNT] =
+{
+    [TIME_MORNING] = ORCHID_WXCAP_CLOCK_MORNING,
+    [TIME_DAY] = ORCHID_WXCAP_CLOCK_DAY,
+    [TIME_EVENING] = ORCHID_WXCAP_CLOCK_EVENING,
+    [TIME_NIGHT] = ORCHID_WXCAP_CLOCK_NIGHT,
+};
+
+static void OrchidStartMenu_DrawClock(void)
+{
+    u32 cap = sOrchidClockCaps[GetTimeOfDay()]; // also refreshes gLocalTime
+    u8 canvas, *p;
+
+    sOrchidClockMinute = gLocalTime.minutes;
+    LoadPalette(sOrchidWeatherCapRamps[cap], OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_OSM_CLOCK_PAL)) + OSM2_ACCENT_DARK,
+                sizeof(sOrchidWeatherCapRamps[cap]));
+    canvas = AddWindow(&sOrchidCanvasTemplate);
+    if (canvas == WINDOW_NONE)
+        return;
+    p = ConvertIntToDecimalStringN(gStringVar4, gLocalTime.hours, STR_CONV_MODE_LEFT_ALIGN, 2);
+    *p++ = CHAR_COLON;
+    ConvertIntToDecimalStringN(p, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
+    FillWindowPixelBuffer(canvas, PIXEL_FILL(0));
+    OrchidDrawRoundedBox(canvas, 0, 1, GetStringWidth(FONT_NORMAL, gStringVar4, 0) + OSM2_PILL_PAD, 14, 4,
+                         OSM2_PANEL, OSM2_INK, OSM2_WHITE, OSM2_PANEL_SHADE);
+    BlitBitmapRectToWindow(canvas, gOrchidWeatherCaps_Gfx, 0, cap * 16, 24, ORCHID_WXCAP_COUNT * 16, 0, 0, 17, 16);
+    AddTextPrinterParameterized4(canvas, FONT_NORMAL, OSM2_PILL_TEXT_DX, 0, 0, 0, sOrchidPillColors, TEXT_SKIP_DRAW, gStringVar4);
+    OrchidCanvasToObj(canvas, TAG_OSM_CLOCK, 0, 0, 8, 4);
+    RemoveWindow(canvas);
+}
+
+static void OrchidStartMenu_CreateClock(void)
+{
+    struct SpriteSheet sheet = {gOrchidStartBanner_Gfx, 32 * TILE_SIZE_4BPP, TAG_OSM_CLOCK}; // placeholder, redrawn below
+    struct SpritePalette pal = {gOrchidStartObj_Pal, TAG_OSM_CLOCK_PAL};
+
+    if (LoadSpritePalette(&pal) == 0xFF)
+        return;
+    LoadSpriteSheet(&sheet);
+    if (GetSpriteTileStartByTag(TAG_OSM_CLOCK) == TAG_NONE)
+    {
+        FreeSpritePaletteByTag(TAG_OSM_CLOCK_PAL);
+        return;
+    }
+    OrchidStartMenu_DrawClock();
+    sOrchidClockSpriteId = CreateSprite(&sSpriteTemplate_OrchidClock, OSM2_PILL_X + 32, OSM2_CLOCK_SPRITE_Y + 16, 2);
+    sOrchidClockShown = TRUE;
+}
+
+static void OrchidStartMenu_UpdateClock(void)
+{
+    if (!sOrchidClockShown)
+        return;
+    RtcCalcLocalTime();
+    if (gLocalTime.minutes != sOrchidClockMinute)
+        OrchidStartMenu_DrawClock();
+}
+
+static void OrchidStartMenu_DestroyClock(void)
+{
+    if (!sOrchidClockShown)
+        return;
+    if (sOrchidClockSpriteId != MAX_SPRITES)
+        DestroySprite(&gSprites[sOrchidClockSpriteId]);
+    FreeSpriteTilesByTag(TAG_OSM_CLOCK);
+    FreeSpritePaletteByTag(TAG_OSM_CLOCK_PAL);
+    sOrchidClockShown = FALSE;
+}
+
 static void OrchidStartMenu_SetSlide(s32 bannerDx, s32 pillDx)
 {
     u32 i;
@@ -807,12 +893,15 @@ static void OrchidStartMenu_SetSlide(s32 bannerDx, s32 pillDx)
         for (i = 0; i < 2; i++)
             gSprites[sOrchidPillSpriteIds[i]].x2 = -pillDx;
     }
+    if (sOrchidClockShown && sOrchidClockSpriteId != MAX_SPRITES)
+        gSprites[sOrchidClockSpriteId].x2 = -pillDx;
 }
 
 static void Task_OrchidStartMenuSlide(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
+    OrchidStartMenu_UpdateClock();
     if (tSlideMode == SLIDE_OPEN)
     {
         OrchidStartMenu_SetSlide(sOrchidSlideOpen[tSlideFrame][0], sOrchidSlideOpen[tSlideFrame][1]);
@@ -875,8 +964,8 @@ static void OrchidStartMenu_CreateIcons(void)
         return;
     if (n > OSM2_MAX_ENTRIES)
         n = OSM2_MAX_ENTRIES;
-    // banner (up to 3) + tab (2) + icons + location pill (2)
-    if (CountFreeSpriteSlots() < n + sOrchidBannerLayout[n - 1][1] + 2 + 2 + ORCHID_SPRITE_RESERVE)
+    // banner (up to 3) + tab (2) + icons + location pill (2) + clock pill (1)
+    if (CountFreeSpriteSlots() < n + sOrchidBannerLayout[n - 1][1] + 2 + 2 + 1 + ORCHID_SPRITE_RESERVE)
         return; // the menu still works (and closes), without its art
     if (LoadSpritePalette(&objPal) == 0xFF || LoadSpritePalette(&pal) == 0xFF)
     {
@@ -928,6 +1017,7 @@ static void OrchidStartMenu_CreateIcons(void)
 
     if (sOrchidChip == ORCHID_CHIP_LOCATION)
         OrchidStartMenu_CreatePill();
+    OrchidStartMenu_CreateClock();
 
     sOrchidSlideTaskId = CreateTask(Task_OrchidStartMenuSlide, 0x50);
     if (sOrchidSlideIn)
@@ -955,6 +1045,7 @@ static void OrchidStartMenu_DestroyIcons(void)
     for (i = 0; i < 2; i++)
         DestroySprite(&gSprites[sOrchidTabSpriteIds[i]]);
     OrchidStartMenu_DestroyPill();
+    OrchidStartMenu_DestroyClock();
     DestroyTask(sOrchidSlideTaskId);
     FreeSpriteTilesByTag(TAG_OSM_ICONS);
     FreeSpriteTilesByTag(TAG_OSM_BANNER);
