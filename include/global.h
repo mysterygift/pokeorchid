@@ -257,6 +257,17 @@ struct NPCFollower
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+// Orchid battle facilities: the run in progress (src/orchid_facilities.c). seed 0 = no run.
+#define ORCHID_FACILITY_RUN_DATA_SIZE 24
+struct OrchidFacilityRun
+{
+    u32 seed;
+    u16 progress;  // battles won / floor reached in this run
+    u8 facility;   // ORCHID_FACILITY_* (a FRONTIER_FACILITY_* slot)
+    u8 lvlMode;    // FRONTIER_LVL_50 or FRONTIER_LVL_OPEN (flat Lv 100)
+    u8 data[ORCHID_FACILITY_RUN_DATA_SIZE]; // per-facility state
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -275,6 +286,8 @@ struct SaveBlock3
     u8 dexCatalogued[NUM_DEX_FLAG_BYTES]; // Orchid: species caught at least twice (Pokédex HABITATS)
     u32 researchClaimed;                  // Orchid: Palm's research tasks whose reward was claimed (bit per task)
     u32 researchNotified;                 // ... whose completion Rotom already announced
+    struct OrchidFacilityRun facilityRun; // Orchid: battle facility run in progress
+    u8 marketRecipeBook[8];               // Orchid: Battle Market curries served at grade A or better (kept between runs)
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif

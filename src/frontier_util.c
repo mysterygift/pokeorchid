@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_facilities.h"
 #include "frontier_util.h"
 #include "easy_chat.h"
 #include "event_data.h"
@@ -981,6 +982,7 @@ static void SetSelectedPartyOrder(void)
     for (i = 0; i < gSpecialVar_0x8005; i++)
         gSelectedOrderFromParty[i] = gSaveBlock2Ptr->frontier.selectedPartyMons[i];
     ReducePlayerPartyToSelectedMons();
+    OrchidFacility_FlattenPlayerParty(); // Orchid: flat Lv 50 / Lv 100 for the challenge
 }
 
 static void DoSoftReset_(void)
@@ -2054,8 +2056,7 @@ static void AppendIfValid(enum Species species, enum Item heldItem, u16 hp, enum
         return;
     if (gSpeciesInfo[species].isFrontierBanned)
         return;
-    if (lvlMode == FRONTIER_LVL_50 && monLevel > FRONTIER_MAX_LEVEL_50)
-        return;
+    // Orchid: any level may enter; the challenge sets everyone to the flat level
 
     for (i = 0; i < *count && speciesArray[i] != species; i++)
         ;
@@ -3281,9 +3282,7 @@ u8 GetFrontierEnemyMonLevel(enum FrontierLevelMode lvlMode)
         level = FRONTIER_MAX_LEVEL_50;
         break;
     case FRONTIER_LVL_OPEN:
-        level = GetHighestLevelInPlayerParty();
-        if (level < FRONTIER_MIN_LEVEL_OPEN)
-            level = FRONTIER_MIN_LEVEL_OPEN;
+        level = ORCHID_FLAT_LEVEL_100; // Orchid: Open Level is a flat Lv 100
         break;
     }
 

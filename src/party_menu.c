@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_facilities.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -7554,10 +7555,8 @@ static u8 GetBattleEntryLevelCap(void)
         return MAX_LEVEL;
     case FACILITY_UNION_ROOM:
         return UNION_ROOM_MAX_LEVEL;
-    default: // Battle Frontier
-        if (gSpecialVar_0x8004 == FRONTIER_LVL_50)
-            return FRONTIER_MAX_LEVEL_50;
-        return FRONTIER_MAX_LEVEL_OPEN;
+    default: // Battle Frontier: Orchid flat levels, so any level may enter
+        return MAX_LEVEL;
     }
 }
 
