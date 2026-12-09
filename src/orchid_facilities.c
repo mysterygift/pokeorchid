@@ -10,6 +10,8 @@
 #include "random.h"
 #include "constants/battle_ai.h"
 #include "constants/trainers.h"
+#include "constants/orchid_factory.h"
+#include "data.h"
 
 // ---------------------------------------------------------------- run state
 
@@ -275,3 +277,5 @@ u64 OrchidFacility_GetAiFlags(void)
 {
     return sBandAiFlags[OrchidFacility_GetBand()];
 }
+
+#include "data/battle_frontier/orchid_factory_mons.h"

@@ -3266,7 +3266,10 @@ u8 SetFacilityPtrsGetLevel(void)
     else
     {
         gFacilityTrainers = gBattleFrontierTrainers;
-        gFacilityTrainerMons = gBattleFrontierMons;
+        if (VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_FACTORY)
+            gFacilityTrainerMons = gOrchidFactoryMons;
+        else
+            gFacilityTrainerMons = gBattleFrontierMons;
         return GetFrontierEnemyMonLevel(gSaveBlock2Ptr->frontier.lvlMode);
     }
 }

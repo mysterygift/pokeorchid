@@ -1,10 +1,15 @@
 #include "global.h"
+#include "battle_factory.h"
+#include "battle_frontier.h"
+#include "event_data.h"
 #include "frontier_util.h"
 #include "load_save.h"
 #include "orchid_facilities.h"
 #include "pokemon.h"
 #include "test/test.h"
+#include "constants/battle_factory.h"
 #include "constants/battle_frontier.h"
+#include "constants/orchid_factory.h"
 
 TEST("Orchid facilities: every block of the pool is a full shuffle")
 {
@@ -87,3 +92,67 @@ TEST("Orchid facilities: a flattened party is saved at its real levels")
     EXPECT(!OrchidFacility_IsFlatPartyActive());
 }
 
+
+TEST("Orchid Factory: every pool set builds with its own species, item, ability and moves")
+{
+    u32 i, j;
+    struct Pokemon mon;
+
+    for (i = 0; i < ORCHID_FACTORY_MON_COUNT; i++)
+    {
+        const struct TrainerMon *fmon = &gOrchidFactoryMons[i];
+        CreateFacilityMon(fmon, 50, 31, 0, 0, &mon);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_SPECIES), fmon->species);
+        EXPECT_EQ(GetMonData(&mon, MON_DATA_HELD_ITEM), fmon->heldItem);
+        EXPECT_EQ(GetMonAbility(&mon), fmon->ability);
+        for (j = 0; j < MAX_MON_MOVES; j++)
+        {
+            EXPECT_NE(fmon->moves[j], MOVE_NONE);
+            EXPECT_EQ(GetMonData(&mon, MON_DATA_MOVE1 + j), fmon->moves[j]);
+        }
+    }
+}
+
+static void SetUpFactory(enum FrontierLevelMode lvlMode, u32 winStreak)
+{
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_FACTORY);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    gSaveBlock2Ptr->frontier.lvlMode = lvlMode;
+    gSaveBlock2Ptr->frontier.factoryWinStreaks[FRONTIER_MODE_SINGLES][lvlMode] = winStreak;
+    gSaveBlock2Ptr->frontier.curChallengeBattleNum = 0;
+}
+
+TEST("Orchid Factory: a fresh Lv 50 run rents tier 1-2 sets and meets tier 1")
+{
+    u32 i, j;
+
+    SetUpFactory(FRONTIER_LVL_50, 0);
+    gSpecialVar_0x8004 = BATTLE_FACTORY_FUNC_GENERATE_RENTAL_MONS;
+    CallBattleFactoryFunction();
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        EXPECT_LE(gSaveBlock2Ptr->frontier.rentalMons[i].monId, ORCHID_FACTORY_TIER2_LAST);
+        for (j = 0; j < i; j++)
+            EXPECT_NE(gOrchidFactoryMons[gSaveBlock2Ptr->frontier.rentalMons[i].monId].species,
+                      gOrchidFactoryMons[gSaveBlock2Ptr->frontier.rentalMons[j].monId].species);
+    }
+    gSpecialVar_0x8004 = BATTLE_FACTORY_FUNC_GENERATE_OPPONENT_MONS;
+    CallBattleFactoryFunction();
+    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+        EXPECT_LE(gFrontierTempParty[i], ORCHID_FACTORY_TIER1_LAST);
+}
+
+TEST("Orchid Factory: a long streak meets tier 3-4 sets")
+{
+    u32 i;
+
+    SetUpFactory(FRONTIER_LVL_OPEN, 6 * FRONTIER_STAGES_PER_CHALLENGE);
+    gSpecialVar_0x8004 = BATTLE_FACTORY_FUNC_GENERATE_RENTAL_MONS;
+    CallBattleFactoryFunction();
+    for (i = 0; i < PARTY_SIZE; i++)
+        EXPECT_GE(gSaveBlock2Ptr->frontier.rentalMons[i].monId, ORCHID_FACTORY_TIER3_FIRST);
+    gSpecialVar_0x8004 = BATTLE_FACTORY_FUNC_GENERATE_OPPONENT_MONS;
+    CallBattleFactoryFunction();
+    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+        EXPECT_GE(gFrontierTempParty[i], ORCHID_FACTORY_TIER3_FIRST);
+}

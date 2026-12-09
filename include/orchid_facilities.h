@@ -1,6 +1,8 @@
 #ifndef GUARD_ORCHID_FACILITIES_H
 #define GUARD_ORCHID_FACILITIES_H
 
+#include "data.h"
+
 #include "constants/orchid_facilities.h"
 
 // Run state (gSaveBlock3Ptr->facilityRun). A run keeps a 32-bit seed and regenerates everything else
@@ -27,5 +29,8 @@ struct Pokemon *OrchidFacility_UnflattenForSave(struct Pokemon *mon, struct Poke
 // Difficulty
 enum OrchidFacilityBand OrchidFacility_GetBand(void);
 u64 OrchidFacility_GetAiFlags(void);
+
+// Battle Factory set pool, generated from dev_scripts/battle_facilities/factory_sets.txt
+extern const struct TrainerMon gOrchidFactoryMons[];
 
 #endif // GUARD_ORCHID_FACILITIES_H
