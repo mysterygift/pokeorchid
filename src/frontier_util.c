@@ -2818,6 +2818,17 @@ u8 GetFrontierTrainerFixedIvs(u16 trainerId)
 }
 
 
+// Orchid: the same pick as GetRandomScaledFrontierTrainerId, from a caller's roll instead of Random(),
+// so seeded facilities (the Spire) choose the same trainer for the same floor.
+u16 GetScaledFrontierTrainerIdFromRoll(u8 challengeNum, bool32 hard, u32 roll)
+{
+    const u16 (*ranges)[2] = hard ? sFrontierTrainerIdRangesHard : sFrontierTrainerIdRanges;
+
+    if (challengeNum > 7)
+        challengeNum = 7;
+    return ranges[challengeNum][0] + roll % (ranges[challengeNum][1] - ranges[challengeNum][0] + 1);
+}
+
 u16 GetRandomScaledFrontierTrainerId(u8 challengeNum, u8 battleNum)
 {
     u16 trainerId;

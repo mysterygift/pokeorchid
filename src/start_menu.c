@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_spire.h"
 #include "config/save.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -445,7 +446,7 @@ static void BuildStartMenuActions(void)
     {
         BuildSafariZoneStartMenu();
     }
-    else if (InBattlePike())
+    else if (InBattlePike() || OrchidSpire_InSpire()) // Orchid: no saving mid-climb
     {
         BuildBattlePikeStartMenu();
     }

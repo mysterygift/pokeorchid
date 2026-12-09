@@ -5,11 +5,14 @@
 #include "frontier_util.h"
 #include "load_save.h"
 #include "orchid_facilities.h"
+#include "orchid_spire.h"
 #include "pokemon.h"
 #include "test/test.h"
 #include "constants/battle_factory.h"
 #include "constants/battle_frontier.h"
 #include "constants/orchid_factory.h"
+#include "constants/maps.h"
+#include "constants/trainers.h"
 
 TEST("Orchid facilities: every block of the pool is a full shuffle")
 {
@@ -155,4 +158,53 @@ TEST("Orchid Factory: a long streak meets tier 3-4 sets")
     CallBattleFactoryFunction();
     for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
         EXPECT_GE(gFrontierTempParty[i], ORCHID_FACTORY_TIER3_FIRST);
+}
+
+TEST("Orchid Spire: rest floors every 10th, the Top at 100, and no layout twice in a row")
+{
+    u32 floor;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_SPIRE, FRONTIER_LVL_50);
+    for (floor = 1; floor <= ORCHID_SPIRE_TOP_FLOOR; floor++)
+    {
+        u16 map = OrchidSpire_GetFloorMap(floor);
+        if (floor == ORCHID_SPIRE_TOP_FLOOR)
+            EXPECT_EQ(map, MAP_BATTLE_SPIRE_TOP);
+        else if (floor % ORCHID_SPIRE_REST_EVERY == 0)
+            EXPECT_EQ(map, MAP_BATTLE_SPIRE_REST);
+        else
+        {
+            EXPECT_NE(map, MAP_BATTLE_SPIRE_REST);
+            EXPECT_NE(map, MAP_BATTLE_SPIRE_TOP);
+            if (floor > 1)
+                EXPECT_NE(map, OrchidSpire_GetFloorMap(floor - 1));
+        }
+    }
+}
+
+TEST("Orchid Spire: a floor's guard is the same every time for the same run")
+{
+    u32 floor;
+    u16 first[10];
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_SPIRE, FRONTIER_LVL_50);
+    for (floor = 1; floor <= 10; floor++)
+        first[floor - 1] = OrchidSpire_GetFloorTrainer(floor);
+    for (floor = 1; floor <= 10; floor++)
+    {
+        EXPECT_EQ(OrchidSpire_GetFloorTrainer(floor), first[floor - 1]);
+        EXPECT_LT(first[floor - 1], FRONTIER_TRAINERS_COUNT);
+    }
+}
+
+TEST("Orchid Spire: clearing a floor counts it and points the stairs at the next floor")
+{
+    u16 next;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_SPIRE, FRONTIER_LVL_50);
+    OrchidSpire_ClearFloor();
+    EXPECT_EQ(gSaveBlock3Ptr->facilityRun.progress, 1);
+    next = OrchidSpire_GetFloorMap(2);
+    EXPECT_EQ(gSaveBlock1Ptr->dynamicWarp.mapGroup, MAP_GROUP(next));
+    EXPECT_EQ(gSaveBlock1Ptr->dynamicWarp.mapNum, MAP_NUM(next));
 }

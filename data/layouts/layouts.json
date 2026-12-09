@@ -7325,6 +7325,72 @@
       "border_filepath": "data/layouts/SeviiSeaRouteD/border.bin",
       "blockdata_filepath": "data/layouts/SeviiSeaRouteD/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_SPIRE_FLOOR_01",
+      "name": "BattleSpire_Floor01_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainerHill",
+      "border_filepath": "data/layouts/BattleSpire_Floor01/border.bin",
+      "blockdata_filepath": "data/layouts/BattleSpire_Floor01/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_SPIRE_FLOOR_02",
+      "name": "BattleSpire_Floor02_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainerHill",
+      "border_filepath": "data/layouts/BattleSpire_Floor02/border.bin",
+      "blockdata_filepath": "data/layouts/BattleSpire_Floor02/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_SPIRE_FLOOR_03",
+      "name": "BattleSpire_Floor03_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainerHill",
+      "border_filepath": "data/layouts/BattleSpire_Floor03/border.bin",
+      "blockdata_filepath": "data/layouts/BattleSpire_Floor03/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_SPIRE_FLOOR_04",
+      "name": "BattleSpire_Floor04_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainerHill",
+      "border_filepath": "data/layouts/BattleSpire_Floor04/border.bin",
+      "blockdata_filepath": "data/layouts/BattleSpire_Floor04/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_SPIRE_REST",
+      "name": "BattleSpire_Rest_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainerHill",
+      "border_filepath": "data/layouts/BattleSpire_Rest/border.bin",
+      "blockdata_filepath": "data/layouts/BattleSpire_Rest/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_SPIRE_TOP",
+      "name": "BattleSpire_Top_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainerHill",
+      "border_filepath": "data/layouts/BattleSpire_Top/border.bin",
+      "blockdata_filepath": "data/layouts/BattleSpire_Top/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

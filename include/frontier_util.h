@@ -31,6 +31,7 @@ bool8 IsFrontierTrainerFemale(u16 trainerId);
 u8 GetFrontierTrainerFixedIvs(u16 trainerId);
 u16 GetRandomScaledFrontierTrainerId(u8 challengeNum, u8 battleNum);
 void SetBattleFacilityTrainerGfxId(u16 trainerId, u8 tempVarId);
+u16 GetScaledFrontierTrainerIdFromRoll(u8 challengeNum, bool32 hard, u32 roll);
 u16 GetBattleFacilityTrainerGfxId(u16 trainerId);
 u8 GetFrontierTrainerFrontSpriteId(u16 trainerId);
 enum TrainerClassID GetFrontierOpponentClass(u16 trainerId);

@@ -12,7 +12,8 @@
     "gMapGroup_Tiksi",
     "gMapGroup_Voyages",
     "gMapGroup_Holon",
-    "gMapGroup_Sevii"
+    "gMapGroup_Sevii",
+    "gMapGroup_BattleSpire"
   ],
   "gMapGroup_TownsAndRoutes": [
     "TosaPort",
@@ -499,5 +500,13 @@
     "TwoIsland_House",
     "TwoIsland_JoyfulGameCorner",
     "TwoIsland_PokemonCenter_1F"
+  ],
+  "gMapGroup_BattleSpire": [
+    "BattleSpire_Floor01",
+    "BattleSpire_Floor02",
+    "BattleSpire_Floor03",
+    "BattleSpire_Floor04",
+    "BattleSpire_Rest",
+    "BattleSpire_Top"
   ]
 }

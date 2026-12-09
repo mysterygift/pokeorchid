@@ -247,8 +247,22 @@ Scripts are small, so the real budget is music and graphics. Facility art goes t
 - Garden: competitive-pool movesets; no loaners; no own Pokémon.
 - Dungeon: 30 floors, relics, Kecleon shop, cursed Poké Ball pickups (status, PP drain, stat drop, HP loss), miniboss every 7 floors, rare nurses.
 
-## 11. Still open (my recommendation in **bold**)
-- **Q-M1** Battle Market team: own Pokémon in **doubles with 4**, or singles with 3?
-- **Q-M2** Market draft as written in §7? (**yes**)
-- **Q7** Facility slot mapping as in §1a? (**yes**)
-- **Q8** Brain names and teams: placeholders for now? (**yes, story pass later**)
+## 11. Answered (2026-12-09)
+- **Q-M1** Battle Market team: the player's own Pokémon, **doubles with 6**.
+- **Q-M2** Market draft as written in §7: yes.
+- **Q7** Facility slot mapping as in §1a: yes.
+- **Q8** Brain names and teams: placeholders for now, story pass later.
+
+## 12. Build log
+- **Pokétopia test maps**: a Battle Park Gate building in Pokétopia Gate leads into the old frontier
+  reception gate, so the vanilla frontier exterior and lobbies serve as the Battle Park for now.
+- **Factory**: `factory_sets.txt` (80 sets, 4 tiers) -> `factory_sets.py` -> `gOrchidFactoryMons`.
+  Every set is checked against learnsets and abilities.
+- **Spire** (first pass): `spire_floors.py` builds 4 puzzle floors, the Rest floor and the Top on the
+  **Trainer Hill tileset**, each checked by a solver. The Tower lobby's singles counter is the Spire
+  Guide. The engine has no FRLG tilesets in Emerald builds (the Rocket Hideout spin tiles and Silph
+  Co pads only compile for FireRed), so the first floors use Trainer Hill slide arrows, hop bars and
+  coord-event teleport pads. Still to do: 16 more layouts; ice and true spin floors, which need a
+  Spire tileset (port the Hideout spinners + stop tile, and ice; the unused RS Mossdeep Gym tileset,
+  `gTileset_Unused2`, has Hoenn-style slide/walk arrows, switches and a warp pad); suspend-save on
+  the Rest floor (saving is off in the Spire for now); Tycoon name and team.
