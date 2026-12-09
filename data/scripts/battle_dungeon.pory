@@ -1,0 +1,170 @@
+// Battle Dungeon: the Battle Pyramid's floors with relics, guardians, coins, a Kecleon shop, cursed
+// Poké Balls and rare Field Nurses. src/orchid_dungeon.c holds the rules; the Pyramid's floor scripts
+// call in here when a Dungeon run is active.
+
+// ---- Stairs ----
+
+script BattleDungeon_EventScript_Stairs {
+    lockall
+    callnative(OrchidDungeon_IsGuardedStairs)
+    if (var(VAR_RESULT) == TRUE) {
+        call(BattleDungeon_EventScript_Guardian)
+        if (var(VAR_RESULT) != TRUE) {
+            releaseall
+            end
+        }
+    }
+    call(BattleDungeon_EventScript_PickRelic)
+    closemessage
+    call(BattleFrontier_EventScript_IncrementWinStreak)
+    callnative(OrchidDungeon_NextFloor)
+    if (var(VAR_RESULT) == TRUE) {
+        warp(MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP, 17, 17)
+        waitstate
+        end
+    }
+    pyramid_seedfloor
+    frontier_set(FRONTIER_DATA_CHALLENGE_STATUS, 0)
+    setvar(VAR_RESULT, 0)
+    warp(MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR, 1, 1)
+    waitstate
+    end
+}
+
+// Floors 7, 14, 21 and 28. VAR_RESULT = TRUE once the guardian is beaten.
+script BattleDungeon_EventScript_Guardian {
+    setwildbattle(SPECIES_KECLEON, 50) // the species and level are replaced by OrchidDungeon_SetupMiniboss
+    callnative(OrchidDungeon_SetupMiniboss)
+    playse(SE_M_NIGHTMARE)
+    msgbox(format("A guardian {STR_VAR_1} rises from the stairs, wrapped in a strange aura!"))
+    closemessage
+    dowildbattle
+    callnative(OrchidDungeon_CheckMiniboss)
+    if (var(VAR_RESULT) != TRUE) {
+        msgbox(format("The guardian still blocks the way down..."))
+        return
+    }
+    msgbox(format("The guardian fades away. The way down is open!"))
+    setvar(VAR_RESULT, TRUE)
+    return
+}
+
+script BattleDungeon_EventScript_PickRelic {
+    setvar(VAR_0x8004, 0)
+    callnative(OrchidDungeon_BufferRelicChoice)
+    if (var(VAR_RESULT) == 0) {
+        return
+    }
+    message(format("A relic chest waits by the stairs. Take one relic for the rest of the run."))
+    waitmessage
+    dynmultipush("{STR_VAR_1}", VAR_0x8005)
+    setvar(VAR_0x8004, 1)
+    callnative(OrchidDungeon_BufferRelicChoice)
+    if (var(VAR_RESULT) > 1) {
+        dynmultipush("{STR_VAR_1}", VAR_0x8005)
+    }
+    setvar(VAR_0x8004, 2)
+    callnative(OrchidDungeon_BufferRelicChoice)
+    if (var(VAR_RESULT) > 2) {
+        dynmultipush("{STR_VAR_1}", VAR_0x8005)
+    }
+    dynmultistack(0, 0, TRUE, 3, FALSE, 0, NULL)
+    callnative(OrchidDungeon_TakeRelic)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} took the {STR_VAR_1}!"))
+    waitmessage
+    waitfanfare
+    msgbox(format("{STR_VAR_2}"))
+    return
+}
+
+// ---- On the floor ----
+
+// After a won trainer battle (BattlePyramid_TrainerBattle)
+script BattleDungeon_EventScript_AfterTrainerBattle {
+    callnative(OrchidDungeon_AfterTrainerBattle)
+    if (var(VAR_RESULT) != 0) {
+        playse(SE_SHOP)
+        message(format("You picked up {STR_VAR_1} Dungeon Coins!"))
+        waitmessage
+        waitbuttonpress
+    }
+    return
+}
+
+// BattlePyramid_FindItemBall, when OrchidDungeon_TryCurse fires (the message is in gStringVar4)
+script BattleDungeon_EventScript_CursedBall {
+    playse(SE_M_CONFUSE_RAY)
+    msgbox(format("The Poké Ball was cursed!"))
+    msgbox(gStringVar4)
+    pyramid_hideitem
+    removeobject(VAR_LAST_TALKED)
+    release
+    end
+}
+
+script BattleDungeon_EventScript_Nurse {
+    lock
+    faceplayer
+    callnative(OrchidDungeon_Nurse)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Field Nurse: Take care down there. The deeper floors are rough!"))
+        release
+        end
+    }
+    msgbox(format("Field Nurse: Oh, you found me! I'll take care of your Pokémon."))
+    closemessage
+    playfanfare(MUS_HEAL)
+    waitfanfare
+    special(HealPlayerParty)
+    msgbox(format("Your Pokémon are fully healed. Good luck on the way down!"))
+    release
+    end
+}
+
+// ---- Kecleon shop ----
+
+script BattleDungeon_EventScript_Kecleon {
+    lock
+    faceplayer
+    msgbox(format("Kecleon: Welcome, welcome! Coins from the trainers down here spend just fine at my shop!"))
+    goto(BattleDungeon_EventScript_Shop)
+}
+
+script BattleDungeon_EventScript_Shop {
+    callnative(OrchidDungeon_BufferCoins)
+    message(format("You have {STR_VAR_2} Dungeon Coins. What'll it be?"))
+    waitmessage
+    setvar(VAR_0x8004, 0)
+    callnative(OrchidDungeon_BufferShopOffer)
+    dynmultipush("{STR_VAR_1}", 0)
+    setvar(VAR_0x8004, 1)
+    callnative(OrchidDungeon_BufferShopOffer)
+    dynmultipush("{STR_VAR_1}", 1)
+    setvar(VAR_0x8004, 2)
+    callnative(OrchidDungeon_BufferShopOffer)
+    dynmultipush("{STR_VAR_1}", 2)
+    setvar(VAR_0x8004, 3)
+    callnative(OrchidDungeon_BufferShopOffer)
+    dynmultipush("{STR_VAR_1}", 3)
+    dynmultipush("Leave", 4)
+    dynmultistack(0, 0, FALSE, 5, FALSE, 0, NULL)
+    if (var(VAR_RESULT) >= 4) {
+        msgbox(format("Kecleon: Come back any time!"))
+        release
+        end
+    }
+    callnative(OrchidDungeon_BuyShopOffer)
+    switch (var(VAR_RESULT)) {
+        case 0: // ORCHID_DUNGEON_BOUGHT
+            playse(SE_SHOP)
+            msgbox(format("Kecleon: The {STR_VAR_1}? A fine choice. Thank you!"))
+        case 1: // ORCHID_DUNGEON_NO_COINS
+            msgbox(format("Kecleon: You don't have enough coins for that one!"))
+        case 2: // ORCHID_DUNGEON_BAG_FULL
+            msgbox(format("Kecleon: Your bag is full! Make some room first."))
+        default:
+            msgbox(format("Kecleon: Sorry, that's sold out!"))
+    }
+    goto(BattleDungeon_EventScript_Shop)
+}

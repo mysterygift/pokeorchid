@@ -5688,6 +5688,12 @@ BattleScript_ClubVibe::
 	waitmessage B_WAIT_TIME_LONG
     end3
 
+BattleScript_DungeonRelic::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_DUNGEONRELIC
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
 BattleScript_AnnounceAirLockCloudNine::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_AIRLOCKACTIVATES

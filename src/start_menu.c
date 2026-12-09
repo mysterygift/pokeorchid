@@ -4,6 +4,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
+#include "orchid_dungeon.h"
 #include "bg.h"
 #include "debug.h"
 #include "event_data.h"
@@ -1123,6 +1124,7 @@ static void ShowPyramidFloorWindow(void)
     u32 k;
     s32 floorX;
     u8 windowId;
+    const u8 *floorName;
 
     if (floor > FRONTIER_STAGES_PER_CHALLENGE)
         floor = FRONTIER_STAGES_PER_CHALLENGE;
@@ -1137,11 +1139,17 @@ static void ShowPyramidFloorWindow(void)
                                OSM_PIP_X0 + 9 * k, OSM_PIP_Y, OSM_PIP_W, 10);
     }
     // the mock's "Floor N" runs 2 px into the frame; keep it inside the 96 px window
-    floorX = 96 - GetStringWidth(FONT_NARROW, sPyramidFloorNames[floor], 0);
+    floorName = sPyramidFloorNames[floor];
+    if (OrchidDungeon_IsActive())
+    {
+        OrchidDungeon_BufferFloorName(gStringVar3); // Orchid: Battle Dungeon floors 1-30
+        floorName = gStringVar3;
+    }
+    floorX = 96 - GetStringWidth(FONT_NARROW, floorName, 0);
     if (floorX > OSM_PYRAMID_FLOOR_X)
         floorX = OSM_PYRAMID_FLOOR_X;
     AddTextPrinterParameterized4(windowId, FONT_NARROW, floorX, OSM_PYRAMID_FLOOR_Y, 0, 0, sOrchidTextColors,
-                                 TEXT_SKIP_DRAW, sPyramidFloorNames[floor]);
+                                 TEXT_SKIP_DRAW, floorName);
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
 

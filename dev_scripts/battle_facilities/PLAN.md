@@ -284,3 +284,19 @@ Scripts are small, so the real budget is music and graphics. Facility art goes t
   battles, then catch a fresh team for the next set. Head Gardener (Pike Brain slot, placeholder) on
   battles 21 and 49. The record counts sets. Still to do: flowers/hedge art, Head Gardener name and team,
   bait/rock effects tuned for the beds.
+- **Dungeon** (first pass): the Pyramid lobby starts a Dungeon run (`OrchidDungeon_StartRun` after
+  `pyramid_init`), and the run ends when results are recorded. The Pyramid's random floors, light, bag,
+  wild Pokémon and trainers are kept. 30 floors: `curChallengeBattleNum` cycles 0-6 for the Pyramid's
+  tables (layouts, palettes, pickups, the start menu pips), and the real floor is run data. The popup and
+  chip read "Floor N", and floor 30 is "Dungeon Depths". Every staircase offers 1 of 3 relics
+  (`dynmultichoice`), 15 relics: after-battle heal/PP/cure, lead +1 stat, double coins, Lantern
+  (+16 light), Clover (half the curses), Purity Amulet, Phoenix Plume, Vigor Root. Guardians on
+  the stairs of 7/14/21/28: a tier 3-4 Factory set at the flat level with a totem aura (+1 to 1-5
+  stats). Its win is read from the guardian fainting, because the Pyramid's ON_RESUME clears the outcome.
+  Trainers pay 2-4 coins. The Kecleon shop (about 1 floor in 5) and the Field Nurse (about 1 in 6,
+  never back to back, never on or just before a guardian floor) take over the floor's last item balls.
+  Cursed balls: 10/18/25% by depth, with nastier curses deeper. The Dungeon Master (the Pyramid Brain
+  slot, placeholder Brandon text) always waits on floor 30: silver, then gold, then rematches.
+  Still to do: Dungeon text for the lobby/top (still Pyramid/Brandon), the engine relics (crit, Shell
+  Bell, survive a faint), rest-floor suspend on stairs, and a Kecleon/nurse room look instead of a
+  swapped item ball.

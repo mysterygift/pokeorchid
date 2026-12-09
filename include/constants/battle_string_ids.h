@@ -731,6 +731,7 @@ enum StringID
     STRINGID_THICKSMOGCLEARED,
     STRINGID_PKMNPOISONEDBYSMOG,
     STRINGID_CLUBVIBE, // Orchid: Battle Club vibe boost
+    STRINGID_DUNGEONRELIC, // Orchid: Battle Dungeon relics and curses
     STRINGID_COUNT
 };
 

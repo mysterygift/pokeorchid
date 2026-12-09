@@ -8,6 +8,9 @@
 #include "orchid_club.h"
 #include "orchid_facilities.h"
 #include "orchid_garden.h"
+#include "orchid_dungeon.h"
+#include "frontier_util.h"
+#include "constants/frontier_util.h"
 #include "safari_zone.h"
 #include "wild_encounter.h"
 #include "orchid_spire.h"
@@ -443,4 +446,207 @@ TEST("Orchid Garden: a set is seven wins and the record counts sets")
             EXPECT_EQ(gSpecialVar_Result, ORCHID_GARDEN_NEXT_BATTLE);
     }
     EXPECT_EQ(gSaveBlock2Ptr->frontier.pikeRecordStreaks[FRONTIER_LVL_50], 3);
+}
+
+TEST("Orchid Dungeon: 30 floors, the Pyramid's tables cycle through 7, the top is floor 30")
+{
+    u32 floor;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_DUNGEON, FRONTIER_LVL_50);
+    OrchidDungeon_StartRun();
+    EXPECT_EQ(OrchidDungeon_GetFloor(), 1);
+    for (floor = 2; floor <= ORCHID_DUNGEON_FLOORS; floor++)
+    {
+        OrchidDungeon_NextFloor();
+        EXPECT_EQ(OrchidDungeon_GetFloor(), floor);
+        EXPECT_EQ(gSaveBlock2Ptr->frontier.curChallengeBattleNum, (floor - 1) % 7);
+        EXPECT_EQ(gSpecialVar_Result, floor == ORCHID_DUNGEON_FLOORS);
+    }
+    EXPECT(OrchidDungeon_IsMinibossFloor(7));
+    EXPECT(OrchidDungeon_IsMinibossFloor(28));
+    EXPECT(!OrchidDungeon_IsMinibossFloor(30));
+    OrchidDungeon_EndRun();
+    EXPECT(!OrchidDungeon_IsActive());
+}
+
+TEST("Orchid Dungeon: nurses are rare, never back to back, never on or just before a guardian floor")
+{
+    u32 run, floor, total = 0;
+
+    for (run = 0; run < 20; run++)
+    {
+        OrchidDungeon_StartRun();
+        for (floor = 1; floor <= ORCHID_DUNGEON_FLOORS; floor++)
+        {
+            if (!OrchidDungeon_IsNurseFloor(floor))
+                continue;
+            total++;
+            EXPECT_GT(floor, 1);
+            EXPECT_LT(floor, ORCHID_DUNGEON_FLOORS);
+            EXPECT(!OrchidDungeon_IsMinibossFloor(floor));
+            EXPECT(!OrchidDungeon_IsMinibossFloor(floor + 1));
+            EXPECT(!OrchidDungeon_IsNurseFloor(floor - 1));
+            EXPECT(!OrchidDungeon_IsShopFloor(floor));
+        }
+    }
+    EXPECT_GT(total, 20 * 1);
+    EXPECT_LT(total, 20 * 7);
+}
+
+TEST("Orchid Dungeon: relic choices are distinct, seeded, and skip relics you own")
+{
+    u8 a[ORCHID_DUNGEON_RELIC_CHOICES], b[ORCHID_DUNGEON_RELIC_CHOICES];
+    u32 i, n;
+
+    OrchidDungeon_StartRun();
+    n = OrchidDungeon_GetRelicChoices(3, a);
+    EXPECT_EQ(n, 3);
+    EXPECT_NE(a[0], a[1]);
+    EXPECT_NE(a[1], a[2]);
+    EXPECT_NE(a[0], a[2]);
+    OrchidDungeon_GetRelicChoices(3, b);
+    for (i = 0; i < n; i++)
+        EXPECT_EQ(a[i], b[i]);
+    gSpecialVar_Result = a[0];
+    OrchidDungeon_TakeRelic();
+    EXPECT(OrchidDungeon_HasRelic(a[0]));
+    n = OrchidDungeon_GetRelicChoices(3, b);
+    for (i = 0; i < n; i++)
+        EXPECT_NE(b[i], a[0]);
+    for (i = 0; i < RELIC_COUNT - 2; i++)
+    {
+        gSpecialVar_Result = i;
+        OrchidDungeon_TakeRelic();
+    }
+    EXPECT_EQ(OrchidDungeon_GetRelicChoices(5, b), 2);
+}
+
+TEST("Orchid Dungeon: deeper floors have more and nastier curses; the Clover halves them")
+{
+    u32 floor, id, cursed[3] = {0};
+
+    OrchidDungeon_StartRun();
+    EXPECT_EQ(OrchidDungeon_GetCursePercent(5), 10);
+    EXPECT_EQ(OrchidDungeon_GetCursePercent(25), 25);
+    for (floor = 1; floor <= 29; floor++)
+    {
+        for (id = 1; id <= 40; id++)
+        {
+            s32 curse = OrchidDungeon_GetCurse(floor, id);
+            if (curse < 0)
+                continue;
+            cursed[(floor - 1) / 10]++;
+            if (floor <= 10)
+                EXPECT_LT(curse, CURSE_BURN);
+            else if (floor <= 20)
+                EXPECT_LT(curse, CURSE_SLEEP);
+        }
+    }
+    EXPECT_LT(cursed[0], cursed[2]);
+    gSpecialVar_Result = RELIC_CLOVER;
+    OrchidDungeon_TakeRelic();
+    EXPECT_EQ(OrchidDungeon_GetCursePercent(25), 12);
+}
+
+TEST("Orchid Dungeon: curses hit the lead; the Purity Amulet stops status curses")
+{
+    struct Pokemon *lead = &gParties[B_TRAINER_PLAYER][0];
+    u32 zero = 0, hp;
+
+    OrchidDungeon_StartRun();
+    ZeroPlayerPartyMons();
+    CreateMon(lead, SPECIES_WOBBUFFET, 50, 0, OTID_STRUCT_PLAYER_ID);
+    CalculatePlayerPartyCount();
+    hp = GetMonData(lead, MON_DATA_MAX_HP);
+    SetMonData(lead, MON_DATA_HP, &hp);
+    EXPECT(OrchidDungeon_ApplyCurse(CURSE_POISON, 1, 1));
+    EXPECT_EQ(GetMonData(lead, MON_DATA_STATUS), STATUS1_POISON);
+    SetMonData(lead, MON_DATA_STATUS, &zero);
+    hp = GetMonData(lead, MON_DATA_MAX_HP);
+    OrchidDungeon_ApplyCurse(CURSE_HP_DOWN, 1, 1);
+    EXPECT_EQ(GetMonData(lead, MON_DATA_HP), hp - hp / 4);
+    hp = 1;
+    SetMonData(lead, MON_DATA_HP, &hp);
+    OrchidDungeon_ApplyCurse(CURSE_HP_DOWN, 1, 1);
+    EXPECT_EQ(GetMonData(lead, MON_DATA_HP), 1);
+    OrchidDungeon_ApplyCurse(CURSE_PP_DRAIN, 1, 1);
+    EXPECT(GetMonData(lead, MON_DATA_PP1) == 0 || GetMonData(lead, MON_DATA_PP2) == 0
+        || GetMonData(lead, MON_DATA_PP3) == 0 || GetMonData(lead, MON_DATA_PP4) == 0);
+    gSpecialVar_Result = RELIC_AMULET;
+    OrchidDungeon_TakeRelic();
+    EXPECT(!OrchidDungeon_ApplyCurse(CURSE_BURN, 1, 1));
+    EXPECT_EQ(GetMonData(lead, MON_DATA_STATUS), 0);
+}
+
+TEST("Orchid Dungeon: relics and a stat curse are queued for the next battle, the curse only once")
+{
+    OrchidDungeon_StartRun();
+    gSpecialVar_Result = RELIC_SWIFT;
+    OrchidDungeon_TakeRelic();
+    gSpecialVar_Result = RELIC_POWER;
+    OrchidDungeon_TakeRelic();
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 50, 0, OTID_STRUCT_PLAYER_ID);
+    OrchidDungeon_ApplyCurse(CURSE_STAT_DROP, 1, 1);
+    OrchidDungeon_QueueBattleBoosts();
+    EXPECT_EQ(gQueuedStatBoosts[B_POSITION_PLAYER_LEFT].statChanges[STAT_SPEED] + gQueuedStatBoosts[B_POSITION_PLAYER_LEFT].statChanges[STAT_ATK]
+            + gQueuedStatBoosts[B_POSITION_PLAYER_LEFT].statChanges[STAT_DEF] + gQueuedStatBoosts[B_POSITION_PLAYER_LEFT].statChanges[STAT_SPATK]
+            + gQueuedStatBoosts[B_POSITION_PLAYER_LEFT].statChanges[STAT_SPDEF], 1);
+    OrchidDungeon_QueueBattleBoosts();
+    EXPECT_EQ(gQueuedStatBoosts[B_POSITION_PLAYER_LEFT].statChanges[STAT_SPEED], 1);
+    EXPECT_EQ(gQueuedStatBoosts[B_POSITION_PLAYER_LEFT].statChanges[STAT_ATK], 1);
+    memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts));
+}
+
+TEST("Orchid Dungeon: trainers pay coins and the Kecleon shop spends them")
+{
+    u32 slot;
+
+    OrchidDungeon_StartRun();
+    EXPECT_EQ(OrchidDungeon_GetCoins(), 0);
+    gSpecialVar_Result = 0;
+    OrchidDungeon_BuyShopOffer();
+    EXPECT_EQ(gSpecialVar_Result, ORCHID_DUNGEON_NO_COINS);
+    for (slot = 0; slot < 10; slot++)
+        OrchidDungeon_AfterTrainerBattle();
+    EXPECT_EQ(OrchidDungeon_GetCoins(), 10 * OrchidDungeon_GetCoinsPerTrainer(1));
+    gSpecialVar_Result = 0;
+    OrchidDungeon_BuyShopOffer();
+    EXPECT_EQ(gSpecialVar_Result, ORCHID_DUNGEON_BOUGHT);
+    EXPECT_EQ(OrchidDungeon_GetCoins(), 20 - OrchidDungeon_GetShopPrice(1, 0));
+    EXPECT(CheckBagHasItem(OrchidDungeon_GetShopItem(1, 0), 1));
+    gSpecialVar_Result = 0;
+    OrchidDungeon_BuyShopOffer();
+    EXPECT_EQ(gSpecialVar_Result, ORCHID_DUNGEON_SOLD_OUT);
+    gSpecialVar_Result = RELIC_PURSE;
+    OrchidDungeon_TakeRelic();
+    EXPECT_EQ(OrchidDungeon_GetCoinsPerTrainer(1), 4);
+}
+
+TEST("Orchid Dungeon: guardians are boosted tier 3-4 sets and the Dungeon Master always waits up top")
+{
+    u32 floor;
+
+    OrchidDungeon_StartRun();
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PYRAMID);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    for (floor = 7; floor <= 28; floor += 7)
+    {
+        u32 set = OrchidDungeon_GetMinibossSet(floor);
+        EXPECT_GE(set, ORCHID_FACTORY_TIER3_FIRST);
+        EXPECT_LE(set, ORCHID_FACTORY_TIER4_LAST);
+    }
+    gSaveBlock3Ptr->facilityRun.data[0] = 28;
+    OrchidDungeon_SetupMiniboss();
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), gOrchidFactoryMons[OrchidDungeon_GetMinibossSet(28)].species);
+    EXPECT_EQ(gQueuedStatBoosts[B_POSITION_OPPONENT_LEFT].statChanges[STAT_SPEED], 1);
+    memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts));
+    FlagClear(FLAG_SYS_DUNGEON_SILVER);
+    FlagClear(FLAG_SYS_DUNGEON_GOLD);
+    EXPECT_EQ(GetFrontierBrainStatus(), FRONTIER_BRAIN_SILVER);
+    FlagSet(FLAG_SYS_DUNGEON_SILVER);
+    EXPECT_EQ(GetFrontierBrainStatus(), FRONTIER_BRAIN_GOLD);
+    FlagSet(FLAG_SYS_DUNGEON_GOLD);
+    EXPECT_EQ(GetFrontierBrainStatus(), FRONTIER_BRAIN_STREAK_LONG);
+    OrchidDungeon_EndRun();
 }

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "orchid_club.h"
+#include "orchid_dungeon.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -3514,7 +3515,12 @@ static void TryDoEventsBeforeFirstTurn(void)
 
             gBattlerAttacker = battler;
             gQueuedStatBoosts[battler].stats = 0;
-            BattleScriptPushCursorAndCallback(OrchidClub_IsActive() ? BattleScript_ClubVibe : BattleScript_TotemBoost);
+            if (OrchidClub_IsActive())
+                BattleScriptPushCursorAndCallback(BattleScript_ClubVibe);
+            else if (OrchidDungeon_IsActive() && IsOnPlayerSide(battler))
+                BattleScriptPushCursorAndCallback(BattleScript_DungeonRelic);
+            else
+                BattleScriptPushCursorAndCallback(BattleScript_TotemBoost);
             return;
         }
         memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts)); // erase all totem boosts for Mirror Herb and Opportunist

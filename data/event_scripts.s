@@ -1288,3 +1288,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_garden.inc"
 	.include "data/maps/BattleGarden_Field/scripts.inc"
 	.include "data/maps/BattleGarden_Court/scripts.inc"
+	.include "data/scripts/battle_dungeon.inc"

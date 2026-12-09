@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_dungeon.h"
 #include "orchid_facilities.h"
 #include "frontier_util.h"
 #include "easy_chat.h"
@@ -1755,6 +1756,8 @@ u8 GetFrontierBrainStatus(void)
 
     if (battleMode != FRONTIER_MODE_SINGLES)
         return FRONTIER_BRAIN_NOT_READY;
+    if (facility == FRONTIER_FACILITY_PYRAMID && OrchidDungeon_IsActive())
+        return OrchidDungeon_GetBrainStatus(); // Orchid: the Dungeon Master always waits on floor 30
 
     symbolsCount = GetPlayerSymbolCountForFacility(facility);
     switch (symbolsCount)
