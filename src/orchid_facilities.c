@@ -233,13 +233,15 @@ static const u16 sBandStarts[NUM_FRONTIER_FACILITIES][ORCHID_BAND_BRAIN - 1] =
     [ORCHID_FACILITY_MARKET]  = {7, 21, 42},
     [ORCHID_FACILITY_CLUB]    = {7, 21, 42},
     [ORCHID_FACILITY_FACTORY] = {7, 21, 42},
-    [ORCHID_FACILITY_GARDEN]  = {7, 21, 42},
+    [ORCHID_FACILITY_GARDEN]  = {0, 0, 7},      // court battles: elites from the start (band 3), band 4 after set 1
     [ORCHID_FACILITY_DUNGEON] = {7, 14, 21},    // floors: 1-7, 8-14, 15-21, 22-29, Dungeon Master at 30
 };
 
+// Facilities that count their own run progress (floors, or battles in a run) rather than the vanilla streak
 static bool32 IsFloorBasedFacility(u32 facility)
 {
-    return facility == ORCHID_FACILITY_SPIRE || facility == ORCHID_FACILITY_DUNGEON;
+    return facility == ORCHID_FACILITY_SPIRE || facility == ORCHID_FACILITY_DUNGEON
+        || facility == ORCHID_FACILITY_CLUB || facility == ORCHID_FACILITY_GARDEN;
 }
 
 enum OrchidFacilityBand OrchidFacility_GetBand(void)

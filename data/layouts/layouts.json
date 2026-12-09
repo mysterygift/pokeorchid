@@ -7391,6 +7391,17 @@
       "border_filepath": "data/layouts/BattleSpire_Top/border.bin",
       "blockdata_filepath": "data/layouts/BattleSpire_Top/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_GARDEN_FIELD",
+      "name": "BattleGarden_Field_Layout",
+      "width": 30,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaPort",
+      "border_filepath": "data/layouts/BattleGarden_Field/border.bin",
+      "blockdata_filepath": "data/layouts/BattleGarden_Field/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

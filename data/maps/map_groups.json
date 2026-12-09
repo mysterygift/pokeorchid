@@ -511,6 +511,8 @@
     "BattleSpire_Top"
   ],
   "gMapGroup_BattlePark": [
-    "BattleClub_Floor"
+    "BattleClub_Floor",
+    "BattleGarden_Field",
+    "BattleGarden_Court"
   ]
 }

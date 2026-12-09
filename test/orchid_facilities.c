@@ -7,6 +7,9 @@
 #include "battle.h"
 #include "orchid_club.h"
 #include "orchid_facilities.h"
+#include "orchid_garden.h"
+#include "safari_zone.h"
+#include "wild_encounter.h"
 #include "orchid_spire.h"
 #include "pokemon.h"
 #include "test/test.h"
@@ -317,4 +320,127 @@ TEST("Orchid Club: wins count up, the night ends after seven, and the Headliner 
             EXPECT_EQ(gSpecialVar_Result, ORCHID_CLUB_NEXT_BATTLE);
     }
     EXPECT_GE(gSaveBlock2Ptr->frontier.arenaRecordStreaks[FRONTIER_LVL_50], 21);
+}
+
+TEST("Orchid Garden: each bed holds distinct sets from its tiers, the same for the whole set")
+{
+    u32 slot, other;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);
+    for (slot = 0; slot < ORCHID_GARDEN_OUTER_SLOTS; slot++)
+    {
+        u16 set = OrchidGarden_GetBedSet(FALSE, slot);
+        EXPECT_GE(set, ORCHID_FACTORY_TIER1_FIRST);
+        EXPECT_LE(set, ORCHID_FACTORY_TIER2_LAST);
+        EXPECT_EQ(OrchidGarden_GetBedSet(FALSE, slot), set);
+        for (other = 0; other < slot; other++)
+            EXPECT_NE(OrchidGarden_GetBedSet(FALSE, other), set);
+    }
+    for (slot = 0; slot < ORCHID_GARDEN_INNER_SLOTS; slot++)
+    {
+        u16 set = OrchidGarden_GetBedSet(TRUE, slot);
+        EXPECT_GE(set, ORCHID_FACTORY_TIER3_FIRST);
+        EXPECT_LE(set, ORCHID_FACTORY_TIER4_LAST);
+    }
+}
+
+TEST("Orchid Garden: wild Pokémon in the catch phase are pool sets at the flat level")
+{
+    u32 i, j;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);
+    OrchidGarden_StartCatchPhase();
+    EXPECT(OrchidGarden_IsCatchPhase());
+    EXPECT_EQ(gNumSafariBalls, ORCHID_GARDEN_SAFARI_BALLS);
+    EXPECT_EQ(CalculatePlayerPartyCount(), 0);
+    for (i = 0; i < 2; i++)
+    {
+        bool32 inner = (i == 1);
+        gSaveBlock1Ptr->pos.y = inner ? 3 : 15;
+        CreateWildMon(SPECIES_ODDISH, 50);
+        struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+        bool32 found = FALSE;
+        EXPECT_EQ(GetMonData(mon, MON_DATA_LEVEL), 50);
+        for (j = 0; j < (inner ? ORCHID_GARDEN_INNER_SLOTS : ORCHID_GARDEN_OUTER_SLOTS); j++)
+        {
+            const struct TrainerMon *set = &gOrchidFactoryMons[OrchidGarden_GetBedSet(inner, j)];
+            if (set->species == species && GetMonData(mon, MON_DATA_MOVE1) == set->moves[0]
+             && GetMonData(mon, MON_DATA_HELD_ITEM) == set->heldItem)
+                found = TRUE;
+        }
+        EXPECT(found);
+    }
+    OrchidGarden_EndRun();
+    EXPECT(!GetSafariZoneFlag());
+}
+
+TEST("Orchid Garden: catching ends at six Pokémon or no Safari Balls")
+{
+    u32 i;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);
+    OrchidGarden_StartCatchPhase();
+    EXPECT(!OrchidGarden_IsCatchOver());
+    gNumSafariBalls = 0;
+    EXPECT(OrchidGarden_IsCatchOver());
+    gNumSafariBalls = 3;
+    for (i = 0; i < PARTY_SIZE; i++)
+        CreateMon(&gParties[B_TRAINER_PLAYER][i], SPECIES_ODDISH, 50, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT(OrchidGarden_IsCatchOver());
+    OrchidGarden_EndCatchPhase();
+    EXPECT_EQ(gSpecialVar_Result, PARTY_SIZE);
+    EXPECT(!OrchidGarden_IsCatchPhase());
+    OrchidGarden_EndRun();
+}
+
+TEST("Orchid Garden: elites bring tier 3-4 sets, the Head Gardener closes sets 3 and 7")
+{
+    u32 battle, i, j;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);
+    for (battle = 1; battle <= 49; battle++)
+    {
+        if (battle == ORCHID_GARDEN_SILVER_BATTLE || battle == ORCHID_GARDEN_GOLD_BATTLE)
+            EXPECT_EQ(OrchidGarden_GetOpponent(battle), TRAINER_FRONTIER_BRAIN);
+        else
+            EXPECT_LT(OrchidGarden_GetOpponent(battle), FRONTIER_TRAINERS_COUNT);
+    }
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PIKE);
+    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_50;
+    ZeroEnemyPartyMons();
+    OrchidGarden_FillOpponentParty(FRONTIER_PARTY_SIZE);
+    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_SPECIES);
+        bool32 inTier = FALSE;
+        for (j = ORCHID_FACTORY_TIER3_FIRST; j <= ORCHID_FACTORY_TIER4_LAST; j++)
+        {
+            if (gOrchidFactoryMons[j].species == species)
+                inTier = TRUE;
+        }
+        EXPECT(inTier);
+        for (j = 0; j < i; j++)
+            EXPECT_NE(GetMonData(&gParties[B_TRAINER_OPPONENT_A][j], MON_DATA_SPECIES), species);
+    }
+}
+
+TEST("Orchid Garden: a set is seven wins and the record counts sets")
+{
+    u32 i;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);
+    FlagClear(FLAG_SYS_GARDEN_SILVER);
+    gSaveBlock2Ptr->frontier.pikeRecordStreaks[FRONTIER_LVL_50] = 0;
+    for (i = 1; i <= 21; i++)
+    {
+        OrchidGarden_WinBattle();
+        if (i == 21)
+            EXPECT_EQ(gSpecialVar_Result, ORCHID_GARDEN_GIVE_SYMBOL);
+        else if (i % 7 == 0)
+            EXPECT_EQ(gSpecialVar_Result, ORCHID_GARDEN_SET_OVER);
+        else
+            EXPECT_EQ(gSpecialVar_Result, ORCHID_GARDEN_NEXT_BATTLE);
+    }
+    EXPECT_EQ(gSaveBlock2Ptr->frontier.pikeRecordStreaks[FRONTIER_LVL_50], 3);
 }
