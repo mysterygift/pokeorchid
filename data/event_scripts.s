@@ -1283,3 +1283,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/BattleSpire_Floor04/scripts.inc"
 	.include "data/maps/BattleSpire_Rest/scripts.inc"
 	.include "data/maps/BattleSpire_Top/scripts.inc"
+	.include "data/scripts/battle_club.inc"
+	.include "data/maps/BattleClub_Floor/scripts.inc"

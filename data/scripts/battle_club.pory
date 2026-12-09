@@ -1,0 +1,169 @@
+// Battle Club: lobby guide (the Battle Arena's counter) and the night on the dance floor.
+// The whole night runs as one script from the floor's ON_FRAME trigger: DJ spins a vibe, the next
+// opponent walks on, battle, heal, repeat. src/orchid_club.c holds the rules.
+
+// ---- Lobby ----
+
+script BattleClub_EventScript_Guide {
+    lock
+    faceplayer
+    setvar(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_ARENA)
+    setvar(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES)
+    msgbox(format("Welcome to the Battle Club! Bring three Pokémon and battle seven trainers a night, from nine till three."))
+    msgbox(format("Before every battle our DJ spins a track that shakes up the floor. The later it gets, the wilder the music!"))
+    message(format("Which level would you like to dance at?"))
+    waitmessage
+    multichoice(17, 6, MULTI_LEVEL_MODE, FALSE)
+    switch (var(VAR_RESULT)) {
+        case FRONTIER_LVL_TENT:
+        case MULTI_B_PRESSED:
+            goto(BattleClub_EventScript_GuideCancel)
+    }
+    frontier_checkineligible
+    if (var(VAR_0x8004) == TRUE) {
+        msgbox(format("You need three different Pokémon that are allowed in the Club, holding different items."))
+        goto(BattleClub_EventScript_GuideCancel)
+    }
+    frontier_set(FRONTIER_DATA_LVL_MODE, VAR_RESULT)
+    msgbox(format("Please choose the three Pokémon that will battle with you tonight."))
+    fadescreen(FADE_TO_BLACK)
+    callnative(RemoveFollowingPokemon)
+    call(BattleFrontier_EventScript_GetLvlMode)
+    copyvar(VAR_0x8004, VAR_RESULT)
+    setvar(VAR_0x8005, FRONTIER_PARTY_SIZE)
+    special(ChoosePartyForBattleFrontier)
+    if (var(VAR_RESULT) == 0) {
+        goto(BattleClub_EventScript_GuideCancel)
+    }
+    frontier_set(FRONTIER_DATA_SELECTED_MON_ORDER)
+    special(SavePlayerParty)
+    setvar(VAR_0x8004, FRONTIER_UTIL_FUNC_SET_PARTY_ORDER)
+    setvar(VAR_0x8005, FRONTIER_PARTY_SIZE)
+    special(CallFrontierUtilFunc)
+    callnative(OrchidClub_StartRun)
+    msgbox(format("The doors are open. Enjoy your night!"))
+    closemessage
+    warp(MAP_BATTLE_CLUB_FLOOR, 6, 6)
+    waitstate
+    release
+    end
+}
+
+script BattleClub_EventScript_GuideCancel {
+    msgbox(format("Come back when you're ready to dance."))
+    release
+    end
+}
+
+// ---- Dance floor ----
+
+movement BattleClub_Movement_OpponentIn {
+    walk_left * 6
+}
+
+movement BattleClub_Movement_OpponentOut {
+    walk_right * 6
+}
+
+movement BattleClub_Movement_DjScratch {
+    walk_in_place_faster_left
+    walk_in_place_faster_right
+    walk_in_place_faster_left
+    walk_in_place_faster_right
+    face_down
+}
+
+script BattleClub_EventScript_FloorOnTransition {
+    setflag(FLAG_TEMP_HIDE_FOLLOWER)
+    setflag(FLAG_TEMP_2)
+}
+
+script BattleClub_EventScript_Night {
+    lockall
+    setvar(VAR_TEMP_0, 1)
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight)
+    waitmovement(0)
+    msgbox(format("DJ: Welcome to the floor! Seven battles tonight, and every track changes the game. Let's go!"))
+    goto(BattleClub_EventScript_NextBattle)
+}
+
+script BattleClub_EventScript_NextBattle {
+    callnative(OrchidClub_PrepareBattle)
+    copyvar(VAR_TEMP_1, VAR_RESULT)
+    if (var(VAR_TEMP_1) == TRUE) {
+        msgbox(format("DJ: It's {STR_VAR_1}! Make some noise for tonight's Headliner!"))
+    } else {
+        msgbox(format("DJ: It's {STR_VAR_1}! Battle {STR_VAR_2} of the night!"))
+    }
+    callnative(OrchidClub_SpinVibe)
+    applymovement(LOCALID_CLUB_DJ, BattleClub_Movement_DjScratch)
+    waitmovement(0)
+    playse(SE_APPLAUSE)
+    msgbox(format("Now spinning: {STR_VAR_3}!"))
+    msgbox(gStringVar2, MSGBOX_DEFAULT)
+    closemessage
+    clearflag(FLAG_TEMP_2)
+    addobject(LOCALID_CLUB_OPPONENT)
+    applymovement(LOCALID_CLUB_OPPONENT, BattleClub_Movement_OpponentIn)
+    waitmovement(0)
+    setobjectxyperm(LOCALID_CLUB_OPPONENT, 9, 6)
+    if (var(VAR_TEMP_1) == TRUE) {
+        msgbox(format("Headliner: You've lasted this long? Then let's see if you can keep up with the main act!"))
+    } else {
+        tower_getopponentintro(0)
+        msgbox(gStringVar4, MSGBOX_DEFAULT)
+    }
+    closemessage
+    dofacilitytrainerbattle(FACILITY_BATTLE_TOWER)
+    waitstate
+    frontier_get(FRONTIER_DATA_BATTLE_OUTCOME)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        goto(BattleClub_EventScript_Lost)
+    }
+    callnative(OrchidClub_WinBattle)
+    copyvar(VAR_TEMP_2, VAR_RESULT)
+    applymovement(LOCALID_CLUB_OPPONENT, BattleClub_Movement_OpponentOut)
+    waitmovement(0)
+    removeobject(LOCALID_CLUB_OPPONENT)
+    setobjectxyperm(LOCALID_CLUB_OPPONENT, 15, 6)
+    special(HealPlayerParty)
+    if (var(VAR_TEMP_2) == 2) { // ORCHID_CLUB_GIVE_SYMBOL
+        frontier_givesymbol
+        playfanfare(MUS_OBTAIN_SYMBOL)
+        message(format("{PLAYER} received the Club Symbol!"))
+        waitmessage
+        waitfanfare
+        goto(BattleClub_EventScript_NightOver)
+    }
+    if (var(VAR_TEMP_2) == 1) { // ORCHID_CLUB_NIGHT_OVER
+        goto(BattleClub_EventScript_NightOver)
+    }
+    goto(BattleClub_EventScript_NextBattle)
+}
+
+script BattleClub_EventScript_NightOver {
+    callnative(OrchidClub_GetStreak)
+    msgbox(format("DJ: That's last call! Wins in a row: {STR_VAR_1}. We open again tomorrow night. Keep dancing?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("DJ: The sun comes up, the sun goes down, and the doors open again. Welcome back!"))
+        goto(BattleClub_EventScript_NextBattle)
+    }
+    goto(BattleClub_EventScript_Leave)
+}
+
+script BattleClub_EventScript_Lost {
+    callnative(OrchidClub_GetStreak)
+    msgbox(format("DJ: That's the end of your night! Wins in a row: {STR_VAR_1}. Come back and dance again soon!"))
+    goto(BattleClub_EventScript_Leave)
+}
+
+script BattleClub_EventScript_Leave {
+    closemessage
+    special(LoadPlayerParty)
+    special(HealPlayerParty)
+    callnative(OrchidClub_EndRun)
+    warp(MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY, 7, 9)
+    waitstate
+    releaseall
+    end
+}

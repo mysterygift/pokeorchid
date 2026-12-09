@@ -358,6 +358,7 @@ extern const u8 BattleScript_QueuedSwitch[];
 extern const u8 BattleScript_QueuedSwitchOpenPartyScreen[];
 extern const u8 BattleScript_CheekPouchActivates[];
 extern const u8 BattleScript_TotemBoost[];
+extern const u8 BattleScript_ClubVibe[];
 extern const u8 BattleScript_AnnounceAirLockCloudNine[];
 extern const u8 BattleScript_ActivateTeraformZero[];
 extern const u8 BattleScript_ActivateTeraformZeroRemovesOnlyTerrain[];

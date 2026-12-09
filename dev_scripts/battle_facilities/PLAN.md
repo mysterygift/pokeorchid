@@ -266,3 +266,12 @@ Scripts are small, so the real budget is music and graphics. Facility art goes t
   Spire tileset (port the Hideout spinners + stop tile, and ice; the unused RS Mossdeep Gym tileset,
   `gTileset_Unused2`, has Hoenn-style slide/walk arrows, switches and a warp pad); suspend-save on
   the Rest floor (saving is off in the Spire for now); Tycoon name and team.
+- **Club** (first pass): the Arena lobby counter is the Club Guide. The night is one script on
+  `BattleClub_Floor` (reuses the Arena battle room layout, DJ + dancers). `orchid_club.c` has an
+  18-track vibe deck: lead stat stages go through the totem-boost queue ("The beat hits X!") and
+  field effects through the trainer starting-status flags. Opponents are frontier trainers with
+  teams from `club_sets.txt` (36 music/dance sets, 3 tiers; `factory_sets.py --pool club`). Heal
+  after every battle; after 7 wins you keep dancing or leave; the Headliner (Arena Brain slot,
+  placeholder Greta data) is battles 21 and 49. Still to do: a real club tileset, volatile vibes
+  (Yawn, confusion, Focus Energy, Perish beat), Sound-move boost, suspend between nights,
+  Headliner name and team.

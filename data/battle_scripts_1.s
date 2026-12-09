@@ -5681,6 +5681,13 @@ BattleScript_TotemBoost::
 	waitmessage B_WAIT_TIME_LONG
     end3
 
+@ Orchid: Battle Club vibe (a totem-style boost or drop from the DJ's track)
+BattleScript_ClubVibe::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_CLUBVIBE
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
 BattleScript_AnnounceAirLockCloudNine::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_AIRLOCKACTIVATES

@@ -4,12 +4,15 @@
 #include "event_data.h"
 #include "frontier_util.h"
 #include "load_save.h"
+#include "battle.h"
+#include "orchid_club.h"
 #include "orchid_facilities.h"
 #include "orchid_spire.h"
 #include "pokemon.h"
 #include "test/test.h"
 #include "constants/battle_factory.h"
 #include "constants/battle_frontier.h"
+#include "constants/orchid_club.h"
 #include "constants/orchid_factory.h"
 #include "constants/maps.h"
 #include "constants/trainers.h"
@@ -207,4 +210,111 @@ TEST("Orchid Spire: clearing a floor counts it and points the stairs at the next
     next = OrchidSpire_GetFloorMap(2);
     EXPECT_EQ(gSaveBlock1Ptr->dynamicWarp.mapGroup, MAP_GROUP(next));
     EXPECT_EQ(gSaveBlock1Ptr->dynamicWarp.mapNum, MAP_NUM(next));
+}
+
+TEST("Orchid Club: the night warms up, peaks and hits last call, and later nights start hotter")
+{
+    OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, FRONTIER_LVL_50);
+    EXPECT_EQ(OrchidClub_GetTier(1), ORCHID_CLUB_WARM_UP);
+    EXPECT_EQ(OrchidClub_GetTier(2), ORCHID_CLUB_WARM_UP);
+    EXPECT_EQ(OrchidClub_GetTier(3), ORCHID_CLUB_PEAK);
+    EXPECT_EQ(OrchidClub_GetTier(5), ORCHID_CLUB_PEAK);
+    EXPECT_EQ(OrchidClub_GetTier(6), ORCHID_CLUB_LAST_CALL);
+    EXPECT_EQ(OrchidClub_GetTier(7), ORCHID_CLUB_LAST_CALL);
+    EXPECT_EQ(OrchidClub_GetTier(8), ORCHID_CLUB_PEAK);       // night 2 warm-up
+    EXPECT_EQ(OrchidClub_GetTier(15), ORCHID_CLUB_LAST_CALL); // night 3 is all last call
+    OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, FRONTIER_LVL_OPEN);
+    EXPECT_EQ(OrchidClub_GetTier(1), ORCHID_CLUB_PEAK);       // Lv 100 skips the gentle warm-up
+}
+
+TEST("Orchid Club: vibes are seeded and never come from a later tier than the battle's")
+{
+    u32 battle, run;
+
+    for (run = 0; run < 4; run++)
+    {
+        OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, FRONTIER_LVL_50);
+        for (battle = 1; battle <= 21; battle++)
+        {
+            u32 vibe = OrchidClub_GetVibe(battle);
+            EXPECT_LT(vibe, OrchidClub_GetVibeCount());
+            EXPECT_LE(OrchidClub_GetVibeTier(vibe), OrchidClub_GetTier(battle));
+            EXPECT_EQ(OrchidClub_GetVibe(battle), vibe);
+        }
+    }
+}
+
+TEST("Orchid Club: the Headliner plays battles 21 and 49, frontier trainers the rest")
+{
+    u32 battle;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, FRONTIER_LVL_50);
+    for (battle = 1; battle <= 49; battle++)
+    {
+        if (battle == ORCHID_CLUB_SILVER_BATTLE || battle == ORCHID_CLUB_GOLD_BATTLE)
+            EXPECT_EQ(OrchidClub_GetOpponent(battle), TRAINER_FRONTIER_BRAIN);
+        else
+            EXPECT_LT(OrchidClub_GetOpponent(battle), FRONTIER_TRAINERS_COUNT);
+    }
+}
+
+TEST("Orchid Club: opponents bring three Club sets from the battle's tier, no repeats")
+{
+    u32 battle, i, j;
+    static const u16 tiers[][2] = {
+        {ORCHID_CLUB_TIER1_FIRST, ORCHID_CLUB_TIER1_LAST},
+        {ORCHID_CLUB_TIER2_FIRST, ORCHID_CLUB_TIER2_LAST},
+        {ORCHID_CLUB_TIER3_FIRST, ORCHID_CLUB_TIER3_LAST},
+    };
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, FRONTIER_LVL_50);
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_ARENA);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_50;
+    for (battle = 1; battle <= 14; battle++)
+    {
+        u32 tier = OrchidClub_GetTier(battle);
+        gSaveBlock3Ptr->facilityRun.progress = battle - 1;
+        ZeroEnemyPartyMons();
+        OrchidClub_FillOpponentParty(FRONTIER_PARTY_SIZE);
+        for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+        {
+            enum Species species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_SPECIES);
+            enum Item item = GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HELD_ITEM);
+            bool32 inTier = FALSE;
+            for (j = tiers[tier][0]; j <= tiers[tier][1]; j++)
+            {
+                if (gOrchidClubMons[j].species == species)
+                    inTier = TRUE;
+            }
+            EXPECT(inTier);
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_LEVEL), 50);
+            for (j = 0; j < i; j++)
+            {
+                EXPECT_NE(GetMonData(&gParties[B_TRAINER_OPPONENT_A][j], MON_DATA_SPECIES), species);
+                if (item != ITEM_NONE)
+                    EXPECT_NE(GetMonData(&gParties[B_TRAINER_OPPONENT_A][j], MON_DATA_HELD_ITEM), item);
+            }
+        }
+    }
+}
+
+TEST("Orchid Club: wins count up, the night ends after seven, and the Headliner gives a symbol")
+{
+    u32 i;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, FRONTIER_LVL_50);
+    FlagClear(FLAG_SYS_CLUB_SILVER);
+    for (i = 1; i <= 21; i++)
+    {
+        OrchidClub_WinBattle();
+        EXPECT_EQ(gSaveBlock3Ptr->facilityRun.progress, i);
+        if (i == 21)
+            EXPECT_EQ(gSpecialVar_Result, ORCHID_CLUB_GIVE_SYMBOL);
+        else if (i % 7 == 0)
+            EXPECT_EQ(gSpecialVar_Result, ORCHID_CLUB_NIGHT_OVER);
+        else
+            EXPECT_EQ(gSpecialVar_Result, ORCHID_CLUB_NEXT_BATTLE);
+    }
+    EXPECT_GE(gSaveBlock2Ptr->frontier.arenaRecordStreaks[FRONTIER_LVL_50], 21);
 }

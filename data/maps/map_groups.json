@@ -13,7 +13,8 @@
     "gMapGroup_Voyages",
     "gMapGroup_Holon",
     "gMapGroup_Sevii",
-    "gMapGroup_BattleSpire"
+    "gMapGroup_BattleSpire",
+    "gMapGroup_BattlePark"
   ],
   "gMapGroup_TownsAndRoutes": [
     "TosaPort",
@@ -508,5 +509,8 @@
     "BattleSpire_Floor04",
     "BattleSpire_Rest",
     "BattleSpire_Top"
+  ],
+  "gMapGroup_BattlePark": [
+    "BattleClub_Floor"
   ]
 }

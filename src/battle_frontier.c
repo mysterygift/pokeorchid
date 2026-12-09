@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_club.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_main.h"
@@ -189,6 +190,11 @@ void FacilityTrainerBattle(struct ScriptContext *ctx)
 void FillFrontierTrainerParty(u8 monsCount)
 {
     ZeroEnemyPartyMons();
+    if (OrchidClub_IsActive() && TRAINER_BATTLE_PARAM.opponentA < FRONTIER_TRAINERS_COUNT)
+    {
+        OrchidClub_FillOpponentParty(monsCount); // Orchid: music teams from the Club pool
+        return;
+    }
     FillTrainerParty(TRAINER_BATTLE_PARAM.opponentA, B_TRAINER_OPPONENT_A, monsCount);
 }
 

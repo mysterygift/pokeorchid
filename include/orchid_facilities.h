@@ -32,5 +32,7 @@ u64 OrchidFacility_GetAiFlags(void);
 
 // Battle Factory set pool, generated from dev_scripts/battle_facilities/factory_sets.txt
 extern const struct TrainerMon gOrchidFactoryMons[];
+// Battle Club set pool, generated from club_sets.txt (factory_sets.py --pool club)
+extern const struct TrainerMon gOrchidClubMons[];
 
 #endif // GUARD_ORCHID_FACILITIES_H
