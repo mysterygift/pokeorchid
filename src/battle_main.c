@@ -1,6 +1,7 @@
 #include "global.h"
 #include "orchid_club.h"
 #include "orchid_dungeon.h"
+#include "orchid_market.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -3517,6 +3518,8 @@ static void TryDoEventsBeforeFirstTurn(void)
             gQueuedStatBoosts[battler].stats = 0;
             if (OrchidClub_IsActive())
                 BattleScriptPushCursorAndCallback(BattleScript_ClubVibe);
+            else if (OrchidMarket_IsActive())
+                BattleScriptPushCursorAndCallback(BattleScript_MarketMeal);
             else if (OrchidDungeon_IsActive() && IsOnPlayerSide(battler))
                 BattleScriptPushCursorAndCallback(BattleScript_DungeonRelic);
             else

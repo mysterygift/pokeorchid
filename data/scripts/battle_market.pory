@@ -1,0 +1,330 @@
+// Battle Market: the curry cook-off. Lobby guide (the Battle Palace's counters), the stall-holders, the
+// Chef (order ticket, basket, snacks, cooking) and the serving battle. The map comes from
+// dev_scripts/battle_facilities/market_maps.py and src/orchid_market.c holds the rules.
+
+// ---- Lobby ----
+
+script BattleMarket_EventScript_Guide {
+    lock
+    faceplayer
+    msgbox(format("Welcome to the Battle Market! Battle the stall-holders for ingredients, cook the curry on the order ticket and serve it to a very hungry diner."))
+    msgbox(format("You'll use your own Pokémon, all of them, in Double Battles. Your team only heals at the start of each service, so pace yourself!"))
+    getpartysize
+    if (var(VAR_RESULT) < 2) {
+        msgbox(format("Double Battles need at least two Pokémon. Come back with a bigger team!"))
+        release
+        end
+    }
+    message(format("Which level would you like to cook at?"))
+    waitmessage
+    multichoice(17, 6, MULTI_LEVEL_MODE, FALSE)
+    switch (var(VAR_RESULT)) {
+        case FRONTIER_LVL_TENT:
+        case MULTI_B_PRESSED:
+            msgbox(format("The stalls are open whenever you're hungry."))
+            release
+            end
+    }
+    frontier_set(FRONTIER_DATA_LVL_MODE, VAR_RESULT)
+    msgbox(format("Grab an apron and head on in!"))
+    closemessage
+    callnative(RemoveFollowingPokemon)
+    special(SavePlayerParty)
+    callnative(OrchidMarket_StartRun)
+    warp(MAP_BATTLE_MARKET_FLOOR, 9, 14)
+    waitstate
+    release
+    end
+}
+
+// ---- Floor ----
+
+script BattleMarket_EventScript_FloorOnTransition {
+    setflag(FLAG_TEMP_HIDE_FOLLOWER)
+    setflag(FLAG_TEMP_2)
+}
+
+// The order ticket, at the start of every service
+script BattleMarket_EventScript_Arrive {
+    lockall
+    setvar(VAR_TEMP_0, 1)
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp)
+    waitmovement(0)
+    callnative(OrchidMarket_BufferOrder)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Chef: Today the Head Chef is dining with us. Don't let me down!"))
+    }
+    msgbox(format("Chef: Here's the order. {STR_VAR_1}, {STR_VAR_2}, heat {STR_VAR_3}!"))
+    msgbox(format("Chef: Battle six of the eight stalls for ingredients, then come back to me to cook."))
+    releaseall
+    end
+}
+
+script BattleMarket_EventScript_Stall0 { setvar(VAR_0x8004, 0) goto(BattleMarket_EventScript_Stall) }
+script BattleMarket_EventScript_Stall1 { setvar(VAR_0x8004, 1) goto(BattleMarket_EventScript_Stall) }
+script BattleMarket_EventScript_Stall2 { setvar(VAR_0x8004, 2) goto(BattleMarket_EventScript_Stall) }
+script BattleMarket_EventScript_Stall3 { setvar(VAR_0x8004, 3) goto(BattleMarket_EventScript_Stall) }
+script BattleMarket_EventScript_Stall4 { setvar(VAR_0x8004, 4) goto(BattleMarket_EventScript_Stall) }
+script BattleMarket_EventScript_Stall5 { setvar(VAR_0x8004, 5) goto(BattleMarket_EventScript_Stall) }
+script BattleMarket_EventScript_Stall6 { setvar(VAR_0x8004, 6) goto(BattleMarket_EventScript_Stall) }
+script BattleMarket_EventScript_Stall7 { setvar(VAR_0x8004, 7) goto(BattleMarket_EventScript_Stall) }
+
+script BattleMarket_EventScript_Stall {
+    lock
+    faceplayer
+    callnative(OrchidMarket_BufferStall)
+    switch (var(VAR_RESULT)) {
+        case 1: // STALL_VISITED
+            msgbox(format("Thanks for your custom! Good luck with the cooking."))
+            release
+            end
+        case 2: // STALL_SOLD_OUT
+            msgbox(format("Sorry, rush hour cleaned me out! Nothing left today."))
+            release
+            end
+        case 3: // STALL_CLOSED
+            msgbox(format("Your basket's done for this service. Go and cook!"))
+            release
+            end
+    }
+    msgbox(format("Welcome to the {STR_VAR_3}! Today it's {STR_VAR_1}. It's a {STR_VAR_2} stall. Battle me for it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) != YES) {
+        msgbox(format("Come back when you're hungry!"))
+        release
+        end
+    }
+    callnative(OrchidMarket_PrepareStallBattle)
+    msgbox(format("Then show me what you've got!"))
+    closemessage
+    dofacilitytrainerbattle(FACILITY_BATTLE_TOWER)
+    waitstate
+    frontier_get(FRONTIER_DATA_BATTLE_OUTCOME)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        goto(BattleMarket_EventScript_Lost)
+    }
+    callnative(OrchidMarket_WinBattle)
+    copyvar(VAR_TEMP_1, VAR_RESULT)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} got {STR_VAR_1}!"))
+    waitmessage
+    waitfanfare
+    if (var(VAR_TEMP_1) == 1) { // ORCHID_MARKET_BASKET_FULL
+        goto(BattleMarket_EventScript_BasketFull)
+    }
+    goto(BattleMarket_EventScript_AfterStall)
+}
+
+script BattleMarket_EventScript_AfterStall {
+    callnative(OrchidMarket_GetProgress)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("That's your six stalls! Take your basket to the Chef and start cooking."))
+    } else {
+        msgbox(format("Stalls left to battle this service: {STR_VAR_2}."))
+    }
+    release
+    end
+}
+
+script BattleMarket_EventScript_BasketFull {
+    callnative(OrchidMarket_BufferPending)
+    message(format("Your basket is full! Drop something to make room for the {STR_VAR_1}?"))
+    waitmessage
+    call(BattleMarket_EventScript_PushBasket)
+    dynmultipush("Keep my basket", 6)
+    dynmultistack(0, 0, TRUE, 7, FALSE, 0, NULL)
+    callnative(OrchidMarket_SwapPending)
+    goto(BattleMarket_EventScript_AfterStall)
+}
+
+// Pushes every basket item onto the next dynmultichoice, with its slot as the id
+script BattleMarket_EventScript_PushBasket {
+    setvar(VAR_0x8004, 0)
+    callnative(OrchidMarket_BufferBasketSlot)
+    if (var(VAR_RESULT) != 0) { dynmultipush("{STR_VAR_1}", 0) }
+    setvar(VAR_0x8004, 1)
+    callnative(OrchidMarket_BufferBasketSlot)
+    if (var(VAR_RESULT) != 0) { dynmultipush("{STR_VAR_1}", 1) }
+    setvar(VAR_0x8004, 2)
+    callnative(OrchidMarket_BufferBasketSlot)
+    if (var(VAR_RESULT) != 0) { dynmultipush("{STR_VAR_1}", 2) }
+    setvar(VAR_0x8004, 3)
+    callnative(OrchidMarket_BufferBasketSlot)
+    if (var(VAR_RESULT) != 0) { dynmultipush("{STR_VAR_1}", 3) }
+    setvar(VAR_0x8004, 4)
+    callnative(OrchidMarket_BufferBasketSlot)
+    if (var(VAR_RESULT) != 0) { dynmultipush("{STR_VAR_1}", 4) }
+    setvar(VAR_0x8004, 5)
+    callnative(OrchidMarket_BufferBasketSlot)
+    if (var(VAR_RESULT) != 0) { dynmultipush("{STR_VAR_1}", 5) }
+    return
+}
+
+// ---- The Chef ----
+
+script BattleMarket_EventScript_Chef {
+    lock
+    faceplayer
+    goto(BattleMarket_EventScript_ChefMenu)
+}
+
+script BattleMarket_EventScript_ChefMenu {
+    callnative(OrchidMarket_GetProgress)
+    copyvar(VAR_TEMP_1, VAR_RESULT)
+    message(format("Chef: What do you need?"))
+    waitmessage
+    dynmultipush("Order ticket", 0)
+    dynmultipush("Snack", 1)
+    if (var(VAR_TEMP_1) == 0) {
+        dynmultipush("Cook!", 2)
+    }
+    dynmultipush("Quit the Market", 3)
+    dynmultipush("Nothing", 4)
+    dynmultistack(0, 0, FALSE, 5, FALSE, 0, NULL)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            callnative(OrchidMarket_BufferOrder)
+            msgbox(format("Chef: The order is {STR_VAR_1}, {STR_VAR_2}, heat {STR_VAR_3}."))
+            goto(BattleMarket_EventScript_ChefMenu)
+        case 1:
+            goto(BattleMarket_EventScript_Snack)
+        case 2:
+            goto(BattleMarket_EventScript_Cook)
+        case 3:
+            msgbox(format("Chef: Hang up your apron and leave the Market?"), MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES) {
+                goto(BattleMarket_EventScript_Leave)
+            }
+            goto(BattleMarket_EventScript_ChefMenu)
+    }
+    msgbox(format("Chef: Off you go, then!"))
+    release
+    end
+}
+
+script BattleMarket_EventScript_Snack {
+    message(format("Chef: Eat an ingredient for a boost in your next battle? It won't go in the curry, mind."))
+    waitmessage
+    call(BattleMarket_EventScript_PushBasket)
+    dynmultipush("Cancel", 6)
+    dynmultistack(0, 0, FALSE, 7, FALSE, 0, NULL)
+    if (var(VAR_RESULT) >= 6) {
+        goto(BattleMarket_EventScript_ChefMenu)
+    }
+    callnative(OrchidMarket_Snack)
+    playse(SE_USE_ITEM)
+    msgbox(format("{PLAYER}'s team shared the {STR_VAR_1}! Their {STR_VAR_2} will rise in the next battle."))
+    goto(BattleMarket_EventScript_ChefMenu)
+}
+
+script BattleMarket_EventScript_Cook {
+    message(format("Chef: Pick up to five ingredients for the pot."))
+    waitmessage
+    setvar(VAR_0x8006, 0)
+    goto(BattleMarket_EventScript_CookMenu)
+}
+
+// The pot menu reopens on the ingredient just picked (VAR_0x8006, from OrchidMarket_PotToggle)
+script BattleMarket_EventScript_CookMenu {
+    call(BattleMarket_EventScript_PushBasket)
+    dynmultipush("Cook it!", 6)
+    dynmultipush("Not yet", 7)
+    dynmultistack(0, 0, FALSE, 8, FALSE, VAR_0x8006, NULL)
+    if (var(VAR_RESULT) == 7 || var(VAR_RESULT) == MULTI_B_PRESSED) {
+        goto(BattleMarket_EventScript_ChefMenu)
+    }
+    if (var(VAR_RESULT) == 6) {
+        goto(BattleMarket_EventScript_CookIt)
+    }
+    callnative(OrchidMarket_PotToggle)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Chef: The pot's full! Five ingredients at most."))
+        goto(BattleMarket_EventScript_Cook)
+    }
+    goto(BattleMarket_EventScript_CookMenu)
+}
+
+script BattleMarket_EventScript_CookIt {
+    msgbox(format("Chef: Into the pot it goes. Ready?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) != YES) {
+        goto(BattleMarket_EventScript_Cook)
+    }
+    closemessage
+    playse(SE_M_FLAME_WHEEL)
+    waitse
+    callnative(OrchidMarket_Cook)
+    if (var(VAR_RESULT) == 1) { // GRADE_FAILED
+        msgbox(format("Chef: No base, or no main... That isn't the order at all!"))
+    } else {
+        playfanfare(MUS_LEVEL_UP)
+        message(format("Chef: The dish scores {STR_VAR_2}. Grade {STR_VAR_1}!"))
+        waitmessage
+        waitfanfare
+    }
+    goto(BattleMarket_EventScript_Serve)
+}
+
+// ---- Serving ----
+
+script BattleMarket_EventScript_Serve {
+    callnative(OrchidMarket_PrepareServing)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("The Head Chef takes a seat. Time to serve!"))
+    } else {
+        msgbox(format("A Food Critic takes a seat. Time to serve!"))
+    }
+    closemessage
+    clearflag(FLAG_TEMP_2)
+    addobject(LOCALID_MARKET_DINER)
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft)
+    waitmovement(0)
+    msgbox(format("Diner: Let's see if this curry is worth the wait!"))
+    closemessage
+    dofacilitytrainerbattle(FACILITY_BATTLE_TOWER)
+    waitstate
+    frontier_get(FRONTIER_DATA_BATTLE_OUTCOME)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        goto(BattleMarket_EventScript_Lost)
+    }
+    callnative(OrchidMarket_WinBattle)
+    copyvar(VAR_TEMP_1, VAR_RESULT)
+    removeobject(LOCALID_MARKET_DINER)
+    setflag(FLAG_TEMP_2)
+    if (var(VAR_TEMP_1) == 4) { // ORCHID_MARKET_GIVE_SYMBOL
+        frontier_givesymbol
+        playfanfare(MUS_OBTAIN_SYMBOL)
+        message(format("{PLAYER} received the Market Symbol!"))
+        waitmessage
+        waitfanfare
+    }
+    goto(BattleMarket_EventScript_SetOver)
+}
+
+script BattleMarket_EventScript_SetOver {
+    callnative(OrchidMarket_GetProgress)
+    msgbox(format("Chef: Service complete! Services cleared: {STR_VAR_1}. Ready for the next one?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        callnative(OrchidMarket_StartSet)
+        msgbox(format("Chef: Your team's had a rest. Here comes the next order!"))
+        setvar(VAR_TEMP_0, 0)
+        release
+        end
+    }
+    goto(BattleMarket_EventScript_Leave)
+}
+
+script BattleMarket_EventScript_Lost {
+    callnative(OrchidMarket_GetProgress)
+    msgbox(format("Your team is out of steam... The Market run is over. Services cleared: {STR_VAR_1}."))
+    goto(BattleMarket_EventScript_Leave)
+}
+
+script BattleMarket_EventScript_Leave {
+    closemessage
+    callnative(OrchidMarket_EndRun)
+    special(LoadPlayerParty)
+    special(HealPlayerParty)
+    warp(MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY, 19, 8)
+    waitstate
+    release
+    end
+}

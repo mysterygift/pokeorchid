@@ -1,5 +1,6 @@
 #include "global.h"
 #include "orchid_garden.h"
+#include "orchid_market.h"
 #include "orchid_club.h"
 #include "main.h"
 #include "battle.h"
@@ -199,6 +200,11 @@ void FillFrontierTrainerParty(u8 monsCount)
     if (OrchidGarden_IsBattlePhase() && TRAINER_BATTLE_PARAM.opponentA < FRONTIER_TRAINERS_COUNT)
     {
         OrchidGarden_FillOpponentParty(monsCount); // Orchid: Garden elites
+        return;
+    }
+    if (OrchidMarket_IsActive() && TRAINER_BATTLE_PARAM.opponentA < FRONTIER_TRAINERS_COUNT)
+    {
+        OrchidMarket_FillOpponentParty(monsCount); // Orchid: stall-holders and Food Critics
         return;
     }
     FillTrainerParty(TRAINER_BATTLE_PARAM.opponentA, B_TRAINER_OPPONENT_A, monsCount);

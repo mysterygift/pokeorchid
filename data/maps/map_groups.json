@@ -513,6 +513,7 @@
   "gMapGroup_BattlePark": [
     "BattleClub_Floor",
     "BattleGarden_Field",
-    "BattleGarden_Court"
+    "BattleGarden_Court",
+    "BattleMarket_Floor"
   ]
 }

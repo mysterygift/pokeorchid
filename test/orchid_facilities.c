@@ -9,6 +9,7 @@
 #include "orchid_facilities.h"
 #include "orchid_garden.h"
 #include "orchid_dungeon.h"
+#include "orchid_market.h"
 #include "frontier_util.h"
 #include "constants/frontier_util.h"
 #include "safari_zone.h"
@@ -649,4 +650,182 @@ TEST("Orchid Dungeon: guardians are boosted tier 3-4 sets and the Dungeon Master
     FlagSet(FLAG_SYS_DUNGEON_GOLD);
     EXPECT_EQ(GetFrontierBrainStatus(), FRONTIER_BRAIN_STREAK_LONG);
     OrchidDungeon_EndRun();
+}
+
+static void StartMarketTest(void)
+{
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 50, 0, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&gParties[B_TRAINER_PLAYER][1], SPECIES_WYNAUT, 50, 0, OTID_STRUCT_PLAYER_ID);
+    CalculatePlayerPartyCount();
+    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_50;
+    OrchidMarket_StartRun();
+}
+
+TEST("Orchid Market: the order asks for today's base and a main the market sells")
+{
+    u32 set, stall;
+
+    StartMarketTest();
+    for (set = 0; set < 7; set++)
+    {
+        struct OrchidMarketOrder order;
+        bool32 sold = FALSE;
+        OrchidMarket_GetOrder(set, &order);
+        EXPECT_EQ(order.base, OrchidMarket_GetStallOffer(set, STALL_NOODLES));
+        EXPECT_EQ(OrchidMarket_GetCategory(order.main), ING_CAT_MAIN);
+        for (stall = 0; stall < ORCHID_MARKET_STALLS; stall++)
+            sold |= (OrchidMarket_GetStallOffer(set, stall) == order.main);
+        EXPECT(sold);
+        EXPECT_LT(order.flavor, MKT_FLAVOR_COUNT);
+        EXPECT_LE(order.heatMin, order.heatMax);
+    }
+    OrchidMarket_EndRun();
+}
+
+TEST("Orchid Market: stalls close once beaten, two sell out at rush hour, all close after six")
+{
+    u32 stall, open = 0, soldOut = 0;
+
+    StartMarketTest();
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PALACE);
+    for (stall = 0; stall < ORCHID_MARKET_STALLS; stall++)
+        EXPECT_EQ(OrchidMarket_GetStallStatus(stall), STALL_OPEN);
+    // Win three stalls that aren't rush-hour sell-outs
+    for (stall = 0; stall < ORCHID_MARKET_STALLS && gSaveBlock3Ptr->facilityRun.data[0] < ORCHID_MARKET_RUSH_HOUR; stall++)
+    {
+        gSpecialVar_0x8004 = stall;
+        OrchidMarket_PrepareStallBattle();
+        OrchidMarket_WinBattle();
+        EXPECT_EQ(OrchidMarket_GetStallStatus(stall), STALL_VISITED);
+    }
+    for (stall = 0; stall < ORCHID_MARKET_STALLS; stall++)
+    {
+        u32 status = OrchidMarket_GetStallStatus(stall);
+        open += (status == STALL_OPEN);
+        soldOut += (status == STALL_SOLD_OUT);
+    }
+    EXPECT_LE(soldOut, 2);
+    EXPECT_GE(open, ORCHID_MARKET_STALL_BATTLES - ORCHID_MARKET_RUSH_HOUR);
+    for (stall = 0; stall < ORCHID_MARKET_STALLS && gSaveBlock3Ptr->facilityRun.data[0] < ORCHID_MARKET_STALL_BATTLES; stall++)
+    {
+        if (OrchidMarket_GetStallStatus(stall) != STALL_OPEN)
+            continue;
+        gSpecialVar_0x8004 = stall;
+        OrchidMarket_PrepareStallBattle();
+        OrchidMarket_WinBattle();
+    }
+    EXPECT_EQ(gSpecialVar_Result, ORCHID_MARKET_GO_COOK);
+    for (stall = 0; stall < ORCHID_MARKET_STALLS; stall++)
+        EXPECT_NE(OrchidMarket_GetStallStatus(stall), STALL_OPEN);
+    OrchidMarket_EndRun();
+}
+
+TEST("Orchid Market: a seventh ingredient waits for room in the basket")
+{
+    u32 i;
+
+    StartMarketTest();
+    for (i = 0; i < ORCHID_MARKET_BASKET_SIZE; i++)
+        EXPECT(OrchidMarket_AddToBasket(ING_CHERI, 1, FALSE));
+    EXPECT(!OrchidMarket_AddToBasket(ING_CRAB, 3, TRUE));
+    gSpecialVar_Result = 2;
+    OrchidMarket_SwapPending();
+    EXPECT_EQ(OrchidMarket_GetBasketItem(2), ING_CRAB);
+    EXPECT_EQ(OrchidMarket_GetBasketStars(2), 3);
+    EXPECT(OrchidMarket_IsBasketFresh(2));
+    OrchidMarket_EndRun();
+}
+
+TEST("Orchid Market: the pot is graded on the order, flavour, heat, quality and combos")
+{
+    struct OrchidMarketOrder order;
+    u32 good, bad, f, spice = ING_NONE, i;
+    static const u8 spices[] = {ING_CHESTO, ING_PECHA, ING_RAWST, ING_ASPEAR};
+
+    StartMarketTest();
+    OrchidMarket_GetOrder(0, &order);
+    // No main: the order fails whatever else is in the pot
+    OrchidMarket_AddToBasket(order.base, 3, TRUE);
+    EXPECT_EQ(OrchidMarket_ScorePot(1 << 0, NULL), GRADE_FAILED);
+    OrchidMarket_AddToBasket(order.main, 3, TRUE);
+    for (i = 0; i < ARRAY_COUNT(spices); i++)
+    {
+        for (f = 0; f < MKT_FLAVOR_COUNT; f++)
+        {
+            if (f == order.flavor && OrchidMarket_GetFlavorValue(spices[i], f) >= 3)
+                spice = spices[i];
+        }
+    }
+    if (order.flavor == MKT_FLAVOR_SPICY)
+        spice = ING_CHILLI;
+    OrchidMarket_AddToBasket(spice, 3, TRUE);
+    OrchidMarket_ScorePot(0x7, &good);
+    OrchidMarket_ScorePot(0x3, &bad);
+    EXPECT_GE(OrchidMarket_ScorePot(0x7, NULL), GRADE_B);
+    EXPECT_GT(good, bad);
+    OrchidMarket_EndRun();
+}
+
+TEST("Orchid Market: a snack queues a stat boost for the next battle and leaves the basket")
+{
+    StartMarketTest();
+    OrchidMarket_AddToBasket(ING_CHILLI, 3, FALSE);
+    gSpecialVar_Result = 0;
+    OrchidMarket_Snack();
+    EXPECT_EQ(OrchidMarket_GetBasketItem(0), ING_NONE);
+    gSpecialVar_0x8004 = STALL_TEA;
+    OrchidMarket_PrepareStallBattle();
+    EXPECT_EQ(gQueuedStatBoosts[B_POSITION_PLAYER_LEFT].statChanges[STAT_ATK], 2);
+    EXPECT_EQ(gQueuedStatBoosts[B_POSITION_PLAYER_RIGHT].statChanges[STAT_ATK], 2);
+    memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts));
+    OrchidMarket_EndRun();
+}
+
+TEST("Orchid Market: stall-holders bring their stall's types, the Head Chef dines on 21 and 49")
+{
+    u32 i, matches = 0;
+
+    StartMarketTest();
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PALACE);
+    EXPECT_EQ(OrchidMarket_GetOpponent(21), TRAINER_FRONTIER_BRAIN);
+    EXPECT_EQ(OrchidMarket_GetOpponent(49), TRAINER_FRONTIER_BRAIN);
+    EXPECT_LT(OrchidMarket_GetOpponent(7), FRONTIER_TRAINERS_COUNT);
+    gSpecialVar_0x8004 = STALL_FISHMONGER;
+    OrchidMarket_PrepareStallBattle();
+    ZeroEnemyPartyMons();
+    OrchidMarket_FillOpponentParty(FRONTIER_DOUBLES_PARTY_SIZE);
+    for (i = 0; i < FRONTIER_DOUBLES_PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_SPECIES);
+        EXPECT_NE(species, SPECIES_NONE);
+        matches += (GetSpeciesType(species, 0) == TYPE_WATER || GetSpeciesType(species, 1) == TYPE_WATER);
+    }
+    EXPECT_GE(matches, 2);
+    OrchidMarket_EndRun();
+}
+
+TEST("Orchid Market: serving the dish ends the set; the Head Chef gives the symbol")
+{
+    u32 i;
+
+    StartMarketTest();
+    gSaveBlock3Ptr->facilityRun.progress = 20;
+    OrchidMarket_AddToBasket(ING_RICE, 1, FALSE);
+    OrchidMarket_AddToBasket(ING_CHICKEN, 1, FALSE);
+    for (i = 0; i < 2; i++)
+    {
+        gSpecialVar_Result = i;
+        OrchidMarket_PotToggle();
+    }
+    OrchidMarket_Cook();
+    EXPECT_GE(gSpecialVar_Result, GRADE_C);
+    EXPECT_EQ(OrchidMarket_GetBasketItem(0), ING_NONE);
+    OrchidMarket_PrepareServing();
+    EXPECT(gSpecialVar_Result);
+    OrchidMarket_WinBattle();
+    EXPECT_EQ(gSpecialVar_Result, ORCHID_MARKET_GIVE_SYMBOL);
+    EXPECT_EQ(OrchidMarket_GetSet(), 3);
+    memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts));
+    OrchidMarket_EndRun();
 }

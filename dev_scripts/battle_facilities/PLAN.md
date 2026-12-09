@@ -154,7 +154,7 @@ Pyramid core: random square layouts, limited light radius, a separate bag, wild 
 - No hunger/food timers.
 - Save: floor (u8), relic mask (u32), coins (u16), nurse/room state from the seed ≈ 8 B in SaveBlock3. The Pyramid bag is reused.
 
-## 7. Battle Market: the Curry Cook-Off (draft for review)
+## 7. Battle Market: the Curry Cook-Off (approved 2026-12-09, Q-M1/Q-M2)
 A hawker-centre market. You fight the stall-holders for ingredients, cook the curry on the order ticket, and serve it. In most sets the diner is a Food Critic, but on Brain sets it's the **Head Chef**, who is the facility's Frontier Brain. How well you cook decides how hard the 7th battle is.
 
 **Team**: your own Pokémon, flat level. **Doubles with 4** is my recommendation, because none of the other facilities are doubles (**Q-M1**).
@@ -240,7 +240,7 @@ Each step goes in its own branch from engine-dev, is tested in the headless harn
 Scripts are small, so the real budget is music and graphics. Facility art goes through design review later.
 
 ## 10. Decisions (2026-12-09)
-- Battle Market: ingredients from stall trainers, cook a curry, serve it to the Head Chef (Brain). Detailed in §7, awaiting review.
+- Battle Market: ingredients from stall trainers, cook a curry, serve it to the Head Chef (Brain). Detailed in §7, approved.
 - Record mixing: dropped.
 - Flat level: scale up and down.
 - Spire: carry HP/PP, heal + suspend every 10th floor, Tycoon only at 100.
@@ -300,3 +300,21 @@ Scripts are small, so the real budget is music and graphics. Facility art goes t
   Still to do: Dungeon text for the lobby/top (still Pyramid/Brandon), the engine relics (crit, Shell
   Bell, survive a faint), rest-floor suspend on stairs, and a Kecleon/nurse room look instead of a
   swapped item ball.
+- **Market** (first pass): both Palace lobby counters are the Market Guide. Your own party (all of it,
+  2+ Pokémon) is saved and flattened, and battles are doubles. `BattleMarket_Floor` (market_maps.py)
+  reuses LAYOUT_HAWKER_CENTRE with the 8 stall-holders at its counters and the Chef in the aisle. The
+  order ticket (seeded): today's noodle-stall base, a main some stall sells, a flavour and a heat band.
+  Each stall sells one seeded ingredient, easy or tough, and its team takes the stall's types first
+  (Factory pool, falling back to the tier). An ingredient gets ★1 (★2 from a tough stall), +★ for no
+  faints, and fresh for a win in under 5 turns. The basket holds 6, and a 7th asks you to drop one.
+  Rush hour: after the 3rd stall, two seeded stalls sell out. The Chef menu: order ticket, snack (the
+  flavour's stat +1, ★3 gives +2, next battle, both your battlers), Cook (pot of up to 5, toggle list).
+  Score: base 20, main 30, flavour 25, heat 15, 3 per ★, 3 per fresh, combos 10. No base or no main =
+  failed order. B 70, A 95, S 120. Serving: Food Critic, or the Head Chef (Brain slot) on battles 21/49.
+  S = full heal and the diner's lead -1 Speed, A = full heal, B = half HP, C = diner +1 Speed,
+  failed = diner +1 to all. A or better logs main × flavour in `marketRecipeBook` (40 of 64 bits).
+  HP and PP carry through a service, and the team heals when the next service starts.
+  Changes from §7, to revisit: S uses -1 Speed instead of Yawn, a ★3 snack gives +2 instead of a crit
+  stage, and the recipe book drops the base. Stall-holders battle under frontier trainer names/pics.
+  Not built yet: rival cook, Barter Auntie, daily special, the Head Chef's signature order and secret
+  ingredient, recipe-book milestones, Market text for the lobby.

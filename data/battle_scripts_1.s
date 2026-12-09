@@ -5694,6 +5694,12 @@ BattleScript_DungeonRelic::
 	waitmessage B_WAIT_TIME_LONG
     end3
 
+BattleScript_MarketMeal::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_MARKETMEAL
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
 BattleScript_AnnounceAirLockCloudNine::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_AIRLOCKACTIVATES
