@@ -17,7 +17,7 @@
 #include "field_specials.h"
 #include "field_weather.h"
 #include "field_screen_effect.h"
-#include "frontier_pass.h"
+#include "poketopia_pass.h"
 #include "frontier_util.h"
 #include "gpu_regs.h"
 #include "graphics.h"
@@ -80,6 +80,7 @@ enum
     MENU_ACTION_PYRAMID_BAG,
     MENU_ACTION_DEBUG,
     MENU_ACTION_DEXNAV,
+    MENU_ACTION_PASS,
 };
 
 // Orchid start menu + save card (dev_scripts/orchid_ui/mock_system.py, assets from export_system.py)
@@ -128,6 +129,7 @@ enum
     ICON_REST,
     ICON_DEXNAV,
     ICON_DEBUG,
+    ICON_PASS,
     ICON_COUNT,
 };
 
@@ -171,6 +173,7 @@ EWRAM_DATA static u8 sOrchidClockSpriteId = 0;
 EWRAM_DATA static bool8 sOrchidClockShown = FALSE;
 EWRAM_DATA static s8 sOrchidClockMinute = 0; // the minute on show; redrawn when the in-game clock moves on
 EWRAM_DATA static s16 sOrchidBannerY = 0;
+EWRAM_DATA static u8 sOrchidPitch = 0; // row pitch (set with the banner): tighter with OSM2_TIGHT_FROM rows or more
 EWRAM_DATA static u8 sOrchidSlideTaskId = 0;
 EWRAM_DATA static bool8 sOrchidSlideIn = FALSE; // slide in on the next open (a fresh START press)
 EWRAM_DATA static bool8 sOrchidBallShown = FALSE;
@@ -183,6 +186,7 @@ static bool8 StartMenuPokemonCallback(void);
 static bool8 StartMenuBagCallback(void);
 static bool8 StartMenuPhoneCallback(void);
 static bool8 StartMenuPlayerNameCallback(void);
+static bool8 StartMenuPassCallback(void);
 static bool8 StartMenuSaveCallback(void);
 static bool8 StartMenuOptionCallback(void);
 static bool8 StartMenuExitCallback(void);
@@ -262,6 +266,7 @@ static const struct WindowTemplate sWindowTemplate_PyramidFloor = {
 };
 
 static const u8 sText_MenuDebug[] = _("DEBUG");
+static const u8 sText_MenuPass[] = _("PASS");
 
 static const struct MenuAction sStartMenuItems[] =
 {
@@ -280,6 +285,7 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_PYRAMID_BAG]     = {gText_MenuBag,     {.u8_void = StartMenuBattlePyramidBagCallback}},
     [MENU_ACTION_DEBUG]           = {sText_MenuDebug,   {.u8_void = StartMenuDebugCallback}},
     [MENU_ACTION_DEXNAV]          = {gText_MenuDexNav,  {.u8_void = StartMenuDexNavCallback}},
+    [MENU_ACTION_PASS]            = {sText_MenuPass,    {.u8_void = StartMenuPassCallback}},
 };
 
 static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
@@ -336,6 +342,7 @@ static const u8 sOrchidStartMenuIcons[] =
     [MENU_ACTION_PYRAMID_BAG]     = ICON_BAG,
     [MENU_ACTION_DEBUG]           = ICON_DEBUG,
     [MENU_ACTION_DEXNAV]          = ICON_DEXNAV,
+    [MENU_ACTION_PASS]            = ICON_PASS,
 };
 
 static const u8 sOrchidTextColors[3] = {TEXT_COLOR_TRANSPARENT, OSM_INK, OSM_PANEL_SHADE};
@@ -350,11 +357,13 @@ static const struct OamData sOam_OrchidSparkle = {.shape = SPRITE_SHAPE(8x8), .s
 #define ANIM_FRAME_16(n) static const union AnimCmd sAnim_OrchidIcon##n[] = {ANIMCMD_FRAME(n * 4, 0), ANIMCMD_END}
 ANIM_FRAME_16(0); ANIM_FRAME_16(1); ANIM_FRAME_16(2); ANIM_FRAME_16(3); ANIM_FRAME_16(4); ANIM_FRAME_16(5);
 ANIM_FRAME_16(6); ANIM_FRAME_16(7); ANIM_FRAME_16(8); ANIM_FRAME_16(9); ANIM_FRAME_16(10); ANIM_FRAME_16(11);
+ANIM_FRAME_16(12);
 #undef ANIM_FRAME_16
 static const union AnimCmd *const sAnims_OrchidIcons[ICON_COUNT] =
 {
     sAnim_OrchidIcon0, sAnim_OrchidIcon1, sAnim_OrchidIcon2, sAnim_OrchidIcon3, sAnim_OrchidIcon4, sAnim_OrchidIcon5,
     sAnim_OrchidIcon6, sAnim_OrchidIcon7, sAnim_OrchidIcon8, sAnim_OrchidIcon9, sAnim_OrchidIcon10, sAnim_OrchidIcon11,
+    sAnim_OrchidIcon12,
 };
 static const union AnimCmd sAnim_OrchidSparkleBig[] = {ANIMCMD_FRAME(0, 0), ANIMCMD_END};
 static const union AnimCmd sAnim_OrchidSparkleSmall[] = {ANIMCMD_FRAME(1, 0), ANIMCMD_END};
@@ -490,6 +499,8 @@ static void BuildNormalStartMenu(void)
         AddStartMenuAction(MENU_ACTION_PHONE);
 
     AddStartMenuAction(MENU_ACTION_PLAYER);
+    if (FlagGet(FLAG_SYS_FRONTIER_PASS))
+        AddStartMenuAction(MENU_ACTION_PASS);
     AddStartMenuAction(MENU_ACTION_SAVE);
     AddStartMenuAction(MENU_ACTION_OPTION);
     AddStartMenuAction(MENU_ACTION_EXIT);
@@ -506,6 +517,8 @@ static void BuildDebugStartMenu(void)
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_PHONE);
     AddStartMenuAction(MENU_ACTION_PLAYER);
+    if (FlagGet(FLAG_SYS_FRONTIER_PASS))
+        AddStartMenuAction(MENU_ACTION_PASS);
     AddStartMenuAction(MENU_ACTION_SAVE);
     AddStartMenuAction(MENU_ACTION_OPTION);
 }
@@ -667,7 +680,7 @@ static void OrchidStartMenu_Select(void)
 {
     u8 canvas;
     s32 x0 = OrchidStartMenu_BannerX();
-    s32 ty = sOrchidBannerY + 3 + sStartMenuCursorPos * OSM2_PITCH;
+    s32 ty = sOrchidBannerY + 3 + sStartMenuCursorPos * sOrchidPitch;
     s32 labelW, tx;
     u8 normalPal, mutedPal;
     u32 i;
@@ -682,7 +695,7 @@ static void OrchidStartMenu_Select(void)
     if (canvas != WINDOW_NONE)
     {
         FillWindowPixelBuffer(canvas, PIXEL_FILL(0));
-        OrchidDrawRoundedBox(canvas, tx - OSM2_TAB_SPRITE_X, 0, (x0 + OSM2_TAB_TAIL) - tx, OSM2_TAB_H, 4,
+        OrchidDrawRoundedBox(canvas, tx - OSM2_TAB_SPRITE_X, 0, (x0 + OSM2_TAB_TAIL) - tx, sOrchidPitch - 1, 4,
                              OSM2_SELECT, OSM2_INK, OSM2_SELECT_LIGHT, OSM2_SELECT_DARK);
         AddTextPrinterParameterized4(canvas, FONT_NORMAL, tx - OSM2_TAB_SPRITE_X + OSM2_TAB_TEXT_DX, 1, 0, 0,
                                      OrchidStartMenu_IsNameRow(sStartMenuCursorPos) ? sOrchidTabNameColors : sOrchidTabColors,
@@ -703,7 +716,7 @@ static void OrchidStartMenu_Select(void)
 
         sprite->oam.paletteNum = (sel || mutedPal == 0xFF) ? normalPal : mutedPal;
         sprite->x = x0 + OSM2_ICON_DX - (sel ? 4 : 0) + 8;
-        sprite->y = sOrchidBannerY + OSM2_ICON_DY + i * OSM2_PITCH - (sel ? OSM_ICON_LIFT : 0) + 8;
+        sprite->y = sOrchidBannerY + OSM2_ICON_DY + i * sOrchidPitch - (sel ? OSM_ICON_LIFT : 0) + 8;
     }
 }
 
@@ -982,7 +995,8 @@ static void OrchidStartMenu_CreateIcons(void)
     LoadPalette(nameColors, OBJ_PLTT_ID(objPalSlot) + OSM2_SPARE_A, sizeof(nameColors));
 
     // banner body for n entries, centred vertically
-    h = n * OSM2_PITCH + 6;
+    sOrchidPitch = (n >= OSM2_TIGHT_FROM) ? OSM2_PITCH_TIGHT : OSM2_PITCH;
+    h = n * sOrchidPitch + 6;
     sOrchidBannerY = ((s32)DISPLAY_HEIGHT - (s32)h) / 2;
     sOrchidBannerCount = sOrchidBannerLayout[n - 1][1];
     banner.data = gOrchidStartBanner_Gfx + sOrchidBannerLayout[n - 1][0] * TILE_SIZE_4BPP;
@@ -1429,12 +1443,22 @@ static bool8 StartMenuPlayerNameCallback(void)
         RemoveExtraStartMenuWindows();
         CleanupOverworldWindowsAndTilemaps();
 
-        if (IsOverworldLinkActive() || InUnionRoom())
-            ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); // Display trainer card
-        else if (FlagGet(FLAG_SYS_FRONTIER_PASS))
-            ShowFrontierPass(CB2_ReturnToFieldWithOpenMenu); // Display frontier pass
-        else
-            ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); // Display trainer card
+        ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); // Display trainer card (the Pokétopia Pass has its own entry)
+
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+static bool8 StartMenuPassCallback(void)
+{
+    if (!gPaletteFade.active)
+    {
+        PlayRainStoppingSoundEffect();
+        RemoveExtraStartMenuWindows();
+        CleanupOverworldWindowsAndTilemaps();
+        ShowPoketopiaPass(CB2_ReturnToFieldWithOpenMenu);
 
         return TRUE;
     }

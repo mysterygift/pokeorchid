@@ -56,13 +56,15 @@ static const s8 sOrchidSaveSparkles[3][3] = {{-5, -2, 0}, {17, -1, 1}, {16, 9, 0
 
 // start menu v2 (mock_start_v2.py, variant B): icon banner flush right, gold tab with the option name
 #define OSM2_PITCH        18
+#define OSM2_PITCH_TIGHT  17  // with OSM2_TIGHT_FROM rows or more
+#define OSM2_TIGHT_FROM   9
 #define OSM2_BAND         3
 #define OSM2_BW           25  // banner width on screen
 #define OSM2_X0           215  // banner left edge when docked
 #define OSM2_MAX_ENTRIES  9
 #define OSM2_ICON_DX      6  // icon x = banner x + this; the selected one 4 px further left, 1 px up
 #define OSM2_ICON_DY      4   // icon y = banner y + this + row * pitch
-#define OSM2_TAB_H        17
+#define OSM2_TAB_H        17  // OSM2_PITCH - 1 (the tab is one row shorter at the tight pitch)
 #define OSM2_TAB_TEXT_DX  6
 #define OSM2_TAB_PAD      14  // tab left edge = banner x - (label width + 10) - 4
 #define OSM2_TAB_TAIL     33  // tab right edge = banner x + this (off-screen)
