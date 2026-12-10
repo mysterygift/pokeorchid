@@ -169,7 +169,8 @@
     "TrainTestNorth",
     "HawkerCentreTest",
     "ColdStorageTest",
-    "ColdStorageTestOutside"
+    "ColdStorageTestOutside",
+    "SnowTest"
   ],
   "gMapGroup_TosaRail": [
     "MoongroveCity",

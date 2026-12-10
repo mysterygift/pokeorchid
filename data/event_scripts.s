@@ -309,6 +309,7 @@ gStdScripts_End::
 	.include "data/maps/HawkerCentreTest/scripts.inc"
 	.include "data/maps/ColdStorageTest/scripts.inc"
 	.include "data/maps/ColdStorageTestOutside/scripts.inc"
+	.include "data/maps/SnowTest/scripts.inc"
 	.include "data/maps/FurongVillage/scripts.inc" @ tiksi-maps
 	.include "data/maps/FurongVillage_PokemonCenter_1F/scripts.inc" @ tiksi-maps
 	.include "data/maps/DrakeBaseCamp/scripts.inc" @ tiksi-maps

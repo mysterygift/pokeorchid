@@ -11,7 +11,9 @@ static const u8 sTileBitAttributes[NUM_METATILE_BEHAVIORS] =
     [MB_NORMAL]                             = TILE_FLAG_UNUSED,
     [MB_TALL_GRASS]                         = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
     [MB_LONG_GRASS]                         = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
-    [MB_UNUSED_05]                          = TILE_FLAG_HAS_ENCOUNTERS,
+    [MB_SNOW_SHALLOW]                       = TILE_FLAG_UNUSED,
+    [MB_SNOW_DEEP]                          = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
+    [MB_SNOW_VERY_DEEP]                     = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
     [MB_DEEP_SAND]                          = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
     [MB_SHORT_GRASS]                        = TILE_FLAG_UNUSED,
     [MB_CAVE]                               = TILE_FLAG_UNUSED | TILE_FLAG_HAS_ENCOUNTERS,
@@ -206,6 +208,22 @@ bool8 MetatileBehavior_IsDeepSand(u8 metatileBehavior)
         return TRUE;
     else
         return FALSE;
+}
+
+// Orchid snow: how deep an object sinks (SNOW_DEPTH_*); 0 off the snow
+u32 MetatileBehavior_GetSnowDepth(u8 metatileBehavior)
+{
+    switch (metatileBehavior)
+    {
+    case MB_SNOW_SHALLOW:
+        return SNOW_DEPTH_SHALLOW;
+    case MB_SNOW_DEEP:
+        return SNOW_DEPTH_DEEP;
+    case MB_SNOW_VERY_DEEP:
+        return SNOW_DEPTH_VERY_DEEP;
+    default:
+        return SNOW_DEPTH_NONE;
+    }
 }
 
 bool8 MetatileBehavior_IsReflective(u8 metatileBehavior)

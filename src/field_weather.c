@@ -143,6 +143,7 @@ static const struct WeatherCallbacks sWeatherFuncs[] =
     [WEATHER_DOWNPOUR]           = {Downpour_InitVars,      Thunderstorm_Main,  Downpour_InitAll,      Thunderstorm_Finish},
     [WEATHER_UNDERWATER_BUBBLES] = {Bubbles_InitVars,       Bubbles_Main,       Bubbles_InitAll,       Bubbles_Finish},
     [WEATHER_THICK_SMOG]         = {FogHorizontal_InitVars, FogHorizontal_Main, FogHorizontal_InitAll, FogHorizontal_Finish},
+    [WEATHER_SNOW_HEAVY]         = {SnowHeavy_InitVars,     Sandstorm_Main,     SnowHeavy_InitAll,     Sandstorm_Finish}, // Orchid
 };
 
 void (*const gWeatherPalStateFuncs[])(void) =
@@ -367,6 +368,7 @@ static void FadeInScreenWithWeather(void)
     case WEATHER_RAIN_THUNDERSTORM:
     case WEATHER_DOWNPOUR:
     case WEATHER_SHADE:
+    case WEATHER_SNOW_HEAVY:
         if (FadeInScreen_RainShowShade() == FALSE)
         {
             gWeatherPtr->colorMapIndex = 3;
@@ -776,6 +778,7 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
     case WEATHER_FOG_HORIZONTAL:
     case WEATHER_THICK_SMOG:
     case WEATHER_SHADE:
+    case WEATHER_SNOW_HEAVY:
     case WEATHER_DROUGHT:
         useWeatherPal = TRUE;
         break;
@@ -1106,6 +1109,9 @@ static void UNUSED SetFieldWeather(u8 weather)
     case COORD_EVENT_WEATHER_THICK_SMOG:
         SetWeather(WEATHER_THICK_SMOG);
         break;
+    case COORD_EVENT_WEATHER_SNOW_HEAVY:
+        SetWeather(WEATHER_SNOW_HEAVY);
+        break;
     }
 }
 
@@ -1231,6 +1237,8 @@ static const u8 sWeatherNames[WEATHER_COUNT][24] = {
     [WEATHER_ROUTE119_CYCLE]     = _("ROUTE119 CYCLE"),
     [WEATHER_ROUTE123_CYCLE]     = _("ROUTE123 CYCLE"),
     [WEATHER_FOG]                = _("FOG"),
+    [WEATHER_DYNAMIC]            = _("DYNAMIC"),
+    [WEATHER_SNOW_HEAVY]         = _("HEAVY SNOW"),
 };
 
 static const u8 sDebugText_WeatherNotDefined[] = _("NOT DEFINED!!!");

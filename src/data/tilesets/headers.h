@@ -54,6 +54,32 @@ const struct Tileset gTileset_General_Holon =
     .callback = InitTilesetAnim_General,
 };
 
+// Orchid snow: gTileset_General with every surface snowed over (own tiles and palettes, General's metatiles,
+// attributes and animations), so any General map turns wintry by swapping its primary. field_door.c treats it
+// as General; field-effect palettes swap in field_snow.c.
+const struct Tileset gTileset_General_Snow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GeneralSnow,
+    .palettes = gTilesetPalettes_GeneralSnow,
+    .metatiles = gMetatiles_General,
+    .metatileAttributes = gMetatileAttributes_General,
+    .callback = InitTilesetAnim_General,
+};
+
+// Orchid snow: deep snow fields (MB_SNOW_SHALLOW / DEEP / VERY_DEEP), paired with gTileset_General_Snow.
+const struct Tileset gTileset_SnowRoute =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SnowRoute,
+    .palettes = gTilesetPalettes_SnowRoute,
+    .metatiles = gMetatiles_SnowRoute,
+    .metatileAttributes = gMetatileAttributes_SnowRoute,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Petalburg =
 {
     .isCompressed = TRUE,

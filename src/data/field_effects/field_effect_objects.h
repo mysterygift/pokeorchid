@@ -1326,3 +1326,36 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_ShinySparkle = {
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = UpdateBubblesFieldEffect,
 };
+
+// Orchid snow: the snow around an object's legs, one frame per 2 px of depth (2-12 px)
+const struct SpritePalette gSpritePalette_SnowDrift = {gFieldEffectPal_SnowDrift, FLDEFF_PAL_TAG_SNOW_DRIFT};
+
+static const struct SpriteFrameImage sPicTable_SnowDrift[] = {
+    overworld_frame(gFieldEffectObjectPic_SnowDrift, 2, 2, 0),
+    overworld_frame(gFieldEffectObjectPic_SnowDrift, 2, 2, 1),
+    overworld_frame(gFieldEffectObjectPic_SnowDrift, 2, 2, 2),
+    overworld_frame(gFieldEffectObjectPic_SnowDrift, 2, 2, 3),
+    overworld_frame(gFieldEffectObjectPic_SnowDrift, 2, 2, 4),
+    overworld_frame(gFieldEffectObjectPic_SnowDrift, 2, 2, 5),
+};
+
+static const union AnimCmd sAnim_SnowDrift0[] = {ANIMCMD_FRAME(0, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_SnowDrift1[] = {ANIMCMD_FRAME(1, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_SnowDrift2[] = {ANIMCMD_FRAME(2, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_SnowDrift3[] = {ANIMCMD_FRAME(3, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_SnowDrift4[] = {ANIMCMD_FRAME(4, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_SnowDrift5[] = {ANIMCMD_FRAME(5, 1), ANIMCMD_END};
+
+static const union AnimCmd *const sAnimTable_SnowDrift[] =
+{
+    sAnim_SnowDrift0, sAnim_SnowDrift1, sAnim_SnowDrift2, sAnim_SnowDrift3, sAnim_SnowDrift4, sAnim_SnowDrift5,
+};
+
+const struct SpriteTemplate gFieldEffectObjectTemplate_SnowDrift = {
+    .tileTag = TAG_NONE,
+    .paletteTag = FLDEFF_PAL_TAG_SNOW_DRIFT,
+    .oam = &gObjectEventBaseOam_16x16,
+    .anims = sAnimTable_SnowDrift,
+    .images = sPicTable_SnowDrift,
+    .callback = UpdateSnowDriftFieldEffect,
+};

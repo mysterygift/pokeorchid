@@ -2957,6 +2957,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
                 }
                 break;
             case WEATHER_SNOW:
+            case WEATHER_SNOW_HEAVY: // Orchid: either strength of overworld snow
                 if (!(gBattleWeather & B_WEATHER_ICY_ANY))
                 {
                     if (B_OVERWORLD_SNOW >= GEN_9)

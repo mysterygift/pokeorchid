@@ -1307,7 +1307,7 @@ static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx
     const struct Tileset *primary = gMapHeader.mapLayout->primaryTileset;
 
     // Orchid Holon: gTileset_General_Holon is General with other palettes, so it uses General's doors
-    if (primary == &gTileset_General_Holon)
+    if (primary == &gTileset_General_Holon || primary == &gTileset_General_Snow) // Orchid snow: likewise
         primary = &gTileset_General;
     while (gfx->tiles != NULL)
     {

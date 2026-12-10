@@ -14,6 +14,7 @@ enum {
     GFXTAG_SANDSTORM,
     GFXTAG_BUBBLE,
     GFXTAG_RAIN,
+    GFXTAG_SNOWSTORM, // Orchid: WEATHER_SNOW_HEAVY
 };
 enum {
     PALTAG_WEATHER = TAG_WEATHER_START,
@@ -191,6 +192,8 @@ void Snow_InitVars(void);
 void Snow_Main(void);
 void Snow_InitAll(void);
 bool8 Snow_Finish(void);
+void SnowHeavy_InitVars(void);
+void SnowHeavy_InitAll(void);
 void Thunderstorm_InitVars(void);
 void Thunderstorm_Main(void);
 void Thunderstorm_InitAll(void);

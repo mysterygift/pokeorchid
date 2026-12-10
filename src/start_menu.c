@@ -739,6 +739,7 @@ static u32 OrchidStartMenu_WeatherCap(void)
     case WEATHER_RAIN_THUNDERSTORM:
         return ORCHID_WXCAP_STORM;
     case WEATHER_SNOW:
+    case WEATHER_SNOW_HEAVY:
         return ORCHID_WXCAP_SNOW;
     case WEATHER_FOG_HORIZONTAL:
     case WEATHER_FOG_DIAGONAL:

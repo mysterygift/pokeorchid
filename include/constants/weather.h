@@ -7,7 +7,7 @@ enum OverworldWeather
     WEATHER_SUNNY_CLOUDS,
     WEATHER_SUNNY,
     WEATHER_RAIN,
-    WEATHER_SNOW, // Unused
+    WEATHER_SNOW, // Orchid: light snow
     WEATHER_RAIN_THUNDERSTORM,
     WEATHER_FOG_HORIZONTAL,
     WEATHER_VOLCANIC_ASH,
@@ -24,6 +24,7 @@ enum OverworldWeather
     WEATHER_ROUTE123_CYCLE,
     WEATHER_FOG, // Aggregate of WEATHER_FOG_HORIZONTAL and WEATHER_FOG_DIAGONAL
     WEATHER_DYNAMIC,
+    WEATHER_SNOW_HEAVY, // Orchid: dense, wind-blown snow under an overcast sky (WEATHER_SNOW is the light snow)
     WEATHER_COUNT,
 };
 
@@ -45,6 +46,7 @@ enum OverworldWeather
 #define COORD_EVENT_WEATHER_SHADE               10
 #define COORD_EVENT_WEATHER_DROUGHT             11
 #define COORD_EVENT_WEATHER_THICK_SMOG          12
+#define COORD_EVENT_WEATHER_SNOW_HEAVY          13 // Orchid
 #define COORD_EVENT_WEATHER_ROUTE119_CYCLE      20
 #define COORD_EVENT_WEATHER_ROUTE123_CYCLE      21
 

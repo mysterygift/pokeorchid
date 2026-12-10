@@ -13,6 +13,8 @@ extern const struct Tileset gTileset_BrendansMaysHouse;
 extern const struct Tileset gTileset_GenericBuilding1;
 extern const struct Tileset gTileset_General;
 extern const struct Tileset gTileset_General_Holon; // Orchid Holon
+extern const struct Tileset gTileset_General_Snow; // Orchid snow
+extern const struct Tileset gTileset_SnowRoute; // Orchid snow
 extern const struct Tileset gTileset_Petalburg;
 extern const struct Tileset gTileset_Rustboro;
 extern const struct Tileset gTileset_Fallarbor;

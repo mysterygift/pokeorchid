@@ -30,6 +30,7 @@ extern const struct SpriteTemplate gFieldEffectObjectTemplate_SandDisguisePlaceh
 extern const struct SpriteTemplate gFieldEffectObjectTemplate_SandPile;
 extern const struct SpriteTemplate gFieldEffectObjectTemplate_ShortGrass;
 extern const struct SpriteTemplate gFieldEffectObjectTemplate_HotSpringsWater;
+extern const struct SpriteTemplate gFieldEffectObjectTemplate_SnowDrift;
 extern const struct SpriteTemplate gFieldEffectObjectTemplate_AshPuff;
 extern const struct SpriteTemplate gFieldEffectObjectTemplate_AshLaunch;
 extern const struct SpriteTemplate gFieldEffectObjectTemplate_Bubbles;
@@ -93,4 +94,5 @@ const struct SpriteTemplate *const gFieldEffectObjectTemplatePointers[] = {
     [FLDEFFOBJ_ORAS_DOWSE_BRENDAN]    = &gFieldEffectObjectTemplate_ORASDowsingBrendan,
     [FLDEFFOBJ_ORAS_DOWSE_MAY]        = &gFieldEffectObjectTemplate_ORASDowsingMay,
     [FLDEFFOBJ_SHINY_SPARKLE]         = &gFieldEffectObjectTemplate_ShinySparkle,
+    [FLDEFFOBJ_SNOW_DRIFT]            = &gFieldEffectObjectTemplate_SnowDrift,
 };

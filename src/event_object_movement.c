@@ -151,6 +151,13 @@ static void GetGroundEffectFlags_ShortGrass(struct ObjectEvent *, u32 *);
 static void GetGroundEffectFlags_HotSprings(struct ObjectEvent *, u32 *);
 static void GetGroundEffectFlags_TallGrassOnBeginStep(struct ObjectEvent *, u32 *);
 static void GetGroundEffectFlags_LongGrassOnBeginStep(struct ObjectEvent *, u32 *);
+enum SnowStepMoment
+{
+    SNOW_ON_SPAWN,
+    SNOW_ON_BEGIN_STEP,
+    SNOW_ON_FINISH_STEP,
+};
+static void GetGroundEffectFlags_Snow(struct ObjectEvent *, u32 *, enum SnowStepMoment moment);
 static void GetGroundEffectFlags_Tracks(struct ObjectEvent *, u32 *);
 static void GetGroundEffectFlags_Puddle(struct ObjectEvent *, u32 *);
 static void GetGroundEffectFlags_Ripple(struct ObjectEvent *, u32 *);
@@ -5857,6 +5864,12 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
     {
         ObjectEventSetSingleMovement(objectEvent, sprite, GetWalkSlowMovementAction(direction));
     }
+    else if (IsSnowWadeMovementAction(playerAction)
+          || (playerAction >= MOVEMENT_ACTION_WALK_SLOW_DOWN && playerAction <= MOVEMENT_ACTION_WALK_SLOW_RIGHT))
+    {
+        // Orchid snow: keep pace with the player wading through snow (or creeping)
+        ObjectEventSetSingleMovement(objectEvent, sprite, GetSameSpeedMovementAction(playerAction, direction));
+    }
     else if (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1)
     {
         objectEvent->movementActionId = GetWalkFastMovementAction(direction);
@@ -6689,6 +6702,15 @@ static u8 TryUpdateMovementActionOnStairs(struct ObjectEvent *objectEvent, u8 mo
     if (objectEvent->isPlayer || objectEvent->localId == OBJ_EVENT_ID_FOLLOWER || objectEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER)
         return movementActionId;    // handled separately
 
+    // Orchid snow: NPCs wade through deep snow as slowly as the player walks there
+    if (movementActionId >= MOVEMENT_ACTION_WALK_NORMAL_DOWN && movementActionId <= MOVEMENT_ACTION_WALK_NORMAL_RIGHT)
+    {
+        enum Direction direction = DIR_SOUTH + (movementActionId - MOVEMENT_ACTION_WALK_NORMAL_DOWN);
+        u32 depth = GetObjectEventSnowStepDepth(objectEvent, direction);
+        if (depth != SNOW_DEPTH_NONE)
+            return GetSnowWadeMovementAction(direction, depth, FALSE);
+    }
+
     if (!ObjectMovingOnRockStairs(objectEvent, objectEvent->movementDirection))
         return movementActionId;
 
@@ -6716,6 +6738,8 @@ static const u8 sActionIdToCopyableMovement[] = {
     // Not a typo; follower needs to take an action with a duration == JUMP's,
     // and JUMP2 here will lead to WALK_SLOW later
     [MOVEMENT_ACTION_JUMP_DOWN ... MOVEMENT_ACTION_JUMP_RIGHT] = COPY_MOVE_JUMP2,
+    [MOVEMENT_ACTION_WALK_SLOW_STAIRS_DOWN ... MOVEMENT_ACTION_WALK_SLOW_STAIRS_RIGHT] = COPY_MOVE_WALK,
+    [MOVEMENT_ACTION_WALK_SNOW_DOWN ... MOVEMENT_ACTION_RUN_SNOW_RIGHT] = COPY_MOVE_WALK,
 
     [MOVEMENT_ACTION_NONE] = COPY_MOVE_NONE,
 };
@@ -9602,6 +9626,7 @@ static void GetAllGroundEffectFlags_OnSpawn(struct ObjectEvent *objEvent, u32 *f
     GetGroundEffectFlags_ShallowFlowingWater(objEvent, flags);
     GetGroundEffectFlags_ShortGrass(objEvent, flags);
     GetGroundEffectFlags_HotSprings(objEvent, flags);
+    GetGroundEffectFlags_Snow(objEvent, flags, SNOW_ON_SPAWN);
 }
 
 static void GetAllGroundEffectFlags_OnBeginStep(struct ObjectEvent *objEvent, u32 *flags)
@@ -9616,6 +9641,7 @@ static void GetAllGroundEffectFlags_OnBeginStep(struct ObjectEvent *objEvent, u3
     GetGroundEffectFlags_Puddle(objEvent, flags);
     GetGroundEffectFlags_ShortGrass(objEvent, flags);
     GetGroundEffectFlags_HotSprings(objEvent, flags);
+    GetGroundEffectFlags_Snow(objEvent, flags, SNOW_ON_BEGIN_STEP);
 }
 
 static void GetAllGroundEffectFlags_OnFinishStep(struct ObjectEvent *objEvent, u32 *flags)
@@ -9629,6 +9655,7 @@ static void GetAllGroundEffectFlags_OnFinishStep(struct ObjectEvent *objEvent, u
     GetGroundEffectFlags_HotSprings(objEvent, flags);
     GetGroundEffectFlags_Seaweed(objEvent, flags);
     GetGroundEffectFlags_JumpLanding(objEvent, flags);
+    GetGroundEffectFlags_Snow(objEvent, flags, SNOW_ON_FINISH_STEP);
 }
 
 static void ObjectEventUpdateMetatileBehaviors(struct ObjectEvent *objEvent)
@@ -9780,6 +9807,21 @@ static void GetGroundEffectFlags_HotSprings(struct ObjectEvent *objEvent, u32 *f
     {
         objEvent->inHotSprings = FALSE;
     }
+}
+
+// Orchid snow: an object sinks as deep as the shallower of the two tiles of its step (so it sinks in on
+// arriving and starts climbing out as it leaves); FLDEFF_SNOW_DRIFT eases the snow up and down to match.
+// Orchid snow: how deep the object stands. Mid-step it is the shallower of the two tiles (so it sinks as it
+// arrives and rises as it leaves); once standing, the tile under it.
+static void GetGroundEffectFlags_Snow(struct ObjectEvent *objEvent, u32 *flags, enum SnowStepMoment moment)
+{
+    u32 depth = MetatileBehavior_GetSnowDepth(objEvent->currentMetatileBehavior);
+
+    if (moment == SNOW_ON_BEGIN_STEP)
+        depth = min(depth, MetatileBehavior_GetSnowDepth(objEvent->previousMetatileBehavior));
+    if (depth != SNOW_DEPTH_NONE && (moment == SNOW_ON_SPAWN || objEvent->snowDepth == SNOW_DEPTH_NONE))
+        *flags |= moment == SNOW_ON_SPAWN ? GROUND_EFFECT_FLAG_SNOW_ON_SPAWN : GROUND_EFFECT_FLAG_SNOW_ON_MOVE;
+    objEvent->snowDepth = depth;
 }
 
 static void GetGroundEffectFlags_Seaweed(struct ObjectEvent *objEvent, u32 *flags)
@@ -10338,6 +10380,26 @@ void GroundEffect_HotSprings(struct ObjectEvent *objEvent, struct Sprite *sprite
     StartFieldEffectForObjectEvent(FLDEFF_HOT_SPRINGS_WATER, objEvent);
 }
 
+// Orchid snow: FLDEFF_SNOW_DRIFT; argument 3 says whether it appears at full depth at once (spawning)
+static void StartSnowDrift(struct ObjectEvent *objEvent, bool32 instant)
+{
+    gFieldEffectArguments[0] = objEvent->localId;
+    gFieldEffectArguments[1] = objEvent->mapNum;
+    gFieldEffectArguments[2] = objEvent->mapGroup;
+    gFieldEffectArguments[3] = instant;
+    FieldEffectStart(FLDEFF_SNOW_DRIFT);
+}
+
+void GroundEffect_SnowOnSpawn(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    StartSnowDrift(objEvent, TRUE);
+}
+
+void GroundEffect_SnowOnMove(struct ObjectEvent *objEvent, struct Sprite *sprite)
+{
+    StartSnowDrift(objEvent, FALSE);
+}
+
 void GroundEffect_Seaweed(struct ObjectEvent *objEvent, struct Sprite *sprite)
 {
     gFieldEffectArguments[0] = objEvent->currentCoords.x;
@@ -10365,7 +10427,9 @@ static void (*const sGroundEffectFuncs[])(struct ObjectEvent *objEvent, struct S
     GroundEffect_JumpLandingDust,       // GROUND_EFFECT_FLAG_LAND_ON_NORMAL_GROUND
     GroundEffect_ShortGrass,            // GROUND_EFFECT_FLAG_SHORT_GRASS
     GroundEffect_HotSprings,            // GROUND_EFFECT_FLAG_HOT_SPRINGS
-    GroundEffect_Seaweed                // GROUND_EFFECT_FLAG_SEAWEED
+    GroundEffect_Seaweed,               // GROUND_EFFECT_FLAG_SEAWEED
+    GroundEffect_SnowOnSpawn,           // GROUND_EFFECT_FLAG_SNOW_ON_SPAWN
+    GroundEffect_SnowOnMove,            // GROUND_EFFECT_FLAG_SNOW_ON_MOVE
 };
 
 static void DoFlaggedGroundEffects(struct ObjectEvent *objEvent, struct Sprite *sprite, u32 flags)
@@ -10377,7 +10441,7 @@ static void DoFlaggedGroundEffects(struct ObjectEvent *objEvent, struct Sprite *
     for (i = 0; i < ARRAY_COUNT(sGroundEffectFuncs); i++, flags >>= 1)
         if (flags & 1)
             sGroundEffectFuncs[i](objEvent, sprite);
-    if (!OW_OBJECT_VANILLA_SHADOWS && CurrentMapHasShadows() && !(gWeatherPtr->noShadows || objEvent->inHotSprings || objEvent->inSandPile || MetatileBehavior_IsPuddle(objEvent->currentMetatileBehavior)))
+    if (!OW_OBJECT_VANILLA_SHADOWS && CurrentMapHasShadows() && !(gWeatherPtr->noShadows || objEvent->inHotSprings || objEvent->inSandPile || objEvent->snowDepth || MetatileBehavior_IsPuddle(objEvent->currentMetatileBehavior)))
     {
         SetUpShadow(objEvent);
     }
@@ -10389,11 +10453,14 @@ void filters_out_some_ground_effects(struct ObjectEvent *objEvent, u32 *flags)
     {
         objEvent->inShortGrass = 0;
         objEvent->inSandPile = 0;
+        objEvent->snowDepth = SNOW_DEPTH_NONE;
         objEvent->inShallowFlowingWater = 0;
         objEvent->inHotSprings = 0;
         *flags &= ~(GROUND_EFFECT_FLAG_HOT_SPRINGS
                   | GROUND_EFFECT_FLAG_SHORT_GRASS
                   | GROUND_EFFECT_FLAG_SAND_PILE
+                  | GROUND_EFFECT_FLAG_SNOW_ON_SPAWN
+                  | GROUND_EFFECT_FLAG_SNOW_ON_MOVE
                   | GROUND_EFFECT_FLAG_SHALLOW_FLOWING_WATER
                   | GROUND_EFFECT_FLAG_TALL_GRASS_ON_MOVE);
     }
@@ -12127,3 +12194,165 @@ bool8 MovementType_OverworldWildEncounter_Despawn_Step11(struct ObjectEvent *obj
 }
 
 #undef sDespawnTimer
+
+//------------------------------------------------------------------------------
+// Orchid snow: wading through MB_SNOW_* tiles
+//------------------------------------------------------------------------------
+// Shallow snow uses the WALK_SNOW / RUN_SNOW actions below (20 and 12 frames a tile, against 16 and 8 on
+// normal ground). Deep snow walks at WALK_SLOW_STAIRS speed (24) and very deep snow at WALK_SLOW speed (32);
+// there is no running in either. The depth of a step is the deeper of the tile left and the tile entered.
+
+#define SNOW_WALK_FRAMES 20
+#define SNOW_RUN_FRAMES  12
+
+#define sTimer     data[4]
+#define sNumSteps  data[5]
+
+u32 GetObjectEventSnowStepDepth(struct ObjectEvent *objectEvent, enum Direction direction)
+{
+    s16 x = objectEvent->currentCoords.x;
+    s16 y = objectEvent->currentCoords.y;
+    u32 here = MetatileBehavior_GetSnowDepth(MapGridGetMetatileBehaviorAt(x, y));
+    u32 there;
+
+    MoveCoords(direction, &x, &y);
+    there = MetatileBehavior_GetSnowDepth(MapGridGetMetatileBehaviorAt(x, y));
+    return max(here, there);
+}
+
+u8 GetSnowWadeMovementAction(enum Direction direction, u32 depth, bool32 running)
+{
+    if (direction < DIR_SOUTH || direction > DIR_EAST)
+        direction = DIR_SOUTH;
+
+    switch (depth)
+    {
+    case SNOW_DEPTH_SHALLOW:
+        return (running ? MOVEMENT_ACTION_RUN_SNOW_DOWN : MOVEMENT_ACTION_WALK_SNOW_DOWN) + (direction - DIR_SOUTH);
+    case SNOW_DEPTH_DEEP:
+        return GetWalkSlowStairsMovementAction(direction);
+    case SNOW_DEPTH_VERY_DEEP:
+        return GetWalkSlowMovementAction(direction);
+    default:
+        return GetWalkNormalMovementAction(direction);
+    }
+}
+
+bool32 IsSnowWadeMovementAction(u32 action)
+{
+    return (action >= MOVEMENT_ACTION_WALK_SNOW_DOWN && action <= MOVEMENT_ACTION_RUN_SNOW_RIGHT);
+}
+
+// The action of the same speed family as `action`, facing `direction` (followers copying the player).
+u8 GetSameSpeedMovementAction(u32 action, enum Direction direction)
+{
+    if (direction < DIR_SOUTH || direction > DIR_EAST)
+        direction = DIR_SOUTH;
+
+    if (action >= MOVEMENT_ACTION_WALK_SNOW_DOWN && action <= MOVEMENT_ACTION_WALK_SNOW_RIGHT)
+        return MOVEMENT_ACTION_WALK_SNOW_DOWN + (direction - DIR_SOUTH);
+    if (action >= MOVEMENT_ACTION_RUN_SNOW_DOWN && action <= MOVEMENT_ACTION_RUN_SNOW_RIGHT)
+        return MOVEMENT_ACTION_WALK_SNOW_DOWN + (direction - DIR_SOUTH); // followers don't run
+    if (action >= MOVEMENT_ACTION_WALK_SLOW_DOWN && action <= MOVEMENT_ACTION_WALK_SLOW_RIGHT)
+        return GetWalkSlowMovementAction(direction);
+    return GetWalkNormalMovementAction(direction);
+}
+
+static void InitSnowStep(struct ObjectEvent *objectEvent, struct Sprite *sprite, enum Direction direction, bool32 running)
+{
+    InitNpcForWalkSlow(objectEvent, sprite, direction);
+    if (running)
+        SetStepAnimHandleAlternation(objectEvent, sprite, GetRunningDirectionAnimNum(objectEvent->facingDirection));
+    else
+        SetStepAnimHandleAlternation(objectEvent, sprite, GetMoveDirectionAnimNum(objectEvent->facingDirection));
+}
+
+// Moves the sprite 16 px spread evenly over framesPerTile frames.
+static bool8 UpdateSnowStep(struct ObjectEvent *objectEvent, struct Sprite *sprite, u32 framesPerTile)
+{
+    sprite->sTimer++;
+    while (sprite->sNumSteps < 16 && sprite->sNumSteps < (sprite->sTimer * 16) / (s32)framesPerTile)
+    {
+        Step1(sprite, sprite->sDirection);
+        sprite->sNumSteps++;
+    }
+
+    if (sprite->sNumSteps < 16)
+        return FALSE;
+
+    ShiftStillObjectEventCoords(objectEvent);
+    objectEvent->triggerGroundEffectsOnStop = TRUE;
+    sprite->animPaused = TRUE;
+    return TRUE;
+}
+
+bool8 MovementAction_WalkSnowDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitSnowStep(objectEvent, sprite, DIR_SOUTH, FALSE);
+    return MovementAction_WalkSnow_Step1(objectEvent, sprite);
+}
+
+bool8 MovementAction_WalkSnowUp_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitSnowStep(objectEvent, sprite, DIR_NORTH, FALSE);
+    return MovementAction_WalkSnow_Step1(objectEvent, sprite);
+}
+
+bool8 MovementAction_WalkSnowLeft_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitSnowStep(objectEvent, sprite, DIR_WEST, FALSE);
+    return MovementAction_WalkSnow_Step1(objectEvent, sprite);
+}
+
+bool8 MovementAction_WalkSnowRight_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitSnowStep(objectEvent, sprite, DIR_EAST, FALSE);
+    return MovementAction_WalkSnow_Step1(objectEvent, sprite);
+}
+
+bool8 MovementAction_WalkSnow_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (UpdateSnowStep(objectEvent, sprite, SNOW_WALK_FRAMES))
+    {
+        sprite->sActionFuncId = 2;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+bool8 MovementAction_RunSnowDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitSnowStep(objectEvent, sprite, DIR_SOUTH, TRUE);
+    return MovementAction_RunSnow_Step1(objectEvent, sprite);
+}
+
+bool8 MovementAction_RunSnowUp_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitSnowStep(objectEvent, sprite, DIR_NORTH, TRUE);
+    return MovementAction_RunSnow_Step1(objectEvent, sprite);
+}
+
+bool8 MovementAction_RunSnowLeft_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitSnowStep(objectEvent, sprite, DIR_WEST, TRUE);
+    return MovementAction_RunSnow_Step1(objectEvent, sprite);
+}
+
+bool8 MovementAction_RunSnowRight_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    InitSnowStep(objectEvent, sprite, DIR_EAST, TRUE);
+    return MovementAction_RunSnow_Step1(objectEvent, sprite);
+}
+
+bool8 MovementAction_RunSnow_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    if (UpdateSnowStep(objectEvent, sprite, SNOW_RUN_FRAMES))
+    {
+        sprite->sActionFuncId = 2;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+#undef sTimer
+#undef sNumSteps

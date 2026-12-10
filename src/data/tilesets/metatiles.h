@@ -33,6 +33,10 @@ const u16 gMetatileAttributes_Fallarbor[] = INCBIN_U16("data/tilesets/secondary/
 const u16 gMetatiles_Fortree[] = INCBIN_U16("data/tilesets/secondary/fortree/metatiles.bin");
 const u16 gMetatileAttributes_Fortree[] = INCBIN_U16("data/tilesets/secondary/fortree/metatile_attributes.bin");
 
+// Orchid snow
+const u16 gMetatiles_SnowRoute[] = INCBIN_U16("data/tilesets/secondary/snow_route/metatiles.bin");
+const u16 gMetatileAttributes_SnowRoute[] = INCBIN_U16("data/tilesets/secondary/snow_route/metatile_attributes.bin");
+
 // Orchid Holon
 const u16 gMetatiles_Holon[] = INCBIN_U16("data/tilesets/secondary/holon/metatiles.bin");
 const u16 gMetatileAttributes_Holon[] = INCBIN_U16("data/tilesets/secondary/holon/metatile_attributes.bin");

@@ -26,6 +26,9 @@ const u8 gWeatherFogHorizontalTiles[] = INCGFX_U8("graphics/weather/fog_horizont
 const u8 gWeatherCloudTiles[] = INCGFX_U8("graphics/weather/cloud.png", ".4bpp");
 const u8 gWeatherSnow1Tiles[] = INCGFX_U8("graphics/weather/snow0.png", ".4bpp");
 const u8 gWeatherSnow2Tiles[] = INCGFX_U8("graphics/weather/snow1.png", ".4bpp");
+const u8 gWeatherSnow3Tiles[] = INCGFX_U8("graphics/weather/snow2.png", ".4bpp");
+const u16 gSnowstormWeatherPalette[] = INCGFX_U16("graphics/weather/snowstorm.png", ".gbapal"); // Orchid: WEATHER_SNOW_HEAVY
+const u8 gWeatherSnowstormTiles[] = INCGFX_U8("graphics/weather/snowstorm.png", ".4bpp");
 const u8 gWeatherBubbleTiles[] = INCGFX_U8("graphics/weather/bubble.png", ".4bpp");
 const u8 gWeatherAshTiles[] = INCGFX_U8("graphics/weather/ash.png", ".4bpp");
 const u8 gWeatherRainTiles[] = INCGFX_U8("graphics/weather/rain.png", ".4bpp");
@@ -764,11 +767,27 @@ static void DestroyRainSprites(void)
 // Snow
 //------------------------------------------------------------------------------
 
+// Orchid: snow is finished off. Flakes come in three sizes (near flakes are bigger, fall faster and sway
+// further), fall steadily and wrap around the screen in both directions, so walking or running in any
+// direction keeps the screen evenly covered. Entering a snowy map starts with a full screen of flakes;
+// a weather change (coord event, debug menu) adds them one every few frames, at random places.
+//
+// This is WEATHER_SNOW, the light snow. WEATHER_SNOW_HEAVY runs on the sandstorm code below with snow art.
+
 static void UpdateSnowflakeSprite(struct Sprite *);
 static bool8 UpdateVisibleSnowflakeSprites(void);
 static bool8 CreateSnowflakeSprite(void);
 static bool8 DestroySnowflakeSprite(void);
 static void InitSnowflakeSpriteMovement(struct Sprite *);
+
+#define SNOWFLAKE_SPAWN_DELAY 3 // frames between flakes while the snow starts or stops
+
+enum {
+    SNOWFLAKE_FAR,
+    SNOWFLAKE_MID,
+    SNOWFLAKE_NEAR,
+    SNOWFLAKE_SIZES,
+};
 
 void Snow_InitVars(void)
 {
@@ -784,15 +803,15 @@ void Snow_InitVars(void)
 
 void Snow_InitAll(void)
 {
-    u16 i;
-
     Snow_InitVars();
-    while (gWeatherPtr->weatherGfxLoaded == FALSE)
+    // The map loads with the snow already falling: scatter every flake over the screen at once.
+    while (gWeatherPtr->snowflakeSpriteCount < gWeatherPtr->targetSnowflakeSpriteCount)
     {
-        Snow_Main();
-        for (i = 0; i < gWeatherPtr->snowflakeSpriteCount; i++)
-            UpdateSnowflakeSprite(gWeatherPtr->sprites.s1.snowflakeSprites[i]);
+        if (!CreateSnowflakeSprite())
+            gWeatherPtr->targetSnowflakeSpriteCount = gWeatherPtr->snowflakeSpriteCount; // out of sprites
     }
+    gWeatherPtr->weatherGfxLoaded = TRUE;
+    gWeatherPtr->initStep = 1;
 }
 
 void Snow_Main(void)
@@ -830,13 +849,18 @@ static bool8 UpdateVisibleSnowflakeSprites(void)
     if (gWeatherPtr->snowflakeSpriteCount == gWeatherPtr->targetSnowflakeSpriteCount)
         return FALSE;
 
-    if (++gWeatherPtr->snowflakeVisibleCounter > 36)
+    if (++gWeatherPtr->snowflakeVisibleCounter >= SNOWFLAKE_SPAWN_DELAY)
     {
         gWeatherPtr->snowflakeVisibleCounter = 0;
         if (gWeatherPtr->snowflakeSpriteCount < gWeatherPtr->targetSnowflakeSpriteCount)
-            CreateSnowflakeSprite();
+        {
+            if (!CreateSnowflakeSprite())
+                gWeatherPtr->targetSnowflakeSpriteCount = gWeatherPtr->snowflakeSpriteCount; // out of sprites
+        }
         else
+        {
             DestroySnowflakeSprite();
+        }
     }
 
     return gWeatherPtr->snowflakeSpriteCount != gWeatherPtr->targetSnowflakeSpriteCount;
@@ -861,26 +885,34 @@ static const struct OamData sSnowflakeSpriteOamData =
 
 static const struct SpriteFrameImage sSnowflakeSpriteImages[] =
 {
-    {gWeatherSnow1Tiles, sizeof(gWeatherSnow1Tiles)},
-    {gWeatherSnow2Tiles, sizeof(gWeatherSnow2Tiles)},
+    [SNOWFLAKE_FAR]  = {gWeatherSnow3Tiles, sizeof(gWeatherSnow3Tiles)},
+    [SNOWFLAKE_MID]  = {gWeatherSnow2Tiles, sizeof(gWeatherSnow2Tiles)},
+    [SNOWFLAKE_NEAR] = {gWeatherSnow1Tiles, sizeof(gWeatherSnow1Tiles)},
 };
 
-static const union AnimCmd sSnowflakeAnimCmd0[] =
+static const union AnimCmd sSnowflakeAnimCmdFar[] =
 {
-    ANIMCMD_FRAME(0, 16),
+    ANIMCMD_FRAME(SNOWFLAKE_FAR, 16),
     ANIMCMD_END,
 };
 
-static const union AnimCmd sSnowflakeAnimCmd1[] =
+static const union AnimCmd sSnowflakeAnimCmdMid[] =
 {
-    ANIMCMD_FRAME(1, 16),
+    ANIMCMD_FRAME(SNOWFLAKE_MID, 16),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sSnowflakeAnimCmdNear[] =
+{
+    ANIMCMD_FRAME(SNOWFLAKE_NEAR, 16),
     ANIMCMD_END,
 };
 
 static const union AnimCmd *const sSnowflakeAnimCmds[] =
 {
-    sSnowflakeAnimCmd0,
-    sSnowflakeAnimCmd1,
+    [SNOWFLAKE_FAR]  = sSnowflakeAnimCmdFar,
+    [SNOWFLAKE_MID]  = sSnowflakeAnimCmdMid,
+    [SNOWFLAKE_NEAR] = sSnowflakeAnimCmdNear,
 };
 
 static const struct SpriteTemplate sSnowflakeSpriteTemplate =
@@ -893,14 +925,32 @@ static const struct SpriteTemplate sSnowflakeSpriteTemplate =
     .callback = UpdateSnowflakeSprite,
 };
 
-#define tPosY         data[0]
-#define tDeltaY       data[1]
-#define tWaveDelta    data[2]
+// Fall speed in 1/16 px per frame (base + random 0..3) and sway (sine >> shift, so 4 >> shift px each way).
+static const struct {
+    u8 speed;
+    u8 swayShift;
+    u8 swayStep;
+} sSnowflakeSizes[SNOWFLAKE_SIZES] =
+{
+    [SNOWFLAKE_FAR]  = { 7, 8, 1},
+    [SNOWFLAKE_MID]  = {11, 7, 1},
+    [SNOWFLAKE_NEAR] = {16, 6, 2},
+};
+
+#define tSubY         data[0]
+#define tSpeed        data[1]
+#define tWaveStep     data[2]
 #define tWaveIndex    data[3]
 #define tSnowflakeId  data[4]
-#define tFallCounter  data[5]
-#define tFallDuration data[6]
-#define tDeltaY2      data[7]
+#define tSwayShift    data[5]
+
+// The flakes live in map space (coordOffsetEnabled), so the camera scrolls them. Screen positions wrap
+// like the OAM does (y mod 256, x mod 512); a flake that leaves the visible area through one edge comes
+// back in at the opposite one, whichever way it was pushed.
+#define SNOW_VISIBLE_H 164 // screen rows 0..163, plus 8 rows above the top (y 248..255 in OAM terms)
+#define SNOW_HIDDEN_H  (256 - SNOW_VISIBLE_H - 12)
+#define SNOW_VISIBLE_W 244
+#define SNOW_HIDDEN_W  (512 - SNOW_VISIBLE_W - 8)
 
 static bool8 CreateSnowflakeSprite(void)
 {
@@ -909,8 +959,8 @@ static bool8 CreateSnowflakeSprite(void)
         return FALSE;
 
     gSprites[spriteId].tSnowflakeId = gWeatherPtr->snowflakeSpriteCount;
-    InitSnowflakeSpriteMovement(&gSprites[spriteId]);
     gSprites[spriteId].coordOffsetEnabled = TRUE;
+    InitSnowflakeSpriteMovement(&gSprites[spriteId]);
     gWeatherPtr->sprites.s1.snowflakeSprites[gWeatherPtr->snowflakeSpriteCount++] = &gSprites[spriteId];
     return TRUE;
 }
@@ -928,63 +978,57 @@ static bool8 DestroySnowflakeSprite(void)
 
 static void InitSnowflakeSpriteMovement(struct Sprite *sprite)
 {
-    u16 rand;
-    u16 x = ((sprite->tSnowflakeId * 5) & 7) * 30 + (Random() % 30);
+    u32 rand = Random();
+    u32 size = sprite->tSnowflakeId % SNOWFLAKE_SIZES;
+    // Spread the flakes over 8 columns so they never bunch up, then jitter them inside their column.
+    s16 x = ((sprite->tSnowflakeId * 3) & 7) * 30 + (rand % 30);
+    s16 y = Random() % SNOW_VISIBLE_H;
 
-    sprite->y = -3 - (gSpriteCoordOffsetY + sprite->centerToCornerVecY);
     sprite->x = x - (gSpriteCoordOffsetX + sprite->centerToCornerVecX);
-    sprite->tPosY = sprite->y * 128;
+    sprite->y = y - (gSpriteCoordOffsetY + sprite->centerToCornerVecY);
     sprite->x2 = 0;
-    rand = Random();
-    sprite->tDeltaY = (rand & 3) * 5 + 64;
-    sprite->tDeltaY2 = sprite->tDeltaY;
-    StartSpriteAnim(sprite, (rand & 1) ? 0 : 1);
-    sprite->tWaveIndex = 0;
-    sprite->tWaveDelta = ((rand & 3) == 0) ? 2 : 1;
-    sprite->tFallDuration = (rand & 0x1F) + 210;
-    sprite->tFallCounter = 0;
-}
-
-static void UNUSED WaitSnowflakeSprite(struct Sprite *sprite)
-{
-    if (++gWeatherPtr->snowflakeTimer > 18)
-    {
-        sprite->invisible = FALSE;
-        sprite->callback = UpdateSnowflakeSprite;
-        sprite->y = 250 - (gSpriteCoordOffsetY + sprite->centerToCornerVecY);
-        sprite->tPosY = sprite->y * 128;
-        gWeatherPtr->snowflakeTimer = 0;
-    }
+    sprite->tSubY = 0;
+    sprite->tSpeed = sSnowflakeSizes[size].speed + ((rand >> 8) & 3);
+    sprite->tSwayShift = sSnowflakeSizes[size].swayShift;
+    sprite->tWaveStep = sSnowflakeSizes[size].swayStep;
+    sprite->tWaveIndex = (rand >> 10) & 0xFF;
+    StartSpriteAnim(sprite, size);
 }
 
 static void UpdateSnowflakeSprite(struct Sprite *sprite)
 {
-    s16 x;
+    s32 x, y;
 
-    sprite->tPosY += sprite->tDeltaY;
-    sprite->y = sprite->tPosY >> 7;
-    sprite->tWaveIndex += sprite->tWaveDelta;
-    sprite->tWaveIndex &= 0xFF;
-    sprite->x2 = gSineTable[sprite->tWaveIndex] / 64;
+    sprite->tSubY += sprite->tSpeed;
+    sprite->y += sprite->tSubY >> 4;
+    sprite->tSubY &= 0xF;
+    sprite->tWaveIndex = (sprite->tWaveIndex + sprite->tWaveStep) & 0xFF;
+    sprite->x2 = gSineTable[sprite->tWaveIndex] >> sprite->tSwayShift;
+
+    y = (sprite->y + sprite->centerToCornerVecY + gSpriteCoordOffsetY) & 0xFF;
+    if (y >= SNOW_VISIBLE_H && y < SNOW_VISIBLE_H + SNOW_HIDDEN_H / 2)
+        sprite->y += SNOW_HIDDEN_H; // fell off the bottom: back in at the top
+    else if (y >= SNOW_VISIBLE_H + SNOW_HIDDEN_H / 2 && y < SNOW_VISIBLE_H + SNOW_HIDDEN_H)
+        sprite->y -= SNOW_HIDDEN_H; // scrolled off the top: back in at the bottom
 
     x = (sprite->x + sprite->centerToCornerVecX + gSpriteCoordOffsetX) & 0x1FF;
-    if (x & 0x100)
-        x |= -0x100;
-
-    if (x < -3)
-        sprite->x = 242 - (gSpriteCoordOffsetX + sprite->centerToCornerVecX);
-    else if (x > 242)
-        sprite->x = -3 - (gSpriteCoordOffsetX + sprite->centerToCornerVecX);
+    if (x >= SNOW_VISIBLE_W && x < SNOW_VISIBLE_W + SNOW_HIDDEN_W / 2)
+        sprite->x += SNOW_HIDDEN_W;
+    else if (x >= SNOW_VISIBLE_W + SNOW_HIDDEN_W / 2 && x < SNOW_VISIBLE_W + SNOW_HIDDEN_W)
+        sprite->x -= SNOW_HIDDEN_W;
 }
 
-#undef tPosY
-#undef tDeltaY
-#undef tWaveDelta
+#undef tSubY
+#undef tSpeed
+#undef tWaveStep
 #undef tWaveIndex
 #undef tSnowflakeId
-#undef tFallCounter
-#undef tFallDuration
-#undef tDeltaY2
+#undef tSwayShift
+#undef SNOW_VISIBLE_H
+#undef SNOW_HIDDEN_H
+#undef SNOW_VISIBLE_W
+#undef SNOW_HIDDEN_W
+
 
 //------------------------------------------------------------------------------
 // WEATHER_RAIN_THUNDERSTORM
@@ -1941,6 +1985,11 @@ static void UpdateFogDiagonalSprite(struct Sprite *sprite)
 // WEATHER_SANDSTORM
 //------------------------------------------------------------------------------
 
+// Orchid: WEATHER_SNOW_HEAVY is this same machinery with snow art (graphics/weather/snowstorm.png): a seamless
+// sheet of flakes tiled over the screen sweeps down and west on the gusting wind, with flurries tumbling down
+// in place of the sand swirls, under an overcast sky. sStormIsSnow says which storm the code is running.
+static EWRAM_DATA bool8 sStormIsSnow = FALSE;
+
 static void UpdateSandstormWaveIndex(void);
 static void UpdateSandstormMovement(void);
 static void CreateSandstormSprites(void);
@@ -1952,11 +2001,12 @@ static void UpdateSandstormSwirlSprite(struct Sprite *);
 
 #define MIN_SANDSTORM_WAVE_INDEX 0x20
 
-void Sandstorm_InitVars(void)
+static void InitStorm(bool32 snow)
 {
+    sStormIsSnow = snow;
     gWeatherPtr->initStep = 0;
     gWeatherPtr->weatherGfxLoaded = 0;
-    gWeatherPtr->targetColorMapIndex = 0;
+    gWeatherPtr->targetColorMapIndex = snow ? 2 : 0; // heavy snow falls from an overcast sky (WEATHER_SHADE is 3)
     gWeatherPtr->colorMapStepDelay = 20;
     if (!gWeatherPtr->sandstormSpritesCreated)
     {
@@ -1970,6 +2020,23 @@ void Sandstorm_InitVars(void)
         Weather_SetBlendCoeffs(0, 16);
     }
     gWeatherPtr->noShadows = FALSE;
+}
+
+void Sandstorm_InitVars(void)
+{
+    InitStorm(FALSE);
+}
+
+void SnowHeavy_InitVars(void)
+{
+    InitStorm(TRUE);
+}
+
+void SnowHeavy_InitAll(void)
+{
+    SnowHeavy_InitVars();
+    while (!gWeatherPtr->weatherGfxLoaded)
+        Sandstorm_Main();
 }
 
 void Sandstorm_InitAll(void)
@@ -2047,8 +2114,17 @@ static void UpdateSandstormWaveIndex(void)
 
 static void UpdateSandstormMovement(void)
 {
-    gWeatherPtr->sandstormXOffset -= gSineTable[gWeatherPtr->sandstormWaveIndex] * 4;
-    gWeatherPtr->sandstormYOffset -= gSineTable[gWeatherPtr->sandstormWaveIndex];
+    if (sStormIsSnow)
+    {
+        // snow is blown west more slowly than sand, and falls instead of lifting
+        gWeatherPtr->sandstormXOffset -= gSineTable[gWeatherPtr->sandstormWaveIndex] * 3 / 2;
+        gWeatherPtr->sandstormYOffset += gSineTable[gWeatherPtr->sandstormWaveIndex] * 2;
+    }
+    else
+    {
+        gWeatherPtr->sandstormXOffset -= gSineTable[gWeatherPtr->sandstormWaveIndex] * 4;
+        gWeatherPtr->sandstormYOffset -= gSineTable[gWeatherPtr->sandstormWaveIndex];
+    }
     gWeatherPtr->sandstormBaseSpritesX = (gSpriteCoordOffsetX + (gWeatherPtr->sandstormXOffset >> 8)) & 0xFF;
     gWeatherPtr->sandstormPosY = gSpriteCoordOffsetY + (gWeatherPtr->sandstormYOffset >> 8);
 }
@@ -2066,7 +2142,7 @@ static void DestroySandstormSprites(void)
         }
 
         gWeatherPtr->sandstormSpritesCreated = FALSE;
-        FreeSpriteTilesByTag(GFXTAG_SANDSTORM);
+        FreeSpriteTilesByTag(sStormIsSnow ? GFXTAG_SNOWSTORM : GFXTAG_SANDSTORM);
     }
 
     if (gWeatherPtr->sandstormSwirlSpritesCreated)
@@ -2129,6 +2205,22 @@ static const struct SpriteSheet sSandstormSpriteSheet =
     .tag = GFXTAG_SANDSTORM,
 };
 
+static const struct SpriteTemplate sSnowstormSpriteTemplate =
+{
+    .tileTag = GFXTAG_SNOWSTORM,
+    .paletteTag = PALTAG_WEATHER_2,
+    .oam = &sSandstormSpriteOamData,
+    .anims = sSandstormSpriteAnimCmds,
+    .callback = UpdateSandstormSprite,
+};
+
+static const struct SpriteSheet sSnowstormSpriteSheet =
+{
+    .data = gWeatherSnowstormTiles,
+    .size = sizeof(gWeatherSnowstormTiles),
+    .tag = GFXTAG_SNOWSTORM,
+};
+
 // Regular sandstorm sprites
 #define tSpriteColumn  data[0]
 #define tSpriteRow     data[1]
@@ -2146,11 +2238,17 @@ static void CreateSandstormSprites(void)
 
     if (!gWeatherPtr->sandstormSpritesCreated)
     {
-        LoadSpriteSheet(&sSandstormSpriteSheet);
-        LoadCustomWeatherSpritePalette(gSandstormWeatherPalette);
+        LoadSpriteSheet(sStormIsSnow ? &sSnowstormSpriteSheet : &sSandstormSpriteSheet);
+        LoadCustomWeatherSpritePalette(sStormIsSnow ? gSnowstormWeatherPalette : gSandstormWeatherPalette);
+        // Orchid: the flakes stay bright under the overcast; sand keeps the usual colour map
+        if (gWeatherPtr->weatherPicSpritePalIndex < 16)
+        {
+            SetPaletteColorMapType(16 + gWeatherPtr->weatherPicSpritePalIndex, sStormIsSnow ? COLOR_MAP_NONE : COLOR_MAP_DARK_CONTRAST);
+            UpdateSpritePaletteWithWeather(gWeatherPtr->weatherPicSpritePalIndex, TRUE);
+        }
         for (i = 0; i < NUM_SANDSTORM_SPRITES; i++)
         {
-            spriteId = CreateSpriteAtEndUnchecked(&sSandstormSpriteTemplate, 0, (i / 5) * 64, 1);
+            spriteId = CreateSpriteAtEndUnchecked(sStormIsSnow ? &sSnowstormSpriteTemplate : &sSandstormSpriteTemplate, 0, (i / 5) * 64, 1);
             if (spriteId != MAX_SPRITES)
             {
                 gWeatherPtr->sprites.s2.sandstormSprites1[i] = &gSprites[spriteId];
@@ -2178,7 +2276,9 @@ static void CreateSwirlSandstormSprites(void)
     {
         for (i = 0; i < NUM_SWIRL_SANDSTORM_SPRITES; i++)
         {
-            spriteId = CreateSpriteAtEndUnchecked(&sSandstormSpriteTemplate, i * 48 + 24, 208, 1);
+            // Orchid: snow flurries start above the screen and tumble down
+            spriteId = CreateSpriteAtEndUnchecked(sStormIsSnow ? &sSnowstormSpriteTemplate : &sSandstormSpriteTemplate,
+                                                  i * 48 + 24, sStormIsSnow ? -48 : 208, 1);
             if (spriteId != MAX_SPRITES)
             {
                 gWeatherPtr->sprites.s2.sandstormSprites2[i] = &gSprites[spriteId];
@@ -2223,7 +2323,20 @@ static void UpdateSandstormSwirlSprite(struct Sprite *sprite)
 {
     u32 x, y;
 
-    if (--sprite->y < -48)
+    if (sStormIsSnow)
+    {
+        // Orchid: flurries fall and drift west with the wind
+        sprite->y += 2;
+        if (sprite->tRadiusCounter & 1)
+            sprite->x--;
+        if (sprite->y > DISPLAY_HEIGHT + 48)
+        {
+            sprite->y = -48;
+            sprite->x = (sprite->x + 96) % (DISPLAY_WIDTH + 64);
+            sprite->tRadius = 4;
+        }
+    }
+    else if (--sprite->y < -48)
     {
         sprite->y = DISPLAY_HEIGHT + 48;
         sprite->tRadius = 4;
@@ -2672,6 +2785,7 @@ static enum OverworldWeather TranslateWeatherNum(enum OverworldWeather weather)
     case WEATHER_SUNNY:              return WEATHER_SUNNY;
     case WEATHER_RAIN:               return WEATHER_RAIN;
     case WEATHER_SNOW:               return WEATHER_SNOW;
+    case WEATHER_SNOW_HEAVY:         return WEATHER_SNOW_HEAVY;
     case WEATHER_RAIN_THUNDERSTORM:  return WEATHER_RAIN_THUNDERSTORM;
     case WEATHER_FOG:                return WEATHER_FOG;
     case WEATHER_FOG_HORIZONTAL:     return WEATHER_FOG_HORIZONTAL;

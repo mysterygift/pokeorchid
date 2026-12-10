@@ -272,6 +272,16 @@ u8 MovementActionFunc_RunSlowLeft_Step0(struct ObjectEvent *objectEvent, struct 
 u8 MovementActionFunc_RunSlowRight_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 u8 MovementActionFunc_RunSlow_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 u8 MovementAction_WalkSlowStairsUp_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_WalkSnowDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_WalkSnowUp_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_WalkSnowLeft_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_WalkSnowRight_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_RunSnowDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_RunSnowUp_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_RunSnowLeft_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_RunSnowRight_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_WalkSnow_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
+u8 MovementAction_RunSnow_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 u8 MovementAction_WalkSlowStairsUp_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 u8 MovementAction_WalkSlowStairsDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 u8 MovementAction_WalkSlowStairsDown_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite);
@@ -487,6 +497,14 @@ u8 (*const gMovementActionFuncs_SpinDown[])(struct ObjectEvent *, struct Sprite 
 u8 (*const gMovementActionFuncs_SpinUp[])(struct ObjectEvent *, struct Sprite *);
 u8 (*const gMovementActionFuncs_SpinLeft[])(struct ObjectEvent *, struct Sprite *);
 u8 (*const gMovementActionFuncs_SpinRight[])(struct ObjectEvent *, struct Sprite *);
+u8 (*const gMovementActionFuncs_WalkSnowDown[])(struct ObjectEvent *, struct Sprite *);
+u8 (*const gMovementActionFuncs_WalkSnowUp[])(struct ObjectEvent *, struct Sprite *);
+u8 (*const gMovementActionFuncs_WalkSnowLeft[])(struct ObjectEvent *, struct Sprite *);
+u8 (*const gMovementActionFuncs_WalkSnowRight[])(struct ObjectEvent *, struct Sprite *);
+u8 (*const gMovementActionFuncs_RunSnowDown[])(struct ObjectEvent *, struct Sprite *);
+u8 (*const gMovementActionFuncs_RunSnowUp[])(struct ObjectEvent *, struct Sprite *);
+u8 (*const gMovementActionFuncs_RunSnowLeft[])(struct ObjectEvent *, struct Sprite *);
+u8 (*const gMovementActionFuncs_RunSnowRight[])(struct ObjectEvent *, struct Sprite *);
 
 u8 (*const *const gMovementActionFuncs[])(struct ObjectEvent *, struct Sprite *) = {
     [MOVEMENT_ACTION_FACE_DOWN] = gMovementActionFuncs_FaceDown,
@@ -672,6 +690,14 @@ u8 (*const *const gMovementActionFuncs[])(struct ObjectEvent *, struct Sprite *)
     [MOVEMENT_ACTION_SPIN_UP]          = gMovementActionFuncs_SpinUp,
     [MOVEMENT_ACTION_SPIN_LEFT]        = gMovementActionFuncs_SpinLeft,
     [MOVEMENT_ACTION_SPIN_RIGHT]       = gMovementActionFuncs_SpinRight,
+    [MOVEMENT_ACTION_WALK_SNOW_DOWN]   = gMovementActionFuncs_WalkSnowDown,
+    [MOVEMENT_ACTION_WALK_SNOW_UP]     = gMovementActionFuncs_WalkSnowUp,
+    [MOVEMENT_ACTION_WALK_SNOW_LEFT]   = gMovementActionFuncs_WalkSnowLeft,
+    [MOVEMENT_ACTION_WALK_SNOW_RIGHT]  = gMovementActionFuncs_WalkSnowRight,
+    [MOVEMENT_ACTION_RUN_SNOW_DOWN]    = gMovementActionFuncs_RunSnowDown,
+    [MOVEMENT_ACTION_RUN_SNOW_UP]      = gMovementActionFuncs_RunSnowUp,
+    [MOVEMENT_ACTION_RUN_SNOW_LEFT]    = gMovementActionFuncs_RunSnowLeft,
+    [MOVEMENT_ACTION_RUN_SNOW_RIGHT]   = gMovementActionFuncs_RunSnowRight,
 };
 
 u8 (*const gMovementActionFuncs_FaceDown[])(struct ObjectEvent *, struct Sprite *) = {
@@ -1826,4 +1852,52 @@ u8 (*const gMovementTypeFuncs_Despawn_OverworldWildEncounter[])(struct ObjectEve
     MovementType_OverworldWildEncounter_Despawn_Step10,
     MovementType_OverworldWildEncounter_Despawn_Step11,
     MovementType_OverworldWildEncounter_Common_Step12,
+};
+
+u8 (*const gMovementActionFuncs_WalkSnowDown[])(struct ObjectEvent *, struct Sprite *) = {
+    MovementAction_WalkSnowDown_Step0,
+    MovementAction_WalkSnow_Step1,
+    MovementAction_PauseSpriteAnim,
+};
+
+u8 (*const gMovementActionFuncs_WalkSnowUp[])(struct ObjectEvent *, struct Sprite *) = {
+    MovementAction_WalkSnowUp_Step0,
+    MovementAction_WalkSnow_Step1,
+    MovementAction_PauseSpriteAnim,
+};
+
+u8 (*const gMovementActionFuncs_WalkSnowLeft[])(struct ObjectEvent *, struct Sprite *) = {
+    MovementAction_WalkSnowLeft_Step0,
+    MovementAction_WalkSnow_Step1,
+    MovementAction_PauseSpriteAnim,
+};
+
+u8 (*const gMovementActionFuncs_WalkSnowRight[])(struct ObjectEvent *, struct Sprite *) = {
+    MovementAction_WalkSnowRight_Step0,
+    MovementAction_WalkSnow_Step1,
+    MovementAction_PauseSpriteAnim,
+};
+
+u8 (*const gMovementActionFuncs_RunSnowDown[])(struct ObjectEvent *, struct Sprite *) = {
+    MovementAction_RunSnowDown_Step0,
+    MovementAction_RunSnow_Step1,
+    MovementAction_PauseSpriteAnim,
+};
+
+u8 (*const gMovementActionFuncs_RunSnowUp[])(struct ObjectEvent *, struct Sprite *) = {
+    MovementAction_RunSnowUp_Step0,
+    MovementAction_RunSnow_Step1,
+    MovementAction_PauseSpriteAnim,
+};
+
+u8 (*const gMovementActionFuncs_RunSnowLeft[])(struct ObjectEvent *, struct Sprite *) = {
+    MovementAction_RunSnowLeft_Step0,
+    MovementAction_RunSnow_Step1,
+    MovementAction_PauseSpriteAnim,
+};
+
+u8 (*const gMovementActionFuncs_RunSnowRight[])(struct ObjectEvent *, struct Sprite *) = {
+    MovementAction_RunSnowRight_Step0,
+    MovementAction_RunSnow_Step1,
+    MovementAction_PauseSpriteAnim,
 };
