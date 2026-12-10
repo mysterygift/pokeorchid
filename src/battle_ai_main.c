@@ -1694,6 +1694,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-10);
         break;
     case EFFECT_TOXIC_THREAD:
+    case EFFECT_FUMIGATE:
         if (!AI_CanAnyStatChange(battlerAtk, battlerDef, move)
          && !AI_CanPoison(battlerAtk, battlerDef, aiData->abilities[battlerDef], move, aiData->partnerMove))
             ADJUST_SCORE(-10);
@@ -4480,6 +4481,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
         break;
     case EFFECT_TOXIC_THREAD:
+    case EFFECT_FUMIGATE:
         IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
         ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
         break;

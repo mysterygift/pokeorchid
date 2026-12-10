@@ -137,6 +137,12 @@ BattleScript_TakeHeart::
 	waitmessage B_WAIT_TIME_LONG
     return
 
+@ Orchid: Fumigate's animation, then its Thick Smog, before the accuracy drop and poison
+BattleScript_Fumigate::
+	call BattleScript_PlayMoveAnim
+	callnative BS_TrySetThickSmog
+	return
+
 BattleScript_ToxicThread::
 	seteffectprimary BS_ATTACKER, BS_SCRIPTING, MOVE_EFFECT_POISON
 	trymovestatchanges
@@ -1364,6 +1370,7 @@ BattleScript_EffectTailwind::
 	printstring STRINGID_TAILWINDBLEW
 	waitmessage B_WAIT_TIME_LONG
 	call BattleScript_TryTailwindAbilitiesLoop
+	callnative BS_TailwindClearsFog
 	goto BattleScript_MoveEnd
 
 BattleScript_TryTailwindAbilitiesLoop:
@@ -3410,6 +3417,12 @@ BattleScript_RoarSuccessRet_Ret:
 BattleScript_MistProtected::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNPROTECTEDBYMIST
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_FogProtected::
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_PKMNSHIELDEDBYFOG
 	waitmessage B_WAIT_TIME_LONG
 	return
 
