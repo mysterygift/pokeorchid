@@ -530,6 +530,11 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_ROUTE_132] = {MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_ROUTE_133] = {MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_ROUTE_134] = {MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN), HEAL_LOCATION_NONE},
+    [MAPSEC_BURA_CITY] = {MAP_GROUP(MAP_BURA_CITY), MAP_NUM(MAP_BURA_CITY), HEAL_LOCATION_BURA_CITY},
+    [MAPSEC_FABER_TOWN] = {MAP_GROUP(MAP_FABER_TOWN), MAP_NUM(MAP_FABER_TOWN), HEAL_LOCATION_FABER_TOWN},
+    [MAPSEC_PINESTAMP_TOWN] = {MAP_GROUP(MAP_PINESTAMP_TOWN), MAP_NUM(MAP_PINESTAMP_TOWN), HEAL_LOCATION_PINESTAMP_TOWN},
+    [MAPSEC_WAVEBREAK_TOWN] = {MAP_GROUP(MAP_WAVEBREAK_TOWN), MAP_NUM(MAP_WAVEBREAK_TOWN), HEAL_LOCATION_WAVEBREAK_TOWN},
+    [MAPSEC_POKETOPIA_GATE] = {MAP_GROUP(MAP_POKETOPIA_GATE), MAP_NUM(MAP_POKETOPIA_GATE), HEAL_LOCATION_NONE}, // no Centre: lands at the station door
     [MAPSEC_TANGLYN_TOWN] = {MAP_GROUP(MAP_TANGLYN_TOWN), MAP_NUM(MAP_TANGLYN_TOWN), HEAL_LOCATION_TANGLYN_TOWN},   // Tiksi
     [MAPSEC_DRAKE_BASE_CAMP] = {MAP_GROUP(MAP_DRAKE_BASE_CAMP), MAP_NUM(MAP_DRAKE_BASE_CAMP), HEAL_LOCATION_DRAKE_BASE_CAMP},   // Tiksi
     [MAPSEC_UBE_CITY] = {MAP_GROUP(MAP_UBE_CITY), MAP_NUM(MAP_UBE_CITY), HEAL_LOCATION_UBE_CITY},   // Tiksi
@@ -1747,6 +1752,16 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return MAPSECTYPE_ROUTE;
     case MAPSEC_HOLON_VILLAGE:  // Wavebreak Voyages: Holon's only town (Fly target on the Holon map)
         return FlagGet(FLAG_VISITED_HOLON_VILLAGE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_BURA_CITY:
+        return FlagGet(FLAG_VISITED_BURA_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_FABER_TOWN:
+        return FlagGet(FLAG_VISITED_FABER_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_PINESTAMP_TOWN:
+        return FlagGet(FLAG_VISITED_PINESTAMP_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_WAVEBREAK_TOWN:
+        return FlagGet(FLAG_VISITED_WAVEBREAK_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_POKETOPIA_GATE:
+        return FlagGet(FLAG_VISITED_POKETOPIA_GATE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_TANGLYN_TOWN:   // Tiksi
         return FlagGet(FLAG_VISITED_TANGLYN_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_DRAKE_BASE_CAMP:   // Tiksi
@@ -2502,6 +2517,12 @@ static const struct FlyLocation sFlyLocations[] =
         .mapsec = MAPSEC_FURONG_VILLAGE,
         .flag = FLAG_VISITED_FURONG_VILLAGE,
     },
+    { .regionMapType = REGION_MAP_HOENN, .mapsec = MAPSEC_BURA_CITY,      .flag = FLAG_VISITED_BURA_CITY },
+    { .regionMapType = REGION_MAP_HOENN, .mapsec = MAPSEC_FABER_TOWN,     .flag = FLAG_VISITED_FABER_TOWN },
+    { .regionMapType = REGION_MAP_HOENN, .mapsec = MAPSEC_PINESTAMP_TOWN, .flag = FLAG_VISITED_PINESTAMP_TOWN },
+    { .regionMapType = REGION_MAP_HOENN, .mapsec = MAPSEC_WAVEBREAK_TOWN, .flag = FLAG_VISITED_WAVEBREAK_TOWN },
+    { .regionMapType = REGION_MAP_HOENN, .mapsec = MAPSEC_POKETOPIA_GATE, .flag = FLAG_VISITED_POKETOPIA_GATE },
+    { .regionMapType = REGION_MAP_HOLON, .mapsec = MAPSEC_HOLON_VILLAGE,  .flag = FLAG_VISITED_HOLON_VILLAGE },
     {
         .regionMapType = REGION_MAP_KANTO,
         .mapsec = MAPSEC_INDIGO_PLATEAU,
@@ -2761,12 +2782,47 @@ u32 FilterFlyDestination(struct RegionMap* regionMap)
     }
 }
 
+// Debug menu Fly Flags: every Fly location in every region (Tosa, Tiksi, Holon, Sevii), plus Tiksi's
+// region switch in the phone MAP. TRUE from RegionMap_AllFlyFlagsSet when all of them are set.
+bool32 RegionMap_AllFlyFlagsSet(void)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sFlyLocations); i++)
+    {
+        if (sFlyLocations[i].flag != 0 && !FlagGet(sFlyLocations[i].flag))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void RegionMap_SetAllFlyFlags(bool32 set)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sFlyLocations); i++)
+    {
+        if (sFlyLocations[i].flag == 0)
+            continue;
+        if (set)
+            FlagSet(sFlyLocations[i].flag);
+        else
+            FlagClear(sFlyLocations[i].flag);
+    }
+    if (set)
+        FlagSet(FLAG_VISITED_TIKSI);
+    else
+        FlagClear(FLAG_VISITED_TIKSI);
+}
+
 void SetFlyDestination(struct RegionMap* regionMap)
 {
     u32 flyDestination = FilterFlyDestination(regionMap);
 
     if (flyDestination != WARP_ID_NONE)
         SetWarpDestinationToHealLocation(flyDestination);
+    else if (regionMap->mapSecId == MAPSEC_POKETOPIA_GATE)
+        SetWarpDestinationToMapWarp(MAP_GROUP(MAP_POKETOPIA_GATE), MAP_NUM(MAP_POKETOPIA_GATE), 0); // the station door
     else
         SetWarpDestinationToMapWarp(sMapHealLocations[regionMap->mapSecId][0], sMapHealLocations[regionMap->mapSecId][1], WARP_ID_NONE);
 }

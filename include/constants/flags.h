@@ -1512,6 +1512,12 @@
 #define FLAG_VISITED_MOSSDEEP_CITY                  (SYSTEM_FLAGS + 0x1C)
 #define FLAG_VISITED_SOOTOPOLIS_CITY                (SYSTEM_FLAGS + 0x1D)
 #define FLAG_VISITED_EVER_GRANDE_CITY               (SYSTEM_FLAGS + 0x1E)
+// Orchid: Tosa towns with no Hoenn section to inherit, on the flags of Hoenn towns that are gone
+#define FLAG_VISITED_BURA_CITY                      FLAG_VISITED_DEWFORD_TOWN
+#define FLAG_VISITED_FABER_TOWN                     FLAG_VISITED_LAVARIDGE_TOWN
+#define FLAG_VISITED_PINESTAMP_TOWN                 FLAG_VISITED_FALLARBOR_TOWN
+#define FLAG_VISITED_WAVEBREAK_TOWN                 FLAG_VISITED_VERDANTURF_TOWN
+#define FLAG_VISITED_POKETOPIA_GATE                 FLAG_VISITED_PACIFIDLOG_TOWN
 
 #define FLAG_IS_CHAMPION                            (SYSTEM_FLAGS + 0x1F) // Seems to be related to linking.
 #define FLAG_NURSE_UNION_ROOM_REMINDER              (SYSTEM_FLAGS + 0x20)
