@@ -2,6 +2,7 @@
 #include "orchid_garden.h"
 #include "orchid_market.h"
 #include "orchid_club.h"
+#include "orchid_spire.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_main.h"
@@ -192,6 +193,8 @@ void FacilityTrainerBattle(struct ScriptContext *ctx)
 void FillFrontierTrainerParty(u8 monsCount)
 {
     ZeroEnemyPartyMons();
+    if (OrchidSpire_IsClimberBattle())
+        monsCount = OrchidSpire_GetClimberMonCount(monsCount); // Orchid: Spire climbers bring two
     if (OrchidClub_IsActive() && TRAINER_BATTLE_PARAM.opponentA < FRONTIER_TRAINERS_COUNT)
     {
         OrchidClub_FillOpponentParty(monsCount); // Orchid: music teams from the Club pool

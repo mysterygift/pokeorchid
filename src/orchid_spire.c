@@ -28,13 +28,21 @@
 #define SPIRE_KEY_TRAINER 0x5452 // 'TR'
 #define SPIRE_KEY_FIELD   0x4649 // 'FI'
 #define SPIRE_KEY_TRIAL   0x5449 // 'TI'
+#define SPIRE_KEY_CLIMBER 0x434C // 'CL'
+#define SPIRE_CLIMBERS_PER_FLOOR 2
+#define SPIRE_CLIMBER_MONS       2 // climbers bring two Pokémon; the guard brings three
 
 // run.data
 enum
 {
     SPIRE_TOKENS,
     SPIRE_BOONS, // SPIRE_BOON_* bits, until the next Rest floor
+    SPIRE_CLIMBERS_BEATEN, // bit per climber on the current floor
 };
+
+static EWRAM_DATA bool8 sClimberBattle = FALSE;
+static EWRAM_DATA u8 sClimber = 0; // which climber is battling (VAR_0x8004 does not survive frontier_get)
+
 
 static const u8 sBoonCosts[SPIRE_BOON_COUNT] = {3, 2, 3};
 static const u8 *const sBoonNames[SPIRE_BOON_COUNT] =
@@ -246,6 +254,27 @@ u16 OrchidSpire_GetFloorTrainer(u32 floor)
     return GetScaledFrontierTrainerIdFromRoll(FloorChallenge(floor), hard, OrchidFacility_Hash(SPIRE_KEY_TRAINER + floor));
 }
 
+// The climbers on a floor: weaker than its guard (never the harder table) and never the same trainer
+static u16 GetClimberTrainer(u32 floor, u32 climber)
+{
+    u32 roll = OrchidFacility_Hash(SPIRE_KEY_CLIMBER + floor * 4 + climber);
+    u16 id = GetScaledFrontierTrainerIdFromRoll(FloorChallenge(floor), FALSE, roll);
+
+    if (id == OrchidSpire_GetFloorTrainer(floor))
+        id = GetScaledFrontierTrainerIdFromRoll(FloorChallenge(floor), FALSE, roll + 1);
+    return id;
+}
+
+bool32 OrchidSpire_IsClimberBattle(void)
+{
+    return sClimberBattle && OrchidFacility_IsRunActive(ORCHID_FACILITY_SPIRE);
+}
+
+u32 OrchidSpire_GetClimberMonCount(u32 monsCount)
+{
+    return min(monsCount, (u32)SPIRE_CLIMBER_MONS);
+}
+
 bool32 OrchidSpire_InSpire(void)
 {
     return OrchidFacility_IsRunActive(ORCHID_FACILITY_SPIRE)
@@ -285,7 +314,7 @@ void OrchidSpire_WarpToCurrentFloor(void)
 // map), so the script keeps the guard hidden.
 void OrchidSpire_EnterFloor(void)
 {
-    u32 floor = CurrentFloor();
+    u32 i, floor = CurrentFloor();
     u32 progress = gSaveBlock3Ptr->facilityRun.progress;
 
     gSpecialVar_Result = FALSE;
@@ -296,9 +325,41 @@ void OrchidSpire_EnterFloor(void)
     }
 
     SetFacilityPtrsGetLevel();
+    for (i = 0; i < SPIRE_CLIMBERS_PER_FLOOR; i++)
+    {
+        bool32 beaten = gSpecialVar_Result || (gSaveBlock3Ptr->facilityRun.data[SPIRE_CLIMBERS_BEATEN] & (1 << i));
+        TRAINER_BATTLE_PARAM.opponentA = GetClimberTrainer(floor, i);
+        SetBattleFacilityTrainerGfxId(TRAINER_BATTLE_PARAM.opponentA, 1 + i);
+        VarSet(VAR_TEMP_2 + i, beaten); // the climbers' sight triggers only fire at 0
+    }
     TRAINER_BATTLE_PARAM.opponentA = OrchidSpire_GetFloorTrainer(floor);
     SetBattleFacilityTrainerGfxId(TRAINER_BATTLE_PARAM.opponentA, 0);
     ConvertIntToDecimalStringN(gStringVar1, floor, STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
+// callnative, before a climber battle (VAR_0x8004 = which climber): the floor's field and altitude
+// apply, but nothing is scored
+void OrchidSpire_PrepareClimberBattle(void)
+{
+    u32 floor = CurrentFloor();
+
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_TOWER);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    SetFacilityPtrsGetLevel();
+    sClimber = gSpecialVar_0x8004 % SPIRE_CLIMBERS_PER_FLOOR;
+    TRAINER_BATTLE_PARAM.opponentA = GetClimberTrainer(floor, sClimber);
+    OrchidSpire_ApplyAltitude(floor);
+    sClimberBattle = TRUE;
+}
+
+// callnative, after a climber battle is won
+void OrchidSpire_ClimberBeaten(void)
+{
+    u32 climber = sClimber;
+
+    gSaveBlock3Ptr->facilityRun.data[SPIRE_CLIMBERS_BEATEN] |= 1 << climber;
+    VarSet(VAR_TEMP_2 + climber, TRUE);
+    sClimberBattle = FALSE;
 }
 
 // callnative, before the guard battle: the opponent is re-derived (a battle reload clears it)
@@ -306,6 +367,7 @@ void OrchidSpire_PrepareFloorBattle(void)
 {
     u32 floor = CurrentFloor();
 
+    sClimberBattle = FALSE;
     VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_TOWER);
     VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
     SetFacilityPtrsGetLevel();
@@ -356,6 +418,7 @@ void OrchidSpire_ClearFloor(void)
     gSaveBlock3Ptr->facilityRun.progress = CurrentFloor();
     if (CurrentFloor() <= ORCHID_SPIRE_TOP_FLOOR)
         SetStairsToFloor(CurrentFloor());
+    gSaveBlock3Ptr->facilityRun.data[SPIRE_CLIMBERS_BEATEN] = 0;
 }
 
 // callnative, ON_TRANSITION of the Rest floor. Guarded so a second load of the map can't count twice.

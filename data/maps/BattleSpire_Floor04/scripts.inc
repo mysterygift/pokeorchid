@@ -51,3 +51,39 @@ BattleSpire_Floor04_EventScript_Pad3_2_17::
 	warpteleport MAP_BATTLE_SPIRE_FLOOR_04, 11, 16
 	return
 
+
+BattleSpire_Floor04_EventScript_SpotA::
+# 37 "data/maps/BattleSpire_Floor04/scripts.pory"
+	lockall
+# 38 "data/maps/BattleSpire_Floor04/scripts.pory"
+	setvar VAR_0x8004, 0
+# 39 "data/maps/BattleSpire_Floor04/scripts.pory"
+	applymovement 2, Common_Movement_ExclamationMark
+# 40 "data/maps/BattleSpire_Floor04/scripts.pory"
+	waitmovement 0
+# 41 "data/maps/BattleSpire_Floor04/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+# 42 "data/maps/BattleSpire_Floor04/scripts.pory"
+	waitmovement 0
+# 43 "data/maps/BattleSpire_Floor04/scripts.pory"
+	goto BattleSpire_EventScript_ClimberBattle
+	return
+
+
+BattleSpire_Floor04_EventScript_SpotB::
+# 47 "data/maps/BattleSpire_Floor04/scripts.pory"
+	lockall
+# 48 "data/maps/BattleSpire_Floor04/scripts.pory"
+	setvar VAR_0x8004, 1
+# 49 "data/maps/BattleSpire_Floor04/scripts.pory"
+	applymovement 3, Common_Movement_ExclamationMark
+# 50 "data/maps/BattleSpire_Floor04/scripts.pory"
+	waitmovement 0
+# 51 "data/maps/BattleSpire_Floor04/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+# 52 "data/maps/BattleSpire_Floor04/scripts.pory"
+	waitmovement 0
+# 53 "data/maps/BattleSpire_Floor04/scripts.pory"
+	goto BattleSpire_EventScript_ClimberBattle
+	return
+
