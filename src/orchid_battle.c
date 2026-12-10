@@ -577,7 +577,7 @@ static u32 GetKind(void)
         return KIND_NONE;
     if (gBattleTypeFlags & BATTLE_TYPE_FACTORY)
         return KIND_FACTORY;
-    if (OrchidDungeon_IsActive() && InBattlePyramid())
+    if (OrchidDungeon_IsActive() && (InBattlePyramid() || gOrchidDebugBrain))
         return KIND_DUNGEON; // trainers and the wild guardians alike
     if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
         return KIND_NONE;
@@ -587,7 +587,7 @@ static u32 GetKind(void)
         return KIND_GARDEN;
     if (OrchidMarket_IsActive())
         return KIND_MARKET;
-    if (OrchidSpire_InSpire())
+    if (OrchidSpire_InSpire() || (gOrchidDebugBrain && OrchidFacility_IsRunActive(ORCHID_FACILITY_SPIRE)))
         return KIND_SPIRE;
     return KIND_NONE;
 }

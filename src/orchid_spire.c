@@ -350,3 +350,11 @@ void OrchidSpire_EndRun(void)
 {
     OrchidFacility_EndRun();
 }
+
+// Debug menu: the Spire Tycoon on floor 100 (silver or gold is picked by the debug Brain override).
+void OrchidSpire_DebugSetupBrain(void)
+{
+    OrchidFacility_StartRun(ORCHID_FACILITY_SPIRE, FRONTIER_LVL_50);
+    gSaveBlock3Ptr->facilityRun.progress = ORCHID_SPIRE_TOP_FLOOR - 1;
+    OrchidSpire_PrepareFloorBattle();
+}

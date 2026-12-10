@@ -38,4 +38,10 @@ extern const struct TrainerMon gOrchidFactoryMons[];
 // Battle Club set pool, generated from club_sets.txt (factory_sets.py --pool club)
 extern const struct TrainerMon gOrchidClubMons[];
 
+// Debug menu Frontier Brain battles. gOrchidDebugBrain is FRONTIER_BRAIN_SILVER or _GOLD while one is
+// set up (it picks the Brain's team and lets the Spire and Dungeon mechanics run off their maps), else 0.
+extern u8 gOrchidDebugBrain;
+void OrchidFacility_DebugSetupBrain(void);
+void OrchidFacility_DebugEndBrain(void);
+
 #endif // GUARD_ORCHID_FACILITIES_H

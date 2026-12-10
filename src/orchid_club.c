@@ -404,3 +404,12 @@ void OrchidClub_BufferTrack(void)
 {
     OrchidBattle_BufferBeats(gStringVar1, NextBattle());
 }
+
+// Debug menu: the Headliner's silver (battle 21) or gold (battle 49) battle, with a vibe spun.
+void OrchidClub_DebugSetupBrain(bool32 gold)
+{
+    OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, FRONTIER_LVL_50);
+    gSaveBlock3Ptr->facilityRun.progress = (gold ? ORCHID_CLUB_GOLD_BATTLE : ORCHID_CLUB_SILVER_BATTLE) - 1;
+    OrchidClub_PrepareBattle();
+    OrchidClub_SpinVibe();
+}
