@@ -1,5 +1,6 @@
 mapscripts NightSafari_Gate_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        callnative(NightSafari_RememberEntrance)
         call_if_unset(FLAG_NIGHT_SAFARI_BERRIES_PLANTED, NightSafari_EventScript_PlantBerries)
         setvar(VAR_TEMP_2, 0)
         if (flag(FLAG_SYS_SAFARI_MODE)) {

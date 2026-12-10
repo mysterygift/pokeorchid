@@ -515,7 +515,8 @@
     "BattleClub_Floor",
     "BattleGarden_Field",
     "BattleGarden_Court",
-    "BattleMarket_Floor"
+    "BattleMarket_Floor",
+    "PoketopiaPark"
   ],
   "gMapGroup_NightSafari": [
     "NightSafari_Gate",

@@ -20,6 +20,11 @@
 #include "constants/trainers.h"
 #include "constants/orchid_factory.h"
 #include "data.h"
+#include "overworld.h"
+#include "constants/maps.h"
+
+#define POKETOPIA_PARK_WARP_SAFARI 8   // dev_scripts/battle_facilities/poketopia_park.py: the lodge door
+#define CORRAL_CITY_WARP_SAFARI    8   // dev_scripts/tosa_maps/night_safari.py: the lodge door
 
 // ---------------------------------------------------------------- run state
 
@@ -354,4 +359,21 @@ void OrchidFacility_DebugEndBrain(void)
     OrchidFacility_EndRun();
     gOrchidDebugBrain = 0;
     gSaveBlock2Ptr->frontier.lvlMode = sDebugBrainOldLvlMode;
+}
+
+// ---- Pokétopia: the Night Safari lodge has two front doors ----
+
+// callnative, ON_TRANSITION of NightSafari_Gate: its exit is a dynamic warp back to whichever door the
+// player came in by, Corral City or the Battle Park. Coming back from the trails leaves it alone.
+void NightSafari_RememberEntrance(void)
+{
+    struct WarpData *dyn = &gSaveBlock1Ptr->dynamicWarp;
+
+    if (gLastUsedWarp.mapGroup == MAP_GROUP(MAP_POKETOPIA_PARK) && gLastUsedWarp.mapNum == MAP_NUM(MAP_POKETOPIA_PARK))
+        SetDynamicWarp(0, MAP_GROUP(MAP_POKETOPIA_PARK), MAP_NUM(MAP_POKETOPIA_PARK), POKETOPIA_PARK_WARP_SAFARI);
+    else if (gLastUsedWarp.mapGroup == MAP_GROUP(MAP_CORRAL_CITY) && gLastUsedWarp.mapNum == MAP_NUM(MAP_CORRAL_CITY))
+        SetDynamicWarp(0, MAP_GROUP(MAP_CORRAL_CITY), MAP_NUM(MAP_CORRAL_CITY), CORRAL_CITY_WARP_SAFARI);
+    else if (!((dyn->mapGroup == MAP_GROUP(MAP_POKETOPIA_PARK) && dyn->mapNum == MAP_NUM(MAP_POKETOPIA_PARK))
+            || (dyn->mapGroup == MAP_GROUP(MAP_CORRAL_CITY) && dyn->mapNum == MAP_NUM(MAP_CORRAL_CITY))))
+        SetDynamicWarp(0, MAP_GROUP(MAP_CORRAL_CITY), MAP_NUM(MAP_CORRAL_CITY), CORRAL_CITY_WARP_SAFARI);
 }

@@ -1,0 +1,45 @@
+mapscripts PoketopiaPark_MapScripts {}
+
+script PoketopiaPark_EventScript_Sign_Factory {
+    msgbox("BATTLE FACTORY\nBattle with rented Pokémon.$", MSGBOX_SIGN)
+}
+
+script PoketopiaPark_EventScript_Sign_Spire {
+    msgbox("BATTLE SPIRE\nClimb 100 floors to the Spire Tycoon.$", MSGBOX_SIGN)
+}
+
+script PoketopiaPark_EventScript_Sign_Dungeon {
+    msgbox("BATTLE DUNGEON\nThirty floors down, relics on every stair.$", MSGBOX_SIGN)
+}
+
+script PoketopiaPark_EventScript_Sign_Club {
+    msgbox("BATTLE CLUB\nBattle to the beat of the night.$", MSGBOX_SIGN)
+}
+
+script PoketopiaPark_EventScript_Sign_Market {
+    msgbox("BATTLE MARKET\nKeep the customers happy as you battle.$", MSGBOX_SIGN)
+}
+
+script PoketopiaPark_EventScript_Sign_Garden {
+    msgbox("BATTLE GARDEN\nCatch your team with Park Balls.$", MSGBOX_SIGN)
+}
+
+script PoketopiaPark_EventScript_Sign_Gateway {
+    msgbox("POKéTOPIA GATEWAY\nTrains to the rest of Tosa.$", MSGBOX_SIGN)
+}
+
+script PoketopiaPark_EventScript_Sign_Safari {
+    msgbox("NIGHT SAFARI LODGE\nTours after dark.$", MSGBOX_SIGN)
+}
+
+script PoketopiaPark_EventScript_Guide {
+    msgbox(format("Welcome to the Battle Park! Every facility on Pokétopia is right here, so pick a door."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Fan {
+    msgbox(format("The Spire's guards change the battle on every floor. Listen to what they tell you!"), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Lass {
+    msgbox(format("The Night Safari lodge only runs tours after dark. The Pokémon there are like nothing else in Tosa."), MSGBOX_NPC)
+}

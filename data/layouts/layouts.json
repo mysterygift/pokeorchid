@@ -7479,6 +7479,17 @@
       "border_filepath": "data/layouts/NightSafari_Gate/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_Gate/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POKETOPIA_PARK",
+      "name": "PoketopiaPark_Layout",
+      "width": 56,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattleFrontierOutsideEast",
+      "border_filepath": "data/layouts/PoketopiaPark/border.bin",
+      "blockdata_filepath": "data/layouts/PoketopiaPark/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

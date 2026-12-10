@@ -585,7 +585,8 @@ def build_gate():
         obj(G("TOURIST_F"), 4, 2, "down", name + "_EventScript_Tourist"),
     ]
     warps = [warp_ev(2, 5, "MAP_NIGHT_SAFARI_PLAZA", 0), warp_ev(3, 5, "MAP_NIGHT_SAFARI_PLAZA", 0),
-             warp_ev(14, 13, "MAP_CORRAL_CITY", 8), warp_ev(15, 13, "MAP_CORRAL_CITY", 8)]
+             warp_ev(14, 13, "MAP_DYNAMIC", "WARP_ID_DYNAMIC"), warp_ev(15, 13, "MAP_DYNAMIC", "WARP_ID_DYNAMIC")]
+    # back out to Corral City or the Battle Park, whichever the player came in by (NightSafari_RememberEntrance)
     coords = [OrderedDict([("type", "trigger"), ("x", 8), ("y", 4), ("elevation", 3), ("var", "VAR_TEMP_1"),
                            ("var_value", "0"), ("script", name + "_EventScript_CounterTrigger")])]
     lid = write_layout(name, 18, 14, None, "gTileset_Building", "gTileset_Shop")   # Route 121 Safari Zone entrance
@@ -963,6 +964,7 @@ TRAIL_TEXTS = "\n".join('text NightSafari_Text_Tram%s { "%s Trail" }' % (s["labe
 
 GATE_PORY = """mapscripts NightSafari_Gate_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        callnative(NightSafari_RememberEntrance)
         call_if_unset(FLAG_NIGHT_SAFARI_BERRIES_PLANTED, NightSafari_EventScript_PlantBerries)
         setvar(VAR_TEMP_2, 0)
         if (flag(FLAG_SYS_SAFARI_MODE)) {

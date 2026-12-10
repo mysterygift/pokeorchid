@@ -100,15 +100,15 @@
       "x": 7,
       "y": 9,
       "elevation": 3,
-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
-      "dest_warp_id": "12"
+      "dest_map": "MAP_POKETOPIA_PARK",
+      "dest_warp_id": "6"
     },
     {
       "x": 6,
       "y": 9,
       "elevation": 3,
-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
-      "dest_warp_id": "12"
+      "dest_map": "MAP_POKETOPIA_PARK",
+      "dest_warp_id": "6"
     },
     {
       "x": 0,
