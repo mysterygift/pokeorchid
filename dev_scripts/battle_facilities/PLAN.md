@@ -338,9 +338,19 @@ hooked into the engine (damage, accuracy, priority, move end, end of turn, gimmi
 Gotcha: the engine counts the turn at the start of the end-of-turn phase (ENDTURN_ORDER), so in
 OrchidBattle_EndTurn gBattleTurnCounter is already the turn about to start.
 
-Checked: 49 Orchid tests (make check TESTS="Orchid"), and a headless Club battle (beats announced
-for the right turn, quiet Calm Mind and loud Hyper Voice both score groove, Sing hits ex-Soundproof
-Exploud). Not yet played in the emulator: Garden, Dungeon, Market, Factory and Spire battles.
+Checked: 49 Orchid tests (make check TESTS="Orchid"), and every mechanic played headlessly
+(scratchpad play_*.py on the shared ph.py helper):
+- Club: beats announced for the right turn; quiet Calm Mind and loud Hyper Voice both score groove;
+  Sing hits ex-Soundproof Exploud.
+- Garden: the court opens in winter and turns to spring after two turns; a KO with petals counted.
+- Dungeon (guardian, floor 7): Scope Charm at the start, Brave Charm endures Earthquake, the torch
+  burns out after turn 5 and moves start missing. Fixed: wild guardians had no Dungeon rules at all.
+- Market (fishmonger stall): first call in the stall text, a call every turn, Surf fills "from the sea".
+- Factory: Sneasel overclocks from its hits and Dynamaxes with START. Fixed: charge was kept per
+  battle slot, so a switched-in foe inherited the fainted one's charge; now it is per Pokémon.
+- Spire (floor 9): trial text at the guard, the floor field, "Trial cleared! You earned a Summit
+  Token", and the Rest floor nurse sells Mountain Air for 3 tokens.
+Not seen in play yet: a bloom after a won Garden battle (unit-tested), Shell Chime heals, a broken trial.
 
 Beta readiness (after the mechanics):
 1. Facility text: Dungeon and Market lobby/top text replace the Pyramid/Palace (Brandon/Spenser) lines; rules

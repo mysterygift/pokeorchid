@@ -813,7 +813,7 @@ BattleMarket_EventScript_Stall_Text_2:
 BattleMarket_EventScript_Stall_Text_3:
 # 92 "data/scripts/battle_market.pory"
 	.string "Welcome to the {STR_VAR_3}! Today\n"
-	.string "it's {STR_VAR_1}. It's a\l"
+	.string "it's {STR_VAR_1}. It's\l"
 	.string "{STR_VAR_2} stall. Battle me for it?$"
 
 BattleMarket_EventScript_Stall_Text_4:
