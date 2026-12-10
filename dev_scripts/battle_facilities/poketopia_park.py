@@ -73,7 +73,7 @@ EXITS = {
 OLD_OUTSIDE = ("MAP_BATTLE_FRONTIER_OUTSIDE_EAST", "MAP_BATTLE_FRONTIER_OUTSIDE_WEST")
 
 PEOPLE = [
-    ("OBJ_EVENT_GFX_SCOTT", 31, 41, "MOVEMENT_TYPE_FACE_LEFT", "Guide",
+    ("OBJ_EVENT_GFX_MAN_2", 31, 41, "MOVEMENT_TYPE_FACE_LEFT", "Guide",
      "Welcome to the Battle Park! Every facility on Pokétopia is right here, so pick a door."),
     ("OBJ_EVENT_GFX_BLACK_BELT", 19, 22, "MOVEMENT_TYPE_WANDER_AROUND", "Fan",
      "The Spire's guards change the battle on every floor. Listen to what they tell you!"),
