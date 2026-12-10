@@ -14,6 +14,12 @@ const u16 gBattleEnvironmentPalette_OrchidVoidDeck[] = INCGFX_U16("graphics/batt
 const u16 gBattleEnvironmentPaletteNight_OrchidVoidDeck[] = INCGFX_U16("graphics/battle_environment/orchid_void_deck/palette_night.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_OrchidVoidDeck[] = INCGFX_U32("graphics/battle_environment/orchid_void_deck/map.bin", ".smolTM");
 
+// Orchid snow (dev_scripts/snow_tileset/snow_battle_bg.py)
+const u32 gBattleEnvironmentTiles_OrchidSnow[] = INCGFX_U32("graphics/battle_environment/orchid_snow/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_OrchidSnow[] = INCGFX_U16("graphics/battle_environment/orchid_snow/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPaletteNight_OrchidSnow[] = INCGFX_U16("graphics/battle_environment/orchid_snow/palette_night.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_OrchidSnow[] = INCGFX_U32("graphics/battle_environment/orchid_snow/map.bin", ".smolTM");
+
 const u32 gBattleEnvironmentTiles_OrchidCave[] = INCGFX_U32("graphics/battle_environment/orchid_cave/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_OrchidCave[] = INCGFX_U16("graphics/battle_environment/orchid_cave/palette.pal", ".gbapal");
 const u16 gBattleEnvironmentPaletteNight_OrchidCave[] = INCGFX_U16("graphics/battle_environment/orchid_cave/palette_night.pal", ".gbapal");

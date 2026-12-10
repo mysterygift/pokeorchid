@@ -22,13 +22,16 @@ Each lives in `graphics/battle_environment/orchid_<name>/` as `tiles.png`,
 | Mall | `orchid_mall` |
 | Jungle | `orchid_jungle` |
 | Pond (lake) | `orchid_lake` |
+| Snow | `orchid_snow` (made by `dev_scripts/snow_tileset/snow_battle_bg.py`) |
 
 To redraw one, replace its `tiles.png`, `map.bin` and palettes in place (same
 format as the vanilla environments in that folder's siblings).
 
 ## Choosing an environment for a map
 
-Underground maps use the cave, and surfing on a pond uses the lake. For
+Underground maps use the cave, and surfing on a pond uses the lake. Snowy
+maps (the snowy General tileset, deep snow, or snow weather) use the snowfield
+unless the battle is on the water. For
 anything else, set the map's **battle scene** (Porymap: Header tab > Battle
 scene, or `"battle_scene"` in `map.json`):
 

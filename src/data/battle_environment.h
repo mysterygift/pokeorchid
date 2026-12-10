@@ -482,6 +482,12 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .secretPowerEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
         .camouflageType = TYPE_ICE,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        // Orchid: snowfield background, the intro and entry art of Plain
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(OrchidSnow),
+        .palette = gBattleEnvironmentPalette_OrchidSnow,
+        .paletteNight = gBattleEnvironmentPaletteNight_OrchidSnow,
+        .battleIntroSlide = PLAIN_BATTLE_INTRO_SLIDE,
     },
 
     [BATTLE_ENVIRONMENT_ICE] =
