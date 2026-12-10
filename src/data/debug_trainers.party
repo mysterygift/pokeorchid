@@ -91,3 +91,76 @@ Level: 38
 - Surf
 - Giga Drain
 - Fake Out
+
+=== DEBUG_TRAINER_CLUB ===
+Name: Player
+Class: Pkmn Trainer 1
+Pic: Brendan
+Gender: Male
+Music: Male
+
+Primarina @ Choice Specs
+Ability: Liquid Voice
+Level: 50
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Sparkling Aria
+- Hyper Voice
+- Moonblast
+- Energy Ball
+
+Kommo-o @ Throat Spray
+Ability: Bulletproof
+Level: 50
+Naive Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 Atk / 252 SpA / 252 Spe
+- Clangorous Soul
+- Clanging Scales
+- Aura Sphere
+- Flamethrower
+
+Toxtricity @ Life Orb
+Ability: Punk Rock
+Level: 50
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Overdrive
+- Boomburst
+- Sludge Bomb
+- Volt Switch
+
+Skeledirge @ Leftovers
+Ability: Unaware
+Level: 50
+Calm Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 SpA / 252 SpD
+- Torch Song
+- Shadow Ball
+- Slack Off
+- Will-O-Wisp
+
+Volcarona @ Lum Berry
+Ability: Flame Body
+Level: 50
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Quiver Dance
+- Fiery Dance
+- Bug Buzz
+- Giga Drain
+
+Rillaboom @ Choice Band
+Ability: Grassy Surge
+Level: 50
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+- Wood Hammer
+- Grassy Glide
+- Knock Off
+- U-turn
