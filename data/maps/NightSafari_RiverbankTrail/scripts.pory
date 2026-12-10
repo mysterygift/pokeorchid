@@ -1,0 +1,29 @@
+mapscripts NightSafari_RiverbankTrail_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(NightSafari_EventScript_DayNightObjects)
+    }
+}
+
+script NightSafari_RiverbankTrail_EventScript_Person1 {
+    lock
+    faceplayer
+    gettimeofday
+    if (var(VAR_0x8000) == TIME_NIGHT) {
+        msgbox(format("See that glow under the water? That's a Bellibolt. You'll need a Super Rod for that one!"))
+    } else {
+        msgbox(format("The fish here only bite after dark. I come early to get the best spot."))
+    }
+    release
+}
+
+script NightSafari_RiverbankTrail_EventScript_Person2 {
+    msgbox(format("I saw a Wimpod carry off a whole sandwich once. It was faster than me!"), MSGBOX_NPC)
+}
+
+script NightSafari_RiverbankTrail_EventScript_Person3 {
+    msgbox(format("Pokémon that swim at night are hard to spot. Fish where the water glows."), MSGBOX_NPC)
+}
+
+script NightSafari_RiverbankTrail_EventScript_Sign {
+    msgbox(format("Riverbank Trail\nTadbulb light up the water on clear nights."), MSGBOX_SIGN)
+}

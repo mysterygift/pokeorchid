@@ -150,6 +150,13 @@
       "elevation": 0,
       "dest_map": "MAP_CORRAL_CITY_HOUSE3",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_NIGHT_SAFARI_GATE",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],
@@ -201,6 +208,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "CorralCity_EventScript_GymSign"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CorralCity_EventScript_NightSafariSign"
     }
   ]
 }

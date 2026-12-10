@@ -51,6 +51,12 @@ CorralCity_EventScript_Npc5::
 	return
 
 
+CorralCity_EventScript_NightSafariSign::
+# 36 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_NightSafariSign_Text_0, MSGBOX_SIGN
+	return
+
+
 CorralCity_EventScript_TownSign_Text_0:
 # 8 "data/maps/CorralCity/scripts.pory"
 	.string "Corral City\n"
@@ -81,10 +87,17 @@ CorralCity_EventScript_Npc3_Text_0:
 
 CorralCity_EventScript_Npc4_Text_0:
 # 28 "data/maps/CorralCity/scripts.pory"
-	.string "The night safari opens after dark. You\n"
-	.string "can see nocturnal Pokémon up close!$"
+	.string "The Night Safari lodge is up past the\n"
+	.string "station. After dark, the Pokémon wake\l"
+	.string "up!$"
 
 CorralCity_EventScript_Npc5_Text_0:
 # 32 "data/maps/CorralCity/scripts.pory"
 	.string "I came to Pokétopia for a quiet holiday.\n"
 	.string "Then I found the ice cream stall.$"
+
+CorralCity_EventScript_NightSafariSign_Text_0:
+# 36 "data/maps/CorralCity/scripts.pory"
+	.string "Pokétopia Night Safari\n"
+	.string "Trails open all day. The safari starts\l"
+	.string "after dark.$"

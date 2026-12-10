@@ -7325,6 +7325,83 @@
       "border_filepath": "data/layouts/SeviiSeaRouteD/border.bin",
       "blockdata_filepath": "data/layouts/SeviiSeaRouteD/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NIGHT_SAFARI_GATE",
+      "name": "NightSafari_Gate_Layout",
+      "width": 18,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Shop",
+      "border_filepath": "data/layouts/NightSafari_Gate/border.bin",
+      "blockdata_filepath": "data/layouts/NightSafari_Gate/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NIGHT_SAFARI_PLAZA",
+      "name": "NightSafari_Plaza_Layout",
+      "width": 32,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaPort",
+      "border_filepath": "data/layouts/NightSafari_Plaza/border.bin",
+      "blockdata_filepath": "data/layouts/NightSafari_Plaza/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NIGHT_SAFARI_RIVERBANK_TRAIL",
+      "name": "NightSafari_RiverbankTrail_Layout",
+      "width": 36,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaPort",
+      "border_filepath": "data/layouts/NightSafari_RiverbankTrail/border.bin",
+      "blockdata_filepath": "data/layouts/NightSafari_RiverbankTrail/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NIGHT_SAFARI_RAINFOREST_TRAIL",
+      "name": "NightSafari_RainforestTrail_Layout",
+      "width": 40,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaPort",
+      "border_filepath": "data/layouts/NightSafari_RainforestTrail/border.bin",
+      "blockdata_filepath": "data/layouts/NightSafari_RainforestTrail/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NIGHT_SAFARI_GRASSLAND_TRAIL",
+      "name": "NightSafari_GrasslandTrail_Layout",
+      "width": 40,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaPort",
+      "border_filepath": "data/layouts/NightSafari_GrasslandTrail/border.bin",
+      "blockdata_filepath": "data/layouts/NightSafari_GrasslandTrail/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NIGHT_SAFARI_RIDGE_TRAIL",
+      "name": "NightSafari_RidgeTrail_Layout",
+      "width": 36,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaPort",
+      "border_filepath": "data/layouts/NightSafari_RidgeTrail/border.bin",
+      "blockdata_filepath": "data/layouts/NightSafari_RidgeTrail/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NIGHT_SAFARI_SMUGGLERS_GROVE",
+      "name": "NightSafari_SmugglersGrove_Layout",
+      "width": 40,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaPort",
+      "border_filepath": "data/layouts/NightSafari_SmugglersGrove/border.bin",
+      "blockdata_filepath": "data/layouts/NightSafari_SmugglersGrove/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

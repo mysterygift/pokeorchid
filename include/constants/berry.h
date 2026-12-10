@@ -143,6 +143,14 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_ROUTE_123_SITRUS   88
 #define BERRY_TREE_ROUTE_123_RAWST    89
 
+// Orchid Night Safari (Pokétopia)
+#define BERRY_TREE_NIGHT_SAFARI_1 90
+#define BERRY_TREE_NIGHT_SAFARI_2 91
+#define BERRY_TREE_NIGHT_SAFARI_3 92
+#define BERRY_TREE_NIGHT_SAFARI_4 93
+#define BERRY_TREE_NIGHT_SAFARI_5 94
+#define BERRY_TREE_NIGHT_SAFARI_6 95
+
 // Remainder are unused
 
 #define BERRY_TREES_COUNT 128

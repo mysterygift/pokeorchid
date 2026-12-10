@@ -393,10 +393,12 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_SAFARI_ZONE",
-      "name": "SAFARI ZONE",
-      "height": 0,
-      "width": 0
+      "id": "MAPSEC_NIGHT_SAFARI",
+      "name": "Night Safari",
+      "x": 27,
+      "y": 14,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_BATTLE_FRONTIER",

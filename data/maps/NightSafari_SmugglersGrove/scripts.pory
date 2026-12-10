@@ -1,0 +1,166 @@
+mapscripts NightSafari_SmugglersGrove_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_5)
+    }
+}
+
+script NightSafari_SmugglersGrove_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_NIGHT_SAFARI_GRUNT_1, NightSafari_SmugglersGrove_Text_Grunt1Intro, NightSafari_SmugglersGrove_Text_Grunt1Defeat)
+    msgbox(NightSafari_SmugglersGrove_Text_Grunt1After, MSGBOX_AUTOCLOSE)
+}
+
+text NightSafari_SmugglersGrove_Text_Grunt1Intro { format("Who let you through? Those lookouts must be napping again.") }
+text NightSafari_SmugglersGrove_Text_Grunt1Defeat { format("I only signed up to carry crates!") }
+text NightSafari_SmugglersGrove_Text_Grunt1After { format("The boss is waiting in the clearing. You'll be sorry you met her.") }
+
+script NightSafari_SmugglersGrove_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_NIGHT_SAFARI_GRUNT_2, NightSafari_SmugglersGrove_Text_Grunt2Intro, NightSafari_SmugglersGrove_Text_Grunt2Defeat)
+    msgbox(NightSafari_SmugglersGrove_Text_Grunt2After, MSGBOX_AUTOCLOSE)
+}
+
+text NightSafari_SmugglersGrove_Text_Grunt2Intro { format("Those crates are full of rare Pokémon from overseas. Each one is worth more than you!") }
+text NightSafari_SmugglersGrove_Text_Grunt2Defeat { format("Ugh, and I broke a nail on that last crate too.") }
+text NightSafari_SmugglersGrove_Text_Grunt2After { format("Tourists come at night and never notice a thing. The safari is the perfect cover.") }
+
+script NightSafari_SmugglersGrove_EventScript_Grunt3 {
+    trainerbattle_single(TRAINER_NIGHT_SAFARI_GRUNT_3, NightSafari_SmugglersGrove_Text_Grunt3Intro, NightSafari_SmugglersGrove_Text_Grunt3Defeat)
+    msgbox(NightSafari_SmugglersGrove_Text_Grunt3After, MSGBOX_AUTOCLOSE)
+}
+
+text NightSafari_SmugglersGrove_Text_Grunt3Intro { format("The safari staff never come this far in. Nobody will hear you shout.") }
+text NightSafari_SmugglersGrove_Text_Grunt3Defeat { format("Okay, somebody might have heard that.") }
+text NightSafari_SmugglersGrove_Text_Grunt3After { format("We grab a few Pokémon from the trails on our way out too. Nobody ever counts them.") }
+
+script NightSafari_SmugglersGrove_EventScript_Grunt4 {
+    trainerbattle_single(TRAINER_NIGHT_SAFARI_GRUNT_4, NightSafari_SmugglersGrove_Text_Grunt4Intro, NightSafari_SmugglersGrove_Text_Grunt4Defeat)
+    msgbox(NightSafari_SmugglersGrove_Text_Grunt4After, MSGBOX_AUTOCLOSE)
+}
+
+text NightSafari_SmugglersGrove_Text_Grunt4Intro { format("Team Torrent says people should leave Tosa to the Pokémon. Honestly, I'm here for the pay.") }
+text NightSafari_SmugglersGrove_Text_Grunt4Defeat { format("Fine, fine. You win this round.") }
+text NightSafari_SmugglersGrove_Text_Grunt4After { format("Shelly hates being interrupted. Good luck in there.") }
+
+script NightSafari_SmugglersGrove_EventScript_Glimmet {
+    lock
+    faceplayer
+    playmoncry(SPECIES_GLIMMET, CRY_MODE_NORMAL)
+    msgbox(format("The Glimmet is huddled against its crate. Its crystals have gone dull."))
+    waitmoncry
+    release
+}
+
+script NightSafari_SmugglersGrove_EventScript_Komala {
+    lock
+    faceplayer
+    playmoncry(SPECIES_KOMALA, CRY_MODE_NORMAL)
+    msgbox(format("The Komala is fast asleep on a crate, still clutching its log."))
+    waitmoncry
+    release
+}
+
+script NightSafari_SmugglersGrove_EventScript_Sinistea {
+    lock
+    faceplayer
+    playmoncry(SPECIES_SINISTEA, CRY_MODE_NORMAL)
+    msgbox(format("The Sinistea rattles nervously inside a chipped teacup."))
+    waitmoncry
+    release
+}
+
+script NightSafari_SmugglersGrove_EventScript_Tadbulb {
+    lock
+    faceplayer
+    playmoncry(SPECIES_TADBULB, CRY_MODE_NORMAL)
+    msgbox(format("The Tadbulb is flickering weakly. Its light is almost out."))
+    waitmoncry
+    release
+}
+
+script NightSafari_SmugglersGrove_EventScript_Rescuer {
+    msgbox(format("Easy now. You're safe."), MSGBOX_NPC)
+}
+
+script NightSafari_SmugglersGrove_EventScript_ShellyTalk {
+    msgbox(format("SHELLY: Go home, kid. This is no place for tourists."), MSGBOX_NPC)
+}
+
+movement NightSafari_SmugglersGrove_Movement_StepLeft {
+    walk_left
+}
+
+movement NightSafari_SmugglersGrove_Movement_StepUp {
+    walk_up
+}
+
+movement NightSafari_SmugglersGrove_Movement_StepDown {
+    walk_down
+}
+
+movement NightSafari_SmugglersGrove_Movement_IntoClearing {
+    walk_up * 3
+}
+
+movement NightSafari_SmugglersGrove_Movement_AttendantIn {
+    walk_up * 4
+}
+
+movement NightSafari_SmugglersGrove_Movement_GuideIn {
+    walk_up * 3
+}
+
+script NightSafari_SmugglersGrove_EventScript_Showdown {
+    lockall
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 15) {
+        applymovement(OBJ_EVENT_ID_PLAYER, NightSafari_SmugglersGrove_Movement_StepLeft)
+        waitmovement(0)
+    }
+    applymovement(OBJ_EVENT_ID_PLAYER, NightSafari_SmugglersGrove_Movement_StepUp)
+    waitmovement(0)
+    playse(SE_PIN)
+    applymovement(LOCALID_NIGHT_SAFARI_SHELLY, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    applymovement(LOCALID_NIGHT_SAFARI_SHELLY, NightSafari_SmugglersGrove_Movement_StepDown)
+    waitmovement(0)
+    msgbox(format("SHELLY: So you're the kid who got past my lookouts. The Night Safari makes such a nice front door, don't you think?"))
+    msgbox(format("SHELLY: Every Pokémon in these crates is already sold. I won't let some tourist ruin the deal!"))
+    trainerbattle_no_intro(TRAINER_NIGHT_SAFARI_SHELLY, NightSafari_SmugglersGrove_Text_ShellyDefeat)
+    msgbox(format("SHELLY: Leave the cargo! Everyone, pull out now!"))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_NIGHT_SAFARI_SHELLY)
+    removeobject(LOCALID_NIGHT_SAFARI_GROVE_GRUNT_1)
+    removeobject(LOCALID_NIGHT_SAFARI_GROVE_GRUNT_2)
+    removeobject(LOCALID_NIGHT_SAFARI_GROVE_GRUNT_3)
+    removeobject(LOCALID_NIGHT_SAFARI_GROVE_GRUNT_4)
+    applymovement(OBJ_EVENT_ID_PLAYER, NightSafari_SmugglersGrove_Movement_IntoClearing)
+    waitmovement(0)
+    setflag(FLAG_NIGHT_SAFARI_BUST_DONE)
+    setvar(VAR_NIGHT_SAFARI_BUST, 2)
+    clearflag(FLAG_TEMP_5)
+    addobject(LOCALID_NIGHT_SAFARI_RANGER_M)
+    addobject(LOCALID_NIGHT_SAFARI_NURSE)
+    addobject(LOCALID_NIGHT_SAFARI_RANGER_F)
+    addobject(LOCALID_NIGHT_SAFARI_ATTENDANT)
+    addobject(LOCALID_NIGHT_SAFARI_GUIDE)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("RANGER: Ranger patrol, nobody move! They've gone already? Did you take on that whole gang by yourself?"))
+    msgbox(format("NURSE: These poor things are cold and frightened, but they'll be fine. I'll check each of them over right here."))
+    msgbox(format("RANGER: Some were shipped in from overseas, and some were taken from these trails. We'll make sure every one gets home."))
+    closemessage
+    applymovement(LOCALID_NIGHT_SAFARI_ATTENDANT, NightSafari_SmugglersGrove_Movement_AttendantIn)
+    waitmovement(0)
+    applymovement(LOCALID_NIGHT_SAFARI_GUIDE, NightSafari_SmugglersGrove_Movement_GuideIn)
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown)
+    waitmovement(0)
+    msgbox(format("We had no idea this was going on under our noses. Come on, {PLAYER}, we'll walk you back to the lodge."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    warp(MAP_NIGHT_SAFARI_GATE, 8, 4)
+    waitstate
+}
+
+text NightSafari_SmugglersGrove_Text_ShellyDefeat {
+    format("Tch! You've cost us an entire shipment.")
+}

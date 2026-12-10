@@ -1,0 +1,191 @@
+mapscripts NightSafari_Gate_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call_if_unset(FLAG_NIGHT_SAFARI_BERRIES_PLANTED, NightSafari_EventScript_PlantBerries)
+        setvar(VAR_TEMP_2, 0)
+        if (flag(FLAG_SYS_SAFARI_MODE)) {
+            setvar(VAR_TEMP_2, 1)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_SAFARI_ZONE_STATE, 1: NightSafari_Gate_EventScript_SafariOver
+        VAR_TEMP_2, 1: NightSafari_Gate_EventScript_LeavingEarly
+        VAR_NIGHT_SAFARI_BUST, 2: NightSafari_Gate_EventScript_BustThanks
+    ]
+}
+
+movement NightSafari_Gate_Movement_WalkOut {
+    walk_up
+    walk_right * 7
+}
+
+movement NightSafari_Gate_Movement_BackFromCounter {
+    walk_right
+}
+
+movement NightSafari_Gate_Movement_ToTrails {
+    walk_left * 5
+    walk_down
+}
+
+script NightSafari_Gate_EventScript_SafariOver {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, NightSafari_Gate_Movement_WalkOut)
+    waitmovement(0)
+    setvar(VAR_SAFARI_ZONE_STATE, 0)
+    setvar(VAR_TEMP_2, 0)
+    msgbox(format("Thanks for visiting the Night Safari! We hope you saw something wonderful."))
+    releaseall
+}
+
+script NightSafari_Gate_EventScript_LeavingEarly {
+    lockall
+    setvar(VAR_TEMP_2, 0)
+    msgbox(format("Leaving already? If you go out now, your Night Safari will end."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Enjoy the rest of your night!"))
+        closemessage
+        warp(MAP_NIGHT_SAFARI_PLAZA, 0)
+        waitstate
+    }
+    special(ExitSafariMode)
+    applymovement(OBJ_EVENT_ID_PLAYER, NightSafari_Gate_Movement_WalkOut)
+    waitmovement(0)
+    msgbox(format("Thanks for visiting the Night Safari! We hope you saw something wonderful."))
+    releaseall
+}
+
+script NightSafari_Gate_EventScript_BustThanks {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp)
+    waitmovement(0)
+    msgbox(format("Thank you, {PLAYER}. The rangers say every Pokémon from that grove will get the care it needs."))
+    msgbox(format("As thanks from all of us, the Night Safari is free for you from now on. Come back any night you like!"))
+    setvar(VAR_NIGHT_SAFARI_BUST, 3)
+    releaseall
+}
+
+script NightSafari_Gate_EventScript_CounterTrigger {
+    gettimeofday
+    if (var(VAR_0x8000) != TIME_NIGHT) {
+        end
+    }
+    specialvar(VAR_RESULT, GetPlayerFacingDirection)
+    if (var(VAR_RESULT) == DIR_EAST) {
+        end
+    }
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp)
+    waitmovement(0)
+    showmoneybox(0, 0)
+    if (var(VAR_NIGHT_SAFARI_BUST) >= 3) {
+        msgbox(format("Good evening, {PLAYER}! Entry is free for you, as thanks for saving those Pokémon."))
+    } else {
+        msgbox(format("Good evening! The Night Safari is open until dawn. It's ¥500 for 30 Safari Balls and 500 steps."))
+    }
+    msgbox(format("Would you like to go in?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No problem. The trails are just as lovely in the daytime."))
+        goto(NightSafari_Gate_EventScript_StepBack)
+    }
+    getpartysize
+    if (var(VAR_RESULT) == PARTY_SIZE) {
+        specialvar(VAR_RESULT, ScriptCheckFreePokemonStorageSpace)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Your party and your PC Boxes are both full. Please make some room first."))
+            goto(NightSafari_Gate_EventScript_StepBack)
+        }
+    }
+    if (var(VAR_NIGHT_SAFARI_BUST) >= 3) {
+        msgbox(format("Here are your Safari Balls. Enjoy the night!"))
+    } else {
+        checkmoney(500)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("I'm sorry, you don't have enough money. Entry is ¥500."))
+            goto(NightSafari_Gate_EventScript_StepBack)
+        }
+        playse(SE_SHOP)
+        removemoney(500)
+        updatemoneybox
+        msgbox(format("That's ¥500, thank you! Here are your Safari Balls."))
+    }
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received 30 Safari Balls."))
+    waitfanfare
+    hidemoneybox
+    msgbox(format("Our tram can drop you at any trail. Where would you like to start?"))
+    dynmultichoice(0, 0, TRUE, 5, 0, DYN_MULTICHOICE_CB_NONE, NightSafari_Text_TramRiverbank, NightSafari_Text_TramRainforest, NightSafari_Text_TramGrassland, NightSafari_Text_TramRidge, NightSafari_Text_TramWalk)
+    copyvar(VAR_0x8004, VAR_RESULT)
+    msgbox(format("Enjoy the night! Keep your voice down and your eyes open."))
+    closemessage
+    special(EnterSafariMode)
+    setvar(VAR_SAFARI_ZONE_STATE, 0)
+    switch (var(VAR_0x8004)) {
+        case 0:
+            warp(MAP_NIGHT_SAFARI_RIVERBANK_TRAIL, 29, 12)
+            waitstate
+        case 1:
+            warp(MAP_NIGHT_SAFARI_RAINFOREST_TRAIL, 16, 26)
+            waitstate
+        case 2:
+            warp(MAP_NIGHT_SAFARI_GRASSLAND_TRAIL, 6, 10)
+            waitstate
+        case 3:
+            warp(MAP_NIGHT_SAFARI_RIDGE_TRAIL, 4, 14)
+            waitstate
+    }
+    applymovement(OBJ_EVENT_ID_PLAYER, NightSafari_Gate_Movement_ToTrails)
+    waitmovement(0)
+    warp(MAP_NIGHT_SAFARI_PLAZA, 0)
+    waitstate
+}
+
+script NightSafari_Gate_EventScript_StepBack {
+    closemessage
+    hidemoneybox
+    applymovement(OBJ_EVENT_ID_PLAYER, NightSafari_Gate_Movement_BackFromCounter)
+    waitmovement(0)
+    releaseall
+}
+
+script NightSafari_Gate_EventScript_Attendant {
+    lock
+    faceplayer
+    gettimeofday
+    if (var(VAR_0x8000) == TIME_NIGHT) {
+        msgbox(format("The Night Safari is open until dawn. Step up to the counter if you'd like to go in."))
+    } else {
+        msgbox(format("The trails are free to wander by day. The Night Safari opens at 8 PM."))
+    }
+    release
+}
+
+script NightSafari_Gate_EventScript_Guide {
+    msgbox(format("Safari Pokémon won't battle, so throw a Safari Ball while they're calm. Every step counts, so pick a trail and stick to it."), MSGBOX_NPC)
+}
+
+script NightSafari_Gate_EventScript_Tourist {
+    msgbox(format("I came for the night tour and fell asleep on the train. Is it tonight or tomorrow now?"), MSGBOX_NPC)
+}
+
+script NightSafari_Gate_EventScript_GiftShop {
+    lock
+    faceplayer
+    message(format("Welcome to the gift shop! Dusk Balls work wonders after dark."))
+    waitmessage
+    pokemart(NightSafari_Gate_Mart)
+    msgbox(format("Come again!"))
+    release
+}
+
+mart NightSafari_Gate_Mart {
+    ITEM_DUSK_BALL
+    ITEM_MOON_BALL
+    ITEM_LURE
+    ITEM_MOOMOO_MILK
+}
+
+text NightSafari_Text_TramRiverbank { "Riverbank Trail" }
+text NightSafari_Text_TramRainforest { "Rainforest Trail" }
+text NightSafari_Text_TramGrassland { "Grassland Trail" }
+text NightSafari_Text_TramRidge { "Ridge Trail" }
+text NightSafari_Text_TramWalk { "I'll walk" }
