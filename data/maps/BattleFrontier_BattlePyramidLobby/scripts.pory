@@ -36,6 +36,7 @@ BattleFrontier_BattlePyramidLobby_EventScript_QuitWithoutSaving::
 	pyramid_set PYRAMID_DATA_WIN_STREAK, 0
 	pyramid_set PYRAMID_DATA_WIN_STREAK_ACTIVE, FALSE
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 0
+	callnative OrchidDungeon_EndRun
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
 	releaseall
 	end
@@ -65,6 +66,7 @@ BattleFrontier_BattlePyramidLobby_EventScript_GiveBattlePoints::
 	msgbox BattleFrontier_BattlePyramidLobby_Text_GiveYouTheseBattlePoints, MSGBOX_DEFAULT
 	frontier_givepoints
 	msgbox BattleFrontier_Text_ObtainedXBattlePoints, MSGBOX_GETPOINTS
+	callnative OrchidDungeon_EndRun
 	message BattleFrontier_BattlePyramidLobby_Text_RecordResultsWait
 	waitmessage
 	pyramid_setprize
@@ -88,6 +90,7 @@ BattleFrontier_BattlePyramidLobby_EventScript_LostChallenge::
 	waitmessage
 	playse SE_EXP_MAX
 	waitse
+	callnative OrchidDungeon_EndRun
 	message BattleFrontier_BattlePyramidLobby_Text_RecordResultsWait
 	waitmessage
 	pyramid_set PYRAMID_DATA_WIN_STREAK_ACTIVE, FALSE
@@ -148,6 +151,7 @@ BattleFrontier_BattlePyramidLobby_EventScript_SaveBeforeChallenge::
 	setvar VAR_TEMP_CHALLENGE_STATUS, 0
 	frontier_set FRONTIER_DATA_SELECTED_MON_ORDER
 	pyramid_init
+	callnative OrchidDungeon_StartRun
 	pyramid_set PYRAMID_DATA_WIN_STREAK_ACTIVE, TRUE
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING
 	frontier_set FRONTIER_DATA_PAUSED, FALSE
@@ -883,7 +887,15 @@ BattleFrontier_BattlePyramidLobby_Text_ExplainTrainerRules:
 	.string "On each floor, there are up to\n"
 	.string "eight TRAINERS.\p"
 	.string "When you defeat a TRAINER, you will\n"
-	.string "get a helpful hint for your adventure.$"
+	.string "get a helpful hint for your adventure.\p"
+	.string "Sneak up on a TRAINER and your lead\n"
+	.string "gets the jump. If they spot you\l"
+	.string "first, theirs does!\p"
+	.string "Every battle starts by torchlight.\n"
+	.string "When the torch burns out, moves miss\l"
+	.string "more and Ghost and Dark moves thrive.\p"
+	.string "The deeper you go, the sooner it\n"
+	.string "burns out. A Lantern helps!$"
 
 BattleFrontier_BattlePyramidLobby_Text_ExplainMazeRules:
 	.string "The mazes in the PYRAMID rearrange\n"

@@ -1,0 +1,7 @@
+// Battle Club dance floor. The night runs as one script: see data/scripts/battle_club.pory.
+mapscripts BattleClub_Floor_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: BattleClub_EventScript_FloorOnTransition
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_0, 0: BattleClub_EventScript_Night
+    ]
+}

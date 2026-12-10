@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_battle.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
@@ -7675,6 +7676,7 @@ static inline uq4_12_t GetOtherModifiers(struct DamageContext *ctx)
     u32 unmodifiedDefenderSpeed = gBattleMons[ctx->battlerDef].speed;
 
     //TODO: Behemoth Blade, Behemoth Bash, Dynamax Cannon (Dynamax)
+    DAMAGE_MULTIPLY_MODIFIER(OrchidBattle_DamageModifier(ctx->battlerAtk, ctx->battlerDef, ctx->move, ctx->moveType)); // Orchid facilities
     DAMAGE_MULTIPLY_MODIFIER(GetMinimizeModifier(ctx->move, ctx->battlerDef));
     DAMAGE_MULTIPLY_MODIFIER(GetUndergroundModifier(ctx->move, ctx->battlerDef));
     DAMAGE_MULTIPLY_MODIFIER(GetDiveModifier(ctx->move, ctx->battlerDef));
@@ -8108,6 +8110,11 @@ s32 GetAdjustedDamage(struct DamageContext *ctx, s32 damage)
     u32 affectionScore = GetBattlerAffectionHearts(ctx->battlerDef);
 
     if (gBattleMons[ctx->battlerDef].volatiles.endured)
+    {
+        enduredHit = TRUE;
+        gBattleStruct->moveResultFlags[ctx->battlerDef] |= MOVE_RESULT_FOE_ENDURED;
+    }
+    else if (OrchidBattle_TryBraveCharm(ctx->battlerDef)) // Orchid: Dungeon relic
     {
         enduredHit = TRUE;
         gBattleStruct->moveResultFlags[ctx->battlerDef] |= MOVE_RESULT_FOE_ENDURED;
@@ -8579,6 +8586,9 @@ bool32 CanMegaEvolve(enum BattlerId battler)
 {
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
+
+    if (OrchidBattle_GimmickRule(battler, GIMMICK_MEGA) == ORCHID_GIMMICK_DENY)
+        return FALSE;
 
     // Check if Player has a Mega Ring.
     if (!TESTING
@@ -10537,6 +10547,7 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     default:
         break;
     }
+    calc = calc * OrchidBattle_AccuracyPercent(battlerAtk, cv->move) / 100; // Orchid: the Dungeon's dark
 
     // Target's ability
     switch (cv->abilities[battlerDef])

@@ -1,4 +1,8 @@
 #include "global.h"
+#include "orchid_battle.h"
+#include "orchid_club.h"
+#include "orchid_dungeon.h"
+#include "orchid_market.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -2771,6 +2775,7 @@ static void ClearSetBScriptingStruct(void)
 
 static void BattleStartClearSetData(void)
 {
+    OrchidBattle_Init();
     s32 i;
 
     TurnValuesCleanUp(FALSE);
@@ -3493,9 +3498,10 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_EVENTS_TOTEM_BOOST:
+        OrchidBattle_QueueStartEffects(); // Orchid facilities: once, now the Pokémon are out
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
         {
-            if (gQueuedStatBoosts[battler].stats == 0)
+            if (!OrchidBattle_HasFirstTurnEffect(battler))
                 continue;
 
             for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
@@ -3513,10 +3519,11 @@ static void TryDoEventsBeforeFirstTurn(void)
 
             gBattlerAttacker = battler;
             gQueuedStatBoosts[battler].stats = 0;
-            BattleScriptPushCursorAndCallback(BattleScript_TotemBoost);
+            BattleScriptPushCursorAndCallback(OrchidBattle_ApplyFirstTurnEffect(battler));
             return;
         }
         memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts)); // erase all totem boosts for Mirror Herb and Opportunist
+        OrchidBattle_ClearFirstTurnEffects();
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_SWITCH_IN_EVENTS:
@@ -4509,7 +4516,7 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
         priority += 3;
     }
 
-    return priority;
+    return priority + OrchidBattle_PriorityBonus(battler, move); // Orchid: the Club's quiet bars
 }
 
 s32 GetWhichBattlerFasterArgs(struct BattleCalcValues *calcValues, bool32 ignoreChosenMoves, u32 speedBattler1, u32 speedBattler2, s32 priority1, s32 priority2)

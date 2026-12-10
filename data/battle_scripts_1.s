@@ -5681,6 +5681,81 @@ BattleScript_TotemBoost::
 	waitmessage B_WAIT_TIME_LONG
     end3
 
+@ Orchid: Battle Club vibe (a totem-style boost or drop from the DJ's track)
+BattleScript_ClubVibe::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_CLUBVIBE
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
+BattleScript_DungeonRelic::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_DUNGEONRELIC
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
+BattleScript_MarketMeal::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_MARKETMEAL
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
+BattleScript_MarketYum::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_MARKETYUM
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
+BattleScript_MarketYuck::
+	printstring STRINGID_MARKETYUCK
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
+BattleScript_GardenBloom::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_GARDENBLOOM
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
+BattleScript_SpireAltitude::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_SPIREALTITUDE
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
+BattleScript_DungeonAmbush::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_ORCHID_AMBUSH
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
+BattleScript_DungeonAmbushed::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printstring STRINGID_ORCHID_AMBUSHED
+	waitmessage B_WAIT_TIME_LONG
+    end3
+
+@ Orchid: end-of-turn messages for the facility mechanics (src/orchid_battle.c)
+BattleScript_OrchidAnnounce::
+	printfromtable gOrchidAnnounceStringIds
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_OrchidHeal::
+	printfromtable gOrchidHealStringIds
+	goto BattleScript_TurnHeal
+
+BattleScript_OrchidOverclock::
+	playanimation BS_ATTACKER, B_ANIM_TOTEM_FLARE, NULL
+	printfromtable gOrchidOverclockStringIds
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_OrchidTrialBroken::
+	printstring STRINGID_ORCHID_TRIAL_BROKEN
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_AnnounceAirLockCloudNine::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_AIRLOCKACTIVATES

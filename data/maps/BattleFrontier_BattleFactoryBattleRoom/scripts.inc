@@ -537,15 +537,15 @@ BattleFrontier_BattleFactoryBattleRoom_Text_NolandLetsSeeFrontierPass:
 # 269 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
 	.string "NOLAND: Smart going!\n"
 # 270 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
-	.string "Let's see your FRONTIER PASS.$"
+	.string "Let's see your POKéTOPIA PASS.$"
 # 271 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
 
 # 272 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
 BattleFrontier_BattleFactoryBattleRoom_Text_ReceivedKnowledgeSymbol:
 # 273 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
-	.string "The Knowledge Symbol was embossed\n"
+	.string "The silver Knowledge Stamp went into\n"
 # 274 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
-	.string "on the FRONTIER PASS!$"
+	.string "the POKéTOPIA PASS!$"
 # 275 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
 
 # 276 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
@@ -597,15 +597,15 @@ BattleFrontier_BattleFactoryBattleRoom_Text_OutOfMyLeagueLetsSeePass:
 # 299 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
 	.string "Sheesh!\n"
 # 300 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
-	.string "Let's see that FRONTIER PASS!$"
+	.string "Let's see that POKéTOPIA PASS!$"
 # 301 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
 
 # 302 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
 BattleFrontier_BattleFactoryBattleRoom_Text_KnowledgeSymbolTookGoldenShine:
 # 303 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
-	.string "The Knowledge Symbol took on\n"
+	.string "The Knowledge Stamp was stamped\n"
 # 304 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
-	.string "a golden shine!$"
+	.string "again in gold!$"
 # 305 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"
 
 # 306 "data/maps/BattleFrontier_BattleFactoryBattleRoom/scripts.pory"

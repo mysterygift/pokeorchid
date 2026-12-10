@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_battle.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
@@ -1526,6 +1527,8 @@ static bool32 HandleEndTurnTrainerPartnerSlides(enum BattlerId battler)
 
 static bool32 HandleEndTurnArenaTurnEnd(enum BattlerId battler)
 {
+    if (OrchidBattle_EndTurn()) // Orchid facilities: beat, seasons, torch, calls, trials, overclock
+        return TRUE;
     gBattleStruct->eventState.endTurn++;
 
     if ((gBattleTypeFlags & BATTLE_TYPE_ARENA)

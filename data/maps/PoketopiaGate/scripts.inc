@@ -26,6 +26,12 @@ PoketopiaGate_EventScript_Npc3::
 	return
 
 
+PoketopiaGate_EventScript_BattleParkSign::
+# 21 "data/maps/PoketopiaGate/scripts.pory"
+	msgbox PoketopiaGate_EventScript_BattleParkSign_Text_0, MSGBOX_SIGN
+	return
+
+
 PoketopiaGate_EventScript_TownSign_Text_0:
 # 5 "data/maps/PoketopiaGate/scripts.pory"
 	.string "Pokétopia Gate\n"
@@ -46,3 +52,8 @@ PoketopiaGate_EventScript_Npc3_Text_0:
 # 17 "data/maps/PoketopiaGate/scripts.pory"
 	.string "Tentacool wash up on this beach after\n"
 	.string "storms. Tread carefully.$"
+
+PoketopiaGate_EventScript_BattleParkSign_Text_0:
+# 21 "data/maps/PoketopiaGate/scripts.pory"
+	.string "Tosa Battle Park Gate\n"
+	.string "“Five facilities. One ultimate trainer.”$"

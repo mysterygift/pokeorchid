@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_battle.h"
 #include "battle.h"
 #include "battle_arena.h"
 #include "battle_environment.h"
@@ -5207,6 +5208,7 @@ static enum MoveEndResult MoveEndClearBits(struct BattleCalcValues *cv)
 
     if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
         BattleArena_AddSkillPoints(cv->battlerAtk);
+    OrchidBattle_OnMoveEnd(cv->battlerAtk, cv->move); // Orchid facilities
 
     if (ShouldSetStompingTantrumTimer())
         gBattleStruct->battlerState[cv->battlerAtk].stompingTantrumTimer = 2;

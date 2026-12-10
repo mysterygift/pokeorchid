@@ -1,0 +1,334 @@
+# Battle Club set pool (Showdown export format): music, dance and sound teams.
+# factory_sets.py --pool club turns this into src/data/battle_frontier/orchid_club_mons.h.
+# OrchidClub picks a tier from the battle of the night and the number of nights danced:
+#   Tier 1  warm-up    (battles 1-2 of night 1)
+#   Tier 2  peak       (battles 3-5, or warm-up from night 2)
+#   Tier 3  last call  (battles 6-7, and every battle from night 3)
+# One team never repeats a species or a held item.
+
+=== Tier 1 ===
+Chatot @ Throat Spray
+Ability: Big Pecks
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Boomburst
+- Heat Wave
+- Nasty Plot
+- U-turn
+
+Kricketune @ Focus Sash
+Ability: Technician
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Sticky Web
+- X-Scissor
+- Knock Off
+- Taunt
+
+Loudred @ Eviolite
+Ability: Scrappy
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Hyper Voice
+- Fire Blast
+- Ice Beam
+- Shadow Ball
+
+Brionne @ Eviolite
+Ability: Liquid Voice
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Hyper Voice
+- Moonblast
+- Ice Beam
+- Disarming Voice
+
+Oricorio-Pom-Pom @ Leftovers
+Ability: Dancer
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+- Revelation Dance
+- Quiver Dance
+- Air Slash
+- Roost
+
+Spinda @ Sitrus Berry
+Ability: Contrary
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Drain Punch
+- Fake Out
+- Teeter Dance
+- Sucker Punch
+
+Bellossom @ Big Root
+Ability: Healer
+EVs: 252 HP / 4 Def / 252 SpA
+Modest Nature
+- Quiver Dance
+- Giga Drain
+- Moonblast
+- Sleep Powder
+
+Wigglytuff @ Life Orb
+Ability: Competitive
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Hyper Voice
+- Dazzling Gleam
+- Fire Blast
+- Sing
+
+Swablu @ Leftovers
+Ability: Natural Cure
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+- Sing
+- Roost
+- Round
+- Perish Song
+
+Jynx @ Expert Belt
+Ability: Dry Skin
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Lovely Kiss
+- Ice Beam
+- Psychic
+- Nasty Plot
+
+Hakamo-o @ Eviolite
+Ability: Soundproof
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Close Combat
+- Dragon Claw
+- Bulk Up
+- Iron Head
+
+Thwackey @ Miracle Seed
+Ability: Grassy Surge
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Grassy Glide
+- Knock Off
+- U-turn
+- Drain Punch
+
+=== Tier 2 ===
+Exploud @ Choice Specs
+Ability: Scrappy
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Boomburst
+- Fire Blast
+- Focus Blast
+- Ice Beam
+
+Toxtricity @ Throat Spray
+Ability: Punk Rock
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Overdrive
+- Boomburst
+- Sludge Bomb
+- Volt Switch
+
+Noivern @ Choice Specs
+Ability: Infiltrator
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Boomburst
+- Draco Meteor
+- Flamethrower
+- U-turn
+
+Altaria @ Leftovers
+Ability: Natural Cure
+EVs: 248 HP / 8 Atk / 252 Spe
+Jolly Nature
+- Dragon Dance
+- Return
+- Earthquake
+- Roost
+
+Hitmontop @ Assault Vest
+Ability: Intimidate
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Fake Out
+- Rapid Spin
+- Close Combat
+- Sucker Punch
+
+Ludicolo @ Life Orb
+Ability: Swift Swim
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Rain Dance
+
+Politoed @ Damp Rock
+Ability: Drizzle
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Scald
+- Hyper Voice
+- Perish Song
+- Protect
+
+Drampa @ Sitrus Berry
+Ability: Berserk
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Hyper Voice
+- Draco Meteor
+- Fire Blast
+- Roost
+
+Oricorio @ Heavy-Duty Boots
+Ability: Dancer
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+- Revelation Dance
+- Quiver Dance
+- Hurricane
+- Roost
+
+Lapras @ Expert Belt
+Ability: Water Absorb
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Sing
+- Hydro Pump
+- Freeze-Dry
+- Thunderbolt
+
+Gengar @ Focus Sash
+Ability: Cursed Body
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Sludge Bomb
+- Perish Song
+- Taunt
+
+Sylveon @ Throat Spray
+Ability: Pixilate
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Hyper Voice
+- Psyshock
+- Shadow Ball
+- Calm Mind
+
+=== Tier 3 ===
+Kommo-o @ Throat Spray
+Ability: Soundproof
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Clangorous Soul
+- Clanging Scales
+- Aura Sphere
+- Flamethrower
+
+Meloetta @ Life Orb
+Ability: Serene Grace
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Relic Song
+- Psychic
+- Focus Blast
+- Calm Mind
+
+Primarina @ Choice Specs
+Ability: Liquid Voice
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Hyper Voice
+- Moonblast
+- Psychic
+- Energy Ball
+
+Rillaboom @ Choice Band
+Ability: Grassy Surge
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Grassy Glide
+- Wood Hammer
+- Knock Off
+- U-turn
+
+Toxtricity-Low-Key @ Choice Specs
+Ability: Punk Rock
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Overdrive
+- Boomburst
+- Sludge Bomb
+- Volt Switch
+
+Exploud @ Throat Spray
+Ability: Scrappy
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Boomburst
+- Focus Blast
+- Surf
+- Overheat
+
+Noivern @ Heavy-Duty Boots
+Ability: Infiltrator
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Boomburst
+- Draco Meteor
+- Flamethrower
+- Roost
+
+Sylveon @ Leftovers
+Ability: Pixilate
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Hyper Voice
+- Wish
+- Protect
+- Calm Mind
+
+Hitmontop @ Life Orb
+Ability: Technician
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Mach Punch
+- Bullet Punch
+- Triple Axel
+- Close Combat
+
+Ludicolo @ Choice Specs
+Ability: Swift Swim
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Hydro Pump
+- Energy Ball
+- Ice Beam
+- Scald
+
+Altaria @ Altarianite
+Ability: Natural Cure
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
+- Return
+- Dragon Dance
+- Roost
+- Earthquake
+
+Kricketune @ Choice Band
+Ability: Technician
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- X-Scissor
+- Knock Off
+- Leech Life
+- Night Slash

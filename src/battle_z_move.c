@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_battle.h"
 #include "malloc.h"
 #include "battle.h"
 #include "pokemon.h"
@@ -112,6 +113,9 @@ bool32 CanUseZMove(enum BattlerId battler)
 {
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
+
+    if (OrchidBattle_GimmickRule(battler, GIMMICK_Z_MOVE) == ORCHID_GIMMICK_DENY)
+        return FALSE;
 
     // Check if Player has Z-Power Ring.
     if (!TESTING && (position == B_POSITION_PLAYER_LEFT

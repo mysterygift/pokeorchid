@@ -519,7 +519,12 @@ BattleFrontier_BattleFactoryLobby_Text_ExplainBasicRules:
 	.string "only three POKéMON.\p"
 	.string "Whether you are renting or swapping,\n"
 	.string "your team may not have two or more\l"
-	.string "of the same POKéMON.$"
+	.string "of the same POKéMON.\p"
+	.string "Each set, the lab sanctions one\n"
+	.string "gimmick: Terastal or Dynamax.\p"
+	.string "A POKéMON must be overclocked to use\n"
+	.string "it. Land hits and take hits to\l"
+	.string "charge it up. The foe charges too!$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainSwapPartnerRules:
 	.string "You may swap POKéMON only with\n"
