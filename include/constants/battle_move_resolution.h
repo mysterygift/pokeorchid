@@ -149,6 +149,7 @@ enum MoveEndState
     MOVEEND_BOUNCED_MOVE,
     MOVEEND_HP_THRESHOLD_ITEMS_TARGET, // Activation only during a multi hit move / ability (Parental Bond)
     MOVEEND_MULTIHIT_MOVE,
+    MOVEEND_ORCHID, // Orchid facilities: "It hit on the DROP!"
     MOVEEND_DEFROST,
     MOVEEND_MOVE_BLOCK_RECOIL, // Recoil effects should still happen even if Sheer Force applies
     MOVEEND_SHEER_FORCE, // If move is Sheer Force affected, jump to effects that are not suppressed

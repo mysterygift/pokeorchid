@@ -133,3 +133,8 @@ const u32 gBattleEnvironmentAnimTilemap_Building[] = INCGFX_U32("graphics/battle
 
 const u32 gBattleEnvironmentAnimTiles_Rayquaza[] = INCGFX_U32("graphics/battle_environment/sky/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_Rayquaza[] = INCGFX_U32("graphics/battle_environment/sky/anim_map.bin", ".smolTM");
+
+// Battle Club (dev_scripts/battle_facilities/club_backdrop.py); its vibe palettes are in src/data/orchid_club_fx_palettes.h
+const u32 gBattleEnvironmentTiles_OrchidClub[] = INCGFX_U32("graphics/battle_environment/orchid_club/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_OrchidClub[] = INCGFX_U16("graphics/battle_environment/orchid_club/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_OrchidClub[] = INCGFX_U32("graphics/battle_environment/orchid_club/map.bin", ".smolTM");

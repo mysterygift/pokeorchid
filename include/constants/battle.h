@@ -556,6 +556,7 @@ enum BattleEnvironments
     BATTLE_ENVIRONMENT_OFFICE,
     BATTLE_ENVIRONMENT_MALL,
     BATTLE_ENVIRONMENT_JUNGLE,
+    BATTLE_ENVIRONMENT_CLUB, // the Battle Club (no map scene: chosen in GetBattleEnvironmentOverride)
     BATTLE_ENVIRONMENT_COUNT,
 };
 

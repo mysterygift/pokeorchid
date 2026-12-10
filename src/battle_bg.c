@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_club_fx.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_bg.h"
@@ -912,6 +913,8 @@ static void LoadBattleEnvironmentGfx(u16 environment)
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
     LoadPalette(GetBattleEnvironmentPalette(environment), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    if (environment == BATTLE_ENVIRONMENT_CLUB)
+        OrchidClubFx_LoadPalette(); // the vibe's colours
 }
 
 // Loads the entry associated with the battle environment.
@@ -937,6 +940,8 @@ static u8 GetBattleEnvironmentOverride(void)
     }
     else if (gIsDebugBattle && gDebugBattleEnvironment != 0)
         return gDebugBattleEnvironment - 1;
+    else if (OrchidClubFx_UseBackdrop())
+        return BATTLE_ENVIRONMENT_CLUB; // Orchid: the Battle Club's dance floor
     else if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
         return BATTLE_ENVIRONMENT_FRONTIER;
     else if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
@@ -1397,7 +1402,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
 
 void DrawTerrainTypeBattleBackground(void)
 {
-    if (gFieldTimers.terrain != B_TERRAIN_NONE)
+    if (gFieldTimers.terrain != B_TERRAIN_NONE && !OrchidClubFx_UseBackdrop()) // the Club shows terrain in its lights
         LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
     else
         DrawMainBattleBackground();

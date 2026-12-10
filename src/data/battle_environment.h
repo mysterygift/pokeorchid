@@ -600,6 +600,19 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .paletteNight = gBattleEnvironmentPaletteNight_OrchidJungle,
         .battleIntroSlide = BattleIntroSlide1,
     },
+
+    [BATTLE_ENVIRONMENT_CLUB] =
+    {
+        .name = _("Club"),
+        .secretPowerAnimation = BUILDING_SECRET_POWER_ANIMATION,
+        .secretPowerEffect = BUILDING_SECRET_POWER_EFFECT,
+        .camouflageType = BUILDING_CAMOUFLAGE_TYPE,
+        .camouflageBlend = BUILDING_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(OrchidClub),
+        .palette = gBattleEnvironmentPalette_OrchidClub,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
 };
 
 static const struct {
