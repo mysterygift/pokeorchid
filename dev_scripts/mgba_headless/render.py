@@ -1,4 +1,5 @@
-"""Minimal GBA mode-0 renderer (text BGs + regular/affine OBJs, priorities, WIN0 layer masks, no blending)."""
+"""Minimal GBA mode-0 renderer (text BGs + regular/affine OBJs, priorities, WIN0 layer masks,
+alpha blending of semi-transparent OBJs onto BLDCNT 2nd targets)."""
 import struct
 from PIL import Image
 
@@ -55,7 +56,7 @@ def render(io, reg, vram, pal, oam):
                     c = vram[cbase + t * 64 + (ty & 7) * 8 + (tx & 7)]
                     if c:
                         px[y * W + x] = col(pal, c)
-            layers.append((prio, 1, bg, px))
+            layers.append((prio, 1, bg, px, None))
             continue
         tw = 512 if size & 1 else 256
         th = 512 if size & 2 else 256
@@ -82,11 +83,12 @@ def render(io, reg, vram, pal, oam):
                     c = (vram[a] >> ((fx & 1) * 4)) & 15
                     if c:
                         px[y * W + x] = col(pal, (se >> 12) * 16 + c)
-        layers.append((prio, 1, bg, px))
+        layers.append((prio, 1, bg, px, None))
     # OBJ
     if dispcnt & 0x1000:
         map1d = dispcnt & 0x40
         objs = [[None] * (W * H) for _ in range(4)]
+        semis = [[False] * (W * H) for _ in range(4)]
         for i in range(127, -1, -1):
             a0, a1, a2 = struct.unpack_from('<HHH', oam, i * 8)
             aff = a0 & 0x100
@@ -139,14 +141,16 @@ def render(io, reg, vram, pal, oam):
                         c = vram[addr] if addr < 0x18000 else 0
                         if c:
                             objs[prio][sy * W + sx] = col(pal, 256 + c)
+                            semis[prio][sy * W + sx] = mode_ == 1
                     else:
                         tn = tile + ((ty // 8) * (w // 8) if map1d else (ty // 8) * 32) + (tx // 8)
                         addr = 0x10000 + (tn & 0x3FF) * 32 + (ty & 7) * 4 + (tx & 7) // 2
                         c = (vram[addr] >> ((tx & 1) * 4)) & 15 if addr < 0x18000 else 0
                         if c:
                             objs[prio][sy * W + sx] = col(pal, 256 + palb + c)
+                            semis[prio][sy * W + sx] = mode_ == 1
         for p in range(4):
-            layers.append((p, 0, -1, objs[p]))
+            layers.append((p, 0, -1, objs[p], semis[p]))
     layers.sort(key=lambda l: (-l[0], -l[1], -l[2]))  # draw back to front
     img = Image.new('RGB', (W, H), back)
     data = list(img.getdata())
@@ -154,16 +158,25 @@ def render(io, reg, vram, pal, oam):
     if win0:
         w0h, w0v, winin, winout = h16(reg, 0x40), h16(reg, 0x44), h16(reg, 0x48), h16(reg, 0x4A)
         l, r, t, b = w0h >> 8, w0h & 255, w0v >> 8, w0v & 255
-    for _, _, bg, px in layers:
-        bit = 1 << (4 if bg < 0 else bg)
+    bldcnt, bldalpha = h16(reg, 0x50), h16(reg, 0x52)
+    eva, evb = min(16, bldalpha & 31), min(16, (bldalpha >> 8) & 31)
+    under = [5] * (W * H)  # layer bit of the pixel drawn so far (5 = backdrop)
+    for _, _, bg, px, semi in layers:
+        lb = 4 if bg < 0 else bg
+        bit = 1 << lb
         for i, c in enumerate(px):
             if c is None:
                 continue
+            m = 0x3F
             if win0:
                 x, y = i % W, i // W
                 m = winin if (l <= x < r and t <= y < b) else winout
                 if not m & bit:
                     continue
+            if semi and semi[i] and m & 0x20 and bldcnt & (1 << (8 + under[i])):
+                d = data[i]
+                c = tuple(min(248, ((a >> 3) * eva + (b >> 3) * evb) >> 4 << 3) for a, b in zip(c, d))
             data[i] = c
+            under[i] = lb
     img.putdata(data)
     return img
