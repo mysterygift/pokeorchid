@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_club_fx.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
@@ -336,6 +337,8 @@ static void Nop(void)
 void LaunchBattleAnimation(u32 animType, u32 animId)
 {
     s32 i;
+
+    OrchidClubFx_Suspend(); // Orchid: animations own the blend and window registers
 
     if (gTestRunnerEnabled)
     {

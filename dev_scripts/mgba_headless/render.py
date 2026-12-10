@@ -1,4 +1,6 @@
-"""Minimal GBA mode-0 renderer (text BGs + regular/affine OBJs, priorities, WIN0 layer masks, no blending)."""
+"""Minimal GBA mode-0 renderer: text BGs, regular/affine OBJs, priorities, WIN0/WIN1/OBJ windows and colour
+effects (alpha blend, lighten, darken, semi-transparent OBJs). `reg` should be the game's sGpuRegBuffer, since
+BLDY and the window registers are write-only."""
 import struct
 from PIL import Image
 
@@ -55,7 +57,7 @@ def render(io, reg, vram, pal, oam):
                     c = vram[cbase + t * 64 + (ty & 7) * 8 + (tx & 7)]
                     if c:
                         px[y * W + x] = col(pal, c)
-            layers.append((prio, 1, bg, px))
+            layers.append((prio, 1, bg, px, None))
             continue
         tw = 512 if size & 1 else 256
         th = 512 if size & 2 else 256
@@ -82,11 +84,13 @@ def render(io, reg, vram, pal, oam):
                     c = (vram[a] >> ((fx & 1) * 4)) & 15
                     if c:
                         px[y * W + x] = col(pal, (se >> 12) * 16 + c)
-        layers.append((prio, 1, bg, px))
+        layers.append((prio, 1, bg, px, None))
+    objwin = [False] * (W * H)
     # OBJ
     if dispcnt & 0x1000:
         map1d = dispcnt & 0x40
         objs = [[None] * (W * H) for _ in range(4)]
+        semi = [set() for _ in range(4)]
         for i in range(127, -1, -1):
             a0, a1, a2 = struct.unpack_from('<HHH', oam, i * 8)
             aff = a0 & 0x100
@@ -115,8 +119,6 @@ def render(io, reg, vram, pal, oam):
             prio = (a2 >> 10) & 3
             palb = (a2 >> 12) * 16
             mode_ = (a0 >> 10) & 3
-            if mode_ == 2:
-                continue  # obj window
             if aff:
                 pix = []
                 for yy in range(bh):
@@ -138,32 +140,89 @@ def render(io, reg, vram, pal, oam):
                         addr = 0x10000 + (tn & 0x3FF) * 32 + (ty & 7) * 8 + (tx & 7)
                         c = vram[addr] if addr < 0x18000 else 0
                         if c:
-                            objs[prio][sy * W + sx] = col(pal, 256 + c)
+                            if mode_ == 2:
+                                objwin[sy * W + sx] = True
+                            else:
+                                objs[prio][sy * W + sx] = col(pal, 256 + c)
+                                (semi[prio].add if mode_ == 1 else semi[prio].discard)(sy * W + sx)
                     else:
                         tn = tile + ((ty // 8) * (w // 8) if map1d else (ty // 8) * 32) + (tx // 8)
                         addr = 0x10000 + (tn & 0x3FF) * 32 + (ty & 7) * 4 + (tx & 7) // 2
                         c = (vram[addr] >> ((tx & 1) * 4)) & 15 if addr < 0x18000 else 0
                         if c:
-                            objs[prio][sy * W + sx] = col(pal, 256 + palb + c)
+                            if mode_ == 2:
+                                objwin[sy * W + sx] = True
+                            else:
+                                objs[prio][sy * W + sx] = col(pal, 256 + palb + c)
+                                (semi[prio].add if mode_ == 1 else semi[prio].discard)(sy * W + sx)
         for p in range(4):
-            layers.append((p, 0, -1, objs[p]))
-    layers.sort(key=lambda l: (-l[0], -l[1], -l[2]))  # draw back to front
-    img = Image.new('RGB', (W, H), back)
-    data = list(img.getdata())
-    win0 = dispcnt & 0x2000
-    if win0:
-        w0h, w0v, winin, winout = h16(reg, 0x40), h16(reg, 0x44), h16(reg, 0x48), h16(reg, 0x4A)
-        l, r, t, b = w0h >> 8, w0h & 255, w0v >> 8, w0v & 255
-    for _, _, bg, px in layers:
-        bit = 1 << (4 if bg < 0 else bg)
-        for i, c in enumerate(px):
+            layers.append((p, 0, -1, objs[p], semi[p]))
+    layers.sort(key=lambda l: (l[0], l[1], l[2]))  # front to back
+    win0, win1, wobj = dispcnt & 0x2000, dispcnt & 0x4000, dispcnt & 0x8000
+    winin, winout = h16(reg, 0x48), h16(reg, 0x4A)
+
+    def span(hv, limit):
+        a, b = hv >> 8, hv & 255
+        b = min(b, limit) if b else 0
+        return a, b
+
+    w0 = (span(h16(reg, 0x40), W), span(h16(reg, 0x44), H))
+    w1 = (span(h16(reg, 0x42), W), span(h16(reg, 0x46), H))
+
+    def inside(win, x, y):
+        (l, r), (t, b) = win
+        inx = (l <= x < r) if l <= r else (x >= l or x < r)
+        iny = (t <= y < b) if t <= b else (y >= t or y < b)
+        return inx and iny and not (l == r or t == b)
+
+    bldcnt, bldalpha = h16(reg, 0x50), h16(reg, 0x52)
+    effect, t1, t2 = (bldcnt >> 6) & 3, bldcnt & 0x3F, (bldcnt >> 8) & 0x3F
+    eva, evb, evy = min(bldalpha & 31, 16), min((bldalpha >> 8) & 31, 16), min(h16(reg, 0x54) & 31, 16)
+
+    def c5(c):
+        return [v >> 3 for v in c]
+
+    def out(v):
+        return tuple(min(31, x) << 3 for x in v)
+
+    img = Image.new('RGB', (W, H))
+    data = []
+    for i in range(W * H):
+        x, y = i % W, i // W
+        if win0 and inside(w0, x, y):
+            m = winin & 0x3F
+        elif win1 and inside(w1, x, y):
+            m = (winin >> 8) & 0x3F
+        elif wobj and objwin[i]:
+            m = (winout >> 8) & 0x3F
+        elif win0 or win1 or wobj:
+            m = winout & 0x3F
+        else:
+            m = 0x3F
+        top = []  # (colour, layer bit, semi-transparent OBJ)
+        for _, _, bg, px, sm in layers:
+            c = px[i]
             if c is None:
                 continue
-            if win0:
-                x, y = i % W, i // W
-                m = winin if (l <= x < r and t <= y < b) else winout
-                if not m & bit:
-                    continue
-            data[i] = c
+            bit = 1 << (4 if bg < 0 else bg)
+            if not m & bit:
+                continue
+            top.append((c, bit, bool(sm) and i in sm))
+            if len(top) == 2:
+                break
+        while len(top) < 2:
+            top.append((back, 0x20, False))
+        (a, abit, asemi), (b, bbit, _) = top
+        if m & 0x20:
+            if asemi and bbit & t2:
+                a = out([(p * eva + q * evb) >> 4 for p, q in zip(c5(a), c5(b))])
+            elif abit & t1:
+                if effect == 1 and bbit & t2:
+                    a = out([(p * eva + q * evb) >> 4 for p, q in zip(c5(a), c5(b))])
+                elif effect == 2:
+                    a = out([p + ((31 - p) * evy >> 4) for p in c5(a)])
+                elif effect == 3:
+                    a = out([p - (p * evy >> 4) for p in c5(a)])
+        data.append(a)
     img.putdata(data)
     return img

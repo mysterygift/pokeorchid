@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_club_fx.h"
 #include "orchid_battle.h"
 #include "battle.h"
 #include "battle_arena.h"
@@ -4069,6 +4070,14 @@ static enum MoveEndResult MoveEndMultihitMove(struct BattleCalcValues *cv)
     return result;
 }
 
+static enum MoveEndResult MoveEndOrchid(struct BattleCalcValues *cv)
+{
+    gBattleScripting.moveendState++;
+    if (OrchidBattle_MoveEndMessage(cv->battlerAtk, cv->move))
+        return MOVEEND_RESULT_RUN_SCRIPT;
+    return MOVEEND_RESULT_CONTINUE;
+}
+
 static enum MoveEndResult MoveEndDefrost(struct BattleCalcValues *cv)
 {
     const u8 *battleScript = NULL;
@@ -5344,6 +5353,7 @@ static enum MoveEndResult (*const sMoveEndHandlers[])(struct BattleCalcValues *c
     [MOVEEND_BOUNCED_MOVE] = MoveEndBouncedMove,
     [MOVEEND_HP_THRESHOLD_ITEMS_TARGET] = MoveEndHpThresholdItemsTarget,
     [MOVEEND_MULTIHIT_MOVE] = MoveEndMultihitMove,
+    [MOVEEND_ORCHID] = MoveEndOrchid,
     [MOVEEND_DEFROST] = MoveEndDefrost,
     [MOVEEND_MOVE_BLOCK_RECOIL] = MoveEndMoveBlockRecoil,
     [MOVEEND_SHEER_FORCE] = MoveEndSheerForce,

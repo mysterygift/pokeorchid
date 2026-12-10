@@ -14,6 +14,20 @@ enum OrchidClubTier
     ORCHID_CLUB_TIER_COUNT_
 };
 
+// In-battle lighting per vibe (src/orchid_club_fx.c, palettes from club_backdrop.py)
+enum OrchidClubLights
+{
+    ORCHID_LIGHTS_DEFAULT,
+    ORCHID_LIGHTS_ELECTRIC,
+    ORCHID_LIGHTS_MISTY,
+    ORCHID_LIGHTS_PSYCHIC,
+    ORCHID_LIGHTS_GRASSY,
+    ORCHID_LIGHTS_TRICK_ROOM,
+    ORCHID_LIGHTS_ROOMS,
+    ORCHID_LIGHTS_LIGHTS_OUT,
+    ORCHID_LIGHTS_COUNT,
+};
+
 // Results of OrchidClub_WinBattle (VAR_RESULT)
 #define ORCHID_CLUB_NEXT_BATTLE   0
 #define ORCHID_CLUB_NIGHT_OVER    1
@@ -25,6 +39,7 @@ u32 OrchidClub_GetTier(u32 battle);
 u32 OrchidClub_GetVibe(u32 battle);
 u32 OrchidClub_GetVibeCount(void);
 u32 OrchidClub_GetVibeTier(u32 vibe);
+u32 OrchidClub_GetLights(u32 battle);
 u16 OrchidClub_GetOpponent(u32 battle);
 void OrchidClub_FillOpponentParty(u32 monCount);
 bool32 OrchidClub_ApplyVibe(u32 vibe);

@@ -35,6 +35,7 @@
 #include "frontier_util.h"
 #include "move.h"
 #include "orchid_battle.h"
+#include "orchid_club_fx.h"
 #include "orchid_club.h"
 #include "orchid_dungeon.h"
 #include "orchid_facilities.h"
@@ -77,6 +78,7 @@ enum
     MSG_CLUB_NEXT_QUIET,
     MSG_CLUB_NEXT_DROP,
     MSG_CLUB_CHEER,
+    MSG_CLUB_DROP_HIT,
     MSG_SEASON_SPRING,
     MSG_SEASON_SUMMER,
     MSG_SEASON_AUTUMN,
@@ -94,6 +96,7 @@ const u16 gOrchidAnnounceStringIds[] =
     [MSG_CLUB_NEXT_QUIET] = STRINGID_ORCHID_CLUB_NEXT_QUIET,
     [MSG_CLUB_NEXT_DROP]  = STRINGID_ORCHID_CLUB_NEXT_DROP,
     [MSG_CLUB_CHEER]      = STRINGID_ORCHID_CLUB_CHEER,
+    [MSG_CLUB_DROP_HIT]   = STRINGID_ORCHID_CLUB_DROP_HIT,
     [MSG_SEASON_SPRING]   = STRINGID_ORCHID_SEASON_SPRING,
     [MSG_SEASON_SUMMER]   = STRINGID_ORCHID_SEASON_SUMMER,
     [MSG_SEASON_AUTUMN]   = STRINGID_ORCHID_SEASON_AUTUMN,
@@ -600,6 +603,17 @@ void OrchidBattle_Init(void)
     sState.healBattler = 0xFF;
     sState.lastPartyIndex[0] = sState.lastPartyIndex[1] = PARTY_SIZE;
     sState.kind = GetKind();
+    OrchidClubFx_Init(sState.kind == KIND_CLUB);
+}
+
+u32 OrchidBattle_GetRunBattle(void)
+{
+    return RunBattle();
+}
+
+u32 OrchidBattle_GetClubBeat(u32 turn)
+{
+    return OrchidBattle_GetBeat(RunBattle(), turn);
 }
 
 // Start of FIRST_TURN_EVENTS_TOTEM_BOOST, once: effects that need the Pokémon on the field.
@@ -710,6 +724,18 @@ static bool32 Announce(u32 msg)
     return TRUE;
 }
 
+// MOVEEND_ORCHID, once per move after its last hit: TRUE if a message script was called
+bool32 OrchidBattle_MoveEndMessage(u32 attacker, u32 move)
+{
+    if (sState.kind == KIND_CLUB && !gBattleStruct->unableToUseMove && IsLoudMove(move)
+     && CurrentBeat() == ORCHID_BEAT_DROP && HitAFoe(attacker))
+    {
+        OrchidClubFx_RequestFlash();
+        return Announce(MSG_CLUB_DROP_HIT);
+    }
+    return FALSE;
+}
+
 // End-of-turn messages, one per call; each step shows at most once a turn.
 enum
 {
@@ -744,6 +770,7 @@ static bool32 EndTurnStep(u32 step)
             if (sState.cheeredTurn == Turn()) // set during the turn that just ended
             {
                 PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff1, 2, gOrchidBattleResult.groove);
+                OrchidClubFx_Cheer();
                 return Announce(MSG_CLUB_CHEER);
             }
             break;
