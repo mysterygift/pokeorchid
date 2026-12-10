@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_garden.h"
 #include "orchid_spire.h"
 #include "config/save.h"
 #include "battle_pike.h"
@@ -1092,12 +1093,14 @@ static void ShowSafariBallsWindow(void)
 
         sSafariBallsWindowId = windowId;
         BlitBitmapRectToWindow(windowId, gOrchidStartChips_Gfx, 0, OSM_CHIP_SAFARI_Y, OSM_CHIP_SHEET_W, 128, 0, 0, 88, 32);
-        AddTextPrinterParameterized4(windowId, FONT_NARROW, OSM_SAFARI_TEXT_X, 0, 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW, sText_OrchidSafariBalls);
+        AddTextPrinterParameterized4(windowId, FONT_NARROW, OSM_SAFARI_TEXT_X, 0, 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW,
+                                     OrchidGarden_IsCatchPhase() ? COMPOUND_STRING("PARK BALLS") : sText_OrchidSafariBalls);
         ConvertIntToDecimalStringN(gStringVar1, gNumSafariBalls, STR_CONV_MODE_LEFT_ALIGN, 2);
         StringExpandPlaceholders(gStringVar4, sText_OrchidSafariStock);
         AddTextPrinterParameterized4(windowId, FONT_NORMAL, OSM_SAFARI_TEXT_X, 14, 0, 0, sOrchidTextColors, TEXT_SKIP_DRAW, gStringVar4);
         CopyWindowToVram(windowId, COPYWIN_FULL);
-        sOrchidSafariIconSpriteId = AddItemIconSprite(TAG_OSM_SAFARI_ICON, TAG_OSM_SAFARI_ICON, ITEM_SAFARI_BALL);
+        sOrchidSafariIconSpriteId = AddItemIconSprite(TAG_OSM_SAFARI_ICON, TAG_OSM_SAFARI_ICON,
+                                                      OrchidGarden_IsCatchPhase() ? ITEM_PARK_BALL : ITEM_SAFARI_BALL);
         if (sOrchidSafariIconSpriteId != MAX_SPRITES)
         {
             gSprites[sOrchidSafariIconSpriteId].x = OSM_SAFARI_ICON_X;

@@ -1765,6 +1765,7 @@ const u16 gOrchidHealthbar_Pal[] = INCGFX_U16("graphics/battle_interface/orchid_
 const u32 gOrchidHealthboxDoublesPlayer_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbox_doubles_player.png", ".4bpp", "-mwidth 8 -mheight 4");
 const u32 gOrchidHealthboxDoublesOpponent_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbox_doubles_opponent.png", ".4bpp", "-mwidth 8 -mheight 4");
 const u32 gOrchidHealthboxSafari_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbox_safari.png", ".4bpp", "-mwidth 8 -mheight 4");
+const u32 gOrchidHealthboxPark_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbox_park.png", ".4bpp", "-mwidth 8 -mheight 4"); // Orchid: Battle Garden
 const u32 gOrchidHealthbarDoublesPlayer_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbar_doubles_player.png", ".4bpp");
 const u32 gOrchidHealthbarDoublesOpponent_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_healthbar_doubles_opponent.png", ".4bpp");
 const u32 gOrchidBattleTray_Gfx[] = INCGFX_U32("graphics/battle_interface/orchid_tray.png", ".4bpp.smol");

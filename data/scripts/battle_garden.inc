@@ -29,18 +29,20 @@ BattleGarden_EventScript_Guide_1:
 # 22 "data/scripts/battle_garden.pory"
 	msgbox BattleGarden_EventScript_Guide_Text_3
 # 23 "data/scripts/battle_garden.pory"
-	closemessage
+	msgbox BattleGarden_EventScript_Guide_Text_4
 # 24 "data/scripts/battle_garden.pory"
-	callnative RemoveFollowingPokemon
+	closemessage
 # 25 "data/scripts/battle_garden.pory"
-	special SavePlayerParty
+	callnative RemoveFollowingPokemon
 # 26 "data/scripts/battle_garden.pory"
-	callnative OrchidGarden_StartRun
+	special SavePlayerParty
 # 27 "data/scripts/battle_garden.pory"
-	warp MAP_BATTLE_GARDEN_FIELD, 14, 20
+	callnative OrchidGarden_StartRun
 # 28 "data/scripts/battle_garden.pory"
-	waitstate
+	warp MAP_BATTLE_GARDEN_FIELD, 14, 20
 # 29 "data/scripts/battle_garden.pory"
+	waitstate
+# 30 "data/scripts/battle_garden.pory"
 	release
 	end
 
@@ -51,312 +53,312 @@ BattleGarden_EventScript_Guide_3:
 
 
 BattleGarden_EventScript_GuideCancel::
-# 34 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_GuideCancel_Text_0
 # 35 "data/scripts/battle_garden.pory"
+	msgbox BattleGarden_EventScript_GuideCancel_Text_0
+# 36 "data/scripts/battle_garden.pory"
 	release
 	end
 
 
 BattleGarden_EventScript_FieldOnTransition::
-# 42 "data/scripts/battle_garden.pory"
+# 43 "data/scripts/battle_garden.pory"
 	setflag FLAG_TEMP_HIDE_FOLLOWER
 	return
 
 
 BattleGarden_EventScript_FieldSign::
-# 46 "data/scripts/battle_garden.pory"
+# 47 "data/scripts/battle_garden.pory"
 	msgbox BattleGarden_EventScript_FieldSign_Text_0, MSGBOX_SIGN
 	return
 
 
 BattleGarden_EventScript_Gardener::
-# 50 "data/scripts/battle_garden.pory"
-	lock
 # 51 "data/scripts/battle_garden.pory"
-	faceplayer
+	lock
 # 52 "data/scripts/battle_garden.pory"
-	callnative OrchidGarden_GetCatchStatus
+	faceplayer
 # 53 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_Gardener_Text_0, MSGBOX_YESNO
+	callnative OrchidGarden_GetCatchStatus
 # 54 "data/scripts/battle_garden.pory"
+	msgbox BattleGarden_EventScript_Gardener_Text_0, MSGBOX_YESNO
+# 55 "data/scripts/battle_garden.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq BattleGarden_EventScript_Gardener_2
 BattleGarden_EventScript_Gardener_1:
-# 57 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_Gardener_Text_1
 # 58 "data/scripts/battle_garden.pory"
+	msgbox BattleGarden_EventScript_Gardener_Text_1
+# 59 "data/scripts/battle_garden.pory"
 	release
 	end
 
 BattleGarden_EventScript_Gardener_2:
-# 55 "data/scripts/battle_garden.pory"
+# 56 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_CatchOver
 	goto BattleGarden_EventScript_Gardener_1
 
 
 BattleGarden_EventScript_RetirePrompt::
-# 64 "data/scripts/battle_garden.pory"
-	lockall
 # 65 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_RetirePrompt_Text_0, MSGBOX_YESNO
+	lockall
 # 66 "data/scripts/battle_garden.pory"
+	msgbox BattleGarden_EventScript_RetirePrompt_Text_0, MSGBOX_YESNO
+# 67 "data/scripts/battle_garden.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq BattleGarden_EventScript_RetirePrompt_2
 BattleGarden_EventScript_RetirePrompt_1:
-# 69 "data/scripts/battle_garden.pory"
+# 70 "data/scripts/battle_garden.pory"
 	releaseall
 	end
 
 BattleGarden_EventScript_RetirePrompt_2:
-# 67 "data/scripts/battle_garden.pory"
+# 68 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_CatchOver
 	goto BattleGarden_EventScript_RetirePrompt_1
 
 
 BattleGarden_EventScript_CatchOver::
-# 75 "data/scripts/battle_garden.pory"
-	lockall
 # 76 "data/scripts/battle_garden.pory"
-	callnative OrchidGarden_EndCatchPhase
+	lockall
 # 77 "data/scripts/battle_garden.pory"
+	callnative OrchidGarden_EndCatchPhase
+# 78 "data/scripts/battle_garden.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq BattleGarden_EventScript_CatchOver_2
 BattleGarden_EventScript_CatchOver_1:
-# 81 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_CatchOver_Text_1
 # 82 "data/scripts/battle_garden.pory"
-	closemessage
+	msgbox BattleGarden_EventScript_CatchOver_Text_1
 # 83 "data/scripts/battle_garden.pory"
-	special HealPlayerParty
+	closemessage
 # 84 "data/scripts/battle_garden.pory"
-	warp MAP_BATTLE_GARDEN_COURT, 5, 5
+	special HealPlayerParty
 # 85 "data/scripts/battle_garden.pory"
-	waitstate
+	warp MAP_BATTLE_GARDEN_COURT, 5, 5
 # 86 "data/scripts/battle_garden.pory"
+	waitstate
+# 87 "data/scripts/battle_garden.pory"
 	releaseall
 	end
 
 BattleGarden_EventScript_CatchOver_2:
-# 78 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_CatchOver_Text_0
 # 79 "data/scripts/battle_garden.pory"
+	msgbox BattleGarden_EventScript_CatchOver_Text_0
+# 80 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_Leave
 	goto BattleGarden_EventScript_CatchOver_1
 
 
-# 92 "data/scripts/battle_garden.pory"
+# 93 "data/scripts/battle_garden.pory"
 BattleGarden_Movement_OpponentIn:
-# 93 "data/scripts/battle_garden.pory"
+# 94 "data/scripts/battle_garden.pory"
 	walk_down
-# 93 "data/scripts/battle_garden.pory"
+# 94 "data/scripts/battle_garden.pory"
 	walk_down
 	step_end
 
-# 96 "data/scripts/battle_garden.pory"
+# 97 "data/scripts/battle_garden.pory"
 BattleGarden_Movement_OpponentOut:
-# 97 "data/scripts/battle_garden.pory"
+# 98 "data/scripts/battle_garden.pory"
 	walk_up
-# 97 "data/scripts/battle_garden.pory"
+# 98 "data/scripts/battle_garden.pory"
 	walk_up
 	step_end
 
 BattleGarden_EventScript_CourtOnTransition::
-# 101 "data/scripts/battle_garden.pory"
-	setflag FLAG_TEMP_HIDE_FOLLOWER
 # 102 "data/scripts/battle_garden.pory"
+	setflag FLAG_TEMP_HIDE_FOLLOWER
+# 103 "data/scripts/battle_garden.pory"
 	setflag FLAG_TEMP_2
 	return
 
 
 BattleGarden_EventScript_Court::
-# 106 "data/scripts/battle_garden.pory"
-	lockall
 # 107 "data/scripts/battle_garden.pory"
-	setvar VAR_TEMP_0, 1
+	lockall
 # 108 "data/scripts/battle_garden.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	setvar VAR_TEMP_0, 1
 # 109 "data/scripts/battle_garden.pory"
-	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 # 110 "data/scripts/battle_garden.pory"
+	waitmovement 0
+# 111 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_NextBattle
 	return
 
 
 BattleGarden_EventScript_NextBattle::
-# 114 "data/scripts/battle_garden.pory"
-	callnative OrchidGarden_PrepareBattle
 # 115 "data/scripts/battle_garden.pory"
-	copyvar VAR_TEMP_1, VAR_RESULT
+	callnative OrchidGarden_PrepareBattle
 # 116 "data/scripts/battle_garden.pory"
+	copyvar VAR_TEMP_1, VAR_RESULT
+# 117 "data/scripts/battle_garden.pory"
 	compare VAR_TEMP_1, TRUE
 	goto_if_eq BattleGarden_EventScript_NextBattle_2
-# 119 "data/scripts/battle_garden.pory"
+# 120 "data/scripts/battle_garden.pory"
 	msgbox BattleGarden_EventScript_NextBattle_Text_1
 BattleGarden_EventScript_NextBattle_1:
-# 121 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_NextBattle_Text_2
 # 122 "data/scripts/battle_garden.pory"
-	closemessage
+	msgbox BattleGarden_EventScript_NextBattle_Text_2
 # 123 "data/scripts/battle_garden.pory"
-	clearflag FLAG_TEMP_2
+	closemessage
 # 124 "data/scripts/battle_garden.pory"
-	addobject LOCALID_GARDEN_OPPONENT
+	clearflag FLAG_TEMP_2
 # 125 "data/scripts/battle_garden.pory"
-	applymovement LOCALID_GARDEN_OPPONENT, BattleGarden_Movement_OpponentIn
+	addobject LOCALID_GARDEN_OPPONENT
 # 126 "data/scripts/battle_garden.pory"
-	waitmovement 0
+	applymovement LOCALID_GARDEN_OPPONENT, BattleGarden_Movement_OpponentIn
 # 127 "data/scripts/battle_garden.pory"
-	setobjectxyperm LOCALID_GARDEN_OPPONENT, 5, 3
+	waitmovement 0
 # 128 "data/scripts/battle_garden.pory"
+	setobjectxyperm LOCALID_GARDEN_OPPONENT, 5, 3
+# 129 "data/scripts/battle_garden.pory"
 	compare VAR_TEMP_1, TRUE
 	goto_if_eq BattleGarden_EventScript_NextBattle_6
-# 131 "data/scripts/battle_garden.pory"
-	tower_getopponentintro 0
 # 132 "data/scripts/battle_garden.pory"
+	tower_getopponentintro 0
+# 133 "data/scripts/battle_garden.pory"
 	msgbox gStringVar4, MSGBOX_DEFAULT
 BattleGarden_EventScript_NextBattle_5:
-# 134 "data/scripts/battle_garden.pory"
-	closemessage
 # 135 "data/scripts/battle_garden.pory"
-	dofacilitytrainerbattle FACILITY_BATTLE_TOWER
+	closemessage
 # 136 "data/scripts/battle_garden.pory"
-	waitstate
+	dofacilitytrainerbattle FACILITY_BATTLE_TOWER
 # 137 "data/scripts/battle_garden.pory"
-	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
+	waitstate
 # 138 "data/scripts/battle_garden.pory"
+	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
+# 139 "data/scripts/battle_garden.pory"
 	compare VAR_RESULT, B_OUTCOME_WON
 	goto_if_ne BattleGarden_EventScript_NextBattle_10
 BattleGarden_EventScript_NextBattle_9:
-# 141 "data/scripts/battle_garden.pory"
-	callnative OrchidGarden_WinBattle
 # 142 "data/scripts/battle_garden.pory"
-	copyvar VAR_TEMP_2, VAR_RESULT
+	callnative OrchidGarden_WinBattle
 # 143 "data/scripts/battle_garden.pory"
+	copyvar VAR_TEMP_2, VAR_RESULT
+# 144 "data/scripts/battle_garden.pory"
 	compare VAR_0x8005, TRUE
 	goto_if_eq BattleGarden_EventScript_NextBattle_13
 BattleGarden_EventScript_NextBattle_12:
-# 148 "data/scripts/battle_garden.pory"
-	applymovement LOCALID_GARDEN_OPPONENT, BattleGarden_Movement_OpponentOut
 # 149 "data/scripts/battle_garden.pory"
-	waitmovement 0
+	applymovement LOCALID_GARDEN_OPPONENT, BattleGarden_Movement_OpponentOut
 # 150 "data/scripts/battle_garden.pory"
-	removeobject LOCALID_GARDEN_OPPONENT
+	waitmovement 0
 # 151 "data/scripts/battle_garden.pory"
-	setobjectxyperm LOCALID_GARDEN_OPPONENT, 5, 1
+	removeobject LOCALID_GARDEN_OPPONENT
 # 152 "data/scripts/battle_garden.pory"
-	special HealPlayerParty
+	setobjectxyperm LOCALID_GARDEN_OPPONENT, 5, 1
 # 153 "data/scripts/battle_garden.pory"
+	special HealPlayerParty
+# 154 "data/scripts/battle_garden.pory"
 	compare VAR_TEMP_2, 2
 	goto_if_eq BattleGarden_EventScript_NextBattle_16
 BattleGarden_EventScript_NextBattle_15:
-# 162 "data/scripts/battle_garden.pory"
+# 163 "data/scripts/battle_garden.pory"
 	compare VAR_TEMP_2, 1
 	goto_if_eq BattleGarden_EventScript_NextBattle_19
 BattleGarden_EventScript_NextBattle_18:
-# 165 "data/scripts/battle_garden.pory"
+# 166 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_NextBattle
 	return
 
 BattleGarden_EventScript_NextBattle_2:
-# 117 "data/scripts/battle_garden.pory"
+# 118 "data/scripts/battle_garden.pory"
 	msgbox BattleGarden_EventScript_NextBattle_Text_0
 	goto BattleGarden_EventScript_NextBattle_1
 
 BattleGarden_EventScript_NextBattle_6:
-# 129 "data/scripts/battle_garden.pory"
+# 130 "data/scripts/battle_garden.pory"
 	msgbox BattleGarden_EventScript_NextBattle_Text_3
 	goto BattleGarden_EventScript_NextBattle_5
 
 BattleGarden_EventScript_NextBattle_10:
-# 139 "data/scripts/battle_garden.pory"
+# 140 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_Lost
 	goto BattleGarden_EventScript_NextBattle_9
 
 BattleGarden_EventScript_NextBattle_13:
-# 144 "data/scripts/battle_garden.pory"
-	playfanfare MUS_LEVEL_UP
 # 145 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_NextBattle_Text_4
+	playfanfare MUS_LEVEL_UP
 # 146 "data/scripts/battle_garden.pory"
+	msgbox BattleGarden_EventScript_NextBattle_Text_4
+# 147 "data/scripts/battle_garden.pory"
 	waitfanfare
 	goto BattleGarden_EventScript_NextBattle_12
 
 BattleGarden_EventScript_NextBattle_16:
-# 154 "data/scripts/battle_garden.pory"
-	callnative OrchidFacility_BufferStamp
 # 155 "data/scripts/battle_garden.pory"
-	frontier_givesymbol
+	callnative OrchidFacility_BufferStamp
 # 156 "data/scripts/battle_garden.pory"
-	playfanfare MUS_OBTAIN_SYMBOL
+	frontier_givesymbol
 # 157 "data/scripts/battle_garden.pory"
-	message BattleGarden_EventScript_NextBattle_Text_5
+	playfanfare MUS_OBTAIN_SYMBOL
 # 158 "data/scripts/battle_garden.pory"
-	waitmessage
+	message BattleGarden_EventScript_NextBattle_Text_5
 # 159 "data/scripts/battle_garden.pory"
-	waitfanfare
+	waitmessage
 # 160 "data/scripts/battle_garden.pory"
+	waitfanfare
+# 161 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_SetOver
 	goto BattleGarden_EventScript_NextBattle_15
 
 BattleGarden_EventScript_NextBattle_19:
-# 163 "data/scripts/battle_garden.pory"
+# 164 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_SetOver
 	goto BattleGarden_EventScript_NextBattle_18
 
 
 BattleGarden_EventScript_SetOver::
-# 169 "data/scripts/battle_garden.pory"
-	callnative OrchidGarden_GetSets
 # 170 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_SetOver_Text_0, MSGBOX_YESNO
+	callnative OrchidGarden_GetSets
 # 171 "data/scripts/battle_garden.pory"
+	msgbox BattleGarden_EventScript_SetOver_Text_0, MSGBOX_YESNO
+# 172 "data/scripts/battle_garden.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq BattleGarden_EventScript_SetOver_2
-# 180 "data/scripts/battle_garden.pory"
+# 181 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_Leave
 	return
 
 BattleGarden_EventScript_SetOver_2:
-# 172 "data/scripts/battle_garden.pory"
-	callnative OrchidGarden_StartCatchPhase
 # 173 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_SetOver_Text_1
+	callnative OrchidGarden_StartCatchPhase
 # 174 "data/scripts/battle_garden.pory"
-	closemessage
+	msgbox BattleGarden_EventScript_SetOver_Text_1
 # 175 "data/scripts/battle_garden.pory"
-	warp MAP_BATTLE_GARDEN_FIELD, 14, 20
+	closemessage
 # 176 "data/scripts/battle_garden.pory"
-	waitstate
+	warp MAP_BATTLE_GARDEN_FIELD, 14, 20
 # 177 "data/scripts/battle_garden.pory"
+	waitstate
+# 178 "data/scripts/battle_garden.pory"
 	releaseall
 	end
 
 
 BattleGarden_EventScript_Lost::
-# 184 "data/scripts/battle_garden.pory"
-	callnative OrchidGarden_GetSets
 # 185 "data/scripts/battle_garden.pory"
-	msgbox BattleGarden_EventScript_Lost_Text_0
+	callnative OrchidGarden_GetSets
 # 186 "data/scripts/battle_garden.pory"
+	msgbox BattleGarden_EventScript_Lost_Text_0
+# 187 "data/scripts/battle_garden.pory"
 	goto BattleGarden_EventScript_Leave
 	return
 
 
 BattleGarden_EventScript_Leave::
-# 190 "data/scripts/battle_garden.pory"
-	closemessage
 # 191 "data/scripts/battle_garden.pory"
-	callnative OrchidGarden_EndRun
+	closemessage
 # 192 "data/scripts/battle_garden.pory"
-	special LoadPlayerParty
+	callnative OrchidGarden_EndRun
 # 193 "data/scripts/battle_garden.pory"
-	special HealPlayerParty
+	special LoadPlayerParty
 # 194 "data/scripts/battle_garden.pory"
-	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 7
+	special HealPlayerParty
 # 195 "data/scripts/battle_garden.pory"
-	waitstate
+	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 7
 # 196 "data/scripts/battle_garden.pory"
+	waitstate
+# 197 "data/scripts/battle_garden.pory"
 	releaseall
 	end
 
@@ -365,7 +367,7 @@ BattleGarden_EventScript_Guide_Text_0:
 # 11 "data/scripts/battle_garden.pory"
 	.string "Welcome to the Battle Garden! Here you\n"
 	.string "leave your Pokémon with us and catch a\l"
-	.string "brand-new team with Safari Balls.$"
+	.string "brand-new team with Park Balls.$"
 
 BattleGarden_EventScript_Guide_Text_1:
 # 12 "data/scripts/battle_garden.pory"
@@ -380,90 +382,96 @@ BattleGarden_EventScript_Guide_Text_2:
 BattleGarden_EventScript_Guide_Text_3:
 # 22 "data/scripts/battle_garden.pory"
 	.string "We'll take good care of your Pokémon.\n"
-	.string "Here are 15 Safari Balls. You have 400\l"
-	.string "steps. Happy hunting!$"
+	.string "Here are 15 Park Balls, and you have 400\l"
+	.string "steps.$"
+
+BattleGarden_EventScript_Guide_Text_4:
+# 23 "data/scripts/battle_garden.pory"
+	.string "Park Balls catch far better than Safari\n"
+	.string "Balls. Get closer and the catch gets\l"
+	.string "surer, but they may run. Happy hunting!$"
 
 BattleGarden_EventScript_GuideCancel_Text_0:
-# 34 "data/scripts/battle_garden.pory"
+# 35 "data/scripts/battle_garden.pory"
 	.string "The garden will be in bloom whenever\n"
 	.string "you're ready.$"
 
 BattleGarden_EventScript_FieldSign_Text_0:
-# 46 "data/scripts/battle_garden.pory"
+# 47 "data/scripts/battle_garden.pory"
 	.string "BATTLE GARDEN\n"
 	.string "Outer beds: common blooms. Past the\l"
 	.string "hedge: rare blooms.$"
 
 BattleGarden_EventScript_Gardener_Text_0:
-# 53 "data/scripts/battle_garden.pory"
+# 54 "data/scripts/battle_garden.pory"
 	.string "You've caught {STR_VAR_1} so far,\n"
-	.string "with {STR_VAR_2} Safari Balls left.\l"
-	.string "Are you finished catching?$"
+	.string "with {STR_VAR_2} Park Balls left. Are\l"
+	.string "you finished catching?$"
 
 BattleGarden_EventScript_Gardener_Text_1:
-# 57 "data/scripts/battle_garden.pory"
+# 58 "data/scripts/battle_garden.pory"
 	.string "Take your time. The rarest blooms grow\n"
 	.string "past the hedge.$"
 
 BattleGarden_EventScript_RetirePrompt_Text_0:
-# 65 "data/scripts/battle_garden.pory"
+# 66 "data/scripts/battle_garden.pory"
 	.string "Stop catching and head to the court?$"
 
 BattleGarden_EventScript_CatchOver_Text_0:
-# 78 "data/scripts/battle_garden.pory"
+# 79 "data/scripts/battle_garden.pory"
 	.string "Catching's over, and you didn't catch a\n"
 	.string "thing... With no team, the garden\l"
 	.string "challenge ends here.$"
 
 BattleGarden_EventScript_CatchOver_Text_1:
-# 81 "data/scripts/battle_garden.pory"
+# 82 "data/scripts/battle_garden.pory"
 	.string "Catching's over! You caught\n"
 	.string "{STR_VAR_1}. Let's see how they do\l"
 	.string "on the court!$"
 
 BattleGarden_EventScript_NextBattle_Text_0:
-# 117 "data/scripts/battle_garden.pory"
+# 118 "data/scripts/battle_garden.pory"
 	.string "The Head Gardener steps onto the\n"
 	.string "court!$"
 
 BattleGarden_EventScript_NextBattle_Text_1:
-# 119 "data/scripts/battle_garden.pory"
+# 120 "data/scripts/battle_garden.pory"
 	.string "Set {STR_VAR_2}, battle\n"
 	.string "{STR_VAR_1} of 7!$"
 
 BattleGarden_EventScript_NextBattle_Text_2:
-# 121 "data/scripts/battle_garden.pory"
+# 122 "data/scripts/battle_garden.pory"
 	.string "The court is in {STR_VAR_3}.\n"
 	.string "In-season types hit harder, and the\l"
 	.string "seasons turn every two turns!$"
 
 BattleGarden_EventScript_NextBattle_Text_3:
-# 129 "data/scripts/battle_garden.pory"
+# 130 "data/scripts/battle_garden.pory"
 	.string "Head Gardener: Wild-caught and still\n"
 	.string "standing? Then let me show you a team\l"
 	.string "that was grown with care!$"
 
 BattleGarden_EventScript_NextBattle_Text_4:
-# 145 "data/scripts/battle_garden.pory"
+# 146 "data/scripts/battle_garden.pory"
 	.string "{STR_VAR_3}$"
 
 BattleGarden_EventScript_NextBattle_Text_5:
-# 157 "data/scripts/battle_garden.pory"
+# 158 "data/scripts/battle_garden.pory"
 	.string "{PLAYER}'s Pokétopia Pass got the\n"
 	.string "{STR_VAR_1}!$"
 
 BattleGarden_EventScript_SetOver_Text_0:
-# 170 "data/scripts/battle_garden.pory"
+# 171 "data/scripts/battle_garden.pory"
 	.string "Set cleared! Sets in a row:\n"
 	.string "{STR_VAR_1}. Catch a fresh team and\l"
 	.string "keep going?$"
 
 BattleGarden_EventScript_SetOver_Text_1:
-# 173 "data/scripts/battle_garden.pory"
+# 174 "data/scripts/battle_garden.pory"
 	.string "Your team goes back to the wild. Here\n"
-	.string "are 15 new Safari Balls!$"
+	.string "are 15 new Park Balls!$"
 
 BattleGarden_EventScript_Lost_Text_0:
-# 185 "data/scripts/battle_garden.pory"
+# 186 "data/scripts/battle_garden.pory"
 	.string "Your garden challenge is over. Sets\n"
 	.string "cleared: {STR_VAR_1}.$"

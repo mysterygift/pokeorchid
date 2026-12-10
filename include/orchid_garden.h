@@ -1,7 +1,14 @@
 #ifndef GUARD_ORCHID_GARDEN_H
 #define GUARD_ORCHID_GARDEN_H
 
-#define ORCHID_GARDEN_SAFARI_BALLS     15
+#define ORCHID_GARDEN_PARK_BALLS       15
+// Catching: every Pokémon starts at the same catch rate (factor 10 = rate 127, Safari max 20),
+// Park Balls are x4 and there is no missing-badge penalty. With the engine's four shake checks that
+// is about 78% a throw at full HP, and a sure catch after one Go Near. Pokémon start calm (5% a turn
+// to run, not 15%); each Go Near adds 20%.
+#define ORCHID_GARDEN_CATCH_FACTOR     10
+#define ORCHID_GARDEN_PARK_BALL_MULT   400
+#define ORCHID_GARDEN_ESCAPE_FACTOR    1
 #define ORCHID_GARDEN_STEPS            400
 #define ORCHID_GARDEN_BATTLES_PER_SET  7
 #define ORCHID_GARDEN_SILVER_BATTLE    21 // the Head Gardener ends set 3...
