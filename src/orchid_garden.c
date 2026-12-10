@@ -15,8 +15,10 @@
 #include "event_data.h"
 #include "event_scripts.h"
 #include "frontier_util.h"
+#include "orchid_battle.h"
 #include "orchid_facilities.h"
 #include "orchid_garden.h"
+#include "party_menu.h"
 #include "pokemon.h"
 #include "random.h"
 #include "safari_zone.h"
@@ -28,7 +30,11 @@
 enum
 {
     GARDEN_PHASE,
+    GARDEN_PETALS, // 6 bytes, by party slot: petals (low nibble), GARDEN_BLOOMED
 };
+
+#define GARDEN_PETALS_TO_BLOOM 3
+#define GARDEN_BLOOMED (1 << 7) // can't evolve: starts every battle +1 in its best stat
 
 enum
 {
@@ -158,6 +164,7 @@ void OrchidGarden_StartCatchPhase(void)
     ZeroPlayerPartyMons();
     gPartiesCount[B_TRAINER_PLAYER] = 0;
     gSaveBlock3Ptr->facilityRun.data[GARDEN_PHASE] = PHASE_CATCH;
+    memset(&gSaveBlock3Ptr->facilityRun.data[GARDEN_PETALS], 0, PARTY_SIZE);
     SetSafariZoneFlag();
     gNumSafariBalls = ORCHID_GARDEN_SAFARI_BALLS;
     gSafariZoneStepCounter = ORCHID_GARDEN_STEPS;
@@ -202,7 +209,92 @@ void OrchidGarden_PrepareBattle(void)
         SetBattleFacilityTrainerGfxId(TRAINER_BATTLE_PARAM.opponentA, 0);
     ConvertIntToDecimalStringN(gStringVar1, inSet + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
     ConvertIntToDecimalStringN(gStringVar2, CurrentSet() + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+    StringCopy(gStringVar3, OrchidBattle_GetSeasonName(OrchidBattle_GetSeason(battle, 0)));
     gSpecialVar_Result = TRAINER_BATTLE_PARAM.opponentA == TRAINER_FRONTIER_BRAIN;
+}
+
+// Bloom: the best stat of a bloomed Pokémon (its highest of Atk/Def/SpA/SpD/Spe)
+bool32 OrchidGarden_IsBloomed(u32 slot, u32 *stat)
+{
+    struct Pokemon *mon;
+    u32 s, best = 0;
+
+    if (slot >= PARTY_SIZE || !(gSaveBlock3Ptr->facilityRun.data[GARDEN_PETALS + slot] & GARDEN_BLOOMED))
+        return FALSE;
+    mon = &gParties[B_TRAINER_PLAYER][slot];
+    *stat = STAT_ATK;
+    for (s = STAT_ATK; s <= STAT_SPDEF; s++)
+    {
+        u32 value = GetMonData(mon, MON_DATA_ATK + (s - STAT_ATK));
+        if (value > best)
+        {
+            best = value;
+            *stat = s;
+        }
+    }
+    return TRUE;
+}
+
+static enum Species BloomTarget(enum Species species)
+{
+    const struct Evolution *evos = GetSpeciesEvolutions(species);
+    u32 i;
+
+    if (evos == NULL)
+        return SPECIES_NONE;
+    for (i = 0; evos[i].method != EVOLUTIONS_END; i++)
+    {
+        if (evos[i].targetSpecies != SPECIES_NONE && !gSpeciesInfo[evos[i].targetSpecies].isFrontierBanned)
+            return evos[i].targetSpecies;
+    }
+    return SPECIES_NONE;
+}
+
+// After a court win: petals from the battle; a Pokémon with 3 blooms (evolves, or goes into full
+// bloom if it can't). VAR_0x8005 = TRUE if one bloomed; STR_VAR_3 = what happened.
+static void AddPetals(void)
+{
+    u8 *petals = &gSaveBlock3Ptr->facilityRun.data[GARDEN_PETALS];
+    u32 slot;
+
+    gSpecialVar_0x8005 = FALSE;
+    for (slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES), target;
+        u32 count = min((petals[slot] & 0xF) + gOrchidBattleResult.petals[slot], 15);
+
+        if (species == SPECIES_NONE)
+            continue;
+        petals[slot] = (petals[slot] & GARDEN_BLOOMED) | count;
+        if (count < GARDEN_PETALS_TO_BLOOM || gSpecialVar_0x8005)
+            continue;
+        petals[slot] &= GARDEN_BLOOMED; // spend the petals
+        target = BloomTarget(species);
+        GetMonNickname(mon, gStringVar3);
+        if (target != SPECIES_NONE)
+        {
+            u32 hpLost = GetMonData(mon, MON_DATA_MAX_HP) - GetMonData(mon, MON_DATA_HP);
+            u32 hp;
+            StringAppend(gStringVar3, COMPOUND_STRING(" bloomed into "));
+            StringAppend(gStringVar3, GetSpeciesName(target));
+            StringAppend(gStringVar3, COMPOUND_STRING("!"));
+            SetMonData(mon, MON_DATA_SPECIES, &target);
+            CalculateMonStats(mon);
+            hp = GetMonData(mon, MON_DATA_MAX_HP) > hpLost ? GetMonData(mon, MON_DATA_MAX_HP) - hpLost : 1;
+            SetMonData(mon, MON_DATA_HP, &hp);
+        }
+        else if (!(petals[slot] & GARDEN_BLOOMED))
+        {
+            petals[slot] |= GARDEN_BLOOMED;
+            StringAppend(gStringVar3, COMPOUND_STRING(" is in full bloom! It starts\nevery battle stronger."));
+        }
+        else
+        {
+            continue;
+        }
+        gSpecialVar_0x8005 = TRUE;
+    }
 }
 
 // After a court win. VAR_RESULT = ORCHID_GARDEN_NEXT_BATTLE, _SET_OVER or _GIVE_SYMBOL.
@@ -213,6 +305,7 @@ void OrchidGarden_WinBattle(void)
     struct OrchidFacilityRun *run = &gSaveBlock3Ptr->facilityRun;
 
     run->progress++;
+    AddPetals();
     if (gSaveBlock2Ptr->frontier.pikeRecordStreaks[run->lvlMode] < CurrentSet())
         gSaveBlock2Ptr->frontier.pikeRecordStreaks[run->lvlMode] = CurrentSet();
     if (battle == ORCHID_GARDEN_SILVER_BATTLE && !FlagGet(FLAG_SYS_GARDEN_SILVER))

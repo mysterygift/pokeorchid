@@ -5,6 +5,7 @@
 #include "frontier_util.h"
 #include "load_save.h"
 #include "battle.h"
+#include "orchid_battle.h"
 #include "orchid_club.h"
 #include "orchid_facilities.h"
 #include "orchid_garden.h"
@@ -846,4 +847,236 @@ TEST("Orchid facilities: symbols are named as silver and gold Pokétopia Pass st
     FlagClear(FLAG_SYS_MARKET_GOLD);
     OrchidFacility_BufferStamp();
     EXPECT_EQ(StringCompare(gStringVar1, COMPOUND_STRING("silver Spice Stamp")), 0);
+}
+
+// ---------------------------------------------------------------- signature mechanics (PLAN.md §13)
+
+TEST("Orchid Club: loud moves boom on the beat and fall flat in a quiet bar")
+{
+    EXPECT_EQ(OrchidBattle_GetClubModifier(ORCHID_BEAT_LOUD, MOVE_HYPER_VOICE), UQ_4_12(1.5));
+    EXPECT_EQ(OrchidBattle_GetClubModifier(ORCHID_BEAT_QUIET, MOVE_HYPER_VOICE), UQ_4_12(0.5));
+    EXPECT_EQ(OrchidBattle_GetClubModifier(ORCHID_BEAT_DROP, MOVE_HYPER_VOICE), UQ_4_12(2.0));
+    EXPECT_EQ(OrchidBattle_GetClubModifier(ORCHID_BEAT_LOUD, MOVE_HYDRO_PUMP), UQ_4_12(1.5)); // 110 power
+    EXPECT_EQ(OrchidBattle_GetClubModifier(ORCHID_BEAT_LOUD, MOVE_TACKLE), UQ_4_12(1.0));
+    EXPECT_EQ(OrchidBattle_GetClubModifier(ORCHID_BEAT_DROP, MOVE_TACKLE), UQ_4_12(1.2));
+    EXPECT_EQ(OrchidBattle_GetGroovePoints(ORCHID_BEAT_LOUD, MOVE_BOOMBURST), 2);
+    EXPECT_EQ(OrchidBattle_GetGroovePoints(ORCHID_BEAT_DROP, MOVE_BOOMBURST), 3);
+    EXPECT_EQ(OrchidBattle_GetGroovePoints(ORCHID_BEAT_QUIET, MOVE_BOOMBURST), -1);
+    EXPECT_EQ(OrchidBattle_GetGroovePoints(ORCHID_BEAT_QUIET, MOVE_SWORDS_DANCE), 2);
+    EXPECT_EQ(OrchidBattle_GetGroovePoints(ORCHID_BEAT_LOUD, MOVE_SWORDS_DANCE), 0);
+}
+
+TEST("Orchid Club: the warm-up never drops the beat, and every bar has a loud turn")
+{
+    u32 seed, battle, turn, loud;
+
+    for (seed = 1; seed < 40; seed++)
+    {
+        OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, FRONTIER_LVL_50);
+        gSaveBlock3Ptr->facilityRun.seed = seed * 7919;
+        for (battle = 1; battle <= 2; battle++)
+        {
+            for (turn = 0, loud = 0; turn < ORCHID_BEATS_PER_BAR; turn++)
+            {
+                EXPECT_NE(OrchidBattle_GetBeat(battle, turn), ORCHID_BEAT_DROP);
+                loud += OrchidBattle_GetBeat(battle, turn) == ORCHID_BEAT_LOUD;
+                EXPECT_EQ(OrchidBattle_GetBeat(battle, turn), OrchidBattle_GetBeat(battle, turn + ORCHID_BEATS_PER_BAR));
+            }
+            EXPECT_GT(loud, 0);
+        }
+    }
+}
+
+TEST("Orchid Club: only music Pokémon get in, and nobody keeps Soundproof")
+{
+    EXPECT(OrchidClub_IsSpeciesAllowed(SPECIES_EXPLOUD));
+    EXPECT(OrchidClub_IsSpeciesAllowed(SPECIES_TOXTRICITY_LOW_KEY));
+    EXPECT(OrchidClub_IsSpeciesAllowed(SPECIES_ORICORIO_POM_POM));
+    EXPECT(!OrchidClub_IsSpeciesAllowed(SPECIES_PIKACHU));
+    EXPECT(!OrchidClub_IsSpeciesAllowed(SPECIES_GARCHOMP));
+
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_EXPLOUD, 50, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_ABILITY_NUM, &(u32){0});
+    EXPECT_EQ(GetMonAbility(&gParties[B_TRAINER_PLAYER][0]), ABILITY_SOUNDPROOF);
+    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_50;
+    OrchidClub_StartRun();
+    EXPECT_NE(GetMonAbility(&gParties[B_TRAINER_PLAYER][0]), ABILITY_SOUNDPROOF);
+}
+
+TEST("Orchid Club: a groovy battle gets the crowd's request next")
+{
+    OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, FRONTIER_LVL_50);
+    gOrchidBattleResult.groove = 7;
+    OrchidClub_WinBattle();
+    EXPECT_EQ(gSpecialVar_0x8005, 7);
+    OrchidClub_SpinVibe();
+    EXPECT_EQ(gSpecialVar_0x8005, TRUE);
+    gOrchidBattleResult.groove = 2;
+    OrchidClub_WinBattle();
+    OrchidClub_SpinVibe();
+    EXPECT_EQ(gSpecialVar_0x8005, FALSE);
+}
+
+TEST("Orchid Garden: seasons turn every two turns, boosting three types and withering one")
+{
+    u32 battle, turn;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);
+    for (battle = 1; battle < 8; battle++)
+    {
+        for (turn = 0; turn < 12; turn += ORCHID_SEASON_TURNS)
+        {
+            EXPECT_EQ(OrchidBattle_GetSeason(battle, turn), OrchidBattle_GetSeason(battle, turn + 1));
+            EXPECT_EQ(OrchidBattle_GetSeason(battle, turn + ORCHID_SEASON_TURNS), (OrchidBattle_GetSeason(battle, turn) + 1) % ORCHID_SEASON_COUNT);
+        }
+    }
+    EXPECT_EQ(OrchidBattle_GetSeasonModifier(ORCHID_SEASON_SPRING, TYPE_GRASS), UQ_4_12(1.3));
+    EXPECT_EQ(OrchidBattle_GetSeasonModifier(ORCHID_SEASON_SPRING, TYPE_ICE), UQ_4_12(0.7));
+    EXPECT_EQ(OrchidBattle_GetSeasonModifier(ORCHID_SEASON_WINTER, TYPE_ICE), UQ_4_12(1.3));
+    EXPECT_EQ(OrchidBattle_GetSeasonModifier(ORCHID_SEASON_SUMMER, TYPE_NORMAL), UQ_4_12(1.0));
+}
+
+TEST("Orchid Garden: three petals make a Pokémon bloom: evolve, or full bloom if it can't")
+{
+    u32 stat;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);
+    OrchidGarden_StartCatchPhase();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_GASTLY, 50, 0, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&gParties[B_TRAINER_PLAYER][1], SPECIES_GENGAR, 50, 0, OTID_STRUCT_PLAYER_ID);
+    CalculateMonStats(&gParties[B_TRAINER_PLAYER][1]);
+    CalculatePlayerPartyCount();
+    memset(&gOrchidBattleResult, 0, sizeof(gOrchidBattleResult));
+    gOrchidBattleResult.petals[0] = 2;
+    OrchidGarden_WinBattle();
+    EXPECT_EQ(gSpecialVar_0x8005, FALSE);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_GASTLY);
+    gOrchidBattleResult.petals[0] = 1;
+    OrchidGarden_WinBattle();
+    EXPECT_EQ(gSpecialVar_0x8005, TRUE);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_HAUNTER);
+    gOrchidBattleResult.petals[0] = 0;
+    gOrchidBattleResult.petals[1] = 3;
+    EXPECT(!OrchidGarden_IsBloomed(1, &stat));
+    OrchidGarden_WinBattle();
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES), SPECIES_GENGAR);
+    EXPECT(OrchidGarden_IsBloomed(1, &stat));
+    EXPECT_EQ(stat, STAT_SPATK);
+}
+
+TEST("Orchid Dungeon: the torch burns out sooner deeper down, later with the Lantern")
+{
+    EXPECT_EQ(OrchidBattle_GetTorchTurns(1, FALSE), 5);
+    EXPECT_EQ(OrchidBattle_GetTorchTurns(15, FALSE), 4);
+    EXPECT_EQ(OrchidBattle_GetTorchTurns(30, FALSE), 3);
+    EXPECT_EQ(OrchidBattle_GetTorchTurns(30, TRUE), 6);
+}
+
+TEST("Orchid Dungeon: the Brave Charm saves one Pokémon a floor")
+{
+    OrchidDungeon_StartRun();
+    EXPECT(!OrchidDungeon_UseBraveCharm());
+    gSpecialVar_Result = RELIC_BRAVE;
+    OrchidDungeon_TakeRelic();
+    EXPECT(OrchidDungeon_UseBraveCharm());
+    EXPECT(!OrchidDungeon_UseBraveCharm());
+    OrchidDungeon_NextFloor();
+    EXPECT(OrchidDungeon_UseBraveCharm());
+}
+
+TEST("Orchid Market: customer calls match their moves and lean to the stall's own")
+{
+    u32 turn, own = 0;
+
+    EXPECT(OrchidBattle_MoveFillsCall(MOVE_FLAMETHROWER, ORCHID_CALL_SPICY));
+    EXPECT(OrchidBattle_MoveFillsCall(MOVE_EARTHQUAKE, ORCHID_CALL_HEARTY));
+    EXPECT(OrchidBattle_MoveFillsCall(MOVE_EARTHQUAKE, ORCHID_CALL_EARTHY));
+    EXPECT(!OrchidBattle_MoveFillsCall(MOVE_TACKLE, ORCHID_CALL_HEARTY));
+    EXPECT(OrchidBattle_MoveFillsCall(MOVE_SWORDS_DANCE, ORCHID_CALL_LIGHT));
+    EXPECT(!OrchidBattle_MoveFillsCall(MOVE_SURF, ORCHID_CALL_COLD));
+    StartMarketTest();
+    for (turn = 0; turn < 40; turn++)
+    {
+        u32 call = OrchidBattle_GetCall(1, STALL_FISHMONGER, turn);
+        EXPECT_LT(call, ORCHID_CALL_COUNT);
+        own += (call == ORCHID_CALL_SEA || call == ORCHID_CALL_COLD);
+    }
+    EXPECT_GT(own, 20);
+    OrchidMarket_EndRun();
+}
+
+TEST("Orchid Market: filling two calls adds a star to the ingredient")
+{
+    u32 stall, set = 0;
+
+    StartMarketTest();
+    for (stall = 0; stall < ORCHID_MARKET_STALLS && OrchidMarket_IsStallTough(set, stall); stall++)
+        ;
+    gSpecialVar_0x8004 = stall;
+    OrchidMarket_PrepareStallBattle();
+    gBattleResults.battleTurnCounter = 10;
+    memset(&gOrchidBattleResult, 0, sizeof(gOrchidBattleResult));
+    gOrchidBattleResult.callsFilled = ORCHID_CALLS_FOR_STAR;
+    OrchidMarket_WinBattle();
+    EXPECT_EQ(OrchidMarket_GetBasketStars(0), 3); // easy 1 + no faints 1 + calls 1
+    EXPECT(!OrchidMarket_IsBasketFresh(0));
+    gSpecialVar_0x8004 = (stall + 1) % ORCHID_MARKET_STALLS;
+    OrchidMarket_PrepareStallBattle();
+    gOrchidBattleResult.callsFilled = ORCHID_CALLS_FOR_FRESH;
+    OrchidMarket_WinBattle();
+    EXPECT(OrchidMarket_IsBasketFresh(1));
+    OrchidMarket_EndRun();
+}
+
+TEST("Orchid Factory: each set sanctions Terastal or Dynamax, and both come up")
+{
+    u32 set, tera = 0, dynamax = 0;
+
+    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_50;
+    for (set = 0; set < 12; set++)
+    {
+        u32 gimmick = OrchidBattle_GetSanctionedGimmick(set);
+        EXPECT(gimmick == GIMMICK_TERA || gimmick == GIMMICK_DYNAMAX);
+        EXPECT_EQ(gimmick, OrchidBattle_GetSanctionedGimmick(set));
+        tera += gimmick == GIMMICK_TERA;
+        dynamax += gimmick == GIMMICK_DYNAMAX;
+    }
+    EXPECT_GT(tera, 0);
+    EXPECT_GT(dynamax, 0);
+}
+
+TEST("Orchid Spire: guards set trials, cleared trials earn tokens, tokens buy boons until the next Rest floor")
+{
+    u32 floor;
+
+    OrchidFacility_StartRun(ORCHID_FACILITY_SPIRE, FRONTIER_LVL_50);
+    for (floor = 1; floor <= 100; floor++)
+    {
+        u32 trial = OrchidSpire_GetFloorTrial(floor);
+        if (floor % 10 == 0 || floor == 100)
+            EXPECT_EQ(trial, ORCHID_TRIAL_NONE);
+        else
+            EXPECT(trial > ORCHID_TRIAL_NONE && trial < ORCHID_TRIAL_COUNT);
+    }
+    memset(&gOrchidBattleResult, 0, sizeof(gOrchidBattleResult));
+    OrchidSpire_ScoreTrial();
+    EXPECT_EQ(gSpecialVar_0x8005, 1);
+    gOrchidBattleResult.trialFailed = TRUE;
+    OrchidSpire_ScoreTrial();
+    EXPECT_EQ(gSpecialVar_0x8005, 2);
+    EXPECT_EQ(OrchidSpire_GetTokens(), 1);
+    gSpecialVar_Result = SPIRE_BOON_FOOTING;
+    OrchidSpire_BuyBoon();
+    EXPECT_EQ(gSpecialVar_Result, FALSE); // costs 2
+    gOrchidBattleResult.trialFailed = FALSE;
+    OrchidSpire_ScoreTrial();
+    gSpecialVar_Result = SPIRE_BOON_FOOTING;
+    OrchidSpire_BuyBoon();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT(OrchidSpire_HasBoon(SPIRE_BOON_FOOTING));
+    EXPECT_EQ(OrchidSpire_GetTokens(), 0);
+    gSaveBlock3Ptr->facilityRun.progress = 9;
+    OrchidSpire_EnterRestFloor();
+    EXPECT(!OrchidSpire_HasBoon(SPIRE_BOON_FOOTING));
 }

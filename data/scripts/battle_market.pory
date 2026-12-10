@@ -9,6 +9,8 @@ script BattleMarket_EventScript_Guide {
     faceplayer
     msgbox(format("Welcome to the Battle Market! Battle the stall-holders for ingredients, cook the curry on the order ticket and serve it to a very hungry diner."))
     msgbox(format("You'll use your own Pokémon, all of them, in Double Battles. Your team only heals at the start of each service, so pace yourself!"))
+    msgbox(format("Every turn, the stall's customer calls out an order, like something spicy for a Fire move. Fill two calls and your ingredient gets an extra star!"))
+    msgbox(format("And mind your Pokémon's tastes. A snack in a flavour they love works even better, but one they hate just confuses them."))
     getpartysize
     if (var(VAR_RESULT) < 2) {
         msgbox(format("Double Battles need at least two Pokémon. Come back with a bigger team!"))
@@ -94,7 +96,7 @@ script BattleMarket_EventScript_Stall {
         end
     }
     callnative(OrchidMarket_PrepareStallBattle)
-    msgbox(format("Then show me what you've got!"))
+    msgbox(format("Then show me what you've got! My first customer wants {STR_VAR_2}."))
     closemessage
     dofacilitytrainerbattle(FACILITY_BATTLE_TOWER)
     waitstate
@@ -272,6 +274,7 @@ script BattleMarket_EventScript_Serve {
     } else {
         msgbox(format("A Food Critic takes a seat. Time to serve!"))
     }
+    msgbox(format("Fill the diner's cravings to refresh your team. First up: {STR_VAR_2}."))
     closemessage
     clearflag(FLAG_TEMP_2)
     addobject(LOCALID_MARKET_DINER)

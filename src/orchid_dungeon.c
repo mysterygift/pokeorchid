@@ -45,6 +45,7 @@ enum
 // DUNGEON_FLOOR_FLAGS, cleared on every new floor
 #define FLOOR_GUARDIAN_BEATEN  (1 << 0)
 #define FLOOR_NURSE_USED       (1 << 1)
+#define FLOOR_BRAVE_USED       (1 << 6) // after the shop-sold bits
 #define FLOOR_SOLD_SHIFT       2   // 4 bits: shop slots sold
 
 #define DUNGEON_KEY_RELIC    0x4452 // 'DR'
@@ -79,6 +80,9 @@ static const struct DungeonRelic sRelics[RELIC_COUNT] =
     [RELIC_AMULET]  = {COMPOUND_STRING("Purity Amulet"),   COMPOUND_STRING("Curses can't give your\nPokémon status conditions.")},
     [RELIC_PHOENIX] = {COMPOUND_STRING("Phoenix Plume"),   COMPOUND_STRING("Fainted Pokémon get back up\nwith some HP on each floor.")},
     [RELIC_VIGOR]   = {COMPOUND_STRING("Vigor Root"),      COMPOUND_STRING("Your team heals a little\non every new floor.")},
+    [RELIC_SCOPE]   = {COMPOUND_STRING("Scope Charm"),     COMPOUND_STRING("Your Pokémon start every\nbattle focused for crits.")},
+    [RELIC_SHELL]   = {COMPOUND_STRING("Shell Chime"),     COMPOUND_STRING("Your Pokémon heal 1/8 of\nthe damage they deal.")},
+    [RELIC_BRAVE]   = {COMPOUND_STRING("Brave Charm"),     COMPOUND_STRING("Once a floor, a Pokémon\nhangs on after a KO.")},
 };
 
 // Stat relics, in the order of their stats
@@ -713,4 +717,13 @@ void OrchidDungeon_BuyShopOffer(void)
     SetCoins(OrchidDungeon_GetCoins() - price);
     Data()[DUNGEON_FLOOR_FLAGS] |= 1 << (FLOOR_SOLD_SHIFT + slot);
     gSpecialVar_Result = ORCHID_DUNGEON_BOUGHT;
+}
+
+// Brave Charm: TRUE the first time a Pokémon would faint on this floor (it hangs on with 1 HP)
+bool32 OrchidDungeon_UseBraveCharm(void)
+{
+    if (!OrchidDungeon_HasRelic(RELIC_BRAVE) || (Data()[DUNGEON_FLOOR_FLAGS] & FLOOR_BRAVE_USED))
+        return FALSE;
+    Data()[DUNGEON_FLOOR_FLAGS] |= FLOOR_BRAVE_USED;
+    return TRUE;
 }

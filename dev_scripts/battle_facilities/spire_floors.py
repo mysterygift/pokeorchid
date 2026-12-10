@@ -119,6 +119,15 @@ FLOORS = {
     ],
 }
 
+# The battle field on each floor (PLAN.md §13, Spire altitude): the puzzle sets the field.
+# SPIRE_FIELD_* in include/orchid_spire.h.
+FIELDS = {
+    "Floor01": "SPIRE_FIELD_PSYCHIC",   # bars: the floor hums with psychic energy
+    "Floor02": "SPIRE_FIELD_TAILWIND",  # slide arrows: the draft carries the guard
+    "Floor03": "SPIRE_FIELD_TRICK_ROOM",  # pads: space is twisted
+    "Floor04": "SPIRE_FIELD_MIXED",     # bars, arrows and pads: one of the three, seeded per floor
+}
+
 # Trainer Hill metatiles (secondary ids, +0x200 in the map)
 M_WALL_HI, M_WALL_LO, M_VOID = 0x201, 0x209, 0x208
 M_DOOR_FRAME = ((0x210, 0x211, 0x212), (0x218, 0x219, 0x21A))
@@ -409,6 +418,10 @@ def main():
         f.write("static const u16 sSpireFloorMaps[] =\n{\n")
         for name in FLOORS:
             f.write(f"    {map_id(name)},\n")
+        f.write("};\n\n")
+        f.write("static const u8 sSpireFloorFields[] =\n{\n")
+        for name in FLOORS:
+            f.write(f"    {FIELDS[name]},\n")
         f.write("};\n")
     print(f"wrote {len(built)} maps")
 

@@ -20,6 +20,7 @@ enum OrchidClubTier
 #define ORCHID_CLUB_GIVE_SYMBOL   2
 
 bool32 OrchidClub_IsActive(void);
+bool32 OrchidClub_IsSpeciesAllowed(u32 species);
 u32 OrchidClub_GetTier(u32 battle);
 u32 OrchidClub_GetVibe(u32 battle);
 u32 OrchidClub_GetVibeCount(void);
@@ -32,6 +33,7 @@ bool32 OrchidClub_ApplyVibe(u32 vibe);
 void OrchidClub_StartRun(void);
 void OrchidClub_PrepareBattle(void);
 void OrchidClub_SpinVibe(void);
+void OrchidClub_BufferTrack(void);
 void OrchidClub_WinBattle(void);
 void OrchidClub_GetStreak(void);
 void OrchidClub_EndRun(void);

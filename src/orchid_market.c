@@ -17,6 +17,7 @@
 #include "event_data.h"
 #include "frontier_util.h"
 #include "orchid_facilities.h"
+#include "orchid_battle.h"
 #include "orchid_market.h"
 #include "pokemon.h"
 #include "random.h"
@@ -432,14 +433,22 @@ static u32 CountStanding(void)
     return n;
 }
 
+static EWRAM_DATA u8 sSnackFlavor = 0; // the snack eaten for the coming battle + 1, for taste (0 = none)
+
 static void QueueSnack(void)
 {
     u32 snack = Data()[MKT_SNACK];
-    u32 battler;
+    u32 battler, f;
 
     memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts));
+    sSnackFlavor = 0;
     if (snack == 0)
         return;
+    for (f = 0; f < MKT_FLAVOR_COUNT; f++)
+    {
+        if (sFlavorStats[f] == (snack & 0xF) - 1)
+            sSnackFlavor = f + 1;
+    }
     for (battler = B_POSITION_PLAYER_LEFT; battler <= B_POSITION_PLAYER_RIGHT; battler += 2)
     {
         gQueuedStatBoosts[battler].stats |= 1 << ((snack & 0xF) - 1);
@@ -523,7 +532,40 @@ void OrchidMarket_BufferStall(void)
     StringCopy(gStringVar3, sStalls[stall].name);
 }
 
-// VAR_0x8004 = stall
+// ---- battle-side helpers (src/orchid_battle.c) ----
+
+// The stall being battled, or ORCHID_MARKET_STALLS at the serving
+u32 OrchidMarket_GetCallStall(void)
+{
+    if (IsServingBattle() || Data()[MKT_STALL] == 0)
+        return ORCHID_MARKET_STALLS;
+    return Data()[MKT_STALL] - 1;
+}
+
+u32 OrchidMarket_GetFlavorStat(u32 flavor)
+{
+    return sFlavorStats[flavor < MKT_FLAVOR_COUNT ? flavor : 0];
+}
+
+u32 OrchidMarket_TakeSnackFlavor(void)
+{
+    u32 flavor = sSnackFlavor ? sSnackFlavor - 1 : MKT_FLAVOR_COUNT;
+    sSnackFlavor = 0;
+    return flavor;
+}
+
+// The served dish tastes of the order's flavour; MKT_FLAVOR_COUNT if it isn't the serving
+u32 OrchidMarket_GetDishFlavor(void)
+{
+    struct OrchidMarketOrder order;
+
+    if (!IsServingBattle())
+        return MKT_FLAVOR_COUNT;
+    OrchidMarket_GetOrder(OrchidMarket_GetSet(), &order);
+    return order.flavor;
+}
+
+// VAR_0x8004 = stall. STR_VAR_2 = the first customer's call.
 void OrchidMarket_PrepareStallBattle(void)
 {
     Data()[MKT_STALL] = gSpecialVar_0x8004 + 1;
@@ -531,6 +573,7 @@ void OrchidMarket_PrepareStallBattle(void)
     TRAINER_BATTLE_PARAM.opponentA = OrchidMarket_GetOpponent(Progress() + 1);
     SetBattleFacilityTrainerGfxId(TRAINER_BATTLE_PARAM.opponentA, 0);
     QueueSnack();
+    StringCopy(gStringVar2, OrchidBattle_GetCallName(OrchidBattle_GetCall(Progress() + 1, gSpecialVar_0x8004, 0)));
 }
 
 // After a won battle. Stall battles: the ingredient goes in the basket (STR_VAR_1 = it).
@@ -553,7 +596,11 @@ void OrchidMarket_WinBattle(void)
         u32 stall = Data()[MKT_STALL] - 1;
         u32 set = (battle - 1) / ORCHID_MARKET_BATTLES_PER_SET;
         u32 stars = (OrchidMarket_IsStallTough(set, stall) ? 2 : 1) + (CountStanding() >= Data()[MKT_ALIVE_BEFORE] ? 1 : 0);
-        bool32 fresh = gBattleResults.battleTurnCounter < ORCHID_MARKET_FRESH_TURNS;
+        bool32 fresh = gBattleResults.battleTurnCounter < ORCHID_MARKET_FRESH_TURNS
+                    || gOrchidBattleResult.callsFilled >= ORCHID_CALLS_FOR_FRESH;
+
+        if (gOrchidBattleResult.callsFilled >= ORCHID_CALLS_FOR_STAR)
+            stars = min(stars + 1, 3); // the customers loved it
         u32 ingredient = OrchidMarket_GetStallOffer(set, stall);
 
         Data()[MKT_VISITED] |= 1 << stall;
@@ -673,6 +720,7 @@ void OrchidMarket_PrepareServing(void)
     TRAINER_BATTLE_PARAM.opponentA = OrchidMarket_GetOpponent(Progress() + 1);
     SetBattleFacilityTrainerGfxId(TRAINER_BATTLE_PARAM.opponentA, 0);
     QueueSnack();
+    StringCopy(gStringVar2, OrchidBattle_GetCallName(OrchidBattle_GetCall(Progress() + 1, ORCHID_MARKET_STALLS, 0)));
     switch (grade)
     {
     case GRADE_S:

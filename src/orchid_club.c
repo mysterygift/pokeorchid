@@ -13,6 +13,7 @@
 #include "event_data.h"
 #include "frontier_util.h"
 #include "orchid_club.h"
+#include "orchid_battle.h"
 #include "orchid_facilities.h"
 #include "pokemon.h"
 #include "string_util.h"
@@ -99,6 +100,62 @@ static const u8 *const sNightHours[ORCHID_CLUB_BATTLES_PER_NIGHT] =
     COMPOUND_STRING("2 AM"),
     COMPOUND_STRING("3 AM"),
 };
+
+// The Club only lets in music, sound and dance Pokémon (any form of these species)
+static const u16 sClubSpecies[] =
+{
+    SPECIES_IGGLYBUFF, SPECIES_JIGGLYPUFF, SPECIES_WIGGLYTUFF, SPECIES_WHISMUR, SPECIES_LOUDRED,
+    SPECIES_EXPLOUD, SPECIES_KRICKETOT, SPECIES_KRICKETUNE, SPECIES_CHATOT, SPECIES_SWABLU,
+    SPECIES_ALTARIA, SPECIES_CHINGLING, SPECIES_CHIMECHO, SPECIES_NOIBAT, SPECIES_NOIVERN,
+    SPECIES_TOXEL, SPECIES_TOXTRICITY, SPECIES_POPPLIO, SPECIES_BRIONNE, SPECIES_PRIMARINA,
+    SPECIES_JANGMO_O, SPECIES_HAKAMO_O, SPECIES_KOMMO_O, SPECIES_GROOKEY, SPECIES_THWACKEY,
+    SPECIES_RILLABOOM, SPECIES_LAPRAS, SPECIES_POLIWAG, SPECIES_POLIWHIRL, SPECIES_POLITOED,
+    SPECIES_SMOOCHUM, SPECIES_JYNX, SPECIES_GASTLY, SPECIES_HAUNTER, SPECIES_GENGAR, SPECIES_DRAMPA,
+    SPECIES_SYLVEON, SPECIES_AUDINO, SPECIES_PIKIPEK, SPECIES_TRUMBEAK, SPECIES_TOUCANNON,
+    SPECIES_SQUAWKABILLY, SPECIES_FUECOCO, SPECIES_CROCALOR, SPECIES_SKELEDIRGE, SPECIES_ODDISH,
+    SPECIES_GLOOM, SPECIES_BELLOSSOM, SPECIES_TYROGUE, SPECIES_HITMONTOP, SPECIES_SPINDA, SPECIES_LOTAD,
+    SPECIES_LOMBRE, SPECIES_LUDICOLO, SPECIES_ORICORIO, SPECIES_VOLBEAT, SPECIES_ILLUMISE,
+    SPECIES_PETILIL, SPECIES_LILLIGANT, SPECIES_LARVESTA, SPECIES_VOLCARONA, SPECIES_MARACTUS,
+    SPECIES_QUAXLY, SPECIES_QUAXWELL, SPECIES_QUAQUAVAL, SPECIES_MELOETTA, SPECIES_ZUBAT,
+    SPECIES_GOLBAT, SPECIES_CROBAT,
+};
+
+bool32 OrchidClub_IsSpeciesAllowed(u32 species)
+{
+    u32 i, base = GET_BASE_SPECIES_ID(species);
+
+    for (i = 0; i < ARRAY_COUNT(sClubSpecies); i++)
+    {
+        if (sClubSpecies[i] == base || sClubSpecies[i] == species)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Nobody on the dance floor has Soundproof: a Pokémon with it uses its other ability instead
+static void SwapSoundproof(struct Pokemon *mon)
+{
+    u32 species = GetMonData(mon, MON_DATA_SPECIES), num;
+
+    if (species == SPECIES_NONE || GetMonAbility(mon) != ABILITY_SOUNDPROOF)
+        return;
+    for (num = 0; num < NUM_ABILITY_SLOTS; num++)
+    {
+        enum Ability ability = GetAbilityBySpecies(species, num);
+        if (ability != ABILITY_NONE && ability != ABILITY_SOUNDPROOF)
+        {
+            SetMonData(mon, MON_DATA_ABILITY_NUM, &num);
+            return;
+        }
+    }
+}
+
+// run.data
+enum
+{
+    CLUB_FAVOUR, // the crowd loved your last battle: the DJ plays your request
+};
+#define CLUB_GROOVE_FOR_FAVOUR 6
 
 static u32 NextBattle(void)
 {
@@ -227,6 +284,7 @@ void OrchidClub_FillOpponentParty(u32 monCount)
             continue;
         chosen[n] = mon - gOrchidClubMons;
         CreateFacilityMon(mon, level, MAX_PER_STAT_IVS, otId, 0, &gParties[B_TRAINER_OPPONENT_A][n]);
+        SwapSoundproof(&gParties[B_TRAINER_OPPONENT_A][n]);
         n++;
     }
 }
@@ -235,7 +293,11 @@ void OrchidClub_FillOpponentParty(u32 monCount)
 
 void OrchidClub_StartRun(void)
 {
+    u32 i;
+
     OrchidFacility_StartRun(ORCHID_FACILITY_CLUB, gSaveBlock2Ptr->frontier.lvlMode);
+    for (i = 0; i < PARTY_SIZE; i++)
+        SwapSoundproof(&gParties[B_TRAINER_PLAYER][i]); // the real party comes back from the save
     VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_ARENA);
     VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
     gSaveBlock2Ptr->frontier.curChallengeBattleNum = 0;
@@ -262,10 +324,40 @@ void OrchidClub_PrepareBattle(void)
     gSpecialVar_Result = TRAINER_BATTLE_PARAM.opponentA == TRAINER_FRONTIER_BRAIN;
 }
 
-// STR_VAR_3 = track name, STR_VAR_2 = what it does
+// A request from the crowd: the strongest vibe up to the night's tier that only helps you
+static u32 GetRequestVibe(u32 battle)
+{
+    u32 tier = OrchidClub_GetTier(battle), i, stat, best = 0, choices = 0;
+    u8 list[ARRAY_COUNT(sClubVibes)];
+
+    for (i = 0; i < ARRAY_COUNT(sClubVibes); i++)
+    {
+        const struct ClubVibe *v = &sClubVibes[i];
+        bool32 good = FALSE, bad = v->status != 0;
+        if (v->tier > tier)
+            continue;
+        for (stat = STAT_ATK; stat <= STAT_ACC; stat++)
+        {
+            good |= v->mine[stat] > 0;
+            bad |= v->mine[stat] < 0 || v->foe[stat] > 0;
+        }
+        if (good && !bad)
+            list[choices++] = i;
+    }
+    if (choices == 0)
+        return OrchidClub_GetVibe(battle);
+    best = list[OrchidFacility_RandRange(CLUB_KEY_VIBE + battle + 0x100, choices)];
+    return best;
+}
+
+// STR_VAR_3 = track name, STR_VAR_2 = what it does. VAR_0x8005 = TRUE if it's the crowd's request.
 void OrchidClub_SpinVibe(void)
 {
-    u32 vibe = OrchidClub_GetVibe(NextBattle());
+    u8 *data = gSaveBlock3Ptr->facilityRun.data;
+    u32 vibe = data[CLUB_FAVOUR] ? GetRequestVibe(NextBattle()) : OrchidClub_GetVibe(NextBattle());
+
+    gSpecialVar_0x8005 = data[CLUB_FAVOUR];
+    data[CLUB_FAVOUR] = FALSE;
 
     OrchidClub_ApplyVibe(vibe);
     StringCopy(gStringVar3, sClubVibes[vibe].name);
@@ -280,6 +372,8 @@ void OrchidClub_WinBattle(void)
     struct OrchidFacilityRun *run = &gSaveBlock3Ptr->facilityRun;
 
     run->progress++;
+    run->data[CLUB_FAVOUR] = gOrchidBattleResult.groove >= CLUB_GROOVE_FOR_FAVOUR;
+    gSpecialVar_0x8005 = gOrchidBattleResult.groove;
     if (gSaveBlock2Ptr->frontier.arenaRecordStreaks[run->lvlMode] < run->progress)
         gSaveBlock2Ptr->frontier.arenaRecordStreaks[run->lvlMode] = run->progress;
     if (battle == ORCHID_CLUB_SILVER_BATTLE && !FlagGet(FLAG_SYS_CLUB_SILVER))
@@ -303,4 +397,10 @@ void OrchidClub_EndRun(void)
 {
     memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts));
     OrchidFacility_EndRun();
+}
+
+// STR_VAR_1 = the next track's beat, "LOUD - quiet - LOUD - DROP"
+void OrchidClub_BufferTrack(void)
+{
+    OrchidBattle_BufferBeats(gStringVar1, NextBattle());
 }

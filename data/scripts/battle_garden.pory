@@ -118,6 +118,7 @@ script BattleGarden_EventScript_NextBattle {
     } else {
         msgbox(format("Set {STR_VAR_2}, battle {STR_VAR_1} of 7!"))
     }
+    msgbox(format("The court is in {STR_VAR_3}. In-season types hit harder, and the seasons turn every two turns!"))
     closemessage
     clearflag(FLAG_TEMP_2)
     addobject(LOCALID_GARDEN_OPPONENT)
@@ -139,6 +140,11 @@ script BattleGarden_EventScript_NextBattle {
     }
     callnative(OrchidGarden_WinBattle)
     copyvar(VAR_TEMP_2, VAR_RESULT)
+    if (var(VAR_0x8005) == TRUE) {
+        playfanfare(MUS_LEVEL_UP)
+        msgbox(format("{STR_VAR_3}"))
+        waitfanfare
+    }
     applymovement(LOCALID_GARDEN_OPPONENT, BattleGarden_Movement_OpponentOut)
     waitmovement(0)
     removeobject(LOCALID_GARDEN_OPPONENT)

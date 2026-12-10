@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_club.h"
 #include "orchid_facilities.h"
 #include "malloc.h"
 #include "battle.h"
@@ -7440,6 +7441,8 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
         species = GetMonData(mon, MON_DATA_SPECIES);
         if (gSpeciesInfo[species].isFrontierBanned)
             return FALSE;
+        if (VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_ARENA && !OrchidClub_IsSpeciesAllowed(species))
+            return FALSE; // Orchid: the Battle Club only lets in music Pokémon
         return TRUE;
     }
 }
