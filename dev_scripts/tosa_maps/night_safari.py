@@ -355,8 +355,10 @@ def preview(name, blocks, w, h, marks):
 
 # ------------------------------------------------------------------ writers
 def write_layout(name, w, h, blocks, primary="gTileset_General", secondary="gTileset_TosaPort", border=None):
-    PH.write_bin(P("data", "layouts", name, "map.bin"), blocks)
-    PH.write_bin(P("data", "layouts", name, "border.bin"), border or PH.OUTDOOR[2])
+    """blocks=None registers a layout whose .bin files are already in the repo (the gate room)"""
+    if blocks is not None:
+        PH.write_bin(P("data", "layouts", name, "map.bin"), blocks)
+        PH.write_bin(P("data", "layouts", name, "border.bin"), border or PH.OUTDOOR[2])
     lj_path = P("data", "layouts", "layouts.json")
     lj = json.load(open(lj_path), object_pairs_hook=OrderedDict)
     lid = layout_const(name)
@@ -586,7 +588,8 @@ def build_gate():
              warp_ev(14, 13, "MAP_CORRAL_CITY", 8), warp_ev(15, 13, "MAP_CORRAL_CITY", 8)]
     coords = [OrderedDict([("type", "trigger"), ("x", 8), ("y", 4), ("elevation", 3), ("var", "VAR_TEMP_1"),
                            ("var_value", "0"), ("script", name + "_EventScript_CounterTrigger")])]
-    write_map(name, "LAYOUT_NIGHT_SAFARI_GATE", "MAP_TYPE_INDOOR", objs, warps, coords, [], [], show_name=False)
+    lid = write_layout(name, 18, 14, None, "gTileset_Building", "gTileset_Shop")   # Route 121 Safari Zone entrance
+    write_map(name, lid, "MAP_TYPE_INDOOR", objs, warps, coords, [], [], show_name=False)
     TW.write_pory(name, GATE_PORY)
     return name
 

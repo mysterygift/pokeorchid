@@ -56,13 +56,15 @@ static const s8 sOrchidSaveSparkles[3][3] = {{-5, -2, 0}, {17, -1, 1}, {16, 9, 0
 
 // start menu v2 (mock_start_v2.py, variant B): icon banner flush right, gold tab with the option name
 #define OSM2_PITCH        18
+#define OSM2_PITCH_TIGHT  17  // with OSM2_TIGHT_FROM rows or more
+#define OSM2_TIGHT_FROM   9
 #define OSM2_BAND         3
 #define OSM2_BW           25  // banner width on screen
 #define OSM2_X0           215  // banner left edge when docked
 #define OSM2_MAX_ENTRIES  9
 #define OSM2_ICON_DX      6  // icon x = banner x + this; the selected one 4 px further left, 1 px up
 #define OSM2_ICON_DY      4   // icon y = banner y + this + row * pitch
-#define OSM2_TAB_H        17
+#define OSM2_TAB_H        17  // OSM2_PITCH - 1 (the tab is one row shorter at the tight pitch)
 #define OSM2_TAB_TEXT_DX  6
 #define OSM2_TAB_PAD      14  // tab left edge = banner x - (label width + 10) - 4
 #define OSM2_TAB_TAIL     33  // tab right edge = banner x + this (off-screen)
@@ -102,6 +104,10 @@ enum OrchidWeatherCap
     ORCHID_WXCAP_CLOUD,
     ORCHID_WXCAP_WATER,
     ORCHID_WXCAP_INDOOR,
+    ORCHID_WXCAP_CLOCK_MORNING,
+    ORCHID_WXCAP_CLOCK_DAY,
+    ORCHID_WXCAP_CLOCK_EVENING,
+    ORCHID_WXCAP_CLOCK_NIGHT,
     ORCHID_WXCAP_COUNT,
 };
 #define OSM2_ACCENT_DARK  7  // the pill palette's cap ramp: dark, face, light
@@ -118,6 +124,10 @@ static const u16 sOrchidWeatherCapRamps[ORCHID_WXCAP_COUNT][3] = {
     [ORCHID_WXCAP_CLOUD] = {RGB(9, 11, 13), RGB(14, 17, 19), RGB(21, 24, 25)},
     [ORCHID_WXCAP_WATER] = {RGB(3, 12, 14), RGB(5, 19, 20), RGB(13, 26, 26)},
     [ORCHID_WXCAP_INDOOR] = {RGB(12, 6, 16), RGB(19, 11, 23), RGB(25, 19, 28)},
+    [ORCHID_WXCAP_CLOCK_MORNING] = {RGB(20, 8, 13), RGB(28, 14, 18), RGB(31, 23, 24)},
+    [ORCHID_WXCAP_CLOCK_DAY] = {RGB(21, 13, 2), RGB(29, 20, 4), RGB(31, 27, 13)},
+    [ORCHID_WXCAP_CLOCK_EVENING] = {RGB(18, 6, 4), RGB(26, 12, 5), RGB(31, 20, 11)},
+    [ORCHID_WXCAP_CLOCK_NIGHT] = {RGB(3, 4, 11), RGB(6, 8, 18), RGB(14, 17, 26)},
 };
 
 #endif // GUARD_DATA_START_MENU_ORCHID_H

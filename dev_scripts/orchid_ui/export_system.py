@@ -206,7 +206,7 @@ MAX_ENTRIES = 9
 
 def banner_heights():
     import mock_start_v2 as V
-    return [n * V.PITCH + 6 for n in range(1, MAX_ENTRIES + 1)]
+    return [n * V.pitch_for(n) + 6 for n in range(1, MAX_ENTRIES + 1)]
 
 
 def export_banner():
@@ -216,7 +216,10 @@ def export_banner():
     for n, h in zip(range(1, MAX_ENTRIES + 1), banner_heights()):
         k = (h + 63) // 64
         sheet = new_sheet(40, 64 * k)
+        old = V.PITCH
+        V.PITCH = V.pitch_for(n)
         V.draw_banner_body(Canvas(sheet), 0, 0, h, n)
+        V.PITCH = old
         blocks.append(sheet.crop((0, 0, 32, 64 * k)))
         offsets.append((y // 8 * 4, k))           # tile offset in the strip (32 px = 4 tiles per row), OBJ count
         y += 64 * k
@@ -320,13 +323,15 @@ def write_header(banner_offsets, WP):
     A("")
     A("// start menu v2 (mock_start_v2.py, variant B): icon banner flush right, gold tab with the option name")
     A("#define OSM2_PITCH        %d" % V.PITCH)
+    A("#define OSM2_PITCH_TIGHT  %d  // with OSM2_TIGHT_FROM rows or more" % V.PITCH_TIGHT)
+    A("#define OSM2_TIGHT_FROM   %d" % V.TIGHT_FROM)
     A("#define OSM2_BAND         %d" % V.BAND)
     A("#define OSM2_BW           %d  // banner width on screen" % V.BW)
     A("#define OSM2_X0           %d  // banner left edge when docked" % (240 - V.BW))
     A("#define OSM2_MAX_ENTRIES  %d" % MAX_ENTRIES)
     A("#define OSM2_ICON_DX      %d  // icon x = banner x + this; the selected one 4 px further left, 1 px up" % (V.BAND + 3))
     A("#define OSM2_ICON_DY      4   // icon y = banner y + this + row * pitch")
-    A("#define OSM2_TAB_H        %d" % (V.PITCH - 1))
+    A("#define OSM2_TAB_H        %d  // OSM2_PITCH - 1 (the tab is one row shorter at the tight pitch)" % (V.PITCH - 1))
     A("#define OSM2_TAB_TEXT_DX  6")
     A("#define OSM2_TAB_PAD      14  // tab left edge = banner x - (label width + 10) - 4")
     A("#define OSM2_TAB_TAIL     %d  // tab right edge = banner x + this (off-screen)" % (V.BW + 8))

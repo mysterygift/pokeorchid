@@ -5,6 +5,7 @@
 #include "battle_frontier.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
+#include "orchid_dungeon.h"
 #include "battle_setup.h"
 #include "battle_bg.h"
 #include "battle_special.h"
@@ -411,6 +412,7 @@ static void DoStandardWildBattle(bool32 isDouble)
     {
         VarSet(VAR_TEMP_E, 0);
         gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
+        OrchidDungeon_QueueBattleBoosts(); // Orchid: relics
     }
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
@@ -503,7 +505,10 @@ static void DoTrainerBattle(void)
 static void DoBattlePyramidTrainerHillBattle(void)
 {
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+    {
+        OrchidDungeon_QueueBattleBoosts(); // Orchid: relics
         CreateBattleStartTask(GetSpecialBattleTransition(B_TRANSITION_GROUP_B_PYRAMID), 0);
+    }
     else
         CreateBattleStartTask(GetSpecialBattleTransition(B_TRANSITION_GROUP_TRAINER_HILL), 0);
 
@@ -536,6 +541,12 @@ void BattleSetup_StartScriptedWildBattle(void)
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
     gBattleTypeFlags = 0;
+    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+    {
+        // Orchid: a Battle Dungeon guardian
+        gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
+        OrchidDungeon_QueueBattleBoosts();
+    }
     CreateBattleStartTask(GetWildBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_battle.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -77,7 +78,11 @@ bool32 CanTerastallize(enum BattlerId battler)
     if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE && !IsOnPlayerSide(battler))
         return FALSE;
 
-    if (TESTING || !IsOnPlayerSide(battler))
+    s32 orchidRule = OrchidBattle_GimmickRule(battler, GIMMICK_TERA); // Orchid: Factory overclock
+    if (orchidRule == ORCHID_GIMMICK_DENY)
+        return FALSE;
+
+    if (TESTING || !IsOnPlayerSide(battler) || orchidRule == ORCHID_GIMMICK_ALLOW)
     {
         // Skip all other checks in this block, go to HasTrainerUsedGimmick
     }

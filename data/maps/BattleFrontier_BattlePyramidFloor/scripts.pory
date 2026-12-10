@@ -87,6 +87,8 @@ BattleFrontier_BattlePyramidFloor_EventScript_SetLightRadius::
 	return
 
 BattlePyramid_WarpToNextFloor::
+	callnative OrchidDungeon_IsActiveScript
+	goto_if_eq VAR_RESULT, TRUE, BattleDungeon_EventScript_Stairs
 	call BattleFrontier_EventScript_IncrementWinStreak
 	frontier_get FRONTIER_DATA_BATTLE_NUM  @ Floor number
 	addvar VAR_RESULT, 1
@@ -109,11 +111,14 @@ BattlePyramid_TrainerBattle::
 	pyramid_showhint
 	waitmessage
 	waitbuttonpress
+	call BattleDungeon_EventScript_AfterTrainerBattle
 	closemessage
 	releaseall
 	end
 
 BattlePyramid_FindItemBall::
+	callnative OrchidDungeon_TryCurse
+	goto_if_eq VAR_RESULT, TRUE, BattleDungeon_EventScript_CursedBall
 	pyramid_setitem
 	callstd STD_FIND_ITEM
 	goto_if_eq VAR_0x8007, 0, BattlePyramid_FindItemBallEnd

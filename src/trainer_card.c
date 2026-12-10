@@ -18,6 +18,7 @@
 #include "strings.h"
 #include "string_util.h"
 #include "trainer_card.h"
+#include "poketopia_pass.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "pokedex.h"
@@ -2041,7 +2042,7 @@ void ShowPlayerTrainerCard(void (*callback)(void))
 {
     sData = AllocZeroed(sizeof(*sData));
     sData->callback2 = callback;
-    if (callback == CB2_ReshowFrontierPass)
+    if (callback == CB2_ReshowFrontierPass || callback == CB2_ReturnToPoketopiaPass)
         sData->blendColor = RGB_WHITE;
     else
         sData->blendColor = RGB_BLACK;

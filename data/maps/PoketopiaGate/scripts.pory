@@ -16,3 +16,7 @@ script PoketopiaGate_EventScript_Npc2 {
 script PoketopiaGate_EventScript_Npc3 {
     msgbox(format("Tentacool wash up on this beach after storms. Tread carefully."), MSGBOX_NPC)
 }
+
+script PoketopiaGate_EventScript_BattleParkSign {
+    msgbox(format("Tosa Battle Park Gate\n“Five facilities. One ultimate trainer.”"), MSGBOX_SIGN)
+}

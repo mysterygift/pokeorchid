@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_garden.h"
 #include "battle_setup.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -517,6 +518,11 @@ static u8 PickWildMonNature(enum Species species)
 
 void CreateWildMon(enum Species species, u8 level)
 {
+    if (OrchidGarden_IsCatchPhase())
+    {
+        OrchidGarden_CreateWildMon(); // Orchid: Battle Garden beds hold competitive sets
+        return;
+    }
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
@@ -544,6 +550,9 @@ static u8 OrchidNightLevel(u8 level)
 static void OrchidNightHiddenAbility(void)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+
+    if (OrchidGarden_IsCatchPhase())
+        return; // a Garden set keeps its own ability
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
     u32 abilityNum = 2;
 

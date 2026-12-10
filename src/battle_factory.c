@@ -18,6 +18,8 @@
 #include "constants/trainers.h"
 #include "constants/moves.h"
 #include "constants/items.h"
+#include "constants/orchid_factory.h"
+#include "orchid_facilities.h"
 
 static bool8 sPerformedRentalSwap;
 
@@ -97,27 +99,26 @@ static const u8 sFixedIVTable[][2] =
     {31, 31},
 };
 
-static const u16 sInitialRentalMonRanges[][2] =
+// Orchid: rentals and opponents come from gOrchidFactoryMons (factory_sets.txt), four tiers that
+// widen as the streak grows. {lowest, highest} tier per challenge, for opponents/normal rentals and
+// for the better rentals the player is offered. Open Level plays one challenge ahead.
+static const u8 sOrchidFactoryTierWindows[][2][2] =
 {
-    // Level 50
-    {FRONTIER_MON_GRIMER,     FRONTIER_MON_FURRET_1},   // 110 - 199
-    {FRONTIER_MON_DELCATTY_1, FRONTIER_MON_CLOYSTER_1}, // 162 - 266
-    {FRONTIER_MON_DELCATTY_2, FRONTIER_MON_CLOYSTER_2}, // 267 - 371
-    {FRONTIER_MON_DUGTRIO_1,  FRONTIER_MON_SLAKING_1},  // 372 - 467
-    {FRONTIER_MON_DUGTRIO_2,  FRONTIER_MON_SLAKING_2},  // 468 - 563
-    {FRONTIER_MON_DUGTRIO_3,  FRONTIER_MON_SLAKING_3},  // 564 - 659
-    {FRONTIER_MON_DUGTRIO_4,  FRONTIER_MON_SLAKING_4},  // 660 - 755
-    {FRONTIER_MON_DUGTRIO_1,  FRONTIER_MONS_HIGH_TIER}, // 372 - 849
+    {{0, 0}, {0, 1}},
+    {{0, 1}, {1, 1}},
+    {{1, 1}, {1, 2}},
+    {{1, 2}, {2, 2}},
+    {{2, 2}, {2, 3}},
+    {{2, 3}, {3, 3}},
+    {{2, 3}, {3, 3}},
+};
 
-    // Open level
-    {FRONTIER_MON_DUGTRIO_1, FRONTIER_MON_SLAKING_1}, // 372 - 467
-    {FRONTIER_MON_DUGTRIO_2, FRONTIER_MON_SLAKING_2}, // 468 - 563
-    {FRONTIER_MON_DUGTRIO_3, FRONTIER_MON_SLAKING_3}, // 564 - 659
-    {FRONTIER_MON_DUGTRIO_4, FRONTIER_MON_SLAKING_4}, // 660 - 755
-    {FRONTIER_MON_DUGTRIO_1, NUM_FRONTIER_MONS - 1},  // 372 - 881
-    {FRONTIER_MON_DUGTRIO_1, NUM_FRONTIER_MONS - 1},  // 372 - 881
-    {FRONTIER_MON_DUGTRIO_1, NUM_FRONTIER_MONS - 1},  // 372 - 881
-    {FRONTIER_MON_DUGTRIO_1, NUM_FRONTIER_MONS - 1},  // 372 - 881
+static const u16 sOrchidFactoryTiers[ORCHID_FACTORY_TIER_COUNT][2] =
+{
+    {ORCHID_FACTORY_TIER1_FIRST, ORCHID_FACTORY_TIER1_LAST},
+    {ORCHID_FACTORY_TIER2_FIRST, ORCHID_FACTORY_TIER2_LAST},
+    {ORCHID_FACTORY_TIER3_FIRST, ORCHID_FACTORY_TIER3_LAST},
+    {ORCHID_FACTORY_TIER4_FIRST, ORCHID_FACTORY_TIER4_LAST},
 };
 
 // code
@@ -279,8 +280,6 @@ static void GenerateOpponentMons(void)
             continue;
 
         // "High tier" Pokémon are only allowed on open level mode
-        if (lvlMode == FRONTIER_LVL_50 && monId > FRONTIER_MONS_HIGH_TIER)
-            continue;
 
         // Ensure this species hasn't already been chosen for the opponent
         for (k = firstMonId; k < firstMonId + i; k++)
@@ -318,7 +317,7 @@ static void SetRentalsToOpponentParty(void)
     u8 i;
 
     if (gSaveBlock2Ptr->frontier.lvlMode != FRONTIER_LVL_TENT)
-        gFacilityTrainerMons = gBattleFrontierMons;
+        gFacilityTrainerMons = gOrchidFactoryMons;
     else
         gFacilityTrainerMons = gSlateportBattleTentMons;
 
@@ -403,7 +402,7 @@ static void SetPlayerAndOpponentParties(void)
     }
     else
     {
-        gFacilityTrainerMons = gBattleFrontierMons;
+        gFacilityTrainerMons = gOrchidFactoryMons;
         if (gSaveBlock2Ptr->frontier.lvlMode != FRONTIER_LVL_50)
             monLevel = FRONTIER_MAX_LEVEL_OPEN;
         else
@@ -454,7 +453,7 @@ static void GenerateInitialRentalMons(void)
     else
         factoryBattleMode = FRONTIER_MODE_SINGLES;
 
-    gFacilityTrainerMons = gBattleFrontierMons;
+    gFacilityTrainerMons = gOrchidFactoryMons;
     if (gSaveBlock2Ptr->frontier.lvlMode != FRONTIER_LVL_50)
     {
         factoryLvlMode = FRONTIER_LVL_OPEN;
@@ -527,7 +526,7 @@ static void GetOpponentMostCommonMonType(void)
     u8 typeCounts[NUMBER_OF_MON_TYPES];
     u8 mostCommonTypes[2];
 
-    gFacilityTrainerMons = gBattleFrontierMons;
+    gFacilityTrainerMons = gOrchidFactoryMons;
 
     // Count the number of times each type occurs in the opponent's party.
     for (i = TYPE_NORMAL; i < NUMBER_OF_MON_TYPES; i++)
@@ -577,7 +576,7 @@ static void GetOpponentBattleStyle(void)
     u8 stylePoints[FACTORY_NUM_STYLES];
 
     count = 0;
-    gFacilityTrainerMons = gBattleFrontierMons;
+    gFacilityTrainerMons = gOrchidFactoryMons;
     for (i = 0; i < FACTORY_NUM_STYLES; i++)
         stylePoints[i] = 0;
 
@@ -655,7 +654,7 @@ static void RestorePlayerPartyHeldItems(void)
     u8 i;
 
     if (gSaveBlock2Ptr->frontier.lvlMode != FRONTIER_LVL_TENT)
-        gFacilityTrainerMons = gBattleFrontierMons;
+        gFacilityTrainerMons = gOrchidFactoryMons;
     else
         gFacilityTrainerMons = gSlateportBattleTentMons;
 
@@ -718,8 +717,6 @@ void FillFactoryBrainParty(void)
 
         if (gFacilityTrainerMons[monId].species == SPECIES_UNOWN)
             continue;
-        if (monLevel == FRONTIER_MAX_LEVEL_50 && monId > FRONTIER_MONS_HIGH_TIER)
-            continue;
 
         for (j = 0; j < (int)ARRAY_COUNT(gSaveBlock2Ptr->frontier.rentalMons); j++)
         {
@@ -756,41 +753,17 @@ void FillFactoryBrainParty(void)
 
 static u16 GetFactoryMonId(enum FrontierLevelMode lvlMode, u8 challengeNum, bool8 useBetterRange)
 {
-    u16 numMons, monId;
-    u16 adder; // Used to skip past early mons for open level
+    u32 window = challengeNum;
+    u16 first, last;
 
-    if (lvlMode == FRONTIER_LVL_50)
-        adder = 0;
-    else
-        adder = 8;
+    if (lvlMode != FRONTIER_LVL_50)
+        window++;
+    if (window >= ARRAY_COUNT(sOrchidFactoryTierWindows))
+        window = ARRAY_COUNT(sOrchidFactoryTierWindows) - 1;
 
-    if (challengeNum < 7)
-    {
-        if (useBetterRange)
-        {
-            numMons = (sInitialRentalMonRanges[adder + challengeNum + 1][1] - sInitialRentalMonRanges[adder + challengeNum + 1][0]) + 1;
-            monId = Random() % numMons;
-            monId += sInitialRentalMonRanges[adder + challengeNum + 1][0];
-        }
-        else
-        {
-            numMons = (sInitialRentalMonRanges[adder + challengeNum][1] - sInitialRentalMonRanges[adder + challengeNum][0]) + 1;
-            monId = Random() % numMons;
-            monId += sInitialRentalMonRanges[adder + challengeNum][0];
-        }
-    }
-    else
-    {
-        u16 challenge = challengeNum;
-        if (challenge != 7)
-            challenge = 7; // why bother assigning it above at all
-
-        numMons = (sInitialRentalMonRanges[adder + challenge][1] - sInitialRentalMonRanges[adder + challenge][0]) + 1;
-        monId = Random() % numMons;
-        monId += sInitialRentalMonRanges[adder + challenge][0];
-    }
-
-    return monId;
+    first = sOrchidFactoryTiers[sOrchidFactoryTierWindows[window][useBetterRange != FALSE][0]][0];
+    last = sOrchidFactoryTiers[sOrchidFactoryTierWindows[window][useBetterRange != FALSE][1]][1];
+    return first + Random() % (last - first + 1);
 }
 
 u8 GetNumPastRentalsRank(u8 battleMode, enum FrontierLevelMode lvlMode)

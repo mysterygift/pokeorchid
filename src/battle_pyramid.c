@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_pyramid.h"
+#include "orchid_dungeon.h"
 #include "battle_pyramid_bag.h"
 #include "event_data.h"
 #include "frontier_util.h"
@@ -1136,6 +1137,8 @@ static void UpdatePyramidLightRadius(void)
     {
     case PYRAMID_LIGHT_SET_RADIUS:
         gSaveBlock2Ptr->frontier.pyramidLightRadius = gSpecialVar_0x8005;
+        if (gSpecialVar_0x8005 != 0)
+            gSaveBlock2Ptr->frontier.pyramidLightRadius = OrchidDungeon_AdjustLightRadius(gSpecialVar_0x8005); // Orchid: Lantern
         break;
     case PYRAMID_LIGHT_INCR_RADIUS:
         switch (gSpecialVar_Result)
@@ -1835,6 +1838,7 @@ void LoadBattlePyramidObjectEventTemplates(void)
             break;
         }
     }
+    OrchidDungeon_DecorateFloor(); // Orchid: Field Nurse / Kecleon shop floors
 }
 
 void LoadBattlePyramidFloorObjectEventScripts(void)
@@ -1844,7 +1848,9 @@ void LoadBattlePyramidFloorObjectEventScripts(void)
 
     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
     {
-        if (events[i].graphicsId != OBJ_EVENT_GFX_ITEM_BALL)
+        if (OrchidDungeon_GetObjectScript(events[i].graphicsId) != NULL)
+            events[i].script = OrchidDungeon_GetObjectScript(events[i].graphicsId);
+        else if (events[i].graphicsId != OBJ_EVENT_GFX_ITEM_BALL)
             events[i].script = BattlePyramid_TrainerBattle;
         else
             events[i].script = BattlePyramid_FindItemBall;
