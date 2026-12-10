@@ -6,9 +6,9 @@
 //          and its zone is lit while the rest of the land is dimmed. L / R switch region (Tiksi once
 //          FLAG_VISITED_FURONG_VILLAGE is set), SELECT flips day / night, A opens the route page.
 //   ROUTE  every species of one habitat for the chosen time, one row per method (grass, surfing, Rock
-//          Smash, fishing), as party icons: not seen = black silhouette, seen = greyscale, captured once =
-//          colour + grey ball, catalogued (captured twice) = colour + colour ball. Levels need one capture,
-//          encounter rates need two. A on a seen species jumps to its dex entry.
+//          Smash, fishing), as party icons: not seen = black silhouette, seen = greyscale, captured =
+//          colour + Poké Ball. A capture reveals levels and encounter rates. A on a seen species jumps
+//          to its dex entry.
 //
 // Mockups: dev_scripts/orchid_ui/mock_habitats.py. Art + layout + region tables: export_habitats.py
 // (graphics/pokedex/orchid/habitats_*, hab_*.png, src/data/pokedex_habitats.h). Species come straight from
@@ -125,7 +125,7 @@ static const u8 *const sHabMethodPicSoft[] = {sHabPicSGrass_Gfx, sHabPicSSurf_Gf
 
 enum { HAB_PAGE_MAP, HAB_PAGE_ROUTE };
 enum { HAB_DAY, HAB_NIGHT };
-enum { HAB_ST_UNSEEN, HAB_ST_SEEN, HAB_ST_CAPTURED, HAB_ST_CATALOGUED };
+enum { HAB_ST_UNSEEN, HAB_ST_SEEN, HAB_ST_CAPTURED };
 
 struct HabRow
 {
@@ -397,8 +397,6 @@ static u32 Hab_SpeciesState(enum Species species)
 {
     u32 num = SpeciesToNationalPokedexNum(species);
 
-    if (IsSpeciesCatalogued(num))
-        return HAB_ST_CATALOGUED;
     if (GetSetPokedexFlag(num, FLAG_GET_CAUGHT))
         return HAB_ST_CAPTURED;
     if (GetSetPokedexFlag(num, FLAG_GET_SEEN))
@@ -514,13 +512,13 @@ static void Hab_BuildRows(mapsec_u16_t mapsec, u32 time)
     }
 }
 
-// Seen / captured / catalogued / total over the species of a set of sections (both times of day)
+// Seen / captured / total over the species of a set of sections (both times of day)
 void Habitats_CountSections(const mapsec_u16_t *secs, u32 numSecs, struct HabitatCounts *c)
 {
     u8 *bits = AllocZeroed(NUM_SPECIES / 8 + 1);
     u32 i, j, m, s, t;
 
-    c->seen = c->captured = c->catalogued = c->total = 0;
+    c->seen = c->captured = c->total = 0;
     if (bits == NULL)
         return;
     for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
@@ -549,9 +547,8 @@ void Habitats_CountSections(const mapsec_u16_t *secs, u32 numSecs, struct Habita
                     c->total++;
                     switch (Hab_SpeciesState(sp))
                     {
-                    case HAB_ST_CATALOGUED: c->catalogued++; // fallthrough
-                    case HAB_ST_CAPTURED:   c->captured++;   // fallthrough
-                    case HAB_ST_SEEN:       c->seen++;
+                    case HAB_ST_CAPTURED: c->captured++; // fallthrough
+                    case HAB_ST_SEEN:     c->seen++;
                     }
                 }
             }
@@ -613,7 +610,7 @@ void Habitats_CountNightOnly(const mapsec_u16_t *secs, u32 numSecs, struct Habit
     u8 *night = AllocZeroed(NUM_SPECIES / 8 + 1), *day = AllocZeroed(NUM_SPECIES / 8 + 1);
     u32 i, j, m, s, t, sp;
 
-    c->seen = c->captured = c->catalogued = c->total = 0;
+    c->seen = c->captured = c->total = 0;
     if (night != NULL && day != NULL)
     {
         for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
@@ -649,9 +646,8 @@ void Habitats_CountNightOnly(const mapsec_u16_t *secs, u32 numSecs, struct Habit
             c->total++;
             switch (Hab_SpeciesState(sp))
             {
-            case HAB_ST_CATALOGUED: c->catalogued++; // fallthrough
-            case HAB_ST_CAPTURED:   c->captured++;   // fallthrough
-            case HAB_ST_SEEN:       c->seen++;
+            case HAB_ST_CAPTURED: c->captured++; // fallthrough
+            case HAB_ST_SEEN:     c->seen++;
             }
         }
     }
@@ -689,15 +685,13 @@ static s32 Hab_PrintNum(u32 num, s32 x, s32 y, const u8 *color)
     return x + GetStringWidth(FONT_NARROW, str, 0);
 }
 
-// eye seen, grey ball captured, colour ball catalogued (+ "/total"); returns the end x
+// eye seen, ball captured (+ "/total"); returns the end x
 static s32 Hab_PrintCounts(const struct HabitatCounts *c, s32 x, s32 y, bool32 total)
 {
     BlitBitmapToWindow(0, sHabEye_Gfx, x, y + 4, 16, 8);
     x = Hab_PrintNum(c->seen, x + 11, y, sHabText_Ink) + 5;
-    BlitBitmapToWindow(0, gOrchidDexBallGrey_Gfx, x, y + 4, 8, 8);
-    x = Hab_PrintNum(c->captured, x + 11, y, sHabText_Ink) + 5;
     BlitBitmapToWindow(0, gOrchidDexBall_Gfx, x, y + 4, 8, 8);
-    x = Hab_PrintNum(c->catalogued, x + 11, y, sHabText_Ink) + 5;
+    x = Hab_PrintNum(c->captured, x + 11, y, sHabText_Ink) + 5;
     if (total)
     {
         u8 str[8];
@@ -950,7 +944,7 @@ static void Hab_PrintMap(void)
     CopyWindowToVram(0, COPYWIN_GFX);
 }
 
-// Badges on the map: grey ball where every species (day + night) is captured, colour ball where catalogued
+// Badges on the map: a Poké Ball where every species (day + night) is captured
 static void Hab_CreateBadges(void)
 {
     const struct HabRegionInfo *r = &sHabRegions[sHab->region];
@@ -975,7 +969,7 @@ static void Hab_CreateBadges(void)
         spriteId = CreateSprite(&sHabBadgeTemplate, HAB_GRID_X + h->nodeX * 8 + 4, HAB_GRID_Y + h->nodeY * 8 + 1, 0);
         if (spriteId == MAX_SPRITES)
             continue;
-        StartSpriteAnim(&gSprites[spriteId], c.catalogued == c.total ? 1 : 0);
+        StartSpriteAnim(&gSprites[spriteId], 1);
         sHab->badgeSpriteIds[i] = spriteId;
     }
 }
@@ -1189,10 +1183,8 @@ static void Hab_PrintRoute(void)
                 BlitBitmapToWindow(0, sHabQMark_Gfx, sx + HAB_SLOT_W / 2 - 4, y + HAB_WELL_DY + HAB_WELL_H / 2 - 4, 8, 8);
             if (Research_IsSpeciesRequested(rw->species[k], Hab_Cur()->mapsec))
                 BlitBitmapToWindow(0, sHabClip_Gfx, sx + 2, y + HAB_WELL_DY + 2, 8, 8);
-            if (s2 == HAB_ST_CATALOGUED)
+            if (s2 == HAB_ST_CAPTURED)
                 BlitBitmapToWindow(0, gOrchidDexBall_Gfx, sx + HAB_SLOT_W - 10, y + HAB_WELL_DY + HAB_WELL_H - 10, 8, 8);
-            else if (s2 == HAB_ST_CAPTURED)
-                BlitBitmapToWindow(0, gOrchidDexBallGrey_Gfx, sx + HAB_SLOT_W - 10, y + HAB_WELL_DY + HAB_WELL_H - 10, 8, 8);
         }
     }
     if (sHab->top + HAB_ROWS_VISIBLE < sHab->numRows)
@@ -1205,10 +1197,8 @@ static void Hab_PrintRoute(void)
         StringCopy(name, GetSpeciesName(species));
     Hab_Print(FONT_NORMAL, name, 8, HAB_TRAY_Y + 2, sHabText_Ink);
     x = 12 + GetStringWidth(FONT_NORMAL, name, 0);
-    if (st == HAB_ST_CATALOGUED)
+    if (st == HAB_ST_CAPTURED)
         BlitBitmapToWindow(0, gOrchidDexBall_Gfx, x, HAB_TRAY_Y + 7, 8, 8);
-    else if (st == HAB_ST_CAPTURED)
-        BlitBitmapToWindow(0, gOrchidDexBallGrey_Gfx, x, HAB_TRAY_Y + 7, 8, 8);
 
     BlitBitmapToWindow(0, sHabMethodPicSoft[row->method], 8, HAB_TRAY_Y + 18, 16, 16);
     if (Hab_SlotLocked(row, sHab->col))
@@ -1226,12 +1216,12 @@ static void Hab_PrintRoute(void)
     if (Research_IsSpeciesRequested(species, h->mapsec))
     {
         BlitBitmapToWindow(0, sHabClip_Gfx, 8, HAB_TRAY_Y + 20, 8, 8);
-        Hab_Print(FONT_NARROW, COMPOUND_STRING("Palm: catalogue this one"), 22, HAB_TRAY_Y + 14, sHabText_InkSoft);
+        Hab_Print(FONT_NARROW, COMPOUND_STRING("Palm: catch this one"), 22, HAB_TRAY_Y + 14, sHabText_InkSoft);
         goto counts;
     }
     end = StringCopy(str, row->method == 3 ? sHabRodNames[row->rod[sHab->col]] : sHabMethodNames[row->method]);
     *end++ = CHAR_SPACE;
-    if (st == HAB_ST_CATALOGUED)
+    if (st == HAB_ST_CAPTURED)
         end = ConvertIntToDecimalStringN(end, row->rate[sHab->col], STR_CONV_MODE_LEFT_ALIGN, 3);
     else
         *end++ = CHAR_QUESTION_MARK;
@@ -1275,9 +1265,8 @@ counts:
             c.total++;
             switch (Hab_SpeciesState(sHab->rows[r].species[k]))
             {
-            case HAB_ST_CATALOGUED: c.catalogued++; // fallthrough
-            case HAB_ST_CAPTURED:   c.captured++;   // fallthrough
-            case HAB_ST_SEEN:       c.seen++;
+            case HAB_ST_CAPTURED: c.captured++; // fallthrough
+            case HAB_ST_SEEN:     c.seen++;
             }
         }
     }

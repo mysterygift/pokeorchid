@@ -32,7 +32,7 @@ script TimahCity_EventScript_PalmCall {
 }
 
 text TimahCity_Text_PalmCall {
-    format("PALM: {PLAYER}! Professor Palm here. Word travels fast: you beat Hana! Congratulations!\pNow that you've proven yourself, I'd like your help with my research.\pCatalogue the Pokémon of each habitat, by day and by night. Catch each species twice so we can record everything about it.\pI've sent my field notes to your Rotom Phone. Look for Research in the QUESTS app!", 168)
+    format("PALM: {PLAYER}! Professor Palm here. Word travels fast: you beat Hana! Congratulations!\pNow that you've proven yourself, I'd like your help with my research.\pCatch every Pokémon in each habitat, by day and by night.\pI've sent my field notes to your Rotom Phone. Look for Research in the QUESTS app!", 168)
 }
 
 script TimahCity_EventScript_TownSign {

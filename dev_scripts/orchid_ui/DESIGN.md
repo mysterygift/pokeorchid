@@ -161,12 +161,12 @@ Approved decisions:
   Zones are set per area in the region map tagger (Habitat dropdown, `tags.json` "habitat"); Tiksi is one zone.
 - "Ⓐ Route View" call to action above the route name. L / R switch region; the Tiksi tab appears once
   FLAG_VISITED_FURONG_VILLAGE is set. SELECT flips day / night (morning + day + evening share the day list).
-- Seen → Captured → Catalogued. Captured = the caught flag (any acquisition); catalogued = caught a second time
-  (`SaveBlock3.dexCatalogued`, set in `Cmd_trysetcaughtmondexflags`). One capture: category, HT/WT, AREA tab,
-  level ranges. Two captures: dex description and encounter rates. Progress is per species, not per route.
-- Icons: not seen = black silhouette, seen = greyscale, captured = colour + GREY Poké Ball, catalogued =
-  colour + COLOUR Poké Ball (user 2026-11-23; replaced the gold book). The same balls mark list rows, the entry
-  name pill, counts and map badges. A habitat badge needs both its day and night lists.
+- Seen → Captured. Captured = the caught flag (any acquisition) and reveals everything: category, HT/WT,
+  AREA tab, dex description, level ranges and encounter rates. Progress is per species, not per route.
+  (Cataloguing, a second capture, was removed 2026-12-10 at the user's request as too heavy-handed;
+  `SaveBlock3.unusedDexCatalogued` keeps its bytes so saves line up. The mocks below still show it.)
+- Icons: not seen = black silhouette, seen = greyscale, captured = colour + COLOUR Poké Ball. The same ball
+  marks list rows, the entry name pill, counts and map badges. A habitat badge needs both its day and night lists.
 - A on a seen species opens its dex entry (B then returns to the list, not the route page).
 - Wild tables: placeholders for every Tosa / Tiksi map (`dev_scripts/orchid_encounters/encounters.py`), day + night.
 
