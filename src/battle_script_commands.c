@@ -3079,7 +3079,8 @@ static void PlayAnimation(enum BattlerId battler, u8 animId, const u16 *argPtr, 
           || animId == B_ANIM_SANDSTORM_CONTINUES
           || animId == B_ANIM_HAIL_CONTINUES
           || animId == B_ANIM_SNOW_CONTINUES
-          || animId == B_ANIM_FOG_CONTINUES)
+          || animId == B_ANIM_FOG_CONTINUES
+          || animId == B_ANIM_THICK_SMOG_CONTINUES)
     {
         BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER, animId, *argPtr);
         MarkBattlerForControllerExec(battler);
@@ -5085,6 +5086,43 @@ u32 IsAbilityStatusProtected(enum BattlerId battler, enum Ability ability)
     sideTimerPlayer->structField = ((sideTimerOpp->structField) ^ BIT_SIDE);        \
     sideTimerOpp->structField = (temp ^ BIT_SIDE);        \
 }                                               \
+
+// Orchid: whether Fumigate can start Thick Smog (same rules as TryChangeBattleWeather)
+bool32 CanSetThickSmog(void)
+{
+    return !(gBattleWeather & (B_WEATHER_THICK_SMOG | B_WEATHER_PRIMAL_ANY))
+        && !gBattleStruct->overworldWeatherPresent;
+}
+
+// Orchid: Fumigate starts Thick Smog for 5 turns, after its animation
+void BS_TrySetThickSmog(void)
+{
+    NATIVE_ARGS();
+
+    gBattlescriptCurrInstr = cmd->nextInstr;
+    if (TryChangeBattleWeather(gBattlerAttacker, BATTLE_WEATHER_THICK_SMOG, ABILITY_NONE) == WEATHER_FAILURE_SUCCESS)
+        BattleScriptCall(BattleScript_MoveWeatherChangeRet);
+}
+
+// Orchid: Tailwind blows away Thick Smog and Fog, as Defog clears them
+void BS_TailwindClearsFog(void)
+{
+    NATIVE_ARGS();
+
+    gBattlescriptCurrInstr = cmd->nextInstr;
+    if (gBattleWeather & B_WEATHER_THICK_SMOG)
+    {
+        gBattleWeather &= ~B_WEATHER_THICK_SMOG;
+        gBattleStruct->overworldWeatherPresent = FALSE;
+        BattleScriptCall(BattleScript_ThickSmogEnded);
+    }
+    else if (gBattleWeather & B_WEATHER_FOG)
+    {
+        gBattleWeather &= ~B_WEATHER_FOG;
+        gBattleStruct->overworldWeatherPresent = FALSE;
+        BattleScriptCall(BattleScript_FogEnded);
+    }
+}
 
 void BS_CourtChangeSwapSideStatuses(void)
 {

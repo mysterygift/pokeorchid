@@ -28702,8 +28702,67 @@ gBattleAnimGeneral_Hail::
 gBattleAnimGeneral_Snow::
 	goto gBattleAnimMove_Snowscape
 
+@ Orchid: Fog drifts across the field and washes everything pale
 gBattleAnimGeneral_Fog::
-	goto gBattleAnimMove_Haze
+	playsewithpan SE_M_HAZE, SOUND_PAN_MIDDLE
+	createvisualtask AnimTask_HazeScrollingFog, 5
+	delay 24
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BATTLERS_2, 3, 0, 6, RGB_WHITE
+	delay 84
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BATTLERS_2, 3, 6, 0, RGB_WHITE
+	end
+
+@ Orchid: the same fog bank tinted purple, with the Pokémon tinged by the smog
+gBattleAnimGeneral_ThickSmog::
+	loopsewithpan SE_M_MIST, SOUND_PAN_MIDDLE, 24, 3
+	call ThickSmogFogBank
+	delay 24
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BATTLERS_2, 3, 0, 7, RGB(24, 0, 26)
+	delay 84
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BATTLERS_2, 3, 7, 0, RGB(24, 0, 26)
+	end
+ThickSmogFogBank:
+	createvisualtask AnimTask_HazeScrollingFog, 5
+	delay 1
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ANIM_1, 0, 9, 9, RGB(18, 0, 22)
+	return
+
+@ Orchid: gas seeps out of the user, rolls over to the target and fills the field
+gBattleAnimMove_Fumigate::
+	setalpha 12, 8
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 0, 8, RGB(26, 0, 26)
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 24, 1
+	loopsewithpan SE_M_MIST, SOUND_PAN_ATTACKER, 12, 4
+	call FumigateSeep
+	call FumigateSeep
+	call FumigateSeep
+	call FumigateSeep
+	delay 16
+	playsewithpan SE_M_MIST, SOUND_PAN_ATTACKER
+	call FumigateDrift
+	call FumigateDrift
+	call FumigateDrift
+	call FumigateDrift
+	call FumigateDrift
+	delay 24
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 8, 0, RGB(26, 0, 26)
+	waitforvisualfinish
+	blendoff
+	loopsewithpan SE_M_MIST, SOUND_PAN_MIDDLE, 24, 3
+	call ThickSmogFogBank
+	delay 30
+	loopsewithpan SE_M_TOXIC, SOUND_PAN_TARGET, 18, 2
+	blend_color_cycle selector=F_PAL_TARGET, delay=2, num_blends=2, initial_blend_y=0, target_blend_y=12, color=RGB(26, 0, 26)
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 15, 1
+	end
+FumigateSeep:
+	createsprite gSmogCloudSpriteTemplate, ANIM_ATTACKER, 2, 0, -8, -40, 200, 0, 0
+	delay 6
+	return
+FumigateDrift:
+	createsprite gPoisonGasCloudSpriteTemplate, ANIM_TARGET, 0, 64, 0, 0, -32, -6, 4192, 1072, 0
+	delay 5
+	return
 
 gBattleAnimGeneral_LeechSeedDrain::
 	createvisualtask AnimTask_GetBattlersFromArg, 5

@@ -284,6 +284,7 @@ enum  BattleMoveEffects
     EFFECT_SPECIES_POWER_OVERRIDE, // Uses argument field to for the species, power and (number of hits, used only for multi hit moves)
     EFFECT_SCALE_SHOT,
     EFFECT_SECRET_POWER,
+    EFFECT_FUMIGATE, // Orchid: sets Thick Smog, poisons and lowers the target's accuracy
     NUM_BATTLE_MOVE_EFFECTS,
 };
 
