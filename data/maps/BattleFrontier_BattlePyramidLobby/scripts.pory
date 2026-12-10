@@ -887,7 +887,15 @@ BattleFrontier_BattlePyramidLobby_Text_ExplainTrainerRules:
 	.string "On each floor, there are up to\n"
 	.string "eight TRAINERS.\p"
 	.string "When you defeat a TRAINER, you will\n"
-	.string "get a helpful hint for your adventure.$"
+	.string "get a helpful hint for your adventure.\p"
+	.string "Sneak up on a TRAINER and your lead\n"
+	.string "gets the jump. If they spot you\l"
+	.string "first, theirs does!\p"
+	.string "Every battle starts by torchlight.\n"
+	.string "When the torch burns out, moves miss\l"
+	.string "more and Ghost and Dark moves thrive.\p"
+	.string "The deeper you go, the sooner it\n"
+	.string "burns out. A Lantern helps!$"
 
 BattleFrontier_BattlePyramidLobby_Text_ExplainMazeRules:
 	.string "The mazes in the PYRAMID rearrange\n"

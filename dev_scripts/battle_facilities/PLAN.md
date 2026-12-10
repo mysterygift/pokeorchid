@@ -318,3 +318,38 @@ Scripts are small, so the real budget is music and graphics. Facility art goes t
   stage, and the recipe book drops the base. Stall-holders battle under frontier trainer names/pics.
   Not built yet: rival cook, Barter Auntie, daily special, the Head Chef's signature order and secret
   ingredient, recipe-book milestones, Market text for the lobby.
+
+## 13. Signature battle mechanics and beta readiness (2026-12-10)
+The user asked for each facility to have its own battle mechanic with enough depth, and for the
+Park to be ready for beta testers. A first draft (gimmick lab, altitude terrain, crowd hype...) was
+turned down: "custom battle mechanics, not just weather/terrain", at the depth of "loud moves hit
+harder when the beat hits". So each facility has a turn-level rule, built in src/orchid_battle.c and
+hooked into the engine (damage, accuracy, priority, move end, end of turn, gimmick checks, Endure):
+
+| Facility | Signature battle mechanic (built) |
+|---|---|
+| Club | **The beat.** Every track has a 4-turn bar of quiet / LOUD / DROP turns (7 patterns, harsher ones unlock by tier), seeded per battle, shown by the DJ before the battle and announced every turn. Loud moves (sound moves, or damaging moves of 100+ power) do x1.5 on LOUD, x2 on DROP, x0.5 on quiet. Any other attack does x1.2 on a DROP. Quiet moves (status moves that are not sound) get +1 priority on quiet turns. Playing on the beat scores groove; 6+ groove in a battle wins the crowd, and the DJ plays a request (a vibe that only helps you) next battle. Only music, sound and dance species may enter, and Soundproof is swapped for the other ability on both sides. |
+| Garden | **Seasons.** The season turns every 2 turns from a seeded start: spring (Grass/Bug/Fairy up, Ice withers), summer (Fire/Ground/Electric, Water withers), autumn (Ghost/Dark/Poison, Grass withers), winter (Ice/Water/Steel, Fire withers). x1.3 in season, x0.7 withered. Caught Pokémon earn a petal per KO, 2 for an in-season KO; at 3 they bloom after the battle: evolve, or full bloom (+1 best stat every battle). |
+| Dungeon | **The torch.** Battles start lit for 5/4/3 turns by depth (+3 with the Lantern). In the dark, accuracy is x0.8 and Ghost/Dark moves x1.3. Sneaking up on a trainer gives your lead +1 Speed; being spotted gives theirs. New relics: Scope Charm (Focus Energy), Shell Chime (heal 1/8 of damage dealt), Brave Charm (once a floor, hang on at 1 HP). |
+| Market | **Customer calls.** Each turn a customer calls for a dish: spicy (Fire), cold (Ice), sweet (Fairy), fresh (Grass), sea (Water), zing (Electric), earthy (Ground/Rock), hearty (physical 80+), light (status). Calls lean 60% to the stall's own two. Fill 2 calls for +1 star on the ingredient, 4 for Fresh; at the serving a filled call heals 1/8. Natures taste flavours: a liked snack gives +1 more, a disliked one confuses. |
+| Factory | **Overclock.** Each set sanctions Terastal or Dynamax (seeded). A Pokémon must charge to 4 before it may use it: +1 per hit landed (+2 super-effective), +1 per hit taken. Foes charge too. Other gimmicks are off. Tera type = the type of its strongest attack. |
+| Spire | **Floor trials.** Each guard sets a trial: Swift (win in 5 turns), Steady (no switching), Unscathed (no faints), Variety (never the same move twice running), Fair (no super-effective hits), Bold (no status moves). Clearing one earns a Summit Token; the Rest floor nurse trades tokens for boons until the next Rest floor: Mountain Air (heal 25% after battles), Sure Footing (no altitude hazards), Focus (lead +1 Speed). The floor's puzzle type still sets its field, and every 25 floors adds a hazard. |
+
+Gotcha: the engine counts the turn at the start of the end-of-turn phase (ENDTURN_ORDER), so in
+OrchidBattle_EndTurn gBattleTurnCounter is already the turn about to start.
+
+Checked: 49 Orchid tests (make check TESTS="Orchid"), and a headless Club battle (beats announced
+for the right turn, quiet Calm Mind and loud Hyper Voice both score groove, Sing hits ex-Soundproof
+Exploud). Not yet played in the emulator: Garden, Dungeon, Market, Factory and Spire battles.
+
+Beta readiness (after the mechanics):
+1. Facility text: Dungeon and Market lobby/top text replace the Pyramid/Palace (Brandon/Spenser) lines; rules
+   explained at each counter, including the new mechanic.
+2. Brains: names and teams for the 6 Brains (drafted for the user to approve; placeholders until then).
+3. Save safety: power off at every step of each run (before/after battle, mid-floor) must never lose the
+   real party or leave a flattened one. Audit SavePlayerParty/LoadPlayerParty paths and the frontier
+   "quit without saving" handling.
+4. Debug menu: jump to a battle number, set a streak, give or clear stamps, start any facility run.
+5. Regression: one headless script per facility that plays a set end to end.
+6. Tester notes: known issues, what to look for, how to report.
+

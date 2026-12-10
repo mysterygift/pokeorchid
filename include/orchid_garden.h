@@ -17,6 +17,7 @@
 
 bool32 OrchidGarden_IsCatchPhase(void);
 bool32 OrchidGarden_IsBattlePhase(void);
+bool32 OrchidGarden_IsBloomed(u32 slot, u32 *stat);
 u16 OrchidGarden_GetBedSet(bool32 inner, u32 slot);
 void OrchidGarden_CreateWildMon(void);
 u16 OrchidGarden_GetOpponent(u32 battle);

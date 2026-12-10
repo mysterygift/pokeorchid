@@ -74,6 +74,9 @@ script BattleSpire_EventScript_Guard {
     faceplayer
     callnative(OrchidSpire_PrepareFloorBattle)
     msgbox(format("Floor {STR_VAR_1}. Nobody gets past me!"))
+    if (var(VAR_0x8005) == TRUE) {
+        msgbox(format("This floor's trial: {STR_VAR_2}. Clear it for a Summit Token!"))
+    }
     tower_getopponentintro(0)
     msgbox(gStringVar4, MSGBOX_DEFAULT)
     closemessage
@@ -82,6 +85,13 @@ script BattleSpire_EventScript_Guard {
     frontier_get(FRONTIER_DATA_BATTLE_OUTCOME)
     if (var(VAR_RESULT) != B_OUTCOME_WON) {
         goto(BattleSpire_EventScript_Lost)
+    }
+    callnative(OrchidSpire_ScoreTrial)
+    if (var(VAR_0x8005) == 1) {
+        playse(SE_SUCCESS)
+        msgbox(format("Trial cleared! You earned a Summit Token. You have {STR_VAR_2}."))
+    } elif (var(VAR_0x8005) == 2) {
+        msgbox(format("You won, but the trial wasn't cleared."))
     }
     callnative(OrchidSpire_ClearFloor)
     setflag(FLAG_TEMP_1)
@@ -123,6 +133,7 @@ script BattleSpire_EventScript_RestNurse {
     special(HealPlayerParty)
     playfanfare(MUS_HEAL)
     waitfanfare
+    call(BattleSpire_EventScript_BoonShop)
     msgbox(format("Would you like to retire from the Spire here?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         goto(BattleSpire_EventScript_LeaveSpire)
@@ -166,4 +177,44 @@ script BattleSpire_EventScript_Tycoon {
         msgbox(format("Climb again any time. I'll be waiting."))
     }
     goto(BattleSpire_EventScript_LeaveSpire)
+}
+
+// Summit Tokens buy boons that last until the next Rest floor
+script BattleSpire_EventScript_BoonShop {
+    callnative(OrchidSpire_BufferBoons)
+    if (var(VAR_RESULT) == 0) {
+        return
+    }
+    buffernumberstring(STR_VAR_1, VAR_RESULT)
+    msgbox(format("You have {STR_VAR_1} Summit Tokens. Boons last until the next Rest floor."))
+    goto(BattleSpire_EventScript_BoonMenu)
+}
+
+script BattleSpire_EventScript_BoonMenu {
+    callnative(OrchidSpire_BufferBoons)
+    message(format("Which boon would you like?"))
+    waitmessage
+    dynmultipush("{STR_VAR_1}", 0)
+    dynmultipush("{STR_VAR_2}", 1)
+    dynmultipush("{STR_VAR_3}", 2)
+    dynmultipush("Done", 3)
+    dynmultistack(0, 0, FALSE, 4, FALSE, 0, NULL)
+    if (var(VAR_RESULT) >= 3) {
+        return
+    }
+    copyvar(VAR_0x8004, VAR_RESULT)
+    switch (var(VAR_0x8004)) {
+        case 0: msgbox(format("Mountain Air heals your team a quarter of their HP after every floor's battle."))
+        case 1: msgbox(format("Sure Footing keeps the thin air's rocks and spikes off your side."))
+        case 2: msgbox(format("Summit Focus starts your lead at +1 Speed in every battle."))
+    }
+    copyvar(VAR_RESULT, VAR_0x8004)
+    callnative(OrchidSpire_BuyBoon)
+    if (var(VAR_RESULT) == TRUE) {
+        playse(SE_SHOP)
+        msgbox(format("Done! It lasts until the next Rest floor."))
+    } else {
+        msgbox(format("You can't take that one."))
+    }
+    goto(BattleSpire_EventScript_BoonMenu)
 }

@@ -6,3 +6,11 @@ static const u16 sSpireFloorMaps[] =
     MAP_BATTLE_SPIRE_FLOOR_03,
     MAP_BATTLE_SPIRE_FLOOR_04,
 };
+
+static const u8 sSpireFloorFields[] =
+{
+    SPIRE_FIELD_PSYCHIC,
+    SPIRE_FIELD_TAILWIND,
+    SPIRE_FIELD_TRICK_ROOM,
+    SPIRE_FIELD_MIXED,
+};

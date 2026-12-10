@@ -109,6 +109,10 @@ u32 OrchidMarket_GetStallOffer(u32 set, u32 stall);
 bool32 OrchidMarket_IsStallTough(u32 set, u32 stall);
 u32 OrchidMarket_GetStallStatus(u32 stall);
 void OrchidMarket_GetOrder(u32 set, struct OrchidMarketOrder *order);
+u32 OrchidMarket_GetCallStall(void);
+u32 OrchidMarket_GetFlavorStat(u32 flavor);
+u32 OrchidMarket_TakeSnackFlavor(void);
+u32 OrchidMarket_GetDishFlavor(void);
 u32 OrchidMarket_GetCategory(u32 ingredient);
 u32 OrchidMarket_GetFlavorValue(u32 ingredient, u32 flavor);
 u32 OrchidMarket_GetBasketItem(u32 slot);   // ingredient id, 0 = empty

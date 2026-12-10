@@ -10,7 +10,9 @@ script BattleClub_EventScript_Guide {
     setvar(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_ARENA)
     setvar(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES)
     msgbox(format("Welcome to the Battle Club! Bring three Pokémon and battle seven trainers a night, from nine till three."))
-    msgbox(format("Before every battle our DJ spins a track that shakes up the floor. The later it gets, the wilder the music!"))
+    msgbox(format("Only music Pokémon get in: singers, dancers and anything with a voice. Nobody here is Soundproof!"))
+    msgbox(format("Every track has a beat. On LOUD turns, sound moves and big hits are louder. On quiet turns they fall flat, but status moves slip in first."))
+    msgbox(format("When the beat DROPS, everything hits harder! Play on the beat to win the crowd, and the DJ will play your request."))
     message(format("Which level would you like to dance at?"))
     waitmessage
     multichoice(17, 6, MULTI_LEVEL_MODE, FALSE)
@@ -21,7 +23,7 @@ script BattleClub_EventScript_Guide {
     }
     frontier_checkineligible
     if (var(VAR_0x8004) == TRUE) {
-        msgbox(format("You need three different Pokémon that are allowed in the Club, holding different items."))
+        msgbox(format("You need three different music Pokémon, holding different items. Singers, dancers and noisy Pokémon only!"))
         goto(BattleClub_EventScript_GuideCancel)
     }
     frontier_set(FRONTIER_DATA_LVL_MODE, VAR_RESULT)
@@ -96,11 +98,18 @@ script BattleClub_EventScript_NextBattle {
         msgbox(format("DJ: It's {STR_VAR_1}! Battle {STR_VAR_2} of the night!"))
     }
     callnative(OrchidClub_SpinVibe)
+    copyvar(VAR_TEMP_3, VAR_0x8005)
     applymovement(LOCALID_CLUB_DJ, BattleClub_Movement_DjScratch)
     waitmovement(0)
     playse(SE_APPLAUSE)
-    msgbox(format("Now spinning: {STR_VAR_3}!"))
+    if (var(VAR_TEMP_3) == TRUE) {
+        msgbox(format("DJ: The crowd's been shouting for this one. By request: {STR_VAR_3}!"))
+    } else {
+        msgbox(format("Now spinning: {STR_VAR_3}!"))
+    }
     msgbox(gStringVar2, MSGBOX_DEFAULT)
+    callnative(OrchidClub_BufferTrack)
+    msgbox(format("DJ: The beat goes {STR_VAR_1}, and round again!"))
     closemessage
     clearflag(FLAG_TEMP_2)
     addobject(LOCALID_CLUB_OPPONENT)
@@ -122,6 +131,13 @@ script BattleClub_EventScript_NextBattle {
     }
     callnative(OrchidClub_WinBattle)
     copyvar(VAR_TEMP_2, VAR_RESULT)
+    buffernumberstring(STR_VAR_1, VAR_0x8005)
+    if (var(VAR_0x8005) >= 6) {
+        playse(SE_APPLAUSE)
+        msgbox(format("Groove {STR_VAR_1}! The crowd loves you. They'll be shouting for your request next!"))
+    } else {
+        msgbox(format("Groove {STR_VAR_1}. Hit the beat to get the crowd going!"))
+    }
     applymovement(LOCALID_CLUB_OPPONENT, BattleClub_Movement_OpponentOut)
     waitmovement(0)
     removeobject(LOCALID_CLUB_OPPONENT)

@@ -134,174 +134,295 @@ BattleSpire_EventScript_Guard::
 # 76 "data/scripts/battle_spire.pory"
 	msgbox BattleSpire_EventScript_Guard_Text_0
 # 77 "data/scripts/battle_spire.pory"
-	tower_getopponentintro 0
-# 78 "data/scripts/battle_spire.pory"
-	msgbox gStringVar4, MSGBOX_DEFAULT
-# 79 "data/scripts/battle_spire.pory"
-	closemessage
-# 80 "data/scripts/battle_spire.pory"
-	dofacilitytrainerbattle FACILITY_BATTLE_TOWER
-# 81 "data/scripts/battle_spire.pory"
-	waitstate
-# 82 "data/scripts/battle_spire.pory"
-	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
-# 83 "data/scripts/battle_spire.pory"
-	compare VAR_RESULT, B_OUTCOME_WON
-	goto_if_ne BattleSpire_EventScript_Guard_2
+	compare VAR_0x8005, TRUE
+	goto_if_eq BattleSpire_EventScript_Guard_2
 BattleSpire_EventScript_Guard_1:
+# 80 "data/scripts/battle_spire.pory"
+	tower_getopponentintro 0
+# 81 "data/scripts/battle_spire.pory"
+	msgbox gStringVar4, MSGBOX_DEFAULT
+# 82 "data/scripts/battle_spire.pory"
+	closemessage
+# 83 "data/scripts/battle_spire.pory"
+	dofacilitytrainerbattle FACILITY_BATTLE_TOWER
+# 84 "data/scripts/battle_spire.pory"
+	waitstate
+# 85 "data/scripts/battle_spire.pory"
+	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
 # 86 "data/scripts/battle_spire.pory"
-	callnative OrchidSpire_ClearFloor
-# 87 "data/scripts/battle_spire.pory"
-	setflag FLAG_TEMP_1
-# 88 "data/scripts/battle_spire.pory"
-	fadescreenspeed FADE_TO_BLACK, 4
+	compare VAR_RESULT, B_OUTCOME_WON
+	goto_if_ne BattleSpire_EventScript_Guard_5
+BattleSpire_EventScript_Guard_4:
 # 89 "data/scripts/battle_spire.pory"
-	removeobject VAR_LAST_TALKED
+	callnative OrchidSpire_ScoreTrial
 # 90 "data/scripts/battle_spire.pory"
+	compare VAR_0x8005, 1
+	goto_if_eq BattleSpire_EventScript_Guard_8
+# 93 "data/scripts/battle_spire.pory"
+	compare VAR_0x8005, 2
+	goto_if_eq BattleSpire_EventScript_Guard_9
+BattleSpire_EventScript_Guard_7:
+# 96 "data/scripts/battle_spire.pory"
+	callnative OrchidSpire_ClearFloor
+# 97 "data/scripts/battle_spire.pory"
+	setflag FLAG_TEMP_1
+# 98 "data/scripts/battle_spire.pory"
+	fadescreenspeed FADE_TO_BLACK, 4
+# 99 "data/scripts/battle_spire.pory"
+	removeobject VAR_LAST_TALKED
+# 100 "data/scripts/battle_spire.pory"
 	fadescreenspeed FADE_FROM_BLACK, 4
-# 91 "data/scripts/battle_spire.pory"
+# 101 "data/scripts/battle_spire.pory"
 	release
 	end
 
 BattleSpire_EventScript_Guard_2:
-# 84 "data/scripts/battle_spire.pory"
-	goto BattleSpire_EventScript_Lost
+# 78 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_Guard_Text_1
 	goto BattleSpire_EventScript_Guard_1
+
+BattleSpire_EventScript_Guard_5:
+# 87 "data/scripts/battle_spire.pory"
+	goto BattleSpire_EventScript_Lost
+	goto BattleSpire_EventScript_Guard_4
+
+BattleSpire_EventScript_Guard_8:
+# 91 "data/scripts/battle_spire.pory"
+	playse SE_SUCCESS
+# 92 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_Guard_Text_2
+	goto BattleSpire_EventScript_Guard_7
+
+BattleSpire_EventScript_Guard_9:
+# 94 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_Guard_Text_3
+	goto BattleSpire_EventScript_Guard_7
 
 
 BattleSpire_EventScript_Lost::
-# 96 "data/scripts/battle_spire.pory"
+# 106 "data/scripts/battle_spire.pory"
 	callnative OrchidSpire_GetFloorsCleared
-# 97 "data/scripts/battle_spire.pory"
+# 107 "data/scripts/battle_spire.pory"
 	msgbox BattleSpire_EventScript_Lost_Text_0
-# 98 "data/scripts/battle_spire.pory"
+# 108 "data/scripts/battle_spire.pory"
 	goto BattleSpire_EventScript_LeaveSpire
 	return
 
 
 BattleSpire_EventScript_LeaveSpire::
-# 102 "data/scripts/battle_spire.pory"
+# 112 "data/scripts/battle_spire.pory"
 	special LoadPlayerParty
-# 103 "data/scripts/battle_spire.pory"
+# 113 "data/scripts/battle_spire.pory"
 	special HealPlayerParty
-# 104 "data/scripts/battle_spire.pory"
+# 114 "data/scripts/battle_spire.pory"
 	callnative OrchidSpire_EndRun
-# 105 "data/scripts/battle_spire.pory"
+# 115 "data/scripts/battle_spire.pory"
 	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, 6, 7
-# 106 "data/scripts/battle_spire.pory"
+# 116 "data/scripts/battle_spire.pory"
 	waitstate
 	end
 
 
 BattleSpire_EventScript_RestOnTransition::
-# 113 "data/scripts/battle_spire.pory"
+# 123 "data/scripts/battle_spire.pory"
 	setflag FLAG_TEMP_HIDE_FOLLOWER
-# 114 "data/scripts/battle_spire.pory"
+# 124 "data/scripts/battle_spire.pory"
 	callnative OrchidSpire_EnterRestFloor
 	return
 
 
 BattleSpire_EventScript_RestNurse::
-# 118 "data/scripts/battle_spire.pory"
+# 128 "data/scripts/battle_spire.pory"
 	lock
-# 119 "data/scripts/battle_spire.pory"
+# 129 "data/scripts/battle_spire.pory"
 	faceplayer
-# 120 "data/scripts/battle_spire.pory"
+# 130 "data/scripts/battle_spire.pory"
 	callnative OrchidSpire_GetFloorsCleared
-# 121 "data/scripts/battle_spire.pory"
+# 131 "data/scripts/battle_spire.pory"
 	msgbox BattleSpire_EventScript_RestNurse_Text_0
-# 122 "data/scripts/battle_spire.pory"
+# 132 "data/scripts/battle_spire.pory"
 	closemessage
-# 123 "data/scripts/battle_spire.pory"
+# 133 "data/scripts/battle_spire.pory"
 	special HealPlayerParty
-# 124 "data/scripts/battle_spire.pory"
+# 134 "data/scripts/battle_spire.pory"
 	playfanfare MUS_HEAL
-# 125 "data/scripts/battle_spire.pory"
+# 135 "data/scripts/battle_spire.pory"
 	waitfanfare
-# 126 "data/scripts/battle_spire.pory"
+# 136 "data/scripts/battle_spire.pory"
+	call BattleSpire_EventScript_BoonShop
+# 137 "data/scripts/battle_spire.pory"
 	msgbox BattleSpire_EventScript_RestNurse_Text_1, MSGBOX_YESNO
-# 127 "data/scripts/battle_spire.pory"
+# 138 "data/scripts/battle_spire.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq BattleSpire_EventScript_RestNurse_2
 BattleSpire_EventScript_RestNurse_1:
-# 130 "data/scripts/battle_spire.pory"
+# 141 "data/scripts/battle_spire.pory"
 	msgbox BattleSpire_EventScript_RestNurse_Text_2
-# 131 "data/scripts/battle_spire.pory"
+# 142 "data/scripts/battle_spire.pory"
 	release
 	end
 
 BattleSpire_EventScript_RestNurse_2:
-# 128 "data/scripts/battle_spire.pory"
+# 139 "data/scripts/battle_spire.pory"
 	goto BattleSpire_EventScript_LeaveSpire
 	goto BattleSpire_EventScript_RestNurse_1
 
 
 BattleSpire_EventScript_TopOnTransition::
-# 138 "data/scripts/battle_spire.pory"
+# 149 "data/scripts/battle_spire.pory"
 	setflag FLAG_TEMP_HIDE_FOLLOWER
-# 139 "data/scripts/battle_spire.pory"
+# 150 "data/scripts/battle_spire.pory"
 	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_TOWER
-# 140 "data/scripts/battle_spire.pory"
+# 151 "data/scripts/battle_spire.pory"
 	frontier_setbrainobj
 	return
 
 
 BattleSpire_EventScript_Tycoon::
-# 144 "data/scripts/battle_spire.pory"
+# 155 "data/scripts/battle_spire.pory"
 	lock
-# 145 "data/scripts/battle_spire.pory"
+# 156 "data/scripts/battle_spire.pory"
 	faceplayer
-# 146 "data/scripts/battle_spire.pory"
+# 157 "data/scripts/battle_spire.pory"
 	msgbox BattleSpire_EventScript_Tycoon_Text_0
-# 147 "data/scripts/battle_spire.pory"
+# 158 "data/scripts/battle_spire.pory"
 	callnative OrchidSpire_PrepareFloorBattle
-# 148 "data/scripts/battle_spire.pory"
+# 159 "data/scripts/battle_spire.pory"
 	closemessage
-# 149 "data/scripts/battle_spire.pory"
+# 160 "data/scripts/battle_spire.pory"
 	dofacilitytrainerbattle FACILITY_BATTLE_TOWER
-# 150 "data/scripts/battle_spire.pory"
+# 161 "data/scripts/battle_spire.pory"
 	waitstate
-# 151 "data/scripts/battle_spire.pory"
+# 162 "data/scripts/battle_spire.pory"
 	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
-# 152 "data/scripts/battle_spire.pory"
+# 163 "data/scripts/battle_spire.pory"
 	compare VAR_RESULT, B_OUTCOME_WON
 	goto_if_ne BattleSpire_EventScript_Tycoon_2
 BattleSpire_EventScript_Tycoon_1:
-# 155 "data/scripts/battle_spire.pory"
+# 166 "data/scripts/battle_spire.pory"
 	callnative OrchidSpire_ClearFloor
-# 156 "data/scripts/battle_spire.pory"
+# 167 "data/scripts/battle_spire.pory"
 	frontier_getsymbols
-# 157 "data/scripts/battle_spire.pory"
+# 168 "data/scripts/battle_spire.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq BattleSpire_EventScript_Tycoon_5
-# 160 "data/scripts/battle_spire.pory"
+# 171 "data/scripts/battle_spire.pory"
 	callnative OrchidFacility_BufferStamp
-# 161 "data/scripts/battle_spire.pory"
+# 172 "data/scripts/battle_spire.pory"
 	frontier_givesymbol
-# 162 "data/scripts/battle_spire.pory"
+# 173 "data/scripts/battle_spire.pory"
 	playfanfare MUS_OBTAIN_SYMBOL
-# 163 "data/scripts/battle_spire.pory"
+# 174 "data/scripts/battle_spire.pory"
 	message BattleSpire_EventScript_Tycoon_Text_2
-# 164 "data/scripts/battle_spire.pory"
+# 175 "data/scripts/battle_spire.pory"
 	waitmessage
-# 165 "data/scripts/battle_spire.pory"
+# 176 "data/scripts/battle_spire.pory"
 	waitfanfare
-# 166 "data/scripts/battle_spire.pory"
+# 177 "data/scripts/battle_spire.pory"
 	msgbox BattleSpire_EventScript_Tycoon_Text_3
 BattleSpire_EventScript_Tycoon_4:
-# 168 "data/scripts/battle_spire.pory"
+# 179 "data/scripts/battle_spire.pory"
 	goto BattleSpire_EventScript_LeaveSpire
 	return
 
 BattleSpire_EventScript_Tycoon_2:
-# 153 "data/scripts/battle_spire.pory"
+# 164 "data/scripts/battle_spire.pory"
 	goto BattleSpire_EventScript_Lost
 	goto BattleSpire_EventScript_Tycoon_1
 
 BattleSpire_EventScript_Tycoon_5:
-# 158 "data/scripts/battle_spire.pory"
+# 169 "data/scripts/battle_spire.pory"
 	msgbox BattleSpire_EventScript_Tycoon_Text_1
 	goto BattleSpire_EventScript_Tycoon_4
+
+
+BattleSpire_EventScript_BoonShop::
+# 184 "data/scripts/battle_spire.pory"
+	callnative OrchidSpire_BufferBoons
+# 185 "data/scripts/battle_spire.pory"
+	compare VAR_RESULT, 0
+	goto_if_eq BattleSpire_EventScript_BoonShop_2
+# 188 "data/scripts/battle_spire.pory"
+	buffernumberstring STR_VAR_1, VAR_RESULT
+# 189 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_BoonShop_Text_0
+# 190 "data/scripts/battle_spire.pory"
+	goto BattleSpire_EventScript_BoonMenu
+	return
+
+BattleSpire_EventScript_BoonShop_2:
+	return
+
+
+BattleSpire_EventScript_BoonMenu::
+# 194 "data/scripts/battle_spire.pory"
+	callnative OrchidSpire_BufferBoons
+# 195 "data/scripts/battle_spire.pory"
+	message BattleSpire_EventScript_BoonMenu_Text_0
+# 196 "data/scripts/battle_spire.pory"
+	waitmessage
+# 197 "data/scripts/battle_spire.pory"
+	dynmultipush BattleSpire_EventScript_BoonMenu_Text_1, 0
+# 198 "data/scripts/battle_spire.pory"
+	dynmultipush BattleSpire_EventScript_BoonMenu_Text_2, 1
+# 199 "data/scripts/battle_spire.pory"
+	dynmultipush BattleSpire_EventScript_BoonMenu_Text_3, 2
+# 200 "data/scripts/battle_spire.pory"
+	dynmultipush BattleSpire_EventScript_BoonMenu_Text_4, 3
+# 201 "data/scripts/battle_spire.pory"
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, NULL
+# 202 "data/scripts/battle_spire.pory"
+	compare VAR_RESULT, 3
+	goto_if_ge BattleSpire_EventScript_BoonMenu_2
+# 205 "data/scripts/battle_spire.pory"
+	copyvar VAR_0x8004, VAR_RESULT
+# 206 "data/scripts/battle_spire.pory"
+	switch VAR_0x8004
+# 207 "data/scripts/battle_spire.pory"
+	case 0, BattleSpire_EventScript_BoonMenu_6
+# 208 "data/scripts/battle_spire.pory"
+	case 1, BattleSpire_EventScript_BoonMenu_7
+# 209 "data/scripts/battle_spire.pory"
+	case 2, BattleSpire_EventScript_BoonMenu_8
+BattleSpire_EventScript_BoonMenu_4:
+# 211 "data/scripts/battle_spire.pory"
+	copyvar VAR_RESULT, VAR_0x8004
+# 212 "data/scripts/battle_spire.pory"
+	callnative OrchidSpire_BuyBoon
+# 213 "data/scripts/battle_spire.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq BattleSpire_EventScript_BoonMenu_10
+# 217 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_BoonMenu_Text_9
+BattleSpire_EventScript_BoonMenu_9:
+# 219 "data/scripts/battle_spire.pory"
+	goto BattleSpire_EventScript_BoonMenu
+	return
+
+BattleSpire_EventScript_BoonMenu_2:
+	return
+
+BattleSpire_EventScript_BoonMenu_6:
+# 207 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_BoonMenu_Text_5
+	goto BattleSpire_EventScript_BoonMenu_4
+
+BattleSpire_EventScript_BoonMenu_7:
+# 208 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_BoonMenu_Text_6
+	goto BattleSpire_EventScript_BoonMenu_4
+
+BattleSpire_EventScript_BoonMenu_8:
+# 209 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_BoonMenu_Text_7
+	goto BattleSpire_EventScript_BoonMenu_4
+
+BattleSpire_EventScript_BoonMenu_10:
+# 214 "data/scripts/battle_spire.pory"
+	playse SE_SHOP
+# 215 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_BoonMenu_Text_8
+	goto BattleSpire_EventScript_BoonMenu_9
 
 
 BattleSpire_EventScript_Guide_Text_0:
@@ -345,40 +466,103 @@ BattleSpire_EventScript_Guard_Text_0:
 	.string "Floor {STR_VAR_1}. Nobody gets past\n"
 	.string "me!$"
 
+BattleSpire_EventScript_Guard_Text_1:
+# 78 "data/scripts/battle_spire.pory"
+	.string "This floor's trial: {STR_VAR_2}.\n"
+	.string "Clear it for a Summit Token!$"
+
+BattleSpire_EventScript_Guard_Text_2:
+# 92 "data/scripts/battle_spire.pory"
+	.string "Trial cleared! You earned a Summit\n"
+	.string "Token. You have {STR_VAR_2}.$"
+
+BattleSpire_EventScript_Guard_Text_3:
+# 94 "data/scripts/battle_spire.pory"
+	.string "You won, but the trial wasn't cleared.$"
+
 BattleSpire_EventScript_Lost_Text_0:
-# 97 "data/scripts/battle_spire.pory"
+# 107 "data/scripts/battle_spire.pory"
 	.string "Your climb ends here, after\n"
 	.string "{STR_VAR_1} floors.$"
 
 BattleSpire_EventScript_RestNurse_Text_0:
-# 121 "data/scripts/battle_spire.pory"
+# 131 "data/scripts/battle_spire.pory"
 	.string "{STR_VAR_1} floors climbed! Let me\n"
 	.string "restore your Pokémon.$"
 
 BattleSpire_EventScript_RestNurse_Text_1:
-# 126 "data/scripts/battle_spire.pory"
+# 137 "data/scripts/battle_spire.pory"
 	.string "Would you like to retire from the Spire\n"
 	.string "here?$"
 
 BattleSpire_EventScript_RestNurse_Text_2:
-# 130 "data/scripts/battle_spire.pory"
+# 141 "data/scripts/battle_spire.pory"
 	.string "The stairs are open. Good luck!$"
 
 BattleSpire_EventScript_Tycoon_Text_0:
-# 146 "data/scripts/battle_spire.pory"
+# 157 "data/scripts/battle_spire.pory"
 	.string "So you made it to the top. I am the Spire\n"
 	.string "Tycoon, and this is as far as you go!$"
 
 BattleSpire_EventScript_Tycoon_Text_1:
-# 158 "data/scripts/battle_spire.pory"
+# 169 "data/scripts/battle_spire.pory"
 	.string "You've conquered the Spire again.\n"
 	.string "There's nothing left to prove.$"
 
 BattleSpire_EventScript_Tycoon_Text_2:
-# 163 "data/scripts/battle_spire.pory"
+# 174 "data/scripts/battle_spire.pory"
 	.string "{PLAYER}'s Pokétopia Pass got the\n"
 	.string "{STR_VAR_1}!$"
 
 BattleSpire_EventScript_Tycoon_Text_3:
-# 166 "data/scripts/battle_spire.pory"
+# 177 "data/scripts/battle_spire.pory"
 	.string "Climb again any time. I'll be waiting.$"
+
+BattleSpire_EventScript_BoonShop_Text_0:
+# 189 "data/scripts/battle_spire.pory"
+	.string "You have {STR_VAR_1} Summit Tokens.\n"
+	.string "Boons last until the next Rest floor.$"
+
+BattleSpire_EventScript_BoonMenu_Text_0:
+# 195 "data/scripts/battle_spire.pory"
+	.string "Which boon would you like?$"
+
+BattleSpire_EventScript_BoonMenu_Text_1:
+# 197 "data/scripts/battle_spire.pory"
+	.string "{STR_VAR_1}$"
+
+BattleSpire_EventScript_BoonMenu_Text_2:
+# 198 "data/scripts/battle_spire.pory"
+	.string "{STR_VAR_2}$"
+
+BattleSpire_EventScript_BoonMenu_Text_3:
+# 199 "data/scripts/battle_spire.pory"
+	.string "{STR_VAR_3}$"
+
+BattleSpire_EventScript_BoonMenu_Text_4:
+# 200 "data/scripts/battle_spire.pory"
+	.string "Done$"
+
+BattleSpire_EventScript_BoonMenu_Text_5:
+# 207 "data/scripts/battle_spire.pory"
+	.string "Mountain Air heals your team a quarter\n"
+	.string "of their HP after every floor's battle.$"
+
+BattleSpire_EventScript_BoonMenu_Text_6:
+# 208 "data/scripts/battle_spire.pory"
+	.string "Sure Footing keeps the thin air's rocks\n"
+	.string "and spikes off your side.$"
+
+BattleSpire_EventScript_BoonMenu_Text_7:
+# 209 "data/scripts/battle_spire.pory"
+	.string "Summit Focus starts your lead at +1\n"
+	.string "Speed in every battle.$"
+
+BattleSpire_EventScript_BoonMenu_Text_8:
+# 215 "data/scripts/battle_spire.pory"
+	.string "Done! It lasts until the next Rest\n"
+	.string "floor.$"
+
+BattleSpire_EventScript_BoonMenu_Text_9:
+# 217 "data/scripts/battle_spire.pory"
+	.string "You can't take that one.$"

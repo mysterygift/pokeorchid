@@ -25,6 +25,9 @@ enum OrchidDungeonRelic
     RELIC_AMULET,   // curses can't inflict status conditions
     RELIC_PHOENIX,  // fainted Pokémon get up with 25% HP on each new floor
     RELIC_VIGOR,    // the party heals 10% HP on each new floor
+    RELIC_SCOPE,    // battle: your Pokémon start with Focus Energy
+    RELIC_SHELL,    // battle: heal 1/8 of the damage your Pokémon deal
+    RELIC_BRAVE,    // battle: once a floor, a Pokémon survives a KO with 1 HP
     RELIC_COUNT,
 };
 
@@ -52,6 +55,7 @@ bool32 OrchidDungeon_IsMinibossFloor(u32 floor);
 bool32 OrchidDungeon_IsNurseFloor(u32 floor);
 bool32 OrchidDungeon_IsShopFloor(u32 floor);
 bool32 OrchidDungeon_HasRelic(u32 relic);
+bool32 OrchidDungeon_UseBraveCharm(void);
 u32 OrchidDungeon_GetCoins(void);
 u32 OrchidDungeon_GetRelicChoices(u32 floor, u8 *choices);
 u32 OrchidDungeon_GetCursePercent(u32 floor);

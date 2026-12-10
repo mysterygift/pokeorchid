@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_club.h"
 #include "orchid_dungeon.h"
 #include "orchid_facilities.h"
 #include "frontier_util.h"
@@ -2059,6 +2060,8 @@ static void AppendIfValid(enum Species species, enum Item heldItem, u16 hp, enum
         return;
     if (gSpeciesInfo[species].isFrontierBanned)
         return;
+    if (VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_ARENA && !OrchidClub_IsSpeciesAllowed(species))
+        return; // Orchid: the Battle Club only lets in music Pokémon
     // Orchid: any level may enter; the challenge sets everyone to the flat level
 
     for (i = 0; i < *count && speciesArray[i] != species; i++)
