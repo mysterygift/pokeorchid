@@ -1855,6 +1855,7 @@ extern const u16 gOrchidHealthbar_Pal[];
 extern const u32 gOrchidHealthboxDoublesPlayer_Gfx[];
 extern const u32 gOrchidHealthboxDoublesOpponent_Gfx[];
 extern const u32 gOrchidHealthboxSafari_Gfx[];
+extern const u32 gOrchidHealthboxPark_Gfx[];
 extern const u32 gOrchidHealthbarDoublesPlayer_Gfx[];
 extern const u32 gOrchidHealthbarDoublesOpponent_Gfx[];
 extern const u32 gOrchidBattleTray_Gfx[];

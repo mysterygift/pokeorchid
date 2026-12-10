@@ -1,4 +1,4 @@
-// Battle Garden: catch a team with Safari Balls, then beat 7 elite trainers with it. Runs in the Battle
+// Battle Garden: catch a team with Park Balls, then beat 7 elite trainers with it. Runs in the Battle
 // Pike's slot (ORCHID_FACILITY_GARDEN == FRONTIER_FACILITY_PIKE). Your own party waits at the counter
 // (SavePlayerParty) and every set starts from an empty party: no loaners, even below three.
 //   run.progress = court battles won this run; set = progress / 7
@@ -158,7 +158,7 @@ void OrchidGarden_StartRun(void)
     OrchidGarden_StartCatchPhase();
 }
 
-// Empties the party and hands out the Safari Balls. The real party is already saved.
+// Empties the party and hands out the Park Balls (Safari rules, counted in gNumSafariBalls). The real party is already saved.
 void OrchidGarden_StartCatchPhase(void)
 {
     ZeroPlayerPartyMons();
@@ -166,11 +166,11 @@ void OrchidGarden_StartCatchPhase(void)
     gSaveBlock3Ptr->facilityRun.data[GARDEN_PHASE] = PHASE_CATCH;
     memset(&gSaveBlock3Ptr->facilityRun.data[GARDEN_PETALS], 0, PARTY_SIZE);
     SetSafariZoneFlag();
-    gNumSafariBalls = ORCHID_GARDEN_SAFARI_BALLS;
+    gNumSafariBalls = ORCHID_GARDEN_PARK_BALLS;
     gSafariZoneStepCounter = ORCHID_GARDEN_STEPS;
 }
 
-// STR_VAR_1 = Pokémon caught, STR_VAR_2 = Safari Balls left
+// STR_VAR_1 = Pokémon caught, STR_VAR_2 = Park Balls left
 void OrchidGarden_GetCatchStatus(void)
 {
     ConvertIntToDecimalStringN(gStringVar1, CalculatePlayerPartyCount(), STR_CONV_MODE_LEFT_ALIGN, 1);

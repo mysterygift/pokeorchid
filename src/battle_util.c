@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_garden.h"
 #include "orchid_battle.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -865,7 +866,7 @@ void HandleAction_SafariZoneBallThrow(void)
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
     gNumSafariBalls--;
-    gLastUsedItem = ITEM_SAFARI_BALL;
+    gLastUsedItem = OrchidGarden_IsCatchPhase() ? ITEM_PARK_BALL : ITEM_SAFARI_BALL; // Orchid: the Garden hands out Park Balls
     gBattlescriptCurrInstr = BattleScript_SafariBallThrow;
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_garden.h"
 #include "graphics.h"
 #include "window.h"
 #include "gpu_regs.h"
@@ -8035,6 +8036,10 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
         else if (B_SAFARI_BALL_MODIFIER <= GEN_7)
             ball->multiplier = 150;
         break;
+    case BALL_PARK:
+        if (OrchidGarden_IsCatchPhase())
+            ball->multiplier = ORCHID_GARDEN_PARK_BALL_MULT; // Orchid: the Garden's catch-a-team balls
+        break;
     case BALL_SPORT:
         if (B_SPORT_BALL_MODIFIER <= GEN_7)
             ball->multiplier = 150;
@@ -8102,6 +8107,8 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
         if (FlagGet(i))
             badgeCount++;
     }
+    if (OrchidGarden_IsCatchPhase())
+        badgeCount = NUM_BADGES; // Orchid: no missing-badge penalty for the Garden's flat-level Pokémon
     if (GetConfig(B_MISSING_BADGE_CATCH_MALUS) == GEN_8 && badgeCount < NUM_BADGES && gBattleMons[playerBattler].level < battleMon->level)
         odds = odds * 410 / 4096;
     if (GetConfig(B_MISSING_BADGE_CATCH_MALUS) == GEN_9 && badgeCount < NUM_BADGES)

@@ -335,6 +335,14 @@ hooked into the engine (damage, accuracy, priority, move end, end of turn, gimmi
 | Factory | **Overclock.** Each set sanctions Terastal or Dynamax (seeded). A Pokémon must charge to 4 before it may use it: +1 per hit landed (+2 super-effective), +1 per hit taken. Foes charge too. Other gimmicks are off. Tera type = the type of its strongest attack. |
 | Spire | **Floor trials.** Each guard sets a trial: Swift (win in 5 turns), Steady (no switching), Unscathed (no faints), Variety (never the same move twice running), Fair (no super-effective hits), Bold (no status moves). Clearing one earns a Summit Token; the Rest floor nurse trades tokens for boons until the next Rest floor: Mountain Air (heal 25% after battles), Sure Footing (no altitude hazards), Focus (lead +1 Speed). The floor's puzzle type still sets its field, and every 25 floors adds a hazard. |
 
+Garden catching (2026-12-10, user: "too tough to catch Pokémon for your team"): the catch phase
+hands out 15 Park Balls instead of Safari Balls. Every Pokémon starts at the same catch rate (Safari
+factor 10 = rate 127), Park Balls are x4 and the Gen 9 missing-badge penalty is off, so a full-HP
+throw catches about 78% of the time (four shake checks) and one Go Near makes it certain. Pokémon
+start calm: 5% a turn to run instead of 15%. Before, a pool Pokémon (rate ~45) with few badges was
+about a 3% catch. Play-tested: 6 caught in 8 throws, none fled. The battle tab reads PARK BALLS
+(orchid_healthbox_park.png) and the start-menu chip shows the Park Ball.
+
 Gotcha: the engine counts the turn at the start of the end-of-turn phase (ENDTURN_ORDER), so in
 OrchidBattle_EndTurn gBattleTurnCounter is already the turn about to start.
 

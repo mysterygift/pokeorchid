@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_garden.h"
 #include "malloc.h"
 #include "battle.h"
 #include "pokemon.h"
@@ -760,12 +761,20 @@ static u32 GetOrchidBoxLayout(enum BattlerId battler)
     return isPlayer ? ORCHID_LAYOUT_PLR : ORCHID_LAYOUT_OPP;
 }
 
+// Box art for a layout. The Battle Garden's catch phase labels the Safari box PARK BALLS.
+static const u32 *OrchidBoxGfx(u32 layout)
+{
+    if (layout == ORCHID_LAYOUT_SAFARI && OrchidGarden_IsCatchPhase())
+        return gOrchidHealthboxPark_Gfx;
+    return sOrchidBoxGfx[layout];
+}
+
 // Box (or bar strip) art for a battler, for BattleLoadAllHealthBoxesGfx.
 const u32 *GetOrchidHealthboxGfx(enum BattlerId battler, bool32 bar)
 {
     if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && IsOnPlayerSide(battler))
-        return bar ? NULL : gOrchidHealthboxSafari_Gfx;
-    return bar ? sOrchidBarGfx[GetOrchidBoxLayout(battler)] : sOrchidBoxGfx[GetOrchidBoxLayout(battler)];
+        return bar ? NULL : OrchidBoxGfx(ORCHID_LAYOUT_SAFARI);
+    return bar ? sOrchidBarGfx[GetOrchidBoxLayout(battler)] : OrchidBoxGfx(GetOrchidBoxLayout(battler));
 }
 
 static inline const struct OrchidBoxLayout *OrchidLayout(u8 healthboxSpriteId)
@@ -817,7 +826,7 @@ static void OrchidBoxRestoreRect(u8 healthboxSpriteId, s32 x0, s32 y0, s32 w, s3
 {
     s32 x, y;
     u32 tileNum = gSprites[healthboxSpriteId].oam.tileNum;
-    const u8 *src = (const u8 *)sOrchidBoxGfx[gSprites[gSprites[healthboxSpriteId].oam.affineParam].hOrchid_Layout];
+    const u8 *src = (const u8 *)OrchidBoxGfx(gSprites[gSprites[healthboxSpriteId].oam.affineParam].hOrchid_Layout);
 
     for (y = y0; y < y0 + h; y++)
     {
@@ -1115,7 +1124,7 @@ static u8 CreateOrchidHealthboxSprites(enum BattlerId battler)
     gSprites[rightId].hOther_HealthBoxSpriteId = leftId;
     gSprites[rightId].callback = SpriteCB_HealthBoxOther;
     gSprites[rightId].hOrchid_Layout = layout;
-    CpuCopy32(sOrchidBoxGfx[layout], (void *)(OBJ_VRAM0 + gSprites[leftId].oam.tileNum * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
+    CpuCopy32(OrchidBoxGfx(layout), (void *)(OBJ_VRAM0 + gSprites[leftId].oam.tileNum * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
 
     barId = CreateSpriteAtEnd(&sOrchidHealthbarTemplates[gBattlerPositions[battler]], 140, 60, 0);
     SetSubspriteTables(&gSprites[barId], &sOrchidHealthBar_SubspriteTables[lay->stripDY != 23]);
@@ -1264,7 +1273,7 @@ u8 CreateSafariPlayerHealthboxSprites(void)
         gSprites[healthboxRightSpriteId].hOther_HealthBoxSpriteId = healthboxLeftSpriteId;
         gSprites[healthboxRightSpriteId].callback = SpriteCB_HealthBoxOther;
         gSprites[healthboxRightSpriteId].hOrchid_Layout = ORCHID_LAYOUT_SAFARI;
-        CpuCopy32(gOrchidHealthboxSafari_Gfx, (void *)(OBJ_VRAM0 + gSprites[healthboxLeftSpriteId].oam.tileNum * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
+        CpuCopy32(OrchidBoxGfx(ORCHID_LAYOUT_SAFARI), (void *)(OBJ_VRAM0 + gSprites[healthboxLeftSpriteId].oam.tileNum * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
         return healthboxLeftSpriteId;
     }
 

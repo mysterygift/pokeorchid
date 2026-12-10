@@ -357,7 +357,7 @@ TEST("Orchid Garden: wild Pokémon in the catch phase are pool sets at the flat 
     OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);
     OrchidGarden_StartCatchPhase();
     EXPECT(OrchidGarden_IsCatchPhase());
-    EXPECT_EQ(gNumSafariBalls, ORCHID_GARDEN_SAFARI_BALLS);
+    EXPECT_EQ(gNumSafariBalls, ORCHID_GARDEN_PARK_BALLS);
     EXPECT_EQ(CalculatePlayerPartyCount(), 0);
     for (i = 0; i < 2; i++)
     {
