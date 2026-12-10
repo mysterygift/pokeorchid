@@ -1238,9 +1238,9 @@ static void ExecuteMatchCall(u8 taskId)
     }
 }
 
-// Orchid: the field call box is the Orchid field message box (white panel, purple end cap, INK text; see
+// Orchid: the field call box is the Orchid field message box (white panel, INK text, no end caps; see
 // dev_scripts/orchid_ui/export_msgbox.py), so it has the field text window's geometry and uses the message box's
-// tiles and palette. The Rotom Phone icon fills the window's first 4 columns, text starts after it (176 px).
+// tiles and palette. The Rotom Phone icon fills the window's first 4 columns, text starts after it (184 px).
 static const struct WindowTemplate sMatchCallTextWindow =
 {
     .bg = 0,
@@ -1439,8 +1439,8 @@ void RedrawMatchCallTextBoxBorder(void)
 }
 
 // One frame row of the Orchid message box around the call window (rowOffset relative to the window's top), laid
-// out like menu.c's WindowFunc_DrawDialogueFrame: two left end-cap columns, the edge, and the right end-cap, which
-// reaches into the window's last column.
+// out like menu.c's WindowFunc_DrawDialogueFrame: two left columns, the edge, the window's last column (top and
+// bottom rows only; MSGBOX_NUM_TILES = leave the window's own cell) and the right column.
 static void DrawOrchidCallBoxRow(u32 windowId, s32 rowOffset, u32 l2, u32 l1, u32 edge, u32 r1, u32 r)
 {
     u32 bg = GetWindowAttribute(windowId, WINDOW_BG);
@@ -1453,11 +1453,12 @@ static void DrawOrchidCallBoxRow(u32 windowId, s32 rowOffset, u32 l2, u32 l1, u3
     FillBgTilemapBufferRect_Palette0(bg, base + l1,   x - 1,         y, 1,         1);
     if (edge != MSGBOX_NUM_TILES)
         FillBgTilemapBufferRect_Palette0(bg, base + edge, x,         y, width - 1, 1);
-    FillBgTilemapBufferRect_Palette0(bg, base + r1,   x + width - 1, y, 1,         1);
+    if (r1 != MSGBOX_NUM_TILES)
+        FillBgTilemapBufferRect_Palette0(bg, base + r1, x + width - 1, y, 1,       1);
     FillBgTilemapBufferRect_Palette0(bg, base + r,    x + width,     y, 1,         1);
 }
 
-// Call after PutWindowTilemap: the middle rows' right end-cap covers the window's last column (no text reaches it).
+// Call after PutWindowTilemap: the frame stays outside the window, so text may use every column.
 static void DrawOrchidCallBoxFrame(u32 windowId)
 {
     u32 i, height = GetWindowAttribute(windowId, WINDOW_HEIGHT);
@@ -1466,7 +1467,7 @@ static void DrawOrchidCallBoxFrame(u32 windowId)
                          MSGBOX_TILE_TOP_R1, MSGBOX_TILE_TOP_R);
     for (i = 0; i < height; i++)
         DrawOrchidCallBoxRow(windowId, i, MSGBOX_TILE_MID_L2, MSGBOX_TILE_MID_L1, MSGBOX_NUM_TILES,
-                             MSGBOX_TILE_MID_R1, MSGBOX_TILE_MID_R);
+                             MSGBOX_NUM_TILES, MSGBOX_TILE_MID_R);
     DrawOrchidCallBoxRow(windowId, height, MSGBOX_TILE_BOT_L2, MSGBOX_TILE_BOT_L1, MSGBOX_TILE_BOT_EDGE,
                          MSGBOX_TILE_BOT_R1, MSGBOX_TILE_BOT_R);
 }

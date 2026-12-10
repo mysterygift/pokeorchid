@@ -52,9 +52,8 @@ TAG_W_MAX = max(text_width("¥999999", "narrow"), text_width("SOLD OUT", "narrow
 
 # BG1 quantity-tag window (covers the tag; the rest of the window is transparent)
 QTY_WIN = (14, 8, 15, 6)                                            # tile x, y, w, h
-# message box: Wn.dialogue_box(2, 15, 27, 4); the text window is one tile narrower (26) so the right
-# end-cap, which reaches 1px into the 27th column, stays frame art
-MSG_WIN = (2, 15, 26, 4)
+# message box: Wn.dialogue_box(2, 15, 27, 4) over a full-width (27 column) text window
+MSG_WIN = (2, 15, 27, 4)
 MSG_FRAME_ROWS = (14, 19)
 
 

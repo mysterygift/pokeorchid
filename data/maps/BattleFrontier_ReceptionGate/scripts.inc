@@ -631,7 +631,7 @@ BattleFrontier_ReceptionGate_Text_ObtainedFrontierPass:
 # 316 "data/maps/BattleFrontier_ReceptionGate/scripts.pory"
 BattleFrontier_ReceptionGate_Text_PlacedTrainerCardInFrontierPass:
 # 317 "data/maps/BattleFrontier_ReceptionGate/scripts.pory"
-	.string "{PLAYER} placed the TRAINER CARD\n"
+	.string "{PLAYER} placed the PERMIT\n"
 # 318 "data/maps/BattleFrontier_ReceptionGate/scripts.pory"
 	.string "in the FRONTIER PASS.$"
 # 319 "data/maps/BattleFrontier_ReceptionGate/scripts.pory"

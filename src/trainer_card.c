@@ -337,7 +337,7 @@ static const u8 sTrainerPicFacilityClass[][GENDER_COUNT] =
 };
 
 // ---------------------------------------------------------------- Orchid card
-// Approved Orchid design (dev_scripts/orchid_ui/mock_card.py); art and layout from export_card.py.
+// Trainer's Permit (dev_scripts/orchid_ui/mock_permit.py); art and layout from export_permit.py.
 // BG0 card art (charblock 0), BG1 card text (charblock 2), BG2 scrolling grid (charblock 0),
 // BG3 earned badges + trainer pic (charblock 1). Link cards and the FRLG card keep the vanilla path.
 static const struct BgTemplate sOrchidCardBgTemplates[4] =
@@ -380,12 +380,23 @@ static const struct WindowTemplate sOrchidCardWindowTemplates[] =
     DUMMY_WIN_TEMPLATE
 };
 
-// Card palette roles (kit.py): 1 INK, 3 WHITE, 5 PANEL_SHADE, 14/15 gender name colour
+// Card palette roles (kit.py): 1 INK, 3 WHITE, 5 PANEL_SHADE, 6 PANEL_DARK, 7 ACCENT_DARK, 10 ACCENT_PALE,
+// 14/15 gender name colour
 static const u8 sOrchidCardInkColors[] = {TEXT_COLOR_TRANSPARENT, 1, 5};
-static const u8 sOrchidCardWhiteColors[] = {TEXT_COLOR_TRANSPARENT, 3, 1};
+static const u8 sOrchidCardTitleColors[] = {TEXT_COLOR_TRANSPARENT, 3, 7};
 static const u8 sOrchidCardNameColors[] = {TEXT_COLOR_TRANSPARENT, 14, 15};
+static const u8 sOrchidCardLabelColors[] = {TEXT_COLOR_TRANSPARENT, 7, 10};    // FONT_SMALL labels
+static const u8 sOrchidCardSerialColors[] = {TEXT_COLOR_TRANSPARENT, 6, TEXT_COLOR_TRANSPARENT};
 
-static const u8 sText_OrchidTrainerCard[] = _("TRAINER CARD");
+static const u8 sText_OrchidTrainerCard[] = _("TRAINER'S PERMIT");
+static const u8 sText_OrchidLabelName[] = _("NAME");
+static const u8 sText_OrchidLabelIdNo[] = _("ID No.");
+static const u8 sText_OrchidLabelMoney[] = _("MONEY");
+static const u8 sText_OrchidLabelPokedex[] = _("POKéDEX");
+static const u8 sText_OrchidLabelTime[] = _("TIME");
+static const u8 sText_OrchidLabelBadges[] = _("BADGES");
+static const u8 sText_OrchidSignature[] = _("SIGNATURE");
+static const u8 sText_OrchidSerialPrefix[] = _("TP<TOSA<");
 static const u8 sText_OrchidUnionRoom[] = _("UNION ROOM");
 static const u8 sText_OrchidContestsWFriends[] = _("CONTESTS W/FRIENDS");
 static const u8 sText_OrchidPokeblocksWFriends[] = _("POKéBLOCKS W/FRIENDS"); // plain letters, not the {POKEBLOCK} glyphs
@@ -415,19 +426,6 @@ static const u8 *const sOrchidCardRowLabels[OCARD_ROW_COUNT] =
     [OCARD_ROW_CONTESTS]      = sText_OrchidContestsWFriends,
     [OCARD_ROW_POKEBLOCKS]    = sText_OrchidPokeblocksWFriends,
     [OCARD_ROW_BATTLE_POINTS] = gText_BattlePtsWon,
-};
-
-// PokéBlocks = the Safari PokéBlock cube, Battle Points = the BP medal (mock_card_extras.py)
-static const u8 sOrchidCardRowIcons[OCARD_ROW_COUNT] =
-{
-    [OCARD_ROW_HOF]           = OCARD_ICON_HOF,
-    [OCARD_ROW_LINK]          = OCARD_ICON_LINK,
-    [OCARD_ROW_TRADES]        = OCARD_ICON_TRADE,
-    [OCARD_ROW_UNION]         = OCARD_ICON_UNION,
-    [OCARD_ROW_BERRY_CRUSH]   = OCARD_ICON_BERRY,
-    [OCARD_ROW_CONTESTS]      = OCARD_ICON_CONTEST,
-    [OCARD_ROW_POKEBLOCKS]    = OCARD_ICON_BLOCK,
-    [OCARD_ROW_BATTLE_POINTS] = OCARD_ICON_BP,
 };
 
 static bool8 (*const sTrainerCardFlipTasks[])(struct Task *) =
@@ -2225,8 +2223,8 @@ static void OrchidCard_BufferBackRows(void)
     }
 }
 
-// BG0 maps: base front / back + star pips, earned sockets and the back-row strips.
-// Link / Union Room front: the badge case is replaced by the profile-phrase well + badge-count pill.
+// BG0 maps: base front (player or link) / back (the ghost portrait follows the bearer's gender)
+// + header stars and the earned badge spots. Every label and value is text.
 static void OrchidCard_BuildTilemaps(void)
 {
     u32 i, j, k;
@@ -2234,11 +2232,8 @@ static void OrchidCard_BuildTilemaps(void)
     u16 *front = sData->frontTilemap;
     u16 *back = sData->backTilemap;
 
-    if (sData->isLink)
-        CpuCopy16(sData->hasPokedex ? sOrchidCardLinkFrontDex : sOrchidCardLinkFrontNoDex, front, sizeof(sOrchidCardFrontDex));
-    else
-        CpuCopy16(sData->hasPokedex ? sOrchidCardFrontDex : sOrchidCardFrontNoDex, front, sizeof(sOrchidCardFrontDex));
-    CpuCopy16(sOrchidCardBack, back, sizeof(sOrchidCardBack));
+    CpuCopy16(sData->isLink ? sOrchidCardLinkFront : sOrchidCardFront, front, sizeof(sOrchidCardFront));
+    CpuCopy16(sData->trainerCard.gender != MALE ? sOrchidCardBackFemale : sOrchidCardBackMale, back, sizeof(sOrchidCardBackMale));
 
     for (j = 0; j < OCARD_PIP_H; j++)
     {
@@ -2260,35 +2255,27 @@ static void OrchidCard_BuildTilemaps(void)
                 front[(p->y + j) * 30 + p->x + i] = p->map[j][i];
         }
     }
-
-    for (k = 0; k < sData->orchidNumRows; k++)
-    {
-        const u16 (*strip)[30] = sOrchidCardRowStrips[sOrchidCardRowIcons[sData->orchidRows[k]]];
-        for (j = 0; j < 2; j++)
-        {
-            for (i = 0; i < 30; i++)
-                back[(OCARD_ROW_TILE + 2 * k + j) * 30 + i] = strip[j][i];
-        }
-    }
 }
 
 static void OrchidCard_PrintHeader(void)
 {
-    u8 buffer[8];
-    s32 x;
-
-    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, OCARD_TITLE_X, OCARD_TITLE_Y, sOrchidCardWhiteColors, TEXT_SKIP_DRAW, sText_OrchidTrainerCard);
-    x = OCARD_ID_X + (OCARD_ID_CAP - GetStringWidth(FONT_NORMAL, gText_TrainerCardIDNo, 0)) / 2 + 1;
-    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, x, OCARD_ID_Y, sOrchidCardWhiteColors, TEXT_SKIP_DRAW, gText_TrainerCardIDNo);
-    ConvertIntToDecimalStringN(buffer, sData->trainerCard.trainerId, STR_CONV_MODE_LEADING_ZEROS, 5);
-    x = OCARD_ID_X + OCARD_ID_CAP + (OCARD_ID_W - OCARD_ID_CAP - GetStringWidth(FONT_NORMAL, buffer, 0)) / 2;
-    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, x, OCARD_ID_Y, sOrchidCardInkColors, TEXT_SKIP_DRAW, buffer);
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, OCARD_TITLE_X, OCARD_TITLE_Y, sOrchidCardTitleColors, TEXT_SKIP_DRAW, sText_OrchidTrainerCard);
 }
 
-static void OrchidCard_PrintValue(u32 row, const u8 *str)
+// One front field: small label at the left of the field column, value right-aligned
+static void OrchidCard_PrintField(u32 row, const u8 *label, const u8 *value, const u8 *colors)
 {
-    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, OCARD_VALUE_RIGHT - GetStringWidth(FONT_NORMAL, str, 0),
-                                 sOrchidCardRowY[row], sOrchidCardInkColors, TEXT_SKIP_DRAW, str);
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_SMALL, OCARD_LABEL_X, sOrchidCardRowY[row] + OCARD_LABEL_DY,
+                                 sOrchidCardLabelColors, TEXT_SKIP_DRAW, label);
+    if (value != NULL)
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, OCARD_VALUE_RIGHT - GetStringWidth(FONT_NORMAL, value, 0),
+                                     sOrchidCardRowY[row], colors, TEXT_SKIP_DRAW, value);
+}
+
+// Rows: NAME, ID No., MONEY, [POKeDEX], TIME. No POKeDEX yet: the row is left out and TIME moves up (vanilla rule).
+static u32 OrchidCard_TimeRow(void)
+{
+    return sData->hasPokedex ? 4 : 3;
 }
 
 static bool8 OrchidCard_PrintFront(void)
@@ -2301,26 +2288,26 @@ static bool8 OrchidCard_PrintFront(void)
         OrchidCard_PrintHeader();
         break;
     case 1:
-        // name in the gender colour, centred on the nameplate
         StringCopy(buffer, sData->trainerCard.playerName);
         ConvertInternationalString(buffer, sData->language);
-        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, OCARD_COL_X + (OCARD_COL_W - GetStringWidth(FONT_NORMAL, buffer, 0)) / 2,
-                                     OCARD_NAME_Y, sOrchidCardNameColors, TEXT_SKIP_DRAW, buffer);
+        OrchidCard_PrintField(0, sText_OrchidLabelName, buffer, sOrchidCardNameColors);
+        ConvertIntToDecimalStringN(buffer, sData->trainerCard.trainerId, STR_CONV_MODE_LEADING_ZEROS, 5);
+        OrchidCard_PrintField(1, sText_OrchidLabelIdNo, buffer, sOrchidCardInkColors);
         break;
     case 2:
         ConvertIntToDecimalStringN(gStringVar1, sData->trainerCard.money, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
         StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
-        OrchidCard_PrintValue(0, gStringVar4);
+        OrchidCard_PrintField(2, sText_OrchidLabelMoney, gStringVar4, sOrchidCardInkColors);
         break;
     case 3:
-        // no POKéDEX yet: the row is not drawn and TIME moves up (vanilla rule)
         if (sData->hasPokedex)
         {
             ConvertIntToDecimalStringN(gStringVar4, sData->trainerCard.caughtMonsCount, STR_CONV_MODE_LEFT_ALIGN, 4);
-            OrchidCard_PrintValue(1, gStringVar4);
+            OrchidCard_PrintField(3, sText_OrchidLabelPokedex, gStringVar4, sOrchidCardInkColors);
         }
         break;
     case 4:
+        OrchidCard_PrintField(OrchidCard_TimeRow(), sText_OrchidLabelTime, NULL, NULL);
         OrchidCard_PrintTime();
         break;
     case 5:
@@ -2335,8 +2322,8 @@ static bool8 OrchidCard_PrintFront(void)
     return FALSE;
 }
 
-// Link front: the easy-chat profile phrase in the well (2 words per line, as vanilla) and the
-// badge count in the pill (the individual badges are not part of the link card)
+// Link front: the easy-chat profile phrase (2 words per line, as vanilla) and the badge count under a
+// BADGES label, in place of the badge row (the individual badges are not part of the link card)
 static void OrchidCard_PrintLinkProfile(void)
 {
     u32 i;
@@ -2351,9 +2338,11 @@ static void OrchidCard_PrintLinkProfile(void)
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, OCARD_PHRASE_X + GetStringWidth(FONT_NORMAL, first, 0) + OCARD_PHRASE_GAP,
                                      sOrchidCardPhraseY[i], sOrchidCardInkColors, TEXT_SKIP_DRAW, sData->easyChatProfile[i * 2 + 1]);
     }
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_SMALL, OCARD_LINK_LABEL_X, OCARD_LINK_LABEL_Y, sOrchidCardLabelColors,
+                                 TEXT_SKIP_DRAW, sText_OrchidLabelBadges);
     ConvertIntToDecimalStringN(buffer, min(sData->trainerCard.badgeCount, NUM_BADGES), STR_CONV_MODE_LEFT_ALIGN, 2);
-    x = OCARD_LINK_BADGES_X + (OCARD_LINK_BADGES_W - GetStringWidth(FONT_NORMAL, buffer, 0)) / 2;
-    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, x, OCARD_LINK_BADGES_Y, sOrchidCardInkColors, TEXT_SKIP_DRAW, buffer);
+    x = OCARD_LINK_LABEL_X + (GetStringWidth(FONT_SMALL, sText_OrchidLabelBadges, 0) - GetStringWidth(FONT_NORMAL, buffer, 0)) / 2;
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, x, OCARD_LINK_COUNT_Y, sOrchidCardInkColors, TEXT_SKIP_DRAW, buffer);
 }
 
 // TIME: the colon blinks every 61 frames (BlinkTimeColon); the width stays fixed
@@ -2363,7 +2352,7 @@ static void OrchidCard_PrintTime(void)
     u32 h = sData->isLink ? sData->trainerCard.playTimeHours : gSaveBlock2Ptr->playTimeHours;
     u32 m = sData->isLink ? sData->trainerCard.playTimeMinutes : gSaveBlock2Ptr->playTimeMinutes;
     s32 x, wHours, wColon, wMinutes;
-    u32 y = sOrchidCardRowY[sData->hasPokedex ? 2 : 1];
+    u32 y = sOrchidCardRowY[OrchidCard_TimeRow()];
 
     if (h > 999)
         h = 999;
@@ -2405,10 +2394,18 @@ static bool8 OrchidCard_PrintBack(void)
         }
         break;
     case 2:
-        // printed signature: the name in the gender colour on the ruled line
+        // printed signature: the name in the gender colour on the line, caption under it
         StringCopy(buffer, sData->trainerCard.playerName);
         ConvertInternationalString(buffer, sData->language);
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, OCARD_SIG_NAME_X, OCARD_SIG_NAME_Y, sOrchidCardNameColors, TEXT_SKIP_DRAW, buffer);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_SMALL, OCARD_SIG_CAPTION_X, OCARD_SIG_CAPTION_Y, sOrchidCardLabelColors,
+                                     TEXT_SKIP_DRAW, sText_OrchidSignature);
+        break;
+    case 3:
+        // permit serial, like the Pokétopia Pass's machine-readable line
+        ConvertIntToDecimalStringN(StringCopy(buffer, sText_OrchidSerialPrefix), sData->trainerCard.trainerId, STR_CONV_MODE_LEADING_ZEROS, 5);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_SMALL, OCARD_SERIAL_RIGHT - GetStringWidth(FONT_SMALL, buffer, 0), OCARD_SERIAL_Y,
+                                     sOrchidCardSerialColors, TEXT_SKIP_DRAW, buffer);
         break;
     default:
         sData->printState = 0;

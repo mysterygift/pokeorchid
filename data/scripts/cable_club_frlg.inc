@@ -1332,12 +1332,12 @@ Text_TrainerTooBusyToNotice_Frlg::
 
 Text_LookedAtPlayersTrainerCard_Frlg::
 	.string "Score! Got to look at {STR_VAR_1}'s\n"
-	.string "TRAINER CARD!$"
+	.string "PERMIT!$"
 
 Text_LookedAtPlayersTrainerCardColored_Frlg::
 	.string "Score! Got to look at {STR_VAR_1}'s\n"
-	.string "TRAINER CARD!\p"
-	.string "It's a {STR_VAR_2} card!$"
+	.string "PERMIT!\p"
+	.string "It's a {STR_VAR_2} permit!$"
 
 Text_TakeSeatStartBattle_Frlg::
 	.string "Please take your seat and start\n"
@@ -1352,7 +1352,7 @@ RecordCorner_Text_ThanksForComing_Frlg::
 	.string "ごりよう　ありがとう　ございました$"
 
 CableClub_Text_TrainerCardDataOverwritten_Frlg::
-	.string "The TRAINER CARD data will\n"
+	.string "The PERMIT data will\n"
 	.string "be overwritten.$"
 
 CableClub_Text_HopeToSeeYouAgain_Frlg::
