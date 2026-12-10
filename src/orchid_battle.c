@@ -29,6 +29,7 @@
 #include "battle.h"
 #include "battle_message.h"
 #include "battle_scripts.h"
+#include "battle_pyramid.h"
 #include "battle_util.h"
 #include "event_data.h"
 #include "frontier_util.h"
@@ -126,8 +127,8 @@ struct OrchidBattleState
     u8 calledTurn;         // Market: the player filled this turn's call (turn + 1)
     u8 lastPartyIndex[2];  // Spire: party slot on the field, player left/right
     u16 lastMove[2];       // Spire: last move used, player left/right
-    u8 charge[MAX_BATTLERS_COUNT]; // Factory: overclock charge
-    u8 overclockShown;     // Factory: battlers announced as overclocked
+    u8 charge[NUM_BATTLE_SIDES][PARTY_SIZE]; // Factory: overclock charge, per Pokémon (not per slot)
+    u8 overclockShown[NUM_BATTLE_SIDES];     // Factory: party slots announced as overclocked
     u8 healBattler;        // pending heal (Shell Chime / a filled call at the serving), 0xFF = none
     u16 healAmount;
 };
@@ -443,9 +444,14 @@ u32 OrchidBattle_GetSanctionedGimmick(u32 set)
     return ((roll >> 16) & 1) ? GIMMICK_DYNAMAX : GIMMICK_TERA;
 }
 
+static u8 *ChargeOf(u32 battler)
+{
+    return &sState.charge[GetBattlerSide(battler)][gBattlerPartyIndexes[battler] % PARTY_SIZE];
+}
+
 static void Charge(u32 battler, u32 amount)
 {
-    sState.charge[battler] = min(sState.charge[battler] + amount, OVERCLOCK_FULL);
+    *ChargeOf(battler) = min(*ChargeOf(battler) + amount, OVERCLOCK_FULL);
 }
 
 static void FactoryMoveEnd(u32 attacker, u32 move)
@@ -495,7 +501,7 @@ s32 OrchidBattle_GimmickRule(u32 battler, u32 gimmick)
 {
     if (sState.kind != KIND_FACTORY)
         return ORCHID_GIMMICK_DEFAULT;
-    if (gimmick != OrchidBattle_GetSanctionedGimmick(FactorySet()) || sState.charge[battler] < OVERCLOCK_FULL)
+    if (gimmick != OrchidBattle_GetSanctionedGimmick(FactorySet()) || *ChargeOf(battler) < OVERCLOCK_FULL)
         return ORCHID_GIMMICK_DENY;
     return ORCHID_GIMMICK_ALLOW;
 }
@@ -571,14 +577,14 @@ static u32 GetKind(void)
         return KIND_NONE;
     if (gBattleTypeFlags & BATTLE_TYPE_FACTORY)
         return KIND_FACTORY;
+    if (OrchidDungeon_IsActive() && InBattlePyramid())
+        return KIND_DUNGEON; // trainers and the wild guardians alike
     if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
         return KIND_NONE;
     if (OrchidClub_IsActive())
         return KIND_CLUB;
     if (OrchidGarden_IsBattlePhase())
         return KIND_GARDEN;
-    if (OrchidDungeon_IsActive())
-        return KIND_DUNGEON;
     if (OrchidMarket_IsActive())
         return KIND_MARKET;
     if (OrchidSpire_InSpire())
@@ -628,8 +634,9 @@ void OrchidBattle_QueueStartEffects(void)
                 continue;
             if (IsOnPlayerSide(battler) && OrchidDungeon_HasRelic(RELIC_SCOPE))
                 gOrchidQueuedVolatiles[battler] |= ORCHID_VOLATILE_FOCUS_ENERGY;
-            // Ambush: a trainer who walked up to you got the jump; walking up to them gets you it
-            if (GetBattlerPosition(battler) == (gTrainerApproachedPlayer ? B_POSITION_OPPONENT_LEFT : B_POSITION_PLAYER_LEFT))
+            // Ambush: a trainer who walked up to you got the jump; walking up to them gets you it.
+            // A guardian rising from the stairs is nobody's ambush.
+            if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && GetBattlerPosition(battler) == (gTrainerApproachedPlayer ? B_POSITION_OPPONENT_LEFT : B_POSITION_PLAYER_LEFT))
             {
                 if (!(gQueuedStatBoosts[battler].stats & (1 << STAT_SPEED)))
                     gQueuedStatBoosts[battler].statChanges[STAT_SPEED] = 0;
@@ -756,9 +763,10 @@ static bool32 EndTurnStep(u32 step)
         case KIND_FACTORY:
             for (battler = 0; battler < gBattlersCount; battler++)
             {
-                if (sState.charge[battler] >= OVERCLOCK_FULL && !(sState.overclockShown & (1 << battler)) && IsBattlerAlive(battler))
+                u32 side = GetBattlerSide(battler), slot = gBattlerPartyIndexes[battler] % PARTY_SIZE;
+                if (*ChargeOf(battler) >= OVERCLOCK_FULL && !(sState.overclockShown[side] & (1 << slot)) && IsBattlerAlive(battler))
                 {
-                    sState.overclockShown |= 1 << battler;
+                    sState.overclockShown[side] |= 1 << slot;
                     gBattlerAttacker = battler;
                     gBattleCommunication[MULTISTRING_CHOOSER] = OrchidBattle_GetSanctionedGimmick(FactorySet()) == GIMMICK_TERA ? 0 : 1;
                     BattleScriptCall(BattleScript_OrchidOverclock);

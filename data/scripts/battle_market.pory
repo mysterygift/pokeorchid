@@ -89,7 +89,7 @@ script BattleMarket_EventScript_Stall {
             release
             end
     }
-    msgbox(format("Welcome to the {STR_VAR_3}! Today it's {STR_VAR_1}. It's a {STR_VAR_2} stall. Battle me for it?"), MSGBOX_YESNO)
+    msgbox(format("Welcome to the {STR_VAR_3}! Today it's {STR_VAR_1}. It's {STR_VAR_2} stall. Battle me for it?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) != YES) {
         msgbox(format("Come back when you're hungry!"))
         release
