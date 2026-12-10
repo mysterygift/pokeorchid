@@ -364,6 +364,9 @@ static enum Direction GetNewPlayerMovementDirection(u32 state)
     {
     case MOVEMENT_ACTION_WALK_SLOW_DOWN:
     case MOVEMENT_ACTION_WALK_NORMAL_DOWN:
+    case MOVEMENT_ACTION_WALK_SLOW_STAIRS_DOWN:
+    case MOVEMENT_ACTION_WALK_SNOW_DOWN:
+    case MOVEMENT_ACTION_RUN_SNOW_DOWN:
     case MOVEMENT_ACTION_WALK_FAST_DOWN:
     case MOVEMENT_ACTION_WALK_FASTER_DOWN:
     case MOVEMENT_ACTION_PLAYER_RUN_DOWN:
@@ -377,6 +380,9 @@ static enum Direction GetNewPlayerMovementDirection(u32 state)
         return DIR_SOUTH;
     case MOVEMENT_ACTION_WALK_SLOW_UP:
     case MOVEMENT_ACTION_WALK_NORMAL_UP:
+    case MOVEMENT_ACTION_WALK_SLOW_STAIRS_UP:
+    case MOVEMENT_ACTION_WALK_SNOW_UP:
+    case MOVEMENT_ACTION_RUN_SNOW_UP:
     case MOVEMENT_ACTION_WALK_FAST_UP:
     case MOVEMENT_ACTION_WALK_FASTER_UP:
     case MOVEMENT_ACTION_PLAYER_RUN_UP:
@@ -390,6 +396,9 @@ static enum Direction GetNewPlayerMovementDirection(u32 state)
         return DIR_NORTH;
     case MOVEMENT_ACTION_WALK_SLOW_LEFT:
     case MOVEMENT_ACTION_WALK_NORMAL_LEFT:
+    case MOVEMENT_ACTION_WALK_SLOW_STAIRS_LEFT:
+    case MOVEMENT_ACTION_WALK_SNOW_LEFT:
+    case MOVEMENT_ACTION_RUN_SNOW_LEFT:
     case MOVEMENT_ACTION_WALK_FAST_LEFT:
     case MOVEMENT_ACTION_WALK_FASTER_LEFT:
     case MOVEMENT_ACTION_PLAYER_RUN_LEFT:
@@ -403,6 +412,9 @@ static enum Direction GetNewPlayerMovementDirection(u32 state)
         return DIR_WEST;
     case MOVEMENT_ACTION_WALK_SLOW_RIGHT:
     case MOVEMENT_ACTION_WALK_NORMAL_RIGHT:
+    case MOVEMENT_ACTION_WALK_SLOW_STAIRS_RIGHT:
+    case MOVEMENT_ACTION_WALK_SNOW_RIGHT:
+    case MOVEMENT_ACTION_RUN_SNOW_RIGHT:
     case MOVEMENT_ACTION_WALK_FAST_RIGHT:
     case MOVEMENT_ACTION_WALK_FASTER_RIGHT:
     case MOVEMENT_ACTION_PLAYER_RUN_RIGHT:
@@ -1106,6 +1118,10 @@ u32 DetermineFollowerNPCState(struct ObjectEvent *follower, u32 state, enum Dire
     // Slow stairs.
     case MOVEMENT_ACTION_WALK_SLOW_STAIRS_DOWN ... MOVEMENT_ACTION_WALK_SLOW_STAIRS_RIGHT:
         RETURN_STATE(MOVEMENT_ACTION_WALK_SLOW_STAIRS_DOWN, direction);
+
+    // Orchid snow: wading through shallow snow (deep snow is slow stairs speed, very deep is slow walk).
+    case MOVEMENT_ACTION_WALK_SNOW_DOWN ... MOVEMENT_ACTION_RUN_SNOW_RIGHT:
+        RETURN_STATE(MOVEMENT_ACTION_WALK_SNOW_DOWN, direction);
 
     default:
         return MOVEMENT_INVALID;

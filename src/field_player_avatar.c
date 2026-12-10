@@ -124,9 +124,11 @@ static bool8 PlayerIsAnimActive(void);
 static bool8 PlayerCheckIfAnimFinishedOrInactive(void);
 
 static void PlayerWalkSlowStairs(enum Direction direction);
-static void UNUSED PlayerWalkSlow(enum Direction direction);
+static void PlayerWalkSlow(enum Direction direction);
 static void PlayerRunSlow(enum Direction direction);
 static void PlayerRun(enum Direction);
+static bool32 TryWadeThroughSnow(enum Direction direction, u16 heldKeys);
+static bool32 TryCycleThroughSnow(enum Direction direction);
 static void PlayerNotOnBikeCollide(enum Direction);
 static void PlayerNotOnBikeCollideWithFarawayIslandMew(enum Direction);
 
@@ -908,6 +910,9 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
         return;
     }
 
+    if (TryWadeThroughSnow(direction, heldKeys))
+        return;
+
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
      && (heldKeys & B_BUTTON)
      && FlagGet(FLAG_SYS_B_DASH)
@@ -1254,6 +1259,45 @@ void PlayerSetAnimId(u8 movementActionId, enum CopyMovement copyableMovement)
     }
 }
 
+// Orchid snow: on foot, every step into, through or out of snow is slower the deeper the snow
+// (GetSnowWadeMovementAction); only shallow snow lets you run, and then only at a jog.
+static bool32 TryWadeThroughSnow(enum Direction direction, u16 heldKeys)
+{
+    u32 depth;
+    bool32 running;
+
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
+        return FALSE;
+
+    depth = GetObjectEventSnowStepDepth(&gObjectEvents[gPlayerAvatar.objectEventId], direction);
+    if (depth == SNOW_DEPTH_NONE)
+        return FALSE;
+
+    running = (depth == SNOW_DEPTH_SHALLOW && (heldKeys & B_BUTTON) && FlagGet(FLAG_SYS_B_DASH));
+    PlayerSetAnimId(GetSnowWadeMovementAction(direction, depth, running), COPY_MOVE_WALK);
+    if (running)
+        gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_DASH;
+    return TRUE;
+}
+
+// Orchid snow: a bike only manages wading pace in snow, and can't go into very deep snow at all
+// (GetBikeCollisionAt). Every bike speed goes through the functions below, so they all check here.
+static bool32 TryCycleThroughSnow(enum Direction direction)
+{
+    u32 depth;
+
+    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_BIKE))
+        return FALSE;
+
+    depth = GetObjectEventSnowStepDepth(&gObjectEvents[gPlayerAvatar.objectEventId], direction);
+    if (depth == SNOW_DEPTH_NONE)
+        return FALSE;
+
+    gPlayerAvatar.bikeFrameCounter = 0; // the Mach Bike loses its speed
+    PlayerSetAnimId(GetSnowWadeMovementAction(direction, depth, FALSE), COPY_MOVE_WALK);
+    return TRUE;
+}
+
 // slow stairs (from FRLG--faster than slow)
 static void PlayerWalkSlowStairs(enum Direction direction)
 {
@@ -1261,7 +1305,7 @@ static void PlayerWalkSlowStairs(enum Direction direction)
 }
 
 // slow
-static void UNUSED PlayerWalkSlow(enum Direction direction)
+static void PlayerWalkSlow(enum Direction direction)
 {
     PlayerSetAnimId(GetWalkSlowMovementAction(direction), COPY_MOVE_WALK);
 }
@@ -1274,21 +1318,29 @@ static void PlayerRunSlow(enum Direction direction)
 // normal speed (1 speed)
 void PlayerWalkNormal(enum Direction direction)
 {
+    if (TryCycleThroughSnow(direction))
+        return;
     PlayerSetAnimId(GetWalkNormalMovementAction(direction), COPY_MOVE_WALK);
 }
 
 void PlayerWalkFast(enum Direction direction)
 {
+    if (TryCycleThroughSnow(direction))
+        return;
     PlayerSetAnimId(GetWalkFastMovementAction(direction), COPY_MOVE_WALK);
 }
 
 void PlayerRideWaterCurrent(enum Direction direction)
 {
+    if (TryCycleThroughSnow(direction))
+        return;
     PlayerSetAnimId(GetRideWaterCurrentMovementAction(direction), COPY_MOVE_WALK);
 }
 
 void PlayerWalkFaster(enum Direction direction)
 {
+    if (TryCycleThroughSnow(direction))
+        return;
     PlayerSetAnimId(GetWalkFasterMovementAction(direction), COPY_MOVE_WALK);
 }
 

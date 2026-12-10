@@ -276,6 +276,15 @@
 #define MOVEMENT_ACTION_SPIN_UP                         0xB3
 #define MOVEMENT_ACTION_SPIN_LEFT                       0xB4
 #define MOVEMENT_ACTION_SPIN_RIGHT                      0xB5
+// Orchid snow: wading through MB_SNOW_SHALLOW (deep and very deep snow use WALK_SLOW_STAIRS and WALK_SLOW)
+#define MOVEMENT_ACTION_WALK_SNOW_DOWN                  0xB6
+#define MOVEMENT_ACTION_WALK_SNOW_UP                    0xB7
+#define MOVEMENT_ACTION_WALK_SNOW_LEFT                  0xB8
+#define MOVEMENT_ACTION_WALK_SNOW_RIGHT                 0xB9
+#define MOVEMENT_ACTION_RUN_SNOW_DOWN                   0xBA
+#define MOVEMENT_ACTION_RUN_SNOW_UP                     0xBB
+#define MOVEMENT_ACTION_RUN_SNOW_LEFT                   0xBC
+#define MOVEMENT_ACTION_RUN_SNOW_RIGHT                  0xBD
 
 #define MOVEMENT_ACTION_STEP_END 0xFE
 #define MOVEMENT_ACTION_NONE     0xFF

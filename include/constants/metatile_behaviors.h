@@ -6,8 +6,8 @@ enum {
     MB_SECRET_BASE_WALL,
     MB_TALL_GRASS,
     MB_LONG_GRASS,
-    MB_UNUSED_04,
-    MB_UNUSED_05,
+    MB_SNOW_SHALLOW,   // Orchid: ankle-deep snow, a little slower
+    MB_SNOW_DEEP,      // Orchid: knee-deep snow, slow, no running, wild encounters
     MB_DEEP_SAND,
     MB_SHORT_GRASS,
     MB_CAVE,
@@ -48,7 +48,7 @@ enum {
     MB_REFLECTION_UNDER_BRIDGE,
     MB_FAST_WATER,
     MB_CYCLING_ROAD_WATER,
-    MB_UNUSED_2E,
+    MB_SNOW_VERY_DEEP, // Orchid: waist-deep snow, very slow, no running or cycling, wild encounters
     MB_UNUSED_2F,
     MB_IMPASSABLE_EAST,
     MB_IMPASSABLE_WEST,
@@ -246,5 +246,11 @@ enum {
 };
 
 #define MB_INVALID   UCHAR_MAX
+
+// Orchid: how deep an object sinks into MB_SNOW_* (MetatileBehavior_GetSnowDepth, ObjectEvent.snowDepth)
+#define SNOW_DEPTH_NONE      0
+#define SNOW_DEPTH_SHALLOW   1
+#define SNOW_DEPTH_DEEP      2
+#define SNOW_DEPTH_VERY_DEEP 3
 
 #endif // GUARD_METATILE_BEHAVIORS_H

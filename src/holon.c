@@ -4,6 +4,7 @@
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "holon.h"
+#include "field_snow.h"
 #include "palette.h"
 #include "script.h"
 #include "sprite.h"
@@ -33,6 +34,7 @@ bool32 IsHolonOverworld(void)
 
 const struct SpritePalette *Holon_GetFieldEffectPalette(const struct SpritePalette *palette)
 {
+    palette = Snow_GetFieldEffectPalette(palette); // Orchid snow: snowy copies on General_Snow maps
     if (!IsHolonOverworld())
         return palette;
     if (palette->tag == FLDEFF_PAL_TAG_GENERAL_0)

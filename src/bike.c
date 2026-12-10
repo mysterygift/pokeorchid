@@ -5,6 +5,7 @@
 #include "fieldmap.h"
 #include "field_specials.h"
 #include "metatile_behavior.h"
+#include "constants/metatile_behaviors.h"
 #include "oras_dowse.h"
 #include "overworld.h"
 #include "sound.h"
@@ -1198,6 +1199,10 @@ static enum Collision GetBikeCollisionAt(struct ObjectEvent *objectEvent, s16 x,
     if (collision == COLLISION_NONE && IsRunningDisallowedByMetatile(metatileBehavior))
         collision = COLLISION_IMPASSABLE;
 
+    // Orchid snow: bikes can't get into very deep snow
+    if (collision == COLLISION_NONE && MetatileBehavior_GetSnowDepth(metatileBehavior) == SNOW_DEPTH_VERY_DEEP)
+        collision = COLLISION_IMPASSABLE;
+
     if (collision)
         Bike_TryAdvanceCyclingRoadCollisions();
 
@@ -1262,7 +1267,8 @@ bool8 IsBikingDisallowedByPlayer(void)
     {
         PlayerGetDestCoords(&x, &y);
         tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
-        if (!IsRunningDisallowedByMetatile(tileBehavior))
+        if (!IsRunningDisallowedByMetatile(tileBehavior)
+         && MetatileBehavior_GetSnowDepth(tileBehavior) != SNOW_DEPTH_VERY_DEEP) // Orchid snow
             return FALSE;
     }
     return TRUE;
