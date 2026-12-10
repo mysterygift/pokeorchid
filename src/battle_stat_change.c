@@ -137,6 +137,7 @@ static bool32 CheckSpecificMoveCondition(struct BattleCalcValues *cv, struct Sta
         }
         break;
     case EFFECT_TOXIC_THREAD:
+    case EFFECT_FUMIGATE:
         if (CanBePoisoned(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->abilities[cv->battlerDef]))
         {
             st->additionalEffectTriggers = TRUE;
@@ -557,10 +558,27 @@ static bool32 IsSubstituteBlocked(struct BattleCalcValues *cv, struct StatChange
     return TRUE;
 }
 
+// Orchid: Fog weather shields every Pokémon like Mist. Fumigate's smog replaces the fog before its
+// own stat drop lands, unless the fog comes from the overworld (which moves cannot replace).
+static bool32 IsFogProtected(struct BattleCalcValues *cv)
+{
+    if (!(gBattleWeather & B_WEATHER_FOG) || !HasWeatherEffect())
+        return FALSE;
+    if (GetMoveEffect(cv->move) == EFFECT_FUMIGATE && !gBattleStruct->overworldWeatherPresent)
+        return FALSE;
+    return TRUE;
+}
+
 static bool32 IsMistProtected(struct BattleCalcValues *cv, struct StatChange *st)
 {
+    bool32 fog = FALSE;
+
     if (gSideTimers[GetBattlerSide(cv->battlerDef)].mistTimer == 0)
-        return FALSE;
+    {
+        if (!IsFogProtected(cv))
+            return FALSE;
+        fog = TRUE;
+    }
 
     if (st->certain)
         return FALSE;
@@ -572,7 +590,7 @@ static bool32 IsMistProtected(struct BattleCalcValues *cv, struct StatChange *st
     {
         MarkStatsAsDone(st, NUM_BATTLE_STATS);
         gBattleScripting.battler = cv->battlerDef;
-        st->script = BattleScript_MistProtected;
+        st->script = fog ? BattleScript_FogProtected : BattleScript_MistProtected;
     }
 
     return TRUE;

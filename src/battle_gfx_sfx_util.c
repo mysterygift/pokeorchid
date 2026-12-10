@@ -562,6 +562,7 @@ static bool8 ShouldAnimBeDoneRegardlessOfSubstitute(u8 animId)
     case B_ANIM_HAIL_CONTINUES:
     case B_ANIM_SNOW_CONTINUES:
     case B_ANIM_FOG_CONTINUES:
+    case B_ANIM_THICK_SMOG_CONTINUES:
     case B_ANIM_SNATCH_MOVE:
     case B_ANIM_STATS_CHANGE:
         return TRUE;

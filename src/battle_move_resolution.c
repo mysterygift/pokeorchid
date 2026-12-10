@@ -5601,6 +5601,13 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
         PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff1, 1, gBattleMons[cv->battlerAtk].volatiles.stockpileCounter);
         BattleScriptCall(BattleScript_Stockpile);
         return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
+    case EFFECT_FUMIGATE:
+        if (WillAnyStatChange() || CanSetThickSmog())
+        {
+            BattleScriptCall(BattleScript_Fumigate);
+            return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
+        }
+        break;
     case EFFECT_DEFOG:
         if (WillAnyStatChange() || TryDefogClear(gBattlerAttacker, FALSE))
         {

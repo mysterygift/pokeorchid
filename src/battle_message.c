@@ -874,6 +874,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_THICKSMOGHANGS]                       = COMPOUND_STRING("A thick, toxic smog hangs in the air!"),
     [STRINGID_THICKSMOGLINGERS]                     = COMPOUND_STRING("The toxic smog lingers…"),
     [STRINGID_THICKSMOGCLEARED]                     = COMPOUND_STRING("The smog cleared."),
+    [STRINGID_PKMNSHIELDEDBYFOG]                    = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is shielded by the fog!"),
     [STRINGID_PKMNPOISONEDBYSMOG]                   = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} was poisoned by the smog!"),
     [STRINGID_PKMNMADESHELLGLEAM]                   = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} made its shell gleam! It's distorting type matchups!"),
     [STRINGID_FICKLEBEAMDOUBLED]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is going all out for this attack!"),

@@ -293,7 +293,7 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .moveStartMessage = B_MSG_STARTED_THICK_SMOG,
         .endMessage = B_MSG_WEATHER_END_THICK_SMOG,
         .continuesMessage = B_MSG_WEATHER_TURN_THICK_SMOG,
-        .animation = B_ANIM_FOG_CONTINUES,
+        .animation = B_ANIM_THICK_SMOG_CONTINUES,
         .type = BATTLE_WEATHER_THICK_SMOG,
     },
 };
@@ -2985,7 +2985,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
                 if (!(gBattleWeather & B_WEATHER_THICK_SMOG))
                 {
                     gBattleWeather = B_WEATHER_THICK_SMOG;
-                    gBattleScripting.animArg1 = B_ANIM_FOG_CONTINUES;
+                    gBattleScripting.animArg1 = B_ANIM_THICK_SMOG_CONTINUES;
                     effect = TRUE;
                 }
                 break;
@@ -10617,7 +10617,7 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     if (B_AFFECTION_MECHANICS == TRUE && GetBattlerAffectionHearts(battlerDef) == AFFECTION_FIVE_HEARTS)
         calc = (calc * 90) / 100;
 
-    if (weather & B_WEATHER_FOG)
+    if (B_FOG_LOWERS_ACCURACY && weather & B_WEATHER_FOG)
         calc = (calc * 60) / 100; // modified by 3/5
 
     return calc;
