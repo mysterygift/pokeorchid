@@ -39,7 +39,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_FeelingsMan",
+      "script": "BattleSpire_EventScript_LobbyClimber",
       "flag": "0"
     },
     {
@@ -52,7 +52,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_Woman",
+      "script": "BattleSpire_EventScript_LobbyFan",
       "flag": "0"
     },
     {
@@ -65,7 +65,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_Boy",
+      "script": "BattleSpire_EventScript_LobbyKid",
       "flag": "0"
     },
     {
@@ -95,48 +95,6 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BattleFrontier_BattleTowerLobby_EventScript_Apprentice",
       "flag": "FLAG_HIDE_APPRENTICE"
-    },
-    {
-      "local_id": "LOCALID_TOWER_ATTENDANT_DOUBLES",
-      "graphics_id": "OBJ_EVENT_GFX_TEALA",
-      "x": 10,
-      "y": 5,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_DoublesAttendant",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_TOWER_ATTENDANT_MULTIS",
-      "graphics_id": "OBJ_EVENT_GFX_TEALA",
-      "x": 14,
-      "y": 5,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_MultisAttendant",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_TOWER_ATTENDANT_LINK_MULTIS",
-      "graphics_id": "OBJ_EVENT_GFX_TEALA",
-      "x": 18,
-      "y": 5,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_LinkMultisAttendant",
-      "flag": "0"
     }
   ],
   "warp_events": [
@@ -174,35 +132,11 @@
     },
     {
       "type": "sign",
-      "x": 8,
-      "y": 5,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_ShowDoublesResults"
-    },
-    {
-      "type": "sign",
-      "x": 12,
-      "y": 5,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_ShowMultisResults"
-    },
-    {
-      "type": "sign",
-      "x": 16,
-      "y": 5,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_ShowLinkMultisResults"
-    },
-    {
-      "type": "sign",
       "x": 2,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "BattleFrontier_BattleTowerLobby_EventScript_RulesBoard"
+      "script": "BattleSpire_EventScript_RulesBoard"
     }
   ]
 }

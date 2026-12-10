@@ -1,6 +1,7 @@
 mapscripts WavebreakTown_MapScripts {
     // Orchid voyages: the Sailor and his boat wait at the dock only after the Champion.
     MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_WAVEBREAK_TOWN) // Fly
         if (!flag(FLAG_SYS_GAME_CLEAR)) {
             setflag(FLAG_TEMP_1)
         }

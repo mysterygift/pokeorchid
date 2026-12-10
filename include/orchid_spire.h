@@ -43,6 +43,7 @@ void OrchidSpire_StartRun(void);
 void OrchidSpire_WarpToCurrentFloor(void);
 void OrchidSpire_EnterFloor(void);
 void OrchidSpire_PrepareFloorBattle(void);
+void OrchidSpire_BufferFloorConditions(void);
 void OrchidSpire_ApplyAltitude(u32 floor);
 void OrchidSpire_ClearFloor(void);
 void OrchidSpire_EnterRestFloor(void);

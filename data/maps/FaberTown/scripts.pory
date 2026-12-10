@@ -1,4 +1,7 @@
 mapscripts FaberTown_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_FABER_TOWN) // Fly
+    }
 }
 
 script FaberTown_EventScript_TownSign {

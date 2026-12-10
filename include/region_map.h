@@ -159,6 +159,8 @@ void RegionMap_BlitOrchidSwitchHint(u8 windowId, u16 x, u16 y);
 //Pokenav Fly funcs
 u32 FilterFlyDestination(struct RegionMap* regionMap);
 void SetFlyDestination(struct RegionMap* regionMap);
+bool32 RegionMap_AllFlyFlagsSet(void);
+void RegionMap_SetAllFlyFlags(bool32 set);
 
 // Orchid MAP v2 (Town Map / Fly map / Rotom Phone MAP): call after InitRegionMap, before the cursor/player icon
 void RegionMap_LoadOrchidMapV2(bool32 fly);
