@@ -141,4 +141,6 @@ void OrchidMarket_PrepareServing(void);
 void OrchidMarket_GetProgress(void);
 void OrchidMarket_EndRun(void);
 
+void OrchidMarket_DebugSetupBrain(bool32 gold);
+
 #endif // GUARD_ORCHID_MARKET_H

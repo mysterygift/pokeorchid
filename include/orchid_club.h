@@ -38,4 +38,6 @@ void OrchidClub_WinBattle(void);
 void OrchidClub_GetStreak(void);
 void OrchidClub_EndRun(void);
 
+void OrchidClub_DebugSetupBrain(bool32 gold);
+
 #endif // GUARD_ORCHID_CLUB_H

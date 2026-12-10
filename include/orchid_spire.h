@@ -49,4 +49,6 @@ void OrchidSpire_EnterRestFloor(void);
 void OrchidSpire_GetFloorsCleared(void);
 void OrchidSpire_EndRun(void);
 
+void OrchidSpire_DebugSetupBrain(void);
+
 #endif // GUARD_ORCHID_SPIRE_H

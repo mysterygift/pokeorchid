@@ -16,6 +16,8 @@
 #include "battle.h"
 #include "battle_frontier.h"
 #include "battle_pyramid.h"
+#include "battle_setup.h"
+#include "constants/trainers.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "frontier_util.h"
@@ -726,4 +728,15 @@ bool32 OrchidDungeon_UseBraveCharm(void)
         return FALSE;
     Data()[DUNGEON_FLOOR_FLAGS] |= FLOOR_BRAVE_USED;
     return TRUE;
+}
+
+// Debug menu: the Dungeon Master on floor 30 (silver or gold is picked by the debug Brain override).
+void OrchidDungeon_DebugSetupBrain(void)
+{
+    OrchidFacility_StartRun(ORCHID_FACILITY_DUNGEON, FRONTIER_LVL_50);
+    Data()[DUNGEON_FLOOR] = ORCHID_DUNGEON_FLOORS;
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PYRAMID);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    SetFacilityPtrsGetLevel();
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_FRONTIER_BRAIN;
 }

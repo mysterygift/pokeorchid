@@ -332,3 +332,12 @@ void OrchidGarden_EndRun(void)
     gSafariZoneStepCounter = 0;
     OrchidFacility_EndRun();
 }
+
+// Debug menu: the Head Gardener's silver (battle 21) or gold (battle 49) battle on the court.
+void OrchidGarden_DebugSetupBrain(bool32 gold)
+{
+    OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);
+    gSaveBlock3Ptr->facilityRun.progress = (gold ? ORCHID_GARDEN_GOLD_BATTLE : ORCHID_GARDEN_SILVER_BATTLE) - 1;
+    gSaveBlock3Ptr->facilityRun.data[GARDEN_PHASE] = PHASE_BATTLE;
+    OrchidGarden_PrepareBattle();
+}

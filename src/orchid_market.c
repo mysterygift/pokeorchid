@@ -768,3 +768,15 @@ void OrchidMarket_EndRun(void)
     if (OrchidMarket_IsActive())
         OrchidFacility_EndRun();
 }
+
+// Debug menu: the Head Chef's silver (battle 21) or gold (battle 49) serving, after an A-grade dish.
+void OrchidMarket_DebugSetupBrain(bool32 gold)
+{
+    OrchidFacility_StartRun(ORCHID_FACILITY_MARKET, FRONTIER_LVL_50);
+    gSaveBlock3Ptr->facilityRun.progress = (gold ? ORCHID_MARKET_GOLD_BATTLE : ORCHID_MARKET_SILVER_BATTLE) - 1;
+    VarSet(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PALACE);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    SetFacilityPtrsGetLevel();
+    Data()[MKT_GRADE] = GRADE_A;
+    OrchidMarket_PrepareServing();
+}

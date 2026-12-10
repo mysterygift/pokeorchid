@@ -706,6 +706,8 @@ void FillFactoryBrainParty(void)
     enum FrontierLevelMode lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
     u8 battleMode = VarGet(VAR_FRONTIER_BATTLE_MODE);
     u8 challengeNum = gSaveBlock2Ptr->frontier.factoryWinStreaks[battleMode][lvlMode] / FRONTIER_STAGES_PER_CHALLENGE;
+    if (gOrchidDebugBrain)
+        challengeNum = gOrchidDebugBrain == FRONTIER_BRAIN_GOLD ? 5 : 2; // Orchid: debug menu, as at battles 42 / 21
     fixedIV = GetFactoryMonFixedIV(challengeNum + 2, FALSE);
     monLevel = SetFacilityPtrsGetLevel();
     i = 0;
