@@ -21,5 +21,5 @@ SevenIsland_House_Room1_EventScript_OldWoman_Text_0:
 
 SevenIsland_House_Room1_EventScript_Box_Text_0:
 # 8 "data/maps/SevenIsland_House_Room1/scripts.pory"
-	.string "A box of old trainer cards.\n"
+	.string "A box of old trainer permits.\n"
 	.string "They're from all over the islands.$"

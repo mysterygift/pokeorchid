@@ -4,8 +4,10 @@ Export the Orchid field message box (windows.dialogue_box, as drawn by system_ex
 The frame is drawn with the mockup's own code on a full 240x160 sheet, then cut into the 14-tile
 message_box.png sheet (7x2 tiles, vanilla's size, so every LoadMessageBoxGfx caller keeps its tile budget).
 The box is not vertically symmetric (light bevel on top, shade + hairline at the bottom), so the bottom
-row gets its own tiles in the slots vanilla left blank instead of v-flipping the top row, and the right
-end-cap reaches 1px into the window's last column, so that column (middle rows) is a frame tile too:
+row gets its own tiles in the slots vanilla left blank instead of v-flipping the top row. There are no
+coloured end-caps any more (2026-12-10), and the frame stays outside the text window, so text can use all
+of its columns. The top/bottom rows still split off the window's last column (R1) so the slot layout and
+every caller tiling it by hand (menu.c, match_call.c) stay as they were:
 
     slot  0 bottom col R      1 top col L2      2 bottom col R1     3 top col L1     4 top edge
           5 top col R1        6 top col R
@@ -21,7 +23,7 @@ asserts it equals the mock, pixel for pixel.
 Palette (gMessageBox_Pal, also GetOverworldTextboxPalettePtr / GetTextWindowPalette(0)):
     0 transparent   1 WHITE (window fill)   2 INK (text)   3 PANEL_SHADE (text shadow)
     4-12 vanilla (TEXT_COLOR_RED .. LIGHT_BLUE, 10-12 vanilla whites) so {COLOR} codes read as before
-    13 ACCENT_DARK  14 ACCENT  15 ACCENT_LIGHT (end caps)
+    13 ACCENT_DARK  14 ACCENT  15 ACCENT_LIGHT (unused by the frame; GetFrameTintedWindowPalette fills them)
 Field text keeps printing DARK_GRAY / WHITE / LIGHT_GRAY (2 / 1 / 3), which now are INK / WHITE / PANEL_SHADE.
 
 Writes graphics/text_window/message_box.png, src/data/msgbox_orchid.h.
@@ -84,7 +86,7 @@ def cell(px, cx, cy):
 
 def layout(left, top, width, height):
     """{(cx, cy): slot name} for every frame cell, mirroring menu.c's WindowFunc_DrawDialogueFrame
-    followed by PutWindowTilemap (window cells -> None) and DrawDialogueFrameRightEdge."""
+    followed by PutWindowTilemap (window cells -> None)."""
     m = {}
     m[(left - 2, top - 1)] = "TOP_L2"
     m[(left - 1, top - 1)] = "TOP_L1"
@@ -105,9 +107,9 @@ def layout(left, top, width, height):
         m[(cx, top + height)] = "BOT_EDGE"
     m[(left + width - 1, top + height)] = "BOT_R1"
     m[(left + width, top + height)] = "BOT_R"
-    # PutWindowTilemap covers the window, then the right-edge pass puts MID_R1 back on its last column
+    # PutWindowTilemap covers the whole window, last column included
     for cy in range(top, top + height):
-        for cx in range(left, left + width - 1):
+        for cx in range(left, left + width):
             m[(cx, cy)] = None
     return m
 
@@ -126,6 +128,9 @@ def main():
         s = SLOTS[name]
         assert tiles[s] is None or tiles[s] == t, "cell (%d,%d) does not repeat slot %s" % (cx, cy, name)
         tiles[s] = t
+    # MID_R1 only ever sits under the window now (PutWindowTilemap covers it): keep it plain fill
+    if tiles[SLOTS["MID_R1"]] is None:
+        tiles[SLOTS["MID_R1"]] = tuple([1] * 64)
     tiles = [t if t is not None else tuple([0] * 64) for t in tiles]
 
     # every cell of the mock's frame rows is covered, so rebuilding == mock

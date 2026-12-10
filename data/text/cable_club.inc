@@ -116,12 +116,12 @@ CableClub_Text_TooBusyToNotice:
 
 CableClub_Text_GotToLookAtTrainerCard:
 	.string "Score! Got to look at {STR_VAR_1}'s\n"
-	.string "TRAINER CARD!$"
+	.string "PERMIT!$"
 
 CableClub_Text_GotToLookAtColoredTrainerCard:
 	.string "Score! Got to look at {STR_VAR_1}'s\n"
-	.string "TRAINER CARD!\p"
-	.string "It's a {STR_VAR_2} card!$"
+	.string "PERMIT!\p"
+	.string "It's a {STR_VAR_2} permit!$"
 
 BattleColosseum_2P_Text_TakePlaceStartBattle:
 	.string "Please take your place and start\n"
@@ -135,7 +135,7 @@ RecordCorner_Text_ThanksForComing:
 	.string "Thanks for coming.$"
 
 CableClub_Text_TrainerCardDataOverwritten:
-	.string "The TRAINER CARD data will\n"
+	.string "The PERMIT data will\n"
 	.string "be overwritten.$"
 
 CableClub_Text_HopeToSeeYouAgain:

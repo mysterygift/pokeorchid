@@ -338,7 +338,7 @@ static const struct WindowTemplate sShopBuyMenuYesNoWindowTemplates =
     .width = 5,
     .height = 4,
     .paletteNum = OSHOP_WINDOW_PAL,
-    .baseBlock = 0x0262,
+    .baseBlock = 0x0266,       // after WIN_MESSAGE (0x01FA + 27 * 4)
 };
 
 static const u8 sShopBuyMenuTextColors[][3] =
@@ -1092,8 +1092,6 @@ static void OrchidShop_DrawMessageFrame(void)
             map[(OSHOP_MSG_FRAME_TOP + r) * 32 + c] = e ? ((e & 0xC00) | ((e & 0x3FF) + OSHOP_MSG_FRAME_BASE) | (OSHOP_WINDOW_PAL << 12)) : 0;
         }
     }
-    // the std routine turns the window's last column into message-box frame art (DrawDialogueFrameRightEdge);
-    // this window is narrower and keeps its own cells
     PutWindowTilemap(WIN_MESSAGE);
 }
 
