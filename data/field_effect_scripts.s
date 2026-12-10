@@ -89,9 +89,14 @@ gFieldEffectScriptPointers::
 	.4byte gFldEffScript_PhotoFlash      		        @ FLDEFF_PHOTO_FLASH
 	.4byte gFieldEffectScript_OWE_SpawnAnim				@ FLDEFF_OW_ENCOUNTER_SPAWN_ANIM
 	.4byte gFieldEffectScript_Humidify                  @ FLDEFF_HUMIDIFY
+	.4byte gFieldEffectScript_SnowDrift                 @ FLDEFF_SNOW_DRIFT
 
 gFieldEffectScript_Humidify::
 	field_eff_callnative FldEff_Humidify
+	field_eff_end
+
+gFieldEffectScript_SnowDrift::
+	field_eff_loadfadedpal_callnative gSpritePalette_SnowDrift, FldEff_SnowDrift
 	field_eff_end
 
 gFieldEffectScript_ExclamationMarkIcon1::

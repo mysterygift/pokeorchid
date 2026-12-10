@@ -6194,6 +6194,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_SNOW_TEST",
+      "name": "SnowTest_Layout",
+      "width": 26,
+      "height": 20,
+      "primary_tileset": "gTileset_General_Snow",
+      "secondary_tileset": "gTileset_SnowRoute",
+      "border_filepath": "data/layouts/SnowTest/border.bin",
+      "blockdata_filepath": "data/layouts/SnowTest/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_TOSA_RAIL_CONCOURSE",
       "name": "TosaRailConcourse_Layout",
       "width": 14,

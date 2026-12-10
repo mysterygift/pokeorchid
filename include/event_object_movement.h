@@ -86,6 +86,8 @@ enum FollowerTransformTypes
 #define GROUND_EFFECT_FLAG_SHORT_GRASS           (1 << 17)
 #define GROUND_EFFECT_FLAG_HOT_SPRINGS           (1 << 18)
 #define GROUND_EFFECT_FLAG_SEAWEED               (1 << 19)
+#define GROUND_EFFECT_FLAG_SNOW_ON_SPAWN         (1 << 20) // Orchid: sunk into snow already
+#define GROUND_EFFECT_FLAG_SNOW_ON_MOVE          (1 << 21) // Orchid: wading into snow
 
 // Sprite data for the CameraObject functions
 #define sCamera_FollowSpriteId data[0]
@@ -241,6 +243,10 @@ void UpdateObjectEventsForCameraUpdate(s16 x, s16 y);
 u8 GetWalkSlowMovementAction(u32);
 u8 GetSpinMovementAction(u32 direction);
 u8 GetWalkSlowStairsMovementAction(u32);
+u32 GetObjectEventSnowStepDepth(struct ObjectEvent *objectEvent, enum Direction direction);
+u8 GetSnowWadeMovementAction(enum Direction direction, u32 depth, bool32 running);
+bool32 IsSnowWadeMovementAction(u32 action);
+u8 GetSameSpeedMovementAction(u32 action, enum Direction direction);
 u8 GetJumpMovementAction(u32);
 u8 ElevationToPriority(u8 elevation);
 void ObjectEventUpdateElevation(struct ObjectEvent *objectEvent, struct Sprite *sprite);

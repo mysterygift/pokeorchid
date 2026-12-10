@@ -265,6 +265,53 @@ const u16 gTilesetPalettes_GeneralHolon[][16] =
     INCGFX_U16("data/tilesets/primary/general_holon/palettes/15.pal", ".gbapal"),
 };
 
+// Orchid snow: gTileset_General_Snow = General's metatiles over its own snowed tiles and palettes
+// (dev_scripts/snow_tileset/general_snow.py).
+const u32 gTilesetTiles_GeneralSnow[] = INCGFX_U32("data/tilesets/primary/general_snow/tiles.png", ".4bpp.smol");
+
+const u16 gTilesetPalettes_GeneralSnow[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_snow/palettes/15.pal", ".gbapal"),
+};
+
+// Orchid snow: deep snow at three depths (dev_scripts/snow_tileset/snow_route.py)
+const u32 gTilesetTiles_SnowRoute[] = INCGFX_U32("data/tilesets/secondary/snow_route/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SnowRoute[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/snow_route/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Lilycove[] = INCGFX_U32("data/tilesets/secondary/lilycove/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_Lilycove[][16] =

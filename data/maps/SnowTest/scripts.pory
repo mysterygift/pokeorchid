@@ -1,0 +1,8 @@
+// Orchid snow test map (dev_scripts/snow_tileset/snow_test_map.py): deep snow at every depth under WEATHER_SNOW.
+
+mapscripts SnowTest_MapScripts {}
+
+script SnowTest_EventScript_Sign {
+    msgbox(format("Snow test field. East: shallow, deep, then very deep snow. South: heavy snow, a very deep bank and a deep drift."), MSGBOX_SIGN)
+    end
+}

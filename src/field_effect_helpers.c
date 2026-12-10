@@ -14,6 +14,7 @@
 #include "wild_encounter_ow.h"
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
+#include "constants/metatile_behaviors.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/species.h"
@@ -405,6 +406,7 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
          || objectEvent->noShadow
          || objectEvent->inHotSprings
          || objectEvent->inSandPile
+         || objectEvent->snowDepth
          || gWeatherPtr->noShadows
          || MetatileBehavior_IsPokeGrass(objectEvent->currentMetatileBehavior)
          || MetatileBehavior_IsPuddle(objectEvent->currentMetatileBehavior)
@@ -1929,3 +1931,112 @@ u32 FldEff_OWE_SpawnAnim(void)
     }
     return spriteId;
 }
+
+//------------------------------------------------------------------------------
+// Orchid snow: FLDEFF_SNOW_DRIFT
+//------------------------------------------------------------------------------
+// Snow drawn over the bottom of an object that stands in MB_SNOW_*, so it looks sunk in. It follows the
+// object's sprite (not the tile), and eases between depths a frame at a time: frames 0-5 cover the bottom
+// 2-12 px. ObjectEvent.snowDepth sets the target; at depth 0 the drift sinks away and is destroyed.
+
+#define sLocalId  data[0]
+#define sMapNum   data[1]
+#define sMapGroup data[2]
+#define sLevel    data[3] // 1-6 = frame + 1 (2 px each); 0 = gone
+#define sTimer    data[4]
+
+#define SNOW_DRIFT_EASE_FRAMES 3 // frames per 2 px of sinking or climbing out
+
+static const u8 sSnowDriftLevels[] =
+{
+    [SNOW_DEPTH_NONE]      = 0,
+    [SNOW_DEPTH_SHALLOW]   = 2, //  4 px: ankles
+    [SNOW_DEPTH_DEEP]      = 4, //  8 px: knees
+    [SNOW_DEPTH_VERY_DEEP] = 6, // 12 px: waist
+};
+
+u32 FldEff_SnowDrift(void)
+{
+    u32 i;
+    u8 objectEventId, spriteId;
+    struct ObjectEvent *objectEvent;
+
+    // One drift per object: an object stepping back into snow picks up the drift that is still sinking away.
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == UpdateSnowDriftFieldEffect
+         && gSprites[i].sLocalId == gFieldEffectArguments[0]
+         && gSprites[i].sMapNum == gFieldEffectArguments[1]
+         && gSprites[i].sMapGroup == gFieldEffectArguments[2])
+            return 0;
+    }
+
+    if (TryGetObjectEventIdByLocalIdAndMap(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2], &objectEventId))
+        return 0;
+    objectEvent = &gObjectEvents[objectEventId];
+
+    spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SNOW_DRIFT], 0, 0, 0);
+    if (spriteId != MAX_SPRITES)
+    {
+        struct Sprite *sprite = &gSprites[spriteId];
+        sprite->coordOffsetEnabled = TRUE;
+        sprite->oam.priority = gSprites[objectEvent->spriteId].oam.priority;
+        sprite->sLocalId = gFieldEffectArguments[0];
+        sprite->sMapNum = gFieldEffectArguments[1];
+        sprite->sMapGroup = gFieldEffectArguments[2];
+        sprite->sLevel = gFieldEffectArguments[3] ? sSnowDriftLevels[objectEvent->snowDepth] : 1;
+        sprite->sTimer = 0;
+        if (sprite->sLevel == 0)
+            sprite->sLevel = 1;
+        StartSpriteAnim(sprite, sprite->sLevel - 1);
+        UpdateSnowDriftFieldEffect(sprite);
+    }
+    return 0;
+}
+
+void UpdateSnowDriftFieldEffect(struct Sprite *sprite)
+{
+    u8 objectEventId;
+    u32 target;
+    struct ObjectEvent *objectEvent;
+    struct Sprite *linkedSprite;
+    const struct ObjectEventGraphicsInfo *graphicsInfo;
+
+    if (TryGetObjectEventIdByLocalIdAndMap(sprite->sLocalId, sprite->sMapNum, sprite->sMapGroup, &objectEventId))
+    {
+        FieldEffectStop(sprite, FLDEFF_SNOW_DRIFT);
+        return;
+    }
+    objectEvent = &gObjectEvents[objectEventId];
+
+    target = sSnowDriftLevels[objectEvent->snowDepth];
+    if (sprite->sLevel != target && ++sprite->sTimer >= SNOW_DRIFT_EASE_FRAMES)
+    {
+        sprite->sTimer = 0;
+        if (sprite->sLevel < target)
+            sprite->sLevel++;
+        else
+            sprite->sLevel--;
+        if (sprite->sLevel == 0)
+        {
+            FieldEffectStop(sprite, FLDEFF_SNOW_DRIFT);
+            return;
+        }
+        StartSpriteAnim(sprite, sprite->sLevel - 1);
+    }
+
+    graphicsInfo = GetObjectEventGraphicsInfo(objectEvent->graphicsId);
+    linkedSprite = &gSprites[objectEvent->spriteId];
+    sprite->x = linkedSprite->x;
+    sprite->y = (graphicsInfo->height >> 1) + linkedSprite->y - 8;
+    sprite->oam.priority = linkedSprite->oam.priority;
+    sprite->subpriority = linkedSprite->subpriority - 1;
+    UpdateObjectEventSpriteInvisibility(sprite, linkedSprite->invisible);
+}
+
+#undef sLocalId
+#undef sMapNum
+#undef sMapGroup
+#undef sLevel
+#undef sTimer
+#undef SNOW_DRIFT_EASE_FRAMES
