@@ -283,7 +283,7 @@ struct SaveBlock3
     u8 dexNavSearchLevels[NUM_SPECIES];
 #endif
     u8 dexNavChain;
-    u8 dexCatalogued[NUM_DEX_FLAG_BYTES]; // Orchid: species caught at least twice (Pokédex HABITATS)
+    u8 unusedDexCatalogued[NUM_DEX_FLAG_BYTES]; // Orchid: was "caught twice" (cataloguing, removed); kept so saves line up
     u32 researchClaimed;                  // Orchid: Palm's research tasks whose reward was claimed (bit per task)
     u32 researchNotified;                 // ... whose completion Rotom already announced
     struct OrchidFacilityRun facilityRun; // Orchid: battle facility run in progress

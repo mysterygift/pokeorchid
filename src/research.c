@@ -57,7 +57,7 @@ bool32 Research_IsStepDone(mapsec_u16_t mapsec)
     struct HabitatCounts c;
 
     Habitats_CountSections(&mapsec, 1, &c);
-    return c.total != 0 && c.catalogued == c.total;
+    return c.total != 0 && c.captured == c.total;
 }
 
 u32 Research_GetSteps(u32 id, mapsec_u16_t *out)
@@ -69,7 +69,7 @@ u32 Research_GetSteps(u32 id, mapsec_u16_t *out)
     return Habitats_GetSections(t->region, t->zone, out, RESEARCH_MAX_STEPS);
 }
 
-// survey: habitats fully catalogued / habitats; night watch: night-only species catalogued; request: 0 / 1
+// survey: habitats fully captured / habitats; night watch: night-only species captured; request: 0 / 1
 void Research_GetProgress(u32 id, u16 *done, u16 *total)
 {
     const struct ResearchTask *t = &sResearchTasks[id];
@@ -89,12 +89,12 @@ void Research_GetProgress(u32 id, u16 *done, u16 *total)
     case RESEARCH_NIGHT_WATCH:
         n = Habitats_GetSections(t->region, t->zone, secs, RESEARCH_MAX_STEPS);
         Habitats_CountNightOnly(secs, n, &c);
-        *done = c.catalogued;
+        *done = c.captured;
         *total = c.total;
         break;
     default:
         *total = 1;
-        *done = IsSpeciesCatalogued(SpeciesToNationalPokedexNum(t->species)) ? 1 : 0;
+        *done = GetSetPokedexFlag(SpeciesToNationalPokedexNum(t->species), FLAG_GET_CAUGHT) ? 1 : 0;
         break;
     }
 }
