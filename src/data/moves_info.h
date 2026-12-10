@@ -17007,6 +17007,31 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Fumigate,
     },
 
+    [MOVE_HUMIDIFY] = // Orchid
+    {
+        .name = COMPOUND_STRING("Humidify"),
+        .description = COMPOUND_STRING(
+            "Thickens the air into fog that\n"
+            "stops stats being lowered."),
+        .effect = EFFECT_WEATHER,
+        .power = 0,
+        .type = TYPE_WATER,
+        .accuracy = 0,
+        .pp = 5,
+        .target = TARGET_FIELD,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_SPD_UP_1 },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .argument = { .weatherType = BATTLE_WEATHER_FOG },
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Humidify,
+    },
+
     [MOVE_LASER_FOCUS] =
     {
         .name = COMPOUND_STRING("Laser Focus"),

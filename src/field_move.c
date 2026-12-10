@@ -190,4 +190,11 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
         .hideIfLocked = TRUE,
     },
+    [FIELD_MOVE_HUMIDIFY] = // Orchid: toggles fog on the current map
+    {
+        .fieldMoveFunc = SetUpFieldMove_Humidify,
+        .unlockType = ALWAYS_UNLOCKED,
+        .moveID = MOVE_HUMIDIFY,
+        .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+    },
 };
