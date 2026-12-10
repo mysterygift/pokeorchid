@@ -72,3 +72,23 @@ script BattleSpire_Floor03_EventScript_Pad7_9_11 {
     call(BattleSpire_EventScript_PadOut)
     warpteleport(MAP_BATTLE_SPIRE_FLOOR_03, 2, 9)
 }
+
+script BattleSpire_Floor03_EventScript_SpotA {
+    lockall
+    setvar(VAR_0x8004, 0)
+    applymovement(2, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, Common_Movement_FaceUp)
+    waitmovement(0)
+    goto(BattleSpire_EventScript_ClimberBattle)
+}
+
+script BattleSpire_Floor03_EventScript_SpotB {
+    lockall
+    setvar(VAR_0x8004, 1)
+    applymovement(3, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+    waitmovement(0)
+    goto(BattleSpire_EventScript_ClimberBattle)
+}
