@@ -314,6 +314,7 @@ static void DebugAction_Party_HealParty(u8 taskId);
 static void DebugAction_Party_ClearPokerus(u8 taskId);
 static void DebugAction_Party_ClearParty(u8 taskId);
 static void DebugAction_Party_SetParty(u8 taskId);
+static void DebugAction_Party_SetClubParty(u8 taskId);
 static void DebugAction_Party_BattleSingle(u8 taskId);
 static void DebugAction_Party_BattleFloor(u8 taskId, void *params);
 static void DebugAction_Party_BattleWild(u8 taskId);
@@ -681,6 +682,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Party[] =
     { COMPOUND_STRING("Clear Pokerus"),      DebugAction_Party_ClearPokerus},
     { COMPOUND_STRING("Clear Party"),        DebugAction_Party_ClearParty },
     { COMPOUND_STRING("Set Party"),          DebugAction_Party_SetParty },
+    { COMPOUND_STRING("Set Club Party"),     DebugAction_Party_SetClubParty },
     { COMPOUND_STRING("Start Debug Battle"), DebugAction_Party_BattleSingle },
     { COMPOUND_STRING("Debug Battle: Day…"),   DebugAction_OpenSubMenu, sDebugMenu_Actions_BattleFloorDay },
     { COMPOUND_STRING("Debug Battle: Night…"), DebugAction_OpenSubMenu, sDebugMenu_Actions_BattleFloorNight },
@@ -4873,6 +4875,7 @@ enum DebugTrainerIds
 {
     DEBUG_TRAINER_PLAYER,
     DEBUG_TRAINER_AI,
+    DEBUG_TRAINER_CLUB,
     DEBUG_TRAINERS_COUNT
 };
 
@@ -4890,6 +4893,38 @@ static void DebugAction_Party_SetParty(u8 taskId)
 {
     ZeroPlayerPartyMons();
     CreateNPCTrainerPartyFromTrainer(gParties[B_TRAINER_PLAYER], &sDebugTrainers[DIFFICULTY_NORMAL][DEBUG_TRAINER_PLAYER]);
+    ScriptContext_Enable();
+    Debug_DestroyMenu_Full(taskId);
+}
+
+// Orchid: six Lv 50 competitive sets that can all enter the Battle Club (music species, different
+// items), owned by the player so they obey. Replaces the party.
+static void DebugAction_Party_SetClubParty(u8 taskId)
+{
+    u32 i;
+
+    ZeroPlayerPartyMons();
+    CreateNPCTrainerPartyFromTrainer(gParties[B_TRAINER_PLAYER], &sDebugTrainers[DIFFICULTY_NORMAL][DEBUG_TRAINER_CLUB]);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+        u32 j, newOtId = READ_OTID_FROM_SAVE;
+
+        if (species == SPECIES_NONE)
+            continue;
+
+        // The secure data is XORed with personality ^ otId: re-key it for the new OT ID,
+        // or the Pokémon fails its checksum and turns into a Bad Egg.
+        for (j = 0; j < ARRAY_COUNT(mon->box.secure.raw); j++)
+            mon->box.secure.raw[j] ^= mon->box.otId ^ newOtId;
+        mon->box.otId = newOtId;
+        SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
+        SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
+    }
+    CalculatePlayerPartyCount();
     ScriptContext_Enable();
     Debug_DestroyMenu_Full(taskId);
 }
