@@ -639,6 +639,7 @@ extern const u8 gBattleAnimMove_Leafage[];
 extern const u8 gBattleAnimMove_Spotlight[];
 extern const u8 gBattleAnimMove_ToxicThread[];
 extern const u8 gBattleAnimMove_Fumigate[];
+extern const u8 gBattleAnimMove_Humidify[];
 extern const u8 gBattleAnimMove_LaserFocus[];
 extern const u8 gBattleAnimMove_GearUp[];
 extern const u8 gBattleAnimMove_ThroatChop[];

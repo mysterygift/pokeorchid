@@ -28702,6 +28702,23 @@ gBattleAnimGeneral_Hail::
 gBattleAnimGeneral_Snow::
 	goto gBattleAnimMove_Snowscape
 
+@ Orchid: mist rises off the user, then the fog bank rolls in
+gBattleAnimMove_Humidify::
+	monbg ANIM_ATK_PARTNER
+	setalpha 12, 8
+	loopsewithpan SE_M_MIST, SOUND_PAN_ATTACKER, 20, 4
+	call MistCloud
+	call MistCloud
+	call MistCloud
+	call MistCloud
+	call MistCloud
+	delay 24
+	waitforvisualfinish
+	clearmonbg ANIM_ATK_PARTNER
+	blendoff
+	delay 1
+	goto gBattleAnimGeneral_Fog
+
 @ Orchid: Fog drifts across the field and washes everything pale
 gBattleAnimGeneral_Fog::
 	playsewithpan SE_M_HAZE, SOUND_PAN_MIDDLE

@@ -907,6 +907,7 @@ enum __attribute__((packed)) Move
 
     // Add any custom moves here, not further down!
     MOVE_FUMIGATE = MOVES_COUNT_GEN9, // Orchid
+    MOVE_HUMIDIFY, // Orchid
     MOVES_COUNT_ORCHID,
 
     MOVES_COUNT = MOVES_COUNT_ORCHID,

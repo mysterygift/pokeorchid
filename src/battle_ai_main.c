@@ -2040,6 +2040,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             if (weather & (B_WEATHER_ICY_ANY | B_WEATHER_PRIMAL_ANY))
                 ADJUST_SCORE(-8);
             break;
+        case BATTLE_WEATHER_FOG: // Orchid: Humidify
+            if (weather & (B_WEATHER_FOG | B_WEATHER_PRIMAL_ANY))
+                ADJUST_SCORE(-8);
+            break;
         default:
             break;
         }
