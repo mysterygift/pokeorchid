@@ -21,6 +21,7 @@
 #include "field_message_box.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
+#include "field_snow.h"
 #include "field_weather.h"
 #include "fishing.h"
 #include "fldeff.h"
@@ -784,6 +785,14 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     // lake) sets the environment for every battle on the map.
     if (GetBattleEnvironmentForMapScene(GetCurrentMapBattleScene()) != BATTLE_ENVIRONMENT_COUNT)
         return GetBattleEnvironmentForMapScene(GetCurrentMapBattleScene());
+
+    // Orchid: snowy maps (the snowy General tileset, deep snow, or snow falling) fight on the snowfield,
+    // unless the battle is on the water.
+    if (!MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior)
+     && gMapHeader.mapType != MAP_TYPE_UNDERGROUND && gMapHeader.mapType != MAP_TYPE_INDOOR
+     && (IsSnowOverworld() || MetatileBehavior_GetSnowDepth(tileBehavior) != 0
+      || GetSavedWeather() == WEATHER_SNOW || GetSavedWeather() == WEATHER_SNOW_HEAVY))
+        return BATTLE_ENVIRONMENT_SNOW;
 
     if (MetatileBehavior_IsTallGrass(tileBehavior))
         return BATTLE_ENVIRONMENT_GRASS;
