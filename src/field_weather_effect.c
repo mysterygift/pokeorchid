@@ -21,6 +21,7 @@ EWRAM_DATA static u8 sCurrentAbnormalWeather = 0;
 
 const u16 gCloudsWeatherPalette[] = INCGFX_U16("graphics/weather/cloud.png", ".gbapal");
 const u16 gSandstormWeatherPalette[] = INCGFX_U16("graphics/weather/sandstorm.png", ".gbapal");
+static const u16 sThickSmogWeatherPalette[] = INCGFX_U16("graphics/weather/thick_smog.pal", ".gbapal"); // Orchid
 const u8 gWeatherFogDiagonalTiles[] = INCGFX_U8("graphics/weather/fog_diagonal.png", ".4bpp");
 const u8 gWeatherFogHorizontalTiles[] = INCGFX_U8("graphics/weather/fog_horizontal.png", ".4bpp");
 const u8 gWeatherCloudTiles[] = INCGFX_U8("graphics/weather/cloud.png", ".4bpp");
@@ -1348,6 +1349,7 @@ static const struct SpriteTemplate sFogHorizontalSpriteTemplate =
 void FogHorizontal_Main(void);
 static void CreateFogHorizontalSprites(void);
 static void DestroyFogHorizontalSprites(void);
+static void SetFogHorizontalPalette(void);
 
 // Updates just the color of shadows to match special weather blending
 u8 UpdateShadowColor(u16 color)
@@ -1404,6 +1406,7 @@ void FogHorizontal_Main(void)
     {
     case 0:
         CreateFogHorizontalSprites();
+        SetFogHorizontalPalette();
         if (IS_HORIZONTAL_FOG_WEATHER(gWeatherPtr->currWeather))
         {
             Weather_SetTargetBlendCoeffs(12, 8, 3);
@@ -1500,6 +1503,36 @@ static void CreateFogHorizontalSprites(void)
         }
 
         gWeatherPtr->fogHSpritesCreated = TRUE;
+    }
+}
+
+// Orchid: Thick Smog tints the fog purple. Its palette goes in the second weather slot
+// (like clouds and sandstorm), so day/night and weather colour processing still apply.
+static void SetFogHorizontalPalette(void)
+{
+    u32 i, paletteNum;
+
+    if (gWeatherPtr->currWeather == WEATHER_THICK_SMOG)
+    {
+        // Like LoadCustomWeatherSpritePalette, but time-of-day tint only: that one also
+        // whitens the palette the way other sprites are whitened when seen through fog.
+        if (gWeatherPtr->weatherPicSpritePalIndex > 15)
+            gWeatherPtr->weatherPicSpritePalIndex = AllocSpritePalette(PALTAG_WEATHER_2);
+        paletteNum = gWeatherPtr->weatherPicSpritePalIndex;
+        if (paletteNum > 15)
+            return;
+        LoadPalette(sThickSmogWeatherPalette, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+        UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+    }
+    else
+    {
+        paletteNum = IndexOfSpritePaletteTag(PALTAG_WEATHER);
+    }
+
+    for (i = 0; i < NUM_FOG_HORIZONTAL_SPRITES; i++)
+    {
+        if (gWeatherPtr->sprites.s2.fogHSprites[i] != NULL)
+            gWeatherPtr->sprites.s2.fogHSprites[i]->oam.paletteNum = paletteNum;
     }
 }
 
