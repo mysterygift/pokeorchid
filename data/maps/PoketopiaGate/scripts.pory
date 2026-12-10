@@ -1,4 +1,7 @@
 mapscripts PoketopiaGate_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_POKETOPIA_GATE) // Fly
+    }
 }
 
 script PoketopiaGate_EventScript_TownSign {

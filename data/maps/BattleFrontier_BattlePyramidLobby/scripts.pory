@@ -532,40 +532,36 @@ BattleFrontier_BattlePyramidLobby_EventScript_ExitRules::
 	end
 
 BattleFrontier_BattlePyramidLobby_Text_WelcomeToBattlePyramid:
-	.string "Where the courage of TRAINERS\n"
-	.string "is put to the test!\p"
-	.string "Welcome to the BATTLE PYRAMID!\p"
-	.string "I am your guide to\n"
-	.string "the Battle Quest.$"
+	.string "Welcome to the BATTLE DUNGEON!\p"
+	.string "I am your guide to the depths.$"
 
 BattleFrontier_BattlePyramidLobby_Text_EmbarkOnChallenge:
-	.string "Have you the courage to embark on\n"
-	.string "the Battle Quest challenge?$"
+	.string "Will you descend into the\n"
+	.string "BATTLE DUNGEON?$"
 
 BattleFrontier_BattlePyramidLobby_Text_AwaitFutureChallenge:
 	.string "We await your challenge in the future!$"
 
 BattleFrontier_BattlePyramidLobby_Text_ExplainBattlePyramid:
-	.string "The Battle Quest is a battling\n"
-	.string "event in which you must explore\l"
-	.string "the PYRAMID and try to reach the top.\p"
-	.string "In the PYRAMID are seven floors of\n"
-	.string "mazes, all of them filled with not only\l"
-	.string "skilled TRAINERS but also wild POKéMON.\p"
-	.string "You must enter with three POKéMON,\n"
-	.string "none of them holding an item.\p"
-	.string "On your ascent, you will be provided\n"
-	.string "with a BATTLE BAG for items.\p"
-	.string "If you fail in your challenge, any item\n"
-	.string "placed in the BATTLE BAG disappears.\p"
-	.string "If you want to interrupt your\n"
-	.string "challenge, you must select “REST”\l"
-	.string "and save the game.\p"
-	.string "If you don't save before interrupting,\n"
-	.string "you will be disqualified.$"
+	.string "The BATTLE DUNGEON is thirty floors\n"
+	.string "of dark mazes, full of TRAINERS\l"
+	.string "and wild POKéMON.\p"
+	.string "Every staircase offers a relic that\n"
+	.string "helps you for the rest of the run.\p"
+	.string "Guardians block the stairs on floors\n"
+	.string "7, 14, 21 and 28, and the DUNGEON\l"
+	.string "MASTER waits on floor 30.\p"
+	.string "Your POKéMON battle at a flat level.\n"
+	.string "You enter with three, none of them\l"
+	.string "holding an item.\p"
+	.string "Items you find go in a BATTLE BAG.\n"
+	.string "If you fail, they are lost.\p"
+	.string "To stop partway, select “REST” and\n"
+	.string "save the game, or you will be\l"
+	.string "disqualified.$"
 
 BattleFrontier_BattlePyramidLobby_Text_WhichLevelMode:
-	.string "The PYRAMID offers two courses,\n"
+	.string "The DUNGEON has two courses,\n"
 	.string "Level 50 and Open Level.\l"
 	.string "Which will you enter?$"
 
@@ -577,8 +573,8 @@ BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLvOpen:
 	.string "A slight problem, adventurer!\p"
 	.string "You seem to not have the three\n"
 	.string "POKéMON qualified for the challenge.\p"
-	.string "Please also remember to take all\n"
-	.string "items from your POKéMON.\p"
+	.string "Please also take all items from\n"
+	.string "your POKéMON. Items are found inside.\p"
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLv50:
@@ -587,8 +583,8 @@ BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLv50:
 	.string "POKéMON qualified for the challenge.\p"
 	.string "The three POKéMON must be different\n"
 	.string "and each no higher than Level 50.\p"
-	.string "Please also remember to take all\n"
-	.string "items from your POKéMON.\p"
+	.string "Please also take all items from\n"
+	.string "your POKéMON. Items are found inside.\p"
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsEnd:
@@ -596,12 +592,12 @@ BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsEnd:
 	.string "a word with me.$"
 
 BattleFrontier_BattlePyramidLobby_Text_OkayToSaveBeforeChallenge:
-	.string "Before you enter the BATTLE PYRAMID,\n"
+	.string "Before you enter the BATTLE DUNGEON,\n"
 	.string "the game must be saved. Is that okay?$"
 
 BattleFrontier_BattlePyramidLobby_Text_ShowYouIntoPyramid:
 	.string "Very good. I will now show you into\n"
-	.string "the BATTLE PYRAMID.$"
+	.string "the BATTLE DUNGEON.$"
 
 BattleFrontier_BattlePyramidLobby_Text_WeWillHoldBagForSafekeeping:
 	.string "We will hold your BAG for safekeeping,\n"
@@ -620,11 +616,10 @@ BattleFrontier_BattlePyramidLobby_Text_ExchangedBagForBattleBag:
 	.string "the BATTLE BAG.$"
 
 BattleFrontier_BattlePyramidLobby_Text_StepOnFloorPanel:
-	.string "When you step on this floor panel,\n"
-	.string "you will be transported to a higher\l"
-	.string "floor in the PYRAMID.\p"
+	.string "Step on this floor panel to enter\n"
+	.string "the first floor of the DUNGEON.\p"
 	.string "I hope for your sake that your\n"
-	.string "quest goes safely!$"
+	.string "descent goes safely!$"
 
 BattleFrontier_BattlePyramidLobby_Text_DidntSaveBeforeQuittingTakeBag:
 	.string "A major problem, explorer!\p"
@@ -638,8 +633,8 @@ BattleFrontier_BattlePyramidLobby_Text_DidntSaveBeforeQuittingTakeBag:
 
 BattleFrontier_BattlePyramidLobby_Text_YouveConqueredPyramid:
 	.string "Excellent to see you back!\p"
-	.string "You've conquered the PYRAMID!\n"
-	.string "How splendid!$"
+	.string "You reached the bottom of the\n"
+	.string "DUNGEON! How splendid!$"
 
 BattleFrontier_BattlePyramidLobby_Text_MonHoldingItemCannotTake:
 	.string "Ah, a slight problem.\p"

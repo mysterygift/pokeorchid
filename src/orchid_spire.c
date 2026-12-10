@@ -319,6 +319,36 @@ void OrchidSpire_PrepareFloorBattle(void)
     OrchidSpire_ApplyAltitude(floor);
 }
 
+// callnative after OrchidSpire_PrepareFloorBattle: the guard explains this floor's battle conditions.
+// STR_VAR_3 = the field from the floor's puzzle (VAR_0x8006 = TRUE if there is one);
+// gStringVar4 = the altitude hazards (VAR_0x8007 = TRUE if there are any).
+void OrchidSpire_BufferFloorConditions(void)
+{
+    static const u8 *const sFieldText[] =
+    {
+        [SPIRE_FIELD_PSYCHIC]    = COMPOUND_STRING("This floor hums with psychic power.\nWe battle on Psychic Terrain!"),
+        [SPIRE_FIELD_TAILWIND]   = COMPOUND_STRING("The draft that drives these floors\nis at my back. I get a Tailwind!"),
+        [SPIRE_FIELD_TRICK_ROOM] = COMPOUND_STRING("The warp pads twist space up here.\nWe battle in Trick Room!"),
+        [SPIRE_FIELD_SNOW]       = COMPOUND_STRING("The ice keeps this floor freezing.\nIt's snowing in here!"),
+    };
+    static const u8 *const sAltitudeText[] =
+    {
+        [1] = COMPOUND_STRING("Above floor 25 the air is thin.\nLoose stones float around your side."),
+        [2] = COMPOUND_STRING("Above floor 50 the air is thin.\nLoose stones float around your side.\pI'm used to the air up here,\nso I start with +1 Speed!"),
+        [3] = COMPOUND_STRING("Above floor 75 the air is thinnest.\nStones and spikes are on your side.\pI'm used to the air up here,\nso I start with +1 Speed!"),
+    };
+    u32 floor = CurrentFloor();
+    enum SpireField field = OrchidSpire_GetFloorField(floor);
+    u32 band = OrchidSpire_HasBoon(SPIRE_BOON_FOOTING) ? 0 : OrchidSpire_GetAltitudeBand(floor);
+
+    gSpecialVar_0x8006 = field != SPIRE_FIELD_NONE && field < ARRAY_COUNT(sFieldText) && sFieldText[field] != NULL;
+    if (gSpecialVar_0x8006)
+        StringExpandPlaceholders(gStringVar3, sFieldText[field]);
+    gSpecialVar_0x8007 = band != 0;
+    if (gSpecialVar_0x8007)
+        StringExpandPlaceholders(gStringVar4, sAltitudeText[band]);
+}
+
 // callnative, after the guard is beaten (or on arriving at a Rest floor): count the floor and
 // point the stairs at the next one
 void OrchidSpire_ClearFloor(void)

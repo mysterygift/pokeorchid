@@ -1,4 +1,7 @@
 mapscripts BuraCity_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_BURA_CITY) // Fly
+    }
 }
 
 script BuraCity_EventScript_TownSign {

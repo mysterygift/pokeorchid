@@ -10,6 +10,8 @@ script BattleSpire_EventScript_Guide {
     setvar(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES)
     msgbox(format("Welcome to the Battle Spire! Climb 100 floors with three Pokémon. Beat the guard on each floor to open the stairs."))
     msgbox(format("Your Pokémon's HP and PP carry over between floors. Every tenth floor has a rest stop. The Spire Tycoon waits at the top."))
+    msgbox(format("Each floor's puzzle sets its battle: hop bars bring Psychic Terrain, slide arrows a Tailwind for the guard, and warp pads Trick Room."))
+    msgbox(format("The air thins as you climb. Above floors 25, 50 and 75, hazards gather on your side and guards get faster. The guard tells you what to expect."))
     message(format("Which level would you like to climb at?"))
     waitmessage
     multichoice(17, 6, MULTI_LEVEL_MODE, FALSE)
@@ -74,8 +76,16 @@ script BattleSpire_EventScript_Guard {
     faceplayer
     callnative(OrchidSpire_PrepareFloorBattle)
     msgbox(format("Floor {STR_VAR_1}. Nobody gets past me!"))
+    callnative(OrchidSpire_BufferFloorConditions)
+    // altitude first: it sits in gStringVar4, which the next msgbox overwrites
+    if (var(VAR_0x8007) == TRUE) {
+        msgbox(gStringVar4, MSGBOX_DEFAULT)
+    }
+    if (var(VAR_0x8006) == TRUE) {
+        msgbox(format("{STR_VAR_3}"))
+    }
     if (var(VAR_0x8005) == TRUE) {
-        msgbox(format("This floor's trial: {STR_VAR_2}. Clear it for a Summit Token!"))
+        msgbox("This floor's trial:\n{STR_VAR_2}.\pClear it for a Summit Token!$")
     }
     tower_getopponentintro(0)
     msgbox(gStringVar4, MSGBOX_DEFAULT)
@@ -217,4 +227,24 @@ script BattleSpire_EventScript_BoonMenu {
         msgbox(format("You can't take that one."))
     }
     goto(BattleSpire_EventScript_BoonMenu)
+}
+
+// ---- Lobby people and the rules board ----
+
+script BattleSpire_EventScript_LobbyClimber {
+    msgbox(format("I made it past floor 50 once. The thin air up there hits harder than any guard."), MSGBOX_NPC)
+}
+
+script BattleSpire_EventScript_LobbyFan {
+    msgbox(format("Bring a Pokémon that can clear hazards. Stealth Rock starts piling up after floor 25."), MSGBOX_NPC)
+}
+
+script BattleSpire_EventScript_LobbyKid {
+    msgbox(format("They say the Spire Tycoon has never come down from the top!"), MSGBOX_NPC)
+}
+
+script BattleSpire_EventScript_RulesBoard {
+    msgbox(format("BATTLE SPIRE: 100 floors, 3 Pokémon, HP and PP carry over. Rest stop every 10th floor."), MSGBOX_SIGN)
+    msgbox(format("Floor puzzles set the battle: hop bars = Psychic Terrain, slide arrows = guard's Tailwind, warp pads = Trick Room."), MSGBOX_SIGN)
+    msgbox(format("Altitude: above 25F stones on your side, above 50F faster guards, above 75F spikes too. Clear trials for Summit Tokens."), MSGBOX_SIGN)
 }
