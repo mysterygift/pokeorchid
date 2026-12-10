@@ -25,9 +25,13 @@ script CorralCity_EventScript_Npc3 {
 }
 
 script CorralCity_EventScript_Npc4 {
-    msgbox(format("The night safari opens after dark. You can see nocturnal Pokémon up close!"), MSGBOX_NPC)
+    msgbox(format("The Night Safari lodge is up past the station. After dark, the Pokémon wake up!"), MSGBOX_NPC)
 }
 
 script CorralCity_EventScript_Npc5 {
     msgbox(format("I came to Pokétopia for a quiet holiday. Then I found the ice cream stall."), MSGBOX_NPC)
+}
+
+script CorralCity_EventScript_NightSafariSign {
+    msgbox(format("Pokétopia Night Safari\nTrails open all day. The safari starts after dark."), MSGBOX_SIGN)
 }

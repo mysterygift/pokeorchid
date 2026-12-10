@@ -1,0 +1,105 @@
+mapscripts NightSafari_RainforestTrail_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(NightSafari_EventScript_DayNightObjects)
+        call(NightSafari_RainforestTrail_EventScript_BustObjects)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(NightSafari_RainforestTrail_EventScript_SetGap)
+    }
+}
+
+script NightSafari_RainforestTrail_EventScript_Person1 {
+    msgbox(format("The Sinistea here rattle in the hollow trees at night. It's lovely, if you like being haunted."), MSGBOX_NPC)
+}
+
+script NightSafari_RainforestTrail_EventScript_Person2 {
+    msgbox(format("It's so peaceful in the daytime. I nap under these trees between classes."), MSGBOX_NPC)
+}
+
+script NightSafari_RainforestTrail_EventScript_Person3 {
+    msgbox(format("A Pumpkaboo followed me down the path just now. I think it wants to come home with me!"), MSGBOX_NPC)
+}
+
+script NightSafari_RainforestTrail_EventScript_BustObjects {
+    setflag(FLAG_TEMP_3)
+    setflag(FLAG_TEMP_4)
+    if (var(VAR_NIGHT_SAFARI_BUST) >= 2) {
+        clearflag(FLAG_TEMP_4)
+    } elif (var(VAR_NIGHT_SAFARI_BUST) == 0 && !flag(FLAG_SYS_SAFARI_MODE)) {
+        gettimeofday
+        if (var(VAR_0x8000) != TIME_NIGHT) {
+            clearflag(FLAG_TEMP_3)
+        }
+    }
+    return
+}
+
+script NightSafari_RainforestTrail_EventScript_SetGap {
+    if (var(VAR_NIGHT_SAFARI_BUST) >= 2) {
+        return
+    }
+    if (flag(FLAG_SYS_SAFARI_MODE)) {
+        goto(NightSafari_RainforestTrail_EventScript_CloseGap)
+    }
+    if (var(VAR_NIGHT_SAFARI_BUST) == 1) {
+        return
+    }
+    gettimeofday
+    if (var(VAR_0x8000) == TIME_NIGHT) {
+        goto(NightSafari_RainforestTrail_EventScript_CloseGap)
+    }
+    return
+}
+
+script NightSafari_RainforestTrail_EventScript_CloseGap {
+    setmetatile(24, 0, 0x1D4, TRUE)
+    setmetatile(25, 0, 0x1D5, TRUE)
+    setmetatile(24, 1, 0x1DC, TRUE)
+    setmetatile(25, 1, 0x1DD, TRUE)
+    return
+}
+
+script NightSafari_RainforestTrail_EventScript_Lookout {
+    trainerbattle_double(TRAINER_NIGHT_SAFARI_LOOKOUTS, NightSafari_RainforestTrail_Text_LookoutIntro, NightSafari_RainforestTrail_Text_LookoutDefeat, NightSafari_RainforestTrail_Text_LookoutNotEnough, NightSafari_RainforestTrail_EventScript_LookoutsFlee)
+    release
+}
+
+movement NightSafari_RainforestTrail_Movement_Flee {
+    walk_fast_up * 3
+}
+
+script NightSafari_RainforestTrail_EventScript_LookoutsFlee {
+    msgbox(format("We're only the lookouts! Shelly is going to have our heads for this!"))
+    closemessage
+    applymovement(LOCALID_NIGHT_SAFARI_LOOKOUT_1, NightSafari_RainforestTrail_Movement_Flee)
+    applymovement(LOCALID_NIGHT_SAFARI_LOOKOUT_2, NightSafari_RainforestTrail_Movement_Flee)
+    waitmovement(0)
+    removeobject(LOCALID_NIGHT_SAFARI_LOOKOUT_1)
+    removeobject(LOCALID_NIGHT_SAFARI_LOOKOUT_2)
+    setvar(VAR_NIGHT_SAFARI_BUST, 1)
+    releaseall
+}
+
+text NightSafari_RainforestTrail_Text_LookoutIntro {
+    format("There's nothing between these trees but more trees, kid. Keep walking.\pStill here? Then Team Torrent will make you leave!")
+}
+
+text NightSafari_RainforestTrail_Text_LookoutDefeat {
+    format("No way! We were supposed to keep people out!")
+}
+
+text NightSafari_RainforestTrail_Text_LookoutNotEnough {
+    format("Just one Pokémon? Turn around and pretend you never saw us.")
+}
+
+script NightSafari_RainforestTrail_EventScript_GapRangerM {
+    msgbox(format("This path is closed while the rescued Pokémon recover. Thank you again for what you did."), MSGBOX_NPC)
+}
+
+script NightSafari_RainforestTrail_EventScript_GapRangerF {
+    msgbox(format("We're checking every trail for more smuggling routes. Team Torrent won't use this park again."), MSGBOX_NPC)
+}
+
+script NightSafari_RainforestTrail_EventScript_Sign {
+    msgbox(format("Rainforest Trail\nLitwick glow among the roots after dark."), MSGBOX_SIGN)
+}

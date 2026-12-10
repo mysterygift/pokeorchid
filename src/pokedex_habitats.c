@@ -291,6 +291,8 @@ static void Hab_InitHeaderCache(void)
     for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED) && i < HAB_MAX_HEADERS; i++)
     {
         mapsec_u16_t sec = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum)->regionMapSectionId;
+        if (sec == MAPSEC_NIGHT_SAFARI)   // Orchid: the Night Safari lists under Corral City
+            sec = MAPSEC_CORRAL_CITY;
         sHabHeaderMapsec[i] = sec;
         if (sec < MAPSEC_COUNT)
             sHabMapsecHasWild[sec / 8] |= 1 << (sec % 8);

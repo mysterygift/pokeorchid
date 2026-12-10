@@ -14,7 +14,8 @@
     "gMapGroup_Holon",
     "gMapGroup_Sevii",
     "gMapGroup_BattleSpire",
-    "gMapGroup_BattlePark"
+    "gMapGroup_BattlePark",
+    "gMapGroup_NightSafari"
   ],
   "gMapGroup_TownsAndRoutes": [
     "TosaPort",
@@ -515,5 +516,15 @@
     "BattleGarden_Field",
     "BattleGarden_Court",
     "BattleMarket_Floor"
+  ],
+  "gMapGroup_NightSafari": [
+    "NightSafari_Gate",
+    "NightSafari_Plaza",
+    "NightSafari_RestHouse",
+    "NightSafari_RiverbankTrail",
+    "NightSafari_RainforestTrail",
+    "NightSafari_GrasslandTrail",
+    "NightSafari_RidgeTrail",
+    "NightSafari_SmugglersGrove"
   ]
 }

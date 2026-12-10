@@ -424,6 +424,10 @@ u16 GetCurrentMapWildMonHeaderId(void)
 {
     u16 i;
 
+    // Orchid: the Night Safari's Pokémon only appear to paying visitors (safari mode, set at the lodge at night)
+    if (gMapHeader.regionMapSectionId == MAPSEC_NIGHT_SAFARI && !GetSafariZoneFlag())
+        return HEADER_NONE;
+
     for (i = 0; ; i++)
     {
         const struct WildPokemonHeader *wildHeader = &gWildMonHeaders[i];

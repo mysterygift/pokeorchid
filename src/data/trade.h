@@ -1000,21 +1000,21 @@ static const struct InGameTrade sIngameTrades[] =
         .sheen = 10,
         .requestedSpecies = SPECIES_VOLBEAT
     },
-    [INGAME_TRADE_HORSEA] =
+    [INGAME_TRADE_NIGHT_SAFARI_GOTHITA] =   // Orchid: the hermit on the Night Safari's Ridge Trail
     {
-        .nickname = _("SEASOR"),
-        .species = SPECIES_HORSEA,
-        .ivs = {5, 4, 4, 4, 5, 4},
+        .nickname = _("STELLA"),
+        .species = SPECIES_GOTHITA,
+        .ivs = {20, 24, 16, 28, 26, 18},
         .abilityNum = 0,
-        .otId = 46285,
-        .conditions = {5, 5, 5, 5, 30},
-        .personality = 0x7F,
-        .heldItem = ITEM_WAVE_MAIL,
-        .mailNum = 1,
-        .otName = _("SKYLAR"),
+        .otId = 20614,
+        .conditions = {5, 5, 30, 5, 5},
+        .personality = 0x84,
+        .heldItem = ITEM_NONE,
+        .mailNum = 0,
+        .otName = _("RAHIM"),
         .otGender = MALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_BAGON
+        .requestedSpecies = SPECIES_HOOTHOOT
     },
     [INGAME_TRADE_MEOWTH] =
     {

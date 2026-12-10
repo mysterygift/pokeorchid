@@ -155,13 +155,13 @@
 #define TRAINER_STEVE_3                     148
 #define TRAINER_STEVE_4                     149
 #define TRAINER_STEVE_5                     150
-#define TRAINER_LUIS                        151
-#define TRAINER_DOMINIK                     152
-#define TRAINER_DOUGLAS                     153
-#define TRAINER_DARRIN                      154
+#define TRAINER_NIGHT_SAFARI_LOOKOUTS       151
+#define TRAINER_NIGHT_SAFARI_GRUNT_1        152
+#define TRAINER_NIGHT_SAFARI_GRUNT_2        153
+#define TRAINER_NIGHT_SAFARI_GRUNT_3        154
 #define TRAINER_TONY_1                      155
-#define TRAINER_JEROME                      156
-#define TRAINER_MATTHEW                     157
+#define TRAINER_NIGHT_SAFARI_GRUNT_4        156
+#define TRAINER_NIGHT_SAFARI_SHELLY         157
 #define TRAINER_DAVID                       158
 #define TRAINER_SPENCER                     159
 #define TRAINER_ROLAND                      160
@@ -886,6 +886,14 @@
 #define TRAINER_JUAN_1                        TRAINER_LEADER_FREA
 #define TRAINER_FLANNERY_1                    TRAINER_LEADER_MARIA
 #define TRAINER_WATTSON_1                     TRAINER_LEADER_MO
+
+// Orchid Night Safari: vanilla slots 151-154, 156-157 were reused for the Team Torrent bust.
+#define TRAINER_LUIS                           TRAINER_NIGHT_SAFARI_LOOKOUTS
+#define TRAINER_DOMINIK                        TRAINER_NIGHT_SAFARI_GRUNT_1
+#define TRAINER_DOUGLAS                        TRAINER_NIGHT_SAFARI_GRUNT_2
+#define TRAINER_DARRIN                         TRAINER_NIGHT_SAFARI_GRUNT_3
+#define TRAINER_JEROME                         TRAINER_NIGHT_SAFARI_GRUNT_4
+#define TRAINER_MATTHEW                        TRAINER_NIGHT_SAFARI_SHELLY
 
 // Orchid: vanilla slots 10-17 were reused for the Inka Seawall trainers.
 #define TRAINER_GRUNT_PETALBURG_WOODS         TRAINER_AMIR_AND_NUR

@@ -1,0 +1,53 @@
+mapscripts NightSafari_RidgeTrail_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(NightSafari_EventScript_DayNightObjects)
+    }
+}
+
+script NightSafari_RidgeTrail_EventScript_Person1 {
+    msgbox(format("This ridge is the best lookout on Pokétopia. On a clear day you can see the marina."), MSGBOX_NPC)
+}
+
+script NightSafari_RidgeTrail_EventScript_Person2 {
+    msgbox(format("I train on these rocks at sunrise. The Maschiff keep stealing my snacks."), MSGBOX_NPC)
+}
+
+script NightSafari_RidgeTrail_EventScript_Person3 {
+    msgbox(format("The Chingling chime when the wind turns. It's going to be an interesting night."), MSGBOX_NPC)
+}
+
+script NightSafari_RidgeTrail_EventScript_Trader {
+    lock
+    faceplayer
+    if (flag(FLAG_NIGHT_SAFARI_TRADE_DONE)) {
+        msgbox(format("Gothita used to watch the stars with me all night. I hope it still gets to see them."))
+        release
+        end
+    }
+    ingame_trade(INGAME_TRADE_NIGHT_SAFARI_GOTHITA, NightSafari_RidgeTrail_Text_WantTrade, NightSafari_RidgeTrail_EventScript_Decline, NightSafari_RidgeTrail_EventScript_WrongMon, NightSafari_RidgeTrail_Text_TradeDone)
+    setflag(FLAG_NIGHT_SAFARI_TRADE_DONE)
+    release
+}
+
+script NightSafari_RidgeTrail_EventScript_Decline {
+    msgbox(format("No matter. Gothita and I have all the time in the world."))
+    release
+}
+
+script NightSafari_RidgeTrail_EventScript_WrongMon {
+    bufferspeciesname(STR_VAR_1, VAR_0x8009)
+    msgbox(format("That isn't a {STR_VAR_1}. My eyes are old, but they aren't that old!"))
+    release
+}
+
+text NightSafari_RidgeTrail_Text_WantTrade {
+    format("My {STR_VAR_2} stares at the stars all night and needs a younger trainer. Will you trade me a {STR_VAR_1}?")
+}
+
+text NightSafari_RidgeTrail_Text_TradeDone {
+    format("My new {STR_VAR_1} already loves the dark. Look after that Gothita for me.")
+}
+
+script NightSafari_RidgeTrail_EventScript_Sign {
+    msgbox(format("Ridge Trail\nLunatone drift over the high rocks when the moon is full."), MSGBOX_SIGN)
+}

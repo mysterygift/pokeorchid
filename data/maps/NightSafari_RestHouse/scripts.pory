@@ -1,0 +1,21 @@
+mapscripts NightSafari_RestHouse_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(NightSafari_EventScript_DayNightObjects)
+    }
+}
+
+script NightSafari_RestHouse_EventScript_Person1 {
+    msgbox(format("I study nocturnal Pokémon. Their eyes catch the light, so look for two little lamps."), MSGBOX_NPC)
+}
+
+script NightSafari_RestHouse_EventScript_Person2 {
+    lock
+    faceplayer
+    gettimeofday
+    if (var(VAR_0x8000) == TIME_NIGHT) {
+        msgbox(format("Break time! The trails are busy tonight. Remember, a Safari Ball can't miss twice."))
+    } else {
+        msgbox(format("Night shift starts at eight. I sleep here all day, so please don't tell my boss."))
+    }
+    release
+}

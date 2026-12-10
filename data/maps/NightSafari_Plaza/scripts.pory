@@ -1,0 +1,94 @@
+mapscripts NightSafari_Plaza_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(NightSafari_EventScript_DayNightObjects)
+    }
+}
+
+script NightSafari_EventScript_DayNightObjects {
+    clearflag(FLAG_TEMP_1)
+    clearflag(FLAG_TEMP_2)
+    gettimeofday
+    if (var(VAR_0x8000) == TIME_NIGHT) {
+        setflag(FLAG_TEMP_1)
+    } else {
+        setflag(FLAG_TEMP_2)
+    }
+}
+
+script NightSafari_EventScript_PlantBerries {
+    setberrytree(BERRY_TREE_NIGHT_SAFARI_1, BERRY_ID_LEPPA, BERRY_STAGE_BERRIES)
+    setberrytree(BERRY_TREE_NIGHT_SAFARI_2, BERRY_ID_LUM, BERRY_STAGE_BERRIES)
+    setberrytree(BERRY_TREE_NIGHT_SAFARI_3, BERRY_ID_KASIB, BERRY_STAGE_BERRIES)
+    setberrytree(BERRY_TREE_NIGHT_SAFARI_4, BERRY_ID_PAYAPA, BERRY_STAGE_BERRIES)
+    setberrytree(BERRY_TREE_NIGHT_SAFARI_5, BERRY_ID_COLBUR, BERRY_STAGE_BERRIES)
+    setberrytree(BERRY_TREE_NIGHT_SAFARI_6, BERRY_ID_DURIN, BERRY_STAGE_BERRIES)
+    setflag(FLAG_NIGHT_SAFARI_BERRIES_PLANTED)
+}
+
+script NightSafari_Plaza_EventScript_Gardener {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_NIGHT_SAFARI_BERRY)) {
+        msgbox(format("Come back tomorrow, dear. Berry trees need their rest, same as us."))
+        release
+        end
+    }
+    msgbox(format("I grow berries for the night keepers. Here, take one for your journey."))
+    random(4)
+    switch (var(VAR_RESULT)) {
+        case 0: giveitem(ITEM_KASIB_BERRY)
+        case 1: giveitem(ITEM_COLBUR_BERRY)
+        case 2: giveitem(ITEM_CHESTO_BERRY)
+        default: giveitem(ITEM_DURIN_BERRY)
+    }
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Oh, your bag is full. Make some room and come back."))
+        release
+        end
+    }
+    setflag(FLAG_DAILY_NIGHT_SAFARI_BERRY)
+    release
+}
+
+script NightSafari_Plaza_EventScript_NightRanger {
+    lock
+    faceplayer
+    if (flag(FLAG_SYS_SAFARI_MODE)) {
+        msgbox(format("Safari Pokémon can run at any moment. Get close quietly, then throw."))
+    } else {
+        msgbox(format("You'll need a ticket from the lodge counter to catch anything tonight."))
+    }
+    release
+}
+
+script NightSafari_Plaza_EventScript_Person1 {
+    msgbox(format("Welcome to the Night Safari! By day it's a quiet park. The real show starts at 8 PM."), MSGBOX_NPC)
+}
+
+script NightSafari_Plaza_EventScript_Person2 {
+    msgbox(format("Our class came to sketch the trails. Everything's asleep, so I drew a lot of bushes."), MSGBOX_NPC)
+}
+
+script NightSafari_Plaza_EventScript_Person3 {
+    msgbox(format("I took the train from Juran just for this. I'll stay up all night if I have to!"), MSGBOX_NPC)
+}
+
+script NightSafari_Plaza_EventScript_Person4 {
+    msgbox(format("No flash allowed on the trails. My best photo so far is a very dark bush."), MSGBOX_NPC)
+}
+
+script NightSafari_Plaza_EventScript_PlazaBoard {
+    msgbox(format("Night Safari Trail Map\nWest: Riverbank. North: Rainforest. East: Grassland and the Ridge."), MSGBOX_SIGN)
+}
+
+script NightSafari_Plaza_EventScript_PlazaWest {
+    msgbox(format("Riverbank Trail\nBring a rod. The river is busiest after dark."), MSGBOX_SIGN)
+}
+
+script NightSafari_Plaza_EventScript_PlazaNorth {
+    msgbox(format("Rainforest Trail\nMind the roots. Ghost and Poison Pokémon roam here."), MSGBOX_SIGN)
+}
+
+script NightSafari_Plaza_EventScript_PlazaEast {
+    msgbox(format("Grassland Trail\nOpen plains. The Ridge Trail climbs from the far side."), MSGBOX_SIGN)
+}

@@ -606,14 +606,15 @@
       "habitat": "NORTH"
     },
     {
-      "key": "MAPSEC_SAFARI_ZONE",
-      "id": "MAPSEC_SAFARI_ZONE",
+      "key": "MAPSEC_NIGHT_SAFARI",
+      "id": "MAPSEC_NIGHT_SAFARI",
       "originalId": "MAPSEC_SAFARI_ZONE",
-      "name": "SAFARI ZONE",
+      "name": "Night Safari",
       "origName": "SAFARI ZONE",
       "kind": "landmark",
-      "notes": "",
-      "kanto": false
+      "notes": "Pokétopia's night safari, behind the lodge in Corral City: four trails, open by day, safari after dark.",
+      "kanto": false,
+      "habitat": "EAST"
     },
     {
       "key": "MAPSEC_BATTLE_FRONTIER",
@@ -3311,7 +3312,15 @@
     "VictoryRoad_1F": "MAPSEC_CHALLENGERS_TRAIL",
     "VictoryRoad_B1F": "MAPSEC_CHALLENGERS_TRAIL",
     "VictoryRoad_B2F": "MAPSEC_CHALLENGERS_TRAIL",
-    "InkaSeawall": "MAPSEC_INKA_SEAWALL"
+    "InkaSeawall": "MAPSEC_INKA_SEAWALL",
+    "NightSafari_Gate": "MAPSEC_NIGHT_SAFARI",
+    "NightSafari_Plaza": "MAPSEC_NIGHT_SAFARI",
+    "NightSafari_RestHouse": "MAPSEC_NIGHT_SAFARI",
+    "NightSafari_RiverbankTrail": "MAPSEC_NIGHT_SAFARI",
+    "NightSafari_RainforestTrail": "MAPSEC_NIGHT_SAFARI",
+    "NightSafari_GrasslandTrail": "MAPSEC_NIGHT_SAFARI",
+    "NightSafari_RidgeTrail": "MAPSEC_NIGHT_SAFARI",
+    "NightSafari_SmugglersGrove": "MAPSEC_NIGHT_SAFARI"
   },
   "lines": [
     {
