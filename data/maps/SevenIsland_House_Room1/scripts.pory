@@ -5,6 +5,6 @@ script SevenIsland_House_Room1_EventScript_OldWoman {
 }
 
 script SevenIsland_House_Room1_EventScript_Box {
-    msgbox(format("A box of old trainer cards.\n"
+    msgbox(format("A box of old trainer permits.\n"
         "They're from all over the islands."), MSGBOX_SIGN)
 }

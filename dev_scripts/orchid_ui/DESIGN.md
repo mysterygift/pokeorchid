@@ -260,3 +260,24 @@ Review page: https://claude.ai/artifact/WS7BSGsR5kvWZsKCftppco · art: `stamp_ar
   VAR_EVER_GRANDE_CITY_STATE; bit f silver, bit 8 + f gold).
 - ROM: stamps are parts in the page palette blitted into the page windows; the landing stamp is one 64x64 affine OBJ
   (`stamps.png`, book palette).
+
+## UI cleanup (2026-12-10) — message box + Trainer's Permit approved and built
+Review page: https://claude.ai/artifact/L9yv5LdLy1wxtvu8FhX54H (branch `ui-cleanup`).
+- **No coloured end-caps on text boxes.** `windows.dialogue_box` is a plain white panel with one ink edge
+  (Gen 3 bevel, bottom hairline). The frame stays outside the text window: no more right-edge pass that put a
+  blank frame tile over the window's last column (it clipped lines/▼ past 208 px). Field box, Mart (window back
+  to 27 columns), PC, phone calls (184 px of text beside the Rotom icon), Rotom messages. User: "much better".
+- **Trainer Card → Trainer's Permit**, called PERMIT in all dialogue (Union Room, cable club, Pass shortcut
+  "Permit", Frontier gate, FRLG sticker/printer text). User feedback in order: "borders for everything" → "a little
+  too flat" → "anti-forgery detailing like a passport / driver's licence" → "really nice".
+- Permit look (`mock_permit.py`, variant A): the card's own edge is the ONLY outline; flat accent header band with
+  a fine guilloche weave + dark lip, tier-metal microprint line under it; face = braided guilloche in ACCENT_PALE;
+  photo on a flat ACCENT_PALE block; label (small font, ACCENT_DARK) + value (right-aligned) fields with no rules;
+  guilloche rosette behind the fields in a cleared disc; holographic tier seal (metal disc, rings, star, glints) on
+  the photo's corner; flat badge row, empty spots = PANEL_SHADE discs; back = rows + half-tone ghost portrait +
+  signature line + faint `TP<TOSA<nnnnn` number. Same card palette roles (gender accent, tier metal 11-13).
+- Built ("Yes, build it"): `export_permit.py` (replaces export_card.py; same output files / C symbols) draws with
+  mock_permit's code. BG0 = front, link front, back per gender (ghost portrait), star patch, earned-badge patches;
+  all labels/values are BG1 text (labels FONT_SMALL ACCENT_DARK/ACCENT_PALE). No back-row icon strips any more.
+  Pic window BG3 (2,4) 9x10 over the photo block. Verified in mGBA: fresh / 5 badges + dex / female, front + back.
+- Not done: seal shimmer (palette cycle on the glints) - open question on the review page.
