@@ -31,6 +31,7 @@
 #include "constants/songs.h"
 #include "constants/game_stat.h"
 #include "constants/battle_frontier.h"
+#include "constants/orchid_facilities.h"
 #include "constants/rgb.h"
 #include "constants/trainers.h"
 #include "constants/union_room.h"
@@ -783,12 +784,16 @@ static u32 GetCappedGameStat(u8 statId, u32 maxValue)
     return min(maxValue, statValue);
 }
 
+// Orchid: every Battle Park facility's gold stamp (silver comes first, so gold implies it).
+// The Dome slot is unassigned (ORCHID_FACILITY_SPARE) and never awards a stamp.
 static bool8 HasAllFrontierSymbols(void)
 {
     u8 i;
     for (i = 0; i < NUM_FRONTIER_FACILITIES; i++)
     {
-        if (!FlagGet(FLAG_SYS_TOWER_SILVER + 2 * i) || !FlagGet(FLAG_SYS_TOWER_GOLD + 2 * i))
+        if (i == ORCHID_FACILITY_SPARE)
+            continue;
+        if (!FlagGet(FLAG_SYS_TOWER_GOLD + 2 * i))
             return FALSE;
     }
     return TRUE;
@@ -814,7 +819,8 @@ u32 CountPlayerTrainerStars(void)
     }
     else
     {
-        if (CountPlayerMuseumPaintings() >= CONTEST_CATEGORIES_COUNT)
+        // Orchid stars: Hall of Fame, Tosa Pokédex (above), the Tiksi subplot, all Battle Park gold stamps
+        if (FlagGet(FLAG_SYS_TIKSI_STORY_CLEAR))
             stars++;
         if (HasAllFrontierSymbols())
             stars++;
