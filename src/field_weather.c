@@ -1018,6 +1018,12 @@ void Weather_SetBlendCoeffs(u8 eva, u8 evb)
 
 void Weather_SetTargetBlendCoeffs(u8 eva, u8 evb, int delay)
 {
+    // Orchid: the overworld starts with colour effects off in windows 0/1, and only a
+    // hardware screen fade turns them on. Weather that blends (fog, ash, sand...) and
+    // starts without one (loading a save, Humidify) would draw opaque, so turn them on here.
+    SetGpuRegBits(REG_OFFSET_WININ, WININ_WIN0_CLR | WININ_WIN1_CLR);
+    SetGpuRegBits(REG_OFFSET_WINOUT, WINOUT_WIN01_CLR);
+
     gWeatherPtr->targetBlendEVA = eva;
     gWeatherPtr->targetBlendEVB = evb;
     gWeatherPtr->blendDelay = delay;
