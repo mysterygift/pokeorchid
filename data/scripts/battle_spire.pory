@@ -248,3 +248,47 @@ script BattleSpire_EventScript_RulesBoard {
     msgbox(format("Floor puzzles set the battle: hop bars = Psychic Terrain, slide arrows = guard's Tailwind, warp pads = Trick Room."), MSGBOX_SIGN)
     msgbox(format("Altitude: above 25F stones on your side, above 50F faster guards, above 75F spikes too. Clear trials for Summit Tokens."), MSGBOX_SIGN)
 }
+
+// ---- Climbers: extra trainers on every puzzle floor ----
+// They spot the player down their line of sight (coord triggers from spire_floors.py) or can be
+// talked to. Beating one only clears the way: no Summit Token, no floor cleared. VAR_0x8004 = which.
+
+script BattleSpire_EventScript_ClimberA {
+    lock
+    faceplayer
+    if (var(VAR_TEMP_2) != 0) {
+        msgbox(format("The guard by the stairs is tougher than me. Good luck."))
+        release
+        end
+    }
+    setvar(VAR_0x8004, 0)
+    goto(BattleSpire_EventScript_ClimberBattle)
+}
+
+script BattleSpire_EventScript_ClimberB {
+    lock
+    faceplayer
+    if (var(VAR_TEMP_3) != 0) {
+        msgbox(format("I'm catching my breath. The air's thin up here."))
+        release
+        end
+    }
+    setvar(VAR_0x8004, 1)
+    goto(BattleSpire_EventScript_ClimberBattle)
+}
+
+script BattleSpire_EventScript_ClimberBattle {
+    callnative(OrchidSpire_PrepareClimberBattle)
+    tower_getopponentintro(0)
+    msgbox(gStringVar4, MSGBOX_DEFAULT)
+    closemessage
+    dofacilitytrainerbattle(FACILITY_BATTLE_TOWER)
+    waitstate
+    frontier_get(FRONTIER_DATA_BATTLE_OUTCOME)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        goto(BattleSpire_EventScript_Lost)
+    }
+    callnative(OrchidSpire_ClimberBeaten)
+    releaseall
+    end
+}

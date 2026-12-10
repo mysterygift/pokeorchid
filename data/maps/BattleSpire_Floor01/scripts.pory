@@ -3,3 +3,22 @@ mapscripts BattleSpire_Floor01_MapScripts {
     MAP_SCRIPT_ON_TRANSITION: BattleSpire_EventScript_FloorOnTransition
 }
 
+script BattleSpire_Floor01_EventScript_SpotA {
+    lockall
+    setvar(VAR_0x8004, 0)
+    applymovement(2, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
+    waitmovement(0)
+    goto(BattleSpire_EventScript_ClimberBattle)
+}
+
+script BattleSpire_Floor01_EventScript_SpotB {
+    lockall
+    setvar(VAR_0x8004, 1)
+    applymovement(3, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+    waitmovement(0)
+    goto(BattleSpire_EventScript_ClimberBattle)
+}

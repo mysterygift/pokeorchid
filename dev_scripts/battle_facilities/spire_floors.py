@@ -13,6 +13,9 @@ Puzzle legend
   ^ v < >  slide arrows: they carry you until you leave the arrows
   1-9      teleport pads: stepping on one sends you to the other pad with the same digit
   A  arrival (must be (2,2))     T  guard (must be (17,2))
+  a b      climbers: extra trainers who spot you down their line of sight (CLIMBERS gives the
+           direction they face). Beating one gives nothing but the way past; only the guard
+           clears the floor and scores the trial.
 
 Each floor is checked with a solver that walks the rules above; a floor whose guard can't be
 reached from the arrival tile is an error.
@@ -46,12 +49,12 @@ FLOORS = {
         ".############j.#...",
         "............#..#...",
         "jjjjjjjjjj..#..#...",
-        "............#..#...",
+        "b...........#..#...",
         "..######....#..#...",
         "..#....#jjjj#..#...",
         "..#.oo.#....#..#...",
         "..#....#....#jj#...",
-        "..##.###.####..#...",
+        "..##.###.####..#..a",
         "...........#.......",
         "jjjj.jjjj..#.......",
         "...........#.......",
@@ -62,13 +65,13 @@ FLOORS = {
         "..A.......#######T.",
         "...........#####...",
         ">>>>>>>>>>>>>>>v...",
-        "...............v...",
+        "...............v..a",
         "#.<<<<<<<<<<<<<<...",
         "#..................",
         "#>>>>>>>>>>>>>>>>v.",
         "#................v.",
         "#.<<<<<<<<<<<<<<<<.",
-        "#..................",
+        "#.................b",
         "#>>>>>>>>>>>>>>>>>v",
         "#.................v",
         "#.^^^^^^^^^^^^^^^^<",
@@ -87,11 +90,11 @@ FLOORS = {
         "###################",
         "......#.....#......",
         "..7...#.2.4.#..5...",
-        "......#.....#......",
+        "......#.....#b.....",
         "......#..7..#..6...",
         "......#.....#......",
         "###################",
-        "......#.....#......",
+        "......#.....#..a...",
         "..3...#..o..#.1.2..",
         "......#.....#......",
         "......#.....#..3...",
@@ -111,13 +114,26 @@ FLOORS = {
         "......#..>>>>>>>>v.",
         "jjj.jj#..........v.",
         "......#..<<<<<<<<<.",
-        "...o..#............",
+        "a..o..#............",
         "......########.####",
         "......#....3.......",
         "..3...#.........1..",
-        "......#............",
+        "......#.....b......",
     ],
 }
+
+# Climbers: the direction each one faces (it watches SIGHT tiles of plain floor that way)
+CLIMBERS = {
+    "Floor01": {"a": "<", "b": ">"},
+    "Floor02": {"a": "<", "b": "<"},
+    "Floor03": {"a": "v", "b": ">"},
+    "Floor04": {"a": ">", "b": "^"},
+}
+SIGHT = 4
+CLIMBER_IDS = {"a": 2, "b": 3}          # object local ids (the guard is 1)
+CLIMBER_VARS = {"a": "VAR_TEMP_2", "b": "VAR_TEMP_3"}   # 0 = still waiting, 1 = beaten
+FACE = {"^": "Down", "v": "Up", "<": "Right", ">": "Left"}  # the player turns to face the climber
+MOVE = {"^": "UP", "v": "DOWN", "<": "LEFT", ">": "RIGHT"}
 
 # The battle field on each floor (PLAN.md §13, Spire altitude): the puzzle sets the field.
 # SPIRE_FIELD_* in include/orchid_spire.h.
@@ -169,7 +185,7 @@ def validate(name, rows):
 def solve(rows, pads):
     """BFS over player positions. Returns {tile: moves from the arrival} for every reachable tile."""
     def blocked(c):
-        return c in "#jT"
+        return c in "#jTab"
 
     def land(x, y, depth=0):
         """Resolve where the player ends up after stepping onto (x, y)."""
@@ -203,6 +219,17 @@ def solve(rows, pads):
                 seen[p] = seen[(x, y)] + 1
                 q.append(p)
     return seen
+
+
+def sight_tiles(rows, x, y, d):
+    dx, dy = DIRS[d]
+    out = []
+    for k in range(1, SIGHT + 1):
+        c = puzzle_cell(rows, x + dx * k, y + dy * k)
+        if c not in ".o":
+            break
+        out.append((x + dx * k, y + dy * k))
+    return out
 
 
 def guard_steps(seen):
@@ -316,6 +343,21 @@ def puzzle_map(name, rows, pads):
                            "var": "VAR_TEMP_1", "var_value": "0", "script": label})
             scripts.append(f"script {label} {{\n    call(BattleSpire_EventScript_PadOut)\n"
                            f"    warpteleport({map_id(name)}, {tx}, {ty + TOP})\n}}\n")
+    for c in "ab":
+        spots = [(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == c]
+        if not spots:
+            continue
+        (x, y), d = spots[0], CLIMBERS[name][c]
+        objects.append(obj("OBJ_EVENT_GFX_VAR_%d" % (CLIMBER_IDS[c] - 1), x, y + TOP,
+                           "MOVEMENT_TYPE_FACE_" + MOVE[d], "BattleSpire_EventScript_Climber" + c.upper()))
+        label = f"BattleSpire_{name}_EventScript_Spot{c.upper()}"
+        for tx, ty in sight_tiles(rows, x, y, d):
+            coords.append({"type": "trigger", "x": tx, "y": ty + TOP, "elevation": 3,
+                           "var": CLIMBER_VARS[c], "var_value": "0", "script": label})
+        scripts.append(f"script {label} {{\n    lockall\n    setvar(VAR_0x8004, {CLIMBER_IDS[c] - 2})\n"
+                       f"    applymovement({CLIMBER_IDS[c]}, Common_Movement_ExclamationMark)\n    waitmovement(0)\n"
+                       f"    applymovement(LOCALID_PLAYER, Common_Movement_Face{FACE[d]})\n    waitmovement(0)\n"
+                       f"    goto(BattleSpire_EventScript_ClimberBattle)\n}}\n")
     m = base_map(name, objects, warps, coords, [])
     pory = (f"mapscripts BattleSpire_{name}_MapScripts {{\n"
             f"    MAP_SCRIPT_ON_TRANSITION: BattleSpire_EventScript_FloorOnTransition\n}}\n\n" + "\n".join(scripts))

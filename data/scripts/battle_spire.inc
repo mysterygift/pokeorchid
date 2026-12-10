@@ -477,6 +477,81 @@ BattleSpire_EventScript_RulesBoard::
 	return
 
 
+BattleSpire_EventScript_ClimberA::
+# 257 "data/scripts/battle_spire.pory"
+	lock
+# 258 "data/scripts/battle_spire.pory"
+	faceplayer
+# 259 "data/scripts/battle_spire.pory"
+	compare VAR_TEMP_2, 0
+	goto_if_ne BattleSpire_EventScript_ClimberA_2
+# 264 "data/scripts/battle_spire.pory"
+	setvar VAR_0x8004, 0
+# 265 "data/scripts/battle_spire.pory"
+	goto BattleSpire_EventScript_ClimberBattle
+	return
+
+BattleSpire_EventScript_ClimberA_2:
+# 260 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_ClimberA_Text_0
+# 261 "data/scripts/battle_spire.pory"
+	release
+	end
+
+
+BattleSpire_EventScript_ClimberB::
+# 269 "data/scripts/battle_spire.pory"
+	lock
+# 270 "data/scripts/battle_spire.pory"
+	faceplayer
+# 271 "data/scripts/battle_spire.pory"
+	compare VAR_TEMP_3, 0
+	goto_if_ne BattleSpire_EventScript_ClimberB_2
+# 276 "data/scripts/battle_spire.pory"
+	setvar VAR_0x8004, 1
+# 277 "data/scripts/battle_spire.pory"
+	goto BattleSpire_EventScript_ClimberBattle
+	return
+
+BattleSpire_EventScript_ClimberB_2:
+# 272 "data/scripts/battle_spire.pory"
+	msgbox BattleSpire_EventScript_ClimberB_Text_0
+# 273 "data/scripts/battle_spire.pory"
+	release
+	end
+
+
+BattleSpire_EventScript_ClimberBattle::
+# 281 "data/scripts/battle_spire.pory"
+	callnative OrchidSpire_PrepareClimberBattle
+# 282 "data/scripts/battle_spire.pory"
+	tower_getopponentintro 0
+# 283 "data/scripts/battle_spire.pory"
+	msgbox gStringVar4, MSGBOX_DEFAULT
+# 284 "data/scripts/battle_spire.pory"
+	closemessage
+# 285 "data/scripts/battle_spire.pory"
+	dofacilitytrainerbattle FACILITY_BATTLE_TOWER
+# 286 "data/scripts/battle_spire.pory"
+	waitstate
+# 287 "data/scripts/battle_spire.pory"
+	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
+# 288 "data/scripts/battle_spire.pory"
+	compare VAR_RESULT, B_OUTCOME_WON
+	goto_if_ne BattleSpire_EventScript_ClimberBattle_2
+BattleSpire_EventScript_ClimberBattle_1:
+# 291 "data/scripts/battle_spire.pory"
+	callnative OrchidSpire_ClimberBeaten
+# 292 "data/scripts/battle_spire.pory"
+	releaseall
+	end
+
+BattleSpire_EventScript_ClimberBattle_2:
+# 289 "data/scripts/battle_spire.pory"
+	goto BattleSpire_EventScript_Lost
+	goto BattleSpire_EventScript_ClimberBattle_1
+
+
 BattleSpire_EventScript_Guide_Text_0:
 # 11 "data/scripts/battle_spire.pory"
 	.string "Welcome to the Battle Spire! Climb 100\n"
@@ -667,3 +742,13 @@ BattleSpire_EventScript_RulesBoard_Text_2:
 	.string "side, above 50F faster guards, above\l"
 	.string "75F spikes too. Clear trials for Summit\l"
 	.string "Tokens.$"
+
+BattleSpire_EventScript_ClimberA_Text_0:
+# 260 "data/scripts/battle_spire.pory"
+	.string "The guard by the stairs is tougher than\n"
+	.string "me. Good luck.$"
+
+BattleSpire_EventScript_ClimberB_Text_0:
+# 272 "data/scripts/battle_spire.pory"
+	.string "I'm catching my breath. The air's thin up\n"
+	.string "here.$"
