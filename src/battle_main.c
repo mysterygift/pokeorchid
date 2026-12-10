@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_club_fx.h"
 #include "orchid_garden.h"
 #include "orchid_battle.h"
 #include "orchid_club.h"
@@ -1756,6 +1757,7 @@ void BattleMainCB2(void)
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
+    OrchidClubFx_Update(); // Orchid: Battle Club lighting
 
     if (JOY_HELD(B_BUTTON) && gBattleTypeFlags & BATTLE_TYPE_RECORDED && RecordedBattle_CanStopPlayback())
     {
@@ -3572,6 +3574,7 @@ static void TryDoEventsBeforeFirstTurn(void)
         AssignUsableGimmicks();
         SetShellSideArmCategory();
         SetAiLogicDataForTurn(gAiLogicData); // get assumed abilities, hold effects, etc of all battlers
+        OrchidClubFx_TurnStart();
         gBattleMainFunc = HandleTurnActionSelectionState;
         ResetSentPokesToOpponentValue();
 
@@ -3686,6 +3689,7 @@ bool32 EndTurnEvents(void) // Called from Battle Script
     AssignUsableGimmicks();
     SetShellSideArmCategory();
     SetAiLogicDataForTurn(gAiLogicData); // get assumed abilities, hold effects, etc of all battlers
+    OrchidClubFx_TurnStart();
     SetBattleCallback(HandleTurnActionSelectionState);
 
     return FALSE;

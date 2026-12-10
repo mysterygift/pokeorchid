@@ -699,6 +699,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_ORCHID_CLUB_NEXT_QUIET] = COMPOUND_STRING("The music goes quiet… Status moves\nslip in first next turn."),
     [STRINGID_ORCHID_CLUB_NEXT_DROP] = COMPOUND_STRING("The beat is building… Next turn,\nit DROPS!"),
     [STRINGID_ORCHID_CLUB_CHEER] = COMPOUND_STRING("The crowd cheers! Groove: {B_BUFF1}"),
+    [STRINGID_ORCHID_CLUB_DROP_HIT] = COMPOUND_STRING("It hit on the DROP!"),
     [STRINGID_ORCHID_SEASON_SPRING] = COMPOUND_STRING("Spring blooms! Grass, Bug and\nFairy moves grow stronger!"),
     [STRINGID_ORCHID_SEASON_SUMMER] = COMPOUND_STRING("Summer blazes! Fire, Ground and\nElectric moves grow stronger!"),
     [STRINGID_ORCHID_SEASON_AUTUMN] = COMPOUND_STRING("Autumn falls! Ghost, Dark and\nPoison moves grow stronger!"),

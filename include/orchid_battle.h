@@ -111,4 +111,8 @@ bool32 OrchidBattle_HasFirstTurnEffect(u32 battler);
 const u8 *OrchidBattle_ApplyFirstTurnEffect(u32 battler); // returns the battle script to run
 void OrchidBattle_ClearFirstTurnEffects(void);
 
+u32 OrchidBattle_GetRunBattle(void);
+u32 OrchidBattle_GetClubBeat(u32 turn);
+bool32 OrchidBattle_MoveEndMessage(u32 attacker, u32 move);
+
 #endif // GUARD_ORCHID_BATTLE_H

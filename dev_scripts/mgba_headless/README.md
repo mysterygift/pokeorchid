@@ -8,7 +8,8 @@ Headless mGBA (`tools/mgba/mgba-rom-test-mac -g`, no Lua in that build) + a GDB-
   `<name>.gba/.elf` out, reverts the two source files, then embeds the save. Rebuild normally after.
 - `gba.py` `Emu(rom, elf)`: `frames(n)` is frame-exact (breakpoint on `VBlankIntr`), `press('A')`,
   `r8/r16/r32/read/write` (symbols from `arm-none-eabi-nm`, statics included), `shot(png)` renders
-  mode-0 BGs + OBJs from VRAM/OAM/palette and the `sGpuRegBuffer` shadow registers (no blending).
+  mode-0 BGs + OBJs from VRAM/OAM/palette and the `sGpuRegBuffer` shadow registers, with WIN0/WIN1/OBJ windows
+  and the colour effects (alpha, lighten, darken, semi-transparent OBJs). No mosaic.
 - `boot.py`: `boot(name)` title → CONTINUE → overworld; `warp(e, group, num, warp)` via the debug
   menu; `walk(e, 'UP', n)`; `pos(e)` = (x, y, mapGroup, mapNum).
 - `exitall.py` / `enterall.py`: leave/re-enter every Centre and Mart (list in `bldgs.json`).

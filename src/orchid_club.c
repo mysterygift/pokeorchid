@@ -45,6 +45,7 @@ struct ClubVibe
     u8 status;                   // VIBE_STATUS(STARTING_STATUS_*) or 0
     s8 mine[NUM_BATTLE_STATS];   // stat stages for your lead, indexed by STAT_* (Evasion unused)
     s8 foe[NUM_BATTLE_STATS];    // ... and the foe's lead
+    u8 lights;                   // ORCHID_LIGHTS_*: the club's colours in battle
 };
 
 static const struct ClubVibe sClubVibes[] =
@@ -57,33 +58,33 @@ static const struct ClubVibe sClubVibes[] =
     { COMPOUND_STRING("Slow Jam"), COMPOUND_STRING("The foe's lead slows down!"),
       ORCHID_CLUB_WARM_UP, 2, .foe = {[STAT_SPEED] = -1} },
     { COMPOUND_STRING("Electro Swing"), COMPOUND_STRING("Electric Terrain for five turns!"),
-      ORCHID_CLUB_WARM_UP, 2, VIBE_STATUS(STARTING_STATUS_ELECTRIC_TERRAIN_TEMPORARY) },
+      ORCHID_CLUB_WARM_UP, 2, VIBE_STATUS(STARTING_STATUS_ELECTRIC_TERRAIN_TEMPORARY), .lights = ORCHID_LIGHTS_ELECTRIC },
     { COMPOUND_STRING("Lo-fi Haze"), COMPOUND_STRING("Misty Terrain for five turns!"),
-      ORCHID_CLUB_WARM_UP, 1, VIBE_STATUS(STARTING_STATUS_MISTY_TERRAIN_TEMPORARY) },
+      ORCHID_CLUB_WARM_UP, 1, VIBE_STATUS(STARTING_STATUS_MISTY_TERRAIN_TEMPORARY), .lights = ORCHID_LIGHTS_MISTY },
     // Peak
     { COMPOUND_STRING("Hype Track"), COMPOUND_STRING("Your lead's Attack and Sp. Atk\ngo up!"),
       ORCHID_CLUB_PEAK, 3, .mine = {[STAT_ATK] = 1, [STAT_SPATK] = 1} },
     { COMPOUND_STRING("Crowd Surf"), COMPOUND_STRING("A tailwind blows behind you,\nbut the foe toughens up!"),
       ORCHID_CLUB_PEAK, 2, VIBE_STATUS(STARTING_STATUS_TAILWIND_PLAYER_TEMPORARY), .foe = {[STAT_DEF] = 1, [STAT_SPDEF] = 1} },
     { COMPOUND_STRING("Reverse Remix"), COMPOUND_STRING("Trick Room for five turns!"),
-      ORCHID_CLUB_PEAK, 2, VIBE_STATUS(STARTING_STATUS_TRICK_ROOM_TEMPORARY) },
+      ORCHID_CLUB_PEAK, 2, VIBE_STATUS(STARTING_STATUS_TRICK_ROOM_TEMPORARY), .lights = ORCHID_LIGHTS_TRICK_ROOM },
     { COMPOUND_STRING("Mosh Pit"), COMPOUND_STRING("Both leads hit harder, but drop\ntheir guard!"),
       ORCHID_CLUB_PEAK, 2, .mine = {[STAT_ATK] = 1, [STAT_DEF] = -1}, .foe = {[STAT_ATK] = 1, [STAT_DEF] = -1} },
     { COMPOUND_STRING("Psy-Trance"), COMPOUND_STRING("Psychic Terrain for five turns!"),
-      ORCHID_CLUB_PEAK, 1, VIBE_STATUS(STARTING_STATUS_PSYCHIC_TERRAIN_TEMPORARY) },
+      ORCHID_CLUB_PEAK, 1, VIBE_STATUS(STARTING_STATUS_PSYCHIC_TERRAIN_TEMPORARY), .lights = ORCHID_LIGHTS_PSYCHIC },
     { COMPOUND_STRING("Grass Roots"), COMPOUND_STRING("Grassy Terrain for five turns!"),
-      ORCHID_CLUB_PEAK, 1, VIBE_STATUS(STARTING_STATUS_GRASSY_TERRAIN_TEMPORARY) },
+      ORCHID_CLUB_PEAK, 1, VIBE_STATUS(STARTING_STATUS_GRASSY_TERRAIN_TEMPORARY), .lights = ORCHID_LIGHTS_GRASSY },
     // Last call
     { COMPOUND_STRING("Headbanger"), COMPOUND_STRING("Your lead's Attack sharply rises,\nbut its Defense falls!"),
       ORCHID_CLUB_LAST_CALL, 2, .mine = {[STAT_ATK] = 2, [STAT_DEF] = -1} },
     { COMPOUND_STRING("Lights Out"), COMPOUND_STRING("The lights cut out! Both leads\nlose accuracy."),
-      ORCHID_CLUB_LAST_CALL, 2, .mine = {[STAT_ACC] = -1}, .foe = {[STAT_ACC] = -1} },
+      ORCHID_CLUB_LAST_CALL, 2, .mine = {[STAT_ACC] = -1}, .foe = {[STAT_ACC] = -1}, .lights = ORCHID_LIGHTS_LIGHTS_OUT },
     { COMPOUND_STRING("Overdrive"), COMPOUND_STRING("Your lead's Sp. Atk and Speed go\nup, and so does the foe's Sp. Atk!"),
       ORCHID_CLUB_LAST_CALL, 1, .mine = {[STAT_SPATK] = 1, [STAT_SPEED] = 1}, .foe = {[STAT_SPATK] = 1} },
     { COMPOUND_STRING("Wonder Wall"), COMPOUND_STRING("Wonder Room for the whole\nbattle!"),
-      ORCHID_CLUB_LAST_CALL, 1, VIBE_STATUS(STARTING_STATUS_WONDER_ROOM) },
+      ORCHID_CLUB_LAST_CALL, 1, VIBE_STATUS(STARTING_STATUS_WONDER_ROOM), .lights = ORCHID_LIGHTS_ROOMS },
     { COMPOUND_STRING("Magic Hour"), COMPOUND_STRING("Magic Room for the whole\nbattle!"),
-      ORCHID_CLUB_LAST_CALL, 1, VIBE_STATUS(STARTING_STATUS_MAGIC_ROOM) },
+      ORCHID_CLUB_LAST_CALL, 1, VIBE_STATUS(STARTING_STATUS_MAGIC_ROOM), .lights = ORCHID_LIGHTS_ROOMS },
     { COMPOUND_STRING("Afterparty"), COMPOUND_STRING("Your lead feels incredible!\nAll its stats go up."),
       ORCHID_CLUB_LAST_CALL, 1, .mine = {[STAT_ATK] = 1, [STAT_DEF] = 1, [STAT_SPEED] = 1, [STAT_SPATK] = 1, [STAT_SPDEF] = 1} },
     { COMPOUND_STRING("Encore Anthem"), COMPOUND_STRING("A tailwind blows behind the foe!\nYour lead braces itself."),
@@ -192,6 +193,11 @@ u32 OrchidClub_GetVibeTier(u32 vibe)
 
 // Weighted pick from every vibe up to the night's tier; the newest tier counts extra, so strong
 // effects get likelier as the night goes on.
+u32 OrchidClub_GetLights(u32 battle)
+{
+    return sClubVibes[OrchidClub_GetVibe(battle)].lights;
+}
+
 u32 OrchidClub_GetVibe(u32 battle)
 {
     u32 tier = OrchidClub_GetTier(battle);
