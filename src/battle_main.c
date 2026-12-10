@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_garden.h"
 #include "orchid_battle.h"
 #include "orchid_club.h"
 #include "orchid_dungeon.h"
@@ -2851,7 +2852,9 @@ static void BattleStartClearSetData(void)
     gBattleStruct->safariGoNearCounter = 0;
     gBattleStruct->safariPkblThrowCounter = 0;
     gBattleStruct->safariCatchFactor = gSpeciesInfo[GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)].catchRate * 100 / 1275;
-    gBattleStruct->safariEscapeFactor = 3;
+    if (OrchidGarden_IsCatchPhase())
+        gBattleStruct->safariCatchFactor = ORCHID_GARDEN_CATCH_FACTOR; // every pool Pokémon is equally catchable
+    gBattleStruct->safariEscapeFactor = OrchidGarden_IsCatchPhase() ? ORCHID_GARDEN_ESCAPE_FACTOR : 3;
     gBattleStruct->wildVictorySong = 0;
     gBattleStruct->moneyMultiplier = 1;
 

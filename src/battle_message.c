@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_garden.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_record.h"
@@ -2848,6 +2849,10 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         {
             gDisplayedStringBattle[0] = EOS;
             return;
+        }
+        else if (stringID == STRINGID_OUTOFSAFARIBALLS && OrchidGarden_IsCatchPhase())
+        {
+            stringPtr = COMPOUND_STRING("{PLAY_SE SE_DING_DONG}You're out of Park Balls!\p"); // Orchid: Battle Garden
         }
         else
         {
