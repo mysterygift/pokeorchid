@@ -1757,6 +1757,8 @@ u8 GetFrontierBrainStatus(void)
 
     if (battleMode != FRONTIER_MODE_SINGLES)
         return FRONTIER_BRAIN_NOT_READY;
+    if (gOrchidDebugBrain)
+        return gOrchidDebugBrain; // Orchid: debug menu Brain battle
     if (facility == FRONTIER_FACILITY_PYRAMID && OrchidDungeon_IsActive())
         return OrchidDungeon_GetBrainStatus(); // Orchid: the Dungeon Master always waits on floor 30
 
@@ -2701,6 +2703,8 @@ s32 GetFronterBrainSymbol(void)
     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
     s32 symbol = GetPlayerSymbolCountForFacility(facility);
 
+    if (gOrchidDebugBrain)
+        return gOrchidDebugBrain - 1; // Orchid: debug menu Brain battle (0 = silver team, 1 = gold)
     if (symbol == 2)
     {
         u16 winStreak = GetCurrentFacilityWinStreak();

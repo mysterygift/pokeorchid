@@ -91,4 +91,6 @@ void OrchidDungeon_BufferCoins(void);
 void OrchidDungeon_BufferShopOffer(void);
 void OrchidDungeon_BuyShopOffer(void);
 
+void OrchidDungeon_DebugSetupBrain(void);
+
 #endif // GUARD_ORCHID_DUNGEON_H

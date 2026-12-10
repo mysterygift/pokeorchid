@@ -42,4 +42,6 @@ void OrchidGarden_WinBattle(void);
 void OrchidGarden_GetSets(void);
 void OrchidGarden_EndRun(void);
 
+void OrchidGarden_DebugSetupBrain(bool32 gold);
+
 #endif // GUARD_ORCHID_GARDEN_H

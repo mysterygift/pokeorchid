@@ -1,6 +1,13 @@
 // Orchid battle facilities: the shared framework (dev_scripts/battle_facilities/PLAN.md §1).
 // Run state + seeded random, flat Lv 50 / Lv 100 parties, difficulty bands and their AI flags.
 #include "global.h"
+#include "constants/frontier_util.h"
+#include "constants/battle_frontier.h"
+#include "orchid_dungeon.h"
+#include "orchid_spire.h"
+#include "orchid_market.h"
+#include "orchid_garden.h"
+#include "orchid_club.h"
 #include "battle.h"
 #include "battle_setup.h"
 #include "event_data.h"
@@ -306,4 +313,45 @@ void OrchidFacility_BufferStamp(void)
         facility = ORCHID_FACILITY_SPARE;
     end = StringCopy(gStringVar1, GetPlayerSymbolCountForFacility(facility) == 0 ? COMPOUND_STRING("silver ") : COMPOUND_STRING("gold "));
     StringCopy(end, sStampNames[facility]);
+}
+
+// ---------------------------------------------------------------- debug: Frontier Brain battles
+
+EWRAM_DATA u8 gOrchidDebugBrain = 0;
+static EWRAM_DATA u8 sDebugBrainOldLvlMode = 0;
+
+// callnative from Debug_EventScript_BrainBattle. VAR_0x8004 = facility, VAR_0x8005 = TRUE for gold.
+// Sets up that facility's silver or gold Brain battle; VAR_RESULT = the FACILITY_BATTLE_* to start.
+void OrchidFacility_DebugSetupBrain(void)
+{
+    u32 facility = gSpecialVar_0x8004;
+    bool32 gold = gSpecialVar_0x8005;
+
+    gOrchidDebugBrain = gold ? FRONTIER_BRAIN_GOLD : FRONTIER_BRAIN_SILVER;
+    sDebugBrainOldLvlMode = gSaveBlock2Ptr->frontier.lvlMode;
+    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_50;
+    OrchidFacility_EndRun();
+    VarSet(VAR_FRONTIER_FACILITY, facility);
+    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES);
+    gSaveBlock2Ptr->frontier.curChallengeBattleNum = FRONTIER_STAGES_PER_CHALLENGE - 1;
+    switch (facility)
+    {
+    case ORCHID_FACILITY_CLUB:    OrchidClub_DebugSetupBrain(gold);    break;
+    case ORCHID_FACILITY_GARDEN:  OrchidGarden_DebugSetupBrain(gold);  break;
+    case ORCHID_FACILITY_MARKET:  OrchidMarket_DebugSetupBrain(gold);  break;
+    case ORCHID_FACILITY_SPIRE:   OrchidSpire_DebugSetupBrain();       break;
+    case ORCHID_FACILITY_DUNGEON: OrchidDungeon_DebugSetupBrain();     break;
+    default: break; // the Factory runs on vanilla rules, with no run state
+    }
+    SetFacilityPtrsGetLevel();
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_FRONTIER_BRAIN;
+    gSpecialVar_Result = facility == ORCHID_FACILITY_FACTORY ? FACILITY_BATTLE_FACTORY : FACILITY_BATTLE_TOWER;
+}
+
+// callnative after the battle
+void OrchidFacility_DebugEndBrain(void)
+{
+    OrchidFacility_EndRun();
+    gOrchidDebugBrain = 0;
+    gSaveBlock2Ptr->frontier.lvlMode = sDebugBrainOldLvlMode;
 }

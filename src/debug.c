@@ -315,6 +315,7 @@ static void DebugAction_Party_ClearPokerus(u8 taskId);
 static void DebugAction_Party_ClearParty(u8 taskId);
 static void DebugAction_Party_SetParty(u8 taskId);
 static void DebugAction_Party_SetClubParty(u8 taskId);
+static void DebugAction_Party_BrainBattle(u8 taskId, void *params);
 static void DebugAction_Party_BattleSingle(u8 taskId);
 static void DebugAction_Party_BattleFloor(u8 taskId, void *params);
 static void DebugAction_Party_BattleWild(u8 taskId);
@@ -374,6 +375,7 @@ extern const u8 Debug_VarsNotSetBattleConfigMessage[];
 extern const u8 Debug_FlagsAndVarNotSetBattleConfigMessage[];
 extern const u8 Debug_EventScript_FontTest[];
 extern const u8 Debug_EventScript_CheckEVs[];
+extern const u8 Debug_EventScript_BrainBattle[];
 extern const u8 Debug_EventScript_CheckIVs[];
 extern const u8 Debug_EventScript_GivePokerus[];
 extern const u8 Debug_EventScript_InflictStatus1[];
@@ -637,6 +639,27 @@ static const struct DebugMenuOption sDebugMenu_Actions_EditPokemon[] =
 };
 
 // Orchid: preview a battle floor by day or night (the showcase battle).
+// Orchid: one entry per Frontier Brain, silver and gold. Uses the current party.
+#define DEBUG_BRAIN(text, facility, gold) \
+    { COMPOUND_STRING(text), DebugAction_Party_BrainBattle, (const void *)((facility) | ((gold) << 8)) }
+
+static const struct DebugMenuOption sDebugMenu_Actions_FrontierBrains[] =
+{
+    DEBUG_BRAIN("Factory Head: Silver",  FRONTIER_FACILITY_FACTORY, FALSE),
+    DEBUG_BRAIN("Factory Head: Gold",    FRONTIER_FACILITY_FACTORY, TRUE),
+    DEBUG_BRAIN("Spire Tycoon: Silver",  FRONTIER_FACILITY_TOWER,   FALSE),
+    DEBUG_BRAIN("Spire Tycoon: Gold",    FRONTIER_FACILITY_TOWER,   TRUE),
+    DEBUG_BRAIN("Club Headliner: Silver", FRONTIER_FACILITY_ARENA,  FALSE),
+    DEBUG_BRAIN("Club Headliner: Gold",  FRONTIER_FACILITY_ARENA,   TRUE),
+    DEBUG_BRAIN("Head Gardener: Silver", FRONTIER_FACILITY_PIKE,    FALSE),
+    DEBUG_BRAIN("Head Gardener: Gold",   FRONTIER_FACILITY_PIKE,    TRUE),
+    DEBUG_BRAIN("Head Chef: Silver",     FRONTIER_FACILITY_PALACE,  FALSE),
+    DEBUG_BRAIN("Head Chef: Gold",       FRONTIER_FACILITY_PALACE,  TRUE),
+    DEBUG_BRAIN("Dungeon Master: Silver", FRONTIER_FACILITY_PYRAMID, FALSE),
+    DEBUG_BRAIN("Dungeon Master: Gold",  FRONTIER_FACILITY_PYRAMID, TRUE),
+    { NULL }
+};
+
 #define DEBUG_BATTLE_FLOOR(text, envPlusOne, time) \
     { COMPOUND_STRING(text), DebugAction_Party_BattleFloor, (const void *)((envPlusOne) | ((time) << 8)) }
 
@@ -684,6 +707,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Party[] =
     { COMPOUND_STRING("Set Party"),          DebugAction_Party_SetParty },
     { COMPOUND_STRING("Set Club Party"),     DebugAction_Party_SetClubParty },
     { COMPOUND_STRING("Start Debug Battle"), DebugAction_Party_BattleSingle },
+    { COMPOUND_STRING("Frontier Brain…"),   DebugAction_OpenSubMenu, sDebugMenu_Actions_FrontierBrains },
     { COMPOUND_STRING("Debug Battle: Day…"),   DebugAction_OpenSubMenu, sDebugMenu_Actions_BattleFloorDay },
     { COMPOUND_STRING("Debug Battle: Night…"), DebugAction_OpenSubMenu, sDebugMenu_Actions_BattleFloorNight },
     { COMPOUND_STRING("Start Wild Battle"),  DebugAction_Party_BattleWild },
@@ -4927,6 +4951,17 @@ static void DebugAction_Party_SetClubParty(u8 taskId)
     CalculatePlayerPartyCount();
     ScriptContext_Enable();
     Debug_DestroyMenu_Full(taskId);
+}
+
+// Orchid: a Frontier Brain battle (silver or gold team) with that facility's battle mechanic running.
+// The party is saved first and restored afterwards, so nothing is lost. See Debug_EventScript_BrainBattle.
+static void DebugAction_Party_BrainBattle(u8 taskId, void *params)
+{
+    u32 packed = (u32)params;
+
+    gSpecialVar_0x8004 = packed & 0xFF;
+    gSpecialVar_0x8005 = packed >> 8;
+    Debug_DestroyMenu_Full_Script(taskId, Debug_EventScript_BrainBattle);
 }
 
 // Wild battle against the lead's species at its level (already caught, so the

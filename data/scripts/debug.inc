@@ -829,3 +829,24 @@ Debug_EventScript_TellTheTime_Text_0:
 
 DebugEventScript_PrintWeekday_Text_0:
 	.string "Time of day: {STR_VAR_1}$"
+
+@ Orchid: debug menu Frontier Brain battle. VAR_0x8004 = facility, VAR_0x8005 = TRUE for gold.
+Debug_EventScript_BrainBattle::
+	lockall
+	getpartysize
+	goto_if_eq VAR_RESULT, 0, Debug_NoPokemon
+	special SavePlayerParty
+	callnative OrchidFacility_DebugSetupBrain
+	goto_if_eq VAR_RESULT, FACILITY_BATTLE_FACTORY, Debug_EventScript_BrainBattleFactory
+	dofacilitytrainerbattle FACILITY_BATTLE_TOWER
+	waitstate
+	goto Debug_EventScript_BrainBattleEnd
+Debug_EventScript_BrainBattleFactory::
+	dofacilitytrainerbattle FACILITY_BATTLE_FACTORY
+	waitstate
+Debug_EventScript_BrainBattleEnd::
+	special LoadPlayerParty
+	callnative OrchidFacility_DebugEndBrain
+	special HealPlayerParty
+	releaseall
+	end
