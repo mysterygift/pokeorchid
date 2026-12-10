@@ -44,4 +44,6 @@ extern u8 gOrchidDebugBrain;
 void OrchidFacility_DebugSetupBrain(void);
 void OrchidFacility_DebugEndBrain(void);
 
+void NightSafari_RememberEntrance(void);
+
 #endif // GUARD_ORCHID_FACILITIES_H
