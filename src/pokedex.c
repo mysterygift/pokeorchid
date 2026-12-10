@@ -5566,6 +5566,9 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
         break;
     case FLAG_SET_CAUGHT:
         gSaveBlock1Ptr->dexCaught[index] |= mask;
+        // Orchid: there's only one of these in the game, so the first catch catalogues it too
+        if (IsSpeciesOneOfAKind(nationalDexNo + 1))
+            SetSpeciesCatalogued(nationalDexNo + 1);
         break;
     }
 
@@ -5575,6 +5578,31 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
 // Orchid: Seen -> Captured -> Catalogued. Captured = the vanilla caught flag; a species is catalogued
 // once it has been caught a second time (Cmd_trysetcaughtmondexflags), which unlocks its dex
 // description and its encounter rates in the HABITATS view.
+// Legendaries, mythicals and the starter lines: only one of each exists in the game, so they skip
+// the second capture and are catalogued as soon as they're caught (GetSetPokedexFlag).
+static const u16 sOneOfAKindStarters[] =
+{
+    NATIONAL_DEX_SNIVY, NATIONAL_DEX_SERVINE, NATIONAL_DEX_SERPERIOR,
+    NATIONAL_DEX_TEPIG, NATIONAL_DEX_PIGNITE, NATIONAL_DEX_EMBOAR,
+    NATIONAL_DEX_OSHAWOTT, NATIONAL_DEX_DEWOTT, NATIONAL_DEX_SAMUROTT,
+};
+
+bool32 IsSpeciesOneOfAKind(enum NationalDexOrder nationalDexNo)
+{
+    enum Species species;
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sOneOfAKindStarters); i++)
+    {
+        if (sOneOfAKindStarters[i] == nationalDexNo)
+            return TRUE;
+    }
+    species = NationalPokedexNumToSpecies(nationalDexNo);
+    return gSpeciesInfo[species].isRestrictedLegendary
+        || gSpeciesInfo[species].isSubLegendary
+        || gSpeciesInfo[species].isMythical;
+}
+
 bool32 IsSpeciesCatalogued(enum NationalDexOrder nationalDexNo)
 {
     nationalDexNo--;
