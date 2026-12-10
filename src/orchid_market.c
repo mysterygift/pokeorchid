@@ -528,7 +528,7 @@ void OrchidMarket_BufferStall(void)
 
     gSpecialVar_Result = OrchidMarket_GetStallStatus(stall);
     StringCopy(gStringVar1, sIngredients[OrchidMarket_GetStallOffer(set, stall)].name);
-    StringCopy(gStringVar2, OrchidMarket_IsStallTough(set, stall) ? COMPOUND_STRING("tough") : COMPOUND_STRING("easy"));
+    StringCopy(gStringVar2, OrchidMarket_IsStallTough(set, stall) ? COMPOUND_STRING("a tough") : COMPOUND_STRING("an easy"));
     StringCopy(gStringVar3, sStalls[stall].name);
 }
 
