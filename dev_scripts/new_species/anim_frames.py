@@ -3,7 +3,8 @@
 
 Reads graphics/pokemon/<name>/front.png (frame A, the source of truth) and writes
 graphics/pokemon/<name>/anim_front.png: 64x128, frame A on top, frame B below, same palette.
-B poses are built from a few pixel operations (see POSES), none of which add colours:
+B poses are built from a few pixel operations (see POSES), none of which add colours
+(or, with `image`, taken from a B frame rendered from the 3D model):
   lift      everything in columns x0..x1 above a cut row moves up k px, the gap filled by
             repeating the cut row (necks, mantles, wings)
   bend      a limb curls while staying attached: columns (or rows) shift more the farther
@@ -23,6 +24,8 @@ from PIL import Image, ImageDraw
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 # name -> list of ops, applied in order: (cut, k, x0, x1) is a lift; ("close", ...) is close_jaws
+
+
 POSES = {
     # flaps both flippers up (owner, 2026-12-11)
     "pinguin":    [("bend", (17, 22, 33, 43), "v", 23, -5, 1.0),
@@ -42,6 +45,12 @@ POSES = {
     "mayfleye":   [(30, 3, 8, 58)],                        # wings lift
     # jaws snap shut (owner, 2026-12-11): upper shell drops 10 px over the mouth
     "mawlusc":    [("close", 30, 10, (13, 46, 17, 45), {5, 10, 11, 12})],
+    # opens its mouth and lashes its poisoned tongue out along its face, towards the viewer;
+    # rendered from the 3D model (dev_scripts/new_species/lumewt/lumewt.py writes front_b.png)
+    "lumewt":     [("image", "graphics/pokemon/lumewt/front_b.png")],
+    # tosses its snout up while its horns flare brighter (they glow in the dark)
+    "gyrewt":     [("bend", (0, 13, 24, 37), "v", 14, -2, 1.2),
+                   ("recolour", (11, 30, 12, 32), {10: 11, 9: 10})],
 }
 
 
@@ -163,6 +172,14 @@ def recolour(px, box, mapping):
     return out
 
 
+def image(px, path):
+    """Replace the frame with a ready-made B frame (a 64x64 PNG on the same palette), for
+    species whose B pose is rendered from their 3D model rather than edited from the A frame."""
+    im = Image.open(os.path.join(ROOT, path))
+    assert im.mode == "P" and im.size == (64, 64), (path, im.mode, im.size)
+    return [[im.getpixel((x, y)) for x in range(64)] for y in range(64)]
+
+
 def setpx(px, pixels):
     out = [row[:] for row in px]
     for x, y, v in pixels:
@@ -170,7 +187,8 @@ def setpx(px, pixels):
     return out
 
 
-OPS = {"close": close_jaws, "rotate": rotate, "bend": bend, "recolour": recolour, "set": setpx}
+OPS = {"close": close_jaws, "rotate": rotate, "bend": bend, "recolour": recolour, "set": setpx,
+       "image": image}
 
 
 def make(name):

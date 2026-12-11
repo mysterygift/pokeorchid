@@ -1,0 +1,116 @@
+{
+ "name": "Lumewt",
+ "category": "Glow Newt",
+ "types": [
+  "POISON",
+  "DARK"
+ ],
+ "abilities": [
+  "POISON_TOUCH",
+  "ILLUMINATE",
+  "MERCILESS"
+ ],
+ "stats": {
+  "hp": 50,
+  "atk": 58,
+  "def": 45,
+  "spa": 42,
+  "spd": 45,
+  "spe": 65
+ },
+ "chain": 2,
+ "stage": 0,
+ "evolves": {
+  "to": "Gyrewt",
+  "level": 28
+ },
+ "catchRate": 190,
+ "expYield": 61,
+ "growthRate": "MEDIUM_SLOW",
+ "eggGroups": [
+  "WATER_1",
+  "MONSTER"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 4,
+ "weight": 52,
+ "bodyColor": "BLUE",
+ "dex": "At night its eyes glow to lure moths in.\nWhen one comes close, its poisoned\ntongue lashes out faster than the eye\ncan follow. It moves in jerky starts.",
+ "biome": "mangrove (night)",
+ "maps": [
+  "MoongroveMarsh",
+  "SouthTosaReserve4"
+ ],
+ "levels": [
+  9,
+  14
+ ],
+ "role": "night-only marsh ambusher; Poison/Dark is new to Tosa's early dex",
+ "frontAnim": "ANIM_H_JUMPS",
+ "backAnim": "BACK_ANIM_JOLT_RIGHT",
+ "levelUp": [
+  [
+   1,
+   "LICK"
+  ],
+  [
+   1,
+   "POISON_STING"
+  ],
+  [
+   5,
+   "FLASH"
+  ],
+  [
+   8,
+   "QUICK_ATTACK"
+  ],
+  [
+   12,
+   "BITE"
+  ],
+  [
+   16,
+   "POISON_FANG"
+  ],
+  [
+   20,
+   "CONFUSE_RAY"
+  ],
+  [
+   24,
+   "SUCKER_PUNCH"
+  ],
+  [
+   28,
+   "POISON_JAB"
+  ],
+  [
+   32,
+   "TOXIC"
+  ]
+ ],
+ "warnings": [
+  "an eye at (4.7, 13.6, -4.0) is hidden in the front view (turn the head more, bring the eye forward, or shrink the muzzle)",
+  "eye h=8 is big for a 40 px front (vanilla-comparable max ~5; quadruped finals 2-3)"
+ ],
+ "frontPicSize": [
+  32,
+  40
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  40,
+  48
+ ],
+ "backPicYOffset": 5,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 4,
+ "footprint": "claw",
+ "refs": [
+  "kecleon",
+  "mudkip",
+  "lotad"
+ ]
+}

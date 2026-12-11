@@ -8781,6 +8781,18 @@ Cry_Mawlusc::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/mawlusc.bin"
 .endif
+
+	.align 2
+Cry_Lumewt::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/lumewt.bin"
+.endif
+
+	.align 2
+Cry_Gyrewt::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/gyrewt.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

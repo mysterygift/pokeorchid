@@ -1794,6 +1794,8 @@ enum __attribute__((packed)) Species
     // Orchid species added after the Deltas go here, so existing species IDs never shift
     SPECIES_MAYFLEYE,
     SPECIES_MAWLUSC,
+    SPECIES_LUMEWT,
+    SPECIES_GYREWT,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

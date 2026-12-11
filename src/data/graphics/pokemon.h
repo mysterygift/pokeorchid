@@ -27770,3 +27770,21 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Mawlusc[] = INCGFX_U8("graphics/pokemon/mawlusc/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
+    const u32 gMonFrontPic_Lumewt[] = INCGFX_U32("graphics/pokemon/lumewt/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_Lumewt[] = INCGFX_U32("graphics/pokemon/lumewt/back.png", ".4bpp.smol");
+    const u16 gMonPalette_Lumewt[] = INCGFX_U16("graphics/pokemon/lumewt/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_Lumewt[] = INCGFX_U16("graphics/pokemon/lumewt/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Lumewt[] = INCGFX_U8("graphics/pokemon/lumewt/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Lumewt[] = INCGFX_U8("graphics/pokemon/lumewt/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Gyrewt[] = INCGFX_U32("graphics/pokemon/gyrewt/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_Gyrewt[] = INCGFX_U32("graphics/pokemon/gyrewt/back.png", ".4bpp.smol");
+    const u16 gMonPalette_Gyrewt[] = INCGFX_U16("graphics/pokemon/gyrewt/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_Gyrewt[] = INCGFX_U16("graphics/pokemon/gyrewt/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Gyrewt[] = INCGFX_U8("graphics/pokemon/gyrewt/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Gyrewt[] = INCGFX_U8("graphics/pokemon/gyrewt/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+

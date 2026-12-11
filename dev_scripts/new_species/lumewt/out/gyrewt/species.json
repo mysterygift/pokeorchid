@@ -1,0 +1,131 @@
+{
+ "name": "Gyrewt",
+ "category": "Spiral Newt",
+ "types": [
+  "POISON",
+  "DARK"
+ ],
+ "abilities": [
+  "POISON_TOUCH",
+  "ILLUMINATE",
+  "MERCILESS"
+ ],
+ "stats": {
+  "hp": 80,
+  "atk": 98,
+  "def": 75,
+  "spa": 65,
+  "spd": 80,
+  "spe": 82
+ },
+ "chain": 2,
+ "stage": 1,
+ "catchRate": 75,
+ "expYield": 172,
+ "growthRate": "MEDIUM_SLOW",
+ "eggGroups": [
+  "WATER_1",
+  "MONSTER"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 13,
+ "weight": 368,
+ "bodyColor": "BLUE",
+ "dex": "The spiral on its tail is a sac of venom.\nIts horns give off a faint glow, and\nMoongrove's boatmen follow them home\nthrough the marsh on moonless nights.",
+ "biome": "mangrove (night)",
+ "maps": [
+  "MoongroveMarsh"
+ ],
+ "levels": [
+  28,
+  32
+ ],
+ "role": "physical Poison/Dark attacker; Sucker Punch + Poison Jab",
+ "frontAnim": "ANIM_V_SHAKE_TWICE",
+ "backAnim": "BACK_ANIM_JOLT_RIGHT",
+ "levelUp": [
+  [
+   0,
+   "POISON_TAIL"
+  ],
+  [
+   1,
+   "LICK"
+  ],
+  [
+   1,
+   "POISON_STING"
+  ],
+  [
+   1,
+   "FLASH"
+  ],
+  [
+   1,
+   "QUICK_ATTACK"
+  ],
+  [
+   12,
+   "BITE"
+  ],
+  [
+   16,
+   "POISON_FANG"
+  ],
+  [
+   20,
+   "CONFUSE_RAY"
+  ],
+  [
+   24,
+   "SUCKER_PUNCH"
+  ],
+  [
+   28,
+   "POISON_TAIL"
+  ],
+  [
+   33,
+   "POISON_JAB"
+  ],
+  [
+   38,
+   "TOXIC"
+  ],
+  [
+   43,
+   "CRUNCH"
+  ],
+  [
+   48,
+   "GUNK_SHOT"
+  ],
+  [
+   54,
+   "COIL"
+  ]
+ ],
+ "warnings": [
+  "an eye at (12.2, 16.7, -2.2) is hidden in the front view (turn the head more, bring the eye forward, or shrink the muzzle)",
+  "eye h=6 is big for a 50 px front (vanilla-comparable max ~4; quadruped finals 2-3)"
+ ],
+ "frontPicSize": [
+  64,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 4,
+ "footprint": "claw",
+ "refs": [
+  "kecleon",
+  "houndoom",
+  "ampharos"
+ ]
+}

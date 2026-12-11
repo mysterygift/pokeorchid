@@ -1889,7 +1889,7 @@
               {
                 "min_level": 9,
                 "max_level": 13,
-                "species": "SPECIES_MURKROW"
+                "species": "SPECIES_LUMEWT"
               },
               {
                 "min_level": 9,
@@ -2495,7 +2495,7 @@
               {
                 "min_level": 10,
                 "max_level": 14,
-                "species": "SPECIES_STUNFISK"
+                "species": "SPECIES_LUMEWT"
               },
               {
                 "min_level": 11,
@@ -2513,9 +2513,9 @@
                 "species": "SPECIES_GOOMY"
               },
               {
-                "min_level": 11,
-                "max_level": 15,
-                "species": "SPECIES_WOOPER_PALDEA"
+                "min_level": 28,
+                "max_level": 32,
+                "species": "SPECIES_GYREWT"
               }
             ]
           },
