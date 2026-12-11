@@ -53,7 +53,7 @@ TIME_WORDS = ('Morning', 'Day', 'Evening', 'Night')
 SLOTS = {'land_mons': 12, 'water_mons': 5, 'rock_smash_mons': 5, 'fishing_mons': 10}
 METHOD_ORDER = ['land_mons', 'water_mons', 'rock_smash_mons', 'fishing_mons']
 NEVER_OWN_GROUPS = {'gMapGroup_Voyages', 'gMapGroup_Holon', 'gMapGroup_Sevii'}
-TOSA_GROUPS = {'gMapGroup_TosaRail', 'gMapGroup_TosaOverworld'}
+TOSA_GROUPS = {'gMapGroup_TosaCities', 'gMapGroup_TosaRoutesAndInteriors'}
 TIKSI_GROUPS = {'gMapGroup_Tiksi'}
 
 

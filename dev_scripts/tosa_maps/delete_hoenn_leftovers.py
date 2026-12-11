@@ -6,11 +6,11 @@ General's palette colours / tiles (night-lit Centre, Mart and station windows). 
 delete_hoenn_maps.py (first pass, 2026-11-19) and reuses its machinery.
 
 Deleted:
-  * gMapGroup_TownsAndRoutes except the Orchid maps (TosaPort, TelokTown, SouthTosaReserve):
+  * gMapGroup_TosaPortArea except the Orchid maps (TosaPort, TelokTown, SouthTosaReserve):
     Fortree, Dewford, Lavaridge, Fallarbor, Verdanturf, Pacifidlog, Routes 115-134, Underwater 124-129;
   * their interiors (IndoorDewford ... IndoorRoute124, incl. the Fallarbor / Verdanturf Battle Tents);
   * every gMapGroup_Dungeons map;
-  * in gMapGroup_SpecialArea: the Safari Zone and the Hoenn places only the deleted harbours / routes
+  * in gMapGroup_BattleFrontier: the Safari Zone and the Hoenn places only the deleted harbours / routes
     led to (Faraway Island, Birth Island, Navel Rock, Trainer Hill).
 Kept: Battle Frontier, IndoorDynamic (secret bases, link rooms, contest halls, SS Tidal, truck),
 Southern Island (the Wavebreak voyage lands there, src/voyages.c), the Ever Grande League rooms and
@@ -139,10 +139,10 @@ def main():
         m = load(f)
         maps[m["name"]] = m
 
-    doomed = {n for n in mg.get("gMapGroup_TownsAndRoutes", []) if n not in KEEP_TOWNS_AND_ROUTES}
+    doomed = {n for n in mg.get("gMapGroup_TosaPortArea", []) if n not in KEEP_TOWNS_AND_ROUTES}
     for g in DELETE_GROUPS:
         doomed |= set(mg.get("gMapGroup_" + g, []))
-    doomed |= {n for n in mg.get("gMapGroup_SpecialArea", []) if SPECIAL_AREA_DELETE.match(n)}
+    doomed |= {n for n in mg.get("gMapGroup_BattleFrontier", []) if SPECIAL_AREA_DELETE.match(n)}
     doomed -= KEEP
     doomed &= set(maps)
     if not doomed:
@@ -164,9 +164,9 @@ def main():
         for n, r in sorted(orchid_refs.items()):
             print("  ORCHID map %s uses deleted %s" % (n, r))
         sys.exit("Orchid maps use maps on the delete list: add them to KEEP")
-    for g in ["gMapGroup_TosaRail", "gMapGroup_TosaOverworld", "gMapGroup_Tiksi", "gMapGroup_Voyages",
-              "gMapGroup_Holon", "gMapGroup_Sevii", "gMapGroup_TrainTest", "gMapGroup_IndoorDynamic",
-              "gMapGroup_IndoorEverGrande"]:
+    for g in ["gMapGroup_TosaCities", "gMapGroup_TosaRoutesAndInteriors", "gMapGroup_Tiksi", "gMapGroup_Voyages",
+              "gMapGroup_Holon", "gMapGroup_Sevii", "gMapGroup_TestMaps", "gMapGroup_IndoorDynamic",
+              "gMapGroup_PokemonLeague"]:
         assert not doomed & set(mg.get(g, [])), "would delete maps of " + g
     assert not doomed & ({"SouthernIsland_Exterior", "SouthernIsland_Interior"} | KEEP_TOWNS_AND_ROUTES)
     assert not any(n.startswith("BattleFrontier_") for n in doomed)

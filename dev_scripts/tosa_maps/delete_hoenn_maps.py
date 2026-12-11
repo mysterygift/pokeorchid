@@ -89,7 +89,7 @@ def main():
     renamed = {new for new in pairs.values() if new in secs and not (k0 <= secs.index(new) <= k1)}
     renamed.discard("MAPSEC_SOUTH_TOSA_RESERVE_1")                           # Orchid-built
     mg = load(P("data", "maps", "map_groups.json"))
-    tosa_built = set(mg.get("gMapGroup_TosaOverworld", []) + mg.get("gMapGroup_TosaRail", []))
+    tosa_built = set(mg.get("gMapGroup_TosaRoutesAndInteriors", []) + mg.get("gMapGroup_TosaCities", []))
     maps = {}
     for f in glob.glob(P("data", "maps", "*", "map.json")):
         m = load(f)

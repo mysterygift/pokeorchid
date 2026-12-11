@@ -1,14 +1,14 @@
 {
   "group_order": [
-    "gMapGroup_TownsAndRoutes",
-    "gMapGroup_IndoorLittleroot",
-    "gMapGroup_IndoorOldale",
-    "gMapGroup_IndoorEverGrande",
+    "gMapGroup_TosaPortArea",
+    "gMapGroup_IndoorTosaPort",
+    "gMapGroup_IndoorTelok",
+    "gMapGroup_PokemonLeague",
     "gMapGroup_IndoorDynamic",
-    "gMapGroup_SpecialArea",
-    "gMapGroup_TrainTest",
-    "gMapGroup_TosaRail",
-    "gMapGroup_TosaOverworld",
+    "gMapGroup_BattleFrontier",
+    "gMapGroup_TestMaps",
+    "gMapGroup_TosaCities",
+    "gMapGroup_TosaRoutesAndInteriors",
     "gMapGroup_Tiksi",
     "gMapGroup_Voyages",
     "gMapGroup_Holon",
@@ -17,18 +17,18 @@
     "gMapGroup_BattlePark",
     "gMapGroup_NightSafari"
   ],
-  "gMapGroup_TownsAndRoutes": [
+  "gMapGroup_TosaPortArea": [
     "TosaPort",
     "TelokTown",
     "SouthTosaReserve"
   ],
-  "gMapGroup_IndoorLittleroot": [
+  "gMapGroup_IndoorTosaPort": [
     "TosaPort_Station",
     "TosaPort_StationPlatform",
     "RailwayTunnels_B1F",
     "RailwayTunnels_B2F"
   ],
-  "gMapGroup_IndoorOldale": [
+  "gMapGroup_IndoorTelok": [
     "TelokTown_House1",
     "TelokTown_House2",
     "TelokTown_PokemonCenter_1F",
@@ -36,7 +36,7 @@
     "TelokTown_Mart",
     "TelokTown_PalmLabs"
   ],
-  "gMapGroup_IndoorEverGrande": [
+  "gMapGroup_PokemonLeague": [
     "EverGrandeCity_SidneysRoom",
     "EverGrandeCity_PhoebesRoom",
     "EverGrandeCity_GlaciasRoom",
@@ -114,7 +114,7 @@
     "BattlePyramidSquare16",
     "UnionRoom"
   ],
-  "gMapGroup_SpecialArea": [
+  "gMapGroup_BattleFrontier": [
     "BattleFrontier_OutsideWest",
     "BattleFrontier_BattleTowerLobby",
     "BattleFrontier_BattleTowerElevator",
@@ -165,7 +165,7 @@
     "BattleFrontier_PokemonCenter_2F",
     "BattleFrontier_Mart"
   ],
-  "gMapGroup_TrainTest": [
+  "gMapGroup_TestMaps": [
     "TrainTestEast",
     "TrainTestNorth",
     "HawkerCentreTest",
@@ -173,7 +173,7 @@
     "ColdStorageTestOutside",
     "SnowTest"
   ],
-  "gMapGroup_TosaRail": [
+  "gMapGroup_TosaCities": [
     "MoongroveCity",
     "MoongroveCity_Station",
     "MoongroveCity_StationPlatform",
@@ -211,7 +211,7 @@
     "CorralCity_Station",
     "CorralCity_StationPlatform"
   ],
-  "gMapGroup_TosaOverworld": [
+  "gMapGroup_TosaRoutesAndInteriors": [
     "MoongroveCity_PokemonCenter_1F",
     "MoongroveCity_Mart",
     "TimahCity_PokemonCenter_1F",

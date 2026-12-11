@@ -59,7 +59,7 @@ Not placed on any map (Holon maps are the holon stream's).
   data/layouts/ChanguCity/map.bin: the red-roof house, Bura stall terrace, road extension, and a sign post. It
   refuses to run if the box was hand-edited. ChanguCity map.json gets warp 10 (32,29) → café, sign (30,29)
   "BATTLE CAFÉ", and the terrace patron (36,28). New scripts are in scripts.pory/.inc.
-- Interior: `MAP_CHANGU_CITY_CAFE` (appended to gMapGroup_TosaOverworld = 21.121, MUS_SLATEPORT) on
+- Interior: `MAP_CHANGU_CITY_CAFE` (appended to gMapGroup_TosaRoutesAndInteriors = 21.121, MUS_SLATEPORT) on
   `LAYOUT_CHANGU_CITY_CAFE` 12x10 (`cafe/build_cafe_layout.py`; collision copied from the Centre).
   - Objects: barista ("Welcome to the Battle Café!"), businessman, businesswoman, tourist (line changes after the
     lake flag), and Cynthia at (10,7).

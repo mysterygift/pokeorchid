@@ -1,7 +1,7 @@
 TrainTestEast_MapScripts::
 	.byte 0
 
-@ Debug room for Tosa Rail (TrainTestEast/North, debug warp group gMapGroup_TrainTest). These maps
+@ Debug room for Tosa Rail (TrainTestEast/North, debug warp group gMapGroup_TestMaps). These maps
 @ are no longer stations: the station master flips access on the real network so the greyed /
 @ closed / open states can be tested from any station.
 TrainTest_EventScript_Attendant::

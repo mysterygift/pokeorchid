@@ -355,7 +355,7 @@ static void FindMapsWithMon(enum Species species)
                 SetSpecialMapHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
                 break;
             default:
-                // Orchid: custom map groups (Tosa Rail / Overworld / Tiksi / Voyages / Holon / Sevii) were skipped.
+                // Orchid: custom map groups (TosaCities / TosaRoutesAndInteriors / Tiksi / Voyages / Holon / Sevii ...) were skipped.
                 // Caves and indoor maps get a marker, everything else the area glow.
                 switch (Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum)->mapType)
                 {

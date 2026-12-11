@@ -10,7 +10,7 @@ Per station (Tosa Port already exists; its platform is only recoloured):
                             rear arch; fare gates reuse TosaGateway_FareGateNorth/South
     <Town>_StationPlatform  platform: copy of the Tosa Port platform, wall in the line's colour
                             (gTileset_UrbanPlatform; interchanges split the wall per line)
-All new maps go in gMapGroup_TosaRail.
+All new maps go in gMapGroup_TosaCities.
 
 Writes
     include/constants/train_stations.h      ids (test stations removed)
@@ -86,7 +86,7 @@ EDGES = [  # a, b, line, bend cells
 # gTileset_UrbanPlatform shell blocks (dev_scripts/station_tileset/platform_tileset.py)
 SHELL_FIRST = {"central": 0x201, "west": 0x210, "east": 0x21A, "poketopia": 0x224}
 TRACK_X, TRACK_Y = 9, 4                       # boarding door tile on every platform (Tosa Port copy)
-GROUP = "gMapGroup_TosaRail"
+GROUP = "gMapGroup_TosaCities"
 
 
 # ---------------------------------------------------------------- small helpers

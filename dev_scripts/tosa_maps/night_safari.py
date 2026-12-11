@@ -18,7 +18,7 @@ Pokétopia Night Safari (TODO.md: "Resort is home to the night safari"), reached
     Grassland (32, 0) 40x28, Ridge (40, -32) 36x32, Grove (0, -60) 40x28
 
   All of these live in their own map group, gMapGroup_NightSafari: WarpData.mapNum is an s8, so a
-  map numbered 128+ in a group loads a garbage header (TosaOverworld already has 123 maps).
+  map numbered 128+ in a group loads a garbage header (TosaRoutesAndInteriors already has 123 maps).
 
 Team Torrent smuggling bust (VAR_NIGHT_SAFARI_BUST): by day two lookouts block the Rainforest gap
 (double battle), then four grunts in side pockets of the grove trail, Shelly in the clearing, and a
@@ -1293,7 +1293,7 @@ def write_encounters():
 ALL_MAPS = ["NightSafari_Gate", "NightSafari_Plaza", "NightSafari_RestHouse"] + list(TRAILS) + ["NightSafari_SmugglersGrove"]
 
 
-GROUP = "gMapGroup_NightSafari"   # own group: WarpData.mapNum is s8, and TosaOverworld is close to 128 maps
+GROUP = "gMapGroup_NightSafari"   # own group: WarpData.mapNum is s8, and TosaRoutesAndInteriors is close to 128 maps
 
 
 def register():

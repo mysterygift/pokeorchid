@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Orchid snow: build the SnowTest map (gMapGroup_TrainTest) on gTileset_General_Snow + gTileset_SnowRoute.
+"""Orchid snow: build the SnowTest map (gMapGroup_TestMaps) on gTileset_General_Snow + gTileset_SnowRoute.
 
 A pine-ringed clearing under WEATHER_SNOW (light) with a sign, a boulder, tall grass and deep snow at every depth:
 a shallow field with a deep core and a very deep heart (nested pieces), a plain deep field and a plain very

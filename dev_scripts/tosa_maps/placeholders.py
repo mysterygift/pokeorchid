@@ -31,7 +31,7 @@ from collections import OrderedDict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 P = lambda *p: os.path.join(ROOT, *p)
-GROUP = "gMapGroup_TosaOverworld"
+GROUP = "gMapGroup_TosaRoutesAndInteriors"
 MAX_MAP_DATA = 10240                     # fieldmap.c: (width + 15) * (height + 14)
 
 # ---------------------------------------------------------------- block values (metatile | collision << 10 | elevation << 12)
@@ -590,7 +590,7 @@ def main():
     lj["layouts"] = list(layouts.values())
     write_json(lj_path, lj)
     if GROUP not in mg["group_order"]:
-        mg["group_order"].insert(mg["group_order"].index("gMapGroup_TosaRail") + 1, GROUP)
+        mg["group_order"].insert(mg["group_order"].index("gMapGroup_TosaCities") + 1, GROUP)
     mg[GROUP] = group
     write_json(mg_path, mg)
     with open(heal_path, "w") as f:
