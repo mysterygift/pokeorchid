@@ -46,47 +46,47 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_TOSA_PORT_BRENDANS_HOUSE_1F",
-      "name": "TosaPort_BrendansHouse_1F_Layout",
+      "id": "LAYOUT_TOSA_PORT_STATION",
+      "name": "TosaPort_Station_Layout",
       "width": 14,
       "height": 11,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_UrbanInterior",
-      "border_filepath": "data/layouts/TosaPort_BrendansHouse_1F/border.bin",
-      "blockdata_filepath": "data/layouts/TosaPort_BrendansHouse_1F/map.bin",
+      "border_filepath": "data/layouts/TosaPort_Station/border.bin",
+      "blockdata_filepath": "data/layouts/TosaPort_Station/map.bin",
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_TOSA_PORT_BRENDANS_HOUSE_2F",
-      "name": "TosaPort_BrendansHouse_2F_Layout",
+      "id": "LAYOUT_TOSA_PORT_STATION_PLATFORM",
+      "name": "TosaPort_StationPlatform_Layout",
       "width": 20,
       "height": 12,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_UrbanPlatform",
-      "border_filepath": "data/layouts/TosaPort_BrendansHouse_2F/border.bin",
-      "blockdata_filepath": "data/layouts/TosaPort_BrendansHouse_2F/map.bin",
+      "border_filepath": "data/layouts/TosaPort_StationPlatform/border.bin",
+      "blockdata_filepath": "data/layouts/TosaPort_StationPlatform/map.bin",
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_TOSA_PORT_MAYS_HOUSE_1F",
-      "name": "TosaPort_MaysHouse_1F_Layout",
+      "id": "LAYOUT_RAILWAY_TUNNELS_B1F",
+      "name": "RailwayTunnels_B1F_Layout",
       "width": 40,
       "height": 30,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_UrbanPlatform",
-      "border_filepath": "data/layouts/TosaPort_MaysHouse_1F/border.bin",
-      "blockdata_filepath": "data/layouts/TosaPort_MaysHouse_1F/map.bin",
+      "border_filepath": "data/layouts/RailwayTunnels_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/RailwayTunnels_B1F/map.bin",
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_TOSA_PORT_MAYS_HOUSE_2F",
-      "name": "TosaPort_MaysHouse_2F_Layout",
+      "id": "LAYOUT_RAILWAY_TUNNELS_B2F",
+      "name": "RailwayTunnels_B2F_Layout",
       "width": 10,
       "height": 20,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_UrbanPlatform",
-      "border_filepath": "data/layouts/TosaPort_MaysHouse_2F/border.bin",
-      "blockdata_filepath": "data/layouts/TosaPort_MaysHouse_2F/map.bin",
+      "border_filepath": "data/layouts/RailwayTunnels_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/RailwayTunnels_B2F/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -6653,17 +6653,6 @@
       "secondary_tileset": "gTileset_TosaPort",
       "border_filepath": "data/layouts/KantuFalls/border.bin",
       "blockdata_filepath": "data/layouts/KantuFalls/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_RAILWAY_TUNNELS",
-      "name": "RailwayTunnels_Layout",
-      "width": 40,
-      "height": 30,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_UrbanPlatform",
-      "border_filepath": "data/layouts/RailwayTunnels/border.bin",
-      "blockdata_filepath": "data/layouts/RailwayTunnels/map.bin",
       "layout_version": "emerald"
     },
     {

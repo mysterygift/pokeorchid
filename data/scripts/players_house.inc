@@ -1,4 +1,4 @@
-@ TosaPort_MaysHouse_2F_EventScript_WallClock::
+@ RailwayTunnels_B2F_EventScript_WallClock::
 @ 	lockall
 @ 	setvar VAR_0x8004, FEMALE
 @ 	goto PlayersHouse_2F_EventScript_WallClock

@@ -2,9 +2,9 @@
 
 Code: `src/train_travel.c` (access rules, journey cutscene), `src/train_station_map.c` (station picker),
 `data/scripts/train.inc` (shared script), station table `src/data/train_stations.h`.
-Stations: `TRAIN_STATION_TOSA_PORT` (platform `TosaPort_BrendansHouse_2F`) plus the test stations
+Stations: `TRAIN_STATION_TOSA_PORT` (platform `TosaPort_StationPlatform`) plus the test stations
 `TrainTestEast/North` (shared attendant + debug station master in `data/maps/TrainTestEast/scripts.inc`).
-The Tosa Port gatehouse `TosaPort_BrendansHouse_1F` has the paid area at the back left: through the fare
+The Tosa Port gatehouse `TosaPort_Station` has the paid area at the back left: through the fare
 gates (x 4), then the down escalator (warp (1,4)) to the platform's up escalator (warp (1,7)).
 
 Concourse kit (gTileset_UrbanInterior 0x2B0+, `dev_scripts/station_tileset/concourse.py`): concourse wall,

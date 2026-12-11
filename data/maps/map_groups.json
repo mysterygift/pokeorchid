@@ -23,10 +23,10 @@
     "SouthTosaReserve"
   ],
   "gMapGroup_IndoorLittleroot": [
-    "TosaPort_BrendansHouse_1F",
-    "TosaPort_BrendansHouse_2F",
-    "TosaPort_MaysHouse_1F",
-    "TosaPort_MaysHouse_2F"
+    "TosaPort_Station",
+    "TosaPort_StationPlatform",
+    "RailwayTunnels_B1F",
+    "RailwayTunnels_B2F"
   ],
   "gMapGroup_IndoorOldale": [
     "TelokTown_House1",
@@ -262,7 +262,6 @@
     "AbandonedHouse",
     "GalangalForest",
     "KantuFalls",
-    "RailwayTunnels",
     "DampPath",
     "SouthTosaReserve2",
     "SouthTosaReserve3",

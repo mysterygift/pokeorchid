@@ -1,14 +1,14 @@
 {
   "heal_locations": [
     {
-      "id": "HEAL_LOCATION_TOSA_PORT_BRENDANS_HOUSE_2F",
-      "map": "MAP_TOSA_PORT_BRENDANS_HOUSE_2F",
+      "id": "HEAL_LOCATION_TOSA_PORT_STATION_PLATFORM",
+      "map": "MAP_TOSA_PORT_STATION_PLATFORM",
       "x": 10,
       "y": 9
     },
     {
-      "id": "HEAL_LOCATION_TOSA_PORT_MAYS_HOUSE_2F",
-      "map": "MAP_TOSA_PORT_MAYS_HOUSE_2F",
+      "id": "HEAL_LOCATION_RAILWAY_TUNNELS_B2F",
+      "map": "MAP_RAILWAY_TUNNELS_B2F",
       "x": 7,
       "y": 3
     },
@@ -17,7 +17,7 @@
       "map": "MAP_TOSA_PORT",
       "x": 11,
       "y": 8,
-      "respawn_map": "MAP_TOSA_PORT_MAYS_HOUSE_1F",
+      "respawn_map": "MAP_RAILWAY_TUNNELS_B1F",
       "respawn_npc": "0",
       "respawn_x": 8,
       "respawn_y": 7

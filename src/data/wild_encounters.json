@@ -1236,144 +1236,6 @@
           }
         },
         {
-          "map": "MAP_RAILWAY_TUNNELS",
-          "base_label": "gRailwayTunnels",
-          "land_mons": {
-            "encounter_rate": 10,
-            "mons": [
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_KOFFING"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_RATTATA_ALOLA"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_TRUBBISH"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_ZUBAT"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_GRIMER"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_PIDOVE"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_MAGNEMITE"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_VENIPEDE"
-              },
-              {
-                "min_level": 6,
-                "max_level": 10,
-                "species": "SPECIES_DRILBUR"
-              },
-              {
-                "min_level": 6,
-                "max_level": 10,
-                "species": "SPECIES_JOLTIK"
-              },
-              {
-                "min_level": 6,
-                "max_level": 10,
-                "species": "SPECIES_TINKATINK"
-              },
-              {
-                "min_level": 6,
-                "max_level": 10,
-                "species": "SPECIES_GRIMER_ALOLA"
-              }
-            ]
-          }
-        },
-        {
-          "map": "MAP_RAILWAY_TUNNELS",
-          "base_label": "gRailwayTunnels_Night",
-          "land_mons": {
-            "encounter_rate": 14,
-            "mons": [
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_RATTATA_ALOLA"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_KOFFING"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_RATTATA"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_ZUBAT"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_GASTLY"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_TRUBBISH"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_GRIMER"
-              },
-              {
-                "min_level": 5,
-                "max_level": 9,
-                "species": "SPECIES_EKANS"
-              },
-              {
-                "min_level": 6,
-                "max_level": 10,
-                "species": "SPECIES_JOLTIK"
-              },
-              {
-                "min_level": 6,
-                "max_level": 10,
-                "species": "SPECIES_GREAVARD"
-              },
-              {
-                "min_level": 6,
-                "max_level": 10,
-                "species": "SPECIES_TINKATINK"
-              },
-              {
-                "min_level": 10,
-                "max_level": 12,
-                "species": "SPECIES_RATICATE_ALOLA"
-              }
-            ]
-          }
-        },
-        {
           "map": "MAP_SOUTH_TOSA_RESERVE3",
           "base_label": "gSouthTosaReserve3",
           "land_mons": {
@@ -43128,8 +42990,8 @@
           }
         },
         {
-          "map": "MAP_TOSA_PORT_MAYS_HOUSE_1F",
-          "base_label": "gTosaPort_MaysHouse_1F",
+          "map": "MAP_RAILWAY_TUNNELS_B1F",
+          "base_label": "gRailwayTunnels_B1F",
           "land_mons": {
             "encounter_rate": 7,
             "mons": [
