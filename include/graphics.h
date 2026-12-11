@@ -1887,6 +1887,7 @@ extern const u32 gOrchidPartyButtons_Gfx[];
 extern const u32 gOrchidPartyGrid_Gfx[];
 // Orchid UI: YES/NO window
 extern const u32 gOrchidYesNoFrame_Gfx[];
+extern const u32 gOrchidYesNoFrameBand_Gfx[];
 extern const u16 gOrchidYesNoFrame_Pal[];
 
 // Orchid UI: dex

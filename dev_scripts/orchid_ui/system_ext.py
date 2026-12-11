@@ -342,7 +342,7 @@ def sparkle(out, x, y, big=True):
 # geometry (2px transparent margin, ink, 3px band, ink, white fill) drawn with kit role indices;
 # only the band ramp (ACCENT_DARK/ACCENT/ACCENT_LIGHT/ACCENT_PALE) and the trim change, so each frame
 # is one 16-colour palette + one 24x24 tile set in graphics/text_window layout (9-slice).
-FRAME_NAMES = ["Orchid", "Blue", "Rose", "Leaf", "Brass", "Grid", "Wood", "Poké Ball"]
+FRAME_NAMES = ["Plain", "Blue", "Rose", "Leaf", "Brass", "Grid", "Wood", "Poké Ball"]
 FRAME_RAMPS = {   # ACCENT_DARK, ACCENT, ACCENT_LIGHT, ACCENT_PALE
     5: [(160, 104, 40), (216, 168, 72), (248, 224, 144), (248, 240, 200)],    # battle_ext HB brass ramp
     6: [(24, 24, 32), (56, 56, 72), (120, 128, 144), (184, 192, 208)],       # backdrop.GRID_PAL, lifted
@@ -367,8 +367,13 @@ def _corner_pts(x0, y0, w, h, k):
 
 
 def kit_frame(cv, n, tx, ty, tw, th):
-    """Draw frame type n around text rect (tx, ty, tw, th). Trim repeats per 8px tile so it 9-slices."""
-    Wn.std_frame(cv, tx, ty, tw, th)
+    """Draw frame type n around text rect (tx, ty, tw, th). Trim repeats per 8px tile so it 9-slices.
+    TYPE 1 is the plain message-box frame (the default, 2026-12-11; it replaced the Orchid purple band);
+    TYPES 2-8 are the accent band in their own ramp, some with corner/edge trim."""
+    if n == 1:
+        Wn.std_frame(cv, tx, ty, tw, th)
+        return
+    Wn.band_frame(cv, tx, ty, tw, th)
     x0, y0 = tx * 8 - 8, ty * 8 - 8
     w, h = tw * 8 + 16, th * 8 + 16
     if n == 5:                       # brass: groove along the band + round rivets in the corners

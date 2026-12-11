@@ -24,7 +24,8 @@ static const u16 sTextWindowPalettes[][16] =
 
 // Orchid: the FRAME option picks one of the 8 kit frames (dev_scripts/orchid_ui/export_options.py), which
 // replace vanilla's 20 types. Saves from before keep their index: types 1-8 map to kit frames 1-8, and any
-// higher index (vanilla 9-20) falls back to TYPE 1 Orchid (GetWindowFrameTilesPal).
+// higher index (vanilla 9-20) falls back to TYPE 1 (GetWindowFrameTilesPal). TYPE 1 is the plain message-box
+// frame (2026-12-11, it replaced the Orchid purple band); TYPES 2-8 keep the accent band in their own ramp.
 static const struct TilesPal sWindowFrames[WINDOW_FRAMES_COUNT] =
 {
     {gOrchidFrame1_Gfx, gOrchidFrame1_Pal},
@@ -160,7 +161,8 @@ const u16 *GetTextWindowPalette(u8 id)
 // Orchid: windows drawn with their own art (the field message box, the Orchid YES/NO frame that the Mart
 // and PC reuse) keep their frame band in the Orchid window palette's slots 13-15. Those take the selected
 // FRAME type's accent ramp (the kit frames' role slots 7-9), so the boxes follow the FRAME option like the
-// standard frames do. TYPE 1 Orchid's ramp is the original purple, so the default look is unchanged.
+// standard frames do. TYPE 1 is plain: its frames draw no band (LoadOrchidYesNoFrame picks the plain art),
+// and its ramp stays the Orchid purple for the accents inside windows (start menu, save card).
 // Returns a shared buffer: load it straight away.
 static EWRAM_DATA u16 sFrameTintedWindowPal[16] = {0};
 
@@ -173,6 +175,12 @@ const u16 *GetFrameTintedWindowPalette(const u16 *windowPal)
     sFrameTintedWindowPal[ORCHID_WINDOW_PAL_ACCENT] = framePal[ORCHID_FRAME_PAL_ACCENT];
     sFrameTintedWindowPal[ORCHID_WINDOW_PAL_ACCENT_LIGHT] = framePal[ORCHID_FRAME_PAL_ACCENT_LIGHT];
     return sFrameTintedWindowPal;
+}
+
+// FRAME TYPE 1 (and any out-of-range index, which draws as TYPE 1): the plain message-box frame.
+bool32 IsPlainWindowFrame(void)
+{
+    return GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType) == &sWindowFrames[0];
 }
 
 const u16 *GetOverworldTextboxPalettePtr(void)

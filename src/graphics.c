@@ -1790,6 +1790,7 @@ const u32 gOrchidPartyButtons_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_but
 const u32 gOrchidPartyGrid_Gfx[] = INCGFX_U32("graphics/party_menu/orchid_grid.png", ".4bpp");
 // Orchid UI: YES/NO window (dev_scripts/orchid_ui/export_yesno.py)
 const u32 gOrchidYesNoFrame_Gfx[] = INCGFX_U32("graphics/text_window/orchid_yesno.png", ".4bpp");
+const u32 gOrchidYesNoFrameBand_Gfx[] = INCGFX_U32("graphics/text_window/orchid_yesno_band.png", ".4bpp");
 const u16 gOrchidYesNoFrame_Pal[] = INCGFX_U16("graphics/text_window/orchid_yesno.png", ".gbapal");
 
 // Orchid UI: dex

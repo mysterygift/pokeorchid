@@ -281,3 +281,18 @@ Review page: https://claude.ai/artifact/L9yv5LdLy1wxtvu8FhX54H (branch `ui-clean
   all labels/values are BG1 text (labels FONT_SMALL ACCENT_DARK/ACCENT_PALE). No back-row icon strips any more.
   Pic window BG3 (2,4) 9x10 over the photo block. Verified in mGBA: fresh / 5 badges + dex / female, front + back.
 - Not done: seal shimmer (palette cycle on the glints) - open question on the review page.
+
+## Plain std frames (2026-12-11)
+User: "all textbox windows / YES/NO boxes match the new plain text box style" (the party menu prompt still had
+the purple band). Decision (asked): **plain is the default, the other FRAME types stay.**
+- `windows.std_frame` is now the plain message-box look on the 8px std border: white rounded panel (r4), one ink
+  edge, shade on the bottom/right, bottom hairline 3px below the window. The old chunky band is `windows.band_frame`.
+- FRAME **TYPE 1 = Plain** (replaces Orchid purple; its palette keeps the Orchid ramp for in-window accents like
+  the save card band). TYPES 2-8 keep the band in their own ramp (`system_ext.kit_frame`).
+- YES/NO art: `orchid_yesno.png` is plain, `orchid_yesno_band.png` is the band (tinted 13-15 as before);
+  `LoadOrchidYesNoFrame` picks by `IsPlainWindowFrame()` (text_window.c). The PC loads through it too.
+- Fixed-art boxes that bake `std_frame` follow automatically: bag frame (`orchid.png`), battle YES/NO dock and
+  `sOrchidFrameTiles` (export_battle.py).
+- Verified in headless mGBA (new game, TYPE 1): debug menu, party "Choose a POKéMON" / "Do what with…" + action
+  menu, bag context menu + TOSS YES/NO. TYPE 2: bag context menu shows the blue band.
+- Not touched: vanilla screens that load `gTextWindowFrame1_Gfx` directly (save-failed screen, DexNav search box).

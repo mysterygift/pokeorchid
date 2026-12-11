@@ -1111,10 +1111,13 @@ void OrchidDrawRoundedBox(u8 windowId, s32 x0, s32 y0, s32 w, s32 h, s32 r, u8 f
     }
 }
 
-// The 9 Orchid frame tiles (Orchid window palette layout) at frameTile on bg.
+// The 9 Orchid frame tiles (Orchid window palette layout) at frameTile on bg: the plain message-box frame
+// for FRAME TYPE 1, the accent band (tinted by GetFrameTintedWindowPalette) for TYPES 2-8.
 void LoadOrchidYesNoFrame(u8 bg, u16 frameTile)
 {
-    LoadBgTiles(bg, gOrchidYesNoFrame_Gfx, 9 * TILE_SIZE_4BPP, frameTile);
+    const u32 *gfx = IsPlainWindowFrame() ? gOrchidYesNoFrame_Gfx : gOrchidYesNoFrameBand_Gfx;
+
+    LoadBgTiles(bg, gfx, 9 * TILE_SIZE_4BPP, frameTile);
 }
 
 // wholePalette: the full Orchid window palette into a free slot. Otherwise only entries 10-15 (gold pill

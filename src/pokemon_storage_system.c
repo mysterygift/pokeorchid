@@ -4882,7 +4882,7 @@ static void UpdateBoxToSendMons(void)
 static void InitPokeStorageBg0(void)
 {
     SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29));
-    LoadBgTiles(0, gOrchidYesNoFrame_Gfx, 9 * TILE_SIZE_4BPP, OPC_FRAME_TILE);
+    LoadOrchidYesNoFrame(0, OPC_FRAME_TILE);
     LoadBgTiles(0, gOrchidPcSwatch_Gfx, OPC_SWATCH_TILES * TILE_SIZE_4BPP, OPC_SWATCH_TILE);
     FillBgTilemapBufferRect(0, 0, 0, 0, 32, 20, 17);
     CopyBgTilemapBufferToVram(0);
