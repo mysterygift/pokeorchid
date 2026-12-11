@@ -2,17 +2,16 @@
   "id": "MAP_TOSA_PORT_MAYS_HOUSE_2F",
   "name": "TosaPort_MaysHouse_2F",
   "layout": "LAYOUT_TOSA_PORT_MAYS_HOUSE_2F",
-  "music": "MUS_LITTLEROOT",
-  "region": "REGION_HOENN",
-  "region_map_section": "MAPSEC_TOSA_PORT",
+  "music": "MUS_SEALED_CHAMBER",
+  "region_map_section": "MAPSEC_RAILWAY_TUNNELS",
   "requires_flash": false,
-  "weather": "WEATHER_NONE",
-  "map_type": "MAP_TYPE_INDOOR",
-  "allow_cycling": false,
-  "allow_escaping": false,
-  "allow_running": false,
+  "weather": "WEATHER_THICK_SMOG",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
   "show_map_name": false,
-  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_1",
   "connections": null,
   "object_events": [],
   "warp_events": [
@@ -25,5 +24,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }

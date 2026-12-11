@@ -70,10 +70,10 @@
     {
       "id": "LAYOUT_TOSA_PORT_MAYS_HOUSE_1F",
       "name": "TosaPort_MaysHouse_1F_Layout",
-      "width": 11,
-      "height": 9,
+      "width": 40,
+      "height": 30,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "secondary_tileset": "gTileset_UrbanPlatform",
       "border_filepath": "data/layouts/TosaPort_MaysHouse_1F/border.bin",
       "blockdata_filepath": "data/layouts/TosaPort_MaysHouse_1F/map.bin",
       "layout_version": "emerald"

@@ -2,42 +2,28 @@
   "id": "MAP_TOSA_PORT_MAYS_HOUSE_1F",
   "name": "TosaPort_MaysHouse_1F",
   "layout": "LAYOUT_TOSA_PORT_MAYS_HOUSE_1F",
-  "music": "MUS_LITTLEROOT",
-  "region": "REGION_HOENN",
-  "region_map_section": "MAPSEC_TOSA_PORT",
+  "music": "MUS_SEALED_CHAMBER",
+  "region_map_section": "MAPSEC_RAILWAY_TUNNELS",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
-  "map_type": "MAP_TYPE_INDOOR",
-  "allow_cycling": false,
-  "allow_escaping": false,
-  "allow_running": false,
-  "show_map_name": false,
-  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_2",
   "connections": null,
   "object_events": [],
   "warp_events": [
     {
       "x": 1,
-      "y": 8,
+      "y": 15,
       "elevation": 0,
-      "dest_map": "MAP_TOSA_PORT",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 2,
-      "y": 8,
-      "elevation": 0,
-      "dest_map": "MAP_TOSA_PORT",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 2,
-      "y": 2,
-      "elevation": 0,
-      "dest_map": "MAP_TOSA_PORT_MAYS_HOUSE_2F",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_TOSA_PORT_BRENDANS_HOUSE_2F",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }

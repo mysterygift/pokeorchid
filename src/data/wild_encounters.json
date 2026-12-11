@@ -43126,6 +43126,75 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_TOSA_PORT_MAYS_HOUSE_1F",
+          "base_label": "gTosaPort_MaysHouse_1F",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 8,
+                "max_level": 8,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 5,
+                "max_level": 6,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 4,
+                "max_level": 6,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 5,
+                "max_level": 8,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 4,
+                "max_level": 8,
+                "species": "SPECIES_RATTATA_ALOLA"
+              },
+              {
+                "min_level": 5,
+                "max_level": 9,
+                "species": "SPECIES_RATTATA_ALOLA"
+              },
+              {
+                "min_level": 10,
+                "max_level": 11,
+                "species": "SPECIES_RATTATA_ALOLA"
+              },
+              {
+                "min_level": 10,
+                "max_level": 13,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 10,
+                "max_level": 13,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 10,
+                "max_level": 13,
+                "species": "SPECIES_KOFFING"
+              },
+              {
+                "min_level": 4,
+                "max_level": 10,
+                "species": "SPECIES_TOXEL"
+              },
+              {
+                "min_level": 24,
+                "max_level": 30,
+                "species": "SPECIES_WEEZING_GALAR"
+              }
+            ]
+          }
         }
       ]
     },
