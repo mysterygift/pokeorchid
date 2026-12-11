@@ -1,3 +1,27 @@
+// gTileset_General's tiles and palettes. Kept here, not in src/graphics.c, so Porymap can find them: it reads
+// tileset graphics only from this file, and gTileset_General_Holon borrows gTilesetTiles_General.
+const u16 ALIGNED(4) gTilesetPalettes_General[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/general/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_General[] = INCGFX_U32("data/tilesets/primary/general/tiles.png", ".4bpp.smol");
+
 const u32 gTilesetTiles_SecretBase[] = INCGFX_U32("data/tilesets/primary/secret_base/tiles.png", ".4bpp");
 
 const u16 gTilesetPalettes_SecretBase[][16] =
