@@ -101,15 +101,15 @@
   ],
   "warp_events": [
     {
-      "x": 22,
-      "y": 6,
+      "x": 23,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_INKA_CITY_STATION",
       "dest_warp_id": "0"
     },
     {
-      "x": 23,
-      "y": 6,
+      "x": 22,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_INKA_CITY_STATION",
       "dest_warp_id": "0"
@@ -161,6 +161,13 @@
       "y": 29,
       "elevation": 0,
       "dest_map": "MAP_INKA_CITY_HOUSE4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_INKA_CITY_STATION",
       "dest_warp_id": "0"
     }
   ],

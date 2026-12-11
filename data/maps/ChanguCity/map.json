@@ -79,7 +79,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_4",
-      "x": 25,
+      "x": 27,
       "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -120,14 +120,14 @@
   "warp_events": [
     {
       "x": 22,
-      "y": 6,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_CHANGU_CITY_STATION",
       "dest_warp_id": "0"
     },
     {
-      "x": 23,
-      "y": 6,
+      "x": 21,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_CHANGU_CITY_STATION",
       "dest_warp_id": "0"
@@ -186,6 +186,13 @@
       "y": 29,
       "elevation": 0,
       "dest_map": "MAP_CHANGU_CITY_CAFE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_CITY_STATION",
       "dest_warp_id": "0"
     }
   ],

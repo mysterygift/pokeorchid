@@ -57,15 +57,15 @@
   ],
   "warp_events": [
     {
-      "x": 16,
-      "y": 6,
+      "x": 17,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_POKETOPIA_GATE_STATION",
       "dest_warp_id": "0"
     },
     {
-      "x": 17,
-      "y": 6,
+      "x": 16,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_POKETOPIA_GATE_STATION",
       "dest_warp_id": "0"
@@ -89,6 +89,13 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_BATTLE_FRONTIER_RECEPTION_GATE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_POKETOPIA_GATE_STATION",
       "dest_warp_id": "0"
     }
   ],

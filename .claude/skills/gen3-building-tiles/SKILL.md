@@ -1,0 +1,140 @@
+---
+name: gen3-building-tiles
+description: House rules and workflow for designing, mocking up and installing new building / structure tiles (exteriors, gatehouses, decks, signs) into this game's Gen 3 tilesets (gTileset_General, gTileset_TosaPort). Use before drawing any new metatile art, picking colours or outlines, sizing doors and windows, adding a building to a map, or packing tiles into a tileset.
+---
+
+# Building tiles for this game (Gen 3 / pokeemerald)
+
+These are the owner's standing art rules plus the technical facts learned while building the
+S2 station, route checkpoint, guardhouse and wooden lookout (Dec 2026). Follow them for any new
+building or structure.
+
+## How to work
+
+1. **Mockups first.** Render options as PNG sheets (scaled 3x, on real ground metatiles, with
+   the player / an NPC sprite for scale) and let the owner pick. Do not touch a tileset until a
+   design is approved. Iterate on the chosen one; keep earlier rounds for comparison.
+2. Every mockup reports: unique 8x8 tiles (flips merged), palettes used, palette clashes per
+   8x8 tile (must be 0), and the budget left in the target tileset.
+3. Build only the approved art, from the same code that drew the mockup (no redrawing).
+4. Check the install by rendering back out of the tileset files, then in the emulator.
+
+## Art rules (the owner's notes)
+
+**Proportions and sizes: match vanilla Gen 3 buildings.**
+- Doors are 1 metatile: a 16 px frame with a 12–16 px opening. A building's door must be
+  centred, so **buildings are an odd number of metatiles wide**.
+- Windows are 12x10 px (or 12 px round). Keep them low on the wall, not tucked under the eave.
+- Small buildings should be sleek and not too tall. On a flat roof, bring the front lip down a
+  tile and show more roof, so the top-down perspective reads correctly.
+
+**Palette**
+- Use only colours already in the target palette. When matching a reference building, use
+  *exactly* its colours (colour-lock check: 0 pixels outside the reference's set).
+- No dithering, and no fussy shading on windows. Flat colours, plus one glint.
+- Each 8x8 tile can use only one 16-colour palette; index 0 is transparent.
+
+**Outlines and shading**
+- **Never use solid black outlines**; Gen 3 rarely does. Use selective outlining: a lighter top
+  edge, mid-tone sides, and the darkest tone only where the building meets the ground.
+- Light comes from the top-left: lit tops and left edges, darker right sides and south faces.
+
+**Camera perspective (top-down, 3/4 view)**
+- Doors on the back or sides would be hidden from the player. Show them as a small canopy
+  outcrop instead, always **at least 3 metatiles wide**.
+- Side exits sit one tile higher than the front. Side canopies hang off the roof (lifted),
+  not sitting on the ground.
+- The walk-under deck uses north-south boards; horizontal planks read as brick.
+
+**Motifs**
+- Reuse existing game assets for icons: for example, the train symbol is metatile 0x2C0
+  `METATILE_UrbanInterior_StationSign`, recoloured to the building's palette.
+- Frame a sign by building the door frame up around it, centred over the door.
+- Use public-transport motifs (rail lines, stop ticks) rather than decorative bubbles. Use roof
+  details (vents) sparingly: two, not a row.
+
+## Tileset facts
+
+| | Primary (gTileset_General) | Secondary (gTileset_TosaPort) |
+|---|---|---|
+| tiles / metatiles | 0–511 | 512–1023 |
+| palettes | 0–5 | 6–12 (all 7 in use: no new palette possible) |
+
+- **General palettes used here:**
+  - pal 1: the gateway's reds, blues and greys
+  - pal 2: grass greens and wood browns
+  - pal 3: rock pinks and browns, greys, door dark
+  - pal 4: Mart blue and yellow
+  - pal 5: tan roof with blues and greys
+  - Secondary metatiles can use primary palettes and primary tiles.
+- **Animated tile slots** are never free:
+  - General: Water 432–461, SandWaterEdge 464–473, LandWaterEdge 480–489, Waterfall 496–501, Flower 508–511.
+  - Tosa: 224–227 (Slateport balloons).
+- **Counting General's free tiles:** a tile is only free if no placed or labelled metatile needs it.
+  - Include **secondary tilesets' metatiles that point at General tiles**. Most of General's
+    "unused" tiles are used that way.
+  - Contest, BattleFrontier and BattlePalace are also paired with gTileset_Building. Their
+    references below 512 are ambiguous, so never merge or move a General tile they point at.
+- **Budget after this work:** General has about 1 free tile; Tosa Port about 47 free tiles.
+  Merging duplicate tiles (flips included) is how General gained room.
+- **Metatile layers:**
+  - COVERED: both layers draw under sprites. Use it for buildings.
+  - NORMAL: the top layer draws over sprites. Use it for canopies, tree tops and deck boards.
+  - A fully opaque quadrant goes in the bottom layer. A partly transparent one goes in the top
+    layer over the ground metatile's bottom tiles.
+- **map.bin cell** = metatile | collision << 10 | elevation << 12.
+  - Town ground is elevation 3.
+  - Building cells are collision 1, elevation 0.
+  - Door cells are collision 0, elevation 0.
+- **Warps:**
+  - Front door: `MB_NON_ANIMATED_DOOR` (0x60) on the door cell.
+  - Rear entry: `MB_SOUTH_ARROW_WARP` on the row behind the building (as the Tosa Port gateway does).
+  - Side entries: `MB_EAST_ARROW_WARP` / `MB_WEST_ARROW_WARP`.
+  - Arriving on a door, the player faces south and walks out **in the direction they face**
+    (`Task_ExitNonAnimDoor`).
+  - Put warp 0 on the centre door. Append new warps rather than inserting, so other maps'
+    `dest_warp_id`s don't shift.
+- **Walk-under / walk-on structures** (Fortree-style):
+  - Deck cells: elevation 15, boards in the top layer (NORMAL).
+  - Stair cell: elevation 0.
+  - Deck cell above the stairs: elevation 4.
+  - Ground walkers (elevation 3) pass under the boards; deck walkers (elevation 4) draw over them.
+  - Posts are collision 1. The front row (beam and posts) is COVERED.
+- Check `MB_*` values with the compiler, not by counting header lines (the enum has custom
+  entries). For example, compile `char a[MB_NON_ANIMATED_DOOR];` and read the `.comm` size.
+
+## Gotchas
+
+- **`make` does not rebuild maps after a `map.bin` edit.** `build/emerald/data/maps.o` doesn't
+  track the layout files. Run `rm build/emerald/data/maps.o` before `make`, or the ROM keeps
+  the old map.
+- Use `.venv/bin/python`. System python has no Pillow.
+- After packing, ids can move. Repoint placed cells by their position in the kit, carrying
+  collision and elevation too, not just the metatile id.
+- When re-laying a town, keep the path autotile rule: corners and edges on the outside, plain
+  centre pieces for inner corners.
+  - Cobble: TL 520, T 521, TR 522, L 528, M 529, R 530, BL 536, B 537, BR 538.
+  - Sand: the same pattern at 280–298.
+- A wider building means moving neighbours (trees, a house and its warp, NPCs). Report every
+  cell the new footprint covers before writing.
+
+## Tools in this repo
+
+- `dev_scripts/station_gatehouse/`:
+  - `mockups*.py`: drawing code and sheets for each round. Helpers include `Art`, `check()`
+    (tiles, palettes, clashes), `gw_building()` (the gateway's building grammar) and `Scheme`
+    (colour roles).
+  - `install.py`: packs the Tosa pieces. Run `--general` for the guardhouse.
+  - `kit.json`: metatile ids, map.bin rows and warp cells for every building.
+  - `render_kit.py`: renders buildings back from the installed tileset.
+  - `relay.py`: the station swap in the 12 towns. A model for re-laying a map.
+- `dev_scripts/rail_tileset/tsio.py`: `Pair` / `Tileset`, with `render_meta` to render metatiles.
+- `dev_scripts/mgba_headless/`: headless emulator.
+  - `harness_build.sh <repo> <out> <save>` builds a test ROM; a blank 128 KB 0xFF save boots a
+    new game.
+  - Push through the intro by pressing A (START every 25th press) until
+    `gMain.callback2 == CB2_Overworld`.
+  - Use `boot.warp(e, group, num, warp)` for the debug warp. A debug warp keeps the old facing
+    direction, so walk onto exits the way a player would.
+  - Read live map cells through `gBackupMapLayout` (offset 7) when something looks wrong.
+  - Run a normal `make` afterwards.

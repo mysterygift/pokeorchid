@@ -96,15 +96,15 @@
   ],
   "warp_events": [
     {
-      "x": 22,
-      "y": 6,
+      "x": 23,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_CORRAL_CITY_STATION",
       "dest_warp_id": "0"
     },
     {
-      "x": 23,
-      "y": 6,
+      "x": 22,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_CORRAL_CITY_STATION",
       "dest_warp_id": "0"
@@ -157,6 +157,13 @@
       "elevation": 0,
       "dest_map": "MAP_NIGHT_SAFARI_GATE",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 24,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_CORRAL_CITY_STATION",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

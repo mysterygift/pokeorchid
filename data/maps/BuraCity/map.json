@@ -111,15 +111,15 @@
   ],
   "warp_events": [
     {
-      "x": 28,
-      "y": 6,
+      "x": 29,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_BURA_CITY_STATION",
       "dest_warp_id": "0"
     },
     {
-      "x": 29,
-      "y": 6,
+      "x": 28,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_BURA_CITY_STATION",
       "dest_warp_id": "0"
@@ -164,6 +164,13 @@
       "y": 11,
       "elevation": 0,
       "dest_map": "MAP_BURA_CITY_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 30,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_BURA_CITY_STATION",
       "dest_warp_id": "0"
     }
   ],

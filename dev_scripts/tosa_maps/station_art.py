@@ -298,6 +298,9 @@ def preview(px, out):
 
 
 if __name__ == "__main__":
+    if "--preview" not in sys.argv:
+        sys.exit("superseded: the station is now S2, installed by dev_scripts/station_gatehouse/install.py "
+                 "(its metatiles reuse this kit's ids, so packing this art would overwrite them)")
     art = draw()
     if "--preview" in sys.argv:
         preview(art, sys.argv[sys.argv.index("--preview") + 1])
