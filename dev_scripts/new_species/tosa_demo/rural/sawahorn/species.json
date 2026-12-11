@@ -1,0 +1,142 @@
+{
+ "name": "Sawahorn",
+ "category": "Paddy Bull",
+ "types": [
+  "NORMAL",
+  "GROUND"
+ ],
+ "abilities": [
+  "THICK_FAT",
+  "SAP_SIPPER",
+  "STAMINA"
+ ],
+ "stats": {
+  "hp": 95,
+  "atk": 105,
+  "def": 95,
+  "spa": 45,
+  "spd": 70,
+  "spe": 60
+ },
+ "chain": 2,
+ "stage": 1,
+ "evolves": null,
+ "catchRate": 75,
+ "expYield": 172,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "FIELD",
+  "FIELD"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 17,
+ "weight": 1650,
+ "bodyColor": "GRAY",
+ "dex": "Rice seedlings sprout in the mud caked on\nits back. One Sawahorn can plough a whole\npaddy by noon, so kampung farmers once\npaid it in mangoes. It charges if mocked.",
+ "biome": "rural",
+ "maps": [
+  "Route308",
+  "Route309"
+ ],
+ "levels": [
+  23,
+  30
+ ],
+ "role": "bulky physical attacker (Bouffalant/Donphan-like, a little slower)",
+ "frontAnim": "ANIM_V_SHAKE",
+ "backAnim": "BACK_ANIM_V_SHAKE",
+ "levelUp": [
+  [
+   0,
+   "HORN_ATTACK"
+  ],
+  [
+   1,
+   "TACKLE"
+  ],
+  [
+   1,
+   "GROWL"
+  ],
+  [
+   4,
+   "MUD_SLAP"
+  ],
+  [
+   7,
+   "DEFENSE_CURL"
+  ],
+  [
+   10,
+   "ROLLOUT"
+  ],
+  [
+   13,
+   "HEADBUTT"
+  ],
+  [
+   16,
+   "MUD_SHOT"
+  ],
+  [
+   19,
+   "WORK_UP"
+  ],
+  [
+   22,
+   "BULLDOZE"
+  ],
+  [
+   27,
+   "TAKE_DOWN"
+  ],
+  [
+   32,
+   "REST"
+  ],
+  [
+   37,
+   "HORN_LEECH"
+  ],
+  [
+   42,
+   "DOUBLE_EDGE"
+  ],
+  [
+   47,
+   "EARTHQUAKE"
+  ],
+  [
+   53,
+   "HIGH_HORSEPOWER"
+  ]
+ ],
+ "eggMoves": [
+  "SLACK_OFF",
+  "BODY_SLAM",
+  "MUD_SPORT",
+  "ENDURE"
+ ],
+ "cry": "CRY_TAUROS",
+ "frontPicSize": [
+  64,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 4,
+ "footprint": "hoof",
+ "refs": [
+  "tauros",
+  "rhyhorn",
+  "donphan",
+  "camerupt",
+  "stantler"
+ ]
+}

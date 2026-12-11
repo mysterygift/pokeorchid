@@ -1,0 +1,137 @@
+{
+ "name": "Walistorm",
+ "category": "Swiftlet",
+ "types": [
+  "NORMAL",
+  "FLYING"
+ ],
+ "abilities": [
+  "KEEN_EYE",
+  "INFILTRATOR",
+  "PUNK_ROCK"
+ ],
+ "stats": {
+  "hp": 60,
+  "atk": 85,
+  "def": 55,
+  "spa": 65,
+  "spd": 60,
+  "spe": 125
+ },
+ "chain": 2,
+ "stage": 1,
+ "catchRate": 60,
+ "expYield": 162,
+ "growthRate": "MEDIUM_SLOW",
+ "eggGroups": [
+  "FLYING",
+  "FLYING"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 15,
+ "height": 6,
+ "weight": 120,
+ "bodyColor": "GRAY",
+ "dex": "Flocks pour out of Challenger's Trail at\ndusk like black smoke. It flies blind in\nthe dark, clicking its tongue and steering\nby the echoes off the cave walls.",
+ "biome": "cave",
+ "maps": [
+  "ChallengersTrail_1F",
+  "ChallengersTrail_2F"
+ ],
+ "levels": [
+  44,
+  50
+ ],
+ "role": "fast physical flyer; Swellow-like sweeper for the late trail",
+ "frontAnim": "ANIM_V_SLIDE_WOBBLE",
+ "backAnim": "BACK_ANIM_CONVEX_DOUBLE_ARC",
+ "levelUp": [
+  [
+   0,
+   "AIR_SLASH"
+  ],
+  [
+   1,
+   "PECK"
+  ],
+  [
+   1,
+   "GROWL"
+  ],
+  [
+   5,
+   "QUICK_ATTACK"
+  ],
+  [
+   9,
+   "SUPERSONIC"
+  ],
+  [
+   12,
+   "GUST"
+  ],
+  [
+   15,
+   "DOUBLE_TEAM"
+  ],
+  [
+   18,
+   "WING_ATTACK"
+  ],
+  [
+   21,
+   "ROOST"
+  ],
+  [
+   26,
+   "UPROAR"
+  ],
+  [
+   31,
+   "AERIAL_ACE"
+  ],
+  [
+   36,
+   "AGILITY"
+  ],
+  [
+   41,
+   "HYPER_VOICE"
+  ],
+  [
+   46,
+   "BOOMBURST"
+  ],
+  [
+   52,
+   "BRAVE_BIRD"
+  ]
+ ],
+ "eggMoves": [
+  "FEATHER_DANCE",
+  "STEEL_WING",
+  "PURSUIT",
+  "MIRROR_MOVE",
+  "HAZE"
+ ],
+ "cry": "CRY_SWELLOW",
+ "frontPicSize": [
+  56,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  56,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 10,
+ "iconPalIndex": 3,
+ "footprint": "claw",
+ "refs": [
+  "swellow",
+  "fearow",
+  "skarmory",
+  "pidgeot"
+ ]
+}

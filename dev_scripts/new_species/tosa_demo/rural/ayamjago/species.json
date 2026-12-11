@@ -1,0 +1,139 @@
+{
+ "name": "Ayamjago",
+ "category": "Rooster",
+ "types": [
+  "NORMAL",
+  "FIGHTING"
+ ],
+ "abilities": [
+  "EARLY_BIRD",
+  "SCRAPPY",
+  "DEFIANT"
+ ],
+ "stats": {
+  "hp": 65,
+  "atk": 100,
+  "def": 62,
+  "spa": 45,
+  "spd": 60,
+  "spe": 98
+ },
+ "chain": 1,
+ "stage": 0,
+ "evolves": null,
+ "catchRate": 75,
+ "expYield": 152,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "FLYING",
+  "FIELD"
+ ],
+ "genderFemale": 25,
+ "eggCycles": 15,
+ "height": 9,
+ "weight": 84,
+ "bodyColor": "RED",
+ "dex": "It crows at first light and kicks with\nits spurs at anything that strays into its\nyard. A kampung with a strong Ayamjago is\nsaid to never lose a chick to a Zangoose.",
+ "biome": "rural",
+ "maps": [
+  "Route308",
+  "Route309"
+ ],
+ "levels": [
+  22,
+  30
+ ],
+ "role": "fast physical attacker (Atk/Spe like a lighter Hawlucha; Farfetch'd done right)",
+ "frontAnim": "ANIM_V_STRETCH",
+ "backAnim": "BACK_ANIM_JOLT_RIGHT",
+ "levelUp": [
+  [
+   1,
+   "PECK"
+  ],
+  [
+   1,
+   "LEER"
+  ],
+  [
+   1,
+   "GROWL"
+  ],
+  [
+   5,
+   "QUICK_ATTACK"
+  ],
+  [
+   9,
+   "DOUBLE_KICK"
+  ],
+  [
+   13,
+   "FURY_ATTACK"
+  ],
+  [
+   17,
+   "WING_ATTACK"
+  ],
+  [
+   21,
+   "REVENGE"
+  ],
+  [
+   25,
+   "BULK_UP"
+  ],
+  [
+   29,
+   "LOW_SWEEP"
+  ],
+  [
+   33,
+   "DRILL_PECK"
+  ],
+  [
+   37,
+   "FACADE"
+  ],
+  [
+   41,
+   "BLAZE_KICK"
+  ],
+  [
+   45,
+   "HIGH_JUMP_KICK"
+  ],
+  [
+   49,
+   "BRAVE_BIRD"
+  ]
+ ],
+ "eggMoves": [
+  "FEATHER_DANCE",
+  "COUNTER",
+  "FOLLOW_ME",
+  "TRIPLE_KICK",
+  "ROOST"
+ ],
+ "cry": "CRY_COMBUSKEN",
+ "frontPicSize": [
+  40,
+  48
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  48,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 0,
+ "footprint": "claw",
+ "refs": [
+  "combusken",
+  "farfetchd",
+  "doduo",
+  "torchic",
+  "spearow"
+ ]
+}

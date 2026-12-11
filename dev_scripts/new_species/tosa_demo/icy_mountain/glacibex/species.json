@@ -1,0 +1,141 @@
+{
+ "name": "Glacibex",
+ "category": "Glacier",
+ "types": [
+  "ICE",
+  "FIGHTING"
+ ],
+ "abilities": [
+  "SLUSH_RUSH",
+  "FLUFFY",
+  "RECKLESS"
+ ],
+ "stats": {
+  "hp": 85,
+  "atk": 120,
+  "def": 80,
+  "spa": 45,
+  "spd": 70,
+  "spe": 95
+ },
+ "chain": 2,
+ "stage": 1,
+ "catchRate": 60,
+ "expYield": 178,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "FIELD",
+  "FIELD"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 15,
+ "weight": 1020,
+ "bodyColor": "BLUE",
+ "dex": "Its horns are glacier ice that never\nmelts. When two males clash on Route 409,\nthe crack rings for miles and sets off\nsmall avalanches down the slopes.",
+ "biome": "icy mountain",
+ "maps": [
+  "Route409"
+ ],
+ "levels": [
+  61,
+  64
+ ],
+ "role": "late-game physical sweeper; Ice/Fighting ibex king of the frozen route",
+ "frontAnim": "ANIM_V_STRETCH",
+ "backAnim": "BACK_ANIM_JOLT_RIGHT",
+ "levelUp": [
+  [
+   1,
+   "ICICLE_CRASH"
+  ],
+  [
+   1,
+   "TACKLE"
+  ],
+  [
+   1,
+   "POWDER_SNOW"
+  ],
+  [
+   1,
+   "DOUBLE_KICK"
+  ],
+  [
+   12,
+   "ICE_SHARD"
+  ],
+  [
+   16,
+   "HEADBUTT"
+  ],
+  [
+   20,
+   "COTTON_GUARD"
+  ],
+  [
+   25,
+   "ICY_WIND"
+  ],
+  [
+   30,
+   "ZEN_HEADBUTT"
+  ],
+  [
+   35,
+   "ICE_FANG"
+  ],
+  [
+   40,
+   "TAKE_DOWN"
+  ],
+  [
+   45,
+   "HIGH_HORSEPOWER"
+  ],
+  [
+   50,
+   "BULK_UP"
+  ],
+  [
+   55,
+   "DOUBLE_EDGE"
+  ],
+  [
+   60,
+   "HIGH_JUMP_KICK"
+  ],
+  [
+   66,
+   "HEAD_SMASH"
+  ]
+ ],
+ "eggMoves": [
+  "HIGH_JUMP_KICK",
+  "ROCK_CLIMB",
+  "FAKE_TEARS",
+  "STOMP",
+  "SHEER_COLD"
+ ],
+ "cry": "CRY_STANTLER",
+ "frontPicSize": [
+  48,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 3,
+ "footprint": "hoof",
+ "refs": [
+  "stantler",
+  "rapidash",
+  "tauros",
+  "absol",
+  "girafarig"
+ ]
+}

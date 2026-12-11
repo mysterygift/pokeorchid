@@ -1,0 +1,138 @@
+{
+ "name": "Cicakite",
+ "category": "Kite Lizard",
+ "types": [
+  "DRAGON",
+  "FLYING"
+ ],
+ "abilities": [
+  "INTIMIDATE",
+  "TANGLED_FEET",
+  "WIND_RIDER"
+ ],
+ "stats": {
+  "hp": 60,
+  "atk": 80,
+  "def": 60,
+  "spa": 75,
+  "spd": 60,
+  "spe": 110
+ },
+ "chain": 1,
+ "stage": 0,
+ "catchRate": 45,
+ "expYield": 158,
+ "growthRate": "SLOW",
+ "eggGroups": [
+  "DRAGON",
+  "FLYING"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 25,
+ "height": 7,
+ "weight": 45,
+ "bodyColor": "GREEN",
+ "dex": "It glides from tree to tree on Route 304\non wings of stretched skin. Rivals flick\ntheir yellow throat flags at each other\nuntil one of them loses its nerve.",
+ "biome": "jungle",
+ "maps": [
+  "Route304",
+  "GalangalForest"
+ ],
+ "levels": [
+  30,
+  37
+ ],
+ "time": "day",
+ "role": "fast mixed glider; the highland forest's rare early Dragon",
+ "frontAnim": "ANIM_H_SLIDE_WOBBLE",
+ "backAnim": "BACK_ANIM_CONCAVE_ARC_SMALL",
+ "levelUp": [
+  [
+   1,
+   "TACKLE"
+  ],
+  [
+   1,
+   "LEER"
+  ],
+  [
+   1,
+   "GUST"
+  ],
+  [
+   5,
+   "QUICK_ATTACK"
+  ],
+  [
+   10,
+   "TWISTER"
+  ],
+  [
+   14,
+   "WING_ATTACK"
+  ],
+  [
+   19,
+   "DRAGON_BREATH"
+  ],
+  [
+   24,
+   "AGILITY"
+  ],
+  [
+   29,
+   "AIR_CUTTER"
+  ],
+  [
+   33,
+   "ACROBATICS"
+  ],
+  [
+   37,
+   "DRAGON_PULSE"
+  ],
+  [
+   42,
+   "TAILWIND"
+  ],
+  [
+   46,
+   "DRAGON_DANCE"
+  ],
+  [
+   51,
+   "AIR_SLASH"
+  ],
+  [
+   56,
+   "OUTRAGE"
+  ]
+ ],
+ "eggMoves": [
+  "U_TURN",
+  "DETECT",
+  "DRAGON_RUSH",
+  "SUCKER_PUNCH",
+  "ROOST"
+ ],
+ "cry": "CRY_FLYGON",
+ "frontPicSize": [
+  48,
+  48
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  56,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 8,
+ "iconPalIndex": 5,
+ "footprint": "none",
+ "refs": [
+  "gligar",
+  "kecleon",
+  "aerodactyl",
+  "charmeleon"
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "name": "Sarangling",
+ "category": "Nestling",
+ "types": [
+  "NORMAL",
+  "FLYING"
+ ],
+ "abilities": [
+  "KEEN_EYE",
+  "INFILTRATOR",
+  "PUNK_ROCK"
+ ],
+ "stats": {
+  "hp": 40,
+  "atk": 45,
+  "def": 35,
+  "spa": 35,
+  "spd": 40,
+  "spe": 70
+ },
+ "chain": 2,
+ "stage": 0,
+ "evolves": {
+  "to": "Walistorm",
+  "level": 22
+ },
+ "catchRate": 200,
+ "expYield": 54,
+ "growthRate": "MEDIUM_SLOW",
+ "eggGroups": [
+  "FLYING",
+  "FLYING"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 15,
+ "height": 2,
+ "weight": 8,
+ "bodyColor": "GRAY",
+ "dex": "It never leaves the cup nest its parents\nspun from their own saliva. Nest traders\nin old Timah once paid a fortune for one,\nso it shrieks at anyone who comes close.",
+ "biome": "cave",
+ "maps": [
+  "DampPath",
+  "MtBatok_1F",
+  "MtBatok_2F"
+ ],
+ "levels": [
+  5,
+  17
+ ],
+ "role": "regional early bird (cave slot); fast and frail, evolves Lv 22",
+ "frontAnim": "ANIM_V_SQUISH_AND_BOUNCE",
+ "backAnim": "BACK_ANIM_V_SHAKE",
+ "levelUp": [
+  [
+   1,
+   "PECK"
+  ],
+  [
+   1,
+   "GROWL"
+  ],
+  [
+   5,
+   "QUICK_ATTACK"
+  ],
+  [
+   9,
+   "SUPERSONIC"
+  ],
+  [
+   12,
+   "GUST"
+  ],
+  [
+   15,
+   "DOUBLE_TEAM"
+  ],
+  [
+   18,
+   "WING_ATTACK"
+  ],
+  [
+   21,
+   "ROOST"
+  ],
+  [
+   24,
+   "UPROAR"
+  ],
+  [
+   27,
+   "AERIAL_ACE"
+  ],
+  [
+   30,
+   "AGILITY"
+  ],
+  [
+   33,
+   "HYPER_VOICE"
+  ],
+  [
+   36,
+   "BRAVE_BIRD"
+  ]
+ ],
+ "eggMoves": [
+  "FEATHER_DANCE",
+  "STEEL_WING",
+  "PURSUIT",
+  "MIRROR_MOVE",
+  "HAZE"
+ ],
+ "cry": "CRY_TAILLOW",
+ "frontPicSize": [
+  40,
+  40
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  48,
+  48
+ ],
+ "backPicYOffset": 5,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 3,
+ "footprint": "none",
+ "refs": [
+  "taillow",
+  "swablu",
+  "natu",
+  "pidgey"
+ ]
+}

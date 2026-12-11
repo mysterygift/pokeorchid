@@ -1,0 +1,138 @@
+{
+ "name": "Tengguling",
+ "category": "Pangolin",
+ "types": [
+  "GROUND"
+ ],
+ "abilities": [
+  "SHELL_ARMOR",
+  "STICKY_HOLD",
+  "ROUGH_SKIN"
+ ],
+ "stats": {
+  "hp": 50,
+  "atk": 60,
+  "def": 80,
+  "spa": 25,
+  "spd": 45,
+  "spe": 40
+ },
+ "chain": 2,
+ "stage": 0,
+ "evolves": {
+  "to": "Sisikuat",
+  "level": 22
+ },
+ "catchRate": 120,
+ "expYield": 60,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "FIELD",
+  "FIELD"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 4,
+ "weight": 72,
+ "bodyColor": "BROWN",
+ "dex": "It hatches with scales as soft as\nfingernails. When startled it rolls into\na ball and tumbles down the reserve's\nslopes, then waits there to be found.",
+ "biome": "jungle",
+ "maps": [
+  "NorthTosaReserve",
+  "SouthTosaReserve4"
+ ],
+ "levels": [
+  7,
+  12
+ ],
+ "time": "day",
+ "role": "early defensive Ground wall for the reserves; rolls (Defense Curl + Rollout)",
+ "frontAnim": "ANIM_V_SQUISH_AND_BOUNCE",
+ "backAnim": "BACK_ANIM_V_SHAKE",
+ "levelUp": [
+  [
+   1,
+   "SCRATCH"
+  ],
+  [
+   1,
+   "DEFENSE_CURL"
+  ],
+  [
+   4,
+   "SAND_ATTACK"
+  ],
+  [
+   7,
+   "ROLLOUT"
+  ],
+  [
+   10,
+   "MUD_SLAP"
+  ],
+  [
+   13,
+   "FURY_SWIPES"
+  ],
+  [
+   16,
+   "BULLDOZE"
+  ],
+  [
+   19,
+   "BUG_BITE"
+  ],
+  [
+   22,
+   "DIG"
+  ],
+  [
+   25,
+   "SLASH"
+  ],
+  [
+   28,
+   "IRON_DEFENSE"
+  ],
+  [
+   31,
+   "GYRO_BALL"
+  ],
+  [
+   34,
+   "SWORDS_DANCE"
+  ],
+  [
+   37,
+   "EARTHQUAKE"
+  ]
+ ],
+ "eggMoves": [
+  "COUNTER",
+  "ENDURE",
+  "RAPID_SPIN",
+  "NIGHT_SLASH",
+  "CURSE",
+  "ROCK_CLIMB"
+ ],
+ "cry": "CRY_SANDSHREW",
+ "frontPicSize": [
+  56,
+  40
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  48
+ ],
+ "backPicYOffset": 5,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 5,
+ "footprint": "claw",
+ "refs": [
+  "sandshrew",
+  "phanpy",
+  "zigzagoon",
+  "cubone"
+ ]
+}

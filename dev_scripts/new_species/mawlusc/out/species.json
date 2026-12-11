@@ -1,0 +1,16 @@
+{
+ "name": "Mawlusc",
+ "frontPicSize": [
+  48,
+  48
+ ],
+ "frontPicYOffset": 8,
+ "backPicSize": [
+  56,
+  48
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 0,
+ "footprint": "none"
+}

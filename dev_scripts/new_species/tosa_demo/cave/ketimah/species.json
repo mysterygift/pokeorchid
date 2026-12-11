@@ -1,0 +1,129 @@
+{
+ "name": "Ketimah",
+ "category": "Tin Crab",
+ "types": [
+  "WATER",
+  "STEEL"
+ ],
+ "abilities": [
+  "SHELL_ARMOR",
+  "HYPER_CUTTER",
+  "HEAVY_METAL"
+ ],
+ "stats": {
+  "hp": 60,
+  "atk": 95,
+  "def": 115,
+  "spa": 45,
+  "spd": 60,
+  "spe": 35
+ },
+ "chain": 1,
+ "stage": 0,
+ "catchRate": 75,
+ "expYield": 144,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "WATER_3",
+  "MINERAL"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 5,
+ "weight": 420,
+ "bodyColor": "PINK",
+ "dex": "It lives in the flooded pits of old tin\nmines. One claw is a lump of solid tin\nore that grows heavier every year, so it\ncan only walk in circles around its pool.",
+ "biome": "cave",
+ "maps": [
+  "MtBatok_2F",
+  "MtBatok_East_1F"
+ ],
+ "levels": [
+  13,
+  21
+ ],
+ "role": "rare single-stage physical wall; the quarry's only Water type",
+ "frontAnim": "ANIM_H_SHAKE",
+ "backAnim": "BACK_ANIM_H_SLIDE",
+ "levelUp": [
+  [
+   1,
+   "VISE_GRIP"
+  ],
+  [
+   1,
+   "HARDEN"
+  ],
+  [
+   4,
+   "WATER_GUN"
+  ],
+  [
+   8,
+   "MUD_SLAP"
+  ],
+  [
+   12,
+   "METAL_CLAW"
+  ],
+  [
+   16,
+   "BUBBLE_BEAM"
+  ],
+  [
+   20,
+   "ROCK_TOMB"
+  ],
+  [
+   24,
+   "IRON_DEFENSE"
+  ],
+  [
+   28,
+   "CRABHAMMER"
+  ],
+  [
+   32,
+   "IRON_HEAD"
+  ],
+  [
+   36,
+   "LIQUIDATION"
+  ],
+  [
+   40,
+   "HEAVY_SLAM"
+  ],
+  [
+   44,
+   "GUILLOTINE"
+  ]
+ ],
+ "eggMoves": [
+  "KNOCK_OFF",
+  "AQUA_JET",
+  "ANCIENT_POWER",
+  "ROCK_SLIDE",
+  "AMNESIA"
+ ],
+ "cry": "CRY_CORPHISH",
+ "frontPicSize": [
+  56,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 2,
+ "footprint": "claw",
+ "refs": [
+  "krabby",
+  "kingler",
+  "corphish",
+  "anorith"
+ ]
+}

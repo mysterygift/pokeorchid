@@ -1,0 +1,16 @@
+{
+ "name": "Mayfleye",
+ "frontPicSize": [
+  48,
+  48
+ ],
+ "frontPicYOffset": 8,
+ "backPicSize": [
+  56,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 10,
+ "iconPalIndex": 0,
+ "footprint": "none"
+}

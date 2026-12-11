@@ -1,0 +1,141 @@
+{
+ "name": "Kelawais",
+ "category": "Icicle Bat",
+ "types": [
+  "ICE",
+  "FLYING"
+ ],
+ "abilities": [
+  "ICE_BODY",
+  "INNER_FOCUS",
+  "INFILTRATOR"
+ ],
+ "stats": {
+  "hp": 70,
+  "atk": 60,
+  "def": 60,
+  "spa": 95,
+  "spd": 75,
+  "spe": 115
+ },
+ "chain": 1,
+ "stage": 0,
+ "catchRate": 75,
+ "expYield": 166,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "FLYING",
+  "FLYING"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 9,
+ "weight": 140,
+ "bodyColor": "BLUE",
+ "dex": "It roosts in Frigo Cave with its wings\nwrapped tight. Icicles grow from their\nedges overnight, and it shakes them loose\non anything that disturbs its sleep.",
+ "biome": "icy mountain",
+ "maps": [
+  "FrigoCave",
+  "Route409"
+ ],
+ "levels": [
+  61,
+  65
+ ],
+ "role": "night/cave fast special attacker; Ice/Flying bat for Frigo Cave and Route 409 night",
+ "frontAnim": "ANIM_V_SLIDE_WOBBLE",
+ "backAnim": "BACK_ANIM_CONCAVE_ARC_SMALL",
+ "levelUp": [
+  [
+   1,
+   "LEECH_LIFE"
+  ],
+  [
+   1,
+   "POWDER_SNOW"
+  ],
+  [
+   1,
+   "SUPERSONIC"
+  ],
+  [
+   5,
+   "ASTONISH"
+  ],
+  [
+   10,
+   "GUST"
+  ],
+  [
+   15,
+   "ICE_SHARD"
+  ],
+  [
+   20,
+   "BITE"
+  ],
+  [
+   25,
+   "ICY_WIND"
+  ],
+  [
+   30,
+   "AIR_CUTTER"
+  ],
+  [
+   35,
+   "ICE_FANG"
+  ],
+  [
+   40,
+   "HAZE"
+  ],
+  [
+   45,
+   "AIR_SLASH"
+  ],
+  [
+   50,
+   "ICE_BEAM"
+  ],
+  [
+   55,
+   "ROOST"
+  ],
+  [
+   60,
+   "HURRICANE"
+  ],
+  [
+   65,
+   "BLIZZARD"
+  ]
+ ],
+ "eggMoves": [
+  "ICICLE_SPEAR",
+  "TAILWIND",
+  "MEAN_LOOK",
+  "WHIRLWIND",
+  "FREEZE_DRY"
+ ],
+ "cry": "CRY_GOLBAT",
+ "frontPicSize": [
+  64,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 8,
+ "iconPalIndex": 2,
+ "footprint": "none",
+ "refs": [
+  "zubat",
+  "golbat",
+  "crobat",
+  "gligar"
+ ]
+}

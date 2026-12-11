@@ -1,0 +1,128 @@
+{
+ "name": "Biawet",
+ "category": "Drain Lizard",
+ "types": [
+  "WATER",
+  "DARK"
+ ],
+ "abilities": [
+  "SWIFT_SWIM",
+  "STAKEOUT",
+  "STRONG_JAW"
+ ],
+ "stats": {
+  "hp": 50,
+  "atk": 62,
+  "def": 45,
+  "spa": 35,
+  "spd": 40,
+  "spe": 58
+ },
+ "chain": 2,
+ "stage": 0,
+ "evolves": {
+  "to": "Biawrath",
+  "level": 22
+ },
+ "catchRate": 190,
+ "expYield": 58,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "WATER_1",
+  "MONSTER"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 5,
+ "weight": 62,
+ "bodyColor": "GREEN",
+ "dex": "It noses through the storm drains under\nTosa Port station for dropped food. When\nmonsoon rain floods the tunnels, it swims\nthe rails, steering with its flat tail.",
+ "biome": "city",
+ "maps": [
+  "RailwayTunnels"
+ ],
+ "levels": [
+  5,
+  9
+ ],
+ "role": "early Water/Dark tunnel filler; physical biter, evolves at 22 into a Route 306 bruiser",
+ "frontAnim": "ANIM_V_SQUISH_AND_BOUNCE",
+ "backAnim": "BACK_ANIM_V_SHAKE",
+ "levelUp": [
+  [
+   1,
+   "TACKLE"
+  ],
+  [
+   1,
+   "LEER"
+  ],
+  [
+   4,
+   "WATER_GUN"
+  ],
+  [
+   7,
+   "BITE"
+  ],
+  [
+   11,
+   "MUD_SLAP"
+  ],
+  [
+   15,
+   "AQUA_JET"
+  ],
+  [
+   19,
+   "SWAGGER"
+  ],
+  [
+   23,
+   "AQUA_TAIL"
+  ],
+  [
+   27,
+   "CRUNCH"
+  ],
+  [
+   31,
+   "SUCKER_PUNCH"
+  ],
+  [
+   36,
+   "LIQUIDATION"
+  ],
+  [
+   41,
+   "THRASH"
+  ]
+ ],
+ "eggMoves": [
+  "POISON_FANG",
+  "DIG",
+  "BEAT_UP",
+  "FLAIL",
+  "AQUA_RING"
+ ],
+ "cry": "CRY_TOTODILE",
+ "frontPicSize": [
+  64,
+  40
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  56,
+  48
+ ],
+ "backPicYOffset": 5,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 0,
+ "footprint": "claw",
+ "refs": [
+  "treecko",
+  "charmander",
+  "kecleon",
+  "totodile"
+ ]
+}

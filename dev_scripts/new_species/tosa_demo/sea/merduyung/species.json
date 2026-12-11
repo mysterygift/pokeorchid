@@ -1,0 +1,137 @@
+{
+ "name": "Merduyung",
+ "category": "Sea Siren",
+ "types": [
+  "WATER",
+  "FAIRY"
+ ],
+ "abilities": [
+  "THICK_FAT",
+  "HYDRATION",
+  "HEALER"
+ ],
+ "stats": {
+  "hp": 105,
+  "atk": 55,
+  "def": 75,
+  "spa": 85,
+  "spd": 100,
+  "spe": 50
+ },
+ "chain": 2,
+ "stage": 1,
+ "evolves": null,
+ "catchRate": 75,
+ "expYield": 168,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "WATER_1",
+  "FIELD"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 26,
+ "weight": 3150,
+ "bodyColor": "PURPLE",
+ "dex": "Sailors who glimpsed it combing its long\nseagrass hair told of mermaids. It sings\nto calm storms, and fishermen at kelongs\nleave out sea lettuce in thanks.",
+ "biome": "sea",
+ "maps": [],
+ "levels": null,
+ "time": "n/a (evolution only)",
+ "role": "evolution only (Moolaut Lv 36); slow HP/SpD wall with Moonblast, Heal Pulse and Wish",
+ "frontAnim": "ANIM_V_STRETCH",
+ "backAnim": "BACK_ANIM_CONCAVE_ARC_SMALL",
+ "levelUp": [
+  [
+   1,
+   "SING"
+  ],
+  [
+   1,
+   "GROWL"
+  ],
+  [
+   1,
+   "WATER_GUN"
+  ],
+  [
+   5,
+   "DISARMING_VOICE"
+  ],
+  [
+   9,
+   "AQUA_RING"
+  ],
+  [
+   13,
+   "YAWN"
+  ],
+  [
+   17,
+   "BUBBLE_BEAM"
+  ],
+  [
+   21,
+   "DRAINING_KISS"
+  ],
+  [
+   25,
+   "BODY_SLAM"
+  ],
+  [
+   29,
+   "CHARM"
+  ],
+  [
+   33,
+   "AQUA_TAIL"
+  ],
+  [
+   36,
+   "MOONLIGHT"
+  ],
+  [
+   40,
+   "REST"
+  ],
+  [
+   45,
+   "MOONBLAST"
+  ],
+  [
+   50,
+   "HEAL_PULSE"
+  ],
+  [
+   56,
+   "HYDRO_PUMP"
+  ]
+ ],
+ "eggMoves": [
+  "BELLY_DRUM",
+  "LIFE_DEW",
+  "STOCKPILE",
+  "SWALLOW",
+  "WISH"
+ ],
+ "cry": "CRY_DEWGONG",
+ "frontPicSize": [
+  56,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 6,
+ "iconPalIndex": 5,
+ "footprint": "none",
+ "refs": [
+  "dewgong",
+  "sealeo",
+  "walrein",
+  "lapras"
+ ]
+}

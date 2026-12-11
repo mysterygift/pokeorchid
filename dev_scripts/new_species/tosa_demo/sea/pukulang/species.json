@@ -1,0 +1,135 @@
+{
+ "name": "Pukulang",
+ "category": "Boxer Prawn",
+ "types": [
+  "WATER",
+  "FIGHTING"
+ ],
+ "abilities": [
+  "IRON_FIST",
+  "SHELL_ARMOR",
+  "ANTICIPATION"
+ ],
+ "stats": {
+  "hp": 65,
+  "atk": 125,
+  "def": 70,
+  "spa": 40,
+  "spd": 55,
+  "spe": 95
+ },
+ "chain": 1,
+ "stage": 0,
+ "evolves": null,
+ "catchRate": 60,
+ "expYield": 158,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "WATER_3",
+  "WATER_3"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 6,
+ "weight": 145,
+ "bodyColor": "GREEN",
+ "dex": "Its clubs strike so fast that the water\naround them boils. Divers on the Corral\nreef have watched one punch through the\nglass float of a kelong net.",
+ "biome": "sea",
+ "maps": [
+  "CorralCity",
+  "Route313"
+ ],
+ "levels": [
+  28,
+  36
+ ],
+ "time": "day (hides in its burrow at night)",
+ "role": "reef glass cannon; Water/Fighting physical sweeper (Iron Fist punches)",
+ "frontAnim": "ANIM_H_SHAKE",
+ "backAnim": "BACK_ANIM_JOLT_RIGHT",
+ "levelUp": [
+  [
+   1,
+   "MACH_PUNCH"
+  ],
+  [
+   1,
+   "LEER"
+  ],
+  [
+   1,
+   "BUBBLE"
+  ],
+  [
+   6,
+   "AQUA_JET"
+  ],
+  [
+   11,
+   "DETECT"
+  ],
+  [
+   16,
+   "POWER_UP_PUNCH"
+  ],
+  [
+   21,
+   "BRICK_BREAK"
+  ],
+  [
+   26,
+   "SCREECH"
+  ],
+  [
+   31,
+   "CRABHAMMER"
+  ],
+  [
+   36,
+   "DRAIN_PUNCH"
+  ],
+  [
+   41,
+   "BULK_UP"
+  ],
+  [
+   46,
+   "LIQUIDATION"
+  ],
+  [
+   51,
+   "CLOSE_COMBAT"
+  ],
+  [
+   56,
+   "FOCUS_PUNCH"
+  ]
+ ],
+ "eggMoves": [
+  "ICE_PUNCH",
+  "COUNTER",
+  "RAPID_SPIN",
+  "VACUUM_WAVE",
+  "METEOR_MASH"
+ ],
+ "cry": "CRY_CORPHISH",
+ "frontPicSize": [
+  56,
+  64
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  64
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 0,
+ "footprint": "claw",
+ "refs": [
+  "kingler",
+  "crawdaunt",
+  "armaldo",
+  "kabutops"
+ ]
+}

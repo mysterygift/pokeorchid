@@ -1,0 +1,135 @@
+{
+ "name": "Aiskid",
+ "category": "Snow Kid",
+ "types": [
+  "ICE"
+ ],
+ "abilities": [
+  "SLUSH_RUSH",
+  "FLUFFY",
+  "RECKLESS"
+ ],
+ "stats": {
+  "hp": 55,
+  "atk": 65,
+  "def": 45,
+  "spa": 30,
+  "spd": 40,
+  "spe": 60
+ },
+ "chain": 2,
+ "stage": 0,
+ "evolves": {
+  "to": "Glacibex",
+  "item": "ICE_STONE"
+ },
+ "catchRate": 120,
+ "expYield": 62,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "FIELD",
+  "FIELD"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 6,
+ "weight": 180,
+ "bodyColor": "WHITE",
+ "dex": "Its wool traps so much air that it can nap\nin a snowdrift. Herders on Route 408 say a\nkid that butts your boots has chosen you\nas its climbing partner.",
+ "biome": "icy mountain",
+ "maps": [
+  "Route408"
+ ],
+ "levels": [
+  58,
+  61
+ ],
+ "role": "rare Route 408 day filler; cute Ice basic of a physical Ice/Fighting line",
+ "frontAnim": "ANIM_V_SQUISH_AND_BOUNCE",
+ "backAnim": "BACK_ANIM_V_SHAKE",
+ "levelUp": [
+  [
+   1,
+   "TACKLE"
+  ],
+  [
+   1,
+   "POWDER_SNOW"
+  ],
+  [
+   4,
+   "TAIL_WHIP"
+  ],
+  [
+   8,
+   "DOUBLE_KICK"
+  ],
+  [
+   12,
+   "ICE_SHARD"
+  ],
+  [
+   16,
+   "HEADBUTT"
+  ],
+  [
+   20,
+   "COTTON_GUARD"
+  ],
+  [
+   25,
+   "ICY_WIND"
+  ],
+  [
+   30,
+   "ZEN_HEADBUTT"
+  ],
+  [
+   35,
+   "ICE_FANG"
+  ],
+  [
+   40,
+   "TAKE_DOWN"
+  ],
+  [
+   45,
+   "HIGH_HORSEPOWER"
+  ],
+  [
+   50,
+   "ICICLE_CRASH"
+  ],
+  [
+   55,
+   "DOUBLE_EDGE"
+  ]
+ ],
+ "eggMoves": [
+  "HIGH_JUMP_KICK",
+  "ROCK_CLIMB",
+  "FAKE_TEARS",
+  "STOMP",
+  "SHEER_COLD"
+ ],
+ "cry": "CRY_MAREEP",
+ "frontPicSize": [
+  40,
+  40
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  48,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 3,
+ "footprint": "hoof",
+ "refs": [
+  "mareep",
+  "ponyta",
+  "stantler",
+  "swinub"
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "name": "Chopeck",
+ "category": "Hawker",
+ "types": [
+  "NORMAL",
+  "FLYING"
+ ],
+ "abilities": [
+  "PICKUP",
+  "PICKPOCKET",
+  "SCRAPPY"
+ ],
+ "stats": {
+  "hp": 70,
+  "atk": 88,
+  "def": 58,
+  "spa": 52,
+  "spd": 60,
+  "spe": 107
+ },
+ "chain": 1,
+ "stage": 0,
+ "catchRate": 120,
+ "expYield": 152,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "FLYING",
+  "FLYING"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 15,
+ "height": 4,
+ "weight": 28,
+ "bodyColor": "BROWN",
+ "dex": "It saves a hawker table by dropping a\ntissue packet on it, then steals food\nfrom anyone who sits there. It mimics\nhawkers' calls to lure diners away.",
+ "biome": "city",
+ "maps": [
+  "Route306"
+ ],
+ "levels": [
+  24,
+  28
+ ],
+ "role": "Route 306 day flyer: fast physical attacker and item thief (Pickpocket / Covet)",
+ "frontAnim": "ANIM_V_STRETCH",
+ "backAnim": "BACK_ANIM_DIP_RIGHT_SIDE",
+ "levelUp": [
+  [
+   1,
+   "PECK"
+  ],
+  [
+   1,
+   "GROWL"
+  ],
+  [
+   1,
+   "MIMIC"
+  ],
+  [
+   6,
+   "QUICK_ATTACK"
+  ],
+  [
+   10,
+   "PLUCK"
+  ],
+  [
+   14,
+   "COVET"
+  ],
+  [
+   18,
+   "ROUND"
+  ],
+  [
+   22,
+   "FAKE_OUT"
+  ],
+  [
+   26,
+   "AERIAL_ACE"
+  ],
+  [
+   30,
+   "SWAGGER"
+  ],
+  [
+   34,
+   "KNOCK_OFF"
+  ],
+  [
+   38,
+   "HYPER_VOICE"
+  ],
+  [
+   42,
+   "FEATHER_DANCE"
+  ],
+  [
+   47,
+   "BRAVE_BIRD"
+  ]
+ ],
+ "eggMoves": [
+  "UPROAR",
+  "ROOST",
+  "PURSUIT",
+  "ECHOED_VOICE",
+  "TICKLE"
+ ],
+ "cry": "CRY_CHATOT",
+ "frontPicSize": [
+  48,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  56,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 2,
+ "footprint": "claw",
+ "refs": [
+  "murkrow",
+  "swellow",
+  "doduo",
+  "pidgeotto"
+ ]
+}

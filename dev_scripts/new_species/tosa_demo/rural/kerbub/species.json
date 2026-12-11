@@ -1,0 +1,137 @@
+{
+ "name": "Kerbub",
+ "category": "Mud Calf",
+ "types": [
+  "NORMAL",
+  "GROUND"
+ ],
+ "abilities": [
+  "THICK_FAT",
+  "SAP_SIPPER",
+  "STAMINA"
+ ],
+ "stats": {
+  "hp": 62,
+  "atk": 62,
+  "def": 58,
+  "spa": 30,
+  "spd": 45,
+  "spe": 35
+ },
+ "chain": 2,
+ "stage": 0,
+ "evolves": {
+  "to": "Sawahorn",
+  "level": 22
+ },
+ "catchRate": 190,
+ "expYield": 59,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "FIELD",
+  "FIELD"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 5,
+ "weight": 380,
+ "bodyColor": "GRAY",
+ "dex": "It rolls in paddy mud until only its horns\nshow. Kampung children ride the gentle\ncalves to school along the field bunds.\nIt bawls if left out of a mud bath.",
+ "biome": "rural",
+ "maps": [
+  "Route311_East"
+ ],
+ "levels": [
+  3,
+  6
+ ],
+ "role": "early bulky Normal/Ground filler; slow, hits hard (Phanpy/Tepig-like spread)",
+ "frontAnim": "ANIM_V_SQUISH_AND_BOUNCE",
+ "backAnim": "BACK_ANIM_V_SHAKE",
+ "levelUp": [
+  [
+   1,
+   "TACKLE"
+  ],
+  [
+   1,
+   "GROWL"
+  ],
+  [
+   4,
+   "MUD_SLAP"
+  ],
+  [
+   7,
+   "DEFENSE_CURL"
+  ],
+  [
+   10,
+   "ROLLOUT"
+  ],
+  [
+   13,
+   "HEADBUTT"
+  ],
+  [
+   16,
+   "MUD_SHOT"
+  ],
+  [
+   19,
+   "WORK_UP"
+  ],
+  [
+   22,
+   "BULLDOZE"
+  ],
+  [
+   25,
+   "TAKE_DOWN"
+  ],
+  [
+   29,
+   "REST"
+  ],
+  [
+   33,
+   "HORN_LEECH"
+  ],
+  [
+   37,
+   "DOUBLE_EDGE"
+  ],
+  [
+   41,
+   "EARTHQUAKE"
+  ]
+ ],
+ "eggMoves": [
+  "SLACK_OFF",
+  "HORN_ATTACK",
+  "BODY_SLAM",
+  "MUD_SPORT",
+  "ENDURE"
+ ],
+ "cry": "CRY_MILTANK",
+ "frontPicSize": [
+  48,
+  40
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  48,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 3,
+ "footprint": "hoof",
+ "refs": [
+  "tauros",
+  "miltank",
+  "mareep",
+  "stantler",
+  "ponyta"
+ ]
+}

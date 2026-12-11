@@ -1,0 +1,132 @@
+{
+ "name": "Biawrath",
+ "category": "Drain Lizard",
+ "types": [
+  "WATER",
+  "DARK"
+ ],
+ "abilities": [
+  "SWIFT_SWIM",
+  "STAKEOUT",
+  "STRONG_JAW"
+ ],
+ "stats": {
+  "hp": 82,
+  "atk": 105,
+  "def": 72,
+  "spa": 50,
+  "spd": 62,
+  "spe": 89
+ },
+ "chain": 2,
+ "stage": 1,
+ "catchRate": 75,
+ "expYield": 165,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "WATER_1",
+  "MONSTER"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 18,
+ "weight": 680,
+ "bodyColor": "GREEN",
+ "dex": "It rears up on its hind legs and tail and\npuffs out its throat to stare down a foe.\nGround crews at Changu Airport halt the\nplanes when one suns itself on the tarmac.",
+ "biome": "city",
+ "maps": [
+  "Route306"
+ ],
+ "levels": [
+  24,
+  28
+ ],
+ "role": "Route 306 night bruiser: Atk/Spe physical attacker, Stakeout revenge killer",
+ "frontAnim": "ANIM_GROW_VIBRATE",
+ "backAnim": "BACK_ANIM_JOLT_RIGHT",
+ "levelUp": [
+  [
+   1,
+   "TACKLE"
+  ],
+  [
+   1,
+   "LEER"
+  ],
+  [
+   1,
+   "WATER_GUN"
+  ],
+  [
+   1,
+   "BITE"
+  ],
+  [
+   11,
+   "MUD_SLAP"
+  ],
+  [
+   15,
+   "AQUA_JET"
+  ],
+  [
+   19,
+   "SWAGGER"
+  ],
+  [
+   22,
+   "SLAM"
+  ],
+  [
+   24,
+   "AQUA_TAIL"
+  ],
+  [
+   29,
+   "CRUNCH"
+  ],
+  [
+   34,
+   "SUCKER_PUNCH"
+  ],
+  [
+   39,
+   "LIQUIDATION"
+  ],
+  [
+   44,
+   "BULK_UP"
+  ],
+  [
+   50,
+   "THRASH"
+  ]
+ ],
+ "eggMoves": [
+  "POISON_FANG",
+  "DIG",
+  "BEAT_UP",
+  "FLAIL",
+  "AQUA_RING"
+ ],
+ "cry": "CRY_FERALIGATR",
+ "frontPicSize": [
+  64,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 0,
+ "footprint": "claw",
+ "refs": [
+  "croconaw",
+  "feraligatr",
+  "nidoking",
+  "grovyle"
+ ]
+}

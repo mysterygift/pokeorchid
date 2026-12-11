@@ -1,0 +1,139 @@
+{
+ "name": "Moolaut",
+ "category": "Sea Cow",
+ "types": [
+  "WATER",
+  "FAIRY"
+ ],
+ "abilities": [
+  "THICK_FAT",
+  "HYDRATION",
+  "HEALER"
+ ],
+ "stats": {
+  "hp": 75,
+  "atk": 40,
+  "def": 50,
+  "spa": 50,
+  "spd": 60,
+  "spe": 30
+ },
+ "chain": 2,
+ "stage": 0,
+ "evolves": {
+  "to": "Merduyung",
+  "level": 36
+ },
+ "catchRate": 190,
+ "expYield": 61,
+ "growthRate": "MEDIUM_FAST",
+ "eggGroups": [
+  "WATER_1",
+  "FIELD"
+ ],
+ "genderFemale": 50,
+ "eggCycles": 20,
+ "height": 9,
+ "weight": 820,
+ "bodyColor": "PURPLE",
+ "dex": "It grazes the seagrass meadows off\nWavebreak. A sprig of seagrass takes root\non its head, and mothers feed their calves\nthe tender shoots from their own tufts.",
+ "biome": "sea",
+ "maps": [
+  "WavebreakTown",
+  "Route312",
+  "Route313"
+ ],
+ "levels": [
+  24,
+  34
+ ],
+ "time": "day and night (more common by day, grazing)",
+ "role": "mid-late surf filler; slow HP/SpD support, Water/Fairy fills a gap in the sea tables",
+ "frontAnim": "ANIM_V_SQUISH_AND_BOUNCE",
+ "backAnim": "BACK_ANIM_V_SHAKE",
+ "levelUp": [
+  [
+   1,
+   "TACKLE"
+  ],
+  [
+   1,
+   "GROWL"
+  ],
+  [
+   1,
+   "WATER_GUN"
+  ],
+  [
+   5,
+   "DISARMING_VOICE"
+  ],
+  [
+   9,
+   "AQUA_RING"
+  ],
+  [
+   13,
+   "YAWN"
+  ],
+  [
+   17,
+   "BUBBLE_BEAM"
+  ],
+  [
+   21,
+   "DRAINING_KISS"
+  ],
+  [
+   25,
+   "BODY_SLAM"
+  ],
+  [
+   29,
+   "CHARM"
+  ],
+  [
+   33,
+   "AQUA_TAIL"
+  ],
+  [
+   37,
+   "REST"
+  ],
+  [
+   41,
+   "MOONBLAST"
+  ],
+  [
+   45,
+   "HEAL_PULSE"
+  ]
+ ],
+ "eggMoves": [
+  "BELLY_DRUM",
+  "SING",
+  "LIFE_DEW",
+  "STOCKPILE",
+  "SWALLOW"
+ ],
+ "cry": "CRY_SPHEAL",
+ "frontPicSize": [
+  56,
+  40
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 8,
+ "iconPalIndex": 5,
+ "footprint": "none",
+ "refs": [
+  "seel",
+  "spheal",
+  "wailmer",
+  "lapras"
+ ]
+}
