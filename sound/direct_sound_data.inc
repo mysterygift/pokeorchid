@@ -8769,6 +8769,12 @@ Cry_Laomeow::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/laomeow.bin"
 .endif
+
+	.align 2
+Cry_Mayfleye::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mayfleye.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

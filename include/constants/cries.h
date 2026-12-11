@@ -2561,6 +2561,7 @@ enum PokemonCry
     CRY_TORPESQUID,
     CRY_PURRCHI,
     CRY_LAOMEOW,
+    CRY_MAYFLEYE,
     CRY_COUNT,
 };
 

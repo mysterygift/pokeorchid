@@ -1139,12 +1139,14 @@ enum NationalDexOrder
     NATIONAL_DEX_VULPIX_DELTA,
     NATIONAL_DEX_NINETALES_DELTA,
     // end Delta species
+    // Orchid species added after the Deltas (keeps every existing dex flag in place)
+    NATIONAL_DEX_MAYFLEYE,
 };
 
 #define JOHTO_DEX_COUNT     NATIONAL_DEX_CELEBI
 
 #if P_GEN_9_POKEMON == TRUE
-    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_NINETALES_DELTA
+    #define NATIONAL_DEX_COUNT  NATIONAL_DEX_MAYFLEYE
 #elif P_GEN_9_CROSS_EVOS == TRUE
     #define NATIONAL_DEX_COUNT  NATIONAL_DEX_HYDRAPPLE
 #elif P_PALDEAN_FORMS == TRUE
@@ -1410,6 +1412,7 @@ enum NationalDexOrder
     F(TORPESQUID) \
     F(PURRCHI) \
     F(LAOMEOW) \
+    F(MAYFLEYE) \
     /* Delta species (gen_delta.py) */ \
     F(STANTLER_DELTA) \
     F(RALTS_DELTA) \

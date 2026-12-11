@@ -27752,3 +27752,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Laomeow[] = INCBIN_U8("graphics/pokemon/laomeow/footprint.1bpp");
 #endif //P_FOOTPRINTS
 
+    const u32 gMonFrontPic_Mayfleye[] = INCGFX_U32("graphics/pokemon/mayfleye/front.png", ".4bpp.smol");
+    const u32 gMonBackPic_Mayfleye[] = INCGFX_U32("graphics/pokemon/mayfleye/back.png", ".4bpp.smol");
+    const u16 gMonPalette_Mayfleye[] = INCGFX_U16("graphics/pokemon/mayfleye/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_Mayfleye[] = INCGFX_U16("graphics/pokemon/mayfleye/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Mayfleye[] = INCGFX_U8("graphics/pokemon/mayfleye/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Mayfleye[] = INCGFX_U8("graphics/pokemon/mayfleye/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
