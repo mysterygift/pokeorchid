@@ -18,7 +18,7 @@ Writes
     src/data/train_stations.h               station table
     data/maps/<map>/{map.json,scripts.pory}, data/maps/map_groups.json, data/event_scripts.s includes
     data/layouts/<layout>/{map.bin,border.bin}, data/layouts/layouts.json
-    data/layouts/TosaPort_BrendansHouse_2F  West (purple) wall, gTileset_UrbanPlatform
+    data/layouts/TosaPort_StationPlatform  West (purple) wall, gTileset_UrbanPlatform
     dev_scripts/train_ui/network.json       station map network (then run export_station_map.py)
 
 usage: python3 dev_scripts/train_ui/tosa_stations.py
@@ -170,7 +170,7 @@ def exterior_blocks():
 
 def concourse_blocks():
     w, h = 14, 11
-    g = read_bin(P("data", "layouts", "TosaPort_BrendansHouse_1F", "map.bin"))
+    g = read_bin(P("data", "layouts", "TosaPort_Station", "map.bin"))
     for x in (5, 6):                                       # wall up the rear arch (Tosa Port only)
         g[0 * w + x], g[1 * w + x] = g[0 * w + 4], g[1 * w + 4]
     return w, h, g
@@ -179,7 +179,7 @@ def concourse_blocks():
 def platform_blocks(lines, src=None):
     """Tosa Port platform with rows 0-3 (shell) recoloured; interchanges split the wall per line."""
     w, h = 20, 12
-    g = src or read_bin(P("data", "layouts", "TosaPort_BrendansHouse_2F", "map.bin"))
+    g = src or read_bin(P("data", "layouts", "TosaPort_StationPlatform", "map.bin"))
     n = len(lines)
     for y in range(4):
         for x in range(w):
@@ -287,8 +287,8 @@ def main():
     lj = json.load(open(layouts_path), object_pairs_hook=OrderedDict)
     layouts = OrderedDict((l["id"], l) for l in lj["layouts"])
     border_ext = [0x1D4, 0x1D5, 0x1DC, 0x1DD]          # gTileset_General tree block (Tosa Port's border is sea)
-    border_int = read_bin(P("data", "layouts", "TosaPort_BrendansHouse_1F", "border.bin"))
-    border_plat = read_bin(P("data", "layouts", "TosaPort_BrendansHouse_2F", "border.bin"))
+    border_int = read_bin(P("data", "layouts", "TosaPort_Station", "border.bin"))
+    border_plat = read_bin(P("data", "layouts", "TosaPort_StationPlatform", "border.bin"))
 
     def put_layout(lid, name, folder, w, h, g, border, primary, secondary):
         assert len(g) == w * h
@@ -311,12 +311,12 @@ def main():
         put_layout(lid, folder, folder, w, h, g, border_plat, "gTileset_Building", "gTileset_UrbanPlatform")
         plat_layout[tag] = lid
     # Tosa Port platform: West wall, platform tileset
-    tp = P("data", "layouts", "TosaPort_BrendansHouse_2F", "map.bin")
+    tp = P("data", "layouts", "TosaPort_StationPlatform", "map.bin")
     w, h, g = platform_blocks(STATIONS[0][4], read_bin(tp))
     write_bin(tp, g)
-    layouts["LAYOUT_TOSA_PORT_BRENDANS_HOUSE_2F"]["secondary_tileset"] = "gTileset_UrbanPlatform"
+    layouts["LAYOUT_TOSA_PORT_STATION_PLATFORM"]["secondary_tileset"] = "gTileset_UrbanPlatform"
 
-    maps, group = {"TOSA_PORT": "MAP_TOSA_PORT_BRENDANS_HOUSE_2F"}, []
+    maps, group = {"TOSA_PORT": "MAP_TOSA_PORT_STATION_PLATFORM"}, []
     for key, name, prefix, mapsec, lines, vflag, music, mtype in STATIONS[1:]:
         ext, conc, plat = prefix, prefix + "_Station", prefix + "_StationPlatform"
         if not os.path.exists(P("data", "maps", ext, "map.json")):

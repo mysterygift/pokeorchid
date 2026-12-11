@@ -642,7 +642,7 @@ def paint_test_layout(labels, brick=False):
 # ------------------------------------------------------------------ Tosa Port station layouts
 WALK, BLOCK = 0x3000, 0x0400        # walkable: elevation 3; blocked: collision 1
 
-# Tosa Port gatehouse (LAYOUT_TOSA_PORT_BRENDANS_HOUSE_1F), 14x11. One character per tile.
+# Tosa Port gatehouse (LAYOUT_TOSA_PORT_STATION), 14x11. One character per tile.
 # Floored with platform paving throughout. Paid area at the back left (x 0-3 rows 2-5) behind a
 # north-south gate line at
 # x 4 and a glass fence along row 6; a 2F-style DOWN escalator on the left wall (x 0-1, rows 3-5,
@@ -706,18 +706,18 @@ def paint_gatehouse(labels):
                 if name + "_A" in labels:              # floor prop: pick the paving parity of this row
                     name += "_B" if y % 2 else "_A"
                 grid.append(mid(labels, name) | (WALK if walk else BLOCK))
-    write_layout("TosaPort_BrendansHouse_1F", grid, 14, 11, labels)
+    write_layout("TosaPort_Station", grid, 14, 11, labels)
 
 
 def paint_tosa_port_platform(labels):
-    """LAYOUT_TOSA_PORT_BRENDANS_HOUSE_2F: the test platform with only the UP escalator (x 0-1,
+    """LAYOUT_TOSA_PORT_STATION_PLATFORM: the test platform with only the UP escalator (x 0-1,
     rows 6-8, warp tile (1,7)); the down escalator's rows become paving."""
     W, H = 20, 12
     grid = list(struct.unpack(f"<{W * H}H", open(os.path.join(LAYOUT_DIR, "map.bin"), "rb").read()))
     for y in range(ESC_DOWN_TOP, ESC_DOWN_TOP + 3):
         for x in range(3):
             grid[y * W + x] = paving_id(labels, y) | WALK
-    write_layout("TosaPort_BrendansHouse_2F", grid, W, H, labels)
+    write_layout("TosaPort_StationPlatform", grid, W, H, labels)
 
 
 # ------------------------------------------------------------------ previews
@@ -841,7 +841,7 @@ def main(argv):
     if "--paint-tosa-port" in argv:
         paint_gatehouse(labels)
         paint_tosa_port_platform(labels)
-        print("painted LAYOUT_TOSA_PORT_BRENDANS_HOUSE_1F (gatehouse) and _2F (platform)")
+        print("painted LAYOUT_TOSA_PORT_STATION (gatehouse) and _2F (platform)")
     if "--previews" in argv:
         os.makedirs(OUT, exist_ok=True)
         sheet(metatiles, labels).save(os.path.join(OUT, "metatile_sheet_3x.png"))

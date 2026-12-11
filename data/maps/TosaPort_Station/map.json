@@ -1,7 +1,7 @@
 {
-  "id": "MAP_TOSA_PORT_BRENDANS_HOUSE_1F",
-  "name": "TosaPort_BrendansHouse_1F",
-  "layout": "LAYOUT_TOSA_PORT_BRENDANS_HOUSE_1F",
+  "id": "MAP_TOSA_PORT_STATION",
+  "name": "TosaPort_Station",
+  "layout": "LAYOUT_TOSA_PORT_STATION",
   "music": "MUS_EVOLUTION",
   "region_map_section": "MAPSEC_TOSA_PORT",
   "requires_flash": false,
@@ -120,7 +120,7 @@
       "x": 1,
       "y": 4,
       "elevation": 4,
-      "dest_map": "MAP_TOSA_PORT_BRENDANS_HOUSE_2F",
+      "dest_map": "MAP_TOSA_PORT_STATION_PLATFORM",
       "dest_warp_id": "0"
     },
     {

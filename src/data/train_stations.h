@@ -28,8 +28,8 @@ static const struct TrainStation sTrainStations[TRAIN_STATION_COUNT] =
     [TRAIN_STATION_TOSA_PORT] =
     {
         .name = sStationName_TosaPort,
-        .mapGroup = MAP_GROUP(MAP_TOSA_PORT_BRENDANS_HOUSE_2F),
-        .mapNum = MAP_NUM(MAP_TOSA_PORT_BRENDANS_HOUSE_2F),
+        .mapGroup = MAP_GROUP(MAP_TOSA_PORT_STATION_PLATFORM),
+        .mapNum = MAP_NUM(MAP_TOSA_PORT_STATION_PLATFORM),
         .trackX = 9,
         .trackY = 4,
         .visitedFlag = FLAG_VISITED_TOSA_PORT,

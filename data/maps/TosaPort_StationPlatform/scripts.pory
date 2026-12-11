@@ -1,4 +1,4 @@
-mapscripts TosaPort_BrendansHouse_2F_MapScripts {}
+mapscripts TosaPort_StationPlatform_MapScripts {}
 
 // Tosa Port station platform (under the gatehouse). Layout painted by
 // dev_scripts/station_tileset/export_tileset.py --paint-tosa-port.
