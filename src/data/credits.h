@@ -52,6 +52,7 @@ enum
     PAGE_BRAILLE_CODE_CHECK_1,
     PAGE_BRAILLE_CODE_CHECK_2,
     PAGE_SPECIAL_THANKS_5,
+    PAGE_SPECIAL_THANKS_6,
     PAGE_TASK_MANAGERS,
     PAGE_PRODUCERS,
     PAGE_EXECUTIVE_DIRECTOR,
@@ -220,6 +221,8 @@ static const u8 sCreditsText_RoyalNewZealandFederationBlind[] = _("Royal New Zea
 static const u8 sCreditsText_MotoyasuTojima[]                 = _("Motoyasu Tojima");
 static const u8 sCreditsText_NicolaPrattBarlow[]              = _("Nicola Pratt-Barlow");
 static const u8 sCreditsText_ShellieDow[]                     = _("Shellie Dow");
+static const u8 sCreditsText_Ekat99[]                         = _("ekat99");
+static const u8 sCreditsText_JTreecko252[]                    = _("J-Treecko252");
 static const u8 sCreditsText_ErikJohnson[]                    = _("Erik Johnson");
 static const struct CreditsEntry sCreditsEntry_EmptyString                      = { 0, FALSE, sCreditsText_EmptyString};
 static const struct CreditsEntry sCreditsEntry_PkmnEmeraldVersion               = { 7,  TRUE, sCreditsText_PkmnEmeraldVersion};
@@ -379,6 +382,8 @@ static const struct CreditsEntry sCreditsEntry_RoyalNewZealandFederationBlind   
 static const struct CreditsEntry sCreditsEntry_MotoyasuTojima                   = { 0, FALSE, sCreditsText_MotoyasuTojima};
 static const struct CreditsEntry sCreditsEntry_NicolaPrattBarlow                = { 0, FALSE, sCreditsText_NicolaPrattBarlow};
 static const struct CreditsEntry sCreditsEntry_ShellieDow                       = { 0, FALSE, sCreditsText_ShellieDow};
+static const struct CreditsEntry sCreditsEntry_Ekat99                           = { 0, FALSE, sCreditsText_Ekat99};
+static const struct CreditsEntry sCreditsEntry_JTreecko252                      = { 0, FALSE, sCreditsText_JTreecko252};
 static const struct CreditsEntry sCreditsEntry_ErikJohnson                      = { 0, FALSE, sCreditsText_ErikJohnson};
 
 #define _ &sCreditsEntry_EmptyString
@@ -747,6 +752,13 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_MotoyasuTojima,
         &sCreditsEntry_NicolaPrattBarlow,
         &sCreditsEntry_ShellieDow,
+    },
+    [PAGE_SPECIAL_THANKS_6] = {
+        _,
+        &sCreditsEntry_SpecialThanks,
+        &sCreditsEntry_Ekat99,
+        &sCreditsEntry_JTreecko252,
+        _,
     },
     [PAGE_TASK_MANAGERS] = {
         _,
