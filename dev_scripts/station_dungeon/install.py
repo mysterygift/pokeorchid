@@ -2,10 +2,11 @@
 """
 Install the approved underground station dungeon tiles into gTileset_UrbanPlatform.
 
-Approved art (rounds 1-8): option A throughout (poured concrete panels, slab floor, lattice
+Approved art (rounds 1-9): option A throughout (poured concrete panels, slab floor, lattice
 drain, amber skirting LEDs, sewer-green water), option B's dripping pipe, plain black void, faded
 Pokemon graffiti (round 2), and the round 8 stairs (FRLG size and slope, our greys and amber
-bannister).  Every cell is drawn by the mockup scripts, so the art here is exactly what was
+bannister), and both round 9 wall grates the sewer water runs into (A: 1x1 inlet; B: 2x2
+arched outfall, no rust).  Every cell is drawn by the mockup scripts, so the art here is exactly what was
 approved.
 
 Palettes: UrbanPlatform's own slots 6-12 are all in use, so the art uses two gTileset_Building
@@ -35,6 +36,7 @@ sys.path.insert(0, os.path.join(ROOT, "dev_scripts", "rail_tileset"))
 import round1 as d1  # noqa: E402
 import round2 as r2  # noqa: E402  (sets the final concrete palette in round1)
 import round8 as r8  # noqa: E402
+import round9 as r9  # noqa: E402
 from round1 import C3  # noqa: E402
 from tsio import Tileset  # noqa: E402
 
@@ -174,6 +176,14 @@ def cells():
             row.append(water_cell("water_" + "".join(k for k, v in zip("nwes", c) if v), c))
         wrows.append(row)
     g("murky water (surfable)", wrows)
+    # wall grates the water runs into: bottom layer = the animated water where it shows (None in
+    # the art), top layer = bars and frame.  Outfall 2x2, then the 1x1 inlet beside its lower row.
+    out = r9.grate_b()
+    part = lambda cx, cy: [row[cx * 16:cx * 16 + 16] for row in out[cy * 16:cy * 16 + 16]]  # noqa: E731
+    g("water grates (solid wall cells)",
+      [[("grate_outfall_%d_0" % cx, part(cx, 0), MB_NORMAL, None) for cx in (0, 1)],
+       [("grate_outfall_%d_1" % cx, part(cx, 1), MB_NORMAL, None) for cx in (0, 1)]
+       + [("grate_inlet", r9.grate_a(), MB_NORMAL, None)]])
     return G
 
 
@@ -274,6 +284,19 @@ def main():
                 name, art, beh, top = c
                 if art == "WATER":
                     ents = water_bottom + quads(top, True)
+                elif any(v is None for r in art for v in r):     # grate over the water
+                    bot, topq = [], []
+                    for q in range(4):
+                        qx, qy = (q & 1) * 8, (q >> 1) * 8
+                        wet = any(art[qy + y][qx + x] is None for y in range(8) for x in range(8))
+                        sub = [[None] * 16 for _ in range(16)]
+                        for y in range(8):
+                            for x in range(8):
+                                sub[qy + y][qx + x] = art[qy + y][qx + x]
+                        e = quads(sub, True)[q]
+                        bot.append(water_bottom[q] if wet else e)
+                        topq.append(e if wet else 0)
+                    ents = bot + topq
                 else:
                     ents = quads(art, False) + [0, 0, 0, 0]
                 new_meta.append((ents, beh | LAYER_COVERED << 12))
@@ -310,7 +333,11 @@ def main():
                                "mat_up_left right of 'up_mirrored', mat_down_left right of 'down', "
                                "mat_down_right left of 'down_mirrored'",
                      "water": "collision 0, MB_POND_WATER (surf, fish); lips are drawn in the top layer",
-                     "void": "plain black void is the tileset's own 0x200"}}
+                     "void": "plain black void is the tileset's own 0x200",
+                     "grates": "solid wall cells (collision 1). grate_outfall_* is 2x2 across both wall "
+                               "rows, over a 2-wide channel (water_w | water_e); grate_inlet replaces a "
+                               "lower wall cell over a 1-wide channel (water_we). The water in them is "
+                               "the animated channel water"}}
     json.dump(kit, open(KIT, "w"), indent=1)
     open(KIT, "a").write("\n")
     print("UrbanPlatform: %d new tiles (%d -> %d of 512), %d metatiles (0x%03X-0x%03X, %d -> %d of 512)"

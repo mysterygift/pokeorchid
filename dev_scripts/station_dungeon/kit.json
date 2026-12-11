@@ -95,11 +95,17 @@
   "water_sw": "0x320",
   "water_s": "0x321",
   "water_se": "0x322",
-  "water_nwes": "0x323"
+  "water_nwes": "0x323",
+  "grate_outfall_0_0": "0x328",
+  "grate_outfall_1_0": "0x329",
+  "grate_outfall_0_1": "0x330",
+  "grate_outfall_1_1": "0x331",
+  "grate_inlet": "0x332"
  },
  "notes": {
   "stairs": "stair cells solid (collision 1); the mat beside the entry end is the warp (collision 0, warp event on it): mat_up_right left of 'up', mat_up_left right of 'up_mirrored', mat_down_left right of 'down', mat_down_right left of 'down_mirrored'",
   "water": "collision 0, MB_POND_WATER (surf, fish); lips are drawn in the top layer",
-  "void": "plain black void is the tileset's own 0x200"
+  "void": "plain black void is the tileset's own 0x200",
+  "grates": "solid wall cells (collision 1). grate_outfall_* is 2x2 across both wall rows, over a 2-wide channel (water_w | water_e); grate_inlet replaces a lower wall cell over a 1-wide channel (water_we). The water in them is the animated channel water"
  }
 }
