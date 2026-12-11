@@ -323,7 +323,8 @@ const struct Tileset gTileset_UrbanInterior =
     .callback = NULL,
 };
 
-// Tosa Rail platforms, wall colour-coded by line (dev_scripts/station_tileset/platform_tileset.py)
+// Tosa Rail platforms, wall colour-coded by line (dev_scripts/station_tileset/platform_tileset.py),
+// plus the underground station dungeon tiles (dev_scripts/station_dungeon/install.py)
 const struct Tileset gTileset_UrbanPlatform =
 {
     .isCompressed = TRUE,
@@ -332,7 +333,7 @@ const struct Tileset gTileset_UrbanPlatform =
     .palettes = gTilesetPalettes_UrbanPlatform,
     .metatiles = gMetatiles_UrbanPlatform,
     .metatileAttributes = gMetatileAttributes_UrbanPlatform,
-    .callback = NULL,
+    .callback = InitTilesetAnim_UrbanPlatform,
 };
 
 const struct Tileset gTileset_HawkerCentre =

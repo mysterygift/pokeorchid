@@ -866,6 +866,29 @@ void InitTilesetAnim_BikeShop(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_BikeShop;
 }
 
+// Orchid: murky water in the underground station dungeon (dev_scripts/station_dungeon/install.py).
+// The UrbanPlatform water tiles are copies of General's calm-water tiles (frame tiles 22-23),
+// recoloured by Building palette 3, so they animate from General's own water frames.
+#define URBAN_PLATFORM_WATER_TILE 112
+
+static void TilesetAnim_UrbanPlatform(u16 timer)
+{
+    if (timer % 16 == 1)
+    {
+        u16 i = (timer / 16) % ARRAY_COUNT(gTilesetAnims_General_Water);
+        AppendTilesetAnimToBuffer(gTilesetAnims_General_Water[i] + 22 * TILE_SIZE_4BPP / 2,
+                                  (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + URBAN_PLATFORM_WATER_TILE)),
+                                  2 * TILE_SIZE_4BPP);
+    }
+}
+
+void InitTilesetAnim_UrbanPlatform(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_UrbanPlatform;
+}
+
 void InitTilesetAnim_BattlePyramid(void)
 {
     sSecondaryTilesetAnimCounter = 0;
