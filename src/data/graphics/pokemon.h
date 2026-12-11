@@ -27686,7 +27686,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");
 
 // Orchid custom species
-    const u32 gMonFrontPic_Pinguin[] = INCGFX_U32("graphics/pokemon/pinguin/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Pinguin[] = INCGFX_U32("graphics/pokemon/pinguin/anim_front.png", ".4bpp.smol");
     const u32 gMonBackPic_Pinguin[] = INCGFX_U32("graphics/pokemon/pinguin/back.png", ".4bpp.smol");
     const u16 gMonPalette_Pinguin[] = INCGFX_U16("graphics/pokemon/pinguin/normal.pal", ".gbapal");
     const u16 gMonShinyPalette_Pinguin[] = INCGFX_U16("graphics/pokemon/pinguin/shiny.pal", ".gbapal");
@@ -27702,7 +27702,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Iyepure[] = INCGFX_U32("graphics/pokemon/iyepure/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Iyepure[] = INCGFX_U32("graphics/pokemon/iyepure/anim_front.png", ".4bpp.smol");
     const u32 gMonBackPic_Iyepure[] = INCGFX_U32("graphics/pokemon/iyepure/back.png", ".4bpp.smol");
     const u16 gMonPalette_Iyepure[] = INCGFX_U16("graphics/pokemon/iyepure/normal.pal", ".gbapal");
     const u16 gMonShinyPalette_Iyepure[] = INCGFX_U16("graphics/pokemon/iyepure/shiny.pal", ".gbapal");
@@ -27718,7 +27718,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Torpesquid[] = INCGFX_U32("graphics/pokemon/torpesquid/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Torpesquid[] = INCGFX_U32("graphics/pokemon/torpesquid/anim_front.png", ".4bpp.smol");
     const u32 gMonBackPic_Torpesquid[] = INCGFX_U32("graphics/pokemon/torpesquid/back.png", ".4bpp.smol");
     const u16 gMonPalette_Torpesquid[] = INCGFX_U16("graphics/pokemon/torpesquid/normal.pal", ".gbapal");
     const u16 gMonShinyPalette_Torpesquid[] = INCGFX_U16("graphics/pokemon/torpesquid/shiny.pal", ".gbapal");
@@ -27734,7 +27734,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Purrchi[] = INCBIN_U32("graphics/pokemon/purrchi/front.4bpp.smol");
+    const u32 gMonFrontPic_Purrchi[] = INCGFX_U32("graphics/pokemon/purrchi/anim_front.png", ".4bpp.smol");
     const u32 gMonBackPic_Purrchi[] = INCBIN_U32("graphics/pokemon/purrchi/back.4bpp.smol");
     const u16 gMonPalette_Purrchi[] = INCBIN_U16("graphics/pokemon/purrchi/normal.gbapal");
     const u16 gMonShinyPalette_Purrchi[] = INCBIN_U16("graphics/pokemon/purrchi/shiny.gbapal");
@@ -27743,7 +27743,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Purrchi[] = INCBIN_U8("graphics/pokemon/purrchi/footprint.1bpp");
 #endif //P_FOOTPRINTS
 
-    const u32 gMonFrontPic_Laomeow[] = INCBIN_U32("graphics/pokemon/laomeow/front.4bpp.smol");
+    const u32 gMonFrontPic_Laomeow[] = INCGFX_U32("graphics/pokemon/laomeow/anim_front.png", ".4bpp.smol");
     const u32 gMonBackPic_Laomeow[] = INCBIN_U32("graphics/pokemon/laomeow/back.4bpp.smol");
     const u16 gMonPalette_Laomeow[] = INCBIN_U16("graphics/pokemon/laomeow/normal.gbapal");
     const u16 gMonShinyPalette_Laomeow[] = INCBIN_U16("graphics/pokemon/laomeow/shiny.gbapal");
@@ -27752,12 +27752,21 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Laomeow[] = INCBIN_U8("graphics/pokemon/laomeow/footprint.1bpp");
 #endif //P_FOOTPRINTS
 
-    const u32 gMonFrontPic_Mayfleye[] = INCGFX_U32("graphics/pokemon/mayfleye/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Mayfleye[] = INCGFX_U32("graphics/pokemon/mayfleye/anim_front.png", ".4bpp.smol");
     const u32 gMonBackPic_Mayfleye[] = INCGFX_U32("graphics/pokemon/mayfleye/back.png", ".4bpp.smol");
     const u16 gMonPalette_Mayfleye[] = INCGFX_U16("graphics/pokemon/mayfleye/normal.pal", ".gbapal");
     const u16 gMonShinyPalette_Mayfleye[] = INCGFX_U16("graphics/pokemon/mayfleye/shiny.pal", ".gbapal");
     const u8 gMonIcon_Mayfleye[] = INCGFX_U8("graphics/pokemon/mayfleye/icon.png", ".4bpp");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Mayfleye[] = INCGFX_U8("graphics/pokemon/mayfleye/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Mawlusc[] = INCGFX_U32("graphics/pokemon/mawlusc/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_Mawlusc[] = INCGFX_U32("graphics/pokemon/mawlusc/back.png", ".4bpp.smol");
+    const u16 gMonPalette_Mawlusc[] = INCGFX_U16("graphics/pokemon/mawlusc/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_Mawlusc[] = INCGFX_U16("graphics/pokemon/mawlusc/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Mawlusc[] = INCGFX_U8("graphics/pokemon/mawlusc/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Mawlusc[] = INCGFX_U8("graphics/pokemon/mawlusc/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 

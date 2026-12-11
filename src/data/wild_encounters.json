@@ -6100,12 +6100,12 @@
               {
                 "min_level": 26,
                 "max_level": 32,
-                "species": "SPECIES_SHARPEDO"
+                "species": "SPECIES_TORPESQUID"
               },
               {
-                "min_level": 26,
-                "max_level": 32,
-                "species": "SPECIES_TORPESQUID"
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_MAWLUSC"
               }
             ]
           }
@@ -6189,12 +6189,12 @@
               {
                 "min_level": 26,
                 "max_level": 32,
-                "species": "SPECIES_SHARPEDO"
+                "species": "SPECIES_TORPESQUID"
               },
               {
-                "min_level": 26,
-                "max_level": 32,
-                "species": "SPECIES_TORPESQUID"
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_MAWLUSC"
               }
             ]
           }
@@ -6278,12 +6278,12 @@
               {
                 "min_level": 28,
                 "max_level": 34,
-                "species": "SPECIES_RELICANTH"
+                "species": "SPECIES_DHELMISE"
               },
               {
-                "min_level": 28,
-                "max_level": 34,
-                "species": "SPECIES_DHELMISE"
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_MAWLUSC"
               }
             ]
           }
@@ -6367,12 +6367,12 @@
               {
                 "min_level": 28,
                 "max_level": 34,
-                "species": "SPECIES_RELICANTH"
+                "species": "SPECIES_DHELMISE"
               },
               {
-                "min_level": 28,
-                "max_level": 34,
-                "species": "SPECIES_DHELMISE"
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_MAWLUSC"
               }
             ]
           }
@@ -6456,12 +6456,12 @@
               {
                 "min_level": 30,
                 "max_level": 36,
-                "species": "SPECIES_SHARPEDO"
+                "species": "SPECIES_TOXAPEX"
               },
               {
-                "min_level": 30,
-                "max_level": 36,
-                "species": "SPECIES_TOXAPEX"
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_MAWLUSC"
               }
             ]
           }
@@ -6545,12 +6545,12 @@
               {
                 "min_level": 30,
                 "max_level": 36,
-                "species": "SPECIES_SHARPEDO"
+                "species": "SPECIES_JELLICENT"
               },
               {
-                "min_level": 30,
-                "max_level": 36,
-                "species": "SPECIES_JELLICENT"
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_MAWLUSC"
               }
             ]
           }

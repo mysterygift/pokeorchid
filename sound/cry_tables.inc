@@ -2557,6 +2557,7 @@ gCryTable::
 	cry Cry_Purrchi
 	cry Cry_Laomeow
 	cry Cry_Mayfleye
+	cry Cry_Mawlusc
 .endif @ P_FAMILY_PECHARUNT
 .endif @ P_CRIES_ENABLED
 
@@ -5119,5 +5120,6 @@ gCryTable_Reverse::
 	cry_reverse Cry_Purrchi
 	cry_reverse Cry_Laomeow
 	cry_reverse Cry_Mayfleye
+	cry_reverse Cry_Mawlusc
 .endif @ P_FAMILY_PECHARUNT
 .endif @ P_CRIES_ENABLED

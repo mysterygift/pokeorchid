@@ -8775,6 +8775,12 @@ Cry_Mayfleye::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/mayfleye.bin"
 .endif
+
+	.align 2
+Cry_Mawlusc::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mawlusc.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

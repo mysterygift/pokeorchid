@@ -145,8 +145,9 @@
 
 // Orchid: the dex flag arrays reserve room for every planned Delta species (tier A + B = 91 after
 // Laomeow #1030), so adding tier B later doesn't shift dexCaught and the SaveBlock1 fields after it again.
-// + 1 for Mayfleye (#1122): 1123 bits still round to the same 141 bytes, so the layout is unchanged.
-#define ORCHID_DEX_FLAG_SLOTS (1030 + 91 + 1 + 1)
+// + 2 for Mayfleye (#1122) and Mawlusc (#1123): up to 1128 bits still round to the same 141 bytes,
+// so the layout is unchanged.
+#define ORCHID_DEX_FLAG_SLOTS (1030 + 91 + 1 + 2)
 #define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(POKEMON_SLOTS_NUMBER > ORCHID_DEX_FLAG_SLOTS ? POKEMON_SLOTS_NUMBER : ORCHID_DEX_FLAG_SLOTS)
 #define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
 #define NUM_TRENDY_SAYING_BYTES ROUND_BITS_TO_BYTES(NUM_TRENDY_SAYINGS)

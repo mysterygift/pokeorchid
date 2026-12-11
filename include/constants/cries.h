@@ -2562,6 +2562,7 @@ enum PokemonCry
     CRY_PURRCHI,
     CRY_LAOMEOW,
     CRY_MAYFLEYE,
+    CRY_MAWLUSC,
     CRY_COUNT,
 };
 

@@ -45,9 +45,9 @@ that appear in one table and not the other.
 | ChallengersTrail_1F | Challenger's Trail | 44-48 | land | Victory Road caves: fighters, steel and young dragons. | Hariyama, Medicham, Klang | Swoobat, Sableye, Dusclops |
 | ChallengersTrail_2F | Challenger's Trail | 46-50 | land | Mid trail: Shelgon, Fraxure, Druddigon lurk in the cracks. | Mawile, Medicham, Klang | Swoobat, Sableye, Dusclops |
 | ChallengersTrail_3F | Challenger's Trail (League exit) | 48-54 | land | Final stretch: Aggron, Excadrill and very rare Zweilous / Salamence. | Excadrill, Carbink, Druddigon | Swoobat, Sableye, Dusclops |
-| Route312 | Wavebreak - south sea | surf 26 | surf, fish | Open sea south of Wavebreak; Torpesquid raid boats. | Finizen, Pelipper, Tentacool, Tentacool, Wailmer, Wailmer | Chinchou, Lanturn |
-| Route313 | South-west sea | surf 28 | surf, fish | Deep south-west water: Wailmer pods, Mantine, sunken-wreck Dhelmise. | Wingull, Tentacruel, Tentacool, Tentacool, Wailmer, Wailmer | Chinchou, Lanturn, Clawitzer |
-| Route314 | Shipping lane to Inka | surf 30 | surf, fish | Shipping lane to the logistics hub: reef-killing Mareanie hitched in on hulls; Frillish at night. | Pelipper, Tentacruel, Wailord, Tentacool, Tentacool, Finneon | Chinchou, Lanturn, Frillish, Jellicent |
+| Route312 | Wavebreak - south sea | surf 26 | surf, fish | Open sea south of Wavebreak; Torpesquid raid boats. Mawlusc (1% Super Rod) up from the trench. | Finizen, Pelipper, Tentacool, Tentacool, Wailmer, Wailmer | Chinchou, Lanturn |
+| Route313 | South-west sea | surf 28 | surf, fish | Deep south-west water: Wailmer pods, Mantine, sunken-wreck Dhelmise; trench-dwelling Mawlusc (1% Super Rod). | Wingull, Tentacruel, Tentacool, Tentacool, Wailmer, Wailmer | Chinchou, Lanturn, Clawitzer |
+| Route314 | Shipping lane to Inka | surf 30 | surf, fish | Shipping lane to the logistics hub: reef-killing Mareanie hitched in on hulls; Frillish at night; Mawlusc (1% Super Rod). | Pelipper, Tentacruel, Wailord, Tentacool, Tentacool, Finneon | Chinchou, Lanturn, Frillish, Jellicent |
 | InkaSeawall | Route 314 - Inka City | surf 32 | surf, fish | Cold-storage seawall: Spheal, imported fugu Qwilfish, an escaped Pinguin. | Wingull, Pelipper, Pinguin, Tentacool, Tentacool, Arrokuda | Chinchou, Sealeo, Lapras, Lanturn, Qwilfish (Hisui) |
 | TelokTown | Telok Town | 2-4 / surf 20 | land, surf, fish | Starter town: gentle garden grass round Professor Palm's lab (user 2026-11-23: town grass gets a table matching the next route); quiet bay. | Starly, Pikipek, Yungoos, Pidgey, Fletchling, Smoliv | Hoothoot, Spinarak, Rattata (Alola), Oddish, Venonat, Nickit |
 | TosaPort | Tosa Port harbour | surf 20 | surf, fish | Domestic port: ship-borne invasives (Buizel, Carvanha, Skrelp) and life-ring thief Torpesquid. | Pelipper, Wailmer, Tentacool, Tentacool | Chinchou, Lanturn |
@@ -97,7 +97,8 @@ Paint grass / cave floor (or add water) and re-run the script to switch them on.
 
 Left empty on purpose (towns get water/fishing only). Add a spec if they should have one.
 
-- none
+- SnowTest (MAP_TYPE_ROUTE): no land_mons table; terrain {'MB_TALL_GRASS': 12, 'MB_SNOW_DEEP': 49, 'MB_SNOW_VERY_DEEP': 26, 'rocks': 0}
+- TelokTown_PalmLabs_Flashback (MAP_TYPE_CITY): no water_mons table; terrain {'MB_DEEP_WATER': 338, 'rocks': 0}
 
 ## Slot rates
 
