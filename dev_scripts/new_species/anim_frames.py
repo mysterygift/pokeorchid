@@ -3,9 +3,15 @@
 
 Reads graphics/pokemon/<name>/front.png (frame A, the source of truth) and writes
 graphics/pokemon/<name>/anim_front.png: 64x128, frame A on top, frame B below, same palette.
-Each B pose is made with `lift`: everything inside columns x0..x1 above row `cut` moves up `k`
-pixels and the gap is filled by repeating row `cut`, so outlines stay joined and no new colours
-appear. Re-run after redrawing any front.png.
+B poses are built from a few pixel operations (see POSES), none of which add colours:
+  lift      everything in columns x0..x1 above a cut row moves up k px, the gap filled by
+            repeating the cut row (necks, mantles, wings)
+  bend      a limb curls while staying attached: columns (or rows) shift more the farther
+            they are from the joint (flippers, tails, tentacles)
+  recolour  repaint indices inside a box (closing mouths)
+  close     an upper shell drops over a gaping mouth (Mawlusc)
+  rotate / set  free rotation of a limb, single-pixel touch-ups
+Re-run after redrawing any front.png.
 
     .venv/bin/python dev_scripts/new_species/anim_frames.py [--preview OUT.png]
 """
@@ -18,11 +24,21 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 # name -> list of ops, applied in order: (cut, k, x0, x1) is a lift; ("close", ...) is close_jaws
 POSES = {
-    "pinguin":    [(27, 2, 20, 44)],                       # cranes its neck to crow
+    # flaps both flippers up (owner, 2026-12-11)
+    "pinguin":    [("bend", (17, 22, 33, 43), "v", 23, -5, 1.0),
+                   ("bend", (41, 47, 33, 45), "v", 40, -5, 1.0)],
     "iyepure":    [(27, 2, 12, 52)],                       # rears up, sprouts bounce
-    "torpesquid": [(34, 3, 8, 58)],                        # mantle lifts off the tentacles
-    "purrchi":    [(30, 2, 31, 52), (28, 2, 8, 20)],       # head and tail up
-    "laomeow":    [(34, 2, 17, 27), (36, 2, 8, 16)],       # kicks its paws and tail
+    # closes its mouth and curls its tentacles (owner, 2026-12-11)
+    "torpesquid": [("recolour", (25, 31, 22, 25), {10: 2, 8: 2, 9: 4}),
+                   ("recolour", (25, 31, 26, 28), {10: 4, 8: 4, 9: 6}),
+                   ("bend", (6, 17, 41, 52), "v", 18, -4, 1.3),       # left tentacle curls up
+                   ("bend", (45, 59, 38, 50), "v", 44, 3, 1.3),       # right tentacle droops
+                   ("bend", (6, 18, 53, 62), "h", 52, -3, 1.0),       # lower ones splay out
+                   ("bend", (40, 52, 53, 60), "h", 52, 3, 1.0)],
+    # wags its tail (owner, 2026-12-11)
+    "purrchi":    [("bend", [(4, 22, 14, 28), (4, 17, 29, 33)], "h", 34, -6, 1.0)],
+    # closes its mouth (owner, 2026-12-11): tongue becomes fur, the dark lip line stays
+    "laomeow":    [("recolour", (34, 37, 28, 31), {6: 1})],
     "mayfleye":   [(30, 3, 8, 58)],                        # wings lift
     # jaws snap shut (owner, 2026-12-11): upper shell drops 10 px over the mouth
     "mawlusc":    [("close", 30, 10, (13, 46, 17, 45), {5, 10, 11, 12})],
@@ -79,6 +95,84 @@ def close_jaws(px, split, k, box, interior):
     return base
 
 
+def rotate(px, box, pivot, deg, outline=None, edge=None):
+    """Swing a limb about its joint. The limb is every opaque pixel inside box (x0, x1, y0, y1);
+    it is cut out, rotated `deg` degrees about pivot (positive turns clockwise on screen) and
+    drawn back on top. `edge` (list of (x, y)) are pixels on the body that the limb used to
+    cover and now form its silhouette: they get the `outline` colour."""
+    import math
+    x0, x1, y0, y1 = box
+    src = {(x, y): px[y][x] for y in range(y0, y1 + 1) for x in range(x0, x1 + 1) if px[y][x]}
+    out = [row[:] for row in px]
+    for (x, y) in src:
+        out[y][x] = 0
+    for (x, y) in edge or []:
+        if out[y][x]:
+            out[y][x] = outline
+    t = math.radians(deg)
+    c, s_ = math.cos(t), math.sin(t)
+    px0, py0 = pivot
+    r = max(abs(x - px0) + abs(y - py0) for (x, y) in src) + 2
+    for ty in range(max(0, py0 - r), min(64, py0 + r + 1)):
+        for tx in range(max(0, px0 - r), min(64, px0 + r + 1)):
+            dx, dy = tx - px0, ty - py0           # inverse rotation: target -> source
+            sx = round(px0 + dx * c + dy * s_)
+            sy = round(py0 - dx * s_ + dy * c)
+            v = src.get((sx, sy))
+            if v:
+                out[ty][tx] = v
+    return out
+
+
+def bend(px, box, axis, base, amount, power=1.0):
+    """Curl a limb while keeping it attached. box is one (x0, x1, y0, y1) or a list of them. axis "v": each column x in the box moves
+    vertically by amount * (|x - base| / L) ** power (positive = down); axis "h": each row y
+    moves horizontally by amount * (|y - base| / L) ** power (positive = right). L is the far
+    edge of the box, so the joint stays put and the tip moves by `amount`."""
+    boxes = box if isinstance(box, list) else [box]
+    x0 = min(b[0] for b in boxes); x1 = max(b[1] for b in boxes)
+    y0 = min(b[2] for b in boxes); y1 = max(b[3] for b in boxes)
+    out = [row[:] for row in px]
+    moved = []
+    for bx0, bx1, by0, by1 in boxes:
+        for y in range(by0, by1 + 1):
+            for x in range(bx0, bx1 + 1):
+                if px[y][x] and out[y][x]:
+                    moved.append((x, y, px[y][x]))
+                    out[y][x] = 0
+    if axis == "v":
+        L = max(abs(x0 - base), abs(x1 - base)) or 1
+        sh = lambda x, y: (0, round(amount * (abs(x - base) / L) ** power))
+    else:
+        L = max(abs(y0 - base), abs(y1 - base)) or 1
+        sh = lambda x, y: (round(amount * (abs(y - base) / L) ** power), 0)
+    for x, y, v in moved:
+        dx, dy = sh(x, y)
+        if 0 <= x + dx < 64 and 0 <= y + dy < 64:
+            out[y + dy][x + dx] = v
+    return out
+
+
+def recolour(px, box, mapping):
+    x0, x1, y0, y1 = box
+    out = [row[:] for row in px]
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if out[y][x] in mapping:
+                out[y][x] = mapping[out[y][x]]
+    return out
+
+
+def setpx(px, pixels):
+    out = [row[:] for row in px]
+    for x, y, v in pixels:
+        out[y][x] = v
+    return out
+
+
+OPS = {"close": close_jaws, "rotate": rotate, "bend": bend, "recolour": recolour, "set": setpx}
+
+
 def make(name):
     path = os.path.join(ROOT, "graphics", "pokemon", name)
     src = Image.open(os.path.join(path, "front.png"))
@@ -86,7 +180,7 @@ def make(name):
     a = [[src.getpixel((x, y)) for x in range(64)] for y in range(64)]
     b = a
     for op in POSES[name]:
-        b = close_jaws(b, *op[1:]) if op[0] == "close" else lift(b, *op)
+        b = OPS[op[0]](b, *op[1:]) if isinstance(op[0], str) else lift(b, *op)
     sheet = Image.new("P", (64, 128))
     sheet.putpalette(src.getpalette())
     if "transparency" in src.info:
