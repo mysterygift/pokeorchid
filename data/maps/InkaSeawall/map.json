@@ -3,7 +3,6 @@
   "name": "InkaSeawall",
   "layout": "LAYOUT_INKA_SEAWALL",
   "music": "MUS_ROUTE104",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_INKA_SEAWALL",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -215,5 +214,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "InkaSeawall_EventScript_Sign2"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }
