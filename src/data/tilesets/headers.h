@@ -1753,3 +1753,15 @@ const struct Tileset gTileset_SeviiIslands =
     .callback = InitTilesetAnim_Rustboro,
 };
 // Sevii Islands end
+
+// Gateway interiors (dev_scripts/gateways/tileset.py)
+const struct Tileset gTileset_Gateway =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Gateway,
+    .palettes = gTilesetPalettes_Gateway,
+    .metatiles = gMetatiles_Gateway,
+    .metatileAttributes = gMetatileAttributes_Gateway,
+    .callback = InitTilesetAnim_Gateway,
+};

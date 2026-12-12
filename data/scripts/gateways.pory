@@ -1,0 +1,4 @@
+// Shared by every map in gMapGroup_Gateways (dev_scripts/gateways). Placeholder text.
+script Gateway_EventScript_Attendant {
+    msgbox(format("Hello! This gateway is open to everyone. Have a safe trip!"), MSGBOX_NPC)
+}

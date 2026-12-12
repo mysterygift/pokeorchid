@@ -7490,6 +7490,28 @@
       "border_filepath": "data/layouts/PoketopiaPark/border.bin",
       "blockdata_filepath": "data/layouts/PoketopiaPark/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GATEWAY_NORTH_SOUTH",
+      "name": "Gateway_NorthSouth_Layout",
+      "width": 9,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Gateway",
+      "border_filepath": "data/layouts/Gateway_NorthSouth/border.bin",
+      "blockdata_filepath": "data/layouts/Gateway_NorthSouth/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GATEWAY_EAST_WEST",
+      "name": "Gateway_EastWest_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Gateway",
+      "border_filepath": "data/layouts/Gateway_EastWest/border.bin",
+      "blockdata_filepath": "data/layouts/Gateway_EastWest/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -40,6 +40,7 @@ static void TilesetAnim_SootopolisGym(u16);
 static void TilesetAnim_Cave(u16);
 static void TilesetAnim_EliteFour(u16);
 static void TilesetAnim_MauvilleGym(u16);
+static void TilesetAnim_Gateway(u16);
 static void TilesetAnim_BikeShop(u16);
 static void TilesetAnim_BattlePyramid(u16);
 static void TilesetAnim_BattleDome(u16);
@@ -71,6 +72,7 @@ static void QueueAnimTiles_Cave_Lava(u16);
 static void QueueAnimTiles_BattleFrontierOutsideWest_Flag(u16);
 static void QueueAnimTiles_BattleFrontierOutsideEast_Flag(u16);
 static void QueueAnimTiles_MauvilleGym_ElectricGates(u16);
+static void QueueAnimTiles_Gateway_Sign(u16);
 static void QueueAnimTiles_SootopolisGym_Waterfalls(u16);
 static void QueueAnimTiles_EliteFour_GroundLights(u16);
 static void QueueAnimTiles_EliteFour_WallLights(u16);
@@ -581,6 +583,17 @@ static const u16 *const sTilesetAnims_BattleDomeFloorLightPals[] = {
     gTilesetAnims_BattleDomePals0_2,
     gTilesetAnims_BattleDomePals0_3,
 };
+
+// Scrolling sign in the east-west gateways. The sheet holds the whole message (its start repeated at the end) once for
+// every pixel of shift, two rows of tiles each. Sizes match dev_scripts/gateways/tileset.py, which draws it.
+#define GATEWAY_SIGN_TILE          (NUM_TILES_IN_PRIMARY + 1)
+#define GATEWAY_SIGN_WIDTH         12   // tiles
+#define GATEWAY_SIGN_MESSAGE       48   // tiles
+#define GATEWAY_SIGN_ROW           (GATEWAY_SIGN_MESSAGE + GATEWAY_SIGN_WIDTH)
+#define GATEWAY_SIGN_FRAMES_PER_PX 2
+
+const u16 gTilesetAnims_Gateway_Sign[] = INCGFX_U16("data/tilesets/secondary/gateway/anim/sign.png", ".4bpp");
+STATIC_ASSERT(sizeof(gTilesetAnims_Gateway_Sign) == 8 * 2 * GATEWAY_SIGN_ROW * TILE_SIZE_4BPP, GatewaySignSheetSize);
 
 static void ResetTilesetAnimBuffer(void)
 {
@@ -1150,6 +1163,33 @@ static void TilesetAnim_EliteFour(u16 timer)
         QueueAnimTiles_EliteFour_GroundLights(timer / 64);
     if (timer % 8 == 1)
         QueueAnimTiles_EliteFour_WallLights(timer / 8);
+}
+
+void InitTilesetAnim_Gateway(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = GATEWAY_SIGN_MESSAGE * 8 * GATEWAY_SIGN_FRAMES_PER_PX;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Gateway;
+}
+
+static void TilesetAnim_Gateway(u16 timer)
+{
+    if (timer % GATEWAY_SIGN_FRAMES_PER_PX == 0)
+        QueueAnimTiles_Gateway_Sign(timer / GATEWAY_SIGN_FRAMES_PER_PX);
+}
+
+static void QueueAnimTiles_Gateway_Sign(u16 px)
+{
+    u32 row;
+
+    for (row = 0; row < 2; row++)
+    {
+        u32 tile = (px % 8 * 2 + row) * GATEWAY_SIGN_ROW + px / 8;
+
+        AppendTilesetAnimToBuffer(gTilesetAnims_Gateway_Sign + tile * (TILE_SIZE_4BPP / sizeof(u16)),
+                                  (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(GATEWAY_SIGN_TILE + row * GATEWAY_SIGN_WIDTH)),
+                                  GATEWAY_SIGN_WIDTH * TILE_SIZE_4BPP);
+    }
 }
 
 static void TilesetAnim_BikeShop(u16 timer)

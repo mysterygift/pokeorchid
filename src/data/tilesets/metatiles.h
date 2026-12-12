@@ -458,3 +458,6 @@ const u16 gMetatileAttributes_OrchidMart[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_SeviiIslands[] = INCBIN_U16("data/tilesets/secondary/sevii_islands/metatiles.bin");
 const u16 gMetatileAttributes_SeviiIslands[] = INCBIN_U16("data/tilesets/secondary/sevii_islands/metatile_attributes.bin");
 // Sevii Islands end
+
+const u16 gMetatiles_Gateway[] = INCBIN_U16("data/tilesets/secondary/gateway/metatiles.bin");
+const u16 gMetatileAttributes_Gateway[] = INCBIN_U16("data/tilesets/secondary/gateway/metatile_attributes.bin");
