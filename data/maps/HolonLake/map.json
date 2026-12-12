@@ -3,7 +3,6 @@
   "name": "HolonLake",
   "layout": "LAYOUT_HOLON_LAKE",
   "music": "MUS_ROUTE120",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HOLON_LAKE",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -206,5 +205,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "HolonLake_EventScript_Pillar"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }
