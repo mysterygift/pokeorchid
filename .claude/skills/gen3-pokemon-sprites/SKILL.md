@@ -49,6 +49,20 @@ to every design:
 | `contact_sheets.py` | Zoomed vanilla front/back sheets (`--names` or `--only 252-386`) |
 | `study_corpus.py` / `corpus.py` | Re-measure the vanilla sprites; writes `references/corpus_metrics.json` |
 
+## Owner-supplied sprites: shrink them, don't remodel them
+
+When the owner provides finished pixel art, convert it with `scripts/downscale.py REF.png OUT_DIR`
+(default `--scale 0.8`, Gen 4 to Gen 3 size). Do NOT rebuild it in 3D. The owner tried that on
+20 concepts and judged it worse than the originals.
+
+The script keeps the owner's pixels:
+- it merges the cheapest column or row in each run, keeping the darker or opaque pixel, so
+  outlines stay connected;
+- it caps the palette at 15 colours;
+- it places the front like vanilla, centred and standing on row 60.
+
+`--back BACK.png` snaps a back image to the front's palette.
+
 ## Workflow
 
 1. **Brief.** For each species, write one paragraph covering:

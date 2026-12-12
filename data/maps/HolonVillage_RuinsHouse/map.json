@@ -3,7 +3,6 @@
   "name": "HolonVillage_RuinsHouse",
   "layout": "LAYOUT_HOLON_RUINS_HOUSE",
   "music": "MUS_SEALED_CHAMBER",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_HOLON_VILLAGE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -63,5 +62,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "HolonVillage_RuinsHouse_EventScript_Bookshelf"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }
