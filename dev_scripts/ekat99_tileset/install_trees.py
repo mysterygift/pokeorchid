@@ -34,7 +34,8 @@ UNUSED_META = {0x24: 203, 0x2D: 203, 0x44: 203, 0x8F: 408, 0x98: 502}
 CANOPY = {0x1D4: 0, 0x1D6: 0, 0x1D5: 1, 0x1D7: 1}
 TRUNK = {0x1DC: 0, 0x1DE: 0, 0x1E6: 0, 0x1DD: 1, 0x1DF: 1, 0x1E7: 1}
 STACKED = {0x1E4: 0, 0x1EC: 0, 0x1E5: 1, 0x1ED: 1}
-STAGGERED = {0x1F3: 0, 0x1F2: 1}  # by trunk half; the canopy top is the other half
+# by trunk half; the canopy top is the other half. 0x1D3 / 0x1E3 are the same pieces, added by hand in Porymap
+STAGGERED = {0x1F3: 0, 0x1F2: 1, 0x1D3: 0, 0x1E3: 1}
 TIP = {0x1CE: 0, 0x1C6: 0, 0x1E8: 0, 0x1EE: 0, 0x1CF: 1, 0x1C7: 1, 0x1E9: 1, 0x1EF: 1}
 GEN = ("gTileset_General", "gTileset_General_Holon", "gTileset_General_Snow")
 # new "ground + canopy top" pieces, in blank, unlabelled, unplaced metatile slots (no new tiles):
