@@ -1,0 +1,21 @@
+{
+ "name": "Micdoll",
+ "frontPicSize": [
+  32,
+  40
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  40,
+  48
+ ],
+ "backPicYOffset": 5,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 2,
+ "footprint": "none",
+ "refs": [
+  "mr_mime",
+  "jigglypuff",
+  "chimecho"
+ ]
+}

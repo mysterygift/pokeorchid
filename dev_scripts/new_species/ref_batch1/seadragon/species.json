@@ -1,0 +1,22 @@
+{
+ "name": "Seadragon",
+ "refs": [
+  "dragonair",
+  "lapras",
+  "milotic",
+  "kingdra"
+ ],
+ "frontPicSize": [
+  48,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  56,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 3,
+ "footprint": "none"
+}

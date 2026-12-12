@@ -1,0 +1,22 @@
+{
+ "name": "Fluffball",
+ "refs": [
+  "swablu",
+  "whismur",
+  "spheal",
+  "jigglypuff"
+ ],
+ "frontPicSize": [
+  32,
+  40
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  40,
+  40
+ ],
+ "backPicYOffset": 5,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 1,
+ "footprint": "none"
+}

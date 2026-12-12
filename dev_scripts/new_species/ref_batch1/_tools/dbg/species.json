@@ -1,0 +1,22 @@
+{
+ "name": "Spikeshell",
+ "refs": [
+  "cloyster",
+  "shellder",
+  "forretress",
+  "lairon"
+ ],
+ "frontPicSize": [
+  64,
+  64
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 2,
+ "footprint": "none"
+}

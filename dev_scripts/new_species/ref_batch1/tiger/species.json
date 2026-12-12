@@ -1,0 +1,22 @@
+{
+ "name": "Tiger",
+ "refs": [
+  "raikou",
+  "entei",
+  "arcanine",
+  "luxray"
+ ],
+ "frontPicSize": [
+  56,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  64,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 5,
+ "footprint": "paw"
+}

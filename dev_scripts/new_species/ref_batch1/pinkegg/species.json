@@ -1,0 +1,22 @@
+{
+ "name": "Pinkegg",
+ "frontPicSize": [
+  40,
+  48
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  48,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 0,
+ "footprint": "none",
+ "refs": [
+  "chansey",
+  "blissey",
+  "happiny",
+  "clefairy"
+ ]
+}

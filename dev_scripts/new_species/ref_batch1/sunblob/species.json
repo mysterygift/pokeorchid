@@ -1,0 +1,22 @@
+{
+ "name": "Sunblob",
+ "frontPicSize": [
+  32,
+  32
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  40,
+  32
+ ],
+ "backPicYOffset": 5,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 5,
+ "footprint": "none",
+ "refs": [
+  "sunkern",
+  "sunflora",
+  "ditto",
+  "bellossom"
+ ]
+}

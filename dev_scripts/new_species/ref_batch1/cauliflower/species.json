@@ -1,0 +1,22 @@
+{
+ "name": "Cauliflower",
+ "frontPicSize": [
+  40,
+  56
+ ],
+ "frontPicYOffset": 2,
+ "backPicSize": [
+  40,
+  56
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 5,
+ "footprint": "none",
+ "refs": [
+  "clefairy",
+  "jigglypuff",
+  "bellossom",
+  "snubbull"
+ ]
+}
