@@ -7,6 +7,8 @@ What is in it, by metatile id:
                      current map's tileset, so these keep TosaPort's ids, tile slots and palettes.
     0x3D8-0x3EB      wooden viewpoint platform (dev_scripts/station_gatehouse): 0x3D8-0x3E1 deck,
                      0x3E2-0x3E6 front on grass, 0x3E7-0x3EB front on rock
+    route gatehouse  both versions, north-south and east-west (checkpoint_ns / checkpoint_ew in
+                     dev_scripts/station_gatehouse/kit.json); prefabs.py there makes the Porymap prefabs
   new here
     0x2E0-0x2E2, 0x2E8-0x2EA, 0x2F0 / 0x2F2   field nurse's tent, from gTileset_Slateport 0x270-0x27C
     0x2F1                                     the nurse's crate (Slateport 0x33F), now on grass
@@ -32,6 +34,7 @@ DST = P("data/tilesets/secondary/tosa_reserve")
 SRC = P("data/tilesets/secondary/tosa_port")
 NAME = "gTileset_TosaReserve"
 LOOKOUT = range(0x3D8, 0x3EC)
+KIT = P("dev_scripts/station_gatehouse/kit.json")
 GRASS = 0x001
 OWN_PAL = 10
 TENT = {0x270: 0x2E0, 0x271: 0x2E1, 0x272: 0x2E2, 0x278: 0x2E8, 0x279: 0x2E9, 0x27A: 0x2EA,
@@ -85,6 +88,12 @@ def border_ids():
     return out
 
 
+def gatehouse_ids():
+    kit = json.load(open(KIT))["tosa"]
+    return {v & 0x3FF for k in ("checkpoint_ns", "checkpoint_ew") for row in kit[k]["rows"] for v in row
+            if v is not None and v & 0x3FF >= 512}
+
+
 def build(force):
     if os.path.exists(DST) and not force:
         sys.exit("%s exists; --force overwrites it (and any Porymap edits)" % os.path.relpath(DST, ROOT))
@@ -92,7 +101,7 @@ def build(force):
     slate = tsio.Pair("primary/general", "secondary/slateport")
     for n in (7, 9):
         assert port.s.pals[n] == slate.s.pals[n], n        # the tent and crate keep their colours
-    keep = sorted(set(border_ids()) | set(LOOKOUT))
+    keep = sorted(set(border_ids()) | set(LOOKOUT) | gatehouse_ids())
     meta, attrs, tiles = [[0] * 8 for _ in range(512)], [0] * 512, {}
     for m in keep:
         meta[m - 512] = list(port.meta(m)); attrs[m - 512] = port.attr(m)
