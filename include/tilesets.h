@@ -87,5 +87,6 @@ extern const struct Tileset gTileset_SeviiIslands;
 // Sevii Islands end
 
 extern const struct Tileset gTileset_Gateway;
+extern const struct Tileset gTileset_UrbanPlatform;
 
 #endif //GUARD_tilesets_H

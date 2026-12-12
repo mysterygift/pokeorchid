@@ -4,6 +4,7 @@
 #include "fieldmap.h"
 #include "fldeff.h"
 #include "task.h"
+#include "tilesets.h"
 #include "constants/metatile_labels.h"
 
 static EWRAM_DATA u8 sEscalatorAnim_TaskId = 0;
@@ -54,6 +55,26 @@ static const s16 sEscalatorMetatiles_2F_2[ESCALATOR_STAGES] = {
     METATILE_PokemonCenter_Escalator2F_Tile2_Frame0,
     METATILE_PokemonCenter_Escalator2F_Tile2_Frame1,
     METATILE_PokemonCenter_Escalator2F_Tile2_Frame2
+};
+
+// The Railway Tunnels' escalator stands on concrete instead of the platform's floor, so the pieces with floor in
+// them have their own frames. Tile2 has none and is shared. Drawn by dev_scripts/station_dungeon/escalator.py
+static const s16 sEscalatorMetatilesTunnel_0[ESCALATOR_STAGES] = {
+    METATILE_UrbanPlatform_TunnelEscalator_Tile0_Frame2,
+    METATILE_UrbanPlatform_TunnelEscalator_Tile0_Frame1,
+    METATILE_UrbanPlatform_TunnelEscalator_Tile0_Frame0
+};
+
+static const s16 sEscalatorMetatilesTunnel_1[ESCALATOR_STAGES] = {
+    METATILE_UrbanPlatform_TunnelEscalator_Tile1_Frame2,
+    METATILE_UrbanPlatform_TunnelEscalator_Tile1_Frame1,
+    METATILE_UrbanPlatform_TunnelEscalator_Tile1_Frame0
+};
+
+static const s16 sEscalatorMetatilesTunnel_3[ESCALATOR_STAGES] = {
+    METATILE_UrbanPlatform_TunnelEscalator_Tile3_Frame2,
+    METATILE_UrbanPlatform_TunnelEscalator_Tile3_Frame1,
+    METATILE_UrbanPlatform_TunnelEscalator_Tile3_Frame0
 };
 
 static const s16 sEscalatorMetatilesFrlg_BottomNextRail[ESCALATOR_STAGES] = 
@@ -162,6 +183,7 @@ static void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatile
 static void Task_DrawEscalator(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+    bool32 hasTunnelEscalator = (gMapHeader.mapLayout->secondaryTileset == &gTileset_UrbanPlatform);
 
     tDrawingEscalator = TRUE;
 
@@ -170,15 +192,21 @@ static void Task_DrawEscalator(u8 taskId)
     {
     case 0:
         SetEscalatorMetatile(taskId, gMapHeader.mapLayout->isFrlg ? sEscalatorMetatilesFrlg_BottomNextRail : sEscalatorMetatiles_1F_0, 0);
+        if (hasTunnelEscalator)
+            SetEscalatorMetatile(taskId, sEscalatorMetatilesTunnel_0, 0);
         break;
     case 1:
         SetEscalatorMetatile(taskId, gMapHeader.mapLayout->isFrlg ? sEscalatorMetatilesFrlg_BottomRail : sEscalatorMetatiles_1F_1, 0);
+        if (hasTunnelEscalator)
+            SetEscalatorMetatile(taskId, sEscalatorMetatilesTunnel_1, 0);
         break;
     case 2:
         SetEscalatorMetatile(taskId, gMapHeader.mapLayout->isFrlg ? sEscalatorMetatilesFrlg_BottomNext : sEscalatorMetatiles_1F_2, MAPGRID_IMPASSABLE);
         break;
     case 3:
         SetEscalatorMetatile(taskId, gMapHeader.mapLayout->isFrlg ? sEscalatorMetatilesFrlg_Bottom : sEscalatorMetatiles_1F_3, 0);
+        if (hasTunnelEscalator)
+            SetEscalatorMetatile(taskId, sEscalatorMetatilesTunnel_3, 0);
         break;
     case 4:
         SetEscalatorMetatile(taskId, gMapHeader.mapLayout->isFrlg ? sEscalatorMetatilesFrlg_TopNext : sEscalatorMetatiles_2F_0, MAPGRID_IMPASSABLE);

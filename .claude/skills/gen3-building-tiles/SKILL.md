@@ -94,6 +94,8 @@ building or structure.
   - Side entries: `MB_EAST_ARROW_WARP` / `MB_WEST_ARROW_WARP`.
   - Arriving on a door, the player faces south and walks out **in the direction they face**
     (`Task_ExitNonAnimDoor`).
+  - Escalators: warp event and escalator tile both elevation 4, the floor tile beside them elevation 0. Any
+    other mix is either ignored or can't be walked onto.
   - Put warp 0 on the centre door. Append new warps rather than inserting, so other maps'
     `dest_warp_id`s don't shift.
 - **Walk-under / walk-on structures** (Fortree-style):
@@ -107,6 +109,11 @@ building or structure.
 
 ## Gotchas
 
+- **A map draws its neighbour with its own tileset.** Anything seen across a map border needs the same metatile
+  ids in both tilesets, and the same tile slots too if the player can walk over. Warps must be inside their map
+  (a y past the last row never fires).
+- **Close Porymap before editing map files by script.** It keeps the old map in memory and its next save undoes
+  the change.
 - **`make` does not rebuild maps after a `map.bin` edit.** `build/emerald/data/maps.o` doesn't
   track the layout files. Run `rm build/emerald/data/maps.o` before `make`, or the ROM keeps
   the old map.
@@ -129,7 +136,7 @@ building or structure.
   - `install.py`: packs the Tosa pieces. Run `--general` for the guardhouse.
   - `kit.json`: metatile ids, map.bin rows and warp cells for every building.
   - `cities.py`: copies the route gatehouse from Tosa Port into the other towns' tilesets (Petalburg, Dewford,
-    Lavaridge, Lilycove, UbeCity, SeviiIslands, Holon). Ids are in `kit_cities.json`; they differ per tileset.
+    Lavaridge, Lilycove, UbeCity, SeviiIslands, Holon). Ids are in `kit_cities.json`: the same as Tosa Port's in the first four, their own in the rest.
     gTileset_SeviiIslands now has **no free metatile ids**. Never use tiles 496–511 of a secondary: opening
     doors are drawn there.
   - `render_kit.py`: renders buildings back from the installed tileset.

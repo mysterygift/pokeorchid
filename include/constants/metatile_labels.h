@@ -782,26 +782,26 @@
 #define METATILE_Petalburg_CrossingBarrierE_Arm3_PathMid    0x2DB
 #define METATILE_Petalburg_CrossingBarrierE_Arm3_PathRight  0x2E3
 #define METATILE_Petalburg_CrossingBarrierE_Down            0x2C8
-#define METATILE_Petalburg_CrossingBarrierE_RaisedMid       0x2BA
+#define METATILE_Petalburg_CrossingBarrierE_RaisedMid       0x312
 #define METATILE_Petalburg_CrossingBarrierE_RaisedTop       0x2B2
 #define METATILE_Petalburg_CrossingBarrierE_Up              0x2C2
-#define METATILE_Petalburg_CrossingBarrierW_Arm1_Grass      0x2CE
+#define METATILE_Petalburg_CrossingBarrierW_Arm1_Grass      0x314
 #define METATILE_Petalburg_CrossingBarrierW_Arm1_PathLeft   0x2D6
 #define METATILE_Petalburg_CrossingBarrierW_Arm1_PathMid    0x2DE
 #define METATILE_Petalburg_CrossingBarrierW_Arm1_PathRight  0x2E6
-#define METATILE_Petalburg_CrossingBarrierW_Arm2_Grass      0x2CD
-#define METATILE_Petalburg_CrossingBarrierW_Arm2_PathLeft   0x2D5
+#define METATILE_Petalburg_CrossingBarrierW_Arm2_Grass      0x313
+#define METATILE_Petalburg_CrossingBarrierW_Arm2_PathLeft   0x316
 #define METATILE_Petalburg_CrossingBarrierW_Arm2_PathMid    0x2DD
 #define METATILE_Petalburg_CrossingBarrierW_Arm2_PathRight  0x2E5
 #define METATILE_Petalburg_CrossingBarrierW_Arm3_Grass      0x2CC
 #define METATILE_Petalburg_CrossingBarrierW_Arm3_PathLeft   0x2D4
 #define METATILE_Petalburg_CrossingBarrierW_Arm3_PathMid    0x2DC
 #define METATILE_Petalburg_CrossingBarrierW_Arm3_PathRight  0x2E4
-#define METATILE_Petalburg_CrossingBarrierW_Down            0x2CF
+#define METATILE_Petalburg_CrossingBarrierW_Down            0x315
 #define METATILE_Petalburg_CrossingBarrierW_RaisedMid       0x2BD
 #define METATILE_Petalburg_CrossingBarrierW_RaisedTop       0x2B5
 #define METATILE_Petalburg_CrossingBarrierW_Up              0x2C5
-#define METATILE_Petalburg_CrossingSign_Bottom              0x2B8
+#define METATILE_Petalburg_CrossingSign_Bottom              0x311
 #define METATILE_Petalburg_CrossingSign_Top                 0x2B0
 #define METATILE_Petalburg_Door_BirchsLab                   0x249
 #define METATILE_Petalburg_Door_Littleroot                  0x248
@@ -1589,6 +1589,17 @@
 #define METATILE_UrbanInterior_Wall_Brick                      0x214
 #define METATILE_UrbanInterior_Wall_Poster                     0x206
 #define METATILE_UrbanInterior_Wall_Poster_Brick               0x215
+
+// gTileset_UrbanPlatform
+#define METATILE_UrbanPlatform_TunnelEscalator_Tile0_Frame0  0x294
+#define METATILE_UrbanPlatform_TunnelEscalator_Tile0_Frame1  0x338
+#define METATILE_UrbanPlatform_TunnelEscalator_Tile0_Frame2  0x33A
+#define METATILE_UrbanPlatform_TunnelEscalator_Tile1_Frame0  0x295
+#define METATILE_UrbanPlatform_TunnelEscalator_Tile1_Frame1  0x339
+#define METATILE_UrbanPlatform_TunnelEscalator_Tile1_Frame2  0x33B
+#define METATILE_UrbanPlatform_TunnelEscalator_Tile3_Frame0  0x33C
+#define METATILE_UrbanPlatform_TunnelEscalator_Tile3_Frame1  0x33D
+#define METATILE_UrbanPlatform_TunnelEscalator_Tile3_Frame2  0x33E
 
 // gTileset_VermilionCity
 #define METATILE_VermilionCity_Door        0x29E
