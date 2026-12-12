@@ -16,7 +16,7 @@ map / label / secondary uses, point at (see FREE). Colours map onto palette 2 (a
 Run with --maps as well to fix the layouts so each trunk / tip cell matches what is below it.
 Usage: .venv/bin/python dev_scripts/ekat99_tileset/install_trees.py [--maps] [--dry-run]
 """
-import json, os, struct, sys
+import glob, json, os, struct, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -164,13 +164,14 @@ def side_of(m):
             return d[m]
 
 
-def fix_grid(cells, w, h, wrap, stats):
+def fix_grid(cells, w, h, wrap, stats, south=None):
+    """south: {x: metatile} of the connected map's first row, for what is below the last row."""
     out = list(cells)
     at = lambda x, y: cells[(y % h) * w + x] & 0x3FF if wrap else (cells[y * w + x] & 0x3FF if 0 <= y < h else None)
     for y in range(h):
         for x in range(w):
             v = cells[y * w + x]; m = v & 0x3FF; hi = v & ~0x3FF
-            below = at(x, y + 1)
+            below = (south or {}).get(x) if y == h - 1 and not wrap else at(x, y + 1)
             if m in TRUNKISH:
                 s = side_of(m)
                 if below not in CAN_ALL:
@@ -179,7 +180,7 @@ def fix_grid(cells, w, h, wrap, stats):
                     ok, want = m in STACKED, TO_STACKED[s]
                 else:
                     ok, want = m in STAGGERED, TO_STAGGERED[s]
-                if not ok and below is not None:  # bottom row: the next map decides, leave it
+                if not ok and below is not None:  # None: map edge with no neighbour, leave it
                     out[y * w + x] = hi | want; stats["trunk"] += 1
             elif below in CAN_ALL and m in TIP_FOR_GROUND:
                 want = TIP_FOR_GROUND[m][CANOPY[below]]
@@ -189,8 +190,27 @@ def fix_grid(cells, w, h, wrap, stats):
     return out
 
 
+def south_rows(layouts):
+    """layout id -> {x: metatile id of the cell just south, in the map connected below}."""
+    by_id = {l["id"]: l for l in layouts if "id" in l}
+    maps = {}
+    for f in glob.glob(os.path.join(ROOT, "data/maps/*/map.json")):
+        j = json.load(open(f)); maps[j["id"]] = j
+    out = {}
+    for j in maps.values():
+        for c in j.get("connections") or []:
+            l = by_id.get(maps.get(c["map"], {}).get("layout"))
+            if c["direction"] != "down" or not l or l.get("primary_tileset") not in GEN:
+                continue
+            row = struct.unpack("<%dH" % l["width"], open(os.path.join(ROOT, l["blockdata_filepath"]), "rb").read()[:l["width"] * 2])
+            for x, v in enumerate(row):
+                out.setdefault(j["layout"], {})[x + c["offset"]] = v & 0x3FF
+    return out
+
+
 def fix_maps(dry):
     layouts = json.load(open(os.path.join(ROOT, "data/layouts/layouts.json")))["layouts"]
+    south = south_rows(layouts)
     stats = {"trunk": 0, "tip": 0, "no_top": 0, "no_top_by": {}, "files": 0}
     for l in layouts:
         if l.get("primary_tileset") not in GEN:
@@ -205,7 +225,7 @@ def fix_maps(dry):
             if n != w * h:
                 continue
             cells = list(struct.unpack("<%dH" % n, raw))
-            new = fix_grid(cells, w, h, wrap, stats)
+            new = fix_grid(cells, w, h, wrap, stats, south.get(l.get("id")))
             if new != cells:
                 stats["files"] += 1
                 if not dry:
