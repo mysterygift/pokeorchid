@@ -71,11 +71,13 @@ building or structure.
   - General: Water 432–461, SandWaterEdge 464–473, LandWaterEdge 480–489, Waterfall 496–501, Flower 508–511.
   - Tosa: 224–227 (Slateport balloons).
 - **Counting General's free tiles:** a tile is only free if no placed or labelled metatile needs it.
+  - Approved pieces count as used even when no map has them yet: check every `dev_scripts/**/kit*.json`
+    (the guardhouse once lost three tiles this way).
   - Include **secondary tilesets' metatiles that point at General tiles**. Most of General's
     "unused" tiles are used that way.
   - Contest, BattleFrontier and BattlePalace are also paired with gTileset_Building. Their
     references below 512 are ambiguous, so never merge or move a General tile they point at.
-- **Budget after this work:** General has about 1 free tile; Tosa Port about 47 free tiles.
+- **Budget after this work:** General has no free tiles; Tosa Port about 47 free tiles; gTileset_TosaReserve about 280.
   Merging duplicate tiles (flips included) is how General gained room.
 - **Metatile layers:**
   - COVERED: both layers draw under sprites. Use it for buildings.

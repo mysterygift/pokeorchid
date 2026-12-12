@@ -10,8 +10,8 @@ So, by role:
   tip        0x1CE/0x1CF (grass), 0x1C6/0x1C7 (tall grass),
              0x1E8/0x1E9, 0x1EE/0x1EF (other ground)           -> ground + Ct (top layer)
 The right half of every piece is the left half h-flipped (ekat99's tree is symmetric), so the tree needs
-11 tiles. General has no free tiles, so they go into tiles that only the old tree metatiles, or metatiles no
-map / label / secondary uses, point at (see FREE). Colours map onto palette 2 (all already there).
+11 tiles. General has no free tiles, so they go into tiles that only the old tree metatiles, or tiles moved
+out of the way, point at (see FREE). Colours map onto palette 2 (all already there).
 
 Run with --maps as well to fix the layouts so each trunk / tip cell matches what is below it.
 Usage: .venv/bin/python dev_scripts/ekat99_tileset/install_trees.py [--maps] [--dry-run]
@@ -26,10 +26,10 @@ SRC = os.path.join(HERE, "src/ekat99_exterior_1x.png")
 
 PAL = 2
 GRASS = 13
-# tiles freed: only the old tree metatiles use 8, 11, 43, 59, 384, 385, 400, 401; 203 / 408 / 502 are
-# used only by metatiles 0x24, 0x2D, 0x44, 0x8F, 0x98, which no map, label or General-paired secondary uses.
+# the tree's own tiles. 8, 11, 43, 59, 384, 385, 400, 401 were the old tree's. 203, 408 and 502 were the route
+# guardhouse's (station_gatehouse/kit.json "general"), taken by mistake: no map had it placed yet. Its three
+# tiles now live in 504, 240 and 241. Before freeing a General tile, check the kit.json files as well as the maps.
 FREE = [8, 11, 43, 59, 384, 385, 400, 401, 203, 408, 502]
-UNUSED_META = {0x24: 203, 0x2D: 203, 0x44: 203, 0x8F: 408, 0x98: 502}
 
 CANOPY = {0x1D4: 0, 0x1D6: 0, 0x1D5: 1, 0x1D7: 1}
 TRUNK = {0x1DC: 0, 0x1DE: 0, 0x1E6: 0, 0x1DD: 1, 0x1DF: 1, 0x1E7: 1}
@@ -138,10 +138,6 @@ def install_tileset(dry):
             attrs[n] = attrs[ground]
     for n, s in TIP.items():
         setm(n, meta[n * 8:n * 8 + 4], side(s, E["Ct"]))  # keep the ground
-    for n, t in UNUSED_META.items():
-        for i in range(8):
-            if meta[n * 8 + i] & 0x3FF == t:
-                meta[n * 8 + i] = 0
     print("tiles used:", FREE[:len(tiles)])
     if not dry:
         out.putpalette(img.getpalette()); out.save(os.path.join(TS, "tiles.png"))

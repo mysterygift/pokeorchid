@@ -1,4 +1,7 @@
-"""Add the route gatehouse (kit.json: checkpoint_ns, checkpoint_ew) to Porymap's prefabs.
+"""Add the route gatehouse (kit.json: checkpoint_ns, checkpoint_ew) and the guardhouse to Porymap's prefabs.
+
+The guardhouse is drawn entirely from gTileset_General, so it has no secondary and shows on every General map. Put
+the guard NPC in the open cell, bottom row middle.
 
 Porymap's prefabs.json is git-ignored, so this is how to recreate the entries in another checkout. Entries with
 the same name and tilesets are replaced, everything else in the file is kept. Cells the building leaves open
@@ -14,19 +17,21 @@ PREFABS = {"Route Gatehouse (N-S)": "checkpoint_ns", "Route Gatehouse (E-W)": "c
 PRIMARY, SECONDARIES = "gTileset_General", ("gTileset_TosaPort", "gTileset_TosaReserve")  # same ids in both
 
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "prefabs.json")
-kit = json.load(open(os.path.join(HERE, "kit.json")))["tosa"]
+kit = json.load(open(os.path.join(HERE, "kit.json")))
 data = json.load(open(path)) if os.path.exists(path) else []
-for secondary in SECONDARIES:
-    for name, key in PREFABS.items():
-        w, h = kit[key]["size"]
-        entry = {"name": name, "width": w, "height": h, "primary_tileset": PRIMARY, "secondary_tileset": secondary,
-                 "metatiles": [{"x": x, "y": y, "metatile_id": v & 0x3FF, "collision": v >> 10 & 3, "elevation": v >> 12}
-                               for y, row in enumerate(kit[key]["rows"]) for x, v in enumerate(row) if v is not None]}
-        same = [i for i, p in enumerate(data)
-                if (p["name"], p["primary_tileset"], p["secondary_tileset"]) == (name, PRIMARY, secondary)]
-        if same:
-            data[same[0]] = entry
-        else:
-            data.append(entry)
-        print(secondary, name, "%dx%d" % (w, h), len(entry["metatiles"]), "cells", "replaced" if same else "added")
+jobs = [(name, kit["tosa"][key], sec) for sec in SECONDARIES for name, key in PREFABS.items()]
+jobs.append(("Guardhouse", kit["general"]["guardhouse"], ""))
+for name, piece, secondary in jobs:
+    w, h = piece["size"]
+    entry = {"name": name, "width": w, "height": h, "primary_tileset": PRIMARY, "secondary_tileset": secondary,
+             "metatiles": [{"x": x, "y": y, "metatile_id": v & 0x3FF, "collision": v >> 10 & 3, "elevation": v >> 12}
+                           for y, row in enumerate(piece["rows"]) for x, v in enumerate(row) if v is not None]}
+    same = [i for i, p in enumerate(data)
+            if (p["name"], p["primary_tileset"], p["secondary_tileset"]) == (name, PRIMARY, secondary)]
+    if same:
+        data[same[0]] = entry
+    else:
+        data.append(entry)
+    print(secondary or "any secondary", name, "%dx%d" % (w, h), len(entry["metatiles"]), "cells",
+          "replaced" if same else "added")
 json.dump(data, open(path, "w"), indent=2)
