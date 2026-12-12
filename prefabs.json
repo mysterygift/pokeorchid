@@ -843,35 +843,35 @@
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 636,
+        "metatile_id": 761,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 639,
+        "metatile_id": 764,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 637,
+        "metatile_id": 762,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 2,
-        "metatile_id": 638,
+        "metatile_id": 763,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 3,
-        "metatile_id": 644,
+        "metatile_id": 769,
         "collision": 1,
         "elevation": 0
       },
@@ -7273,21 +7273,21 @@
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 659,
+        "metatile_id": 889,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 660,
+        "metatile_id": 890,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 660,
+        "metatile_id": 890,
         "collision": 0,
         "elevation": 3
       },
@@ -7301,7 +7301,7 @@
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 659,
+        "metatile_id": 889,
         "collision": 1,
         "elevation": 3
       },
@@ -7315,14 +7315,14 @@
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 668,
+        "metatile_id": 892,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 1,
-        "metatile_id": 668,
+        "metatile_id": 892,
         "collision": 1,
         "elevation": 0
       },
@@ -7343,7 +7343,7 @@
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 667,
+        "metatile_id": 891,
         "collision": 1,
         "elevation": 0
       },
@@ -7385,7 +7385,7 @@
       {
         "x": 0,
         "y": 3,
-        "metatile_id": 675,
+        "metatile_id": 893,
         "collision": 1,
         "elevation": 0
       },
@@ -7427,7 +7427,7 @@
       {
         "x": 0,
         "y": 4,
-        "metatile_id": 683,
+        "metatile_id": 895,
         "collision": 1,
         "elevation": 0
       },
@@ -7462,7 +7462,7 @@
       {
         "x": 5,
         "y": 4,
-        "metatile_id": 686,
+        "metatile_id": 897,
         "collision": 1,
         "elevation": 0
       }
@@ -8282,42 +8282,42 @@
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 650,
+        "metatile_id": 886,
         "collision": 0,
         "elevation": 5
       },
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 651,
+        "metatile_id": 887,
         "collision": 0,
         "elevation": 5
       },
       {
         "x": 4,
         "y": 0,
-        "metatile_id": 651,
+        "metatile_id": 887,
         "collision": 0,
         "elevation": 5
       },
       {
         "x": 5,
         "y": 0,
-        "metatile_id": 651,
+        "metatile_id": 887,
         "collision": 0,
         "elevation": 5
       },
       {
         "x": 6,
         "y": 0,
-        "metatile_id": 651,
+        "metatile_id": 887,
         "collision": 0,
         "elevation": 5
       },
       {
         "x": 7,
         "y": 0,
-        "metatile_id": 652,
+        "metatile_id": 888,
         "collision": 0,
         "elevation": 5
       },
@@ -8471,7 +8471,7 @@
       {
         "x": 5,
         "y": 3,
-        "metatile_id": 640,
+        "metatile_id": 878,
         "collision": 1,
         "elevation": 0
       },
@@ -8485,7 +8485,7 @@
       {
         "x": 7,
         "y": 3,
-        "metatile_id": 641,
+        "metatile_id": 879,
         "collision": 1,
         "elevation": 0
       },
@@ -21893,399 +21893,399 @@
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 760,
+        "metatile_id": 635,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 0,
-        "metatile_id": 761,
+        "metatile_id": 636,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 5,
         "y": 0,
-        "metatile_id": 762,
+        "metatile_id": 637,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 763,
+        "metatile_id": 638,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 1,
-        "metatile_id": 765,
+        "metatile_id": 640,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 1,
-        "metatile_id": 766,
+        "metatile_id": 641,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 1,
-        "metatile_id": 767,
+        "metatile_id": 642,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 1,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 1,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 1,
-        "metatile_id": 768,
+        "metatile_id": 643,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 769,
+        "metatile_id": 644,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 2,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 2,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 2,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 2,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 2,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 2,
-        "metatile_id": 771,
+        "metatile_id": 648,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 3,
-        "metatile_id": 772,
+        "metatile_id": 649,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 3,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 3,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 3,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 3,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 3,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 3,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 3,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 3,
-        "metatile_id": 774,
+        "metatile_id": 651,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 4,
-        "metatile_id": 775,
+        "metatile_id": 652,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 4,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 4,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 4,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 4,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 4,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 4,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 4,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 4,
-        "metatile_id": 777,
+        "metatile_id": 660,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 5,
-        "metatile_id": 778,
+        "metatile_id": 667,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 5,
-        "metatile_id": 779,
+        "metatile_id": 668,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 5,
-        "metatile_id": 780,
+        "metatile_id": 675,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 5,
-        "metatile_id": 781,
+        "metatile_id": 676,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 5,
-        "metatile_id": 782,
+        "metatile_id": 683,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 5,
-        "metatile_id": 783,
+        "metatile_id": 684,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 5,
-        "metatile_id": 780,
+        "metatile_id": 675,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 5,
-        "metatile_id": 784,
+        "metatile_id": 686,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 5,
-        "metatile_id": 785,
+        "metatile_id": 691,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 6,
-        "metatile_id": 786,
+        "metatile_id": 692,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 6,
-        "metatile_id": 787,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 6,
-        "metatile_id": 787,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 6,
-        "metatile_id": 788,
+        "metatile_id": 697,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 6,
-        "metatile_id": 789,
+        "metatile_id": 631,
         "collision": 0,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 6,
-        "metatile_id": 790,
+        "metatile_id": 698,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 6,
-        "metatile_id": 787,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 6,
-        "metatile_id": 787,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 6,
-        "metatile_id": 791,
+        "metatile_id": 699,
         "collision": 1,
         "elevation": 0
       }
@@ -22301,1721 +22301,1721 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 792,
+        "metatile_id": 700,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 763,
+        "metatile_id": 638,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 0,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 0,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 0,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 0,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 0,
-        "metatile_id": 764,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 0,
-        "metatile_id": 768,
+        "metatile_id": 643,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 0,
-        "metatile_id": 792,
+        "metatile_id": 700,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 793,
+        "metatile_id": 707,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 769,
+        "metatile_id": 644,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 1,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 1,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 1,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 1,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 1,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 1,
-        "metatile_id": 770,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 1,
-        "metatile_id": 771,
+        "metatile_id": 648,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 1,
-        "metatile_id": 794,
+        "metatile_id": 708,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 795,
+        "metatile_id": 711,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 772,
+        "metatile_id": 649,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 2,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 2,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 2,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 2,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 2,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 2,
-        "metatile_id": 773,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 2,
-        "metatile_id": 774,
+        "metatile_id": 651,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 2,
-        "metatile_id": 796,
+        "metatile_id": 717,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 3,
-        "metatile_id": 797,
+        "metatile_id": 718,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 3,
-        "metatile_id": 798,
+        "metatile_id": 719,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 3,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 3,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 3,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 3,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 3,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 3,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 3,
-        "metatile_id": 776,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 3,
-        "metatile_id": 799,
+        "metatile_id": 725,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 3,
-        "metatile_id": 800,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 4,
-        "metatile_id": 801,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 1,
-        "y": 4,
-        "metatile_id": 802,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 4,
-        "metatile_id": 803,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 4,
-        "metatile_id": 779,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 4,
-        "metatile_id": 804,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 4,
-        "metatile_id": 780,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 4,
-        "metatile_id": 804,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 4,
-        "metatile_id": 784,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 4,
-        "metatile_id": 805,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 9,
-        "y": 4,
-        "metatile_id": 806,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 10,
-        "y": 4,
-        "metatile_id": 807,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 1,
-        "y": 5,
-        "metatile_id": 786,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 5,
-        "metatile_id": 787,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 5,
-        "metatile_id": 787,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 5,
-        "metatile_id": 787,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 5,
-        "metatile_id": 787,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 5,
-        "metatile_id": 787,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 5,
-        "metatile_id": 787,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 5,
-        "metatile_id": 787,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 9,
-        "y": 5,
-        "metatile_id": 791,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Route Gatehouse (N-S)",
-    "width": 9,
-    "height": 7,
-    "primary_tileset": "gTileset_General",
-    "secondary_tileset": "gTileset_Dewford",
-    "metatiles": [
-      {
-        "x": 3,
-        "y": 0,
-        "metatile_id": 896,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 0,
-        "metatile_id": 897,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 5,
-        "y": 0,
-        "metatile_id": 898,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 899,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 1,
-        "metatile_id": 901,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 1,
-        "metatile_id": 902,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 1,
-        "metatile_id": 903,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 1,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 1,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 1,
-        "metatile_id": 904,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
-        "metatile_id": 905,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 2,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 2,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 2,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 2,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 2,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 2,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 2,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 2,
-        "metatile_id": 907,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 3,
-        "metatile_id": 908,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 3,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 3,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 3,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 3,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 3,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 3,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 3,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 3,
-        "metatile_id": 910,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 4,
-        "metatile_id": 911,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 4,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 4,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 4,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 4,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 4,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 4,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 4,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 4,
-        "metatile_id": 913,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 5,
-        "metatile_id": 914,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 5,
-        "metatile_id": 915,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 5,
-        "metatile_id": 916,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 5,
-        "metatile_id": 917,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 5,
-        "metatile_id": 918,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 5,
-        "metatile_id": 919,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 5,
-        "metatile_id": 916,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 5,
-        "metatile_id": 920,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 5,
-        "metatile_id": 921,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 6,
-        "metatile_id": 922,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 6,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 6,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 6,
-        "metatile_id": 924,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 6,
-        "metatile_id": 925,
-        "collision": 0,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 6,
-        "metatile_id": 926,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 6,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 6,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 6,
-        "metatile_id": 927,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Route Gatehouse (E-W)",
-    "width": 11,
-    "height": 6,
-    "primary_tileset": "gTileset_General",
-    "secondary_tileset": "gTileset_Dewford",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 928,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 899,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 0,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 0,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 0,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 0,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 0,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 0,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 0,
-        "metatile_id": 900,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 9,
-        "y": 0,
-        "metatile_id": 904,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 10,
-        "y": 0,
-        "metatile_id": 928,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 929,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 905,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 1,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 1,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 1,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 1,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 1,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 1,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 9,
-        "y": 1,
-        "metatile_id": 907,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 10,
-        "y": 1,
-        "metatile_id": 930,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
-        "metatile_id": 931,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 2,
-        "metatile_id": 908,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 2,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 2,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 2,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 2,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 2,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 2,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 2,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 9,
-        "y": 2,
-        "metatile_id": 910,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 10,
-        "y": 2,
-        "metatile_id": 932,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 3,
-        "metatile_id": 933,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 3,
-        "metatile_id": 934,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 3,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 3,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 3,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 3,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 3,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 3,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 3,
-        "metatile_id": 912,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 9,
-        "y": 3,
-        "metatile_id": 935,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 10,
-        "y": 3,
-        "metatile_id": 936,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 4,
-        "metatile_id": 937,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 1,
-        "y": 4,
-        "metatile_id": 938,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 4,
-        "metatile_id": 939,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 4,
-        "metatile_id": 915,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 4,
-        "metatile_id": 940,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 4,
-        "metatile_id": 916,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 4,
-        "metatile_id": 940,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 4,
-        "metatile_id": 920,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 4,
-        "metatile_id": 941,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 9,
-        "y": 4,
-        "metatile_id": 942,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 10,
-        "y": 4,
-        "metatile_id": 943,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 1,
-        "y": 5,
-        "metatile_id": 922,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 5,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 5,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 5,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 5,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 5,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 5,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 5,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 9,
-        "y": 5,
-        "metatile_id": 927,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Route Gatehouse (N-S)",
-    "width": 9,
-    "height": 7,
-    "primary_tileset": "gTileset_General",
-    "secondary_tileset": "gTileset_Lavaridge",
-    "metatiles": [
-      {
-        "x": 3,
-        "y": 0,
-        "metatile_id": 960,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 0,
-        "metatile_id": 961,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 5,
-        "y": 0,
-        "metatile_id": 962,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 963,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 964,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 964,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 1,
-        "metatile_id": 965,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 1,
-        "metatile_id": 966,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 1,
-        "metatile_id": 967,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 1,
-        "metatile_id": 964,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 1,
-        "metatile_id": 964,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 1,
-        "metatile_id": 968,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
-        "metatile_id": 969,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 2,
-        "metatile_id": 970,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 2,
-        "metatile_id": 970,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 2,
-        "metatile_id": 970,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 2,
-        "metatile_id": 970,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 2,
-        "metatile_id": 970,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 2,
-        "metatile_id": 970,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 2,
-        "metatile_id": 970,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 2,
-        "metatile_id": 971,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 3,
-        "metatile_id": 972,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 3,
-        "metatile_id": 973,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 3,
-        "metatile_id": 973,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 3,
-        "metatile_id": 973,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 3,
-        "metatile_id": 973,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 3,
-        "metatile_id": 973,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 3,
-        "metatile_id": 973,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 3,
-        "metatile_id": 973,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
-        "y": 3,
-        "metatile_id": 974,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 4,
-        "metatile_id": 975,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 4,
         "metatile_id": 976,
         "collision": 1,
         "elevation": 0
       },
       {
-        "x": 2,
-        "y": 4,
-        "metatile_id": 976,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 4,
-        "metatile_id": 976,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 4,
-        "metatile_id": 976,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 4,
-        "metatile_id": 976,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 4,
-        "metatile_id": 976,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 4,
-        "metatile_id": 976,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 8,
+        "x": 0,
         "y": 4,
         "metatile_id": 977,
-        "collision": 1,
-        "elevation": 0
+        "collision": 0,
+        "elevation": 3
       },
       {
-        "x": 0,
-        "y": 5,
+        "x": 1,
+        "y": 4,
         "metatile_id": 978,
         "collision": 1,
         "elevation": 0
       },
       {
-        "x": 1,
-        "y": 5,
+        "x": 2,
+        "y": 4,
         "metatile_id": 979,
         "collision": 1,
         "elevation": 0
       },
       {
-        "x": 2,
-        "y": 5,
-        "metatile_id": 980,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
         "x": 3,
-        "y": 5,
-        "metatile_id": 981,
+        "y": 4,
+        "metatile_id": 668,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
-        "y": 5,
-        "metatile_id": 982,
+        "y": 4,
+        "metatile_id": 980,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
-        "y": 5,
-        "metatile_id": 983,
+        "y": 4,
+        "metatile_id": 675,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
-        "y": 5,
+        "y": 4,
         "metatile_id": 980,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
+        "y": 4,
+        "metatile_id": 686,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 4,
+        "metatile_id": 981,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 9,
+        "y": 4,
+        "metatile_id": 982,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 10,
+        "y": 4,
+        "metatile_id": 983,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
         "y": 5,
-        "metatile_id": 984,
+        "metatile_id": 692,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 5,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 5,
-        "metatile_id": 985,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 9,
+        "y": 5,
+        "metatile_id": 699,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Route Gatehouse (N-S)",
+    "width": 9,
+    "height": 7,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_Dewford",
+    "metatiles": [
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 635,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "metatile_id": 636,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "metatile_id": 637,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 638,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 640,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 641,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "metatile_id": 642,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 1,
+        "metatile_id": 643,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 644,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "metatile_id": 648,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 649,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 3,
+        "metatile_id": 651,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 652,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 4,
+        "metatile_id": 660,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "metatile_id": 667,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "metatile_id": 668,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 675,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "metatile_id": 676,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "metatile_id": 683,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "metatile_id": 684,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "metatile_id": 675,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 5,
+        "metatile_id": 686,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 5,
+        "metatile_id": 691,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 6,
-        "metatile_id": 986,
+        "metatile_id": 692,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 6,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 6,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 6,
-        "metatile_id": 988,
+        "metatile_id": 697,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 6,
-        "metatile_id": 989,
+        "metatile_id": 631,
         "collision": 0,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 6,
-        "metatile_id": 990,
+        "metatile_id": 698,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 6,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 6,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 6,
-        "metatile_id": 991,
+        "metatile_id": 699,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Route Gatehouse (E-W)",
+    "width": 11,
+    "height": 6,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_Dewford",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 700,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 638,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 0,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 9,
+        "y": 0,
+        "metatile_id": 643,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 10,
+        "y": 0,
+        "metatile_id": 700,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 707,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 644,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 1,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 9,
+        "y": 1,
+        "metatile_id": 648,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 10,
+        "y": 1,
+        "metatile_id": 708,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 711,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 649,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 9,
+        "y": 2,
+        "metatile_id": 651,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 10,
+        "y": 2,
+        "metatile_id": 717,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 718,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 719,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 3,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 9,
+        "y": 3,
+        "metatile_id": 725,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 10,
+        "y": 3,
+        "metatile_id": 976,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 977,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 978,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 979,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "metatile_id": 668,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "metatile_id": 980,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "metatile_id": 675,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "metatile_id": 980,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "metatile_id": 686,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 4,
+        "metatile_id": 981,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 9,
+        "y": 4,
+        "metatile_id": 982,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 10,
+        "y": 4,
+        "metatile_id": 983,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "metatile_id": 692,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 5,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 9,
+        "y": 5,
+        "metatile_id": 699,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Route Gatehouse (N-S)",
+    "width": 9,
+    "height": 7,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_Lavaridge",
+    "metatiles": [
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 635,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "metatile_id": 636,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "metatile_id": 637,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 638,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 640,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 641,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "metatile_id": 642,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 1,
+        "metatile_id": 643,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 644,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "metatile_id": 648,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 649,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 3,
+        "metatile_id": 651,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 652,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 4,
+        "metatile_id": 660,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "metatile_id": 667,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "metatile_id": 668,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 675,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "metatile_id": 676,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "metatile_id": 683,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "metatile_id": 684,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "metatile_id": 675,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 5,
+        "metatile_id": 686,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 5,
+        "metatile_id": 691,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 6,
+        "metatile_id": 692,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 6,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "metatile_id": 697,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "metatile_id": 631,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 6,
+        "metatile_id": 698,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 6,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 6,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 6,
+        "metatile_id": 699,
         "collision": 1,
         "elevation": 0
       }
@@ -24031,448 +24031,448 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 992,
+        "metatile_id": 700,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 963,
+        "metatile_id": 638,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 964,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 964,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 0,
-        "metatile_id": 964,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 0,
-        "metatile_id": 964,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 0,
-        "metatile_id": 964,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 0,
-        "metatile_id": 964,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 0,
-        "metatile_id": 964,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 0,
-        "metatile_id": 968,
+        "metatile_id": 643,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 0,
-        "metatile_id": 992,
+        "metatile_id": 700,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 993,
+        "metatile_id": 707,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 969,
+        "metatile_id": 644,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 970,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 1,
-        "metatile_id": 970,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 1,
-        "metatile_id": 970,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 1,
-        "metatile_id": 970,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 1,
-        "metatile_id": 970,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 1,
-        "metatile_id": 970,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 1,
-        "metatile_id": 970,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 1,
-        "metatile_id": 971,
+        "metatile_id": 648,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 1,
-        "metatile_id": 994,
+        "metatile_id": 708,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 995,
+        "metatile_id": 711,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 972,
+        "metatile_id": 649,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 973,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 2,
-        "metatile_id": 973,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 2,
-        "metatile_id": 973,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 2,
-        "metatile_id": 973,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 2,
-        "metatile_id": 973,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 2,
-        "metatile_id": 973,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 2,
-        "metatile_id": 973,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 2,
-        "metatile_id": 974,
+        "metatile_id": 651,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 2,
-        "metatile_id": 996,
+        "metatile_id": 717,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 3,
-        "metatile_id": 997,
+        "metatile_id": 718,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 3,
-        "metatile_id": 998,
+        "metatile_id": 719,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 3,
-        "metatile_id": 976,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 3,
-        "metatile_id": 976,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 3,
-        "metatile_id": 976,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 3,
-        "metatile_id": 976,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 3,
-        "metatile_id": 976,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 3,
-        "metatile_id": 976,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 3,
-        "metatile_id": 976,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 3,
-        "metatile_id": 999,
+        "metatile_id": 725,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 3,
-        "metatile_id": 1000,
+        "metatile_id": 976,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 4,
-        "metatile_id": 1001,
+        "metatile_id": 977,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 4,
-        "metatile_id": 1002,
+        "metatile_id": 978,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
-        "y": 4,
-        "metatile_id": 1003,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
         "y": 4,
         "metatile_id": 979,
         "collision": 1,
         "elevation": 0
       },
       {
-        "x": 4,
+        "x": 3,
         "y": 4,
-        "metatile_id": 1004,
+        "metatile_id": 668,
         "collision": 1,
         "elevation": 0
       },
       {
-        "x": 5,
+        "x": 4,
         "y": 4,
         "metatile_id": 980,
         "collision": 1,
         "elevation": 0
       },
       {
+        "x": 5,
+        "y": 4,
+        "metatile_id": 675,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
         "x": 6,
         "y": 4,
-        "metatile_id": 1004,
+        "metatile_id": 980,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 4,
-        "metatile_id": 984,
+        "metatile_id": 686,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 4,
-        "metatile_id": 1005,
+        "metatile_id": 981,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 4,
-        "metatile_id": 1006,
+        "metatile_id": 982,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 4,
-        "metatile_id": 1007,
+        "metatile_id": 983,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 5,
-        "metatile_id": 986,
+        "metatile_id": 692,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 5,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 5,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 5,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 5,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 5,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 5,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 5,
-        "metatile_id": 987,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 5,
-        "metatile_id": 991,
+        "metatile_id": 699,
         "collision": 1,
         "elevation": 0
       }
@@ -24488,399 +24488,399 @@
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 872,
+        "metatile_id": 635,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 0,
-        "metatile_id": 873,
+        "metatile_id": 636,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 5,
         "y": 0,
-        "metatile_id": 874,
+        "metatile_id": 637,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 875,
+        "metatile_id": 638,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 1,
-        "metatile_id": 877,
+        "metatile_id": 640,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 1,
-        "metatile_id": 878,
+        "metatile_id": 641,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 1,
-        "metatile_id": 879,
+        "metatile_id": 642,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 1,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 1,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 1,
-        "metatile_id": 880,
+        "metatile_id": 643,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 881,
+        "metatile_id": 644,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 2,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 2,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 2,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 2,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 2,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 2,
-        "metatile_id": 883,
+        "metatile_id": 648,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 3,
-        "metatile_id": 884,
+        "metatile_id": 649,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 3,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 3,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 3,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 3,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 3,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 3,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 3,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 3,
-        "metatile_id": 886,
+        "metatile_id": 651,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 4,
-        "metatile_id": 887,
+        "metatile_id": 652,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 4,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 4,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 4,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 4,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 4,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 4,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 4,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 4,
-        "metatile_id": 889,
+        "metatile_id": 660,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 5,
-        "metatile_id": 890,
+        "metatile_id": 667,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 5,
-        "metatile_id": 891,
+        "metatile_id": 668,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 5,
-        "metatile_id": 892,
+        "metatile_id": 675,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 5,
-        "metatile_id": 893,
+        "metatile_id": 676,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 5,
-        "metatile_id": 894,
+        "metatile_id": 683,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 5,
-        "metatile_id": 895,
+        "metatile_id": 684,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 5,
-        "metatile_id": 892,
+        "metatile_id": 675,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 5,
-        "metatile_id": 896,
+        "metatile_id": 686,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 5,
-        "metatile_id": 897,
+        "metatile_id": 691,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 6,
-        "metatile_id": 898,
+        "metatile_id": 692,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 6,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 6,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 6,
-        "metatile_id": 900,
+        "metatile_id": 697,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 6,
-        "metatile_id": 901,
+        "metatile_id": 631,
         "collision": 0,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 6,
-        "metatile_id": 902,
+        "metatile_id": 698,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 6,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 6,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 6,
-        "metatile_id": 903,
+        "metatile_id": 699,
         "collision": 1,
         "elevation": 0
       }
@@ -24896,448 +24896,448 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 904,
+        "metatile_id": 700,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 875,
+        "metatile_id": 638,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 0,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 0,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 0,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 0,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 0,
-        "metatile_id": 876,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 0,
-        "metatile_id": 880,
+        "metatile_id": 643,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 0,
-        "metatile_id": 904,
+        "metatile_id": 700,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 905,
+        "metatile_id": 707,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 881,
+        "metatile_id": 644,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 1,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 1,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 1,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 1,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 1,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 1,
-        "metatile_id": 882,
+        "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 1,
-        "metatile_id": 883,
+        "metatile_id": 648,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 1,
-        "metatile_id": 906,
+        "metatile_id": 708,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 907,
+        "metatile_id": 711,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 884,
+        "metatile_id": 649,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 2,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 2,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 2,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 2,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 2,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 2,
-        "metatile_id": 885,
+        "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 2,
-        "metatile_id": 886,
+        "metatile_id": 651,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 2,
-        "metatile_id": 908,
+        "metatile_id": 717,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 3,
-        "metatile_id": 909,
+        "metatile_id": 718,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 3,
-        "metatile_id": 910,
+        "metatile_id": 719,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 3,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 3,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 3,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 3,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 3,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 3,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 3,
-        "metatile_id": 888,
+        "metatile_id": 659,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 3,
-        "metatile_id": 911,
+        "metatile_id": 725,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 3,
-        "metatile_id": 912,
+        "metatile_id": 976,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 4,
-        "metatile_id": 913,
+        "metatile_id": 977,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 4,
-        "metatile_id": 914,
+        "metatile_id": 978,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 4,
-        "metatile_id": 915,
+        "metatile_id": 979,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 4,
-        "metatile_id": 891,
+        "metatile_id": 668,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 4,
-        "metatile_id": 916,
+        "metatile_id": 980,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 4,
-        "metatile_id": 892,
+        "metatile_id": 675,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 4,
-        "metatile_id": 916,
+        "metatile_id": 980,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 4,
-        "metatile_id": 896,
+        "metatile_id": 686,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 4,
-        "metatile_id": 917,
+        "metatile_id": 981,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 4,
-        "metatile_id": 918,
+        "metatile_id": 982,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 10,
         "y": 4,
-        "metatile_id": 919,
+        "metatile_id": 983,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 5,
-        "metatile_id": 898,
+        "metatile_id": 692,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 5,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 5,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 4,
         "y": 5,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 5,
         "y": 5,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 6,
         "y": 5,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 7,
         "y": 5,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 8,
         "y": 5,
-        "metatile_id": 899,
+        "metatile_id": 696,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 9,
         "y": 5,
-        "metatile_id": 903,
+        "metatile_id": 699,
         "collision": 1,
         "elevation": 0
       }

@@ -3,9 +3,17 @@
 Copy the route gatehouse (kit.json: checkpoint_ns, checkpoint_ew) from gTileset_TosaPort into the secondary
 tileset of every town that isn't on Tosa Port, so any town can have a gateway's exterior.
 
-The art and behaviours are Tosa Port's, byte for byte; only the tile slots and metatile ids differ. Nothing that
-a map, script, door or metatile already uses is touched:
-  * metatiles go after the tileset's last one, as one block (Porymap shows it as six rows of eight);
+The art and behaviours are Tosa Port's, byte for byte. Only the tile slots differ, and in some tilesets the ids:
+  * SAME_IDS (Petalburg, Dewford, Lavaridge, Lilycove) are towns whose routes use Tosa Port or Tosa Reserve. A map
+    draws its neighbour across the border with its OWN tileset, so the gatehouse must have the same metatile ids on
+    both sides or it shows as rubbish from next door. Metatiles that were at those ids are moved to free ones, and
+    maps, borders, metatile_labels.h and prefabs.json are re-pointed (close Porymap, or reload its project after).
+    The art also takes Tosa Port's tile slots, so it stays intact while the player walks over the border (the game
+    swaps the tileset without redrawing). Dewford and Lavaridge animate a few of those slots, so it can't there:
+    keep the player off the border beside a gatehouse. When the building stands wholly on the far side, its back to this town, put the town's warp on the last row with a piece of plain grass that
+    behaves as a south-arrow warp ("grass_south_arrow" in kit_cities.json).
+  * The others only meet maps on the same tileset, so metatiles go after the last one, as one block (Porymap shows
+    it as six rows of eight);
   * tiles go into slots no metatile points at, blank ones first. Slots written at run time are never used:
     the tileset's animations (ANIM) and the last 16 (field_door.c draws opening doors there).
 gTileset_SeviiIslands is short of metatile ids, so there the block also takes Rustboro City leftovers that no map,
@@ -48,6 +56,8 @@ CITIES = {
     "gTileset_SeviiIslands": ("sevii_islands", GENERAL, RUSTBORO, ("SeviiIslands", "Rustboro")),
     "gTileset_Holon": ("holon", HOLON, set(), ("Holon",)),
 }
+SAME_IDS = {"gTileset_Petalburg", "gTileset_Dewford", "gTileset_Lavaridge", "gTileset_Lilycove"}
+GRASS, MB_SOUTH_ARROW_WARP = 1, 0x65
 DOOR_TILES = set(range(496, 512))
 
 
@@ -99,14 +109,67 @@ def spare(ts, name, used):
     return sorted(set(out)), lost
 
 
+def move_away(name, prefixes, meta, attrs, ids, old):
+    """Empty the metatile slots `ids`, keeping what was in them under free ids. old = our previous block."""
+    for d in old:
+        meta[d - 512] = [0] * 8
+        attrs[d - 512] = 0
+    used = in_use(name, prefixes)
+    while len(meta) + 512 <= max(ids):
+        meta.append([0] * 8)
+        attrs.append(0)
+    full = [i for i in ids if any(meta[i - 512])]
+    assert not {i for i in ids if i in used} - set(full), "an empty metatile is placed"
+    free = [i for i in range(512, 1024) if i not in ids and i not in used and (
+        i - 512 >= len(meta) or not any(meta[i - 512]))]
+    free.sort(key=lambda i: (i not in old, i < 512 + len(meta), i))        # our old block, then new ids at the end
+    to = dict(zip(sorted(full), sorted(free[:len(full)])))
+    assert len(to) == len(full), name + " has no room"
+    while to and len(meta) + 512 <= max(to.values()):
+        meta.append([0] * 8)
+        attrs.append(0)
+    for a, b in to.items():
+        meta[b - 512], attrs[b - 512] = meta[a - 512], attrs[a - 512]
+        meta[a - 512], attrs[a - 512] = [0] * 8, 0
+
+    paths = {P(l[f]) for l in json.load(open(P("data", "layouts", "layouts.json")))["layouts"]
+             if l.get("secondary_tileset") == name for f in ("blockdata_filepath", "border_filepath")}
+    maps = 0
+    for p in sorted(paths):
+        raw = open(p, "rb").read() if os.path.exists(p) else b""
+        new = struct.pack("<%dH" % (len(raw) // 2), *(
+            v & ~0x3FF | to.get(v & 0x3FF, v & 0x3FF) for v in struct.unpack("<%dH" % (len(raw) // 2), raw)))
+        if new != raw:
+            open(p, "wb").write(new)
+            maps += 1
+    path = P("include", "constants", "metatile_labels.h")
+    text = open(path).read()
+    for p in prefixes:
+        text = re.sub(r"(METATILE_%s_\w+\s+)0x([0-9A-Fa-f]+)" % p,
+                      lambda m: m[0] if int(m[2], 16) not in to else "%s0x%03X" % (m[1], to[int(m[2], 16)]), text)
+    open(path, "w").write(text)
+    path = P("prefabs.json")
+    data = json.load(open(path))
+    for p in data:
+        if p["secondary_tileset"] == name and not p["name"].startswith("Route Gatehouse"):
+            for c in p["metatiles"]:
+                c["metatile_id"] = to.get(c["metatile_id"], c["metatile_id"])
+    json.dump(data, open(path, "w"), indent=2)
+    print("   moved %d metatiles (%s), re-pointed %d map files" % (
+        len(to), " ".join("%03x>%03x" % i for i in to.items()), maps))
+
+
 def install(name, src, ids, done):
     folder, primary, anim, prefixes = CITIES[name]
     ts = Tileset("secondary/" + folder)
     meta, attrs = [list(m) for m in ts.metatiles], list(ts.attrs)
     used = in_use(name, prefixes)
     note = ""
-    if name in done:                                     # keep the ids, repack the tiles
-        dst = done[name]["metatiles"]
+    prev = done.get(name, {}).get("metatiles", [])
+    if prev and (name not in SAME_IDS or prev == ids):   # keep the ids, repack the tiles
+        dst = prev
+    elif name in SAME_IDS:
+        dst = ids
     else:
         start = -(-len(meta) // 8) * 8
         if start + len(ids) <= 512:
@@ -131,6 +194,8 @@ def install(name, src, ids, done):
 
     tiles = {i: t for i, t in enumerate(ts.tiles)}
     before = wanted()
+    if name in SAME_IDS and prev != ids:
+        move_away(name, prefixes, meta, attrs, ids, prev)
     for d in dst:
         meta[d - 512] = [0] * 8
     need = wanted()
@@ -138,11 +203,25 @@ def install(name, src, ids, done):
     mine = before - need if name in done else set()      # a re-run frees its own tiles and takes them again
     for i in mine:
         tiles[i] = blank
+    shared = set()                                       # SAME_IDS: the tile slots to share with Tosa Port
+    moved = {}
+    if name in SAME_IDS:
+        shared = {(e & 0x3FF) - 512 for m in ids for e in src.metatiles[m - 512] if e & 0x3FF >= 512} - anim
+        spots = [i for i in range(512) if i not in need | anim | DOOR_TILES | shared]
+        spots.sort(key=lambda i: (0 if i in tiles and tiles[i] == blank else 1 if i not in tiles else 2, i))
+        moved = dict(zip(sorted(shared & need - {0}), spots))
+        for a, b in moved.items():
+            tiles[b], tiles[a] = tiles[a], blank
+        for m in meta:
+            for q, e in enumerate(m):
+                if e & 0x3FF >= 512 and (e & 0x3FF) - 512 in moved:
+                    m[q] = e & 0xFC00 | moved[(e & 0x3FF) - 512] + 512
+        need = wanted()
     index = {}
     for i in sorted(need - anim - DOOR_TILES):
         if i in tiles:
             index.setdefault(key(tiles[i]), i)
-    slots = [i for i in range(512) if i not in need | anim | DOOR_TILES]
+    slots = [i for i in range(512) if i not in need | anim | DOOR_TILES | shared]
     slots.sort(key=lambda i: (0 if tiles.get(i, blank) == blank and i in tiles else 1 if i not in tiles else 2, i))
     new = {}
 
@@ -151,6 +230,9 @@ def install(name, src, ids, done):
         if n < 512:
             return e
         t = src.tiles[n - 512]
+        if n - 512 in shared:
+            new[n - 512] = t
+            return e
         for v, f in flips(t):
             if key(v) in index:
                 return index[key(v)] + 512 | (e & 0xC00) ^ f | e & 0xF000
@@ -163,16 +245,28 @@ def install(name, src, ids, done):
         meta[d - 512] = [entry(e) for e in src.metatiles[m - 512]]
         attrs[d - 512] = src.attrs[m - 512]
 
+    arrow = done.get(name, {}).get("grass_south_arrow")
+    if name in SAME_IDS:
+        general = Tileset("primary/general")
+        if arrow is None:
+            arrow = next(i for i in range(0x3D8, 1024) if i not in used and (
+                i - 512 >= len(meta) or not any(meta[i - 512])))
+        while len(meta) + 512 <= arrow:
+            meta.append([0] * 8)
+            attrs.append(0)
+        meta[arrow - 512] = list(general.metatiles[GRASS])
+        attrs[arrow - 512] = general.attrs[GRASS] & 0xFF00 | MB_SOUTH_ARROW_WARP
+
     path = os.path.join(ts.dir, "tiles.png")
     img = Image.open(path)
-    top = max(new)
+    top = max([*new, *moved.values()])
     size = (img.width, max(img.height, (top // (img.width // 8) + 1) * 8))
     big = Image.new("P", size, 0)
     big.putpalette(img.getpalette())
     big.paste(img, (0, 0))
     px = big.load()
     art = sum(tiles.get(s, blank) != blank for s in new)
-    for s, t in {**{i: blank for i in mine}, **new}.items():
+    for s, t in {**{i: blank for i in mine | set(moved)}, **{b: tiles[b] for b in moved.values()}, **new}.items():
         for y in range(8):
             for x in range(8):
                 px[s % (img.width // 8) * 8 + x, s // (img.width // 8) * 8 + y] = t[y][x]
@@ -187,7 +281,7 @@ def install(name, src, ids, done):
         open(GRAPHICS, "w", newline="").write(text)
     print("%s: metatiles %03x-%03x, %d new tiles (%d over unused art)%s; left: %d metatiles, %d tiles"
           % (name, min(dst), max(dst), len(new), art, note, 512 - sum(map(any, meta)), len(slots)))
-    return dict(zip(ids, dst))
+    return dict(zip(ids, dst)), arrow
 
 
 def main():
@@ -197,8 +291,10 @@ def main():
     ids = list(dict.fromkeys(v & 0x3FF for k in PIECES for r in kit[k]["rows"] for v in r if v is not None))
     out = {}
     for name in CITIES:
-        to = install(name, src, ids, done)
+        to, arrow = install(name, src, ids, done)
         out[name] = {"primary": CITIES[name][1], "metatiles": list(to.values())}
+        if arrow:
+            out[name]["grass_south_arrow"] = arrow
         for k in PIECES:
             rows = [[None if v is None else v & ~0x3FF | to[v & 0x3FF] for v in r] for r in kit[k]["rows"]]
             out[name][k] = {"size": kit[k]["size"], "warps": kit[k]["warps"], "rows": rows}

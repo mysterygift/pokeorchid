@@ -260,7 +260,15 @@
       "flag": "FLAG_TEMP_11"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_TELOK_TOWN_SOUTH_TOSA_RESERVE_GATEWAY",
+      "dest_warp_id": "1"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {
