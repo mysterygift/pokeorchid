@@ -1,1 +1,152 @@
 mapscripts RailwayTunnels_B1F_MapScripts {}
+
+// Railway Tunnels B1F: the maintenance level under Tosa Port station. Bikers have taken over
+// since the trains stopped, and a couple of Super Nerds come down for the old rail kit.
+// Trainers in the order you meet them: Kumar, Desmond, Hafiz, Marcus, Wei Jie, Zul. Boon Kiat and two
+// of the item balls are in pockets cut off by the drainage channels (needs Surf).
+// The stairs at the far end (38,2) lead down to RailwayTunnels_B2F.
+
+script RailwayTunnels_B1F_EventScript_Worker {
+    lock
+    faceplayer
+    if (var(VAR_RAILWAY_TUNNELS_STATE) >= 3) {
+        msgbox(format("The smog's thinning out already! Whatever you did down there, the whole crew owes you one."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I'm meant to be inspecting the drains, but I can barely see my own hands in this smog.\pIt's pouring up the stairs from the lowest level, right at the far end of the tunnels."), MSGBOX_NPC)
+    }
+    release
+    end
+}
+
+script RailwayTunnels_B1F_EventScript_Kumar {
+    trainerbattle_single(TRAINER_KUMAR, RailwayTunnels_B1F_Text_KumarIntro, RailwayTunnels_B1F_Text_KumarDefeat)
+    msgbox(RailwayTunnels_B1F_Text_KumarPostBattle, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script RailwayTunnels_B1F_EventScript_Desmond {
+    trainerbattle_single(TRAINER_DESMOND, RailwayTunnels_B1F_Text_DesmondIntro, RailwayTunnels_B1F_Text_DesmondDefeat)
+    msgbox(RailwayTunnels_B1F_Text_DesmondPostBattle, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script RailwayTunnels_B1F_EventScript_Hafiz {
+    trainerbattle_single(TRAINER_HAFIZ, RailwayTunnels_B1F_Text_HafizIntro, RailwayTunnels_B1F_Text_HafizDefeat)
+    msgbox(RailwayTunnels_B1F_Text_HafizPostBattle, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script RailwayTunnels_B1F_EventScript_Marcus {
+    trainerbattle_single(TRAINER_MARCUS, RailwayTunnels_B1F_Text_MarcusIntro, RailwayTunnels_B1F_Text_MarcusDefeat)
+    msgbox(RailwayTunnels_B1F_Text_MarcusPostBattle, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script RailwayTunnels_B1F_EventScript_WeiJie {
+    trainerbattle_single(TRAINER_WEI_JIE, RailwayTunnels_B1F_Text_WeiJieIntro, RailwayTunnels_B1F_Text_WeiJieDefeat)
+    msgbox(RailwayTunnels_B1F_Text_WeiJiePostBattle, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script RailwayTunnels_B1F_EventScript_Zul {
+    trainerbattle_single(TRAINER_ZUL, RailwayTunnels_B1F_Text_ZulIntro, RailwayTunnels_B1F_Text_ZulDefeat)
+    msgbox(RailwayTunnels_B1F_Text_ZulPostBattle, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script RailwayTunnels_B1F_EventScript_BoonKiat {
+    trainerbattle_single(TRAINER_BOON_KIAT, RailwayTunnels_B1F_Text_BoonKiatIntro, RailwayTunnels_B1F_Text_BoonKiatDefeat)
+    msgbox(RailwayTunnels_B1F_Text_BoonKiatPostBattle, MSGBOX_AUTOCLOSE)
+    end
+}
+
+// Kumar (Biker)
+text RailwayTunnels_B1F_Text_KumarIntro {
+    format("Oi, these tunnels are our turf now! The trains stopped, so nobody's going to tell us to leave.")
+}
+
+text RailwayTunnels_B1F_Text_KumarDefeat {
+    format("Aiyo, my engine's stalled!")
+}
+
+text RailwayTunnels_B1F_Text_KumarPostBattle {
+    format("We only came down here because it was quiet. Then the Koffing started turning up by the dozen.")
+}
+
+// Desmond (Biker)
+text RailwayTunnels_B1F_Text_DesmondIntro {
+    format("Nobody comes down here except us. You must be lost, or looking for trouble!")
+}
+
+text RailwayTunnels_B1F_Text_DesmondDefeat {
+    format("Fine, fine, you win this one.")
+}
+
+text RailwayTunnels_B1F_Text_DesmondPostBattle {
+    format("Grimer loves it down here. All the sludge in these drains is like a buffet for it.")
+}
+
+// Hafiz (Biker)
+text RailwayTunnels_B1F_Text_HafizIntro {
+    format("I've been racing through these tunnels every night since the trains stopped. Let's see if you can keep up!")
+}
+
+text RailwayTunnels_B1F_Text_HafizDefeat {
+    format("Beaten by a wheel's length...")
+}
+
+text RailwayTunnels_B1F_Text_HafizPostBattle {
+    format("Every night there's a van parked by the old service hatch. Somebody's bringing those Koffing in on purpose.")
+}
+
+// Marcus (Biker)
+text RailwayTunnels_B1F_Text_MarcusIntro {
+    format("This smog is ruining my paint job, and I'm in a terrible mood. Let's battle!")
+}
+
+text RailwayTunnels_B1F_Text_MarcusDefeat {
+    format("Great, now my pride's ruined as well.")
+}
+
+text RailwayTunnels_B1F_Text_MarcusPostBattle {
+    format("I saw a guy in a stripy bandana carrying crates down to the lower level. He didn't look like rail staff to me.")
+}
+
+// Wei Jie (Super Nerd)
+text RailwayTunnels_B1F_Text_WeiJieIntro {
+    format("Did you know these tunnels are older than the metro itself? I come down here to study the original signalling equipment!")
+}
+
+text RailwayTunnels_B1F_Text_WeiJieDefeat {
+    format("My calculations didn't account for you.")
+}
+
+text RailwayTunnels_B1F_Text_WeiJiePostBattle {
+    format("I came to photograph the old switch boxes. So far, all I've managed to photograph is smog.")
+}
+
+// Zul (Biker), guarding the stairs down
+text RailwayTunnels_B1F_Text_ZulIntro {
+    format("The stairs to the lower level are right behind me. You'll have to get past me first!")
+}
+
+text RailwayTunnels_B1F_Text_ZulDefeat {
+    format("Alright, alright, the stairs are all yours.")
+}
+
+text RailwayTunnels_B1F_Text_ZulPostBattle {
+    format("Don't say I didn't warn you. There are some serious-looking people down there, and they don't like visitors.")
+}
+
+// Boon Kiat (Super Nerd), in the south pocket across the channel
+text RailwayTunnels_B1F_Text_BoonKiatIntro {
+    format("Nobody ever finds my secret study spot! I suppose I'll have to defend it.")
+}
+
+text RailwayTunnels_B1F_Text_BoonKiatDefeat {
+    format("My secret spot has been compromised!")
+}
+
+text RailwayTunnels_B1F_Text_BoonKiatPostBattle {
+    format("These tunnels used to flood every monsoon season. The engineers dug these channels to carry all the rainwater away.")
+}

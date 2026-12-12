@@ -176,7 +176,7 @@
 #define VAR_RUSTURF_TUNNEL_STATE                         0x409A
 #define VAR_SHOP_PRICE_MULTIPLIER                        0x409B // Sevii: buy-price multiplier for the next pokemart (0 = x1); the stall script resets it
 #define VAR_ELITE_4_STATE                                0x409C
-#define VAR_UNUSED_0x409D                                0x409D // Unused Var
+#define VAR_RAILWAY_TUNNELS_STATE                        0x409D // 0: closed, 1: escorted to platform, 2: briefed, 3: deal broken up, 4: Rail Card received
 #define VAR_MOSSDEEP_SPACE_CENTER_STAIR_GUARD_STATE      0x409E
 #define VAR_MOSSDEEP_SPACE_CENTER_STATE                  0x409F
 #define VAR_SLATEPORT_HARBOR_STATE                       0x40A0

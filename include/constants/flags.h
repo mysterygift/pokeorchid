@@ -528,10 +528,10 @@
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
 #define FLAG_NIGHT_SAFARI_BUST_DONE          0x1DE // Orchid: Team Torrent cleared out of the Night Safari grove
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
-#define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
+#define FLAG_ITEM_RAILWAY_TUNNELS_B1F_ANTIDOTE     0x1DF // Railway Tunnels B1F item ball (north-east hall) (was FLAG_UNUSED_0x1DF)
+#define FLAG_ITEM_RAILWAY_TUNNELS_B1F_POKE_BALL    0x1E0 // Railway Tunnels B1F item ball (south hall) (was FLAG_UNUSED_0x1E0)
+#define FLAG_ITEM_RAILWAY_TUNNELS_B1F_SUPER_POTION 0x1E1 // Railway Tunnels B1F item ball (north-west pocket, needs Surf) (was FLAG_UNUSED_0x1E1)
+#define FLAG_ITEM_RAILWAY_TUNNELS_B1F_ETHER        0x1E2 // Railway Tunnels B1F item ball (south pocket, needs Surf) (was FLAG_UNUSED_0x1E2)
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
 
 // Mystery Gift Flags (Unknown)

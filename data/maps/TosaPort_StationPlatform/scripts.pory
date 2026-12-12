@@ -1,16 +1,84 @@
-mapscripts TosaPort_StationPlatform_MapScripts {}
+mapscripts TosaPort_StationPlatform_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: TosaPort_StationPlatform_OnTransition
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_RAILWAY_TUNNELS_STATE, 1: TosaPortStation_EventScript_GuardBriefing
+        VAR_RAILWAY_TUNNELS_STATE, 3: TosaPortStation_EventScript_GuardReward
+    ]
+}
 
 // Tosa Port station platform (under the gatehouse). Layout painted by
 // dev_scripts/station_tileset/export_tileset.py --paint-tosa-port.
 //
 // Wall colour = the West line (gTileset_UrbanPlatform, dev_scripts/train_ui/tosa_stations.py).
 //
-// TEMP (testing): the attendant opens every station so rides work before the story opens them
-// (the Rail Card comes from the gatehouse ticket booth for now). Remove the call then.
+// Railway Tunnels (VAR_RAILWAY_TUNNELS_STATE, see TosaPort_Station): the gatehouse guard
+// (LOCALID_PLATFORM_GUARD, by the down escalator to RailwayTunnels_B1F) is down here from the
+// escort (1) until he hands over the Rail Card (4). The trains don't run until then.
+
+script TosaPort_StationPlatform_OnTransition {
+    if (var(VAR_RAILWAY_TUNNELS_STATE) == 0 || var(VAR_RAILWAY_TUNNELS_STATE) >= 4) {
+        setflag(FLAG_TEMP_1)
+    }
+    end
+}
+
+// Straight after the escort: the player was warped in at (3,10), just below the guard.
+script TosaPortStation_EventScript_GuardBriefing {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    waitmovement(0)
+    delay(16)
+    msgbox(format("Guard: That escalator leads down to the maintenance tunnels. The smog is coming up from the lowest level, right at the far end."), MSGBOX_DEFAULT)
+    msgbox(format("Guard: Some rough types have been hanging around down there since the trains stopped, so keep your wits about you."), MSGBOX_DEFAULT)
+    msgbox(format("Guard: Koffing can poison your Pokémon, so take these with you."), MSGBOX_DEFAULT)
+    giveitem(ITEM_ANTIDOTE, 2)
+    msgbox(format("Guard: Clear out the Koffing and come straight back up. I'll be waiting right here."), MSGBOX_DEFAULT)
+    closemessage
+    setvar(VAR_RAILWAY_TUNNELS_STATE, 2)
+    releaseall
+    end
+}
+
+// Back up from the tunnels after the deal was broken up (RailwayTunnels_B2F set state 3).
+script TosaPortStation_EventScript_GuardReward {
+    lockall
+    delay(16)
+    playse(SE_PIN)
+    applymovement(LOCALID_PLATFORM_GUARD, moves(emote_exclamation_mark walk_down face_left))
+    waitmovement(0)
+    msgbox(format("Guard: You're back! The air up here's already clearing, so you must have done it."), MSGBOX_DEFAULT)
+    msgbox(format("{PLAYER} told the guard about the Team Aqua Grunt and the police officer."), MSGBOX_DEFAULT)
+    msgbox(format("Guard: A police officer, taking money from Team Aqua to keep our trains shut? I'll report it to head office, but I'm not sure who'll believe us."), MSGBOX_DEFAULT)
+    msgbox(format("Guard: Either way, you've got the line running again. Here's a Rail Card, on the house."), MSGBOX_DEFAULT)
+    giveitem(ITEM_RAIL_CARD)
+    settrainstation(TRAIN_STATION_TIMAH_CITY, TRAIN_ACCESS_OPEN)
+    msgbox(format("Guard: Tap it at the fare gates and talk to the attendant on the platform when you want a train. The next one to Timah leaves whenever you're ready."), MSGBOX_DEFAULT)
+    closemessage
+    setvar(VAR_RAILWAY_TUNNELS_STATE, 4)
+    releaseall
+    end
+}
+
+script TosaPortStation_EventScript_Guard {
+    lock
+    faceplayer
+    if (var(VAR_RAILWAY_TUNNELS_STATE) >= 4) {
+        msgbox(format("Guard: I'd better get back up to my post. Safe travels, and thanks again!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("Guard: The escalator down to the tunnels is just there. The smog's coming from the lowest level, so head for the far end."), MSGBOX_NPC)
+    }
+    release
+    end
+}
+
 script TosaPortStation_Attendant {
     lock
     faceplayer
-    call(TosaRail_EventScript_OpenAllStations)
+    if (var(VAR_RAILWAY_TUNNELS_STATE) < 4) {
+        msgbox(format("Sorry, there are no trains running at the moment. Something in the tunnels has shut down the whole line."), MSGBOX_NPC)
+        release
+        end
+    }
     usetrain
     release
     end

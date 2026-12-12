@@ -516,6 +516,9 @@ const u32 gTrainerFrontPic_Cynthia[] = INCGFX_U32("graphics/trainers/front_pics/
 const u16 gTrainerPalette_Cynthia[] = INCGFX_U16("graphics/trainers/front_pics/cynthia.png", ".gbapal");
 const u32 gTrainerFrontPic_HolonLeaderFaba[] = INCGFX_U32("graphics/trainers/front_pics/holon_leader_faba.png", ".4bpp.smol");
 const u16 gTrainerPalette_HolonLeaderFaba[] = INCGFX_U16("graphics/trainers/front_pics/holon_leader_faba.png", ".gbapal");
+// Railway Tunnels: Gen 2 policeman recoloured to Gen 3 ramps (navy uniform, gold cap band).
+const u32 gTrainerFrontPic_PoliceOfficer[] = INCGFX_U32("graphics/trainers/front_pics/police_officer.png", ".4bpp.smol");
+const u16 gTrainerPalette_PoliceOfficer[] = INCGFX_U16("graphics/trainers/front_pics/police_officer.png", ".gbapal");
 
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
@@ -1337,5 +1340,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_HOLON_LEADER_FABA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_HolonLeaderFaba, gTrainerPalette_HolonLeaderFaba),
+    },
+    [TRAINER_PIC_POLICE_OFFICER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PoliceOfficer, gTrainerPalette_PoliceOfficer),
     },
 };

@@ -1,1 +1,119 @@
-mapscripts RailwayTunnels_B2F_MapScripts {}
+mapscripts RailwayTunnels_B2F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: RailwayTunnels_B2F_OnTransition
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_RAILWAY_TUNNELS_STATE, 2: RailwayTunnels_B2F_EventScript_Deal
+    ]
+}
+
+// Railway Tunnels B2F: a Team Aqua Grunt is paying a crooked police officer to keep the station shut
+// while they smuggle Koffing through the tunnels. Walking in (VAR_RAILWAY_TUNNELS_STATE 2) catches
+// them mid-deal; both battle you back to back, then escape behind a Smokescreen and take the Koffing
+// with them (state 3, smog lifts). The player arrives from the stairs at (7,2), facing left.
+// Grunt (6,9) and officer (4,9) face each other; the Koffing are kept off column 7 and column 4/row 2,
+// which the grunt and officer walk along.
+
+script RailwayTunnels_B2F_OnTransition {
+    if (var(VAR_RAILWAY_TUNNELS_STATE) >= 3) {
+        setflag(FLAG_TEMP_1)
+        setweather(WEATHER_NONE)
+    }
+    end
+}
+
+script RailwayTunnels_B2F_EventScript_Deal {
+    lockall
+    delay(24)
+    msgbox(format("Grunt: That's forty Koffing, just like we agreed. Keep the station shut a few more days and nobody will ask where they came from."), MSGBOX_DEFAULT)
+    msgbox(format("Officer: As long as the money keeps coming, the trains can stay broken for as long as Team Aqua likes."), MSGBOX_DEFAULT)
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_RAILWAY_GRUNT, moves(emote_exclamation_mark face_up))
+    waitmovement(0)
+    msgbox(format("Grunt: Officer, we've got company."), MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_RAILWAY_OFFICER, moves(face_up))
+    waitmovement(0)
+    msgbox(format("Officer: These tunnels are closed by order of the Tosa Police, kid. You've walked into something that's none of your business."), MSGBOX_DEFAULT)
+    closemessage
+
+    // The grunt is skipped if the player beat him but lost to the officer last time.
+    if (!defeated(TRAINER_RAILWAY_TUNNELS_GRUNT)) {
+        msgbox(format("Grunt: Leave this one to me. Nobody's leaving here to tell tales!"), MSGBOX_DEFAULT)
+        closemessage
+        applymovement(LOCALID_RAILWAY_GRUNT, moves(walk_right walk_up * 6))
+        waitmovement(0)
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_down))
+        waitmovement(0)
+        trainerbattle_no_intro(TRAINER_RAILWAY_TUNNELS_GRUNT, RailwayTunnels_B2F_Text_GruntDefeat)
+        msgbox(format("Grunt: Officer, I'm out of Koffing! You'll have to deal with this kid yourself."), MSGBOX_DEFAULT)
+        closemessage
+    }
+
+    msgbox(format("Officer: Useless. Fine, I'll handle this myself."), MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_RAILWAY_OFFICER, moves(walk_up * 7 walk_right * 2))
+    waitmovement(0)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_left))
+    waitmovement(0)
+    trainerbattle_no_intro(TRAINER_OFFICER_TAN, RailwayTunnels_B2F_Text_OfficerDefeat)
+
+    msgbox(format("Officer: It's your word against an officer of the law, kid. Nobody in Tosa is going to believe a word you say."), MSGBOX_DEFAULT)
+    msgbox(format("Grunt: Forget the shipment, we're getting out of here! Koffing, use Smokescreen!"), MSGBOX_DEFAULT)
+    closemessage
+    playse(SE_M_HAZE)
+    fadescreen(FADE_TO_WHITE)
+    removeobject(LOCALID_RAILWAY_GRUNT)
+    removeobject(LOCALID_RAILWAY_OFFICER)
+    removeobject(LOCALID_RAILWAY_KOFFING_1)
+    removeobject(LOCALID_RAILWAY_KOFFING_2)
+    removeobject(LOCALID_RAILWAY_KOFFING_3)
+    removeobject(LOCALID_RAILWAY_KOFFING_4)
+    removeobject(LOCALID_RAILWAY_KOFFING_5)
+    removeobject(LOCALID_RAILWAY_KOFFING_6)
+    removeobject(LOCALID_RAILWAY_KOFFING_7)
+    removeobject(LOCALID_RAILWAY_KOFFING_8)
+    setvar(VAR_RAILWAY_TUNNELS_STATE, 3)
+    setweather(WEATHER_NONE)
+    doweather
+    delay(40)
+    fadescreen(FADE_FROM_WHITE)
+    msgbox(format("When the smoke cleared, the Grunt, the officer and every last Koffing had vanished.\pThe smog in the tunnel is already starting to lift."), MSGBOX_DEFAULT)
+    closemessage
+    releaseall
+    end
+}
+
+text RailwayTunnels_B2F_Text_GruntDefeat {
+    format("Ugh! My Koffing are all puffed out!")
+}
+
+text RailwayTunnels_B2F_Text_OfficerDefeat {
+    format("You've got a lot of nerve for a tourist.")
+}
+
+// Only reachable if the scene is interrupted (e.g. after a whiteout the scene replays on entry).
+script RailwayTunnels_B2F_EventScript_Grunt {
+    lock
+    faceplayer
+    msgbox(format("Grunt: Beat it, kid. This is Team Aqua business."), MSGBOX_NPC)
+    release
+    end
+}
+
+script RailwayTunnels_B2F_EventScript_Officer {
+    lock
+    faceplayer
+    msgbox(format("Officer: Move along. There's nothing to see down here."), MSGBOX_NPC)
+    release
+    end
+}
+
+script RailwayTunnels_B2F_EventScript_Koffing {
+    lock
+    faceplayer
+    playmoncry(SPECIES_KOFFING, CRY_MODE_NORMAL)
+    msgbox(format("Koffing: Kofff...\pThe Koffing is puffing out clouds of thick, choking smog."), MSGBOX_DEFAULT)
+    waitmoncry
+    release
+    end
+}

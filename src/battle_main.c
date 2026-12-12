@@ -437,6 +437,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     // NBSP keeps the class on one line when the battle intro auto-breaks.
     [TRAINER_CLASS_HOLON_RESEARCHER] =     { _("Holon{NBSP}Researcher"), 15, BALL_ULTRA },
     [TRAINER_CLASS_HOLON_LEADER] =         { _("Holon{NBSP}Leader"), 20, BALL_MASTER },
+    [TRAINER_CLASS_POLICE_OFFICER] =       { _("Police{NBSP}Officer"), 15 },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

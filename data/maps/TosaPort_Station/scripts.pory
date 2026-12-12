@@ -1,7 +1,19 @@
 raw `
 TosaPort_Station_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, TosaPort_Station_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, TosaPort_Station_OnFrame
 	.byte 0
+
+@ The guard is down on the platform from the escort (VAR_RAILWAY_TUNNELS_STATE 1) until he hands
+@ over the Rail Card (4), so hide his gatehouse copy in between.
+TosaPort_Station_OnTransition:
+	call_if_ge VAR_RAILWAY_TUNNELS_STATE, 1, TosaPort_Station_EventScript_TryHideGuard
+	end
+
+TosaPort_Station_EventScript_TryHideGuard::
+	goto_if_ge VAR_RAILWAY_TUNNELS_STATE, 4, Common_EventScript_NopReturn
+	setflag FLAG_TEMP_1
+	return
 
 @ ON_WARP_INTO_MAP_TABLE uses RunScriptImmediately(), which stops at the first cmd that returns TRUE
 @ (e.g. lockall, waitmovement). That leaves the map stuck on a black screen. ON_FRAME_TABLE uses the
@@ -20,6 +32,11 @@ TosaPort_Station_EventScript_OnFrameTryRival::
 
 TosaPort_Station_EventScript_OnFrameTryRival_Suppress::
 	setvar VAR_TEMP_E, 1
+	goto_if_lt VAR_TELOK_TOWN_STATE, 4, TosaPort_Station_EventScript_End
+	goto_if_ne VAR_RAILWAY_TUNNELS_STATE, 0, TosaPort_Station_EventScript_End
+	goto TosaGateway_EventScript_ReceptionistCallOut
+
+TosaPort_Station_EventScript_End::
 	end
 `
 
@@ -79,15 +96,24 @@ text TosaGateway_Haru_Defeat {
     "You floored me!"
 }
 
+// ---------------------------------------------------------------------------------------------
+// Railway Tunnels. VAR_RAILWAY_TUNNELS_STATE: 0 trains suspended -> 1 escorted to the platform
+// (TosaPort_StationPlatform) -> 2 briefed -> 3 deal broken up (RailwayTunnels_B2F) -> 4 Rail Card.
+// Before Prof. Palm (VAR_TELOK_TOWN_STATE < 4) the staff just chatter; after him, talking to either
+// of them or trying a fare gate starts the escort.
+// ---------------------------------------------------------------------------------------------
+
 script TosaGateway_Receptionist {
     lock
     faceplayer
-    // TEMP (testing): hand out a Rail Card so the fare gates open. Remove once the story gives it.
-    checkitem(ITEM_RAIL_CARD)
-    if (var(VAR_RESULT) == FALSE) {
-        giveitem(ITEM_RAIL_CARD)
+    if (var(VAR_TELOK_TOWN_STATE) >= 4 && var(VAR_RAILWAY_TUNNELS_STATE) == 0) {
+        goto(TosaGateway_EventScript_Escort)
     }
-    msgbox(format("We apologise, but the train station is currently closed for maintenance."), MSGBOX_NPC)
+    if (var(VAR_RAILWAY_TUNNELS_STATE) >= 4) {
+        msgbox(format("Welcome to Tosa Rail! Tap your Rail Card at the fare gates, then take the escalator down to the platform."), MSGBOX_NPC)
+    } else {
+        msgbox(format("We apologise, but all Tosa Rail services are suspended while we deal with a problem in the tunnels.\pIf you're heading inland, the trail through the reserve to Telok Town is still open."), MSGBOX_NPC)
+    }
     release
     end
 }
@@ -95,8 +121,61 @@ script TosaGateway_Receptionist {
 script TosaGateway_RailwayGuard {
     lock
     faceplayer
-    msgbox(format("The train station's closed. My supervisor mentioned something about Koffing in the tunnels."), MSGBOX_NPC)
+    if (var(VAR_TELOK_TOWN_STATE) >= 4 && var(VAR_RAILWAY_TUNNELS_STATE) == 0) {
+        goto(TosaGateway_EventScript_Escort)
+    }
+    if (var(VAR_RAILWAY_TUNNELS_STATE) >= 4) {
+        msgbox(format("Thanks to you, the trains are running on time again. I still can't believe it was one of our own police officers down there."), MSGBOX_NPC)
+        release
+        end
+    }
+    // Staff chatter while the line is shut
+    msgbox(format("Sorry, the trains are suspended until further notice. My supervisor reckons there are wild Koffing loose in the tunnels."), MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_STATION_GUARD, moves(face_right))
+    applymovement(LOCALID_STATION_RECEPTIONIST, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Receptionist: Has head office said when the maintenance crew can go back down?"), MSGBOX_DEFAULT)
+    msgbox(format("Not while the tunnels are full of smog. Nobody can last five minutes down there without coughing their lungs up."), MSGBOX_DEFAULT)
+    msgbox(format("Receptionist: Then we'll be turning passengers away all week. Brilliant."), MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_STATION_RECEPTIONIST, moves(face_down))
+    applymovement(LOCALID_STATION_GUARD, moves(face_left))
+    waitmovement(0)
     release
+    end
+}
+
+// First visit after Prof. Palm: the receptionist spots the player as they walk in.
+script TosaGateway_EventScript_ReceptionistCallOut {
+    lockall
+    playse(SE_PIN)
+    applymovement(LOCALID_STATION_RECEPTIONIST, moves(emote_exclamation_mark))
+    waitmovement(0)
+    msgbox(format("Receptionist: Excuse me! Are you {PLAYER}? Professor Palm rang ahead about you.\pCould you come over to the desk for a moment, please?"), MSGBOX_DEFAULT)
+    closemessage
+    releaseall
+    end
+}
+
+// The staff ask for help, then walk the player through the gates and down to the platform.
+script TosaGateway_EventScript_Escort {
+    lockall
+    msgbox(format("Receptionist: You must be Professor Palm's research assistant! He said you'd be catching the metro to Timah."), MSGBOX_DEFAULT)
+    msgbox(format("Guard: That's the problem, I'm afraid. Wild Koffing have filled the lower tunnels with smog, and none of our maintenance crew can get near them."), MSGBOX_DEFAULT)
+    msgbox(format("Guard: Your Pokémon could handle a bit of smog, though. If you clear those Koffing out, I'll make sure you're on the first train to Timah."), MSGBOX_DEFAULT)
+    msgbox(format("Guard: Follow me, I'll let you through the gates and show you the way down."), MSGBOX_DEFAULT)
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_FARE_GATE_TAP)
+    delay(16)
+    playse(SE_FARE_GATE_OPEN)
+    delay(24)
+    playse(SE_FARE_GATE_SHUT)
+    delay(30)
+    setvar(VAR_RAILWAY_TUNNELS_STATE, 1)
+    warp(MAP_TOSA_PORT_STATION_PLATFORM, 3, 10)
+    waitstate
     end
 }
 
@@ -142,9 +221,18 @@ script TosaGateway_FareGateSouth {
 script TosaGateway_FareGate {
     lockall
     checkitem(ITEM_RAIL_CARD)
-    if (var(VAR_RESULT) == FALSE) {
+    // While the guard has the player helping out in the tunnels (states 1-3) the gates let them through.
+    if (var(VAR_RESULT) == FALSE && var(VAR_RAILWAY_TUNNELS_STATE) == 0) {
         playse(SE_FARE_GATE_DENIED)
         msgbox(format("The gate won't open. Passengers need a Rail Card to go through."), MSGBOX_DEFAULT)
+        if (var(VAR_TELOK_TOWN_STATE) >= 4) {
+            closemessage
+            playse(SE_PIN)
+            applymovement(LOCALID_STATION_GUARD, moves(emote_exclamation_mark))
+            waitmovement(0)
+            msgbox(format("Guard: Hang on! You're Professor Palm's assistant, aren't you?"), MSGBOX_DEFAULT)
+            goto(TosaGateway_EventScript_Escort)
+        }
         releaseall
         end
     }

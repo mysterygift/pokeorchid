@@ -113,24 +113,24 @@
 #define TRAINER_SEVII_CLIFFORD               106
 #define TRAINER_HOLON_FABA                  107
 #define TRAINER_VALERIE_1                   108
-#define TRAINER_TASHA                       109
+#define TRAINER_KUMAR                 109  // Railway Tunnels (was TRAINER_TASHA)
 #define TRAINER_VALERIE_2                   110
 #define TRAINER_VALERIE_3                   111
 #define TRAINER_VALERIE_4                   112
 #define TRAINER_VALERIE_5                   113
 #define TRAINER_CINDY_1                     114
 #define TRAINER_DAPHNE                      115
-#define TRAINER_GRUNT_SPACE_CENTER_2        116
-#define TRAINER_CINDY_2                     117
+#define TRAINER_DESMOND               116  // Railway Tunnels (was TRAINER_GRUNT_SPACE_CENTER_2)
+#define TRAINER_HAFIZ                 117  // Railway Tunnels (was TRAINER_CINDY_2)
 #define TRAINER_BRIANNA                     118
 #define TRAINER_NAOMI                       119
 #define TRAINER_CINDY_3                     120
 #define TRAINER_CINDY_4                     121
 #define TRAINER_CINDY_5                     122
 #define TRAINER_CINDY_6                     123
-#define TRAINER_MELISSA                     124
-#define TRAINER_SHEILA                      125
-#define TRAINER_SHIRLEY                     126
+#define TRAINER_MARCUS                124  // Railway Tunnels (was TRAINER_MELISSA)
+#define TRAINER_WEI_JIE               125  // Railway Tunnels (was TRAINER_SHEILA)
+#define TRAINER_ZUL                   126  // Railway Tunnels (was TRAINER_SHIRLEY)
 #define TRAINER_JESSICA_1                   127
 #define TRAINER_CONNIE                      128
 #define TRAINER_BRIDGET                     129
@@ -141,7 +141,7 @@
 #define TRAINER_JESSICA_4                   134
 #define TRAINER_JESSICA_5                   135
 #define TRAINER_WINSTON_1                   136
-#define TRAINER_MOLLIE                      137
+#define TRAINER_RAILWAY_TUNNELS_GRUNT 137  // Railway Tunnels (was TRAINER_MOLLIE)
 #define TRAINER_GARRET                      138
 #define TRAINER_WINSTON_2                   139
 #define TRAINER_WINSTON_3                   140
@@ -149,8 +149,8 @@
 #define TRAINER_WINSTON_5                   142
 #define TRAINER_STEVE_1                     143
 #define TRAINER_THALIA_1                    144
-#define TRAINER_MARK                        145
-#define TRAINER_GRUNT_MT_CHIMNEY_1          146
+#define TRAINER_OFFICER_TAN           145  // Railway Tunnels (was TRAINER_MARK)
+#define TRAINER_BOON_KIAT             146  // Railway Tunnels (was TRAINER_GRUNT_MT_CHIMNEY_1)
 #define TRAINER_STEVE_2                     147
 #define TRAINER_STEVE_3                     148
 #define TRAINER_STEVE_4                     149
