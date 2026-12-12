@@ -128,6 +128,10 @@ building or structure.
     (colour roles).
   - `install.py`: packs the Tosa pieces. Run `--general` for the guardhouse.
   - `kit.json`: metatile ids, map.bin rows and warp cells for every building.
+  - `cities.py`: copies the route gatehouse from Tosa Port into the other towns' tilesets (Petalburg, Dewford,
+    Lavaridge, Lilycove, UbeCity, SeviiIslands, Holon). Ids are in `kit_cities.json`; they differ per tileset.
+    gTileset_SeviiIslands now has **no free metatile ids**. Never use tiles 496–511 of a secondary: opening
+    doors are drawn there.
   - `render_kit.py`: renders buildings back from the installed tileset.
   - `relay.py`: the station swap in the 12 towns. A model for re-laying a map.
 - `dev_scripts/rail_tileset/tsio.py`: `Pair` / `Tileset`, with `render_meta` to render metatiles.
