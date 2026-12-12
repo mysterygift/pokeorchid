@@ -4,10 +4,10 @@ Porymap's prefabs, one pair per tileset that has the gatehouse.
 The guardhouse is drawn entirely from gTileset_General, so it has no secondary and shows on every General map. Put
 the guard NPC in the open cell, bottom row middle.
 
-Porymap's prefabs.json is git-ignored, so this is how to recreate the entries in another checkout. Entries with
-the same name and tilesets are replaced, everything else in the file is kept. Cells the building leaves open
-(null in kit.json) are left out, so stamping it keeps the ground already on the map. Reload the project in
-Porymap afterwards: it only reads the file on opening, and writes its own copy back when you create a prefab.
+prefabs.json is tracked by git, so run this only after the kits change, then commit the result. Entries with the
+same name and tilesets are replaced, everything else in the file is kept. Cells the building leaves open (null in
+kit.json) are left out, so stamping it keeps the ground already on the map. Reload the project in Porymap
+afterwards: it only reads the file on opening, and writes its own copy back when you create a prefab.
 
 usage: .venv/bin/python dev_scripts/station_gatehouse/prefabs.py [path/to/prefabs.json]
 """

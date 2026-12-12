@@ -34,7 +34,6 @@ build/
 *.ddump
 .idea/
 porymap.*.cfg
-prefabs.json
 .vscode/
 *.a
 .fuse_hidden*
