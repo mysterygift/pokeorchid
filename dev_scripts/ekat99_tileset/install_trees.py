@@ -4,8 +4,9 @@ The tree is 2x3 in ekat99's sheet: canopy top (Ct), canopy (Cm), trunk (Tr). Gen
 as 2x2 (canopy 0x1D4/0x1D5 over trunk 0x1E4/0x1E5 or 0x1DC/0x1DD), with a "tip" cell above each canopy.
 So, by role:
   canopy     0x1D4/0x1D5, 0x1D6/0x1D7                          -> Cm (bottom layer, over grass)
-  trunk      0x1DC/0x1DD, 0x1DE/0x1DF, 0x1E6/0x1E7, 0x1F3/0x1F2 -> Tr (nothing below)
+  trunk      0x1DC/0x1DD, 0x1DE/0x1DF, 0x1E6/0x1E7            -> Tr (nothing below)
   stacked    0x1E4/0x1E5, 0x1EC/0x1ED                          -> Tr + Ct of the tree below (top layer)
+  staggered  0x1F3/0x1F2 -> Tr + the OTHER half of Ct (the tree below is one cell to the side)
   tip        0x1CE/0x1CF (grass), 0x1C6/0x1C7 (tall grass),
              0x1E8/0x1E9, 0x1EE/0x1EF (other ground)           -> ground + Ct (top layer)
 The right half of every piece is the left half h-flipped (ekat99's tree is symmetric), so the tree needs
@@ -31,8 +32,9 @@ FREE = [8, 11, 43, 59, 384, 385, 400, 401, 203, 408, 502]
 UNUSED_META = {0x24: 203, 0x2D: 203, 0x44: 203, 0x8F: 408, 0x98: 502}
 
 CANOPY = {0x1D4: 0, 0x1D6: 0, 0x1D5: 1, 0x1D7: 1}
-TRUNK = {0x1DC: 0, 0x1DE: 0, 0x1E6: 0, 0x1F3: 0, 0x1DD: 1, 0x1DF: 1, 0x1E7: 1, 0x1F2: 1}
+TRUNK = {0x1DC: 0, 0x1DE: 0, 0x1E6: 0, 0x1DD: 1, 0x1DF: 1, 0x1E7: 1}
 STACKED = {0x1E4: 0, 0x1EC: 0, 0x1E5: 1, 0x1ED: 1}
+STAGGERED = {0x1F3: 0, 0x1F2: 1}  # by trunk half; the canopy top is the other half
 TIP = {0x1CE: 0, 0x1C6: 0, 0x1E8: 0, 0x1EE: 0, 0x1CF: 1, 0x1C7: 1, 0x1E9: 1, 0x1EF: 1}
 GEN = ("gTileset_General", "gTileset_General_Holon", "gTileset_General_Snow")
 # new "ground + canopy top" pieces, in blank, unlabelled, unplaced metatile slots (no new tiles):
@@ -123,11 +125,14 @@ def install_tileset(dry):
         setm(n, side(s, E["Tr"]), [0] * 4)
     for n, s in STACKED.items():
         setm(n, side(s, E["Tr"]), side(s, E["Ct"]))
+    for n, s in STAGGERED.items():
+        setm(n, side(s, E["Tr"]), side(1 - s, E["Ct"]))
     apath = os.path.join(TS, "metatile_attributes.bin")
     attrs = list(struct.unpack("<%dH" % (os.path.getsize(apath) // 2), open(apath, "rb").read()))
     for ground, pair in EXTRA_TIPS.items():
         for n in pair:
-            assert all(e == 0 for e in meta[n * 8:n * 8 + 8]), hex(n)
+            cur = meta[n * 8:n * 8 + 8]
+            assert not any(cur) or cur[:4] == meta[ground * 8:ground * 8 + 4], hex(n)  # blank, or ours already
             meta[n * 8:n * 8 + 4] = meta[ground * 8:ground * 8 + 4]
             attrs[n] = attrs[ground]
     for n, s in TIP.items():
@@ -145,14 +150,15 @@ def install_tileset(dry):
 
 # ---- maps ---------------------------------------------------------------------------------------
 CAN_ALL = set(CANOPY)
-TRUNKISH = set(TRUNK) | set(STACKED)
+TRUNKISH = set(TRUNK) | set(STACKED) | set(STAGGERED)
 TO_STACKED = {0: 0x1E4, 1: 0x1E5}
+TO_STAGGERED = {0: 0x1F3, 1: 0x1F2}
 TO_TRUNK = {0: 0x1DC, 1: 0x1DD}
 TIP_FOR_GROUND = {0x001: (0x1CE, 0x1CF), 0x00D: (0x1C6, 0x1C7), **EXTRA_TIPS}
 
 
 def side_of(m):
-    for d in (CANOPY, TRUNK, STACKED, TIP):
+    for d in (CANOPY, TRUNK, STACKED, STAGGERED, TIP):
         if m in d:
             return d[m]
 
@@ -166,8 +172,13 @@ def fix_grid(cells, w, h, wrap, stats):
             below = at(x, y + 1)
             if m in TRUNKISH:
                 s = side_of(m)
-                want = TO_STACKED[s] if below in CAN_ALL else TO_TRUNK[s]
-                if m in (0x1E4, 0x1E5, 0x1DC, 0x1DD) and want != m:
+                if below not in CAN_ALL:
+                    ok, want = m in TRUNK, TO_TRUNK[s]
+                elif CANOPY[below] == s:
+                    ok, want = m in STACKED, TO_STACKED[s]
+                else:
+                    ok, want = m in STAGGERED, TO_STAGGERED[s]
+                if not ok and below is not None:  # bottom row: the next map decides, leave it
                     out[y * w + x] = hi | want; stats["trunk"] += 1
             elif below in CAN_ALL and m in TIP_FOR_GROUND:
                 want = TIP_FOR_GROUND[m][CANOPY[below]]
