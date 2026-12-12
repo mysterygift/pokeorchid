@@ -386,6 +386,19 @@ const struct Tileset gTileset_TosaPort =
     .callback = InitTilesetAnim_Slateport,
 };
 
+// The Tosa Reserve maps: field nurse's tent (from Slateport), wooden viewpoint platform, and the gTileset_TosaPort
+// pieces visible across the Reserve's borders, at TosaPort's ids; see dev_scripts/tosa_reserve_tileset/build.py.
+const struct Tileset gTileset_TosaReserve =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TosaReserve,
+    .palettes = gTilesetPalettes_TosaReserve,
+    .metatiles = gMetatiles_TosaReserve,
+    .metatileAttributes = gMetatileAttributes_TosaReserve,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_ColdStorage =
 {
     .isCompressed = TRUE,
