@@ -510,6 +510,8 @@ const u32 gObjectEventPic_Faba[] = INCGFX_U32("graphics/object_events/pics/peopl
 const u16 gObjectEventPic_Chef[] = INCGFX_U16("graphics/object_events/pics/people/chef.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Clerk[] = INCGFX_U16("graphics/object_events/pics/people/clerk.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Clipboard[] = INCGFX_U16("graphics/object_events/pics/misc/clipboard.png", ".4bpp");
+const u16 gObjectEventPic_Biker[] = INCGFX_U16("graphics/object_events/pics/people/biker.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_Policeman[] = INCGFX_U16("graphics/object_events/pics/people/policeman.png", ".4bpp", "-mwidth 2 -mheight 4");
 
 #if IS_FRLG
 
@@ -585,7 +587,6 @@ const u16 gObjectEventPic_TuberFFrlg[] = INCGFX_U16("graphics/object_events/pics
 const u16 gObjectEventPic_TuberMWater[] = INCGFX_U16("graphics/object_events/pics/people/tuber_m_water.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_TuberMLand[] = INCGFX_U16("graphics/object_events/pics/people/tuber_m_land.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_HikerFrlg[] = INCGFX_U16("graphics/object_events/pics/people/hiker_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_Biker[] = INCGFX_U16("graphics/object_events/pics/people/biker.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_GymGuy[] = INCGFX_U16("graphics/object_events/pics/people/gym_guy.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Man[] = INCGFX_U16("graphics/object_events/pics/people/man.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Rocker[] = INCGFX_U16("graphics/object_events/pics/people/rocker.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -605,7 +606,6 @@ const u16 gObjectEventPic_Misty[] = INCGFX_U16("graphics/object_events/pics/peop
 const u16 gObjectEventPic_Lance[] = INCGFX_U16("graphics/object_events/pics/people/lance.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GBAKid[] = INCGFX_U16("graphics/object_events/pics/people/gba_kid.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_MomFrlg[] = INCGFX_U16("graphics/object_events/pics/people/mom_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_Policeman[] = INCGFX_U16("graphics/object_events/pics/people/policeman.png", ".4bpp", "-mwidth 2 -mheight 4");
 
 const u16 gObjectEventPic_CuttableTreeFrlg[] = INCGFX_U16("graphics/object_events/pics/misc/cuttable_tree_frlg.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u32 gObjectEventPic_BreakableRockFrlg[] = INCGFX_U32("graphics/object_events/pics/misc/breakable_rock_frlg.png", ".4bpp", "-mwidth 2 -mheight 2");

@@ -1454,6 +1454,14 @@ static const struct SpriteFrameImage sPicTable_Clipboard[] = {
     overworld_frame(gObjectEventPic_Clipboard, 2, 2, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_Biker[] = {
+    overworld_ascending_frames(gObjectEventPic_Biker, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Policeman[] = {
+    overworld_ascending_frames(gObjectEventPic_Policeman, 2, 4),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {
@@ -1562,10 +1570,6 @@ static const struct SpriteFrameImage sPicTable_RedVSSeekerBike[] = {
 
 static const struct SpriteFrameImage sPicTable_GreenVSSeekerBike[] = {
     overworld_ascending_frames(gObjectEventPic_GreenVSSeekerBike, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_Policeman[] = {
-    overworld_ascending_frames(gObjectEventPic_Policeman, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_LittleBoyFrlg[] = {
@@ -1759,10 +1763,6 @@ static const struct SpriteFrameImage sPicTable_TuberMLand[] = {
 
 static const struct SpriteFrameImage sPicTable_HikerFrlg[] = {
     overworld_ascending_frames(gObjectEventPic_HikerFrlg, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_Biker[] = {
-    overworld_ascending_frames(gObjectEventPic_Biker, 4, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_GymGuy[] = {
