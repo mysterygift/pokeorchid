@@ -1,1 +1,72 @@
-mapscripts TimahCity_NorthTosaReserve_Gateway_MapScripts {}
+mapscripts TimahCity_NorthTosaReserve_Gateway_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: TimahCity_NorthTosaReserve_Gateway_OnTransition
+}
+
+// VAR_NORTH_TOSA_RESERVE_STATE: 0 the Ranger (LOCALID_RANGER) blocks the way into the reserve -> 1 she has
+// seen the player's Badges. From the next visit she's replaced by the Ranger who talks about Berries.
+// VAR_TEMP_1 is 1 while LOCALID_RANGER is standing beside the exit instead of in front of it.
+script TimahCity_NorthTosaReserve_Gateway_OnTransition {
+    setflag(FLAG_TEMP_2)
+    if (var(VAR_NORTH_TOSA_RESERVE_STATE) >= 1) {
+        setflag(FLAG_TEMP_1)
+        clearflag(FLAG_TEMP_2)
+    } else {
+        // Coming in from the reserve puts the player on the Ranger's tile, so start her off to the side
+        getplayerxy(VAR_TEMP_2, VAR_TEMP_3)
+        if (var(VAR_TEMP_3) == 9) {
+            setvar(VAR_TEMP_1, 1)
+            setobjectxyperm(LOCALID_RANGER, 5, 9)
+            setobjectmovementtype(LOCALID_RANGER, MOVEMENT_TYPE_FACE_LEFT)
+        }
+    }
+    end
+}
+
+script TimahCity_NorthTosaReserve_Gateway_EventScript_Ranger_Blocked {
+    lock
+    faceplayer
+    if (var(VAR_NORTH_TOSA_RESERVE_STATE) >= 1) {
+        msgbox(format("You're all set. Enjoy the reserve, and look after the Pokémon in there!"), MSGBOX_DEFAULT)
+        closemessage
+        release
+        end
+    }
+    msgbox(format("Hi there! If you're looking to enter the reserve I'll need to see your permit."), MSGBOX_DEFAULT)
+    closemessage
+    delay(30)
+    // The Badges from the Timah City, Faber Town and Bura City Gyms
+    if (flag(FLAG_BADGE01_GET) && flag(FLAG_BADGE02_GET) && flag(FLAG_BADGE03_GET)) {
+        goto(TimahCity_NorthTosaReserve_Gateway_EventScript_Ranger_Allow)
+    }
+    if (var(VAR_TEMP_1) == 1) {
+        msgbox(format("Ah, it doesn't look like you've got the right certification for this part of the reserve. You can head through to Timah City, but I won't be able to let you back in this way."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Ah, it doesn't look like you've got the right certification to enter this part of the reserve. I'm afraid I can't let you through."), MSGBOX_DEFAULT)
+    }
+    msgbox(format("Come back once you've earned the Gym Badges from Timah City, Faber Town and Bura City."), MSGBOX_DEFAULT)
+    closemessage
+    release
+    end
+}
+
+script TimahCity_NorthTosaReserve_Gateway_EventScript_Ranger_Allow {
+    msgbox(format("Ah, it looks like you've got the right certification to enter this part of the reserve. You may proceed."), MSGBOX_DEFAULT)
+    closemessage
+    setvar(VAR_NORTH_TOSA_RESERVE_STATE, 1)
+    if (var(VAR_TEMP_1) == 0) {
+        setvar(VAR_TEMP_1, 1)
+        // Step away from the player if they're talking to her from the right-hand side
+        if (var(VAR_FACING) == DIR_WEST) {
+            applymovement(LOCALID_RANGER, moves(walk_left face_right))
+        } else {
+            applymovement(LOCALID_RANGER, moves(walk_right face_left))
+        }
+        waitmovement(0)
+    }
+    release
+    end
+}
+
+script TimahCity_NorthTosaReserve_Gateway_EventScript_Ranger_Berries {
+    msgbox(format("Off into the reserve? Keep an eye out for Berries while you're in there. The older Rangers swear there's an Enigma Berry growing somewhere out there. Nobody knows where it came from, or quite what it does."), MSGBOX_NPC)
+}

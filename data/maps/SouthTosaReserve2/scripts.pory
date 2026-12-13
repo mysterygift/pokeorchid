@@ -1,5 +1,66 @@
 mapscripts SouthTosaReserve2_MapScripts {}
 
+// The Ranger at the east exit, (88,20), checks for the same three Gym Badges as the one in the Timah gateway
+// (TimahCity_NorthTosaReserve_Gateway). Both share VAR_NORTH_TOSA_RESERVE_STATE: 0 no permit yet, 1 let through.
+// The exit is six tiles tall, so triggers on the other five tiles of her column stop the player while it's 0.
+script SouthTosaReserve2_EventScript_PermitTrigger {
+    lockall
+    // Anyone heading west is on their way back out of the reserve
+    specialvar(VAR_RESULT, GetPlayerFacingDirection)
+    if (var(VAR_RESULT) == DIR_WEST) {
+        releaseall
+        end
+    }
+    playse(SE_PIN)
+    getplayerxy(VAR_TEMP_1, VAR_TEMP_2)
+    if (var(VAR_TEMP_2) < 20) {
+        applymovement(LOCALID_RESERVE2_RANGER, moves(face_up emote_exclamation_mark))
+    } else {
+        applymovement(LOCALID_RESERVE2_RANGER, moves(face_down emote_exclamation_mark))
+    }
+    waitmovement(0)
+    msgbox(format("Hold on a moment! You're entering a protected part of the reserve, so I'll need to see your permit."), MSGBOX_DEFAULT)
+    closemessage
+    call(SouthTosaReserve2_EventScript_CheckPermit)
+    if (var(VAR_NORTH_TOSA_RESERVE_STATE) == 0) {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left))
+        waitmovement(0)
+    }
+    applymovement(LOCALID_RESERVE2_RANGER, moves(face_left))
+    waitmovement(0)
+    releaseall
+    end
+}
+
+script SouthTosaReserve2_EventScript_PermitRanger {
+    lock
+    faceplayer
+    if (var(VAR_NORTH_TOSA_RESERVE_STATE) >= 1) {
+        msgbox(format("Your permit's all in order. Take care out there, the Pokémon past here are much stronger!"), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Hi there! If you're looking to head further into the reserve I'll need to see your permit."), MSGBOX_DEFAULT)
+        closemessage
+        call(SouthTosaReserve2_EventScript_CheckPermit)
+    }
+    closemessage
+    release
+    end
+}
+
+// Sets VAR_NORTH_TOSA_RESERVE_STATE to 1 if the player has the Badges from Timah City, Faber Town and Bura City
+script SouthTosaReserve2_EventScript_CheckPermit {
+    delay(30)
+    if (flag(FLAG_BADGE01_GET) && flag(FLAG_BADGE02_GET) && flag(FLAG_BADGE03_GET)) {
+        setvar(VAR_NORTH_TOSA_RESERVE_STATE, 1)
+        msgbox(format("Ah, it looks like you've got the right certification. You may proceed."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Ah, it doesn't look like you've got the right certification yet. The Pokémon past here are far too strong, so I can't let you through."), MSGBOX_DEFAULT)
+        msgbox(format("Come back once you've earned the Gym Badges from Timah City, Faber Town and Bura City."), MSGBOX_DEFAULT)
+    }
+    closemessage
+    return
+}
+
 script SouthTosaReserve2_EventScript_PlaceholderSign {
     msgbox(format("South Tosa Reserve. A sprawling nature reserve at the heart of the Tosa region, home to all manner of species. Pokémon Rangers watch over it; invasive species from other regions are a growing problem. Placeholder map."), MSGBOX_SIGN)
 }

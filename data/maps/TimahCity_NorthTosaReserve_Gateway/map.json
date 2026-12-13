@@ -26,22 +26,49 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Gateway_EventScript_Attendant",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_RANGER",
+      "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_F",
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TimahCity_NorthTosaReserve_Gateway_EventScript_Ranger_Blocked",
+      "flag": "FLAG_TEMP_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_F",
+      "x": 5,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_DOWN_AND_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 3,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TimahCity_NorthTosaReserve_Gateway_EventScript_Ranger_Berries",
+      "flag": "FLAG_TEMP_2"
     }
   ],
   "warp_events": [
-    {
-      "x": 4,
-      "y": 1,
-      "elevation": 3,
-      "dest_map": "MAP_TIMAH_CITY",
-      "dest_warp_id": "0"
-    },
     {
       "x": 4,
       "y": 9,
       "elevation": 3,
       "dest_map": "MAP_NORTH_TOSA_RESERVE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_TIMAH_CITY",
+      "dest_warp_id": "10"
     }
   ],
   "coord_events": [],
