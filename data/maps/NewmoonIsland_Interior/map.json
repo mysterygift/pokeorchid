@@ -3,7 +3,6 @@
   "name": "NewmoonIsland_Interior",
   "layout": "LAYOUT_NEWMOON_ISLAND_INTERIOR",
   "music": "MUS_MT_PYRE_EXTERIOR",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_NEWMOON_ISLAND",
   "requires_flash": false,
   "weather": "WEATHER_SHADE",
@@ -66,5 +65,6 @@
       "script": "NewmoonIsland_Interior_EventScript_Leave2"
     }
   ],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }

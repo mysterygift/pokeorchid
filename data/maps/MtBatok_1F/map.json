@@ -3,7 +3,6 @@
   "name": "MtBatok_1F",
   "layout": "LAYOUT_MT_BATOK_1F",
   "music": "MUS_MT_PYRE",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MT_BATOK",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -55,5 +54,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MtBatok_1F_EventScript_PlaceholderSign"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }
