@@ -34,7 +34,7 @@ TosaPort_Station_EventScript_OnFrameTryRival_Suppress::
 	setvar VAR_TEMP_E, 1
 	goto_if_lt VAR_TELOK_TOWN_STATE, 4, TosaPort_Station_EventScript_End
 	goto_if_ne VAR_RAILWAY_TUNNELS_STATE, 0, TosaPort_Station_EventScript_End
-	goto TosaGateway_EventScript_ReceptionistCallOut
+	goto TosaGateway_EventScript_GuardApproach
 
 TosaPort_Station_EventScript_End::
 	end
@@ -99,16 +99,14 @@ text TosaGateway_Haru_Defeat {
 // ---------------------------------------------------------------------------------------------
 // Railway Tunnels. VAR_RAILWAY_TUNNELS_STATE: 0 trains suspended -> 1 escorted to the platform
 // (TosaPort_StationPlatform) -> 2 briefed -> 3 deal broken up (RailwayTunnels_B2F) -> 4 Rail Card.
-// Before Prof. Palm (VAR_TELOK_TOWN_STATE < 4) the staff just chatter; after him, talking to either
-// of them or trying a fare gate starts the escort.
+// Before Prof. Palm (VAR_TELOK_TOWN_STATE < 4) the staff just say the line is shut. On the first visit
+// after him the guard walks up to the player and starts the escort; talking to the guard or trying a
+// fare gate starts it too.
 // ---------------------------------------------------------------------------------------------
 
 script TosaGateway_Receptionist {
     lock
     faceplayer
-    if (var(VAR_TELOK_TOWN_STATE) >= 4 && var(VAR_RAILWAY_TUNNELS_STATE) == 0) {
-        goto(TosaGateway_EventScript_Escort)
-    }
     if (var(VAR_RAILWAY_TUNNELS_STATE) >= 4) {
         msgbox(format("Welcome to Tosa Rail! Tap your Rail Card at the fare gates, then take the escalator down to the platform."), MSGBOX_NPC)
     } else {
@@ -122,6 +120,7 @@ script TosaGateway_RailwayGuard {
     lock
     faceplayer
     if (var(VAR_TELOK_TOWN_STATE) >= 4 && var(VAR_RAILWAY_TUNNELS_STATE) == 0) {
+        msgbox(format("Guard: You're {PLAYER}, aren't you? Professor Palm's research assistant!"), MSGBOX_DEFAULT)
         goto(TosaGateway_EventScript_Escort)
     }
     if (var(VAR_RAILWAY_TUNNELS_STATE) >= 4) {
@@ -129,39 +128,38 @@ script TosaGateway_RailwayGuard {
         release
         end
     }
-    // Staff chatter while the line is shut
     msgbox(format("Sorry, the trains are suspended until further notice. My supervisor reckons there are wild Koffing loose in the tunnels."), MSGBOX_DEFAULT)
-    closemessage
-    applymovement(LOCALID_STATION_GUARD, moves(face_right))
-    applymovement(LOCALID_STATION_RECEPTIONIST, moves(face_left))
-    waitmovement(0)
-    msgbox(format("Receptionist: Has head office said when the maintenance crew can go back down?"), MSGBOX_DEFAULT)
-    msgbox(format("Not while the tunnels are full of smog. Nobody can last five minutes down there without coughing their lungs up."), MSGBOX_DEFAULT)
-    msgbox(format("Receptionist: Then we'll be turning passengers away all week. Brilliant."), MSGBOX_DEFAULT)
-    closemessage
-    applymovement(LOCALID_STATION_RECEPTIONIST, moves(face_down))
-    applymovement(LOCALID_STATION_GUARD, moves(face_left))
-    waitmovement(0)
+    msgbox(format("The maintenance crew can't go back down while the tunnels are full of smog. Nobody can last five minutes in there without coughing their lungs up."), MSGBOX_NPC)
     release
     end
 }
 
-// First visit after Prof. Palm: the receptionist spots the player as they walk in.
-script TosaGateway_EventScript_ReceptionistCallOut {
+// First visit after Prof. Palm: the guard spots the player as they walk in and comes over from his post
+// at (6,3). Arrivals are at (5,1) by the reserve doors or (7,10) by the port doors.
+script TosaGateway_EventScript_GuardApproach {
     lockall
     playse(SE_PIN)
-    applymovement(LOCALID_STATION_RECEPTIONIST, moves(emote_exclamation_mark))
+    applymovement(LOCALID_STATION_GUARD, moves(emote_exclamation_mark))
     waitmovement(0)
-    msgbox(format("Receptionist: Excuse me! Are you {PLAYER}? Professor Palm rang ahead about you.\pCould you come over to the desk for a moment, please?"), MSGBOX_DEFAULT)
-    closemessage
-    releaseall
-    end
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) < 3) {
+        applymovement(LOCALID_STATION_GUARD, moves(walk_left walk_up))
+        waitmovement(0)
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_down))
+    } else {
+        applymovement(LOCALID_STATION_GUARD, moves(walk_down * 6 walk_right face_down))
+        waitmovement(0)
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    }
+    waitmovement(0)
+    msgbox(format("Guard: Excuse me! You're {PLAYER}, aren't you? Professor Palm's research assistant!"), MSGBOX_DEFAULT)
+    goto(TosaGateway_EventScript_Escort)
 }
 
-// The staff ask for help, then walk the player through the gates and down to the platform.
+// The guard asks for help, then walks the player through the gates and down to the platform.
 script TosaGateway_EventScript_Escort {
     lockall
-    msgbox(format("Receptionist: You must be Professor Palm's research assistant! He said you'd be catching the metro to Timah."), MSGBOX_DEFAULT)
+    msgbox(format("Guard: The professor rang ahead to say you'd be catching the metro to Timah."), MSGBOX_DEFAULT)
     msgbox(format("Guard: That's the problem, I'm afraid. Wild Koffing have filled the lower tunnels with smog, and none of our maintenance crew can get near them."), MSGBOX_DEFAULT)
     msgbox(format("Guard: Your Pokémon could handle a bit of smog, though. If you clear those Koffing out, I'll make sure you're on the first train to Timah."), MSGBOX_DEFAULT)
     msgbox(format("Guard: Follow me, I'll let you through the gates and show you the way down."), MSGBOX_DEFAULT)
