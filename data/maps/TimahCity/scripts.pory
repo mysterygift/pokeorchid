@@ -32,7 +32,7 @@ script TimahCity_EventScript_PalmCall {
 }
 
 text TimahCity_Text_PalmCall {
-    format("PALM: {PLAYER}! Professor Palm here. Word travels fast: you beat Hana! Congratulations!\pNow that you've proven yourself, I'd like your help with my research.\pCatalogue the Pokémon of each habitat, by day and by night. Catch each species twice so we can record everything about it.\pI've sent my field notes to your Rotom Phone. Look for Research in the QUESTS app!", 168)
+    format("PALM: {PLAYER}! It's Palm. Word travels fast: you beat Hana! Congratulations!\pI've sent some field notes to your Rotom Phone that I'd like you to complete. Look for Research in the QUESTS app!", 168)
 }
 
 script TimahCity_EventScript_TownSign {
@@ -44,21 +44,21 @@ script TimahCity_EventScript_GymSign {
 }
 
 script TimahCity_EventScript_Npc1 {
-    msgbox(format("Hana grows orchids in her garden that bloom nowhere else in the world. She guards them better than her Gym Badge!"), MSGBOX_NPC)
+    msgbox(format("Hana is a renowned botanist who specialises in cultivating rare orchids. Her gym is a gardeners paradise!"), MSGBOX_NPC)
 }
 
 script TimahCity_EventScript_Npc2 {
-    msgbox(format("Timah sits right in the middle of the Tosa Reserve. Stick to the paths. The Rangers are watching for poachers."), MSGBOX_NPC)
+    msgbox(format("Timah is nestled at the heart of the Tosa Reserve. There's a lot to love about the clean air and relative tranquility here."), MSGBOX_NPC)
 }
 
 script TimahCity_EventScript_Npc3 {
-    msgbox(format("It rains here every afternoon, like clockwork. Bring an umbrella. Or a Lotad."), MSGBOX_NPC)
+    msgbox(format("We moved here generations ago when the rubber industry was booming in Timah. How times have changed."), MSGBOX_NPC)
 }
 
 script TimahCity_EventScript_Npc4 {
-    msgbox(format("This city grew up around the old rubber trees on the hill. Now look at it: trains, Pokémon Centres…"), MSGBOX_NPC)
+    msgbox(format("Ever since the reservation was established, Timah has become a haven for Pokémon."), MSGBOX_NPC)
 }
 
 script TimahCity_EventScript_Npc5 {
-    msgbox(format("There are Pokémon up in the canopy that never come down to the ground. I've been waiting all week!"), MSGBOX_NPC)
+    msgbox(format("Mum says I shouldn't disturb Pokémon in the reserve. She says they're 'puro-tec-tid'."), MSGBOX_NPC)
 }

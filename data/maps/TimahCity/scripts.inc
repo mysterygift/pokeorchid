@@ -118,45 +118,41 @@ TimahCity_EventScript_GymSign_Text_0:
 
 TimahCity_EventScript_Npc1_Text_0:
 # 47 "data/maps/TimahCity/scripts.pory"
-	.string "Hana grows orchids in her garden that\n"
-	.string "bloom nowhere else in the world. She\l"
-	.string "guards them better than her Gym Badge!$"
+	.string "Hana is a renowned botanist who\n"
+	.string "specialises in cultivating rare orchids.\l"
+	.string "Her gym is a gardeners paradise!$"
 
 TimahCity_EventScript_Npc2_Text_0:
 # 51 "data/maps/TimahCity/scripts.pory"
-	.string "Timah sits right in the middle of the\n"
-	.string "Tosa Reserve. Stick to the paths. The\l"
-	.string "Rangers are watching for poachers.$"
+	.string "Timah is nestled at the heart of the\n"
+	.string "Tosa Reserve. There's a lot to love\l"
+	.string "about the clean air and relative\l"
+	.string "tranquility here.$"
 
 TimahCity_EventScript_Npc3_Text_0:
 # 55 "data/maps/TimahCity/scripts.pory"
-	.string "It rains here every afternoon, like\n"
-	.string "clockwork. Bring an umbrella. Or a Lotad.$"
+	.string "We moved here generations ago when the\n"
+	.string "rubber industry was booming in Timah.\l"
+	.string "How times have changed.$"
 
 TimahCity_EventScript_Npc4_Text_0:
 # 59 "data/maps/TimahCity/scripts.pory"
-	.string "This city grew up around the old rubber\n"
-	.string "trees on the hill. Now look at it: trains,\l"
-	.string "Pokémon Centres…$"
+	.string "Ever since the reservation was\n"
+	.string "established, Timah has become a haven\l"
+	.string "for Pokémon.$"
 
 TimahCity_EventScript_Npc5_Text_0:
 # 63 "data/maps/TimahCity/scripts.pory"
-	.string "There are Pokémon up in the canopy\n"
-	.string "that never come down to the ground.\l"
-	.string "I've been waiting all week!$"
+	.string "Mum says I shouldn't disturb Pokémon in\n"
+	.string "the reserve. She says they're\l"
+	.string "'puro-tec-tid'.$"
 
 TimahCity_Text_PalmCall::
 # 34 "data/maps/TimahCity/scripts.pory"
-	.string "PALM: {PLAYER}! Professor\n"
-	.string "Palm here. Word travels fast:\l"
-	.string "you beat Hana! Congratulations!\p"
-	.string "Now that you've proven\n"
-	.string "yourself, I'd like your help with\l"
-	.string "my research.\p"
-	.string "Catalogue the Pokémon of each\n"
-	.string "habitat, by day and by night.\l"
-	.string "Catch each species twice so we\l"
-	.string "can record everything about it.\p"
-	.string "I've sent my field notes to your\n"
-	.string "Rotom Phone. Look for Research\l"
-	.string "in the QUESTS app!$"
+	.string "PALM: {PLAYER}! It's Palm.\n"
+	.string "Word travels fast: you beat\l"
+	.string "Hana! Congratulations!\p"
+	.string "I've sent some field notes to\n"
+	.string "your Rotom Phone that I'd like\l"
+	.string "you to complete. Look for\l"
+	.string "Research in the QUESTS app!$"
