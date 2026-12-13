@@ -24,9 +24,16 @@ Voyage_EventScript_SailorMenu::
 	closemessage
 	delay 20
 	fadescreen FADE_TO_BLACK
+	call_if_eq VAR_0x8006, VOYAGE_DEST_NEWMOON, Voyage_EventScript_ForwardToMidnight
 	special Voyage_Depart
 	release
 	end
+
+@ The boat always reaches Newmoon Island at midnight. Done here rather than in the island's map scripts so that
+@ walking back out of the forest doesn't skip another day.
+Voyage_EventScript_ForwardToMidnight::
+	fwdtime 0, 0
+	return
 
 Voyage_EventScript_EnterCode::
 	msgbox Voyage_Text_WhatsTheCode, MSGBOX_DEFAULT
