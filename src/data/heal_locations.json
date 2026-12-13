@@ -221,8 +221,8 @@
     {
       "id": "HEAL_LOCATION_TIMAH_CITY",
       "map": "MAP_TIMAH_CITY",
-      "x": 13,
-      "y": 21,
+      "x": 17,
+      "y": 29,
       "respawn_map": "MAP_TIMAH_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_TIMAH_CITY_NURSE"
     },

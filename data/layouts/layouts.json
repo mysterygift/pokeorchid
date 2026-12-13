@@ -6298,7 +6298,7 @@
       "width": 42,
       "height": 38,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_Lilycove",
       "border_filepath": "data/layouts/TimahCity/border.bin",
       "blockdata_filepath": "data/layouts/TimahCity/map.bin",
       "layout_version": "emerald"
