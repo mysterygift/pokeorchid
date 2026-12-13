@@ -12,6 +12,7 @@ Adds, from metatile 0x2B0 on (after the escalator block):
   * 2-wide exit mat (south arrow warp)
   * rear exit arch, 2 wide x 2 rows (north arrow warps on the bottom row)
   * station sign (single tile, train front on a navy plate, upper wall row)
+  * departure board, 2 wide, upper wall row (art in wall_screens.py)
 
 Props follow Gen 3's 3/4 view: a tall lit top surface, a 2-3 row front band one shade darker,
 blue-grey outline (80,80,104), and a 2-row floor shadow baked in.
@@ -23,6 +24,8 @@ Paving_A) and `_B` for odd rows (over Paving_B). The painter picks the right one
 Palettes: 11 = wall fixtures (wall + steel + navy/amber/white), 12 = floor fixtures
 (paving + tactile yellow + steel + seat blue + green). Plain concourse wall uses palette 6.
 """
+
+import wall_screens
 
 INK = (40, 40, 56)
 CDD, CD = (16, 24, 48), (32, 40, 64)                 # Tosa canopy_dd / canopy_d (ceiling band)
@@ -118,6 +121,17 @@ def sign_upper(Block):
     return t.half(Block, 0)
 
 
+def board_half(Block, i):
+    """Left / right half of the departure board (wall_screens.py, option B), for the top layer."""
+    px = wall_screens.board_b(wall_screens.CONCOURSE).px
+    b = Block()
+    for y in range(16):
+        for x in range(16):
+            if px[y][i * 16 + x]:
+                b.put(x, y, px[y][i * 16 + x])
+    return b
+
+
 def arch_piece(Block, side, row):
     """Rear exit, 2 tiles wide x 2 rows (as wide as the front mats). side "L"/"R", row 0 top / 1 exit."""
     px = [[wall_px(x % 16, y) for x in range(32)] for y in range(32)]
@@ -198,65 +212,73 @@ def blister(Block):
 
 # ------------------------------------------------------------------ fare gates
 def gate_cabinet(Block, v):
-    """Waist-high gate cabinet, 3/4 view: 9-row lit top, 3-row front band, floor shadow."""
+    """Gate block, 3/4 view, the full tile each way: it butts up to the glass divider beside it and
+    to the flaps in the tiles above and below. Rows 0-9 lit top, rows 10-15 front face."""
     b = floor(Block, v)
-    shade(b, 2, 14, 12, 15)                                # shadow falls straight down
-    # silhouette x2..12, y0..13
-    b.rect(3, 0, 11, 0, OUT)
-    b.rect(2, 1, 2, 12, OUT)
-    b.rect(12, 1, 12, 12, OUT)
-    b.rect(3, 13, 11, 13, OUT)
-    b.rect(3, 1, 11, 9, S3)                                # lit top
-    b.rect(3, 1, 11, 1, WHITE)
-    b.rect(3, 1, 3, 8, WHITE)
-    b.rect(5, 3, 9, 6, BLUE_D)                             # card reader pad
-    b.rect(6, 4, 8, 5, BLUE)
-    b.put(10, 3, GREEN)                                    # go light
-    b.put(10, 4, GREEN)
-    b.rect(3, 10, 11, 10, S1)                              # lip
-    b.rect(3, 11, 10, 12, S2)                              # front band
-    b.rect(11, 11, 11, 12, S1)
+    b.rect(1, 0, 14, 0, S2)                                # light back edge
+    b.rect(0, 1, 0, 14, OUT)
+    b.rect(15, 1, 15, 14, OUT)
+    b.rect(1, 15, 14, 15, OUT)
+    b.rect(1, 1, 14, 8, S3)                                # lit top
+    b.rect(1, 1, 14, 1, WHITE)
+    b.rect(1, 1, 1, 8, WHITE)
+    b.rect(4, 3, 9, 6, BLUE_D)                             # card reader pad
+    b.rect(5, 4, 8, 5, BLUE)
+    b.rect(11, 3, 12, 4, GREEN)                            # go light
+    b.rect(1, 9, 14, 9, S1)                                # lip
+    b.rect(1, 10, 13, 14, S2)                              # front face
+    b.rect(14, 10, 14, 14, S1)
     return b
 
 
+def flap(b, y0, y1):
+    """One stretch of acrylic flap seen from above, with its shadow on the floor to the right."""
+    shade(b, 11, y0, 11, y1)
+    b.rect(5, y0, 5, y1, S1)
+    b.rect(6, y0, 6, y1, WHITE)
+    b.rect(7, y0, 9, y1, BLUE)
+    b.rect(10, y0, 10, y1, OUT)
+
+
 def gate_passage(Block, v):
-    """Gate between two cabinets stacked north-south; the player walks through east-west.
-    Acrylic flaps reach in from the cabinets above and below (seen from above)."""
+    """Gate between two blocks stacked north-south; the player walks through east-west.
+    The two flaps run right up to the blocks above and below and meet in the middle."""
     b = floor(Block, v)
-    for y0, y1 in ((0, 4), (11, 14)):
-        b.rect(5, y0, 9, y1, BLUE)
-        b.rect(5, y0, 5, y1, WHITE)
-        b.rect(10, y0, 10, y1, OUT)
-    b.rect(5, 15, 10, 15, SHADOW)
-    b.rect(5, 5, 10, 5, SHADOW)
+    flap(b, 0, 15)
+    b.rect(6, 6, 9, 6, BLUE_D)                             # end of the upper flap
+    b.rect(5, 7, 10, 7, OUT)                               # where the two meet
+    b.rect(6, 8, 9, 8, WHITE)
     return b
 
 
 def gate_open(Block, v):
-    """The same gate with its flaps folded back into the cabinets (swapped in by the gate script)."""
+    """The same gate with the flaps slid back, only their ends poking out of the blocks
+    (swapped in by the gate script)."""
     b = floor(Block, v)
-    for y0, y1 in ((0, 1), (14, 15)):
-        b.rect(5, y0, 9, y1, BLUE)
-        b.rect(5, y0, 5, y1, WHITE)
-        b.rect(10, y0, 10, y1, OUT)
-    b.rect(5, 2, 10, 2, SHADOW)
+    flap(b, 0, 1)
+    b.rect(6, 1, 9, 1, BLUE_D)
+    b.rect(6, 2, 9, 2, OUT)
+    shade(b, 6, 3, 10, 3)
+    flap(b, 14, 15)
+    b.rect(6, 13, 9, 13, OUT)
+    b.rect(6, 14, 9, 14, WHITE)
     return b
 
 
 def fence_h(Block, v):
-    """Glass barrier running east-west: lit rail on top, glass front, base, shadow."""
+    """Glass divider running east-west, 3/4 view: a 4-row lit top, then the glass front, base, shadow."""
     b = floor(Block, v)
-    b.rect(0, 0, 15, 0, OUT)
-    b.rect(0, 1, 15, 2, S3)                                # rail top
-    b.rect(0, 1, 15, 1, WHITE)
-    b.rect(0, 3, 15, 3, S1)                                # lip
-    b.rect(0, 4, 15, 10, BLUE)                             # glass
-    for i in range(4):
-        b.put(3 + i, 9 - i, WHITE)                         # glint
-        b.put(9 + i, 9 - i, BLUE_D)
-    b.rect(0, 11, 15, 12, S2)                              # base band
+    b.rect(0, 1, 15, 1, S2)                                # light back edge
+    b.rect(0, 2, 15, 5, S3)                                # top of the divider
+    b.rect(0, 2, 15, 2, WHITE)
+    b.rect(0, 6, 15, 6, S1)                                # lip
+    b.rect(0, 7, 15, 11, BLUE)                             # glass
+    for i in range(3):
+        b.put(3 + i, 10 - i, WHITE)                        # glint
+        b.put(9 + i, 10 - i, BLUE_D)
+    b.rect(0, 12, 15, 12, S2)                              # base band
     b.rect(0, 13, 15, 13, OUT)
-    shade(b, 0, 14, 15, 15)
+    shade(b, 0, 14, 15, 14)
     return b
 
 
@@ -452,4 +474,7 @@ def concourse_defs(Block):
         ("Booth_Facade_M", F, lambda: booth_facade(Block, "M"), None, MB_NORMAL, LAYER_COVERED),
         ("Booth_Facade_R", F, lambda: booth_facade(Block, "R"), None, MB_NORMAL, LAYER_COVERED),
         ("StationSign", X, lambda: sign_upper(Block), None, MB_NORMAL, LAYER_COVERED),
-    ] + floor_prop_defs(Block, F)
+    ] + floor_prop_defs(Block, F) + [                      # append new pieces here: ids follow the order
+        ("DepartureBoard_L", wallp, lambda: wt.half(Block, 0), lambda: board_half(Block, 0), MB_NORMAL, LAYER_COVERED),
+        ("DepartureBoard_R", wallp, lambda: wt.half(Block, 0), lambda: board_half(Block, 1), MB_NORMAL, LAYER_COVERED),
+    ]

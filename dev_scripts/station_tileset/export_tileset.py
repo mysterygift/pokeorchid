@@ -649,7 +649,7 @@ WALK, BLOCK = 0x3000, 0x0400        # walkable: elevation 3; blocked: collision 
 # warp tile (1,4)) leads to the platform's UP escalator. The escalator metatiles expect paving B on
 # odd rows and A on even rows, hence rows 3-5.
 GATEHOUSE = [
-    "uuSuuABuuuuuuu",
+    "uuSDdABuuuuDdu",
     "lllllEF({)llll",
     "ppppT..[^]....",
     "eeppGo.<=>....",
@@ -666,7 +666,7 @@ TILE_KEY = {  # char -> (metatile label, walkable)
     "u": ("Concourse_Wall_Upper", False), "l": ("Concourse_Wall_Lower", False),
     "A": ("Concourse_Arch_Top_L", False), "B": ("Concourse_Arch_Top_R", False),
     "E": ("Concourse_Arch_Exit_L", True), "F": ("Concourse_Arch_Exit_R", True),
-    "S": ("StationSign", False),
+    "S": ("StationSign", False), "D": ("DepartureBoard_L", False), "d": ("DepartureBoard_R", False),
     "v": ("Concourse_Guide_V", True), "h": ("Concourse_Guide_H", True),  # floor props: +_A/_B by row
     "o": ("Concourse_Guide_Blister", True),
     "(": ("Booth_Roof_L", False), "{": ("Booth_Roof_M", False), ")": ("Booth_Roof_R", False),

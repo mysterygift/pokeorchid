@@ -1536,6 +1536,8 @@
 #define METATILE_UrbanInterior_Concourse_Seat_B                0x2CF
 #define METATILE_UrbanInterior_Concourse_Wall_Lower            0x2B1
 #define METATILE_UrbanInterior_Concourse_Wall_Upper            0x2B0
+#define METATILE_UrbanInterior_DepartureBoard_L                0x2D9
+#define METATILE_UrbanInterior_DepartureBoard_R                0x2DA
 #define METATILE_UrbanInterior_Escalator1F_BottomLeft          0x290
 #define METATILE_UrbanInterior_Escalator1F_BottomRight         0x291
 #define METATILE_UrbanInterior_Escalator1F_Tile0_Frame0        0x280
