@@ -33197,5 +33197,5167 @@
         "elevation": 0
       }
     ]
+  },
+  {
+    "name": "Cargo: wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 512,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 520,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: column",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 513,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 521,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: shutter, shut",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 514,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 515,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 516,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 522,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 523,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 524,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: shutter, open",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 517,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 518,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 519,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 525,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 526,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 527,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: doorway",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 528,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 536,
+        "collision": 0,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: sliding wall panel",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 529,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 537,
+        "collision": 0,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: office window",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 532,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 533,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 540,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 541,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: edge tl",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 542,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 550,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: edge tr",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 544,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 552,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: vent",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 545,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 553,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: extinguisher",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 546,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 554,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: fuse box",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 548,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 556,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: notice board",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 562,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 563,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 570,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 571,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: warning lamp",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 549,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 557,
+        "collision": 0,
+        "elevation": 3
+      }
+    ]
+  },
+  {
+    "name": "Cargo: bay plate 1",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 564,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 572,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: bay plate 2",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 565,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 573,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: bay plate 3",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 566,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 574,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: bay plate 4",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 567,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 575,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: carton pile",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 587,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 595,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: loaded pallet",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 592,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 593,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 600,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 601,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: big crate",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 596,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 597,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 604,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 605,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: racking a",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 611,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 612,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 619,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 620,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 627,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 628,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: racking b",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 624,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 625,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 632,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 633,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 640,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 641,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: air container, blue",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 629,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 630,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 637,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 638,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: air container, orange",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 634,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 635,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 642,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 643,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: air container, open",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 648,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 649,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 656,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 657,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: x-ray, hatched",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 664,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 665,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 666,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 672,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 673,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 674,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: x-ray",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 675,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 676,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 677,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 683,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 684,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 685,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: scale",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 651,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 658,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: pallet jack",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 678,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 679,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 686,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 687,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: charger",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 680,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 688,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: lockers",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 681,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 682,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 689,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 690,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: dispatch desk",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 691,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 692,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 693,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 699,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 700,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 701,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: carton pile | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 705,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 713,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: loaded pallet | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 706,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 707,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 714,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 715,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: big crate | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 708,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 709,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 716,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 717,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: racking a | wall",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 710,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 711,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 718,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 719,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 726,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 727,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: racking b | wall",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 720,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 721,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 728,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 729,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 736,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 737,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: charger | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 722,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 730,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Cargo: lockers | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguCargo",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 723,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 724,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 731,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 732,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: compass",
+    "width": 4,
+    "height": 4,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 520,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 521,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 522,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 523,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 528,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 529,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 530,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 531,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 536,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 537,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 538,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 539,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 544,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 545,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 546,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "metatile_id": 547,
+        "collision": 0,
+        "elevation": 3
+      }
+    ]
+  },
+  {
+    "name": "Tower: hall wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 518,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 526,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: hall window",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 519,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 527,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: lift, shut",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 524,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 525,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 532,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 533,
+        "collision": 0,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: lift, open",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 534,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 535,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 542,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 543,
+        "collision": 0,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: stairs up",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 548,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 549,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 550,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 556,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 557,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 558,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: stairs down",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 552,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 553,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 554,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 560,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 561,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 562,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: tower edge tl",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 563,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 571,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: tower edge tr",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 564,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 572,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: clocks",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 566,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 567,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 574,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 575,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: badge",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 568,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 576,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: wall screen",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 577,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 578,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 579,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 585,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 586,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 587,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: strip board",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 580,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 581,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 588,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 589,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab window",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 582,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 583,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 590,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 591,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 598,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 599,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab panel",
+    "width": 1,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 584,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 592,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 600,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab stairs up",
+    "width": 3,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 593,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 594,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 595,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 601,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 602,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 603,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 609,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 610,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 611,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab stairs down",
+    "width": 3,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 604,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 605,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 606,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 612,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 613,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 614,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 620,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 621,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 622,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab lift, shut",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 616,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 617,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 624,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 625,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 632,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 633,
+        "collision": 0,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab bevel l",
+    "width": 3,
+    "height": 6,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 626,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 627,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 628,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 634,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 635,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 636,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 642,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 643,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 644,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 651,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 652,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 658,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 660,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "metatile_id": 666,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "metatile_id": 667,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 668,
+        "collision": 0,
+        "elevation": 3
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab bevel r",
+    "width": 3,
+    "height": 6,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 629,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 630,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 631,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 637,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 638,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 646,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 647,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 653,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 654,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 655,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 661,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 662,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 663,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "metatile_id": 669,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "metatile_id": 670,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 671,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab front l",
+    "width": 3,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 672,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 673,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 674,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 680,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 681,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 682,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 688,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 689,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 690,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab front r",
+    "width": 3,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 675,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 676,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 677,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 683,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 684,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 685,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 691,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 692,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 693,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: car wall 0",
+    "width": 4,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 697,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 698,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 699,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 704,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 705,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 706,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 707,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 712,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 713,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 714,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 715,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: car wall 1",
+    "width": 4,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 700,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 701,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 702,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 703,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 708,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 709,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 710,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 711,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 716,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 717,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 718,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 719,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: car wall 2",
+    "width": 4,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 720,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 721,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 722,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 723,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 728,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 729,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 730,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 731,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 736,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 737,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 738,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 739,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: car floor",
+    "width": 4,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 724,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 725,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 726,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 727,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 732,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 733,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 734,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 735,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 740,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 741,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 742,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 743,
+        "collision": 0,
+        "elevation": 3
+      }
+    ]
+  },
+  {
+    "name": "Tower: console l",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 615,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 623,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: console radar",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 640,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 648,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: console list",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 641,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 649,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: console map",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 656,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 664,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: console strips",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 657,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 665,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: console radio",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 678,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 686,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: console r",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 679,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 687,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: console back l",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 744,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 752,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: console back m",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 745,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 753,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: console back r",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 746,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 754,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: radar table",
+    "width": 3,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 747,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 748,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 749,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 755,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 756,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 757,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 763,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 764,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 765,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: rack a",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 750,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 758,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: rack b",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 751,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 759,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: binoculars",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 760,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 768,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: weather post",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 761,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 769,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: water cooler",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 762,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 770,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: bookshelf",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 766,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 767,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 774,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 775,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: filing cabinet",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 771,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 779,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: coffee bar",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 772,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 773,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 780,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 781,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: sofa",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 784,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 785,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 786,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 792,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 793,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 794,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: plant",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 782,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 790,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: model plane",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 783,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 791,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: front desk",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 787,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 788,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 789,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 795,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 796,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 797,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: sofa | wall",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 800,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 801,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 802,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 808,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 809,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 810,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: plant | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 798,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 806,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: model plane | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 799,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 807,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: rack a | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 803,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 811,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: rack b | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 804,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 812,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: weather post | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 805,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 813,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: water cooler | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 814,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 822,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: bookshelf | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 816,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 817,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 824,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 825,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: filing cabinet | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 815,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 823,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: coffee bar | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 818,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 819,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 826,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 827,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: wall, plain",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 516,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 524,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: wall, light",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 517,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 525,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: wall, pipes",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 518,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 526,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: wall, slats",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 519,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 527,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: wall, rock",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 520,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 528,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: edge tl",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 531,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 539,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: edge tr",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 532,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 540,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: blast door, shut",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 533,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 534,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 535,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 541,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 542,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 543,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: blast door, open",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 536,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 537,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 538,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 544,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 545,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 546,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: ladder",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 547,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 555,
+        "collision": 0,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: generator",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 548,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 549,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 550,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 556,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 557,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 558,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: holding tank",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 552,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 553,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 560,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 561,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 568,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 569,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: planning table",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 562,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 563,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 564,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 570,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 571,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 572,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: vault",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 565,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 566,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 573,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 574,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: carton pile",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 567,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 575,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: loaded pallet",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 577,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 578,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 585,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 586,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: big crate",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 579,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 580,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 587,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 588,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: racking a",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 589,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 590,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 597,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 598,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 605,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 606,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: lockers",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 592,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 593,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 600,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 601,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: console l",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 613,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 621,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: console radar",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 614,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 622,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: console list",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 615,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 623,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: console map",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 616,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 624,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: console radio",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 617,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 625,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: console r",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 618,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 626,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: rack a",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 619,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 627,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: rack b",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 620,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 628,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: filing cabinet",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 633,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 641,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: generator | wall",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 635,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 636,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 637,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 643,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 644,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 645,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: holding tank | wall",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 638,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 646,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 647,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 654,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 655,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: vault | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 648,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 649,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 656,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 657,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: carton pile | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 642,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 650,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: loaded pallet | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 651,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 652,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 660,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: big crate | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 661,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 662,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 669,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 670,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: racking a | wall",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 664,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 665,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 672,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 673,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 680,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 681,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: lockers | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 666,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 667,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 674,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 675,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: rack a | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 663,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 671,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: rack b | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 668,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 676,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: filing cabinet | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 677,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 685,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
   }
 ]

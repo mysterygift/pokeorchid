@@ -101,6 +101,15 @@ const u16 gMetatileAttributes_TosaPort[] = INCBIN_U16("data/tilesets/secondary/t
 const u16 gMetatiles_TosaReserve[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve/metatiles.bin");
 const u16 gMetatileAttributes_TosaReserve[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve/metatile_attributes.bin");
 
+const u16 gMetatiles_ChanguCargo[] = INCBIN_U16("data/tilesets/secondary/changu_cargo/metatiles.bin");
+const u16 gMetatileAttributes_ChanguCargo[] = INCBIN_U16("data/tilesets/secondary/changu_cargo/metatile_attributes.bin");
+
+const u16 gMetatiles_ChanguTower[] = INCBIN_U16("data/tilesets/secondary/changu_tower/metatiles.bin");
+const u16 gMetatileAttributes_ChanguTower[] = INCBIN_U16("data/tilesets/secondary/changu_tower/metatile_attributes.bin");
+
+const u16 gMetatiles_ChanguBase[] = INCBIN_U16("data/tilesets/secondary/changu_base/metatiles.bin");
+const u16 gMetatileAttributes_ChanguBase[] = INCBIN_U16("data/tilesets/secondary/changu_base/metatile_attributes.bin");
+
 const u16 gMetatiles_ChanguAirport[] = INCBIN_U16("data/tilesets/secondary/changu_airport/metatiles.bin");
 const u16 gMetatileAttributes_ChanguAirport[] = INCBIN_U16("data/tilesets/secondary/changu_airport/metatile_attributes.bin");
 

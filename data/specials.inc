@@ -542,6 +542,7 @@ gSpecials::
 	def_special PrepareSecondApproachingTrainer
 	def_special RemoveRecordsWindow
 	def_special CloseDeptStoreElevatorWindow
+	def_special GetDynamicWarpId
 	def_special TrySetBattleTowerLinkType
 	def_special GetNumberSprayStrength
 	def_special GetSprayId

@@ -69,6 +69,9 @@ extern const struct Tileset gTileset_TrainerTower;
 extern const struct Tileset gTileset_TosaPort;
 extern const struct Tileset gTileset_TosaReserve;
 extern const struct Tileset gTileset_ChanguAirport;
+extern const struct Tileset gTileset_ChanguCargo;
+extern const struct Tileset gTileset_ChanguTower;
+extern const struct Tileset gTileset_ChanguBase;
 extern const struct Tileset gTileset_TanobyDelta;
 extern const struct Tileset gTileset_UbeCity;
 

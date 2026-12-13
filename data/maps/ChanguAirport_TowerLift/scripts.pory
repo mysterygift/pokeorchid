@@ -1,0 +1,43 @@
+// The control tower's lift: 1F is the hall, 9F the control room. It takes you back out of whichever door
+// ChanguAirport_Tower's dynamic warp points at, so that warp is also how it knows which floor it is on.
+const TOWER_WARP_LIFT_1F = 2    // the hall's lift door, left half (3 is the right half)
+const TOWER_WARP_LIFT_9F = 5    // the control room's (6 is the right half)
+
+mapscripts ChanguAirport_TowerLift_MapScripts {}
+
+script ChanguAirport_TowerLift_EventScript_Buttons {
+    lockall
+    specialvar(VAR_TEMP_1, GetDynamicWarpId)
+    if (var(VAR_TEMP_1) >= TOWER_WARP_LIFT_9F) {
+        setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_9F)
+    } else {
+        setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_1F)
+    }
+    special(ShowDeptStoreElevatorFloorSelect)
+    message(format("Which floor?"))
+    waitmessage
+    if (var(VAR_0x8005) == DEPT_STORE_FLOORNUM_9F) {
+        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "9F  Control Room", "1F  Hall", "Exit")
+    } else {
+        dynmultichoice(0, 0, FALSE, 3, 1, DYN_MULTICHOICE_CB_NONE, "9F  Control Room", "1F  Hall", "Exit")
+    }
+    special(CloseDeptStoreElevatorWindow)
+    closemessage
+    switch (var(VAR_RESULT)) {
+        case 0:
+            setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_9F)
+            if (var(VAR_0x8005) != DEPT_STORE_FLOORNUM_9F) {
+                setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER, TOWER_WARP_LIFT_9F)
+                waitse
+                special(MoveElevator)
+            }
+        case 1:
+            setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_1F)
+            if (var(VAR_0x8005) != DEPT_STORE_FLOORNUM_1F) {
+                setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER, TOWER_WARP_LIFT_1F)
+                waitse
+                special(MoveElevator)
+            }
+    }
+    releaseall
+}

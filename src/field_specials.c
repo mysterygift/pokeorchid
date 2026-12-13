@@ -2028,6 +2028,12 @@ void CloseDeptStoreElevatorWindow(void)
     RemoveWindow(sTutorMoveAndElevatorWindowId);
 }
 
+// Which of its map's warps the dynamic warp leads to: for a lift, the door it will let you out of.
+u16 GetDynamicWarpId(void)
+{
+    return gSaveBlock1Ptr->dynamicWarp.warpId;
+}
+
 // Task data for Task_MoveElevatorWindowLights
 #define tMoveCounter data[0]
 #define tTimer       data[1]
@@ -2048,6 +2054,27 @@ static void MoveElevatorWindowLights(u16 floorDelta, bool8 descending)
     }
 }
 
+// Changu Airport's control tower: the back wall of its lift is 4x3 metatiles, drawn once per light stage.
+static void DrawTowerLiftWall(u32 stage, bool32 descending)
+{
+    static const u16 sTowerLiftWalls[ELEVATOR_LIGHT_STAGES] =
+    {
+        METATILE_ChanguTower_LiftCar_Wall0,
+        METATILE_ChanguTower_LiftCar_Wall1,
+        METATILE_ChanguTower_LiftCar_Wall2,
+    };
+    u32 x, y;
+
+    if (descending)
+        stage = (ELEVATOR_LIGHT_STAGES - stage) % ELEVATOR_LIGHT_STAGES;
+
+    for (y = 0; y < 3; y++)
+    {
+        for (x = 0; x < 4; x++)
+            MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, (sTowerLiftWalls[stage] + y * 8 + x) | MAPGRID_IMPASSABLE);
+    }
+}
+
 static void Task_MoveElevatorWindowLights(u8 taskId)
 {
     u8 x, y;
@@ -2057,7 +2084,11 @@ static void Task_MoveElevatorWindowLights(u8 taskId)
     {
         tMoveCounter++;
 
-        if (!tDescending)
+        if (gMapHeader.mapLayout->secondaryTileset == &gTileset_ChanguTower)
+        {
+            DrawTowerLiftWall(tMoveCounter % ELEVATOR_LIGHT_STAGES, tDescending);
+        }
+        else if (!tDescending)
         {
             // Ascending
             for (y = 0; y < ELEVATOR_WINDOW_HEIGHT; y++)

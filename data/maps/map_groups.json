@@ -338,7 +338,8 @@
     "ChanguAirport_OrchardAvenue",
     "ChanguAirport_Terminal",
     "ChanguAirport_Cargo",
-    "ChanguAirport_Tower"
+    "ChanguAirport_Tower",
+    "ChanguAirport_TowerLift"
   ],
   "gMapGroup_Tiksi": [
     "FurongVillage",

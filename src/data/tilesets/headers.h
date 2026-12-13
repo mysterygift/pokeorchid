@@ -425,6 +425,45 @@ const struct Tileset gTileset_ChanguAirport =
     .callback = InitTilesetAnim_ChanguAirport,
 };
 
+// Changu Airport's cargo terminal: ribbed steel warehouse walls, belts, racking and freight.
+// See dev_scripts/airport_ops_tileset/install.py.
+const struct Tileset gTileset_ChanguCargo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguCargo,
+    .palettes = gTilesetPalettes_ChanguCargo,
+    .metatiles = gMetatiles_ChanguCargo,
+    .metatileAttributes = gMetatileAttributes_ChanguCargo,
+    .callback = NULL,
+};
+
+// Changu Airport's control tower: the cab, the hall, and the lift between them.
+// See dev_scripts/airport_ops_tileset/install.py.
+const struct Tileset gTileset_ChanguTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguTower,
+    .palettes = gTilesetPalettes_ChanguTower,
+    .metatiles = gMetatiles_ChanguTower,
+    .metatileAttributes = gMetatileAttributes_ChanguTower,
+    .callback = NULL,
+};
+
+// The hidden base under Changu Airport's cargo terminal.
+// See dev_scripts/airport_ops_tileset/install.py.
+const struct Tileset gTileset_ChanguBase =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguBase,
+    .palettes = gTilesetPalettes_ChanguBase,
+    .metatiles = gMetatiles_ChanguBase,
+    .metatileAttributes = gMetatileAttributes_ChanguBase,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_ColdStorage =
 {
     .isCompressed = TRUE,

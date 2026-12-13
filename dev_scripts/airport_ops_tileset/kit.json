@@ -1,0 +1,1034 @@
+{
+ "cargo": {
+  "tarmac": [
+   "3241"
+  ],
+  "hatch": [
+   "329F"
+  ],
+  "mat l": [
+   "33CE"
+  ],
+  "mat r": [
+   "33CF"
+  ],
+  "belt l": [
+   "7E4"
+  ],
+  "belt m": [
+   "7E5"
+  ],
+  "belt r": [
+   "7E6"
+  ],
+  "n0": [
+   "322E"
+  ],
+  "n1": [
+   "322F"
+  ],
+  "n2": [
+   "3265"
+  ],
+  "n3": [
+   "3266"
+  ],
+  "n4": [
+   "3267"
+  ],
+  "n5": [
+   "3230"
+  ],
+  "n6": [
+   "3231"
+  ],
+  "n7": [
+   "3268"
+  ],
+  "n8": [
+   "3269"
+  ],
+  "n9": [
+   "326A"
+  ],
+  "crate 621": [
+   "66D"
+  ],
+  "crate 622": [
+   "66E"
+  ],
+  "crate 623": [
+   "66F"
+  ],
+  "crate 539": [
+   "61B"
+  ],
+  "crate 590": [
+   "64E"
+  ],
+  "crate 591": [
+   "64F"
+  ],
+  "crate 543": [
+   "61F"
+  ],
+  "crate 598": [
+   "656"
+  ],
+  "crate 599": [
+   "657"
+  ],
+  "crate 547": [
+   "623"
+  ],
+  "crate 606": [
+   "65E"
+  ],
+  "crate 607": [
+   "65F"
+  ],
+  "line 652": [
+   "328C"
+  ],
+  "line 653": [
+   "328D"
+  ],
+  "line 654": [
+   "328E"
+  ],
+  "line 655": [
+   "328F"
+  ],
+  "line 660": [
+   "3294"
+  ],
+  "line 661": [
+   "3295"
+  ],
+  "line 662": [
+   "3296"
+  ],
+  "line 663": [
+   "3297"
+  ],
+  "line 668": [
+   "329C"
+  ],
+  "line 669": [
+   "329D"
+  ],
+  "line 670": [
+   "329E"
+  ],
+  "wall": [
+   "600",
+   "608"
+  ],
+  "column": [
+   "601",
+   "609"
+  ],
+  "shutter, shut": [
+   "602 603 604",
+   "60A 60B 60C"
+  ],
+  "shutter, open": [
+   "605 206 207",
+   "60D 20E 60F"
+  ],
+  "doorway": [
+   "610",
+   "218"
+  ],
+  "sliding wall panel": [
+   "611",
+   "219"
+  ],
+  "office window": [
+   "614 615",
+   "61C 61D"
+  ],
+  "edge l": [
+   "612"
+  ],
+  "edge r": [
+   "613"
+  ],
+  "edge b": [
+   "616"
+  ],
+  "edge bl": [
+   "617"
+  ],
+  "edge br": [
+   "61A"
+  ],
+  "edge tl": [
+   "61E",
+   "626"
+  ],
+  "edge tr": [
+   "620",
+   "628"
+  ],
+  "vent": [
+   "621",
+   "629"
+  ],
+  "extinguisher": [
+   "622",
+   "62A"
+  ],
+  "fuse box": [
+   "624",
+   "62C"
+  ],
+  "notice board": [
+   "632 633",
+   "63A 63B"
+  ],
+  "warning lamp": [
+   "625",
+   "322D"
+  ],
+  "bay plate 1": [
+   "634",
+   "63C"
+  ],
+  "bay plate 2": [
+   "635",
+   "63D"
+  ],
+  "bay plate 3": [
+   "636",
+   "63E"
+  ],
+  "bay plate 4": [
+   "637",
+   "63F"
+  ],
+  "hatch floor": [
+   "3227"
+  ],
+  "walkway": [
+   "322B"
+  ],
+  "walkway v": [
+   "3238"
+  ],
+  "arrow up": [
+   "3239"
+  ],
+  "arrow down": [
+   "3240"
+  ],
+  "arrow left": [
+   "3242"
+  ],
+  "arrow right": [
+   "3243"
+  ],
+  "bay tl": [
+   "3244"
+  ],
+  "bay tr": [
+   "3245"
+  ],
+  "bay bl": [
+   "3246"
+  ],
+  "bay br": [
+   "3247"
+  ],
+  "drain": [
+   "3248"
+  ],
+  "carton": [
+   "649"
+  ],
+  "open carton": [
+   "64A"
+  ],
+  "carton pile": [
+   "64B",
+   "653"
+  ],
+  "pallet": [
+   "64C"
+  ],
+  "pallet stack": [
+   "64D"
+  ],
+  "loaded pallet": [
+   "650 651",
+   "658 659"
+  ],
+  "big crate": [
+   "654 655",
+   "65C 65D"
+  ],
+  "Pokémon carrier": [
+   "652"
+  ],
+  "sacks": [
+   "65A"
+  ],
+  "racking a": [
+   "663 664",
+   "66B 66C",
+   "673 674"
+  ],
+  "racking b": [
+   "670 671",
+   "678 679",
+   "680 681"
+  ],
+  "air container, blue": [
+   "675 676",
+   "67D 67E"
+  ],
+  "air container, orange": [
+   "67A 67B",
+   "682 683"
+  ],
+  "air container, open": [
+   "688 689",
+   "690 691"
+  ],
+  "belt v t": [
+   "65B"
+  ],
+  "belt v m": [
+   "660"
+  ],
+  "belt v b": [
+   "661"
+  ],
+  "x-ray, hatched": [
+   "698 699 69A",
+   "6A0 6A1 6A2"
+  ],
+  "belt + carton": [
+   "662"
+  ],
+  "belt + case": [
+   "672"
+  ],
+  "rollers l": [
+   "677"
+  ],
+  "rollers m": [
+   "67C"
+  ],
+  "rollers r": [
+   "67F"
+  ],
+  "x-ray": [
+   "6A3 6A4 6A5",
+   "6AB 6AC 6AD"
+  ],
+  "scale": [
+   "68A 68B",
+   "692 693"
+  ],
+  "pallet jack": [
+   "6A6 32A7",
+   "6AE 6AF"
+  ],
+  "bollard": [
+   "684"
+  ],
+  "charger": [
+   "6A8",
+   "6B0"
+  ],
+  "lockers": [
+   "6A9 6AA",
+   "6B1 6B2"
+  ],
+  "dispatch desk": [
+   "6B3 6B4 6B5",
+   "6BB 6BC 6BD"
+  ],
+  "drum, blue": [
+   "685"
+  ],
+  "drum, orange": [
+   "686"
+  ],
+  "mesh h": [
+   "687"
+  ],
+  "mesh post": [
+   "69B"
+  ],
+  "mesh v": [
+   "6B6"
+  ],
+  "mesh gate": [
+   "6B7"
+  ],
+  "mesh tl": [
+   "6B8"
+  ],
+  "mesh tr": [
+   "6B9"
+  ],
+  "mesh bl": [
+   "6BA"
+  ],
+  "mesh br": [
+   "6BE"
+  ],
+  "floor hatch, shut": [
+   "32BF"
+  ],
+  "floor hatch, open": [
+   "32C0"
+  ],
+  "carton pile | wall": [
+   "6C1",
+   "6C9"
+  ],
+  "loaded pallet | wall": [
+   "6C2 6C3",
+   "6CA 6CB"
+  ],
+  "big crate | wall": [
+   "6C4 6C5",
+   "6CC 6CD"
+  ],
+  "racking a | wall": [
+   "6C6 6C7",
+   "6CE 6CF",
+   "6D6 6D7"
+  ],
+  "racking b | wall": [
+   "6D0 6D1",
+   "6D8 6D9",
+   "6E0 6E1"
+  ],
+  "charger | wall": [
+   "6D2",
+   "6DA"
+  ],
+  "lockers | wall": [
+   "6D3 6D4",
+   "6DB 6DC"
+  ]
+ },
+ "tower": {
+  "carpet": [
+   "3200"
+  ],
+  "carpet, shade": [
+   "3201"
+  ],
+  "lino": [
+   "3202"
+  ],
+  "lino, shade": [
+   "3203"
+  ],
+  "platform edge": [
+   "604"
+  ],
+  "platform step": [
+   "3205"
+  ],
+  "compass": [
+   "3208 3209 320A 320B",
+   "3210 3211 3212 3213",
+   "3218 3219 321A 321B",
+   "3220 3221 3222 3223"
+  ],
+  "hall wall": [
+   "606",
+   "60E"
+  ],
+  "hall window": [
+   "607",
+   "60F"
+  ],
+  "lift, shut": [
+   "60C 60D",
+   "214 215"
+  ],
+  "lift, open": [
+   "616 617",
+   "21E 21F"
+  ],
+  "stairs up": [
+   "624 625 626",
+   "62C 22D 62E"
+  ],
+  "stairs down": [
+   "628 629 62A",
+   "630 231 632"
+  ],
+  "tower edge l": [
+   "61C"
+  ],
+  "tower edge r": [
+   "61D"
+  ],
+  "tower edge b": [
+   "627"
+  ],
+  "tower edge bl": [
+   "62B"
+  ],
+  "tower edge br": [
+   "62F"
+  ],
+  "tower edge tl": [
+   "633",
+   "63B"
+  ],
+  "tower edge tr": [
+   "634",
+   "63C"
+  ],
+  "tower edge void": [
+   "635"
+  ],
+  "clocks": [
+   "636 637",
+   "63E 63F"
+  ],
+  "badge": [
+   "638",
+   "640"
+  ],
+  "wall screen": [
+   "641 642 643",
+   "649 64A 64B"
+  ],
+  "strip board": [
+   "644 645",
+   "64C 64D"
+  ],
+  "cab window": [
+   "646 647",
+   "64E 64F",
+   "656 657"
+  ],
+  "cab panel": [
+   "648",
+   "650",
+   "658"
+  ],
+  "cab stairs up": [
+   "251 252 253",
+   "659 65A 65B",
+   "661 262 663"
+  ],
+  "cab stairs down": [
+   "25C 25D 25E",
+   "664 665 666",
+   "66C 26D 66E"
+  ],
+  "cab lift, shut": [
+   "668 669",
+   "670 671",
+   "278 279"
+  ],
+  "cab bevel l": [
+   "672 673 674",
+   "67A 67B 67C",
+   "682 683 684",
+   "68A 68B 68C",
+   "692 693 3294",
+   "69A 329B 329C"
+  ],
+  "cab bevel r": [
+   "675 676 677",
+   "67D 67E 67F",
+   "685 686 687",
+   "68D 68E 68F",
+   "3295 696 697",
+   "329D 329E 69F"
+  ],
+  "cab side l": [
+   "639"
+  ],
+  "cab side r": [
+   "63A"
+  ],
+  "cab side l t": [
+   "63D"
+  ],
+  "cab side r t": [
+   "654"
+  ],
+  "cab side l b": [
+   "655"
+  ],
+  "cab side r b": [
+   "65F"
+  ],
+  "cab front": [
+   "660"
+  ],
+  "cab front l": [
+   "6A0 6A1 32A2",
+   "6A8 6A9 6AA",
+   "6B0 6B1 6B2"
+  ],
+  "cab front r": [
+   "32A3 6A4 6A5",
+   "6AB 6AC 6AD",
+   "6B3 6B4 6B5"
+  ],
+  "car wall 0": [
+   "6B8 6B9 6BA 6BB",
+   "6C0 6C1 6C2 6C3",
+   "6C8 6C9 6CA 6CB"
+  ],
+  "car wall 1": [
+   "6BC 6BD 6BE 6BF",
+   "6C4 6C5 6C6 6C7",
+   "6CC 6CD 6CE 6CF"
+  ],
+  "car wall 2": [
+   "6D0 6D1 6D2 6D3",
+   "6D8 6D9 6DA 6DB",
+   "6E0 6E1 6E2 6E3"
+  ],
+  "car floor": [
+   "32D4 32D5 32D6 32D7",
+   "32DC 32DD 32DE 32DF",
+   "32E4 32E5 32E6 32E7"
+  ],
+  "console l": [
+   "667",
+   "66F"
+  ],
+  "console radar": [
+   "680",
+   "688"
+  ],
+  "console list": [
+   "681",
+   "689"
+  ],
+  "console map": [
+   "690",
+   "698"
+  ],
+  "console strips": [
+   "691",
+   "699"
+  ],
+  "console radio": [
+   "6A6",
+   "6AE"
+  ],
+  "console r": [
+   "6A7",
+   "6AF"
+  ],
+  "console back l": [
+   "32E8",
+   "6F0"
+  ],
+  "console back m": [
+   "32E9",
+   "6F1"
+  ],
+  "console back r": [
+   "32EA",
+   "6F2"
+  ],
+  "radar table": [
+   "6EB 6EC 6ED",
+   "6F3 6F4 6F5",
+   "6FB 6FC 6FD"
+  ],
+  "rack a": [
+   "6EE",
+   "6F6"
+  ],
+  "rack b": [
+   "6EF",
+   "6F7"
+  ],
+  "binoculars": [
+   "6F8",
+   "700"
+  ],
+  "weather post": [
+   "6F9",
+   "701"
+  ],
+  "chair up": [
+   "326A"
+  ],
+  "chair down": [
+   "326B"
+  ],
+  "chair left": [
+   "32B6"
+  ],
+  "chair right": [
+   "32B7"
+  ],
+  "water cooler": [
+   "6FA",
+   "702"
+  ],
+  "bookshelf": [
+   "6FE 6FF",
+   "706 707"
+  ],
+  "filing cabinet": [
+   "703",
+   "70B"
+  ],
+  "coffee bar": [
+   "704 705",
+   "70C 70D"
+  ],
+  "bin": [
+   "708"
+  ],
+  "sofa": [
+   "710 711 712",
+   "718 719 71A"
+  ],
+  "plant": [
+   "70E",
+   "716"
+  ],
+  "model plane": [
+   "70F",
+   "717"
+  ],
+  "front desk": [
+   "713 714 715",
+   "71B 71C 71D"
+  ],
+  "mat l": [
+   "33CE"
+  ],
+  "mat r": [
+   "33CF"
+  ],
+  "car mat l": [
+   "3309"
+  ],
+  "car mat r": [
+   "330A"
+  ],
+  "sofa | wall": [
+   "720 721 722",
+   "728 729 72A"
+  ],
+  "plant | wall": [
+   "71E",
+   "726"
+  ],
+  "model plane | wall": [
+   "71F",
+   "727"
+  ],
+  "rack a | wall": [
+   "723",
+   "72B"
+  ],
+  "rack b | wall": [
+   "724",
+   "72C"
+  ],
+  "weather post | wall": [
+   "725",
+   "72D"
+  ],
+  "water cooler | wall": [
+   "72E",
+   "736"
+  ],
+  "bookshelf | wall": [
+   "730 731",
+   "738 739"
+  ],
+  "filing cabinet | wall": [
+   "72F",
+   "737"
+  ],
+  "coffee bar | wall": [
+   "732 733",
+   "73A 73B"
+  ]
+ },
+ "base": {
+  "plates": [
+   "3200"
+  ],
+  "grating": [
+   "3201"
+  ],
+  "hazard edge": [
+   "3202"
+  ],
+  "cables": [
+   "3203"
+  ],
+  "base wall, plain": [
+   "604",
+   "60C"
+  ],
+  "base wall, light": [
+   "605",
+   "60D"
+  ],
+  "base wall, pipes": [
+   "606",
+   "60E"
+  ],
+  "base wall, slats": [
+   "607",
+   "60F"
+  ],
+  "base wall, rock": [
+   "608",
+   "610"
+  ],
+  "base edge l": [
+   "609"
+  ],
+  "base edge r": [
+   "60A"
+  ],
+  "base edge b": [
+   "60B"
+  ],
+  "base edge bl": [
+   "611"
+  ],
+  "base edge br": [
+   "612"
+  ],
+  "base edge tl": [
+   "613",
+   "61B"
+  ],
+  "base edge tr": [
+   "614",
+   "61C"
+  ],
+  "blast door, shut": [
+   "615 616 617",
+   "61D 61E 61F"
+  ],
+  "blast door, open": [
+   "618 619 61A",
+   "620 221 622"
+  ],
+  "ladder": [
+   "623",
+   "22B"
+  ],
+  "generator": [
+   "624 625 626",
+   "62C 62D 62E"
+  ],
+  "holding tank": [
+   "628 629",
+   "630 631",
+   "638 639"
+  ],
+  "planning table": [
+   "632 633 634",
+   "63A 63B 63C"
+  ],
+  "vault": [
+   "635 636",
+   "63D 63E"
+  ],
+  "warp pad": [
+   "3227"
+  ],
+  "base carton": [
+   "62A"
+  ],
+  "base open carton": [
+   "62F"
+  ],
+  "base carton pile": [
+   "637",
+   "63F"
+  ],
+  "base pallet": [
+   "640"
+  ],
+  "base loaded pallet": [
+   "641 642",
+   "649 64A"
+  ],
+  "base big crate": [
+   "643 644",
+   "64B 64C"
+  ],
+  "base Pokémon carrier": [
+   "645"
+  ],
+  "base sacks": [
+   "646"
+  ],
+  "base racking a": [
+   "64D 64E",
+   "655 656",
+   "65D 65E"
+  ],
+  "base lockers": [
+   "650 651",
+   "658 659"
+  ],
+  "base drum, blue": [
+   "647"
+  ],
+  "base drum, orange": [
+   "648"
+  ],
+  "base mesh h": [
+   "64F"
+  ],
+  "base mesh post": [
+   "652"
+  ],
+  "base mesh v": [
+   "653"
+  ],
+  "base mesh gate": [
+   "654"
+  ],
+  "base mesh tl": [
+   "657"
+  ],
+  "base mesh tr": [
+   "65A"
+  ],
+  "base mesh bl": [
+   "65B"
+  ],
+  "base mesh br": [
+   "65C"
+  ],
+  "base floor hatch, shut": [
+   "325F"
+  ],
+  "base crate 621": [
+   "660"
+  ],
+  "base crate 590": [
+   "661"
+  ],
+  "base crate 591": [
+   "662"
+  ],
+  "base crate 598": [
+   "663"
+  ],
+  "base crate 606": [
+   "664"
+  ],
+  "base console l": [
+   "665",
+   "66D"
+  ],
+  "base console radar": [
+   "666",
+   "66E"
+  ],
+  "base console list": [
+   "667",
+   "66F"
+  ],
+  "base console map": [
+   "668",
+   "670"
+  ],
+  "base console radio": [
+   "669",
+   "671"
+  ],
+  "base console r": [
+   "66A",
+   "672"
+  ],
+  "base rack a": [
+   "66B",
+   "673"
+  ],
+  "base rack b": [
+   "66C",
+   "674"
+  ],
+  "base chair up": [
+   "3275"
+  ],
+  "base chair down": [
+   "3276"
+  ],
+  "base chair left": [
+   "3277"
+  ],
+  "base chair right": [
+   "3278"
+  ],
+  "base filing cabinet": [
+   "679",
+   "681"
+  ],
+  "base bin": [
+   "67A"
+  ],
+  "generator | wall": [
+   "67B 67C 67D",
+   "683 684 685"
+  ],
+  "holding tank | wall": [
+   "67E 67F",
+   "686 687",
+   "68E 68F"
+  ],
+  "vault | wall": [
+   "688 689",
+   "690 691"
+  ],
+  "base carton pile | wall": [
+   "682",
+   "68A"
+  ],
+  "base loaded pallet | wall": [
+   "68B 68C",
+   "693 694"
+  ],
+  "base big crate | wall": [
+   "695 696",
+   "69D 69E"
+  ],
+  "base racking a | wall": [
+   "698 699",
+   "6A0 6A1",
+   "6A8 6A9"
+  ],
+  "base lockers | wall": [
+   "69A 69B",
+   "6A2 6A3"
+  ],
+  "base rack a | wall": [
+   "697",
+   "69F"
+  ],
+  "base rack b | wall": [
+   "69C",
+   "6A4"
+  ],
+  "base filing cabinet | wall": [
+   "6A5",
+   "6AD"
+  ]
+ }
+}
