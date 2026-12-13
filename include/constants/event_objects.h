@@ -440,6 +440,7 @@ enum
     OBJ_EVENT_GFX_CONSTRUCTION_WORKER,
     OBJ_EVENT_GFX_POKEMON_BREEDER_M,
     OBJ_EVENT_GFX_POKEMON_BREEDER_F,
+    OBJ_EVENT_GFX_PUNK,           // Orchid: Punk trainer class (npc_pink)
     NUM_OBJ_EVENT_GFX,
 };
 

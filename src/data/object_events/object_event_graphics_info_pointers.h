@@ -401,6 +401,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Dancer;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Orchidist;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Recruit;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PortWorker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Punk;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchoolKidF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonSphere;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonRangerM;
@@ -831,6 +832,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ORCHIDIST] = &gObjectEventGraphicsInfo_Orchidist,
     [OBJ_EVENT_GFX_RECRUIT] = &gObjectEventGraphicsInfo_Recruit,
     [OBJ_EVENT_GFX_PORT_WORKER] = &gObjectEventGraphicsInfo_PortWorker,
+    [OBJ_EVENT_GFX_PUNK] = &gObjectEventGraphicsInfo_Punk,
     [OBJ_EVENT_GFX_SCHOOL_KID_F] = &gObjectEventGraphicsInfo_SchoolKidF,
     [OBJ_EVENT_GFX_HOLON_SPHERE] = &gObjectEventGraphicsInfo_HolonSphere,
     [OBJ_EVENT_GFX_POKEMON_RANGER_M] = &gObjectEventGraphicsInfo_PokemonRangerM,

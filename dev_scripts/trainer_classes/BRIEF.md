@@ -13,6 +13,8 @@ Singapore. Round 1 = mockups for design review. Round 2 wired every drawn sprite
   DANCER, ORCHIDIST, RECRUIT, PORT_WORKER (TRAINER_PIC_* and OBJ_EVENT_GFX_*), plus OBJ_EVENT_GFX_SCHOOL_KID_F
   (own palette, OBJ_EVENT_PAL_TAG_NPC_SCHOOL_KID_F). Replaced in place: Expert M, Black Belt (OW now npc_4),
   School Kid M (front + OW), School Kid F (front).
+- PUNK (added later): no class script. The owner edits `graphics/trainers/front_pics/punk.png` directly; do not
+  overwrite it from `out/`. Front traced from the owner's art; OW = owner's bald Biker head on the Port Worker body, npc_pink.
 - The FRLG shared palettes npc_blue/pink/green/white are now built in Emerald mode too (they were behind
   `#if IS_FRLG`), so Emerald-mode NPCs can use them.
 

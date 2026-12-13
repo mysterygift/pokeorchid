@@ -1,6 +1,6 @@
 """Prove the trainer-class art landed in the BUILT ROM, without an emulator.
 
-Run from dev_scripts/trainer_classes/ after `make`:  python verify_ingame.py
+Run from dev_scripts/trainer_classes/ after `make`:  python verify_ingame.py [id ...]   (no ids = every sprite)
 
 For every sprite in install.SPRITES this follows the same pointers the game follows, reading pokeemerald.gba
 with addresses from `arm-none-eabi-nm pokeemerald.elf`:
@@ -53,6 +53,7 @@ WIRING = {
     'edit_black_belt':   ('BLACK_BELT',   'BLACK_BELT',  'BLACK BELT',  'BLACK_BELT'),
     'edit_school_kid_m': ('SCHOOL_KID_M', 'SCHOOL_KID',  'SCHOOL KID',  'SCHOOL_KID_M'),
     'edit_school_kid_f': ('SCHOOL_KID_F', 'SCHOOL_KID',  'SCHOOL KID',  'SCHOOL_KID_F'),
+    'punk':              ('PUNK',         'PUNK',        'Punk',        'PUNK'),
     'ranger_m':          ('POKEMON_RANGER_M', 'PKMN_RANGER', 'PKMN RANGER', 'POKEMON_RANGER_M'),
     'ranger_f':          ('POKEMON_RANGER_F', 'PKMN_RANGER', 'PKMN RANGER', 'POKEMON_RANGER_F'),
 }
@@ -73,6 +74,7 @@ def enum_values(path, first, last):
 
 PICS = enum_values(os.path.join(ROOT, 'include/constants/trainers.h'), 'TRAINER_PIC_NONE', 'TRAINER_PIC_COUNT')
 CLASSES = enum_values(os.path.join(ROOT, 'include/constants/trainers.h'), 'TRAINER_CLASS_PKMN_TRAINER_1', 'TRAINER_CLASS_COUNT')
+CLASSES_ALL = [n for n in CLASSES if n != 'TRAINER_CLASS_COUNT']
 GFX = enum_values(os.path.join(ROOT, 'include/constants/event_objects.h'), 'OBJ_EVENT_GFX_BRENDAN_NORMAL', 'NUM_OBJ_EVENT_GFX')
 
 rom = open(ROM, 'rb').read()
@@ -173,13 +175,15 @@ def sprite_palettes():
         i += 1
 
 
-def main():
+def main(only=()):
     failures, rows = [], []
     spal = sprite_palettes()
     pic_info, _ = syms['gTrainerPicInfo']
-    cls_tab, _ = syms['gTrainerClasses']
+    cls_tab, cls_size = syms['gTrainerClasses']
     gfx_ptrs, _ = syms['gObjectEventGraphicsInfoPointers']
     for sid, name, mode, npc in SPRITES:
+        if only and sid not in only:
+            continue
         pic_c, cls_c, cls_name, gfx_c = WIRING[sid]
         rep = [f'{sid}:']
         # front pic
@@ -196,9 +200,9 @@ def main():
         rep.append(f'front {sym} px={"ok" if ok_px else "DIFF"} pal={"ok" if ok_pal else "DIFF"}')
         if not (ok_px and ok_pal):
             failures.append(f'{sid} front')
-        # class name: struct TrainerClass { u8 name[13]; u8 money; u16 ball; } = 16 bytes; 12 chars max
-        cls_addr = cls_tab + 16 * CLASSES['TRAINER_CLASS_' + cls_c]
-        rom_name = charset(rd(cls_addr, 13))
+        # class name: gTrainerClasses entries start with the name; their size depends on TRAINER_CLASS_NAME_LENGTH
+        cls_addr = cls_tab + cls_size // len(CLASSES_ALL) * CLASSES['TRAINER_CLASS_' + cls_c]
+        rom_name = charset(rd(cls_addr, cls_size // len(CLASSES_ALL)))
         rep.append(f'class "{rom_name}"')
         if rom_name != cls_name:
             failures.append(f'{sid} class name {rom_name!r} != {cls_name!r}')
@@ -225,7 +229,8 @@ def main():
         fim.save(os.path.join(INGAME, sid + '_front_rom.png'))
         oim.save(os.path.join(INGAME, sid + '_ow_rom.png'))
         rows.append((sid, mode, pic_c, cls_c, rom_name, gfx_c, fim, oim))
-    contact_sheet(rows)
+    if not only:
+        contact_sheet(rows)
     if failures:
         print('FAIL:', *failures, sep='\n  ')
         sys.exit(1)
@@ -251,4 +256,4 @@ def contact_sheet(rows):
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

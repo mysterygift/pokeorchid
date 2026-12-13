@@ -1,6 +1,6 @@
 """Install the finished trainer-class sprites from out/ into graphics/ (the files the C tables INCGFX).
 
-Run from dev_scripts/trainer_classes/:  python install.py
+Run from dev_scripts/trainer_classes/:  python install.py [--force] [id ...]   (no ids = every sprite)
 
 - New classes: out/<id>_front.png -> graphics/trainers/front_pics/<name>.png
                out/<id>_ow.png    -> graphics/object_events/pics/people/<name>.png
@@ -12,6 +12,9 @@ Every PNG is written as a 4-bit, 16-colour indexed PNG (out/ files carry 256-ent
 make gbagfx emit 512-byte .gbapal files). Checks: front pics 64x64, OW sheets 144x32 (9 frames of 16x32,
 the vanilla sheet size for every base used here), pixel indices < 16, and OW palettes equal to the shared
 NPC .pal the object event uses (the OW PNG palette itself is never loaded in game).
+
+Never overwrites hand edits: if an installed PNG is newer than its out/ source and looks different, nothing is
+installed and the file is named. Copy it back to out/ to keep it, or pass --force to replace it.
 """
 import os
 import shutil
@@ -43,6 +46,7 @@ SPRITES = [
     ('edit_school_kid_m', 'school_kid_m', 'replace', 'npc_1'),
     # front pic replaces vanilla; the OW is new (vanilla has no School Kid F overworld)
     ('edit_school_kid_f', 'school_kid_f', 'replace', 'npc_school_kid_f'),
+    ('punk',              'punk',         'new',     'npc_pink'),
     # OW only: the Pkmn Ranger class + front pics are vanilla; vanilla reused the Camper/Picnicker OWs
     ('ranger_m',          'pokemon_ranger_m', 'ow',  'npc_white'),
     ('ranger_f',          'pokemon_ranger_f', 'ow',  'npc_white'),
@@ -83,9 +87,41 @@ def backup(path):
         print('  backup', os.path.relpath(og, ROOT))
 
 
-def main():
+def hand_edited(src, dst):
+    """True if the installed dst was changed after src, so installing src would lose that work."""
+    if not os.path.exists(dst) or os.path.getmtime(dst) <= os.path.getmtime(src):
+        return False
+    def look(path):
+        im = Image.open(path)
+        rgba = im.convert('RGBA')
+        if im.mode != 'P':
+            return im.size, rgba.tobytes()
+        flat = im.getpalette() + [0] * 768
+        px = im.tobytes()
+        return im.size, px, [rgb555(tuple(flat[i * 3:i * 3 + 3])) for i in range(max(px) + 1)]
+    return look(src) != look(dst)
+
+
+def main(only=(), force=False):
+    unknown = set(only) - {s[0] for s in SPRITES}
+    if unknown:
+        sys.exit(f'unknown sprite id: {", ".join(sorted(unknown))}')
+    edited = []
+    for sid, name, mode, npc in SPRITES:
+        if only and sid not in only:
+            continue
+        pairs = [(sid + '_ow.png', OW_DIR)] + ([(sid + '_front.png', FRONT_DIR)] if mode != 'ow' else [])
+        for src, folder in pairs:
+            dst = os.path.join(folder, name + '.png')
+            if hand_edited(os.path.join(OUT, src), dst):
+                edited.append(f'  {os.path.relpath(dst, ROOT)}  (source: out/{src})')
+    if edited and not force:
+        sys.exit('Nothing installed. These were edited after their out/ source, and installing would lose that:\n'
+                 + '\n'.join(edited) + '\nCopy them back to out/ to keep them, or pass --force to replace them.')
     errors = []
     for sid, name, mode, npc in SPRITES:
+        if only and sid not in only:
+            continue
         print(sid, '->', name, f'({mode})')
         # front pic ('ow' entries keep the vanilla front pic and only add an overworld)
         if mode != 'ow':
@@ -108,9 +144,10 @@ def main():
             if van.size != (144, 32):
                 errors.append(f'{name}: vanilla OW is {van.size}, not 144x32')
         write16(dst, (144, 32), px, pal)
-    shutil.copy2(os.path.join(OUT, 'npc_school_kid_f.pal'),
-                 os.path.join(NPC_PAL_DIR, 'npc_school_kid_f.pal'))
-    print('palette -> graphics/object_events/palettes/npc_school_kid_f.pal')
+    if not only or 'edit_school_kid_f' in only:
+        shutil.copy2(os.path.join(OUT, 'npc_school_kid_f.pal'),
+                     os.path.join(NPC_PAL_DIR, 'npc_school_kid_f.pal'))
+        print('palette -> graphics/object_events/palettes/npc_school_kid_f.pal')
     if errors:
         print('\n'.join('ERROR ' + e for e in errors))
         sys.exit(1)
@@ -118,4 +155,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    args = sys.argv[1:]
+    main([a for a in args if a != '--force'], force='--force' in args)

@@ -1408,6 +1408,10 @@ static const struct SpriteFrameImage sPicTable_PortWorker[] = {
     overworld_ascending_frames(gObjectEventPic_PortWorker, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Punk[] = {
+    overworld_ascending_frames(gObjectEventPic_Punk, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_SchoolKidF[] = {
     overworld_ascending_frames(gObjectEventPic_SchoolKidF, 2, 4),
 };
