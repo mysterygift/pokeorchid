@@ -50,6 +50,7 @@ import kit                                                            # noqa: E4
 from kit import Art, Metatile, LAYER_NORMAL, LAYER_COVERED, ROOT, OUT  # noqa: E402
 import art_shell as S                                                 # noqa: E402
 import art_stalls                                                     # noqa: E402
+import art_depth                                                      # noqa: E402
 
 LAYOUT_DIR = os.path.join(ROOT, "data", "layouts", "HawkerCentre")
 
@@ -321,7 +322,7 @@ def render_map(bank, data, grid, npcs=True, border=6):
             s = kit.sprite(people + png, pals + pal, frame, hflip=hf)
             im.alpha_composite(s, ((tx + border) * 16, (ty + border) * 16 - 16))
         # the roof pillar tops draw over sprites (top layer of a LAYER_NORMAL metatile)
-        top = S.ROOF_PILLAR.crop(0, 0)
+        top = next(m.top for m in DEFS if m.label == "RoofPillar_Top")
         for x in ROOF_PILLARS:
             for yy in range(16):
                 for xx in range(16):
@@ -354,7 +355,7 @@ def sheet(bank, data, scale=4):
     return im
 
 
-DEFS = metatile_defs()
+DEFS = art_depth.redraw(metatile_defs())      # metatile_defs() alone is the first version, before the 3/4 view pass
 
 
 def main(argv):
