@@ -324,19 +324,20 @@ def warmer(a, x, y0):
     a.hline(x + 1, x + 12, y0 + 15, c["W"]), a.hline(x + 1, x + 12, y0 + 16, c["m"])
 
 
+# Faces the clerk: we see the monitor's back, with the customer's price read-out, and the keys beside it.
 TILL = """
-....dddddddK.
-....dssssbDK.
-....dsWsbbDK.
-....dsssbbDK.
-.dddDDDDDDDdd
-dWWWWllmKllmK
-dWKWKWKlllllK
-dWWWWWWllllmK
-dWKWKWKlKKlmK
-dlllllllllllK
+.DDDDDDD.....
+DsssssssK....
+DsssssssK....
+DbbbbbbDKddd.
+DbKKKKbDKWWlK
+DbKEEKbDKKKlK
+DbKKKKbDKWWlK
+DbbbbbbDKKKlK
+KDDDDDDKKWWlK
+dlKddKmmmWWlK
+dWWddlWWWWWlK
 dWWWWWWWWWWmK
-dllllKKKlllmK
 dmmmmmmmmmmdK
 .KKKKKKKKKKK.
 """

@@ -7,6 +7,7 @@ cells that change get new metatiles, so it runs once: restore the files (below) 
 
     python install_depth.py                    # dry run: into a temp folder, prints budgets
     python install_depth.py --write [--dither]
+    python install_depth.py --mart             # write the Mart only; can be run again after editing mart_depth.py
     git checkout data/tilesets/secondary/orchid_{mart,centre} data/layouts/{Mart,PokemonCenter_1F}    # to undo
 """
 import os
@@ -199,6 +200,15 @@ def render(pair, grid, w):
     return im
 
 
+def main_mart(dither=False):
+    _, ts, rows = mart(dither)
+    cells = [c for r in rows for c in r]
+    assert len(ts.bank.tiles) <= 496
+    ts.save()
+    open(os.path.join(LAYOUTS, "Mart", "map.bin"), "wb").write(struct.pack("<%dH" % len(cells), *cells))
+    print("OrchidMart written: %d tiles of 512, %d metatiles" % (len(ts.bank.tiles), len(ts.meta)))
+
+
 def main(write, dither=False, out=None):
     """-> (mart image, centre image), both rendered back from the files just written"""
     tmp = out or tempfile.mkdtemp()
@@ -232,4 +242,7 @@ def main(write, dither=False, out=None):
 
 
 if __name__ == "__main__":
-    main("--write" in sys.argv, "--dither" in sys.argv)
+    if "--mart" in sys.argv:
+        main_mart("--dither" in sys.argv)
+    else:
+        main("--write" in sys.argv, "--dither" in sys.argv)
