@@ -143,6 +143,64 @@ TosaPortStation_Attendant_2:
 	end
 
 
+TosaPortStation_Woman::
+# 93 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	lock
+# 94 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	faceplayer
+# 95 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	msgbox TosaPortStation_Woman_Text_0, MSGBOX_NPC
+# 96 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	release
+	end
+
+
+TosaPortStation_VendingBoy::
+# 102 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	lock
+# 103 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	faceplayer
+# 104 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	msgbox TosaPortStation_VendingBoy_Text_0, MSGBOX_NPC
+# 105 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	release
+	end
+
+
+TosaPortStation_SittingMan::
+# 110 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	lock
+# 111 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	faceplayer
+# 112 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	msgbox TosaPortStation_SittingMan_Text_0, MSGBOX_NPC
+# 113 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	release
+	end
+
+
+TosaPortStation_Furret::
+# 118 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	lock
+# 119 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	faceplayer
+# 120 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	playmoncry SPECIES_FURRET, CRY_MODE_NORMAL
+# 121 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	msgbox TosaPortStation_Furret_Text_0, MSGBOX_NPC
+# 122 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	waitmoncry
+# 123 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	release
+	end
+
+
+TosaPortStation_DrinksVendingMachine::
+# 128 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	goto Common_EventScript_DrinksVendingMachine
+	return
+
+
 # 33 "data/maps/TosaPort_StationPlatform/scripts.pory"
 TosaPortStation_EventScript_GuardBriefing_Movement_0:
 # 33 "data/maps/TosaPort_StationPlatform/scripts.pory"
@@ -232,3 +290,23 @@ TosaPortStation_Attendant_Text_0:
 	.string "Sorry, there are no trains running at\n"
 	.string "the moment. Something in the tunnels\l"
 	.string "has shut down the whole line.$"
+
+TosaPortStation_Woman_Text_0:
+# 95 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	.string "I'm so glad the trains are running again.\n"
+	.string "I've been stuck here for days!$"
+
+TosaPortStation_VendingBoy_Text_0:
+# 104 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	.string "Green tea? A lemonade? Gah, I don't\n"
+	.string "know what to choose!$"
+
+TosaPortStation_SittingMan_Text_0:
+# 112 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	.string "The metro makes it so simple to get\n"
+	.string "around Tosa. I can live by the seaside\l"
+	.string "and get to the city in no time!$"
+
+TosaPortStation_Furret_Text_0:
+# 121 "data/maps/TosaPort_StationPlatform/scripts.pory"
+	.string "Waaa-waa!$"

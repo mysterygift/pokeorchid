@@ -88,3 +88,42 @@ script TosaPortStation_Attendant {
     release
     end
 }
+
+script TosaPortStation_Woman {
+    lock
+    faceplayer
+    msgbox(format("I'm so glad the trains are running again. I've been stuck here for days!"), MSGBOX_NPC)
+    release
+    end
+}
+
+
+script TosaPortStation_VendingBoy {
+    lock
+    faceplayer
+    msgbox(format("Green tea? A lemonade? Gah, I don't know what to choose!"), MSGBOX_NPC)
+    release
+    end
+}
+
+script TosaPortStation_SittingMan {
+    lock
+    faceplayer
+    msgbox(format("The metro makes it so simple to get around Tosa. I can live by the seaside and get to the city in no time!"), MSGBOX_NPC)
+    release
+    end
+}
+
+script TosaPortStation_Furret {
+    lock
+    faceplayer
+    playmoncry(SPECIES_FURRET, CRY_MODE_NORMAL)
+    msgbox(format("Waaa-waa!"), MSGBOX_NPC)
+    waitmoncry
+    release
+    end
+}
+
+script TosaPortStation_DrinksVendingMachine {
+    goto(Common_EventScript_DrinksVendingMachine)
+}
