@@ -1,0 +1,186 @@
+// Orchard Avenue: the shopping strip the player runs for Lee Commerce (docs/orchid/orchard_avenue.md).
+// The rules are in src/orchard_avenue.c, the stalls in dev_scripts/orchard_avenue/build.py.
+// VAR_TEMP_1 = 1 starts Lee's opening scene.
+
+mapscripts ChanguAirport_OrchardAvenue_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(OrchardAvenue_SetUpOwners)
+        callnative(OrchardAvenue_GetState)
+        if (var(VAR_RESULT) == ORCHARD_STATE_NEW) {
+            setvar(VAR_TEMP_1, 1)
+            setobjectxyperm(LOCALID_ORCHARD_LEE, 17, 6)
+            setobjectmovementtype(LOCALID_ORCHARD_LEE, MOVEMENT_TYPE_FACE_DOWN)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(OrchardAvenue_DrawShops)
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: ChanguAirport_OrchardAvenue_EventScript_MeetLee
+    ]
+}
+
+// ---- Lee Commerce ----
+
+// The first visit: the player comes in at (17, 12), Lee is waiting at (17, 6)
+script ChanguAirport_OrchardAvenue_EventScript_MeetLee {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    applymovement(LOCALID_PLAYER, moves(walk_up))
+    waitmovement(LOCALID_PLAYER)
+    playse(SE_PIN)
+    applymovement(LOCALID_ORCHARD_LEE, moves(emote_exclamation_mark delay_16 delay_16 walk_down * 4))
+    waitmovement(LOCALID_ORCHARD_LEE)
+    msgbox(format("Ah! You'll be the one who beat Larry. He's talked of nothing else.\pWell, he's talked of lunch.\nBut then, you!"))
+    msgbox(format("Lee Commerce. Shops, mostly.\pIf you've bought it, I've probably sold it."))
+    msgbox(format("I built all this from one market stall, and I can't run it for ever.\pI need a protégé.\nSomeone who listens."))
+    callnative(OrchardAvenue_MeetLee)
+    msgbox(format("Eight empty units, and planes full of people with nothing to do but spend.\pHow would you like to run it, {PLAYER}?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Ha! Never say yes to the first offer. I like you already.\pHave a look round, and come and find me if you change your mind."))
+        closemessage
+        applymovement(LOCALID_ORCHARD_LEE, moves(walk_right * 2 face_left))
+        waitmovement(LOCALID_ORCHARD_LEE)
+        call(ChanguAirport_OrchardAvenue_EventScript_LeeStaysHere)
+        releaseall
+        end
+    }
+    msgbox(format("Splendid! Come on, then.\pLet me show you what you've let yourself in for."))
+    closemessage
+    applymovement(LOCALID_ORCHARD_LEE, moves(walk_up * 5 walk_right face_left))
+    applymovement(LOCALID_PLAYER, moves(walk_up * 6 face_right))
+    waitmovement(0)
+    call(ChanguAirport_OrchardAvenue_EventScript_OpenFirstShops)
+    applymovement(LOCALID_ORCHARD_LEE, moves(walk_down * 5 walk_right face_left))
+    waitmovement(LOCALID_ORCHARD_LEE)
+    call(ChanguAirport_OrchardAvenue_EventScript_LeeStaysHere)
+    releaseall
+    end
+}
+
+// So he's still there if the player walks off far enough for him to unload
+script(local) ChanguAirport_OrchardAvenue_EventScript_LeeStaysHere {
+    copyobjectxytoperm(LOCALID_ORCHARD_LEE)
+    setobjectmovementtype(LOCALID_ORCHARD_LEE, MOVEMENT_TYPE_FACE_LEFT)
+    return
+}
+
+script ChanguAirport_OrchardAvenue_EventScript_Lee {
+    lock
+    faceplayer
+    callnative(OrchardAvenue_GetState)
+    if (var(VAR_RESULT) == ORCHARD_STATE_OPEN) {
+        msgbox(format("Your shopkeepers are still unpacking. Give them a little while.\pThen the customers will find us. They always do."))
+        release
+        end
+    }
+    msgbox(format("Eight empty units, {PLAYER}, and the offer still stands. Will you run the place for me?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No rush. They've been empty this long."))
+        release
+        end
+    }
+    msgbox(format("Splendid! I knew you'd come round."))
+    call(ChanguAirport_OrchardAvenue_EventScript_OpenFirstShops)
+    release
+    end
+}
+
+// Pick two different shops and open them behind a fade
+script(local) ChanguAirport_OrchardAvenue_EventScript_OpenFirstShops {
+    msgbox(format("Two units are ready to go, and I'll pay for the fitting out.\pThe rest will follow as word gets round."))
+    msgbox(format("So! What shall we open first?"))
+    call(ChanguAirport_OrchardAvenue_EventScript_PickShop)
+    copyvar(VAR_0x8006, VAR_0x8004)
+    msgbox(format("A fine start. And what about next door?"))
+    call(ChanguAirport_OrchardAvenue_EventScript_PickShop)
+    while (var(VAR_0x8004) == VAR_0x8006) {
+        msgbox(format("Two the same, with only two open? Let's give people a choice."))
+        call(ChanguAirport_OrchardAvenue_EventScript_PickShop)
+    }
+    copyvar(VAR_0x8007, VAR_0x8004)
+    msgbox(format("Then we're in business! Mind the shutters."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(OrchardAvenue_AcceptOffer)
+    copyvar(VAR_0x8004, VAR_0x8006)
+    callnative(OrchardAvenue_OpenShop)
+    addobject(VAR_0x8005)
+    copyvar(VAR_0x8004, VAR_0x8007)
+    callnative(OrchardAvenue_OpenShop)
+    addobject(VAR_0x8005)
+    callnative(OrchardAvenue_DrawShops)
+    special(DrawWholeMapView)
+    playse(SE_TRUCK_DOOR)
+    delay(48)
+    playse(SE_TRUCK_DOOR)
+    delay(48)
+    fadescreen(FADE_FROM_BLACK)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("Orchard Avenue is open for business!"))
+    waitfanfare
+    waitmessage
+    waitbuttonpress
+    msgbox(format("Just look at that! Now, the secret to shops is listening.\pPeople will always tell you what they want, and what they don't."))
+    msgbox(format("I'll be down by the entrance if you need me. It's all yours, {PLAYER}!"))
+    closemessage
+    return
+}
+
+// VAR_0x8004 = the ORCHARD_SHOP_* chosen. The menu is in ORCHARD_SHOP_* order, without the Nursery.
+script(local) ChanguAirport_OrchardAvenue_EventScript_PickShop {
+    setvar(VAR_RESULT, NO)
+    while (var(VAR_RESULT) == NO) {
+        message(format("Which shop would you like?"))
+        waitmessage
+        dynmultichoice(0, 0, TRUE, 5, 0, DYN_MULTICHOICE_CB_NONE, "Raffle", "Beauty Salon", "Dojo", "Market", "Florist", "Antiques", "Café")
+        copyvar(VAR_0x8004, VAR_RESULT)
+        addvar(VAR_0x8004, ORCHARD_SHOP_RAFFLE)
+        switch (var(VAR_0x8004)) {
+            case ORCHARD_SHOP_RAFFLE:
+                msgbox(format("The Raffle? One free draw a day. Nobody walks past a free draw. Shall we?"), MSGBOX_YESNO)
+            case ORCHARD_SHOP_SALON:
+                msgbox(format("A Beauty Salon? Pokémon go in scruffy and come out adoring you. Shall we?"), MSGBOX_YESNO)
+            case ORCHARD_SHOP_DOJO:
+                msgbox(format("A Dojo? Proper training, in the time it takes to board a plane. Shall we?"), MSGBOX_YESNO)
+            case ORCHARD_SHOP_MARKET:
+                msgbox(format("A Market? Potions, Repels, the sensible things. Never out of fashion. Shall we?"), MSGBOX_YESNO)
+            case ORCHARD_SHOP_FLORIST:
+                msgbox(format("A Florist? Berries, and the mulch to grow your own. Shall we?"), MSGBOX_YESNO)
+            case ORCHARD_SHOP_ANTIQUES:
+                msgbox(format("Antiques? Dusty old boxes, and nobody knows what's inside. Shall we?"), MSGBOX_YESNO)
+            case ORCHARD_SHOP_CAFE:
+                msgbox(format("A Café? Hungry Pokémon, happy Trainers. Shall we?"), MSGBOX_YESNO)
+        }
+    }
+    return
+}
+
+// ---- Shopkeepers ----
+
+// Nothing is for sale yet: stock comes with phases 4 and 5 of the plan
+script ChanguAirport_OrchardAvenue_EventScript_Owner {
+    lock
+    faceplayer
+    callnative(OrchardAvenue_GetTalkedToShop)
+    switch (var(VAR_RESULT)) {
+        case ORCHARD_SHOP_RAFFLE:
+            msgbox(format("I've got the tickets and I've got the drum. I'm just waiting on the prizes!"))
+        case ORCHARD_SHOP_SALON:
+            msgbox(format("The chairs haven't arrived yet, darling. Come back when I can do your Pokémon justice."))
+        case ORCHARD_SHOP_DOJO:
+            msgbox(format("First lesson: patience! The mats are still on a plane somewhere."))
+        case ORCHARD_SHOP_MARKET:
+            msgbox(format("Still unpacking! There's a crate of Potions here somewhere. I can hear it clinking."))
+        case ORCHARD_SHOP_FLORIST:
+            msgbox(format("The Berries are still ripening. You can't rush a Berry, dear."))
+        case ORCHARD_SHOP_ANTIQUES:
+            msgbox(format("These boxes have stayed shut for a thousand years. They'll keep for another day or two."))
+        case ORCHARD_SHOP_CAFE:
+            msgbox(format("The kettle's on, but the kitchen isn't. We'll be open before you know it!"))
+        case ORCHARD_SHOP_NURSERY:
+            msgbox(format("Shh! I'm getting the nests warm. We'll open soon."))
+    }
+    release
+    end
+}

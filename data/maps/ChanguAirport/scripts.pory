@@ -1,4 +1,10 @@
 mapscripts ChanguAirport_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // The terminal (Orchard Avenue) opens once Larry is beaten: hide the worker on its doorstep
+        if (flag(FLAG_BADGE07_GET)) {
+            setflag(FLAG_TEMP_1)
+        }
+    }
 }
 
 script ChanguAirport_EventScript_TownSign {
@@ -6,7 +12,11 @@ script ChanguAirport_EventScript_TownSign {
 }
 
 script ChanguAirport_EventScript_Sign0 {
-    msgbox(format("CHANGU AIRPORT TERMINAL\nClosed for refurbishment. Please use the train."), MSGBOX_SIGN)
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("CHANGU AIRPORT TERMINAL\nOrchard Avenue shops. Step inside!"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("CHANGU AIRPORT TERMINAL\nClosed for refurbishment. Please use the train."), MSGBOX_SIGN)
+    }
 }
 
 script ChanguAirport_EventScript_Sign1 {
@@ -26,5 +36,14 @@ script ChanguAirport_EventScript_Npc3 {
 }
 
 script ChanguAirport_EventScript_Npc4 {
-    msgbox(format("The terminal's being refurbished, so everyone's taking the train into the city."), MSGBOX_NPC)
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("The terminal's open again! There's a whole row of shops in there, all waiting for someone to run them."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The terminal's being refurbished, so everyone's taking the train into the city."), MSGBOX_NPC)
+    }
+}
+
+// On the terminal's doorstep until the player has Larry's badge
+script ChanguAirport_EventScript_TerminalWorker {
+    msgbox(format("Sorry, the terminal's still a building site. The boss is waiting on a word from Larry, over at the Gym in Changu City."), MSGBOX_NPC)
 }

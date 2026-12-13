@@ -236,6 +236,20 @@ Debug_EventScript_Script_8::
 	release
 	end
 
+@ Orchard Avenue as new, with Larry's badge so the terminal is open
+Debug_EventScript_OrchardReset::
+	setflag FLAG_BADGE07_GET
+	callnative OrchardAvenue_DebugReset
+	release
+	end
+
+@ One of every shop. Leave and come back to see them.
+Debug_EventScript_OrchardOpenAll::
+	setflag FLAG_BADGE07_GET
+	callnative OrchardAvenue_DebugOpenAll
+	release
+	end
+
 Debug_CheckSaveBlock::
 	callnative CheckSaveBlock1Size
 	msgbox Debug_SaveBlock1Size, MSGBOX_DEFAULT

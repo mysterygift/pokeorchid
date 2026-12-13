@@ -257,6 +257,7 @@ struct NPCFollower
 };
 
 #include "constants/items.h"
+#include "constants/orchard_avenue.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
 // Orchid battle facilities: the run in progress (src/orchid_facilities.c). seed 0 = no run.
@@ -268,6 +269,37 @@ struct OrchidFacilityRun
     u8 facility;   // ORCHID_FACILITY_* (a FRONTIER_FACILITY_* slot)
     u8 lvlMode;    // FRONTIER_LVL_50 or FRONTIER_LVL_OPEN (flat Lv 100)
     u8 data[ORCHID_FACILITY_RUN_DATA_SIZE]; // per-facility state
+};
+
+// Orchid: Orchard Avenue (src/orchard_avenue.c)
+struct OrchardShop
+{
+    u8 type;        // ORCHARD_SHOP_*, NONE = an empty plot
+    u8 rank;        // 1 to ORCHARD_MAX_SHOP_RANK
+    u8 visits;      // towards the next rank
+    u8 owner;       // which of the type's owners runs it
+    u16 soldOut;    // bit per stock line, cleared daily
+    u8 prices;      // ORCHARD_PRICES_*
+    u8 pricesSet;   // prices already changed today
+};
+
+struct OrchardAvenue
+{
+    u8 level;       // 0 = Lee Commerce's offer hasn't been accepted
+    u8 flags;
+    u16 points;     // towards the next level
+    u32 crowdSeed;  // who is here and what they want
+    u32 takings;    // waiting to be collected
+    u8 spokenTo;    // bit per shopper
+    u8 chatsToday;  // chats that counted
+    u8 saleDays;    // half-price days left
+    u8 trendDays;   // days until the trend changes
+    u8 name[ORCHARD_NAME_LENGTH + 1];
+    u8 greeting;
+    u8 trend;
+    u8 heard;       // what the player has been told about the trend
+    u8 unused[6];
+    struct OrchardShop shops[ORCHARD_PLOT_COUNT];
 };
 
 struct SaveBlock3
@@ -293,6 +325,7 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
+    struct OrchardAvenue orchard;         // Orchid: Orchard Avenue. New fields go after this one, so old saves read them as 0
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

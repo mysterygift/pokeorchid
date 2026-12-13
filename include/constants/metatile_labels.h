@@ -612,6 +612,18 @@
 #define METATILE_HawkerCentre_Walkway_ShadeNW             0x207
 #define METATILE_HawkerCentre_Walkway_ShadeW              0x206
 
+// gTileset_OrchardAvenue (stalls: dev_scripts/orchard_avenue/build.py)
+#define METATILE_OrchardAvenue_Exit_Steps                 0x217
+#define METATILE_OrchardAvenue_Stall_Antiques             0x2A0
+#define METATILE_OrchardAvenue_Stall_Cafe                 0x2A4
+#define METATILE_OrchardAvenue_Stall_Dojo                 0x264
+#define METATILE_OrchardAvenue_Stall_Florist              0x284
+#define METATILE_OrchardAvenue_Stall_Market               0x280
+#define METATILE_OrchardAvenue_Stall_Nursery              0x2C0
+#define METATILE_OrchardAvenue_Stall_Raffle               0x244
+#define METATILE_OrchardAvenue_Stall_Salon                0x260
+#define METATILE_OrchardAvenue_Stalls                     0x240
+
 // gTileset_HolonLab
 #define METATILE_HolonLab_EncounterFloor  0x29E
 

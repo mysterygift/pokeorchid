@@ -347,6 +347,19 @@ const struct Tileset gTileset_HawkerCentre =
     .callback = NULL,
 };
 
+// Orchard Avenue, in Changu Airport's terminal: the hawker centre's shell with the avenue's own stalls
+// (dev_scripts/orchard_avenue/build.py).
+const struct Tileset gTileset_OrchardAvenue =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_OrchardAvenue,
+    .palettes = gTilesetPalettes_OrchardAvenue,
+    .metatiles = gMetatiles_OrchardAvenue,
+    .metatileAttributes = gMetatileAttributes_OrchardAvenue,
+    .callback = NULL,
+};
+
 // Ube City (Tiksi): its own copy of gTileset_Rustboro plus the Silph Co. office (Mossdeep's Space Center,
 // roof cleared, recoloured lilac-grey; dev_scripts/tiksi_maps/ube_silph.py). Keeps Rustboro's animations.
 const struct Tileset gTileset_UbeCity =

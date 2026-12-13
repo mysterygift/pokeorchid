@@ -7512,6 +7512,17 @@
       "border_filepath": "data/layouts/Gateway_EastWest/border.bin",
       "blockdata_filepath": "data/layouts/Gateway_EastWest/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_AIRPORT_ORCHARD_AVENUE",
+      "name": "ChanguAirport_OrchardAvenue_Layout",
+      "width": 35,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_OrchardAvenue",
+      "border_filepath": "data/layouts/ChanguAirport_OrchardAvenue/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguAirport_OrchardAvenue/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

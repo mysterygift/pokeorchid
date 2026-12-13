@@ -86,6 +86,9 @@ const u16 gMetatileAttributes_UrbanPlatform[] = INCBIN_U16("data/tilesets/second
 const u16 gMetatiles_HawkerCentre[] = INCBIN_U16("data/tilesets/secondary/hawker_centre/metatiles.bin");
 const u16 gMetatileAttributes_HawkerCentre[] = INCBIN_U16("data/tilesets/secondary/hawker_centre/metatile_attributes.bin");
 
+const u16 gMetatiles_OrchardAvenue[] = INCBIN_U16("data/tilesets/secondary/orchard_avenue/metatiles.bin");
+const u16 gMetatileAttributes_OrchardAvenue[] = INCBIN_U16("data/tilesets/secondary/orchard_avenue/metatile_attributes.bin");
+
 const u16 gMetatiles_TanobyDelta[] = INCBIN_U16("data/tilesets/secondary/tanoby_delta/metatiles.bin");
 const u16 gMetatileAttributes_TanobyDelta[] = INCBIN_U16("data/tilesets/secondary/tanoby_delta/metatile_attributes.bin");
 
