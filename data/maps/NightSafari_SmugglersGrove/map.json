@@ -3,7 +3,6 @@
   "name": "NightSafari_SmugglersGrove",
   "layout": "LAYOUT_NIGHT_SAFARI_SMUGGLERS_GROVE",
   "music": "MUS_AQUA_MAGMA_HIDEOUT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_NIGHT_SAFARI",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -235,5 +234,6 @@
       "script": "NightSafari_SmugglersGrove_EventScript_Showdown"
     }
   ],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }

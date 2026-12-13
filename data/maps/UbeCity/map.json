@@ -3,7 +3,6 @@
   "name": "UbeCity",
   "layout": "LAYOUT_UBE_CITY",
   "music": "MUS_RUSTBORO",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_UBE_CITY",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -161,5 +160,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "UbeCity_EventScript_Sign1"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }
