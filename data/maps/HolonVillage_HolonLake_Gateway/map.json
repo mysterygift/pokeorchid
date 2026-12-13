@@ -2,7 +2,7 @@
   "id": "MAP_HOLON_VILLAGE_HOLON_LAKE_GATEWAY",
   "name": "HolonVillage_HolonLake_Gateway",
   "layout": "LAYOUT_GATEWAY_NORTH_SOUTH",
-  "music": "MUS_FORTREE",
+  "music": "MUS_GATE",
   "region_map_section": "MAPSEC_HOLON_LAKE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

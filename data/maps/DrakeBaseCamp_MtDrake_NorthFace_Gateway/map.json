@@ -2,7 +2,7 @@
   "id": "MAP_DRAKE_BASE_CAMP_MT_DRAKE_NORTH_FACE_GATEWAY",
   "name": "DrakeBaseCamp_MtDrake_NorthFace_Gateway",
   "layout": "LAYOUT_GATEWAY_NORTH_SOUTH",
-  "music": "MUS_OLDALE",
+  "music": "MUS_GATE",
   "region_map_section": "MAPSEC_MT_DRAKE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

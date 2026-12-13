@@ -2,7 +2,7 @@
   "id": "MAP_WAVEBREAK_TOWN_ROUTE312_GATEWAY",
   "name": "WavebreakTown_Route312_Gateway",
   "layout": "LAYOUT_GATEWAY_NORTH_SOUTH",
-  "music": "MUS_DEWFORD",
+  "music": "MUS_GATE",
   "region_map_section": "MAPSEC_ROUTE_312",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

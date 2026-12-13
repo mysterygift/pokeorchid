@@ -2,7 +2,7 @@
   "id": "MAP_SIX_ISLAND_WATER_PATH_GATEWAY",
   "name": "SixIsland_WaterPath_Gateway",
   "layout": "LAYOUT_GATEWAY_EAST_WEST",
-  "music": "MUS_RG_SEVII_67",
+  "music": "MUS_GATE",
   "region_map_section": "MAPSEC_WATER_PATH",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

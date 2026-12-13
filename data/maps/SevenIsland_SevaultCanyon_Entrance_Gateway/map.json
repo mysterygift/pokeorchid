@@ -2,7 +2,7 @@
   "id": "MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE_GATEWAY",
   "name": "SevenIsland_SevaultCanyon_Entrance_Gateway",
   "layout": "LAYOUT_GATEWAY_NORTH_SOUTH",
-  "music": "MUS_RG_SEVII_67",
+  "music": "MUS_GATE",
   "region_map_section": "MAPSEC_CANYON_ENTRANCE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
