@@ -2,7 +2,7 @@
   "id": "MAP_TOSA_PORT_STATION_PLATFORM",
   "name": "TosaPort_StationPlatform",
   "layout": "LAYOUT_TOSA_PORT_STATION_PLATFORM",
-  "music": "MUS_EVOLUTION",
+  "music": "MUS_TOSA_PORT",
   "region_map_section": "MAPSEC_TOSA_PORT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
