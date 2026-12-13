@@ -48,9 +48,9 @@
 // ---------------------------------------------------------------------------------------------
 // Train graphics + geometry. graphics/train/train.png is a 64-px-wide sheet of 64x64 pieces
 // stacked vertically (so each piece's tiles are contiguous):
-//   0 = rear carriage, 1 = boarding carriage (door shut), 2 = locomotive,
-//   3 = boarding carriage with the door open.
-// The train faces right (locomotive leads when travelling left -> right).
+//   0 = rear nose, 1 = boarding carriage (door shut), 2 = front nose,
+// followed by the door's other frames (half open x2, open), 16x16 OBJs drawn over the shut door.
+// The train faces right. Art by Lo8jd, built by dev_scripts/train_sprite/export_lo8jd.py.
 // ---------------------------------------------------------------------------------------------
 
 #define TAG_TRAIN               0x5A70
@@ -58,12 +58,14 @@
 #define TRAIN_PIECE_SIZE        64
 #define TRAIN_PIECE_TILES       ((TRAIN_PIECE_SIZE / 8) * (TRAIN_PIECE_SIZE / 8))
 #define TRAIN_NUM_PIECES        3
-#define TRAIN_NUM_PIECE_GFX     4
+#define TRAIN_DOOR_TILES        4
+#define TRAIN_NUM_DOOR_GFX      4       // 3 frames + padding to a whole row of tiles
 #define TRAIN_LENGTH            (TRAIN_PIECE_SIZE * TRAIN_NUM_PIECES)
 
 // Boarding door: left edge in pixels from the train's left edge, and its width.
 #define TRAIN_DOOR_X            (TRAIN_PIECE_SIZE + 24)
 #define TRAIN_DOOR_WIDTH        16
+#define TRAIN_DOOR_Y            46      // top edge, in pixels from the top of the pieces
 // Pixels between the bottom of the 64x64 pieces and the bottom of the track tile
 // (positive = train art sits lower than the tile's bottom edge).
 #define TRAIN_BOTTOM_DROP       0
@@ -72,6 +74,7 @@
 #define TRAIN_ARRIVE_FRAMES     96
 #define TRAIN_DEPART_FRAMES     80
 #define TRAIN_DOOR_FRAMES       12
+#define TRAIN_DOOR_FRAME_TIME   4
 #define TRAIN_SETTLE_FRAMES     16
 #define TRAIN_BRAKE_FRAME       44      // into the arrival: rumble gives way to the brakes as it slows
 #define TRAIN_CHIME_FRAMES      68      // "doors closing" chime, then the doors shut once it has finished
@@ -99,7 +102,7 @@ static const u16 sTrain_Pal[] = INCBIN_U16("graphics/train/train.gbapal");
 static const struct CompressedSpriteSheet sTrainSpriteSheet =
 {
     .data = sTrain_Gfx,
-    .size = TRAIN_PIECE_TILES * TRAIN_NUM_PIECE_GFX * TILE_SIZE_4BPP,
+    .size = (TRAIN_PIECE_TILES * TRAIN_NUM_PIECES + TRAIN_DOOR_TILES * TRAIN_NUM_DOOR_GFX) * TILE_SIZE_4BPP,
     .tag = TAG_TRAIN,
 };
 
@@ -117,35 +120,65 @@ static const struct OamData sTrainOam =
 };
 
 // Subsprite x/y are relative to the sprite's centre (the 64x64 "main" OBJ is centred on x/y).
-#define TRAIN_PIECE(i, gfx)                                     \
+#define TRAIN_PIECE(i)                                          \
 {                                                               \
     .x = -TRAIN_PIECE_SIZE / 2 + (i) * TRAIN_PIECE_SIZE,        \
     .y = -TRAIN_PIECE_SIZE / 2,                                 \
     .shape = SPRITE_SHAPE(64x64),                               \
     .size = SPRITE_SIZE(64x64),                                 \
-    .tileOffset = (gfx) * TRAIN_PIECE_TILES,                    \
+    .tileOffset = (i) * TRAIN_PIECE_TILES,                      \
+    .priority = 2,                                              \
+}
+
+// Door frame 0-2, listed before the pieces so it draws over them.
+#define TRAIN_DOOR(frame)                                       \
+{                                                               \
+    .x = -TRAIN_PIECE_SIZE / 2 + TRAIN_DOOR_X,                  \
+    .y = -TRAIN_PIECE_SIZE / 2 + TRAIN_DOOR_Y,                  \
+    .shape = SPRITE_SHAPE(16x16),                               \
+    .size = SPRITE_SIZE(16x16),                                 \
+    .tileOffset = TRAIN_NUM_PIECES * TRAIN_PIECE_TILES + (frame) * TRAIN_DOOR_TILES, \
     .priority = 2,                                              \
 }
 
 static const struct Subsprite sTrainSubsprites_DoorShut[] =
 {
-    TRAIN_PIECE(0, 0),
-    TRAIN_PIECE(1, 1),
-    TRAIN_PIECE(2, 2),
+    TRAIN_PIECE(0),
+    TRAIN_PIECE(1),
+    TRAIN_PIECE(2),
+};
+
+static const struct Subsprite sTrainSubsprites_DoorSliding1[] =
+{
+    TRAIN_DOOR(0),
+    TRAIN_PIECE(0),
+    TRAIN_PIECE(1),
+    TRAIN_PIECE(2),
+};
+
+static const struct Subsprite sTrainSubsprites_DoorSliding2[] =
+{
+    TRAIN_DOOR(1),
+    TRAIN_PIECE(0),
+    TRAIN_PIECE(1),
+    TRAIN_PIECE(2),
 };
 
 static const struct Subsprite sTrainSubsprites_DoorOpen[] =
 {
-    TRAIN_PIECE(0, 0),
-    TRAIN_PIECE(1, 3),
-    TRAIN_PIECE(2, 2),
+    TRAIN_DOOR(2),
+    TRAIN_PIECE(0),
+    TRAIN_PIECE(1),
+    TRAIN_PIECE(2),
 };
 
-enum { TRAIN_DOOR_SHUT, TRAIN_DOOR_OPEN };
+enum { TRAIN_DOOR_SHUT, TRAIN_DOOR_SLIDING_1, TRAIN_DOOR_SLIDING_2, TRAIN_DOOR_OPEN };
 
 static const struct SubspriteTable sTrainSubspriteTables[] =
 {
     [TRAIN_DOOR_SHUT] = { ARRAY_COUNT(sTrainSubsprites_DoorShut), sTrainSubsprites_DoorShut },
+    [TRAIN_DOOR_SLIDING_1] = { ARRAY_COUNT(sTrainSubsprites_DoorSliding1), sTrainSubsprites_DoorSliding1 },
+    [TRAIN_DOOR_SLIDING_2] = { ARRAY_COUNT(sTrainSubsprites_DoorSliding2), sTrainSubsprites_DoorSliding2 },
     [TRAIN_DOOR_OPEN] = { ARRAY_COUNT(sTrainSubsprites_DoorOpen), sTrainSubsprites_DoorOpen },
 };
 
@@ -305,6 +338,14 @@ static u8 CreateTrainSprite(s16 x, s16 y)
     sprite->subspriteTableNum = TRAIN_DOOR_SHUT;
     sprite->subspriteMode = SUBSPRITES_ON;
     return spriteId;
+}
+
+// Slides the door one frame on every TRAIN_DOOR_FRAME_TIME; t = frames since it started moving (>= 0).
+static void SlideTrainDoor(struct Sprite *train, u32 t, bool32 opening)
+{
+    u32 frame = min(t / TRAIN_DOOR_FRAME_TIME + 1, TRAIN_DOOR_OPEN);
+
+    train->subspriteTableNum = opening ? frame : TRAIN_DOOR_OPEN - frame;
 }
 
 static void DestroyTrainSprite(u8 spriteId)
@@ -479,11 +520,10 @@ static void Task_TrainDepart(u8 taskId)
         break;
     case DEPART_DOOR_OPENS:
         if (++task->tTimer == TRAIN_SETTLE_FRAMES)
-        {
             PlaySE(SE_TRAIN_DOOR_OPEN);
-            train->subspriteTableNum = TRAIN_DOOR_OPEN;
-        }
-        else if (task->tTimer >= TRAIN_SETTLE_FRAMES + TRAIN_DOOR_FRAMES)
+        if (task->tTimer >= TRAIN_SETTLE_FRAMES)
+            SlideTrainDoor(train, task->tTimer - TRAIN_SETTLE_FRAMES, TRUE);
+        if (task->tTimer >= TRAIN_SETTLE_FRAMES + TRAIN_DOOR_FRAMES)
         {
             task->tTimer = 0;
             task->tState = DEPART_START_STEP;
@@ -524,9 +564,10 @@ static void Task_TrainDepart(u8 taskId)
         {
             m4aSongNumStop(SE_TRAIN_DOOR_CHIME);
             PlaySE(SE_TRAIN_DOOR_SHUT);
-            train->subspriteTableNum = TRAIN_DOOR_SHUT;
         }
-        else if (task->tTimer >= TRAIN_CHIME_FRAMES + TRAIN_SETTLE_FRAMES)
+        if (task->tTimer >= TRAIN_CHIME_FRAMES)
+            SlideTrainDoor(train, task->tTimer - TRAIN_CHIME_FRAMES, FALSE);
+        if (task->tTimer >= TRAIN_CHIME_FRAMES + TRAIN_SETTLE_FRAMES)
         {
             PlaySE(SE_TRAIN_RUMBLE);
             task->tTimer = 0;
@@ -644,11 +685,10 @@ static void Task_TrainArrive(u8 taskId)
         break;
     case ARRIVE_DOOR_OPENS:
         if (++task->tTimer == TRAIN_SETTLE_FRAMES)
-        {
             PlaySE(SE_TRAIN_DOOR_OPEN);
-            train->subspriteTableNum = TRAIN_DOOR_OPEN;
-        }
-        else if (task->tTimer >= TRAIN_SETTLE_FRAMES + TRAIN_DOOR_FRAMES)
+        if (task->tTimer >= TRAIN_SETTLE_FRAMES)
+            SlideTrainDoor(train, task->tTimer - TRAIN_SETTLE_FRAMES, TRUE);
+        if (task->tTimer >= TRAIN_SETTLE_FRAMES + TRAIN_DOOR_FRAMES)
         {
             task->tTimer = 0;
             task->tState = ARRIVE_PLAYER_STEPS_OUT;
@@ -677,9 +717,10 @@ static void Task_TrainArrive(u8 taskId)
         {
             m4aSongNumStop(SE_TRAIN_DOOR_CHIME);
             PlaySE(SE_TRAIN_DOOR_SHUT);
-            train->subspriteTableNum = TRAIN_DOOR_SHUT;
         }
-        else if (task->tTimer >= TRAIN_CHIME_FRAMES + TRAIN_SETTLE_FRAMES)
+        if (task->tTimer >= TRAIN_CHIME_FRAMES)
+            SlideTrainDoor(train, task->tTimer - TRAIN_CHIME_FRAMES, FALSE);
+        if (task->tTimer >= TRAIN_CHIME_FRAMES + TRAIN_SETTLE_FRAMES)
         {
             PlaySE(SE_TRAIN_RUMBLE);
             task->tTimer = 0;

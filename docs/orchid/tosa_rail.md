@@ -39,6 +39,13 @@ in `FareGate_Gate_Open_B`, hides the follower, walks the player two tiles in the
 swaps `FareGate_Gate_B` back. A new gate on an even row needs the `_A` ids instead. TEMP: the ticket
 booth clerk gives a Rail Card if you have none.
 
+Train sprite: `graphics/train/train.png` is Lo8jd's train, cut from `dev_scripts/train_sprite/lo8jd/sheet.png` by
+`export_lo8jd.py`, which also draws the blue rail logo on it (three 64x64 pieces, then the sliding door's frames as 16x16 OBJs). The door must stay at
+`TRAIN_DOOR_X` / `TRAIN_DOOR_Y`.
+
+Departure boards: `DepartureBoard_L` / `_R` (0x2D9 / 0x2DA), 2 wide on the upper wall row, art in
+`dev_scripts/station_tileset/wall_screens.py`.
+
 ## Macros (`asm/macros/event.inc`)
 
 | Macro | What it does |

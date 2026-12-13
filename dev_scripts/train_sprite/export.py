@@ -1,4 +1,7 @@
 """
+SUPERSEDED: the game now uses Lo8jd's train (export_lo8jd.py), whose train.png has a different
+layout. Running this overwrites it with art src/train_travel.c no longer fits.
+
 Export the approved Tosa Rail train art (option C) to the files the engine builds from:
     graphics/train/train.png   64x256, 4bpp indexed, four 64x64 pieces stacked (0 rear, 1 door shut,
                                2 loco, 3 door open); index 0 = transparent

@@ -223,6 +223,7 @@ static const u8 sCreditsText_NicolaPrattBarlow[]              = _("Nicola Pratt-
 static const u8 sCreditsText_ShellieDow[]                     = _("Shellie Dow");
 static const u8 sCreditsText_Ekat99[]                         = _("ekat99");
 static const u8 sCreditsText_JTreecko252[]                    = _("J-Treecko252");
+static const u8 sCreditsText_Lo8jd[]                          = _("Lo8jd");
 static const u8 sCreditsText_ErikJohnson[]                    = _("Erik Johnson");
 static const struct CreditsEntry sCreditsEntry_EmptyString                      = { 0, FALSE, sCreditsText_EmptyString};
 static const struct CreditsEntry sCreditsEntry_PkmnEmeraldVersion               = { 7,  TRUE, sCreditsText_PkmnEmeraldVersion};
@@ -384,6 +385,7 @@ static const struct CreditsEntry sCreditsEntry_NicolaPrattBarlow                
 static const struct CreditsEntry sCreditsEntry_ShellieDow                       = { 0, FALSE, sCreditsText_ShellieDow};
 static const struct CreditsEntry sCreditsEntry_Ekat99                           = { 0, FALSE, sCreditsText_Ekat99};
 static const struct CreditsEntry sCreditsEntry_JTreecko252                      = { 0, FALSE, sCreditsText_JTreecko252};
+static const struct CreditsEntry sCreditsEntry_Lo8jd                            = { 0, FALSE, sCreditsText_Lo8jd};
 static const struct CreditsEntry sCreditsEntry_ErikJohnson                      = { 0, FALSE, sCreditsText_ErikJohnson};
 
 #define _ &sCreditsEntry_EmptyString
@@ -758,7 +760,7 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_SpecialThanks,
         &sCreditsEntry_Ekat99,
         &sCreditsEntry_JTreecko252,
-        _,
+        &sCreditsEntry_Lo8jd,
     },
     [PAGE_TASK_MANAGERS] = {
         _,

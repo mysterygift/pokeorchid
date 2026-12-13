@@ -17,8 +17,8 @@ EDGE_ROW = 4
 TRAIN_Y = TRACK_ROW * 16 + 16 - 64     # piece bottoms on the track tile's bottom edge
 
 # Train art is owned by the engine-side session: graphics/train/train.png (read-only here).
-# 64x256 = four 64x64 pieces stacked: 0 rear car, 1 boarding car door shut, 2 loco,
-# 3 boarding car door open. On screen: [0][1][2] left -> right.
+# 64x208 = three 64x64 pieces stacked (0 rear nose, 1 boarding car door shut, 2 front nose), then the
+# 16x16 door frames (two sliding, one open). On screen: [0][1][2] left -> right.
 TRAIN_PNG = G("train", "train.png")
 TRAIN_W = 192
 TRAIN_DOOR_X = 88                      # door x 88..103 from the train's left edge
@@ -185,9 +185,12 @@ def train_rgba(door_open=False):
     out = Image.new("RGBA", (TRAIN_W, 64), (0, 0, 0, 0))
     if os.path.exists(TRAIN_PNG):
         src = Image.open(TRAIN_PNG)
-        order = [0, 3 if door_open else 1, 2]
-        for i, piece in enumerate(order):
-            out.alpha_composite(KX.sheet_rgba(src.crop((0, piece * 64, 64, piece * 64 + 64))), (i * 64, 0))
+        for i in range(3):
+            out.alpha_composite(KX.sheet_rgba(src.crop((0, i * 64, 64, i * 64 + 64))), (i * 64, 0))
+        if door_open:                              # last door frame: four 8x8 tiles in a row at the sheet's end
+            for q in range(4):
+                tile = KX.sheet_rgba(src.crop((q * 8, 200, q * 8 + 8, 208)))
+                out.paste(tile, (TRAIN_DOOR_X + q % 2 * 8, 46 + q // 2 * 8))
     else:
         p = out.load()
         for x in range(TRAIN_W):
