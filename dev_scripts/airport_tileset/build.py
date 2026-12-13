@@ -2,7 +2,8 @@
 
 Contents (ids of everything are in kit.json, written here):
   same ids as gTileset_TosaPort   what the Changu Airport map already uses and what it sees of Changu City (cobbles,
-                                  planters, station, Cold Storage, warehouse, house). No water and no piers.
+                                  planters, station, warehouse, house). No water and no piers. The Cold Storage's ids
+                                  hold the Orchard Avenue building (dev_scripts/orchard_avenue/install_terminal.py)
   same ids as gTileset_Slateport  the rest of Stern's Shipyard (dormers, loft, door), so its Porymap prefab fits
   interior                        the supplied airport sheet (sheets/interior.png), each piece on the tiled floor,
                                   the carpet and, where it makes sense, against the wall
@@ -363,5 +364,8 @@ if __name__ == "__main__":
         sys.exit("%s exists; --force overwrites it (and any Porymap edits)" % os.path.relpath(out, ROOT))
     b = build()
     b.write(out)
+    sys.path.insert(0, os.path.join(ROOT, "dev_scripts/orchard_avenue"))
+    import install_terminal                                                    # noqa: E402
+    install_terminal.patch(out)
     json.dump(b.kit, open(os.path.join(HERE, "kit.json"), "w"), indent=0)
     print("tiles %d of 504 (the last 8 slots are for door animations), metatiles %d of 512" % (len(b.tiles) + 1, sum(map(any, b.meta))))

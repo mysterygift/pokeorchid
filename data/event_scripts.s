@@ -1352,3 +1352,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/SixIsland_WaterPath_Gateway/scripts.inc"
 	.include "data/maps/SevenIsland_SevaultCanyon_Entrance_Gateway/scripts.inc"
 	.include "data/maps/SevenIsland_SeviiSeaRouteD_Gateway/scripts.inc"
+
+	.include "data/maps/ChanguAirport_Terminal/scripts.inc"
+
+	.include "data/maps/ChanguAirport_Cargo/scripts.inc"
+
+	.include "data/maps/ChanguAirport_Tower/scripts.inc"

@@ -13,9 +13,6 @@ SECONDARY = "gTileset_ChanguAirport"
 SKIP = ("wall and floors", "numbers", "lines", "signs", "lights", "crates", "concrete", "fence", "luggage", "baggage belt", "corners")
 OUTSIDE = ("control tower", "runway", "tarmac", "helipad", "windsock", "belt truck", "cone and barrier")
 BUILDINGS = {  # map.bin values; None = ground left alone
-    "Cold Storage": ["796 797 797 797 797 797 797 798", "799 79A 7A5 79A 79A 7A6 79A 79B",
-                     "79C 79D 79D 79D 79D 79D 79D 79E", "79F 7AB 7AC 7A0 7A7 7A0 7A9 7A1",
-                     "7A2 7AD 7AE 7A3 7A3 7A3 33AA 7A4"],
     "Warehouse": ["3290 3291 3291 3291 3291 3292", "698 699 699 699 699 69A", "6A0 6A1 6A1 6A1 6A1 6A2",
                   "6A8 6A9 6A9 6A9 6A9 6AA", "6B0 6B1 6B1 6B1 6B1 6B2"],
     "Station": ["60B 61C 61C 61C 61C 61C 624 626 -", "628 629 62A 62C 629 62A 62C 62D 626",
@@ -31,12 +28,15 @@ BUILDINGS = {  # map.bin values; None = ground left alone
 
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "prefabs.json")
 kit = json.load(open(os.path.join(HERE, "kit.json")))
+orchard = json.load(open(os.path.join(HERE, "../orchard_avenue/terminal_kit.json")))
+BUILDINGS["Orchard Avenue"] = [" ".join("%X" % (i | (0x3000 if i == 0x3AA else 0x400)) for i in r) for r in orchard]
 jobs = [(n, "gTileset_General", [[None if v == "-" else int(v, 16) for v in r.split()] for r in rows])
         for n, rows in BUILDINGS.items()]
 for n, rows in kit.items():
     if not any(s in n for s in SKIP):
         jobs.append(("Airport: " + n, "gTileset_General" if n.startswith(OUTSIDE) else "", rows))
 data = json.load(open(path))
+data = [p for p in data if (p["name"], p["secondary_tileset"]) != ("Cold Storage", SECONDARY)]       # gone from here
 for name, primary, rows in jobs:
     entry = {"name": name, "width": max(map(len, rows)), "height": len(rows), "primary_tileset": primary,
              "secondary_tileset": SECONDARY,

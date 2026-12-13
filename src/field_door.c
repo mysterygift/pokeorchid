@@ -143,6 +143,7 @@ static const u16 sDoorNullPalette45[16] = {};
 static const u8 sDoorAnimTiles_BattleDomePreBattleRoom[] = INCGFX_U8("graphics/door_anims/battle_dome_pre_battle_room.png", ".4bpp");
 static const u16 sDoorNullPalette46[16] = {};
 static const u8 sDoorAnimTiles_ColdStorage[] = INCGFX_U8("graphics/door_anims/cold_storage.png", ".4bpp");
+static const u8 sDoorAnimTiles_OrchardTerminal[] = INCGFX_U8("graphics/door_anims/changu_terminal.png", ".4bpp");
 static const u8 sDoorAnimTiles_BattleTentInterior[] = INCGFX_U8("graphics/door_anims/battle_tent_interior.png", ".4bpp");
 static const u16 sDoorNullPalette47[16] = {};
 static const u8 sDoorAnimTiles_TrainerHillLobbyElevator[] = INCGFX_U8("graphics/door_anims/trainer_hill_lobby_elevator.png", ".4bpp");
@@ -305,6 +306,7 @@ static const u8 sDoorAnimPalettes_BattleDomeLobby[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_BattlePalaceLobby[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_BattleTent[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_ColdStorage[] = {12, 12, 12, 12, 12, 12, 12, 12};
+static const u8 sDoorAnimPalettes_OrchardTerminal[] = {8, 8, 8, 8, 8, 8, 8, 8};
 
 // sevii-door begin
 static const u8 sDoorAnimTiles_SeviiRocketWarehouse[] = INCGFX_U8("graphics/door_anims/sevii_rocket_warehouse.png", ".4bpp");
@@ -764,7 +766,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_ColdStorage,
         .palettes = sDoorAnimPalettes_ColdStorage
     },
-    // Changu Airport's tileset keeps these two doors, with the same metatile IDs
+    // Changu Airport's tileset keeps the first door, and has the Orchard Avenue building where the Cold Storage was
     {
         .metatileNum = METATILE_Slateport_Door,
         .tileset = &gTileset_ChanguAirport,
@@ -774,12 +776,12 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_Slateport
     },
     {
-        .metatileNum = METATILE_Slateport_ColdStorage_Door,
+        .metatileNum = METATILE_ChanguAirport_OrchardAvenue_Door,
         .tileset = &gTileset_ChanguAirport,
         .sound = DOOR_SOUND_SLIDING,
         .size = DOOR_SIZE_1x2,
-        .tiles = sDoorAnimTiles_ColdStorage,
-        .palettes = sDoorAnimPalettes_ColdStorage
+        .tiles = sDoorAnimTiles_OrchardTerminal,
+        .palettes = sDoorAnimPalettes_OrchardTerminal
     },
     {
         .metatileNum = METATILE_Mauville_Door_BattleTent,

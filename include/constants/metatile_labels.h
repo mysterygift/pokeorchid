@@ -612,6 +612,10 @@
 #define METATILE_HawkerCentre_Walkway_ShadeNW             0x207
 #define METATILE_HawkerCentre_Walkway_ShadeW              0x206
 
+// gTileset_ChanguAirport
+#define METATILE_ChanguAirport_OrchardAvenue_Door       0x3AA
+#define METATILE_ChanguAirport_OrchardAvenue_Door_Top   0x3A9
+
 // gTileset_OrchardAvenue (stalls: dev_scripts/orchard_avenue/build.py)
 #define METATILE_OrchardAvenue_Exit_Steps                 0x217
 #define METATILE_OrchardAvenue_Stall_Antiques             0x2A0

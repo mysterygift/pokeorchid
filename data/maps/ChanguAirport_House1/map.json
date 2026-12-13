@@ -3,7 +3,6 @@
   "name": "ChanguAirport_House1",
   "layout": "LAYOUT_PACIFIDLOG_TOWN_HOUSE2",
   "music": "MUS_SLATEPORT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_CHANGU_AIRPORT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -46,5 +45,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_HOENN"
 }

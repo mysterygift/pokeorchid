@@ -6328,8 +6328,8 @@
     {
       "id": "LAYOUT_CHANGU_AIRPORT",
       "name": "ChanguAirport_Layout",
-      "width": 38,
-      "height": 30,
+      "width": 50,
+      "height": 62,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_ChanguAirport",
       "border_filepath": "data/layouts/ChanguAirport/border.bin",
@@ -7523,6 +7523,36 @@
       "border_filepath": "data/layouts/ChanguAirport_OrchardAvenue/border.bin",
       "blockdata_filepath": "data/layouts/ChanguAirport_OrchardAvenue/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_AIRPORT_TERMINAL",
+      "name": "ChanguAirport_Terminal_Layout",
+      "width": 20,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ChanguAirport",
+      "border_filepath": "data/layouts/ChanguAirport_Terminal/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguAirport_Terminal/map.bin"
+    },
+    {
+      "id": "LAYOUT_CHANGU_AIRPORT_CARGO",
+      "name": "ChanguAirport_Cargo_Layout",
+      "width": 20,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ChanguAirport",
+      "border_filepath": "data/layouts/ChanguAirport_Cargo/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguAirport_Cargo/map.bin"
+    },
+    {
+      "id": "LAYOUT_CHANGU_AIRPORT_TOWER",
+      "name": "ChanguAirport_Tower_Layout",
+      "width": 30,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ChanguAirport",
+      "border_filepath": "data/layouts/ChanguAirport_Tower/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguAirport_Tower/map.bin"
     }
   ]
 }

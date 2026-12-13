@@ -50,6 +50,9 @@ Yes. The one thing that is full is the airport tileset, so the avenue gets its o
   `MAPSEC_CHANGU_AIRPORT`.
 - **Layout:** one row of eight stalls along the back wall, so every shop front faces the player. Join Avenue's
   two-sided street would show half the shops from behind.
+- **Exterior:** still the Cold Storage warehouse, snowflake signs included. Mockups to replace it are in
+  `dev_scripts/orchard_avenue/terminal.py`: [colourways](orchard_terminal_colours.png),
+  [new designs](orchard_terminal_designs.png) and [every combination](orchard_terminal_matrix.png). None is installed.
 - **If the terminal gets its own interior later**, move the warp there. Nothing else depends on it.
 
 ## Opening scene

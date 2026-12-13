@@ -335,7 +335,10 @@
     "InkaSeawall",
     "ChanguCity_Cafe",
     "TelokTown_PalmLabs_Flashback",
-    "ChanguAirport_OrchardAvenue"
+    "ChanguAirport_OrchardAvenue",
+    "ChanguAirport_Terminal",
+    "ChanguAirport_Cargo",
+    "ChanguAirport_Tower"
   ],
   "gMapGroup_Tiksi": [
     "FurongVillage",

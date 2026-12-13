@@ -29584,295 +29584,6 @@
     ]
   },
   {
-    "name": "Cold Storage",
-    "width": 8,
-    "height": 5,
-    "primary_tileset": "gTileset_General",
-    "secondary_tileset": "gTileset_ChanguAirport",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 918,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 919,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 0,
-        "metatile_id": 919,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 0,
-        "metatile_id": 919,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 0,
-        "metatile_id": 919,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 0,
-        "metatile_id": 919,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 0,
-        "metatile_id": 919,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 0,
-        "metatile_id": 920,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 921,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 922,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 933,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 1,
-        "metatile_id": 922,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 1,
-        "metatile_id": 922,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 1,
-        "metatile_id": 934,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 1,
-        "metatile_id": 922,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 1,
-        "metatile_id": 923,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
-        "metatile_id": 924,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 2,
-        "metatile_id": 925,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 2,
-        "metatile_id": 925,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 2,
-        "metatile_id": 925,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 2,
-        "metatile_id": 925,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 2,
-        "metatile_id": 925,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 2,
-        "metatile_id": 925,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 2,
-        "metatile_id": 926,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 3,
-        "metatile_id": 927,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 3,
-        "metatile_id": 939,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 3,
-        "metatile_id": 940,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 3,
-        "metatile_id": 928,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 3,
-        "metatile_id": 935,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 3,
-        "metatile_id": 928,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 3,
-        "metatile_id": 937,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 7,
-        "y": 3,
-        "metatile_id": 929,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 4,
-        "metatile_id": 930,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 4,
-        "metatile_id": 941,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 4,
-        "metatile_id": 942,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 4,
-        "metatile_id": 931,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 4,
-        "y": 4,
-        "metatile_id": 931,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 5,
-        "y": 4,
-        "metatile_id": 931,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 6,
-        "y": 4,
-        "metatile_id": 938,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 7,
-        "y": 4,
-        "metatile_id": 932,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
     "name": "Warehouse",
     "width": 6,
     "height": 5,
@@ -33158,6 +32869,330 @@
         "x": 2,
         "y": 1,
         "metatile_id": 735,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Orchard Avenue",
+    "width": 9,
+    "height": 5,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_ChanguAirport",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 918,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 919,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 920,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 921,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "metatile_id": 921,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "metatile_id": 921,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "metatile_id": 919,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "metatile_id": 920,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 0,
+        "metatile_id": 922,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 923,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 924,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 925,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 926,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 926,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "metatile_id": 926,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "metatile_id": 924,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "metatile_id": 925,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 1,
+        "metatile_id": 927,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 928,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 926,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 926,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 929,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 930,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "metatile_id": 931,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "metatile_id": 926,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "metatile_id": 926,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "metatile_id": 932,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 933,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 934,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 934,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "metatile_id": 935,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "metatile_id": 937,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "metatile_id": 939,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "metatile_id": 934,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "metatile_id": 934,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 3,
+        "metatile_id": 940,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 941,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 942,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 942,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "metatile_id": 917,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "metatile_id": 938,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "metatile_id": 957,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "metatile_id": 942,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "metatile_id": 942,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 8,
+        "y": 4,
+        "metatile_id": 903,
         "collision": 1,
         "elevation": 0
       }

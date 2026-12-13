@@ -3,7 +3,6 @@
   "name": "ChanguAirport_Station",
   "layout": "LAYOUT_TOSA_RAIL_CONCOURSE",
   "music": "MUS_SLATEPORT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_CHANGU_AIRPORT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -91,5 +90,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_DrinksVendingMachine"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

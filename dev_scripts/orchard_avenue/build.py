@@ -2,7 +2,7 @@
 
 Reads the INSTALLED gTileset_HawkerCentre, so rerun this after that tileset changes. The shell, the cafe and the
 florist are the hawker centre's, the signs come from signs.py and the shutter is the Cold Storage's roller door
-(gTileset_ChanguAirport) with its slats repeated.
+(gTileset_TosaPort) with its slats repeated.
 
 Counter goods follow the hawker centre's 3/4 view pass (hawker_tileset/art_depth.py) and use its helpers: solids are
 their footprint pulled upwards with the top in full, everything stands on the counter's top face (checked in stand())
@@ -30,7 +30,7 @@ import signs            # noqa: E402
 import art_depth as D   # noqa: E402
 
 HAWKER = tsio.Pair("primary/building", "secondary/hawker_centre")
-AIRPORT = tsio.Pair("primary/general", "secondary/changu_airport")
+PORT = tsio.Pair("primary/general", "secondary/tosa_port")
 K.TS_DIR = os.path.join(ROOT, "data/tilesets/secondary/orchard_avenue")
 K.PALETTES = {s: [K.BLACK] + [K.snap(c) for c in HAWKER.s.pals[s][1:]] for s in (6, 7, 8)}
 K.PALETTES.update({s: [K.BLACK] + list(leg.values()) for s, leg in signs.PALETTES.items()})
@@ -182,7 +182,7 @@ def shutter():
     src = [[None] * 32 for _ in range(32)]
     for i, mid in enumerate((0x3AB, 0x3AC, 0x3AD, 0x3AE)):
         for n in (0, 1):
-            a = layer(AIRPORT, mid, n)
+            a = layer(PORT, mid, n)
             for y in range(16) if a else ():
                 for x in range(16):
                     if a.px[y][x]:
