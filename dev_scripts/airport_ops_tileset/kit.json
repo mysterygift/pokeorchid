@@ -756,6 +756,69 @@
   "coffee bar | wall": [
    "748 749",
    "750 751"
+  ],
+  "sofa | carpet": [
+   "752 753 754",
+   "75A 75B 75C"
+  ],
+  "plant | carpet": [
+   "746",
+   "74E"
+  ],
+  "model plane | carpet": [
+   "74F",
+   "757"
+  ],
+  "front desk | carpet": [
+   "75D 75E 75F",
+   "765 766 767"
+  ],
+  "bookshelf | lino": [
+   "758 759",
+   "760 761"
+  ],
+  "coffee bar | lino": [
+   "762 763",
+   "76A 76B"
+  ],
+  "bin | lino": [
+   "72B"
+  ],
+  "chair up | lino": [
+   "332C"
+  ],
+  "chair down | lino": [
+   "334A"
+  ],
+  "chair left | lino": [
+   "3355"
+  ],
+  "chair right | lino": [
+   "3356"
+  ],
+  "sofa | carpet, wall": [
+   "76C 76D 76E",
+   "774 775 776"
+  ],
+  "plant | carpet, wall": [
+   "768",
+   "770"
+  ],
+  "model plane | carpet, wall": [
+   "769",
+   "771"
+  ],
+  "bookshelf | lino, wall": [
+   "772 773",
+   "77A 77B"
+  ],
+  "coffee bar | lino, wall": [
+   "778 779",
+   "780 781"
+  ],
+  "binoculars | wall": [
+   "76F",
+   "777"
   ]
  },
  "base": {

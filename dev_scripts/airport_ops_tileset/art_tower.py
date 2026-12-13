@@ -811,3 +811,15 @@ def pieces():
     for n, f in (("sofa", sofa), ("plant", plant), ("model plane", model_plane), ("front desk", front_desk)):
         add(n, on_lino(f()), "lino", group=g)
     return P
+
+
+def either_floor():
+    """furniture for the floors between hall and cab: the same props on the other floor, each with that floor's shadow"""
+    P = []
+    for n, f in (("sofa", sofa), ("plant", plant), ("model plane", model_plane), ("front desk", front_desk)):
+        P.append(Piece(n + " | carpet", f(), "carpet", group="furniture on carpet"))
+    for n, f in (("bookshelf", bookshelf), ("coffee bar", coffee), ("bin", bin_)):       # (the grey ones have no lino shadow)
+        P.append(Piece(n + " | lino", on_lino(f()), "lino", group="furniture on lino"))
+    for w in ("up", "down", "left", "right"):
+        P.append(Piece("chair %s | lino" % w, on_lino(chair(w)), "lino", solid=False, group="furniture on lino"))
+    return P

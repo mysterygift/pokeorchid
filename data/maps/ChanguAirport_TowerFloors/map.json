@@ -1,0 +1,168 @@
+{
+  "id": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+  "name": "ChanguAirport_TowerFloors",
+  "layout": "LAYOUT_CHANGU_AIRPORT_TOWER_FLOORS",
+  "music": "MUS_DP_GTS",
+  "region_map_section": "MAPSEC_CHANGU_AIRPORT",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 52,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 5,
+      "y": 52,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 29,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 32,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 2,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 5,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 29,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 32,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 2,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "11"
+    },
+    {
+      "x": 5,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 29,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "13"
+    },
+    {
+      "x": 32,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_FLOORS",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 17,
+      "y": 52,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_LIFT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_LIFT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_LIFT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_LIFT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_LIFT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_LIFT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_CHANGU_AIRPORT_TOWER_LIFT",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

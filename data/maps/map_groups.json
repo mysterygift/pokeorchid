@@ -16,7 +16,8 @@
     "gMapGroup_BattleSpire",
     "gMapGroup_BattlePark",
     "gMapGroup_NightSafari",
-    "gMapGroup_Gateways"
+    "gMapGroup_Gateways",
+    "gMapGroup_ChanguAirport"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -583,5 +584,8 @@
     "SixIsland_WaterPath_Gateway",
     "SevenIsland_SevaultCanyon_Entrance_Gateway",
     "SevenIsland_SeviiSeaRouteD_Gateway"
+  ],
+  "gMapGroup_ChanguAirport": [
+    "ChanguAirport_TowerFloors"
   ]
 }

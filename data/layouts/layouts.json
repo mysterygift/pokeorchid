@@ -7563,6 +7563,16 @@
       "secondary_tileset": "gTileset_ChanguTower",
       "border_filepath": "data/layouts/ChanguAirport_TowerLift/border.bin",
       "blockdata_filepath": "data/layouts/ChanguAirport_TowerLift/map.bin"
+    },
+    {
+      "id": "LAYOUT_CHANGU_AIRPORT_TOWER_FLOORS",
+      "name": "ChanguAirport_TowerFloors_Layout",
+      "width": 47,
+      "height": 62,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ChanguTower",
+      "border_filepath": "data/layouts/ChanguAirport_TowerFloors/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguAirport_TowerFloors/map.bin"
     }
   ]
 }

@@ -60,3 +60,6 @@ if untouched("Tower"):
 if untouched("TowerLift"):
     save("TowerLift", "tower", rooms.car()[0], "tower edge void")
     print("lift: laid out")
+if not os.path.exists(path("TowerFloors", "map.bin")):
+    save("TowerFloors", "tower", rooms.floors()[0], "tower edge void")
+    print("floors: laid out")

@@ -38,6 +38,12 @@ def tower():
     ps += against(art_tower.pieces(), {"plant", "model plane", "sofa"}, "hall wall", "lino, shade", " | wall")
     ps += against(art_tower.pieces(), {"rack a", "rack b", "weather post", "water cooler", "bookshelf", "filing cabinet",
                                        "coffee bar"}, "hall wall", "carpet, shade", " | wall")
+    more = art_tower.either_floor()                                              # last, so the pieces before keep their ids
+    ps += more
+    for floor in ("carpet", "lino"):
+        ps += against(more, {n + " | " + floor for n in ("sofa", "plant", "model plane", "bookshelf", "coffee bar")},
+                      "hall wall", floor + ", shade", ", wall")
+    ps += against(art_tower.pieces(), {"binoculars"}, "hall wall", "carpet, shade", " | wall")
     return p, [p.add(x) and x for x in ps]
 
 

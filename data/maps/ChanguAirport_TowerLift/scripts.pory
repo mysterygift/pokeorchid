@@ -1,43 +1,58 @@
-// The control tower's lift: 1F is the hall, 9F the control room. It takes you back by whichever door
-// ChanguAirport_Tower's dynamic warp points at, so that warp is also how it knows which floor it is on.
-const TOWER_WARP_LIFT_1F = 2    // the hall's lift door
-const TOWER_WARP_LIFT_9F = 4    // the control room's
+// The control tower's lift. 1F (the hall) and 9F (the control room) are in ChanguAirport_Tower, 2F to 8F in
+// ChanguAirport_TowerFloors. It takes you back by whichever door the dynamic warp points at, so that warp is also how
+// it knows which floor it is on: no two lift doors share a warp id, in either map.
+const TOWER_WARP_LIFT_1F = 2     // ChanguAirport_Tower: the hall's lift door
+const TOWER_WARP_LIFT_9F = 4     // the control room's
+const FLOORS_WARP_LIFT_2F = 14   // ChanguAirport_TowerFloors: 14 is 2F's, 15 is 3F's ... 20 is 8F's
 
 mapscripts ChanguAirport_TowerLift_MapScripts {}
 
 script ChanguAirport_TowerLift_EventScript_Buttons {
     lockall
-    specialvar(VAR_TEMP_1, GetDynamicWarpId)
-    if (var(VAR_TEMP_1) == TOWER_WARP_LIFT_9F) {
+    specialvar(VAR_0x8005, GetDynamicWarpId)
+    if (var(VAR_0x8005) == TOWER_WARP_LIFT_1F) {
+        setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_1F)
+    } elif (var(VAR_0x8005) == TOWER_WARP_LIFT_9F) {
         setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_9F)
     } else {
-        setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_1F)
+        subvar(VAR_0x8005, FLOORS_WARP_LIFT_2F - DEPT_STORE_FLOORNUM_2F)
     }
     special(ShowDeptStoreElevatorFloorSelect)
     message(format("Which floor?"))
     waitmessage
-    if (var(VAR_0x8005) == DEPT_STORE_FLOORNUM_9F) {
-        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "9F  Control Room", "1F  Hall", "Exit")
-    } else {
-        dynmultichoice(0, 0, FALSE, 3, 1, DYN_MULTICHOICE_CB_NONE, "9F  Control Room", "1F  Hall", "Exit")
-    }
+    // the list runs from 9F down, so a floor's row is 9F less its number, and the other way about
+    setvar(VAR_TEMP_1, DEPT_STORE_FLOORNUM_9F)
+    subvar(VAR_TEMP_1, VAR_0x8005)
+    dynmultichoice(0, 0, FALSE, 6, VAR_TEMP_1, DYN_MULTICHOICE_CB_NONE, "9F  Control Room", "8F  Equipment", "7F  Radar Room", "6F  Weather Office", "5F  Training Room", "4F  Break Room", "3F  Offices", "2F  Visitor Gallery", "1F  Hall", "Exit")
     special(CloseDeptStoreElevatorWindow)
     closemessage
+    if (var(VAR_RESULT) > 8 || var(VAR_RESULT) == VAR_TEMP_1) {    // Exit, B, or the floor you are on
+        releaseall
+        end
+    }
+    setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_9F)
+    subvar(VAR_0x8006, VAR_RESULT)
     switch (var(VAR_RESULT)) {
         case 0:
-            setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_9F)
-            if (var(VAR_0x8005) != DEPT_STORE_FLOORNUM_9F) {
-                setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER, TOWER_WARP_LIFT_9F)
-                waitse
-                special(MoveElevator)
-            }
+            setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER, TOWER_WARP_LIFT_9F)
         case 1:
-            setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_1F)
-            if (var(VAR_0x8005) != DEPT_STORE_FLOORNUM_1F) {
-                setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER, TOWER_WARP_LIFT_1F)
-                waitse
-                special(MoveElevator)
-            }
+            setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER_FLOORS, FLOORS_WARP_LIFT_2F + 6)
+        case 2:
+            setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER_FLOORS, FLOORS_WARP_LIFT_2F + 5)
+        case 3:
+            setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER_FLOORS, FLOORS_WARP_LIFT_2F + 4)
+        case 4:
+            setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER_FLOORS, FLOORS_WARP_LIFT_2F + 3)
+        case 5:
+            setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER_FLOORS, FLOORS_WARP_LIFT_2F + 2)
+        case 6:
+            setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER_FLOORS, FLOORS_WARP_LIFT_2F + 1)
+        case 7:
+            setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER_FLOORS, FLOORS_WARP_LIFT_2F)
+        case 8:
+            setdynamicwarp(MAP_CHANGU_AIRPORT_TOWER, TOWER_WARP_LIFT_1F)
     }
+    waitse
+    special(MoveElevator)
     releaseall
 }

@@ -37233,6 +37233,422 @@
     ]
   },
   {
+    "name": "Tower: sofa | carpet",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 850,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 851,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 852,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 858,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 859,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 860,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: plant | carpet",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 838,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 846,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: model plane | carpet",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 847,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 855,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: front desk | carpet",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 861,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 862,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 863,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 869,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 870,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 871,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: bookshelf | lino",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 856,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 857,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 864,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 865,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: coffee bar | lino",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 866,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 867,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 874,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 875,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: sofa | carpet, wall",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 876,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 877,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 878,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 884,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 885,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 886,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: plant | carpet, wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 872,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 880,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: model plane | carpet, wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 873,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 881,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: bookshelf | lino, wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 882,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 883,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 890,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 891,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: coffee bar | lino, wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 888,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 889,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 896,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 897,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: binoculars | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 879,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 887,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
     "name": "Base: wall, plain",
     "width": 1,
     "height": 2,

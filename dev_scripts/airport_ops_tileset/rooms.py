@@ -1,5 +1,6 @@
 """Mock-ups of the three rooms, drawn only from packed tiles: rooms.py outdir. Nothing is written to data/."""
 import os
+import re
 import struct
 import sys
 
@@ -156,6 +157,77 @@ def car(stage=0):
     return r.put("car wall %d" % stage, 0, 0).put("car floor", 0, 3).put("car mat", 2, 5), p
 
 
+# ------------------------------------------------------------------ the floors between
+FLOOR_W, FLOOR_H = 20, 11
+FLOOR_AT = {8: (0, 0), 7: (27, 0), 6: (0, 17), 5: (27, 17), 4: (0, 34), 3: (27, 34), 2: (0, 51)}      # no floor shows from another
+
+
+def shell(r, x, y, ground):
+    """one floor: stairs up and down at the left, the lift at the right, wall free from 7 to 15"""
+    for j in range(2, 10):
+        r.put(ground, x + 1, y + j, 18).put("tower edge l", x, y + j).put("tower edge r", x + 19, y + j)
+    r.put("hall wall", x + 1, y, 18).put(ground + ", shade", x + 1, y + 2, 18)
+    r.put("tower edge tl", x, y).put("tower edge tr", x + 19, y).put("tower edge b", x + 1, y + 10, 18)
+    r.put("tower edge bl", x, y + 10).put("tower edge br", x + 19, y + 10)
+    r.put("stairs up", x + 1, y).put("stairs down", x + 4, y).put("lift, shut", x + 16, y)
+
+
+FURNITURE = {
+    # the equipment floor of the mock-up, four cells wider for the second stairs
+    8: ("carpet", """platform edge 1,5 x18; platform step 9,5 x2; bookshelf | wall 7,1; wall screen 8,0; bookshelf | wall 7,1
+        strip board 11,0; clocks 13,0; water cooler | wall 15,1; filing cabinet 1,3; coffee bar 17,3; rack a 1,6; rack b 2,6; rack a 3,6
+        rack b 16,6; rack a 17,6; rack b 18,6; console l 7,7; console list 8,7; console map 9,7; console strips 10,7; console r 11,7
+        chair up 9,9"""),
+    # radar room
+    7: ("carpet", """rack a | wall 7,1; rack b | wall 8,1; wall screen 9,0; clocks 12,0; rack a | wall 14,1; rack b | wall 15,1
+        radar table 8,4; chair right 7,5; chair left 11,5
+        console l 1,6; console radar 2,6; console list 3,6; console radio 4,6; console r 5,6; chair up 2,8; chair up 4,8
+        console l 14,6; console strips 15,6; console map 16,6; console radar 17,6; console r 18,6; chair up 16,8; chair up 17,8
+        bin 1,9; filing cabinet 18,8"""),
+    # weather office
+    6: ("carpet", """hall window 7,0; weather post | wall 8,1; wall screen 9,0; weather post | wall 12,1; hall window 13,0; hall window 14,0
+        filing cabinet | wall 15,1; weather post 1,4; weather post 1,6; bookshelf 1,8; plant | carpet 18,8
+        console l 7,4; console map 8,4; console list 9,4; console map 10,4; console radio 11,4; console r 12,4
+        chair up 8,6; chair up 10,6; chair up 11,6; front desk | carpet 14,7; chair down 15,6; rack b 18,4; bin 17,8"""),
+    # training room: desks facing the screen
+    5: ("carpet", """filing cabinet | wall 7,1; strip board 8,0; wall screen 10,0; strip board 13,0; bookshelf 17,4; plant | carpet 1,8
+        plant | carpet 18,8
+        console l 3,4; console radar 4,4; console r 5,4; console l 8,4; console list 9,4; console r 10,4
+        console l 13,4; console map 14,4; console r 15,4; chair up 4,6; chair up 9,6; chair up 14,6
+        console l 3,7; console map 4,7; console r 5,7; console l 8,7; console radar 9,7; console r 10,7
+        console l 13,7; console list 14,7; console r 15,7; chair up 4,9; chair up 9,9; chair up 14,9"""),
+    # break room
+    4: ("lino", """hall window 7,0; coffee bar | lino, wall 8,1; hall window 10,0; hall window 11,0; bookshelf | lino, wall 12,1
+        clocks 14,0; bin | lino 10,2; plant 1,8; plant 18,8; plant 1,4; sofa 15,5; sofa 15,8; model plane 18,5
+        front desk 3,6; chair down | lino 4,5; chair up | lino 3,8; chair up | lino 5,8
+        front desk 9,6; chair down | lino 10,5; chair up | lino 9,8; chair up | lino 11,8"""),
+    # offices
+    3: ("carpet", """filing cabinet | wall 7,1; filing cabinet | wall 8,1; hall window 9,0; bookshelf | wall 10,1; hall window 12,0
+        strip board 13,0; water cooler | wall 15,1; plant | carpet 1,3; bin 12,9; plant | carpet 18,8
+        front desk | carpet 2,5; chair down 3,4; front desk | carpet 8,5; chair down 9,4; front desk | carpet 14,5; chair down 15,4
+        front desk | carpet 2,8; chair down 3,7; front desk | carpet 8,8; chair down 9,7; front desk | carpet 14,8; chair down 15,7"""),
+    # visitors' gallery
+    2: ("carpet", """plant | carpet, wall 7,1; hall window 8,0; hall window 9,0; binoculars | wall 8,1; binoculars | wall 9,1; badge 10,0; wall screen 11,0; badge 14,0
+        plant | carpet, wall 15,1; model plane | carpet 3,4; model plane | carpet 6,4; model plane | carpet 13,4; model plane | carpet 16,4
+        front desk | carpet 8,4; sofa | carpet 3,7; sofa | carpet 14,7
+        plant | carpet 1,8; plant | carpet 18,8; bin 18,4"""),
+}
+
+
+def floors():
+    """2F to 8F on one 47 x 62 map"""
+    p, _ = sets.tower()
+    r = Room(p, 47, 62, "tower edge void")
+    for n, (x, y) in FLOOR_AT.items():
+        ground, things = FURNITURE[n]
+        shell(r, x, y, ground)
+        for t in things.replace("\n", ";").split(";"):
+            if t.strip():
+                name, i, j, reps = re.fullmatch(r"\s*(.+?) (\d+),(\d+)(?: x(\d+))?\s*", t).groups()
+                r.put(name, x + int(i), y + int(j), int(reps or 1))
+    return r, p
+
+
 def tower_parts():
     """the rest of the tower set: an equipment floor"""
     p, _ = sets.tower()
@@ -205,7 +277,7 @@ def base():
 if __name__ == "__main__":
     out = sys.argv[1]
     for n, f in (("cargo_your_layout", lambda: cargo(False)), ("cargo_with_extras", lambda: cargo(True)), ("cargo_other_pieces", warehouse),
-                 ("tower", tower), ("tower_equipment", tower_parts), ("hidden_base", base)):
+                 ("tower", tower), ("tower_equipment", tower_parts), ("tower_floors", lambda: (floors()[0].draw(), floors()[1])), ("hidden_base", base)):
         im, p = f()
         im.resize((im.width * 3, im.height * 3), 0).save(os.path.join(out, n + ".png"))
         print("%-16s %3d of 504 tiles, %3d of 512 metatiles, clashes %s" % (n, len(p.tiles), len(p.metas), p.clash[:3]))

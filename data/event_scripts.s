@@ -1360,3 +1360,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/ChanguAirport_Tower/scripts.inc"
 
 	.include "data/maps/ChanguAirport_TowerLift/scripts.inc"
+
+	.include "data/maps/ChanguAirport_TowerFloors/scripts.inc"
