@@ -451,262 +451,262 @@
    "60F"
   ],
   "lift, shut": [
-   "60C 60D",
-   "214 215"
+   "614 615 616",
+   "61C 21D 61E"
   ],
   "lift, open": [
-   "616 617",
-   "21E 21F"
-  ],
-  "stairs up": [
    "624 625 626",
    "62C 22D 62E"
   ],
-  "stairs down": [
+  "stairs up": [
    "628 629 62A",
    "630 231 632"
   ],
+  "stairs down": [
+   "633 634 635",
+   "63B 23C 63D"
+  ],
   "tower edge l": [
-   "61C"
+   "60C"
   ],
   "tower edge r": [
-   "61D"
+   "60D"
   ],
   "tower edge b": [
-   "627"
+   "617"
   ],
   "tower edge bl": [
-   "62B"
+   "61F"
   ],
   "tower edge br": [
-   "62F"
+   "627"
   ],
   "tower edge tl": [
-   "633",
-   "63B"
+   "62F",
+   "637"
   ],
   "tower edge tr": [
-   "634",
-   "63C"
+   "636",
+   "63E"
   ],
   "tower edge void": [
-   "635"
+   "62B"
   ],
   "clocks": [
-   "636 637",
-   "63E 63F"
+   "638 639",
+   "640 641"
   ],
   "badge": [
-   "638",
-   "640"
+   "63A",
+   "642"
   ],
   "wall screen": [
-   "641 642 643",
-   "649 64A 64B"
+   "643 644 645",
+   "64B 64C 64D"
   ],
   "strip board": [
-   "644 645",
-   "64C 64D"
+   "646 647",
+   "64E 64F"
   ],
   "cab window": [
-   "646 647",
-   "64E 64F",
-   "656 657"
+   "648 649",
+   "650 651",
+   "658 659"
   ],
   "cab panel": [
-   "648",
-   "650",
-   "658"
+   "64A",
+   "652",
+   "65A"
   ],
   "cab stairs up": [
-   "251 252 253",
-   "659 65A 65B",
-   "661 262 663"
+   "253 254 255",
+   "65B 65C 65D",
+   "663 264 665"
   ],
   "cab stairs down": [
-   "25C 25D 25E",
-   "664 665 666",
-   "66C 26D 66E"
+   "260 261 262",
+   "668 669 66A",
+   "670 271 672"
   ],
   "cab lift, shut": [
-   "668 669",
-   "670 671",
-   "278 279"
+   "66B 66C 66D",
+   "673 674 675",
+   "67B 27C 67D"
   ],
   "cab bevel l": [
-   "672 673 674",
-   "67A 67B 67C",
-   "682 683 684",
-   "68A 68B 68C",
-   "692 693 3294",
-   "69A 329B 329C"
+   "678 679 67A",
+   "680 681 682",
+   "688 689 68A",
+   "690 691 692",
+   "698 699 329A",
+   "6A0 32A1 32A2"
   ],
   "cab bevel r": [
-   "675 676 677",
-   "67D 67E 67F",
-   "685 686 687",
-   "68D 68E 68F",
-   "3295 696 697",
-   "329D 329E 69F"
+   "683 684 685",
+   "68B 68C 68D",
+   "693 694 695",
+   "69B 69C 69D",
+   "32A3 6A4 6A5",
+   "32AB 32AC 6AD"
   ],
   "cab side l": [
-   "639"
+   "63F"
   ],
   "cab side r": [
-   "63A"
+   "656"
   ],
   "cab side l t": [
-   "63D"
+   "657"
   ],
   "cab side r t": [
-   "654"
+   "65E"
   ],
   "cab side l b": [
-   "655"
-  ],
-  "cab side r b": [
    "65F"
   ],
+  "cab side r b": [
+   "666"
+  ],
   "cab front": [
-   "660"
+   "667"
   ],
   "cab front l": [
-   "6A0 6A1 32A2",
-   "6A8 6A9 6AA",
-   "6B0 6B1 6B2"
+   "6A8 6A9 32AA",
+   "6B0 6B1 6B2",
+   "6B8 6B9 6BA"
   ],
   "cab front r": [
-   "32A3 6A4 6A5",
-   "6AB 6AC 6AD",
-   "6B3 6B4 6B5"
+   "32B3 6B4 6B5",
+   "6BB 6BC 6BD",
+   "6C3 6C4 6C5"
   ],
   "car wall 0": [
-   "6B8 6B9 6BA 6BB",
-   "6C0 6C1 6C2 6C3",
-   "6C8 6C9 6CA 6CB"
+   "6C8 6C9 6CA 6CB 6CC",
+   "6D0 6D1 6D2 6D3 6D4",
+   "6D8 6D9 6DA 6DB 6DC"
   ],
   "car wall 1": [
-   "6BC 6BD 6BE 6BF",
-   "6C4 6C5 6C6 6C7",
-   "6CC 6CD 6CE 6CF"
+   "6E0 6E1 6E2 6E3 6E4",
+   "6E8 6E9 6EA 6EB 6EC",
+   "6F0 6F1 6F2 6F3 6F4"
   ],
   "car wall 2": [
-   "6D0 6D1 6D2 6D3",
-   "6D8 6D9 6DA 6DB",
-   "6E0 6E1 6E2 6E3"
+   "6F8 6F9 6FA 6FB 6FC",
+   "700 701 702 703 704",
+   "708 709 70A 70B 70C"
   ],
   "car floor": [
-   "32D4 32D5 32D6 32D7",
-   "32DC 32DD 32DE 32DF",
-   "32E4 32E5 32E6 32E7"
+   "3310 3311 3312 3313 3314",
+   "3318 3319 331A 331B 331C",
+   "3320 3321 3322 3323 3324"
   ],
   "console l": [
-   "667",
-   "66F"
+   "66E",
+   "676"
   ],
   "console radar": [
-   "680",
-   "688"
+   "66F",
+   "677"
   ],
   "console list": [
-   "681",
-   "689"
+   "67E",
+   "686"
   ],
   "console map": [
-   "690",
-   "698"
+   "67F",
+   "687"
   ],
   "console strips": [
-   "691",
-   "699"
+   "68E",
+   "696"
   ],
   "console radio": [
-   "6A6",
-   "6AE"
+   "68F",
+   "697"
   ],
   "console r": [
-   "6A7",
-   "6AF"
+   "69E",
+   "6A6"
   ],
   "console back l": [
-   "32E8",
-   "6F0"
+   "329F",
+   "6A7"
   ],
   "console back m": [
-   "32E9",
-   "6F1"
+   "32AE",
+   "6B6"
   ],
   "console back r": [
-   "32EA",
-   "6F2"
+   "32AF",
+   "6B7"
   ],
   "radar table": [
-   "6EB 6EC 6ED",
-   "6F3 6F4 6F5",
-   "6FB 6FC 6FD"
+   "6CD 6CE 6CF",
+   "6D5 6D6 6D7",
+   "6DD 6DE 6DF"
   ],
   "rack a": [
-   "6EE",
-   "6F6"
+   "6BE",
+   "6C6"
   ],
   "rack b": [
+   "6BF",
+   "6C7"
+  ],
+  "binoculars": [
+   "6E5",
+   "6ED"
+  ],
+  "weather post": [
+   "6E6",
+   "6EE"
+  ],
+  "chair up": [
+   "32C0"
+  ],
+  "chair down": [
+   "32C1"
+  ],
+  "chair left": [
+   "32C2"
+  ],
+  "chair right": [
+   "32E7"
+  ],
+  "water cooler": [
    "6EF",
    "6F7"
   ],
-  "binoculars": [
-   "6F8",
-   "700"
-  ],
-  "weather post": [
-   "6F9",
-   "701"
-  ],
-  "chair up": [
-   "326A"
-  ],
-  "chair down": [
-   "326B"
-  ],
-  "chair left": [
-   "32B6"
-  ],
-  "chair right": [
-   "32B7"
-  ],
-  "water cooler": [
-   "6FA",
-   "702"
-  ],
   "bookshelf": [
-   "6FE 6FF",
-   "706 707"
+   "6F5 6F6",
+   "6FD 6FE"
   ],
   "filing cabinet": [
-   "703",
-   "70B"
+   "6FF",
+   "707"
   ],
   "coffee bar": [
-   "704 705",
-   "70C 70D"
+   "705 706",
+   "70D 70E"
   ],
   "bin": [
-   "708"
+   "70F"
   ],
   "sofa": [
-   "710 711 712",
-   "718 719 71A"
+   "715 716 717",
+   "71D 71E 71F"
   ],
   "plant": [
-   "70E",
-   "716"
+   "725",
+   "72D"
   ],
   "model plane": [
-   "70F",
-   "717"
+   "726",
+   "72E"
   ],
   "front desk": [
-   "713 714 715",
-   "71B 71C 71D"
+   "728 729 72A",
+   "730 731 732"
   ],
   "mat l": [
    "33CE"
@@ -714,51 +714,48 @@
   "mat r": [
    "33CF"
   ],
-  "car mat l": [
-   "3309"
-  ],
-  "car mat r": [
-   "330A"
+  "car mat": [
+   "3327"
   ],
   "sofa | wall": [
-   "720 721 722",
-   "728 729 72A"
+   "733 734 735",
+   "73B 73C 73D"
   ],
   "plant | wall": [
-   "71E",
-   "726"
-  ],
-  "model plane | wall": [
-   "71F",
-   "727"
-  ],
-  "rack a | wall": [
-   "723",
-   "72B"
-  ],
-  "rack b | wall": [
-   "724",
-   "72C"
-  ],
-  "weather post | wall": [
-   "725",
-   "72D"
-  ],
-  "water cooler | wall": [
-   "72E",
-   "736"
-  ],
-  "bookshelf | wall": [
-   "730 731",
-   "738 739"
-  ],
-  "filing cabinet | wall": [
    "72F",
    "737"
   ],
+  "model plane | wall": [
+   "736",
+   "73E"
+  ],
+  "rack a | wall": [
+   "738",
+   "740"
+  ],
+  "rack b | wall": [
+   "739",
+   "741"
+  ],
+  "weather post | wall": [
+   "73A",
+   "742"
+  ],
+  "water cooler | wall": [
+   "73F",
+   "747"
+  ],
+  "bookshelf | wall": [
+   "743 744",
+   "74B 74C"
+  ],
+  "filing cabinet | wall": [
+   "745",
+   "74D"
+  ],
   "coffee bar | wall": [
-   "732 733",
-   "73A 73B"
+   "748 749",
+   "750 751"
   ]
  },
  "base": {

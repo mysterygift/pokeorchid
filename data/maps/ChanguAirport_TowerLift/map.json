@@ -16,13 +16,6 @@
   "object_events": [],
   "warp_events": [
     {
-      "x": 1,
-      "y": 5,
-      "elevation": 0,
-      "dest_map": "MAP_DYNAMIC",
-      "dest_warp_id": "WARP_ID_DYNAMIC"
-    },
-    {
       "x": 2,
       "y": 5,
       "elevation": 0,
@@ -34,7 +27,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 3,
+      "x": 4,
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",

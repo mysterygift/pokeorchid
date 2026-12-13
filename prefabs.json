@@ -34721,7 +34721,7 @@
   },
   {
     "name": "Tower: lift, shut",
-    "width": 2,
+    "width": 3,
     "height": 2,
     "primary_tileset": "",
     "secondary_tileset": "gTileset_ChanguTower",
@@ -34729,72 +34729,49 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 524,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 525,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
         "metatile_id": 532,
-        "collision": 0,
+        "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
-        "y": 1,
+        "y": 0,
         "metatile_id": 533,
-        "collision": 0,
+        "collision": 1,
         "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: lift, open",
-    "width": 2,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
+      },
       {
-        "x": 0,
+        "x": 2,
         "y": 0,
         "metatile_id": 534,
         "collision": 1,
         "elevation": 0
       },
       {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 535,
+        "x": 0,
+        "y": 1,
+        "metatile_id": 540,
         "collision": 1,
         "elevation": 0
       },
       {
-        "x": 0,
+        "x": 1,
         "y": 1,
-        "metatile_id": 542,
+        "metatile_id": 541,
         "collision": 0,
         "elevation": 0
       },
       {
-        "x": 1,
+        "x": 2,
         "y": 1,
-        "metatile_id": 543,
-        "collision": 0,
+        "metatile_id": 542,
+        "collision": 1,
         "elevation": 0
       }
     ]
   },
   {
-    "name": "Tower: stairs up",
+    "name": "Tower: lift, open",
     "width": 3,
     "height": 2,
     "primary_tileset": "",
@@ -34845,7 +34822,7 @@
     ]
   },
   {
-    "name": "Tower: stairs down",
+    "name": "Tower: stairs up",
     "width": 3,
     "height": 2,
     "primary_tileset": "",
@@ -34896,8 +34873,8 @@
     ]
   },
   {
-    "name": "Tower: tower edge tl",
-    "width": 1,
+    "name": "Tower: stairs down",
+    "width": 3,
     "height": 2,
     "primary_tileset": "",
     "secondary_tileset": "gTileset_ChanguTower",
@@ -34910,9 +34887,60 @@
         "elevation": 0
       },
       {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 564,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 565,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
         "x": 0,
         "y": 1,
         "metatile_id": 571,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 572,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 573,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: tower edge tl",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 559,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 567,
         "collision": 1,
         "elevation": 0
       }
@@ -34928,14 +34956,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 564,
+        "metatile_id": 566,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 572,
+        "metatile_id": 574,
         "collision": 1,
         "elevation": 0
       }
@@ -34951,28 +34979,28 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 566,
+        "metatile_id": 568,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 567,
+        "metatile_id": 569,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 574,
+        "metatile_id": 576,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 575,
+        "metatile_id": 577,
         "collision": 1,
         "elevation": 0
       }
@@ -34988,14 +35016,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 568,
+        "metatile_id": 570,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 576,
+        "metatile_id": 578,
         "collision": 1,
         "elevation": 0
       }
@@ -35011,42 +35039,42 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 577,
+        "metatile_id": 579,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 578,
+        "metatile_id": 580,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 579,
+        "metatile_id": 581,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 585,
+        "metatile_id": 587,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 586,
+        "metatile_id": 588,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 587,
+        "metatile_id": 589,
         "collision": 1,
         "elevation": 0
       }
@@ -35056,43 +35084,6 @@
     "name": "Tower: strip board",
     "width": 2,
     "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 580,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 581,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 588,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 589,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: cab window",
-    "width": 2,
-    "height": 3,
     "primary_tileset": "",
     "secondary_tileset": "gTileset_ChanguTower",
     "metatiles": [
@@ -35123,18 +35114,55 @@
         "metatile_id": 591,
         "collision": 1,
         "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: cab window",
+    "width": 2,
+    "height": 3,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 584,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 585,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 592,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 593,
+        "collision": 1,
+        "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 598,
+        "metatile_id": 600,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 599,
+        "metatile_id": 601,
         "collision": 1,
         "elevation": 0
       }
@@ -35150,21 +35178,21 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 584,
+        "metatile_id": 586,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 592,
+        "metatile_id": 594,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 600,
+        "metatile_id": 602,
         "collision": 1,
         "elevation": 0
       }
@@ -35180,63 +35208,63 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 593,
-        "collision": 0,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 594,
-        "collision": 0,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 0,
         "metatile_id": 595,
         "collision": 0,
         "elevation": 0
       },
       {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 601,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
         "x": 1,
-        "y": 1,
-        "metatile_id": 602,
-        "collision": 1,
+        "y": 0,
+        "metatile_id": 596,
+        "collision": 0,
         "elevation": 0
       },
       {
         "x": 2,
+        "y": 0,
+        "metatile_id": 597,
+        "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 0,
         "y": 1,
         "metatile_id": 603,
         "collision": 1,
         "elevation": 0
       },
       {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 604,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 605,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
         "x": 0,
         "y": 2,
-        "metatile_id": 609,
+        "metatile_id": 611,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 610,
+        "metatile_id": 612,
         "collision": 0,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 611,
+        "metatile_id": 613,
         "collision": 1,
         "elevation": 0
       }
@@ -35252,63 +35280,63 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 604,
+        "metatile_id": 608,
         "collision": 0,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 605,
+        "metatile_id": 609,
         "collision": 0,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 606,
+        "metatile_id": 610,
         "collision": 0,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 612,
+        "metatile_id": 616,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 613,
+        "metatile_id": 617,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 614,
+        "metatile_id": 618,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 620,
+        "metatile_id": 624,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 621,
+        "metatile_id": 625,
         "collision": 0,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 622,
+        "metatile_id": 626,
         "collision": 1,
         "elevation": 0
       }
@@ -35316,7 +35344,7 @@
   },
   {
     "name": "Tower: cab lift, shut",
-    "width": 2,
+    "width": 3,
     "height": 3,
     "primary_tileset": "",
     "secondary_tileset": "gTileset_ChanguTower",
@@ -35324,43 +35352,64 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 616,
+        "metatile_id": 619,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 617,
+        "metatile_id": 620,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 621,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 624,
+        "metatile_id": 627,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 625,
+        "metatile_id": 628,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 629,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 632,
-        "collision": 0,
+        "metatile_id": 635,
+        "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 633,
+        "metatile_id": 636,
         "collision": 0,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 637,
+        "collision": 1,
         "elevation": 0
       }
     ]
@@ -35375,126 +35424,126 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 626,
+        "metatile_id": 632,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 627,
+        "metatile_id": 633,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 628,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
         "metatile_id": 634,
         "collision": 1,
         "elevation": 0
       },
       {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 640,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
         "x": 1,
         "y": 1,
-        "metatile_id": 635,
+        "metatile_id": 641,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 636,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
         "metatile_id": 642,
         "collision": 1,
         "elevation": 0
       },
       {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 648,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
         "x": 1,
         "y": 2,
-        "metatile_id": 643,
+        "metatile_id": 649,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 644,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 3,
         "metatile_id": 650,
         "collision": 1,
         "elevation": 0
       },
       {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 656,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
         "x": 1,
         "y": 3,
-        "metatile_id": 651,
+        "metatile_id": 657,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 3,
-        "metatile_id": 652,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 4,
         "metatile_id": 658,
         "collision": 1,
         "elevation": 0
       },
       {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 664,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
         "x": 1,
         "y": 4,
-        "metatile_id": 659,
+        "metatile_id": 665,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 4,
-        "metatile_id": 660,
+        "metatile_id": 666,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 0,
         "y": 5,
-        "metatile_id": 666,
+        "metatile_id": 672,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 5,
-        "metatile_id": 667,
+        "metatile_id": 673,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 2,
         "y": 5,
-        "metatile_id": 668,
+        "metatile_id": 674,
         "collision": 0,
         "elevation": 3
       }
@@ -35510,126 +35559,126 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 629,
+        "metatile_id": 643,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 630,
+        "metatile_id": 644,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 631,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 637,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 638,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 639,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
         "metatile_id": 645,
         "collision": 1,
         "elevation": 0
       },
       {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 651,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
         "x": 1,
-        "y": 2,
-        "metatile_id": 646,
+        "y": 1,
+        "metatile_id": 652,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
-        "y": 2,
-        "metatile_id": 647,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 3,
+        "y": 1,
         "metatile_id": 653,
         "collision": 1,
         "elevation": 0
       },
       {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 659,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
         "x": 1,
-        "y": 3,
-        "metatile_id": 654,
+        "y": 2,
+        "metatile_id": 660,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
-        "y": 3,
-        "metatile_id": 655,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 4,
+        "y": 2,
         "metatile_id": 661,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 667,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 668,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 669,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 675,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 4,
-        "metatile_id": 662,
+        "metatile_id": 676,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 4,
-        "metatile_id": 663,
+        "metatile_id": 677,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 5,
-        "metatile_id": 669,
+        "metatile_id": 683,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 5,
-        "metatile_id": 670,
+        "metatile_id": 684,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 2,
         "y": 5,
-        "metatile_id": 671,
+        "metatile_id": 685,
         "collision": 1,
         "elevation": 0
       }
@@ -35645,63 +35694,63 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 672,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 673,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 0,
-        "metatile_id": 674,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 0,
-        "y": 1,
         "metatile_id": 680,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
-        "y": 1,
+        "y": 0,
         "metatile_id": 681,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
-        "y": 1,
+        "y": 0,
         "metatile_id": 682,
-        "collision": 1,
-        "elevation": 0
+        "collision": 0,
+        "elevation": 3
       },
       {
         "x": 0,
-        "y": 2,
+        "y": 1,
         "metatile_id": 688,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
-        "y": 2,
+        "y": 1,
         "metatile_id": 689,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
-        "y": 2,
+        "y": 1,
         "metatile_id": 690,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 696,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 697,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 698,
         "collision": 1,
         "elevation": 0
       }
@@ -35717,63 +35766,63 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 675,
+        "metatile_id": 691,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 676,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 0,
-        "metatile_id": 677,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 683,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 684,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 685,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
-        "metatile_id": 691,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 2,
         "metatile_id": 692,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
-        "y": 2,
+        "y": 0,
         "metatile_id": 693,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 699,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 700,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 701,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 707,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 708,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 709,
         "collision": 1,
         "elevation": 0
       }
@@ -35781,7 +35830,7 @@
   },
   {
     "name": "Tower: car wall 0",
-    "width": 4,
+    "width": 5,
     "height": 3,
     "primary_tileset": "",
     "secondary_tileset": "gTileset_ChanguTower",
@@ -35789,84 +35838,105 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 696,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 697,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 0,
-        "metatile_id": 698,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 0,
-        "metatile_id": 699,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 704,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 705,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 706,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 3,
-        "y": 1,
-        "metatile_id": 707,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
         "metatile_id": 712,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
-        "y": 2,
+        "y": 0,
         "metatile_id": 713,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
-        "y": 2,
+        "y": 0,
         "metatile_id": 714,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
-        "y": 2,
+        "y": 0,
         "metatile_id": 715,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "metatile_id": 716,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 720,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 721,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 722,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 723,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 724,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 728,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 729,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 730,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 731,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 732,
         "collision": 1,
         "elevation": 0
       }
@@ -35874,7 +35944,7 @@
   },
   {
     "name": "Tower: car wall 1",
-    "width": 4,
+    "width": 5,
     "height": 3,
     "primary_tileset": "",
     "secondary_tileset": "gTileset_ChanguTower",
@@ -35882,84 +35952,105 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 700,
+        "metatile_id": 736,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 701,
+        "metatile_id": 737,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 702,
+        "metatile_id": 738,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 703,
+        "metatile_id": 739,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "metatile_id": 740,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 708,
+        "metatile_id": 744,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 709,
+        "metatile_id": 745,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 710,
+        "metatile_id": 746,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 1,
-        "metatile_id": 711,
+        "metatile_id": 747,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 748,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 716,
+        "metatile_id": 752,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 717,
+        "metatile_id": 753,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 718,
+        "metatile_id": 754,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 2,
-        "metatile_id": 719,
+        "metatile_id": 755,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 756,
         "collision": 1,
         "elevation": 0
       }
@@ -35967,7 +36058,7 @@
   },
   {
     "name": "Tower: car wall 2",
-    "width": 4,
+    "width": 5,
     "height": 3,
     "primary_tileset": "",
     "secondary_tileset": "gTileset_ChanguTower",
@@ -35975,84 +36066,105 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 720,
+        "metatile_id": 760,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 721,
+        "metatile_id": 761,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 722,
+        "metatile_id": 762,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 723,
+        "metatile_id": 763,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "metatile_id": 764,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 728,
+        "metatile_id": 768,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 729,
+        "metatile_id": 769,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 730,
+        "metatile_id": 770,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 1,
-        "metatile_id": 731,
+        "metatile_id": 771,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 772,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 736,
+        "metatile_id": 776,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 737,
+        "metatile_id": 777,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 738,
+        "metatile_id": 778,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 3,
         "y": 2,
-        "metatile_id": 739,
+        "metatile_id": 779,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 780,
         "collision": 1,
         "elevation": 0
       }
@@ -36060,7 +36172,7 @@
   },
   {
     "name": "Tower: car floor",
-    "width": 4,
+    "width": 5,
     "height": 3,
     "primary_tileset": "",
     "secondary_tileset": "gTileset_ChanguTower",
@@ -36068,84 +36180,105 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 724,
+        "metatile_id": 784,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 725,
+        "metatile_id": 785,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 726,
+        "metatile_id": 786,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 3,
         "y": 0,
-        "metatile_id": 727,
+        "metatile_id": 787,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "metatile_id": 788,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 732,
+        "metatile_id": 792,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 733,
+        "metatile_id": 793,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 734,
+        "metatile_id": 794,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 3,
         "y": 1,
-        "metatile_id": 735,
+        "metatile_id": 795,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 796,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 740,
+        "metatile_id": 800,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 741,
+        "metatile_id": 801,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 742,
+        "metatile_id": 802,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 3,
         "y": 2,
-        "metatile_id": 743,
+        "metatile_id": 803,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 804,
         "collision": 0,
         "elevation": 3
       }
@@ -36161,14 +36294,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 615,
+        "metatile_id": 622,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 623,
+        "metatile_id": 630,
         "collision": 1,
         "elevation": 0
       }
@@ -36184,14 +36317,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 640,
+        "metatile_id": 623,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 648,
+        "metatile_id": 631,
         "collision": 1,
         "elevation": 0
       }
@@ -36207,14 +36340,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 641,
+        "metatile_id": 638,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 649,
+        "metatile_id": 646,
         "collision": 1,
         "elevation": 0
       }
@@ -36230,14 +36363,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 656,
+        "metatile_id": 639,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 664,
+        "metatile_id": 647,
         "collision": 1,
         "elevation": 0
       }
@@ -36253,14 +36386,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 657,
+        "metatile_id": 654,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 665,
+        "metatile_id": 662,
         "collision": 1,
         "elevation": 0
       }
@@ -36276,14 +36409,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 678,
+        "metatile_id": 655,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 686,
+        "metatile_id": 663,
         "collision": 1,
         "elevation": 0
       }
@@ -36299,14 +36432,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 679,
+        "metatile_id": 670,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 687,
+        "metatile_id": 678,
         "collision": 1,
         "elevation": 0
       }
@@ -36322,14 +36455,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 744,
+        "metatile_id": 671,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 752,
+        "metatile_id": 679,
         "collision": 1,
         "elevation": 0
       }
@@ -36345,14 +36478,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 745,
+        "metatile_id": 686,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 753,
+        "metatile_id": 694,
         "collision": 1,
         "elevation": 0
       }
@@ -36368,14 +36501,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 746,
+        "metatile_id": 687,
         "collision": 0,
         "elevation": 3
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 754,
+        "metatile_id": 695,
         "collision": 1,
         "elevation": 0
       }
@@ -36391,63 +36524,63 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 747,
+        "metatile_id": 717,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 748,
+        "metatile_id": 718,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 749,
+        "metatile_id": 719,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 755,
+        "metatile_id": 725,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 756,
+        "metatile_id": 726,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 757,
+        "metatile_id": 727,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 2,
-        "metatile_id": 763,
+        "metatile_id": 733,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 2,
-        "metatile_id": 764,
+        "metatile_id": 734,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 2,
-        "metatile_id": 765,
+        "metatile_id": 735,
         "collision": 1,
         "elevation": 0
       }
@@ -36463,14 +36596,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 750,
+        "metatile_id": 702,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 758,
+        "metatile_id": 710,
         "collision": 1,
         "elevation": 0
       }
@@ -36478,6 +36611,75 @@
   },
   {
     "name": "Tower: rack b",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 703,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 711,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: binoculars",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 741,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 749,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: weather post",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 742,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 750,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: water cooler",
     "width": 1,
     "height": 2,
     "primary_tileset": "",
@@ -36500,75 +36702,6 @@
     ]
   },
   {
-    "name": "Tower: binoculars",
-    "width": 1,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 760,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 768,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: weather post",
-    "width": 1,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 761,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 769,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: water cooler",
-    "width": 1,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 762,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 770,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
     "name": "Tower: bookshelf",
     "width": 2,
     "height": 2,
@@ -36578,28 +36711,28 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 766,
+        "metatile_id": 757,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 767,
+        "metatile_id": 758,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 774,
+        "metatile_id": 765,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 775,
+        "metatile_id": 766,
         "collision": 1,
         "elevation": 0
       }
@@ -36615,14 +36748,14 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 771,
+        "metatile_id": 767,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 779,
+        "metatile_id": 775,
         "collision": 1,
         "elevation": 0
       }
@@ -36638,28 +36771,28 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 772,
+        "metatile_id": 773,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 773,
+        "metatile_id": 774,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 780,
+        "metatile_id": 781,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 781,
+        "metatile_id": 782,
         "collision": 1,
         "elevation": 0
       }
@@ -36675,42 +36808,42 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 784,
+        "metatile_id": 789,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 785,
+        "metatile_id": 790,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 0,
-        "metatile_id": 786,
+        "metatile_id": 791,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 792,
+        "metatile_id": 797,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 793,
+        "metatile_id": 798,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 2,
         "y": 1,
-        "metatile_id": 794,
+        "metatile_id": 799,
         "collision": 1,
         "elevation": 0
       }
@@ -36718,246 +36851,6 @@
   },
   {
     "name": "Tower: plant",
-    "width": 1,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 782,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 790,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: model plane",
-    "width": 1,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 783,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 791,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: front desk",
-    "width": 3,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 787,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 788,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 0,
-        "metatile_id": 789,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 795,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 796,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 797,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: sofa | wall",
-    "width": 3,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 800,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 801,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 0,
-        "metatile_id": 802,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 808,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 809,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 810,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: plant | wall",
-    "width": 1,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 798,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 806,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: model plane | wall",
-    "width": 1,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 799,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 807,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: rack a | wall",
-    "width": 1,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 803,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 811,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: rack b | wall",
-    "width": 1,
-    "height": 2,
-    "primary_tileset": "",
-    "secondary_tileset": "gTileset_ChanguTower",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 804,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 812,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Tower: weather post | wall",
     "width": 1,
     "height": 2,
     "primary_tileset": "",
@@ -36980,7 +36873,7 @@
     ]
   },
   {
-    "name": "Tower: water cooler | wall",
+    "name": "Tower: model plane",
     "width": 1,
     "height": 2,
     "primary_tileset": "",
@@ -36989,22 +36882,22 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 814,
+        "metatile_id": 806,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 822,
+        "metatile_id": 814,
         "collision": 1,
         "elevation": 0
       }
     ]
   },
   {
-    "name": "Tower: bookshelf | wall",
-    "width": 2,
+    "name": "Tower: front desk",
+    "width": 3,
     "height": 2,
     "primary_tileset": "",
     "secondary_tileset": "gTileset_ChanguTower",
@@ -37012,35 +36905,100 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 816,
+        "metatile_id": 808,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 817,
+        "metatile_id": 809,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 810,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 824,
+        "metatile_id": 816,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 825,
+        "metatile_id": 817,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 818,
         "collision": 1,
         "elevation": 0
       }
     ]
   },
   {
-    "name": "Tower: filing cabinet | wall",
+    "name": "Tower: sofa | wall",
+    "width": 3,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 819,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 820,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 821,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 827,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 828,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 829,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: plant | wall",
     "width": 1,
     "height": 2,
     "primary_tileset": "",
@@ -37063,6 +37021,181 @@
     ]
   },
   {
+    "name": "Tower: model plane | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 822,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 830,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: rack a | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 824,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 832,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: rack b | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 825,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 833,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: weather post | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 826,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 834,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: water cooler | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 831,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 839,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: bookshelf | wall",
+    "width": 2,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 835,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 836,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 843,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 844,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Tower: filing cabinet | wall",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguTower",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 837,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 845,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
     "name": "Tower: coffee bar | wall",
     "width": 2,
     "height": 2,
@@ -37072,28 +37205,28 @@
       {
         "x": 0,
         "y": 0,
-        "metatile_id": 818,
+        "metatile_id": 840,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 0,
-        "metatile_id": 819,
+        "metatile_id": 841,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 0,
         "y": 1,
-        "metatile_id": 826,
+        "metatile_id": 848,
         "collision": 1,
         "elevation": 0
       },
       {
         "x": 1,
         "y": 1,
-        "metatile_id": 827,
+        "metatile_id": 849,
         "collision": 1,
         "elevation": 0
       }

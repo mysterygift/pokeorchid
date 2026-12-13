@@ -7557,7 +7557,7 @@
     {
       "id": "LAYOUT_CHANGU_AIRPORT_TOWER_LIFT",
       "name": "ChanguAirport_TowerLift_Layout",
-      "width": 4,
+      "width": 5,
       "height": 6,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_ChanguTower",

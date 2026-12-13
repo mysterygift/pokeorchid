@@ -3,7 +3,7 @@ import art_base
 import art_cargo
 import art_tower
 import carried
-from kit import CARGO, HIDDEN, Pack, Piece, TOWER
+from kit import Art, CARGO, HIDDEN, Pack, Piece, TOWER
 
 SHARED = {"big crate", "carton pile", "drum, blue", "drum, orange", "lockers", "mesh h", "mesh post", "mesh v", "mesh gate",
           "mesh tl", "mesh tr", "mesh bl", "mesh br", "carton", "open carton", "loaded pallet",
@@ -32,7 +32,9 @@ def tower():
     p = Pack(TOWER)
     old = {x.name: x for x in carried.pieces()}
     ps = art_tower.pieces() + [Piece("mat " + s, old["mat " + s].art, "lino", solid=False, group="tower shell") for s in "lr"]
-    ps += [Piece("car mat " + s, old["mat " + s].art, [("car floor", 2)], solid=False, group="inside the lift") for s in "lr"]
+    mat = Art()                                                                  # one cell: the two ends of the exit mat
+    mat.px = [a[:8] + b[8:] for a, b in zip(old["mat l"].art.px, old["mat r"].art.px)]
+    ps.append(Piece("car mat", mat, [("car floor", 2)], solid=False, group="inside the lift"))
     ps += against(art_tower.pieces(), {"plant", "model plane", "sofa"}, "hall wall", "lino, shade", " | wall")
     ps += against(art_tower.pieces(), {"rack a", "rack b", "weather post", "water cooler", "bookshelf", "filing cabinet",
                                        "coffee bar"}, "hall wall", "carpet, shade", " | wall")

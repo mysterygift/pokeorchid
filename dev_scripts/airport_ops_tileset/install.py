@@ -23,13 +23,13 @@ NORMAL, DOOR, LADDER, SOUTH, SPIN, SLIDE, COUNTER = 0, 0x60, 0x61, 0x65, 0x67, 0
 WAYS = {"doorway": DOOR, "sliding wall panel": DOOR, "shutter, open": DOOR, "stairs up": DOOR, "stairs down": DOOR,
         "cab stairs up": DOOR, "cab stairs down": DOOR, "lift, open": DOOR, "lift, shut": SLIDE, "cab lift, shut": SLIDE,
         "blast door, open": DOOR, "ladder": DOOR, "floor hatch, open": LADDER, "warp pad": SPIN,
-        "mat l": SOUTH, "mat r": SOUTH, "car mat l": SOUTH, "car mat r": SOUTH}                  # their walk-in cells
+        "mat l": SOUTH, "mat r": SOUTH, "car mat": SOUTH}                  # their walk-in cells
 DESKS = {"front desk", "dispatch desk"}                                                         # talk across the bottom row
 SETS = {"cargo": ("gTileset_ChanguCargo", "Cargo: "), "tower": ("gTileset_ChanguTower", "Tower: "),
         "base": ("gTileset_ChanguBase", "Base: ")}
 LABELS = {"lift, shut": "Lift_Door", "cab lift, shut": "CabLift_Door", "car wall 0": "LiftCar_Wall0", "car wall 1": "LiftCar_Wall1",
           "car wall 2": "LiftCar_Wall2", "sliding wall panel": "SlidingPanel"}
-DOOR_TILES = {"cargo": 504, "base": 504, "tower": 496}     # the game draws opening doors in the last 8 tiles, double ones in 16
+DOOR_TILES = 504                                         # the game draws opening doors in the last 8 tiles
 
 
 def solid(x, i, j):
@@ -64,7 +64,7 @@ def place(name, pieces):
 
 
 def write(name, pack, pieces):
-    assert not pack.clash and len(pack.tiles) <= DOOR_TILES[name], (name, pack.clash, len(pack.tiles))
+    assert not pack.clash and len(pack.tiles) <= DOOR_TILES, (name, pack.clash, len(pack.tiles))
     out = os.path.join(ROOT, "data/tilesets/secondary/changu_" + name)
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, "palettes"))
@@ -104,24 +104,23 @@ def write(name, pack, pieces):
 
 
 def doors():
-    """three frames each, a 2 x 2 lift door: left column of the metatiles first. Returns the palettes, tile by tile"""
+    """three frames each of the lift's middle cells, 1 x 2. Returns the palettes, tile by tile"""
     pals = {}
-    for name, frames in (("changu_lift", [art_tower.lift(g) for g in (3, 6, 9)]),
-                         ("changu_cab_lift", [art_tower.cab_lift(g) for g in (3, 6, 9)])):
+    for name, frames in (("changu_lift", [art_tower.lift(g) for g in (2, 5, 7)]),
+                         ("changu_cab_lift", [art_tower.cab_lift(g) for g in (2, 5, 7)])):
         top = frames[0].h // 8 - 4
-        order = [(mx * 2 + i, top + my * 2 + j) for mx in (0, 1) for my in (0, 1) for j in (0, 1) for i in (0, 1)]
-        im = Image.new("P", (16, 192), 0)
+        im = Image.new("P", (16, 96), 0)
         im.putpalette([17 * (i // 3) for i in range(48)])
         pals[name] = []
-        for k, (tx, ty) in enumerate(order):
-            cells = [cut(f, tx, ty) for f in frames]
+        for k in range(8):
+            cells = [cut(f, 2 + k % 2, top + k // 2) for f in frames]
             cols = {c for t in cells for r in t for c in r}
             p = min(n for n, pal in TOWER.items() if cols <= set(pal))
             pals[name].append(p)
             for f, t in enumerate(cells):
                 for y in range(8):
                     for x in range(8):
-                        im.putpixel((k % 2 * 8 + x, f * 64 + k // 2 * 8 + y), TOWER[p].index(t[y][x]) + 1)
+                        im.putpixel((k % 2 * 8 + x, f * 32 + k // 2 * 8 + y), TOWER[p].index(t[y][x]) + 1)
         im.save(os.path.join(ROOT, "graphics/door_anims", name + ".png"), bits=4)
     return pals
 
@@ -136,9 +135,8 @@ def labels(kits):
         for piece, label in LABELS.items():
             if piece in kits[name]:
                 row = kits[name][piece]
-                m = row[-1] if "Door" in label or "Panel" in label else row[0]       # doors: the cell you walk into
-                ends = [("_L", m[0]), ("_R", m[1])] if "Door" in label else [("", m[0])]
-                new += "".join("#define %-49s 0x%X\n" % ("METATILE_%s_%s%s" % (ts, label, e), v & 1023) for e, v in ends)
+                m = row[-1] if "Door" in label or "Panel" in label else row[0]
+                new += "#define %-49s 0x%X\n" % ("METATILE_%s_%s" % (ts, label), m["Lift_Door" in label] & 1023)   # its middle cell
         new += "\n"
     mark = "// gTileset_OrchardAvenue"
     assert text.count(mark) == 1

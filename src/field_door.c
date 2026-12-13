@@ -309,9 +309,8 @@ static const u8 sDoorAnimPalettes_BattlePalaceLobby[] = {7, 7, 7, 7, 7, 7, 7, 7}
 static const u8 sDoorAnimPalettes_BattleTent[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_ColdStorage[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_OrchardTerminal[] = {8, 8, 8, 8, 8, 8, 8, 8};
-// BuildDoorTiles reads 8 palettes from each metatile's first, so a 2x2 door needs 4 more after its 16 tiles
-static const u8 sDoorAnimPalettes_ChanguLift[] = {9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9};
-static const u8 sDoorAnimPalettes_ChanguCabLift[] = {9, 9, 9, 9, 9, 9, 11, 9, 9, 9, 9, 8, 9, 9, 9, 11, 9, 9, 9, 9};
+static const u8 sDoorAnimPalettes_ChanguLift[] = {9, 9, 9, 9, 9, 9, 9, 9};
+static const u8 sDoorAnimPalettes_ChanguCabLift[] = {9, 9, 9, 9, 9, 9, 9, 9};
 
 // sevii-door begin
 static const u8 sDoorAnimTiles_SeviiRocketWarehouse[] = INCGFX_U8("graphics/door_anims/sevii_rocket_warehouse.png", ".4bpp");
@@ -788,36 +787,19 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_OrchardTerminal,
         .palettes = sDoorAnimPalettes_OrchardTerminal
     },
-    // The control tower's lift: two leaves, and both halves are a way in
     {
-        .metatileNum = METATILE_ChanguTower_Lift_Door_L,
+        .metatileNum = METATILE_ChanguTower_Lift_Door,
         .tileset = &gTileset_ChanguTower,
         .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_2x2_LEFT,
+        .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_ChanguLift,
         .palettes = sDoorAnimPalettes_ChanguLift
     },
     {
-        .metatileNum = METATILE_ChanguTower_Lift_Door_R,
+        .metatileNum = METATILE_ChanguTower_CabLift_Door,
         .tileset = &gTileset_ChanguTower,
         .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_2x2_RIGHT,
-        .tiles = sDoorAnimTiles_ChanguLift,
-        .palettes = sDoorAnimPalettes_ChanguLift
-    },
-    {
-        .metatileNum = METATILE_ChanguTower_CabLift_Door_L,
-        .tileset = &gTileset_ChanguTower,
-        .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_2x2_LEFT,
-        .tiles = sDoorAnimTiles_ChanguCabLift,
-        .palettes = sDoorAnimPalettes_ChanguCabLift
-    },
-    {
-        .metatileNum = METATILE_ChanguTower_CabLift_Door_R,
-        .tileset = &gTileset_ChanguTower,
-        .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_2x2_RIGHT,
+        .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_ChanguCabLift,
         .palettes = sDoorAnimPalettes_ChanguCabLift
     },

@@ -118,7 +118,7 @@ def tower(people=True):
     # cab, x 5..24, y 0..13
     for y in range(3, 14):
         r.put("carpet", 6, y, 18)
-    r.put("cab window", 9, 0, 3).put("cab panel", 15, 0).put("cab lift, shut", 16, 0).put("cab stairs down", 18, 0)
+    r.put("cab window", 9, 0, 3).put("cab lift, shut", 15, 0).put("cab stairs down", 18, 0)
     for y in range(3, 11):
         r.put("cab side l", 5, y).put("cab side r", 24, y)
     r.put("cab side l t", 5, 3).put("cab side r t", 24, 3).put("cab side l b", 5, 10).put("cab side r b", 24, 10)
@@ -136,10 +136,10 @@ def tower(people=True):
     for y in range(22, 34):
         r.put("lino", 7, y, 16).put("tower edge l", 6, y).put("tower edge r", 23, y)
     r.put("hall wall", 7, 20, 16).put("lino, shade", 7, 22, 16).put("tower edge tl", 6, 20).put("tower edge tr", 23, 20)
-    r.put("hall window", 7, 20).put("hall window", 8, 20).put("clocks", 10, 20).put("badge", 12, 20).put("lift, shut", 14, 20)
-    r.put("badge", 17, 20).put("stairs up", 18, 20).put("hall window", 21, 20).put("hall window", 22, 20)
-    r.put("lino", 14, 22, 2).put("compass", 13, 25).put("front desk", 8, 24).put("plant | wall", 7, 21).put("plant | wall", 22, 21)
-    r.put("model plane | wall", 12, 21).put("sofa", 19, 25).put("sofa", 19, 29).put("plant", 22, 26).put("model plane", 9, 29)
+    r.put("hall window", 7, 20).put("hall window", 8, 20).put("lift, shut", 10, 20).put("badge", 13, 20).put("clocks", 14, 20)
+    r.put("badge", 16, 20).put("stairs up", 17, 20).put("hall window", 21, 20).put("hall window", 22, 20)
+    r.put("lino", 11, 22).put("lino", 18, 22).put("compass", 13, 25).put("front desk", 8, 24).put("plant | wall", 7, 21).put("plant | wall", 22, 21)
+    r.put("model plane | wall", 9, 21).put("model plane | wall", 20, 21).put("sofa", 19, 25).put("sofa", 19, 29).put("plant", 22, 26)
     r.put("plant", 7, 31).put("plant", 22, 31).put("mat l", 14, 33).put("mat r", 15, 33)
     if not people:
         return r, p
@@ -150,10 +150,10 @@ def tower(people=True):
 
 
 def car(stage=0):
-    """the lift's inside, 4 x 6: doors behind you, at the mat"""
+    """the lift's inside, 5 x 6: the door is behind you, at the mat"""
     p, _ = sets.tower()
-    r = Room(p, 4, 6, "tower edge void")
-    return r.put("car wall %d" % stage, 0, 0).put("car floor", 0, 3).put("car mat l", 1, 5).put("car mat r", 2, 5), p
+    r = Room(p, 5, 6, "tower edge void")
+    return r.put("car wall %d" % stage, 0, 0).put("car floor", 0, 3).put("car mat", 2, 5), p
 
 
 def tower_parts():

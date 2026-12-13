@@ -14,7 +14,7 @@ import rooms
 from kit import ROOT
 
 KIT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kit.json")))
-BLANK_TOWER = "5bbd7e23cd8a5204d8b1413a7154ba42"
+UNTOUCHED = ("5bbd7e23cd8a5204d8b1413a7154ba42", "8fcf61ad32cb4b2c9614659178045bd8", "0722c494fb9e2d7f80e5df8cae8daca8")       # the blank tower, then its and the lift's first versions
 
 
 def path(m, f):
@@ -47,9 +47,16 @@ if any(c & 1023 in (768, 769, 770) for c in raw):                    # still the
             raw[i] = c & 0xFC00 | int(KIT["cargo"][piece][i // 20], 16) & 1023      # your collision and elevation
     open(path("Cargo", "map.bin"), "wb").write(struct.pack("<280H", *raw))
     print("cargo: walls changed")
-if hashlib.md5(open(path("Tower", "map.bin"), "rb").read()).hexdigest() == BLANK_TOWER:
+
+
+def untouched(m):
+    f = path(m, "map.bin")
+    return not os.path.exists(f) or hashlib.md5(open(f, "rb").read()).hexdigest() in UNTOUCHED
+
+
+if untouched("Tower"):
     save("Tower", "tower", rooms.tower(False)[0], "tower edge void")
     print("tower: laid out")
-if not os.path.exists(path("TowerLift", "map.bin")):
+if untouched("TowerLift"):
     save("TowerLift", "tower", rooms.car()[0], "tower edge void")
     print("lift: laid out")

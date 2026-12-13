@@ -8,8 +8,8 @@ ChanguAirport_TowerLift_EventScript_Buttons::
 # 10 "data/maps/ChanguAirport_TowerLift/scripts.pory"
 	specialvar VAR_TEMP_1, GetDynamicWarpId
 # 11 "data/maps/ChanguAirport_TowerLift/scripts.pory"
-	compare VAR_TEMP_1, 5
-	goto_if_ge ChanguAirport_TowerLift_EventScript_Buttons_2
+	compare VAR_TEMP_1, 4
+	goto_if_eq ChanguAirport_TowerLift_EventScript_Buttons_2
 # 14 "data/maps/ChanguAirport_TowerLift/scripts.pory"
 	setvar VAR_0x8005, DEPT_STORE_FLOORNUM_1F
 ChanguAirport_TowerLift_EventScript_Buttons_1:
@@ -68,7 +68,7 @@ ChanguAirport_TowerLift_EventScript_Buttons_12:
 
 ChanguAirport_TowerLift_EventScript_Buttons_13:
 # 30 "data/maps/ChanguAirport_TowerLift/scripts.pory"
-	setdynamicwarp MAP_CHANGU_AIRPORT_TOWER, 5
+	setdynamicwarp MAP_CHANGU_AIRPORT_TOWER, 4
 # 31 "data/maps/ChanguAirport_TowerLift/scripts.pory"
 	waitse
 # 32 "data/maps/ChanguAirport_TowerLift/scripts.pory"

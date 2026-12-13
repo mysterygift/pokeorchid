@@ -101,66 +101,68 @@ def hall_window():
 
 
 def lift(gap=0, back=None):
-    """2 x 2 lift: deep frame, floor lights over the doors. gap: px each leaf has slid back (0 shut, 9 open).
-    back: the wall it stands in (the hall's if None)"""
-    a = back or wall(2)
-    a.rect(2, 4, 29, 31, C.NK).rect(3, 5, 28, 31, C.NM).rect(3, 5, 28, 5, C.NH).rect(3, 5, 3, 31, C.NH).rect(28, 6, 28, 31, C.ND)
-    a.rect(5, 7, 26, 10, C.NK)
+    """3 x 2 lift, the middle cell is the way in: deep frame, floor lights over the doors. gap: px each leaf has slid
+    back (0 shut, 7 open). back: the wall it stands in (the hall's if None)"""
+    a = back or wall(3)
+    a.rect(10, 4, 37, 31, C.NK).rect(11, 5, 36, 31, C.NM).rect(11, 5, 36, 5, C.NH).rect(11, 5, 11, 31, C.NH).rect(36, 6, 36, 31, C.ND)
+    a.rect(13, 7, 34, 10, C.NK)
     for i in range(5):
-        a.rect(7 + i * 4, 8, 8 + i * 4, 9, C.Y if i == 1 else C.ND)
-    a.rect(6, 12, 25, 31, C.NK)
-    a.rect(7, 13, 24, 24, C.NL).rect(7, 13, 24, 14, C.ND).rect(10, 15, 21, 21, C.NK).rect(9, 20, 22, 20, C.NH)    # the car:
-    a.rect(13, 17, 18, 17, C.WHITE).rect(7, 23, 24, 23, C.TE).rect(7, 24, 24, 24, C.ND)                           # its window, rail
-    a.rect(7, 25, 24, 30, C.P).rect(7, 25, 24, 25, C.PL).rect(7, 13, 7, 30, C.ND).rect(24, 13, 24, 30, C.ND)      # and floor
-    for x in (7 - gap, 16 + gap):
-        leaf = Art(9, 18, C.NL)
-        leaf.rect(0, 0, 8, 1, C.ND).rect(0, 2, 0, 17, C.NH).rect(8, 2, 8, 17, C.NM).rect(3, 4, 5, 14, C.NM).rect(5, 4, 5, 14, C.NH)
-        for i in range(9):
+        a.rect(15 + i * 4, 8, 16 + i * 4, 9, C.Y if i == 1 else C.ND)
+    a.rect(16, 12, 31, 31, C.NK)
+    a.rect(17, 13, 30, 24, C.NL).rect(17, 13, 30, 14, C.ND).rect(19, 15, 28, 21, C.NK).rect(18, 20, 29, 20, C.NH)      # the car:
+    a.rect(21, 17, 26, 17, C.WHITE).rect(17, 23, 30, 23, C.TE).rect(17, 24, 30, 24, C.ND)                              # window, rail
+    a.rect(17, 25, 30, 30, C.P).rect(17, 25, 30, 25, C.PL)                                                             # and floor
+    for x in (17 - gap, 24 + gap):
+        leaf = Art(7, 18, C.NL)
+        leaf.rect(0, 0, 6, 1, C.ND).rect(0, 2, 0, 17, C.NH).rect(6, 2, 6, 17, C.NM).rect(2, 4, 4, 14, C.NM).rect(4, 4, 4, 14, C.NH)
+        for i in range(7):
             for j in range(18):
-                if 7 <= x + i <= 24 and (x + i <= 15) == (x < 16):
+                if 17 <= x + i <= 30 and (x + i <= 23) == (x < 24):
                     a.put(x + i, 13 + j, leaf.px[j][i])
-    return a.rect(7, 30, 24, 30, C.ND)
+    return a.rect(17, 30, 30, 30, C.ND)
 
 
 def cab_lift(gap=0):
-    """the same lift in the cab's solid wall, 2 x 3"""
-    back = Art(32, 48).blit(cab_panel(), 0, 0).blit(cab_panel(), 16, 0)
-    low = Art(32, 32)
+    """the same lift in the cab's solid wall, 3 x 3"""
+    back = Art(48, 48)
+    for x in (0, 16, 32):
+        back.blit(cab_panel(), x, 0)
+    low = Art(48, 32)
     low.px = [r[:] for r in back.px[16:]]
     return back.blit(lift(gap, low), 0, 16)
 
 
 # ------------------------------------------------------------------ inside the lift (palette 9)
 def car_wall(stage):
-    """4 x 3: the back of the car. Its window looks into the shaft, where the lights go by: three stages, 8 px apart,
+    """5 x 3: the back of the car. Its window looks into the shaft, where the lights go by: three stages, 8 px apart,
     coming round every 24 (0, 1, 2 is the car going up; stage 0 is how it stands). Buttons at the right"""
-    a = Art(64, 48, C.NL)
-    a.rect(0, 0, 63, 5, C.ND).rect(0, 0, 63, 0, C.NK).rect(0, 1, 63, 1, C.NM).rect(0, 6, 63, 6, C.NK).rect(0, 7, 63, 8, C.NM)
-    a.rect(0, 9, 63, 9, C.NH).rect(0, 10, 0, 38, C.NH).rect(63, 10, 63, 38, C.NM)
-    a.rect(0, 39, 63, 41, C.TE).rect(0, 41, 63, 41, C.TX).rect(0, 42, 63, 44, C.NM).rect(0, 45, 63, 46, C.ND).rect(0, 47, 63, 47, C.NK)
-    a.rect(5, 11, 48, 37, C.ND).rect(5, 11, 48, 11, C.NM).rect(5, 11, 5, 37, C.NM).rect(6, 37, 48, 37, C.NH).rect(48, 12, 48, 37, C.NH)
-    a.rect(7, 13, 46, 35, C.NK)
+    a = Art(80, 48, C.NL)
+    a.rect(0, 0, 79, 5, C.ND).rect(0, 0, 79, 0, C.NK).rect(0, 1, 79, 1, C.NM).rect(0, 6, 79, 6, C.NK).rect(0, 7, 79, 8, C.NM)
+    a.rect(0, 9, 79, 9, C.NH).rect(0, 10, 0, 38, C.NH).rect(79, 10, 79, 38, C.NM)
+    a.rect(0, 39, 79, 41, C.TE).rect(0, 41, 79, 41, C.TX).rect(0, 42, 79, 44, C.NM).rect(0, 45, 79, 46, C.ND).rect(0, 47, 79, 47, C.NK)
+    a.rect(13, 11, 66, 37, C.ND).rect(13, 11, 66, 11, C.NM).rect(13, 11, 13, 37, C.NM).rect(14, 37, 66, 37, C.NH).rect(66, 12, 66, 37, C.NH)
+    a.rect(15, 13, 64, 35, C.NK)
     for y in range(13, 36):
         k = (y - 14 - 8 * stage) % 24
         if k < 3:
-            for x in (9, 22, 35):
-                a.rect(x, y, x + 9, y, C.NM).rect(x + 1, y, x + 8, y, C.WHITE if k == 1 else C.NL)
-    a.rect(3, 31, 50, 31, C.NH).rect(3, 32, 50, 32, C.NL).rect(3, 33, 50, 33, C.ND).rect(2, 31, 2, 33, C.ND).rect(51, 31, 51, 33, C.ND)
-    a.rect(53, 15, 61, 35, C.NK).rect(54, 16, 60, 34, C.NM).rect(54, 16, 60, 16, C.NH).rect(54, 16, 54, 34, C.NH)     # the panel:
-    a.rect(56, 18, 59, 20, C.NK).rect(57, 19, 58, 19, C.Y)                                                             # floor, buttons
+            for x in (17, 33, 49):                                                # one to a cell
+                a.rect(x, y, x + 13, y, C.NM).rect(x + 1, y, x + 12, y, C.WHITE if k == 1 else C.NL)
+    a.rect(11, 31, 68, 31, C.NH).rect(11, 32, 68, 32, C.NL).rect(11, 33, 68, 33, C.ND).rect(10, 31, 10, 33, C.ND).rect(69, 31, 69, 33, C.ND)
+    a.rect(70, 15, 78, 35, C.NK).rect(71, 16, 77, 34, C.NM).rect(71, 16, 77, 16, C.NH).rect(71, 16, 71, 34, C.NH)     # the panel:
+    a.rect(73, 18, 76, 20, C.NK).rect(74, 19, 75, 19, C.Y)                                                             # floor, buttons
     for y in (23, 26, 29):
-        for x in (56, 59):
-            a.rect(x, y, x, y + 1, C.Y if (x, y) == (56, 29) else C.WHITE).put(x, y + 1, C.ND)
+        for x in (73, 76):
+            a.rect(x, y, x, y + 1, C.Y if (x, y) == (73, 29) else C.WHITE).put(x, y + 1, C.ND)
     return a
 
 
 def car_floor():
-    """4 x 3: rubber tiles, darker along the back wall and the left side"""
-    a = Art(64, 48, C.PH)
+    """5 x 3: rubber tiles, darker along the back wall and the left side"""
+    a = Art(80, 48, C.PH)
     for j in range(6):
-        for i in range(8):
+        for i in range(10):
             a.rect(i * 8 + 1, j * 8 + 1, i * 8 + 6, j * 8 + 6, C.PL if j == 0 or i == 0 else C.P)
-    return a.rect(0, 0, 63, 0, C.PS)
+    return a.rect(0, 0, 79, 0, C.PS)
 
 
 def lift_out(tileset, rows, colours, primary="building"):
@@ -767,7 +769,7 @@ def pieces():
     add("platform edge", platform("m"), None, group=g), add("platform step", platform("step"), None, solid=False, group=g)
     add("compass", compass(), None, solid=False, group=g)
     add("hall wall", wall(), None, group=g), add("hall window", hall_window(), None, group=g)
-    add("lift, shut", lift(), None, group=g, solid="##.."), add("lift, open", lift(9), None, group=g, solid="##..")
+    add("lift, shut", lift(), None, group=g, solid="####.#"), add("lift, open", lift(7), None, group=g, solid="####.#")
     add("stairs up", stairs("up"), "hall wall", group=g, solid="####.#")
     add("stairs down", stairs("down"), "hall wall", group=g, solid="####.#")
     for p in ("l", "r", "b", "bl", "br", "tl", "tr", "void"):
@@ -779,7 +781,7 @@ def pieces():
     add("cab panel", cab_panel(), None, group=g)
     for w in ("up", "down"):
         add("cab stairs " + w, Art(48, 48).blit(stairs(w), 0, 16), "cab panel", group=g, solid="#######.#")
-    add("cab lift, shut", cab_lift(), None, group=g, solid="####..")
+    add("cab lift, shut", cab_lift(), None, group=g, solid="#######.#")
     add("cab bevel l", cab_bevel("l"), group=g), add("cab bevel r", cab_bevel("r"), group=g)
     add("cab side l", cab_side("l"), None, group=g), add("cab side r", cab_side("r"), None, group=g)
     for p in "tb":

@@ -620,13 +620,11 @@
 #define METATILE_ChanguCargo_SlidingPanel                 0x219
 
 // gTileset_ChanguTower (dev_scripts/airport_ops_tileset/install.py)
-#define METATILE_ChanguTower_Lift_Door_L                  0x214
-#define METATILE_ChanguTower_Lift_Door_R                  0x215
-#define METATILE_ChanguTower_CabLift_Door_L               0x278
-#define METATILE_ChanguTower_CabLift_Door_R               0x279
-#define METATILE_ChanguTower_LiftCar_Wall0                0x2B8
-#define METATILE_ChanguTower_LiftCar_Wall1                0x2BC
-#define METATILE_ChanguTower_LiftCar_Wall2                0x2D0
+#define METATILE_ChanguTower_Lift_Door                    0x21D
+#define METATILE_ChanguTower_CabLift_Door                 0x27C
+#define METATILE_ChanguTower_LiftCar_Wall0                0x2C8
+#define METATILE_ChanguTower_LiftCar_Wall1                0x2E0
+#define METATILE_ChanguTower_LiftCar_Wall2                0x2F8
 
 // gTileset_OrchardAvenue (stalls: dev_scripts/orchard_avenue/build.py)
 #define METATILE_OrchardAvenue_Exit_Steps                 0x217

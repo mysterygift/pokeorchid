@@ -1,14 +1,14 @@
-// The control tower's lift: 1F is the hall, 9F the control room. It takes you back out of whichever door
+// The control tower's lift: 1F is the hall, 9F the control room. It takes you back by whichever door
 // ChanguAirport_Tower's dynamic warp points at, so that warp is also how it knows which floor it is on.
-const TOWER_WARP_LIFT_1F = 2    // the hall's lift door, left half (3 is the right half)
-const TOWER_WARP_LIFT_9F = 5    // the control room's (6 is the right half)
+const TOWER_WARP_LIFT_1F = 2    // the hall's lift door
+const TOWER_WARP_LIFT_9F = 4    // the control room's
 
 mapscripts ChanguAirport_TowerLift_MapScripts {}
 
 script ChanguAirport_TowerLift_EventScript_Buttons {
     lockall
     specialvar(VAR_TEMP_1, GetDynamicWarpId)
-    if (var(VAR_TEMP_1) >= TOWER_WARP_LIFT_9F) {
+    if (var(VAR_TEMP_1) == TOWER_WARP_LIFT_9F) {
         setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_9F)
     } else {
         setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_1F)

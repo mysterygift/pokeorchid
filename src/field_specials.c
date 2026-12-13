@@ -2054,7 +2054,7 @@ static void MoveElevatorWindowLights(u16 floorDelta, bool8 descending)
     }
 }
 
-// Changu Airport's control tower: the back wall of its lift is 4x3 metatiles, drawn once per light stage.
+// Changu Airport's control tower: the back wall of its lift is 5x3 metatiles, drawn once per light stage.
 static void DrawTowerLiftWall(u32 stage, bool32 descending)
 {
     static const u16 sTowerLiftWalls[ELEVATOR_LIGHT_STAGES] =
@@ -2070,7 +2070,7 @@ static void DrawTowerLiftWall(u32 stage, bool32 descending)
 
     for (y = 0; y < 3; y++)
     {
-        for (x = 0; x < 4; x++)
+        for (x = 0; x < 5; x++)
             MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, (sTowerLiftWalls[stage] + y * 8 + x) | MAPGRID_IMPASSABLE);
     }
 }
