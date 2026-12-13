@@ -16,6 +16,23 @@ metatiles assume the same), so every floor prop has an `_A` and a `_B` version; 
 `export_tileset.py --paint-tosa-port` repaints the gatehouse and the Tosa Port platform (overwrites
 Porymap edits to those two layouts).
 
+Station furniture (`dev_scripts/station_furniture/`, same ids in gTileset_UrbanInterior and gTileset_UrbanPlatform):
+
+| Piece | Even map rows (`_A`) | Odd map rows (`_B`) |
+|---|---|---|
+| Vending machine, top + base (go by the base's row) | 0x240 + 0x248 | 0x241 + 0x249 |
+| Rubbish bin | 0x242 | 0x24A |
+| Metal bench, left / middle / right (2 or more wide) | 0x243 / 0x244 / 0x245 | 0x24B / 0x24C / 0x24D |
+| Metal seat facing left / right | 0x246 / 0x247 | 0x24E / 0x24F |
+
+Give them all collision 1, except the machine's top when it stands away from a wall: leave that walkable and
+the player passes behind it. Trainers on benches are ordinary object events on the bench cell.
+The bin already answers "empty" when checked (`MB_TRASH_CAN`). For the machine, put a sign bg event on its base
+with `Common_EventScript_DrinksVendingMachine` (`data/scripts/vending_machine.inc`): Lemonade ¥400, Fresh Water ¥200,
+Green Tea ¥200 (`ITEM_GREEN_TEA`, restores 30 HP).
+`export_tileset.py` and `station_dungeon/install.py` rewrite these tilesets without the furniture, so rerun
+`station_furniture/install.py` after either.
+
 Fare gates: the gate tiles are solid. Their bg events (`TosaGateway_FareGateNorth/South`) set the gate's
 x/y in `VAR_0x8004/5` and run `TosaGateway_FareGate`: no Rail Card → refusal message; otherwise it swaps
 in `FareGate_Gate_Open_B`, hides the follower, walks the player two tiles in the direction they face and

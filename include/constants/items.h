@@ -1056,6 +1056,7 @@ enum __attribute__((packed)) Item
     ITEM_KOPI = 874,
     ITEM_STEAMED_BAO = 875,
     ITEM_KAYA_TOAST = 876,
+    ITEM_GREEN_TEA = 877,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

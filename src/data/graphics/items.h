@@ -2122,3 +2122,6 @@ const u16 gItemIconPalette_SteamedBao[] = INCGFX_U16("graphics/items/icon_palett
 
 const u32 gItemIcon_KayaToast[] = INCGFX_U32("graphics/items/icons/kaya_toast.png", ".4bpp.smol");
 const u16 gItemIconPalette_KayaToast[] = INCGFX_U16("graphics/items/icon_palettes/kaya_toast.pal", ".gbapal");
+
+const u32 gItemIcon_GreenTea[] = INCGFX_U32("graphics/items/icons/green_tea.png", ".4bpp.smol");
+const u16 gItemIconPalette_GreenTea[] = INCGFX_U16("graphics/items/icon_palettes/green_tea.pal", ".gbapal");

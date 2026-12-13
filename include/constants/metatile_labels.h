@@ -1494,6 +1494,8 @@
 #define METATILE_Underwater_RockWall     0x21E
 
 // gTileset_UrbanInterior
+#define METATILE_UrbanInterior_Bin_A                           0x242
+#define METATILE_UrbanInterior_Bin_B                           0x24A
 #define METATILE_UrbanInterior_Booth_Counter_L_A               0x2CA
 #define METATILE_UrbanInterior_Booth_Counter_L_B               0x2D6
 #define METATILE_UrbanInterior_Booth_Counter_M_A               0x2CB
@@ -1571,6 +1573,16 @@
 #define METATILE_UrbanInterior_FareGate_Gate_B                 0x2D1
 #define METATILE_UrbanInterior_FareGate_Gate_Open_A            0x2C6
 #define METATILE_UrbanInterior_FareGate_Gate_Open_B            0x2D2
+#define METATILE_UrbanInterior_MetalBench_L_A                  0x243
+#define METATILE_UrbanInterior_MetalBench_L_B                  0x24B
+#define METATILE_UrbanInterior_MetalBench_M_A                  0x244
+#define METATILE_UrbanInterior_MetalBench_M_B                  0x24C
+#define METATILE_UrbanInterior_MetalBench_R_A                  0x245
+#define METATILE_UrbanInterior_MetalBench_R_B                  0x24D
+#define METATILE_UrbanInterior_MetalSeat_FaceLeft_A            0x246
+#define METATILE_UrbanInterior_MetalSeat_FaceLeft_B            0x24E
+#define METATILE_UrbanInterior_MetalSeat_FaceRight_A           0x247
+#define METATILE_UrbanInterior_MetalSeat_FaceRight_B           0x24F
 #define METATILE_UrbanInterior_Paving_A                        0x20D
 #define METATILE_UrbanInterior_Paving_B                        0x20E
 #define METATILE_UrbanInterior_Pillar_Base                     0x20A
@@ -1582,6 +1594,10 @@
 #define METATILE_UrbanInterior_PlatformEdge                    0x20C
 #define METATILE_UrbanInterior_StationSign                     0x2C0
 #define METATILE_UrbanInterior_Track                           0x20B
+#define METATILE_UrbanInterior_VendingMachine_Base_A           0x248
+#define METATILE_UrbanInterior_VendingMachine_Base_B           0x249
+#define METATILE_UrbanInterior_VendingMachine_Top_A            0x240
+#define METATILE_UrbanInterior_VendingMachine_Top_B            0x241
 #define METATILE_UrbanInterior_Void                            0x200
 #define METATILE_UrbanInterior_Wall                            0x205
 #define METATILE_UrbanInterior_WallBase                        0x207
@@ -1591,6 +1607,18 @@
 #define METATILE_UrbanInterior_Wall_Poster_Brick               0x215
 
 // gTileset_UrbanPlatform
+#define METATILE_UrbanPlatform_Bin_A                         0x242
+#define METATILE_UrbanPlatform_Bin_B                         0x24A
+#define METATILE_UrbanPlatform_MetalBench_L_A                0x243
+#define METATILE_UrbanPlatform_MetalBench_L_B                0x24B
+#define METATILE_UrbanPlatform_MetalBench_M_A                0x244
+#define METATILE_UrbanPlatform_MetalBench_M_B                0x24C
+#define METATILE_UrbanPlatform_MetalBench_R_A                0x245
+#define METATILE_UrbanPlatform_MetalBench_R_B                0x24D
+#define METATILE_UrbanPlatform_MetalSeat_FaceLeft_A          0x246
+#define METATILE_UrbanPlatform_MetalSeat_FaceLeft_B          0x24E
+#define METATILE_UrbanPlatform_MetalSeat_FaceRight_A         0x247
+#define METATILE_UrbanPlatform_MetalSeat_FaceRight_B         0x24F
 #define METATILE_UrbanPlatform_TunnelEscalator_Tile0_Frame0  0x294
 #define METATILE_UrbanPlatform_TunnelEscalator_Tile0_Frame1  0x338
 #define METATILE_UrbanPlatform_TunnelEscalator_Tile0_Frame2  0x33A
@@ -1600,6 +1628,10 @@
 #define METATILE_UrbanPlatform_TunnelEscalator_Tile3_Frame0  0x33C
 #define METATILE_UrbanPlatform_TunnelEscalator_Tile3_Frame1  0x33D
 #define METATILE_UrbanPlatform_TunnelEscalator_Tile3_Frame2  0x33E
+#define METATILE_UrbanPlatform_VendingMachine_Base_A         0x248
+#define METATILE_UrbanPlatform_VendingMachine_Base_B         0x249
+#define METATILE_UrbanPlatform_VendingMachine_Top_A          0x240
+#define METATILE_UrbanPlatform_VendingMachine_Top_B          0x241
 
 // gTileset_VermilionCity
 #define METATILE_VermilionCity_Door        0x29E

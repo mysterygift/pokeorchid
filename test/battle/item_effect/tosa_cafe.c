@@ -1,7 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
 
-// Snacks sold at the Pokemon Centre cafe (Pokemon Orchid).
+// Snacks from the Pokemon Centre cafe and the station vending machines (Pokemon Orchid).
 
 SINGLE_BATTLE_TEST("Steamed Bao heals a battler from any primary status")
 {
@@ -34,5 +34,18 @@ SINGLE_BATTLE_TEST("Kaya Toast restores 60 HP")
         TURN { USE_ITEM(player, ITEM_KAYA_TOAST, partyIndex: 0); }
     } SCENE {
         HP_BAR(player, damage: -60);
+    }
+}
+
+SINGLE_BATTLE_TEST("Green Tea restores 30 HP")
+{
+    GIVEN {
+        ASSUME(gItemsInfo[ITEM_GREEN_TEA].battleUsage == EFFECT_ITEM_RESTORE_HP);
+        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_GREEN_TEA, partyIndex: 0); }
+    } SCENE {
+        HP_BAR(player, damage: -30);
     }
 }

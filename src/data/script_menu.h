@@ -216,9 +216,10 @@ static const struct MenuAction MultichoiceList_Mechadoll5_Q3[] =
 
 static const struct MenuAction MultichoiceList_VendingMachine[] =
 {
-    {COMPOUND_STRING("FRESH WATER{CLEAR_TO 72}¥200")},
-    {COMPOUND_STRING("SODA POP{CLEAR_TO 72}¥300")},
-    {COMPOUND_STRING("LEMONADE{CLEAR_TO 72}¥350")},
+    // Sold by data/scripts/vending_machine.inc, which holds the same prices
+    {COMPOUND_STRING("Lemonade{CLEAR_TO 72}¥400")},
+    {COMPOUND_STRING("Fresh Water{CLEAR_TO 72}¥200")},
+    {COMPOUND_STRING("Green Tea{CLEAR_TO 72}¥200")},
     {gText_Exit},
 };
 

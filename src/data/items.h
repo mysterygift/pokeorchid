@@ -16165,6 +16165,28 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_KayaToast,
         .iconPalette = gItemIconPalette_KayaToast,
     },
+
+    // Sold in the station vending machines (data/scripts/vending_machine.inc)
+    [ITEM_GREEN_TEA] =
+    {
+        .name = ITEM_NAME("Green Tea"),
+        .pluralName = ITEM_PLURAL_NAME("Green Tea"),
+        .price = 200,
+        .holdEffectParam = 30,
+        .description = COMPOUND_STRING(
+            "Bottled green tea\n"
+            "that restores HP\n"
+            "by 30 points."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HEALTH_RECOVERY,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Medicine,
+        .battleUsage = EFFECT_ITEM_RESTORE_HP,
+        .effect = gItemEffect_GreenTea,
+        .flingPower = 30,
+        .iconPic = gItemIcon_GreenTea,
+        .iconPalette = gItemIconPalette_GreenTea,
+    },
 };
 
 #undef ITEM_NAME

@@ -705,6 +705,7 @@ EventScript_SetBrineyLocation_Route109::
 
 	.include "data/scripts/pkmn_center_nurse.inc"
 	.include "data/scripts/orchid_cafe.inc"
+	.include "data/scripts/vending_machine.inc"
 	.include "data/scripts/cynthia.inc"
 	.include "data/scripts/obtain_item.inc"
 	.include "data/scripts/record_mix.inc"

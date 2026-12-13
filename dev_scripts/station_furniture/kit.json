@@ -1,0 +1,28 @@
+{
+ "urban_interior": {
+  "tile_base": 224,
+  "tiles": 36
+ },
+ "urban_platform": {
+  "tile_base": 288,
+  "tiles": 36
+ },
+ "metatiles": {
+  "VendingMachine_Top_A": "0x240",
+  "VendingMachine_Top_B": "0x241",
+  "Bin_A": "0x242",
+  "MetalBench_L_A": "0x243",
+  "MetalBench_M_A": "0x244",
+  "MetalBench_R_A": "0x245",
+  "MetalSeat_FaceLeft_A": "0x246",
+  "MetalSeat_FaceRight_A": "0x247",
+  "VendingMachine_Base_A": "0x248",
+  "VendingMachine_Base_B": "0x249",
+  "Bin_B": "0x24A",
+  "MetalBench_L_B": "0x24B",
+  "MetalBench_M_B": "0x24C",
+  "MetalBench_R_B": "0x24D",
+  "MetalSeat_FaceLeft_B": "0x24E",
+  "MetalSeat_FaceRight_B": "0x24F"
+ }
+}
