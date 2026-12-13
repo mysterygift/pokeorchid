@@ -51,11 +51,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit                                                            # noqa: E402
 from kit import Metatile, LAYER_COVERED, LAYER_NORMAL, ROOT, OUT                    # noqa: E402
 import art_interior as A                                              # noqa: E402
+import art_depth                                                      # noqa: E402
 
 TS_DIR = os.path.join(ROOT, "data", "tilesets", "secondary", "cold_storage")
 
 
 def metatile_defs():
+    """the first version: ids, behaviours, layers and floors. art_depth.redraw() swaps in the 3/4-view pictures."""
     mb = kit.behaviours()
     defs = []
 
@@ -129,7 +131,7 @@ def metatile_defs():
     return defs
 
 
-DEFS = metatile_defs()
+DEFS = art_depth.redraw(metatile_defs())
 LABELS = [m.label for m in DEFS]
 ID = {lab: kit.SECONDARY_METATILE_BASE + i for i, lab in enumerate(LABELS)}
 
@@ -185,7 +187,7 @@ def sheet(packer, data, scale=3):
 
 def main(argv):
     assert len(set(LABELS)) == len(LABELS), "duplicate labels"
-    packer = kit.Packer(A.LEGENDS)
+    packer = kit.Packer(art_depth.LEGENDS)
     data, attrs = packer.pack(DEFS)
     write_tileset(packer, data, attrs)
     print(f"tiles: {packer.bank.new_count + 1} (incl. blank tile 0) / 512")
