@@ -14,10 +14,15 @@ mapscripts TosaPort_StationPlatform_MapScripts {
 // Railway Tunnels (VAR_RAILWAY_TUNNELS_STATE, see TosaPort_Station): the gatehouse guard
 // (LOCALID_PLATFORM_GUARD, by the down escalator to RailwayTunnels_B1F) is down here from the
 // escort (1) until he hands over the Rail Card (4). The trains don't run until then.
+// The waiting passengers (FLAG_TEMP_2) only turn up once the grunt and the officer have been beaten
+// in RailwayTunnels_B2F (3).
 
 script TosaPort_StationPlatform_OnTransition {
     if (var(VAR_RAILWAY_TUNNELS_STATE) == 0 || var(VAR_RAILWAY_TUNNELS_STATE) >= 4) {
         setflag(FLAG_TEMP_1)
+    }
+    if (var(VAR_RAILWAY_TUNNELS_STATE) < 3) {
+        setflag(FLAG_TEMP_2)
     }
     end
 }
