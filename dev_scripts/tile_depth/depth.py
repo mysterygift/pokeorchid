@@ -1,0 +1,127 @@
+"""Shared 3/4-view toolkit: turns flat front-elevation props into solids seen from above and in front.
+
+First used for the hawker centre (hawker_tileset/art_depth.py), then the Mart and Pokemon Centre
+(centre_mart/depth_pass.py). Nothing here knows about any one tileset: colours are always passed in.
+The method, step by step, is in .claude/skills/gen3-building-tiles/SKILL.md, "Depth pass".
+
+    sys.path.insert(0, ".../dev_scripts/tile_depth")
+    import depth
+    depth.extrude(art, x, y, depth.oval(12, 8), 3, [lit, main], [main, dark], edge, ink, lip=lit)
+
+`art` is anything with put(x, y, colour), px[y][x], w and h (hawker_tileset/kit.Art, centre_mart/mock.Art).
+A mask is a set of (x, y): the object's footprint as the camera sees it, i.e. its top face.
+"""
+from PIL import Image, ImageDraw, ImageFont
+
+DITHER = False                 # flat by default; use `with dithered():` around big plain tops only
+
+
+class dithered:
+    """with depth.dithered(): ... -> the ramps inside are checkered"""
+
+    def __enter__(self):
+        global DITHER
+        self.was, DITHER = DITHER, True
+
+    def __exit__(self, *_):
+        global DITHER
+        DITHER = self.was
+
+
+# ------------------------------------------------------------------ footprints
+def oval(w, h):
+    return {(x, y) for y in range(h) for x in range(w)
+            if ((2 * x + 1 - w) / w) ** 2 + ((2 * y + 1 - h) / h) ** 2 <= 1.0}
+
+
+def slab(w, h, r=1):
+    """rectangle with r px cut off each corner"""
+    return {(x, y) for y in range(h) for x in range(w) if min(x, w - 1 - x) + min(y, h - 1 - y) >= r}
+
+
+def ring(mask):
+    """the mask's outermost pixels"""
+    return {(x, y) for x, y in mask if any((x + i, y + j) not in mask for i, j in ((-1, 0), (1, 0), (0, -1), (0, 1)))}
+
+
+# ------------------------------------------------------------------ shading
+CUTS = {1: (), 2: (.62,), 3: (.3, .68), 4: (.2, .55, .8)}      # where a ramp of n colours changes
+
+
+def ramp(v, x, y, cols, cuts, soft=0.09):
+    """v (0 lit .. 1 dark) -> one of cols; with DITHER the steps between them are a checker, soft wide each way"""
+    soft = soft if DITHER else 0
+    if (x + y) % 2:
+        v += soft
+    else:
+        v -= soft
+    for c, cut in zip(cols, cuts):
+        if v < cut:
+            return c
+    return cols[-1]
+
+
+def extrude(a, ox, oy, mask, h, top, side, lit, dark, lip=None):
+    """Pull a footprint h px upwards. Covers y = oy .. oy + footprint depth + h - 1.
+    top: colours lit to dark (or f(x, y)); side: the same, left to right; lit / dark: outline, top-left / the rest;
+    lip: the front edge of the top face, where it turns over"""
+    w, d = max(x for x, _ in mask) + 1, max(y for _, y in mask) + 1
+    soft = 0.09 if w >= 10 else 0                                                # small things stay flat
+    body = {(x, y + k) for x, y in mask for k in range(h + 1)}
+    for x, y in sorted(body):
+        out = [n for n in ((-1, 0), (0, -1), (1, 0), (0, 1)) if (x + n[0], y + n[1]) not in body]
+        if out:
+            c = dark if (1, 0) in out or (0, 1) in out else lit
+        elif (x, y) in mask:
+            if lip and (x, y + 1) not in mask:
+                c = lip
+            elif callable(top):
+                c = top(x, y)
+            else:
+                c = ramp(0.5 * (x + .5) / w + 0.5 * (y + .5) / d, x, y, top, CUTS[len(top)], soft)
+        else:
+            c = ramp((x + .5) / w, x, y, side, CUTS[len(side)], soft)
+        a.put(ox + x, oy + y, c)
+    return a
+
+
+def darken(a, ox, oy, mask, darker):
+    """one step darker under mask, on the ground's own art. darker: {colour: the same ground in shade}"""
+    for x, y in mask:
+        if 0 <= ox + x < a.w and 0 <= oy + y < a.h:
+            a.px[oy + y][ox + x] = darker.get(a.px[oy + y][ox + x], a.px[oy + y][ox + x])
+    return a
+
+
+def ground_shadow(x0, y0, x1, y1, reach=3):
+    """cells shaded by a solid whose base covers x0..x1, y0..y1: a strip to the right and below, corners clipped.
+    Call darken() once with the union: darkening twice goes two steps."""
+    cells = {(x, y) for x in range(x0 + 1, x1 + reach + 1) for y in range(y0 + reach, y1 + reach + 1)}
+    return cells - {(x0 + 1, y1 + reach), (x1 + reach, y0 + reach), (x1 + reach, y1 + reach)}
+
+
+# ------------------------------------------------------------------ before / after sheets
+def sheet(title, sub, cells, scale, names=("BEFORE", "AFTER")):
+    """cells: [(caption, [1x image per name])] -> one labelled comparison image"""
+    bg, fg, dim, gap, head, cap = (32, 32, 44), (232, 232, 232), (160, 160, 176), 14, 64, 22
+
+    def font(n):
+        return ImageFont.load_default(size=n)
+    cw = [max(r[1][i].width for r in cells) * scale for i in range(len(names))]
+    h = head + 26 + sum(max(i.height for i in r[1]) * scale + cap + gap for r in cells)
+    im = Image.new("RGB", (sum(cw) + (len(names) + 1) * gap, h), bg)
+    d = ImageDraw.Draw(im)
+    d.text((gap, 8), title, fill=fg, font=font(24)), d.text((gap, 38), sub, fill=dim, font=font(14))
+    y = head
+    for i in range(len(names)):
+        d.text((gap + sum(cw[:i]) + gap * i, y), names[i], fill=(248, 216, 120), font=font(16))
+    y += 26
+    for caption, ims in cells:
+        if caption:
+            d.text((gap, y), caption, fill=fg, font=font(14))
+        y += cap
+        for i, one in enumerate(ims):
+            im.paste(one.convert("RGB").resize((one.width * scale, one.height * scale), Image.NEAREST),
+                     (gap + sum(cw[:i]) + gap * i, y))
+        y += max(i.height for i in ims) * scale + gap
+    return im

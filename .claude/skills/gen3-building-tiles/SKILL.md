@@ -1,6 +1,6 @@
 ---
 name: gen3-building-tiles
-description: House rules and workflow for designing, mocking up and installing new building / structure tiles (exteriors, gatehouses, decks, signs) into this game's Gen 3 tilesets (gTileset_General, gTileset_TosaPort). Use before drawing any new metatile art, picking colours or outlines, sizing doors and windows, adding a building to a map, or packing tiles into a tileset.
+description: House rules and workflow for designing, mocking up and installing new building / structure tiles (exteriors, gatehouses, decks, signs) into this game's Gen 3 tilesets (gTileset_General, gTileset_TosaPort). Also covers the depth pass: redrawing flat interior props, furniture and counters (hawker centre, Mart, Pokémon Centre) in 3/4 perspective with shading. Use before drawing or re-shading any metatile art, picking colours or outlines, sizing doors and windows, adding a building to a map, or packing tiles into a tileset.
 ---
 
 # Building tiles for this game (Gen 3 / pokeemerald)
@@ -31,7 +31,8 @@ building or structure.
 **Palette**
 - Use only colours already in the target palette. When matching a reference building, use
   *exactly* its colours (colour-lock check: 0 pixels outside the reference's set).
-- No dithering, and no fussy shading on windows. Flat colours, plus one glint.
+- No dithering on buildings or small props, and no fussy shading on windows. Flat colours, plus one glint.
+  Big plain tops (tables) may be dithered, if the owner picks it from a mockup.
 - Each 8x8 tile can use only one 16-colour palette; index 0 is transparent.
 
 **Outlines and shading**
@@ -52,6 +53,43 @@ building or structure.
 - Frame a sign by building the door frame up around it, centred over the door.
 - Use public-transport motifs (rail lines, stop ticks) rather than decorative bubbles. Use roof
   details (vents) sparingly: two, not a row.
+
+## Depth pass (perspective and shading for props)
+
+The repeatable process for "this looks flat, give it the hawker centre treatment". Toolkit:
+`dev_scripts/tile_depth/depth.py`. It knows nothing about any tileset; import it, never copy it, and add new general
+helpers there.
+
+**The fault it fixes:** props drawn as a front elevation (a box with a 1-4 px top, goods pasted on the front, one
+dark outline all round, flat fills). In 3/4 view you see the whole top face *and* the front.
+
+**For each prop:**
+1. Keep the footprint, cell, collision, behaviour and layer type. Only the pixels change.
+2. Draw the top face first, in full: `oval()` for round things, `slab()` for boxes. Guide heights in a 16 px cell: stool
+   8 px top over a 2-4 px side, round table 11 over 3, counter or bench 8-10 over 5-6. Tall cabinets: 5-8 px of top.
+3. `extrude()` it upwards: side below the top, lit left to dark right, with a light `lip` where the top turns over.
+4. Outline: mid-tone along the top and left, ink only right and bottom (`lit`, `dark`). Coloured things take a darker shade of
+   their own colour.
+5. Openings (shelves, coolers, ovens) are set back: a dark strip under the plank above, then the back panel, then 2 px of
+   shelf seen from above, then its white edge. Goods stand on the shelf, so they overlap that strip.
+6. Goods: two or three tones each (lit left, main, dark right and bottom). Lids and rims are ovals you look down into.
+7. Things on tops cast a 1-2 px shadow on the top. Solids shade the floor right and down by 2-3 px: union every
+   `ground_shadow()` and call `darken()` once, in the floor's own shade colours.
+8. Wall-mounted signs, menus and posters may stay flat; give them a lit frame and a 1-2 px wall shadow at most.
+9. Flat shading by default. Dither (`with depth.dithered():`) only big plain tops, and show flat against dithered.
+10. Leave alone: anything the owner supplied or already approved, floors, vanilla pieces.
+
+**Palettes:** shading needs a dark partner for every bright. If the set has spare slots (6-12), split the goods over more
+palettes by shelf or door, on 8 px lines. If it doesn't, use neighbouring colours already there (brown as dark orange).
+
+**Workflow:** draw in a separate `*_depth.py`; leave the first version in place. Compare with `depth.sheet()`, both sides
+rendered from packed tiles. Get an OK, then install. Before installing, check the old art script still
+reproduces the files on disk (the owner edits art in place); if not, edit the room as it stands.
+
+**Worked examples**
+- `dev_scripts/hawker_tileset/art_depth.py`: redraw by metatile label, ids fixed (furniture, pots, plates, stalls).
+- `dev_scripts/centre_mart/mart_depth.py`: whole room repainted (shelves, coolers, freezer, till, cash machine).
+- `dev_scripts/centre_mart/centre_depth.py` + `install_depth.py`: single pieces lifted off the installed room and replaced.
 
 ## Tileset facts
 
@@ -129,6 +167,8 @@ building or structure.
 
 ## Tools in this repo
 
+- `dev_scripts/tile_depth/depth.py`: shared 3/4-view toolkit (footprints, `extrude`, shadows, before/after `sheet`). See
+  "Depth pass".
 - `dev_scripts/station_gatehouse/`:
   - `mockups*.py`: drawing code and sheets for each round. Helpers include `Art`, `check()`
     (tiles, palettes, clashes), `gw_building()` (the gateway's building grammar) and `Scheme`
