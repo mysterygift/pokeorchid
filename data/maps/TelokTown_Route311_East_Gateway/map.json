@@ -2,7 +2,7 @@
   "id": "MAP_TELOK_TOWN_ROUTE311_EAST_GATEWAY",
   "name": "TelokTown_Route311_East_Gateway",
   "layout": "LAYOUT_GATEWAY_EAST_WEST",
-  "music": "MUS_OLDALE",
+  "music": "MUS_GATE",
   "region_map_section": "MAPSEC_ROUTE_311",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

@@ -239,3 +239,4 @@
 .include "sound/voicegroups/mus_dp_route228v2.inc"
 .include "sound/voicegroups/mus_dp_hearthomev2.inc"
 .include "sound/voicegroups/mus_dp_lake_cavernv2.inc"
+.include "sound/voicegroups/mus_gate.inc"

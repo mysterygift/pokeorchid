@@ -598,6 +598,7 @@ gSongTable::
 	song mus_bw_cheren, MUSIC_PLAYER_BGM, 0
 	song mus_bw_white_treehollow, MUSIC_PLAYER_BGM, 0
 	song mus_bw_entralink, MUSIC_PLAYER_BGM, 0
+	song mus_gate, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2
