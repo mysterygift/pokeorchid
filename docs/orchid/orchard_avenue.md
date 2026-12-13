@@ -4,13 +4,14 @@ A shopping strip in the Changu Airport terminal that the player runs for Lee Com
 (Black 2 / White 2). The player decides which shops open, listens to what shoppers like and dislike, adjusts the shops
 to suit, and takes a share of the money.
 
-Status: **phase 1 is in the game** (13 December 2026): the hall, Lee's scene, and the first two shops. Nothing is for
-sale yet. Join Avenue's rules are from [Serebii](https://www.serebii.net/black2white2/joinavenue.shtml).
+Status: **all six phases are in the game** (13 December 2026), from Lee's offer to level 60. Join Avenue's rules are from
+[Serebii](https://www.serebii.net/black2white2/joinavenue.shtml).
 
 ![In the game: Lee's scene, opening night, the hall with two and eight shops, the entrance](orchard_avenue_ingame.png)
 
 To try it: debug menu, Scripts, **Orchard Avenue: new** (gives Larry's badge and resets the avenue) or **Orchard Avenue:
-full** (one of every shop), then go through the terminal door in Changu Airport.
+full** (one of every shop), then go through the terminal door in Changu Airport. **Orchard Avenue: next day** brings
+takings, fresh stock and new shoppers without waiting three hours, and **Orchard Avenue: +1 level** does what it says.
 
 ## Decided
 
@@ -30,7 +31,7 @@ Yes. The one thing that is full is the airport tileset, so the avenue gets its o
 | EWRAM | 225 KiB of 256 | 30 KiB | under 1 KiB |
 | SaveBlock3 | 312 of 1,624 bytes | 1,312 bytes | 104 bytes |
 | `gTileset_ChanguAirport` | 512 of 512 tiles | **none** | a separate tileset |
-| `gTileset_OrchardAvenue` (new) | 354 of 512 tiles, 224 of 512 metatiles | 158 tiles, 288 metatiles | room for the departures board |
+| `gTileset_OrchardAvenue` (new) | 374 of 512 tiles, 230 of 512 metatiles | 138 tiles, 282 metatiles | all done |
 | Objects active at once | limit 16 | | 16 at the very worst, about 10 in practice |
 | Dynamic sprite vars (`VAR_OBJ_GFX_ID_*`) | 16 per map | 16 | 12 (8 owners, 4 shoppers) |
 
@@ -41,18 +42,20 @@ Yes. The one thing that is full is the airport tileset, so the avenue gets its o
 
 ## Place
 
-- **Entrance:** the building with the "CHANGU AIRPORT TERMINAL, closed for refurbishment" sign. Its door tile at
-  (15, 11) is already walkable and has no warp, so it needs no exterior art. The airport's move to its own tileset kept
-  the same blocks, so the position still holds.
+- **Entrance:** the teal flat-roofed terminal in Changu Airport, at (8, 11) to (16, 15), with its sliding door at
+  (12, 15).
 - **Before Larry's badge:** a Construction Worker stands on the doorstep. Afterwards he's gone, and the sign and the
   port worker's line about refurbishment change to match.
 - **New map:** `ChanguAirport_OrchardAvenue`, 35 wide and 13 tall, `MAP_TYPE_INDOOR`, region map section
   `MAPSEC_CHANGU_AIRPORT`.
 - **Layout:** one row of eight stalls along the back wall, so every shop front faces the player. Join Avenue's
   two-sided street would show half the shops from behind.
-- **Exterior:** still the Cold Storage warehouse, snowflake signs included. Mockups to replace it are in
-  `dev_scripts/orchard_avenue/terminal.py`: [colourways](orchard_terminal_colours.png),
-  [new designs](orchard_terminal_designs.png) and [every combination](orchard_terminal_matrix.png). None is installed.
+- **Exterior:** drawn by `dev_scripts/orchard_avenue/terminal.py` and put into the airport tileset by
+  `install_terminal.py`, which `dev_scripts/airport_tileset/build.py` runs too. It replaced the Cold Storage warehouse.
+  The other mockups: [colourways](orchard_terminal_colours.png), [new designs](orchard_terminal_designs.png) and
+  [every combination](orchard_terminal_matrix.png).
+- **Sign outside:** shows the avenue's name and greeting, whatever the player has made them.
+- **Arrivals board:** stands between the tables on the left and says which flights are in.
 - **If the terminal gets its own interior later**, move the warp there. Nothing else depends on it.
 
 ## Opening scene
@@ -76,8 +79,9 @@ Lee's lines, as they are in the game (edit them in `data/maps/ChanguAirport_Orch
 > Eight empty units, and planes full of people with nothing to do but spend. How would you like to run it,
 > {PLAYER}?
 
-From phase 3, Lee is the manager's desk, standing by the entrance. Talking to him gives: **Collect takings, Shops, What's
-the word?, Heal my Pokémon** (from level 10) and **Rename the avenue** (from level 10).
+After that, Lee is the manager's desk, standing by the entrance. Talking to him first hands over anything he owes the
+player for new levels, then gives: **Collect takings, Shops, What's the word?, Heal my Pokémon** (from level 10) and
+**Name and greeting** (from level 10).
 
 ## Rules
 
@@ -94,9 +98,9 @@ in-game clock runs a full day every 3 real hours. So the numbers are shorter tha
 | Daily limits | per item, 24 hours | per item, one in-game day |
 | Income | none | daily takings |
 
-Going at full pace, all eight shops reach rank 8 in about 84 hours of play and the avenue reaches level 60 in about 87.
-The first draft took 36 hours and the original's visits per rank would take 216. One favoured shop can max in four
-in-game days (12 hours). Every number here lives in one table.
+In a simulation of the rules, a player who listens reaches level 60 in about 29 in-game days (87 hours of play), and has
+all eight shops at rank 8 after about 36 (109 hours). One who never touches the prices takes 33 and 53 days. Every
+number here lives in `src/data/orchard_avenue.h`.
 
 ### Shoppers
 
@@ -121,20 +125,25 @@ The other half have **been shopping** and say what they thought:
 | They say | It means | What the player can do |
 |---|---|---|
 | They loved a shop | It's in demand and fairly priced: +100 popularity, +1 visit | Leave it alone, or raise prices |
+| It's dear but worth it | In demand at high prices: +50 popularity | Enjoy the money, or cut prices for visits |
+| What a bargain! | Low prices: +60 popularity, +1 visit | Leave it alone |
+| It was nice | Nothing wrong; they mention something in demand | Think about opening that |
 | It's too dear | Prices are high and the shop isn't in demand | Lower its prices |
-| Nobody goes there any more | That type is quiet at the moment | Cut prices, or change the shop |
+| Nobody goes there | That type is quiet at the moment | Cut prices, or change the shop |
 | There's nothing on the shelves | Low rank for the avenue's level | Send more people there |
 | Two of the same? | Duplicate shops, neither in demand | Change one |
 
 - **Every comment is true.** It's worked out from the shop's real state, never picked at random. Otherwise listening
   would be pointless.
+- **Every other comment is worth +20**, so nobody is a waste of time.
+- **Shoppers favour shops that can still go up a rank.** Otherwise the last few shops take for ever.
 - **Only the first ten useful chats each in-game day count** towards popularity and visits. New shoppers on every entry
   would otherwise let the player farm points by walking in and out. Further shoppers still talk and still give advice.
 
 ### Trends
 
 Every three in-game days, two shop types are in demand and one is quiet. Shoppers' comments reveal it, and so does the
-departures board: each trend belongs to where that week's flights come from. A planeload from Kalos wants the Salon and
+arrivals board: each trend belongs to where that week's flights come from. A planeload from Kalos wants the Salon and
 the Café. "What's the word?" at the desk repeats what the player has already heard.
 
 ### Running the shops
@@ -177,7 +186,7 @@ Going from level L to L+1 costs 200 + 10 × (L − 1) points: 28,910 in total.
 | 1 | Two plots |
 | 3, 5, 8, 12, 16, 20 | One more plot each |
 | 10 | Four shoppers at a time; Lee heals your party; rename the avenue and pick its greeting |
-| 15 | Gym Leaders and other known faces visit, worth +500 each |
+| 15 | Gym Leaders visit: one new crowd in four has one, until the player has met one that day. Worth +500 |
 | 25 | Nursery becomes available (also needs `FLAG_SYS_GAME_CLEAR`) |
 | 30 | 10% off everything for the player |
 | 60 | Comet Shard, and Lee hands over the avenue for good |
@@ -188,20 +197,23 @@ one triggers it again, as in the original.
 
 ### Shops
 
-Stock per rank goes in a data table, with something new at most ranks. Each stock line can be bought once
-per in-game day unless noted.
+Each line of stock or service can be bought once per in-game day, in any amount up to its limit, and then shows SOLD OUT.
+The full lists by rank are in `src/data/orchard_avenue.h`.
 
-| Shop | Sells | Built on |
+| Shop | Sells | Grows with rank |
 |---|---|---|
-| Raffle | One free draw a day; better odds by rank. Master Ball top prize **once per save**, then Rare Candy | new, small |
-| Salon | Friendship treatments; lowering a chosen EV | party picker + new C helper |
-| Dojo | EV training; Exp. Candies instead of direct levels | party picker + new C helper |
-| Market | Healing, Repels, battle items; cheaper than the Mart by rank | existing shop screen |
-| Florist | Berries and mulch | existing shop screen |
-| Antiques | Mystery boxes: relics, fossils, evolution stones | menu + loot tables |
-| Café | Friendship and EV meals, plus kopi, bao and kaya toast | party picker + shop screen |
-| Nursery | Takes steps off an Egg in the party | party picker + new C helper |
+| Raffle | One free draw a day | Odds of the top three prizes go from 12% to 40%. The first prize is a Master Ball **once per save**, then Rare Candies |
+| Salon | Friendship (+10 to +80) and lowering one EV | 10 to 252 EVs a time; clearing them all at rank 8 |
+| Dojo | Training for one stat; Exp. Candies | 8 to 52 EVs at ¥100 each; XS to XL candies |
+| Market | Healing, Repels, X items | Potions to Max Elixirs, 3% cheaper than the Mart per rank |
+| Florist | Berries and mulch | Oran to the EV-lowering Berries and Amaze Mulch |
+| Antiques | Mystery boxes | Four boxes, ¥1,000 to ¥25,000: evolution stones, fossils, relics, nuggets |
+| Café | Meals: HP, +4 of one EV and friendship; kopi, kaya toast, bao, Moomoo Milk to go | Six meals, then nasi padang for everything at once |
+| Nursery | Warmth for an Egg in the party | 4 to 30 Egg cycles off |
 
+- **Nothing is charged for a service that would do nothing**, and Eggs are turned away everywhere but the Nursery.
+- **Reloading doesn't change luck.** The day's raffle prize and boxes are settled for the whole day.
+- **One raffle draw a day**, however many Raffles are open.
 - **Exp. Candies, not levels:** learning moves and evolving are already handled when the player uses a candy.
   Raising levels from a script would mean redoing both.
 - **Master Ball cap:** with 3-hour days, a daily free draw is far more generous than in the original.
@@ -218,7 +230,7 @@ again after that tileset changes. `--paint-layout` also rewrites the map's block
 | Other six signs | **Done:** `dev_scripts/orchard_avenue/signs.png`, cut by `signs.py` |
 | Six shops' counter goods | Each sign's icon, with bottles, tins, a tub, a chest or a nest beside it |
 | Shuttered plot | The Cold Storage's roller door, recoloured, closed onto the steel counter |
-| Departures board, seats | Station and airport tiles, recoloured to existing palettes |
+| Arrivals board | The station's departure board, made longer and stood on two posts, in the hall's palette |
 | Lee, owners, shoppers | Existing overworld sprites |
 
 The six icons are sampled down from existing ones, with no redrawing. Each sign now has its own colour:
@@ -258,7 +270,7 @@ the first two:
 |---|---|
 | `src/orchard_avenue.c`, `include/orchard_avenue.h` | State, shoppers, opinions, trends, takings, ranks, shop effects |
 | `include/constants/orchard_avenue.h` | Shop types, comments, limits (shared with scripts) |
-| `src/data/orchard_avenue.h` (from phase 2) | Every tunable table: stock, prices, levels, trends, shoppers, loot |
+| `src/data/orchard_avenue.h` | Every tunable table: stock, prices, levels, trends, shoppers, loot |
 | `data/maps/ChanguAirport_OrchardAvenue/scripts.pory` | Lee's scene, dialogue and menus |
 | `test/orchard_avenue.c` | Unit tests, in the style of `test/orchid_facilities.c` |
 
@@ -289,12 +301,13 @@ struct OrchardAvenue           // 104 bytes, at the end of SaveBlock3
     u8 greeting;
     u8 trend;                  // index into the trend table
     u8 heard;                  // what "What's the word?" may repeat
-    u8 unused[6];
+    u8 rewarded;               // last level Lee has paid out for
+    u8 unused[5];
     struct OrchardShop shops[8];
 };
 ```
 
-Changes to existing code:
+Changes to existing code, all in:
 
 - **`src/shop.c`:** `SeviiShopPrice` can only multiply prices by whole numbers, so add a percentage there, with the
   half-price floor. `OrchidShop_GetPriceString` already prints SOLD OUT; extend its test to the avenue's sold-out
@@ -317,23 +330,24 @@ Each phase ends with something playable.
 | # | Phase | Size | Done when |
 |---|---|---|---|
 | 1 ✓ | **The place and Lee:** tileset, signs, map, warp, shutters, opening scene, picking two shops | M | You can enter after Larry's badge, accept the offer, and see the two shops you picked |
-| 2 | **Shoppers:** new set per visit and per day, requests, opinions, trends, points, ranks, levels | L | Comments always match the shops' real state, and adjusting a shop changes them |
-| 3 | **Managing and money:** opening, changing, pricing, takings, Lee's bonuses | M | Takings arrive each in-game day and match the formula |
-| 4 | **Simple shops:** Market, Florist, Raffle; discounts, sold-out lines, daily reset | M | Stock grows with rank and comes back the next in-game day |
-| 5 | **Pokémon shops:** Salon, Dojo, Café, Antiques, Nursery | M | Every effect works on a real party, Eggs and full EVs included |
-| 6 | **Extras and polish:** naming, known faces, half-price week, counter displays, balance pass | M | It plays from Lee's offer to level 60 without the debug menu |
+| 2 ✓ | **Shoppers:** new set per visit and per day, requests, opinions, trends, points, ranks, levels | L | Comments always match the shops' real state, and adjusting a shop changes them |
+| 3 ✓ | **Managing and money:** opening, changing, pricing, takings, Lee's bonuses | M | Takings arrive each in-game day and match the formula |
+| 4 ✓ | **Simple shops:** Market, Florist, Raffle; discounts, sold-out lines, daily reset | M | Stock grows with rank and comes back the next in-game day |
+| 5 ✓ | **Pokémon shops:** Salon, Dojo, Café, Antiques, Nursery | M | Every effect works on a real party, Eggs and full EVs included |
+| 6 ✓ | **Extras and polish:** naming, known faces, half-price week, counter displays, balance pass | M | It plays from Lee's offer to level 60 without the debug menu |
 
 Phase 1 was checked with eight unit tests and a play-through in mGBA: the worker before the badge, refusing and
 accepting, choosing the same shop twice, two and eight shops, leaving and coming back, and loading a save made inside.
 
-**Testing:** unit tests for points, ranks, opinions, trends, takings, the resale rule, daily reset and save size. Then a
-headless mGBA run per phase (`dev_scripts/mgba_headless`): load an existing save, enter, talk to everyone, save, reload,
-and check nothing changed.
+Phases 2 to 6 were checked with 25 unit tests (`make check TESTS="Orchard Avenue"`) covering points, ranks, opinions,
+trends, takings, the resale rule, services, the raffle, daily resets and rewards, and a play-through in mGBA: Lee's menus,
+shoppers, opening and changing shops, a visit to every shop, midnight while inside, the sale week and the level 60
+rewards.
 
 ## Left out for now
 
 - **Link visitors.** Generated shoppers cover it. Record mixing could carry avenues between players later.
 - **The parade.** Too many objects for the 16 limit.
 - **Ceiling colours, record-keeping desks, box sorting.** Little value for the work, and the PC already sorts boxes.
-- **Shoppers walking all the way to the shop.** At first they thank you and leave. Add the walk in phase 6 if it feels
+- **Shoppers walking all the way to the shop.** They thank you and stay put. Add the walk if it feels
   flat.

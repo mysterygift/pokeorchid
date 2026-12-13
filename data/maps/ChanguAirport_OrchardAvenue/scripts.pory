@@ -1,10 +1,14 @@
 // Orchard Avenue: the shopping strip the player runs for Lee Commerce (docs/orchid/orchard_avenue.md).
-// The rules are in src/orchard_avenue.c, the stalls in dev_scripts/orchard_avenue/build.py.
-// VAR_TEMP_1 = 1 starts Lee's opening scene.
+// The rules are in src/orchard_avenue.c, the numbers in src/data/orchard_avenue.h and the stalls in
+// dev_scripts/orchard_avenue/build.py.
+// VAR_TEMP_1 = 1 starts Lee's opening scene, VAR_TEMP_2 = 1 (set at midnight) brings in new shoppers.
+// VAR_TEMP_3 = 1 keeps the menu being shown going, VAR_TEMP_4 and VAR_TEMP_5 are scratch.
 
 mapscripts ChanguAirport_OrchardAvenue_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_TEMP_2, 0)
         callnative(OrchardAvenue_SetUpOwners)
+        callnative(OrchardAvenue_NewCrowd)
         callnative(OrchardAvenue_GetState)
         if (var(VAR_RESULT) == ORCHARD_STATE_NEW) {
             setvar(VAR_TEMP_1, 1)
@@ -17,6 +21,7 @@ mapscripts ChanguAirport_OrchardAvenue_MapScripts {
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_TEMP_1, 1: ChanguAirport_OrchardAvenue_EventScript_MeetLee
+        VAR_TEMP_2, 1: ChanguAirport_OrchardAvenue_EventScript_NewFlight
     ]
 }
 
@@ -70,11 +75,12 @@ script ChanguAirport_OrchardAvenue_EventScript_Lee {
     faceplayer
     callnative(OrchardAvenue_GetState)
     if (var(VAR_RESULT) == ORCHARD_STATE_OPEN) {
-        msgbox(format("Your shopkeepers are still unpacking. Give them a little while.\pThen the customers will find us. They always do."))
+        call(ChanguAirport_OrchardAvenue_EventScript_LeeRewards)
+        call(ChanguAirport_OrchardAvenue_EventScript_LeeMenu)
         release
         end
     }
-    msgbox(format("Eight empty units, {PLAYER}, and the offer still stands. Will you run the place for me?"), MSGBOX_YESNO)
+    msgbox(format("Eight empty units, {PLAYER}, and the offer still stands.\pWill you run the place for me?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {
         msgbox(format("No rush. They've been empty this long."))
         release
@@ -110,6 +116,8 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_OpenFirstShops {
     callnative(OrchardAvenue_OpenShop)
     addobject(VAR_0x8005)
     callnative(OrchardAvenue_DrawShops)
+    callnative(OrchardAvenue_NewCrowd)
+    call(ChanguAirport_OrchardAvenue_EventScript_AddShoppers)
     special(DrawWholeMapView)
     playse(SE_TRUCK_DOOR)
     delay(48)
@@ -121,7 +129,7 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_OpenFirstShops {
     waitfanfare
     waitmessage
     waitbuttonpress
-    msgbox(format("Just look at that! Now, the secret to shops is listening.\pPeople will always tell you what they want, and what they don't."))
+    msgbox(format("Just look at that! And here come the first customers.\pThe secret to shops is listening.\pPeople will always tell you what they want, and what they don't."))
     msgbox(format("I'll be down by the entrance if you need me. It's all yours, {PLAYER}!"))
     closemessage
     return
@@ -156,31 +164,742 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_PickShop {
     return
 }
 
+// Everything Lee owes the player for the levels the avenue has reached: something every fifth, and a bonus every tenth
+script(local) ChanguAirport_OrchardAvenue_EventScript_LeeRewards {
+    callnative(OrchardAvenue_GetReward)
+    while (var(VAR_RESULT) != 0) {
+        copyvar(VAR_TEMP_4, VAR_RESULT)
+        switch (var(VAR_TEMP_4)) {
+            case 10:
+                msgbox(format("Level 10, {PLAYER}! The airport's noticed, too.\pThey're sending us more flights."))
+                msgbox(format("And here's a secret. I used to be a Nurse's assistant.\pIf your Pokémon need a rest, just ask."))
+                msgbox(format("It's about time this place had a name of your own, as well."))
+            case 15:
+                msgbox(format("Level 15! Word's got round the Gyms.\pDon't be surprised if a Leader or two drops in."))
+            case 25:
+                msgbox(format("Level 25! I know someone who'd love to run a Nursery here.\pShe only works for Champions, mind you."))
+            case 30:
+                msgbox(format("Level 30! The shopkeepers have had a word with me.\pFrom now on, it's ten per cent off for the boss. That's you!"))
+            case 60:
+                msgbox(format("{PLAYER}. Come here a moment."))
+                msgbox(format("When I had that market stall, I kept back one thing I'd never sell.\pI think you've earned it."))
+            default:
+                msgbox(format("The avenue's really coming along, {PLAYER}!\pHere, a little something from me."))
+        }
+        giveitem(VAR_0x8005)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("I'll hold on to it for you. Come back when your Bag's lighter."))
+            return
+        }
+        callnative(OrchardAvenue_GetReward)
+        if (var(VAR_0x8006) == TRUE) {
+            msgbox(format("There's a bonus as well. I've put ¥{STR_VAR_1} in with your takings."))
+        }
+        callnative(OrchardAvenue_TakeReward)
+        if (var(VAR_TEMP_4) == 60) {
+            msgbox(format("I said I was looking for a protégé. I was wrong.\pI was looking for someone better than me."))
+            msgbox(format("Orchard Avenue's yours now, for good.\pI'll stay on to count the money, if you'll have me!"))
+        }
+        callnative(OrchardAvenue_GetReward)
+    }
+    return
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_LeeMenu {
+    setvar(VAR_TEMP_3, 1)
+    while (var(VAR_TEMP_3) == 1) {
+        message(format("What can I do for you, {PLAYER}?"))
+        waitmessage
+        callnative(OrchardAvenue_PushLeeMenu)
+        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+        switch (var(VAR_RESULT)) {
+            case 0:
+                call(ChanguAirport_OrchardAvenue_EventScript_Takings)
+            case 1:
+                call(ChanguAirport_OrchardAvenue_EventScript_Shops)
+            case 2:
+                call(ChanguAirport_OrchardAvenue_EventScript_Word)
+            case 3:
+                msgbox(format("Of course! Sit them down here a moment."))
+                closemessage
+                fadescreen(FADE_TO_BLACK)
+                special(HealPlayerParty)
+                playfanfare(MUS_HEAL)
+                waitfanfare
+                fadescreen(FADE_FROM_BLACK)
+                msgbox(format("There we are. Good as new!"))
+            case 4:
+                call(ChanguAirport_OrchardAvenue_EventScript_NameAndGreeting)
+            default:
+                setvar(VAR_TEMP_3, 0)
+        }
+    }
+    msgbox(format("Keep listening to those customers!"))
+    return
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_Takings {
+    callnative(OrchardAvenue_CollectTakings)
+    if (var(VAR_RESULT) == FALSE) {
+        if (var(VAR_0x8004) == TRUE) {
+            msgbox(format("You can't carry any more money! I'll look after it until you can."))
+        } else {
+            msgbox(format("Nothing in the till yet. The shops settle up at midnight."))
+        }
+        return
+    }
+    playse(SE_SHOP)
+    msgbox(format("Here are your takings.\p{PLAYER} received ¥{STR_VAR_1}!"))
+    if (var(VAR_0x8004) == TRUE) {
+        msgbox(format("That's all you can carry. I'll look after the rest."))
+    }
+    return
+}
+
+// How the avenue's doing, and what the player has found out about this week's trend
+script(local) ChanguAirport_OrchardAvenue_EventScript_Word {
+    callnative(OrchardAvenue_GetStatus)
+    if (var(VAR_0x8004) == ORCHARD_MAX_LEVEL) {
+        msgbox(format("The avenue's at level {STR_VAR_1}. You can't do better than that!"))
+    } else {
+        msgbox(format("The avenue's at level {STR_VAR_1}.\pPopularity until the next level: {STR_VAR_2}."))
+    }
+    if (var(VAR_0x8005) == TRUE) {
+        msgbox(format("You've had a word with plenty of people today.\pGive the gossip until tomorrow to get round."))
+    }
+    if (var(VAR_0x8006) != 0) {
+        buffernumberstring(STR_VAR_1, VAR_0x8006)
+        msgbox(format("It's half price everywhere! Days left: {STR_VAR_1}."))
+    }
+    callnative(OrchardAvenue_GetTrend)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("As for what people want this week, I haven't heard a thing.\pHave you read the arrivals board?"))
+        return
+    }
+    copyvar(VAR_TEMP_4, VAR_RESULT)
+    switch (var(VAR_TEMP_4)) {
+        case 1:
+        case 5:
+            msgbox(format("What people want this week:\n{STR_VAR_1}."))
+        case 2:
+        case 6:
+            msgbox(format("What people want this week:\n{STR_VAR_2}."))
+        case 3:
+        case 7:
+            msgbox(format("What people want this week:\n{STR_VAR_1} and {STR_VAR_2}."))
+    }
+    if (var(VAR_TEMP_4) >= ORCHARD_HEARD_QUIET) {
+        msgbox(format("And what nobody's bothered about:\n{STR_VAR_3}."))
+    }
+    return
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_NameAndGreeting {
+    callnative(OrchardAvenue_BufferName)
+    msgbox(format("The sign outside says this:\p{STR_VAR_1}\n{STR_VAR_2}"))
+    msgbox(format("Would you like to change the name?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        fadescreen(FADE_TO_BLACK)
+        callnative(OrchardAvenue_EnterName)
+        waitstate
+        callnative(OrchardAvenue_BufferName)
+        msgbox(format("{STR_VAR_1}! Now that's a name with some weight to it."))
+    }
+    message(format("And how should the shopkeepers greet people?"))
+    waitmessage
+    callnative(OrchardAvenue_PushGreetings)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) != MULTI_B_PRESSED) {
+        callnative(OrchardAvenue_SetGreeting)
+        msgbox(format("I'll pass that on."))
+    }
+    return
+}
+
+// ---- Managing the shops ----
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_Shops {
+    message(format("Which shop would you like to talk about?"))
+    waitmessage
+    callnative(OrchardAvenue_PushShops)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    switch (var(VAR_RESULT)) {
+        case MULTI_B_PRESSED:
+            return
+        case ORCHARD_MENU_OPEN_SHOP:
+            call(ChanguAirport_OrchardAvenue_EventScript_OpenAnother)
+            return
+    }
+    copyvar(VAR_0x8005, VAR_RESULT)
+    callnative(OrchardAvenue_GetShopInfo)
+    copyvar(VAR_TEMP_4, VAR_RESULT)
+    if (var(VAR_0x8006) == ORCHARD_MAX_SHOP_RANK) {
+        msgbox(format("The {STR_VAR_1}? It's at the top rank!"))
+    } else {
+        msgbox(format("The {STR_VAR_1}?\pHappy customers until its next rank: {STR_VAR_3}."))
+    }
+    callnative(OrchardAvenue_GetShopInfo)
+    switch (var(VAR_0x8007)) {
+        case ORCHARD_PRICES_NORMAL:
+            msgbox(format("Prices are normal, and it's making ¥{STR_VAR_2} a day."))
+        case ORCHARD_PRICES_LOW:
+            msgbox(format("Prices are low, and it's making ¥{STR_VAR_2} a day."))
+        case ORCHARD_PRICES_HIGH:
+            msgbox(format("Prices are high, and it's making ¥{STR_VAR_2} a day."))
+    }
+    message(format("What shall we do with it?"))
+    waitmessage
+    dynmultichoice(0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, "Set prices", "Change shop", "Leave it alone")
+    switch (var(VAR_RESULT)) {
+        case 0:
+            call(ChanguAirport_OrchardAvenue_EventScript_Prices)
+        case 1:
+            call(ChanguAirport_OrchardAvenue_EventScript_ChangeShop)
+    }
+    return
+}
+
+// VAR_0x8005 = plot, VAR_TEMP_4 = whether its prices have been changed today
+script(local) ChanguAirport_OrchardAvenue_EventScript_Prices {
+    if (var(VAR_TEMP_4) == TRUE) {
+        msgbox(format("You've already changed those prices today. Give people a chance to notice!"))
+        return
+    }
+    message(format("Low prices please people. High prices please the bank. What'll it be?"))
+    waitmessage
+    // in ORCHARD_PRICES_* order
+    dynmultichoice(0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, "Normal prices", "Low prices", "High prices", "Never mind")
+    if (var(VAR_RESULT) > ORCHARD_PRICES_HIGH) {
+        return
+    }
+    callnative(OrchardAvenue_SetPrices)
+    callnative(OrchardAvenue_GetShopInfo)
+    msgbox(format("Done! The {STR_VAR_1} should make ¥{STR_VAR_2} a day like that."))
+    return
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_ChangeShop {
+    msgbox(format("Change it for a different shop?\pThat'll be ¥10,000, and the new one keeps half the rank."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    checkmoney(10000)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Ah. You'll need ¥10,000 for the builders, I'm afraid."))
+        return
+    }
+    message(format("What would you like there instead?"))
+    waitmessage
+    callnative(OrchardAvenue_PushShopTypes)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    copyvar(VAR_0x8004, VAR_RESULT)
+    callnative(OrchardAvenue_BufferTypeName)
+    msgbox(format("Out with the old, and in with the {STR_VAR_1}? There's no going back!"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    removemoney(10000)
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    copyvar(VAR_0x8007, VAR_0x8005)
+    addvar(VAR_0x8007, LOCALID_ORCHARD_OWNER_0)
+    removeobject(VAR_0x8007)
+    callnative(OrchardAvenue_ChangeShop)
+    call(ChanguAirport_OrchardAvenue_EventScript_ShutterGoesUp)
+    msgbox(format("There! You'd never know it had been anything else."))
+    return
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_OpenAnother {
+    msgbox(format("There's a unit free! The fitting out comes to ¥5,000. Shall we?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    checkmoney(5000)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Ah. You'll need ¥5,000 for the builders, I'm afraid."))
+        return
+    }
+    message(format("What shall we open?"))
+    waitmessage
+    setvar(VAR_0x8005, ORCHARD_PLOT_COUNT)
+    callnative(OrchardAvenue_PushShopTypes)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    copyvar(VAR_0x8004, VAR_RESULT)
+    removemoney(5000)
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(OrchardAvenue_OpenShop)
+    call(ChanguAirport_OrchardAvenue_EventScript_ShutterGoesUp)
+    callnative(OrchardAvenue_BufferTypeName)
+    msgbox(format("The {STR_VAR_1}'s\nopen for business!"))
+    return
+}
+
+// Behind a fade, with the new owner's local id in VAR_0x8005
+script(local) ChanguAirport_OrchardAvenue_EventScript_ShutterGoesUp {
+    addobject(VAR_0x8005)
+    callnative(OrchardAvenue_DrawShops)
+    special(DrawWholeMapView)
+    playse(SE_TRUCK_DOOR)
+    delay(48)
+    fadescreen(FADE_FROM_BLACK)
+    return
+}
+
+// ---- Shoppers ----
+
+// Midnight while the player's inside
+script ChanguAirport_OrchardAvenue_EventScript_NewFlight {
+    lockall
+    setvar(VAR_TEMP_2, 0)
+    playse(SE_DING_DONG)
+    message(format("The next flight has landed!"))
+    waitmessage
+    delay(60)
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_ORCHARD_SHOPPER_0)
+    removeobject(LOCALID_ORCHARD_SHOPPER_1)
+    removeobject(LOCALID_ORCHARD_SHOPPER_2)
+    removeobject(LOCALID_ORCHARD_SHOPPER_3)
+    callnative(OrchardAvenue_NewCrowd)
+    call(ChanguAirport_OrchardAvenue_EventScript_AddShoppers)
+    fadescreen(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_AddShoppers {
+    if (!flag(FLAG_TEMP_19)) {
+        addobject(LOCALID_ORCHARD_SHOPPER_0)
+    }
+    if (!flag(FLAG_TEMP_1A)) {
+        addobject(LOCALID_ORCHARD_SHOPPER_1)
+    }
+    if (!flag(FLAG_TEMP_1B)) {
+        addobject(LOCALID_ORCHARD_SHOPPER_2)
+    }
+    if (!flag(FLAG_TEMP_1C)) {
+        addobject(LOCALID_ORCHARD_SHOPPER_3)
+    }
+    return
+}
+
+// What they say is worked out from the shops as they are (OrchardAvenue_GetOpinions), so keep every line true
+script ChanguAirport_OrchardAvenue_EventScript_Shopper {
+    lock
+    faceplayer
+    callnative(OrchardAvenue_GetShopperChat)
+    switch (var(VAR_RESULT)) {
+        case ORCHARD_CHAT_DONE:
+            msgbox(format("Thanks for stopping to chat! I'd better keep an eye on the time."))
+            release
+            end
+        case ORCHARD_CHAT_WANTS:
+            call(ChanguAirport_OrchardAvenue_EventScript_ShopperWants)
+        case ORCHARD_CHAT_FACE:
+            call(ChanguAirport_OrchardAvenue_EventScript_GymLeader)
+        case ORCHARD_CHAT_LOVED:
+            if (var(VAR_0x8005) == 0) {
+                msgbox(format("The {STR_VAR_1}! Everyone on our flight was talking about it.\pI'm so glad I went."))
+            } else {
+                msgbox(format("I could spend all day in the {STR_VAR_1}. Don't change a thing!"))
+            }
+        case ORCHARD_CHAT_WORTH_IT:
+            if (var(VAR_0x8005) == 0) {
+                msgbox(format("The {STR_VAR_1} isn't cheap, is it? Worth every bit, though!"))
+            } else {
+                msgbox(format("They know what they've got at the {STR_VAR_1}.\pI paid up, and I'd do it again."))
+            }
+        case ORCHARD_CHAT_BARGAIN:
+            if (var(VAR_0x8005) == 0) {
+                msgbox(format("Have you seen the prices at the {STR_VAR_1}? I'm going round again!"))
+            } else {
+                msgbox(format("The {STR_VAR_1}'s a bargain! I'll have to buy another suitcase."))
+            }
+        case ORCHARD_CHAT_NICE:
+            if (var(VAR_0x8005) == 0) {
+                msgbox(format("I had a nice look round the {STR_VAR_1}.\pWhat everybody back home wants is a good {STR_VAR_2}, though."))
+            } else {
+                msgbox(format("The {STR_VAR_1}? Yes, very pleasant.\pMy friends won't stop talking about finding a good {STR_VAR_2}."))
+            }
+        case ORCHARD_CHAT_TOO_DEAR:
+            if (var(VAR_0x8005) == 0) {
+                msgbox(format("The {STR_VAR_1}? At those prices? I'm only passing through!"))
+            } else {
+                msgbox(format("I had a look in the {STR_VAR_1}. Then I had a look at the price, and left."))
+            }
+        case ORCHARD_CHAT_QUIET:
+            if (var(VAR_0x8005) == 0) {
+                msgbox(format("There wasn't a soul in the {STR_VAR_1}.\pNobody's after that sort of thing at the moment."))
+            } else {
+                msgbox(format("The {STR_VAR_1}? It's not really my thing.\pI might have gone in if it were cheaper."))
+            }
+        case ORCHARD_CHAT_EMPTY:
+            if (var(VAR_0x8005) == 0) {
+                msgbox(format("There's hardly anything on the shelves at the {STR_VAR_1}.\pAn avenue like this deserves better!"))
+            } else {
+                msgbox(format("The {STR_VAR_1} could do with a few more customers.\pThen it might have a bit more to offer."))
+            }
+        case ORCHARD_CHAT_DUPLICATE:
+            if (var(VAR_0x8005) == 0) {
+                msgbox(format("I went past one {STR_VAR_1}, and then there was another.\pDid I walk in a circle?"))
+            } else {
+                msgbox(format("More than one {STR_VAR_1}? Here?\pI'd have liked something different."))
+            }
+    }
+    call(ChanguAirport_OrchardAvenue_EventScript_AfterChat)
+    release
+    end
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_ShopperWants {
+    switch (var(VAR_0x8004)) {
+        case ORCHARD_SHOP_RAFFLE:
+            if (var(VAR_0x8005) == 0) {
+                message(format("I'm feeling lucky today! Is there anywhere here I could win something?"))
+            } else {
+                message(format("I never win a thing. But this time, I can feel it! Where do I get a ticket?"))
+            }
+        case ORCHARD_SHOP_SALON:
+            if (var(VAR_0x8005) == 0) {
+                message(format("Twelve hours in the hold, and just look at my Pokémon's fur!\pWho can sort that out?"))
+            } else {
+                message(format("We're in a contest tomorrow. Does anyone here do a wash and brush-up?"))
+            }
+        case ORCHARD_SHOP_DOJO:
+            if (var(VAR_0x8005) == 0) {
+                message(format("I lost to a six-year-old last week. Where can we go to toughen up?"))
+            } else {
+                message(format("Is there anywhere my Pokémon can get some proper training before our flight?"))
+            }
+        case ORCHARD_SHOP_MARKET:
+            if (var(VAR_0x8005) == 0) {
+                message(format("I've run clean out of Potions. Where would I get some more?"))
+            } else {
+                message(format("There's a long, dark cave waiting for me, and I haven't got a single Repel!"))
+            }
+        case ORCHARD_SHOP_FLORIST:
+            if (var(VAR_0x8005) == 0) {
+                message(format("I've a little garden at home. Does anybody here sell Berries?"))
+            } else {
+                message(format("The soil at home is terrible. Where can I find some good mulch?"))
+            }
+        case ORCHARD_SHOP_ANTIQUES:
+            if (var(VAR_0x8005) == 0) {
+                message(format("I collect old things. The dustier, the better! Where should I look?"))
+            } else {
+                message(format("Somebody told me you can buy a box here with a real fossil in it!"))
+            }
+        case ORCHARD_SHOP_CAFE:
+            if (var(VAR_0x8005) == 0) {
+                message(format("Twelve hours of plane food! Where can we sit down to a proper meal?"))
+            } else {
+                message(format("I can't think straight until I've had a kopi. Which way?"))
+            }
+        case ORCHARD_SHOP_NURSERY:
+            if (var(VAR_0x8005) == 0) {
+                message(format("I've been given an Egg, and I haven't a clue how to hatch it.\pCan anyone here help?"))
+            } else {
+                message(format("It was freezing on that plane. Where can I get my Egg warmed up?"))
+            }
+    }
+    waitmessage
+    waitbuttonpress
+    message(format("Where will you send them?"))
+    waitmessage
+    callnative(OrchardAvenue_PushOpenTypes)
+    // starts at the top: the id of "We haven't got one" is 0
+    dynmultistack(0, 0, TRUE, 6, FALSE, MULTI_B_PRESSED, DYN_MULTICHOICE_CB_NONE)
+    callnative(OrchardAvenue_Recommend)
+    switch (var(VAR_RESULT)) {
+        case ORCHARD_ADVICE_RIGHT:
+            playse(SE_SUCCESS)
+            msgbox(format("The {STR_VAR_1}? Perfect! That's just what I'm after."))
+        case ORCHARD_ADVICE_WRONG:
+            msgbox(format("The {STR_VAR_1}? Hmm. That's not really it, but it's kind of you to try."))
+        case ORCHARD_ADVICE_NONE_TRUE:
+            msgbox(format("You haven't? That's a pity. You'd do well with one, you know."))
+        case ORCHARD_ADVICE_NONE_FALSE:
+            msgbox(format("You haven't? That's funny. I'm sure I walked past one..."))
+    }
+    return
+}
+
+// In badge order
+script(local) ChanguAirport_OrchardAvenue_EventScript_GymLeader {
+    switch (var(VAR_0x8004)) {
+        case 0:
+            msgbox(format("Hana: {PLAYER}! I only came in to get out of the sun.\pNow I've got three bags."))
+        case 1:
+            msgbox(format("Meru: So this is what you've been up to! Hard work suits you, {PLAYER}."))
+        case 2:
+            msgbox(format("Maria: Hello, dear! I've told everyone in Bura City to come and see this place."))
+        case 3:
+            msgbox(format("Tork: Not much of a one for shops, me.\pBut I've been here two hours. Make of that what you will."))
+        case 4:
+            msgbox(format("Mo: {PLAYER}! Champion battler, and now this? Save some for the rest of us!"))
+        case 5:
+            msgbox(format("Marina: I missed my flight, and do you know, I don't mind a bit.\pLovely place, {PLAYER}."))
+        case 6:
+            msgbox(format("Larry: Oh. {PLAYER}. Lee said I should look in. I was going to lunch anyway."))
+        case 7:
+            msgbox(format("Frea: I came all the way from Inka City for this.\pYes, {PLAYER}, it was worth it!"))
+    }
+    return
+}
+
+// What the chat did for the shop and the avenue
+script(local) ChanguAirport_OrchardAvenue_EventScript_AfterChat {
+    callnative(OrchardAvenue_EndChat)
+    copyvar(VAR_TEMP_4, VAR_RESULT)
+    if (var(VAR_0x8004) != 0) {
+        buffernumberstring(STR_VAR_3, VAR_0x8004)
+        playfanfare(MUS_LEVEL_UP)
+        message(format("The {STR_VAR_1} is\nnow rank {STR_VAR_3}!"))
+        waitfanfare
+        waitmessage
+        waitbuttonpress
+    }
+    if (var(VAR_TEMP_4) == TRUE) {
+        msgbox(format("Every shop on the avenue is at the top rank!\pIt's half price everywhere for seven days!"))
+    }
+    if (var(VAR_0x8005) != 0) {
+        callnative(OrchardAvenue_BufferName)
+        buffernumberstring(STR_VAR_2, VAR_0x8005)
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{STR_VAR_1}\nis now level {STR_VAR_2}!"))
+        waitfanfare
+        waitmessage
+        waitbuttonpress
+        if (var(VAR_0x8006) == TRUE) {
+            msgbox(format("There's room for another shop. Lee Commerce can open one."))
+        }
+        if (var(VAR_0x8007) == TRUE) {
+            msgbox(format("Lee Commerce has something for you."))
+        }
+    }
+    closemessage
+    return
+}
+
+script ChanguAirport_OrchardAvenue_EventScript_Arrivals {
+    lockall
+    callnative(OrchardAvenue_HearArrivals)
+    msgbox(format("ARRIVALS\nThis week: {STR_VAR_3}\pVisitors from there like these best:\n{STR_VAR_1} and {STR_VAR_2}."))
+    releaseall
+    end
+}
+
 // ---- Shopkeepers ----
 
-// Nothing is for sale yet: stock comes with phases 4 and 5 of the plan
 script ChanguAirport_OrchardAvenue_EventScript_Owner {
     lock
     faceplayer
+    callnative(OrchardAvenue_BufferName)
     callnative(OrchardAvenue_GetTalkedToShop)
-    switch (var(VAR_RESULT)) {
+    copyvar(VAR_TEMP_5, VAR_RESULT)
+    switch (var(VAR_TEMP_5)) {
         case ORCHARD_SHOP_RAFFLE:
-            msgbox(format("I've got the tickets and I've got the drum. I'm just waiting on the prizes!"))
+            msgbox(format("{STR_VAR_2}\pIt's one free draw a day, and somebody has to win!"))
+            call(ChanguAirport_OrchardAvenue_EventScript_Raffle)
         case ORCHARD_SHOP_SALON:
-            msgbox(format("The chairs haven't arrived yet, darling. Come back when I can do your Pokémon justice."))
+            msgbox(format("{STR_VAR_2}\pWho are we making beautiful today?"))
+            call(ChanguAirport_OrchardAvenue_EventScript_Services)
+            msgbox(format("Come back soon, darling!"))
         case ORCHARD_SHOP_DOJO:
-            msgbox(format("First lesson: patience! The mats are still on a plane somewhere."))
+            message(format("{STR_VAR_2}\pAre you here to train?"))
+            waitmessage
+            dynmultichoice(0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, "Train a Pokémon", "Buy Exp. Candies", "Cancel")
+            switch (var(VAR_RESULT)) {
+                case 0:
+                    call(ChanguAirport_OrchardAvenue_EventScript_Services)
+                case 1:
+                    call(ChanguAirport_OrchardAvenue_EventScript_Stock)
+            }
+            msgbox(format("Train hard, and eat your greens!"))
         case ORCHARD_SHOP_MARKET:
-            msgbox(format("Still unpacking! There's a crate of Potions here somewhere. I can hear it clinking."))
+            message(format("{STR_VAR_2}\pWhat do you need?"))
+            call(ChanguAirport_OrchardAvenue_EventScript_Stock)
+            msgbox(format("Mind how you go!"))
         case ORCHARD_SHOP_FLORIST:
-            msgbox(format("The Berries are still ripening. You can't rush a Berry, dear."))
+            message(format("{STR_VAR_2}\pEverything was picked this morning, dear."))
+            call(ChanguAirport_OrchardAvenue_EventScript_Stock)
+            msgbox(format("Don't forget to water them!"))
         case ORCHARD_SHOP_ANTIQUES:
-            msgbox(format("These boxes have stayed shut for a thousand years. They'll keep for another day or two."))
+            msgbox(format("{STR_VAR_2}\pPay for the box, and whatever's inside is yours. No peeking!"))
+            call(ChanguAirport_OrchardAvenue_EventScript_Boxes)
         case ORCHARD_SHOP_CAFE:
-            msgbox(format("The kettle's on, but the kitchen isn't. We'll be open before you know it!"))
+            message(format("{STR_VAR_2}\pAre you eating in?"))
+            waitmessage
+            dynmultichoice(0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, "Feed a Pokémon", "Buy food to go", "Cancel")
+            switch (var(VAR_RESULT)) {
+                case 0:
+                    call(ChanguAirport_OrchardAvenue_EventScript_Services)
+                case 1:
+                    call(ChanguAirport_OrchardAvenue_EventScript_Stock)
+            }
+            msgbox(format("See you at the next meal!"))
         case ORCHARD_SHOP_NURSERY:
-            msgbox(format("Shh! I'm getting the nests warm. We'll open soon."))
+            msgbox(format("{STR_VAR_2}\pShh! Not so loud. Have you brought me an Egg?"))
+            call(ChanguAirport_OrchardAvenue_EventScript_Services)
+            msgbox(format("Keep it wrapped up, now."))
     }
     release
     end
+}
+
+// The usual shop screen, with the shop's own stock and prices
+script(local) ChanguAirport_OrchardAvenue_EventScript_Stock {
+    waitmessage
+    callnative(OrchardAvenue_StartSelling)
+    waitstate
+    callnative(OrchardAvenue_StopSelling)
+    return
+}
+
+// Salon, Dojo, Café and Nursery: pick a service, then a Pokémon. VAR_TEMP_5 = the kind of shop
+script(local) ChanguAirport_OrchardAvenue_EventScript_Services {
+    setvar(VAR_TEMP_3, 1)
+    while (var(VAR_TEMP_3) == 1) {
+        call(ChanguAirport_OrchardAvenue_EventScript_OneService)
+    }
+    return
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_OneService {
+    setvar(VAR_TEMP_3, 0)
+    callnative(OrchardAvenue_PushServices)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("That's everything I can do today. Come and see me tomorrow!"))
+        return
+    }
+    message(format("What would you like?"))
+    waitmessage
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    copyvar(VAR_0x8006, VAR_RESULT)
+    callnative(OrchardAvenue_PickService)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("That's ¥{STR_VAR_2}. I'm afraid you haven't got enough."))
+        return
+    }
+    msgbox(format("{STR_VAR_1}?\nThat'll be ¥{STR_VAR_2}."), MSGBOX_YESNO)
+    setvar(VAR_TEMP_3, 1)
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    msgbox(format("And who's it for?"))
+    closemessage
+    special(ChoosePartyMon)
+    waitstate
+    if (var(VAR_0x8004) >= PARTY_SIZE) {
+        return
+    }
+    callnative(OrchardAvenue_UseService)
+    switch (var(VAR_RESULT)) {
+        case ORCHARD_SERVICE_DONE:
+            playse(SE_EXP_MAX)
+            switch (var(VAR_TEMP_5)) {
+                case ORCHARD_SHOP_SALON:
+                    msgbox(format("{STR_VAR_3} feels like a new Pokémon!"))
+                case ORCHARD_SHOP_DOJO:
+                    msgbox(format("{STR_VAR_3} worked up quite a sweat. Well done!"))
+                case ORCHARD_SHOP_CAFE:
+                    msgbox(format("{STR_VAR_3} licked the plate clean!"))
+                case ORCHARD_SHOP_NURSERY:
+                    msgbox(format("The Egg's nice and warm now. I think something moved in there!"))
+            }
+        case ORCHARD_SERVICE_NO_EFFECT:
+            msgbox(format("That wouldn't do anything for {STR_VAR_3}.\pI can't take your money for nothing."))
+        case ORCHARD_SERVICE_IS_EGG:
+            msgbox(format("That's an Egg! Bring it back when it's hatched."))
+        case ORCHARD_SERVICE_NOT_EGG:
+            msgbox(format("{STR_VAR_3}'s a little old for this. I only look after Eggs."))
+    }
+    return
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_Boxes {
+    callnative(OrchardAvenue_PushServices)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("You've had every box I've got! There'll be more tomorrow."))
+        return
+    }
+    message(format("Which one's calling to you?"))
+    waitmessage
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        msgbox(format("They've waited this long. They'll wait for you."))
+        return
+    }
+    copyvar(VAR_0x8006, VAR_RESULT)
+    callnative(OrchardAvenue_PickService)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("That's ¥{STR_VAR_2}. I'm afraid you haven't got enough."))
+        return
+    }
+    msgbox(format("{STR_VAR_1}?\nThat'll be ¥{STR_VAR_2}."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("They've waited this long. They'll wait for you."))
+        return
+    }
+    callnative(OrchardAvenue_OpenBox)
+    checkitemspace(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Your Bag's too full! Make some room first, and I'll keep it here for you."))
+        return
+    }
+    callnative(OrchardAvenue_PayForBox)
+    playse(SE_SHOP)
+    msgbox(format("Let's see what we've got..."))
+    giveitem(VAR_0x8004, VAR_0x8005)
+    msgbox(format("Well, well! They don't make them like that any more."))
+    return
+}
+
+script(local) ChanguAirport_OrchardAvenue_EventScript_Raffle {
+    callnative(OrchardAvenue_DrawRaffle)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("You've had today's draw! Try your luck again tomorrow."))
+        return
+    }
+    copyvar(VAR_TEMP_4, VAR_RESULT)
+    msgbox(format("Would you like to draw a ticket?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("It'll still be free when you change your mind!"))
+        return
+    }
+    checkitemspace(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Hold on! Your Bag's full. Where would you put your prize?"))
+        return
+    }
+    msgbox(format("Round and round it goes..."))
+    playse(SE_PIN)
+    switch (var(VAR_TEMP_4)) {
+        case 1:
+            msgbox(format("It's... FIRST PRIZE! I don't believe it!"))
+        case 2:
+            msgbox(format("Second prize! Oh, well drawn!"))
+        case 3:
+            msgbox(format("Third prize! That's a good one."))
+        case 4:
+            msgbox(format("Fourth prize! Not bad at all."))
+        case 5:
+            msgbox(format("Fifth prize! Better luck tomorrow."))
+    }
+    callnative(OrchardAvenue_FinishRaffle)
+    giveitem(VAR_0x8004, VAR_0x8005)
+    return
 }

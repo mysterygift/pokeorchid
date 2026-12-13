@@ -14,6 +14,8 @@ Metatile ids:
   0x240-0x2DF   the stalls, 4x4 each (3 columns of stall and its right pillar), two across the Porymap picker:
                 id = 0x240 + type / 2 * 32 + type % 2 * 4 + row * 8 + column, type = ORCHARD_SHOP_*, 0 = shuttered
                 src/orchard_avenue.c relies on this.
+  0x2E0-0x2E5   the arrivals board, 3x2: the station's departure board (gTileset_UrbanInterior) made wider and stood on
+                two posts
 
 usage: .venv/bin/python dev_scripts/orchard_avenue/build.py [--paint-layout]
   overwrites data/tilesets/secondary/orchard_avenue (and any Porymap edits to it)
@@ -31,6 +33,7 @@ import art_depth as D   # noqa: E402
 
 HAWKER = tsio.Pair("primary/building", "secondary/hawker_centre")
 PORT = tsio.Pair("primary/general", "secondary/tosa_port")
+STATION = tsio.Pair("primary/building", "secondary/urban_interior")
 K.TS_DIR = os.path.join(ROOT, "data/tilesets/secondary/orchard_avenue")
 K.PALETTES = {s: [K.BLACK] + [K.snap(c) for c in HAWKER.s.pals[s][1:]] for s in (6, 7, 8)}
 K.PALETTES.update({s: [K.BLACK] + list(leg.values()) for s, leg in signs.PALETTES.items()})
@@ -236,6 +239,54 @@ def stall(shop):
     return [r + [hawker("Pillar_" + p)] for r, p in zip(rows, ("Top", "Plate", "Mid", "Base"))]
 
 
+def arrivals_board():
+    """2 rows of 3 metatiles. The writing is the station board's own, on a longer board"""
+    k, d, l, s, w, _, _, _, navy, night, _, teal, mid, pale, yellow = K.PALETTES[7][1:]
+    src = {}
+    for i, name in enumerate((0x2D9, 0x2DA)):
+        a = layer(STATION, name, 1)
+        for y in range(16):
+            for x in range(16):
+                src[i * 16 + x, y] = a.px[y][x]
+    a = K.Art(48, 32)
+
+    def rect(x, y, w_, h, c):
+        for j in range(y, y + h):
+            for i in range(x, x + w_):
+                a.put(i, j, c)
+
+    def writing(y, row, rows, colour, gap):
+        """part of the station board's face: its left end, some of it again, then its right end"""
+        for j in range(rows):
+            for x, sx in [(5 + i, 5 + i) for i in range(14)] + [(21 + i, 11 + i) for i in range(gap)] + \
+                         [(38 + i, 23 + i) for i in range(5)]:
+                c = src[sx - 1, row + j]
+                if c and sum(c) > 400:
+                    a.put(x, y + j, colour)
+
+    for x in (6, 38):                              # the posts, like the hall's bollards
+        rect(x, 22, 4, 8, s), rect(x + 3, 22, 1, 8, l), rect(x, 22, 4, 1, d)
+        rect(x, 26, 4, 3, mid), rect(x, 26, 4, 1, pale), rect(x + 3, 27, 1, 2, teal)
+        rect(x - 1, 22, 1, 8, d), rect(x + 4, 22, 1, 8, k), rect(x, 30, 4, 1, k)
+    rect(2, 0, 44, 1, d), rect(1, 1, 1, 21, d), rect(46, 1, 1, 21, k), rect(2, 22, 44, 1, k)
+    rect(2, 1, 44, 3, s)                           # its top, seen from above
+    rect(2, 4, 44, 18, l), rect(45, 4, 1, 18, d), rect(2, 21, 44, 1, d)
+    rect(4, 5, 40, 15, night), rect(4, 5, 40, 4, teal)
+    writing(6, 5, 1, w, 0)
+    for n, y in enumerate((10, 15)):
+        writing(y, 8, 2, yellow, 0 if n else 8), writing(y + 3, 11, 1, l, 8 if n else 0)
+    for x in (1, 46):
+        a.px[0][x] = None
+    under = {(x, y) for x0 in (6, 38) for x in range(x0, x0 + 8) for y in range(28, 32)}
+    out = []
+    for row in range(2):
+        for col in range(3):
+            floor = solid(hawker("Floor").bottom)
+            D.shadow(floor, -col * 16, -row * 16, under)
+            out.append(K.Metatile("", floor, a.crop(col * 16, row * 16), 0, K.LAYER_COVERED))
+    return out
+
+
 def metatiles():
     out = [hawker(0x200 + i) for i in range(0x40)]
     void = hawker("Void")
@@ -243,7 +294,8 @@ def metatiles():
     for pair in range(0, len(stalls), 2):
         for row in range(4):
             out += stalls[pair][row] + stalls[pair + 1][row]
-    return out
+    assert len(out) == 0xE0
+    return out + arrivals_board()
 
 
 W, H, DOOR = 35, 13, 17
@@ -275,6 +327,8 @@ def paint():
         put(x, H - 2, "RoofPillar_Top", True), put(x, H - 1, "RoofPillar_Base")
     for x in (6, 12, 22, 28):                      # somewhere to sit
         put(x - 1, 8, "Stool"), put(x, 8, "Table"), put(x + 1, 8, "Stool")
+    for i in range(6):
+        put(8 + i % 3, 7 + i // 3, 0x2E0 + i)
     for x in (15, 19, 2, W - 3):
         put(x, H - 2, "PottedPalm")
     put(13, H - 2, "Bin"), put(21, H - 2, "Bin")

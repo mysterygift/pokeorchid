@@ -24,6 +24,7 @@
 #include "menu_helpers.h"
 #include "money.h"
 #include "move.h"
+#include "orchard_avenue.h"
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -663,6 +664,14 @@ static bool32 OrchidShop_IsTM(u32 itemId)
     return sMartInfo.martType == MART_TYPE_NORMAL && itemId != LIST_CANCEL && GetItemPocket(itemId) == POCKET_TM_HM;
 }
 
+// Key items the player has, as vanilla. Orchard Avenue's shops also sell each line once a day.
+static bool32 IsShopItemSoldOut(u32 itemId)
+{
+    if (sMartInfo.martType == MART_TYPE_NORMAL && OrchardAvenue_IsSelling() && OrchardAvenue_IsItemSoldOut(itemId))
+        return TRUE;
+    return GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1));
+}
+
 // The text in an item row's price tag: the price, or SOLD OUT (as vanilla).
 static void OrchidShop_GetPriceString(u32 itemId, u8 *dst)
 {
@@ -671,7 +680,7 @@ static void OrchidShop_GetPriceString(u32 itemId, u8 *dst)
     else
         ConvertIntToDecimalStringN(gStringVar1, gDecorations[itemId].price, STR_CONV_MODE_LEFT_ALIGN, 6);
 
-    if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
+    if (IsShopItemSoldOut(itemId))
         StringCopy(dst, gText_SoldOut);
     else
         StringExpandPlaceholders(dst, gText_PokedollarVar1);
@@ -1154,7 +1163,7 @@ static void Task_BuyMenu(u8 taskId)
             else
                 sShopData->totalCost = gDecorations[itemId].price;
 
-            if (GetItemImportance(itemId) && (CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1)))
+            if (IsShopItemSoldOut(itemId))
                 BuyMenuDisplayMessage(taskId, gText_ThatItemIsSoldOut, BuyMenuReturnToItemList);
             else if (!IsEnoughMoney(&gSaveBlock1Ptr->money, sShopData->totalCost))
             {
@@ -1222,6 +1231,8 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
         sShopData->maxQuantity = MAX_BAG_ITEM_CAPACITY;
     else
         sShopData->maxQuantity = maxQuantity;
+    if (OrchardAvenue_IsSelling())
+        sShopData->maxQuantity = min(sShopData->maxQuantity, OrchardAvenue_GetItemLimit(tItemId));
 
     gTasks[taskId].func = Task_BuyHowManyDialogueHandleInput;
 }
@@ -1274,6 +1285,8 @@ static void BuyMenuTryMakePurchase(u8 taskId)
         {
             GetSetItemObtained(tItemId, FLAG_SET_ITEM_OBTAINED);
             RecordItemPurchase(taskId);
+            if (OrchardAvenue_IsSelling())
+                OrchardAvenue_SetItemSoldOut(tItemId);
             BuyMenuDisplayMessage(taskId, gText_HereYouGoThankYou, BuyMenuSubtractMoney);
         }
         else
@@ -1473,5 +1486,8 @@ static u32 SeviiShopPrice(u32 itemId)
 {
     u32 mult = VarGet(VAR_SHOP_PRICE_MULTIPLIER);
     u32 price = GetItemPrice(itemId) >> IsPokeNewsActive(POKENEWS_SLATEPORT);
+
+    if (OrchardAvenue_IsSelling()) // it has its own discounts, so the news sale doesn't add to them
+        return OrchardAvenue_GetItemPrice(itemId, GetItemPrice(itemId));
     return mult > 1 ? price * mult : price;
 }

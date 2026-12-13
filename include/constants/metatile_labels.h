@@ -627,6 +627,7 @@
 #define METATILE_ChanguTower_LiftCar_Wall2                0x2F8
 
 // gTileset_OrchardAvenue (stalls: dev_scripts/orchard_avenue/build.py)
+#define METATILE_OrchardAvenue_ArrivalsBoard              0x2E0
 #define METATILE_OrchardAvenue_Exit_Steps                 0x217
 #define METATILE_OrchardAvenue_Stall_Antiques             0x2A0
 #define METATILE_OrchardAvenue_Stall_Cafe                 0x2A4

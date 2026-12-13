@@ -13,7 +13,9 @@ script ChanguAirport_EventScript_TownSign {
 
 script ChanguAirport_EventScript_Sign0 {
     if (flag(FLAG_BADGE07_GET)) {
-        msgbox(format("ORCHARD AVENUE\nShops for every traveller. Step inside!"), MSGBOX_SIGN)
+        // the player can rename it, and choose the greeting
+        callnative(OrchardAvenue_BufferName)
+        msgbox(format("{STR_VAR_1}\n{STR_VAR_2}"), MSGBOX_SIGN)
     } else {
         msgbox(format("ORCHARD AVENUE\nClosed for refurbishment."), MSGBOX_SIGN)
     }

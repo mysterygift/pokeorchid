@@ -295,10 +295,11 @@ struct OrchardAvenue
     u8 saleDays;    // half-price days left
     u8 trendDays;   // days until the trend changes
     u8 name[ORCHARD_NAME_LENGTH + 1];
-    u8 greeting;
-    u8 trend;
+    u8 greeting;    // which one the shopkeepers use
+    u8 trend;       // where this week's flights come from
     u8 heard;       // what the player has been told about the trend
-    u8 unused[6];
+    u8 rewarded;    // last level Lee Commerce has given the reward for
+    u8 unused[5];
     struct OrchardShop shops[ORCHARD_PLOT_COUNT];
 };
 

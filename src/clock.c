@@ -8,6 +8,7 @@
 #include "lottery_corner.h"
 #include "main.h"
 #include "mass_outbreak.h"
+#include "orchard_avenue.h"
 #include "overworld.h"
 #include "pokerus.h"
 #include "random.h"
@@ -64,6 +65,7 @@ void DoDailyEvents(u32 daysSince)
     }
     UpdateDaysPassedSinceFormChange(daysSince);
     DailyResetApricornTrees();
+    OrchardAvenue_NewDay(daysSince);
 }
 
 static void UpdatePerDay(struct Time *localTime)

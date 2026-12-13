@@ -250,6 +250,17 @@ Debug_EventScript_OrchardOpenAll::
 	release
 	end
 
+@ A day passes on the avenue only: takings, trend, sold-out lines, new shoppers if you're there
+Debug_EventScript_OrchardNextDay::
+	callnative OrchardAvenue_DebugNextDay
+	release
+	end
+
+Debug_EventScript_OrchardLevelUp::
+	callnative OrchardAvenue_DebugLevelUp
+	release
+	end
+
 Debug_CheckSaveBlock::
 	callnative CheckSaveBlock1Size
 	msgbox Debug_SaveBlock1Size, MSGBOX_DEFAULT
