@@ -6331,7 +6331,7 @@
       "width": 38,
       "height": 30,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_ChanguAirport",
       "border_filepath": "data/layouts/ChanguAirport/border.bin",
       "blockdata_filepath": "data/layouts/ChanguAirport/map.bin",
       "layout_version": "emerald"

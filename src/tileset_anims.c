@@ -28,6 +28,7 @@ static void TilesetAnim_Building(u16);
 static void TilesetAnim_Rustboro(u16);
 static void TilesetAnim_Dewford(u16);
 static void TilesetAnim_Slateport(u16);
+static void TilesetAnim_ChanguAirport(u16);
 static void TilesetAnim_Mauville(u16);
 static void TilesetAnim_Lavaridge(u16);
 static void TilesetAnim_EverGrande(u16);
@@ -55,6 +56,7 @@ static void QueueAnimTiles_Rustboro_WindyWater(u16, u8);
 static void QueueAnimTiles_Rustboro_Fountain(u16);
 static void QueueAnimTiles_Dewford_Flag(u16);
 static void QueueAnimTiles_Slateport_Balloons(u16);
+static void QueueAnimTiles_ChanguAirport_Windsock(u16);
 static void QueueAnimTiles_Mauville_Flowers(u16, u8);
 static void QueueAnimTiles_BikeShop_BlinkingLights(u16);
 static void QueueAnimTiles_BattlePyramid_Torch(u16);
@@ -459,6 +461,18 @@ const u16 *const gTilesetAnims_Slateport_Balloons[] = {
     gTilesetAnims_Slateport_Balloons_Frame3
 };
 
+// Changu Airport: the windsock blows about (tiles 498-503, dev_scripts/airport_tileset), in step with the flowers
+const u16 gTilesetAnims_ChanguAirport_Windsock_Frame0[] = INCGFX_U16("data/tilesets/secondary/changu_airport/anim/windsock/0.png", ".4bpp");
+const u16 gTilesetAnims_ChanguAirport_Windsock_Frame1[] = INCGFX_U16("data/tilesets/secondary/changu_airport/anim/windsock/1.png", ".4bpp");
+const u16 gTilesetAnims_ChanguAirport_Windsock_Frame2[] = INCGFX_U16("data/tilesets/secondary/changu_airport/anim/windsock/2.png", ".4bpp");
+
+const u16 *const gTilesetAnims_ChanguAirport_Windsock[] = {
+    gTilesetAnims_ChanguAirport_Windsock_Frame0,
+    gTilesetAnims_ChanguAirport_Windsock_Frame1,
+    gTilesetAnims_ChanguAirport_Windsock_Frame0,
+    gTilesetAnims_ChanguAirport_Windsock_Frame2
+};
+
 const u16 gTilesetAnims_Building_TvTurnedOn_Frame0[] = INCGFX_U16("data/tilesets/primary/building/anim/tv_turned_on/0.png", ".4bpp");
 const u16 gTilesetAnims_Building_TvTurnedOn_Frame1[] = INCGFX_U16("data/tilesets/primary/building/anim/tv_turned_on/1.png", ".4bpp");
 
@@ -760,6 +774,13 @@ void InitTilesetAnim_Slateport(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_Slateport;
 }
 
+void InitTilesetAnim_ChanguAirport(void)
+{
+    sSecondaryTilesetAnimCounter = sPrimaryTilesetAnimCounter;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_ChanguAirport;
+}
+
 void InitTilesetAnim_Mauville(void)
 {
     sSecondaryTilesetAnimCounter = sPrimaryTilesetAnimCounter;
@@ -949,6 +970,12 @@ static void TilesetAnim_Slateport(u16 timer)
 {
     if (timer % 16 == 0)
         QueueAnimTiles_Slateport_Balloons(timer / 16);
+}
+
+static void TilesetAnim_ChanguAirport(u16 timer)
+{
+    if (timer % 16 == 0)
+        QueueAnimTiles_ChanguAirport_Windsock(timer / 16);
 }
 
 static void TilesetAnim_Mauville(u16 timer)
@@ -1143,6 +1170,12 @@ static void QueueAnimTiles_Slateport_Balloons(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_Slateport_Balloons);
     AppendTilesetAnimToBuffer(gTilesetAnims_Slateport_Balloons[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 224)), 4 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_ChanguAirport_Windsock(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_ChanguAirport_Windsock);
+    AppendTilesetAnimToBuffer(gTilesetAnims_ChanguAirport_Windsock[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 498)), 6 * TILE_SIZE_4BPP);
 }
 
 static void TilesetAnim_MauvilleGym(u16 timer)

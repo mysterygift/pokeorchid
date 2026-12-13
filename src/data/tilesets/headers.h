@@ -399,6 +399,19 @@ const struct Tileset gTileset_TosaReserve =
     .callback = NULL,
 };
 
+// Changu Airport, outside and in: Slateport's shipyard and warehouses, the Cold Storage, runway and tarmac, and the
+// terminal interior. See dev_scripts/airport_tileset/build.py.
+const struct Tileset gTileset_ChanguAirport =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguAirport,
+    .palettes = gTilesetPalettes_ChanguAirport,
+    .metatiles = gMetatiles_ChanguAirport,
+    .metatileAttributes = gMetatileAttributes_ChanguAirport,
+    .callback = InitTilesetAnim_ChanguAirport,
+};
+
 const struct Tileset gTileset_ColdStorage =
 {
     .isCompressed = TRUE,

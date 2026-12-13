@@ -1215,6 +1215,55 @@ static const union AnimCmd *const sAnimTable_Inanimate[] = {
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };
 
+static const union AnimCmd sAnim_VehicleRight[] =
+{
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_JUMP(0),
+};
+
+// Driving needs four frames like any walk cycle: the game skips to the third one to start on the other foot
+static const union AnimCmd sAnim_VehicleGoLeft[] =
+{
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_VehicleGoRight[] =
+{
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_JUMP(0),
+};
+
+// Side-on vehicles (digger, forklift): frame 0 faces left, frame 1 right. Any other direction shows the left frame.
+static const union AnimCmd *const sAnimTable_Vehicle[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_StayStill,
+    [ANIM_STD_FACE_NORTH] = sAnim_StayStill,
+    [ANIM_STD_FACE_WEST] = sAnim_StayStill,
+    [ANIM_STD_FACE_EAST] = sAnim_VehicleRight,
+    [ANIM_STD_GO_SOUTH] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_NORTH] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_WEST] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_EAST] = sAnim_VehicleGoRight,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_VehicleGoRight,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_VehicleGoRight,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_VehicleGoLeft,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_VehicleGoRight,
+};
+
 static const union AnimCmd *const sAnimTable_QuintyPlump[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_QuintyPlumpFaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_QuintyPlumpFaceNorth,

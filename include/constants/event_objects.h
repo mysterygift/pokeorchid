@@ -441,6 +441,8 @@ enum
     OBJ_EVENT_GFX_POKEMON_BREEDER_M,
     OBJ_EVENT_GFX_POKEMON_BREEDER_F,
     OBJ_EVENT_GFX_PUNK,           // Orchid: Punk trainer class (npc_pink)
+    OBJ_EVENT_GFX_DIGGER,         // Orchid: airport vehicles, 48 px wide; face them left or right
+    OBJ_EVENT_GFX_FORKLIFT,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -600,6 +602,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_NPC_CONSTRUCTION_WORKER 0x1135
 #define OBJ_EVENT_PAL_TAG_NPC_POKEMON_BREEDER_M   0x1136
 #define OBJ_EVENT_PAL_TAG_NPC_POKEMON_BREEDER_F   0x1137
+#define OBJ_EVENT_PAL_TAG_DIGGER                  0x1138
+#define OBJ_EVENT_PAL_TAG_FORKLIFT                0x1139
 #define OBJ_EVENT_PAL_TAG_HOLON_SPHERE            0x113A // Orchid Holon: lake sphere (glow = palette swap)
 
 #if OW_FOLLOWERS_POKEBALLS

@@ -321,7 +321,6 @@ static const struct Subsprite sOamTable_64x32_3[] = {
     }
 };
 
-// Unused
 static const struct SubspriteTable sOamTables_64x32[] = {
     {},
     {ARRAY_COUNT(sOamTable_64x32_0), sOamTable_64x32_0},
