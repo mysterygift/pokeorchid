@@ -46,7 +46,8 @@ BPAL = P("data", "tilesets", "primary", "building", "palettes")
 KIT = os.path.join(HERE, "kit.json")
 
 # behaviours (checked against the compiler: see check_mb)
-MB_NORMAL, MB_POND_WATER = 0x00, 0x10
+# water is interior deep water, not pond water: it surfs and fishes the same but never reflects sprites
+MB_NORMAL, MB_INTERIOR_DEEP_WATER = 0x00, 0x11
 MB_UP_RIGHT_STAIR_WARP, MB_UP_LEFT_STAIR_WARP = 0xEB, 0xEC
 MB_DOWN_RIGHT_STAIR_WARP, MB_DOWN_LEFT_STAIR_WARP = 0xED, 0xEE
 LAYER_COVERED = 1
@@ -57,7 +58,7 @@ WATER_SRC = (454, 455)               # General's calm-water tiles (metatile 0x17
 def check_mb():
     import subprocess
     import tempfile
-    names = ["MB_NORMAL", "MB_POND_WATER", "MB_UP_RIGHT_STAIR_WARP", "MB_UP_LEFT_STAIR_WARP",
+    names = ["MB_NORMAL", "MB_INTERIOR_DEEP_WATER", "MB_UP_RIGHT_STAIR_WARP", "MB_UP_LEFT_STAIR_WARP",
              "MB_DOWN_RIGHT_STAIR_WARP", "MB_DOWN_LEFT_STAIR_WARP"]
     with tempfile.TemporaryDirectory() as td:
         src = os.path.join(td, "mb.c")
@@ -190,7 +191,7 @@ def cells():
 def water_cell(name, c):
     n, w, e, s = map(bool, c)
     top = d1.pool_lip([[None] * 16 for _ in range(16)], n, w, e, s)
-    return (name, "WATER", MB_POND_WATER, top)
+    return (name, "WATER", MB_INTERIOR_DEEP_WATER, top)
 
 
 # --------------------------------------------------------------------------------------- packing
@@ -332,7 +333,7 @@ def main():
                                "warp (collision 0, warp event on it): mat_up_right left of 'up', "
                                "mat_up_left right of 'up_mirrored', mat_down_left right of 'down', "
                                "mat_down_right left of 'down_mirrored'",
-                     "water": "collision 0, MB_POND_WATER (surf, fish); lips are drawn in the top layer",
+                     "water": "collision 0, MB_INTERIOR_DEEP_WATER (surf, fish, no reflections); lips are drawn in the top layer",
                      "void": "plain black void is the tileset's own 0x200",
                      "grates": "solid wall cells (collision 1). grate_outfall_* is 2x2 across both wall "
                                "rows, over a 2-wide channel (water_w | water_e); grate_inlet replaces a "
