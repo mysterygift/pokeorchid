@@ -3,9 +3,14 @@
 
 @ Called by `usetrain` from an already-locked NPC/sign script. Returns on cancel; on departure the
 @ field reloads at the destination, so the caller's script never resumes.
+@
+@ Once the guard has handed over the Rail Card (VAR_RAILWAY_TUNNELS_STATE 4) the player can always
+@ ride, even if the Key Items pocket was full and the card never made it into the bag.
 Common_EventScript_UseTrain::
+	goto_if_ge VAR_RAILWAY_TUNNELS_STATE, 4, Common_EventScript_UseTrain_HasRailCard
 	checkitem ITEM_RAIL_CARD
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_UseTrain_NoRailCard
+Common_EventScript_UseTrain_HasRailCard::
 	special TrainStation_CountDestinations
 	goto_if_eq VAR_RESULT, 0, Common_EventScript_UseTrain_NoDestinations
 	msgbox Common_Text_UseTrain_WhereTo, MSGBOX_DEFAULT

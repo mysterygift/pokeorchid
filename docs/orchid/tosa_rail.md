@@ -26,7 +26,7 @@ booth clerk gives a Rail Card if you have none.
 
 | Macro | What it does |
 |---|---|
-| `usetrain` | Full flow: checks for `ITEM_RAIL_CARD`, says "Where would you like to go?", opens the station map, then boards → departs → warps → arrives. **Returns only if the player cancels or can't ride**; on departure the script never resumes. |
+| `usetrain` | Full flow: checks for `ITEM_RAIL_CARD` (or `VAR_RAILWAY_TUNNELS_STATE` >= 4), says "Where would you like to go?", opens the station map, then boards → departs → warps → arrives. **Returns only if the player cancels or can't ride**; on departure the script never resumes. |
 | `settrainstation STATION, MODE` | Sets a station's access. Clobbers `VAR_0x8004`/`VAR_0x8005`. |
 
 `MODE` values:
@@ -70,7 +70,8 @@ Scripted ride to a fixed destination, with no picker (e.g. a story trip):
 - `TRAIN_STATION_*`: station ids (indexes into `sTrainStations`). `TRAIN_STATION_NONE` = 0xFF.
 - Flags `0x40–0x4F`: one `FLAG_TRAIN_UNLOCK_*` / `FLAG_TRAIN_CLOSED_*` pair per station. The spare
   `STATION_3..7` pairs are there to rename when you add real stations (8 stations max before you need more flags).
-- `ITEM_RAIL_CARD` (repurposed Rainbow Pass) is required to ride.
+- `ITEM_RAIL_CARD` (repurposed Rainbow Pass) is required to ride, until the Tosa Port guard has handed it over
+  (`VAR_RAILWAY_TUNNELS_STATE` 4). After that the player can ride even if a full Key Items pocket lost them the card.
 
 ## Station states
 
