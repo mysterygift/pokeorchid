@@ -1,1 +1,24 @@
 mapscripts TimahCity_Station_MapScripts {}
+
+script TimahCity_Station_DrinksVendingMachine {
+    goto(Common_EventScript_DrinksVendingMachine)
+}
+
+script TimahCity_Station_TicketMan {
+    lock
+    faceplayer
+    msgbox(format("But please, I left my Rail Card on the train…"))
+    closemessage
+    applymovement(LOCALID_TICKET_MAN, moves(face_up))
+    waitmovement(0)
+    release
+    end
+}
+
+script TimahCity_Station_TimeGuy {
+    msgbox(format("My train to Changu City is late again… Larry won't be happy."), MSGBOX_NPC)
+}
+
+script TimahCity_Station_Woman {
+    msgbox(format("I came all the way to Timah City just to see Hana's famous orchids."), MSGBOX_NPC)
+}

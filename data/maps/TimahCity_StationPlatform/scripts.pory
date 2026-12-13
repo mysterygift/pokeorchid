@@ -1,1 +1,28 @@
 mapscripts TimahCity_StationPlatform_MapScripts {}
+
+script TimahCity_StationPlatform_FatMan {
+    lock
+    msgbox(format("The man is fast asleep…"))
+    release
+    end
+}
+
+script TimahCity_StationPlatform_BinGuy {
+    msgbox(format("What are you ogling at? People throw all sorts of stuff away."), MSGBOX_NPC)
+}
+
+script TimahCity_StationPlatform_Gamer1 {
+    msgbox(format("Are you toxic stalling again? I can't stand playing against you!"), MSGBOX_NPC)
+}
+
+script TimahCity_StationPlatform_Gamer2 {
+    msgbox(format("Sounds like a skill issue to me."), MSGBOX_NPC)
+}
+
+script TimahCity_StationPlatform_Man {
+    msgbox(format("My sweetheart and I have come here for a weekend getaway. It's so charming and peaceful deep in the reserve."), MSGBOX_NPC)
+}
+
+script TimahCity_StationPlatform_Woman {
+    msgbox(format("I can't stand the countryside, but I can't bring myself to tell my darling how bored I am…"), MSGBOX_NPC)
+}
