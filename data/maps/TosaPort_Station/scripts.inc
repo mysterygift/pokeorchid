@@ -341,102 +341,110 @@ TosaGateway_Kid::
 
 
 TosaGateway_FareGateNorth::
-# 208 "data/maps/TosaPort_Station/scripts.pory"
-	setvar VAR_0x8004, 4
 # 209 "data/maps/TosaPort_Station/scripts.pory"
-	setvar VAR_0x8005, 3
+	setvar VAR_0x8004, 4
 # 210 "data/maps/TosaPort_Station/scripts.pory"
+	setvar VAR_0x8005, 3
+# 211 "data/maps/TosaPort_Station/scripts.pory"
+	setvar VAR_0x8007, 2
+# 212 "data/maps/TosaPort_Station/scripts.pory"
 	goto TosaGateway_FareGate
 	return
 
 
 TosaGateway_FareGateSouth::
-# 214 "data/maps/TosaPort_Station/scripts.pory"
-	setvar VAR_0x8004, 4
-# 215 "data/maps/TosaPort_Station/scripts.pory"
-	setvar VAR_0x8005, 5
 # 216 "data/maps/TosaPort_Station/scripts.pory"
+	setvar VAR_0x8004, 4
+# 217 "data/maps/TosaPort_Station/scripts.pory"
+	setvar VAR_0x8005, 5
+# 218 "data/maps/TosaPort_Station/scripts.pory"
+	setvar VAR_0x8007, 4
+# 219 "data/maps/TosaPort_Station/scripts.pory"
 	goto TosaGateway_FareGate
 	return
 
 
 TosaGateway_FareGate::
-# 220 "data/maps/TosaPort_Station/scripts.pory"
-	lockall
-# 221 "data/maps/TosaPort_Station/scripts.pory"
-	checkitem ITEM_RAIL_CARD
 # 223 "data/maps/TosaPort_Station/scripts.pory"
+	lockall
+# 224 "data/maps/TosaPort_Station/scripts.pory"
+	checkitem ITEM_RAIL_CARD
+# 226 "data/maps/TosaPort_Station/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq TosaGateway_FareGate_3
 TosaGateway_FareGate_1:
-# 237 "data/maps/TosaPort_Station/scripts.pory"
-	specialvar VAR_0x8006, GetPlayerFacingDirection
-# 238 "data/maps/TosaPort_Station/scripts.pory"
-	playse SE_FARE_GATE_TAP
-# 239 "data/maps/TosaPort_Station/scripts.pory"
-	delay 16
 # 240 "data/maps/TosaPort_Station/scripts.pory"
-	hidefollower
+	specialvar VAR_0x8006, GetPlayerFacingDirection
 # 241 "data/maps/TosaPort_Station/scripts.pory"
-	setmetatile VAR_0x8004, VAR_0x8005, METATILE_UrbanInterior_FareGate_Gate_Open_B, FALSE
+	playse SE_FARE_GATE_TAP
 # 242 "data/maps/TosaPort_Station/scripts.pory"
-	special DrawWholeMapView
+	delay 16
 # 243 "data/maps/TosaPort_Station/scripts.pory"
-	playse SE_FARE_GATE_OPEN
+	hidefollower
 # 244 "data/maps/TosaPort_Station/scripts.pory"
+	setmetatile VAR_0x8004, VAR_0x8007, METATILE_UrbanInterior_FareGate_Cabinet_Flap_Open_A, TRUE
+# 245 "data/maps/TosaPort_Station/scripts.pory"
+	setmetatile VAR_0x8004, VAR_0x8005, METATILE_UrbanInterior_FareGate_Gate_Open_B, FALSE
+# 246 "data/maps/TosaPort_Station/scripts.pory"
+	special DrawWholeMapView
+# 247 "data/maps/TosaPort_Station/scripts.pory"
+	playse SE_FARE_GATE_OPEN
+# 248 "data/maps/TosaPort_Station/scripts.pory"
 	compare VAR_0x8006, DIR_WEST
 	goto_if_eq TosaGateway_FareGate_7
-# 247 "data/maps/TosaPort_Station/scripts.pory"
+# 251 "data/maps/TosaPort_Station/scripts.pory"
 	applymovement OBJ_EVENT_ID_PLAYER, TosaGateway_FareGate_Movement_1
 TosaGateway_FareGate_6:
-# 249 "data/maps/TosaPort_Station/scripts.pory"
-	waitmovement 0
-# 250 "data/maps/TosaPort_Station/scripts.pory"
-	setmetatile VAR_0x8004, VAR_0x8005, METATILE_UrbanInterior_FareGate_Gate_B, TRUE
-# 251 "data/maps/TosaPort_Station/scripts.pory"
-	special DrawWholeMapView
-# 252 "data/maps/TosaPort_Station/scripts.pory"
-	playse SE_FARE_GATE_SHUT
 # 253 "data/maps/TosaPort_Station/scripts.pory"
+	waitmovement 0
+# 254 "data/maps/TosaPort_Station/scripts.pory"
+	setmetatile VAR_0x8004, VAR_0x8007, METATILE_UrbanInterior_FareGate_Cabinet_Flap_A, TRUE
+# 255 "data/maps/TosaPort_Station/scripts.pory"
+	setmetatile VAR_0x8004, VAR_0x8005, METATILE_UrbanInterior_FareGate_Gate_B, TRUE
+# 256 "data/maps/TosaPort_Station/scripts.pory"
+	special DrawWholeMapView
+# 257 "data/maps/TosaPort_Station/scripts.pory"
+	playse SE_FARE_GATE_SHUT
+# 258 "data/maps/TosaPort_Station/scripts.pory"
 	releaseall
 	end
 
 TosaGateway_FareGate_2:
-# 224 "data/maps/TosaPort_Station/scripts.pory"
+# 227 "data/maps/TosaPort_Station/scripts.pory"
 	playse SE_FARE_GATE_DENIED
-# 225 "data/maps/TosaPort_Station/scripts.pory"
+# 228 "data/maps/TosaPort_Station/scripts.pory"
 	msgbox TosaGateway_FareGate_Text_0, MSGBOX_DEFAULT
-# 226 "data/maps/TosaPort_Station/scripts.pory"
+# 229 "data/maps/TosaPort_Station/scripts.pory"
 	compare VAR_TELOK_TOWN_STATE, 4
 	goto_if_ge TosaGateway_FareGate_11
 TosaGateway_FareGate_10:
-# 234 "data/maps/TosaPort_Station/scripts.pory"
+# 237 "data/maps/TosaPort_Station/scripts.pory"
 	releaseall
 	end
 
 TosaGateway_FareGate_3:
-# 223 "data/maps/TosaPort_Station/scripts.pory"
+# 226 "data/maps/TosaPort_Station/scripts.pory"
 	compare VAR_RAILWAY_TUNNELS_STATE, 0
 	goto_if_eq TosaGateway_FareGate_2
 	goto TosaGateway_FareGate_1
 
 TosaGateway_FareGate_7:
-# 245 "data/maps/TosaPort_Station/scripts.pory"
+# 249 "data/maps/TosaPort_Station/scripts.pory"
 	applymovement OBJ_EVENT_ID_PLAYER, TosaGateway_FareGate_Movement_0
 	goto TosaGateway_FareGate_6
 
 TosaGateway_FareGate_11:
-# 227 "data/maps/TosaPort_Station/scripts.pory"
-	closemessage
-# 228 "data/maps/TosaPort_Station/scripts.pory"
-	playse SE_PIN
-# 229 "data/maps/TosaPort_Station/scripts.pory"
-	applymovement LOCALID_STATION_GUARD, TosaGateway_EventScript_GuardApproach_Movement_0
 # 230 "data/maps/TosaPort_Station/scripts.pory"
-	waitmovement 0
+	closemessage
 # 231 "data/maps/TosaPort_Station/scripts.pory"
-	msgbox TosaGateway_FareGate_Text_1, MSGBOX_DEFAULT
+	playse SE_PIN
 # 232 "data/maps/TosaPort_Station/scripts.pory"
+	applymovement LOCALID_STATION_GUARD, TosaGateway_EventScript_GuardApproach_Movement_0
+# 233 "data/maps/TosaPort_Station/scripts.pory"
+	waitmovement 0
+# 234 "data/maps/TosaPort_Station/scripts.pory"
+	msgbox TosaGateway_FareGate_Text_1, MSGBOX_DEFAULT
+# 235 "data/maps/TosaPort_Station/scripts.pory"
 	goto TosaGateway_EventScript_Escort
 	goto TosaGateway_FareGate_10
 
@@ -523,19 +531,19 @@ TosaGateway_EventScript_GuardApproach_Movement_4:
 	face_up
 	step_end
 
-# 245 "data/maps/TosaPort_Station/scripts.pory"
+# 249 "data/maps/TosaPort_Station/scripts.pory"
 TosaGateway_FareGate_Movement_0:
-# 245 "data/maps/TosaPort_Station/scripts.pory"
+# 249 "data/maps/TosaPort_Station/scripts.pory"
 	walk_left
-# 245 "data/maps/TosaPort_Station/scripts.pory"
+# 249 "data/maps/TosaPort_Station/scripts.pory"
 	walk_left
 	step_end
 
-# 247 "data/maps/TosaPort_Station/scripts.pory"
+# 251 "data/maps/TosaPort_Station/scripts.pory"
 TosaGateway_FareGate_Movement_1:
-# 247 "data/maps/TosaPort_Station/scripts.pory"
+# 251 "data/maps/TosaPort_Station/scripts.pory"
 	walk_right
-# 247 "data/maps/TosaPort_Station/scripts.pory"
+# 251 "data/maps/TosaPort_Station/scripts.pory"
 	walk_right
 	step_end
 
@@ -672,12 +680,12 @@ TosaGateway_Kid_Text_0:
 	.string "reserve! They're so fluffy!$"
 
 TosaGateway_FareGate_Text_0:
-# 225 "data/maps/TosaPort_Station/scripts.pory"
+# 228 "data/maps/TosaPort_Station/scripts.pory"
 	.string "The gate won't open. Passengers need a\n"
 	.string "Rail Card to go through.$"
 
 TosaGateway_FareGate_Text_1:
-# 231 "data/maps/TosaPort_Station/scripts.pory"
+# 234 "data/maps/TosaPort_Station/scripts.pory"
 	.string "Guard: Hang on! You're Professor Palm's\n"
 	.string "assistant, aren't you?$"
 

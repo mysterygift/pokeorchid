@@ -651,9 +651,9 @@ WALK, BLOCK = 0x3000, 0x0400        # walkable: elevation 3; blocked: collision 
 GATEHOUSE = [
     "uuSDdABuuuuDdu",
     "lllllEF({)llll",
-    "ppppT..[^]....",
+    "ppppK..[^]....",
     "eeppGo.<=>....",
-    "eeqpTv.c_C....",
+    "eeqpKv.c_C....",
     "eeppGooho.....",
     "ffffT.v.......",
     ".ss...v...ss..",
@@ -673,6 +673,7 @@ TILE_KEY = {  # char -> (metatile label, walkable)
     "[": ("Booth_Fascia_L", False), "^": ("Booth_Fascia_M", False), "]": ("Booth_Fascia_R", False),
     "<": ("Booth_Facade_L", False), "=": ("Booth_Facade_M", False), ">": ("Booth_Facade_R", False),
     "c": ("Booth_Counter_L", False), "_": ("Booth_Counter_M", False), "C": ("Booth_Counter_R", False),
+    "K": ("FareGate_Cabinet_Flap", False),             # a block with a gate below it
     "T": ("FareGate_Cabinet", False), "G": ("FareGate_Gate", False), "f": ("FareGate_Fence_H", False),
     "s": ("Concourse_Seat", True),
     "M": ("Concourse_ExitMat_L", True), "N": ("Concourse_ExitMat_R", True),

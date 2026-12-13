@@ -204,15 +204,18 @@ script TosaGateway_Kid {
 // Fare gates (x 4, rows 3 and 5; bg events on the gate tiles). Face a gate and press A: the Rail
 // Card is tapped, the flaps open, the player walks through in the direction they face (east or west)
 // and the flaps close behind them. Both gates are on odd rows, so they use the _B (Paving_B) art.
+// The upper flap starts on the block above the gate, so that tile (VAR_0x8007 = its y) swaps too.
 script TosaGateway_FareGateNorth {
     setvar(VAR_0x8004, 4)
     setvar(VAR_0x8005, 3)
+    setvar(VAR_0x8007, 2)
     goto(TosaGateway_FareGate)
 }
 
 script TosaGateway_FareGateSouth {
     setvar(VAR_0x8004, 4)
     setvar(VAR_0x8005, 5)
+    setvar(VAR_0x8007, 4)
     goto(TosaGateway_FareGate)
 }
 
@@ -238,6 +241,7 @@ script TosaGateway_FareGate {
     playse(SE_FARE_GATE_TAP)       // sounds: include/constants/train_sounds.h
     delay(16)
     hidefollower
+    setmetatile(VAR_0x8004, VAR_0x8007, METATILE_UrbanInterior_FareGate_Cabinet_Flap_Open_A, TRUE)
     setmetatile(VAR_0x8004, VAR_0x8005, METATILE_UrbanInterior_FareGate_Gate_Open_B, FALSE)
     special(DrawWholeMapView)
     playse(SE_FARE_GATE_OPEN)
@@ -247,6 +251,7 @@ script TosaGateway_FareGate {
         applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_right * 2))
     }
     waitmovement(0)
+    setmetatile(VAR_0x8004, VAR_0x8007, METATILE_UrbanInterior_FareGate_Cabinet_Flap_A, TRUE)
     setmetatile(VAR_0x8004, VAR_0x8005, METATILE_UrbanInterior_FareGate_Gate_B, TRUE)
     special(DrawWholeMapView)
     playse(SE_FARE_GATE_SHUT)

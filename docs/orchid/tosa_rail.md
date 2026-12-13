@@ -36,7 +36,11 @@ Green Tea ¥200 (`ITEM_GREEN_TEA`, restores 30 HP).
 Fare gates: the gate tiles are solid. Their bg events (`TosaGateway_FareGateNorth/South`) set the gate's
 x/y in `VAR_0x8004/5` and run `TosaGateway_FareGate`: no Rail Card → refusal message; otherwise it swaps
 in `FareGate_Gate_Open_B`, hides the follower, walks the player two tiles in the direction they face and
-swaps `FareGate_Gate_B` back. A new gate on an even row needs the `_A` ids instead. TEMP: the ticket
+swaps `FareGate_Gate_B` back. A new gate on an even row needs the `_A` ids instead. The upper flap starts on
+the block above the gate: that block is `FareGate_Cabinet_Flap_A`, and the script swaps it with
+`FareGate_Cabinet_Flap_Open_A` at the same time (its y is `VAR_0x8007`). Only even-row blocks have a flap version.
+The open gate's lower flap is in the top layer, so it draws over the player's feet. The concourse export is at
+223 tiles; the furniture starts at 224, so move that (`station_furniture/kit.json`) before adding more. TEMP: the ticket
 booth clerk gives a Rail Card if you have none.
 
 Train sprite: `graphics/train/train.png` is Lo8jd's train, cut from `dev_scripts/train_sprite/lo8jd/sheet.png` by

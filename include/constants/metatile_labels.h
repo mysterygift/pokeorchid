@@ -1569,6 +1569,8 @@
 #define METATILE_UrbanInterior_ExitMat                         0x20F
 #define METATILE_UrbanInterior_FareGate_Cabinet_A              0x2C4
 #define METATILE_UrbanInterior_FareGate_Cabinet_B              0x2D0
+#define METATILE_UrbanInterior_FareGate_Cabinet_Flap_A         0x2DB
+#define METATILE_UrbanInterior_FareGate_Cabinet_Flap_Open_A    0x2DC
 #define METATILE_UrbanInterior_FareGate_Fence_H_A              0x2C7
 #define METATILE_UrbanInterior_FareGate_Fence_H_B              0x2D3
 #define METATILE_UrbanInterior_FareGate_Gate_A                 0x2C5

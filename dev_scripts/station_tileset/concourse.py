@@ -4,8 +4,8 @@ Station concourse kit for gTileset_UrbanInterior (imported by export_tileset.py)
 Adds, from metatile 0x2B0 on (after the escalator block):
   * concourse back wall (2 rows), tactile guide strips (V, H, blister pad); the floor itself is
     the platform paving (Paving_A on even rows, Paving_B on odd rows)
-  * fare gates for a north-south gate line: cabinet, gate passage closed / open (the player walks
-    through east-west, see TosaGateway_FareGate), and a glass fence for an east-west run
+  * fare gates for a north-south gate line: cabinet (plain, or with the flap of the gate below it),
+    gate passage closed / open (the player walks through east-west, see TosaGateway_FareGate), and a glass fence for an east-west run
   * ticket booth 3x4 (a building in the building): roof L/M/R over the lower wall row, roof
     front + fascia L/M/R, facade L/M/R (service window in the middle), counter L/M/R
   * waiting seat (the Battle Tent seat art, top layer, on paving)
@@ -231,37 +231,73 @@ def gate_cabinet(Block, v):
     return b
 
 
-def flap(b, y0, y1):
-    """One stretch of acrylic flap seen from above, with its shadow on the floor to the right."""
-    shade(b, 11, y0, 11, y1)
-    b.rect(5, y0, 5, y1, S1)
-    b.rect(6, y0, 6, y1, WHITE)
-    b.rect(7, y0, 9, y1, BLUE)
-    b.rect(10, y0, 10, y1, OUT)
+def gate_flaps(opened):
+    """The two flaps of one gate as {(x, y): colour} layers: floor shadow, under the player, over the
+    player. y = 0 is the top of the gate tile, so y < 0 falls on the block above it.
+
+    The flaps are raised panels, not floor markings. The upper one comes out of the grey face of the
+    block above and has a front edge of its own; its shadow is clear of it. The lower one is nearer the
+    viewer than someone standing in the gate, so the open gate draws it over their feet."""
+    shadow, under, over = {}, {}, {}
+
+    def rect(layer, x0, y0, x1, y1, c):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                layer[x, y] = c
+
+    end = -2 if opened else 3                              # last lit row of the upper flap
+    rect(under, 5, -5, 5, end + 3, S1)
+    rect(under, 10, -5, 10, end + 3, OUT)
+    rect(under, 7, -5, 9, end, BLUE)                       # lit top
+    rect(under, 6, -5, 6, end, WHITE)
+    rect(under, 6, end, 9, end, WHITE)
+    rect(under, 6, end + 1, 9, end + 3, BLUE_D)            # front edge
+    rect(under, 6, end + 4, 9, end + 4, OUT)
+    rect(shadow, 7, 0, 12, end + 6, SHADOW)
+    start = 13 if opened else 8                            # back edge of the lower flap
+    rect(over, 5, start + 1, 5, 15, S1)
+    rect(over, 10, start + 1, 10, 15, OUT)
+    rect(over, 6, start, 9, start, S1)
+    rect(over, 7, start + 1, 9, 15, BLUE)
+    rect(over, 6, start + 1, 6, 15, WHITE)
+    rect(over, 6, start + 1, 9, start + 1, WHITE)
+    rect(shadow, 11, start + 2, 12, 15, SHADOW)
+    return shadow, under, over
 
 
-def gate_passage(Block, v):
-    """Gate between two blocks stacked north-south; the player walks through east-west.
-    The two flaps run right up to the blocks above and below and meet in the middle."""
-    b = floor(Block, v)
-    flap(b, 0, 15)
-    b.rect(6, 6, 9, 6, BLUE_D)                             # end of the upper flap
-    b.rect(5, 7, 10, 7, OUT)                               # where the two meet
-    b.rect(6, 8, 9, 8, WHITE)
+def gate_cabinet_flap(Block, v, opened):
+    """Gate block with a gate to the south of it: the upper flap starts on its grey face."""
+    b = gate_cabinet(Block, v)
+    for (x, y), c in gate_flaps(opened)[1].items():
+        b.put(x, y + 16, c)                                # rows 0-15 belong to the gate tile below
     return b
 
 
-def gate_open(Block, v):
-    """The same gate with the flaps slid back, only their ends poking out of the blocks
-    (swapped in by the gate script)."""
+def gate_bottom(Block, v, opened):
+    """Gate between two blocks stacked north-south; the player walks through east-west. Shut, both flaps
+    are here. Open (swapped in by the gate script), the lower one moves to gate_open_top."""
     b = floor(Block, v)
-    flap(b, 0, 1)
-    b.rect(6, 1, 9, 1, BLUE_D)
-    b.rect(6, 2, 9, 2, OUT)
-    shade(b, 6, 3, 10, 3)
-    flap(b, 14, 15)
-    b.rect(6, 13, 9, 13, OUT)
-    b.rect(6, 14, 9, 14, WHITE)
+    shadow, under, over = gate_flaps(opened)
+    for x, y in shadow:
+        shade(b, x, y, x, y)
+    for (x, y), c in list(under.items()) + ([] if opened else list(over.items())):
+        if y >= 0:
+            b.put(x, y, c)
+    return b
+
+
+def gate_passage(Block, v):
+    return gate_bottom(Block, v, False)
+
+
+def gate_open(Block, v):
+    return gate_bottom(Block, v, True)
+
+
+def gate_open_top(Block):
+    b = Block()
+    for (x, y), c in gate_flaps(True)[2].items():
+        b.put(x, y, c)
     return b
 
 
@@ -440,7 +476,7 @@ def floor_prop_defs(Block, F):
             ("Concourse_Seat_" + v, F, lambda v=v: floor(Block, v), lambda: seat_top(Block), MB_NORMAL, LAYER_COVERED),
             ("FareGate_Cabinet_" + v, F, lambda v=v: gate_cabinet(Block, v), None, MB_NORMAL, LAYER_COVERED),
             ("FareGate_Gate_" + v, F, lambda v=v: gate_passage(Block, v), None, MB_NORMAL, LAYER_COVERED),
-            ("FareGate_Gate_Open_" + v, F, lambda v=v: gate_open(Block, v), None, MB_NORMAL, LAYER_COVERED),
+            ("FareGate_Gate_Open_" + v, F, lambda v=v: gate_open(Block, v), lambda: gate_open_top(Block), MB_NORMAL, LAYER_NORMAL),
             ("FareGate_Fence_H_" + v, F, lambda v=v: fence_h(Block, v), None, MB_NORMAL, LAYER_COVERED),
             ("Concourse_ExitMat_L_" + v, F, lambda v=v: exit_mat(Block, "L", v), None, MB_SOUTH_ARROW_WARP, LAYER_NORMAL),
             ("Concourse_ExitMat_R_" + v, F, lambda v=v: exit_mat(Block, "R", v), None, MB_SOUTH_ARROW_WARP, LAYER_NORMAL),
@@ -477,4 +513,7 @@ def concourse_defs(Block):
     ] + floor_prop_defs(Block, F) + [                      # append new pieces here: ids follow the order
         ("DepartureBoard_L", wallp, lambda: wt.half(Block, 0), lambda: board_half(Block, 0), MB_NORMAL, LAYER_COVERED),
         ("DepartureBoard_R", wallp, lambda: wt.half(Block, 0), lambda: board_half(Block, 1), MB_NORMAL, LAYER_COVERED),
+        # blocks with a gate below them (even rows only so far); the gate script swaps them with the gate
+        ("FareGate_Cabinet_Flap_A", F, lambda: gate_cabinet_flap(Block, "A", False), None, MB_NORMAL, LAYER_COVERED),
+        ("FareGate_Cabinet_Flap_Open_A", F, lambda: gate_cabinet_flap(Block, "A", True), None, MB_NORMAL, LAYER_COVERED),
     ]
