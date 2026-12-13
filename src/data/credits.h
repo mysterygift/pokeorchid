@@ -53,6 +53,7 @@ enum
     PAGE_BRAILLE_CODE_CHECK_2,
     PAGE_SPECIAL_THANKS_5,
     PAGE_SPECIAL_THANKS_6,
+    PAGE_SPECIAL_THANKS_7,
     PAGE_TASK_MANAGERS,
     PAGE_PRODUCERS,
     PAGE_EXECUTIVE_DIRECTOR,
@@ -224,6 +225,8 @@ static const u8 sCreditsText_ShellieDow[]                     = _("Shellie Dow")
 static const u8 sCreditsText_Ekat99[]                         = _("ekat99");
 static const u8 sCreditsText_JTreecko252[]                    = _("J-Treecko252");
 static const u8 sCreditsText_Lo8jd[]                          = _("Lo8jd");
+static const u8 sCreditsText_DiegoWT[]                        = _("DiegoWT");
+static const u8 sCreditsText_Aveontrainer[]                   = _("aveontrainer");
 static const u8 sCreditsText_ErikJohnson[]                    = _("Erik Johnson");
 static const struct CreditsEntry sCreditsEntry_EmptyString                      = { 0, FALSE, sCreditsText_EmptyString};
 static const struct CreditsEntry sCreditsEntry_PkmnEmeraldVersion               = { 7,  TRUE, sCreditsText_PkmnEmeraldVersion};
@@ -386,6 +389,8 @@ static const struct CreditsEntry sCreditsEntry_ShellieDow                       
 static const struct CreditsEntry sCreditsEntry_Ekat99                           = { 0, FALSE, sCreditsText_Ekat99};
 static const struct CreditsEntry sCreditsEntry_JTreecko252                      = { 0, FALSE, sCreditsText_JTreecko252};
 static const struct CreditsEntry sCreditsEntry_Lo8jd                            = { 0, FALSE, sCreditsText_Lo8jd};
+static const struct CreditsEntry sCreditsEntry_DiegoWT                          = { 0, FALSE, sCreditsText_DiegoWT};
+static const struct CreditsEntry sCreditsEntry_Aveontrainer                     = { 0, FALSE, sCreditsText_Aveontrainer};
 static const struct CreditsEntry sCreditsEntry_ErikJohnson                      = { 0, FALSE, sCreditsText_ErikJohnson};
 
 #define _ &sCreditsEntry_EmptyString
@@ -761,6 +766,13 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_Ekat99,
         &sCreditsEntry_JTreecko252,
         &sCreditsEntry_Lo8jd,
+    },
+    [PAGE_SPECIAL_THANKS_7] = {
+        _,
+        &sCreditsEntry_SpecialThanks,
+        &sCreditsEntry_DiegoWT,
+        &sCreditsEntry_Aveontrainer,
+        _,
     },
     [PAGE_TASK_MANAGERS] = {
         _,

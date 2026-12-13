@@ -409,6 +409,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MartSign;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonResearcher;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cynthia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Faba;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ConstructionWorker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonBreederM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonBreederF;
 // Begin Pokémon event objects
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokeBall;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Follower;
@@ -836,6 +839,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_HOLON_RESEARCHER] = &gObjectEventGraphicsInfo_HolonResearcher,
     [OBJ_EVENT_GFX_CYNTHIA] = &gObjectEventGraphicsInfo_Cynthia,
     [OBJ_EVENT_GFX_FABA] = &gObjectEventGraphicsInfo_Faba,
+    [OBJ_EVENT_GFX_CONSTRUCTION_WORKER] = &gObjectEventGraphicsInfo_ConstructionWorker,
+    [OBJ_EVENT_GFX_POKEMON_BREEDER_M] = &gObjectEventGraphicsInfo_PokemonBreederM,
+    [OBJ_EVENT_GFX_POKEMON_BREEDER_F] = &gObjectEventGraphicsInfo_PokemonBreederF,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {

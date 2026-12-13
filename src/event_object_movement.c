@@ -549,6 +549,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NpcGreenReflection,    OBJ_EVENT_PAL_TAG_NPC_GREEN_REFLECTION},
     {gObjectEventPal_NpcWhiteReflection,    OBJ_EVENT_PAL_TAG_NPC_WHITE_REFLECTION},
     {gObjectEventPal_NpcSchoolKidF,         OBJ_EVENT_PAL_TAG_NPC_SCHOOL_KID_F},
+    {gObjectEventPal_NpcConstructionWorker, OBJ_EVENT_PAL_TAG_NPC_CONSTRUCTION_WORKER},
+    {gObjectEventPal_NpcPokemonBreederM,    OBJ_EVENT_PAL_TAG_NPC_POKEMON_BREEDER_M},
+    {gObjectEventPal_NpcPokemonBreederF,    OBJ_EVENT_PAL_TAG_NPC_POKEMON_BREEDER_F},
     {gObjectEventPal_HolonSphere,           OBJ_EVENT_PAL_TAG_HOLON_SPHERE},   // Orchid Holon
 #if IS_FRLG
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},

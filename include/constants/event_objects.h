@@ -436,6 +436,10 @@ enum
     OBJ_EVENT_GFX_CYNTHIA,
     OBJ_EVENT_GFX_HOLON_SPHERE,   // Orchid Holon: stone sphere at Holon Lake (OBJ palette swap = glow)
     OBJ_EVENT_GFX_FABA,           // Wavebreak Voyages: Holon Leader Faba (npc_3)
+    // Orchid: art by DiegoWT and aveontrainer, each on its own palette
+    OBJ_EVENT_GFX_CONSTRUCTION_WORKER,
+    OBJ_EVENT_GFX_POKEMON_BREEDER_M,
+    OBJ_EVENT_GFX_POKEMON_BREEDER_F,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -592,6 +596,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_SEAGALLOP               0x1132
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
 #define OBJ_EVENT_PAL_TAG_NPC_SCHOOL_KID_F        0x1134 // Orchid: School Kid F has her own OW palette
+#define OBJ_EVENT_PAL_TAG_NPC_CONSTRUCTION_WORKER 0x1135
+#define OBJ_EVENT_PAL_TAG_NPC_POKEMON_BREEDER_M   0x1136
+#define OBJ_EVENT_PAL_TAG_NPC_POKEMON_BREEDER_F   0x1137
 #define OBJ_EVENT_PAL_TAG_HOLON_SPHERE            0x113A // Orchid Holon: lake sphere (glow = palette swap)
 
 #if OW_FOLLOWERS_POKEBALLS

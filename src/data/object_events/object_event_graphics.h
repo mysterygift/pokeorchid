@@ -479,6 +479,9 @@ const u16 gObjectEventPal_NpcPinkReflection[] = INCGFX_U16("graphics/object_even
 const u16 gObjectEventPal_NpcGreenReflection[] = INCGFX_U16("graphics/object_events/palettes/npc_green_reflection.pal", ".gbapal");
 const u16 gObjectEventPal_NpcWhiteReflection[] = INCGFX_U16("graphics/object_events/palettes/npc_white_reflection.pal", ".gbapal");
 const u16 gObjectEventPal_NpcSchoolKidF[] = INCGFX_U16("graphics/object_events/palettes/npc_school_kid_f.pal", ".gbapal");
+const u16 gObjectEventPal_NpcConstructionWorker[] = INCGFX_U16("graphics/object_events/palettes/npc_construction_worker.pal", ".gbapal");
+const u16 gObjectEventPal_NpcPokemonBreederM[] = INCGFX_U16("graphics/object_events/palettes/npc_pokemon_breeder_m.pal", ".gbapal");
+const u16 gObjectEventPal_NpcPokemonBreederF[] = INCGFX_U16("graphics/object_events/palettes/npc_pokemon_breeder_f.pal", ".gbapal");
 
 // Orchid (Tosa) trainer classes
 const u32 gObjectEventPic_TouristM[] = INCGFX_U32("graphics/object_events/pics/people/tourist_m.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -504,6 +507,9 @@ const u32 gObjectEventPic_MartSign[] = INCGFX_U32("graphics/object_events/pics/m
 const u32 gObjectEventPic_HolonResearcher[] = INCGFX_U32("graphics/object_events/pics/people/holon_researcher.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Cynthia[] = INCGFX_U32("graphics/object_events/pics/people/cynthia.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Faba[] = INCGFX_U32("graphics/object_events/pics/people/faba.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_ConstructionWorker[] = INCGFX_U32("graphics/object_events/pics/people/construction_worker.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_PokemonBreederM[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_PokemonBreederF[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 
 // Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe). They used to sit inside
 // the IS_FRLG block, which left NULL graphics pointers and crashed on respawn ("Jumped to invalid address").
