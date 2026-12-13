@@ -1139,7 +1139,7 @@ static void PCTurnOnEffect(struct Task *task)
 
 // Orchid Centres (gTileset_OrchidCentre) have a tablet terminal with no on/off frames, so keep the
 // tablet instead of drawing the vanilla Building PC monitor over it.
-#define METATILE_OrchidCentre_Tablet 0x21E
+#define METATILE_OrchidCentre_Tablet 0x21D
 
 static u16 OrchidCentre_PCMetatile(u16 metatileId)
 {
