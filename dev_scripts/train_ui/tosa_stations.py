@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """
 Tosa Rail: the real network (round 3, approved 2026-11-18) — every station's maps and data from one
-table. Re-runnable: rewrites what it owns, leaves everything else alone.
+table. Re-runnable: maps and layouts are created once and then yours to edit, so a re-run only adds
+what is missing. To regenerate one from scratch, delete its folder first. The station table, flags,
+constants and network.json are rewritten every time.
 
 Per station (Tosa Port already exists; its platform is only recoloured):
-    <Town>                  exterior, created only if missing (then the user's to edit): the Tosa Port
+    <Town>                  exterior, the Tosa Port
                             gatehouse building in a clearing; placeholders.py enlarges it to town size
     <Town>_Station          concourse: copy of the Tosa Port gatehouse without its story NPCs or
-                            rear arch; fare gates reuse TosaGateway_FareGateNorth/South
+                            rear arch; fare gates reuse TosaGateway_FareGateNorth/South, drinks
+                            machine uses Common_EventScript_DrinksVendingMachine
     <Town>_StationPlatform  platform: copy of the Tosa Port platform, wall in the line's colour
                             (gTileset_UrbanPlatform; interchanges split the wall per line)
 All new maps go in gMapGroup_TosaCities.
@@ -134,9 +137,9 @@ def warp(x, y, dest, wid, elevation=0):
     return OrderedDict([("x", x), ("y", y), ("elevation", elevation), ("dest_map", dest), ("dest_warp_id", str(wid))])
 
 
-def sign(x, y, script):
+def sign(x, y, script, facing="BG_EVENT_PLAYER_FACING_ANY"):
     return OrderedDict([("type", "sign"), ("x", x), ("y", y), ("elevation", 0),
-                        ("player_facing_dir", "BG_EVENT_PLAYER_FACING_ANY"), ("script", script)])
+                        ("player_facing_dir", facing), ("script", script)])
 
 
 def map_json(name, layout, music, mapsec, mtype, objects, warps, bgs, outdoor):
@@ -291,10 +294,23 @@ def main():
     border_plat = read_bin(P("data", "layouts", "TosaPort_StationPlatform", "border.bin"))
 
     def put_layout(lid, name, folder, w, h, g, border, primary, secondary):
+        """Create a layout once; after that its blocks, border and layouts.json entry are never touched."""
         assert len(g) == w * h
-        write_bin(P("data", "layouts", folder, "map.bin"), g)
-        write_bin(P("data", "layouts", folder, "border.bin"), border)
-        layouts[lid] = layout_entry(lid, name, w, h, primary, secondary, folder)
+        for fname, blocks in (("map.bin", g), ("border.bin", border)):
+            path = P("data", "layouts", folder, fname)
+            if not os.path.exists(path):
+                write_bin(path, blocks)
+        if lid not in layouts:
+            layouts[lid] = layout_entry(lid, name, w, h, primary, secondary, folder)
+
+    def put_map(name, *args):
+        """Create a map.json once; after that its events, music etc. are never touched."""
+        path = P("data", "maps", name, "map.json")
+        if not os.path.exists(path):
+            write_json(path, map_json(name, *args))
+            created.append(name)
+
+    created = []
 
     # shared concourse; platforms shared per line set
     w, h, g = concourse_blocks()
@@ -319,23 +335,22 @@ def main():
     maps, group = {"TOSA_PORT": "MAP_TOSA_PORT_STATION_PLATFORM"}, []
     for key, name, prefix, mapsec, lines, vflag, music, mtype in STATIONS[1:]:
         ext, conc, plat = prefix, prefix + "_Station", prefix + "_StationPlatform"
-        if not os.path.exists(P("data", "maps", ext, "map.json")):
-            # created once, then the user's (and dev_scripts/tosa_maps/placeholders.py's) to edit
+        if not os.path.exists(P("data", "maps", ext, "map.json")):   # later enlarged by tosa_maps/placeholders.py
             w, h, g = exterior_blocks()
             put_layout("LAYOUT_" + snake(ext), ext, ext, w, h, g, border_ext, "gTileset_General", "gTileset_TosaPort")
-            write_json(P("data", "maps", ext, "map.json"), map_json(
-                ext, "LAYOUT_" + snake(ext), music, mapsec, mtype, [],
-                [warp(7, 7, map_id(conc), 0)], [], True))
-        write_json(P("data", "maps", conc, "map.json"), map_json(
+            put_map(ext, "LAYOUT_" + snake(ext), music, mapsec, mtype, [],
+                    [warp(7, 7, map_id(conc), 0)], [], True)
+        put_map(
             conc, "LAYOUT_TOSA_RAIL_CONCOURSE", music, mapsec, "MAP_TYPE_INDOOR",
             [obj("OBJ_EVENT_GFX_CLIPBOARD", 7, 4, "NULL", "MOVEMENT_TYPE_FACE_LEFT", 0),
              obj("OBJ_EVENT_GFX_LINK_RECEPTIONIST", 8, 3, "TosaRail_EventScript_Receptionist", elevation=0)],
             [warp(7, 10, map_id(ext), 0), warp(6, 10, map_id(ext), 0), warp(1, 4, map_id(plat), 0, 4)],
-            [sign(4, 3, "TosaGateway_FareGateNorth"), sign(4, 5, "TosaGateway_FareGateSouth")], False))
-        write_json(P("data", "maps", plat, "map.json"), map_json(
+            [sign(4, 3, "TosaGateway_FareGateNorth"), sign(4, 5, "TosaGateway_FareGateSouth"),
+             sign(13, 2, "Common_EventScript_DrinksVendingMachine", "BG_EVENT_PLAYER_FACING_NORTH")], False)
+        put_map(
             plat, plat_layout["_".join(l.upper() for l in lines)], music, mapsec, "MAP_TYPE_INDOOR",
             [obj("OBJ_EVENT_GFX_MAN_2", 11, 5, "TosaRail_EventScript_PlatformAttendant", "MOVEMENT_TYPE_FACE_LEFT")],
-            [warp(1, 7, map_id(conc), 2, 4)], [], False))
+            [warp(1, 7, map_id(conc), 2, 4)], [], False)
         for m in (ext, conc, plat):
             pory = P("data", "maps", m, "scripts.pory")
             if not os.path.exists(pory):
@@ -349,7 +364,8 @@ def main():
     mg = json.load(open(mg_path), object_pairs_hook=OrderedDict)
     if GROUP not in mg["group_order"]:
         mg["group_order"].append(GROUP)
-    mg[GROUP] = group
+    in_group = mg.setdefault(GROUP, [])                    # append only: map numbers must not shift
+    in_group += [m for m in group if m not in in_group]
     write_json(mg_path, mg)
     es_path = P("data", "event_scripts.s")
     es = open(es_path).read()
@@ -361,7 +377,7 @@ def main():
     write_flags()
     write_station_table(maps)
     write_network()
-    print("stations %d, new maps %d, platform layouts %s" % (len(STATIONS), len(group), sorted(plat_layout.values())))
+    print("stations %d, maps created: %s" % (len(STATIONS), ", ".join(created) or "none (all exist, left alone)"))
 
 
 if __name__ == "__main__":
