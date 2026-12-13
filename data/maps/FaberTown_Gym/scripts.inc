@@ -12,7 +12,7 @@ FaberTown_Gym_EventScript_Leader::
 
 FaberTown_Gym_EventScript_Defeated::
 # 9 "data/maps/FaberTown_Gym/scripts.pory"
-	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE02_GET
 # 10 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_Defeated_Text_0
 # 11 "data/maps/FaberTown_Gym/scripts.pory"

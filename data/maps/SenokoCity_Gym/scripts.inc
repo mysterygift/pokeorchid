@@ -12,7 +12,7 @@ SenokoCity_Gym_EventScript_Leader::
 
 SenokoCity_Gym_EventScript_Defeated::
 # 9 "data/maps/SenokoCity_Gym/scripts.pory"
-	setflag FLAG_BADGE08_GET
+	setflag FLAG_BADGE05_GET
 # 10 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Defeated_Text_0
 # 11 "data/maps/SenokoCity_Gym/scripts.pory"

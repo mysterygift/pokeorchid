@@ -12,7 +12,7 @@ ChanguCity_Gym_EventScript_Leader::
 
 ChanguCity_Gym_EventScript_Defeated::
 # 9 "data/maps/ChanguCity_Gym/scripts.pory"
-	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE07_GET
 # 10 "data/maps/ChanguCity_Gym/scripts.pory"
 	msgbox ChanguCity_Gym_EventScript_Defeated_Text_0
 # 11 "data/maps/ChanguCity_Gym/scripts.pory"

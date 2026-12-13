@@ -6,7 +6,7 @@ script BuraCity_Gym_EventScript_Leader {
 }
 
 script BuraCity_Gym_EventScript_Defeated {
-    setflag(FLAG_BADGE07_GET)
+    setflag(FLAG_BADGE03_GET)
     msgbox(format("{PLAYER} received the Maria Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
     release
 }

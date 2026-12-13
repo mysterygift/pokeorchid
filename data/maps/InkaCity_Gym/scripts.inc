@@ -12,7 +12,7 @@ InkaCity_Gym_EventScript_Leader::
 
 InkaCity_Gym_EventScript_Defeated::
 # 9 "data/maps/InkaCity_Gym/scripts.pory"
-	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE08_GET
 # 10 "data/maps/InkaCity_Gym/scripts.pory"
 	msgbox InkaCity_Gym_EventScript_Defeated_Text_0
 # 11 "data/maps/InkaCity_Gym/scripts.pory"

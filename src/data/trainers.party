@@ -258,10 +258,10 @@ Double Battle: Yes
 AI: Basic Trainer
 
 Plusle
-Level: 34
+Level: 42
 
 Minun
-Level: 34
+Level: 42
 
 === TRAINER_JUN_AND_HUI ===
 Name: Jun & Hui
@@ -273,10 +273,10 @@ Double Battle: Yes
 AI: Basic Trainer
 
 Volbeat
-Level: 34
+Level: 42
 
 Illumise
-Level: 34
+Level: 42
 
 === TRAINER_CHLOE ===
 Name: Chloe
@@ -288,10 +288,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Delcatty
-Level: 34
+Level: 42
 
 Jynx
-Level: 35
+Level: 43
 
 === TRAINER_IMRAN ===
 Name: Imran
@@ -303,13 +303,13 @@ Double Battle: No
 AI: Basic Trainer
 
 Ninjask
-Level: 34
+Level: 42
 
 Linoone
-Level: 34
+Level: 42
 
 Dodrio
-Level: 35
+Level: 43
 
 === TRAINER_SITI ===
 Name: Siti
@@ -321,10 +321,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Roselia
-Level: 35
+Level: 43
 
 Bellossom
-Level: 35
+Level: 43
 
 === TRAINER_HOCK_AND_LAN ===
 Name: Hock & Lan
@@ -336,10 +336,10 @@ Double Battle: Yes
 AI: Basic Trainer
 
 Azumarill
-Level: 35
+Level: 43
 
 Dewgong
-Level: 36
+Level: 44
 
 === TRAINER_YUKI ===
 Name: Yuki
@@ -351,13 +351,13 @@ Double Battle: No
 AI: Basic Trainer
 
 Spinda
-Level: 33
+Level: 41
 
 Castform
-Level: 33
+Level: 41
 
 Pelipper
-Level: 34
+Level: 42
 
 === TRAINER_FAIZ ===
 Name: Faiz
@@ -369,13 +369,13 @@ Double Battle: No
 AI: Basic Trainer
 
 Manectric
-Level: 34
+Level: 42
 
 Raichu
-Level: 34
+Level: 42
 
 Swellow
-Level: 35
+Level: 43
 
 === TRAINER_GUARDIAN_REGOLIS ===
 Name: Tomas
@@ -5065,23 +5065,23 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Machoke
-Level: 28
+Machop
+Level: 18
 
 Meditite
-Level: 28
+Level: 18
 
 Mienfoo
-Level: 28
+Level: 18
 
 Crabrawler
-Level: 29
+Level: 19
 
 Hawlucha
-Level: 29
+Level: 19
 
-Hariyama @ Black Belt
-Level: 30
+Makuhita @ Black Belt
+Level: 20
 Ability: Thick Fat
 - Fake Out
 - Force Palm
@@ -5098,30 +5098,30 @@ Double Battle: No
 AI: Basic Trainer
 
 Manectric
-Level: 46
+Level: 33
 
 Electivire
-Level: 46
+Level: 33
 
 Raichu
-Level: 47
+Level: 34
 
 SPECIES_ROTOM_FAN
-Level: 47
+Level: 34
 - Air Slash
 - Thunderbolt
 - Confuse Ray
 - Substitute
 
 SPECIES_ROTOM_FROST
-Level: 47
+Level: 34
 - Blizzard
 - Thunderbolt
 - Shadow Ball
 - Thunder Wave
 
 Magnezone @ Magnet
-Level: 48
+Level: 35
 Ability: Sturdy
 - Thunderbolt
 - Flash Cannon
@@ -5138,27 +5138,31 @@ Double Battle: No
 AI: Basic Trainer
 
 Delcatty
-Level: 42
+Level: 21
 
-Persian
-Level: 42
+Meowth
+Level: 21
 
 Espeon
-Level: 43
+Level: 22
 
-SPECIES_MEOWSTIC_F (F)
-Level: 43
+Espurr (F)
+Level: 22
 
 Laomeow @ Throat Spray
-Level: 44
+Level: 23
 Shiny: Yes
-- Hyper Voice
-- Psychic Noise
-- Shadow Ball
-- Calm Mind
+- Disarming Voice
+- Psybeam
+- Echoed Voice
+- Sing
 
 Purrchi
-Level: 46
+Level: 25
+- Feint Attack
+- Aqua Jet
+- Glare
+- Hone Claws
 
 === TRAINER_LEADER_LARRY ===
 Name: Larry
@@ -5170,29 +5174,33 @@ Double Battle: No
 AI: Basic Trainer
 
 Linoone
-Level: 23
+Level: 44
+- Body Slam
+- Surf
+- Flail
+- Belly Drum
 
-Vigoroth
-Level: 23
+Slaking
+Level: 44
 
 Oinkologne
-Level: 24
+Level: 45
 
-Dunsparce
-Level: 24
+Dudunsparce
+Level: 45
 
 Komala @ Sitrus Berry
-Level: 24
-- Slam
+Level: 45
+- Wood Hammer
 - Yawn
-- Defense Curl
-- Rollout
+- Sucker Punch
+- Slam
 
 Swellow @ Silk Scarf
-Level: 25
+Level: 46
 Ability: Guts
 - Facade
-- Aerial Ace
+- Brave Bird
 - Quick Attack
 - Double Team
 
@@ -5205,28 +5213,32 @@ Music: Female
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 18
+Pelipper
+Level: 38
+- Surf
+- Air Slash
+- Ice Beam
+- Tailwind
 
-Marill
-Level: 18
+Azumarill
+Level: 38
 
-Tentacool
-Level: 18
+Tentacruel
+Level: 38
 
-Finizen
-Level: 19
+Palafin
+Level: 39
 
 Torpesquid
-Level: 19
+Level: 39
 
 Wishiwashi @ Mystic Water
-Level: 20
+Level: 40
 Ability: Schooling
-- Brine
-- Water Pulse
+- Surf
+- Ice Beam
+- Earthquake
 - Tearful Look
-- Beat Up
 
 === TRAINER_LEADER_TORK ===
 Name: Tork
@@ -5238,30 +5250,30 @@ Double Battle: No
 AI: Basic Trainer
 
 Gliscor
-Level: 33
+Level: 28
 Ability: Hyper Cutter
 - Aerial Ace
 - Dig
 - Knock Off
-- U-turn
+- Quick Attack
 
 Stunfisk
-Level: 33
-
-Gastrodon
-Level: 34
+Level: 28
 
 Krokorok
-Level: 34
+Level: 29
 
 Quagsire
-Level: 34
+Level: 29
+
+Gastrodon
+Level: 30
 
 Whiscash @ Soft Sand
-Level: 35
+Level: 30
 Ability: Oblivious
 - Earthquake
-- Muddy Water
+- Aqua Tail
 - Zen Headbutt
 - Amnesia
 
@@ -5275,22 +5287,26 @@ Double Battle: No
 AI: Basic Trainer
 
 Sneasel
-Level: 38
+Level: 46
 
 Weavile
-Level: 38
+Level: 46
+- Ice Punch
+- Assurance
+- Ice Shard
+- Brick Break
 
-Vanillish
-Level: 38
+Vanilluxe
+Level: 47
 
 Pinguin
-Level: 39
+Level: 47
 
 Walrein
-Level: 39
+Level: 47
 
 Avalugg @ Never-Melt Ice
-Level: 40
+Level: 48
 Ability: Sturdy
 - Avalanche
 - Crunch

@@ -12,7 +12,7 @@ MoongroveCity_Gym_EventScript_Leader::
 
 MoongroveCity_Gym_EventScript_Defeated::
 # 9 "data/maps/MoongroveCity_Gym/scripts.pory"
-	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE04_GET
 # 10 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_EventScript_Defeated_Text_0
 # 11 "data/maps/MoongroveCity_Gym/scripts.pory"

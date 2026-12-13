@@ -6,7 +6,7 @@ script FaberTown_Gym_EventScript_Leader {
 }
 
 script FaberTown_Gym_EventScript_Defeated {
-    setflag(FLAG_BADGE04_GET)
+    setflag(FLAG_BADGE02_GET)
     msgbox(format("{PLAYER} received the Meru Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
     release
 }

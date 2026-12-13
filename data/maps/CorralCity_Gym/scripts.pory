@@ -6,7 +6,7 @@ script CorralCity_Gym_EventScript_Leader {
 }
 
 script CorralCity_Gym_EventScript_Defeated {
-    setflag(FLAG_BADGE02_GET)
+    setflag(FLAG_BADGE06_GET)
     msgbox(format("{PLAYER} received the Marina Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
     release
 }

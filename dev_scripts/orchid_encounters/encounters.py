@@ -9,7 +9,8 @@ What it does
     and a night table (g<Map>_Night).
   * It owns every encounter entry whose map is in the Tosa/Tiksi map groups or uses a Tosa/Tiksi
     region map section (see owned_maps()). Re-running deletes those entries and writes the spec
-    below in their place, so it is idempotent. Battle Pyramid/Pike, Sevii, Holon, Voyages, Kanto
+    below in their place, so it is idempotent. Entries for a map with no spec (e.g.
+    RailwayTunnels_B1F, SnowTest) were made by hand and are kept. Battle Pyramid/Pike, Sevii, Holon, Voyages, Kanto
     and Hoenn tables are never touched.
   * Methods are checked against the map: land needs grass/cave/sand encounter metatiles, water and
     fishing need surfable water with encounters, rock smash needs a breakable rock object event.
@@ -109,12 +110,16 @@ class M:
 
 
 # ---------------------------------------------------------------------------------------------
-# The spec. Level curve = travel distance from Telok Town (MAPSEC_OLDALE_TOWN, cell 7,8):
-#   Telok -> South Tosa Reserve 1 -> Tosa Port ; Telok -> Route 311 -> Damp Path -> Wavebreak ;
-#   Telok -> STR2 -> STR3 -> NTR -> Timah -> 302/Mt Batok -> Faber -> 307 -> Pinestamp -> 308 ->
-#   Changu / 309 -> Bura -> East Tosa Reserve -> Senoko / 310 -> Juran ;
+# The spec. Levels follow the gym order (the leader's top level is in brackets):
+#   Timah (14) -> Faber (20) -> Bura (25) -> Moongrove (30) -> Senoko (35) -> Corral (40) ->
+#   Changu (46) -> Inka (48) -> League.
+#   1-2  Telok / Tosa Port, then the train to Timah -> 302 / Mt Batok -> Faber
+#   3    Faber -> 307 -> Pinestamp -> 308 -> 309 -> Bura
+#   4    Timah -> NTR (the gateway Ranger wants badges 1-3) -> STR3 -> Abandoned House -> STR4 -> Moongrove
+#   5    Bura -> East Tosa Reserve 2 / 3 -> Senoko
+#   6    ETR2 -> 310 -> Juran -> train -> Corral        7  Changu, 306        8  312 - 314 -> Inka
 #   Faber -> 303 -> Kantu Falls (Surf gate) -> 304 -> Galangal -> 305 -> Challenger Gate -> Trail.
-#   Water is levelled by when Surf / rods are usable, not by distance. Tiksi = post-game, 50-65.
+#   Water is levelled by when Surf / rods are usable. Tiksi = post-game, 50-65.
 # ---------------------------------------------------------------------------------------------
 TOSA = 'Tosa'
 TIKSI = 'Tiksi'
@@ -158,54 +163,49 @@ MAPS = [
            'WINGULL ZIGZAGOON SKWOVET FLETCHLING NIDORAN_F NIDORAN_M MAKUHITA ROOKIDEE ELECTRIKE WATTREL ABRA CRAMORANT',
            'HOOTHOOT ZIGZAGOON NICKIT WINGULL NIDORAN_F NIDORAN_M MAKUHITA MURKROW ELECTRIKE GASTLY ABRA IMPIDIMP')),
 
-    M('RailwayTunnels', TOSA, 'Under Tosa Port station', '5-9', 'Railway maintenance tunnels: Koffing in the exhaust, rats on the tracks, Magnemite and Joltik in the wiring. Night = rats and Ghosts.',
-      cave((5, 9),
-           'KOFFING RATTATA_ALOLA TRUBBISH ZUBAT GRIMER PIDOVE MAGNEMITE VENIPEDE DRILBUR JOLTIK TINKATINK GRIMER_ALOLA',
-           'RATTATA_ALOLA KOFFING RATTATA ZUBAT GASTLY TRUBBISH GRIMER EKANS JOLTIK GREAVARD TINKATINK RATICATE_ALOLA@10-12',
-           night_rate=14),
-      keep_without_tiles=True),
+    # RailwayTunnels_B1F / _B2F have no spec: their tables are edited by hand in wild_encounters.json.
 
-    M('SouthTosaReserve3', TOSA, 'STR2 - NTR / Abandoned House', '5-9 / surf 22', 'Reserve wetland crossroads; Purrchi stalk the rushes.',
-      land((5, 9),
-           'STARLY PIKIPEK LOTAD SHROOMISH NINCADA FOMANTIS BUDEW SURSKIT PURRCHI DEWPIDER SMOLIV TOGEDEMARU',
-           'HOOTHOOT SPINARAK LOTAD SHROOMISH NINCADA VENONAT BUDEW ODDISH PURRCHI DEWPIDER MORELULL GASTLY'),
-      surf(22, 'TENTACOOL WINGULL LOTAD PELIPPER LOMBRE',
+    M('SouthTosaReserve3', TOSA, 'STR2 - NTR / Abandoned House', '25-28 / surf 28', 'Reserve wetland crossroads; Purrchi stalk the rushes.',
+      land((25, 28),
+           'STARAVIA TRUMBEAK LOMBRE BRELOOM NINJASK FOMANTIS ROSELIA MASQUERAIN PURRCHI ARAQUANID DOLLIV TOGEDEMARU',
+           'NOCTOWL ARIADOS LOMBRE BRELOOM NINJASK VENONAT ROSELIA GLOOM PURRCHI ARAQUANID SHIINOTIC HAUNTER'),
+      surf(28, 'TENTACOOL WINGULL LOTAD PELIPPER LOMBRE',
                'TENTACOOL CHINCHOU LOTAD LOMBRE LANTURN'),
-      fish(22, 'MAGIKARP TENTACOOL | MAGIKARP CORPHISH REMORAID | CORPHISH REMORAID SKRELP CRAWDAUNT OCTILLERY',
+      fish(28, 'MAGIKARP TENTACOOL | MAGIKARP CORPHISH REMORAID | CORPHISH REMORAID SKRELP CRAWDAUNT OCTILLERY',
                'MAGIKARP CHINCHOU | CHINCHOU CORPHISH REMORAID | CORPHISH CHINCHOU SKRELP CRAWDAUNT LANTURN')),
 
-    M('AbandonedHouse', TOSA, 'STR3 - STR4', '8-12', 'Haunted house from the early days of Tosa; lights seen from Moongrove at night.',
-      land((8, 12),
-           'RATTATA GASTLY SPINARAK SHUPPET DUSKULL MURKROW LITWICK SINISTEA PHANTUMP MISDREAVUS GREAVARD MIMIKYU',
-           'GASTLY GASTLY SHUPPET DUSKULL LITWICK MISDREAVUS SINISTEA RATTATA PHANTUMP GREAVARD MIMIKYU ROTOM',
+    M('AbandonedHouse', TOSA, 'STR3 - STR4', '26-29', 'Haunted house from the early days of Tosa; lights seen from Moongrove at night.',
+      land((26, 29),
+           'RATICATE GASTLY ARIADOS SHUPPET DUSKULL MURKROW LITWICK SINISTEA PHANTUMP MISDREAVUS GREAVARD MIMIKYU',
+           'HAUNTER GASTLY SHUPPET DUSKULL LITWICK MISDREAVUS SINISTEA RATICATE PHANTUMP GREAVARD MIMIKYU ROTOM',
            night_rate=25)),
 
-    M('SouthTosaReserve4', TOSA, 'Abandoned House - Moongrove', '8-12 / surf 22', 'Mangrove fringe pond; invasive Paldean Wooper outcompete the natives. Lumewt hunt moths at night.',
-      land((8, 12),
-           'STARLY WOOPER_PALDEA LOTAD POLIWAG SHROOMISH BUDEW STUNKY SKWOVET PURRCHI YUNGOOS TANGELA PAWMI',
-           'HOOTHOOT WOOPER_PALDEA LOTAD POLIWAG SHROOMISH GASTLY STUNKY RATTATA_ALOLA PURRCHI LUMEWT TANGELA PHANTUMP'),
-      surf(22, 'POLIWAG WOOPER LOTAD SURSKIT POLIWHIRL',
+    M('SouthTosaReserve4', TOSA, 'Abandoned House - Moongrove', '26-30 / surf 28', 'Mangrove fringe pond; invasive Paldean Wooper outcompete the natives. Lumewt hunt moths at night.',
+      land((26, 30),
+           'STARAVIA WOOPER_PALDEA LOMBRE POLIWHIRL SHROOMISH ROSELIA STUNKY GREEDENT PURRCHI GUMSHOOS TANGELA PAWMO',
+           'NOCTOWL WOOPER_PALDEA LOMBRE POLIWHIRL SHROOMISH HAUNTER STUNKY RATICATE_ALOLA PURRCHI LUMEWT TANGELA PHANTUMP'),
+      surf(28, 'POLIWAG WOOPER LOTAD SURSKIT POLIWHIRL',
                'POLIWAG WOOPER_PALDEA LOTAD POLIWHIRL MASQUERAIN'),
-      fish(22, 'MAGIKARP GOLDEEN | GOLDEEN POLIWAG BARBOACH | BARBOACH POLIWHIRL SEAKING WHISCASH BASCULIN',
+      fish(28, 'MAGIKARP GOLDEEN | GOLDEEN POLIWAG BARBOACH | BARBOACH POLIWHIRL SEAKING WHISCASH BASCULIN',
                'MAGIKARP POLIWAG | BARBOACH POLIWAG GOLDEEN | BARBOACH WHISCASH POLIWHIRL BASCULIN CHEWTLE')),
 
-    M('NorthTosaReserve', TOSA, 'STR3 - Timah City', '7-11 / surf 22', 'Flowering heart of the reserve below Hana\'s orchid city: bees, blossoms, Tropius.',
-      land((7, 11),
-           'PIKIPEK COMBEE BUDEW CHERUBI SEWADDLE PETILIL COTTONEE TOGEDEMARU IYEPURE BOUNSWEET TROPIUS COMFEY',
-           'HOOTHOOT SPINARAK BUDEW CHERUBI ODDISH PETILIL VENONAT MORELULL IYEPURE LAOMEOW TROPIUS NOIBAT'),
-      surf(22, 'SURSKIT LOTAD WOOPER MASQUERAIN LOMBRE',
+    M('NorthTosaReserve', TOSA, 'STR3 - Timah City', '25-28 / surf 28', 'Flowering heart of the reserve below Hana\'s orchid city: bees, blossoms, Tropius.',
+      land((25, 28),
+           'TRUMBEAK COMBEE ROSELIA CHERUBI SWADLOON PETILIL COTTONEE TOGEDEMARU IYEPURE STEENEE TROPIUS COMFEY',
+           'NOCTOWL ARIADOS ROSELIA CHERUBI GLOOM PETILIL VENONAT SHIINOTIC IYEPURE LAOMEOW TROPIUS NOIBAT'),
+      surf(28, 'SURSKIT LOTAD WOOPER MASQUERAIN LOMBRE',
                'WOOPER LOTAD SURSKIT LOMBRE POLIWAG'),
-      fish(22, 'MAGIKARP GOLDEEN | GOLDEEN BARBOACH POLIWAG | BARBOACH SEAKING BASCULIN WHISCASH CHEWTLE',
+      fish(28, 'MAGIKARP GOLDEEN | GOLDEEN BARBOACH POLIWAG | BARBOACH SEAKING BASCULIN WHISCASH CHEWTLE',
                'MAGIKARP POLIWAG | BARBOACH POLIWAG GOLDEEN | BARBOACH WHISCASH BASCULIN SEAKING CHEWTLE')),
 
-    M('MoongroveMarsh', TOSA, 'East of Moongrove City', '10-14 / surf 24', 'Mangrove marsh: mudskipper Mudkip, catfish for Tork, elusive Feebas and Dratini on the Super Rod. Lumewt and a rare Gyrewt by night.',
-      land((10, 14),
-           'WOOPER TYMPOLE LOTAD CROAGUNK SHELLOS MUDBRAY PURRCHI STUNFISK YANMA SALANDIT GOOMY MUDKIP',
-           'WOOPER TYMPOLE SPINARAK CROAGUNK SHELLOS HOOTHOOT PURRCHI LUMEWT GASTLY SALANDIT GOOMY GYREWT@28-32',
+    M('MoongroveMarsh', TOSA, 'East of Moongrove City', '28-32 / surf 30', 'Mangrove marsh: mudskipper Mudkip, catfish for Tork, elusive Feebas and Dratini on the Super Rod. Lumewt and a rare Gyrewt by night.',
+      land((28, 32),
+           'QUAGSIRE PALPITOAD LOMBRE CROAGUNK SHELLOS MUDBRAY PURRCHI STUNFISK YANMA SALANDIT GOOMY MUDKIP',
+           'QUAGSIRE PALPITOAD ARIADOS CROAGUNK SHELLOS NOCTOWL PURRCHI LUMEWT HAUNTER SALANDIT GOOMY GYREWT',
            night_rate=25),
-      surf(24, 'WOOPER LOTAD SURSKIT QUAGSIRE LOMBRE',
+      surf(30, 'WOOPER LOTAD SURSKIT QUAGSIRE LOMBRE',
                'WOOPER LOTAD QUAGSIRE LOMBRE CHEWTLE'),
-      fish(24, 'MAGIKARP BARBOACH | BARBOACH GOLDEEN CORPHISH | BARBOACH WHISCASH CHEWTLE FEEBAS DRATINI',
+      fish(30, 'MAGIKARP BARBOACH | BARBOACH GOLDEEN CORPHISH | BARBOACH WHISCASH CHEWTLE FEEBAS DRATINI',
                'MAGIKARP BARBOACH | BARBOACH CORPHISH POLIWAG | WHISCASH BARBOACH CRAWDAUNT DRATINI FEEBAS')),
 
     # ---------------- Timah - Faber (Lv 11-21) ----------------
@@ -262,14 +262,14 @@ MAPS = [
            'MAGNEMITE KLINK GRIMER KOFFING TRUBBISH VOLTORB TIMBURR PAWMO TOXEL ROLYCOLY VAROOM ELEKID',
            'MAGNEMITE KLINK GRIMER KOFFING TRUBBISH RATTATA_ALOLA GRIMER_ALOLA PAWMO TOXEL GASTLY VAROOM ROTOM')),
 
-    M('Route306', TOSA, 'Changu - Airport', '24-28', 'Airport perimeter: stowaways and escaped pets from every region; Bombirdier deliver.',
-      land((24, 28),
-           'TRANQUILL CORVISQUIRE FLETCHINDER SWABLU FURFROU TOGEDEMARU MEOWTH_GALAR EMOLGA SQUAWKABILLY DUCKLETT EEVEE BOMBIRDIER',
-           'NOCTOWL CORVISQUIRE MURKROW SWABLU FURFROU MEOWTH MEOWTH_GALAR NOIBAT WOOBAT DUCKLETT EEVEE ZORUA_HISUI')),
+    M('Route306', TOSA, 'Changu - Airport', '40-44', 'Airport perimeter: stowaways and escaped pets from every region; Bombirdier deliver.',
+      land((40, 44),
+           'UNFEZANT CORVIKNIGHT TALONFLAME ALTARIA FURFROU TOGEDEMARU MEOWTH_GALAR EMOLGA SQUAWKABILLY DUCKLETT EEVEE BOMBIRDIER',
+           'NOCTOWL CORVIKNIGHT MURKROW ALTARIA FURFROU PERSIAN MEOWTH_GALAR NOIBAT SWOOBAT DUCKLETT EEVEE ZORUA_HISUI')),
 
-    M('Route309', TOSA, 'Route 308 - Bura City', '25-30', 'Cat country on the way to Maria\'s gym; Laomeow sing at night.',
-      land((25, 30),
-           'TRANQUILL SKITTY GLAMEOW MEOWTH FURRET ESPURR LITLEO LUXIO FIDOUGH PURRLOIN MILTANK PERSIAN',
+    M('Route309', TOSA, 'Route 308 - Bura City', '21-25', 'Cat country on the way to Maria\'s gym; Laomeow sing at night.',
+      land((21, 25),
+           'TRANQUILL SKITTY GLAMEOW MEOWTH FURRET ESPURR LITLEO LUXIO FIDOUGH PURRLOIN MILTANK PERSIAN@28',
            'NOCTOWL SKITTY GLAMEOW MEOWTH_ALOLA PURRLOIN ESPURR STUNKY LUXIO MURKROW LIEPARD LAOMEOW ABSOL')),
 
     M('EastTosaReserve2', TOSA, 'Bura - Route 310 - ETR3', '26-30', 'Reserve woodland with Heracross/Pinsir trees and monkey troops.',
@@ -286,10 +286,10 @@ MAPS = [
       fish(30, 'MAGIKARP GOLDEEN | GOLDEEN BARBOACH POLIWAG | SEAKING WHISCASH POLIWHIRL BASCULIN GYARADOS',
                'MAGIKARP POLIWAG | BARBOACH POLIWAG GOLDEEN | WHISCASH POLIWHIRL SEAKING BASCULIN POLITOED')),
 
-    M('Route310', TOSA, 'ETR2 - Juran City', '28-32', 'Road to the casino city: lucky Chansey, coin-chest Gimmighoul, thugs\' Houndour; Honchkrow at night.',
-      land((28, 32),
-           'TRANQUILL LINOONE WATCHOG SPINDA MEOWTH SNUBBULL SCRAGGY HOUNDOUR DUNSPARCE SANDILE CHANSEY GIMMIGHOUL',
-           'NOCTOWL LINOONE WATCHOG MURKROW MEOWTH PURRLOIN SCRAGGY HOUNDOUR SABLEYE SANDILE HONCHKROW GIMMIGHOUL')),
+    M('Route310', TOSA, 'ETR2 - Juran City', '34-38', 'Road to the casino city: lucky Chansey, coin-chest Gimmighoul, thugs\' Houndour; Honchkrow at night.',
+      land((34, 38),
+           'UNFEZANT LINOONE WATCHOG SPINDA PERSIAN SNUBBULL SCRAGGY HOUNDOUR DUNSPARCE KROKOROK CHANSEY GIMMIGHOUL',
+           'NOCTOWL LINOONE WATCHOG MURKROW PERSIAN LIEPARD SCRAGGY HOUNDOUR SABLEYE KROKOROK HONCHKROW GIMMIGHOUL')),
 
     M('EastTosaReserve3', TOSA, 'ETR2 - Senoko (wind farms)', '29-33 / surf 30', 'Windswept grassland under Senoko\'s turbines: Electric and wind riders; Tynamo in the ponds.',
       land((29, 33),
@@ -335,25 +335,25 @@ MAPS = [
            'GOLBAT GRAVELER BOLDORE AGGRON HARIYAMA SWOOBAT SHELGON SABLEYE GABITE DUSCLOPS ZWEILOUS@50-54 SALAMENCE@50-54')),
 
     # ---------------- Sea routes (Surf, levelled by access) ----------------
-    M('Route312', TOSA, 'Wavebreak - south sea', 'surf 26', 'Open sea south of Wavebreak; Torpesquid raid boats. Mawlusc (1% Super Rod) up from the trench.',
-      surf(26, 'TENTACOOL WINGULL FINIZEN PELIPPER TORPESQUID',
+    M('Route312', TOSA, 'Wavebreak - south sea', 'surf 30', 'Open sea south of Wavebreak; Torpesquid raid boats. Mawlusc (1% Super Rod) up from the trench.',
+      surf(30, 'TENTACOOL WINGULL FINIZEN PELIPPER TORPESQUID',
                'TENTACOOL CHINCHOU WINGULL LANTURN TORPESQUID'),
-      fish(26, 'MAGIKARP TENTACOOL | TENTACOOL FINNEON WAILMER | WAILMER CARVANHA SKRELP TORPESQUID MAWLUSC@45-50',
+      fish(30, 'MAGIKARP TENTACOOL | TENTACOOL FINNEON WAILMER | WAILMER CARVANHA SKRELP TORPESQUID MAWLUSC@45-50',
                'MAGIKARP CHINCHOU | CHINCHOU CARVANHA FINNEON | CARVANHA LANTURN SKRELP TORPESQUID MAWLUSC@45-50')),
-    M('Route313', TOSA, 'South-west sea', 'surf 28', 'Deep south-west water: Wailmer pods, Mantine, sunken-wreck Dhelmise; trench-dwelling Mawlusc (1% Super Rod).',
-      surf(28, 'TENTACOOL WINGULL WAILMER TENTACRUEL MANTINE',
+    M('Route313', TOSA, 'South-west sea', 'surf 35', 'Deep south-west water: Wailmer pods, Mantine, sunken-wreck Dhelmise; trench-dwelling Mawlusc (1% Super Rod).',
+      surf(35, 'TENTACOOL WINGULL WAILMER TENTACRUEL MANTINE',
                'TENTACOOL CHINCHOU WAILMER LANTURN MANTINE'),
-      fish(28, 'MAGIKARP TENTACOOL | TENTACOOL WAILMER CLAUNCHER | WAILMER CLAUNCHER SHELLDER DHELMISE MAWLUSC@45-50',
+      fish(35, 'MAGIKARP TENTACOOL | TENTACOOL WAILMER CLAUNCHER | WAILMER CLAUNCHER SHELLDER DHELMISE MAWLUSC@45-50',
                'MAGIKARP CHINCHOU | CHINCHOU SHELLDER CLAUNCHER | LANTURN CLAWITZER SHELLDER DHELMISE MAWLUSC@45-50')),
-    M('Route314', TOSA, 'Shipping lane to Inka', 'surf 30', 'Shipping lane to the logistics hub: reef-killing Mareanie hitched in on hulls; Frillish at night; Mawlusc (1% Super Rod).',
-      surf(30, 'TENTACOOL PELIPPER WAILMER TENTACRUEL WAILORD',
-               'TENTACOOL CHINCHOU WAILMER LANTURN FRILLISH'),
-      fish(30, 'MAGIKARP TENTACOOL | TENTACOOL REMORAID FINNEON | OCTILLERY LUMINEON MAREANIE TOXAPEX MAWLUSC@45-50',
+    M('Route314', TOSA, 'Shipping lane to Inka', 'surf 40', 'Shipping lane to the logistics hub: reef-killing Mareanie hitched in on hulls; Frillish at night; Mawlusc (1% Super Rod).',
+      surf(40, 'TENTACRUEL PELIPPER WAILMER TENTACOOL WAILORD',
+               'TENTACRUEL LANTURN WAILMER CHINCHOU FRILLISH'),
+      fish(40, 'MAGIKARP TENTACOOL | TENTACOOL REMORAID FINNEON | OCTILLERY LUMINEON MAREANIE TOXAPEX MAWLUSC@45-50',
                'MAGIKARP CHINCHOU | CHINCHOU REMORAID FRILLISH | LANTURN FRILLISH MAREANIE JELLICENT MAWLUSC@45-50')),
-    M('InkaSeawall', TOSA, 'Route 314 - Inka City', 'surf 32', 'Cold-storage seawall: Spheal, imported fugu Qwilfish, an escaped Pinguin.',
-      surf(32, 'TENTACOOL WINGULL SPHEAL PELIPPER PINGUIN',
-               'TENTACOOL SPHEAL CHINCHOU SEALEO LAPRAS'),
-      fish(32, 'MAGIKARP TENTACOOL | SHELLDER REMORAID TENTACOOL | OCTILLERY QWILFISH ARROKUDA BARRASKEWDA CLOYSTER',
+    M('InkaSeawall', TOSA, 'Route 314 - Inka City', 'surf 42', 'Cold-storage seawall: Spheal, imported fugu Qwilfish, an escaped Pinguin.',
+      surf(42, 'TENTACRUEL PELIPPER SEALEO SPHEAL PINGUIN',
+               'TENTACRUEL SEALEO LANTURN SPHEAL LAPRAS'),
+      fish(42, 'MAGIKARP TENTACOOL | SHELLDER REMORAID TENTACOOL | OCTILLERY QWILFISH ARROKUDA BARRASKEWDA CLOYSTER',
                'MAGIKARP CHINCHOU | CHINCHOU SHELLDER REMORAID | LANTURN QWILFISH OCTILLERY QWILFISH_HISUI CLOYSTER')),
 
     # ---------------- Towns / cities with water (water + fishing only) ----------------
@@ -375,10 +375,10 @@ MAPS = [
                'TENTACOOL CHINCHOU WINGULL LANTURN MANTYKE'),
       fish(24, 'MAGIKARP TENTACOOL | TENTACOOL WAILMER HORSEA | HORSEA WAILMER CORSOLA SEADRA LUVDISC',
                'MAGIKARP CHINCHOU | CHINCHOU HORSEA WAILMER | HORSEA CORSOLA_GALAR LANTURN SEADRA SKRELP')),
-    M('MoongroveCity', TOSA, 'Moongrove canals', 'surf 22', 'Mangrove city canals: catfish and crayfish; Purrchi snatch fish from the shallows.',
-      surf(22, 'WOOPER LOTAD SURSKIT QUAGSIRE PURRCHI',
+    M('MoongroveCity', TOSA, 'Moongrove canals', 'surf 28', 'Mangrove city canals: catfish and crayfish; Purrchi snatch fish from the shallows.',
+      surf(28, 'WOOPER LOTAD SURSKIT QUAGSIRE PURRCHI',
                'WOOPER LOTAD CHEWTLE QUAGSIRE PURRCHI'),
-      fish(22, 'MAGIKARP BARBOACH | BARBOACH CORPHISH GOLDEEN | WHISCASH BARBOACH CORPHISH CRAWDAUNT STUNFISK',
+      fish(28, 'MAGIKARP BARBOACH | BARBOACH CORPHISH GOLDEEN | WHISCASH BARBOACH CORPHISH CRAWDAUNT STUNFISK',
                'MAGIKARP BARBOACH | BARBOACH CORPHISH CHEWTLE | WHISCASH BARBOACH CRAWDAUNT DREDNAW STUNFISK_GALAR')),
     M('TimahCity', TOSA, 'Timah garden ponds', 'surf 22', 'Orchid-garden ponds (koi Goldeen); map has no water yet.',
       surf(22, 'SURSKIT LOTAD MARILL MASQUERAIN LOMBRE',
@@ -386,27 +386,27 @@ MAPS = [
       fish(22, 'MAGIKARP GOLDEEN | GOLDEEN POLIWAG LUVDISC | SEAKING GOLDEEN POLIWHIRL BASCULIN FEEBAS',
                'MAGIKARP POLIWAG | POLIWAG GOLDEEN BARBOACH | SEAKING POLIWHIRL BARBOACH BASCULIN FEEBAS'),
       keep_without_tiles=True),
-    M('ChanguCity', TOSA, 'Changu waterfront', 'surf 26', 'Business-district waterfront; map has no water yet.',
-      surf(26, 'TENTACOOL WINGULL PELIPPER BUIZEL FLOATZEL',
+    M('ChanguCity', TOSA, 'Changu waterfront', 'surf 40', 'Business-district waterfront; map has no water yet.',
+      surf(40, 'TENTACOOL WINGULL PELIPPER BUIZEL FLOATZEL',
                'TENTACOOL CHINCHOU BUIZEL PELIPPER LANTURN'),
-      fish(26, 'MAGIKARP TENTACOOL | TENTACOOL ARROKUDA FINNEON | ARROKUDA WAILMER LUMINEON BARRASKEWDA BRUXISH',
+      fish(40, 'MAGIKARP TENTACOOL | TENTACOOL ARROKUDA FINNEON | ARROKUDA WAILMER LUMINEON BARRASKEWDA BRUXISH',
                'MAGIKARP CHINCHOU | CHINCHOU ARROKUDA FINNEON | ARROKUDA LANTURN LUMINEON BARRASKEWDA BRUXISH'),
       keep_without_tiles=True),
-    M('JuranCity', TOSA, 'Juran marina', 'surf 30', 'Luxury marina: Luvdisc and gold-scaled show fish; map has no water yet.',
-      surf(30, 'TENTACOOL WINGULL FINIZEN PELIPPER LUVDISC',
+    M('JuranCity', TOSA, 'Juran marina', 'surf 34', 'Luxury marina: Luvdisc and gold-scaled show fish; map has no water yet.',
+      surf(34, 'TENTACOOL WINGULL FINIZEN PELIPPER LUVDISC',
                'TENTACOOL CHINCHOU WINGULL LANTURN LUVDISC'),
-      fish(30, 'MAGIKARP LUVDISC | LUVDISC FINNEON REMORAID | LUMINEON OCTILLERY ALOMOMOLA RELICANTH GYARADOS',
+      fish(34, 'MAGIKARP LUVDISC | LUVDISC FINNEON REMORAID | LUMINEON OCTILLERY ALOMOMOLA RELICANTH GYARADOS',
                'MAGIKARP CHINCHOU | CHINCHOU LUVDISC REMORAID | LANTURN OCTILLERY ALOMOMOLA RELICANTH GYARADOS'),
       keep_without_tiles=True),
-    M('CorralCity', TOSA, 'Corral beach + marina', 'surf 30', 'Pokétopia beach reef near Marina\'s gym: Staryu, Corsola, Pyukumuku; Torpesquid.',
-      surf(30, 'TENTACOOL WINGULL FINIZEN PELIPPER MANTINE',
+    M('CorralCity', TOSA, 'Corral beach + marina', 'surf 34', 'Pokétopia beach reef near Marina\'s gym: Staryu, Corsola, Pyukumuku; Torpesquid.',
+      surf(34, 'TENTACOOL WINGULL FINIZEN PELIPPER MANTINE',
                'TENTACOOL CHINCHOU WINGULL LANTURN MANTINE'),
-      fish(30, 'MAGIKARP LUVDISC | CORSOLA LUVDISC STARYU | STARYU CORSOLA MAREANIE PYUKUMUKU TORPESQUID',
+      fish(34, 'MAGIKARP LUVDISC | CORSOLA LUVDISC STARYU | STARYU CORSOLA MAREANIE PYUKUMUKU TORPESQUID',
                'MAGIKARP CHINCHOU | STARYU CORSOLA CHINCHOU | STARYU CORSOLA_GALAR MAREANIE PYUKUMUKU TORPESQUID')),
-    M('PoketopiaGate', TOSA, 'Pokétopia Gate shore', 'surf 30', 'Resort-island ferry shore: Wishiwashi schools, a rare Lapras.',
-      surf(30, 'TENTACOOL WINGULL FINIZEN PELIPPER LAPRAS',
+    M('PoketopiaGate', TOSA, 'Pokétopia Gate shore', 'surf 34', 'Resort-island ferry shore: Wishiwashi schools, a rare Lapras.',
+      surf(34, 'TENTACOOL WINGULL FINIZEN PELIPPER LAPRAS',
                'TENTACOOL CHINCHOU WINGULL LANTURN LAPRAS'),
-      fish(30, 'MAGIKARP TENTACOOL | TENTACOOL FINNEON WISHIWASHI | WISHIWASHI LUMINEON BRUXISH SHARPEDO DHELMISE',
+      fish(34, 'MAGIKARP TENTACOOL | TENTACOOL FINNEON WISHIWASHI | WISHIWASHI LUMINEON BRUXISH SHARPEDO DHELMISE',
                'MAGIKARP CHINCHOU | CHINCHOU FINNEON WISHIWASHI | WISHIWASHI LANTURN BRUXISH SHARPEDO DHELMISE')),
     M('ChallengerGate', TOSA, 'Challenger Gate lake', 'surf 42', 'Mountain lake below the League; map has no water yet.',
       surf(42, 'GOLDUCK AZUMARILL QUAGSIRE SWANNA DRAGONAIR',
@@ -725,15 +725,24 @@ def generate(check_only=False):
         t = terrain.scan(mj)
         missing = [meth for meth in ('land_mons', 'water_mons', 'rock_smash_mons')
                    if t[meth] and (name not in specs or meth not in specs[name].tables)]
-        if missing:
+        if missing and not (name not in specs and mj['id'] in {e['map'] for e in group['encounters']}):
             untabled.append(f'{name} ({mj["map_type"]}): no {"/".join(missing)} table; terrain {t["detail"]}')
 
-    owned_ids = {mj['id'] for mj in owned.values()}
+    # only maps with a spec are rewritten; hand-made tables for the rest are kept
+    owned_ids = {mj['id'] for name, mj in owned.items() if name in specs}
     old = group['encounters']
     removed = [e['base_label'] for e in old if e['map'] in owned_ids]
-    insert_at = next((i for i, e in enumerate(old) if e['map'] in owned_ids), len(old))
-    kept = [e for e in old if e['map'] not in owned_ids]  # nothing before insert_at is owned
-    group['encounters'] = kept[:insert_at] + new_entries + kept[insert_at:]
+    # update entries where they already sit (keeps the diff small), then add any new ones after the last
+    fresh = {e['base_label']: e for e in new_entries}
+    out, last = [], len(old)
+    for e in old:
+        if e['map'] in owned_ids:
+            if e['base_label'] in fresh:
+                out.append(fresh.pop(e['base_label']))
+                last = len(out)
+        else:
+            out.append(e)
+    group['encounters'] = out[:last] + list(fresh.values()) + out[last:]
 
     for w in warnings:
         print('warning:', w)
@@ -786,7 +795,7 @@ def write_readme(rows, skipped, untabled):
         '`src/data/wild_encounters.json` and this README. `--check` validates without writing.',
         '',
         'Every map has a day table (`g<Map>`, also used for morning and evening) and a night table',
-        '(`g<Map>_Night`). Levels follow travel distance from Telok Town; water and fishing are levelled',
+        '(`g<Map>_Night`). Levels follow the gym order; water and fishing are levelled',
         'by when Surf / rods become usable. Tiksi is post-game (Lv 50-65). Regi shrines have themed',
         'tables but no Regis (those are static encounters). "Day only" / "Night only" list species',
         'that appear in one table and not the other.',

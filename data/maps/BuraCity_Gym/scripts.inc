@@ -12,7 +12,7 @@ BuraCity_Gym_EventScript_Leader::
 
 BuraCity_Gym_EventScript_Defeated::
 # 9 "data/maps/BuraCity_Gym/scripts.pory"
-	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE03_GET
 # 10 "data/maps/BuraCity_Gym/scripts.pory"
 	msgbox BuraCity_Gym_EventScript_Defeated_Text_0
 # 11 "data/maps/BuraCity_Gym/scripts.pory"

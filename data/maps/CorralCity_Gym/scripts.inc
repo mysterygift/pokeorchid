@@ -12,7 +12,7 @@ CorralCity_Gym_EventScript_Leader::
 
 CorralCity_Gym_EventScript_Defeated::
 # 9 "data/maps/CorralCity_Gym/scripts.pory"
-	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE06_GET
 # 10 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Defeated_Text_0
 # 11 "data/maps/CorralCity_Gym/scripts.pory"

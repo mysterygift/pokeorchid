@@ -6,7 +6,7 @@ script InkaCity_Gym_EventScript_Leader {
 }
 
 script InkaCity_Gym_EventScript_Defeated {
-    setflag(FLAG_BADGE06_GET)
+    setflag(FLAG_BADGE08_GET)
     msgbox(format("{PLAYER} received the Frea Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
     release
 }
