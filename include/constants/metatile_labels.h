@@ -154,6 +154,20 @@
 // gTileset_CeruleanCity
 #define METATILE_CeruleanCity_Door  0x298
 
+// gTileset_ChanguAirport
+#define METATILE_ChanguAirport_OrchardAvenue_Door      0x3AA
+#define METATILE_ChanguAirport_OrchardAvenue_Door_Top  0x3A9
+
+// gTileset_ChanguCargo
+#define METATILE_ChanguCargo_SlidingPanel  0x219
+
+// gTileset_ChanguTower
+#define METATILE_ChanguTower_CabLift_Door   0x27C
+#define METATILE_ChanguTower_LiftCar_Wall0  0x2C8
+#define METATILE_ChanguTower_LiftCar_Wall1  0x2E0
+#define METATILE_ChanguTower_LiftCar_Wall2  0x2F8
+#define METATILE_ChanguTower_Lift_Door      0x21D
+
 // gTileset_CinnabarGym
 #define METATILE_CinnabarGym_Floor                  0x281
 #define METATILE_CinnabarGym_Floor_ShadeDiagonal    0x282
@@ -616,33 +630,6 @@
 #define METATILE_HawkerCentre_Walkway_ShadeNW             0x207
 #define METATILE_HawkerCentre_Walkway_ShadeW              0x206
 
-// gTileset_ChanguAirport
-#define METATILE_ChanguAirport_OrchardAvenue_Door       0x3AA
-#define METATILE_ChanguAirport_OrchardAvenue_Door_Top   0x3A9
-
-// gTileset_ChanguCargo (dev_scripts/airport_ops_tileset/install.py)
-#define METATILE_ChanguCargo_SlidingPanel                 0x219
-
-// gTileset_ChanguTower (dev_scripts/airport_ops_tileset/install.py)
-#define METATILE_ChanguTower_Lift_Door                    0x21D
-#define METATILE_ChanguTower_CabLift_Door                 0x27C
-#define METATILE_ChanguTower_LiftCar_Wall0                0x2C8
-#define METATILE_ChanguTower_LiftCar_Wall1                0x2E0
-#define METATILE_ChanguTower_LiftCar_Wall2                0x2F8
-
-// gTileset_OrchardAvenue (stalls: dev_scripts/orchard_avenue/build.py)
-#define METATILE_OrchardAvenue_ArrivalsBoard              0x2E0
-#define METATILE_OrchardAvenue_Exit_Steps                 0x217
-#define METATILE_OrchardAvenue_Stall_Antiques             0x2A0
-#define METATILE_OrchardAvenue_Stall_Cafe                 0x2A4
-#define METATILE_OrchardAvenue_Stall_Dojo                 0x264
-#define METATILE_OrchardAvenue_Stall_Florist              0x284
-#define METATILE_OrchardAvenue_Stall_Market               0x280
-#define METATILE_OrchardAvenue_Stall_Nursery              0x2C0
-#define METATILE_OrchardAvenue_Stall_Raffle               0x244
-#define METATILE_OrchardAvenue_Stall_Salon                0x260
-#define METATILE_OrchardAvenue_Stalls                     0x240
-
 // gTileset_HolonLab
 #define METATILE_HolonLab_EncounterFloor  0x29E
 
@@ -776,6 +763,19 @@
 
 // gTileset_MtEmber
 #define METATILE_MtEmber_CaveEntrance  0x346
+
+// gTileset_OrchardAvenue
+#define METATILE_OrchardAvenue_ArrivalsBoard   0x2E0
+#define METATILE_OrchardAvenue_Exit_Steps      0x217
+#define METATILE_OrchardAvenue_Stall_Antiques  0x2A0
+#define METATILE_OrchardAvenue_Stall_Cafe      0x2A4
+#define METATILE_OrchardAvenue_Stall_Dojo      0x264
+#define METATILE_OrchardAvenue_Stall_Florist   0x284
+#define METATILE_OrchardAvenue_Stall_Market    0x280
+#define METATILE_OrchardAvenue_Stall_Nursery   0x2C0
+#define METATILE_OrchardAvenue_Stall_Raffle    0x244
+#define METATILE_OrchardAvenue_Stall_Salon     0x260
+#define METATILE_OrchardAvenue_Stalls          0x240
 
 // gTileset_Pacifidlog
 #define METATILE_Pacifidlog_Door                               0x21A

@@ -4,6 +4,13 @@ mapscripts ChanguAirport_MapScripts {
         if (flag(FLAG_BADGE07_GET)) {
             setflag(FLAG_TEMP_1)
         }
+        // Control tower guard: GUARD blocks the door until the permit check is passed,
+        // GUARD_2 stands beside it on every visit after that
+        if (flag(FLAG_CHANGU_AIRPORT_ATC_CLEARED)) {
+            setflag(FLAG_TEMP_2) // hides LOCALID_ATC_GUARD
+        } else {
+            setflag(FLAG_TEMP_3) // hides LOCALID_ATC_GUARD_2
+        }
     }
 }
 
@@ -22,30 +29,127 @@ script ChanguAirport_EventScript_Sign0 {
 }
 
 script ChanguAirport_EventScript_Sign1 {
-    msgbox(format("AIR CARGO\nAuthorised personnel only."), MSGBOX_SIGN)
+    msgbox(format("PELIPAIR Cargo Terminal\nAirside personnel only."), MSGBOX_SIGN)
 }
 
-script ChanguAirport_EventScript_Npc1 {
-    msgbox(format("Flights from Hoenn, Johto and Paldea all land here. Customs checks every single Poké Ball."), MSGBOX_NPC)
+script ChanguAirport_EventScript_TouristMan {
+    msgbox(format("Nearly 7000 flights land at Changu Airport every week. That's about one plane every 90 seconds!"), MSGBOX_NPC)
 }
 
-script ChanguAirport_EventScript_Npc2 {
-    msgbox(format("All imported Pokémon need a PokéPermit. No permit, no entry. We've caught a lot of smugglers lately."), MSGBOX_NPC)
+script ChanguAirport_EventScript_PermitMan {
+    msgbox(format("I spent my weekend getting my paperwork ready for my Pokémon. I hope it's all okay."), MSGBOX_NPC)
 }
 
-script ChanguAirport_EventScript_Npc3 {
+script ChanguAirport_EventScript_TouristWoman {
     msgbox(format("I just flew in from Paldea! Is it always this humid?"), MSGBOX_NPC)
 }
 
-script ChanguAirport_EventScript_Npc4 {
+script ChanguAirport_EventScript_OrchardWorker {
     if (flag(FLAG_BADGE07_GET)) {
-        msgbox(format("Orchard Avenue's open! There's a whole row of shops in there, all waiting for someone to run them."), MSGBOX_NPC)
+        msgbox(format("Looks like that building outside the gates is finally done!"), MSGBOX_NPC)
     } else {
-        msgbox(format("They're doing up that building by the cobbles. Shops, I heard. I hope they do sandwiches."), MSGBOX_NPC)
+        msgbox(format("They're doing up that building outside the gates. Some big shot from Unova is putting it together."), MSGBOX_NPC)
     }
 }
 
-// On Orchard Avenue's doorstep until the player has Larry's badge
+script ChanguAirport_EventScript_Magneton {
+    lock
+    faceplayer
+    playmoncry(SPECIES_MAGNETON, 0)
+    msgbox("Zzzzzzzzzzzzzzzzz...", MSGBOX_NPC)
+    waitmoncry
+    release
+    end
+}
+
+script ChanguAirport_EventScript_BerryDelivery {
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("Ugh, why did they schedule for me to deliver these berries today? The market's not even finished!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("If you're not here to help me shift these crates of berries, move along!"), MSGBOX_NPC)
+    }
+    end
+}
+
+script ChanguAirport_EventScript_ForkliftMan {
+    msgbox(format("I just got my forklift license! I'm officially forklift certified!"), MSGBOX_NPC)
+    end
+}
+
+script ChanguAirport_EventScript_LoadingCar {
+    msgbox(format("I hope the boss lets me go on break soon. I'm dying for a kopi latte!"), MSGBOX_NPC)
+    end
+}
+
+script ChanguAirport_EventScript_SpottingWorker {
+    msgbox(format("It's crucial when you're working around heavy machinery to have someone watching your back."), MSGBOX_NPC)
+    end
+}
+
+script ChanguAirport_EventScript_PlaneWatcherWorker {
+    msgbox(format("I love watching the planes take off and land. Modern engineering is incredible."), MSGBOX_NPC)
+    end
+}
+
+// Guy stopping you from getting into the cargo door. Check to see if you've completed the event at the top of the air traffic control tower. If so, he'll disappear.
+script ChanguAirport_SuspiciousWorker {
+    msgbox(format("Sorry, uhhh, you can't go in there. Authorised personnel only. Can't you read the sign?"), MSGBOX_NPC)
+}
+
+script ChanguAirport_EventScript_SlackerWorker {
+    lock
+    faceplayer
+    if (!flag(FLAG_RECEIVED_TM_REST)) {
+        msgbox(format("Please don't tell my shift manager I'm out here. I just need a bit of a snooze. Actually just thinking about it, I'm getting tired. Here, take this."), MSGBOX_DEFAULT)
+        giveitem(ITEM_TM_REST, 1)
+        if (var(VAR_RESULT) == FALSE) {
+            // no room: leave the flag unset so the player can come back for it
+            goto(Common_EventScript_ShowBagIsFull)
+        }
+        setflag(FLAG_RECEIVED_TM_REST)
+    }
+    msgbox(format("I really need to get back to work. I can't be slacking off like this."), MSGBOX_DEFAULT)
+    release
+    end
+}
+
+// Both tower guards use this. The first can only be reached from the south or the left (west).
+script ChanguAirport_ATCPolice {
+    lock
+    faceplayer
+    if (flag(FLAG_CHANGU_AIRPORT_ATC_CLEARED)) {
+        msgbox(format("Go right ahead."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    msgbox(format("Stop. Trainer permit please."), MSGBOX_DEFAULT)
+    closemessage
+    delay(30)
+    if (!flag(FLAG_BADGE06_GET)) {
+        msgbox(format("I'm gonna have to ask you to move along. For security reasons we cannot admit a trainer of your class."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    msgbox(format("Go right ahead."), MSGBOX_DEFAULT)
+    closemessage
+    if (var(VAR_FACING) == DIR_EAST) {
+        // the player is standing where the guard needs to go: step down out of the way
+        applymovement(LOCALID_PLAYER, moves(walk_down, face_up))
+        waitmovement(LOCALID_PLAYER)
+    }
+    applymovement(LOCALID_ATC_GUARD, moves(walk_left, face_down))
+    waitmovement(LOCALID_ATC_GUARD)
+    // keep him there if he scrolls off screen before the map is reloaded
+    setobjectxyperm(LOCALID_ATC_GUARD, 30, 31)
+    setflag(FLAG_CHANGU_AIRPORT_ATC_CLEARED)
+    release
+    end
+}
+
+// The Awakening and TM Aerial Ace item balls use Common_EventScript_FindItem: the item and its flag are set in map.json
+
+// Guy waiting for you to get the 7th badge (changu gym)
 script ChanguAirport_EventScript_TerminalWorker {
     msgbox(format("Sorry, Orchard Avenue's still a building site. The boss is waiting on a word from Larry, over at the Gym in Changu City."), MSGBOX_NPC)
 }
+

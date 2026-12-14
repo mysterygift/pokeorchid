@@ -194,6 +194,8 @@
 #define FLAG_CUTE_PAINTING_MADE              0xA2
 #define FLAG_SMART_PAINTING_MADE             0xA3
 #define FLAG_TOUGH_PAINTING_MADE             0xA4
+
+// Gym TMs
 #define FLAG_RECEIVED_TM_ROCK_TOMB           0xA5
 #define FLAG_RECEIVED_TM_BULK_UP             0xA6
 #define FLAG_RECEIVED_TM_SHOCK_WAVE          0xA7
@@ -202,6 +204,7 @@
 #define FLAG_RECEIVED_TM_AERIAL_ACE          0xAA
 #define FLAG_RECEIVED_TM_CALM_MIND           0xAB
 #define FLAG_RECEIVED_TM_WATER_PULSE         0xAC
+
 #define FLAG_HIDE_SECRET_BASE_TRAINER        0xAD
 #define FLAG_DECORATION_1                    0xAE
 #define FLAG_DECORATION_2                    0xAF
@@ -267,7 +270,7 @@
 
 #define FLAG_HIDE_FULLMOON_CRESSELIA 0xE9 // Orchid voyages: Cresselia gone until the next voyage
 
-#define FLAG_RECEIVED_TM_REST                0xEA
+#define FLAG_RECEIVED_TM_REST                0xEA // Used in Changu Airport.
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
 #define FLAG_RECEIVED_GLASS_ORNAMENT         0xEC
 #define FLAG_RECEIVED_SILVER_SHIELD          0xED
@@ -676,9 +679,9 @@
 #define FLAG_VISITED_SEVEN_ISLAND  0x26A // Sevii: set on entering the island (fly / region map)
 #define FLAG_SEVII_DOTTED_HOLE_OPEN  0x26B // Sevii (was FLAG_UNUSED_0x26B): Ruin Valley's dotted door opens (default sealed)
 #define FLAG_SEVII_TANOBY_OPEN  0x26C // Sevii (was FLAG_UNUSED_0x26C): the seven Tanoby chamber doors open (default sealed)
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
+#define FLAG_ITEM_CHANGU_AIRPORT_TM_AERIAL_ACE  0x26D // Changu Airport item ball: TM Aerial Ace (was FLAG_UNUSED_0x26D)
+#define FLAG_ITEM_CHANGU_AIRPORT_AWAKENING  0x26E // Changu Airport item ball: Awakening (was FLAG_UNUSED_0x26E)
+#define FLAG_CHANGU_AIRPORT_ATC_CLEARED  0x26F // Changu Airport: the control tower guard has checked the player's permit and stands aside for good (was FLAG_UNUSED_0x26F)
 #define FLAG_UNUSED_0x270  0x270 // Unused Flag
 #define FLAG_UNUSED_0x271  0x271 // Unused Flag
 #define FLAG_UNUSED_0x272  0x272 // Unused Flag

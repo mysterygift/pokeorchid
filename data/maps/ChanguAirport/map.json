@@ -30,7 +30,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "ChanguAirport_EventScript_Npc1",
+      "script": "ChanguAirport_EventScript_TouristMan",
       "flag": "0"
     },
     {
@@ -43,7 +43,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "ChanguAirport_EventScript_Npc2",
+      "script": "ChanguAirport_EventScript_PermitMan",
       "flag": "0"
     },
     {
@@ -56,7 +56,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "ChanguAirport_EventScript_Npc3",
+      "script": "ChanguAirport_EventScript_TouristWoman",
       "flag": "0"
     },
     {
@@ -69,7 +69,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "ChanguAirport_EventScript_Npc4",
+      "script": "ChanguAirport_EventScript_OrchardWorker",
       "flag": "0"
     },
     {
@@ -108,7 +108,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "ChanguAirport_EventScript_LoadingCar",
       "flag": "0"
     },
     {
@@ -121,10 +121,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "ChanguAirport_EventScript_SpottingWorker",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_TM_AERIALACE",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 1,
       "y": 24,
@@ -133,9 +134,9 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_AERIAL_ACE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_CHANGU_AIRPORT_TM_AERIAL_ACE"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TRUCK",
@@ -199,23 +200,25 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "ChanguAirport_EventScript_BerryDelivery",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_ATC_GUARD",
       "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
-      "x": 30,
+      "x": 31,
       "y": 31,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "script": "ChanguAirport_ATCPolice",
+      "flag": "FLAG_TEMP_2"
     },
     {
+      "local_id": "LOCALID_AWAKENING",
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 49,
       "y": 34,
@@ -224,9 +227,9 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "trainer_sight_or_berry_tree_id": "ITEM_AWAKENING",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_CHANGU_AIRPORT_AWAKENING"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
@@ -238,7 +241,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "ChanguAirport_EventScript_PlaneWatcherWorker",
       "flag": "0"
     },
     {
@@ -251,7 +254,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "ChanguAirport_EventScript_SlackerWorker",
       "flag": "0"
     },
     {
@@ -264,7 +267,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "ChanguAirport_SuspiciousWorker",
       "flag": "0"
     },
     {
@@ -277,8 +280,35 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "ChanguAirport_EventScript_ForkliftMan",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAGNETON)",
+      "x": 16,
+      "y": 9,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChanguAirport_EventScript_Magneton",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ATC_GUARD_2",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 30,
+      "y": 31,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChanguAirport_ATCPolice",
+      "flag": "FLAG_TEMP_3"
     }
   ],
   "warp_events": [
@@ -319,7 +349,7 @@
     },
     {
       "x": 13,
-      "y": 22,
+      "y": 26,
       "elevation": 0,
       "dest_map": "MAP_CHANGU_AIRPORT_TERMINAL",
       "dest_warp_id": "0"
@@ -351,11 +381,19 @@
     },
     {
       "type": "sign",
-      "x": 11,
+      "x": 16,
       "y": 15,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "ChanguAirport_EventScript_Sign0"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ChanguAirport_EventScript_Sign1"
     }
   ],
   "region": "REGION_HOENN"
