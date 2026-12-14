@@ -523,6 +523,12 @@ const u16 gTrainerPalette_PoliceOfficer[] = INCGFX_U16("graphics/trainers/front_
 const u32 gTrainerFrontPic_Punk[] = INCGFX_U32("graphics/trainers/front_pics/punk.png", ".4bpp.smol");
 const u16 gTrainerPalette_Punk[] = INCGFX_U16("graphics/trainers/front_pics/punk.png", ".gbapal");
 
+const u32 gTrainerFrontPic_Sage[] = INCGFX_U32("graphics/trainers/front_pics/sage.png", ".4bpp.smol");
+const u16 gTrainerPalette_Sage[] = INCGFX_U16("graphics/trainers/front_pics/sage.png", ".gbapal");
+
+const u32 gTrainerFrontPic_SageLeader[] = INCGFX_U32("graphics/trainers/front_pics/sage_leader.png", ".4bpp.smol");
+const u16 gTrainerPalette_SageLeader[] = INCGFX_U16("graphics/trainers/front_pics/sage_leader.png", ".gbapal");
+
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
 const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
 const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/trainers/back_pics/may.png", ".4bpp");
@@ -1354,5 +1360,13 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PUNK] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Punk, gTrainerPalette_Punk),
+    },
+    [TRAINER_PIC_SAGE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Sage, gTrainerPalette_Sage),
+    },
+    [TRAINER_PIC_SAGE_LEADER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SageLeader, gTrainerPalette_SageLeader),
     },
 };

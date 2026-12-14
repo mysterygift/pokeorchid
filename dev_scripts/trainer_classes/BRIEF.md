@@ -15,6 +15,8 @@ Singapore. Round 1 = mockups for design review. Round 2 wired every drawn sprite
   School Kid M (front + OW), School Kid F (front).
 - PUNK (added later): no class script. The owner edits `graphics/trainers/front_pics/punk.png` directly; do not
   overwrite it from `out/`. Front traced from the owner's art; OW = owner's bald Biker head on the Port Worker body, npc_pink.
+- SAGE, SAGE LEADER (added later): supplied art from Pokémon Heart and Soul 2.0, used as is. `classes/sage.py` converts
+  `sheets/sage*.png` to `out/`. OWs match npc_pink (Sage) and npc_white (Sage Leader) exactly.
 - The FRLG shared palettes npc_blue/pink/green/white are now built in Emerald mode too (they were behind
   `#if IS_FRLG`), so Emerald-mode NPCs can use them.
 

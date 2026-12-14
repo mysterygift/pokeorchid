@@ -443,6 +443,8 @@ enum
     OBJ_EVENT_GFX_PUNK,           // Orchid: Punk trainer class (npc_pink)
     OBJ_EVENT_GFX_DIGGER,         // Orchid: airport vehicles, 48 px wide; face them left or right
     OBJ_EVENT_GFX_FORKLIFT,
+    OBJ_EVENT_GFX_SAGE,           // Orchid: Sage trainer classes, art from Pokémon Heart and Soul 2.0
+    OBJ_EVENT_GFX_SAGE_LEADER,
     NUM_OBJ_EVENT_GFX,
 };
 

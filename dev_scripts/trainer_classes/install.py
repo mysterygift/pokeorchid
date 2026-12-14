@@ -47,6 +47,8 @@ SPRITES = [
     # front pic replaces vanilla; the OW is new (vanilla has no School Kid F overworld)
     ('edit_school_kid_f', 'school_kid_f', 'replace', 'npc_school_kid_f'),
     ('punk',              'punk',         'new',     'npc_pink'),
+    ('sage',              'sage',         'new',     'npc_pink'),
+    ('sage_leader',       'sage_leader',  'new',     'npc_white'),
     # OW only: the Pkmn Ranger class + front pics are vanilla; vanilla reused the Camper/Picnicker OWs
     ('ranger_m',          'pokemon_ranger_m', 'ow',  'npc_white'),
     ('ranger_f',          'pokemon_ranger_f', 'ow',  'npc_white'),

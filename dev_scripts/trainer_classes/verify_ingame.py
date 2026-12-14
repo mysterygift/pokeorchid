@@ -54,6 +54,8 @@ WIRING = {
     'edit_school_kid_m': ('SCHOOL_KID_M', 'SCHOOL_KID',  'SCHOOL KID',  'SCHOOL_KID_M'),
     'edit_school_kid_f': ('SCHOOL_KID_F', 'SCHOOL_KID',  'SCHOOL KID',  'SCHOOL_KID_F'),
     'punk':              ('PUNK',         'PUNK',        'Punk',        'PUNK'),
+    'sage':              ('SAGE',         'SAGE',        'Sage',        'SAGE'),
+    'sage_leader':       ('SAGE_LEADER',  'SAGE_LEADER', 'Sage Leader', 'SAGE_LEADER'),
     'ranger_m':          ('POKEMON_RANGER_M', 'PKMN_RANGER', 'PKMN RANGER', 'POKEMON_RANGER_M'),
     'ranger_f':          ('POKEMON_RANGER_F', 'PKMN_RANGER', 'PKMN RANGER', 'POKEMON_RANGER_F'),
 }
@@ -135,7 +137,7 @@ def charset(raw):
         elif 0xA1 <= b <= 0xAA:
             s.append(chr(ord('0') + b - 0xA1))
         else:
-            s.append({0x00: ' ', 0x1B: 'é', 0xAD: '.', 0xB5: '♂', 0xB6: '♀', 0x53: 'PK', 0x54: 'MN'}.get(b, '?'))
+            s.append({0x00: ' ', 0x39: ' ', 0x1B: 'é', 0xAD: '.', 0xB5: '♂', 0xB6: '♀', 0x53: 'PK', 0x54: 'MN'}.get(b, '?'))
     return ''.join(s)
 
 
