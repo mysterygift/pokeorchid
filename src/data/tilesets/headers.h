@@ -464,6 +464,30 @@ const struct Tileset gTileset_ChanguBase =
     .callback = NULL,
 };
 
+// The abandoned house from outside: the ruin, cobbles and weeds. See dev_scripts/abandoned_house_tileset/build.py.
+const struct Tileset gTileset_AbandonedHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AbandonedHouse,
+    .palettes = gTilesetPalettes_AbandonedHouse,
+    .metatiles = gMetatiles_AbandonedHouse,
+    .metatileAttributes = gMetatileAttributes_AbandonedHouse,
+    .callback = NULL,
+};
+
+// The abandoned house's rooms: the wooden house and its basement. See dev_scripts/abandoned_house_tileset/build.py.
+const struct Tileset gTileset_AbandonedHouseInside =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AbandonedHouseInside,
+    .palettes = gTilesetPalettes_AbandonedHouseInside,
+    .metatiles = gMetatiles_AbandonedHouseInside,
+    .metatileAttributes = gMetatileAttributes_AbandonedHouseInside,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_ColdStorage =
 {
     .isCompressed = TRUE,

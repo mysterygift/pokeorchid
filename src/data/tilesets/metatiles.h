@@ -113,6 +113,12 @@ const u16 gMetatileAttributes_ChanguBase[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_ChanguAirport[] = INCBIN_U16("data/tilesets/secondary/changu_airport/metatiles.bin");
 const u16 gMetatileAttributes_ChanguAirport[] = INCBIN_U16("data/tilesets/secondary/changu_airport/metatile_attributes.bin");
 
+const u16 gMetatiles_AbandonedHouse[] = INCBIN_U16("data/tilesets/secondary/abandoned_house/metatiles.bin");
+const u16 gMetatileAttributes_AbandonedHouse[] = INCBIN_U16("data/tilesets/secondary/abandoned_house/metatile_attributes.bin");
+
+const u16 gMetatiles_AbandonedHouseInside[] = INCBIN_U16("data/tilesets/secondary/abandoned_house_inside/metatiles.bin");
+const u16 gMetatileAttributes_AbandonedHouseInside[] = INCBIN_U16("data/tilesets/secondary/abandoned_house_inside/metatile_attributes.bin");
+
 const u16 gMetatiles_ColdStorage[] = INCBIN_U16("data/tilesets/secondary/cold_storage/metatiles.bin");
 const u16 gMetatileAttributes_ColdStorage[] = INCBIN_U16("data/tilesets/secondary/cold_storage/metatile_attributes.bin");
 

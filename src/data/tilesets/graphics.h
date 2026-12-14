@@ -688,6 +688,50 @@ const u16 gTilesetPalettes_OrchardAvenue[][16] =
     INCGFX_U16("data/tilesets/secondary/orchard_avenue/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_AbandonedHouse[] = INCGFX_U32("data/tilesets/secondary/abandoned_house/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_AbandonedHouse[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_AbandonedHouseInside[] = INCGFX_U32("data/tilesets/secondary/abandoned_house_inside/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_AbandonedHouseInside[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/abandoned_house_inside/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_ColdStorage[] = INCGFX_U32("data/tilesets/secondary/cold_storage/tiles.png", ".4bpp.fastSmol");
 
 const u32 gTilesetTiles_TanobyDelta[] = INCGFX_U32("data/tilesets/secondary/tanoby_delta/tiles.png", ".4bpp.fastSmol");

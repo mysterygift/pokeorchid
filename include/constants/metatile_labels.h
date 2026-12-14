@@ -1,6 +1,10 @@
 #ifndef GUARD_METATILE_LABELS_H
 #define GUARD_METATILE_LABELS_H
 
+// gTileset_AbandonedHouseInside
+#define METATILE_AbandonedHouseInside_TV_Off  0x330
+#define METATILE_AbandonedHouseInside_TV_On   0x331
+
 // gTileset_BattleArena
 #define METATILE_BattleArena_Door  0x21B
 
