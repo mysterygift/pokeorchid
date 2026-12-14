@@ -3,7 +3,6 @@
   "name": "ColdStorageTest",
   "layout": "LAYOUT_COLD_STORAGE_TEST",
   "music": "MUS_AQUA_MAGMA_HIDEOUT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_TOSA_PORT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -210,5 +209,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "ColdStorageTest_EventScript_Console"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

@@ -3,7 +3,6 @@
   "name": "PoketopiaGate",
   "layout": "LAYOUT_POKETOPIA_GATE",
   "music": "MUS_LILYCOVE",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_POKETOPIA_GATE",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -117,5 +116,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "PoketopiaGate_EventScript_BattleParkSign"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

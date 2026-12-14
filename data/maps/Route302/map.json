@@ -50,12 +50,38 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route302_EventScript_Route2",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 85,
+      "y": 10,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 81,
+      "y": 9,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 44,
-      "y": 10,
+      "x": 80,
+      "y": 14,
       "elevation": 0,
       "dest_map": "MAP_MT_BATOK_1F",
       "dest_warp_id": "0"
@@ -66,6 +92,13 @@
       "elevation": 0,
       "dest_map": "MAP_TIMAH_CITY_ROUTE302_GATEWAY",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 84,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE302",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
