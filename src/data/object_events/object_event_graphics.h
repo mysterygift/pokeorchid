@@ -526,6 +526,9 @@ const u16 gObjectEventPic_Clipboard[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_Biker[] = INCGFX_U16("graphics/object_events/pics/people/biker.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_Policeman[] = INCGFX_U16("graphics/object_events/pics/people/policeman.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Man[] = INCGFX_U16("graphics/object_events/pics/people/man.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_ChanseyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/chansey.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gObjectEventPic_CableClubReceptionist[] = INCGFX_U16("graphics/object_events/pics/people/cable_club_receptionist.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_MGDeliveryman[] = INCGFX_U16("graphics/object_events/pics/people/mg_deliveryman.png", ".4bpp", "-mwidth 2 -mheight 4");
 
 #if IS_FRLG
 
@@ -606,11 +609,9 @@ const u16 gObjectEventPic_Rocker[] = INCGFX_U16("graphics/object_events/pics/peo
 const u16 gObjectEventPic_ProfOak[] = INCGFX_U16("graphics/object_events/pics/people/prof_oak.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Blue[] = INCGFX_U16("graphics/object_events/pics/people/blue.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_NurseFrlg[] = INCGFX_U16("graphics/object_events/pics/people/nurse_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_CableClubReceptionist[] = INCGFX_U16("graphics/object_events/pics/people/cable_club_receptionist.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_UnionRoomReceptionist[] = INCGFX_U16("graphics/object_events/pics/people/union_room_receptionist.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_MrFuji[] = INCGFX_U16("graphics/object_events/pics/people/mr_fuji.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Bruno[] = INCGFX_U16("graphics/object_events/pics/people/bruno.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_MGDeliveryman[] = INCGFX_U16("graphics/object_events/pics/people/mg_deliveryman.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_TrainerTowerDude[] = INCGFX_U16("graphics/object_events/pics/people/trainer_tower_dude.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RocketM[] = INCGFX_U16("graphics/object_events/pics/people/rocket_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Celio[] = INCGFX_U16("graphics/object_events/pics/people/celio.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -673,7 +674,6 @@ const u16 gObjectEventPic_SnorlaxOld[] = INCGFX_U16("graphics/object_events/pics
 const u16 gObjectEventPic_SpearowOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/spearow.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_CuboneOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/cubone.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_PoliwrathOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/poliwrath.png", ".4bpp", "-mwidth 2 -mheight 2");
-const u16 gObjectEventPic_ChanseyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/chansey.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_PikachuOldFrlg[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/pikachu_frlg.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_JigglypuffOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/jigglypuff.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/pidgey.png", ".4bpp", "-mwidth 2 -mheight 2");

@@ -215,7 +215,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ChanguAirport_ATCPolice",
-      "flag": "FLAG_TEMP_2"
+      "flag": "0"
     },
     {
       "local_id": "LOCALID_AWAKENING",
@@ -249,7 +249,7 @@
       "x": 49,
       "y": 37,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -295,20 +295,6 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ChanguAirport_EventScript_Magneton",
       "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_ATC_GUARD_2",
-      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
-      "x": 30,
-      "y": 31,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "ChanguAirport_ATCPolice",
-      "flag": "FLAG_TEMP_3"
     }
   ],
   "warp_events": [

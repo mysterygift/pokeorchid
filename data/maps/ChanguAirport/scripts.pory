@@ -4,12 +4,10 @@ mapscripts ChanguAirport_MapScripts {
         if (flag(FLAG_BADGE07_GET)) {
             setflag(FLAG_TEMP_1)
         }
-        // Control tower guard: GUARD blocks the door until the permit check is passed,
-        // GUARD_2 stands beside it on every visit after that
+        // Control tower guard: blocks the door until the permit check is passed,
+        // then stands beside it on every visit after that
         if (flag(FLAG_CHANGU_AIRPORT_ATC_CLEARED)) {
-            setflag(FLAG_TEMP_2) // hides LOCALID_ATC_GUARD
-        } else {
-            setflag(FLAG_TEMP_3) // hides LOCALID_ATC_GUARD_2
+            setobjectxyperm(LOCALID_ATC_GUARD, 30, 31)
         }
     }
 }
@@ -113,7 +111,7 @@ script ChanguAirport_EventScript_SlackerWorker {
     end
 }
 
-// Both tower guards use this. The first can only be reached from the south or the left (west).
+// Control tower guard. While he blocks the door he can only be reached from the south or the left (west).
 script ChanguAirport_ATCPolice {
     lock
     faceplayer
