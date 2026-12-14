@@ -101,6 +101,12 @@ const u16 gMetatileAttributes_TosaPort[] = INCBIN_U16("data/tilesets/secondary/t
 const u16 gMetatiles_TosaReserve[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve/metatiles.bin");
 const u16 gMetatileAttributes_TosaReserve[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve/metatile_attributes.bin");
 
+const u16 gMetatiles_TosaReserveShrines[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_shrines/metatiles.bin");
+const u16 gMetatileAttributes_TosaReserveShrines[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_shrines/metatile_attributes.bin");
+
+const u16 gMetatiles_Desert[] = INCBIN_U16("data/tilesets/secondary/desert/metatiles.bin");
+const u16 gMetatileAttributes_Desert[] = INCBIN_U16("data/tilesets/secondary/desert/metatile_attributes.bin");
+
 const u16 gMetatiles_ChanguCargo[] = INCBIN_U16("data/tilesets/secondary/changu_cargo/metatiles.bin");
 const u16 gMetatileAttributes_ChanguCargo[] = INCBIN_U16("data/tilesets/secondary/changu_cargo/metatile_attributes.bin");
 

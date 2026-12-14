@@ -14,10 +14,14 @@ What is in it, by metatile id:
     0x2F1                                     the nurse's crate (Slateport 0x33F), now on grass
     0x2E4-0x2E7, 0x2EC-0x2EE                  canopy tops of General's 2-wide tree over pond, pond banks,
                                               pale grass and rock
+    0x300-0x334, 0x350-0x36C, 0x3A8-0x3C9     nature reserve props: footbridges, logs, benches, shelter, pond plants...
+                                              added by install_props.py (ids in props_kit.json), not by this script
+    0x202-0x205, 0x230-0x239, 0x2B5-0x2C6      mossy rocks, hop stones, lapped sea rock, Arcanine statue: install_shrines.py
 Everything else is blank, for new Reserve art. Palettes 6-9, 11 and 12 are TosaPort's; 10 is this tileset's own.
 
 usage (.venv/bin/python dev_scripts/tosa_reserve_tileset/build.py ...):
-  --build [--force]   write data/tilesets/secondary/tosa_reserve (--force: overwrite, losing Porymap edits)
+  --build [--force]   write data/tilesets/secondary/tosa_reserve (--force: overwrite, losing Porymap edits;
+                      then run install_props.py and install_shrines.py --install, or maps lose them)
   --maps              point the Reserve layouts at it, remapping the Slateport tent (safe to repeat)
   --check             list border pieces a Reserve map can see that the tileset lacks (after editing a city)
 """

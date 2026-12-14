@@ -100,6 +100,67 @@ def ground_shadow(x0, y0, x1, y1, reach=3):
     return cells - {(x0 + 1, y1 + reach), (x1 + reach, y0 + reach), (x1 + reach, y1 + reach)}
 
 
+# ------------------------------------------------------------------ whole buildings: solids placed in plan, then seen from above
+def chamfer(x0, x1, y0, y1, c=0):
+    """a plan with its four corners cut at 45 degrees: that is what makes the side faces visible"""
+    return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if min(x - x0, x1 - x) + min(y - y0, y1 - y) >= c}
+
+
+class Stage:
+    """Draws solids given in plan (x across, y towards the camera, z up) the way the game's camera sees them:
+    screen row = ground + y - z. Nearer things hide farther ones whatever order they are drawn in, so a building is
+    just its footprints at their heights: plinth, hall, columns, roof, ridge."""
+
+    def __init__(self, a, ground):
+        self.a, self.g, self.near = a, ground, {}
+
+    def dot(self, x, y, z, c):
+        k = (x, self.g + y - z)
+        if c and y >= self.near.get(k, -10 ** 6):
+            self.near[k] = y
+            self.a.put(k[0], k[1], c)
+
+    def block(self, mask, z0, z1, top, side):
+        """the plan pulled up from z0 to z1. top(x, y); side(x, z, face) with face l, f or r (left bevel, front, right bevel)"""
+        for x, y in mask:
+            self.dot(x, y, z1, top(x, y) if callable(top) else top)
+        front = {}
+        for x, y in mask:
+            front[x] = max(y, front.get(x, y))
+        for x, y in front.items():
+            l, r = front.get(x - 1, y - 1), front.get(x + 1, y - 1)
+            face = "l" if l < y and r >= y else "r" if r < y and l >= y else "f"
+            face = "l" if r > y else "r" if l > y else face
+            for z in range(z0, z1):
+                self.dot(x, y, z, side(x, z, face) if callable(side) else side)
+
+    def surface(self, mask, height, colour, edge=()):
+        """a sloping or domed top: height(x, y) over the plan, colour(x, y, z). edge: colours down from its front rim, or
+        edge(x, n) for n = 1, 2 ..."""
+        cols = {}
+        for x, y in mask:
+            cols.setdefault(x, []).append(y)
+        for x, ys in cols.items():
+            last = None
+            for y in sorted(ys):
+                z = int(round(height(x, y)))
+                for k in range(z, max(z, last if last is not None else z) + 1):
+                    self.dot(x, y, k, colour(x, y, z))
+                last = z
+            for n in range(1, 9):
+                c = edge(x, n) if callable(edge) else edge[n - 1] if n <= len(edge) else None
+                if not c:
+                    break
+                self.dot(x, y, z - n, c)
+
+    def flat(self, x, y, z, rows, key):
+        """a small drawing facing the camera (a lantern, a sign): its top left pixel at height z in the plane y"""
+        for j, r in enumerate(rows.split()):
+            for i, ch in enumerate(r):
+                if ch != ".":
+                    self.dot(x + i, y, z - j, key[ch])
+
+
 # ------------------------------------------------------------------ before / after sheets
 def sheet(title, sub, cells, scale, names=("BEFORE", "AFTER")):
     """cells: [(caption, [1x image per name])] -> one labelled comparison image"""

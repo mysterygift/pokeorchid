@@ -412,6 +412,32 @@ const struct Tileset gTileset_TosaReserve =
     .callback = NULL,
 };
 
+// gTileset_TosaReserve at the same ids, with the waterfall and forest temples and shrines where that one keeps its
+// neighbours' town pieces, so only for maps that don't border a town; see dev_scripts/tosa_reserve_tileset/install_shrines.py.
+const struct Tileset gTileset_TosaReserveShrines =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TosaReserveShrines,
+    .palettes = gTilesetPalettes_TosaReserveShrines,
+    .metatiles = gMetatiles_TosaReserveShrines,
+    .metatileAttributes = gMetatileAttributes_TosaReserveShrines,
+    .callback = NULL,
+};
+
+// Route 111's sand, rocks, grass edges and Mirage Tower at gTileset_Mauville's ids, plus the stepped desert temple and the
+// Arcanine statue; see dev_scripts/tosa_reserve_tileset/install_shrines.py.
+const struct Tileset gTileset_Desert =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Desert,
+    .palettes = gTilesetPalettes_Desert,
+    .metatiles = gMetatiles_Desert,
+    .metatileAttributes = gMetatileAttributes_Desert,
+    .callback = NULL,
+};
+
 // Changu Airport, outside and in: Slateport's shipyard and warehouses, the Cold Storage, runway and tarmac, and the
 // terminal interior. See dev_scripts/airport_tileset/build.py.
 const struct Tileset gTileset_ChanguAirport =

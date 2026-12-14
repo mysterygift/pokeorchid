@@ -79,6 +79,17 @@ dark outline all round, flat fills). In 3/4 view you see the whole top face *and
 9. Flat shading by default. Dither (`with depth.dithered():`) only big plain tops, and show flat against dithered.
 10. Leave alone: anything the owner supplied or already approved, floors, vanilla pieces.
 
+**Whole buildings and statues: `depth.Stage`.** If the owner says something "still looks front on", shading won't fix it: rebuild
+it as solids. Give each part a plan (`chamfer(x0, x1, y0, y1, cut)`, `oval`) and a height; `Stage` draws screen row = ground + y - z
+and lets nearer parts hide farther ones.
+- Cut the plan's corners by 6-8 px. On a plain rectangle no side face is ever visible, so it always reads as flat.
+- Show the platform's whole top, set the hall back on it, and stand the columns in front of the hall.
+- Roofs are `surface()` over the full plan: back slope, both side slopes and front, with the ridge as its own solid on top.
+- Cut stairs out of the platform's plan (2 px tread, 2 px riser), or the platform hides them.
+- Swept Chinese eaves: lift the front corners 4-5 px, then run the corner ridge on into a small curl.
+- Round things are stacked ovals (`turned()` in `solid.py`), so ropes and bands sag in front.
+- Worked example: `dev_scripts/tosa_reserve_tileset/solid.py` (temples, terraces, lanterns, statue).
+
 **Palettes:** shading needs a dark partner for every bright. If the set has spare slots (6-12), split the goods over more
 palettes by shelf or door, on 8 px lines. If it doesn't, use neighbouring colours already there (brown as dark orange).
 
@@ -115,7 +126,8 @@ reproduces the files on disk (the owner edits art in place); if not, edit the ro
     "unused" tiles are used that way.
   - Contest, BattleFrontier and BattlePalace are also paired with gTileset_Building. Their
     references below 512 are ambiguous, so never merge or move a General tile they point at.
-- **Budget after this work:** General has no free tiles; Tosa Port about 47 free tiles; gTileset_TosaReserve about 280.
+- **Budget after this work:** General has no free tiles; Tosa Port about 47 free tiles; gTileset_TosaReserve 25 (palette 10
+  full); gTileset_TosaReserveShrines 9; gTileset_Lavaridge 57 (no free metatiles); gTileset_Desert about 310.
   Merging duplicate tiles (flips included) is how General gained room.
 - **Metatile layers:**
   - COVERED: both layers draw under sprites. Use it for buildings.
@@ -142,6 +154,14 @@ reproduces the files on disk (the owner edits art in place); if not, edit the ro
   - Deck cell above the stairs: elevation 4.
   - Ground walkers (elevation 3) pass under the boards; deck walkers (elevation 4) draw over them.
   - Posts are collision 1. The front row (beam and posts) is COVERED.
+- **Footbridges** (Tosa Reserve, `dev_scripts/tosa_reserve_tileset/install_props.py`): ground cell at each end elevation 0, first
+  and last deck cell 4, between them 15, all NORMAL with `MB_BRIDGE_OVER_OCEAN` / `_POND_LOW`. Walkers stay on top, surfers pass
+  under. A bank metatile already fills both layers: merge its top layer into the bridge's gaps.
+- **Shrines and temples** (`dev_scripts/tosa_reserve_tileset/install_shrines.py`): two looks from one set of tiles by giving the second
+  its own palettes in the same slot order. gTileset_TosaReserveShrines has no room for neighbours' town pieces: `--check` says which
+  maps may use it.
+- **Hop stones:** `MB_BUMPY_SLOPE`, collision 0, elevation 15, on water. Only an Acro Bike hopping (hold B) crosses; surfers and
+  walkers are stopped.
 - Check `MB_*` values with the compiler, not by counting header lines (the enum has custom
   entries). For example, compile `char a[MB_NON_ANIMATED_DOOR];` and read the `.comm` size.
 
