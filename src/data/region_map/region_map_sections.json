@@ -1562,6 +1562,22 @@
       "y": 14,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_KANTU_PEAK",
+      "name": "Kantu Peak",
+      "x": 15,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_KANTU_CAVE",
+      "name": "Kantu Cave",
+      "x": 15,
+      "y": 2,
+      "width": 1,
+      "height": 1
     }
   ]
 }

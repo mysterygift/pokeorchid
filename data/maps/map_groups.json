@@ -17,7 +17,8 @@
     "gMapGroup_BattlePark",
     "gMapGroup_NightSafari",
     "gMapGroup_Gateways",
-    "gMapGroup_ChanguAirport"
+    "gMapGroup_ChanguAirport",
+    "gMapGroup_KantuPeak"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -587,5 +588,9 @@
   ],
   "gMapGroup_ChanguAirport": [
     "ChanguAirport_TowerFloors"
+  ],
+  "gMapGroup_KantuPeak": [
+    "KantuPeak",
+    "KantuCave"
   ]
 }

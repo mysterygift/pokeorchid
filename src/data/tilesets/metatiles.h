@@ -488,3 +488,6 @@ const u16 gMetatileAttributes_SeviiIslands[] = INCBIN_U16("data/tilesets/seconda
 
 const u16 gMetatiles_Gateway[] = INCBIN_U16("data/tilesets/secondary/gateway/metatiles.bin");
 const u16 gMetatileAttributes_Gateway[] = INCBIN_U16("data/tilesets/secondary/gateway/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuPeak[] = INCBIN_U16("data/tilesets/secondary/kantu_peak/metatiles.bin");
+const u16 gMetatileAttributes_KantuPeak[] = INCBIN_U16("data/tilesets/secondary/kantu_peak/metatile_attributes.bin");

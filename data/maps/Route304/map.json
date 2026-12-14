@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_KANTU_FALLS",
-      "offset": -2,
+      "offset": -26,
       "direction": "left"
     },
     {

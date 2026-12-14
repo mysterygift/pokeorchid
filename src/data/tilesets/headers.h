@@ -1880,3 +1880,16 @@ const struct Tileset gTileset_Gateway =
     .metatileAttributes = gMetatileAttributes_Gateway,
     .callback = InitTilesetAnim_Gateway,
 };
+
+// Snowy pieces for a gTileset_General map: General_Snow's terrain, SnowRoute's deep snow, and drifts over bare rock and grass,
+// so Kantu Peak joins Kantu Falls without a warp and turns to snow part way up; see dev_scripts/kantu_falls/peak_tileset.py.
+const struct Tileset gTileset_KantuPeak =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuPeak,
+    .palettes = gTilesetPalettes_KantuPeak,
+    .metatiles = gMetatiles_KantuPeak,
+    .metatileAttributes = gMetatileAttributes_KantuPeak,
+    .callback = NULL,
+};

@@ -199,6 +199,8 @@ gStdScripts_End::
 	.include "data/maps/AbandonedHouse/scripts.inc"
 	.include "data/maps/GalangalForest/scripts.inc"
 	.include "data/maps/KantuFalls/scripts.inc"
+	.include "data/maps/KantuPeak/scripts.inc"
+	.include "data/maps/KantuCave/scripts.inc"
 	.include "data/maps/DampPath/scripts.inc"
 	.include "data/maps/SouthTosaReserve2/scripts.inc"
 	.include "data/maps/SouthTosaReserve3/scripts.inc"
