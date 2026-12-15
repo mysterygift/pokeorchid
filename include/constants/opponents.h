@@ -222,11 +222,11 @@
 #define TRAINER_DALTON_3                    198
 #define TRAINER_DALTON_4                    199
 #define TRAINER_DALTON_5                    200
-#define TRAINER_COLE                        201
+#define TRAINER_AZIZ                        201
 #define TRAINER_JEFF                        202
-#define TRAINER_AXLE                        203
+#define TRAINER_BOON_KENG                   203
 #define TRAINER_JACE                        204
-#define TRAINER_KEEGAN                      205
+#define TRAINER_DAMINI                      205
 #define TRAINER_BERNIE_1                    206
 #define TRAINER_BERNIE_2                    207
 #define TRAINER_BERNIE_3                    208
@@ -669,7 +669,7 @@
 #define TRAINER_KIRA_AND_DAN_4              645
 #define TRAINER_KIRA_AND_DAN_5              646
 #define TRAINER_JOHANNA                     647  // FREE
-#define TRAINER_GERALD                      648
+#define TRAINER_JUN_HAO                     648
 #define TRAINER_VIVIAN                      649
 #define TRAINER_DANIELLE                    650
 #define TRAINER_HIDEO                       651  // FREE
@@ -913,6 +913,12 @@
 #define TRAINER_TAKAO                         TRAINER_AH_SENG
 #define TRAINER_JOCELYN                       TRAINER_NURUL
 #define TRAINER_LAURA                         TRAINER_KITTISAK
+
+// Orchid: vanilla slots 201, 203, 205 and 648 (Lavaridge Gym) were reused for the Moongrove City Gym trainers.
+#define TRAINER_COLE                          TRAINER_AZIZ
+#define TRAINER_AXLE                          TRAINER_BOON_KENG
+#define TRAINER_KEEGAN                        TRAINER_DAMINI
+#define TRAINER_GERALD                        TRAINER_JUN_HAO
 
 // Orchid Night Safari: vanilla slots 151-154, 156-157 were reused for the Team Torrent bust.
 #define TRAINER_LUIS                           TRAINER_NIGHT_SAFARI_LOOKOUTS

@@ -281,6 +281,35 @@ const struct SubspriteTable sOamTables_32x32[] = {
     {ARRAY_COUNT(sOamTable_32x32_4), sOamTable_32x32_4}
 };
 
+// Orchid: the Moongrove Gym's rowboats, 32x40: a 32x32 person and the 8 rows the boat sits below them
+static const struct Subsprite sOamTable_Rowboat[] = {
+    {
+        .x = -16,
+        .y = -16,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 0,
+        .priority = 2
+    },
+    {
+        .x = -16,
+        .y =  16,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 16,
+        .priority = 2
+    }
+};
+
+static const struct SubspriteTable sOamTables_Rowboat[] = {
+    {ARRAY_COUNT(sOamTable_Rowboat), sOamTable_Rowboat},
+    {ARRAY_COUNT(sOamTable_Rowboat), sOamTable_Rowboat},
+    {ARRAY_COUNT(sOamTable_Rowboat), sOamTable_Rowboat},
+    {ARRAY_COUNT(sOamTable_Rowboat), sOamTable_Rowboat},
+    {ARRAY_COUNT(sOamTable_Rowboat), sOamTable_Rowboat},
+    {ARRAY_COUNT(sOamTable_Rowboat), sOamTable_Rowboat}
+};
+
 static const struct Subsprite sOamTable_64x32_0[] = {
     {
         .x = -32,

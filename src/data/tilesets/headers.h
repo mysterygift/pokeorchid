@@ -485,6 +485,18 @@ const struct Tileset gTileset_FaberGym =
     .callback = NULL,
 };
 
+// Moongrove City Gym: the mangroves, Tork's deck and the boathouse, over General's sea; see dev_scripts/moongrove_gym/install.py.
+const struct Tileset gTileset_MoongroveGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MoongroveGym,
+    .palettes = gTilesetPalettes_MoongroveGym,
+    .metatiles = gMetatiles_MoongroveGym,
+    .metatileAttributes = gMetatileAttributes_MoongroveGym,
+    .callback = InitTilesetAnim_MoongroveGym,
+};
+
 // Route 111's sand, rocks, grass edges and Mirage Tower at gTileset_Mauville's ids, plus the stepped desert temple and the
 // Arcanine statue; see dev_scripts/tosa_reserve_tileset/install_shrines.py.
 const struct Tileset gTileset_Desert =

@@ -6359,6 +6359,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_MOONGROVE_CITY_GYM",
+      "name": "MoongroveCity_Gym_Layout",
+      "width": 26,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MoongroveGym",
+      "border_filepath": "data/layouts/MoongroveCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/MoongroveCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_FABER_TOWN",
       "name": "FaberTown_Layout",
       "width": 42,

@@ -114,6 +114,8 @@ const u16 gMetatileAttributes_CorralGym[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_FaberGym[] = INCBIN_U16("data/tilesets/secondary/faber_gym/metatiles.bin");
 const u16 gMetatileAttributes_FaberGym[] = INCBIN_U16("data/tilesets/secondary/faber_gym/metatile_attributes.bin");
+const u16 gMetatiles_MoongroveGym[] = INCBIN_U16("data/tilesets/secondary/moongrove_gym/metatiles.bin");
+const u16 gMetatileAttributes_MoongroveGym[] = INCBIN_U16("data/tilesets/secondary/moongrove_gym/metatile_attributes.bin");
 const u16 gMetatiles_TosaReserveShrines[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_shrines/metatiles.bin");
 const u16 gMetatileAttributes_TosaReserveShrines[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_shrines/metatile_attributes.bin");
 

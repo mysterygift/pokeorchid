@@ -15,6 +15,7 @@
 #include "field_message_box.h"
 #include "field_move.h"
 #include "field_effect.h"
+#include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "field_poison.h"
 #include "field_screen_effect.h"
@@ -634,8 +635,16 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
     return NULL;
 }
 
-static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metatileBehavior, enum Direction direction)
+static const u8 *GetInteractedWaterScript(struct MapPosition *position, u8 metatileBehavior, enum Direction direction)
 {
+    if (IsRowboatMap() && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+    {
+        // Orchid: the moored boat is down on the water, a lower elevation than the boards, so talking to it can't find it
+        u32 objectEventId = GetObjectEventIdByPosition(position->x, position->y, 0);
+        if (objectEventId != OBJECT_EVENTS_COUNT && gObjectEvents[objectEventId].localId == LOCALID_MOONGROVE_GYM_BOAT)
+            return MoongroveCity_Gym_EventScript_Boat;
+        return NULL;
+    }
     if (MetatileBehavior_IsFastWater(metatileBehavior) == TRUE && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
         return EventScript_CurrentTooFast;
     if (IsFieldMoveUnlocked(FIELD_MOVE_SURF) && PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE

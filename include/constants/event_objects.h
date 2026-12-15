@@ -446,6 +446,11 @@ enum
     OBJ_EVENT_GFX_SAGE,           // Orchid: Sage trainer classes, art from Pokémon Heart and Soul 2.0
     OBJ_EVENT_GFX_SAGE_LEADER,
     OBJ_EVENT_GFX_MARIA,          // Orchid: Bura Gym Leader, the Poké Fan recoloured (own palette)
+    OBJ_EVENT_GFX_ROWBOAT,        // Orchid: Moongrove Gym, the empty rowboat and the trainers in theirs (dev_scripts/moongrove_gym/sprites.py)
+    OBJ_EVENT_GFX_ROWER_FISHERMAN,
+    OBJ_EVENT_GFX_ROWER_HIKER,
+    OBJ_EVENT_GFX_ROWER_RANGER_F,
+    OBJ_EVENT_GFX_ROWER_CAMPER,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -609,6 +614,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_FORKLIFT                0x1139
 #define OBJ_EVENT_PAL_TAG_HOLON_SPHERE            0x113A // Orchid Holon: lake sphere (glow = palette swap)
 #define OBJ_EVENT_PAL_TAG_MARIA                   0x113B // Orchid: Bura Gym Leader Maria
+#define OBJ_EVENT_PAL_TAG_ROWBOAT                 0x113C // Orchid: Moongrove Gym (0x113B is the Bura Gym's)
+#define OBJ_EVENT_PAL_TAG_ROWER_FISHERMAN         0x113D
+#define OBJ_EVENT_PAL_TAG_ROWER_HIKER             0x113E
+#define OBJ_EVENT_PAL_TAG_ROWER_RANGER_F          0x113F
+#define OBJ_EVENT_PAL_TAG_ROWER_CAMPER            0x1140
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

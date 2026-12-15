@@ -74,6 +74,7 @@ extern const struct Tileset gTileset_FaberGym;
 extern const struct Tileset gTileset_CorralGym;
 extern const struct Tileset gTileset_BuraGymPrimary;
 extern const struct Tileset gTileset_BuraGym;
+extern const struct Tileset gTileset_MoongroveGym;
 extern const struct Tileset gTileset_KantuPeak;
 extern const struct Tileset gTileset_Desert;
 extern const struct Tileset gTileset_ChanguAirport;

@@ -3347,6 +3347,8 @@ u8 FldEff_UseSurf(void)
 {
     u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
+    if (IsRowboatMap()) // Orchid: the Gym's own music plays on
+        return FALSE;
     Overworld_ClearSavedMusic();
     Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_SURF : MUS_SURF);
     return FALSE;
@@ -3381,6 +3383,12 @@ static void SurfFieldEffect_Init(struct Task *task)
 static void SurfFieldEffect_FieldMovePose(struct Task *task)
 {
     struct ObjectEvent *objectEvent;
+
+    if (IsRowboatMap()) // Orchid: no Pokémon to call, so straight into the boat
+    {
+        task->tState += 2;
+        return;
+    }
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
@@ -3417,6 +3425,8 @@ static void SurfFieldEffect_JumpOnSurfBlob(struct Task *task)
         gFieldEffectArguments[1] = task->tDestY;
         gFieldEffectArguments[2] = gPlayerAvatar.objectEventId;
         objectEvent->fieldEffectSpriteId = FieldEffectStart(FLDEFF_SURF_BLOB);
+        if (IsRowboatMap()) // Orchid: the moored boat is now the one the player is in (this sets FLAG_MOONGROVE_GYM_IN_BOAT)
+            RemoveObjectEventByLocalIdAndMap(LOCALID_MOONGROVE_GYM_BOAT, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
         task->tState++;
     }
 }

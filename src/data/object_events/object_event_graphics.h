@@ -510,6 +510,19 @@ const u32 gObjectEventPic_SchoolKidF[] = INCGFX_U32("graphics/object_events/pics
 // Orchid Holon: Holon Lake stone sphere (the glowing palette is swapped in by Holon_SetSphereGlow)
 const u32 gObjectEventPic_HolonSphere[] = INCGFX_U32("graphics/object_events/pics/misc/holon_sphere.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_HolonSphere[] = INCGFX_U16("graphics/object_events/palettes/holon_sphere.pal", ".gbapal");
+// Orchid: Moongrove Gym's rowboats. The player's boat is drawn behind and in front of them; the others are whole, 32x40
+const u32 gFieldEffectObjectPic_RowboatBack[] = INCGFX_U32("graphics/object_events/pics/misc/rowboat_back.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gFieldEffectObjectPic_RowboatFront[] = INCGFX_U32("graphics/object_events/pics/misc/rowboat_front.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_Rowboat[] = INCGFX_U32("graphics/object_events/pics/misc/rowboat_moored.png", ".4bpp", "-mwidth 4 -mheight 5");
+const u16 gObjectEventPal_Rowboat[] = INCGFX_U16("graphics/object_events/palettes/rowboat.pal", ".gbapal");
+const u32 gObjectEventPic_RowerFisherman[] = INCGFX_U32("graphics/object_events/pics/people/rower_fisherman.png", ".4bpp", "-mwidth 4 -mheight 5");
+const u16 gObjectEventPal_RowerFisherman[] = INCGFX_U16("graphics/object_events/palettes/rower_fisherman.pal", ".gbapal");
+const u32 gObjectEventPic_RowerHiker[] = INCGFX_U32("graphics/object_events/pics/people/rower_hiker.png", ".4bpp", "-mwidth 4 -mheight 5");
+const u16 gObjectEventPal_RowerHiker[] = INCGFX_U16("graphics/object_events/palettes/rower_hiker.pal", ".gbapal");
+const u32 gObjectEventPic_RowerRangerF[] = INCGFX_U32("graphics/object_events/pics/people/rower_ranger_f.png", ".4bpp", "-mwidth 4 -mheight 5");
+const u16 gObjectEventPal_RowerRangerF[] = INCGFX_U16("graphics/object_events/palettes/rower_ranger_f.pal", ".gbapal");
+const u32 gObjectEventPic_RowerCamper[] = INCGFX_U32("graphics/object_events/pics/people/rower_camper.png", ".4bpp", "-mwidth 4 -mheight 5");
+const u16 gObjectEventPal_RowerCamper[] = INCGFX_U16("graphics/object_events/palettes/rower_camper.pal", ".gbapal");
 const u32 gObjectEventPic_PokemonRangerM[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_ranger_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_PokemonRangerF[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_ranger_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_MartSign[] = INCGFX_U32("graphics/object_events/pics/misc/mart_sign.png", ".4bpp", "-mwidth 2 -mheight 4");

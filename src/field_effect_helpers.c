@@ -1,19 +1,25 @@
 #include "global.h"
+#include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
+#include "field_player_avatar.h"
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "gpu_regs.h"
 #include "metatile_behavior.h"
+#include "overworld.h"
 #include "palette.h"
 #include "sound.h"
 #include "sprite.h"
 #include "trig.h"
 #include "wild_encounter_ow.h"
+#include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
+#include "constants/layouts.h"
+#include "constants/map_event_ids.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -43,6 +49,9 @@ static void SynchronizeSurfAnim(struct ObjectEvent *, struct Sprite *);
 static void SynchronizeSurfPosition(struct ObjectEvent *, struct Sprite *);
 static void UpdateBobbingEffect(struct ObjectEvent *, struct Sprite *, struct Sprite *);
 static void SpriteCB_UnderwaterSurfBlob(struct Sprite *);
+static bool32 IsRowboat(struct Sprite *);
+static void CreateRowboatFront(u8);
+static void SynchronizeRowboatFront(struct Sprite *, struct Sprite *);
 static u32 ShowDisguiseFieldEffect(u8, u8, u8);
 u32 FldEff_Shadow(void);
 
@@ -1202,18 +1211,25 @@ u32 FldEff_SurfBlob(void)
 {
     u8 spriteId;
 
+    bool32 rowboat = IsRowboatMap();
+
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
+    spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[rowboat ? FLDEFFOBJ_ROWBOAT_BACK : FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
         // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+        if (rowboat)
+            sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_ROWBOAT);
+        else
+            sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;
+        if (rowboat)
+            CreateRowboatFront(spriteId);
     }
     FieldEffectActiveListRemove(FLDEFF_SURF_BLOB);
     return spriteId;
@@ -1260,7 +1276,87 @@ void UpdateSurfBlobFieldEffect(struct Sprite *sprite)
     SynchronizeSurfPosition(playerObj, sprite);
     UpdateBobbingEffect(playerObj, playerSprite, sprite);
     sprite->oam.priority = playerSprite->oam.priority;
+    if (IsRowboat(sprite))
+        SynchronizeRowboatFront(playerSprite, sprite);
 }
+
+// Orchid: the Moongrove Gym's rowboat. It is the surf blob in other clothes: the player is SURFING in every other way, so
+// battles, menus and saves bring it back as they do the blob. Its near side is a second sprite, drawn over the player.
+#define sBackSpriteId data[0]
+#define ROWBOAT_ANIM_ROWING 4
+
+static EWRAM_DATA u8 sRowboatFrontSpriteId = 0;
+
+bool32 IsRowboatMap(void)
+{
+    return gMapHeader.mapLayoutId == LAYOUT_MOONGROVE_CITY_GYM;
+}
+
+static bool32 IsRowboat(struct Sprite *sprite)
+{
+    return sprite->template == gFieldEffectObjectTemplatePointers[FLDEFFOBJ_ROWBOAT_BACK];
+}
+
+static void CreateRowboatFront(u8 backSpriteId)
+{
+    struct Sprite *back = &gSprites[backSpriteId];
+
+    sRowboatFrontSpriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_ROWBOAT_FRONT], back->x, back->y, back->subpriority - 1);
+    if (sRowboatFrontSpriteId != MAX_SPRITES)
+    {
+        struct Sprite *front = &gSprites[sRowboatFrontSpriteId];
+        front->coordOffsetEnabled = TRUE;
+        front->oam.paletteNum = back->oam.paletteNum;
+        front->sBackSpriteId = backSpriteId;
+    }
+}
+
+// Goes when the boat does
+void UpdateRowboatFrontFieldEffect(struct Sprite *sprite)
+{
+    struct Sprite *back = &gSprites[sprite->sBackSpriteId];
+
+    if (!back->inUse || !IsRowboat(back))
+        DestroySprite(sprite);
+}
+
+static void SynchronizeRowboatFront(struct Sprite *playerSprite, struct Sprite *back)
+{
+    struct Sprite *front;
+
+    if (sRowboatFrontSpriteId >= MAX_SPRITES)
+        return;
+    front = &gSprites[sRowboatFrontSpriteId];
+    if (!front->inUse || front->callback != UpdateRowboatFrontFieldEffect)
+        return;
+
+    StartSpriteAnimIfDifferent(front, back->animNum);
+    front->x = back->x;
+    front->y = back->y;
+    front->y2 = back->y2;
+    front->invisible = back->invisible;
+    front->oam.priority = back->oam.priority;
+    // Over the player only while they sit in it, not as they jump in or out
+    if (GetSurfBlob_BobState(back) == BOB_PLAYER_AND_MON)
+        front->subpriority = playerSprite->subpriority - 1;
+    else
+        front->subpriority = back->subpriority - 1;
+}
+
+// The player has stepped ashore: leave the boat on the water behind them
+void MoorRowboat(struct ObjectEvent *playerObj)
+{
+    s16 x = playerObj->currentCoords.x;
+    s16 y = playerObj->currentCoords.y;
+
+    MoveCoords(GetOppositeDirection(playerObj->movementDirection), &x, &y);
+    SetObjEventTemplateCoords(LOCALID_MOONGROVE_GYM_BOAT, x - MAP_OFFSET, y - MAP_OFFSET);
+    SetObjEventTemplateMovementType(LOCALID_MOONGROVE_GYM_BOAT, playerObj->movementDirection == DIR_NORTH ? MOVEMENT_TYPE_FACE_UP : MOVEMENT_TYPE_FACE_DOWN);
+    FlagClear(FLAG_MOONGROVE_GYM_IN_BOAT);
+    TrySpawnObjectEvent(LOCALID_MOONGROVE_GYM_BOAT, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+}
+
+#undef sBackSpriteId
 
 static void SynchronizeSurfAnim(struct ObjectEvent *playerObj, struct Sprite *sprite)
 {
@@ -1278,7 +1374,14 @@ static void SynchronizeSurfAnim(struct ObjectEvent *playerObj, struct Sprite *sp
     };
 
     if (!GetSurfBlob_DontSyncAnim(sprite))
-        StartSpriteAnimIfDifferent(sprite, surfBlobDirectionAnims[playerObj->movementDirection]);
+    {
+        u32 anim = surfBlobDirectionAnims[playerObj->movementDirection];
+
+        // Orchid: the oars pull while you row, and rest while a current carries the boat
+        if (IsRowboat(sprite) && gPlayerAvatar.runningState == MOVING && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_FORCED_MOVE))
+            anim += ROWBOAT_ANIM_ROWING;
+        StartSpriteAnimIfDifferent(sprite, anim);
+    }
 }
 
 void SynchronizeSurfPosition(struct ObjectEvent *playerObj, struct Sprite *sprite)

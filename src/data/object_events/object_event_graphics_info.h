@@ -4847,6 +4847,96 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonSphere = {
     .images = sPicTable_HolonSphere,
 };
 
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Rowboat = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ROWBOAT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 640,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_Rowboat,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Rowboat,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RowerFisherman = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ROWER_FISHERMAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 640,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_Rowboat,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_RowerFisherman,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RowerHiker = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ROWER_HIKER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 640,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_Rowboat,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_RowerHiker,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RowerRangerF = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ROWER_RANGER_F,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 640,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_Rowboat,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_RowerRangerF,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RowerCamper = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ROWER_CAMPER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 640,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_Rowboat,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_RowerCamper,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonRangerM = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NPC_WHITE,
