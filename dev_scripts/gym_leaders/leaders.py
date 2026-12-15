@@ -101,13 +101,12 @@ def meru():
     c = load(F + "leader_brawly.png")
 
     def f(x, y, v):
-        hand = 25 <= y <= 36 and (x <= 16 or x >= 50)
         if y >= 53:
             if v in "1234" and y <= 55:
                 return {"1": "w", "2": "w", "3": "g", "4": "x"}[v]               # ankle wraps
             return {"1": "a", "2": "b", "3": "c", "4": "d", "f": "x", "8": "a", "c": "b", "d": "b", "b": "b"}.get(v, "b")
         if v in "1234":
-            return {"1": "w", "2": "w", "3": "g", "4": "S"}[v].replace("S", "H") if hand else FLESH[v]
+            return FLESH[v]
         if y >= 36 and v in "5678":
             if y >= 47:
                 return {"5": "y", "6": "y", "7": "Y", "8": "Y"}[v]
@@ -141,8 +140,7 @@ def meru_ow_sheet():
         def m(x, y, v):
             y -= dy
             if v in "1234":
-                hand = 24 <= y <= 25 and (5 <= x <= 7 if face == "side" else x <= 2 or x >= 13)
-                return {"1": "w", "2": "w", "3": "g", "4": "d"}[v] if hand else FLESH[v]
+                return FLESH[v]
             if v == "d":
                 return "y" if y <= 26 else "t"
             if v == "f" and y in (22, 23) and 4 <= x <= 11 and face == "down":
@@ -161,7 +159,7 @@ def meru_ow_sheet():
     return out
 
 
-# ---------------------------------------------------------------- Tork: boatman (Hiker)
+# ---------------------------------------------------------------- Tork: fisherman (Hiker)
 def tork():
     c = load(F + "hiker.png")
     stamp(c, 41, 1, ["_______"] * 2), stamp(c, 42, 3, ["______", "______", "_____", "____"])
@@ -180,17 +178,22 @@ def tork():
         return {"7": "Y", "8": "Z", "b": "z", "e": "w", "f": "x"}[v]
     remap(c, f)
     stamp(c, 40, 4, ["Zzd.", "Zzzd", "zzd.", "zd.."])
-    for y in (28, 34):                                                         # the life jacket's straps
-        line(c, [y, y + 1], 27, 43, "oO", "sS")
-    stamp(c, 34, 28, ["xx", "xx"]), stamp(c, 34, 34, ["xx", "xx"])
-    for y in range(38, 50):
-        stamp(c, 17, y, ["dYZd"])
-    stamp(c, 14, 47, ["...dYZd...", "..dYYZZd..", ".dYYYZZZd.", ".dYYYZZZd.", ".dYYYZZZd.", ".dYYYZZZd.", ".dYYYZZZd.", ".dYYYZZZd.", ".dYYYZZZd.",
-                      ".dYYYZZZd.", ".dYYYZZZd.", ".dYYZZZZd.", ".dZZZZzzd.", "..dZZzzd..", "...dddd..."])
-    stamp(c, 15, 62, ["______"] * 2)
-    for y in range(16, 31):                                                    # the shaft above the hand
-        stamp(c, 17, y, ["dYZd"])
-    stamp(c, 16, 14, [".dddd.", "dYYZZd", "dZZzzd"])
+    stamp(c, 33, 4, ["ow", "Oo"]), stamp(c, 37, 5, ["wo", "oO"])               # flies in the hat
+    for y in range(40, 64):                                                    # the Hiker's stick
+        for x in range(16, 21):
+            if c[y][x] in "adYZz" and (y >= 44 or c[y][x] == "a"):
+                c[y][x] = "."
+        if 44 <= y <= 59 and c[y][21] != ".":
+            c[y][20] = "x" if y >= 52 else "d"
+    hold = [r[16:26] for r in c[31:38]]
+    for k in range(47):                                                        # the rod, from the butt to the tip
+        y, x = 47 - k, 23 - round(k * 19 / 46)
+        stamp(c, x - 1, y, ["dYZd" if k < 12 else "dYd" if k < 30 else ".Yd" if k < 40 else ".Z"])
+    stamp(c, 23, 38, [".xx.", "xwsx", "xsSx", ".xx."])                         # the reel
+    stamp(c, 16, 31, ["".join(r) for r in hold])                               # the hand closes over it
+    for y in range(2, 44):
+        stamp(c, 3, y, ["s"], behind=True)
+    stamp(c, 1, 44, [".ddd.", "dwwsd", "doooOd"[:5], "doOOd", ".ddd."])        # the float
     return c
 
 
@@ -207,15 +210,18 @@ def tork_ow(f, face, dy):
             return ({"b": "m", "c": "m", "d": "M"} if y >= 25 else {"b": "z", "c": "z", "d": "d"})[v]
         return "x" if v == "f" else "w"
     remap(f, m)
+    stamp(f, 3 if face != "side" else 8, 13 + dy, ["ow"])                       # the fly in the hat
     if face == "down":
-        stamp(f, 5, 22 + dy, ["swwwws"]), line(f, [24 + dy], 3, 12, "oO", "s")
+        stamp(f, 5, 22 + dy, ["swwwws"])
+        stamp(f, 14, 3 + dy, [".Z"] * 8 + ["Y."] * 12 + ["z."] * 6), stamp(f, 13, 26 + dy, ["ws"])
     elif face == "up":
-        line(f, [24 + dy], 3, 12, "oO", "s")
-    x = {"down": 13, "up": 0, "side": 1}[face]
-    stamp(f, x, 4 + dy, ["ddd", "dYd", "YYZ", "YYZ", "YYZ", "YYZ", "YYZ", "dYd"])
-    stamp(f, x, 12 + dy, [".Z."] * 12), stamp(f, x, 26 + dy, [".Z."] * 4)
-    if face == "side":
-        stamp(f, 1, 22 + dy, ["..oo", ".bbb", ".cc."])
+        stamp(f, 4, 22 + dy, [".zzzzzz.", "zYYYYYYz", "zZYZYZYz", "zYZYZYZz", ".zzzzzz."])   # the creel
+        stamp(f, 0, 3 + dy, ["Z."] * 8 + [".Y"] * 12 + [".z"] * 6)
+    else:
+        for k in range(20):
+            stamp(f, 5 - round(k * 5 / 19), 24 + dy - k, ["z" if k < 4 else "Y" if k < 14 else "Z"])
+        stamp(f, 0, 6 + dy, ["s"] * 15), stamp(f, 0, 21 + dy, ["w", "o", "O"])
+        stamp(f, 4, 23 + dy, ["bb", "cc"])
 
 
 # ---------------------------------------------------------------- Mo: grid engineer (Engineer + Construction Worker)
@@ -389,8 +395,8 @@ def ow_sheet(name, fn):
 
 
 LEADERS = [("hana", "1 Hana", "Gardener, watering can", hana, lambda: ow_sheet("orchidist", hana_ow)),
-           ("meru", "2 Meru", "Muay thai headband, wraps, shorts", meru, meru_ow_sheet),
-           ("tork", "4 Tork", "Boatman, life jacket, paddle", tork, lambda: ow_sheet("hiker", tork_ow)),
+           ("meru", "2 Meru", "Muay thai headband and shorts", meru, meru_ow_sheet),
+           ("tork", "4 Tork", "Fisherman, rod, orange vest, waders", tork, lambda: ow_sheet("hiker", tork_ow)),
            ("mo", "5 Mo", "Grid engineer, hard hat, battery", mo, lambda: ow_sheet("construction_worker", mo_ow)),
            ("larry", "7 Larry", "Grey suit, tie, lunch in hand", larry, lambda: ow_sheet("giovanni", larry_ow)),
            ("frea", "8 Frea", "Cold-store parka, bobble hat", frea, lambda: ow_sheet("pokemon_ranger_f", frea_ow))]
