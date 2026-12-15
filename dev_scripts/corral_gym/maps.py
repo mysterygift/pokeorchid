@@ -36,7 +36,7 @@ def put(name, ident, layout, weather, kind, other, way, objects, warps, signs):
 if __name__ == "__main__":
     p = plan_b2.plan()
     hall, sea = "CorralCity_Gym", "Underwater_CorralCity_Gym"
-    people = [npc("BEAUTY", 16, 2, hall + "_EventScript_Marina"), npc("GYM_GUY", 19, 42, hall + "_EventScript_Guide"),
+    people = [npc("MARINA", 16, 2, hall + "_EventScript_Marina"), npc("GYM_GUY", 19, 42, hall + "_EventScript_Guide"),
               npc("ITEM_BALL", *plan_b2.PRIZE, "Common_EventScript_FindItem", face=None, sight="ITEM_BIG_PEARL",
                   flag="FLAG_ITEM_CORRAL_GYM_BIG_PEARL")]
     signs = [sign(x, y, hall + "_EventScript_Intercom") for x, y in install.INTERCOMS.values()] + \

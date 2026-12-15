@@ -451,6 +451,7 @@ enum
     OBJ_EVENT_GFX_ROWER_HIKER,
     OBJ_EVENT_GFX_ROWER_RANGER_F,
     OBJ_EVENT_GFX_ROWER_CAMPER,
+    OBJ_EVENT_GFX_MARINA,         // Orchid: Corral Gym Leader in scuba gear (dev_scripts/corral_gym/marina.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -619,6 +620,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_ROWER_HIKER             0x113E
 #define OBJ_EVENT_PAL_TAG_ROWER_RANGER_F          0x113F
 #define OBJ_EVENT_PAL_TAG_ROWER_CAMPER            0x1140
+#define OBJ_EVENT_PAL_TAG_MARINA                  0x1141 // Orchid: Corral Gym Leader Marina
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

@@ -405,6 +405,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Punk;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sage;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SageLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Maria;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Marina;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Digger;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Forklift;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchoolKidF;
@@ -846,6 +847,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SAGE] = &gObjectEventGraphicsInfo_Sage,
     [OBJ_EVENT_GFX_SAGE_LEADER] = &gObjectEventGraphicsInfo_SageLeader,
     [OBJ_EVENT_GFX_MARIA] = &gObjectEventGraphicsInfo_Maria,
+    [OBJ_EVENT_GFX_MARINA] = &gObjectEventGraphicsInfo_Marina,
     [OBJ_EVENT_GFX_DIGGER] = &gObjectEventGraphicsInfo_Digger,
     [OBJ_EVENT_GFX_FORKLIFT] = &gObjectEventGraphicsInfo_Forklift,
     [OBJ_EVENT_GFX_SCHOOL_KID_F] = &gObjectEventGraphicsInfo_SchoolKidF,

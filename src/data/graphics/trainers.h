@@ -528,6 +528,8 @@ const u16 gTrainerPalette_Sage[] = INCGFX_U16("graphics/trainers/front_pics/sage
 
 const u32 gTrainerFrontPic_Maria[] = INCGFX_U32("graphics/trainers/front_pics/maria.png", ".4bpp.smol");
 const u16 gTrainerPalette_Maria[] = INCGFX_U16("graphics/trainers/front_pics/maria.png", ".gbapal");
+const u32 gTrainerFrontPic_Marina[] = INCGFX_U32("graphics/trainers/front_pics/marina.png", ".4bpp.smol");
+const u16 gTrainerPalette_Marina[] = INCGFX_U16("graphics/trainers/front_pics/marina.png", ".gbapal");
 const u32 gTrainerFrontPic_SageLeader[] = INCGFX_U32("graphics/trainers/front_pics/sage_leader.png", ".4bpp.smol");
 const u16 gTrainerPalette_SageLeader[] = INCGFX_U16("graphics/trainers/front_pics/sage_leader.png", ".gbapal");
 
@@ -1370,6 +1372,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_MARIA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Maria, gTrainerPalette_Maria),
+    },
+    [TRAINER_PIC_MARINA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Marina, gTrainerPalette_Marina),
     },
     [TRAINER_PIC_SAGE_LEADER] =
     {

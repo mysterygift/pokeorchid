@@ -561,6 +561,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_RowerHiker,             OBJ_EVENT_PAL_TAG_ROWER_HIKER},
     {gObjectEventPal_RowerRangerF,           OBJ_EVENT_PAL_TAG_ROWER_RANGER_F},
     {gObjectEventPal_RowerCamper,            OBJ_EVENT_PAL_TAG_ROWER_CAMPER},
+    {gObjectEventPal_Marina,                OBJ_EVENT_PAL_TAG_MARINA},
 #if IS_FRLG
     {gObjectEventPal_PlayerFrlg,            OBJ_EVENT_PAL_TAG_PLAYER_RED},
     {gObjectEventPal_PlayerReflectionFrlg,  OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION},

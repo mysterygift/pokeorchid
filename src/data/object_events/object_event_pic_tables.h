@@ -1430,6 +1430,10 @@ static const struct SpriteFrameImage sPicTable_Maria[] = {
     overworld_ascending_frames(gObjectEventPic_Maria, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Marina[] = {
+    overworld_ascending_frames(gObjectEventPic_Marina, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_SageLeader[] = {
     overworld_ascending_frames(gObjectEventPic_SageLeader, 2, 4),
 };

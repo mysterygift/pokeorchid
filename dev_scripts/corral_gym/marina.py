@@ -66,6 +66,8 @@ def front_a():
             return "c" if y <= 23 else "T"
         return {"5": "s", "6": "S", "8": "D", "9": "h", "a": "H", "b": "k", "e": "w", "f": "x"}[v]
     remap(c, f)
+    stamp(c, 11, 24, ["....D..", "....Ds.", "....Ds.", "....Ss.", "..xSS.."])    # the sleeves run right up to the hands
+    stamp(c, 43, 23, [".DD...", ".D....", ".sD...", ".sSD..", "..SSx."])
     stamp(c, 25, 11, [".xxxxxxxxxx.",                                          # the mask, pushed up
                       "xttttttttTTx",
                       "xtwggxxwgSTx",
