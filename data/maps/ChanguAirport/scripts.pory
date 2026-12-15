@@ -89,7 +89,8 @@ script ChanguAirport_EventScript_PlaneWatcherWorker {
     end
 }
 
-// Guy stopping you from getting into the cargo door. Check to see if you've completed the event at the top of the air traffic control tower. If so, he'll disappear.
+// Guy stopping you from getting into the cargo door: a Team Torrent lookout. He hides on FLAG_CHANGU_TOWER_ARCHIE_DEFEATED,
+// once Archie is beaten at the top of the control tower.
 script ChanguAirport_SuspiciousWorker {
     msgbox(format("Sorry, uhhh, you can't go in there. Authorised personnel only. Can't you read the sign?"), MSGBOX_NPC)
 }

@@ -1,0 +1,49 @@
+// The cargo terminal. The sliding wall panel at (16, 1) is the secret door down to Team Torrent's hidden base:
+// the layout has it shut (plain wall), and it slides open for good once the grunt guarding it is beaten.
+const CARGO_DOOR_X = 16
+const CARGO_DOOR_Y = 1
+
+mapscripts ChanguAirport_Cargo_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_CHANGU_CARGO_DOOR_OPEN)) {
+            call(ChanguAirport_Cargo_EventScript_OpenDoor)
+        }
+    }
+}
+
+script ChanguAirport_Cargo_EventScript_OpenDoor {
+    setmetatile(CARGO_DOOR_X, CARGO_DOOR_Y - 1, METATILE_ChanguCargo_SlidingPanel_Top, TRUE)
+    setmetatile(CARGO_DOOR_X, CARGO_DOOR_Y, METATILE_ChanguCargo_SlidingPanel, FALSE)
+    return
+}
+
+// He faces down the corridor, the only way to the door, and spots the player coming.
+script ChanguAirport_Cargo_EventScript_Grunt {
+    trainerbattle_single(TRAINER_CHANGU_CARGO_GRUNT, ChanguAirport_Cargo_Text_GruntIntro, ChanguAirport_Cargo_Text_GruntDefeat, ChanguAirport_Cargo_EventScript_GruntDefeated)
+}
+
+script ChanguAirport_Cargo_EventScript_GruntDefeated {
+    lockall
+    msgbox(format("Grunt: Grr... The boss needs to hear about this!"))
+    closemessage
+    applymovement(LOCALID_CHANGU_CARGO_GRUNT, Common_Movement_WalkInPlaceFasterUp)
+    waitmovement(0)
+    playse(SE_UNLOCK)
+    call(ChanguAirport_Cargo_EventScript_OpenDoor)
+    special(DrawWholeMapView)
+    waitse
+    applymovement(LOCALID_CHANGU_CARGO_GRUNT, moves(walk_up, set_invisible))
+    waitmovement(0)
+    removeobject(LOCALID_CHANGU_CARGO_GRUNT)
+    setflag(FLAG_CHANGU_CARGO_DOOR_OPEN)
+    releaseall
+    end
+}
+
+text ChanguAirport_Cargo_Text_GruntIntro {
+    format("Grunt: Hey! Staff only back here, kid. And I'm the staff. Get lost!")
+}
+
+text ChanguAirport_Cargo_Text_GruntDefeat {
+    format("Grunt: No way! You weren't supposed to get past the tower!")
+}

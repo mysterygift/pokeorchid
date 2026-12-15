@@ -682,9 +682,9 @@
 #define FLAG_ITEM_CHANGU_AIRPORT_TM_AERIAL_ACE  0x26D // Changu Airport item ball: TM Aerial Ace (was FLAG_UNUSED_0x26D)
 #define FLAG_ITEM_CHANGU_AIRPORT_AWAKENING  0x26E // Changu Airport item ball: Awakening (was FLAG_UNUSED_0x26E)
 #define FLAG_CHANGU_AIRPORT_ATC_CLEARED  0x26F // Changu Airport: the control tower guard has checked the player's permit and stands aside for good (was FLAG_UNUSED_0x26F)
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
+#define FLAG_CHANGU_TOWER_ARCHIE_DEFEATED  0x270 // Changu Airport: Archie beaten in the control room. Hides Team Torrent in the tower and the worker at the cargo door (was FLAG_UNUSED_0x270)
+#define FLAG_CHANGU_CARGO_DOOR_OPEN  0x271 // Changu Airport: cargo grunt beaten, the secret door to the hidden base stays open and he is gone (was FLAG_UNUSED_0x271)
+#define FLAG_CHANGU_BASE_ENTRANCE_DONE  0x272 // Changu Airport hidden base: entrance scene done, the male grunt is gone and the female grunt stands aside (was FLAG_UNUSED_0x272)
 #define FLAG_UNUSED_0x273  0x273 // Unused Flag
 #define FLAG_UNUSED_0x274  0x274 // Unused Flag
 #define FLAG_UNUSED_0x275  0x275 // Unused Flag

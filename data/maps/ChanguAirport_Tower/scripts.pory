@@ -1,0 +1,39 @@
+// The control tower: the hall (1F) at the bottom of the layout, the control room (9F) at the top.
+// Team Torrent holds the tower until Archie is beaten in the control room. Every member here and on 2F to 8F,
+// Archie himself, and the "worker" at the cargo terminal door outside, hide on FLAG_CHANGU_TOWER_ARCHIE_DEFEATED.
+
+mapscripts ChanguAirport_Tower_MapScripts {}
+
+script ChanguAirport_Tower_EventScript_Archie {
+    lock
+    // he is watching the runway, and only turns round once he has finished
+    msgbox(format("ARCHIE: Another plane every ninety seconds. Another thousand people pouring into Tosa, every one of them taking something from it."))
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_CHANGU_TOWER_ARCHIE, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    faceplayer
+    msgbox(format("ARCHIE: So you're the kid Shelly keeps going on about. You've walked right into the middle of Team Torrent's business."))
+    msgbox(format("ARCHIE: This land belonged to the Pokémon long before anyone poured concrete over it. I'm only giving it back!"))
+    trainerbattle_no_intro(TRAINER_CHANGU_TOWER_ARCHIE, ChanguAirport_Tower_Text_ArchieDefeat)
+    msgbox(format("ARCHIE: Bwahaha! You've got guts, I'll give you that."))
+    msgbox(format("ARCHIE: Enjoy the view from up here while it lasts, {PLAYER}. This tower was never the prize."))
+    msgbox(format("ARCHIE: You'll be seeing me again. Sooner than you think."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_CHANGU_TOWER_ARCHIE)
+    removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_1)
+    removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_2)
+    removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_3)
+    removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_4)
+    // the hall's grunts, 2F to 8F and the cargo door worker go with the same flag next time their map loads
+    setflag(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    release
+    end
+}
+
+text ChanguAirport_Tower_Text_ArchieDefeat {
+    format("Heh. Not bad, kid. Not bad at all.")
+}

@@ -106,6 +106,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_CHANGU_CARGO_GRUNT",
       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
       "x": 16,
       "y": 2,
@@ -113,10 +114,10 @@
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "ChanguAirport_Cargo_EventScript_Grunt",
+      "flag": "FLAG_CHANGU_CARGO_DOOR_OPEN"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXECUTIVE",
@@ -151,7 +152,7 @@
       "x": 16,
       "y": 1,
       "elevation": 0,
-      "dest_map": "MAP_CHANGU_AIRPORT_CARGO",
+      "dest_map": "MAP_CHANGU_AIRPORT_HIDDEN_BASE",
       "dest_warp_id": "0"
     }
   ],

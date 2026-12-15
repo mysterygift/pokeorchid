@@ -720,9 +720,9 @@
 #define TRAINER_KAI                         713
 #define TRAINER_CHARLOTTE                   714
 #define TRAINER_DEANDRE                     715
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_1       716
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_2       717
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_3       718
+#define TRAINER_CHANGU_TOWER_ARCHIE        716  // Changu Airport control room (was TRAINER_GRUNT_MAGMA_HIDEOUT_1)
+#define TRAINER_CHANGU_CARGO_GRUNT         717  // Changu Airport cargo terminal (was TRAINER_GRUNT_MAGMA_HIDEOUT_2)
+#define TRAINER_CHANGU_BASE_GRUNT          718  // Changu Airport hidden base (was TRAINER_GRUNT_MAGMA_HIDEOUT_3)
 #define TRAINER_GRUNT_MAGMA_HIDEOUT_4       719
 #define TRAINER_GRUNT_MAGMA_HIDEOUT_5       720
 #define TRAINER_GRUNT_MAGMA_HIDEOUT_6       721

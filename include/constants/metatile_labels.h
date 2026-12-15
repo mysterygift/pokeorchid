@@ -159,7 +159,8 @@
 #define METATILE_ChanguAirport_OrchardAvenue_Door_Top  0x3A9
 
 // gTileset_ChanguCargo
-#define METATILE_ChanguCargo_SlidingPanel  0x219
+#define METATILE_ChanguCargo_SlidingPanel      0x219
+#define METATILE_ChanguCargo_SlidingPanel_Top  0x211
 
 // gTileset_ChanguTower
 #define METATILE_ChanguTower_CabLift_Door   0x27C

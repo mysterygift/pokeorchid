@@ -135,120 +135,120 @@ ChanguAirport_EventScript_PlaneWatcherWorker::
 
 
 ChanguAirport_SuspiciousWorker::
-# 94 "data/maps/ChanguAirport/scripts.pory"
+# 95 "data/maps/ChanguAirport/scripts.pory"
 	msgbox ChanguAirport_SuspiciousWorker_Text_0, MSGBOX_NPC
 	return
 
 
 ChanguAirport_EventScript_SlackerWorker::
-# 98 "data/maps/ChanguAirport/scripts.pory"
-	lock
 # 99 "data/maps/ChanguAirport/scripts.pory"
-	faceplayer
+	lock
 # 100 "data/maps/ChanguAirport/scripts.pory"
+	faceplayer
+# 101 "data/maps/ChanguAirport/scripts.pory"
 	goto_if_unset FLAG_RECEIVED_TM_REST, ChanguAirport_EventScript_SlackerWorker_2
 ChanguAirport_EventScript_SlackerWorker_1:
-# 109 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_EventScript_SlackerWorker_Text_1, MSGBOX_DEFAULT
 # 110 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_EventScript_SlackerWorker_Text_1, MSGBOX_DEFAULT
+# 111 "data/maps/ChanguAirport/scripts.pory"
 	release
 	end
 
 ChanguAirport_EventScript_SlackerWorker_2:
-# 101 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_EventScript_SlackerWorker_Text_0, MSGBOX_DEFAULT
 # 102 "data/maps/ChanguAirport/scripts.pory"
-	giveitem ITEM_TM_REST, 1
+	msgbox ChanguAirport_EventScript_SlackerWorker_Text_0, MSGBOX_DEFAULT
 # 103 "data/maps/ChanguAirport/scripts.pory"
+	giveitem ITEM_TM_REST, 1
+# 104 "data/maps/ChanguAirport/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq ChanguAirport_EventScript_SlackerWorker_5
 ChanguAirport_EventScript_SlackerWorker_4:
-# 107 "data/maps/ChanguAirport/scripts.pory"
+# 108 "data/maps/ChanguAirport/scripts.pory"
 	setflag FLAG_RECEIVED_TM_REST
 	goto ChanguAirport_EventScript_SlackerWorker_1
 
 ChanguAirport_EventScript_SlackerWorker_5:
-# 105 "data/maps/ChanguAirport/scripts.pory"
+# 106 "data/maps/ChanguAirport/scripts.pory"
 	goto Common_EventScript_ShowBagIsFull
 	goto ChanguAirport_EventScript_SlackerWorker_4
 
 
 ChanguAirport_ATCPolice::
-# 116 "data/maps/ChanguAirport/scripts.pory"
-	lock
 # 117 "data/maps/ChanguAirport/scripts.pory"
-	faceplayer
+	lock
 # 118 "data/maps/ChanguAirport/scripts.pory"
+	faceplayer
+# 119 "data/maps/ChanguAirport/scripts.pory"
 	goto_if_set FLAG_CHANGU_AIRPORT_ATC_CLEARED, ChanguAirport_ATCPolice_2
-# 123 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_ATCPolice_Text_1, MSGBOX_DEFAULT
 # 124 "data/maps/ChanguAirport/scripts.pory"
-	closemessage
+	msgbox ChanguAirport_ATCPolice_Text_1, MSGBOX_DEFAULT
 # 125 "data/maps/ChanguAirport/scripts.pory"
-	delay 30
-# 126 "data/maps/ChanguAirport/scripts.pory"
-	goto_if_unset FLAG_BADGE06_GET, ChanguAirport_ATCPolice_5
-# 131 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_ATCPolice_Text_0, MSGBOX_DEFAULT
-# 132 "data/maps/ChanguAirport/scripts.pory"
 	closemessage
+# 126 "data/maps/ChanguAirport/scripts.pory"
+	delay 30
+# 127 "data/maps/ChanguAirport/scripts.pory"
+	goto_if_unset FLAG_BADGE06_GET, ChanguAirport_ATCPolice_5
+# 132 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_ATCPolice_Text_0, MSGBOX_DEFAULT
 # 133 "data/maps/ChanguAirport/scripts.pory"
+	closemessage
+# 134 "data/maps/ChanguAirport/scripts.pory"
 	compare VAR_FACING, DIR_EAST
 	goto_if_eq ChanguAirport_ATCPolice_8
 ChanguAirport_ATCPolice_7:
-# 138 "data/maps/ChanguAirport/scripts.pory"
-	applymovement LOCALID_ATC_GUARD, ChanguAirport_ATCPolice_Movement_1
 # 139 "data/maps/ChanguAirport/scripts.pory"
+	applymovement LOCALID_ATC_GUARD, ChanguAirport_ATCPolice_Movement_1
+# 140 "data/maps/ChanguAirport/scripts.pory"
 	waitmovement LOCALID_ATC_GUARD
-# 141 "data/maps/ChanguAirport/scripts.pory"
-	setobjectxyperm LOCALID_ATC_GUARD, 30, 31
 # 142 "data/maps/ChanguAirport/scripts.pory"
-	setflag FLAG_CHANGU_AIRPORT_ATC_CLEARED
+	setobjectxyperm LOCALID_ATC_GUARD, 30, 31
 # 143 "data/maps/ChanguAirport/scripts.pory"
+	setflag FLAG_CHANGU_AIRPORT_ATC_CLEARED
+# 144 "data/maps/ChanguAirport/scripts.pory"
 	release
 	end
 
 ChanguAirport_ATCPolice_2:
-# 119 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_ATCPolice_Text_0, MSGBOX_DEFAULT
 # 120 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_ATCPolice_Text_0, MSGBOX_DEFAULT
+# 121 "data/maps/ChanguAirport/scripts.pory"
 	release
 	end
 
 ChanguAirport_ATCPolice_5:
-# 127 "data/maps/ChanguAirport/scripts.pory"
-	msgbox ChanguAirport_ATCPolice_Text_2, MSGBOX_DEFAULT
 # 128 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_ATCPolice_Text_2, MSGBOX_DEFAULT
+# 129 "data/maps/ChanguAirport/scripts.pory"
 	release
 	end
 
 ChanguAirport_ATCPolice_8:
-# 135 "data/maps/ChanguAirport/scripts.pory"
-	applymovement LOCALID_PLAYER, ChanguAirport_ATCPolice_Movement_0
 # 136 "data/maps/ChanguAirport/scripts.pory"
+	applymovement LOCALID_PLAYER, ChanguAirport_ATCPolice_Movement_0
+# 137 "data/maps/ChanguAirport/scripts.pory"
 	waitmovement LOCALID_PLAYER
 	goto ChanguAirport_ATCPolice_7
 
 
 ChanguAirport_EventScript_TerminalWorker::
-# 151 "data/maps/ChanguAirport/scripts.pory"
+# 152 "data/maps/ChanguAirport/scripts.pory"
 	msgbox ChanguAirport_EventScript_TerminalWorker_Text_0, MSGBOX_NPC
 	return
 
 
-# 135 "data/maps/ChanguAirport/scripts.pory"
+# 136 "data/maps/ChanguAirport/scripts.pory"
 ChanguAirport_ATCPolice_Movement_0:
-# 135 "data/maps/ChanguAirport/scripts.pory"
+# 136 "data/maps/ChanguAirport/scripts.pory"
 	walk_down
-# 135 "data/maps/ChanguAirport/scripts.pory"
+# 136 "data/maps/ChanguAirport/scripts.pory"
 	face_up
 	step_end
 
-# 138 "data/maps/ChanguAirport/scripts.pory"
+# 139 "data/maps/ChanguAirport/scripts.pory"
 ChanguAirport_ATCPolice_Movement_1:
-# 138 "data/maps/ChanguAirport/scripts.pory"
+# 139 "data/maps/ChanguAirport/scripts.pory"
 	walk_left
-# 138 "data/maps/ChanguAirport/scripts.pory"
+# 139 "data/maps/ChanguAirport/scripts.pory"
 	face_down
 	step_end
 
@@ -337,39 +337,39 @@ ChanguAirport_EventScript_PlaneWatcherWorker_Text_0:
 	.string "land. Modern engineering is incredible.$"
 
 ChanguAirport_SuspiciousWorker_Text_0:
-# 94 "data/maps/ChanguAirport/scripts.pory"
+# 95 "data/maps/ChanguAirport/scripts.pory"
 	.string "Sorry, uhhh, you can't go in there.\n"
 	.string "Authorised personnel only. Can't you\l"
 	.string "read the sign?$"
 
 ChanguAirport_EventScript_SlackerWorker_Text_0:
-# 101 "data/maps/ChanguAirport/scripts.pory"
+# 102 "data/maps/ChanguAirport/scripts.pory"
 	.string "Please don't tell my shift manager I'm\n"
 	.string "out here. I just need a bit of a snooze.\l"
 	.string "Actually just thinking about it, I'm\l"
 	.string "getting tired. Here, take this.$"
 
 ChanguAirport_EventScript_SlackerWorker_Text_1:
-# 109 "data/maps/ChanguAirport/scripts.pory"
+# 110 "data/maps/ChanguAirport/scripts.pory"
 	.string "I really need to get back to work. I\n"
 	.string "can't be slacking off like this.$"
 
 ChanguAirport_ATCPolice_Text_0:
-# 119 "data/maps/ChanguAirport/scripts.pory"
+# 120 "data/maps/ChanguAirport/scripts.pory"
 	.string "Go right ahead.$"
 
 ChanguAirport_ATCPolice_Text_1:
-# 123 "data/maps/ChanguAirport/scripts.pory"
+# 124 "data/maps/ChanguAirport/scripts.pory"
 	.string "Stop. Trainer permit please.$"
 
 ChanguAirport_ATCPolice_Text_2:
-# 127 "data/maps/ChanguAirport/scripts.pory"
+# 128 "data/maps/ChanguAirport/scripts.pory"
 	.string "I'm gonna have to ask you to move along.\n"
 	.string "For security reasons we cannot admit a\l"
 	.string "trainer of your class.$"
 
 ChanguAirport_EventScript_TerminalWorker_Text_0:
-# 151 "data/maps/ChanguAirport/scripts.pory"
+# 152 "data/maps/ChanguAirport/scripts.pory"
 	.string "Sorry, Orchard Avenue's still a building\n"
 	.string "site. The boss is waiting on a word from\l"
 	.string "Larry, over at the Gym in Changu City.$"

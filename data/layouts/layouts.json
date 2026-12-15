@@ -7606,6 +7606,36 @@
       "border_filepath": "data/layouts/KantuCave/border.bin",
       "blockdata_filepath": "data/layouts/KantuCave/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_AIRPORT_HIDDEN_BASE",
+      "name": "ChanguAirport_HiddenBase_Layout",
+      "width": 20,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ChanguBase",
+      "border_filepath": "data/layouts/ChanguAirport_HiddenBase/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguAirport_HiddenBase/map.bin"
+    },
+    {
+      "id": "LAYOUT_CHANGU_AIRPORT_HIDDEN_BASE_B1F",
+      "name": "ChanguAirport_HiddenBase_B1F_Layout",
+      "width": 48,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ChanguBase",
+      "border_filepath": "data/layouts/ChanguAirport_HiddenBase_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguAirport_HiddenBase_B1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_CHANGU_AIRPORT_HIDDEN_BASE_B2F",
+      "name": "ChanguAirport_HiddenBase_B2F_Layout",
+      "width": 48,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ChanguBase",
+      "border_filepath": "data/layouts/ChanguAirport_HiddenBase_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguAirport_HiddenBase_B2F/map.bin"
     }
   ]
 }

@@ -1,0 +1,75 @@
+// Team Torrent's hidden base, under the cargo terminal. The player comes down through the door at (18, 1) and
+// steps out to (18, 2). Two grunts stand in the one-tile gap at (18, 5) below: the male one runs for it, and the
+// female one is left to hold the player off. Once she is beaten she stands aside at (19, 3) for good.
+const BASE_GRUNT_F_ASIDE_X = 19
+const BASE_GRUNT_F_ASIDE_Y = 3
+
+mapscripts ChanguAirport_HiddenBase_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_CHANGU_BASE_ENTRANCE_DONE)) {
+            setobjectxyperm(LOCALID_CHANGU_BASE_GRUNT_F, BASE_GRUNT_F_ASIDE_X, BASE_GRUNT_F_ASIDE_Y)
+            setobjectmovementtype(LOCALID_CHANGU_BASE_GRUNT_F, MOVEMENT_TYPE_FACE_LEFT)
+            setvar(VAR_TEMP_0, 1)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_0, 0: ChanguAirport_HiddenBase_EventScript_EntranceScene
+    ]
+}
+
+script ChanguAirport_HiddenBase_EventScript_EntranceScene {
+    lockall
+    setvar(VAR_TEMP_0, 1)
+    delay(16)
+    // he was talking to her: he turns round and sees the player
+    applymovement(LOCALID_CHANGU_BASE_GRUNT_M, moves(face_up))
+    waitmovement(0)
+    playse(SE_PIN)
+    applymovement(LOCALID_CHANGU_BASE_GRUNT_M, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    applymovement(LOCALID_CHANGU_BASE_GRUNT_M, Common_Movement_Delay48)
+    waitmovement(0)
+    msgbox(format("Grunt: You again?! How did you find this place?\pYou're a persistent little cockroach, you know that?"))
+    msgbox(format("Grunt: Forget this. I'm not getting caught down here! Out of my way!"))
+    closemessage
+    // he shoves her out of the gap and makes a run for it, off to the left
+    applymovement(LOCALID_CHANGU_BASE_GRUNT_M, moves(face_down, walk_in_place_faster_down))
+    waitmovement(0)
+    playse(SE_BANG)
+    applymovement(LOCALID_CHANGU_BASE_GRUNT_F, moves(lock_facing_direction, jump_down, walk_fast_right, unlock_facing_direction, face_left))
+    applymovement(LOCALID_CHANGU_BASE_GRUNT_M, moves(delay_8, walk_faster_down * 2, walk_faster_left * 9))
+    waitmovement(LOCALID_CHANGU_BASE_GRUNT_F)
+    waitmovement(LOCALID_CHANGU_BASE_GRUNT_M)
+    removeobject(LOCALID_CHANGU_BASE_GRUNT_M)
+    delay(24)
+    applymovement(LOCALID_CHANGU_BASE_GRUNT_F, moves(face_up))
+    waitmovement(0)
+    delay(16)
+    // she picks herself up and comes for the player
+    applymovement(LOCALID_CHANGU_BASE_GRUNT_F, moves(walk_left, walk_up * 3))
+    waitmovement(0)
+    msgbox(ChanguAirport_HiddenBase_Text_GruntFIntro)
+    trainerbattle_no_intro(TRAINER_CHANGU_BASE_GRUNT, ChanguAirport_HiddenBase_Text_GruntFDefeat)
+    msgbox(format("Grunt: Ugh, fine! Go on, then. See how far you get."))
+    closemessage
+    applymovement(LOCALID_CHANGU_BASE_GRUNT_F, moves(walk_right, face_left))
+    waitmovement(0)
+    setobjectxyperm(LOCALID_CHANGU_BASE_GRUNT_F, BASE_GRUNT_F_ASIDE_X, BASE_GRUNT_F_ASIDE_Y)
+    setobjectmovementtype(LOCALID_CHANGU_BASE_GRUNT_F, MOVEMENT_TYPE_FACE_LEFT)
+    setflag(FLAG_CHANGU_BASE_ENTRANCE_DONE)
+    releaseall
+    end
+}
+
+script ChanguAirport_HiddenBase_EventScript_GruntF {
+    trainerbattle_single(TRAINER_CHANGU_BASE_GRUNT, ChanguAirport_HiddenBase_Text_GruntFIntro, ChanguAirport_HiddenBase_Text_GruntFDefeat)
+    msgbox(format("Grunt: He just left me here! Some teammate he turned out to be."), MSGBOX_AUTOCLOSE)
+}
+
+text ChanguAirport_HiddenBase_Text_GruntFIntro {
+    format("Grunt: You're gonna regret messing with Team Torrent!")
+}
+
+text ChanguAirport_HiddenBase_Text_GruntFDefeat {
+    format("Grunt: Ow! Okay, okay, you win!")
+}

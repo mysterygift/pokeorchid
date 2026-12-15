@@ -587,7 +587,10 @@
     "SevenIsland_SeviiSeaRouteD_Gateway"
   ],
   "gMapGroup_ChanguAirport": [
-    "ChanguAirport_TowerFloors"
+    "ChanguAirport_TowerFloors",
+    "ChanguAirport_HiddenBase",
+    "ChanguAirport_HiddenBase_B1F",
+    "ChanguAirport_HiddenBase_B2F"
   ],
   "gMapGroup_KantuPeak": [
     "KantuPeak",
