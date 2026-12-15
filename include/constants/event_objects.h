@@ -445,6 +445,7 @@ enum
     OBJ_EVENT_GFX_FORKLIFT,
     OBJ_EVENT_GFX_SAGE,           // Orchid: Sage trainer classes, art from Pokémon Heart and Soul 2.0
     OBJ_EVENT_GFX_SAGE_LEADER,
+    OBJ_EVENT_GFX_MARIA,          // Orchid: Bura Gym Leader, the Poké Fan recoloured (own palette)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -607,6 +608,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_DIGGER                  0x1138
 #define OBJ_EVENT_PAL_TAG_FORKLIFT                0x1139
 #define OBJ_EVENT_PAL_TAG_HOLON_SPHERE            0x113A // Orchid Holon: lake sphere (glow = palette swap)
+#define OBJ_EVENT_PAL_TAG_MARIA                   0x113B // Orchid: Bura Gym Leader Maria
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

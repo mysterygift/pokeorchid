@@ -6326,6 +6326,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_BURA_CITY_GYM",
+      "name": "BuraCity_Gym_Layout",
+      "width": 19,
+      "height": 41,
+      "primary_tileset": "gTileset_BuraGymPrimary",
+      "secondary_tileset": "gTileset_BuraGym",
+      "border_filepath": "data/layouts/BuraCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/BuraCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_FABER_TOWN",
       "name": "FaberTown_Layout",
       "width": 42,

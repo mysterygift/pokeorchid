@@ -2,6 +2,7 @@
 #include "orchid_garden.h"
 #include "orchid_battle.h"
 #include "battle.h"
+#include "bura_gym.h"
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
 #include "battle_arena.h"
@@ -5654,6 +5655,8 @@ enum Obedience GetAttackerObedienceForAction(void)
     if (BattlerHasAi(gBattlerAttacker))
         return OBEYS;
     if (gIsDebugBattle) // Orchid: the debug showcase party always obeys
+        return OBEYS;
+    if (BuraGym_IsRentalBattle()) // Orchid: the Bura Gym's borrowed cats
         return OBEYS;
 
     if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && GetBattlerPosition(gBattlerAttacker) == B_POSITION_PLAYER_RIGHT)

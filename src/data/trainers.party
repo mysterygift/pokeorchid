@@ -5175,34 +5175,56 @@ Ability: Sturdy
 === TRAINER_LEADER_MARIA ===
 Name: Maria
 Class: Leader
-Pic: Pokefan F
+Pic: Maria
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Ace Pokemon
 
 Delcatty
-Level: 21
+Level: 24
+Ability: Cute Charm
+- Fake Out
+- Sing
+- Disarming Voice
+- Body Slam
 
 Meowth
-Level: 21
+Level: 24
+Ability: Technician
+- Fake Out
+- Fury Swipes
+- Bite
+- Taunt
 
 Espeon
-Level: 22
+Level: 25
+Ability: Synchronize
+- Psybeam
+- Swift
+- Morning Sun
+- Sand Attack
 
 Espurr (F)
-Level: 22
+Level: 24
+Ability: Infiltrator
+- Psybeam
+- Fake Out
+- Light Screen
+- Disarming Voice
 
 Laomeow @ Throat Spray
-Level: 23
+Level: 25
 Shiny: Yes
+Ability: Punk Rock
 - Disarming Voice
 - Psybeam
 - Echoed Voice
 - Sing
 
-Purrchi
-Level: 25
+Purrchi @ Mystic Water
+Level: 26
+Ability: Water Veil
 - Feint Attack
 - Aqua Jet
 - Glare
@@ -5871,18 +5893,32 @@ Roselia @ Oran Berry
 Level: 17
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-=== TRAINER_VANESSA ===
-Name: Vanessa
+=== TRAINER_SIEW_LING ===
+Name: Siew Ling
 Class: Pokefan
 Pic: Pokefan F
 Gender: Female
 Music: Twins
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Pikachu @ Oran Berry
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Skitty
+Level: 21
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Cute Charm
+- Fake Out
+- Sing
+- Disarming Voice
+- Double Slap
+
+Meowth
+Level: 21
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Technician
+- Fake Out
+- Bite
+- Fury Swipes
+- Taunt
 
 === TRAINER_BETHANY ===
 Name: Bethany
@@ -11317,22 +11353,32 @@ Camerupt
 Level: 25
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
-=== TRAINER_TIANA ===
-Name: Tiana
-Class: Lass
-Pic: Lass
+=== TRAINER_ROHANI ===
+Name: Rohani
+Class: Pokefan
+Pic: Pokefan F
 Gender: Female
-Music: Female
+Music: Twins
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zigzagoon
-Level: 4
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Shinx
+Level: 21
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Intimidate
+- Spark
+- Bite
+- Leer
+- Quick Attack
 
-Shroomish
-Level: 4
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Glameow
+Level: 22
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Limber
+- Fake Out
+- Hypnosis
+- Fury Swipes
+- Feint Attack
 
 === TRAINER_HALEY_1 ===
 Name: Haley
@@ -11351,18 +11397,32 @@ Shroomish
 Level: 6
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_JANICE ===
-Name: Janice
-Class: Lass
-Pic: Lass
+=== TRAINER_DEVI ===
+Name: Devi
+Class: Pokefan
+Pic: Pokefan F
 Gender: Female
-Music: Female
+Music: Twins
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Marill
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Litten
+Level: 22
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Blaze
+- Ember
+- Fire Fang
+- Lick
+- Roar
+
+Purrloin
+Level: 21
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Limber
+- Fake Out
+- Assurance
+- Sand Attack
+- Fury Swipes
 
 === TRAINER_VIVI ===
 Name: Vivi
@@ -11457,39 +11517,50 @@ Breloom
 Level: 34
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_SALLY ===
-Name: Sally
-Class: Lass
-Pic: Lass
+=== TRAINER_GEOK_LAN ===
+Name: Geok Lan
+Class: Pokefan
+Pic: Pokefan F
 Gender: Female
-Music: Female
+Music: Twins
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Oddish
-Level: 16
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Espurr
+Level: 22
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Keen Eye
+- Psybeam
+- Confusion
+- Light Screen
+- Fake Out
 
-=== TRAINER_ROBIN ===
-Name: Robin
-Class: Lass
-Pic: Lass
+Sprigatito
+Level: 22
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Overgrow
+- Magical Leaf
+- Bite
+- Quick Attack
+- Hone Claws
+
+=== TRAINER_FARAH ===
+Name: Farah
+Class: Pokefan
+Pic: Pokefan F
 Gender: Female
-Music: Female
+Music: Twins
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Skitty
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Shroomish
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Marill
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Purugly
+Level: 23
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Thick Fat
+- Fake Out
+- Body Slam
+- Feint Attack
+- Hypnosis
 
 === TRAINER_ANDREA ===
 Name: Andrea
@@ -13222,23 +13293,32 @@ Poochyena
 Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_SARAH ===
-Name: Sarah
-Class: Lady
-Pic: Lady
+=== TRAINER_MEENA ===
+Name: Meena
+Class: Pokefan
+Pic: Pokefan F
 Gender: Female
-Music: Female
-Items: Full Restore
+Music: Twins
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Lotad
-Level: 8
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Litleo
+Level: 22
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Rivalry
+- Ember
+- Headbutt
+- Noble Roar
+- Work Up
 
-Zigzagoon @ Nugget
-Level: 8
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Luxio
+Level: 23
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Intimidate
+- Spark
+- Bite
+- Swagger
+- Charge
 
 === TRAINER_DARIAN ===
 Name: Darian
