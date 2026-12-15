@@ -452,6 +452,12 @@ enum
     OBJ_EVENT_GFX_ROWER_RANGER_F,
     OBJ_EVENT_GFX_ROWER_CAMPER,
     OBJ_EVENT_GFX_MARINA,         // Orchid: Corral Gym Leader in scuba gear (dev_scripts/corral_gym/marina.py)
+    OBJ_EVENT_GFX_HANA,           // Orchid: Timah Gym Leader (dev_scripts/gym_leaders/leaders.py)
+    OBJ_EVENT_GFX_MERU,           // Orchid: Faber Gym Leader (dev_scripts/gym_leaders/leaders.py)
+    OBJ_EVENT_GFX_TORK,           // Orchid: Moongrove Gym Leader (dev_scripts/gym_leaders/leaders.py)
+    OBJ_EVENT_GFX_MO,             // Orchid: Senoko Gym Leader (dev_scripts/gym_leaders/leaders.py)
+    OBJ_EVENT_GFX_LARRY,          // Orchid: Changu Gym Leader (dev_scripts/gym_leaders/leaders.py)
+    OBJ_EVENT_GFX_FREA,           // Orchid: Inka Gym Leader (dev_scripts/gym_leaders/leaders.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -621,6 +627,12 @@ enum
 #define OBJ_EVENT_PAL_TAG_ROWER_RANGER_F          0x113F
 #define OBJ_EVENT_PAL_TAG_ROWER_CAMPER            0x1140
 #define OBJ_EVENT_PAL_TAG_MARINA                  0x1141 // Orchid: Corral Gym Leader Marina
+#define OBJ_EVENT_PAL_TAG_HANA                    0x1142 // Orchid: Timah Gym Leader Hana
+#define OBJ_EVENT_PAL_TAG_MERU                    0x1143 // Orchid: Faber Gym Leader Meru
+#define OBJ_EVENT_PAL_TAG_TORK                    0x1144 // Orchid: Moongrove Gym Leader Tork
+#define OBJ_EVENT_PAL_TAG_MO                      0x1145 // Orchid: Senoko Gym Leader Mo
+#define OBJ_EVENT_PAL_TAG_LARRY                   0x1146 // Orchid: Changu Gym Leader Larry
+#define OBJ_EVENT_PAL_TAG_FREA                    0x1147 // Orchid: Inka Gym Leader Frea
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

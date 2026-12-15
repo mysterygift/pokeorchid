@@ -376,7 +376,7 @@ def maps(fs):
             signs += [sign(x, 1, "Badge") for x in (8, 9)]
             warps = [dict(x=x, y=13, elevation=0, dest_map="MAP_CHANGU_CITY", dest_warp_id="4") for x in (8, 9)]
         elif f == 6:
-            people = [npc("norman", 6, 4, "Larry", "up")]
+            people = [npc("larry", 6, 4, "Larry", "up")]
             signs += [sign(x, 7, "LarryDesk") for x in (5, 6, 7)]
         else:
             people += [npc(g, x, y, WHO[f, g], d, n) for g, x, y, d, n in fl.trainers]
