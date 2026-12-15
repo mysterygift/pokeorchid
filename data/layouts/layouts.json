@@ -6304,6 +6304,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_TIMAH_CITY_GYM",
+      "name": "TimahCity_Gym_Layout",
+      "width": 15,
+      "height": 23,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TimahGym",
+      "border_filepath": "data/layouts/TimahCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/TimahCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_FABER_TOWN",
       "name": "FaberTown_Layout",
       "width": 42,

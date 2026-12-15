@@ -161,6 +161,47 @@ class Stage:
                     self.dot(x + i, y, z - j, key[ch])
 
 
+# ------------------------------------------------------------------ round things (first used for the Tosa Reserve lanterns)
+def turned(st, cx, cy, prof, z0, cols, paint=None, squash=.62, flatten=1.0):
+    """a solid of revolution, one slice per pixel of height: prof = radius at each height. Every slice is a whole oval, so the
+    tops and shoulders are seen from above. Light from the top left. paint(x, y, z, colour index) may return a colour"""
+    n = len(prof)
+    for k, r in enumerate(prof):
+        up = prof[k + 1] if k + 1 < n else 0
+        nz = max(0, min(1, (r - up) / 1.6))
+        for x in range(int(cx - r - 1), int(cx + r + 2)):
+            for y in range(int(cy - r - 1), int(cy + r + 2)):
+                X, Y = (x + .5 - cx) / r, (y + .5 - cy) / (r * squash)
+                if X * X + Y * Y > 1:
+                    continue
+                v = .5 + .48 * X + .10 * Y - .42 * nz + (.16 if k < 2 else 0)
+                if k + 1 == n:
+                    v = .18 + .3 * X + .12 * Y
+                i = max(0, min(len(cols) - 1, int(v * flatten * len(cols))))
+                st.dot(x, y, z0 + k, (paint and paint(x, y, z0 + k, i)) or cols[i])
+
+
+def tube(st, x0, y0, z0, ang, length, r, cols, end=None):
+    """a pipe lying level, from plan point (x0, y0) at height z0 (its middle), pointing ang degrees from east towards the
+    camera (90 = straight at you). One round section per half pixel, so its top is lit and the near ones hide the far ones.
+    cols lit .. dark; end: colour of the open end, seen only when it turns towards the camera"""
+    import math
+    dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang)) * .62
+    steps = int(length * 2) + 1
+    for k in range(steps):
+        cx, cy = x0 + dx * k / 2, y0 + dy * k / 2
+        for x in range(int(cx - r - 1), int(cx + r + 2)):
+            for z in range(int(z0 - r - 1), int(z0 + r + 2)):
+                X, Z = (x + .5 - cx) / r, (z + .5 - z0) / r
+                if X * X + Z * Z > 1:
+                    continue
+                v = .45 - .4 * Z + .25 * X
+                c = cols[max(0, min(len(cols) - 1, int(v * len(cols))))]
+                if end and k == steps - 1 and dy > .3 and X * X + Z * Z < .45:
+                    c = end
+                st.dot(x, int(round(cy)), z, c)
+
+
 # ------------------------------------------------------------------ before / after sheets
 def sheet(title, sub, cells, scale, names=("BEFORE", "AFTER")):
     """cells: [(caption, [1x image per name])] -> one labelled comparison image"""

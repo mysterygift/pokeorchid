@@ -425,6 +425,19 @@ const struct Tileset gTileset_TosaReserveShrines =
     .callback = NULL,
 };
 
+// Timah City Gym: Celadon's garden in General's colours, beds, sprinklers and their animated water;
+// see dev_scripts/timah_gym/install.py.
+const struct Tileset gTileset_TimahGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TimahGym,
+    .palettes = gTilesetPalettes_TimahGym,
+    .metatiles = gMetatiles_TimahGym,
+    .metatileAttributes = gMetatileAttributes_TimahGym,
+    .callback = InitTilesetAnim_TimahGym,
+};
+
 // Route 111's sand, rocks, grass edges and Mirage Tower at gTileset_Mauville's ids, plus the stepped desert temple and the
 // Arcanine statue; see dev_scripts/tosa_reserve_tileset/install_shrines.py.
 const struct Tileset gTileset_Desert =

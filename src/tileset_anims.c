@@ -38,6 +38,7 @@ static void TilesetAnim_BattleFrontierOutsideWest(u16);
 static void TilesetAnim_BattleFrontierOutsideEast(u16);
 static void TilesetAnim_Underwater(u16);
 static void TilesetAnim_SootopolisGym(u16);
+static void TilesetAnim_TimahGym(u16);
 static void TilesetAnim_Cave(u16);
 static void TilesetAnim_EliteFour(u16);
 static void TilesetAnim_MauvilleGym(u16);
@@ -488,6 +489,22 @@ const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame0[] = INCGFX_U16("data
 const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame1[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/1.png", ".4bpp");
 const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame2[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/2.png", ".4bpp");
 
+// Orchid: the Timah City Gym sprinklers' water (dev_scripts/timah_gym/install.py writes the frames and the slot numbers)
+const u16 gTilesetAnims_TimahGym_Water_Frame0[] = INCGFX_U16("data/tilesets/secondary/timah_gym/anim/water/0.png", ".4bpp");
+const u16 gTilesetAnims_TimahGym_Water_Frame1[] = INCGFX_U16("data/tilesets/secondary/timah_gym/anim/water/1.png", ".4bpp");
+const u16 gTilesetAnims_TimahGym_Water_Frame2[] = INCGFX_U16("data/tilesets/secondary/timah_gym/anim/water/2.png", ".4bpp");
+const u16 gTilesetAnims_TimahGym_Water_Frame3[] = INCGFX_U16("data/tilesets/secondary/timah_gym/anim/water/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_TimahGym_Water[] = {
+    gTilesetAnims_TimahGym_Water_Frame0,
+    gTilesetAnims_TimahGym_Water_Frame1,
+    gTilesetAnims_TimahGym_Water_Frame2,
+    gTilesetAnims_TimahGym_Water_Frame3
+};
+
+#define TIMAH_GYM_WATER_SLOT  1   // first animated tile in gTileset_TimahGym
+#define TIMAH_GYM_WATER_TILES 13
+
 const u16 *const gTilesetAnims_SootopolisGym_SideWaterfall[] = {
     gTilesetAnims_SootopolisGym_SideWaterfall_Frame0,
     gTilesetAnims_SootopolisGym_SideWaterfall_Frame1,
@@ -872,6 +889,13 @@ void InitTilesetAnim_SootopolisGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_SootopolisGym;
 }
 
+void InitTilesetAnim_TimahGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_TimahGym;
+}
+
 void InitTilesetAnim_Cave(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -1188,6 +1212,15 @@ static void TilesetAnim_SootopolisGym(u16 timer)
 {
     if (timer % 8 == 0)
         QueueAnimTiles_SootopolisGym_Waterfalls(timer / 8);
+}
+
+static void TilesetAnim_TimahGym(u16 timer)
+{
+    if (timer % 8 == 0)
+    {
+        u16 i = (timer / 8) % ARRAY_COUNT(gTilesetAnims_TimahGym_Water);
+        AppendTilesetAnimToBuffer(gTilesetAnims_TimahGym_Water[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + TIMAH_GYM_WATER_SLOT)), TIMAH_GYM_WATER_TILES * TILE_SIZE_4BPP);
+    }
 }
 
 static void TilesetAnim_EliteFour(u16 timer)

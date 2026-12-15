@@ -362,23 +362,7 @@ def drum(st, c, cx, cy, z):
 
 
 # =================================================================== small pieces: turned and stacked solids
-def turned(st, cx, cy, prof, z0, cols, paint=None, squash=.62, flatten=1.0):
-    """a solid of revolution, one slice per pixel of height: prof = radius at each height. Every slice is a whole oval, so the
-    tops and shoulders are seen from above. Light from the top left. paint(x, y, z, colour index) may return a colour"""
-    n = len(prof)
-    for k, r in enumerate(prof):
-        up = prof[k + 1] if k + 1 < n else 0
-        nz = max(0, min(1, (r - up) / 1.6))
-        for x in range(int(cx - r - 1), int(cx + r + 2)):
-            for y in range(int(cy - r - 1), int(cy + r + 2)):
-                X, Y = (x + .5 - cx) / r, (y + .5 - cy) / (r * squash)
-                if X * X + Y * Y > 1:
-                    continue
-                v = .5 + .48 * X + .10 * Y - .42 * nz + (.16 if k < 2 else 0)
-                if k + 1 == n:
-                    v = .18 + .3 * X + .12 * Y
-                i = max(0, min(len(cols) - 1, int(v * flatten * len(cols))))
-                st.dot(x, y, z0 + k, (paint and paint(x, y, z0 + k, i)) or cols[i])
+turned = depth.turned                                   # moved to tile_depth/depth.py
 
 
 CREAM = [(230, 230, 205), (222, 222, 180), (189, 189, 156), (164, 156, 131), (131, 131, 90)]

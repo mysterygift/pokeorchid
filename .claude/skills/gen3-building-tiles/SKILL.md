@@ -87,7 +87,10 @@ and lets nearer parts hide farther ones.
 - Roofs are `surface()` over the full plan: back slope, both side slopes and front, with the ridge as its own solid on top.
 - Cut stairs out of the platform's plan (2 px tread, 2 px riser), or the platform hides them.
 - Swept Chinese eaves: lift the front corners 4-5 px, then run the corner ridge on into a small curl.
-- Round things are stacked ovals (`turned()` in `solid.py`), so ropes and bands sag in front.
+- Round things are stacked ovals (`depth.turned()`), so ropes and bands sag in front. Level pipes and arms at any angle are
+  `depth.tube()`: one drawing gives every pose of something that turns (worked example: the Timah Gym sprinkler,
+  `dev_scripts/timah_gym/sprinkler_depth.py`, east, west, facing you and both diagonals).
+- Keep thin parts thin: a part that has to read (an arm, a spout) must stick out past the body's silhouette by 3 px or more.
 - Worked example: `dev_scripts/tosa_reserve_tileset/solid.py` (temples, terraces, lanterns, statue).
 
 **Palettes:** shading needs a dark partner for every bright. If the set has spare slots (6-12), split the goods over more
@@ -176,6 +179,10 @@ reproduces the files on disk (the owner edits art in place); if not, edit the ro
   track the layout files. Run `rm build/emerald/data/maps.o` before `make`, or the ROM keeps
   the old map.
 - Use `.venv/bin/python`. System python has no Pillow.
+- **Animated tiles in a new tileset** (worked example: `dev_scripts/timah_gym/install.py`): give every quadrant that changes
+  between frames a fixed slot right after blank tile 0, then the static tiles. Write each `anim/<name>/N.png` as exactly one
+  row of those slots: the copy into VRAM takes the whole image, so padding it to 16 tiles overwrites the next static tiles.
+  Check by rendering every frame back out of the installed files.
 - After packing, ids can move. Repoint placed cells by their position in the kit, carrying
   collision and elevation too, not just the metatile id.
 - When re-laying a town, keep the path autotile rule: corners and edges on the outside, plain

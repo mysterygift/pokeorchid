@@ -324,8 +324,8 @@
 #define TRAINER_SHELBY_5                    317
 #define TRAINER_CALVIN_1                    318
 #define TRAINER_BILLY                       319
-#define TRAINER_JOSH                        320
-#define TRAINER_TOMMY                       321
+#define TRAINER_SURIA                       320
+#define TRAINER_WEI_MING                    321
 #define TRAINER_JOEY                        322
 #define TRAINER_BEN                         323
 #define TRAINER_QUINCY                      324
@@ -575,7 +575,7 @@
 #define TRAINER_GRUNT_UNUSED                568
 #define TRAINER_GRUNT_MT_PYRE_4             569
 #define TRAINER_GRUNT_JAGGED_PASS           570
-#define TRAINER_MARC                        571
+#define TRAINER_KAMALA                      571
 #define TRAINER_BRENDEN                     572
 #define TRAINER_LILITH                      573
 #define TRAINER_CRISTIAN                    574
@@ -886,6 +886,11 @@
 #define TRAINER_JUAN_1                        TRAINER_LEADER_FREA
 #define TRAINER_FLANNERY_1                    TRAINER_LEADER_MARIA
 #define TRAINER_WATTSON_1                     TRAINER_LEADER_MO
+
+// Orchid: vanilla slots 320, 321 and 571 (Rustboro Gym) were reused for the Timah City Gym trainers.
+#define TRAINER_JOSH                          TRAINER_SURIA
+#define TRAINER_TOMMY                         TRAINER_WEI_MING
+#define TRAINER_MARC                          TRAINER_KAMALA
 
 // Orchid Night Safari: vanilla slots 151-154, 156-157 were reused for the Team Torrent bust.
 #define TRAINER_LUIS                           TRAINER_NIGHT_SAFARI_LOOKOUTS
