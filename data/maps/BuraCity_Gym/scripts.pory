@@ -1,22 +1,257 @@
+// Bura City Gym: Maria's giant cat tower. Her six Poké Fans pay one Purrchi-coin each; the gachapon gives one borrowed cat per
+// coin (16 in the pool, never the same one twice); the six cats fight Maria's six, and go back afterwards. Your own party is
+// swapped out only inside the scripts below (src/bura_gym.c says why). Lose and there is no whiteout (FLAG_NO_WHITEOUT): keep the
+// same six or put them back and draw again. Art, tileset and map: dev_scripts/bura_gym (giant.py, install.py); pool: pool.py.
+
 mapscripts BuraCity_Gym_MapScripts {}
 
-script BuraCity_Gym_EventScript_Leader {
-    trainerbattle_single(TRAINER_LEADER_MARIA, BuraCity_Gym_Text_Intro, BuraCity_Gym_Text_Defeat, BuraCity_Gym_EventScript_Defeated, NO_MUSIC)
-    msgbox(BuraCity_Gym_Text_Post, MSGBOX_AUTOCLOSE)
+// ------------------------------------------------------------------ Maria
+
+script BuraCity_Gym_EventScript_Maria {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(BuraCity_Gym_Text_Post)
+        release
+        end
+    }
+    callnative(BuraGym_Count)
+    if (var(VAR_0x8005) != 6) {
+        msgbox(format("Maria: Hello, dear! Welcome to my cat tower. I'm Maria.\pIn here it's cats against cats, so your own Pokémon can have a rest.\pMy six friends each have a Purrchi-coin for you, if you can beat them. Feed the coins to the gachapon downstairs and you'll get six cats.\pCome and see me when you've got all six!"))
+        release
+        end
+    }
+    msgbox(format("Maria: Oh, what a lovely handful of cats you've got! I only just got back from Juran, so I'm feeling lucky.\pYour six against my six. Ready?"))
+    while {
+        dynmultichoice(0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, "Let's battle!", "Check my cats", "Not yet")
+        if (var(VAR_RESULT) == 1) {
+            closemessage
+            call(BuraCity_Gym_EventScript_CheckCats)
+            lock
+            faceplayer
+            msgbox(format("Maria: All settled in? Ready when you are, dear."))
+        } elif (var(VAR_RESULT) == 0) {
+            break
+        } else {
+            msgbox(format("Maria: Take your time. The cats do."))
+            release
+            end
+        }
+    }
+    msgbox(format("Maria: Don't mind the costumes, my darlings love dressing up!"))
+    closemessage
+    setflag(FLAG_NO_WHITEOUT)
+    callnative(RemoveFollowingPokemon)
+    callnative(BuraGym_SwapIn)
+    trainerbattle_no_intro(TRAINER_LEADER_MARIA, BuraCity_Gym_Text_Defeat)
+    callnative(BuraGym_SwapOut)
+    clearflag(FLAG_NO_WHITEOUT)
+    callnative(UpdateFollowingPokemon)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_WON) {
+        goto(BuraCity_Gym_EventScript_Defeated)
+    }
+    msgbox(format("Maria: Aiyah, so close! Come, let the cats catch their breath. Your own Pokémon didn't even notice.\pWant to keep the same six? If not, I'll pop them back in the machine and you can have your coins again."))
+    msgbox(format("Keep the same six cats?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("Maria: That's loyalty! They'll be waiting for you. Talk to me when you're ready."))
+    } else {
+        callnative(BuraGym_ReturnCats)
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{PLAYER} got six Purrchi-coins back!"))
+        waitfanfare
+        waitmessage
+        msgbox(format("Maria: Off they go! Better luck with the gachapon this time, dear."))
+    }
+    release
+    end
 }
 
 script BuraCity_Gym_EventScript_Defeated {
+    callnative(BuraGym_ReturnCats)
     setflag(FLAG_BADGE03_GET)
-    msgbox(format("{PLAYER} received the Maria Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
+    playfanfare(MUS_OBTAIN_BADGE)
+    message(format("{PLAYER} received the Maria Gym Badge!"))
+    waitfanfare
+    waitmessage
+    msgbox(format("The six cats climbed back into the gachapon, and your own Pokémon are back with you."))
+    msgbox(BuraCity_Gym_Text_Post)
     release
+    end
 }
+
+// Your party makes way, the six cats show in the party menu (SUMMARY and SWITCH only), then everyone goes back.
+script BuraCity_Gym_EventScript_CheckCats {
+    fadescreen(FADE_TO_BLACK)
+    callnative(RemoveFollowingPokemon)
+    callnative(BuraGym_SwapIn)
+    callnative(BuraGym_ChooseOrder)
+    waitstate
+    callnative(BuraGym_SwapOut)
+    callnative(UpdateFollowingPokemon)
+    return
+}
+
+// ------------------------------------------------------------------ the gachapon
+
+script BuraCity_Gym_EventScript_Gachapon {
+    lockall
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("The capsules are all snoring. Maria's cats have earned their rest."))
+        releaseall
+        end
+    }
+    callnative(BuraGym_Count)
+    if (var(VAR_0x8005) == 6) {
+        msgbox(format("You've drawn all six cats. Maria's waiting at the top of the tower!\pTake a look at them?"), MSGBOX_YESNO)
+        closemessage
+        if (var(VAR_RESULT) == YES) {
+            call(BuraCity_Gym_EventScript_CheckCats)
+        }
+        releaseall
+        end
+    }
+    if (var(VAR_0x8004) == 0) {
+        msgbox(format("A gachapon full of cats! “One Purrchi-coin, one cat.”\pYou don't have any Purrchi-coins."))
+        releaseall
+        end
+    }
+    msgbox(format("A gachapon full of cats! “One Purrchi-coin, one cat.”"))
+    while (var(VAR_0x8004) != 0) {
+        msgbox(format("Purrchi-coins: {STR_VAR_1}\nPut one in the machine?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == NO) {
+            closemessage
+            releaseall
+            end
+        }
+        call(BuraCity_Gym_EventScript_Draw)
+        callnative(BuraGym_Count)
+    }
+    if (var(VAR_0x8005) == 6) {
+        msgbox(format("That makes six! Your cats are ready for Maria."))
+    } else {
+        msgbox(format("That was your last Purrchi-coin. There must be more Poké Fans about."))
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script BuraCity_Gym_EventScript_Draw {
+    callnative(BuraGym_Draw)
+    playse(SE_VEND)
+    message(format("Clunk… Rattle, rattle…"))
+    waitmessage
+    waitse
+    delay(20)
+    playse(SE_BALL_OPEN)
+    showmonpic(VAR_0x8006, 10, 3)
+    playmoncry(VAR_0x8006, 0)
+    message(format("{STR_VAR_1} popped out of the capsule, holding {STR_VAR_2}!"))
+    waitmessage
+    waitmoncry
+    waitbuttonpress
+    hidemonpic
+    return
+}
+
+// ------------------------------------------------------------------ the Poké Fans
+
+// After each of them: the coin. Nothing is stored for it (BuraGym_Count counts beaten Poké Fans).
+script BuraCity_Gym_EventScript_GiveCoin {
+    lock
+    faceplayer
+    callnative(BuraGym_Count)
+    addvar(VAR_0x8005, VAR_0x8004)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received a Purrchi-coin!"))
+    waitfanfare
+    waitmessage
+    if (var(VAR_0x8005) == 6) {
+        msgbox(format("That's all six! The gachapon's on the pink level, beside the big cat tree."))
+    } else {
+        msgbox(format("Purrchi-coins in hand: {STR_VAR_1}"))
+    }
+    closemessage
+    release
+    end
+}
+
+script BuraCity_Gym_EventScript_SiewLing {
+    trainerbattle_single(TRAINER_SIEW_LING, BuraCity_Gym_Text_SiewLingIntro, BuraCity_Gym_Text_SiewLingDefeat, BuraCity_Gym_EventScript_GiveCoin)
+    msgbox(format("Siew Ling: Mind the wool. Somebody's Skitty has been at it again."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script BuraCity_Gym_EventScript_Rohani {
+    trainerbattle_single(TRAINER_ROHANI, BuraCity_Gym_Text_RohaniIntro, BuraCity_Gym_Text_RohaniDefeat, BuraCity_Gym_EventScript_GiveCoin)
+    msgbox(format("Rohani: Those berries are for the cats, okay? No picking."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script BuraCity_Gym_EventScript_Devi {
+    trainerbattle_single(TRAINER_DEVI, BuraCity_Gym_Text_DeviIntro, BuraCity_Gym_Text_DeviDefeat, BuraCity_Gym_EventScript_GiveCoin)
+    msgbox(format("Devi: The tunnel takes you to the other side. Crawl if you must!"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script BuraCity_Gym_EventScript_GeokLan {
+    trainerbattle_single(TRAINER_GEOK_LAN, BuraCity_Gym_Text_GeokLanIntro, BuraCity_Gym_Text_GeokLanDefeat, BuraCity_Gym_EventScript_GiveCoin)
+    msgbox(format("Geok Lan: Up the stairs for the gachapon. I always get a Glameow."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script BuraCity_Gym_EventScript_Farah {
+    trainerbattle_single(TRAINER_FARAH, BuraCity_Gym_Text_FarahIntro, BuraCity_Gym_Text_FarahDefeat, BuraCity_Gym_EventScript_GiveCoin)
+    msgbox(format("Farah: Shake the machine all you like, it won't help."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script BuraCity_Gym_EventScript_Meena {
+    trainerbattle_single(TRAINER_MEENA, BuraCity_Gym_Text_MeenaIntro, BuraCity_Gym_Text_MeenaDefeat, BuraCity_Gym_EventScript_GiveCoin)
+    msgbox(format("Meena: Maria's just up there in the cat bed. Yes, the bed."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+// ------------------------------------------------------------------ the Guide, the cats and the plaque
 
 script BuraCity_Gym_EventScript_Guide {
-    msgbox(format("Hey, Challenger! This is the Gym of Maria, who uses Cat-type Pokémon.\pThe Gym's still being fitted out. For now it's just you, Maria and this empty hall!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("You beat Maria with borrowed cats! Now that's a Trainer."))
+    } else {
+        msgbox(format("Hey, Challenger! Mind your head, everything in here is built for giant cats.\pMaria won't fight your own Pokémon. Beat her six Poké Fans and each one pays you a Purrchi-coin.\pSpend the coins at the gachapon, and the six cats that pop out are your team against Maria!\pLose, and you can try again or draw six new cats. It costs you nothing."))
+    }
+    release
+    end
 }
 
-text BuraCity_Gym_Text_Intro {
-    format("Oh, a challenger! I only just got back from Juran. Don't mind the costumes, my darlings love dressing up!")
+script BuraCity_Gym_EventScript_Purugly {
+    lockall
+    playmoncry(SPECIES_PURUGLY, 0)
+    msgbox(format("Purugly fills the whole doorway. It's not moving for anyone."))
+    waitmoncry
+    releaseall
+    end
+}
+
+script BuraCity_Gym_EventScript_Liepard {
+    lock
+    faceplayer
+    playmoncry(SPECIES_LIEPARD, 0)
+    msgbox(format("Liepard: Prrrow…"))
+    waitmoncry
+    release
+    end
+}
+
+script BuraCity_Gym_EventScript_Plaque {
+    if (flag(FLAG_BADGE03_GET)) {
+        msgbox(format("Bura City Pokémon Gym\pMaria's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Bura City Pokémon Gym\pMaria's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
 }
 
 text BuraCity_Gym_Text_Defeat {
@@ -24,5 +259,53 @@ text BuraCity_Gym_Text_Defeat {
 }
 
 text BuraCity_Gym_Text_Post {
-    format("Win some, lose some. That's what I always say at the tables!")
+    format("Maria: Win some, lose some. That's what I always say at the tables!")
+}
+
+text BuraCity_Gym_Text_SiewLingIntro {
+    format("Shoes off before you climb! Actually, never mind. Battle first!")
+}
+
+text BuraCity_Gym_Text_SiewLingDefeat {
+    format("Aiyoh, so fierce! Here, you've earned it.")
+}
+
+text BuraCity_Gym_Text_RohaniIntro {
+    format("My cats have just had lunch. They're full of energy!")
+}
+
+text BuraCity_Gym_Text_RohaniDefeat {
+    format("Full of sleep, more like.")
+}
+
+text BuraCity_Gym_Text_DeviIntro {
+    format("You're heading for the tunnel? Not before you've met my two!")
+}
+
+text BuraCity_Gym_Text_DeviDefeat {
+    format("They only wanted a cuddle anyway.")
+}
+
+text BuraCity_Gym_Text_GeokLanIntro {
+    format("Out of the tunnel and straight into a battle. Surprise!")
+}
+
+text BuraCity_Gym_Text_GeokLanDefeat {
+    format("Wah, you didn't even blink!")
+}
+
+text BuraCity_Gym_Text_FarahIntro {
+    format("Looking for the gachapon? You'll need coins, and I've got one.")
+}
+
+text BuraCity_Gym_Text_FarahDefeat {
+    format("My big softie! All right, a coin's a coin.")
+}
+
+text BuraCity_Gym_Text_MeenaIntro {
+    format("Maria's up these stairs, but nobody gets past my kittens!")
+}
+
+text BuraCity_Gym_Text_MeenaDefeat {
+    format("Oh, they let you past. Traitors.")
 }

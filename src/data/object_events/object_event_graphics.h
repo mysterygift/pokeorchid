@@ -503,6 +503,8 @@ const u32 gObjectEventPic_Recruit[] = INCGFX_U32("graphics/object_events/pics/pe
 const u32 gObjectEventPic_PortWorker[] = INCGFX_U32("graphics/object_events/pics/people/port_worker.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Punk[] = INCGFX_U32("graphics/object_events/pics/people/punk.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Sage[] = INCGFX_U32("graphics/object_events/pics/people/sage.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Maria[] = INCGFX_U32("graphics/object_events/pics/people/maria.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Maria[] = INCGFX_U16("graphics/object_events/palettes/maria.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SchoolKidF[] = INCGFX_U32("graphics/object_events/pics/people/school_kid_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 // Orchid Holon: Holon Lake stone sphere (the glowing palette is swapped in by Holon_SetSphereGlow)

@@ -321,7 +321,7 @@
 #define TRAINER_MIGUEL_4                    297
 #define TRAINER_MIGUEL_5                    298
 #define TRAINER_VICTORIA                    299  // FREE
-#define TRAINER_VANESSA                     300  // FREE
+#define TRAINER_SIEW_LING                   300
 #define TRAINER_BETHANY                     301
 #define TRAINER_ISABEL_1                    302
 #define TRAINER_ISABEL_2                    303
@@ -624,16 +624,16 @@
 #define TRAINER_MAY_RUSTBORO_MUDKIP         600  // FREE
 #define TRAINER_MAXIE_MAGMA_HIDEOUT         601  // FREE
 #define TRAINER_MAXIE_MT_CHIMNEY            602  // FREE
-#define TRAINER_TIANA                       603  // FREE
+#define TRAINER_ROHANI                      603
 #define TRAINER_HALEY_1                     604
-#define TRAINER_JANICE                      605  // FREE
+#define TRAINER_DEVI                        605
 #define TRAINER_VIVI                        606  // FREE
 #define TRAINER_HALEY_2                     607
 #define TRAINER_HALEY_3                     608
 #define TRAINER_HALEY_4                     609
 #define TRAINER_HALEY_5                     610
-#define TRAINER_SALLY                       611  // FREE
-#define TRAINER_ROBIN                       612  // FREE
+#define TRAINER_GEOK_LAN                    611
+#define TRAINER_FARAH                       612
 #define TRAINER_ANDREA                      613
 #define TRAINER_CRISSY                      614
 #define TRAINER_RICK                        615  // FREE
@@ -716,7 +716,7 @@
 #define TRAINER_LISA_AND_RAY                692  // FREE
 #define TRAINER_CHRIS                       693  // FREE
 #define TRAINER_DAWSON                      694  // FREE
-#define TRAINER_SARAH                       695  // FREE
+#define TRAINER_MEENA                       695
 #define TRAINER_DARIAN                      696  // FREE
 #define TRAINER_HAILEY                      697  // FREE
 #define TRAINER_CHANDLER                    698  // FREE

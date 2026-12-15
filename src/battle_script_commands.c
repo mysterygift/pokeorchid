@@ -5,6 +5,7 @@
 #include "gpu_regs.h"
 #include "data/battle_orchid_ui.h"
 #include "battle.h"
+#include "bura_gym.h"
 #include "battle_hold_effects.h"
 #include "battle_message.h"
 #include "battle_anim.h"
@@ -2106,6 +2107,8 @@ static bool32 BattleTypeAllowsExp(void)
 {
     if (RECORDED_WILD_BATTLE)
         return TRUE;
+    else if (BuraGym_IsRentalBattle()) // Orchid: the borrowed cats go back after the battle
+        return FALSE;
     else if (gBattleTypeFlags &
               ( BATTLE_TYPE_LINK
               | BATTLE_TYPE_RECORDED_LINK

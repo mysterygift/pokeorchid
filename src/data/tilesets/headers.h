@@ -438,6 +438,29 @@ const struct Tileset gTileset_TimahGym =
     .callback = InitTilesetAnim_TimahGym,
 };
 
+// Bura City Gym: Maria's giant cat tower, its own pair of tilesets; see dev_scripts/bura_gym/install.py.
+const struct Tileset gTileset_BuraGymPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BuraGymPrimary,
+    .palettes = gTilesetPalettes_BuraGymPrimary,
+    .metatiles = gMetatiles_BuraGymPrimary,
+    .metatileAttributes = gMetatileAttributes_BuraGymPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BuraGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BuraGym,
+    .palettes = gTilesetPalettes_BuraGym,
+    .metatiles = gMetatiles_BuraGym,
+    .metatileAttributes = gMetatileAttributes_BuraGym,
+    .callback = NULL,
+};
+
 // Faber Town Gym: Norman's hall with Meru's ring, heavy bags and plaque; see dev_scripts/faber_gym/install.py.
 const struct Tileset gTileset_FaberGym =
 {

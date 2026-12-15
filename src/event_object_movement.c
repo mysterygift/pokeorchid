@@ -555,6 +555,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Digger,                OBJ_EVENT_PAL_TAG_DIGGER},
     {gObjectEventPal_Forklift,              OBJ_EVENT_PAL_TAG_FORKLIFT},
     {gObjectEventPal_HolonSphere,           OBJ_EVENT_PAL_TAG_HOLON_SPHERE},   // Orchid Holon
+    {gObjectEventPal_Maria,                 OBJ_EVENT_PAL_TAG_MARIA},
     {gObjectEventPal_Rowboat,               OBJ_EVENT_PAL_TAG_ROWBOAT},
     {gObjectEventPal_RowerFisherman,         OBJ_EVENT_PAL_TAG_ROWER_FISHERMAN},
     {gObjectEventPal_RowerHiker,             OBJ_EVENT_PAL_TAG_ROWER_HIKER},
