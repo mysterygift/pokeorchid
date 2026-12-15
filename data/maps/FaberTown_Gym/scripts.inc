@@ -410,7 +410,7 @@ FaberTown_Gym_Text_TitleFight::
 	.string "The Title Fight!\p"
 	.string "Meru: Three rounds and still on your\n"
 	.string "feet. Good.\p"
-	.string "Now it's my turn. Touch gloves, and give\n"
+	.string "Now it's my turn. Touch fists, and give\n"
 	.string "me everything you've got left!$"
 
 FaberTown_Gym_Text_MeruDefeat::

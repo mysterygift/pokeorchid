@@ -176,7 +176,7 @@ text FaberTown_Gym_Text_KittisakDefeat {
 }
 
 text FaberTown_Gym_Text_TitleFight {
-    format("The Title Fight!\pMeru: Three rounds and still on your feet. Good.\pNow it's my turn. Touch gloves, and give me everything you've got left!")
+    format("The Title Fight!\pMeru: Three rounds and still on your feet. Good.\pNow it's my turn. Touch fists, and give me everything you've got left!")
 }
 
 text FaberTown_Gym_Text_MeruDefeat {
