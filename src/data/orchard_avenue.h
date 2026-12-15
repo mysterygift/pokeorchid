@@ -120,14 +120,14 @@ STATIC_ASSERT(ARRAY_COUNT(sShopperGraphicsIds) % SHOPPER_STEP != 0, OrchardShopp
 // Gym Leaders, in badge order, as they look in their Gyms
 static const u16 sFaceGraphicsIds[NUM_BADGES] =
 {
-    OBJ_EVENT_GFX_ORCHIDIST,    // Hana
-    OBJ_EVENT_GFX_BLACK_BELT,   // Meru
-    OBJ_EVENT_GFX_POKEFAN_F,    // Maria
-    OBJ_EVENT_GFX_FISHERMAN,    // Tork
-    OBJ_EVENT_GFX_WATTSON,      // Mo
-    OBJ_EVENT_GFX_BEAUTY,       // Marina
-    OBJ_EVENT_GFX_MAN_3,        // Larry
-    OBJ_EVENT_GFX_WOMAN_4,      // Frea
+    OBJ_EVENT_GFX_HANA,         // Hana
+    OBJ_EVENT_GFX_MERU,         // Meru
+    OBJ_EVENT_GFX_MARIA,        // Maria
+    OBJ_EVENT_GFX_TORK,         // Tork
+    OBJ_EVENT_GFX_MO,           // Mo
+    OBJ_EVENT_GFX_MARINA,       // Marina
+    OBJ_EVENT_GFX_LARRY,        // Larry
+    OBJ_EVENT_GFX_FREA,         // Frea
 };
 
 // Where shoppers stand: clear of the doorway, the counters, the seats and the arrivals board

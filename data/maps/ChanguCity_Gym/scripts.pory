@@ -1,22 +1,322 @@
+// Changu City Gym: Larry's office block. You wear one pass; every pass desk swaps the pass lying on it for yours. A door stands open
+// if you wear its colour, or if a pass of its colour lies on a desk of the same floor. Best route: ten swaps.
+// The passes, doors and lift are in src/changu_gym.c, one var (VAR_CHANGU_GYM_PASSES). This file holds the scripts of all six floors.
+// Layout, checks, tileset and map.json: dev_scripts/changu_gym (plan_a2.py, install.py).
+
+const PASS_BLUE = 2      // enum ChanguPass, src/changu_gym.c
+const PASS_YELLOW = 3
+const PASS_RED = 4
+const PASS_GREEN = 5
+
+const DESK_5F = 0        // sDesks, src/data/changu_gym.h
+const DESK_4F = 1
+const DESK_3F = 2
+const DESK_2F = 3
+const DESK_DIRECTOR = 4
+
+const LIFT_REGISTER = 7
+const LIFT_EXIT = 8
+
 mapscripts ChanguCity_Gym_MapScripts {}
 
-script ChanguCity_Gym_EventScript_Leader {
+// 2F to 5F: the doors and desks as the passes leave them
+script ChanguCity_Gym_OnLoad {
+    callnative(ChanguGym_DrawFloor)
+    end
+}
+
+// ------------------------------------------------------------------ 1F: Reception, the Guide, the lobby
+
+script ChanguCity_Gym_EventScript_Reception {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("Reception: You beat Larry? He went straight out for lunch. That's how we know he's impressed.\pAll the doors are open, and the lift will take you to any floor."))
+        release
+        end
+    }
+    callnative(ChanguGym_ReadPasses)
+    if (var(VAR_0x8005) == 0) {
+        msgbox(format("Reception: Welcome to Changu City Gym! Do you have an appointment? No? Nobody ever does.\pPlease wear this at all times."))
+        callnative(ChanguGym_Reset)
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{PLAYER} put on the Visitor Pass!"))
+        waitfanfare
+        waitmessage
+        msgbox(format("Reception: It's good for the lift to 2F. Larry's on 6F, and for that you'll need the Director's Pass.\pOne person, one pass. That's the rule. The desks upstairs will swap them for you."))
+        release
+        end
+    }
+    msgbox(format("Reception: You're wearing the {STR_VAR_1} Pass.\pIn a muddle? I can call every pass back to its own desk and give you a fresh Visitor Pass. Shall I?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        callnative(ChanguGym_Reset)
+        playse(SE_PIN)
+        msgbox(format("Reception: All done. Everything's back where it was this morning, and you're a visitor again."))
+    } else {
+        msgbox(format("Reception: No problem. Mind the lift doors."))
+    }
+    release
+    end
+}
+
+script ChanguCity_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("You beat Larry, and all that paperwork too! I'd give you a promotion if I could."))
+        release
+        end
+    }
+    msgbox(format("Hey, Challenger! Larry's office is on 6F. The lift only stops where your pass allows, and only the Director's Pass goes that high.\pYou can wear one pass at a time. The desks upstairs will swap the pass lying there for yours.\pDoors open for the colour you're wearing. Here's the trick, though. A pass lying on a desk opens the doors of its colour on that floor too!\pSo think about where you leave each one. The register by the lift tells you where they all are.\pLarry uses Normal types, so Fighting moves are your best bet. And if it all goes wrong, Reception can start you again."))
+    release
+    end
+}
+
+script ChanguCity_Gym_EventScript_Visitor {
+    msgbox(format("I came in to ask about a parking ticket. That was Tuesday.\pThey keep giving me a different pass. I've decided to sit down."), MSGBOX_NPC)
+    end
+}
+
+script ChanguCity_Gym_EventScript_BoardLobby {
+    msgbox(format("CHANGU CITY GYM\n1F  Reception\p2F  Admissions\n3F  IT\p4F  Accounts\n5F  Management\p6F  Larry"), MSGBOX_SIGN)
+}
+
+script ChanguCity_Gym_EventScript_Badge {
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("Changu City Pokémon Gym\pLarry's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Changu City Pokémon Gym\pLarry's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+// ------------------------------------------------------------------ the pass desks
+
+script ChanguCity_Gym_EventScript_Desk5F {
+    setvar(VAR_0x8004, DESK_5F)
+    goto(ChanguCity_Gym_EventScript_PassDesk)
+}
+
+script ChanguCity_Gym_EventScript_Desk4F {
+    setvar(VAR_0x8004, DESK_4F)
+    goto(ChanguCity_Gym_EventScript_PassDesk)
+}
+
+script ChanguCity_Gym_EventScript_Desk3F {
+    setvar(VAR_0x8004, DESK_3F)
+    goto(ChanguCity_Gym_EventScript_PassDesk)
+}
+
+script ChanguCity_Gym_EventScript_Desk2F {
+    setvar(VAR_0x8004, DESK_2F)
+    goto(ChanguCity_Gym_EventScript_PassDesk)
+}
+
+script ChanguCity_Gym_EventScript_DeskDirector {
+    setvar(VAR_0x8004, DESK_DIRECTOR)
+    goto(ChanguCity_Gym_EventScript_PassDesk)
+}
+
+script ChanguCity_Gym_EventScript_PassDesk {
+    lockall
+    if (flag(FLAG_BADGE07_GET)) {
+        msgbox(format("You're the one who beat Larry! He's had all the doors left open since. He says it saves everyone a walk."))
+        releaseall
+        end
+    }
+    callnative(ChanguGym_ReadPasses)
+    if (var(VAR_0x8005) == 0) {
+        msgbox(format("You're not wearing a pass! Please see Reception on 1F."))
+        releaseall
+        end
+    }
+    switch (var(VAR_0x8004)) {
+        case DESK_2F:
+            msgbox(format("Admissions: One pass in, one pass out. I don't make the rules, I laminate them."))
+        case DESK_3F:
+            msgbox(format("IT Support: Have you tried taking your pass off and putting it on again?"))
+        case DESK_4F:
+            msgbox(format("Accounts: Every pass has to balance. Give me one, take one."))
+        case DESK_5F:
+            msgbox(format("Management: Let's circle back on that pass of yours, shall we?"))
+        case DESK_DIRECTOR:
+            msgbox(format("Larry's Secretary: How did you get in here? I didn't think anybody could."))
+    }
+    msgbox(format("Around your neck: {STR_VAR_1}\nOn the desk: {STR_VAR_2}\pSwap the passes?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        callnative(ChanguGym_SwapPass)
+        copyvar(VAR_0x8007, VAR_RESULT)
+        playse(SE_UNLOCK)
+        msgbox(format("{PLAYER} put on the {STR_VAR_1} Pass, and left the {STR_VAR_2} Pass on the desk."))
+        if (var(VAR_0x8007) == TRUE) {
+            msgbox(format("While it lies there, the {STR_VAR_3} doors on this floor will stay open."))
+        }
+    }
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ the doors
+
+script ChanguCity_Gym_EventScript_BlueDoor {
+    setvar(VAR_0x8004, PASS_BLUE)
+    goto(ChanguCity_Gym_EventScript_Door)
+}
+
+script ChanguCity_Gym_EventScript_YellowDoor {
+    setvar(VAR_0x8004, PASS_YELLOW)
+    goto(ChanguCity_Gym_EventScript_Door)
+}
+
+script ChanguCity_Gym_EventScript_RedDoor {
+    setvar(VAR_0x8004, PASS_RED)
+    goto(ChanguCity_Gym_EventScript_Door)
+}
+
+script ChanguCity_Gym_EventScript_GreenDoor {
+    setvar(VAR_0x8004, PASS_GREEN)
+    goto(ChanguCity_Gym_EventScript_Door)
+}
+
+script ChanguCity_Gym_EventScript_Door {
+    callnative(ChanguGym_ReadDoor)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("It's locked, and the lamps over it glow {STR_VAR_3}.\pIt opens for the {STR_VAR_1} Pass, worn by you or lying on a desk on this floor."), MSGBOX_SIGN)
+    }
+    end
+}
+
+// ------------------------------------------------------------------ the lift
+
+script ChanguCity_Gym_EventScript_Lift {
+    lockall
+    setvar(VAR_0x8004, DESK_2F)
+    callnative(ChanguGym_ReadPasses)
+    if (var(VAR_0x8005) == 0 && !flag(FLAG_BADGE07_GET)) {
+        msgbox(format("The panel blinks at you.\p“NO PASS. PLEASE SEE RECEPTION.”"))
+        releaseall
+        end
+    }
+    if (flag(FLAG_BADGE07_GET)) {
+        message(format("Which floor?"))
+    } else {
+        message(format("{STR_VAR_1} Pass: accepted.\nWhich floor?"))
+    }
+    waitmessage
+    setvar(VAR_0x8004, 6)
+    callnative(ChanguGym_LiftGoesTo)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("6F  Larry", 6)
+    }
+    setvar(VAR_0x8004, 5)
+    callnative(ChanguGym_LiftGoesTo)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("5F  Management", 5)
+    }
+    setvar(VAR_0x8004, 4)
+    callnative(ChanguGym_LiftGoesTo)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("4F  Accounts", 4)
+    }
+    setvar(VAR_0x8004, 3)
+    callnative(ChanguGym_LiftGoesTo)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("3F  IT", 3)
+    }
+    setvar(VAR_0x8004, 2)
+    callnative(ChanguGym_LiftGoesTo)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("2F  Admissions", 2)
+    }
+    setvar(VAR_0x8004, 1)
+    callnative(ChanguGym_LiftGoesTo)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("1F  Reception", 1)
+    }
+    if (!flag(FLAG_BADGE07_GET)) {
+        dynmultipush("Pass register", LIFT_REGISTER)
+    }
+    dynmultipush("Exit", LIFT_EXIT)
+    dynmultistack(0, 0, FALSE, 8, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == LIFT_REGISTER) {
+        callnative(ChanguGym_WriteRegister)
+        msgbox(gStringVar4)
+        goto(ChanguCity_Gym_EventScript_Lift)
+    }
+    closemessage
+    if (var(VAR_RESULT) >= LIFT_EXIT) {                         // Exit or B
+        releaseall
+        end
+    }
+    copyvar(VAR_0x8007, VAR_RESULT)
+    playse(SE_DING_DONG)
+    waitse
+    hidefollower
+    callnative(ChanguGym_OpenLift)
+    if (var(VAR_RESULT) == TRUE) {
+        playse(SE_SLIDING_DOOR)
+        delay(12)
+        applymovement(LOCALID_PLAYER, moves(walk_up, face_down))
+        waitmovement(0)
+        delay(12)
+    } else {
+        applymovement(LOCALID_PLAYER, moves(face_down))
+        waitmovement(0)
+    }
+    playse(SE_ELEVATOR)
+    switch (var(VAR_0x8007)) {                                  // the cell in front of each floor's lift
+        case 1:
+            warpsilent(MAP_CHANGU_CITY_GYM, 3, 2)
+        case 2:
+            warpsilent(MAP_CHANGU_CITY_GYM_2F, 4, 2)
+        case 3:
+            warpsilent(MAP_CHANGU_CITY_GYM_3F, 7, 2)
+        case 4:
+            warpsilent(MAP_CHANGU_CITY_GYM_4F, 12, 2)
+        case 5:
+            warpsilent(MAP_CHANGU_CITY_GYM_5F, 5, 2)
+        case 6:
+            warpsilent(MAP_CHANGU_CITY_GYM_6F, 11, 3)
+    }
+    waitstate
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ 6F: Larry
+
+script ChanguCity_Gym_EventScript_Larry {
     trainerbattle_single(TRAINER_LEADER_LARRY, ChanguCity_Gym_Text_Intro, ChanguCity_Gym_Text_Defeat, ChanguCity_Gym_EventScript_Defeated, NO_MUSIC)
     msgbox(ChanguCity_Gym_Text_Post, MSGBOX_AUTOCLOSE)
+    end
 }
 
 script ChanguCity_Gym_EventScript_Defeated {
     setflag(FLAG_BADGE07_GET)
-    msgbox(format("{PLAYER} received the Larry Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
+    settrainerflag(TRAINER_JIA_WEI)
+    settrainerflag(TRAINER_RAJAN)
+    settrainerflag(TRAINER_ZHEN_YU)
+    settrainerflag(TRAINER_SYAFIQ)
+    settrainerflag(TRAINER_XIN_YI)
+    settrainerflag(TRAINER_SURESH)
+    settrainerflag(TRAINER_WEE_KIAT)
+    settrainerflag(TRAINER_BOON_HUAT)
+    playfanfare(MUS_OBTAIN_BADGE)
+    message(format("{PLAYER} received the Larry Gym Badge!"))
+    waitfanfare
+    waitmessage
+    msgbox(format("Larry: I'll have the doors left open and the lift unlocked. It's less work for everybody."))
+    msgbox(ChanguCity_Gym_Text_Post)
     release
+    end
 }
 
-script ChanguCity_Gym_EventScript_Guide {
-    msgbox(format("Hey, Challenger! This is the Gym of Larry, who uses Normal-type Pokémon.\pThe Gym's still being fitted out. For now it's just you, Larry and this empty hall!"), MSGBOX_NPC)
+script ChanguCity_Gym_EventScript_LarryDesk {
+    msgbox(format("Three reports, all finished early, and a takeaway menu with one dish circled."), MSGBOX_SIGN)
 }
 
 text ChanguCity_Gym_Text_Intro {
-    format("I'm Larry. Paldea's Champion sent me here to build bridges with the Tosa League. Normal battle, normal Pokémon. Let's get this over with.")
+    format("Larry: I'm Larry. Paldea's Champion sent me here to build bridges with the Tosa League.\pNormal battle, normal Pokémon. Let's get this over with.")
 }
 
 text ChanguCity_Gym_Text_Defeat {
@@ -24,5 +324,145 @@ text ChanguCity_Gym_Text_Defeat {
 }
 
 text ChanguCity_Gym_Text_Post {
-    format("I'd like to go home and have a nap now. That's normal, isn't it?")
+    format("Larry: I'd like to go home and have a nap now. That's normal, isn't it?")
+}
+
+// ------------------------------------------------------------------ the notice boards
+
+script ChanguCity_Gym_EventScript_Board2F_1 {
+    msgbox(format("ADMISSIONS NOTICE\pStaff leaving a pass on a desk should know that it opens every door of its colour on this floor.\pThis is a feature."), MSGBOX_SIGN)
+}
+
+script ChanguCity_Gym_EventScript_Board2F_2 {
+    msgbox(format("LOST PROPERTY\pOne umbrella, one lunch box, one Director's Pass (claimed)."), MSGBOX_SIGN)
+}
+
+script ChanguCity_Gym_EventScript_Board3F_1 {
+    msgbox(format("IT NOTICE\pThe stairs are two red doors away from the lift. Yes, we know. Your ticket is number 4,016 in the queue."), MSGBOX_SIGN)
+}
+
+script ChanguCity_Gym_EventScript_Board3F_2 {
+    msgbox(format("IT NOTICE\pThe red door won't close while the Red Pass is on this desk. It's not broken. Please stop reporting it."), MSGBOX_SIGN)
+}
+
+script ChanguCity_Gym_EventScript_Board4F {
+    msgbox(format("ACCOUNTS NOTICE\pThe way to the back stairs is through the yellow doors. Claims for shoe leather will not be accepted."), MSGBOX_SIGN)
+}
+
+script ChanguCity_Gym_EventScript_Board5F {
+    msgbox(format("MANAGEMENT NOTICE\pThis floor is for Blue Pass holders. Everyone else should ask a Blue Pass to wait here for them."), MSGBOX_SIGN)
+}
+
+// ------------------------------------------------------------------ the Trainers
+
+script ChanguCity_Gym_EventScript_JiaWei {
+    trainerbattle_single(TRAINER_JIA_WEI, ChanguCity_Gym_Text_JiaWeiIntro, ChanguCity_Gym_Text_JiaWeiDefeat)
+    msgbox(format("Jia Wei: I'm only here for two years. I count the days on the back of my pass."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChanguCity_Gym_Text_JiaWeiIntro {
+    format("Halt! Pass, please! Oh, it's the right one. Can we battle anyway?")
+}
+
+text ChanguCity_Gym_Text_JiaWeiDefeat {
+    format("Sir! Yes, sir! I lost, sir!")
+}
+
+script ChanguCity_Gym_EventScript_Rajan {
+    trainerbattle_single(TRAINER_RAJAN, ChanguCity_Gym_Text_RajanIntro, ChanguCity_Gym_Text_RajanDefeat)
+    msgbox(format("Rajan: The Director's Pass is just up there. Getting it out again is the other half of the job."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChanguCity_Gym_Text_RajanIntro {
+    format("I retired from this office ten years ago. I still can't find the way out.")
+}
+
+text ChanguCity_Gym_Text_RajanDefeat {
+    format("Splendid. I haven't had that much fun since the last audit.")
+}
+
+script ChanguCity_Gym_EventScript_ZhenYu {
+    trainerbattle_single(TRAINER_ZHEN_YU, ChanguCity_Gym_Text_ZhenYuIntro, ChanguCity_Gym_Text_ZhenYuDefeat)
+    msgbox(format("Zhen Yu: You can come down here without wearing Red, you know. Just leave it on our desk."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChanguCity_Gym_Text_ZhenYuIntro {
+    format("Don't touch the servers! Don't look at the servers! Don't breathe near the servers!")
+}
+
+text ChanguCity_Gym_Text_ZhenYuDefeat {
+    format("Fatal error.")
+}
+
+script ChanguCity_Gym_EventScript_Syafiq {
+    trainerbattle_single(TRAINER_SYAFIQ, ChanguCity_Gym_Text_SyafiqIntro, ChanguCity_Gym_Text_SyafiqDefeat)
+    msgbox(format("Syafiq: I've guarded this sofa since March. It's never once tried to escape."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChanguCity_Gym_Text_SyafiqIntro {
+    format("You came in the back way? Nobody comes in the back way!")
+}
+
+text ChanguCity_Gym_Text_SyafiqDefeat {
+    format("I'll have to write a report about this.")
+}
+
+script ChanguCity_Gym_EventScript_XinYi {
+    trainerbattle_single(TRAINER_XIN_YI, ChanguCity_Gym_Text_XinYiIntro, ChanguCity_Gym_Text_XinYiDefeat)
+    msgbox(format("Xin Yi: I do our posts. Larry's lunch photo got nine thousand likes. He doesn't know."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChanguCity_Gym_Text_XinYiIntro {
+    format("A challenger in Accounts! Hold still, this is going straight on our story!")
+}
+
+text ChanguCity_Gym_Text_XinYiDefeat {
+    format("Okay, I'm cropping that bit out.")
+}
+
+script ChanguCity_Gym_EventScript_Suresh {
+    trainerbattle_single(TRAINER_SURESH, ChanguCity_Gym_Text_SureshIntro, ChanguCity_Gym_Text_SureshDefeat)
+    msgbox(format("Suresh: The stairs at the back go down to 3F, on the far side from the lift."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChanguCity_Gym_Text_SureshIntro {
+    format("Have you got five minutes? It's never five minutes.")
+}
+
+text ChanguCity_Gym_Text_SureshDefeat {
+    format("Let's take this offline.")
+}
+
+script ChanguCity_Gym_EventScript_WeeKiat {
+    trainerbattle_single(TRAINER_WEE_KIAT, ChanguCity_Gym_Text_WeeKiatIntro, ChanguCity_Gym_Text_WeeKiatDefeat)
+    msgbox(format("Wee Kiat: Up here twice in one day? You're working harder than I am."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChanguCity_Gym_Text_WeeKiatIntro {
+    format("Who let you onto the Management floor? Never mind. Show me your numbers!")
+}
+
+text ChanguCity_Gym_Text_WeeKiatDefeat {
+    format("Those are very good numbers.")
+}
+
+script ChanguCity_Gym_EventScript_BoonHuat {
+    trainerbattle_single(TRAINER_BOON_HUAT, ChanguCity_Gym_Text_BoonHuatIntro, ChanguCity_Gym_Text_BoonHuatDefeat)
+    msgbox(format("Boon Huat: There's nothing on this side of the floor but me and the coffee. That's why I like it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text ChanguCity_Gym_Text_BoonHuatIntro {
+    format("I teach the managers to breathe. In… and out… and battle!")
+}
+
+text ChanguCity_Gym_Text_BoonHuatDefeat {
+    format("And… relax.")
 }

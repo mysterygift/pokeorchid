@@ -562,6 +562,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_RowerRangerF,           OBJ_EVENT_PAL_TAG_ROWER_RANGER_F},
     {gObjectEventPal_RowerCamper,            OBJ_EVENT_PAL_TAG_ROWER_CAMPER},
     {gObjectEventPal_Marina,                OBJ_EVENT_PAL_TAG_MARINA},
+    {gObjectEventPal_Hana,                  OBJ_EVENT_PAL_TAG_HANA},
+    {gObjectEventPal_Meru,                  OBJ_EVENT_PAL_TAG_MERU},
+    {gObjectEventPal_Tork,                  OBJ_EVENT_PAL_TAG_TORK},
+    {gObjectEventPal_Mo,                    OBJ_EVENT_PAL_TAG_MO},
+    {gObjectEventPal_Larry,                 OBJ_EVENT_PAL_TAG_LARRY},
+    {gObjectEventPal_Frea,                  OBJ_EVENT_PAL_TAG_FREA},
     {gObjectEventPal_Tractor,               OBJ_EVENT_PAL_TAG_TRACTOR},
     {gObjectEventPal_Wagon,                 OBJ_EVENT_PAL_TAG_WAGON},
 #if IS_FRLG
