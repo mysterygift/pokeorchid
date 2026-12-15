@@ -200,7 +200,7 @@
 #define TRAINER_TONY_3                      176
 #define TRAINER_TONY_4                      177
 #define TRAINER_TONY_5                      178
-#define TRAINER_TAKAO                       179
+#define TRAINER_AH_SENG                     179
 #define TRAINER_HITOSHI                     180  // FREE
 #define TRAINER_KIYO                        181  // FREE
 #define TRAINER_KOICHI                      182  // FREE
@@ -446,8 +446,8 @@
 #define TRAINER_LAO_3                       422
 #define TRAINER_LAO_4                       423
 #define TRAINER_LAO_5                       424
-#define TRAINER_JOCELYN                     425
-#define TRAINER_LAURA                       426
+#define TRAINER_NURUL                       425
+#define TRAINER_KITTISAK                    426
 #define TRAINER_CYNDY_1                     427
 #define TRAINER_CORA                        428  // FREE
 #define TRAINER_PAULA                       429  // FREE
@@ -908,6 +908,11 @@
 #define TRAINER_JOSH                          TRAINER_SURIA
 #define TRAINER_TOMMY                         TRAINER_WEI_MING
 #define TRAINER_MARC                          TRAINER_KAMALA
+
+// Orchid: vanilla slots 179, 425 and 426 (Dewford Gym) were reused for the Faber Town Gym's three fighters.
+#define TRAINER_TAKAO                         TRAINER_AH_SENG
+#define TRAINER_JOCELYN                       TRAINER_NURUL
+#define TRAINER_LAURA                         TRAINER_KITTISAK
 
 // Orchid Night Safari: vanilla slots 151-154, 156-157 were reused for the Team Torrent bust.
 #define TRAINER_LUIS                           TRAINER_NIGHT_SAFARI_LOOKOUTS

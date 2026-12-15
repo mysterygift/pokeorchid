@@ -3398,18 +3398,32 @@ Sharpedo
 Level: 39
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_TAKAO ===
-Name: Takao
-Class: Black Belt
-Pic: Black Belt
+=== TRAINER_AH_SENG ===
+Name: Ah Seng
+Class: Expert
+Pic: Expert M
 Gender: Male
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Machop
-Level: 13
+Tyrogue
+Level: 15
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Guts
+- Low Kick
+- Fake Out
+- Focus Energy
+- Tackle
+
+Hitmonlee
+Level: 16
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Limber
+- Double Kick
+- Low Sweep
+- Revenge
+- Meditate
 
 === TRAINER_HITOSHI ===
 Name: Hitoshi
@@ -5068,30 +5082,55 @@ Pic: Leader Brawly
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
-
-Machop
-Level: 18
+AI: Basic Trainer / Ace Pokemon
 
 Meditite
 Level: 18
-
-Mienfoo
-Level: 18
-
-Crabrawler
-Level: 19
-
-Hawlucha
-Level: 19
-
-Makuhita @ Black Belt
-Level: 20
-Ability: Thick Fat
-- Fake Out
+Ability: Telepathy
 - Force Palm
-- Knock Off
+- Confusion
+- Detect
 - Bulk Up
+
+Hitmonlee
+Level: 18
+Ability: Limber
+- Double Kick
+- Low Sweep
+- Revenge
+- Focus Energy
+
+Hitmonchan
+Level: 18
+Ability: Iron Fist
+- Mach Punch
+- Ice Punch
+- Thunder Punch
+- Detect
+
+Hitmontop
+Level: 19
+Ability: Intimidate
+- Triple Kick
+- Rapid Spin
+- Quick Attack
+- Detect
+
+Sawk
+Level: 19
+Ability: Sturdy
+- Low Sweep
+- Rock Tomb
+- Double Kick
+- Bulk Up
+
+Croagunk @ Black Belt
+Level: 20
+Ability: Poison Touch
+- Revenge
+- Venoshock
+- Sucker Punch
+- Taunt
 
 === TRAINER_LEADER_MO ===
 Name: Mo
@@ -8032,31 +8071,59 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Tackle
 - Sludge
 
-=== TRAINER_JOCELYN ===
-Name: Jocelyn
-Class: Battle Girl
-Pic: Battle Girl
+=== TRAINER_NURUL ===
+Name: Nurul
+Class: Expert
+Pic: Expert F
 Gender: Female
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Meditite
-Level: 13
+Tyrogue
+Level: 15
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Steadfast
+- Mach Punch
+- Fake Out
+- Focus Energy
+- Tackle
 
-=== TRAINER_LAURA ===
-Name: Laura
-Class: Battle Girl
-Pic: Battle Girl
-Gender: Female
+Hitmonchan
+Level: 16
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Iron Fist
+- Mach Punch
+- Thunder Punch
+- Bullet Punch
+- Detect
+
+=== TRAINER_KITTISAK ===
+Name: Kittisak
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Meditite
-Level: 13
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Tyrogue
+Level: 16
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Vital Spirit
+- Arm Thrust
+- Fake Out
+- Double Kick
+- Focus Energy
+
+Hitmontop
+Level: 17
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Technician
+- Triple Kick
+- Rapid Spin
+- Quick Attack
+- Detect
 
 === TRAINER_CYNDY_1 ===
 Name: Cyndy

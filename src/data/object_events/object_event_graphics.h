@@ -518,7 +518,7 @@ const u32 gObjectEventPic_ConstructionWorker[] = INCGFX_U32("graphics/object_eve
 const u32 gObjectEventPic_PokemonBreederM[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_PokemonBreederF[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 
-// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe). They used to sit inside
+// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide). They used to sit inside
 // the IS_FRLG block, which left NULL graphics pointers and crashed on respawn ("Jumped to invalid address").
 const u16 gObjectEventPic_Chef[] = INCGFX_U16("graphics/object_events/pics/people/chef.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Clerk[] = INCGFX_U16("graphics/object_events/pics/people/clerk.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -529,6 +529,7 @@ const u16 gObjectEventPic_Man[] = INCGFX_U16("graphics/object_events/pics/people
 const u16 gObjectEventPic_ChanseyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/chansey.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_CableClubReceptionist[] = INCGFX_U16("graphics/object_events/pics/people/cable_club_receptionist.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_MGDeliveryman[] = INCGFX_U16("graphics/object_events/pics/people/mg_deliveryman.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GymGuy[] = INCGFX_U16("graphics/object_events/pics/people/gym_guy.png", ".4bpp", "-mwidth 2 -mheight 4");
 
 #if IS_FRLG
 
@@ -604,7 +605,6 @@ const u16 gObjectEventPic_TuberFFrlg[] = INCGFX_U16("graphics/object_events/pics
 const u16 gObjectEventPic_TuberMWater[] = INCGFX_U16("graphics/object_events/pics/people/tuber_m_water.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_TuberMLand[] = INCGFX_U16("graphics/object_events/pics/people/tuber_m_land.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPic_HikerFrlg[] = INCGFX_U16("graphics/object_events/pics/people/hiker_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_GymGuy[] = INCGFX_U16("graphics/object_events/pics/people/gym_guy.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Rocker[] = INCGFX_U16("graphics/object_events/pics/people/rocker.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_ProfOak[] = INCGFX_U16("graphics/object_events/pics/people/prof_oak.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Blue[] = INCGFX_U16("graphics/object_events/pics/people/blue.png", ".4bpp", "-mwidth 2 -mheight 4");

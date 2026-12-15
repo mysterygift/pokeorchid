@@ -6315,6 +6315,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_FABER_TOWN_GYM",
+      "name": "FaberTown_Gym_Layout",
+      "width": 15,
+      "height": 18,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_FaberGym",
+      "border_filepath": "data/layouts/FaberTown_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/FaberTown_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_FABER_TOWN",
       "name": "FaberTown_Layout",
       "width": 42,

@@ -103,6 +103,9 @@ const u16 gMetatileAttributes_TosaReserve[] = INCBIN_U16("data/tilesets/secondar
 
 const u16 gMetatiles_TimahGym[] = INCBIN_U16("data/tilesets/secondary/timah_gym/metatiles.bin");
 const u16 gMetatileAttributes_TimahGym[] = INCBIN_U16("data/tilesets/secondary/timah_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_FaberGym[] = INCBIN_U16("data/tilesets/secondary/faber_gym/metatiles.bin");
+const u16 gMetatileAttributes_FaberGym[] = INCBIN_U16("data/tilesets/secondary/faber_gym/metatile_attributes.bin");
 const u16 gMetatiles_TosaReserveShrines[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_shrines/metatiles.bin");
 const u16 gMetatileAttributes_TosaReserveShrines[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_shrines/metatile_attributes.bin");
 

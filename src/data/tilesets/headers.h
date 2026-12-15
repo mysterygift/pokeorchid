@@ -438,6 +438,18 @@ const struct Tileset gTileset_TimahGym =
     .callback = InitTilesetAnim_TimahGym,
 };
 
+// Faber Town Gym: Norman's hall with Meru's ring, heavy bags and plaque; see dev_scripts/faber_gym/install.py.
+const struct Tileset gTileset_FaberGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FaberGym,
+    .palettes = gTilesetPalettes_FaberGym,
+    .metatiles = gMetatiles_FaberGym,
+    .metatileAttributes = gMetatileAttributes_FaberGym,
+    .callback = NULL,
+};
+
 // Route 111's sand, rocks, grass edges and Mirage Tower at gTileset_Mauville's ids, plus the stepped desert temple and the
 // Arcanine statue; see dev_scripts/tosa_reserve_tileset/install_shrines.py.
 const struct Tileset gTileset_Desert =

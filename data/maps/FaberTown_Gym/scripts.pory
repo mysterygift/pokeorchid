@@ -1,28 +1,188 @@
-mapscripts FaberTown_Gym_MapScripts {}
+// Faber Town Gym: Meru's muay thai hall. The ring stays closed. Say YES to the Gym Guide ringside and you're warped into it
+// (VAR_FABER_GYM_RING = 1 for the warp), then fight Ah Seng (kicks), Nurul (punches) and Kittisak (triple hits) back to back
+// and Meru in the Title Fight, with no healing in between and no Bag in battle (VAR_NO_BAG_USE = B_VAR_NO_BAG_USE).
+// Lose and you white out, which clears the Bag lock; the fighters' flags are cleared each time you step in, so you start again
+// from Round 1. Art: dev_scripts/faber_gym (ring_depth.py, install.py).
 
-script FaberTown_Gym_EventScript_Leader {
-    trainerbattle_single(TRAINER_LEADER_MERU, FaberTown_Gym_Text_Intro, FaberTown_Gym_Text_Defeat, FaberTown_Gym_EventScript_Defeated, NO_MUSIC)
-    msgbox(FaberTown_Gym_Text_Post, MSGBOX_AUTOCLOSE)
+mapscripts FaberTown_Gym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_FABER_GYM_RING) == 1) {
+            setobjectxyperm(LOCALID_FABER_GYM_AH_SENG, 8, 7)
+            setobjectmovementtype(LOCALID_FABER_GYM_AH_SENG, MOVEMENT_TYPE_FACE_DOWN)
+        }
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_FABER_GYM_RING, 1: FaberTown_Gym_EventScript_FaceRing
+    ]
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_FABER_GYM_RING, 1: FaberTown_Gym_EventScript_Gauntlet
+    ]
+}
+
+script FaberTown_Gym_EventScript_FaceRing {
+    turnobject(LOCALID_PLAYER, DIR_NORTH)
+}
+
+script FaberTown_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("The Title Fight's yours, champ! Meru hasn't lost one in this ring in years."))
+        release
+        end
+    }
+    msgbox(format("Hey, Challenger! Meru only fights those who make it through three rounds in his ring.\pAh Seng kicks, Nurul punches, and Kittisak hits you three times before you see it coming.\pThey're all Fighting types. Flying and Psychic moves land hardest!"))
+    msgbox(format("Three fighters, back to back. No healing and no items between rounds. Step in?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Warm up on the mat, then come and see me."))
+        release
+        end
+    }
+    msgbox(format("Then glove up! Into the ring!"))
+    closemessage
+    cleartrainerflag(TRAINER_AH_SENG)
+    cleartrainerflag(TRAINER_NURUL)
+    cleartrainerflag(TRAINER_KITTISAK)
+    cleartrainerflag(TRAINER_LEADER_MERU)
+    setvar(VAR_FABER_GYM_RING, 1)
+    warpsilent(MAP_FABER_TOWN_GYM, 6, 9)
+    waitstate
+    release
+    end
+}
+
+// Runs once the screen fades back in with you in the ring.
+script FaberTown_Gym_EventScript_Gauntlet {
+    lockall
+    setvar(VAR_FABER_GYM_RING, 0)
+    setvar(VAR_NO_BAG_USE, 1)
+    msgbox(format("Round 1!\pAh Seng: Heh. Watch the legs, kid. Everyone forgets the legs."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_AH_SENG, FaberTown_Gym_Text_AhSengDefeat)
+    fadescreen(FADE_TO_BLACK)
+    setobjectxy(LOCALID_FABER_GYM_AH_SENG, 1, 5)
+    turnobject(LOCALID_FABER_GYM_AH_SENG, DIR_EAST)
+    setobjectxy(LOCALID_FABER_GYM_NURUL, 8, 7)
+    turnobject(LOCALID_FABER_GYM_NURUL, DIR_SOUTH)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("Round 2!\pNurul: No time to catch your breath. Hands up!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_NURUL, FaberTown_Gym_Text_NurulDefeat)
+    fadescreen(FADE_TO_BLACK)
+    setobjectxy(LOCALID_FABER_GYM_NURUL, 1, 7)
+    turnobject(LOCALID_FABER_GYM_NURUL, DIR_EAST)
+    setobjectxy(LOCALID_FABER_GYM_KITTISAK, 8, 7)
+    turnobject(LOCALID_FABER_GYM_KITTISAK, DIR_SOUTH)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("Round 3!\pKittisak: One, two, three. You won't see the third one coming."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_KITTISAK, FaberTown_Gym_Text_KittisakDefeat)
+    fadescreen(FADE_TO_BLACK)
+    setobjectxy(LOCALID_FABER_GYM_KITTISAK, 1, 9)
+    turnobject(LOCALID_FABER_GYM_KITTISAK, DIR_EAST)
+    setobjectxy(LOCALID_FABER_GYM_MERU, 7, 6)
+    turnobject(LOCALID_FABER_GYM_MERU, DIR_SOUTH)
+    applymovement(LOCALID_PLAYER, FaberTown_Gym_Movement_ToCentre)
+    waitmovement(0)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(FaberTown_Gym_Text_TitleFight)
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_MERU, FaberTown_Gym_Text_MeruDefeat)
+    setvar(VAR_NO_BAG_USE, 0)
+    call(FaberTown_Gym_EventScript_Defeated)
+    msgbox(FaberTown_Gym_Text_MeruPost)
+    closemessage
+    warpsilent(MAP_FABER_TOWN_GYM, 7, 12)
+    waitstate
+    releaseall
+    end
+}
+
+movement FaberTown_Gym_Movement_ToCentre {
+    walk_right
+    face_up
 }
 
 script FaberTown_Gym_EventScript_Defeated {
     setflag(FLAG_BADGE02_GET)
+    setvar(VAR_0x8008, 2)
+    call(Common_EventScript_SetGymTrainers)                 // Ah Seng, Nurul and Kittisak stand down (Dewford's slots)
     msgbox(format("{PLAYER} received the Meru Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
+    return
+}
+
+script FaberTown_Gym_EventScript_Meru {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(FaberTown_Gym_Text_MeruPost)
+    } else {
+        msgbox(format("Meru: You want the Title Fight? Then earn it.\pThree rounds in my ring. Talk to the Guide when you're ready."))
+    }
     release
 }
 
-script FaberTown_Gym_EventScript_Guide {
-    msgbox(format("Hey, Challenger! This is the Gym of Meru, who uses Fighting-type Pokémon.\pThe Gym's still being fitted out. For now it's just you, Meru and this empty hall!"), MSGBOX_NPC)
+script FaberTown_Gym_EventScript_AhSeng {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("Ah Seng: Forty years of kicks, and you walked through them. Not bad."))
+    } else {
+        msgbox(format("Ah Seng: I'm Round 1. Don't waste all your best moves on an old man, eh?"))
+    }
+    release
 }
 
-text FaberTown_Gym_Text_Intro {
-    format("I train alone in the mountains against wild Rock Pokémon. You climbed all the way up here? Then show me your strength!")
+script FaberTown_Gym_EventScript_Nurul {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("Nurul: You took every punch I threw and kept coming. That's heart."))
+    } else {
+        msgbox(format("Nurul: Round 2's mine. By then you'll be tired, and I'll be fresh."))
+    }
+    release
 }
 
-text FaberTown_Gym_Text_Defeat {
-    format("Hah! You hit harder than a rockslide!")
+script FaberTown_Gym_EventScript_Kittisak {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("Kittisak: Three hits, three rounds, one champion. Come back and spar any time."))
+    } else {
+        msgbox(format("Kittisak: I'm the last one before Meru. Most challengers don't make it past me."))
+    }
+    release
 }
 
-text FaberTown_Gym_Text_Post {
-    format("Strength comes from the climb, not the summit.")
+script FaberTown_Gym_EventScript_Plaque {
+    if (flag(FLAG_BADGE02_GET)) {
+        msgbox(format("Faber Town Pokémon Gym\pMeru's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Faber Town Pokémon Gym\pMeru's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+text FaberTown_Gym_Text_AhSengDefeat {
+    format("Aiyah! My knees aren't what they were.")
+}
+
+text FaberTown_Gym_Text_NurulDefeat {
+    format("Hah… you've got a chin on you!")
+}
+
+text FaberTown_Gym_Text_KittisakDefeat {
+    format("Three hits… and you're still standing?")
+}
+
+text FaberTown_Gym_Text_TitleFight {
+    format("The Title Fight!\pMeru: Three rounds and still on your feet. Good.\pNow it's my turn. Touch gloves, and give me everything you've got left!")
+}
+
+text FaberTown_Gym_Text_MeruDefeat {
+    format("Hah! That's a knockout! The belt is yours!")
+}
+
+text FaberTown_Gym_Text_MeruPost {
+    format("Meru: Strength isn't one big hit. It's getting back up, round after round.")
 }

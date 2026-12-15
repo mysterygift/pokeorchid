@@ -1,7 +1,7 @@
 {
   "id": "MAP_FABER_TOWN_GYM",
   "name": "FaberTown_Gym",
-  "layout": "LAYOUT_DEWFORD_TOWN_GYM",
+  "layout": "LAYOUT_FABER_TOWN_GYM",
   "music": "MUS_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_FABER_TOWN",
@@ -16,8 +16,9 @@
   "connections": null,
   "object_events": [
     {
+      "local_id": "LOCALID_FABER_GYM_MERU",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 4,
+      "x": 7,
       "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -25,13 +26,14 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "FaberTown_Gym_EventScript_Leader",
+      "script": "FaberTown_Gym_EventScript_Meru",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 5,
-      "y": 24,
+      "local_id": "LOCALID_FABER_GYM_GUIDE",
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 7,
+      "y": 11,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -40,24 +42,68 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FaberTown_Gym_EventScript_Guide",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FABER_GYM_AH_SENG",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 1,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FaberTown_Gym_EventScript_AhSeng",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FABER_GYM_NURUL",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 1,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FaberTown_Gym_EventScript_Nurul",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FABER_GYM_KITTISAK",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 1,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FaberTown_Gym_EventScript_Kittisak",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 5,
-      "y": 27,
-      "elevation": 0,
-      "dest_map": "MAP_FABER_TOWN",
-      "dest_warp_id": "6"
-    },
-    {
-      "x": 6,
-      "y": 27,
+      "x": 7,
+      "y": 17,
       "elevation": 0,
       "dest_map": "MAP_FABER_TOWN",
       "dest_warp_id": "6"
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "FaberTown_Gym_EventScript_Plaque"
+    }
+  ]
 }

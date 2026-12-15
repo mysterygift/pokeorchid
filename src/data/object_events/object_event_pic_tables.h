@@ -1474,7 +1474,7 @@ static const struct SpriteFrameImage sPicTable_PokemonBreederF[] = {
     overworld_ascending_frames(gObjectEventPic_PokemonBreederF, 2, 4),
 };
 
-// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe). They used to sit inside
+// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide). They used to sit inside
 // the IS_FRLG block, which left NULL graphics pointers and crashed on respawn ("Jumped to invalid address").
 static const struct SpriteFrameImage sPicTable_Chef[] = {
     overworld_ascending_frames(gObjectEventPic_Chef, 2, 4),
@@ -1534,6 +1534,10 @@ static const struct SpriteFrameImage sPicTable_MGDeliveryman[] = {
     overworld_frame(gObjectEventPic_MGDeliveryman, 2, 4, 1),
     overworld_frame(gObjectEventPic_MGDeliveryman, 2, 4, 2),
     overworld_frame(gObjectEventPic_MGDeliveryman, 2, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_GymGuy[] = {
+    overworld_ascending_frames(gObjectEventPic_GymGuy, 2, 4),
 };
 
 #if IS_FRLG
@@ -1839,9 +1843,6 @@ static const struct SpriteFrameImage sPicTable_HikerFrlg[] = {
     overworld_ascending_frames(gObjectEventPic_HikerFrlg, 2, 4),
 };
 
-static const struct SpriteFrameImage sPicTable_GymGuy[] = {
-    overworld_ascending_frames(gObjectEventPic_GymGuy, 2, 4),
-};
 
 static const struct SpriteFrameImage sPicTable_NurseFrlg[] = {
     overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 0),
