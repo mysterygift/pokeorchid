@@ -5083,7 +5083,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_LEADER_HANA ===
 Name: Hana
 Class: Leader
-Pic: Aroma Lady
+Pic: Hana
 Gender: Female
 Music: Female
 Double Battle: No
@@ -5120,7 +5120,7 @@ Ability: Leaf Guard
 === TRAINER_LEADER_MERU ===
 Name: Meru
 Class: Leader
-Pic: Leader Brawly
+Pic: Meru
 Gender: Male
 Music: Male
 Double Battle: No
@@ -5177,7 +5177,7 @@ Ability: Poison Touch
 === TRAINER_LEADER_MO ===
 Name: Mo
 Class: Leader
-Pic: Leader Wattson
+Pic: Mo
 Gender: Male
 Music: Male
 Double Battle: No
@@ -5275,7 +5275,7 @@ Ability: Water Veil
 === TRAINER_LEADER_LARRY ===
 Name: Larry
 Class: Leader
-Pic: Leader Norman
+Pic: Larry
 Gender: Male
 Music: Male
 Double Battle: No
@@ -5351,7 +5351,7 @@ Ability: Schooling
 === TRAINER_LEADER_TORK ===
 Name: Tork
 Class: Leader
-Pic: Fisherman
+Pic: Tork
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -5408,7 +5408,7 @@ Ability: Oblivious
 === TRAINER_LEADER_FREA ===
 Name: Frea
 Class: Leader
-Pic: Expert F
+Pic: Frea
 Gender: Female
 Music: Female
 Double Battle: No

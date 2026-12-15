@@ -1,6 +1,6 @@
 """Own sprites for the Gym Leaders that still borrow a trainer class's: a battle sprite (64x64) and an overworld sheet
 (9 frames of 16x32) each. Like Marina (dev_scripts/corral_gym/marina.py, whose helpers this uses): a vanilla body, recoloured,
-with the gear drawn on top.   leaders.py [folder with the emulator's marina_battle.png and home.png]
+with the gear drawn on top. install.py puts them into graphics/.   leaders.py [folder with the emulator's marina_battle.png and home.png]
 Writes out/<name>_{front,ow}.png (indexed, at most 15 colours) and out/leaders.png. Nothing in graphics/ is touched."""
 import os
 import sys
@@ -20,7 +20,7 @@ PAL = {
     "hana": {**SKIN, **WX, "Y": "ffe68b", "Z": "cda452", "G": "a4de73", "g": "62ac52", "n": "397341", "r": "cd6a52", "R": "7b3941", "s": "7bacde", "S": "41628b"},
     "meru": {**TAN, **WX, "h": "6a6a83", "H": "414152", "k": "292931", "t": "ff6252", "T": "c53141", "n": "7b2039", "y": "ffd54a", "Y": "cd8b29", "g": "bdc5d5"},
     "tork": {**TAN, **WX, "Y": "e6c57b", "Z": "b4945a", "z": "7b6239", "o": "ffa452", "O": "d56a31", "m": "6a835a", "M": "415239", "s": "b4c5d5", "S": "7b8ba4"},
-    "mo": {**TAN, **WX, "Y": "ffe65a", "Z": "deac31", "z": "8b6a29", "s": "628bc5", "S": "41629c", "D": "293962", "g": "cdd5de", "G": "8b949c"},
+    "mo": {**TAN, **WX, "Y": "ffe65a", "Z": "deac31", "z": "8b6a29", "s": "628bc5", "S": "41629c", "D": "293962", "g": "cdd5de", "G": "8b949c", "r": "de4152"},
     "larry": {**SKIN, **WX, "h": "5a5a6a", "k": "292931", "s": "949ca4", "S": "6a737b", "D": "414a52", "g": "cdd5de", "t": "5a8bbd", "T": "314a7b"},
     "frea": {**SKIN, **WX, "i": "cdeeff", "I": "83c5ee", "J": "4a83bd", "h": "ffe694", "H": "deac5a", "k": "8b5a39", "S": "5a5a83", "D": "31314a", "g": "bdcdde"},
 }
@@ -242,20 +242,15 @@ def mo():
     line(c, (27, 28), 25, 39, "sSD", "YYZ"), line(c, (47, 48), 16, 46, "sSD", "YYZ"), line(c, (21, 22), 13, 24, "sSD", "YYZ"), line(c, (21, 22), 40, 50, "sSD", "YYZ")
     stamp(c, 26, 16, ["gggg", "G..G"])                                         # the moustache
     stamp(c, 31, 19, ["YY", "YY", "Yz", "YY", "YY", "YY", "YY"])                # braces
-    stamp(c, 44, 36, ["_" * 18] * 9)                                          # a battery instead of the toolbox
-    stamp(c, 45, 34, ["....xx..xx....", "....x....x....", "....x....x....", "....x....x...."], behind=True)
-    stamp(c, 45, 37, ["xxxxxxxxxxxxxx",
-                      "xwYYYYYxYYYYZx",
-                      "xYYYYYxxYYYZZx",
-                      "xYYYYxxYYYYZZx",
-                      "xYYYxxxxxYYZZx",
-                      "xYYYYYxxYYYZZx",
-                      "xYYYYxxYYYZZzx",
-                      "xYYYYxYYYZZZzx",
-                      "xZZZZZZZZZzzzx",
-                      "xxxxxxxxxxxxxx"])
-    for x, y in ((57, 27), (42, 30), (60, 36)):                                # sparks
-        stamp(c, x, y, ["..Y", ".Y.", "YYY", ".Y.", "Y.."], behind=True)
+    stamp(c, 44, 33, ["_" * 18] * 12)                                         # a Poké Ball instead of the toolbox
+    stamp(c, 48, 33, ["..dbbbcx..",
+                      "..xxxbbcx.",
+                      ".xrrrxbbcx",
+                      "xrwrrrxbcx",
+                      "xxxwxxxbdx",
+                      "xwwgwwxcd.",
+                      ".xwwwgxd..",
+                      "..xxx....."])
     return c
 
 
@@ -397,7 +392,7 @@ def ow_sheet(name, fn):
 LEADERS = [("hana", "1 Hana", "Gardener, watering can", hana, lambda: ow_sheet("orchidist", hana_ow)),
            ("meru", "2 Meru", "Muay thai headband and shorts", meru, meru_ow_sheet),
            ("tork", "4 Tork", "Fisherman, rod, orange vest, waders", tork, lambda: ow_sheet("hiker", tork_ow)),
-           ("mo", "5 Mo", "Grid engineer, hard hat, battery", mo, lambda: ow_sheet("construction_worker", mo_ow)),
+           ("mo", "5 Mo", "Grid engineer, hard hat, moustache", mo, lambda: ow_sheet("construction_worker", mo_ow)),
            ("larry", "7 Larry", "Grey suit, tie, lunch in hand", larry, lambda: ow_sheet("giovanni", larry_ow)),
            ("frea", "8 Frea", "Cold-store parka, bobble hat", frea, lambda: ow_sheet("pokemon_ranger_f", frea_ow))]
 
