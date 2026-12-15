@@ -296,7 +296,7 @@
 #define TRAINER_LEADER_FREA                 272
 #define TRAINER_JERRY_1                     273
 #define TRAINER_AISYAH                      274  // Corral Gym (was TRAINER_TED)
-#define TRAINER_JUN_HAO                     275  // Corral Gym (was TRAINER_PAUL)
+#define TRAINER_WEI_LUN                     275  // Corral Gym (was TRAINER_PAUL)
 #define TRAINER_JERRY_2                     276
 #define TRAINER_JERRY_3                     277
 #define TRAINER_JERRY_4                     278

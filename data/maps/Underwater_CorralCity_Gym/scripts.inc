@@ -17,11 +17,11 @@ Underwater_CorralCity_Gym_EventScript_Aisyah::
 	return
 
 
-Underwater_CorralCity_Gym_EventScript_JunHao::
+Underwater_CorralCity_Gym_EventScript_WeiLun::
 # 16 "data/maps/Underwater_CorralCity_Gym/scripts.pory"
-	trainerbattle_single TRAINER_JUN_HAO, Underwater_CorralCity_Gym_Text_JunHaoIntro, Underwater_CorralCity_Gym_Text_JunHaoDefeat
+	trainerbattle_single TRAINER_WEI_LUN, Underwater_CorralCity_Gym_Text_WeiLunIntro, Underwater_CorralCity_Gym_Text_WeiLunDefeat
 # 17 "data/maps/Underwater_CorralCity_Gym/scripts.pory"
-	msgbox Underwater_CorralCity_Gym_EventScript_JunHao_Text_0, MSGBOX_AUTOCLOSE
+	msgbox Underwater_CorralCity_Gym_EventScript_WeiLun_Text_0, MSGBOX_AUTOCLOSE
 	return
 
 
@@ -62,7 +62,7 @@ Underwater_CorralCity_Gym_EventScript_Aisyah_Text_0:
 	.string "The shadow you saw through the glass?\n"
 	.string "That was me, waving!$"
 
-Underwater_CorralCity_Gym_EventScript_JunHao_Text_0:
+Underwater_CorralCity_Gym_EventScript_WeiLun_Text_0:
 # 17 "data/maps/Underwater_CorralCity_Gym/scripts.pory"
 	.string "There's nothing up this end but me. Turn\n"
 	.string "round and try again.$"
@@ -98,12 +98,12 @@ Underwater_CorralCity_Gym_Text_AisyahDefeat::
 # 44 "data/maps/Underwater_CorralCity_Gym/scripts.pory"
 	.string "Blub! Back to waiting…$"
 
-Underwater_CorralCity_Gym_Text_JunHaoIntro::
+Underwater_CorralCity_Gym_Text_WeiLunIntro::
 # 48 "data/maps/Underwater_CorralCity_Gym/scripts.pory"
 	.string "It's a long way up here for a dead end,\n"
 	.string "isn't it?$"
 
-Underwater_CorralCity_Gym_Text_JunHaoDefeat::
+Underwater_CorralCity_Gym_Text_WeiLunDefeat::
 # 52 "data/maps/Underwater_CorralCity_Gym/scripts.pory"
 	.string "Sunk!$"
 

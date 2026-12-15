@@ -13,7 +13,7 @@ script CorralCity_Gym_EventScript_Marina {
 script CorralCity_Gym_EventScript_Defeated {
     setflag(FLAG_BADGE06_GET)
     settrainerflag(TRAINER_AISYAH)
-    settrainerflag(TRAINER_JUN_HAO)
+    settrainerflag(TRAINER_WEI_LUN)
     settrainerflag(TRAINER_KAVITHA)
     settrainerflag(TRAINER_ZHI_HAO)
     settrainerflag(TRAINER_NURIN)

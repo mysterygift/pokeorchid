@@ -12,8 +12,8 @@ script Underwater_CorralCity_Gym_EventScript_Aisyah {
     msgbox(format("The shadow you saw through the glass? That was me, waving!"), MSGBOX_AUTOCLOSE)
 }
 
-script Underwater_CorralCity_Gym_EventScript_JunHao {
-    trainerbattle_single(TRAINER_JUN_HAO, Underwater_CorralCity_Gym_Text_JunHaoIntro, Underwater_CorralCity_Gym_Text_JunHaoDefeat)
+script Underwater_CorralCity_Gym_EventScript_WeiLun {
+    trainerbattle_single(TRAINER_WEI_LUN, Underwater_CorralCity_Gym_Text_WeiLunIntro, Underwater_CorralCity_Gym_Text_WeiLunDefeat)
     msgbox(format("There's nothing up this end but me. Turn round and try again."), MSGBOX_AUTOCLOSE)
 }
 
@@ -45,11 +45,11 @@ text Underwater_CorralCity_Gym_Text_AisyahDefeat {
     format("Blub! Back to waiting…")
 }
 
-text Underwater_CorralCity_Gym_Text_JunHaoIntro {
+text Underwater_CorralCity_Gym_Text_WeiLunIntro {
     format("It's a long way up here for a dead end, isn't it?")
 }
 
-text Underwater_CorralCity_Gym_Text_JunHaoDefeat {
+text Underwater_CorralCity_Gym_Text_WeiLunDefeat {
     format("Sunk!")
 }
 

@@ -43,7 +43,7 @@ if __name__ == "__main__":
             [sign(x, y + 1, hall + "_EventScript_Statue") for x, y in install.STATUES]
     put(hall, "MAP_CORRAL_CITY_GYM", "LAYOUT_CORRAL_CITY_GYM", "WEATHER_NONE", "MAP_TYPE_INDOOR", "MAP_UNDERWATER_CORRAL_CITY_GYM", "dive",
         people, [dict(x=install.DOOR, y=p.h - 1, elevation=0, dest_map="MAP_CORRAL_CITY", dest_warp_id="4")], signs)
-    who = ["Aisyah", "JunHao", "Kavitha", "ZhiHao", "Nurin", "Haziq"]
+    who = ["Aisyah", "WeiLun", "Kavitha", "ZhiHao", "Nurin", "Haziq"]
     put(sea, "MAP_UNDERWATER_CORRAL_CITY_GYM", "LAYOUT_UNDERWATER_CORRAL_CITY_GYM", "WEATHER_UNDERWATER_BUBBLES", "MAP_TYPE_UNDERWATER",
         "MAP_CORRAL_CITY_GYM", "emerge",
         [npc("SWIMMER_M" if k % 2 else "SWIMMER_F", d[0], d[1], "%s_EventScript_%s" % (sea, who[k]), face=d[2], sight=d[3],

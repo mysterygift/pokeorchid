@@ -16,7 +16,7 @@ CorralCity_Gym_EventScript_Defeated::
 # 15 "data/maps/CorralCity_Gym/scripts.pory"
 	settrainerflag TRAINER_AISYAH
 # 16 "data/maps/CorralCity_Gym/scripts.pory"
-	settrainerflag TRAINER_JUN_HAO
+	settrainerflag TRAINER_WEI_LUN
 # 17 "data/maps/CorralCity_Gym/scripts.pory"
 	settrainerflag TRAINER_KAVITHA
 # 18 "data/maps/CorralCity_Gym/scripts.pory"
