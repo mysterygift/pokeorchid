@@ -1733,4 +1733,35 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// gTileset_Pinestamp*: written by dev_scripts/pinestamp_tileset/install.py --labels
+#define METATILE_Pinestamp_Door_LogHouse                     0x21B
+#define METATILE_PinestampAllotments_Plot_Dry                0x220
+#define METATILE_PinestampAllotments_Plot_Wet                0x221
+#define METATILE_PinestampAllotments_Seedling_Dry            0x222
+#define METATILE_PinestampAllotments_Seedling_Wet            0x223
+#define METATILE_PinestampAllotments_Young_Dry               0x224
+#define METATILE_PinestampAllotments_Young_Wet               0x225
+#define METATILE_PinestampAllotments_Carrots_Dry             0x226
+#define METATILE_PinestampAllotments_Carrots_Wet             0x227
+#define METATILE_PinestampAllotments_PakChoi_Dry             0x228
+#define METATILE_PinestampAllotments_PakChoi_Wet             0x229
+#define METATILE_PinestampAllotments_Cabbage_Dry             0x22A
+#define METATILE_PinestampAllotments_Cabbage_Wet             0x22B
+#define METATILE_PinestampAllotments_Pumpkin_Dry             0x22C
+#define METATILE_PinestampAllotments_Pumpkin_Wet             0x22D
+#define METATILE_PinestampAllotments_Strawberries_Dry        0x22E
+#define METATILE_PinestampAllotments_Strawberries_Wet        0x22F
+#define METATILE_PinestampAllotments_Wheat_Dry               0x230
+#define METATILE_PinestampAllotments_Wheat_Wet               0x231
+#define METATILE_PinestampAllotments_Sweetcorn_Dry           0x232
+#define METATILE_PinestampAllotments_Sweetcorn_Wet           0x233
+#define METATILE_PinestampAllotments_Sweetcorn_CellBehind    0x239
+#define METATILE_PinestampAllotments_Tomatoes_Dry            0x234
+#define METATILE_PinestampAllotments_Tomatoes_Wet            0x235
+#define METATILE_PinestampAllotments_Tomatoes_CellBehind     0x23A
+#define METATILE_PinestampAllotments_Aubergines_Dry          0x236
+#define METATILE_PinestampAllotments_Aubergines_Wet          0x237
+#define METATILE_PinestampAllotments_Trodden                 0x238
+// end of gTileset_Pinestamp*
+
 #endif // GUARD_METATILE_LABELS_H

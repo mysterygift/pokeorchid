@@ -100,6 +100,46 @@ def ground_shadow(x0, y0, x1, y1, reach=3):
     return cells - {(x0 + 1, y1 + reach), (x1 + reach, y0 + reach), (x1 + reach, y1 + reach)}
 
 
+def edge_shade(a, darker, sides=((1, 0), (0, 1))):
+    """selective outline for small pixel art: every pixel with nothing to its right or below drops one step in its own ramp,
+    so no new outline colour is needed. darker: {colour: next one down}. First used for the Pinestamp stalls' goods"""
+    hit = [(x, y) for y in range(a.h) for x in range(a.w) if a.px[y][x] is not None and a.px[y][x] in darker and
+           any(not (0 <= x + i < a.w and 0 <= y + j < a.h) or a.px[y + j][x + i] is None for i, j in sides)]
+    for x, y in hit:
+        a.px[y][x] = darker[a.px[y][x]]
+    return a
+
+
+def sel_out(a, dark, lit, thin=3):
+    """coloured outline round a whole piece: its outermost pixels take the deep tone of their own ramp on the left, right and
+    bottom, and a softer step along the lit top. dark / lit: {colour: outline colour}. Parts `thin` px or less are left alone,
+    or they would be all outline. Never black: pass maroon for red, forest for green, navy for steel and glass"""
+    full = {(x, y) for y in range(a.h) for x in range(a.w) if a.px[y][x] is not None}
+
+    def run(x, y, i, j):
+        n = 0
+        while (x + i * n, y + j * n) in full and n <= thin:
+            n += 1
+        return n
+    todo = {}
+    for x, y in full:
+        up, down, left, right = [(x + i, y + j) not in full for i, j in ((0, -1), (0, 1), (-1, 0), (1, 0))]
+        side = (left and run(x, y, 1, 0) > thin) or (right and run(x, y, -1, 0) > thin)
+        if side or (down and run(x, y, 0, -1) > thin):
+            todo[x, y] = dark
+        elif up and run(x, y, 0, 1) > thin:
+            todo[x, y] = lit
+    for (x, y), m in todo.items():
+        a.px[y][x] = m.get(a.px[y][x], a.px[y][x])
+    return a
+
+
+def cast(a, over, darker, dx=2, dy=1):
+    """what `over` (about to be drawn on a) throws onto a: its outline moved right and down, one step darker, nowhere under it"""
+    cells = {(x + dx, y + dy) for y in range(over.h) for x in range(over.w) if over.px[y][x] is not None}
+    return darken(a, 0, 0, {(x, y) for x, y in cells if 0 <= x < over.w and 0 <= y < over.h and over.px[y][x] is None}, darker)
+
+
 # ------------------------------------------------------------------ whole buildings: solids placed in plan, then seen from above
 def chamfer(x0, x1, y0, y1, c=0):
     """a plan with its four corners cut at 45 degrees: that is what makes the side faces visible"""

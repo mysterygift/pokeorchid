@@ -375,6 +375,22 @@ static const struct SpriteFrameImage sPicTable_Digger[] = {
     overworld_frame(gObjectEventPic_Digger, 8, 4, 1),
 };
 
+static const struct SpriteFrameImage sPicTable_Tractor[] = {
+    overworld_frame(gObjectEventPic_Tractor, 8, 8, 0),
+    overworld_frame(gObjectEventPic_Tractor, 8, 8, 1),
+    overworld_frame(gObjectEventPic_Tractor, 8, 8, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_Wagon[] = {
+    overworld_frame(gObjectEventPic_Wagon, 8, 8, 0),
+    overworld_frame(gObjectEventPic_Wagon, 8, 8, 1),
+};
+
+static const struct SpriteFrameImage sPicTable_WagonEmpty[] = {
+    overworld_frame(gObjectEventPic_Wagon, 8, 8, 2),
+    overworld_frame(gObjectEventPic_Wagon, 8, 8, 3),
+};
+
 static const struct SpriteFrameImage sPicTable_Forklift[] = {
     overworld_frame(gObjectEventPic_Forklift, 8, 4, 0),
     overworld_frame(gObjectEventPic_Forklift, 8, 4, 1),

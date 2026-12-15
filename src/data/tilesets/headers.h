@@ -510,6 +510,43 @@ const struct Tileset gTileset_Desert =
     .callback = NULL,
 };
 
+// Pinestamp Town: walnut log houses, power lines, lanterns, benches and the weekly market's stalls. The town, its festival and the
+// allotments share slots for what can be seen across their borders; see dev_scripts/pinestamp_tileset/install.py.
+const struct Tileset gTileset_Pinestamp =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Pinestamp,
+    .palettes = gTilesetPalettes_Pinestamp,
+    .metatiles = gMetatiles_Pinestamp,
+    .metatileAttributes = gMetatileAttributes_Pinestamp,
+    .callback = NULL,
+};
+
+// Pinestamp Town during the harvest festival: same street as gTileset_Pinestamp, with the gate, bunting and game stalls.
+const struct Tileset gTileset_PinestampFestival =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PinestampFestival,
+    .palettes = gTilesetPalettes_PinestampFestival,
+    .metatiles = gMetatiles_PinestampFestival,
+    .metatileAttributes = gMetatileAttributes_PinestampFestival,
+    .callback = NULL,
+};
+
+// The allotments west of Pinestamp: beds and crops, barn, shed, greenhouse, hay, yard and fences.
+const struct Tileset gTileset_PinestampAllotments =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PinestampAllotments,
+    .palettes = gTilesetPalettes_PinestampAllotments,
+    .metatiles = gMetatiles_PinestampAllotments,
+    .metatileAttributes = gMetatileAttributes_PinestampAllotments,
+    .callback = NULL,
+};
+
 // Changu Airport, outside and in: Slateport's shipyard and warehouses, the Cold Storage, runway and tarmac, and the
 // terminal interior. See dev_scripts/airport_tileset/build.py.
 const struct Tileset gTileset_ChanguAirport =

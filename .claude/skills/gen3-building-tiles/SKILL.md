@@ -39,6 +39,10 @@ building or structure.
 - **Never use solid black outlines**; Gen 3 rarely does. Use selective outlining: a lighter top
   edge, mid-tone sides, and the darkest tone only where the building meets the ground.
 - Light comes from the top-left: lit tops and left edges, darker right sides and south faces.
+- Outlines are coloured (sel-out): the deep tone of the piece's own ramp on the sides and foot (maroon, forest, navy), one softer step
+  along the lit top. `depth.sel_out()` does a whole piece, `depth.edge_shade()` small goods. Pale edges (white cloth, tin, glass) need it most.
+- Contrast hierarchy: ground textures (soil, paths) stay in close tones, quieter than crops, props and characters.
+- Foreshorten heights: less wall than roof, as on vanilla houses.
 
 **Camera perspective (top-down, 3/4 view)**
 - Doors on the back or sides would be hidden from the player. Show them as a small canopy
@@ -99,6 +103,10 @@ palettes by shelf or door, on 8 px lines. If it doesn't, use neighbouring colour
 **Workflow:** draw in a separate `*_depth.py`; leave the first version in place. Compare with `depth.sheet()`, both sides
 rendered from packed tiles. Get an OK, then install. Before installing, check the old art script still
 reproduces the files on disk (the owner edits art in place); if not, edit the room as it stands.
+
+**Things people stand inside (stalls):** draw two layers, rear wall and posts below, roof, goods and counter above. In 8 px columns
+that show ground, put the post in the top layer. Give palettes one slot order, and outline white with the ramp's own dark, so recoloured
+roofs share tiles. Worked example: `dev_scripts/pinestamp_tileset/` (`stalls2.py`, `solid.py`, `vehicles.py`, `mockups2.py`).
 
 **Worked examples**
 - `dev_scripts/hawker_tileset/art_depth.py`: redraw by metatile label, ids fixed (furniture, pots, plates, stalls).
@@ -163,6 +171,12 @@ reproduces the files on disk (the owner edits art in place); if not, edit the ro
 - **Shrines and temples** (`dev_scripts/tosa_reserve_tileset/install_shrines.py`): two looks from one set of tiles by giving the second
   its own palettes in the same slot order. gTileset_TosaReserveShrines has no room for neighbours' town pieces: `--check` says which
   maps may use it.
+- **Pinestamp** (`dev_scripts/pinestamp_tileset/install.py`): gTileset_Pinestamp (64 tiles free), gTileset_PinestampFestival (28) and
+  gTileset_PinestampAllotments (80). Packing one base and deep-copying it into each set keeps shared pieces in the same slots, so
+  touching maps agree. Stall counters are `MB_COUNTER`, with the vendor on the cell behind. `kit.json` lists every piece.
+- **Lit windows:** if a building's glass has colours of its own in its palette, list them in a `NN.pla` beside `NN.pal` (with 0 for
+  the lamp colour) and the windows glow at night.
+- **Outline rims on the neighbour:** draw a bed's or path's edge in the ring of grass cells round it, and every inner cell is one metatile.
 - **Hop stones:** `MB_BUMPY_SLOPE`, collision 0, elevation 15, on water. Only an Acro Bike hopping (hold B) crosses; surfers and
   walkers are stopped.
 - Check `MB_*` values with the compiler, not by counting header lines (the enum has custom

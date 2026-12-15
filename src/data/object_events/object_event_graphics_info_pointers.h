@@ -406,6 +406,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sage;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SageLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Maria;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Marina;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tractor;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wagon;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WagonEmpty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Digger;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Forklift;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchoolKidF;
@@ -848,6 +851,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SAGE_LEADER] = &gObjectEventGraphicsInfo_SageLeader,
     [OBJ_EVENT_GFX_MARIA] = &gObjectEventGraphicsInfo_Maria,
     [OBJ_EVENT_GFX_MARINA] = &gObjectEventGraphicsInfo_Marina,
+    [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,
+    [OBJ_EVENT_GFX_WAGON] = &gObjectEventGraphicsInfo_Wagon,
+    [OBJ_EVENT_GFX_WAGON_EMPTY] = &gObjectEventGraphicsInfo_WagonEmpty,
     [OBJ_EVENT_GFX_DIGGER] = &gObjectEventGraphicsInfo_Digger,
     [OBJ_EVENT_GFX_FORKLIFT] = &gObjectEventGraphicsInfo_Forklift,
     [OBJ_EVENT_GFX_SCHOOL_KID_F] = &gObjectEventGraphicsInfo_SchoolKidF,

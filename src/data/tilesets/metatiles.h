@@ -122,6 +122,13 @@ const u16 gMetatileAttributes_TosaReserveShrines[] = INCBIN_U16("data/tilesets/s
 const u16 gMetatiles_Desert[] = INCBIN_U16("data/tilesets/secondary/desert/metatiles.bin");
 const u16 gMetatileAttributes_Desert[] = INCBIN_U16("data/tilesets/secondary/desert/metatile_attributes.bin");
 
+const u16 gMetatiles_Pinestamp[] = INCBIN_U16("data/tilesets/secondary/pinestamp/metatiles.bin");
+const u16 gMetatileAttributes_Pinestamp[] = INCBIN_U16("data/tilesets/secondary/pinestamp/metatile_attributes.bin");
+const u16 gMetatiles_PinestampFestival[] = INCBIN_U16("data/tilesets/secondary/pinestamp_festival/metatiles.bin");
+const u16 gMetatileAttributes_PinestampFestival[] = INCBIN_U16("data/tilesets/secondary/pinestamp_festival/metatile_attributes.bin");
+const u16 gMetatiles_PinestampAllotments[] = INCBIN_U16("data/tilesets/secondary/pinestamp_allotments/metatiles.bin");
+const u16 gMetatileAttributes_PinestampAllotments[] = INCBIN_U16("data/tilesets/secondary/pinestamp_allotments/metatile_attributes.bin");
+
 const u16 gMetatiles_ChanguCargo[] = INCBIN_U16("data/tilesets/secondary/changu_cargo/metatiles.bin");
 const u16 gMetatileAttributes_ChanguCargo[] = INCBIN_U16("data/tilesets/secondary/changu_cargo/metatile_attributes.bin");
 
