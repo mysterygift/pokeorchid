@@ -126,7 +126,7 @@ static const u16 sFaceGraphicsIds[NUM_BADGES] =
     OBJ_EVENT_GFX_FISHERMAN,    // Tork
     OBJ_EVENT_GFX_WATTSON,      // Mo
     OBJ_EVENT_GFX_BEAUTY,       // Marina
-    OBJ_EVENT_GFX_MAN_3,        // Larry
+    OBJ_EVENT_GFX_LARRY,        // Larry
     OBJ_EVENT_GFX_WOMAN_4,      // Frea
 };
 
