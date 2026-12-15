@@ -1670,7 +1670,7 @@ bool8 PartyHasMonWithSurf(void)
 {
     u8 i;
 
-    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && !IsRowboatMap()) // Orchid: take the boat there
     {
         for (i = 0; i < PARTY_SIZE; i++)
         {
@@ -2068,6 +2068,8 @@ static void Task_WaitStopSurfing(u8 taskId)
         ObjectEventSetHeldMovement(playerObjEvent, GetFaceDirectionMovementAction(playerObjEvent->facingDirection));
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
+        if (IsRowboatMap()) // Orchid
+            MoorRowboat(playerObjEvent);
         DestroySprite(&gSprites[playerObjEvent->fieldEffectSpriteId]);
 #ifdef BUGFIX
         // If this is not defined but the player steps into grass from surfing, they will appear over the grass instead of in the grass.

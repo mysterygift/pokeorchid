@@ -408,6 +408,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Digger;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Forklift;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchoolKidF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonSphere;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Rowboat;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RowerFisherman;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RowerHiker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RowerRangerF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RowerCamper;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonRangerM;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonRangerF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MartSign;
@@ -843,6 +848,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_FORKLIFT] = &gObjectEventGraphicsInfo_Forklift,
     [OBJ_EVENT_GFX_SCHOOL_KID_F] = &gObjectEventGraphicsInfo_SchoolKidF,
     [OBJ_EVENT_GFX_HOLON_SPHERE] = &gObjectEventGraphicsInfo_HolonSphere,
+    [OBJ_EVENT_GFX_ROWBOAT] = &gObjectEventGraphicsInfo_Rowboat,
+    [OBJ_EVENT_GFX_ROWER_FISHERMAN] = &gObjectEventGraphicsInfo_RowerFisherman,
+    [OBJ_EVENT_GFX_ROWER_HIKER] = &gObjectEventGraphicsInfo_RowerHiker,
+    [OBJ_EVENT_GFX_ROWER_RANGER_F] = &gObjectEventGraphicsInfo_RowerRangerF,
+    [OBJ_EVENT_GFX_ROWER_CAMPER] = &gObjectEventGraphicsInfo_RowerCamper,
     [OBJ_EVENT_GFX_POKEMON_RANGER_M] = &gObjectEventGraphicsInfo_PokemonRangerM,
     [OBJ_EVENT_GFX_POKEMON_RANGER_F] = &gObjectEventGraphicsInfo_PokemonRangerF,
     [OBJ_EVENT_GFX_MART_SIGN] = &gObjectEventGraphicsInfo_MartSign,

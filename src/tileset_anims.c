@@ -39,6 +39,7 @@ static void TilesetAnim_BattleFrontierOutsideEast(u16);
 static void TilesetAnim_Underwater(u16);
 static void TilesetAnim_SootopolisGym(u16);
 static void TilesetAnim_TimahGym(u16);
+static void TilesetAnim_MoongroveGym(u16);
 static void TilesetAnim_Cave(u16);
 static void TilesetAnim_EliteFour(u16);
 static void TilesetAnim_MauvilleGym(u16);
@@ -896,6 +897,13 @@ void InitTilesetAnim_TimahGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_TimahGym;
 }
 
+void InitTilesetAnim_MoongroveGym(void)
+{
+    sSecondaryTilesetAnimCounter = sPrimaryTilesetAnimCounter;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_MoongroveGym;
+}
+
 void InitTilesetAnim_Cave(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -1212,6 +1220,13 @@ static void TilesetAnim_SootopolisGym(u16 timer)
 {
     if (timer % 8 == 0)
         QueueAnimTiles_SootopolisGym_Waterfalls(timer / 8);
+}
+
+// Orchid: the currents in Tork's Gym are the sea routes' own, in the same tile slots
+static void TilesetAnim_MoongroveGym(u16 timer)
+{
+    if (timer % 16 == 1)
+        QueueAnimTiles_Pacifidlog_WaterCurrents(timer / 16);
 }
 
 static void TilesetAnim_TimahGym(u16 timer)

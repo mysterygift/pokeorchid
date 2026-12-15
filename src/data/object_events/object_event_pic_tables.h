@@ -1438,6 +1438,34 @@ static const struct SpriteFrameImage sPicTable_HolonSphere[] = {
     overworld_frame(gObjectEventPic_HolonSphere, 4, 4, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_Rowboat[] = {
+    overworld_frame(gObjectEventPic_Rowboat, 4, 5, 0),
+    overworld_frame(gObjectEventPic_Rowboat, 4, 5, 1),
+    overworld_frame(gObjectEventPic_Rowboat, 4, 5, 2),
+    overworld_frame(gObjectEventPic_Rowboat, 4, 5, 0),
+    overworld_frame(gObjectEventPic_Rowboat, 4, 5, 0),
+    overworld_frame(gObjectEventPic_Rowboat, 4, 5, 1),
+    overworld_frame(gObjectEventPic_Rowboat, 4, 5, 1),
+    overworld_frame(gObjectEventPic_Rowboat, 4, 5, 2),
+    overworld_frame(gObjectEventPic_Rowboat, 4, 5, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_RowerFisherman[] = {
+    overworld_ascending_frames(gObjectEventPic_RowerFisherman, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_RowerHiker[] = {
+    overworld_ascending_frames(gObjectEventPic_RowerHiker, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_RowerRangerF[] = {
+    overworld_ascending_frames(gObjectEventPic_RowerRangerF, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_RowerCamper[] = {
+    overworld_ascending_frames(gObjectEventPic_RowerCamper, 4, 5),
+};
+
 static const struct SpriteFrameImage sPicTable_PokemonRangerM[] = {
     overworld_ascending_frames(gObjectEventPic_PokemonRangerM, 2, 4),
 };

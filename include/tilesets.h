@@ -71,6 +71,7 @@ extern const struct Tileset gTileset_TosaReserve;
 extern const struct Tileset gTileset_TosaReserveShrines;
 extern const struct Tileset gTileset_TimahGym;
 extern const struct Tileset gTileset_FaberGym;
+extern const struct Tileset gTileset_MoongroveGym;
 extern const struct Tileset gTileset_KantuPeak;
 extern const struct Tileset gTileset_Desert;
 extern const struct Tileset gTileset_ChanguAirport;

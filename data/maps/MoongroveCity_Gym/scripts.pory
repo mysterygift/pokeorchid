@@ -1,28 +1,138 @@
+// Moongrove City Gym: Tork's mangroves, in the fog. You cross them in a rowboat, and the strong currents carry it one way.
+// The boat is the surf blob in other clothes (IsRowboatMap, src/field_effect_helpers.c): press A at the moored boat to get in,
+// and stepping ashore leaves it where you got out (MoorRowboat). FLAG_MOONGROVE_GYM_IN_BOAT is a temp flag, so walking out and
+// back in puts the boat at the boathouse again. Tork fights a Double Battle.
+// Art, maze and installer: dev_scripts/moongrove_gym (art.py, maze.py, sprites.py, install.py).
+
 mapscripts MoongroveCity_Gym_MapScripts {}
 
+script MoongroveCity_Gym_EventScript_Boat {
+    lockall
+    msgbox(format("A little wooden rowboat, tied up and ready to go.\pGet in?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        dofieldeffect(FLDEFF_USE_SURF)
+        waitfieldeffect(FLDEFF_USE_SURF)
+    }
+    releaseall
+}
+
 script MoongroveCity_Gym_EventScript_Leader {
-    trainerbattle_single(TRAINER_LEADER_TORK, MoongroveCity_Gym_Text_Intro, MoongroveCity_Gym_Text_Defeat, MoongroveCity_Gym_EventScript_Defeated, NO_MUSIC)
+    trainerbattle_double(TRAINER_LEADER_TORK, MoongroveCity_Gym_Text_Intro, MoongroveCity_Gym_Text_Defeat, MoongroveCity_Gym_Text_NotEnough, MoongroveCity_Gym_EventScript_Defeated, NO_MUSIC)
     msgbox(MoongroveCity_Gym_Text_Post, MSGBOX_AUTOCLOSE)
 }
 
 script MoongroveCity_Gym_EventScript_Defeated {
     setflag(FLAG_BADGE04_GET)
+    setvar(VAR_0x8008, 4)
+    call(Common_EventScript_SetGymTrainers)                 // Aziz, Boon Keng, Damini and Jun Hao stand down (Lavaridge's slots)
     msgbox(format("{PLAYER} received the Tork Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
     release
 }
 
 script MoongroveCity_Gym_EventScript_Guide {
-    msgbox(format("Hey, Challenger! This is the Gym of Tork, who uses Ground-type Pokémon.\pThe Gym's still being fitted out. For now it's just you, Tork and this empty hall!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE04_GET)) {
+        msgbox(format("You got across and beat Tork! Not many can say that, fog and all."))
+    } else {
+        msgbox(format("Hey, Challenger! Tork's on the far side of the mangroves, and the only way over is by rowboat.\pWatch the dark, rippling water. The current's too strong to row against, so it'll carry you along whether you like it or not.\pTork uses Ground-type Pokémon, two at a time. Grass-type moves will serve you well, but bring at least two Pokémon that can battle!"))
+    }
+    release
+}
+
+script MoongroveCity_Gym_EventScript_Statue {
+    if (flag(FLAG_BADGE04_GET)) {
+        msgbox(format("Moongrove City Pokémon Gym\pTork's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Moongrove City Pokémon Gym\pTork's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+script MoongroveCity_Gym_EventScript_Aziz {
+    trainerbattle_single(TRAINER_AZIZ, MoongroveCity_Gym_Text_AzizIntro, MoongroveCity_Gym_Text_AzizDefeat)
+    msgbox(MoongroveCity_Gym_Text_AzizPost, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script MoongroveCity_Gym_EventScript_BoonKeng {
+    trainerbattle_single(TRAINER_BOON_KENG, MoongroveCity_Gym_Text_BoonKengIntro, MoongroveCity_Gym_Text_BoonKengDefeat)
+    msgbox(MoongroveCity_Gym_Text_BoonKengPost, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script MoongroveCity_Gym_EventScript_Damini {
+    trainerbattle_single(TRAINER_DAMINI, MoongroveCity_Gym_Text_DaminiIntro, MoongroveCity_Gym_Text_DaminiDefeat)
+    msgbox(MoongroveCity_Gym_Text_DaminiPost, MSGBOX_AUTOCLOSE)
+    end
+}
+
+script MoongroveCity_Gym_EventScript_JunHao {
+    trainerbattle_single(TRAINER_JUN_HAO, MoongroveCity_Gym_Text_JunHaoIntro, MoongroveCity_Gym_Text_JunHaoDefeat)
+    msgbox(MoongroveCity_Gym_Text_JunHaoPost, MSGBOX_AUTOCLOSE)
+    end
 }
 
 text MoongroveCity_Gym_Text_Intro {
-    format("I was up before dawn hunting catfish in the mudflats. You'll find my Pokémon just as slippery!")
+    format("Tork: I was up before dawn hunting catfish in the mudflats. You'll find my Pokémon just as slippery!\pAnd out here, we fish in pairs.")
 }
 
 text MoongroveCity_Gym_Text_Defeat {
     format("Well, I'll be. The big one got away again.")
 }
 
+text MoongroveCity_Gym_Text_NotEnough {
+    format("Tork: You rowed all this way with one Pokémon fit to battle? I fight with two at a time.\pRest up and come back. The tide will still be here.")
+}
+
 text MoongroveCity_Gym_Text_Post {
-    format("Patience, that's the secret. In fishing and in battle.")
+    format("Tork: Patience, that's the secret. In fishing and in battle.")
+}
+
+text MoongroveCity_Gym_Text_AzizIntro {
+    format("Shh! You'll scare the fish. Oh, never mind. Now you have to battle me.")
+}
+
+text MoongroveCity_Gym_Text_AzizDefeat {
+    format("And there goes my catch!")
+}
+
+text MoongroveCity_Gym_Text_AzizPost {
+    format("The current past here only runs one way. Make sure you're happy with where it goes.")
+}
+
+text MoongroveCity_Gym_Text_BoonKengIntro {
+    format("I took a wrong turn an hour ago. You too? Let's make the most of it!")
+}
+
+text MoongroveCity_Gym_Text_BoonKengDefeat {
+    format("Lost the way, lost the battle.")
+}
+
+text MoongroveCity_Gym_Text_BoonKengPost {
+    format("This arm doesn't reach Tork, I'm sure of that now. Give me a mountain path any day.")
+}
+
+text MoongroveCity_Gym_Text_DaminiIntro {
+    format("I keep watch over these mangroves. Let's see if you can handle yourself out here.")
+}
+
+text MoongroveCity_Gym_Text_DaminiDefeat {
+    format("You can look after yourself, no doubt about it.")
+}
+
+text MoongroveCity_Gym_Text_DaminiPost {
+    format("The roots hold the mud, and the mud holds the island. Mind your oars around them.")
+}
+
+text MoongroveCity_Gym_Text_JunHaoIntro {
+    format("Whoa, somebody made it this far! I thought the fog would stop you.")
+}
+
+text MoongroveCity_Gym_Text_JunHaoDefeat {
+    format("Capsized!")
+}
+
+text MoongroveCity_Gym_Text_JunHaoPost {
+    format("Tork's deck is just over there. He's been sitting so still I thought he was a statue.")
 }

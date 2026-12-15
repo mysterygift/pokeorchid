@@ -3793,18 +3793,32 @@ Magneton
 Level: 34
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_COLE ===
-Name: Cole
-Class: Kindler
-Pic: Kindler
+=== TRAINER_AZIZ ===
+Name: Aziz
+Class: Fisherman
+Pic: Fisherman
 Gender: Male
 Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Numel
-Level: 23
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Barboach
+Level: 26
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Oblivious
+- Magnitude
+- Water Pulse
+- Mud Bomb
+- Amnesia
+
+Palpitoad
+Level: 27
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Water Absorb
+- Bubble Beam
+- Mud Shot
+- Uproar
+- Aqua Ring
 
 === TRAINER_JEFF ===
 Name: Jeff
@@ -3823,18 +3837,32 @@ Slugma
 Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-=== TRAINER_AXLE ===
-Name: Axle
-Class: Kindler
-Pic: Kindler
+=== TRAINER_BOON_KENG ===
+Name: Boon Keng
+Class: Hiker
+Pic: Hiker
 Gender: Male
 Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Numel
-Level: 23
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Sandile
+Level: 26
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Moxie
+- Bite
+- Sand Tomb
+- Assurance
+- Mud Slap
+
+Mudbray
+Level: 27
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Stamina
+- High Horsepower
+- Bulldoze
+- Stomp
+- Double Kick
 
 === TRAINER_JACE ===
 Name: Jace
@@ -3849,18 +3877,32 @@ Slugma
 Level: 23
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-=== TRAINER_KEEGAN ===
-Name: Keegan
-Class: Kindler
-Pic: Kindler
-Gender: Male
-Music: Hiker
+=== TRAINER_DAMINI ===
+Name: Damini
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
+Gender: Female
+Music: Cool
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Slugma
-Level: 23
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Wooper
+Level: 27
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Water Absorb
+- Mud Shot
+- Aqua Tail
+- Slam
+- Amnesia
+
+Gligar
+Level: 27
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Hyper Cutter
+- Quick Attack
+- Aerial Ace
+- Sand Attack
+- Knock Off
 
 === TRAINER_BERNIE_1 ===
 Name: Bernie
@@ -5290,8 +5332,8 @@ Class: Leader
 Pic: Fisherman
 Gender: Male
 Music: Male
-Double Battle: No
-AI: Basic Trainer
+Double Battle: Yes
+AI: Basic Trainer / Ace Pokemon
 
 Gliscor
 Level: 28
@@ -5301,17 +5343,37 @@ Ability: Hyper Cutter
 - Knock Off
 - Quick Attack
 
+Quagsire
+Level: 29
+Ability: Water Absorb
+- Muddy Water
+- Mud Shot
+- Yawn
+- Amnesia
+
 Stunfisk
 Level: 28
+Ability: Static
+- Discharge
+- Mud Bomb
+- Sucker Punch
+- Endure
 
 Krokorok
 Level: 29
-
-Quagsire
-Level: 29
+Ability: Moxie
+- Crunch
+- Dig
+- Assurance
+- Swagger
 
 Gastrodon
 Level: 30
+Ability: Storm Drain
+- Muddy Water
+- Mud Bomb
+- Body Slam
+- Recover
 
 Whiscash @ Soft Sand
 Level: 30
@@ -12132,23 +12194,32 @@ Goldeen
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_GERALD ===
-Name: Gerald
-Class: Cooltrainer
-Pic: Cooltrainer M
+=== TRAINER_JUN_HAO ===
+Name: Jun Hao
+Class: Camper
+Pic: Camper
 Gender: Male
-Music: Cool
-Items: Hyper Potion
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Kecleon
-Level: 23
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Flamethrower
-- Fury Swipes
-- Feint Attack
-- Bind
+Barboach
+Level: 27
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Anticipation
+- Magnitude
+- Water Pulse
+- Amnesia
+- Rest
+
+Sandile
+Level: 28
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Moxie
+- Crunch
+- Sand Tomb
+- Assurance
+- Torment
 
 === TRAINER_VIVIAN ===
 Name: Vivian

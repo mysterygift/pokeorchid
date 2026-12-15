@@ -241,6 +241,55 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_SurfBlob = {
     .callback = UpdateSurfBlobFieldEffect,
 };
 
+// Orchid: the Moongrove Gym's rowboat. Two sprites with the player between them, and oars that pull as you row
+static const struct SpriteFrameImage sPicTable_RowboatBack[] = {
+    overworld_ascending_frames(gFieldEffectObjectPic_RowboatBack, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RowboatFront[] = {
+    overworld_ascending_frames(gFieldEffectObjectPic_RowboatFront, 4, 4),
+};
+
+static const union AnimCmd sRowboatAnim_FaceSouth[] = {ANIMCMD_FRAME(0, 1), ANIMCMD_JUMP(0)};
+static const union AnimCmd sRowboatAnim_FaceNorth[] = {ANIMCMD_FRAME(2, 1), ANIMCMD_JUMP(0)};
+static const union AnimCmd sRowboatAnim_FaceWest[] = {ANIMCMD_FRAME(4, 1), ANIMCMD_JUMP(0)};
+static const union AnimCmd sRowboatAnim_FaceEast[] = {ANIMCMD_FRAME(4, 1, .hFlip = TRUE), ANIMCMD_JUMP(0)};
+static const union AnimCmd sRowboatAnim_RowSouth[] = {ANIMCMD_FRAME(1, 8), ANIMCMD_FRAME(0, 8), ANIMCMD_JUMP(0)};
+static const union AnimCmd sRowboatAnim_RowNorth[] = {ANIMCMD_FRAME(3, 8), ANIMCMD_FRAME(2, 8), ANIMCMD_JUMP(0)};
+static const union AnimCmd sRowboatAnim_RowWest[] = {ANIMCMD_FRAME(5, 8), ANIMCMD_FRAME(4, 8), ANIMCMD_JUMP(0)};
+static const union AnimCmd sRowboatAnim_RowEast[] = {ANIMCMD_FRAME(5, 8, .hFlip = TRUE), ANIMCMD_FRAME(4, 8, .hFlip = TRUE), ANIMCMD_JUMP(0)};
+
+// The surf blob's four directions, then the same four rowing (ROWBOAT_ANIM_ROWING)
+static const union AnimCmd *const sAnimTable_Rowboat[] =
+{
+    sRowboatAnim_FaceSouth,
+    sRowboatAnim_FaceNorth,
+    sRowboatAnim_FaceWest,
+    sRowboatAnim_FaceEast,
+    sRowboatAnim_RowSouth,
+    sRowboatAnim_RowNorth,
+    sRowboatAnim_RowWest,
+    sRowboatAnim_RowEast,
+};
+
+const struct SpriteTemplate gFieldEffectObjectTemplate_RowboatBack = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ROWBOAT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .anims = sAnimTable_Rowboat,
+    .images = sPicTable_RowboatBack,
+    .callback = UpdateSurfBlobFieldEffect,
+};
+
+const struct SpriteTemplate gFieldEffectObjectTemplate_RowboatFront = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ROWBOAT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .anims = sAnimTable_Rowboat,
+    .images = sPicTable_RowboatFront,
+    .callback = UpdateRowboatFrontFieldEffect,
+};
+
 static const struct SpriteFrameImage sPicTable_Arrow[] = {
     overworld_ascending_frames(gFieldEffectObjectPic_Arrow, 2, 2),
 };

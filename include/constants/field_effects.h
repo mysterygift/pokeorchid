@@ -134,6 +134,8 @@
 #define FLDEFFOBJ_ORAS_DOWSE_MAY        44
 #define FLDEFFOBJ_SHINY_SPARKLE         45
 #define FLDEFFOBJ_SNOW_DRIFT            46 // Orchid
+#define FLDEFFOBJ_ROWBOAT_BACK          47 // Orchid: the Moongrove Gym's rowboat, in place of the surf blob
+#define FLDEFFOBJ_ROWBOAT_FRONT         48
 
 #define FLDEFF_PAL_TAG_CUT_GRASS          0x1000
 #define FLDEFF_PAL_TAG_SECRET_POWER_TREE  0x1003

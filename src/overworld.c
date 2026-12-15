@@ -1301,7 +1301,7 @@ u16 Overworld_GetFieldMusic(void)
             music = gSaveBlock1Ptr->savedMusic;
         else if (GetCurrentMapType() == MAP_TYPE_UNDERWATER)
             music = MUS_UNDERWATER;
-        else if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+        else if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && !IsRowboatMap())
             music = (IS_FRLG ? MUS_RG_SURF : MUS_SURF);
     }
 
