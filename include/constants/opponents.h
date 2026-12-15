@@ -340,21 +340,21 @@
 #define TRAINER_SHELBY_4                    316
 #define TRAINER_SHELBY_5                    317
 #define TRAINER_CALVIN_1                    318
-#define TRAINER_BILLY                       319  // FREE
+#define TRAINER_JIA_WEI                     319  // Changu Gym (was TRAINER_BILLY)
 #define TRAINER_SURIA                       320
 #define TRAINER_WEI_MING                    321
-#define TRAINER_JOEY                        322  // FREE
+#define TRAINER_RAJAN                       322  // Changu Gym (was TRAINER_JOEY)
 #define TRAINER_BEN                         323
-#define TRAINER_QUINCY                      324  // FREE
-#define TRAINER_KATELYNN                    325  // FREE
-#define TRAINER_JAYLEN                      326  // FREE
-#define TRAINER_DILLON                      327  // FREE
+#define TRAINER_ZHEN_YU                     324  // Changu Gym (was TRAINER_QUINCY)
+#define TRAINER_SYAFIQ                      325  // Changu Gym (was TRAINER_KATELYNN)
+#define TRAINER_XIN_YI                      326  // Changu Gym (was TRAINER_JAYLEN)
+#define TRAINER_SURESH                      327  // Changu Gym (was TRAINER_DILLON)
 #define TRAINER_CALVIN_2                    328
 #define TRAINER_CALVIN_3                    329
 #define TRAINER_CALVIN_4                    330
 #define TRAINER_CALVIN_5                    331
-#define TRAINER_EDDIE                       332  // FREE
-#define TRAINER_ALLEN                       333  // FREE
+#define TRAINER_WEE_KIAT                    332  // Changu Gym (was TRAINER_EDDIE)
+#define TRAINER_BOON_HUAT                   333  // Changu Gym (was TRAINER_ALLEN)
 #define TRAINER_TIMMY                       334  // FREE
 #define TRAINER_WALLACE                     335
 #define TRAINER_ANDREW                      336  // FREE

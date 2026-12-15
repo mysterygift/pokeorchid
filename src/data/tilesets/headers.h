@@ -461,6 +461,29 @@ const struct Tileset gTileset_BuraGym =
     .callback = NULL,
 };
 
+// Changu City Gym: Larry's office block, its own pair of tilesets; see dev_scripts/changu_gym/install.py.
+const struct Tileset gTileset_ChanguGymPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ChanguGymPrimary,
+    .palettes = gTilesetPalettes_ChanguGymPrimary,
+    .metatiles = gMetatiles_ChanguGymPrimary,
+    .metatileAttributes = gMetatileAttributes_ChanguGymPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ChanguGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguGym,
+    .palettes = gTilesetPalettes_ChanguGym,
+    .metatiles = gMetatiles_ChanguGym,
+    .metatileAttributes = gMetatileAttributes_ChanguGym,
+    .callback = NULL,
+};
+
 // Corral City Gym: Marina's glass floor over the sea, paired with gTileset_General; see dev_scripts/corral_gym/install.py.
 const struct Tileset gTileset_CorralGym =
 {

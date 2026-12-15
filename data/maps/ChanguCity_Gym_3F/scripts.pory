@@ -1,0 +1,3 @@
+mapscripts ChanguCity_Gym_3F_MapScripts {
+    MAP_SCRIPT_ON_LOAD: ChanguCity_Gym_OnLoad
+}

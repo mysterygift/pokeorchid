@@ -109,6 +109,11 @@ const u16 gMetatileAttributes_BuraGymPrimary[] = INCBIN_U16("data/tilesets/prima
 const u16 gMetatiles_BuraGym[] = INCBIN_U16("data/tilesets/secondary/bura_gym/metatiles.bin");
 const u16 gMetatileAttributes_BuraGym[] = INCBIN_U16("data/tilesets/secondary/bura_gym/metatile_attributes.bin");
 
+const u16 gMetatiles_ChanguGymPrimary[] = INCBIN_U16("data/tilesets/primary/changu_gym/metatiles.bin");
+const u16 gMetatileAttributes_ChanguGymPrimary[] = INCBIN_U16("data/tilesets/primary/changu_gym/metatile_attributes.bin");
+const u16 gMetatiles_ChanguGym[] = INCBIN_U16("data/tilesets/secondary/changu_gym/metatiles.bin");
+const u16 gMetatileAttributes_ChanguGym[] = INCBIN_U16("data/tilesets/secondary/changu_gym/metatile_attributes.bin");
+
 const u16 gMetatiles_CorralGym[] = INCBIN_U16("data/tilesets/secondary/corral_gym/metatiles.bin");
 const u16 gMetatileAttributes_CorralGym[] = INCBIN_U16("data/tilesets/secondary/corral_gym/metatile_attributes.bin");
 
