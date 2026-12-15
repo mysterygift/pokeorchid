@@ -18,7 +18,8 @@
     "gMapGroup_NightSafari",
     "gMapGroup_Gateways",
     "gMapGroup_ChanguAirport",
-    "gMapGroup_KantuPeak"
+    "gMapGroup_KantuPeak",
+    "gMapGroup_Underwater"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -595,5 +596,8 @@
   "gMapGroup_KantuPeak": [
     "KantuPeak",
     "KantuCave"
+  ],
+  "gMapGroup_Underwater": [
+    "Underwater_CorralCity_Gym"
   ]
 }

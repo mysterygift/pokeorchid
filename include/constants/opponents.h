@@ -295,14 +295,14 @@
 #define TRAINER_LEADER_TORK                 271
 #define TRAINER_LEADER_FREA                 272
 #define TRAINER_JERRY_1                     273
-#define TRAINER_TED                         274  // FREE
-#define TRAINER_PAUL                        275  // FREE
+#define TRAINER_AISYAH                      274  // Corral Gym (was TRAINER_TED)
+#define TRAINER_JUN_HAO                     275  // Corral Gym (was TRAINER_PAUL)
 #define TRAINER_JERRY_2                     276
 #define TRAINER_JERRY_3                     277
 #define TRAINER_JERRY_4                     278
 #define TRAINER_JERRY_5                     279
 #define TRAINER_KAREN_1                     280
-#define TRAINER_GEORGIA                     281  // FREE
+#define TRAINER_KAVITHA                     281  // Corral Gym (was TRAINER_GEORGIA)
 #define TRAINER_KAREN_2                     282
 #define TRAINER_KAREN_3                     283
 #define TRAINER_KAREN_4                     284
@@ -313,14 +313,14 @@
 #define TRAINER_ANNA_AND_MEG_3              289
 #define TRAINER_ANNA_AND_MEG_4              290
 #define TRAINER_ANNA_AND_MEG_5              291
-#define TRAINER_VICTOR                      292  // FREE
+#define TRAINER_ZHI_HAO                     292  // Corral Gym (was TRAINER_VICTOR)
 #define TRAINER_MIGUEL_1                    293
 #define TRAINER_COLTON                      294
 #define TRAINER_MIGUEL_2                    295
 #define TRAINER_MIGUEL_3                    296
 #define TRAINER_MIGUEL_4                    297
 #define TRAINER_MIGUEL_5                    298
-#define TRAINER_VICTORIA                    299  // FREE
+#define TRAINER_NURIN                       299  // Corral Gym (was TRAINER_VICTORIA)
 #define TRAINER_SIEW_LING                   300
 #define TRAINER_BETHANY                     301
 #define TRAINER_ISABEL_1                    302
@@ -333,7 +333,7 @@
 #define TRAINER_TIMOTHY_3                   309
 #define TRAINER_TIMOTHY_4                   310
 #define TRAINER_TIMOTHY_5                   311
-#define TRAINER_VICKY                       312  // FREE
+#define TRAINER_HAZIQ                       312  // Corral Gym (was TRAINER_VICKY)
 #define TRAINER_SHELBY_1                    313
 #define TRAINER_SHELBY_2                    314
 #define TRAINER_SHELBY_3                    315

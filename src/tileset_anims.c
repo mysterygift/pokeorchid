@@ -39,6 +39,7 @@ static void TilesetAnim_BattleFrontierOutsideEast(u16);
 static void TilesetAnim_Underwater(u16);
 static void TilesetAnim_SootopolisGym(u16);
 static void TilesetAnim_TimahGym(u16);
+static void TilesetAnim_CorralGym(u16);
 static void TilesetAnim_Cave(u16);
 static void TilesetAnim_EliteFour(u16);
 static void TilesetAnim_MauvilleGym(u16);
@@ -896,6 +897,13 @@ void InitTilesetAnim_TimahGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_TimahGym;
 }
 
+void InitTilesetAnim_CorralGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 240;
+    sSecondaryTilesetAnimCallback = TilesetAnim_CorralGym;
+}
+
 void InitTilesetAnim_Cave(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -1220,6 +1228,16 @@ static void TilesetAnim_TimahGym(u16 timer)
     {
         u16 i = (timer / 8) % ARRAY_COUNT(gTilesetAnims_TimahGym_Water);
         AppendTilesetAnimToBuffer(gTilesetAnims_TimahGym_Water[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + TIMAH_GYM_WATER_SLOT)), TIMAH_GYM_WATER_TILES * TILE_SIZE_4BPP);
+    }
+}
+
+// Orchid: Marina's two waterfalls, the Sootopolis Gym's frames in tiles 1-20 of gTileset_CorralGym
+static void TilesetAnim_CorralGym(u16 timer)
+{
+    if (timer % 8 == 0)
+    {
+        u16 i = (timer / 8) % ARRAY_COUNT(gTilesetAnims_SootopolisGym_FrontWaterfall);
+        AppendTilesetAnimToBuffer(gTilesetAnims_SootopolisGym_FrontWaterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), 20 * TILE_SIZE_4BPP);
     }
 }
 

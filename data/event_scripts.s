@@ -1370,3 +1370,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/ChanguAirport_HiddenBase_B1F/scripts.inc"
 
 	.include "data/maps/ChanguAirport_HiddenBase_B2F/scripts.inc"
+
+	.include "data/maps/Underwater_CorralCity_Gym/scripts.inc"

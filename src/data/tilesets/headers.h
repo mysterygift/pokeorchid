@@ -461,6 +461,18 @@ const struct Tileset gTileset_BuraGym =
     .callback = NULL,
 };
 
+// Corral City Gym: Marina's glass floor over the sea, paired with gTileset_General; see dev_scripts/corral_gym/install.py.
+const struct Tileset gTileset_CorralGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CorralGym,
+    .palettes = gTilesetPalettes_CorralGym,
+    .metatiles = gMetatiles_CorralGym,
+    .metatileAttributes = gMetatileAttributes_CorralGym,
+    .callback = InitTilesetAnim_CorralGym,
+};
+
 // Faber Town Gym: Norman's hall with Meru's ring, heavy bags and plaque; see dev_scripts/faber_gym/install.py.
 const struct Tileset gTileset_FaberGym =
 {

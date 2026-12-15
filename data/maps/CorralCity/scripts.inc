@@ -57,6 +57,40 @@ CorralCity_EventScript_NightSafariSign::
 	return
 
 
+CorralCity_EventScript_UncleRaj::
+# 41 "data/maps/CorralCity/scripts.pory"
+	lock
+# 42 "data/maps/CorralCity/scripts.pory"
+	faceplayer
+# 43 "data/maps/CorralCity/scripts.pory"
+	goto_if_unset FLAG_RECEIVED_HM_DIVE, CorralCity_EventScript_UncleRaj_2
+CorralCity_EventScript_UncleRaj_1:
+# 53 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_UncleRaj_Text_2
+# 54 "data/maps/CorralCity/scripts.pory"
+	release
+	return
+
+CorralCity_EventScript_UncleRaj_2:
+# 44 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_UncleRaj_Text_0
+# 45 "data/maps/CorralCity/scripts.pory"
+	giveitem ITEM_HM_DIVE
+# 46 "data/maps/CorralCity/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq CorralCity_EventScript_UncleRaj_5
+# 51 "data/maps/CorralCity/scripts.pory"
+	setflag FLAG_RECEIVED_HM_DIVE
+	goto CorralCity_EventScript_UncleRaj_1
+
+CorralCity_EventScript_UncleRaj_5:
+# 47 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_UncleRaj_Text_1
+# 48 "data/maps/CorralCity/scripts.pory"
+	release
+	end
+
+
 CorralCity_EventScript_TownSign_Text_0:
 # 8 "data/maps/CorralCity/scripts.pory"
 	.string "Corral City\n"
@@ -101,3 +135,23 @@ CorralCity_EventScript_NightSafariSign_Text_0:
 	.string "Pokétopia Night Safari\n"
 	.string "Trails open all day. The safari starts\l"
 	.string "after dark.$"
+
+CorralCity_EventScript_UncleRaj_Text_0:
+# 44 "data/maps/CorralCity/scripts.pory"
+	.string "Uncle Raj: Off to see Marina? You won't\n"
+	.string "get far on the surface.\p"
+	.string "I dived for pearls off this coast for\n"
+	.string "thirty years. My knees say no now, so\l"
+	.string "you have this.$"
+
+CorralCity_EventScript_UncleRaj_Text_1:
+# 47 "data/maps/CorralCity/scripts.pory"
+	.string "Uncle Raj: Your Bag's full, lah. Make\n"
+	.string "some room first.$"
+
+CorralCity_EventScript_UncleRaj_Text_2:
+# 53 "data/maps/CorralCity/scripts.pory"
+	.string "Uncle Raj: Dive where the water's dark,\n"
+	.string "and come up where the sand's pale.\l"
+	.string "You'll need five Badges before your\l"
+	.string "Pokémon will try it.$"

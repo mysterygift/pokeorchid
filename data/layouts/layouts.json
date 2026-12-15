@@ -6337,6 +6337,28 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_CORRAL_CITY_GYM",
+      "name": "CorralCity_Gym_Layout",
+      "width": 33,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_CorralGym",
+      "border_filepath": "data/layouts/CorralCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/CorralCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UNDERWATER_CORRAL_CITY_GYM",
+      "name": "Underwater_CorralCity_Gym_Layout",
+      "width": 33,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/Underwater_CorralCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Underwater_CorralCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_FABER_TOWN",
       "name": "FaberTown_Layout",
       "width": 42,
