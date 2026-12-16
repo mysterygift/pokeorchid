@@ -7801,6 +7801,17 @@
       "secondary_tileset": "gTileset_InkaGym",
       "border_filepath": "data/layouts/InkaCity_Gym_Hall4/border.bin",
       "blockdata_filepath": "data/layouts/InkaCity_Gym_Hall4/map.bin"
+    },
+    {
+      "id": "LAYOUT_SENOKO_CITY_GYM",
+      "name": "SenokoCity_Gym_Layout",
+      "layout_version": "emerald",
+      "width": 50,
+      "height": 39,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SenokoGym",
+      "border_filepath": "data/layouts/SenokoCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/SenokoCity_Gym/map.bin"
     }
   ]
 }

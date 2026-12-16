@@ -1,0 +1,50 @@
+supply 6 lit 256
+room 0 1 18 1 : 10   # Timah 1 MW -> Inka 
+room 1 2 37 0 : 5   # Faber 2 MW -> Changu 
+room 2 3 34 0 : 3   # Pinestamp 3 MW -> Senoko 
+room 3 1 64 0 :   # Senoko 1 MW -> 
+room 4 1 769 1 : 7   # Telok 1 MW -> Juran 
+room 5 1 1094 0 : 6   # Changu 1 MW -> Bura 
+room 6 1 40 0 : 5 1   # Bura 1 MW -> Changu Faber 
+room 7 1 3072 0 : 11   # Juran 1 MW -> Corral 
+room 8 1 528 0 : 9 0   # Tosa Port 1 MW -> Moongrove Timah 
+room 9 2 1296 0 : 4 1   # Moongrove 2 MW -> Telok Faber 
+room 10 1 672 0 : 2   # Inka 1 MW -> Pinestamp 
+room 11 1 128 0 : 9 3   # Corral 1 MW -> Moongrove Senoko 
+# at Tosa Port  [1 MW: Tosa Port]
+# light Moongrove from Tosa Port  [3 MW: Tosa Port Moongrove]
+# at Moongrove  [3 MW: Tosa Port Moongrove]
+# light Telok from Moongrove  [4 MW: Telok Tosa Port Moongrove]
+# light Faber from Moongrove  [6 MW: Faber Telok Tosa Port Moongrove]
+# at Telok  [6 MW: Faber Telok Tosa Port Moongrove]
+# turbine at Telok  [6 MW: Faber Telok Tosa Port Moongrove]
+# at Tosa Port  [6 MW: Faber Telok Tosa Port Moongrove]
+# light Timah from Tosa Port  [7 MW: Timah Faber Telok Tosa Port Moongrove]
+# at Telok  [7 MW: Timah Faber Telok Tosa Port Moongrove]
+# at Timah  [7 MW: Timah Faber Telok Tosa Port Moongrove]
+# turbine at Timah  [7 MW: Timah Faber Telok Tosa Port Moongrove]
+# at Faber  [7 MW: Timah Faber Telok Tosa Port Moongrove]
+# light Changu from Faber  [8 MW: Timah Faber Telok Changu Tosa Port Moongrove]
+# at Timah  [8 MW: Timah Faber Telok Changu Tosa Port Moongrove]
+# at Telok  [8 MW: Timah Faber Telok Changu Tosa Port Moongrove]
+# at Moongrove  [8 MW: Timah Faber Telok Changu Tosa Port Moongrove]
+# cut Faber from Moongrove  [6 MW: Timah Telok Changu Tosa Port Moongrove]
+# at Telok  [6 MW: Timah Telok Changu Tosa Port Moongrove]
+# at Timah  [6 MW: Timah Telok Changu Tosa Port Moongrove]
+# light Inka from Timah  [7 MW: Timah Telok Changu Tosa Port Moongrove Inka]
+# at Telok  [7 MW: Timah Telok Changu Tosa Port Moongrove Inka]
+# light Juran from Telok  [8 MW: Timah Telok Changu Juran Tosa Port Moongrove Inka]
+# at Moongrove  [8 MW: Timah Telok Changu Juran Tosa Port Moongrove Inka]
+# cut Telok from Moongrove  [7 MW: Timah Changu Juran Tosa Port Moongrove Inka]
+# at Inka  [7 MW: Timah Changu Juran Tosa Port Moongrove Inka]
+# at Juran  [7 MW: Timah Changu Juran Tosa Port Moongrove Inka]
+# light Corral from Juran  [8 MW: Timah Changu Juran Tosa Port Moongrove Inka Corral]
+# at Corral  [8 MW: Timah Changu Juran Tosa Port Moongrove Inka Corral]
+# cut Moongrove from Corral  [6 MW: Timah Changu Juran Tosa Port Inka Corral]
+# light Senoko from Corral  [7 MW: Timah Senoko Changu Juran Tosa Port Inka Corral]
+# at Juran  [7 MW: Timah Senoko Changu Juran Tosa Port Inka Corral]
+# at Inka  [7 MW: Timah Senoko Changu Juran Tosa Port Inka Corral]
+# at Changu  [7 MW: Timah Senoko Changu Juran Tosa Port Inka Corral]
+# light Bura from Changu  [8 MW: Timah Senoko Changu Bura Juran Tosa Port Inka Corral]
+# at Bura  [8 MW: Timah Senoko Changu Bura Juran Tosa Port Inka Corral]
+# at Senoko  [8 MW: Timah Senoko Changu Bura Juran Tosa Port Inka Corral]

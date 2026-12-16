@@ -2036,3 +2036,14 @@ const struct Tileset gTileset_KantuPeak =
     .metatileAttributes = gMetatileAttributes_KantuPeak,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_SenokoGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SenokoGym,
+    .palettes = gTilesetPalettes_SenokoGym,
+    .metatiles = gMetatiles_SenokoGym,
+    .metatileAttributes = gMetatileAttributes_SenokoGym,
+    .callback = InitTilesetAnim_SenokoGym,
+};

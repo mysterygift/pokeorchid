@@ -891,6 +891,24 @@ void InitTilesetAnim_SootopolisGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_SootopolisGym;
 }
 
+static const u16 sSenokoGymBlades0[] = INCGFX_U16("data/tilesets/secondary/senoko_gym/anim/blades/0.png", ".4bpp");
+static const u16 sSenokoGymBlades1[] = INCGFX_U16("data/tilesets/secondary/senoko_gym/anim/blades/1.png", ".4bpp");
+static const u16 sSenokoGymBlades2[] = INCGFX_U16("data/tilesets/secondary/senoko_gym/anim/blades/2.png", ".4bpp");
+static const u16 sSenokoGymBlades3[] = INCGFX_U16("data/tilesets/secondary/senoko_gym/anim/blades/3.png", ".4bpp");
+static const u16 *const sSenokoGymBlades[] = {sSenokoGymBlades0, sSenokoGymBlades1, sSenokoGymBlades2, sSenokoGymBlades3};
+static void TilesetAnim_SenokoGym(u16 timer)
+{
+    if (timer % 8 == 0)
+        AppendTilesetAnimToBuffer(sSenokoGymBlades[timer / 8 % 4], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(sSenokoGymBlades0));
+}
+
+void InitTilesetAnim_SenokoGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_SenokoGym;
+}
+
 void InitTilesetAnim_TimahGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;
