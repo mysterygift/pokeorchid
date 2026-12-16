@@ -126,9 +126,9 @@ class Map:
         m = self.m
 
         def free(x, y):
-            return m[y][x] == GRASS and (x, y) not in self.keep and (y < UP or x > 35)
+            return y < 0 or m[y][x] == GRASS and (x, y) not in self.keep and (y < UP or x > 35)
         for x in range(0, W, 2):
-            at, y = [], 0
+            at, y = [], -1                                    # the top trees start a row above the map, as the border's do
             while x < 8 or x > 35:                            # the sides: every free run filled from end to end, so nobody gets through
                 while y < UP + 11 and not (free(x, y) and free(x + 1, y)):
                     y += 1
@@ -146,14 +146,15 @@ class Map:
                         at.append(at[-1] + k)
                 y += n
             while 8 <= x <= 35 and y < UP + 11:
-                if all(free(x + i, y + j) for i in (0, 1) for j in range(3)) and (y == 0 or rnd.random() < .7):
+                if all(free(x + i, y + j) for i in (0, 1) for j in range(3)) and (y == -1 or rnd.random() < .7):
                     at.append(y)
                     y += 2 if all(free(x + i, y + j) for i in (0, 1) for j in (3, 4)) and rnd.random() < .85 else 3
                 else:
                     y += 1
             for y in at:
                 for i in (0, 1):
-                    m[y][x + i] = (0x1E4 if y - 2 in at else 0x1CE) + i
+                    if y >= 0:
+                        m[y][x + i] = (0x1E4 if y - 2 in at else 0x1CE) + i
                     m[y + 1][x + i], m[y + 2][x + i] = 0x1D4 + i, 0x1DC + i
         for x in (0, 1, 40, 41, 42, 43):                      # where the town's own trees carry on
             k = m[UP - 1][x]
