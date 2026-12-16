@@ -2048,3 +2048,26 @@ const struct Tileset gTileset_KantuPeak =
     .metatileAttributes = gMetatileAttributes_KantuPeak,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_SenokoGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SenokoGym,
+    .palettes = gTilesetPalettes_SenokoGym,
+    .metatiles = gMetatiles_SenokoGym,
+    .metatileAttributes = gMetatileAttributes_SenokoGym,
+    .callback = InitTilesetAnim_SenokoGym,
+};
+
+// Wind turbines, and the gTileset_TosaPort pieces around the Power Plant at TosaPort's ids; see dev_scripts/power_plant_tileset/install.py
+const struct Tileset gTileset_WindPowerPlant =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WindPowerPlant,
+    .palettes = gTilesetPalettes_WindPowerPlant,
+    .metatiles = gMetatiles_WindPowerPlant,
+    .metatileAttributes = gMetatileAttributes_WindPowerPlant,
+    .callback = InitTilesetAnim_WindPowerPlant,
+};

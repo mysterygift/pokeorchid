@@ -186,11 +186,11 @@
 #define TRAINER_MUTHU                       162  // Inka Gym (was TRAINER_STAN)
 #define TRAINER_YONG_SHENG                  163  // Inka Gym (was TRAINER_BARRY)
 #define TRAINER_FARID                       164  // Inka Gym (was TRAINER_DEAN)
-#define TRAINER_RODNEY                      165  // FREE
-#define TRAINER_RICHARD                     166  // FREE
-#define TRAINER_HERMAN                      167  // FREE
-#define TRAINER_SANTIAGO                    168  // FREE
-#define TRAINER_GILBERT                     169  // FREE
+#define TRAINER_NIZAM                       165  // Senoko Gym (was TRAINER_RODNEY)
+#define TRAINER_HUI_MIN                     166  // Senoko Gym (was TRAINER_RICHARD)
+#define TRAINER_VELU                        167  // Senoko Gym (was TRAINER_HERMAN)
+#define TRAINER_DANIAL                      168  // Senoko Gym (was TRAINER_SANTIAGO)
+#define TRAINER_KOK_WAI                     169  // Senoko Gym (was TRAINER_GILBERT)
 #define TRAINER_FRANKLIN                    170  // FREE
 #define TRAINER_KEVIN                       171  // FREE
 #define TRAINER_JACK                        172  // FREE

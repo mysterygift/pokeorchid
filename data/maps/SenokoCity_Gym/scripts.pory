@@ -1,18 +1,145 @@
-mapscripts SenokoCity_Gym_MapScripts {}
+// Senoko City Gym: Mo's control hall, a model of Tosa you walk in. Share out the power to open the way to him.
+// The board is in src/senoko_gym.c. Layout, proof, tileset and map.json: dev_scripts/senoko_gym (README.md, install.py).
+
+// src/senoko_gym.c has the same numbers
+const SWITCH_NO_POWER = 0
+const SWITCH_LIGHT = 1
+const SWITCH_CUT = 2
+const SWITCH_ALL_LIT = 3
+const BOARD_AT_START = 0
+const BOARD_CHANGED = 1
+const BOARD_ALL_LIT = 2
+
+mapscripts SenokoCity_Gym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: SenokoCity_Gym_OnTransition
+    MAP_SCRIPT_ON_LOAD: SenokoCity_Gym_OnLoad
+}
+
+script SenokoCity_Gym_OnTransition {
+    callnative(SenokoGym_Init)
+    end
+}
+
+script SenokoCity_Gym_OnLoad {
+    callnative(SenokoGym_Paint)
+    end
+}
+
+// ------------------------------------------------------------------ switches and turbines
+
+script SenokoCity_Gym_EventScript_Switch {
+    lockall
+    callnative(SenokoGym_ReadSwitch)
+    switch (var(VAR_RESULT)) {
+        case SWITCH_ALL_LIT:
+            msgbox(format("{STR_VAR_1} has all the power it needs."))
+            releaseall
+            end
+        case SWITCH_NO_POWER:
+            playse(SE_FAILURE)
+            msgbox("{STR_VAR_1}: {STR_VAR_2} MW. Spare: {STR_VAR_3} MW.\nNot enough power!")
+            releaseall
+            end
+        case SWITCH_LIGHT:
+            msgbox("{STR_VAR_1}: {STR_VAR_2} MW. Spare: {STR_VAR_3} MW.\nSwitch the power on?", MSGBOX_YESNO)
+        case SWITCH_CUT:
+            msgbox("{STR_VAR_1}: {STR_VAR_2} MW. Spare: {STR_VAR_3} MW.\nCut the power?", MSGBOX_YESNO)
+    }
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        playse(SE_SWITCH)
+        delay(8)
+        special(SpawnCameraObject)
+        applymovement(LOCALID_CAMERA, gSenokoGym_CameraThere)
+        waitmovement(0)
+        delay(12)
+        callnative(SenokoGym_Flip)
+        call(SenokoCity_Gym_EventScript_Flicker)
+        delay(34)
+        applymovement(LOCALID_CAMERA, gSenokoGym_CameraBack)
+        waitmovement(0)
+        special(RemoveCameraObject)
+    }
+    releaseall
+    end
+}
+
+// from the board as it was to the board as it is
+script SenokoCity_Gym_EventScript_Flicker {
+    playse(SE_TRUCK_DOOR)
+    setvar(VAR_0x8005, TRUE)
+    callnative(SenokoGym_Flicker)
+    delay(4)
+    setvar(VAR_0x8005, FALSE)
+    callnative(SenokoGym_Flicker)
+    delay(5)
+    setvar(VAR_0x8005, TRUE)
+    callnative(SenokoGym_Flicker)
+    delay(3)
+    setvar(VAR_0x8005, FALSE)
+    callnative(SenokoGym_Flicker)
+    delay(3)
+    setvar(VAR_0x8005, TRUE)
+    callnative(SenokoGym_Flicker)
+    callnative(SenokoGym_ShowPeople)
+    return
+}
+
+script SenokoCity_Gym_EventScript_Turbine {
+    lockall
+    callnative(SenokoGym_StartTurbine)
+    if (var(VAR_RESULT) == TRUE) {
+        playse(SE_SWITCH)
+        msgbox(format("The turbine starts to turn.\n1 MW more for the grid!"))
+    } else {
+        msgbox(format("The turbine is turning. It adds 1 MW to the grid."))
+    }
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ Mo
 
 script SenokoCity_Gym_EventScript_Leader {
     trainerbattle_single(TRAINER_LEADER_MO, SenokoCity_Gym_Text_Intro, SenokoCity_Gym_Text_Defeat, SenokoCity_Gym_EventScript_Defeated, NO_MUSIC)
-    msgbox(SenokoCity_Gym_Text_Post, MSGBOX_AUTOCLOSE)
+    lock
+    faceplayer
+    msgbox(SenokoCity_Gym_Text_Post)
+    callnative(SenokoGym_ReadBoard)
+    if (var(VAR_RESULT) != BOARD_ALL_LIT) {
+        closemessage
+        call(SenokoCity_Gym_EventScript_LightAll)
+    }
+    release
+    end
 }
 
 script SenokoCity_Gym_EventScript_Defeated {
     setflag(FLAG_BADGE05_GET)
-    msgbox(format("{PLAYER} received the Mo Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
+    settrainerflag(TRAINER_NIZAM)
+    settrainerflag(TRAINER_HUI_MIN)
+    settrainerflag(TRAINER_VELU)
+    settrainerflag(TRAINER_DANIAL)
+    settrainerflag(TRAINER_KOK_WAI)
+    playfanfare(MUS_OBTAIN_BADGE)
+    message(format("{PLAYER} received the Mo Gym Badge!"))
+    waitfanfare
+    waitmessage
+    msgbox(format("With that Badge, your Pokémon can use Surf outside of battle.\pAnd nobody walks home in the dark from my Gym. All generators online!"))
+    closemessage
+    call(SenokoCity_Gym_EventScript_LightAll)
+    msgbox(SenokoCity_Gym_Text_Post)
     release
+    end
 }
 
-script SenokoCity_Gym_EventScript_Guide {
-    msgbox(format("Hey, Challenger! This is the Gym of Mo, who uses Electric-type Pokémon.\pThe Gym's still being fitted out. For now it's just you, Mo and this empty hall!"), MSGBOX_NPC)
+script SenokoCity_Gym_EventScript_LightAll {
+    playse(SE_SWITCH)
+    delay(20)
+    callnative(SenokoGym_LightAll)
+    call(SenokoCity_Gym_EventScript_Flicker)
+    delay(40)
+    return
 }
 
 text SenokoCity_Gym_Text_Intro {
@@ -25,4 +152,112 @@ text SenokoCity_Gym_Text_Defeat {
 
 text SenokoCity_Gym_Text_Post {
     format("Every turbine on the hill turns a little faster when a good battle's going on.")
+}
+
+// ------------------------------------------------------------------ the Guide
+
+script SenokoCity_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    callnative(SenokoGym_ReadBoard)
+    switch (var(VAR_RESULT)) {
+        case BOARD_AT_START:
+            if (flag(FLAG_BADGE05_GET)) {
+                msgbox(format("Same board, same 6 MW. Mo's waiting at the far end!"))
+            } else {
+                msgbox(format("Hey, Challenger! Mo, who uses Electric-type Pokémon, runs the National Grid. This floor is a model of Tosa, and it's short of power.\pYou can only walk where the lights are on. Each switch feeds another town, and the gate on a road opens when the towns at both ends have power.\pThe turbines at sea make 6 MW. Every town you light uses some of it, so you'll have to cut one to light another. A switch always tells you how much is spare.\pThere's a turbine in Timah and one in Telok. Start them, and that's 1 MW more from each.\pIn a muddle? Come back and I'll reset the board. Ground moves hit Electric types hard, but mind Mo's Rotom!"))
+            }
+        case BOARD_CHANGED:
+            msgbox(format("In a muddle? I can put the board back as it was when you came in. Shall I?"), MSGBOX_YESNO)
+            goto(SenokoCity_Gym_EventScript_Reset)
+        case BOARD_ALL_LIT:
+            msgbox(format("That's the fifth Badge, and the whole of Tosa's lit up!\pWant another go at the board? I can switch everything off again. Shall I?"), MSGBOX_YESNO)
+            goto(SenokoCity_Gym_EventScript_Reset)
+    }
+    release
+    end
+}
+
+script SenokoCity_Gym_EventScript_Reset {
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        playse(SE_SWITCH)
+        callnative(SenokoGym_Reset)
+        delay(30)
+        msgbox(format("There. Only Tosa Port has power now."))
+    }
+    release
+    end
+}
+
+// ------------------------------------------------------------------ Trainers
+
+script SenokoCity_Gym_EventScript_Nizam {
+    trainerbattle_single(TRAINER_NIZAM, SenokoCity_Gym_Text_NizamIntro, SenokoCity_Gym_Text_NizamDefeat)
+    msgbox(format("Moongrove uses 2 MW. Once you're past it, ask yourself if you still need it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SenokoCity_Gym_Text_NizamIntro {
+    format("The lights are on in Moongrove! Now I can see who I'm battling!")
+}
+
+text SenokoCity_Gym_Text_NizamDefeat {
+    format("Lights out for me.")
+}
+
+script SenokoCity_Gym_EventScript_HuiMin {
+    trainerbattle_single(TRAINER_HUI_MIN, SenokoCity_Gym_Text_HuiMinIntro, SenokoCity_Gym_Text_HuiMinDefeat)
+    msgbox(format("Did you start the turbine? Once it's turning it never stops, even if Timah goes dark again."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SenokoCity_Gym_Text_HuiMinIntro {
+    format("I was having a picnic under the turbine when the power went. My Pokémon are fully charged, though!")
+}
+
+text SenokoCity_Gym_Text_HuiMinDefeat {
+    format("And now they're flat.")
+}
+
+script SenokoCity_Gym_EventScript_Velu {
+    trainerbattle_single(TRAINER_VELU, SenokoCity_Gym_Text_VeluIntro, SenokoCity_Gym_Text_VeluDefeat)
+    msgbox(format("Everybody tries the switch to Pinestamp. Go and look at what it costs you."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SenokoCity_Gym_Text_VeluIntro {
+    format("You put my crane back on? Then I owe you something. How about a battle?")
+}
+
+text SenokoCity_Gym_Text_VeluDefeat {
+    format("That's me unloaded.")
+}
+
+script SenokoCity_Gym_EventScript_Danial {
+    trainerbattle_single(TRAINER_DANIAL, SenokoCity_Gym_Text_DanialIntro, SenokoCity_Gym_Text_DanialDefeat)
+    msgbox(format("The switch over there lights Senoko. But lighting it and getting there are two different things."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SenokoCity_Gym_Text_DanialIntro {
+    format("My amp's working again! You can be my first audience!")
+}
+
+text SenokoCity_Gym_Text_DanialDefeat {
+    format("No encore, then.")
+}
+
+script SenokoCity_Gym_EventScript_KokWai {
+    trainerbattle_single(TRAINER_KOK_WAI, SenokoCity_Gym_Text_KokWaiIntro, SenokoCity_Gym_Text_KokWaiDefeat)
+    msgbox(format("Eight megawatts for a whole region, and you made it work. I'll put that in my report."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SenokoCity_Gym_Text_KokWaiIntro {
+    format("I check the National Grid's bills, and yours is adding up fast. Let's settle it!")
+}
+
+text SenokoCity_Gym_Text_KokWaiDefeat {
+    format("Paid in full.")
 }

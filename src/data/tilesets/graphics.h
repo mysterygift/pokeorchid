@@ -3950,3 +3950,45 @@ const u16 gTilesetPalettes_KantuPeak[][16] =
     INCGFX_U16("data/tilesets/secondary/kantu_peak/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/kantu_peak/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_SenokoGym[] = INCGFX_U32("data/tilesets/secondary/senoko_gym/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_SenokoGym[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/senoko_gym/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_WindPowerPlant[] = INCGFX_U32("data/tilesets/secondary/wind_power_plant/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_WindPowerPlant[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wind_power_plant/palettes/15.pal", ".gbapal"),
+};

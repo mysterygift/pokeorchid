@@ -891,6 +891,61 @@ void InitTilesetAnim_SootopolisGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_SootopolisGym;
 }
 
+static const u16 sSenokoGymBlades0[] = INCGFX_U16("data/tilesets/secondary/senoko_gym/anim/blades/0.png", ".4bpp");
+static const u16 sSenokoGymBlades1[] = INCGFX_U16("data/tilesets/secondary/senoko_gym/anim/blades/1.png", ".4bpp");
+static const u16 sSenokoGymBlades2[] = INCGFX_U16("data/tilesets/secondary/senoko_gym/anim/blades/2.png", ".4bpp");
+static const u16 sSenokoGymBlades3[] = INCGFX_U16("data/tilesets/secondary/senoko_gym/anim/blades/3.png", ".4bpp");
+static const u16 *const sSenokoGymBlades[] = {sSenokoGymBlades0, sSenokoGymBlades1, sSenokoGymBlades2, sSenokoGymBlades3};
+static void TilesetAnim_SenokoGym(u16 timer)
+{
+    if (timer % 8 == 0)
+        AppendTilesetAnimToBuffer(sSenokoGymBlades[timer / 8 % 4], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(sSenokoGymBlades0));
+}
+
+void InitTilesetAnim_SenokoGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_SenokoGym;
+}
+
+// Wind turbines: dev_scripts/power_plant_tileset/install.py. The sizes load on different frames, clear of General's animations.
+static const u16 sWindTurbineSmall0[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/small/0.png", ".4bpp");
+static const u16 sWindTurbineSmall1[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/small/1.png", ".4bpp");
+static const u16 sWindTurbineSmall2[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/small/2.png", ".4bpp");
+static const u16 sWindTurbineSmall3[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/small/3.png", ".4bpp");
+static const u16 *const sWindTurbineSmall[] = {sWindTurbineSmall0, sWindTurbineSmall1, sWindTurbineSmall2, sWindTurbineSmall3};
+static const u16 sWindTurbineMedium0[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/medium/0.png", ".4bpp");
+static const u16 sWindTurbineMedium1[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/medium/1.png", ".4bpp");
+static const u16 sWindTurbineMedium2[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/medium/2.png", ".4bpp");
+static const u16 sWindTurbineMedium3[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/medium/3.png", ".4bpp");
+static const u16 *const sWindTurbineMedium[] = {sWindTurbineMedium0, sWindTurbineMedium1, sWindTurbineMedium2, sWindTurbineMedium3};
+static const u16 sWindTurbineBig0[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/big/0.png", ".4bpp");
+static const u16 sWindTurbineBig1[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/big/1.png", ".4bpp");
+static const u16 sWindTurbineBig2[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/big/2.png", ".4bpp");
+static const u16 sWindTurbineBig3[] = INCGFX_U16("data/tilesets/secondary/wind_power_plant/anim/big/3.png", ".4bpp");
+static const u16 *const sWindTurbineBig[] = {sWindTurbineBig0, sWindTurbineBig1, sWindTurbineBig2, sWindTurbineBig3};
+
+static void TilesetAnim_WindPowerPlant(u16 timer)
+{
+    u32 frame = timer / 8 % 4;
+
+    if (timer % 8 == 6)
+    {
+        AppendTilesetAnimToBuffer(sWindTurbineSmall[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(sWindTurbineSmall0));
+        AppendTilesetAnimToBuffer(sWindTurbineMedium[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 67)), sizeof(sWindTurbineMedium0));
+    }
+    if (timer % 8 == 7)
+        AppendTilesetAnimToBuffer(sWindTurbineBig[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 144)), sizeof(sWindTurbineBig0));
+}
+
+void InitTilesetAnim_WindPowerPlant(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_WindPowerPlant;
+}
+
 void InitTilesetAnim_TimahGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

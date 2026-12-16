@@ -1,0 +1,30 @@
+size 5 5 start 22 goal 2
+reel 15 14
+reel 9 16
+sock 18
+sock 11
+sock 21
+edge 12 13 1
+edge 9 14 2
+edge 6 11 0
+edge 8 9 0
+edge 20 21 1
+edge 22 23 0
+edge 8 13 0
+edge 7 12 0
+edge 18 23 0
+edge 6 7 0
+edge 15 20 0
+edge 21 22 0
+edge 10 11 0
+edge 13 18 2
+edge 16 17 0
+edge 18 19 0
+edge 16 21 0
+edge 14 19 2
+edge 23 24 0
+edge 15 16 0
+edge 7 8 0
+edge 5 10 0
+edge 10 15 0
+edge 2 7 4
