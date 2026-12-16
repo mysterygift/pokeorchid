@@ -1,0 +1,5 @@
+mapscripts CorralCity_House4_MapScripts {}
+
+script CorralCity_House4_EventScript_Npc1 {
+    msgbox(format("This was the Night Safari's lodge. I still find Hoothoot feathers behind the stove."), MSGBOX_NPC)
+}

@@ -25,15 +25,11 @@ script PoketopiaPark_EventScript_Sign_Garden {
 }
 
 script PoketopiaPark_EventScript_Sign_Gateway {
-    msgbox("POKéTOPIA GATEWAY\nTrains to the rest of Tosa.$", MSGBOX_SIGN)
-}
-
-script PoketopiaPark_EventScript_Sign_Safari {
-    msgbox("NIGHT SAFARI LODGE\nTours after dark.$", MSGBOX_SIGN)
+    msgbox("WAY OUT\nAvenue to the coast road and trains.$", MSGBOX_SIGN)
 }
 
 script PoketopiaPark_EventScript_Guide {
-    msgbox(format("Welcome to the Battle Park! Every facility on Pokétopia is right here, so pick a door."), MSGBOX_NPC)
+    msgbox(format("Welcome to the Battle Park! Every attraction on Pokétopia is right here, so pick a ride."), MSGBOX_NPC)
 }
 
 script PoketopiaPark_EventScript_Fan {
@@ -41,5 +37,5 @@ script PoketopiaPark_EventScript_Fan {
 }
 
 script PoketopiaPark_EventScript_Lass {
-    msgbox(format("The Night Safari lodge only runs tours after dark. The Pokémon there are like nothing else in Tosa."), MSGBOX_NPC)
+    msgbox(format("We're off to the Night Safari after this. It's down at Pokétopia Gate, and it only starts after dark."), MSGBOX_NPC)
 }

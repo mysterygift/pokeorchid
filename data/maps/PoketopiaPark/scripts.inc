@@ -44,26 +44,20 @@ PoketopiaPark_EventScript_Sign_Gateway::
 	return
 
 
-PoketopiaPark_EventScript_Sign_Safari::
-# 32 "data/maps/PoketopiaPark/scripts.pory"
-	msgbox PoketopiaPark_EventScript_Sign_Safari_Text_0, MSGBOX_SIGN
-	return
-
-
 PoketopiaPark_EventScript_Guide::
-# 36 "data/maps/PoketopiaPark/scripts.pory"
+# 32 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Guide_Text_0, MSGBOX_NPC
 	return
 
 
 PoketopiaPark_EventScript_Fan::
-# 40 "data/maps/PoketopiaPark/scripts.pory"
+# 36 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Fan_Text_0, MSGBOX_NPC
 	return
 
 
 PoketopiaPark_EventScript_Lass::
-# 44 "data/maps/PoketopiaPark/scripts.pory"
+# 40 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Lass_Text_0, MSGBOX_NPC
 	return
 
@@ -94,26 +88,22 @@ PoketopiaPark_EventScript_Sign_Garden_Text_0:
 
 PoketopiaPark_EventScript_Sign_Gateway_Text_0:
 # 28 "data/maps/PoketopiaPark/scripts.pory"
-	.string "POKéTOPIA GATEWAY\nTrains to the rest of Tosa.$"
-
-PoketopiaPark_EventScript_Sign_Safari_Text_0:
-# 32 "data/maps/PoketopiaPark/scripts.pory"
-	.string "NIGHT SAFARI LODGE\nTours after dark.$"
+	.string "WAY OUT\nAvenue to the coast road and trains.$"
 
 PoketopiaPark_EventScript_Guide_Text_0:
-# 36 "data/maps/PoketopiaPark/scripts.pory"
+# 32 "data/maps/PoketopiaPark/scripts.pory"
 	.string "Welcome to the Battle Park! Every\n"
-	.string "facility on Pokétopia is right here, so\l"
-	.string "pick a door.$"
+	.string "attraction on Pokétopia is right here,\l"
+	.string "so pick a ride.$"
 
 PoketopiaPark_EventScript_Fan_Text_0:
-# 40 "data/maps/PoketopiaPark/scripts.pory"
+# 36 "data/maps/PoketopiaPark/scripts.pory"
 	.string "The Spire's guards change the battle on\n"
 	.string "every floor. Listen to what they tell\l"
 	.string "you!$"
 
 PoketopiaPark_EventScript_Lass_Text_0:
-# 44 "data/maps/PoketopiaPark/scripts.pory"
-	.string "The Night Safari lodge only runs tours\n"
-	.string "after dark. The Pokémon there are like\l"
-	.string "nothing else in Tosa.$"
+# 40 "data/maps/PoketopiaPark/scripts.pory"
+	.string "We're off to the Night Safari after\n"
+	.string "this. It's down at Pokétopia Gate, and\l"
+	.string "it only starts after dark.$"

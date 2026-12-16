@@ -333,7 +333,7 @@ def spread_map(cv, mcv, objs, d, cursor):
     font = "normal" if text_width(title) <= rx1 - rx0 - 31 else "narrow"
     pk = key if key in P.FAC else info["pict"]
     header_pill(cv, rx0 + 4, 12, rx1 - rx0 - 8, pk, LEATHER, title, font)
-    desc = info["desc"] if key != "market" else "Held off the island,\nat the food market\nin Bura City."
+    desc = info["desc"] if key != "market" else "Battle at the stalls\nand keep the hungry\ncustomers happy."
     for i, s in enumerate(desc.split("\n")):
         draw_text(cv, rx0 + 7, 30 + i * 13, s, INK, PAPER_SHADE, font="narrow")
     if key in P.FAC:

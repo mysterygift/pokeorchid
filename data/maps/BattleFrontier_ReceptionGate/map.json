@@ -1,15 +1,15 @@
 {
   "id": "MAP_BATTLE_FRONTIER_RECEPTION_GATE",
   "name": "BattleFrontier_ReceptionGate",
-  "layout": "LAYOUT_BATTLE_FRONTIER_RECEPTION_GATE",
-  "music": "MUS_B_TOWER_RS",
+  "layout": "LAYOUT_GATEWAY_NORTH_SOUTH",
+  "music": "MUS_GATE",
   "region_map_section": "MAPSEC_BATTLE_FRONTIER",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
-  "allow_cycling": false,
+  "allow_cycling": true,
   "allow_escaping": false,
-  "allow_running": false,
+  "allow_running": true,
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
@@ -17,12 +17,12 @@
     {
       "local_id": "LOCALID_FRONTIER_RECEPTION_ATTENDANT",
       "graphics_id": "OBJ_EVENT_GFX_TEALA",
-      "x": 3,
-      "y": 11,
-      "elevation": 0,
+      "x": 1,
+      "y": 5,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BattleFrontier_ReceptionGate_EventScript_Attendant",
@@ -32,15 +32,15 @@
   "warp_events": [
     {
       "x": 4,
-      "y": 13,
-      "elevation": 0,
-      "dest_map": "MAP_POKETOPIA_GATE",
-      "dest_warp_id": "4"
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_POKETOPIA_COAST_ROAD",
+      "dest_warp_id": "0"
     },
     {
       "x": 4,
       "y": 1,
-      "elevation": 0,
+      "elevation": 3,
       "dest_map": "MAP_POKETOPIA_PARK",
       "dest_warp_id": "7"
     }

@@ -250,7 +250,7 @@ static const struct PassNodeInfo sPassNodeInfo[PASS_NODE_COUNT] = // ORDER
     {COMPOUND_STRING("NIGHT SAFARI"), COMPOUND_STRING("Spot Pokémon that\nonly come out after\ndark."), PART_PICT_MOON, -1, PASS_PLACE_SAFARI},
     {COMPOUND_STRING("CORRAL CITY"), COMPOUND_STRING("Beach city and home\nof Marina's Gym.\nPokémon Center here."), PART_PICT_CITY, -1, PASS_PLACE_CORRAL},
     {COMPOUND_STRING("CORRAL MARINA"), COMPOUND_STRING("Boats to the small\nislands off the coast."), PART_PICT_ANCHOR, -1, PASS_PLACE_MARINA},
-    {COMPOUND_STRING("BATTLE MARKET"), COMPOUND_STRING("Held off the island,\nat the food market\nin Bura City."), PART_PICT_MARKET, 3, PASS_PLACE_NONE}, // market
+    {COMPOUND_STRING("BATTLE MARKET"), COMPOUND_STRING("Battle at the stalls\nand keep the hungry\ncustomers happy."), PART_PICT_MARKET, 3, PASS_PLACE_NONE}, // market
 };
 
 #endif // GUARD_DATA_POKETOPIA_PASS_H

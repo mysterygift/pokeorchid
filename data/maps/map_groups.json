@@ -533,7 +533,9 @@
     "BattleGarden_Field",
     "BattleGarden_Court",
     "BattleMarket_Floor",
-    "PoketopiaPark"
+    "PoketopiaPark",
+    "PoketopiaCoastRoad",
+    "CorralCity_House4"
   ],
   "gMapGroup_NightSafari": [
     "NightSafari_Gate",

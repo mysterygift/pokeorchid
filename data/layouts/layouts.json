@@ -6529,7 +6529,7 @@
       "width": 32,
       "height": 30,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_PoketopiaCoast",
       "border_filepath": "data/layouts/PoketopiaGate/border.bin",
       "blockdata_filepath": "data/layouts/PoketopiaGate/map.bin",
       "layout_version": "emerald"
@@ -8042,6 +8042,17 @@
       "secondary_tileset": "gTileset_PinestampRanch",
       "border_filepath": "data/layouts/PinestampRanch_Paddock/border.bin",
       "blockdata_filepath": "data/layouts/PinestampRanch_Paddock/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POKETOPIA_COAST_ROAD",
+      "name": "PoketopiaCoastRoad_Layout",
+      "width": 40,
+      "height": 50,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PoketopiaCoast",
+      "border_filepath": "data/layouts/PoketopiaCoastRoad/border.bin",
+      "blockdata_filepath": "data/layouts/PoketopiaCoastRoad/map.bin",
       "layout_version": "emerald"
     }
   ]

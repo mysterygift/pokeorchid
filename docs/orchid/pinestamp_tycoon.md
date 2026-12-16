@@ -319,6 +319,8 @@ Pak's old manor in Battle Resort on Pokétopia, and the player's once they have 
 
 ### Battle Resort
 
+The town and how the island joins up are planned in `battle_resort.md`.
+
 **What makes the villa different from the cottage** (the owner's idea, 16 December 2026). The villa stands in **Battle Resort**, a small resort near the Battle Park. The player moving in attracts new people,
 who set up a **ribbon syndicate** and **Pokémon contests** there.
 
