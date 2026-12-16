@@ -39,13 +39,13 @@ EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame::
 # 20 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	lockall
 # 21 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1
+	applymovement LOCALID_HALL_OF_FAME_HARU, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1
 # 22 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	applymovement LOCALID_PLAYER, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame1
 # 23 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	waitmovement 0
 # 24 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_HALL_OF_FAME_HARU, Common_Movement_WalkInPlaceFasterRight
 # 25 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 # 26 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
@@ -55,7 +55,7 @@ EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame::
 # 28 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	closemessage
 # 29 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2
+	applymovement LOCALID_HALL_OF_FAME_HARU, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2
 # 30 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	applymovement LOCALID_PLAYER, EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2
 # 31 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
@@ -63,7 +63,7 @@ EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame::
 # 32 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	delay 20
 # 33 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_HALL_OF_FAME_HARU, Common_Movement_WalkInPlaceFasterRight
 # 34 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 # 35 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
@@ -73,7 +73,7 @@ EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame::
 # 37 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	closemessage
 # 38 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	applymovement LOCALID_HALL_OF_FAME_WALLACE, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_HALL_OF_FAME_HARU, Common_Movement_WalkInPlaceFasterUp
 # 39 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 # 40 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
@@ -103,7 +103,7 @@ EverGrandeCity_HallOfFame_EventScript_EnterHallOfFame::
 # 52 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 EverGrandeCity_HallOfFame_EventScript_GameClearMale::
 # 53 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	setrespawn HEAL_LOCATION_TOSA_PORT_MAYS_HOUSE
+	setrespawn HEAL_LOCATION_OLDALE_TOWN
 # 54 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	fadescreenspeed FADE_TO_BLACK, 24
 # 55 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
@@ -117,7 +117,7 @@ EverGrandeCity_HallOfFame_EventScript_GameClearMale::
 # 59 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 EverGrandeCity_HallOfFame_EventScript_GameClearFemale::
 # 60 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	setrespawn HEAL_LOCATION_TOSA_PORT_MAYS_HOUSE
+	setrespawn HEAL_LOCATION_OLDALE_TOWN
 # 61 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	fadescreenspeed FADE_TO_BLACK, 24
 # 62 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
@@ -160,31 +160,20 @@ EverGrandeCity_HallOfFame_Movement_WalkIntoHallOfFame2:
 	walk_up
 # 81 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 	step_end
-# 82 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
 
-# 83 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions:
+EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions::
 # 84 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "WALLACE: This room…\p"
-# 85 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "This is where we keep records of\n"
-# 86 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "POKéMON that prevailed through\l"
-# 87 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "harsh battles.\p"
-# 88 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "It is here that the LEAGUE CHAMPIONS\n"
-# 89 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "are honored.$"
-# 90 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
+	.string "Haru: This is the Hall of Fame. Every\n"
+	.string "Champion of the Tosa region is\l"
+	.string "remembered here, along with the\l"
+	.string "Pokémon who stood beside them.\p"
+	.string "It's very quiet, isn't it? I talked to\n"
+	.string "myself the whole way through when it\l"
+	.string "was my turn.$"
 
-# 91 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames:
-# 92 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "WALLACE: Come on, let's record your\n"
-# 93 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "name as a TRAINER who triumphed over\l"
-# 94 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "the POKéMON LEAGUE, and the names of\l"
-# 95 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
-	.string "the partners who battled with you.$"
+EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames::
+# 88 "data/maps/EverGrandeCity_HallOfFame/scripts.pory"
+	.string "Haru: Let's record your name,\n"
+	.string "{PLAYER}, and the names of the\l"
+	.string "partners who battled with you. Nobody\l"
+	.string "can ever take this away from you.$"

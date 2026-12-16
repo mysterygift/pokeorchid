@@ -5136,14 +5136,14 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Body Press
 - Solar Beam
 
-SPECIES_DRIFBLIM_DELTA @ Sitrus Berry
+Talonflame @ Sitrus Berry
 Level: 51
-Ability: Unburden
+Ability: Gale Wings
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Air Slash
-- Flamethrower
-- Will-O-Wisp
-- Thunderbolt
+- Brave Bird
+- Flare Blitz
+- U-turn
+- Roost
 
 Arcanine
 Level: 52
@@ -5154,14 +5154,14 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Wild Charge
 - Play Rough
 
-SPECIES_MILOTIC_DELTA
+Ninetales
 Level: 52
-Ability: Marvel Scale
+Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Heat Wave
-- Ice Beam
-- Recover
-- Scald
+- Nasty Plot
+- Flamethrower
+- Solar Beam
+- Extrasensory
 
 Volcarona @ Charcoal
 Level: 54
@@ -5266,14 +5266,14 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Focus Energy
 
-Haxorus
+Goodra
 Level: 54
-Ability: Mold Breaker
+Ability: Sap Sipper
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Claw
-- Earthquake
-- Poison Jab
-- Dragon Dance
+- Dragon Pulse
+- Muddy Water
+- Flamethrower
+- Thunderbolt
 
 Dragapult @ Sitrus Berry
 Level: 56
@@ -6780,64 +6780,70 @@ Electrike
 Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_WALLACE ===
-Name: Wallace
+=== TRAINER_HARU_CHAMPION ===
+Name: Haru
 Class: Champion
-Pic: Champion Wallace
+Pic: Wally
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 Mugshot: Yellow
 
-Wailord
-Level: 57
+Torpesquid
+Level: 56
+Ability: Reckless
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Spout
-- Double Edge
-- Blizzard
+- Liquidation
+- Close Combat
+- Aqua Jet
+- Bulk Up
 
-Tentacruel
-Level: 55
+Gengar
+Level: 56
+Ability: Cursed Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Toxic
-- Hydro Pump
+- Shadow Ball
 - Sludge Bomb
-- Ice Beam
+- Thunderbolt
+- Hypnosis
 
-Ludicolo
+Typhlosion
 Level: 56
+Ability: Blaze
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Surf
-- Leech Seed
-- Double Team
+- Eruption
+- Flamethrower
+- Focus Blast
+- Extrasensory
 
-Whiscash
-Level: 56
+Togekiss
+Level: 57
+Ability: Serene Grace
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Dazzling Gleam
+- Aura Sphere
+- Roost
+
+Metagross
+Level: 57
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
 - Earthquake
-- Surf
-- Amnesia
-- Hyper Beam
+- Bullet Punch
 
-Gyarados
-Level: 56
+Haxorus (M) @ Sitrus Berry
+Level: 59
+Ability: Mold Breaker
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
+- Dragon Claw
 - Earthquake
-- Hyper Beam
-- Surf
-
-Milotic @ Sitrus Berry
-Level: 58
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Recover
-- Surf
-- Ice Beam
-- Toxic
+- Crunch
 
 === TRAINER_ANDREW ===
 Name: Andrew

@@ -353,6 +353,12 @@
       "y": 36,
       "respawn_map": "MAP_HOLON_VILLAGE_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_HOLON_VILLAGE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_TELOK_TOWN_PALM_LABS",
+      "map": "MAP_OLDALE_TOWN",
+      "x": 31,
+      "y": 7
     }
   ]
 }

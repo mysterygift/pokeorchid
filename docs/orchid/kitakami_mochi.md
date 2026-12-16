@@ -214,11 +214,16 @@ installed by `dev_scripts/league_town/install.py`. **Don't run it again after ed
 | Room | Name | Type | Levels | Team | Placeholder sprites |
 |---|---|---|---|---|---|
 | 1 | **Siya** | Ghost | 50–53 | Sableye, Trevenant, Golurk, Chandelure, Dusknoir | Sage Leader (the owner's choice of sprite) |
-| 2 | **Fue** | Fire | 51–54 | Torkoal, Delta Drifblim, Arcanine, Delta Milotic, Volcarona | Flannery |
-| 3 | **Stern** | Steel | 52–55 | Skarmory, Dhelmise, Delta Kingler, Delta Gyarados, Mawlusc | Drake |
-| 4 | **Mawray** | Dragon | 53–56 | Altaria, Dragalge, Kingdra, Haxorus, Dragapult | Glacia |
+| 2 | **Fue** | Fire | 51–54 | Torkoal, Talonflame, Arcanine, Ninetales, Volcarona. No Deltas, by the owner's choice | Flannery |
+| 3 | **Stern** | Steel | 52–55 | Skarmory, Dhelmise, Delta Kingler, Delta Gyarados, Mawlusc. The only one of the five with Holon's Deltas | Drake |
+| 4 | **Mawray** | Dragon | 53–56 | Altaria, Dragalge, Kingdra, Goodra, Dragapult | Glacia |
+| Last | **Haru**, the Champion | Mixed | 56–59 | Torpesquid, Gengar, Typhlosion, Togekiss, Metagross, Haxorus | Wally, as elsewhere in the game |
 
-Types, teams and words are first drafts. **The Champion is still Hoenn's Wallace** (Lv 55 to 58), and his words still mention Hoenn.
+The Elite Four's types come from `TODO.md`; teams and words are first drafts. **Haru is the Champion** (the owner, 16 December 2026), which replaces the note in `TODO.md` that he wasn't. Haxorus is the Axew
+from Tosa Port Station, and Torpesquid is from the Cold Storage. Hoenn's rival and Professor Birch no longer walk in after the last battle.
+
+**After the Hall of Fame,** Continue puts the player outside Professor Palm's lab in Telok Town (`HEAL_LOCATION_TELOK_TOWN_PALM_LABS`, set in `src/post_battle_event_funcs.c`). A blackout before the next
+heal goes to Telok's Pokémon Centre.
 
 **The flag** is `FLAG_SYS_GAME_CLEAR`, which the voyages and the Orchard Avenue nursery also use. The debug menu can switch it on (Flags & Vars, “Toggle Game clear”).
 
@@ -339,13 +344,14 @@ By the owner, 16 December 2026:
 4. She's **secretly on Pecharunt's trail**, and tells the truth once the player is Champion.
 5. "The top of the falls" is the **Aquifer** above the rice terraces, at the foot of the rock. It isn't Kantu Falls.
 6. Part 2 needs **the Champion's title and all four terraces.**
-7. **Open the League.** Tosa's own Elite Four stand in it with placeholder sprites; the Champion comes later.
+7. **Open the League.** Tosa's own Elite Four stand in it with placeholder sprites, and Haru is the Champion.
 
 Drafts to tune: levels, moves, 1 in 2 to meet one, mochi a terrace, the stall's exact place, and all the words.
 
 ## Left for later
 
-- **Tosa's Champion,** who has no name yet, and the Elite Four's own sprites.
+- **Sprites of their own** for the Elite Four and Haru.
+- **Haru's surprise battle at the end of Challenger's Trail,** from `TODO.md`. It isn't built, and it needs a rethink now that he's the Champion.
 - **Nobody gives the player Waterfall.** Surf and Dive can be had, but HM07 can't, so Kantu Peak can't be reached without the debug menu. This plan no longer needs it.
 - **Carmine as a Trainer.** A battle with her after Pecharunt would suit her. It needs a battle sprite and a team.
 - **Kieran,** who'd want to see for himself.

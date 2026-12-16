@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 FG, DIM, HEAD, BG, CARD = (238, 238, 244), (160, 160, 176), (255, 214, 120), (32, 33, 44), (46, 48, 62)
 WHO = [("SIYA", "Ghost", "sage_leader", "sage_leader"), ("FUE", "Fire", "leader_flannery", "gym_leaders/flannery"),
        ("STERN", "Steel", "elite_four_drake", "elite_four/drake"), ("MAWRAY", "Dragon", "elite_four_glacia", "elite_four/glacia"),
-       ("WALLACE", "Water", "champion_wallace", "wallace")]
+       ("HARU_CHAMPION", "Mixed", "wally", "wally")]
 
 
 def font(n):
@@ -44,7 +44,7 @@ def team(t):
     out = []
     for m in b[1:]:
         r = m.strip().split("\n")
-        sp, _, item = r[0].partition(" @ ")
+        sp, _, item = r[0].replace(" (M)", "").partition(" @ ")
         out.append((sp, item, next(x[7:] for x in r if x.startswith("Level")), [x[2:] for x in r if x.startswith("- ")]))
     return out
 
@@ -56,8 +56,8 @@ def main(out):
     for i, (t, ty, pic, ow) in enumerate(WHO):
         y = 70 + i * R
         d.rectangle((14, y, W - 14, y + R - 12), fill=CARD)
-        d.text((28, y + 10), t.title(), fill=HEAD, font=font(26))
-        d.text((28, y + 40), ("Champion (Hoenn's, for now)" if t == "WALLACE" else "Room %d, %s" % (i + 1, ty)), fill=DIM, font=font(16))
+        d.text((28, y + 10), t.split("_")[0].title(), fill=HEAD, font=font(26))
+        d.text((28, y + 40), ("Champion, mixed" if i == 4 else "Room %d, %s" % (i + 1, ty)), fill=DIM, font=font(16))
         p = keyed(Image.open(ROOT + "/graphics/trainers/front_pics/%s.png" % pic)).crop((0, 0, 64, 64)).resize((192, 192), 0)
         im.paste(p, (20, y + 56), p)
         o = keyed(Image.open(ROOT + "/graphics/object_events/pics/people/%s.png" % ow))

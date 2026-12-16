@@ -36,10 +36,8 @@ int GameClear(void)
 
     SetContinueGameWarpStatus();
 
-    if (gSaveBlock2Ptr->playerGender == MALE)
-        SetContinueGameWarpToHealLocation(HEAL_LOCATION_TOSA_PORT_MAYS_HOUSE);
-    else
-        SetContinueGameWarpToHealLocation(HEAL_LOCATION_TOSA_PORT_MAYS_HOUSE);
+    // A new Champion continues outside Professor Palm's lab in Telok Town
+    SetContinueGameWarpToHealLocation(HEAL_LOCATION_TELOK_TOWN_PALM_LABS);
 
     ribbonGet = FALSE;
 

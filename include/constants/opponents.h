@@ -356,7 +356,7 @@
 #define TRAINER_WEE_KIAT                    332  // Changu Gym (was TRAINER_EDDIE)
 #define TRAINER_BOON_HUAT                   333  // Changu Gym (was TRAINER_ALLEN)
 #define TRAINER_TIMMY                       334  // FREE
-#define TRAINER_WALLACE                     335
+#define TRAINER_HARU_CHAMPION               335
 #define TRAINER_ANDREW                      336  // FREE
 #define TRAINER_IVAN                        337  // FREE
 #define TRAINER_CLAUDE                      338  // FREE

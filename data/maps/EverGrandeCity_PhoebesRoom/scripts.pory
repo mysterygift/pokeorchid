@@ -61,7 +61,7 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 `
 
 text EverGrandeCity_PhoebesRoom_Text_IntroSpeech {
-    format("You got past Siya? Then you must be warm already!\pI'm Fue of the Elite Four, and I train Fire-type Pokémon. Some of them are the Delta kind, so don't trust everything your Pokédex taught you.\pLet's find out which of us burns brighter!")
+    format("You got past Siya? Then you must be warm already!\pI'm Fue of the Elite Four, and I train Fire-type Pokémon. They've been looking forward to this all morning, and so have I.\pLet's find out which of us burns brighter!")
 }
 
 text EverGrandeCity_PhoebesRoom_Text_Defeat {

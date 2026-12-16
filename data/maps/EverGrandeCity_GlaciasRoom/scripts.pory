@@ -61,7 +61,7 @@ EverGrandeCity_GlaciasRoom_EventScript_Defeated::
 `
 
 text EverGrandeCity_GlaciasRoom_Text_IntroSpeech {
-    format("Welcome aboard. I am Captain Stern of the Elite Four.\pI sailed the seas for thirty years, and I learned that a crew is only as good as its ship. So I train Steel-type Pokémon.\pStorms have broken on us before now. Show me what sort of weather you are!")
+    format("Welcome aboard. I am Captain Stern of the Elite Four.\pI sailed the seas for thirty years, and I learned that a crew is only as good as its ship. So I train Steel-type Pokémon.\pSome of this crew came aboard at Holon, where the sea does strange things to Pokémon. You won't have met anything like them in other waters.\pStorms have broken on us before now. Show me what sort of weather you are!")
 }
 
 text EverGrandeCity_GlaciasRoom_Text_Defeat {
