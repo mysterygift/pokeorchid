@@ -1,0 +1,4 @@
+__pycache__/
+yard
+# recordings, 5-12 MB each: make them again with prototype/record.py and gif.sh
+mockups/*.gif
