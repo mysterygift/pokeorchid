@@ -1799,6 +1799,8 @@
 #define FLAG_TEMP_HIDE_FOLLOWER                 FLAG_TEMP_E
 #define FLAG_MOONGROVE_GYM_IN_BOAT              FLAG_TEMP_5 // Orchid: hides the moored rowboat while the player is in it
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
+#define FLAG_TEMP_PINESTAMP_HIDE_MARKET         FLAG_TEMP_6 // Orchid: hides the market's sellers and shoppers while it is shut
+#define FLAG_TEMP_PINESTAMP_MARKET_OPEN         FLAG_TEMP_7 // Orchid: the market is set up; also hides the resident who sells there
 
 // FRLG flags
 

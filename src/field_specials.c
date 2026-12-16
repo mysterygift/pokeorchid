@@ -5859,3 +5859,9 @@ void TextAutoScrollOff(void)
     gTextFlags.autoScroll = FALSE;
     gTextAutoScrollFrames = 0;
 }
+
+// WEEKDAY_* of the in-game clock
+u16 Script_GetDayOfWeek(void)
+{
+    return GetDayOfWeek();
+}

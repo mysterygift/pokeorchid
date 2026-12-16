@@ -252,7 +252,7 @@ def allotments(t):
     shaded("Barn", solid.barn(), lambda x, y: OVER if y == 0 else SOLID, "barn")
     for n, a in (("Tool shed", solid.tool_shed()), ("Greenhouse", solid.greenhouse())):
         shaded(n, a, lambda x, y: OVER if y == 0 else SOLID, n.lower())
-    shaded("Scarecrow", F.scarecrow(), last(1, SOLID), "scarecrow"), shaded("Scarecrow, pumpkin head", F.scarecrow("pumpkin"), last(1, SOLID), "scarecrow")
+    shaded("Scarecrow", F.scarecrow(), last(1, SOLID), "scarecrow"), shaded("Scarecrow, pumpkin head", F.scarecrow("pumpkin"), last(1, SOLID), "scarecrow, pumpkin head")
     for k, w in (("straw", False), ("pumpkin", False)):                     # in a bed: on the walk between the rows
         a = F.scarecrow(k); bt = Art(16, 32).blit(F.plot(w)).blit(F.trodden(), 0, 16)
         t.add("Scarecrow on soil, " + k, a, lambda x, y: (NORMAL, 1, 0) if y == 0 else SOLID, bottom=bt)
