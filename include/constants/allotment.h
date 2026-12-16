@@ -20,7 +20,7 @@
 #define ALLOTMENT_GOOD_WHEAT         6
 #define ALLOTMENT_GOOD_SWEETCORN     7
 #define ALLOTMENT_GOOD_TOMATOES      8
-#define ALLOTMENT_GOOD_AUBERGINES    9
+#define ALLOTMENT_GOOD_EGGANT_BERRIES 9
 #define ALLOTMENT_CROP_COUNT        10 // ALLOTMENT_GOOD_NONE included
 #define ALLOTMENT_GOOD_STRAW        10
 #define ALLOTMENT_GOOD_VEG_BOX      11
@@ -59,7 +59,8 @@
 #define ALLOTMENT_BUYER_MERCHANT      5 // the seed merchant: any day, anything, half price
 #define ALLOTMENT_BUYER_TYCOON        6 // Grand Table, from a player who's signed its contract: crops only, and so many of each
 #define ALLOTMENT_BUYER_KITCHEN       7 // the Grand Juran Hotel's, once the tycoon's gone: anything you can eat, and a few goods in all each market
-#define ALLOTMENT_BUYER_COUNT        8
+#define ALLOTMENT_BUYER_PITCH         8 // the shoppers at the player's own stall, once the tycoon's gone: anything, for the best price any of the stalls pays
+#define ALLOTMENT_BUYER_COUNT        9
 
 #define ALLOTMENT_SELL_EVERYTHING   64 // in the list of goods to sell
 
@@ -106,33 +107,20 @@
 
 #define ALLOTMENT_JOB_COUNT          4 // at once
 #define ALLOTMENT_JOB_MAX            5 // of one thing
-#define ALLOTMENT_TABLE_JOBS        64 // in the menu of recipes: what's being made
-#define ALLOTMENT_TABLE_MIX         65 // and putting things together to see what happens
 
 // Mixing
 #define ALLOTMENT_MIX_MAX            3 // things at once, the same or different
-#define ALLOTMENT_MIX_ENOUGH        64 // in the list of goods: that's all of them
 
 // and where it could be made, if it's something new
 #define ALLOTMENT_MIX_NOWHERE        0
 #define ALLOTMENT_MIX_AT_A_STALL     1
 #define ALLOTMENT_MIX_AT_HOME        2
 
-// Allotment_Mix
+// Allotment_MixGoods
 #define ALLOTMENT_MIX_MISS           0
 #define ALLOTMENT_MIX_CLOSE          1 // the right things, but not the right number of each
 #define ALLOTMENT_MIX_KNOWN          2
 #define ALLOTMENT_MIX_LEARNT         3
-
-// Allotment_CheckRecipe
-#define ALLOTMENT_MAKE_READY         0
-#define ALLOTMENT_MAKE_MISSING       1 // not enough in the store
-#define ALLOTMENT_MAKE_BUSY          2 // four jobs are already going
-
-// Allotment_CollectJob
-#define ALLOTMENT_JOB_NOTHING        0
-#define ALLOTMENT_JOB_COLLECTED      1
-#define ALLOTMENT_JOB_NO_ROOM        2
 
 // Allotment_GetMarketNews
 #define ALLOTMENT_MARKET_TODAY       0
@@ -356,5 +344,59 @@
 #define ALLOTMENT_STEP_FAVOURS       4
 #define ALLOTMENT_STEP_READY         5
 #define ALLOTMENT_STEP_CO_OP         6 // it's all agreed
+
+// ---- The screens ----
+// Allotment_OpenScreen
+#define ALLOTMENT_SCREEN_STORE       0
+#define ALLOTMENT_SCREEN_MAKE        1 // anywhere: VAR_0x8006 = ALLOTMENT_MAKER_*
+#define ALLOTMENT_SCREEN_PITCH       2
+#define ALLOTMENT_SCREEN_SHOW        3
+
+// ---- The player's pitch, where the tycoon's stall was ----
+#define ALLOTMENT_PITCH_GOODS        3 // different ones on it at once
+
+#define ALLOTMENT_PRICE_LOW          0
+#define ALLOTMENT_PRICE_FAIR         1
+#define ALLOTMENT_PRICE_HIGH         2
+#define ALLOTMENT_PRICE_COUNT        3
+
+// Allotment_NextShopper: what they make of it
+#define ALLOTMENT_SHOPPER_NONE       0 // there's nobody left today, or nothing left to sell them
+#define ALLOTMENT_SHOPPER_BUYS       1
+#define ALLOTMENT_SHOPPER_HAGGLES    2
+#define ALLOTMENT_SHOPPER_LEAVES     3
+
+// Allotment_CheckPitch
+#define ALLOTMENT_PITCH_NONE         0 // it isn't the player's
+#define ALLOTMENT_PITCH_EMPTY        1 // nothing in the store to put on it
+#define ALLOTMENT_PITCH_DONE         2 // everybody's been, for today
+#define ALLOTMENT_PITCH_READY        3
+
+#define ALLOTMENT_SHOPPER_LINES      4 // ways of putting each thing they say
+
+// ---- The harvest festival ----
+// Allotment_GetFestival
+#define ALLOTMENT_FESTIVAL_NONE      0
+#define ALLOTMENT_FESTIVAL_STAKES    1 // the tycoon's gone, and all it needs is for the player to own a share of every stall
+#define ALLOTMENT_FESTIVAL_PLANNED   2
+#define ALLOTMENT_FESTIVAL_TODAY     3
+
+// The Harvest Show has one class each time
+#define ALLOTMENT_SHOW_GROWN         0
+#define ALLOTMENT_SHOW_COOKED        1
+#define ALLOTMENT_SHOW_JARS          2
+#define ALLOTMENT_SHOW_COUNT         3
+
+#define ALLOTMENT_ROSETTE_FIRST      0
+#define ALLOTMENT_ROSETTE_SECOND     1
+#define ALLOTMENT_ROSETTE_THIRD      2
+#define ALLOTMENT_ROSETTE_COUNT      3
+
+// Goldeen scooping: what a bowl's worth
+#define ALLOTMENT_SCOOP_PRICE        300
+#define ALLOTMENT_SCOOP_NOTHING      0
+#define ALLOTMENT_SCOOP_SMALL        1
+#define ALLOTMENT_SCOOP_GOOD         2
+#define ALLOTMENT_SCOOP_BEST         3 // one of the Goldeen
 
 #endif // GUARD_CONSTANTS_ALLOTMENT_H

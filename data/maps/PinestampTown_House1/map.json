@@ -26,7 +26,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PinestampTown_House1_EventScript_Npc1",
-      "flag": "0"
+      "flag": "FLAG_TEMP_PINESTAMP_FESTIVAL"
     }
   ],
   "warp_events": [

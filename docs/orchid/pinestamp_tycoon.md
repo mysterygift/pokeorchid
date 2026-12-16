@@ -241,7 +241,7 @@ Pak has a real team since T2 (Sableye, Klefki, Carbink and Grimmsnarl, Lv 44 to 
 - **Beaten goons walk off with Shelly,** so from then on the rooms are empty until Lee has gone.
 - **The side door, its guards and its sign** aren't on the map until T3 draws the building. The scripts are ready in `JuranCity`, and for now the only way in is the debug menu.
 
-**Left for phase 7:** his pitch on the green becoming the player's, and the harvest festival. Both can start from `JURAN_CASINO_GONE`.
+**Phase 7 built the rest:** his pitch on the green is the player's, and the harvest festival follows. Both start from `JURAN_CASINO_GONE`. See "What phase 7 settled" in `pinestamp_allotments.md`.
 
 ## To decide
 

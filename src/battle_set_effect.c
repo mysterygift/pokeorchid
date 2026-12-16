@@ -869,6 +869,7 @@ static void HandleSetEffectFling(struct BattleCalcValues *cv, struct SetEffect *
             SetMoveEffect(cv, &flingEffect);
             break;
         case HOLD_EFFECT_MENTAL_HERB:
+        case HOLD_EFFECT_CURE_INFATUATION:
         case HOLD_EFFECT_WHITE_HERB:
             ItemBattleEffects(se->effectBattler, 0, holdEffect, IsOnFlingActivation);
             break;

@@ -1807,6 +1807,11 @@
 #define FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN    FLAG_TEMP_B // Orchid: his stall is set up; also hides a resident, as only 16 characters fit
 #define FLAG_TEMP_PINESTAMP_HIDE_SHOPPER        FLAG_TEMP_C // Orchid: hides one shopper while he's about, for the same reason
 #define FLAG_TEMP_PINESTAMP_HIDE_KUEH           FLAG_TEMP_D // Orchid: hides the kueh seller while the market or the cart is shut
+#define FLAG_TEMP_PINESTAMP_HIDE_SHOPPERS       FLAG_TEMP_F // Orchid: hides the other two shoppers, who make way for the festival's guests and the player's customers
+#define FLAG_TEMP_PINESTAMP_FESTIVAL            FLAG_TEMP_10 // Orchid: the harvest festival is on; also hides the residents who've gone to it from their houses
+#define FLAG_TEMP_PINESTAMP_HIDE_FESTIVAL       FLAG_TEMP_15 // Orchid: hides the festival's guests
+#define FLAG_TEMP_PINESTAMP_HIDE_THANKS         FLAG_TEMP_16 // Orchid: hides the people at the gate, who thank the player at the first festival
+#define FLAG_TEMP_PINESTAMP_HIDE_CUSTOMERS      FLAG_TEMP_17 // Orchid: hides the customers at the player's pitch until it opens
 
 // FRLG flags
 

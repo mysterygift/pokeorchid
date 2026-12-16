@@ -393,6 +393,7 @@ extern const u8 BattleScript_RedCardActivates[];
 extern const u8 BattleScript_EjectItemActivates[];
 extern const u8 BattleScript_EjectPackActivates_SendReplacement[];
 extern const u8 BattleScript_MentalHerbCureRet[];
+extern const u8 BattleScript_InfatuationBerryCureRet[];
 extern const u8 BattleScript_TerrainPrevents[];
 extern const u8 BattleScript_ImmunityProtectedRet[];
 extern const u8 BattleScript_MistyTerrainPrevents[];

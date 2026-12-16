@@ -1,4 +1,8 @@
-mapscripts PinestampTown_House1_MapScripts {}
+mapscripts PinestampTown_House1_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(PinestampTown_EventScript_CheckMarket) // at the festival with everybody else
+    }
+}
 
 script PinestampTown_House1_EventScript_Npc1 {
     lock
@@ -8,6 +12,9 @@ script PinestampTown_House1_EventScript_Npc1 {
         msgbox(format("I collect stamps! Well… stamp. I've got one."))
         release
         end
+    }
+    if (flag(FLAG_TEMP_PINESTAMP_FESTIVAL)) {
+        msgbox(format("I've got the Zigzagoon mask AND the Pikachu mask! I can only wear one at a time, so I'm swapping every ten minutes."))
     }
     setvar(VAR_0x8004, ALLOTMENT_RESIDENT_COLLECTOR)
     callnative(Allotment_Chat)

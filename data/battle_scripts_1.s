@@ -5358,6 +5358,14 @@ BattleScript_MentalHerbCuresTaunt:
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MentalHerbCureRetFinish
 
+BattleScript_InfatuationBerryCureRet::
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT
+	printstring STRINGID_ATKGOTOVERINFATUATION
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_SCRIPTING
+	removeitem BS_SCRIPTING
+	return
+
 BattleScript_WhiteHerbRet::
 	call BattleScript_ItemPopUp_ScriptingNoFlush
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT

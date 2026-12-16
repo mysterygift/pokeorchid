@@ -1,4 +1,8 @@
-mapscripts PinestampTown_House3_MapScripts {}
+mapscripts PinestampTown_House3_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(PinestampTown_EventScript_CheckMarket) // at the festival with everybody else
+    }
+}
 
 script PinestampTown_House3_EventScript_Npc1 {
     lock
@@ -8,6 +12,9 @@ script PinestampTown_House3_EventScript_Npc1 {
         msgbox(format("I carve little Pokémon out of pine wood. The Zigzagoon ones sell best."))
         release
         end
+    }
+    if (flag(FLAG_TEMP_PINESTAMP_FESTIVAL)) {
+        msgbox(format("See the gate? I carved that, twenty years ago. It sat in my shed until you came along. I always said we'd need it again."))
     }
     setvar(VAR_0x8004, ALLOTMENT_RESIDENT_CARVER)
     callnative(Allotment_Chat)

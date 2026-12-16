@@ -51,17 +51,6 @@
 #define TAKINGS_VARY       20   // how much those go up and down from one market to the next, in percent
 #define MARKETS_HELD       4    // how many markets' worth a stall holds on to
 
-struct AllotmentCrop
-{
-    const u8 *seed;         // in front of "seeds"
-    u16 minutes;            // in-game, from sowing to ripe
-    u16 seedPrice;
-    u8 yieldDry;            // never watered
-    u8 yieldWatered;        // watered at every stage
-    u16 ripe;               // its dry block. The wet one is next
-    u16 cellBehind;         // the trodden cell above it, if it's that tall
-};
-
 static const struct AllotmentCrop sCrops[ALLOTMENT_CROP_COUNT] =
 {
     [ALLOTMENT_GOOD_NONE]         = {NULL, 0, 0, 0, 0, METATILE_PinestampAllotments_Plot_Dry},
@@ -73,7 +62,8 @@ static const struct AllotmentCrop sCrops[ALLOTMENT_CROP_COUNT] =
     [ALLOTMENT_GOOD_WHEAT]        = {COMPOUND_STRING("wheat"),       6 * 60,  20, 3, 6, METATILE_PinestampAllotments_Wheat_Dry},
     [ALLOTMENT_GOOD_SWEETCORN]    = {COMPOUND_STRING("sweetcorn"),   8 * 60,  60, 2, 4, METATILE_PinestampAllotments_Sweetcorn_Dry, METATILE_PinestampAllotments_Sweetcorn_CellBehind},
     [ALLOTMENT_GOOD_TOMATOES]     = {COMPOUND_STRING("tomato"),      5 * 60,  40, 2, 4, METATILE_PinestampAllotments_Tomatoes_Dry, METATILE_PinestampAllotments_Tomatoes_CellBehind},
-    [ALLOTMENT_GOOD_AUBERGINES]   = {COMPOUND_STRING("aubergine"),   8 * 60,  60, 2, 4, METATILE_PinestampAllotments_Aubergines_Dry},
+    [ALLOTMENT_GOOD_EGGANT_BERRIES]   = {COMPOUND_STRING("Eggant Berry"),   8 * 60,  60, 2, 4, METATILE_PinestampAllotments_EggantBerries_Dry, METATILE_PinestampAllotments_EggantBerries_CellBehind,
+                                     METATILE_PinestampAllotments_EggantFlowers_Dry, METATILE_PinestampAllotments_EggantFlowers_CellBehind},
 };
 
 // What each mulch does for a row of crops. Orchard Avenue's Florist sells them (sFloristStock in src/data/orchard_avenue.h)
@@ -127,7 +117,7 @@ static const struct AllotmentGood sGoods[ALLOTMENT_GOOD_COUNT] =
     [ALLOTMENT_GOOD_WHEAT]        = {COMPOUND_STRING("Wheat"),        COMPOUND_STRING("wheat"),         35, BUYER(BAKER), 10},
     [ALLOTMENT_GOOD_SWEETCORN]    = {COMPOUND_STRING("Sweetcorn"),    COMPOUND_STRING("sweetcorn"),    110, BUYER(GREENGROCER) | BUYER(KUEH), 6},
     [ALLOTMENT_GOOD_TOMATOES]     = {COMPOUND_STRING("Tomatoes"),     COMPOUND_STRING("tomatoes"),      70, BUYER(GREENGROCER), 6},
-    [ALLOTMENT_GOOD_AUBERGINES]   = {COMPOUND_STRING("Aubergines"),   COMPOUND_STRING("aubergines"),   110, BUYER(GREENGROCER), 6},
+    [ALLOTMENT_GOOD_EGGANT_BERRIES]   = {COMPOUND_STRING("Eggant Berries"), COMPOUND_STRING("Eggant Berries"),   110, BUYER(GREENGROCER), 6, ITEM_EGGANT_BERRY},
     [ALLOTMENT_GOOD_STRAW]        = {COMPOUND_STRING("Straw"),        COMPOUND_STRING("straw"),         20, BUYER(FLORIST)},
     [ALLOTMENT_GOOD_VEG_BOX]      = {COMPOUND_STRING("Veg boxes"),    COMPOUND_STRING("veg boxes"),    470, BUYER(GREENGROCER), 2},
     [ALLOTMENT_GOOD_PICKLES]      = {COMPOUND_STRING("Pickles"),      COMPOUND_STRING("pickles"),      340, BUYER(HONEY), 3},
@@ -136,9 +126,9 @@ static const struct AllotmentGood sGoods[ALLOTMENT_GOOD_COUNT] =
     [ALLOTMENT_GOOD_BREAD]        = {COMPOUND_STRING("Bread"),        COMPOUND_STRING("loaves of bread"), 215, BUYER(BAKER), 3, ITEM_FARM_LOAF},
     [ALLOTMENT_GOOD_PUMPKIN_TART] = {COMPOUND_STRING("Pumpkin tarts"), COMPOUND_STRING("pumpkin tarts"), 540, BUYER(BAKER) | BUYER(KUEH), 2},
     [ALLOTMENT_GOOD_STRAWBERRY_JAM] = {COMPOUND_STRING("Strawberry jam"), COMPOUND_STRING("jars of strawberry jam"), 350, BUYER(HONEY), 3, ITEM_FARM_JAM},
-    [ALLOTMENT_GOOD_BERRY_JAM]    = {COMPOUND_STRING("Berry jam"),    COMPOUND_STRING("jars of Berry jam"), 180, BUYER(HONEY), 3, ITEM_FARM_JAM},
+    [ALLOTMENT_GOOD_BERRY_JAM]    = {COMPOUND_STRING("Blukberry jam"), COMPOUND_STRING("jars of Blukberry jam"), 180, BUYER(HONEY), 3, ITEM_FARM_JAM},
     [ALLOTMENT_GOOD_CORN_KUEH]    = {COMPOUND_STRING("Corn kueh"),    COMPOUND_STRING("corn kueh"),    500, BUYER(KUEH), 2},
-    [ALLOTMENT_GOOD_SAMBAL]       = {COMPOUND_STRING("Sambal aubergine"), COMPOUND_STRING("sambal aubergine"), 520, BUYER(GREENGROCER), 2},
+    [ALLOTMENT_GOOD_SAMBAL]       = {COMPOUND_STRING("Sambal Eggant"), COMPOUND_STRING("Sambal Eggant"), 520, BUYER(GREENGROCER), 2},
     [ALLOTMENT_GOOD_RICE]         = {COMPOUND_STRING("Rice"),         COMPOUND_STRING("bundles of rice"), 40, BUYER(GREENGROCER) | BUYER(KUEH), 8},
     [ALLOTMENT_GOOD_RICE_FLOUR]   = {COMPOUND_STRING("Rice flour"),   COMPOUND_STRING("rice flour"),    70, BUYER(KUEH)},
     [ALLOTMENT_GOOD_RICE_DUMPLINGS] = {COMPOUND_STRING("Rice dumplings"), COMPOUND_STRING("rice dumplings"), 200, BUYER(GREENGROCER) | BUYER(KUEH), 3},
@@ -156,6 +146,7 @@ static const u8 sBuyerPercents[ALLOTMENT_BUYER_COUNT] =
     [ALLOTMENT_BUYER_MERCHANT]    = 50,
     [ALLOTMENT_BUYER_TYCOON]      = 125, // to begin with
     [ALLOTMENT_BUYER_KITCHEN]     = 125,
+    [ALLOTMENT_BUYER_PITCH]       = 100, // of the best of the stalls' (Allotment_GetStallPrice)
 };
 
 // The seed merchant always has these, and more for a friend. The greengrocer has them all
@@ -169,7 +160,7 @@ static const u8 sMerchantSells[ALLOTMENT_CROP_COUNT] =
     [ALLOTMENT_GOOD_TOMATOES]     = ALLOTMENT_PERK_SEEDS,
     [ALLOTMENT_GOOD_PUMPKINS]     = ALLOTMENT_PERK_SEEDS_ALL,
     [ALLOTMENT_GOOD_SWEETCORN]    = ALLOTMENT_PERK_SEEDS_ALL,
-    [ALLOTMENT_GOOD_AUBERGINES]   = ALLOTMENT_PERK_SEEDS_ALL,
+    [ALLOTMENT_GOOD_EGGANT_BERRIES]   = ALLOTMENT_PERK_SEEDS_ALL,
 };
 
 struct AllotmentUpgrade
@@ -193,19 +184,6 @@ static const struct AllotmentUpgrade sUpgrades[ALLOTMENT_UPGRADE_COUNT] =
     [ALLOTMENT_UPGRADE_EXTENSION]  = {COMPOUND_STRING("Bigger cottage"), 15000, ALLOTMENT_LAND_NONE},
 };
 
-#define RECIPE_NEEDS 3
-
-struct AllotmentRecipe
-{
-    u8 good;                // ALLOTMENT_GOOD_NONE for something that goes in the Bag
-    u8 minutes;             // each
-    struct { u8 good, count; } needs[RECIPE_NEEDS];
-    u8 maker;               // ALLOTMENT_MAKER_*
-    bool8 known;            // from the start
-    u8 berries;             // how many of one kind it takes from the Bag
-    u16 item;
-};
-
 // Anything with no more than ALLOTMENT_MIX_MAX goods in it can be found by mixing
 static const struct AllotmentRecipe sRecipes[ALLOTMENT_RECIPE_COUNT] =
 {
@@ -217,7 +195,7 @@ static const struct AllotmentRecipe sRecipes[ALLOTMENT_RECIPE_COUNT] =
     [ALLOTMENT_RECIPE_PUMPKIN_TART]   = {ALLOTMENT_GOOD_PUMPKIN_TART, 60, {{ALLOTMENT_GOOD_PUMPKINS, 1}, {ALLOTMENT_GOOD_FLOUR, 1}}, ALLOTMENT_MAKER_KITCHEN},
     [ALLOTMENT_RECIPE_STRAWBERRY_JAM] = {ALLOTMENT_GOOD_STRAWBERRY_JAM, 60, {{ALLOTMENT_GOOD_STRAWBERRIES, 3}}, ALLOTMENT_MAKER_KITCHEN},
     [ALLOTMENT_RECIPE_CORN_KUEH]      = {ALLOTMENT_GOOD_CORN_KUEH, 60, {{ALLOTMENT_GOOD_SWEETCORN, 2}, {ALLOTMENT_GOOD_FLOUR, 1}}, ALLOTMENT_MAKER_KITCHEN},
-    [ALLOTMENT_RECIPE_SAMBAL]         = {ALLOTMENT_GOOD_SAMBAL, 60, {{ALLOTMENT_GOOD_AUBERGINES, 2}, {ALLOTMENT_GOOD_TOMATOES, 1}}, ALLOTMENT_MAKER_KITCHEN},
+    [ALLOTMENT_RECIPE_SAMBAL]         = {ALLOTMENT_GOOD_SAMBAL, 60, {{ALLOTMENT_GOOD_EGGANT_BERRIES, 2}, {ALLOTMENT_GOOD_TOMATOES, 1}}, ALLOTMENT_MAKER_KITCHEN},
     [ALLOTMENT_RECIPE_BERRY_JAM]      = {ALLOTMENT_GOOD_BERRY_JAM, 60, {{0}}, ALLOTMENT_MAKER_KITCHEN, .berries = 5},
     [ALLOTMENT_RECIPE_KAYA_TOAST]     = {ALLOTMENT_GOOD_NONE, 20, {{ALLOTMENT_GOOD_BREAD, 1}}, ALLOTMENT_MAKER_KITCHEN, .item = ITEM_KAYA_TOAST},
     [ALLOTMENT_RECIPE_RICE_FLOUR]     = {ALLOTMENT_GOOD_RICE_FLOUR, 15, {{ALLOTMENT_GOOD_RICE, 1}}, ALLOTMENT_MAKER_MILL, .known = TRUE}, // once there's rice to grind: Allotment_KnowsRecipe
@@ -270,7 +248,7 @@ static const struct AllotmentResident sResidents[ALLOTMENT_RESIDENT_COUNT] =
     [ALLOTMENT_RESIDENT_CARVER]    = {COMPOUND_STRING("Pine carver"),     COMPOUND_STRING("the pine carver"),     ALLOTMENT_GOOD_SWEETCORN,    TALK(FURNITURE)},
     [ALLOTMENT_RESIDENT_BAKER]     = {COMPOUND_STRING("Baker"),           COMPOUND_STRING("the baker"),           ALLOTMENT_GOOD_BASKET,       TALK(BUY) | TALK(SELL) | TALK(KITCHEN) | TALK(STAKE)}, // selling on market days only
     [ALLOTMENT_RESIDENT_BEEKEEPER] = {COMPOUND_STRING("Beekeeper"),       COMPOUND_STRING("the beekeeper"),       ALLOTMENT_GOOD_PICKLES,      TALK(BUY) | TALK(SELL) | TALK(KITCHEN) | TALK(STAKE)}, // and buying, too
-    [ALLOTMENT_RESIDENT_MILLER]    = {COMPOUND_STRING("Miller"),          COMPOUND_STRING("the miller"),          ALLOTMENT_GOOD_AUBERGINES,   TALK(SWAP) | TALK(GRIND)},
+    [ALLOTMENT_RESIDENT_MILLER]    = {COMPOUND_STRING("Miller"),          COMPOUND_STRING("the miller"),          ALLOTMENT_GOOD_EGGANT_BERRIES,   TALK(SWAP) | TALK(GRIND)},
     [ALLOTMENT_RESIDENT_MERCHANT]  = {COMPOUND_STRING("Seed merchant"),   COMPOUND_STRING("the seed merchant"),   ALLOTMENT_GOOD_TOMATOES,     TALK(BUY) | TALK(SELL) | TALK(SWAP)},
 };
 
@@ -390,6 +368,38 @@ static const struct { u8 count, levelsDown; } sTycoonTeams[ALLOTMENT_GRIP_COUNT]
     [ALLOTMENT_GRIP_SHUT]  = {4, 0},
     [ALLOTMENT_GRIP_DIRE]  = {5, 0},
 };
+
+// ---------------------------------------------------------------- the pitch and the harvest festival
+
+#define PITCH_SHOPPERS     10   // on a market day
+#define FESTIVAL_SHOPPERS  15   // struct Allotment's shoppersServed has to hold it
+#define WANTED_CHANCE      15   // more likely to buy the crop everybody wants, and less likely for the one there's too much of
+#define HAGGLE_CHANCE      50   // of those who won't pay it. They'll take the next price down
+
+// For each ALLOTMENT_PRICE_*: percent of the best stall's price, and of shoppers who'll pay it
+static const struct { u8 percent, chance; } sPitchPrices[ALLOTMENT_PRICE_COUNT] =
+{
+    [ALLOTMENT_PRICE_LOW]  = {100, 95},
+    [ALLOTMENT_PRICE_FAIR] = {125, 80},
+    [ALLOTMENT_PRICE_HIGH] = {150, 50},
+};
+
+#define FESTIVAL_DAYS      14   // from one to the next: every fourth market
+
+// Out of 100, from what the entry's worth against the best thing in its class, and the judges' mood
+#define SHOW_WORTH         60
+#define SHOW_MOOD          40
+static const struct { u8 score; u16 prize; } sRosettes[ALLOTMENT_ROSETTE_COUNT] =
+{
+    [ALLOTMENT_ROSETTE_FIRST]  = {75, 3000},
+    [ALLOTMENT_ROSETTE_SECOND] = {50, 1500},
+    [ALLOTMENT_ROSETTE_THIRD]  = {0, 500},
+};
+
+// The paper net's chance of tearing, a Goldeen at a time, and how many make each prize
+static const u8 sTearChances[] = {5, 15, 30, 45, 60, 75, 90};
+#define SCOOP_GOOD         3
+#define SCOOP_BEST         5
 
 // Crops the heirloom seeds help from the start. The rest follow later
 static const bool8 sEasyHeirlooms[ALLOTMENT_CROP_COUNT] =

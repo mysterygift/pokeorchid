@@ -1759,8 +1759,12 @@
 #define METATILE_PinestampAllotments_Tomatoes_Dry            0x234
 #define METATILE_PinestampAllotments_Tomatoes_Wet            0x235
 #define METATILE_PinestampAllotments_Tomatoes_CellBehind     0x23A
-#define METATILE_PinestampAllotments_Aubergines_Dry          0x236
-#define METATILE_PinestampAllotments_Aubergines_Wet          0x237
+#define METATILE_PinestampAllotments_EggantBerries_Dry        0x236
+#define METATILE_PinestampAllotments_EggantBerries_Wet        0x237
+#define METATILE_PinestampAllotments_EggantBerries_CellBehind 0x2B2
+#define METATILE_PinestampAllotments_EggantFlowers_Dry        0x2B3
+#define METATILE_PinestampAllotments_EggantFlowers_Wet        0x2B4
+#define METATILE_PinestampAllotments_EggantFlowers_CellBehind 0x2B5
 #define METATILE_PinestampAllotments_Trodden                 0x238
 // gTileset_PinestampCottage
 #define METATILE_PinestampCottage_Catalogue_First            0x357

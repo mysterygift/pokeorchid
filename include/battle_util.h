@@ -188,6 +188,7 @@ void SetItemsToRestoreAfterBattle(enum BattleTrainer trainer, u32 partySlot);
 void TryRestoreHeldItems(void);
 void RestoreCaughtWildMonHeldItem(struct Pokemon *mon, enum BattlerId battler);
 struct LostItem *GetLostItemState(enum BattleTrainer trainer, u32 slot);
+bool32 IsItemTheftProof(enum Item item);
 bool32 CanStealItem(enum BattlerId battlerStealing, enum BattlerId battlerItem, enum Item item);
 void TrySaveExchangedItem(enum BattlerId battler, enum Item stolenItem);
 bool32 IsBattlerAffectedByHazards(enum BattlerId battler, enum HoldEffect holdEffect, bool32 toxicSpikes);

@@ -7999,6 +7999,17 @@
       "border_filepath": "data/layouts/PinestampTerraces_Rebuilt4/border.bin",
       "blockdata_filepath": "data/layouts/PinestampTerraces_Rebuilt4/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_TOWN_FESTIVAL",
+      "name": "PinestampTown_Festival_Layout",
+      "width": 42,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampFestival",
+      "border_filepath": "data/layouts/PinestampTown_Festival/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampTown_Festival/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

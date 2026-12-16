@@ -2280,6 +2280,39 @@ const struct Berry gBerries[NUM_BERRIES + 1] =
         .berryTreePaletteSlotTable = gBerryTreePaletteSlotTable_Occa,
     },
 
+    [BERRY_ID_EGGANT] =
+    {
+        .info = {
+            .name = _("Eggant"),
+            .firmness = BERRY_FIRMNESS_SOFT,
+            .color = BERRY_COLOR_BLUE,
+            .size = 41,
+            .maxYield = YIELD_RATE(3, 5, 10, 13),
+            .minYield = YIELD_RATE(2, 1, 1, 2),
+            .description1 = COMPOUND_STRING("Dry and filling. Pinestamp farmers"),
+            .description2 = COMPOUND_STRING("say it clears a lovesick head."),
+            .growthDuration = GROWTH_DURATION(72, 72, 72, 48, 24, 48),
+            .spicy = 0,
+            .dry = 40,
+            .sweet = 0,
+            .bitter = 0,
+            .sour = 0,
+            .smoothness = 65,
+            .drainRate = 8,
+            .waterBonus = 10,
+            .weedsBonus = 2,
+            .pestsBonus = 6,
+        },
+        .naturalGiftType = TYPE_PSYCHIC,
+        .naturalGiftPower = 80,
+        .berryCrushDifficulty = 100,
+        .berryCrushPowder = 100,
+        .berryPic = gBerryPic_Eggant,
+        .berryPal = gBerryPalette_Eggant,
+        .berryTreePicTable = gPicTable_DurinBerryTree, // the pictures of the Eggant tree match this one exactly
+        .berryTreePaletteSlotTable = gBerryTreePaletteSlotTable_Durin,
+    },
+
     [BERRY_ID_ENGIMA_E_READER] =
     {
         .info = {

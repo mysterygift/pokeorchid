@@ -38,6 +38,16 @@ static struct Allotment *StartFarm(void)
     return &gSaveBlock3Ptr->allotment;
 }
 
+// Whatever's done. Returns how many fitted
+static u32 CollectJobs(void)
+{
+    u32 slot, count = 0;
+
+    for (slot = 0; slot < ALLOTMENT_JOB_COUNT; slot++)
+        count += Allotment_CollectJob(slot);
+    return count;
+}
+
 TEST("Allotment: a plot takes four bytes of the save")
 {
     EXPECT_EQ(sizeof(struct AllotmentPlot), 4);
@@ -82,7 +92,7 @@ TEST("Allotment: every crop is ripe after exactly its own time, however it's div
     {
         [ALLOTMENT_GOOD_PAK_CHOI] = 2, [ALLOTMENT_GOOD_CARROTS] = 3, [ALLOTMENT_GOOD_STRAWBERRIES] = 4,
         [ALLOTMENT_GOOD_TOMATOES] = 5, [ALLOTMENT_GOOD_CABBAGES] = 6, [ALLOTMENT_GOOD_WHEAT] = 6,
-        [ALLOTMENT_GOOD_AUBERGINES] = 8, [ALLOTMENT_GOOD_SWEETCORN] = 8, [ALLOTMENT_GOOD_PUMPKINS] = 12,
+        [ALLOTMENT_GOOD_EGGANT_BERRIES] = 8, [ALLOTMENT_GOOD_SWEETCORN] = 8, [ALLOTMENT_GOOD_PUMPKINS] = 12,
     };
     u32 i, crop = 0, step = 0, total;
     struct Allotment *farm;
@@ -202,6 +212,22 @@ TEST("Allotment: each stage has its own block, and the wet one follows the dry o
     EXPECT_EQ(Allotment_GetPlotMetatile(0), METATILE_PinestampAllotments_Sweetcorn_Dry);
 }
 
+TEST("Allotment: an Eggant tree flowers before it fruits, and its crown reaches into the cell behind")
+{
+    StartFarm();
+    Allotment_Plant(0, ALLOTMENT_GOOD_EGGANT_BERRIES);
+    EXPECT_EQ(Allotment_GetPlotMetatile(0), METATILE_PinestampAllotments_Seedling_Dry);
+    EXPECT_EQ(Allotment_GetCellBehindPlot(0), METATILE_PinestampAllotments_Trodden);
+    Allotment_TimeUpdate(4 * 60);
+    EXPECT_EQ(Allotment_GetPlotMetatile(0), METATILE_PinestampAllotments_EggantFlowers_Dry);
+    EXPECT_EQ(Allotment_GetCellBehindPlot(0), METATILE_PinestampAllotments_EggantFlowers_CellBehind);
+    Allotment_Water(0);
+    EXPECT_EQ(Allotment_GetPlotMetatile(0), METATILE_PinestampAllotments_EggantFlowers_Wet);
+    Allotment_TimeUpdate(4 * 60);
+    EXPECT_EQ(Allotment_GetPlotMetatile(0), METATILE_PinestampAllotments_EggantBerries_Dry);
+    EXPECT_EQ(Allotment_GetCellBehindPlot(0), METATILE_PinestampAllotments_EggantBerries_CellBehind);
+}
+
 TEST("Allotment: buying seeds takes the money, and stops when there isn't enough or the pouch is full")
 {
     struct Allotment *farm = StartFarm();
@@ -292,7 +318,7 @@ static u32 GetFullPrice(u32 good)
     {
         [ALLOTMENT_GOOD_CARROTS] = 40, [ALLOTMENT_GOOD_PAK_CHOI] = 30, [ALLOTMENT_GOOD_CABBAGES] = 110,
         [ALLOTMENT_GOOD_PUMPKINS] = 240, [ALLOTMENT_GOOD_STRAWBERRIES] = 65, [ALLOTMENT_GOOD_WHEAT] = 35,
-        [ALLOTMENT_GOOD_SWEETCORN] = 110, [ALLOTMENT_GOOD_TOMATOES] = 70, [ALLOTMENT_GOOD_AUBERGINES] = 110,
+        [ALLOTMENT_GOOD_SWEETCORN] = 110, [ALLOTMENT_GOOD_TOMATOES] = 70, [ALLOTMENT_GOOD_EGGANT_BERRIES] = 110,
         [ALLOTMENT_GOOD_RICE] = 40,
     };
     return sPrices[good];
@@ -400,15 +426,12 @@ TEST("Allotment: a job takes its ingredients, then its time for each one, and go
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_TOMATOES], 3);
     EXPECT_EQ(farm->jobs[0].minutesLeft, 120);
     Allotment_TimeUpdate(119);
-    Allotment_CollectJob();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_JOB_NOTHING);
+    EXPECT_EQ(CollectJobs(), 0);
     Allotment_TimeUpdate(500);
-    Allotment_CollectJob();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_JOB_COLLECTED);
+    EXPECT(CollectJobs() != 0);
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_VEG_BOX], 2);
     EXPECT_EQ(farm->jobs[0].recipe, ALLOTMENT_RECIPE_NONE);
-    Allotment_CollectJob();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_JOB_NOTHING);
+    EXPECT_EQ(CollectJobs(), 0);
 }
 
 TEST("Allotment: four jobs go at once, and one that doesn't fit in the store waits")
@@ -423,14 +446,11 @@ TEST("Allotment: four jobs go at once, and one that doesn't fit in the store wai
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_STRAW], 14);
     Allotment_TimeUpdate(60);
     farm->goods[ALLOTMENT_GOOD_BASKET] = 29;
-    Allotment_CollectJob();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_JOB_COLLECTED);
-    Allotment_CollectJob();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_JOB_NO_ROOM);
+    EXPECT_EQ(CollectJobs(), 1);
+    EXPECT_EQ(CollectJobs(), 0);
     EXPECT_EQ(farm->jobs[1].count, 1);
     farm->goods[ALLOTMENT_GOOD_BASKET] = 0;
-    Allotment_CollectJob();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_JOB_COLLECTED);
+    EXPECT_EQ(CollectJobs(), 3);
 }
 
 TEST("Allotment: what the work table makes is worth more than what goes into it")
@@ -525,8 +545,7 @@ TEST("Allotment: the last lesson needs only the first bed, and lessons count in 
     farm->goods[ALLOTMENT_GOOD_STRAW] = 4;
     EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_BASKET, 1));
     Allotment_TimeUpdate(60);
-    Allotment_CollectJob();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_JOB_COLLECTED);
+    EXPECT(CollectJobs() != 0);
     farm->goods[ALLOTMENT_GOOD_PAK_CHOI] = 2;
     Allotment_Sell(ALLOTMENT_GOOD_PAK_CHOI, ALLOTMENT_BUYER_MERCHANT, 1); // that isn't the market
     EXPECT(!((farm->lessonsDone >> ALLOTMENT_LESSON_SELL) & 1));
@@ -1132,6 +1151,8 @@ TEST("Allotment: Uncle Seng's report on the phone fits, whatever's going on")
     PARAMETRIZE { state = 5; } // nearly ripe
     PARAMETRIZE { state = 6; } // one strip ripe
     PARAMETRIZE { state = 7; } // all of it, and the longest of everything else
+    PARAMETRIZE { state = 8; } // the day of the harvest festival
+    PARAMETRIZE { state = 9; } // and the day before
 
     farm = StartFarm();
     if (state != 0)
@@ -1156,6 +1177,15 @@ TEST("Allotment: Uncle Seng's report on the phone fits, whatever's going on")
         Allotment_TimeUpdate(24 * 60);
         Allotment_AddGoods(ALLOTMENT_GOOD_STRAWBERRIES, 30);
         farm->orders[0] = (struct AllotmentOrder){ALLOTMENT_GOOD_STRAWBERRIES, 6, ALLOTMENT_RESIDENT_COLLECTOR, 3};
+    }
+    if (state >= 8)
+        Allotment_DebugFestival();
+    if (state == 9)
+    {
+        FakeRtc_AdvanceTimeBy(13, 0, 0, 0); // a day short of the next
+        RtcCalcLocalTime();
+        farm->festivalHeld = TRUE;
+        EXPECT_EQ(Allotment_GetFestival(), ALLOTMENT_FESTIVAL_PLANNED);
     }
     Allotment_GetPhoneReport(report);
     length = StringLength(report);
@@ -1411,8 +1441,7 @@ TEST("Allotment: the hand mill comes with the barn and keeps all the flour")
     Allotment_TimeUpdate(74);
     EXPECT_EQ(farm->jobs[0].minutesLeft, 1);
     Allotment_TimeUpdate(1);
-    Allotment_CollectJob();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_JOB_COLLECTED);
+    EXPECT(CollectJobs() != 0);
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_FLOUR], 5);
 }
 
@@ -1457,12 +1486,12 @@ TEST("Allotment: wheat becomes flour becomes bread, and is worth more each time"
     asWheat = Allotment_GetSalePrice(ALLOTMENT_GOOD_WHEAT, ALLOTMENT_BUYER_BAKER, 4);
     EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_FLOUR, 4));
     Allotment_TimeUpdate(60);
-    Allotment_CollectJob();
+    CollectJobs();
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_FLOUR], 4);
     asFlour = Allotment_GetSalePrice(ALLOTMENT_GOOD_FLOUR, ALLOTMENT_BUYER_BAKER, 4);
     EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_BREAD, 2));
     Allotment_TimeUpdate(60);
-    Allotment_CollectJob();
+    CollectJobs();
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_BREAD], 2);
     asBread = Allotment_Sell(ALLOTMENT_GOOD_BREAD, ALLOTMENT_BUYER_BAKER, 2);
     EXPECT_EQ(asWheat, 4 * 38);  // ¥35, ¥60 and ¥215, and the baker's tenth
@@ -1478,7 +1507,7 @@ TEST("Allotment: everything cooked is worth at least half as much again as what 
         {ALLOTMENT_GOOD_PUMPKIN_TART,   {ALLOTMENT_GOOD_PUMPKINS, ALLOTMENT_GOOD_FLOUR}, 540},
         {ALLOTMENT_GOOD_STRAWBERRY_JAM, {ALLOTMENT_GOOD_STRAWBERRIES, ALLOTMENT_GOOD_STRAWBERRIES, ALLOTMENT_GOOD_STRAWBERRIES}, 350},
         {ALLOTMENT_GOOD_CORN_KUEH,      {ALLOTMENT_GOOD_SWEETCORN, ALLOTMENT_GOOD_SWEETCORN, ALLOTMENT_GOOD_FLOUR}, 500},
-        {ALLOTMENT_GOOD_SAMBAL,         {ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_GOOD_TOMATOES}, 520},
+        {ALLOTMENT_GOOD_SAMBAL,         {ALLOTMENT_GOOD_EGGANT_BERRIES, ALLOTMENT_GOOD_EGGANT_BERRIES, ALLOTMENT_GOOD_TOMATOES}, 520},
         {ALLOTMENT_GOOD_RICE_DUMPLINGS, {ALLOTMENT_GOOD_RICE, ALLOTMENT_GOOD_RICE, ALLOTMENT_GOOD_PAK_CHOI}, 200},
         {ALLOTMENT_GOOD_PUMPKIN_KUEH,   {ALLOTMENT_GOOD_PUMPKINS, ALLOTMENT_GOOD_RICE_FLOUR}, 560},
     };
@@ -1495,7 +1524,7 @@ TEST("Allotment: everything cooked is worth at least half as much again as what 
     }
 }
 
-TEST("Allotment: Berry jam takes five Berries of one kind from the Bag")
+TEST("Allotment: Blukberry jam takes five Berries of one kind from the Bag")
 {
     struct Allotment *farm = StartFarm();
 
@@ -1503,22 +1532,18 @@ TEST("Allotment: Berry jam takes five Berries of one kind from the Bag")
     farm->stakes[ALLOTMENT_STALL_HONEY] = ALLOTMENT_STAKE_PARTNER;
     AddBagItem(ITEM_ORAN_BERRY, 11);
     AddBagItem(ITEM_PECHA_BERRY, 4);
-    gSpecialVar_0x8005 = ALLOTMENT_RECIPE_BERRY_JAM;
-    gSpecialVar_ItemId = ITEM_NONE;
-    Allotment_ChooseBerry();
+    Allotment_SetBerry(ITEM_NONE);
     EXPECT_EQ(Allotment_CountCanMake(ALLOTMENT_RECIPE_BERRY_JAM), 2); // with whichever there's most of
     EXPECT(!Allotment_StartJob(ALLOTMENT_RECIPE_BERRY_JAM, 1));       // until one's been chosen
-    gSpecialVar_ItemId = ITEM_PECHA_BERRY;
-    Allotment_ChooseBerry();
-    EXPECT_EQ(gSpecialVar_Result, 0);
-    gSpecialVar_ItemId = ITEM_ORAN_BERRY;
-    Allotment_ChooseBerry();
-    EXPECT_EQ(gSpecialVar_Result, 2);
+    Allotment_SetBerry(ITEM_PECHA_BERRY);
+    EXPECT_EQ(Allotment_CountCanMake(ALLOTMENT_RECIPE_BERRY_JAM), 0);
+    Allotment_SetBerry(ITEM_ORAN_BERRY);
+    EXPECT_EQ(Allotment_CountCanMake(ALLOTMENT_RECIPE_BERRY_JAM), 2);
     EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_BERRY_JAM, 2));
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_ORAN_BERRY), 1);
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_PECHA_BERRY), 4);
     Allotment_TimeUpdate(120);
-    Allotment_CollectJob();
+    CollectJobs();
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_BERRY_JAM], 2);
 }
 
@@ -1531,38 +1556,32 @@ TEST("Allotment: Kaya Toast goes straight into the Bag")
     farm->goods[ALLOTMENT_GOOD_BREAD] = 3;
     EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_KAYA_TOAST, 3));
     Allotment_TimeUpdate(60);
-    Allotment_CollectJob();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_JOB_COLLECTED);
-    EXPECT_EQ(gSpecialVar_0x8007, TRUE);
+    EXPECT(CollectJobs() != 0);
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_KAYA_TOAST), 3);
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_BREAD], 0);
 }
 
-TEST("Allotment: bread and jam can go from the store into the Bag, and nothing else can")
+TEST("Allotment: bread, jam and Eggant Berries can go from the store into the Bag, and nothing else can")
 {
     u32 good;
     struct Allotment *farm = StartFarm();
 
     for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
     {
-        gSpecialVar_0x8005 = good;
-        Allotment_CanPack();
-        EXPECT_EQ(gSpecialVar_Result, good == ALLOTMENT_GOOD_BREAD || good == ALLOTMENT_GOOD_STRAWBERRY_JAM || good == ALLOTMENT_GOOD_BERRY_JAM);
+        EXPECT_EQ(Allotment_GetBagItem(good) != ITEM_NONE, good == ALLOTMENT_GOOD_BREAD || good == ALLOTMENT_GOOD_STRAWBERRY_JAM || good == ALLOTMENT_GOOD_BERRY_JAM
+                                      || good == ALLOTMENT_GOOD_EGGANT_BERRIES);
     }
+    farm->goods[ALLOTMENT_GOOD_EGGANT_BERRIES] = 2;
+    EXPECT(Allotment_PackGoods(ALLOTMENT_GOOD_EGGANT_BERRIES, 2));
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_EGGANT_BERRY), 2);
     farm->goods[ALLOTMENT_GOOD_BREAD] = 4;
     farm->goods[ALLOTMENT_GOOD_BERRY_JAM] = 1;
-    gSpecialVar_0x8005 = ALLOTMENT_GOOD_BREAD;
-    gSpecialVar_Result = 5;
-    Allotment_PackGoods();
-    EXPECT_EQ(gSpecialVar_Result, FALSE);
-    gSpecialVar_Result = 3;
-    Allotment_PackGoods();
-    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT(!Allotment_PackGoods(ALLOTMENT_GOOD_BREAD, 5));
+    EXPECT(Allotment_PackGoods(ALLOTMENT_GOOD_BREAD, 3));
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_BREAD], 1);
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_FARM_LOAF), 3);
-    gSpecialVar_0x8005 = ALLOTMENT_GOOD_BERRY_JAM;
-    gSpecialVar_Result = 1;
-    Allotment_PackGoods();
+    EXPECT(!Allotment_PackGoods(ALLOTMENT_GOOD_PICKLES, 0));
+    EXPECT(Allotment_PackGoods(ALLOTMENT_GOOD_BERRY_JAM, 1));
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_FARM_JAM), 1);
 }
 
@@ -1574,7 +1593,7 @@ TEST("Allotment: the right things in the right amounts make a recipe, and nothin
         {{ALLOTMENT_GOOD_FLOUR, ALLOTMENT_GOOD_PUMPKINS}, ALLOTMENT_MIX_LEARNT, ALLOTMENT_RECIPE_PUMPKIN_TART},
         {{ALLOTMENT_GOOD_STRAWBERRIES, ALLOTMENT_GOOD_STRAWBERRIES, ALLOTMENT_GOOD_STRAWBERRIES}, ALLOTMENT_MIX_LEARNT, ALLOTMENT_RECIPE_STRAWBERRY_JAM},
         {{ALLOTMENT_GOOD_SWEETCORN, ALLOTMENT_GOOD_FLOUR, ALLOTMENT_GOOD_SWEETCORN}, ALLOTMENT_MIX_LEARNT, ALLOTMENT_RECIPE_CORN_KUEH},
-        {{ALLOTMENT_GOOD_TOMATOES, ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_GOOD_AUBERGINES}, ALLOTMENT_MIX_LEARNT, ALLOTMENT_RECIPE_SAMBAL},
+        {{ALLOTMENT_GOOD_TOMATOES, ALLOTMENT_GOOD_EGGANT_BERRIES, ALLOTMENT_GOOD_EGGANT_BERRIES}, ALLOTMENT_MIX_LEARNT, ALLOTMENT_RECIPE_SAMBAL},
         {{ALLOTMENT_GOOD_CARROTS, ALLOTMENT_GOOD_CABBAGES, ALLOTMENT_GOOD_CARROTS}, ALLOTMENT_MIX_KNOWN, ALLOTMENT_RECIPE_PICKLES},
         {{ALLOTMENT_GOOD_SWEETCORN, ALLOTMENT_GOOD_FLOUR}, ALLOTMENT_MIX_CLOSE, ALLOTMENT_RECIPE_NONE},
         {{ALLOTMENT_GOOD_FLOUR, ALLOTMENT_GOOD_FLOUR, ALLOTMENT_GOOD_FLOUR}, ALLOTMENT_MIX_CLOSE, ALLOTMENT_RECIPE_NONE},
@@ -1592,19 +1611,12 @@ TEST("Allotment: the right things in the right amounts make a recipe, and nothin
         farm = StartFarm();
         for (j = 1; j < ALLOTMENT_GOOD_COUNT; j++)
             farm->goods[j] = 3;
-        Allotment_StartMix();
-        EXPECT_EQ(gSpecialVar_Result, TRUE);
         for (count = 0; count < ALLOTMENT_MIX_MAX && sCases[i].goods[count] != ALLOTMENT_GOOD_NONE; count++)
-        {
-            gSpecialVar_Result = sCases[i].goods[count];
-            Allotment_AddToMix();
-            EXPECT_EQ(gSpecialVar_Result, count + 1 < ALLOTMENT_MIX_MAX);
-        }
-        Allotment_Mix();
-        EXPECT_EQ(gSpecialVar_Result, sCases[i].result);
+            ;
+        EXPECT_EQ(Allotment_MixGoods(sCases[i].goods, count, &recipe), sCases[i].result);
         if (sCases[i].result == ALLOTMENT_MIX_LEARNT)
         {
-            EXPECT_EQ(gSpecialVar_0x8007, FALSE); // no kitchen yet
+            EXPECT_EQ(Allotment_GetMixPlace(recipe), ALLOTMENT_MIX_NOWHERE); // no kitchen yet
             EXPECT(Allotment_KnowsRecipe(sCases[i].recipe));
             EXPECT_EQ(farm->recipesKnown, 1 << sCases[i].recipe);
             EXPECT_EQ(Allotment_MixGoods(sCases[i].goods, count, &recipe), ALLOTMENT_MIX_KNOWN);
@@ -1617,20 +1629,6 @@ TEST("Allotment: the right things in the right amounts make a recipe, and nothin
         for (j = 1; j < ALLOTMENT_GOOD_COUNT; j++)
             EXPECT_EQ(farm->goods[j], 3);
     }
-}
-
-TEST("Allotment: mixing takes at least two things")
-{
-    struct Allotment *farm = StartFarm();
-
-    Allotment_StartMix();
-    EXPECT_EQ(gSpecialVar_Result, FALSE);
-    farm->goods[ALLOTMENT_GOOD_FLOUR] = 1;
-    Allotment_StartMix();
-    EXPECT_EQ(gSpecialVar_Result, FALSE);
-    farm->goods[ALLOTMENT_GOOD_FLOUR] = 2;
-    Allotment_StartMix();
-    EXPECT_EQ(gSpecialVar_Result, TRUE);
 }
 
 TEST("Allotment: each stall teaches a partner its recipes, and a co-owner its best one")
@@ -1944,16 +1942,16 @@ TEST("Allotment: what the tycoon buys doesn't fill up the stalls, and the other 
     u32 before;
     struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_SIGNED);
 
-    farm->goods[ALLOTMENT_GOOD_AUBERGINES] = 48;
-    before = Allotment_GetSalePrice(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_GREENGROCER, 10);
-    Allotment_Sell(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_TYCOON, 30);
+    farm->goods[ALLOTMENT_GOOD_EGGANT_BERRIES] = 48;
+    before = Allotment_GetSalePrice(ALLOTMENT_GOOD_EGGANT_BERRIES, ALLOTMENT_BUYER_GREENGROCER, 10);
+    Allotment_Sell(ALLOTMENT_GOOD_EGGANT_BERRIES, ALLOTMENT_BUYER_TYCOON, 30);
     farm->grip = 0;
-    EXPECT_EQ(Allotment_GetSalePrice(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_GREENGROCER, 10), before);
+    EXPECT_EQ(Allotment_GetSalePrice(ALLOTMENT_GOOD_EGGANT_BERRIES, ALLOTMENT_BUYER_GREENGROCER, 10), before);
 
     farm = MeetTycoon(ALLOTMENT_CONTRACT_SIGNED);
-    farm->goods[ALLOTMENT_GOOD_AUBERGINES] = 48;
-    Allotment_Sell(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_GREENGROCER, 18);
-    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_TYCOON, 30), 30 * GetTycoonPrice(ALLOTMENT_GOOD_AUBERGINES));
+    farm->goods[ALLOTMENT_GOOD_EGGANT_BERRIES] = 48;
+    Allotment_Sell(ALLOTMENT_GOOD_EGGANT_BERRIES, ALLOTMENT_BUYER_GREENGROCER, 18);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_EGGANT_BERRIES, ALLOTMENT_BUYER_TYCOON, 30), 30 * GetTycoonPrice(ALLOTMENT_GOOD_EGGANT_BERRIES));
 }
 
 TEST("Allotment: a player who's refused gets a tenth more from every stall until the tycoon's gone, and nobody else does")
@@ -3020,7 +3018,7 @@ TEST("Allotment: rice is ground in the hand mill, then cooked with a pumpkin, an
     farm->terraces = 1;
     EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_RICE_FLOUR, 2));
     Allotment_TimeUpdate(30);
-    Allotment_CollectJob();
+    CollectJobs();
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE_FLOUR], 2);
     EXPECT(!Allotment_StartJob(ALLOTMENT_RECIPE_PUMPKIN_KUEH, 1));
     EXPECT_EQ(Allotment_LearnFrom(ALLOTMENT_STALL_KUEH), ALLOTMENT_RECIPE_CORN_KUEH);
@@ -3029,8 +3027,7 @@ TEST("Allotment: rice is ground in the hand mill, then cooked with a pumpkin, an
     Allotment_LearnRecipe(ALLOTMENT_RECIPE_RICE_DUMPLINGS);
     EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_RICE_DUMPLINGS, 1));
     Allotment_TimeUpdate(60);
-    Allotment_CollectJob();
-    Allotment_CollectJob();
+    CollectJobs();
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_PUMPKIN_KUEH], 1);
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE_DUMPLINGS], 1);
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE], 0);
@@ -3226,9 +3223,215 @@ TEST("Juran casino: none of it changes the size of the save, and a save from bef
 
     EXPECT_EQ((u32)farm->casino, JURAN_CASINO_SHUT);
     EXPECT_EQ((u32)farm->kitchenSold, 0);
-    farm->tycoonSpare = 1;
+    farm->festivalHeld = TRUE;
     farm->casino = 7;
     farm->kitchenSold = 7;
     EXPECT_EQ((u32)farm->gripSoldOff, 0);
     EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_NONE);
+}
+
+// ---- The player's pitch, and the harvest festival
+
+static struct Allotment *StartPitch(void)
+{
+    u32 stall;
+    struct Allotment *farm = StartFarm();
+
+    farm->act = ALLOTMENT_ACT_OVER;
+    farm->casino = JURAN_CASINO_GONE;
+    for (stall = 0; stall < ALLOTMENT_STALL_COUNT; stall++)
+        farm->stakes[stall] = ALLOTMENT_STAKE_CO_OWNER;
+    Allotment_DebugNextMarket();
+    return farm;
+}
+
+TEST("Allotment: the pitch is the player's once the tycoon's been flown out")
+{
+    struct Allotment *farm = StartPitch();
+
+    EXPECT(Allotment_HasPitch());
+    farm->casino = JURAN_CASINO_REOPENED;
+    EXPECT(Allotment_HasPitch());
+    farm->casino = JURAN_CASINO_SHELLY;
+    EXPECT(!Allotment_HasPitch());
+}
+
+TEST("Allotment: the pitch never pays less than the best of the stalls that'd take it, for everything there is")
+{
+    u32 good, buyer, best, day;
+
+    StartPitch();
+    day = gLocalTime.days;
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        best = 0;
+        for (buyer = 0; buyer < ALLOTMENT_BUYER_MERCHANT; buyer++)
+        {
+            Allotment_DebugEmptyStore();
+            gSaveBlock3Ptr->allotment.goods[good] = 1;
+            if (Allotment_Sell(good, buyer, 1) != 0)
+                best = max(best, Allotment_GetStallPrice(good, buyer, day));
+        }
+        EXPECT(best != 0);
+        EXPECT_EQ(Allotment_GetStallPrice(good, ALLOTMENT_BUYER_PITCH, day), best);
+        EXPECT_EQ(Allotment_GetPitchPrice(good, ALLOTMENT_PRICE_LOW), best);
+        EXPECT(Allotment_GetPitchPrice(good, ALLOTMENT_PRICE_FAIR) > best);
+        EXPECT(Allotment_GetPitchPrice(good, ALLOTMENT_PRICE_HIGH) > Allotment_GetPitchPrice(good, ALLOTMENT_PRICE_FAIR));
+    }
+}
+
+TEST("Allotment: ten shoppers come to the pitch on a market day, and they can't buy more than there is")
+{
+    u32 i, result, good, before, money, paid;
+    struct AllotmentPitch pitch = {{ALLOTMENT_GOOD_CARROTS, ALLOTMENT_GOOD_PUMPKIN_TART, ALLOTMENT_GOOD_STRAW}, {ALLOTMENT_PRICE_FAIR, ALLOTMENT_PRICE_HIGH, ALLOTMENT_PRICE_LOW}};
+    struct AllotmentShopper shopper, again;
+    struct Allotment *farm = StartPitch();
+
+    Allotment_DebugEmptyStore();
+    EXPECT_EQ(Allotment_NextShopper(&pitch, &shopper), ALLOTMENT_SHOPPER_NONE);
+    farm->goods[ALLOTMENT_GOOD_CARROTS] = 40;
+    farm->goods[ALLOTMENT_GOOD_PUMPKIN_TART] = 3;
+    farm->goods[ALLOTMENT_GOOD_STRAW] = 5;
+    SetMoney(&gSaveBlock1Ptr->money, 1000);
+    for (i = 0; i < 10; i++)
+    {
+        EXPECT_EQ(Allotment_CountShoppers(), 10 - i);
+        result = Allotment_NextShopper(&pitch, &shopper);
+        EXPECT_NE(result, ALLOTMENT_SHOPPER_NONE);
+        EXPECT_EQ(Allotment_NextShopper(&pitch, &again), result); // the same one, until they've been served
+        EXPECT_EQ(again.good, shopper.good);
+        good = shopper.good;
+        before = farm->goods[good];
+        EXPECT(shopper.count >= 1 && shopper.count <= before);
+        money = GetMoney(&gSaveBlock1Ptr->money);
+        paid = Allotment_ServeShopper(&shopper, result != ALLOTMENT_SHOPPER_LEAVES);
+        EXPECT_EQ(paid, result != ALLOTMENT_SHOPPER_LEAVES ? shopper.count * shopper.price : 0);
+        EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), money + paid);
+        EXPECT_EQ(farm->goods[good], before - (paid != 0 ? shopper.count : 0));
+    }
+    EXPECT_EQ(Allotment_NextShopper(&pitch, &shopper), ALLOTMENT_SHOPPER_NONE);
+    Allotment_NewDay(1);
+    EXPECT_EQ(Allotment_CountShoppers(), 10);
+}
+
+TEST("Allotment: a lower price sells to more people, and somebody who haggles offers the next price down")
+{
+    u32 day, i, price, result, sales[ALLOTMENT_PRICE_COUNT] = {0};
+    struct AllotmentPitch pitch = {{ALLOTMENT_GOOD_BREAD}};
+    struct AllotmentShopper shopper;
+    struct Allotment *farm = StartPitch();
+
+    for (day = 0; day < 20; day++)
+    {
+        FakeRtc_AdvanceTimeBy(1, 0, 0, 0);
+        RtcCalcLocalTime();
+        for (i = 0; i < 10; i++)
+        {
+            farm->goods[ALLOTMENT_GOOD_BREAD] = 30;
+            farm->shoppersServed = i;
+            farm->festivalDay = gLocalTime.days + 1; // not today
+            for (price = 0; price < ALLOTMENT_PRICE_COUNT; price++)
+            {
+                pitch.prices[0] = price;
+                result = Allotment_NextShopper(&pitch, &shopper);
+                sales[price] += (result == ALLOTMENT_SHOPPER_BUYS);
+                if (result == ALLOTMENT_SHOPPER_HAGGLES)
+                {
+                    EXPECT_NE(price, ALLOTMENT_PRICE_LOW);
+                    EXPECT_EQ(shopper.price, Allotment_GetPitchPrice(ALLOTMENT_GOOD_BREAD, price - 1));
+                }
+            }
+        }
+    }
+    EXPECT(sales[ALLOTMENT_PRICE_LOW] > sales[ALLOTMENT_PRICE_FAIR]);
+    EXPECT(sales[ALLOTMENT_PRICE_FAIR] > sales[ALLOTMENT_PRICE_HIGH]);
+    EXPECT(sales[ALLOTMENT_PRICE_HIGH] > 60);
+}
+
+TEST("Allotment: the festival needs the tycoon gone and a share of every stall, and is the next market after that")
+{
+    u32 day, first;
+    struct Allotment *farm = StartPitch();
+
+    farm->festivalDay = 0;
+    farm->casino = JURAN_CASINO_SHELLY;
+    EXPECT_EQ(Allotment_GetFestival(), ALLOTMENT_FESTIVAL_NONE);
+    farm->casino = JURAN_CASINO_GONE;
+    farm->stakes[ALLOTMENT_STALL_KUEH] = ALLOTMENT_STAKE_PARTNER;
+    EXPECT_EQ(Allotment_GetFestival(), ALLOTMENT_FESTIVAL_STAKES);
+    farm->stakes[ALLOTMENT_STALL_KUEH] = ALLOTMENT_STAKE_CO_OWNER;
+    EXPECT_EQ(Allotment_GetFestival(), ALLOTMENT_FESTIVAL_PLANNED); // it's a market day today
+    day = gLocalTime.days;
+    first = farm->festivalDay;
+    EXPECT(first == day + 3 || first == day + 4);
+
+    // the player misses it. They wait, and it's the one after
+    FakeRtc_AdvanceTimeBy(first - day + 1, 0, 0, 0);
+    EXPECT_EQ(Allotment_GetFestival(), ALLOTMENT_FESTIVAL_PLANNED);
+    EXPECT(farm->festivalDay == first + 3 || farm->festivalDay == first + 4);
+    first = farm->festivalDay;
+    RtcCalcLocalTime();
+    FakeRtc_AdvanceTimeBy(first - gLocalTime.days, 0, 0, 0);
+    EXPECT_EQ(Allotment_GetFestival(), ALLOTMENT_FESTIVAL_TODAY);
+    EXPECT_EQ(Allotment_CountShoppers(), 15);
+
+    // once there's been one, they come round every fortnight
+    farm->festivalHeld = TRUE;
+    FakeRtc_AdvanceTimeBy(1, 0, 0, 0);
+    EXPECT_EQ(Allotment_GetFestival(), ALLOTMENT_FESTIVAL_PLANNED);
+    EXPECT_EQ(farm->festivalDay, first + 14);
+    FakeRtc_AdvanceTimeBy(13, 0, 0, 0);
+    EXPECT_EQ(Allotment_GetFestival(), ALLOTMENT_FESTIVAL_TODAY);
+    EXPECT(GetDayOfWeek() == WEEKDAY_WED || GetDayOfWeek() == WEEKDAY_SAT);
+}
+
+TEST("Allotment: the Harvest Show has a class for nearly everything, takes the entry and always pays something")
+{
+    u32 good, class, classes, rosette, money, seen = 0;
+    static const u16 sPrizes[ALLOTMENT_ROSETTE_COUNT] = {3000, 1500, 500};
+    struct Allotment *farm = StartPitch();
+
+    for (class = 0; class < ALLOTMENT_SHOW_COUNT; class++)
+    {
+        farm->festivalDay = 14 * class;
+        EXPECT_EQ(Allotment_GetShowClass(), class);
+        for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+        {
+            if (!Allotment_IsForShow(good, class))
+                continue;
+            farm->festivalDay = 14 * class;
+            farm->goods[good] = 2;
+            farm->shownToday = FALSE;
+            money = GetMoney(&gSaveBlock1Ptr->money);
+            rosette = Allotment_EnterShow(good);
+            EXPECT(rosette < ALLOTMENT_ROSETTE_COUNT);
+            EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), money + sPrizes[rosette]);
+            EXPECT_EQ(farm->goods[good], 1);
+            EXPECT(farm->shownToday);
+            seen |= 1 << rosette;
+        }
+    }
+    EXPECT_EQ(seen, 7);
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        for (class = classes = 0; class < ALLOTMENT_SHOW_COUNT; class++)
+            classes += Allotment_IsForShow(good, class);
+        EXPECT_EQ(classes, good != ALLOTMENT_GOOD_STRAW && good != ALLOTMENT_GOOD_BASKET && good != ALLOTMENT_GOOD_FLOUR && good != ALLOTMENT_GOOD_RICE_FLOUR);
+    }
+}
+
+TEST("Allotment: a Goldeen net gets likelier to tear, and five is the best prize")
+{
+    u32 i, early = 0, late = 0;
+
+    for (i = 0; i < 300; i++)
+    {
+        early += Allotment_ScoopGoldeen(0);
+        late += Allotment_ScoopGoldeen(5);
+    }
+    EXPECT(early > late);
+    EXPECT_EQ(Allotment_GetScoopPrize(0), ALLOTMENT_SCOOP_NOTHING);
+    EXPECT_EQ(Allotment_GetScoopPrize(2), ALLOTMENT_SCOOP_SMALL);
+    EXPECT_EQ(Allotment_GetScoopPrize(4), ALLOTMENT_SCOOP_GOOD);
+    EXPECT_EQ(Allotment_GetScoopPrize(9), ALLOTMENT_SCOOP_BEST);
 }

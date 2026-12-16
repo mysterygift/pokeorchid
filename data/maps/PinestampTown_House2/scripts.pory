@@ -1,4 +1,8 @@
-mapscripts PinestampTown_House2_MapScripts {}
+mapscripts PinestampTown_House2_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(PinestampTown_EventScript_CheckMarket) // at the festival with everybody else
+    }
+}
 
 script PinestampTown_House2_EventScript_Npc1 {
     lock

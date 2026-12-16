@@ -285,7 +285,7 @@ def farm(stage, people=True, land=None, keep=None):
         berry_patch(w, ["ripe"] * 10 if full else ["ripe", "flower", "ripe", "tall", "sprout", "sprout", "tall", None, None, None])
         P_("Spade and fork", 29, 20); P_("Rain butt", 28, 22); P_("Crate of cabbages", 29, 22)
         if full:
-            w.bed(*B1, back=["Tomatoes"] * 3 + ["Aubergines"] * 3, front=["PakChoi"] * 6, wet="all", sprinklers=True)
+            w.bed(*B1, back=["Tomatoes"] * 3 + ["EggantBerries"] * 3, front=["PakChoi"] * 6, wet="all", sprinklers=True)
         else:
             w.bed(*B1, back=["Carrots"] * 2 + ["Young"] * 4, front=["Seedling"] * 4, wet={(i, "b") for i in range(6)} | {(0, "f"), (1, "f")})
     if land >= 1:
