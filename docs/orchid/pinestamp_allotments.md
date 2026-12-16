@@ -432,7 +432,7 @@ struct AllotmentPlot            // 4 bytes
     u16 mulch:4;
 };
 
-// The finished thing. include/global.h has the order so far (384 bytes after phase 6, which added none): later phases add the rest after that, and it stays last.
+// The finished thing. include/global.h has the order so far (392 bytes after phase T1, which added 8): later phases add the rest after that, and it stays last.
 // There is no marketSeed: what's in demand follows from the date and the trainer ID
 struct Allotment                // about 410 bytes, at the end of SaveBlock3
 {
@@ -479,7 +479,7 @@ Two details to get right:
 
 ## Phases for Part 1
 
-Each one ends with something playable. **Phases 1 to 6 are built.** What phase 1 settled:
+Each one ends with something playable. **Phases 1 to 6 and T1 are built.** What phase 1 settled:
 
 - **The map** is written by `dev_scripts/pinestamp_allotments/install_map.py` from `farm("new")`. It checks that everything can be walked to. That moved one
   tree, took out another and shifted the bed's marker, because the approved layout blocked the lane, the bed's gate and the seed sacks.
@@ -589,6 +589,8 @@ What phase 6 settled:
 - **Saves made inside the old cottage** can put the player outside the new room's walls. Warp out with the debug menu.
 - **Debug menu:** "Cottage: next size" (kitchen, extension, then neither; go in afterwards) and "Cottage: furniture".
 
+What phase T1 settled is in `pinestamp_tycoon.md`, with its notes for T2.
+
 | # | Phase | Size | Done when |
 |---|---|---|---|
 | 1 | **The place and growing:** farm tileset, map, seam, Uncle Seng's scene, one bed, nine crops, watering, harvest, berry patch, debug menu | L | Crops grow on time while away, after saving, and across midnight, and the seam is clean from both sides |
@@ -596,7 +598,7 @@ What phase 6 settled:
 | 3 | **Land and upgrades:** the five farm quests with HM01 Cut, pieces 1 to 4, and the seven buildings and tools | L | Every piece and upgrade shows on the map and survives a reload, and the tutorial can be finished on bed 1 alone |
 | 4 | **People:** friendship, gifts, orders, the two suppliers, trades, **Uncle Seng on the phone** (crops only) | M | Each resident's perks arrive at the right hearts |
 | 5 | **Making and stakes:** milling, kitchens, mixing, the other recipes, buying in, the bakery | L | Wheat becomes flour becomes bread, sold at a profit that matches the tables |
-| T1 | **Grand Table:** the tycoon's offer, the contract, his grip on the market, the evidence, and the co-op showdown | L | Signing and refusing both lead to the showdown, nothing is lost for good, and the market recovers once he's beaten |
+| T1 | **Grand Table** (built): the tycoon's offer, the contract, his grip on the market, the evidence, and the co-op showdown | L | Signing and refusing both lead to the showdown, nothing is lost for good, and the market recovers once he's beaten |
 | T2 | **The casino back rooms** in Juran City, from badge 6: Team Torrent and their banker, the key card, rigged slot machine puzzle, about ten battles, and the casino reopening | L | He's gone from Tosa, beaten goons stay beaten, and the hotel buys from Pinestamp at a fair price |
 | 5b | **The terraces:** piece 5, the second map, paddies, rice recipes | L | The north path opens when the eighth person reaches four hearts, and rice becomes a dish |
 | 6 | **The cottage:** furnishing, catalogue, carver's furniture, kitchen, extension | M | Decorations can be placed, kept, moved and packed away |

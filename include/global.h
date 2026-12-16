@@ -362,6 +362,22 @@ struct Allotment
     u32 recipesKnown;   // bit per ALLOTMENT_RECIPE_* that had to be learnt
     u8 stakes[ALLOTMENT_STALL_COUNT];   // ALLOTMENT_STAKE_*
     u16 takings[ALLOTMENT_STALL_COUNT]; // a co-owner's cut that hasn't been collected yet
+    // Grand Table (docs/orchid/pinestamp_tycoon.md)
+    u16 lastMarket;     // the day of the last one the player came to
+    u8 grip;            // the tycoon's, on the market: up to ALLOTMENT_GRIP_MAX
+    u8 opinionsHeard;   // bit per ALLOTMENT_RESIDENT_*, for the latest ALLOTMENT_OPINION_*
+    u32 act:3;          // ALLOTMENT_ACT_*
+    u32 contract:2;     // ALLOTMENT_CONTRACT_*
+    u32 evidence:2;     // ALLOTMENT_EVIDENCE_*
+    u32 opinion:2;      // ALLOTMENT_OPINION_*, which only goes up
+    u32 favours:3;      // bit per favour that's been done
+    u32 outsold:1;      // the Co-op has beaten him at the market, so he'll fight
+    u32 markets:3;      // the player has been to: before the offer, and then in this act
+    u32 signedMarkets:3; // and while signed with him
+    u32 soldToStalls:2; // left over from what's already moved his grip
+    u32 soldToTycoon:2;
+    u32 gripSoldOff:2;  // what sales to the stalls have taken off his grip on day soldDay, up to GRIP_SOLD_OFF_A_DAY
+    u32 tycoonSpare:7;
 };
 
 struct SaveBlock3

@@ -9,6 +9,12 @@ mapscripts ChanguAirport_MapScripts {
         if (flag(FLAG_CHANGU_AIRPORT_ATC_CLEARED)) {
             setobjectxyperm(LOCALID_ATC_GUARD, 30, 31)
         }
+        // Somebody's by the crates while there's evidence to be found (docs/orchid/pinestamp_tycoon.md)
+        setflag(FLAG_TEMP_2)
+        callnative(Allotment_CheckNextStep)
+        if (var(VAR_RESULT) == ALLOTMENT_STEP_FIND_OUT || var(VAR_RESULT) == ALLOTMENT_STEP_AIRPORT) {
+            clearflag(FLAG_TEMP_2)
+        }
     }
 }
 
@@ -87,6 +93,65 @@ script ChanguAirport_EventScript_SpottingWorker {
 script ChanguAirport_EventScript_PlaneWatcherWorker {
     msgbox(format("I love watching the planes take off and land. Modern engineering is incredible."), MSGBOX_NPC)
     end
+}
+
+// Grand Table's crates, with the same mark as the ones in the Night Safari's grove. Nothing here says whose it is
+script ChanguAirport_EventScript_Crates {
+    lockall
+    callnative(Allotment_CheckNextStep)
+    if (!flag(FLAG_TEMP_2) && (var(VAR_RESULT) == ALLOTMENT_STEP_FIND_OUT || var(VAR_RESULT) == ALLOTMENT_STEP_AIRPORT)) {
+        call(ChanguAirport_EventScript_FindLabel)
+    } else {
+        callnative(Allotment_GetEvidence)
+        if (var(VAR_RESULT) == ALLOTMENT_EVIDENCE_SEEN) {
+            msgbox(format("The corner of a label's sticking up. “Grown in Pinestamp”, over “Product of Galar”."))
+        } else {
+            msgbox(format("Crates, waiting for a truck. There's a mark stencilled on them: three green waves."))
+        }
+    }
+    releaseall
+    end
+}
+
+script ChanguAirport_EventScript_LabelPeeler {
+    lock
+    callnative(Allotment_GetEvidence)
+    if (var(VAR_RESULT) == ALLOTMENT_EVIDENCE_SEEN) {
+        faceplayer
+        msgbox(format("I only started on Monday! I don't even like vegetables."))
+        release
+        end
+    }
+    msgbox(format("Peel one off, stick one on. Peel one off, stick one…"))
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_CHANGU_AIRPORT_LABEL_PEELER, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    faceplayer
+    msgbox(format("Whoa! You can't be back here. Authorised personnel only. Can't you read the label?\pI mean the sign!"))
+    msgbox(format("These? They're carrots. Fresh from Pinestamp.\pBy plane. They, er, went the long way round."))
+    call(ChanguAirport_EventScript_FindLabel)
+    release
+    end
+}
+
+script(local) ChanguAirport_EventScript_FindLabel {
+    msgbox(format("One of the crates has two labels on it. The top one says “Grown in Pinestamp”. {PLAYER} peeled it back…"))
+    playse(SE_M_SCRATCH)
+    msgbox(format("“Product of Galar”!"))
+    if (flag(FLAG_NIGHT_SAFARI_BUST_DONE)) {
+        msgbox(format("There's a mark stencilled on the wood, too. Three green waves.\pThe crates in the Night Safari had the very same mark!"))
+    } else {
+        msgbox(format("There's a mark stencilled on the wood, too. Three green waves. Whose could it be?"))
+    }
+    setvar(VAR_0x8005, ALLOTMENT_EVIDENCE_SEEN)
+    callnative(Allotment_FindEvidence)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} kept both of the labels. Uncle Seng ought to see these!"))
+    waitfanfare
+    waitmessage
+    waitbuttonpress
+    return
 }
 
 // Guy stopping you from getting into the cargo door: a Team Torrent lookout. He hides on FLAG_CHANGU_TOWER_ARCHIE_DEFEATED,

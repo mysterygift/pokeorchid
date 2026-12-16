@@ -369,6 +369,96 @@ Debug_EventScript_AllotmentFurniture::
 	release
 	end
 
+@ The tycoon (docs/orchid/pinestamp_tycoon.md): none, the offer, undercutting, the squeeze, the Co-op, gone. Then none again, with
+@ everything about him forgotten. The town changes the next time the player comes to it
+Debug_EventScript_TycoonAct::
+	callnative Allotment_DebugAct
+	switch VAR_RESULT
+	case ALLOTMENT_ACT_NONE, Debug_EventScript_TycoonAct_None
+	case ALLOTMENT_ACT_OFFER, Debug_EventScript_TycoonAct_Offer
+	case ALLOTMENT_ACT_UNDERCUT, Debug_EventScript_TycoonAct_Undercut
+	case ALLOTMENT_ACT_SQUEEZE, Debug_EventScript_TycoonAct_Squeeze
+	case ALLOTMENT_ACT_CO_OP, Debug_EventScript_TycoonAct_CoOp
+	msgbox Debug_Text_TycoonAct_Over, MSGBOX_DEFAULT
+	release
+	end
+Debug_EventScript_TycoonAct_None::
+	msgbox Debug_Text_TycoonAct_None, MSGBOX_DEFAULT
+	release
+	end
+Debug_EventScript_TycoonAct_Offer::
+	msgbox Debug_Text_TycoonAct_Offer, MSGBOX_DEFAULT
+	release
+	end
+Debug_EventScript_TycoonAct_Undercut::
+	msgbox Debug_Text_TycoonAct_Undercut, MSGBOX_DEFAULT
+	release
+	end
+Debug_EventScript_TycoonAct_Squeeze::
+	msgbox Debug_Text_TycoonAct_Squeeze, MSGBOX_DEFAULT
+	release
+	end
+Debug_EventScript_TycoonAct_CoOp::
+	msgbox Debug_Text_TycoonAct_CoOp, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_TycoonAct_None:
+	.string "Act: none. He hasn't come.$"
+Debug_Text_TycoonAct_Offer:
+	.string "Act 1: the offer.$"
+Debug_Text_TycoonAct_Undercut:
+	.string "Act 2: undercutting.$"
+Debug_Text_TycoonAct_Squeeze:
+	.string "Act 3: the squeeze.$"
+Debug_Text_TycoonAct_CoOp:
+	.string "Act 5: the Co-op, at the next\nmarket.$"
+Debug_Text_TycoonAct_Over:
+	.string "Over. He's been beaten.$"
+
+@ None, refused, signed, ended
+Debug_EventScript_TycoonContract::
+	callnative Allotment_DebugContract
+	switch VAR_RESULT
+	case ALLOTMENT_CONTRACT_NONE, Debug_EventScript_TycoonContract_None
+	case ALLOTMENT_CONTRACT_REFUSED, Debug_EventScript_TycoonContract_Refused
+	case ALLOTMENT_CONTRACT_SIGNED, Debug_EventScript_TycoonContract_Signed
+	msgbox Debug_Text_TycoonContract_Ended, MSGBOX_DEFAULT
+	release
+	end
+Debug_EventScript_TycoonContract_None::
+	msgbox Debug_Text_TycoonContract_None, MSGBOX_DEFAULT
+	release
+	end
+Debug_EventScript_TycoonContract_Refused::
+	msgbox Debug_Text_TycoonContract_Refused, MSGBOX_DEFAULT
+	release
+	end
+Debug_EventScript_TycoonContract_Signed::
+	msgbox Debug_Text_TycoonContract_Signed, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_TycoonContract_None:
+	.string "Contract: not asked yet.$"
+Debug_Text_TycoonContract_Refused:
+	.string "Contract: refused.$"
+Debug_Text_TycoonContract_Signed:
+	.string "Contract: signed.$"
+Debug_Text_TycoonContract_Ended:
+	.string "Contract: ended by the player.$"
+
+@ 25, 50, 75, then 0 again. Only while he's trading
+Debug_EventScript_TycoonGrip::
+	callnative Allotment_DebugGrip
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Debug_Text_TycoonGrip, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_TycoonGrip:
+	.string "Grip: {STR_VAR_1}$"
+
 Debug_EventScript_AllotmentEmptyStore::
 	callnative Allotment_DebugEmptyStore
 	release

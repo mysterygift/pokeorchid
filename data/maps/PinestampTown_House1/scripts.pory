@@ -13,6 +13,8 @@ script PinestampTown_House1_EventScript_Npc1 {
     callnative(Allotment_Chat)
     copyvar(VAR_0x8009, VAR_RESULT)
     call(PinestampAllotments_EventScript_PerkNews)
+    call(PinestampAllotments_EventScript_TycoonTalk)
+    call(PinestampTown_House1_EventScript_FakeStamp)
     switch (var(VAR_0x8009)) {
         case 0: message(format("I collect stamps! I've got one, and I know everything about it."))
         case 1: message(format("Do you think they'd ever make a strawberry stamp? I'd want two. One to keep and one to lick."))
@@ -25,6 +27,23 @@ script PinestampTown_House1_EventScript_Npc1 {
     msgbox(format("Bye! Don't bend anything!"))
     release
     end
+}
+
+// Somebody who hasn't signed with the tycoon hears about it from the collector. Anybody who has can look in his books
+script(local) PinestampTown_House1_EventScript_FakeStamp {
+    callnative(Allotment_CheckNextStep)
+    if (var(VAR_RESULT) != ALLOTMENT_STEP_FIND_OUT) {
+        return
+    }
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_0x8005) == ALLOTMENT_CONTRACT_SIGNED) {
+        return
+    }
+    msgbox(format("I've got to show you something! It's the stamps on that tycoon's crates. “Grown in Pinestamp.”\pA real stamp's always a bit wobbly, because somebody's hand did it. These are all exactly the same. They're printed!"))
+    msgbox(format("So I peeled one off, and there was another label underneath! It had an aeroplane on it, and it said “Changu Airport”.\pSomebody ought to look at the crates by the trucks there. I would, but I'm not allowed past the pine trees."))
+    setvar(VAR_0x8005, ALLOTMENT_EVIDENCE_TOLD)
+    callnative(Allotment_FindEvidence)
+    return
 }
 
 // A prize for every five stamps

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "data.h"
 #include "main.h"
+#include "allotment.h"
 #include "battle.h"
 #include "battle_frontier.h"
 #include "battle_pike.h"
@@ -2268,6 +2269,19 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
+    if (trainerNum == TRAINER_GRAND_TABLE && !gIsDebugBattle)
+    {
+        // Orchid: the tycoon's team goes by the player's badges and his grip on Pinestamp's market
+        struct TrainerMon team[PARTY_SIZE];
+        struct Trainer tycoon;
+
+        memcpy(&tycoon, GetTrainerStructFromId(trainerNum), sizeof(tycoon));
+        tycoon.partySize = Allotment_GetTycoonTeam(&tycoon, team);
+        tycoon.party = team;
+        CreateNPCTrainerPartyFromTrainer(party, &tycoon);
+        return;
+    }
+
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));

@@ -412,6 +412,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tork;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mo;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Larry;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Frea;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hotelier;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Banker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BigBoss;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tractor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wagon;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WagonEmpty;
@@ -863,6 +866,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MO] = &gObjectEventGraphicsInfo_Mo,
     [OBJ_EVENT_GFX_LARRY] = &gObjectEventGraphicsInfo_Larry,
     [OBJ_EVENT_GFX_FREA] = &gObjectEventGraphicsInfo_Frea,
+    [OBJ_EVENT_GFX_HOTELIER] = &gObjectEventGraphicsInfo_Hotelier,
+    [OBJ_EVENT_GFX_BANKER] = &gObjectEventGraphicsInfo_Banker,
+    [OBJ_EVENT_GFX_BIG_BOSS] = &gObjectEventGraphicsInfo_BigBoss,
     [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,
     [OBJ_EVENT_GFX_WAGON] = &gObjectEventGraphicsInfo_Wagon,
     [OBJ_EVENT_GFX_WAGON_EMPTY] = &gObjectEventGraphicsInfo_WagonEmpty,

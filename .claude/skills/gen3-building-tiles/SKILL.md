@@ -111,6 +111,8 @@ roofs share tiles. Worked example: `dev_scripts/pinestamp_tileset/` (`stalls2.py
 **Worked examples**
 - `dev_scripts/hawker_tileset/art_depth.py`: redraw by metatile label, ids fixed (furniture, pots, plates, stalls).
 - `dev_scripts/centre_mart/mart_depth.py`: whole room repainted (shelves, coolers, freezer, till, cash machine).
+- `dev_scripts/juran_casino/art_depth.py`: casino furniture, signs and crates, each rebuilt with `Stage`; Shaped floor
+  shadows cost tiles (89 to 176 in three rooms), so count whole rooms, not pieces.
 - `dev_scripts/centre_mart/centre_depth.py` + `install_depth.py`: single pieces lifted off the installed room and replaced.
 
 ## Tileset facts

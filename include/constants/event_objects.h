@@ -461,6 +461,9 @@ enum
     OBJ_EVENT_GFX_TRACTOR,        // Orchid: Pinestamp allotments, 64 x 64; all four directions (dev_scripts/pinestamp_tileset/vehicles.py)
     OBJ_EVENT_GFX_WAGON,          // loaded with hay
     OBJ_EVENT_GFX_WAGON_EMPTY,
+    OBJ_EVENT_GFX_HOTELIER,       // Orchid: Tycoon Lee, who owns Grand Table (dev_scripts/pinestamp_allotments/tycoon.py)
+    OBJ_EVENT_GFX_BANKER,         // Orchid: for the subplots about who works with Team Torrent (dev_scripts/pinestamp_allotments/tycoon.py)
+    OBJ_EVENT_GFX_BIG_BOSS,       // Orchid: the same (dev_scripts/pinestamp_allotments/tycoon.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -638,6 +641,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_FREA                    0x1147 // Orchid: Inka Gym Leader Frea
 #define OBJ_EVENT_PAL_TAG_TRACTOR                 0x1148 // Orchid: Pinestamp allotments
 #define OBJ_EVENT_PAL_TAG_WAGON                   0x1149
+#define OBJ_EVENT_PAL_TAG_HOTELIER                0x114A // Orchid: Tycoon Lee, who owns Grand Table
+#define OBJ_EVENT_PAL_TAG_BANKER                  0x114B // Orchid: for the subplots about who works with Team Torrent
+#define OBJ_EVENT_PAL_TAG_BIG_BOSS                0x114C // Orchid: the same
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

@@ -53,7 +53,8 @@
 #define ALLOTMENT_BUYER_FLORIST      3
 #define ALLOTMENT_BUYER_KUEH         4
 #define ALLOTMENT_BUYER_MERCHANT      5 // the seed merchant: any day, anything, half price
-#define ALLOTMENT_BUYER_COUNT        6
+#define ALLOTMENT_BUYER_TYCOON        6 // Grand Table, from a player who's signed its contract: crops only, and so many of each
+#define ALLOTMENT_BUYER_COUNT        7
 
 #define ALLOTMENT_SELL_EVERYTHING   64 // in the list of goods to sell
 
@@ -268,7 +269,8 @@
 #define ALLOTMENT_TALK_KITCHEN      10
 #define ALLOTMENT_TALK_STAKE        11
 #define ALLOTMENT_TALK_FURNITURE    12
-#define ALLOTMENT_TALK_COUNT        13
+#define ALLOTMENT_TALK_FAVOUR       13 // something to make up for, from a player who signed with Grand Table
+#define ALLOTMENT_TALK_COUNT        14
 
 // Allotment_GiveGift
 #define ALLOTMENT_GIFT_CROP          0
@@ -281,5 +283,53 @@
 #define ALLOTMENT_SWAP_DONE          0
 #define ALLOTMENT_SWAP_NOT_ENOUGH    1
 #define ALLOTMENT_SWAP_NO_ROOM       2
+
+// ---- Grand Table, the tycoon's stall (docs/orchid/pinestamp_tycoon.md) ----
+// His name is in one place, TRAINER_GRAND_TABLE in src/data/trainers.party. Scripts buffer it from there
+
+// gSaveBlock3Ptr->allotment.act. These are saved, and only go up. Each one starts as the player comes to a market, but the
+// last two
+#define ALLOTMENT_ACT_NONE           0
+#define ALLOTMENT_ACT_OFFER          1 // he's at the market, with a contract for the player
+#define ALLOTMENT_ACT_UNDERCUT       2 // Grand Table trades at every market from here on, until he's beaten
+#define ALLOTMENT_ACT_SQUEEZE        3 // he's after the bakery and the allotments. There's evidence to be found
+#define ALLOTMENT_ACT_CO_OP          4 // the stalls have agreed to join up at the next market
+#define ALLOTMENT_ACT_OVER           5 // he's been beaten, and gone back to Juran City
+
+// gSaveBlock3Ptr->allotment.contract. Saved too
+#define ALLOTMENT_CONTRACT_NONE      0 // he hasn't asked yet
+#define ALLOTMENT_CONTRACT_REFUSED   1
+#define ALLOTMENT_CONTRACT_SIGNED    2
+#define ALLOTMENT_CONTRACT_ENDED     3 // by the player. He doesn't ask again, and three people want a favour
+
+// gSaveBlock3Ptr->allotment.evidence. And saved
+#define ALLOTMENT_EVIDENCE_NONE      0
+#define ALLOTMENT_EVIDENCE_TOLD      1 // of the crates by the trucks at Changu Airport
+#define ALLOTMENT_EVIDENCE_SEEN      2
+
+#define ALLOTMENT_GRIP_MAX         100
+// What his grip does, and everything from the ones before it
+#define ALLOTMENT_GRIP_NONE          0
+#define ALLOTMENT_GRIP_FEWER         1 // stalls take fewer of each good at full price
+#define ALLOTMENT_GRIP_SHUT          2 // the kueh cart doesn't open, and stakes pay half
+#define ALLOTMENT_GRIP_DIRE          3 // the baker's ready to sell up
+#define ALLOTMENT_GRIP_COUNT         4
+
+// Allotment_GetOpinion: what one of the neighbours has to say about him, once each
+#define ALLOTMENT_OPINION_NONE       0
+#define ALLOTMENT_OPINION_FIRST      1
+#define ALLOTMENT_OPINION_DIRE       2
+#define ALLOTMENT_OPINION_AFTER      3
+
+#define ALLOTMENT_FAVOUR_COUNT       3
+
+// Allotment_GetNextStep: what's left to do before the showdown
+#define ALLOTMENT_STEP_NONE          0 // he isn't here, or there's nothing to be done about him yet
+#define ALLOTMENT_STEP_FIND_OUT      1 // somebody knows something
+#define ALLOTMENT_STEP_AIRPORT       2
+#define ALLOTMENT_STEP_CONTRACT      3 // the player's still signed up with him
+#define ALLOTMENT_STEP_FAVOURS       4
+#define ALLOTMENT_STEP_READY         5
+#define ALLOTMENT_STEP_CO_OP         6 // it's all agreed
 
 #endif // GUARD_CONSTANTS_ALLOTMENT_H

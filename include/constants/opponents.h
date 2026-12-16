@@ -191,7 +191,7 @@
 #define TRAINER_VELU                        167  // Senoko Gym (was TRAINER_HERMAN)
 #define TRAINER_DANIAL                      168  // Senoko Gym (was TRAINER_SANTIAGO)
 #define TRAINER_KOK_WAI                     169  // Senoko Gym (was TRAINER_GILBERT)
-#define TRAINER_FRANKLIN                    170  // FREE
+#define TRAINER_GRAND_TABLE                 170  // Pinestamp's tycoon (was TRAINER_FRANKLIN)
 #define TRAINER_KEVIN                       171  // FREE
 #define TRAINER_JACK                        172  // FREE
 #define TRAINER_DUDLEY                      173  // FREE

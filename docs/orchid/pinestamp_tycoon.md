@@ -1,7 +1,7 @@
 # The tycoon: farm to table
 
-Status: **approved and in the plan as phases T1 and T2, after phases 5 and 6; nothing built yet** (16 December 2026). The idea, the Juran City link and the casino finale are the owner's. The numbers,
-names and dialogue here are first drafts to tune. It belongs to `pinestamp_allotments.md`, and follows phase 5 because it needs stakes to fight over.
+Status: **T1 is built; T2 comes next** (16 December 2026). The idea, the Juran City link and the casino finale are the owner's. The numbers
+and dialogue here are first drafts to tune. It belongs to `pinestamp_allotments.md`, and follows phase 5 because it needs stakes to fight over.
 
 ## In short
 
@@ -50,7 +50,7 @@ rooms at about Lv 43 to 47.
 
 ## Who he is
 
-Friendly, generous and always closing a deal. He never shouts. Working name **Towkay Quek** ("towkay" is a boss). His brand is **Grand Table**:
+Friendly, generous and always closing a deal. He never shouts. His name is **Tycoon Lee** (the owner, 16 December 2026). His brand is **Grand Table**:
 "From our field to your table." None of it comes from any field of his. It's cheap imported produce, relabelled "Grown in Pinestamp".
 
 ## How it plays out
@@ -82,7 +82,7 @@ One number from 0 to 100, changed only by what the player does and by markets th
 
 | Moves it up | Moves it down |
 |---|---|
-| Each market he trades at (+8) | Selling 3 goods to local stalls (−1) |
+| Each market he trades at (+8) | Selling 3 goods to local stalls (−1), up to −3 a market day |
 | Selling him 3 goods (+1) | Filling a local order (−5) |
 | | Becoming a co-owner of a stall (−10) |
 
@@ -142,16 +142,64 @@ The terraces (5b) come next. Phase 7's pitch and festival then follow as rewards
 - **Where the grip goes in the code:** `Allotment_GetFullPriceCount`, `Allotment_GetStallPrice` and `Allotment_GetCut` in `src/allotment.c`, nowhere else. Use the
   grip on the day for cuts, as they're worked out when a market ends. When the kueh cart shuts, `PutByCuts` has to skip it too.
 - **Markets slept through still pay co-owners** (the owner's decision), and the grip doesn't rise for them. Allow for that when tuning.
-- **Save:** about 6 bytes in `struct Allotment` (grip, act, contract, sales to him, favours), inside the room already planned.
-- **Art:** one stall in his colours on the market, a character sprite and battle sprite for him, men in suits (existing sprites may do; Torrent's are already in the game), and casino rooms.
+- **Save:** 8 bytes at the end of `struct Allotment`, which is 392 bytes now.
+- **Art:** the market's spare orange stall, a character sprite and battle sprite for him, men in suits (existing sprites may do; Torrent's are already in the game), and casino rooms.
   `mauville_game_corner` is already among the tilesets.
 - **Levels:** Pinestamp is reached at about Lv 20, but a player may do this much later. His teams should follow the badge count.
 
+## What phase T1 settled
+
+- **The rules** are in the "Grand Table" section of `src/allotment.c`, and every number is in `src/data/allotment.h`. His grip is read only by `Allotment_GetFullPriceCount`,
+  `Allotment_GetStallPrice` and `Allotment_GetCut`.
+- **His name** is in one place, `TRAINER_GRAND_TABLE` in `src/data/trainers.party`. The scripts read it from there.
+- **A market counts when the player walks into town on a market day,** once a day. The offer needs four of them and a partnership in two stalls. A save from before T1
+  that already has two stakes meets him at its first market.
+- **He walks up to the player once,** for the first offer. After that he asks when spoken to, at his stall, at every market until the player signs.
+- **His pitch is across the lane from the green,** in front of the houses. There is no free space for a stall on the green itself. The stall is packed up on other days.
+- **When he turns greedy:** the fourth market he trades at if the player refused, the fifth if they signed, so a refusing player gets the clues sooner.
+- **"Up to 30 of any crop" is 30 of each crop** at each market. He takes crops only, nothing made from them.
+- **The bands:** "stakes pay half" is about co-owners' cuts. Partners' better prices aren't touched. A shut kueh cart pays its co-owner nothing.
+- **The favours** are 24 wheat for the baker, 16 strawberries for the beekeeper and 20 carrots for the old neighbour. They pay the full price, take 5 off his grip, and fit a
+  store with no barn.
+- **The Co-op** has to sell 20 goods in one market day, at any of the stalls. Losing the battle is like losing any other, and doesn't set the story back: he'll fight again.
+- **His team** is three to five Pokémon by his grip, and its best is Lv 22 with two badges or fewer, up to Lv 51 with eight (`sTycoonLevels`, `sTycoonTeams`).
+- **The key card** is `ITEM_CARD_KEY`, which nothing used, renamed "Casino Key Card". A player with no room for it gets it from Uncle Seng later.
+- **Two people stay away from market while he's there** (a camper and a shopper), because of the limit of 16 characters. The most seen at once is 14.
+- **The mark on the crates** is three green waves. The crates in the Night Safari grove have it too, and a player who has been there recognises it.
+- **Debug menu:** "Tycoon: next act", "next contract" and "more grip".
+
+**What the simulation says** (`simulate.py`, the last table). Signing pays about 30% more than refusing for four markets on a small farm, and less after that. Over eight
+markets it comes out 16% ahead on 12 plots and 6% ahead on 24, and 7% behind on 48. The sales cap costs a big farm that signs about ¥15,000 over those eight markets
+(¥351,000 to ¥336,000), as its sales used to hold his grip down. Small farms that sign earn what they did before.
+
+**His grip builds up even on a player who refuses** (the owner's decision). It goes up 8 a market, and sales to the stalls take at most 3 off (`GRIP_SOLD_OFF_A_DAY`), however
+many goods, visits or reloads. A refusing player who sells well and does nothing else meets the first band at the fifth market he trades at, and the second at the tenth.
+One order filled between markets takes off the other 5, so a player who keeps helping people never sees a band. Getting to the first band isn't certain: the Co-op day can be
+the fifth market at the soonest, so the quickest player feels it only on that day, and one order puts it off for them altogether. A player who signs is at the first band by
+the second market and near 100 by the fourth.
+
+## The people behind Grand Table
+
+The owner wants all three of the men drawn for him in the game (16 December 2026). They are all working with Team Torrent, and are there for later subplots.
+
+| Look | Battle sprite | Overworld sprite | Who |
+|---|---|---|---|
+| The hotelier: linen suit, Panama hat, jade cane | `TRAINER_PIC_HOTELIER` | `OBJ_EVENT_GFX_HOTELIER` | Tycoon Lee |
+| The banker: bottle-green suit, gold tie, silver hair | `TRAINER_PIC_BANKER` | `OBJ_EVENT_GFX_BANKER` | No name or scene yet |
+| The big boss: cream suit, batik shirt, sunglasses, a carrot | `TRAINER_PIC_BIG_BOSS` | `OBJ_EVENT_GFX_BIG_BOSS` | No name or scene yet |
+
+They're drawn by `dev_scripts/pinestamp_allotments/tycoon.py` and put in by `install_tycoons.py`. `TRAINER_CLASS_TYCOON` ("Tycoon") is new, and any of them can use it.
+
+## Notes for T2
+
+- `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED` and the key card open the side door. The act is `ALLOTMENT_ACT_OVER` once he's beaten in Pinestamp.
+- The struct has 7 spare bits (`tycoonSpare`) for T2's own progress.
+- His ledger already says "Paid to T., for loading and for hands", and his last words point at Juran City. Nobody in T1 says "Torrent".
+- The banker and the big boss could be in the counting room or the office. T2's plan has only Lee in it so far.
+
 ## To decide
 
-Before T1 starts:
+1. Who the banker and the big boss are.
 
-1. His name.
-2. Whether signing should have a stronger cost than the one above.
-
-**Decided:** Shelly turns on him in the counting room (the owner, 16 December 2026).
+**Decided** (the owner, 16 December 2026): his name; he's the hotelier; he keeps the spare orange stall, so the ones in `mockups/tycoon_2_stalls.png` aren't used; signing
+costs no more than the plan says; his grip builds up even if the player refuses, so sales take at most 3 off it a market; and Shelly turns on him in the counting room.

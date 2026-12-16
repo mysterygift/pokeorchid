@@ -7,11 +7,13 @@ mapscripts PinestampTown_MapScripts {
         if (var(VAR_RESULT) == ALLOTMENT_STATE_STARTED) {
             clearflag(FLAG_TEMP_PINESTAMP_HIDE_GARDENER)
         }
+        call(PinestampTown_EventScript_CheckTycoon)
     }
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
             call(PinestampTown_EventScript_SetUpMarket)
         }
+        call(PinestampTown_EventScript_SetUpGrandTable)
     }
 }
 
@@ -56,7 +58,19 @@ script PinestampTown_EventScript_Gardener {
 script PinestampTown_EventScript_Greengrocer {
     lock
     faceplayer
-    msgbox(format("Pak choi, tomatoes, carrots! Everything on this stall grew right here in Pinestamp."))
+    callnative(Allotment_CheckCoOp)
+    if (var(VAR_RESULT) == TRUE) {
+        callnative(Allotment_GetOutsold)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("We did it! One big stall, and not a thing left on his that anybody wants. Go and tell him so!"))
+        } else {
+            msgbox(format("Welcome to the Pinestamp Co-op! Every stall on the green, all in it together.\pSold today: {STR_VAR_1}\nNeeded: {STR_VAR_2}"))
+        }
+    } elif (flag(FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN)) {
+        msgbox(format("Pak choi, tomatoes, carrots! Anybody? They've all gone across the lane. He's asking half what I am."))
+    } else {
+        msgbox(format("Pak choi, tomatoes, carrots! Everything on this stall grew right here in Pinestamp."))
+    }
     callnative(Allotment_GetState)
     if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
         release
@@ -111,6 +125,7 @@ script PinestampTown_EventScript_Baker {
     callnative(Allotment_Chat)
     copyvar(VAR_0x8009, VAR_RESULT)
     call(PinestampAllotments_EventScript_PerkNews)
+    call(PinestampAllotments_EventScript_TycoonTalk)
     setvar(VAR_0x8004, ALLOTMENT_PERK_TOAST)
     callnative(Allotment_CheckTreat)
     if (var(VAR_RESULT) == TRUE) {
@@ -120,7 +135,10 @@ script PinestampTown_EventScript_Baker {
     }
     setvar(VAR_0x8004, ALLOTMENT_STALL_BAKERY)
     call(PinestampAllotments_EventScript_StallNews)
+    call(PinestampTown_EventScript_CheckGreeting)
     switch (var(VAR_0x8009)) {
+        case 3: message(format("He's made me an offer for the bakery. It's a lot of money. I said I'd think about it, and I haven't slept since."))
+        case 4: message(format("Co-op bread, still warm! I've never sold so much in one morning!"))
         case 0: message(format("Bread, still warm! I've been baking since four this morning."))
         case 1: message(format("Two new ovens, and I've already run out of flour. If you ever grow wheat or pumpkins, keep some for me."))
         default: message(format("I've got the bread and I've got the customers. What I haven't got is enough baskets."))
@@ -144,6 +162,19 @@ script PinestampTown_EventScript_Baker {
     msgbox(format("Mind the crumbs!"))
     release
     end
+}
+
+// For the baker and the beekeeper. VAR_0x8009 is which of their usual lines they'd say: 3 in the squeeze, 4 on the Co-op's day
+script(local) PinestampTown_EventScript_CheckGreeting {
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_SQUEEZE) {
+        setvar(VAR_0x8009, 3)
+    }
+    callnative(Allotment_CheckCoOp)
+    if (var(VAR_RESULT) == TRUE && flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
+        setvar(VAR_0x8009, 4)
+    }
+    return
 }
 
 mart PinestampTown_Mart_Baker {
@@ -172,9 +203,13 @@ script PinestampTown_EventScript_HoneySeller {
     callnative(Allotment_Chat)
     copyvar(VAR_0x8009, VAR_RESULT)
     call(PinestampAllotments_EventScript_PerkNews)
+    call(PinestampAllotments_EventScript_TycoonTalk)
     setvar(VAR_0x8004, ALLOTMENT_STALL_HONEY)
     call(PinestampAllotments_EventScript_StallNews)
+    call(PinestampTown_EventScript_CheckGreeting)
     switch (var(VAR_0x8009)) {
+        case 3: message(format("He says my stall would look lovely in a museum, dear. Such nice manners. I nearly threw a jar at him."))
+        case 4: message(format("It's all one stall today, dear! I've sold two loaves and a kueh, and I don't even bake."))
         case 0: message(format("The jam is my own recipe, dear. The honey is all Combee's work."))
         case 1: message(format("Combee know every flower in town, dear. They speak very highly of your beds."))
         default: message(format("All day with honey, and do you know what I want for my tea? A good sharp pickle."))
@@ -208,7 +243,12 @@ mart PinestampTown_Mart_HoneySeller {
 script PinestampTown_EventScript_Florist {
     lock
     faceplayer
-    msgbox(format("I pick them before sunrise, while they're still cool. That way they last all week."))
+    callnative(Allotment_CheckCoOp)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("I've tied a flower to every bag the Co-op's sold today. I've nearly run out of flowers!"))
+    } else {
+        msgbox(format("I pick them before sunrise, while they're still cool. That way they last all week."))
+    }
     callnative(Allotment_GetState)
     if (var(VAR_RESULT) == ALLOTMENT_STATE_STARTED) {
         message(format("I've got plants in pots today, too. They like it indoors. What'll it be?"))
@@ -246,7 +286,12 @@ script PinestampTown_EventScript_CoconutSeller {
 script PinestampTown_EventScript_KuehSeller {
     lock
     faceplayer
-    msgbox(format("Kueh in every colour! It's my grandmother's recipe, so I'm not allowed to change a thing."))
+    callnative(Allotment_CheckCoOp)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Co-op kueh, in every colour! Grandmother says it's about time we all got organised."))
+    } else {
+        msgbox(format("Kueh in every colour! It's my grandmother's recipe, so I'm not allowed to change a thing."))
+    }
     callnative(Allotment_GetState)
     if (var(VAR_RESULT) == ALLOTMENT_STATE_STARTED) {
         setvar(VAR_0x8004, ALLOTMENT_STALL_KUEH)
@@ -272,11 +317,30 @@ script PinestampTown_EventScript_ShavedIceSeller {
     msgbox(format("Shaved ice! Eat it quickly. In this heat, it's a race!"), MSGBOX_NPC)
 }
 
+// The first two go to Grand Table while it's trading, and come back for the Co-op
 script PinestampTown_EventScript_Shopper1 {
+    if (flag(FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN)) {
+        callnative(Allotment_GetTycoon)
+        if (var(VAR_RESULT) == ALLOTMENT_ACT_CO_OP) {
+            msgbox(format("Who needs that other stall? I've bought one of everything from the Co-op, and I'm going round again!"), MSGBOX_NPC)
+        } else {
+            msgbox(format("Two cabbages for the price of half a cabbage! I don't know how they do it. I haven't asked."), MSGBOX_NPC)
+        }
+        end
+    }
     msgbox(format("I came for the satay. Then I smelled the bread. Now I can't decide!"), MSGBOX_NPC)
 }
 
 script PinestampTown_EventScript_Shopper2 {
+    if (flag(FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN)) {
+        callnative(Allotment_GetTycoon)
+        if (var(VAR_RESULT) == ALLOTMENT_ACT_CO_OP) {
+            msgbox(format("I bought a carrot over there last time. It didn't taste of anything! I'm sticking to the Co-op."), MSGBOX_NPC)
+        } else {
+            msgbox(format("It's all so cheap! And it's local. It says so on the box, look."), MSGBOX_NPC)
+        }
+        end
+    }
     msgbox(format("I come up from Changu City every market day. You can't get jam like this at a Poké Mart."), MSGBOX_NPC)
 }
 
@@ -299,6 +363,348 @@ script PinestampTown_EventScript_PackedStall {
     }
     end
 }
+
+// ---- Grand Table (docs/orchid/pinestamp_tycoon.md) ----
+// The tycoon makes his offer on the green, and from the next market he has a stall of his own on the empty pitch across the
+// lane. His name's only in src/data/trainers.party, under TRAINER_GRAND_TABLE. No more than 16 characters fit round the
+// green, the player and whoever's following included, so two people stay away while he's here.
+// VAR_TEMP_1 = 1 until he's spoken to the player.
+
+// From ON_TRANSITION, after PinestampTown_EventScript_CheckMarket. This is where a market the player comes to counts
+script PinestampTown_EventScript_CheckTycoon {
+    setflag(FLAG_TEMP_PINESTAMP_HIDE_TYCOON)
+    setflag(FLAG_TEMP_PINESTAMP_HIDE_GRAND_TABLE)
+    clearflag(FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN)
+    setflag(FLAG_TEMP_PINESTAMP_HIDE_SHOPPER)
+    setflag(FLAG_TEMP_PINESTAMP_HIDE_KUEH)
+    if (!flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
+        return
+    }
+    clearflag(FLAG_TEMP_PINESTAMP_HIDE_KUEH)
+    callnative(Allotment_ComeToMarket)
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_NONE || var(VAR_RESULT) == ALLOTMENT_ACT_OVER) {
+        clearflag(FLAG_TEMP_PINESTAMP_HIDE_SHOPPER)
+        return
+    }
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_OFFER) {
+        clearflag(FLAG_TEMP_PINESTAMP_HIDE_TYCOON)
+        if (var(VAR_0x8005) == ALLOTMENT_CONTRACT_NONE) {
+            setvar(VAR_TEMP_1, 1)
+        }
+        return
+    }
+    clearflag(FLAG_TEMP_PINESTAMP_HIDE_GRAND_TABLE)
+    setflag(FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN)
+    if (var(VAR_RESULT) != ALLOTMENT_ACT_CO_OP) { // his customers, until the Co-op
+        setobjectxyperm(LOCALID_PINESTAMP_SHOPPER_1, 15, 17)
+        setobjectxyperm(LOCALID_PINESTAMP_SHOPPER_2, 13, 17)
+    }
+    if (var(VAR_0x8006) >= ALLOTMENT_GRIP_SHUT) {
+        setflag(FLAG_TEMP_PINESTAMP_HIDE_KUEH)
+    }
+    return
+}
+
+// From ON_LOAD. His pitch is packed up between markets, like the others
+script PinestampTown_EventScript_SetUpGrandTable {
+    if (flag(FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN)) {
+        call(PinestampTown_EventScript_OpenGrandTable)
+        return
+    }
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_UNDERCUT || var(VAR_RESULT) == ALLOTMENT_ACT_SQUEEZE || var(VAR_RESULT) == ALLOTMENT_ACT_CO_OP) {
+        call(PinestampTown_EventScript_PackUpGrandTable)
+    }
+    return
+}
+
+script(local) PinestampTown_EventScript_OpenGrandTable {
+    setmetatile(13, 13, 0x370, FALSE)
+    setmetatile(14, 13, 0x371, FALSE)
+    setmetatile(15, 13, 0x372, FALSE)
+    setmetatile(13, 14, 0x378, TRUE)
+    setmetatile(14, 14, 0x379, TRUE)
+    setmetatile(15, 14, 0x37A, TRUE)
+    setmetatile(13, 15, 0x380, TRUE)
+    setmetatile(14, 15, 0x381, FALSE)
+    setmetatile(15, 15, 0x382, TRUE)
+    setmetatile(13, 16, 0x388, TRUE)
+    setmetatile(14, 16, 0x389, TRUE)
+    setmetatile(15, 16, 0x38A, TRUE)
+    return
+}
+
+script(local) PinestampTown_EventScript_PackUpGrandTable {
+    setmetatile(13, 13, 0x3A0, FALSE)
+    setmetatile(14, 13, 0x3A1, FALSE)
+    setmetatile(15, 13, 0x3A2, FALSE)
+    setmetatile(13, 14, 0x3A8, TRUE)
+    setmetatile(14, 14, 0x3A9, TRUE)
+    setmetatile(15, 14, 0x3AA, TRUE)
+    setmetatile(13, 15, 0x3B0, TRUE)
+    setmetatile(14, 15, 0x3B1, TRUE)
+    setmetatile(15, 15, 0x3B2, TRUE)
+    setmetatile(13, 16, 0x3B8, TRUE)
+    setmetatile(14, 16, 0x3B9, TRUE)
+    setmetatile(15, 16, 0x3BA, TRUE)
+    return
+}
+
+// Along the front of the back row of stalls. He walks over to whichever column the player's in, from (25, 20)
+script PinestampTown_EventScript_MeetTycoon {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    playse(SE_PIN)
+    applymovement(LOCALID_PINESTAMP_TYCOON, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown)
+    getplayerxy(VAR_0x8008, VAR_0x8009)
+    setvar(VAR_0x8009, 25)
+    while (var(VAR_0x8009) < VAR_0x8008) {
+        applymovement(LOCALID_PINESTAMP_TYCOON, moves(walk_right))
+        waitmovement(LOCALID_PINESTAMP_TYCOON)
+        addvar(VAR_0x8009, 1)
+    }
+    while (var(VAR_0x8009) > VAR_0x8008) {
+        applymovement(LOCALID_PINESTAMP_TYCOON, moves(walk_left))
+        waitmovement(LOCALID_PINESTAMP_TYCOON)
+        subvar(VAR_0x8009, 1)
+    }
+    applymovement(LOCALID_PINESTAMP_TYCOON, moves(walk_up))
+    waitmovement(0)
+    call(PinestampTown_EventScript_Offer)
+    closemessage
+    applymovement(LOCALID_PINESTAMP_TYCOON, moves(walk_down))
+    waitmovement(0)
+    releaseall
+    end
+}
+
+script PinestampTown_EventScript_TycoonOnGreen {
+    lock
+    faceplayer
+    setvar(VAR_TEMP_1, 0)
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_0x8005) == ALLOTMENT_CONTRACT_SIGNED) {
+        msgbox(format("I've got my eye on that pitch across the lane. Next market day, partner! Bring everything you can carry."))
+    } else {
+        call(PinestampTown_EventScript_Offer)
+    }
+    release
+    end
+}
+
+// He asks until the player signs. After they've torn it up he doesn't ask again
+script(local) PinestampTown_EventScript_Offer {
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_0x8005) == ALLOTMENT_CONTRACT_NONE) {
+        msgbox(format("So you're the one who grows all this! Carrots with the mud still on them. People in Juran City would pay extra for that mud."))
+        buffertrainername(STR_VAR_1, TRAINER_GRAND_TABLE)
+        msgbox(format("The name's {STR_VAR_1}.\nTycoon {STR_VAR_1}, they call me.\pThey're very kind. I'm in hotels, mostly.\pThis is my new venture. Grand Table! “From our field to your table.” All it needs is a field."))
+        msgbox(format("So here's my offer. I'll buy up to 30 of any crop you grow, at every market, for a quarter more than full price.\pIt doesn't matter what the stalls say they've had enough of. I never have enough."))
+        msgbox(format("It's all in the contract. There's a little small print, but there always is! Don't trouble yourself with it.\pWhat do you say? Partners?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("Changed your mind? Nobody's counting! The offer stands. Up to 30 of any crop, at every market, and a quarter more than full price."))
+        msgbox(format("So, what do you say? Partners?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) {
+        setvar(VAR_0x8005, ALLOTMENT_CONTRACT_REFUSED)
+        callnative(Allotment_ChangeContract)
+        msgbox(format("Not today? Quite right. Never sign anything on an empty stomach.\pI'll ask you again. I'm a very patient man."))
+        return
+    }
+    setvar(VAR_0x8005, ALLOTMENT_CONTRACT_SIGNED)
+    callnative(Allotment_ChangeContract)
+    closemessage
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} signed the contract with Grand Table."))
+    waitfanfare
+    waitmessage
+    msgbox(format("Splendid! Keep the pen. You'll find we look after our growers."))
+    return
+}
+
+// At his stall
+script PinestampTown_EventScript_Tycoon {
+    lock
+    faceplayer
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_CO_OP) {
+        goto(PinestampTown_EventScript_TycoonShowdown)
+    }
+    switch (var(VAR_0x8005)) {
+        case ALLOTMENT_CONTRACT_SIGNED:
+            call(PinestampTown_EventScript_TycoonPartner)
+        case ALLOTMENT_CONTRACT_ENDED:
+            msgbox(format("No hard feelings about the contract! I never hold a grudge. They don't pay anything."))
+        default:
+            call(PinestampTown_EventScript_Offer)
+    }
+    release
+    end
+}
+
+script(local) PinestampTown_EventScript_TycoonPartner {
+    callnative(Allotment_CheckContract)
+    if (var(VAR_RESULT) == TRUE) {
+        message(format("There's my favourite grower! What have you got for me today?"))
+    } else {
+        message(format("Ah, partner. The price has come down a little, I'm afraid. A fifth under the market. It's all there on page four, in the small print."))
+    }
+    waitmessage
+    callnative(Allotment_CheckNextStep)
+    dynmultipush("Sell crops", 0)
+    if (var(VAR_RESULT) == ALLOTMENT_STEP_FIND_OUT) {
+        dynmultipush("Look at the ledger", 1)
+    }
+    dynmultipush("End the contract", 2)
+    dynmultipush("Nothing", 3)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            setvar(VAR_0x8004, ALLOTMENT_BUYER_TYCOON)
+            callnative(Allotment_CountGoodsToSell)
+            if (var(VAR_RESULT) == 0) {
+                msgbox(format("Nothing left in that store of yours? I take crops, fresh from the ground, up to 30 of each. Do grow faster!"))
+            } else {
+                call(PinestampAllotments_EventScript_SellGoods)
+                msgbox(format("A pleasure, as always."))
+            }
+        case 1:
+            call(PinestampTown_EventScript_Ledger)
+        case 2:
+            msgbox(format("End it? My dear partner! Who else is going to pay you for all those carrots?\pYou're quite sure?"), MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES) {
+                setvar(VAR_0x8005, ALLOTMENT_CONTRACT_ENDED)
+                callnative(Allotment_ChangeContract)
+                closemessage
+                playse(SE_M_SCRATCH)
+                delay(20)
+                message(format("{PLAYER} tore up the contract!"))
+                waitmessage
+                waitbuttonpress
+                msgbox(format("Well! That was only a copy, but I do take the point.\pIt's a small town, you know. I wonder whether they'll have you back."))
+            } else {
+                msgbox(format("I thought so. You've a head for business."))
+            }
+        default:
+            msgbox(format("Any time. My door's always open. It's a stall, you see."))
+    }
+    return
+}
+
+// What the player finds from the inside
+script(local) PinestampTown_EventScript_Ledger {
+    msgbox(format("The tycoon turns round to shake a customer's hand. The ledger's lying open next to the pumpkins."))
+    msgbox(format("“Carrots, 900. Cabbages, 600. In by air.\nCollect from Changu Airport, crates by the trucks.”"))
+    msgbox(format("“Labels, GROWN IN PINESTAMP: 5,000.\nTo go on before the van leaves.”"))
+    msgbox(format("“Paid to T., for loading and for hands.”\p“Paid to farms in Pinestamp, not counting {PLAYER}: ¥0.”"))
+    setvar(VAR_0x8005, ALLOTMENT_EVIDENCE_TOLD)
+    callnative(Allotment_FindEvidence)
+    msgbox(format("Admiring my handwriting? Everybody does."))
+    return
+}
+
+// The Co-op's day, or any market after it if the player lost
+script PinestampTown_EventScript_TycoonShowdown {
+    callnative(Allotment_GetOutsold)
+    if (var(VAR_RESULT) == FALSE) {
+        callnative(Allotment_CheckCoOp)
+        msgbox(format("A co-op! All the little stalls in one big one. How charming.\pI give it until lunchtime. I've been doing this for a very long time."))
+        release
+        end
+    }
+    msgbox(format("Not one carrot since ten o'clock. Not one! Do you know how long it is since anybody outsold me at my own table?"))
+    msgbox(format("Let's settle this like business people. One battle. If I win, your little Co-op packs up and goes home.\pIf you win, I do. That's fair, isn't it? I'm always fair."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Take your time. It isn't as if I've got any customers."))
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_GRAND_TABLE, PinestampTown_Text_TycoonDefeat)
+    msgbox(format("Well, well. You drive a hard bargain, and you don't even charge for it.\pIt's a pretty little town. You're welcome to it."))
+    msgbox(format("I've got a hotel to open, and there are much bigger tables than this one. Do look me up, if you're ever in Juran City.\pI never forget a face that's cost me money."))
+    closemessage
+    callnative(Allotment_BeatTycoon)
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_TRUCK_MOVE)
+    removeobject(LOCALID_PINESTAMP_TYCOON_STALL)
+    removeobject(LOCALID_PINESTAMP_GRAND_TABLE_HAND)
+    clearflag(FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN)
+    setmetatile(13, 13, 0x1, FALSE)
+    setmetatile(14, 13, 0x1, FALSE)
+    setmetatile(15, 13, 0x1, FALSE)
+    setmetatile(13, 14, 0x1, FALSE)
+    setmetatile(14, 14, 0x1, FALSE)
+    setmetatile(15, 14, 0x1, FALSE)
+    setmetatile(13, 15, 0x1, FALSE)
+    setmetatile(14, 15, 0x1, FALSE)
+    setmetatile(15, 15, 0x1, FALSE)
+    setmetatile(13, 16, 0x1, FALSE)
+    setmetatile(14, 16, 0x1, FALSE)
+    setmetatile(15, 16, 0x1, FALSE)
+    special(DrawWholeMapView)
+    if (flag(FLAG_TEMP_PINESTAMP_HIDE_KUEH)) {
+        addobject(LOCALID_PINESTAMP_KUEH_SELLER)
+    }
+    delay(60)
+    fadescreen(FADE_FROM_BLACK)
+    playfanfare(MUS_OBTAIN_BADGE)
+    message(format("Grand Table has packed up and gone!"))
+    waitfanfare
+    waitmessage
+    msgbox(format("There's something in the grass, where the tycoon was standing."))
+    giveitem(ITEM_CARD_KEY)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("“Grand Juran Hotel & Casino.”\nBut the sign in Juran City says it hasn't opened yet…"))
+    }
+    release
+    end
+}
+
+text PinestampTown_Text_TycoonDefeat {
+    format("Dear me. That wasn't in the forecast.")
+}
+
+script PinestampTown_EventScript_GrandTableHand {
+    lock
+    faceplayer
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_CO_OP) {
+        msgbox(format("Nobody's bought anything for an hour. Can I go home now? This apron itches."))
+    } elif (var(VAR_0x8005) == ALLOTMENT_CONTRACT_SIGNED) {
+        msgbox(format("You're the one who grows things, right? Out of the ground? Huh.\pTalk to the boss if you're selling. I only do the stacking."))
+    } else {
+        msgbox(format("Grand Table. From our field to your table.\pWhat field? The, er, big one. With the plants in it."))
+    }
+    release
+    end
+}
+
+// The front of his stall, either side of the hand
+script PinestampTown_EventScript_GrandTable {
+    if (flag(FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN)) {
+        msgbox(format("“Grown in Pinestamp”, says the stamp on every box. It's all half the price of anything on the green."), MSGBOX_SIGN)
+        end
+    }
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_UNDERCUT || var(VAR_RESULT) == ALLOTMENT_ACT_SQUEEZE || var(VAR_RESULT) == ALLOTMENT_ACT_CO_OP) {
+        msgbox(format("The stall is packed up.\p“Grand Table. From our field to your table.”"), MSGBOX_SIGN)
+    }
+    end
+}
+
+// When his grip keeps the cart shut
+script PinestampTown_EventScript_KuehCart {
+    if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN) && flag(FLAG_TEMP_PINESTAMP_HIDE_KUEH)) {
+        msgbox(format("“No kueh today. Nobody was buying, so we've stayed at home. Grandmother sends her love.”"), MSGBOX_SIGN)
+    }
+    end
+}
+
+// ---- The market, set up ----
 
 // Printed by dev_scripts/pinestamp_tileset/town_layouts.py --market
 script PinestampTown_EventScript_SetUpMarket {

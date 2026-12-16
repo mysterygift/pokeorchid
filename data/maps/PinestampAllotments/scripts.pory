@@ -117,7 +117,9 @@ script PinestampAllotments_EventScript_Seng {
     setvar(VAR_0x8004, ALLOTMENT_RESIDENT_SENG)
     callnative(Allotment_Chat)
     call(PinestampAllotments_EventScript_PerkNews)
-    message(format("Anything you need?"))
+    call(PinestampAllotments_EventScript_TycoonTalk)
+    call(PinestampAllotments_EventScript_LeftBehind)
+    call(PinestampAllotments_EventScript_SengsAdvice)
     call(PinestampAllotments_EventScript_Neighbour)
     switch (var(VAR_RESULT)) {
         case ALLOTMENT_TALK_IMPROVE:
@@ -400,10 +402,12 @@ script PinestampAllotments_EventScript_Neighbour {
     waitmessage
     callnative(Allotment_PushNeighbourMenu)
     dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    while (var(VAR_RESULT) == ALLOTMENT_TALK_GIFT || var(VAR_RESULT) == ALLOTMENT_TALK_ORDER) {
+    while (var(VAR_RESULT) == ALLOTMENT_TALK_GIFT || var(VAR_RESULT) == ALLOTMENT_TALK_ORDER || var(VAR_RESULT) == ALLOTMENT_TALK_FAVOUR) {
         callnative(Allotment_HideHearts) // the list of goods would cover the name
         if (var(VAR_RESULT) == ALLOTMENT_TALK_GIFT) {
             call(PinestampAllotments_EventScript_Gift)
+        } elif (var(VAR_RESULT) == ALLOTMENT_TALK_FAVOUR) {
+            call(PinestampAllotments_EventScript_Favour)
         } else {
             call(PinestampAllotments_EventScript_Order)
         }
@@ -615,6 +619,231 @@ script(local) PinestampAllotments_EventScript_Swap {
         waitmessage
         callnative(Allotment_PushSwaps)
         dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    }
+    return
+}
+
+// ---- Grand Table (docs/orchid/pinestamp_tycoon.md) ----
+
+// After PinestampAllotments_EventScript_PerkNews: what this person thinks of the tycoon, and of the player for dealing with him.
+// Each of these is said once. Keeps VAR_0x8009. VAR_0x8004 = ALLOTMENT_RESIDENT_* afterwards
+script PinestampAllotments_EventScript_TycoonTalk {
+    callnative(Allotment_GetOpinion)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_OPINION_FIRST:
+            if (var(VAR_0x8005) == ALLOTMENT_CONTRACT_SIGNED) {
+                call(PinestampAllotments_EventScript_TycoonHurt)
+            } elif (var(VAR_0x8005) == ALLOTMENT_CONTRACT_ENDED) {
+                call(PinestampAllotments_EventScript_TycoonEnded)
+            } else {
+                call(PinestampAllotments_EventScript_TycoonRefused)
+            }
+        case ALLOTMENT_OPINION_DIRE:
+            call(PinestampAllotments_EventScript_TycoonDire)
+        case ALLOTMENT_OPINION_AFTER:
+            call(PinestampAllotments_EventScript_TycoonAfter)
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_TycoonRefused {
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_RESIDENT_SENG:
+            msgbox(format("So that's Grand Table. I've seen his sort before. Twenty years ago it was a golf course.\pYou told him no, did you? Good. So did I. I've still got one of the balls."))
+        case ALLOTMENT_RESIDENT_COLLECTOR:
+            msgbox(format("Everything on that new stall's got a stamp on it! “Grown in Pinestamp.” I've never seen so many.\pI've never seen them so neat, either."))
+        case ALLOTMENT_RESIDENT_FAMILY:
+            msgbox(format("That tycoon's been to see me. He wanted to know who owns the land out there, where the beds are.\pHe brought a fruit basket. There wasn't one thing in it from round here."))
+        case ALLOTMENT_RESIDENT_CARVER:
+            msgbox(format("He wanted shelves for that stall of his. Good pine, he said, and never mind the price. I told him I'd run out.\pThere's a whole forest behind me. He wrote it down."))
+        case ALLOTMENT_RESIDENT_BAKER:
+            msgbox(format("Have you seen what he's asking for a loaf? It's less than I pay for the flour! I don't know how he does it.\pThank you for saying no to him. We've all had a word, and there's a tenth extra in it for you, at every stall."))
+        case ALLOTMENT_RESIDENT_BEEKEEPER:
+            msgbox(format("Such nice manners, that tycoon. He bought a jar of everything, dear.\pCombee won't go near his stall, though. All that fruit, and not one of them will land on it."))
+        case ALLOTMENT_RESIDENT_MILLER:
+            msgbox(format("Grand Table wants all the flour I can grind. It's the biggest order I've had in years.\pI ought to be pleased. I keep telling myself that."))
+        default:
+            msgbox(format("He bought every seed on the cart! Then he asked me what they grow into.\pIt's my best week in years. So why does it feel as if I've done something wrong?"))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_TycoonHurt {
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_RESIDENT_SENG:
+            msgbox(format("I hear you've signed up with him. Well, it's your field.\pTwenty years ago it was a golf course. One of us signed for that, too. We don't see much of him."))
+        case ALLOTMENT_RESIDENT_COLLECTOR:
+            msgbox(format("You work for Grand Table now? Do you get the stamps free?\pEverybody's a bit cross with you. I'm only cross on market days."))
+        case ALLOTMENT_RESIDENT_FAMILY:
+            msgbox(format("Your name's on his contract, I hear. I'm not going to say anything about it.\pI'm just going to stand here and not say it."))
+        case ALLOTMENT_RESIDENT_CARVER:
+            msgbox(format("So you've gone in with him. I was halfway through carving you a Zigzagoon.\pI'll find something else to do with it. It might make a spoon."))
+        case ALLOTMENT_RESIDENT_BAKER:
+            msgbox(format("Oh. It's you. I saw your vegetables on his stall. They looked very nice.\pNo, no. It's only business. I do know that."))
+        case ALLOTMENT_RESIDENT_BEEKEEPER:
+            msgbox(format("I'm sure you had your reasons, dear. I told Combee so.\pThey went very quiet."))
+        case ALLOTMENT_RESIDENT_MILLER:
+            msgbox(format("I can't say much, can I? He's my biggest order in years.\pIt doesn't feel very good, though. Does it?"))
+        default:
+            msgbox(format("You signed up with him, too? He's bought every seed I had.\pThat makes two of us who can't look the baker in the eye."))
+    }
+    return
+}
+
+// Three of them would like something first (sFavours in src/data/allotment.h)
+script(local) PinestampAllotments_EventScript_TycoonEnded {
+    callnative(Allotment_CheckFavour)
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_RESIDENT_SENG:
+            msgbox(format("You tore it up? That took some doing. Sit down. Have some tea.\pThe baker took it hardest. The beekeeper did, too, and so did my old neighbour. Put things right with those three, and the rest will come round."))
+        case ALLOTMENT_RESIDENT_COLLECTOR:
+            msgbox(format("You ripped it up? The whole contract? Can I have a corner?\pJust the corner with the stamp on."))
+        case ALLOTMENT_RESIDENT_FAMILY:
+            msgbox(format("So that's over with. Good. There were eleven of us at dinner, and nobody would say your name.\pYou can bring me {STR_VAR_1}.\pI'll make soup for the lot of them. Nobody stays cross over soup."))
+        case ALLOTMENT_RESIDENT_CARVER:
+            msgbox(format("You've broken it off? Then I'd better finish that Zigzagoon of yours.\pIt's a spoon at the moment. Give me a while."))
+        case ALLOTMENT_RESIDENT_BAKER:
+            msgbox(format("You've broken it off? I knew you would! Well, I hoped you would.\pIf you want to make it up to me, I could do with {STR_VAR_1}.\pI'm going to bake until that stall of his looks silly."))
+        case ALLOTMENT_RESIDENT_BEEKEEPER:
+            msgbox(format("There you are, dear. I knew you'd see sense. Combee did, too.\pThere is one little thing. I'm making jam for everybody he's upset. Could you find me {STR_VAR_1}?"))
+        case ALLOTMENT_RESIDENT_MILLER:
+            msgbox(format("You got out, then. Good for you. I've told him he can have what I've ground already, and not one sack more."))
+        default:
+            msgbox(format("You tore it up? Just like that? I didn't know you could do that!\pI'm going to have to think about this."))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_TycoonDire {
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_RESIDENT_SENG:
+            msgbox(format("I walked round the green last market day. Half the stalls had nobody at them. I counted twice.\pHe doesn't have to buy the town, you see. He only has to wait. So let's not make it easy for him."))
+        case ALLOTMENT_RESIDENT_COLLECTOR:
+            msgbox(format("The kueh cart's stopped coming. I'd saved a whole page for kueh wrappers!"))
+        case ALLOTMENT_RESIDENT_FAMILY:
+            msgbox(format("My youngest grandchild asked me if we're moving to the city. Five generations here, and there's a bag packed by the door.\pI looked inside. It's got a carrot in it."))
+        case ALLOTMENT_RESIDENT_CARVER:
+            msgbox(format("I haven't sold a thing in two markets. He's got plastic Zigzagoon over there now.\pThey don't even have splinters."))
+        case ALLOTMENT_RESIDENT_BAKER:
+            msgbox(format("He wants to buy me out. I've got his letter here, all filled in. It only needs my name, and I've picked up the pen twice today.\pDon't let me do it. Sell something at the stalls, or fill an order. Just let me see that somebody's still buying from us."))
+            setvar(VAR_0x8004, ALLOTMENT_STALL_BAKERY)
+            callnative(Allotment_GetStake)
+            if (var(VAR_RESULT) == ALLOTMENT_STAKE_CO_OWNER) {
+                msgbox(format("And half of it's yours! What would I have told you?"))
+            }
+        case ALLOTMENT_RESIDENT_BEEKEEPER:
+            msgbox(format("I took all my jam home again, dear. Every last jar.\pCombee aren't dancing. They always dance at this time of year."))
+        case ALLOTMENT_RESIDENT_MILLER:
+            msgbox(format("He's dropped his price. Take it or leave it, he says. Who else is there?\pThere used to be everybody else. That's who."))
+        default:
+            msgbox(format("He doesn't want any more seeds. He never planted the first lot! They're still in the van.\pWhat sort of farm doesn't need seeds?"))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_TycoonAfter {
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_RESIDENT_SENG:
+            msgbox(format("That's him gone, then. The golf course took us three years. You're quicker than we were.\pThat pitch across the lane's empty again. Somebody ought to do something with it, one of these days."))
+        case ALLOTMENT_RESIDENT_COLLECTOR:
+            msgbox(format("I got one of his stamps before he left! It's a fake, so that makes it evidence.\pI've got two stamps now! One of them's a crime!"))
+        case ALLOTMENT_RESIDENT_FAMILY:
+            msgbox(format("He doesn't want the land any more. Nobody's going to put anything on those beds but muck.\pI've kept the fruit basket. It's a good basket."))
+        case ALLOTMENT_RESIDENT_CARVER:
+            msgbox(format("I've carved him, look! That's his face when the Co-op sold more than he did. I think I got the eyebrows just right."))
+        case ALLOTMENT_RESIDENT_BAKER:
+            msgbox(format("I put his letter in the oven. It burned beautifully. I got two trays of buns out of it!\pEverybody's back at the stalls. Thank you. I mean it."))
+        case ALLOTMENT_RESIDENT_BEEKEEPER:
+            msgbox(format("Combee were all over that empty pitch this morning, dear. Dancing!\pI think they were being rude."))
+        case ALLOTMENT_RESIDENT_MILLER:
+            msgbox(format("I'm back to grinding for people who eat the bread. It's a smaller order. I sleep better, though."))
+        default:
+            msgbox(format("He went off without his seeds, so I've sold them all over again. He's the best customer I've ever had!"))
+    }
+    return
+}
+
+// What somebody wants before they'll stand up with a player who signed. It pays the full price, like an order
+script(local) PinestampAllotments_EventScript_Favour {
+    callnative(Allotment_CheckFavour)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("It's {STR_VAR_1} I'm after. There's no hurry.\pYou've got this many so far: {STR_VAR_3}"))
+        return
+    }
+    msgbox(format("Is that {STR_VAR_1}? For me?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("It'll keep. You know where I am."))
+        return
+    }
+    callnative(Allotment_BringFavour)
+    callnative(Allotment_ShowHearts)
+    playse(SE_SHOP)
+    msgbox(format("Here's ¥{STR_VAR_2}.\nI won't hear a word about it!"))
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_RESIDENT_BAKER:
+            msgbox(format("Look at it all! As far as I'm concerned, you never signed a thing. I'm with you."))
+        case ALLOTMENT_RESIDENT_BEEKEEPER:
+            msgbox(format("Oh, aren't they lovely? You'll have the first jar, dear. Combee and I are right behind you."))
+        default:
+            msgbox(format("That'll do nicely. I'll tell them who brought it, too. All eleven of them. You can count on us."))
+    }
+    return
+}
+
+// Uncle Seng's line before the menu, and what to do about the tycoon next
+script(local) PinestampAllotments_EventScript_SengsAdvice {
+    callnative(Allotment_CheckNextStep)
+    if (var(VAR_RESULT) == ALLOTMENT_STEP_READY) {
+        call(PinestampAllotments_EventScript_PlanCoOp)
+        callnative(Allotment_CheckNextStep)
+    }
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_STEP_FIND_OUT:
+            callnative(Allotment_GetTycoon)
+            if (var(VAR_0x8005) == ALLOTMENT_CONTRACT_SIGNED) {
+                message(format("You're in and out of that stall of his. If I were you, I'd want to see his books."))
+            } else {
+                message(format("Nobody sells that cheap and grows it, too. Ask around town. Somebody must have noticed something."))
+            }
+        case ALLOTMENT_STEP_AIRPORT:
+            message(format("Crates by the trucks, over at Changu Airport? I'd go and have a look at those."))
+        case ALLOTMENT_STEP_CONTRACT:
+            message(format("So none of it's from here! Then you'd better tear up that contract, before we do anything else."))
+        case ALLOTMENT_STEP_FAVOURS:
+            message(format("The baker, the beekeeper and my old neighbour. Put things right with them, and we can make a start."))
+        case ALLOTMENT_STEP_CO_OP:
+            callnative(Allotment_GetOutsold)
+            if (var(VAR_RESULT) == TRUE) {
+                message(format("We outsold him, and he's still there! Somebody had better go and tell him it's over."))
+            } else {
+                message(format("It's the Co-op's turn, next market day. Fill up your store. We'll sell the lot!"))
+            }
+        default:
+            message(format("Anything you need?"))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_PlanCoOp {
+    msgbox(format("Let's see that label. “Product of Galar”! He's never grown so much as a bean sprout.\pIt comes in by the crate, he sticks our name on it, and we're the ones going out of business."))
+    msgbox(format("Well, I've had a word with the others. One market, with every stall together. The Pinestamp Co-op!\pIf we outsell him with his own customers watching, what's he got left?"))
+    msgbox(format("We'll want plenty to sell, so fill that store of yours. Shall I tell them it's on?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No hurry. They've waited this long."))
+        return
+    }
+    callnative(Allotment_AgreeCoOp)
+    callnative(Allotment_CheckCoOp)
+    msgbox(format("Next market day, then! Whatever you sell, at any of the stalls, counts for all of us.\pWe need to sell: {STR_VAR_2}\pGolf course, my foot."))
+    return
+}
+
+// He dropped it on the green, if the player couldn't carry it
+script(local) PinestampAllotments_EventScript_LeftBehind {
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_OVER && !checkitem(ITEM_CARD_KEY)) {
+        msgbox(format("That tycoon dropped this on the green. You'd better have it."))
+        giveitem(ITEM_CARD_KEY)
     }
     return
 }
@@ -917,6 +1146,7 @@ script PinestampAllotments_EventScript_Miller {
     callnative(Allotment_Chat)
     copyvar(VAR_0x8009, VAR_RESULT)
     call(PinestampAllotments_EventScript_PerkNews)
+    call(PinestampAllotments_EventScript_TycoonTalk)
     switch (var(VAR_0x8009)) {
         case 0: message(format("Don't mind the flour. It gets everywhere. I've found it in my shoes."))
         case 1: message(format("Straw, old Berries, all sorts. It goes on my heap and comes out as compost. Care to swap?"))
@@ -947,6 +1177,7 @@ script PinestampAllotments_EventScript_SeedMerchant {
     callnative(Allotment_Chat)
     copyvar(VAR_0x8009, VAR_RESULT)
     call(PinestampAllotments_EventScript_PerkNews)
+    call(PinestampAllotments_EventScript_TycoonTalk)
     switch (var(VAR_0x8009)) {
         case 0: message(format("Every one of these is a whole plant, folded up very small. Isn't that something?"))
         case 1: message(format("I've carried tomato seeds over three mountains. I've hardly ever tasted a tomato."))
@@ -1075,6 +1306,17 @@ script PinestampAllotments_EventScript_SellGoods {
             updatemoneybox
             playse(SE_SHOP)
             msgbox(format("That's ¥{STR_VAR_2}. Thank you!"))
+            if (var(VAR_0x8004) != ALLOTMENT_BUYER_MERCHANT) {
+                callnative(Allotment_CheckOutsold)
+                if (var(VAR_RESULT) == TRUE) {
+                    closemessage
+                    playfanfare(MUS_OBTAIN_ITEM)
+                    message(format("The Pinestamp Co-op has outsold Grand Table!"))
+                    waitfanfare
+                    waitmessage
+                    msgbox(format("Across the lane, a certain tycoon has stopped smiling."))
+                }
+            }
         }
         callnative(Allotment_CountGoodsToSell)
     }
@@ -1563,6 +1805,10 @@ script PinestampAllotments_EventScript_NeighboursPlot {
 script PinestampAllotments_EventScript_Board {
     lockall
     msgbox(format("Pinestamp Allotments\n“Beds to let. Ask for Seng.”"))
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_SQUEEZE || var(VAR_RESULT) == ALLOTMENT_ACT_CO_OP) {
+        msgbox(format("There's a smart new notice pinned over the top.\p“An offer has been received for this land. All enquiries to Grand Table.”"))
+    }
     callnative(Allotment_GetState)
     if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
         call(PinestampAllotments_EventScript_BoardMarket)

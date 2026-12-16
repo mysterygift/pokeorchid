@@ -13,6 +13,7 @@ script PinestampTown_House3_EventScript_Npc1 {
     callnative(Allotment_Chat)
     copyvar(VAR_0x8009, VAR_RESULT)
     call(PinestampAllotments_EventScript_PerkNews)
+    call(PinestampAllotments_EventScript_TycoonTalk)
     switch (var(VAR_0x8009)) {
         case 0: message(format("I carve little Pokémon out of pine wood. The Zigzagoon ones sell best."))
         case 1: message(format("The trick is to look at the wood until you can see the Pokémon. Then you take away everything else."))

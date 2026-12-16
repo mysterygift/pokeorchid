@@ -3,6 +3,9 @@
 
 #include "constants/allotment.h"
 
+struct Trainer;
+struct TrainerMon;
+
 // Rules
 bool32 Allotment_Plant(u32 plot, u32 crop);
 bool32 Allotment_IsWatered(u32 plot);
@@ -56,6 +59,17 @@ bool32 Allotment_FillOrder(u32 resident);
 u32 Allotment_DoSwap(u32 i, u32 berry);
 void Allotment_NewDay(u32 days);
 void Allotment_GetPhoneReport(u8 *dest);
+
+// Grand Table
+u32 Allotment_GetGripBand(void);
+bool32 Allotment_IsPaidWell(void);
+void Allotment_SetContract(u32 contract);
+bool32 Allotment_DoFavour(u32 resident);
+u32 Allotment_GetNextStep(void);
+bool32 Allotment_IsCoOpDay(void);
+bool32 Allotment_TryOutsell(void);
+u32 Allotment_TakeOpinion(u32 resident);
+u32 Allotment_GetTycoonTeam(const struct Trainer *trainer, struct TrainerMon *team);
 
 // The map. Positions are the map grid's, MAP_OFFSET included
 u32 Allotment_GetPlotAt(s32 x, s32 y);
@@ -170,6 +184,21 @@ void Allotment_GetStake(void);
 void Allotment_BuyStake(void);
 void Allotment_LearnFromStall(void);
 void Allotment_CollectCut(void);
+void Allotment_ComeToMarket(void);
+void Allotment_AgreeCoOp(void);
+void Allotment_BeatTycoon(void);
+void Allotment_GetTycoon(void);
+void Allotment_GetOpinion(void);
+void Allotment_ChangeContract(void);
+void Allotment_CheckContract(void);
+void Allotment_CheckNextStep(void);
+void Allotment_FindEvidence(void);
+void Allotment_GetEvidence(void);
+void Allotment_CheckCoOp(void);
+void Allotment_CheckOutsold(void);
+void Allotment_GetOutsold(void);
+void Allotment_CheckFavour(void);
+void Allotment_BringFavour(void);
 void Allotment_DebugReset(void);
 void Allotment_DebugSeeds(void);
 void Allotment_DebugPlantAll(void);
@@ -184,5 +213,8 @@ void Allotment_DebugMulch(void);
 void Allotment_DebugStakes(void);
 void Allotment_DebugRecipes(void);
 void Allotment_DebugFinishJobs(void);
+void Allotment_DebugAct(void);
+void Allotment_DebugContract(void);
+void Allotment_DebugGrip(void);
 
 #endif // GUARD_ALLOTMENT_H

@@ -2,6 +2,7 @@
 #include "allotment.h"
 #include "clock.h"
 #include "cottage.h"
+#include "data.h"
 #include "decoration.h"
 #include "decoration_inventory.h"
 #include "event_data.h"
@@ -25,6 +26,7 @@
 #include "constants/metatile_labels.h"
 #include "constants/moves.h"
 #include "constants/orchard_avenue.h"
+#include "constants/species.h"
 #include "constants/siirtc.h"
 
 static struct Allotment *StartFarm(void)
@@ -38,7 +40,7 @@ TEST("Allotment: a plot takes four bytes of the save")
 {
     EXPECT_EQ(sizeof(struct AllotmentPlot), 4);
     EXPECT_EQ(sizeof(struct Allotment), 4 + 4 * ALLOTMENT_PLOT_COUNT + ALLOTMENT_GOOD_CAPACITY * 2 + ALLOTMENT_SEED_CAPACITY + 8 + 4 * ALLOTMENT_JOB_COUNT + 8
-                                        + ALLOTMENT_RESIDENT_COUNT + 8 + 4 * ALLOTMENT_ORDER_COUNT + 4 + 3 * ALLOTMENT_STALL_COUNT);
+                                        + ALLOTMENT_RESIDENT_COUNT + 8 + 4 * ALLOTMENT_ORDER_COUNT + 4 + 3 * ALLOTMENT_STALL_COUNT + 8);
 }
 
 TEST("Allotment: Uncle Seng starts the player off with one bed's worth of seeds")
@@ -359,6 +361,7 @@ TEST("Allotment: selling everything comes to what the menu said")
     Allotment_DebugFillStore();
     for (i = 1; i < ALLOTMENT_GOOD_COUNT; i++)
         farm->goods[i] = 2 * i;
+    Allotment_SetContract(ALLOTMENT_CONTRACT_SIGNED); // or the tycoon takes nothing
     SetMoney(&gSaveBlock1Ptr->money, 0);
     for (kinds = 0, before = 0, i = 1; i < ALLOTMENT_GOOD_COUNT; i++)
         before += Allotment_GetSalePrice(i, buyer, farm->goods[i]);
@@ -1741,6 +1744,607 @@ TEST("Allotment: a co-owner's cut is put by after each market, and only then")
     FakeRtc_AdvanceTimeBy(60, 0, 0, 0);
     DoTimeBasedEvents();
     EXPECT(farm->takings[ALLOTMENT_STALL_BAKERY] >= 3200 && farm->takings[ALLOTMENT_STALL_BAKERY] <= 4000);
+}
+
+// ---------------------------------------------------------------- Grand Table
+
+// The player walks into town on a market day, `count` times
+static void ComeToMarkets(u32 count)
+{
+    for (; count != 0; count--)
+    {
+        FakeRtc_AdvanceTimeBy(1, 0, 0, 0);
+        DoTimeBasedEvents();
+        Allotment_ComeToMarket();
+    }
+}
+
+// A farm with the tycoon's stall on the green for the first time, after this answer to his offer
+static struct Allotment *MeetTycoon(u32 contract)
+{
+    struct Allotment *farm = StartFarm();
+
+    Allotment_DebugEmptyStore();
+    farm->act = ALLOTMENT_ACT_OFFER;
+    farm->markets = 4;
+    Allotment_SetContract(contract);
+    ComeToMarkets(1);
+    return farm;
+}
+
+static u32 GetTycoonPrice(u32 good)
+{
+    return Allotment_GetStallPrice(good, ALLOTMENT_BUYER_TYCOON, 0);
+}
+
+TEST("Allotment: the tycoon comes at the fourth market, once the player's a partner in two stalls")
+{
+    u32 partners = 0, markets = 0, act = 0;
+    struct Allotment *farm;
+
+    PARAMETRIZE { partners = 2; markets = 3; act = ALLOTMENT_ACT_NONE; }
+    PARAMETRIZE { partners = 2; markets = 4; act = ALLOTMENT_ACT_OFFER; }
+    PARAMETRIZE { partners = 1; markets = 9; act = ALLOTMENT_ACT_NONE; }
+    PARAMETRIZE { partners = 4; markets = 4; act = ALLOTMENT_ACT_OFFER; }
+    farm = StartFarm();
+    memset(farm->stakes, ALLOTMENT_STAKE_NONE, sizeof(farm->stakes));
+    memset(farm->stakes, ALLOTMENT_STAKE_PARTNER, partners);
+    ComeToMarkets(markets);
+    EXPECT_EQ((u32)farm->act, act);
+    if (partners == 1) // and then at the next one
+    {
+        farm->stakes[ALLOTMENT_STALL_KUEH] = ALLOTMENT_STAKE_PARTNER;
+        ComeToMarkets(1);
+        EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_OFFER);
+    }
+}
+
+TEST("Allotment: a market counts once, however often the player comes back to town that day")
+{
+    u32 i;
+    struct Allotment *farm = StartFarm();
+
+    memset(farm->stakes, ALLOTMENT_STAKE_CO_OWNER, sizeof(farm->stakes));
+    ComeToMarkets(1);
+    for (i = 0; i < 10; i++)
+        Allotment_ComeToMarket();
+    EXPECT_EQ((u32)farm->markets, 1);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_NONE);
+}
+
+TEST("Allotment: an old save with stakes in the stalls meets the tycoon at its first market, with every stake or only two")
+{
+    u32 stakes = 0, partners = 0;
+    struct Allotment *farm;
+
+    PARAMETRIZE { stakes = ALLOTMENT_STAKE_PARTNER; partners = 2; }
+    PARAMETRIZE { stakes = ALLOTMENT_STAKE_CO_OWNER; partners = ALLOTMENT_STALL_COUNT; }
+    farm = StartFarm();
+    memset(&farm->lastMarket, 0, sizeof(*farm) - offsetof(struct Allotment, lastMarket));
+    memset(farm->stakes, 0, sizeof(farm->stakes));
+    memset(farm->stakes, stakes, partners);
+    farm->earned = 50000;
+    ComeToMarkets(1);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_OFFER);
+    EXPECT_EQ((u32)farm->contract, ALLOTMENT_CONTRACT_NONE);
+    EXPECT_EQ(farm->grip, 0);
+    Allotment_SetContract(ALLOTMENT_CONTRACT_REFUSED);
+    ComeToMarkets(1);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_UNDERCUT);
+}
+
+TEST("Allotment: the tycoon waits for an answer, then trades from the next market, whatever it was")
+{
+    u32 contract = 0;
+    struct Allotment *farm;
+
+    PARAMETRIZE { contract = ALLOTMENT_CONTRACT_REFUSED; }
+    PARAMETRIZE { contract = ALLOTMENT_CONTRACT_SIGNED; }
+    farm = StartFarm();
+    farm->act = ALLOTMENT_ACT_OFFER;
+    ComeToMarkets(5);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_OFFER);
+    EXPECT_EQ(farm->grip, 0);
+    Allotment_SetContract(contract);
+    ComeToMarkets(1);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_UNDERCUT);
+    EXPECT_EQ(farm->grip, 8);
+}
+
+TEST("Allotment: the squeeze starts at the fourth market for a player who refused, and the fifth for one who signed")
+{
+    u32 contract = 0, markets = 0;
+    struct Allotment *farm;
+
+    PARAMETRIZE { contract = ALLOTMENT_CONTRACT_REFUSED; markets = 4; }
+    PARAMETRIZE { contract = ALLOTMENT_CONTRACT_SIGNED; markets = 5; }
+    farm = MeetTycoon(contract);
+    ComeToMarkets(markets - 2);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_UNDERCUT);
+    EXPECT(Allotment_IsPaidWell());
+    ComeToMarkets(1);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_SQUEEZE);
+    EXPECT_EQ(Allotment_IsPaidWell(), contract != ALLOTMENT_CONTRACT_SIGNED);
+    ComeToMarkets(20); // and he doesn't go away by himself, or forget how long it's been
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_SQUEEZE);
+    EXPECT_EQ(Allotment_IsPaidWell(), contract != ALLOTMENT_CONTRACT_SIGNED);
+}
+
+TEST("Allotment: the contract pays a quarter above full price, and a fifth under it after four markets")
+{
+    u32 good;
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_SIGNED);
+
+    EXPECT_EQ(GetTycoonPrice(ALLOTMENT_GOOD_PUMPKINS), 300);
+    EXPECT_EQ(GetTycoonPrice(ALLOTMENT_GOOD_CARROTS), 50);
+    ComeToMarkets(3);
+    EXPECT_EQ(GetTycoonPrice(ALLOTMENT_GOOD_PUMPKINS), 300);
+    ComeToMarkets(1);
+    EXPECT_EQ(GetTycoonPrice(ALLOTMENT_GOOD_PUMPKINS), 192);
+    EXPECT_EQ(GetTycoonPrice(ALLOTMENT_GOOD_CARROTS), 32);
+    for (good = 1; good < ALLOTMENT_CROP_COUNT; good++) // whatever's in demand
+    {
+        u32 day;
+
+        for (day = 0; day < 30; day++)
+            EXPECT_EQ(Allotment_GetStallPrice(good, ALLOTMENT_BUYER_TYCOON, day), GetTycoonPrice(good));
+    }
+    EXPECT_EQ((u32)farm->contract, ALLOTMENT_CONTRACT_SIGNED);
+}
+
+TEST("Allotment: the tycoon takes 30 of each crop a market at one price, nothing else, and only with a contract")
+{
+    u32 price;
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_SIGNED);
+
+    price = GetTycoonPrice(ALLOTMENT_GOOD_CARROTS);
+    farm->goods[ALLOTMENT_GOOD_CARROTS] = 48;
+    farm->goods[ALLOTMENT_GOOD_WHEAT] = 48;
+    farm->goods[ALLOTMENT_GOOD_BREAD] = 10;
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_TYCOON, 20), 20 * price);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_TYCOON, 20), 10 * price);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_TYCOON, 1), 0);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_CARROTS], 18);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_WHEAT, ALLOTMENT_BUYER_TYCOON, 30), 30 * GetTycoonPrice(ALLOTMENT_GOOD_WHEAT));
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_BREAD, ALLOTMENT_BUYER_TYCOON, 10), 0);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_BREAD], 10);
+
+    ComeToMarkets(1);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_TYCOON, 5), 5 * price);
+    Allotment_SetContract(ALLOTMENT_CONTRACT_ENDED);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_TYCOON, 5), 0);
+    Allotment_SetContract(ALLOTMENT_CONTRACT_REFUSED);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_TYCOON, 5), 0);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_CARROTS], 13);
+}
+
+TEST("Allotment: what the tycoon buys doesn't fill up the stalls, and the other way round")
+{
+    u32 before;
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_SIGNED);
+
+    farm->goods[ALLOTMENT_GOOD_AUBERGINES] = 48;
+    before = Allotment_GetSalePrice(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_GREENGROCER, 10);
+    Allotment_Sell(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_TYCOON, 30);
+    farm->grip = 0;
+    EXPECT_EQ(Allotment_GetSalePrice(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_GREENGROCER, 10), before);
+
+    farm = MeetTycoon(ALLOTMENT_CONTRACT_SIGNED);
+    farm->goods[ALLOTMENT_GOOD_AUBERGINES] = 48;
+    Allotment_Sell(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_GREENGROCER, 18);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_BUYER_TYCOON, 30), 30 * GetTycoonPrice(ALLOTMENT_GOOD_AUBERGINES));
+}
+
+TEST("Allotment: a player who's refused gets a tenth more from every stall until the tycoon's gone, and nobody else does")
+{
+    u32 contract = 0, price = 0;
+    struct Allotment *farm;
+
+    PARAMETRIZE { contract = ALLOTMENT_CONTRACT_REFUSED; price = 517; }
+    PARAMETRIZE { contract = ALLOTMENT_CONTRACT_SIGNED; price = 470; }
+    PARAMETRIZE { contract = ALLOTMENT_CONTRACT_ENDED; price = 470; }
+    farm = StartFarm();
+    farm->act = ALLOTMENT_ACT_OFFER;
+    Allotment_SetContract(contract);
+    EXPECT_EQ(Allotment_GetStallPrice(ALLOTMENT_GOOD_VEG_BOX, ALLOTMENT_BUYER_GREENGROCER, 0), 470); // not until he's trading
+    ComeToMarkets(1);
+    EXPECT_EQ(Allotment_GetStallPrice(ALLOTMENT_GOOD_VEG_BOX, ALLOTMENT_BUYER_GREENGROCER, 0), price);
+    EXPECT_EQ(Allotment_GetStallPrice(ALLOTMENT_GOOD_VEG_BOX, ALLOTMENT_BUYER_MERCHANT, 0), 235);
+    Allotment_BeatTycoon();
+    EXPECT_EQ(Allotment_GetStallPrice(ALLOTMENT_GOOD_VEG_BOX, ALLOTMENT_BUYER_GREENGROCER, 0), 470);
+}
+
+TEST("Allotment: chats and gifts count for half while the player's signed, and hearts never drop")
+{
+    u32 i, before, whole, half;
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_REFUSED);
+
+    farm->goods[ALLOTMENT_GOOD_PAK_CHOI] = 48;
+    before = farm->friendship[ALLOTMENT_RESIDENT_SENG];
+    gSpecialVar_0x8004 = ALLOTMENT_RESIDENT_SENG;
+    for (i = 0; i < 4; i++)
+    {
+        Allotment_Chat();
+        Allotment_Give(ALLOTMENT_RESIDENT_SENG, ALLOTMENT_GOOD_PAK_CHOI);
+        FakeRtc_AdvanceTimeBy(1, 0, 0, 0);
+        DoTimeBasedEvents();
+    }
+    whole = farm->friendship[ALLOTMENT_RESIDENT_SENG] - before;
+    before += whole;
+    Allotment_SetContract(ALLOTMENT_CONTRACT_SIGNED);
+    EXPECT_EQ(farm->friendship[ALLOTMENT_RESIDENT_SENG], before);
+    for (i = 0; i < 4; i++)
+    {
+        Allotment_Chat();
+        Allotment_Give(ALLOTMENT_RESIDENT_SENG, ALLOTMENT_GOOD_PAK_CHOI);
+        FakeRtc_AdvanceTimeBy(1, 0, 0, 0);
+        DoTimeBasedEvents();
+    }
+    half = farm->friendship[ALLOTMENT_RESIDENT_SENG] - before;
+    EXPECT_EQ(half * 2, whole);
+    Allotment_SetContract(ALLOTMENT_CONTRACT_ENDED); // and back to whole ones
+    before += half;
+    Allotment_Chat();
+    EXPECT_GT(farm->friendship[ALLOTMENT_RESIDENT_SENG], before);
+}
+
+TEST("Allotment: his grip goes up with markets and what he's sold, and down with sales, orders and co-owners")
+{
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_SIGNED);
+
+    farm->goods[ALLOTMENT_GOOD_CARROTS] = 48;
+    farm->goods[ALLOTMENT_GOOD_CABBAGES] = 48;
+    SetMoney(&gSaveBlock1Ptr->money, 50000);
+    EXPECT_EQ(farm->grip, 8);
+    ComeToMarkets(1);
+    EXPECT_EQ(farm->grip, 16);
+    Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_TYCOON, 2);
+    EXPECT_EQ(farm->grip, 16);
+    Allotment_Sell(ALLOTMENT_GOOD_CABBAGES, ALLOTMENT_BUYER_TYCOON, 1); // three of anything
+    EXPECT_EQ(farm->grip, 17);
+    Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_TYCOON, 10);
+    EXPECT_EQ(farm->grip, 20);
+    Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_GREENGROCER, 8);
+    EXPECT_EQ(farm->grip, 18);
+    Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_GREENGROCER, 1);
+    EXPECT_EQ(farm->grip, 17);
+    Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_MERCHANT, 9); // not a stall on the green
+    EXPECT_EQ(farm->grip, 17);
+    farm->orders[0] = (struct AllotmentOrder){.resident = ALLOTMENT_RESIDENT_CARVER, .good = ALLOTMENT_GOOD_CABBAGES, .count = 4, .daysLeft = 3};
+    Allotment_FillOrder(ALLOTMENT_RESIDENT_CARVER);
+    EXPECT_EQ(farm->grip, 12);
+    memset(farm->stakes, ALLOTMENT_STAKE_NONE, sizeof(farm->stakes));
+    Allotment_BuyInto(ALLOTMENT_STALL_BAKERY);
+    EXPECT_EQ(farm->grip, 12);
+    Allotment_BuyInto(ALLOTMENT_STALL_BAKERY);
+    EXPECT_EQ(farm->grip, 2);
+    Allotment_BuyInto(ALLOTMENT_STALL_HONEY);
+    Allotment_BuyInto(ALLOTMENT_STALL_HONEY);
+    EXPECT_EQ(farm->grip, 0);
+    ComeToMarkets(30);
+    EXPECT_EQ(farm->grip, ALLOTMENT_GRIP_MAX);
+}
+
+TEST("Allotment: sales to the stalls take at most 3 a day off his grip, in one go or in many, and orders still count in full")
+{
+    u32 i, j, each = 0;
+    struct Allotment saved, *farm;
+
+    PARAMETRIZE { each = 48; }
+    PARAMETRIZE { each = 4; }
+    PARAMETRIZE { each = 1; }
+    farm = MeetTycoon(ALLOTMENT_CONTRACT_REFUSED);
+    for (i = 0; i < 2; i++) // the next market starts again
+    {
+        farm->grip = 60;
+        farm->goods[ALLOTMENT_GOOD_CARROTS] = farm->goods[ALLOTMENT_GOOD_WHEAT] = farm->goods[ALLOTMENT_GOOD_STRAWBERRIES] = 48;
+        farm->goods[ALLOTMENT_GOOD_CABBAGES] = 8;
+        for (j = 0; j < 48; j += each)
+            Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_GREENGROCER, each);
+        EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_CARROTS], 0);
+        EXPECT_EQ(farm->grip, 57);
+
+        // Another stall, after saving, coming back, and all of it again
+        saved = *farm;
+        memset(farm, 0, sizeof(*farm));
+        *farm = saved;
+        Allotment_ComeToMarket();
+        DoTimeBasedEvents();
+        Allotment_Sell(ALLOTMENT_GOOD_WHEAT, ALLOTMENT_BUYER_BAKER, 48);
+        EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_WHEAT], 0);
+        EXPECT_EQ(farm->grip, 57);
+
+        farm->orders[0] = (struct AllotmentOrder){.resident = ALLOTMENT_RESIDENT_CARVER, .good = ALLOTMENT_GOOD_CABBAGES, .count = 4, .daysLeft = 3};
+        Allotment_FillOrder(ALLOTMENT_RESIDENT_CARVER);
+        EXPECT_EQ(farm->grip, 52);
+        Allotment_Sell(ALLOTMENT_GOOD_STRAWBERRIES, ALLOTMENT_BUYER_GREENGROCER, 48);
+        EXPECT_EQ(farm->grip, 52);
+        ComeToMarkets(1);
+        EXPECT_EQ(farm->grip, 60);
+    }
+}
+
+TEST("Allotment: what he's sold still counts in full on a day the stalls have bought all that matters")
+{
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_SIGNED);
+
+    farm->grip = 40;
+    farm->goods[ALLOTMENT_GOOD_CARROTS] = farm->goods[ALLOTMENT_GOOD_WHEAT] = 48;
+    Allotment_Sell(ALLOTMENT_GOOD_WHEAT, ALLOTMENT_BUYER_BAKER, 30);
+    EXPECT_EQ(farm->grip, 37);
+    Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_TYCOON, 30);
+    EXPECT_EQ(farm->grip, 47);
+    Allotment_Sell(ALLOTMENT_GOOD_WHEAT, ALLOTMENT_BUYER_BAKER, 18);
+    EXPECT_EQ(farm->grip, 47);
+}
+
+TEST("Allotment: a player who refuses and sells plenty feels the first band at the fifth market, and orders bring it down")
+{
+    u32 i;
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_REFUSED);
+
+    for (i = 1; i <= 5; i++)
+    {
+        EXPECT_EQ(Allotment_GetGripBand(), i < 5 ? ALLOTMENT_GRIP_NONE : ALLOTMENT_GRIP_FEWER);
+        farm->goods[ALLOTMENT_GOOD_CARROTS] = 48;
+        Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_GREENGROCER, 48);
+        if (i < 5)
+            ComeToMarkets(1);
+    }
+    farm->goods[ALLOTMENT_GOOD_CABBAGES] = 4;
+    farm->orders[0] = (struct AllotmentOrder){.resident = ALLOTMENT_RESIDENT_CARVER, .good = ALLOTMENT_GOOD_CABBAGES, .count = 4, .daysLeft = 3};
+    Allotment_FillOrder(ALLOTMENT_RESIDENT_CARVER);
+    EXPECT_EQ(Allotment_GetGripBand(), ALLOTMENT_GRIP_NONE);
+}
+
+TEST("Allotment: his grip doesn't move while the player's away, or when he isn't trading")
+{
+    u32 act = 0;
+    struct Allotment *farm;
+
+    PARAMETRIZE { act = ALLOTMENT_ACT_SQUEEZE; }
+    PARAMETRIZE { act = ALLOTMENT_ACT_NONE; }
+    PARAMETRIZE { act = ALLOTMENT_ACT_OFFER; }
+    PARAMETRIZE { act = ALLOTMENT_ACT_OVER; }
+    farm = MeetTycoon(ALLOTMENT_CONTRACT_REFUSED);
+    farm->act = act;
+    farm->grip = 40;
+    FakeRtc_AdvanceTimeBy(60, 0, 0, 0);
+    DoTimeBasedEvents();
+    EXPECT_EQ(farm->grip, 40);
+    EXPECT_EQ((u32)farm->act, act);
+    if (act == ALLOTMENT_ACT_SQUEEZE)
+        return;
+    farm->goods[ALLOTMENT_GOOD_CARROTS] = 48;
+    Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_GREENGROCER, 30);
+    EXPECT_EQ(farm->grip, 40);
+    EXPECT_EQ(Allotment_GetGripBand(), ALLOTMENT_GRIP_NONE);
+}
+
+TEST("Allotment: each band of his grip, and what it does to the stalls and to a co-owner's cut")
+{
+    static const struct { u8 grip, band, fullPrice, cut, kuehCut; } sBands[] =
+    {
+        {0, ALLOTMENT_GRIP_NONE, 15, 100, 100}, {24, ALLOTMENT_GRIP_NONE, 15, 100, 100},
+        {25, ALLOTMENT_GRIP_FEWER, 10, 100, 100}, {49, ALLOTMENT_GRIP_FEWER, 10, 100, 100},
+        {50, ALLOTMENT_GRIP_SHUT, 10, 50, 0}, {74, ALLOTMENT_GRIP_SHUT, 10, 50, 0},
+        {75, ALLOTMENT_GRIP_DIRE, 10, 50, 0}, {100, ALLOTMENT_GRIP_DIRE, 10, 50, 0},
+    };
+    u32 i, j = 0, whole, kueh;
+    struct Allotment *farm;
+
+    for (i = 0; i < ARRAY_COUNT(sBands); i++)
+        PARAMETRIZE { j = i; }
+    farm = MeetTycoon(ALLOTMENT_CONTRACT_REFUSED);
+    farm->grip = 0;
+    whole = Allotment_GetCut(ALLOTMENT_STALL_BAKERY, 10);
+    kueh = Allotment_GetCut(ALLOTMENT_STALL_KUEH, 10);
+    farm->grip = sBands[j].grip;
+    EXPECT_EQ(Allotment_GetGripBand(), sBands[j].band);
+    EXPECT_EQ(Allotment_GetFullPriceCount(ALLOTMENT_BUYER_GREENGROCER), sBands[j].fullPrice);
+    EXPECT_EQ(Allotment_GetFullPriceCount(ALLOTMENT_BUYER_TYCOON), 30);
+    EXPECT_EQ(Allotment_GetCut(ALLOTMENT_STALL_BAKERY, 10), whole * sBands[j].cut / 100);
+    EXPECT_EQ(Allotment_GetCut(ALLOTMENT_STALL_KUEH, 10), kueh * sBands[j].kuehCut / 100);
+    Allotment_BeatTycoon(); // it all comes back
+    EXPECT_EQ(Allotment_GetGripBand(), ALLOTMENT_GRIP_NONE);
+    EXPECT_EQ(Allotment_GetFullPriceCount(ALLOTMENT_BUYER_GREENGROCER), 15);
+    EXPECT_EQ(Allotment_GetCut(ALLOTMENT_STALL_KUEH, 10), kueh);
+}
+
+TEST("Allotment: co-owners are still paid for markets they sleep through, by his grip when they left")
+{
+    u32 grip = 0, least = 0, most = 0;
+    struct Allotment *farm;
+
+    PARAMETRIZE { grip = 0;  least = 1600; most = 2400; }
+    PARAMETRIZE { grip = 60; least = 800;  most = 1200; }
+    farm = MeetTycoon(ALLOTMENT_CONTRACT_REFUSED);
+    farm->stakes[ALLOTMENT_STALL_BAKERY] = ALLOTMENT_STAKE_CO_OWNER;
+    farm->stakes[ALLOTMENT_STALL_KUEH] = ALLOTMENT_STAKE_CO_OWNER;
+    farm->grip = grip;
+    farm->takings[ALLOTMENT_STALL_BAKERY] = farm->takings[ALLOTMENT_STALL_KUEH] = 0;
+    FakeRtc_AdvanceTimeBy(7, 0, 0, 0);
+    DoTimeBasedEvents();
+    EXPECT(farm->takings[ALLOTMENT_STALL_BAKERY] >= least && farm->takings[ALLOTMENT_STALL_BAKERY] <= most);
+    EXPECT_EQ(farm->takings[ALLOTMENT_STALL_KUEH] == 0, grip != 0);
+    EXPECT_EQ(farm->grip, grip);
+}
+
+TEST("Allotment: everybody has one thing to say about him, and another when it's dire, the contract changes or he's gone")
+{
+    u32 i;
+    struct Allotment *farm = StartFarm();
+
+    EXPECT_EQ(Allotment_TakeOpinion(ALLOTMENT_RESIDENT_SENG), ALLOTMENT_OPINION_NONE);
+    farm = MeetTycoon(ALLOTMENT_CONTRACT_SIGNED);
+    for (i = 0; i < ALLOTMENT_RESIDENT_COUNT; i++)
+    {
+        EXPECT_EQ(Allotment_TakeOpinion(i), ALLOTMENT_OPINION_FIRST);
+        EXPECT_EQ(Allotment_TakeOpinion(i), ALLOTMENT_OPINION_NONE);
+    }
+    Allotment_SetContract(ALLOTMENT_CONTRACT_ENDED);
+    EXPECT_EQ(Allotment_TakeOpinion(ALLOTMENT_RESIDENT_BAKER), ALLOTMENT_OPINION_FIRST);
+    farm->grip = 75;
+    for (i = 0; i < ALLOTMENT_RESIDENT_COUNT; i++)
+        EXPECT_EQ(Allotment_TakeOpinion(i), ALLOTMENT_OPINION_DIRE);
+    farm->grip = 10;
+    EXPECT_EQ(Allotment_TakeOpinion(ALLOTMENT_RESIDENT_BAKER), ALLOTMENT_OPINION_NONE);
+    Allotment_BeatTycoon();
+    for (i = 0; i < ALLOTMENT_RESIDENT_COUNT; i++)
+    {
+        EXPECT_EQ(Allotment_TakeOpinion(i), ALLOTMENT_OPINION_AFTER);
+        EXPECT_EQ(Allotment_TakeOpinion(i), ALLOTMENT_OPINION_NONE);
+    }
+}
+
+TEST("Allotment: both routes lead to the Co-op: the evidence, and three favours from a player who signed")
+{
+    static const struct { u8 resident, good, count; u16 pays; } sWanted[] =
+    {
+        {ALLOTMENT_RESIDENT_BAKER, ALLOTMENT_GOOD_WHEAT, 24, 24 * 35},
+        {ALLOTMENT_RESIDENT_BEEKEEPER, ALLOTMENT_GOOD_STRAWBERRIES, 16, 16 * 65},
+        {ALLOTMENT_RESIDENT_FAMILY, ALLOTMENT_GOOD_CARROTS, 20, 20 * 40},
+    };
+    u32 i, contract = 0;
+    struct Allotment *farm;
+
+    PARAMETRIZE { contract = ALLOTMENT_CONTRACT_REFUSED; }
+    PARAMETRIZE { contract = ALLOTMENT_CONTRACT_SIGNED; }
+    farm = MeetTycoon(contract);
+    EXPECT_EQ(Allotment_GetNextStep(), ALLOTMENT_STEP_NONE);
+    ComeToMarkets(4);
+    EXPECT_EQ(Allotment_GetNextStep(), ALLOTMENT_STEP_FIND_OUT);
+    Allotment_AgreeCoOp(); // not yet
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_SQUEEZE);
+    gSpecialVar_0x8005 = ALLOTMENT_EVIDENCE_TOLD;
+    Allotment_FindEvidence();
+    EXPECT_EQ(Allotment_GetNextStep(), ALLOTMENT_STEP_AIRPORT);
+    gSpecialVar_0x8005 = ALLOTMENT_EVIDENCE_SEEN;
+    Allotment_FindEvidence();
+    gSpecialVar_0x8005 = ALLOTMENT_EVIDENCE_TOLD;
+    Allotment_FindEvidence();
+    EXPECT_EQ((u32)farm->evidence, ALLOTMENT_EVIDENCE_SEEN);
+    if (contract == ALLOTMENT_CONTRACT_SIGNED)
+    {
+        EXPECT_EQ(Allotment_GetNextStep(), ALLOTMENT_STEP_CONTRACT);
+        for (i = 0; i < ARRAY_COUNT(sWanted); i++) // nobody wants anything while they're still signed
+            EXPECT(!Allotment_DoFavour(sWanted[i].resident));
+        Allotment_SetContract(ALLOTMENT_CONTRACT_ENDED);
+        EXPECT(!Allotment_DoFavour(ALLOTMENT_RESIDENT_SENG));
+        for (i = 0; i < ARRAY_COUNT(sWanted); i++)
+        {
+            EXPECT_EQ(Allotment_GetNextStep(), ALLOTMENT_STEP_FAVOURS);
+            farm->grip = 50;
+            farm->goods[sWanted[i].good] = sWanted[i].count - 1;
+            EXPECT(!Allotment_DoFavour(sWanted[i].resident));
+            farm->goods[sWanted[i].good] = sWanted[i].count + 1;
+            SetMoney(&gSaveBlock1Ptr->money, 0);
+            EXPECT(Allotment_DoFavour(sWanted[i].resident));
+            EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), sWanted[i].pays);
+            EXPECT_EQ(farm->goods[sWanted[i].good], 1);
+            EXPECT_EQ(farm->grip, 45);
+            EXPECT(!Allotment_DoFavour(sWanted[i].resident));
+        }
+    }
+    EXPECT_EQ(Allotment_GetNextStep(), ALLOTMENT_STEP_READY);
+    Allotment_AgreeCoOp();
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_CO_OP);
+    EXPECT_EQ(Allotment_GetNextStep(), ALLOTMENT_STEP_CO_OP);
+}
+
+TEST("Allotment: every favour fits a store with no barn")
+{
+    u32 i;
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_ENDED);
+
+    EXPECT_EQ((u32)farm->upgrades, 0);
+    for (i = 1; i < ALLOTMENT_CROP_COUNT; i++)
+        Allotment_AddGoods(i, 99);
+    EXPECT(Allotment_DoFavour(ALLOTMENT_RESIDENT_BAKER));
+    EXPECT(Allotment_DoFavour(ALLOTMENT_RESIDENT_BEEKEEPER));
+    EXPECT(Allotment_DoFavour(ALLOTMENT_RESIDENT_FAMILY));
+}
+
+TEST("Allotment: the Co-op outsells him with 20 goods in a day, from any of the stalls, and he'll fight from then on")
+{
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_REFUSED);
+
+    Allotment_DebugFillStore();
+    farm->act = ALLOTMENT_ACT_SQUEEZE;
+    farm->evidence = ALLOTMENT_EVIDENCE_SEEN;
+    Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_GREENGROCER, 12); // before the Co-op's day
+    Allotment_AgreeCoOp();
+    EXPECT(!Allotment_IsCoOpDay());
+    ComeToMarkets(1);
+    EXPECT(Allotment_IsCoOpDay());
+    Allotment_Sell(ALLOTMENT_GOOD_WHEAT, ALLOTMENT_BUYER_BAKER, 10);
+    Allotment_Sell(ALLOTMENT_GOOD_STRAWBERRIES, ALLOTMENT_BUYER_HONEY, 9);
+    EXPECT(!Allotment_TryOutsell());
+    Allotment_Sell(ALLOTMENT_GOOD_PAK_CHOI, ALLOTMENT_BUYER_MERCHANT, 9); // not one of them
+    EXPECT(!Allotment_TryOutsell());
+    Allotment_Sell(ALLOTMENT_GOOD_CABBAGES, ALLOTMENT_BUYER_GREENGROCER, 1);
+    EXPECT(Allotment_TryOutsell());
+    EXPECT(!Allotment_TryOutsell());
+    ComeToMarkets(1); // he's beaten the player, say
+    EXPECT_EQ((u32)farm->outsold, TRUE);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_CO_OP);
+}
+
+TEST("Allotment: beating the tycoon puts the market right, and he doesn't come back")
+{
+    struct Allotment *farm = MeetTycoon(ALLOTMENT_CONTRACT_REFUSED);
+
+    memset(farm->stakes, ALLOTMENT_STAKE_CO_OWNER, sizeof(farm->stakes));
+    farm->act = ALLOTMENT_ACT_CO_OP;
+    farm->grip = 90;
+    Allotment_BeatTycoon();
+    EXPECT_EQ(farm->grip, 0);
+    ComeToMarkets(10);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_OVER);
+    EXPECT_EQ(farm->grip, 0);
+    EXPECT_EQ(Allotment_GetNextStep(), ALLOTMENT_STEP_NONE);
+    EXPECT_EQ(farm->stakes[ALLOTMENT_STALL_KUEH], ALLOTMENT_STAKE_CO_OWNER);
+}
+
+TEST("Allotment: the tycoon brings fewer, weaker Pokémon the lower his grip, and stronger ones with each badge")
+{
+    static const u8 sCounts[ALLOTMENT_GRIP_COUNT] = {3, 3, 4, 5};
+    static const u8 sGripAt[ALLOTMENT_GRIP_COUNT] = {0, 25, 50, 75};
+    static const u8 sAces[NUM_BADGES + 1] = {22, 22, 22, 27, 31, 36, 42, 47, 51};
+    u32 i, band = 0, badges = 0, count, down;
+    struct TrainerMon team[PARTY_SIZE];
+    // Levels as in src/data/trainers.party, which isn't in the tests' ROM
+    static const struct TrainerMon sParty[] =
+    {
+        {.species = SPECIES_SKWOVET, .lvl = 19}, {.species = SPECIES_MURKROW, .lvl = 19}, {.species = SPECIES_GIMMIGHOUL, .lvl = 20},
+        {.species = SPECIES_GULPIN, .lvl = 20}, {.species = SPECIES_MEOWTH, .lvl = 22},
+    };
+    struct Trainer trainer = {.party = sParty, .partySize = ARRAY_COUNT(sParty)};
+    struct Allotment *farm;
+
+    for (i = 0; i < ALLOTMENT_GRIP_COUNT; i++)
+        PARAMETRIZE { band = i; badges = 2; }
+    for (i = 0; i <= NUM_BADGES; i++)
+        PARAMETRIZE { band = ALLOTMENT_GRIP_DIRE; badges = i; }
+    PARAMETRIZE { band = ALLOTMENT_GRIP_NONE; badges = NUM_BADGES; }
+    farm = MeetTycoon(ALLOTMENT_CONTRACT_REFUSED);
+    for (i = 0; i < NUM_BADGES; i++)
+    {
+        if (i < badges)
+            FlagSet(FLAG_BADGE01_GET + i);
+        else
+            FlagClear(FLAG_BADGE01_GET + i);
+    }
+    farm->grip = sGripAt[band];
+    count = Allotment_GetTycoonTeam(&trainer, team);
+    down = (band == ALLOTMENT_GRIP_NONE) ? 2 : (band == ALLOTMENT_GRIP_FEWER);
+    EXPECT_EQ(count, sCounts[band]);
+    EXPECT_EQ(team[count - 1].lvl, sAces[badges] - down);
+    EXPECT_EQ(team[count - 1].species, badges >= 4 ? SPECIES_PERSIAN : SPECIES_MEOWTH);
+    for (i = 0; i < count; i++)
+        EXPECT(team[i].lvl <= team[count - 1].lvl && team[i].lvl + 4 > team[count - 1].lvl);
+    for (i = 0; i < NUM_BADGES; i++)
+        FlagClear(FLAG_BADGE01_GET + i);
 }
 
 // ---------------------------------------------------------------- the cottage

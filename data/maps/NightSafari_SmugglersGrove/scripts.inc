@@ -41,306 +41,318 @@ NightSafari_SmugglersGrove_EventScript_Grunt4::
 	return
 
 
-NightSafari_SmugglersGrove_EventScript_Glimmet::
-# 44 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	lock
+NightSafari_SmugglersGrove_EventScript_Crates::
 # 45 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	faceplayer
-# 46 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	playmoncry SPECIES_GLIMMET, CRY_MODE_NORMAL
-# 47 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Glimmet_Text_0
-# 48 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	waitmoncry
+	msgbox NightSafari_SmugglersGrove_EventScript_Crates_Text_0, MSGBOX_SIGN
+	return
+
+
+NightSafari_SmugglersGrove_EventScript_Glimmet::
 # 49 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	lock
+# 50 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	faceplayer
+# 51 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	playmoncry SPECIES_GLIMMET, CRY_MODE_NORMAL
+# 52 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	msgbox NightSafari_SmugglersGrove_EventScript_Glimmet_Text_0
+# 53 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	waitmoncry
+# 54 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	release
 	return
 
 
 NightSafari_SmugglersGrove_EventScript_Komala::
-# 53 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	lock
-# 54 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	faceplayer
-# 55 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	playmoncry SPECIES_KOMALA, CRY_MODE_NORMAL
-# 56 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Komala_Text_0
-# 57 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	waitmoncry
 # 58 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	lock
+# 59 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	faceplayer
+# 60 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	playmoncry SPECIES_KOMALA, CRY_MODE_NORMAL
+# 61 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	msgbox NightSafari_SmugglersGrove_EventScript_Komala_Text_0
+# 62 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	waitmoncry
+# 63 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	release
 	return
 
 
 NightSafari_SmugglersGrove_EventScript_Sinistea::
-# 62 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	lock
-# 63 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	faceplayer
-# 64 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	playmoncry SPECIES_SINISTEA, CRY_MODE_NORMAL
-# 65 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Sinistea_Text_0
-# 66 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	waitmoncry
 # 67 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	lock
+# 68 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	faceplayer
+# 69 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	playmoncry SPECIES_SINISTEA, CRY_MODE_NORMAL
+# 70 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	msgbox NightSafari_SmugglersGrove_EventScript_Sinistea_Text_0
+# 71 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	waitmoncry
+# 72 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	release
 	return
 
 
 NightSafari_SmugglersGrove_EventScript_Tadbulb::
-# 71 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	lock
-# 72 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	faceplayer
-# 73 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	playmoncry SPECIES_TADBULB, CRY_MODE_NORMAL
-# 74 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Tadbulb_Text_0
-# 75 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	waitmoncry
 # 76 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	lock
+# 77 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	faceplayer
+# 78 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	playmoncry SPECIES_TADBULB, CRY_MODE_NORMAL
+# 79 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	msgbox NightSafari_SmugglersGrove_EventScript_Tadbulb_Text_0
+# 80 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	waitmoncry
+# 81 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	release
 	return
 
 
 NightSafari_SmugglersGrove_EventScript_Rescuer::
-# 80 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 85 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	msgbox NightSafari_SmugglersGrove_EventScript_Rescuer_Text_0, MSGBOX_NPC
 	return
 
 
 NightSafari_SmugglersGrove_EventScript_ShellyTalk::
-# 84 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 89 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	msgbox NightSafari_SmugglersGrove_EventScript_ShellyTalk_Text_0, MSGBOX_NPC
 	return
 
 
-# 87 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 92 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 NightSafari_SmugglersGrove_Movement_StepLeft:
-# 88 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 93 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_left
 	step_end
 
-# 91 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 96 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 NightSafari_SmugglersGrove_Movement_StepUp:
-# 92 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 97 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
 	step_end
 
-# 95 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 100 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 NightSafari_SmugglersGrove_Movement_StepDown:
-# 96 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 101 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_down
 	step_end
 
-# 99 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 104 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 NightSafari_SmugglersGrove_Movement_IntoClearing:
-# 100 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 105 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
-# 100 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 105 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
-# 100 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 105 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
 	step_end
 
-# 103 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 108 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 NightSafari_SmugglersGrove_Movement_AttendantIn:
-# 104 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 109 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
-# 104 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 109 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
-# 104 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 109 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
-# 104 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 109 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
 	step_end
 
-# 107 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 112 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 NightSafari_SmugglersGrove_Movement_GuideIn:
-# 108 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 113 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
-# 108 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 113 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
-# 108 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 113 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	walk_up
 	step_end
 
 NightSafari_SmugglersGrove_EventScript_Showdown::
-# 112 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 117 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	lockall
-# 113 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 118 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	getplayerxy VAR_0x8004, VAR_0x8005
-# 114 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 119 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	compare VAR_0x8004, 15
 	goto_if_eq NightSafari_SmugglersGrove_EventScript_Showdown_2
 NightSafari_SmugglersGrove_EventScript_Showdown_1:
-# 118 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, NightSafari_SmugglersGrove_Movement_StepUp
-# 119 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	waitmovement 0
-# 120 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	playse SE_PIN
-# 121 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	applymovement LOCALID_NIGHT_SAFARI_SHELLY, Common_Movement_ExclamationMark
-# 122 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	waitmovement 0
 # 123 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	applymovement LOCALID_NIGHT_SAFARI_SHELLY, NightSafari_SmugglersGrove_Movement_StepDown
+	applymovement OBJ_EVENT_ID_PLAYER, NightSafari_SmugglersGrove_Movement_StepUp
 # 124 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	waitmovement 0
 # 125 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_0
+	playse SE_PIN
 # 126 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_1
+	applymovement LOCALID_NIGHT_SAFARI_SHELLY, Common_Movement_ExclamationMark
 # 127 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	trainerbattle_no_intro TRAINER_NIGHT_SAFARI_SHELLY, NightSafari_SmugglersGrove_Text_ShellyDefeat
+	waitmovement 0
 # 128 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_2
+	applymovement LOCALID_NIGHT_SAFARI_SHELLY, NightSafari_SmugglersGrove_Movement_StepDown
 # 129 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	closemessage
+	waitmovement 0
 # 130 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_0
 # 131 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	removeobject LOCALID_NIGHT_SAFARI_SHELLY
+	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_1
 # 132 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	removeobject LOCALID_NIGHT_SAFARI_GROVE_GRUNT_1
+	trainerbattle_no_intro TRAINER_NIGHT_SAFARI_SHELLY, NightSafari_SmugglersGrove_Text_ShellyDefeat
 # 133 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	removeobject LOCALID_NIGHT_SAFARI_GROVE_GRUNT_2
+	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_2
 # 134 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	removeobject LOCALID_NIGHT_SAFARI_GROVE_GRUNT_3
+	closemessage
 # 135 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	removeobject LOCALID_NIGHT_SAFARI_GROVE_GRUNT_4
-# 136 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, NightSafari_SmugglersGrove_Movement_IntoClearing
-# 137 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	waitmovement 0
-# 138 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	setflag FLAG_NIGHT_SAFARI_BUST_DONE
-# 139 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	setvar VAR_NIGHT_SAFARI_BUST, 2
-# 140 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	clearflag FLAG_TEMP_5
-# 141 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	addobject LOCALID_NIGHT_SAFARI_RANGER_M
-# 142 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	addobject LOCALID_NIGHT_SAFARI_NURSE
-# 143 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	addobject LOCALID_NIGHT_SAFARI_RANGER_F
-# 144 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	addobject LOCALID_NIGHT_SAFARI_ATTENDANT
-# 145 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	addobject LOCALID_NIGHT_SAFARI_GUIDE
-# 146 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	delay 30
-# 147 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	fadescreen FADE_FROM_BLACK
-# 148 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_3
-# 149 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_4
-# 150 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_5
-# 151 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	closemessage
-# 152 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	applymovement LOCALID_NIGHT_SAFARI_ATTENDANT, NightSafari_SmugglersGrove_Movement_AttendantIn
-# 153 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	waitmovement 0
-# 154 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	applymovement LOCALID_NIGHT_SAFARI_GUIDE, NightSafari_SmugglersGrove_Movement_GuideIn
-# 155 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-# 156 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	waitmovement 0
-# 157 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_6
-# 158 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	closemessage
-# 159 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	fadescreen FADE_TO_BLACK
+# 136 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	removeobject LOCALID_NIGHT_SAFARI_SHELLY
+# 137 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	removeobject LOCALID_NIGHT_SAFARI_GROVE_GRUNT_1
+# 138 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	removeobject LOCALID_NIGHT_SAFARI_GROVE_GRUNT_2
+# 139 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	removeobject LOCALID_NIGHT_SAFARI_GROVE_GRUNT_3
+# 140 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	removeobject LOCALID_NIGHT_SAFARI_GROVE_GRUNT_4
+# 141 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	applymovement OBJ_EVENT_ID_PLAYER, NightSafari_SmugglersGrove_Movement_IntoClearing
+# 142 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	waitmovement 0
+# 143 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	setflag FLAG_NIGHT_SAFARI_BUST_DONE
+# 144 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	setvar VAR_NIGHT_SAFARI_BUST, 2
+# 145 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	clearflag FLAG_TEMP_5
+# 146 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	addobject LOCALID_NIGHT_SAFARI_RANGER_M
+# 147 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	addobject LOCALID_NIGHT_SAFARI_NURSE
+# 148 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	addobject LOCALID_NIGHT_SAFARI_RANGER_F
+# 149 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	addobject LOCALID_NIGHT_SAFARI_ATTENDANT
+# 150 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	addobject LOCALID_NIGHT_SAFARI_GUIDE
+# 151 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	delay 30
+# 152 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	fadescreen FADE_FROM_BLACK
+# 153 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_3
+# 154 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_4
+# 155 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_5
+# 156 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	closemessage
+# 157 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	applymovement LOCALID_NIGHT_SAFARI_ATTENDANT, NightSafari_SmugglersGrove_Movement_AttendantIn
+# 158 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	waitmovement 0
+# 159 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	applymovement LOCALID_NIGHT_SAFARI_GUIDE, NightSafari_SmugglersGrove_Movement_GuideIn
 # 160 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	warp MAP_NIGHT_SAFARI_GATE, 8, 4
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 # 161 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	waitmovement 0
+# 162 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_6
+# 163 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	closemessage
+# 164 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 165 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	warp MAP_NIGHT_SAFARI_GATE, 8, 4
+# 166 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	waitstate
 	return
 
 NightSafari_SmugglersGrove_EventScript_Showdown_2:
-# 115 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 120 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	applymovement OBJ_EVENT_ID_PLAYER, NightSafari_SmugglersGrove_Movement_StepLeft
-# 116 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 121 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	waitmovement 0
 	goto NightSafari_SmugglersGrove_EventScript_Showdown_1
 
 
+NightSafari_SmugglersGrove_EventScript_Crates_Text_0:
+# 45 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+	.string "A wooden crate, with air holes in the lid.\n"
+	.string "There's a mark stencilled on it: three\l"
+	.string "green waves.$"
+
 NightSafari_SmugglersGrove_EventScript_Glimmet_Text_0:
-# 47 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 52 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "The Glimmet is huddled against its\n"
 	.string "crate. Its crystals have gone dull.$"
 
 NightSafari_SmugglersGrove_EventScript_Komala_Text_0:
-# 56 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 61 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "The Komala is fast asleep on a crate,\n"
 	.string "still clutching its log.$"
 
 NightSafari_SmugglersGrove_EventScript_Sinistea_Text_0:
-# 65 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 70 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "The Sinistea rattles nervously inside a\n"
 	.string "chipped teacup.$"
 
 NightSafari_SmugglersGrove_EventScript_Tadbulb_Text_0:
-# 74 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 79 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "The Tadbulb is flickering weakly. Its\n"
 	.string "light is almost out.$"
 
 NightSafari_SmugglersGrove_EventScript_Rescuer_Text_0:
-# 80 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 85 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "Easy now. You're safe.$"
 
 NightSafari_SmugglersGrove_EventScript_ShellyTalk_Text_0:
-# 84 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 89 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "SHELLY: Go home, kid. This is no place\n"
 	.string "for tourists.$"
 
 NightSafari_SmugglersGrove_EventScript_Showdown_Text_0:
-# 125 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 130 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "SHELLY: So you're the kid who got past\n"
 	.string "my lookouts. The Night Safari makes\l"
 	.string "such a nice front door, don't you think?$"
 
 NightSafari_SmugglersGrove_EventScript_Showdown_Text_1:
-# 126 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 131 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "SHELLY: Every Pokémon in these crates\n"
 	.string "is already sold. I won't let some tourist\l"
 	.string "ruin the deal!$"
 
 NightSafari_SmugglersGrove_EventScript_Showdown_Text_2:
-# 128 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 133 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "SHELLY: Leave the cargo! Everyone, pull\n"
 	.string "out now!$"
 
 NightSafari_SmugglersGrove_EventScript_Showdown_Text_3:
-# 148 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 153 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "RANGER: Ranger patrol, nobody move!\n"
 	.string "They've gone already? Did you take on\l"
 	.string "that whole gang by yourself?$"
 
 NightSafari_SmugglersGrove_EventScript_Showdown_Text_4:
-# 149 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 154 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "NURSE: These poor things are cold and\n"
 	.string "frightened, but they'll be fine. I'll\l"
 	.string "check each of them over right here.$"
 
 NightSafari_SmugglersGrove_EventScript_Showdown_Text_5:
-# 150 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 155 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "RANGER: Some were shipped in from\n"
 	.string "overseas, and some were taken from\l"
 	.string "these trails. We'll make sure every one\l"
 	.string "gets home.$"
 
 NightSafari_SmugglersGrove_EventScript_Showdown_Text_6:
-# 157 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 162 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "We had no idea this was going on under\n"
 	.string "our noses. Come on, {PLAYER}, we'll\l"
 	.string "walk you back to the lodge.$"
@@ -407,5 +419,5 @@ NightSafari_SmugglersGrove_Text_Grunt4After::
 	.string "luck in there.$"
 
 NightSafari_SmugglersGrove_Text_ShellyDefeat::
-# 164 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
+# 169 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	.string "Tch! You've cost us an entire shipment.$"

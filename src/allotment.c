@@ -7,6 +7,7 @@
 #include "allotment.h"
 #include "clock.h"
 #include "cottage.h"
+#include "data.h"
 #include "decoration.h"
 #include "decoration_inventory.h"
 #include "event_data.h"
@@ -43,6 +44,7 @@
 #include "constants/pokemon.h"
 #include "constants/script_menu.h"
 #include "constants/siirtc.h"
+#include "constants/trainers.h"
 #include "data/allotment.h"
 
 #define NO_PLOT ALLOTMENT_PLOT_COUNT
@@ -87,6 +89,9 @@ STATIC_ASSERT(ARRAY_COUNT(sLand) == ALLOTMENT_LAND_COUNT - 1, AllotmentLandIsAll
 STATIC_ASSERT(ALLOTMENT_GOOD_COUNT <= ALLOTMENT_GOOD_CAPACITY, AllotmentGoodsFitTheSave);
 STATIC_ASSERT(ALLOTMENT_GOOD_COUNT <= ALLOTMENT_SELL_EVERYTHING, AllotmentGoodsFitTheMenu);
 STATIC_ASSERT(ALLOTMENT_CROP_COUNT <= ALLOTMENT_SEED_CAPACITY, AllotmentSeedsFitTheSave);
+STATIC_ASSERT(ALLOTMENT_GOOD_COUNT <= ALLOTMENT_GOOD_CAPACITY - ALLOTMENT_CROP_COUNT, AllotmentTycoonsCropsFitTheSave); // see CountSold
+STATIC_ASSERT(OFFER_MARKETS < 8 && UNDERCUT_MARKETS < 7 && SIGNED_MARKETS < 7, AllotmentMarketsFitTheSave);
+STATIC_ASSERT(GRIP_SOLD_OFF_A_DAY < 4, AllotmentGripSoldOffFitsTheSave);
 STATIC_ASSERT(ALLOTMENT_RESIDENT_COUNT <= 8, AllotmentResidentsFitTheDailyBits);
 STATIC_ASSERT(ALLOTMENT_PERK_COUNT <= 16, AllotmentPerksFitTheSave);
 STATIC_ASSERT(ALLOTMENT_RESIDENT_COUNT * 2 <= 16, AllotmentFurnitureFitsTheSave);
@@ -140,6 +145,10 @@ static u32 GetPlotState(u32 plot);
 static void GetPlotPosition(u32 plot, s32 *x, s32 *y);
 static u32 GetStoreLimit(void);
 static void AddSeeds(u32 crop, u32 count);
+static bool32 IsTycoonTrading(void);
+static void MoveGrip(s32 by);
+static void MoveGripBySale(u32 buyer, u32 count);
+static u32 HalveIfHurt(u32 points);
 
 static EWRAM_DATA u8 sPlot = 0;             // the plot being talked to
 static EWRAM_DATA struct AllotmentExtras sExtras = {0}; // what the mulch added to this harvest
@@ -522,9 +531,38 @@ static u32 GetToday(void)
     return gLocalTime.days;
 }
 
+// What's been sold today, to the stalls or to the tycoon. His are kept at the end of the same list, past the last of the goods
+static u8 *CountSold(u32 good, u32 buyer)
+{
+    return &gSaveBlock3Ptr->allotment.sold[buyer == ALLOTMENT_BUYER_TYCOON ? ALLOTMENT_GOOD_CAPACITY - ALLOTMENT_CROP_COUNT + good : good];
+}
+
+static u32 GetSoldToday(u32 good, u32 buyer)
+{
+    return gSaveBlock3Ptr->allotment.soldDay == GetToday() ? *CountSold(good, buyer) : 0;
+}
+
+// How many more of a good a buyer will take. Only the tycoon ever says no
+static u32 GetRoomFor(u32 good, u32 buyer)
+{
+    if (buyer != ALLOTMENT_BUYER_TYCOON)
+        return UINT_MAX;
+    if (good >= ALLOTMENT_CROP_COUNT || gSaveBlock3Ptr->allotment.contract != ALLOTMENT_CONTRACT_SIGNED)
+        return 0;
+    return TYCOON_BUYS - min(GetSoldToday(good, buyer), TYCOON_BUYS);
+}
+
 static bool32 IsBoughtBy(u32 good, u32 buyer)
 {
+    if (buyer == ALLOTMENT_BUYER_TYCOON)
+        return GetRoomFor(good, buyer) != 0;
     return buyer == ALLOTMENT_BUYER_MERCHANT || (sGoods[good].buyers >> buyer) & 1;
+}
+
+// What the player has in the store that this buyer would take today
+static u32 CountSellable(u32 good, u32 buyer)
+{
+    return IsBoughtBy(good, buyer) ? min(gSaveBlock3Ptr->allotment.goods[good], GetRoomFor(good, buyer)) : 0;
 }
 
 // ALLOTMENT_STALL_COUNT for a buyer the player can't go into business with
@@ -554,8 +592,12 @@ u32 Allotment_GetStallPrice(u32 good, u32 buyer, u32 day)
 
     if (buyer == ALLOTMENT_BUYER_MERCHANT)
         return price;
+    if (buyer == ALLOTMENT_BUYER_TYCOON) // whatever the rest of the market's doing
+        return Allotment_IsPaidWell() ? price : sGoods[good].price * TYCOON_LOW_PERCENT / 100;
     if (IsPartnerOf(buyer))
         price = price * PARTNER_PERCENT / 100;
+    if (IsTycoonTrading() && gSaveBlock3Ptr->allotment.contract == ALLOTMENT_CONTRACT_REFUSED)
+        price = price * GRATITUDE_PERCENT / 100;
     Allotment_GetDemand(day, &wanted, &glut);
     if (good == wanted)
         price = price * WANTED_PERCENT / 100;
@@ -567,16 +609,19 @@ u32 Allotment_GetStallPrice(u32 good, u32 buyer, u32 day)
 // How many of each good it takes before that's enough
 u32 Allotment_GetFullPriceCount(u32 buyer)
 {
-    return buyer == ALLOTMENT_BUYER_MERCHANT ? UINT_MAX : FULL_PRICE_COUNT;
+    if (buyer == ALLOTMENT_BUYER_MERCHANT)
+        return UINT_MAX;
+    if (buyer == ALLOTMENT_BUYER_TYCOON)
+        return TYCOON_BUYS;
+    return Allotment_GetGripBand() >= ALLOTMENT_GRIP_FEWER ? TIGHT_PRICE_COUNT : FULL_PRICE_COUNT;
 }
 
 // What `buyer` pays for `count` more of a good today
 u32 Allotment_GetSalePrice(u32 good, u32 buyer, u32 count)
 {
-    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
-    u32 i, total = 0, day = GetToday();
-    u32 full = Allotment_GetStallPrice(good, buyer, day);
-    u32 sold = (farm->soldDay == day) ? farm->sold[good] : 0;
+    u32 i, total = 0;
+    u32 full = Allotment_GetStallPrice(good, buyer, GetToday());
+    u32 sold = GetSoldToday(good, buyer);
 
     for (i = 0; i < count; i++)
         total += (sold + i < Allotment_GetFullPriceCount(buyer)) ? full : full * ENOUGH_PERCENT / 100;
@@ -589,8 +634,8 @@ u32 Allotment_Sell(u32 good, u32 buyer, u32 count)
     struct Allotment *farm = &gSaveBlock3Ptr->allotment;
     u32 day = GetToday(), price;
 
-    count = min(count, farm->goods[good]);
-    if (!IsBoughtBy(good, buyer) || count == 0)
+    count = min(count, CountSellable(good, buyer));
+    if (count == 0)
         return 0;
     price = Allotment_GetSalePrice(good, buyer, count);
     farm->goods[good] -= count;
@@ -600,10 +645,12 @@ u32 Allotment_Sell(u32 good, u32 buyer, u32 count)
         {
             memset(farm->sold, 0, sizeof(farm->sold));
             farm->soldDay = day;
+            farm->gripSoldOff = 0;
         }
-        farm->sold[good] = min(farm->sold[good] + count, 255);
+        *CountSold(good, buyer) = min(*CountSold(good, buyer) + count, 255);
         farm->earned += price;
         LearnLesson(ALLOTMENT_LESSON_SELL);
+        MoveGripBySale(buyer, count);
     }
     AddMoney(&gSaveBlock1Ptr->money, price);
     return price;
@@ -616,11 +663,15 @@ u32 Allotment_GetCut(u32 stall, u32 day)
 {
     rng_value_t rng = LocalRandomSeed((GetTrainerId(gSaveBlock2Ptr->playerTrainerId) ^ 0x57A11) + day * 7919 + stall);
     u32 percent = 100 - TAKINGS_VARY + LocalRandom(&rng) % (2 * TAKINGS_VARY + 1);
+    u32 cut = sStalls[stall].takings * percent / 100 * CUT_PERCENT / 100;
 
-    return sStalls[stall].takings * percent / 100 * CUT_PERCENT / 100;
+    if (Allotment_GetGripBand() < ALLOTMENT_GRIP_SHUT)
+        return cut;
+    return sStalls[stall].buyer == ALLOTMENT_BUYER_KUEH ? 0 : cut * SQUEEZED_CUT / 100; // the cart never opened
 }
 
-// They're put by for the player at the end of every market, up to a point. `days` is how many have just gone by
+// They're put by for the player at the end of every market, up to a point. `days` is how many have just gone by. The tycoon's
+// grip is still what it was on the last of those days, as nothing else moves it
 static void PutByCuts(u32 days)
 {
     struct Allotment *farm = &gSaveBlock3Ptr->allotment;
@@ -648,6 +699,8 @@ u32 Allotment_BuyInto(u32 stall)
         return ALLOTMENT_BUY_NO_MONEY;
     RemoveMoney(&gSaveBlock1Ptr->money, sStakePrices[*stake + 1]);
     (*stake)++;
+    if (*stake == ALLOTMENT_STAKE_CO_OWNER)
+        MoveGrip(-GRIP_PER_STAKE);
     return ALLOTMENT_BUY_DONE;
 }
 
@@ -899,15 +952,15 @@ u32 Allotment_Give(u32 resident, u32 good)
     farm->giftedToday |= 1 << resident;
     if (good == sResidents[resident].favourite)
     {
-        Allotment_AddFriendship(resident, FAVOURITE_POINTS);
+        Allotment_AddFriendship(resident, HalveIfHurt(FAVOURITE_POINTS));
         return ALLOTMENT_GIFT_FAVOURITE;
     }
     if (good >= ALLOTMENT_CROP_COUNT)
     {
-        Allotment_AddFriendship(resident, MADE_GIFT_POINTS);
+        Allotment_AddFriendship(resident, HalveIfHurt(MADE_GIFT_POINTS));
         return ALLOTMENT_GIFT_MADE;
     }
-    Allotment_AddFriendship(resident, CROP_GIFT_POINTS);
+    Allotment_AddFriendship(resident, HalveIfHurt(CROP_GIFT_POINTS));
     return ALLOTMENT_GIFT_CROP;
 }
 
@@ -1009,6 +1062,7 @@ bool32 Allotment_FillOrder(u32 resident)
     Allotment_AddFriendship(resident, ORDER_POINTS);
     farm->stamps = min(farm->stamps + (Allotment_HasPerk(ALLOTMENT_PERK_STAMPS_DOUBLE) ? 2 : 1), 255);
     *order = (struct AllotmentOrder){0};
+    MoveGrip(-GRIP_PER_ORDER);
     return TRUE;
 }
 
@@ -1035,6 +1089,278 @@ void Allotment_NewDay(u32 days)
         for (i = 0; i < min(days, ALLOTMENT_ORDER_COUNT); i++)
             Allotment_PostOrder();
     }
+}
+
+// ---------------------------------------------------------------- Grand Table, the tycoon's stall
+// docs/orchid/pinestamp_tycoon.md. His grip on the market only moves with what the player does and the markets they come to, so
+// nothing gets worse while they're away. What it does is in the three functions that say so above, and nowhere else
+
+static bool32 IsTycoonTrading(void)
+{
+    return gSaveBlock3Ptr->allotment.act >= ALLOTMENT_ACT_UNDERCUT && gSaveBlock3Ptr->allotment.act < ALLOTMENT_ACT_OVER;
+}
+
+// Up or down, while he's here
+static void MoveGrip(s32 by)
+{
+    u8 *grip = &gSaveBlock3Ptr->allotment.grip;
+
+    if (IsTycoonTrading())
+        *grip = min(max(*grip + by, 0), ALLOTMENT_GRIP_MAX);
+}
+
+static void MoveGripBySale(u32 buyer, u32 count)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    if (!IsTycoonTrading())
+        return;
+    if (buyer == ALLOTMENT_BUYER_TYCOON)
+    {
+        count += farm->soldToTycoon;
+        farm->soldToTycoon = count % GOODS_PER_GRIP;
+        MoveGrip(count / GOODS_PER_GRIP);
+    }
+    else
+    {
+        count += farm->soldToStalls;
+        farm->soldToStalls = count % GOODS_PER_GRIP;
+        count = min(count / GOODS_PER_GRIP, GRIP_SOLD_OFF_A_DAY - farm->gripSoldOff);
+        farm->gripSoldOff += count;
+        MoveGrip(-(s32)count);
+    }
+}
+
+// ALLOTMENT_GRIP_*
+u32 Allotment_GetGripBand(void)
+{
+    u32 band = ALLOTMENT_GRIP_COUNT - 1;
+
+    if (!IsTycoonTrading())
+        return ALLOTMENT_GRIP_NONE;
+    while (gSaveBlock3Ptr->allotment.grip < sGrips[band])
+        band--;
+    return band;
+}
+
+// Whether his contract still pays what he said it would
+bool32 Allotment_IsPaidWell(void)
+{
+    return gSaveBlock3Ptr->allotment.signedMarkets <= SIGNED_MARKETS;
+}
+
+// People are sore with somebody who's signed. Half a point is every other day's
+static u32 HalveIfHurt(u32 points)
+{
+    if (!IsTycoonTrading() || gSaveBlock3Ptr->allotment.contract != ALLOTMENT_CONTRACT_SIGNED)
+        return points;
+    return (points * HURT_PERCENT + GetToday() % 2 * 50) / 100;
+}
+
+static u32 CountPartnerships(void)
+{
+    u32 stall, count = 0;
+
+    for (stall = 0; stall < ALLOTMENT_STALL_COUNT; stall++)
+        count += (gSaveBlock3Ptr->allotment.stakes[stall] >= ALLOTMENT_STAKE_PARTNER);
+    return count;
+}
+
+// The player has come to the market. It counts once a day, and moves the story on
+void Allotment_ComeToMarket(void)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    if (farm->state != ALLOTMENT_STATE_STARTED || farm->lastMarket == GetToday())
+        return;
+    farm->lastMarket = GetToday();
+    switch (farm->act)
+    {
+    case ALLOTMENT_ACT_NONE:
+        // A save from before there was a tycoon hasn't counted any, but nobody gets this far without a few
+        if (farm->markets == 0 && farm->earned != 0 && CountPartnerships() >= OFFER_STALLS)
+            farm->markets = OFFER_MARKETS - 1;
+        farm->markets = min(farm->markets + 1, OFFER_MARKETS);
+        if (farm->markets == OFFER_MARKETS && CountPartnerships() >= OFFER_STALLS)
+            farm->act = ALLOTMENT_ACT_OFFER;
+        return;
+    case ALLOTMENT_ACT_OFFER:
+        if (farm->contract == ALLOTMENT_CONTRACT_NONE) // he'll wait until he's had a word with the player
+            return;
+        farm->act = ALLOTMENT_ACT_UNDERCUT;
+        farm->markets = 0;
+        break;
+    case ALLOTMENT_ACT_OVER:
+        return;
+    }
+    MoveGrip(GRIP_PER_MARKET);
+    farm->markets = min(farm->markets + 1, 7);
+    if (farm->contract == ALLOTMENT_CONTRACT_SIGNED)
+        farm->signedMarkets = min(farm->signedMarkets + 1, SIGNED_MARKETS + 1);
+    if (farm->act == ALLOTMENT_ACT_UNDERCUT
+     && (farm->contract == ALLOTMENT_CONTRACT_SIGNED ? !Allotment_IsPaidWell() : farm->markets > UNDERCUT_MARKETS))
+        farm->act = ALLOTMENT_ACT_SQUEEZE;
+}
+
+// ALLOTMENT_CONTRACT_*. Everybody has something new to say about it
+void Allotment_SetContract(u32 contract)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    if (contract == ALLOTMENT_CONTRACT_SIGNED)
+        farm->signedMarkets = 0;
+    if (contract != ALLOTMENT_CONTRACT_REFUSED)
+        farm->opinionsHeard = 0;
+    farm->contract = contract;
+}
+
+// Whether there's something this person wants before they'll stand up with the player. ALLOTMENT_FAVOUR_COUNT if there isn't
+static u32 GetFavourFor(u32 resident)
+{
+    u32 i;
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    for (i = 0; i < ALLOTMENT_FAVOUR_COUNT; i++)
+    {
+        if (sFavours[i].resident == resident && !((farm->favours >> i) & 1) && IsTycoonTrading() && farm->contract == ALLOTMENT_CONTRACT_ENDED)
+            break;
+    }
+    return i;
+}
+
+// Whether it could be done. It's an order like any other, but for the full price and no more
+bool32 Allotment_DoFavour(u32 resident)
+{
+    u32 i = GetFavourFor(resident);
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    if (i == ALLOTMENT_FAVOUR_COUNT || farm->goods[sFavours[i].good] < sFavours[i].count)
+        return FALSE;
+    farm->goods[sFavours[i].good] -= sFavours[i].count;
+    AddMoney(&gSaveBlock1Ptr->money, sGoods[sFavours[i].good].price * sFavours[i].count);
+    Allotment_AddFriendship(resident, ORDER_POINTS);
+    farm->favours |= 1 << i;
+    MoveGrip(-GRIP_PER_ORDER);
+    return TRUE;
+}
+
+// ALLOTMENT_STEP_*
+u32 Allotment_GetNextStep(void)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    if (farm->act == ALLOTMENT_ACT_CO_OP)
+        return ALLOTMENT_STEP_CO_OP;
+    if (farm->act != ALLOTMENT_ACT_SQUEEZE)
+        return ALLOTMENT_STEP_NONE;
+    if (farm->evidence == ALLOTMENT_EVIDENCE_NONE)
+        return ALLOTMENT_STEP_FIND_OUT;
+    if (farm->evidence == ALLOTMENT_EVIDENCE_TOLD)
+        return ALLOTMENT_STEP_AIRPORT;
+    if (farm->contract == ALLOTMENT_CONTRACT_SIGNED)
+        return ALLOTMENT_STEP_CONTRACT;
+    if (farm->contract == ALLOTMENT_CONTRACT_ENDED && farm->favours != (1 << ALLOTMENT_FAVOUR_COUNT) - 1)
+        return ALLOTMENT_STEP_FAVOURS;
+    return ALLOTMENT_STEP_READY;
+}
+
+// At the next market the player comes to, the stalls are one
+void Allotment_AgreeCoOp(void)
+{
+    if (Allotment_GetNextStep() != ALLOTMENT_STEP_READY)
+        return;
+    gSaveBlock3Ptr->allotment.act = ALLOTMENT_ACT_CO_OP;
+    gSaveBlock3Ptr->allotment.markets = 0;
+}
+
+bool32 Allotment_IsCoOpDay(void)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    return farm->act == ALLOTMENT_ACT_CO_OP && farm->markets != 0 && farm->lastMarket == GetToday();
+}
+
+// What the stalls have bought from the player today, all together
+static u32 CountSoldToStalls(void)
+{
+    u32 good, count = 0;
+
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+        count += GetSoldToday(good, ALLOTMENT_BUYER_GREENGROCER);
+    return count;
+}
+
+// Returns TRUE once, when the Co-op passes him. From then on he'll fight, that day or at any market after it
+bool32 Allotment_TryOutsell(void)
+{
+    if (!Allotment_IsCoOpDay() || gSaveBlock3Ptr->allotment.outsold || CountSoldToStalls() < CO_OP_GOODS)
+        return FALSE;
+    gSaveBlock3Ptr->allotment.outsold = TRUE;
+    return TRUE;
+}
+
+// Everything he did to the market goes with him
+void Allotment_BeatTycoon(void)
+{
+    gSaveBlock3Ptr->allotment.act = ALLOTMENT_ACT_OVER;
+    gSaveBlock3Ptr->allotment.grip = 0;
+}
+
+// What this person has to say about him that the player hasn't heard, and now has. ALLOTMENT_OPINION_*
+u32 Allotment_TakeOpinion(u32 resident)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+    u32 opinion = ALLOTMENT_OPINION_NONE;
+
+    if (farm->act == ALLOTMENT_ACT_OVER)
+        opinion = ALLOTMENT_OPINION_AFTER;
+    else if (IsTycoonTrading())
+        opinion = (Allotment_GetGripBand() == ALLOTMENT_GRIP_DIRE) ? ALLOTMENT_OPINION_DIRE : ALLOTMENT_OPINION_FIRST;
+    if (opinion > farm->opinion)
+    {
+        farm->opinion = opinion;
+        farm->opinionsHeard = 0;
+    }
+    // Once things have been worse, they don't go back to grumbling
+    if (opinion != farm->opinion || (farm->opinionsHeard >> resident) & 1)
+        return ALLOTMENT_OPINION_NONE;
+    farm->opinionsHeard |= 1 << resident;
+    return opinion;
+}
+
+static u32 CountBadges(void)
+{
+    u32 i, count = 0;
+
+    for (i = 0; i < NUM_BADGES; i++)
+        count += FlagGet(FLAG_BADGE01_GET + i);
+    return count;
+}
+
+// His team for today, in place of the one in src/data/trainers.party. Returns how many there are
+u32 Allotment_GetTycoonTeam(const struct Trainer *trainer, struct TrainerMon *team)
+{
+    u32 i, j, band = Allotment_GetGripBand();
+    u32 count = min(sTycoonTeams[band].count, trainer->partySize);
+
+    for (i = 0; i < count; i++)
+    {
+        team[i] = trainer->party[trainer->partySize - count + i];
+        team[i].lvl += sTycoonLevels[CountBadges()] - sTycoonTeams[band].levelsDown;
+        for (j = 0; ; j++)
+        {
+            const struct Evolution *evolutions = GetSpeciesEvolutions(team[i].species);
+
+            if (evolutions == NULL || evolutions[j].method == EVOLUTIONS_END)
+                break;
+            if (evolutions[j].method == EVO_LEVEL && evolutions[j].param != 0 && evolutions[j].param <= team[i].lvl && evolutions[j].params == NULL)
+            {
+                team[i].species = evolutions[j].targetSpecies;
+                break;
+            }
+        }
+    }
+    return count;
 }
 
 // ---------------------------------------------------------------- swaps
@@ -2042,9 +2368,9 @@ static u32 GetPriceOfEverything(u32 buyer, u32 *kinds)
     *kinds = 0;
     for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
     {
-        if (IsBoughtBy(good, buyer) && gSaveBlock3Ptr->allotment.goods[good] != 0)
+        if (CountSellable(good, buyer) != 0)
         {
-            total += Allotment_GetSalePrice(good, buyer, gSaveBlock3Ptr->allotment.goods[good]);
+            total += Allotment_GetSalePrice(good, buyer, CountSellable(good, buyer));
             (*kinds)++;
         }
     }
@@ -2067,10 +2393,10 @@ void Allotment_PushGoodsToSell(void)
 
     for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
     {
-        if (!IsBoughtBy(good, gSpecialVar_0x8004) || gSaveBlock3Ptr->allotment.goods[good] == 0)
+        if (CountSellable(good, gSpecialVar_0x8004) == 0)
             continue;
         StringCopy(gStringVar1, sGoods[good].title);
-        ConvertIntToDecimalStringN(gStringVar2, gSaveBlock3Ptr->allotment.goods[good], STR_CONV_MODE_LEFT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar2, CountSellable(good, gSpecialVar_0x8004), STR_CONV_MODE_LEFT_ALIGN, 2);
         ConvertIntToDecimalStringN(gStringVar3, Allotment_GetSalePrice(good, gSpecialVar_0x8004, 1), STR_CONV_MODE_LEFT_ALIGN, 4);
         StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ×{STR_VAR_2} ¥{STR_VAR_3}"));
         PushMenuItem(gStringVar4, good);
@@ -2091,9 +2417,9 @@ void Allotment_GetMood(void)
 
     StringCopy(gStringVar2, sGoods[good].name);
     Allotment_GetDemand(day, &wanted, &glut);
-    if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT)
+    if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT || gSpecialVar_0x8004 == ALLOTMENT_BUYER_TYCOON)
         gSpecialVar_Result = ALLOTMENT_MOOD_NORMAL;
-    else if (gSaveBlock3Ptr->allotment.soldDay == day && gSaveBlock3Ptr->allotment.sold[good] >= Allotment_GetFullPriceCount(gSpecialVar_0x8004))
+    else if (GetSoldToday(good, gSpecialVar_0x8004) >= Allotment_GetFullPriceCount(gSpecialVar_0x8004))
         gSpecialVar_Result = ALLOTMENT_MOOD_ENOUGH;
     else if (good == wanted)
         gSpecialVar_Result = ALLOTMENT_MOOD_WANTED;
@@ -2154,7 +2480,7 @@ static void PushAmount(const u8 *format, u32 count)
 
 void Allotment_PushAmounts(void)
 {
-    u32 have = gSaveBlock3Ptr->allotment.goods[gSpecialVar_0x8005];
+    u32 have = CountSellable(gSpecialVar_0x8005, gSpecialVar_0x8004);
 
     PushAmount(COMPOUND_STRING("One ¥{STR_VAR_2}"), 1);
     if (have > 5)
@@ -2229,7 +2555,7 @@ void Allotment_Chat(void)
     if (!((farm->chattedToday >> sResident) & 1))
     {
         farm->chattedToday |= 1 << sResident;
-        Allotment_AddFriendship(sResident, CHAT_POINTS);
+        Allotment_AddFriendship(sResident, HalveIfHurt(CHAT_POINTS));
     }
     gSpecialVar_Result = (GetToday() + sResident) % ALLOTMENT_CHAT_COUNT;
 }
@@ -2270,6 +2596,7 @@ static const u8 *GetTalkItem(u32 talk, u32 stall)
         [ALLOTMENT_TALK_KITCHEN] = COMPOUND_STRING("Use the kitchen"),
         [ALLOTMENT_TALK_STAKE]   = COMPOUND_STRING("Become a partner"),
         [ALLOTMENT_TALK_FURNITURE] = COMPOUND_STRING("Buy furniture"),
+        [ALLOTMENT_TALK_FAVOUR]  = COMPOUND_STRING("Make it up to them"),
     };
 
     if (talk == ALLOTMENT_TALK_STAKE && gSaveBlock3Ptr->allotment.stakes[stall] == ALLOTMENT_STAKE_PARTNER)
@@ -2321,6 +2648,8 @@ void Allotment_PushNeighbourMenu(void)
         menu |= TALK(GIFT);
     if (GetOrderFrom(sResident) != NULL)
         menu |= TALK(ORDER);
+    if (GetFavourFor(sResident) != ALLOTMENT_FAVOUR_COUNT)
+        menu |= TALK(FAVOUR);
     for (i = 0; i < ALLOTMENT_TALK_COUNT; i++)
     {
         if (!((menu >> i) & 1))
@@ -2393,6 +2722,31 @@ void Allotment_BringOrder(void)
     ConvertIntToDecimalStringN(gStringVar1, Allotment_GetOrderPrice(GetOrderFrom(sResident)), STR_CONV_MODE_LEFT_ALIGN, 5);
     Allotment_FillOrder(sResident);
     gSpecialVar_Result = Allotment_HasPerk(ALLOTMENT_PERK_STAMPS) ? gSaveBlock3Ptr->allotment.stamps - stamps : 0;
+}
+
+// What this person would like, from somebody who signed with the tycoon. VAR_RESULT = whether the store has it, STR_VAR_1 = "24
+// wheat", STR_VAR_2 = what they'd pay, STR_VAR_3 = how many of them there are
+void Allotment_CheckFavour(void)
+{
+    u32 good, i = GetFavourFor(sResident);
+
+    if (i == ALLOTMENT_FAVOUR_COUNT)
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+    good = sFavours[i].good;
+    FormatOrder(gStringVar1, &(struct AllotmentOrder){.good = good, .count = sFavours[i].count});
+    ConvertIntToDecimalStringN(gStringVar2, sGoods[good].price * sFavours[i].count, STR_CONV_MODE_LEFT_ALIGN, 5);
+    ConvertIntToDecimalStringN(gStringVar3, gSaveBlock3Ptr->allotment.goods[good], STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = (gSaveBlock3Ptr->allotment.goods[good] >= sFavours[i].count);
+}
+
+// VAR_0x8004 = who it was for
+void Allotment_BringFavour(void)
+{
+    gSpecialVar_0x8004 = sResident;
+    gSpecialVar_Result = Allotment_DoFavour(sResident);
 }
 
 // The notice board. VAR_0x8005 = which one. VAR_RESULT = whether it's there, STR_VAR_1 = "6 carrots", STR_VAR_2 = who
@@ -2514,6 +2868,75 @@ void Allotment_GrindWheat(void)
 
     ConvertIntToDecimalStringN(gStringVar1, Allotment_GetFlourFor(wheat), STR_CONV_MODE_LEFT_ALIGN, 2);
     gSpecialVar_Result = Allotment_Grind(wheat);
+}
+
+// ---------------------------------------------------------------- scripts: Grand Table
+
+// For the maps, as they're set up. VAR_RESULT = ALLOTMENT_ACT_*, VAR_0x8005 = ALLOTMENT_CONTRACT_*, VAR_0x8006 = ALLOTMENT_GRIP_*
+void Allotment_GetTycoon(void)
+{
+    gSpecialVar_0x8005 = gSaveBlock3Ptr->allotment.contract;
+    gSpecialVar_0x8006 = Allotment_GetGripBand();
+    gSpecialVar_Result = gSaveBlock3Ptr->allotment.act;
+}
+
+// After Allotment_Chat. VAR_RESULT = ALLOTMENT_OPINION_*, VAR_0x8004 = whose, VAR_0x8005 = ALLOTMENT_CONTRACT_*
+void Allotment_GetOpinion(void)
+{
+    gSpecialVar_0x8004 = sResident;
+    gSpecialVar_0x8005 = gSaveBlock3Ptr->allotment.contract;
+    gSpecialVar_Result = Allotment_TakeOpinion(sResident);
+}
+
+// VAR_0x8005 = ALLOTMENT_CONTRACT_*
+void Allotment_ChangeContract(void)
+{
+    Allotment_SetContract(gSpecialVar_0x8005);
+}
+
+// VAR_RESULT = whether it pays what he said it would
+void Allotment_CheckContract(void)
+{
+    gSpecialVar_Result = Allotment_IsPaidWell();
+}
+
+// VAR_RESULT = ALLOTMENT_STEP_*
+void Allotment_CheckNextStep(void)
+{
+    gSpecialVar_Result = Allotment_GetNextStep();
+}
+
+// VAR_0x8005 = ALLOTMENT_EVIDENCE_*. It never goes back
+void Allotment_FindEvidence(void)
+{
+    gSaveBlock3Ptr->allotment.evidence = max(gSaveBlock3Ptr->allotment.evidence, gSpecialVar_0x8005);
+}
+
+// VAR_RESULT = ALLOTMENT_EVIDENCE_*
+void Allotment_GetEvidence(void)
+{
+    gSpecialVar_Result = gSaveBlock3Ptr->allotment.evidence;
+}
+
+// VAR_RESULT = whether the stalls are the Co-op today, STR_VAR_1 = how many goods it's had from the player, STR_VAR_2 = how many
+// it takes
+void Allotment_CheckCoOp(void)
+{
+    ConvertIntToDecimalStringN(gStringVar1, CountSoldToStalls(), STR_CONV_MODE_LEFT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar2, CO_OP_GOODS, STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = Allotment_IsCoOpDay();
+}
+
+// VAR_RESULT = TRUE once, when it's passed him
+void Allotment_CheckOutsold(void)
+{
+    gSpecialVar_Result = Allotment_TryOutsell();
+}
+
+// VAR_RESULT = whether it ever has
+void Allotment_GetOutsold(void)
+{
+    gSpecialVar_Result = gSaveBlock3Ptr->allotment.outsold;
 }
 
 // ---------------------------------------------------------------- hearts
@@ -3314,6 +3737,58 @@ void Allotment_DebugFinishJobs(void)
 
     for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
         gSaveBlock3Ptr->allotment.jobs[i].minutesLeft = 0;
+}
+
+// The tycoon's next act, with whatever has to have happened before it. After the last he's forgotten. Come into town afterwards.
+// VAR_RESULT = ALLOTMENT_ACT_*
+void Allotment_DebugAct(void)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    farm->act = (farm->act + 1) % (ALLOTMENT_ACT_OVER + 1);
+    farm->markets = 0;
+    switch (farm->act)
+    {
+    case ALLOTMENT_ACT_NONE:
+        farm->grip = farm->opinionsHeard = farm->contract = farm->evidence = farm->opinion = 0;
+        farm->favours = farm->outsold = farm->signedMarkets = farm->soldToStalls = farm->soldToTycoon = farm->gripSoldOff = 0;
+        break;
+    case ALLOTMENT_ACT_UNDERCUT:
+        if (farm->contract == ALLOTMENT_CONTRACT_NONE)
+            farm->contract = ALLOTMENT_CONTRACT_REFUSED;
+        break;
+    case ALLOTMENT_ACT_SQUEEZE:
+        if (farm->contract == ALLOTMENT_CONTRACT_SIGNED)
+            farm->signedMarkets = SIGNED_MARKETS + 1;
+        break;
+    case ALLOTMENT_ACT_CO_OP:
+        farm->evidence = ALLOTMENT_EVIDENCE_SEEN;
+        farm->favours = (1 << ALLOTMENT_FAVOUR_COUNT) - 1;
+        if (farm->contract == ALLOTMENT_CONTRACT_SIGNED)
+            farm->contract = ALLOTMENT_CONTRACT_ENDED;
+        break;
+    case ALLOTMENT_ACT_OVER:
+        Allotment_BeatTycoon();
+        break;
+    }
+    farm->lastMarket = 0;
+    gSpecialVar_Result = farm->act;
+}
+
+// Refused, signed, ended and back. VAR_RESULT = ALLOTMENT_CONTRACT_*
+void Allotment_DebugContract(void)
+{
+    Allotment_SetContract((gSaveBlock3Ptr->allotment.contract + 1) % (ALLOTMENT_CONTRACT_ENDED + 1));
+    gSpecialVar_Result = gSaveBlock3Ptr->allotment.contract;
+}
+
+// The start of his grip's next band, or back to none. VAR_RESULT = the grip
+void Allotment_DebugGrip(void)
+{
+    u32 band = (Allotment_GetGripBand() + 1) % ALLOTMENT_GRIP_COUNT;
+
+    gSaveBlock3Ptr->allotment.grip = sGrips[band];
+    gSpecialVar_Result = gSaveBlock3Ptr->allotment.grip;
 }
 
 void Allotment_DebugTired(void)

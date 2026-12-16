@@ -1474,6 +1474,18 @@ static const struct SpriteFrameImage sPicTable_Frea[] = {
     overworld_ascending_frames(gObjectEventPic_Frea, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Hotelier[] = {
+    overworld_ascending_frames(gObjectEventPic_Hotelier, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Banker[] = {
+    overworld_ascending_frames(gObjectEventPic_Banker, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_BigBoss[] = {
+    overworld_ascending_frames(gObjectEventPic_BigBoss, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_SageLeader[] = {
     overworld_ascending_frames(gObjectEventPic_SageLeader, 2, 4),
 };

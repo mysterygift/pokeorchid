@@ -13,9 +13,15 @@ script PinestampTown_House2_EventScript_Npc1 {
     callnative(Allotment_Chat)
     copyvar(VAR_0x8009, VAR_RESULT)
     call(PinestampAllotments_EventScript_PerkNews)
+    call(PinestampAllotments_EventScript_TycoonTalk)
+    callnative(Allotment_GetTycoon)
+    if (var(VAR_RESULT) == ALLOTMENT_ACT_SQUEEZE) {
+        setvar(VAR_0x8009, 3)
+    }
     switch (var(VAR_0x8009)) {
         case 0: message(format("My family has lived in Pinestamp for five generations. It's never changed, and that suits me fine."))
         case 1: message(format("There were beds all along that road when I was a girl. It does me good to see somebody out there again."))
+        case 3: message(format("He's made an offer for the allotments now. All of them. The council's thinking it over, and I don't care for the way it thinks."))
         default: message(format("Eleven of us for dinner tonight. I'd need a whole box of vegetables, and I've got one carrot."))
     }
     call(PinestampAllotments_EventScript_Neighbour)

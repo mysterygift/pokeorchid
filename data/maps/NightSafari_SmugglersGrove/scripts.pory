@@ -40,6 +40,11 @@ text NightSafari_SmugglersGrove_Text_Grunt4Intro { format("Team Torrent says peo
 text NightSafari_SmugglersGrove_Text_Grunt4Defeat { format("Fine, fine. You win this round.") }
 text NightSafari_SmugglersGrove_Text_Grunt4After { format("Shelly hates being interrupted. Good luck in there.") }
 
+// The same mark's on the crates at Changu Airport (docs/orchid/pinestamp_tycoon.md)
+script NightSafari_SmugglersGrove_EventScript_Crates {
+    msgbox(format("A wooden crate, with air holes in the lid. There's a mark stencilled on it: three green waves."), MSGBOX_SIGN)
+}
+
 script NightSafari_SmugglersGrove_EventScript_Glimmet {
     lock
     faceplayer

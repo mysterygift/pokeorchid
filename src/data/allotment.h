@@ -143,6 +143,7 @@ static const u8 sBuyerPercents[ALLOTMENT_BUYER_COUNT] =
     [ALLOTMENT_BUYER_FLORIST]     = 100,
     [ALLOTMENT_BUYER_KUEH]        = 110,
     [ALLOTMENT_BUYER_MERCHANT]    = 50,
+    [ALLOTMENT_BUYER_TYCOON]      = 125, // to begin with
 };
 
 // The seed merchant always has these, and more for a friend. The greengrocer has them all
@@ -320,6 +321,58 @@ static const struct { u8 forOrder, forFriend, hearts; } sFurnitureGifts[ALLOTMEN
     [ALLOTMENT_RESIDENT_BEEKEEPER] = {DECOR_PIKA_POSTER,  DECOR_TOGEPI_DOLL,     3},
     [ALLOTMENT_RESIDENT_MILLER]    = {DECOR_SKY_POSTER,   DECOR_SWABLU_DOLL,     3},
     [ALLOTMENT_RESIDENT_MERCHANT]  = {DECOR_SEA_POSTER,   DECOR_SNORLAX_DOLL,    4},
+};
+
+// ---------------------------------------------------------------- Grand Table (docs/orchid/pinestamp_tycoon.md)
+
+#define OFFER_MARKETS      4    // the player has been to this many before he turns up
+#define OFFER_STALLS       2    // and is a partner in this many
+#define UNDERCUT_MARKETS   3    // how many he trades at before he gets greedy
+#define SIGNED_MARKETS     4    // how many his contract pays well for. Then that's when he does
+#define TYCOON_BUYS        30   // of each crop, at each market, with nothing off for the last of them
+#define TYCOON_LOW_PERCENT 80   // of the full price, once the small print cuts in
+#define GRATITUDE_PERCENT  110  // what the stalls pay somebody who's turned him down
+#define HURT_PERCENT       50   // of the friendship in a chat or a gift, for somebody who's signed
+
+// What moves his grip on the market
+#define GRIP_PER_MARKET    8    // each one he trades at with the player there
+#define GRIP_SOLD_OFF_A_DAY 3   // the most that sales to the stalls take off it in a day. struct Allotment's gripSoldOff has to hold it
+#define GOODS_PER_GRIP     3    // sold to him, for one more, or to the stalls, for one less
+#define GRIP_PER_ORDER     5
+#define GRIP_PER_STAKE     10   // for a co-owner
+
+#define TIGHT_PRICE_COUNT  10   // instead of FULL_PRICE_COUNT
+#define SQUEEZED_CUT       50   // percent of a co-owner's usual share
+#define CO_OP_GOODS        20   // sold to any of the stalls in a day, to outsell him
+
+// Where each ALLOTMENT_GRIP_* starts
+static const u8 sGrips[ALLOTMENT_GRIP_COUNT] =
+{
+    [ALLOTMENT_GRIP_FEWER] = 25,
+    [ALLOTMENT_GRIP_SHUT]  = 50,
+    [ALLOTMENT_GRIP_DIRE]  = 75,
+};
+
+// What somebody who's signed with him has to do for three of the neighbours. They pay the full price for it, and it fits a store
+// with no barn
+static const struct { u8 resident, good, count; } sFavours[ALLOTMENT_FAVOUR_COUNT] =
+{
+    {ALLOTMENT_RESIDENT_BAKER,     ALLOTMENT_GOOD_WHEAT,        24},
+    {ALLOTMENT_RESIDENT_BEEKEEPER, ALLOTMENT_GOOD_STRAWBERRIES, 16},
+    {ALLOTMENT_RESIDENT_FAMILY,    ALLOTMENT_GOOD_CARROTS,      20},
+};
+
+// His team is in src/data/trainers.party, at the levels it has with two badges or fewer. This is how much higher the rest go,
+// by badges: just under the next Gym Leader's
+static const u8 sTycoonLevels[NUM_BADGES + 1] = {0, 0, 0, 5, 9, 14, 20, 25, 29};
+
+// How many Pokémon he brings, and how many levels they're down, by ALLOTMENT_GRIP_*. The last ones in the list are his best
+static const struct { u8 count, levelsDown; } sTycoonTeams[ALLOTMENT_GRIP_COUNT] =
+{
+    [ALLOTMENT_GRIP_NONE]  = {3, 2},
+    [ALLOTMENT_GRIP_FEWER] = {3, 1},
+    [ALLOTMENT_GRIP_SHUT]  = {4, 0},
+    [ALLOTMENT_GRIP_DIRE]  = {5, 0},
 };
 
 // Crops the heirloom seeds help from the start. The rest follow later

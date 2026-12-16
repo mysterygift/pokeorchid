@@ -1802,6 +1802,11 @@
 #define FLAG_TEMP_PINESTAMP_HIDE_MARKET         FLAG_TEMP_6 // Orchid: hides the market's sellers and shoppers while it is shut
 #define FLAG_TEMP_PINESTAMP_HIDE_GARDENER      FLAG_TEMP_8 // Orchid: hides the flower lover until the player has a bed at the allotments
 #define FLAG_TEMP_PINESTAMP_MARKET_OPEN         FLAG_TEMP_7 // Orchid: the market is set up; also hides the resident who sells there
+#define FLAG_TEMP_PINESTAMP_HIDE_TYCOON         FLAG_TEMP_9 // Orchid: hides the tycoon on the green, where he makes his offer
+#define FLAG_TEMP_PINESTAMP_HIDE_GRAND_TABLE    FLAG_TEMP_A // Orchid: hides his stall's people when it isn't trading
+#define FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN    FLAG_TEMP_B // Orchid: his stall is set up; also hides a resident, as only 16 characters fit
+#define FLAG_TEMP_PINESTAMP_HIDE_SHOPPER        FLAG_TEMP_C // Orchid: hides one shopper while he's about, for the same reason
+#define FLAG_TEMP_PINESTAMP_HIDE_KUEH           FLAG_TEMP_D // Orchid: hides the kueh seller while the market or the cart is shut
 
 // FRLG flags
 

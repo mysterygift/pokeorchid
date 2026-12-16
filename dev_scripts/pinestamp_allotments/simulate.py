@@ -3,6 +3,7 @@
 Run:   python3 dev_scripts/pinestamp_allotments/simulate.py
 The prices are read out of src/data/allotment.h. A sensible player is assumed: the best mix of crops, everything watered, every stall
 visited and the work table kept busy. Demand and gluts cancel out, so they're left out.
+The last part is phase T1: what Grand Table does to a player who signs and one who refuses, market by market, and where his grip goes.
 """
 import os, re
 
@@ -10,9 +11,9 @@ SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../src/d
 num = lambda n: int(re.search(r"#define %s\s+(\d+)" % n, SRC).group(1))                 # noqa: E731
 FULL, ENOUGH, STORE, BARN = num("FULL_PRICE_COUNT"), num("ENOUGH_PERCENT") / 100, num("STORE_LIMIT"), num("BARN_LIMIT")
 CROPS = {m[0]: dict(hours=int(m[1]), seed=int(m[2]), dry=int(m[3]), wet=int(m[4])) for m in re.findall(r'\[ALLOTMENT_GOOD_(\w+)\]\s+= \{COMPOUND_STRING\("[^"]+"\),\s+(\d+) \* 60,\s+(\d+), (\d+), (\d+)', SRC)}
-GOODS = {}
+GOODS, PRICES = {}, {}
 for n, price, who in re.findall(r'\[ALLOTMENT_GOOD_(\w+)\]\s+= \{COMPOUND_STRING\("[^"]+"\),\s+COMPOUND_STRING\("[^"]+"\),\s+(\d+), ([^}]+)\}', SRC):
-    GOODS[n] = int(price) * (1.1 if re.search("BAKER|HONEY|KUEH", who) else 1)
+    PRICES[n] = int(price); GOODS[n] = int(price) * (1.1 if re.search("BAKER|HONEY|KUEH", who) else 1)
 TABLE, MILL, KITCHEN, RECIPES = {}, {}, {}, {}
 for n, needs, rest in re.findall(r"\{ALLOTMENT_GOOD_(\w+), +\d+, \{(.*?)\}\}, ?(.*?)\},\n", SRC):
     needs = [(a, int(b)) for a, b in re.findall(r"\{ALLOTMENT_GOOD_(\w+), (\d+)", needs)]
@@ -23,22 +24,38 @@ CUTS = sum(int(t) for t in re.findall(r"\[ALLOTMENT_STALL_\w+\]\s+= \{ALLOTMENT_
 UPGRADES = [(n, int(p)) for n, p in re.findall(r"\[ALLOTMENT_UPGRADE_(\w+)\]\s+= \{[^\n]*?(\d+), ALLOTMENT_LAND", SRC)]
 
 
-def sale(good, n, better=1):
-    return GOODS[good] * better * (min(n, FULL) + max(n - FULL, 0) * ENOUGH)
+TYCOON_PAYS = int(re.search(r"\[ALLOTMENT_BUYER_TYCOON\]\s+= (\d+)", SRC).group(1)) / 100, num("TYCOON_LOW_PERCENT") / 100
+BANDS = [int(re.search(r"\[ALLOTMENT_GRIP_%s\]\s+= (\d+)" % k, SRC).group(1)) for k in ("FEWER", "SHUT", "DIRE")]
 
 
-def market(plots, rounds, wet=True, table=True, barn=False, only=None, kitchens=False, partners=0):
-    """the best takings from plots x rounds harvests, seeds paid for"""
+def split(good, n, full, pays):
+    """how many of n to sell to the stalls at full price, to the tycoon, and to the stalls at what they pay once they've had enough"""
+    if not pays or good not in CROPS:
+        return min(n, full), 0, max(n - full, 0)
+    if PRICES[good] * pays > GOODS[good]:
+        his = min(n, num("TYCOON_BUYS")); own = min(n - his, full)
+    else:
+        own = min(n, full); his = min(n - own, num("TYCOON_BUYS"))
+    return own, his, n - own - his
+
+
+def sale(good, n, better=1, full=FULL, pays=0):
+    own, his, late = split(good, n, full, pays)
+    return GOODS[good] * better * (own + late * ENOUGH) + PRICES[good] * pays * his
+
+
+def market(plots, rounds, wet=True, table=True, barn=False, only=None, kitchens=False, partners=0, full=FULL, pays=0, thanks=1, stores=False):
+    """the best takings from plots x rounds harvests, seeds paid for. `pays` is what the tycoon does, of the full price"""
     cap, store, cost = BARN if barn else STORE, {g: 0 for g in GOODS}, 0
-    better, recipes = (num("PARTNER_PERCENT") / 100) ** (partners / 4), dict(TABLE, **(MILL if barn else {}), **(KITCHEN if kitchens else {}))
-    worth = lambda s: sum(sale(g, n, better) for g, n in s.items())                     # noqa: E731
+    better, recipes = thanks * (num("PARTNER_PERCENT") / 100) ** (partners / 4), dict(TABLE, **(MILL if barn else {}), **(KITCHEN if kitchens else {}))
+    worth = lambda s: sum(sale(g, n, better, full, pays) for g, n in s.items())                     # noqa: E731
     for _ in range(plots * rounds):
         best = None
         for c, d in CROPS.items():
             n = d["wet" if wet else "dry"]
             if only and c not in only or store[c] + n > cap:
                 continue
-            gain = sale(c, store[c] + n) - sale(c, store[c]) - d["seed"]
+            gain = sale(c, store[c] + n, better, full, pays) - sale(c, store[c], better, full, pays) - d["seed"]
             if best is None or gain > best[0]:
                 best = (gain, c, n)
         if not best or best[0] <= 0:
@@ -59,7 +76,25 @@ def market(plots, rounds, wet=True, table=True, barn=False, only=None, kitchens=
             if not best:
                 break
             store = best
-    return worth(store) - cost
+    return (worth(store) - cost, store) if stores else worth(store) - cost
+
+
+def route(contract, markets, orders=0, **kw):
+    """(takings, his grip on the day, and after it) for each market from the first one he trades at. `contract`: None for no tycoon
+    at all. `orders`: filled between one market and the next. What they pay is left out"""
+    grip, out, per, cap = 0, [], num("GOODS_PER_GRIP"), num("GRIP_SOLD_OFF_A_DAY")
+    for m in range(1, markets + 1):
+        grip = came = min(grip + num("GRIP_PER_MARKET"), 100) if contract else 0
+        full = num("TIGHT_PRICE_COUNT") if grip >= BANDS[0] else FULL
+        pays = TYCOON_PAYS[m > num("SIGNED_MARKETS")] if contract == "signed" else 0
+        takings, store = market(full=full, pays=pays, thanks=num("GRATITUDE_PERCENT") / 100 if contract == "refused" else 1, stores=True, **kw)
+        parts = [split(g, n, full, pays) for g, n in store.items()]
+        fall = sum(a + c for a, _, c in parts) // per
+        if contract:
+            grip = min(max(grip + sum(b for _, b, _ in parts) // per - min(fall, cap), 0), 100)
+            grip = max(grip - orders * num("GRIP_PER_ORDER"), 0)
+        out.append((takings, came, grip))
+    return out
 
 
 if __name__ == "__main__":
@@ -85,3 +120,14 @@ if __name__ == "__main__":
     miller, hand = wheat * 2 // 3, wheat
     print("%d wheat at the bakery: ¥%d as wheat, ¥%d as the miller's flour, ¥%d as the hand mill's, ¥%d as bread from the miller's, ¥%d from the hand mill's"
           % (wheat, sale("WHEAT", wheat), sale("FLOUR", miller), sale("FLOUR", hand), sale("BREAD", miller // 2), sale("BREAD", hand // 2)))
+    print("Grand Table: takings a market, and his grip during it, from the first one he trades at. No favours or new stakes")
+    print("  the Co-op day is at market %d at the soonest for a player who refuses, and %d for one who signs" % (num("UNDERCUT_MARKETS") + 2, num("SIGNED_MARKETS") + 2))
+    for name, kw in (("12 plots, no work table", dict(plots=12, rounds=2, table=False)), ("24 plots", dict(plots=24, rounds=2, partners=2)),
+                     ("48 plots, barn, kitchens", dict(plots=48, rounds=2, barn=True, kitchens=True, partners=2))):
+        print("  " + name)
+        for who, contract, orders in (("if he'd never come", None, 0), ("refused", "refused", 0), ("refused, and an order a market", "refused", 1),
+                                      ("signed", "signed", 0), ("signed, and an order a market", "signed", 1)):
+            got = route(contract, 8, orders, **kw)
+            band = next((m for m, (_, g, _) in enumerate(got, 1) if g >= BANDS[0]), None)
+            print("    %-31s %s   total %6d%s" % (who, " ".join("%5d/%-3s" % (t, g if contract else "-") for t, g, _ in got), sum(t for t, _, _ in got),
+                                                  "" if not contract else ", first band at market %d" % band if band else ", never in a band"))
