@@ -524,3 +524,6 @@ const u16 gMetatileAttributes_KantuPeak[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_SenokoGym[] = INCBIN_U16("data/tilesets/secondary/senoko_gym/metatiles.bin");
 const u16 gMetatileAttributes_SenokoGym[] = INCBIN_U16("data/tilesets/secondary/senoko_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_WindPowerPlant[] = INCBIN_U16("data/tilesets/secondary/wind_power_plant/metatiles.bin");
+const u16 gMetatileAttributes_WindPowerPlant[] = INCBIN_U16("data/tilesets/secondary/wind_power_plant/metatile_attributes.bin");

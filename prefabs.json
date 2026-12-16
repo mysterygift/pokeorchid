@@ -53969,5 +53969,1718 @@
         "elevation": 0
       }
     ]
+  },
+  {
+    "name": "Wind turbine: small, on grass",
+    "width": 3,
+    "height": 5,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_WindPowerPlant",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 512,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 513,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 514,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 515,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 516,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 517,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 518,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 519,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 523,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 524,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 525,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 526,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 527,
+        "collision": 0,
+        "elevation": 3
+      }
+    ]
+  },
+  {
+    "name": "Wind turbine: medium, on grass",
+    "width": 5,
+    "height": 8,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_WindPowerPlant",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 531,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 532,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 533,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 534,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 535,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 539,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 540,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 541,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 542,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 543,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 544,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 545,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 546,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 547,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 548,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "metatile_id": 549,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "metatile_id": 550,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 551,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 552,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 553,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "metatile_id": 554,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "metatile_id": 555,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "metatile_id": 556,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 557,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "metatile_id": 558,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 6,
+        "metatile_id": 559,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "metatile_id": 560,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "metatile_id": 561,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 7,
+        "metatile_id": 562,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 7,
+        "metatile_id": 563,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 7,
+        "metatile_id": 564,
+        "collision": 0,
+        "elevation": 3
+      }
+    ]
+  },
+  {
+    "name": "Wind turbine: big, on grass",
+    "width": 9,
+    "height": 14,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_WindPowerPlant",
+    "metatiles": [
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 565,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 566,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "metatile_id": 567,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 568,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 569,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 570,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 571,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "metatile_id": 572,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 573,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 574,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 575,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 576,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 577,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "metatile_id": 578,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "metatile_id": 580,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 581,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 582,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 583,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "metatile_id": 584,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "metatile_id": 585,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "metatile_id": 586,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "metatile_id": 587,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 588,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 589,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "metatile_id": 590,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "metatile_id": 591,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "metatile_id": 592,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "metatile_id": 593,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "metatile_id": 594,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "metatile_id": 595,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "metatile_id": 596,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 597,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "metatile_id": 598,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "metatile_id": 599,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "metatile_id": 600,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "metatile_id": 601,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 7,
+        "y": 5,
+        "metatile_id": 602,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 8,
+        "y": 5,
+        "metatile_id": 603,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 6,
+        "metatile_id": 604,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "metatile_id": 605,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "metatile_id": 606,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "metatile_id": 607,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 6,
+        "metatile_id": 608,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 6,
+        "y": 6,
+        "metatile_id": 609,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 7,
+        "y": 6,
+        "metatile_id": 610,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 7,
+        "metatile_id": 611,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 7,
+        "metatile_id": 612,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 7,
+        "metatile_id": 613,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 7,
+        "metatile_id": 614,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 7,
+        "metatile_id": 615,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 6,
+        "y": 7,
+        "metatile_id": 616,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 7,
+        "y": 7,
+        "metatile_id": 617,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 8,
+        "y": 7,
+        "metatile_id": 618,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 8,
+        "metatile_id": 619,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 8,
+        "metatile_id": 620,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 8,
+        "metatile_id": 621,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 6,
+        "y": 8,
+        "metatile_id": 622,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 7,
+        "y": 8,
+        "metatile_id": 623,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 9,
+        "metatile_id": 624,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 9,
+        "metatile_id": 625,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 9,
+        "metatile_id": 626,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 6,
+        "y": 9,
+        "metatile_id": 627,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 7,
+        "y": 9,
+        "metatile_id": 628,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 10,
+        "metatile_id": 629,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 10,
+        "metatile_id": 630,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 10,
+        "metatile_id": 631,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 11,
+        "metatile_id": 632,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 4,
+        "y": 11,
+        "metatile_id": 633,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 5,
+        "y": 11,
+        "metatile_id": 634,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 12,
+        "metatile_id": 635,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 12,
+        "metatile_id": 636,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 12,
+        "metatile_id": 637,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 12,
+        "metatile_id": 638,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 3,
+        "y": 13,
+        "metatile_id": 639,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 13,
+        "metatile_id": 640,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 13,
+        "metatile_id": 641,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 6,
+        "y": 13,
+        "metatile_id": 642,
+        "collision": 0,
+        "elevation": 3
+      }
+    ]
+  },
+  {
+    "name": "Wind turbine: small, on the sea",
+    "width": 3,
+    "height": 5,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_WindPowerPlant",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 643,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 644,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 645,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 646,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 647,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 648,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 649,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 650,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 651,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 652,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 653,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Wind turbine: medium, on the sea",
+    "width": 5,
+    "height": 8,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_WindPowerPlant",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 654,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 655,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 659,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 660,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 661,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 662,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 663,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 667,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 668,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 669,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 670,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 671,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 675,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 676,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 677,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "metatile_id": 678,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "metatile_id": 679,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "metatile_id": 683,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 684,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 685,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "metatile_id": 686,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "metatile_id": 687,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "metatile_id": 691,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 692,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "metatile_id": 693,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 6,
+        "metatile_id": 694,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "metatile_id": 695,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "metatile_id": 696,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 7,
+        "metatile_id": 697,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 7,
+        "metatile_id": 698,
+        "collision": 0,
+        "elevation": 1
+      }
+    ]
+  },
+  {
+    "name": "Wind turbine: big, on the sea",
+    "width": 9,
+    "height": 14,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_WindPowerPlant",
+    "metatiles": [
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 699,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "metatile_id": 700,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "metatile_id": 701,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 702,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 703,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "metatile_id": 704,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "metatile_id": 705,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "metatile_id": 706,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 707,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 708,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 709,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "metatile_id": 710,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "metatile_id": 711,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "metatile_id": 712,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "metatile_id": 713,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 714,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 715,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 716,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "metatile_id": 717,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "metatile_id": 718,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "metatile_id": 719,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "metatile_id": 720,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "metatile_id": 721,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "metatile_id": 722,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "metatile_id": 723,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "metatile_id": 724,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "metatile_id": 725,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "metatile_id": 726,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "metatile_id": 727,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "metatile_id": 728,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "metatile_id": 729,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "metatile_id": 730,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "metatile_id": 731,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "metatile_id": 732,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "metatile_id": 733,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "metatile_id": 734,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 7,
+        "y": 5,
+        "metatile_id": 735,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 8,
+        "y": 5,
+        "metatile_id": 736,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 6,
+        "metatile_id": 737,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "metatile_id": 738,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "metatile_id": 739,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "metatile_id": 740,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 6,
+        "metatile_id": 741,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 6,
+        "y": 6,
+        "metatile_id": 742,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 7,
+        "y": 6,
+        "metatile_id": 743,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 1,
+        "y": 7,
+        "metatile_id": 744,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 2,
+        "y": 7,
+        "metatile_id": 745,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 7,
+        "metatile_id": 746,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 7,
+        "metatile_id": 747,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 7,
+        "metatile_id": 748,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 6,
+        "y": 7,
+        "metatile_id": 749,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 7,
+        "y": 7,
+        "metatile_id": 750,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 8,
+        "y": 7,
+        "metatile_id": 751,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 8,
+        "metatile_id": 752,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 8,
+        "metatile_id": 753,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 8,
+        "metatile_id": 754,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 6,
+        "y": 8,
+        "metatile_id": 755,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 7,
+        "y": 8,
+        "metatile_id": 756,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 9,
+        "metatile_id": 757,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 9,
+        "metatile_id": 758,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 9,
+        "metatile_id": 759,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 6,
+        "y": 9,
+        "metatile_id": 760,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 7,
+        "y": 9,
+        "metatile_id": 761,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 10,
+        "metatile_id": 762,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 10,
+        "metatile_id": 763,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 10,
+        "metatile_id": 764,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 11,
+        "metatile_id": 765,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 4,
+        "y": 11,
+        "metatile_id": 766,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 5,
+        "y": 11,
+        "metatile_id": 767,
+        "collision": 0,
+        "elevation": 1
+      },
+      {
+        "x": 3,
+        "y": 12,
+        "metatile_id": 768,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 12,
+        "metatile_id": 769,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 12,
+        "metatile_id": 770,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 3,
+        "y": 13,
+        "metatile_id": 771,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 4,
+        "y": 13,
+        "metatile_id": 772,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 5,
+        "y": 13,
+        "metatile_id": 773,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
   }
 ]

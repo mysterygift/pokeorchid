@@ -8,7 +8,7 @@ Solvers: `clang++ -O2 -std=c++17 -o grid grid.cpp` (same for `wind`, `cable`), t
 | C, Lights across Tosa (built) | 06, 07, 08 | `tosa.py`, `sheets_c.py` | `grid.cpp`, `tosa.py` (cells), `play.py` (in game) |
 | B, Laying the line | 02, 03 | `sheets_b.py` | `cable.cpp`, `cable_steps.py` |
 | A, Into the wind | 04, 05 | `sheets_a.py` | `wind.cpp` |
-| Power Plant turbines, V1 then V2: drawings only | 09-13 | `turbines.py`, `turbines2.py` | |
+| Power Plant turbines, V1 then V2: packed by `dev_scripts/power_plant_tileset` | 09-13 | `turbines.py`, `turbines2.py` | |
 
 `kit.py` is the shared drawing kit, `layouts/` holds the puzzles.
 
