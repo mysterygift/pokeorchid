@@ -2308,6 +2308,12 @@ void Allotment_PlaceTerraceObjects(void)
         FlagSet(FLAG_TEMP_11);
     else
         FlagClear(FLAG_TEMP_11);
+
+    // The two farmers come once there's somewhere to plant
+    if (gSaveBlock3Ptr->allotment.terraces == 0)
+        FlagSet(FLAG_TEMP_12);
+    else
+        FlagClear(FLAG_TEMP_12);
 }
 
 // VAR_0x8004 = the strip the player's facing. VAR_RESULT = ALLOTMENT_PADDY_*. While it's growing, VAR_0x8005 and STR_VAR_1 = the

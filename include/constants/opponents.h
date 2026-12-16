@@ -232,13 +232,13 @@
 #define TRAINER_BERNIE_3                    208
 #define TRAINER_BERNIE_4                    209
 #define TRAINER_BERNIE_5                    210
-#define TRAINER_DREW                        211  // FREE
+#define TRAINER_SAMAD                       211  // Pinestamp Terraces (was TRAINER_DREW)
 #define TRAINER_BEAU                        212  // FREE
 #define TRAINER_LARRY                       213  // FREE
 #define TRAINER_SHANE                       214  // FREE
 #define TRAINER_JUSTIN                      215  // FREE
 #define TRAINER_ETHAN_1                     216
-#define TRAINER_AUTUMN                      217  // FREE
+#define TRAINER_BEE_LIAN                    217  // Pinestamp Terraces (was TRAINER_AUTUMN)
 #define TRAINER_TRAVIS                      218  // FREE
 #define TRAINER_ETHAN_2                     219
 #define TRAINER_ETHAN_3                     220

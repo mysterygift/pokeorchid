@@ -1,6 +1,6 @@
 // The rice terraces, up the farm's north path (docs/orchid/pinestamp_allotments.md, phase 5b).
 // The rules are in src/allotment.c, the numbers in src/data/allotment.h and the map in dev_scripts/pinestamp_allotments/install_terraces.py.
-// FLAG_TEMP_11 hides Uncle Seng, once there's nothing left to rebuild.
+// FLAG_TEMP_11 hides Uncle Seng, once there's nothing left to rebuild. FLAG_TEMP_12 hides the two farmers, until there's a terrace.
 
 mapscripts PinestampTerraces_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
@@ -63,6 +63,11 @@ script PinestampTerraces_EventScript_Seng {
     fadescreen(FADE_TO_BLACK)
     playse(SE_M_VITAL_THROW2)
     callnative(Allotment_RedrawFarm)
+    if (var(VAR_0x8006) == 0) { // the farmers have heard there's a terrace
+        clearflag(FLAG_TEMP_12)
+        addobject(LOCALID_PINESTAMP_FARMER_M)
+        addobject(LOCALID_PINESTAMP_FARMER_F)
+    }
     delay(40)
     playse(SE_M_WATERFALL)
     delay(40)
@@ -89,6 +94,36 @@ script PinestampTerraces_EventScript_HowRiceWorks {
     msgbox(format("It takes about sixteen hours, and you never have to water it. It's standing in the stuff!\pI've seed rice enough for the whole hill, so don't go buying any."))
     msgbox(format("The kueh seller's always after rice, and so is the greengrocer.\pPut it through the hand mill in the barn and you've got rice flour, too."))
     return
+}
+
+// ---- The farmers ----
+
+script PinestampTerraces_EventScript_Samad {
+    trainerbattle_single(TRAINER_SAMAD, PinestampTerraces_Text_SamadIntro, PinestampTerraces_Text_SamadDefeat)
+    msgbox(format("My grandfather cut rice on this hill. I only came up to look at the wall.\pI brought my hoe, though. Just in case."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text PinestampTerraces_Text_SamadIntro {
+    format("You're the one who got the water back? Let's see if you work as hard as you dig!")
+}
+
+text PinestampTerraces_Text_SamadDefeat {
+    format("Flat as a paddy!")
+}
+
+script PinestampTerraces_EventScript_BeeLian {
+    trainerbattle_single(TRAINER_BEE_LIAN, PinestampTerraces_Text_BeeLianIntro, PinestampTerraces_Text_BeeLianDefeat)
+    msgbox(format("Keep the rows straight and the water up to your ankles. The rice does the rest."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text PinestampTerraces_Text_BeeLianIntro {
+    format("Careful, I've got seedlings here! My Pokémon like wet feet. Do yours?")
+}
+
+text PinestampTerraces_Text_BeeLianDefeat {
+    format("Oh! Knee-deep in trouble!")
 }
 
 // ---- The paddies ----

@@ -69,29 +69,33 @@ PinestampTerraces_EventScript_Seng_25:
 # 65 "data/maps/PinestampTerraces/scripts.pory"
 	callnative Allotment_RedrawFarm
 # 66 "data/maps/PinestampTerraces/scripts.pory"
-	delay 40
-# 67 "data/maps/PinestampTerraces/scripts.pory"
-	playse SE_M_WATERFALL
-# 68 "data/maps/PinestampTerraces/scripts.pory"
-	delay 40
-# 69 "data/maps/PinestampTerraces/scripts.pory"
-	fadescreen FADE_FROM_BLACK
-# 70 "data/maps/PinestampTerraces/scripts.pory"
-	callnative Allotment_GetTerraces
-# 71 "data/maps/PinestampTerraces/scripts.pory"
-	switch VAR_RESULT
-# 72 "data/maps/PinestampTerraces/scripts.pory"
-	case 1, PinestampTerraces_EventScript_Seng_30
-# 75 "data/maps/PinestampTerraces/scripts.pory"
-	case 2, PinestampTerraces_EventScript_Seng_31
-# 77 "data/maps/PinestampTerraces/scripts.pory"
-	case 3, PinestampTerraces_EventScript_Seng_32
-# 80 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_12
-# 81 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_13
+	compare VAR_0x8006, 0
+	goto_if_eq PinestampTerraces_EventScript_Seng_29
 PinestampTerraces_EventScript_Seng_28:
-# 83 "data/maps/PinestampTerraces/scripts.pory"
+# 71 "data/maps/PinestampTerraces/scripts.pory"
+	delay 40
+# 72 "data/maps/PinestampTerraces/scripts.pory"
+	playse SE_M_WATERFALL
+# 73 "data/maps/PinestampTerraces/scripts.pory"
+	delay 40
+# 74 "data/maps/PinestampTerraces/scripts.pory"
+	fadescreen FADE_FROM_BLACK
+# 75 "data/maps/PinestampTerraces/scripts.pory"
+	callnative Allotment_GetTerraces
+# 76 "data/maps/PinestampTerraces/scripts.pory"
+	switch VAR_RESULT
+# 77 "data/maps/PinestampTerraces/scripts.pory"
+	case 1, PinestampTerraces_EventScript_Seng_33
+# 80 "data/maps/PinestampTerraces/scripts.pory"
+	case 2, PinestampTerraces_EventScript_Seng_34
+# 82 "data/maps/PinestampTerraces/scripts.pory"
+	case 3, PinestampTerraces_EventScript_Seng_35
+# 85 "data/maps/PinestampTerraces/scripts.pory"
+	msgbox PinestampTerraces_EventScript_Seng_Text_12
+# 86 "data/maps/PinestampTerraces/scripts.pory"
+	msgbox PinestampTerraces_EventScript_Seng_Text_13
+PinestampTerraces_EventScript_Seng_31:
+# 88 "data/maps/PinestampTerraces/scripts.pory"
 	release
 	end
 
@@ -156,106 +160,131 @@ PinestampTerraces_EventScript_Seng_26:
 	hidemoneybox
 	goto PinestampTerraces_EventScript_Seng_25
 
-PinestampTerraces_EventScript_Seng_30:
-# 73 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_9
-# 74 "data/maps/PinestampTerraces/scripts.pory"
-	call PinestampTerraces_EventScript_HowRiceWorks
+PinestampTerraces_EventScript_Seng_29:
+# 67 "data/maps/PinestampTerraces/scripts.pory"
+	clearflag FLAG_TEMP_12
+# 68 "data/maps/PinestampTerraces/scripts.pory"
+	addobject LOCALID_PINESTAMP_FARMER_M
+# 69 "data/maps/PinestampTerraces/scripts.pory"
+	addobject LOCALID_PINESTAMP_FARMER_F
 	goto PinestampTerraces_EventScript_Seng_28
 
-PinestampTerraces_EventScript_Seng_31:
-# 76 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_10
-	goto PinestampTerraces_EventScript_Seng_28
-
-PinestampTerraces_EventScript_Seng_32:
+PinestampTerraces_EventScript_Seng_33:
 # 78 "data/maps/PinestampTerraces/scripts.pory"
+	msgbox PinestampTerraces_EventScript_Seng_Text_9
+# 79 "data/maps/PinestampTerraces/scripts.pory"
+	call PinestampTerraces_EventScript_HowRiceWorks
+	goto PinestampTerraces_EventScript_Seng_31
+
+PinestampTerraces_EventScript_Seng_34:
+# 81 "data/maps/PinestampTerraces/scripts.pory"
+	msgbox PinestampTerraces_EventScript_Seng_Text_10
+	goto PinestampTerraces_EventScript_Seng_31
+
+PinestampTerraces_EventScript_Seng_35:
+# 83 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Seng_Text_11
-	goto PinestampTerraces_EventScript_Seng_28
+	goto PinestampTerraces_EventScript_Seng_31
 
 
 PinestampTerraces_EventScript_HowRiceWorks::
-# 88 "data/maps/PinestampTerraces/scripts.pory"
+# 93 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_HowRiceWorks_Text_0
-# 89 "data/maps/PinestampTerraces/scripts.pory"
+# 94 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_HowRiceWorks_Text_1
-# 90 "data/maps/PinestampTerraces/scripts.pory"
+# 95 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_HowRiceWorks_Text_2
 	return
 
 
-PinestampTerraces_EventScript_Paddy::
-# 97 "data/maps/PinestampTerraces/scripts.pory"
-	lockall
-# 98 "data/maps/PinestampTerraces/scripts.pory"
-	callnative Allotment_CheckPaddy
-# 99 "data/maps/PinestampTerraces/scripts.pory"
-	switch VAR_RESULT
-# 100 "data/maps/PinestampTerraces/scripts.pory"
-	case ALLOTMENT_PADDY_BARE, PinestampTerraces_EventScript_Paddy_3
+PinestampTerraces_EventScript_Samad::
+# 102 "data/maps/PinestampTerraces/scripts.pory"
+	trainerbattle_single TRAINER_SAMAD, PinestampTerraces_Text_SamadIntro, PinestampTerraces_Text_SamadDefeat
 # 103 "data/maps/PinestampTerraces/scripts.pory"
+	msgbox PinestampTerraces_EventScript_Samad_Text_0, MSGBOX_AUTOCLOSE
+	end
+
+
+PinestampTerraces_EventScript_BeeLian::
+# 116 "data/maps/PinestampTerraces/scripts.pory"
+	trainerbattle_single TRAINER_BEE_LIAN, PinestampTerraces_Text_BeeLianIntro, PinestampTerraces_Text_BeeLianDefeat
+# 117 "data/maps/PinestampTerraces/scripts.pory"
+	msgbox PinestampTerraces_EventScript_BeeLian_Text_0, MSGBOX_AUTOCLOSE
+	end
+
+
+PinestampTerraces_EventScript_Paddy::
+# 132 "data/maps/PinestampTerraces/scripts.pory"
+	lockall
+# 133 "data/maps/PinestampTerraces/scripts.pory"
+	callnative Allotment_CheckPaddy
+# 134 "data/maps/PinestampTerraces/scripts.pory"
+	switch VAR_RESULT
+# 135 "data/maps/PinestampTerraces/scripts.pory"
+	case ALLOTMENT_PADDY_BARE, PinestampTerraces_EventScript_Paddy_3
+# 138 "data/maps/PinestampTerraces/scripts.pory"
 	case ALLOTMENT_PADDY_SEEDLINGS, PinestampTerraces_EventScript_Paddy_4
-# 105 "data/maps/PinestampTerraces/scripts.pory"
+# 140 "data/maps/PinestampTerraces/scripts.pory"
 	case ALLOTMENT_PADDY_YOUNG, PinestampTerraces_EventScript_Paddy_5
-# 111 "data/maps/PinestampTerraces/scripts.pory"
+# 146 "data/maps/PinestampTerraces/scripts.pory"
 	case ALLOTMENT_PADDY_RIPE, PinestampTerraces_EventScript_Paddy_6
-# 118 "data/maps/PinestampTerraces/scripts.pory"
+# 153 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Paddy_Text_6
 PinestampTerraces_EventScript_Paddy_1:
-# 120 "data/maps/PinestampTerraces/scripts.pory"
+# 155 "data/maps/PinestampTerraces/scripts.pory"
 	closemessage
-# 121 "data/maps/PinestampTerraces/scripts.pory"
+# 156 "data/maps/PinestampTerraces/scripts.pory"
 	releaseall
 	end
 
 PinestampTerraces_EventScript_Paddy_3:
-# 101 "data/maps/PinestampTerraces/scripts.pory"
+# 136 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Paddy_Text_0, MSGBOX_YESNO
-# 102 "data/maps/PinestampTerraces/scripts.pory"
+# 137 "data/maps/PinestampTerraces/scripts.pory"
 	call PinestampTerraces_EventScript_Plant
 	goto PinestampTerraces_EventScript_Paddy_1
 
 PinestampTerraces_EventScript_Paddy_4:
-# 104 "data/maps/PinestampTerraces/scripts.pory"
+# 139 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Paddy_Text_1
 	goto PinestampTerraces_EventScript_Paddy_1
 
 PinestampTerraces_EventScript_Paddy_5:
-# 106 "data/maps/PinestampTerraces/scripts.pory"
+# 141 "data/maps/PinestampTerraces/scripts.pory"
 	compare VAR_0x8005, 1
 	goto_if_le PinestampTerraces_EventScript_Paddy_8
-# 109 "data/maps/PinestampTerraces/scripts.pory"
+# 144 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Paddy_Text_3
 	goto PinestampTerraces_EventScript_Paddy_1
 
 PinestampTerraces_EventScript_Paddy_6:
-# 112 "data/maps/PinestampTerraces/scripts.pory"
+# 147 "data/maps/PinestampTerraces/scripts.pory"
 	callnative Allotment_CutPaddyHere
-# 113 "data/maps/PinestampTerraces/scripts.pory"
+# 148 "data/maps/PinestampTerraces/scripts.pory"
 	playse SE_SUCCESS
-# 114 "data/maps/PinestampTerraces/scripts.pory"
+# 149 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Paddy_Text_4
-# 115 "data/maps/PinestampTerraces/scripts.pory"
+# 150 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Paddy_Text_5, MSGBOX_YESNO
-# 116 "data/maps/PinestampTerraces/scripts.pory"
+# 151 "data/maps/PinestampTerraces/scripts.pory"
 	call PinestampTerraces_EventScript_Plant
 	goto PinestampTerraces_EventScript_Paddy_1
 
 PinestampTerraces_EventScript_Paddy_8:
-# 107 "data/maps/PinestampTerraces/scripts.pory"
+# 142 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Paddy_Text_2
 	goto PinestampTerraces_EventScript_Paddy_1
 
 
 PinestampTerraces_EventScript_Plant:
-# 127 "data/maps/PinestampTerraces/scripts.pory"
+# 162 "data/maps/PinestampTerraces/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq PinestampTerraces_EventScript_Plant_2
-# 130 "data/maps/PinestampTerraces/scripts.pory"
+# 165 "data/maps/PinestampTerraces/scripts.pory"
 	callnative Allotment_PlantPaddyHere
-# 131 "data/maps/PinestampTerraces/scripts.pory"
+# 166 "data/maps/PinestampTerraces/scripts.pory"
 	playse SE_M_WATERFALL
-# 132 "data/maps/PinestampTerraces/scripts.pory"
+# 167 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Plant_Text_0
 	return
 
@@ -264,42 +293,42 @@ PinestampTerraces_EventScript_Plant_2:
 
 
 PinestampTerraces_EventScript_Ruins::
-# 139 "data/maps/PinestampTerraces/scripts.pory"
+# 174 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Ruins_Text_0, MSGBOX_SIGN
 	return
 
 
 PinestampTerraces_EventScript_Aquifer::
-# 143 "data/maps/PinestampTerraces/scripts.pory"
+# 178 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Aquifer_Text_0, MSGBOX_SIGN
 	return
 
 
 PinestampTerraces_EventScript_Marker::
-# 147 "data/maps/PinestampTerraces/scripts.pory"
+# 182 "data/maps/PinestampTerraces/scripts.pory"
 	lockall
-# 148 "data/maps/PinestampTerraces/scripts.pory"
+# 183 "data/maps/PinestampTerraces/scripts.pory"
 	callnative Allotment_GetTerraces
-# 149 "data/maps/PinestampTerraces/scripts.pory"
+# 184 "data/maps/PinestampTerraces/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampTerraces_EventScript_Marker_2
-# 152 "data/maps/PinestampTerraces/scripts.pory"
+# 187 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Marker_Text_1
 PinestampTerraces_EventScript_Marker_1:
-# 154 "data/maps/PinestampTerraces/scripts.pory"
+# 189 "data/maps/PinestampTerraces/scripts.pory"
 	closemessage
-# 155 "data/maps/PinestampTerraces/scripts.pory"
+# 190 "data/maps/PinestampTerraces/scripts.pory"
 	releaseall
 	end
 
 PinestampTerraces_EventScript_Marker_2:
-# 150 "data/maps/PinestampTerraces/scripts.pory"
+# 185 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Marker_Text_0
 	goto PinestampTerraces_EventScript_Marker_1
 
 
 PinestampTerraces_EventScript_Scarecrow::
-# 160 "data/maps/PinestampTerraces/scripts.pory"
+# 195 "data/maps/PinestampTerraces/scripts.pory"
 	msgbox PinestampTerraces_EventScript_Scarecrow_Text_0, MSGBOX_SIGN
 	return
 
@@ -353,37 +382,37 @@ PinestampTerraces_EventScript_Seng_Text_8:
 	.string "Right! Mind your feet.$"
 
 PinestampTerraces_EventScript_Seng_Text_9:
-# 73 "data/maps/PinestampTerraces/scripts.pory"
+# 78 "data/maps/PinestampTerraces/scripts.pory"
 	.string "Would you look at that! It's holding\n"
 	.string "water.\p"
 	.string "My mother would've had it planted by\n"
 	.string "now.$"
 
 PinestampTerraces_EventScript_Seng_Text_10:
-# 76 "data/maps/PinestampTerraces/scripts.pory"
+# 81 "data/maps/PinestampTerraces/scripts.pory"
 	.string "Two! It's starting to look like a\n"
 	.string "hillside again.$"
 
 PinestampTerraces_EventScript_Seng_Text_11:
-# 78 "data/maps/PinestampTerraces/scripts.pory"
+# 83 "data/maps/PinestampTerraces/scripts.pory"
 	.string "Three! You can hardly see where the\n"
 	.string "walls came down.$"
 
 PinestampTerraces_EventScript_Seng_Text_12:
-# 80 "data/maps/PinestampTerraces/scripts.pory"
+# 85 "data/maps/PinestampTerraces/scripts.pory"
 	.string "That's it. That's all four, and the\n"
 	.string "spring running down every one of them.\p"
 	.string "I was seven the last time I saw that.$"
 
 PinestampTerraces_EventScript_Seng_Text_13:
-# 81 "data/maps/PinestampTerraces/scripts.pory"
+# 86 "data/maps/PinestampTerraces/scripts.pory"
 	.string "Go up to the top step and have a look at\n"
 	.string "where the water comes from.\p"
 	.string "I'll be down at the allotments if you\n"
 	.string "want me. With my tea.$"
 
 PinestampTerraces_EventScript_HowRiceWorks_Text_0:
-# 88 "data/maps/PinestampTerraces/scripts.pory"
+# 93 "data/maps/PinestampTerraces/scripts.pory"
 	.string "Rice is easy, once there's a wall to keep\n"
 	.string "the water in. Step off the stair and\l"
 	.string "wade along the middle.\p"
@@ -392,7 +421,7 @@ PinestampTerraces_EventScript_HowRiceWorks_Text_0:
 	.string "of the stair.$"
 
 PinestampTerraces_EventScript_HowRiceWorks_Text_1:
-# 89 "data/maps/PinestampTerraces/scripts.pory"
+# 94 "data/maps/PinestampTerraces/scripts.pory"
 	.string "It takes about sixteen hours, and you\n"
 	.string "never have to water it. It's standing in\l"
 	.string "the stuff!\p"
@@ -400,66 +429,95 @@ PinestampTerraces_EventScript_HowRiceWorks_Text_1:
 	.string "so don't go buying any.$"
 
 PinestampTerraces_EventScript_HowRiceWorks_Text_2:
-# 90 "data/maps/PinestampTerraces/scripts.pory"
+# 95 "data/maps/PinestampTerraces/scripts.pory"
 	.string "The kueh seller's always after rice, and\n"
 	.string "so is the greengrocer.\p"
 	.string "Put it through the hand mill in the barn\n"
 	.string "and you've got rice flour, too.$"
 
+PinestampTerraces_EventScript_Samad_Text_0:
+# 103 "data/maps/PinestampTerraces/scripts.pory"
+	.string "My grandfather cut rice on this hill. I\n"
+	.string "only came up to look at the wall.\p"
+	.string "I brought my hoe, though. Just in case.$"
+
+PinestampTerraces_EventScript_BeeLian_Text_0:
+# 117 "data/maps/PinestampTerraces/scripts.pory"
+	.string "Keep the rows straight and the water up\n"
+	.string "to your ankles. The rice does the rest.$"
+
 PinestampTerraces_EventScript_Paddy_Text_0:
-# 101 "data/maps/PinestampTerraces/scripts.pory"
+# 136 "data/maps/PinestampTerraces/scripts.pory"
 	.string "The paddy's full of water. Plant the\n"
 	.string "whole strip?$"
 
 PinestampTerraces_EventScript_Paddy_Text_1:
-# 104 "data/maps/PinestampTerraces/scripts.pory"
+# 139 "data/maps/PinestampTerraces/scripts.pory"
 	.string "Rice seedlings, in neat rows.\nReady to cut in about {STR_VAR_1} hours.$"
 
 PinestampTerraces_EventScript_Paddy_Text_2:
-# 107 "data/maps/PinestampTerraces/scripts.pory"
+# 142 "data/maps/PinestampTerraces/scripts.pory"
 	.string "The rice is nearly up to your waist.\nReady to cut within the hour.$"
 
 PinestampTerraces_EventScript_Paddy_Text_3:
-# 109 "data/maps/PinestampTerraces/scripts.pory"
+# 144 "data/maps/PinestampTerraces/scripts.pory"
 	.string "The rice is coming up thick and green.\nReady to cut in about {STR_VAR_1} hours.$"
 
 PinestampTerraces_EventScript_Paddy_Text_4:
-# 114 "data/maps/PinestampTerraces/scripts.pory"
+# 149 "data/maps/PinestampTerraces/scripts.pory"
 	.string "{PLAYER} cut {STR_VAR_1} bundles of rice!\nThey went into the farm store.$"
 
 PinestampTerraces_EventScript_Paddy_Text_5:
-# 115 "data/maps/PinestampTerraces/scripts.pory"
+# 150 "data/maps/PinestampTerraces/scripts.pory"
 	.string "Plant the strip again?$"
 
 PinestampTerraces_EventScript_Paddy_Text_6:
-# 118 "data/maps/PinestampTerraces/scripts.pory"
+# 153 "data/maps/PinestampTerraces/scripts.pory"
 	.string "The rice is ready to cut. But the farm\nstore hasn't room for a whole strip.$"
 
 PinestampTerraces_EventScript_Plant_Text_0:
-# 132 "data/maps/PinestampTerraces/scripts.pory"
+# 167 "data/maps/PinestampTerraces/scripts.pory"
 	.string "{PLAYER} planted a strip of rice!\nIt'll be ready in about 16 hours.$"
 
 PinestampTerraces_EventScript_Ruins_Text_0:
-# 139 "data/maps/PinestampTerraces/scripts.pory"
+# 174 "data/maps/PinestampTerraces/scripts.pory"
 	.string "The wall's come down, and the weeds\n"
 	.string "have had it ever since.\p"
 	.string "It used to be a rice terrace.$"
 
 PinestampTerraces_EventScript_Aquifer_Text_0:
-# 143 "data/maps/PinestampTerraces/scripts.pory"
+# 178 "data/maps/PinestampTerraces/scripts.pory"
 	.string "There's a dark band in the rock, and\nwater runs out of it all the way along.\pIt's cold, and it never stops.$"
 
 PinestampTerraces_EventScript_Marker_Text_0:
-# 150 "data/maps/PinestampTerraces/scripts.pory"
+# 185 "data/maps/PinestampTerraces/scripts.pory"
 	.string "“Pinestamp Rice Terraces”\p"
 	.string "Somebody has added “(1 to 4, from the\n"
 	.string "bottom)” in pencil.$"
 
 PinestampTerraces_EventScript_Marker_Text_1:
-# 152 "data/maps/PinestampTerraces/scripts.pory"
+# 187 "data/maps/PinestampTerraces/scripts.pory"
 	.string "“Pinestamp Rice Terraces: {PLAYER}”$"
 
 PinestampTerraces_EventScript_Scarecrow_Text_0:
-# 160 "data/maps/PinestampTerraces/scripts.pory"
+# 195 "data/maps/PinestampTerraces/scripts.pory"
 	.string "A scarecrow. It's looking at the rice,\n"
 	.string "and the rice is fine.$"
+
+PinestampTerraces_Text_SamadIntro::
+# 107 "data/maps/PinestampTerraces/scripts.pory"
+	.string "You're the one who got the water back?\n"
+	.string "Let's see if you work as hard as you dig!$"
+
+PinestampTerraces_Text_SamadDefeat::
+# 111 "data/maps/PinestampTerraces/scripts.pory"
+	.string "Flat as a paddy!$"
+
+PinestampTerraces_Text_BeeLianIntro::
+# 121 "data/maps/PinestampTerraces/scripts.pory"
+	.string "Careful, I've got seedlings here! My\n"
+	.string "Pokémon like wet feet. Do yours?$"
+
+PinestampTerraces_Text_BeeLianDefeat::
+# 125 "data/maps/PinestampTerraces/scripts.pory"
+	.string "Oh! Knee-deep in trouble!$"

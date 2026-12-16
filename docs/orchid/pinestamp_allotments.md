@@ -599,6 +599,8 @@ What phase 5b settled:
 - **The rockfall also needs the light brush (piece 1) gone,** because the town stands there to clear it. The other pieces don't matter.
 - **The scene:** once all eight are at four hearts, the notice on the path asks whether to call everybody together. They gather, heave, and the path opens. Until then it lists their hearts.
 - **Uncle Seng waits on the terraces** until all four are rebuilt, and takes the money there. He's also still on the farm, as each map has its own.
+- **Two farmers** turn up on the grass at the foot of the hill once the first terrace is rebuilt: Samad (Farfetch'd and Tauros) and Bee Lian (Masquerain, Lombre and Quagsire), Lv 30 to 32.
+  They're the first of the Farmer trainer class. They only challenge a player who walks over to them, never on the path. `FLAG_TEMP_12` hides them until then.
 - **Rice is a crop, but not one of the nine.** It has no seeds, and stays out of the market's whims, the glut and Tycoon Lee's contract, which are all counted over `ALLOTMENT_CROP_COUNT`.
   It's good number 21, after everything that was already saved. It does count as fresh produce for gifts and compost.
 - **Who buys what:** rice and dumplings go to the greengrocer and the kueh cart, and rice flour and pumpkin kueh to the kueh cart only. The seed merchant takes any of it at half price, and the
