@@ -3,6 +3,7 @@
 #include "config/item.h"
 #include "constants/allotment.h"
 #include "constants/ranch.h"
+#include "constants/kitakami.h"
 #include "constants/global.h"
 #include "constants/apprentice.h"
 #include "constants/apricorn_tree.h"

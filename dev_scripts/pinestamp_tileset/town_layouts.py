@@ -136,7 +136,7 @@ class Town:
 
 
 VEND = {"Harvest vegetables": "woman_1.png", "Bakery": "cook.png", "Honey and jam": "expert_f.png", "Satay grill": "chef.png", "Flowers": "lass.png",
-        "Coconut and sugarcane": "fat_man.png", "Festival masks": "maniac.png", "Candyfloss": "girl_1.png", "Goldeen scooping": "man_3.png", "Ring toss and prizes": "gentleman.png"}
+        "Coconut and sugarcane": "fat_man.png", "Festival masks": "maniac.png", "Candyfloss": "girl_1.png", "Goldeen scooping": "man_3.png"}
 
 
 def stalls(t, names, spots, kind=""):
@@ -184,7 +184,7 @@ def gate(t, x, y):
 def town_b(day, farm=False):
     """farm: open the lower road at the west edge, for when the allotments map exists"""
     trees = ["TTTTTTT...TTTTTTTTTTT", "TTTTTTT...TTTTTTTTTTT", "TTTTTT....T..T.TTTTTT", "TTTT............TTTTT", "TTTT............TTTTT", "TTT..............TTTT",
-             "TT...............T.TT", "T................T..T", "T....T.............TT", "T....TT...........T.T", "TT..................T", "T...........T.......T",
+             "TT...............T.TT", "T................T..T", "T....T.............TT", "T....TT.............T", "TT..................T", "T...........T.......T",
              "T...................T", ".....................", ".....................", "TTTT..............TTT", "TTTT.TT....T.T...TTTT", "TTTTTTT...TTTTTTTTTTT", "TTTTTTT...TTTTTTTTTTT"]
     if not farm:
         trees[13:15] = ["T" + r[1:] for r in trees[13:15]]
@@ -209,7 +209,7 @@ def town_b(day, farm=False):
             t.piece("Allotment surplus mat", 24, 9)
         t.people += [("hawker_f.png", 22, 23), ("girl_1.png", 26, 23), ("boy_1.png", 21, 19), ("beauty.png", 27, 18), ("gentleman.png", 28, 19)]
     else:
-        stalls(t, ["Goldeen scooping", "Candyfloss", "Festival masks", "Ring toss and prizes"], back), stalls(t, ["Satay grill", "Coconut and sugarcane"], front)
+        stalls(t, ["Harvest vegetables", "Festival masks", "Candyfloss", "Goldeen scooping"], back), stalls(t, ["Satay grill", "Coconut and sugarcane"], front)
         t.piece("Bunting, 11 cells", 19, 18)
         t.piece("Kueh cart", 22, 22), t.piece("Shaved ice cart", 26, 22)
         gate(t, 15, 6)

@@ -1,6 +1,6 @@
 # Carmine's mochi, and Pecharunt
 
-Status: **K1, opening the League, is built** and on dev (16 December 2026). K2 to K4, Carmine and Pecharunt, are design only and wait for the ranch, farm phase 8. The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
+Status: **K1, opening the League, is built** and on dev (16 December 2026). **K2, Carmine's stall, is written and compiles, but hasn't been tested:** see "K2, where it stands". K3 and K4 are design only. The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
 first drafts to tune. It belongs to `pinestamp_allotments.md` and follows phase 5b, the rice terraces.
 
 ## In short
@@ -56,8 +56,8 @@ A save that has already cut rice sees her after its next cut.
 
 ### The stall
 
-- **Where:** the east side of the lane, blocks (34–36, 13–16), with her at (35, 15). It's open grass today. On a busy market day the town never has more than 13 characters near the player, and a stall here
-  leaves that at 13, which is 15 of the game's 16 with the player and their follower. South of the lower road it would be 16, with nothing to spare.
+- **Where:** above the Mart, blocks (34–36, 16–19), with Carmine at (35, 18). The owner's pick. One tree made way. On a busy market day the town never has more than 13 characters near the player, and the stall
+  doesn't change that: it's 15 of the game's 16 with the player and their follower.
 - **On other days** the packed-up stall that the others use goes there (`setmetatile`, `data/maps/PinestampTown/scripts.pory:439`).
 - **She isn't part of the market.** She's outside Tycoon Lee's grip, the glut, stakes, the Co-op and the stamp card, and she won't buy anything else. She has an opinion about Grand Table if it's still there.
 - **The harvest festival (phase 7):** she's there if she has been met, with a line of her own. Her stall stays where it is, so the festival has nothing to move.
@@ -275,9 +275,9 @@ Everything goes in one new struct in `SaveBlock3`, **after the ranch's `struct R
 | Pecharunt knocked out today, free mochi given, and room for six more | 1 |
 | **Total** | **88** |
 
-`SaveBlock3` has 796 bytes free of 1,624. The ranch wants about 192 later, so there's room for everything.
+`SaveBlock3` is at 1,044 of 1,624 bytes with the ranch in, so 580 are free. The whole struct goes in with K2, so K3 and K4 move nothing.
 
-- **Order matters.** The order is `struct Allotment`, `struct Ranch` (farm phase 8, about 192 bytes), then this. **Nothing goes inside or between the first two,** so build K2 after the ranch is merged. `struct Allotment`
+- **Order matters.** The order is `struct Allotment`, `struct Ranch` (farm phase 8, on dev), then this. **Nothing goes inside or between the first two,** and neither can grow. `struct Allotment`
   has only 2 spare bits left, and the end of `struct PokemonStorage` is the ranch's herd.
 - **No permanent flags or vars.** The Pokémon and Carmine are shown and hidden with temporary flags worked out on the way in, as Uncle Seng is: `FLAG_TEMP_13` to `16` on the terraces, and two in town.
 - **No new items.** The spare item IDs stay spare.
@@ -285,20 +285,19 @@ Everything goes in one new struct in `SaveBlock3`, **after the ranch's `struct R
 
 ## What it needs from the farm's own files
 
-None of these is done, because another session is working on them. They're for whoever builds this, once the ranch (phase 8) is merged.
+K2's share of these is written. `pinestamp_allotments.md` is still to do.
 
 | File | Change |
 |---|---|
 | `include/global.h` | The new struct, after `struct Ranch` |
 | `src/allotment.c`, `Allotment_CutPaddy` | Note the first cut |
 | `src/allotment.c`, `Allotment_NewDay` | A fresh batch after a market, beside `kitchenSold`; knocked-out Pokémon come back |
-| `src/data/allotment.h` | The rice for one mochi, and mochi per terrace |
-| `data/maps/PinestampTown` | Carmine and her stall at (34–36, 13–16), open and packed up |
+| `src/data/kitakami.h` | Her numbers: the rice for one mochi, and mochi per terrace |
+| `data/maps/PinestampTown` | Carmine and her stall, open and packed up |
 | `data/maps/PinestampTerraces` | Carmine, the four Pokémon, two triggers, and the new branch in the Aquifer's script |
 | `pinestamp_allotments.md` | Who Carmine is, and what rice is now worth |
 
-Carmine's own rules can live in a new `src/kitakami.c`, so the farm's file barely grows. Phase 7 left (34–36, 13–17) in town alone, but **a tree already stands on (34–35, 13–15).** Either it goes or
-the stall moves: the owner's choice, with the mockups. After changing the town's map, run `dev_scripts/pinestamp_tileset/festival_layout.py --install`, so the festival's copy changes too.
+Carmine's own rules can live in a new `src/kitakami.c`, so the farm's file barely grows. After changing the town's map, run `dev_scripts/pinestamp_tileset/festival_layout.py --install`, so the festival's copy changes too.
 
 ## New art
 
@@ -307,7 +306,7 @@ The owner picks everything from mockups first. Supplied art is used as it is.
 | Piece | Size | From |
 |---|---|---|
 | **Carmine, walking** | 16 × 32, 9 frames, one palette | The owner's base sprite **by misusin**, at true size 15 × 19 pixels with 15 colours or fewer, so it drops straight in. Changed to match the owner's reference: yellow headband, red under the hair, navy tracksuit, white and red shoes |
-| **Mochi stall** | 3 × 4 blocks, about 15 to 20 tiles | The market's own stall frame with mochi, a mortar and a Kitakami banner. The town's tileset has 64 tiles free |
+| **Mochi stall** | 3 × 4 blocks, 27 new tiles | **A, the owner's pick:** the satay grill's plank roof over a navy curtain with white mochi on it, a mortar and trays of mochi. The town's tileset has 43 tiles free. The festival's has 7, so the giant pumpkin and the ring toss, which nothing places, make way and free 53 more |
 | Carmine in battle | 64 × 64 | **Only if she ever battles.** Not in this plan |
 
 The Pokémon need nothing: all four have walking sprites already.
@@ -319,11 +318,19 @@ The Pokémon need nothing: all four have walking sprites already.
 | # | Phase | Size | Waits for | Done when |
 |---|---|---|---|---|
 | K1 | **The League opens:** palace, summit, Victory Village, Tosa's Elite Four, eight badges, where you wake up. **Built** | M | Nothing | A player with eight badges can walk from Challenger's Gate to the Hall of Fame and is Champion. One with seven is turned away |
-| K2 | **Carmine and the stall:** her sprite, the scene, the swap, the tales | M | The ranch (farm phase 8) being merged, for the save's order | Rice becomes mochi, the batch follows the terraces and resets at each market, and an old save loads with the farm as it was |
+| K2 | **Carmine and the stall:** her sprite, the scene, the swap, the tales | M | Nothing: the ranch is on dev | Rice becomes mochi, the batch follows the terraces and resets at each market, and an old save loads with the farm as it was |
 | K3 | **The three on the run:** the roamer changes, Tosa's routes, coming back when knocked out | M | K2, for the save's order | All three can be met, weakened, lost, found and caught, and none can be lost for good |
 | K4 | **The Aquifer:** the purple mochi, both scenes, the party check, Pecharunt | M | K3 | It plays from the Hall of Fame to catching Pecharunt, and knocking it out or running never ends it |
 
-**In the farm's order:** phase 7 (on dev), the ranch (being built), then K2 to K4. K1 is built.
+### K2, where it stands
+
+**Written, and the game builds with it:** her sprite (look B, long hair), stall A in both of the town's tilesets, the town's and the festival's maps, the whole 88-byte struct, `src/kitakami.c`, the meeting on the
+terraces, the stall, the five tales, and two debug entries ("Carmine: next step" and "Carmine: next batch"). `dev_scripts/kitakami/install.py` put the art in: don't run it again.
+
+**Still to do:** unit tests (`test/kitakami.c`), the Allotment, Ranch and Orchard tests, everything in K2's line under "How each is tested", her palette at the stall on a full market day, what she is and what
+rice is worth in `pinestamp_allotments.md`, and the owner's play-test.
+
+**In the farm's order:** phases 7 and 8 are on dev, so K2 to K4 come next. K1 is built.
 
 **How each is tested,** in the emulator on a copy of the game:
 

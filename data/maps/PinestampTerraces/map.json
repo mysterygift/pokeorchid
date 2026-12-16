@@ -60,10 +60,43 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "PinestampTerraces_EventScript_BeeLian",
       "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_TERRACES_CARMINE",
+      "graphics_id": "OBJ_EVENT_GFX_CARMINE",
+      "x": 26,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PinestampTerraces_EventScript_Carmine",
+      "flag": "FLAG_TEMP_PINESTAMP_HIDE_CARMINE"
     }
   ],
   "warp_events": [],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 30,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "PinestampTerraces_EventScript_CarmineLooksUp"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 30,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "PinestampTerraces_EventScript_CarmineLooksUp"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

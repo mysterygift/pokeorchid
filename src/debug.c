@@ -435,6 +435,8 @@ extern const u8 Debug_EventScript_RanchFill[];
 extern const u8 Debug_EventScript_RanchNextDay[];
 extern const u8 Debug_EventScript_RanchNextQuest[];
 extern const u8 Debug_EventScript_RanchRing[];
+extern const u8 Debug_EventScript_CarmineNextStep[];
+extern const u8 Debug_EventScript_CarmineNextBatch[];
 extern const u8 Debug_EventScript_GiveCut[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -834,6 +836,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Ranch: one day on"),           DebugAction_ExecuteScript, Debug_EventScript_RanchNextDay },
     { COMPOUND_STRING("Ranch: next quest"),           DebugAction_ExecuteScript, Debug_EventScript_RanchNextQuest },
     { COMPOUND_STRING("Ranch: Deng can ring"),        DebugAction_ExecuteScript, Debug_EventScript_RanchRing },
+    { COMPOUND_STRING("Carmine: next step"),          DebugAction_ExecuteScript, Debug_EventScript_CarmineNextStep },
+    { COMPOUND_STRING("Carmine: next batch"),         DebugAction_ExecuteScript, Debug_EventScript_CarmineNextBatch },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };

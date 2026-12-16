@@ -321,6 +321,24 @@ Debug_EventScript_RanchRing::
 	release
 	end
 
+@ Rice cut, met, then forgotten. Leave the map and come back
+Debug_EventScript_CarmineNextStep::
+	callnative Kitakami_DebugNextStep
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Debug_Text_CarmineNextStep, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_CarmineNextStep:
+	.string "Carmine's story is at step {STR_VAR_1}.\n"
+	.string "0: nothing, 1: rice cut, 2: met$"
+
+@ Another batch of mochi and another tale, without waiting for the next market
+Debug_EventScript_CarmineNextBatch::
+	callnative Kitakami_DebugNextBatch
+	release
+	end
+
 @ The allotments before Uncle Seng's offer. Leave and come back for his scene
 Debug_EventScript_AllotmentReset::
 	callnative Allotment_DebugReset

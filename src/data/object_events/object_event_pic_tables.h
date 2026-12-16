@@ -1500,6 +1500,10 @@ static const struct SpriteFrameImage sPicTable_FarmerF[] = {
     overworld_ascending_frames(gObjectEventPic_FarmerF, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Carmine[] = {
+    overworld_ascending_frames(gObjectEventPic_Carmine, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_SageLeader[] = {
     overworld_ascending_frames(gObjectEventPic_SageLeader, 2, 4),
 };

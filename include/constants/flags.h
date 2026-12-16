@@ -1812,6 +1812,7 @@
 #define FLAG_TEMP_PINESTAMP_HIDE_FESTIVAL       FLAG_TEMP_15 // Orchid: hides the festival's guests
 #define FLAG_TEMP_PINESTAMP_HIDE_THANKS         FLAG_TEMP_16 // Orchid: hides the people at the gate, who thank the player at the first festival
 #define FLAG_TEMP_PINESTAMP_HIDE_CUSTOMERS      FLAG_TEMP_17 // Orchid: hides the customers at the player's pitch until it opens
+#define FLAG_TEMP_PINESTAMP_HIDE_CARMINE        FLAG_TEMP_13 // Orchid: hides Carmine in town when the mochi stall's packed up, and on the terraces when it isn't
 
 // FRLG flags
 

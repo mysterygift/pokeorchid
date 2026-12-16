@@ -1,10 +1,12 @@
 // The rice terraces, up the farm's north path (docs/orchid/pinestamp_allotments.md, phase 5b).
 // The rules are in src/allotment.c, the numbers in src/data/allotment.h and the map in dev_scripts/pinestamp_allotments/install_terraces.py.
 // FLAG_TEMP_11 hides Uncle Seng, once there's nothing left to rebuild. FLAG_TEMP_12 hides the two farmers, until there's a terrace.
+// Carmine's rules are in src/kitakami.c (docs/orchid/kitakami_mochi.md). VAR_TEMP_1 = 1 until the player's met her.
 
 mapscripts PinestampTerraces_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         callnative(Allotment_PlaceTerraceObjects)
+        callnative(Kitakami_PlaceOnTerraces)
     }
     MAP_SCRIPT_ON_LOAD {
         callnative(Allotment_DrawTerraces)
@@ -94,6 +96,95 @@ script PinestampTerraces_EventScript_HowRiceWorks {
     msgbox(format("It takes about sixteen hours, and you never have to water it. It's standing in the stuff!\pI've seed rice enough for the whole hill, so don't go buying any."))
     msgbox(format("The kueh seller's always after rice, and so is the greengrocer.\pPut it through the hand mill in the barn and you've got rice flour, too."))
     return
+}
+
+// ---- Carmine ----
+
+// She comes to look at the rice, after the first strip's been cut. On the path, as the player walks up it
+script PinestampTerraces_EventScript_CarmineLooksUp {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    msgbox(format("Who built this wall?"))
+    closemessage
+    applymovement(LOCALID_PLAYER, Common_Movement_ExclamationMark)
+    playse(SE_PIN)
+    waitmovement(0)
+    applymovement(LOCALID_TERRACES_CARMINE, PinestampTerraces_Movement_CarmineComesDown)
+    waitmovement(0)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 24) {
+        applymovement(LOCALID_TERRACES_CARMINE, PinestampTerraces_Movement_CarmineStepsLeft)
+        waitmovement(0)
+    }
+    applymovement(LOCALID_TERRACES_CARMINE, Common_Movement_WalkInPlaceFasterLeft)
+    applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight)
+    waitmovement(0)
+    call(PinestampTerraces_EventScript_MeetCarmine)
+    releaseall
+    end
+}
+
+movement PinestampTerraces_Movement_CarmineComesDown {
+    delay_16
+    walk_down * 3
+}
+
+movement PinestampTerraces_Movement_CarmineStepsLeft {
+    walk_left
+}
+
+script(local) PinestampTerraces_EventScript_MeetCarmine {
+    msgbox(format("…You did? Well. It's crooked."))
+    msgbox(format("It looks just like home. Don't you dare tell anybody I said that."))
+    msgbox(format("I'm Carmine, from Kitakami. I'm a tourist, so I'm allowed to stare."))
+    msgbox(format("So who sells the mochi? What do you mean, nobody does?\pYou've got all this rice, and you're putting it in soup?"))
+    msgbox(format("Right. Fine. I'll do it myself. How hard can it be?"))
+    msgbox(format("I'll have a stall in Pinestamp by the next market day, just above the Mart. Bring me some rice!"))
+    closemessage
+    callnative(Kitakami_Meet)
+    return
+}
+
+// On any day she isn't at her stall
+script PinestampTerraces_EventScript_Carmine {
+    lock
+    callnative(Kitakami_GetStory)
+    if (var(VAR_RESULT) == KITAKAMI_STORY_RICE_CUT) { // the player's come round by the grass
+        setvar(VAR_TEMP_1, 0)
+        msgbox(format("Who built this wall?"))
+        faceplayer
+        call(PinestampTerraces_EventScript_MeetCarmine)
+        release
+        end
+    }
+    faceplayer
+    callnative(Kitakami_CheckMetToday)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("What are you standing there for? I've got a stall to find, and you've got rice to grow."))
+        release
+        end
+    }
+    callnative(Kitakami_CheckFreeMochi)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("My stall's in Pinestamp on Wednesdays and Saturdays, just above the Mart. You bring the rice, and I make the mochi.\pYou are coming, aren't you? I've bought a mortar now."))
+        release
+        end
+    }
+    random(4)
+    switch (var(VAR_RESULT)) {
+        case 0: msgbox(format("The water comes down over every wall, and it never once goes cloudy.\p…I just like looking at it. Is that a crime?"))
+        case 1: msgbox(format("My little brother would have counted every step on that hill by now.\p…Not that I was thinking about Kieran."))
+        case 2: msgbox(format("I'm in town on Wednesdays and Saturdays. The rest of the week I'm on holiday, so don't ask me to pound anything."))
+        default:
+            callnative(Allotment_GetTerraces)
+            if (var(VAR_RESULT) == ALLOTMENT_TERRACE_COUNT) {
+                msgbox(format("All four of them, with water down every wall. It isn't as good as the ones at home.\p…It's nearly as good."))
+            } else {
+                msgbox(format("Those walls don't look as crooked as they did. I expect I've got used to them."))
+            }
+    }
+    release
+    end
 }
 
 // ---- The farmers ----
