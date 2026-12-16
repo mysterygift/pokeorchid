@@ -179,13 +179,13 @@
 #define TRAINER_TONY_1                      155
 #define TRAINER_NIGHT_SAFARI_GRUNT_4        156
 #define TRAINER_NIGHT_SAFARI_SHELLY         157
-#define TRAINER_DAVID                       158  // FREE
-#define TRAINER_SPENCER                     159  // FREE
-#define TRAINER_ROLAND                      160  // FREE
-#define TRAINER_NOLEN                       161  // FREE
-#define TRAINER_STAN                        162  // FREE
-#define TRAINER_BARRY                       163  // FREE
-#define TRAINER_DEAN                        164  // FREE
+#define TRAINER_KOK_LEONG                   158  // Inka Gym (was TRAINER_DAVID)
+#define TRAINER_ANAND                       159  // Inka Gym (was TRAINER_SPENCER)
+#define TRAINER_TERENCE                     160  // Inka Gym (was TRAINER_ROLAND)
+#define TRAINER_ISKANDAR                    161  // Inka Gym (was TRAINER_NOLEN)
+#define TRAINER_MUTHU                       162  // Inka Gym (was TRAINER_STAN)
+#define TRAINER_YONG_SHENG                  163  // Inka Gym (was TRAINER_BARRY)
+#define TRAINER_FARID                       164  // Inka Gym (was TRAINER_DEAN)
 #define TRAINER_RODNEY                      165  // FREE
 #define TRAINER_RICHARD                     166  // FREE
 #define TRAINER_HERMAN                      167  // FREE

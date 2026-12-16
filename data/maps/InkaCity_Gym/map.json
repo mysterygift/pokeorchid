@@ -1,7 +1,7 @@
 {
   "id": "MAP_INKA_CITY_GYM",
   "name": "InkaCity_Gym",
-  "layout": "LAYOUT_DEWFORD_TOWN_GYM",
+  "layout": "LAYOUT_INKA_CITY_GYM",
   "music": "MUS_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_INKA_CITY",
@@ -16,24 +16,24 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_FREA",
-      "x": 4,
-      "y": 3,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "graphics_id": "OBJ_EVENT_GFX_PORT_WORKER",
+      "x": 5,
+      "y": 18,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "InkaCity_Gym_EventScript_Leader",
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "InkaCity_Gym_EventScript_KokLeong",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 5,
-      "y": 24,
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 4,
+      "y": 20,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -44,20 +44,53 @@
   ],
   "warp_events": [
     {
-      "x": 5,
-      "y": 27,
+      "x": 2,
+      "y": 21,
       "elevation": 0,
       "dest_map": "MAP_INKA_CITY",
       "dest_warp_id": "4"
     },
     {
       "x": 6,
-      "y": 27,
+      "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_INKA_CITY",
-      "dest_warp_id": "4"
+      "dest_map": "MAP_INKA_CITY_GYM_HALL2",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "InkaCity_Gym_EventScript_Control0"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "InkaCity_Gym_EventScript_Control1"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "InkaCity_Gym_EventScript_Control2"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "InkaCity_Gym_EventScript_Terminal1"
+    }
+  ]
 }

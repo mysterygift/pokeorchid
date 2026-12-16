@@ -1382,3 +1382,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/ChanguCity_Gym_5F/scripts.inc"
 
 	.include "data/maps/ChanguCity_Gym_6F/scripts.inc"
+
+	.include "data/maps/InkaCity_Gym_Hall2/scripts.inc"
+
+	.include "data/maps/InkaCity_Gym_Hall3/scripts.inc"
+
+	.include "data/maps/InkaCity_Gym_Hall4/scripts.inc"

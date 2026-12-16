@@ -1,0 +1,6 @@
+// Hall 4: every script is in data/maps/InkaCity_Gym/scripts.pory
+mapscripts InkaCity_Gym_Hall4_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: InkaCity_Gym_OnTransition
+    MAP_SCRIPT_ON_LOAD: InkaCity_Gym_OnLoad
+    MAP_SCRIPT_ON_RESUME: InkaCity_Gym_OnResume
+}

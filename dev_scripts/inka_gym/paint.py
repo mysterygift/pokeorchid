@@ -21,7 +21,7 @@ PEOPLE, PALS = "graphics/object_events/pics/people/", "graphics/object_events/pa
 class World:
     def __init__(self, path):
         toks = open(path).read().split()
-        self.lad, self.cr, self.loose, self.pl, self.con, self.npc, self.face, self.link, self.belt = [], [], [], [], [], [], [], [], [0] * 4
+        self.lad, self.cr, self.loose, self.pl, self.con, self.npc, self.face, self.link, self.term, self.sight, self.belt = [], [], [], [], [], [], [], [], [], [], [0] * 4
         i = 0
         while i < len(toks):
             k = toks[i]
@@ -31,7 +31,7 @@ class World:
                 self.cr.append(dict(x=x, y=y, kind=kind, p=[tuple(q[4 * j:4 * j + 4]) for j in range(n)], at=q[-1]))
                 i += 6 + 4 * n
                 continue
-            n = {"size": 2, "lad": 3, "loose": 4, "pl": 5, "con": 5, "npc": 3, "face": 2, "link": 6, "belt": 2, "start": 3, "goal": 3}[k]
+            n = {"size": 2, "lad": 3, "loose": 4, "pl": 5, "con": 5, "npc": 3, "face": 2, "link": 6, "belt": 2, "start": 3, "goal": 3, "term": 2, "sight": 2}[k]
             v = list(map(int, toks[i + 1:i + 1 + n]))
             i += 1 + n
             if k == "size":
@@ -202,11 +202,15 @@ def cells(w, s):
             # a panel stands on its surface
             g[x, my] = lab or "Void"
     for x, h in [(q[0], q[2]) for q in w.link] + ([(w.goal[0], w.goal[2])] if getattr(w, "door", True) and w.goal[1] == 1 else []):
-        g[x, -h], g[x, -h - 1] = "Door_Lower", "Door_Upper"
+        for my, lab in ((-h, "Door_Lower"), (-h - 1, "Door_Upper")):
+            if g[x, my].startswith("Wall"):                # a load may be hanging in front of it
+                g[x, my] = lab
     if w.start[1] == w.d - 2:
         g[w.start[0], w.d - 1] = "Exit"
     for cx, cy, h, kind, arg in w.con:
         g[cx, cy - h] = f"Panel_{('Crane', 'Belt', 'Plat', 'Reset')[kind]}_{h}"
+    for cx, cy in w.term:
+        g[cx, cy] = "Panel_Reset_0"
     return g
 
 

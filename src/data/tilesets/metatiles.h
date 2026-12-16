@@ -155,6 +155,9 @@ const u16 gMetatileAttributes_AbandonedHouseInside[] = INCBIN_U16("data/tilesets
 const u16 gMetatiles_ColdStorage[] = INCBIN_U16("data/tilesets/secondary/cold_storage/metatiles.bin");
 const u16 gMetatileAttributes_ColdStorage[] = INCBIN_U16("data/tilesets/secondary/cold_storage/metatile_attributes.bin");
 
+const u16 gMetatiles_InkaGym[] = INCBIN_U16("data/tilesets/secondary/inka_gym/metatiles.bin");
+const u16 gMetatileAttributes_InkaGym[] = INCBIN_U16("data/tilesets/secondary/inka_gym/metatile_attributes.bin");
+
 const u16 gMetatiles_PokemonFanClub[] = INCBIN_U16("data/tilesets/secondary/pokemon_fan_club/metatiles.bin");
 const u16 gMetatileAttributes_PokemonFanClub[] = INCBIN_U16("data/tilesets/secondary/pokemon_fan_club/metatile_attributes.bin");
 

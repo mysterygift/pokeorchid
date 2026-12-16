@@ -20,7 +20,8 @@
     "gMapGroup_ChanguAirport",
     "gMapGroup_KantuPeak",
     "gMapGroup_Underwater",
-    "gMapGroup_ChanguGym"
+    "gMapGroup_ChanguGym",
+    "gMapGroup_InkaGym"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -607,5 +608,10 @@
     "ChanguCity_Gym_4F",
     "ChanguCity_Gym_5F",
     "ChanguCity_Gym_6F"
+  ],
+  "gMapGroup_InkaGym": [
+    "InkaCity_Gym_Hall2",
+    "InkaCity_Gym_Hall3",
+    "InkaCity_Gym_Hall4"
   ]
 }

@@ -7757,6 +7757,50 @@
       "secondary_tileset": "gTileset_ChanguBase",
       "border_filepath": "data/layouts/ChanguAirport_HiddenBase_B2F/border.bin",
       "blockdata_filepath": "data/layouts/ChanguAirport_HiddenBase_B2F/map.bin"
+    },
+    {
+      "id": "LAYOUT_INKA_CITY_GYM",
+      "name": "InkaCity_Gym_Layout",
+      "layout_version": "emerald",
+      "width": 13,
+      "height": 22,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_InkaGym",
+      "border_filepath": "data/layouts/InkaCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/InkaCity_Gym/map.bin"
+    },
+    {
+      "id": "LAYOUT_INKA_CITY_GYM_HALL2",
+      "name": "InkaCity_Gym_Hall2_Layout",
+      "layout_version": "emerald",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_InkaGym",
+      "border_filepath": "data/layouts/InkaCity_Gym_Hall2/border.bin",
+      "blockdata_filepath": "data/layouts/InkaCity_Gym_Hall2/map.bin"
+    },
+    {
+      "id": "LAYOUT_INKA_CITY_GYM_HALL3",
+      "name": "InkaCity_Gym_Hall3_Layout",
+      "layout_version": "emerald",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_InkaGym",
+      "border_filepath": "data/layouts/InkaCity_Gym_Hall3/border.bin",
+      "blockdata_filepath": "data/layouts/InkaCity_Gym_Hall3/map.bin"
+    },
+    {
+      "id": "LAYOUT_INKA_CITY_GYM_HALL4",
+      "name": "InkaCity_Gym_Hall4_Layout",
+      "layout_version": "emerald",
+      "width": 17,
+      "height": 26,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_InkaGym",
+      "border_filepath": "data/layouts/InkaCity_Gym_Hall4/border.bin",
+      "blockdata_filepath": "data/layouts/InkaCity_Gym_Hall4/map.bin"
     }
   ]
 }

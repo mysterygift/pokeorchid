@@ -657,6 +657,17 @@ const struct Tileset gTileset_ColdStorage =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_InkaGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_InkaGym,
+    .palettes = gTilesetPalettes_InkaGym,
+    .metatiles = gMetatiles_InkaGym,
+    .metatileAttributes = gMetatileAttributes_InkaGym,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PokemonFanClub =
 {
     .isCompressed = TRUE,

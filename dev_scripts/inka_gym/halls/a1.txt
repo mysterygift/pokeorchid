@@ -35,3 +35,5 @@ start 2 15 0
 goal 6 1 1
 npc 5 14 1
 face 0 0
+term 1 14
+sight 0 3

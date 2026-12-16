@@ -268,7 +268,7 @@
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
 #define VAR_BURA_GYM_DRAWS_1                             0x40F7 // Orchid: Bura Gym gachapon, cats 1-4 drawn (pool numbers, 4 bits each; src/bura_gym.c)
 #define VAR_BURA_GYM_DRAWS_2                             0x40F8 // Orchid: Bura Gym gachapon, cats 5-6 and (bits 8-10) how many are drawn
-#define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
+#define VAR_INKA_GYM_HALL                                0x40F9 // Orchid: Inka Gym, the furthest hall reached (1-4), for the lift (src/inka_gym.c)
 #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
 #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
 #define VAR_UNUSED_0x40FC                                0x40FC // Unused Var

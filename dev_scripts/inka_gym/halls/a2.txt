@@ -39,3 +39,6 @@ npc 7 3 2
 npc 4 13 1
 face 0 2
 face 1 2
+term 11 14
+sight 0 3
+sight 1 1

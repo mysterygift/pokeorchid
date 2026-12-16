@@ -22,6 +22,7 @@
 #include "follower_helper.h"
 #include "gpu_regs.h"
 #include "graphics.h"
+#include "inka_gym.h"
 #include "item.h"
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
@@ -6400,6 +6401,12 @@ enum Collision GetSidewaysStairsCollision(struct ObjectEvent *objectEvent, enum 
 
 static enum Collision GetVanillaCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction)
 {
+    u32 yard = InkaGym_Collision(objectEvent, x, y); // Orchid: Inka City Gym, where the machines decide what you can walk on
+
+    if (yard == 2)
+        return COLLISION_IMPASSABLE;
+    if (yard == 1)
+        return DoesObjectCollideWithObjectAt(objectEvent, x, y) ? COLLISION_OBJECT_EVENT : COLLISION_NONE;
     if (IsCoordOutsideObjectEventMovementRange(objectEvent, x, y))
         return COLLISION_OUTSIDE_RANGE;
     else if (MapGridGetCollisionAt(x, y) || GetMapBorderIdAt(x, y) == CONNECTION_INVALID || IsMetatileDirectionallyImpassable(objectEvent, x, y, direction))
@@ -6501,7 +6508,16 @@ enum Collision GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 
 u8 GetCollisionFlagsAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction)
 {
     u8 flags = 0;
+    u32 yard = InkaGym_Collision(objectEvent, x, y); // Orchid: Inka City Gym
 
+    if (yard != 0)
+    {
+        if (yard == 2)
+            flags |= 1 << (COLLISION_IMPASSABLE - 1);
+        if (DoesObjectCollideWithObjectAt(objectEvent, x, y))
+            flags |= 1 << (COLLISION_OBJECT_EVENT - 1);
+        return flags;
+    }
     if (IsCoordOutsideObjectEventMovementRange(objectEvent, x, y))
         flags |= 1 << (COLLISION_OUTSIDE_RANGE - 1);
     if (MapGridGetCollisionAt(x, y) || GetMapBorderIdAt(x, y) == CONNECTION_INVALID || IsMetatileDirectionallyImpassable(objectEvent, x, y, direction) || (objectEvent->trackedByCamera && !CanCameraMoveInDirection(direction)))
@@ -9682,6 +9698,7 @@ static void ObjectEventUpdateMetatileBehaviors(struct ObjectEvent *objEvent)
 {
     objEvent->previousMetatileBehavior = MapGridGetMetatileBehaviorAt(objEvent->previousCoords.x, objEvent->previousCoords.y);
     objEvent->currentMetatileBehavior = MapGridGetMetatileBehaviorAt(objEvent->currentCoords.x, objEvent->currentCoords.y);
+    objEvent->currentMetatileBehavior = InkaGym_Behavior(objEvent, objEvent->currentCoords.x, objEvent->currentCoords.y, objEvent->currentMetatileBehavior); // Orchid: Inka City Gym
 }
 
 static void GetGroundEffectFlags_Reflection(struct ObjectEvent *objEvent, u32 *flags)
@@ -10042,6 +10059,9 @@ void ObjectEventUpdateElevation(struct ObjectEvent *objEvent, struct Sprite *spr
 {
     u8 curElevation = MapGridGetElevationAt(objEvent->currentCoords.x, objEvent->currentCoords.y);
     u8 prevElevation = MapGridGetElevationAt(objEvent->previousCoords.x, objEvent->previousCoords.y);
+
+    if (InkaGym_Elevation(objEvent)) // Orchid: Inka City Gym, where height comes from the machines, not the map
+        return;
 
     if (curElevation == ELEVATION_MULTI_LEVEL || prevElevation == ELEVATION_MULTI_LEVEL)
     {

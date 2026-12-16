@@ -304,7 +304,7 @@ def defs():
     for name, a in (("Wall", D.wall()), ("Wall_Pipes", D.wall_pipes()), ("Wall_Frost", D.wall_frost()), ("Wall_Gauge", D.wall_gauge())):
         add(name + "_Upper", a.cell(0, 0)), add(name + "_Lower", a.cell(0, 1))
     for name, row in (("Upper", 0), ("Lower", 1)):
-        add("Door_" + name, doorway().cell(0, row))
+        add("Door_" + name, doorway().cell(0, row), None, "MB_NON_ANIMATED_DOOR" if row else "MB_NORMAL")
     add("Wall_Mid", D.wall().crop(0, 6))
     v = D.wall_vent()
     for cx, col in enumerate("LR"):

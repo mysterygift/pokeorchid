@@ -1,6 +1,10 @@
-// Orchid: Inka City Gym. PROTOTYPE, built only in a throwaway copy of the game by prototype/install_proto.py.
-// The machines' rules are yard.h, the same file the layout solver runs, so what the solver proves is what the game does.
+// Orchid: Inka City Gym (Frea). Four halls of cranes, belts and platforms, each a map; you walk on four heights.
+// The machines' rules are include/inka_yard.h, the same file the layout solver runs, so what the solver proves is what the game does.
+// Halls, metatile ids and sprites are written by dev_scripts/inka_gym/install.py.
 // Machine positions live in VAR_TEMP_0-D: saved with the game, kept through battles, cleared when you leave the map.
+// VAR_INKA_GYM_HALL is the furthest hall reached (1-4), for the lift in the first hall's terminal.
+// What the player stands on is worked out here, not from the map's collision and elevation: see the hooks InkaGym_Collision,
+// InkaGym_Elevation, InkaGym_Behavior (src/event_object_movement.c) and InkaGym_TryRide (src/field_control_avatar.c).
 #include "global.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -9,15 +13,13 @@
 #include "fieldmap.h"
 #include "main.h"
 #include "palette.h"
+#include "inka_gym.h"
 #include "script.h"
-#include "pokemon.h"
-#include "script_pokemon_util.h"
-#include "constants/items.h"
-#include "constants/species.h"
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
 #include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 #include "constants/maps.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/songs.h"
@@ -27,8 +29,12 @@
 #define YGRID_HERE(n) struct YGrid *const n = &gYardScratch   // a yard is far too big for the stack
 struct YGrid;
 extern struct YGrid gYardScratch;
-#include "yard.h"
-#include "data/inka_yard.h"                                 // generated: sYard, sYardInit, MT_*, YARD_OY
+#include "inka_yard.h"
+#include "data/inka_gym.h"                                  // generated: sHalls, MT_*, YARD_OY
+
+#define sYard (*sHall)
+static EWRAM_DATA const struct YWorld *sHall = NULL;         // the hall you are in; set by InkaGym_Active
+static EWRAM_DATA u8 sHallNum = 0;
 
 static EWRAM_DATA struct YState sYardState = {0};
 static EWRAM_DATA struct YGrid sGrid = {0};
@@ -49,11 +55,20 @@ static const u8 sElevOfHeight[] = {3, 4, 6, 8};
 
 bool32 InkaGym_Active(void)
 {
-    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_INKA_CITY_GYM) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_INKA_CITY_GYM);
+    u32 i, map = gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum;
+    for (i = 0; i < ARRAY_COUNT(sHalls); i++)
+        if (sHalls[i].map == map)
+        {
+            sHall = &sHalls[i].yard;
+            sHallNum = i;
+            return TRUE;
+        }
+    return FALSE;
 }
 
 static void Load(void)
 {
+    InkaGym_Active();
     memcpy(&sYardState, &gSaveBlock1Ptr->vars[VAR_TEMP_0 - VARS_START], sizeof(sYardState));
     YBuild(&sYard, &sYardState, &sGrid);
 }
@@ -65,10 +80,20 @@ static void Store(void)
     YBuild(&sYard, &sYardState, &sGrid);
 }
 
-void InkaGym_Init(void)
+void InkaGym_Init(void)                                     // ON_TRANSITION: every machine back to its first position
 {
-    if (gPlayerPartyCount == 0) ScriptGiveMon(SPECIES_KYOGRE, 60, ITEM_NONE);   // prototype: something to battle with
-    sYardState = sYardInit; Store(); FlagSet(FLAG_TEMP_HIDE_FOLLOWER); }
+    if (!InkaGym_Active()) return;
+    sYardState = sHalls[sHallNum].init;
+    Store();
+    sRiding = FALSE; sHideBox = sHidePlat = 0;
+    FlagSet(FLAG_TEMP_HIDE_FOLLOWER);                       // no follower: it couldn't keep up over ice, belts and platforms
+    if (VarGet(VAR_INKA_GYM_HALL) <= sHallNum) VarSet(VAR_INKA_GYM_HALL, sHallNum + 1);
+}
+
+void InkaGym_ReadHall(void)                                 // VAR_0x8005 = the hall you are in, 1-4
+{
+    gSpecialVar_0x8005 = InkaGym_Active() ? sHallNum + 1 : 0;
+}
 
 // ---------------------------------------------------------------- painting: paint.py's cells(), in C
 static u32 Solid(int x, int y, int l)
@@ -80,7 +105,20 @@ static u32 Solid(int x, int y, int l)
 }
 
 static char T(int x, int y) { return YIn(&sYard, x, y) ? sYard.t[y][x] : '#'; }
+static bool32 IsDeck(int x, int y, int l) { return Solid(x, y, l) == 1 && T(x, y) != 'M' && T(x, y) != '#' && T(x, y) != '='; }
 static bool32 IsDeckTop(int x, int y, int h) { return YBase(T(x, y)) == h && T(x, y) != 'M' && T(x, y) != '#'; }
+
+static u32 BayMark(int x, int y)                            // yellow corners on the plain floor where a crane can set its load down
+{
+    int c, p, mark = 0;
+    for (c = 0; c < sYard.nCr; c++)
+        for (p = 0; p < sYard.cr[c].n; p++)
+        {
+            struct YPos q = sYard.cr[c].p[p];
+            if (q.l == 0 && abs(x - q.x) == 1 && abs(y - q.y) == 1) mark = 1 + (x > q.x) + (y > q.y) * 2;
+        }
+    return mark;
+}
 
 static u32 FloorTile(int x, int y)
 {
@@ -103,6 +141,7 @@ static u32 FloorTile(int x, int y)
         return MT_BELT + ((sYard.beltDir[c - 'A'] + (sYardState.belts >> (c - 'A') & 1) * 2) & 3) * 2;
     if (c == '.' && (Solid(x, y, 1) >= 10 || Solid(x, y, 2) >= 10)) return MT_FLOOR_UNDER;
     if (c == '~' || c == 'v' || c == 'w') return sh ? MT_ICE + sh : (x * 7 + y * 3) % 5 ? MT_ICE : MT_ICE_B;
+    if (c == '.' && !sh && (i = BayMark(x, y))) return MT_BAY + i - 1;
     return MT_FLOOR + sh;
 }
 
@@ -113,6 +152,7 @@ static u32 CellTile(int x, int my)                          // 0 = leave the map
     int l, y, i, k, p;
     for (p = 0; p < sYard.nCon; p++)
         if (sYard.con[p].x == x && sYard.con[p].y - sYard.con[p].h == my) return 0;
+    if (sYard.npc[0].x == x && sYard.npc[0].y == my) return 0;                      // the terminal
     for (l = YLV; l >= 0; l--)
     {
         u32 b, u;
@@ -126,7 +166,7 @@ static u32 CellTile(int x, int my)                          // 0 = leave the map
         if (b == 1 && T(x, y) == 'M') return l ? MT_MAST_SHAFT : MT_MAST_FOOT;
         if (b == 1)
         {
-            u32 e = !(Solid(x + 1, y, l) == 1 && T(x + 1, y) != 'M'), w = !(Solid(x - 1, y, l) == 1 && T(x - 1, y) != 'M'), lad = 0;
+            u32 e = !IsDeck(x + 1, y, l), w = !IsDeck(x - 1, y, l), lad = 0;
             for (i = 0; i < sYard.nLad; i++) if (sYard.lad[i].x == x && sYard.lad[i].y == y && sYard.lad[i].h == l) lad = 1;
             return (l ? MT_SIDE_MID : MT_SIDE_FOOT) + (e | w << 1) * 2 + lad;
         }
@@ -178,13 +218,19 @@ static int LadderAt(int x, int r)                           // lower height of t
 static int HeightOf(u32 elev) { return elev == 3 ? 0 : elev == 4 ? 1 : elev == 6 ? 2 : elev == 8 ? 3 : -1; }
 static bool32 InYard(int x, int r) { return x >= 0 && x < sYard.w && r >= -YARD_OY && r < sYard.d; }
 
-// 0 = the map decides, 1 = free, 2 = blocked
+// the doorway in the back wall, at the height of the deck in front of it
+static bool32 IsDoor(int x, int r) { return sHalls[sHallNum].door && x == sYard.gx && r == -sYard.gh; }
+
+static bool32 Walker(struct ObjectEvent *obj) { return InkaGym_Active() && obj->localId != LOCALID_CAMERA; }
+
+// 0 = the map decides, 1 = free unless somebody stands there, 2 = blocked
 u32 InkaGym_Collision(struct ObjectEvent *obj, s16 mx, s16 my)
 {
     int x = mx - MAP_OFFSET, r = my - MAP_OFFSET - YARD_OY, cx = obj->currentCoords.x - MAP_OFFSET, cr = obj->currentCoords.y - MAP_OFFSET - YARD_OY;
     int h = HeightOf(obj->currentElevation), a;
-    if (!obj->isPlayer || !InkaGym_Active()) return 0;
+    if (!Walker(obj)) return 0;
     if (!InYard(x, r) || !InYard(cx, cr)) return 0;
+    if (IsDoor(x, r)) return obj->isPlayer && x == cx && h == sYard.gh ? 1 : 2;
     if (h < 0)
     {
         a = LadderAt(cx, cr);
@@ -205,8 +251,9 @@ bool32 InkaGym_Elevation(struct ObjectEvent *obj)
 {
     int x = obj->currentCoords.x - MAP_OFFSET, r = obj->currentCoords.y - MAP_OFFSET - YARD_OY, pr = obj->previousCoords.y - MAP_OFFSET - YARD_OY;
     int h = HeightOf(obj->currentElevation), a;
-    if (!obj->isPlayer || !InkaGym_Active() || !InYard(x, r)) return FALSE;
-    if (sRiding) return TRUE;
+    if (!Walker(obj) || !InYard(x, r)) return FALSE;
+    if (sRiding && obj->isPlayer) return TRUE;
+    if (IsDoor(x, r)) { obj->currentElevation = obj->previousElevation = sElevOfHeight[sYard.gh]; return TRUE; }
     if (h >= 0 && YIn(&sYard, x, r + h) && YSurface(&sYard, &sYardState, &sGrid, x, r + h, h) && !sGrid.v[h][r + h][x]) return TRUE;
     if (LadderAt(x, r) >= 0) { obj->currentElevation = 0; return TRUE; }
     if (h < 0 && (a = LadderAt(x, pr)) >= 0)
@@ -236,23 +283,33 @@ u32 InkaGym_Behavior(struct ObjectEvent *obj, s16 mx, s16 my, u32 behavior)
 
 // ---------------------------------------------------------------- sprites: cranes, loads and the platform under way
 #define TAG_CRANE 0x6000
-static const u32 sGfx_JibE[] = INCBIN_U32("graphics/inka_gym/jib_e.4bpp");
-static const u32 sGfx_JibN[] = INCBIN_U32("graphics/inka_gym/jib_n.4bpp");
-static const u32 sGfx_JibS[] = INCBIN_U32("graphics/inka_gym/jib_s.4bpp");
-static const u32 sGfx_Cab[] = INCBIN_U32("graphics/inka_gym/cab.4bpp");
-static const u32 sGfx_Hook[] = INCBIN_U32("graphics/inka_gym/hook.4bpp");
-static const u32 sGfx_BoxH[][512 / 2] = {INCBIN_U32("graphics/inka_gym/box0_h.4bpp"), INCBIN_U32("graphics/inka_gym/box1_h.4bpp"), INCBIN_U32("graphics/inka_gym/box2_h.4bpp")};
-static const u32 sGfx_BoxV[][512 / 2] = {INCBIN_U32("graphics/inka_gym/box0_v.4bpp"), INCBIN_U32("graphics/inka_gym/box1_v.4bpp"), INCBIN_U32("graphics/inka_gym/box2_v.4bpp")};
-static const u32 sGfx_Plat[] = INCBIN_U32("graphics/inka_gym/platform.4bpp");
-static const u16 sPal_Crane[] = INCBIN_U16("graphics/inka_gym/crane.gbapal");
-static const u16 sPal_Box[][16] = {INCBIN_U16("graphics/inka_gym/box0.gbapal"), INCBIN_U16("graphics/inka_gym/box1.gbapal"), INCBIN_U16("graphics/inka_gym/box2.gbapal")};
-static const u16 sPal_Plat[] = INCBIN_U16("graphics/inka_gym/platform.gbapal");
+static const u32 sGfx_JibE[] = INCGFX_U32("graphics/inka_gym/jib_e.png", ".4bpp");
+static const u32 sGfx_JibN[] = INCGFX_U32("graphics/inka_gym/jib_n.png", ".4bpp");
+static const u32 sGfx_JibS[] = INCGFX_U32("graphics/inka_gym/jib_s.png", ".4bpp");
+static const u32 sGfx_Cab[] = INCGFX_U32("graphics/inka_gym/cab.png", ".4bpp");
+static const u32 sGfx_Hook[] = INCGFX_U32("graphics/inka_gym/hook.png", ".4bpp");
+static const u32 sGfx_Box0H[] = INCGFX_U32("graphics/inka_gym/box0_h.png", ".4bpp");
+static const u32 sGfx_Box1H[] = INCGFX_U32("graphics/inka_gym/box1_h.png", ".4bpp");
+static const u32 sGfx_Box2H[] = INCGFX_U32("graphics/inka_gym/box2_h.png", ".4bpp");
+static const u32 sGfx_Box0V[] = INCGFX_U32("graphics/inka_gym/box0_v.png", ".4bpp");
+static const u32 sGfx_Box1V[] = INCGFX_U32("graphics/inka_gym/box1_v.png", ".4bpp");
+static const u32 sGfx_Box2V[] = INCGFX_U32("graphics/inka_gym/box2_v.png", ".4bpp");
+static const u32 *const sGfx_BoxH[] = {sGfx_Box0H, sGfx_Box1H, sGfx_Box2H};
+static const u32 *const sGfx_BoxV[] = {sGfx_Box0V, sGfx_Box1V, sGfx_Box2V};
+static const u32 sGfx_Plat[] = INCGFX_U32("graphics/inka_gym/platform.png", ".4bpp");
+static const u16 sPal_Crane[] = INCGFX_U16("graphics/inka_gym/cab.png", ".gbapal");
+static const u16 sPal_Box0[] = INCGFX_U16("graphics/inka_gym/box0_h.png", ".gbapal");
+static const u16 sPal_Box1[] = INCGFX_U16("graphics/inka_gym/box1_h.png", ".gbapal");
+static const u16 sPal_Box2[] = INCGFX_U16("graphics/inka_gym/box2_h.png", ".gbapal");
+static const u16 *const sPal_Box[] = {sPal_Box0, sPal_Box1, sPal_Box2};
+static const u16 sPal_Plat[] = INCGFX_U16("graphics/inka_gym/platform.png", ".gbapal");
 
-static const struct OamData sOam64x32 = {.shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 0};
-static const struct OamData sOam32x64 = {.shape = SPRITE_SHAPE(32x64), .size = SPRITE_SIZE(32x64), .priority = 0};
-static const struct OamData sOam32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 0};
+// priority 1: over the whole map and everybody on it (their subpriority is lower), but behind text boxes and menus
+static const struct OamData sOam64x32 = {.shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 1};
+static const struct OamData sOam32x64 = {.shape = SPRITE_SHAPE(32x64), .size = SPRITE_SIZE(32x64), .priority = 1};
+static const struct OamData sOam32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
 static const struct OamData sOam16x16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 2};
-static const struct OamData sOam16x32 = {.shape = SPRITE_SHAPE(16x32), .size = SPRITE_SIZE(16x32), .priority = 0};
+static const struct OamData sOam16x32 = {.shape = SPRITE_SHAPE(16x32), .size = SPRITE_SIZE(16x32), .priority = 1};
 
 static void SpriteCB_Cull(struct Sprite *s)                 // off screen: hide, or the hardware wraps it round
 {
@@ -395,6 +452,7 @@ void InkaGym_Press(void)
     sAnimFrom = sYardState;
     gSpecialVar_0x8005 = 0;
     gSpecialVar_Result = YPress(&sYard, &sYardState, c, me);
+    PlaySE(SE_SWITCH);
     if (!gSpecialVar_Result) { sYardState = sAnimFrom; PlaySE(SE_FAILURE); return; }
     Store();
     if (sYard.con[c].kind == CON_CRANE) AimCamera(sYard.con[c].arg, p);

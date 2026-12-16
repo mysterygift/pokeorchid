@@ -1,25 +1,29 @@
-// Solver for the Inka City Gym: breadth-first over every machine position, using the rules in yard.h.
+// Solver for the Inka City Gym: breadth-first over every machine position, using the rules in include/inka_yard.h.
 //   yard solve <world.txt>        shortest solution, number of reachable states, dead ends
 //   yard check <world.txt>        the same, without the route
+//   yard safe <world.txt>         can you ever be trapped? Everything you can still do once the way out is open, coming back in through
+//                                 the far door, and Trainers who have walked up to you (see safe())
 // World file: see read(). Terrain: . floor  1 2 3 deck of that height  # wall  _ pit  v w coolant pools
 // ~ ice floor  A-D belt lines  T platform track  M crane mast
-#include "yard.h"
+#include "../../include/inka_yard.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <string>
 #include <vector>
+#include <array>
 #include <unordered_map>
 #include <algorithm>
 using namespace std;
 
-struct World : YWorld { YState init; int fw; };            // fw: width of one floor of a tower, used by the search
+struct World : YWorld { YState init; int fw; int tx, ty; int face[8], sight[8]; };            // fw: width of one floor of a tower, used by the search
 
 static bool readWorld(const char *path, World &w)
 {
     FILE *f = fopen(path, "r");
     if (!f) return false;
     memset((void *)&w, 0, sizeof w);
+    for (int &q : w.sight) q = 4;
     char key[16], buf[80];
     while (fscanf(f, "%15s", key) == 1) {
         string k = key; int a, b, c, d, e, g;
@@ -29,12 +33,14 @@ static bool readWorld(const char *path, World &w)
         else if (k == "cr") { if (fscanf(f, "%d %d %d %d", &a, &b, &c, &d) != 4) return false; auto &l = w.cr[w.nCr]; l.x = a; l.y = b; l.kind = c; l.n = d;   // mast x y, container kind, positions
             for (int q = 0; q < l.n; q++) { if (fscanf(f, "%d %d %d %d", &a, &b, &c, &d) != 4) return false; l.p[q] = {(u8y)a, (u8y)b, (u8y)c, (u8y)d}; }
             if (fscanf(f, "%d", &a) != 1) return false; w.init.pose[w.nCr++] = a; }                                // ... x y level direction, each; first position
-        else if (k == "face") { if (fscanf(f, "%d %d", &a, &b) != 2) return false; }                                  // only the pictures need it
+        else if (k == "face") { if (fscanf(f, "%d %d", &a, &b) != 2) return false; w.face[a] = b; }
         else if (k == "link") { auto &l = w.li[w.nLi++]; if (fscanf(f, "%d %d %d %d %d %d", &a, &b, &c, &d, &e, &g) != 6) return false; l.x = a; l.y = b; l.h = c; l.tx = d; l.ty = e; l.th = g; }
         else if (k == "loose") { if (fscanf(f, "%d %d %d %d", &a, &b, &c, &d) != 4) return false; w.looseKind[w.nLo] = a; auto &l = w.init.loose[w.nLo++]; l.x = b; l.y = c; l.o = d; }
         else if (k == "pl") { if (fscanf(f, "%d %d %d %d %d", &a, &b, &c, &d, &e) != 5) return false; w.pl[w.nPl].h = a; w.pl[w.nPl].step = b; auto &l = w.init.pl[w.nPl++]; l.x = c; l.y = d; l.dir = e; }
         else if (k == "con") { if (fscanf(f, "%d %d %d %d %d", &a, &b, &c, &d, &e) != 5) return false; auto &l = w.con[w.nCon++]; l.x = a; l.y = b; l.h = c; l.kind = d; l.arg = e; }
         else if (k == "npc") { if (fscanf(f, "%d %d %d", &a, &b, &c) != 3) return false; auto &l = w.npc[w.nNpc++]; l.x = a; l.y = b; l.h = c; }
+        else if (k == "sight") { if (fscanf(f, "%d %d", &a, &b) != 2) return false; w.sight[a] = b; }                     // how far a Trainer sees
+        else if (k == "term") { if (fscanf(f, "%d %d", &a, &b) != 2) return false; auto &l = w.npc[w.nNpc++]; l.x = w.tx = a; l.y = w.ty = b; l.h = 0; }   // the terminal by the way in; last, after the people
         else if (k == "belt") { if (fscanf(f, "%d %d", &a, &b) != 2) return false; w.beltDir[a] = b; }
         else if (k == "start") { if (fscanf(f, "%d %d %d", &a, &b, &c) != 3) return false; w.sx = a; w.sy = b; w.sh = c; }
         else if (k == "goal") { if (fscanf(f, "%d %d %d", &a, &b, &c) != 3) return false; w.gx = a; w.gy = b; w.gh = c; }
@@ -140,11 +146,78 @@ static Result solve(const World &w0, int cap, bool dead, bool route)
     return R;
 }
 
+// ---------------------------------------------------------------- can the player ever be trapped?
+// Follows every press from the seeds, also after the way out is open. A place is good if the far door or the terminal can be reached from it.
+struct Tally { int worlds = 0, states = 0, noGoal = 0, trapped = 0; };
+static void walkAll(const World &w0, const vector<Key> &seeds, int moved, Tally &T)
+{
+    World w = w0; YGrid fixed; w.fixed = 0; YFixed(&w, &fixed); w.fixed = &fixed;
+    unordered_map<Key, int, KeyHash> id; vector<Key> st; vector<vector<int>> rev; vector<char> goal, term; YGrid g; Flood F;
+    auto add = [&](const YState &s, YNode n, int from) {
+        Key k; memset((void *)&k, 0, sizeof k); k.s = s; k.n = n;
+        auto it = id.emplace(k, (int)st.size());
+        if (it.second) { st.push_back(k); rev.push_back({}); goal.push_back(0); term.push_back(0); }
+        if (from >= 0) rev[it.first->second].push_back(from);
+    };
+    for (auto &k : seeds) add(k.s, k.n, -1);
+    // what each Trainer still at their post would see, and where that leaves them standing
+    vector<array<int,3>> sight; vector<vector<Key>> caught;
+    for (int i = 0; i + 1 < w.nNpc; i++) {
+        if (moved >> i & 1 || (w.npc[i].x == w.gx && w.npc[i].y + 1 == w.gy && w.npc[i].h == w.gh)) continue;         // the Leader waits
+        for (int k = 1; k <= w.sight[i]; k++) {
+            int x = w.npc[i].x + YDX[w.face[i]] * k, y = w.npc[i].y + YDY[w.face[i]] * k;
+            if (w.t[y][x] != w.t[w.npc[i].y][w.npc[i].x] || fixed.v[w.npc[i].h][y][x]) break;
+            sight.push_back({i, k, 0}); caught.push_back({});
+        }
+    }
+    for (size_t i = 0; i < st.size(); i++) {
+        Key k = st[i]; YBuild(&w, &k.s, &g); F.run(w, k.s, g, k.n);
+        goal[i] = F.seen[w.gh][w.gy][w.gx]; term[i] = F.seen[0][w.ty + 1][w.tx];
+        for (size_t q = 0; q < sight.size(); q++) {
+            auto &p = w.npc[sight[q][0]]; int d = w.face[sight[q][0]];
+            YNode n = {(u8y)(p.x + YDX[d] * sight[q][1]), (u8y)(p.y + YDY[d] * sight[q][1]), p.h};
+            if (F.seen[n.h][n.y][n.x]) { Key c; memset((void *)&c, 0, sizeof c); c.s = k.s; c.n = n; caught[q].push_back(c); }
+        }
+        auto bat = F.boardAt;
+        for (auto &b : bat) { int p = YSurface(&w, &k.s, &g, b.x, b.y, b.h) - 4; YState t = k.s; YPlatRun(&w, &t, p); add(t, YNode{t.pl[p].x, t.pl[p].y, w.pl[p].h}, i); }
+        for (int c = 0; c < w.nCon; c++) {
+            YNode n = {w.con[c].x, (u8y)(w.con[c].y + 1), w.con[c].h};
+            if (!F.seen[n.h][n.y][n.x]) continue;
+            YState t = k.s; if (!YPress(&w, &t, c, n)) continue;
+            YNode m = n; int p = YSurface(&w, &t, &g, n.x, n.y, n.h) - 4;
+            if (p >= 0) { YPlatRun(&w, &t, p); m.x = t.pl[p].x; m.y = t.pl[p].y; }
+            add(t, m, i);
+        }
+    }
+    auto lost = [&](bool withTerm) {
+        vector<int> q; vector<char> ok(st.size(), 0);
+        for (size_t i = 0; i < st.size(); i++) if (goal[i] || (withTerm && term[i])) { ok[i] = 1; q.push_back(i); }
+        for (size_t i = 0; i < q.size(); i++) for (int p : rev[q[i]]) if (!ok[p]) { ok[p] = 1; q.push_back(p); }
+        return (int)(st.size() - q.size());
+    };
+    T.worlds++; T.states += st.size(); T.noGoal += lost(false); T.trapped += lost(true);
+    for (size_t q = 0; q < sight.size(); q++) if (caught[q].size()) {
+        World v = w0; int i = sight[q][0], d = w.face[i], k = sight[q][1] - 1;
+        v.npc[i].x += YDX[d] * k; v.npc[i].y += YDY[d] * k;
+        walkAll(v, caught[q], moved | 1 << i, T);
+    }
+}
+
+static void safe(const World &w)
+{
+    Key a, b; memset((void *)&a, 0, sizeof a); a.s = w.init; a.n = {w.sx, w.sy, w.sh}; b = a; b.n = {w.gx, w.gy, w.gh};
+    Tally T, B, C; walkAll(w, {a}, 255, T); walkAll(w, {b}, 255, B); walkAll(w, {a, b}, 0, C);
+    printf("from the way in:     %6d positions, %d can't reach the far door, %d trapped\n", T.states, T.noGoal, T.trapped);
+    printf("from the far door:   %6d positions, %d can't reach the far door, %d trapped\n", B.states, B.noGoal, B.trapped);
+    printf("Trainers who walked: %6d positions over %d arrangements, %d can't reach the far door, %d trapped\n", C.states, C.worlds, C.noGoal, C.trapped);
+}
+
 #ifndef YARD_NO_MAIN
 int main(int argc, char **argv)
 {
     World w;
-    if (argc < 3 || !readWorld(argv[2], w)) { puts("usage: yard solve|check|json world.txt"); return 1; }
+    if (argc < 3 || !readWorld(argv[2], w)) { puts("usage: yard solve|check|safe|json world.txt"); return 1; }
+    if (string(argv[1]) == "safe") { safe(w); return 0; }
     Result r = solve(w, argc > 3 ? atoi(argv[3]) : 6000000, true, true);
     if (string(argv[1]) == "json") {                        // every step with the machines' positions, for the renderer
         printf("{\"presses\":%d,\"walks\":%d,\"walk\":%d,\"used\":%d,\"rides\":%d,\"ops\":%d,\"states\":%d,\"stuck\":%d,\"capped\":%d,\"steps\":[", r.presses, r.treks, r.walk, r.used, r.rides, r.ops, r.states, r.stuck, r.capped);

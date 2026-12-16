@@ -1,4 +1,5 @@
-// Inka City Gym: the rules of the machines, as plain C so the solver (yard.cpp) and the game can share them.
+// Inka City Gym: the rules of the machines, as plain C, shared by the game (src/inka_gym.c) and the solver that proves the halls
+// can be finished and never trap you (dev_scripts/inka_gym/yard.cpp). Change a rule here and both change; run the solver again.
 //
 // The world is a grid of columns seen from above ("ground space": x, y). Each column can hold solid blocks on levels 0-4.
 // A walker stands on top of a block: height 0 is the floor, 1 is on one block, and so on.
@@ -9,12 +10,18 @@
 //   belt      runs the other way; a loose container standing on it rides to the other end
 //   platform  its arrow turns; step on and it carries you that way until its track ends or something blocks it
 // A machine whose next state is blocked stays where it is and buzzes.
-#ifndef GUARD_YARD_H
-#define GUARD_YARD_H
+#ifndef GUARD_INKA_YARD_H
+#define GUARD_INKA_YARD_H
+#ifdef GUARD_GLOBAL_H
+#define YFN static UNUSED
+typedef u8 u8y;
+typedef s8 s8y;
+#else
 #include <string.h>
-
+#define YFN static
 typedef unsigned char u8y;
 typedef signed char s8y;
+#endif
 
 #ifndef YMX
 #define YMX 64           // largest hall, in cells (the floors of a tower stand side by side)
@@ -69,11 +76,11 @@ struct YPACK YState {
 
 struct YNode { u8y x, y, h; };
 
-static int YIn(const struct YWorld *w, int x, int y) { return x >= 0 && y >= 0 && x < w->w && y < w->d; }
-static int YBoxes(const struct YWorld *w) { return w->nCr + w->nLo; }
-static int YKind(const struct YWorld *w, int i) { return i < w->nCr ? w->cr[i].kind : w->looseKind[i - w->nCr]; }
+YFN int YIn(const struct YWorld *w, int x, int y) { return x >= 0 && y >= 0 && x < w->w && y < w->d; }
+YFN int YBoxes(const struct YWorld *w) { return w->nCr + w->nLo; }
+YFN int YKind(const struct YWorld *w, int i) { return i < w->nCr ? w->cr[i].kind : w->looseKind[i - w->nCr]; }
 
-static struct YPos YBox(const struct YWorld *w, const struct YState *s, int i)
+YFN struct YPos YBox(const struct YWorld *w, const struct YState *s, int i)
 {
     struct YPos q;
     if (i < w->nCr) return w->cr[i].p[s->pose[i]];
@@ -82,7 +89,7 @@ static struct YPos YBox(const struct YWorld *w, const struct YState *s, int i)
     return q;
 }
 
-static int YBase(char c)                                    // fixed blocks under the walking surface
+YFN int YBase(char c)                                    // fixed blocks under the walking surface
 {
     switch (c) {
     case '1': return 1;
@@ -94,7 +101,7 @@ static int YBase(char c)                                    // fixed blocks unde
     }
 }
 
-static void YFixed(const struct YWorld *w, struct YGrid *g)
+YFN void YFixed(const struct YWorld *w, struct YGrid *g)
 {
     int i, l, x, y;
     memset(g, 0, sizeof(*g));
@@ -106,7 +113,7 @@ static void YFixed(const struct YWorld *w, struct YGrid *g)
     for (i = 0; i < w->nNpc; i++) g->v[w->npc[i].h][w->npc[i].y][w->npc[i].x] = 2;
 }
 
-static void YBuild(const struct YWorld *w, const struct YState *s, struct YGrid *g)
+YFN void YBuild(const struct YWorld *w, const struct YState *s, struct YGrid *g)
 {
     int i, k, l, x, y;
     if (w->fixed) *g = *w->fixed;
@@ -129,7 +136,7 @@ static void YBuild(const struct YWorld *w, const struct YState *s, struct YGrid 
 }
 
 // what a walker at height h would stand on at (x, y): 0 nothing, 1 plain, 2 ice, 3 belt, 4 + p platform p
-static int YSurface(const struct YWorld *w, const struct YState *s, const struct YGrid *g, int x, int y, int h)
+YFN int YSurface(const struct YWorld *w, const struct YState *s, const struct YGrid *g, int x, int y, int h)
 {
     int p, b;
     char c = w->t[y][x];
@@ -149,7 +156,7 @@ static int YSurface(const struct YWorld *w, const struct YState *s, const struct
 }
 
 // hidden on screen by something nearer the camera
-static int YHidden(const struct YWorld *w, const struct YGrid *g, int x, int y, int h, int fixedOnly)
+YFN int YHidden(const struct YWorld *w, const struct YGrid *g, int x, int y, int h, int fixedOnly)
 {
     int k, b;
     for (k = 1; h + k - 1 < YLV; k++) {
@@ -164,7 +171,7 @@ static int YHidden(const struct YWorld *w, const struct YGrid *g, int x, int y, 
     return 0;
 }
 
-static int YStand(const struct YWorld *w, const struct YState *s, const struct YGrid *g, int x, int y, int h)
+YFN int YStand(const struct YWorld *w, const struct YState *s, const struct YGrid *g, int x, int y, int h)
 {
     int t;
     if (!YIn(w, x, y) || h >= YLV || g->v[h][y][x]) return 0;
@@ -175,7 +182,7 @@ static int YStand(const struct YWorld *w, const struct YState *s, const struct Y
     return t;
 }
 
-static int YLadder(const struct YWorld *w, const struct YState *s, int x, int y, int h)   // on the south face of (x, y)?
+YFN int YLadder(const struct YWorld *w, const struct YState *s, int x, int y, int h)   // on the south face of (x, y)?
 {
     int i;
     for (i = 0; i < w->nLad; i++) if (w->lad[i].x == x && w->lad[i].y == y && w->lad[i].h == h) return 1;
@@ -188,7 +195,7 @@ static int YLadder(const struct YWorld *w, const struct YState *s, int x, int y,
 }
 
 // One press of a direction. Returns 0 = no move, 1 = moved and at rest at *n, 2 = stopped on a platform, -1 = never stops
-static int YStep(const struct YWorld *w, const struct YState *s, const struct YGrid *g, struct YNode *n, int d)
+YFN int YStep(const struct YWorld *w, const struct YState *s, const struct YGrid *g, struct YNode *n, int d)
 {
     int moved = 0, t, guard;
     if (d == DN)
@@ -209,7 +216,7 @@ static int YStep(const struct YWorld *w, const struct YState *s, const struct YG
 }
 
 // may container i be at q? `me` is the player, who must not be crushed
-static int YFits(const struct YWorld *w, const struct YGrid *g, const struct YState *s, int i, struct YPos q, struct YNode me)
+YFN int YFits(const struct YWorld *w, const struct YGrid *g, const struct YState *s, int i, struct YPos q, struct YNode me)
 {
     int k, p;
     for (k = -1; k <= 1; k++) {
@@ -225,7 +232,7 @@ static int YFits(const struct YWorld *w, const struct YGrid *g, const struct YSt
 }
 
 // loose containers ride their belt to the end, or until something is in the way
-static void YBelts(const struct YWorld *w, struct YState *s, struct YNode me)
+YFN void YBelts(const struct YWorld *w, struct YState *s, struct YNode me)
 {
     int i, moved = 1, guard = 0;
     YGRID_HERE(g);
@@ -247,7 +254,7 @@ static void YBelts(const struct YWorld *w, struct YState *s, struct YNode me)
     }
 }
 
-static void YPlatRun(const struct YWorld *w, struct YState *s, int p)
+YFN void YPlatRun(const struct YWorld *w, struct YState *s, int p)
 {
     YGRID_HERE(g);
     YBuild(w, s, g);
@@ -262,7 +269,7 @@ static void YPlatRun(const struct YWorld *w, struct YState *s, int p)
 }
 
 // Press A at control tile c, standing at `me`. Returns 1 if the machine moved.
-static int YPress(const struct YWorld *w, struct YState *s, int c, struct YNode me)
+YFN int YPress(const struct YWorld *w, struct YState *s, int c, struct YNode me)
 {
     YGRID_HERE(g);
     int a = w->con[c].arg, k;

@@ -22,6 +22,7 @@
 #include "field_specials.h"
 #include "fldeff_misc.h"
 #include "follower_npc.h"
+#include "inka_gym.h"
 #include "item_menu.h"
 #include "link.h"
 #include "match_call.h"
@@ -181,6 +182,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 
     if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
         return TRUE;
+    if (input->tookStep && InkaGym_TryRide()) // Orchid: Inka City Gym, onto a platform
+        return TRUE;
+
     if (input->tookStep)
     {
         IncrementGameStat(GAME_STAT_STEPS);

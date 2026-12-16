@@ -1,18 +1,236 @@
-mapscripts InkaCity_Gym_MapScripts {}
+// Inka City Gym: Frea's container yard, four halls one after another. Every control tile steps its machine to its next position.
+// The machines are in src/inka_gym.c; their rules are in include/inka_yard.h. This file holds the scripts of all four halls.
+// Layouts, proof, tileset and map.json: dev_scripts/inka_gym (README.md, install.py).
+
+const TERMINAL_RESET = 0
+const TERMINAL_LIFT = 1
+const TERMINAL_CANCEL = 2
+
+mapscripts InkaCity_Gym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: InkaCity_Gym_OnTransition
+    MAP_SCRIPT_ON_LOAD: InkaCity_Gym_OnLoad
+    MAP_SCRIPT_ON_RESUME: InkaCity_Gym_OnResume
+}
+
+// all four halls use these three
+script InkaCity_Gym_OnTransition {
+    callnative(InkaGym_Init)
+    end
+}
+
+script InkaCity_Gym_OnLoad {
+    callnative(InkaGym_Paint)
+    end
+}
+
+script InkaCity_Gym_OnResume {
+    callnative(InkaGym_SpawnCranes)
+    end
+}
+
+// ------------------------------------------------------------------ the machines
+
+script InkaCity_Gym_EventScript_Control0 {
+    lockall
+    setvar(VAR_0x8004, 0)
+    goto(InkaCity_Gym_EventScript_Press)
+}
+
+script InkaCity_Gym_EventScript_Control1 {
+    lockall
+    setvar(VAR_0x8004, 1)
+    goto(InkaCity_Gym_EventScript_Press)
+}
+
+script InkaCity_Gym_EventScript_Control2 {
+    lockall
+    setvar(VAR_0x8004, 2)
+    goto(InkaCity_Gym_EventScript_Press)
+}
+
+script InkaCity_Gym_EventScript_Control3 {
+    lockall
+    setvar(VAR_0x8004, 3)
+    goto(InkaCity_Gym_EventScript_Press)
+}
+
+script InkaCity_Gym_EventScript_Control4 {
+    lockall
+    setvar(VAR_0x8004, 4)
+    goto(InkaCity_Gym_EventScript_Press)
+}
+
+script InkaCity_Gym_EventScript_Control5 {
+    lockall
+    setvar(VAR_0x8004, 5)
+    goto(InkaCity_Gym_EventScript_Press)
+}
+
+// VAR_RESULT: did it move? VAR_0x8005: is the load out of view, so the camera has to go and look?
+script InkaCity_Gym_EventScript_Press {
+    callnative(InkaGym_Press)
+    if (var(VAR_RESULT) != 0) {
+        if (var(VAR_0x8005) == 1) {
+            special(SpawnCameraObject)
+            applymovement(LOCALID_CAMERA, gInkaGymPanThere)
+            waitmovement(0)
+        }
+        callnative(InkaGym_Animate)
+        waitstate
+        if (var(VAR_0x8005) == 1) {
+            applymovement(LOCALID_CAMERA, gInkaGymPanBack)
+            waitmovement(0)
+            special(RemoveCameraObject)
+        }
+    }
+    releaseall
+    end
+}
+
+// run by InkaGym_TryRide when you step onto a platform that has somewhere to go
+script InkaCity_Gym_EventScript_Ride {
+    lockall
+    callnative(InkaGym_Ride)
+    waitstate
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ the terminal by each hall's way in: start the hall again, or take the lift
+
+script InkaCity_Gym_EventScript_Terminal1 {
+    lockall
+    playse(SE_PC_LOGIN)
+    call(InkaCity_Gym_EventScript_TerminalMenu)
+    if (var(VAR_RESULT) == TERMINAL_RESET) {
+        getplayerxy(VAR_0x8006, VAR_0x8007)
+        playse(SE_SWITCH)
+        warpsilent(MAP_INKA_CITY_GYM, 255, VAR_0x8006, VAR_0x8007)
+        waitstate
+    }
+    releaseall
+    end
+}
+
+script InkaCity_Gym_EventScript_Terminal2 {
+    lockall
+    playse(SE_PC_LOGIN)
+    call(InkaCity_Gym_EventScript_TerminalMenu)
+    if (var(VAR_RESULT) == TERMINAL_RESET) {
+        getplayerxy(VAR_0x8006, VAR_0x8007)
+        playse(SE_SWITCH)
+        warpsilent(MAP_INKA_CITY_GYM_HALL2, 255, VAR_0x8006, VAR_0x8007)
+        waitstate
+    }
+    releaseall
+    end
+}
+
+script InkaCity_Gym_EventScript_Terminal3 {
+    lockall
+    playse(SE_PC_LOGIN)
+    call(InkaCity_Gym_EventScript_TerminalMenu)
+    if (var(VAR_RESULT) == TERMINAL_RESET) {
+        getplayerxy(VAR_0x8006, VAR_0x8007)
+        playse(SE_SWITCH)
+        warpsilent(MAP_INKA_CITY_GYM_HALL3, 255, VAR_0x8006, VAR_0x8007)
+        waitstate
+    }
+    releaseall
+    end
+}
+
+script InkaCity_Gym_EventScript_Terminal4 {
+    lockall
+    playse(SE_PC_LOGIN)
+    call(InkaCity_Gym_EventScript_TerminalMenu)
+    if (var(VAR_RESULT) == TERMINAL_RESET) {
+        getplayerxy(VAR_0x8006, VAR_0x8007)
+        playse(SE_SWITCH)
+        warpsilent(MAP_INKA_CITY_GYM_HALL4, 255, VAR_0x8006, VAR_0x8007)
+        waitstate
+    }
+    releaseall
+    end
+}
+
+// VAR_RESULT: TERMINAL_RESET or TERMINAL_CANCEL. The lift is dealt with here.
+script InkaCity_Gym_EventScript_TerminalMenu {
+    message(format("YARD TERMINAL\nWhat would you like to do?"))
+    waitmessage
+    callnative(InkaGym_ReadHall)
+    if (var(VAR_0x8005) == 1 && var(VAR_INKA_GYM_HALL) <= 1) {
+        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Reset this hall", "Cancel")
+        closemessage
+        if (var(VAR_RESULT) != TERMINAL_RESET) {
+            setvar(VAR_RESULT, TERMINAL_CANCEL)
+        }
+        return
+    }
+    if (var(VAR_0x8005) == 1) {
+        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Reset this hall", "Lift: furthest hall", "Cancel")
+    } else {
+        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Reset this hall", "Lift: entrance", "Cancel")
+    }
+    closemessage
+    if (var(VAR_RESULT) == TERMINAL_LIFT) {
+        playse(SE_ELEVATOR)
+        if (var(VAR_0x8005) != 1) {
+            goto(InkaCity_Gym_EventScript_LiftToEntrance)
+        }
+        switch (var(VAR_INKA_GYM_HALL)) {
+            case 2: warpsilent(MAP_INKA_CITY_GYM_HALL2, 255, 10, 20)
+            case 3: warpsilent(MAP_INKA_CITY_GYM_HALL3, 255, 10, 20)
+            default: warpsilent(MAP_INKA_CITY_GYM_HALL4, 255, 14, 24)
+        }
+        waitstate
+        end
+    }
+    return
+}
+
+script InkaCity_Gym_EventScript_LiftToEntrance {
+    warpsilent(MAP_INKA_CITY_GYM, 255, 2, 20)
+    waitstate
+    end
+}
+
+// ------------------------------------------------------------------ Frea
 
 script InkaCity_Gym_EventScript_Leader {
     trainerbattle_single(TRAINER_LEADER_FREA, InkaCity_Gym_Text_Intro, InkaCity_Gym_Text_Defeat, InkaCity_Gym_EventScript_Defeated, NO_MUSIC)
-    msgbox(InkaCity_Gym_Text_Post, MSGBOX_AUTOCLOSE)
+    lock
+    faceplayer
+    msgbox(InkaCity_Gym_Text_Post)
+    goto(InkaCity_Gym_EventScript_WayDown)
 }
 
 script InkaCity_Gym_EventScript_Defeated {
     setflag(FLAG_BADGE08_GET)
-    msgbox(format("{PLAYER} received the Frea Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
-    release
+    settrainerflag(TRAINER_KOK_LEONG)
+    settrainerflag(TRAINER_ANAND)
+    settrainerflag(TRAINER_TERENCE)
+    settrainerflag(TRAINER_ISKANDAR)
+    settrainerflag(TRAINER_MUTHU)
+    settrainerflag(TRAINER_YONG_SHENG)
+    settrainerflag(TRAINER_FARID)
+    playfanfare(MUS_OBTAIN_BADGE)
+    message(format("{PLAYER} received the Frea Gym Badge!"))
+    waitfanfare
+    waitmessage
+    msgbox(InkaCity_Gym_Text_Post)
+    goto(InkaCity_Gym_EventScript_WayDown)
 }
 
-script InkaCity_Gym_EventScript_Guide {
-    msgbox(format("Hey, Challenger! This is the Gym of Frea, who uses Ice-type Pokémon.\pThe Gym's still being fitted out. For now it's just you, Frea and this empty hall!"), MSGBOX_NPC)
+script InkaCity_Gym_EventScript_WayDown {
+    msgbox(format("The lift behind me goes straight down to the entrance. Shall I send you down?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        playse(SE_ELEVATOR)
+        goto(InkaCity_Gym_EventScript_LiftToEntrance)
+    }
+    release
+    end
 }
 
 text InkaCity_Gym_Text_Intro {
@@ -25,4 +243,119 @@ text InkaCity_Gym_Text_Defeat {
 
 text InkaCity_Gym_Text_Post {
     format("Keep cool and stay organised. That's all there is to it.")
+}
+
+// ------------------------------------------------------------------ the Guide
+
+script InkaCity_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("That's the eighth Badge! And you did it without dropping a single container. I was counting."))
+        release
+        end
+    }
+    msgbox(format("Hey, Challenger! Frea, who uses Ice-type Pokémon, runs this yard. She's at the top of the fourth hall.\pStand at a control and press A. The machine moves to its next position, and after the last one it goes back to the first.\pIf it buzzes, something's in the way. It might be you!\pYou can walk on top of the containers, and under the ones hanging from a crane. The blue ones are slippery, and they freeze any pool they touch.\pIn a muddle? The terminal by the door puts a hall back as it was. It runs the lift too, so if you have to leave, you can ride back to the furthest hall you've reached.\pFire, Fighting, Rock and Steel moves all hit Ice types hard. Wrap up warm!"))
+    release
+    end
+}
+
+// ------------------------------------------------------------------ Trainers
+
+script InkaCity_Gym_EventScript_KokLeong {
+    trainerbattle_single(TRAINER_KOK_LEONG, InkaCity_Gym_Text_KokLeongIntro, InkaCity_Gym_Text_KokLeongDefeat)
+    msgbox(format("One crane, a few positions, round and round. Watch where the load goes and half the job's done."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text InkaCity_Gym_Text_KokLeongIntro {
+    format("Those cranes do what I tell them, and I don't tell them twice. You, though, you need telling!")
+}
+
+text InkaCity_Gym_Text_KokLeongDefeat {
+    format("All right, all right. I'll sign for that.")
+}
+
+script InkaCity_Gym_EventScript_Anand {
+    trainerbattle_single(TRAINER_ANAND, InkaCity_Gym_Text_AnandIntro, InkaCity_Gym_Text_AnandDefeat)
+    msgbox(format("The blue containers are refrigerated. Set one down beside a coolant pool and the whole pool freezes over."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text InkaCity_Gym_Text_AnandIntro {
+    format("Minus twenty-five in here, and you came in short sleeves? Let's see how your Pokémon handle it!")
+}
+
+text InkaCity_Gym_Text_AnandDefeat {
+    format("A most unexpected result. I'll have to run that again.")
+}
+
+script InkaCity_Gym_EventScript_Terence {
+    trainerbattle_single(TRAINER_TERENCE, InkaCity_Gym_Text_TerenceIntro, InkaCity_Gym_Text_TerenceDefeat)
+    msgbox(format("A platform leaves the moment you step on, and it goes the way its arrow points. Check the arrow first."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text InkaCity_Gym_Text_TerenceIntro {
+    format("I'm only here to audit the platforms. But I never say no to a battle!")
+}
+
+text InkaCity_Gym_Text_TerenceDefeat {
+    format("I'll put that down as a loss, then.")
+}
+
+script InkaCity_Gym_EventScript_Iskandar {
+    trainerbattle_single(TRAINER_ISKANDAR, InkaCity_Gym_Text_IskandarIntro, InkaCity_Gym_Text_IskandarDefeat)
+    msgbox(format("Going round in circles? Those containers stack, you know. I've seen one make a decent bridge."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text InkaCity_Gym_Text_IskandarIntro {
+    format("I used to load ships. The sea moves about less than this place does!")
+}
+
+text InkaCity_Gym_Text_IskandarDefeat {
+    format("That went overboard fast.")
+}
+
+script InkaCity_Gym_EventScript_Muthu {
+    trainerbattle_single(TRAINER_MUTHU, InkaCity_Gym_Text_MuthuIntro, InkaCity_Gym_Text_MuthuDefeat)
+    msgbox(format("Frea checks every hall herself at the end of the day. She's never once got stuck. It's a bit scary."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text InkaCity_Gym_Text_MuthuIntro {
+    format("You got all the way up here? Then you've earned a break. I mean a battle!")
+}
+
+text InkaCity_Gym_Text_MuthuDefeat {
+    format("And I was meant to be on my tea break.")
+}
+
+script InkaCity_Gym_EventScript_YongSheng {
+    trainerbattle_single(TRAINER_YONG_SHENG, InkaCity_Gym_Text_YongShengIntro, InkaCity_Gym_Text_YongShengDefeat)
+    msgbox(format("Stuck? Work backwards. Look at where Frea's standing, and ask what would have to be beneath your feet."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text InkaCity_Gym_Text_YongShengIntro {
+    format("Four cranes, one belt, one platform. And now, one extra battle!")
+}
+
+text InkaCity_Gym_Text_YongShengDefeat {
+    format("I hadn't planned for that.")
+}
+
+script InkaCity_Gym_EventScript_Farid {
+    trainerbattle_single(TRAINER_FARID, InkaCity_Gym_Text_FaridIntro, InkaCity_Gym_Text_FaridDefeat)
+    msgbox(format("She's at the top on the far left. She's already seen you. She sees everything from up there."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text InkaCity_Gym_Text_FaridIntro {
+    format("Frea's schedule says nobody reaches her today. I'd hate to make her change it!")
+}
+
+text InkaCity_Gym_Text_FaridDefeat {
+    format("Then I suppose I'll change the schedule.")
 }

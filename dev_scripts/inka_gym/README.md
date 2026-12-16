@@ -1,6 +1,6 @@
-# Inka City Gym (Frea, Ice type): design notes
+# Inka City Gym (Frea, Ice type)
 
-Nothing here is installed in the game. The sheets are in `mockups/`, the layouts in `halls/`.
+**Design A, the four halls, is built into the game.** Design B was the alternative and is only drawn. The approved sheets are in `mockups/`, the layouts in `halls/`.
 
 ## Rules, the same in both designs
 
@@ -15,13 +15,23 @@ Nothing here is installed in the game. The sheets are in `mockups/`, the layouts
 - **Blocked:** if a load's next position is taken, the crane buzzes and stays where it is.
 - **Heights:** floor, level 1 (yellow edge), level 2 (blue edge), level 3 (white edge). You change level by ladder, container or doorway.
 
-## Reset
+## Never trapped
 
-- The solver tries every position that can be reached. Frea can be reached from all of them, so you cannot get stuck.
-- A reset tile by each entrance puts that hall's machines back to the start. It is there for convenience; the sheets do not show it.
-- Positions survive battles, menus, saving and reloading.
+`yard safe <hall>` follows everything you can still do, also after the way out is open. In all four halls the count of trapped positions is 0:
 
-## Design A: four halls (recommended)
+- from the way in;
+- coming back in through the far door, when the machines are at their first positions and you are on the far side;
+- with each Trainer standing wherever they may have walked up to you. This is why Trainers see only 1 to 3 steps (the `sight` lines): at 4 steps, some in halls 2 and 3 could block the only way.
+
+Run it again after changing a layout, a rule or a Trainer.
+
+## Terminal, lift and progress
+
+- A terminal by each way in resets that hall. In halls 2 to 4 its lift goes to the entrance; in hall 1 it goes to the furthest hall you have reached (`VAR_INKA_GYM_HALL`).
+- Machine positions survive battles, menus, saving and loading. Leaving a hall, or going through a door, puts them back.
+- After the battle Frea offers the lift down.
+
+## Design A: four halls (built)
 
 Four halls, each its own map, joined by curtained doorways. You get through one to reach the next.
 
@@ -34,7 +44,7 @@ Four halls, each its own map, joined by curtained doorways. You get through one 
 
 - In all: 56 presses, 6 rides, 466 steps. Every machine is needed for the shortest way.
 - Cold Storage takes about 62 inputs to reach its boss, with two kinds of machine.
-- Leaving a hall resets its machines. Finished halls should stay finished: one saved variable, and a lift by the entrance to the furthest hall reached. Neither is on the sheets.
+- Belts here only carry containers: no belt can be walked on in these four halls.
 - Trainers: one in hall 1 (level 1), two in hall 2 (level 2 and level 1), two in hall 3 (level 1 and level 3), two in hall 4 (floor). All stand beside the route.
 
 ## Design B: the cold shaft
@@ -55,31 +65,28 @@ One puzzle over three floors of 13 x 17. Doors join the floors, and cranes carry
 - Tile budget for the Gym's own tileset: 305 of 512 tiles, 239 of 512 metatiles, and the seven Cold Storage palettes. No new palette.
 - Frea uses her own sprite, which is already on `dev`.
 
-## New C code
+## Code
 
-1. `src/inka_gym.c`, about 450 lines, plus `yard.h`, the rules. The solver uses the same `yard.h`, so the puzzle that was proved is the one that runs.
-2. Four small hooks: walking collision, player height, the ground type under the player, and stepping on a platform.
-3. Crane, hook and moving loads are sprites. Containers at rest are map tiles, so they do not use up the limit of 16 people and objects.
-4. When you press and the load is out of view, the camera goes to it, shows the move and comes back.
-5. Still to write: door warps, the lift, reset tiles, final sounds, and the Gym's trainers, scripts and text.
+1. `src/inka_gym.c` is the engine and `include/inka_yard.h` the rules. The solver includes the same header, so the puzzle that is proved is the one that runs.
+2. Hooks: walking collision, sight and path collision, height, and the ground under the player in `src/event_object_movement.c`; stepping on a platform in `src/field_control_avatar.c`.
+3. Cranes and moving loads are sprites. Containers at rest are map tiles.
+4. If the load is out of view, the camera goes to it, shows the move and comes back.
+5. All scripts and text are in `data/maps/InkaCity_Gym/scripts.pory`; halls 2 to 4 only point to it.
 
-## Tested in the emulator (a throwaway copy of the game)
+## Tested in the emulator with `play.py` (2026-12-16)
 
-- All four halls of design A, played from the entrance to the end by `replay.py`. The machines matched the solver after every press and ride.
-- That covers: cranes swinging, turning, raising and lowering, stacked containers, ladders up to level 3, sliding on ice, platform rides and arrow turns, the belt moving a container, and the camera going to a load and back.
-- In an earlier test yard: machines keep their positions after a trainer battle and after saving, resetting and reloading. They go back to the start after leaving the map.
-- Faults found and fixed: a second player figure after reloading, and a front wall you could walk along.
+After every action the machines are compared with the solver and every cell of the map with the sheets' drawing.
 
-## Not tested
+- `route`: the shortest way through all four halls, door to door, up to Frea.
+- `full`: all seven Trainers see you, walk over and battle; then Frea, the Badge and her lift.
+- `extras`: doors both ways, reset, the lift both ways, out to the city and back, saving in mid-hall, loading and finishing.
+- `wander`: 56 presses at random controls in all four halls, 12 of them blocked. The way out stayed open after each.
 
-- The trainers in these halls: they only stood there during the replays.
-- The belt carrying the player.
-- Doors between halls, reset tiles and the lift (not written yet).
-- Wrong turns in the real game: the solver checks every position, but the replays follow only the shortest way.
-- How hard it feels to a person.
+Not tested: losing a battle in the Gym, how it sounds, real hardware, and balance (battles in the tests are fixed so that you win).
 
 ## Files
 
-- `yard.h` rules, `yard.cpp` solver, `search.cpp` layout search
-- `art.py`, `crane.py`, `paint.py`, `sheets.py` drawing; `halls.py` places the trainers
-- `prototype/` the engine test, `install_proto.py` (writes to a copy you name, never to this repo) and `replay.py` (plays a whole solution)
+- `install.py` writes the tileset, layouts, sprites and `src/data/inka_gym.h`. With `--maps` it also writes the four `map.json` files: not after editing them in Porymap.
+- `yard.cpp` solver (`clang++ -O2 -std=c++17 -o yard yard.cpp`), `search.cpp` layout search, `halls.py` places the Trainers
+- `art.py`, `crane.py`, `paint.py`, `sheets.py` drawing
+- `play.py` emulator tests, `gif.sh` makes a GIF from `play.py film2`
