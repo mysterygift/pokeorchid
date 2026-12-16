@@ -139,6 +139,9 @@ const u16 gMetatileAttributes_PinestampCottage[] = INCBIN_U16("data/tilesets/sec
 const u16 gMetatiles_PinestampAllotments[] = INCBIN_U16("data/tilesets/secondary/pinestamp_allotments/metatiles.bin");
 const u16 gMetatileAttributes_PinestampAllotments[] = INCBIN_U16("data/tilesets/secondary/pinestamp_allotments/metatile_attributes.bin");
 
+const u16 gMetatiles_PinestampTerraces[] = INCBIN_U16("data/tilesets/secondary/pinestamp_terraces/metatiles.bin");
+const u16 gMetatileAttributes_PinestampTerraces[] = INCBIN_U16("data/tilesets/secondary/pinestamp_terraces/metatile_attributes.bin");
+
 const u16 gMetatiles_ChanguCargo[] = INCBIN_U16("data/tilesets/secondary/changu_cargo/metatiles.bin");
 const u16 gMetatileAttributes_ChanguCargo[] = INCBIN_U16("data/tilesets/secondary/changu_cargo/metatile_attributes.bin");
 

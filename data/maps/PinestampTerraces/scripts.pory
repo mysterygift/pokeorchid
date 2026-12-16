@@ -1,0 +1,161 @@
+// The rice terraces, up the farm's north path (docs/orchid/pinestamp_allotments.md, phase 5b).
+// The rules are in src/allotment.c, the numbers in src/data/allotment.h and the map in dev_scripts/pinestamp_allotments/install_terraces.py.
+// FLAG_TEMP_11 hides Uncle Seng, once there's nothing left to rebuild.
+
+mapscripts PinestampTerraces_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(Allotment_PlaceTerraceObjects)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(Allotment_DrawTerraces)
+    }
+}
+
+// ---- Uncle Seng ----
+
+script PinestampTerraces_EventScript_Seng {
+    lock
+    faceplayer
+    callnative(Allotment_GetTerraces)
+    if (var(VAR_RESULT) == ALLOTMENT_TERRACE_COUNT) {
+        msgbox(format("Listen to that. Water, all the way down.\pI might sit here a while."))
+        release
+        end
+    }
+    copyvar(VAR_0x8006, VAR_RESULT) // the first one's free, so there's no money box to put away
+    if (var(VAR_0x8006) == 0) {
+        msgbox(format("Well. Here they are. It's worse than I thought, and better than I feared.\pThe walls are down and the weeds are up. But the spring's still running, see? Right along under the cliff."))
+        msgbox(format("We'd start at the bottom and work up, one terrace at a time.\pThe first one's on me. My mother's was the bottom one. Shall we?"), MSGBOX_YESNO)
+    } else {
+        showmoneybox(17, 0)
+        if (var(VAR_0x8006) == 1) {
+            msgbox(format("One terrace up, three to go. Rebuild the next one for ¥{STR_VAR_3}?"), MSGBOX_YESNO)
+        } elif (var(VAR_0x8006) == 2) {
+            msgbox(format("Halfway up the hill! Rebuild the third one for ¥{STR_VAR_3}?"), MSGBOX_YESNO)
+        } else {
+            msgbox(format("Just the top one left, right under the spring. Rebuild it for ¥{STR_VAR_3}?"), MSGBOX_YESNO)
+        }
+    }
+    if (var(VAR_RESULT) == NO) {
+        if (var(VAR_0x8006) != 0) {
+            hidemoneybox
+        }
+        msgbox(format("No hurry. They've waited this long."))
+        release
+        end
+    }
+    callnative(Allotment_BuyTerrace)
+    if (var(VAR_RESULT) == ALLOTMENT_BUY_NO_MONEY) {
+        hidemoneybox
+        msgbox(format("Ah, you're a bit short. Clay's cheap, but a digger isn't."))
+        release
+        end
+    }
+    if (var(VAR_0x8006) != 0) {
+        updatemoneybox
+        playse(SE_SHOP)
+    }
+    msgbox(format("Right! Mind your feet."))
+    closemessage
+    if (var(VAR_0x8006) != 0) {
+        hidemoneybox
+    }
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_M_VITAL_THROW2)
+    callnative(Allotment_RedrawFarm)
+    delay(40)
+    playse(SE_M_WATERFALL)
+    delay(40)
+    fadescreen(FADE_FROM_BLACK)
+    callnative(Allotment_GetTerraces)
+    switch (var(VAR_RESULT)) {
+        case 1:
+            msgbox(format("Would you look at that! It's holding water.\pMy mother would've had it planted by now."))
+            call(PinestampTerraces_EventScript_HowRiceWorks)
+        case 2:
+            msgbox(format("Two! It's starting to look like a hillside again."))
+        case 3:
+            msgbox(format("Three! You can hardly see where the walls came down."))
+        default:
+            msgbox(format("That's it. That's all four, and the spring running down every one of them.\pI was seven the last time I saw that."))
+            msgbox(format("Go up to the top step and have a look at where the water comes from.\pI'll be down at the allotments if you want me. With my tea."))
+    }
+    release
+    end
+}
+
+script PinestampTerraces_EventScript_HowRiceWorks {
+    msgbox(format("Rice is easy, once there's a wall to keep the water in. Step off the stair and wade along the middle.\pYou plant a whole strip at once, and you cut it all at once. There's one each side of the stair."))
+    msgbox(format("It takes about sixteen hours, and you never have to water it. It's standing in the stuff!\pI've seed rice enough for the whole hill, so don't go buying any."))
+    msgbox(format("The kueh seller's always after rice, and so is the greengrocer.\pPut it through the hand mill in the barn and you've got rice flour, too."))
+    return
+}
+
+// ---- The paddies ----
+
+script PinestampTerraces_EventScript_Paddy {
+    lockall
+    callnative(Allotment_CheckPaddy)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_PADDY_BARE:
+            msgbox(format("The paddy's full of water. Plant the whole strip?"), MSGBOX_YESNO)
+            call(PinestampTerraces_EventScript_Plant)
+        case ALLOTMENT_PADDY_SEEDLINGS:
+            msgbox("Rice seedlings, in neat rows.\nReady to cut in about {STR_VAR_1} hours.")
+        case ALLOTMENT_PADDY_YOUNG:
+            if (var(VAR_0x8005) <= 1) {
+                msgbox("The rice is nearly up to your waist.\nReady to cut within the hour.")
+            } else {
+                msgbox("The rice is coming up thick and green.\nReady to cut in about {STR_VAR_1} hours.")
+            }
+        case ALLOTMENT_PADDY_RIPE:
+            callnative(Allotment_CutPaddyHere)
+            playse(SE_SUCCESS)
+            msgbox("{PLAYER} cut {STR_VAR_1} bundles of rice!\nThey went into the farm store.")
+            msgbox(format("Plant the strip again?"), MSGBOX_YESNO)
+            call(PinestampTerraces_EventScript_Plant)
+        default:
+            msgbox("The rice is ready to cut. But the farm\nstore hasn't room for a whole strip.")
+    }
+    closemessage
+    releaseall
+    end
+}
+
+// After a yes or no
+script(local) PinestampTerraces_EventScript_Plant {
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    callnative(Allotment_PlantPaddyHere)
+    playse(SE_M_WATERFALL)
+    msgbox("{PLAYER} planted a strip of rice!\nIt'll be ready in about 16 hours.")
+    return
+}
+
+// ---- What else there is ----
+
+script PinestampTerraces_EventScript_Ruins {
+    msgbox(format("The wall's come down, and the weeds have had it ever since.\pIt used to be a rice terrace."), MSGBOX_SIGN)
+}
+
+script PinestampTerraces_EventScript_Aquifer {
+    msgbox("There's a dark band in the rock, and\nwater runs out of it all the way along.\pIt's cold, and it never stops.", MSGBOX_SIGN)
+}
+
+script PinestampTerraces_EventScript_Marker {
+    lockall
+    callnative(Allotment_GetTerraces)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("“Pinestamp Rice Terraces”\pSomebody has added “(1 to 4, from the bottom)” in pencil."))
+    } else {
+        msgbox(format("“Pinestamp Rice Terraces: {PLAYER}”"))
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script PinestampTerraces_EventScript_Scarecrow {
+    msgbox(format("A scarecrow. It's looking at the rice, and the rice is fine."), MSGBOX_SIGN)
+}

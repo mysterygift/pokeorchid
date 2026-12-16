@@ -23,6 +23,7 @@
 #include "constants/allotment.h"
 #include "constants/decorations.h"
 #include "constants/items.h"
+#include "constants/layouts.h"
 #include "constants/map_groups.h"
 #include "constants/metatile_labels.h"
 #include "constants/moves.h"
@@ -40,8 +41,10 @@ static struct Allotment *StartFarm(void)
 TEST("Allotment: a plot takes four bytes of the save")
 {
     EXPECT_EQ(sizeof(struct AllotmentPlot), 4);
+    EXPECT_EQ(sizeof(struct AllotmentPaddy), 2);
     EXPECT_EQ(sizeof(struct Allotment), 4 + 4 * ALLOTMENT_PLOT_COUNT + ALLOTMENT_GOOD_CAPACITY * 2 + ALLOTMENT_SEED_CAPACITY + 8 + 4 * ALLOTMENT_JOB_COUNT + 8
-                                        + ALLOTMENT_RESIDENT_COUNT + 8 + 4 * ALLOTMENT_ORDER_COUNT + 4 + 3 * ALLOTMENT_STALL_COUNT + 8);
+                                        + ALLOTMENT_RESIDENT_COUNT + 8 + 4 * ALLOTMENT_ORDER_COUNT + 4 + 3 * ALLOTMENT_STALL_COUNT + 8
+                                        + 4 + 2 * ALLOTMENT_PADDY_COUNT);
 }
 
 TEST("Allotment: Uncle Seng starts the player off with one bed's worth of seeds")
@@ -285,11 +288,12 @@ TEST("Allotment: one crop is in demand and a different one in a glut, the same a
 
 static u32 GetFullPrice(u32 good)
 {
-    static const u8 sPrices[ALLOTMENT_CROP_COUNT] =
+    static const u8 sPrices[ALLOTMENT_GOOD_COUNT] =
     {
         [ALLOTMENT_GOOD_CARROTS] = 40, [ALLOTMENT_GOOD_PAK_CHOI] = 30, [ALLOTMENT_GOOD_CABBAGES] = 110,
         [ALLOTMENT_GOOD_PUMPKINS] = 240, [ALLOTMENT_GOOD_STRAWBERRIES] = 65, [ALLOTMENT_GOOD_WHEAT] = 35,
         [ALLOTMENT_GOOD_SWEETCORN] = 110, [ALLOTMENT_GOOD_TOMATOES] = 70, [ALLOTMENT_GOOD_AUBERGINES] = 110,
+        [ALLOTMENT_GOOD_RICE] = 40,
     };
     return sPrices[good];
 }
@@ -943,6 +947,8 @@ TEST("Allotment: orders can always be filled in time, and nobody asks for the sa
         // crops, then the work table's things, and cooking only with the recipes and a kitchen
         if (round == 200)
             Allotment_DebugRecipes();
+        if (round == 220)
+            farm->terraces = 1; // nor anything with rice in it
         if (round == 250)
             farm->stakes[ALLOTMENT_STALL_KUEH] = ALLOTMENT_STAKE_PARTNER;
         memset(farm->orders, 0, sizeof(farm->orders));
@@ -957,7 +963,7 @@ TEST("Allotment: orders can always be filled in time, and nobody asks for the sa
             if (round < 100)
                 EXPECT(order->good < ALLOTMENT_CROP_COUNT);
             if (round < 250)
-                EXPECT(order->good <= ALLOTMENT_GOOD_BASKET);
+                EXPECT(order->good <= ALLOTMENT_GOOD_BASKET || (round >= 220 && order->good == ALLOTMENT_GOOD_RICE));
             EXPECT(order->count >= 1 && order->count <= 10);
             EXPECT(order->daysLeft >= 3 && order->daysLeft <= 6); // so a weekday's name can't mean next week's
             EXPECT(order->resident < ALLOTMENT_RESIDENT_COUNT);
@@ -970,7 +976,7 @@ TEST("Allotment: orders can always be filled in time, and nobody asks for the sa
             }
         }
     }
-    EXPECT_EQ(seen, ((1 << ALLOTMENT_GOOD_COUNT) - 2) & ~(1 << ALLOTMENT_GOOD_STRAW) & ~(1 << ALLOTMENT_GOOD_FLOUR));
+    EXPECT_EQ(seen, ((1 << ALLOTMENT_GOOD_COUNT) - 2) & ~(1 << ALLOTMENT_GOOD_STRAW) & ~(1 << ALLOTMENT_GOOD_FLOUR) & ~(1 << ALLOTMENT_GOOD_RICE_FLOUR));
     EXPECT_EQ(people, (1 << ALLOTMENT_RESIDENT_COUNT) - 1);
 }
 
@@ -1122,6 +1128,10 @@ TEST("Allotment: Uncle Seng's report on the phone fits, whatever's going on")
     PARAMETRIZE { state = 1; } // dry
     PARAMETRIZE { state = 2; } // coming along
     PARAMETRIZE { state = 3; } // ripe, a full store and an order
+    PARAMETRIZE { state = 4; } // and rice on the terraces, growing
+    PARAMETRIZE { state = 5; } // nearly ripe
+    PARAMETRIZE { state = 6; } // one strip ripe
+    PARAMETRIZE { state = 7; } // all of it, and the longest of everything else
 
     farm = StartFarm();
     if (state != 0)
@@ -1134,7 +1144,14 @@ TEST("Allotment: Uncle Seng's report on the phone fits, whatever's going on")
         for (i = 0; i < ALLOTMENT_PLOTS_PER_BED; i++)
             Allotment_Water(i);
     }
-    if (state == 3)
+    if (state >= 4)
+    {
+        farm->terraces = ALLOTMENT_TERRACE_COUNT;
+        for (i = 0; i < (state == 6 ? 1 : ALLOTMENT_PADDY_COUNT); i++)
+            EXPECT(Allotment_PlantPaddy(i));
+        Allotment_TimeUpdate(state == 4 ? 60 : state == 5 ? 15 * 60 + 30 : 16 * 60);
+    }
+    if (state == 3 || state == 7)
     {
         Allotment_TimeUpdate(24 * 60);
         Allotment_AddGoods(ALLOTMENT_GOOD_STRAWBERRIES, 30);
@@ -1462,6 +1479,8 @@ TEST("Allotment: everything cooked is worth at least half as much again as what 
         {ALLOTMENT_GOOD_STRAWBERRY_JAM, {ALLOTMENT_GOOD_STRAWBERRIES, ALLOTMENT_GOOD_STRAWBERRIES, ALLOTMENT_GOOD_STRAWBERRIES}, 350},
         {ALLOTMENT_GOOD_CORN_KUEH,      {ALLOTMENT_GOOD_SWEETCORN, ALLOTMENT_GOOD_SWEETCORN, ALLOTMENT_GOOD_FLOUR}, 500},
         {ALLOTMENT_GOOD_SAMBAL,         {ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_GOOD_AUBERGINES, ALLOTMENT_GOOD_TOMATOES}, 520},
+        {ALLOTMENT_GOOD_RICE_DUMPLINGS, {ALLOTMENT_GOOD_RICE, ALLOTMENT_GOOD_RICE, ALLOTMENT_GOOD_PAK_CHOI}, 200},
+        {ALLOTMENT_GOOD_PUMPKIN_KUEH,   {ALLOTMENT_GOOD_PUMPKINS, ALLOTMENT_GOOD_RICE_FLOUR}, 560},
     };
     u32 i, j, cost;
 
@@ -1469,7 +1488,7 @@ TEST("Allotment: everything cooked is worth at least half as much again as what 
     for (i = 0; i < ARRAY_COUNT(sCases); i++)
     {
         for (cost = 0, j = 0; j < 3 && sCases[i].from[j] != ALLOTMENT_GOOD_NONE; j++)
-            cost += (sCases[i].from[j] == ALLOTMENT_GOOD_FLOUR) ? 60 : GetFullPrice(sCases[i].from[j]);
+            cost += (sCases[i].from[j] == ALLOTMENT_GOOD_FLOUR) ? 60 : (sCases[i].from[j] == ALLOTMENT_GOOD_RICE_FLOUR) ? 70 : GetFullPrice(sCases[i].from[j]);
         EXPECT_EQ(Allotment_GetStallPrice(sCases[i].made, ALLOTMENT_BUYER_MERCHANT, 0), sCases[i].price / 2);
         EXPECT(sCases[i].price * 2 >= cost * 3);
         EXPECT(sCases[i].price <= cost * 2);
@@ -1620,8 +1639,8 @@ TEST("Allotment: each stall teaches a partner its recipes, and a co-owner its be
     {
         [ALLOTMENT_STALL_BAKERY]      = {{ALLOTMENT_RECIPE_BREAD, ALLOTMENT_RECIPE_KAYA_TOAST}, ALLOTMENT_RECIPE_PUMPKIN_TART},
         [ALLOTMENT_STALL_HONEY]       = {{ALLOTMENT_RECIPE_BERRY_JAM}, ALLOTMENT_RECIPE_STRAWBERRY_JAM},
-        [ALLOTMENT_STALL_KUEH]        = {{ALLOTMENT_RECIPE_CORN_KUEH}},
-        [ALLOTMENT_STALL_GREENGROCER] = {{ALLOTMENT_RECIPE_SAMBAL}},
+        [ALLOTMENT_STALL_KUEH]        = {{ALLOTMENT_RECIPE_CORN_KUEH}, ALLOTMENT_RECIPE_PUMPKIN_KUEH},
+        [ALLOTMENT_STALL_GREENGROCER] = {{ALLOTMENT_RECIPE_SAMBAL}, ALLOTMENT_RECIPE_RICE_DUMPLINGS},
     };
     u32 stall, i;
     struct Allotment *farm = StartFarm();
@@ -1638,6 +1657,7 @@ TEST("Allotment: each stall teaches a partner its recipes, and a co-owner its be
             EXPECT_EQ(Allotment_LearnFrom(stall), sCases[stall].best);
         EXPECT_EQ(Allotment_LearnFrom(stall), ALLOTMENT_RECIPE_NONE);
     }
+    farm->terraces = 1; // rice flour only needs rice
     for (i = 1; i < ALLOTMENT_RECIPE_COUNT; i++)
         EXPECT(Allotment_KnowsRecipe(i)); // so there's somebody to teach every one of them
 }
@@ -2737,6 +2757,315 @@ static struct Allotment *ReopenCasino(void)
     Allotment_BeatTycoon();
     farm->casino = JURAN_CASINO_REOPENED;
     return farm;
+}
+
+// ---------------------------------------------------------------- the rice terraces
+
+static struct Allotment *OpenTerraces(u32 terraces)
+{
+    struct Allotment *farm = StartFarm();
+
+    Allotment_ClearLand(ALLOTMENT_LAND_BRUSH);
+    Allotment_ClearLand(ALLOTMENT_LAND_ROCKFALL);
+    farm->terraces = terraces;
+    return farm;
+}
+
+TEST("Allotment: the north path opens when the eighth person reaches four hearts, and the road's clear to stand on")
+{
+    u32 resident;
+    struct Allotment *farm = StartFarm();
+
+    for (resident = 0; resident < ALLOTMENT_RESIDENT_COUNT; resident++)
+    {
+        EXPECT_EQ(Allotment_GetNorthPath(), ALLOTMENT_PATH_SHUT);
+        farm->friendship[resident] = ALLOTMENT_FRIENDSHIP_MAX * 4 / ALLOTMENT_HEART_COUNT - 1;
+        EXPECT_EQ(Allotment_GetNorthPath(), ALLOTMENT_PATH_SHUT);
+        farm->friendship[resident]++;
+    }
+    EXPECT_EQ(Allotment_GetNorthPath(), ALLOTMENT_PATH_SHUT);
+    Allotment_ClearLand(ALLOTMENT_LAND_BRUSH);
+    EXPECT_EQ(Allotment_GetNorthPath(), ALLOTMENT_PATH_READY);
+    EXPECT_EQ(Allotment_RebuildTerrace(), ALLOTMENT_BUY_NO_ROOM);
+    Allotment_ClearLand(ALLOTMENT_LAND_ROCKFALL);
+    EXPECT_EQ(Allotment_GetNorthPath(), ALLOTMENT_PATH_OPEN);
+    farm->friendship[0] = 0; // and it stays open
+    EXPECT_EQ(Allotment_GetNorthPath(), ALLOTMENT_PATH_OPEN);
+}
+
+TEST("Allotment: the next piece of land is the rockfall after the rest, and then nothing")
+{
+    u32 land;
+
+    StartFarm();
+    for (land = 1; land < ALLOTMENT_LAND_COUNT; land++)
+    {
+        Allotment_GetNextLand();
+        EXPECT_EQ(gSpecialVar_Result, land);
+        Allotment_ClearLand(land);
+    }
+    Allotment_GetNextLand();
+    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_LAND_COUNT);
+}
+
+TEST("Allotment: the first terrace is free and the other three cost ¥4,000 each")
+{
+    struct Allotment *farm = OpenTerraces(0);
+
+    SetMoney(&gSaveBlock1Ptr->money, 0);
+    EXPECT_EQ(Allotment_GetTerracePrice(), 0);
+    EXPECT(!Allotment_HasPaddy(0));
+    EXPECT(!Allotment_PlantPaddy(0));
+    EXPECT_EQ(Allotment_RebuildTerrace(), ALLOTMENT_BUY_DONE);
+    EXPECT(Allotment_HasPaddy(0) && Allotment_HasPaddy(1) && !Allotment_HasPaddy(2));
+    EXPECT_EQ(Allotment_RebuildTerrace(), ALLOTMENT_BUY_NO_MONEY);
+    SetMoney(&gSaveBlock1Ptr->money, 12500);
+    EXPECT_EQ(Allotment_RebuildTerrace(), ALLOTMENT_BUY_DONE);
+    EXPECT_EQ(Allotment_RebuildTerrace(), ALLOTMENT_BUY_DONE);
+    EXPECT_EQ(Allotment_RebuildTerrace(), ALLOTMENT_BUY_DONE);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 500);
+    EXPECT_EQ(farm->terraces, ALLOTMENT_TERRACE_COUNT);
+    SetMoney(&gSaveBlock1Ptr->money, 50000);
+    EXPECT_EQ(Allotment_RebuildTerrace(), ALLOTMENT_BUY_NO_ROOM);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 50000);
+}
+
+TEST("Allotment: a strip of rice takes 16 hours, however they go by, and gives 16")
+{
+    u32 step = 0, total = 16 * 60;
+    struct Allotment *farm;
+
+    PARAMETRIZE { step = 1; }
+    PARAMETRIZE { step = 7; }
+    PARAMETRIZE { step = 959; }
+    farm = OpenTerraces(1);
+    EXPECT(Allotment_PlantPaddy(1));
+    EXPECT(!Allotment_PlantPaddy(1));
+    EXPECT_EQ(Allotment_GetPaddyStage(0), ALLOTMENT_PADDY_BARE);
+    EXPECT_EQ(Allotment_GetPaddyStage(1), ALLOTMENT_PADDY_SEEDLINGS);
+    for (; total > 1; total -= min(step, total - 1))
+    {
+        EXPECT_EQ(Allotment_GetPaddyStage(1), total > 8 * 60 ? ALLOTMENT_PADDY_SEEDLINGS : ALLOTMENT_PADDY_YOUNG);
+        EXPECT_EQ(Allotment_CutPaddy(1), 0);
+        Allotment_TimeUpdate(min(step, total - 1));
+    }
+    EXPECT_EQ(Allotment_GetPaddyStage(1), ALLOTMENT_PADDY_YOUNG);
+    Allotment_TimeUpdate(1);
+    EXPECT_EQ(Allotment_GetPaddyStage(1), ALLOTMENT_PADDY_RIPE);
+    Allotment_TimeUpdate(365 * 24 * 60);
+    EXPECT_EQ(Allotment_GetPaddyStage(1), ALLOTMENT_PADDY_RIPE);
+    EXPECT_EQ(Allotment_CutPaddy(1), 16);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE], 16);
+    EXPECT_EQ(Allotment_GetPaddyStage(1), ALLOTMENT_PADDY_BARE);
+    EXPECT_EQ(Allotment_CutPaddy(1), 0);
+    EXPECT(Allotment_PlantPaddy(1));
+}
+
+TEST("Allotment: rice that won't fit in the store stays in the paddy, and the barn holds all eight strips but two")
+{
+    u32 paddy, cut = 0;
+    struct Allotment *farm = OpenTerraces(ALLOTMENT_TERRACE_COUNT);
+
+    for (paddy = 0; paddy < ALLOTMENT_PADDY_COUNT; paddy++)
+        EXPECT(Allotment_PlantPaddy(paddy));
+    Allotment_TimeUpdate(16 * 60);
+    EXPECT_EQ(Allotment_CutPaddy(0), 16);
+    EXPECT_EQ(Allotment_CutPaddy(1), 0); // 32 is over the 30 there's room for
+    EXPECT_EQ(Allotment_GetPaddyStage(1), ALLOTMENT_PADDY_RIPE);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE], 16);
+    Allotment_Build(ALLOTMENT_UPGRADE_BARN);
+    for (paddy = 1; paddy < ALLOTMENT_PADDY_COUNT; paddy++)
+        cut += (Allotment_CutPaddy(paddy) != 0);
+    EXPECT_EQ(cut, 5);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE], 96);
+}
+
+TEST("Allotment: every rice block on the terraces belongs to a strip that's been rebuilt, and each strip has some")
+{
+    u32 built = 0, strips = 0, paddy, metatile;
+    s32 x, y;
+    const struct MapLayout *layout;
+
+    for (x = 0; x <= ALLOTMENT_TERRACE_COUNT; x++)
+        PARAMETRIZE { built = x; }
+    OpenTerraces(built);
+    layout = GetMapLayout(LAYOUT_PINESTAMP_TERRACES + built);
+    for (y = 0; y < layout->height; y++)
+    {
+        for (x = 0; x < layout->width; x++)
+        {
+            metatile = layout->map[x + y * layout->width] & MAPGRID_METATILE_ID_MASK;
+            paddy = Allotment_GetPaddyAt(x + MAP_OFFSET, y + MAP_OFFSET);
+            if (metatile < METATILE_PinestampTerraces_Paddies || metatile >= METATILE_PinestampTerraces_PaddiesEnd)
+                continue;
+            EXPECT_EQ((metatile - METATILE_PinestampTerraces_Paddies) % 4, 0); // all bare in the layout
+            EXPECT(Allotment_HasPaddy(paddy));
+            EXPECT_EQ(paddy % 2, x > 25);
+            strips |= 1 << paddy;
+        }
+    }
+    EXPECT_EQ(strips, (1 << (built * 2)) - 1);
+}
+
+TEST("Allotment: the path at the top of the farm meets the one at the bottom of the terraces")
+{
+    const struct MapLayout *farm = GetMapLayout(LAYOUT_PINESTAMP_ALLOTMENTS_CLEARED), *terraces = GetMapLayout(LAYOUT_PINESTAMP_TERRACES);
+    s32 x;
+    u32 i;
+
+    for (x = 10; x < 40; x++)
+        EXPECT_EQ((farm->map[x] & MAPGRID_COLLISION_MASK) == 0, (terraces->map[x + (terraces->height - 1) * terraces->width] & MAPGRID_COLLISION_MASK) == 0);
+    for (i = 1; i <= ALLOTMENT_TERRACE_COUNT; i++) // and the farm only ever shows the first layout's
+    {
+        const struct MapLayout *other = GetMapLayout(LAYOUT_PINESTAMP_TERRACES + i);
+
+        EXPECT_EQ(memcmp(&terraces->map[(terraces->height - MAP_OFFSET) * terraces->width], &other->map[(other->height - MAP_OFFSET) * other->width], MAP_OFFSET * other->width * 2), 0);
+    }
+}
+
+TEST("Allotment: rice has no part in the market's whims, the seeds or the tycoon's contract")
+{
+    u32 day, wanted, glut;
+    struct Allotment *farm = OpenTerraces(1);
+
+    for (day = 0; day < 200; day++)
+    {
+        Allotment_GetDemand(day, &wanted, &glut);
+        EXPECT(wanted < ALLOTMENT_CROP_COUNT && glut < ALLOTMENT_CROP_COUNT);
+    }
+    farm->goods[ALLOTMENT_GOOD_RICE] = 20;
+    farm->act = ALLOTMENT_ACT_UNDERCUT;
+    farm->contract = ALLOTMENT_CONTRACT_SIGNED;
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_RICE, ALLOTMENT_BUYER_TYCOON, 20), 0);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE], 20);
+    farm->contract = ALLOTMENT_CONTRACT_REFUSED;
+    farm->grip = 20;
+    EXPECT(Allotment_Sell(ALLOTMENT_GOOD_RICE, ALLOTMENT_BUYER_GREENGROCER, 9) != 0); // but sales to the stalls hurt him like any other
+    EXPECT_EQ(farm->grip, 17);
+}
+
+TEST("Allotment: who buys rice and what's made of it, and at what price")
+{
+    static const struct { u8 good, buyer; u16 price; } sCases[] =
+    {
+        {ALLOTMENT_GOOD_RICE,           ALLOTMENT_BUYER_GREENGROCER, 40},
+        {ALLOTMENT_GOOD_RICE,           ALLOTMENT_BUYER_KUEH,        44},
+        {ALLOTMENT_GOOD_RICE,           ALLOTMENT_BUYER_MERCHANT,    20},
+        {ALLOTMENT_GOOD_RICE,           ALLOTMENT_BUYER_KITCHEN,     50},
+        {ALLOTMENT_GOOD_RICE,           ALLOTMENT_BUYER_FLORIST,     0},
+        {ALLOTMENT_GOOD_RICE_FLOUR,     ALLOTMENT_BUYER_KUEH,        77},
+        {ALLOTMENT_GOOD_RICE_FLOUR,     ALLOTMENT_BUYER_BAKER,       0},
+        {ALLOTMENT_GOOD_RICE_DUMPLINGS, ALLOTMENT_BUYER_GREENGROCER, 200},
+        {ALLOTMENT_GOOD_RICE_DUMPLINGS, ALLOTMENT_BUYER_KITCHEN,     250},
+        {ALLOTMENT_GOOD_PUMPKIN_KUEH,   ALLOTMENT_BUYER_KUEH,        616},
+        {ALLOTMENT_GOOD_PUMPKIN_KUEH,   ALLOTMENT_BUYER_KITCHEN,     700},
+    };
+    u32 i;
+    struct Allotment *farm = OpenTerraces(1);
+
+    farm->casino = JURAN_CASINO_REOPENED;
+    for (i = 0; i < ARRAY_COUNT(sCases); i++)
+    {
+        farm->goods[sCases[i].good] = 1;
+        farm->kitchenSold = 0;
+        EXPECT_EQ(Allotment_Sell(sCases[i].good, sCases[i].buyer, 1), sCases[i].price);
+    }
+}
+
+TEST("Allotment: nobody orders rice, or anything made of it, before there's a terrace to grow it on")
+{
+    u32 i, terraces = 0, seen = 0;
+    struct Allotment *farm;
+
+    PARAMETRIZE { terraces = 0; }
+    PARAMETRIZE { terraces = 1; }
+    farm = OpenTerraces(terraces);
+    farm->lessonsDone = 0xFF;
+    for (i = 0; i < 400; i++)
+    {
+        farm->orders[0] = (struct AllotmentOrder){0};
+        Allotment_PostOrder();
+        EXPECT(farm->orders[0].good != ALLOTMENT_GOOD_RICE_FLOUR && farm->orders[0].good != ALLOTMENT_GOOD_PUMPKIN_KUEH);
+        seen += (farm->orders[0].good == ALLOTMENT_GOOD_RICE);
+        if (farm->orders[0].good == ALLOTMENT_GOOD_RICE)
+            EXPECT(farm->orders[0].count >= 4 && farm->orders[0].count <= 8);
+    }
+    EXPECT_EQ(seen != 0, terraces != 0);
+}
+
+TEST("Allotment: rice counts as a crop when it's a gift or compost, and what's made of it as something made")
+{
+    struct Allotment *farm = OpenTerraces(1);
+
+    farm->goods[ALLOTMENT_GOOD_RICE] = 5;
+    farm->goods[ALLOTMENT_GOOD_RICE_DUMPLINGS] = 5;
+    EXPECT_EQ(Allotment_Give(ALLOTMENT_RESIDENT_SENG, ALLOTMENT_GOOD_RICE), ALLOTMENT_GIFT_CROP);
+    EXPECT_EQ(farm->friendship[ALLOTMENT_RESIDENT_SENG], 3);
+    EXPECT_EQ(Allotment_Give(ALLOTMENT_RESIDENT_BAKER, ALLOTMENT_GOOD_RICE_DUMPLINGS), ALLOTMENT_GIFT_MADE);
+    EXPECT_EQ(farm->friendship[ALLOTMENT_RESIDENT_BAKER], 5);
+    EXPECT_EQ(Allotment_MakeCompost(ALLOTMENT_GOOD_RICE, 4), 2);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE], 0);
+}
+
+TEST("Allotment: rice is ground in the hand mill, then cooked with a pumpkin, and worth more each time")
+{
+    struct Allotment *farm = OpenTerraces(0);
+
+    Allotment_Build(ALLOTMENT_UPGRADE_BARN);
+    farm->stakes[ALLOTMENT_STALL_KUEH] = ALLOTMENT_STAKE_CO_OWNER;
+    farm->goods[ALLOTMENT_GOOD_RICE] = 4;
+    farm->goods[ALLOTMENT_GOOD_PUMPKINS] = 1;
+    farm->goods[ALLOTMENT_GOOD_PAK_CHOI] = 1;
+    EXPECT(!Allotment_KnowsRecipe(ALLOTMENT_RECIPE_RICE_FLOUR));
+    farm->terraces = 1;
+    EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_RICE_FLOUR, 2));
+    Allotment_TimeUpdate(30);
+    Allotment_CollectJob();
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE_FLOUR], 2);
+    EXPECT(!Allotment_StartJob(ALLOTMENT_RECIPE_PUMPKIN_KUEH, 1));
+    EXPECT_EQ(Allotment_LearnFrom(ALLOTMENT_STALL_KUEH), ALLOTMENT_RECIPE_CORN_KUEH);
+    EXPECT_EQ(Allotment_LearnFrom(ALLOTMENT_STALL_KUEH), ALLOTMENT_RECIPE_PUMPKIN_KUEH);
+    EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_PUMPKIN_KUEH, 1));
+    Allotment_LearnRecipe(ALLOTMENT_RECIPE_RICE_DUMPLINGS);
+    EXPECT(Allotment_StartJob(ALLOTMENT_RECIPE_RICE_DUMPLINGS, 1));
+    Allotment_TimeUpdate(60);
+    Allotment_CollectJob();
+    Allotment_CollectJob();
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_PUMPKIN_KUEH], 1);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE_DUMPLINGS], 1);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_RICE], 0);
+}
+
+TEST("Allotment: co-owners from before there was rice are taught its recipes on their next visit")
+{
+    struct Allotment *farm = StartFarm();
+
+    farm->stakes[ALLOTMENT_STALL_KUEH] = farm->stakes[ALLOTMENT_STALL_GREENGROCER] = ALLOTMENT_STAKE_CO_OWNER;
+    farm->recipesKnown = (1 << ALLOTMENT_RECIPE_CORN_KUEH) | (1 << ALLOTMENT_RECIPE_SAMBAL);
+    EXPECT_EQ(Allotment_LearnFrom(ALLOTMENT_STALL_KUEH), ALLOTMENT_RECIPE_PUMPKIN_KUEH);
+    EXPECT_EQ(Allotment_LearnFrom(ALLOTMENT_STALL_GREENGROCER), ALLOTMENT_RECIPE_RICE_DUMPLINGS);
+    EXPECT_EQ(Allotment_LearnFrom(ALLOTMENT_STALL_KUEH), ALLOTMENT_RECIPE_NONE);
+    EXPECT_EQ(Allotment_LearnFrom(ALLOTMENT_STALL_GREENGROCER), ALLOTMENT_RECIPE_NONE);
+}
+
+TEST("Allotment: Uncle Seng mentions ripe rice, but ripe crops and a player with nothing to sow come first")
+{
+    struct Allotment *farm = OpenTerraces(1);
+
+    Allotment_PlantPaddy(0);
+    Allotment_TimeUpdate(16 * 60);
+    Allotment_GetReport();
+    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_REPORT_RICE);
+    Allotment_Plant(0, ALLOTMENT_GOOD_PAK_CHOI);
+    Allotment_GetReport();
+    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_REPORT_RICE);
+    Allotment_TimeUpdate(2 * 60);
+    Allotment_GetReport();
+    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_REPORT_RIPE);
+    Allotment_Harvest(0);
+    memset(farm->seeds, 0, sizeof(farm->seeds));
+    Allotment_GetReport();
+    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_REPORT_NO_SEEDS);
 }
 
 TEST("Juran casino: the side door's guarded until the tycoon's beaten in Pinestamp and Archie in the tower")

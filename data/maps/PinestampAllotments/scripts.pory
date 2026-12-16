@@ -1,7 +1,9 @@
 // The Pinestamp allotments (docs/orchid/pinestamp_allotments.md).
 // The rules are in src/allotment.c, the numbers in src/data/allotment.h and the map in dev_scripts/pinestamp_allotments/.
 // VAR_TEMP_1 = 1 until Uncle Seng has introduced himself.
-// FLAG_TEMP_11 hides the tractor, FLAG_TEMP_12 the Pokémon that helps with the overgrown land and FLAG_TEMP_13 the Combee.
+// VAR_TEMP_2 = 1 when everybody's here to clear the north path.
+// FLAG_TEMP_11 hides the tractor, FLAG_TEMP_12 the Pokémon that helps with the overgrown land, FLAG_TEMP_13 the Combee and
+// FLAG_TEMP_14 the people at the rockfall.
 
 mapscripts PinestampAllotments_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
@@ -14,6 +16,9 @@ mapscripts PinestampAllotments_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         callnative(Allotment_DrawFarm)
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_2, 1: PinestampAllotments_EventScript_AllTogether
+    ]
 }
 
 // ---- Uncle Seng ----
@@ -96,6 +101,10 @@ script(local) PinestampAllotments_EventScript_HowItWorks {
     msgbox(format("The town has a market on Wednesdays and Saturdays. Sell what you grow there, and buy better seeds.\pAny other day, try the seed merchant at the gate. And the miller likes a swap.\pCheck the notice board first. It says what people want."))
     msgbox(format("And use the cottage! It comes with the bed. The bed in the garden, I mean. Though there's one of the other sort inside, too.\pThere's a work table as well, if you'd rather sell something made than something muddy."))
     msgbox(format("Grow some wheat and the miller will grind it for you. The baker's mad for flour.\pAnd if you get on well with the market people, ask to be a partner. They've all got kitchens!"))
+    callnative(Allotment_GetTerraces)
+    if (var(VAR_RESULT) != 0) {
+        call(PinestampTerraces_EventScript_HowRiceWorks)
+    }
     return
 }
 
@@ -196,6 +205,8 @@ script(local) PinestampAllotments_EventScript_Lessons {
             msgbox(format("Have you seen your beds? There's something ready to pick!"))
         case ALLOTMENT_REPORT_DRY:
             msgbox(format("Your crops could do with a drink, I'd say."))
+        case ALLOTMENT_REPORT_RICE:
+            msgbox(format("The rice is ready to cut, up on the terraces. You can smell it from here!"))
         case ALLOTMENT_REPORT_EMPTY:
             msgbox(format("Nothing in the ground and a pocket full of seeds! What are you waiting for?"))
         default:
@@ -366,6 +377,14 @@ script(local) PinestampAllotments_EventScript_Improve {
 }
 
 script(local) PinestampAllotments_EventScript_LandHint {
+    callnative(Allotment_CheckNorthPath)
+    if (var(VAR_RESULT) == ALLOTMENT_PATH_READY) {
+        msgbox(format("Those rocks on the north path. I've had a word with everybody, and the whole town wants to help!\pShall I get them all together?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            goto(PinestampAllotments_EventScript_GatherEverybody)
+        }
+        msgbox(format("Say the word when you're ready. They've been there this long."))
+    }
     callnative(Allotment_GetNextLand)
     switch (var(VAR_RESULT)) {
         case ALLOTMENT_LAND_BRUSH:
@@ -380,13 +399,18 @@ script(local) PinestampAllotments_EventScript_LandHint {
             }
         case ALLOTMENT_LAND_TREES:
             msgbox(format("The old trees at the bottom are the last of it. They've been there longer than me.\pIt'd take a strong Scizor. Level 50, I'd say."))
-        default:
+        case ALLOTMENT_LAND_ROCKFALL:
             callnative(Allotment_GetFriendCount)
-            if (var(VAR_RESULT) == ALLOTMENT_RESIDENT_COUNT) {
-                msgbox(format("Just the rocks on the north path now, and the whole town wants to help!\pLeave it with me. I'll get everybody together."))
-            } else {
+            if (var(VAR_RESULT) != ALLOTMENT_RESIDENT_COUNT) {
                 msgbox(format("Just the rocks on the north path now. That's a job for the whole town.\pEight of us, if everybody came. The number who'd do it for you so far: {STR_VAR_1}"))
-                msgbox(format("Four hearts each, that's what it'd take. The notice board has the list."))
+                msgbox(format("Four hearts each, that's what it'd take. There's a list pinned up by the rocks."))
+            }
+        default:
+            callnative(Allotment_GetTerraces)
+            if (var(VAR_RESULT) == ALLOTMENT_TERRACE_COUNT) {
+                msgbox(format("It's all cleared, right up to the top terrace. I never thought I'd see it."))
+            } else {
+                msgbox(format("There's nothing left to clear down here. But there's plenty to put back up on the terraces!\pFollow the north path. You'll find me there."))
             }
     }
     return
@@ -1051,9 +1075,9 @@ script PinestampAllotments_EventScript_Stake {
             case ALLOTMENT_STALL_HONEY:
                 msgbox(format("Half the stall, dear? It'd be ¥{STR_VAR_1}.\pThere'd be a share of the takings from every market. And I'd show you my strawberry jam. The real one."))
             case ALLOTMENT_STALL_KUEH:
-                msgbox(format("Half the cart? It'd be ¥{STR_VAR_1}.\pYou'd get a share of the takings from every market. You can have the left wheel, too."))
+                msgbox(format("Half the cart? It'd be ¥{STR_VAR_1}.\pYou'd get a share of the takings from every market. You can have the left wheel, too.\pAnd Grandmother's pumpkin kueh! It wants rice flour, mind. Nothing else will do."))
             default:
-                msgbox(format("Go halves on the stall? It'd be ¥{STR_VAR_1}.\pYou'd get a share of the takings from every market, rain or shine."))
+                msgbox(format("Go halves on the stall? It'd be ¥{STR_VAR_1}.\pYou'd get a share of the takings from every market, rain or shine.\pAnd I'd show you how my family wraps rice dumplings. You'd need the rice, of course."))
         }
         msgbox(format("What do you say?"), MSGBOX_YESNO)
     }
@@ -1632,7 +1656,8 @@ script PinestampAllotments_EventScript_Overgrown {
         case ALLOTMENT_LAND_TREES:
             msgbox(format("Old trees, grown right into each other. Nobody's been through here in years."))
         default:
-            msgbox(format("A rockfall. The path north is completely blocked."))
+            call(PinestampAllotments_EventScript_Rockfall)
+            closemessage
             releaseall
             end
     }
@@ -1652,6 +1677,128 @@ script PinestampAllotments_EventScript_Overgrown {
             msgbox(format("{STR_VAR_1} gives the biggest tree a shove, but it won't budge.\pIt's at level {STR_VAR_2}. It might manage at level 50."))
     }
     closemessage
+    releaseall
+    end
+}
+
+// ---- The north path ----
+
+script(local) PinestampAllotments_EventScript_Rockfall {
+    msgbox(format("A rockfall. The path north is completely blocked."))
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        return
+    }
+    callnative(Allotment_CheckNorthPath)
+    if (var(VAR_RESULT) == ALLOTMENT_PATH_READY) {
+        msgbox(format("Everybody in town has said they'd help to shift it. Call them together?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            goto(PinestampAllotments_EventScript_GatherEverybody)
+        }
+        return
+    }
+    callnative(Allotment_GetFriendCount)
+    if (var(VAR_RESULT) == ALLOTMENT_RESIDENT_COUNT) {
+        msgbox(format("Everybody in town would help to shift it. But there's nowhere for them to stand until the brush on the road has been cleared."))
+        return
+    }
+    message(format("There's a list pinned to a post.\n“Many hands needed! Four hearts each.”"))
+    callnative(Allotment_ShowAllHearts)
+    waitmessage
+    waitbuttonpress
+    callnative(Allotment_HideHearts)
+    return
+}
+
+// The map loads again with all eight of them by the rocks, and the player in the middle
+script(local) PinestampAllotments_EventScript_GatherEverybody {
+    closemessage
+    callnative(Allotment_GatherEverybody)
+    warp(MAP_PINESTAMP_ALLOTMENTS, 25, 13)
+    waitstate
+    releaseall
+    end
+}
+
+movement PinestampAllotments_Movement_FaceUp { face_up }
+movement PinestampAllotments_Movement_TurnToPlayer { face_right }
+movement PinestampAllotments_Movement_Heave {
+    walk_in_place_fast_up * 2
+    delay_8
+    walk_in_place_faster_up * 4
+}
+movement PinestampAllotments_Movement_Cheer {
+    jump_in_place_up
+    delay_4
+    jump_in_place_up
+}
+
+script PinestampAllotments_EventScript_AllTogether {
+    lockall
+    setvar(VAR_TEMP_2, 0)
+    applymovement(LOCALID_PLAYER, PinestampAllotments_Movement_FaceUp)
+    waitmovement(0)
+    delay(30)
+    applymovement(LOCALID_PINESTAMP_HELPING_SENG, PinestampAllotments_Movement_TurnToPlayer)
+    waitmovement(0)
+    msgbox(format("SENG: Look at that. All eight of us!\pI've known this town my whole life, and I've never seen it turn out for anybody like this."))
+    closemessage
+    applymovement(LOCALID_PINESTAMP_HELPING_SENG, PinestampAllotments_Movement_FaceUp)
+    waitmovement(0)
+    msgbox(format("SENG: Right! Find something to hold on to.\pAll together now! One, two… HEAVE!"))
+    closemessage
+    applymovement(LOCALID_PLAYER, PinestampAllotments_Movement_Heave)
+    applymovement(LOCALID_PINESTAMP_HELPING_SENG, PinestampAllotments_Movement_Heave)
+    applymovement(LOCALID_PINESTAMP_HELPING_BAKER, PinestampAllotments_Movement_Heave)
+    applymovement(LOCALID_PINESTAMP_HELPING_BEEKEEPER, PinestampAllotments_Movement_Heave)
+    applymovement(LOCALID_PINESTAMP_HELPING_COLLECTOR, PinestampAllotments_Movement_Heave)
+    applymovement(LOCALID_PINESTAMP_HELPING_FAMILY, PinestampAllotments_Movement_Heave)
+    applymovement(LOCALID_PINESTAMP_HELPING_CARVER, PinestampAllotments_Movement_Heave)
+    applymovement(LOCALID_PINESTAMP_HELPING_MILLER, PinestampAllotments_Movement_Heave)
+    applymovement(LOCALID_PINESTAMP_HELPING_MERCHANT, PinestampAllotments_Movement_Heave)
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 1)
+    setvar(VAR_0x8006, 8)
+    setvar(VAR_0x8007, 5)
+    special(ShakeCamera)
+    waitstate
+    waitmovement(0)
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_M_ROCK_THROW)
+    delay(24)
+    playse(SE_M_STRENGTH)
+    delay(24)
+    playse(SE_M_ROCK_THROW)
+    setvar(VAR_0x8004, ALLOTMENT_LAND_ROCKFALL)
+    callnative(Allotment_ClearLandHere)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    playfanfare(MUS_OBTAIN_ITEM)
+    applymovement(LOCALID_PINESTAMP_HELPING_BAKER, PinestampAllotments_Movement_Cheer)
+    applymovement(LOCALID_PINESTAMP_HELPING_COLLECTOR, PinestampAllotments_Movement_Cheer)
+    applymovement(LOCALID_PINESTAMP_HELPING_FAMILY, PinestampAllotments_Movement_Cheer)
+    applymovement(LOCALID_PINESTAMP_HELPING_MERCHANT, PinestampAllotments_Movement_Cheer)
+    message(format("The north path is open!"))
+    waitfanfare
+    waitmessage
+    waitmovement(0)
+    applymovement(LOCALID_PINESTAMP_HELPING_SENG, PinestampAllotments_Movement_TurnToPlayer)
+    waitmovement(0)
+    msgbox(format("SENG: There were rice terraces at the end of that, when I was a boy. Four of them, right up to the spring.\pMy mother planted the bottom one every year."))
+    msgbox(format("They'll be in a state by now. But the water never stopped, and that's the hard part done.\pCome up when you're ready. I want to see them."))
+    msgbox(format("And thank you, all of you! Back to work!"))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_PINESTAMP_HELPING_SENG)
+    removeobject(LOCALID_PINESTAMP_HELPING_BAKER)
+    removeobject(LOCALID_PINESTAMP_HELPING_BEEKEEPER)
+    removeobject(LOCALID_PINESTAMP_HELPING_COLLECTOR)
+    removeobject(LOCALID_PINESTAMP_HELPING_FAMILY)
+    removeobject(LOCALID_PINESTAMP_HELPING_CARVER)
+    removeobject(LOCALID_PINESTAMP_HELPING_MILLER)
+    removeobject(LOCALID_PINESTAMP_HELPING_MERCHANT)
+    delay(16)
+    fadescreen(FADE_FROM_BLACK)
     releaseall
     end
 }

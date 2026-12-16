@@ -327,6 +327,29 @@ Debug_EventScript_AllotmentClearLand::
 	release
 	end
 
+@ The brush and the rockfall, without the scene
+Debug_EventScript_AllotmentOpenPath::
+	callnative Allotment_DebugOpenPath
+	release
+	end
+
+@ One more each time, then none again
+Debug_EventScript_AllotmentTerrace::
+	callnative Allotment_DebugTerrace
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Debug_Text_AllotmentTerrace, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_AllotmentTerrace:
+	.string "Terraces rebuilt: {STR_VAR_1} of 4.$"
+
+@ Every strip that's been planted
+Debug_EventScript_AllotmentRice::
+	callnative Allotment_DebugRice
+	release
+	end
+
 @ All seven, and some compost. Leave and come back for the tractor
 Debug_EventScript_AllotmentUpgrades::
 	callnative Allotment_DebugUpgrades

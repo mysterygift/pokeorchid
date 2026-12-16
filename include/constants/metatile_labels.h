@@ -1781,5 +1781,9 @@
 #define METATILE_JuranCasinoBack_StoresDoor_Left      0x20f
 #define METATILE_JuranCasinoBack_StoresDoor_Right     0x211
 #define METATILE_JuranCasinoBack_VaultDoor            0x24a
+// gTileset_PinestampTerraces: written by dev_scripts/pinestamp_allotments/install_terraces.py
+#define METATILE_PinestampTerraces_Paddies     0x208 // each rice block four times over: bare, seedlings, young, ripe
+#define METATILE_PinestampTerraces_PaddiesEnd  0x220
+// end of gTileset_PinestampTerraces
 
 #endif // GUARD_METATILE_LABELS_H

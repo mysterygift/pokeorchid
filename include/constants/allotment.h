@@ -33,7 +33,11 @@
 #define ALLOTMENT_GOOD_BERRY_JAM      18
 #define ALLOTMENT_GOOD_CORN_KUEH      19
 #define ALLOTMENT_GOOD_SAMBAL         20
-#define ALLOTMENT_GOOD_COUNT          21
+#define ALLOTMENT_GOOD_RICE           21 // from the terraces. A crop, but not one that's sown in the beds: it has no seeds and the market's whims leave it alone
+#define ALLOTMENT_GOOD_RICE_FLOUR     22
+#define ALLOTMENT_GOOD_RICE_DUMPLINGS 23
+#define ALLOTMENT_GOOD_PUMPKIN_KUEH   24
+#define ALLOTMENT_GOOD_COUNT          25
 
 // What mulch adds to a harvest
 #define ALLOTMENT_EXTRA_NONE         0
@@ -90,7 +94,10 @@
 #define ALLOTMENT_RECIPE_SAMBAL      9
 #define ALLOTMENT_RECIPE_BERRY_JAM  10
 #define ALLOTMENT_RECIPE_KAYA_TOAST 11
-#define ALLOTMENT_RECIPE_COUNT      12
+#define ALLOTMENT_RECIPE_RICE_FLOUR 12
+#define ALLOTMENT_RECIPE_RICE_DUMPLINGS 13
+#define ALLOTMENT_RECIPE_PUMPKIN_KUEH 14
+#define ALLOTMENT_RECIPE_COUNT      15
 
 // Where it's made
 #define ALLOTMENT_MAKER_TABLE        0 // in the cottage
@@ -138,13 +145,29 @@
 #define ALLOTMENT_LAND_YARD          2 // the upper yard. A Scyther
 #define ALLOTMENT_LAND_ROCKS         3 // bed 3. A Scizor
 #define ALLOTMENT_LAND_TREES         4 // bed 4. A Scizor at level 50
-#define ALLOTMENT_LAND_ROCKFALL      5 // the north path, which is for a later phase
+#define ALLOTMENT_LAND_ROCKFALL      5 // the north path, and the terraces at the end of it. All eight neighbours
 #define ALLOTMENT_LAND_COUNT         6
 
 // Allotment_FindHelper
 #define ALLOTMENT_HELPER_NONE        0
 #define ALLOTMENT_HELPER_READY       1
 #define ALLOTMENT_HELPER_TOO_LOW     2
+
+// The rice terraces (PinestampTerraces). Counted from the bottom up, the way they're rebuilt
+#define ALLOTMENT_TERRACE_COUNT      4
+#define ALLOTMENT_PADDY_COUNT        (ALLOTMENT_TERRACE_COUNT * 2) // one each side of the stair, the left one first
+
+// Allotment_GetPaddyStage. Each rice block in the tileset is a row of these
+#define ALLOTMENT_PADDY_BARE         0
+#define ALLOTMENT_PADDY_SEEDLINGS    1
+#define ALLOTMENT_PADDY_YOUNG        2
+#define ALLOTMENT_PADDY_RIPE         3
+#define ALLOTMENT_PADDY_STORE_FULL   4 // Allotment_CheckPaddy: ripe, but there's no room for it
+
+// Allotment_CheckNorthPath
+#define ALLOTMENT_PATH_SHUT          0
+#define ALLOTMENT_PATH_READY         1 // everybody's ready to help
+#define ALLOTMENT_PATH_OPEN          2
 
 // What money improves, a bit each in gSaveBlock3Ptr->allotment.upgrades. These are saved
 #define ALLOTMENT_UPGRADE_SCARECROW  0 // nothing nibbles the crops
@@ -217,6 +240,7 @@
 #define ALLOTMENT_REPORT_NO_SEEDS    2 // nothing growing and nothing to sow
 #define ALLOTMENT_REPORT_EMPTY       3 // nothing growing
 #define ALLOTMENT_REPORT_GROWING     4
+#define ALLOTMENT_REPORT_RICE        5 // the rice is ready, and nothing in the beds is
 
 // Allotment_BuySeeds
 #define ALLOTMENT_BUY_DONE           0

@@ -1366,6 +1366,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/ChanguAirport_TowerLift/scripts.inc"
 	.include "data/maps/PinestampAllotments/scripts.inc"
 	.include "data/maps/PinestampCottage/scripts.inc"
+	.include "data/maps/PinestampTerraces/scripts.inc"
 	.include "data/maps/PinestampTown_Bakery/scripts.inc"
 	.include "data/maps/JuranCasino/scripts.inc"
 	.include "data/maps/JuranCasino_Machines/scripts.inc"

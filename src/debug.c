@@ -409,6 +409,9 @@ extern const u8 Debug_EventScript_AllotmentFillStore[];
 extern const u8 Debug_EventScript_AllotmentNextMarket[];
 extern const u8 Debug_EventScript_AllotmentTired[];
 extern const u8 Debug_EventScript_AllotmentClearLand[];
+extern const u8 Debug_EventScript_AllotmentOpenPath[];
+extern const u8 Debug_EventScript_AllotmentTerrace[];
+extern const u8 Debug_EventScript_AllotmentRice[];
 extern const u8 Debug_EventScript_AllotmentUpgrades[];
 extern const u8 Debug_EventScript_AllotmentLessons[];
 extern const u8 Debug_EventScript_AllotmentHearts[];
@@ -794,6 +797,9 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Allotment: next market"),   DebugAction_ExecuteScript, Debug_EventScript_AllotmentNextMarket },
     { COMPOUND_STRING("Allotment: can sleep"),     DebugAction_ExecuteScript, Debug_EventScript_AllotmentTired },
     { COMPOUND_STRING("Allotment: clear land"),    DebugAction_ExecuteScript, Debug_EventScript_AllotmentClearLand },
+    { COMPOUND_STRING("Allotment: open path"), DebugAction_ExecuteScript, Debug_EventScript_AllotmentOpenPath },
+    { COMPOUND_STRING("Allotment: next terrace"), DebugAction_ExecuteScript, Debug_EventScript_AllotmentTerrace },
+    { COMPOUND_STRING("Allotment: ripen rice"),   DebugAction_ExecuteScript, Debug_EventScript_AllotmentRice },
     { COMPOUND_STRING("Allotment: all upgrades"),  DebugAction_ExecuteScript, Debug_EventScript_AllotmentUpgrades },
     { COMPOUND_STRING("Allotment: lessons done"),  DebugAction_ExecuteScript, Debug_EventScript_AllotmentLessons },
     { COMPOUND_STRING("Allotment: one more heart"), DebugAction_ExecuteScript, Debug_EventScript_AllotmentHearts },

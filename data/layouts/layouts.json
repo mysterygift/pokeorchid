@@ -7944,6 +7944,61 @@
       "border_filepath": "data/layouts/JuranCasino_Office/border.bin",
       "blockdata_filepath": "data/layouts/JuranCasino_Office/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_TERRACES",
+      "name": "PinestampTerraces_Layout",
+      "width": 50,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampTerraces",
+      "border_filepath": "data/layouts/PinestampTerraces/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampTerraces/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_TERRACES_REBUILT1",
+      "name": "PinestampTerraces_Rebuilt1_Layout",
+      "width": 50,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampTerraces",
+      "border_filepath": "data/layouts/PinestampTerraces_Rebuilt1/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampTerraces_Rebuilt1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_TERRACES_REBUILT2",
+      "name": "PinestampTerraces_Rebuilt2_Layout",
+      "width": 50,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampTerraces",
+      "border_filepath": "data/layouts/PinestampTerraces_Rebuilt2/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampTerraces_Rebuilt2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_TERRACES_REBUILT3",
+      "name": "PinestampTerraces_Rebuilt3_Layout",
+      "width": 50,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampTerraces",
+      "border_filepath": "data/layouts/PinestampTerraces_Rebuilt3/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampTerraces_Rebuilt3/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_TERRACES_REBUILT4",
+      "name": "PinestampTerraces_Rebuilt4_Layout",
+      "width": 50,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampTerraces",
+      "border_filepath": "data/layouts/PinestampTerraces_Rebuilt4/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampTerraces_Rebuilt4/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

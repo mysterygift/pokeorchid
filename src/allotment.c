@@ -47,8 +47,10 @@
 #include "constants/siirtc.h"
 #include "constants/trainers.h"
 #include "data/allotment.h"
+#include "data/allotment_terraces.h"
 
 #define NO_PLOT ALLOTMENT_PLOT_COUNT
+#define NO_TERRACE 0xFF
 #define PLOTS_PER_ROW (ALLOTMENT_PLOTS_PER_BED / 2)
 #define PHONE_TEXT_WIDTH 208
 
@@ -100,6 +102,8 @@ STATIC_ASSERT(ALLOTMENT_RESIDENT_COUNT * 2 <= 16, AllotmentFurnitureFitsTheSave)
 STATIC_ASSERT(ALLOTMENT_UPGRADE_COUNT <= 16, AllotmentUpgradesFitTheSave);
 STATIC_ASSERT(ALLOTMENT_RECIPE_COUNT <= 32, AllotmentRecipesFitTheSave);
 STATIC_ASSERT(ARRAY_COUNT(sMulches) <= 16, AllotmentMulchesFitTheSave);
+STATIC_ASSERT(RICE_MINUTES < 1 << 12, AllotmentRiceFitsTheSave);
+STATIC_ASSERT(LAYOUT_PINESTAMP_TERRACES_REBUILT4 == LAYOUT_PINESTAMP_TERRACES + ALLOTMENT_TERRACE_COUNT, AllotmentTerracesHaveALayoutEach);
 
 enum { NOT_BUILT, BUILT, ANYTIME };
 
@@ -149,12 +153,15 @@ static u32 GetStoreLimit(void);
 static void AddSeeds(u32 crop, u32 count);
 static bool32 IsTycoonTrading(void);
 static void MoveGrip(s32 by);
+static bool32 IsGrown(u32 good);
+static u32 CountPaddies(u32 stage);
 static void MoveGripBySale(u32 buyer, u32 count);
 static u32 HalveIfHurt(u32 points);
 
 static EWRAM_DATA u8 sPlot = 0;             // the plot being talked to
 static EWRAM_DATA struct AllotmentExtras sExtras = {0}; // what the mulch added to this harvest
 static EWRAM_DATA u16 sSown = 0;            // what was just sown in its bed, a bit per plot
+static EWRAM_DATA bool8 sGathered = FALSE;  // everybody's at the rockfall the next time the farm loads
 static EWRAM_DATA bool8 sChanged = FALSE;   // something has grown since the plots were last drawn
 static EWRAM_DATA u8 sResident = 0;         // the person being talked to
 static EWRAM_DATA u16 sBerry = ITEM_NONE;   // what's going in the jam. ITEM_NONE = not chosen yet
@@ -425,6 +432,113 @@ void Allotment_TimeUpdate(u32 minutes)
             GrowStage(plot);
         }
     }
+
+    for (i = 0; i < ALLOTMENT_PADDY_COUNT; i++)
+    {
+        u32 stage = Allotment_GetPaddyStage(i);
+
+        farm->paddies[i].minutesLeft -= min(minutes, farm->paddies[i].minutesLeft);
+        if (Allotment_GetPaddyStage(i) != stage)
+            sChanged = TRUE;
+    }
+}
+
+// ---------------------------------------------------------------- the rice terraces
+
+// Four terraces up the north path, put right one at a time from the bottom. Each has a strip of rice either side of the stair.
+// Rice isn't like the crops in the beds: it's planted and cut a strip at a time, stands in water so nobody has to water it,
+// and has no seeds, so it stays out of the market's whims and the tycoon's contract
+
+bool32 Allotment_HasPaddy(u32 paddy)
+{
+    return paddy / 2 < gSaveBlock3Ptr->allotment.terraces;
+}
+
+// ALLOTMENT_PADDY_*
+u32 Allotment_GetPaddyStage(u32 paddy)
+{
+    const struct AllotmentPaddy *strip = &gSaveBlock3Ptr->allotment.paddies[paddy];
+
+    if (!strip->planted)
+        return ALLOTMENT_PADDY_BARE;
+    if (strip->minutesLeft == 0)
+        return ALLOTMENT_PADDY_RIPE;
+    return strip->minutesLeft > RICE_MINUTES / 2 ? ALLOTMENT_PADDY_SEEDLINGS : ALLOTMENT_PADDY_YOUNG;
+}
+
+bool32 Allotment_PlantPaddy(u32 paddy)
+{
+    if (!Allotment_HasPaddy(paddy) || Allotment_GetPaddyStage(paddy) != ALLOTMENT_PADDY_BARE)
+        return FALSE;
+    gSaveBlock3Ptr->allotment.paddies[paddy] = (struct AllotmentPaddy){.planted = TRUE, .minutesLeft = RICE_MINUTES};
+    LearnLesson(ALLOTMENT_LESSON_SOW);
+    return TRUE;
+}
+
+// Returns how much there was. Like the crops, it stays where it is until there's room for all of it
+u32 Allotment_CutPaddy(u32 paddy)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    if (Allotment_GetPaddyStage(paddy) != ALLOTMENT_PADDY_RIPE || farm->goods[ALLOTMENT_GOOD_RICE] + RICE_YIELD > GetStoreLimit())
+        return 0;
+    farm->paddies[paddy] = (struct AllotmentPaddy){0};
+    Allotment_AddGoods(ALLOTMENT_GOOD_RICE, RICE_YIELD);
+    LearnLesson(ALLOTMENT_LESSON_HARVEST);
+    return RICE_YIELD;
+}
+
+u32 Allotment_GetTerracePrice(void)
+{
+    return gSaveBlock3Ptr->allotment.terraces == 0 ? 0 : TERRACE_PRICE;
+}
+
+// The next one up. Returns ALLOTMENT_BUY_DONE, _NO_MONEY, or _NO_ROOM when they've all been put right
+u32 Allotment_RebuildTerrace(void)
+{
+    u32 price = Allotment_GetTerracePrice();
+
+    if (gSaveBlock3Ptr->allotment.terraces >= ALLOTMENT_TERRACE_COUNT || !Allotment_IsLandClear(ALLOTMENT_LAND_ROCKFALL))
+        return ALLOTMENT_BUY_NO_ROOM;
+    if (!IsEnoughMoney(&gSaveBlock1Ptr->money, price))
+        return ALLOTMENT_BUY_NO_MONEY;
+    RemoveMoney(&gSaveBlock1Ptr->money, price);
+    gSaveBlock3Ptr->allotment.terraces++;
+    return ALLOTMENT_BUY_DONE;
+}
+
+// How many strips are at a stage
+static u32 CountPaddies(u32 stage)
+{
+    u32 paddy, count = 0;
+
+    for (paddy = 0; paddy < gSaveBlock3Ptr->allotment.terraces * 2; paddy++)
+        count += (Allotment_GetPaddyStage(paddy) == stage);
+    return count;
+}
+
+// Until the first strip that's growing is ready. 0 if none are
+static u32 GetMinutesToRice(void)
+{
+    u32 paddy, minutes, first = 0;
+
+    for (paddy = 0; paddy < ALLOTMENT_PADDY_COUNT; paddy++)
+    {
+        minutes = gSaveBlock3Ptr->allotment.paddies[paddy].minutesLeft;
+        if (minutes != 0 && (first == 0 || minutes < first))
+            first = minutes;
+    }
+    return first;
+}
+
+// ALLOTMENT_PATH_*. It takes everybody in town to shift the rocks, and they need the road clear to stand on
+u32 Allotment_GetNorthPath(void)
+{
+    if (Allotment_IsLandClear(ALLOTMENT_LAND_ROCKFALL))
+        return ALLOTMENT_PATH_OPEN;
+    if (Allotment_IsLandClear(ALLOTMENT_LAND_BRUSH) && Allotment_CountFriends(PATH_HEARTS) == ALLOTMENT_RESIDENT_COUNT)
+        return ALLOTMENT_PATH_READY;
+    return ALLOTMENT_PATH_SHUT;
 }
 
 // ---------------------------------------------------------------- land and upgrades
@@ -721,6 +835,8 @@ u32 Allotment_BuyInto(u32 stall)
 
 bool32 Allotment_KnowsRecipe(u32 recipe)
 {
+    if (recipe == ALLOTMENT_RECIPE_RICE_FLOUR) // nobody needs telling, but there's no rice without a terrace
+        return gSaveBlock3Ptr->allotment.terraces != 0;
     return sRecipes[recipe].known || (gSaveBlock3Ptr->allotment.recipesKnown >> recipe) & 1;
 }
 
@@ -937,6 +1053,12 @@ u32 Allotment_TakePerkNews(u32 resident)
     return ALLOTMENT_PERK_NONE;
 }
 
+// Whether it came straight out of the ground. Rice has its own number, after the goods that were there before it
+static bool32 IsGrown(u32 good)
+{
+    return good < ALLOTMENT_CROP_COUNT || good == ALLOTMENT_GOOD_RICE;
+}
+
 static bool32 IsGiftable(u32 good)
 {
     return sGoods[good].order != 0 && gSaveBlock3Ptr->allotment.goods[good] != 0;
@@ -968,7 +1090,7 @@ u32 Allotment_Give(u32 resident, u32 good)
         Allotment_AddFriendship(resident, HalveIfHurt(FAVOURITE_POINTS));
         return ALLOTMENT_GIFT_FAVOURITE;
     }
-    if (good >= ALLOTMENT_CROP_COUNT)
+    if (!IsGrown(good))
     {
         Allotment_AddFriendship(resident, HalveIfHurt(MADE_GIFT_POINTS));
         return ALLOTMENT_GIFT_MADE;
@@ -1017,8 +1139,12 @@ static bool32 CanBeOrdered(u32 good)
 
     if (sGoods[good].order == 0)
         return FALSE;
+    if (good == ALLOTMENT_GOOD_RICE)
+        return gSaveBlock3Ptr->allotment.terraces != 0;
     if (good < ALLOTMENT_CROP_COUNT)
         return TRUE;
+    if ((good == ALLOTMENT_GOOD_RICE_DUMPLINGS || good == ALLOTMENT_GOOD_PUMPKIN_KUEH) && gSaveBlock3Ptr->allotment.terraces == 0)
+        return FALSE; // a co-owner can know these before there's any rice
     if (!((gSaveBlock3Ptr->allotment.lessonsDone >> ALLOTMENT_LESSON_MAKE) & 1))
         return FALSE;
     for (recipe = 1; recipe < ALLOTMENT_RECIPE_COUNT; recipe++)
@@ -1443,6 +1569,11 @@ static bool32 IsHere(void)
     return gMapHeader.mapLayoutId == LAYOUT_PINESTAMP_ALLOTMENTS;
 }
 
+static bool32 IsOnTerraces(void)
+{
+    return gMapHeader.mapLayoutId == LAYOUT_PINESTAMP_TERRACES;
+}
+
 static void GetPlotPosition(u32 plot, s32 *x, s32 *y)
 {
     *x = sBeds[plot / ALLOTMENT_PLOTS_PER_BED].x + plot % 6 + MAP_OFFSET;
@@ -1502,11 +1633,55 @@ u32 Allotment_GetPlaceAt(s32 x, s32 y)
     return ALLOTMENT_PLACE_NONE;
 }
 
+// Every terrace is four rows: rice, the row you wade along, rice and the wall. They rise and fall together as the hillside winds.
+// Returns the terrace, counting from the bottom, or NO_TERRACE. row = which of the four
+static u32 GetTerraceAt(s32 x, s32 y, u32 *row)
+{
+    *row = 0;
+    x -= MAP_OFFSET;
+    y -= MAP_OFFSET;
+    if (x < 0 || x >= (s32)ARRAY_COUNT(sTerraceRise))
+        return NO_TERRACE;
+    y += sTerraceRise[x] - TERRACES_TOP;
+    if (y < 0 || y >= ALLOTMENT_TERRACE_COUNT * 4)
+        return NO_TERRACE;
+    *row = y % 4;
+    return ALLOTMENT_TERRACE_COUNT - 1 - y / 4;
+}
+
+// Counting from the bottom left. ALLOTMENT_PADDY_COUNT if it isn't one, or hasn't been rebuilt
+u32 Allotment_GetPaddyAt(s32 x, s32 y)
+{
+    u32 row, terrace = GetTerraceAt(x, y, &row);
+
+    x -= MAP_OFFSET;
+    if (terrace >= gSaveBlock3Ptr->allotment.terraces || terrace == NO_TERRACE || row == 3 || (x >= TERRACES_STAIR && x <= TERRACES_STAIR + 1))
+        return ALLOTMENT_PADDY_COUNT;
+    return terrace * 2 + (x > TERRACES_STAIR);
+}
+
+static const u8 *GetTerracesScript(s32 x, s32 y)
+{
+    u32 row, terrace = GetTerraceAt(x, y, &row);
+
+    if (!MapGridGetCollisionAt(x, y))
+        return NULL;
+    if (Allotment_GetPaddyAt(x, y) != ALLOTMENT_PADDY_COUNT)
+        return PinestampTerraces_EventScript_Paddy;
+    if (terrace != NO_TERRACE && terrace >= gSaveBlock3Ptr->allotment.terraces)
+        return PinestampTerraces_EventScript_Ruins;
+    if (y - MAP_OFFSET < TERRACES_TOP - 1)
+        return PinestampTerraces_EventScript_Aquifer;
+    return NULL;
+}
+
 // From GetInteractedMetatileScript, for the cell in front of the player
 const u8 *Allotment_GetInteractedScript(s32 x, s32 y)
 {
     u32 land, metatile;
 
+    if (IsOnTerraces())
+        return GetTerracesScript(x, y);
     if (!IsHere())
         return NULL;
     if (Allotment_GetPlotAt(x, y) != NO_PLOT)
@@ -1571,7 +1746,8 @@ static void RedrawPlots(void)
     DrawWholeMapView();
 }
 
-static void CopyRect(u32 layout, s32 x0, s32 y0, s32 x1, s32 y1)
+// down = how many rows further down the map to put it
+static void CopyRectDown(u32 layout, s32 x0, s32 y0, s32 x1, s32 y1, s32 down)
 {
     const struct MapLayout *from = GetMapLayout(layout);
     s32 x, y;
@@ -1579,8 +1755,13 @@ static void CopyRect(u32 layout, s32 x0, s32 y0, s32 x1, s32 y1)
     for (y = y0; y <= y1; y++)
     {
         for (x = x0; x <= x1; x++)
-            MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, from->map[x + y * from->width]);
+            MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + down + MAP_OFFSET, from->map[x + y * from->width]);
     }
+}
+
+static void CopyRect(u32 layout, s32 x0, s32 y0, s32 x1, s32 y1)
+{
+    CopyRectDown(layout, x0, y0, x1, y1, 0);
 }
 
 #define ROAD_CENTRE  METATILE_General_SandPit_Center // its edges and corners are laid out around it, 8 to a row
@@ -1610,11 +1791,11 @@ static s32 GetRoadSide(bool32 before, bool32 after, s32 step)
 
 // Where cleared land meets overgrown land, roads need new edges and trees new tips. Every other cell is left as it was
 // drawn. tidy() in dev_scripts/pinestamp_allotments/stages.py does the same, to check the stages
-static void TidyEdges(void)
+static void TidyEdges(s32 top, s32 width, s32 height)
 {
-    s32 x, y, width = gMapHeader.mapLayout->width, height = gMapHeader.mapLayout->height;
+    s32 x, y;
 
-    #define AT(x, y) MapGridGetMetatileIdAt((x) + MAP_OFFSET, (y) + MAP_OFFSET)
+    #define AT(x, y) MapGridGetMetatileIdAt((x) + MAP_OFFSET, (y) + top + MAP_OFFSET)
     #define ROAD_AT(x, y) ((x) < 0 || (x) >= width || (y) < 0 || (y) >= height || IsRoad(AT(x, y)))
     for (y = 0; y < height; y++)
     {
@@ -1637,7 +1818,7 @@ static void TidyEdges(void)
             }
             if (metatile != old) // with the cell's own collision and elevation
             {
-                u16 *block = &gBackupMapLayout.map[x + MAP_OFFSET + gBackupMapLayout.width * (y + MAP_OFFSET)];
+                u16 *block = &gBackupMapLayout.map[x + MAP_OFFSET + gBackupMapLayout.width * (y + top + MAP_OFFSET)];
                 *block = (*block & ~MAPGRID_METATILE_ID_MASK) | metatile;
             }
         }
@@ -1646,18 +1827,35 @@ static void TidyEdges(void)
     #undef ROAD_AT
 }
 
+// The farm's first rows of land, cleared or not. down = how far down the map they go
+static void DrawLand(s32 height, s32 down)
+{
+    u32 i;
+    s32 y;
+
+    CopyRectDown(LAYOUT_PINESTAMP_ALLOTMENTS, 0, 0, GetMapLayout(LAYOUT_PINESTAMP_ALLOTMENTS)->width - 1, height - 1, down);
+    for (i = 0; i < ARRAY_COUNT(sLand); i++)
+    {
+        if (Allotment_IsLandClear(i + 1))
+            CopyRectDown(LAYOUT_PINESTAMP_ALLOTMENTS_CLEARED, sLand[i].x0, sLand[i].y0, sLand[i].x1, min(sLand[i].y1, height - 1), down);
+    }
+    // The north path stops a little short of the road, where there was never anything to clear
+    if (!Allotment_IsLandClear(ALLOTMENT_LAND_ROCKFALL))
+        return;
+    for (y = sLand[ALLOTMENT_LAND_ROCKFALL - 1].y1 + 1; y < min(FARM_ROAD, height); y++)
+    {
+        MapGridSetMetatileIdAt(sLand[ALLOTMENT_LAND_ROCKFALL - 1].x0 + MAP_OFFSET, y + down + MAP_OFFSET, ROAD_CENTRE);
+        MapGridSetMetatileIdAt(sLand[ALLOTMENT_LAND_ROCKFALL - 1].x1 + MAP_OFFSET, y + down + MAP_OFFSET, ROAD_CENTRE);
+    }
+}
+
 // ON_LOAD, and followed by DrawWholeMapView once the map is up. Only what's been cleared and built is saved, so the
 // farm is put together from its three layouts every time
 void Allotment_DrawFarm(void)
 {
     u32 i, land;
 
-    CopyRect(LAYOUT_PINESTAMP_ALLOTMENTS, 0, 0, gMapHeader.mapLayout->width - 1, gMapHeader.mapLayout->height - 1);
-    for (i = 0; i < ARRAY_COUNT(sLand); i++)
-    {
-        if (Allotment_IsLandClear(i + 1))
-            CopyRect(LAYOUT_PINESTAMP_ALLOTMENTS_CLEARED, sLand[i].x0, sLand[i].y0, sLand[i].x1, sLand[i].y1);
-    }
+    DrawLand(gMapHeader.mapLayout->height, 0);
     for (i = 0; i < ARRAY_COUNT(sUpgradeRects); i++)
     {
         land = sUpgrades[sUpgradeRects[i].upgrade].land;
@@ -1669,15 +1867,41 @@ void Allotment_DrawFarm(void)
         if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_SPRINKLERS) && Allotment_IsLandClear(sBedLand[i])) // with the fence round it
             CopyRect(LAYOUT_PINESTAMP_ALLOTMENTS_BUILT, sBeds[i].x - 2, sBeds[i].y - 3, sBeds[i].x + 7, sBeds[i].y + 4);
     }
-    TidyEdges();
+    TidyEdges(0, gMapHeader.mapLayout->width, gMapHeader.mapLayout->height);
     DrawPlots();
+}
+
+// The same for the rice terraces: there's a layout for each one that's been rebuilt, with the rice still to be added. The farm's
+// top rows can be seen from the bottom of the map, so they're put together here as well
+void Allotment_DrawTerraces(void)
+{
+    const struct MapLayout *layout = GetMapLayout(LAYOUT_PINESTAMP_TERRACES + min(gSaveBlock3Ptr->allotment.terraces, ALLOTMENT_TERRACE_COUNT));
+    s32 x, y;
+
+    for (y = 0; y < layout->height; y++)
+    {
+        for (x = 0; x < layout->width; x++)
+        {
+            u32 block = layout->map[x + y * layout->width], metatile = block & MAPGRID_METATILE_ID_MASK;
+
+            if (metatile >= METATILE_PinestampTerraces_Paddies && metatile < METATILE_PinestampTerraces_PaddiesEnd)
+                block += Allotment_GetPaddyStage(Allotment_GetPaddyAt(x + MAP_OFFSET, y + MAP_OFFSET));
+            MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, block);
+        }
+    }
+    DrawLand(MAP_OFFSET, layout->height);
+    TidyEdges(layout->height, GetMapLayout(LAYOUT_PINESTAMP_ALLOTMENTS)->width, MAP_OFFSET);
+    sChanged = FALSE;
 }
 
 void Allotment_RedrawFarm(void)
 {
-    if (!IsHere())
+    if (IsHere())
+        Allotment_DrawFarm();
+    else if (IsOnTerraces())
+        Allotment_DrawTerraces();
+    else
         return;
-    Allotment_DrawFarm();
     DrawWholeMapView();
 }
 
@@ -1686,6 +1910,8 @@ void Allotment_RedrawIfChanged(void)
 {
     if (sChanged && IsHere())
         RedrawPlots();
+    else if (sChanged && IsOnTerraces())
+        Allotment_RedrawFarm();
 }
 
 // ---------------------------------------------------------------- scripts: a plot
@@ -2014,12 +2240,12 @@ void Allotment_ClearLandHere(void)
     Allotment_RedrawFarm();
 }
 
-// VAR_RESULT = the next piece to clear: ALLOTMENT_LAND_ROCKFALL after all the rest
+// VAR_RESULT = the next piece to clear: ALLOTMENT_LAND_ROCKFALL after all the rest, and then ALLOTMENT_LAND_COUNT
 void Allotment_GetNextLand(void)
 {
     u32 land;
 
-    for (land = 1; land < ALLOTMENT_LAND_ROCKFALL && Allotment_IsLandClear(land); land++)
+    for (land = 1; land < ALLOTMENT_LAND_COUNT && Allotment_IsLandClear(land); land++)
         ;
     gSpecialVar_Result = land;
 }
@@ -2052,6 +2278,80 @@ void Allotment_PlaceObjects(void)
         FlagClear(FLAG_TEMP_13);
     else
         FlagSet(FLAG_TEMP_13);
+    // Everybody in town, to clear the north path
+    if (sGathered)
+        FlagClear(FLAG_TEMP_14);
+    else
+        FlagSet(FLAG_TEMP_14);
+    VarSet(VAR_TEMP_2, sGathered);
+    sGathered = FALSE;
+}
+
+// VAR_RESULT = ALLOTMENT_PATH_*
+void Allotment_CheckNorthPath(void)
+{
+    gSpecialVar_Result = Allotment_GetNorthPath();
+}
+
+// The next time the farm loads
+void Allotment_GatherEverybody(void)
+{
+    sGathered = TRUE;
+}
+
+// ---------------------------------------------------------------- scripts: the rice terraces
+
+// ON_TRANSITION. Uncle Seng's there until they've all been rebuilt
+void Allotment_PlaceTerraceObjects(void)
+{
+    if (gSaveBlock3Ptr->allotment.terraces >= ALLOTMENT_TERRACE_COUNT)
+        FlagSet(FLAG_TEMP_11);
+    else
+        FlagClear(FLAG_TEMP_11);
+}
+
+// VAR_0x8004 = the strip the player's facing. VAR_RESULT = ALLOTMENT_PADDY_*. While it's growing, VAR_0x8005 and STR_VAR_1 = the
+// hours until it's ripe
+void Allotment_CheckPaddy(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    gSpecialVar_0x8004 = Allotment_GetPaddyAt(x, y);
+    gSpecialVar_Result = Allotment_GetPaddyStage(gSpecialVar_0x8004);
+    gSpecialVar_0x8005 = (gSaveBlock3Ptr->allotment.paddies[gSpecialVar_0x8004].minutesLeft + 59) / 60;
+    ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_0x8005, STR_CONV_MODE_LEFT_ALIGN, 2);
+    if (gSpecialVar_Result == ALLOTMENT_PADDY_RIPE && gSaveBlock3Ptr->allotment.goods[ALLOTMENT_GOOD_RICE] + RICE_YIELD > GetStoreLimit())
+        gSpecialVar_Result = ALLOTMENT_PADDY_STORE_FULL;
+}
+
+// VAR_0x8004 = the strip
+void Allotment_PlantPaddyHere(void)
+{
+    Allotment_PlantPaddy(gSpecialVar_0x8004);
+    Allotment_RedrawFarm();
+}
+
+// VAR_0x8004 = the strip. STR_VAR_1 = how much there was
+void Allotment_CutPaddyHere(void)
+{
+    ConvertIntToDecimalStringN(gStringVar1, Allotment_CutPaddy(gSpecialVar_0x8004), STR_CONV_MODE_LEFT_ALIGN, 2);
+    Allotment_RedrawFarm();
+}
+
+// VAR_RESULT = how many have been rebuilt, STR_VAR_1 = the same, STR_VAR_2 = how many haven't, STR_VAR_3 = the next one's price
+void Allotment_GetTerraces(void)
+{
+    gSpecialVar_Result = gSaveBlock3Ptr->allotment.terraces;
+    ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, 1);
+    ConvertIntToDecimalStringN(gStringVar2, ALLOTMENT_TERRACE_COUNT - gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, 1);
+    ConvertIntToDecimalStringN(gStringVar3, Allotment_GetTerracePrice(), STR_CONV_MODE_LEFT_ALIGN, 5);
+}
+
+// VAR_RESULT = ALLOTMENT_BUY_*. Allotment_RedrawFarm puts it up, once the screen's dark
+void Allotment_BuyTerrace(void)
+{
+    gSpecialVar_Result = Allotment_RebuildTerrace();
 }
 
 // VAR_RESULT = ALLOTMENT_UPGRADES_*. Nothing's pushed unless something's for sale
@@ -2116,7 +2416,7 @@ void Allotment_PushGoodsToCompost(void)
 
     for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
     {
-        if (good > ALLOTMENT_GOOD_STRAW || gSaveBlock3Ptr->allotment.goods[good] < GOODS_PER_COMPOST) // nothing that took any making
+        if ((!IsGrown(good) && good != ALLOTMENT_GOOD_STRAW) || gSaveBlock3Ptr->allotment.goods[good] < GOODS_PER_COMPOST) // nothing that took any making
             continue;
         PushCount(sGoods[good].title, gSaveBlock3Ptr->allotment.goods[good], good);
         kinds++;
@@ -2214,7 +2514,7 @@ void Allotment_Start(void)
 // VAR_RESULT = ALLOTMENT_REPORT_*, STR_VAR_1 = how many plots, VAR_0x8005 = that number
 void Allotment_GetReport(void)
 {
-    u32 plot, ripe = 0, dry = 0, growing = 0, count = 0;
+    u32 plot, ripe = 0, dry = 0, growing = 0, count = 0, rice = CountPaddies(ALLOTMENT_PADDY_RIPE);
 
     DoTimeBasedEvents();
     Allotment_RedrawIfChanged();
@@ -2237,6 +2537,8 @@ void Allotment_GetReport(void)
         gSpecialVar_Result = ALLOTMENT_REPORT_GROWING, count = growing;
     else
         gSpecialVar_Result = HasSeeds() ? ALLOTMENT_REPORT_EMPTY : ALLOTMENT_REPORT_NO_SEEDS;
+    if (rice != 0 && gSpecialVar_Result != ALLOTMENT_REPORT_RIPE && gSpecialVar_Result != ALLOTMENT_REPORT_NO_SEEDS)
+        gSpecialVar_Result = ALLOTMENT_REPORT_RICE, count = rice;
     gSpecialVar_0x8005 = count;
     ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 2);
 }
@@ -3043,7 +3345,7 @@ void Allotment_HideHearts(void)
 // VAR_RESULT = how many people have four hearts or more, STR_VAR_1 = the same
 void Allotment_GetFriendCount(void)
 {
-    gSpecialVar_Result = Allotment_CountFriends(4);
+    gSpecialVar_Result = Allotment_CountFriends(PATH_HEARTS);
     ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, 1);
 }
 
@@ -3122,7 +3424,7 @@ void Allotment_GetPhoneReport(u8 *dest)
     const struct AllotmentOrder *order = GetNextOrder();
     const u8 *text, *weekday;
     u8 *p;
-    u32 full = FindFullGood(), market, wanted, glut;
+    u32 full = FindFullGood(), market, wanted, glut, rice, minutes;
 
     p = StringExpandPlaceholders(dest, COMPOUND_STRING("SENG: Ah, {PLAYER}! "));
     if (full != ALLOTMENT_GOOD_NONE)
@@ -3150,6 +3452,18 @@ void Allotment_GetPhoneReport(u8 *dest)
     else
         text = COMPOUND_STRING("It's all coming along nicely. The {STR_VAR_1} should be ready within the hour.");
     p = StringExpandPlaceholders(p, text);
+
+    rice = CountPaddies(ALLOTMENT_PADDY_RIPE);
+    minutes = GetMinutesToRice();
+    ConvertIntToDecimalStringN(gStringVar1, rice != 0 ? rice : (minutes + 59) / 60, STR_CONV_MODE_LEFT_ALIGN, 2);
+    if (rice > 1)
+        p = StringExpandPlaceholders(p, COMPOUND_STRING("\pAnd the rice is ready to cut! {STR_VAR_1} strips of it, up on the terraces."));
+    else if (rice == 1)
+        p = StringExpandPlaceholders(p, COMPOUND_STRING("\pAnd there's a strip of rice ready to cut, up on the terraces!"));
+    else if (minutes > 60)
+        p = StringExpandPlaceholders(p, COMPOUND_STRING("\pThe rice should be ready in about {STR_VAR_1} hours."));
+    else if (minutes != 0)
+        p = StringExpandPlaceholders(p, COMPOUND_STRING("\pThe rice should be ready within the hour."));
 
     if (order != NULL)
     {
@@ -3583,6 +3897,43 @@ void Allotment_DebugClearLand(void)
     if (gSpecialVar_Result < ALLOTMENT_LAND_ROCKFALL)
         Allotment_ClearLand(gSpecialVar_Result);
     Allotment_RedrawFarm();
+}
+
+// The road to the rockfall, and the rockfall, without waiting for eight people
+void Allotment_DebugOpenPath(void)
+{
+    Allotment_ClearLand(ALLOTMENT_LAND_BRUSH);
+    Allotment_ClearLand(ALLOTMENT_LAND_ROCKFALL);
+    Allotment_RedrawFarm();
+}
+
+// One more for nothing, then none again and the rice with them. VAR_RESULT = how many there are now
+void Allotment_DebugTerrace(void)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    if (farm->terraces < ALLOTMENT_TERRACE_COUNT)
+    {
+        farm->terraces++;
+    }
+    else
+    {
+        farm->terraces = 0;
+        memset(farm->paddies, 0, sizeof(farm->paddies));
+    }
+    gSpecialVar_Result = farm->terraces;
+    Allotment_RedrawFarm();
+}
+
+// Every strip that's been planted
+void Allotment_DebugRice(void)
+{
+    u32 paddy;
+
+    for (paddy = 0; paddy < ALLOTMENT_PADDY_COUNT; paddy++)
+        gSaveBlock3Ptr->allotment.paddies[paddy].minutesLeft = 0;
+    sChanged = TRUE;
+    Allotment_RedrawIfChanged();
 }
 
 // The kitchen, then the extension, then neither. Leave the cottage first

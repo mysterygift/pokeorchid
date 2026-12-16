@@ -19,6 +19,13 @@
 #define GOODS_PER_COMPOST  2
 #define COMPOST_LIMIT      99
 #define SCIZOR_LEVEL       50   // for the old trees
+#define RICE_MINUTES       (16 * 60) // in-game, from planting to cutting
+#define RICE_YIELD         16   // from a whole strip
+#define TERRACE_PRICE      4000 // to rebuild one. The first is free
+#define PATH_HEARTS        4    // with everybody, before they'll clear the north path
+#define TERRACES_TOP       8    // the highest one's first row on the map, at the stair
+#define TERRACES_STAIR     24   // two columns wide
+#define FARM_ROAD          15   // its first row
 #define AWAKE_MINUTES      (4 * 60) // before the player can sleep again
 
 #define POINTS_PER_HEART   (ALLOTMENT_FRIENDSHIP_MAX / ALLOTMENT_HEART_COUNT)
@@ -132,6 +139,10 @@ static const struct AllotmentGood sGoods[ALLOTMENT_GOOD_COUNT] =
     [ALLOTMENT_GOOD_BERRY_JAM]    = {COMPOUND_STRING("Berry jam"),    COMPOUND_STRING("jars of Berry jam"), 180, BUYER(HONEY), 3, ITEM_FARM_JAM},
     [ALLOTMENT_GOOD_CORN_KUEH]    = {COMPOUND_STRING("Corn kueh"),    COMPOUND_STRING("corn kueh"),    500, BUYER(KUEH), 2},
     [ALLOTMENT_GOOD_SAMBAL]       = {COMPOUND_STRING("Sambal aubergine"), COMPOUND_STRING("sambal aubergine"), 520, BUYER(GREENGROCER), 2},
+    [ALLOTMENT_GOOD_RICE]         = {COMPOUND_STRING("Rice"),         COMPOUND_STRING("bundles of rice"), 40, BUYER(GREENGROCER) | BUYER(KUEH), 8},
+    [ALLOTMENT_GOOD_RICE_FLOUR]   = {COMPOUND_STRING("Rice flour"),   COMPOUND_STRING("rice flour"),    70, BUYER(KUEH)},
+    [ALLOTMENT_GOOD_RICE_DUMPLINGS] = {COMPOUND_STRING("Rice dumplings"), COMPOUND_STRING("rice dumplings"), 200, BUYER(GREENGROCER) | BUYER(KUEH), 3},
+    [ALLOTMENT_GOOD_PUMPKIN_KUEH] = {COMPOUND_STRING("Pumpkin kueh"), COMPOUND_STRING("pumpkin kueh"), 560, BUYER(KUEH), 2},
 };
 
 // What each pays, against the full price. The specialists pay a bit more than the greengrocer
@@ -209,6 +220,9 @@ static const struct AllotmentRecipe sRecipes[ALLOTMENT_RECIPE_COUNT] =
     [ALLOTMENT_RECIPE_SAMBAL]         = {ALLOTMENT_GOOD_SAMBAL, 60, {{ALLOTMENT_GOOD_AUBERGINES, 2}, {ALLOTMENT_GOOD_TOMATOES, 1}}, ALLOTMENT_MAKER_KITCHEN},
     [ALLOTMENT_RECIPE_BERRY_JAM]      = {ALLOTMENT_GOOD_BERRY_JAM, 60, {{0}}, ALLOTMENT_MAKER_KITCHEN, .berries = 5},
     [ALLOTMENT_RECIPE_KAYA_TOAST]     = {ALLOTMENT_GOOD_NONE, 20, {{ALLOTMENT_GOOD_BREAD, 1}}, ALLOTMENT_MAKER_KITCHEN, .item = ITEM_KAYA_TOAST},
+    [ALLOTMENT_RECIPE_RICE_FLOUR]     = {ALLOTMENT_GOOD_RICE_FLOUR, 15, {{ALLOTMENT_GOOD_RICE, 1}}, ALLOTMENT_MAKER_MILL, .known = TRUE}, // once there's rice to grind: Allotment_KnowsRecipe
+    [ALLOTMENT_RECIPE_RICE_DUMPLINGS] = {ALLOTMENT_GOOD_RICE_DUMPLINGS, 30, {{ALLOTMENT_GOOD_RICE, 2}, {ALLOTMENT_GOOD_PAK_CHOI, 1}}, ALLOTMENT_MAKER_KITCHEN},
+    [ALLOTMENT_RECIPE_PUMPKIN_KUEH]   = {ALLOTMENT_GOOD_PUMPKIN_KUEH, 60, {{ALLOTMENT_GOOD_PUMPKINS, 1}, {ALLOTMENT_GOOD_RICE_FLOUR, 1}}, ALLOTMENT_MAKER_KITCHEN},
 };
 
 // ---------------------------------------------------------------- stakes
@@ -218,15 +232,15 @@ struct AllotmentStall
     u8 buyer;               // ALLOTMENT_BUYER_*
     u16 takings;            // on an ordinary market day
     u8 partnerRecipes[2];   // what a partner's taught...
-    u8 bestRecipe;          // ...and a co-owner. The last two wait for rice, in phase 5b
+    u8 bestRecipe;          // ...and a co-owner
 };
 
 static const struct AllotmentStall sStalls[ALLOTMENT_STALL_COUNT] =
 {
     [ALLOTMENT_STALL_BAKERY]      = {ALLOTMENT_BUYER_BAKER, 10000, {ALLOTMENT_RECIPE_BREAD, ALLOTMENT_RECIPE_KAYA_TOAST}, ALLOTMENT_RECIPE_PUMPKIN_TART},
     [ALLOTMENT_STALL_HONEY]       = {ALLOTMENT_BUYER_HONEY, 8000, {ALLOTMENT_RECIPE_BERRY_JAM}, ALLOTMENT_RECIPE_STRAWBERRY_JAM},
-    [ALLOTMENT_STALL_KUEH]        = {ALLOTMENT_BUYER_KUEH, 7000, {ALLOTMENT_RECIPE_CORN_KUEH}},
-    [ALLOTMENT_STALL_GREENGROCER] = {ALLOTMENT_BUYER_GREENGROCER, 9000, {ALLOTMENT_RECIPE_SAMBAL}},
+    [ALLOTMENT_STALL_KUEH]        = {ALLOTMENT_BUYER_KUEH, 7000, {ALLOTMENT_RECIPE_CORN_KUEH}, ALLOTMENT_RECIPE_PUMPKIN_KUEH},
+    [ALLOTMENT_STALL_GREENGROCER] = {ALLOTMENT_BUYER_GREENGROCER, 9000, {ALLOTMENT_RECIPE_SAMBAL}, ALLOTMENT_RECIPE_RICE_DUMPLINGS},
 };
 
 // What it costs to go from the one before

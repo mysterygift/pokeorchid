@@ -318,6 +318,14 @@ struct AllotmentPlot
     u16 mulch:4;        // ITEM_TO_MULCH, 0 = none. It can go on before there's a crop
 };
 
+// A strip of rice on the terraces, planted and cut in one go
+struct AllotmentPaddy
+{
+    u16 planted:1;
+    u16 unused:3;
+    u16 minutesLeft:12; // in-game, until it's ripe
+} __attribute__((packed, aligned(2))); // or the old ABI gives each one four bytes
+
 struct AllotmentJob
 {
     u8 recipe;          // ALLOTMENT_RECIPE_*, 0 = free
@@ -381,6 +389,10 @@ struct Allotment
     u32 casino:3;       // JURAN_CASINO_*: how far the player has got in its back rooms
     u32 kitchenSold:3;  // goods the hotel's kitchen has bought since the last market day, up to KITCHEN_BUYS
     u32 tycoonSpare:1;
+    // The rice terraces
+    u8 terraces;        // rebuilt so far, up to ALLOTMENT_TERRACE_COUNT
+    u8 unused2[3];
+    struct AllotmentPaddy paddies[ALLOTMENT_PADDY_COUNT];
 };
 
 struct SaveBlock3

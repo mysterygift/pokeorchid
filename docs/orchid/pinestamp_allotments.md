@@ -4,7 +4,7 @@ A smallholding west of Pinestamp Town. The player grows crops and berries, sells
 the locals, buys into their stalls, improves the farm and furnishes a cottage. Once the farm is earning, it grows into a
 ranch, with real Pokémon to raise and breed, hired hands, books to balance and a town that grows with it.
 
-Status: **phases 1 to 6 are built and tested, with mulch, but not committed** (16 December 2026); the rest is plan and mockups. Names, prices and times are first drafts to tune.
+Status: **phases 1 to 6, T1 to T3, mulch and phase 5b are on `dev`** (16 December 2026); the rest is plan and mockups. Names, prices and times are first drafts to tune.
 The tilesets are installed, and the town has been rebuilt as layout B, the village green. Mockups of every state are in
 `dev_scripts/pinestamp_allotments/mockups/`, drawn by `mock_screens.py` from the installed tiles.
 
@@ -35,7 +35,7 @@ The tilesets are installed, and the town has been rebuilt as layout B, the villa
 6. **Quests teach the ranch**, one job at a time.
 7. **Crafting starts on day one**, at a work table in the cottage. See "Making things".
 8. **Most of the farm starts overgrown.** Rarer Pokémon, and finally the whole town, clear it. See "Clearing the land".
-9. **Rice grows on terraces on a second map**, unlocked last. See "The rice terraces". The art will be revisited.
+9. **Rice grows on terraces on a second map**, unlocked last. See "The rice terraces". The owner picked the art on 16 December 2026.
 10. **HM01 Cut is the reward for the last farm tutorial quest.** Until quests exist, the debug menu gives it.
 11. **The berry patch is two rows of five**, on General's berry soil.
 12. **The scarecrow is the owner's own art**, swapped into the tileset. Don't repack the old one over it.
@@ -120,7 +120,7 @@ Only the east side is open at first. Walk up to the edge of a piece and press A.
 | 2 | Tall, thick brush and small trees | A **Scyther** (a Scizor will do) | The upper yard: tool shed, compost bay, barn |
 | 3 | Brush and rocks | A **Scizor** | Bed 3, and the road west to the ranch |
 | 4 | Big old trees | A **Scizor at level 50** or higher | Bed 4 and the greenhouse plot |
-| 5 | A rockfall on the north path | **Four hearts with all eight people**, both suppliers included | The rice terraces |
+| 5 | A rockfall on the north path | **Four hearts with all eight people**, both suppliers included, and piece 1 cleared | The rice terraces |
 
 - **The farm tutorial comes first and needs only bed 1.** Five quests: sow, water, harvest, make something at the work table, sell it on
   market day. The last one gives **HM01 Cut**. With the ranch's eight, that uses 13 of the 27 spare quest slots.
@@ -136,9 +136,9 @@ Only the east side is open at first. Walk up to the edge of a piece and press A.
 
 ## The rice terraces
 
-**`PinestampTerraces`**, 34 × 32, on the hillside north of the farm. Its path meets the farm's at columns 24–25, so the offset is 8.
+**`PinestampTerraces`**, 50 × 36, on the hillside north of the farm. Its path meets the farm's at columns 24–25, so the offset is 0. Built in phase 5b: "What phase 5b settled" has the details.
 
-- **Four terraces, rebuilt from the bottom up** (first guess: ¥4,000 each, the first one free). Until then they're overgrown steps.
+- **Four terraces, rebuilt from the bottom up** (¥4,000 each, the first one free). Until then they're overgrown steps.
 - **Each terrace is two strips**, one either side of the stair: 8 in all. The player wades along the middle, with rice on both sides.
 - **A strip is planted and cut in one go.** Rice takes 16 in-game hours (2 hours of play), gives 16 and never needs watering.
 - **Rice (¥40)** is mostly for cooking. The hand mill turns it into rice flour.
@@ -150,10 +150,9 @@ Only the east side is open at first. Walk up to the edge of a piece and press A.
 | Pumpkin kueh | Pumpkin, rice flour | Kitchen | ¥560 | Kueh seller |
 | Nasi lemak | 2 rice, egg, Sambal aubergine | Kitchen | ¥900 | Uncle Seng, once the ranch has eggs |
 
-- **Save space:** 8 strips at 4 bytes each, and a store that holds 48 goods instead of 40. About 50 bytes in all.
-- **It needs its own tileset.** The mockup's art comes to 208 tiles, and the farm set has only 80 free. 120 placed tiles also mix colours from two palettes,
-  so they need a second layer or a small colour change. Settle both when the art is revisited.
-- **The seam is clean:** what shows across it, in both directions, is General's grass, trees, path and berry soil.
+- **Save space:** 20 bytes at the end of the farm's part of the save. The store already has room for 48 goods.
+- **It has its own tileset,** `gTileset_PinestampTerraces`: 201 of 496 tiles and 124 of 512 blocks.
+- **The seam is clean:** what shows across it, in both directions, is General's grass, trees and path, and the tool shed's roof.
 
 ## Growing
 
@@ -230,11 +229,11 @@ each. **Phase 2 made five of the sellers trade with the player and placed the su
 
 | Stall | Buys from the player | Sells | Still to come |
 |---|---|---|---|
-| Greengrocer (harvest vegetables) | Raw crops but wheat, veg boxes, sambal aubergine | All nine seeds | |
+| Greengrocer (harvest vegetables) | Raw crops but wheat, veg boxes, sambal aubergine, rice, rice dumplings | All nine seeds | |
 | Bakery | Wheat, pumpkins, flour, bread, pumpkin tarts | Kaya Toast, Farmhouse Loaf | |
 | Honey and jam | Strawberries, pickles, both jams | Honey, Pinestamp Jam | |
 | Florist | Straw, straw baskets | — | |
-| Kueh cart | Sweetcorn, pumpkins, flour, pumpkin tarts, corn kueh | — | Pumpkin kueh (phase 5b) |
+| Kueh cart | Sweetcorn, pumpkins, flour, pumpkin tarts, corn kueh, rice, rice flour, rice dumplings, pumpkin kueh | — | |
 | **Your pitch** (the surplus mat) | Scenery for now | — | Anything, at the best price (phase 7) |
 
 The bakery, honey stall and kueh cart pay 10% more than the greengrocer.
@@ -405,7 +404,6 @@ The installed tilesets cover the whole farm and market. Missing:
 
 | Piece | Notes |
 |---|---|
-| Terrace tileset | Drawn as a mockup in `terraces.py`. To be revisited |
 | Produce icons | About 37 at 16 × 16. Crops can use their tileset art; made goods have placeholders in `mock_screens.py` |
 
 The crop blocks themselves are cheap: about 40 of the tileset's 512.
@@ -549,8 +547,8 @@ What phase 5 settled:
 - **Mixing can use the same thing twice,** since bread is two flour and strawberry jam is three strawberries. The table never takes anything, even for a match.
   The right things in the wrong amounts get a hint. Berry jam and Kaya Toast can only be taught.
 - **Who teaches what:** a partner learns bread and Kaya Toast (bakery), Berry jam (honey), corn kueh (kueh cart) or sambal aubergine (greengrocer). A co-owner
-  learns pumpkin tart (bakery) or strawberry jam (honey). **The kueh cart's and the greengrocer's best recipes need rice,** so their co-owners get only the cut
-  until phase 5b. Put pumpkin kueh and rice dumplings in `sStalls[].bestRecipe` then, and existing co-owners are taught on their next visit.
+  learns pumpkin tart (bakery), strawberry jam (honey), pumpkin kueh (kueh cart) or rice dumplings (greengrocer). The last two came with phase 5b, and anybody who was a
+  co-owner before then is taught them on their next visit.
 - **A co-owner's cut** is a tenth of the stall's takings, give or take a fifth: about ¥1,000 a market at the bakery, ¥900 at the greengrocer, ¥800 for honey and
   ¥700 for kueh. Each stall holds on to four markets' worth. Markets slept through count:
   the owner confirmed this on 16 December 2026.
@@ -589,6 +587,30 @@ What phase 6 settled:
 - **Saves made inside the old cottage** can put the player outside the new room's walls. Warp out with the debug menu.
 - **Debug menu:** "Cottage: next size" (kitchen, extension, then neither; go in afterwards) and "Cottage: furniture".
 
+What phase 5b settled:
+
+- **The look** (the owner's picks on 16 December 2026): clay banks with stakes, following a winding hillside, and paddies that run off both sides of the screen. The water comes from an
+  aquifer, a dark band in a rock face along the whole top of the map, made from General's cliff. The player is stopped before the map's edge can be seen.
+- **The art is drawn by `terraces3.py` and installed by `install_terraces.py`.** Running it with `--install` overwrites the tileset and all five layouts, so don't once they've been edited.
+- **Five layouts.** `PinestampTerraces` is it all overgrown, and `PinestampTerraces_Rebuilt1` to `_Rebuilt4` have that many terraces put right. `Allotment_DrawTerraces` copies the one that's
+  needed, then puts each strip's rice on its water by swapping the paddy blocks. To change the map, change all five. The map is number 7 in `gMapGroup_PinestampFarm`.
+- **The seam.** The game draws about seven rows of the next map before it changes tileset. So any block of the farm's own in its top seven rows, columns 16 to 34, has to sit under the same id in
+  the terraces' tileset. That's the shed's roof, `0x266` and `0x267`. The installer works them out from the farm's layouts: **if the top of the farm changes, check the crossing again.**
+- **The rockfall also needs the light brush (piece 1) gone,** because the town stands there to clear it. The other pieces don't matter.
+- **The scene:** once all eight are at four hearts, the notice on the path asks whether to call everybody together. They gather, heave, and the path opens. Until then it lists their hearts.
+- **Uncle Seng waits on the terraces** until all four are rebuilt, and takes the money there. He's also still on the farm, as each map has its own.
+- **Rice is a crop, but not one of the nine.** It has no seeds, and stays out of the market's whims, the glut and Tycoon Lee's contract, which are all counted over `ALLOTMENT_CROP_COUNT`.
+  It's good number 21, after everything that was already saved. It does count as fresh produce for gifts and compost.
+- **Who buys what:** rice and dumplings go to the greengrocer and the kueh cart, and rice flour and pumpkin kueh to the kueh cart only. The seed merchant takes any of it at half price, and the
+  hotel's kitchen counts all of it as food.
+- **Orders:** up to 8 rice, 3 rice dumplings or 2 pumpkin kueh, and none of them before the first terrace is rebuilt. Nobody orders rice flour.
+- **Rice flour shows at the mill once there's a terrace,** not before. Dumplings and pumpkin kueh are taught to co-owners whether or not there's rice yet.
+- **A strip is cut whole or not at all.** If the store can't hold 16 more, it stays in the paddy and keeps. A store without the barn holds 30, so that's one strip at a time; with the barn it's six.
+- **Nasi lemak isn't in the game yet.** It needs the ranch's eggs, so phase 8 adds both, on the end of the goods and recipes. Old saves stay valid, since the store has room for 48 goods.
+- **The save:** `terraces` and `paddies[8]` are on the end of `struct Allotment`, 20 bytes, and read as nothing built in an older save. `ALLOTMENT_GOOD_CAPACITY` didn't change. A save from before
+  5b was loaded in the emulator, and everything on the farm was as it had been.
+- **Debug menu:** "open path" (clears the brush too), "next terrace" (back to none after the fourth) and "ripen rice" (strips that have been planted).
+
 What phases T1 and T2 settled is in `pinestamp_tycoon.md`. For the farm, T2 adds one buyer, `ALLOTMENT_BUYER_KITCHEN`: the hotel's kitchen in the Juran casino, from the day it reopens. It takes
 six goods in all between one market and the next, anything that can be eaten, at 25% over the full price. What it buys doesn't add to the market's glut.
 
@@ -601,7 +623,7 @@ six goods in all between one market and the next, anything that can be eaten, at
 | 5 | **Making and stakes:** milling, kitchens, mixing, the other recipes, buying in, the bakery | L | Wheat becomes flour becomes bread, sold at a profit that matches the tables |
 | T1 | **Grand Table** (built): the tycoon's offer, the contract, his grip on the market, the evidence, and the co-op showdown | L | Signing and refusing both lead to the showdown, nothing is lost for good, and the market recovers once he's beaten |
 | T2 | **The casino back rooms** (built) in Juran City, from badge 6: Team Torrent and their banker, the key card, rigged slot machine puzzle, about ten battles, and the casino reopening | L | He's gone from Tosa, beaten goons stay beaten, and the hotel buys from Pinestamp at a fair price |
-| 5b | **The terraces:** piece 5, the second map, paddies, rice recipes | L | The north path opens when the eighth person reaches four hearts, and rice becomes a dish |
+| 5b | **The terraces** (built): piece 5, the second map, paddies, rice recipes | L | The north path opens when the eighth person reaches four hearts, and rice becomes a dish |
 | 6 | **The cottage:** furnishing, catalogue, carver's furniture, kitchen, extension | M | Decorations can be placed, kept, moved and packed away |
 | 7 | **Your pitch, festival and polish:** shoppers at the pitch the tycoon leaves behind, store screen, harvest festival as the finale, balance pass | L | It plays from Uncle Seng's offer to the festival without the debug menu |
 

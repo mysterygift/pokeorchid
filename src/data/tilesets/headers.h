@@ -595,6 +595,18 @@ const struct Tileset gTileset_PinestampAllotments =
     .callback = NULL,
 };
 
+// The rice terraces north of them: paddies, clay banks and the aquifer
+const struct Tileset gTileset_PinestampTerraces =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PinestampTerraces,
+    .palettes = gTilesetPalettes_PinestampTerraces,
+    .metatiles = gMetatiles_PinestampTerraces,
+    .metatileAttributes = gMetatileAttributes_PinestampTerraces,
+    .callback = NULL,
+};
+
 // Changu Airport, outside and in: Slateport's shipyard and warehouses, the Cold Storage, runway and tarmac, and the
 // terminal interior. See dev_scripts/airport_tileset/build.py.
 const struct Tileset gTileset_ChanguAirport =
