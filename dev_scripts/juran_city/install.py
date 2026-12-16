@@ -53,7 +53,8 @@ class Pack:
         self.kept = sum(t is not None for t in self.tiles)
         self.pals = {n: list(TOSA.pal(n)) for n in range(16)}
         for k, n in SLOT.items():
-            self.pals[n] = [TOSA.pal(n)[0]] + list(kit.PALS[k].values())
+            # colour 0 is never drawn: it's the lamplight that GLOW's colours turn at night
+            self.pals[n] = [(248, 184, 56)] + list(kit.PALS[k].values())
         used = {c for m in self.meta.values() for e in m if e >> 12 == 6 for r in TOSA.tile(e & 0x3FF) for c in r}
         spare = [i for i in range(1, 16) if i not in used and self.pals[6][i] not in C.PAVE.values()]
         print("palette 6, colours the town never uses:", spare)
