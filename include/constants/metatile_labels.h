@@ -1762,6 +1762,17 @@
 #define METATILE_PinestampAllotments_Aubergines_Dry          0x236
 #define METATILE_PinestampAllotments_Aubergines_Wet          0x237
 #define METATILE_PinestampAllotments_Trodden                 0x238
+// gTileset_PinestampCottage
+#define METATILE_PinestampCottage_Catalogue_First            0x357
+#define METATILE_PinestampCottage_Catalogue_Last             0x35c
+#define METATILE_PinestampCottage_Bed_First                  0x35d
+#define METATILE_PinestampCottage_Bed_Last                   0x361
+#define METATILE_PinestampCottage_WorkTable_First            0x362
+#define METATILE_PinestampCottage_WorkTable_Last             0x365
+#define METATILE_PinestampCottage_Kitchen_First              0x366
+#define METATILE_PinestampCottage_Kitchen_Last               0x36e
+#define METATILE_PinestampCottage_Firewood_First             0x36f
+#define METATILE_PinestampCottage_Firewood_Last              0x376
 // end of gTileset_Pinestamp*
 
 #endif // GUARD_METATILE_LABELS_H

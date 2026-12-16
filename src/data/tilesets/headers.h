@@ -559,6 +559,18 @@ const struct Tileset gTileset_PinestampFestival =
 };
 
 // The allotments west of Pinestamp: beds and crops, barn, shed, greenhouse, hay, yard and fences.
+// Inside the cottage on the allotments: the secret base's blocks, for the furniture, and log walls, a bed and a kitchen
+const struct Tileset gTileset_PinestampCottage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PinestampCottage,
+    .palettes = gTilesetPalettes_PinestampCottage,
+    .metatiles = gMetatiles_PinestampCottage,
+    .metatileAttributes = gMetatileAttributes_PinestampCottage,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PinestampAllotments =
 {
     .isCompressed = TRUE,

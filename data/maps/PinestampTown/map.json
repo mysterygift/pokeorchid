@@ -2,7 +2,7 @@
   "id": "MAP_PINESTAMP_TOWN",
   "name": "PinestampTown",
   "layout": "LAYOUT_PINESTAMP_TOWN",
-  "music": "MUS_OLDALE",
+  "music": "MUS_BW_NUVEMA",
   "region_map_section": "MAPSEC_PINESTAMP_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -22,6 +22,11 @@
       "map": "MAP_ROUTE307",
       "offset": 2,
       "direction": "up"
+    },
+    {
+      "map": "MAP_PINESTAMP_ALLOTMENTS",
+      "offset": 11,
+      "direction": "left"
     }
   ],
   "object_events": [
@@ -219,6 +224,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PinestampTown_EventScript_Shopper3",
       "flag": "FLAG_TEMP_PINESTAMP_HIDE_MARKET"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 30,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PinestampTown_EventScript_HoneySeller",
+      "flag": "FLAG_TEMP_PINESTAMP_MARKET_OPEN"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 8,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PinestampTown_EventScript_Gardener",
+      "flag": "FLAG_TEMP_PINESTAMP_HIDE_GARDENER"
     }
   ],
   "warp_events": [
@@ -255,6 +286,13 @@
       "y": 12,
       "elevation": 0,
       "dest_map": "MAP_PINESTAMP_TOWN_HOUSE3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_PINESTAMP_TOWN_BAKERY",
       "dest_warp_id": "0"
     }
   ],
@@ -299,14 +337,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_ShowPokemartSign"
-    },
-    {
-      "type": "sign",
-      "x": 29,
-      "y": 10,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "PinestampTown_EventScript_BakeryDoor"
     },
     {
       "type": "sign",
@@ -403,6 +433,54 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "PinestampTown_EventScript_PackedStall"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PinestampTown_EventScript_SurplusMat"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PinestampTown_EventScript_SurplusMat"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PinestampTown_EventScript_SurplusMat"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PinestampTown_EventScript_SurplusMat"
+    },
+    {
+      "type": "sign",
+      "x": 25,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PinestampTown_EventScript_SurplusMat"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PinestampTown_EventScript_SurplusMat"
     }
   ],
   "region": "REGION_HOENN"

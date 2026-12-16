@@ -1,0 +1,51 @@
+// The bakery. The baker's here except on market days, and any partner in a stall can use the ovens
+// (docs/orchid/pinestamp_allotments.md). Everything the baker says is in PinestampTown's scripts.
+
+mapscripts PinestampTown_Bakery_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(PinestampTown_EventScript_CheckMarket)
+    }
+}
+
+// Where the baker can be reached from the shop
+script PinestampTown_Bakery_EventScript_Counter {
+    if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
+        msgbox(format("“Gone to the market! Come and find me on the green.”"), MSGBOX_SIGN)
+    }
+    end
+}
+
+script PinestampTown_Bakery_EventScript_Ovens {
+    lockall
+    callnative(Allotment_CanUseKitchen)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Two big ovens, and it's baking hot in front of them. Best leave them to the baker."))
+        releaseall
+        end
+    }
+    setvar(VAR_0x8006, ALLOTMENT_MAKER_KITCHEN)
+    call(PinestampAllotments_EventScript_MakeThings)
+    releaseall
+    end
+}
+
+script PinestampTown_Bakery_EventScript_Loaves {
+    msgbox(format("Rows of loaves and buns. The smell alone is worth the walk."), MSGBOX_SIGN)
+}
+
+script PinestampTown_Bakery_EventScript_Dough {
+    msgbox(format("Dough, left under a cloth to rise. It's twice the size it was a minute ago."), MSGBOX_SIGN)
+}
+
+script PinestampTown_Bakery_EventScript_Board {
+    msgbox(format("“Bread at six, buns at eight, tarts whenever there's pumpkin.”"), MSGBOX_SIGN)
+}
+
+script PinestampTown_Bakery_EventScript_Customer {
+    if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
+        msgbox(format("Nobody here but me. I'm early for tomorrow's loaf."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I only came in for a small loaf. I say that every day."), MSGBOX_NPC)
+    }
+    end
+}

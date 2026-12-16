@@ -2,6 +2,7 @@
 #include "malloc.h"
 #include "battle.h"
 #include "battle_setup.h"
+#include "cottage.h"
 #include "decoration.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -512,7 +513,7 @@ bool8 CurMapIsSecretBase(void)
      && (u8)gSaveBlock1Ptr->location.mapNum <= MAP_NUM(MAP_SECRET_BASE_SHRUB4))
         return TRUE;
     else
-        return FALSE;
+        return CurMapIsCottage();   // Orchid: the cottage on the Pinestamp allotments
 }
 
 void InitSecretBaseAppearance(bool8 hidePC)
@@ -522,7 +523,11 @@ void InitSecretBaseAppearance(bool8 hidePC)
     u8 *decorations;
     u8 *decorPos;
 
-    if (CurMapIsSecretBase())
+    if (CurMapIsCottage())
+    {
+        Cottage_SetUpRoom();
+    }
+    else if (CurMapIsSecretBase())
     {
         secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
         decorations = gSaveBlock1Ptr->secretBases[secretBaseIdx].decorations;

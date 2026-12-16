@@ -66,6 +66,7 @@ extern u8 gCurDecorationIndex;
 void InitDecorationContextItems(void);
 void DoSecretBaseDecorationMenu(u8 taskId);
 void ShowDecorationOnMap(u16 mapX, u16 mapY, u16 decoration);
+void GetDecorationSize(u32 decoration, s32 *width, s32 *height);
 void DoPlayerRoomDecorationMenu(u8 taskId);
 void ShowDecorationCategoriesWindow(u8 taskId);
 void CopyDecorationCategoryName(u8 *dest, u8 category);

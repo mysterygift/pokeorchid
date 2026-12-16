@@ -151,6 +151,18 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_NIGHT_SAFARI_5 94
 #define BERRY_TREE_NIGHT_SAFARI_6 95
 
+// Pinestamp allotments, two rows of five
+#define BERRY_TREE_PINESTAMP_1 96
+#define BERRY_TREE_PINESTAMP_2 97
+#define BERRY_TREE_PINESTAMP_3 98
+#define BERRY_TREE_PINESTAMP_4 99
+#define BERRY_TREE_PINESTAMP_5 100
+#define BERRY_TREE_PINESTAMP_6 101
+#define BERRY_TREE_PINESTAMP_7 102
+#define BERRY_TREE_PINESTAMP_8 103
+#define BERRY_TREE_PINESTAMP_9 104
+#define BERRY_TREE_PINESTAMP_10 105
+
 // Remainder are unused
 
 #define BERRY_TREES_COUNT 128

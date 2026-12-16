@@ -1,4 +1,5 @@
 #include "global.h"
+#include "allotment.h"
 #include "item_use.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -67,6 +68,8 @@ static void ItemUseOnFieldCB_Itemfinder(u8);
 static void ItemUseOnFieldCB_Berry(u8);
 static void ItemUseOnFieldCB_WailmerPailBerry(u8);
 static void ItemUseOnFieldCB_WailmerPailSudowoodo(u8);
+static void ItemUseOnFieldCB_WailmerPailAllotment(u8);
+static void ItemUseOnFieldCB_MulchAllotment(u8);
 static bool8 TryToWaterSudowoodo(void);
 static void BootUpSoundTMHM(u8);
 static void Task_ShowTMHMContainedMessage(u8);
@@ -811,6 +814,11 @@ void ItemUseOutOfBattle_WailmerPail(u8 taskId)
         sItemUseOnFieldCB = ItemUseOnFieldCB_WailmerPailBerry;
         SetUpItemUseOnFieldCallback(taskId);
     }
+    else if (Allotment_CanUsePail())
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_WailmerPailAllotment;
+        SetUpItemUseOnFieldCallback(taskId);
+    }
     else
     {
         DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
@@ -821,6 +829,34 @@ static void ItemUseOnFieldCB_WailmerPailBerry(u8 taskId)
 {
     LockPlayerFieldControls();
     ScriptContext_SetupScript(BerryTree_EventScript_ItemUseWailmerPail);
+    DestroyTask(taskId);
+}
+
+static void ItemUseOnFieldCB_WailmerPailAllotment(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(PinestampAllotments_EventScript_UsePail);
+    DestroyTask(taskId);
+}
+
+// Orchid: on a row of crops in the Pinestamp allotments
+void ItemUseOutOfBattle_Mulch(u8 taskId)
+{
+    if (Allotment_CanUseMulch())
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_MulchAllotment;
+        SetUpItemUseOnFieldCallback(taskId);
+    }
+    else
+    {
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+    }
+}
+
+static void ItemUseOnFieldCB_MulchAllotment(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(PinestampAllotments_EventScript_UseMulch);
     DestroyTask(taskId);
 }
 
@@ -848,6 +884,13 @@ static void ItemUseOnFieldCB_WailmerPailSudowoodo(u8 taskId)
 void ItemUseOutOfBattle_Medicine(u8 taskId)
 {
     gItemUseCB = ItemUseCB_Medicine;
+    SetUpItemUseCallback(taskId);
+}
+
+// Orchid: from the Pinestamp allotments
+void ItemUseOutOfBattle_Jam(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_Jam;
     SetUpItemUseCallback(taskId);
 }
 

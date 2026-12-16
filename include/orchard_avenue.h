@@ -34,6 +34,7 @@ void OrchardAvenue_AddPoints(u32 points);
 bool32 OrchardAvenue_AddVisit(u32 plot);
 u32 OrchardAvenue_GetShopIncome(u32 plot);
 u32 OrchardAvenue_GetDailyIncome(void);
+void OrchardAvenue_PauseTakings(bool32 paused);
 void OrchardAvenue_NewDay(u32 days);
 u32 OrchardAvenue_GetPlayerPrice(u32 price, u32 percent);
 u32 OrchardAvenue_ApplyService(struct Pokemon *mon, u32 type, u32 rank, u32 service);

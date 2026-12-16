@@ -7801,6 +7801,72 @@
       "secondary_tileset": "gTileset_InkaGym",
       "border_filepath": "data/layouts/InkaCity_Gym_Hall4/border.bin",
       "blockdata_filepath": "data/layouts/InkaCity_Gym_Hall4/map.bin"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_ALLOTMENTS",
+      "name": "PinestampAllotments_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampAllotments",
+      "border_filepath": "data/layouts/PinestampAllotments/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampAllotments/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_COTTAGE",
+      "name": "PinestampCottage_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_PinestampCottage",
+      "border_filepath": "data/layouts/PinestampCottage/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampCottage/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_ALLOTMENTS_CLEARED",
+      "name": "PinestampAllotments_Cleared_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampAllotments",
+      "border_filepath": "data/layouts/PinestampAllotments_Cleared/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampAllotments_Cleared/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_ALLOTMENTS_BUILT",
+      "name": "PinestampAllotments_Built_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampAllotments",
+      "border_filepath": "data/layouts/PinestampAllotments_Built/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampAllotments_Built/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_TOWN_BAKERY",
+      "name": "PinestampTown_Bakery_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_HawkerCentre",
+      "border_filepath": "data/layouts/PinestampTown_Bakery/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampTown_Bakery/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_COTTAGE_START",
+      "name": "PinestampCottage_Start_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_PinestampCottage",
+      "border_filepath": "data/layouts/PinestampCottage_Start/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampCottage_Start/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

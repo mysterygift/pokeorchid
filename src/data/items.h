@@ -3484,14 +3484,14 @@ const struct ItemInfo gItemsInfo[] =
             "the soil faster."),
     #else
         .description = COMPOUND_STRING(
-            "It appears to be\n"
-            "unsuitable for\n"
-            "the soil."),
+            "Spread it on a row\n"
+            "of crops and they'll\n"
+            "grow faster."),
     #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Mulch,
         .secondaryId = ITEM_TO_MULCH(ITEM_GROWTH_MULCH),
         .flingPower = 30,
         .iconPic = gItemIcon_Mulch,
@@ -3510,14 +3510,14 @@ const struct ItemInfo gItemsInfo[] =
             "slows Berry growth."),
     #else
         .description = COMPOUND_STRING(
-            "It appears to be\n"
-            "unsuitable for\n"
-            "the soil."),
+            "Keeps soil damp, so\n"
+            "crops only need to\n"
+            "be watered once."),
     #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Mulch,
         .secondaryId = ITEM_TO_MULCH(ITEM_DAMP_MULCH),
         .flingPower = 30,
         .iconPic = gItemIcon_Mulch,
@@ -3536,14 +3536,14 @@ const struct ItemInfo gItemsInfo[] =
             "remain on plants."),
     #else
         .description = COMPOUND_STRING(
-            "It appears to be\n"
-            "unsuitable for\n"
-            "the soil."),
+            "Stops crops being\n"
+            "nibbled, and saves\n"
+            "a seed from each."),
     #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Mulch,
         .secondaryId = ITEM_TO_MULCH(ITEM_STABLE_MULCH),
         .flingPower = 30,
         .iconPic = gItemIcon_StableMulch,
@@ -3554,7 +3554,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Gooey Mulch"),
         .pluralName = ITEM_PLURAL_NAME("Gooey Mulch"),
-        .price = 200,
+        .price = 400,
     #if OW_BERRY_MULCH_USAGE == TRUE
         .description = COMPOUND_STRING(
             "Ups the times new\n"
@@ -3562,14 +3562,14 @@ const struct ItemInfo gItemsInfo[] =
             "mature ones withered."),
     #else
         .description = COMPOUND_STRING(
-            "It appears to be\n"
-            "unsuitable for\n"
-            "the soil."),
+            "Crops come up once\n"
+            "more after they've\n"
+            "been picked."),
     #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Mulch,
         .secondaryId = ITEM_TO_MULCH(ITEM_GOOEY_MULCH),
         .flingPower = 30,
         .iconPic = gItemIcon_Mulch,
@@ -3580,7 +3580,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Rich Mulch"),
         .pluralName = ITEM_PLURAL_NAME("Rich Mulch"),
-        .price = 200,
+        .price = 300,
     #if OW_BERRY_MULCH_USAGE == TRUE
         .description = COMPOUND_STRING(
             "A fertilizer for\n"
@@ -3588,14 +3588,14 @@ const struct ItemInfo gItemsInfo[] =
             "increases the harvest."),
     #else
         .description = COMPOUND_STRING(
-            "It appears to be\n"
-            "unsuitable for\n"
-            "the soil."),
+            "Feeds a row of crops,\n"
+            "for one more to pick\n"
+            "from each of them."),
     #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Mulch,
         .secondaryId = ITEM_TO_MULCH(ITEM_RICH_MULCH),
         .flingPower = 30,
         .iconPic = gItemIcon_Mulch,
@@ -3606,7 +3606,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Surprise Mulch"),
         .pluralName = ITEM_PLURAL_NAME("Surprise Mulch"),
-        .price = 200,
+        .price = 300,
     #if OW_BERRY_MULCH_USAGE == TRUE
         .description = COMPOUND_STRING(
             "A fertilizer for\n"
@@ -3614,14 +3614,14 @@ const struct ItemInfo gItemsInfo[] =
             "causes mutations."),
     #else
         .description = COMPOUND_STRING(
-            "It appears to be\n"
-            "unsuitable for\n"
-            "the soil."),
+            "Something else may\n"
+            "come up in among a\n"
+            "row of crops."),
     #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Mulch,
         .secondaryId = ITEM_TO_MULCH(ITEM_SURPRISE_MULCH),
         .flingPower = 30,
         .iconPic = gItemIcon_Mulch,
@@ -3632,7 +3632,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Boost Mulch"),
         .pluralName = ITEM_PLURAL_NAME("Boost Mulch"),
-        .price = 200,
+        .price = 400,
     #if OW_BERRY_MULCH_USAGE == TRUE
         .description = COMPOUND_STRING(
             "Increases the Berry\n"
@@ -3640,14 +3640,14 @@ const struct ItemInfo gItemsInfo[] =
             "grown by watering."),
     #else
         .description = COMPOUND_STRING(
-            "It appears to be\n"
-            "unsuitable for\n"
-            "the soil."),
+            "Crops give one more\n"
+            "to pick for every\n"
+            "time they're watered."),
     #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Mulch,
         .secondaryId = ITEM_TO_MULCH(ITEM_BOOST_MULCH),
         .flingPower = 30,
         .iconPic = gItemIcon_Mulch,
@@ -3658,7 +3658,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Amaze Mulch"),
         .pluralName = ITEM_PLURAL_NAME("Amaze Mulch"),
-        .price = 200,
+        .price = 800,
     #if OW_BERRY_MULCH_USAGE == TRUE
         .description = COMPOUND_STRING(
             "A fertilizer with the\n"
@@ -3666,14 +3666,14 @@ const struct ItemInfo gItemsInfo[] =
             "and Surprise Mulch."),
     #else
         .description = COMPOUND_STRING(
-            "It appears to be\n"
-            "unsuitable for\n"
-            "the soil."),
+            "Rich, Boost and\n"
+            "Surprise Mulch, all\n"
+            "in the one bag."),
     #endif
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_GROWTH,
-        .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Mulch,
         .secondaryId = ITEM_TO_MULCH(ITEM_AMAZE_MULCH),
         .flingPower = 30,
         .iconPic = gItemIcon_Mulch,
@@ -16186,6 +16186,47 @@ const struct ItemInfo gItemsInfo[] =
         .flingPower = 30,
         .iconPic = gItemIcon_GreenTea,
         .iconPalette = gItemIconPalette_GreenTea,
+    },
+
+    // Taken out of the farm store at the Pinestamp allotments, or bought at the market (src/allotment.c)
+    [ITEM_FARM_LOAF] =
+    {
+        .name = ITEM_NAME("Farmhouse Loaf"),
+        .pluralName = ITEM_PLURAL_NAME("Farmhouse Loaves"),
+        .price = 500,
+        .holdEffectParam = 80,
+        .description = COMPOUND_STRING(
+            "Fresh Pinestamp\n"
+            "bread. Restores HP\n"
+            "by 80 points."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HEALTH_RECOVERY,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Medicine,
+        .battleUsage = EFFECT_ITEM_RESTORE_HP,
+        .effect = gItemEffect_FarmLoaf,
+        .flingPower = 30,
+        .iconPic = gItemIcon_OldGateau,
+        .iconPalette = gItemIconPalette_FarmLoaf,
+    },
+
+    [ITEM_FARM_JAM] =
+    {
+        .name = ITEM_NAME("Pinestamp Jam"),
+        .pluralName = ITEM_PLURAL_NAME("Pinestamp Jam"),
+        .price = 600,
+        .holdEffectParam = 15, // friendship
+        .description = COMPOUND_STRING(
+            "A jar of jam. It\n"
+            "makes a Pokémon\n"
+            "more friendly."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_STAT_BOOST_DRINK,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Jam,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Honey,
+        .iconPalette = gItemIconPalette_FarmJam,
     },
 };
 

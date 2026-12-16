@@ -59,10 +59,16 @@
 #define SUB_QUEST_7          6
 #define SUB_QUEST_8          7
 
-// Orchid quest names (src/data/quests.h). QUEST_4 onward are still numbered placeholders.
+// Orchid quest names (src/data/quests.h). QUEST_9 onward are still numbered placeholders.
 #define QUEST_GBA_BATTERIES     QUEST_1     // Tosa Port: the GBA kid's flat batteries; find his dad
 #define QUEST_HEART_SCALE       QUEST_2     // Tosa Port: show the old man a Heart Scale
 #define QUEST_TASTE_OF_HOME     QUEST_3     // Changu City Café: bring the Kalos expat an Old Gateau
+
+#define QUEST_FARM_SOW          QUEST_4     // Pinestamp allotments: Uncle Seng's lessons, in order (ALLOTMENT_LESSON_*)
+#define QUEST_FARM_WATER        QUEST_5
+#define QUEST_FARM_HARVEST      QUEST_6
+#define QUEST_FARM_MAKE         QUEST_7
+#define QUEST_FARM_SELL         QUEST_8     // the reward is HM01 Cut
 
 // steps per quest that has them
 #define QUEST_GBA_BATTERIES_SUB_COUNT 2

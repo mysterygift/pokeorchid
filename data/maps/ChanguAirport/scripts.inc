@@ -236,6 +236,132 @@ ChanguAirport_EventScript_TerminalWorker::
 	return
 
 
+ChanguAirport_EventScript_MulchSeller::
+# 158 "data/maps/ChanguAirport/scripts.pory"
+	lock
+# 159 "data/maps/ChanguAirport/scripts.pory"
+	faceplayer
+# 160 "data/maps/ChanguAirport/scripts.pory"
+	callnative Allotment_GetState
+# 161 "data/maps/ChanguAirport/scripts.pory"
+	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
+	goto_if_ne ChanguAirport_EventScript_MulchSeller_2
+# 166 "data/maps/ChanguAirport/scripts.pory"
+	message ChanguAirport_EventScript_MulchSeller_Text_1
+# 167 "data/maps/ChanguAirport/scripts.pory"
+	waitmessage
+# 168 "data/maps/ChanguAirport/scripts.pory"
+	goto_if_set FLAG_BADGE08_GET, ChanguAirport_EventScript_MulchSeller_5
+# 170 "data/maps/ChanguAirport/scripts.pory"
+	goto_if_set FLAG_BADGE06_GET, ChanguAirport_EventScript_MulchSeller_6
+# 172 "data/maps/ChanguAirport/scripts.pory"
+	goto_if_set FLAG_BADGE04_GET, ChanguAirport_EventScript_MulchSeller_7
+# 175 "data/maps/ChanguAirport/scripts.pory"
+	pokemart ChanguAirport_Mart_Mulch1
+ChanguAirport_EventScript_MulchSeller_4:
+# 177 "data/maps/ChanguAirport/scripts.pory"
+	goto_if_set FLAG_BADGE08_GET, ChanguAirport_EventScript_MulchSeller_13
+# 180 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_EventScript_MulchSeller_Text_3
+ChanguAirport_EventScript_MulchSeller_12:
+# 182 "data/maps/ChanguAirport/scripts.pory"
+	release
+	end
+
+ChanguAirport_EventScript_MulchSeller_2:
+# 162 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_EventScript_MulchSeller_Text_0
+# 163 "data/maps/ChanguAirport/scripts.pory"
+	release
+	end
+
+ChanguAirport_EventScript_MulchSeller_5:
+# 169 "data/maps/ChanguAirport/scripts.pory"
+	pokemart ChanguAirport_Mart_Mulch4
+	goto ChanguAirport_EventScript_MulchSeller_4
+
+ChanguAirport_EventScript_MulchSeller_6:
+# 171 "data/maps/ChanguAirport/scripts.pory"
+	pokemart ChanguAirport_Mart_Mulch3
+	goto ChanguAirport_EventScript_MulchSeller_4
+
+ChanguAirport_EventScript_MulchSeller_7:
+# 173 "data/maps/ChanguAirport/scripts.pory"
+	pokemart ChanguAirport_Mart_Mulch2
+	goto ChanguAirport_EventScript_MulchSeller_4
+
+ChanguAirport_EventScript_MulchSeller_13:
+# 178 "data/maps/ChanguAirport/scripts.pory"
+	msgbox ChanguAirport_EventScript_MulchSeller_Text_2
+	goto ChanguAirport_EventScript_MulchSeller_12
+
+
+	.align 2
+# 186 "data/maps/ChanguAirport/scripts.pory"
+ChanguAirport_Mart_Mulch1:
+# 187 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_GROWTH_MULCH
+# 188 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_DAMP_MULCH
+# 189 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_STABLE_MULCH
+	.2byte ITEM_NONE
+
+	.align 2
+# 192 "data/maps/ChanguAirport/scripts.pory"
+ChanguAirport_Mart_Mulch2:
+# 193 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_GROWTH_MULCH
+# 194 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_DAMP_MULCH
+# 195 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_STABLE_MULCH
+# 196 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_RICH_MULCH
+# 197 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_SURPRISE_MULCH
+	.2byte ITEM_NONE
+
+	.align 2
+# 200 "data/maps/ChanguAirport/scripts.pory"
+ChanguAirport_Mart_Mulch3:
+# 201 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_GROWTH_MULCH
+# 202 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_DAMP_MULCH
+# 203 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_STABLE_MULCH
+# 204 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_RICH_MULCH
+# 205 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_SURPRISE_MULCH
+# 206 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_GOOEY_MULCH
+# 207 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_BOOST_MULCH
+	.2byte ITEM_NONE
+
+	.align 2
+# 210 "data/maps/ChanguAirport/scripts.pory"
+ChanguAirport_Mart_Mulch4:
+# 211 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_GROWTH_MULCH
+# 212 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_DAMP_MULCH
+# 213 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_STABLE_MULCH
+# 214 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_RICH_MULCH
+# 215 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_SURPRISE_MULCH
+# 216 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_GOOEY_MULCH
+# 217 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_BOOST_MULCH
+# 218 "data/maps/ChanguAirport/scripts.pory"
+	.2byte ITEM_AMAZE_MULCH
+	.2byte ITEM_NONE
+
 # 136 "data/maps/ChanguAirport/scripts.pory"
 ChanguAirport_ATCPolice_Movement_0:
 # 136 "data/maps/ChanguAirport/scripts.pory"
@@ -373,3 +499,29 @@ ChanguAirport_EventScript_TerminalWorker_Text_0:
 	.string "Sorry, Orchard Avenue's still a building\n"
 	.string "site. The boss is waiting on a word from\l"
 	.string "Larry, over at the Gym in Changu City.$"
+
+ChanguAirport_EventScript_MulchSeller_Text_0:
+# 162 "data/maps/ChanguAirport/scripts.pory"
+	.string "I cut the grass for the whole airport.\n"
+	.string "You wouldn't believe how much mulch it\l"
+	.string "makes!\p"
+	.string "It's wasted on me, though. If you ever\n"
+	.string "find yourself with a vegetable patch,\l"
+	.string "come and see me.$"
+
+ChanguAirport_EventScript_MulchSeller_Text_1:
+# 166 "data/maps/ChanguAirport/scripts.pory"
+	.string "I cut the grass for the whole airport,\n"
+	.string "and it all ends up as mulch. Want some\l"
+	.string "for that farm of yours?$"
+
+ChanguAirport_EventScript_MulchSeller_Text_2:
+# 178 "data/maps/ChanguAirport/scripts.pory"
+	.string "One bag for each row, remember. Happy\n"
+	.string "growing!$"
+
+ChanguAirport_EventScript_MulchSeller_Text_3:
+# 180 "data/maps/ChanguAirport/scripts.pory"
+	.string "One bag for each row, remember. I'm\n"
+	.string "working on some better mixes, so come\l"
+	.string "back when you've a few more badges!$"

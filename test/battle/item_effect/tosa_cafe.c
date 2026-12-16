@@ -37,6 +37,19 @@ SINGLE_BATTLE_TEST("Kaya Toast restores 60 HP")
     }
 }
 
+SINGLE_BATTLE_TEST("Farmhouse Loaf restores 80 HP")
+{
+    GIVEN {
+        ASSUME(gItemsInfo[ITEM_FARM_LOAF].battleUsage == EFFECT_ITEM_RESTORE_HP);
+        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_FARM_LOAF, partyIndex: 0); }
+    } SCENE {
+        HP_BAR(player, damage: -80);
+    }
+}
+
 SINGLE_BATTLE_TEST("Green Tea restores 30 HP")
 {
     GIVEN {

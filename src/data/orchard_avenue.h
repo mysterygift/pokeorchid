@@ -185,20 +185,15 @@ static const struct OrchardStock sFloristStock[] =
 {
     {ITEM_ORAN_BERRY,     1, 10},
     {ITEM_PERSIM_BERRY,   1, 10},
-    {ITEM_GROWTH_MULCH,   1, 5},
     {ITEM_LEPPA_BERRY,    2, 5},
-    {ITEM_DAMP_MULCH,     2, 5},
     {ITEM_SITRUS_BERRY,   3, 10},
-    {ITEM_STABLE_MULCH,   3, 5},
     {ITEM_LUM_BERRY,      4, 5},
-    {ITEM_RICH_MULCH,     4, 5},
     {ITEM_POMEG_BERRY,    5, 5},
     {ITEM_KELPSY_BERRY,   5, 5},
-    {ITEM_QUALOT_BERRY,   5, 5},
+    {ITEM_QUALOT_BERRY,   6, 5},
     {ITEM_HONDEW_BERRY,   6, 5},
-    {ITEM_GREPA_BERRY,    6, 5},
-    {ITEM_TAMATO_BERRY,   6, 5},
-    {ITEM_AMAZE_MULCH,    8, 5},
+    {ITEM_GREPA_BERRY,    7, 5},
+    {ITEM_TAMATO_BERRY,   8, 5},
     {}
 };
 

@@ -1,0 +1,1643 @@
+// The Pinestamp allotments (docs/orchid/pinestamp_allotments.md).
+// The rules are in src/allotment.c, the numbers in src/data/allotment.h and the map in dev_scripts/pinestamp_allotments/.
+// VAR_TEMP_1 = 1 until Uncle Seng has introduced himself.
+// FLAG_TEMP_11 hides the tractor, FLAG_TEMP_12 the Pokémon that helps with the overgrown land and FLAG_TEMP_13 the Combee.
+
+mapscripts PinestampAllotments_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(Allotment_GetState)
+        if (var(VAR_RESULT) == ALLOTMENT_STATE_NEW) {
+            setvar(VAR_TEMP_1, 1)
+        }
+        callnative(Allotment_PlaceObjects)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(Allotment_DrawFarm)
+    }
+}
+
+// ---- Uncle Seng ----
+
+// He waits at (37, 17). The triggers are at x 45, across the road in from town
+movement PinestampAllotments_Movement_SengNotices {
+    walk_right
+    face_right
+}
+
+movement PinestampAllotments_Movement_SengTo14 { walk_up * 3 walk_right * 6 }
+movement PinestampAllotments_Movement_SengTo15 { walk_up * 2 walk_right * 6 }
+movement PinestampAllotments_Movement_SengTo16 { walk_up walk_right * 6 }
+movement PinestampAllotments_Movement_SengTo17 { walk_right * 6 }
+movement PinestampAllotments_Movement_SengFrom14 { walk_left * 6 walk_down * 3 walk_left face_right }
+movement PinestampAllotments_Movement_SengFrom15 { walk_left * 6 walk_down * 2 walk_left face_right }
+movement PinestampAllotments_Movement_SengFrom16 { walk_left * 6 walk_down walk_left face_right }
+movement PinestampAllotments_Movement_SengFrom17 { walk_left * 7 face_right }
+
+script PinestampAllotments_EventScript_MeetSeng {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    playse(SE_PIN)
+    applymovement(LOCALID_PLAYER, moves(face_left))
+    applymovement(LOCALID_PINESTAMP_SENG, PinestampAllotments_Movement_SengNotices)
+    waitmovement(0)
+    getplayerxy(VAR_0x8008, VAR_0x8009)
+    switch (var(VAR_0x8009)) {
+        case 14: applymovement(LOCALID_PINESTAMP_SENG, PinestampAllotments_Movement_SengTo14)
+        case 15: applymovement(LOCALID_PINESTAMP_SENG, PinestampAllotments_Movement_SengTo15)
+        case 16: applymovement(LOCALID_PINESTAMP_SENG, PinestampAllotments_Movement_SengTo16)
+        default: applymovement(LOCALID_PINESTAMP_SENG, PinestampAllotments_Movement_SengTo17)
+    }
+    waitmovement(LOCALID_PINESTAMP_SENG)
+    callnative(Allotment_Offer)
+    msgbox(format("Ah, a visitor! Don't see many of those down here.\pEveryone calls me Uncle Seng. I look after the allotments.\nWell, I look after what's left of them."))
+    msgbox(format("Half the town used to grow something here. Then people got busy, and the weeds didn't.\pThat bed behind me has been empty for years. Good soil, too."))
+    call(PinestampAllotments_EventScript_OfferBed)
+    closemessage
+    switch (var(VAR_0x8009)) {
+        case 14: applymovement(LOCALID_PINESTAMP_SENG, PinestampAllotments_Movement_SengFrom14)
+        case 15: applymovement(LOCALID_PINESTAMP_SENG, PinestampAllotments_Movement_SengFrom15)
+        case 16: applymovement(LOCALID_PINESTAMP_SENG, PinestampAllotments_Movement_SengFrom16)
+        default: applymovement(LOCALID_PINESTAMP_SENG, PinestampAllotments_Movement_SengFrom17)
+    }
+    waitmovement(LOCALID_PINESTAMP_SENG)
+    releaseall
+    end
+}
+
+script(local) PinestampAllotments_EventScript_OfferBed {
+    msgbox(format("How about it? Would you like to grow something?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No hurry. The soil isn't going anywhere.\pIf you change your mind, I'm always here."))
+        return
+    }
+    callnative(Allotment_Start)
+    if (!checkitem(ITEM_WAILMER_PAIL)) {
+        msgbox(format("Ha! I knew it. You've got gardener's hands.\pYou'll need something to water with."))
+        giveitem(ITEM_WAILMER_PAIL)
+    } else {
+        msgbox(format("Ha! I knew it. You've got gardener's hands.\nAnd you've brought your own pail!"))
+    }
+    msgbox(format("And seeds, of course. Pak choi and carrots, the easy ones."))
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received six pak choi seeds and six carrot seeds!"))
+    waitfanfare
+    waitmessage
+    call(PinestampAllotments_EventScript_HowItWorks)
+    msgbox(format("The gate's on the far side of the bed. Off you go!"))
+    call(PinestampAllotments_EventScript_NextLesson)
+    return
+}
+
+script(local) PinestampAllotments_EventScript_HowItWorks {
+    msgbox(format("It's simple. Face a bare patch of soil and choose what to sow.\pWater it once, and again when it's grown a bit. The more you water, the more you pick."))
+    msgbox(format("If you ever come across somebody selling mulch, buy a bag. One bag does a whole row, and each sort does something different."))
+    msgbox(format("Nothing dies if you forget. This is a garden, not a Gym.\pWhatever you pick goes into the farm store, over by the seed sacks."))
+    msgbox(format("The berry patch up behind the pond is yours as well.\nTen trees, if you've got the Berries for it."))
+    msgbox(format("The town has a market on Wednesdays and Saturdays. Sell what you grow there, and buy better seeds.\pAny other day, try the seed merchant at the gate. And the miller likes a swap.\pCheck the notice board first. It says what people want."))
+    msgbox(format("And use the cottage! It comes with the bed. The bed in the garden, I mean. Though there's one of the other sort inside, too.\pThere's a work table as well, if you'd rather sell something made than something muddy."))
+    msgbox(format("Grow some wheat and the miller will grind it for you. The baker's mad for flour.\pAnd if you get on well with the market people, ask to be a partner. They've all got kitchens!"))
+    return
+}
+
+script PinestampAllotments_EventScript_Seng {
+    lock
+    faceplayer
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        msgbox(format("That bed's still empty, you know."))
+        call(PinestampAllotments_EventScript_OfferBed)
+        release
+        end
+    }
+    call(PinestampAllotments_EventScript_Lessons)
+    callnative(Allotment_HasMetalCoat)
+    if (var(VAR_RESULT) == TRUE) {
+        call(PinestampAllotments_EventScript_MetalCoat)
+    }
+    setvar(VAR_0x8004, ALLOTMENT_RESIDENT_SENG)
+    callnative(Allotment_Chat)
+    call(PinestampAllotments_EventScript_PerkNews)
+    message(format("Anything you need?"))
+    call(PinestampAllotments_EventScript_Neighbour)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_TALK_IMPROVE:
+            call(PinestampAllotments_EventScript_Improve)
+        case ALLOTMENT_TALK_LAND:
+            call(PinestampAllotments_EventScript_LandHint)
+        case ALLOTMENT_TALK_HELP:
+            call(PinestampAllotments_EventScript_HowItWorks)
+        default:
+            msgbox(format("Then I'll get back to my tea."))
+    }
+    release
+    end
+}
+
+// What he says first. Each lesson the player has finished leads on to the next
+script(local) PinestampAllotments_EventScript_Lessons {
+    callnative(Allotment_GetLesson)
+    if (var(VAR_RESULT) == ALLOTMENT_LESSON_NOT_SET) {
+        msgbox(format("Now that you've settled in, let me show you how it's all done.\pJust the basics. It won't take long."))
+        call(PinestampAllotments_EventScript_NextLesson)
+        callnative(Allotment_GetLesson)
+    }
+    while (var(VAR_RESULT) == ALLOTMENT_LESSON_DONE) {
+        switch (var(VAR_0x8004)) {
+            case ALLOTMENT_LESSON_SOW:
+                msgbox(format("You've got something in the ground! That bed's been waiting years for this."))
+                completequest(QUEST_FARM_SOW)
+            case ALLOTMENT_LESSON_WATER:
+                msgbox(format("Nice and damp. You've a light touch with that pail.\pHave these. Cabbages take their time, so get them in early."))
+                callnative(Allotment_GiveCabbageSeeds)
+                playfanfare(MUS_OBTAIN_ITEM)
+                message(format("{PLAYER} received six cabbage seeds and six carrot seeds!"))
+                waitfanfare
+                waitmessage
+                completequest(QUEST_FARM_WATER)
+            case ALLOTMENT_LESSON_HARVEST:
+                msgbox(format("Your first harvest! Doesn't it look better than anything in a shop?"))
+                completequest(QUEST_FARM_HARVEST)
+            case ALLOTMENT_LESSON_MAKE:
+                msgbox(format("You made that? At that old table? My wife used to do her pickles there.\pHere. She'd want you to have this."))
+                giveitem(ITEM_MIRACLE_SEED)
+                completequest(QUEST_FARM_MAKE)
+            default:
+                msgbox(format("Sown, grown and sold! That's all there is to it. The rest is weather."))
+                if (!checkitem(ITEM_HM01)) {
+                    msgbox(format("You'd better have this, then. I'm too old to use it."))
+                    giveitem(ITEM_HM01)
+                }
+                completequest(QUEST_FARM_SELL)
+                msgbox(format("Teach Cut to one of your Pokémon, then walk down the road to where the brush starts.\pThere's a lot more farm under there. If you clear it, it's yours."))
+        }
+        call(PinestampAllotments_EventScript_NextLesson)
+        callnative(Allotment_GetLesson)
+    }
+    callnative(Allotment_GetReport)
+    if (var(VAR_RESULT) == ALLOTMENT_REPORT_NO_SEEDS) {
+        msgbox(format("Out of seeds? It happens to all of us.\pHere, have some of my pak choi. I always save too many."))
+        callnative(Allotment_GiveSpareSeeds)
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{PLAYER} received some pak choi seeds!"))
+        waitfanfare
+        waitmessage
+        return
+    }
+    copyvar(VAR_0x8006, VAR_RESULT)
+    callnative(Allotment_GetLesson)
+    if (var(VAR_RESULT) == ALLOTMENT_LESSON_TO_DO) {
+        call(PinestampAllotments_EventScript_LessonHint)
+        return
+    }
+    switch (var(VAR_0x8006)) {
+        case ALLOTMENT_REPORT_RIPE:
+            msgbox(format("Have you seen your beds? There's something ready to pick!"))
+        case ALLOTMENT_REPORT_DRY:
+            msgbox(format("Your crops could do with a drink, I'd say."))
+        case ALLOTMENT_REPORT_EMPTY:
+            msgbox(format("Nothing in the ground and a pocket full of seeds! What are you waiting for?"))
+        default:
+            msgbox(format("It's all coming along nicely. Now we wait.\pThat's the hard part."))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_NextLesson {
+    callnative(Allotment_NextLesson)
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_LESSON_SOW: startquest(QUEST_FARM_SOW)
+        case ALLOTMENT_LESSON_WATER: startquest(QUEST_FARM_WATER)
+        case ALLOTMENT_LESSON_HARVEST: startquest(QUEST_FARM_HARVEST)
+        case ALLOTMENT_LESSON_MAKE: startquest(QUEST_FARM_MAKE)
+        case ALLOTMENT_LESSON_SELL: startquest(QUEST_FARM_SELL)
+    }
+    return
+}
+
+// VAR_0x8004 = the lesson
+script(local) PinestampAllotments_EventScript_LessonHint {
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_LESSON_SOW:
+            msgbox(format("First things first. Walk up to your bed, face a bare patch and sow something."))
+        case ALLOTMENT_LESSON_WATER:
+            msgbox(format("Next, give something a drink. Face a plant and use your Wailmer Pail."))
+        case ALLOTMENT_LESSON_HARVEST:
+            msgbox(format("Now be patient. When something's ripe, go and pick it.\pPak choi's the quickest. A night in the cottage helps, too."))
+        case ALLOTMENT_LESSON_MAKE:
+            msgbox(format("There's a work table in the cottage. Try making something to sell.\pTwo carrots and a cabbage make a jar of pickles. And there's wheat seed at the gate, if you'd like straw for a basket."))
+        default:
+            msgbox(format("The market's in town on Wednesdays and Saturdays. Take something along and sell it!\pThe notice board says when the next one is."))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_MetalCoat {
+    msgbox(format("I had a look in the old tool shed, now that we can get to it.\pMostly spiders. But this was in a drawer."))
+    giveitem(ITEM_METAL_COAT)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("No room in your Bag? I'll hang on to it."))
+        return
+    }
+    callnative(Allotment_TookMetalCoat)
+    msgbox(format("Try it on that Scyther of yours. I hear they take to it."))
+    return
+}
+
+// In case the first one went on something else: without a Scizor the rest of the land stays shut
+script(local) PinestampAllotments_EventScript_AnotherMetalCoat {
+    showmoneybox(17, 0)
+    msgbox(format("If you've used that Metal Coat up, I could send off for another. They want ¥3,000 for it. Shall I?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        hidemoneybox
+        return
+    }
+    checkmoney(3000)
+    if (var(VAR_RESULT) == FALSE) {
+        hidemoneybox
+        msgbox(format("Ah, you're a bit short. Ask me again after the market."))
+        return
+    }
+    checkitemspace(ITEM_METAL_COAT)
+    if (var(VAR_RESULT) == FALSE) {
+        hidemoneybox
+        msgbox(format("Best make some room in your Bag first."))
+        return
+    }
+    removemoney(3000)
+    updatemoneybox
+    playse(SE_SHOP)
+    msgbox(format("As luck would have it, the post's just been."))
+    hidemoneybox
+    giveitem(ITEM_METAL_COAT)
+    return
+}
+
+// ---- Improving the farm ----
+
+script(local) PinestampAllotments_EventScript_Improve {
+    callnative(Allotment_PushUpgrades)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_UPGRADES_NO_LAND:
+            msgbox(format("I know people who'd build you all sorts. But where would we put it?\pClear some more land first."))
+            return
+        case ALLOTMENT_UPGRADES_ALL_DONE:
+            msgbox(format("Improve it? Look at it! I can't think of a single thing it needs."))
+            return
+    }
+    showmoneybox(17, 0)
+    message(format("What would you like? I know people. They'll have it up in no time."))
+    waitmessage
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        hidemoneybox
+        return
+    }
+    copyvar(VAR_0x8004, VAR_RESULT)
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_UPGRADE_SCARECROW:
+            msgbox(format("Wild Pokémon pinch a bite now and then. A scarecrow would put a stop to that. Shall I?"), MSGBOX_YESNO)
+        case ALLOTMENT_UPGRADE_SHED:
+            msgbox(format("If we fix up the old tool shed, there's a hose in there that'll water a whole row at once. Shall I?"), MSGBOX_YESNO)
+        case ALLOTMENT_UPGRADE_COMPOST:
+            msgbox(format("A compost bay. Put in what you can't sell, and dig it in when you sow. Things grow a quarter faster! Shall I?"), MSGBOX_YESNO)
+        case ALLOTMENT_UPGRADE_BARN:
+            msgbox(format("A proper barn! You could keep 99 of everything, instead of 30. And there's a hand mill for your wheat. Shall I?"), MSGBOX_YESNO)
+        case ALLOTMENT_UPGRADE_SPRINKLERS:
+            msgbox(format("A pump, and sprinklers on every bed. You'd never carry a pail again. Shall I?"), MSGBOX_YESNO)
+        case ALLOTMENT_UPGRADE_GREENHOUSE:
+            msgbox(format("With a greenhouse, whatever you sow is a young plant already. Saves you half the wait. Shall I?"), MSGBOX_YESNO)
+        case ALLOTMENT_UPGRADE_KITCHEN:
+            msgbox(format("A kitchen for the cottage! A sink, a hob, and the old stove lit at last. You could cook anything you know, right at home. Shall I?"), MSGBOX_YESNO)
+        case ALLOTMENT_UPGRADE_EXTENSION:
+            msgbox(format("We'd open up the old wing. You'd have twice the room!\pThey'll pack your furniture away first. Don't worry, it'll all be in the catalogue. Shall I?"), MSGBOX_YESNO)
+        default:
+            msgbox(format("A tractor! You could sow or harvest a whole bed in one go. Shall I?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) {
+        hidemoneybox
+        msgbox(format("No hurry. It's not going anywhere, and neither am I."))
+        return
+    }
+    callnative(Allotment_PayForUpgrade)
+    if (var(VAR_RESULT) == ALLOTMENT_BUY_NO_MONEY) {
+        hidemoneybox
+        msgbox(format("Ah, you're a bit short. A good market or two should do it."))
+        return
+    }
+    updatemoneybox
+    playse(SE_SHOP)
+    msgbox(format("Leave it to me!"))
+    closemessage
+    hidemoneybox
+    fadescreen(FADE_TO_BLACK)
+    callnative(Allotment_BuildUpgrade)
+    if (var(VAR_0x8004) == ALLOTMENT_UPGRADE_TRACTOR) {
+        clearflag(FLAG_TEMP_11)
+        addobject(LOCALID_PINESTAMP_TRACTOR)
+        playse(SE_M_STRENGTH)
+    } else {
+        playse(SE_M_VITAL_THROW2)
+    }
+    delay(40)
+    fadescreen(FADE_FROM_BLACK)
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_UPGRADE_SCARECROW:
+            msgbox(format("There! It's by the second bed. I gave it one of my old hats."))
+        case ALLOTMENT_UPGRADE_SHED:
+            msgbox(format("There! The shed's all yours, and the hose reaches every row."))
+        case ALLOTMENT_UPGRADE_COMPOST:
+            msgbox(format("There! It's next to the tool shed. You'll soon stop noticing the smell."))
+        case ALLOTMENT_UPGRADE_BARN:
+            msgbox(format("There! You can see it from the road. Everything in the store's been moved across, and the hand mill's by the door."))
+        case ALLOTMENT_UPGRADE_SPRINKLERS:
+            msgbox(format("There! The pump's by the barn, and the beds will water themselves."))
+        case ALLOTMENT_UPGRADE_GREENHOUSE:
+            msgbox(format("There! It's down by the fourth bed. Mind the glass."))
+        case ALLOTMENT_UPGRADE_KITCHEN:
+            msgbox(format("There! The stove's lit, and there's a kettle on it. I expect to be asked round."))
+        case ALLOTMENT_UPGRADE_EXTENSION:
+            msgbox(format("There! Go and see. Your furniture's all packed away, so you can lay it out however you like."))
+        default:
+            msgbox(format("There! It's parked in the yard. Don't ask me how it starts."))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_LandHint {
+    callnative(Allotment_GetNextLand)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_LAND_BRUSH:
+            msgbox(format("The brush at the end of the road isn't too bad. A Pokémon that knows Cut would go right through it.\pI'm fairly sure there's another bed under there."))
+        case ALLOTMENT_LAND_YARD:
+            msgbox(format("Up past the hedge there's a yard, with a tool shed. But Cut won't get through that. It's taller than I am!\pA Scyther, now. That'd do it."))
+        case ALLOTMENT_LAND_ROCKS:
+            msgbox(format("West of the road it's brambles on top of rocks. You'd want something with pincers.\pA Scizor! Scyther turn into them, you know, if they're given a Metal Coat."))
+            callnative(Allotment_HasMetalCoat)
+            if (var(VAR_RESULT) == FALSE && !checkitem(ITEM_METAL_COAT)) {
+                call(PinestampAllotments_EventScript_AnotherMetalCoat)
+            }
+        case ALLOTMENT_LAND_TREES:
+            msgbox(format("The old trees at the bottom are the last of it. They've been there longer than me.\pIt'd take a strong Scizor. Level 50, I'd say."))
+        default:
+            callnative(Allotment_GetFriendCount)
+            if (var(VAR_RESULT) == ALLOTMENT_RESIDENT_COUNT) {
+                msgbox(format("Just the rocks on the north path now, and the whole town wants to help!\pLeave it with me. I'll get everybody together."))
+            } else {
+                msgbox(format("Just the rocks on the north path now. That's a job for the whole town.\pEight of us, if everybody came. The number who'd do it for you so far: {STR_VAR_1}"))
+                msgbox(format("Four hearts each, that's what it'd take. The notice board has the list."))
+            }
+    }
+    return
+}
+
+// ---- Neighbours ----
+// Each of them starts with Allotment_Chat, which says who they are. Then PerkNews, then something to say, then Neighbour
+
+// Their line is on the screen already. Gifts and orders are dealt with here, and anything else is left to whoever called:
+// VAR_RESULT = ALLOTMENT_TALK_*, or MULTI_B_PRESSED for nothing
+script PinestampAllotments_EventScript_Neighbour {
+    callnative(Allotment_ShowHearts)
+    waitmessage
+    callnative(Allotment_PushNeighbourMenu)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    while (var(VAR_RESULT) == ALLOTMENT_TALK_GIFT || var(VAR_RESULT) == ALLOTMENT_TALK_ORDER) {
+        callnative(Allotment_HideHearts) // the list of goods would cover the name
+        if (var(VAR_RESULT) == ALLOTMENT_TALK_GIFT) {
+            call(PinestampAllotments_EventScript_Gift)
+        } else {
+            call(PinestampAllotments_EventScript_Order)
+        }
+        call(PinestampAllotments_EventScript_PerkNews)
+        message(format("Was there anything else?"))
+        callnative(Allotment_ShowHearts)
+        waitmessage
+        callnative(Allotment_PushNeighbourMenu)
+        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    }
+    callnative(Allotment_HideHearts)
+    return
+}
+
+movement PinestampAllotments_Movement_Heart {
+    emote_heart
+}
+
+script(local) PinestampAllotments_EventScript_Gift {
+    message(format("Give away one of what?"))
+    waitmessage
+    callnative(Allotment_PushGifts)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    callnative(Allotment_GiveGift)
+    callnative(Allotment_ShowHearts)
+    if (var(VAR_RESULT) == ALLOTMENT_GIFT_FAVOURITE) {
+        closemessage
+        playse(SE_SUCCESS)
+        applymovement(VAR_LAST_TALKED, PinestampAllotments_Movement_Heart)
+        waitmovement(0)
+        switch (var(VAR_0x8004)) {
+            case ALLOTMENT_RESIDENT_SENG:
+                msgbox(format("A pumpkin, for me? Now that takes me back. There's nothing I like better!"))
+            case ALLOTMENT_RESIDENT_COLLECTOR:
+                msgbox(format("Strawberries! They're my favourite thing that isn't a stamp!"))
+            case ALLOTMENT_RESIDENT_FAMILY:
+                msgbox(format("A whole veg box! There's a lot of us to feed, you know. This is just what we needed."))
+            case ALLOTMENT_RESIDENT_CARVER:
+                msgbox(format("Sweetcorn! I'd eat it every day if I could. How did you know?"))
+            case ALLOTMENT_RESIDENT_BAKER:
+                msgbox(format("A basket! I never have enough for the bread. It's perfect!"))
+            case ALLOTMENT_RESIDENT_BEEKEEPER:
+                msgbox(format("Pickles! Oh, you dear thing. These won't last the evening."))
+            case ALLOTMENT_RESIDENT_MILLER:
+                msgbox(format("An aubergine! Flour, a hot pan and one of these. That's my idea of dinner."))
+            default:
+                msgbox(format("Tomatoes! I sell the seeds all day long and never get to eat one. Thank you!"))
+        }
+    } elif (var(VAR_RESULT) == ALLOTMENT_GIFT_MADE) {
+        msgbox(format("Did you make the {STR_VAR_2} yourself? That's so kind of you!"))
+    } else {
+        msgbox(format("Some of your own {STR_VAR_2}? Thank you! How lovely."))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_Order {
+    callnative(Allotment_CheckOrder)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("I'm after {STR_VAR_1} by {STR_VAR_2}.\pYou've got this many so far: {STR_VAR_3}"))
+        return
+    }
+    msgbox(format("Is that my {STR_VAR_1}? Shall I take them off your hands?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Bring them by {STR_VAR_2}, then, if you can."))
+        return
+    }
+    callnative(Allotment_BringOrder)
+    callnative(Allotment_ShowHearts)
+    copyvar(VAR_0x8006, VAR_RESULT)
+    playse(SE_SHOP)
+    msgbox(format("Just what I asked for! Here's ¥{STR_VAR_1}."))
+    if (var(VAR_0x8006) == 1) {
+        msgbox(format("{PLAYER} put a stamp in the stamp book."))
+    } elif (var(VAR_0x8006) == 2) {
+        msgbox(format("{PLAYER} put two stamps in the stamp book."))
+    }
+    callnative(Allotment_GetOrdersFurniture)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("And this is for you. It's only gathering dust here. It'd look better on your wall."))
+        call(PinestampAllotments_EventScript_GotFurniture)
+    }
+    return
+}
+
+// STR_VAR_1 = what
+script(local) PinestampAllotments_EventScript_GotFurniture {
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received a\n{STR_VAR_1}!"))
+    waitfanfare
+    waitmessage
+    msgbox(format("It's in the furniture catalogue at the cottage."))
+    return
+}
+
+// Something for the cottage, from a good friend. Once each
+script(local) PinestampAllotments_EventScript_FriendsFurniture {
+    callnative(Allotment_GetFriendsFurniture)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_RESIDENT_SENG:
+            msgbox(format("My granddaughter's too old for this now, she says. Nobody's too old for it! You have it."))
+        case ALLOTMENT_RESIDENT_COLLECTOR:
+            msgbox(format("I've got two of these! So you can have one. The other one's mine, though."))
+        case ALLOTMENT_RESIDENT_FAMILY:
+            msgbox(format("We bought a new television, and this old one still works. It's yours, if you've got the space."))
+        case ALLOTMENT_RESIDENT_CARVER:
+            msgbox(format("I had a go at something softer than pine. It was very strange. No splinters at all! Here."))
+        case ALLOTMENT_RESIDENT_BAKER:
+            msgbox(format("It looks like a bun before it goes in the oven, doesn't it? I saw it and thought of your cottage."))
+        case ALLOTMENT_RESIDENT_BEEKEEPER:
+            msgbox(format("I made this for you over the winter, dear. Combee kept sitting on it, so it's nicely worn in."))
+        case ALLOTMENT_RESIDENT_MILLER:
+            msgbox(format("This sat in the mill window for years. The flour never did it any harm. I'd like you to have it."))
+        default:
+            msgbox(format("I won this at a fair, and it's taken up half the cart ever since. Please, take it. It's a gift!"))
+    }
+    call(PinestampAllotments_EventScript_GotFurniture)
+    return
+}
+
+// What a new heart means. Each of these is said once
+script PinestampAllotments_EventScript_PerkNews {
+    call(PinestampAllotments_EventScript_FriendsFurniture)
+    callnative(Allotment_GetPerkNews)
+    while (var(VAR_RESULT) != ALLOTMENT_PERK_NONE) {
+        switch (var(VAR_RESULT)) {
+            case ALLOTMENT_PERK_PHONE:
+                msgbox(format("You're one of us now, you know. You ought to have my number.\pMy granddaughter bought me a phone. I'll look in on your beds, and you can call me from anywhere to hear how they're doing."))
+                setflag(FLAG_PINESTAMP_SENG_PHONE)
+                playfanfare(MUS_REGISTER_MATCH_CALL)
+                message(format("Uncle Seng was added to the Rotom Phone's contacts!"))
+                waitfanfare
+                waitmessage
+            case ALLOTMENT_PERK_STAMPS:
+                msgbox(format("You're nice. You can fill my second stamp book, if you want!\pWhenever you bring somebody an order, they'll put a stamp in it. Show me when you've got five!"))
+            case ALLOTMENT_PERK_STAMPS_DOUBLE:
+                msgbox(format("I told everyone to give you two stamps an order from now on. I'm in charge of stamps, so they have to."))
+            case ALLOTMENT_PERK_HEIRLOOM:
+                msgbox(format("My grandmother's grandmother saved these seeds. Pak choi, carrots and cabbages. I'd like you to have some.\pYou'll pick one more from every patch, just as we always have."))
+            case ALLOTMENT_PERK_HEIRLOOM_ALL:
+                msgbox(format("You've taken such good care of them. Here, have the rest. There's some of every crop.\pFive generations of seeds! You'll pick one more from every patch, whatever you grow."))
+            case ALLOTMENT_PERK_TABLE:
+                msgbox(format("I went by your cottage. That work table of yours wobbles! So I made you a new one.\pSolid pine. You'll get everything done in half the time."))
+            case ALLOTMENT_PERK_TOAST:
+                msgbox(format("You can't farm on an empty stomach. Come and see me any day, and there'll be some toast for you."))
+            case ALLOTMENT_PERK_HONEY:
+                msgbox(format("One of my Combee has taken a liking to your berry patch, dear. I think it's moving in!\pLook in on it every day. It'll have some Honey for you."))
+            case ALLOTMENT_PERK_MILLER_SWAPS:
+                msgbox(format("You've been good to me. From now on, when we swap, I'll put in half as much again."))
+            case ALLOTMENT_PERK_MILLER_FLOUR:
+                msgbox(format("I've been thinking. A third's a lot to keep from a friend. From now on, I'll only take a sixth of your flour."))
+            case ALLOTMENT_PERK_SEEDS:
+                msgbox(format("I don't show these to just anyone. Cabbages, strawberries and tomatoes! You can buy them from me any day now."))
+            case ALLOTMENT_PERK_SEEDS_ALL:
+                msgbox(format("All right, here's the good stuff. Pumpkins, sweetcorn and aubergines! That's every seed I have.\pAnd when we swap, I'll put in half as many again."))
+            case ALLOTMENT_PERK_SEEDS_CHEAP:
+                msgbox(format("Friends don't pay full price. Everything's a fifth off for you from now on."))
+        }
+        callnative(Allotment_GetPerkNews)
+    }
+    return
+}
+
+// VAR_0x8004 = ALLOTMENT_PERK_*, VAR_0x8005 = the item
+script PinestampAllotments_EventScript_TakeTreat {
+    giveitem(VAR_0x8005)
+    if (var(VAR_RESULT) == TRUE) {
+        callnative(Allotment_TookTreat)
+    }
+    return
+}
+
+// After Allotment_PushSwaps' owner has said hello
+script(local) PinestampAllotments_EventScript_Swap {
+    message(format("My swaps. What you give comes first, then what you get."))
+    waitmessage
+    callnative(Allotment_PushSwaps)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    while (var(VAR_RESULT) != MULTI_B_PRESSED) {
+        copyvar(VAR_0x8005, VAR_RESULT)
+        setvar(VAR_ITEM_ID, 1) // anything but none
+        callnative(Allotment_SwapNeedsBerries)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("Any kind will do, as long as it's five of the same. Which can you spare?"))
+            fadescreen(FADE_TO_BLACK)
+            closemessage
+            special(Bag_ChooseBerry) // waits by itself
+        }
+        if (var(VAR_ITEM_ID) == ITEM_NONE) {
+            message(format("Changed your mind? Something else, then?"))
+        } else {
+            callnative(Allotment_Swap)
+            switch (var(VAR_RESULT)) {
+                case ALLOTMENT_SWAP_DONE:
+                    playse(SE_SHOP)
+                    message(format("It's a deal! Anything else?"))
+                case ALLOTMENT_SWAP_NOT_ENOUGH:
+                    message(format("You haven't got enough of those. Something else?"))
+                default:
+                    message(format("You haven't got room for any more of mine! Something else?"))
+            }
+        }
+        waitmessage
+        callnative(Allotment_PushSwaps)
+        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    }
+    return
+}
+
+// ---- Making things ----
+
+// VAR_0x8006 = ALLOTMENT_MAKER_*: the work table, the hand mill or any stall's kitchen. They all share the same jobs
+script PinestampAllotments_EventScript_MakeThings {
+    // Whatever's finished, wherever it was made
+    callnative(Allotment_CollectJob)
+    while (var(VAR_RESULT) == ALLOTMENT_JOB_COLLECTED) {
+        playse(SE_SUCCESS)
+        if (var(VAR_0x8007) == TRUE) {
+            msgbox(format("{STR_VAR_1} ×{STR_VAR_2}: finished!\pIt all went into the Bag."))
+        } else {
+            msgbox(format("{STR_VAR_1} ×{STR_VAR_2}: finished!\pIt all went into the farm store."))
+        }
+        callnative(Allotment_CollectJob)
+    }
+    if (var(VAR_RESULT) == ALLOTMENT_JOB_NO_ROOM) {
+        if (var(VAR_0x8007) == TRUE) {
+            msgbox(format("{STR_VAR_1}: all done, but there's no room for any more in the Bag."))
+        } else {
+            msgbox(format("{STR_VAR_1}: all done, but there's no room for any more in the farm store."))
+        }
+    }
+    message(format("What would you like to make?\nThere's enough for this many of each."))
+    waitmessage
+    callnative(Allotment_PushRecipes)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    switch (var(VAR_RESULT)) {
+        case MULTI_B_PRESSED:
+            closemessage
+        case ALLOTMENT_TABLE_JOBS:
+            message(format("Still being made:"))
+            waitmessage
+            callnative(Allotment_PushJobs)
+            dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+        case ALLOTMENT_TABLE_MIX:
+            call(PinestampAllotments_EventScript_Mix)
+        default:
+            copyvar(VAR_0x8005, VAR_RESULT)
+            call(PinestampAllotments_EventScript_MakeOne)
+    }
+    closemessage
+    return
+}
+
+// VAR_0x8005 = the recipe
+script(local) PinestampAllotments_EventScript_MakeOne {
+    callnative(Allotment_CheckRecipe)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_MAKE_MISSING:
+            callnative(Allotment_RecipeNeedsBerries)
+            if (var(VAR_RESULT) == TRUE) {
+                msgbox(format("{STR_VAR_1}. For each one, you need: {STR_VAR_2}.\pThere aren't enough in the Bag."))
+            } else {
+                msgbox(format("{STR_VAR_1}. For each one, you need: {STR_VAR_2}.\pThere isn't enough in the farm store."))
+            }
+            return
+        case ALLOTMENT_MAKE_BUSY:
+            msgbox(format("You've got four things on the go already. Something else has to finish first."))
+            return
+    }
+    callnative(Allotment_RecipeNeedsBerries)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("{STR_VAR_1}. Each one needs: {STR_VAR_2}.\pWhich Berries will you use?"))
+        fadescreen(FADE_TO_BLACK)
+        closemessage
+        special(Bag_ChooseBerry) // waits by itself
+        if (var(VAR_ITEM_ID) == ITEM_NONE) {
+            return
+        }
+        callnative(Allotment_ChooseBerry)
+        if (var(VAR_RESULT) == 0) {
+            msgbox(format("There aren't enough of those. It takes five of one kind."))
+            return
+        }
+        message(format("How many?"))
+    } else {
+        message(format("{STR_VAR_1}. Each one needs: {STR_VAR_2}.\pHow many?"))
+    }
+    waitmessage
+    callnative(Allotment_PushJobAmounts)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    callnative(Allotment_MakeGoods)
+    playse(SE_SUCCESS)
+    msgbox(format("{PLAYER} got started. It'll be ready in {STR_VAR_3}."))
+    return
+}
+
+// Two or three things from the store. They all go back, whatever happens
+script(local) PinestampAllotments_EventScript_Mix {
+    callnative(Allotment_StartMix)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("It takes at least two things from the farm store to try anything."))
+        return
+    }
+    message(format("Put two or three things together, and see what they might make.\pWhat's first?"))
+    waitmessage
+    callnative(Allotment_PushMix)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    callnative(Allotment_AddToMix)
+    while (var(VAR_RESULT) == TRUE) {
+        message(format("{STR_VAR_1}.\nWhat else?"))
+        waitmessage
+        callnative(Allotment_PushMix)
+        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+        if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+            return
+        }
+        callnative(Allotment_AddToMix)
+    }
+    msgbox(format("{STR_VAR_1}…"))
+    callnative(Allotment_Mix)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_MIX_LEARNT:
+            closemessage
+            playfanfare(MUS_OBTAIN_TMHM)
+            message(format("{PLAYER} came up with a recipe!\n{STR_VAR_1}"))
+            waitfanfare
+            waitmessage
+            if (var(VAR_0x8007) == ALLOTMENT_MIX_AT_HOME) {
+                msgbox(format("It'll need an oven or a stove. The cottage has both!\pEverything went back in the store."))
+            } elif (var(VAR_0x8007) == ALLOTMENT_MIX_AT_A_STALL) {
+                msgbox(format("It'll need an oven or a stove. Any of the stalls' kitchens would do.\pEverything went back in the store."))
+            } else {
+                msgbox(format("It'll need a kitchen, though. Uncle Seng could have one put in, or somebody at the market might share theirs with a partner.\pEverything went back in the store."))
+            }
+        case ALLOTMENT_MIX_KNOWN:
+            msgbox(format("{STR_VAR_1}! But {PLAYER} knows that one already.\pEverything went back in the store."))
+        case ALLOTMENT_MIX_CLOSE:
+            msgbox(format("It's nearly something. They go together, but the amounts aren't right.\pEverything went back in the store."))
+        default:
+            msgbox(format("No. Those don't go together at all.\pEverything went back in the store."))
+    }
+    return
+}
+
+// ---- Going into business ----
+
+// VAR_0x8004 = ALLOTMENT_STALL_*. A co-owner's share, and anything this stall has to teach. Said at the start of every visit
+script PinestampAllotments_EventScript_StallNews {
+    callnative(Allotment_CollectCut)
+    if (var(VAR_RESULT) == TRUE) {
+        playse(SE_SHOP)
+        msgbox(format("Here's your share of the takings: ¥{STR_VAR_1}.\pDon't spend it all on seeds!"))
+    }
+    callnative(Allotment_LearnFromStall)
+    if (var(VAR_RESULT) == TRUE) {
+        switch (var(VAR_0x8004)) {
+            case ALLOTMENT_STALL_BAKERY:
+                msgbox(format("Right, sleeves up! Watch closely, I'll only drop it once."))
+            case ALLOTMENT_STALL_HONEY:
+                msgbox(format("Come round here, dear, and I'll show you how it's done. Mind, it's hot."))
+            case ALLOTMENT_STALL_KUEH:
+                msgbox(format("Grandmother said never to tell anybody. But a partner isn't anybody!"))
+            default:
+                msgbox(format("People think I only sell vegetables. Let me show you what to do with them."))
+        }
+    }
+    while (var(VAR_RESULT) == TRUE) {
+        closemessage
+        playfanfare(MUS_OBTAIN_TMHM)
+        message(format("{PLAYER} learnt a recipe!\n{STR_VAR_1}"))
+        waitfanfare
+        waitmessage
+        waitbuttonpress
+        callnative(Allotment_LearnFromStall)
+    }
+    return
+}
+
+// VAR_0x8004 = ALLOTMENT_STALL_*
+script PinestampAllotments_EventScript_Stake {
+    showmoneybox(17, 0)
+    callnative(Allotment_GetStake)
+    copyvar(VAR_0x8006, VAR_RESULT)
+    if (var(VAR_0x8006) == ALLOTMENT_STAKE_NONE) {
+        switch (var(VAR_0x8004)) {
+            case ALLOTMENT_STALL_BAKERY:
+                msgbox(format("A partner? You know, I could use one. These ovens cost more than my house!"))
+            case ALLOTMENT_STALL_HONEY:
+                msgbox(format("A partner, dear? What a lovely idea. I've only got the one pair of hands."))
+            case ALLOTMENT_STALL_KUEH:
+                msgbox(format("A partner? Grandmother always said to find one who grows things."))
+            default:
+                msgbox(format("A partner? You do grow half of what's on here already."))
+        }
+        msgbox(format("It'd be ¥{STR_VAR_1}. You could use my kitchen, and I'd teach you a recipe.\pAnd I'd pay you a tenth more for whatever you bring me."))
+        if (var(VAR_0x8004) == ALLOTMENT_STALL_GREENGROCER) {
+            msgbox(format("You'd get a tenth off your seeds, too."))
+        }
+        msgbox(format("Shall we shake on it?"), MSGBOX_YESNO)
+    } else {
+        switch (var(VAR_0x8004)) {
+            case ALLOTMENT_STALL_BAKERY:
+                msgbox(format("Go halves on the whole bakery? It'd be ¥{STR_VAR_1}.\pYou'd get a share of the takings from every market, and my pumpkin tart recipe. Nobody's ever had that one!"))
+            case ALLOTMENT_STALL_HONEY:
+                msgbox(format("Half the stall, dear? It'd be ¥{STR_VAR_1}.\pThere'd be a share of the takings from every market. And I'd show you my strawberry jam. The real one."))
+            case ALLOTMENT_STALL_KUEH:
+                msgbox(format("Half the cart? It'd be ¥{STR_VAR_1}.\pYou'd get a share of the takings from every market. You can have the left wheel, too."))
+            default:
+                msgbox(format("Go halves on the stall? It'd be ¥{STR_VAR_1}.\pYou'd get a share of the takings from every market, rain or shine."))
+        }
+        msgbox(format("What do you say?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) {
+        hidemoneybox
+        msgbox(format("Well, think it over. I'm not going anywhere."))
+        return
+    }
+    callnative(Allotment_BuyStake)
+    if (var(VAR_RESULT) == ALLOTMENT_BUY_NO_MONEY) {
+        hidemoneybox
+        msgbox(format("Ah. That's a bit more than you've got on you. Another time!"))
+        return
+    }
+    updatemoneybox
+    playse(SE_SHOP)
+    closemessage
+    playfanfare(MUS_OBTAIN_ITEM)
+    if (var(VAR_0x8006) == ALLOTMENT_STAKE_NONE) {
+        message(format("{PLAYER} is a partner now!"))
+    } else {
+        message(format("{PLAYER} is a co-owner now!"))
+    }
+    waitfanfare
+    waitmessage
+    waitbuttonpress
+    hidemoneybox
+    call(PinestampAllotments_EventScript_StallNews)
+    return
+}
+
+// For a stall whose owner isn't one of the neighbours. VAR_0x8004 = ALLOTMENT_STALL_*, and their line's on the screen.
+// VAR_RESULT = ALLOTMENT_TALK_BUY or _SELL for whoever called, or MULTI_B_PRESSED
+script PinestampAllotments_EventScript_Stall {
+    waitmessage
+    callnative(Allotment_PushStallMenu)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    call(PinestampAllotments_EventScript_StallBusiness)
+    return
+}
+
+// VAR_0x8004 = ALLOTMENT_STALL_*, VAR_RESULT = ALLOTMENT_TALK_*. Leaves anything else alone
+script PinestampAllotments_EventScript_StallBusiness {
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_TALK_KITCHEN:
+            setvar(VAR_0x8006, ALLOTMENT_MAKER_KITCHEN)
+            call(PinestampAllotments_EventScript_MakeThings)
+            setvar(VAR_RESULT, MULTI_B_PRESSED)
+        case ALLOTMENT_TALK_STAKE:
+            call(PinestampAllotments_EventScript_Stake)
+            setvar(VAR_RESULT, MULTI_B_PRESSED)
+    }
+    return
+}
+
+// ---- The suppliers, at the farm gate ----
+
+script(local) PinestampAllotments_EventScript_Grind {
+    callnative(Allotment_PushGrindAmounts)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("Bring me some wheat and I'll grind it while you wait. It isn't worth starting the stones for less than three."))
+        return
+    }
+    message(format("I'll grind it while you wait, and keep a little for my trouble. How much?"))
+    waitmessage
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    callnative(Allotment_GrindWheat)
+    if (var(VAR_RESULT) == ALLOTMENT_SWAP_NO_ROOM) {
+        msgbox(format("You've got nowhere to put that much flour! Use some up first."))
+        return
+    }
+    playse(SE_M_ROCK_THROW)
+    msgbox(format("There! Fresh from the stones.\nFlour: {STR_VAR_1}\pThe baker will want that, if you don't."))
+    return
+}
+
+script PinestampAllotments_EventScript_Miller {
+    lock
+    faceplayer
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        msgbox(format("I run the mill, down the valley. I come up for the wheat, when there is any."))
+        release
+        end
+    }
+    setvar(VAR_0x8004, ALLOTMENT_RESIDENT_MILLER)
+    callnative(Allotment_Chat)
+    copyvar(VAR_0x8009, VAR_RESULT)
+    call(PinestampAllotments_EventScript_PerkNews)
+    switch (var(VAR_0x8009)) {
+        case 0: message(format("Don't mind the flour. It gets everywhere. I've found it in my shoes."))
+        case 1: message(format("Straw, old Berries, all sorts. It goes on my heap and comes out as compost. Care to swap?"))
+        default: message(format("Fresh bread's all very well. But fried aubergine, now that's a meal."))
+    }
+    call(PinestampAllotments_EventScript_Neighbour)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_TALK_SWAP:
+            call(PinestampAllotments_EventScript_Swap)
+        case ALLOTMENT_TALK_GRIND:
+            call(PinestampAllotments_EventScript_Grind)
+    }
+    msgbox(format("Mind how you go."))
+    release
+    end
+}
+
+script PinestampAllotments_EventScript_SeedMerchant {
+    lock
+    faceplayer
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        msgbox(format("Seeds, seeds, seeds! You look like somebody who needs a garden. Have a word with Uncle Seng."))
+        release
+        end
+    }
+    setvar(VAR_0x8004, ALLOTMENT_RESIDENT_MERCHANT)
+    callnative(Allotment_Chat)
+    copyvar(VAR_0x8009, VAR_RESULT)
+    call(PinestampAllotments_EventScript_PerkNews)
+    switch (var(VAR_0x8009)) {
+        case 0: message(format("Every one of these is a whole plant, folded up very small. Isn't that something?"))
+        case 1: message(format("I've carried tomato seeds over three mountains. I've hardly ever tasted a tomato."))
+        default: message(format("I buy as well as sell. It's only half what the market pays, but I'm here every day."))
+    }
+    call(PinestampAllotments_EventScript_Neighbour)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_TALK_BUY:
+            setvar(VAR_0x8004, ALLOTMENT_BUYER_MERCHANT)
+            showmoneybox(0, 0)
+            message(format("They come in packets of six. Which would you like?"))
+            call(PinestampAllotments_EventScript_SeedShop)
+        case ALLOTMENT_TALK_SELL:
+            setvar(VAR_0x8004, ALLOTMENT_BUYER_MERCHANT)
+            callnative(Allotment_CountGoodsToSell)
+            if (var(VAR_RESULT) == 0) {
+                msgbox(format("There's nothing in your store to sell! I'll take anything, for half what the market pays."))
+            } else {
+                msgbox(format("I'll take anything off your hands, but I only pay half what the market does."))
+                call(PinestampAllotments_EventScript_SellGoods)
+            }
+        case ALLOTMENT_TALK_SWAP:
+            call(PinestampAllotments_EventScript_Swap)
+    }
+    msgbox(format("Happy planting!"))
+    release
+    end
+}
+
+// The beekeeper's, once there are two hearts
+script PinestampAllotments_EventScript_Combee {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_COMBEE, CRY_MODE_NORMAL)
+    message(format("Combee: Bzzz! Bzz!"))
+    waitmoncry
+    waitmessage
+    waitbuttonpress
+    setvar(VAR_0x8004, ALLOTMENT_PERK_HONEY)
+    callnative(Allotment_CheckTreat)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Combee has brought some Honey!"))
+        setvar(VAR_0x8005, ITEM_HONEY)
+        call(PinestampAllotments_EventScript_TakeTreat)
+    } else {
+        msgbox(format("It's busy with the berry trees. There'll be more Honey tomorrow."))
+    }
+    closemessage
+    release
+    end
+}
+
+// ---- Buying and selling ----
+
+// VAR_0x8004 = who's selling. They show the money box, then say hello with `message` (the box would overwrite it)
+script PinestampAllotments_EventScript_SeedShop {
+    waitmessage
+    callnative(Allotment_PushSeedShop)
+    dynmultistack(14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    while (var(VAR_RESULT) != MULTI_B_PRESSED) {
+        callnative(Allotment_BuySeeds)
+        switch (var(VAR_RESULT)) {
+            case ALLOTMENT_BUY_DONE:
+                updatemoneybox
+                playse(SE_SHOP)
+                message(format("Thank you! Anything else?"))
+            case ALLOTMENT_BUY_NO_MONEY:
+                message(format("You're a bit short for those. Something else?"))
+            default:
+                message(format("You've got plenty of those already! Something else?"))
+        }
+        waitmessage
+        callnative(Allotment_PushSeedShop)
+        dynmultistack(14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    }
+    hidemoneybox
+    return
+}
+
+// VAR_0x8004 = ALLOTMENT_SHOP_*. Like the seed shop, after the money box and a `message`
+script PinestampAllotments_EventScript_FurnitureShop {
+    waitmessage
+    callnative(Allotment_PushFurniture)
+    dynmultistack(12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    while (var(VAR_RESULT) != MULTI_B_PRESSED) {
+        callnative(Allotment_BuyFurniture)
+        switch (var(VAR_RESULT)) {
+            case ALLOTMENT_BUY_DONE:
+                updatemoneybox
+                playse(SE_SHOP)
+                message(format("It'll be in your catalogue at the cottage. Anything else?"))
+            case ALLOTMENT_BUY_NO_MONEY:
+                message(format("You're a bit short for that one. Something else?"))
+            default:
+                message(format("Your catalogue hasn't got a page left for one of those! Something else?"))
+        }
+        waitmessage
+        callnative(Allotment_PushFurniture)
+        dynmultistack(12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    }
+    hidemoneybox
+    return
+}
+
+// VAR_0x8004 = who's buying, and Allotment_CountGoodsToSell has found something for them. Goes on until the player stops
+// or they've had everything
+script PinestampAllotments_EventScript_SellGoods {
+    showmoneybox(0, 0)
+    while (var(VAR_RESULT) != 0) {
+        message(format("What are you selling?"))
+        waitmessage
+        callnative(Allotment_PushGoodsToSell)
+        dynmultistack(12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+        if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+            break
+        }
+        copyvar(VAR_0x8005, VAR_RESULT)
+        if (var(VAR_0x8005) == ALLOTMENT_SELL_EVERYTHING) {
+            msgbox(format("The whole lot? Are you sure?"), MSGBOX_YESNO)
+        } else {
+            call(PinestampAllotments_EventScript_HowMany)
+        }
+        if (var(VAR_RESULT) != 0 && var(VAR_RESULT) != MULTI_B_PRESSED) {
+            callnative(Allotment_SellGoods)
+            updatemoneybox
+            playse(SE_SHOP)
+            msgbox(format("That's ¥{STR_VAR_2}. Thank you!"))
+        }
+        callnative(Allotment_CountGoodsToSell)
+    }
+    hidemoneybox
+    return
+}
+
+script(local) PinestampAllotments_EventScript_HowMany {
+    callnative(Allotment_GetMood)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_MOOD_WANTED:
+            message(format("Everybody's asking for {STR_VAR_2} today! I'll pay extra. How many?"))
+        case ALLOTMENT_MOOD_GLUT:
+            message(format("Every stall's full of {STR_VAR_2} today, so I can't pay much. How many?"))
+        case ALLOTMENT_MOOD_ENOUGH:
+            message(format("I've had a lot of {STR_VAR_2} today, so I can't pay as much now. How many?"))
+        default:
+            message(format("Ah, {STR_VAR_2}! How many?"))
+    }
+    waitmessage
+    callnative(Allotment_PushAmounts)
+    dynmultistack(16, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    return
+}
+
+// ---- A plot ----
+
+script PinestampAllotments_EventScript_Plot {
+    lockall
+    callnative(Allotment_CheckPlot)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_PLOT_NOT_YOURS:
+            msgbox(format("Dark, crumbly soil, raked ready for somebody."))
+        case ALLOTMENT_PLOT_NO_SEEDS:
+            msgbox(format("The soil's ready, but you don't have any seeds."))
+        case ALLOTMENT_PLOT_BARE:
+            call(PinestampAllotments_EventScript_Sow)
+        case ALLOTMENT_PLOT_DRY:
+            call(PinestampAllotments_EventScript_TimeLeft)
+            call(PinestampAllotments_EventScript_OfferWater)
+        case ALLOTMENT_PLOT_WET:
+            call(PinestampAllotments_EventScript_TimeLeft)
+            msgbox(format("The soil's nice and damp."))
+            call(PinestampAllotments_EventScript_OfferMulch)
+        case ALLOTMENT_PLOT_RIPE:
+            setvar(VAR_0x8007, FALSE)
+            callnative(Allotment_CanUseTractor)
+            if (var(VAR_RESULT) == TRUE) {
+                msgbox(format("There's more ready to pick. Harvest the whole bed with the tractor?"), MSGBOX_YESNO)
+                copyvar(VAR_0x8007, VAR_RESULT)
+            }
+            callnative(Allotment_HarvestPlot)
+            playse(SE_SUCCESS)
+            copyvar(VAR_0x8006, VAR_RESULT)
+            if (var(VAR_0x8007) == TRUE) {
+                msgbox(format("{PLAYER} harvested the whole bed, {STR_VAR_1} things in all!\pThey all went into the farm store."))
+            } elif (var(VAR_0x8006) == TRUE) {
+                msgbox(format("{PLAYER} harvested {STR_VAR_2} ×{STR_VAR_1}, and some straw!\pIt all went into the farm store."))
+            } else {
+                msgbox(format("{PLAYER} harvested {STR_VAR_2} ×{STR_VAR_1}!\pIt all went into the farm store."))
+            }
+            if (var(VAR_0x8005) == TRUE) {
+                msgbox(format("Something's been nibbling, though. There's a bite missing."))
+            }
+            call(PinestampAllotments_EventScript_Extras)
+        default:
+            msgbox(format("{STR_VAR_1}, ready to pick. But there's no room for any more in the farm store."))
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script(local) PinestampAllotments_EventScript_TimeLeft {
+    if (var(VAR_0x8005) <= 1) {
+        msgbox(format("{STR_VAR_1}. Ready to pick within the hour."))
+    } else {
+        msgbox(format("{STR_VAR_1}. Ready to pick in about {STR_VAR_3} hours."))
+    }
+    callnative(Allotment_GetPlotMulch)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("The soil's covered in {STR_VAR_1}."))
+    }
+    return
+}
+
+// Only after a plot that doesn't need anything else. From the Bag it can go on any row
+script(local) PinestampAllotments_EventScript_OfferMulch {
+    callnative(Allotment_CheckMulch)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    msgbox(format("Spread some mulch along this row?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    message(format("Which would you like to use?"))
+    waitmessage
+    callnative(Allotment_PushMulches)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    copyvar(VAR_0x8006, VAR_RESULT)
+    call(PinestampAllotments_EventScript_SpreadMulch)
+    return
+}
+
+// VAR_0x8006 = the item
+script(local) PinestampAllotments_EventScript_SpreadMulch {
+    callnative(Allotment_DescribeMulch)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("{STR_VAR_2}\pSpread a bag of {STR_VAR_1} along the whole row?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("{STR_VAR_2}\pPatches still to cover: {STR_VAR_3} of 6.\pUse a bag of {STR_VAR_1}?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == YES) {
+        callnative(Allotment_MulchRow)
+        playse(SE_M_DIG)
+        callnative(Allotment_DescribeMulch)
+        msgbox(format("{PLAYER} spread the {STR_VAR_1}."))
+    }
+    return
+}
+
+// From the Bag, facing any of the player's plots
+script PinestampAllotments_EventScript_UseMulch {
+    lockall
+    callnative(Allotment_CheckPlot)
+    copyvar(VAR_0x8006, VAR_ITEM_ID)
+    call(PinestampAllotments_EventScript_SpreadMulch)
+    closemessage
+    releaseall
+    end
+}
+
+// What the mulch did, after picking
+script(local) PinestampAllotments_EventScript_Extras {
+    callnative(Allotment_GetExtra)
+    while (var(VAR_RESULT) != ALLOTMENT_EXTRA_NONE) {
+        switch (var(VAR_RESULT)) {
+            case ALLOTMENT_EXTRA_SAVED_SEEDS:
+                msgbox(format("There were good seeds to keep, too.\nSeeds saved: {STR_VAR_1}"))
+            case ALLOTMENT_EXTRA_SEEDS:
+                msgbox(format("And something else had come up!\pIt left {STR_VAR_1} {STR_VAR_2} seeds."))
+            case ALLOTMENT_EXTRA_CROP:
+                msgbox(format("And something else had come up in among them!\p{PLAYER} found {STR_VAR_2} ×{STR_VAR_1}!"))
+            case ALLOTMENT_EXTRA_GROWS_AGAIN:
+                msgbox(format("The roots are still alive in the Gooey Mulch. It's coming up again!"))
+        }
+        callnative(Allotment_GetExtra)
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_Sow {
+    message(format("What would you like to sow here?"))
+    waitmessage
+    callnative(Allotment_PushSeeds)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    copyvar(VAR_0x8006, VAR_RESULT)
+    setvar(VAR_0x8007, FALSE)
+    callnative(Allotment_CanUseTractor)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Sow the whole bed with the tractor?"), MSGBOX_YESNO)
+        copyvar(VAR_0x8007, VAR_RESULT)
+    }
+    callnative(Allotment_PlantPlot)
+    playse(SE_M_DIG)
+    if (var(VAR_RESULT) > 1) {
+        msgbox(format("{PLAYER} sowed {STR_VAR_2} in {STR_VAR_1} patches."))
+    } else {
+        msgbox(format("{PLAYER} sowed some {STR_VAR_2}."))
+    }
+    callnative(Allotment_GetCompost)
+    if (var(VAR_RESULT) != 0) {
+        msgbox(format("Dig in some compost?\nYou have: {STR_VAR_3}"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            callnative(Allotment_CompostPlot)
+            playse(SE_M_DIG)
+            msgbox(format("{PLAYER} dug in some compost."))
+        }
+    }
+    callnative(Allotment_CheckPlot)
+    if (var(VAR_RESULT) == ALLOTMENT_PLOT_DRY) {
+        call(PinestampAllotments_EventScript_OfferWater)
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_OfferWater {
+    if (!checkitem(ITEM_WAILMER_PAIL)) {
+        msgbox(format("The soil's dry."))
+        return
+    }
+    setvar(VAR_0x8004, ALLOTMENT_UPGRADE_SHED)
+    callnative(Allotment_CheckUpgrade)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("The soil's dry. Water the whole row?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("The soil's dry. Water it with the Wailmer Pail?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == YES) {
+        call(PinestampAllotments_EventScript_Water)
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_Water {
+    closemessage
+    special(DoWateringBerryTreeAnim) // waits by itself
+    callnative(Allotment_WaterPlot)
+    return
+}
+
+// From the Bag, facing a plot that's dry
+script PinestampAllotments_EventScript_UsePail {
+    lockall
+    callnative(Allotment_CheckPlot)
+    call(PinestampAllotments_EventScript_Water)
+    releaseall
+    end
+}
+
+// ---- Around the farm ----
+
+script PinestampAllotments_EventScript_Store {
+    lockall
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        msgbox(format("Sacks of seed, stacked up under a sheet."))
+        releaseall
+        end
+    }
+    callnative(Allotment_PushGoods)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("The farm store. There's nothing in it yet."))
+    } else {
+        message(format("The farm store."))
+        waitmessage
+        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+        if (var(VAR_RESULT) != MULTI_B_PRESSED) {
+            copyvar(VAR_0x8005, VAR_RESULT)
+            call(PinestampAllotments_EventScript_Pack)
+        }
+    }
+    callnative(Allotment_PushSeedStore)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("You don't have any seeds."))
+    } else {
+        message(format("Your seeds."))
+        waitmessage
+        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    }
+    closemessage
+    releaseall
+    end
+}
+
+// VAR_0x8005 = a good from the store. Bread and jam can go in the Bag, and don't come back
+script(local) PinestampAllotments_EventScript_Pack {
+    callnative(Allotment_CanPack)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    message(format("Put some {STR_VAR_2} in the Bag? They'll be for you and your Pokémon, not for selling at the market."))
+    waitmessage
+    callnative(Allotment_PushPackAmounts)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    callnative(Allotment_PackGoods)
+    if (var(VAR_RESULT) == TRUE) {
+        playse(SE_SUCCESS)
+        msgbox(format("{PLAYER} put {STR_VAR_1} ×{STR_VAR_2} in the Bag."))
+    } else {
+        msgbox(format("There isn't enough room in the Bag."))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_Barn {
+    message(format("The barn. It smells of hay and flour."))
+    waitmessage
+    dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Farm store", "Hand mill", "Nothing")
+    switch (var(VAR_RESULT)) {
+        case 0:
+            goto(PinestampAllotments_EventScript_Store)
+        case 1:
+            setvar(VAR_0x8006, ALLOTMENT_MAKER_MILL)
+            call(PinestampAllotments_EventScript_MakeThings)
+    }
+    return
+}
+
+// ---- The overgrown land ----
+
+script PinestampAllotments_EventScript_Overgrown {
+    lockall
+    callnative(Allotment_GetLand)
+    copyvar(VAR_0x8004, VAR_RESULT)
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_LAND_BRUSH:
+            msgbox(format("Knee-high grass and brambles. There might be another bed under there."))
+        case ALLOTMENT_LAND_YARD:
+            msgbox(format("The brush is taller than you are. You can just see the edge of a roof."))
+        case ALLOTMENT_LAND_ROCKS:
+            msgbox(format("Brambles, and rocks under the brambles. It'd take somebody strong to clear this."))
+        case ALLOTMENT_LAND_TREES:
+            msgbox(format("Old trees, grown right into each other. Nobody's been through here in years."))
+        default:
+            msgbox(format("A rockfall. The path north is completely blocked."))
+            releaseall
+            end
+    }
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        releaseall
+        end
+    }
+    callnative(Allotment_FindHelper)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_HELPER_READY:
+            msgbox(format("{STR_VAR_1} looks ready to help. Ask {STR_VAR_1} to clear it?"), MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES) {
+                call(PinestampAllotments_EventScript_ClearLand)
+            }
+        case ALLOTMENT_HELPER_TOO_LOW:
+            msgbox(format("{STR_VAR_1} gives the biggest tree a shove, but it won't budge.\pIt's at level {STR_VAR_2}. It might manage at level 50."))
+    }
+    closemessage
+    releaseall
+    end
+}
+
+movement PinestampAllotments_Movement_Helper {
+    delay_16
+    jump_in_place_down
+    delay_8
+    jump_in_place_down
+    delay_16
+}
+
+// VAR_0x8004 = the piece, VAR_0x8006 = who's helping
+script(local) PinestampAllotments_EventScript_ClearLand {
+    closemessage
+    callnative(Allotment_PrepareHelper)
+    copyvar(VAR_0x800A, VAR_RESULT)
+    if (var(VAR_0x800A) == TRUE) {
+        clearflag(FLAG_TEMP_12)
+        setobjectxyperm(LOCALID_PINESTAMP_HELPER, VAR_0x8008, VAR_0x8009)
+        playse(SE_BALL_OPEN)
+        addobject(LOCALID_PINESTAMP_HELPER)
+    }
+    playmoncry(VAR_0x8007, CRY_MODE_NORMAL)
+    if (var(VAR_0x800A) == TRUE) {
+        applymovement(LOCALID_PINESTAMP_HELPER, PinestampAllotments_Movement_Helper)
+        waitmovement(LOCALID_PINESTAMP_HELPER)
+    }
+    waitmoncry
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_LAND_BRUSH: msgbox(format("{STR_VAR_1} used Cut!"))
+        case ALLOTMENT_LAND_YARD: msgbox(format("{STR_VAR_1} whirled into the brush, blades first!"))
+        case ALLOTMENT_LAND_ROCKS: msgbox(format("{STR_VAR_1} crushed the rocks between its pincers!"))
+        default: msgbox(format("{STR_VAR_1} took hold of the biggest tree and pulled!"))
+    }
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    call(PinestampAllotments_EventScript_ClearingSound)
+    delay(24)
+    call(PinestampAllotments_EventScript_ClearingSound)
+    delay(24)
+    callnative(Allotment_ClearLandHere)
+    if (var(VAR_0x800A) == TRUE) {
+        removeobject(LOCALID_PINESTAMP_HELPER)
+    }
+    fadescreen(FADE_FROM_BLACK)
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_LAND_BRUSH:
+            msgbox(format("There was another bed under there!\pAnd the road goes on, past the hedge and round to the south."))
+        case ALLOTMENT_LAND_YARD:
+            msgbox(format("A yard, and a tool shed! There's plenty of room to build here."))
+        case ALLOTMENT_LAND_ROCKS:
+            msgbox(format("A third bed! And the road carries on to the west."))
+        default:
+            msgbox(format("A fourth bed, and a sunny corner that'd suit a greenhouse."))
+    }
+    return
+}
+
+script(local) PinestampAllotments_EventScript_ClearingSound {
+    switch (var(VAR_0x8004)) {
+        case ALLOTMENT_LAND_ROCKS: playse(SE_M_STRENGTH)
+        case ALLOTMENT_LAND_TREES: playse(SE_M_VITAL_THROW2)
+        default: playse(SE_M_CUT)
+    }
+    return
+}
+
+// ---- What turns up on it ----
+
+script PinestampAllotments_EventScript_Place {
+    lockall
+    callnative(Allotment_GetPlace)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_PLACE_BED2_MARKER:
+            msgbox(format("“Plot 2: {PLAYER}”"))
+        case ALLOTMENT_PLACE_BED3_MARKER:
+            msgbox(format("“Plot 3: {PLAYER}”"))
+        case ALLOTMENT_PLACE_BARN_SPOT:
+            msgbox(format("There's a lot of flat ground here. Enough for a barn.\pUncle Seng might know somebody who could build one."))
+        case ALLOTMENT_PLACE_GREENHOUSE_SPOT:
+            msgbox(format("The sunniest corner of the farm. A greenhouse would do well here."))
+        case ALLOTMENT_PLACE_SHED:
+            setvar(VAR_0x8004, ALLOTMENT_UPGRADE_SHED)
+            callnative(Allotment_CheckUpgrade)
+            if (var(VAR_RESULT) == TRUE) {
+                msgbox(format("The tool shed. Everything's on its own hook, and the hose is coiled up by the door."))
+            } else {
+                msgbox(format("An old tool shed. The roof leaks, and the hose is full of holes."))
+            }
+        case ALLOTMENT_PLACE_COMPOST:
+            call(PinestampAllotments_EventScript_Compost)
+        case ALLOTMENT_PLACE_BARN:
+            call(PinestampAllotments_EventScript_Barn)
+        case ALLOTMENT_PLACE_GREENHOUSE:
+            msgbox(format("Rows and rows of seedlings. It's lovely and warm in there."))
+        case ALLOTMENT_PLACE_PUMP:
+            msgbox(format("The pump that feeds the sprinklers. It hums to itself."))
+        case ALLOTMENT_PLACE_SCARECROW:
+            msgbox(format("A scarecrow in Uncle Seng's old hat. It's doing a fine job."))
+        case ALLOTMENT_PLACE_TRACTOR:
+            msgbox(format("It's a tractor. It's very red.\pFace a bed to sow or harvest all of it at once."))
+        default:
+            msgbox(format("Big rocks, all across the road. You can hear Tauros somewhere beyond them."))
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script PinestampAllotments_EventScript_Tractor {
+    msgbox(format("It's a tractor. It's very red.\pFace a bed to sow or harvest all of it at once."), MSGBOX_SIGN)
+}
+
+script(local) PinestampAllotments_EventScript_Compost {
+    callnative(Allotment_GetCompost)
+    msgbox(format("The compost bay.\nReady to dig in: {STR_VAR_3}"))
+    callnative(Allotment_PushGoodsToCompost)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("It takes two of something to make any more, and there's nothing spare in the store."))
+        return
+    }
+    message(format("What would you like to put in? Every two make enough for one patch."))
+    waitmessage
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    copyvar(VAR_0x8005, VAR_RESULT)
+    callnative(Allotment_PushCompostAmounts)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        return
+    }
+    callnative(Allotment_TurnToCompost)
+    playse(SE_M_DIG)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("The bay's full to the top!"))
+    } else {
+        msgbox(format("That's started to rot down nicely.\nCompost made: {STR_VAR_1}"))
+    }
+    return
+}
+
+// ---- Signs ----
+
+script PinestampAllotments_EventScript_NeighboursPlot {
+    msgbox(format("Cabbages and carrots, in very straight rows.\nSomebody takes this seriously."), MSGBOX_SIGN)
+}
+
+script PinestampAllotments_EventScript_Board {
+    lockall
+    msgbox(format("Pinestamp Allotments\n“Beds to let. Ask for Seng.”"))
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        call(PinestampAllotments_EventScript_BoardMarket)
+        closemessage
+        releaseall
+        end
+    }
+    message(format("What would you like to read?"))
+    waitmessage
+    dynmultichoice(0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, "The next market", "Orders", "Neighbours", "Nothing")
+    switch (var(VAR_RESULT)) {
+        case 0:
+            call(PinestampAllotments_EventScript_BoardMarket)
+        case 1:
+            call(PinestampAllotments_EventScript_BoardOrders)
+        case 2:
+            message(format("“Good neighbours, and how well {PLAYER} knows them”"))
+            callnative(Allotment_ShowAllHearts)
+            waitmessage
+            waitbuttonpress
+            callnative(Allotment_HideHearts)
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script(local) PinestampAllotments_EventScript_BoardMarket {
+    callnative(Allotment_GetMarketNews)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_MARKET_TODAY:
+            msgbox(format("“Market day today, until 8 PM!”"))
+        case ALLOTMENT_MARKET_TOMORROW:
+            msgbox(format("“Market day tomorrow, from 6 AM!”"))
+        default:
+            msgbox(format("“Next market: {STR_VAR_3},\n6 AM to 8 PM.”"))
+    }
+    callnative(Allotment_GetMarketNews)
+    msgbox(format("“Wanted: {STR_VAR_1}\nToo many: {STR_VAR_2}”"))
+    return
+}
+
+script(local) PinestampAllotments_EventScript_BoardOrders {
+    setvar(VAR_0x8005, 0)
+    setvar(VAR_0x8007, 0)
+    while (var(VAR_0x8005) < ALLOTMENT_ORDER_COUNT) {
+        callnative(Allotment_GetOrder)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("“Wanted by {STR_VAR_3}: {STR_VAR_1}, for {STR_VAR_2}.”"))
+            buffernumberstring(STR_VAR_1, VAR_0x8006)
+            msgbox(format("“Pays ¥{STR_VAR_1}”"))
+            addvar(VAR_0x8007, 1)
+        }
+        addvar(VAR_0x8005, 1)
+    }
+    if (var(VAR_0x8007) == 0) {
+        msgbox(format("Nobody's ordered anything at the moment."))
+    } else {
+        msgbox(format("“Please deliver by hand!”"))
+    }
+    return
+}
+
+script PinestampAllotments_EventScript_Tools {
+    msgbox(format("A spade and a fork, worn smooth at the handles."), MSGBOX_SIGN)
+}
+
+script PinestampAllotments_EventScript_BedMarker {
+    lockall
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) == ALLOTMENT_STATE_STARTED) {
+        msgbox(format("“Plot 1: {PLAYER}”"))
+    } else {
+        msgbox(format("“Plot 1: to let”"))
+    }
+    releaseall
+    end
+}

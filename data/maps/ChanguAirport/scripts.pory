@@ -152,3 +152,68 @@ script ChanguAirport_EventScript_TerminalWorker {
     msgbox(format("Sorry, Orchard Avenue's still a building site. The boss is waiting on a word from Larry, over at the Gym in Changu City."), MSGBOX_NPC)
 }
 
+
+// The only place to buy mulch for the Pinestamp allotments. Better kinds come with more badges
+script ChanguAirport_EventScript_MulchSeller {
+    lock
+    faceplayer
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        msgbox(format("I cut the grass for the whole airport. You wouldn't believe how much mulch it makes!\pIt's wasted on me, though. If you ever find yourself with a vegetable patch, come and see me."))
+        release
+        end
+    }
+    message(format("I cut the grass for the whole airport, and it all ends up as mulch. Want some for that farm of yours?"))
+    waitmessage
+    if (flag(FLAG_BADGE08_GET)) {
+        pokemart(ChanguAirport_Mart_Mulch4)
+    } elif (flag(FLAG_BADGE06_GET)) {
+        pokemart(ChanguAirport_Mart_Mulch3)
+    } elif (flag(FLAG_BADGE04_GET)) {
+        pokemart(ChanguAirport_Mart_Mulch2)
+    } else {
+        pokemart(ChanguAirport_Mart_Mulch1)
+    }
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("One bag for each row, remember. Happy growing!"))
+    } else {
+        msgbox(format("One bag for each row, remember. I'm working on some better mixes, so come back when you've a few more badges!"))
+    }
+    release
+    end
+}
+
+mart ChanguAirport_Mart_Mulch1 {
+    ITEM_GROWTH_MULCH
+    ITEM_DAMP_MULCH
+    ITEM_STABLE_MULCH
+}
+
+mart ChanguAirport_Mart_Mulch2 {
+    ITEM_GROWTH_MULCH
+    ITEM_DAMP_MULCH
+    ITEM_STABLE_MULCH
+    ITEM_RICH_MULCH
+    ITEM_SURPRISE_MULCH
+}
+
+mart ChanguAirport_Mart_Mulch3 {
+    ITEM_GROWTH_MULCH
+    ITEM_DAMP_MULCH
+    ITEM_STABLE_MULCH
+    ITEM_RICH_MULCH
+    ITEM_SURPRISE_MULCH
+    ITEM_GOOEY_MULCH
+    ITEM_BOOST_MULCH
+}
+
+mart ChanguAirport_Mart_Mulch4 {
+    ITEM_GROWTH_MULCH
+    ITEM_DAMP_MULCH
+    ITEM_STABLE_MULCH
+    ITEM_RICH_MULCH
+    ITEM_SURPRISE_MULCH
+    ITEM_GOOEY_MULCH
+    ITEM_BOOST_MULCH
+    ITEM_AMAZE_MULCH
+}

@@ -805,4 +805,17 @@ extern const u8 EventScript_Indigo_HighestAuthority[];
 
 extern const u8 Rotom_EventScript_ResearchTaskDone[];
 
+extern const u8 PinestampAllotments_EventScript_Plot[];
+extern const u8 PinestampAllotments_EventScript_UsePail[];
+extern const u8 PinestampAllotments_EventScript_UseMulch[];
+extern const u8 PinestampAllotments_EventScript_NeighboursPlot[];
+extern const u8 PinestampAllotments_EventScript_Overgrown[];
+extern const u8 PinestampAllotments_EventScript_Place[];
+extern const u8 PinestampCottage_EventScript_Catalogue[];
+extern const u8 PinestampCottage_EventScript_CatalogueCancel[];
+extern const u8 PinestampCottage_EventScript_Bed[];
+extern const u8 PinestampCottage_EventScript_WorkTable[];
+extern const u8 PinestampCottage_EventScript_Kitchen[];
+extern const u8 PinestampCottage_EventScript_Firewood[];
+
 #endif // GUARD_EVENT_SCRIPTS_H

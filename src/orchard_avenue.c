@@ -65,6 +65,7 @@ STATIC_ASSERT(sizeof(sDefaultName) <= ORCHARD_NAME_LENGTH + 1, OrchardAvenueDefa
 static EWRAM_DATA u8 sShop = 0;             // plot of the shopkeeper being talked to
 static EWRAM_DATA bool8 sSelling = FALSE;   // the shop screen is open on its stock
 static EWRAM_DATA u16 sItems[17] = {0};     // ... which is this
+static EWRAM_DATA bool8 sTakingsPaused = FALSE; // the player is asleep
 static EWRAM_DATA u8 sShopperSlot = 0;      // shopper being talked to
 static EWRAM_DATA struct OrchardShopper sShopper = {0};
 
@@ -265,6 +266,12 @@ static void NewTrend(void)
     avenue->heard = 0;
 }
 
+// For a night slept in the Pinestamp cottage: otherwise the bed would be the quickest way to make money in the game
+void OrchardAvenue_PauseTakings(bool32 paused)
+{
+    sTakingsPaused = paused;
+}
+
 // From DoDailyEvents, at midnight or when the game is next switched on
 void OrchardAvenue_NewDay(u32 days)
 {
@@ -288,7 +295,7 @@ void OrchardAvenue_NewDay(u32 days)
         days = TAKINGS_DAYS * 3;
     for (; days != 0; days--)
     {
-        income = OrchardAvenue_GetDailyIncome();
+        income = sTakingsPaused ? 0 : OrchardAvenue_GetDailyIncome();
         cap = income * TAKINGS_DAYS;
         if (avenue->takings < cap)
             avenue->takings = min(avenue->takings + income, cap);

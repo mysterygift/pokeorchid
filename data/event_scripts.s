@@ -1,6 +1,7 @@
 #include "config/general.h"
 #include "config/battle.h"
 #include "config/item.h"
+#include "constants/allotment.h"
 #include "constants/global.h"
 #include "constants/apprentice.h"
 #include "constants/apricorn_tree.h"
@@ -1362,6 +1363,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/ChanguAirport_Tower/scripts.inc"
 
 	.include "data/maps/ChanguAirport_TowerLift/scripts.inc"
+	.include "data/maps/PinestampAllotments/scripts.inc"
+	.include "data/maps/PinestampCottage/scripts.inc"
+	.include "data/maps/PinestampTown_Bakery/scripts.inc"
 
 	.include "data/maps/ChanguAirport_TowerFloors/scripts.inc"
 

@@ -5,6 +5,7 @@
 // Layers: BG3 grid, BG2 static art (export_call.py), BG1 card button chips / ringing rings,
 // BG0 text windows. OBJ: gold selection pills, contact heads + tags, trainer portrait.
 #include "global.h"
+#include "allotment.h"
 #include "rotom_phone.h"
 #include "battle_setup.h"
 #include "bg.h"
@@ -243,6 +244,7 @@ static void ContactName(const struct PokenavMatchCallEntry *c, u8 *dest)
 }
 
 static const u8 sText_MomProfile[] = _("Always happy to hear\nfrom you, dear!");
+static const u8 sText_SengProfile[] = _("Looks after your plots.\nCall to hear what's ready.");
 static const u8 sText_CynthiaProfile[] = _("Sinnoh's Champion, relaxing\nat the Battle Café.");
 
 // two profile lines (the PokéNav check page's intro lines)
@@ -272,6 +274,11 @@ static void ContactProfile(const struct PokenavMatchCallEntry *c, u8 *dest)
         StringCopy(dest, sText_CynthiaProfile);
         return;
     }
+    else if (c->headerId == MC_HEADER_SENG)
+    {
+        StringCopy(dest, sText_SengProfile);
+        return;
+    }
     *dest = EOS;
     if (a == NULL)
         return;
@@ -292,6 +299,8 @@ static enum TrainerPicID ContactPic(const struct PokenavMatchCallEntry *c)
         return gFacilityClassToPicIndex[MatchCall_GetOverrideFacilityClass(c->headerId)];
     if (c->isSpecialTrainer && c->headerId == MC_HEADER_CYNTHIA)
         return TRAINER_PIC_CYNTHIA;
+    if (c->isSpecialTrainer && c->headerId == MC_HEADER_SENG)
+        return TRAINER_PIC_EXPERT_M;
     return TRAINER_PIC_COUNT;   // none: the card shows the overworld head at 2x
 }
 
@@ -1016,6 +1025,9 @@ static bool32 IsTrainerNearby(const struct PokenavMatchCallEntry *c)
     if (c->isSpecialTrainer && c->headerId == MC_HEADER_CYNTHIA)
         return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_CHANGU_CITY_CAFE)
             && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_CHANGU_CITY_CAFE);
+    if (c->isSpecialTrainer && c->headerId == MC_HEADER_SENG)
+        return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PINESTAMP_ALLOTMENTS)
+            && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PINESTAMP_ALLOTMENTS);
 #if FREE_MATCH_CALL == FALSE
     if (!c->isSpecialTrainer)
         return c->mapSec == gMapHeader.regionMapSectionId && !gSaveBlock1Ptr->trainerRematches[c->headerId];
@@ -1055,6 +1067,7 @@ static void StartCall(void)
 {
     const struct PokenavMatchCallEntry *c = &sCall->contacts[sCall->cursor];
     static const u8 sText_CantCall[] = _("A call can't be made from here.");
+    static const u8 sText_SengCloseBy[] = _("Uncle Seng is just over there.\nGo and talk to him!");
     static const u8 sText_CloseBy[] = _("That TRAINER is close by.\nTalk to the TRAINER in person!");
 
     sCall->newRematchRequest = FALSE;
@@ -1068,7 +1081,7 @@ static void StartCall(void)
     }
     if (IsTrainerNearby(c))
     {
-        sCall->message = sText_CloseBy;
+        sCall->message = (c->isSpecialTrainer && c->headerId == MC_HEADER_SENG) ? sText_SengCloseBy : sText_CloseBy;
         PlaySE(SE_SELECT);
         EnterScreen(SCREEN_TALK);
         return;
@@ -1077,6 +1090,8 @@ static void StartCall(void)
         sCall->newRematchRequest = SelectMatchCallMessage(GetTrainerIdxByRematchIdx(c->headerId), gStringVar4);
     else if (c->headerId == MC_HEADER_CYNTHIA)
         BuildCynthiaCallMessage(gStringVar4);
+    else if (c->headerId == MC_HEADER_SENG)
+        Allotment_GetPhoneReport(gStringVar4);
     else
         MatchCall_GetMessage(c->headerId, gStringVar4);
     sCall->message = gStringVar4;

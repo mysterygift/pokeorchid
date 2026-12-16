@@ -2,6 +2,11 @@ mapscripts PinestampTown_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_PINESTAMP_TOWN) // Fly
         call(PinestampTown_EventScript_CheckMarket)
+        setflag(FLAG_TEMP_PINESTAMP_HIDE_GARDENER)
+        callnative(Allotment_GetState)
+        if (var(VAR_RESULT) == ALLOTMENT_STATE_STARTED) {
+            clearflag(FLAG_TEMP_PINESTAMP_HIDE_GARDENER)
+        }
     }
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
@@ -29,11 +34,6 @@ script PinestampTown_EventScript_TownSign {
     msgbox(format("Pinestamp Town\n“A quiet town among the pines.”"), MSGBOX_SIGN)
 }
 
-// No interior yet: give the door a warp and drop this sign when the bakery is built
-script PinestampTown_EventScript_BakeryDoor {
-    msgbox(format("Pinestamp Bakery\n“Opening soon!”"), MSGBOX_SIGN)
-}
-
 script PinestampTown_EventScript_Npc1 {
     msgbox(format("The pine trees keep Pinestamp cool, even in the dry season."), MSGBOX_NPC)
 }
@@ -46,22 +46,193 @@ script PinestampTown_EventScript_Npc3 {
     msgbox(format("Most Trainers pass straight through on their way somewhere else. Stop and smell the pines, I say."), MSGBOX_NPC)
 }
 
+// Only here once the player has a bed at the allotments: a hint about the mulch seller at Changu Airport
+script PinestampTown_EventScript_Gardener {
+    msgbox(format("Look at these poor flowers. What they need is a bit of mulch, but nobody in Pinestamp sells any!\pI've heard there's someone selling it over near Changu City. I bet it'd do wonders for your crops, too."), MSGBOX_NPC)
+}
+
 // Market day
 
 script PinestampTown_EventScript_Greengrocer {
-    msgbox(format("Pak choi, tomatoes, carrots! Everything on this stall grew right here in Pinestamp."), MSGBOX_NPC)
+    lock
+    faceplayer
+    msgbox(format("Pak choi, tomatoes, carrots! Everything on this stall grew right here in Pinestamp."))
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        release
+        end
+    }
+    setvar(VAR_0x8004, ALLOTMENT_STALL_GREENGROCER)
+    call(PinestampAllotments_EventScript_StallNews)
+    callnative(Allotment_GetStake)
+    if (var(VAR_RESULT) == ALLOTMENT_STAKE_NONE) {
+        message(format("You've got a bed at the allotments, haven't you? What can I do for you?"))
+    } else {
+        message(format("Good to see you, partner! What'll it be?"))
+    }
+    call(PinestampAllotments_EventScript_Stall)
+    setvar(VAR_0x8004, ALLOTMENT_BUYER_GREENGROCER)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_TALK_SELL:
+            callnative(Allotment_CountGoodsToSell)
+            if (var(VAR_RESULT) == 0) {
+                msgbox(format("I'll take nearly anything you can grow, and veg boxes too. But your farm store's got nothing for me today."))
+            } else {
+                call(PinestampAllotments_EventScript_SellGoods)
+            }
+        case ALLOTMENT_TALK_BUY:
+            showmoneybox(0, 0)
+            message(format("I sell them in packs of six. Which would you like?"))
+            call(PinestampAllotments_EventScript_SeedShop)
+    }
+    msgbox(format("See you next market day!"))
+    release
+    end
 }
 
+// The same person, in the bakery on other days
 script PinestampTown_EventScript_Baker {
-    msgbox(format("Bread, still warm! I've been baking since four this morning."), MSGBOX_NPC)
+    lock
+    faceplayer
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
+            msgbox(format("Bread, still warm! I've been baking since four this morning."))
+        } else {
+            msgbox(format("Welcome to the Pinestamp Bakery! The ovens came at last, so it's fresh bread every day now."))
+        }
+        closemessage
+        pokemart(PinestampTown_Mart_Baker)
+        msgbox(format("Mind the crumbs!"))
+        release
+        end
+    }
+    setvar(VAR_0x8004, ALLOTMENT_RESIDENT_BAKER)
+    callnative(Allotment_Chat)
+    copyvar(VAR_0x8009, VAR_RESULT)
+    call(PinestampAllotments_EventScript_PerkNews)
+    setvar(VAR_0x8004, ALLOTMENT_PERK_TOAST)
+    callnative(Allotment_CheckTreat)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("There you are! I kept some toast back for you."))
+        setvar(VAR_0x8005, ITEM_KAYA_TOAST)
+        call(PinestampAllotments_EventScript_TakeTreat)
+    }
+    setvar(VAR_0x8004, ALLOTMENT_STALL_BAKERY)
+    call(PinestampAllotments_EventScript_StallNews)
+    switch (var(VAR_0x8009)) {
+        case 0: message(format("Bread, still warm! I've been baking since four this morning."))
+        case 1: message(format("Two new ovens, and I've already run out of flour. If you ever grow wheat or pumpkins, keep some for me."))
+        default: message(format("I've got the bread and I've got the customers. What I haven't got is enough baskets."))
+    }
+    call(PinestampAllotments_EventScript_Neighbour)
+    setvar(VAR_0x8004, ALLOTMENT_STALL_BAKERY)
+    call(PinestampAllotments_EventScript_StallBusiness)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_TALK_BUY:
+            closemessage
+            pokemart(PinestampTown_Mart_Baker)
+        case ALLOTMENT_TALK_SELL:
+            setvar(VAR_0x8004, ALLOTMENT_BUYER_BAKER)
+            callnative(Allotment_CountGoodsToSell)
+            if (var(VAR_RESULT) == 0) {
+                msgbox(format("Wheat, flour, pumpkins, or anything you've baked yourself. Bring them to me! I pay better than the greengrocer."))
+            } else {
+                call(PinestampAllotments_EventScript_SellGoods)
+            }
+    }
+    msgbox(format("Mind the crumbs!"))
+    release
+    end
 }
 
+mart PinestampTown_Mart_Baker {
+    ITEM_FARM_LOAF
+    ITEM_KAYA_TOAST
+}
+
+// Keeps the Combee. On the green on other days
 script PinestampTown_EventScript_HoneySeller {
-    msgbox(format("The jam is my own recipe, dear. The honey is all Combee's work."), MSGBOX_NPC)
+    lock
+    faceplayer
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
+            msgbox(format("The jam is my own recipe, dear. The honey is all Combee's work."))
+            closemessage
+            pokemart(PinestampTown_Mart_HoneySeller)
+            msgbox(format("Take care, dear."))
+        } else {
+            msgbox(format("My Combee like to stretch their wings on the green. Come and see my stall on market day, dear."))
+        }
+        release
+        end
+    }
+    setvar(VAR_0x8004, ALLOTMENT_RESIDENT_BEEKEEPER)
+    callnative(Allotment_Chat)
+    copyvar(VAR_0x8009, VAR_RESULT)
+    call(PinestampAllotments_EventScript_PerkNews)
+    setvar(VAR_0x8004, ALLOTMENT_STALL_HONEY)
+    call(PinestampAllotments_EventScript_StallNews)
+    switch (var(VAR_0x8009)) {
+        case 0: message(format("The jam is my own recipe, dear. The honey is all Combee's work."))
+        case 1: message(format("Combee know every flower in town, dear. They speak very highly of your beds."))
+        default: message(format("All day with honey, and do you know what I want for my tea? A good sharp pickle."))
+    }
+    call(PinestampAllotments_EventScript_Neighbour)
+    setvar(VAR_0x8004, ALLOTMENT_STALL_HONEY)
+    call(PinestampAllotments_EventScript_StallBusiness)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_TALK_BUY:
+            closemessage
+            pokemart(PinestampTown_Mart_HoneySeller)
+        case ALLOTMENT_TALK_SELL:
+            setvar(VAR_0x8004, ALLOTMENT_BUYER_HONEY)
+            callnative(Allotment_CountGoodsToSell)
+            if (var(VAR_RESULT) == 0) {
+                msgbox(format("I need strawberries, dear, or jam if you've made some. And I'm very fond of pickles."))
+            } else {
+                call(PinestampAllotments_EventScript_SellGoods)
+            }
+    }
+    msgbox(format("Take care, dear."))
+    release
+    end
+}
+
+mart PinestampTown_Mart_HoneySeller {
+    ITEM_FARM_JAM
+    ITEM_HONEY
 }
 
 script PinestampTown_EventScript_Florist {
-    msgbox(format("I pick them before sunrise, while they're still cool. That way they last all week."), MSGBOX_NPC)
+    lock
+    faceplayer
+    msgbox(format("I pick them before sunrise, while they're still cool. That way they last all week."))
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) == ALLOTMENT_STATE_STARTED) {
+        message(format("I've got plants in pots today, too. They like it indoors. What'll it be?"))
+        waitmessage
+        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Buy plants", "Sell produce", "Nothing")
+        switch (var(VAR_RESULT)) {
+            case 0:
+                setvar(VAR_0x8004, ALLOTMENT_SHOP_FLORIST)
+                showmoneybox(0, 0)
+                message(format("Pick one you'd like to wake up to!"))
+                call(PinestampAllotments_EventScript_FurnitureShop)
+            case 1:
+                setvar(VAR_0x8004, ALLOTMENT_BUYER_FLORIST)
+                callnative(Allotment_CountGoodsToSell)
+                if (var(VAR_RESULT) == 0) {
+                    msgbox(format("Do you grow wheat? I could use some straw, and I can never find enough baskets."))
+                } else {
+                    call(PinestampAllotments_EventScript_SellGoods)
+                }
+        }
+        msgbox(format("Thanks for stopping by!"))
+    }
+    release
+    end
 }
 
 script PinestampTown_EventScript_SatayGriller {
@@ -73,7 +244,28 @@ script PinestampTown_EventScript_CoconutSeller {
 }
 
 script PinestampTown_EventScript_KuehSeller {
-    msgbox(format("Kueh in every colour! It's my grandmother's recipe, so I'm not allowed to change a thing."), MSGBOX_NPC)
+    lock
+    faceplayer
+    msgbox(format("Kueh in every colour! It's my grandmother's recipe, so I'm not allowed to change a thing."))
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) == ALLOTMENT_STATE_STARTED) {
+        setvar(VAR_0x8004, ALLOTMENT_STALL_KUEH)
+        call(PinestampAllotments_EventScript_StallNews)
+        message(format("What can I do for you?"))
+        call(PinestampAllotments_EventScript_Stall)
+        if (var(VAR_RESULT) == ALLOTMENT_TALK_SELL) {
+            setvar(VAR_0x8004, ALLOTMENT_BUYER_KUEH)
+            callnative(Allotment_CountGoodsToSell)
+            if (var(VAR_RESULT) == 0) {
+                msgbox(format("She was strict about the sweetcorn and the pumpkin, too. They have to be local. Do you grow any?"))
+            } else {
+                call(PinestampAllotments_EventScript_SellGoods)
+            }
+        }
+        msgbox(format("Grandmother says hello!"))
+    }
+    release
+    end
 }
 
 script PinestampTown_EventScript_ShavedIceSeller {
@@ -92,6 +284,14 @@ script PinestampTown_EventScript_Shopper3 {
     msgbox(format("Wednesdays and Saturdays, six in the morning until eight at night. I haven't missed a market in years."), MSGBOX_NPC)
 }
 
+// The allotments' own pitch. Nothing's sold from it until phase 7 (docs/orchid/pinestamp_allotments.md)
+script PinestampTown_EventScript_SurplusMat {
+    if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
+        msgbox(format("“Allotment surplus. Pay what you like.”\pSomebody's been and bought nearly all of it already."), MSGBOX_SIGN)
+    }
+    end
+}
+
 // Any other time. On market day the stall's own seller answers instead
 script PinestampTown_EventScript_PackedStall {
     if (!flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
@@ -102,6 +302,12 @@ script PinestampTown_EventScript_PackedStall {
 
 // Printed by dev_scripts/pinestamp_tileset/town_layouts.py --market
 script PinestampTown_EventScript_SetUpMarket {
+    setmetatile(24, 9, 0x300, TRUE)
+    setmetatile(25, 9, 0x301, TRUE)
+    setmetatile(26, 9, 0x302, TRUE)
+    setmetatile(24, 10, 0x308, TRUE)
+    setmetatile(25, 10, 0x309, TRUE)
+    setmetatile(26, 10, 0x30A, TRUE)
     setmetatile(19, 14, 0x2A0, FALSE)
     setmetatile(20, 14, 0x2A1, FALSE)
     setmetatile(21, 14, 0x2A2, FALSE)

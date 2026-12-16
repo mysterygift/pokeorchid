@@ -578,6 +578,21 @@ static const struct MatchCallStructNPC sCynthiaMatchCallHeader =
     }
 };
 
+// Orchid: Uncle Seng, who gives his number once he has a heart. The Rotom Phone asks Allotment_GetPhoneReport what he
+// says; this line is only the PokéNav fallback.
+static const struct MatchCallStructNPC sSengMatchCallHeader =
+{
+    .type = MC_TYPE_NPC,
+    .mapSec = MAPSEC_PINESTAMP_TOWN,
+    .flag = FLAG_PINESTAMP_SENG_PHONE,
+    .desc = COMPOUND_STRING("OLD FARMER"),
+    .name = COMPOUND_STRING("Uncle Seng"),
+    .textData = (const match_call_text_data_t[]) {
+        { COMPOUND_STRING("SENG: Ah, {PLAYER}! Come and see\nhow your beds are doing."), ALWAYS_AVAILABLE, NO_FLAG_TO_SET },
+        MATCH_CALL_TEXT_END
+    }
+};
+
 static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_MR_STONE]   = {.npc    = &sMrStoneMatchCallHeader},
     [MC_HEADER_PROF_BIRCH] = {.birch  = &sProfBirchMatchCallHeader},
@@ -601,6 +616,7 @@ static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_DRAKE]      = {.leader = &sDrakeMatchCallHeader},
     [MC_HEADER_WALLACE]    = {.leader = &sWallaceMatchCallHeader},
     [MC_HEADER_CYNTHIA]    = {.npc    = &sCynthiaMatchCallHeader},
+    [MC_HEADER_SENG]       = {.npc    = &sSengMatchCallHeader},
 };
 
 static bool32 (*const sMatchCallGetEnabledFuncs[])(match_call_t) = {

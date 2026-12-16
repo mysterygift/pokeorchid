@@ -10,6 +10,7 @@ const u8 *GetSecretBaseTrainerLoseText(void);
 void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events);
 void InitSecretBaseAppearance(bool8 hidePC);
 bool8 CurMapIsSecretBase(void);
+void InitSecretBaseVars(void);
 void SecretBasePerStepCallback(u8 taskId);
 bool8 TrySetCurSecretBase(void);
 void CheckInteractedWithFriendsPosterDecor(void);

@@ -206,7 +206,7 @@ The full lists by rank are in `src/data/orchard_avenue.h`.
 | Salon | Friendship (+10 to +80) and lowering one EV | 10 to 252 EVs a time; clearing them all at rank 8 |
 | Dojo | Training for one stat; Exp. Candies | 8 to 52 EVs at ¥100 each; XS to XL candies |
 | Market | Healing, Repels, X items | Potions to Max Elixirs, 3% cheaper than the Mart per rank |
-| Florist | Berries and mulch | Oran to the EV-lowering Berries and Amaze Mulch |
+| Florist | Berries | Oran to the EV-lowering Berries, the last at rank 8. No mulch: that's sold outside, by the airport's groundskeeper |
 | Antiques | Mystery boxes | Four boxes, ¥1,000 to ¥25,000: evolution stones, fossils, relics, nuggets |
 | Café | Meals: HP, +4 of one EV and friendship; kopi, kaya toast, bao, Moomoo Milk to go | Six meals, then nasi padang for everything at once |
 | Nursery | Warmth for an Egg in the party | 4 to 30 Egg cycles off |

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "allotment.h"
 #include "bike.h"
 #include "clock.h"
 #include "event_data.h"
@@ -171,6 +172,7 @@ static void RunTimeBasedEvents(s16 *data)
         if (gMain.vblankCounter1 & TIME_UPDATE_INTERVAL)
         {
             DoTimeBasedEvents();
+            Allotment_RedrawIfChanged();
             tState++;
         }
         break;

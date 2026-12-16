@@ -687,7 +687,7 @@
 #define FLAG_CHANGU_BASE_ENTRANCE_DONE  0x272 // Changu Airport hidden base: entrance scene done, the male grunt is gone and the female grunt stands aside (was FLAG_UNUSED_0x272)
 #define FLAG_NO_WHITEOUT  0x273 // Orchid: B_FLAG_NO_WHITEOUT, losing to a Trainer carries on the script (Maria's borrowed cats); whiting out clears it (was FLAG_UNUSED_0x273)
 #define FLAG_ITEM_CORRAL_GYM_BIG_PEARL  0x274 // Corral Gym item ball: the Big Pearl in the closed room (was FLAG_UNUSED_0x274)
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
+#define FLAG_PINESTAMP_SENG_PHONE  0x275 // Pinestamp allotments: Uncle Seng is in the Rotom Phone's contacts (was FLAG_UNUSED_0x275)
 #define FLAG_UNUSED_0x276  0x276 // Unused Flag
 #define FLAG_UNUSED_0x277  0x277 // Unused Flag
 #define FLAG_UNUSED_0x278  0x278 // Unused Flag
@@ -1800,6 +1800,7 @@
 #define FLAG_MOONGROVE_GYM_IN_BOAT              FLAG_TEMP_5 // Orchid: hides the moored rowboat while the player is in it
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
 #define FLAG_TEMP_PINESTAMP_HIDE_MARKET         FLAG_TEMP_6 // Orchid: hides the market's sellers and shoppers while it is shut
+#define FLAG_TEMP_PINESTAMP_HIDE_GARDENER      FLAG_TEMP_8 // Orchid: hides the flower lover until the player has a bed at the allotments
 #define FLAG_TEMP_PINESTAMP_MARKET_OPEN         FLAG_TEMP_7 // Orchid: the market is set up; also hides the resident who sells there
 
 // FRLG flags

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "allotment.h"
 #include "berry.h"
 #include "clock.h"
 #include "dewford_trend.h"
@@ -32,7 +33,11 @@ void InitTimeBasedEvents(void)
 
 void DoTimeBasedEvents(void)
 {
-    if (FlagGet(FLAG_SYS_CLOCK_SET) && !InPokemonCenter())
+    // Orchid: there's no bedroom clock to set, so it starts by itself. Until it does, berries, crops and daily events all stand still
+    if (!FlagGet(FLAG_SYS_CLOCK_SET))
+        InitTimeBasedEvents();
+
+    if (!InPokemonCenter())
     {
         RtcCalcLocalTime();
         UpdatePerDay(&gLocalTime);
@@ -66,6 +71,7 @@ void DoDailyEvents(u32 daysSince)
     UpdateDaysPassedSinceFormChange(daysSince);
     DailyResetApricornTrees();
     OrchardAvenue_NewDay(daysSince);
+    Allotment_NewDay(daysSince);
 }
 
 static void UpdatePerDay(struct Time *localTime)
@@ -93,6 +99,7 @@ static void UpdatePerMinute(struct Time *localTime)
         if (minutes >= 0)
         {
             BerryTreeTimeUpdate(minutes);
+            Allotment_TimeUpdate(minutes);
             gSaveBlock2Ptr->lastBerryTreeUpdate = *localTime;
         }
     }

@@ -21,7 +21,8 @@
     "gMapGroup_KantuPeak",
     "gMapGroup_Underwater",
     "gMapGroup_ChanguGym",
-    "gMapGroup_InkaGym"
+    "gMapGroup_InkaGym",
+    "gMapGroup_PinestampFarm"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -344,7 +345,8 @@
     "ChanguAirport_Terminal",
     "ChanguAirport_Cargo",
     "ChanguAirport_Tower",
-    "ChanguAirport_TowerLift"
+    "ChanguAirport_TowerLift",
+    "PinestampAllotments"
   ],
   "gMapGroup_Tiksi": [
     "FurongVillage",
@@ -613,5 +615,9 @@
     "InkaCity_Gym_Hall2",
     "InkaCity_Gym_Hall3",
     "InkaCity_Gym_Hall4"
+  ],
+  "gMapGroup_PinestampFarm": [
+    "PinestampCottage",
+    "PinestampTown_Bakery"
   ]
 }

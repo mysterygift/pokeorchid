@@ -199,7 +199,7 @@ enum DebugMenuTypes
 #define DEBUG_NUMBER_ICON_X 210
 #define DEBUG_NUMBER_ICON_Y 50
 
-#define DEBUG_MAX_MENU_ITEMS 20
+#define DEBUG_MAX_MENU_ITEMS 40
 #define DEBUG_MAX_SUB_MENU_LEVELS 4
 
 #define DEBUG_OPTION_CANT_BE_TOGGLED 0xFF
@@ -397,6 +397,26 @@ extern const u8 Debug_EventScript_OrchardReset[];
 extern const u8 Debug_EventScript_OrchardOpenAll[];
 extern const u8 Debug_EventScript_OrchardNextDay[];
 extern const u8 Debug_EventScript_OrchardLevelUp[];
+extern const u8 Debug_EventScript_AllotmentReset[];
+extern const u8 Debug_EventScript_AllotmentSeeds[];
+extern const u8 Debug_EventScript_AllotmentPlantAll[];
+extern const u8 Debug_EventScript_AllotmentGrow[];
+extern const u8 Debug_EventScript_AllotmentEmptyStore[];
+extern const u8 Debug_EventScript_AllotmentFillStore[];
+extern const u8 Debug_EventScript_AllotmentNextMarket[];
+extern const u8 Debug_EventScript_AllotmentTired[];
+extern const u8 Debug_EventScript_AllotmentClearLand[];
+extern const u8 Debug_EventScript_AllotmentUpgrades[];
+extern const u8 Debug_EventScript_AllotmentLessons[];
+extern const u8 Debug_EventScript_AllotmentHearts[];
+extern const u8 Debug_EventScript_AllotmentOrders[];
+extern const u8 Debug_EventScript_AllotmentMulch[];
+extern const u8 Debug_EventScript_AllotmentStakes[];
+extern const u8 Debug_EventScript_AllotmentRecipes[];
+extern const u8 Debug_EventScript_AllotmentFinishJobs[];
+extern const u8 Debug_EventScript_AllotmentCottage[];
+extern const u8 Debug_EventScript_AllotmentFurniture[];
+extern const u8 Debug_EventScript_GiveCut[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -758,6 +778,26 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Orchard Avenue: full"), DebugAction_ExecuteScript, Debug_EventScript_OrchardOpenAll },
     { COMPOUND_STRING("Orchard Avenue: next day"), DebugAction_ExecuteScript, Debug_EventScript_OrchardNextDay },
     { COMPOUND_STRING("Orchard Avenue: +1 level"), DebugAction_ExecuteScript, Debug_EventScript_OrchardLevelUp },
+    { COMPOUND_STRING("Allotment: new"),           DebugAction_ExecuteScript, Debug_EventScript_AllotmentReset },
+    { COMPOUND_STRING("Allotment: seeds"),         DebugAction_ExecuteScript, Debug_EventScript_AllotmentSeeds },
+    { COMPOUND_STRING("Allotment: sow all"),       DebugAction_ExecuteScript, Debug_EventScript_AllotmentPlantAll },
+    { COMPOUND_STRING("Allotment: grow"),          DebugAction_ExecuteScript, Debug_EventScript_AllotmentGrow },
+    { COMPOUND_STRING("Allotment: fill store"),    DebugAction_ExecuteScript, Debug_EventScript_AllotmentFillStore },
+    { COMPOUND_STRING("Allotment: empty store"),   DebugAction_ExecuteScript, Debug_EventScript_AllotmentEmptyStore },
+    { COMPOUND_STRING("Allotment: next market"),   DebugAction_ExecuteScript, Debug_EventScript_AllotmentNextMarket },
+    { COMPOUND_STRING("Allotment: can sleep"),     DebugAction_ExecuteScript, Debug_EventScript_AllotmentTired },
+    { COMPOUND_STRING("Allotment: clear land"),    DebugAction_ExecuteScript, Debug_EventScript_AllotmentClearLand },
+    { COMPOUND_STRING("Allotment: all upgrades"),  DebugAction_ExecuteScript, Debug_EventScript_AllotmentUpgrades },
+    { COMPOUND_STRING("Allotment: lessons done"),  DebugAction_ExecuteScript, Debug_EventScript_AllotmentLessons },
+    { COMPOUND_STRING("Allotment: one more heart"), DebugAction_ExecuteScript, Debug_EventScript_AllotmentHearts },
+    { COMPOUND_STRING("Allotment: new orders"),    DebugAction_ExecuteScript, Debug_EventScript_AllotmentOrders },
+    { COMPOUND_STRING("Allotment: mulch"),         DebugAction_ExecuteScript, Debug_EventScript_AllotmentMulch },
+    { COMPOUND_STRING("Allotment: next stake"),    DebugAction_ExecuteScript, Debug_EventScript_AllotmentStakes },
+    { COMPOUND_STRING("Allotment: all recipes"),   DebugAction_ExecuteScript, Debug_EventScript_AllotmentRecipes },
+    { COMPOUND_STRING("Allotment: finish jobs"),   DebugAction_ExecuteScript, Debug_EventScript_AllotmentFinishJobs },
+    { COMPOUND_STRING("Cottage: next size"),       DebugAction_ExecuteScript, Debug_EventScript_AllotmentCottage },
+    { COMPOUND_STRING("Cottage: furniture"),       DebugAction_ExecuteScript, Debug_EventScript_AllotmentFurniture },
+    { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };
 

@@ -92,6 +92,11 @@ const u8 gItemEffect_GreenTea[7] = {
     [6] = 30, // Amount of HP to recover
 };
 
+const u8 gItemEffect_FarmLoaf[7] = {
+    [4] = ITEM4_HEAL_HP,
+    [6] = 80, // Amount of HP to recover
+};
+
 const u8 gItemEffect_KayaToast[10] = {
     [4] = ITEM4_HEAL_HP,
     [5] = ITEM5_FRIENDSHIP_ALL,

@@ -1,5 +1,31 @@
 mapscripts PinestampTown_House3_MapScripts {}
 
 script PinestampTown_House3_EventScript_Npc1 {
-    msgbox(format("I carve little Pokémon out of pine wood. The Zigzagoon ones sell best."), MSGBOX_NPC)
+    lock
+    faceplayer
+    callnative(Allotment_GetState)
+    if (var(VAR_RESULT) != ALLOTMENT_STATE_STARTED) {
+        msgbox(format("I carve little Pokémon out of pine wood. The Zigzagoon ones sell best."))
+        release
+        end
+    }
+    setvar(VAR_0x8004, ALLOTMENT_RESIDENT_CARVER)
+    callnative(Allotment_Chat)
+    copyvar(VAR_0x8009, VAR_RESULT)
+    call(PinestampAllotments_EventScript_PerkNews)
+    switch (var(VAR_0x8009)) {
+        case 0: message(format("I carve little Pokémon out of pine wood. The Zigzagoon ones sell best."))
+        case 1: message(format("The trick is to look at the wood until you can see the Pokémon. Then you take away everything else."))
+        default: message(format("I tried carving sweetcorn once. Then I got hungry and had the real thing instead."))
+    }
+    call(PinestampAllotments_EventScript_Neighbour)
+    if (var(VAR_RESULT) == ALLOTMENT_TALK_FURNITURE) {
+        setvar(VAR_0x8004, ALLOTMENT_SHOP_CARVER)
+        showmoneybox(0, 0)
+        message(format("It's all pine, and I made every bit of it. What does the cottage need?"))
+        call(PinestampAllotments_EventScript_FurnitureShop)
+    }
+    msgbox(format("Watch out for splinters!"))
+    release
+    end
 }

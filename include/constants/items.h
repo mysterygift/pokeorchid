@@ -1058,6 +1058,10 @@ enum __attribute__((packed)) Item
     ITEM_KAYA_TOAST = 876,
     ITEM_GREEN_TEA = 877,
 
+    // From the Pinestamp allotments. These are the last two the save has room for (itemFlags in SaveBlock3)
+    ITEM_FARM_LOAF = 878,
+    ITEM_FARM_JAM = 879,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

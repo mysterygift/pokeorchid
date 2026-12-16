@@ -5446,6 +5446,33 @@ void ItemUseCB_ReduceEV(u8 taskId, TaskFunc task)
     }
 }
 
+// Orchid: it does nothing but make a Pokémon friendlier, and no item effect works on its own for that
+void ItemUseCB_Jam(u8 taskId, TaskFunc task)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    u32 friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+
+    GetMonNickname(mon, gStringVar1);
+    if (friendship >= MAX_FRIENDSHIP)
+    {
+        gPartyMenuUseExitCallback = FALSE;
+        PlaySE(SE_SELECT);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} couldn't be any\nfriendlier!{PAUSE_UNTIL_PRESS}"));
+    }
+    else
+    {
+        gPartyMenuUseExitCallback = TRUE;
+        PlaySE(SE_USE_ITEM);
+        friendship = min(friendship + GetItemHoldEffectParam(gSpecialVar_ItemId), MAX_FRIENDSHIP);
+        SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+        RemoveBagItem(gSpecialVar_ItemId, 1);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} licked the jar clean!\nIt likes you even more now.{PAUSE_UNTIL_PRESS}"));
+    }
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = task;
+}
+
 static u16 ItemEffectToMonEv(struct Pokemon *mon, enum ItemEffectType effectType)
 {
     switch (effectType)

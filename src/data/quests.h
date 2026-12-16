@@ -1,11 +1,12 @@
 // Quest data (PSF Unbound Quest Menu format, include/quests.h). Edits to quests are made here.
-// Quest names live in include/constants/quests.h (QUEST_GBA_BATTERIES ...); QUEST_4 onward are PSF's numbered
+// Quest names live in include/constants/quests.h (QUEST_GBA_BATTERIES ...); QUEST_9 onward are PSF's numbered
 // placeholders, hidden until a script unlocks them. Tray text: 2 lines of about 26 characters.
 
 #define sub_quest(i, n, d, m, s, st, t) {.id = i, .name = n, .desc = d, .map = m, .sprite = s, .spritetype = st, .type = t}
 #define side_quest(n, d, dd, m, s, st, sq, ns) {.name = n, .desc = d, .donedesc = dd, .map = m, .sprite = s, .spritetype = st, .subquests = sq, .numSubquests = ns}
 
 static const u8 sText_TosaPort[] = _("Tosa Port");
+static const u8 sText_PinestampTown[] = _("Pinestamp Town");
 
 // subquest ids are unique across all quests (bits in gSaveBlock2Ptr->subQuests)
 static const struct SubQuest sSubQuests_GbaBatteries[QUEST_GBA_BATTERIES_SUB_COUNT] =
@@ -41,8 +42,36 @@ const struct SideQuest gSideQuests[QUEST_COUNT] =
         .donedesc = COMPOUND_STRING("One bite and he was back\nin Lumiose. Magnifique!"),
         .map = COMPOUND_STRING("Changu City"), .sprite = ITEM_OLD_GATEAU, .spritetype = ITEM,
     },
-    [QUEST_4] = PLACEHOLDER_QUEST(4),   [QUEST_5] = PLACEHOLDER_QUEST(5),
-    [QUEST_6] = PLACEHOLDER_QUEST(6),   [QUEST_7] = PLACEHOLDER_QUEST(7),   [QUEST_8] = PLACEHOLDER_QUEST(8),
+    [QUEST_FARM_SOW] = {
+        .name = COMPOUND_STRING("First Seeds"),
+        .desc = COMPOUND_STRING("Sow something in your bed at\nthe Pinestamp allotments."),
+        .donedesc = COMPOUND_STRING("The old bed has something\nin it again."),
+        .map = sText_PinestampTown, .sprite = ITEM_GROWTH_MULCH, .spritetype = ITEM,
+    },
+    [QUEST_FARM_WATER] = {
+        .name = COMPOUND_STRING("A Good Soaking"),
+        .desc = COMPOUND_STRING("Water a crop. It'll give\nmore when it's ripe."),
+        .donedesc = COMPOUND_STRING("You kept the soil damp and\nthe seedlings happy."),
+        .map = sText_PinestampTown, .sprite = ITEM_WAILMER_PAIL, .spritetype = ITEM,
+    },
+    [QUEST_FARM_HARVEST] = {
+        .name = COMPOUND_STRING("Worth the Wait"),
+        .desc = COMPOUND_STRING("Pick a ripe crop. It goes\ninto the farm store."),
+        .donedesc = COMPOUND_STRING("Your first harvest, safe\nin the farm store."),
+        .map = sText_PinestampTown, .sprite = ITEM_BIG_ROOT, .spritetype = ITEM,
+    },
+    [QUEST_FARM_MAKE] = {
+        .name = COMPOUND_STRING("Made by Hand"),
+        .desc = COMPOUND_STRING("Make something at the work\ntable in your cottage."),
+        .donedesc = COMPOUND_STRING("Made from things you grew\nyourself."),
+        .map = sText_PinestampTown, .sprite = ITEM_BERRY_POUCH, .spritetype = ITEM,
+    },
+    [QUEST_FARM_SELL] = {
+        .name = COMPOUND_STRING("Market Day"),
+        .desc = COMPOUND_STRING("Sell to a market stall. They\ncome on Wed. and Sat."),
+        .donedesc = COMPOUND_STRING("Uncle Seng gave you HM01.\nThere's more land to clear!"),
+        .map = sText_PinestampTown, .sprite = ITEM_HM01, .spritetype = ITEM,
+    },
     [QUEST_9] = PLACEHOLDER_QUEST(9),   [QUEST_10] = PLACEHOLDER_QUEST(10), [QUEST_11] = PLACEHOLDER_QUEST(11),
     [QUEST_12] = PLACEHOLDER_QUEST(12), [QUEST_13] = PLACEHOLDER_QUEST(13), [QUEST_14] = PLACEHOLDER_QUEST(14),
     [QUEST_15] = PLACEHOLDER_QUEST(15), [QUEST_16] = PLACEHOLDER_QUEST(16), [QUEST_17] = PLACEHOLDER_QUEST(17),

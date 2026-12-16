@@ -2160,8 +2160,8 @@ ChanguAirport_OrchardAvenue_EventScript_PickShop_Text_11:
 
 ChanguAirport_OrchardAvenue_EventScript_PickShop_Text_12:
 # 157 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	.string "A Florist? Berries, and the mulch to\n"
-	.string "grow your own. Shall we?$"
+	.string "A Florist? Fresh Berries, picked this\n"
+	.string "morning. Shall we?$"
 
 ChanguAirport_OrchardAvenue_EventScript_PickShop_Text_13:
 # 159 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
@@ -2628,8 +2628,8 @@ ChanguAirport_OrchardAvenue_EventScript_ShopperWants_Text_8:
 
 ChanguAirport_OrchardAvenue_EventScript_ShopperWants_Text_9:
 # 594 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	.string "The soil at home is terrible. Where can I\n"
-	.string "find some good mulch?$"
+	.string "I want to brighten up my kitchen. Where\n"
+	.string "can I find some nice fresh Berries?$"
 
 ChanguAirport_OrchardAvenue_EventScript_ShopperWants_Text_10:
 # 598 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"

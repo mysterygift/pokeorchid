@@ -154,7 +154,7 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_PickShop {
             case ORCHARD_SHOP_MARKET:
                 msgbox(format("A Market? Potions, Repels, the sensible things. Never out of fashion. Shall we?"), MSGBOX_YESNO)
             case ORCHARD_SHOP_FLORIST:
-                msgbox(format("A Florist? Berries, and the mulch to grow your own. Shall we?"), MSGBOX_YESNO)
+                msgbox(format("A Florist? Fresh Berries, picked this morning. Shall we?"), MSGBOX_YESNO)
             case ORCHARD_SHOP_ANTIQUES:
                 msgbox(format("Antiques? Dusty old boxes, and nobody knows what's inside. Shall we?"), MSGBOX_YESNO)
             case ORCHARD_SHOP_CAFE:
@@ -591,7 +591,7 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_ShopperWants {
             if (var(VAR_0x8005) == 0) {
                 message(format("I've a little garden at home. Does anybody here sell Berries?"))
             } else {
-                message(format("The soil at home is terrible. Where can I find some good mulch?"))
+                message(format("I want to brighten up my kitchen. Where can I find some nice fresh Berries?"))
             }
         case ORCHARD_SHOP_ANTIQUES:
             if (var(VAR_0x8005) == 0) {

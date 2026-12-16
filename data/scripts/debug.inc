@@ -261,6 +261,124 @@ Debug_EventScript_OrchardLevelUp::
 	release
 	end
 
+@ The allotments before Uncle Seng's offer. Leave and come back for his scene
+Debug_EventScript_AllotmentReset::
+	callnative Allotment_DebugReset
+	release
+	end
+
+@ The bed, the pail and a dozen of every seed
+Debug_EventScript_AllotmentSeeds::
+	callnative Allotment_DebugSeeds
+	release
+	end
+
+@ All nine crops in the bed, just sown
+Debug_EventScript_AllotmentPlantAll::
+	callnative Allotment_DebugPlantAll
+	release
+	end
+
+@ Every plot moves on a stage
+Debug_EventScript_AllotmentGrow::
+	callnative Allotment_DebugGrow
+	release
+	end
+
+@ Seeds, and 12 of everything that can be sold
+Debug_EventScript_AllotmentFillStore::
+	callnative Allotment_DebugFillStore
+	release
+	end
+
+@ 6 AM next Wednesday or Saturday. Come into town afterwards: the stalls are set up on arrival
+Debug_EventScript_AllotmentNextMarket::
+	callnative Allotment_DebugNextMarket
+	release
+	end
+
+@ The cottage bed can be used straight away
+Debug_EventScript_AllotmentTired::
+	callnative Allotment_DebugTired
+	release
+	end
+
+@ The next overgrown piece
+Debug_EventScript_AllotmentClearLand::
+	callnative Allotment_DebugClearLand
+	release
+	end
+
+@ All seven, and some compost. Leave and come back for the tractor
+Debug_EventScript_AllotmentUpgrades::
+	callnative Allotment_DebugUpgrades
+	release
+	end
+
+@ Then talk to Uncle Seng
+Debug_EventScript_AllotmentLessons::
+	callnative Allotment_DebugLessons
+	release
+	end
+
+@ One more heart with everybody, and a new day for chats, gifts and treats
+Debug_EventScript_AllotmentHearts::
+	callnative Allotment_DebugHearts
+	release
+	end
+
+@ Three new orders on the notice board
+Debug_EventScript_AllotmentOrders::
+	callnative Allotment_DebugOrders
+	release
+	end
+
+@ Five bags of each
+Debug_EventScript_AllotmentMulch::
+	callnative Allotment_DebugMulch
+	release
+	end
+
+@ A partner in all four stalls, then a co-owner, then out of them all again (which forgets the recipes, too)
+Debug_EventScript_AllotmentStakes::
+	callnative Allotment_DebugStakes
+	release
+	end
+
+@ Every recipe, however it's learnt
+Debug_EventScript_AllotmentRecipes::
+	callnative Allotment_DebugRecipes
+	release
+	end
+
+@ Everything being made is ready to collect
+Debug_EventScript_AllotmentFinishJobs::
+	callnative Allotment_DebugFinishJobs
+	release
+	end
+
+@ The cottage with its kitchen, then the extension as well, then neither. Go in afterwards
+Debug_EventScript_AllotmentCottage::
+	callnative Allotment_DebugCottage
+	release
+	end
+
+@ A bit of everything for the cottage
+Debug_EventScript_AllotmentFurniture::
+	callnative Cottage_DebugFurniture
+	release
+	end
+
+Debug_EventScript_AllotmentEmptyStore::
+	callnative Allotment_DebugEmptyStore
+	release
+	end
+
+Debug_EventScript_GiveCut::
+	giveitem ITEM_HM01
+	release
+	end
+
 Debug_CheckSaveBlock::
 	callnative CheckSaveBlock1Size
 	msgbox Debug_SaveBlock1Size, MSGBOX_DEFAULT

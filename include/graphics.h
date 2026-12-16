@@ -1087,6 +1087,8 @@ extern const u32 gItemIcon_KayaToast[];
 extern const u16 gItemIconPalette_KayaToast[];
 extern const u32 gItemIcon_GreenTea[];
 extern const u16 gItemIconPalette_GreenTea[];
+extern const u16 gItemIconPalette_FarmLoaf[];
+extern const u16 gItemIconPalette_FarmJam[];
 
 // Gems
 extern const u32 gItemIcon_TypeGem[];

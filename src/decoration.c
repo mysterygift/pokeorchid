@@ -1,6 +1,7 @@
 #include "global.h"
 #include "malloc.h"
 #include "decompress.h"
+#include "cottage.h"
 #include "decoration.h"
 #include "decoration_inventory.h"
 #include "event_data.h"
@@ -758,7 +759,7 @@ static void DecorationMenuAction_Cancel(u8 taskId)
     RemoveDecorationWindow(WINDOW_MAIN_MENU);
     if (!sDecorationContext.isPlayerRoom)
     {
-        ScriptContext_SetupScript(SecretBase_EventScript_PCCancel);
+        ScriptContext_SetupScript(CurMapIsCottage() ? PinestampCottage_EventScript_CatalogueCancel : SecretBase_EventScript_PCCancel);
         DestroyTask(taskId);
     }
     else
@@ -1327,6 +1328,12 @@ void ShowDecorationOnMap(u16 mapX, u16 mapY, u16 decoration)
     ShowDecorationOnMap_(mapX, mapY, sDecorShapes[gDecorations[decoration].shape].width, sDecorShapes[gDecorations[decoration].shape].height , decoration);
 }
 
+void GetDecorationSize(u32 decoration, s32 *width, s32 *height)
+{
+    *width = sDecorShapes[gDecorations[decoration].shape].width;
+    *height = sDecorShapes[gDecorations[decoration].shape].height;
+}
+
 void SetDecoration(void)
 {
     u8 i;
@@ -1662,16 +1669,26 @@ static bool8 CanPlaceDecoration(u8 taskId, const struct Decoration *decoration)
 
 static void AttemptPlaceDecoration_(u8 taskId)
 {
-    if (CanPlaceDecoration(taskId, &gDecorations[gCurDecorationItems[gCurDecorationIndex]]) == TRUE)
-    {
-        StringExpandPlaceholders(gStringVar4, gText_PlaceItHere);
-        DisplayItemMessageOnField(taskId, gStringVar4, PlaceDecorationPrompt);
-    }
-    else
+    u32 decor = gCurDecorationItems[gCurDecorationIndex];
+
+    if (CanPlaceDecoration(taskId, &gDecorations[decor]) != TRUE)
     {
         PlaySE(SE_FAILURE);
         StringExpandPlaceholders(gStringVar4, gText_CantBePlacedHere);
         DisplayItemMessageOnField(taskId, gStringVar4, CantPlaceDecorationPrompt);
+    }
+    else if (CurMapIsCottage() // Orchid: nobody gets shut in, and everything that's built in stays within reach
+          && Cottage_CheckPlacement(decor, gTasks[taskId].tCursorX - MAP_OFFSET, gTasks[taskId].tCursorY - MAP_OFFSET,
+                                    gTasks[taskId].tInitialX, gTasks[taskId].tInitialY) != COTTAGE_PLACE_FITS)
+    {
+        PlaySE(SE_FAILURE);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Nobody could get past it there."));
+        DisplayItemMessageOnField(taskId, gStringVar4, CantPlaceDecorationPrompt);
+    }
+    else
+    {
+        StringExpandPlaceholders(gStringVar4, gText_PlaceItHere);
+        DisplayItemMessageOnField(taskId, gStringVar4, PlaceDecorationPrompt);
     }
 }
 

@@ -258,6 +258,7 @@ struct NPCFollower
 
 #include "constants/items.h"
 #include "constants/orchard_avenue.h"
+#include "constants/allotment.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
 // Orchid battle facilities: the run in progress (src/orchid_facilities.c). seed 0 = no run.
@@ -303,6 +304,66 @@ struct OrchardAvenue
     struct OrchardShop shops[ORCHARD_PLOT_COUNT];
 };
 
+// Orchid: the Pinestamp allotments (src/allotment.c)
+struct AllotmentPlot
+{
+    u16 crop:5;         // ALLOTMENT_GOOD_*, 0 = bare
+    u16 stage:3;        // ALLOTMENT_STAGE_*
+    u16 watered:3;      // bit per stage
+    u16 compost:1;
+    u16 nibbled:1;
+    u16 unused:3;
+    u16 minutesLeft:12; // in-game, until the next stage
+    u16 mulch:4;        // ITEM_TO_MULCH, 0 = none. It can go on before there's a crop
+};
+
+struct AllotmentJob
+{
+    u8 recipe;          // ALLOTMENT_RECIPE_*, 0 = free
+    u8 count;
+    u16 minutesLeft;    // 0 = ready to collect
+};
+
+struct AllotmentOrder
+{
+    u8 good;            // ALLOTMENT_GOOD_*, 0 = no order
+    u8 count;
+    u8 resident;        // ALLOTMENT_RESIDENT_*
+    u8 daysLeft;        // 0 = today's the last
+};
+
+struct Allotment
+{
+    u8 state;           // ALLOTMENT_STATE_*
+    u8 unused[3];
+    struct AllotmentPlot plots[ALLOTMENT_PLOT_COUNT];
+    u8 goods[ALLOTMENT_GOOD_CAPACITY];  // what's in the farm store
+    u8 seeds[ALLOTMENT_SEED_CAPACITY];
+    u8 sold[ALLOTMENT_GOOD_CAPACITY];   // at the market on day soldDay: prices fall after the first few
+    u16 soldDay;
+    u16 awakeMinutes;   // in-game, since the player last slept in the cottage
+    u32 earned;         // at the market, ever
+    struct AllotmentJob jobs[ALLOTMENT_JOB_COUNT];  // on the work table, in the mill and in the kitchens
+    u16 upgrades;       // bit per ALLOTMENT_UPGRADE_*
+    u8 land;            // bit per ALLOTMENT_LAND_*, cleared
+    u8 lesson;          // ALLOTMENT_LESSON_*, the one Uncle Seng has set
+    u8 lessonsDone;     // bit per lesson
+    u8 compost;
+    u8 gotMetalCoat;
+    u8 stamps;          // for orders, in the collector's book
+    u8 friendship[ALLOTMENT_RESIDENT_COUNT];            // up to ALLOTMENT_FRIENDSHIP_MAX
+    u8 chattedToday;    // bit per ALLOTMENT_RESIDENT_*, and so are the next two
+    u8 giftedToday;
+    u8 treatedToday;    // has given the player what they give every day
+    u8 stampPrizes;     // from this book
+    u16 perksHeard;     // bit per ALLOTMENT_PERK_* that its owner has told the player about
+    u16 furnitureGiven; // bit per ALLOTMENT_RESIDENT_* for an order, and then one each for being a good friend
+    struct AllotmentOrder orders[ALLOTMENT_ORDER_COUNT]; // on the notice board
+    u32 recipesKnown;   // bit per ALLOTMENT_RECIPE_* that had to be learnt
+    u8 stakes[ALLOTMENT_STALL_COUNT];   // ALLOTMENT_STAKE_*
+    u16 takings[ALLOTMENT_STALL_COUNT]; // a co-owner's cut that hasn't been collected yet
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -326,7 +387,8 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
-    struct OrchardAvenue orchard;         // Orchid: Orchard Avenue. New fields go after this one, so old saves read them as 0
+    struct OrchardAvenue orchard;         // Orchid: Orchard Avenue
+    struct Allotment allotment;           // Orchid: the Pinestamp allotments. New fields go at its end, so old saves read them as 0
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

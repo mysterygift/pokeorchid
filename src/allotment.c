@@ -1,0 +1,3322 @@
+// The Pinestamp allotments: a bed of crops the player sows, waters and harvests, the market that buys them, and the
+// cottage with its bed and work table (docs/orchid/pinestamp_allotments.md).
+// State is gSaveBlock3Ptr->allotment. The numbers are in src/data/allotment.h, the words in
+// data/maps/PinestampAllotments/scripts.pory and the map in dev_scripts/pinestamp_allotments/install_map.py.
+// Crops are map blocks, not object events: 48 of those wouldn't fit in a game that allows 16 at once.
+#include "global.h"
+#include "allotment.h"
+#include "clock.h"
+#include "cottage.h"
+#include "decoration.h"
+#include "decoration_inventory.h"
+#include "event_data.h"
+#include "event_scripts.h"
+#include "fake_rtc.h"
+#include "field_camera.h"
+#include "field_player_avatar.h"
+#include "event_object_movement.h"
+#include "fieldmap.h"
+#include "item.h"
+#include "item_menu.h"
+#include "line_break.h"
+#include "malloc.h"
+#include "menu.h"
+#include "money.h"
+#include "new_game.h"
+#include "overworld.h"
+#include "party_menu.h"
+#include "pokemon.h"
+#include "orchard_avenue.h"
+#include "random.h"
+#include "rtc.h"
+#include "script_menu.h"
+#include "string_util.h"
+#include "strings.h"
+#include "text.h"
+#include "window.h"
+#include "constants/decorations.h"
+#include "constants/flags.h"
+#include "constants/items.h"
+#include "constants/layouts.h"
+#include "constants/metatile_labels.h"
+#include "constants/moves.h"
+#include "constants/pokemon.h"
+#include "constants/script_menu.h"
+#include "constants/siirtc.h"
+#include "data/allotment.h"
+
+#define NO_PLOT ALLOTMENT_PLOT_COUNT
+#define PLOTS_PER_ROW (ALLOTMENT_PLOTS_PER_BED / 2)
+#define PHONE_TEXT_WIDTH 208
+
+struct AllotmentRect { u8 x0, y0, x1, y1; };
+
+struct AllotmentExtras
+{
+    u8 seeds;           // saved from what was picked
+    u8 surprise;        // the crop that came up as well: the same one all over the bed
+    u8 surpriseCount;
+    u8 areSeeds:1;      // the surprise is
+    u8 growingAgain:1;
+};
+
+// Each bed's first plot, at the back left. Its front row is two cells further down, with a walk behind each row.
+static const struct Coords8 sBeds[] =
+{
+    {32, 21},
+    {19, 22},
+    { 6, 21},
+    {10, 34},
+};
+
+// The piece of land each bed is on
+static const u8 sBedLand[] = {ALLOTMENT_LAND_NONE, ALLOTMENT_LAND_BRUSH, ALLOTMENT_LAND_ROCKS, ALLOTMENT_LAND_TREES};
+
+// The overgrown land, in the order it gets cleared (LAND in dev_scripts/pinestamp_allotments/world.py)
+static const struct AllotmentRect sLand[] =
+{
+    {14, 14, 27, 29},   // light brush
+    { 2,  2, 23, 13},   // tall brush
+    { 0, 14, 13, 29},   // brush and rocks
+    { 2, 30, 28, 39},   // big old trees
+    {24,  0, 25, 12},   // a rockfall on the north path
+};
+
+STATIC_ASSERT(ARRAY_COUNT(sBeds) == ALLOTMENT_BED_COUNT && ARRAY_COUNT(sBedLand) == ALLOTMENT_BED_COUNT, AllotmentBedsFitTheSave);
+STATIC_ASSERT(ARRAY_COUNT(sLand) == ALLOTMENT_LAND_COUNT - 1, AllotmentLandIsAllMapped);
+STATIC_ASSERT(ALLOTMENT_GOOD_COUNT <= ALLOTMENT_GOOD_CAPACITY, AllotmentGoodsFitTheSave);
+STATIC_ASSERT(ALLOTMENT_GOOD_COUNT <= ALLOTMENT_SELL_EVERYTHING, AllotmentGoodsFitTheMenu);
+STATIC_ASSERT(ALLOTMENT_CROP_COUNT <= ALLOTMENT_SEED_CAPACITY, AllotmentSeedsFitTheSave);
+STATIC_ASSERT(ALLOTMENT_RESIDENT_COUNT <= 8, AllotmentResidentsFitTheDailyBits);
+STATIC_ASSERT(ALLOTMENT_PERK_COUNT <= 16, AllotmentPerksFitTheSave);
+STATIC_ASSERT(ALLOTMENT_RESIDENT_COUNT * 2 <= 16, AllotmentFurnitureFitsTheSave);
+STATIC_ASSERT(ALLOTMENT_UPGRADE_COUNT <= 16, AllotmentUpgradesFitTheSave);
+STATIC_ASSERT(ALLOTMENT_RECIPE_COUNT <= 32, AllotmentRecipesFitTheSave);
+STATIC_ASSERT(ARRAY_COUNT(sMulches) <= 16, AllotmentMulchesFitTheSave);
+
+enum { NOT_BUILT, BUILT, ANYTIME };
+
+// Things to look at that come and go. What was on the farm from the start has an ordinary event
+struct AllotmentPlace
+{
+    struct AllotmentRect rect;
+    u8 land;
+    u8 upgrade;
+    u8 built;
+};
+
+static const struct AllotmentPlace sPlaces[ALLOTMENT_PLACE_NONE] =
+{
+    [ALLOTMENT_PLACE_BED2_MARKER]     = {{24, 27, 24, 27}, ALLOTMENT_LAND_BRUSH, 0, ANYTIME},
+    [ALLOTMENT_PLACE_BED3_MARKER]     = {{11, 26, 11, 26}, ALLOTMENT_LAND_ROCKS, 0, ANYTIME},
+    [ALLOTMENT_PLACE_BARN_SPOT]       = {{ 7,  6,  7,  6}, ALLOTMENT_LAND_YARD,  ALLOTMENT_UPGRADE_BARN, NOT_BUILT},
+    [ALLOTMENT_PLACE_GREENHOUSE_SPOT] = {{24, 34, 24, 34}, ALLOTMENT_LAND_TREES, ALLOTMENT_UPGRADE_GREENHOUSE, NOT_BUILT},
+    [ALLOTMENT_PLACE_SHED]            = {{15,  7, 17,  9}, ALLOTMENT_LAND_YARD,  0, ANYTIME},
+    [ALLOTMENT_PLACE_COMPOST]         = {{20, 10, 21, 10}, ALLOTMENT_LAND_YARD,  ALLOTMENT_UPGRADE_COMPOST, BUILT},
+    [ALLOTMENT_PLACE_BARN]            = {{ 5,  3,  9,  6}, ALLOTMENT_LAND_YARD,  ALLOTMENT_UPGRADE_BARN, BUILT},
+    [ALLOTMENT_PLACE_GREENHOUSE]      = {{23, 32, 25, 34}, ALLOTMENT_LAND_TREES, ALLOTMENT_UPGRADE_GREENHOUSE, BUILT},
+    [ALLOTMENT_PLACE_PUMP]            = {{ 2, 10,  2, 10}, ALLOTMENT_LAND_YARD,  ALLOTMENT_UPGRADE_SPRINKLERS, BUILT},
+    [ALLOTMENT_PLACE_SCARECROW]       = {{27, 25, 27, 25}, ALLOTMENT_LAND_BRUSH, ALLOTMENT_UPGRADE_SCARECROW, BUILT},
+    [ALLOTMENT_PLACE_WEST_ROAD]       = {{ 0, 14,  0, 17}, ALLOTMENT_LAND_ROCKS, 0, ANYTIME},
+    [ALLOTMENT_PLACE_TRACTOR]         = {{ 5, 11,  7, 11}, ALLOTMENT_LAND_YARD,  ALLOTMENT_UPGRADE_TRACTOR, BUILT},
+};
+
+// What each upgrade puts on the map, out of PinestampAllotments_Built. The sprinklers are on the beds as well
+// (UPGRADES in dev_scripts/pinestamp_allotments/stages.py)
+static const struct { u8 upgrade; struct AllotmentRect rect; } sUpgradeRects[] =
+{
+    {ALLOTMENT_UPGRADE_SCARECROW,  {27, 24, 27, 25}},
+    {ALLOTMENT_UPGRADE_SHED,       {14,  9, 14,  9}},
+    {ALLOTMENT_UPGRADE_SHED,       {18,  9, 18,  9}},
+    {ALLOTMENT_UPGRADE_SHED,       {20,  7, 21,  7}},
+    {ALLOTMENT_UPGRADE_COMPOST,    {20,  9, 21, 10}},
+    {ALLOTMENT_UPGRADE_BARN,       { 3,  2, 11,  7}},
+    {ALLOTMENT_UPGRADE_SPRINKLERS, { 2,  9,  2, 10}},
+    {ALLOTMENT_UPGRADE_GREENHOUSE, {22, 31, 26, 34}},
+    {ALLOTMENT_UPGRADE_TRACTOR,    { 5, 11,  7, 11}},
+};
+
+static u32 GetPlotState(u32 plot);
+static void GetPlotPosition(u32 plot, s32 *x, s32 *y);
+static u32 GetStoreLimit(void);
+static void AddSeeds(u32 crop, u32 count);
+
+static EWRAM_DATA u8 sPlot = 0;             // the plot being talked to
+static EWRAM_DATA struct AllotmentExtras sExtras = {0}; // what the mulch added to this harvest
+static EWRAM_DATA u16 sSown = 0;            // what was just sown in its bed, a bit per plot
+static EWRAM_DATA bool8 sChanged = FALSE;   // something has grown since the plots were last drawn
+static EWRAM_DATA u8 sResident = 0;         // the person being talked to
+static EWRAM_DATA u16 sBerry = ITEM_NONE;   // what's going in the jam. ITEM_NONE = not chosen yet
+static EWRAM_DATA u8 sMix[ALLOTMENT_MIX_MAX] = {0}; // what's been put together on the work table
+static EWRAM_DATA u8 sMixCount = 0;
+static EWRAM_DATA u8 sHeartsWindow = 0;
+static EWRAM_DATA bool8 sHeartsShown = FALSE;
+
+// ---------------------------------------------------------------- growing
+
+static struct AllotmentPlot *GetPlot(u32 plot)
+{
+    return &gSaveBlock3Ptr->allotment.plots[plot];
+}
+
+static bool32 IsGrowing(const struct AllotmentPlot *plot)
+{
+    return plot->crop != ALLOTMENT_GOOD_NONE && plot->stage < ALLOTMENT_STAGE_RIPE;
+}
+
+static const struct AllotmentMulch *GetMulch(const struct AllotmentPlot *plot)
+{
+    return &sMulches[min(plot->mulch, ARRAY_COUNT(sMulches) - 1)];
+}
+
+static u32 GetStageMinutes(const struct AllotmentPlot *plot)
+{
+    u32 minutes = sCrops[plot->crop].minutes / ALLOTMENT_STAGE_RIPE * GetMulch(plot)->timePercent / 100;
+
+    return plot->compost ? minutes * COMPOST_PERCENT / 100 : minutes;
+}
+
+bool32 Allotment_HasUpgrade(u32 upgrade)
+{
+    return (gSaveBlock3Ptr->allotment.upgrades >> upgrade) & 1;
+}
+
+bool32 Allotment_IsLandClear(u32 land)
+{
+    return land == ALLOTMENT_LAND_NONE || (gSaveBlock3Ptr->allotment.land >> land) & 1;
+}
+
+static u32 GetStoreLimit(void)
+{
+    return Allotment_HasUpgrade(ALLOTMENT_UPGRADE_BARN) ? BARN_LIMIT : STORE_LIMIT;
+}
+
+// Something Uncle Seng teaches. It counts whenever it's done, even before he's asked
+static void LearnLesson(u32 lesson)
+{
+    gSaveBlock3Ptr->allotment.lessonsDone |= 1 << lesson;
+}
+
+bool32 Allotment_Plant(u32 plot, u32 crop)
+{
+    u8 *seeds = &gSaveBlock3Ptr->allotment.seeds[crop];
+    struct AllotmentPlot *new = GetPlot(plot);
+
+    if (new->crop != ALLOTMENT_GOOD_NONE || crop == ALLOTMENT_GOOD_NONE || crop >= ALLOTMENT_CROP_COUNT || *seeds == 0)
+        return FALSE;
+    (*seeds)--;
+    *new = (struct AllotmentPlot){.crop = crop, .mulch = new->mulch};
+    if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_GREENHOUSE))
+    {
+        new->watered = 1 << ALLOTMENT_STAGE_SEEDLING; // it was looked after in there
+        new->stage = ALLOTMENT_STAGE_YOUNG;
+    }
+    if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_SPRINKLERS))
+        new->watered |= 1 << new->stage;
+    new->minutesLeft = GetStageMinutes(new);
+    LearnLesson(ALLOTMENT_LESSON_SOW);
+    return TRUE;
+}
+
+// On a plot that's just been sown
+bool32 Allotment_AddCompost(u32 plot)
+{
+    u8 *compost = &gSaveBlock3Ptr->allotment.compost;
+
+    if (*compost == 0 || GetPlot(plot)->compost || !IsGrowing(GetPlot(plot)))
+        return FALSE;
+    (*compost)--;
+    GetPlot(plot)->compost = TRUE;
+    GetPlot(plot)->minutesLeft = GetStageMinutes(GetPlot(plot));
+    return TRUE;
+}
+
+// Returns how much compost it made
+u32 Allotment_MakeCompost(u32 good, u32 count)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    count = min(min(count, farm->goods[good]) / GOODS_PER_COMPOST, COMPOST_LIMIT - farm->compost);
+    farm->goods[good] -= count * GOODS_PER_COMPOST;
+    farm->compost += count;
+    return count;
+}
+
+bool32 Allotment_IsWatered(u32 plot)
+{
+    return (GetPlot(plot)->watered >> GetPlot(plot)->stage) & 1;
+}
+
+// With the right mulch, the water that's in the soil will last until the crop's ripe
+static void KeepDamp(struct AllotmentPlot *plot)
+{
+    u32 stage;
+
+    if (!GetMulch(plot)->staysWet || !IsGrowing(plot) || !((plot->watered >> plot->stage) & 1))
+        return;
+    for (stage = plot->stage; stage < STAGES_TO_WATER; stage++)
+        plot->watered |= 1 << stage;
+}
+
+// On bare soil or a growing crop. Once a crop, and what's already grown has grown
+bool32 Allotment_SpreadMulch(u32 plot, u32 mulch)
+{
+    struct AllotmentPlot *this = GetPlot(plot);
+
+    if (this->mulch != 0 || mulch == 0 || mulch >= ARRAY_COUNT(sMulches) || (this->crop != ALLOTMENT_GOOD_NONE && !IsGrowing(this)))
+        return FALSE;
+    this->mulch = mulch;
+    if (IsGrowing(this))
+        this->minutesLeft = max(this->minutesLeft * GetMulch(this)->timePercent / 100, 1);
+    KeepDamp(this);
+    return TRUE;
+}
+
+// Once a stage
+bool32 Allotment_Water(u32 plot)
+{
+    if (!IsGrowing(GetPlot(plot)) || Allotment_IsWatered(plot))
+        return FALSE;
+    GetPlot(plot)->watered |= 1 << GetPlot(plot)->stage;
+    KeepDamp(GetPlot(plot));
+    LearnLesson(ALLOTMENT_LESSON_WATER);
+    return TRUE;
+}
+
+u32 Allotment_GetYield(u32 plot)
+{
+    const struct AllotmentCrop *crop = &sCrops[GetPlot(plot)->crop];
+    u32 stage, waterings = 0, yield;
+
+    for (stage = 0; stage < STAGES_TO_WATER; stage++)
+        waterings += (GetPlot(plot)->watered >> stage) & 1;
+    yield = crop->yieldDry + (crop->yieldWatered - crop->yieldDry) * waterings / STAGES_TO_WATER;
+    if (GetPlot(plot)->crop != ALLOTMENT_GOOD_NONE
+     && Allotment_HasPerk(sEasyHeirlooms[GetPlot(plot)->crop] ? ALLOTMENT_PERK_HEIRLOOM : ALLOTMENT_PERK_HEIRLOOM_ALL))
+        yield++;
+    yield += GetMulch(GetPlot(plot))->picks + GetMulch(GetPlot(plot))->picksPerWatering * waterings;
+    if (GetPlot(plot)->nibbled && yield > 1)
+        yield--;
+    return yield;
+}
+
+// Returns how many didn't fit
+u32 Allotment_AddGoods(u32 good, u32 count)
+{
+    u8 *goods = &gSaveBlock3Ptr->allotment.goods[good];
+    u32 added = min(count, GetStoreLimit() - min(*goods, GetStoreLimit()));
+
+    *goods += added;
+    return count - added;
+}
+
+// Whatever else the mulch gives: seeds, something nobody sowed, or the same crop over again. Leaves the plot as it should be
+static void TakeExtras(struct AllotmentPlot *plot)
+{
+    const struct AllotmentMulch *mulch = GetMulch(plot);
+    u32 crop = plot->crop;
+
+    if (mulch->savesSeeds)
+    {
+        AddSeeds(crop, 1);
+        sExtras.seeds++;
+    }
+    if (mulch->surprises && Random() % SURPRISE_CHANCE == 0)
+    {
+        if (sExtras.surprise == ALLOTMENT_GOOD_NONE)
+        {
+            sExtras.surprise = (crop - 1 + RandomUniform(RNG_NONE, 1, ALLOTMENT_CROP_COUNT - 2)) % (ALLOTMENT_CROP_COUNT - 1) + 1; // any but the one sown
+            sExtras.areSeeds = Random() % 2;
+        }
+        if (sExtras.areSeeds)
+            AddSeeds(sExtras.surprise, SURPRISE_COUNT);
+        else
+            Allotment_AddGoods(sExtras.surprise, SURPRISE_COUNT); // like the straw, it's no loss if it doesn't fit
+        sExtras.surpriseCount += SURPRISE_COUNT;
+    }
+    if (mulch->growsAgain)
+    {
+        *plot = (struct AllotmentPlot){.crop = crop, .stage = ALLOTMENT_STAGE_YOUNG, .watered = 1 << ALLOTMENT_STAGE_SEEDLING, .compost = plot->compost};
+        if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_SPRINKLERS))
+            plot->watered |= 1 << ALLOTMENT_STAGE_YOUNG;
+        plot->minutesLeft = GetStageMinutes(plot);
+        sExtras.growingAgain = TRUE;
+        return;
+    }
+    *plot = (struct AllotmentPlot){0};
+}
+
+// The number picked, or 0 if the crop isn't ripe or the store can't take all of it
+u32 Allotment_Harvest(u32 plot)
+{
+    u32 crop = GetPlot(plot)->crop, count = Allotment_GetYield(plot);
+
+    if (crop == ALLOTMENT_GOOD_NONE || IsGrowing(GetPlot(plot))
+     || gSaveBlock3Ptr->allotment.goods[crop] + count > GetStoreLimit())
+        return 0;
+    Allotment_AddGoods(crop, count);
+    if (crop == ALLOTMENT_GOOD_WHEAT)
+        Allotment_AddGoods(ALLOTMENT_GOOD_STRAW, 1); // a bonus, so it's no loss if it doesn't fit
+    TakeExtras(GetPlot(plot));
+    LearnLesson(ALLOTMENT_LESSON_HARVEST);
+    return count;
+}
+
+u32 Allotment_GetMinutesToRipe(u32 plot)
+{
+    if (!IsGrowing(GetPlot(plot)))
+        return 0;
+    return GetPlot(plot)->minutesLeft + (ALLOTMENT_STAGE_RIPE - 1 - GetPlot(plot)->stage) * GetStageMinutes(GetPlot(plot));
+}
+
+static void GrowStage(struct AllotmentPlot *plot)
+{
+    plot->stage++;
+    if (IsGrowing(plot))
+    {
+        plot->minutesLeft = GetStageMinutes(plot);
+        if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_SPRINKLERS))
+            plot->watered |= 1 << plot->stage;
+    }
+    else
+    {
+        plot->minutesLeft = 0;
+        // Never while the player's still being taught
+        if (gSaveBlock3Ptr->allotment.lesson == ALLOTMENT_LESSON_COUNT && !Allotment_HasUpgrade(ALLOTMENT_UPGRADE_SCARECROW)
+         && !GetMulch(plot)->noNibbling && Random() % NIBBLE_CHANCE == 0)
+            plot->nibbled = TRUE;
+    }
+    sChanged = TRUE;
+}
+
+// From UpdatePerMinute, with however long has passed: a minute, or a week with the game switched off
+void Allotment_TimeUpdate(u32 minutes)
+{
+    u32 i, left;
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    farm->awakeMinutes = min(farm->awakeMinutes + min(minutes, AWAKE_MINUTES), AWAKE_MINUTES);
+    for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
+        farm->jobs[i].minutesLeft -= min(minutes, farm->jobs[i].minutesLeft);
+
+    for (i = 0; i < ALLOTMENT_PLOT_COUNT; i++)
+    {
+        struct AllotmentPlot *plot = GetPlot(i);
+
+        for (left = minutes; IsGrowing(plot) && left != 0;)
+        {
+            if (left < plot->minutesLeft)
+            {
+                plot->minutesLeft -= left;
+                break;
+            }
+            left -= plot->minutesLeft;
+            GrowStage(plot);
+        }
+    }
+}
+
+// ---------------------------------------------------------------- land and upgrades
+
+void Allotment_ClearLand(u32 land)
+{
+    gSaveBlock3Ptr->allotment.land |= 1 << land;
+}
+
+// Whether its land is clear and it isn't already there
+bool32 Allotment_CanBuild(u32 upgrade)
+{
+    return !Allotment_HasUpgrade(upgrade) && Allotment_IsLandClear(sUpgrades[upgrade].land)
+        && (upgrade != ALLOTMENT_UPGRADE_TRACTOR || Allotment_HasUpgrade(ALLOTMENT_UPGRADE_BARN));
+}
+
+void Allotment_Build(u32 upgrade)
+{
+    u32 plot;
+
+    if (upgrade == ALLOTMENT_UPGRADE_EXTENSION && !Allotment_HasUpgrade(upgrade))
+        Cottage_PackAway(); // the player still has it all, and can lay the new room out from scratch
+    gSaveBlock3Ptr->allotment.upgrades |= 1 << upgrade;
+    if (upgrade == ALLOTMENT_UPGRADE_SPRINKLERS)
+    {
+        for (plot = 0; plot < ALLOTMENT_PLOT_COUNT; plot++)
+            Allotment_Water(plot);
+    }
+}
+
+// The first Pokémon in the party that could clear this piece. ALLOTMENT_HELPER_*, and its slot if there is one
+u32 Allotment_FindHelperFor(u32 land, u32 *slot)
+{
+    u32 i, species, level, best = 0;
+
+    *slot = PARTY_SIZE;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+        if (species == SPECIES_NONE || species == SPECIES_EGG)
+            continue;
+        level = GetMonData(mon, MON_DATA_LEVEL);
+        switch (land)
+        {
+        case ALLOTMENT_LAND_BRUSH:
+            if (!MonKnowsMove(mon, MOVE_CUT))
+                continue;
+            break;
+        case ALLOTMENT_LAND_YARD:
+            if (species != SPECIES_SCYTHER && species != SPECIES_SCIZOR) // a Scizor hasn't forgotten how
+                continue;
+            break;
+        case ALLOTMENT_LAND_ROCKS:
+            if (species != SPECIES_SCIZOR)
+                continue;
+            break;
+        case ALLOTMENT_LAND_TREES:
+            if (species != SPECIES_SCIZOR)
+                continue;
+            if (level < SCIZOR_LEVEL)
+            {
+                if (level > best)
+                    *slot = i, best = level;
+                continue;
+            }
+            break;
+        default:
+            continue;
+        }
+        *slot = i;
+        return ALLOTMENT_HELPER_READY;
+    }
+    return *slot == PARTY_SIZE ? ALLOTMENT_HELPER_NONE : ALLOTMENT_HELPER_TOO_LOW;
+}
+
+// ---------------------------------------------------------------- the market
+
+// The day the market's next held, counting today
+u32 Allotment_GetNextMarketDay(u32 day, u32 weekday)
+{
+    while (weekday != WEEKDAY_WED && weekday != WEEKDAY_SAT)
+    {
+        weekday = (weekday + 1) % WEEKDAY_COUNT;
+        day++;
+    }
+    return day;
+}
+
+// The crops that fetch more and less than usual. They follow from the date, so there's nothing to save, and the notice
+// board always agrees with the stalls
+void Allotment_GetDemand(u32 day, u32 *wanted, u32 *glut)
+{
+    rng_value_t rng = LocalRandomSeed((GetTrainerId(gSaveBlock2Ptr->playerTrainerId) ^ 0x5EED) + day * 7919);
+    u32 crops = ALLOTMENT_CROP_COUNT - 1;
+
+    *wanted = LocalRandom(&rng) % crops;
+    *glut = (*wanted + 1 + LocalRandom(&rng) % (crops - 1)) % crops + 1;
+    (*wanted)++;
+}
+
+static u32 GetToday(void)
+{
+    RtcCalcLocalTime();
+    return gLocalTime.days;
+}
+
+static bool32 IsBoughtBy(u32 good, u32 buyer)
+{
+    return buyer == ALLOTMENT_BUYER_MERCHANT || (sGoods[good].buyers >> buyer) & 1;
+}
+
+// ALLOTMENT_STALL_COUNT for a buyer the player can't go into business with
+static u32 GetStallOf(u32 buyer)
+{
+    u32 stall;
+
+    for (stall = 0; stall < ALLOTMENT_STALL_COUNT && sStalls[stall].buyer != buyer; stall++)
+        ;
+    return stall;
+}
+
+static bool32 IsPartnerOf(u32 buyer)
+{
+    u32 stall = GetStallOf(buyer);
+
+    return stall != ALLOTMENT_STALL_COUNT && gSaveBlock3Ptr->allotment.stakes[stall] >= ALLOTMENT_STAKE_PARTNER;
+}
+
+// What a stall pays, how much it wants and what it takes each come from one function, this and the next one and
+// Allotment_GetCut. Anything else that moves the market belongs in those three, and nowhere else
+
+// For one of a good on a day, until they've had enough
+u32 Allotment_GetStallPrice(u32 good, u32 buyer, u32 day)
+{
+    u32 wanted, glut, price = sGoods[good].price * sBuyerPercents[buyer] / 100;
+
+    if (buyer == ALLOTMENT_BUYER_MERCHANT)
+        return price;
+    if (IsPartnerOf(buyer))
+        price = price * PARTNER_PERCENT / 100;
+    Allotment_GetDemand(day, &wanted, &glut);
+    if (good == wanted)
+        price = price * WANTED_PERCENT / 100;
+    else if (good == glut)
+        price = price * GLUT_PERCENT / 100;
+    return price;
+}
+
+// How many of each good it takes before that's enough
+u32 Allotment_GetFullPriceCount(u32 buyer)
+{
+    return buyer == ALLOTMENT_BUYER_MERCHANT ? UINT_MAX : FULL_PRICE_COUNT;
+}
+
+// What `buyer` pays for `count` more of a good today
+u32 Allotment_GetSalePrice(u32 good, u32 buyer, u32 count)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+    u32 i, total = 0, day = GetToday();
+    u32 full = Allotment_GetStallPrice(good, buyer, day);
+    u32 sold = (farm->soldDay == day) ? farm->sold[good] : 0;
+
+    for (i = 0; i < count; i++)
+        total += (sold + i < Allotment_GetFullPriceCount(buyer)) ? full : full * ENOUGH_PERCENT / 100;
+    return total;
+}
+
+// Returns what it came to
+u32 Allotment_Sell(u32 good, u32 buyer, u32 count)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+    u32 day = GetToday(), price;
+
+    count = min(count, farm->goods[good]);
+    if (!IsBoughtBy(good, buyer) || count == 0)
+        return 0;
+    price = Allotment_GetSalePrice(good, buyer, count);
+    farm->goods[good] -= count;
+    if (buyer != ALLOTMENT_BUYER_MERCHANT)
+    {
+        if (farm->soldDay != day)
+        {
+            memset(farm->sold, 0, sizeof(farm->sold));
+            farm->soldDay = day;
+        }
+        farm->sold[good] = min(farm->sold[good] + count, 255);
+        farm->earned += price;
+        LearnLesson(ALLOTMENT_LESSON_SELL);
+    }
+    AddMoney(&gSaveBlock1Ptr->money, price);
+    return price;
+}
+
+// ---------------------------------------------------------------- stakes
+
+// A co-owner's share of what a stall took on a market day
+u32 Allotment_GetCut(u32 stall, u32 day)
+{
+    rng_value_t rng = LocalRandomSeed((GetTrainerId(gSaveBlock2Ptr->playerTrainerId) ^ 0x57A11) + day * 7919 + stall);
+    u32 percent = 100 - TAKINGS_VARY + LocalRandom(&rng) % (2 * TAKINGS_VARY + 1);
+
+    return sStalls[stall].takings * percent / 100 * CUT_PERCENT / 100;
+}
+
+// They're put by for the player at the end of every market, up to a point. `days` is how many have just gone by
+static void PutByCuts(u32 days)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+    u32 stall, i, weekday, today = GetToday();
+
+    for (i = min(days, MARKETS_HELD * WEEKDAY_COUNT / 2); i != 0; i--) // two markets a week
+    {
+        weekday = (GetDayOfWeek() + MARKETS_HELD * WEEKDAY_COUNT - i) % WEEKDAY_COUNT;
+        if (weekday != WEEKDAY_WED && weekday != WEEKDAY_SAT)
+            continue;
+        for (stall = 0; stall < ALLOTMENT_STALL_COUNT; stall++)
+        {
+            if (farm->stakes[stall] >= ALLOTMENT_STAKE_CO_OWNER)
+                farm->takings[stall] = min(farm->takings[stall] + Allotment_GetCut(stall, today - i), sStalls[stall].takings * CUT_PERCENT / 100 * MARKETS_HELD);
+        }
+    }
+}
+
+// Returns ALLOTMENT_BUY_DONE or ALLOTMENT_BUY_NO_MONEY. There's nothing more to buy after co-owner
+u32 Allotment_BuyInto(u32 stall)
+{
+    u8 *stake = &gSaveBlock3Ptr->allotment.stakes[stall];
+
+    if (*stake + 1 >= ALLOTMENT_STAKE_COUNT || !IsEnoughMoney(&gSaveBlock1Ptr->money, sStakePrices[*stake + 1]))
+        return ALLOTMENT_BUY_NO_MONEY;
+    RemoveMoney(&gSaveBlock1Ptr->money, sStakePrices[*stake + 1]);
+    (*stake)++;
+    return ALLOTMENT_BUY_DONE;
+}
+
+// ---------------------------------------------------------------- making things
+
+bool32 Allotment_KnowsRecipe(u32 recipe)
+{
+    return sRecipes[recipe].known || (gSaveBlock3Ptr->allotment.recipesKnown >> recipe) & 1;
+}
+
+// Returns whether it's new
+bool32 Allotment_LearnRecipe(u32 recipe)
+{
+    if (recipe == ALLOTMENT_RECIPE_NONE || Allotment_KnowsRecipe(recipe))
+        return FALSE;
+    gSaveBlock3Ptr->allotment.recipesKnown |= 1 << recipe;
+    return TRUE;
+}
+
+// The next thing this stall has to teach somebody with the player's stake in it. They know it from then on
+u32 Allotment_LearnFrom(u32 stall)
+{
+    u32 i, stake = gSaveBlock3Ptr->allotment.stakes[stall];
+
+    for (i = 0; i < ARRAY_COUNT(sStalls[stall].partnerRecipes) && stake >= ALLOTMENT_STAKE_PARTNER; i++)
+    {
+        if (Allotment_LearnRecipe(sStalls[stall].partnerRecipes[i]))
+            return sStalls[stall].partnerRecipes[i];
+    }
+    if (stake >= ALLOTMENT_STAKE_CO_OWNER && Allotment_LearnRecipe(sStalls[stall].bestRecipe))
+        return sStalls[stall].bestRecipe;
+    return ALLOTMENT_RECIPE_NONE;
+}
+
+// Whether there's anywhere to make it. One kitchen will do for anything that's cooked
+static bool32 HasMaker(u32 maker)
+{
+    u32 stall;
+
+    if (maker == ALLOTMENT_MAKER_TABLE)
+        return TRUE;
+    if (maker == ALLOTMENT_MAKER_MILL)
+        return Allotment_HasUpgrade(ALLOTMENT_UPGRADE_BARN);
+    if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_KITCHEN))
+        return TRUE;
+    for (stall = 0; stall < ALLOTMENT_STALL_COUNT; stall++)
+    {
+        if (gSaveBlock3Ptr->allotment.stakes[stall] != ALLOTMENT_STAKE_NONE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static const u8 *GetRecipeTitle(u32 recipe)
+{
+    return sRecipes[recipe].good != ALLOTMENT_GOOD_NONE ? sGoods[sRecipes[recipe].good].title : GetItemName(sRecipes[recipe].item);
+}
+
+// ALLOTMENT_MIX_*. `goods` may have the same thing more than once. The recipe's only set if there is one
+u32 Allotment_MixGoods(const u8 *goods, u32 count, u32 *found)
+{
+    u32 i, recipe, good, total, result = ALLOTMENT_MIX_MISS;
+    u8 counts[ALLOTMENT_GOOD_COUNT] = {0};
+
+    for (i = 0; i < count; i++)
+        counts[goods[i]]++;
+    for (recipe = 1; recipe < ALLOTMENT_RECIPE_COUNT; recipe++)
+    {
+        u8 needs[ALLOTMENT_GOOD_COUNT] = {0};
+        bool32 sameThings = TRUE, sameCounts = TRUE;
+
+        for (i = 0, total = 0; i < RECIPE_NEEDS; i++)
+        {
+            needs[sRecipes[recipe].needs[i].good] += sRecipes[recipe].needs[i].count;
+            total += sRecipes[recipe].needs[i].count;
+        }
+        if (total < 2 || total > ALLOTMENT_MIX_MAX || sRecipes[recipe].berries != 0)
+            continue;
+        for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+        {
+            sameThings &= ((needs[good] != 0) == (counts[good] != 0));
+            sameCounts &= (needs[good] == counts[good]);
+        }
+        if (sameCounts)
+        {
+            *found = recipe;
+            return Allotment_LearnRecipe(recipe) ? ALLOTMENT_MIX_LEARNT : ALLOTMENT_MIX_KNOWN;
+        }
+        if (sameThings)
+            result = ALLOTMENT_MIX_CLOSE;
+    }
+    return result;
+}
+
+// Of the kind the player's chosen, or the kind there's most of
+static u32 CountBerries(void)
+{
+    u32 berry, most = 0;
+
+    if (sBerry != ITEM_NONE)
+        return CountTotalItemQuantityInBag(sBerry);
+    for (berry = FIRST_BERRY_INDEX; berry <= LAST_BERRY_INDEX; berry++)
+        most = max(most, CountTotalItemQuantityInBag(berry));
+    return most;
+}
+
+u32 Allotment_CountCanMake(u32 recipe)
+{
+    u32 i, count = ALLOTMENT_JOB_MAX;
+
+    if (sRecipes[recipe].berries != 0)
+        count = min(count, CountBerries() / sRecipes[recipe].berries);
+    for (i = 0; i < RECIPE_NEEDS; i++)
+    {
+        if (sRecipes[recipe].needs[i].count != 0)
+            count = min(count, gSaveBlock3Ptr->allotment.goods[sRecipes[recipe].needs[i].good] / sRecipes[recipe].needs[i].count);
+    }
+    return count;
+}
+
+static struct AllotmentJob *GetFreeJob(void)
+{
+    u32 i;
+
+    for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
+    {
+        if (gSaveBlock3Ptr->allotment.jobs[i].recipe == ALLOTMENT_RECIPE_NONE)
+            return &gSaveBlock3Ptr->allotment.jobs[i];
+    }
+    return NULL;
+}
+
+u32 Allotment_GetJobMinutes(u32 recipe, u32 count)
+{
+    u32 minutes = sRecipes[recipe].minutes * count;
+
+    if (sRecipes[recipe].maker == ALLOTMENT_MAKER_TABLE && Allotment_HasPerk(ALLOTMENT_PERK_TABLE))
+        return minutes * TABLE_PERCENT / 100;
+    return minutes;
+}
+
+bool32 Allotment_StartJob(u32 recipe, u32 count)
+{
+    u32 i;
+    struct AllotmentJob *job = GetFreeJob();
+
+    if (job == NULL || count == 0 || count > Allotment_CountCanMake(recipe) || !Allotment_KnowsRecipe(recipe)
+     || !HasMaker(sRecipes[recipe].maker) || (sRecipes[recipe].berries != 0 && sBerry == ITEM_NONE))
+        return FALSE;
+    if (sRecipes[recipe].berries != 0)
+        RemoveBagItem(sBerry, sRecipes[recipe].berries * count);
+    for (i = 0; i < RECIPE_NEEDS; i++)
+        gSaveBlock3Ptr->allotment.goods[sRecipes[recipe].needs[i].good] -= sRecipes[recipe].needs[i].count * count;
+    *job = (struct AllotmentJob){.recipe = recipe, .count = count, .minutesLeft = Allotment_GetJobMinutes(recipe, count)};
+    return TRUE;
+}
+
+// What the miller gives back for some wheat, after keeping a share
+u32 Allotment_GetFlourFor(u32 wheat)
+{
+    return wheat * (6 - (Allotment_HasPerk(ALLOTMENT_PERK_MILLER_FLOUR) ? MILLER_SIXTHS_FRIEND : MILLER_SIXTHS)) / 6;
+}
+
+// There and then. Returns ALLOTMENT_SWAP_*
+u32 Allotment_Grind(u32 wheat)
+{
+    u8 *goods = gSaveBlock3Ptr->allotment.goods;
+    u32 flour = Allotment_GetFlourFor(wheat);
+
+    if (wheat < MILLER_BATCH || goods[ALLOTMENT_GOOD_WHEAT] < wheat)
+        return ALLOTMENT_SWAP_NOT_ENOUGH;
+    if (goods[ALLOTMENT_GOOD_FLOUR] + flour > GetStoreLimit())
+        return ALLOTMENT_SWAP_NO_ROOM;
+    goods[ALLOTMENT_GOOD_WHEAT] -= wheat;
+    goods[ALLOTMENT_GOOD_FLOUR] += flour;
+    return ALLOTMENT_SWAP_DONE;
+}
+
+// ---------------------------------------------------------------- friends
+
+u32 Allotment_GetHearts(u32 resident)
+{
+    return gSaveBlock3Ptr->allotment.friendship[resident] / POINTS_PER_HEART;
+}
+
+void Allotment_AddFriendship(u32 resident, u32 points)
+{
+    u8 *friendship = &gSaveBlock3Ptr->allotment.friendship[resident];
+    *friendship = min(*friendship + points, ALLOTMENT_FRIENDSHIP_MAX);
+}
+
+bool32 Allotment_HasPerk(u32 perk)
+{
+    return perk == ALLOTMENT_PERK_NONE || Allotment_GetHearts(sPerks[perk].resident) >= sPerks[perk].hearts;
+}
+
+// How many people have this many hearts or more
+u32 Allotment_CountFriends(u32 hearts)
+{
+    u32 resident, count = 0;
+
+    for (resident = 0; resident < ALLOTMENT_RESIDENT_COUNT; resident++)
+        count += (Allotment_GetHearts(resident) >= hearts);
+    return count;
+}
+
+// A perk this person hasn't mentioned yet. From then on it's been heard
+u32 Allotment_TakePerkNews(u32 resident)
+{
+    u32 perk;
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    for (perk = ALLOTMENT_PERK_NONE + 1; perk < ALLOTMENT_PERK_COUNT; perk++)
+    {
+        if (sPerks[perk].resident == resident && Allotment_HasPerk(perk) && !((farm->perksHeard >> perk) & 1))
+        {
+            farm->perksHeard |= 1 << perk;
+            return perk;
+        }
+    }
+    return ALLOTMENT_PERK_NONE;
+}
+
+static bool32 IsGiftable(u32 good)
+{
+    return sGoods[good].order != 0 && gSaveBlock3Ptr->allotment.goods[good] != 0;
+}
+
+bool32 Allotment_CanGive(u32 resident)
+{
+    u32 good;
+
+    if ((gSaveBlock3Ptr->allotment.giftedToday >> resident) & 1)
+        return FALSE;
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        if (IsGiftable(good))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// One of a good. Returns ALLOTMENT_GIFT_*
+u32 Allotment_Give(u32 resident, u32 good)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    farm->goods[good]--;
+    farm->giftedToday |= 1 << resident;
+    if (good == sResidents[resident].favourite)
+    {
+        Allotment_AddFriendship(resident, FAVOURITE_POINTS);
+        return ALLOTMENT_GIFT_FAVOURITE;
+    }
+    if (good >= ALLOTMENT_CROP_COUNT)
+    {
+        Allotment_AddFriendship(resident, MADE_GIFT_POINTS);
+        return ALLOTMENT_GIFT_MADE;
+    }
+    Allotment_AddFriendship(resident, CROP_GIFT_POINTS);
+    return ALLOTMENT_GIFT_CROP;
+}
+
+// ---------------------------------------------------------------- orders
+
+static struct AllotmentOrder *GetOrderFrom(u32 resident)
+{
+    u32 i;
+
+    for (i = 0; i < ALLOTMENT_ORDER_COUNT; i++)
+    {
+        struct AllotmentOrder *order = &gSaveBlock3Ptr->allotment.orders[i];
+
+        if (order->good != ALLOTMENT_GOOD_NONE && order->resident == resident)
+            return order;
+    }
+    return NULL;
+}
+
+static bool32 IsOrdered(u32 good)
+{
+    u32 i;
+
+    for (i = 0; i < ALLOTMENT_ORDER_COUNT; i++)
+    {
+        if (gSaveBlock3Ptr->allotment.orders[i].good == good)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+u32 Allotment_GetOrderPrice(const struct AllotmentOrder *order)
+{
+    return sGoods[order->good].price * order->count * ORDER_PERCENT / 100;
+}
+
+// Nobody asks for something the player couldn't make
+static bool32 CanBeOrdered(u32 good)
+{
+    u32 recipe;
+
+    if (sGoods[good].order == 0)
+        return FALSE;
+    if (good < ALLOTMENT_CROP_COUNT)
+        return TRUE;
+    if (!((gSaveBlock3Ptr->allotment.lessonsDone >> ALLOTMENT_LESSON_MAKE) & 1))
+        return FALSE;
+    for (recipe = 1; recipe < ALLOTMENT_RECIPE_COUNT; recipe++)
+    {
+        if (sRecipes[recipe].good == good)
+            return Allotment_KnowsRecipe(recipe) && HasMaker(sRecipes[recipe].maker);
+    }
+    return FALSE;
+}
+
+// If there's room on the board: from somebody who isn't waiting for anything, for a good nobody else has asked for
+void Allotment_PostOrder(void)
+{
+    u32 i, good, resident, most;
+    struct AllotmentOrder *order = NULL;
+
+    for (i = 0; i < ALLOTMENT_ORDER_COUNT && order == NULL; i++)
+    {
+        if (gSaveBlock3Ptr->allotment.orders[i].good == ALLOTMENT_GOOD_NONE)
+            order = &gSaveBlock3Ptr->allotment.orders[i];
+    }
+    if (order == NULL)
+        return;
+    // With three orders at most, there's always a good and a person left over
+    do
+    {
+        good = 1 + Random() % (ALLOTMENT_GOOD_COUNT - 1);
+    } while (!CanBeOrdered(good) || IsOrdered(good));
+    do
+    {
+        resident = Random() % ALLOTMENT_RESIDENT_COUNT;
+    } while (GetOrderFrom(resident) != NULL);
+
+    most = sGoods[good].order;
+    *order = (struct AllotmentOrder)
+    {
+        .good = good,
+        .count = most - Random() % ((most + 1) / 2), // at least half
+        .resident = resident,
+        .daysLeft = ORDER_DAYS_MIN + Random() % (ORDER_DAYS_MAX - ORDER_DAYS_MIN + 1),
+    };
+}
+
+// Whether it could be filled. The money, the friendship and the stamps come with it
+bool32 Allotment_FillOrder(u32 resident)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+    struct AllotmentOrder *order = GetOrderFrom(resident);
+
+    if (order == NULL || farm->goods[order->good] < order->count)
+        return FALSE;
+    farm->goods[order->good] -= order->count;
+    AddMoney(&gSaveBlock1Ptr->money, Allotment_GetOrderPrice(order));
+    Allotment_AddFriendship(resident, ORDER_POINTS);
+    farm->stamps = min(farm->stamps + (Allotment_HasPerk(ALLOTMENT_PERK_STAMPS_DOUBLE) ? 2 : 1), 255);
+    *order = (struct AllotmentOrder){0};
+    return TRUE;
+}
+
+// From DoDailyEvents, with however many days have passed
+void Allotment_NewDay(u32 days)
+{
+    u32 i;
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    farm->chattedToday = 0;
+    farm->giftedToday = 0;
+    farm->treatedToday = 0;
+    PutByCuts(days);
+    for (i = 0; i < ALLOTMENT_ORDER_COUNT; i++)
+    {
+        if (farm->orders[i].daysLeft < days)
+            farm->orders[i] = (struct AllotmentOrder){0};
+        else
+            farm->orders[i].daysLeft -= days;
+    }
+    // Nobody orders from a farm that hasn't grown anything yet
+    if ((farm->lessonsDone >> ALLOTMENT_LESSON_HARVEST) & 1)
+    {
+        for (i = 0; i < min(days, ALLOTMENT_ORDER_COUNT); i++)
+            Allotment_PostOrder();
+    }
+}
+
+// ---------------------------------------------------------------- swaps
+
+static u32 GetSwapCount(const struct AllotmentSwap *swap)
+{
+    bool32 better = Allotment_HasPerk(swap->resident == ALLOTMENT_RESIDENT_MILLER ? ALLOTMENT_PERK_MILLER_SWAPS : ALLOTMENT_PERK_SEEDS_ALL);
+
+    return better ? swap->getCount * GOOD_SWAP_PERCENT / 100 : swap->getCount;
+}
+
+// Returns ALLOTMENT_SWAP_*. The Berry is for a swap that takes any kind
+u32 Allotment_DoSwap(u32 i, u32 berry)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+    const struct AllotmentSwap *swap = &sSwaps[i];
+    u32 count = GetSwapCount(swap), have, limit;
+    u8 *get;
+
+    if (swap->kind == SWAP_COMPOST)
+        get = &farm->compost, limit = COMPOST_LIMIT;
+    else if (swap->kind == SWAP_SEEDS)
+        get = &farm->seeds[swap->get], limit = SEED_LIMIT;
+    else
+        get = &farm->goods[swap->get], limit = GetStoreLimit();
+
+    have = (swap->give == ALLOTMENT_GOOD_NONE) ? CheckBagHasItem(berry, swap->giveCount) : (farm->goods[swap->give] >= swap->giveCount);
+    if (!have)
+        return ALLOTMENT_SWAP_NOT_ENOUGH;
+    if (*get + count > limit)
+        return ALLOTMENT_SWAP_NO_ROOM;
+    if (swap->give == ALLOTMENT_GOOD_NONE)
+        RemoveBagItem(berry, swap->giveCount);
+    else
+        farm->goods[swap->give] -= swap->giveCount;
+    *get += count;
+    return ALLOTMENT_SWAP_DONE;
+}
+
+// ---------------------------------------------------------------- sleeping
+
+static void SkipTime(u32 minutes)
+{
+    DoTimeBasedEvents();
+    OrchardAvenue_PauseTakings(TRUE);
+    FakeRtc_AdvanceTimeBy(0, minutes / 60, minutes % 60, 0);
+    DoTimeBasedEvents();
+    OrchardAvenue_PauseTakings(FALSE);
+}
+
+static u32 GetMinutesUntilMorning(void)
+{
+    u32 minutes;
+
+    RtcCalcLocalTime();
+    minutes = (24 * 60 + WAKE_HOUR * 60 - (gLocalTime.hours * 60 + gLocalTime.minutes)) % (24 * 60);
+    return minutes != 0 ? minutes : 24 * 60;
+}
+
+// ---------------------------------------------------------------- the map
+
+static bool32 IsHere(void)
+{
+    return gMapHeader.mapLayoutId == LAYOUT_PINESTAMP_ALLOTMENTS;
+}
+
+static void GetPlotPosition(u32 plot, s32 *x, s32 *y)
+{
+    *x = sBeds[plot / ALLOTMENT_PLOTS_PER_BED].x + plot % 6 + MAP_OFFSET;
+    *y = sBeds[plot / ALLOTMENT_PLOTS_PER_BED].y + plot % ALLOTMENT_PLOTS_PER_BED / 6 * 2 + MAP_OFFSET;
+}
+
+// ALLOTMENT_PLOT_COUNT if there isn't one
+u32 Allotment_GetPlotAt(s32 x, s32 y)
+{
+    u32 plot;
+    s32 plotX, plotY;
+
+    for (plot = 0; plot < ARRAY_COUNT(sBeds) * ALLOTMENT_PLOTS_PER_BED; plot++)
+    {
+        GetPlotPosition(plot, &plotX, &plotY);
+        if (x == plotX && y == plotY)
+            return Allotment_IsLandClear(sBedLand[plot / ALLOTMENT_PLOTS_PER_BED]) ? plot : NO_PLOT;
+    }
+    return NO_PLOT;
+}
+
+static bool32 IsInRect(const struct AllotmentRect *rect, s32 x, s32 y)
+{
+    return x >= rect->x0 && x <= rect->x1 && y >= rect->y0 && y <= rect->y1;
+}
+
+// ALLOTMENT_LAND_*, or 0 if it isn't overgrown or not any more
+u32 Allotment_GetLandAt(s32 x, s32 y)
+{
+    u32 i;
+
+    x -= MAP_OFFSET;
+    y -= MAP_OFFSET;
+    for (i = 0; i < ARRAY_COUNT(sLand); i++)
+    {
+        if (IsInRect(&sLand[i], x, y))
+            return Allotment_IsLandClear(i + 1) ? ALLOTMENT_LAND_NONE : i + 1;
+    }
+    return ALLOTMENT_LAND_NONE;
+}
+
+// ALLOTMENT_PLACE_*, of what's there at the moment
+u32 Allotment_GetPlaceAt(s32 x, s32 y)
+{
+    u32 i;
+
+    x -= MAP_OFFSET;
+    y -= MAP_OFFSET;
+    for (i = 0; i < ARRAY_COUNT(sPlaces); i++)
+    {
+        const struct AllotmentPlace *place = &sPlaces[i];
+
+        if (IsInRect(&place->rect, x, y) && Allotment_IsLandClear(place->land)
+         && (place->built == ANYTIME || Allotment_HasUpgrade(place->upgrade) == place->built))
+            return i;
+    }
+    return ALLOTMENT_PLACE_NONE;
+}
+
+// From GetInteractedMetatileScript, for the cell in front of the player
+const u8 *Allotment_GetInteractedScript(s32 x, s32 y)
+{
+    u32 land, metatile;
+
+    if (!IsHere())
+        return NULL;
+    if (Allotment_GetPlotAt(x, y) != NO_PLOT)
+        return PinestampAllotments_EventScript_Plot;
+    metatile = MapGridGetMetatileIdAt(x, y);
+    if (metatile >= METATILE_PinestampAllotments_Plot_Dry && metatile <= METATILE_PinestampAllotments_Aubergines_Wet)
+        return PinestampAllotments_EventScript_NeighboursPlot;
+    land = Allotment_GetLandAt(x, y);
+    if (!MapGridGetCollisionAt(x, y))
+        return NULL;
+    if (land != ALLOTMENT_LAND_NONE)
+        return PinestampAllotments_EventScript_Overgrown;
+    if (Allotment_GetPlaceAt(x, y) != ALLOTMENT_PLACE_NONE)
+        return PinestampAllotments_EventScript_Place;
+    return NULL;
+}
+
+// Whether the Wailmer Pail works from the Bag: it does on any plot that would offer it
+bool32 Allotment_CanUsePail(void)
+{
+    s16 x, y;
+    u32 plot;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    plot = Allotment_GetPlotAt(x, y);
+    return IsHere() && plot != NO_PLOT && GetPlotState(plot) == ALLOTMENT_PLOT_DRY;
+}
+
+u32 Allotment_GetPlotMetatile(u32 plot)
+{
+    static const u16 sGrowing[] = {METATILE_PinestampAllotments_Seedling_Dry, METATILE_PinestampAllotments_Young_Dry};
+    u32 metatile;
+
+    if (IsGrowing(GetPlot(plot)))
+        metatile = sGrowing[GetPlot(plot)->stage];
+    else
+        metatile = sCrops[GetPlot(plot)->crop].ripe;
+    return metatile + Allotment_IsWatered(plot); // each wet block follows its dry one
+}
+
+static void DrawPlots(void)
+{
+    u32 plot;
+    s32 x, y;
+
+    for (plot = 0; plot < ARRAY_COUNT(sBeds) * ALLOTMENT_PLOTS_PER_BED; plot++)
+    {
+        const struct AllotmentCrop *crop = &sCrops[IsGrowing(GetPlot(plot)) ? ALLOTMENT_GOOD_NONE : GetPlot(plot)->crop];
+
+        if (!Allotment_IsLandClear(sBedLand[plot / ALLOTMENT_PLOTS_PER_BED]))
+            continue;
+        GetPlotPosition(plot, &x, &y);
+        MapGridSetMetatileIdAt(x, y, Allotment_GetPlotMetatile(plot) | MAPGRID_IMPASSABLE);
+        MapGridSetMetatileIdAt(x, y - 1, crop->cellBehind != 0 ? crop->cellBehind : METATILE_PinestampAllotments_Trodden);
+    }
+    sChanged = FALSE;
+}
+
+static void RedrawPlots(void)
+{
+    DrawPlots();
+    DrawWholeMapView();
+}
+
+static void CopyRect(u32 layout, s32 x0, s32 y0, s32 x1, s32 y1)
+{
+    const struct MapLayout *from = GetMapLayout(layout);
+    s32 x, y;
+
+    for (y = y0; y <= y1; y++)
+    {
+        for (x = x0; x <= x1; x++)
+            MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, from->map[x + y * from->width]);
+    }
+}
+
+#define ROAD_CENTRE  METATILE_General_SandPit_Center // its edges and corners are laid out around it, 8 to a row
+#define TREE_TOP     0x1D4  // left, and right next to it. So are the rest
+#define TREE_TIP     METATILE_General_Grass_TreeLeft // the grass cell behind one
+#define TREE_FOOT    0x1DC  // the bottom of one...
+#define TREE_FOOT_TIP 0x1E4 // ...with another in front of it
+
+static bool32 IsRoad(u32 metatile)
+{
+    s32 column = (s32)(metatile % 8) - ROAD_CENTRE % 8, row = (s32)(metatile / 8) - ROAD_CENTRE / 8;
+
+    return column >= -1 && column <= 1 && row >= -1 && row <= 1;
+}
+
+static bool32 IsTreeTop(u32 metatile)
+{
+    return metatile == TREE_TOP || metatile == TREE_TOP + 1;
+}
+
+static s32 GetRoadSide(bool32 before, bool32 after, s32 step)
+{
+    if (before == after)
+        return 0;
+    return before ? step : -step;
+}
+
+// Where cleared land meets overgrown land, roads need new edges and trees new tips. Every other cell is left as it was
+// drawn. tidy() in dev_scripts/pinestamp_allotments/stages.py does the same, to check the stages
+static void TidyEdges(void)
+{
+    s32 x, y, width = gMapHeader.mapLayout->width, height = gMapHeader.mapLayout->height;
+
+    #define AT(x, y) MapGridGetMetatileIdAt((x) + MAP_OFFSET, (y) + MAP_OFFSET)
+    #define ROAD_AT(x, y) ((x) < 0 || (x) >= width || (y) < 0 || (y) >= height || IsRoad(AT(x, y)))
+    for (y = 0; y < height; y++)
+    {
+        for (x = 0; x < width; x++)
+        {
+            u32 old = AT(x, y), metatile = old, below = y + 1 < height ? AT(x, y + 1) : 0;
+
+            if (IsRoad(old))
+            {
+                metatile = ROAD_CENTRE + GetRoadSide(ROAD_AT(x, y - 1), ROAD_AT(x, y + 1), 8)
+                                       + GetRoadSide(ROAD_AT(x - 1, y), ROAD_AT(x + 1, y), 1);
+            }
+            else if (old == METATILE_General_Grass || old == TREE_TIP || old == TREE_TIP + 1)
+            {
+                metatile = IsTreeTop(below) ? TREE_TIP + below - TREE_TOP : METATILE_General_Grass;
+            }
+            else if ((old & ~1) == TREE_FOOT || (old & ~1) == TREE_FOOT_TIP)
+            {
+                metatile = (IsTreeTop(below) ? TREE_FOOT_TIP : TREE_FOOT) | (old & 1);
+            }
+            if (metatile != old) // with the cell's own collision and elevation
+            {
+                u16 *block = &gBackupMapLayout.map[x + MAP_OFFSET + gBackupMapLayout.width * (y + MAP_OFFSET)];
+                *block = (*block & ~MAPGRID_METATILE_ID_MASK) | metatile;
+            }
+        }
+    }
+    #undef AT
+    #undef ROAD_AT
+}
+
+// ON_LOAD, and followed by DrawWholeMapView once the map is up. Only what's been cleared and built is saved, so the
+// farm is put together from its three layouts every time
+void Allotment_DrawFarm(void)
+{
+    u32 i, land;
+
+    CopyRect(LAYOUT_PINESTAMP_ALLOTMENTS, 0, 0, gMapHeader.mapLayout->width - 1, gMapHeader.mapLayout->height - 1);
+    for (i = 0; i < ARRAY_COUNT(sLand); i++)
+    {
+        if (Allotment_IsLandClear(i + 1))
+            CopyRect(LAYOUT_PINESTAMP_ALLOTMENTS_CLEARED, sLand[i].x0, sLand[i].y0, sLand[i].x1, sLand[i].y1);
+    }
+    for (i = 0; i < ARRAY_COUNT(sUpgradeRects); i++)
+    {
+        land = sUpgrades[sUpgradeRects[i].upgrade].land;
+        if (Allotment_HasUpgrade(sUpgradeRects[i].upgrade) && Allotment_IsLandClear(land))
+            CopyRect(LAYOUT_PINESTAMP_ALLOTMENTS_BUILT, sUpgradeRects[i].rect.x0, sUpgradeRects[i].rect.y0, sUpgradeRects[i].rect.x1, sUpgradeRects[i].rect.y1);
+    }
+    for (i = 0; i < ALLOTMENT_BED_COUNT; i++)
+    {
+        if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_SPRINKLERS) && Allotment_IsLandClear(sBedLand[i])) // with the fence round it
+            CopyRect(LAYOUT_PINESTAMP_ALLOTMENTS_BUILT, sBeds[i].x - 2, sBeds[i].y - 3, sBeds[i].x + 7, sBeds[i].y + 4);
+    }
+    TidyEdges();
+    DrawPlots();
+}
+
+void Allotment_RedrawFarm(void)
+{
+    if (!IsHere())
+        return;
+    Allotment_DrawFarm();
+    DrawWholeMapView();
+}
+
+// From the field's own clock check. Not from Allotment_TimeUpdate, which also runs while a map is loading
+void Allotment_RedrawIfChanged(void)
+{
+    if (sChanged && IsHere())
+        RedrawPlots();
+}
+
+// ---------------------------------------------------------------- scripts: a plot
+
+// VAR_RESULT = ALLOTMENT_STATE_*
+void Allotment_GetState(void)
+{
+    gSpecialVar_Result = gSaveBlock3Ptr->allotment.state;
+}
+
+static void PushMenuItem(const u8 *name, u32 id);
+static void PushCount(const u8 *name, u32 count, u32 id);
+
+static bool32 HasSeeds(void)
+{
+    u32 crop;
+
+    for (crop = 1; crop < ALLOTMENT_CROP_COUNT; crop++)
+    {
+        if (gSaveBlock3Ptr->allotment.seeds[crop] != 0)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static u32 GetPlotState(u32 plot)
+{
+    u32 crop = GetPlot(plot)->crop;
+
+    if (gSaveBlock3Ptr->allotment.state != ALLOTMENT_STATE_STARTED)
+        return ALLOTMENT_PLOT_NOT_YOURS;
+    if (crop == ALLOTMENT_GOOD_NONE)
+        return HasSeeds() ? ALLOTMENT_PLOT_BARE : ALLOTMENT_PLOT_NO_SEEDS;
+    if (IsGrowing(GetPlot(plot)))
+        return Allotment_IsWatered(plot) ? ALLOTMENT_PLOT_WET : ALLOTMENT_PLOT_DRY;
+    if (gSaveBlock3Ptr->allotment.goods[crop] + Allotment_GetYield(plot) > GetStoreLimit())
+        return ALLOTMENT_PLOT_STORE_FULL;
+    return ALLOTMENT_PLOT_RIPE;
+}
+
+// VAR_RESULT = ALLOTMENT_PLOT_* of the plot in front of the player, after catching up with the clock.
+// STR_VAR_1 = the crop in a menu, STR_VAR_2 = in a sentence, STR_VAR_3 = the hours until it's ripe, VAR_0x8005 = those hours
+void Allotment_CheckPlot(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    sPlot = Allotment_GetPlotAt(x, y);
+    if (sPlot == NO_PLOT)
+        sPlot = 0;
+    DoTimeBasedEvents();
+    Allotment_RedrawIfChanged();
+
+    StringCopy(gStringVar1, sGoods[GetPlot(sPlot)->crop].title);
+    StringCopy(gStringVar2, sGoods[GetPlot(sPlot)->crop].name);
+    gSpecialVar_0x8005 = (Allotment_GetMinutesToRipe(sPlot) + 59) / 60;
+    ConvertIntToDecimalStringN(gStringVar3, gSpecialVar_0x8005, STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = GetPlotState(sPlot);
+}
+
+static u32 GetFirstInBed(void)
+{
+    return sPlot - sPlot % ALLOTMENT_PLOTS_PER_BED;
+}
+
+// VAR_RESULT = whether there's a tractor, and at least one more plot it could sow or harvest
+void Allotment_CanUseTractor(void)
+{
+    u32 plot, state, count = 0;
+
+    for (plot = GetFirstInBed(); plot < GetFirstInBed() + ALLOTMENT_PLOTS_PER_BED; plot++)
+    {
+        state = GetPlotState(plot);
+        if (plot != sPlot && state == GetPlotState(sPlot))
+            count++;
+    }
+    gSpecialVar_Result = Allotment_HasUpgrade(ALLOTMENT_UPGRADE_TRACTOR) && count != 0;
+}
+
+// VAR_0x8006 = the crop, VAR_0x8007 = TRUE for the whole bed. STR_VAR_2 = its name, STR_VAR_1 = how many plots,
+// VAR_RESULT = that number
+void Allotment_PlantPlot(void)
+{
+    u32 plot, count = 0, crop = gSpecialVar_0x8006;
+
+    sSown = 0;
+    for (plot = GetFirstInBed(); crop < ALLOTMENT_CROP_COUNT && plot < GetFirstInBed() + ALLOTMENT_PLOTS_PER_BED; plot++)
+    {
+        if ((plot == sPlot || gSpecialVar_0x8007) && Allotment_Plant(plot, crop))
+        {
+            sSown |= 1 << (plot % ALLOTMENT_PLOTS_PER_BED);
+            count++;
+        }
+    }
+    StringCopy(gStringVar2, sGoods[crop].name);
+    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = count;
+    RedrawPlots();
+}
+
+// On what's just been sown, as far as it goes
+void Allotment_CompostPlot(void)
+{
+    u32 i;
+
+    for (i = 0; i < ALLOTMENT_PLOTS_PER_BED; i++)
+    {
+        if ((sSown >> i) & 1)
+            Allotment_AddCompost(GetFirstInBed() + i);
+    }
+}
+
+// The whole row, with the tool shed's watering gear
+void Allotment_WaterPlot(void)
+{
+    u32 plot, first = sPlot - sPlot % PLOTS_PER_ROW;
+
+    if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_SHED))
+    {
+        for (plot = first; plot < first + PLOTS_PER_ROW; plot++)
+            Allotment_Water(plot);
+    }
+    Allotment_Water(sPlot);
+    RedrawPlots();
+}
+
+// VAR_0x8007 = TRUE for the whole bed. STR_VAR_1 = how many, STR_VAR_2 = of what, VAR_RESULT = TRUE if there's straw
+// too, VAR_0x8005 = TRUE if something's been nibbling
+void Allotment_HarvestPlot(void)
+{
+    u32 plot, count = 0, straw = gSaveBlock3Ptr->allotment.goods[ALLOTMENT_GOOD_STRAW];
+
+    gSpecialVar_0x8005 = FALSE;
+    memset(&sExtras, 0, sizeof(sExtras));
+    StringCopy(gStringVar2, sGoods[GetPlot(sPlot)->crop].name);
+    for (plot = GetFirstInBed(); plot < GetFirstInBed() + ALLOTMENT_PLOTS_PER_BED; plot++)
+    {
+        u32 nibbled = GetPlot(plot)->nibbled, picked;
+
+        if (plot != sPlot && !gSpecialVar_0x8007)
+            continue;
+        picked = Allotment_Harvest(plot);
+        count += picked;
+        if (picked != 0 && nibbled)
+            gSpecialVar_0x8005 = TRUE;
+    }
+    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 3);
+    gSpecialVar_Result = (gSaveBlock3Ptr->allotment.goods[ALLOTMENT_GOOD_STRAW] != straw);
+    RedrawPlots();
+}
+
+// The next thing the mulch did for what's just been picked. VAR_RESULT = ALLOTMENT_EXTRA_*, STR_VAR_1 = how many,
+// STR_VAR_2 = of what
+void Allotment_GetExtra(void)
+{
+    u32 count = 0;
+
+    gSpecialVar_Result = ALLOTMENT_EXTRA_NONE;
+    if (sExtras.seeds != 0)
+    {
+        gSpecialVar_Result = ALLOTMENT_EXTRA_SAVED_SEEDS;
+        count = sExtras.seeds;
+        sExtras.seeds = 0;
+    }
+    else if (sExtras.surpriseCount != 0)
+    {
+        gSpecialVar_Result = sExtras.areSeeds ? ALLOTMENT_EXTRA_SEEDS : ALLOTMENT_EXTRA_CROP;
+        StringCopy(gStringVar2, sExtras.areSeeds ? sCrops[sExtras.surprise].seed : sGoods[sExtras.surprise].name);
+        count = sExtras.surpriseCount;
+        sExtras.surpriseCount = 0;
+    }
+    else if (sExtras.growingAgain)
+    {
+        gSpecialVar_Result = ALLOTMENT_EXTRA_GROWS_AGAIN;
+        sExtras.growingAgain = FALSE;
+    }
+    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+}
+
+// ---------------------------------------------------------------- scripts: mulch
+
+static u32 GetFirstInRow(u32 plot)
+{
+    return plot - plot % PLOTS_PER_ROW;
+}
+
+// How many plots of this one's row a bag would do something for
+static u32 CountPlotsToMulch(u32 plot)
+{
+    u32 i, count = 0;
+
+    for (i = GetFirstInRow(plot); i < GetFirstInRow(plot) + PLOTS_PER_ROW; i++)
+    {
+        if (GetPlot(i)->mulch == 0 && (GetPlot(i)->crop == ALLOTMENT_GOOD_NONE || IsGrowing(GetPlot(i))))
+            count++;
+    }
+    return count;
+}
+
+// For the Bag
+bool32 Allotment_CanUseMulch(void)
+{
+    s16 x, y;
+    u32 plot;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    plot = Allotment_GetPlotAt(x, y);
+    return IsHere() && plot != NO_PLOT && GetPlotState(plot) != ALLOTMENT_PLOT_NOT_YOURS && CountPlotsToMulch(plot) != 0;
+}
+
+// VAR_RESULT = whether the Bag has some mulch, and this row has room for it
+void Allotment_CheckMulch(void)
+{
+    u32 i;
+
+    gSpecialVar_Result = FALSE;
+    for (i = 1; i < ARRAY_COUNT(sMulches) && CountPlotsToMulch(sPlot) != 0; i++)
+    {
+        if (CheckBagHasItem(ITEM_GROWTH_MULCH + i - 1, 1))
+            gSpecialVar_Result = TRUE;
+    }
+}
+
+// VAR_RESULT = whether there's some on this plot. STR_VAR_1 = its name
+void Allotment_GetPlotMulch(void)
+{
+    gSpecialVar_Result = GetPlot(sPlot)->mulch != 0;
+    if (gSpecialVar_Result)
+        CopyItemName(ITEM_GROWTH_MULCH + GetPlot(sPlot)->mulch - 1, gStringVar1);
+}
+
+void Allotment_PushMulches(void)
+{
+    u32 i, count;
+
+    for (i = 1; i < ARRAY_COUNT(sMulches); i++)
+    {
+        count = CountTotalItemQuantityInBag(ITEM_GROWTH_MULCH + i - 1);
+        if (count != 0)
+            PushCount(GetItemName(ITEM_GROWTH_MULCH + i - 1), min(count, 99), ITEM_GROWTH_MULCH + i - 1);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_0x8006 = the item. STR_VAR_1 = its name, STR_VAR_2 = what it does. VAR_RESULT = whether there's a whole row for it to
+// do, STR_VAR_3 = how much of one
+void Allotment_DescribeMulch(void)
+{
+    CopyItemName(gSpecialVar_0x8006, gStringVar1);
+    StringCopy(gStringVar2, sMulches[ITEM_TO_MULCH(gSpecialVar_0x8006)].effect);
+    ConvertIntToDecimalStringN(gStringVar3, CountPlotsToMulch(sPlot), STR_CONV_MODE_LEFT_ALIGN, 1);
+    gSpecialVar_Result = CountPlotsToMulch(sPlot) == PLOTS_PER_ROW;
+}
+
+// VAR_0x8006 = the item. One bag does a whole row
+void Allotment_MulchRow(void)
+{
+    u32 plot, count = 0;
+
+    for (plot = GetFirstInRow(sPlot); plot < GetFirstInRow(sPlot) + PLOTS_PER_ROW; plot++)
+        count += Allotment_SpreadMulch(plot, ITEM_TO_MULCH(gSpecialVar_0x8006));
+    if (count != 0)
+        RemoveBagItem(gSpecialVar_0x8006, 1);
+    RedrawPlots();
+}
+
+// VAR_RESULT = which piece of overgrown land the player is facing
+void Allotment_GetLand(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    gSpecialVar_Result = Allotment_GetLandAt(x, y);
+}
+
+// VAR_0x8004 = the piece of land. VAR_RESULT = ALLOTMENT_HELPER_*, VAR_0x8006 = its slot in the party, STR_VAR_1 = its
+// name and STR_VAR_2 = its level
+void Allotment_FindHelper(void)
+{
+    u32 slot;
+
+    gSpecialVar_Result = Allotment_FindHelperFor(gSpecialVar_0x8004, &slot);
+    gSpecialVar_0x8006 = slot;
+    if (slot == PARTY_SIZE)
+        return;
+    GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+    ConvertIntToDecimalStringN(gStringVar2, GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
+// Where the helper should appear: VAR_0x8008 and VAR_0x8009, a free cell beside the player. VAR_RESULT = FALSE if there isn't
+// one or the helper's already walking behind them. VAR_0x8006 = its slot. Its picture goes in VAR_OBJ_GFX_ID_0, its species in
+// VAR_0x8007
+void Allotment_PrepareHelper(void)
+{
+    static const struct Coords8 sAround[] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8006];
+    struct ObjectEvent *follower = GetFollowerObject();
+    u32 i, species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 graphicsId = GetGraphicsIdForMon(species, IsMonShiny(mon), GetMonGender(mon) == MON_FEMALE);
+    s16 x, y;
+
+    gSpecialVar_0x8007 = species;
+    gSpecialVar_Result = FALSE;
+    if (follower != NULL && !follower->invisible && follower->graphicsId == graphicsId)
+        return;
+    VarSet(VAR_OBJ_GFX_ID_0, graphicsId);
+    for (i = 0; i < ARRAY_COUNT(sAround); i++)
+    {
+        PlayerGetDestCoords(&x, &y);
+        x += sAround[i].x;
+        y += sAround[i].y;
+        if (MapGridGetCollisionAt(x, y) || GetObjectEventIdByXY(x, y) != OBJECT_EVENTS_COUNT)
+            continue;
+        gSpecialVar_0x8008 = x - MAP_OFFSET;
+        gSpecialVar_0x8009 = y - MAP_OFFSET;
+        gSpecialVar_Result = TRUE;
+        return;
+    }
+}
+
+// VAR_0x8004 = the piece of land
+void Allotment_ClearLandHere(void)
+{
+    Allotment_ClearLand(gSpecialVar_0x8004);
+    Allotment_RedrawFarm();
+}
+
+// VAR_RESULT = the next piece to clear: ALLOTMENT_LAND_ROCKFALL after all the rest
+void Allotment_GetNextLand(void)
+{
+    u32 land;
+
+    for (land = 1; land < ALLOTMENT_LAND_ROCKFALL && Allotment_IsLandClear(land); land++)
+        ;
+    gSpecialVar_Result = land;
+}
+
+// VAR_RESULT = ALLOTMENT_PLACE_* of what the player's facing
+void Allotment_GetPlace(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    gSpecialVar_Result = Allotment_GetPlaceAt(x, y);
+}
+
+// VAR_0x8004 = ALLOTMENT_UPGRADE_*. VAR_RESULT = whether the farm has it
+void Allotment_CheckUpgrade(void)
+{
+    gSpecialVar_Result = Allotment_HasUpgrade(gSpecialVar_0x8004);
+}
+
+// ON_TRANSITION. The tractor is an object, since it's too big and too red for the tileset. The other two are Pokémon: the
+// player's, when it's clearing land, and the beekeeper's Combee
+void Allotment_PlaceObjects(void)
+{
+    if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_TRACTOR))
+        FlagClear(FLAG_TEMP_11);
+    else
+        FlagSet(FLAG_TEMP_11);
+    FlagSet(FLAG_TEMP_12); // nobody's helping yet
+    if (Allotment_HasPerk(ALLOTMENT_PERK_HONEY))
+        FlagClear(FLAG_TEMP_13);
+    else
+        FlagSet(FLAG_TEMP_13);
+}
+
+// VAR_RESULT = ALLOTMENT_UPGRADES_*. Nothing's pushed unless something's for sale
+void Allotment_PushUpgrades(void)
+{
+    u32 upgrade, count = 0, built = 0;
+
+    for (upgrade = 0; upgrade < ALLOTMENT_UPGRADE_COUNT; upgrade++)
+    {
+        built += Allotment_HasUpgrade(upgrade);
+        if (!Allotment_CanBuild(upgrade))
+            continue;
+        StringCopy(gStringVar1, sUpgrades[upgrade].title);
+        ConvertIntToDecimalStringN(gStringVar2, sUpgrades[upgrade].price, STR_CONV_MODE_LEFT_ALIGN, 5);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ¥{STR_VAR_2}"));
+        PushMenuItem(gStringVar4, upgrade);
+        count++;
+    }
+    if (count != 0)
+    {
+        PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+        gSpecialVar_Result = ALLOTMENT_UPGRADES_FOR_SALE;
+    }
+    else
+    {
+        gSpecialVar_Result = built == ALLOTMENT_UPGRADE_COUNT ? ALLOTMENT_UPGRADES_ALL_DONE : ALLOTMENT_UPGRADES_NO_LAND;
+    }
+}
+
+// VAR_0x8004 = ALLOTMENT_UPGRADE_*. VAR_RESULT = ALLOTMENT_BUY_DONE or ALLOTMENT_BUY_NO_MONEY. It's put up by
+// Allotment_BuildUpgrade, once the screen's dark
+void Allotment_PayForUpgrade(void)
+{
+    u32 price = sUpgrades[gSpecialVar_0x8004].price;
+
+    if (!IsEnoughMoney(&gSaveBlock1Ptr->money, price))
+    {
+        gSpecialVar_Result = ALLOTMENT_BUY_NO_MONEY;
+        return;
+    }
+    RemoveMoney(&gSaveBlock1Ptr->money, price);
+    gSpecialVar_Result = ALLOTMENT_BUY_DONE;
+}
+
+void Allotment_BuildUpgrade(void)
+{
+    Allotment_Build(gSpecialVar_0x8004);
+    Allotment_RedrawFarm();
+}
+
+// VAR_RESULT = how much is ready, STR_VAR_3 = the same
+void Allotment_GetCompost(void)
+{
+    gSpecialVar_Result = gSaveBlock3Ptr->allotment.compost;
+    ConvertIntToDecimalStringN(gStringVar3, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, 2);
+}
+
+// VAR_RESULT = how many kinds of good there are enough of to rot down
+void Allotment_PushGoodsToCompost(void)
+{
+    u32 good, kinds = 0;
+
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        if (good > ALLOTMENT_GOOD_STRAW || gSaveBlock3Ptr->allotment.goods[good] < GOODS_PER_COMPOST) // nothing that took any making
+            continue;
+        PushCount(sGoods[good].title, gSaveBlock3Ptr->allotment.goods[good], good);
+        kinds++;
+    }
+    if (kinds != 0)
+        PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+    gSpecialVar_Result = kinds;
+}
+
+// VAR_0x8005 = the good
+void Allotment_PushCompostAmounts(void)
+{
+    u32 count, most = gSaveBlock3Ptr->allotment.goods[gSpecialVar_0x8005] / GOODS_PER_COMPOST * GOODS_PER_COMPOST;
+
+    for (count = GOODS_PER_COMPOST; count < most && count <= 10; count += 4 * GOODS_PER_COMPOST)
+        PushCount(sGoods[gSpecialVar_0x8005].title, count, count);
+    PushCount(sGoods[gSpecialVar_0x8005].title, most, most);
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_0x8005 = the good, VAR_RESULT = how many. VAR_RESULT = how much compost it made, STR_VAR_1 = the same
+void Allotment_TurnToCompost(void)
+{
+    gSpecialVar_Result = Allotment_MakeCompost(gSpecialVar_0x8005, gSpecialVar_Result);
+    ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, 2);
+}
+
+// ---------------------------------------------------------------- scripts: Uncle Seng
+
+// VAR_RESULT = ALLOTMENT_LESSON_NOT_SET, _TO_DO, _DONE or ALLOTMENT_LESSONS_OVER, VAR_0x8004 = which one he's set
+void Allotment_GetLesson(void)
+{
+    u32 lesson = gSaveBlock3Ptr->allotment.lesson;
+
+    gSpecialVar_0x8004 = lesson;
+    if (lesson == 0)
+        gSpecialVar_Result = ALLOTMENT_LESSON_NOT_SET;
+    else if (lesson >= ALLOTMENT_LESSON_COUNT)
+        gSpecialVar_Result = ALLOTMENT_LESSONS_OVER;
+    else
+        gSpecialVar_Result = (gSaveBlock3Ptr->allotment.lessonsDone >> lesson) & 1 ? ALLOTMENT_LESSON_DONE : ALLOTMENT_LESSON_TO_DO;
+}
+
+// VAR_0x8004 = the new one
+void Allotment_NextLesson(void)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    if (farm->lesson != 0 && farm->lesson < ALLOTMENT_LESSON_COUNT)
+        Allotment_AddFriendship(ALLOTMENT_RESIDENT_SENG, LESSON_POINTS); // for the one that's just been finished
+    if (farm->lesson < ALLOTMENT_LESSON_COUNT)
+        farm->lesson++;
+    gSpecialVar_0x8004 = gSaveBlock3Ptr->allotment.lesson;
+}
+
+// Cabbages, for pickling
+void Allotment_GiveCabbageSeeds(void)
+{
+    AddSeeds(ALLOTMENT_GOOD_CABBAGES, SEED_PACK);
+    AddSeeds(ALLOTMENT_GOOD_CARROTS, SEED_PACK);
+}
+
+// VAR_RESULT = whether he's been in the old shed and the player hasn't had what he found
+void Allotment_HasMetalCoat(void)
+{
+    gSpecialVar_Result = Allotment_IsLandClear(ALLOTMENT_LAND_YARD) && !gSaveBlock3Ptr->allotment.gotMetalCoat;
+}
+
+void Allotment_TookMetalCoat(void)
+{
+    gSaveBlock3Ptr->allotment.gotMetalCoat = TRUE;
+}
+
+static void AddSeeds(u32 crop, u32 count)
+{
+    u8 *seeds = &gSaveBlock3Ptr->allotment.seeds[crop];
+    *seeds = min(*seeds + count, SEED_LIMIT);
+}
+
+void Allotment_Offer(void)
+{
+    if (gSaveBlock3Ptr->allotment.state == ALLOTMENT_STATE_NEW)
+        gSaveBlock3Ptr->allotment.state = ALLOTMENT_STATE_OFFERED;
+}
+
+void Allotment_Start(void)
+{
+    u32 crop;
+
+    gSaveBlock3Ptr->allotment.state = ALLOTMENT_STATE_STARTED;
+    for (crop = 1; crop < ALLOTMENT_CROP_COUNT; crop++)
+        AddSeeds(crop, sStarterSeeds[crop]);
+}
+
+// VAR_RESULT = ALLOTMENT_REPORT_*, STR_VAR_1 = how many plots, VAR_0x8005 = that number
+void Allotment_GetReport(void)
+{
+    u32 plot, ripe = 0, dry = 0, growing = 0, count = 0;
+
+    DoTimeBasedEvents();
+    Allotment_RedrawIfChanged();
+    for (plot = 0; plot < ALLOTMENT_PLOT_COUNT; plot++)
+    {
+        if (GetPlot(plot)->crop == ALLOTMENT_GOOD_NONE)
+            continue;
+        if (!IsGrowing(GetPlot(plot)))
+            ripe++;
+        else if (!Allotment_IsWatered(plot))
+            dry++;
+        else
+            growing++;
+    }
+    if (ripe != 0)
+        gSpecialVar_Result = ALLOTMENT_REPORT_RIPE, count = ripe;
+    else if (dry != 0)
+        gSpecialVar_Result = ALLOTMENT_REPORT_DRY, count = dry;
+    else if (growing != 0)
+        gSpecialVar_Result = ALLOTMENT_REPORT_GROWING, count = growing;
+    else
+        gSpecialVar_Result = HasSeeds() ? ALLOTMENT_REPORT_EMPTY : ALLOTMENT_REPORT_NO_SEEDS;
+    gSpecialVar_0x8005 = count;
+    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+}
+
+void Allotment_GiveSpareSeeds(void)
+{
+    AddSeeds(ALLOTMENT_GOOD_PAK_CHOI, SPARE_SEEDS);
+}
+
+// VAR_0x8004 = who's selling
+static u32 GetPacketPrice(u32 crop)
+{
+    u32 price = sCrops[crop].seedPrice * SEED_PACK;
+
+    if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT && Allotment_HasPerk(ALLOTMENT_PERK_SEEDS_CHEAP))
+        return price * CHEAP_PERCENT / 100;
+    if (IsPartnerOf(gSpecialVar_0x8004))
+        return price * PARTNER_SEED_PERCENT / 100;
+    return price;
+}
+
+// VAR_RESULT = the crop picked from Allotment_PushSeedShop. VAR_RESULT = ALLOTMENT_BUY_*
+void Allotment_BuySeeds(void)
+{
+    u32 crop = gSpecialVar_Result;
+    u32 price = GetPacketPrice(crop);
+
+    if (gSaveBlock3Ptr->allotment.seeds[crop] + SEED_PACK > SEED_LIMIT)
+    {
+        gSpecialVar_Result = ALLOTMENT_BUY_NO_ROOM;
+    }
+    else if (!IsEnoughMoney(&gSaveBlock1Ptr->money, price))
+    {
+        gSpecialVar_Result = ALLOTMENT_BUY_NO_MONEY;
+    }
+    else
+    {
+        RemoveMoney(&gSaveBlock1Ptr->money, price);
+        AddSeeds(crop, SEED_PACK);
+        gSpecialVar_Result = ALLOTMENT_BUY_DONE;
+    }
+}
+
+// ---------------------------------------------------------------- scripts: menus
+
+static void PushMenuItem(const u8 *name, u32 id)
+{
+    struct ListMenuItem item;
+    u8 *buffer = Alloc(40); // freed by the menu
+
+    StringCopy(buffer, name);
+    item.name = buffer;
+    item.id = id;
+    MultichoiceDynamic_PushElement(item);
+}
+
+// "Carrots ×6"
+static void PushCount(const u8 *name, u32 count, u32 id)
+{
+    StringCopy(gStringVar1, name);
+    ConvertIntToDecimalStringN(gStringVar2, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ×{STR_VAR_2}"));
+    PushMenuItem(gStringVar4, id);
+}
+
+// What the player can sow
+void Allotment_PushSeeds(void)
+{
+    u32 crop;
+
+    for (crop = 1; crop < ALLOTMENT_CROP_COUNT; crop++)
+    {
+        if (gSaveBlock3Ptr->allotment.seeds[crop] != 0)
+            PushCount(sGoods[crop].title, gSaveBlock3Ptr->allotment.seeds[crop], crop);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// The price of a pack. VAR_0x8004 = who's selling, ALLOTMENT_BUYER_MERCHANT or ALLOTMENT_BUYER_GREENGROCER
+void Allotment_PushSeedShop(void)
+{
+    u32 crop;
+
+    for (crop = 1; crop < ALLOTMENT_CROP_COUNT; crop++)
+    {
+        if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT && !Allotment_HasPerk(sMerchantSells[crop]))
+            continue;
+        StringCopy(gStringVar1, sGoods[crop].title);
+        ConvertIntToDecimalStringN(gStringVar2, GetPacketPrice(crop), STR_CONV_MODE_LEFT_ALIGN, 4);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ¥{STR_VAR_2}"));
+        PushMenuItem(gStringVar4, crop);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// The farm store. VAR_RESULT = how many kinds: with none, nothing is pushed and there's no menu to show
+void Allotment_PushGoods(void)
+{
+    u32 good, kinds = 0;
+
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        if (gSaveBlock3Ptr->allotment.goods[good] == 0)
+            continue;
+        PushCount(sGoods[good].title, gSaveBlock3Ptr->allotment.goods[good], good);
+        kinds++;
+    }
+    if (kinds != 0)
+        PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+    gSpecialVar_Result = kinds;
+}
+
+// The same for seeds
+void Allotment_PushSeedStore(void)
+{
+    gSpecialVar_Result = HasSeeds();
+    if (gSpecialVar_Result)
+        Allotment_PushSeeds();
+}
+
+// "1 h 30 min"
+static void FormatMinutes(u8 *dest, u32 minutes)
+{
+    if (minutes >= 60)
+    {
+        dest = ConvertIntToDecimalStringN(dest, minutes / 60, STR_CONV_MODE_LEFT_ALIGN, 2);
+        dest = StringCopy(dest, COMPOUND_STRING(" h"));
+        if (minutes % 60 != 0)
+            dest = StringCopy(dest, COMPOUND_STRING(" "));
+    }
+    if (minutes % 60 != 0)
+    {
+        dest = ConvertIntToDecimalStringN(dest, minutes % 60, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringCopy(dest, COMPOUND_STRING(" min"));
+    }
+}
+
+// ---------------------------------------------------------------- scripts: selling
+// VAR_0x8004 = ALLOTMENT_BUYER_* throughout, VAR_0x8005 = the good, or ALLOTMENT_SELL_EVERYTHING
+
+static u32 GetPriceOfEverything(u32 buyer, u32 *kinds)
+{
+    u32 good, total = 0;
+
+    *kinds = 0;
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        if (IsBoughtBy(good, buyer) && gSaveBlock3Ptr->allotment.goods[good] != 0)
+        {
+            total += Allotment_GetSalePrice(good, buyer, gSaveBlock3Ptr->allotment.goods[good]);
+            (*kinds)++;
+        }
+    }
+    return total;
+}
+
+// VAR_RESULT = how many kinds of thing the player has that this buyer wants
+void Allotment_CountGoodsToSell(void)
+{
+    u32 kinds;
+
+    DoTimeBasedEvents();
+    GetPriceOfEverything(gSpecialVar_0x8004, &kinds);
+    gSpecialVar_Result = kinds;
+}
+
+void Allotment_PushGoodsToSell(void)
+{
+    u32 good, kinds, total = GetPriceOfEverything(gSpecialVar_0x8004, &kinds);
+
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        if (!IsBoughtBy(good, gSpecialVar_0x8004) || gSaveBlock3Ptr->allotment.goods[good] == 0)
+            continue;
+        StringCopy(gStringVar1, sGoods[good].title);
+        ConvertIntToDecimalStringN(gStringVar2, gSaveBlock3Ptr->allotment.goods[good], STR_CONV_MODE_LEFT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar3, Allotment_GetSalePrice(good, gSpecialVar_0x8004, 1), STR_CONV_MODE_LEFT_ALIGN, 4);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ×{STR_VAR_2} ¥{STR_VAR_3}"));
+        PushMenuItem(gStringVar4, good);
+    }
+    if (kinds > 1)
+    {
+        ConvertIntToDecimalStringN(gStringVar1, total, STR_CONV_MODE_LEFT_ALIGN, 6);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Everything ¥{STR_VAR_1}"));
+        PushMenuItem(gStringVar4, ALLOTMENT_SELL_EVERYTHING);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_RESULT = ALLOTMENT_MOOD_*, STR_VAR_2 = the good
+void Allotment_GetMood(void)
+{
+    u32 good = gSpecialVar_0x8005, wanted, glut, day = GetToday();
+
+    StringCopy(gStringVar2, sGoods[good].name);
+    Allotment_GetDemand(day, &wanted, &glut);
+    if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT)
+        gSpecialVar_Result = ALLOTMENT_MOOD_NORMAL;
+    else if (gSaveBlock3Ptr->allotment.soldDay == day && gSaveBlock3Ptr->allotment.sold[good] >= Allotment_GetFullPriceCount(gSpecialVar_0x8004))
+        gSpecialVar_Result = ALLOTMENT_MOOD_ENOUGH;
+    else if (good == wanted)
+        gSpecialVar_Result = ALLOTMENT_MOOD_WANTED;
+    else if (good == glut)
+        gSpecialVar_Result = ALLOTMENT_MOOD_GLUT;
+    else
+        gSpecialVar_Result = ALLOTMENT_MOOD_NORMAL;
+}
+
+// ---------------------------------------------------------------- scripts: going into business
+// VAR_0x8004 = ALLOTMENT_STALL_* throughout
+
+// VAR_RESULT = ALLOTMENT_STAKE_*, STR_VAR_1 = what the next one costs
+void Allotment_GetStake(void)
+{
+    u32 stake = gSaveBlock3Ptr->allotment.stakes[gSpecialVar_0x8004];
+
+    if (stake + 1 < ALLOTMENT_STAKE_COUNT)
+        ConvertIntToDecimalStringN(gStringVar1, sStakePrices[stake + 1], STR_CONV_MODE_LEFT_ALIGN, 5);
+    gSpecialVar_Result = stake;
+}
+
+// VAR_RESULT = ALLOTMENT_BUY_DONE or ALLOTMENT_BUY_NO_MONEY
+void Allotment_BuyStake(void)
+{
+    gSpecialVar_Result = Allotment_BuyInto(gSpecialVar_0x8004);
+}
+
+// VAR_RESULT = whether there's anything new, STR_VAR_1 = what it makes. Until there isn't
+void Allotment_LearnFromStall(void)
+{
+    u32 recipe = Allotment_LearnFrom(gSpecialVar_0x8004);
+
+    gSpecialVar_Result = (recipe != ALLOTMENT_RECIPE_NONE);
+    if (gSpecialVar_Result)
+        StringCopy(gStringVar1, GetRecipeTitle(recipe));
+}
+
+// VAR_RESULT = whether there's any to collect, STR_VAR_1 = how much it was
+void Allotment_CollectCut(void)
+{
+    u16 *takings = &gSaveBlock3Ptr->allotment.takings[gSpecialVar_0x8004];
+
+    DoTimeBasedEvents();
+    gSpecialVar_Result = (*takings != 0);
+    ConvertIntToDecimalStringN(gStringVar1, *takings, STR_CONV_MODE_LEFT_ALIGN, 5);
+    AddMoney(&gSaveBlock1Ptr->money, *takings);
+    *takings = 0;
+}
+
+static void PushAmount(const u8 *format, u32 count)
+{
+    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+    ConvertIntToDecimalStringN(gStringVar2, Allotment_GetSalePrice(gSpecialVar_0x8005, gSpecialVar_0x8004, count), STR_CONV_MODE_LEFT_ALIGN, 6);
+    StringExpandPlaceholders(gStringVar4, format);
+    PushMenuItem(gStringVar4, count);
+}
+
+void Allotment_PushAmounts(void)
+{
+    u32 have = gSaveBlock3Ptr->allotment.goods[gSpecialVar_0x8005];
+
+    PushAmount(COMPOUND_STRING("One ¥{STR_VAR_2}"), 1);
+    if (have > 5)
+        PushAmount(COMPOUND_STRING("Five ¥{STR_VAR_2}"), 5);
+    if (have > 1)
+        PushAmount(COMPOUND_STRING("All {STR_VAR_1} ¥{STR_VAR_2}"), have);
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_RESULT = how many. STR_VAR_2 = what they came to (updatemoneybox uses STR_VAR_1)
+void Allotment_SellGoods(void)
+{
+    u32 good, total = 0;
+
+    if (gSpecialVar_0x8005 == ALLOTMENT_SELL_EVERYTHING)
+    {
+        for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+            total += Allotment_Sell(good, gSpecialVar_0x8004, gSaveBlock3Ptr->allotment.goods[good]);
+    }
+    else
+    {
+        total = Allotment_Sell(gSpecialVar_0x8005, gSpecialVar_0x8004, gSpecialVar_Result);
+    }
+    ConvertIntToDecimalStringN(gStringVar2, total, STR_CONV_MODE_LEFT_ALIGN, 6);
+}
+
+static const u8 *const sWeekdays[WEEKDAY_COUNT] =
+{
+    [WEEKDAY_SUN] = COMPOUND_STRING("Sunday"),
+    [WEEKDAY_MON] = COMPOUND_STRING("Monday"),
+    [WEEKDAY_TUE] = COMPOUND_STRING("Tuesday"),
+    [WEEKDAY_WED] = COMPOUND_STRING("Wednesday"),
+    [WEEKDAY_THU] = COMPOUND_STRING("Thursday"),
+    [WEEKDAY_FRI] = COMPOUND_STRING("Friday"),
+    [WEEKDAY_SAT] = COMPOUND_STRING("Saturday"),
+};
+
+// The next market: returns ALLOTMENT_MARKET_*
+static u32 FindNextMarket(u32 *wanted, u32 *glut, const u8 **weekdayName)
+{
+    u32 today = GetToday(), weekday = GetDayOfWeek(), closed = (gLocalTime.hours >= MARKET_CLOSES);
+    u32 day = Allotment_GetNextMarketDay(today + closed, (weekday + closed) % WEEKDAY_COUNT);
+
+    Allotment_GetDemand(day, wanted, glut);
+    *weekdayName = sWeekdays[(weekday + day - today) % WEEKDAY_COUNT];
+    return min(day - today, ALLOTMENT_MARKET_LATER);
+}
+
+// For the notice board. VAR_RESULT = ALLOTMENT_MARKET_*, STR_VAR_1 = the crop in demand, STR_VAR_2 = the one there's
+// too much of, STR_VAR_3 = the day
+void Allotment_GetMarketNews(void)
+{
+    u32 wanted, glut;
+    const u8 *weekday;
+
+    gSpecialVar_Result = FindNextMarket(&wanted, &glut, &weekday);
+    StringCopy(gStringVar1, sGoods[wanted].title);
+    StringCopy(gStringVar2, sGoods[glut].title);
+    StringCopy(gStringVar3, weekday);
+}
+
+// ---------------------------------------------------------------- scripts: the neighbours
+// Allotment_Chat says who, and the rest are about the same person until it's called again
+
+// VAR_0x8004 = ALLOTMENT_RESIDENT_*. VAR_RESULT = which of their lines to say, the same all day
+void Allotment_Chat(void)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    DoTimeBasedEvents();
+    sResident = gSpecialVar_0x8004;
+    if (!((farm->chattedToday >> sResident) & 1))
+    {
+        farm->chattedToday |= 1 << sResident;
+        Allotment_AddFriendship(sResident, CHAT_POINTS);
+    }
+    gSpecialVar_Result = (GetToday() + sResident) % ALLOTMENT_CHAT_COUNT;
+}
+
+// VAR_RESULT = ALLOTMENT_PERK_*
+void Allotment_GetPerkNews(void)
+{
+    gSpecialVar_Result = Allotment_TakePerkNews(sResident);
+}
+
+// VAR_0x8004 = ALLOTMENT_PERK_*, one that comes once a day. VAR_RESULT = whether there's one to be had
+void Allotment_CheckTreat(void)
+{
+    DoTimeBasedEvents();
+    gSpecialVar_Result = Allotment_HasPerk(gSpecialVar_0x8004)
+                      && !((gSaveBlock3Ptr->allotment.treatedToday >> sPerks[gSpecialVar_0x8004].resident) & 1);
+}
+
+void Allotment_TookTreat(void)
+{
+    gSaveBlock3Ptr->allotment.treatedToday |= 1 << sPerks[gSpecialVar_0x8004].resident;
+}
+
+static const u8 *GetTalkItem(u32 talk, u32 stall)
+{
+    static const u8 *const sItems[ALLOTMENT_TALK_COUNT] =
+    {
+        [ALLOTMENT_TALK_GIFT]    = COMPOUND_STRING("Give a gift"),
+        [ALLOTMENT_TALK_ORDER]   = COMPOUND_STRING("Your order"),
+        [ALLOTMENT_TALK_BUY]     = COMPOUND_STRING("Buy something"),
+        [ALLOTMENT_TALK_SELL]    = COMPOUND_STRING("Sell produce"),
+        [ALLOTMENT_TALK_SWAP]    = COMPOUND_STRING("Swap"),
+        [ALLOTMENT_TALK_STAMPS]  = COMPOUND_STRING("Stamp book"),
+        [ALLOTMENT_TALK_IMPROVE] = COMPOUND_STRING("Improve the farm"),
+        [ALLOTMENT_TALK_LAND]    = COMPOUND_STRING("Clear more land"),
+        [ALLOTMENT_TALK_HELP]    = COMPOUND_STRING("How it works"),
+        [ALLOTMENT_TALK_GRIND]   = COMPOUND_STRING("Grind some wheat"),
+        [ALLOTMENT_TALK_KITCHEN] = COMPOUND_STRING("Use the kitchen"),
+        [ALLOTMENT_TALK_STAKE]   = COMPOUND_STRING("Become a partner"),
+        [ALLOTMENT_TALK_FURNITURE] = COMPOUND_STRING("Buy furniture"),
+    };
+
+    if (talk == ALLOTMENT_TALK_STAKE && gSaveBlock3Ptr->allotment.stakes[stall] == ALLOTMENT_STAKE_PARTNER)
+        return COMPOUND_STRING("Become a co-owner");
+    return sItems[talk];
+}
+
+// Leaves out what this stall has nothing more to offer, or not yet
+static u32 FilterStallMenu(u32 menu, u32 stall)
+{
+    u32 stake = gSaveBlock3Ptr->allotment.stakes[stall];
+
+    if (stake < ALLOTMENT_STAKE_PARTNER)
+        menu &= ~TALK(KITCHEN);
+    if (stake + 1 >= ALLOTMENT_STAKE_COUNT)
+        menu &= ~TALK(STAKE);
+    return menu;
+}
+
+// For a stall whose owner isn't one of the neighbours. VAR_0x8004 = ALLOTMENT_STALL_*. VAR_RESULT will be ALLOTMENT_TALK_*
+void Allotment_PushStallMenu(void)
+{
+    u32 i, menu = TALK(SELL) | TALK(KITCHEN) | TALK(STAKE);
+
+    if (gSpecialVar_0x8004 == ALLOTMENT_STALL_GREENGROCER)
+        menu |= TALK(BUY);
+    menu = FilterStallMenu(menu, gSpecialVar_0x8004);
+    for (i = 0; i < ALLOTMENT_TALK_COUNT; i++)
+    {
+        if ((menu >> i) & 1)
+            PushMenuItem(i == ALLOTMENT_TALK_BUY ? COMPOUND_STRING("Buy seeds") : GetTalkItem(i, gSpecialVar_0x8004), i);
+    }
+    PushMenuItem(COMPOUND_STRING("Nothing"), MULTI_B_PRESSED);
+}
+
+void Allotment_PushNeighbourMenu(void)
+{
+    u32 i, menu = sResidents[sResident].menu;
+    u32 stall = (sResident == ALLOTMENT_RESIDENT_BEEKEEPER) ? ALLOTMENT_STALL_HONEY : ALLOTMENT_STALL_BAKERY;
+
+    if ((sResident == ALLOTMENT_RESIDENT_BAKER || sResident == ALLOTMENT_RESIDENT_BEEKEEPER) && !FlagGet(FLAG_TEMP_PINESTAMP_MARKET_OPEN))
+        menu &= ~TALK(SELL);
+    if (sResident == ALLOTMENT_RESIDENT_BEEKEEPER && !FlagGet(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) // the bakery's open every day
+        menu &= ~TALK(BUY);
+    menu = FilterStallMenu(menu, stall);
+    if (!Allotment_HasPerk(ALLOTMENT_PERK_STAMPS))
+        menu &= ~TALK(STAMPS);
+    if (Allotment_CanGive(sResident))
+        menu |= TALK(GIFT);
+    if (GetOrderFrom(sResident) != NULL)
+        menu |= TALK(ORDER);
+    for (i = 0; i < ALLOTMENT_TALK_COUNT; i++)
+    {
+        if (!((menu >> i) & 1))
+            continue;
+        if (i == ALLOTMENT_TALK_BUY && sResident == ALLOTMENT_RESIDENT_MERCHANT)
+            PushMenuItem(COMPOUND_STRING("Buy seeds"), i);
+        else
+            PushMenuItem(GetTalkItem(i, stall), i);
+    }
+    PushMenuItem(COMPOUND_STRING("Nothing"), MULTI_B_PRESSED);
+}
+
+void Allotment_PushGifts(void)
+{
+    u32 good;
+
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        if (IsGiftable(good))
+            PushCount(sGoods[good].title, gSaveBlock3Ptr->allotment.goods[good], good);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_RESULT = the good. VAR_RESULT = ALLOTMENT_GIFT_*, VAR_0x8004 = who it was for, STR_VAR_2 = the good
+void Allotment_GiveGift(void)
+{
+    u32 good = gSpecialVar_Result;
+
+    gSpecialVar_0x8004 = sResident;
+    StringCopy(gStringVar2, sGoods[good].name);
+    gSpecialVar_Result = Allotment_Give(sResident, good);
+}
+
+// "6 carrots"
+static void FormatOrder(u8 *dest, const struct AllotmentOrder *order)
+{
+    dest = ConvertIntToDecimalStringN(dest, order->count, STR_CONV_MODE_LEFT_ALIGN, 2);
+    *dest++ = CHAR_SPACE;
+    StringCopy(dest, sGoods[order->good].name);
+}
+
+static const u8 *GetDeadline(const struct AllotmentOrder *order)
+{
+    if (order->daysLeft == 0)
+        return COMPOUND_STRING("tonight");
+    if (order->daysLeft == 1)
+        return COMPOUND_STRING("tomorrow");
+    RtcCalcLocalTime();
+    return sWeekdays[(GetDayOfWeek() + order->daysLeft) % WEEKDAY_COUNT];
+}
+
+// What this person asked for. VAR_RESULT = whether the store has it, STR_VAR_1 = "6 carrots", STR_VAR_2 = by when,
+// STR_VAR_3 = how many of them there are
+void Allotment_CheckOrder(void)
+{
+    const struct AllotmentOrder *order = GetOrderFrom(sResident);
+
+    FormatOrder(gStringVar1, order);
+    StringCopy(gStringVar2, GetDeadline(order));
+    ConvertIntToDecimalStringN(gStringVar3, gSaveBlock3Ptr->allotment.goods[order->good], STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = (gSaveBlock3Ptr->allotment.goods[order->good] >= order->count);
+}
+
+// STR_VAR_1 = the money, VAR_RESULT = how many stamps, once the collector has explained them
+void Allotment_BringOrder(void)
+{
+    u32 stamps = gSaveBlock3Ptr->allotment.stamps;
+
+    ConvertIntToDecimalStringN(gStringVar1, Allotment_GetOrderPrice(GetOrderFrom(sResident)), STR_CONV_MODE_LEFT_ALIGN, 5);
+    Allotment_FillOrder(sResident);
+    gSpecialVar_Result = Allotment_HasPerk(ALLOTMENT_PERK_STAMPS) ? gSaveBlock3Ptr->allotment.stamps - stamps : 0;
+}
+
+// The notice board. VAR_0x8005 = which one. VAR_RESULT = whether it's there, STR_VAR_1 = "6 carrots", STR_VAR_2 = who
+// for, STR_VAR_3 = by when. The price comes after them, in VAR_0x8006
+void Allotment_GetOrder(void)
+{
+    const struct AllotmentOrder *order = &gSaveBlock3Ptr->allotment.orders[gSpecialVar_0x8005];
+
+    gSpecialVar_Result = (order->good != ALLOTMENT_GOOD_NONE);
+    if (!gSpecialVar_Result)
+        return;
+    FormatOrder(gStringVar1, order);
+    StringCopy(gStringVar2, sResidents[order->resident].name);
+    StringCopy(gStringVar3, GetDeadline(order));
+    gSpecialVar_0x8006 = Allotment_GetOrderPrice(order);
+}
+
+// STR_VAR_1 = how many stamps there are in the book, STR_VAR_2 = how many the next prize takes, VAR_RESULT = that prize
+// if there are enough
+void Allotment_CheckStamps(void)
+{
+    u32 needed = STAMPS_PER_PRIZE * (gSaveBlock3Ptr->allotment.stampPrizes + 1);
+
+    ConvertIntToDecimalStringN(gStringVar1, gSaveBlock3Ptr->allotment.stamps, STR_CONV_MODE_LEFT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar2, needed, STR_CONV_MODE_LEFT_ALIGN, 3);
+    gSpecialVar_Result = (gSaveBlock3Ptr->allotment.stamps >= needed) ? sStampPrizes[gSaveBlock3Ptr->allotment.stampPrizes] : ITEM_NONE;
+}
+
+// VAR_RESULT = TRUE if that was the last one in the book
+void Allotment_TookStampPrize(void)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    farm->stampPrizes++;
+    gSpecialVar_Result = (farm->stampPrizes == ARRAY_COUNT(sStampPrizes));
+    if (gSpecialVar_Result)
+    {
+        farm->stamps -= STAMPS_PER_PRIZE * ARRAY_COUNT(sStampPrizes);
+        farm->stampPrizes = 0;
+    }
+}
+
+// "10 wheat: 4 pumpkin seeds"
+void Allotment_PushSwaps(void)
+{
+    u32 i;
+    u8 *p;
+
+    for (i = 0; i < ARRAY_COUNT(sSwaps); i++)
+    {
+        const struct AllotmentSwap *swap = &sSwaps[i];
+
+        if (swap->resident != sResident)
+            continue;
+        p = ConvertIntToDecimalStringN(gStringVar4, swap->giveCount, STR_CONV_MODE_LEFT_ALIGN, 2);
+        *p++ = CHAR_SPACE;
+        p = StringCopy(p, swap->give == ALLOTMENT_GOOD_NONE ? COMPOUND_STRING("Berries") : sGoods[swap->give].name);
+        p = StringCopy(p, COMPOUND_STRING(": "));
+        p = ConvertIntToDecimalStringN(p, GetSwapCount(swap), STR_CONV_MODE_LEFT_ALIGN, 2);
+        *p++ = CHAR_SPACE;
+        if (swap->kind == SWAP_COMPOST)
+        {
+            StringCopy(p, COMPOUND_STRING("compost"));
+        }
+        else if (swap->kind == SWAP_SEEDS)
+        {
+            p = StringCopy(p, sCrops[swap->get].seed);
+            StringCopy(p, COMPOUND_STRING(" seeds"));
+        }
+        else
+        {
+            StringCopy(p, sGoods[swap->get].name);
+        }
+        PushMenuItem(gStringVar4, i);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_0x8005 = the swap. VAR_RESULT = whether the player has to choose some Berries for it
+void Allotment_SwapNeedsBerries(void)
+{
+    gSpecialVar_Result = (sSwaps[gSpecialVar_0x8005].give == ALLOTMENT_GOOD_NONE);
+}
+
+// VAR_0x8005 = the swap, VAR_ITEM_ID = the Berry. VAR_RESULT = ALLOTMENT_SWAP_*
+void Allotment_Swap(void)
+{
+    gSpecialVar_Result = Allotment_DoSwap(gSpecialVar_0x8005, gSpecialVar_ItemId);
+}
+
+static void PushGrindAmount(u32 wheat)
+{
+    ConvertIntToDecimalStringN(gStringVar1, wheat, STR_CONV_MODE_LEFT_ALIGN, 2);
+    ConvertIntToDecimalStringN(gStringVar2, Allotment_GetFlourFor(wheat), STR_CONV_MODE_LEFT_ALIGN, 2);
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} wheat: {STR_VAR_2} flour"));
+    PushMenuItem(gStringVar4, wheat);
+}
+
+// VAR_RESULT = how many choices there are. With none, nothing is pushed
+void Allotment_PushGrindAmounts(void)
+{
+    static const u8 sAmounts[] = {3, 6, 12, 30};
+    u32 i, most = gSaveBlock3Ptr->allotment.goods[ALLOTMENT_GOOD_WHEAT] / MILLER_BATCH * MILLER_BATCH;
+
+    gSpecialVar_Result = 0;
+    if (most == 0)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sAmounts) && sAmounts[i] < most; i++)
+        PushGrindAmount(sAmounts[i]);
+    PushGrindAmount(most);
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+    gSpecialVar_Result = i + 1;
+}
+
+// VAR_RESULT = how much wheat. VAR_RESULT = ALLOTMENT_SWAP_*, STR_VAR_1 = how much flour it made
+void Allotment_GrindWheat(void)
+{
+    u32 wheat = gSpecialVar_Result;
+
+    ConvertIntToDecimalStringN(gStringVar1, Allotment_GetFlourFor(wheat), STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = Allotment_Grind(wheat);
+}
+
+// ---------------------------------------------------------------- hearts
+
+#define HEART_WIDTH  7
+#define HEART_HEIGHT 6
+#define HEART_STEP   8
+
+static const u8 sHeart[HEART_HEIGHT][HEART_WIDTH + 1] =
+{
+    " ## ## ",
+    "#..#..#",
+    "#.....#",
+    " #...# ",
+    "  #.#  ",
+    "   #   ",
+};
+
+// The colours are the standard window's: white, ink, shadow and red
+static void DrawHearts(u32 windowId, u32 x, u32 y, u32 hearts)
+{
+    u32 i, row, column;
+
+    for (i = 0; i < ALLOTMENT_HEART_COUNT; i++)
+    {
+        for (row = 0; row < HEART_HEIGHT; row++)
+        {
+            for (column = 0; column < HEART_WIDTH; column++)
+            {
+                if (sHeart[row][column] == '#')
+                    FillWindowPixelRect(windowId, PIXEL_FILL(2), x + i * HEART_STEP + column, y + row, 1, 1);
+                else if (sHeart[row][column] == '.' && i < hearts)
+                    FillWindowPixelRect(windowId, PIXEL_FILL(4), x + i * HEART_STEP + column, y + row, 1, 1);
+            }
+        }
+    }
+}
+
+static void DrawResident(u32 resident, u32 x, u32 y, u32 width)
+{
+    static const u8 sColors[] = {1, 2, 3};
+    const u8 *title = sResidents[resident].title;
+
+    width -= ALLOTMENT_HEART_COUNT * HEART_STEP;
+    AddTextPrinterParameterized3(sHeartsWindow, GetFontIdToFit(title, FONT_NARROW, 0, width - 2), x, y, sColors, TEXT_SKIP_DRAW, title);
+    DrawHearts(sHeartsWindow, x + width, y + 5, Allotment_GetHearts(resident));
+}
+
+static void OpenHeartsWindow(u32 left, u32 top, u32 width, u32 height)
+{
+    struct WindowTemplate template;
+
+    Allotment_HideHearts();
+    SetWindowTemplateFields(&template, 0, left, top, width, height, 15, 8);
+    sHeartsWindow = AddWindow(&template);
+    SetStandardWindowBorderStyle(sHeartsWindow, FALSE);
+    sHeartsShown = TRUE;
+}
+
+// This person's, in the corner
+void Allotment_ShowHearts(void)
+{
+    OpenHeartsWindow(14, 1, 15, 2);
+    DrawResident(sResident, 2, 0, 15 * 8 - 3);
+    CopyWindowToVram(sHeartsWindow, COPYWIN_FULL);
+}
+
+// Everybody's, for the notice board
+void Allotment_ShowAllHearts(void)
+{
+    u32 i;
+
+    OpenHeartsWindow(1, 1, 28, 8);
+    for (i = 0; i < ALLOTMENT_RESIDENT_COUNT; i++)
+        DrawResident(i, 2 + (i % 2) * 14 * 8, (i / 2) * 16, 14 * 8 - 5);
+    CopyWindowToVram(sHeartsWindow, COPYWIN_FULL);
+}
+
+void Allotment_HideHearts(void)
+{
+    if (!sHeartsShown)
+        return;
+    sHeartsShown = FALSE;
+    ClearStdWindowAndFrameToTransparent(sHeartsWindow, TRUE);
+    RemoveWindow(sHeartsWindow);
+}
+
+// VAR_RESULT = how many people have four hearts or more, STR_VAR_1 = the same
+void Allotment_GetFriendCount(void)
+{
+    gSpecialVar_Result = Allotment_CountFriends(4);
+    ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, 1);
+}
+
+// ---------------------------------------------------------------- Uncle Seng on the phone
+
+// The ripe crop there's most of, and how many plots are ripe in all. Without one, the hours until the first is ready
+struct FieldReport { u32 ripe, dry, growing, hours, crop; };
+
+static void LookAtFields(struct FieldReport *report)
+{
+    u32 plot, crop, minutes, first = UINT_MAX;
+    u8 count[ALLOTMENT_CROP_COUNT] = {0};
+
+    *report = (struct FieldReport){0};
+    for (plot = 0; plot < ALLOTMENT_PLOT_COUNT; plot++)
+    {
+        crop = GetPlot(plot)->crop;
+        if (crop == ALLOTMENT_GOOD_NONE)
+            continue;
+        if (!IsGrowing(GetPlot(plot)))
+        {
+            report->ripe++;
+            count[crop]++;
+            continue;
+        }
+        report->growing++;
+        report->dry += !Allotment_IsWatered(plot);
+        minutes = Allotment_GetMinutesToRipe(plot);
+        if (minutes < first)
+        {
+            first = minutes;
+            if (report->ripe == 0)
+                report->crop = crop;
+        }
+    }
+    report->hours = (first + 59) / 60;
+    if (report->ripe == 0)
+        return;
+    for (report->crop = 1, crop = 2; crop < ALLOTMENT_CROP_COUNT; crop++)
+    {
+        if (count[crop] > count[report->crop])
+            report->crop = crop;
+    }
+}
+
+static u32 FindFullGood(void)
+{
+    u32 good;
+
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        if (gSaveBlock3Ptr->allotment.goods[good] >= GetStoreLimit())
+            return good;
+    }
+    return ALLOTMENT_GOOD_NONE;
+}
+
+static const struct AllotmentOrder *GetNextOrder(void)
+{
+    u32 i;
+    const struct AllotmentOrder *order, *next = NULL;
+
+    for (i = 0; i < ALLOTMENT_ORDER_COUNT; i++)
+    {
+        order = &gSaveBlock3Ptr->allotment.orders[i];
+        if (order->good != ALLOTMENT_GOOD_NONE && (next == NULL || order->daysLeft < next->daysLeft))
+            next = order;
+    }
+    return next;
+}
+
+// What he says when the player calls: two to four pages, the most pressing first (src/rotom_phone_call.c)
+void Allotment_GetPhoneReport(u8 *dest)
+{
+    struct FieldReport fields;
+    const struct AllotmentOrder *order = GetNextOrder();
+    const u8 *text, *weekday;
+    u8 *p;
+    u32 full = FindFullGood(), market, wanted, glut;
+
+    p = StringExpandPlaceholders(dest, COMPOUND_STRING("SENG: Ah, {PLAYER}! "));
+    if (full != ALLOTMENT_GOOD_NONE)
+    {
+        StringCopy(gStringVar1, sGoods[full].name);
+        p = StringExpandPlaceholders(p, COMPOUND_STRING("The store's full of {STR_VAR_1}. Best sell some before you pick any more.\p"));
+    }
+
+    LookAtFields(&fields);
+    StringCopy(gStringVar1, sGoods[fields.crop].name);
+    ConvertIntToDecimalStringN(gStringVar2, fields.ripe != 0 ? fields.ripe : fields.hours, STR_CONV_MODE_LEFT_ALIGN, 2);
+    ConvertIntToDecimalStringN(gStringVar3, fields.dry, STR_CONV_MODE_LEFT_ALIGN, 2);
+    if (fields.ripe > 1)
+        text = COMPOUND_STRING("There's {STR_VAR_1} ready to pick! {STR_VAR_2} patches in all, by my count.");
+    else if (fields.ripe == 1)
+        text = COMPOUND_STRING("There's a patch of {STR_VAR_1} ready to pick!");
+    else if (fields.growing == 0)
+        text = COMPOUND_STRING("There's nothing in your beds at the moment. Come and sow something!");
+    else if (fields.dry > 1)
+        text = COMPOUND_STRING("Nothing's ripe yet, and {STR_VAR_3} patches could do with a drink.");
+    else if (fields.dry == 1)
+        text = COMPOUND_STRING("Nothing's ripe yet, and one patch could do with a drink.");
+    else if (fields.hours > 1)
+        text = COMPOUND_STRING("It's all coming along nicely. The {STR_VAR_1} should be ready in about {STR_VAR_2} hours.");
+    else
+        text = COMPOUND_STRING("It's all coming along nicely. The {STR_VAR_1} should be ready within the hour.");
+    p = StringExpandPlaceholders(p, text);
+
+    if (order != NULL)
+    {
+        FormatOrder(gStringVar1, order);
+        StringCopy(gStringVar2, sResidents[order->resident].name);
+        StringCopy(gStringVar3, GetDeadline(order));
+        p = StringExpandPlaceholders(p, gSaveBlock3Ptr->allotment.goods[order->good] >= order->count
+            ? COMPOUND_STRING("\pYou've got the {STR_VAR_1} for {STR_VAR_2}. Take them along by {STR_VAR_3}!")
+            : COMPOUND_STRING("\pDon't forget {STR_VAR_2}. That's {STR_VAR_1} by {STR_VAR_3}."));
+    }
+
+    market = FindNextMarket(&wanted, &glut, &weekday);
+    StringCopy(gStringVar1, sGoods[wanted].name);
+    StringCopy(gStringVar2, sGoods[glut].name);
+    StringCopy(gStringVar3, weekday);
+    if (market == ALLOTMENT_MARKET_TODAY)
+        text = COMPOUND_STRING("\pIt's market day! Everybody wants {STR_VAR_1}. Nobody wants {STR_VAR_2}. Can't say I blame them.");
+    else if (market == ALLOTMENT_MARKET_TOMORROW)
+        text = COMPOUND_STRING("\pThe market's tomorrow. I hear they want {STR_VAR_1}. Nobody wants {STR_VAR_2}.");
+    else
+        text = COMPOUND_STRING("\p{STR_VAR_3}'s market wants {STR_VAR_1}. Nobody wants {STR_VAR_2}. Can't say I blame them.");
+    StringExpandPlaceholders(p, text);
+    BreakStringAutomatic(dest, PHONE_TEXT_WIDTH, 2, FONT_NORMAL, SHOW_SCROLL_PROMPT);
+}
+
+// ---------------------------------------------------------------- scripts: the cottage
+
+// VAR_RESULT = whether the player has been up long enough
+void Allotment_CanSleep(void)
+{
+    DoTimeBasedEvents();
+    gSpecialVar_Result = (gSaveBlock3Ptr->allotment.awakeMinutes >= AWAKE_MINUTES);
+}
+
+// Until 6 in the morning. Everything in the world moves on except Orchard Avenue's takings.
+// STR_VAR_1 = the day, VAR_RESULT = TRUE if it's market day
+void Allotment_Sleep(void)
+{
+    u32 weekday;
+
+    SkipTime(GetMinutesUntilMorning());
+    gSaveBlock3Ptr->allotment.awakeMinutes = 0;
+    weekday = GetDayOfWeek();
+    StringCopy(gStringVar1, sWeekdays[weekday]);
+    gSpecialVar_Result = (weekday == WEEKDAY_WED || weekday == WEEKDAY_SAT);
+}
+
+// What's left over of `count`
+static u32 PutAway(const struct AllotmentRecipe *recipe, u32 count)
+{
+    if (recipe->good != ALLOTMENT_GOOD_NONE)
+        return Allotment_AddGoods(recipe->good, count);
+    return AddBagItem(recipe->item, count) ? 0 : count;
+}
+
+// The first job that's done goes into the store, or the Bag. VAR_RESULT = ALLOTMENT_JOB_*, STR_VAR_1 = what, STR_VAR_2 = how
+// many, VAR_0x8007 = TRUE for the Bag
+void Allotment_CollectJob(void)
+{
+    u32 i, left;
+
+    DoTimeBasedEvents();
+    gSpecialVar_Result = ALLOTMENT_JOB_NOTHING;
+    for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
+    {
+        struct AllotmentJob *job = &gSaveBlock3Ptr->allotment.jobs[i];
+
+        if (job->recipe == ALLOTMENT_RECIPE_NONE || job->minutesLeft != 0)
+            continue;
+        StringCopy(gStringVar1, GetRecipeTitle(job->recipe));
+        gSpecialVar_0x8007 = (sRecipes[job->recipe].good == ALLOTMENT_GOOD_NONE);
+        left = PutAway(&sRecipes[job->recipe], job->count);
+        if (left == job->count)
+        {
+            gSpecialVar_Result = ALLOTMENT_JOB_NO_ROOM; // unless another job has something that fits
+            continue;
+        }
+        ConvertIntToDecimalStringN(gStringVar2, job->count - left, STR_CONV_MODE_LEFT_ALIGN, 2);
+        LearnLesson(ALLOTMENT_LESSON_MAKE);
+        job->count = left;
+        if (left == 0)
+            *job = (struct AllotmentJob){0};
+        gSpecialVar_Result = ALLOTMENT_JOB_COLLECTED;
+        return;
+    }
+}
+
+// VAR_0x8006 = ALLOTMENT_MAKER_*
+void Allotment_PushRecipes(void)
+{
+    u32 i, recipe;
+
+    sBerry = ITEM_NONE;
+    for (recipe = 1; recipe < ALLOTMENT_RECIPE_COUNT; recipe++)
+    {
+        if (sRecipes[recipe].maker == gSpecialVar_0x8006 && Allotment_KnowsRecipe(recipe))
+            PushCount(GetRecipeTitle(recipe), Allotment_CountCanMake(recipe), recipe);
+    }
+    if (gSpecialVar_0x8006 == ALLOTMENT_MAKER_TABLE)
+        PushMenuItem(COMPOUND_STRING("Try something new"), ALLOTMENT_TABLE_MIX);
+    for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
+    {
+        if (gSaveBlock3Ptr->allotment.jobs[i].recipe != ALLOTMENT_RECIPE_NONE)
+        {
+            PushMenuItem(COMPOUND_STRING("See what's on the go"), ALLOTMENT_TABLE_JOBS);
+            break;
+        }
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_0x8005 = the recipe. VAR_RESULT = ALLOTMENT_MAKE_*, STR_VAR_1 = its name, STR_VAR_2 = what it needs, STR_VAR_3 = the time each
+void Allotment_CheckRecipe(void)
+{
+    u32 i;
+    const struct AllotmentRecipe *recipe = &sRecipes[gSpecialVar_0x8005];
+    u8 *dest = gStringVar2;
+
+    StringCopy(gStringVar1, GetRecipeTitle(gSpecialVar_0x8005));
+    if (recipe->berries != 0)
+    {
+        dest = StringCopy(dest, COMPOUND_STRING("Berries of one kind ×"));
+        ConvertIntToDecimalStringN(dest, recipe->berries, STR_CONV_MODE_LEFT_ALIGN, 2);
+    }
+    for (i = 0; i < RECIPE_NEEDS && recipe->needs[i].count != 0; i++)
+    {
+        if (i != 0)
+            dest = StringCopy(dest, COMPOUND_STRING(", "));
+        dest = StringCopy(dest, sGoods[recipe->needs[i].good].name);
+        dest = StringCopy(dest, COMPOUND_STRING(" ×"));
+        dest = ConvertIntToDecimalStringN(dest, recipe->needs[i].count, STR_CONV_MODE_LEFT_ALIGN, 2);
+    }
+    FormatMinutes(gStringVar3, recipe->minutes);
+
+    if (Allotment_CountCanMake(gSpecialVar_0x8005) == 0)
+        gSpecialVar_Result = ALLOTMENT_MAKE_MISSING;
+    else if (GetFreeJob() == NULL)
+        gSpecialVar_Result = ALLOTMENT_MAKE_BUSY;
+    else
+        gSpecialVar_Result = ALLOTMENT_MAKE_READY;
+}
+
+void Allotment_CanUseKitchen(void)
+{
+    gSpecialVar_Result = HasMaker(ALLOTMENT_MAKER_KITCHEN);
+}
+
+// VAR_0x8006 = ALLOTMENT_MAKER_*. VAR_RESULT = how many recipes the player knows for it
+void Allotment_CountRecipes(void)
+{
+    u32 recipe;
+
+    gSpecialVar_Result = 0;
+    for (recipe = 1; recipe < ALLOTMENT_RECIPE_COUNT; recipe++)
+        gSpecialVar_Result += (sRecipes[recipe].maker == gSpecialVar_0x8006 && Allotment_KnowsRecipe(recipe));
+}
+
+// VAR_0x8005 = the recipe. VAR_RESULT = whether the player has to choose some Berries for it
+void Allotment_RecipeNeedsBerries(void)
+{
+    gSpecialVar_Result = (sRecipes[gSpecialVar_0x8005].berries != 0);
+}
+
+// VAR_0x8005 = the recipe, VAR_ITEM_ID = the Berry. VAR_RESULT = how many can be made with that kind
+void Allotment_ChooseBerry(void)
+{
+    sBerry = gSpecialVar_ItemId;
+    gSpecialVar_Result = (sBerry != ITEM_NONE) ? Allotment_CountCanMake(gSpecialVar_0x8005) : 0;
+}
+
+// "×3, 1 h 30 min"
+void Allotment_PushJobAmounts(void)
+{
+    u32 count, most = Allotment_CountCanMake(gSpecialVar_0x8005);
+
+    for (count = 1; count <= most; count++)
+    {
+        ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+        FormatMinutes(gStringVar2, Allotment_GetJobMinutes(gSpecialVar_0x8005, count));
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("×{STR_VAR_1}, {STR_VAR_2}"));
+        PushMenuItem(gStringVar4, count);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_RESULT = how many. STR_VAR_3 = how long it'll take
+void Allotment_MakeGoods(void)
+{
+    u32 count = gSpecialVar_Result;
+
+    FormatMinutes(gStringVar3, Allotment_GetJobMinutes(gSpecialVar_0x8005, count));
+    gSpecialVar_Result = Allotment_StartJob(gSpecialVar_0x8005, count);
+}
+
+// What's being made, to look at
+void Allotment_PushJobs(void)
+{
+    u32 i;
+
+    for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
+    {
+        const struct AllotmentJob *job = &gSaveBlock3Ptr->allotment.jobs[i];
+
+        if (job->recipe == ALLOTMENT_RECIPE_NONE)
+            continue;
+        StringCopy(gStringVar1, GetRecipeTitle(job->recipe));
+        ConvertIntToDecimalStringN(gStringVar2, job->count, STR_CONV_MODE_LEFT_ALIGN, 2);
+        if (job->minutesLeft != 0)
+            FormatMinutes(gStringVar3, job->minutesLeft);
+        else
+            StringCopy(gStringVar3, COMPOUND_STRING("ready"));
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ×{STR_VAR_2}, {STR_VAR_3}"));
+        PushMenuItem(gStringVar4, i);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// ---------------------------------------------------------------- scripts: mixing
+// Nothing's ever used up: it all goes back in the store, whatever happens
+
+#define MIX_LINE_WIDTH 180 // and the plus sign
+
+static u32 CountLeftToMix(u32 good)
+{
+    u32 i, count = gSaveBlock3Ptr->allotment.goods[good];
+
+    for (i = 0; i < sMixCount; i++)
+        count -= (sMix[i] == good);
+    return count;
+}
+
+// VAR_RESULT = whether there are two things in the store to put together
+void Allotment_StartMix(void)
+{
+    u32 good, count = 0;
+
+    sMixCount = 0;
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+        count += CountLeftToMix(good);
+    gSpecialVar_Result = (count >= 2);
+}
+
+// Whatever's left. After two, that can be all
+void Allotment_PushMix(void)
+{
+    u32 good;
+
+    if (sMixCount >= 2)
+        PushMenuItem(COMPOUND_STRING("That's everything"), ALLOTMENT_MIX_ENOUGH);
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        if (CountLeftToMix(good) != 0)
+            PushCount(sGoods[good].title, CountLeftToMix(good), good);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_RESULT = the good, or ALLOTMENT_MIX_ENOUGH. VAR_RESULT = whether there's any more to come, STR_VAR_1 = what's there so far
+void Allotment_AddToMix(void)
+{
+    u32 i;
+    u8 *dest = gStringVar1;
+    bool32 enough = (gSpecialVar_Result == ALLOTMENT_MIX_ENOUGH);
+
+    if (!enough)
+        sMix[sMixCount++] = gSpecialVar_Result;
+    for (i = 0; i < sMixCount; i++)
+    {
+        if (i == 2 && GetStringWidth(FONT_NORMAL, gStringVar1, 0) + GetStringWidth(FONT_NORMAL, sGoods[sMix[i]].title, 0) > MIX_LINE_WIDTH)
+            dest = StringCopy(dest, COMPOUND_STRING(" +\n"));
+        else if (i != 0)
+            dest = StringCopy(dest, COMPOUND_STRING(" + "));
+        dest = StringCopy(dest, sGoods[sMix[i]].title);
+    }
+    gSpecialVar_Result = (!enough && sMixCount < ALLOTMENT_MIX_MAX);
+}
+
+// VAR_RESULT = ALLOTMENT_MIX_*, STR_VAR_1 = what it makes, VAR_0x8007 = ALLOTMENT_MIX_AT_*, or _NOWHERE
+void Allotment_Mix(void)
+{
+    u32 recipe = ALLOTMENT_RECIPE_NONE;
+
+    gSpecialVar_Result = Allotment_MixGoods(sMix, sMixCount, &recipe);
+    if (recipe == ALLOTMENT_RECIPE_NONE)
+        return;
+    StringCopy(gStringVar1, GetRecipeTitle(recipe));
+    if (sRecipes[recipe].maker == ALLOTMENT_MAKER_KITCHEN && Allotment_HasUpgrade(ALLOTMENT_UPGRADE_KITCHEN))
+        gSpecialVar_0x8007 = ALLOTMENT_MIX_AT_HOME;
+    else
+        gSpecialVar_0x8007 = HasMaker(sRecipes[recipe].maker) ? ALLOTMENT_MIX_AT_A_STALL : ALLOTMENT_MIX_NOWHERE;
+}
+
+// ---------------------------------------------------------------- furniture for the cottage
+
+bool32 Allotment_IsFurnitureSold(u32 i, u32 shop)
+{
+    return i < ARRAY_COUNT(sFurniture) && sFurniture[i].shop == shop
+        && (shop != ALLOTMENT_SHOP_CARVER || Allotment_GetHearts(ALLOTMENT_RESIDENT_CARVER) >= sFurniture[i].hearts);
+}
+
+// Its number in sFurniture, or the number there are
+u32 Allotment_FindFurniture(u32 decor)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sFurniture) && sFurniture[i].decor != decor; i++)
+        ;
+    return i;
+}
+
+// ALLOTMENT_BUY_*
+u32 Allotment_BuyDecor(u32 i)
+{
+    if (!DecorationCheckSpace(sFurniture[i].decor))
+        return ALLOTMENT_BUY_NO_ROOM;
+    if (!IsEnoughMoney(&gSaveBlock1Ptr->money, sFurniture[i].price))
+        return ALLOTMENT_BUY_NO_MONEY;
+    RemoveMoney(&gSaveBlock1Ptr->money, sFurniture[i].price);
+    DecorationAdd(sFurniture[i].decor);
+    return ALLOTMENT_BUY_DONE;
+}
+
+// The decoration, which the player has from then on. DECOR_NONE if they've had it, if they don't know each other well enough,
+// or if there's no room for it yet
+u32 Allotment_TakeFurniture(u32 resident, bool32 forOrder)
+{
+    u32 bit = 1 << (forOrder ? resident : ALLOTMENT_RESIDENT_COUNT + resident);
+    u32 decor = forOrder ? sFurnitureGifts[resident].forOrder : sFurnitureGifts[resident].forFriend;
+
+    if ((gSaveBlock3Ptr->allotment.furnitureGiven & bit)
+     || (!forOrder && Allotment_GetHearts(resident) < sFurnitureGifts[resident].hearts)
+     || !DecorationAdd(decor))
+        return DECOR_NONE;
+    gSaveBlock3Ptr->allotment.furnitureGiven |= bit;
+    return decor;
+}
+
+// VAR_0x8004 = ALLOTMENT_SHOP_*
+void Allotment_PushFurniture(void)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sFurniture); i++)
+    {
+        if (!Allotment_IsFurnitureSold(i, gSpecialVar_0x8004))
+            continue;
+        StringCopy(gStringVar1, gDecorations[sFurniture[i].decor].name);
+        ConvertIntToDecimalStringN(gStringVar2, sFurniture[i].price, STR_CONV_MODE_LEFT_ALIGN, 5);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ¥{STR_VAR_2}"));
+        PushMenuItem(gStringVar4, i);
+    }
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_RESULT = which of them. VAR_RESULT = ALLOTMENT_BUY_*
+void Allotment_BuyFurniture(void)
+{
+    gSpecialVar_Result = Allotment_BuyDecor(gSpecialVar_Result);
+}
+
+static void GetFurniture(bool32 forOrder)
+{
+    u32 decor = Allotment_TakeFurniture(sResident, forOrder);
+
+    gSpecialVar_0x8004 = sResident;
+    gSpecialVar_Result = (decor != DECOR_NONE);
+    if (gSpecialVar_Result)
+        StringCopy(gStringVar1, gDecorations[decor].name);
+}
+
+// VAR_RESULT = whether there's something for the player, who now has it. STR_VAR_1 = what, VAR_0x8004 = who it's from
+void Allotment_GetFriendsFurniture(void)
+{
+    GetFurniture(FALSE);
+}
+
+void Allotment_GetOrdersFurniture(void)
+{
+    GetFurniture(TRUE);
+}
+
+// ---------------------------------------------------------------- scripts: from the store to the Bag
+
+// VAR_0x8005 = the good. VAR_RESULT = whether it can go in the Bag, STR_VAR_2 = the good
+void Allotment_CanPack(void)
+{
+    gSpecialVar_Result = (sGoods[gSpecialVar_0x8005].item != ITEM_NONE);
+    StringCopy(gStringVar2, sGoods[gSpecialVar_0x8005].name);
+}
+
+// VAR_0x8005 = the good
+void Allotment_PushPackAmounts(void)
+{
+    u32 have = gSaveBlock3Ptr->allotment.goods[gSpecialVar_0x8005];
+
+    PushCount(sGoods[gSpecialVar_0x8005].title, 1, 1);
+    if (have > 5)
+        PushCount(sGoods[gSpecialVar_0x8005].title, 5, 5);
+    if (have > 1)
+        PushCount(sGoods[gSpecialVar_0x8005].title, have, have);
+    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+}
+
+// VAR_0x8005 = the good, VAR_RESULT = how many. VAR_RESULT = whether they fitted, STR_VAR_1 = what they are in the Bag,
+// STR_VAR_2 = how many
+void Allotment_PackGoods(void)
+{
+    u32 count = gSpecialVar_Result, item = sGoods[gSpecialVar_0x8005].item;
+
+    StringCopy(gStringVar1, GetItemName(item));
+    ConvertIntToDecimalStringN(gStringVar2, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSpecialVar_Result = (count <= gSaveBlock3Ptr->allotment.goods[gSpecialVar_0x8005]) && AddBagItem(item, count);
+    if (gSpecialVar_Result)
+        gSaveBlock3Ptr->allotment.goods[gSpecialVar_0x8005] -= count;
+}
+
+// ---------------------------------------------------------------- debug menu
+
+// Before Uncle Seng's offer
+void Allotment_DebugReset(void)
+{
+    memset(&gSaveBlock3Ptr->allotment, 0, sizeof(gSaveBlock3Ptr->allotment));
+    RemoveBagItem(ITEM_WAILMER_PAIL, 1);
+    Allotment_RedrawFarm();
+}
+
+// The next piece. VAR_RESULT = the piece after it
+void Allotment_DebugClearLand(void)
+{
+    Allotment_GetNextLand();
+    if (gSpecialVar_Result < ALLOTMENT_LAND_ROCKFALL)
+        Allotment_ClearLand(gSpecialVar_Result);
+    Allotment_RedrawFarm();
+}
+
+// The kitchen, then the extension, then neither. Leave the cottage first
+void Allotment_DebugCottage(void)
+{
+    if (!Allotment_HasUpgrade(ALLOTMENT_UPGRADE_KITCHEN))
+    {
+        Allotment_Build(ALLOTMENT_UPGRADE_KITCHEN);
+    }
+    else if (!Allotment_HasUpgrade(ALLOTMENT_UPGRADE_EXTENSION))
+    {
+        Allotment_Build(ALLOTMENT_UPGRADE_EXTENSION);
+    }
+    else
+    {
+        gSaveBlock3Ptr->allotment.upgrades &= ~((1 << ALLOTMENT_UPGRADE_KITCHEN) | (1 << ALLOTMENT_UPGRADE_EXTENSION));
+        Cottage_PackAway();
+    }
+}
+
+// All of them, whether or not their land's clear. The tractor turns up the next time the map's loaded
+void Allotment_DebugUpgrades(void)
+{
+    u32 upgrade;
+
+    for (upgrade = 0; upgrade < ALLOTMENT_UPGRADE_COUNT; upgrade++)
+        Allotment_Build(upgrade);
+    gSaveBlock3Ptr->allotment.compost = 20;
+    Allotment_RedrawFarm();
+}
+
+// As if the player had done everything Uncle Seng could ask
+void Allotment_DebugLessons(void)
+{
+    gSaveBlock3Ptr->allotment.lessonsDone = 0xFF;
+}
+
+void Allotment_DebugSeeds(void)
+{
+    u32 crop;
+
+    gSaveBlock3Ptr->allotment.state = ALLOTMENT_STATE_STARTED;
+    if (!CheckBagHasItem(ITEM_WAILMER_PAIL, 1))
+        AddBagItem(ITEM_WAILMER_PAIL, 1);
+    for (crop = 1; crop < ALLOTMENT_CROP_COUNT; crop++)
+        AddSeeds(crop, 12);
+}
+
+// One of every crop and three more, so all nine can be looked at together
+void Allotment_DebugPlantAll(void)
+{
+    u32 plot;
+
+    Allotment_DebugSeeds();
+    for (plot = 0; plot < ALLOTMENT_PLOTS_PER_BED; plot++)
+    {
+        *GetPlot(plot) = (struct AllotmentPlot){0};
+        Allotment_Plant(plot, 1 + plot % (ALLOTMENT_CROP_COUNT - 1));
+    }
+    sChanged = TRUE;
+    Allotment_RedrawIfChanged();
+}
+
+// Everything moves on a stage
+void Allotment_DebugGrow(void)
+{
+    u32 plot;
+
+    for (plot = 0; plot < ALLOTMENT_PLOT_COUNT; plot++)
+    {
+        if (!IsGrowing(GetPlot(plot)))
+            continue;
+        GrowStage(GetPlot(plot));
+    }
+    sChanged = TRUE;
+    Allotment_RedrawIfChanged();
+}
+
+// Until there's somewhere to sell it all
+void Allotment_DebugEmptyStore(void)
+{
+    memset(gSaveBlock3Ptr->allotment.goods, 0, sizeof(gSaveBlock3Ptr->allotment.goods));
+}
+
+void Allotment_DebugFillStore(void)
+{
+    u32 good;
+
+    Allotment_DebugSeeds();
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+        Allotment_AddGoods(good, 12);
+}
+
+// 6 AM on the next one, as if the player had slept until then
+void Allotment_DebugNextMarket(void)
+{
+    u32 today;
+
+    SkipTime(GetMinutesUntilMorning());
+    today = GetToday();
+    SkipTime((Allotment_GetNextMarketDay(today, GetDayOfWeek()) - today) * 24 * 60);
+}
+
+// One more heart with everybody, then back to none
+void Allotment_DebugHearts(void)
+{
+    u32 resident;
+    bool32 full = (Allotment_CountFriends(ALLOTMENT_HEART_COUNT) == ALLOTMENT_RESIDENT_COUNT);
+
+    for (resident = 0; resident < ALLOTMENT_RESIDENT_COUNT; resident++)
+    {
+        if (full)
+            gSaveBlock3Ptr->allotment.friendship[resident] = 0;
+        else
+            Allotment_AddFriendship(resident, POINTS_PER_HEART);
+    }
+    if (full)
+        gSaveBlock3Ptr->allotment.perksHeard = 0;
+    gSaveBlock3Ptr->allotment.chattedToday = 0;
+    gSaveBlock3Ptr->allotment.giftedToday = 0;
+    gSaveBlock3Ptr->allotment.treatedToday = 0;
+}
+
+// Three new ones on the board
+void Allotment_DebugMulch(void)
+{
+    u32 i;
+
+    for (i = 1; i < ARRAY_COUNT(sMulches); i++)
+        AddBagItem(ITEM_GROWTH_MULCH + i - 1, 5);
+}
+
+void Allotment_DebugOrders(void)
+{
+    u32 i;
+
+    memset(gSaveBlock3Ptr->allotment.orders, 0, sizeof(gSaveBlock3Ptr->allotment.orders));
+    for (i = 0; i < ALLOTMENT_ORDER_COUNT; i++)
+        Allotment_PostOrder();
+}
+
+// The next stake in every stall, then back to none. VAR_RESULT = ALLOTMENT_STAKE_*
+void Allotment_DebugStakes(void)
+{
+    u32 stall, stake = (gSaveBlock3Ptr->allotment.stakes[0] + 1) % ALLOTMENT_STAKE_COUNT;
+
+    for (stall = 0; stall < ALLOTMENT_STALL_COUNT; stall++)
+    {
+        gSaveBlock3Ptr->allotment.stakes[stall] = stake;
+        gSaveBlock3Ptr->allotment.takings[stall] = 0;
+    }
+    if (stake == ALLOTMENT_STAKE_NONE)
+        gSaveBlock3Ptr->allotment.recipesKnown = 0;
+    gSpecialVar_Result = stake;
+}
+
+void Allotment_DebugRecipes(void)
+{
+    u32 recipe;
+
+    for (recipe = 1; recipe < ALLOTMENT_RECIPE_COUNT; recipe++)
+        Allotment_LearnRecipe(recipe);
+}
+
+void Allotment_DebugFinishJobs(void)
+{
+    u32 i;
+
+    for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
+        gSaveBlock3Ptr->allotment.jobs[i].minutesLeft = 0;
+}
+
+void Allotment_DebugTired(void)
+{
+    gSaveBlock3Ptr->allotment.awakeMinutes = AWAKE_MINUTES;
+}

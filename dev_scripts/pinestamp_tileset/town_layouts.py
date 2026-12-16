@@ -220,7 +220,7 @@ def town_b(day, farm=False):
 def install():
     """the normal day of layout B, written as the real map. Doors, signs and people are in the map's own files"""
     import struct
-    t = town_b("normal"); bad = t.check()
+    t = town_b("normal", farm=True); bad = t.check()                        # the west road leads to the allotments
     assert not bad, bad
     open(os.path.join(ROOT, "data/layouts/PinestampTown/map.bin"), "wb").write(
         b"".join(struct.pack("<H", m | c << 10 | e << 12) for m, c, e in (t.g[x, y] for y in range(t.h) for x in range(t.w))))
@@ -229,7 +229,7 @@ def install():
 
 def market():
     """the cells market day changes, as the setmetatile lines of PinestampTown_EventScript_SetUpMarket"""
-    a, b = town_b("normal"), town_b("market")
+    a, b = town_b("normal", farm=True), town_b("market", farm=True)
     for y in range(a.h):
         for x in range(a.w):
             if a.g[x, y][:2] != b.g[x, y][:2]:

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "allotment.h"
+#include "cottage.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -480,7 +482,12 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
 static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 metatileBehavior, enum Direction direction)
 {
     s8 elevation;
+    const u8 *script = Allotment_GetInteractedScript(position->x, position->y);
 
+    if (script == NULL)
+        script = Cottage_GetInteractedScript(position->x, position->y);
+    if (script != NULL)
+        return script;
     if (MetatileBehavior_IsPlayerFacingTVScreen(metatileBehavior, direction) == TRUE)
     {
         if (IS_FRLG)
@@ -1065,6 +1072,12 @@ static s8 GetWarpEventAtMapPosition(struct MapHeader *mapHeader, struct MapPosit
     return GetWarpEventAtPosition(mapHeader, position->x - MAP_OFFSET, position->y - MAP_OFFSET, position->elevation);
 }
 
+// Orchid: checks the group too. PinestampAllotments is map 127 of its own group, the same number as MAP_DYNAMIC
+static bool32 IsDynamicWarp(const struct WarpEvent *warpEvent)
+{
+    return warpEvent->mapNum == MAP_NUM(MAP_DYNAMIC) && warpEvent->mapGroup == MAP_GROUP(MAP_DYNAMIC);
+}
+
 static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPosition *position)
 {
     const struct WarpEvent *warpEvent;
@@ -1094,7 +1107,7 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
         warpEvent = &gMapHeader.events->warps[warpEventId];
     }
 
-    if (warpEvent->mapNum == MAP_NUM(MAP_DYNAMIC))
+    if (IsDynamicWarp(warpEvent))
     {
         SetWarpDestinationToDynamicWarp(warpEvent->warpId);
     }
@@ -1105,7 +1118,7 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
         SetWarpDestinationToMapWarp(warpEvent->mapGroup, warpEvent->mapNum, warpEvent->warpId);
         UpdateEscapeWarp(position->x, position->y);
         mapHeader = Overworld_GetMapHeaderByGroupAndId(warpEvent->mapGroup, warpEvent->mapNum);
-        if (mapHeader->events->warps[warpEvent->warpId].mapNum == MAP_NUM(MAP_DYNAMIC))
+        if (IsDynamicWarp(&mapHeader->events->warps[warpEvent->warpId]))
             SetDynamicWarp(mapHeader->events->warps[warpEventId].warpId, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, warpEventId);
     }
 }

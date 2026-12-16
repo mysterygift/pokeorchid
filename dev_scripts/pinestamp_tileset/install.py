@@ -263,6 +263,8 @@ def allotments(t):
     for k in ("left", "ew", "right", "ns"):
         t.add("Fence, " + k, F.fence(k), lambda x, y: SOLID)
     t.add("Fence round a bed, 10 x 8", F.fence_run(10, 8), lambda x, y: SOLID)
+    import cottage                                                          # last, so nothing drawn before it changes its id
+    t.add("Farm cottage", cottage.cross(), lambda x, y: SOLID if y == 4 else house(5)(2 if (x, y) == (3, 3) else 0, y), pals=HOUSE)
 
 
 def build():
