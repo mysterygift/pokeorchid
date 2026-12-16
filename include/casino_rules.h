@@ -59,11 +59,11 @@ bool32 Blackjack_DealerDraws(const struct Blackjack *game);
 enum BlackjackResult Blackjack_GetResult(const struct Blackjack *game, u32 handId);
 u32 Blackjack_Payout(const struct Blackjack *game, u32 handId); // what comes back, the bet included
 
-// ---- Liar's dice: five dice each, ones count as anything, and whoever is wrong when a bid is called is out. The last one in takes the pot
+// ---- Liar's dice: five dice each, ones count as anything, and whoever is wrong when a bid is called is out. The last one in takes the pot:
+// three and a half of the four bets. The house keeps the rest, or the best player there could be would make coins for ever
 
 #define LIAR_PLAYERS   4
 #define LIAR_DICE      5
-#define LIAR_HOUSE_CUT 5 // in 100 of the pot
 
 enum LiarSeat
 {

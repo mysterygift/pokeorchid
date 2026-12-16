@@ -273,7 +273,7 @@ void LiarsDice_GetView(const struct LiarsDice *game, u32 seat, struct LiarView *
 
 u32 LiarsDice_Pot(u32 bet)
 {
-    return bet * LIAR_PLAYERS * (100 - LIAR_HOUSE_CUT) / 100;
+    return bet * 7 / 2;
 }
 
 // The chance, out of 255, that at least [k] of [n] dice are a given number or a one
@@ -308,11 +308,16 @@ struct LiarCharacter
 
 static const struct LiarCharacter sLiarCharacters[] =
 {
-    [LIAR_SEAT_PLAYER] = { 95,  0,  0, 100,  5}, // nobody in the game plays this: it's the best way found to beat the other three
+    [LIAR_SEAT_PLAYER] = { 95,  0,  0, 100,  7}, // nobody in the game plays this: it's the best way found to beat the other three
     [LIAR_SEAT_MEI]    = {125,  0,  0, 100,  5},
     [LIAR_SEAT_HOUSE]  = {110,  4,  0, 100, 10},
     [LIAR_SEAT_REX]    = { 95, 25, 10,  80,  5},
-    [LIAR_PLAYERS]     = {100, 10, 10,  50,  5}, // nor this, an ordinary player. Both are for the simulation
+#ifdef CASINO_SIMULATION
+    {100, 10, 10,  50,  5}, // an ordinary player
+    { 85,  0,  0, 100,  3}, // the best found against a bid of MEI's, the house's and REX's
+    { 60,  0,  0, 100,  7},
+    { 60,  0,  0, 100, 30},
+#endif
 };
 
 // How likely a bid is to be true for somebody holding view->own. [believed] dice of that number are taken as read from the others' bids

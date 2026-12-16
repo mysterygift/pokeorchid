@@ -67,7 +67,7 @@ static void Cards(int style, const char *name, long n)
 }
 
 /* ---- liar's dice. The player's seat: a character, or one of these */
-enum { ALWAYS_CALL = 10, SHARP, CAUTIOUS, RANDOM };
+enum { ALWAYS_CALL = 10, SHARP, CAUTIOUS, RANDOM, READER };
 static double P(int n, int k) { return k <= 0 ? 1 : k > n ? 0 : sChance[n][k] / 255.; }
 
 static struct LiarBid Player(const struct LiarView *v, int style)
@@ -75,7 +75,7 @@ static struct LiarBid Player(const struct LiarView *v, int style)
     struct LiarBid none = {0, 0}, b, best = none;
     double p, top = -1;
     u32 total = v->numOtherDice + LIAR_DICE;
-    if (style <= LIAR_PLAYERS) return LiarsDice_Think(v, style);
+    if (style < ALWAYS_CALL) return LiarsDice_Think(v, style);
     if (v->bid.count && (style == ALWAYS_CALL || (style == RANDOM && Casino_Random(3) == 0))) return none;
     for (u32 f = 2; f <= 6; f++)
         for (u32 up = 0; up < 3; up++)
@@ -112,7 +112,7 @@ static void Dice(int style, const char *name, long n)
             for (;;)
             {
                 LiarsDice_GetView(&g, g.turn, &v);
-                struct LiarBid b = g.turn == LIAR_SEAT_PLAYER ? Player(&v, style) : LiarsDice_Think(&v, g.turn);
+                struct LiarBid b = g.turn == LIAR_SEAT_PLAYER ? Player(&v, style != READER ? style : g.bid.count ? LIAR_PLAYERS + g.bidder : 0) : LiarsDice_Think(&v, g.turn);
                 if (b.count == 0) break;
                 if (!LiarsDice_IsBidAllowed(g.bid, b, LiarsDice_DiceInPlay(&g))) { printf("ILLEGAL %d %d after %d %d\n", b.count, b.face, g.bid.count, g.bid.face); return; }
                 LiarsDice_Bid(&g, b); bids++;
@@ -131,7 +131,7 @@ static void Dice(int style, const char *name, long n)
 int main(void)
 {
     Cards(0, "by the book", 20000000), Cards(1, "like the dealer", 5000000), Cards(2, "never goes over", 5000000);
-    Dice(0, "the best play found", 4000000), Dice(SHARP, "a sharp who knows the odds", 2000000), Dice(CAUTIOUS, "goes by the odds", 2000000), Dice(LIAR_PLAYERS, "an ordinary player", 2000000);
+    Dice(READER, "best found, reads the bidder", 4000000), Dice(0, "best found, plays the bids", 4000000), Dice(SHARP, "a sharp who knows the odds", 2000000), Dice(CAUTIOUS, "goes by the odds", 2000000), Dice(LIAR_PLAYERS, "an ordinary player", 2000000);
     Dice(1, "plays like MEI", 1000000), Dice(2, "plays like the HOUSE", 1000000), Dice(3, "plays like REX", 1000000);
     Dice(ALWAYS_CALL, "always calls", 1000000), Dice(RANDOM, "bids at random", 1000000);
     double back = 0; long n = 20000000;

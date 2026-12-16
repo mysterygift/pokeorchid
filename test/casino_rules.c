@@ -298,11 +298,11 @@ TEST("Casino: whole games of liar's dice end with one player in and no bid out o
     }
 }
 
-TEST("Casino: the house keeps 5 in 100 of the pot")
+TEST("Casino: the last one in at liar's dice takes three and a half bets")
 {
-    EXPECT_EQ(LiarsDice_Pot(50), 190);
-    EXPECT_EQ(LiarsDice_Pot(10), 38);
-    EXPECT_EQ(LiarsDice_Pot(100), 380);
+    EXPECT_EQ(LiarsDice_Pot(50), 175);
+    EXPECT_EQ(LiarsDice_Pot(10), 35);
+    EXPECT_EQ(LiarsDice_Pot(100), 350);
 }
 
 TEST("Casino: the lucky wheel gives back 19 for every 20")
