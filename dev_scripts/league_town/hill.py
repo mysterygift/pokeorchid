@@ -15,6 +15,7 @@ import fronts as P
 sys.path.insert(0, os.path.join(ROOT, "dev_scripts", "kantu_falls"))
 import cliffs as C  # noqa: E402
 import town as T  # noqa: E402
+import zen  # noqa: E402
 
 TOSA = Pair("primary/general", "secondary/tosa_port")
 REF = os.path.join(HERE, "ref", "PokemonLeague_36x34.bin")
@@ -46,7 +47,7 @@ def raw():
 class Map:
     PAL, START = PAL, (19, UP + 9)                           # the palace, and a cell in front of the station
 
-    def __init__(self, look="shrine", seed=7):
+    def __init__(self, look="galleries", seed=7):
         self.old, self.src = raw(), {}
         m = C.M(UP + 2, [[b - k for b in C.prof(*h)] for h in HILLS for k in range(3)], [[GRASS] * W for _ in range(UP + 2)])
         for y in range(m.H):
@@ -69,6 +70,9 @@ class Map:
         lion = P.statue()
         self.things = [("walls", a, *PAL), ("roofs", r, *PAL), ("gate", T.gate(STONE), *GATE),
                        ("statue", lion, CX - 4, LIONS), ("statue", P.mirror(lion), CX + 3, LIONS)]
+        for g, x, y in ((zen.FRONT, CX - 10, PAL[1] + P.CH + 1), (P.mirror(zen.FRONT), CX + 6, PAL[1] + P.CH + 1), (zen.SIDE, PAL[0] - 4, 8), (zen.SIDE, PAL[0] + P.CW + 1, 8)):
+            gravel, moss, _ = P.split(g)
+            self.things += [("gravel", gravel, x, y), ("moss", moss, x, y)]
 
     def town(self):
         for y in range(OH):
@@ -115,14 +119,10 @@ class Map:
             m[y][CX - 1], m[y][CX], m[y][CX + 1] = 0x210, 0x211, 0x212
         for i, k in enumerate((0x208, 0x209, 0x20A)):
             m[y0][CX - 1 + i] = k
-        for x0, x1 in ((CX - 10, CX - 6), (CX + 6, CX + 10)):
-            for y in range(y0 + 1, y0 + 5):
-                for x in range(x0, x1 + 1):
-                    m[y][x] = EGB + 0x288 + (x - y) % 8
         for x in (CX - 5, CX + 5):
             for y in range(y0 + 1, y0 + 5):
                 m[y][x] = EGB + 0x23B
-        self.keep |= {(x, y) for y in range(3, foot) for x in range(PAL[0] - 1, PAL[0] + P.CW + 1)}
+        self.keep |= {(x, y) for y in range(3, foot) for x in range(PAL[0] - 4, PAL[0] + P.CW + 4)}
 
     def woods(self, rnd):
         """trees, 2 x 3, each in its own pair of columns. Two in a row share one: the near tree's top covers the far one's trunk"""

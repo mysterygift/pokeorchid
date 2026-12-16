@@ -15,16 +15,16 @@ from collections import Counter
 from PIL import Image
 
 import hill
-import palace
+import fronts
 from building import KEYS, OLD, ROOT, STONE, HERE, Pair
 from hill import EG, EGB, GRASS, TOSA, W, H
 
 NAME, LAYOUT_ID = "victory_village", "LAYOUT_POKEMON_LEAGUE"
 OUT = os.path.join(ROOT, "data/tilesets/secondary", NAME)
 LAYOUT = os.path.join(ROOT, "data/layouts/PokemonLeague")
-LOOK = "ember"
+LOOK = "galleries"
 NORMAL, COVERED, DOOR_ATTR = 0x0000, 0x1000, 0x1069                 # 0x69: MB_ANIMATED_DOOR
-SLOT = {"walls": 8, "gate": 8, "roofs": 12}
+SLOT = {"walls": 8, "gate": 8, "roofs": 12, "gravel": 8, "moss": 12, "statue": 3}
 DOOR_ID = 0x21D                                                  # METATILE_VictoryVillage_Door_PokemonLeague, as in Ever Grande
 FLOWERS = range(224, 256)
 

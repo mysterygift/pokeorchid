@@ -23,6 +23,24 @@ EAVE = 132
 
 
 # ------------------------------------------------------------------ what every front shares
+def ridge(st, cx, y, n, z, h=8):
+    """the porcelain ridge with its gold band: level in the middle, its ends sweeping up in steps that fall on the tile grid"""
+    cap, band = C["cap"], C["band"]
+    for x in range(cx - n - 8, cx + n + 8):
+        X = abs(x + .5 - cx)
+        up = [0, 1, 2, 4, 6, 9, 12][max(0, int(X - 56) // 8)] if X > 56 else 0
+        out, zt = X > n, z + h + up
+        for k in range(1 if out else 4):
+            st.dot(x, y - k, zt, cap[0])
+        for k in range(1, 3 if out else h + 1):
+            q = cap[1] if k == 1 else band[0] if k < h - 1 else cap[2] if k == h - 1 else cap[3]
+            if out:
+                q = cap[1] if k == 1 else cap[3]
+            elif 1 < k < h - 1:
+                q = {(3, 3): band[1], (4, 3): band[1], (3, 4): band[1], (4, 4): band[1], (2, 4): band[1], (5, 4): band[1], (3, 5): band[1], (4, 5): band[1], (0, 3): band[2], (7, 3): band[2]}.get((int(X) % 8, k), q)
+            st.dot(x, y, zt - k, q)
+
+
 def hip(st, cx, cy, W_, D, r, ze, rise, lift, p, cut):
     """solid.hip, with its courses laid out on the screen: the side slopes are one 8 x 4 pattern climbing 1 in 2, so they cost a tile each"""
     hi, m, dk = C["roll"]; b, bs, ink = C["base"]; cap = C["cap"]
@@ -33,7 +51,7 @@ def hip(st, cx, cy, W_, D, r, ze, rise, lift, p, cut):
 
     def height(x, y):
         X, Y, f, s = parts(x, y)
-        curl = round(lift * max(0, (abs(X) - W_ + 80) / 80) ** 2.2 * 2) / 2
+        curl = round(lift * max(0, (abs(X) - W_ + 56) / 56) ** 1.8 * 2) / 2
         return ze + rise * (1 - min(1, max(f, s))) ** p + curl * (min(1, abs(Y) / D) ** 2) * (1 if Y > 0 else .4)
 
     def colour(x, y, z):
@@ -64,28 +82,28 @@ def hip(st, cx, cy, W_, D, r, ze, rise, lift, p, cut):
 
 def roofs(st):
     cx = CX
-    hip(st, cx, -40, 155, 42, 110, EAVE, 22, 8, 1.35, 5)
+    hip(st, cx, -40, 152, 42, 108, EAVE, 22, 8, 1.35, 5)
 
     def posts(x, z, f):
         u, k = abs(x + .5 - cx), z - EAVE
         if k > 42:
             return C["band"][int(u) % 8 >= 4]
-        if int(u) % 16 in (14, 15, 0, 1) or u > 98:
+        if int(u) % 16 in (14, 15, 0, 1) or u > 96:
             return GR[0] if int(u + .5) % 16 == 15 and f != "r" else GR[1]
         return DARK if k > 40 or int(u) % 16 in (2, 7, 8, 13) or k % 5 == 0 else INK
-    st.block(chamfer(cx - 106, cx + 105, -66, -30, 8), EAVE + 8, EAVE + 46, GR[2], posts)
+    st.block(chamfer(cx - 104, cx + 103, -66, -30, 8), EAVE + 8, EAVE + 46, GR[2], posts)
     hip(st, cx, -46, 128, 31, 92, EAVE + 44, 18, 8, 1.35, 4)
-    solid.ridge(st, C, cx, -46, 94, EAVE + 61, 8, 6, 8, 4)
+    ridge(st, cx, -46, 96, EAVE + 61)
     solid.dragons(st, C, cx, -47, EAVE + 69, 62, solid.T.DRAGON2)
     # the back corners of the lower roof curl out past its sides, as the front ones do
     for s in (-1, 1):
         for i, (dx, dz, t) in enumerate(((0, 0, 0), (1, 0, 0), (2, 1, 0), (3, 1, 0), (4, 2, 0), (5, 3, 0), (5, 4, 1), (2, 0, 2), (3, 0, 2), (4, 1, 2), (5, 2, 2))):
-            st.dot(cx + s * (154 + dx) - (s < 0), -80, EAVE + 3 + dz, C["cap"][t])
+            st.dot(cx + s * (151 + dx) - (s < 0), -80, EAVE + 3 + dz, C["cap"][t])
 
 
 def chains(st):
     """iron rain chains: cups a hand apart on a thin link, each lit on its left, down to the water"""
-    for x, y, top in ((8, -80, EAVE + 3), (W - 9, -80, EAVE + 3), (15, 4, EAVE + 5), (W - 16, 4, EAVE + 5)):
+    for x, y, top in ((8, -80, EAVE + 3), (W - 9, -80, EAVE + 3), (19, 4, EAVE + 2), (W - 20, 4, EAVE + 2)):
         pot(st, x, y)
         for z in range(13, top):
             k = (z - y) % 8
@@ -97,15 +115,28 @@ def chains(st):
                 st.dot(x, y + 1, z, K["n"] if k % 2 else K["s"])
 
 
+POT = """
+...NNNNNNNNN...
+..NkkkkkkkkkN..
+.NkcckkkkkkkkN.
+.NkkkkkkkcckkN.
+.NNkkkkkkkkkNN.
+..NNNNNNNNNNN..
+..NWEEEEEeegN..
+.NWEEEEEEeeggN.
+NWWEEEEEEeeeggN
+NWWEEEEEEeeeggN
+NWEEEEEEEeeeggN
+NWEEEEEEEeeeggN
+.NEEEEEEeeeggN.
+.NEEEEEEeeeggN.
+..NEEEEeeeggN..
+...NNNNNNNNN..."""
+
+
 def pot(st, x, y):
-    """a glazed stone jar, brim full: shoulder, belly, foot, and the whole of its mouth"""
-    prof = [4.5, 5.5, 6.5, 7, 7.5, 7.5, 7.5, 7, 6.5, 6, 6.5, 7]
-    solid.turned(st, x + .5, y, prof, 0, [K["W"], K["E"], K["e"], K["g"], K["s"], K["n"]], lambda px, py, z, i: (K["s"] if i > 2 else K["g"]) if z == 9 else None)
-    m = {(x - 5 + i, y - 3 + j) for i, j in oval(11, 7)}
-    for px, py in m:
-        st.dot(px, py, 12, K["n"] if (px, py - 1) not in m or (px - 1, py) not in m and py < y else K["k"])
-    for i, j in ((-3, 1), (-2, 1), (2, -1), (3, -1), (-1, 2), (0, 2), (1, 2)):
-        st.dot(x + i, y + j, 12, K["c"])
+    """a stone jar brim full of water: three flat tones and a dark outline (the owner: simpler shading, darker outlines)"""
+    st.flat(x - 7, y + 4, 19, POT, {k: K[k] for k in "NkcWEeg"})
 
 
 def lantern(st, x, y, z):
@@ -118,7 +149,7 @@ def column(st, x, y, z0, z1, red=True):
     """8 px round shaft on a footing stone, dark where the eave shades it"""
     cols = (MID, HI, HI, MID, MID, DEEP, DEEP, DARK) if red else (K["E"], K["y"], K["y"], K["O"], K["d"], K["o"], K["o"], K["s"])
     base = {(x - 6 + i, y - 4 + j) for i, j in oval(12, 8)}
-    st.block(base, z0, z0 + 3, lambda a, b: K["y"] if a < x else K["E"], lambda a, z, f: K["s"] if z == z0 else (K["E"], K["e"], K["g"])["lfr".index(f)])
+    st.block(base, z0, z0 + 3, K["W"], lambda a, z, f: K["s"] if z == z0 else K["e"])
     for i in range(8):
         dy = (0, 1, 2, 2, 2, 2, 1, 0)[i]
         for z in range(z0 + 3, z1):
@@ -138,9 +169,8 @@ def terrace(st, half, back, front, z0, h, cut, step, rail=False):
     def top(x, y):
         if (x, y) in rim:
             return q[0]
-        if (x, y + 1) in rim or (x + 1, y) in rim or (x - 1, y) in rim:
-            return q[2]
-        return q[2] if y % 8 == 0 or (x + (y // 8) * 8) % 16 == 0 else q[1]
+        u = int(abs(x + .5 - CX))
+        return q[2] if (G + y - z0 - h) % 8 == 0 or (u + (G + y - z0 - h) // 8 * 8) % 16 == 0 else q[1]
 
     def side(x, z, f):
         t = h - z + z0
@@ -151,7 +181,7 @@ def terrace(st, half, back, front, z0, h, cut, step, rail=False):
             return (q[0], q[1], q[2])[i]
         if t == 2:
             return (q[3], q[3], q[4])[i]
-        if (z - z0) == h // 2 - 1 or f == "f" and (x + (8 if z - z0 > h // 2 else 0)) % 16 == 0:
+        if (z - z0) == h // 2 - 1 or f == "f" and (int(abs(x + .5 - CX)) + (8 if z - z0 > h // 2 else 0)) % 16 == 0:
             return (q[3], q[3], q[4])[i]
         return (q[1], q[2], q[4] if f == "r" and t > 4 and 0 else q[3])[i]
     st.block(m - steps, z0, z0 + h, top, side)
@@ -164,7 +194,7 @@ def terrace(st, half, back, front, z0, h, cut, step, rail=False):
     for s in (-1, 1):                                         # cheek walls, each ending in a post
         for k in range(4):
             x = CX + s * (step + k) - (s < 0)
-            lit = (k in (0, 1)) if s < 0 else k in (2, 3)
+            lit = k in (2, 3)
             for y in range(front - h - 1, front + 1):
                 st.dot(x, y, z0 + h, q[0] if not lit else q[1])
             for z in range(z0, z0 + h):
@@ -181,22 +211,19 @@ def terrace(st, half, back, front, z0, h, cut, step, rail=False):
 
 
 def round_window(st, x, y, z):
-    """a round window, 18 px, with a lattice; its reveal is dark on top and lit below"""
-    m = oval(20, 20)
+    """a round lattice window, 18 px: a dark reveal, its sill lit. Left and right are alike, so it costs half"""
+    m = oval(18, 18)
     e = ring(m)
     for i, j in m:
-        X, Y = i - 9.5, j - 9.5
+        X, Y = abs(i - 8.5), j - 8.5
         r = (X * X + Y * Y) ** .5
         if (i, j) in e:
-            c = K["W"] if X + Y < 0 else K["o"]
-        elif r > 7.6:
-            c = K["o"] if X + Y < 0 else K["y"]
-        elif r > 6.6:
-            c = K["n"] if Y < 2 else K["s"]
+            c = K["o"] if Y < 0 else K["W"]
+        elif r > 6.7:
+            c = K["W"] if Y < 0 else K["y"]
         else:
-            a, b = int(abs(X)), int(abs(Y))
-            c = K["E"] if a == 2 or b == 2 else K["n"] if b > 2 and Y < 0 else K["N"] if a > 2 or b > 2 else K["s"]
-        st.dot(x - 10 + i, y, z - j, c)
+            c = K["E"] if int(X) == 2 or int(abs(Y)) == 2 else K["N"] if Y < 1 else K["n"]
+        st.dot(x - 9 + i, y, z - j, c)
 
 
 def leaf(u, k, h, x):
@@ -216,7 +243,7 @@ def leaf(u, k, h, x):
 
 def doors(st, y, z0, half=8, h=34):
     """the way in: red leaves with gold studs, one cell wide, in a red frame with a gold lintel"""
-    for x in range(CX - half - 4, CX + half + 4):
+    for x in range(CX - half - 8, CX + half + 8):
         u = x - (CX - half)
         for k in range(h + 5):
             if k >= h:
@@ -224,7 +251,7 @@ def doors(st, y, z0, half=8, h=34):
                 if k == h + 2 and (x - CX) % 4 == 0:
                     c = AMBER
             elif not 0 <= u < 16:
-                c = (HI, MID, MID, DARK)[u % 4]
+                c = (DEEP, MID, HI, HI, MID, MID, DEEP, DARK)[u % 8 if u < 0 else 7 - u % 8]
             else:
                 v = u if u < 8 else u - 8
                 c = INK if u in (7, 8) and 0 else DARK if u in (0, 15) or k >= h - 2 else INK if u == 8 else DEEP if u == 7 or k < 2 else MID
@@ -239,25 +266,26 @@ def doors(st, y, z0, half=8, h=34):
 
 
 BOARD = """
-..gggggggggggggggggggggggggggggggggggg..
-.gxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxg.
-gxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxh
-gxgggggggggxxxxxxxxrrrrxxxxxxxgggggggggh
-gxgxxxxxxxgxxxxxxrrrrrrrrxxxxxgxxxxxxxgh
-gxgxgggggxgxxgxxrrrrrrrrrrxxgxgxgggggxgh
-gxgxgxxxgxgxgggxrrrrkkrrrrxgggxgxxxgxggh
-gxgxgxgxgxxxxgxxkkkkwwkkkkxxgxxxgxgxgxgh
-gxgxgxgggxxxxxxxwwwwkkwwwwxxxxxxgggxgxgh
-gxgxgxxxxxgxxxxxwwwwwwwwwwxxxxgxxxxxgxgh
-gxgxgggggggxxxxxxwwwwwwwwxxxxxgggggggxgh
-gxxxxxxxxxxxxxxxxxxwwwwxxxxxxxxxxxxxxxxh
-.gxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxh.
-..hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh.."""
+..gggggggggggggggggggggggggggg..
+.gxxxxxxxxxxxxxxxxxxxxxxxxxxxxg.
+gxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxg
+gxgggggggxxxxxrrrrxxxxxgggggggxg
+gxgxxxxxgxxxrrrrrrrrxxxgxxxxxgxg
+gxgxgggxgxxrrrrrrrrrrxxgxgggxgxg
+gxgxgxgxgxxrrrrkkrrrrxxgxgxgxgxg
+gxgxgxxxgxxkkkkwwkkkkxxgxxxgxgxg
+gxgxgggggxxwwwwkkwwwwxxgggggxgxg
+gxgxxxxxxxxwwwwwwwwwwxxxxxxxxgxg
+gxggggggggxxwwwwwwwwxxggggggggxg
+gxxxxxxxxxxxxxwwwwxxxxxxxxxxxxxg
+gxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxg
+.gxxxxxxxxxxxxxxxxxxxxxxxxxxxxg.
+..hhhhhhhhhhhhhhhhhhhhhhhhhhhh.."""
 
 
 def board(st, y, z):
     """the name board: gold fretwork either side of a Poké Ball, tipped out under the eave"""
-    st.flat(CX - 20, y, z, BOARD, dict(g=GOLD, h=AMBER, x=INK, r=MID, k=DARK, w=C["cap"][0]))
+    st.flat(CX - 16, y, z, BOARD, dict(g=GOLD, h=AMBER, x=INK, r=MID, k=DARK, w=C["cap"][0]))
 
 
 def beam(st, y, z, half, depth=0):
@@ -288,7 +316,7 @@ def dado(x, k, f):
     """the stone foot of a plastered wall"""
     if k < 10:
         i = "lfr".index(f)
-        return (K["e"], K["u"], K["g"])[i] if k in (0, 9) else (K["W"], K["E"], K["e"])[i] if k == 8 else (K["E"], K["e"], K["u"])[i] if (x + (8 if k > 4 else 0)) % 16 and k != 4 else (K["u"], K["u"], K["g"])[i]
+        return (K["e"], K["u"], K["g"])[i] if k in (0, 9) else (K["W"], K["E"], K["e"])[i] if k == 8 else (K["E"], K["e"], K["u"])[i] if (int(abs(x + .5 - CX)) + (8 if k > 4 else 0)) % 16 and k != 4 else (K["u"], K["u"], K["g"])[i]
 
 
 def shrine(st):
@@ -317,8 +345,8 @@ def shrine(st):
 
 
 def galleries(st):
-    """2. two storeys: a balcony all the way across, lattice doors behind it, round windows below"""
-    terrace(st, 136, -72, 0, 0, 12, 14, 40)
+    """2, the owner's pick. Two storeys: a balcony all the way across, lattice doors behind it, round windows below"""
+    terrace(st, 136, -72, 0, 0, 12, 16, 40)
     y, z0, mid = -20, 12, 62
 
     def paint(x, k, f):
@@ -327,16 +355,16 @@ def galleries(st):
         if z > mid:
             if f == "f" and X < 96:
                 return leaf(int(X) % 16, z - mid, 40, x) if z - mid < 40 else DEEP
-            return PLASTER[2] if z > mid + 30 else None
+            return None
         if f == "f" and X < 24:
-            return DARK if X > 22 else MID
-        return dado(x, k, f) or (PLASTER[2] if z > mid - 9 else None)
-    wall(st, 116, -66, y, z0, EAVE, paint)
+            return MID
+        return dado(x, k, f) if k < 5 else None
+    wall(st, 120, -66, y, z0, EAVE, paint, 16)
     for s in (-1, 1):
         for b in (44, 76):
-            round_window(st, CX + s * b, y, z0 + 34)
+            round_window(st, CX + s * b, y, 41)
     doors(st, y + 1, z0, h=32)
-    m = {(a, b - 6) for a, b in chamfer(CX - 126, CX + 125, -40, 0, 12)}
+    m = {(a, b - 6) for a, b in chamfer(CX - 128, CX + 127, -40, 0, 16)}
     st.block(m, mid - 4, mid, lambda x, yy: K["E"], lambda x, z, f: (GOLD if z == mid - 1 else DEEP if z == mid - 4 else MID) if f == "f" else (GOLD if z == mid - 1 else HI if f == "l" else DARK))
     front = {}
     for a, b in m:
@@ -344,17 +372,20 @@ def galleries(st):
     for x, yy in front.items():                              # the balustrade, round the corners too
         u = int(abs(x + .5 - CX))
         for k in range(12):
-            c = HI if k == 11 else DEEP if k == 10 else MID if k == 0 else GR[0] if u % 32 in (27, 28) or u == 125 else (GR[1] if (u % 8 == 3 or k in (4, 7) and u % 8 < 4) else None)
+            c = HI if k == 11 else DEEP if k == 10 else MID if k == 0 else GR[0] if u == 127 else (GR[1] if (u % 8 == 3 or k in (4, 7) and u % 8 < 4) else None)
             st.dot(x, yy - 1, mid + k, c)
     for s in (-1, 1):
         for b in BAYS:
+            if b > 120:                                       # under the balcony's cut corners
+                column(st, CX + s * (b - 8), -14, z0, mid - 4)
+                continue
             column(st, CX + s * b, -8, z0, mid - 4)
             if b < 120:
                 column(st, CX + s * b, -10, mid, EAVE - 6)
-    board(st, -4, mid + 8)
+    board(st, -4, 73)
     for s in (-1, 1):
         for b in (44, 76):
-            lantern(st, CX + s * b, -9, EAVE - 8)
+            lantern(st, CX + s * b, -9, EAVE - 11)
 
 
 def lattice(st):
@@ -438,7 +469,7 @@ def draw(kind):
     return a
 
 
-DOWN = {K["y"]: K["o"], K["O"]: K["o"], K["d"]: K["o"], K["W"]: K["e"], K["E"]: K["e"], K["e"]: K["u"], K["o"]: K["s"], K["u"]: K["s"],
+DOWN = {K["y"]: K["o"], K["O"]: K["o"], K["d"]: K["o"], K["W"]: K["e"], K["E"]: K["e"], K["e"]: K["u"], K["o"]: K["g"], K["u"]: K["s"],
         HI: MID, MID: DEEP, DEEP: DARK, DARK: INK, GOLD: AMBER, AMBER: DEEP, PEACH: AMBER, GR[0]: GR[1], GR[1]: GR[2]}
 
 
@@ -452,6 +483,7 @@ def eave_shade(a):
 
 def split(a):
     """-> (stone, timber): the same drawing in its two palettes. Where ground shows too, the smaller one borrows the other's colours"""
+    W, H = a.w, a.h
     out, fixed = (Art(W, H), Art(W, H)), 0
     near = lambda c, s: min(sorted(s), key=lambda p: sum((u - v) ** 2 for u, v in zip(p, c)))
     for ty in range(0, H, 8):
