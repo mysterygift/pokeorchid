@@ -86,13 +86,16 @@ script Casino_EventScript_CoinClerk {
     waitmessage
     showmoneybox(0, 0)
     showcoinsbox(0, 5)
+    checkcoins(VAR_0x800A)
     multichoicedefault(15, 0, MULTI_GAME_CORNER_COINS, 0, FALSE)
     switch (var(VAR_RESULT)) {
         case 0:
             setvar(VAR_0x8008, COINS_FEW)
+            addvar(VAR_0x800A, COINS_FEW)
             checkmoney(PRICE_FEW)
         case 1:
             setvar(VAR_0x8008, COINS_MANY)
+            addvar(VAR_0x800A, COINS_MANY)
             checkmoney(PRICE_MANY)
         default:
             msgbox(format("Another time, then. Good luck!"))
@@ -100,10 +103,8 @@ script Casino_EventScript_CoinClerk {
             release
             end
     }
-    // VAR_RESULT is whether there's the money
+    // VAR_RESULT is whether there's the money, and VAR_0x800A the coins there'd be
     copyvar(VAR_0x8009, VAR_RESULT)
-    checkcoins(VAR_0x800A)
-    addvar(VAR_0x800A, VAR_0x8008)
     if (var(VAR_0x800A) > MAX_COINS) {
         msgbox(format("Your Coin Case won't hold that many more!"))
     } elif (var(VAR_0x8009) == FALSE) {
@@ -149,16 +150,16 @@ script Casino_EventScript_PrizeClerk {
         message(format("Who would you like to meet?"))
         waitmessage
         showcoinsbox(0, 0)
-        dynmultipush("Mr. Mime{CLEAR_TO 66}1000", SPECIES_MR_MIME)
-        dynmultipush("Klefki{CLEAR_TO 66}1500", SPECIES_KLEFKI)
-        dynmultipush("Morpeko{CLEAR_TO 66}2000", SPECIES_MORPEKO)
-        dynmultipush("Togepi{CLEAR_TO 66}3000", SPECIES_TOGEPI)
-        dynmultipush("Munchlax{CLEAR_TO 66}4000", SPECIES_MUNCHLAX)
-        dynmultipush("Eevee{CLEAR_TO 66}5000", SPECIES_EEVEE)
-        dynmultipush("Porygon{CLEAR_TO 66}6500", SPECIES_PORYGON)
-        dynmultipush("Dreepy{CLEAR_TO 66}9999", SPECIES_DREEPY)
+        dynmultipush("Mr. Mime{CLEAR_TO 53}1,000", SPECIES_MR_MIME)
+        dynmultipush("Klefki{CLEAR_TO 53}1,500", SPECIES_KLEFKI)
+        dynmultipush("Morpeko{CLEAR_TO 53}2,000", SPECIES_MORPEKO)
+        dynmultipush("Togepi{CLEAR_TO 53}3,000", SPECIES_TOGEPI)
+        dynmultipush("Munchlax{CLEAR_TO 53}4,000", SPECIES_MUNCHLAX)
+        dynmultipush("Eevee{CLEAR_TO 53}5,000", SPECIES_EEVEE)
+        dynmultipush("Porygon{CLEAR_TO 53}6,500", SPECIES_PORYGON)
+        dynmultipush("Dreepy{CLEAR_TO 53}9,999", SPECIES_DREEPY)
         dynmultipush("Nobody today", MULTI_B_PRESSED)
-        dynmultistack(29, 0, FALSE, 6, FALSE, SPECIES_MR_MIME, DYN_MULTICHOICE_CB_SHOW_PKMN)
+        dynmultistack(10, 0, FALSE, 6, FALSE, SPECIES_MR_MIME, DYN_MULTICHOICE_CB_SHOW_PKMN)
         copyvar(VAR_0x8008, VAR_RESULT)
         setvar(VAR_0x8009, 25)
         switch (var(VAR_0x8008)) {
@@ -198,7 +199,7 @@ script(local) Casino_EventScript_OfferPrize {
     buffernumberstring(STR_VAR_3, VAR_0x800A)
     showmonpic(VAR_0x8008, 10, 3)
     playmoncry(VAR_0x8008, CRY_MODE_NORMAL)
-    msgbox(format("{STR_VAR_1}, Level {STR_VAR_2}, for {STR_VAR_3} coins. Shall I fetch it?"), MSGBOX_YESNO)
+    msgbox("{STR_VAR_1}, at Level {STR_VAR_2}. That's\n{STR_VAR_3} coins. Shall I fetch it?", MSGBOX_YESNO)
     hidemonpic
     if (var(VAR_RESULT) == NO) {
         return
@@ -294,11 +295,14 @@ script Casino_EventScript_OldManScene {
     if (var(VAR_RESULT) == FALSE) {
         msgbox(format("I won't be needing this coin case anymore, here take it."))
         giveitem(ITEM_COIN_CASE)
+        if (var(VAR_RESULT) == TRUE) { // with no room for it he'll be back next time
+            setflag(FLAG_RECEIVED_COIN_CASE)
+        }
     } else {
         msgbox(format("You've got a coin case already? Then you'll be out here next. Hmph."))
+        setflag(FLAG_RECEIVED_COIN_CASE)
     }
     closemessage
-    setflag(FLAG_RECEIVED_COIN_CASE)
     getplayerxy(VAR_0x8004, VAR_0x8005)
     switch (var(VAR_0x8004)) {
         case 13: applymovement(LOCALID_JURAN_CASINO_OLD_MAN, Casino_Movement_OldManOutRight)
