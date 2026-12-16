@@ -178,6 +178,8 @@ def build():
 
 
 def write(p, out):
+    for x, y in (FRONT, STAFF):                                  # shut in the map: JuranCasino_SetCityDoors opens them as the story goes
+        out[y * W + x] = out[y * W + x] & ~0xC00 | 0x400
     os.makedirs(OUT + "/palettes", exist_ok=True)
     im = Image.new("P", (128, 256), 0)
     im.putpalette([v for i in range(16) for v in (i * 17,) * 3])
@@ -223,7 +225,7 @@ def check(c, out, tops):
             if n in free and n not in seen:
                 seen.add(n), todo.append(n)
     print("can walk to", len(seen), "cells; edges of the map reached:", sorted((x, y) for x, y in seen if x in (0, W - 1) or y in (0, H - 1)))
-    print("doors reached:", FRONT in seen, STAFF in seen, "| walk behind:", sorted(tops))
+    print("doors reached:", (FRONT[0], FRONT[1] + 1) in seen, (STAFF[0], STAFF[1] + 1) in seen, "| walk behind:", sorted(tops))
     print("can't reach:", len([q for q in free - seen if 3 < q[1] < H - 4 and 2 < q[0] < W - 4]), sorted(q for q in free - seen if 3 < q[1] < H - 4 and 2 < q[0] < W - 4)[:30])
     im.save(os.path.join(kit.HERE, "mockups", "4_installed.png"))
     over = im.convert("RGB")

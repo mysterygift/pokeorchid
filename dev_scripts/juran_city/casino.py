@@ -238,6 +238,8 @@ def wing(look="casino"):
     cv.rect(x + 10, y - 9, x + 11, y - 8, "Y"), cv.rect(x + 3, y - 4, x + 11, y - 2, "s")
     cv.rect(x + 2, y - 31, x + 13, y - 29, "g"), cv.rect(x + 2, y - 31, x + 13, y - 31, "W"), cv.rect(x + 2, y - 28, x + 13, y - 28, "n")
     cv.rect(x + 4, y - 27, x + 11, y - 26, "Y"), cv.rect(x + 6, y - 26, x + 9, y - 26, "W")
+    cv.rect(50, y - 17, 55, y - 8, "n"), cv.rect(51, y - 16, 54, y - 9, "g"), cv.rect(51, y - 16, 54, y - 16, "W")     # the card reader: lamp, slot
+    cv.rect(52, y - 14, 53, y - 13, "Y"), cv.rect(51, y - 11, 54, y - 11, "n"), cv.rect(54, y - 15, 54, y - 12, "s")
     cv.rect(17, y - 23, 30, y - 12, "n"), cv.rect(18, y - 22, 29, y - 13, "b")          # a barred window, 12 by 10
     for i in (20, 23, 26):
         cv.rect(i, y - 22, i + 1, y - 13, "s")
