@@ -65,12 +65,12 @@ def blade(c):
             dot, t = (x + y) % 2, (x - a) / (b - a)
             v = "y" if t < 0.3 else "yY"[dot] if t < 0.58 else "Y" if t < 0.72 else "YQ"[dot] if t < 0.9 else "Q"
             if last:                                                            # the ground edge, bright, then the mud above it
-                v = "h" if t < 0.7 else "hy"[dot]
+                v = "h"
             elif j >= len(rows) - 3 and (dot or (j == len(rows) - 2 and x % 3 == 0)):
                 v = "m"
-            c[y][x] = "x" if x in (a - 1, b + 1) else v
-    stamp(c, 4, y0 - 1, ["xxxxxxxx"])
-    stamp(c, 9, y0 + len(rows), ["xxxxxxxxxx"])
+            c[y][x] = "Y" if x == a - 1 else "Q" if x == b + 1 else v    # steel outline, no black
+    stamp(c, 4, y0 - 1, ["YYYYYYQQ"])
+    stamp(c, 9, y0 + len(rows), ["YYYYYYYYQQ"])
     stamp(c, 11, 23, ["HH", "mm", "dd"])                                     # the handle wedged into its eye
 
 
