@@ -15,7 +15,17 @@ mapscripts ChanguAirport_MapScripts {
         if (var(VAR_RESULT) == ALLOTMENT_STEP_FIND_OUT || var(VAR_RESULT) == ALLOTMENT_STEP_AIRPORT) {
             clearflag(FLAG_TEMP_2)
         }
+        // Tycoon Lee's been beaten in the casino's office, and has a plane to catch
+        setflag(FLAG_TEMP_3)
+        callnative(JuranCasino_GetState)
+        if (defeated(TRAINER_JURAN_CASINO_LEE) && var(VAR_RESULT) == JURAN_CASINO_SHELLY) {
+            clearflag(FLAG_TEMP_3)
+            setvar(VAR_TEMP_1, 1)
+        }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: ChanguAirport_EventScript_Farewell
+    ]
 }
 
 script ChanguAirport_EventScript_TownSign {
@@ -281,4 +291,56 @@ mart ChanguAirport_Mart_Mulch4 {
     ITEM_GOOEY_MULCH
     ITEM_BOOST_MULCH
     ITEM_AMAZE_MULCH
+}
+
+// The end of the tycoon's story (docs/orchid/pinestamp_tycoon.md). The office in the Juran casino sends the player here
+script ChanguAirport_EventScript_Farewell {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    setobjectsubpriority(LOCALID_CHANGU_AIRPORT_JET, MAP_CHANGU_AIRPORT, 160) // people are always in front of it, on the stairs too
+    applymovement(LOCALID_PLAYER, moves(face_left))
+    waitmovement(0)
+    delay(40)
+    msgbox(format("OFFICER: That's everything. One ledger, sixteen crooked slot machines, and a great many carrots with the wrong label on.\pThe hotel, the casino and the stall are the city's now. And you, sir, are not welcome in Tosa. Not ever."))
+    applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight)
+    waitmovement(0)
+    msgbox(format("OFFICER: He did ask if he could take his own plane. The bank says he may borrow it. One way."))
+    closemessage
+    applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft)
+    waitmovement(0)
+    callnative(JuranCasino_GetState)
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    switch (var(VAR_0x8005)) {
+        case ALLOTMENT_CONTRACT_SIGNED:
+            msgbox(format("TYCOON {STR_VAR_1}: Keep your copy of that contract, partner. It may be worth something one day.\pIt's the only honest signature I ever collected."))
+        case ALLOTMENT_CONTRACT_ENDED:
+            msgbox(format("TYCOON {STR_VAR_1}: I never did find all the pieces of that contract.\pIf you come across page four, do frame it."))
+        default:
+            msgbox(format("TYCOON {STR_VAR_1}: Not one carrot. You might have sold me one, for old times' sake.\pI hear they're very good."))
+    }
+    closemessage
+    applymovement(LOCALID_CHANGU_AIRPORT_LEE, moves(face_up, delay_16, walk_slow_up, delay_16, delay_16, face_down, delay_16))
+    waitmovement(0)
+    msgbox(format("TYCOON {STR_VAR_1}: I suppose they'll want their car park back."))
+    closemessage
+    applymovement(LOCALID_CHANGU_AIRPORT_LEE, moves(walk_in_place_slow_up, set_invisible))
+    applymovement(LOCALID_CHANGU_AIRPORT_OFFICER, moves(face_up))
+    applymovement(LOCALID_PLAYER, moves(face_up))
+    waitmovement(0)
+    delay(30)
+    setvar(VAR_0x8004, LOCALID_CHANGU_AIRPORT_JET)
+    callnative(JuranCasino_JetTakesOff)
+    waitstate
+    delay(60)
+    applymovement(LOCALID_CHANGU_AIRPORT_OFFICER, Common_Movement_WalkInPlaceFasterLeft)
+    applymovement(LOCALID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("OFFICER: And that's the last of him. The Pokémon from the cages are on their way home, too.\pThe casino opens again tomorrow. Honestly, this time! Come on, I'll run you back to Juran City."))
+    closemessage
+    setvar(VAR_0x8004, JURAN_CASINO_GONE)
+    callnative(JuranCasino_SetState)
+    fadescreen(FADE_TO_BLACK)
+    warp(MAP_JURAN_CITY, 9)
+    waitstate
+    end
 }

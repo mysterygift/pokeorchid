@@ -688,10 +688,10 @@
 #define FLAG_NO_WHITEOUT  0x273 // Orchid: B_FLAG_NO_WHITEOUT, losing to a Trainer carries on the script (Maria's borrowed cats); whiting out clears it (was FLAG_UNUSED_0x273)
 #define FLAG_ITEM_CORRAL_GYM_BIG_PEARL  0x274 // Corral Gym item ball: the Big Pearl in the closed room (was FLAG_UNUSED_0x274)
 #define FLAG_PINESTAMP_SENG_PHONE  0x275 // Pinestamp allotments: Uncle Seng is in the Rotom Phone's contacts (was FLAG_UNUSED_0x275)
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
+#define FLAG_JURAN_CASINO_FREED_GLIMMET  0x276 // Juran casino stores: let out of its cage (was FLAG_UNUSED_0x276)
+#define FLAG_JURAN_CASINO_FREED_KOMALA  0x277 // The same (was FLAG_UNUSED_0x277)
+#define FLAG_JURAN_CASINO_FREED_SINISTEA  0x278 // The same (was FLAG_UNUSED_0x278)
+#define FLAG_JURAN_CASINO_FREED_TADBULB  0x279 // The same (was FLAG_UNUSED_0x279)
 #define FLAG_UNUSED_0x27A  0x27A // Unused Flag
 #define FLAG_UNUSED_0x27B  0x27B // Unused Flag
 #define FLAG_UNUSED_0x27C  0x27C // Unused Flag
@@ -706,9 +706,9 @@
 #define FLAG_HOLON_SPHERE_GLOW     0x285 // Orchid Holon: lake sphere glows (set after Cynthia)
 #define FLAG_HOLON_FABA_DEFEATED      0x286 // Wavebreak Voyages: Holon Leader Faba beaten (hides him on Tower 2F, unlocks the Eevee-delta gift)
 #define FLAG_HOLON_POWER_SPOTS_HEALED 0x287 // Wavebreak Voyages: drained rings round the Power Spots heal (palette 07 swap, src/holon.c)
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
+#define FLAG_JURAN_CITY_STALLHOLDER_GIFT  0x288 // Juran City: the stallholder has thanked the player for seeing off Tycoon Lee (was FLAG_UNUSED_0x288)
+#define FLAG_TEAM_TORRENT_FINISHED  0x289 // Nothing sets this yet. Set it when the main story has dealt with Team Torrent: the grunts in the Juran casino stayed for the pay, and Shelly has another scene (was FLAG_UNUSED_0x289)
+#define FLAG_JURAN_CASINO_CHOI_LEFT  0x28A // Juran casino: Tycoon Choi has been seen leaving the office (was FLAG_UNUSED_0x28A)
 #define FLAG_UNUSED_0x28B  0x28B // Unused Flag
 #define FLAG_UNUSED_0x28C  0x28C // Unused Flag
 #define FLAG_UNUSED_0x28D  0x28D // Unused Flag

@@ -1,6 +1,6 @@
 # The tycoon: farm to table
 
-Status: **T1 is built; T2 comes next** (16 December 2026). The idea, the Juran City link and the casino finale are the owner's. The numbers
+Status: **T1 and T2 are built** (16 December 2026). T3, the casino's outside and its new games, is in `juran_casino_games.md`. The idea, the Juran City link and the casino finale are the owner's. The numbers
 and dialogue here are first drafts to tune. It belongs to `pinestamp_allotments.md`, and follows phase 5 because it needs stakes to fight over.
 
 ## In short
@@ -135,7 +135,7 @@ That is about ten battles, from the 303 free trainer slots. Shelly is the harder
 | # | Phase | Size | Needs |
 |---|---|---|---|
 | T1 | **Grand Table:** acts 1 to 5, the grip, the contract, the co-op showdown | L | Phase 5 |
-| T2 | **The back rooms:** three or four maps, ten battles, the casino reopening | L | T1, and the maps' art approved from mockups first |
+| T2 | **The back rooms** (built): five maps, eleven battles, the casino reopening | L | T1, and the maps' art approved from mockups first |
 
 The terraces (5b) come next. Phase 7's pitch and festival then follow as rewards.
 
@@ -185,22 +185,72 @@ The owner wants all three of the men drawn for him in the game (16 December 2026
 | Look | Battle sprite | Overworld sprite | Who |
 |---|---|---|---|
 | The hotelier: linen suit, Panama hat, jade cane | `TRAINER_PIC_HOTELIER` | `OBJ_EVENT_GFX_HOTELIER` | Tycoon Lee |
-| The banker: bottle-green suit, gold tie, silver hair | `TRAINER_PIC_BANKER` | `OBJ_EVENT_GFX_BANKER` | Tycoon Pak, `TRAINER_TYCOON_PAK`. No scene yet |
-| The big boss: cream suit, batik shirt, sunglasses, a carrot | `TRAINER_PIC_BIG_BOSS` | `OBJ_EVENT_GFX_BIG_BOSS` | Tycoon Choi, `TRAINER_TYCOON_CHOI`. No scene yet |
+| The banker: bottle-green suit, gold tie, silver hair | `TRAINER_PIC_BANKER` | `OBJ_EVENT_GFX_BANKER` | Tycoon Pak, `TRAINER_TYCOON_PAK`. Battle 9, in the counting room |
+| The big boss: cream suit, batik shirt, sunglasses, a carrot | `TRAINER_PIC_BIG_BOSS` | `OBJ_EVENT_GFX_BIG_BOSS` | Tycoon Choi, `TRAINER_TYCOON_CHOI`. Seen leaving Lee's office, with no battle yet |
 
 They're drawn by `dev_scripts/pinestamp_allotments/tycoon.py` and put in by `install_tycoons.py`. `TRAINER_CLASS_TYCOON` ("Tycoon") is new, and all three use it.
-Pak's and Choi's teams (three each, Lv 40 to 42) are stand-ins until they have a scene to be fought in.
+Pak has a real team since T2 (Sableye, Klefki, Carbink and Grimmsnarl, Lv 44 to 46). Choi's three, Lv 40 to 42, are a stand-in until there's a scene to fight in.
 
-## Notes for T2
+## What phase T2 settled
 
-- `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED` and the key card open the side door. The act is `ALLOTMENT_ACT_OVER` once he's beaten in Pinestamp.
-- The struct has 7 spare bits (`tycoonSpare`) for T2's own progress.
-- His ledger already says "Paid to T., for loading and for hands", and his last words point at Juran City. Nobody in T1 says "Torrent".
-- Tycoon Pak and Tycoon Choi could be in the counting room or the office. T2's plan has only Lee in it so far.
+**Where things are.** The rules are in `src/juran_casino.c`, with the numbers in `include/constants/juran_casino.h`. The scenes are in each map's `scripts.pory`: `JuranCasino`
+(the floor), `JuranCasino_Machines`, `_Stores`, `_CountingRoom` and `_Office`. The farewell is in `ChanguAirport`'s. The rooms are drawn and laid out by
+`dev_scripts/juran_casino/` (`layouts.py`, `install.py`), and the jet by `jet.py` there.
+
+**How far the player has got** is one number in the save, `JURAN_CASINO_*`, which only goes up:
+
+| | Step | What moves it on |
+|---|---|---|
+| 0 | Shut | Until Lee is beaten in Pinestamp **and** Archie in the control tower, two guards stand at the side door |
+| 1 | Opened | The key card, at the side door |
+| 2 | Machines | Pulling the lever of the one machine that never loses. It unlocks the red doors |
+| 3 | Ledger | The ledger on a crate in the stores has the number for the next doors, and the cages' keys are with it |
+| 4 | Shelly | She battles, reads the plans and takes her people home |
+| 5 | Gone | Lee has been put on the plane |
+| 6 | Reopened | The next day |
+
+- **To ask whether it has reopened** in a script: `callnative(JuranCasino_GetState)`, then `var(VAR_RESULT) >= JURAN_CASINO_REOPENED`. The same call puts the contract in `VAR_0x8005`
+  and whether Torrent still guards the door in `VAR_0x8006`.
+- **The battles:** two on the floor, three at the machines, three in the stores, then Pak, Shelly and Lee, Lv 43 to 47. Two of the machine room's can be walked round.
+- **The puzzle:** any four spins are enough to rule out every wrong machine. A wrong pull moves the wire to a different one. The hint is a note taped to the locked doors.
+- **Nobody can be shut in by a guard.** In the stores, the two who wait by one-tile gaps only see three cells, or they'd walk up and stand in the gap.
+- **The cages:** four Pokémon (Glimmet, Komala, Sinistea, Tadbulb) can be let out one by one. Any the player leaves are freed by the police when Lee goes.
+- **Shelly's scene has two versions.** `FLAG_TEAM_TORRENT_FINISHED` picks the second. **Nothing sets it yet:** the main story should, when Torrent is finished.
+- **Lee's words** in the office and at the airport differ by whether the player signed, signed and broke it off, or never signed.
+- **Afterwards:** the hotel's kitchen buys six goods in all between one market and the next, anything that can be eaten, at 25% over the full price, and it isn't part of the
+  market's glut. Juran's stallholder gives an Amulet Coin. The old slot machines and roulette work, with a Coin Case.
+- **The dice table changes** when the casino reopens: Big and Small on the secret floor, where the winners play it, and liar's dice (T3's game and art) after that.
+- **The back rooms stay open** once the casino reopens, with ordinary staff in them.
+- **Losing** to anybody is like losing any other battle, and the player can come back.
+- **Debug menu:** "Juran casino: next step" goes through the seven steps, then puts the goons back.
+
+**What it took:**
+
+| | |
+|---|---|
+| Flags | `0x276` to `0x279` (the cages), `0x288` (the stallholder's gift), `0x289` `FLAG_TEAM_TORRENT_FINISHED`, `0x28A` (Choi has left) |
+| Save | Six of the seven spare bits: three for the step, three for what the kitchen has bought. The save is no bigger |
+| Trainers | 173, 174, 180, 181, 182, 188, 189, 190, 192 and 193. Pak was there already |
+| Tiles | 432 of 496 in `gTileset_JuranCasino`, 378 of 496 in `gTileset_JuranCasinoBack` |
+| Sprite | `OBJ_EVENT_GFX_PRIVATE_JET` |
+
+**Differences from the plan:**
+
+- **Eleven battles, not ten,** as Pak joined.
+- **Shelly finds the plans herself.** The player doesn't show them to her.
+- **Beaten goons walk off with Shelly,** so from then on the rooms are empty until Lee has gone.
+- **The side door, its guards and its sign** aren't on the map until T3 draws the building. The scripts are ready in `JuranCity`, and for now the only way in is the debug menu.
+
+**Left for phase 7:** his pitch on the green becoming the player's, and the harvest festival. Both can start from `JURAN_CASINO_GONE`.
 
 ## To decide
 
-1. What Tycoon Pak and Tycoon Choi do for Team Torrent, where the player meets them, and their real teams.
+1. What Tycoon Choi does next, and a real team to go with it. Pak slips away too, so both are free for later.
+2. Where the main story finishes Team Torrent, so it can set `FLAG_TEAM_TORRENT_FINISHED`.
 
-**Decided** (the owner, 16 December 2026): his name; he's the hotelier; the banker is Tycoon Pak and the big boss is Tycoon Choi; he keeps the spare orange stall, so the ones in `mockups/tycoon_2_stalls.png` aren't used; signing
+**Decided** (the owner, 16 December 2026): Lee's name; he's the hotelier; the banker is Tycoon Pak and the big boss is Tycoon Choi; he keeps the spare orange stall, so the ones in `mockups/tycoon_2_stalls.png` aren't used; signing
 costs no more than the plan says; his grip builds up even if the player refuses, so sales take at most 3 off it a market; and Shelly turns on him in the counting room.
+
+**Decided for T2** (the owner, 16 December 2026): the five rooms as drawn; Pak is battle 9, in the counting room, with a real team; Choi is only seen leaving Lee's office, with no battle; the
+back rooms stay open afterwards with normal staff; Lee leaves on a private jet from one of the airport's runways, drawn from above as the S.S. Anne is, in jade and gold with its windscreen
+wrapped round the nose; and the bank of monitors is in Lee's office, not with the rigged machines.

@@ -1,0 +1,248 @@
+// The casino in Juran City (docs/orchid/pinestamp_tycoon.md). It's shut, and full of people who always win, until the tycoon's on
+// his plane. The day after, it's an honest one with another layout. The rules are in src/juran_casino.c, and the games that
+// phase T3 adds are in data/scripts/juran_casino_games.pory.
+// FLAG_TEMP_1 hides the goons and the winners, FLAG_TEMP_2 the old staff and FLAG_TEMP_3 the new people. There can't be more than 16
+// characters near the player: 15 with everybody here, the player and whoever's following
+
+mapscripts JuranCasino_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(JuranCasino_EventScript_SetPeople)
+        if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+            setmaplayoutindex(LAYOUT_JURAN_CASINO_OPEN)
+        }
+    }
+}
+
+// For all five rooms. VAR_RESULT = JURAN_CASINO_*
+script JuranCasino_EventScript_SetPeople {
+    callnative(JuranCasino_GetState)
+    setflag(FLAG_TEMP_3)
+    if (var(VAR_RESULT) >= JURAN_CASINO_SHELLY) {
+        setflag(FLAG_TEMP_1)
+    }
+    if (var(VAR_RESULT) >= JURAN_CASINO_GONE) {
+        setflag(FLAG_TEMP_2)
+    }
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        clearflag(FLAG_TEMP_3)
+    }
+    return
+}
+
+// ---- The goons ----
+
+script JuranCasino_EventScript_Grunt {
+    trainerbattle_single(TRAINER_JURAN_CASINO_FLOOR_GRUNT, JuranCasino_Text_GruntIntro, JuranCasino_Text_GruntDefeat)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("Team Torrent? There isn't one. I stayed for the pay."), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(format("You should have seen us at the market, in those aprons! I'm never selling another cabbage."), MSGBOX_AUTOCLOSE)
+    }
+}
+
+text JuranCasino_Text_GruntIntro { format("Where did you get that key card? We're not open. Not to you!") }
+text JuranCasino_Text_GruntDefeat { format("That wasn't in the job description.") }
+
+script JuranCasino_EventScript_Suit {
+    trainerbattle_single(TRAINER_JURAN_CASINO_FLOOR_SUIT, JuranCasino_Text_SuitIntro, JuranCasino_Text_SuitDefeat)
+    msgbox(format("Behind the curtain? More machines. One of them's a bit special. You didn't hear that from me."), MSGBOX_AUTOCLOSE)
+}
+
+text JuranCasino_Text_SuitIntro { format("Members only past the curtain. And we've stopped taking members.") }
+text JuranCasino_Text_SuitDefeat { format("I'll have to put that on expenses.") }
+
+// ---- Before: the same fellows, winning ----
+
+script JuranCasino_EventScript_WinnerSlots {
+    msgbox(format("Seven, seven, seven. I'd stop, but I'm paid by the hour."), MSGBOX_NPC)
+}
+
+script JuranCasino_EventScript_WinnerBank {
+    msgbox(format("I win here every night! So does he. So does he, over there. What are the chances?"), MSGBOX_NPC)
+}
+
+script JuranCasino_EventScript_WinnerDice {
+    msgbox(format("Big. It's always Big. They told me it would be."), MSGBOX_NPC)
+}
+
+script JuranCasino_EventScript_WinnerPoker {
+    msgbox(format("Everyone at this table works here. It does take the fun out of bluffing."), MSGBOX_NPC)
+}
+
+script JuranCasino_EventScript_WinnerCards {
+    msgbox(format("When the visitors come, I win, and then they all want a go. That's the whole job."), MSGBOX_NPC)
+}
+
+script JuranCasino_EventScript_Barman {
+    msgbox(format("I only pour the drinks. I've never seen you, and you've never seen me."), MSGBOX_NPC)
+}
+
+script JuranCasino_EventScript_Cashier {
+    msgbox(format("We're shut. Until we open, the money only goes the one way. Through the curtain, and into the back."), MSGBOX_NPC)
+}
+
+// ---- After it reopens ----
+
+script JuranCasino_EventScript_HonestBarman {
+    msgbox(format("New owners, new glasses, same barman. What can I get you? Soda Pop, I think. You look about ten."), MSGBOX_NPC)
+}
+
+script JuranCasino_EventScript_PokerGuest {
+    msgbox(format("Four strangers and a fair pack of cards. I've lost three hands in a row, and I've never been happier!"), MSGBOX_NPC)
+}
+
+script JuranCasino_EventScript_SlotsGuest {
+    msgbox(format("This one paid out, and then it didn't. That's how you know it's honest."), MSGBOX_NPC)
+}
+
+// The hotel's kitchen buys a few goods from Pinestamp in all each market, for a quarter more
+script JuranCasino_EventScript_KitchenBuyer {
+    lock
+    faceplayer
+    setvar(VAR_0x8004, ALLOTMENT_BUYER_KITCHEN)
+    callnative(Allotment_CountGoodsToSell)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("I run the hotel's kitchen. Everything on the menu comes from Pinestamp now, and I pay a quarter over the market.\pI take six things in all from one market to the next, anything you can eat. Come back when you've something for me!"))
+        release
+        end
+    }
+    message(format("Pinestamp's grower! The kitchen's waiting. Anything you can eat, a quarter over the market. What have you brought?"))
+    waitmessage
+    call(PinestampAllotments_EventScript_SellGoods)
+    msgbox(format("It'll be on somebody's plate tonight."))
+    release
+    end
+}
+
+// ---- The machines that were always in the game ----
+
+script(local) JuranCasino_EventScript_CheckGame {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_REOPENED) {
+        if (var(VAR_RESULT) >= JURAN_CASINO_GONE) {
+            msgbox(format("It's switched off. There's a police notice stuck to it."))
+        } else {
+            msgbox(format("You'd only lose. Everybody here who isn't on the payroll does."))
+        }
+        releaseall
+        end
+    }
+    checkitem(ITEM_COIN_CASE)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("You can't play without a Coin Case."))
+        releaseall
+        end
+    }
+    return
+}
+
+script(local) JuranCasino_EventScript_PlaySlots {
+    copyvar(VAR_0x8004, VAR_0x8009)
+    specialvar(VAR_RESULT, GetSlotMachineId)
+    playslotmachine(VAR_RESULT)
+    releaseall
+    end
+}
+
+script JuranCasino_EventScript_Slots0 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 0)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots1 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 1)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots2 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 2)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots3 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 3)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots4 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 4)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots5 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 5)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots6 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 6)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots7 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 7)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots8 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 8)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots9 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 9)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots10 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 10)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Slots11 {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    setvar(VAR_0x8009, 11)
+    goto(JuranCasino_EventScript_PlaySlots)
+}
+
+script JuranCasino_EventScript_Roulette {
+    lockall
+    call(JuranCasino_EventScript_CheckGame)
+    releaseall
+    goto(Roulette_EventScript_Table1)
+}
+
+script JuranCasino_EventScript_Poker {
+    msgbox(format("It's a private game."), MSGBOX_SIGN)
+}
+
+script JuranCasino_EventScript_FrontDoors {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_REOPENED) {
+        msgbox(format("The front doors are bolted from the inside. “Opening soon”, says the sign. It's been saying it for years."), MSGBOX_SIGN)
+    }
+    end
+}

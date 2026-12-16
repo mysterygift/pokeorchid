@@ -162,6 +162,20 @@
       "elevation": 0,
       "dest_map": "MAP_JURAN_CITY_STATION",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_JURAN_CASINO",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_JURAN_CASINO",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

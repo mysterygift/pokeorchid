@@ -159,6 +159,24 @@ def dice():
     return a.edge()
 
 
+def liars():
+    """the Big and Small table with another game on it: the same body, feet and size; green cloth, four cups and a throw where the mats and the dome were"""
+    a = Piece(3, 2, 10)
+    st = Stage(a, 0)
+    feet = box(st, 3, 8, 23, 29, 0, 5, "a", "bba", 1) | box(st, 39, 44, 23, 29, 0, 5, "a", "baa", 1)
+    top = box(st, 1, 46, 9, 29, 4, 9, "c", lambda x, z, f: "a" if z == 4 or f == "r" else "b", 2)
+    a.drop(feet | {(x, y - 1) for x, y in top}, 4)
+    felt(a, {(x, y) for x in range(4, 44) for y in range(12, 27)}, 9, "c")
+    a.rect(4, 18, 43, 18, "b"), a.rect(44, 3, 44, 18, "b")
+    cup = ".bbbbba. bccccccb abccccba .cbbbba. .cbbbba. cbbbbbba cbbbbbba GYYGGGGg .GGGGgg."
+    for x, y in ((7, 2), (20, 2), (33, 2)):                      # one in front of each player, and yours
+        a.on(x, y, cup, 1, 1)
+    a.on(12, 9, cup, 1, 1)
+    for x, y, p in ((23, 12, "WWWs WKWs WWWs ssss"), (28, 11, "WWWs WrWs WWWs ssss"), (33, 12, "KWWs WWWs WWKs ssss")):
+        a.on(x, y, p)
+    return a.edge()
+
+
 def wheel():
     a = Piece(2, 3, 10)
     st = Stage(a, 0)
@@ -831,7 +849,7 @@ def rug(w=3, h=3):
     return a
 
 
-PIECES = dict(blackjack=blackjack, poker=poker, dice=dice, wheel=wheel, slot_on=slot, slot_win=lambda: slot("win"), slot_off=lambda: slot("off"), monitors=monitors,
+PIECES = dict(blackjack=blackjack, poker=poker, dice=dice, liars=liars, wheel=wheel, slot_on=slot, slot_win=lambda: slot("win"), slot_off=lambda: slot("off"), monitors=monitors,
               aquarium=aquarium, rope=rope, spade=lambda: neon("spade"), heart=lambda: neon("heart"), club=lambda: neon("club"), diamond=lambda: neon("diamond"), jackpot=jackpot,
               curtain=curtain, meowth=meowth, cashier=cashier, cashier_back=cashier_back, bar_shelf=bar_shelf, bar=bar, stool=stool, crate=crate, crate_plain=lambda: crate(False), cage=lambda: cage(True, 3, 3),
               cage_empty=lambda: cage(False), cage_back=lambda: cage_back(3, 3), vault=vault, safe=safe, money=money, desk=desk, chair=chair, plans=plans, portrait=portrait, doors=doors, rug=rug, concrete=concrete,

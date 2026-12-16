@@ -1,0 +1,198 @@
+// The stores: crates of produce with the wrong labels on, Pokémon in cages, and the ledger for his protection racket. The ledger has
+// the number of the doors on it, and the cages' keys are with it. The four Pokémon have to stay first in the map: src/juran_casino.c
+// draws them behind their bars
+
+mapscripts JuranCasino_Stores_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(JuranCasino_EventScript_SetPeople)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(JuranCasino_GetState)
+        if (var(VAR_RESULT) >= JURAN_CASINO_LEDGER) {
+            call(JuranCasino_Stores_EventScript_OpenDoors)
+        }
+    }
+    MAP_SCRIPT_ON_RESUME {
+        setstepcallback(STEP_CB_CASINO_CAGES)
+    }
+}
+
+script(local) JuranCasino_Stores_EventScript_OpenDoors {
+    setmetatile(21, 1, METATILE_JuranCasinoBack_StoresDoor_Left, FALSE)
+    setmetatile(22, 1, METATILE_JuranCasinoBack_StoresDoor_Right, FALSE)
+    return
+}
+
+script JuranCasino_Stores_EventScript_Doors {
+    lockall
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_LEDGER) {
+        msgbox(format("They want a number with eight figures in it. It'll be written down somewhere. It always is."))
+    }
+    releaseall
+    end
+}
+
+script JuranCasino_Stores_EventScript_Ledger {
+    lockall
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_LEDGER) {
+        msgbox(format("This is where the ledger was."))
+        releaseall
+        end
+    }
+    msgbox(format("There's a ledger on top of this crate, under a ring of keys."))
+    msgbox(format("“Juran City, weekly. For protection.\nFruit stall, 500. Noodle stall, 800. Flower stall: says no. Send the men in suits.”"))
+    msgbox(format("“Pinestamp: bakery, 1,000. Allotments: buy. Paid to T., for loading and for hands.”"))
+    msgbox(format("And inside the cover, in very neat writing: “Doors, stores. Do NOT write this down. 2 0 0 4 0 9 1 6.”"))
+    closemessage
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} took the ledger and the keys!"))
+    waitfanfare
+    waitmessage
+    setvar(VAR_0x8004, JURAN_CASINO_LEDGER)
+    callnative(JuranCasino_SetState)
+    call(JuranCasino_Stores_EventScript_OpenDoors)
+    special(DrawWholeMapView)
+    msgbox(format("With that number, the doors will open. And one of these keys must fit the cages."))
+    releaseall
+    end
+}
+
+// ---- The cages ----
+
+script(local) JuranCasino_Stores_EventScript_Cage {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_LEDGER) {
+        msgbox(format("The cage is padlocked. Somebody must have the keys."))
+        releaseall
+        end
+    }
+    msgbox(format("One of the keys fits! Open the cage?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        closemessage
+        releaseall
+        end
+    }
+    closemessage
+    playse(SE_UNLOCK)
+    delay(30)
+    fadescreen(FADE_TO_BLACK)
+    return
+}
+
+script(local) JuranCasino_Stores_EventScript_Freed {
+    delay(20)
+    fadescreen(FADE_FROM_BLACK)
+    return
+}
+
+script JuranCasino_Stores_EventScript_Glimmet {
+    lockall
+    playmoncry(SPECIES_GLIMMET, CRY_MODE_NORMAL)
+    msgbox(format("Glimmet: Glim… mih.\pIt's a very long way from its cave."))
+    waitmoncry
+    call(JuranCasino_Stores_EventScript_Cage)
+    removeobject(LOCALID_JURAN_CASINO_GLIMMET)
+    call(JuranCasino_Stores_EventScript_Freed)
+    msgbox(format("Glimmet opened its petals for the first time in days, and floated off."))
+    releaseall
+    end
+}
+
+script JuranCasino_Stores_EventScript_Komala {
+    lockall
+    playmoncry(SPECIES_KOMALA, CRY_MODE_NORMAL)
+    msgbox(format("Komala: Zzz…\pIt's hugging its log as tight as it can."))
+    waitmoncry
+    call(JuranCasino_Stores_EventScript_Cage)
+    removeobject(LOCALID_JURAN_CASINO_KOMALA)
+    call(JuranCasino_Stores_EventScript_Freed)
+    msgbox(format("Komala walked straight out, log and all. It never woke up."))
+    releaseall
+    end
+}
+
+script JuranCasino_Stores_EventScript_Sinistea {
+    lockall
+    playmoncry(SPECIES_SINISTEA, CRY_MODE_NORMAL)
+    msgbox(format("Sinistea: Teeeh!\pThere's a price tag tied to its handle."))
+    waitmoncry
+    call(JuranCasino_Stores_EventScript_Cage)
+    removeobject(LOCALID_JURAN_CASINO_SINISTEA)
+    call(JuranCasino_Stores_EventScript_Freed)
+    msgbox(format("Sinistea swept out over the crates without spilling a drop."))
+    releaseall
+    end
+}
+
+script JuranCasino_Stores_EventScript_Tadbulb {
+    lockall
+    playmoncry(SPECIES_TADBULB, CRY_MODE_NORMAL)
+    msgbox(format("Tadbulb: Bzzt…\pIts light is very dim."))
+    waitmoncry
+    call(JuranCasino_Stores_EventScript_Cage)
+    removeobject(LOCALID_JURAN_CASINO_TADBULB)
+    call(JuranCasino_Stores_EventScript_Freed)
+    msgbox(format("Tadbulb lit up like a lamp, and hopped off towards the fresh air."))
+    releaseall
+    end
+}
+
+script JuranCasino_Stores_EventScript_EmptyCage {
+    msgbox(format("This one's empty. The label says “Sold”."), MSGBOX_SIGN)
+}
+
+script JuranCasino_Stores_EventScript_Crates {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        msgbox(format("“Carrots. Grown in Pinestamp.”\nAnd this time it's true."), MSGBOX_SIGN)
+        end
+    }
+    msgbox(format("“Product of” somewhere a long way away. The rest has been peeled off, and “Fresh from Pinestamp” stuck on top."), MSGBOX_SIGN)
+    end
+}
+
+// ---- The goons ----
+
+script JuranCasino_Stores_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_JURAN_CASINO_STORES_GRUNT_1, JuranCasino_Stores_Text_Grunt1Intro, JuranCasino_Stores_Text_Grunt1Defeat)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("It's honest work, loading crates. If you don't look in the crates."), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(format("I joined Team Torrent to set Pokémon free. Now I feed them through the bars. Funny how that goes."), MSGBOX_AUTOCLOSE)
+    }
+}
+
+text JuranCasino_Stores_Text_Grunt1Intro { format("Deliveries round the back! Oh. You're not a delivery.") }
+text JuranCasino_Stores_Text_Grunt1Defeat { format("Mind the crates! They're marked fragile.") }
+
+script JuranCasino_Stores_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_JURAN_CASINO_STORES_GRUNT_2, JuranCasino_Stores_Text_Grunt2Intro, JuranCasino_Stores_Text_Grunt2Defeat)
+    msgbox(format("The ledger's on a crate up there, if you must know. He will write everything down."), MSGBOX_AUTOCLOSE)
+}
+
+text JuranCasino_Stores_Text_Grunt2Intro { format("There's nothing this way. Nothing at all! Why are you still walking?") }
+text JuranCasino_Stores_Text_Grunt2Defeat { format("All right, there's one thing this way.") }
+
+script JuranCasino_Stores_EventScript_Suit {
+    trainerbattle_single(TRAINER_JURAN_CASINO_STORES_SUIT, JuranCasino_Stores_Text_SuitIntro, JuranCasino_Stores_Text_SuitDefeat)
+    msgbox(format("The doors take a number, and I'm not telling you it. I can't. He changed it this morning."), MSGBOX_AUTOCLOSE)
+}
+
+text JuranCasino_Stores_Text_SuitIntro { format("I collect for the boss. Today I think I'll collect you.") }
+text JuranCasino_Stores_Text_SuitDefeat { format("This is going in the ledger.") }
+
+// ---- After it reopens ----
+
+script JuranCasino_Stores_EventScript_Porter {
+    msgbox(format("Keep to the left, then up, for the offices. It's still a maze! But now the labels match what's inside."), MSGBOX_NPC)
+}
+
+script JuranCasino_Stores_EventScript_Clerk {
+    msgbox(format("The cages go for scrap on Friday. I'll be the first to wave them off."), MSGBOX_NPC)
+}
+
+script JuranCasino_Stores_EventScript_Cook {
+    msgbox(format("Smell that! Real carrots. The last lot had been round the world, and tasted of it."), MSGBOX_NPC)
+}

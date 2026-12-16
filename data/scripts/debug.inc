@@ -459,6 +459,18 @@ Debug_EventScript_TycoonGrip::
 Debug_Text_TycoonGrip:
 	.string "Grip: {STR_VAR_1}$"
 
+@ The casino's back rooms: shut, opened, machines, ledger, Shelly, gone, reopened. Then shut again, with the goons back in it. The
+@ maps change the next time the player comes to them
+Debug_EventScript_JuranCasino::
+	callnative JuranCasino_DebugState
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Debug_Text_JuranCasino, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_JuranCasino:
+	.string "Juran casino: step {STR_VAR_1} of 6.$"
+
 Debug_EventScript_AllotmentEmptyStore::
 	callnative Allotment_DebugEmptyStore
 	release

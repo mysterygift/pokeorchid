@@ -259,6 +259,7 @@ struct NPCFollower
 #include "constants/items.h"
 #include "constants/orchard_avenue.h"
 #include "constants/allotment.h"
+#include "constants/juran_casino.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
 // Orchid battle facilities: the run in progress (src/orchid_facilities.c). seed 0 = no run.
@@ -377,7 +378,9 @@ struct Allotment
     u32 soldToStalls:2; // left over from what's already moved his grip
     u32 soldToTycoon:2;
     u32 gripSoldOff:2;  // what sales to the stalls have taken off his grip on day soldDay, up to GRIP_SOLD_OFF_A_DAY
-    u32 tycoonSpare:7;
+    u32 casino:3;       // JURAN_CASINO_*: how far the player has got in its back rooms
+    u32 kitchenSold:3;  // goods the hotel's kitchen has bought since the last market day, up to KITCHEN_BUYS
+    u32 tycoonSpare:1;
 };
 
 struct SaveBlock3

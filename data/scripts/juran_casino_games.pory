@@ -1,0 +1,51 @@
+// The games on the casino's floor, once it's reopened. These only hold their places: phase T3 writes them
+// (docs/orchid/juran_casino_games.md). The people and the tables that call them are in data/maps/JuranCasino/map.json. The tables can
+// be reached before then too, so each one has to see whether it's open first
+
+script(local) Casino_EventScript_NotYet {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_REOPENED) {
+        msgbox(format("The tables are all taken, by people who can't seem to lose."))
+        releaseall
+        end
+    }
+    return
+}
+
+script Casino_EventScript_Blackjack {
+    lockall
+    call(Casino_EventScript_NotYet)
+    msgbox(format("Blackjack! The cards are still being shuffled. Come back soon."))
+    releaseall
+    end
+}
+
+script Casino_EventScript_LiarsDice {
+    lockall
+    call(Casino_EventScript_NotYet)
+    msgbox(format("Big and Small! The dice are on their way. Come back soon."))
+    releaseall
+    end
+}
+
+script Casino_EventScript_LuckyWheel {
+    lockall
+    call(Casino_EventScript_NotYet)
+    msgbox(format("The lucky wheel! It's only just been oiled. Come back soon."))
+    releaseall
+    end
+}
+
+// The booth's left window
+script Casino_EventScript_CoinClerk {
+    msgbox(format("Coins are sold at this window. We're waiting for them to be delivered!"), MSGBOX_NPC)
+}
+
+// And its right one
+script Casino_EventScript_PrizeClerk {
+    msgbox(format("Prizes are at this window. They're still being unpacked!"), MSGBOX_NPC)
+}
+
+script Casino_EventScript_OldManScene {
+    msgbox(format("I haven't set foot in here for forty years. They've changed the carpet!"), MSGBOX_NPC)
+}

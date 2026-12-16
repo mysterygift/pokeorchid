@@ -10,6 +10,7 @@
 #include "fieldmap.h"
 #include "item.h"
 #include "item_menu.h"
+#include "juran_casino.h"
 #include "malloc.h"
 #include "money.h"
 #include "orchard_avenue.h"
@@ -356,7 +357,7 @@ TEST("Allotment: selling everything comes to what the menu said")
     u32 buyer = 0, i, before, kinds;
     struct Allotment *farm = StartFarm();
 
-    for (i = 0; i < ALLOTMENT_BUYER_COUNT; i++)
+    for (i = 0; i < ALLOTMENT_BUYER_KITCHEN; i++) // which never offers to
         PARAMETRIZE { buyer = i; }
     Allotment_DebugFillStore();
     for (i = 1; i < ALLOTMENT_GOOD_COUNT; i++)
@@ -2725,4 +2726,180 @@ TEST("Allotment: each neighbour gives one thing for an order and one to a good f
     EXPECT_NE(second, first);
     EXPECT(CheckHasDecoration(second));
     EXPECT_EQ(Allotment_TakeFurniture(resident, FALSE), DECOR_NONE);
+}
+
+// ---- The casino's back rooms, and the kitchen that comes after
+
+static struct Allotment *ReopenCasino(void)
+{
+    struct Allotment *farm = StartFarm();
+
+    Allotment_BeatTycoon();
+    farm->casino = JURAN_CASINO_REOPENED;
+    return farm;
+}
+
+TEST("Juran casino: the side door's guarded until the tycoon's beaten in Pinestamp and Archie in the tower")
+{
+    struct Allotment *farm = StartFarm();
+
+    FlagClear(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+    EXPECT(!JuranCasino_IsTorrentGone());
+    farm->act = ALLOTMENT_ACT_CO_OP;
+    FlagSet(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+    EXPECT(!JuranCasino_IsTorrentGone());
+    FlagClear(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+    Allotment_BeatTycoon();
+    EXPECT(!JuranCasino_IsTorrentGone());
+    FlagSet(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+    EXPECT(JuranCasino_IsTorrentGone());
+    FlagClear(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+}
+
+TEST("Juran casino: the story only goes forwards")
+{
+    struct Allotment *farm = StartFarm();
+    u32 step;
+
+    for (step = JURAN_CASINO_OPENED; step <= JURAN_CASINO_REOPENED; step++)
+    {
+        JuranCasino_MoveTo(step);
+        EXPECT_EQ((u32)farm->casino, step);
+        JuranCasino_MoveTo(step - 1);
+        EXPECT_EQ((u32)farm->casino, step);
+    }
+    JuranCasino_MoveTo(JURAN_CASINO_REOPENED + 1);
+    EXPECT_EQ((u32)farm->casino, JURAN_CASINO_REOPENED);
+}
+
+TEST("Juran casino: it reopens the day after the tycoon's flown out, and not before")
+{
+    u32 step = 0, i;
+    struct Allotment *farm = StartFarm();
+
+    for (i = JURAN_CASINO_SHUT; i <= JURAN_CASINO_REOPENED; i++)
+        PARAMETRIZE { step = i; }
+    farm->casino = step;
+    Allotment_NewDay(1);
+    EXPECT_EQ((u32)farm->casino, step == JURAN_CASINO_GONE ? JURAN_CASINO_REOPENED : step);
+}
+
+TEST("Juran casino: four spins in a row always give the wired machine away, and fewer leave others in it")
+{
+    u32 wired = 0, seed, spin, machine, i, wins, short3 = 0;
+
+    for (i = 0; i < CASINO_MACHINE_COUNT; i++)
+    {
+        if (!JuranCasino_IsMachineOff(i))
+            PARAMETRIZE { wired = i; }
+    }
+    for (seed = 0; seed < 256; seed += 5)
+    {
+        for (spin = 0; spin < 12; spin++)
+        {
+            u32 left3 = 0;
+
+            for (machine = 0; machine < CASINO_MACHINE_COUNT; machine++)
+            {
+                for (wins = 0, i = 0; i < CASINO_TELLTALE_SPINS; i++)
+                {
+                    wins += JuranCasino_DoesMachineWin(machine, spin + i, wired, seed);
+                    if (i == 1 && wins == 2 && machine != wired)
+                        left3++;
+                }
+                EXPECT_EQ(wins == CASINO_TELLTALE_SPINS, machine == wired);
+                if (JuranCasino_IsMachineOff(machine))
+                    EXPECT_EQ(wins, 0);
+            }
+            short3 += (left3 != 0);
+        }
+    }
+    EXPECT_GT(short3, 400); // out of 624: two spins are hardly ever enough
+}
+
+TEST("Juran casino: any machine that's on can be the wired one, and it's a different one after a wrong guess")
+{
+    u32 i, seen = 0, was;
+
+    for (i = 0; i < CASINO_MACHINE_COUNT - 2; i++)
+        seen |= 1 << JuranCasino_PickMachine(i);
+    EXPECT_EQ(seen, ((1 << CASINO_MACHINE_COUNT) - 1) & ~((1 << CASINO_MACHINE_OFF_1) | (1 << CASINO_MACHINE_OFF_2)));
+    for (i = 0; i < 50; i++)
+    {
+        was = VarGet(VAR_TEMP_1);
+        JuranCasino_RigMachines();
+        EXPECT_NE(VarGet(VAR_TEMP_1), was);
+        EXPECT(!JuranCasino_IsMachineOff(VarGet(VAR_TEMP_1)));
+    }
+}
+
+TEST("Juran casino: the kitchen only buys once the casino's reopened")
+{
+    struct Allotment *farm = ReopenCasino();
+
+    farm->goods[ALLOTMENT_GOOD_CARROTS] = 20;
+    farm->casino = JURAN_CASINO_GONE;
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_KITCHEN, 1), 0);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_CARROTS], 20);
+    farm->casino = JURAN_CASINO_REOPENED;
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_KITCHEN, 1), 50); // a quarter above the market's 40
+}
+
+TEST("Juran casino: the kitchen takes six goods in all, whatever they are, and more after the next market day")
+{
+    struct Allotment *farm = ReopenCasino();
+
+    farm->goods[ALLOTMENT_GOOD_CARROTS] = 20;
+    farm->goods[ALLOTMENT_GOOD_PUMPKINS] = 20;
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_KITCHEN, 4), 200);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_PUMPKINS, ALLOTMENT_BUYER_KITCHEN, 20), 600);
+    EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_PUMPKINS], 18);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_KITCHEN, 1), 0);
+    EXPECT_EQ(farm->earned, 800);
+    EXPECT_EQ(farm->sold[ALLOTMENT_GOOD_CARROTS], 0); // the stalls want as many as ever
+    Allotment_NewDay(7);                              // there's a market in any week
+    EXPECT_EQ((u32)farm->kitchenSold, 0);
+    EXPECT_EQ(Allotment_Sell(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_KITCHEN, 20), 300);
+}
+
+TEST("Juran casino: the kitchen's order book turns over on market days and no others")
+{
+    u32 i;
+    struct Allotment *farm = ReopenCasino();
+
+    for (i = 0; i < 2 * WEEKDAY_COUNT; i++)
+    {
+        FakeRtc_AdvanceTimeBy(1, 0, 0, 0);
+        RtcCalcLocalTime();
+        farm->kitchenSold = 6;
+        Allotment_NewDay(1);
+        EXPECT_EQ((u32)farm->kitchenSold, (GetDayOfWeek() == WEEKDAY_WED || GetDayOfWeek() == WEEKDAY_SAT) ? 0 : 6);
+    }
+    FakeRtc_Reset();
+}
+
+TEST("Juran casino: the kitchen buys everything that can be eaten, and no straw or baskets")
+{
+    u32 good;
+    struct Allotment *farm = ReopenCasino();
+
+    for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
+    {
+        farm->goods[good] = 1;
+        farm->kitchenSold = 0;
+        EXPECT_EQ(Allotment_Sell(good, ALLOTMENT_BUYER_KITCHEN, 1) != 0, good != ALLOTMENT_GOOD_STRAW && good != ALLOTMENT_GOOD_BASKET);
+    }
+}
+
+TEST("Juran casino: none of it changes the size of the save, and a save from before it starts at the side door")
+{
+    struct Allotment *farm = StartFarm();
+
+    EXPECT_EQ((u32)farm->casino, JURAN_CASINO_SHUT);
+    EXPECT_EQ((u32)farm->kitchenSold, 0);
+    farm->tycoonSpare = 1;
+    farm->casino = 7;
+    farm->kitchenSold = 7;
+    EXPECT_EQ((u32)farm->gripSoldOff, 0);
+    EXPECT_EQ((u32)farm->act, ALLOTMENT_ACT_NONE);
 }

@@ -589,7 +589,8 @@ What phase 6 settled:
 - **Saves made inside the old cottage** can put the player outside the new room's walls. Warp out with the debug menu.
 - **Debug menu:** "Cottage: next size" (kitchen, extension, then neither; go in afterwards) and "Cottage: furniture".
 
-What phase T1 settled is in `pinestamp_tycoon.md`, with its notes for T2.
+What phases T1 and T2 settled is in `pinestamp_tycoon.md`. For the farm, T2 adds one buyer, `ALLOTMENT_BUYER_KITCHEN`: the hotel's kitchen in the Juran casino, from the day it reopens. It takes
+six goods in all between one market and the next, anything that can be eaten, at 25% over the full price. What it buys doesn't add to the market's glut.
 
 | # | Phase | Size | Done when |
 |---|---|---|---|
@@ -599,7 +600,7 @@ What phase T1 settled is in `pinestamp_tycoon.md`, with its notes for T2.
 | 4 | **People:** friendship, gifts, orders, the two suppliers, trades, **Uncle Seng on the phone** (crops only) | M | Each resident's perks arrive at the right hearts |
 | 5 | **Making and stakes:** milling, kitchens, mixing, the other recipes, buying in, the bakery | L | Wheat becomes flour becomes bread, sold at a profit that matches the tables |
 | T1 | **Grand Table** (built): the tycoon's offer, the contract, his grip on the market, the evidence, and the co-op showdown | L | Signing and refusing both lead to the showdown, nothing is lost for good, and the market recovers once he's beaten |
-| T2 | **The casino back rooms** in Juran City, from badge 6: Team Torrent and their banker, the key card, rigged slot machine puzzle, about ten battles, and the casino reopening | L | He's gone from Tosa, beaten goons stay beaten, and the hotel buys from Pinestamp at a fair price |
+| T2 | **The casino back rooms** (built) in Juran City, from badge 6: Team Torrent and their banker, the key card, rigged slot machine puzzle, about ten battles, and the casino reopening | L | He's gone from Tosa, beaten goons stay beaten, and the hotel buys from Pinestamp at a fair price |
 | 5b | **The terraces:** piece 5, the second map, paddies, rice recipes | L | The north path opens when the eighth person reaches four hearts, and rice becomes a dish |
 | 6 | **The cottage:** furnishing, catalogue, carver's furniture, kitchen, extension | M | Decorations can be placed, kept, moved and packed away |
 | 7 | **Your pitch, festival and polish:** shoppers at the pitch the tycoon leaves behind, store screen, harvest festival as the finale, balance pass | L | It plays from Uncle Seng's offer to the festival without the debug menu |
@@ -800,7 +801,7 @@ Pinestamp has a **prosperity** level from 1 to 5, and the town visibly changes a
 | Pinestamp's market | Normal | **Rises** |
 | Local contracts (a stall or the school, every market for a while) | Normal, guaranteed | **Rises fastest** |
 | Distant buyers, through Changu Airport's cargo hall | 25% more | No change |
-| The Grand Juran Hotel's kitchen, once the tycoon is gone (T2) | 25% more, for a few goods a market | Rises |
+| The Grand Juran Hotel's kitchen, once the tycoon is gone (T2, built) | 25% more, for six goods a market | Rises |
 
 Prosperity also rises from buying into stalls, hiring locals, filling orders and paying for town projects.
 

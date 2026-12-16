@@ -464,6 +464,7 @@ enum
     OBJ_EVENT_GFX_HOTELIER,       // Orchid: Tycoon Lee, who owns Grand Table (dev_scripts/pinestamp_allotments/tycoon.py)
     OBJ_EVENT_GFX_BANKER,         // Orchid: Tycoon Pak, for the subplots about who works with Team Torrent (dev_scripts/pinestamp_allotments/tycoon.py)
     OBJ_EVENT_GFX_BIG_BOSS,       // Orchid: Tycoon Choi, the same (dev_scripts/pinestamp_allotments/tycoon.py)
+    OBJ_EVENT_GFX_PRIVATE_JET,    // Orchid: Tycoon Lee's, 128 x 64. Facing down it's parked, up rolling and right flying (dev_scripts/juran_casino/jet.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -644,6 +645,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_HOTELIER                0x114A // Orchid: Tycoon Lee, who owns Grand Table
 #define OBJ_EVENT_PAL_TAG_BANKER                  0x114B // Orchid: Tycoon Pak, for the subplots about who works with Team Torrent
 #define OBJ_EVENT_PAL_TAG_BIG_BOSS                0x114C // Orchid: Tycoon Choi, the same
+#define OBJ_EVENT_PAL_TAG_PRIVATE_JET             0x114D // Orchid: Tycoon Lee's private jet
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

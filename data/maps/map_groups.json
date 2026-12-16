@@ -618,6 +618,11 @@
   ],
   "gMapGroup_PinestampFarm": [
     "PinestampCottage",
-    "PinestampTown_Bakery"
+    "PinestampTown_Bakery",
+    "JuranCasino",
+    "JuranCasino_Machines",
+    "JuranCasino_Stores",
+    "JuranCasino_CountingRoom",
+    "JuranCasino_Office"
   ]
 }

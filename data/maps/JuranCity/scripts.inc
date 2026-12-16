@@ -1,90 +1,334 @@
 JuranCity_MapScripts::
 # 2 "data/maps/JuranCity/scripts.pory"
 	map_script MAP_SCRIPT_ON_TRANSITION, JuranCity_MapScripts_MAP_SCRIPT_ON_TRANSITION
+# 10 "data/maps/JuranCity/scripts.pory"
+	map_script MAP_SCRIPT_ON_LOAD, JuranCity_MapScripts_MAP_SCRIPT_ON_LOAD
 	.byte 0
 
 JuranCity_MapScripts_MAP_SCRIPT_ON_TRANSITION:
 # 3 "data/maps/JuranCity/scripts.pory"
 	setflag FLAG_VISITED_LILYCOVE_CITY
+# 5 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_GetState
+# 6 "data/maps/JuranCity/scripts.pory"
+	compare VAR_0x8006, FALSE
+	goto_if_eq JuranCity_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+	return
+
+JuranCity_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
+# 7 "data/maps/JuranCity/scripts.pory"
+	setflag FLAG_TEMP_1
+	return
+
+JuranCity_MapScripts_MAP_SCRIPT_ON_LOAD:
+# 11 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_SetCityDoors
 	return
 
 
 JuranCity_EventScript_TownSign::
-# 8 "data/maps/JuranCity/scripts.pory"
+# 16 "data/maps/JuranCity/scripts.pory"
 	msgbox JuranCity_EventScript_TownSign_Text_0, MSGBOX_SIGN
 	return
 
 
-JuranCity_EventScript_Sign2::
-# 12 "data/maps/JuranCity/scripts.pory"
-	msgbox JuranCity_EventScript_Sign2_Text_0, MSGBOX_SIGN
+JuranCity_EventScript_CasinoFrontDoor::
+# 23 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_GetState
+# 24 "data/maps/JuranCity/scripts.pory"
+	compare VAR_RESULT, JURAN_CASINO_REOPENED
+	goto_if_lt JuranCity_EventScript_CasinoFrontDoor_2
+JuranCity_EventScript_CasinoFrontDoor_1:
+	end
+
+JuranCity_EventScript_CasinoFrontDoor_2:
+# 25 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_CasinoFrontDoor_Text_0, MSGBOX_SIGN
+	goto JuranCity_EventScript_CasinoFrontDoor_1
+
+
+JuranCity_EventScript_CasinoSideDoor::
+# 31 "data/maps/JuranCity/scripts.pory"
+	lockall
+# 32 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_GetState
+# 33 "data/maps/JuranCity/scripts.pory"
+	compare VAR_RESULT, JURAN_CASINO_OPENED
+	goto_if_ge JuranCity_EventScript_CasinoSideDoor_2
+# 37 "data/maps/JuranCity/scripts.pory"
+	compare VAR_0x8006, TRUE
+	goto_if_eq JuranCity_EventScript_CasinoSideDoor_5
+# 42 "data/maps/JuranCity/scripts.pory"
+	checkitem ITEM_CARD_KEY
+# 43 "data/maps/JuranCity/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq JuranCity_EventScript_CasinoSideDoor_8
+# 48 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_CasinoSideDoor_Text_2, MSGBOX_YESNO
+# 49 "data/maps/JuranCity/scripts.pory"
+	closemessage
+# 50 "data/maps/JuranCity/scripts.pory"
+	compare VAR_RESULT, YES
+	goto_if_eq JuranCity_EventScript_CasinoSideDoor_11
+JuranCity_EventScript_CasinoSideDoor_10:
+# 59 "data/maps/JuranCity/scripts.pory"
+	releaseall
+	end
+
+JuranCity_EventScript_CasinoSideDoor_2:
+# 34 "data/maps/JuranCity/scripts.pory"
+	releaseall
+	end
+
+JuranCity_EventScript_CasinoSideDoor_5:
+# 38 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_CasinoSideDoor_Text_0
+# 39 "data/maps/JuranCity/scripts.pory"
+	releaseall
+	end
+
+JuranCity_EventScript_CasinoSideDoor_8:
+# 44 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_CasinoSideDoor_Text_1
+# 45 "data/maps/JuranCity/scripts.pory"
+	releaseall
+	end
+
+JuranCity_EventScript_CasinoSideDoor_11:
+# 51 "data/maps/JuranCity/scripts.pory"
+	playse SE_CARD
+# 52 "data/maps/JuranCity/scripts.pory"
+	delay 30
+# 53 "data/maps/JuranCity/scripts.pory"
+	playse SE_UNLOCK
+# 54 "data/maps/JuranCity/scripts.pory"
+	setvar VAR_0x8004, JURAN_CASINO_OPENED
+# 55 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_SetState
+# 56 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_SetCityDoors
+# 57 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_CasinoSideDoor_Text_3
+	goto JuranCity_EventScript_CasinoSideDoor_10
+
+
+JuranCity_EventScript_CasinoGuard::
+# 64 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_CasinoGuard_Text_0, MSGBOX_NPC
 	return
 
 
+JuranCity_EventScript_Sign2::
+# 68 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_GetState
+# 69 "data/maps/JuranCity/scripts.pory"
+	compare VAR_RESULT, JURAN_CASINO_REOPENED
+	goto_if_ge JuranCity_EventScript_Sign2_2
+# 73 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_CasinoFrontDoor_Text_0, MSGBOX_SIGN
+	return
+
+JuranCity_EventScript_Sign2_2:
+# 70 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Sign2_Text_0, MSGBOX_SIGN
+	end
+
+
 JuranCity_EventScript_Npc1::
-# 16 "data/maps/JuranCity/scripts.pory"
+# 77 "data/maps/JuranCity/scripts.pory"
 	msgbox JuranCity_EventScript_Npc1_Text_0, MSGBOX_NPC
 	return
 
 
 JuranCity_EventScript_Npc2::
-# 20 "data/maps/JuranCity/scripts.pory"
-	msgbox JuranCity_EventScript_Npc2_Text_0, MSGBOX_NPC
+# 81 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_GetState
+# 82 "data/maps/JuranCity/scripts.pory"
+	compare VAR_RESULT, JURAN_CASINO_REOPENED
+	goto_if_ge JuranCity_EventScript_Npc2_2
+# 86 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc2_Text_1, MSGBOX_NPC
 	return
+
+JuranCity_EventScript_Npc2_2:
+# 83 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc2_Text_0, MSGBOX_NPC
+	end
 
 
 JuranCity_EventScript_Npc3::
-# 24 "data/maps/JuranCity/scripts.pory"
-	msgbox JuranCity_EventScript_Npc3_Text_0, MSGBOX_NPC
-	return
+# 91 "data/maps/JuranCity/scripts.pory"
+	lock
+# 92 "data/maps/JuranCity/scripts.pory"
+	faceplayer
+# 93 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_GetState
+# 94 "data/maps/JuranCity/scripts.pory"
+	compare VAR_RESULT, JURAN_CASINO_GONE
+	goto_if_lt JuranCity_EventScript_Npc3_2
+# 96 "data/maps/JuranCity/scripts.pory"
+	goto_if_unset FLAG_JURAN_CITY_STALLHOLDER_GIFT, JuranCity_EventScript_Npc3_3
+# 107 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc3_Text_5
+JuranCity_EventScript_Npc3_1:
+# 109 "data/maps/JuranCity/scripts.pory"
+	release
+	end
+
+JuranCity_EventScript_Npc3_2:
+# 95 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc3_Text_0
+	goto JuranCity_EventScript_Npc3_1
+
+JuranCity_EventScript_Npc3_3:
+# 97 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc3_Text_1
+# 98 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc3_Text_2
+# 99 "data/maps/JuranCity/scripts.pory"
+	giveitem ITEM_AMULET_COIN
+# 100 "data/maps/JuranCity/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq JuranCity_EventScript_Npc3_7
+# 103 "data/maps/JuranCity/scripts.pory"
+	setflag FLAG_JURAN_CITY_STALLHOLDER_GIFT
+# 104 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc3_Text_4
+	goto JuranCity_EventScript_Npc3_1
+
+JuranCity_EventScript_Npc3_7:
+# 101 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc3_Text_3
+	goto JuranCity_EventScript_Npc3_1
 
 
 JuranCity_EventScript_Npc4::
-# 28 "data/maps/JuranCity/scripts.pory"
+# 114 "data/maps/JuranCity/scripts.pory"
 	msgbox JuranCity_EventScript_Npc4_Text_0, MSGBOX_NPC
 	return
 
 
 JuranCity_EventScript_Npc5::
-# 32 "data/maps/JuranCity/scripts.pory"
-	msgbox JuranCity_EventScript_Npc5_Text_0, MSGBOX_NPC
+# 118 "data/maps/JuranCity/scripts.pory"
+	callnative JuranCasino_GetState
+# 119 "data/maps/JuranCity/scripts.pory"
+	compare VAR_RESULT, JURAN_CASINO_REOPENED
+	goto_if_ge JuranCity_EventScript_Npc5_2
+# 123 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc5_Text_1, MSGBOX_NPC
 	return
+
+JuranCity_EventScript_Npc5_2:
+# 120 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Npc5_Text_0, MSGBOX_NPC
+	end
 
 
 JuranCity_EventScript_TownSign_Text_0:
-# 8 "data/maps/JuranCity/scripts.pory"
+# 16 "data/maps/JuranCity/scripts.pory"
 	.string "Juran City\n"
 	.string "“Shop, stay, play.”$"
 
-JuranCity_EventScript_Sign2_Text_0:
-# 12 "data/maps/JuranCity/scripts.pory"
+JuranCity_EventScript_CasinoFrontDoor_Text_0:
+# 25 "data/maps/JuranCity/scripts.pory"
 	.string "GRAND JURAN HOTEL & CASINO\n"
 	.string "Opening soon.$"
 
+JuranCity_EventScript_CasinoSideDoor_Text_0:
+# 38 "data/maps/JuranCity/scripts.pory"
+	.string "A steel door, with a card reader beside\n"
+	.string "it. The guards are watching you read it.$"
+
+JuranCity_EventScript_CasinoSideDoor_Text_1:
+# 44 "data/maps/JuranCity/scripts.pory"
+	.string "A steel door, with a card reader beside\n"
+	.string "it. It wants a key card.$"
+
+JuranCity_EventScript_CasinoSideDoor_Text_2:
+# 48 "data/maps/JuranCity/scripts.pory"
+	.string "The guards have gone, and left half a\n"
+	.string "sandwich.\p"
+	.string "Hold the Casino Key Card up to the\n"
+	.string "reader?$"
+
+JuranCity_EventScript_CasinoSideDoor_Text_3:
+# 57 "data/maps/JuranCity/scripts.pory"
+	.string "The light turns green. The door's open!$"
+
+JuranCity_EventScript_CasinoGuard_Text_0:
+# 64 "data/maps/JuranCity/scripts.pory"
+	.string "Hotel staff only. I'm hotel staff. You\n"
+	.string "can tell by the apron.$"
+
+JuranCity_EventScript_Sign2_Text_0:
+# 70 "data/maps/JuranCity/scripts.pory"
+	.string "GRAND JURAN HOTEL & CASINO\n"
+	.string "Now open, and fair to all.$"
+
 JuranCity_EventScript_Npc1_Text_0:
-# 16 "data/maps/JuranCity/scripts.pory"
+# 77 "data/maps/JuranCity/scripts.pory"
 	.string "Shops, hotels, casinos… Juran has it all.\n"
 	.string "Even its own train line to Pokétopia!$"
 
 JuranCity_EventScript_Npc2_Text_0:
-# 20 "data/maps/JuranCity/scripts.pory"
+# 83 "data/maps/JuranCity/scripts.pory"
+	.string "I lost at the casino last night. Fair and\n"
+	.string "square! It's a wonderful feeling.$"
+
+JuranCity_EventScript_Npc2_Text_1:
+# 86 "data/maps/JuranCity/scripts.pory"
 	.string "I won big at the casino last night.\n"
 	.string "Strange, though. The same fellows seem\l"
 	.string "to win every night.$"
 
 JuranCity_EventScript_Npc3_Text_0:
-# 24 "data/maps/JuranCity/scripts.pory"
+# 95 "data/maps/JuranCity/scripts.pory"
 	.string "Some men in suits came by my stall\n"
 	.string "asking for “protection money”. The big\l"
 	.string "chains never get visits like that.$"
 
+JuranCity_EventScript_Npc3_Text_1:
+# 97 "data/maps/JuranCity/scripts.pory"
+	.string "The men in suits didn't come this week. A\n"
+	.string "policeman did! He had their ledger, with\l"
+	.string "my stall in it and everything I ever paid\l"
+	.string "them.\p"
+	.string "He said it was you who found it.$"
+
+JuranCity_EventScript_Npc3_Text_2:
+# 98 "data/maps/JuranCity/scripts.pory"
+	.string "I kept this under the counter, where\n"
+	.string "they'd never look. I won't need to hide\l"
+	.string "things there any more. Please, it's for\l"
+	.string "you.$"
+
+JuranCity_EventScript_Npc3_Text_3:
+# 101 "data/maps/JuranCity/scripts.pory"
+	.string "Your Bag's full! I'll keep it under the\n"
+	.string "counter a little longer, then.$"
+
+JuranCity_EventScript_Npc3_Text_4:
+# 104 "data/maps/JuranCity/scripts.pory"
+	.string "It's lucky with money. It must be. They\n"
+	.string "never found it!$"
+
+JuranCity_EventScript_Npc3_Text_5:
+# 107 "data/maps/JuranCity/scripts.pory"
+	.string "Nobody's asked me for “protection”\n"
+	.string "since. What I make, I keep!$"
+
 JuranCity_EventScript_Npc4_Text_0:
-# 28 "data/maps/JuranCity/scripts.pory"
+# 114 "data/maps/JuranCity/scripts.pory"
 	.string "I'm taking the train to Pokétopia\n"
 	.string "tomorrow. The night safari is supposed\l"
 	.string "to be amazing!$"
 
 JuranCity_EventScript_Npc5_Text_0:
-# 32 "data/maps/JuranCity/scripts.pory"
+# 120 "data/maps/JuranCity/scripts.pory"
+	.string "They say the tables are honest now.\n"
+	.string "You'll still lose, mind. Just honestly.$"
+
+JuranCity_EventScript_Npc5_Text_1:
+# 123 "data/maps/JuranCity/scripts.pory"
 	.string "Keep your wallet close in Juran. Not\n"
 	.string "everyone at the tables plays fair.$"

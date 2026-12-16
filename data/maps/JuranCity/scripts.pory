@@ -1,6 +1,14 @@
 mapscripts JuranCity_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_LILYCOVE_CITY)
+        // Team Torrent's guards at the casino's side door, until there's nothing left for them to guard
+        callnative(JuranCasino_GetState)
+        if (var(VAR_0x8006) == FALSE) {
+            setflag(FLAG_TEMP_1)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(JuranCasino_SetCityDoors)
     }
 }
 
@@ -8,7 +16,60 @@ script JuranCity_EventScript_TownSign {
     msgbox(format("Juran City\n“Shop, stay, play.”"), MSGBOX_SIGN)
 }
 
+// ---- The casino's two doors (docs/orchid/pinestamp_tycoon.md) ----
+// A sign on each door's cell calls these. src/juran_casino.c finds the doors by their warps, and keeps them shut until they're open
+
+script JuranCity_EventScript_CasinoFrontDoor {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_REOPENED) {
+        msgbox(format("GRAND JURAN HOTEL & CASINO\nOpening soon."), MSGBOX_SIGN)
+    }
+    end
+}
+
+script JuranCity_EventScript_CasinoSideDoor {
+    lockall
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_OPENED) {
+        releaseall
+        end
+    }
+    if (var(VAR_0x8006) == TRUE) {
+        msgbox(format("A steel door, with a card reader beside it. The guards are watching you read it."))
+        releaseall
+        end
+    }
+    checkitem(ITEM_CARD_KEY)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("A steel door, with a card reader beside it. It wants a key card."))
+        releaseall
+        end
+    }
+    msgbox(format("The guards have gone, and left half a sandwich.\pHold the Casino Key Card up to the reader?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        playse(SE_CARD)
+        delay(30)
+        playse(SE_UNLOCK)
+        setvar(VAR_0x8004, JURAN_CASINO_OPENED)
+        callnative(JuranCasino_SetState)
+        callnative(JuranCasino_SetCityDoors)
+        msgbox(format("The light turns green. The door's open!"))
+    }
+    releaseall
+    end
+}
+
+script JuranCity_EventScript_CasinoGuard {
+    msgbox(format("Hotel staff only. I'm hotel staff. You can tell by the apron."), MSGBOX_NPC)
+}
+
 script JuranCity_EventScript_Sign2 {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        msgbox(format("GRAND JURAN HOTEL & CASINO\nNow open, and fair to all."), MSGBOX_SIGN)
+        end
+    }
     msgbox(format("GRAND JURAN HOTEL & CASINO\nOpening soon."), MSGBOX_SIGN)
 }
 
@@ -17,11 +78,36 @@ script JuranCity_EventScript_Npc1 {
 }
 
 script JuranCity_EventScript_Npc2 {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        msgbox(format("I lost at the casino last night. Fair and square! It's a wonderful feeling."), MSGBOX_NPC)
+        end
+    }
     msgbox(format("I won big at the casino last night. Strange, though. The same fellows seem to win every night."), MSGBOX_NPC)
 }
 
+// The stallholder. She stops paying once Tycoon Lee's on his plane, and thanks the player once
 script JuranCity_EventScript_Npc3 {
-    msgbox(format("Some men in suits came by my stall asking for “protection money”. The big chains never get visits like that."), MSGBOX_NPC)
+    lock
+    faceplayer
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_GONE) {
+        msgbox(format("Some men in suits came by my stall asking for “protection money”. The big chains never get visits like that."))
+    } elif (!flag(FLAG_JURAN_CITY_STALLHOLDER_GIFT)) {
+        msgbox(format("The men in suits didn't come this week. A policeman did! He had their ledger, with my stall in it and everything I ever paid them.\pHe said it was you who found it."))
+        msgbox(format("I kept this under the counter, where they'd never look. I won't need to hide things there any more. Please, it's for you."))
+        giveitem(ITEM_AMULET_COIN)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Your Bag's full! I'll keep it under the counter a little longer, then."))
+        } else {
+            setflag(FLAG_JURAN_CITY_STALLHOLDER_GIFT)
+            msgbox(format("It's lucky with money. It must be. They never found it!"))
+        }
+    } else {
+        msgbox(format("Nobody's asked me for “protection” since. What I make, I keep!"))
+    }
+    release
+    end
 }
 
 script JuranCity_EventScript_Npc4 {
@@ -29,5 +115,10 @@ script JuranCity_EventScript_Npc4 {
 }
 
 script JuranCity_EventScript_Npc5 {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        msgbox(format("They say the tables are honest now. You'll still lose, mind. Just honestly."), MSGBOX_NPC)
+        end
+    }
     msgbox(format("Keep your wallet close in Juran. Not everyone at the tables plays fair."), MSGBOX_NPC)
 }

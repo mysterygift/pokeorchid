@@ -54,7 +54,8 @@
 #define ALLOTMENT_BUYER_KUEH         4
 #define ALLOTMENT_BUYER_MERCHANT      5 // the seed merchant: any day, anything, half price
 #define ALLOTMENT_BUYER_TYCOON        6 // Grand Table, from a player who's signed its contract: crops only, and so many of each
-#define ALLOTMENT_BUYER_COUNT        7
+#define ALLOTMENT_BUYER_KITCHEN       7 // the Grand Juran Hotel's, once the tycoon's gone: anything you can eat, and a few goods in all each market
+#define ALLOTMENT_BUYER_COUNT        8
 
 #define ALLOTMENT_SELL_EVERYTHING   64 // in the list of goods to sell
 

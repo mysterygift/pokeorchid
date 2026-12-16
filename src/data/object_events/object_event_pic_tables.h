@@ -396,6 +396,12 @@ static const struct SpriteFrameImage sPicTable_Forklift[] = {
     overworld_frame(gObjectEventPic_Forklift, 8, 4, 1),
 };
 
+static const struct SpriteFrameImage sPicTable_PrivateJet[] = {
+    overworld_frame(gObjectEventPic_PrivateJet, 16, 8, 0),
+    overworld_frame(gObjectEventPic_PrivateJet, 16, 8, 1),
+    overworld_frame(gObjectEventPic_PrivateJet, 16, 8, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_Truck[] = {
     obj_frame_tiles(gObjectEventPic_Truck),
 };

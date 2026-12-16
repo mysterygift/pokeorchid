@@ -41,6 +41,7 @@
 #include "constants/game_stat.h"
 #include "constants/item.h"
 #include "constants/items.h"
+#include "constants/juran_casino.h"
 #include "constants/heal_locations.h"
 #include "constants/layouts.h"
 #include "constants/lilycove_lady.h"
@@ -1366,6 +1367,12 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/PinestampAllotments/scripts.inc"
 	.include "data/maps/PinestampCottage/scripts.inc"
 	.include "data/maps/PinestampTown_Bakery/scripts.inc"
+	.include "data/maps/JuranCasino/scripts.inc"
+	.include "data/maps/JuranCasino_Machines/scripts.inc"
+	.include "data/maps/JuranCasino_Stores/scripts.inc"
+	.include "data/maps/JuranCasino_CountingRoom/scripts.inc"
+	.include "data/maps/JuranCasino_Office/scripts.inc"
+	.include "data/scripts/juran_casino_games.inc"
 
 	.include "data/maps/ChanguAirport_TowerFloors/scripts.inc"
 
