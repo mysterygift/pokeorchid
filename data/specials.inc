@@ -182,6 +182,7 @@ gSpecials::
 	def_special GetFirstFreePokeblockSlot
 	def_special DoBerryBlending, waitstate=1
 	def_special PlayRoulette, waitstate=1
+	def_special PlayBlackjack, waitstate=1
 	def_special IsFanClubMemberFanOfPlayer
 	def_special GetNumFansOfPlayerInTrainerFanClub
 	def_special BufferFanClubTrainerName

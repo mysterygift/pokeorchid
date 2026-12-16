@@ -1,4 +1,4 @@
-"""Minimal GBA mode-0 renderer: text BGs, regular/affine OBJs, priorities, WIN0/WIN1/OBJ windows and colour
+"""Minimal GBA renderer for modes 0 to 2: text and affine BGs, regular/affine OBJs, priorities, WIN0/WIN1/OBJ windows and colour
 effects (alpha blend, lighten, darken, semi-transparent OBJs). `reg` should be the game's sGpuRegBuffer, since
 BLDY and the window registers are write-only."""
 import struct
@@ -38,9 +38,9 @@ def render(io, reg, vram, pal, oam):
         affine = (mode == 1 and bg == 2) or (mode == 2)
         px = [None] * (W * H)
         if affine:
-            # unrotated affine BG (8bpp, byte map): screen (x, y) -> texture (x*pa + refx, y*pd + refy)
+            # affine BG (8bpp, byte map): screen (x, y) -> texture (refx + x*pa + y*pb, refy + x*pc + y*pd)
             s32 = lambda o: struct.unpack_from('<i', reg, o)[0]
-            pa, pd = struct.unpack_from('<h', reg, 0x20 + (bg - 2) * 0x10)[0], struct.unpack_from('<h', reg, 0x26 + (bg - 2) * 0x10)[0]
+            pa, pb, pc, pd = struct.unpack_from('<4h', reg, 0x20 + (bg - 2) * 0x10)
             refx, refy = s32(0x28 + (bg - 2) * 0x10), s32(0x2C + (bg - 2) * 0x10)
             refx = (refx << 4) >> 4
             refy = (refy << 4) >> 4
@@ -48,7 +48,7 @@ def render(io, reg, vram, pal, oam):
             wrap = (cnt >> 13) & 1
             for y in range(H):
                 for x in range(W):
-                    tx, ty = (refx + x * pa) >> 8, (refy + y * pd) >> 8
+                    tx, ty = (refx + x * pa + y * pb) >> 8, (refy + x * pc + y * pd) >> 8
                     if wrap:
                         tx, ty = tx % side, ty % side
                     elif not (0 <= tx < side and 0 <= ty < side):
@@ -94,6 +94,7 @@ def render(io, reg, vram, pal, oam):
         for i in range(127, -1, -1):
             a0, a1, a2 = struct.unpack_from('<HHH', oam, i * 8)
             aff = a0 & 0x100
+            bpp8 = a0 & 0x2000
             if not aff and a0 & 0x200:
                 continue
             shape = a0 >> 14

@@ -385,6 +385,7 @@ extern const u8 Debug_EventScript_KoPokemon[];
 extern const u8 Debug_EventScript_SetHiddenNature[];
 extern const u8 Debug_EventScript_SetAbility[];
 extern const u8 Debug_EventScript_SetFriendship[];
+extern const u8 Debug_EventScript_CasinoBlackjack[];
 extern const u8 Debug_EventScript_Script_1[];
 extern const u8 Debug_EventScript_Script_2[];
 extern const u8 Debug_EventScript_Script_3[];
@@ -803,6 +804,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Tycoon: next act"),         DebugAction_ExecuteScript, Debug_EventScript_TycoonAct },
     { COMPOUND_STRING("Tycoon: next contract"),    DebugAction_ExecuteScript, Debug_EventScript_TycoonContract },
     { COMPOUND_STRING("Tycoon: more grip"),        DebugAction_ExecuteScript, Debug_EventScript_TycoonGrip },
+    { COMPOUND_STRING("Casino: blackjack"),        DebugAction_ExecuteScript, Debug_EventScript_CasinoBlackjack },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };
