@@ -1,0 +1,345 @@
+# Carmine's mochi, and Pecharunt
+
+Status: **design only, nothing is built** (16 December 2026). The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
+first drafts to tune. It belongs to `pinestamp_allotments.md` and follows phase 5b, the rice terraces.
+
+## In short
+
+**Part 1.** The player cuts their first rice, and a traveller from Kitakami turns up to look at it. She's Carmine. She says she's a tourist. She stays, and sells mochi in Pinestamp on market days: the
+player brings rice, and she pounds it into mochi that train a Pokémon's stats. Nothing else in Tosa does that cheaply, and every terrace rebuilt makes her stall bigger.
+
+**Part 2.** The player becomes Champion. A purple mochi turns up on Carmine's stall, and she didn't make it. She admits what she's been following: **Pecharunt**, which got away from Kitakami. It's at the
+Aquifer above the top terrace, in the water that feeds the rice. When the player climbs up, Okidogi, Munkidori and Fezandipiti run off across Tosa, and Pecharunt hides behind the fall at the head of the
+stairs. It will only come out for the three of them, so the player has to catch all three and bring them back.
+
+## Why it fits
+
+- **It's one story in one place.** The terraces give the rice, the rice brings Carmine, and the water that makes the rice is what Pecharunt is after. Everything in part 1 is a clue to part 2.
+- **The Aquifer already has the hiding place.** The stairs end on a landing two cells wide, and a fall two cells wide comes down right behind it. The player has walked past it since the top terrace was rebuilt.
+- **The mochi already exist.** Six stat mochi and the Fresh-Start Mochi are in the item list with icons and working effects, and nothing in the game gives or sells them.
+- **So do all four Pokémon.** Sprites, cries, learnsets, Pokédex entries, followers and abilities are all switched on.
+- **It gives the terraces an ending.** Today they earn rice at ¥40 a bundle and nothing more.
+
+## Carmine
+
+From Mossui Town in Kitakami. Proud, brusque and quick to be annoyed, and far kinder than she lets on. She talks about her little brother Kieran when she forgets not to. She's a Trainer, she has money
+from home, and she has never pounded mochi for a living in her life, so she's terrible at being a stallholder for about a week.
+
+**What she hides until the player is Champion.** Pecharunt had the whole of Mossui Town eating its mochi and dancing to its tune, her included. It was beaten and got away, and she's furious about it. She
+followed the purple mochi from port to port as far as Tosa, lost the trail, and then saw paddies on a hillside that looked like home. If it was going to settle anywhere, it would be here.
+
+**She isn't a ninth neighbour.** She has no hearts, gifts or orders. The bytes that record who has been chatted to, given a gift and had a treat today hold eight people and are full, and the rockfall needs
+everybody at four hearts, so a ninth would shut the path on old saves. She's a stallholder with a story.
+
+### What she tells the player before part 2
+
+One tale a market, in order, then they repeat. Each is a clue, and none of them says so.
+
+| Tale | What it's really about |
+|---|---|
+| The Loyal Three's statues at home: "Heroes. There's a shrine and everything." A pause. "It's complicated." | The three aren't the good ones |
+| An old couple and a Pokémon that only wanted to bring them presents | Pecharunt |
+| Why you never accept mochi from someone you don't know | The mochi that make people dance |
+| A dance everybody in Mossui knows, that nobody remembers learning | It had all of them, and her |
+| "Does your spring always run that clear?" | She's checking the Aquifer |
+
+## Part 1: how it plays out
+
+| Step | Starts when | What happens |
+|---|---|---|
+| 1. The visitor | The first strip of rice has been cut, and the player next walks on to the terraces | Carmine is standing at the foot of the hill, looking up. She's rude about the walls and moved by the rice, in that order, and asks who sells the mochi. Nobody does. She decides to |
+| 2. The stall | The next market day, Wednesday or Saturday, 6:00 to 20:00 | Her stall is up on the east side of the lane. She explains the swap, and gives one mochi free so that the player sees what they do |
+| 3. The routine | Every market day after that | The player brings rice, picks mochi, and hears the next tale. The batch grows with each terrace |
+| On other days | Always | She's on the grass at the foot of the terraces, where she watches the water and says something short |
+
+A save that has already cut rice sees her after its next cut.
+
+### The stall
+
+- **Where:** the east side of the lane, blocks (34–36, 13–16), with her at (35, 15). It's open grass today. On a busy market day the town never has more than 13 characters near the player, and a stall here
+  leaves that at 13, which is 15 of the game's 16 with the player and their follower. South of the lower road it would be 16, with nothing to spare.
+- **On other days** the packed-up stall that the others use goes there (`setmetatile`, `data/maps/PinestampTown/scripts.pory:439`).
+- **She isn't part of the market.** She's outside Tycoon Lee's grip, the glut, stakes, the Co-op and the stamp card, and she won't buy anything else. She has an opinion about Grand Table if it's still there.
+- **The harvest festival (phase 7):** she's there if she has been met, with a line of her own. Her stall stays where it is, so the festival has nothing to move.
+
+### The boon: rice for mochi
+
+**4 rice makes 1 mochi, of whichever stat the player picks.** No money changes hands. She makes 3 for each terrace rebuilt, every market.
+
+| Mochi | Adds 10 EVs to | | Mochi | Adds 10 EVs to |
+|---|---|---|---|---|
+| Health | HP | | Genius | Sp. Attack |
+| Muscle | Attack | | Clever | Sp. Defence |
+| Resist | Defence | | Swift | Speed |
+
+**Fresh-Start Mochi** clears all of a Pokémon's EVs. She sells it for ¥300, as many as the player likes.
+
+| Terraces | Mochi a market | Rice | Rice's price at the greengrocer | Those mochi as vitamins | Markets to fully train one Pokémon |
+|---|---|---|---|---|---|
+| 1 | 3 | 12 | ¥480 | ¥30,000 | 17 |
+| 2 | 6 | 24 | ¥960 | ¥60,000 | 9 |
+| 3 | 9 | 36 | ¥1,440 | ¥90,000 | 6 |
+| 4 | **12** | 48 | ¥1,920 | ¥120,000 | **5** |
+
+A Pokémon holds 510 EVs, so 51 mochi train one completely. The only other things in the game that raise EVs on demand are vitamins at the Battle Frontier, at ¥10,000 each or for points: ¥510,000 for the
+same Pokémon.
+
+**Why it's serious, and why it doesn't break anything:**
+
+- It can't be turned back into money. A mochi sells for ¥125, and the rice in it for ¥160, so the farm's balance stays as it is.
+- It pays off at every terrace, not just the first. The last three cost ¥12,000 in all.
+- Four terraces cut 128 rice every 16 in-game hours, so 48 a market leaves plenty for dumplings, flour and orders.
+- The batch is the limit, so it can't be emptied in one visit. A batch that isn't collected is lost, like a missed market.
+- Without the barn the store holds 30 rice, which is 7 mochi. She says so when she could have made more: one more reason to build it.
+
+**The options that weren't picked:** mochi for ¥500 each in any number (a full set for ¥25,500 in one visit, after which the terraces don't matter), and Carmine buying rice at ¥120 (about ¥5,800 a market
+more, on a farm that already earns plenty).
+
+## Part 2: how it plays out
+
+**It needs both** the Champion's title and all four terraces. The stairs to the Aquifer run up through the terraces, and each ruined one blocks them. A Champion with work left is told so by Carmine.
+
+| Step | Starts when | What happens |
+|---|---|---|
+| 1. The purple mochi | Champion, and the player speaks to Carmine, in town or on the terraces | There's a purple mochi on her counter that she didn't make. She tells the truth. If the stairs are clear she sends the player up; if not, she says how many terraces are in the way |
+| 2. The Aquifer | The player climbs past the top terrace, (24–25, 9) | Pecharunt is on the landing with the three in the channel either side. They see the player. The three scatter, and Pecharunt slips backwards through the fall |
+| 3. The hunt | Straight away | Okidogi, Munkidori and Fezandipiti roam Tosa, all at once |
+| 4. Back to the water | Any time | With any of the three missing from the party, something behind the fall looks past the player and stays put. The game says who's missing |
+| 5. The way out | All three are in the party, and the player faces the fall | The three step out into the channel and call. Pecharunt comes out of the fall, right in front of the player, and it's furious. Battle |
+| 6. Afterwards | Pecharunt is caught | Carmine says thank you, badly. Her stall stays for good |
+
+### At the Aquifer
+
+Everything happens on the existing `PinestampTerraces` map, at the foot of the rock. **There's no new map.**
+
+- **The landing** is (24–25, 6–7), at the head of the stairs. The fall behind it is (24–25, 3–5).
+- **The first scene** starts from two triggers on row 9, which is far enough down that all four are on the screen at once. Pecharunt is at (24, 6). The three stand in the shallow channel: Okidogi (22, 6),
+  Munkidori (27, 6), Fezandipiti (29, 6). Nobody can walk in the channel, but a script can put Pokémon there and move them.
+- **They leave** along the channel to the left and right, off the screen. Fezandipiti goes up over the rock.
+- **The finale** needs the player on the landing. Facing the fall already runs `PinestampTerraces_EventScript_Aquifer`, since it's the only rock the player can reach, so it only needs a new branch.
+  The landing only just holds the player, so the three stand in the channel again and Pecharunt fights from the foot of the fall, at (24, 5) or (25, 5).
+- **Characters:** Uncle Seng or nobody, two farmers, Carmine, four Pokémon, the player and a follower: 10 of 16.
+
+### The three on the run
+
+| | Level | Moves it will have | To tune |
+|---|---|---|---|
+| Okidogi | 60 | Counter, Poison Jab, Brutal Swing, Crunch | |
+| Munkidori | 60 | Poison Jab, Psychic, Sludge Wave, Nasty Plot | |
+| Fezandipiti | 60 | Tail Slap, Beat Up, Swagger, Flatter | Give it one of its own attacks |
+
+- **All three roam at once, each on its own.** They use the game's roamer rules: they change route whenever the player changes map, and run on their first turn unless something stops them.
+- **Damage sticks.** HP and status carry over from one meeting to the next. The code does that already.
+- **A little kinder than usual:** 1 in 2 to meet one on its route, not 1 in 4. Their catch rate is 3, so it's still a hunt.
+- **Finding them:** the scene marks all four as seen (`setseenmon`), so each one's Pokédex area page shows where it is now. Carmine passes on rumours too ("Something pink went over Route 305 this morning"), which are always true.
+- **Knocked out:** it's back the next in-game day with full HP. Today a roamer that's knocked out is gone for good, so this is new.
+- **Released or traded away before Pecharunt is caught:** if the player hasn't got it in their party, boxes or day care, speaking to Carmine sets it roaming again. After Pecharunt is caught this stops.
+- **Where they go:** 17 maps of Tosa, all with wild Pokémon. Routes 302 to 305 and 307 to 310, Galangal Forest, Moongrove Marsh, and the Tosa Reserves except the first one by Tosa Port. Not water, caves,
+  towns or Eon Island.
+
+**No existing Pokémon is affected.** Nothing in the game starts a roamer today. Latias and Latios are met on Eon Island through the voyages, not on the roads.
+
+### The party check
+
+`checkspecies` (`src/field_specials.c:4514`) looks for each of the three in the party. Being in a box doesn't count. Being fainted, traded, nicknamed or holding something makes no difference. None of them
+evolves or has other forms, so there's nothing else to trip over. A player with three free party places needs no special message: the game names whoever is missing.
+
+### Pecharunt
+
+- **Level 70,** the same as the voyage legendaries. The vanilla Champion tops out at 58.
+- **Poison/Ghost, Poison Puppeteer** (its target is confused when Pecharunt poisons it), which already works. It has one form, so there's nothing to choose.
+- **Moves:** Shadow Ball, Malignant Chain, Toxic and Nasty Plot, which is what it knows at that level. None of them can end the battle by accident.
+- **It's a normal legendary battle:** any Ball, catch rate 3, `MUS_RG_VS_LEGEND`.
+- **If it's knocked out, or the player runs or blacks out,** it goes back behind the fall and can be fought again the next in-game day. The three must be in the party again, but needn't be caught again.
+  **Only catching it ends the story.**
+
+## Sample dialogue
+
+**Carmine, at the foot of the terraces:**
+
+> "Who built this wall? …You did? Well. It's crooked."
+> "…It looks like home. Don't tell anyone I said that."
+> "So who sells the mochi? What do you mean, nobody? You've got all this rice, and you're putting it in *soup*?"
+> "Right. Fine. I'll do it. How hard can it be?"
+
+**At the stall, the first market:**
+
+> "Don't say anything. This is my second mortar."
+> "You bring the rice, I do the hitting. Four bundles to a mochi, and you pick what it's good for."
+
+**When the batch is gone:** "That's the lot. My arms have stopped working. Come back next market."
+
+**When there's another terrace to rebuild:** "If you want more, grow more. There's a terrace up there doing nothing."
+
+**The purple mochi:**
+
+> "I didn't make this one."
+> "I'm not here on holiday. I never was. Back home, something got the whole town eating out of its hand. Me as well. We *danced*. If you laugh, I'll hit you with the mortar."
+> "It's called Pecharunt. It got away, and I've been one port behind it ever since."
+> "That water goes into every bowl of rice in Pinestamp. I think it's noticed."
+
+**At the Aquifer, first time:** "The four of them were eating mochi. They've stopped."
+
+**Afterwards:**
+
+> "Three of them, off in three directions. Typical. They only ever work together when there's food."
+> "It's behind the water, isn't it? It won't come out for me, and it won't come out for you. But it's never once managed without those three."
+
+**Facing the fall, with one missing:** "Something behind the water looks past you, at your team. It stays where it is.\pIt's looking for Munkidori."
+
+**Facing the fall, with all three:** "Okidogi, Munkidori and Fezandipiti step up to the water.\pSomething small and round, and very cross, comes out to meet them."
+
+**Once it's caught:**
+
+> "…Good. That's that, then."
+> "Kieran's going to want to hear about it. He'll want to hear about *you*, which is worse."
+> "I could go home now. I've got an order for Saturday, though, so."
+
+## Opening the League
+
+Part 2 needs the Champion's title, and **nobody can win it today.** The League town is built, with its station, Centre, Mart and houses, and it can be reached from Challenger's Gate through the trail. But
+there's no League building, and no door leads to the rooms behind it. The owner has said to open it.
+
+What it takes:
+
+1. **The building** in the League town, with a door. The old Ever Grande League front is in the game (`gTileset_EverGrande`) to lift or redraw. The town uses the Tosa Port tileset, which is full, but only
+   58 of its 512 tiles. So the town gets its own tileset with those and the building, as Juran City did. The map touches no other, so there's no seam.
+2. **The way in and out.** The lobby's doors (`EverGrandeCity_PokemonLeague_1F`, (9–10, 11)) lead back to themselves. Point them at the town.
+3. **All eight badges.** The lobby's guards only ask for the sixth (`FLAG_BADGE06_GET`, `data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory:58`). Ask for all eight.
+4. **Where a beaten challenger wakes up.** The lobby sets a place that doesn't exist (`include/constants/heal_location_aliases.h:6`), which does nothing. Use `HEAL_LOCATION_POKEMON_LEAGUE`, the town's Centre.
+5. **Check the rest from end to end.** The rooms are already joined up, from Sidney to the Hall of Fame. The Hall of Fame sets `FLAG_SYS_GAME_CLEAR`, and wakes the player in Tosa Port.
+
+**For now the five inside stay as they are:** Sidney (Lv 46 and up), Phoebe, Glacia, Drake and Wallace (Lv 57 to 58). The town already talks about **Siya, Fue, Stern and Mawray**. Giving them and the
+Champion teams, sprites and words is a plan of its own, and nothing here has to change when it happens: part 2 only looks at the flag.
+
+**The flag** is `FLAG_SYS_GAME_CLEAR`, which the voyages and the Orchard Avenue nursery also use. The debug menu can switch it on (Flags & Vars, “Toggle Game clear”), so part 2 can be built and tested
+before the League opens.
+
+## How the roamers are built
+
+The game has room for one roamer, in the middle of the main save (`ROAMER_COUNT`, `include/constants/global.h:110`; `include/global.h:1336`). Making that three would shift everything after it and break old saves.
+
+- **Leave that one alone** and keep three more with the farm's save. One function in `src/roamer.c` hands back the right one, and the loops count to four. Three places read the save directly
+  and have to use it: the repel checks in `src/wild_encounter.c:765` and `:816`, and the Pokédex's area page in `src/pokedex_area_screen.c:379`.
+- **The map group.** `ROAMER_MAP_GROUP` is 0, and the list of routes is Hoenn's. Tosa's are in group 8. As it stands a roamer could never be met, and its area page would look up a map that isn't there.
+- **The routes** need a new table. Each row is a map and where it can go next. Two rules come from the code: at least three different maps in a row, and at least two different starting maps.
+
+| On | Can go to |
+|---|---|
+| Route 302 | 303, 307, North Reserve |
+| Route 303 | 302, 304, 307 |
+| Route 304 | 303, 305, Galangal Forest |
+| Route 305 | 304, Galangal Forest, East Reserve |
+| Route 307 | 302, 303, 308 |
+| Route 308 | 307, 309, 310 |
+| Route 309 | 308, East Reserve, East Reserve 2 |
+| Route 310 | 309, East Reserve 2, East Reserve 3 |
+| Galangal Forest | 303, 304, 305 |
+| Moongrove Marsh | South Reserve 3, South Reserve 4 |
+| North Reserve | 302, South Reserve 2, South Reserve 3 |
+| South Reserve 2 | North Reserve, South Reserve 3 |
+| South Reserve 3 | North Reserve, South Reserve 2, South Reserve 4 |
+| South Reserve 4 | North Reserve, South Reserve 3, Moongrove Marsh |
+| East Reserve | 305, 309, East Reserve 2 |
+| East Reserve 2 | 309, 310, East Reserve, East Reserve 3 |
+| East Reserve 3 | 310, East Reserve 2 |
+
+  It follows the real roads. A copy of the movement rule was run over it for 300,000 moves: nothing got stuck, and every map was visited, from 1.6% of the time (the marsh) to 8.4% (East Reserve 2).
+
+- **Knocked out or caught?** Both clear `active`, but only one leaves HP at 0. So "not active and no HP, after the scene at the Aquifer" means it was knocked out. No new field is needed.
+- **The battle** plays the ordinary wild music today. These three should get `MUS_RG_VS_LEGEND`, as one line in `GetBattleBGM`.
+- **Where they are isn't saved,** but the game shuffles them when a save is loaded, so nothing needs doing.
+
+## What's saved
+
+Everything goes in one new struct at the **end of `struct Allotment`**, so old saves read it as "hasn't met her yet".
+
+| What | Bytes |
+|---|---|
+| The three roamers, 28 each | 84 |
+| How far the story has got (nothing, rice cut, met, told, seen, caught) | 1 |
+| Mochi made this market | 1 |
+| Tales told | 1 |
+| Pecharunt knocked out today, free mochi given, and room for six more | 1 |
+| **Total** | **88** |
+
+`SaveBlock3` has 796 bytes free of 1,624. The ranch wants about 192 later, so there's room for everything.
+
+- **Order matters.** Farm phase 7 may add to the same struct. Whichever is merged second goes after the other, and **nothing is ever put in the middle.**
+- **No permanent flags or vars.** The Pokémon and Carmine are shown and hidden with temporary flags worked out on the way in, as Uncle Seng is: `FLAG_TEMP_13` to `16` on the terraces, and two in town.
+- **No new items.** The spare item IDs stay spare.
+- **No new maps.** Map group 8 is full, and this doesn't need it.
+
+## What it needs from the farm's own files
+
+None of these is done, because another session is working on them. They're for whoever builds this, once phase 7 is merged.
+
+| File | Change |
+|---|---|
+| `include/global.h` | The new struct, at the end of `struct Allotment` |
+| `src/allotment.c`, `Allotment_CutPaddy` | Note the first cut |
+| `src/allotment.c`, `Allotment_NewDay` | A fresh batch after a market, beside `kitchenSold`; knocked-out Pokémon come back |
+| `src/data/allotment.h` | The rice for one mochi, and mochi per terrace |
+| `data/maps/PinestampTown` | Carmine and her stall at (34–36, 13–16), open and packed up |
+| `data/maps/PinestampTerraces` | Carmine, the four Pokémon, two triggers, and the new branch in the Aquifer's script |
+| `pinestamp_allotments.md` | Who Carmine is, and what rice is now worth |
+
+Carmine's own rules can live in a new `src/kitakami.c`, so the farm's file barely grows. **Phase 7 should leave (34–36, 13–17) in town empty.**
+
+## New art
+
+The owner picks everything from mockups first. Supplied art is used as it is.
+
+| Piece | Size | From |
+|---|---|---|
+| **Carmine, walking** | 16 × 32, 9 frames, one palette | The owner's base sprite **by misusin**, at true size 15 × 19 pixels with 15 colours or fewer, so it drops straight in. Changed to match the owner's reference: yellow headband, red under the hair, navy tracksuit, white and red shoes |
+| **Mochi stall** | 3 × 4 blocks, about 15 to 20 tiles | The market's own stall frame with mochi, a mortar and a Kitakami banner. The town's tileset has 64 tiles free |
+| **The League building** | To be picked, about 8 × 7 blocks | The Ever Grande League front, in the League town's colours |
+| Carmine in battle | 64 × 64 | **Only if she ever battles.** Not in this plan |
+
+The Pokémon need nothing: all four have walking sprites already.
+
+**Credit misusin** in `CREDITS.md` and beside the sprite's source, in the same commit that adds the sprite. Both reference images are kept with the session's notes, in `carmine_refs`.
+
+## Build phases
+
+| # | Phase | Size | Waits for | Done when |
+|---|---|---|---|---|
+| K1 | **The League opens:** building, doors, eight badges, where you wake up | M | Nothing. It touches no farm files, so it can go alongside farm phase 7 | A player with eight badges can walk from Challenger's Gate to the Hall of Fame and is Champion. One with seven is turned away |
+| K2 | **Carmine and the stall:** her sprite, the scene, the swap, the tales | M | Farm phase 7 being merged | Rice becomes mochi, the batch follows the terraces and resets at each market, and an old save loads with the farm as it was |
+| K3 | **The three on the run:** the roamer changes, Tosa's routes, coming back when knocked out | M | K2, for the save's order | All three can be met, weakened, lost, found and caught, and none can be lost for good |
+| K4 | **The Aquifer:** the purple mochi, both scenes, the party check, Pecharunt | M | K3 | It plays from the Hall of Fame to catching Pecharunt, and knocking it out or running never ends it |
+
+**In the farm's order:** phase 7, then K2 to K4, then the ranch. K1 can be built now.
+
+**How each is tested,** in the emulator on a copy of the game:
+
+- **K1:** walk the whole way with a strong party from the debug menu, then again with seven badges.
+- **K2:** a save from before the change; one, two and four terraces; a full bag; too little rice; two markets running; the crowd counted at the stall at noon on market day.
+- **K3:** each Pokémon brought to the player's route from the debug menu. Run, poison, knock out, catch, release. A new day after each. Saving and loading in between. Every row of the table walked by a
+  program thousands of times, to show that none gets stuck.
+- **K4:** every mix of the three in the party, in boxes and fainted. Faint, run, black out and catch. A full party and full boxes.
+- **New debug entries:** Carmine's next step, next batch, bring one of the three here, and Pecharunt back today.
+
+The owner play-tests the lot at the end.
+
+## Decided
+
+By the owner, 16 December 2026:
+
+1. The traveller is **Carmine**, from Pokémon Scarlet and Violet. Her walking sprite is based on misusin's, with credit.
+2. She swaps **rice for mochi**, 4 to 1, 3 a market for each terrace.
+3. She arrives after the **first rice harvest**.
+4. She's **secretly on Pecharunt's trail**, and tells the truth once the player is Champion.
+5. "The top of the falls" is the **Aquifer** above the rice terraces, at the foot of the rock. It isn't Kantu Falls.
+6. Part 2 needs **the Champion's title and all four terraces.**
+7. **Open the League** with Hoenn's five still inside. Tosa's own four and Champion come later.
+
+Drafts to tune: levels, moves, 1 in 2 to meet one, mochi a terrace, the stall's exact place, and all the words.
+
+## Left for later
+
+- **Tosa's Elite Four and Champion.** Siya, Fue, Stern and Mawray have no teams or sprites, and the Champion has no name.
+- **Nobody gives the player Waterfall.** Surf and Dive can be had, but HM07 can't, so Kantu Peak can't be reached without the debug menu. This plan no longer needs it.
+- **Carmine as a Trainer.** A battle with her after Pecharunt would suit her. It needs a battle sprite and a team.
+- **Kieran,** who'd want to see for himself.
