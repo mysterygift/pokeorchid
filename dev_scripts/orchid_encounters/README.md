@@ -57,6 +57,7 @@ that appear in one table and not the other.
 | ChanguCity | Changu waterfront | surf 40 | surf, fish (kept, no terrain yet) | Business-district waterfront; map has no water yet. | Wingull, Floatzel, Tentacool, Tentacool, Wailmer | Chinchou, Lanturn |
 | JuranCity | Juran marina | surf 34 | surf, fish (kept, no terrain yet) | Luxury marina: Luvdisc and gold-scaled show fish; map has no water yet. | Finizen, Pelipper, Finneon, Lumineon | Chinchou, Lanturn |
 | CorralCity | Corral beach + marina | surf 34 | surf, fish | Pokétopia beach reef near Marina's gym: Staryu, Corsola, Pyukumuku; Torpesquid. | Finizen, Pelipper, Luvdisc, Luvdisc | Chinchou, Lanturn, Corsola (Galar) |
+| PoketopiaCoastRoad | Pokétopia Gate - Corral City | 33-37 / surf 34 | land, surf, fish | Sea breeze and holidaymakers: seabirds and garden escapes in one patch of grass. | Pelipper, Floette, Emolga, Vivillon, Finizen, Tentacool | Noctowl, Persian, Volbeat, Illumise, Gloom, Chinchou |
 | PoketopiaGate | Pokétopia Gate shore | surf 34 | surf, fish | Resort-island ferry shore: Wishiwashi schools, a rare Lapras. | Finizen, Pelipper, Tentacool, Tentacool, Lumineon | Chinchou, Lanturn |
 | ChallengerGate | Challenger Gate lake | surf 42 | surf, fish (kept, no terrain yet) | Mountain lake below the League; map has no water yet. | Swanna, Goldeen, Goldeen, Milotic | Politoed, Poliwag, Barboach |
 | **Tiksi** | | | | | | |

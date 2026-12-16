@@ -121,9 +121,9 @@ CorralCity_EventScript_Npc3_Text_0:
 
 CorralCity_EventScript_Npc4_Text_0:
 # 28 "data/maps/CorralCity/scripts.pory"
-	.string "The Night Safari lodge is up past the\n"
-	.string "station. After dark, the Pokémon wake\l"
-	.string "up!$"
+	.string "The Night Safari is at Pokétopia Gate,\n"
+	.string "along the coast road. After dark, the\l"
+	.string "Pokémon wake up!$"
 
 CorralCity_EventScript_Npc5_Text_0:
 # 32 "data/maps/CorralCity/scripts.pory"
@@ -133,8 +133,8 @@ CorralCity_EventScript_Npc5_Text_0:
 CorralCity_EventScript_NightSafariSign_Text_0:
 # 36 "data/maps/CorralCity/scripts.pory"
 	.string "Pokétopia Night Safari\n"
-	.string "Trails open all day. The safari starts\l"
-	.string "after dark.$"
+	.string "Entrance at Pokétopia Gate. Follow the\l"
+	.string "coast road west.$"
 
 CorralCity_EventScript_UncleRaj_Text_0:
 # 44 "data/maps/CorralCity/scripts.pory"

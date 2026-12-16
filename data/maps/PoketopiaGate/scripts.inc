@@ -33,9 +33,9 @@ PoketopiaGate_EventScript_Npc3::
 	return
 
 
-PoketopiaGate_EventScript_BattleParkSign::
+PoketopiaGate_EventScript_NightSafariSign::
 # 24 "data/maps/PoketopiaGate/scripts.pory"
-	msgbox PoketopiaGate_EventScript_BattleParkSign_Text_0, MSGBOX_SIGN
+	msgbox PoketopiaGate_EventScript_NightSafariSign_Text_0, MSGBOX_SIGN
 	return
 
 
@@ -60,7 +60,8 @@ PoketopiaGate_EventScript_Npc3_Text_0:
 	.string "Tentacool wash up on this beach after\n"
 	.string "storms. Tread carefully.$"
 
-PoketopiaGate_EventScript_BattleParkSign_Text_0:
+PoketopiaGate_EventScript_NightSafariSign_Text_0:
 # 24 "data/maps/PoketopiaGate/scripts.pory"
-	.string "Tosa Battle Park Gate\n"
-	.string "“Five facilities. One ultimate trainer.”$"
+	.string "Pokétopia Night Safari\n"
+	.string "Trails open all day. The safari starts\l"
+	.string "after dark.$"

@@ -81,15 +81,15 @@ BattleFrontier_ReceptionGate_EventScript_FirstVisit_Text_0:
 
 BattleFrontier_ReceptionGate_EventScript_Attendant_Text_0:
 # 28 "data/maps/BattleFrontier_ReceptionGate/scripts.pory"
-	.string "Every facility on Pokétopia is through\n"
-	.string "that door. Show your Pokétopia Pass at\l"
-	.string "any counter.$"
+	.string "All six attractions are through that\n"
+	.string "door. Show your Pokétopia Pass at any\l"
+	.string "counter.$"
 
 BattleFrontier_ReceptionGate_EventScript_GivePass_Text_0:
 # 35 "data/maps/BattleFrontier_ReceptionGate/scripts.pory"
 	.string "Here is your Pokétopia Pass. Every\n"
-	.string "facility will stamp it when you beat its\l"
-	.string "Brain.$"
+	.string "attraction will stamp it when you beat\l"
+	.string "its Brain.$"
 
 BattleFrontier_ReceptionGate_EventScript_GivePass_Text_1:
 # 37 "data/maps/BattleFrontier_ReceptionGate/scripts.pory"

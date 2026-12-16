@@ -1,4 +1,4 @@
-// Battle Park reception gate (placeholder): one attendant at the entrance hands over the Pokétopia
+// The gateway between the avenue (PoketopiaCoastRoad) and the Battle Park: one attendant at the entrance hands over the Pokétopia
 // Pass. The first time through, they stop the player at the door.
 
 mapscripts BattleFrontier_ReceptionGate_MapScripts {
@@ -25,14 +25,14 @@ script BattleFrontier_ReceptionGate_EventScript_Attendant {
     if (!flag(FLAG_SYS_FRONTIER_PASS)) {
         call(BattleFrontier_ReceptionGate_EventScript_GivePass)
     } else {
-        msgbox(format("Every facility on Pokétopia is through that door. Show your Pokétopia Pass at any counter."))
+        msgbox(format("All six attractions are through that door. Show your Pokétopia Pass at any counter."))
     }
     release
 }
 
 script BattleFrontier_ReceptionGate_EventScript_GivePass {
     setvar(VAR_HAS_ENTERED_BATTLE_FRONTIER, 1)
-    msgbox(format("Here is your Pokétopia Pass. Every facility will stamp it when you beat its Brain."))
+    msgbox(format("Here is your Pokétopia Pass. Every attraction will stamp it when you beat its Brain."))
     playfanfare(MUS_OBTAIN_ITEM)
     message(format("{PLAYER} received the Pokétopia Pass!"))
     waitfanfare

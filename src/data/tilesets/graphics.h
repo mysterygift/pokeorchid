@@ -944,6 +944,28 @@ const u16 gTilesetPalettes_TosaPort[][16] =
     INCGFX_U16("data/tilesets/secondary/tosa_port/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_PoketopiaCoast[] = INCGFX_U32("data/tilesets/secondary/poketopia_coast/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_PoketopiaCoast[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/poketopia_coast/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_JuranCity[] = INCGFX_U32("data/tilesets/secondary/juran_city/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_JuranCity[][16] =

@@ -13,7 +13,13 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": [
+    {
+      "map": "MAP_POKETOPIA_COAST_ROAD",
+      "offset": -8,
+      "direction": "left"
+    }
+  ],
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
@@ -168,8 +174,8 @@
       "x": 10,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_NIGHT_SAFARI_GATE",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_CORRAL_CITY_HOUSE4",
+      "dest_warp_id": "0"
     },
     {
       "x": 24,

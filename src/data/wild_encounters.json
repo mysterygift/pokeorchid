@@ -13287,6 +13287,314 @@
           }
         },
         {
+          "map": "MAP_POKETOPIA_COAST_ROAD",
+          "base_label": "gPoketopiaCoastRoad",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_FURRET"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_ROSELIA"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_FLOETTE"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_EMOLGA"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_VIVILLON"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_TOGETIC"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_COMFEY"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_FINIZEN"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_MANTINE"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 24,
+                "max_level": 32,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 24,
+                "max_level": 32,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 24,
+                "max_level": 32,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_TORPESQUID"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_POKETOPIA_COAST_ROAD",
+          "base_label": "gPoketopiaCoastRoad_Night",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_FURRET"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_ROSELIA"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_TROPIUS"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_VOLBEAT"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_ILLUMISE"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_GLOOM"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_TOGETIC"
+              },
+              {
+                "min_level": 34,
+                "max_level": 38,
+                "species": "SPECIES_COMFEY"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_MANTINE"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 15,
+                "max_level": 20,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 24,
+                "max_level": 32,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 24,
+                "max_level": 32,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 24,
+                "max_level": 32,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 34,
+                "max_level": 40,
+                "species": "SPECIES_TORPESQUID"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsMoneanChamber_FireRed",
           "land_mons": {

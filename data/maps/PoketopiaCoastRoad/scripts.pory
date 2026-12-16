@@ -1,0 +1,90 @@
+// The coast road from Pokétopia Gate to Corral City, and the avenue north to the Battle Park
+mapscripts PoketopiaCoastRoad_MapScripts {}
+
+script PoketopiaCoastRoad_EventScript_Sign {
+    msgbox(format("North: Tosa Battle Park\nWest: Pokétopia Gate\pEast: Corral City"), MSGBOX_SIGN)
+}
+
+script PoketopiaCoastRoad_EventScript_KimHock {
+    trainerbattle_single(TRAINER_KIM_HOCK, PoketopiaCoastRoad_Text_KimHockIntro, PoketopiaCoastRoad_Text_KimHockDefeat)
+    msgbox(PoketopiaCoastRoad_Text_KimHockPost, MSGBOX_AUTOCLOSE)
+}
+
+text PoketopiaCoastRoad_Text_KimHockIntro {
+    format("Two weeks' leave, and my Pokémon still want to battle every morning!")
+}
+
+text PoketopiaCoastRoad_Text_KimHockDefeat {
+    format("So much for a rest.")
+}
+
+text PoketopiaCoastRoad_Text_KimHockPost {
+    format("The train's quicker, but you don't get this breeze on the train.")
+}
+
+script PoketopiaCoastRoad_EventScript_Shalini {
+    trainerbattle_single(TRAINER_SHALINI, PoketopiaCoastRoad_Text_ShaliniIntro, PoketopiaCoastRoad_Text_ShaliniDefeat)
+    msgbox(PoketopiaCoastRoad_Text_ShaliniPost, MSGBOX_AUTOCLOSE)
+}
+
+text PoketopiaCoastRoad_Text_ShaliniIntro {
+    format("I'm warming up for the Battle Park. You'll do nicely.")
+}
+
+text PoketopiaCoastRoad_Text_ShaliniDefeat {
+    format("Oh! I'm not as warm as I thought.")
+}
+
+text PoketopiaCoastRoad_Text_ShaliniPost {
+    format("The Battle Park has six attractions. I've been thrown out of none of them, so far.")
+}
+
+script PoketopiaCoastRoad_EventScript_Irfan {
+    trainerbattle_single(TRAINER_IRFAN, PoketopiaCoastRoad_Text_IrfanIntro, PoketopiaCoastRoad_Text_IrfanDefeat)
+    msgbox(PoketopiaCoastRoad_Text_IrfanPost, MSGBOX_AUTOCLOSE)
+}
+
+text PoketopiaCoastRoad_Text_IrfanIntro {
+    format("This is my bit of beach! I marked it with a stick!")
+}
+
+text PoketopiaCoastRoad_Text_IrfanDefeat {
+    format("The sea took my stick.")
+}
+
+text PoketopiaCoastRoad_Text_IrfanPost {
+    format("You can share my bit of beach. It's bigger than I need.")
+}
+
+script PoketopiaCoastRoad_EventScript_MeiQi {
+    trainerbattle_single(TRAINER_MEI_QI, PoketopiaCoastRoad_Text_MeiQiIntro, PoketopiaCoastRoad_Text_MeiQiDefeat)
+    msgbox(PoketopiaCoastRoad_Text_MeiQiPost, MSGBOX_AUTOCLOSE)
+}
+
+text PoketopiaCoastRoad_Text_MeiQiIntro {
+    format("I swam here from Corral City. I'm not even tired!")
+}
+
+text PoketopiaCoastRoad_Text_MeiQiDefeat {
+    format("All right. Now I'm tired.")
+}
+
+text PoketopiaCoastRoad_Text_MeiQiPost {
+    format("Marina says the sea tells you when to turn back. I never hear it.")
+}
+
+script PoketopiaCoastRoad_EventScript_TouristF {
+    msgbox(format("Is that the Battle Spire? I can see why they put it up there. You'd never miss it."), MSGBOX_NPC)
+}
+
+script PoketopiaCoastRoad_EventScript_TouristM {
+    msgbox(format("We only came for the beach. Now she wants to see the whole park."), MSGBOX_NPC)
+}
+
+script PoketopiaCoastRoad_EventScript_Walker {
+    msgbox(format("I walk the avenue every morning. Down is easy. It's the steps back up that keep me young."), MSGBOX_NPC)
+}
+
+script PoketopiaCoastRoad_EventScript_Lass {
+    msgbox(format("Corral City's beach is lovely, but this end is quieter."), MSGBOX_NPC)
+}

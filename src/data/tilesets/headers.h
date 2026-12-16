@@ -480,6 +480,19 @@ const struct Tileset gTileset_TosaPort =
     .callback = InitTilesetAnim_Slateport,
 };
 
+// Pokétopia Gate and the coast road: gTileset_TosaPort's pieces that the Gate and Corral City use, at the same ids and tile slots, with the
+// Safari Zone building and beach parasols in place of the harbour; see dev_scripts/battle_resort/install_coast.py. None of it is animated
+const struct Tileset gTileset_PoketopiaCoast =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PoketopiaCoast,
+    .palettes = gTilesetPalettes_PoketopiaCoast,
+    .metatiles = gMetatiles_PoketopiaCoast,
+    .metatileAttributes = gMetatileAttributes_PoketopiaCoast,
+    .callback = NULL,
+};
+
 // Juran City: gTileset_TosaPort's pieces that the town uses, at the same ids and tile slots, with the towers, the flats and the casino
 // in place of the rest; see dev_scripts/juran_city/install.py. None of it is animated
 const struct Tileset gTileset_JuranCity =

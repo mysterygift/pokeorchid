@@ -15,7 +15,8 @@ Every facility lobby's exit, the Pokémon Center's exit and the reception gate's
 at the park. The Night Safari gate returns to whichever door the player came in by (Corral City or the
 park): see NightSafari_RememberEntrance and night_safari.py.
 
-Re-runnable. usage: python3 dev_scripts/battle_facilities/poketopia_park.py
+Since battle_resort/install_coast.py (16 December 2026) the Night Safari lodge is gone and the gatehouse leads to the avenue:
+running this again would undo that. usage: python3 dev_scripts/battle_facilities/poketopia_park.py
 """
 import json
 import os

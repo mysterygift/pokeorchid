@@ -25,7 +25,7 @@ script CorralCity_EventScript_Npc3 {
 }
 
 script CorralCity_EventScript_Npc4 {
-    msgbox(format("The Night Safari lodge is up past the station. After dark, the Pokémon wake up!"), MSGBOX_NPC)
+    msgbox(format("The Night Safari is at Pokétopia Gate, along the coast road. After dark, the Pokémon wake up!"), MSGBOX_NPC)
 }
 
 script CorralCity_EventScript_Npc5 {
@@ -33,7 +33,7 @@ script CorralCity_EventScript_Npc5 {
 }
 
 script CorralCity_EventScript_NightSafariSign {
-    msgbox(format("Pokétopia Night Safari\nTrails open all day. The safari starts after dark."), MSGBOX_SIGN)
+    msgbox(format("Pokétopia Night Safari\nEntrance at Pokétopia Gate. Follow the coast road west."), MSGBOX_SIGN)
 }
 
 // Gives HM Dive, which Marina's Gym can't be played without. The fifth Badge lets you use it (src/field_move.c).

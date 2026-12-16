@@ -483,7 +483,7 @@ def export_geometry():
 
 
 # ---------------------------------------------------------------- text tables (pass_art FACILITIES / PLACES)
-MARKET_DESC = "Held off the island,\nat the food market\nin Bura City."
+MARKET_DESC = "Battle at the stalls\nand keep the hungry\ncustomers happy."
 
 
 def cstr(t):

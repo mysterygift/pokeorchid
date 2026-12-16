@@ -1,0 +1,230 @@
+# Battle Resort and joining up Pokétopia
+
+A plan (started 16 December 2026). Phase B1 is built: the coast road, the avenue and its gateway, and the Night Safari's entrance. The rest isn't. It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
+The story behind it is in `pinestamp_tycoon.md`, under "For later: Tycoon Pak and Tycoon Choi".
+
+Mockups: `dev_scripts/battle_resort/mockups/`. The resort and the boardwalk are the `r2_` files, drawn by `layouts.py` and `houses.py`. The island and the avenue are the `r3_` files, drawn by `bigisland.py`. They change nothing in the game.
+
+## Decided already (the owner)
+
+- The **Battle Park opens after Tiksi**. Its entrance stays open for testing until the Mt. Drake scene is built.
+- **Battle Resort** is a small resort near the Battle Park, with **Villa de Pula** in it.
+- The player gets the villa's keys by beating **Pak**, which ends the game's story. He hides in the villa itself, and the player has to **fight through his guards** to reach him.
+- Moving in attracts people, who set up a **ribbon syndicate** and **Pokémon contests**.
+- The **Battle Park is part of the same, much bigger island**, reached up an avenue. One standard gatehouse stands at the top of it, so the two maps' tilesets never meet.
+- The **Battle Park should feel like a theme park**, and each facility is called an **"Attraction"**. The layout in `r3_3_theme_park.png`, with its buildings, is approved.
+- The **Night Safari** is entered from **Pokétopia Gate**, through the Safari Zone building in the Lilycove tileset.
+- The resort is an **islet of its own**, reached by a **boardwalk route** from **Corral City**, full of trainers and holidaymakers.
+- **Layout B, the cove:** the villa alone on its headland, the town stepping up in terraces across the water.
+- **Villa de Pula** stands on its own hill, with a **pool**, and looks modern and sleek.
+- **Two house designs** (white and grey) do for the whole town. The villa has an exterior of its own, and the ribbon syndicate uses the **Battle Palace's** building.
+- The resort has a **tileset of its own**. Buildings may share pieces, and existing tiles come first.
+
+- The **Battle Market** stays in the park, and the Pokétopia Pass says so.
+- A **Ferris wheel** comes after the park is built, mockups first.
+- **Pak's guards** are as planned below: eight, in seven battles.
+
+Everything else below is a suggestion.
+
+## The island today
+
+This is how it was before phase B1.
+
+**You couldn't walk between any two places.** No map on the island connects to another, except the Night Safari's own trails.
+
+| Place | Size | How you get in | What it's missing |
+|---|---|---|---|
+| **Pokétopia Gate** | 32 x 30 | Train from Juran City | Its road runs off the east edge and stops. Nothing to do but pass through |
+| **Corral City** | 44 x 42 | Train from the Gate | Its road runs off the west edge and stops. The marina people talk about isn't drawn. The south third is bare grass |
+| **Battle Park** | 56 x 44 | Through the lodge at the Gate | A plain paved square with doors round it. Nobody to battle or talk to apart from three people |
+| **Night Safari** | 5 trails and a rest house | Lodges in Corral City and the Battle Park | Nothing. But a player can walk in from Corral City and out into the Battle Park |
+
+The two loose ends of road look as if they were meant to meet.
+
+### Faults found on the way
+
+Found by reading the maps and scripts. Phase B1 fixed 2 to 5; 1 waits for the resort's Exchange Corner.
+
+1. **Battle Points can't be spent.** The facilities hand them out, but the prize counters and the move tutors who take them are in the old Battle Frontier, which nothing leads to any more.
+2. **Teleport can land you in the old Battle Frontier.** The Battle Park's Pokémon Centre still sets its return point on the old map outside. Blacking out is fine, because that puts you inside the Centre.
+3. **The Night Safari is a back door.** Once the Battle Park's entrance is shut until after Tiksi, a player could still get in from Corral City through the safari lodge. Both doors need the same check.
+4. **The sign at the Gate says "Five facilities".** The park has six: Factory, Spire, Dungeon, Club, Market and Garden. It becomes "Six attractions".
+5. **The Pokétopia Pass says the Battle Market is in Bura City,** but the park has a door to it. One of them has to change.
+
+## Joining it up
+
+See `r3_1_big_island.png`. The Gate, the Battle Park, Corral City and the resort become one walk. The only door is the gateway at the top of the avenue.
+
+1. **Coast road**, from the Gate to Corral City.
+2. **The avenue**, north from the coast road into the Battle Park.
+3. **Boardwalk**, from Corral City's beach to the resort.
+
+### The coast road and the avenue
+
+Built: `PoketopiaCoastRoad`, 40 x 50 tiles, installed by `dev_scripts/battle_resort/install_coast.py` and drawn in `installed_PoketopiaCoastRoad.png`. The mockup, `r3_2_avenue.png`, shows the open front it had before the gateway.
+
+- **The coast road** steps once on the way across, because the two towns' beaches are at different heights. It has a patch of grass (Lv 33 to 37), and four trainers: a Pokéfan, a Beauty, a Tuber and a Swimmer, Lv 33 to 36.
+- **The avenue** is five tiles wide and lined with trees. It climbs a flight of steps through a low cliff, so the Battle Park stands above the towns.
+- **The gateway** is the same gatehouse the other routes use, inside and out. It stands at the top of the avenue and leads into the park.
+- **The little house inside the park** is the other end of it, until the park is redrawn.
+- **The attendant who gives out the Pokétopia Pass** stands at the gateway's counter. They can keep people out until after Tiksi.
+- **The trees round the edge are only a border.** They make the island look big on the mockup, but there's no new land to explore in them.
+- **The coast road is open from the start.** Corral City is already one train stop away, so walking there skips nothing. Levels should sit with Corral City's: the wild Pokémon in its water are Lv 34 to 40.
+- **Corral City's marina** is still talked about and still not drawn. The boardwalk takes over its job, so it can be a small jetty or a changed line of dialogue.
+
+- **The name that comes up** as you walk on is "Pokétopia Gate". A name of its own would need a place on the region map.
+
+### The Battle Park as a theme park
+
+See `r3_3_theme_park.png`. 64 x 76 tiles, in place of today's 56 x 44. Every piece of it is already in the game. Most come from the old Battle Frontier maps, which nothing leads to any more.
+
+The gateway's back wall goes at the bottom, and you come in under an arch, walk up a **main street** of stalls, and reach the **hub**, a chequered plaza with the Spire standing over it like a castle.
+
+| Attraction | Building | Where |
+|---|---|---|
+| **Battle Spire** | The tower, as now | At the end of the main street |
+| **Battle Club** | The old Battle Dome, as a concert hall | Top left |
+| **Battle Dungeon** | The old Battle Pike: you walk into a giant Seviper's mouth | Top right |
+| **Battle Factory** | The old golden Battle Factory | Left |
+| **Battle Garden** | The Japanese hall, with hedges and flowers round it. The Battle Club uses it now | Right |
+| **Battle Market** | A big top with food stalls and parasol tables | Bottom right |
+
+- **Main street:** game booths, sweet stalls, flowerbeds, flags, a balloon seller, and Pokémon to have your photo taken with.
+- **The Pokémon Centre** is the park's first aid post.
+- **The pyramid isn't used.** The palace isn't used either, so the ribbon syndicate has it to itself.
+- **What people say:** "facility" becomes "attraction" on the Gate's sign, and for the attendant, the park's guide and the signs outside. "Pick a door" becomes "pick a ride".
+- **A ride that moves,** such as a Ferris wheel, would have to be drawn from scratch. It isn't in the mockup.
+
+### The Night Safari
+
+Built. The Safari Zone building stands in Pokétopia Gate where the Battle Park's lodge is now, on the same path.
+
+- **It's the only way in.** The lodges in Corral City and the Battle Park are gone. Corral City's house is now somebody's home, `CorralCity_House4`.
+- **The inside and the trails don't change,** except that the way out always leads to the Gate.
+
+### The boardwalk
+
+See `r2_4_boardwalk.png`. 58 x 58 tiles, over open sea.
+
+- **Two ways round.** From the snack stalls you can take the short way north, or the long way round a lagoon. They meet at the big deck.
+- **Trainers and holidaymakers are mixed.** The mockup has 18 trainers, 6 of them in the water, and 14 people who only talk.
+- **Off to the side:** a sandbar, a fishing pier and boat moorings, for items and a fishing spot.
+- **Corral City grows a little:** its beach carries on for 8 tiles into the route, then the decking starts.
+- **When it opens:** with the resort, after Tiksi. Until then the decking is "being mended" where it leaves the beach.
+
+## Battle Resort
+
+See `r2_2_layout_b.png`, and `r2_3_quiet_to_full.png` for the day the player gets the keys beside the finished town. 66 x 64 tiles. The boardwalk arrives at the bottom.
+
+| Level | Building | Before Pak is beaten | Afterwards |
+|---|---|---|---|
+| **Beach** | Café | Open. One battle a day with a guest | The same |
+| **First terrace** | Exchange Corner | Open. Battle Points buy prizes and moves, which fixes fault 1 | Grander furniture for Battle Points |
+| | House | Shut up | Furniture dealer |
+| | Holiday house | Somebody to talk to | The same |
+| **Second terrace** | Inn | Open. Bills and gossip that lead to Pak | Guests who come to see the villa |
+| | Holiday house | Somebody to talk to | The same |
+| | The old palace | Shut up | Ribbon syndicate |
+| **Top terrace** | House | Shut up | Contest hall |
+| **The headland** | Villa de Pula and its pool | Guarded: "The owner isn't receiving visitors" | The player's |
+
+- **The villa is in sight from the start.** You reach it last, over a small bridge and up its own steps, past a raked gravel garden.
+- **When it opens:** with the Battle Park, after Tiksi.
+- **Pak's trail:** the Battle Park's bills are sent to the villa. The last battle, the keys and the villa are all in one place. See "Getting to Pak".
+- **The lodge to the Battle Park is dropped.** It doesn't make sense on an islet.
+
+### Getting to Pak
+
+The guards are the owner's idea. The details are suggestions.
+
+| Where | Guards | |
+|---|---|---|
+| The little bridge | 1 | Turns everyone away until the bills lead the player here. Then it's the first battle |
+| The villa's steps | 1 | Can't be avoided |
+| The gravel garden | 1 | Walks up and down. Can be slipped past |
+| The poolside | 1 | Off duty on a lounger. Only fights if you talk to them |
+| The hall | 2 | A double battle in front of the inner doors |
+| The lounge | 1 | Stands among the dust sheets, and looks like one until you pass |
+| The bedroom | 1 | Beat them and the bed heals your team |
+| The trophy room | Pak | The last battle |
+
+- **Eight guards in seven battles,** five of which you have to fight.
+- **Beaten guards stay beaten,** so the player can walk back to town to heal and pick up where they left off.
+- **Who they are:** hired muscle, so Black Belts, Battle Girls and Ace Trainers. Those have sprites already.
+- **No new rooms.** It uses the villa's own four, so the player fights through the house they're about to own.
+- **Afterwards** the guards are out of work. One could stay on as the villa's doorkeeper, and others turn up round the town.
+
+### How it grows
+
+Each step waits for the player to leave and come back, so the change is seen on arrival.
+
+| Step | What brings it on | What changes |
+|---|---|---|
+| 1 | The keys | The villa opens. Dust sheets in every room |
+| 2 | One room furnished | First visitors, and the furniture dealer |
+| 3 | Two rooms, and a housewarming party | The ribbon syndicate. More people on the terraces |
+| 4 | Every room | The contest hall, yachts in the cove, a full beach |
+
+"Furnished" means at least eight pieces in a room, out of the sixteen it can hold.
+
+**The villa has four rooms:** a hall, a lounge, a bedroom, and a trophy room for ribbons and Battle Park symbols. Who comes to the party depends on who the player has helped: Pinestamp's farmers, the League, Shelly.
+
+## What it needs
+
+| | |
+|---|---|
+| **Maps** | Coast road with the avenue, boardwalk, resort, and inside: inn, café, Exchange Corner, two holiday houses, furniture dealer, syndicate, contest hall and the villa's four rooms. About 15, in a map group of their own |
+| **Tileset** | A new one for the resort, `gTileset_BattleResort`. The count is below |
+| **At the edges** | Each map draws its neighbour with its own tiles, so only sea, sand and decking go near a join, and the decking keeps Tosa Port's tile numbers |
+| **Save** | Four of the 20 secret base slots, and a few flags. The save gets no bigger |
+| **Region map** | The square north-east of Corral City, if it's free when we build |
+| **New art still to draw** | The villa's rooms. Mockups first |
+
+### The Battle Park's tileset
+
+- A new one, `gTileset_BattlePark`. The pieces on the mockup come to **524 tiles, and there's room for 512**.
+- The approved layout keeps the Seviper, so two of the seven stall designs go to bring it under.
+- **Leave room for the Ferris wheel.** It comes after the park, so it has to be allowed for when this is packed.
+- Its seven palettes are enough only if a few small pieces (flags, balloons, the café tables and one stall) are matched to colours already there.
+- The gateway means nothing in the park has to match the avenue. It needs the back of the gatehouse, though, which isn't in the 524.
+
+### The Gate's tileset
+
+- The Safari Zone building needs 34 tiles and a palette of its own. Tosa Port's tileset has no palette free.
+- So the Gate and the coast road have `gTileset_PoketopiaCoast`: a copy of Tosa Port's, with the harbour pieces they don't use swapped for this building and the beach parasols. Pieces that show at a join keep their numbers, so Corral City still matches. It uses 167 of 496 tiles, and palettes 8 and 10 were the free ones.
+
+### The resort's tileset
+
+There is room for 512 tiles and 7 palettes.
+
+| | Tiles | Palettes |
+|---|---|---|
+| Two houses, the villa and the pool (new) | 294 | 3 |
+| Battle Palace | 37 | 1 |
+| Raked gravel, rocks and stepping stones (Victory Village) | 49 | 1 |
+| Lanterns (Tosa Reserve) | 8 | 1 |
+| Decking (Tosa Port) | 35 | Shared with every town |
+| Beach parasols, yacht and café tables (Slateport, Pinestamp) | 49 | 1, if the café tables and red trees are matched to the parasols' colours |
+| **Total** | **472** | **7** |
+
+- **It fits, with 40 tiles spare and no palette spare.** Nothing with new colours can be added later.
+- **The boardwalk needs a small set of its own**, with the decking, parasols and lanterns in the same places. Its two snack stalls are another 66 tiles, which would not fit in the resort's.
+- The red trees are the ordinary tree recoloured. They share its shape but may need up to about 12 tiles of their own.
+
+## Phases
+
+| | What | Waits for |
+|---|---|---|
+| **B1** | Coast road, the avenue and its gateway, the Safari Zone building at the Gate, the Teleport fault, the signs, the Pass | Built 16 December 2026 |
+| **B1b** | The Battle Park as a theme park | B1 |
+| **B2** | The resort's tileset, the boardwalk and the sleepy town: café, inn, Exchange Corner | B1 |
+| **P2** | The guards and Pak's last battle, in the villa. Needs its four rooms, under dust sheets (story in the tycoon plan) | B2, Choi's and Pak's earlier parts, Tiksi |
+| **V1** | Villa de Pula and steps 1 and 2 | P2 |
+| **V2** | Ribbon syndicate, step 3 | V1 |
+| **V3** | Contests, step 4. The biggest of them | V2 |
+
+The Battle Park's entrance gets its "not open yet" check with the Mt. Drake scene.
+
+## To decide
+
+Nothing for now.

@@ -413,6 +413,8 @@ gStdScripts_End::
 	.include "data/maps/SouthernIsland_Interior/scripts.inc"
 	.include "data/maps/BattleFrontier_OutsideEast/scripts.inc"
 	.include "data/maps/PoketopiaPark/scripts.inc"
+	.include "data/maps/PoketopiaCoastRoad/scripts.inc"
+	.include "data/maps/CorralCity_House4/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiPartnerRoom/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiCorridor/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiBattleRoom/scripts.inc"
