@@ -42,7 +42,7 @@ script Casino_EventScript_LiarsDice {
     lockall
     call(Casino_EventScript_NotYet)
     call(Casino_EventScript_CheckCoinCase)
-    msgbox(format("Liar's dice! Shake your cup, say what you like, and don't get caught. The last one in takes the pot. Are you in?"), MSGBOX_YESNO)
+    msgbox(format("Liar's dice! Shake your cup, say what you like, and don't get caught.\pThe last one in takes the pot. Ready?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         special(PlayLiarsDice)
     } else {
@@ -56,7 +56,7 @@ script Casino_EventScript_LuckyWheel {
     lockall
     call(Casino_EventScript_NotYet)
     call(Casino_EventScript_CheckCoinCase)
-    msgbox(format("The lucky wheel! Up to six times your coins on one spin, or a Voltorb and nothing at all. Will you try it?"), MSGBOX_YESNO)
+    msgbox(format("The lucky wheel! Up to six times your coins on one spin!\pOr a Voltorb, and nothing at all. Will you try it?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         special(PlayLuckyWheel)
     } else {
@@ -297,6 +297,8 @@ script Casino_EventScript_OldManScene {
         giveitem(ITEM_COIN_CASE)
         if (var(VAR_RESULT) == TRUE) { // with no room for it he'll be back next time
             setflag(FLAG_RECEIVED_COIN_CASE)
+        } else {
+            msgbox(format("No room for it? Bah! Not even a giveaway goes right today."))
         }
     } else {
         msgbox(format("You've got a coin case already? Then you'll be out here next. Hmph."))

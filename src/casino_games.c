@@ -7,6 +7,7 @@
 #include "field_screen_effect.h"
 #include "gpu_regs.h"
 #include "main.h"
+#include "m4a.h"
 #include "malloc.h"
 #include "menu.h"
 #include "menu_helpers.h"
@@ -907,9 +908,15 @@ static void CB2_Casino(void)
 
 static void Task_Quit(u8 taskId)
 {
-    // A jingle has to end by itself, or the casino's music never comes back
-    if (gPaletteFade.active || !IsFanfareTaskInactive())
+    if (gPaletteFade.active)
         return;
+    // Nobody should sit in the dark until a jingle ends. The casino's music is only paused under it, so let that go on
+    if (!IsFanfareTaskInactive())
+    {
+        m4aSongNumStop(MUS_SLOTS_WIN);
+        m4aSongNumStop(MUS_SLOTS_JACKPOT);
+        m4aMPlayContinue(&gMPlayInfo_BGM);
+    }
     SetVBlankCallback(NULL);
     DestroyTask(taskId);
     FreeAllWindowBuffers();
