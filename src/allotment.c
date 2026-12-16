@@ -2322,6 +2322,11 @@ void Allotment_CheckPaddy(void)
 {
     s16 x, y;
 
+    // The field only looks at the clock every couple of minutes. Catch up first, so that what's said and drawn is right, and
+    // so that a new strip doesn't lose the minutes from before it was planted
+    DoTimeBasedEvents();
+    Allotment_RedrawIfChanged();
+
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     gSpecialVar_0x8004 = Allotment_GetPaddyAt(x, y);
     gSpecialVar_Result = Allotment_GetPaddyStage(gSpecialVar_0x8004);
