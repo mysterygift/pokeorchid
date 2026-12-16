@@ -43,6 +43,8 @@ def raw():
 
 
 class Map:
+    PAL, START = PAL, (19, UP + 9)                           # the palace, and a cell in front of the station
+
     def __init__(self, look="ember", seed=7):
         self.old, self.src = raw(), {}
         m = C.M(UP + 2, [[b - k for b in C.prof(*h)] for h in HILLS for k in range(3)], [[GRASS] * W for _ in range(UP + 2)])

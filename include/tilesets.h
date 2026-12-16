@@ -68,6 +68,7 @@ extern const struct Tileset gTileset_SeaCottage;
 extern const struct Tileset gTileset_TrainerTower;
 extern const struct Tileset gTileset_TosaPort;
 extern const struct Tileset gTileset_JuranCity;
+extern const struct Tileset gTileset_VictoryVillage;
 extern const struct Tileset gTileset_TosaReserve;
 extern const struct Tileset gTileset_TosaReserveShrines;
 extern const struct Tileset gTileset_SenokoGym;

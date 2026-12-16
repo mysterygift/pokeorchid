@@ -75,15 +75,15 @@
       "x": 9,
       "y": 11,
       "elevation": 3,
-      "dest_map": "MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_POKEMON_LEAGUE",
+      "dest_warp_id": "8"
     },
     {
       "x": 10,
       "y": 11,
       "elevation": 3,
-      "dest_map": "MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_POKEMON_LEAGUE",
+      "dest_warp_id": "8"
     },
     {
       "x": 9,

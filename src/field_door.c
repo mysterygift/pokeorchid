@@ -779,6 +779,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_Slateport,
         .palettes = sDoorAnimPalettes_Slateport
     },
+    {
+        .metatileNum = METATILE_VictoryVillage_Door_PokemonLeague,
+        .tileset = &gTileset_VictoryVillage,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_PokemonLeague,
+        .palettes = sDoorAnimPalettes_PokemonLeague
+    },
     // Tosa Port uses a copy of Slateport (gTileset_TosaPort) with the same metatile IDs
     {
         .metatileNum = METATILE_Slateport_Door,

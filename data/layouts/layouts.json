@@ -6515,10 +6515,10 @@
     {
       "id": "LAYOUT_POKEMON_LEAGUE",
       "name": "PokemonLeague_Layout",
-      "width": 36,
-      "height": 34,
+      "width": 44,
+      "height": 110,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_VictoryVillage",
       "border_filepath": "data/layouts/PokemonLeague/border.bin",
       "blockdata_filepath": "data/layouts/PokemonLeague/map.bin",
       "layout_version": "emerald"

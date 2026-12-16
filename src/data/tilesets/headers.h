@@ -412,6 +412,19 @@ const struct Tileset gTileset_JuranCity =
     .callback = NULL,
 };
 
+// Victory Village, the League's town: gTileset_TosaPort's pieces that it uses, at the same ids and tile slots, with the League's palace, the gate
+// and Ever Grande's flowers, which keep their slots so that its animation runs; see dev_scripts/league_town/install.py
+const struct Tileset gTileset_VictoryVillage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VictoryVillage,
+    .palettes = gTilesetPalettes_VictoryVillage,
+    .metatiles = gMetatiles_VictoryVillage,
+    .metatileAttributes = gMetatileAttributes_VictoryVillage,
+    .callback = InitTilesetAnim_EverGrande,
+};
+
 // The Tosa Reserve maps: field nurse's tent (from Slateport), wooden viewpoint platform, and the gTileset_TosaPort
 // pieces visible across the Reserve's borders, at TosaPort's ids; see dev_scripts/tosa_reserve_tileset/build.py.
 const struct Tileset gTileset_TosaReserve =

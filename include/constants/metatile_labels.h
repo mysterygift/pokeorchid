@@ -1733,7 +1733,11 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// gTileset_VictoryVillage
+#define METATILE_VictoryVillage_Door_PokemonLeague           0x21D
+
 // gTileset_Pinestamp*: written by dev_scripts/pinestamp_tileset/install.py --labels
+
 #define METATILE_Pinestamp_Door_LogHouse                     0x21B
 #define METATILE_PinestampAllotments_Plot_Dry                0x220
 #define METATILE_PinestampAllotments_Plot_Wet                0x221
