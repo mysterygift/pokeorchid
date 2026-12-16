@@ -56,7 +56,11 @@
     "EverGrandeCity_Hall5",
     "EverGrandeCity_PokemonLeague_1F",
     "EverGrandeCity_HallOfFame",
-    "EverGrandeCity_PokemonLeague_2F"
+    "EverGrandeCity_PokemonLeague_2F",
+    "PokemonLeague_Summit",
+    "PokemonLeague_House3",
+    "PokemonLeague_House4",
+    "PokemonLeague_House5"
   ],
   "gMapGroup_IndoorDynamic": [
     "SecretBase_RedCave1",

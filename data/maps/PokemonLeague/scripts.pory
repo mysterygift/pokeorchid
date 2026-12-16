@@ -1,22 +1,171 @@
-mapscripts PokemonLeague_MapScripts {
+// Victory Village, at the foot of the Pokémon League. Everyone here talks in full sentences (the owner, 16 December 2026).
+mapscripts PokemonLeague_MapScripts {}
+
+script VictoryVillage_EventScript_Climber {
+    msgbox(format("You came all the way up Challenger's Trail on foot? Then you must be ready to face the Elite Four."), MSGBOX_NPC)
 }
 
-script PokemonLeague_EventScript_TownSign {
-    msgbox(format("Pokémon League\n“Only the strongest Trainers stand here.”"), MSGBOX_SIGN)
+script VictoryVillage_EventScript_EliteFourFan {
+    msgbox(format("Siya, Fue, Stern and Mawray are four of the strongest Trainers in Tosa. You have to beat them one after the other, without a rest at the Pokémon Centre."), MSGBOX_NPC)
 }
 
-script PokemonLeague_EventScript_Npc1 {
-    msgbox(format("You made it up Challenger's Trail? Then you're ready to face the Elite Four."), MSGBOX_NPC)
+script VictoryVillage_EventScript_SternFan {
+    msgbox(format("Captain Stern sailed the seas for thirty years before joining the Elite Four. The captain's Steel-type Pokémon are as tough as an anchor."), MSGBOX_NPC)
 }
 
-script PokemonLeague_EventScript_Npc2 {
-    msgbox(format("Siya, Fue, Stern and Mawray. Four of the strongest Trainers in Tosa, one after the other."), MSGBOX_NPC)
+script VictoryVillage_EventScript_StockUp {
+    msgbox(format("You should stock up at the Mart and rest at the Pokémon Centre before you climb the hill. Once the challenge begins, there is no turning back."), MSGBOX_NPC)
 }
 
-script PokemonLeague_EventScript_Npc3 {
-    msgbox(format("Captain Stern sailed the seas for thirty years before joining the Elite Four. His Steel Pokémon are as tough as an anchor."), MSGBOX_NPC)
+// The Ace Trainers on the practice court ask first; nobody here starts a battle by looking at you.
+
+script VictoryVillage_EventScript_AceWei {
+    lock
+    faceplayer
+    if (defeated(TRAINER_VICTORY_ACE_WEI)) {
+        msgbox(format("I've stopped shaking now. I only hope that my Pokémon have as well."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    msgbox(format("I'm going up the hill to challenge the League this afternoon, and my hands won't stop shaking.\pWould you fancy warming me up for my attempt?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("That's all right. I'll run through my battle plan once more."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_VICTORY_ACE_WEI, VictoryVillage_Text_AceWeiDefeat)
+    msgbox(format("Thank you, I needed that. It's better to make my mistakes down here than up there."), MSGBOX_DEFAULT)
+    release
+    end
 }
 
-script PokemonLeague_EventScript_Npc4 {
-    msgbox(format("Stock up at the Mart and rest at the Pokémon Centre. Once you're inside, there's no turning back."), MSGBOX_NPC)
+text VictoryVillage_Text_AceWeiDefeat {
+    format("That certainly woke me up!")
+}
+
+script VictoryVillage_EventScript_AcePriya {
+    lock
+    faceplayer
+    if (defeated(TRAINER_VICTORY_ACE_PRIYA)) {
+        msgbox(format("I'm going to rest my team at the Pokémon Centre, and then I'm going up."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    msgbox(format("I've lost to the Elite Four twice, and this will be my third attempt at the League.\pDo you fancy warming my team up before I go?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("I understand. You should save your strength if you're going up as well."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_VICTORY_ACE_PRIYA, VictoryVillage_Text_AcePriyaDefeat)
+    msgbox(format("That was exactly the sort of battle I was hoping for. I know what I need to change now."), MSGBOX_DEFAULT)
+    release
+    end
+}
+
+text VictoryVillage_Text_AcePriyaDefeat {
+    format("You would have beaten Siya with that!")
+}
+
+script VictoryVillage_EventScript_AceIdris {
+    lock
+    faceplayer
+    if (defeated(TRAINER_VICTORY_ACE_IDRIS)) {
+        msgbox(format("I'm going through the gate in a minute. I just want to enjoy the view first."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    msgbox(format("The gate is right there, and I've been looking at it for an hour.\pI think I'd feel braver after a good battle. Would you fancy warming me up for the League?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("I don't blame you. I'll look at the gate for a little while longer."), MSGBOX_DEFAULT)
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_VICTORY_ACE_IDRIS, VictoryVillage_Text_AceIdrisDefeat)
+    msgbox(format("If I can stay on my feet against you, then I can walk through that gate."), MSGBOX_DEFAULT)
+    release
+    end
+}
+
+text VictoryVillage_Text_AceIdrisDefeat {
+    format("I feel braver already, and I even lost!")
+}
+
+script VictoryVillage_EventScript_AceNadia {
+    msgbox(format("I made it as far as Captain Stern before I ran out of Full Restores. I'm buying twice as many this time."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_AceTomas {
+    msgbox(format("I'm not battling anybody today. I want my Pokémon to be fresh when we walk through the palace doors."), MSGBOX_NPC)
+}
+
+// Talent scouts: Pokétopia's Battle Park, and Leagues overseas
+
+script VictoryVillage_EventScript_ScoutFactory {
+    msgbox(format("I'm a talent scout for the Battle Factory on Pokétopia. We lend you the Pokémon, so I'm only interested in how you think.\pThe Trainer on the left thinks very quickly indeed."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_ScoutDungeon {
+    msgbox(format("I scout for the Battle Dungeon. It goes down thirty floors, and you can't see what's waiting for you on any of them.\pI'm looking for somebody who stays calm in the dark."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_ScoutSpire {
+    msgbox(format("Good day to you. I represent the Battle Spire at the Battle Park on Pokétopia.\pIt has a hundred floors, and the Spire Tycoon waits at the top. If you do well at the League, I do hope that you will think of us."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_ScoutClub {
+    msgbox(format("The Battle Club pays me to find Trainers with style. Winning helps, of course, but a crowd wants a show.\pYou have a certain something. I'll be watching how you get on."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_ScoutPaldea {
+    msgbox(format("I've flown in from the Paldea League. Our Champions are ranked by how they battle, not by how many battles they win.\pTosa's Trainers are tougher than I was told, so I'm writing everything down."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_ScoutGalar {
+    msgbox(format("I scout for the Galar League, where we battle in stadiums with fifty thousand people watching.\pThis court has two benches' worth of people and a hedge, and the battles are every bit as good."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_ScoutUnova {
+    msgbox(format("The Unova League sent me to look for new talent. I was only meant to stay for a week, and that was two months ago.\pThe breakfast at the inn is remarkable."), MSGBOX_NPC)
+}
+
+// Tourists and Poké Fans
+
+script VictoryVillage_EventScript_TouristGarden {
+    msgbox(format("The sages rake this garden every morning, and the whole summit as well. I've been watching the stones for so long that my tour left without me."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_TouristLost {
+    msgbox(format("I only wanted to photograph the palace roof. Nobody told me that I would have to climb a mountain to reach it!"), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_TouristInn {
+    msgbox(format("I'm staying at the inn. You can hear the Trainers practising their victory speeches through the walls."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_Cameraman {
+    msgbox(format("I film every challenger who walks through that gate. Most of them wave on the way up, and very few of them wave on the way down."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_PokeFanF {
+    msgbox(format("We took the first train this morning to get a good place by the court. My little one has been shouting for both sides at once."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_PokeFanM {
+    msgbox(format("I've got Fue's autograph on this fan, and I've got Mawray's on this cap. I only need Siya's and the captain's, and then I'll have them all!"), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_PokeFanChild {
+    msgbox(format("I'm going to be in the Elite Four when I'm bigger. I'm going to use only Pikachu, and nobody can stop me."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_PokeFanCourt {
+    msgbox(format("I come to the practice court every weekend. You can see tomorrow's Champion here today, and you don't even need a ticket."), MSGBOX_NPC)
+}
+
+script VictoryVillage_EventScript_SageSpirits {
+    msgbox(format("This little house is for the spirits who lived on the hill before the League was built. We keep the flame burning inside it day and night, and they let us stay."), MSGBOX_NPC)
 }

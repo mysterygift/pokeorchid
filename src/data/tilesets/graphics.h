@@ -822,6 +822,28 @@ const u16 gTilesetPalettes_JuranCity[][16] =
     INCGFX_U16("data/tilesets/secondary/juran_city/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_LeagueSummit[] = INCGFX_U32("data/tilesets/secondary/league_summit/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_LeagueSummit[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/league_summit/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_VictoryVillage[] = INCGFX_U32("data/tilesets/secondary/victory_village/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_VictoryVillage[][16] =

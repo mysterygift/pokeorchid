@@ -1,5 +1,6 @@
+// The scouts' lodge
 mapscripts PokemonLeague_House2_MapScripts {}
 
 script PokemonLeague_House2_EventScript_Npc1 {
-    msgbox(format("I've watched Challengers come and go for decades. The ones who care for their Pokémon always go furthest."), MSGBOX_NPC)
+    msgbox(format("This is the scouts' lodge. Talent scouts from Pokétopia and from Leagues all over the world meet here to compare their notes.\pI have watched challengers come and go for decades, and the ones who care for their Pokémon always go the furthest."), MSGBOX_NPC)
 }

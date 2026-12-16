@@ -23,14 +23,14 @@ EAVE = 132
 
 
 # ------------------------------------------------------------------ what every front shares
-def ridge(st, cx, y, n, z, h=8):
+def ridge(st, cx, y, n, z, h=8, bend=56, thick=4):
     """the porcelain ridge with its gold band: level in the middle, its ends sweeping up in steps that fall on the tile grid"""
     cap, band = C["cap"], C["band"]
     for x in range(cx - n - 8, cx + n + 8):
         X = abs(x + .5 - cx)
-        up = [0, 1, 2, 4, 6, 9, 12][max(0, int(X - 56) // 8)] if X > 56 else 0
+        up = [0, 1, 2, 4, 6, 9, 12][max(0, int(X - bend) // 8)] if X > bend else 0
         out, zt = X > n, z + h + up
-        for k in range(1 if out else 4):
+        for k in range(1 if out else thick):
             st.dot(x, y - k, zt, cap[0])
         for k in range(1, 3 if out else h + 1):
             q = cap[1] if k == 1 else band[0] if k < h - 1 else cap[2] if k == h - 1 else cap[3]
@@ -103,7 +103,7 @@ def roofs(st):
 
 def chains(st):
     """iron rain chains: cups a hand apart on a thin link, each lit on its left, down to the water"""
-    for x, y, top in ((8, -80, EAVE + 3), (W - 9, -80, EAVE + 3), (19, 4, EAVE + 2), (W - 20, 4, EAVE + 2)):
+    for x, y, top in ((8, -80, EAVE + 3), (W - 8, -80, EAVE + 3), (16, 0, EAVE + 2), (W - 16, 0, EAVE + 2)):
         pot(st, x, y)
         for z in range(13, top):
             k = (z - y) % 8

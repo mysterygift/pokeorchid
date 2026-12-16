@@ -1,0 +1,5 @@
+mapscripts PokemonLeague_House5_MapScripts {}
+
+script PokemonLeague_House5_EventScript_FormerElite {
+    msgbox(format("I swept the palace floors with Siya when we were both young sages. Siya could already hear the Ghost-type Pokémon, and I could only hear the broom.\pIf you go up there, please listen to them. They know more about the battle than you do."), MSGBOX_NPC)
+}

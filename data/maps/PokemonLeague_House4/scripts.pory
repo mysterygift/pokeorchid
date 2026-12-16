@@ -1,0 +1,9 @@
+mapscripts PokemonLeague_House4_MapScripts {}
+
+script PokemonLeague_House4_EventScript_Landlady {
+    msgbox(format("I take in visitors when the inn is full. I have met Trainers from Hoenn, Johto and Unova at this very table, and they all ask me the same thing.\pThey want to know whether the Elite Four are as strong as people say. I always tell them that they are stronger."), MSGBOX_NPC)
+}
+
+script PokemonLeague_House4_EventScript_Guest {
+    msgbox(format("I came here to watch a friend challenge the League. My friend went home on Tuesday, but I liked it so much that I stayed."), MSGBOX_NPC)
+}

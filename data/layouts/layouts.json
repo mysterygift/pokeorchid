@@ -6516,7 +6516,7 @@
       "id": "LAYOUT_POKEMON_LEAGUE",
       "name": "PokemonLeague_Layout",
       "width": 44,
-      "height": 110,
+      "height": 66,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_VictoryVillage",
       "border_filepath": "data/layouts/PokemonLeague/border.bin",
@@ -7998,6 +7998,17 @@
       "secondary_tileset": "gTileset_PinestampTerraces",
       "border_filepath": "data/layouts/PinestampTerraces_Rebuilt4/border.bin",
       "blockdata_filepath": "data/layouts/PinestampTerraces_Rebuilt4/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POKEMON_LEAGUE_SUMMIT",
+      "name": "PokemonLeague_Summit_Layout",
+      "width": 44,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_LeagueSummit",
+      "border_filepath": "data/layouts/PokemonLeague_Summit/border.bin",
+      "blockdata_filepath": "data/layouts/PokemonLeague_Summit/map.bin",
       "layout_version": "emerald"
     }
   ]

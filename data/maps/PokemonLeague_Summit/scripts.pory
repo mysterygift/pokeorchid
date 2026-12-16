@@ -1,0 +1,22 @@
+// The summit, in front of the Pokémon League. The sages look after the raked sand.
+mapscripts PokemonLeague_Summit_MapScripts {}
+
+script LeagueSummit_EventScript_SageRake {
+    msgbox(format("We rake the sand before dawn, and by noon the challengers have walked all over it. Then we rake it again.\pPlease do not worry about your footprints. They are the reason that we rake."), MSGBOX_NPC)
+}
+
+script LeagueSummit_EventScript_SageArcanine {
+    msgbox(format("These two Arcanine have guarded the palace for three hundred years. It is said that they only move for a Champion.\pI have never seen them move, but I do keep checking."), MSGBOX_NPC)
+}
+
+script LeagueSummit_EventScript_SageWater {
+    msgbox(format("When it rains, the water runs down these chains from the four corners of the roof, and the jars catch every drop.\pThe roof is very large, but the jars have never overflowed. A Trainer should be as patient as the jar."), MSGBOX_NPC)
+}
+
+script LeagueSummit_EventScript_SageGate {
+    msgbox(format("Siya was a sage here long before joining the Elite Four, and still sweeps the floors each morning.\pPlease walk slowly. You have already done the climbing."), MSGBOX_NPC)
+}
+
+script LeagueSummit_EventScript_SageStones {
+    msgbox(format("There are twelve stones in this garden, but you can never see all of them at once. The palace is always in the way.\pI find that to be true of most things."), MSGBOX_NPC)
+}

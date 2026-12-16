@@ -1421,7 +1421,7 @@
     },
     {
       "id": "MAPSEC_PKMN_LEAGUE",
-      "name": "Pokémon League",
+      "name": "Victory Village",
       "x": 23,
       "y": 4,
       "width": 1,
@@ -1576,6 +1576,14 @@
       "name": "Kantu Cave",
       "x": 15,
       "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LEAGUE_SUMMIT",
+      "name": "Pokémon League",
+      "x": 23,
+      "y": 4,
       "width": 1,
       "height": 1
     }

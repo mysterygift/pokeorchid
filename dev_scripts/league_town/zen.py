@@ -76,7 +76,7 @@ def field(tosa, cells, rocks, w, h):
                 X, Y = x + .5 - rx * 8, (y + .5 - ry * 8) * 1.35
                 d = math.hypot(X, Y) + (.9 if int(math.atan2(abs(Y), abs(X)) * 7) % 2 else 0)
                 if d < r:
-                    top.put(x, y, GR[2] if d > r - 1.2 and Y > 0 else GR[1] if d > r - 2.6 or (x * 3 + y * 5) % 11 == 0 else GR[0])
+                    top.put(x, y, GR[2] if d > r - 1.2 and Y > 0 else GR[1] if d > r - 2.6 or ((x - rx * 8) * 3 + (y - ry * 8) * 5) % 11 == 0 else GR[0])
         t = ROCKS[kind].split()
         for j, q in enumerate(t):
             for i, k in enumerate(q):
@@ -103,3 +103,27 @@ def walk(x0, x1, y0, y1, w, h):
                 c = (K["s"], K["W"], K["E"], K["g"])[u] if y % 16 != 15 else K["g"]
             a.put(x, y, c)
     return a
+
+
+SHADE = {K["W"]: K["e"], K["E"]: K["a"], K["e"]: K["b"], K["u"]: K["g"], K["O"]: K["o"], K["o"]: K["b"], K["g"]: K["s"], K["s"]: K["n"]}
+
+
+def cast(grounds, plan, reach):
+    """a tall building's shade on the ground, as in Juran City: its foot dragged right and down at 45 degrees"""
+    for x, y in {(x + k, y + k) for x, y in plan for k in range(1, reach + 1)}:
+        for a in grounds:
+            if a.px[y][x]:
+                a.px[y][x] = SHADE[a.px[y][x]]
+
+
+def moss(gravel, rocks):
+    """the rocks share the gravel's palette, so they go into it; what's left is the moss, in the roofs' palette"""
+    out = Art(rocks.w, rocks.h)
+    for y in range(rocks.h):
+        for x in range(rocks.w):
+            c = rocks.px[y][x]
+            if c in GR:
+                out.px[y][x] = c
+            elif c:
+                gravel.px[y][x] = c
+    return out

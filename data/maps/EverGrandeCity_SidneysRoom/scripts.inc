@@ -101,7 +101,7 @@ EverGrandeCity_SidneysRoom_EventScript_Sidney::
 # 51 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	msgbox EverGrandeCity_SidneysRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 # 52 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	trainerbattle_no_intro TRAINER_SIDNEY, EverGrandeCity_SidneysRoom_Text_Defeat
+	trainerbattle_no_intro TRAINER_SIYA, EverGrandeCity_SidneysRoom_Text_Defeat
 # 53 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	goto EverGrandeCity_SidneysRoom_EventScript_Defeated
 # 54 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
@@ -130,45 +130,26 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 	release
 # 66 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 	end
-# 67 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
 
-# 68 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-EverGrandeCity_SidneysRoom_Text_IntroSpeech:
+EverGrandeCity_SidneysRoom_Text_IntroSpeech::
 # 69 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "Welcome, challenger!\n"
-# 70 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "I'm SIDNEY of the ELITE FOUR.\p"
-# 71 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "I like that look you're giving me.\n"
-# 72 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "I guess you'll give me a good match.\l"
+	.string "Welcome, challenger. I am Siya of the\n"
+	.string "Elite Four.\p"
+	.string "I have swept this floor every morning\n"
+	.string "for forty years. My Ghost-type Pokémon\l"
+	.string "sweep it every night.\p"
+	.string "They have already told me a good deal\n"
+	.string "about you. Now I would like to see it for\l"
+	.string "myself.$"
+
+EverGrandeCity_SidneysRoom_Text_Defeat::
 # 73 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "That's good! Looking real good!\p"
-# 74 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "All right! You and me, let's enjoy\n"
-# 75 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "a battle that can only be staged\l"
-# 76 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "here in the POKéMON LEAGUE!$"
+	.string "The dust settles, and you are still\n"
+	.string "standing.$"
+
+EverGrandeCity_SidneysRoom_Text_PostBattleSpeech::
 # 77 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-
-# 78 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-EverGrandeCity_SidneysRoom_Text_Defeat:
-# 79 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "Well, how do you like that? I lost!\n"
-# 80 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "Eh, it was fun, so it doesn't matter.$"
-# 81 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-
-# 82 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
-# 83 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "Well, listen to what this loser has\n"
-# 84 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "to say.\p"
-# 85 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "You've got what it takes to go far.\n"
-# 86 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "Now, go on to the next room and enjoy\l"
-# 87 "data/maps/EverGrandeCity_SidneysRoom/scripts.pory"
-	.string "your next battle!$"
+	.string "You were not afraid of what you could\n"
+	.string "not see. That is rarer than strength.\p"
+	.string "Go on to the next room. I shall put the\n"
+	.string "broom away for today.$"

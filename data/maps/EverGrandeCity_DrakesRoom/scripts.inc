@@ -91,7 +91,7 @@ EverGrandeCity_DrakesRoom_EventScript_Drake::
 # 46 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	msgbox EverGrandeCity_DrakesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 # 47 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	trainerbattle_no_intro TRAINER_DRAKE, EverGrandeCity_DrakesRoom_Text_Defeat
+	trainerbattle_no_intro TRAINER_MAWRAY, EverGrandeCity_DrakesRoom_Text_Defeat
 # 48 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	goto EverGrandeCity_DrakesRoom_EventScript_Defeated
 # 49 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
@@ -124,61 +124,26 @@ EverGrandeCity_DrakesRoom_EventScript_Defeated::
 	release
 # 63 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 	end
-# 64 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
 
-# 65 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-EverGrandeCity_DrakesRoom_Text_IntroSpeech:
+EverGrandeCity_DrakesRoom_Text_IntroSpeech::
 # 66 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "I am the last of the POKéMON LEAGUE\n"
-# 67 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "ELITE FOUR, DRAKE the DRAGON master!\p"
-# 68 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "In their natural state, POKéMON are\n"
-# 69 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "wild living things. They are free.\p"
+	.string "So you have reached the last of the\n"
+	.string "Elite Four. My name is Mawray.\p"
+	.string "People think that dragons belong to\n"
+	.string "the sky. Mine came up out of the deep\l"
+	.string "sea, where nobody was watching them\l"
+	.string "grow.\p"
+	.string "You have come a long way up this hill.\n"
+	.string "Let me show you how far down it goes.$"
+
+EverGrandeCity_DrakesRoom_Text_Defeat::
 # 70 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "At times, they hinder us.\n"
-# 71 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "At times, they help us.\p"
-# 72 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "For us to battle with POKéMON as\n"
-# 73 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "partners, do you know what it takes?\p"
+	.string "You touched the bottom, and you came\n"
+	.string "back up again.$"
+
+EverGrandeCity_DrakesRoom_Text_PostBattleSpeech::
 # 74 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "Do you know what is needed?\p"
-# 75 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "If you don't, then you will never\n"
-# 76 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "prevail over me!$"
-# 77 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-
-# 78 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-EverGrandeCity_DrakesRoom_Text_Defeat:
-# 79 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "Superb, it should be said.$"
-# 80 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-
-# 81 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-EverGrandeCity_DrakesRoom_Text_PostBattleSpeech:
-# 82 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "You deserve every credit for coming\n"
-# 83 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "this far as a TRAINER of POKéMON.\p"
-# 84 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "You do seem to know what is needed.\p"
-# 85 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "Yes, what a TRAINER needs is a\n"
-# 86 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "virtuous heart.\p"
-# 87 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "POKéMON touch the good hearts of\n"
-# 88 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "TRAINERS and learn good from wrong.\p"
-# 89 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "They touch the good hearts of\n"
-# 90 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "TRAINERS and grow strong.\p"
-# 91 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "Go! Go onwards!\n"
-# 92 "data/maps/EverGrandeCity_DrakesRoom/scripts.pory"
-	.string "The CHAMPION is waiting!$"
+	.string "I have nothing left to teach you, and I\n"
+	.string "am glad of it.\p"
+	.string "The Champion is through that door. Walk\n"
+	.string "in as though you had always meant to.$"

@@ -89,7 +89,7 @@ static const struct OrchidHabitat sHabitats_Tosa[] = {
     {MAPSEC_MOONGROVE_MARSH, 3, 10, 12, 55, 1}, // Moongrove Marsh
     {MAPSEC_TOSA_POWER_PLANT, 2, 27, 7, 56, 1}, // Power Plant
     {MAPSEC_CHALLENGERS_TRAIL, 1, 22, 4, 57, 1}, // Challenger's Trail
-    {MAPSEC_PKMN_LEAGUE, 1, 23, 4, 58, 1}, // Pokémon League
+    {MAPSEC_PKMN_LEAGUE, 1, 23, 4, 58, 1}, // Victory Village
     {MAPSEC_INDUSTRIAL_PARK, 3, 17, 10, 59, 1}, // Industrial Park
     {MAPSEC_CHANGU_AIRPORT, 3, 15, 10, 60, 1}, // Changu Airport
     {MAPSEC_ABANDONED_HOUSE, 3, 9, 10, 61, 1}, // Abandoned House

@@ -89,7 +89,7 @@ EverGrandeCity_GlaciasRoom_EventScript_Glacia::
 # 45 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	msgbox EverGrandeCity_GlaciasRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 # 46 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	trainerbattle_no_intro TRAINER_GLACIA, EverGrandeCity_GlaciasRoom_Text_Defeat
+	trainerbattle_no_intro TRAINER_STERN, EverGrandeCity_GlaciasRoom_Text_Defeat
 # 47 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	goto EverGrandeCity_GlaciasRoom_EventScript_Defeated
 # 48 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
@@ -118,49 +118,27 @@ EverGrandeCity_GlaciasRoom_EventScript_Defeated::
 	release
 # 60 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 	end
-# 61 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
 
-# 62 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-EverGrandeCity_GlaciasRoom_Text_IntroSpeech:
+EverGrandeCity_GlaciasRoom_Text_IntroSpeech::
 # 63 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "Welcome, my name is GLACIA\n"
-# 64 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "of the ELITE FOUR.\p"
-# 65 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "I've traveled from afar to HOENN\n"
-# 66 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "so that I may hone my ice skills.\p"
+	.string "Welcome aboard. I am Captain Stern of\n"
+	.string "the Elite Four.\p"
+	.string "I sailed the seas for thirty years, and\n"
+	.string "I learned that a crew is only as good as\l"
+	.string "its ship. So I train Steel-type Pokémon.\p"
+	.string "Storms have broken on us before now.\n"
+	.string "Show me what sort of weather you are!$"
+
+EverGrandeCity_GlaciasRoom_Text_Defeat::
 # 67 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "But all I have seen are challenges by\n"
-# 68 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "weak TRAINERS and their POKéMON.\p"
-# 69 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "What about you?\p"
-# 70 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "It would please me to no end if I could\n"
+	.string "We have run aground. That was finely\n"
+	.string "done.$"
+
+EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech::
 # 71 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "go all out against you!$"
-# 72 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-
-# 73 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-EverGrandeCity_GlaciasRoom_Text_Defeat:
-# 74 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "You and your POKéMON…\n"
-# 75 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "How hot your spirits burn!\p"
-# 76 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "The all-consuming heat overwhelms.\p"
-# 77 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "It's no surprise that my icy skills\n"
-# 78 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "failed to harm you.$"
-# 79 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-
-# 80 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech:
-# 81 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "Advance to the next room.\p"
-# 82 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "And there, confirm the truly fearsome\n"
-# 83 "data/maps/EverGrandeCity_GlaciasRoom/scripts.pory"
-	.string "side of the POKéMON LEAGUE.$"
+	.string "I have met typhoons with worse manners\n"
+	.string "and less force.\p"
+	.string "There is one more of us ahead of you.\n"
+	.string "Mawray trains in deeper water than I\l"
+	.string "ever sailed, so take a good breath\l"
+	.string "first.$"

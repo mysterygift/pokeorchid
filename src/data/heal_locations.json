@@ -278,7 +278,7 @@
       "id": "HEAL_LOCATION_POKEMON_LEAGUE",
       "map": "MAP_POKEMON_LEAGUE",
       "x": 11,
-      "y": 95,
+      "y": 51,
       "respawn_map": "MAP_POKEMON_LEAGUE_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_POKEMON_LEAGUE_NURSE"
     },

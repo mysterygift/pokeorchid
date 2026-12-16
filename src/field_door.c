@@ -87,6 +87,8 @@ static const u8 sDoorAnimTiles_SootopolisPeakedRoof[] = INCGFX_U8("graphics/door
 static const u16 sDoorNullPalette18[16] = {};
 static const u8 sDoorAnimTiles_Sootopolis[] = INCGFX_U8("graphics/door_anims/sootopolis.png", ".4bpp");
 static const u16 sDoorNullPalette19[16] = {};
+static const u8 sDoorAnimTiles_LeagueSummit[] = INCGFX_U8("graphics/door_anims/league_summit.png", ".4bpp");
+static const u8 sDoorAnimTiles_VictoryVillage[] = INCGFX_U8("graphics/door_anims/victory_village.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokemonLeague[] = INCGFX_U8("graphics/door_anims/pokemon_league.png", ".4bpp");
 static const u16 sDoorNullPalette20[16] = {};
 static const u8 sDoorAnimTiles_Pacifidlog[] = INCGFX_U8("graphics/door_anims/pacifidlog.png", ".4bpp");
@@ -276,6 +278,7 @@ static const u8 sDoorAnimPalettes_FallarborLightRoof[] = {7, 7, 7, 7, 7, 7, 7, 7
 static const u8 sDoorAnimPalettes_Lilycove[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_Oldale[] = {10, 10, 9, 9, 9, 9, 9, 9};
 static const u8 sDoorAnimPalettes_Mossdeep[] = {9, 9, 1, 1, 1, 1, 1, 1};
+static const u8 sDoorAnimPalettes_LeagueSummit[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_PokemonLeague[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_Pacifidlog[] = {9, 9, 9, 9, 9, 9, 9, 9};
 static const u8 sDoorAnimPalettes_SootopolisPeakedRoof[] = {6, 6, 6, 6, 6, 6, 6, 6};
@@ -780,12 +783,20 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_Slateport
     },
     {
-        .metatileNum = METATILE_VictoryVillage_Door_PokemonLeague,
-        .tileset = &gTileset_VictoryVillage,
-        .sound = DOOR_SOUND_SLIDING,
+        .metatileNum = METATILE_LeagueSummit_Door,
+        .tileset = &gTileset_LeagueSummit,
+        .sound = DOOR_SOUND_NORMAL,
         .size = DOOR_SIZE_1x2,
-        .tiles = sDoorAnimTiles_PokemonLeague,
-        .palettes = sDoorAnimPalettes_PokemonLeague
+        .tiles = sDoorAnimTiles_LeagueSummit,
+        .palettes = sDoorAnimPalettes_LeagueSummit
+    },
+    {
+        .metatileNum = METATILE_VictoryVillage_Door,
+        .tileset = &gTileset_VictoryVillage,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_VictoryVillage,
+        .palettes = sDoorAnimPalettes_LeagueSummit
     },
     // Tosa Port uses a copy of Slateport (gTileset_TosaPort) with the same metatile IDs
     {

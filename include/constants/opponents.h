@@ -282,10 +282,10 @@
 #define TRAINER_WALTER_3                    258
 #define TRAINER_WALTER_4                    259
 #define TRAINER_WALTER_5                    260
-#define TRAINER_SIDNEY                      261
-#define TRAINER_PHOEBE                      262
-#define TRAINER_GLACIA                      263
-#define TRAINER_DRAKE                       264
+#define TRAINER_SIYA                        261
+#define TRAINER_FUE                         262
+#define TRAINER_STERN                       263
+#define TRAINER_MAWRAY                      264
 #define TRAINER_LEADER_HANA                 265
 #define TRAINER_LEADER_MERU                 266
 #define TRAINER_LEADER_MO                   267
@@ -869,9 +869,9 @@
 #define TRAINER_THALIA_3                    845
 #define TRAINER_THALIA_4                    846
 #define TRAINER_THALIA_5                    847
-#define TRAINER_MARIELA                     848  // FREE
-#define TRAINER_ALVARO                      849  // FREE
-#define TRAINER_EVERETT                     850  // FREE
+#define TRAINER_VICTORY_ACE_WEI             848
+#define TRAINER_VICTORY_ACE_PRIYA           849
+#define TRAINER_VICTORY_ACE_IDRIS           850
 #define TRAINER_RED                         851  // FREE
 #define TRAINER_LEAF                        852  // FREE
 #define TRAINER_BRENDAN_PLACEHOLDER         853  // FREE

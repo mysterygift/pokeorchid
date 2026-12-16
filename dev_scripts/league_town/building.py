@@ -18,7 +18,11 @@ OLD = struct.unpack("<3200H", open(os.path.join(HERE, "ref", "EverGrandeCity_40x
 # palette 8's slots 1 to 15
 KEYS = "yOodgsnNckWEeuY"
 ORANGE = dict(zip(KEYS, EG.pal(8)[1:]))
-STONE = dict(ORANGE, y=(255, 255, 246), O=(246, 238, 222), o=(205, 180, 156), d=(230, 213, 189))
+# a and b, the raked sand in shade, take the slots of a white next to W's and of a yellow the palace doesn't use
+STONE = dict(ORANGE, O=(246, 238, 222), o=(205, 180, 156), d=(230, 213, 189), a=(180, 180, 156), b=(156, 156, 139))
+STONE["y"] = STONE["W"]
+STONE.pop("Y")
+STONE_KEYS = "aOodgsnNckWEeub"
 COPPER = dict(a=(189, 230, 205), b=(139, 205, 172), c=(98, 172, 148), d=(65, 131, 123), e=(49, 90, 98))
 RED = dict(a=(255, 189, 148), b=(238, 131, 98), c=(213, 90, 74), d=(164, 57, 65), e=(106, 41, 57))
 CW, UP, CH = 11, 4, 12                 # cells: across, added above the old art, in all

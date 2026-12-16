@@ -13,7 +13,7 @@ EverGrandeCity_PokemonLeague_1F_MapScripts::
 # 7 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 EverGrandeCity_PokemonLeague_1F_OnTransition:
 # 8 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	setrespawn HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE
+	setrespawn HEAL_LOCATION_POKEMON_LEAGUE
 # 9 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	setflag FLAG_LANDMARK_POKEMON_LEAGUE
 # 10 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
@@ -91,131 +91,131 @@ EverGrandeCity_PokemonLeague_1F_Pokemart:
 # 46 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 
 # 47 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-@ The door guards only check for FLAG_BADGE06_GET because Winonas badge is the only one that can be skipped
+@ All eight, because Tosa lets you take its Gyms in more than one order
 # 48 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-@ Its assumed the player has the remaining badges
-# 49 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
-# 50 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 49 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	lockall
-# 51 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 50 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	goto_if_set FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GoForth
-# 52 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 51 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
-# 53 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 52 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	call_if_ge VAR_TEMP_0, 11, EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight
-# 54 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 53 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	call_if_le VAR_TEMP_0, 8, EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft
-# 55 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 54 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	message EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges
+# 55 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	waitmessage
 # 56 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	waitmessage
-# 57 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	delay 120
+# 57 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	goto_if_unset FLAG_BADGE01_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 # 58 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	goto_if_unset FLAG_BADGE06_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
+	goto_if_unset FLAG_BADGE02_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 # 59 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	closemessage
+	goto_if_unset FLAG_BADGE03_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 # 60 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	applymovement LOCALID_LEAGUE_GUARD_1, EverGrandeCity_PokemonLeague_1F_Movement_LeftGuardOutOfWay
+	goto_if_unset FLAG_BADGE04_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 # 61 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	applymovement LOCALID_LEAGUE_GUARD_2, EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay
+	goto_if_unset FLAG_BADGE05_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 # 62 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	waitmovement 0
+	goto_if_unset FLAG_BADGE06_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 # 63 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	delay 10
+	goto_if_unset FLAG_BADGE07_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 # 64 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	playfanfare MUS_OBTAIN_BADGE
+	goto_if_unset FLAG_BADGE08_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 # 65 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	message EverGrandeCity_PokemonLeague_1F_Text_GoForth
-# 66 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	waitmessage
-# 67 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	waitfanfare
-# 68 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	closemessage
+# 66 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	applymovement LOCALID_LEAGUE_GUARD_1, EverGrandeCity_PokemonLeague_1F_Movement_LeftGuardOutOfWay
+# 67 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	applymovement LOCALID_LEAGUE_GUARD_2, EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay
+# 68 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	waitmovement 0
 # 69 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	copyobjectxytoperm LOCALID_LEAGUE_GUARD_1
+	delay 10
 # 70 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	copyobjectxytoperm LOCALID_LEAGUE_GUARD_2
+	playfanfare MUS_OBTAIN_BADGE
 # 71 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	setflag FLAG_ENTERED_ELITE_FOUR
+	message EverGrandeCity_PokemonLeague_1F_Text_GoForth
 # 72 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	releaseall
+	waitmessage
 # 73 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	end
+	waitfanfare
 # 74 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-
+	closemessage
 # 75 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight::
+	copyobjectxytoperm LOCALID_LEAGUE_GUARD_1
 # 76 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	applymovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight
+	copyobjectxytoperm LOCALID_LEAGUE_GUARD_2
 # 77 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	waitmovement 0
+	setflag FLAG_ENTERED_ELITE_FOUR
 # 78 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	return
-# 79 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-
-# 80 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft::
-# 81 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	applymovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft
-# 82 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	waitmovement 0
-# 83 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	return
-# 84 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-
-# 85 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges::
-# 86 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	playse SE_FAILURE
-# 87 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	msgbox EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges, MSGBOX_DEFAULT
-# 88 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	releaseall
-# 89 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 79 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	end
+# 80 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+
+# 81 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight::
+# 82 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	applymovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight
+# 83 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	waitmovement 0
+# 84 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	return
+# 85 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+
+# 86 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft::
+# 87 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	applymovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft
+# 88 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	waitmovement 0
+# 89 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	return
 # 90 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 
 # 91 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_EventScript_GoForth::
+EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges::
 # 92 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
+	playse SE_FAILURE
 # 93 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	waitmovement 0
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges, MSGBOX_DEFAULT
 # 94 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	msgbox EverGrandeCity_PokemonLeague_1F_Text_GoForth, MSGBOX_DEFAULT
-# 95 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	closemessage
-# 96 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
-# 97 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	waitmovement 0
-# 98 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	releaseall
-# 99 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 95 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	end
-# 100 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 96 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 
+# 97 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+EverGrandeCity_PokemonLeague_1F_EventScript_GoForth::
+# 98 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
+# 99 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	waitmovement 0
+# 100 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_GoForth, MSGBOX_DEFAULT
 # 101 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight:
+	closemessage
 # 102 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	walk_down
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 # 103 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	walk_left
+	waitmovement 0
 # 104 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	walk_in_place_faster_up
+	releaseall
 # 105 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	step_end
+	end
 # 106 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 
 # 107 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft:
+EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromRight:
 # 108 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	walk_down
 # 109 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	walk_right
+	walk_left
 # 110 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	walk_in_place_faster_up
 # 111 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
@@ -223,52 +223,54 @@ EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft:
 # 112 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 
 # 113 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_Movement_LeftGuardOutOfWay:
+EverGrandeCity_PokemonLeague_1F_Movement_MoveToFrontFromLeft:
 # 114 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	walk_left
+	walk_down
 # 115 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	walk_in_place_faster_down
-# 116 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	step_end
-# 117 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-
-# 118 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay:
-# 119 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	walk_right
-# 120 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	walk_in_place_faster_down
-# 121 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+# 116 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	walk_in_place_faster_up
+# 117 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
 	step_end
+# 118 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+
+# 119 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+EverGrandeCity_PokemonLeague_1F_Movement_LeftGuardOutOfWay:
+# 120 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	walk_left
+# 121 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	walk_in_place_faster_down
 # 122 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-
+	step_end
 # 123 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges:
+
 # 124 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "Beyond this point, only those TRAINERS\n"
+EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay:
 # 125 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "who have collected all the GYM BADGES\l"
+	walk_right
 # 126 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "are permitted to enter.\p"
+	walk_in_place_faster_down
 # 127 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "TRAINER, let us confirm that you have\n"
-# 128 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "all the GYM BADGES.$"
-# 129 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	step_end
 
+EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges::
 # 130 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges:
-# 131 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "You haven't obtained all the BADGES.\p"
-# 132 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "If you're bound for the POKéMON\n"
-# 133 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "LEAGUE, you must return with them.$"
-# 134 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	.string "Only Trainers who have collected all\n"
+	.string "eight of Tosa's Gym Badges may go\l"
+	.string "beyond this point.\p"
+	.string "Please let us check that you have every\n"
+	.string "one of them.$"
 
-# 135 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-EverGrandeCity_PokemonLeague_1F_Text_GoForth:
-# 136 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "TRAINER! Believe in yourself and your\n"
-# 137 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
-	.string "POKéMON, and go forth!$"
+EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges::
+# 134 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	.string "You have not collected all of the\n"
+	.string "Badges yet.\p"
+	.string "If you wish to challenge the Pokémon\n"
+	.string "League, please come back when you have\l"
+	.string "them.$"
+
+EverGrandeCity_PokemonLeague_1F_Text_GoForth::
+# 138 "data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory"
+	.string "Everything is in order. Believe in\n"
+	.string "yourself and in your Pokémon, and go\l"
+	.string "forth!$"

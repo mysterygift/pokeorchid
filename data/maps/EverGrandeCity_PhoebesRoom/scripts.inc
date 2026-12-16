@@ -89,7 +89,7 @@ EverGrandeCity_PhoebesRoom_EventScript_Phoebe::
 # 45 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
 	msgbox EverGrandeCity_PhoebesRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 # 46 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	trainerbattle_no_intro TRAINER_PHOEBE, EverGrandeCity_PhoebesRoom_Text_Defeat
+	trainerbattle_no_intro TRAINER_FUE, EverGrandeCity_PhoebesRoom_Text_Defeat
 # 47 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
 	goto EverGrandeCity_PhoebesRoom_EventScript_Defeated
 # 48 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
@@ -118,51 +118,27 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	release
 # 60 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
 	end
-# 61 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
 
-# 62 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
+EverGrandeCity_PhoebesRoom_Text_IntroSpeech::
 # 63 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "Ahahaha!\p"
-# 64 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "I'm PHOEBE of the ELITE FOUR.\n"
-# 65 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "I did my training on MT. PYRE.\p"
-# 66 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "While I trained, I gained the ability\n"
+	.string "You got past Siya? Then you must be\n"
+	.string "warm already!\p"
+	.string "I'm Fue of the Elite Four, and I train\n"
+	.string "Fire-type Pokémon. Some of them are\l"
+	.string "the Delta kind, so don't trust\l"
+	.string "everything your Pokédex taught you.\p"
+	.string "Let's find out which of us burns\n"
+	.string "brighter!$"
+
+EverGrandeCity_PhoebesRoom_Text_Defeat::
 # 67 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "to commune with GHOST-type POKéMON.\p"
-# 68 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "Yes, the bond I developed with POKéMON\n"
-# 69 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "is extremely tight.\p"
-# 70 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "So, come on, just try and see if you can\n"
+	.string "You've put me out! I didn't think\n"
+	.string "anybody could.$"
+
+EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech::
 # 71 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "even inflict damage on my POKéMON!$"
-# 72 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-
-# 73 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-EverGrandeCity_PhoebesRoom_Text_Defeat:
-# 74 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "Oh, darn.\n"
-# 75 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "I've gone and lost.$"
-# 76 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-
-# 77 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
-# 78 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "There's a definite bond between you\n"
-# 79 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "and your POKéMON, too.\p"
-# 80 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "I didn't recognize it, so it's only\n"
-# 81 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "natural that I lost.\p"
-# 82 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "Yup, I'd like to see how far your bond\n"
-# 83 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "will carry you.\p"
-# 84 "data/maps/EverGrandeCity_PhoebesRoom/scripts.pory"
-	.string "Go ahead, move on to the next room.$"
+	.string "That was the best battle I've had all\n"
+	.string "year, and I'm not just saying that.\p"
+	.string "The captain is waiting in the next room.\n"
+	.string "Stern is much harder to warm up than I\l"
+	.string "am.$"

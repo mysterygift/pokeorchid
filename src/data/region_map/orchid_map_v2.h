@@ -13,7 +13,7 @@ static const struct OrchidMapNode sOrchidMapNodes[] =
     { 15,  4, FALSE, MAPSEC_FABER_TOWN,              0x016 }, // Faber Town
     { 21,  4, FALSE, MAPSEC_CHALLENGER_GATE,         0x018 }, // Challenger Gate
     { 22,  4, TRUE,  MAPSEC_CHALLENGERS_TRAIL,       0x000 }, // Challenger's Trail
-    { 23,  4, TRUE,  MAPSEC_PKMN_LEAGUE,             0x000 }, // Pokémon League
+    { 23,  4, TRUE,  MAPSEC_PKMN_LEAGUE,             0x000 }, // Victory Village, with the Pokémon League above it
     { 17,  6, FALSE, MAPSEC_PINESTAMP_TOWN,          0x01D }, // Pinestamp Town
     { 27,  6, FALSE, MAPSEC_SENOKO_CITY,             0x01E }, // Senoko City
     { 27,  7, TRUE,  MAPSEC_TOSA_POWER_PLANT,        0x000 }, // Power Plant

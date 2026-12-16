@@ -3,13 +3,17 @@ PokemonLeague_House2_MapScripts::
 
 
 PokemonLeague_House2_EventScript_Npc1::
-# 4 "data/maps/PokemonLeague_House2/scripts.pory"
+# 5 "data/maps/PokemonLeague_House2/scripts.pory"
 	msgbox PokemonLeague_House2_EventScript_Npc1_Text_0, MSGBOX_NPC
 	return
 
 
 PokemonLeague_House2_EventScript_Npc1_Text_0:
-# 4 "data/maps/PokemonLeague_House2/scripts.pory"
-	.string "I've watched Challengers come and go\n"
-	.string "for decades. The ones who care for\l"
-	.string "their Pokémon always go furthest.$"
+# 5 "data/maps/PokemonLeague_House2/scripts.pory"
+	.string "This is the scouts' lodge. Talent scouts\n"
+	.string "from Pokétopia and from Leagues all\l"
+	.string "over the world meet here to compare\l"
+	.string "their notes.\p"
+	.string "I have watched challengers come and go\n"
+	.string "for decades, and the ones who care for\l"
+	.string "their Pokémon always go the furthest.$"

@@ -1,0 +1,9 @@
+mapscripts PokemonLeague_House3_MapScripts {}
+
+script PokemonLeague_House3_EventScript_Grandmother {
+    msgbox(format("Three of my grandchildren have challenged the Elite Four. I keep the kettle on, because they always come home thirsty."), MSGBOX_NPC)
+}
+
+script PokemonLeague_House3_EventScript_Grandson {
+    msgbox(format("I used to think that the hill was the hard part. Then I met Siya's Dusknoir."), MSGBOX_NPC)
+}

@@ -99,6 +99,9 @@ const u16 gMetatiles_TosaPort[] = INCBIN_U16("data/tilesets/secondary/tosa_port/
 const u16 gMetatileAttributes_TosaPort[] = INCBIN_U16("data/tilesets/secondary/tosa_port/metatile_attributes.bin");
 const u16 gMetatiles_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatiles.bin");
 const u16 gMetatileAttributes_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatile_attributes.bin");
+const u16 gMetatiles_LeagueSummit[] = INCBIN_U16("data/tilesets/secondary/league_summit/metatiles.bin");
+const u16 gMetatileAttributes_LeagueSummit[] = INCBIN_U16("data/tilesets/secondary/league_summit/metatile_attributes.bin");
+
 const u16 gMetatiles_VictoryVillage[] = INCBIN_U16("data/tilesets/secondary/victory_village/metatiles.bin");
 const u16 gMetatileAttributes_VictoryVillage[] = INCBIN_U16("data/tilesets/secondary/victory_village/metatile_attributes.bin");
 

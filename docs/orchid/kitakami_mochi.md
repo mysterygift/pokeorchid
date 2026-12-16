@@ -1,6 +1,6 @@
 # Carmine's mochi, and Pecharunt
 
-Status: **design only, nothing is built** (16 December 2026). The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
+Status: **K1, opening the League, is built** (16 December 2026, branch `claude/kitakami-pecharunt-cbc28e`). K2 to K4, Carmine and Pecharunt, are design only and wait for farm phase 7. The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
 first drafts to tune. It belongs to `pinestamp_allotments.md` and follows phase 5b, the rice terraces.
 
 ## In short
@@ -197,23 +197,30 @@ evolves or has other forms, so there's nothing else to trip over. A player with 
 
 ## Opening the League
 
-Part 2 needs the Champion's title, and **nobody can win it today.** The League town is built, with its station, Centre, Mart and houses, and it can be reached from Challenger's Gate through the trail. But
-there's no League building, and no door leads to the rooms behind it. The owner has said to open it.
+Part 2 needs the Champion's title, and until K1 nobody could win it. **Now they can.** Everything below is built.
 
-What it takes:
+**Two maps, one walk.** The old League town is now **Victory Village** (`PokemonLeague`, `gTileset_VictoryVillage`). The trail leaves it under the beige gate and winds uphill through the trees onto
+**the summit** (`PokemonLeague_Summit`, `gTileset_LeagueSummit`), where the palace stands in raked sand. The maps join without a fade, in a stretch that only uses `gTileset_General`. Both are drawn and
+installed by `dev_scripts/league_town/install.py`. **Don't run it again after editing either map in Porymap:** it writes the layouts and tilesets whole.
 
-1. **The building** in the League town, with a door. The old Ever Grande League front is in the game (`gTileset_EverGrande`) to lift or redraw. The town uses the Tosa Port tileset, which is full, but only
-   58 of its 512 tiles. So the town gets its own tileset with those and the building, as Juran City did. The map touches no other, so there's no seam.
-2. **The way in and out.** The lobby's doors (`EverGrandeCity_PokemonLeague_1F`, (9–10, 11)) lead back to themselves. Point them at the town.
-3. **All eight badges.** The lobby's guards only ask for the sixth (`FLAG_BADGE06_GET`, `data/maps/EverGrandeCity_PokemonLeague_1F/scripts.pory:58`). Ask for all eight.
-4. **Where a beaten challenger wakes up.** The lobby sets a place that doesn't exist (`include/constants/heal_location_aliases.h:6`), which does nothing. Use `HEAL_LOCATION_POKEMON_LEAGUE`, the town's Centre.
-5. **Check the rest from end to end.** The rooms are already joined up, from Sidney to the Hall of Fame. The Hall of Fame sets `FLAG_SYS_GAME_CLEAR`, and wakes the player in Tosa Port.
+- **The palace:** two galleries, wide deep red-orange roofs, rain chains into four water pots, two Arcanine, mossy rocks, five sages, and the building's shade on the sand, as in Juran City.
+- **The village:** an inn, a scouts' lodge and three houses, all with people in them; the practice court; stone lanterns, the fire temple's spirit houses (one in a raked garden) and two Arcanine. No markets or
+  bunting, by the owner's choice. Ace Trainers, scouts from Pokétopia's Battle Park and from Paldea, Galar and Unova, tourists and Poké Fans stand about.
+- **Warm-ups:** Wei, Priya and Idris ask whether you fancy warming them up for the League. Say no and nothing happens. Each battles once, at Lv 47 to 49.
+- **The rules:** the guards ask for all eight badges, a beaten challenger wakes at the village's Centre, and the lobby's doors lead back to the summit.
 
-**For now the five inside stay as they are:** Sidney (Lv 46 and up), Phoebe, Glacia, Drake and Wallace (Lv 57 to 58). The town already talks about **Siya, Fue, Stern and Mawray**. Giving them and the
-Champion teams, sprites and words is a plan of its own, and nothing here has to change when it happens: part 2 only looks at the flag.
+**Tosa's Elite Four** took over the old four's places, so nothing in the save moved. The flags and map names still say Sidney, Phoebe, Glacia and Drake.
 
-**The flag** is `FLAG_SYS_GAME_CLEAR`, which the voyages and the Orchard Avenue nursery also use. The debug menu can switch it on (Flags & Vars, “Toggle Game clear”), so part 2 can be built and tested
-before the League opens.
+| Room | Name | Type | Levels | Team | Placeholder sprites |
+|---|---|---|---|---|---|
+| 1 | **Siya** | Ghost | 50–53 | Sableye, Trevenant, Golurk, Chandelure, Dusknoir | Sage Leader (the owner's choice of sprite) |
+| 2 | **Fue** | Fire | 51–54 | Torkoal, Delta Drifblim, Arcanine, Delta Milotic, Volcarona | Flannery |
+| 3 | **Stern** | Steel | 52–55 | Skarmory, Dhelmise, Delta Kingler, Delta Gyarados, Mawlusc | Drake |
+| 4 | **Mawray** | Dragon | 53–56 | Altaria, Dragalge, Kingdra, Haxorus, Dragapult | Glacia |
+
+Types, teams and words are first drafts. **The Champion is still Hoenn's Wallace** (Lv 55 to 58), and his words still mention Hoenn.
+
+**The flag** is `FLAG_SYS_GAME_CLEAR`, which the voyages and the Orchard Avenue nursery also use. The debug menu can switch it on (Flags & Vars, “Toggle Game clear”).
 
 ## How the roamers are built
 
@@ -294,7 +301,6 @@ The owner picks everything from mockups first. Supplied art is used as it is.
 |---|---|---|
 | **Carmine, walking** | 16 × 32, 9 frames, one palette | The owner's base sprite **by misusin**, at true size 15 × 19 pixels with 15 colours or fewer, so it drops straight in. Changed to match the owner's reference: yellow headband, red under the hair, navy tracksuit, white and red shoes |
 | **Mochi stall** | 3 × 4 blocks, about 15 to 20 tiles | The market's own stall frame with mochi, a mortar and a Kitakami banner. The town's tileset has 64 tiles free |
-| **The League building** | To be picked, about 8 × 7 blocks | The Ever Grande League front, in the League town's colours |
 | Carmine in battle | 64 × 64 | **Only if she ever battles.** Not in this plan |
 
 The Pokémon need nothing: all four have walking sprites already.
@@ -305,12 +311,12 @@ The Pokémon need nothing: all four have walking sprites already.
 
 | # | Phase | Size | Waits for | Done when |
 |---|---|---|---|---|
-| K1 | **The League opens:** building, doors, eight badges, where you wake up | M | Nothing. It touches no farm files, so it can go alongside farm phase 7 | A player with eight badges can walk from Challenger's Gate to the Hall of Fame and is Champion. One with seven is turned away |
+| K1 | **The League opens:** palace, summit, Victory Village, Tosa's Elite Four, eight badges, where you wake up. **Built** | M | Nothing | A player with eight badges can walk from Challenger's Gate to the Hall of Fame and is Champion. One with seven is turned away |
 | K2 | **Carmine and the stall:** her sprite, the scene, the swap, the tales | M | Farm phase 7 being merged | Rice becomes mochi, the batch follows the terraces and resets at each market, and an old save loads with the farm as it was |
 | K3 | **The three on the run:** the roamer changes, Tosa's routes, coming back when knocked out | M | K2, for the save's order | All three can be met, weakened, lost, found and caught, and none can be lost for good |
 | K4 | **The Aquifer:** the purple mochi, both scenes, the party check, Pecharunt | M | K3 | It plays from the Hall of Fame to catching Pecharunt, and knocking it out or running never ends it |
 
-**In the farm's order:** phase 7, then K2 to K4, then the ranch. K1 can be built now.
+**In the farm's order:** phase 7, then K2 to K4, then the ranch. K1 is built.
 
 **How each is tested,** in the emulator on a copy of the game:
 
@@ -333,13 +339,13 @@ By the owner, 16 December 2026:
 4. She's **secretly on Pecharunt's trail**, and tells the truth once the player is Champion.
 5. "The top of the falls" is the **Aquifer** above the rice terraces, at the foot of the rock. It isn't Kantu Falls.
 6. Part 2 needs **the Champion's title and all four terraces.**
-7. **Open the League** with Hoenn's five still inside. Tosa's own four and Champion come later.
+7. **Open the League.** Tosa's own Elite Four stand in it with placeholder sprites; the Champion comes later.
 
 Drafts to tune: levels, moves, 1 in 2 to meet one, mochi a terrace, the stall's exact place, and all the words.
 
 ## Left for later
 
-- **Tosa's Elite Four and Champion.** Siya, Fue, Stern and Mawray have no teams or sprites, and the Champion has no name.
+- **Tosa's Champion,** who has no name yet, and the Elite Four's own sprites.
 - **Nobody gives the player Waterfall.** Surf and Dive can be had, but HM07 can't, so Kantu Peak can't be reached without the debug menu. This plan no longer needs it.
 - **Carmine as a Trainer.** A battle with her after Pecharunt would suit her. It needs a battle sprite and a team.
 - **Kieran,** who'd want to see for himself.
