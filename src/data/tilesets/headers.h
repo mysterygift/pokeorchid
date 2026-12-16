@@ -461,6 +461,41 @@ const struct Tileset gTileset_BuraGym =
     .callback = NULL,
 };
 
+// Changu City Gym: Larry's office block, its own pair of tilesets; see dev_scripts/changu_gym/install.py.
+const struct Tileset gTileset_ChanguGymPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ChanguGymPrimary,
+    .palettes = gTilesetPalettes_ChanguGymPrimary,
+    .metatiles = gMetatiles_ChanguGymPrimary,
+    .metatileAttributes = gMetatileAttributes_ChanguGymPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ChanguGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguGym,
+    .palettes = gTilesetPalettes_ChanguGym,
+    .metatiles = gMetatiles_ChanguGym,
+    .metatileAttributes = gMetatileAttributes_ChanguGym,
+    .callback = NULL,
+};
+
+// Corral City Gym: Marina's glass floor over the sea, paired with gTileset_General; see dev_scripts/corral_gym/install.py.
+const struct Tileset gTileset_CorralGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CorralGym,
+    .palettes = gTilesetPalettes_CorralGym,
+    .metatiles = gMetatiles_CorralGym,
+    .metatileAttributes = gMetatileAttributes_CorralGym,
+    .callback = InitTilesetAnim_CorralGym,
+};
+
 // Faber Town Gym: Norman's hall with Meru's ring, heavy bags and plaque; see dev_scripts/faber_gym/install.py.
 const struct Tileset gTileset_FaberGym =
 {
@@ -495,6 +530,43 @@ const struct Tileset gTileset_Desert =
     .palettes = gTilesetPalettes_Desert,
     .metatiles = gMetatiles_Desert,
     .metatileAttributes = gMetatileAttributes_Desert,
+    .callback = NULL,
+};
+
+// Pinestamp Town: walnut log houses, power lines, lanterns, benches and the weekly market's stalls. The town, its festival and the
+// allotments share slots for what can be seen across their borders; see dev_scripts/pinestamp_tileset/install.py.
+const struct Tileset gTileset_Pinestamp =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Pinestamp,
+    .palettes = gTilesetPalettes_Pinestamp,
+    .metatiles = gMetatiles_Pinestamp,
+    .metatileAttributes = gMetatileAttributes_Pinestamp,
+    .callback = NULL,
+};
+
+// Pinestamp Town during the harvest festival: same street as gTileset_Pinestamp, with the gate, bunting and game stalls.
+const struct Tileset gTileset_PinestampFestival =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PinestampFestival,
+    .palettes = gTilesetPalettes_PinestampFestival,
+    .metatiles = gMetatiles_PinestampFestival,
+    .metatileAttributes = gMetatileAttributes_PinestampFestival,
+    .callback = NULL,
+};
+
+// The allotments west of Pinestamp: beds and crops, barn, shed, greenhouse, hay, yard and fences.
+const struct Tileset gTileset_PinestampAllotments =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PinestampAllotments,
+    .palettes = gTilesetPalettes_PinestampAllotments,
+    .metatiles = gMetatiles_PinestampAllotments,
+    .metatileAttributes = gMetatileAttributes_PinestampAllotments,
     .callback = NULL,
 };
 

@@ -1,0 +1,86 @@
+// The sea floor under the Corral City Gym: six separate tunnels, in the dark. Marina's divers wait in the wrong turnings.
+// setflashlevel 5 is a 40-pixel circle of light; the hall goes back to full light by itself when you surface.
+
+mapscripts Underwater_CorralCity_Gym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflashlevel(5)
+    }
+}
+
+script Underwater_CorralCity_Gym_EventScript_Aisyah {
+    trainerbattle_single(TRAINER_AISYAH, Underwater_CorralCity_Gym_Text_AisyahIntro, Underwater_CorralCity_Gym_Text_AisyahDefeat)
+    msgbox(format("The shadow you saw through the glass? That was me, waving!"), MSGBOX_AUTOCLOSE)
+}
+
+script Underwater_CorralCity_Gym_EventScript_WeiLun {
+    trainerbattle_single(TRAINER_WEI_LUN, Underwater_CorralCity_Gym_Text_WeiLunIntro, Underwater_CorralCity_Gym_Text_WeiLunDefeat)
+    msgbox(format("There's nothing up this end but me. Turn round and try again."), MSGBOX_AUTOCLOSE)
+}
+
+script Underwater_CorralCity_Gym_EventScript_Kavitha {
+    trainerbattle_single(TRAINER_KAVITHA, Underwater_CorralCity_Gym_Text_KavithaIntro, Underwater_CorralCity_Gym_Text_KavithaDefeat)
+    msgbox(format("I count my strokes between turnings. Try it. It beats guessing."), MSGBOX_AUTOCLOSE)
+}
+
+script Underwater_CorralCity_Gym_EventScript_ZhiHao {
+    trainerbattle_single(TRAINER_ZHI_HAO, Underwater_CorralCity_Gym_Text_ZhiHaoIntro, Underwater_CorralCity_Gym_Text_ZhiHaoDefeat)
+    msgbox(format("This tunnel goes right under a room you've already been in. Did you look down?"), MSGBOX_AUTOCLOSE)
+}
+
+script Underwater_CorralCity_Gym_EventScript_Nurin {
+    trainerbattle_single(TRAINER_NURIN, Underwater_CorralCity_Gym_Text_NurinIntro, Underwater_CorralCity_Gym_Text_NurinDefeat)
+    msgbox(format("You're close. Marina will have heard us bumping about down here."), MSGBOX_AUTOCLOSE)
+}
+
+script Underwater_CorralCity_Gym_EventScript_Haziq {
+    trainerbattle_single(TRAINER_HAZIQ, Underwater_CorralCity_Gym_Text_HaziqIntro, Underwater_CorralCity_Gym_Text_HaziqDefeat)
+    msgbox(format("This tunnel won't take you to Marina. There's something shiny in the room above, though."), MSGBOX_AUTOCLOSE)
+}
+
+text Underwater_CorralCity_Gym_Text_AisyahIntro {
+    format("Took a wrong turn? They all do. I've been waiting down here for ages!")
+}
+
+text Underwater_CorralCity_Gym_Text_AisyahDefeat {
+    format("Blub! Back to waiting…")
+}
+
+text Underwater_CorralCity_Gym_Text_WeiLunIntro {
+    format("It's a long way up here for a dead end, isn't it?")
+}
+
+text Underwater_CorralCity_Gym_Text_WeiLunDefeat {
+    format("Sunk!")
+}
+
+text Underwater_CorralCity_Gym_Text_KavithaIntro {
+    format("Who's there? I can't see a thing. Oh, good, a challenger!")
+}
+
+text Underwater_CorralCity_Gym_Text_KavithaDefeat {
+    format("I never saw that coming. I never see anything coming.")
+}
+
+text Underwater_CorralCity_Gym_Text_ZhiHaoIntro {
+    format("Left, right, left… or was it right? Let's battle while you think about it.")
+}
+
+text Underwater_CorralCity_Gym_Text_ZhiHaoDefeat {
+    format("All right, all right. Off you swim.")
+}
+
+text Underwater_CorralCity_Gym_Text_NurinIntro {
+    format("So near, and you went the wrong way! Marina sends her regards.")
+}
+
+text Underwater_CorralCity_Gym_Text_NurinDefeat {
+    format("She's going to enjoy battling you.")
+}
+
+text Underwater_CorralCity_Gym_Text_HaziqIntro {
+    format("You're after the shiny thing upstairs, aren't you? So was I, until I got lost.")
+}
+
+text Underwater_CorralCity_Gym_Text_HaziqDefeat {
+    format("Fine, it's yours.")
+}

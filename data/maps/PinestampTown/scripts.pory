@@ -8,6 +8,11 @@ script PinestampTown_EventScript_TownSign {
     msgbox(format("Pinestamp Town\n“A quiet town among the pines.”"), MSGBOX_SIGN)
 }
 
+// No interior yet: give the door a warp and drop this sign when the bakery is built
+script PinestampTown_EventScript_BakeryDoor {
+    msgbox(format("Pinestamp Bakery\n“Opening soon!”"), MSGBOX_SIGN)
+}
+
 script PinestampTown_EventScript_Npc1 {
     msgbox(format("The pine trees keep Pinestamp cool, even in the dry season."), MSGBOX_NPC)
 }

@@ -1,7 +1,7 @@
 {
   "id": "MAP_CORRAL_CITY_GYM",
   "name": "CorralCity_Gym",
-  "layout": "LAYOUT_DEWFORD_TOWN_GYM",
+  "layout": "LAYOUT_CORRAL_CITY_GYM",
   "music": "MUS_GYM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_CORRAL_CITY",
@@ -13,25 +13,31 @@
   "allow_running": false,
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_GYM",
-  "connections": null,
+  "connections": [
+    {
+      "map": "MAP_UNDERWATER_CORRAL_CITY_GYM",
+      "offset": 0,
+      "direction": "dive"
+    }
+  ],
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
-      "x": 4,
-      "y": 3,
+      "graphics_id": "OBJ_EVENT_GFX_MARINA",
+      "x": 16,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CorralCity_Gym_EventScript_Leader",
+      "script": "CorralCity_Gym_EventScript_Marina",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
-      "x": 5,
-      "y": 24,
+      "graphics_id": "OBJ_EVENT_GFX_GYM_GUY",
+      "x": 19,
+      "y": 42,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -40,24 +46,95 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CorralCity_Gym_EventScript_Guide",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 29,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_BIG_PEARL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_CORRAL_GYM_BIG_PEARL"
     }
   ],
   "warp_events": [
     {
-      "x": 5,
-      "y": 27,
-      "elevation": 0,
-      "dest_map": "MAP_CORRAL_CITY",
-      "dest_warp_id": "4"
-    },
-    {
-      "x": 6,
-      "y": 27,
+      "x": 16,
+      "y": 43,
       "elevation": 0,
       "dest_map": "MAP_CORRAL_CITY",
       "dest_warp_id": "4"
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CorralCity_Gym_EventScript_Intercom"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CorralCity_Gym_EventScript_Intercom"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CorralCity_Gym_EventScript_Intercom"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CorralCity_Gym_EventScript_Intercom"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 32,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CorralCity_Gym_EventScript_Intercom"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CorralCity_Gym_EventScript_Intercom"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 42,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CorralCity_Gym_EventScript_Statue"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 42,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "CorralCity_Gym_EventScript_Statue"
+    }
+  ]
 }

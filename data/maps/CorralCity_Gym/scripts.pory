@@ -1,28 +1,86 @@
+// Corral City Gym: Marina's glass floor. The hall is closed rooms over one pitch-dark sea floor (Underwater_CorralCity_Gym, joined by
+// dive / emerge connections): read the maze through the glass, then dive at the right pool and swim it from memory. An intercom in
+// every closed room brings you back to the lobby, so nobody can be stuck there without Dive, and it's the way out after Marina.
+// Layout, checks and art: dev_scripts/corral_gym (plan_b2.py, install.py, maps.py).
+
 mapscripts CorralCity_Gym_MapScripts {}
 
-script CorralCity_Gym_EventScript_Leader {
-    trainerbattle_single(TRAINER_LEADER_MARINA, CorralCity_Gym_Text_Intro, CorralCity_Gym_Text_Defeat, CorralCity_Gym_EventScript_Defeated, NO_MUSIC)
-    msgbox(CorralCity_Gym_Text_Post, MSGBOX_AUTOCLOSE)
+script CorralCity_Gym_EventScript_Marina {
+    trainerbattle_single(TRAINER_LEADER_MARINA, CorralCity_Gym_Text_MarinaIntro, CorralCity_Gym_Text_MarinaDefeat, CorralCity_Gym_EventScript_Defeated, NO_MUSIC)
+    msgbox(CorralCity_Gym_Text_MarinaPost, MSGBOX_AUTOCLOSE)
 }
 
 script CorralCity_Gym_EventScript_Defeated {
     setflag(FLAG_BADGE06_GET)
+    settrainerflag(TRAINER_AISYAH)
+    settrainerflag(TRAINER_WEI_LUN)
+    settrainerflag(TRAINER_KAVITHA)
+    settrainerflag(TRAINER_ZHI_HAO)
+    settrainerflag(TRAINER_NURIN)
+    settrainerflag(TRAINER_HAZIQ)
     msgbox(format("{PLAYER} received the Marina Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
+    msgbox(CorralCity_Gym_Text_MarinaPost)
     release
 }
 
 script CorralCity_Gym_EventScript_Guide {
-    msgbox(format("Hey, Challenger! This is the Gym of Marina, who uses Water-type Pokémon.\pThe Gym's still being fitted out. For now it's just you, Marina and this empty hall!"), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("You swam all that in the dark and still beat Marina? You're part Wailmer!"))
+        release
+        end
+    }
+    msgbox(format("Hey, Challenger! Marina's at the far end, and the only way there is under the floor.\pIt's pitch dark down there. So look through the glass first! Learn the way, then dive and swim it from memory.\pSee a shadow? That's one of our divers, waiting down a wrong turning.\pEvery room's closed off, and not every pool leads on. If you're lost, call me on the intercom."))
+    checkfieldmove(FIELD_MOVE_SURF)
+    if (var(VAR_RESULT) == PARTY_SIZE) {
+        goto(CorralCity_Gym_EventScript_GuideNotReady)
+    }
+    checkfieldmove(FIELD_MOVE_DIVE)
+    if (var(VAR_RESULT) == PARTY_SIZE) {
+        goto(CorralCity_Gym_EventScript_GuideNotReady)
+    }
+    msgbox(format("Marina uses Water types. Electric and Grass moves are your best bet!"))
+    release
 }
 
-text CorralCity_Gym_Text_Intro {
-    format("I've swum every current around Pokétopia. Let's see if you can keep your head above water!")
+script CorralCity_Gym_EventScript_GuideNotReady {
+    msgbox(format("You'll need both Surf and Dive on your team, though. Come back when you've got them!"))
+    release
+    end
 }
 
-text CorralCity_Gym_Text_Defeat {
+script CorralCity_Gym_EventScript_Intercom {
+    lockall
+    msgbox(format("It's an intercom to the lobby.\pGuide: Need a way out? I can bring you back to the front door."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Guide: Right you are. Mind the dark!"))
+        releaseall
+        end
+    }
+    closemessage
+    warp(MAP_CORRAL_CITY_GYM, 16, 41)
+    waitstate
+    releaseall
+    end
+}
+
+script CorralCity_Gym_EventScript_Statue {
+    if (flag(FLAG_BADGE06_GET)) {
+        msgbox(format("Corral City Pokémon Gym\pMarina's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Corral City Pokémon Gym\pMarina's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+text CorralCity_Gym_Text_MarinaIntro {
+    format("Marina: You found your way in the dark. Most people come up in the wrong room and give up.\pI've swum every current around Pokétopia. Let's see if you can keep your head above water!")
+}
+
+text CorralCity_Gym_Text_MarinaDefeat {
     format("You read the tide better than I did today.")
 }
 
-text CorralCity_Gym_Text_Post {
-    format("The sea always gives back what you put into it.")
+text CorralCity_Gym_Text_MarinaPost {
+    format("Marina: The sea always gives back what you put into it.\pNo need to swim home. Use the intercom on the wall, and you'll be back at the door.")
 }

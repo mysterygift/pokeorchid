@@ -5083,7 +5083,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_LEADER_HANA ===
 Name: Hana
 Class: Leader
-Pic: Aroma Lady
+Pic: Hana
 Gender: Female
 Music: Female
 Double Battle: No
@@ -5120,7 +5120,7 @@ Ability: Leaf Guard
 === TRAINER_LEADER_MERU ===
 Name: Meru
 Class: Leader
-Pic: Leader Brawly
+Pic: Meru
 Gender: Male
 Music: Male
 Double Battle: No
@@ -5177,7 +5177,7 @@ Ability: Poison Touch
 === TRAINER_LEADER_MO ===
 Name: Mo
 Class: Leader
-Pic: Leader Wattson
+Pic: Mo
 Gender: Male
 Music: Male
 Double Battle: No
@@ -5275,7 +5275,7 @@ Ability: Water Veil
 === TRAINER_LEADER_LARRY ===
 Name: Larry
 Class: Leader
-Pic: Leader Norman
+Pic: Larry
 Gender: Male
 Music: Male
 Double Battle: No
@@ -5315,7 +5315,7 @@ Ability: Guts
 === TRAINER_LEADER_MARINA ===
 Name: Marina
 Class: Leader
-Pic: Swimmer F
+Pic: Marina
 Gender: Female
 Music: Female
 Double Battle: No
@@ -5351,7 +5351,7 @@ Ability: Schooling
 === TRAINER_LEADER_TORK ===
 Name: Tork
 Class: Leader
-Pic: Fisherman
+Pic: Tork
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -5408,7 +5408,7 @@ Ability: Oblivious
 === TRAINER_LEADER_FREA ===
 Name: Frea
 Class: Leader
-Pic: Expert F
+Pic: Frea
 Gender: Female
 Music: Female
 Double Battle: No
@@ -5454,39 +5454,39 @@ Ralts
 Level: 9
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
-=== TRAINER_TED ===
-Name: Ted
-Class: School Kid
-Pic: School Kid M
-Gender: Male
-Music: Male
+=== TRAINER_AISYAH ===
+Name: Aisyah
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Ralts
-Level: 17
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Lumineon
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-=== TRAINER_PAUL ===
-Name: Paul
-Class: School Kid
-Pic: School Kid M
+Mantine
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+=== TRAINER_WEI_LUN ===
+Name: Wei Lun
+Class: Swimmer M
+Pic: Swimmer M
 Gender: Male
-Music: Male
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Numel
-Level: 15
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Floatzel
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Oddish
-Level: 15
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Wingull
-Level: 15
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Crawdaunt
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_JERRY_2 ===
 Name: Jerry
@@ -5573,22 +5573,22 @@ Shroomish
 Level: 9
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
-=== TRAINER_GEORGIA ===
-Name: Georgia
-Class: School Kid
-Pic: School Kid F
+=== TRAINER_KAVITHA ===
+Name: Kavitha
+Class: Swimmer F
+Pic: Swimmer F
 Gender: Female
-Music: Girl
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Shroomish
-Level: 16
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Dewgong
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Beautifly
-Level: 16
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Starmie
+Level: 37
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_KAREN_2 ===
 Name: Karen
@@ -5803,22 +5803,22 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Focus Energy
 - Arm Thrust
 
-=== TRAINER_VICTOR ===
-Name: Victor
-Class: Winstrate
-Pic: Pokefan M
+=== TRAINER_ZHI_HAO ===
+Name: Zhi Hao
+Class: Swimmer M
+Pic: Swimmer M
 Gender: Male
-Music: Twins
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Taillow @ Oran Berry
-Level: 16
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Qwilfish
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
-Zigzagoon @ Oran Berry
-Level: 16
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Sharpedo
+Level: 37
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_MIGUEL_1 ===
 Name: Miguel
@@ -5942,18 +5942,22 @@ Delcatty @ Sitrus Berry
 Level: 38
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_VICTORIA ===
-Name: Victoria
-Class: Winstrate
-Pic: Pokefan F
+=== TRAINER_NURIN ===
+Name: Nurin
+Class: Swimmer F
+Pic: Swimmer F
 Gender: Female
-Music: Twins
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Basic Trainer
 
-Roselia @ Oran Berry
-Level: 17
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Lanturn
+Level: 37
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Gorebyss
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_SIEW_LING ===
 Name: Siew Ling
@@ -6169,22 +6173,22 @@ IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
 - Sand Attack
 - Dig
 
-=== TRAINER_VICKY ===
-Name: Vicky
-Class: Winstrate
-Pic: Expert F
-Gender: Female
-Music: Intense
+=== TRAINER_HAZIQ ===
+Name: Haziq
+Class: Swimmer M
+Pic: Swimmer M
+Gender: Male
+Music: Swimmer
 Double Battle: No
 AI: Basic Trainer
 
-Meditite
-Level: 18
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- High Jump Kick
-- Meditate
-- Confusion
-- Detect
+Kingler
+Level: 37
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Relicanth
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_SHELBY_1 ===
 Name: Shelby
@@ -6284,22 +6288,22 @@ Poochyena
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_BILLY ===
-Name: Billy
-Class: Youngster
-Pic: Youngster
+=== TRAINER_JIA_WEI ===
+Name: Jia Wei
+Class: Recruit
+Pic: Recruit
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zigzagoon
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bibarel
+Level: 41
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-Seedot
-Level: 7
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Furret
+Level: 41
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_SURIA ===
 Name: Suria
@@ -6339,18 +6343,22 @@ Budew
 Level: 11
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-=== TRAINER_JOEY ===
-Name: Joey
-Class: Youngster
-Pic: Youngster
+=== TRAINER_RAJAN ===
+Name: Rajan
+Class: Gentleman
+Pic: Gentleman
 Gender: Male
-Music: Male
+Music: Rich
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Machop
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Persian
+Level: 42
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Stantler
+Level: 42
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_BEN ===
 Name: Ben
@@ -6377,83 +6385,73 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Yawn
 - Pound
 
-=== TRAINER_QUINCY ===
-Name: Quincy
-Class: Cooltrainer
-Pic: Cooltrainer M
+=== TRAINER_ZHEN_YU ===
+Name: Zhen Yu
+Class: Pokemaniac
+Pic: Pokemaniac
 Gender: Male
-Music: Cool
-Items: Full Restore
+Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Slaking
-Level: 43
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Attract
-- Ice Beam
-- Thunderbolt
-- Flamethrower
+Lickilicky
+Level: 41
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-Dusclops
-Level: 43
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Skill Swap
-- Protect
-- Will O Wisp
-- Toxic
+Porygon2
+Level: 42
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-=== TRAINER_KATELYNN ===
-Name: Katelynn
-Class: Cooltrainer
-Pic: Cooltrainer F
+=== TRAINER_SYAFIQ ===
+Name: Syafiq
+Class: Recruit
+Pic: Recruit
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Raticate
+Level: 41
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Greedent
+Level: 42
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+=== TRAINER_XIN_YI ===
+Name: Xin Yi
+Class: Influencer
+Pic: Influencer
 Gender: Female
-Music: Cool
-Items: Full Restore
+Music: Female
 Double Battle: No
 AI: Basic Trainer
 
-Gardevoir
-Level: 43
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Skill Swap
-- Psychic
-- Thunderbolt
-- Calm Mind
+Lopunny
+Level: 42
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-Slaking
-Level: 43
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Earthquake
-- Shadow Ball
-- Aerial Ace
-- Brick Break
+Cinccino
+Level: 42
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-=== TRAINER_JAYLEN ===
-Name: Jaylen
-Class: Youngster
-Pic: Youngster
+=== TRAINER_SURESH ===
+Name: Suresh
+Class: Executive
+Pic: Executive
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Trapinch
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Braviary
+Level: 42
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-=== TRAINER_DILLON ===
-Name: Dillon
-Class: Youngster
-Pic: Youngster
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Aron
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ursaring
+Level: 42
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_CALVIN_2 ===
 Name: Calvin
@@ -6527,39 +6525,39 @@ Mightyena
 Level: 36
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_EDDIE ===
-Name: Eddie
-Class: Youngster
-Pic: Youngster
+=== TRAINER_WEE_KIAT ===
+Name: Wee Kiat
+Class: Executive
+Pic: Executive
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zigzagoon
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Indeedee
+Level: 42
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-Zigzagoon
-Level: 16
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bouffalant
+Level: 43
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-=== TRAINER_ALLEN ===
-Name: Allen
-Class: Youngster
-Pic: Youngster
+=== TRAINER_BOON_HUAT ===
+Name: Boon Huat
+Class: Expert
+Pic: Expert M
 Gender: Male
-Music: Male
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zigzagoon
-Level: 4
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Kangaskhan
+Level: 43
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-Taillow
-Level: 3
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snorlax
+Level: 43
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
 === TRAINER_TIMMY ===
 Name: Timmy

@@ -375,6 +375,22 @@ static const struct SpriteFrameImage sPicTable_Digger[] = {
     overworld_frame(gObjectEventPic_Digger, 8, 4, 1),
 };
 
+static const struct SpriteFrameImage sPicTable_Tractor[] = {
+    overworld_frame(gObjectEventPic_Tractor, 8, 8, 0),
+    overworld_frame(gObjectEventPic_Tractor, 8, 8, 1),
+    overworld_frame(gObjectEventPic_Tractor, 8, 8, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_Wagon[] = {
+    overworld_frame(gObjectEventPic_Wagon, 8, 8, 0),
+    overworld_frame(gObjectEventPic_Wagon, 8, 8, 1),
+};
+
+static const struct SpriteFrameImage sPicTable_WagonEmpty[] = {
+    overworld_frame(gObjectEventPic_Wagon, 8, 8, 2),
+    overworld_frame(gObjectEventPic_Wagon, 8, 8, 3),
+};
+
 static const struct SpriteFrameImage sPicTable_Forklift[] = {
     overworld_frame(gObjectEventPic_Forklift, 8, 4, 0),
     overworld_frame(gObjectEventPic_Forklift, 8, 4, 1),
@@ -1428,6 +1444,34 @@ static const struct SpriteFrameImage sPicTable_Sage[] = {
 
 static const struct SpriteFrameImage sPicTable_Maria[] = {
     overworld_ascending_frames(gObjectEventPic_Maria, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Marina[] = {
+    overworld_ascending_frames(gObjectEventPic_Marina, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Hana[] = {
+    overworld_ascending_frames(gObjectEventPic_Hana, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Meru[] = {
+    overworld_ascending_frames(gObjectEventPic_Meru, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Tork[] = {
+    overworld_ascending_frames(gObjectEventPic_Tork, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Mo[] = {
+    overworld_ascending_frames(gObjectEventPic_Mo, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Larry[] = {
+    overworld_ascending_frames(gObjectEventPic_Larry, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Frea[] = {
+    overworld_ascending_frames(gObjectEventPic_Frea, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_SageLeader[] = {

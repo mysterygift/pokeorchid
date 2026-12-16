@@ -6337,6 +6337,28 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_CORRAL_CITY_GYM",
+      "name": "CorralCity_Gym_Layout",
+      "width": 33,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_CorralGym",
+      "border_filepath": "data/layouts/CorralCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/CorralCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UNDERWATER_CORRAL_CITY_GYM",
+      "name": "Underwater_CorralCity_Gym_Layout",
+      "width": 33,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/Underwater_CorralCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Underwater_CorralCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_MOONGROVE_CITY_GYM",
       "name": "MoongroveCity_Gym_Layout",
       "width": 26,
@@ -6345,6 +6367,72 @@
       "secondary_tileset": "gTileset_MoongroveGym",
       "border_filepath": "data/layouts/MoongroveCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/MoongroveCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_CITY_GYM",
+      "name": "ChanguCity_Gym_Layout",
+      "width": 18,
+      "height": 15,
+      "primary_tileset": "gTileset_ChanguGymPrimary",
+      "secondary_tileset": "gTileset_ChanguGym",
+      "border_filepath": "data/layouts/ChanguCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_CITY_GYM_2F",
+      "name": "ChanguCity_Gym_2F_Layout",
+      "width": 29,
+      "height": 22,
+      "primary_tileset": "gTileset_ChanguGymPrimary",
+      "secondary_tileset": "gTileset_ChanguGym",
+      "border_filepath": "data/layouts/ChanguCity_Gym_2F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguCity_Gym_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_CITY_GYM_3F",
+      "name": "ChanguCity_Gym_3F_Layout",
+      "width": 30,
+      "height": 22,
+      "primary_tileset": "gTileset_ChanguGymPrimary",
+      "secondary_tileset": "gTileset_ChanguGym",
+      "border_filepath": "data/layouts/ChanguCity_Gym_3F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguCity_Gym_3F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_CITY_GYM_4F",
+      "name": "ChanguCity_Gym_4F_Layout",
+      "width": 30,
+      "height": 22,
+      "primary_tileset": "gTileset_ChanguGymPrimary",
+      "secondary_tileset": "gTileset_ChanguGym",
+      "border_filepath": "data/layouts/ChanguCity_Gym_4F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguCity_Gym_4F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_CITY_GYM_5F",
+      "name": "ChanguCity_Gym_5F_Layout",
+      "width": 30,
+      "height": 22,
+      "primary_tileset": "gTileset_ChanguGymPrimary",
+      "secondary_tileset": "gTileset_ChanguGym",
+      "border_filepath": "data/layouts/ChanguCity_Gym_5F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguCity_Gym_5F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_CITY_GYM_6F",
+      "name": "ChanguCity_Gym_6F_Layout",
+      "width": 20,
+      "height": 14,
+      "primary_tileset": "gTileset_ChanguGymPrimary",
+      "secondary_tileset": "gTileset_ChanguGym",
+      "border_filepath": "data/layouts/ChanguCity_Gym_6F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguCity_Gym_6F/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -6471,10 +6559,10 @@
     {
       "id": "LAYOUT_PINESTAMP_TOWN",
       "name": "PinestampTown_Layout",
-      "width": 32,
-      "height": 28,
+      "width": 42,
+      "height": 38,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_Pinestamp",
       "border_filepath": "data/layouts/PinestampTown/border.bin",
       "blockdata_filepath": "data/layouts/PinestampTown/map.bin",
       "layout_version": "emerald"

@@ -31,6 +31,7 @@ void InitTilesetAnim_Gateway(void);
 void InitTilesetAnim_Underwater(void);
 void InitTilesetAnim_SootopolisGym(void);
 void InitTilesetAnim_TimahGym(void);
+void InitTilesetAnim_CorralGym(void);
 void InitTilesetAnim_MoongroveGym(void);
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);

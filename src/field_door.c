@@ -284,6 +284,7 @@ static const u8 sDoorAnimPalettes_Dewford[] = {0, 0, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_Slateport[] = {6, 6, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Mauville[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_Verdanturf[] = {6, 6, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_PinestampLogHouse[] = {6, 6, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_LilycoveWooden[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_Contest[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PetalburgGym[] = {6, 6, 6, 6, 6, 6, 6, 6};
@@ -745,6 +746,31 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_ColdStorage
     },
     // sevii-door-table end
+    // Pinestamp's log houses are Verdanturf's in walnut: the same door tiles, other palettes
+    {
+        .metatileNum = METATILE_Pinestamp_Door_LogHouse,
+        .tileset = &gTileset_Pinestamp,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Verdanturf,
+        .palettes = sDoorAnimPalettes_PinestampLogHouse
+    },
+    {
+        .metatileNum = METATILE_Pinestamp_Door_LogHouse,
+        .tileset = &gTileset_PinestampFestival,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Verdanturf,
+        .palettes = sDoorAnimPalettes_PinestampLogHouse
+    },
+    {
+        .metatileNum = METATILE_Pinestamp_Door_LogHouse,
+        .tileset = &gTileset_PinestampAllotments,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Verdanturf,
+        .palettes = sDoorAnimPalettes_PinestampLogHouse
+    },
     // Tosa Port uses a copy of Slateport (gTileset_TosaPort) with the same metatile IDs
     {
         .metatileNum = METATILE_Slateport_Door,

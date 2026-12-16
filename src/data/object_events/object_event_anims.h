@@ -1264,6 +1264,100 @@ static const union AnimCmd *const sAnimTable_Vehicle[] = {
     [ANIM_STD_GO_FASTEST_EAST] = sAnim_VehicleGoRight,
 };
 
+// Farm vehicles (tractor, hay wagon): west is east mirrored. Driving needs four frames, as above.
+static const union AnimCmd sAnim_FarmVehicle0[] =
+{
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_FarmVehicle0Flip[] =
+{
+    ANIMCMD_FRAME(0, 8, .hFlip = TRUE),
+    ANIMCMD_FRAME(0, 8, .hFlip = TRUE),
+    ANIMCMD_FRAME(0, 8, .hFlip = TRUE),
+    ANIMCMD_FRAME(0, 8, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_FarmVehicle1[] =
+{
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_FarmVehicle2[] =
+{
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_FarmVehicle2Flip[] =
+{
+    ANIMCMD_FRAME(2, 8, .hFlip = TRUE),
+    ANIMCMD_FRAME(2, 8, .hFlip = TRUE),
+    ANIMCMD_FRAME(2, 8, .hFlip = TRUE),
+    ANIMCMD_FRAME(2, 8, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+// frames: south, north, east
+static const union AnimCmd *const sAnimTable_Tractor[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_FarmVehicle0,
+    [ANIM_STD_FACE_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_FACE_WEST] = sAnim_FarmVehicle2Flip,
+    [ANIM_STD_FACE_EAST] = sAnim_FarmVehicle2,
+    [ANIM_STD_GO_SOUTH] = sAnim_FarmVehicle0,
+    [ANIM_STD_GO_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_WEST] = sAnim_FarmVehicle2Flip,
+    [ANIM_STD_GO_EAST] = sAnim_FarmVehicle2,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_FarmVehicle0,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_FarmVehicle2Flip,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_FarmVehicle2,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_FarmVehicle0,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_FarmVehicle2Flip,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_FarmVehicle2,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_FarmVehicle0,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_FarmVehicle2Flip,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_FarmVehicle2,
+};
+
+// frames: side, end
+static const union AnimCmd *const sAnimTable_Wagon[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_FACE_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_FACE_WEST] = sAnim_FarmVehicle0Flip,
+    [ANIM_STD_FACE_EAST] = sAnim_FarmVehicle0,
+    [ANIM_STD_GO_SOUTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_WEST] = sAnim_FarmVehicle0Flip,
+    [ANIM_STD_GO_EAST] = sAnim_FarmVehicle0,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_FarmVehicle0Flip,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_FarmVehicle0,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_FarmVehicle0Flip,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_FarmVehicle0,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_FarmVehicle1,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_FarmVehicle0Flip,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_FarmVehicle0,
+};
+
 static const union AnimCmd *const sAnimTable_QuintyPlump[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_QuintyPlumpFaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_QuintyPlumpFaceNorth,

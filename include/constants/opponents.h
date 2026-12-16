@@ -295,14 +295,14 @@
 #define TRAINER_LEADER_TORK                 271
 #define TRAINER_LEADER_FREA                 272
 #define TRAINER_JERRY_1                     273
-#define TRAINER_TED                         274  // FREE
-#define TRAINER_PAUL                        275  // FREE
+#define TRAINER_AISYAH                      274  // Corral Gym (was TRAINER_TED)
+#define TRAINER_WEI_LUN                     275  // Corral Gym (was TRAINER_PAUL)
 #define TRAINER_JERRY_2                     276
 #define TRAINER_JERRY_3                     277
 #define TRAINER_JERRY_4                     278
 #define TRAINER_JERRY_5                     279
 #define TRAINER_KAREN_1                     280
-#define TRAINER_GEORGIA                     281  // FREE
+#define TRAINER_KAVITHA                     281  // Corral Gym (was TRAINER_GEORGIA)
 #define TRAINER_KAREN_2                     282
 #define TRAINER_KAREN_3                     283
 #define TRAINER_KAREN_4                     284
@@ -313,14 +313,14 @@
 #define TRAINER_ANNA_AND_MEG_3              289
 #define TRAINER_ANNA_AND_MEG_4              290
 #define TRAINER_ANNA_AND_MEG_5              291
-#define TRAINER_VICTOR                      292  // FREE
+#define TRAINER_ZHI_HAO                     292  // Corral Gym (was TRAINER_VICTOR)
 #define TRAINER_MIGUEL_1                    293
 #define TRAINER_COLTON                      294
 #define TRAINER_MIGUEL_2                    295
 #define TRAINER_MIGUEL_3                    296
 #define TRAINER_MIGUEL_4                    297
 #define TRAINER_MIGUEL_5                    298
-#define TRAINER_VICTORIA                    299  // FREE
+#define TRAINER_NURIN                       299  // Corral Gym (was TRAINER_VICTORIA)
 #define TRAINER_SIEW_LING                   300
 #define TRAINER_BETHANY                     301
 #define TRAINER_ISABEL_1                    302
@@ -333,28 +333,28 @@
 #define TRAINER_TIMOTHY_3                   309
 #define TRAINER_TIMOTHY_4                   310
 #define TRAINER_TIMOTHY_5                   311
-#define TRAINER_VICKY                       312  // FREE
+#define TRAINER_HAZIQ                       312  // Corral Gym (was TRAINER_VICKY)
 #define TRAINER_SHELBY_1                    313
 #define TRAINER_SHELBY_2                    314
 #define TRAINER_SHELBY_3                    315
 #define TRAINER_SHELBY_4                    316
 #define TRAINER_SHELBY_5                    317
 #define TRAINER_CALVIN_1                    318
-#define TRAINER_BILLY                       319  // FREE
+#define TRAINER_JIA_WEI                     319  // Changu Gym (was TRAINER_BILLY)
 #define TRAINER_SURIA                       320
 #define TRAINER_WEI_MING                    321
-#define TRAINER_JOEY                        322  // FREE
+#define TRAINER_RAJAN                       322  // Changu Gym (was TRAINER_JOEY)
 #define TRAINER_BEN                         323
-#define TRAINER_QUINCY                      324  // FREE
-#define TRAINER_KATELYNN                    325  // FREE
-#define TRAINER_JAYLEN                      326  // FREE
-#define TRAINER_DILLON                      327  // FREE
+#define TRAINER_ZHEN_YU                     324  // Changu Gym (was TRAINER_QUINCY)
+#define TRAINER_SYAFIQ                      325  // Changu Gym (was TRAINER_KATELYNN)
+#define TRAINER_XIN_YI                      326  // Changu Gym (was TRAINER_JAYLEN)
+#define TRAINER_SURESH                      327  // Changu Gym (was TRAINER_DILLON)
 #define TRAINER_CALVIN_2                    328
 #define TRAINER_CALVIN_3                    329
 #define TRAINER_CALVIN_4                    330
 #define TRAINER_CALVIN_5                    331
-#define TRAINER_EDDIE                       332  // FREE
-#define TRAINER_ALLEN                       333  // FREE
+#define TRAINER_WEE_KIAT                    332  // Changu Gym (was TRAINER_EDDIE)
+#define TRAINER_BOON_HUAT                   333  // Changu Gym (was TRAINER_ALLEN)
 #define TRAINER_TIMMY                       334  // FREE
 #define TRAINER_WALLACE                     335
 #define TRAINER_ANDREW                      336  // FREE

@@ -57,6 +57,40 @@ SenokoCity_EventScript_Npc5::
 	return
 
 
+SenokoCity_EventScript_CaptainHassan::
+# 41 "data/maps/SenokoCity/scripts.pory"
+	lock
+# 42 "data/maps/SenokoCity/scripts.pory"
+	faceplayer
+# 43 "data/maps/SenokoCity/scripts.pory"
+	goto_if_unset FLAG_RECEIVED_HM_SURF, SenokoCity_EventScript_CaptainHassan_2
+SenokoCity_EventScript_CaptainHassan_1:
+# 53 "data/maps/SenokoCity/scripts.pory"
+	msgbox SenokoCity_EventScript_CaptainHassan_Text_2
+# 54 "data/maps/SenokoCity/scripts.pory"
+	release
+	return
+
+SenokoCity_EventScript_CaptainHassan_2:
+# 44 "data/maps/SenokoCity/scripts.pory"
+	msgbox SenokoCity_EventScript_CaptainHassan_Text_0
+# 45 "data/maps/SenokoCity/scripts.pory"
+	giveitem ITEM_HM_SURF
+# 46 "data/maps/SenokoCity/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq SenokoCity_EventScript_CaptainHassan_5
+# 51 "data/maps/SenokoCity/scripts.pory"
+	setflag FLAG_RECEIVED_HM_SURF
+	goto SenokoCity_EventScript_CaptainHassan_1
+
+SenokoCity_EventScript_CaptainHassan_5:
+# 47 "data/maps/SenokoCity/scripts.pory"
+	msgbox SenokoCity_EventScript_CaptainHassan_Text_1
+# 48 "data/maps/SenokoCity/scripts.pory"
+	release
+	end
+
+
 SenokoCity_EventScript_TownSign_Text_0:
 # 8 "data/maps/SenokoCity/scripts.pory"
 	.string "Senoko City\n"
@@ -100,3 +134,22 @@ SenokoCity_EventScript_Npc5_Text_0:
 	.string "Senoko was a sleepy place before the\n"
 	.string "turbines. Now it powers the whole\l"
 	.string "region.$"
+
+SenokoCity_EventScript_CaptainHassan_Text_0:
+# 44 "data/maps/SenokoCity/scripts.pory"
+	.string "Captain Hassan: I ran the ferry from\n"
+	.string "here to Corral City for twenty years.\l"
+	.string "Then the trains came.\p"
+	.string "The sea's still there, though. Take this,\n"
+	.string "and let your Pokémon be the ferry.$"
+
+SenokoCity_EventScript_CaptainHassan_Text_1:
+# 47 "data/maps/SenokoCity/scripts.pory"
+	.string "Captain Hassan: No room in your Bag?\n"
+	.string "Sort it out, then come back.$"
+
+SenokoCity_EventScript_CaptainHassan_Text_2:
+# 53 "data/maps/SenokoCity/scripts.pory"
+	.string "Captain Hassan: Your Pokémon won't\n"
+	.string "Surf for you until you have five Badges.\l"
+	.string "Mo's makes the fifth.$"

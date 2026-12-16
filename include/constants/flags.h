@@ -686,7 +686,7 @@
 #define FLAG_CHANGU_CARGO_DOOR_OPEN  0x271 // Changu Airport: cargo grunt beaten, the secret door to the hidden base stays open and he is gone (was FLAG_UNUSED_0x271)
 #define FLAG_CHANGU_BASE_ENTRANCE_DONE  0x272 // Changu Airport hidden base: entrance scene done, the male grunt is gone and the female grunt stands aside (was FLAG_UNUSED_0x272)
 #define FLAG_NO_WHITEOUT  0x273 // Orchid: B_FLAG_NO_WHITEOUT, losing to a Trainer carries on the script (Maria's borrowed cats); whiting out clears it (was FLAG_UNUSED_0x273)
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
+#define FLAG_ITEM_CORRAL_GYM_BIG_PEARL  0x274 // Corral Gym item ball: the Big Pearl in the closed room (was FLAG_UNUSED_0x274)
 #define FLAG_UNUSED_0x275  0x275 // Unused Flag
 #define FLAG_UNUSED_0x276  0x276 // Unused Flag
 #define FLAG_UNUSED_0x277  0x277 // Unused Flag
