@@ -243,10 +243,121 @@ Pak has a real team since T2 (Sableye, Klefki, Carbink and Grimmsnarl, Lv 44 to 
 
 **Phase 7 built the rest:** his pitch on the green is the player's, and the harvest festival follows. Both start from `JURAN_CASINO_GONE`. See "What phase 7 settled" in `pinestamp_allotments.md`.
 
+## For later: Tycoon Pak and Tycoon Choi
+
+A note set aside, not a full plan yet (the owner, 16 December 2026). Both slipped away from the casino, and **each gets a side quest as big as Tycoon Lee's.** Like the
+ranch with the Sevii Arc, finishing one unlocks bonus content. The Sevii Arc itself belongs to the old seafarer (phase 13 in `pinestamp_allotments.md`).
+
+| Side quest | Where | Unlocks | Password for the sailor in Wavebreak Town |
+|---|---|---|---|
+| **Tycoon Pak**, the banker, with Captain Stern | Hiding at a resort on Pokétopia | **Holon**, then **Villa de Pula** for beating him | `DELTA` for Holon |
+| **Tycoon Choi**, part one | Tosa | **Eon Island** | `SOULDEW` |
+| **Tycoon Choi**, part two | Tiksi, after Matt and Team Torrent are beaten on top of Mt. Drake | **Newmoon and Fullmoon Islands** | `NIGHTMARE` and `LUNARWING` |
+
+**Choi is a shipping magnate** (the owner liked this outline; the details are still a draft). Choi's boats carried Team Torrent's smuggled Pokémon, which is where the money came from and why Choi was seeing Lee.
+
+1. **Part one, Tosa.** Choi is after rarer cargo: a pair of Pokémon from an island on no chart, Latias and Latios. The player stops the ship at Tosa Port and battles Choi, who gets away. The
+   captain's chart is left behind, with the password on it.
+2. **Part two, Tiksi.** With Matt beaten, Choi takes over what's left of the smuggling from Furong Village, where nobody has slept properly since the last shipment came in. The player finishes Choi
+   there, and the nightmares lead to Newmoon and Fullmoon Islands, Darkrai and Cresselia.
+3. **The carrots** are the running joke, and how the player tracks Choi down: Choi can't resist buying theirs.
+
+**Pak is the money behind the Battle Park** (the owner, 16 December 2026), hiding out at a resort on Pokétopia. **Beating him is the end of the game's story,** so his last battle comes after everything else,
+Choi included. **Holon comes before that battle** (decided). He disappears, vowing to return, but first gives the player the keys to his manor on the island: **Villa de Pula**, below.
+
+**The Battle Park opens after Tiksi** (the owner, 16 December 2026), as `TODO.md` has it: Haru sets it up once Matt is beaten. Two things in the game have to match:
+
+- **The talent scouts in Victory Village** work for the park's Factory, Dungeon, Spire and Club before it's open, so they say they're recruiting for a park that opens soon. **Done** (`74132852e4`), and they go back to their
+  old lines once `FLAG_TEAM_TORRENT_FINISHED` is set.
+- **The entrance,** from Pokétopia Gate, is open from the start. It stays that way until the Mt. Drake scene is built and sets `FLAG_TEAM_TORRENT_FINISHED`: shut any sooner, nothing could open it and the park couldn't be
+  tested. Build the two together, with somebody at the door saying it isn't open yet, and the debug menu able to open it.
+
+**The Spire Tycoon is a red herring** (the owner, 16 December 2026). The trail leads to "a tycoon at the Battle Park", and the Battle Spire's boss goes by that title, gives no name and never comes down. It isn't
+Pak: the Spire Tycoon is somebody else.
+
+**How the red herring plays out** (agreed): people at the Battle Park all point up at the Spire. The player asks in its lobby, and the guide laughs: the Spire Tycoon has never had any money, only a title. What gives
+Pak away is who pays the bills, and those go to Battle Resort. It's cleared up in the lobby, so nobody has to climb 100 floors for the story. Anyone who does reach the top gets a line about being mistaken for a banker.
+
+**Tiksi comes first.** The owner wants much more depth there, in routes and dungeons, with a heavy Sinnoh influence. That's being planned in its own session, as `docs/orchid/tiksi.md`.
+
+**Captain Stern is in the Holon one** (the owner, 16 December 2026), because he has Delta Pokémon in his team. He's the Elite Four's Steel specialist, and sailed the seas for thirty years
+before that.
+
+- **He's in the game,** on `dev` with the rest of the League since `460087d816`. See "Opening the League" in `kitakami_mochi.md`.
+- **His Deltas are Kingler and Gyarados,** beside Skarmory, Dhelmise and Mawlusc, Lv 52 to 55. He's the only one of the five with any, Champion Haru included.
+- **The hint is already there.** Before his battle he says part of his crew came aboard at Holon, where the sea does strange things to Pokémon. This side quest is where the player finds out
+  what he meant. Holon's password only works for a Champion, so the player has always met him first.
+
+What's already in the game to build on:
+
+- **Pak,** the banker, has a battle and a real team. He left the counting room with some of the money.
+- **Choi,** the big boss, has sprites and a stand-in team, and has never been fought. He has only been seen leaving Lee's office, with a carrot, claiming to have been in Telok.
+- **All four passwords work now,** for a player who is Champion (`src/voyages.c`). Phase 13's full-screen window can be reused to give them out.
+- **`FLAG_TEAM_TORRENT_FINISHED`** can open the Tiksi side quest, once the scene on Mt. Drake sets it.
+
+Suggestions, not decided:
+
+- **Pak's side quest in two parts, like Choi's,** with Holon between them:
+  1. **With Stern:** somebody is selling Delta Pokémon in Tosa. Stern knows where they come from, and wants to know who. When the trail runs out he gives the player `DELTA`, the word he used to
+     sail there.
+  2. **After Holon, and after Choi:** beaten, Faba leaves behind the papers for the research tower. The same name is paying for that and for the Battle Park, so the player goes to find Pak at
+     the resort.
+- **Haru may not know.** Haru could have taken Pak's money for the Battle Park without knowing whose it was. Nothing Haru says at the League contradicts that.
+
+### Villa de Pula
+
+Pak's old manor in Battle Resort on Pokétopia, and the player's once they have the keys. It's much like the villa in Pokémon Platinum: a big house to fill with furniture, using the same decorating as secret bases
+(the owner, 16 December 2026). **Furniture only,** so no secret base traps or tricks.
+
+- **The hard part is done.** The Pinestamp cottage already turned secret base decorating into a house with a furniture catalogue (`src/cottage.c`). The villa can use the same code.
+- **No new save space.** The game saves 20 secret bases, and the cottage uses the first. Give the villa one for each room, perhaps three or four. Record mixing can fill the others, so it has to leave
+  the villa's alone.
+- **The limits:** 16 pieces of furniture in a room, and no room more than 16 by 16 tiles.
+- **One collection of furniture** is shared with the cottage, as each piece owned can only stand in one place.
+- **Its tileset** has to keep the secret base blocks `0x200` to `0x340` where they are, as the cottage's does, because the furniture is drawn from them.
+- **Art:** the manor outside, the rooms inside, and grander furniture than the cottage's. Mockups first.
+
+### Battle Resort
+
+**What makes the villa different from the cottage** (the owner's idea, 16 December 2026). The villa stands in **Battle Resort**, a small resort near the Battle Park. The player moving in attracts new people,
+who set up a **ribbon syndicate** and **Pokémon contests** there.
+
+| | Pinestamp cottage | Villa de Pula |
+|---|---|---|
+| What it's for | Living and working: bed, kitchen, farm | Showing off: visitors, parties, a name for yourself |
+| What furnishing it does | Makes it yours | Brings people to the resort, so the place outside grows too |
+| What it leads to | Markets and the harvest | Ribbons and contests |
+| When | Early on | After the story ends |
+
+How it could go (a suggestion):
+
+| Step | What brings it on | What arrives |
+|---|---|---|
+| 1 | The keys | A sleepy resort: a few shut villas, a café, and a manor under dust sheets |
+| 2 | One room furnished | The first visitors call, and a furniture dealer opens |
+| 3 | Two rooms, and a party | The **ribbon syndicate** takes over a shut villa. Like the one in Platinum, it only lets in a Pokémon with enough ribbons |
+| 4 | Every room | The **contest hall** opens, and the resort is full of people |
+
+**Contests**
+- **The contests themselves are still in the game:** the five halls, the judging, the rivals and the ribbons. Nothing leads to them, and their lobby is gone, so they need a lobby and somebody to sign up with.
+- **Contest details are hidden** in the summary screen and the move menus (`C_HIDE_CONTEST_DATA`), and the PokéNav's Condition and Ribbons pages were retired. Contests need the first switched back on, and
+  somewhere to see condition and ribbons, perhaps the Rotom Phone.
+- **Pokéblocks need a home.** The Berry Blender's scripts are there, but no map uses them. Berries from the farm could go straight into it, which ties Pinestamp in.
+
+**The ribbon syndicate**
+- Seven of the ribbons a Pokémon can hold (Marine, Land, Sky, Country, National, Earth and World) are never given out in this game, so the syndicate can have its own **with no new save space**. They'd need renaming
+  and redrawing.
+- In Platinum it sells very expensive ribbons and has a spa that makes Pokémon friendlier. Both would give a rich player something to spend on.
+
+**Size:** this is several phases: the resort and the villa, the visitors, the syndicate, then contests, which are the biggest.
+
+**To decide:** whether Pak is hiding in Battle Resort itself, which would put the last battle, the keys and the villa in one place; and whether these side quests wait for the
+farm story to be finished.
+
 ## To decide
 
-1. What Tycoon Choi does next, and a real team to go with it. Pak slips away too, so both are free for later.
-2. Where the main story finishes Team Torrent, so it can set `FLAG_TEAM_TORRENT_FINISHED`.
+1. What Tycoon Pak and Tycoon Choi do next, and a real team for Choi: see the note above.
+2. The scene that finishes Team Torrent isn't written yet. It's on top of Mt. Drake in Tiksi, and it has to set `FLAG_TEAM_TORRENT_FINISHED`.
 
 **Decided** (the owner, 16 December 2026): Lee's name; he's the hotelier; the banker is Tycoon Pak and the big boss is Tycoon Choi; he keeps the spare orange stall, so the ones in `mockups/tycoon_2_stalls.png` aren't used; signing
 costs no more than the plan says; his grip builds up even if the player refuses, so sales take at most 3 off it a market; and Shelly turns on him in the counting room.
