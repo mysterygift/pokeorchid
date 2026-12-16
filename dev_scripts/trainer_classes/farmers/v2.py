@@ -210,7 +210,7 @@ def ripe(c, rows, x0, y0, pivot, n=5.0, bend=0.02):
         c[y][x] = "h" if v < 0.1 else "y" if v < 0.55 else "Y" if v < 1.02 else "m"
 
 
-def front_b():
+def front_b(sheaf=True):
     c = V1.front_b()
     heads = [r[:] for r in c]
     for y in range(64):                                                         # take the sheaf off, keep the gloves
@@ -234,22 +234,23 @@ def front_b():
     stamp(c, 44, 25, ["qpppqqQ", "QpppqqqQ", "QqpppqqqQ"])
     stamp(c, 46, 28, ["xqppqqqQ", ".xqpppqQ", "..qpppqQ", ".VqppqqQ"])
     gloves = {(x, y): v for y, r in enumerate(c) for x, v in enumerate(r) if v in "vV" and y < 40}
-    for x in range(19, 59):                                                     # stalks: a bundle, so light above and brown below
-        mid, half = round(28 + (x - 24) * 0.32), 3 if x < 50 else 2
-        for k in range(-half, half + 1):
-            run = (x + 3 * k) % 11
-            v = "d" if k == half else "m" if k == half - 1 and half == 3 else "Y" if k >= half - 2 + (half == 2) else "y"
-            if k == -half:
-                v = "h" if run < 7 else "y"
-            elif v == "y" and run < 4:
-                v = "Y"
-            elif v == "Y" and run < 3:
-                v = "y" if k < 1 else "m"
-            c[mid + k][x] = v
-    for y, x1 in ((36, 58), (37, 56), (38, 58), (39, 57), (40, 58)):
-        stamp(c, x1, y, ["_" * 6])
-    ripe(c, ["".join("y" if x <= 23 and (heads[y][x] in "yYd") and not (x >= 14 and y >= 28) else "." for x in range(24)) for y in range(15, 35)],
-         0, 15, (27, 30))
+    if sheaf:
+        for x in range(19, 59):                                                     # stalks: a bundle, so light above and brown below
+            mid, half = round(28 + (x - 24) * 0.32), 3 if x < 50 else 2
+            for k in range(-half, half + 1):
+                run = (x + 3 * k) % 11
+                v = "d" if k == half else "m" if k == half - 1 and half == 3 else "Y" if k >= half - 2 + (half == 2) else "y"
+                if k == -half:
+                    v = "h" if run < 7 else "y"
+                elif v == "y" and run < 4:
+                    v = "Y"
+                elif v == "Y" and run < 3:
+                    v = "y" if k < 1 else "m"
+                c[mid + k][x] = v
+        for y, x1 in ((36, 58), (37, 56), (38, 58), (39, 57), (40, 58)):
+            stamp(c, x1, y, ["_" * 6])
+        ripe(c, ["".join("y" if x <= 23 and (heads[y][x] in "yYd") and not (x >= 14 and y >= 28) else "." for x in range(24)) for y in range(15, 35)],
+             0, 15, (27, 30))
     for (x, y), v in gloves.items():
         c[y][x] = v
     stamp(c, 20, 25, ["...VV...", ".VvvvV..", "VvvvvvV.", "VvvVvvVV", ".VvvVvVV", "..VVvVVV"])
