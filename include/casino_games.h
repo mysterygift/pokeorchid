@@ -50,7 +50,6 @@ struct CasinoGame
     void (*open)(void);     // lays the table, once everything's loaded and before it can be seen
     void (*state)(void);    // the first state
     void (*everyFrame)(void);
-    void (*vblank)(void);
     u16 sheets; // bits
     u16 pals;
     u16 workSize;
@@ -101,6 +100,7 @@ void Casino_StackChips(struct Sprite **chips, u32 coins, s32 x, s32 foot, u32 su
 void Casino_ClearChips(struct Sprite **chips);
 void Casino_LoadCard(struct Sprite *sprite, u32 card);
 void Casino_GreyPal(enum CasinoPal pal); // of somebody who's out
+void Casino_RestorePal(enum CasinoPal pal);
 void Casino_Sparkle(const u8 (*places)[2], u32 count); // until Casino_StopSparkling
 void Casino_StopSparkling(void);
 s32 Casino_Sin(u32 angle); // 0x10000 all the way round, 0x100 the most

@@ -563,6 +563,11 @@ void Casino_GreyPal(enum CasinoPal pal)
     LoadPalette(colors, OBJ_PLTT_ID(IndexOfSpritePaletteTag(PAL_TAG + pal)), PLTT_SIZE_4BPP);
 }
 
+void Casino_RestorePal(enum CasinoPal pal)
+{
+    LoadPalette(sSpritePals[pal], OBJ_PLTT_ID(IndexOfSpritePaletteTag(PAL_TAG + pal)), PLTT_SIZE_4BPP);
+}
+
 static void SpriteCB_Sparkle(struct Sprite *sprite)
 {
     sprite->invisible = (++sprite->data[0] & 31) >= 16;
@@ -764,8 +769,6 @@ static void VBlankCB_Casino(void)
         DmaCopy32(3, &sCanvas->pixels[sCanvas->dirtyFrom * row], BG_CHAR_ADDR(0) + sCanvas->dirtyFrom * row, (sCanvas->dirtyTo - sCanvas->dirtyFrom) * row);
         sCanvas->dirtyFrom = sCanvas->dirtyTo = 0;
     }
-    if (sGame->vblank != NULL)
-        sGame->vblank();
 }
 
 static void Task_FadeToCasino(u8 taskId)

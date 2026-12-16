@@ -210,6 +210,18 @@ Debug_EventScript_CasinoBlackjack::
 	releaseall
 	end
 
+Debug_EventScript_CasinoLiarsDice::
+	lockall
+	special PlayLiarsDice
+	releaseall
+	end
+
+Debug_EventScript_CasinoLuckyWheel::
+	lockall
+	special PlayLuckyWheel
+	releaseall
+	end
+
 Debug_EventScript_Script_1::
 	release
 	end
