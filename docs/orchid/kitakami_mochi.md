@@ -1,6 +1,6 @@
 # Carmine's mochi, and Pecharunt
 
-Status: **K1, opening the League, is built** (16 December 2026, branch `claude/kitakami-pecharunt-cbc28e`). K2 to K4, Carmine and Pecharunt, are design only and wait for farm phase 7. The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
+Status: **K1, opening the League, is built** and on dev (16 December 2026). K2 to K4, Carmine and Pecharunt, are design only and wait for the ranch, farm phase 8. The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
 first drafts to tune. It belongs to `pinestamp_allotments.md` and follows phase 5b, the rice terraces.
 
 ## In short
@@ -264,7 +264,7 @@ The game has room for one roamer, in the middle of the main save (`ROAMER_COUNT`
 
 ## What's saved
 
-Everything goes in one new struct at the **end of `struct Allotment`**, so old saves read it as "hasn't met her yet".
+Everything goes in one new struct in `SaveBlock3`, **after the ranch's `struct Ranch`**, which itself follows `struct Allotment`. An old save reads it as "hasn't met her yet".
 
 | What | Bytes |
 |---|---|
@@ -277,18 +277,19 @@ Everything goes in one new struct at the **end of `struct Allotment`**, so old s
 
 `SaveBlock3` has 796 bytes free of 1,624. The ranch wants about 192 later, so there's room for everything.
 
-- **Order matters.** Farm phase 7 may add to the same struct. Whichever is merged second goes after the other, and **nothing is ever put in the middle.**
+- **Order matters.** The order is `struct Allotment`, `struct Ranch` (farm phase 8, about 192 bytes), then this. **Nothing goes inside or between the first two,** so build K2 after the ranch is merged. `struct Allotment`
+  has only 2 spare bits left, and the end of `struct PokemonStorage` is the ranch's herd.
 - **No permanent flags or vars.** The Pokémon and Carmine are shown and hidden with temporary flags worked out on the way in, as Uncle Seng is: `FLAG_TEMP_13` to `16` on the terraces, and two in town.
 - **No new items.** The spare item IDs stay spare.
 - **No new maps.** Map group 8 is full, and this doesn't need it.
 
 ## What it needs from the farm's own files
 
-None of these is done, because another session is working on them. They're for whoever builds this, once phase 7 is merged.
+None of these is done, because another session is working on them. They're for whoever builds this, once the ranch (phase 8) is merged.
 
 | File | Change |
 |---|---|
-| `include/global.h` | The new struct, at the end of `struct Allotment` |
+| `include/global.h` | The new struct, after `struct Ranch` |
 | `src/allotment.c`, `Allotment_CutPaddy` | Note the first cut |
 | `src/allotment.c`, `Allotment_NewDay` | A fresh batch after a market, beside `kitchenSold`; knocked-out Pokémon come back |
 | `src/data/allotment.h` | The rice for one mochi, and mochi per terrace |
@@ -296,7 +297,8 @@ None of these is done, because another session is working on them. They're for w
 | `data/maps/PinestampTerraces` | Carmine, the four Pokémon, two triggers, and the new branch in the Aquifer's script |
 | `pinestamp_allotments.md` | Who Carmine is, and what rice is now worth |
 
-Carmine's own rules can live in a new `src/kitakami.c`, so the farm's file barely grows. **Phase 7 should leave (34–36, 13–17) in town empty.**
+Carmine's own rules can live in a new `src/kitakami.c`, so the farm's file barely grows. Phase 7 left (34–36, 13–17) in town alone, but **a tree already stands on (34–35, 13–15).** Either it goes or
+the stall moves: the owner's choice, with the mockups. After changing the town's map, run `dev_scripts/pinestamp_tileset/festival_layout.py --install`, so the festival's copy changes too.
 
 ## New art
 
@@ -317,11 +319,11 @@ The Pokémon need nothing: all four have walking sprites already.
 | # | Phase | Size | Waits for | Done when |
 |---|---|---|---|---|
 | K1 | **The League opens:** palace, summit, Victory Village, Tosa's Elite Four, eight badges, where you wake up. **Built** | M | Nothing | A player with eight badges can walk from Challenger's Gate to the Hall of Fame and is Champion. One with seven is turned away |
-| K2 | **Carmine and the stall:** her sprite, the scene, the swap, the tales | M | Farm phase 7 being merged | Rice becomes mochi, the batch follows the terraces and resets at each market, and an old save loads with the farm as it was |
+| K2 | **Carmine and the stall:** her sprite, the scene, the swap, the tales | M | The ranch (farm phase 8) being merged, for the save's order | Rice becomes mochi, the batch follows the terraces and resets at each market, and an old save loads with the farm as it was |
 | K3 | **The three on the run:** the roamer changes, Tosa's routes, coming back when knocked out | M | K2, for the save's order | All three can be met, weakened, lost, found and caught, and none can be lost for good |
 | K4 | **The Aquifer:** the purple mochi, both scenes, the party check, Pecharunt | M | K3 | It plays from the Hall of Fame to catching Pecharunt, and knocking it out or running never ends it |
 
-**In the farm's order:** phase 7, then K2 to K4, then the ranch. K1 is built.
+**In the farm's order:** phase 7 (on dev), the ranch (being built), then K2 to K4. K1 is built.
 
 **How each is tested,** in the emulator on a copy of the game:
 
