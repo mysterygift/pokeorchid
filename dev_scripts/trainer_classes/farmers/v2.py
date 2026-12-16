@@ -77,15 +77,17 @@ BUNDLE = ["....G.....G...",
           "...U...U......"]
 
 
-def front_a():
+def front_a(legs=0):
     c = V1.front_a()
+    if legs:                                                                    # V3 stands further to the right
+        stamp(c, 18, 40, ["_" * 30] * 23)
     for y in range(64):                                                         # clear the old bundles, hat and flap
         for x in range(64):
             if c[y][x] in "GuUc" and y >= 26 and not 26 <= x <= 38 or (c[y][x] in "gK" and (x <= 21 and y >= 26)):
                 c[y][x] = "."
     stamp(c, 16, 0, ["_" * 34] * 20), stamp(c, 37, 33, ["_" * 14] * 19), stamp(c, 8, 26, ["_" * 10] * 20)
     # trousers: one lit thigh and shin each, the fold behind the knee left dark
-    stamp(c, 22, 39, ["...DDDDDDDDDDDDDD...",
+    stamp(c, 22 + legs, 39, ["...DDDDDDDDDDDDDD...",
                       "...DnnnnnnDDDDDDx...",
                       "...DnnnnnDDDnnDDx...",
                       "...DnnnnnDxDnnDDx...",
@@ -98,10 +100,10 @@ def front_a():
                       ".DnnnDDDx...DnnDDx..",
                       "DDnnnDDDx...DnnDDDx.",
                       "xDDDDDDDx...xDDDDDx."])
-    stamp(c, 18, 52, ["_" * 30] * 11)                                           # tan rubber boots
-    stamp(c, 19, 52, ["....dUUccd", "....dUUccx", "....dUUcdx", "....dUUcdx", "....dUUcdx", "...dUUccdx", "..dUUUccdx", ".dUUUcccdx",
+    stamp(c, 18, 52, ["_" * 34] * 11)                                           # tan rubber boots
+    stamp(c, 19 + legs, 52, ["....dUUccd", "....dUUccx", "....dUUcdx", "....dUUcdx", "....dUUcdx", "...dUUccdx", "..dUUUccdx", ".dUUUcccdx",
                       ".ddddddxx.", "..xxxxxx.."])
-    stamp(c, 32, 52, ["..dUUccx...", "..dUUccx...", "..dUUcdx...", "...dUUcdx..", "...dUUcdx..", "...dUUccdx.", "...dUUUccdx",
+    stamp(c, 32 + legs, 52, ["..dUUccx...", "..dUUccx...", "..dUUcdx...", "...dUUcdx..", "...dUUcdx..", "...dUUccdx.", "...dUUUccdx",
                       "...dUUUcccx", "....ddddddx", ".....xxxxx."])
     # shirt: the left front and upper arm take the light, the far side goes into teal shade
     stamp(c, 13, 21, ["............Dgg",

@@ -35,7 +35,7 @@ def dithered_check(c, box):
 
 def front_a():
     keep, V2.gingham = V2.gingham, lambda c, box, at=(0, 0): dithered_check(c, box)
-    c = V2.front_a()
+    c = V2.front_a(legs=3)
     V2.gingham = keep
     return c
 
@@ -55,6 +55,25 @@ def weave(c, box):
                 c[y][x] = "m"
 
 
+def blade(c):
+    """the hoe's steel: straight sides, one hard bend and a square cutting edge, with each tone dithered into the next"""
+    rows = [(5, 10)] * 2 + [(4, 10)] * 5 + [(5, 11), (5, 11), (6, 12), (7, 13), (7, 13), (8, 14), (9, 15), (9, 15), (10, 17)]
+    y0 = 21
+    for j, (a, b) in enumerate(rows):
+        y, last = y0 + j, j == len(rows) - 1
+        for x in range(a - 1, b + 2):
+            dot, t = (x + y) % 2, (x - a) / (b - a)
+            v = "y" if t < 0.3 else "yY"[dot] if t < 0.58 else "Y" if t < 0.72 else "YQ"[dot] if t < 0.9 else "Q"
+            if last:                                                            # the ground edge, bright, then the mud above it
+                v = "h" if t < 0.7 else "hy"[dot]
+            elif j >= len(rows) - 3 and (dot or (j == len(rows) - 2 and x % 3 == 0)):
+                v = "m"
+            c[y][x] = "x" if x in (a - 1, b + 1) else v
+    stamp(c, 4, y0 - 1, ["xxxxxxxx"])
+    stamp(c, 9, y0 + len(rows), ["xxxxxxxxxx"])
+    stamp(c, 11, 23, ["HH", "mm", "dd"])                                     # the handle wedged into its eye
+
+
 def front_b():
     c = V2.front_b(sheaf=False)
     hands = {(x, y): v for y in range(24, 40) for x, v in enumerate(c[y]) if v in "vV"}
@@ -70,25 +89,7 @@ def front_b():
     stamp(c, 58, 37, [".d", "dd", "dd", "d."])
     for (x, y), v in hands.items():
         c[y][x] = v
-    stamp(c, 3, 20, [                                                           # the hoe: blade nearly side on, curving back towards the farmer
-        "....xxxx.......",
-        "...xyYYQxx.....",
-        "..xyyYYQHHx....",
-        "..xyyYYQmmx....",
-        ".xyyyYYQddx....",
-        ".xyyyYYQxx.....",
-        ".xyyyYYQx......",
-        ".xyyyyYYQx.....",
-        ".xyyyyYYQx.....",
-        "..xyyyYYYQx....",
-        "..xyyyyYYQx....",
-        "..xyyyyYYYQx...",
-        "...xyyyyYYQx...",
-        "...xyyyyYYYQx..",
-        "....xmyymYYQx..",
-        "....xmmymmYmmx.",
-        ".....xhhhhyyYx.",
-        "......xxxxxxx.."])
+    blade(c)
     stamp(c, 20, 2, ["_" * 30] * 11)
     stamp(c, 21, 3, [                                                           # the straw hat, with a ribbon to match the shirt
         "............mmmmmm..........",
@@ -132,13 +133,13 @@ def ow_a():
 def ow_b():
     def props(f, i, view, dy):
         if view == "down":
-            stamp(f, 0, 20 + dy, [".nnn............", "nyySS...........", "nyndSSS.........", "nyn.ddgSS.......", "nyyn..ggdSSg....",
-                                  ".nyyn...ddggSS..", "..nnn......ddSS."])
+            stamp(f, 0, 20 + dy, ["nnnnS...........", "nyySSS..........", "nyqnddSS........", "nyyn..ggSS......", "nyqn..ggdSSg....",
+                                  "nyyyn...ddggSS..", "nnnnn......ddSS."])
         elif view == "left":
-            stamp(f, 0, 20 + dy, [".nnn........", "nyySS.......", "nyndSSS.....", "nyn.ddSSS...", "nyyn..ddggS.", ".nyyn...ggSS", "..nnn.....dd"])
+            stamp(f, 0, 20 + dy, ["nnnnS.......", "nyySSS......", "nyqnddSS....", "nyyn..dSSS..", "nyqn..ddggS.", "nyyyn...ggSS", "nnnnn.....dd"])
         else:
-            stamp(f, 0, 20 + dy, ["............nnn.", "...........SSyyn", "............dnyn", ".............nyn", "............nyyn",
-                                  "............nyn.", "............nn.."])
+            stamp(f, 0, 20 + dy, ["............nnnn", "...........SSyyn", "............nqyn", "............nyyn", "............nqyn",
+                                  "............nyyn", "............nnnn"])
 
     real = V1.ow
 
