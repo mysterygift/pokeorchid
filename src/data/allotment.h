@@ -133,6 +133,14 @@ static const struct AllotmentGood sGoods[ALLOTMENT_GOOD_COUNT] =
     [ALLOTMENT_GOOD_RICE_FLOUR]   = {COMPOUND_STRING("Rice flour"),   COMPOUND_STRING("rice flour"),    70, BUYER(KUEH)},
     [ALLOTMENT_GOOD_RICE_DUMPLINGS] = {COMPOUND_STRING("Rice dumplings"), COMPOUND_STRING("rice dumplings"), 200, BUYER(GREENGROCER) | BUYER(KUEH), 3},
     [ALLOTMENT_GOOD_PUMPKIN_KUEH] = {COMPOUND_STRING("Pumpkin kueh"), COMPOUND_STRING("pumpkin kueh"), 560, BUYER(KUEH), 2},
+    // From the ranch
+    [ALLOTMENT_GOOD_WOOL]         = {COMPOUND_STRING("Wool"),         COMPOUND_STRING("wool"),         200, BUYER(FLORIST), 4},
+    [ALLOTMENT_GOOD_MILK]         = {COMPOUND_STRING("Milk"),         COMPOUND_STRING("milk"),         220, BUYER(GREENGROCER) | BUYER(BAKER), 4, ITEM_MOOMOO_MILK},
+    [ALLOTMENT_GOOD_EGGS]         = {COMPOUND_STRING("Eggs"),         COMPOUND_STRING("eggs"),         110, BUYER(GREENGROCER) | BUYER(BAKER) | BUYER(KUEH), 6},
+    [ALLOTMENT_GOOD_FEED]         = {COMPOUND_STRING("Feed"),         COMPOUND_STRING("feed"),          25, BUYER(FLORIST)},
+    [ALLOTMENT_GOOD_CHEESE]       = {COMPOUND_STRING("Cheese"),       COMPOUND_STRING("cheese"),       790, BUYER(BAKER) | BUYER(HONEY), 2},
+    [ALLOTMENT_GOOD_CUSHION]      = {COMPOUND_STRING("Wool cushions"), COMPOUND_STRING("wool cushions"), 1080, BUYER(FLORIST), 2},
+    [ALLOTMENT_GOOD_NASI_LEMAK]   = {COMPOUND_STRING("Nasi lemak"),   COMPOUND_STRING("nasi lemak"),   900, BUYER(GREENGROCER) | BUYER(KUEH), 2},
 };
 
 // What each pays, against the full price. The specialists pay a bit more than the greengrocer
@@ -201,6 +209,12 @@ static const struct AllotmentRecipe sRecipes[ALLOTMENT_RECIPE_COUNT] =
     [ALLOTMENT_RECIPE_RICE_FLOUR]     = {ALLOTMENT_GOOD_RICE_FLOUR, 15, {{ALLOTMENT_GOOD_RICE, 1}}, ALLOTMENT_MAKER_MILL, .known = TRUE}, // once there's rice to grind: Allotment_KnowsRecipe
     [ALLOTMENT_RECIPE_RICE_DUMPLINGS] = {ALLOTMENT_GOOD_RICE_DUMPLINGS, 30, {{ALLOTMENT_GOOD_RICE, 2}, {ALLOTMENT_GOOD_PAK_CHOI, 1}}, ALLOTMENT_MAKER_KITCHEN},
     [ALLOTMENT_RECIPE_PUMPKIN_KUEH]   = {ALLOTMENT_GOOD_PUMPKIN_KUEH, 60, {{ALLOTMENT_GOOD_PUMPKINS, 1}, {ALLOTMENT_GOOD_RICE_FLOUR, 1}}, ALLOTMENT_MAKER_KITCHEN},
+    // With the ranch
+    [ALLOTMENT_RECIPE_FEED]           = {ALLOTMENT_GOOD_FEED, 15, {{ALLOTMENT_GOOD_WHEAT, 1}}, .known = TRUE, .makes = 2}, // once there's somebody to eat it: Allotment_KnowsRecipe
+    [ALLOTMENT_RECIPE_HAY]            = {ALLOTMENT_GOOD_FEED, 15, {{ALLOTMENT_GOOD_WHEAT, 1}, {ALLOTMENT_GOOD_CARROTS, 1}}, .makes = 5, .title = COMPOUND_STRING("Better hay")},
+    [ALLOTMENT_RECIPE_CHEESE]         = {ALLOTMENT_GOOD_CHEESE, 60, {{ALLOTMENT_GOOD_MILK, 2}}, ALLOTMENT_MAKER_KITCHEN},
+    [ALLOTMENT_RECIPE_CUSHION]        = {ALLOTMENT_GOOD_CUSHION, 60, {{ALLOTMENT_GOOD_WOOL, 3}}},
+    [ALLOTMENT_RECIPE_NASI_LEMAK]     = {ALLOTMENT_GOOD_NASI_LEMAK, 60, {{ALLOTMENT_GOOD_RICE, 2}, {ALLOTMENT_GOOD_EGGS, 1}, {ALLOTMENT_GOOD_SAMBAL, 1}}, ALLOTMENT_MAKER_KITCHEN},
 };
 
 // ---------------------------------------------------------------- stakes

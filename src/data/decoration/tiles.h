@@ -641,3 +641,14 @@ const u16 DecorGfx_REGICE_DOLL[] = {
 const u16 DecorGfx_REGISTEEL_DOLL[] = {
     OBJ_EVENT_GFX_BIG_REGISTEEL_DOLL
 };
+
+#define COTTAGE_TILE(name) (METATILE_PinestampCottage_##name - NUM_TILES_IN_PRIMARY)
+
+const u16 DecorGfx_WOOL_RUG[] = {
+    COTTAGE_TILE(WoolRug_TopLeft),
+    COTTAGE_TILE(WoolRug_TopMid),
+    COTTAGE_TILE(WoolRug_TopRight),
+    COTTAGE_TILE(WoolRug_BottomLeft),
+    COTTAGE_TILE(WoolRug_BottomMid),
+    COTTAGE_TILE(WoolRug_BottomRight)
+};

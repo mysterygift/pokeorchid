@@ -31,6 +31,7 @@
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "pokemon.h"
+#include "ranch.h"
 #include "safari_zone.h"
 #include "script.h"
 #include "secret_base.h"
@@ -486,6 +487,8 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
 
     if (script == NULL)
         script = Cottage_GetInteractedScript(position->x, position->y);
+    if (script == NULL)
+        script = Ranch_GetInteractedScript(position->x, position->y);
     if (script != NULL)
         return script;
     if (MetatileBehavior_IsPlayerFacingTVScreen(metatileBehavior, direction) == TRUE)
@@ -837,6 +840,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         ScriptContext_SetupScript(SSTidalCorridor_EventScript_ReachedStepCount);
         return TRUE;
     }
+    if (Ranch_TryRing()) // Orchid: Deng, with news
+        return TRUE;
     if (TryStartMatchCall())
         return TRUE;
     return FALSE;

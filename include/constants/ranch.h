@@ -1,0 +1,151 @@
+#ifndef GUARD_CONSTANTS_RANCH_H
+#define GUARD_CONSTANTS_RANCH_H
+
+// The Pinestamp ranch (Part 2 of docs/orchid/pinestamp_allotments.md). The numbers to tune are in src/data/ranch.h.
+
+#define RANCH_HERD_COUNT            18   // gPokemonStoragePtr->herd. The PC's sectors have no room for more
+#define RANCH_NONE                  0xFF // no animal
+#define RANCH_PADDOCK_SIZE          6
+#define RANCH_OUTSIDE_COUNT         6    // animals on the map at once
+#define RANCH_OUTSIDE_SPECIES       4    // and how many kinds: each needs a palette and 3 KiB of sprite memory
+#define RANCH_STARS_MAX             5
+
+// gSaveBlock3Ptr->ranch.state. These are saved
+#define RANCH_STATE_CLOSED          0 // rocks across the west road
+#define RANCH_STATE_OPEN            1
+
+// Ranch_CheckRoad
+#define RANCH_ROAD_LAND             0 // the third piece of land is still overgrown
+#define RANCH_ROAD_HEARTS           1 // Uncle Seng doesn't know the player well enough
+#define RANCH_ROAD_READY            2 // he only has to be asked. Then his cousin Deng comes to run the ranch
+#define RANCH_ROAD_OPEN             3
+
+// What's been built, a bit each in gSaveBlock3Ptr->ranch.buildings. These are saved. Only the first is for sale in phase 8
+#define RANCH_BUILDING_PADDOCK      0
+#define RANCH_BUILDING_MILKING_SHED 1
+#define RANCH_BUILDING_BUNKHOUSE    2
+#define RANCH_BUILDING_PADDOCK2     3
+#define RANCH_BUILDING_HATCHERY     4
+#define RANCH_BUILDING_BIG_BARN     5
+#define RANCH_BUILDING_SHOW_RING    6
+#define RANCH_BUILDING_COUNT        7
+
+// What an animal does for its keep
+#define RANCH_WORK_NONE             0 // not a ranch Pokémon
+#define RANCH_WORK_WOOL             1
+#define RANCH_WORK_MILK             2
+#define RANCH_WORK_EGGS             3
+#define RANCH_WORK_HONEY            4
+#define RANCH_WORK_MUSHROOMS        5
+#define RANCH_WORK_HAULAGE          6 // a driver's cart, from phase 10
+#define RANCH_WORK_HERDING          7 // collects from the whole paddock
+#define RANCH_WORK_SHOWS            8 // from phase 12
+#define RANCH_WORK_COUNT            9
+
+// Ranch_CheckMon: whether one of the party can be left
+#define RANCH_CAN_COME              0
+#define RANCH_NOT_AN_EGG            1
+#define RANCH_NOT_FOR_RANCH         2
+#define RANCH_HAS_MAIL              3
+#define RANCH_LAST_TO_BATTLE        4
+#define RANCH_NO_ROOM               5 // in the herd
+#define RANCH_NO_PADDOCK            6
+
+// Ranch_CheckTake: whether one of the herd can go back to the party
+#define RANCH_CAN_GO                0
+#define RANCH_PARTY_FULL            1
+#define RANCH_STILL_DENGS           2 // Deng's pair of Wooloo, until they've been fed and brushed
+#define RANCH_NOBODY_THERE          3
+
+// Ranch_BuyPaddock
+#define RANCH_BUY_DONE              0
+#define RANCH_BUY_NO_MONEY          1
+#define RANCH_BUY_NO_ROOM           2 // Ranch_BuyFeed: the bin's full
+
+// Places with something to say, from Ranch_GetPlace
+#define RANCH_PLACE_BARN            0
+#define RANCH_PLACE_BIN             1
+#define RANCH_PLACE_TROUGH          2
+#define RANCH_PLACE_HAY             3
+#define RANCH_PLACE_RAIN_BUTT       4
+#define RANCH_PLACE_MARKER          5 // before there's a paddock
+#define RANCH_PLACE_SHUT_BARN       6
+#define RANCH_PLACE_BALE            7
+#define RANCH_PLACE_SIGN            8 // by the gate
+#define RANCH_PLACE_NONE            9
+
+// Looking after one animal: Ranch_PushCareMenu
+#define RANCH_CARE_FEED             0
+#define RANCH_CARE_BRUSH            1
+#define RANCH_CARE_COLLECT          2
+#define RANCH_CARE_TAKE             3
+
+// Ranch_CareFor
+#define RANCH_CARE_DONE             0
+#define RANCH_CARE_ALREADY          1
+#define RANCH_CARE_NO_FEED          2
+#define RANCH_CARE_NOTHING          3 // to collect
+#define RANCH_CARE_STORE_FULL       4
+#define RANCH_CARE_BAG_FULL         5
+
+// Deng's lessons, the eight ranch quests. gSaveBlock3Ptr->ranch.quest is the one that's set: 0 before the first. Phase 8 has
+// the first five. After those it waits at RANCH_QUEST_BREED, which phase 9 begins. questsDone has a bit for each thing
+// that's ever been done
+#define RANCH_QUEST_PADDOCK         1
+#define RANCH_QUEST_CARE            2
+#define RANCH_QUEST_PHONE           3
+#define RANCH_QUEST_WOOL            4
+#define RANCH_QUEST_FEED            5
+#define RANCH_QUEST_BREED           6
+#define RANCH_QUEST_HANDS           7
+#define RANCH_QUEST_BOOKS           8
+#define RANCH_QUEST_COUNT           9
+#define RANCH_QUESTS_READY          RANCH_QUEST_BREED // the first one that isn't in the game yet
+
+// Ranch_GetQuest
+#define RANCH_QUEST_NOT_SET         0
+#define RANCH_QUEST_TO_DO           1
+#define RANCH_QUEST_DONE            2
+#define RANCH_QUESTS_OVER           3
+
+// Ranch_GetNews: what Deng rings about, a bit each in gSaveBlock3Ptr->ranch.told. These are saved
+#define RANCH_NEWS_NONE             0
+#define RANCH_NEWS_FIRST_EGG        1
+#define RANCH_NEWS_NO_FEED          2
+#define RANCH_NEWS_STORE_FULL       3
+#define RANCH_NEWS_COUNT            4
+#define RANCH_TOLD_SPARE_FEED       7 // in the same byte: Deng's had to lend the player some feed today
+
+// Ranch_GetRemark: how an animal's doing, for whoever's looking at it
+#define RANCH_REMARK_HUNGRY         0
+#define RANCH_REMARK_READY          1
+#define RANCH_REMARK_FULL           2 // it can't carry any more
+#define RANCH_REMARK_HAPPY          3
+#define RANCH_REMARK_WANTS_BRUSH    4
+#define RANCH_REMARK_WANTS_FEED     5
+#define RANCH_REMARK_FINE           6
+
+// Ranch_GetTip: the most useful thing Deng can say
+#define RANCH_TIP_NOBODY            0
+#define RANCH_TIP_NO_FEED           1
+#define RANCH_TIP_HUNGRY            2
+#define RANCH_TIP_FULL              3
+#define RANCH_TIP_LOW_FEED          4
+#define RANCH_TIP_READY             5
+#define RANCH_TIP_BRUSH             6
+#define RANCH_TIP_ALL_WELL          7
+
+// The account's headings, from phase 10: gSaveBlock3Ptr->ranch.books
+#define RANCH_BOOK_GOODS            0
+#define RANCH_BOOK_PRODUCE          1
+#define RANCH_BOOK_ORDERS           2
+#define RANCH_BOOK_WAGES            3
+#define RANCH_BOOK_UPKEEP           4
+#define RANCH_BOOK_LOAN             5
+#define RANCH_BOOK_COUNT            6
+
+#define RANCH_PAIR_COUNT            2
+#define RANCH_HAND_COUNT            3
+#define RANCH_CONTRACT_COUNT        2
+
+#endif // GUARD_CONSTANTS_RANCH_H

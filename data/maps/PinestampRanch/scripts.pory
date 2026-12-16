@@ -1,0 +1,557 @@
+// The Pinestamp ranch, down the road west of the allotments (docs/orchid/pinestamp_allotments.md, Part 2).
+// The rules are in src/ranch.c, the numbers in src/data/ranch.h, the herd's screens in src/ranch_screens.c and the map in
+// dev_scripts/pinestamp_allotments/install_ranch.py.
+// FLAG_TEMP_11 to FLAG_TEMP_16 hide the six Pokémon in the paddock, and VAR_OBJ_GFX_ID_0 to 5 are what they look like.
+
+mapscripts PinestampRanch_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(Ranch_PlaceObjects)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(Ranch_DrawRanch)
+    }
+}
+
+// ---- The road. Called by Uncle Seng, on the farm ----
+
+script PinestampRanch_EventScript_OpenRoad {
+    msgbox(format("You know, I've been thinking about that road to the west.\pThere's a ranch at the end of it. My family kept it for a hundred years, until I was the only one left to do it."))
+    msgbox(format("Well, my cousin Deng's just moved back to town, and nobody knows more about farm Pokémon. All that's missing is somebody to do it with.\pSo I said I'd ask you. How about it? Shall we open it up?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Have a think. Deng isn't going anywhere, and nor are the rocks."))
+        return
+    }
+    msgbox(format("I hoped you'd say that. DENG! {PLAYER} said yes!"))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    clearflag(FLAG_TEMP_15)
+    addobject(LOCALID_PINESTAMP_DENG)
+    playse(SE_M_ROCK_THROW)
+    delay(24)
+    playse(SE_M_STRENGTH)
+    delay(24)
+    playse(SE_M_ROCK_THROW)
+    callnative(Ranch_OpenRoad)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("DENG: Phew! That's the last of the rocks. Hello! I'm Deng. You must be {PLAYER}.\pUncle Seng never stops talking about you. “Best pak choi in Pinestamp”, he says."))
+    msgbox(format("SENG: I only said it the once."))
+    msgbox(format("DENG: I'll go on ahead and see if the barn's still standing. Come down the road when you're ready!"))
+    closemessage
+    startquest(QUEST_RANCH_PADDOCK)
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_PINESTAMP_DENG)
+    delay(16)
+    fadescreen(FADE_FROM_BLACK)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("The road west is open!"))
+    waitfanfare
+    waitmessage
+    msgbox(format("SENG: The animals are Deng's business, so you'd better ask Deng about them. I'll stick to cabbages."))
+    return
+}
+
+// ---- Deng ----
+
+script PinestampRanch_EventScript_Deng {
+    lock
+    faceplayer
+    callnative(Ranch_GetState)
+    if (var(VAR_RESULT) == FALSE) {
+        call(PinestampRanch_EventScript_OfferPaddock)
+        if (var(VAR_RESULT) == FALSE) {
+            release
+            end
+        }
+    }
+    call(PinestampRanch_EventScript_Lessons)
+    callnative(Ranch_CheckPair)
+    if (var(VAR_RESULT) == TRUE && var(VAR_0x8005) == TRUE) {
+        call(PinestampRanch_EventScript_BringPair)
+    }
+    callnative(Ranch_CheckSpareFeed)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Nothing in the bin, nothing in the store, and nothing in your purse? We've all been there.\pI've put some of my own feed in. Sell something before it runs out!"))
+    }
+    callnative(Ranch_CheckCheese)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Now that we've got milk, do you know how to make cheese?\pIt's two pails to a cheese, and you'll want a kitchen. Don't hurry it. That's the only trick there is."))
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{PLAYER} learned how to make farm cheese!"))
+        waitfanfare
+        waitmessage
+    }
+    callnative(Ranch_GetQuest)
+    if (var(VAR_RESULT) == RANCH_QUEST_TO_DO) {
+        call(PinestampRanch_EventScript_Hint)
+    } else {
+        call(PinestampRanch_EventScript_Tip)
+    }
+    waitmessage
+    callnative(Ranch_GetLoan)
+    if (var(VAR_RESULT) == 0) {
+        dynmultipush("The herd", 0)
+        dynmultipush("Buy feed", 1)
+        dynmultipush("How it works", 3)
+        dynmultipush("Goodbye", MULTI_B_PRESSED)
+    } else {
+        dynmultipush("The herd", 0)
+        dynmultipush("Buy feed", 1)
+        dynmultipush("The loan", 2)
+        dynmultipush("How it works", 3)
+        dynmultipush("Goodbye", MULTI_B_PRESSED)
+    }
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            closemessage
+            call(PinestampRanch_EventScript_OpenHerd)
+            release
+            end
+        case 1:
+            call(PinestampRanch_EventScript_BuyFeed)
+        case 2:
+            call(PinestampRanch_EventScript_Loan)
+        case 3:
+            call(PinestampRanch_EventScript_HowItWorks)
+        default:
+            msgbox(format("Right, then. Back to work!"))
+    }
+    release
+    end
+}
+
+// VAR_RESULT = whether there's a paddock now
+script(local) PinestampRanch_EventScript_OfferPaddock {
+    msgbox(format("Would you look at it! The barn's still standing. A bit of paint and it'll be as good as new.\pWhat we haven't got is a fence. And without a fence, what you've got isn't a ranch. It's a view."))
+    showmoneybox(17, 0)
+    message(format("A paddock for six Pokémon comes to ¥20,000.\pOr the bank will lend it to us: ¥1,100 each market day, twenty times over. If you're short one week, they'll wait."))
+    waitmessage
+    dynmultichoice(0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, "Pay ¥20,000", "Take the loan", "Not yet")
+    switch (var(VAR_RESULT)) {
+        case 0: setvar(VAR_0x8004, FALSE)
+        case 1: setvar(VAR_0x8004, TRUE)
+        default:
+            hidemoneybox
+            msgbox(format("No rush. I'll get on with the barn. Bring some Pokémon to look at next time, will you?"))
+            setvar(VAR_RESULT, FALSE)
+            return
+    }
+    copyvar(VAR_0x8006, VAR_0x8004)
+    if (var(VAR_0x8006) == FALSE) {
+        checkmoney(20000)
+        if (var(VAR_RESULT) == FALSE) {
+            hidemoneybox
+            msgbox(format("Ah. You're a bit short. There's always the loan, if you'd like to start today."))
+            setvar(VAR_RESULT, FALSE)
+            return
+        }
+    }
+    hidemoneybox
+    msgbox(format("Then let's get some posts in the ground! Mind your feet."))
+    closemessage
+    copyvar(VAR_0x8004, VAR_0x8006)
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_SHOP)
+    waitse
+    playse(SE_M_STRENGTH)
+    delay(24)
+    playse(SE_M_VITAL_THROW2)
+    delay(24)
+    playse(SE_M_STRENGTH)
+    callnative(Ranch_BuyPaddockHere)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER}'s first paddock!"))
+    waitfanfare
+    waitmessage
+    setvar(VAR_RESULT, TRUE)
+    return
+}
+
+// Each lesson the player has finished leads on to the next
+script(local) PinestampRanch_EventScript_Lessons {
+    callnative(Ranch_GetQuest)
+    while (var(VAR_RESULT) == RANCH_QUEST_DONE) {
+        switch (var(VAR_0x8004)) {
+            case RANCH_QUEST_PADDOCK:
+                completequest(QUEST_RANCH_PADDOCK)
+                msgbox(format("A field of your own! And you've got me, too. I'll see that everybody gets their breakfast, up to six of them, as long as there's feed in the bin."))
+                msgbox(format("Here, take my number. If you're ever far away and wondering how they're all doing, just call."))
+                setflag(FLAG_PINESTAMP_DENG_PHONE)
+                playfanfare(MUS_REGISTER_MATCH_CALL)
+                message(format("Deng was added to the Rotom Phone's contacts!"))
+                waitfanfare
+                waitmessage
+            case RANCH_QUEST_CARE:
+                completequest(QUEST_RANCH_CARE)
+                msgbox(format("Fed, brushed, and look how they follow you about! They've made up their minds.\pThose two are yours now. Look after each other!"))
+                playfanfare(MUS_OBTAIN_ITEM)
+                message(format("The pair of Wooloo are {PLAYER}'s now!"))
+                waitfanfare
+                waitmessage
+            case RANCH_QUEST_PHONE:
+                completequest(QUEST_RANCH_PHONE)
+                msgbox(format("You rang! It's nice to know somebody's thinking of us.\pI've had a delivery, by the way. There was a bit too much, so I've put it in your bin."))
+                callnative(Ranch_GiveWeeksFeed)
+                if (var(VAR_RESULT) == 0) {
+                    msgbox(format("Or I would have, but the bin's full! You hardly need it, do you?"))
+                } else {
+                    playfanfare(MUS_OBTAIN_ITEM)
+                    message(format("Feed put in the bin: {STR_VAR_1}."))
+                    waitfanfare
+                    waitmessage
+                }
+            case RANCH_QUEST_WOOL:
+                completequest(QUEST_RANCH_WOOL)
+                msgbox(format("You sold it! The florist's been after wool like that for years.\pI made something out of the first bit we combed. It's for your cottage."))
+                callnative(Ranch_GiveRug)
+                playfanfare(MUS_OBTAIN_ITEM)
+                message(format("{PLAYER} received a Wool Rug! It's in the cottage's furniture catalogue."))
+                waitfanfare
+                waitmessage
+                msgbox(format("And if you've wool to spare, stuff a cushion with it. Three fleeces each, at your work table. They sell for a good bit more than the wool does."))
+                callnative(Ranch_LearnCushions)
+                playfanfare(MUS_OBTAIN_ITEM)
+                message(format("{PLAYER} learned how to make a wool cushion!"))
+                waitfanfare
+                waitmessage
+            case RANCH_QUEST_FEED:
+                completequest(QUEST_RANCH_FEED)
+                msgbox(format("You made your own feed! That's it. That's the whole secret. The farm feeds the ranch, and the ranch pays for the farm.\pTry this, next time. A few carrots in with the wheat, and it goes more than twice as far."))
+                callnative(Ranch_LearnHay)
+                playfanfare(MUS_OBTAIN_ITEM)
+                message(format("{PLAYER} learned how to make better hay!"))
+                waitfanfare
+                waitmessage
+                msgbox(format("I don't think there's much more I can teach you about keeping them. Bring me some new faces for the paddock!"))
+        }
+        call(PinestampRanch_EventScript_NextLesson)
+        callnative(Ranch_GetQuest)
+    }
+    return
+}
+
+script(local) PinestampRanch_EventScript_NextLesson {
+    callnative(Ranch_NextQuest)
+    switch (var(VAR_0x8004)) {
+        case RANCH_QUEST_CARE: startquest(QUEST_RANCH_CARE)
+        case RANCH_QUEST_PHONE: startquest(QUEST_RANCH_PHONE)
+        case RANCH_QUEST_WOOL: startquest(QUEST_RANCH_WOOL)
+        case RANCH_QUEST_FEED: startquest(QUEST_RANCH_FEED)
+    }
+    return
+}
+
+script(local) PinestampRanch_EventScript_BringPair {
+    msgbox(format("Wait there a minute. I've got two friends for you to meet."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    playmoncry(SPECIES_WOOLOO, CRY_MODE_NORMAL)
+    waitmoncry
+    callnative(Ranch_BringPairHere)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("There! Two Wooloo. I brought them with me. You won't find any in the wild around here.\pGive them both some feed and a good brush, on the same day, and we'll see what they make of you."))
+    msgbox(format("I've put a bit of feed in the bin to start you off."))
+    return
+}
+
+// VAR_0x8004 = the lesson
+script(local) PinestampRanch_EventScript_Hint {
+    switch (var(VAR_0x8004)) {
+        case RANCH_QUEST_CARE:
+            callnative(Ranch_CheckPair)
+            if (var(VAR_RESULT) == TRUE) {
+                message(format("I've got two friends for you to meet, but there isn't room for them both! Take somebody along with you, and then come and see me."))
+                return
+            }
+            message(format("Feed both the Wooloo and brush them, on the same day. Just go into the paddock and say hello to them."))
+        case RANCH_QUEST_PHONE:
+            message(format("Next time you're out of town, give me a ring. It's in your Rotom Phone, under CALL. I'll tell you how they all are."))
+        case RANCH_QUEST_WOOL:
+            message(format("Wool next! When there's a fleece ready, collect it, then take it to the florist on market day. Wednesdays and Saturdays, mind."))
+        default:
+            message(format("Feed's only wheat, you know. If you grow some, you can make your own at the work table in your cottage."))
+    }
+    return
+}
+
+// Always something that's true
+script(local) PinestampRanch_EventScript_Tip {
+    callnative(Ranch_GetTip)
+    switch (var(VAR_RESULT)) {
+        case RANCH_TIP_NOBODY:
+            message(format("It's a bit quiet, isn't it? Leave a Pokémon or two here. Anything woolly, milky or good at laying eggs!"))
+        case RANCH_TIP_NO_FEED:
+            message(format("The feed bin's empty! Nobody makes anything on an empty stomach."))
+        case RANCH_TIP_HUNGRY:
+            message(format("{STR_VAR_1} didn't get anything to eat yesterday. Go and see to that first, would you?"))
+        case RANCH_TIP_FULL:
+            message(format("{STR_VAR_1} can't carry any more! Go and collect it, or it'll go to waste."))
+        case RANCH_TIP_LOW_FEED:
+            message(format("We're nearly out of feed. I'd top the bin up if I were you."))
+        case RANCH_TIP_READY:
+            message(format("Ready for you to collect: {STR_VAR_1}."))
+        case RANCH_TIP_BRUSH:
+            message(format("{STR_VAR_1} hasn't had a brush today. The better they know you, the more they make!"))
+        default:
+            message(format("Fed, brushed and happy, the lot of them. You've a gift for this."))
+    }
+    return
+}
+
+script(local) PinestampRanch_EventScript_HowItWorks {
+    msgbox(format("Bring me Pokémon that like farm life. Wooloo and Mareep for wool, Miltank and Skiddo for milk, Chansey for eggs.\pCombee make Honey, and Lechonk dig up mushrooms. Those go straight into your Bag."))
+    msgbox(format("Tell me at the barn who's staying and who's going. They're still yours, and you can take them along whenever you like. Nothing about them changes, except that they'll know you better."))
+    msgbox(format("Each of them eats one feed a day, out of the bin. I'll feed six for you. Brush them when you can!\pA hungry one doesn't make anything, and sulks a bit. But it won't run off."))
+    msgbox(format("The stars are how good they are at it. They're born with some of that, and the rest is how well they know you.\pA Lillipup or a Growlithe is worth having, too. With one of those about, you can collect from everybody at once."))
+    return
+}
+
+script(local) PinestampRanch_EventScript_BuyFeed {
+    showmoneybox(17, 0) // before the numbers, as it uses STR_VAR_1 too
+    callnative(Ranch_GetFeed)
+    message(format("There's {STR_VAR_1} in the bin. How much more would you like?"))
+    waitmessage
+    callnative(Ranch_PushFeedAmounts)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        hidemoneybox
+        msgbox(format("It's cheaper to grow it, anyway!"))
+        return
+    }
+    callnative(Ranch_BuyFeedHere)
+    if (var(VAR_RESULT) == RANCH_BUY_NO_MONEY) {
+        hidemoneybox
+        msgbox(format("You're a bit short for that much, I'm afraid."))
+        return
+    }
+    updatemoneybox
+    playse(SE_SHOP)
+    msgbox(format("Straight in the bin with it! They'll be pleased."))
+    hidemoneybox
+    return
+}
+
+script(local) PinestampRanch_EventScript_Loan {
+    showmoneybox(17, 0)
+    callnative(Ranch_GetLoan)
+    msgbox(format("Payments left: {STR_VAR_1}. One goes out of your purse each market day.\pPay the rest off now, for ¥{STR_VAR_2}?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        callnative(Ranch_PayLoanHere)
+        if (var(VAR_RESULT) == RANCH_BUY_DONE) {
+            updatemoneybox
+            playse(SE_SHOP)
+            msgbox(format("That's that! Every post in that fence is yours."))
+        } else {
+            msgbox(format("Not quite enough. Never mind! A bit at a time does it."))
+        }
+    } else {
+        msgbox(format("Fair enough. A bit at a time does it."))
+    }
+    hidemoneybox
+    return
+}
+
+// ---- The phone. Ranch_TryRing has chosen what it's about: VAR_0x8004 = RANCH_NEWS_* ----
+
+script PinestampRanch_EventScript_DengRings {
+    lockall
+    playse(SE_POKENAV_CALL)
+    waitse
+    switch (var(VAR_0x8004)) {
+        case RANCH_NEWS_FIRST_EGG: pokenavcall(PinestampRanch_Text_FirstEgg)
+        case RANCH_NEWS_NO_FEED: pokenavcall(PinestampRanch_Text_NoFeed)
+        default: pokenavcall(PinestampRanch_Text_StoreFull)
+    }
+    waitmessage
+    closemessage
+    releaseall
+    end
+}
+
+text PinestampRanch_Text_FirstEgg {
+    format("DENG: {PLAYER}! It's Deng, at the ranch. We've got an egg! Our very first one!\pIt's still warm. Come and see! Well, when you're passing.", 168)
+}
+
+text PinestampRanch_Text_NoFeed {
+    format("DENG: Hello, {PLAYER}, it's Deng. The feed bin's empty!\pThey'll be all right, but nobody's going to make anything until there's something in it. Could you see to it?", 168)
+}
+
+text PinestampRanch_Text_StoreFull {
+    format("DENG: {PLAYER}, it's Deng. The farm store's full of {STR_VAR_1}! There isn't room for any more.\pYou'd better sell some before you pick or collect anything else.", 168)
+}
+
+// ---- One of them, in the paddock ----
+
+script PinestampRanch_EventScript_Animal {
+    lock
+    faceplayer
+    callnative(Ranch_GetAnimal)
+    copyvar(VAR_0x8009, VAR_RESULT)
+    playmoncry(VAR_0x8005, CRY_MODE_NORMAL)
+    switch (var(VAR_0x8009)) {
+        case RANCH_REMARK_HUNGRY: message(format("{STR_VAR_1} gives you a long, hungry look."))
+        case RANCH_REMARK_FULL: message(format("{STR_VAR_1} can't carry any more!\nReady to collect: {STR_VAR_2}."))
+        case RANCH_REMARK_READY: message(format("{STR_VAR_1} looks proud of itself.\nReady to collect: {STR_VAR_2}."))
+        case RANCH_REMARK_WANTS_FEED: message(format("{STR_VAR_1} sniffs at your pockets. It'd like something to eat."))
+        case RANCH_REMARK_WANTS_BRUSH: message(format("{STR_VAR_1} leans against you. It'd love a good brush."))
+        case RANCH_REMARK_HAPPY: message(format("{STR_VAR_1} is delighted to see you!"))
+        default: message(format("{STR_VAR_1} looks quite at home here."))
+    }
+    waitmoncry
+    waitmessage
+    callnative(Ranch_PushCareMenu)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    while (var(VAR_RESULT) != MULTI_B_PRESSED) {
+        copyvar(VAR_0x8007, VAR_RESULT)
+        if (var(VAR_0x8007) == RANCH_CARE_TAKE) {
+            goto(PinestampRanch_EventScript_TakeAnimal)
+        }
+        callnative(Ranch_CareForHere)
+        call(PinestampRanch_EventScript_SayCare)
+        waitmessage
+        callnative(Ranch_PushCareMenu)
+        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    }
+    closemessage
+    release
+    end
+}
+
+// VAR_0x8007 = RANCH_CARE_*, VAR_RESULT = how it went
+script(local) PinestampRanch_EventScript_SayCare {
+    switch (var(VAR_RESULT)) {
+        case RANCH_CARE_ALREADY:
+            if (var(VAR_0x8007) == RANCH_CARE_FEED) {
+                message(format("{STR_VAR_1} has already eaten today. It doesn't want any more."))
+            } else {
+                message(format("{STR_VAR_1} is already as smooth as it's going to get today."))
+            }
+        case RANCH_CARE_NO_FEED:
+            message(format("The feed bin's empty. Deng sells feed, or you can make your own from wheat."))
+        case RANCH_CARE_NOTHING:
+            message(format("There's nothing to collect just now."))
+        case RANCH_CARE_STORE_FULL:
+            playse(SE_FAILURE)
+            message(format("There's no room for it in the farm store. It'll have to wait."))
+        case RANCH_CARE_BAG_FULL:
+            playse(SE_FAILURE)
+            message(format("There's no room for it in the Bag. It'll have to wait."))
+        default:
+            if (var(VAR_0x8007) == RANCH_CARE_FEED) {
+                playse(SE_USE_ITEM)
+                message(format("{STR_VAR_1} ate every last bit!"))
+            } elif (var(VAR_0x8007) == RANCH_CARE_BRUSH) {
+                playse(SE_M_CHARM)
+                message(format("You gave {STR_VAR_1} a good brush. It wriggled with joy!"))
+            } else {
+                playse(SE_PIN)
+                if (var(VAR_0x8008) == TRUE) {
+                    message(format("You collected {STR_VAR_2}!"))
+                } else {
+                    message(format("You collected {STR_VAR_2}. There wasn't room for the rest."))
+                }
+            }
+    }
+    return
+}
+
+// VAR_0x8004 = which one
+script(local) PinestampRanch_EventScript_TakeAnimal {
+    callnative(Ranch_GetTake)
+    if (var(VAR_RESULT) == RANCH_PARTY_FULL) {
+        msgbox(format("Your party's full. There's no room for {STR_VAR_1}."))
+        closemessage
+        release
+        end
+    }
+    if (var(VAR_0x8008) == TRUE) {
+        msgbox(format("Take {STR_VAR_1} along? You'll collect what it's made first, and anything that doesn't fit will be left behind."), MSGBOX_YESNO)
+    } else {
+        msgbox(format("Take {STR_VAR_1} along with you?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        fadescreen(FADE_TO_BLACK)
+        callnative(Ranch_TakeHere)
+        removeobject(VAR_LAST_TALKED)
+        callnative(UpdateFollowingPokemon)
+        playse(SE_BALL_OPEN)
+        delay(16)
+        fadescreen(FADE_FROM_BLACK)
+        msgbox(format("{STR_VAR_1} joined your party!"))
+    }
+    closemessage
+    release
+    end
+}
+
+// ---- The barn, the bin and the rest ----
+
+script(local) PinestampRanch_EventScript_OpenHerd {
+    fadescreen(FADE_TO_BLACK)
+    callnative(Ranch_OpenHerdScreen)
+    waitstate
+    return
+}
+
+script PinestampRanch_EventScript_Place {
+    lockall
+    callnative(Ranch_GetPlace)
+    switch (var(VAR_RESULT)) {
+        case RANCH_PLACE_BARN:
+            call(PinestampRanch_EventScript_OpenHerd)
+            releaseall
+            end
+        case RANCH_PLACE_BIN:
+            call(PinestampRanch_EventScript_FillBin)
+        case RANCH_PLACE_TROUGH:
+            msgbox(format("Fresh water, and a few bits of hay floating in it."))
+        case RANCH_PLACE_HAY:
+            msgbox(format("A rack of hay to nibble at between meals. Somebody's been using it as a pillow."))
+        case RANCH_PLACE_RAIN_BUTT:
+            msgbox(format("A rain butt. It's nearly full. This is Pinestamp, after all."))
+        case RANCH_PLACE_MARKER:
+            msgbox(format("A stake with a bit of string on it.\n“Paddock goes here! Deng”"))
+        case RANCH_PLACE_SHUT_BARN:
+            msgbox(format("A big old barn. You can hear Deng's broom has been busy, but there's nobody living here yet."))
+        case RANCH_PLACE_SIGN:
+            msgbox(format("“Please shut the gate!”\nThere isn't a gate."))
+        default:
+            msgbox(format("A bale of hay, taller than you are."))
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script(local) PinestampRanch_EventScript_FillBin {
+    callnative(Ranch_GetFeed)
+    if (var(VAR_0x8006) == 0) {
+        msgbox(format("The feed bin. There's {STR_VAR_1} in it.\pThere's none in the farm store to fill it up with. Deng sells it, or you can make it from wheat."))
+        return
+    }
+    msgbox(format("The feed bin. There's {STR_VAR_1} in it.\pFill it up from the farm store? There's {STR_VAR_2} in there."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        callnative(Ranch_FillBinHere)
+        if (var(VAR_RESULT) == 0) {
+            msgbox(format("The bin's already full to the brim."))
+        } else {
+            playse(SE_M_SAND_ATTACK)
+            msgbox(format("Feed added to the bin: {STR_VAR_1}."))
+        }
+    }
+    return
+}
+
+script PinestampRanch_EventScript_Sign {
+    callnative(Ranch_GetState)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("“Pinestamp Ranch”\nSomebody's just wiped the moss off."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("“Pinestamp Ranch”\n“{PLAYER} and Deng”"), MSGBOX_SIGN)
+    }
+    end
+}

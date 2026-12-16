@@ -3,7 +3,7 @@
 // VAR_TEMP_1 = 1 until Uncle Seng has introduced himself.
 // VAR_TEMP_2 = 1 when everybody's here to clear the north path.
 // FLAG_TEMP_11 hides the tractor, FLAG_TEMP_12 the Pokémon that helps with the overgrown land, FLAG_TEMP_13 the Combee and
-// FLAG_TEMP_14 the people at the rockfall.
+// FLAG_TEMP_14 the people at the rockfall. FLAG_TEMP_15 hides Deng, who's only here while the road west is opened.
 
 mapscripts PinestampAllotments_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
@@ -12,6 +12,7 @@ mapscripts PinestampAllotments_MapScripts {
             setvar(VAR_TEMP_1, 1)
         }
         callnative(Allotment_PlaceObjects)
+        setflag(FLAG_TEMP_15)
     }
     MAP_SCRIPT_ON_LOAD {
         callnative(Allotment_DrawFarm)
@@ -128,6 +129,11 @@ script PinestampAllotments_EventScript_Seng {
     call(PinestampAllotments_EventScript_PerkNews)
     call(PinestampAllotments_EventScript_TycoonTalk)
     call(PinestampAllotments_EventScript_LeftBehind)
+    callnative(Ranch_GetRoad)
+    if (var(VAR_RESULT) == RANCH_ROAD_READY) {
+        call(PinestampRanch_EventScript_OpenRoad)
+    }
+    call(PinestampAllotments_EventScript_NasiLemak)
     call(PinestampAllotments_EventScript_SengsAdvice)
     call(PinestampAllotments_EventScript_Neighbour)
     switch (var(VAR_RESULT)) {
@@ -377,6 +383,10 @@ script(local) PinestampAllotments_EventScript_Improve {
 }
 
 script(local) PinestampAllotments_EventScript_LandHint {
+    callnative(Ranch_GetRoad)
+    if (var(VAR_RESULT) == RANCH_ROAD_HEARTS) {
+        msgbox(format("The rocks on the road west? There's a ranch behind those. It's been in my family for a hundred years.\pI'd want to know somebody a bit better before I opened that up. Two hearts, say."))
+    }
     callnative(Allotment_CheckNorthPath)
     if (var(VAR_RESULT) == ALLOTMENT_PATH_READY) {
         msgbox(format("Those rocks on the north path. I've had a word with everybody, and the whole town wants to help!\pShall I get them all together?"), MSGBOX_YESNO)
@@ -859,6 +869,18 @@ script(local) PinestampAllotments_EventScript_PlanCoOp {
     callnative(Allotment_AgreeCoOp)
     callnative(Allotment_CheckCoOp)
     msgbox(format("Next market day, then! Whatever you sell, at any of the stalls, counts for all of us.\pWe need to sell: {STR_VAR_2}\pGolf course, my foot."))
+    return
+}
+
+script(local) PinestampAllotments_EventScript_NasiLemak {
+    callnative(Allotment_CheckNasiLemak)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Deng tells me there are eggs now. Eggs! And you've got rice, and you can make the sambal.\pThen there's only one thing for it. My mother's nasi lemak. Sit down, and I'll tell you how it goes."))
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{PLAYER} learned how to make nasi lemak!"))
+        waitfanfare
+        waitmessage
+    }
     return
 }
 
@@ -1735,11 +1757,25 @@ script PinestampAllotments_EventScript_Place {
         case ALLOTMENT_PLACE_TRACTOR:
             msgbox(format("It's a tractor. It's very red.\pFace a bed to sow or harvest all of it at once."))
         default:
-            msgbox(format("Big rocks, all across the road. You can hear Tauros somewhere beyond them."))
+            call(PinestampAllotments_EventScript_WestRoad)
     }
     closemessage
     releaseall
     end
+}
+
+// The rocks across it, and what it'd take to shift them
+script(local) PinestampAllotments_EventScript_WestRoad {
+    callnative(Ranch_GetRoad)
+    switch (var(VAR_RESULT)) {
+        case RANCH_ROAD_LAND:
+            msgbox(format("Big rocks, all across the road. You can hear Tauros somewhere beyond them.\pNobody could get at them without clearing the brambles on this side first."))
+        case RANCH_ROAD_HEARTS:
+            msgbox(format("Big rocks, all across the road. There's an old sign behind them: “Pinestamp Ranch”.\pIt must belong to Uncle Seng's family. He might open it up for somebody he knew well. Two hearts' worth, say."))
+        default:
+            msgbox(format("Big rocks, all across the road. There's an old sign behind them: “Pinestamp Ranch”.\pUncle Seng said he had something to ask you. Maybe this is it."))
+    }
+    return
 }
 
 script PinestampAllotments_EventScript_Tractor {

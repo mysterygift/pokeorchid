@@ -170,6 +170,13 @@ static const struct { const u8 *line, *inBag; } sAbout[ALLOTMENT_GOOD_COUNT] =
     [ALLOTMENT_GOOD_RICE_FLOUR]     = {COMPOUND_STRING("Fine as dust. It's for kueh.")},
     [ALLOTMENT_GOOD_RICE_DUMPLINGS] = {COMPOUND_STRING("Wrapped in a leaf, tied in string.")},
     [ALLOTMENT_GOOD_PUMPKIN_KUEH]   = {COMPOUND_STRING("Steamed on a banana leaf.")},
+    [ALLOTMENT_GOOD_WOOL]           = {COMPOUND_STRING("Combed, not cut. It grows back.")},
+    [ALLOTMENT_GOOD_MILK]           = {COMPOUND_STRING("This morning's, still frothy."), COMPOUND_STRING("In the Bag, it restores 100 HP.")},
+    [ALLOTMENT_GOOD_EGGS]           = {COMPOUND_STRING("Two sorts, brown and white.")},
+    [ALLOTMENT_GOOD_FEED]           = {COMPOUND_STRING("It goes in the bin at the ranch.")},
+    [ALLOTMENT_GOOD_CHEESE]         = {COMPOUND_STRING("The bigger the holes, the better.")},
+    [ALLOTMENT_GOOD_CUSHION]        = {COMPOUND_STRING("Very hard to get up from.")},
+    [ALLOTMENT_GOOD_NASI_LEMAK]     = {COMPOUND_STRING("Breakfast, at any time of day.")},
 };
 
 static const u8 *const sWhere[ALLOTMENT_BUYER_MERCHANT] =
@@ -885,7 +892,10 @@ static void DrawNeeds(void)
     s32 y = ROW_Y + 17;
 
     Panel(142, ROW_Y, 92, LIST_BOTTOM - ROW_Y, 4, FALSE);
-    Text(149, ROW_Y, sSoft[0], COMPOUND_STRING("For each one"));
+    if (Allotment_CountMade(GetSelected()) > 1)
+        Text(149, ROW_Y, sSoft[0], Number(COMPOUND_STRING("Makes {STR_VAR_1}, from"), Allotment_CountMade(GetSelected()), 0));
+    else
+        Text(149, ROW_Y, sSoft[0], COMPOUND_STRING("For each one"));
     for (i = 0; i < RECIPE_NEEDS; i++)
     {
         if (recipe->needs[i].count == 0)
@@ -909,7 +919,7 @@ static void DrawNeeds(void)
     }
     if (sScreens->mode == MODE_AMOUNT)
     {
-        SetIcon(ICON_NEEDS + 2, NO_ICON, 0, 0); // only a veg box needs three things, and the choice is on top of the third
+        SetIcon(ICON_NEEDS + 2, NO_ICON, 0, 0); // only a veg box and nasi lemak need three things, and the choice is on top of the third
         DrawAmount(148, 92, 80);
     }
 }
@@ -926,7 +936,9 @@ static void DrawMakeTray(void)
     {
         Allotment_FormatMinutes(gStringVar3, Allotment_GetJobMinutes(id, sScreens->amount));
         StringExpandPlaceholders(gStringVar4, sScreens->amount == 1 ? COMPOUND_STRING("It'll take {STR_VAR_3}.") : COMPOUND_STRING("They'll take {STR_VAR_3}."));
-        DrawTray(GetRecipeIcon(id), Allotment_GetRecipeTitle(id), COMPOUND_STRING("How many?"), gStringVar4, sStart, ARRAY_COUNT(sStart));
+        ConvertIntToDecimalStringN(gStringVar1, sScreens->amount * Allotment_CountMade(id), STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringExpandPlaceholders(title, COMPOUND_STRING("How many? That makes {STR_VAR_1}."));
+        DrawTray(GetRecipeIcon(id), Allotment_GetRecipeTitle(id), Allotment_CountMade(id) > 1 ? title : COMPOUND_STRING("How many?"), gStringVar4, sStart, ARRAY_COUNT(sStart));
         return;
     }
     Allotment_FormatMinutes(gStringVar3, Allotment_GetJobMinutes(id, 1));
@@ -937,7 +949,7 @@ static void DrawMakeTray(void)
         return;
     }
     GetPriceLine(recipe->good, title);
-    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Takes {STR_VAR_3} each."));
+    StringExpandPlaceholders(gStringVar4, Allotment_CountMade(id) > 1 ? COMPOUND_STRING("Takes {STR_VAR_3} a batch.") : COMPOUND_STRING("Takes {STR_VAR_3} each."));
     DrawTray(recipe->good, title, sAbout[recipe->good].line, gStringVar4, sMake, 1);
 }
 

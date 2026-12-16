@@ -7,6 +7,7 @@
 #include "decompress.h"
 #include "load_save.h"
 #include "overworld.h"
+#include "ranch.h"
 #include "hall_of_fame.h"
 #include "pokemon_storage_system.h"
 #include "trainer_hill.h"
@@ -171,6 +172,10 @@ static u8 WriteSaveSectorOrSlot(u16 sectorId, const struct SaveSectorLocation *l
             status = SAVE_STATUS_ERROR;
             gLastWrittenSector = gLastKnownGoodSector;
             gSaveCounter = gLastSaveCounter;
+        }
+        else
+        {
+            Ranch_WasSaved();
         }
     }
 
@@ -720,6 +725,9 @@ u8 HandleSavingData(u8 saveType)
 
     gTrainerHillVBlankCounter = NULL;
     UpdateSaveAddresses();
+    // Orchid: these leave out the PC, where the ranch's Pokémon are too. One that's just gone in or come out would be lost or doubled
+    if ((saveType == SAVE_LINK || saveType == SAVE_EREADER) && Ranch_IsUnsaved())
+        saveType = SAVE_NORMAL;
     switch (saveType)
     {
     case SAVE_HALL_OF_FAME_ERASE_BEFORE:
@@ -843,6 +851,8 @@ bool8 WriteSaveBlock2(void)
 
     UpdateSaveAddresses();
     CopyPartyAndObjectsToSave();
+    if (Ranch_IsUnsaved()) // Orchid: as in HandleSavingData. The sectors below are then written again, to the same slot
+        WriteSaveSectorOrSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
     RestoreSaveBackupVars(gRamSaveSectorLocations);
 
     // Because RestoreSaveBackupVars is called immediately prior, gIncrementalSectorId will always be 0 below,
@@ -895,6 +905,7 @@ u8 LoadGameSave(u8 saveType)
     case SAVE_NORMAL:
     default:
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
+        Ranch_WasSaved();
         CopyPartyAndObjectsFromSave();
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;

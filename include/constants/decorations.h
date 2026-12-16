@@ -122,6 +122,7 @@
 #define DECOR_REGIROCK_DOLL    118
 #define DECOR_REGICE_DOLL      119
 #define DECOR_REGISTEEL_DOLL   120
-#define NUM_DECORATIONS DECOR_REGISTEEL_DOLL
+#define DECOR_WOOL_RUG         121 // Orchid: from Deng at the Pinestamp ranch
+#define NUM_DECORATIONS DECOR_WOOL_RUG
 
 #endif  // GUARD_CONSTANTS_DECORATIONS_H

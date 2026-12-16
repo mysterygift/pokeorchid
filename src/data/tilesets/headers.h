@@ -713,6 +713,17 @@ const struct Tileset gTileset_PinestampTerraces =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_PinestampRanch =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PinestampRanch,
+    .palettes = gTilesetPalettes_PinestampRanch,
+    .metatiles = gMetatiles_PinestampRanch,
+    .metatileAttributes = gMetatileAttributes_PinestampRanch,
+    .callback = NULL,
+};
+
 // Changu Airport, outside and in: Slateport's shipyard and warehouses, the Cold Storage, runway and tarmac, and the
 // terminal interior. See dev_scripts/airport_tileset/build.py.
 const struct Tileset gTileset_ChanguAirport =

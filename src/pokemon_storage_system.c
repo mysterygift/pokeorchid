@@ -28,6 +28,7 @@
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
 #include "pokemon_storage_system.h"
+#include "ranch.h"
 #include "script.h"
 #include "sound.h"
 #include "string_util.h"
@@ -1854,6 +1855,7 @@ void ResetPokemonStorageSystem(void)
         SetBoxWallpaper(boxId, 0);
 
     ResetWaldaWallpaper();
+    Ranch_ClearHerd();
 }
 
 

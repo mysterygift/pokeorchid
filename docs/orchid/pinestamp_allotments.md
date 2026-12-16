@@ -4,7 +4,7 @@ A smallholding west of Pinestamp Town. The player grows crops and berries, sells
 the locals, buys into their stalls, improves the farm and furnishes a cottage. Once the farm is earning, it grows into a
 ranch, with real Pokémon to raise and breed, hired hands, books to balance and a town that grows with it.
 
-Status: **Part 1 is built** (16 December 2026). Phases 1 to 7, 5b, T1 to T3 and mulch are all on `dev`. The ranch is plan and mockups. Names, prices and times are first drafts to tune.
+Status: **Part 1 is built** (16 December 2026). Phases 1 to 7, 5b, T1 to T3 and mulch are all on `dev`. **Phase 8, the first of the ranch, is built** and on `dev`; 9 to 13 are still plans. Names, prices and times are first drafts to tune.
 The tilesets are installed, and the town has been rebuilt as layout B, the village green. Mockups of every state are in
 `dev_scripts/pinestamp_allotments/mockups/`, drawn by `mock_screens.py` from the installed tiles.
 
@@ -30,8 +30,8 @@ The tilesets are installed, and the town has been rebuilt as layout B, the villa
 3. **The allotments open on first reaching Pinestamp**, at about Lv 20. Orchard Avenue takes over as the big earner after
    badge 7.
 4. **Crops live in the farm's own store**, not the Bag. See "Produce isn't in the Bag".
-5. **The ranch has an old local farmer** as the player's first ranch hand. He helps out, gives tips, and reports on the
-   produce when called on the Rotom Phone.
+5. **Uncle Seng's cousin Deng runs the ranch** with the player (the owner, 16 December 2026; the plan had Uncle Seng). Deng helps out, gives tips,
+   teaches the ranch's lessons and reports on the herd by phone. Uncle Seng stays on the farm, with his reports on the crops.
 6. **Quests teach the ranch**, one job at a time.
 7. **Crafting starts on day one**, at a work table in the cottage. See "Making things".
 8. **Most of the farm starts overgrown.** Rarer Pokémon, and finally the whole town, clear it. See "Clearing the land".
@@ -326,7 +326,7 @@ hooks in their current dialogue.
 - **Raising friendship:** a chat (+1 a day), a gift of produce (+3, +5 for made goods, +10 for a favourite, once a day), an order (+8).
 - **Orders:** up to three on the notice board, such as "6 carrots by Saturday". They pay 1.5 times the price.
 - **Trading:** suppliers swap as well as sell, such as 10 wheat for 4 pumpkin seeds, or 5 berries for 4 compost.
-- **Uncle Seng runs the allotments first, then becomes the ranch hand**, so the player knows him well by the time the
+- **Uncle Seng runs the allotments, and his cousin Deng the ranch** (it was going to be Seng for both), so the player knows him well by the time the
   ranch starts. The name is a placeholder.
 - Show everyone with existing sprites on the four shared NPC palettes.
 
@@ -666,7 +666,7 @@ and remaining stalls already in the mockups. It's the ending, and can return eve
 # Part 2: the ranch
 
 The ranch is the farm's second chapter. It opens when Uncle Seng trusts the player (two hearts) and the third
-piece of land is clear, which opens the road west.
+piece of land is clear, which opens the road west. He introduces his cousin **Deng**, who runs the ranch from then on.
 
 **It shouldn't open earlier.** In the simulation, the first two Wooloo clear about ¥550 a market, less than a loan
 repayment. On its own the ranch never gets going. With ¥8,000 a market from the farm, it's fully built in about seven.
@@ -676,11 +676,11 @@ repayment. On its own the ranch never gets going. With ¥8,000 a market from the
 | Resource | Free | The ranch needs |
 |---|---|---|
 | PC storage sectors | 1,568 bytes | **1,440: a herd of 18 real Pokémon** |
-| SaveBlock3, after the allotments | about 800 bytes | about 192 |
+| SaveBlock3, after the allotments | 796 bytes | 216, spare bytes included (built) |
 | EWRAM | 30 KiB | under 2 KiB |
 | Characters on one screen | 16 | 14 at the worst |
 | Sprite memory | 32 KiB | 3 KiB for **each species** in view |
-| Farm tileset | 80 tiles | about 70 |
+| Tiles | its own tileset, `gTileset_PinestampRanch` (built) | — |
 | Quest slots | 27 | 8 |
 
 - **At most six animals of four species are out at once.** Each species in view needs its own palette and 3 KiB of sprite
@@ -689,7 +689,7 @@ repayment. On its own the ranch never gets going. With ¥8,000 a market from the
 
 ## The land
 
-**`PinestampRanch`**, 48 × 42, west of the allotments. **Both use the farm tileset, so this seam needs no care.** It has
+**`PinestampRanch`**, 48 × 42, west of the allotments. **It has its own tileset, so the seam does need care:** see "What phase 8 settled". It has
 two paddocks, a stable, a milking and shearing shed, a hatchery, a bunkhouse and a show ring, which appear as they're built.
 
 New art is a trough, a hay rack, field gates, worn grass and doors or signs that turn the barn and shed art into the other
@@ -705,33 +705,27 @@ buildings.
 | Big barn | ¥15,000 | 18 animals |
 | Show ring | ¥15,000 | Shows, and bigger breeding orders |
 
-## Uncle Seng, the old farmer
+## Deng, Uncle Seng's cousin
 
-He's on the ranch from the first day, unpaid, and doesn't count towards the three hired hands.
+Deng is on the ranch from the first day, unpaid, and doesn't count towards the three hired hands.
 
-- **He helps:** he feeds and checks up to six animals by himself, so a small ranch runs without any hiring.
-- **He gives tips** about what's actually happening, never at random. Orchard Avenue's shoppers follow the same rule.
-- **He answers the phone.** He's a contact in the Rotom Phone's CALL app from phase 4, when he reports on the crops.
+- **Deng helps:** feeds up to six animals alone, out of the bin, so a small ranch runs without any hiring.
+- **Deng gives tips** about what's actually happening, never at random. Orchard Avenue's shoppers follow the same rule.
+- **Deng answers the phone,** as a contact of their own in the CALL app. Uncle Seng keeps his, for the crops.
 
-### Calling him
+### Calling Deng
 
-He gives up to four short pages, most useful first:
+Up to four short pages, most useful first:
 
 1. Anything urgent: no feed, a full store, wages the account can't cover.
-2. What's ready: crops, then milk, wool and eggs.
+2. What's ready: wool, milk, eggs and the rest. (Crops are Uncle Seng's.)
 3. The hatchery: an egg laid, an egg about to hatch.
 4. The next market and what's in demand, or a tip if there's nothing else.
 
-> SENG: Ah, {PLAYER}! Your pumpkins are ripe, all eight of them. And mind the store, it's nearly full of carrots.
->
-> We've got six fleeces and four pails of milk waiting. Bluebell's laid an egg! I've put it by the stove.
->
-> Saturday's market wants jam. Nobody wants Eggant Berries. Can't say I blame them.
-
-- **He rings the player too**, for the first egg, a full store or an empty feed bin. Once an in-game day at most.
+- **Deng rings the player too**, for the first egg, a full store or an empty feed bin. Once an in-game day at most.
 - **It's cheap to build.** Contacts can already write their message on the spot: Cynthia's does. Reports read the saved
   farm, so they work from anywhere.
-- **He uses the Expert trainer portrait** and the existing old man sprite.
+- **Deng looks like the Farmer** the owner's terraces already have: `OBJ_EVENT_GFX_FARMER_M` and `TRAINER_PIC_FARMER_M`.
 
 ## Learning the ropes
 
@@ -739,7 +733,7 @@ Eight quests, in the phone's QUESTS app. Each one teaches one job and unlocks th
 
 | # | Quest | Teaches | Reward |
 |---|---|---|---|
-| 1 | A Field of One's Own | Buying the paddock, or taking the loan | Uncle Seng's help |
+| 1 | A Field of One's Own | Buying the paddock, or taking the loan | Deng's help |
 | 2 | Two of a Kind | Feeding and brushing | **A pair of Wooloo**, which aren't found in the wild |
 | 3 | Phone a Farmer | Calling for a report from another town | A week of feed |
 | 4 | The First Fleece | Collecting and selling wool | Wool rug for the cottage |
@@ -757,7 +751,7 @@ with their moves, levels and shininess intact. All of these already have overwor
 
 | Line | Makes | Where to find them |
 |---|---|---|
-| Wooloo | Wool | Uncle Seng's gift |
+| Wooloo | Wool | Deng's gift |
 | Mareep | Wool, and power for the shed | South Tosa Reserve, Lv 2–6 |
 | Miltank | Moomoo Milk | Route 309, Lv 22–26 |
 | Skiddo | Milk for cheese | Route 303, Lv 18–22 |
@@ -769,7 +763,7 @@ with their moves, levels and shininess intact. All of these already have overwor
 | Tauros | Shows and breeding orders | Route 308 |
 
 - **Moomoo Milk, Honey and mushrooms are existing items**, so they can go in the Bag. Wool, cheese and eggs are store goods.
-- **They link back to the farm:** eggs go in Kaya Toast, wool becomes rugs and cushions for the cottage, and wheat and
+- **They link back to the farm:** eggs go in nasi lemak, wool becomes rugs and cushions for the cottage, and wheat and
   carrots become feed.
 - **Every animal has 1 to 5 stars**, worked out from its real IVs and friendship. Milk and wool use HP and Defence;
   haulage uses Speed. Five stars earns 1.8 times what two does.
@@ -837,8 +831,8 @@ The choices that matter:
 
 | Ranch | Sales | Feed | Wages | Upkeep | Profit per market |
 |---|---|---|---|---|---|
-| 2 Wooloo, Uncle Seng only | ¥1,400 | ¥350 | — | ¥500 | about ¥550 |
-| 6 animals, Uncle Seng only | ¥4,600 | ¥550 | — | ¥500 | about ¥3,500 |
+| 2 Wooloo, Deng only | ¥1,400 | ¥350 | — | ¥500 | about ¥550 |
+| 6 animals, Deng only | ¥4,600 | ¥550 | — | ¥500 | about ¥3,500 |
 | 12 at three stars, 2 hands | ¥11,000 | ¥1,050 | ¥2,400 | ¥500 | about ¥7,000 |
 | 18 at five stars, 3 hands, own feed | ¥27,000 | — | ¥3,600 | ¥500 | about ¥23,000 |
 
@@ -874,7 +868,7 @@ Prosperity also rises from buying into stalls, hiring locals, filling orders and
 |---|---|---|
 | Street lamps | ¥10,000 | The market stays open until midnight |
 | School garden | ¥15,000 | A child brings a free crop every day |
-| Public day care | ¥25,000 | Leave Pokémon with Uncle Seng's niece, as on Four Island |
+| Public day care | ¥25,000 | Leave Pokémon with Deng's niece, as on Four Island |
 
 **A link to Orchard Avenue**, if wanted later: a supply contract that stocks its Café, Florist or Market and counts as shop
 visits there.
@@ -922,37 +916,15 @@ can't disagree.
 | `data/maps/PinestampRanch/scripts.pory` | Dialogue, quests, menus |
 | `test/ranch.c` | Unit tests |
 
-```c
-// At the end of struct PokemonStorage: 1,440 bytes
-struct BoxPokemon herd[18];
-
-struct RanchAnimal { u8 flags, daysToWork, produce, job; };     // 4 bytes, same index as the herd
-struct RanchHand   { u8 who, skill, job, wage; };               // 4 bytes
-
-struct Ranch                    // about 192 bytes, in SaveBlock3 after struct Allotment
-{
-    u8 state;
-    u8 townLevel;
-    u16 prosperity;
-    u16 buildings;              // bit per building and town project
-    u8 loanPaymentsLeft;
-    u8 pairs[2][2];             // herd positions
-    s32 account;
-    s32 books[2][6];            // this market and last, by heading
-    struct RanchAnimal animals[18];
-    struct RanchHand hands[3];
-    struct RanchContract contracts[2];  // 4 bytes each
-    u32 seed;
-    u8 unused[32];
-};
-```
+The save is fixed now: `struct Ranch` in `include/global.h`, 216 bytes, and `herd[18]` at the end of `struct PokemonStorage`, 1,440 bytes. Both already have
+the fields that phases 9 to 12 need, each marked with its phase, and 32 spare bytes.
 
 Changes to existing code:
 
 - **`src/daycare.c`:** a version of `_GiveEggFromDaycare` that returns the egg instead of putting it in the party. The rest
   already takes a `struct DayCare *`.
 - **`src/egg_hatch.c`:** hatching straight into the herd.
-- **`src/rotom_phone_call.c`, `src/pokenav_match_call_data.c`:** Uncle Seng's contact, added at the end of the list, and his
+- *(built)* **`src/rotom_phone_call.c`, `src/pokenav_match_call_data.c`:** Deng's contact, added at the end of the list, and his
   message builder beside Cynthia's.
 - **`src/data/quests.h`:** eight placeholders become ranch quests.
 - **`src/clock.c`:** `Ranch_NewDay(days)` after the allotments' call.
@@ -963,12 +935,46 @@ Changes to existing code:
 
 | # | Phase | Size | Done when |
 |---|---|---|---|
-| 8 | **The ranch opens:** map, first paddock, herd storage, Wooloo, feeding, products, quests 1 to 5, ranch news on the phone | L | Pokémon go in and come out unchanged after saving, old saves load, and every phone report matches the farm |
+| 8 | **The ranch opens** (built): map, first paddock, herd storage, Wooloo, feeding, products, quests 1 to 5, ranch news on the phone | L | Pokémon go in and come out unchanged after saving, old saves load, and every phone report matches the farm |
 | 9 | **Breeding:** pairs, hatchery, stars, quest 6, breeding orders | L | Offspring inherit exactly as they do on Four Island |
 | 10 | **Hands and books:** hiring, jobs, wages, account, loan, quests 7 and 8 | L | The books always add up to the account, including after ten days away |
 | 11 | **The town grows:** prosperity, contracts, cargo sales, projects, new stalls | L | Each level shows on the map, and local and distant selling are both worth doing |
 | 12 | **Shows and balance:** ring, judging, final tuning | M | It plays from quest 1 to Harvest Town without the debug menu |
 | 13 | **The old seafarer:** his battle, aged-up Sailor sprites, and the full-screen window that gives the Sevii password | S | Beating him shows the password, and that password opens the Sevii Islands at Wavebreak Town |
+
+### What phase 8 settled
+
+- **Deng runs the ranch,** and the game never says he or she. Uncle Seng opens the road, introduces Deng and goes back to his crops.
+- **The map** is `PinestampRanch`, layout B, the farmyard, which the owner picked from three. It's two layouts, as on the farm: the game copies the paddock, the barn and the rest out of
+  `LAYOUT_PINESTAMP_RANCH_PADDOCK` once they're bought. The ground for phases 9 to 12 is clear, and `sPlaces` in `src/data/ranch.h` says where things are.
+- **The seam with the farm.** Two tilesets meet there, and the ranch's has a copy of the blocks in the farm's last eight columns (`SEAM` in `ranch_map.py`), so
+  **check the crossing again after changing the farm's west edge.** The whole view is drawn again on the step across. Stepping east used to leave a strip of the old map down the left
+  of the screen; `DrawMapViewInStep` in `src/field_camera.c` cures it, at this seam only.
+- **The road** opens at two hearts with Uncle Seng and with the third piece of land clear. Until then the brambles and the rocks each say what's missing.
+- **The herd is real Pokémon in `gPokemonStoragePtr->herd`.** Only the lines in the table above can stay (and their evolutions and other forms). Refused, with a reason: eggs, anything holding mail,
+  and the last one that can battle. Everything else about a Pokémon is kept as it is, its held item included.
+- **Saving.** Some saves leave out the PC, where the herd is, and would have doubled or lost a Pokémon that had just moved. If the herd has changed since the last whole save, those now save
+  everything (`Ranch_IsUnsaved`, `src/save.c`).
+- **What counts the herd:** nothing that searches the PC does (free room, the lottery, ribbons, Contest condition), and nobody who asks to be shown a Pokémon, as they look in the party. The
+  Pokédex remembers them all the same. Clearing the PC clears the herd.
+- **Outside and in the barn:** six at most, of four species, chosen each day. Four species, Deng, the player and a follower were fine together on screen.
+- **Nothing is lost.** A hungry animal stops making things and loses friendship, but never below 70. Each carries up to six days' worth until it's collected. Lillipup and Growlithe collect from everybody.
+- **The store's new goods:** wool ¥200, milk ¥220, eggs ¥110, feed ¥25, cheese ¥790, wool cushions ¥1,080 and nasi lemak ¥900. The plan only gave nasi lemak's, so **the other six are new**, set against its
+  table of what a ranch earns. That makes 31 of 48 goods.
+- **The new recipes:** feed (1 wheat makes 2), better hay (1 wheat and 1 carrot make 5), cheese (2 milk), a wool cushion (3 wool) and nasi lemak (2 rice, an egg, Sambal Eggant). Cheese comes from Deng once there's
+  milk, nasi lemak from Uncle Seng once there are eggs. Kaya Toast is unchanged: the plan had eggs going into it, but that would have changed a Part 1 recipe.
+- **The wool rug** is a real decoration, `DECOR_WOOL_RUG`, for the cottage. Its picture is in the cottage's tileset, which `src/decoration.c` now reads for it.
+- **The loan** comes out of the player's purse each market day, ¥1,100 twenty times. A payment that can't be met waits. The rest can be paid off at any time. Phase 10's account takes it over.
+- **Running costs** aren't charged at all yet: phase 10 starts them after quest 8.
+- **Quests** are `QUEST_9` to `QUEST_13`, with 14 to 16 kept for the last three. Deng's number is flag 0x27A.
+- **The save:** SaveBlock3 is 1,044 of 1,624 bytes, which leaves 580. The PC's sectors have 128 left.
+- **Screens and icons:** `src/ranch_screens.c`, and the owner's picks of icons (V2). `install_ranch.py --install` and `install_rug.py` have done their job and mustn't be rerun.
+- **Debug menu:** a new ranch, open the ranch, fill the paddock, one day on, next quest, and let Deng ring.
+- **Tests:** 30 in `test/ranch.c`.
+- **Played in the emulator:** the road and its hints, both ways of paying, a payment on market day and paying it all off, quests 1 to 5, leaving and taking back a Pokémon (the same byte for byte, after saving and
+  resetting too), feeding, brushing, collecting, selling wool, making feed and filling the bin, calling Deng from Tosa Port, Deng ringing about an empty bin and the first egg, the rug in the cottage,
+  learning cheese and nasi lemak, and the seam both ways. A save made by the game as it was before the ranch loads with its party, boxes and farm intact and an empty ranch.
+- **Only set up with the debug menu:** the hearts and cleared land, most of the herd and its produce, passing days, and the goods for some recipes. Deng ringing about a full store is tested, not played.
 
 # Both parts
 
@@ -980,7 +986,7 @@ Changes to existing code:
   hiker by the road can make 14. That leaves about two for orders, gifts and the player's own customers, so hide the three shoppers while the pitch is in use.
 - **The text box covers the customers** at the player's pitch, which faces down. The camera has to slide down two squares.
 - **Sprite palettes.** Only 16 fit on screen, so market people should share palettes.
-- **The herd holds players' own Pokémon**, so it needs the most testing. Losing one to a bug would be far worse than losing a
+- **The herd holds players' own Pokémon**, so anything that touches it needs the most testing. Losing one to a bug would be far worse than losing a
   crop. Refuse Pokémon holding mail, and never let the player leave without one that can battle.
 - **PC storage is full after this.** The herd leaves 128 bytes, so later features can't use that space.
 - **Scizor gates a lot.** Pieces 3 and 4, the ranch and the terraces all wait on it, so the Metal Coat can't be missable: Uncle Seng keeps it until

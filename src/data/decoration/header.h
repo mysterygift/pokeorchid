@@ -1907,5 +1907,21 @@ const struct Decoration gDecorations[] =
             "or a desk."),
         .tiles = DecorGfx_REGISTEEL_DOLL,
         .icon = {gDecorIcon_RegisteelDoll, gDecorIconPalette_RegisteelDoll},
+    },
+
+    [DECOR_WOOL_RUG] =
+    {
+        .id = DECOR_WOOL_RUG,
+        .name = _("Wool Rug"),
+        .permission = DECORPERM_PASS_FLOOR,
+        .shape = DECORSHAPE_3x2,
+        .category = DECORCAT_MAT,
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A rug made of the\n"
+            "ranch's first wool.\n"
+            "Put items on top."),
+        .tiles = DecorGfx_WOOL_RUG,
+        .icon = {NULL, NULL},
     }
 };

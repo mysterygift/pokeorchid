@@ -29,6 +29,8 @@ struct AllotmentRecipe
     bool8 known;            // from the start
     u8 berries;             // how many of one kind it takes from the Bag
     u16 item;
+    u8 makes;               // from one lot, if it's more than one
+    const u8 *title;        // if it isn't just the good's
 };
 
 // Rules
@@ -65,6 +67,11 @@ u32 Allotment_GetJobMinutes(u32 recipe, u32 count);
 bool32 Allotment_StartJob(u32 recipe, u32 count);
 bool32 Allotment_AddCompost(u32 plot);
 bool32 Allotment_SpreadMulch(u32 plot, u32 mulch);
+u32 Allotment_CountMade(u32 recipe);
+u32 Allotment_FindFullGood(void);
+bool32 Allotment_TakeGoods(u32 good, u32 count);
+void Allotment_DrawWestEdge(s32 right);
+void Allotment_CheckNasiLemak(void);
 u32 Allotment_MakeCompost(u32 good, u32 count);
 bool32 Allotment_HasUpgrade(u32 upgrade);
 bool32 Allotment_CanBuild(u32 upgrade);
@@ -107,6 +114,7 @@ void Allotment_GetPhoneReport(u8 *dest);
 const struct AllotmentRecipe *Allotment_GetRecipe(u32 recipe);
 const struct AllotmentCrop *Allotment_GetCrop(u32 crop);
 const u8 *Allotment_GetGoodTitle(u32 good);
+const u8 *Allotment_GetGoodName(u32 good);
 const u8 *Allotment_GetRecipeTitle(u32 recipe);
 void Allotment_FormatMinutes(u8 *dest, u32 minutes);
 u32 Allotment_FindNextMarket(u32 *wanted, u32 *glut, const u8 **weekdayName);

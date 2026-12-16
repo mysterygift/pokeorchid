@@ -814,6 +814,8 @@ extern const u8 PinestampAllotments_EventScript_Place[];
 extern const u8 PinestampTerraces_EventScript_Paddy[];
 extern const u8 PinestampTerraces_EventScript_Ruins[];
 extern const u8 PinestampTerraces_EventScript_Aquifer[];
+extern const u8 PinestampRanch_EventScript_Place[];
+extern const u8 PinestampRanch_EventScript_DengRings[];
 extern const u8 PinestampCottage_EventScript_Catalogue[];
 extern const u8 PinestampCottage_EventScript_CatalogueCancel[];
 extern const u8 PinestampCottage_EventScript_Bed[];

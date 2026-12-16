@@ -7,6 +7,7 @@ Writes graphics/pinestamp_farm/ and src/data/allotment_screens_layout.h"""
 import math, os, sys
 from mock_phase7 import *                                                   # noqa: F401,F403
 import goods_icons2 as G2
+import ranch_icons as RI
 from kit import *                                                           # noqa: F401,F403
 from backdrop import GRID_PAL, grid_tile_image
 
@@ -80,20 +81,29 @@ def burst():
 GOODS = (("CARROTS", "carrots"), ("PAK_CHOI", "pak_choi"), ("CABBAGES", "cabbages"), ("PUMPKINS", "pumpkins"), ("STRAWBERRIES", "strawberries"), ("WHEAT", "wheat"), ("SWEETCORN", "sweetcorn"),
          ("TOMATOES", "tomatoes"), ("EGGANT_BERRIES", "aubergines"), ("STRAW", "straw"), ("VEG_BOX", "vegbox"), ("PICKLES", "pickles"), ("BASKET", "basket"), ("FLOUR", "flour"), ("BREAD", "bread"),
          ("PUMPKIN_TART", "tart"), ("STRAWBERRY_JAM", "strawberry_jam"), ("BERRY_JAM", "berry_jam"), ("CORN_KUEH", "corn_kueh"), ("SAMBAL", "sambal"), ("RICE", "rice"),
-         ("RICE_FLOUR", "rice_flour"), ("RICE_DUMPLINGS", "rice_dumplings"), ("PUMPKIN_KUEH", "pumpkin_kueh"))
+         ("RICE_FLOUR", "rice_flour"), ("RICE_DUMPLINGS", "rice_dumplings"), ("PUMPKIN_KUEH", "pumpkin_kueh"),
+         # the ranch's (ranch_icons.py)
+         ("WOOL", "wool"), ("MILK", "milk"), ("EGGS", "eggs"), ("FEED", "feed"), ("CHEESE", "cheese"), ("CUSHION", "cushion"), ("NASI_LEMAK", "nasi_lemak"))
 
 
 def goods(write):
     """-> [(sheet, its file, its names)], a picture 32 x 32 each, centred"""
-    ic = G2.icons(); sheets = {}
+    ic = {**G2.icons(), **RI.icons()}; sheets = {}
     for _, n in GOODS + ((None, "kaya_toast"),):
-        own = G2.DRAW.get(n, (n,))[0]; sheets.setdefault(own, []).append(n)
+        own = {**G2.DRAW, **RI.DRAW, "nasi_lemak": ("nasi_lemak",)}.get(n, (n,))[0]; sheets.setdefault(own, []).append(n)        # nasi lemak has a colour too many for the hot palette
     for own, names in sheets.items():
-        if not write:
-            continue
+        path = os.path.join(OUT, "goods_%s.png" % own); old = None
+        if not write and os.path.exists(path):                                  # what's there already is left as it is, and anything new goes after it
+            old = Image.open(path)
+            if old.height >= 32 * len(names):
+                continue
         cols = [snap(c) for c in dict.fromkeys(G2.PALS[own].values())] if own in G2.PALS else []
         im = Image.new("P", (32, 32 * len(names)), 0); dot = im.load(); cols = [(0, 0, 0)] + list(dict.fromkeys(cols))
+        if old:
+            p_ = old.getpalette()[:48]; cols = [tuple(p_[i:i + 3]) for i in range(0, 48, 3)]; cols = cols[:max(old.tobytes()) + 1]; im.paste(old, (0, 0))
         for k, n in enumerate(names):
+            if old and 32 * k < old.height:
+                continue
             a = ic[n]; ox, oy = 16 - a.width // 2, 32 * k + 16 - a.height // 2
             for y in range(a.height):
                 for x in range(a.width):
@@ -121,7 +131,7 @@ def main():
         for c, n in GOODS + (("KAYA", "kaya_toast"),):
             o = next(o for o, q in sheets.items() if n in q); f.write("    [%s] = {SHEET_%s, %d},\n" % ("ICON_KAYA_TOAST" if c == "KAYA" else "ALLOTMENT_GOOD_" + c, o.upper(), sheets[o].index(n)))
         f.write("};\n")
-    print("%d tiles, sheets:" % tiles, {o: len(n) for o, n in sheets.items()}, "icons written" if write else "icons left alone")
+    print("%d tiles, sheets:" % tiles, {o: len(n) for o, n in sheets.items()}, "icons written" if write else "icons that were there left alone")
 
 
 if __name__ == "__main__":

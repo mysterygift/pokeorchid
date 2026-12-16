@@ -50,6 +50,10 @@ static const u8 sGoods_strawberry_jam_Gfx[] = INCGFX_U8("graphics/pinestamp_farm
 static const u16 sGoods_strawberry_jam_Pal[] = INCGFX_U16("graphics/pinestamp_farm/goods_strawberry_jam.png", ".gbapal");
 static const u8 sGoods_berry_jam_Gfx[] = INCGFX_U8("graphics/pinestamp_farm/goods_berry_jam.png", ".4bpp");
 static const u16 sGoods_berry_jam_Pal[] = INCGFX_U16("graphics/pinestamp_farm/goods_berry_jam.png", ".gbapal");
+static const u8 sGoods_milk_Gfx[] = INCGFX_U8("graphics/pinestamp_farm/goods_milk.png", ".4bpp");
+static const u16 sGoods_milk_Pal[] = INCGFX_U16("graphics/pinestamp_farm/goods_milk.png", ".gbapal");
+static const u8 sGoods_nasi_lemak_Gfx[] = INCGFX_U8("graphics/pinestamp_farm/goods_nasi_lemak.png", ".4bpp");
+static const u16 sGoods_nasi_lemak_Pal[] = INCGFX_U16("graphics/pinestamp_farm/goods_nasi_lemak.png", ".gbapal");
 static const u8 sGoods_kaya_toast_Gfx[] = INCGFX_U8("graphics/pinestamp_farm/goods_kaya_toast.png", ".4bpp");
 static const u16 sGoods_kaya_toast_Pal[] = INCGFX_U16("graphics/pinestamp_farm/goods_kaya_toast.png", ".gbapal");
 
@@ -62,6 +66,8 @@ enum
     SHEET_PICKLES,
     SHEET_STRAWBERRY_JAM,
     SHEET_BERRY_JAM,
+    SHEET_MILK,
+    SHEET_NASI_LEMAK,
     SHEET_KAYA_TOAST,
     SHEET_COUNT,
 };
@@ -75,6 +81,8 @@ static const struct { const u8 *gfx; const u16 *pal; u16 size; } sSheets[SHEET_C
     [SHEET_PICKLES] = {sGoods_pickles_Gfx, sGoods_pickles_Pal, sizeof(sGoods_pickles_Gfx)},
     [SHEET_STRAWBERRY_JAM] = {sGoods_strawberry_jam_Gfx, sGoods_strawberry_jam_Pal, sizeof(sGoods_strawberry_jam_Gfx)},
     [SHEET_BERRY_JAM] = {sGoods_berry_jam_Gfx, sGoods_berry_jam_Pal, sizeof(sGoods_berry_jam_Gfx)},
+    [SHEET_MILK] = {sGoods_milk_Gfx, sGoods_milk_Pal, sizeof(sGoods_milk_Gfx)},
+    [SHEET_NASI_LEMAK] = {sGoods_nasi_lemak_Gfx, sGoods_nasi_lemak_Pal, sizeof(sGoods_nasi_lemak_Gfx)},
     [SHEET_KAYA_TOAST] = {sGoods_kaya_toast_Gfx, sGoods_kaya_toast_Pal, sizeof(sGoods_kaya_toast_Gfx)},
 };
 
@@ -106,5 +114,12 @@ static const struct { u8 sheet, frame; } sIcons[ALLOTMENT_GOOD_COUNT + 1] =
     [ALLOTMENT_GOOD_RICE_FLOUR] = {SHEET_COOL, 3},
     [ALLOTMENT_GOOD_RICE_DUMPLINGS] = {SHEET_COOL, 4},
     [ALLOTMENT_GOOD_PUMPKIN_KUEH] = {SHEET_WARM, 7},
+    [ALLOTMENT_GOOD_WOOL] = {SHEET_COOL, 5},
+    [ALLOTMENT_GOOD_MILK] = {SHEET_MILK, 0},
+    [ALLOTMENT_GOOD_EGGS] = {SHEET_WARM, 8},
+    [ALLOTMENT_GOOD_FEED] = {SHEET_WARM, 9},
+    [ALLOTMENT_GOOD_CHEESE] = {SHEET_HOT, 6},
+    [ALLOTMENT_GOOD_CUSHION] = {SHEET_COOL, 6},
+    [ALLOTMENT_GOOD_NASI_LEMAK] = {SHEET_NASI_LEMAK, 0},
     [ICON_KAYA_TOAST] = {SHEET_KAYA_TOAST, 0},
 };
