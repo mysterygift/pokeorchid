@@ -301,8 +301,8 @@
     {
       "id": "HEAL_LOCATION_PINESTAMP_TOWN",
       "map": "MAP_PINESTAMP_TOWN",
-      "x": 8,
-      "y": 17,
+      "x": 11,
+      "y": 25,
       "respawn_map": "MAP_PINESTAMP_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_PINESTAMP_TOWN_NURSE"
     },

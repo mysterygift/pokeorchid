@@ -6559,10 +6559,10 @@
     {
       "id": "LAYOUT_PINESTAMP_TOWN",
       "name": "PinestampTown_Layout",
-      "width": 32,
-      "height": 28,
+      "width": 42,
+      "height": 38,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_Pinestamp",
       "border_filepath": "data/layouts/PinestampTown/border.bin",
       "blockdata_filepath": "data/layouts/PinestampTown/map.bin",
       "layout_version": "emerald"
