@@ -10,7 +10,7 @@ from collections import deque
 from PIL import Image
 
 from building import EG, HERE, ROOT, STONE, Pair
-import palace as P
+import fronts as P
 
 sys.path.insert(0, os.path.join(ROOT, "dev_scripts", "kantu_falls"))
 import cliffs as C  # noqa: E402
@@ -21,10 +21,11 @@ REF = os.path.join(HERE, "ref", "PokemonLeague_36x34.bin")
 OW, OH, UP, WIDE = 36, 34, 76, 8
 W, H = OW + WIDE, OH + UP
 GRASS, EGB = 1, 0x1000
-PAL = (12, 2)                                            # the palace's top left cell
+PAL = (11, 1)                                            # the palace's top left cell
 CX = PAL[0] + P.DOOR[0]
 DOOR = (CX, PAL[1] + P.DOOR[1])
-GATE = (CX - 3, DOOR[1] + 6)                              # the beige gate from round 1, over the avenue
+LIONS = PAL[1] + P.CH - 1                                  # the row the statues' tails are on
+GATE = (CX - 3, 23)                              # the beige gate from round 1, over the avenue
 C.W = W
 # each hill's foot, as (column, row) steps; its face is three rows tall
 HILLS = [((0, 69), (6, 71), (15, 72), (28, 71), (37, 69)),
@@ -45,7 +46,7 @@ def raw():
 class Map:
     PAL, START = PAL, (19, UP + 9)                           # the palace, and a cell in front of the station
 
-    def __init__(self, look="ember", seed=7):
+    def __init__(self, look="shrine", seed=7):
         self.old, self.src = raw(), {}
         m = C.M(UP + 2, [[b - k for b in C.prof(*h)] for h in HILLS for k in range(3)], [[GRASS] * W for _ in range(UP + 2)])
         for y in range(m.H):
@@ -64,8 +65,10 @@ class Map:
         self.paths()
         self.front()
         self.woods(random.Random(seed))
-        a, r = P.palace(look)
-        self.things = [("walls", a, *PAL), ("roofs", r, *PAL), ("gate", T.gate(STONE), *GATE)]
+        a, r, _ = P.split(P.draw(look))
+        lion = P.statue()
+        self.things = [("walls", a, *PAL), ("roofs", r, *PAL), ("gate", T.gate(STONE), *GATE),
+                       ("statue", lion, CX - 4, LIONS), ("statue", P.mirror(lion), CX + 3, LIONS)]
 
     def town(self):
         for y in range(OH):
@@ -106,19 +109,19 @@ class Map:
             self.keep |= {(x, y) for x in range(x0 - 1, x1 + 2) for y in range(row - 4, row + 3)}
 
     def front(self):
-        m, y0 = self.m, DOOR[1] + 3
+        m, y0 = self.m, PAL[1] + P.CH
         foot = C.prof(*HILLS[2])[CX] - 2
         for y in range(y0, foot):
             m[y][CX - 1], m[y][CX], m[y][CX + 1] = 0x210, 0x211, 0x212
         for i, k in enumerate((0x208, 0x209, 0x20A)):
             m[y0][CX - 1 + i] = k
-        for y in range(y0, y0 + 3):
-            for x in (CX - 4, CX - 3, CX + 3, CX + 4):
-                m[y][x] = EGB + 0x23B
-        for x0, x1 in ((CX - 9, CX - 6), (CX + 6, CX + 9)):
-            for y in range(y0, y0 + 4):
+        for x0, x1 in ((CX - 10, CX - 6), (CX + 6, CX + 10)):
+            for y in range(y0 + 1, y0 + 5):
                 for x in range(x0, x1 + 1):
                     m[y][x] = EGB + 0x288 + (x - y) % 8
+        for x in (CX - 5, CX + 5):
+            for y in range(y0 + 1, y0 + 5):
+                m[y][x] = EGB + 0x23B
         self.keep |= {(x, y) for y in range(3, foot) for x in range(PAL[0] - 1, PAL[0] + P.CW + 1)}
 
     def woods(self, rnd):

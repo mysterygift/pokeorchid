@@ -85,38 +85,29 @@ def townsheet():
     im.save(os.path.join(OUT, "2_town.png"))
 
 
-def round2():
+def round3():
+    import fronts as P
     import hill
-    import palace as P
-    looks = (("ember", "1. Deep red-orange", "between the two"), ("hoenn", "2. Hoenn orange", "Ever Grande's oranges"), ("deep", "3. Deep red", "temple red"))
-    z, cw, ch = 2, (P.CW + 1) * 16, (P.CH + 2) * 16
-    im = Image.new("RGB", (3 * cw * z + 80, ch * z + 150), BG)
+    say = (("shrine", "1. Tall shrine", "One high hall: red columns, round windows, a painted beam"),
+           ("galleries", "2. Two galleries", "Two storeys, with a balcony and gold lattice doors upstairs"),
+           ("lattice", "3. Lattice hall", "White columns, and gold-on-red lattice doors from end to end"),
+           ("ramparts", "4. Raised on terraces", "Two stone terraces with balustrades and a longer flight of steps"))
+    x0, y0, cw, ch = 9, 0, 25, 25
+    w, h = cw * 32, ch * 32
+    im = Image.new("RGB", (2 * w + 60, 2 * (h + 64) + 90), BG)
     d = ImageDraw.Draw(im)
-    d.text((20, 14), "The palace, round 2: which roof?", fill=FG, font=font(30))
-    d.text((20, 50), "19 cells wide and 18 tall (round 1 was 11 and 10). The eaves reach 2 cells past the walls on each side.", fill=DIM, font=font(18))
-    for n, (k, name, say) in enumerate(looks):
-        g = Image.new("RGB", (cw, ch))
-        for y in range(P.CH + 2):
-            for x in range(P.CW + 1):
-                B.EG.render_meta(g, 1, x * 16, y * 16)
-        for p in P.palace(k):
-            i = P.image(p)
-            g.paste(i, (8, 0), i)
+    d.text((20, 14), "The palace, round 3: which front?", fill=FG, font=font(30))
+    d.text((20, 52), "A grander version of the Reserve's shrines, drawn as solids. Rain chains run from the four corners into water pots, and Arcanine guard the steps.", fill=DIM, font=font(18))
+    for n, (k, name, text) in enumerate(say):
+        g = hill.Map(k).render()
         p = person()
-        g.paste(p, (9 * 16 + 8, 18 * 16 - 8), p)
-        x = 20 + n * (cw * z + 20)
-        d.text((x, 88), name + ": " + say, fill=(248, 216, 120), font=font(20))
-        im.paste(g.resize((cw * z, ch * z), 0), (x, 120))
-    im.save(os.path.join(OUT, "3_palace.png"))
-    t = hill.Map().render()
-    t = t.resize((t.width * 2, t.height * 2), 0)
-    half = 45 * 32
-    im = Image.new("RGB", (t.width * 2 + 60, t.height - half + 100), BG)
-    d = ImageDraw.Draw(im)
-    d.text((20, 14), "The way up: %d x %d cells. Left, the top half. Right, the bottom half and the town" % (hill.W, hill.H), fill=FG, font=font(30))
-    d.text((20, 52), "Three flights of stairs, two winding stretches through the woods, and the beige gate. The town itself doesn't move.", fill=DIM, font=font(18))
-    im.paste(t.crop((0, 0, t.width, half + 32 * 3)), (20, 84)), im.paste(t.crop((0, half, t.width, t.height)), (t.width + 40, 84))
-    im.save(os.path.join(OUT, "4_hill.png"))
+        g.paste(p, (hill.CX * 16, (hill.PAL[1] + P.CH + 1) * 16), p)
+        g = g.crop((x0 * 16, y0 * 16, (x0 + cw) * 16, (y0 + ch) * 16)).resize((w, h), 0)
+        x, y = 20 + n % 2 * (w + 20), 90 + n // 2 * (h + 64)
+        d.text((x, y), name, fill=(248, 216, 120), font=font(22))
+        d.text((x, y + 27), text, fill=DIM, font=font(17))
+        im.paste(g, (x, y + 52))
+    im.save(os.path.join(OUT, "5_fronts.png"))
 
 
 if __name__ == "__main__":
@@ -124,4 +115,4 @@ if __name__ == "__main__":
     if "--round1" in sys.argv:
         building()
         townsheet()
-    round2()
+    round3()
