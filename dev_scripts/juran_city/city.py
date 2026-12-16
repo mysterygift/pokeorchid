@@ -51,6 +51,8 @@ class City:
         for y, r in ((H - 3, 4), (H - 2, 5), (H - 1, 6)):
             for x in range(2, W - 2):
                 m[y][x] = old(40 + x % 2, r)
+        for x in range(42, W):                                   # past Route 310's corner the trees outside the map stand on this row
+            m[0][x] = old(40 + x % 2, 6)
         self.clear(72, 28, 73, 29)                               # half a tree where the old wall ended
         self.clear(2, 20, 5, 20), self.clear(16, 29, 19, 32), self.clear(2, 21, 17, 45), self.clear(18, 37, 55, 45), self.clear(32, 35, 55, 45)
         self.paved(37, 21, 39, 21), self.paved(37, 8, 71, 20)    # downtown: round behind the towers and down both sides
