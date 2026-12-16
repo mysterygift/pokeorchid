@@ -3,9 +3,10 @@
 Run:   python3 dev_scripts/pinestamp_allotments/simulate.py
 The prices are read out of src/data/allotment.h. A sensible player is assumed: the best mix of crops, everything watered, every stall
 visited and the work table kept busy. Demand and gluts cancel out, so they're left out.
+Phase 7 added rice, the hotel's kitchen and the player's own pitch.
 The last part is phase T1: what Grand Table does to a player who signs and one who refuses, market by market, and where his grip goes.
 """
-import os, re
+import itertools, os, re
 
 SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../src/data/allotment.h")).read()
 num = lambda n: int(re.search(r"#define %s\s+(\d+)" % n, SRC).group(1))                 # noqa: E731
@@ -15,15 +16,19 @@ GOODS, PRICES = {}, {}
 for n, price, who in re.findall(r'\[ALLOTMENT_GOOD_(\w+)\]\s+= \{COMPOUND_STRING\("[^"]+"\),\s+COMPOUND_STRING\("[^"]+"\),\s+(\d+), ([^}]+)\}', SRC):
     PRICES[n] = int(price); GOODS[n] = int(price) * (1.1 if re.search("BAKER|HONEY|KUEH", who) else 1)
 TABLE, MILL, KITCHEN, RECIPES = {}, {}, {}, {}
-for n, needs, rest in re.findall(r"\{ALLOTMENT_GOOD_(\w+), +\d+, \{(.*?)\}\}, ?(.*?)\},\n", SRC):
+for n, needs, rest in re.findall(r"\{ALLOTMENT_GOOD_(\w+), +\d+, \{(.*?)\}\}, ?(.*?)\},(?: *//[^\n]*)?\n", SRC):
     needs = [(a, int(b)) for a, b in re.findall(r"\{ALLOTMENT_GOOD_(\w+), (\d+)", needs)]
-    if needs and n != "NONE":                                                           # not Berry jam, or anything for the Bag
+    if needs and n != "NONE":                                                           # not Blukberry jam, or anything for the Bag
         (KITCHEN if "KITCHEN" in rest else MILL if "MILL" in rest else TABLE)[n] = RECIPES[n] = needs
 STAKES = [int(re.search(r"\[ALLOTMENT_STAKE_%s\]\s+= (\d+)" % k, SRC).group(1)) for k in ("PARTNER", "CO_OWNER")]
 CUTS = sum(int(t) for t in re.findall(r"\[ALLOTMENT_STALL_\w+\]\s+= \{ALLOTMENT_BUYER_\w+, (\d+)", SRC)) * num("CUT_PERCENT") // 100
 UPGRADES = [(n, int(p)) for n, p in re.findall(r"\[ALLOTMENT_UPGRADE_(\w+)\]\s+= \{[^\n]*?(\d+), ALLOTMENT_LAND", SRC)]
 
 
+ORDERS = {m[0]: int(m[1]) for m in re.findall(r'\[ALLOTMENT_GOOD_(\w+)\]\s+= \{COMPOUND_STRING\("[^"]+"\),\s+COMPOUND_STRING\("[^"]+"\),\s+\d+, [^,}]+, (\d+)', SRC)}
+HOTEL = int(re.search(r"\[ALLOTMENT_BUYER_KITCHEN\]\s+= (\d+)", SRC).group(1)) / 100, num("KITCHEN_BUYS")
+PITCH = [(int(a) / 100, int(b) / 100) for a, b in re.findall(r"\[ALLOTMENT_PRICE_\w+\]\s+= \{(\d+), (\d+)\}", SRC)]
+NOT_FOOD = ("STRAW", "BASKET")
 TYCOON_PAYS = int(re.search(r"\[ALLOTMENT_BUYER_TYCOON\]\s+= (\d+)", SRC).group(1)) / 100, num("TYCOON_LOW_PERCENT") / 100
 BANDS = [int(re.search(r"\[ALLOTMENT_GRIP_%s\]\s+= (\d+)" % k, SRC).group(1)) for k in ("FEWER", "SHUT", "DIRE")]
 
@@ -44,11 +49,42 @@ def sale(good, n, better=1, full=FULL, pays=0):
     return GOODS[good] * better * (own + late * ENOUGH) + PRICES[good] * pays * his
 
 
-def market(plots, rounds, wet=True, table=True, barn=False, only=None, kitchens=False, partners=0, full=FULL, pays=0, thanks=1, stores=False):
-    """the best takings from plots x rounds harvests, seeds paid for. `pays` is what the tycoon does, of the full price"""
+def pitch(store, better, full, shoppers=None):
+    """(what a day at the pitch adds over taking everything to the stalls, the three goods, which price), at the best of them all"""
+    best, shoppers = (0, (), 0), shoppers or num("PITCH_SHOPPERS")
+    stock = sorted((g for g, n in store.items() if n and GOODS[g]), key=lambda g: -GOODS[g])[:12]
+    for goods in itertools.combinations(stock, min(3, len(stock))):
+        for at, (percent, chance) in enumerate(PITCH):
+            haggled = (1 - chance) * num("HAGGLE_CHANCE") / 100 if at else 0
+            gain = 0
+            for g in goods:                                                             # the shoppers split evenly, and each wants one, up to half an order
+                each = shoppers / len(goods) * (1 + max(ORDERS.get(g, 0) // 2, 1)) / 2
+                sold = min(each * (chance + haggled), store[g])
+                paid = GOODS[g] * better * (chance * percent + haggled * PITCH[at - 1][0]) / (chance + haggled)
+                gain += sold * paid - (sale(g, store[g], better, full) - sale(g, store[g] - sold, better, full))
+            best = max(best, (gain, goods, at))
+    return best
+
+
+def hotel(store, better, full):
+    """what its six goods add, and what's left"""
+    gain, store = 0, dict(store)
+    for _ in range(HOTEL[1]):
+        worth = {g: PRICES[g] * HOTEL[0] - (sale(g, n, better, full) - sale(g, n - 1, better, full)) for g, n in store.items() if n and g not in NOT_FOOD}
+        g = max(worth, key=worth.get, default=None)
+        if g is None or worth[g] <= 0:
+            break
+        gain += worth[g]; store[g] -= 1
+    return gain, store
+
+
+def market(plots, rounds, wet=True, table=True, barn=False, only=None, kitchens=False, partners=0, full=FULL, pays=0, thanks=1, stores=False, strips=0, after=False):
+    """the best takings from plots x rounds harvests, seeds paid for. `pays` is what the tycoon does, of the full price.
+    `strips`: paddies, each cut once a harvest. `after` he's gone, so there's the hotel and the pitch"""
     cap, store, cost = BARN if barn else STORE, {g: 0 for g in GOODS}, 0
     better, recipes = thanks * (num("PARTNER_PERCENT") / 100) ** (partners / 4), dict(TABLE, **(MILL if barn else {}), **(KITCHEN if kitchens else {}))
     worth = lambda s: sum(sale(g, n, better, full, pays) for g, n in s.items())                     # noqa: E731
+    store["RICE"] = min(strips * num("RICE_YIELD") * rounds, cap)
     for _ in range(plots * rounds):
         best = None
         for c, d in CROPS.items():
@@ -76,7 +112,11 @@ def market(plots, rounds, wet=True, table=True, barn=False, only=None, kitchens=
             if not best:
                 break
             store = best
-    return (worth(store) - cost, store) if stores else worth(store) - cost
+    total = worth(store) - cost
+    if after:
+        more, rest = hotel(store, better, full)
+        total += more + pitch(rest, better, full)[0]
+    return (total, store) if stores else total
 
 
 def route(contract, markets, orders=0, **kw):
@@ -98,7 +138,7 @@ def route(contract, markets, orders=0, **kw):
 
 
 if __name__ == "__main__":
-    assert len(CROPS) == 9 and (len(TABLE), len(MILL), len(KITCHEN)) == (3, 1, 5) and len(STAKES) == 2 and CUTS, (CROPS, RECIPES, STAKES, CUTS)
+    assert len(CROPS) == 9 and (len(TABLE), len(MILL), len(KITCHEN)) == (3, 2, 7) and len(STAKES) == 2 and CUTS, (CROPS, RECIPES, STAKES, CUTS)
     print("takings a market, seeds paid for")
     for name, kw in (("12 plots, only the seeds Uncle Seng sells", dict(plots=12, rounds=2, only=("PAK_CHOI", "CARROTS", "WHEAT"))),
                      ("12 plots, never watered, no work table", dict(plots=12, rounds=2, wet=False, table=False)), ("12 plots, no work table", dict(plots=12, rounds=2, table=False)),
@@ -107,8 +147,22 @@ if __name__ == "__main__":
                      ("24 plots, barn, kitchens", dict(plots=24, rounds=2, barn=True, kitchens=True)),
                      ("48 plots, barn, kitchens", dict(plots=48, rounds=2, barn=True, kitchens=True, partners=1)),
                      ("  and a partner in all four stalls", dict(plots=48, rounds=2, barn=True, kitchens=True, partners=4)),
-                     ("48 plots, barn, kitchens, three harvests", dict(plots=48, rounds=3, barn=True, kitchens=True, partners=4))):
+                     ("48 plots, barn, kitchens, three harvests", dict(plots=48, rounds=3, barn=True, kitchens=True, partners=4)),
+                     ("  and the terraces, in all three", dict(plots=48, rounds=3, barn=True, kitchens=True, partners=4, strips=8)),
+                     ("Afterwards, with the hotel and the pitch:", None),
+                     ("  24 plots, barn, kitchens, two strips", dict(plots=24, rounds=2, barn=True, kitchens=True, partners=2, strips=2, after=True)),
+                     ("  48 plots and everything, two harvests", dict(plots=48, rounds=2, barn=True, kitchens=True, partners=4, strips=8, after=True)),
+                     ("  48 plots and everything, three harvests", dict(plots=48, rounds=3, barn=True, kitchens=True, partners=4, strips=8, after=True))):
+        if not kw:
+            print("  " + name); continue
         print("  %-42s %6d" % (name, market(**kw)))
+    takings, store = market(48, 3, barn=True, kitchens=True, partners=4, strips=8, stores=True)
+    better = num("PARTNER_PERCENT") / 100
+    more, rest = hotel(store, better, FULL)
+    print("of that last one: the hotel adds ¥%d, and the pitch ¥%d on a market day or ¥%d at the festival, with %s at the %s price" % (
+        (more, pitch(rest, better, FULL)[0], pitch(rest, better, FULL, num("FESTIVAL_SHOPPERS"))[0]) + (
+            ", ".join(g.lower().replace("_", " ") for g in pitch(rest, better, FULL)[1]), ("low", "fair", "high")[pitch(rest, better, FULL)[2]])))
+    print("  what's in the store for it: " + ", ".join("%d %s" % (n, g.lower().replace("_", " ")) for g, n in sorted(store.items(), key=lambda x: -x[1]) if n))
     left, money, n, plots, barn = list(UPGRADES), 0, 0, 12, False
     print("upgrades, ¥%d in all, if every yen goes into them" % sum(p for _, p in UPGRADES))
     while left and n < 60:

@@ -4,7 +4,7 @@ A smallholding west of Pinestamp Town. The player grows crops and berries, sells
 the locals, buys into their stalls, improves the farm and furnishes a cottage. Once the farm is earning, it grows into a
 ranch, with real Pokémon to raise and breed, hired hands, books to balance and a town that grows with it.
 
-Status: **phases 1 to 6, T1 to T3, mulch and phase 5b are on `dev`** (16 December 2026); the rest is plan and mockups. Names, prices and times are first drafts to tune.
+Status: **Part 1 is built** (16 December 2026). Phases 1 to 7, 5b, T1 to T3 and mulch are all on `dev`. The ranch is plan and mockups. Names, prices and times are first drafts to tune.
 The tilesets are installed, and the town has been rebuilt as layout B, the village green. Mockups of every state are in
 `dev_scripts/pinestamp_allotments/mockups/`, drawn by `mock_screens.py` from the installed tiles.
 
@@ -18,7 +18,7 @@ The tilesets are installed, and the town has been rebuilt as layout B, the villa
   secret bases for the cottage.
 - **Three things shape the design:** there are only 2 spare item IDs, the clock only moves while the game is being
   played, and only 16 characters can be active at once.
-- **Build it in fifteen phases** (1 to 12, T1 and T2 for the tycoon, and 5b for the terraces). After phase 2 it is already a complete small game: grow, sleep, sell. The ranch starts at
+- **Build it in seventeen phases** (1 to 13, T1 to T3 for the tycoon, and 5b for the terraces). After phase 2 it is already a complete small game: grow, sleep, sell. The ranch starts at
   phase 8.
 
 ## Decided
@@ -65,7 +65,8 @@ Measured on the current build.
 
 - **Old saves keep working.** New fields go at the end of `struct SaveBlock3`, after `orchard`, where old saves read zeros.
 - **Why only 2 item IDs:** `itemFlags` sits early in SaveBlock3 and holds one bit per item. It has room for 880 items and
-  there are 878. A third new item would grow it and shift everything after it, breaking existing saves.
+  there are 878. A third new item would grow it and shift everything after it, breaking existing saves. Both are used (Farm Loaf and Farm Jam), so the Eggant Berry took
+  the id of an unused TM, 681.
 - **Quests can use the 27 placeholder slots** already in `src/data/quests.h`. Going past `QUEST_30` would move later
   quest data in SaveBlock2.
 
@@ -148,7 +149,7 @@ Only the east side is open at first. Walk up to the edge of a piece and press A.
 | Rice flour | Rice | Mill | ¥70 | Known |
 | Rice dumplings | 2 rice, pak choi | Kitchen | ¥200 | Greengrocer |
 | Pumpkin kueh | Pumpkin, rice flour | Kitchen | ¥560 | Kueh seller |
-| Nasi lemak | 2 rice, egg, Sambal aubergine | Kitchen | ¥900 | Uncle Seng, once the ranch has eggs |
+| Nasi lemak | 2 rice, egg, Sambal Eggant | Kitchen | ¥900 | Uncle Seng, once the ranch has eggs |
 
 - **Save space:** 20 bytes at the end of the farm's part of the save. The store already has room for 48 goods.
 - **It has its own tileset,** `gTileset_PinestampTerraces`: 201 of 496 tiles and 124 of 512 blocks.
@@ -174,7 +175,7 @@ Watering every stage doubles the harvest or better. Nothing punishes the player 
 | Tomatoes | 5 h | 38 min | ¥40 | 2 / 4 | ¥70 |
 | Cabbages | 6 h | 45 min | ¥40 | 1 / 3 | ¥110 |
 | **Wheat** | 6 h | 45 min | ¥20 | 3 / 6 | ¥35 (made to be milled) |
-| Aubergines | 8 h | 60 min | ¥60 | 2 / 4 | ¥110 |
+| Eggant Berries | 8 h | 60 min | ¥60 | 2 / 4 | ¥110 |
 | Sweetcorn | 8 h | 60 min | ¥60 | 2 / 4 | ¥110 |
 | Pumpkins | 12 h | 90 min | ¥90 | 1 / 3 | ¥240 |
 
@@ -229,12 +230,12 @@ each. **Phase 2 made five of the sellers trade with the player and placed the su
 
 | Stall | Buys from the player | Sells | Still to come |
 |---|---|---|---|
-| Greengrocer (harvest vegetables) | Raw crops but wheat, veg boxes, sambal aubergine, rice, rice dumplings | All nine seeds | |
+| Greengrocer (harvest vegetables) | Raw crops but wheat, veg boxes, Sambal Eggant, rice, rice dumplings | All nine seeds | |
 | Bakery | Wheat, pumpkins, flour, bread, pumpkin tarts | Kaya Toast, Farmhouse Loaf | |
 | Honey and jam | Strawberries, pickles, both jams | Honey, Pinestamp Jam | |
 | Florist | Straw, straw baskets | — | |
 | Kueh cart | Sweetcorn, pumpkins, flour, pumpkin tarts, corn kueh, rice, rice flour, rice dumplings, pumpkin kueh | — | |
-| **Your pitch** (the surplus mat) | Scenery for now | — | Anything, at the best price (phase 7) |
+| **Your pitch** (where the tycoon's stall stood) | — | — | Anything, from the best of the stalls' prices up (phase 7) |
 
 The bakery, honey stall and kueh cart pay 10% more than the greengrocer.
 
@@ -263,9 +264,9 @@ Each business can be bought into twice:
 | Business | Recipes | Uses |
 |---|---|---|
 | Bakery | Bread, Kaya Toast, pumpkin tart | Flour, pumpkins |
-| Honey and jam | Strawberry jam, berry jam, Honey | Strawberries, berries |
+| Honey and jam | Strawberry jam, Blukberry jam, Honey | Strawberries, berries |
 | Kueh cart | Corn kueh, pumpkin kueh | Sweetcorn, pumpkins, flour |
-| Greengrocer | Sambal aubergine | Aubergines, tomatoes |
+| Greengrocer | Sambal Eggant | Eggant Berries, tomatoes |
 
 The stalls' kitchens are one of three places to make things.
 
@@ -293,8 +294,8 @@ A simple crafting system, open from the first day. Goods come out of the farm st
 | Pumpkin tart | Pumpkin, flour | Kitchen | 1 h | ¥540 | Baker, or by mixing |
 | Strawberry jam | 3 strawberries | Kitchen | 1 h | ¥350 | Beekeeper, or by mixing |
 | Corn kueh | 2 sweetcorn, flour | Kitchen | 1 h | ¥500 | Kueh seller, or by mixing |
-| Sambal aubergine | 2 aubergines, tomato | Kitchen | 1 h | ¥520 | Greengrocer, or by mixing |
-| Berry jam | 5 Berries of one kind | Kitchen | 1 h | ¥180 | Beekeeper |
+| Sambal Eggant | 2 Eggant Berries, tomato | Kitchen | 1 h | ¥520 | Greengrocer, or by mixing |
+| Blukberry jam | 5 Berries of one kind | Kitchen | 1 h | ¥180 | Beekeeper |
 | Kaya Toast | Bread | Kitchen | 20 min | Goes in the Bag | Baker |
 
 - **Mixing:** put two or three different goods on the table and try them. A match teaches the recipe for good, wherever it's
@@ -319,7 +320,7 @@ hooks in their current dialogue.
 | The pine carver | House 3 | Sweetcorn | 2: a better work table, twice as fast. Sells furniture from the start, and more at 1, 2 and 3 |
 | The baker | In the bakery; a stall on market days | Basket | 1: Kaya Toast once a day |
 | The beekeeper | On the green; a stall on market days | Pickles | 2: a Combee in the berry patch, with Honey once a day |
-| **The miller** (supplier) | Farm gate | Aubergines | Swaps from the start. 2: gives half as much again. Grinds wheat from the start, and keeps a third. 3: only keeps a sixth |
+| **The miller** (supplier) | Farm gate | Eggant Berries | Swaps from the start. 2: gives half as much again. Grinds wheat from the start, and keeps a third. 3: only keeps a sixth |
 | **The seed merchant** (supplier) | Farm gate | Tomatoes | 1: three more kinds of seed. 2: the last three, and better swaps. 3: a fifth off |
 
 - **Raising friendship:** a chat (+1 a day), a gift of produce (+3, +5 for made goods, +10 for a favourite, once a day), an order (+8).
@@ -394,9 +395,13 @@ From a simulation of these tables, with two watered harvests between markets:
   prices at all four stalls, and ¥56,900 with three harvests, over the ¥44,000 first planned. The four cuts add ¥3,400 a market, so the ¥40,000 for all
   eight stakes comes back in about 12. Twelve wheat fetch ¥462 as they are, ¥528 as the miller's flour, ¥792 as the hand mill's, and ¥1,419 as bread.
   **The owner chose to keep these prices too** (16 December 2026), until the balance pass in phase 7.
+- **Phase 7's balance pass** added rice, the hotel's kitchen and the pitch. With 48 plots and everything built, the ceiling is ¥50,200 a market with two harvests and ¥63,400 with three;
+  24 plots with the barn, a kitchen and two strips of rice make ¥33,500. The hotel adds about ¥1,000 to ¥1,500 of that. **The pitch added only ¥800 to ¥1,100, so the owner raised its prices** (16 December 2026):
+  low, fair and high are now 100%, 125% and 150% of the best stall's price, not 85%, 100% and 125%. That makes it ¥1,600 to ¥1,900. Every other price stays as first planned.
+  Paying less after the first 15 of a good would bring the ceiling down, but it costs a player who refused Tycoon Lee more than one who signed, so it was left alone.
 - **In play time,** that is about 21 hours at the fastest, sleeping whenever possible, or 126 without ever
   sleeping. Money from battles shortens both.
-- **It doesn't overtake Orchard Avenue**, which earns up to ¥252,000 in an in-game week against the farm's ¥88,000.
+- **It doesn't overtake Orchard Avenue**, which earns up to ¥252,000 in an in-game week against the farm's ¥127,000 (two markets at the ceiling).
 
 ## Art still needed
 
@@ -545,8 +550,8 @@ What phase 5 settled:
   the four jobs, and anything finished can be collected at any of them. Anything cooked can be made in any kitchen once the player has a stake in one stall.
 - **The miller grinds on the spot,** three wheat or more at a time. The hand mill is a job, 15 minutes each.
 - **Mixing can use the same thing twice,** since bread is two flour and strawberry jam is three strawberries. The table never takes anything, even for a match.
-  The right things in the wrong amounts get a hint. Berry jam and Kaya Toast can only be taught.
-- **Who teaches what:** a partner learns bread and Kaya Toast (bakery), Berry jam (honey), corn kueh (kueh cart) or sambal aubergine (greengrocer). A co-owner
+  The right things in the wrong amounts get a hint. Blukberry jam and Kaya Toast can only be taught.
+- **Who teaches what:** a partner learns bread and Kaya Toast (bakery), Blukberry jam (honey), corn kueh (kueh cart) or Sambal Eggant (greengrocer). A co-owner
   learns pumpkin tart (bakery), strawberry jam (honey), pumpkin kueh (kueh cart) or rice dumplings (greengrocer). The last two came with phase 5b, and anybody who was a
   co-owner before then is taught them on their next visit.
 - **A co-owner's cut** is a tenth of the stall's takings, give or take a fifth: about ¥1,000 a market at the bakery, ¥900 at the greengrocer, ¥800 for honey and
@@ -562,7 +567,7 @@ What phase 5 settled:
   `dev_scripts/pinestamp_allotments/bakery.py`; edit it in Porymap from now on. It sells bread every day. On market days the baker is at the stall, and the ovens
   still work for partners.
 - **Menus are still lists.** The owner confirmed on 16 December 2026 that the store, work table, mixing and jobs screens (`craft_1` to `craft_6` in the mockups)
-  wait for phase 7. The rules don't depend on the menus.
+  wait for phase 7, which has since built them. The rules don't depend on the menus.
 - **Debug menu:** "next stake" (partner in all four, co-owner, then none), "all recipes" and "finish jobs".
 
 What phase 6 settled:
@@ -616,6 +621,32 @@ What phase 5b settled:
 What phases T1 and T2 settled is in `pinestamp_tycoon.md`. For the farm, T2 adds one buyer, `ALLOTMENT_BUYER_KITCHEN`: the hotel's kitchen in the Juran casino, from the day it reopens. It takes
 six goods in all between one market and the next, anything that can be eaten, at 25% over the full price. What it buys doesn't add to the market's glut.
 
+What phase 7 settled:
+
+- **The pitch** is the player's from `JURAN_CASINO_GONE`. They stand behind their own stall (stall A: plank roof, green curtain with the farm's sprout) at (14, 15), with the camera left at (14, 17) so
+  that the text box doesn't cover the queue. Up to three goods, each at a low, fair or high price: 100, 125 or 150% of the best stall's price, which 95, 80 and 50% of shoppers will pay. Half of
+  those who won't offer the next price down. Ten shoppers a market, fifteen at the festival. Holding START packs up early. The green's three ordinary shoppers are hidden meanwhile.
+  What's sold there isn't part of the market's glut.
+- **Its code** is `src/allotment_town.c` (what there is to see) and `src/allotment.c` (the rules). Of Orchard Avenue's code only the idea was reused: its shoppers wander, and these queue.
+- **The screens** are `src/allotment_screens.c`, opened by `Allotment_OpenScreen` with `ALLOTMENT_SCREEN_STORE`, `_MAKE` (work table, mill and kitchens), `_PITCH` or `_SHOW`. Lists scroll, so new goods only
+  need an icon in `dev_scripts/pinestamp_allotments/export_screens.py`. It draws everything in `graphics/pinestamp_farm/`.
+- **The icons** (the owner's picks): picked produce, not the crop in its bed. All jars are the Bag's Jam icon, recoloured and never redrawn. Pickles show vegetables in brine, with the green circle
+  kept on the lid. Berry jam is now **Blukberry jam**.
+- **Aubergines are Eggant Berries.** They're a real item, `ITEM_EGGANT_BERRY`, which can go from the store into the Bag. Held, it cures infatuation once, and can't be stolen or swapped.
+- **The harvest festival** is planned as soon as the tycoon's gone and the player owns a share of every stall, for the next market day after that one. If the player misses the first, it waits for them. Then there's one every
+  14 days, 6 AM to midnight. The notice board counts down to it, or says how many shares are still to go, and Uncle Seng mentions it on the phone.
+- **What happens at it** (the owner's picks): the town thanks the player at the gate, the first time only, with a Gold Shield for the cottage. The judge keeps it if there's no room. The Harvest Show
+  takes one entry, in a different class each time (grown, cooked, jars), for ¥3,000, ¥1,500 or ¥500. Goldeen scooping is ¥300 a go, for a drink, a Net Ball or a Lv. 20 Goldeen. The stalls and the pitch trade as usual.
+  **There's no ring toss**, so its stall isn't on the map.
+- **The town's second layout,** `LAYOUT_PINESTAMP_TOWN_FESTIVAL`, is made from the town's own by `dev_scripts/pinestamp_tileset/festival_layout.py --install`. **Run it again after editing the town in Porymap.**
+  `install_phase7.py` and `eggant.py` have done their job and mustn't be rerun.
+- **Lanterns glow after dark** (palette 12's `.pla` in both town sets), on ordinary market days too. The stalls don't.
+- **The save:** phase 7 only used spare bits in `struct Allotment`, so nothing grew. SaveBlock3 is 828 of 1,624 bytes, which leaves 796 for the ranch. The owner is starting a new save, so an old one
+  wasn't loaded this time.
+- **Debug menu:** "own the pitch" and "next festival".
+- **Played in the emulator:** Uncle Seng's offer, sowing, watering and picking, Tycoon Lee's flight, buying the last share, the wait for the festival, the thank-you scene, the show, the scooping, two days at the
+  pitch, all four screens, and saving and reloading at the festival. **Set up, not played:** the money and the first seven shares, Tycoon Lee's stall and the Co-op (T1), and the casino (T2).
+
 | # | Phase | Size | Done when |
 |---|---|---|---|
 | 1 | **The place and growing:** farm tileset, map, seam, Uncle Seng's scene, one bed, nine crops, watering, harvest, berry patch, debug menu | L | Crops grow on time while away, after saving, and across midnight, and the seam is clean from both sides |
@@ -627,7 +658,7 @@ six goods in all between one market and the next, anything that can be eaten, at
 | T2 | **The casino back rooms** (built) in Juran City, from badge 6: Team Torrent and their banker, the key card, rigged slot machine puzzle, about ten battles, and the casino reopening | L | He's gone from Tosa, beaten goons stay beaten, and the hotel buys from Pinestamp at a fair price |
 | 5b | **The terraces** (built): piece 5, the second map, paddies, rice recipes | L | The north path opens when the eighth person reaches four hearts, and rice becomes a dish |
 | 6 | **The cottage:** furnishing, catalogue, carver's furniture, kitchen, extension | M | Decorations can be placed, kept, moved and packed away |
-| 7 | **Your pitch, festival and polish:** shoppers at the pitch the tycoon leaves behind, store screen, harvest festival as the finale, balance pass | L | It plays from Uncle Seng's offer to the festival without the debug menu |
+| 7 | **Your pitch, festival and polish** (built): shoppers at the pitch the tycoon leaves behind, store screen, harvest festival as the finale, balance pass | L | It plays from Uncle Seng's offer to the festival without the debug menu |
 
 **Harvest festival:** once the tycoon is gone and every business is co-owned, Pinestamp holds its festival, using the gate, lanterns
 and remaining stalls already in the mockups. It's the ending, and can return every few markets afterwards.
@@ -695,7 +726,7 @@ He gives up to four short pages, most useful first:
 >
 > We've got six fleeces and four pails of milk waiting. Bluebell's laid an egg! I've put it by the stove.
 >
-> Saturday's market wants jam. Nobody wants aubergines. Can't say I blame them.
+> Saturday's market wants jam. Nobody wants Eggant Berries. Can't say I blame them.
 
 - **He rings the player too**, for the first egg, a full store or an empty feed bin. Once an in-game day at most.
 - **It's cheap to build.** Contacts can already write their message on the spot: Cynthia's does. Reports read the saved
@@ -848,6 +879,40 @@ Prosperity also rises from buying into stalls, hiring locals, filling orders and
 **A link to Orchard Avenue**, if wanted later: a supply contract that stocks its Café, Florist or Market and counts as shop
 visits there.
 
+## The old seafarer
+
+The owner's idea (16 December 2026): finishing the ranch leads to the Sevii Islands. It's phase 13, after everything else.
+
+1. **He turns up** once all eight ranch quests are done and the player is Champion (`FLAG_SYS_GAME_CLEAR`), whichever comes last. He's an old man of the sea, a long way inland, and he wants a battle.
+2. **The battle.** His sprites are the existing Sailor's, battle and overworld, aged up: white hair and beard, a weathered face, the same uniform gone
+   soft. New files, with mockups first. The Sailor himself isn't changed.
+3. **When he's beaten** he says, in the owner's words:
+
+   > I used to sail with an old fella... last I saw him he said he was heading out to Wavebreak Town in the West.
+   >
+   > If you ever see him, tell him this:
+
+4. **Then one large window covers the whole screen** and prints the text inside it. Nothing fancier is needed: a standard frame, the ordinary text printer, and A to
+   close it. First draft:
+
+   > You've unlocked bonus content:
+   >
+   > **The Sevii Arc**
+   >
+   > Find the old sailor in Wavebreak Town and give him this password:
+   >
+   > **SEAGALLOP**
+
+**What's already there.** The Sailor on Wavebreak Town's dock (`Voyage_EventScript_Sailor`) takes passwords, and `SEAGALLOP` opens the Sevii Islands by setting
+`FLAG_VOYAGE_SEVII`. So nothing has to change at his end. The window should read the password out of `sVoyageDestinations` in `src/voyages.c`, not repeat it, so the two
+can't disagree.
+
+- **Why he waits for the Champion** (the owner's decision, 16 December 2026): the Wavebreak Sailor only takes passwords from the Champion, and the ranch can be finished
+  before that. This way nobody is sent to Wavebreak Town only to be turned away.
+- **Talking to him again shows the window again,** so the password can't be lost.
+- **No new save space.** His trainer flag is enough, from the `// FREE` slots in `opponents.h`.
+- **Still to choose:** where he stands (the ranch gate is the suggestion), his name and his team.
+
 ## Code for Part 2
 
 | File | Contents |
@@ -903,6 +968,7 @@ Changes to existing code:
 | 10 | **Hands and books:** hiring, jobs, wages, account, loan, quests 7 and 8 | L | The books always add up to the account, including after ten days away |
 | 11 | **The town grows:** prosperity, contracts, cargo sales, projects, new stalls | L | Each level shows on the map, and local and distant selling are both worth doing |
 | 12 | **Shows and balance:** ring, judging, final tuning | M | It plays from quest 1 to Harvest Town without the debug menu |
+| 13 | **The old seafarer:** his battle, aged-up Sailor sprites, and the full-screen window that gives the Sevii password | S | Beating him shows the password, and that password opens the Sevii Islands at Wavebreak Town |
 
 # Both parts
 

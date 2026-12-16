@@ -2242,6 +2242,7 @@ static const u8 *const sHoldEffectNames[HOLD_EFFECT_COUNT] =
     [HOLD_EFFECT_ROWAP_BERRY]      = COMPOUND_STRING("Rowap Berry"),
     [HOLD_EFFECT_KEE_BERRY]        = COMPOUND_STRING("Kee Berry"),
     [HOLD_EFFECT_MARANGA_BERRY]    = COMPOUND_STRING("Maranga Berry"),
+    [HOLD_EFFECT_CURE_INFATUATION] = COMPOUND_STRING("Cure Infatuation"),
     [HOLD_EFFECT_PLATE]            = COMPOUND_STRING("Plate"),
     [HOLD_EFFECT_FLOAT_STONE]      = COMPOUND_STRING("Float Stone"),
     [HOLD_EFFECT_EVIOLITE]         = COMPOUND_STRING("Eviolite"),

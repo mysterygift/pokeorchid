@@ -221,7 +221,7 @@ def festival(t):
 
 
 CROP_IDS = {"Seedlings": "Seedling", "Young plants": "Young", "Carrots": "Carrots", "Pak choi": "PakChoi", "Cabbage": "Cabbage", "Pumpkins": "Pumpkin",
-            "Strawberries": "Strawberries", "Wheat": "Wheat", "Sweetcorn": "Sweetcorn", "Tomatoes on canes": "Tomatoes", "Aubergines": "Aubergines"}
+            "Strawberries": "Strawberries", "Wheat": "Wheat", "Sweetcorn": "Sweetcorn", "Tomatoes on canes": "Tomatoes", "Aubergines": "EggantBerries"}
 
 
 def part(a, cx, cy, w=1, h=1):

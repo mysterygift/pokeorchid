@@ -12303,6 +12303,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_MarangaBerry,
     },
 
+    [ITEM_EGGANT_BERRY] =
+    {
+        .name = ITEM_NAME("Eggant Berry"),
+        .pluralName = ITEM_PLURAL_NAME("Eggant Berries"),
+        .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        .holdEffect = HOLD_EFFECT_CURE_INFATUATION,
+        .description = COMPOUND_STRING(
+            "If held, it cures\n"
+            "infatuation once\n"
+            "in battle."),
+        .pocket = POCKET_BERRIES,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_EggantBerry,
+        .iconPalette = gItemIconPalette_EggantBerry,
+    },
+
     [ITEM_ENIGMA_BERRY_E_READER] =
     {
         .name = ITEM_NAME("Enigma Berry"),
@@ -13582,17 +13600,6 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_TM99] =
     {
         .name = ITEM_NAME("TM99"),
-        .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
-        .importance = I_REUSABLE_TMS,
-        .pocket = POCKET_TM_HM,
-        .type = ITEM_USE_PARTY_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
-    },
-
-    [ITEM_TM100] =
-    {
-        .name = ITEM_NAME("TM100"),
         .price = 3000,
         .description = COMPOUND_STRING("?????"), // Todo
         .importance = I_REUSABLE_TMS,
@@ -16206,7 +16213,7 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_RESTORE_HP,
         .effect = gItemEffect_FarmLoaf,
         .flingPower = 30,
-        .iconPic = gItemIcon_OldGateau,
+        .iconPic = gItemIcon_FarmLoaf,
         .iconPalette = gItemIconPalette_FarmLoaf,
     },
 

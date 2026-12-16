@@ -6,6 +6,31 @@
 struct Trainer;
 struct TrainerMon;
 
+struct AllotmentCrop
+{
+    const u8 *seed;         // in front of "seeds"
+    u16 minutes;            // in-game, from sowing to ripe
+    u16 seedPrice;
+    u8 yieldDry;            // never watered
+    u8 yieldWatered;        // watered at every stage
+    u16 ripe;               // its dry block. The wet one is next
+    u16 cellBehind;         // the trodden cell above it, if it's that tall
+    u16 young, youngBehind; // the same two while it's nearly grown, if it has its own look then
+};
+
+#define RECIPE_NEEDS 3
+
+struct AllotmentRecipe
+{
+    u8 good;                // ALLOTMENT_GOOD_NONE for something that goes in the Bag
+    u8 minutes;             // each
+    struct { u8 good, count; } needs[RECIPE_NEEDS];
+    u8 maker;               // ALLOTMENT_MAKER_*
+    bool8 known;            // from the start
+    u8 berries;             // how many of one kind it takes from the Bag
+    u16 item;
+};
+
 // Rules
 bool32 Allotment_Plant(u32 plot, u32 crop);
 bool32 Allotment_IsWatered(u32 plot);
@@ -14,6 +39,7 @@ u32 Allotment_GetYield(u32 plot);
 u32 Allotment_Harvest(u32 plot);
 u32 Allotment_GetMinutesToRipe(u32 plot);
 u32 Allotment_GetPlotMetatile(u32 plot);
+u32 Allotment_GetCellBehindPlot(u32 plot);
 void Allotment_TimeUpdate(u32 minutes);
 u32 Allotment_AddGoods(u32 good, u32 count);
 u32 Allotment_GetNextMarketDay(u32 day, u32 weekday);
@@ -76,6 +102,53 @@ bool32 Allotment_FillOrder(u32 resident);
 u32 Allotment_DoSwap(u32 i, u32 berry);
 void Allotment_NewDay(u32 days);
 void Allotment_GetPhoneReport(u8 *dest);
+
+// For the screens
+const struct AllotmentRecipe *Allotment_GetRecipe(u32 recipe);
+const struct AllotmentCrop *Allotment_GetCrop(u32 crop);
+const u8 *Allotment_GetGoodTitle(u32 good);
+const u8 *Allotment_GetRecipeTitle(u32 recipe);
+void Allotment_FormatMinutes(u8 *dest, u32 minutes);
+u32 Allotment_FindNextMarket(u32 *wanted, u32 *glut, const u8 **weekdayName);
+u32 Allotment_GetStoreLimit(void);
+bool32 Allotment_HasFreeJob(void);
+u32 Allotment_CollectJob(u32 slot);
+void Allotment_SetBerry(u32 item);
+u32 Allotment_GetMixPlace(u32 recipe);
+u32 Allotment_GetBestStall(u32 good, u32 day);
+u32 Allotment_GetBagItem(u32 good);
+bool32 Allotment_PackGoods(u32 good, u32 count);
+
+// The player's pitch
+struct AllotmentPitch
+{
+    u8 goods[ALLOTMENT_PITCH_GOODS];
+    u8 prices[ALLOTMENT_PITCH_GOODS]; // ALLOTMENT_PRICE_*
+};
+
+struct AllotmentShopper
+{
+    u8 good;
+    u8 count;
+    u16 price;              // for one: the player's, or what they'd give for it
+};
+
+bool32 Allotment_HasPitch(void);
+struct AllotmentPitch *Allotment_GetPitch(void);
+u32 Allotment_CountShoppers(void);
+u32 Allotment_GetPitchPrice(u32 good, u32 price);
+u32 Allotment_GetPitchChance(u32 good, u32 price);
+u32 Allotment_NextShopper(const struct AllotmentPitch *pitch, struct AllotmentShopper *shopper);
+u32 Allotment_ServeShopper(const struct AllotmentShopper *shopper, bool32 sold);
+
+// The harvest festival
+void Allotment_PlanFestival(void);
+u32 Allotment_GetFestival(void);
+u32 Allotment_GetShowClass(void);
+bool32 Allotment_IsForShow(u32 good, u32 class);
+u32 Allotment_EnterShow(u32 good);
+bool32 Allotment_ScoopGoldeen(u32 caught);
+u32 Allotment_GetScoopPrize(u32 caught);
 
 // Grand Table
 u32 Allotment_GetGripBand(void);
@@ -147,8 +220,6 @@ void Allotment_GetReport(void);
 void Allotment_GiveSpareSeeds(void);
 void Allotment_PushSeedShop(void);
 void Allotment_BuySeeds(void);
-void Allotment_PushGoods(void);
-void Allotment_PushSeedStore(void);
 void Allotment_CountGoodsToSell(void);
 void Allotment_PushGoodsToSell(void);
 void Allotment_GetMood(void);
@@ -176,27 +247,12 @@ void Allotment_HideHearts(void);
 void Allotment_GetFriendCount(void);
 void Allotment_CanSleep(void);
 void Allotment_Sleep(void);
-void Allotment_CollectJob(void);
-void Allotment_PushRecipes(void);
-void Allotment_CheckRecipe(void);
-void Allotment_PushJobAmounts(void);
-void Allotment_MakeGoods(void);
-void Allotment_PushJobs(void);
 void Allotment_CanUseKitchen(void);
 void Allotment_CountRecipes(void);
 void Allotment_PushFurniture(void);
 void Allotment_BuyFurniture(void);
 void Allotment_GetFriendsFurniture(void);
 void Allotment_GetOrdersFurniture(void);
-void Allotment_RecipeNeedsBerries(void);
-void Allotment_ChooseBerry(void);
-void Allotment_StartMix(void);
-void Allotment_PushMix(void);
-void Allotment_AddToMix(void);
-void Allotment_Mix(void);
-void Allotment_CanPack(void);
-void Allotment_PushPackAmounts(void);
-void Allotment_PackGoods(void);
 void Allotment_PushGrindAmounts(void);
 void Allotment_GrindWheat(void);
 void Allotment_PushStallMenu(void);
@@ -227,6 +283,8 @@ void Allotment_DebugEmptyStore(void);
 void Allotment_DebugFillStore(void);
 void Allotment_DebugNextMarket(void);
 void Allotment_DebugTired(void);
+void Allotment_DebugPitch(void);
+void Allotment_DebugFestival(void);
 void Allotment_DebugHearts(void);
 void Allotment_DebugOrders(void);
 void Allotment_DebugMulch(void);

@@ -404,6 +404,13 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
         .keeMarangaBerry = TRUE,
     },
 
+    [HOLD_EFFECT_CURE_INFATUATION] =
+    {
+        .onTargetAfterHit = TRUE,
+        .onAttackerAfterHit = TRUE,
+        .onFling = TRUE,
+    },
+
     [HOLD_EFFECT_PLATE] =
     {
     },

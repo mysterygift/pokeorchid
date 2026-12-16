@@ -388,10 +388,14 @@ struct Allotment
     u32 gripSoldOff:2;  // what sales to the stalls have taken off his grip on day soldDay, up to GRIP_SOLD_OFF_A_DAY
     u32 casino:3;       // JURAN_CASINO_*: how far the player has got in its back rooms
     u32 kitchenSold:3;  // goods the hotel's kitchen has bought since the last market day, up to KITCHEN_BUYS
-    u32 tycoonSpare:1;
+    u32 festivalHeld:1; // the town has thanked the player, at the first one
     // The rice terraces
     u8 terraces;        // rebuilt so far, up to ALLOTMENT_TERRACE_COUNT
-    u8 unused2[3];
+    u8 shoppersServed:4; // at the player's pitch today, up to FESTIVAL_SHOPPERS
+    u8 shownToday:1;    // has entered something in the Harvest Show
+    u8 shieldOwed:1;    // the town's thanks, when there was no room for it
+    u8 unused2:2;
+    u16 festivalDay;    // the next harvest festival, or today's. 0 = it isn't planned yet
     struct AllotmentPaddy paddies[ALLOTMENT_PADDY_COUNT];
 };
 

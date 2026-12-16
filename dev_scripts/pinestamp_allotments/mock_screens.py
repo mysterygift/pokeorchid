@@ -145,7 +145,7 @@ class Screen:
     def well(self, x, y, icon, r=12):
         disc(self.cv, x, y, r, PANEL_SHADE, None); disc(self.cv, x, y, r - 1, WHITE, INK)
         if icon:
-            self.obj.append((ICON[icon] if isinstance(icon, str) else icon, int(x) - (8 if isinstance(icon, str) else icon.width // 2), int(y) - (8 if isinstance(icon, str) else icon.height // 2)))
+            icon = ICON[icon] if isinstance(icon, str) else icon; self.obj.append((icon, int(x) - icon.width // 2, int(y) - icon.height // 2))
 
     def scroll(self, y0, y1, a, b):
         D.track(self.cv, 230, y0, 236, y1)
@@ -241,7 +241,7 @@ def craft_1_store():
         s.pill(22 + 46 * i, 18, 44, 14, i == 0)
         s.text(44 + 46 * i - text_width(t, "narrow") // 2, 17, t, INK if i == 0 else INK_SOFT, SELECT_DARK if i == 0 else PANEL_SHADE)
     X.keypad(s.cv, 162, 22, "R")
-    for r, (n, i, q, m) in enumerate((("Carrots", "carrot", 14, "up"), ("Wheat", "wheat", 22, None), ("Cabbages", "cabbage", 6, None), ("Pumpkins", "pumpkin", 3, None), ("Aubergines", "aubergine", 30, "down"))):
+    for r, (n, i, q, m) in enumerate((("Carrots", "carrot", 14, "up"), ("Wheat", "wheat", 22, None), ("Cabbages", "cabbage", 6, None), ("Pumpkins", "pumpkin", 3, None), ("Eggant Berries", "aubergine", 30, "down"))):
         y = 34 + 16 * r; sel = r == 0; sh = SELECT_DARK if sel else PANEL_SHADE
         s.pill(8, y, 218, 15, sel); s.obj.append((ICON[i], 14, y - 1)); s.text(36, y - 1, n, INK, sh)
         s.text(190, y - 1, "%d/30" % q, RED[0] if q == 30 else INK, sh, right=True)
@@ -354,7 +354,7 @@ def market_1_board():
     def f(cv, x, y):
         draw_text(cv, x + 4, y, "SATURDAY MARKET", ACCENT_DARK, PANEL_SHADE); draw_text(cv, x + 204 - text_width("6 am to 8 pm", "narrow"), y, "6 am to 8 pm", INK_SOFT, PANEL_SHADE, font="narrow")
         cv.hline(x + 4, x + 203, y + 17, PANEL_SHADE)
-        for k, (a, b, c) in enumerate((("Wanted", "Carrots", "Half more"), ("Too many", "Aubergines", "40% less"), ("Order", "6 carrots for the baker", "¥360"), ("Order", "2 veg boxes for House 1", "¥1,410"))):
+        for k, (a, b, c) in enumerate((("Wanted", "Carrots", "Half more"), ("Too many", "Eggant Berries", "40% less"), ("Order", "6 carrots for the baker", "¥360"), ("Order", "2 veg boxes for House 1", "¥1,410"))):
             yy = y + 21 + 16 * k
             draw_text(cv, x + 4, yy, a, INK_SOFT, PANEL_SHADE, font="narrow"); draw_text(cv, x + 52, yy, b, INK, PANEL_SHADE, font="narrow")
             draw_text(cv, x + 204 - text_width(c, "narrow"), yy, c, INK, PANEL_SHADE, font="narrow")
@@ -374,7 +374,7 @@ def market_2_stall():
 @shot
 def market_3_sell():
     s = Screen("SELL", "¥3,240", "coins")
-    for r, (n, i, q, p, m) in enumerate((("Carrots", "carrot", 14, 60, "up"), ("Cabbages", "cabbage", 6, 110, None), ("Aubergines", "aubergine", 30, 66, "down"), ("Veg box", "vegbox", 2, 470, None))):
+    for r, (n, i, q, p, m) in enumerate((("Carrots", "carrot", 14, 60, "up"), ("Cabbages", "cabbage", 6, 110, None), ("Eggant Berries", "aubergine", 30, 66, "down"), ("Veg box", "vegbox", 2, 470, None))):
         y = 20 + 18 * r; sel = r == 0; sh = SELECT_DARK if sel else PANEL_SHADE
         s.pill(6, y, 220, 16, sel); s.obj.append((ICON[i], 12, y)); s.text(34, y, n, INK, sh); s.text(130, y, "×%d" % q, INK_SOFT, sh, right=True)
         s.text(196, y, "¥%d" % p, INK, sh, right=True)

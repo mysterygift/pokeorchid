@@ -2126,6 +2126,10 @@ const u16 gItemIconPalette_KayaToast[] = INCGFX_U16("graphics/items/icon_palette
 const u32 gItemIcon_GreenTea[] = INCGFX_U32("graphics/items/icons/green_tea.png", ".4bpp.smol");
 const u16 gItemIconPalette_GreenTea[] = INCGFX_U16("graphics/items/icon_palettes/green_tea.pal", ".gbapal");
 
-// From the Pinestamp allotments: the Honey jar and the Old Gateau in other colours
+// From the Pinestamp allotments. The jam is the Honey jar in other colours
+const u32 gItemIcon_EggantBerry[] = INCGFX_U32("graphics/items/icons/eggant_berry.png", ".4bpp.smol");
+const u16 gItemIconPalette_EggantBerry[] = INCGFX_U16("graphics/items/icon_palettes/eggant_berry.pal", ".gbapal");
+
+const u32 gItemIcon_FarmLoaf[] = INCGFX_U32("graphics/items/icons/farm_loaf.png", ".4bpp.smol");
 const u16 gItemIconPalette_FarmLoaf[] = INCGFX_U16("graphics/items/icon_palettes/farm_loaf.pal", ".gbapal");
 const u16 gItemIconPalette_FarmJam[] = INCGFX_U16("graphics/items/icon_palettes/farm_jam.pal", ".gbapal");

@@ -9394,9 +9394,18 @@ void RestoreCaughtWildMonHeldItem(struct Pokemon *mon, enum BattlerId battler)
     }
 }
 
+// The Eggant Berry can't be taken by Thief or Covet, or swapped by Trick. Knock Off and the rest treat it as usual
+bool32 IsItemTheftProof(enum Item item)
+{
+    return GetItemHoldEffect(item) == HOLD_EFFECT_CURE_INFATUATION;
+}
+
 bool32 CanStealItem(enum BattlerId battlerStealing, enum BattlerId battlerItem, enum Item item)
 {
     enum BattleSide stealerSide = GetBattlerSide(battlerStealing);
+
+    if (IsItemTheftProof(item))
+        return FALSE;
 
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
         return FALSE;

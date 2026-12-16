@@ -2146,6 +2146,8 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
           || !CanBattlerGetOrLoseItem(battlerAtk, battlerDef, aiData->items[battlerDef])
           || !CanBattlerGetOrLoseItem(battlerDef, battlerAtk, aiData->items[battlerDef])
           || !CanBattlerGetOrLoseItem(battlerDef, battlerAtk, gBattleMons[battlerAtk].item)
+          || IsItemTheftProof(gBattleMons[battlerAtk].item)
+          || IsItemTheftProof(aiData->items[battlerDef])
           || DoesSubstituteBlockMove(battlerAtk, battlerDef, move))
             ADJUST_SCORE(-10);
     case EFFECT_KNOCK_OFF:
@@ -5648,6 +5650,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
 
             if (canSteal && aiData->items[battlerAtk] == ITEM_NONE
              && aiData->items[battlerDef] != ITEM_NONE
+             && !IsItemTheftProof(aiData->items[battlerDef])
              && CanBattlerGetOrLoseItem(battlerDef, battlerAtk, aiData->items[battlerDef])
              && CanBattlerGetOrLoseItem(battlerAtk, battlerDef, aiData->items[battlerDef])
              && !HasMoveWithEffect(battlerAtk, EFFECT_ACROBATICS)

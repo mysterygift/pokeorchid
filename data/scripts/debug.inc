@@ -321,6 +321,18 @@ Debug_EventScript_AllotmentTired::
 	release
 	end
 
+@ The tycoon's old pitch is the player's, and all its shoppers are still to come. Come into town afterwards, on a market day
+Debug_EventScript_AllotmentPitch::
+	callnative Allotment_DebugPitch
+	release
+	end
+
+@ The morning of the next harvest festival, with everything it waits for. Come into town afterwards
+Debug_EventScript_AllotmentFestival::
+	callnative Allotment_DebugFestival
+	release
+	end
+
 @ The next overgrown piece
 Debug_EventScript_AllotmentClearLand::
 	callnative Allotment_DebugClearLand

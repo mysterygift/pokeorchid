@@ -2140,564 +2140,290 @@ PinestampAllotments_EventScript_LeftBehind_3:
 
 PinestampAllotments_EventScript_MakeThings::
 # 880 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_CollectJob
-PinestampAllotments_EventScript_MakeThings_2:
+	setvar VAR_0x8004, ALLOTMENT_SCREEN_MAKE
 # 881 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, ALLOTMENT_JOB_COLLECTED
-	goto_if_eq PinestampAllotments_EventScript_MakeThings_3
-# 890 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, ALLOTMENT_JOB_NO_ROOM
-	goto_if_eq PinestampAllotments_EventScript_MakeThings_6
-PinestampAllotments_EventScript_MakeThings_5:
-# 897 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_MakeThings_Text_4
-# 898 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
-# 899 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_PushRecipes
-# 900 "data/maps/PinestampAllotments/scripts.pory"
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 901 "data/maps/PinestampAllotments/scripts.pory"
-	switch VAR_RESULT
-# 902 "data/maps/PinestampAllotments/scripts.pory"
-	case MULTI_B_PRESSED, PinestampAllotments_EventScript_MakeThings_14
-# 904 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_TABLE_JOBS, PinestampAllotments_EventScript_MakeThings_15
-# 909 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_TABLE_MIX, PinestampAllotments_EventScript_MakeThings_16
-# 912 "data/maps/PinestampAllotments/scripts.pory"
-	copyvar VAR_0x8005, VAR_RESULT
-# 913 "data/maps/PinestampAllotments/scripts.pory"
-	call PinestampAllotments_EventScript_MakeOne
-PinestampAllotments_EventScript_MakeThings_12:
-# 915 "data/maps/PinestampAllotments/scripts.pory"
-	closemessage
-	return
-
-PinestampAllotments_EventScript_MakeThings_3:
-# 882 "data/maps/PinestampAllotments/scripts.pory"
-	playse SE_SUCCESS
-# 883 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_0x8007, TRUE
-	goto_if_eq PinestampAllotments_EventScript_MakeThings_9
-# 886 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeThings_Text_1
-PinestampAllotments_EventScript_MakeThings_8:
-# 888 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_CollectJob
-	goto PinestampAllotments_EventScript_MakeThings_2
-
-PinestampAllotments_EventScript_MakeThings_6:
-# 891 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_0x8007, TRUE
-	goto_if_eq PinestampAllotments_EventScript_MakeThings_18
-# 894 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeThings_Text_3
-	goto PinestampAllotments_EventScript_MakeThings_5
-
-PinestampAllotments_EventScript_MakeThings_9:
-# 884 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeThings_Text_0
-	goto PinestampAllotments_EventScript_MakeThings_8
-
-PinestampAllotments_EventScript_MakeThings_14:
-# 903 "data/maps/PinestampAllotments/scripts.pory"
-	closemessage
-	goto PinestampAllotments_EventScript_MakeThings_12
-
-PinestampAllotments_EventScript_MakeThings_15:
-# 905 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_MakeThings_Text_5
-# 906 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
-# 907 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_PushJobs
-# 908 "data/maps/PinestampAllotments/scripts.pory"
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-	goto PinestampAllotments_EventScript_MakeThings_12
-
-PinestampAllotments_EventScript_MakeThings_16:
-# 910 "data/maps/PinestampAllotments/scripts.pory"
-	call PinestampAllotments_EventScript_Mix
-	goto PinestampAllotments_EventScript_MakeThings_12
-
-PinestampAllotments_EventScript_MakeThings_18:
-# 892 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeThings_Text_2
-	goto PinestampAllotments_EventScript_MakeThings_5
-
-
-PinestampAllotments_EventScript_MakeOne:
-# 921 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_CheckRecipe
-# 922 "data/maps/PinestampAllotments/scripts.pory"
-	switch VAR_RESULT
-# 923 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_MAKE_MISSING, PinestampAllotments_EventScript_MakeOne_3
-# 931 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_MAKE_BUSY, PinestampAllotments_EventScript_MakeOne_4
-# 935 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_RecipeNeedsBerries
-# 936 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, TRUE
-	goto_if_eq PinestampAllotments_EventScript_MakeOne_6
-# 951 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_MakeOne_Text_6
-PinestampAllotments_EventScript_MakeOne_5:
-# 953 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
-# 954 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_PushJobAmounts
-# 955 "data/maps/PinestampAllotments/scripts.pory"
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 956 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, MULTI_B_PRESSED
-	goto_if_eq PinestampAllotments_EventScript_MakeOne_14
-# 959 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_MakeGoods
-# 960 "data/maps/PinestampAllotments/scripts.pory"
-	playse SE_SUCCESS
-# 961 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeOne_Text_7
-	return
-
-PinestampAllotments_EventScript_MakeOne_3:
-# 924 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_RecipeNeedsBerries
-# 925 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, TRUE
-	goto_if_eq PinestampAllotments_EventScript_MakeOne_10
-# 928 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeOne_Text_1
-PinestampAllotments_EventScript_MakeOne_9:
-	return
-
-PinestampAllotments_EventScript_MakeOne_4:
-# 932 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeOne_Text_2
-	return
-
-PinestampAllotments_EventScript_MakeOne_6:
-# 937 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeOne_Text_3
-# 938 "data/maps/PinestampAllotments/scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 939 "data/maps/PinestampAllotments/scripts.pory"
-	closemessage
-# 940 "data/maps/PinestampAllotments/scripts.pory"
-	special Bag_ChooseBerry
-# 941 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_ITEM_ID, ITEM_NONE
-	goto_if_eq PinestampAllotments_EventScript_MakeOne_17
-# 944 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_ChooseBerry
-# 945 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, 0
-	goto_if_eq PinestampAllotments_EventScript_MakeOne_20
-# 949 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_MakeOne_Text_5
-	goto PinestampAllotments_EventScript_MakeOne_5
-
-PinestampAllotments_EventScript_MakeOne_10:
-# 926 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeOne_Text_0
-	goto PinestampAllotments_EventScript_MakeOne_9
-
-PinestampAllotments_EventScript_MakeOne_14:
+# 882 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_OpenScreen
+# 883 "data/maps/PinestampAllotments/scripts.pory"
+	waitstate
 	return
-
-PinestampAllotments_EventScript_MakeOne_17:
-	return
-
-PinestampAllotments_EventScript_MakeOne_20:
-# 946 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_MakeOne_Text_4
-	return
-
-
-PinestampAllotments_EventScript_Mix:
-# 967 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_StartMix
-# 968 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, FALSE
-	goto_if_eq PinestampAllotments_EventScript_Mix_2
-# 972 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_Mix_Text_1
-# 973 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
-# 974 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_PushMix
-# 975 "data/maps/PinestampAllotments/scripts.pory"
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 976 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, MULTI_B_PRESSED
-	goto_if_eq PinestampAllotments_EventScript_Mix_5
-# 979 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_AddToMix
-PinestampAllotments_EventScript_Mix_8:
-# 980 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, TRUE
-	goto_if_eq PinestampAllotments_EventScript_Mix_9
-# 990 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Mix_Text_3
-# 991 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_Mix
-# 992 "data/maps/PinestampAllotments/scripts.pory"
-	switch VAR_RESULT
-# 993 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_MIX_LEARNT, PinestampAllotments_EventScript_Mix_13
-# 1006 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_MIX_KNOWN, PinestampAllotments_EventScript_Mix_14
-# 1008 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_MIX_CLOSE, PinestampAllotments_EventScript_Mix_15
-# 1011 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Mix_Text_10
-PinestampAllotments_EventScript_Mix_11:
-	return
-
-PinestampAllotments_EventScript_Mix_2:
-# 969 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Mix_Text_0
-	return
-
-PinestampAllotments_EventScript_Mix_5:
-	return
-
-PinestampAllotments_EventScript_Mix_9:
-# 981 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_Mix_Text_2
-# 982 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
-# 983 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_PushMix
-# 984 "data/maps/PinestampAllotments/scripts.pory"
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 985 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, MULTI_B_PRESSED
-	goto_if_eq PinestampAllotments_EventScript_Mix_18
-# 988 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_AddToMix
-	goto PinestampAllotments_EventScript_Mix_8
-
-PinestampAllotments_EventScript_Mix_13:
-# 994 "data/maps/PinestampAllotments/scripts.pory"
-	closemessage
-# 995 "data/maps/PinestampAllotments/scripts.pory"
-	playfanfare MUS_OBTAIN_TMHM
-# 996 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_Mix_Text_4
-# 997 "data/maps/PinestampAllotments/scripts.pory"
-	waitfanfare
-# 998 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
-# 999 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_0x8007, ALLOTMENT_MIX_AT_HOME
-	goto_if_eq PinestampAllotments_EventScript_Mix_20
-# 1001 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_0x8007, ALLOTMENT_MIX_AT_A_STALL
-	goto_if_eq PinestampAllotments_EventScript_Mix_21
-# 1004 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Mix_Text_7
-	goto PinestampAllotments_EventScript_Mix_11
-
-PinestampAllotments_EventScript_Mix_14:
-# 1007 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Mix_Text_8
-	goto PinestampAllotments_EventScript_Mix_11
-
-PinestampAllotments_EventScript_Mix_15:
-# 1009 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Mix_Text_9
-	goto PinestampAllotments_EventScript_Mix_11
-
-PinestampAllotments_EventScript_Mix_18:
-	return
-
-PinestampAllotments_EventScript_Mix_20:
-# 1000 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Mix_Text_5
-	goto PinestampAllotments_EventScript_Mix_11
-
-PinestampAllotments_EventScript_Mix_21:
-# 1002 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Mix_Text_6
-	goto PinestampAllotments_EventScript_Mix_11
 
 
 PinestampAllotments_EventScript_StallNews::
-# 1020 "data/maps/PinestampAllotments/scripts.pory"
+# 891 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CollectCut
-# 1021 "data/maps/PinestampAllotments/scripts.pory"
+# 892 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_StallNews_2
 PinestampAllotments_EventScript_StallNews_1:
-# 1025 "data/maps/PinestampAllotments/scripts.pory"
+# 896 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_LearnFromStall
-# 1026 "data/maps/PinestampAllotments/scripts.pory"
+# 897 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_StallNews_5
 PinestampAllotments_EventScript_StallNews_4:
 PinestampAllotments_EventScript_StallNews_8:
-# 1038 "data/maps/PinestampAllotments/scripts.pory"
+# 909 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_StallNews_9
 	return
 
 PinestampAllotments_EventScript_StallNews_2:
-# 1022 "data/maps/PinestampAllotments/scripts.pory"
+# 893 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_SHOP
-# 1023 "data/maps/PinestampAllotments/scripts.pory"
+# 894 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_StallNews_Text_0
 	goto PinestampAllotments_EventScript_StallNews_1
 
 PinestampAllotments_EventScript_StallNews_5:
-# 1027 "data/maps/PinestampAllotments/scripts.pory"
+# 898 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8004
-# 1028 "data/maps/PinestampAllotments/scripts.pory"
+# 899 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_STALL_BAKERY, PinestampAllotments_EventScript_StallNews_12
-# 1030 "data/maps/PinestampAllotments/scripts.pory"
+# 901 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_STALL_HONEY, PinestampAllotments_EventScript_StallNews_13
-# 1032 "data/maps/PinestampAllotments/scripts.pory"
+# 903 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_STALL_KUEH, PinestampAllotments_EventScript_StallNews_14
-# 1035 "data/maps/PinestampAllotments/scripts.pory"
+# 906 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_StallNews_Text_4
 	goto PinestampAllotments_EventScript_StallNews_4
 
 PinestampAllotments_EventScript_StallNews_9:
-# 1039 "data/maps/PinestampAllotments/scripts.pory"
+# 910 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1040 "data/maps/PinestampAllotments/scripts.pory"
+# 911 "data/maps/PinestampAllotments/scripts.pory"
 	playfanfare MUS_OBTAIN_TMHM
-# 1041 "data/maps/PinestampAllotments/scripts.pory"
+# 912 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_StallNews_Text_5
-# 1042 "data/maps/PinestampAllotments/scripts.pory"
+# 913 "data/maps/PinestampAllotments/scripts.pory"
 	waitfanfare
-# 1043 "data/maps/PinestampAllotments/scripts.pory"
+# 914 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1044 "data/maps/PinestampAllotments/scripts.pory"
+# 915 "data/maps/PinestampAllotments/scripts.pory"
 	waitbuttonpress
-# 1045 "data/maps/PinestampAllotments/scripts.pory"
+# 916 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_LearnFromStall
 	goto PinestampAllotments_EventScript_StallNews_8
 
 PinestampAllotments_EventScript_StallNews_12:
-# 1029 "data/maps/PinestampAllotments/scripts.pory"
+# 900 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_StallNews_Text_1
 	goto PinestampAllotments_EventScript_StallNews_4
 
 PinestampAllotments_EventScript_StallNews_13:
-# 1031 "data/maps/PinestampAllotments/scripts.pory"
+# 902 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_StallNews_Text_2
 	goto PinestampAllotments_EventScript_StallNews_4
 
 PinestampAllotments_EventScript_StallNews_14:
-# 1033 "data/maps/PinestampAllotments/scripts.pory"
+# 904 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_StallNews_Text_3
 	goto PinestampAllotments_EventScript_StallNews_4
 
 
 PinestampAllotments_EventScript_Stake::
-# 1052 "data/maps/PinestampAllotments/scripts.pory"
+# 923 "data/maps/PinestampAllotments/scripts.pory"
 	showmoneybox 17, 0
-# 1053 "data/maps/PinestampAllotments/scripts.pory"
+# 924 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetStake
-# 1054 "data/maps/PinestampAllotments/scripts.pory"
+# 925 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8006, VAR_RESULT
-# 1055 "data/maps/PinestampAllotments/scripts.pory"
+# 926 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8006, ALLOTMENT_STAKE_NONE
 	goto_if_eq PinestampAllotments_EventScript_Stake_2
-# 1072 "data/maps/PinestampAllotments/scripts.pory"
+# 943 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8004
-# 1073 "data/maps/PinestampAllotments/scripts.pory"
+# 944 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_STALL_BAKERY, PinestampAllotments_EventScript_Stake_16
-# 1075 "data/maps/PinestampAllotments/scripts.pory"
+# 946 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_STALL_HONEY, PinestampAllotments_EventScript_Stake_17
-# 1077 "data/maps/PinestampAllotments/scripts.pory"
+# 948 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_STALL_KUEH, PinestampAllotments_EventScript_Stake_18
-# 1080 "data/maps/PinestampAllotments/scripts.pory"
+# 951 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_10
 PinestampAllotments_EventScript_Stake_14:
-# 1082 "data/maps/PinestampAllotments/scripts.pory"
+# 953 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_11, MSGBOX_YESNO
 PinestampAllotments_EventScript_Stake_1:
-# 1084 "data/maps/PinestampAllotments/scripts.pory"
+# 955 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq PinestampAllotments_EventScript_Stake_6
-# 1089 "data/maps/PinestampAllotments/scripts.pory"
+# 960 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_BuyStake
-# 1090 "data/maps/PinestampAllotments/scripts.pory"
+# 961 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_BUY_NO_MONEY
 	goto_if_eq PinestampAllotments_EventScript_Stake_21
-# 1095 "data/maps/PinestampAllotments/scripts.pory"
+# 966 "data/maps/PinestampAllotments/scripts.pory"
 	updatemoneybox
-# 1096 "data/maps/PinestampAllotments/scripts.pory"
+# 967 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_SHOP
-# 1097 "data/maps/PinestampAllotments/scripts.pory"
+# 968 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1098 "data/maps/PinestampAllotments/scripts.pory"
+# 969 "data/maps/PinestampAllotments/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 1099 "data/maps/PinestampAllotments/scripts.pory"
+# 970 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8006, ALLOTMENT_STAKE_NONE
 	goto_if_eq PinestampAllotments_EventScript_Stake_27
-# 1102 "data/maps/PinestampAllotments/scripts.pory"
+# 973 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Stake_Text_15
 PinestampAllotments_EventScript_Stake_26:
-# 1104 "data/maps/PinestampAllotments/scripts.pory"
+# 975 "data/maps/PinestampAllotments/scripts.pory"
 	waitfanfare
-# 1105 "data/maps/PinestampAllotments/scripts.pory"
+# 976 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1106 "data/maps/PinestampAllotments/scripts.pory"
+# 977 "data/maps/PinestampAllotments/scripts.pory"
 	waitbuttonpress
-# 1107 "data/maps/PinestampAllotments/scripts.pory"
+# 978 "data/maps/PinestampAllotments/scripts.pory"
 	hidemoneybox
-# 1108 "data/maps/PinestampAllotments/scripts.pory"
+# 979 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_StallNews
 	return
 
 PinestampAllotments_EventScript_Stake_2:
-# 1056 "data/maps/PinestampAllotments/scripts.pory"
+# 927 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8004
-# 1057 "data/maps/PinestampAllotments/scripts.pory"
+# 928 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_STALL_BAKERY, PinestampAllotments_EventScript_Stake_10
-# 1059 "data/maps/PinestampAllotments/scripts.pory"
+# 930 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_STALL_HONEY, PinestampAllotments_EventScript_Stake_11
-# 1061 "data/maps/PinestampAllotments/scripts.pory"
+# 932 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_STALL_KUEH, PinestampAllotments_EventScript_Stake_12
-# 1064 "data/maps/PinestampAllotments/scripts.pory"
+# 935 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_3
 PinestampAllotments_EventScript_Stake_8:
-# 1066 "data/maps/PinestampAllotments/scripts.pory"
+# 937 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_4
-# 1067 "data/maps/PinestampAllotments/scripts.pory"
+# 938 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8004, ALLOTMENT_STALL_GREENGROCER
 	goto_if_eq PinestampAllotments_EventScript_Stake_24
 PinestampAllotments_EventScript_Stake_23:
-# 1070 "data/maps/PinestampAllotments/scripts.pory"
+# 941 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_6, MSGBOX_YESNO
 	goto PinestampAllotments_EventScript_Stake_1
 
 PinestampAllotments_EventScript_Stake_6:
-# 1085 "data/maps/PinestampAllotments/scripts.pory"
+# 956 "data/maps/PinestampAllotments/scripts.pory"
 	hidemoneybox
-# 1086 "data/maps/PinestampAllotments/scripts.pory"
+# 957 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_12
 	return
 
 PinestampAllotments_EventScript_Stake_10:
-# 1058 "data/maps/PinestampAllotments/scripts.pory"
+# 929 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_0
 	goto PinestampAllotments_EventScript_Stake_8
 
 PinestampAllotments_EventScript_Stake_11:
-# 1060 "data/maps/PinestampAllotments/scripts.pory"
+# 931 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_1
 	goto PinestampAllotments_EventScript_Stake_8
 
 PinestampAllotments_EventScript_Stake_12:
-# 1062 "data/maps/PinestampAllotments/scripts.pory"
+# 933 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_2
 	goto PinestampAllotments_EventScript_Stake_8
 
 PinestampAllotments_EventScript_Stake_16:
-# 1074 "data/maps/PinestampAllotments/scripts.pory"
+# 945 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_7
 	goto PinestampAllotments_EventScript_Stake_14
 
 PinestampAllotments_EventScript_Stake_17:
-# 1076 "data/maps/PinestampAllotments/scripts.pory"
+# 947 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_8
 	goto PinestampAllotments_EventScript_Stake_14
 
 PinestampAllotments_EventScript_Stake_18:
-# 1078 "data/maps/PinestampAllotments/scripts.pory"
+# 949 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_9
 	goto PinestampAllotments_EventScript_Stake_14
 
 PinestampAllotments_EventScript_Stake_21:
-# 1091 "data/maps/PinestampAllotments/scripts.pory"
+# 962 "data/maps/PinestampAllotments/scripts.pory"
 	hidemoneybox
-# 1092 "data/maps/PinestampAllotments/scripts.pory"
+# 963 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_13
 	return
 
 PinestampAllotments_EventScript_Stake_24:
-# 1068 "data/maps/PinestampAllotments/scripts.pory"
+# 939 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Stake_Text_5
 	goto PinestampAllotments_EventScript_Stake_23
 
 PinestampAllotments_EventScript_Stake_27:
-# 1100 "data/maps/PinestampAllotments/scripts.pory"
+# 971 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Stake_Text_14
 	goto PinestampAllotments_EventScript_Stake_26
 
 
 PinestampAllotments_EventScript_Stall::
-# 1115 "data/maps/PinestampAllotments/scripts.pory"
+# 986 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1116 "data/maps/PinestampAllotments/scripts.pory"
+# 987 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushStallMenu
-# 1117 "data/maps/PinestampAllotments/scripts.pory"
+# 988 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 1118 "data/maps/PinestampAllotments/scripts.pory"
+# 989 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_StallBusiness
 	return
 
 
 PinestampAllotments_EventScript_StallBusiness::
-# 1124 "data/maps/PinestampAllotments/scripts.pory"
+# 995 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1125 "data/maps/PinestampAllotments/scripts.pory"
+# 996 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_TALK_KITCHEN, PinestampAllotments_EventScript_StallBusiness_3
-# 1129 "data/maps/PinestampAllotments/scripts.pory"
+# 1000 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_TALK_STAKE, PinestampAllotments_EventScript_StallBusiness_4
 PinestampAllotments_EventScript_StallBusiness_1:
 	return
 
 PinestampAllotments_EventScript_StallBusiness_3:
-# 1126 "data/maps/PinestampAllotments/scripts.pory"
+# 997 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8006, ALLOTMENT_MAKER_KITCHEN
-# 1127 "data/maps/PinestampAllotments/scripts.pory"
+# 998 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_MakeThings
-# 1128 "data/maps/PinestampAllotments/scripts.pory"
+# 999 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_RESULT, MULTI_B_PRESSED
 	goto PinestampAllotments_EventScript_StallBusiness_1
 
 PinestampAllotments_EventScript_StallBusiness_4:
-# 1130 "data/maps/PinestampAllotments/scripts.pory"
+# 1001 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Stake
-# 1131 "data/maps/PinestampAllotments/scripts.pory"
+# 1002 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_RESULT, MULTI_B_PRESSED
 	goto PinestampAllotments_EventScript_StallBusiness_1
 
 
 PinestampAllotments_EventScript_Grind:
-# 1139 "data/maps/PinestampAllotments/scripts.pory"
+# 1010 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushGrindAmounts
-# 1140 "data/maps/PinestampAllotments/scripts.pory"
+# 1011 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampAllotments_EventScript_Grind_2
-# 1144 "data/maps/PinestampAllotments/scripts.pory"
+# 1015 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Grind_Text_1
-# 1145 "data/maps/PinestampAllotments/scripts.pory"
+# 1016 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1146 "data/maps/PinestampAllotments/scripts.pory"
+# 1017 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 1147 "data/maps/PinestampAllotments/scripts.pory"
+# 1018 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq PinestampAllotments_EventScript_Grind_5
-# 1150 "data/maps/PinestampAllotments/scripts.pory"
+# 1021 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GrindWheat
-# 1151 "data/maps/PinestampAllotments/scripts.pory"
+# 1022 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_SWAP_NO_ROOM
 	goto_if_eq PinestampAllotments_EventScript_Grind_8
-# 1155 "data/maps/PinestampAllotments/scripts.pory"
+# 1026 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_ROCK_THROW
-# 1156 "data/maps/PinestampAllotments/scripts.pory"
+# 1027 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Grind_Text_3
 	return
 
 PinestampAllotments_EventScript_Grind_2:
-# 1141 "data/maps/PinestampAllotments/scripts.pory"
+# 1012 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Grind_Text_0
 	return
 
@@ -2705,362 +2431,362 @@ PinestampAllotments_EventScript_Grind_5:
 	return
 
 PinestampAllotments_EventScript_Grind_8:
-# 1152 "data/maps/PinestampAllotments/scripts.pory"
+# 1023 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Grind_Text_2
 	return
 
 
 PinestampAllotments_EventScript_Miller::
-# 1161 "data/maps/PinestampAllotments/scripts.pory"
+# 1032 "data/maps/PinestampAllotments/scripts.pory"
 	lock
-# 1162 "data/maps/PinestampAllotments/scripts.pory"
+# 1033 "data/maps/PinestampAllotments/scripts.pory"
 	faceplayer
-# 1163 "data/maps/PinestampAllotments/scripts.pory"
+# 1034 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetState
-# 1164 "data/maps/PinestampAllotments/scripts.pory"
+# 1035 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
 	goto_if_ne PinestampAllotments_EventScript_Miller_2
-# 1169 "data/maps/PinestampAllotments/scripts.pory"
+# 1040 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8004, ALLOTMENT_RESIDENT_MILLER
-# 1170 "data/maps/PinestampAllotments/scripts.pory"
+# 1041 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_Chat
-# 1171 "data/maps/PinestampAllotments/scripts.pory"
+# 1042 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8009, VAR_RESULT
-# 1172 "data/maps/PinestampAllotments/scripts.pory"
+# 1043 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_PerkNews
-# 1173 "data/maps/PinestampAllotments/scripts.pory"
+# 1044 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_TycoonTalk
-# 1174 "data/maps/PinestampAllotments/scripts.pory"
+# 1045 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8009
-# 1175 "data/maps/PinestampAllotments/scripts.pory"
+# 1046 "data/maps/PinestampAllotments/scripts.pory"
 	case 0, PinestampAllotments_EventScript_Miller_6
-# 1176 "data/maps/PinestampAllotments/scripts.pory"
+# 1047 "data/maps/PinestampAllotments/scripts.pory"
 	case 1, PinestampAllotments_EventScript_Miller_7
-# 1177 "data/maps/PinestampAllotments/scripts.pory"
+# 1048 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Miller_Text_3
 PinestampAllotments_EventScript_Miller_4:
-# 1179 "data/maps/PinestampAllotments/scripts.pory"
+# 1050 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Neighbour
-# 1180 "data/maps/PinestampAllotments/scripts.pory"
+# 1051 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1181 "data/maps/PinestampAllotments/scripts.pory"
+# 1052 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_TALK_SWAP, PinestampAllotments_EventScript_Miller_11
-# 1183 "data/maps/PinestampAllotments/scripts.pory"
+# 1054 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_TALK_GRIND, PinestampAllotments_EventScript_Miller_12
 PinestampAllotments_EventScript_Miller_9:
-# 1186 "data/maps/PinestampAllotments/scripts.pory"
+# 1057 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Miller_Text_4
-# 1187 "data/maps/PinestampAllotments/scripts.pory"
+# 1058 "data/maps/PinestampAllotments/scripts.pory"
 	release
 	end
 
 PinestampAllotments_EventScript_Miller_2:
-# 1165 "data/maps/PinestampAllotments/scripts.pory"
+# 1036 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Miller_Text_0
-# 1166 "data/maps/PinestampAllotments/scripts.pory"
+# 1037 "data/maps/PinestampAllotments/scripts.pory"
 	release
 	end
 
 PinestampAllotments_EventScript_Miller_6:
-# 1175 "data/maps/PinestampAllotments/scripts.pory"
+# 1046 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Miller_Text_1
 	goto PinestampAllotments_EventScript_Miller_4
 
 PinestampAllotments_EventScript_Miller_7:
-# 1176 "data/maps/PinestampAllotments/scripts.pory"
+# 1047 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Miller_Text_2
 	goto PinestampAllotments_EventScript_Miller_4
 
 PinestampAllotments_EventScript_Miller_11:
-# 1182 "data/maps/PinestampAllotments/scripts.pory"
+# 1053 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Swap
 	goto PinestampAllotments_EventScript_Miller_9
 
 PinestampAllotments_EventScript_Miller_12:
-# 1184 "data/maps/PinestampAllotments/scripts.pory"
+# 1055 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Grind
 	goto PinestampAllotments_EventScript_Miller_9
 
 
 PinestampAllotments_EventScript_SeedMerchant::
-# 1192 "data/maps/PinestampAllotments/scripts.pory"
+# 1063 "data/maps/PinestampAllotments/scripts.pory"
 	lock
-# 1193 "data/maps/PinestampAllotments/scripts.pory"
+# 1064 "data/maps/PinestampAllotments/scripts.pory"
 	faceplayer
-# 1194 "data/maps/PinestampAllotments/scripts.pory"
+# 1065 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetState
-# 1195 "data/maps/PinestampAllotments/scripts.pory"
+# 1066 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
 	goto_if_ne PinestampAllotments_EventScript_SeedMerchant_2
-# 1200 "data/maps/PinestampAllotments/scripts.pory"
+# 1071 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8004, ALLOTMENT_RESIDENT_MERCHANT
-# 1201 "data/maps/PinestampAllotments/scripts.pory"
+# 1072 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_Chat
-# 1202 "data/maps/PinestampAllotments/scripts.pory"
+# 1073 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8009, VAR_RESULT
-# 1203 "data/maps/PinestampAllotments/scripts.pory"
+# 1074 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_PerkNews
-# 1204 "data/maps/PinestampAllotments/scripts.pory"
+# 1075 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_TycoonTalk
-# 1205 "data/maps/PinestampAllotments/scripts.pory"
+# 1076 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8009
-# 1206 "data/maps/PinestampAllotments/scripts.pory"
+# 1077 "data/maps/PinestampAllotments/scripts.pory"
 	case 0, PinestampAllotments_EventScript_SeedMerchant_6
-# 1207 "data/maps/PinestampAllotments/scripts.pory"
+# 1078 "data/maps/PinestampAllotments/scripts.pory"
 	case 1, PinestampAllotments_EventScript_SeedMerchant_7
-# 1208 "data/maps/PinestampAllotments/scripts.pory"
+# 1079 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_SeedMerchant_Text_3
 PinestampAllotments_EventScript_SeedMerchant_4:
-# 1210 "data/maps/PinestampAllotments/scripts.pory"
+# 1081 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Neighbour
-# 1211 "data/maps/PinestampAllotments/scripts.pory"
+# 1082 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1212 "data/maps/PinestampAllotments/scripts.pory"
+# 1083 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_TALK_BUY, PinestampAllotments_EventScript_SeedMerchant_11
-# 1217 "data/maps/PinestampAllotments/scripts.pory"
+# 1088 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_TALK_SELL, PinestampAllotments_EventScript_SeedMerchant_12
-# 1226 "data/maps/PinestampAllotments/scripts.pory"
+# 1097 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_TALK_SWAP, PinestampAllotments_EventScript_SeedMerchant_13
 PinestampAllotments_EventScript_SeedMerchant_9:
-# 1229 "data/maps/PinestampAllotments/scripts.pory"
+# 1100 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SeedMerchant_Text_7
-# 1230 "data/maps/PinestampAllotments/scripts.pory"
+# 1101 "data/maps/PinestampAllotments/scripts.pory"
 	release
 	end
 
 PinestampAllotments_EventScript_SeedMerchant_2:
-# 1196 "data/maps/PinestampAllotments/scripts.pory"
+# 1067 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SeedMerchant_Text_0
-# 1197 "data/maps/PinestampAllotments/scripts.pory"
+# 1068 "data/maps/PinestampAllotments/scripts.pory"
 	release
 	end
 
 PinestampAllotments_EventScript_SeedMerchant_6:
-# 1206 "data/maps/PinestampAllotments/scripts.pory"
+# 1077 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_SeedMerchant_Text_1
 	goto PinestampAllotments_EventScript_SeedMerchant_4
 
 PinestampAllotments_EventScript_SeedMerchant_7:
-# 1207 "data/maps/PinestampAllotments/scripts.pory"
+# 1078 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_SeedMerchant_Text_2
 	goto PinestampAllotments_EventScript_SeedMerchant_4
 
 PinestampAllotments_EventScript_SeedMerchant_11:
-# 1213 "data/maps/PinestampAllotments/scripts.pory"
+# 1084 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8004, ALLOTMENT_BUYER_MERCHANT
-# 1214 "data/maps/PinestampAllotments/scripts.pory"
+# 1085 "data/maps/PinestampAllotments/scripts.pory"
 	showmoneybox 0, 0
-# 1215 "data/maps/PinestampAllotments/scripts.pory"
+# 1086 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_SeedMerchant_Text_4
-# 1216 "data/maps/PinestampAllotments/scripts.pory"
+# 1087 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_SeedShop
 	goto PinestampAllotments_EventScript_SeedMerchant_9
 
 PinestampAllotments_EventScript_SeedMerchant_12:
-# 1218 "data/maps/PinestampAllotments/scripts.pory"
+# 1089 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8004, ALLOTMENT_BUYER_MERCHANT
-# 1219 "data/maps/PinestampAllotments/scripts.pory"
+# 1090 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CountGoodsToSell
-# 1220 "data/maps/PinestampAllotments/scripts.pory"
+# 1091 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampAllotments_EventScript_SeedMerchant_14
-# 1223 "data/maps/PinestampAllotments/scripts.pory"
+# 1094 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SeedMerchant_Text_6
-# 1224 "data/maps/PinestampAllotments/scripts.pory"
+# 1095 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_SellGoods
 	goto PinestampAllotments_EventScript_SeedMerchant_9
 
 PinestampAllotments_EventScript_SeedMerchant_13:
-# 1227 "data/maps/PinestampAllotments/scripts.pory"
+# 1098 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Swap
 	goto PinestampAllotments_EventScript_SeedMerchant_9
 
 PinestampAllotments_EventScript_SeedMerchant_14:
-# 1221 "data/maps/PinestampAllotments/scripts.pory"
+# 1092 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SeedMerchant_Text_5
 	goto PinestampAllotments_EventScript_SeedMerchant_9
 
 
 PinestampAllotments_EventScript_Combee::
-# 1236 "data/maps/PinestampAllotments/scripts.pory"
+# 1107 "data/maps/PinestampAllotments/scripts.pory"
 	lock
-# 1237 "data/maps/PinestampAllotments/scripts.pory"
+# 1108 "data/maps/PinestampAllotments/scripts.pory"
 	faceplayer
-# 1238 "data/maps/PinestampAllotments/scripts.pory"
+# 1109 "data/maps/PinestampAllotments/scripts.pory"
 	waitse
-# 1239 "data/maps/PinestampAllotments/scripts.pory"
+# 1110 "data/maps/PinestampAllotments/scripts.pory"
 	playmoncry SPECIES_COMBEE, CRY_MODE_NORMAL
-# 1240 "data/maps/PinestampAllotments/scripts.pory"
+# 1111 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Combee_Text_0
-# 1241 "data/maps/PinestampAllotments/scripts.pory"
+# 1112 "data/maps/PinestampAllotments/scripts.pory"
 	waitmoncry
-# 1242 "data/maps/PinestampAllotments/scripts.pory"
+# 1113 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1243 "data/maps/PinestampAllotments/scripts.pory"
+# 1114 "data/maps/PinestampAllotments/scripts.pory"
 	waitbuttonpress
-# 1244 "data/maps/PinestampAllotments/scripts.pory"
+# 1115 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8004, ALLOTMENT_PERK_HONEY
-# 1245 "data/maps/PinestampAllotments/scripts.pory"
+# 1116 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckTreat
-# 1246 "data/maps/PinestampAllotments/scripts.pory"
+# 1117 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_Combee_2
-# 1251 "data/maps/PinestampAllotments/scripts.pory"
+# 1122 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Combee_Text_2
 PinestampAllotments_EventScript_Combee_1:
-# 1253 "data/maps/PinestampAllotments/scripts.pory"
+# 1124 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1254 "data/maps/PinestampAllotments/scripts.pory"
+# 1125 "data/maps/PinestampAllotments/scripts.pory"
 	release
 	end
 
 PinestampAllotments_EventScript_Combee_2:
-# 1247 "data/maps/PinestampAllotments/scripts.pory"
+# 1118 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Combee_Text_1
-# 1248 "data/maps/PinestampAllotments/scripts.pory"
+# 1119 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8005, ITEM_HONEY
-# 1249 "data/maps/PinestampAllotments/scripts.pory"
+# 1120 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_TakeTreat
 	goto PinestampAllotments_EventScript_Combee_1
 
 
 PinestampAllotments_EventScript_SeedShop::
-# 1262 "data/maps/PinestampAllotments/scripts.pory"
+# 1133 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1263 "data/maps/PinestampAllotments/scripts.pory"
+# 1134 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushSeedShop
-# 1264 "data/maps/PinestampAllotments/scripts.pory"
+# 1135 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 PinestampAllotments_EventScript_SeedShop_2:
-# 1265 "data/maps/PinestampAllotments/scripts.pory"
+# 1136 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_ne PinestampAllotments_EventScript_SeedShop_3
-# 1281 "data/maps/PinestampAllotments/scripts.pory"
+# 1152 "data/maps/PinestampAllotments/scripts.pory"
 	hidemoneybox
 	return
 
 PinestampAllotments_EventScript_SeedShop_3:
-# 1266 "data/maps/PinestampAllotments/scripts.pory"
+# 1137 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_BuySeeds
-# 1267 "data/maps/PinestampAllotments/scripts.pory"
+# 1138 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1268 "data/maps/PinestampAllotments/scripts.pory"
+# 1139 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_BUY_DONE, PinestampAllotments_EventScript_SeedShop_7
-# 1272 "data/maps/PinestampAllotments/scripts.pory"
+# 1143 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_BUY_NO_MONEY, PinestampAllotments_EventScript_SeedShop_8
-# 1275 "data/maps/PinestampAllotments/scripts.pory"
+# 1146 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_SeedShop_Text_2
 PinestampAllotments_EventScript_SeedShop_5:
-# 1277 "data/maps/PinestampAllotments/scripts.pory"
+# 1148 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1278 "data/maps/PinestampAllotments/scripts.pory"
+# 1149 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushSeedShop
-# 1279 "data/maps/PinestampAllotments/scripts.pory"
+# 1150 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto PinestampAllotments_EventScript_SeedShop_2
 
 PinestampAllotments_EventScript_SeedShop_7:
-# 1269 "data/maps/PinestampAllotments/scripts.pory"
+# 1140 "data/maps/PinestampAllotments/scripts.pory"
 	updatemoneybox
-# 1270 "data/maps/PinestampAllotments/scripts.pory"
+# 1141 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_SHOP
-# 1271 "data/maps/PinestampAllotments/scripts.pory"
+# 1142 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_SeedShop_Text_0
 	goto PinestampAllotments_EventScript_SeedShop_5
 
 PinestampAllotments_EventScript_SeedShop_8:
-# 1273 "data/maps/PinestampAllotments/scripts.pory"
+# 1144 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_SeedShop_Text_1
 	goto PinestampAllotments_EventScript_SeedShop_5
 
 
 PinestampAllotments_EventScript_FurnitureShop::
-# 1287 "data/maps/PinestampAllotments/scripts.pory"
+# 1158 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1288 "data/maps/PinestampAllotments/scripts.pory"
+# 1159 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushFurniture
-# 1289 "data/maps/PinestampAllotments/scripts.pory"
+# 1160 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 PinestampAllotments_EventScript_FurnitureShop_2:
-# 1290 "data/maps/PinestampAllotments/scripts.pory"
+# 1161 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_ne PinestampAllotments_EventScript_FurnitureShop_3
-# 1306 "data/maps/PinestampAllotments/scripts.pory"
+# 1177 "data/maps/PinestampAllotments/scripts.pory"
 	hidemoneybox
 	return
 
 PinestampAllotments_EventScript_FurnitureShop_3:
-# 1291 "data/maps/PinestampAllotments/scripts.pory"
+# 1162 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_BuyFurniture
-# 1292 "data/maps/PinestampAllotments/scripts.pory"
+# 1163 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1293 "data/maps/PinestampAllotments/scripts.pory"
+# 1164 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_BUY_DONE, PinestampAllotments_EventScript_FurnitureShop_7
-# 1297 "data/maps/PinestampAllotments/scripts.pory"
+# 1168 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_BUY_NO_MONEY, PinestampAllotments_EventScript_FurnitureShop_8
-# 1300 "data/maps/PinestampAllotments/scripts.pory"
+# 1171 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_FurnitureShop_Text_2
 PinestampAllotments_EventScript_FurnitureShop_5:
-# 1302 "data/maps/PinestampAllotments/scripts.pory"
+# 1173 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1303 "data/maps/PinestampAllotments/scripts.pory"
+# 1174 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushFurniture
-# 1304 "data/maps/PinestampAllotments/scripts.pory"
+# 1175 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto PinestampAllotments_EventScript_FurnitureShop_2
 
 PinestampAllotments_EventScript_FurnitureShop_7:
-# 1294 "data/maps/PinestampAllotments/scripts.pory"
+# 1165 "data/maps/PinestampAllotments/scripts.pory"
 	updatemoneybox
-# 1295 "data/maps/PinestampAllotments/scripts.pory"
+# 1166 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_SHOP
-# 1296 "data/maps/PinestampAllotments/scripts.pory"
+# 1167 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_FurnitureShop_Text_0
 	goto PinestampAllotments_EventScript_FurnitureShop_5
 
 PinestampAllotments_EventScript_FurnitureShop_8:
-# 1298 "data/maps/PinestampAllotments/scripts.pory"
+# 1169 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_FurnitureShop_Text_1
 	goto PinestampAllotments_EventScript_FurnitureShop_5
 
 
 PinestampAllotments_EventScript_SellGoods::
-# 1313 "data/maps/PinestampAllotments/scripts.pory"
+# 1184 "data/maps/PinestampAllotments/scripts.pory"
 	showmoneybox 0, 0
 PinestampAllotments_EventScript_SellGoods_2:
-# 1314 "data/maps/PinestampAllotments/scripts.pory"
+# 1185 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne PinestampAllotments_EventScript_SellGoods_3
 PinestampAllotments_EventScript_SellGoods_1:
-# 1347 "data/maps/PinestampAllotments/scripts.pory"
+# 1218 "data/maps/PinestampAllotments/scripts.pory"
 	hidemoneybox
 	return
 
 PinestampAllotments_EventScript_SellGoods_3:
-# 1315 "data/maps/PinestampAllotments/scripts.pory"
+# 1186 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_SellGoods_Text_0
-# 1316 "data/maps/PinestampAllotments/scripts.pory"
+# 1187 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1317 "data/maps/PinestampAllotments/scripts.pory"
+# 1188 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushGoodsToSell
-# 1318 "data/maps/PinestampAllotments/scripts.pory"
+# 1189 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 1319 "data/maps/PinestampAllotments/scripts.pory"
+# 1190 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq PinestampAllotments_EventScript_SellGoods_6
-# 1322 "data/maps/PinestampAllotments/scripts.pory"
+# 1193 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8005, VAR_RESULT
-# 1323 "data/maps/PinestampAllotments/scripts.pory"
+# 1194 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8005, ALLOTMENT_SELL_EVERYTHING
 	goto_if_eq PinestampAllotments_EventScript_SellGoods_9
-# 1326 "data/maps/PinestampAllotments/scripts.pory"
+# 1197 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_HowMany
 PinestampAllotments_EventScript_SellGoods_8:
-# 1328 "data/maps/PinestampAllotments/scripts.pory"
+# 1199 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne PinestampAllotments_EventScript_SellGoods_14
 PinestampAllotments_EventScript_SellGoods_12:
-# 1345 "data/maps/PinestampAllotments/scripts.pory"
+# 1216 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CountGoodsToSell
 	goto PinestampAllotments_EventScript_SellGoods_2
 
@@ -3068,257 +2794,257 @@ PinestampAllotments_EventScript_SellGoods_6:
 	goto PinestampAllotments_EventScript_SellGoods_1
 
 PinestampAllotments_EventScript_SellGoods_9:
-# 1324 "data/maps/PinestampAllotments/scripts.pory"
+# 1195 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SellGoods_Text_1, MSGBOX_YESNO
 	goto PinestampAllotments_EventScript_SellGoods_8
 
 PinestampAllotments_EventScript_SellGoods_13:
-# 1329 "data/maps/PinestampAllotments/scripts.pory"
+# 1200 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_SellGoods
-# 1330 "data/maps/PinestampAllotments/scripts.pory"
+# 1201 "data/maps/PinestampAllotments/scripts.pory"
 	updatemoneybox
-# 1331 "data/maps/PinestampAllotments/scripts.pory"
+# 1202 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_SHOP
-# 1332 "data/maps/PinestampAllotments/scripts.pory"
+# 1203 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SellGoods_Text_2
-# 1333 "data/maps/PinestampAllotments/scripts.pory"
+# 1204 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8004, ALLOTMENT_BUYER_MERCHANT
 	goto_if_ne PinestampAllotments_EventScript_SellGoods_17
 	goto PinestampAllotments_EventScript_SellGoods_12
 
 PinestampAllotments_EventScript_SellGoods_14:
-# 1328 "data/maps/PinestampAllotments/scripts.pory"
+# 1199 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_ne PinestampAllotments_EventScript_SellGoods_13
 	goto PinestampAllotments_EventScript_SellGoods_12
 
 PinestampAllotments_EventScript_SellGoods_17:
-# 1334 "data/maps/PinestampAllotments/scripts.pory"
+# 1205 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckOutsold
-# 1335 "data/maps/PinestampAllotments/scripts.pory"
+# 1206 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_SellGoods_19
 	goto PinestampAllotments_EventScript_SellGoods_12
 
 PinestampAllotments_EventScript_SellGoods_19:
-# 1336 "data/maps/PinestampAllotments/scripts.pory"
+# 1207 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1337 "data/maps/PinestampAllotments/scripts.pory"
+# 1208 "data/maps/PinestampAllotments/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 1338 "data/maps/PinestampAllotments/scripts.pory"
+# 1209 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_SellGoods_Text_3
-# 1339 "data/maps/PinestampAllotments/scripts.pory"
+# 1210 "data/maps/PinestampAllotments/scripts.pory"
 	waitfanfare
-# 1340 "data/maps/PinestampAllotments/scripts.pory"
+# 1211 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1341 "data/maps/PinestampAllotments/scripts.pory"
+# 1212 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SellGoods_Text_4
 	goto PinestampAllotments_EventScript_SellGoods_12
 
 
 PinestampAllotments_EventScript_HowMany:
-# 1352 "data/maps/PinestampAllotments/scripts.pory"
+# 1223 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetMood
-# 1353 "data/maps/PinestampAllotments/scripts.pory"
+# 1224 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1354 "data/maps/PinestampAllotments/scripts.pory"
+# 1225 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_MOOD_WANTED, PinestampAllotments_EventScript_HowMany_3
-# 1356 "data/maps/PinestampAllotments/scripts.pory"
+# 1227 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_MOOD_GLUT, PinestampAllotments_EventScript_HowMany_4
-# 1358 "data/maps/PinestampAllotments/scripts.pory"
+# 1229 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_MOOD_ENOUGH, PinestampAllotments_EventScript_HowMany_5
-# 1361 "data/maps/PinestampAllotments/scripts.pory"
+# 1232 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_HowMany_Text_3
 PinestampAllotments_EventScript_HowMany_1:
-# 1363 "data/maps/PinestampAllotments/scripts.pory"
+# 1234 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1364 "data/maps/PinestampAllotments/scripts.pory"
+# 1235 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushAmounts
-# 1365 "data/maps/PinestampAllotments/scripts.pory"
+# 1236 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 16, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	return
 
 PinestampAllotments_EventScript_HowMany_3:
-# 1355 "data/maps/PinestampAllotments/scripts.pory"
+# 1226 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_HowMany_Text_0
 	goto PinestampAllotments_EventScript_HowMany_1
 
 PinestampAllotments_EventScript_HowMany_4:
-# 1357 "data/maps/PinestampAllotments/scripts.pory"
+# 1228 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_HowMany_Text_1
 	goto PinestampAllotments_EventScript_HowMany_1
 
 PinestampAllotments_EventScript_HowMany_5:
-# 1359 "data/maps/PinestampAllotments/scripts.pory"
+# 1230 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_HowMany_Text_2
 	goto PinestampAllotments_EventScript_HowMany_1
 
 
 PinestampAllotments_EventScript_Plot::
-# 1372 "data/maps/PinestampAllotments/scripts.pory"
+# 1243 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 1373 "data/maps/PinestampAllotments/scripts.pory"
+# 1244 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckPlot
-# 1374 "data/maps/PinestampAllotments/scripts.pory"
+# 1245 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1375 "data/maps/PinestampAllotments/scripts.pory"
+# 1246 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLOT_NOT_YOURS, PinestampAllotments_EventScript_Plot_3
-# 1377 "data/maps/PinestampAllotments/scripts.pory"
+# 1248 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLOT_NO_SEEDS, PinestampAllotments_EventScript_Plot_4
-# 1379 "data/maps/PinestampAllotments/scripts.pory"
+# 1250 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLOT_BARE, PinestampAllotments_EventScript_Plot_5
-# 1381 "data/maps/PinestampAllotments/scripts.pory"
+# 1252 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLOT_DRY, PinestampAllotments_EventScript_Plot_6
-# 1384 "data/maps/PinestampAllotments/scripts.pory"
+# 1255 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLOT_WET, PinestampAllotments_EventScript_Plot_7
-# 1388 "data/maps/PinestampAllotments/scripts.pory"
+# 1259 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLOT_RIPE, PinestampAllotments_EventScript_Plot_8
-# 1410 "data/maps/PinestampAllotments/scripts.pory"
+# 1281 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Plot_Text_8
 PinestampAllotments_EventScript_Plot_1:
-# 1412 "data/maps/PinestampAllotments/scripts.pory"
+# 1283 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1413 "data/maps/PinestampAllotments/scripts.pory"
+# 1284 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_Plot_3:
-# 1376 "data/maps/PinestampAllotments/scripts.pory"
+# 1247 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Plot_Text_0
 	goto PinestampAllotments_EventScript_Plot_1
 
 PinestampAllotments_EventScript_Plot_4:
-# 1378 "data/maps/PinestampAllotments/scripts.pory"
+# 1249 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Plot_Text_1
 	goto PinestampAllotments_EventScript_Plot_1
 
 PinestampAllotments_EventScript_Plot_5:
-# 1380 "data/maps/PinestampAllotments/scripts.pory"
+# 1251 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Sow
 	goto PinestampAllotments_EventScript_Plot_1
 
 PinestampAllotments_EventScript_Plot_6:
-# 1382 "data/maps/PinestampAllotments/scripts.pory"
+# 1253 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_TimeLeft
-# 1383 "data/maps/PinestampAllotments/scripts.pory"
+# 1254 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_OfferWater
 	goto PinestampAllotments_EventScript_Plot_1
 
 PinestampAllotments_EventScript_Plot_7:
-# 1385 "data/maps/PinestampAllotments/scripts.pory"
+# 1256 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_TimeLeft
-# 1386 "data/maps/PinestampAllotments/scripts.pory"
+# 1257 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Plot_Text_2
-# 1387 "data/maps/PinestampAllotments/scripts.pory"
+# 1258 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_OfferMulch
 	goto PinestampAllotments_EventScript_Plot_1
 
 PinestampAllotments_EventScript_Plot_8:
-# 1389 "data/maps/PinestampAllotments/scripts.pory"
+# 1260 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8007, FALSE
-# 1390 "data/maps/PinestampAllotments/scripts.pory"
+# 1261 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CanUseTractor
-# 1391 "data/maps/PinestampAllotments/scripts.pory"
+# 1262 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_Plot_11
 PinestampAllotments_EventScript_Plot_10:
-# 1395 "data/maps/PinestampAllotments/scripts.pory"
+# 1266 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_HarvestPlot
-# 1396 "data/maps/PinestampAllotments/scripts.pory"
+# 1267 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_SUCCESS
-# 1397 "data/maps/PinestampAllotments/scripts.pory"
+# 1268 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8006, VAR_RESULT
-# 1398 "data/maps/PinestampAllotments/scripts.pory"
+# 1269 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8007, TRUE
 	goto_if_eq PinestampAllotments_EventScript_Plot_14
-# 1400 "data/maps/PinestampAllotments/scripts.pory"
+# 1271 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8006, TRUE
 	goto_if_eq PinestampAllotments_EventScript_Plot_15
-# 1403 "data/maps/PinestampAllotments/scripts.pory"
+# 1274 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Plot_Text_6
 PinestampAllotments_EventScript_Plot_13:
-# 1405 "data/maps/PinestampAllotments/scripts.pory"
+# 1276 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8005, TRUE
 	goto_if_eq PinestampAllotments_EventScript_Plot_20
 PinestampAllotments_EventScript_Plot_19:
-# 1408 "data/maps/PinestampAllotments/scripts.pory"
+# 1279 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Extras
 	goto PinestampAllotments_EventScript_Plot_1
 
 PinestampAllotments_EventScript_Plot_11:
-# 1392 "data/maps/PinestampAllotments/scripts.pory"
+# 1263 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Plot_Text_3, MSGBOX_YESNO
-# 1393 "data/maps/PinestampAllotments/scripts.pory"
+# 1264 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8007, VAR_RESULT
 	goto PinestampAllotments_EventScript_Plot_10
 
 PinestampAllotments_EventScript_Plot_14:
-# 1399 "data/maps/PinestampAllotments/scripts.pory"
+# 1270 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Plot_Text_4
 	goto PinestampAllotments_EventScript_Plot_13
 
 PinestampAllotments_EventScript_Plot_15:
-# 1401 "data/maps/PinestampAllotments/scripts.pory"
+# 1272 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Plot_Text_5
 	goto PinestampAllotments_EventScript_Plot_13
 
 PinestampAllotments_EventScript_Plot_20:
-# 1406 "data/maps/PinestampAllotments/scripts.pory"
+# 1277 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Plot_Text_7
 	goto PinestampAllotments_EventScript_Plot_19
 
 
 PinestampAllotments_EventScript_TimeLeft:
-# 1418 "data/maps/PinestampAllotments/scripts.pory"
+# 1289 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8005, 1
 	goto_if_le PinestampAllotments_EventScript_TimeLeft_2
-# 1421 "data/maps/PinestampAllotments/scripts.pory"
+# 1292 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_TimeLeft_Text_1
 PinestampAllotments_EventScript_TimeLeft_1:
-# 1423 "data/maps/PinestampAllotments/scripts.pory"
+# 1294 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetPlotMulch
-# 1424 "data/maps/PinestampAllotments/scripts.pory"
+# 1295 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_TimeLeft_6
 PinestampAllotments_EventScript_TimeLeft_5:
 	return
 
 PinestampAllotments_EventScript_TimeLeft_2:
-# 1419 "data/maps/PinestampAllotments/scripts.pory"
+# 1290 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_TimeLeft_Text_0
 	goto PinestampAllotments_EventScript_TimeLeft_1
 
 PinestampAllotments_EventScript_TimeLeft_6:
-# 1425 "data/maps/PinestampAllotments/scripts.pory"
+# 1296 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_TimeLeft_Text_2
 	goto PinestampAllotments_EventScript_TimeLeft_5
 
 
 PinestampAllotments_EventScript_OfferMulch:
-# 1432 "data/maps/PinestampAllotments/scripts.pory"
+# 1303 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckMulch
-# 1433 "data/maps/PinestampAllotments/scripts.pory"
+# 1304 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq PinestampAllotments_EventScript_OfferMulch_2
-# 1436 "data/maps/PinestampAllotments/scripts.pory"
+# 1307 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_OfferMulch_Text_0, MSGBOX_YESNO
-# 1437 "data/maps/PinestampAllotments/scripts.pory"
+# 1308 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq PinestampAllotments_EventScript_OfferMulch_5
-# 1440 "data/maps/PinestampAllotments/scripts.pory"
+# 1311 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_OfferMulch_Text_1
-# 1441 "data/maps/PinestampAllotments/scripts.pory"
+# 1312 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1442 "data/maps/PinestampAllotments/scripts.pory"
+# 1313 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushMulches
-# 1443 "data/maps/PinestampAllotments/scripts.pory"
+# 1314 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 1444 "data/maps/PinestampAllotments/scripts.pory"
+# 1315 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq PinestampAllotments_EventScript_OfferMulch_8
-# 1447 "data/maps/PinestampAllotments/scripts.pory"
+# 1318 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8006, VAR_RESULT
-# 1448 "data/maps/PinestampAllotments/scripts.pory"
+# 1319 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_SpreadMulch
 	return
 
@@ -3333,140 +3059,140 @@ PinestampAllotments_EventScript_OfferMulch_8:
 
 
 PinestampAllotments_EventScript_SpreadMulch:
-# 1454 "data/maps/PinestampAllotments/scripts.pory"
+# 1325 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_DescribeMulch
-# 1455 "data/maps/PinestampAllotments/scripts.pory"
+# 1326 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_SpreadMulch_2
-# 1458 "data/maps/PinestampAllotments/scripts.pory"
+# 1329 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SpreadMulch_Text_1, MSGBOX_YESNO
 PinestampAllotments_EventScript_SpreadMulch_1:
-# 1460 "data/maps/PinestampAllotments/scripts.pory"
+# 1331 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampAllotments_EventScript_SpreadMulch_6
 PinestampAllotments_EventScript_SpreadMulch_5:
 	return
 
 PinestampAllotments_EventScript_SpreadMulch_2:
-# 1456 "data/maps/PinestampAllotments/scripts.pory"
+# 1327 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SpreadMulch_Text_0, MSGBOX_YESNO
 	goto PinestampAllotments_EventScript_SpreadMulch_1
 
 PinestampAllotments_EventScript_SpreadMulch_6:
-# 1461 "data/maps/PinestampAllotments/scripts.pory"
+# 1332 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_MulchRow
-# 1462 "data/maps/PinestampAllotments/scripts.pory"
+# 1333 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_DIG
-# 1463 "data/maps/PinestampAllotments/scripts.pory"
+# 1334 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_DescribeMulch
-# 1464 "data/maps/PinestampAllotments/scripts.pory"
+# 1335 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_SpreadMulch_Text_2
 	goto PinestampAllotments_EventScript_SpreadMulch_5
 
 
 PinestampAllotments_EventScript_UseMulch::
-# 1471 "data/maps/PinestampAllotments/scripts.pory"
+# 1342 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 1472 "data/maps/PinestampAllotments/scripts.pory"
+# 1343 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckPlot
-# 1473 "data/maps/PinestampAllotments/scripts.pory"
+# 1344 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8006, VAR_ITEM_ID
-# 1474 "data/maps/PinestampAllotments/scripts.pory"
+# 1345 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_SpreadMulch
-# 1475 "data/maps/PinestampAllotments/scripts.pory"
+# 1346 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1476 "data/maps/PinestampAllotments/scripts.pory"
+# 1347 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 
 PinestampAllotments_EventScript_Extras:
-# 1482 "data/maps/PinestampAllotments/scripts.pory"
+# 1353 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetExtra
 PinestampAllotments_EventScript_Extras_2:
-# 1483 "data/maps/PinestampAllotments/scripts.pory"
+# 1354 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_EXTRA_NONE
 	goto_if_ne PinestampAllotments_EventScript_Extras_3
 	return
 
 PinestampAllotments_EventScript_Extras_3:
-# 1484 "data/maps/PinestampAllotments/scripts.pory"
+# 1355 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1485 "data/maps/PinestampAllotments/scripts.pory"
+# 1356 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_EXTRA_SAVED_SEEDS, PinestampAllotments_EventScript_Extras_7
-# 1487 "data/maps/PinestampAllotments/scripts.pory"
+# 1358 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_EXTRA_SEEDS, PinestampAllotments_EventScript_Extras_8
-# 1489 "data/maps/PinestampAllotments/scripts.pory"
+# 1360 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_EXTRA_CROP, PinestampAllotments_EventScript_Extras_9
-# 1491 "data/maps/PinestampAllotments/scripts.pory"
+# 1362 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_EXTRA_GROWS_AGAIN, PinestampAllotments_EventScript_Extras_10
 PinestampAllotments_EventScript_Extras_5:
-# 1494 "data/maps/PinestampAllotments/scripts.pory"
+# 1365 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetExtra
 	goto PinestampAllotments_EventScript_Extras_2
 
 PinestampAllotments_EventScript_Extras_7:
-# 1486 "data/maps/PinestampAllotments/scripts.pory"
+# 1357 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Extras_Text_0
 	goto PinestampAllotments_EventScript_Extras_5
 
 PinestampAllotments_EventScript_Extras_8:
-# 1488 "data/maps/PinestampAllotments/scripts.pory"
+# 1359 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Extras_Text_1
 	goto PinestampAllotments_EventScript_Extras_5
 
 PinestampAllotments_EventScript_Extras_9:
-# 1490 "data/maps/PinestampAllotments/scripts.pory"
+# 1361 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Extras_Text_2
 	goto PinestampAllotments_EventScript_Extras_5
 
 PinestampAllotments_EventScript_Extras_10:
-# 1492 "data/maps/PinestampAllotments/scripts.pory"
+# 1363 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Extras_Text_3
 	goto PinestampAllotments_EventScript_Extras_5
 
 
 PinestampAllotments_EventScript_Sow:
-# 1500 "data/maps/PinestampAllotments/scripts.pory"
+# 1371 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Sow_Text_0
-# 1501 "data/maps/PinestampAllotments/scripts.pory"
+# 1372 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1502 "data/maps/PinestampAllotments/scripts.pory"
+# 1373 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushSeeds
-# 1503 "data/maps/PinestampAllotments/scripts.pory"
+# 1374 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 1504 "data/maps/PinestampAllotments/scripts.pory"
+# 1375 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq PinestampAllotments_EventScript_Sow_2
-# 1507 "data/maps/PinestampAllotments/scripts.pory"
+# 1378 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8006, VAR_RESULT
-# 1508 "data/maps/PinestampAllotments/scripts.pory"
+# 1379 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8007, FALSE
-# 1509 "data/maps/PinestampAllotments/scripts.pory"
+# 1380 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CanUseTractor
-# 1510 "data/maps/PinestampAllotments/scripts.pory"
+# 1381 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_Sow_5
 PinestampAllotments_EventScript_Sow_4:
-# 1514 "data/maps/PinestampAllotments/scripts.pory"
+# 1385 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PlantPlot
-# 1515 "data/maps/PinestampAllotments/scripts.pory"
+# 1386 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_DIG
-# 1516 "data/maps/PinestampAllotments/scripts.pory"
+# 1387 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, 1
 	goto_if_gt PinestampAllotments_EventScript_Sow_8
-# 1519 "data/maps/PinestampAllotments/scripts.pory"
+# 1390 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Sow_Text_3
 PinestampAllotments_EventScript_Sow_7:
-# 1521 "data/maps/PinestampAllotments/scripts.pory"
+# 1392 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetCompost
-# 1522 "data/maps/PinestampAllotments/scripts.pory"
+# 1393 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne PinestampAllotments_EventScript_Sow_12
 PinestampAllotments_EventScript_Sow_11:
-# 1530 "data/maps/PinestampAllotments/scripts.pory"
+# 1401 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckPlot
-# 1531 "data/maps/PinestampAllotments/scripts.pory"
+# 1402 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_PLOT_DRY
 	goto_if_eq PinestampAllotments_EventScript_Sow_15
 PinestampAllotments_EventScript_Sow_14:
@@ -3476,36 +3202,36 @@ PinestampAllotments_EventScript_Sow_2:
 	return
 
 PinestampAllotments_EventScript_Sow_5:
-# 1511 "data/maps/PinestampAllotments/scripts.pory"
+# 1382 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Sow_Text_1, MSGBOX_YESNO
-# 1512 "data/maps/PinestampAllotments/scripts.pory"
+# 1383 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8007, VAR_RESULT
 	goto PinestampAllotments_EventScript_Sow_4
 
 PinestampAllotments_EventScript_Sow_8:
-# 1517 "data/maps/PinestampAllotments/scripts.pory"
+# 1388 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Sow_Text_2
 	goto PinestampAllotments_EventScript_Sow_7
 
 PinestampAllotments_EventScript_Sow_12:
-# 1523 "data/maps/PinestampAllotments/scripts.pory"
+# 1394 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Sow_Text_4, MSGBOX_YESNO
-# 1524 "data/maps/PinestampAllotments/scripts.pory"
+# 1395 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampAllotments_EventScript_Sow_17
 	goto PinestampAllotments_EventScript_Sow_11
 
 PinestampAllotments_EventScript_Sow_15:
-# 1532 "data/maps/PinestampAllotments/scripts.pory"
+# 1403 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_OfferWater
 	goto PinestampAllotments_EventScript_Sow_14
 
 PinestampAllotments_EventScript_Sow_17:
-# 1525 "data/maps/PinestampAllotments/scripts.pory"
+# 1396 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CompostPlot
-# 1526 "data/maps/PinestampAllotments/scripts.pory"
+# 1397 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_DIG
-# 1527 "data/maps/PinestampAllotments/scripts.pory"
+# 1398 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Sow_Text_5
 	goto PinestampAllotments_EventScript_Sow_11
 
@@ -3515,313 +3241,238 @@ PinestampAllotments_EventScript_OfferWater:
 # 0 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampAllotments_EventScript_OfferWater_2
-# 1542 "data/maps/PinestampAllotments/scripts.pory"
+# 1413 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8004, ALLOTMENT_UPGRADE_SHED
-# 1543 "data/maps/PinestampAllotments/scripts.pory"
+# 1414 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckUpgrade
-# 1544 "data/maps/PinestampAllotments/scripts.pory"
+# 1415 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_OfferWater_5
-# 1547 "data/maps/PinestampAllotments/scripts.pory"
+# 1418 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_OfferWater_Text_2, MSGBOX_YESNO
 PinestampAllotments_EventScript_OfferWater_4:
-# 1549 "data/maps/PinestampAllotments/scripts.pory"
+# 1420 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampAllotments_EventScript_OfferWater_9
 PinestampAllotments_EventScript_OfferWater_8:
 	return
 
 PinestampAllotments_EventScript_OfferWater_2:
-# 1539 "data/maps/PinestampAllotments/scripts.pory"
+# 1410 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_OfferWater_Text_0
 	return
 
 PinestampAllotments_EventScript_OfferWater_5:
-# 1545 "data/maps/PinestampAllotments/scripts.pory"
+# 1416 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_OfferWater_Text_1, MSGBOX_YESNO
 	goto PinestampAllotments_EventScript_OfferWater_4
 
 PinestampAllotments_EventScript_OfferWater_9:
-# 1550 "data/maps/PinestampAllotments/scripts.pory"
+# 1421 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Water
 	goto PinestampAllotments_EventScript_OfferWater_8
 
 
 PinestampAllotments_EventScript_Water:
-# 1556 "data/maps/PinestampAllotments/scripts.pory"
+# 1427 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1557 "data/maps/PinestampAllotments/scripts.pory"
+# 1428 "data/maps/PinestampAllotments/scripts.pory"
 	special DoWateringBerryTreeAnim
-# 1558 "data/maps/PinestampAllotments/scripts.pory"
+# 1429 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_WaterPlot
 	return
 
 
 PinestampAllotments_EventScript_UsePail::
-# 1564 "data/maps/PinestampAllotments/scripts.pory"
+# 1435 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 1565 "data/maps/PinestampAllotments/scripts.pory"
+# 1436 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckPlot
-# 1566 "data/maps/PinestampAllotments/scripts.pory"
+# 1437 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Water
-# 1567 "data/maps/PinestampAllotments/scripts.pory"
+# 1438 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 
 PinestampAllotments_EventScript_Store::
-# 1574 "data/maps/PinestampAllotments/scripts.pory"
+# 1445 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 1575 "data/maps/PinestampAllotments/scripts.pory"
+# 1446 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetState
-# 1576 "data/maps/PinestampAllotments/scripts.pory"
+# 1447 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
 	goto_if_ne PinestampAllotments_EventScript_Store_2
-# 1581 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_PushGoods
-# 1582 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, 0
-	goto_if_eq PinestampAllotments_EventScript_Store_5
-# 1585 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_Store_Text_2
-# 1586 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
-# 1587 "data/maps/PinestampAllotments/scripts.pory"
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 1588 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, MULTI_B_PRESSED
-	goto_if_ne PinestampAllotments_EventScript_Store_12
-PinestampAllotments_EventScript_Store_4:
-# 1593 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_PushSeedStore
-# 1594 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, FALSE
-	goto_if_eq PinestampAllotments_EventScript_Store_9
-# 1597 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_Store_Text_4
-# 1598 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
-# 1599 "data/maps/PinestampAllotments/scripts.pory"
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-PinestampAllotments_EventScript_Store_8:
-# 1601 "data/maps/PinestampAllotments/scripts.pory"
-	closemessage
-# 1602 "data/maps/PinestampAllotments/scripts.pory"
+# 1452 "data/maps/PinestampAllotments/scripts.pory"
+	setvar VAR_0x8004, ALLOTMENT_SCREEN_STORE
+# 1453 "data/maps/PinestampAllotments/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 1454 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_OpenScreen
+# 1455 "data/maps/PinestampAllotments/scripts.pory"
+	waitstate
+# 1456 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_Store_2:
-# 1577 "data/maps/PinestampAllotments/scripts.pory"
+# 1448 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Store_Text_0
-# 1578 "data/maps/PinestampAllotments/scripts.pory"
+# 1449 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
-PinestampAllotments_EventScript_Store_5:
-# 1583 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Store_Text_1
-	goto PinestampAllotments_EventScript_Store_4
-
-PinestampAllotments_EventScript_Store_9:
-# 1595 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Store_Text_3
-	goto PinestampAllotments_EventScript_Store_8
-
-PinestampAllotments_EventScript_Store_12:
-# 1589 "data/maps/PinestampAllotments/scripts.pory"
-	copyvar VAR_0x8005, VAR_RESULT
-# 1590 "data/maps/PinestampAllotments/scripts.pory"
-	call PinestampAllotments_EventScript_Pack
-	goto PinestampAllotments_EventScript_Store_4
-
-
-PinestampAllotments_EventScript_Pack:
-# 1608 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_CanPack
-# 1609 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, FALSE
-	goto_if_eq PinestampAllotments_EventScript_Pack_2
-# 1612 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_Pack_Text_0
-# 1613 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
-# 1614 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_PushPackAmounts
-# 1615 "data/maps/PinestampAllotments/scripts.pory"
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 1616 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, MULTI_B_PRESSED
-	goto_if_eq PinestampAllotments_EventScript_Pack_5
-# 1619 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_PackGoods
-# 1620 "data/maps/PinestampAllotments/scripts.pory"
-	compare VAR_RESULT, TRUE
-	goto_if_eq PinestampAllotments_EventScript_Pack_8
-# 1624 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Pack_Text_2
-PinestampAllotments_EventScript_Pack_7:
-	return
-
-PinestampAllotments_EventScript_Pack_2:
-	return
-
-PinestampAllotments_EventScript_Pack_5:
-	return
-
-PinestampAllotments_EventScript_Pack_8:
-# 1621 "data/maps/PinestampAllotments/scripts.pory"
-	playse SE_SUCCESS
-# 1622 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_Pack_Text_1
-	goto PinestampAllotments_EventScript_Pack_7
-
 
 PinestampAllotments_EventScript_Barn:
-# 1630 "data/maps/PinestampAllotments/scripts.pory"
+# 1461 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Barn_Text_0
-# 1631 "data/maps/PinestampAllotments/scripts.pory"
+# 1462 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1632 "data/maps/PinestampAllotments/scripts.pory"
+# 1463 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, PinestampAllotments_EventScript_Barn_Text_1, PinestampAllotments_EventScript_Barn_Text_2, PinestampAllotments_EventScript_Barn_Text_3
-# 1633 "data/maps/PinestampAllotments/scripts.pory"
+# 1464 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1634 "data/maps/PinestampAllotments/scripts.pory"
+# 1465 "data/maps/PinestampAllotments/scripts.pory"
 	case 0, PinestampAllotments_EventScript_Barn_3
-# 1636 "data/maps/PinestampAllotments/scripts.pory"
+# 1468 "data/maps/PinestampAllotments/scripts.pory"
 	case 1, PinestampAllotments_EventScript_Barn_4
 PinestampAllotments_EventScript_Barn_1:
 	return
 
 PinestampAllotments_EventScript_Barn_3:
-# 1635 "data/maps/PinestampAllotments/scripts.pory"
+# 1466 "data/maps/PinestampAllotments/scripts.pory"
+	closemessage
+# 1467 "data/maps/PinestampAllotments/scripts.pory"
 	goto PinestampAllotments_EventScript_Store
 	goto PinestampAllotments_EventScript_Barn_1
 
 PinestampAllotments_EventScript_Barn_4:
-# 1637 "data/maps/PinestampAllotments/scripts.pory"
+# 1469 "data/maps/PinestampAllotments/scripts.pory"
+	closemessage
+# 1470 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8006, ALLOTMENT_MAKER_MILL
-# 1638 "data/maps/PinestampAllotments/scripts.pory"
+# 1471 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_MakeThings
 	goto PinestampAllotments_EventScript_Barn_1
 
 
 PinestampAllotments_EventScript_Overgrown::
-# 1646 "data/maps/PinestampAllotments/scripts.pory"
+# 1479 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 1647 "data/maps/PinestampAllotments/scripts.pory"
+# 1480 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetLand
-# 1648 "data/maps/PinestampAllotments/scripts.pory"
+# 1481 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8004, VAR_RESULT
-# 1649 "data/maps/PinestampAllotments/scripts.pory"
+# 1482 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8004
-# 1650 "data/maps/PinestampAllotments/scripts.pory"
+# 1483 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_BRUSH, PinestampAllotments_EventScript_Overgrown_3
-# 1652 "data/maps/PinestampAllotments/scripts.pory"
+# 1485 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_YARD, PinestampAllotments_EventScript_Overgrown_4
-# 1654 "data/maps/PinestampAllotments/scripts.pory"
+# 1487 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_ROCKS, PinestampAllotments_EventScript_Overgrown_5
-# 1656 "data/maps/PinestampAllotments/scripts.pory"
+# 1489 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_TREES, PinestampAllotments_EventScript_Overgrown_6
-# 1659 "data/maps/PinestampAllotments/scripts.pory"
+# 1492 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Rockfall
-# 1660 "data/maps/PinestampAllotments/scripts.pory"
+# 1493 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1661 "data/maps/PinestampAllotments/scripts.pory"
+# 1494 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_Overgrown_1:
-# 1664 "data/maps/PinestampAllotments/scripts.pory"
+# 1497 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetState
-# 1665 "data/maps/PinestampAllotments/scripts.pory"
+# 1498 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
 	goto_if_ne PinestampAllotments_EventScript_Overgrown_9
-# 1669 "data/maps/PinestampAllotments/scripts.pory"
+# 1502 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_FindHelper
-# 1670 "data/maps/PinestampAllotments/scripts.pory"
+# 1503 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1671 "data/maps/PinestampAllotments/scripts.pory"
+# 1504 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_HELPER_READY, PinestampAllotments_EventScript_Overgrown_13
-# 1676 "data/maps/PinestampAllotments/scripts.pory"
+# 1509 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_HELPER_TOO_LOW, PinestampAllotments_EventScript_Overgrown_14
 PinestampAllotments_EventScript_Overgrown_11:
-# 1679 "data/maps/PinestampAllotments/scripts.pory"
+# 1512 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1680 "data/maps/PinestampAllotments/scripts.pory"
+# 1513 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_Overgrown_3:
-# 1651 "data/maps/PinestampAllotments/scripts.pory"
+# 1484 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Overgrown_Text_0
 	goto PinestampAllotments_EventScript_Overgrown_1
 
 PinestampAllotments_EventScript_Overgrown_4:
-# 1653 "data/maps/PinestampAllotments/scripts.pory"
+# 1486 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Overgrown_Text_1
 	goto PinestampAllotments_EventScript_Overgrown_1
 
 PinestampAllotments_EventScript_Overgrown_5:
-# 1655 "data/maps/PinestampAllotments/scripts.pory"
+# 1488 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Overgrown_Text_2
 	goto PinestampAllotments_EventScript_Overgrown_1
 
 PinestampAllotments_EventScript_Overgrown_6:
-# 1657 "data/maps/PinestampAllotments/scripts.pory"
+# 1490 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Overgrown_Text_3
 	goto PinestampAllotments_EventScript_Overgrown_1
 
 PinestampAllotments_EventScript_Overgrown_9:
-# 1666 "data/maps/PinestampAllotments/scripts.pory"
+# 1499 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_Overgrown_13:
-# 1672 "data/maps/PinestampAllotments/scripts.pory"
+# 1505 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Overgrown_Text_4, MSGBOX_YESNO
-# 1673 "data/maps/PinestampAllotments/scripts.pory"
+# 1506 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampAllotments_EventScript_Overgrown_15
 	goto PinestampAllotments_EventScript_Overgrown_11
 
 PinestampAllotments_EventScript_Overgrown_14:
-# 1677 "data/maps/PinestampAllotments/scripts.pory"
+# 1510 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Overgrown_Text_5
 	goto PinestampAllotments_EventScript_Overgrown_11
 
 PinestampAllotments_EventScript_Overgrown_15:
-# 1674 "data/maps/PinestampAllotments/scripts.pory"
+# 1507 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_ClearLand
 	goto PinestampAllotments_EventScript_Overgrown_11
 
 
 PinestampAllotments_EventScript_Rockfall:
-# 1687 "data/maps/PinestampAllotments/scripts.pory"
+# 1520 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Rockfall_Text_0
-# 1688 "data/maps/PinestampAllotments/scripts.pory"
+# 1521 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetState
-# 1689 "data/maps/PinestampAllotments/scripts.pory"
+# 1522 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
 	goto_if_ne PinestampAllotments_EventScript_Rockfall_2
-# 1692 "data/maps/PinestampAllotments/scripts.pory"
+# 1525 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckNorthPath
-# 1693 "data/maps/PinestampAllotments/scripts.pory"
+# 1526 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_PATH_READY
 	goto_if_eq PinestampAllotments_EventScript_Rockfall_5
-# 1700 "data/maps/PinestampAllotments/scripts.pory"
+# 1533 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetFriendCount
-# 1701 "data/maps/PinestampAllotments/scripts.pory"
+# 1534 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_RESIDENT_COUNT
 	goto_if_eq PinestampAllotments_EventScript_Rockfall_8
-# 1705 "data/maps/PinestampAllotments/scripts.pory"
+# 1538 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Rockfall_Text_3
-# 1706 "data/maps/PinestampAllotments/scripts.pory"
+# 1539 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_ShowAllHearts
-# 1707 "data/maps/PinestampAllotments/scripts.pory"
+# 1540 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1708 "data/maps/PinestampAllotments/scripts.pory"
+# 1541 "data/maps/PinestampAllotments/scripts.pory"
 	waitbuttonpress
-# 1709 "data/maps/PinestampAllotments/scripts.pory"
+# 1542 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_HideHearts
 	return
 
@@ -3829,523 +3480,523 @@ PinestampAllotments_EventScript_Rockfall_2:
 	return
 
 PinestampAllotments_EventScript_Rockfall_5:
-# 1694 "data/maps/PinestampAllotments/scripts.pory"
+# 1527 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Rockfall_Text_1, MSGBOX_YESNO
-# 1695 "data/maps/PinestampAllotments/scripts.pory"
+# 1528 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampAllotments_EventScript_Rockfall_11
 PinestampAllotments_EventScript_Rockfall_10:
 	return
 
 PinestampAllotments_EventScript_Rockfall_8:
-# 1702 "data/maps/PinestampAllotments/scripts.pory"
+# 1535 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Rockfall_Text_2
 	return
 
 PinestampAllotments_EventScript_Rockfall_11:
-# 1696 "data/maps/PinestampAllotments/scripts.pory"
+# 1529 "data/maps/PinestampAllotments/scripts.pory"
 	goto PinestampAllotments_EventScript_GatherEverybody
 	goto PinestampAllotments_EventScript_Rockfall_10
 
 
 PinestampAllotments_EventScript_GatherEverybody:
-# 1715 "data/maps/PinestampAllotments/scripts.pory"
+# 1548 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1716 "data/maps/PinestampAllotments/scripts.pory"
+# 1549 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GatherEverybody
-# 1717 "data/maps/PinestampAllotments/scripts.pory"
+# 1550 "data/maps/PinestampAllotments/scripts.pory"
 	warp MAP_PINESTAMP_ALLOTMENTS, 25, 13
-# 1718 "data/maps/PinestampAllotments/scripts.pory"
+# 1551 "data/maps/PinestampAllotments/scripts.pory"
 	waitstate
-# 1719 "data/maps/PinestampAllotments/scripts.pory"
+# 1552 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 
-# 1723 "data/maps/PinestampAllotments/scripts.pory"
+# 1556 "data/maps/PinestampAllotments/scripts.pory"
 PinestampAllotments_Movement_FaceUp:
-# 1723 "data/maps/PinestampAllotments/scripts.pory"
+# 1556 "data/maps/PinestampAllotments/scripts.pory"
 	face_up
 	step_end
 
-# 1724 "data/maps/PinestampAllotments/scripts.pory"
+# 1557 "data/maps/PinestampAllotments/scripts.pory"
 PinestampAllotments_Movement_TurnToPlayer:
-# 1724 "data/maps/PinestampAllotments/scripts.pory"
+# 1557 "data/maps/PinestampAllotments/scripts.pory"
 	face_right
 	step_end
 
-# 1725 "data/maps/PinestampAllotments/scripts.pory"
+# 1558 "data/maps/PinestampAllotments/scripts.pory"
 PinestampAllotments_Movement_Heave:
-# 1726 "data/maps/PinestampAllotments/scripts.pory"
+# 1559 "data/maps/PinestampAllotments/scripts.pory"
 	walk_in_place_fast_up
-# 1726 "data/maps/PinestampAllotments/scripts.pory"
+# 1559 "data/maps/PinestampAllotments/scripts.pory"
 	walk_in_place_fast_up
-# 1727 "data/maps/PinestampAllotments/scripts.pory"
+# 1560 "data/maps/PinestampAllotments/scripts.pory"
 	delay_8
-# 1728 "data/maps/PinestampAllotments/scripts.pory"
+# 1561 "data/maps/PinestampAllotments/scripts.pory"
 	walk_in_place_faster_up
-# 1728 "data/maps/PinestampAllotments/scripts.pory"
+# 1561 "data/maps/PinestampAllotments/scripts.pory"
 	walk_in_place_faster_up
-# 1728 "data/maps/PinestampAllotments/scripts.pory"
+# 1561 "data/maps/PinestampAllotments/scripts.pory"
 	walk_in_place_faster_up
-# 1728 "data/maps/PinestampAllotments/scripts.pory"
+# 1561 "data/maps/PinestampAllotments/scripts.pory"
 	walk_in_place_faster_up
 	step_end
 
-# 1730 "data/maps/PinestampAllotments/scripts.pory"
+# 1563 "data/maps/PinestampAllotments/scripts.pory"
 PinestampAllotments_Movement_Cheer:
-# 1731 "data/maps/PinestampAllotments/scripts.pory"
+# 1564 "data/maps/PinestampAllotments/scripts.pory"
 	jump_in_place_up
-# 1732 "data/maps/PinestampAllotments/scripts.pory"
+# 1565 "data/maps/PinestampAllotments/scripts.pory"
 	delay_4
-# 1733 "data/maps/PinestampAllotments/scripts.pory"
+# 1566 "data/maps/PinestampAllotments/scripts.pory"
 	jump_in_place_up
 	step_end
 
 PinestampAllotments_EventScript_AllTogether::
-# 1737 "data/maps/PinestampAllotments/scripts.pory"
+# 1570 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 1738 "data/maps/PinestampAllotments/scripts.pory"
+# 1571 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_TEMP_2, 0
-# 1739 "data/maps/PinestampAllotments/scripts.pory"
+# 1572 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PLAYER, PinestampAllotments_Movement_FaceUp
-# 1740 "data/maps/PinestampAllotments/scripts.pory"
+# 1573 "data/maps/PinestampAllotments/scripts.pory"
 	waitmovement 0
-# 1741 "data/maps/PinestampAllotments/scripts.pory"
+# 1574 "data/maps/PinestampAllotments/scripts.pory"
 	delay 30
-# 1742 "data/maps/PinestampAllotments/scripts.pory"
+# 1575 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_SENG, PinestampAllotments_Movement_TurnToPlayer
-# 1743 "data/maps/PinestampAllotments/scripts.pory"
+# 1576 "data/maps/PinestampAllotments/scripts.pory"
 	waitmovement 0
-# 1744 "data/maps/PinestampAllotments/scripts.pory"
+# 1577 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_AllTogether_Text_0
-# 1745 "data/maps/PinestampAllotments/scripts.pory"
+# 1578 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1746 "data/maps/PinestampAllotments/scripts.pory"
+# 1579 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_SENG, PinestampAllotments_Movement_FaceUp
-# 1747 "data/maps/PinestampAllotments/scripts.pory"
+# 1580 "data/maps/PinestampAllotments/scripts.pory"
 	waitmovement 0
-# 1748 "data/maps/PinestampAllotments/scripts.pory"
+# 1581 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_AllTogether_Text_1
-# 1749 "data/maps/PinestampAllotments/scripts.pory"
+# 1582 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1750 "data/maps/PinestampAllotments/scripts.pory"
+# 1583 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PLAYER, PinestampAllotments_Movement_Heave
-# 1751 "data/maps/PinestampAllotments/scripts.pory"
+# 1584 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_SENG, PinestampAllotments_Movement_Heave
-# 1752 "data/maps/PinestampAllotments/scripts.pory"
+# 1585 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_BAKER, PinestampAllotments_Movement_Heave
-# 1753 "data/maps/PinestampAllotments/scripts.pory"
+# 1586 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_BEEKEEPER, PinestampAllotments_Movement_Heave
-# 1754 "data/maps/PinestampAllotments/scripts.pory"
+# 1587 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_COLLECTOR, PinestampAllotments_Movement_Heave
-# 1755 "data/maps/PinestampAllotments/scripts.pory"
+# 1588 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_FAMILY, PinestampAllotments_Movement_Heave
-# 1756 "data/maps/PinestampAllotments/scripts.pory"
+# 1589 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_CARVER, PinestampAllotments_Movement_Heave
-# 1757 "data/maps/PinestampAllotments/scripts.pory"
+# 1590 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_MILLER, PinestampAllotments_Movement_Heave
-# 1758 "data/maps/PinestampAllotments/scripts.pory"
+# 1591 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_MERCHANT, PinestampAllotments_Movement_Heave
-# 1759 "data/maps/PinestampAllotments/scripts.pory"
+# 1592 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8004, 1
-# 1760 "data/maps/PinestampAllotments/scripts.pory"
+# 1593 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8005, 1
-# 1761 "data/maps/PinestampAllotments/scripts.pory"
+# 1594 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8006, 8
-# 1762 "data/maps/PinestampAllotments/scripts.pory"
+# 1595 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8007, 5
-# 1763 "data/maps/PinestampAllotments/scripts.pory"
+# 1596 "data/maps/PinestampAllotments/scripts.pory"
 	special ShakeCamera
-# 1764 "data/maps/PinestampAllotments/scripts.pory"
+# 1597 "data/maps/PinestampAllotments/scripts.pory"
 	waitstate
-# 1765 "data/maps/PinestampAllotments/scripts.pory"
+# 1598 "data/maps/PinestampAllotments/scripts.pory"
 	waitmovement 0
-# 1766 "data/maps/PinestampAllotments/scripts.pory"
+# 1599 "data/maps/PinestampAllotments/scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 1767 "data/maps/PinestampAllotments/scripts.pory"
+# 1600 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_ROCK_THROW
-# 1768 "data/maps/PinestampAllotments/scripts.pory"
+# 1601 "data/maps/PinestampAllotments/scripts.pory"
 	delay 24
-# 1769 "data/maps/PinestampAllotments/scripts.pory"
+# 1602 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_STRENGTH
-# 1770 "data/maps/PinestampAllotments/scripts.pory"
+# 1603 "data/maps/PinestampAllotments/scripts.pory"
 	delay 24
-# 1771 "data/maps/PinestampAllotments/scripts.pory"
+# 1604 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_ROCK_THROW
-# 1772 "data/maps/PinestampAllotments/scripts.pory"
+# 1605 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8004, ALLOTMENT_LAND_ROCKFALL
-# 1773 "data/maps/PinestampAllotments/scripts.pory"
+# 1606 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_ClearLandHere
-# 1774 "data/maps/PinestampAllotments/scripts.pory"
+# 1607 "data/maps/PinestampAllotments/scripts.pory"
 	delay 30
-# 1775 "data/maps/PinestampAllotments/scripts.pory"
+# 1608 "data/maps/PinestampAllotments/scripts.pory"
 	fadescreen FADE_FROM_BLACK
-# 1776 "data/maps/PinestampAllotments/scripts.pory"
+# 1609 "data/maps/PinestampAllotments/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 1777 "data/maps/PinestampAllotments/scripts.pory"
+# 1610 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_BAKER, PinestampAllotments_Movement_Cheer
-# 1778 "data/maps/PinestampAllotments/scripts.pory"
+# 1611 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_COLLECTOR, PinestampAllotments_Movement_Cheer
-# 1779 "data/maps/PinestampAllotments/scripts.pory"
+# 1612 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_FAMILY, PinestampAllotments_Movement_Cheer
-# 1780 "data/maps/PinestampAllotments/scripts.pory"
+# 1613 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_MERCHANT, PinestampAllotments_Movement_Cheer
-# 1781 "data/maps/PinestampAllotments/scripts.pory"
+# 1614 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_AllTogether_Text_2
-# 1782 "data/maps/PinestampAllotments/scripts.pory"
+# 1615 "data/maps/PinestampAllotments/scripts.pory"
 	waitfanfare
-# 1783 "data/maps/PinestampAllotments/scripts.pory"
+# 1616 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1784 "data/maps/PinestampAllotments/scripts.pory"
+# 1617 "data/maps/PinestampAllotments/scripts.pory"
 	waitmovement 0
-# 1785 "data/maps/PinestampAllotments/scripts.pory"
+# 1618 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPING_SENG, PinestampAllotments_Movement_TurnToPlayer
-# 1786 "data/maps/PinestampAllotments/scripts.pory"
+# 1619 "data/maps/PinestampAllotments/scripts.pory"
 	waitmovement 0
-# 1787 "data/maps/PinestampAllotments/scripts.pory"
+# 1620 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_AllTogether_Text_3
-# 1788 "data/maps/PinestampAllotments/scripts.pory"
+# 1621 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_AllTogether_Text_4
-# 1789 "data/maps/PinestampAllotments/scripts.pory"
+# 1622 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_AllTogether_Text_5
-# 1790 "data/maps/PinestampAllotments/scripts.pory"
+# 1623 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1791 "data/maps/PinestampAllotments/scripts.pory"
+# 1624 "data/maps/PinestampAllotments/scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 1792 "data/maps/PinestampAllotments/scripts.pory"
+# 1625 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPING_SENG
-# 1793 "data/maps/PinestampAllotments/scripts.pory"
+# 1626 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPING_BAKER
-# 1794 "data/maps/PinestampAllotments/scripts.pory"
+# 1627 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPING_BEEKEEPER
-# 1795 "data/maps/PinestampAllotments/scripts.pory"
+# 1628 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPING_COLLECTOR
-# 1796 "data/maps/PinestampAllotments/scripts.pory"
+# 1629 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPING_FAMILY
-# 1797 "data/maps/PinestampAllotments/scripts.pory"
+# 1630 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPING_CARVER
-# 1798 "data/maps/PinestampAllotments/scripts.pory"
+# 1631 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPING_MILLER
-# 1799 "data/maps/PinestampAllotments/scripts.pory"
+# 1632 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPING_MERCHANT
-# 1800 "data/maps/PinestampAllotments/scripts.pory"
+# 1633 "data/maps/PinestampAllotments/scripts.pory"
 	delay 16
-# 1801 "data/maps/PinestampAllotments/scripts.pory"
+# 1634 "data/maps/PinestampAllotments/scripts.pory"
 	fadescreen FADE_FROM_BLACK
-# 1802 "data/maps/PinestampAllotments/scripts.pory"
+# 1635 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 
-# 1806 "data/maps/PinestampAllotments/scripts.pory"
+# 1639 "data/maps/PinestampAllotments/scripts.pory"
 PinestampAllotments_Movement_Helper:
-# 1807 "data/maps/PinestampAllotments/scripts.pory"
+# 1640 "data/maps/PinestampAllotments/scripts.pory"
 	delay_16
-# 1808 "data/maps/PinestampAllotments/scripts.pory"
+# 1641 "data/maps/PinestampAllotments/scripts.pory"
 	jump_in_place_down
-# 1809 "data/maps/PinestampAllotments/scripts.pory"
+# 1642 "data/maps/PinestampAllotments/scripts.pory"
 	delay_8
-# 1810 "data/maps/PinestampAllotments/scripts.pory"
+# 1643 "data/maps/PinestampAllotments/scripts.pory"
 	jump_in_place_down
-# 1811 "data/maps/PinestampAllotments/scripts.pory"
+# 1644 "data/maps/PinestampAllotments/scripts.pory"
 	delay_16
 	step_end
 
 PinestampAllotments_EventScript_ClearLand:
-# 1816 "data/maps/PinestampAllotments/scripts.pory"
+# 1649 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1817 "data/maps/PinestampAllotments/scripts.pory"
+# 1650 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PrepareHelper
-# 1818 "data/maps/PinestampAllotments/scripts.pory"
+# 1651 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x800A, VAR_RESULT
-# 1819 "data/maps/PinestampAllotments/scripts.pory"
+# 1652 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x800A, TRUE
 	goto_if_eq PinestampAllotments_EventScript_ClearLand_2
 PinestampAllotments_EventScript_ClearLand_1:
-# 1825 "data/maps/PinestampAllotments/scripts.pory"
+# 1658 "data/maps/PinestampAllotments/scripts.pory"
 	playmoncry VAR_0x8007, CRY_MODE_NORMAL
-# 1826 "data/maps/PinestampAllotments/scripts.pory"
+# 1659 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x800A, TRUE
 	goto_if_eq PinestampAllotments_EventScript_ClearLand_5
 PinestampAllotments_EventScript_ClearLand_4:
-# 1830 "data/maps/PinestampAllotments/scripts.pory"
+# 1663 "data/maps/PinestampAllotments/scripts.pory"
 	waitmoncry
-# 1831 "data/maps/PinestampAllotments/scripts.pory"
+# 1664 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8004
-# 1832 "data/maps/PinestampAllotments/scripts.pory"
+# 1665 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_BRUSH, PinestampAllotments_EventScript_ClearLand_9
-# 1833 "data/maps/PinestampAllotments/scripts.pory"
+# 1666 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_YARD, PinestampAllotments_EventScript_ClearLand_10
-# 1834 "data/maps/PinestampAllotments/scripts.pory"
+# 1667 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_ROCKS, PinestampAllotments_EventScript_ClearLand_11
-# 1835 "data/maps/PinestampAllotments/scripts.pory"
+# 1668 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_ClearLand_Text_3
 PinestampAllotments_EventScript_ClearLand_7:
-# 1837 "data/maps/PinestampAllotments/scripts.pory"
+# 1670 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1838 "data/maps/PinestampAllotments/scripts.pory"
+# 1671 "data/maps/PinestampAllotments/scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 1839 "data/maps/PinestampAllotments/scripts.pory"
+# 1672 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_ClearingSound
-# 1840 "data/maps/PinestampAllotments/scripts.pory"
+# 1673 "data/maps/PinestampAllotments/scripts.pory"
 	delay 24
-# 1841 "data/maps/PinestampAllotments/scripts.pory"
+# 1674 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_ClearingSound
-# 1842 "data/maps/PinestampAllotments/scripts.pory"
+# 1675 "data/maps/PinestampAllotments/scripts.pory"
 	delay 24
-# 1843 "data/maps/PinestampAllotments/scripts.pory"
+# 1676 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_ClearLandHere
-# 1844 "data/maps/PinestampAllotments/scripts.pory"
+# 1677 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x800A, TRUE
 	goto_if_eq PinestampAllotments_EventScript_ClearLand_14
 PinestampAllotments_EventScript_ClearLand_13:
-# 1847 "data/maps/PinestampAllotments/scripts.pory"
+# 1680 "data/maps/PinestampAllotments/scripts.pory"
 	fadescreen FADE_FROM_BLACK
-# 1848 "data/maps/PinestampAllotments/scripts.pory"
+# 1681 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8004
-# 1849 "data/maps/PinestampAllotments/scripts.pory"
+# 1682 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_BRUSH, PinestampAllotments_EventScript_ClearLand_18
-# 1851 "data/maps/PinestampAllotments/scripts.pory"
+# 1684 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_YARD, PinestampAllotments_EventScript_ClearLand_19
-# 1853 "data/maps/PinestampAllotments/scripts.pory"
+# 1686 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_ROCKS, PinestampAllotments_EventScript_ClearLand_20
-# 1856 "data/maps/PinestampAllotments/scripts.pory"
+# 1689 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_ClearLand_Text_7
 PinestampAllotments_EventScript_ClearLand_16:
 	return
 
 PinestampAllotments_EventScript_ClearLand_2:
-# 1820 "data/maps/PinestampAllotments/scripts.pory"
+# 1653 "data/maps/PinestampAllotments/scripts.pory"
 	clearflag FLAG_TEMP_12
-# 1821 "data/maps/PinestampAllotments/scripts.pory"
+# 1654 "data/maps/PinestampAllotments/scripts.pory"
 	setobjectxyperm LOCALID_PINESTAMP_HELPER, VAR_0x8008, VAR_0x8009
-# 1822 "data/maps/PinestampAllotments/scripts.pory"
+# 1655 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_BALL_OPEN
-# 1823 "data/maps/PinestampAllotments/scripts.pory"
+# 1656 "data/maps/PinestampAllotments/scripts.pory"
 	addobject LOCALID_PINESTAMP_HELPER
 	goto PinestampAllotments_EventScript_ClearLand_1
 
 PinestampAllotments_EventScript_ClearLand_5:
-# 1827 "data/maps/PinestampAllotments/scripts.pory"
+# 1660 "data/maps/PinestampAllotments/scripts.pory"
 	applymovement LOCALID_PINESTAMP_HELPER, PinestampAllotments_Movement_Helper
-# 1828 "data/maps/PinestampAllotments/scripts.pory"
+# 1661 "data/maps/PinestampAllotments/scripts.pory"
 	waitmovement LOCALID_PINESTAMP_HELPER
 	goto PinestampAllotments_EventScript_ClearLand_4
 
 PinestampAllotments_EventScript_ClearLand_9:
-# 1832 "data/maps/PinestampAllotments/scripts.pory"
+# 1665 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_ClearLand_Text_0
 	goto PinestampAllotments_EventScript_ClearLand_7
 
 PinestampAllotments_EventScript_ClearLand_10:
-# 1833 "data/maps/PinestampAllotments/scripts.pory"
+# 1666 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_ClearLand_Text_1
 	goto PinestampAllotments_EventScript_ClearLand_7
 
 PinestampAllotments_EventScript_ClearLand_11:
-# 1834 "data/maps/PinestampAllotments/scripts.pory"
+# 1667 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_ClearLand_Text_2
 	goto PinestampAllotments_EventScript_ClearLand_7
 
 PinestampAllotments_EventScript_ClearLand_14:
-# 1845 "data/maps/PinestampAllotments/scripts.pory"
+# 1678 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPER
 	goto PinestampAllotments_EventScript_ClearLand_13
 
 PinestampAllotments_EventScript_ClearLand_18:
-# 1850 "data/maps/PinestampAllotments/scripts.pory"
+# 1683 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_ClearLand_Text_4
 	goto PinestampAllotments_EventScript_ClearLand_16
 
 PinestampAllotments_EventScript_ClearLand_19:
-# 1852 "data/maps/PinestampAllotments/scripts.pory"
+# 1685 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_ClearLand_Text_5
 	goto PinestampAllotments_EventScript_ClearLand_16
 
 PinestampAllotments_EventScript_ClearLand_20:
-# 1854 "data/maps/PinestampAllotments/scripts.pory"
+# 1687 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_ClearLand_Text_6
 	goto PinestampAllotments_EventScript_ClearLand_16
 
 
 PinestampAllotments_EventScript_ClearingSound:
-# 1862 "data/maps/PinestampAllotments/scripts.pory"
+# 1695 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8004
-# 1863 "data/maps/PinestampAllotments/scripts.pory"
+# 1696 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_ROCKS, PinestampAllotments_EventScript_ClearingSound_3
-# 1864 "data/maps/PinestampAllotments/scripts.pory"
+# 1697 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_LAND_TREES, PinestampAllotments_EventScript_ClearingSound_4
-# 1865 "data/maps/PinestampAllotments/scripts.pory"
+# 1698 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_CUT
 PinestampAllotments_EventScript_ClearingSound_1:
 	return
 
 PinestampAllotments_EventScript_ClearingSound_3:
-# 1863 "data/maps/PinestampAllotments/scripts.pory"
+# 1696 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_STRENGTH
 	goto PinestampAllotments_EventScript_ClearingSound_1
 
 PinestampAllotments_EventScript_ClearingSound_4:
-# 1864 "data/maps/PinestampAllotments/scripts.pory"
+# 1697 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_VITAL_THROW2
 	goto PinestampAllotments_EventScript_ClearingSound_1
 
 
 PinestampAllotments_EventScript_Place::
-# 1873 "data/maps/PinestampAllotments/scripts.pory"
+# 1706 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 1874 "data/maps/PinestampAllotments/scripts.pory"
+# 1707 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetPlace
-# 1875 "data/maps/PinestampAllotments/scripts.pory"
+# 1708 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1876 "data/maps/PinestampAllotments/scripts.pory"
+# 1709 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_BED2_MARKER, PinestampAllotments_EventScript_Place_3
-# 1878 "data/maps/PinestampAllotments/scripts.pory"
+# 1711 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_BED3_MARKER, PinestampAllotments_EventScript_Place_4
-# 1880 "data/maps/PinestampAllotments/scripts.pory"
+# 1713 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_BARN_SPOT, PinestampAllotments_EventScript_Place_5
-# 1882 "data/maps/PinestampAllotments/scripts.pory"
+# 1715 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_GREENHOUSE_SPOT, PinestampAllotments_EventScript_Place_6
-# 1884 "data/maps/PinestampAllotments/scripts.pory"
+# 1717 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_SHED, PinestampAllotments_EventScript_Place_7
-# 1892 "data/maps/PinestampAllotments/scripts.pory"
+# 1725 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_COMPOST, PinestampAllotments_EventScript_Place_8
-# 1894 "data/maps/PinestampAllotments/scripts.pory"
+# 1727 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_BARN, PinestampAllotments_EventScript_Place_9
-# 1896 "data/maps/PinestampAllotments/scripts.pory"
+# 1729 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_GREENHOUSE, PinestampAllotments_EventScript_Place_10
-# 1898 "data/maps/PinestampAllotments/scripts.pory"
+# 1731 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_PUMP, PinestampAllotments_EventScript_Place_11
-# 1900 "data/maps/PinestampAllotments/scripts.pory"
+# 1733 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_SCARECROW, PinestampAllotments_EventScript_Place_12
-# 1902 "data/maps/PinestampAllotments/scripts.pory"
+# 1735 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_PLACE_TRACTOR, PinestampAllotments_EventScript_Place_13
-# 1905 "data/maps/PinestampAllotments/scripts.pory"
+# 1738 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_10
 PinestampAllotments_EventScript_Place_1:
-# 1907 "data/maps/PinestampAllotments/scripts.pory"
+# 1740 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1908 "data/maps/PinestampAllotments/scripts.pory"
+# 1741 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_Place_3:
-# 1877 "data/maps/PinestampAllotments/scripts.pory"
+# 1710 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_0
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_4:
-# 1879 "data/maps/PinestampAllotments/scripts.pory"
+# 1712 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_1
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_5:
-# 1881 "data/maps/PinestampAllotments/scripts.pory"
+# 1714 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_2
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_6:
-# 1883 "data/maps/PinestampAllotments/scripts.pory"
+# 1716 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_3
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_7:
-# 1885 "data/maps/PinestampAllotments/scripts.pory"
+# 1718 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8004, ALLOTMENT_UPGRADE_SHED
-# 1886 "data/maps/PinestampAllotments/scripts.pory"
+# 1719 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckUpgrade
-# 1887 "data/maps/PinestampAllotments/scripts.pory"
+# 1720 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_Place_15
-# 1890 "data/maps/PinestampAllotments/scripts.pory"
+# 1723 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_5
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_8:
-# 1893 "data/maps/PinestampAllotments/scripts.pory"
+# 1726 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Compost
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_9:
-# 1895 "data/maps/PinestampAllotments/scripts.pory"
+# 1728 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_Barn
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_10:
-# 1897 "data/maps/PinestampAllotments/scripts.pory"
+# 1730 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_6
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_11:
-# 1899 "data/maps/PinestampAllotments/scripts.pory"
+# 1732 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_7
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_12:
-# 1901 "data/maps/PinestampAllotments/scripts.pory"
+# 1734 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_8
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_13:
-# 1903 "data/maps/PinestampAllotments/scripts.pory"
+# 1736 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_9
 	goto PinestampAllotments_EventScript_Place_1
 
 PinestampAllotments_EventScript_Place_15:
-# 1888 "data/maps/PinestampAllotments/scripts.pory"
+# 1721 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_4
 	goto PinestampAllotments_EventScript_Place_1
 
 
 PinestampAllotments_EventScript_Tractor::
-# 1913 "data/maps/PinestampAllotments/scripts.pory"
+# 1746 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Place_Text_9, MSGBOX_SIGN
 	return
 
 
 PinestampAllotments_EventScript_Compost:
-# 1917 "data/maps/PinestampAllotments/scripts.pory"
+# 1750 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetCompost
-# 1918 "data/maps/PinestampAllotments/scripts.pory"
+# 1751 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Compost_Text_0
-# 1919 "data/maps/PinestampAllotments/scripts.pory"
+# 1752 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushGoodsToCompost
-# 1920 "data/maps/PinestampAllotments/scripts.pory"
+# 1753 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampAllotments_EventScript_Compost_2
-# 1924 "data/maps/PinestampAllotments/scripts.pory"
+# 1757 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Compost_Text_2
-# 1925 "data/maps/PinestampAllotments/scripts.pory"
+# 1758 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1926 "data/maps/PinestampAllotments/scripts.pory"
+# 1759 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 1927 "data/maps/PinestampAllotments/scripts.pory"
+# 1760 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq PinestampAllotments_EventScript_Compost_5
-# 1930 "data/maps/PinestampAllotments/scripts.pory"
+# 1763 "data/maps/PinestampAllotments/scripts.pory"
 	copyvar VAR_0x8005, VAR_RESULT
-# 1931 "data/maps/PinestampAllotments/scripts.pory"
+# 1764 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_PushCompostAmounts
-# 1932 "data/maps/PinestampAllotments/scripts.pory"
+# 1765 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 1933 "data/maps/PinestampAllotments/scripts.pory"
+# 1766 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq PinestampAllotments_EventScript_Compost_8
-# 1936 "data/maps/PinestampAllotments/scripts.pory"
+# 1769 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_TurnToCompost
-# 1937 "data/maps/PinestampAllotments/scripts.pory"
+# 1770 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_DIG
-# 1938 "data/maps/PinestampAllotments/scripts.pory"
+# 1771 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampAllotments_EventScript_Compost_11
-# 1941 "data/maps/PinestampAllotments/scripts.pory"
+# 1774 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Compost_Text_4
 PinestampAllotments_EventScript_Compost_10:
 	return
 
 PinestampAllotments_EventScript_Compost_2:
-# 1921 "data/maps/PinestampAllotments/scripts.pory"
+# 1754 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Compost_Text_1
 	return
 
@@ -4356,192 +4007,230 @@ PinestampAllotments_EventScript_Compost_8:
 	return
 
 PinestampAllotments_EventScript_Compost_11:
-# 1939 "data/maps/PinestampAllotments/scripts.pory"
+# 1772 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Compost_Text_3
 	goto PinestampAllotments_EventScript_Compost_10
 
 
 PinestampAllotments_EventScript_NeighboursPlot::
-# 1949 "data/maps/PinestampAllotments/scripts.pory"
+# 1782 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_NeighboursPlot_Text_0, MSGBOX_SIGN
 	return
 
 
 PinestampAllotments_EventScript_Board::
-# 1953 "data/maps/PinestampAllotments/scripts.pory"
+# 1786 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 1954 "data/maps/PinestampAllotments/scripts.pory"
+# 1787 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Board_Text_0
-# 1955 "data/maps/PinestampAllotments/scripts.pory"
+# 1788 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetTycoon
-# 1956 "data/maps/PinestampAllotments/scripts.pory"
+# 1789 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_ACT_SQUEEZE
 	goto_if_eq PinestampAllotments_EventScript_Board_2
-# 1956 "data/maps/PinestampAllotments/scripts.pory"
+# 1789 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_ACT_CO_OP
 	goto_if_eq PinestampAllotments_EventScript_Board_2
 PinestampAllotments_EventScript_Board_1:
-# 1959 "data/maps/PinestampAllotments/scripts.pory"
+# 1792 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetState
-# 1960 "data/maps/PinestampAllotments/scripts.pory"
+# 1793 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
 	goto_if_ne PinestampAllotments_EventScript_Board_7
-# 1966 "data/maps/PinestampAllotments/scripts.pory"
+# 1799 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Board_Text_2
-# 1967 "data/maps/PinestampAllotments/scripts.pory"
+# 1800 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1968 "data/maps/PinestampAllotments/scripts.pory"
+# 1801 "data/maps/PinestampAllotments/scripts.pory"
 	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, PinestampAllotments_EventScript_Board_Text_3, PinestampAllotments_EventScript_Board_Text_4, PinestampAllotments_EventScript_Board_Text_5, PinestampAllotments_EventScript_Barn_Text_3
-# 1969 "data/maps/PinestampAllotments/scripts.pory"
+# 1802 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1970 "data/maps/PinestampAllotments/scripts.pory"
+# 1803 "data/maps/PinestampAllotments/scripts.pory"
 	case 0, PinestampAllotments_EventScript_Board_11
-# 1972 "data/maps/PinestampAllotments/scripts.pory"
+# 1805 "data/maps/PinestampAllotments/scripts.pory"
 	case 1, PinestampAllotments_EventScript_Board_12
-# 1974 "data/maps/PinestampAllotments/scripts.pory"
+# 1807 "data/maps/PinestampAllotments/scripts.pory"
 	case 2, PinestampAllotments_EventScript_Board_13
 PinestampAllotments_EventScript_Board_9:
-# 1981 "data/maps/PinestampAllotments/scripts.pory"
+# 1814 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1982 "data/maps/PinestampAllotments/scripts.pory"
+# 1815 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_Board_2:
-# 1957 "data/maps/PinestampAllotments/scripts.pory"
+# 1790 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Board_Text_1
 	goto PinestampAllotments_EventScript_Board_1
 
 PinestampAllotments_EventScript_Board_7:
-# 1961 "data/maps/PinestampAllotments/scripts.pory"
+# 1794 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_BoardMarket
-# 1962 "data/maps/PinestampAllotments/scripts.pory"
+# 1795 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
-# 1963 "data/maps/PinestampAllotments/scripts.pory"
+# 1796 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_Board_11:
-# 1971 "data/maps/PinestampAllotments/scripts.pory"
+# 1804 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_BoardMarket
 	goto PinestampAllotments_EventScript_Board_9
 
 PinestampAllotments_EventScript_Board_12:
-# 1973 "data/maps/PinestampAllotments/scripts.pory"
+# 1806 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_BoardOrders
 	goto PinestampAllotments_EventScript_Board_9
 
 PinestampAllotments_EventScript_Board_13:
-# 1975 "data/maps/PinestampAllotments/scripts.pory"
+# 1808 "data/maps/PinestampAllotments/scripts.pory"
 	message PinestampAllotments_EventScript_Board_Text_6
-# 1976 "data/maps/PinestampAllotments/scripts.pory"
+# 1809 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_ShowAllHearts
-# 1977 "data/maps/PinestampAllotments/scripts.pory"
+# 1810 "data/maps/PinestampAllotments/scripts.pory"
 	waitmessage
-# 1978 "data/maps/PinestampAllotments/scripts.pory"
+# 1811 "data/maps/PinestampAllotments/scripts.pory"
 	waitbuttonpress
-# 1979 "data/maps/PinestampAllotments/scripts.pory"
+# 1812 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_HideHearts
 	goto PinestampAllotments_EventScript_Board_9
 
 
 PinestampAllotments_EventScript_BoardMarket:
-# 1987 "data/maps/PinestampAllotments/scripts.pory"
+# 1820 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_CheckFestival
+# 1821 "data/maps/PinestampAllotments/scripts.pory"
+	copyvar VAR_0x8006, VAR_RESULT
+# 1822 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetMarketNews
-# 1988 "data/maps/PinestampAllotments/scripts.pory"
+# 1823 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1989 "data/maps/PinestampAllotments/scripts.pory"
+# 1824 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_MARKET_TODAY, PinestampAllotments_EventScript_BoardMarket_3
-# 1991 "data/maps/PinestampAllotments/scripts.pory"
+# 1828 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_MARKET_TOMORROW, PinestampAllotments_EventScript_BoardMarket_4
-# 1994 "data/maps/PinestampAllotments/scripts.pory"
+# 1831 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardMarket_Text_2
 PinestampAllotments_EventScript_BoardMarket_1:
-# 1996 "data/maps/PinestampAllotments/scripts.pory"
+# 1833 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetMarketNews
-# 1997 "data/maps/PinestampAllotments/scripts.pory"
+# 1834 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardMarket_Text_3
+# 1835 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_CheckFestival
+# 1836 "data/maps/PinestampAllotments/scripts.pory"
+	switch VAR_RESULT
+# 1837 "data/maps/PinestampAllotments/scripts.pory"
+	case ALLOTMENT_FESTIVAL_TODAY, PinestampAllotments_EventScript_BoardMarket_8
+# 1839 "data/maps/PinestampAllotments/scripts.pory"
+	case ALLOTMENT_FESTIVAL_PLANNED, PinestampAllotments_EventScript_BoardMarket_9
+# 1841 "data/maps/PinestampAllotments/scripts.pory"
+	case ALLOTMENT_FESTIVAL_STAKES, PinestampAllotments_EventScript_BoardMarket_10
+PinestampAllotments_EventScript_BoardMarket_6:
 	return
 
 PinestampAllotments_EventScript_BoardMarket_3:
-# 1990 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_BoardMarket_Text_0
+# 1825 "data/maps/PinestampAllotments/scripts.pory"
+	compare VAR_0x8006, ALLOTMENT_FESTIVAL_TODAY
+	goto_if_ne PinestampAllotments_EventScript_BoardMarket_11
 	goto PinestampAllotments_EventScript_BoardMarket_1
 
 PinestampAllotments_EventScript_BoardMarket_4:
-# 1992 "data/maps/PinestampAllotments/scripts.pory"
+# 1829 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardMarket_Text_1
+	goto PinestampAllotments_EventScript_BoardMarket_1
+
+PinestampAllotments_EventScript_BoardMarket_8:
+# 1838 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_4
+	goto PinestampAllotments_EventScript_BoardMarket_6
+
+PinestampAllotments_EventScript_BoardMarket_9:
+# 1840 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_5
+	goto PinestampAllotments_EventScript_BoardMarket_6
+
+PinestampAllotments_EventScript_BoardMarket_10:
+# 1842 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_CountStakesToGo
+# 1843 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_6
+	goto PinestampAllotments_EventScript_BoardMarket_6
+
+PinestampAllotments_EventScript_BoardMarket_11:
+# 1826 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_0
 	goto PinestampAllotments_EventScript_BoardMarket_1
 
 
 PinestampAllotments_EventScript_BoardOrders:
-# 2002 "data/maps/PinestampAllotments/scripts.pory"
+# 1849 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8005, 0
-# 2003 "data/maps/PinestampAllotments/scripts.pory"
+# 1850 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8007, 0
 PinestampAllotments_EventScript_BoardOrders_2:
-# 2004 "data/maps/PinestampAllotments/scripts.pory"
+# 1851 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8005, ALLOTMENT_ORDER_COUNT
 	goto_if_lt PinestampAllotments_EventScript_BoardOrders_3
-# 2014 "data/maps/PinestampAllotments/scripts.pory"
+# 1861 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8007, 0
 	goto_if_eq PinestampAllotments_EventScript_BoardOrders_6
-# 2017 "data/maps/PinestampAllotments/scripts.pory"
+# 1864 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_3
 PinestampAllotments_EventScript_BoardOrders_5:
 	return
 
 PinestampAllotments_EventScript_BoardOrders_3:
-# 2005 "data/maps/PinestampAllotments/scripts.pory"
+# 1852 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetOrder
-# 2006 "data/maps/PinestampAllotments/scripts.pory"
+# 1853 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_BoardOrders_10
 PinestampAllotments_EventScript_BoardOrders_9:
-# 2012 "data/maps/PinestampAllotments/scripts.pory"
+# 1859 "data/maps/PinestampAllotments/scripts.pory"
 	addvar VAR_0x8005, 1
 	goto PinestampAllotments_EventScript_BoardOrders_2
 
 PinestampAllotments_EventScript_BoardOrders_6:
-# 2015 "data/maps/PinestampAllotments/scripts.pory"
+# 1862 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_2
 	goto PinestampAllotments_EventScript_BoardOrders_5
 
 PinestampAllotments_EventScript_BoardOrders_10:
-# 2007 "data/maps/PinestampAllotments/scripts.pory"
+# 1854 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_0
-# 2008 "data/maps/PinestampAllotments/scripts.pory"
+# 1855 "data/maps/PinestampAllotments/scripts.pory"
 	buffernumberstring STR_VAR_1, VAR_0x8006
-# 2009 "data/maps/PinestampAllotments/scripts.pory"
+# 1856 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_1
-# 2010 "data/maps/PinestampAllotments/scripts.pory"
+# 1857 "data/maps/PinestampAllotments/scripts.pory"
 	addvar VAR_0x8007, 1
 	goto PinestampAllotments_EventScript_BoardOrders_9
 
 
 PinestampAllotments_EventScript_Tools::
-# 2023 "data/maps/PinestampAllotments/scripts.pory"
+# 1870 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Tools_Text_0, MSGBOX_SIGN
 	return
 
 
 PinestampAllotments_EventScript_BedMarker::
-# 2027 "data/maps/PinestampAllotments/scripts.pory"
+# 1874 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 2028 "data/maps/PinestampAllotments/scripts.pory"
+# 1875 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetState
-# 2029 "data/maps/PinestampAllotments/scripts.pory"
+# 1876 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
 	goto_if_eq PinestampAllotments_EventScript_BedMarker_2
-# 2032 "data/maps/PinestampAllotments/scripts.pory"
+# 1879 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BedMarker_Text_1
 PinestampAllotments_EventScript_BedMarker_1:
-# 2034 "data/maps/PinestampAllotments/scripts.pory"
+# 1881 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_BedMarker_2:
-# 2030 "data/maps/PinestampAllotments/scripts.pory"
+# 1877 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BedMarker_Text_0
 	goto PinestampAllotments_EventScript_BedMarker_1
 
@@ -5070,8 +4759,8 @@ PinestampAllotments_EventScript_Gift_Text_6:
 
 PinestampAllotments_EventScript_Gift_Text_7:
 # 482 "data/maps/PinestampAllotments/scripts.pory"
-	.string "An aubergine! Flour, a hot pan and one\n"
-	.string "of these. That's my idea of dinner.$"
+	.string "An Eggant Berry! Flour, a hot pan and\n"
+	.string "one of these. That's my idea of dinner.$"
 
 PinestampAllotments_EventScript_Gift_Text_8:
 # 484 "data/maps/PinestampAllotments/scripts.pory"
@@ -5270,8 +4959,8 @@ PinestampAllotments_EventScript_PerkNews_Text_11:
 PinestampAllotments_EventScript_PerkNews_Text_12:
 # 595 "data/maps/PinestampAllotments/scripts.pory"
 	.string "All right, here's the good stuff.\n"
-	.string "Pumpkins, sweetcorn and aubergines!\l"
-	.string "That's every seed I have.\p"
+	.string "Pumpkins, sweetcorn and Eggant\l"
+	.string "Berries! That's every seed I have.\p"
 	.string "And when we swap, I'll put in half as\n"
 	.string "many again.$"
 
@@ -5731,211 +5420,74 @@ PinestampAllotments_EventScript_LeftBehind_Text_0:
 	.string "That tycoon dropped this on the green.\n"
 	.string "You'd better have it.$"
 
-PinestampAllotments_EventScript_MakeThings_Text_0:
-# 884 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1} ×{STR_VAR_2}:\n"
-	.string "finished!\p"
-	.string "It all went into the Bag.$"
-
-PinestampAllotments_EventScript_MakeThings_Text_1:
-# 886 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1} ×{STR_VAR_2}:\n"
-	.string "finished!\p"
-	.string "It all went into the farm store.$"
-
-PinestampAllotments_EventScript_MakeThings_Text_2:
-# 892 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1}: all done, but there's\n"
-	.string "no room for any more in the Bag.$"
-
-PinestampAllotments_EventScript_MakeThings_Text_3:
-# 894 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1}: all done, but there's\n"
-	.string "no room for any more in the farm store.$"
-
-PinestampAllotments_EventScript_MakeThings_Text_4:
-# 897 "data/maps/PinestampAllotments/scripts.pory"
-	.string "What would you like to make?\n"
-	.string "There's enough for this many of each.$"
-
-PinestampAllotments_EventScript_MakeThings_Text_5:
-# 905 "data/maps/PinestampAllotments/scripts.pory"
-	.string "Still being made:$"
-
-PinestampAllotments_EventScript_MakeOne_Text_0:
-# 926 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1}. For each one, you need:\n"
-	.string "{STR_VAR_2}.\p"
-	.string "There aren't enough in the Bag.$"
-
-PinestampAllotments_EventScript_MakeOne_Text_1:
-# 928 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1}. For each one, you need:\n"
-	.string "{STR_VAR_2}.\p"
-	.string "There isn't enough in the farm store.$"
-
-PinestampAllotments_EventScript_MakeOne_Text_2:
-# 932 "data/maps/PinestampAllotments/scripts.pory"
-	.string "You've got four things on the go\n"
-	.string "already. Something else has to finish\l"
-	.string "first.$"
-
-PinestampAllotments_EventScript_MakeOne_Text_3:
-# 937 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1}. Each one needs:\n"
-	.string "{STR_VAR_2}.\p"
-	.string "Which Berries will you use?$"
-
-PinestampAllotments_EventScript_MakeOne_Text_4:
-# 946 "data/maps/PinestampAllotments/scripts.pory"
-	.string "There aren't enough of those. It takes\n"
-	.string "five of one kind.$"
-
-PinestampAllotments_EventScript_MakeOne_Text_5:
-# 949 "data/maps/PinestampAllotments/scripts.pory"
-	.string "How many?$"
-
-PinestampAllotments_EventScript_MakeOne_Text_6:
-# 951 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1}. Each one needs:\n"
-	.string "{STR_VAR_2}.\p"
-	.string "How many?$"
-
-PinestampAllotments_EventScript_MakeOne_Text_7:
-# 961 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{PLAYER} got started. It'll be ready\n"
-	.string "in {STR_VAR_3}.$"
-
-PinestampAllotments_EventScript_Mix_Text_0:
-# 969 "data/maps/PinestampAllotments/scripts.pory"
-	.string "It takes at least two things from the\n"
-	.string "farm store to try anything.$"
-
-PinestampAllotments_EventScript_Mix_Text_1:
-# 972 "data/maps/PinestampAllotments/scripts.pory"
-	.string "Put two or three things together, and\n"
-	.string "see what they might make.\p"
-	.string "What's first?$"
-
-PinestampAllotments_EventScript_Mix_Text_2:
-# 981 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1}.\n"
-	.string "What else?$"
-
-PinestampAllotments_EventScript_Mix_Text_3:
-# 990 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1}…$"
-
-PinestampAllotments_EventScript_Mix_Text_4:
-# 996 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{PLAYER} came up with a recipe!\n"
-	.string "{STR_VAR_1}$"
-
-PinestampAllotments_EventScript_Mix_Text_5:
-# 1000 "data/maps/PinestampAllotments/scripts.pory"
-	.string "It'll need an oven or a stove. The\n"
-	.string "cottage has both!\p"
-	.string "Everything went back in the store.$"
-
-PinestampAllotments_EventScript_Mix_Text_6:
-# 1002 "data/maps/PinestampAllotments/scripts.pory"
-	.string "It'll need an oven or a stove. Any of the\n"
-	.string "stalls' kitchens would do.\p"
-	.string "Everything went back in the store.$"
-
-PinestampAllotments_EventScript_Mix_Text_7:
-# 1004 "data/maps/PinestampAllotments/scripts.pory"
-	.string "It'll need a kitchen, though. Uncle Seng\n"
-	.string "could have one put in, or somebody at\l"
-	.string "the market might share theirs with a\l"
-	.string "partner.\p"
-	.string "Everything went back in the store.$"
-
-PinestampAllotments_EventScript_Mix_Text_8:
-# 1007 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{STR_VAR_1}! But {PLAYER} knows\n"
-	.string "that one already.\p"
-	.string "Everything went back in the store.$"
-
-PinestampAllotments_EventScript_Mix_Text_9:
-# 1009 "data/maps/PinestampAllotments/scripts.pory"
-	.string "It's nearly something. They go\n"
-	.string "together, but the amounts aren't right.\p"
-	.string "Everything went back in the store.$"
-
-PinestampAllotments_EventScript_Mix_Text_10:
-# 1011 "data/maps/PinestampAllotments/scripts.pory"
-	.string "No. Those don't go together at all.\p"
-	.string "Everything went back in the store.$"
-
 PinestampAllotments_EventScript_StallNews_Text_0:
-# 1023 "data/maps/PinestampAllotments/scripts.pory"
+# 894 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Here's your share of the takings:\n"
 	.string "¥{STR_VAR_1}.\p"
 	.string "Don't spend it all on seeds!$"
 
 PinestampAllotments_EventScript_StallNews_Text_1:
-# 1029 "data/maps/PinestampAllotments/scripts.pory"
+# 900 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Right, sleeves up! Watch closely, I'll\n"
 	.string "only drop it once.$"
 
 PinestampAllotments_EventScript_StallNews_Text_2:
-# 1031 "data/maps/PinestampAllotments/scripts.pory"
+# 902 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Come round here, dear, and I'll show you\n"
 	.string "how it's done. Mind, it's hot.$"
 
 PinestampAllotments_EventScript_StallNews_Text_3:
-# 1033 "data/maps/PinestampAllotments/scripts.pory"
+# 904 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Grandmother said never to tell anybody.\n"
 	.string "But a partner isn't anybody!$"
 
 PinestampAllotments_EventScript_StallNews_Text_4:
-# 1035 "data/maps/PinestampAllotments/scripts.pory"
+# 906 "data/maps/PinestampAllotments/scripts.pory"
 	.string "People think I only sell vegetables. Let\n"
 	.string "me show you what to do with them.$"
 
 PinestampAllotments_EventScript_StallNews_Text_5:
-# 1041 "data/maps/PinestampAllotments/scripts.pory"
+# 912 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} learnt a recipe!\n"
 	.string "{STR_VAR_1}$"
 
 PinestampAllotments_EventScript_Stake_Text_0:
-# 1058 "data/maps/PinestampAllotments/scripts.pory"
+# 929 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A partner? You know, I could use one.\n"
 	.string "These ovens cost more than my house!$"
 
 PinestampAllotments_EventScript_Stake_Text_1:
-# 1060 "data/maps/PinestampAllotments/scripts.pory"
+# 931 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A partner, dear? What a lovely idea. I've\n"
 	.string "only got the one pair of hands.$"
 
 PinestampAllotments_EventScript_Stake_Text_2:
-# 1062 "data/maps/PinestampAllotments/scripts.pory"
+# 933 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A partner? Grandmother always said to\n"
 	.string "find one who grows things.$"
 
 PinestampAllotments_EventScript_Stake_Text_3:
-# 1064 "data/maps/PinestampAllotments/scripts.pory"
+# 935 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A partner? You do grow half of what's on\n"
 	.string "here already.$"
 
 PinestampAllotments_EventScript_Stake_Text_4:
-# 1066 "data/maps/PinestampAllotments/scripts.pory"
+# 937 "data/maps/PinestampAllotments/scripts.pory"
 	.string "It'd be ¥{STR_VAR_1}. You could use\n"
 	.string "my kitchen, and I'd teach you a recipe.\p"
 	.string "And I'd pay you a tenth more for\n"
 	.string "whatever you bring me.$"
 
 PinestampAllotments_EventScript_Stake_Text_5:
-# 1068 "data/maps/PinestampAllotments/scripts.pory"
+# 939 "data/maps/PinestampAllotments/scripts.pory"
 	.string "You'd get a tenth off your seeds, too.$"
 
 PinestampAllotments_EventScript_Stake_Text_6:
-# 1070 "data/maps/PinestampAllotments/scripts.pory"
+# 941 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Shall we shake on it?$"
 
 PinestampAllotments_EventScript_Stake_Text_7:
-# 1074 "data/maps/PinestampAllotments/scripts.pory"
+# 945 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Go halves on the whole bakery? It'd be\n"
 	.string "¥{STR_VAR_1}.\p"
 	.string "You'd get a share of the takings from\n"
@@ -5943,7 +5495,7 @@ PinestampAllotments_EventScript_Stake_Text_7:
 	.string "recipe. Nobody's ever had that one!$"
 
 PinestampAllotments_EventScript_Stake_Text_8:
-# 1076 "data/maps/PinestampAllotments/scripts.pory"
+# 947 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Half the stall, dear? It'd be\n"
 	.string "¥{STR_VAR_1}.\p"
 	.string "There'd be a share of the takings from\n"
@@ -5951,7 +5503,7 @@ PinestampAllotments_EventScript_Stake_Text_8:
 	.string "strawberry jam. The real one.$"
 
 PinestampAllotments_EventScript_Stake_Text_9:
-# 1078 "data/maps/PinestampAllotments/scripts.pory"
+# 949 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Half the cart? It'd be ¥{STR_VAR_1}.\p"
 	.string "You'd get a share of the takings from\n"
 	.string "every market. You can have the left\l"
@@ -5961,7 +5513,7 @@ PinestampAllotments_EventScript_Stake_Text_9:
 	.string "do.$"
 
 PinestampAllotments_EventScript_Stake_Text_10:
-# 1080 "data/maps/PinestampAllotments/scripts.pory"
+# 951 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Go halves on the stall? It'd be\n"
 	.string "¥{STR_VAR_1}.\p"
 	.string "You'd get a share of the takings from\n"
@@ -5971,476 +5523,444 @@ PinestampAllotments_EventScript_Stake_Text_10:
 	.string "course.$"
 
 PinestampAllotments_EventScript_Stake_Text_11:
-# 1082 "data/maps/PinestampAllotments/scripts.pory"
+# 953 "data/maps/PinestampAllotments/scripts.pory"
 	.string "What do you say?$"
 
 PinestampAllotments_EventScript_Stake_Text_12:
-# 1086 "data/maps/PinestampAllotments/scripts.pory"
+# 957 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Well, think it over. I'm not going\n"
 	.string "anywhere.$"
 
 PinestampAllotments_EventScript_Stake_Text_13:
-# 1092 "data/maps/PinestampAllotments/scripts.pory"
+# 963 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Ah. That's a bit more than you've got on\n"
 	.string "you. Another time!$"
 
 PinestampAllotments_EventScript_Stake_Text_14:
-# 1100 "data/maps/PinestampAllotments/scripts.pory"
+# 971 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} is a partner now!$"
 
 PinestampAllotments_EventScript_Stake_Text_15:
-# 1102 "data/maps/PinestampAllotments/scripts.pory"
+# 973 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} is a co-owner now!$"
 
 PinestampAllotments_EventScript_Grind_Text_0:
-# 1141 "data/maps/PinestampAllotments/scripts.pory"
+# 1012 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Bring me some wheat and I'll grind it\n"
 	.string "while you wait. It isn't worth starting\l"
 	.string "the stones for less than three.$"
 
 PinestampAllotments_EventScript_Grind_Text_1:
-# 1144 "data/maps/PinestampAllotments/scripts.pory"
+# 1015 "data/maps/PinestampAllotments/scripts.pory"
 	.string "I'll grind it while you wait, and keep a\n"
 	.string "little for my trouble. How much?$"
 
 PinestampAllotments_EventScript_Grind_Text_2:
-# 1152 "data/maps/PinestampAllotments/scripts.pory"
+# 1023 "data/maps/PinestampAllotments/scripts.pory"
 	.string "You've got nowhere to put that much\n"
 	.string "flour! Use some up first.$"
 
 PinestampAllotments_EventScript_Grind_Text_3:
-# 1156 "data/maps/PinestampAllotments/scripts.pory"
+# 1027 "data/maps/PinestampAllotments/scripts.pory"
 	.string "There! Fresh from the stones.\n"
 	.string "Flour: {STR_VAR_1}\p"
 	.string "The baker will want that, if you don't.$"
 
 PinestampAllotments_EventScript_Miller_Text_0:
-# 1165 "data/maps/PinestampAllotments/scripts.pory"
+# 1036 "data/maps/PinestampAllotments/scripts.pory"
 	.string "I run the mill, down the valley. I come up\n"
 	.string "for the wheat, when there is any.$"
 
 PinestampAllotments_EventScript_Miller_Text_1:
-# 1175 "data/maps/PinestampAllotments/scripts.pory"
+# 1046 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Don't mind the flour. It gets\n"
 	.string "everywhere. I've found it in my shoes.$"
 
 PinestampAllotments_EventScript_Miller_Text_2:
-# 1176 "data/maps/PinestampAllotments/scripts.pory"
+# 1047 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Straw, old Berries, all sorts. It goes on\n"
 	.string "my heap and comes out as compost. Care\l"
 	.string "to swap?$"
 
 PinestampAllotments_EventScript_Miller_Text_3:
-# 1177 "data/maps/PinestampAllotments/scripts.pory"
+# 1048 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Fresh bread's all very well. But fried\n"
-	.string "aubergine, now that's a meal.$"
+	.string "Eggant, now that's a meal.$"
 
 PinestampAllotments_EventScript_Miller_Text_4:
-# 1186 "data/maps/PinestampAllotments/scripts.pory"
+# 1057 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Mind how you go.$"
 
 PinestampAllotments_EventScript_SeedMerchant_Text_0:
-# 1196 "data/maps/PinestampAllotments/scripts.pory"
+# 1067 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Seeds, seeds, seeds! You look like\n"
 	.string "somebody who needs a garden. Have a\l"
 	.string "word with Uncle Seng.$"
 
 PinestampAllotments_EventScript_SeedMerchant_Text_1:
-# 1206 "data/maps/PinestampAllotments/scripts.pory"
+# 1077 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Every one of these is a whole plant,\n"
 	.string "folded up very small. Isn't that\l"
 	.string "something?$"
 
 PinestampAllotments_EventScript_SeedMerchant_Text_2:
-# 1207 "data/maps/PinestampAllotments/scripts.pory"
+# 1078 "data/maps/PinestampAllotments/scripts.pory"
 	.string "I've carried tomato seeds over three\n"
 	.string "mountains. I've hardly ever tasted a\l"
 	.string "tomato.$"
 
 PinestampAllotments_EventScript_SeedMerchant_Text_3:
-# 1208 "data/maps/PinestampAllotments/scripts.pory"
+# 1079 "data/maps/PinestampAllotments/scripts.pory"
 	.string "I buy as well as sell. It's only half what\n"
 	.string "the market pays, but I'm here every day.$"
 
 PinestampAllotments_EventScript_SeedMerchant_Text_4:
-# 1215 "data/maps/PinestampAllotments/scripts.pory"
+# 1086 "data/maps/PinestampAllotments/scripts.pory"
 	.string "They come in packets of six. Which would\n"
 	.string "you like?$"
 
 PinestampAllotments_EventScript_SeedMerchant_Text_5:
-# 1221 "data/maps/PinestampAllotments/scripts.pory"
+# 1092 "data/maps/PinestampAllotments/scripts.pory"
 	.string "There's nothing in your store to sell!\n"
 	.string "I'll take anything, for half what the\l"
 	.string "market pays.$"
 
 PinestampAllotments_EventScript_SeedMerchant_Text_6:
-# 1223 "data/maps/PinestampAllotments/scripts.pory"
+# 1094 "data/maps/PinestampAllotments/scripts.pory"
 	.string "I'll take anything off your hands, but I\n"
 	.string "only pay half what the market does.$"
 
 PinestampAllotments_EventScript_SeedMerchant_Text_7:
-# 1229 "data/maps/PinestampAllotments/scripts.pory"
+# 1100 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Happy planting!$"
 
 PinestampAllotments_EventScript_Combee_Text_0:
-# 1240 "data/maps/PinestampAllotments/scripts.pory"
+# 1111 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Combee: Bzzz! Bzz!$"
 
 PinestampAllotments_EventScript_Combee_Text_1:
-# 1247 "data/maps/PinestampAllotments/scripts.pory"
+# 1118 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Combee has brought some Honey!$"
 
 PinestampAllotments_EventScript_Combee_Text_2:
-# 1251 "data/maps/PinestampAllotments/scripts.pory"
+# 1122 "data/maps/PinestampAllotments/scripts.pory"
 	.string "It's busy with the berry trees. There'll\n"
 	.string "be more Honey tomorrow.$"
 
 PinestampAllotments_EventScript_SeedShop_Text_0:
-# 1271 "data/maps/PinestampAllotments/scripts.pory"
+# 1142 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Thank you! Anything else?$"
 
 PinestampAllotments_EventScript_SeedShop_Text_1:
-# 1273 "data/maps/PinestampAllotments/scripts.pory"
+# 1144 "data/maps/PinestampAllotments/scripts.pory"
 	.string "You're a bit short for those. Something\n"
 	.string "else?$"
 
 PinestampAllotments_EventScript_SeedShop_Text_2:
-# 1275 "data/maps/PinestampAllotments/scripts.pory"
+# 1146 "data/maps/PinestampAllotments/scripts.pory"
 	.string "You've got plenty of those already!\n"
 	.string "Something else?$"
 
 PinestampAllotments_EventScript_FurnitureShop_Text_0:
-# 1296 "data/maps/PinestampAllotments/scripts.pory"
+# 1167 "data/maps/PinestampAllotments/scripts.pory"
 	.string "It'll be in your catalogue at the\n"
 	.string "cottage. Anything else?$"
 
 PinestampAllotments_EventScript_FurnitureShop_Text_1:
-# 1298 "data/maps/PinestampAllotments/scripts.pory"
+# 1169 "data/maps/PinestampAllotments/scripts.pory"
 	.string "You're a bit short for that one.\n"
 	.string "Something else?$"
 
 PinestampAllotments_EventScript_FurnitureShop_Text_2:
-# 1300 "data/maps/PinestampAllotments/scripts.pory"
+# 1171 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Your catalogue hasn't got a page left\n"
 	.string "for one of those! Something else?$"
 
 PinestampAllotments_EventScript_SellGoods_Text_0:
-# 1315 "data/maps/PinestampAllotments/scripts.pory"
+# 1186 "data/maps/PinestampAllotments/scripts.pory"
 	.string "What are you selling?$"
 
 PinestampAllotments_EventScript_SellGoods_Text_1:
-# 1324 "data/maps/PinestampAllotments/scripts.pory"
+# 1195 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The whole lot? Are you sure?$"
 
 PinestampAllotments_EventScript_SellGoods_Text_2:
-# 1332 "data/maps/PinestampAllotments/scripts.pory"
+# 1203 "data/maps/PinestampAllotments/scripts.pory"
 	.string "That's ¥{STR_VAR_2}. Thank you!$"
 
 PinestampAllotments_EventScript_SellGoods_Text_3:
-# 1338 "data/maps/PinestampAllotments/scripts.pory"
+# 1209 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The Pinestamp Co-op has outsold Grand\n"
 	.string "Table!$"
 
 PinestampAllotments_EventScript_SellGoods_Text_4:
-# 1341 "data/maps/PinestampAllotments/scripts.pory"
+# 1212 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Across the lane, a certain tycoon has\n"
 	.string "stopped smiling.$"
 
 PinestampAllotments_EventScript_HowMany_Text_0:
-# 1355 "data/maps/PinestampAllotments/scripts.pory"
+# 1226 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Everybody's asking for {STR_VAR_2}\n"
 	.string "today! I'll pay extra. How many?$"
 
 PinestampAllotments_EventScript_HowMany_Text_1:
-# 1357 "data/maps/PinestampAllotments/scripts.pory"
+# 1228 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Every stall's full of {STR_VAR_2}\n"
 	.string "today, so I can't pay much. How many?$"
 
 PinestampAllotments_EventScript_HowMany_Text_2:
-# 1359 "data/maps/PinestampAllotments/scripts.pory"
+# 1230 "data/maps/PinestampAllotments/scripts.pory"
 	.string "I've had a lot of {STR_VAR_2} today,\n"
 	.string "so I can't pay as much now. How many?$"
 
 PinestampAllotments_EventScript_HowMany_Text_3:
-# 1361 "data/maps/PinestampAllotments/scripts.pory"
+# 1232 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Ah, {STR_VAR_2}! How many?$"
 
 PinestampAllotments_EventScript_Plot_Text_0:
-# 1376 "data/maps/PinestampAllotments/scripts.pory"
+# 1247 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Dark, crumbly soil, raked ready for\n"
 	.string "somebody.$"
 
 PinestampAllotments_EventScript_Plot_Text_1:
-# 1378 "data/maps/PinestampAllotments/scripts.pory"
+# 1249 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The soil's ready, but you don't have any\n"
 	.string "seeds.$"
 
 PinestampAllotments_EventScript_Plot_Text_2:
-# 1386 "data/maps/PinestampAllotments/scripts.pory"
+# 1257 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The soil's nice and damp.$"
 
 PinestampAllotments_EventScript_Plot_Text_3:
-# 1392 "data/maps/PinestampAllotments/scripts.pory"
+# 1263 "data/maps/PinestampAllotments/scripts.pory"
 	.string "There's more ready to pick. Harvest the\n"
 	.string "whole bed with the tractor?$"
 
 PinestampAllotments_EventScript_Plot_Text_4:
-# 1399 "data/maps/PinestampAllotments/scripts.pory"
+# 1270 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} harvested the whole bed,\n"
 	.string "{STR_VAR_1} things in all!\p"
 	.string "They all went into the farm store.$"
 
 PinestampAllotments_EventScript_Plot_Text_5:
-# 1401 "data/maps/PinestampAllotments/scripts.pory"
+# 1272 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} harvested {STR_VAR_2}\n"
 	.string "×{STR_VAR_1}, and some straw!\p"
 	.string "It all went into the farm store.$"
 
 PinestampAllotments_EventScript_Plot_Text_6:
-# 1403 "data/maps/PinestampAllotments/scripts.pory"
+# 1274 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} harvested {STR_VAR_2}\n"
 	.string "×{STR_VAR_1}!\p"
 	.string "It all went into the farm store.$"
 
 PinestampAllotments_EventScript_Plot_Text_7:
-# 1406 "data/maps/PinestampAllotments/scripts.pory"
+# 1277 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Something's been nibbling, though.\n"
 	.string "There's a bite missing.$"
 
 PinestampAllotments_EventScript_Plot_Text_8:
-# 1410 "data/maps/PinestampAllotments/scripts.pory"
+# 1281 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_1}, ready to pick. But\n"
 	.string "there's no room for any more in the farm\l"
 	.string "store.$"
 
 PinestampAllotments_EventScript_TimeLeft_Text_0:
-# 1419 "data/maps/PinestampAllotments/scripts.pory"
+# 1290 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_1}. Ready to pick within\n"
 	.string "the hour.$"
 
 PinestampAllotments_EventScript_TimeLeft_Text_1:
-# 1421 "data/maps/PinestampAllotments/scripts.pory"
+# 1292 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_1}. Ready to pick in about\n"
 	.string "{STR_VAR_3} hours.$"
 
 PinestampAllotments_EventScript_TimeLeft_Text_2:
-# 1425 "data/maps/PinestampAllotments/scripts.pory"
+# 1296 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The soil's covered in {STR_VAR_1}.$"
 
 PinestampAllotments_EventScript_OfferMulch_Text_0:
-# 1436 "data/maps/PinestampAllotments/scripts.pory"
+# 1307 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Spread some mulch along this row?$"
 
 PinestampAllotments_EventScript_OfferMulch_Text_1:
-# 1440 "data/maps/PinestampAllotments/scripts.pory"
+# 1311 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Which would you like to use?$"
 
 PinestampAllotments_EventScript_SpreadMulch_Text_0:
-# 1456 "data/maps/PinestampAllotments/scripts.pory"
+# 1327 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_2}\p"
 	.string "Spread a bag of {STR_VAR_1} along\n"
 	.string "the whole row?$"
 
 PinestampAllotments_EventScript_SpreadMulch_Text_1:
-# 1458 "data/maps/PinestampAllotments/scripts.pory"
+# 1329 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_2}\p"
 	.string "Patches still to cover: {STR_VAR_3}\n"
 	.string "of 6.\p"
 	.string "Use a bag of {STR_VAR_1}?$"
 
 PinestampAllotments_EventScript_SpreadMulch_Text_2:
-# 1464 "data/maps/PinestampAllotments/scripts.pory"
+# 1335 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} spread the {STR_VAR_1}.$"
 
 PinestampAllotments_EventScript_Extras_Text_0:
-# 1486 "data/maps/PinestampAllotments/scripts.pory"
+# 1357 "data/maps/PinestampAllotments/scripts.pory"
 	.string "There were good seeds to keep, too.\n"
 	.string "Seeds saved: {STR_VAR_1}$"
 
 PinestampAllotments_EventScript_Extras_Text_1:
-# 1488 "data/maps/PinestampAllotments/scripts.pory"
+# 1359 "data/maps/PinestampAllotments/scripts.pory"
 	.string "And something else had come up!\p"
 	.string "It left {STR_VAR_1} {STR_VAR_2}\n"
 	.string "seeds.$"
 
 PinestampAllotments_EventScript_Extras_Text_2:
-# 1490 "data/maps/PinestampAllotments/scripts.pory"
+# 1361 "data/maps/PinestampAllotments/scripts.pory"
 	.string "And something else had come up in among\n"
 	.string "them!\p"
 	.string "{PLAYER} found {STR_VAR_2}\n"
 	.string "×{STR_VAR_1}!$"
 
 PinestampAllotments_EventScript_Extras_Text_3:
-# 1492 "data/maps/PinestampAllotments/scripts.pory"
+# 1363 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The roots are still alive in the Gooey\n"
 	.string "Mulch. It's coming up again!$"
 
 PinestampAllotments_EventScript_Sow_Text_0:
-# 1500 "data/maps/PinestampAllotments/scripts.pory"
+# 1371 "data/maps/PinestampAllotments/scripts.pory"
 	.string "What would you like to sow here?$"
 
 PinestampAllotments_EventScript_Sow_Text_1:
-# 1511 "data/maps/PinestampAllotments/scripts.pory"
+# 1382 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Sow the whole bed with the tractor?$"
 
 PinestampAllotments_EventScript_Sow_Text_2:
-# 1517 "data/maps/PinestampAllotments/scripts.pory"
+# 1388 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} sowed {STR_VAR_2} in\n"
 	.string "{STR_VAR_1} patches.$"
 
 PinestampAllotments_EventScript_Sow_Text_3:
-# 1519 "data/maps/PinestampAllotments/scripts.pory"
+# 1390 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} sowed some {STR_VAR_2}.$"
 
 PinestampAllotments_EventScript_Sow_Text_4:
-# 1523 "data/maps/PinestampAllotments/scripts.pory"
+# 1394 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Dig in some compost?\n"
 	.string "You have: {STR_VAR_3}$"
 
 PinestampAllotments_EventScript_Sow_Text_5:
-# 1527 "data/maps/PinestampAllotments/scripts.pory"
+# 1398 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{PLAYER} dug in some compost.$"
 
 PinestampAllotments_EventScript_OfferWater_Text_0:
-# 1539 "data/maps/PinestampAllotments/scripts.pory"
+# 1410 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The soil's dry.$"
 
 PinestampAllotments_EventScript_OfferWater_Text_1:
-# 1545 "data/maps/PinestampAllotments/scripts.pory"
+# 1416 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The soil's dry. Water the whole row?$"
 
 PinestampAllotments_EventScript_OfferWater_Text_2:
-# 1547 "data/maps/PinestampAllotments/scripts.pory"
+# 1418 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The soil's dry. Water it with the Wailmer\n"
 	.string "Pail?$"
 
 PinestampAllotments_EventScript_Store_Text_0:
-# 1577 "data/maps/PinestampAllotments/scripts.pory"
+# 1448 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Sacks of seed, stacked up under a\n"
 	.string "sheet.$"
 
-PinestampAllotments_EventScript_Store_Text_1:
-# 1583 "data/maps/PinestampAllotments/scripts.pory"
-	.string "The farm store. There's nothing in it\n"
-	.string "yet.$"
-
-PinestampAllotments_EventScript_Store_Text_2:
-# 1585 "data/maps/PinestampAllotments/scripts.pory"
-	.string "The farm store.$"
-
-PinestampAllotments_EventScript_Store_Text_3:
-# 1595 "data/maps/PinestampAllotments/scripts.pory"
-	.string "You don't have any seeds.$"
-
-PinestampAllotments_EventScript_Store_Text_4:
-# 1597 "data/maps/PinestampAllotments/scripts.pory"
-	.string "Your seeds.$"
-
-PinestampAllotments_EventScript_Pack_Text_0:
-# 1612 "data/maps/PinestampAllotments/scripts.pory"
-	.string "Put some {STR_VAR_2} in the Bag?\n"
-	.string "They'll be for you and your Pokémon, not\l"
-	.string "for selling at the market.$"
-
-PinestampAllotments_EventScript_Pack_Text_1:
-# 1622 "data/maps/PinestampAllotments/scripts.pory"
-	.string "{PLAYER} put {STR_VAR_1}\n"
-	.string "×{STR_VAR_2} in the Bag.$"
-
-PinestampAllotments_EventScript_Pack_Text_2:
-# 1624 "data/maps/PinestampAllotments/scripts.pory"
-	.string "There isn't enough room in the Bag.$"
-
 PinestampAllotments_EventScript_Barn_Text_0:
-# 1630 "data/maps/PinestampAllotments/scripts.pory"
+# 1461 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The barn. It smells of hay and flour.$"
 
 PinestampAllotments_EventScript_Barn_Text_1:
-# 1632 "data/maps/PinestampAllotments/scripts.pory"
+# 1463 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Farm store$"
 
 PinestampAllotments_EventScript_Barn_Text_2:
-# 1632 "data/maps/PinestampAllotments/scripts.pory"
+# 1463 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Hand mill$"
 
 PinestampAllotments_EventScript_Barn_Text_3:
-# 1632 "data/maps/PinestampAllotments/scripts.pory"
+# 1463 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Nothing$"
 
 PinestampAllotments_EventScript_Overgrown_Text_0:
-# 1651 "data/maps/PinestampAllotments/scripts.pory"
+# 1484 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Knee-high grass and brambles. There\n"
 	.string "might be another bed under there.$"
 
 PinestampAllotments_EventScript_Overgrown_Text_1:
-# 1653 "data/maps/PinestampAllotments/scripts.pory"
+# 1486 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The brush is taller than you are. You\n"
 	.string "can just see the edge of a roof.$"
 
 PinestampAllotments_EventScript_Overgrown_Text_2:
-# 1655 "data/maps/PinestampAllotments/scripts.pory"
+# 1488 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Brambles, and rocks under the brambles.\n"
 	.string "It'd take somebody strong to clear\l"
 	.string "this.$"
 
 PinestampAllotments_EventScript_Overgrown_Text_3:
-# 1657 "data/maps/PinestampAllotments/scripts.pory"
+# 1490 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Old trees, grown right into each other.\n"
 	.string "Nobody's been through here in years.$"
 
 PinestampAllotments_EventScript_Overgrown_Text_4:
-# 1672 "data/maps/PinestampAllotments/scripts.pory"
+# 1505 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_1} looks ready to help. Ask\n"
 	.string "{STR_VAR_1} to clear it?$"
 
 PinestampAllotments_EventScript_Overgrown_Text_5:
-# 1677 "data/maps/PinestampAllotments/scripts.pory"
+# 1510 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_1} gives the biggest tree\n"
 	.string "a shove, but it won't budge.\p"
 	.string "It's at level {STR_VAR_2}. It might\n"
 	.string "manage at level 50.$"
 
 PinestampAllotments_EventScript_Rockfall_Text_0:
-# 1687 "data/maps/PinestampAllotments/scripts.pory"
+# 1520 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A rockfall. The path north is completely\n"
 	.string "blocked.$"
 
 PinestampAllotments_EventScript_Rockfall_Text_1:
-# 1694 "data/maps/PinestampAllotments/scripts.pory"
+# 1527 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Everybody in town has said they'd help\n"
 	.string "to shift it. Call them together?$"
 
 PinestampAllotments_EventScript_Rockfall_Text_2:
-# 1702 "data/maps/PinestampAllotments/scripts.pory"
+# 1535 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Everybody in town would help to shift\n"
 	.string "it. But there's nowhere for them to\l"
 	.string "stand until the brush on the road has\l"
 	.string "been cleared.$"
 
 PinestampAllotments_EventScript_Rockfall_Text_3:
-# 1705 "data/maps/PinestampAllotments/scripts.pory"
+# 1538 "data/maps/PinestampAllotments/scripts.pory"
 	.string "There's a list pinned to a post.\n"
 	.string "“Many hands needed! Four hearts each.”$"
 
 PinestampAllotments_EventScript_AllTogether_Text_0:
-# 1744 "data/maps/PinestampAllotments/scripts.pory"
+# 1577 "data/maps/PinestampAllotments/scripts.pory"
 	.string "SENG: Look at that. All eight of us!\p"
 	.string "I've known this town my whole life, and\n"
 	.string "I've never seen it turn out for anybody\l"
 	.string "like this.$"
 
 PinestampAllotments_EventScript_AllTogether_Text_1:
-# 1748 "data/maps/PinestampAllotments/scripts.pory"
+# 1581 "data/maps/PinestampAllotments/scripts.pory"
 	.string "SENG: Right! Find something to hold on\n"
 	.string "to.\p"
 	.string "All together now! One, two… HEAVE!$"
 
 PinestampAllotments_EventScript_AllTogether_Text_2:
-# 1781 "data/maps/PinestampAllotments/scripts.pory"
+# 1614 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The north path is open!$"
 
 PinestampAllotments_EventScript_AllTogether_Text_3:
-# 1787 "data/maps/PinestampAllotments/scripts.pory"
+# 1620 "data/maps/PinestampAllotments/scripts.pory"
 	.string "SENG: There were rice terraces at the\n"
 	.string "end of that, when I was a boy. Four of\l"
 	.string "them, right up to the spring.\p"
@@ -6448,7 +5968,7 @@ PinestampAllotments_EventScript_AllTogether_Text_3:
 	.string "year.$"
 
 PinestampAllotments_EventScript_AllTogether_Text_4:
-# 1788 "data/maps/PinestampAllotments/scripts.pory"
+# 1621 "data/maps/PinestampAllotments/scripts.pory"
 	.string "They'll be in a state by now. But the\n"
 	.string "water never stopped, and that's the\l"
 	.string "hard part done.\p"
@@ -6456,215 +5976,234 @@ PinestampAllotments_EventScript_AllTogether_Text_4:
 	.string "them.$"
 
 PinestampAllotments_EventScript_AllTogether_Text_5:
-# 1789 "data/maps/PinestampAllotments/scripts.pory"
+# 1622 "data/maps/PinestampAllotments/scripts.pory"
 	.string "And thank you, all of you! Back to work!$"
 
 PinestampAllotments_EventScript_ClearLand_Text_0:
-# 1832 "data/maps/PinestampAllotments/scripts.pory"
+# 1665 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_1} used Cut!$"
 
 PinestampAllotments_EventScript_ClearLand_Text_1:
-# 1833 "data/maps/PinestampAllotments/scripts.pory"
+# 1666 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_1} whirled into the brush,\n"
 	.string "blades first!$"
 
 PinestampAllotments_EventScript_ClearLand_Text_2:
-# 1834 "data/maps/PinestampAllotments/scripts.pory"
+# 1667 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_1} crushed the rocks\n"
 	.string "between its pincers!$"
 
 PinestampAllotments_EventScript_ClearLand_Text_3:
-# 1835 "data/maps/PinestampAllotments/scripts.pory"
+# 1668 "data/maps/PinestampAllotments/scripts.pory"
 	.string "{STR_VAR_1} took hold of the\n"
 	.string "biggest tree and pulled!$"
 
 PinestampAllotments_EventScript_ClearLand_Text_4:
-# 1850 "data/maps/PinestampAllotments/scripts.pory"
+# 1683 "data/maps/PinestampAllotments/scripts.pory"
 	.string "There was another bed under there!\p"
 	.string "And the road goes on, past the hedge\n"
 	.string "and round to the south.$"
 
 PinestampAllotments_EventScript_ClearLand_Text_5:
-# 1852 "data/maps/PinestampAllotments/scripts.pory"
+# 1685 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A yard, and a tool shed! There's plenty\n"
 	.string "of room to build here.$"
 
 PinestampAllotments_EventScript_ClearLand_Text_6:
-# 1854 "data/maps/PinestampAllotments/scripts.pory"
+# 1687 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A third bed! And the road carries on to\n"
 	.string "the west.$"
 
 PinestampAllotments_EventScript_ClearLand_Text_7:
-# 1856 "data/maps/PinestampAllotments/scripts.pory"
+# 1689 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A fourth bed, and a sunny corner that'd\n"
 	.string "suit a greenhouse.$"
 
 PinestampAllotments_EventScript_Place_Text_0:
-# 1877 "data/maps/PinestampAllotments/scripts.pory"
+# 1710 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Plot 2: {PLAYER}”$"
 
 PinestampAllotments_EventScript_Place_Text_1:
-# 1879 "data/maps/PinestampAllotments/scripts.pory"
+# 1712 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Plot 3: {PLAYER}”$"
 
 PinestampAllotments_EventScript_Place_Text_2:
-# 1881 "data/maps/PinestampAllotments/scripts.pory"
+# 1714 "data/maps/PinestampAllotments/scripts.pory"
 	.string "There's a lot of flat ground here.\n"
 	.string "Enough for a barn.\p"
 	.string "Uncle Seng might know somebody who\n"
 	.string "could build one.$"
 
 PinestampAllotments_EventScript_Place_Text_3:
-# 1883 "data/maps/PinestampAllotments/scripts.pory"
+# 1716 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The sunniest corner of the farm. A\n"
 	.string "greenhouse would do well here.$"
 
 PinestampAllotments_EventScript_Place_Text_4:
-# 1888 "data/maps/PinestampAllotments/scripts.pory"
+# 1721 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The tool shed. Everything's on its own\n"
 	.string "hook, and the hose is coiled up by the\l"
 	.string "door.$"
 
 PinestampAllotments_EventScript_Place_Text_5:
-# 1890 "data/maps/PinestampAllotments/scripts.pory"
+# 1723 "data/maps/PinestampAllotments/scripts.pory"
 	.string "An old tool shed. The roof leaks, and\n"
 	.string "the hose is full of holes.$"
 
 PinestampAllotments_EventScript_Place_Text_6:
-# 1897 "data/maps/PinestampAllotments/scripts.pory"
+# 1730 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Rows and rows of seedlings. It's lovely\n"
 	.string "and warm in there.$"
 
 PinestampAllotments_EventScript_Place_Text_7:
-# 1899 "data/maps/PinestampAllotments/scripts.pory"
+# 1732 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The pump that feeds the sprinklers. It\n"
 	.string "hums to itself.$"
 
 PinestampAllotments_EventScript_Place_Text_8:
-# 1901 "data/maps/PinestampAllotments/scripts.pory"
+# 1734 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A scarecrow in Uncle Seng's old hat. It's\n"
 	.string "doing a fine job.$"
 
 PinestampAllotments_EventScript_Place_Text_9:
-# 1903 "data/maps/PinestampAllotments/scripts.pory"
+# 1736 "data/maps/PinestampAllotments/scripts.pory"
 	.string "It's a tractor. It's very red.\p"
 	.string "Face a bed to sow or harvest all of it at\n"
 	.string "once.$"
 
 PinestampAllotments_EventScript_Place_Text_10:
-# 1905 "data/maps/PinestampAllotments/scripts.pory"
+# 1738 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Big rocks, all across the road. You can\n"
 	.string "hear Tauros somewhere beyond them.$"
 
 PinestampAllotments_EventScript_Compost_Text_0:
-# 1918 "data/maps/PinestampAllotments/scripts.pory"
+# 1751 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The compost bay.\n"
 	.string "Ready to dig in: {STR_VAR_3}$"
 
 PinestampAllotments_EventScript_Compost_Text_1:
-# 1921 "data/maps/PinestampAllotments/scripts.pory"
+# 1754 "data/maps/PinestampAllotments/scripts.pory"
 	.string "It takes two of something to make any\n"
 	.string "more, and there's nothing spare in the\l"
 	.string "store.$"
 
 PinestampAllotments_EventScript_Compost_Text_2:
-# 1924 "data/maps/PinestampAllotments/scripts.pory"
+# 1757 "data/maps/PinestampAllotments/scripts.pory"
 	.string "What would you like to put in? Every two\n"
 	.string "make enough for one patch.$"
 
 PinestampAllotments_EventScript_Compost_Text_3:
-# 1939 "data/maps/PinestampAllotments/scripts.pory"
+# 1772 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The bay's full to the top!$"
 
 PinestampAllotments_EventScript_Compost_Text_4:
-# 1941 "data/maps/PinestampAllotments/scripts.pory"
+# 1774 "data/maps/PinestampAllotments/scripts.pory"
 	.string "That's started to rot down nicely.\n"
 	.string "Compost made: {STR_VAR_1}$"
 
 PinestampAllotments_EventScript_NeighboursPlot_Text_0:
-# 1949 "data/maps/PinestampAllotments/scripts.pory"
+# 1782 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Cabbages and carrots, in very straight\n"
 	.string "rows.\n"
 	.string "Somebody takes this seriously.$"
 
 PinestampAllotments_EventScript_Board_Text_0:
-# 1954 "data/maps/PinestampAllotments/scripts.pory"
+# 1787 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Pinestamp Allotments\n"
 	.string "“Beds to let. Ask for Seng.”$"
 
 PinestampAllotments_EventScript_Board_Text_1:
-# 1957 "data/maps/PinestampAllotments/scripts.pory"
+# 1790 "data/maps/PinestampAllotments/scripts.pory"
 	.string "There's a smart new notice pinned over\n"
 	.string "the top.\p"
 	.string "“An offer has been received for this\n"
 	.string "land. All enquiries to Grand Table.”$"
 
 PinestampAllotments_EventScript_Board_Text_2:
-# 1966 "data/maps/PinestampAllotments/scripts.pory"
+# 1799 "data/maps/PinestampAllotments/scripts.pory"
 	.string "What would you like to read?$"
 
 PinestampAllotments_EventScript_Board_Text_3:
-# 1968 "data/maps/PinestampAllotments/scripts.pory"
+# 1801 "data/maps/PinestampAllotments/scripts.pory"
 	.string "The next market$"
 
 PinestampAllotments_EventScript_Board_Text_4:
-# 1968 "data/maps/PinestampAllotments/scripts.pory"
+# 1801 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Orders$"
 
 PinestampAllotments_EventScript_Board_Text_5:
-# 1968 "data/maps/PinestampAllotments/scripts.pory"
+# 1801 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Neighbours$"
 
 PinestampAllotments_EventScript_Board_Text_6:
-# 1975 "data/maps/PinestampAllotments/scripts.pory"
+# 1808 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Good neighbours, and how well\n"
 	.string "{PLAYER} knows them”$"
 
 PinestampAllotments_EventScript_BoardMarket_Text_0:
-# 1990 "data/maps/PinestampAllotments/scripts.pory"
+# 1826 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Market day today, until 8 PM!”$"
 
 PinestampAllotments_EventScript_BoardMarket_Text_1:
-# 1992 "data/maps/PinestampAllotments/scripts.pory"
+# 1829 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Market day tomorrow, from 6 AM!”$"
 
 PinestampAllotments_EventScript_BoardMarket_Text_2:
-# 1994 "data/maps/PinestampAllotments/scripts.pory"
+# 1831 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Next market: {STR_VAR_3},\n"
 	.string "6 AM to 8 PM.”$"
 
 PinestampAllotments_EventScript_BoardMarket_Text_3:
-# 1997 "data/maps/PinestampAllotments/scripts.pory"
+# 1834 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Wanted: {STR_VAR_1}\n"
 	.string "Too many: {STR_VAR_2}”$"
 
+PinestampAllotments_EventScript_BoardMarket_Text_4:
+# 1838 "data/maps/PinestampAllotments/scripts.pory"
+	.string "“THE HARVEST FESTIVAL!\n"
+	.string "On the green today, until midnight.”$"
+
+PinestampAllotments_EventScript_BoardMarket_Text_5:
+# 1840 "data/maps/PinestampAllotments/scripts.pory"
+	.string "“THE HARVEST FESTIVAL!\n"
+	.string "{STR_VAR_1}, on the green. Days to\l"
+	.string "go: {STR_VAR_2}”$"
+
+PinestampAllotments_EventScript_BoardMarket_Text_6:
+# 1843 "data/maps/PinestampAllotments/scripts.pory"
+	.string "“Shall we have a harvest festival\n"
+	.string "again? Not until {PLAYER} has a share\l"
+	.string "in every stall, says the Co-op.”\p"
+	.string "Somebody's added in pencil:\n"
+	.string "“{STR_VAR_1} to go!”$"
+
 PinestampAllotments_EventScript_BoardOrders_Text_0:
-# 2007 "data/maps/PinestampAllotments/scripts.pory"
+# 1854 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Wanted by {STR_VAR_3}:\n"
 	.string "{STR_VAR_1}, for {STR_VAR_2}.”$"
 
 PinestampAllotments_EventScript_BoardOrders_Text_1:
-# 2009 "data/maps/PinestampAllotments/scripts.pory"
+# 1856 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Pays ¥{STR_VAR_1}”$"
 
 PinestampAllotments_EventScript_BoardOrders_Text_2:
-# 2015 "data/maps/PinestampAllotments/scripts.pory"
+# 1862 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Nobody's ordered anything at the\n"
 	.string "moment.$"
 
 PinestampAllotments_EventScript_BoardOrders_Text_3:
-# 2017 "data/maps/PinestampAllotments/scripts.pory"
+# 1864 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Please deliver by hand!”$"
 
 PinestampAllotments_EventScript_Tools_Text_0:
-# 2023 "data/maps/PinestampAllotments/scripts.pory"
+# 1870 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A spade and a fork, worn smooth at the\n"
 	.string "handles.$"
 
 PinestampAllotments_EventScript_BedMarker_Text_0:
-# 2030 "data/maps/PinestampAllotments/scripts.pory"
+# 1877 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Plot 1: {PLAYER}”$"
 
 PinestampAllotments_EventScript_BedMarker_Text_1:
-# 2032 "data/maps/PinestampAllotments/scripts.pory"
+# 1879 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Plot 1: to let”$"

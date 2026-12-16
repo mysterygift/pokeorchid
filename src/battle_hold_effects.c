@@ -383,6 +383,16 @@ static enum ItemEffect TryBlunderPolicy(enum BattlerId battlerAtk)
     return effect;
 }
 
+static enum ItemEffect TryCureInfatuation(enum BattlerId battler)
+{
+    if (!gBattleMons[battler].volatiles.infatuation)
+        return ITEM_NO_EFFECT;
+
+    gBattleMons[battler].volatiles.infatuation = 0;
+    BattleScriptCall(BattleScript_InfatuationBerryCureRet);
+    return ITEM_EFFECT_OTHER;
+}
+
 static enum ItemEffect TryMentalHerb(enum BattlerId battler, ActivationTiming timing)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
@@ -1104,6 +1114,9 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_MENTAL_HERB:
         effect = TryMentalHerb(itemBattler, timing);
+        break;
+    case HOLD_EFFECT_CURE_INFATUATION:
+        effect = TryCureInfatuation(itemBattler);
         break;
     case HOLD_EFFECT_THROAT_SPRAY:
         effect = TryThroatSpray(itemBattler);

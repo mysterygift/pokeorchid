@@ -479,7 +479,7 @@ script(local) PinestampAllotments_EventScript_Gift {
             case ALLOTMENT_RESIDENT_BEEKEEPER:
                 msgbox(format("Pickles! Oh, you dear thing. These won't last the evening."))
             case ALLOTMENT_RESIDENT_MILLER:
-                msgbox(format("An aubergine! Flour, a hot pan and one of these. That's my idea of dinner."))
+                msgbox(format("An Eggant Berry! Flour, a hot pan and one of these. That's my idea of dinner."))
             default:
                 msgbox(format("Tomatoes! I sell the seeds all day long and never get to eat one. Thank you!"))
         }
@@ -592,7 +592,7 @@ script PinestampAllotments_EventScript_PerkNews {
             case ALLOTMENT_PERK_SEEDS:
                 msgbox(format("I don't show these to just anyone. Cabbages, strawberries and tomatoes! You can buy them from me any day now."))
             case ALLOTMENT_PERK_SEEDS_ALL:
-                msgbox(format("All right, here's the good stuff. Pumpkins, sweetcorn and aubergines! That's every seed I have.\pAnd when we swap, I'll put in half as many again."))
+                msgbox(format("All right, here's the good stuff. Pumpkins, sweetcorn and Eggant Berries! That's every seed I have.\pAnd when we swap, I'll put in half as many again."))
             case ALLOTMENT_PERK_SEEDS_CHEAP:
                 msgbox(format("Friends don't pay full price. Everything's a fifth off for you from now on."))
         }
@@ -874,142 +874,13 @@ script(local) PinestampAllotments_EventScript_LeftBehind {
 
 // ---- Making things ----
 
-// VAR_0x8006 = ALLOTMENT_MAKER_*: the work table, the hand mill or any stall's kitchen. They all share the same jobs
+// VAR_0x8006 = ALLOTMENT_MAKER_*: the work table, the hand mill or any stall's kitchen. They all share the same jobs, and everything
+// about them is on the screen (src/allotment_screens.c)
 script PinestampAllotments_EventScript_MakeThings {
-    // Whatever's finished, wherever it was made
-    callnative(Allotment_CollectJob)
-    while (var(VAR_RESULT) == ALLOTMENT_JOB_COLLECTED) {
-        playse(SE_SUCCESS)
-        if (var(VAR_0x8007) == TRUE) {
-            msgbox(format("{STR_VAR_1} ×{STR_VAR_2}: finished!\pIt all went into the Bag."))
-        } else {
-            msgbox(format("{STR_VAR_1} ×{STR_VAR_2}: finished!\pIt all went into the farm store."))
-        }
-        callnative(Allotment_CollectJob)
-    }
-    if (var(VAR_RESULT) == ALLOTMENT_JOB_NO_ROOM) {
-        if (var(VAR_0x8007) == TRUE) {
-            msgbox(format("{STR_VAR_1}: all done, but there's no room for any more in the Bag."))
-        } else {
-            msgbox(format("{STR_VAR_1}: all done, but there's no room for any more in the farm store."))
-        }
-    }
-    message(format("What would you like to make?\nThere's enough for this many of each."))
-    waitmessage
-    callnative(Allotment_PushRecipes)
-    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    switch (var(VAR_RESULT)) {
-        case MULTI_B_PRESSED:
-            closemessage
-        case ALLOTMENT_TABLE_JOBS:
-            message(format("Still being made:"))
-            waitmessage
-            callnative(Allotment_PushJobs)
-            dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-        case ALLOTMENT_TABLE_MIX:
-            call(PinestampAllotments_EventScript_Mix)
-        default:
-            copyvar(VAR_0x8005, VAR_RESULT)
-            call(PinestampAllotments_EventScript_MakeOne)
-    }
-    closemessage
-    return
-}
-
-// VAR_0x8005 = the recipe
-script(local) PinestampAllotments_EventScript_MakeOne {
-    callnative(Allotment_CheckRecipe)
-    switch (var(VAR_RESULT)) {
-        case ALLOTMENT_MAKE_MISSING:
-            callnative(Allotment_RecipeNeedsBerries)
-            if (var(VAR_RESULT) == TRUE) {
-                msgbox(format("{STR_VAR_1}. For each one, you need: {STR_VAR_2}.\pThere aren't enough in the Bag."))
-            } else {
-                msgbox(format("{STR_VAR_1}. For each one, you need: {STR_VAR_2}.\pThere isn't enough in the farm store."))
-            }
-            return
-        case ALLOTMENT_MAKE_BUSY:
-            msgbox(format("You've got four things on the go already. Something else has to finish first."))
-            return
-    }
-    callnative(Allotment_RecipeNeedsBerries)
-    if (var(VAR_RESULT) == TRUE) {
-        msgbox(format("{STR_VAR_1}. Each one needs: {STR_VAR_2}.\pWhich Berries will you use?"))
-        fadescreen(FADE_TO_BLACK)
-        closemessage
-        special(Bag_ChooseBerry) // waits by itself
-        if (var(VAR_ITEM_ID) == ITEM_NONE) {
-            return
-        }
-        callnative(Allotment_ChooseBerry)
-        if (var(VAR_RESULT) == 0) {
-            msgbox(format("There aren't enough of those. It takes five of one kind."))
-            return
-        }
-        message(format("How many?"))
-    } else {
-        message(format("{STR_VAR_1}. Each one needs: {STR_VAR_2}.\pHow many?"))
-    }
-    waitmessage
-    callnative(Allotment_PushJobAmounts)
-    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
-        return
-    }
-    callnative(Allotment_MakeGoods)
-    playse(SE_SUCCESS)
-    msgbox(format("{PLAYER} got started. It'll be ready in {STR_VAR_3}."))
-    return
-}
-
-// Two or three things from the store. They all go back, whatever happens
-script(local) PinestampAllotments_EventScript_Mix {
-    callnative(Allotment_StartMix)
-    if (var(VAR_RESULT) == FALSE) {
-        msgbox(format("It takes at least two things from the farm store to try anything."))
-        return
-    }
-    message(format("Put two or three things together, and see what they might make.\pWhat's first?"))
-    waitmessage
-    callnative(Allotment_PushMix)
-    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
-        return
-    }
-    callnative(Allotment_AddToMix)
-    while (var(VAR_RESULT) == TRUE) {
-        message(format("{STR_VAR_1}.\nWhat else?"))
-        waitmessage
-        callnative(Allotment_PushMix)
-        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-        if (var(VAR_RESULT) == MULTI_B_PRESSED) {
-            return
-        }
-        callnative(Allotment_AddToMix)
-    }
-    msgbox(format("{STR_VAR_1}…"))
-    callnative(Allotment_Mix)
-    switch (var(VAR_RESULT)) {
-        case ALLOTMENT_MIX_LEARNT:
-            closemessage
-            playfanfare(MUS_OBTAIN_TMHM)
-            message(format("{PLAYER} came up with a recipe!\n{STR_VAR_1}"))
-            waitfanfare
-            waitmessage
-            if (var(VAR_0x8007) == ALLOTMENT_MIX_AT_HOME) {
-                msgbox(format("It'll need an oven or a stove. The cottage has both!\pEverything went back in the store."))
-            } elif (var(VAR_0x8007) == ALLOTMENT_MIX_AT_A_STALL) {
-                msgbox(format("It'll need an oven or a stove. Any of the stalls' kitchens would do.\pEverything went back in the store."))
-            } else {
-                msgbox(format("It'll need a kitchen, though. Uncle Seng could have one put in, or somebody at the market might share theirs with a partner.\pEverything went back in the store."))
-            }
-        case ALLOTMENT_MIX_KNOWN:
-            msgbox(format("{STR_VAR_1}! But {PLAYER} knows that one already.\pEverything went back in the store."))
-        case ALLOTMENT_MIX_CLOSE:
-            msgbox(format("It's nearly something. They go together, but the amounts aren't right.\pEverything went back in the store."))
-        default:
-            msgbox(format("No. Those don't go together at all.\pEverything went back in the store."))
-    }
+    setvar(VAR_0x8004, ALLOTMENT_SCREEN_MAKE)
+    fadescreen(FADE_TO_BLACK)
+    callnative(Allotment_OpenScreen)
+    waitstate
     return
 }
 
@@ -1174,7 +1045,7 @@ script PinestampAllotments_EventScript_Miller {
     switch (var(VAR_0x8009)) {
         case 0: message(format("Don't mind the flour. It gets everywhere. I've found it in my shoes."))
         case 1: message(format("Straw, old Berries, all sorts. It goes on my heap and comes out as compost. Care to swap?"))
-        default: message(format("Fresh bread's all very well. But fried aubergine, now that's a meal."))
+        default: message(format("Fresh bread's all very well. But fried Eggant, now that's a meal."))
     }
     call(PinestampAllotments_EventScript_Neighbour)
     switch (var(VAR_RESULT)) {
@@ -1578,52 +1449,12 @@ script PinestampAllotments_EventScript_Store {
         releaseall
         end
     }
-    callnative(Allotment_PushGoods)
-    if (var(VAR_RESULT) == 0) {
-        msgbox(format("The farm store. There's nothing in it yet."))
-    } else {
-        message(format("The farm store."))
-        waitmessage
-        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-        if (var(VAR_RESULT) != MULTI_B_PRESSED) {
-            copyvar(VAR_0x8005, VAR_RESULT)
-            call(PinestampAllotments_EventScript_Pack)
-        }
-    }
-    callnative(Allotment_PushSeedStore)
-    if (var(VAR_RESULT) == FALSE) {
-        msgbox(format("You don't have any seeds."))
-    } else {
-        message(format("Your seeds."))
-        waitmessage
-        dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    }
-    closemessage
+    setvar(VAR_0x8004, ALLOTMENT_SCREEN_STORE)
+    fadescreen(FADE_TO_BLACK)
+    callnative(Allotment_OpenScreen)
+    waitstate
     releaseall
     end
-}
-
-// VAR_0x8005 = a good from the store. Bread and jam can go in the Bag, and don't come back
-script(local) PinestampAllotments_EventScript_Pack {
-    callnative(Allotment_CanPack)
-    if (var(VAR_RESULT) == FALSE) {
-        return
-    }
-    message(format("Put some {STR_VAR_2} in the Bag? They'll be for you and your Pokémon, not for selling at the market."))
-    waitmessage
-    callnative(Allotment_PushPackAmounts)
-    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
-        return
-    }
-    callnative(Allotment_PackGoods)
-    if (var(VAR_RESULT) == TRUE) {
-        playse(SE_SUCCESS)
-        msgbox(format("{PLAYER} put {STR_VAR_1} ×{STR_VAR_2} in the Bag."))
-    } else {
-        msgbox(format("There isn't enough room in the Bag."))
-    }
-    return
 }
 
 script(local) PinestampAllotments_EventScript_Barn {
@@ -1632,8 +1463,10 @@ script(local) PinestampAllotments_EventScript_Barn {
     dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Farm store", "Hand mill", "Nothing")
     switch (var(VAR_RESULT)) {
         case 0:
+            closemessage
             goto(PinestampAllotments_EventScript_Store)
         case 1:
+            closemessage
             setvar(VAR_0x8006, ALLOTMENT_MAKER_MILL)
             call(PinestampAllotments_EventScript_MakeThings)
     }
@@ -1984,10 +1817,14 @@ script PinestampAllotments_EventScript_Board {
 }
 
 script(local) PinestampAllotments_EventScript_BoardMarket {
+    callnative(Allotment_CheckFestival)
+    copyvar(VAR_0x8006, VAR_RESULT)
     callnative(Allotment_GetMarketNews)
     switch (var(VAR_RESULT)) {
         case ALLOTMENT_MARKET_TODAY:
-            msgbox(format("“Market day today, until 8 PM!”"))
+            if (var(VAR_0x8006) != ALLOTMENT_FESTIVAL_TODAY) { // that goes on until midnight
+                msgbox(format("“Market day today, until 8 PM!”"))
+            }
         case ALLOTMENT_MARKET_TOMORROW:
             msgbox(format("“Market day tomorrow, from 6 AM!”"))
         default:
@@ -1995,6 +1832,16 @@ script(local) PinestampAllotments_EventScript_BoardMarket {
     }
     callnative(Allotment_GetMarketNews)
     msgbox(format("“Wanted: {STR_VAR_1}\nToo many: {STR_VAR_2}”"))
+    callnative(Allotment_CheckFestival)
+    switch (var(VAR_RESULT)) {
+        case ALLOTMENT_FESTIVAL_TODAY:
+            msgbox(format("“THE HARVEST FESTIVAL!\nOn the green today, until midnight.”"))
+        case ALLOTMENT_FESTIVAL_PLANNED:
+            msgbox(format("“THE HARVEST FESTIVAL!\n{STR_VAR_1}, on the green. Days to go: {STR_VAR_2}”"))
+        case ALLOTMENT_FESTIVAL_STAKES:
+            callnative(Allotment_CountStakesToGo)
+            msgbox(format("“Shall we have a harvest festival again? Not until {PLAYER} has a share in every stall, says the Co-op.”\pSomebody's added in pencil: “{STR_VAR_1} to go!”"))
+    }
     return
 }
 

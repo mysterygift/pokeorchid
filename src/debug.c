@@ -408,6 +408,8 @@ extern const u8 Debug_EventScript_AllotmentEmptyStore[];
 extern const u8 Debug_EventScript_AllotmentFillStore[];
 extern const u8 Debug_EventScript_AllotmentNextMarket[];
 extern const u8 Debug_EventScript_AllotmentTired[];
+extern const u8 Debug_EventScript_AllotmentPitch[];
+extern const u8 Debug_EventScript_AllotmentFestival[];
 extern const u8 Debug_EventScript_AllotmentClearLand[];
 extern const u8 Debug_EventScript_AllotmentOpenPath[];
 extern const u8 Debug_EventScript_AllotmentTerrace[];
@@ -795,6 +797,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Allotment: fill store"),    DebugAction_ExecuteScript, Debug_EventScript_AllotmentFillStore },
     { COMPOUND_STRING("Allotment: empty store"),   DebugAction_ExecuteScript, Debug_EventScript_AllotmentEmptyStore },
     { COMPOUND_STRING("Allotment: next market"),   DebugAction_ExecuteScript, Debug_EventScript_AllotmentNextMarket },
+    { COMPOUND_STRING("Allotment: own the pitch"), DebugAction_ExecuteScript, Debug_EventScript_AllotmentPitch },
+    { COMPOUND_STRING("Allotment: next festival"), DebugAction_ExecuteScript, Debug_EventScript_AllotmentFestival },
     { COMPOUND_STRING("Allotment: can sleep"),     DebugAction_ExecuteScript, Debug_EventScript_AllotmentTired },
     { COMPOUND_STRING("Allotment: clear land"),    DebugAction_ExecuteScript, Debug_EventScript_AllotmentClearLand },
     { COMPOUND_STRING("Allotment: open path"), DebugAction_ExecuteScript, Debug_EventScript_AllotmentOpenPath },

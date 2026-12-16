@@ -811,7 +811,7 @@ enum __attribute__((packed)) Item
     ITEM_TM97 = 678,
     ITEM_TM98 = 679,
     ITEM_TM99 = 680,
-    ITEM_TM100 = 681,
+    ITEM_EGGANT_BERRY = 681, // Pokemon Orchid: was TM100, which nothing used. A new id would need more of SaveBlock3
 
     ITEM_HM01 = 682,
     ITEM_HM02 = 683,
@@ -1058,7 +1058,7 @@ enum __attribute__((packed)) Item
     ITEM_KAYA_TOAST = 876,
     ITEM_GREEN_TEA = 877,
 
-    // From the Pinestamp allotments. These are the last two the save has room for (itemFlags in SaveBlock3)
+    // From the Pinestamp allotments. These are the last two new ids the save has room for (itemFlags in SaveBlock3). ITEM_EGGANT_BERRY took an old TM's
     ITEM_FARM_LOAF = 878,
     ITEM_FARM_JAM = 879,
 
