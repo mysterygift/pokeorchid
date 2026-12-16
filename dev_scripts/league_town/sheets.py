@@ -1,4 +1,4 @@
-"""usage: .venv/bin/python -B dev_scripts/league_town/sheets.py   -> mockups/1_building.png, 2_town.png"""
+"""usage: .venv/bin/python -B dev_scripts/league_town/sheets.py   [--round1]   -> mockups/1 to 4"""
 import os
 
 from PIL import Image, ImageDraw, ImageFont
@@ -85,6 +85,43 @@ def townsheet():
     im.save(os.path.join(OUT, "2_town.png"))
 
 
+def round2():
+    import hill
+    import palace as P
+    looks = (("ember", "1. Deep red-orange", "between the two"), ("hoenn", "2. Hoenn orange", "Ever Grande's oranges"), ("deep", "3. Deep red", "temple red"))
+    z, cw, ch = 2, (P.CW + 1) * 16, (P.CH + 2) * 16
+    im = Image.new("RGB", (3 * cw * z + 80, ch * z + 150), BG)
+    d = ImageDraw.Draw(im)
+    d.text((20, 14), "The palace, round 2: which roof?", fill=FG, font=font(30))
+    d.text((20, 50), "19 cells wide and 18 tall (round 1 was 11 and 10). The eaves reach 2 cells past the walls on each side.", fill=DIM, font=font(18))
+    for n, (k, name, say) in enumerate(looks):
+        g = Image.new("RGB", (cw, ch))
+        for y in range(P.CH + 2):
+            for x in range(P.CW + 1):
+                B.EG.render_meta(g, 1, x * 16, y * 16)
+        for p in P.palace(k):
+            i = P.image(p)
+            g.paste(i, (8, 0), i)
+        p = person()
+        g.paste(p, (9 * 16 + 8, 18 * 16 - 8), p)
+        x = 20 + n * (cw * z + 20)
+        d.text((x, 88), name + ": " + say, fill=(248, 216, 120), font=font(20))
+        im.paste(g.resize((cw * z, ch * z), 0), (x, 120))
+    im.save(os.path.join(OUT, "3_palace.png"))
+    t = hill.Map().render()
+    t = t.resize((t.width * 2, t.height * 2), 0)
+    half = 45 * 32
+    im = Image.new("RGB", (t.width * 2 + 60, t.height - half + 100), BG)
+    d = ImageDraw.Draw(im)
+    d.text((20, 14), "The way up: %d x %d cells. Left, the top half. Right, the bottom half and the town" % (hill.W, hill.H), fill=FG, font=font(30))
+    d.text((20, 52), "Three flights of stairs, two winding stretches through the woods, and the beige gate. The town itself doesn't move.", fill=DIM, font=font(18))
+    im.paste(t.crop((0, 0, t.width, half + 32 * 3)), (20, 84)), im.paste(t.crop((0, half, t.width, t.height)), (t.width + 40, 84))
+    im.save(os.path.join(OUT, "4_hill.png"))
+
+
 if __name__ == "__main__":
-    building()
-    townsheet()
+    import sys
+    if "--round1" in sys.argv:
+        building()
+        townsheet()
+    round2()
