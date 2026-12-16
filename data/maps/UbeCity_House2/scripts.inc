@@ -10,5 +10,5 @@ UbeCity_House2_EventScript_Npc1::
 
 UbeCity_House2_EventScript_Npc1_Text_0:
 # 4 "data/maps/UbeCity_House2/scripts.pory"
-	.string "People in Ube are tough. You have to be,\n"
-	.string "out here.$"
+	.string "People in Ube are tough, Outsider. You\n"
+	.string "have to be, out here.$"

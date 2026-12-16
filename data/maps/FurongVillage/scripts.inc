@@ -49,32 +49,171 @@ FurongVillage_EventScript_TiksiNpc3::
 	return
 
 
-FurongVillage_EventScript_TiksiGuardianGavaniPath::
-# 35 "data/maps/FurongVillage/scripts.pory"
-	msgbox FurongVillage_EventScript_TiksiGuardianGavaniPath_Text_0, MSGBOX_NPC
+FurongVillage_EventScript_Stern::
+# 38 "data/maps/FurongVillage/scripts.pory"
+	lock
+# 39 "data/maps/FurongVillage/scripts.pory"
+	faceplayer
+# 40 "data/maps/FurongVillage/scripts.pory"
+	msgbox FurongVillage_EventScript_Stern_Text_0, MSGBOX_YESNO
+# 41 "data/maps/FurongVillage/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq FurongVillage_EventScript_Stern_2
+# 46 "data/maps/FurongVillage/scripts.pory"
+	msgbox FurongVillage_EventScript_Stern_Text_2
+# 47 "data/maps/FurongVillage/scripts.pory"
+	closemessage
+# 48 "data/maps/FurongVillage/scripts.pory"
+	playse SE_SHIP
+# 49 "data/maps/FurongVillage/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 50 "data/maps/FurongVillage/scripts.pory"
+	delay 60
+# 51 "data/maps/FurongVillage/scripts.pory"
+	warpsilent MAP_WAVEBREAK_TOWN, 5, 29
+# 52 "data/maps/FurongVillage/scripts.pory"
+	waitstate
+# 53 "data/maps/FurongVillage/scripts.pory"
+	release
+	return
+
+FurongVillage_EventScript_Stern_2:
+# 42 "data/maps/FurongVillage/scripts.pory"
+	msgbox FurongVillage_EventScript_Stern_Text_1
+# 43 "data/maps/FurongVillage/scripts.pory"
+	release
+	end
+
+
+# 59 "data/maps/FurongVillage/scripts.pory"
+
+# 60 "data/maps/FurongVillage/scripts.pory"
+@ Called like Common_EventScript_PkmnCenterNurse (VAR_0x800B holds the nurse); only the greeting is Tiksi's own.
+# 61 "data/maps/FurongVillage/scripts.pory"
+Tiksi_EventScript_PkmnCenterNurse::
+# 62 "data/maps/FurongVillage/scripts.pory"
+	lock
+# 63 "data/maps/FurongVillage/scripts.pory"
+	faceplayer
+# 64 "data/maps/FurongVillage/scripts.pory"
+	setvar VAR_0x8004, 0
+# 65 "data/maps/FurongVillage/scripts.pory"
+	msgbox Tiksi_Text_NurseWelcome, MSGBOX_YESNO
+# 66 "data/maps/FurongVillage/scripts.pory"
+	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_HealPkmn
+# 67 "data/maps/FurongVillage/scripts.pory"
+	message Tiksi_Text_NurseGoodbye
+# 68 "data/maps/FurongVillage/scripts.pory"
+	return
+# 69 "data/maps/FurongVillage/scripts.pory"
+
+# 70 "data/maps/FurongVillage/scripts.pory"
+Tiksi_EventScript_MartClerk::
+# 71 "data/maps/FurongVillage/scripts.pory"
+	lock
+# 72 "data/maps/FurongVillage/scripts.pory"
+	faceplayer
+# 73 "data/maps/FurongVillage/scripts.pory"
+	message Tiksi_Text_ClerkWelcome
+# 74 "data/maps/FurongVillage/scripts.pory"
+	waitmessage
+# 75 "data/maps/FurongVillage/scripts.pory"
+	pokemart Pokemart_DefaultItemList
+# 76 "data/maps/FurongVillage/scripts.pory"
+	msgbox Tiksi_Text_ClerkGoodbye, MSGBOX_DEFAULT
+# 77 "data/maps/FurongVillage/scripts.pory"
+	release
+# 78 "data/maps/FurongVillage/scripts.pory"
+	end
+# 79 "data/maps/FurongVillage/scripts.pory"
+
+# 80 "data/maps/FurongVillage/scripts.pory"
+Tiksi_EventScript_Cafe::
+# 81 "data/maps/FurongVillage/scripts.pory"
+	lock
+# 82 "data/maps/FurongVillage/scripts.pory"
+	faceplayer
+# 83 "data/maps/FurongVillage/scripts.pory"
+	message Tiksi_Text_CafeWelcome
+# 84 "data/maps/FurongVillage/scripts.pory"
+	waitmessage
+# 85 "data/maps/FurongVillage/scripts.pory"
+	pokemart Common_Pokemart_OrchidCafe
+# 86 "data/maps/FurongVillage/scripts.pory"
+	msgbox Tiksi_Text_CafeGoodbye, MSGBOX_DEFAULT
+# 87 "data/maps/FurongVillage/scripts.pory"
+	release
+# 88 "data/maps/FurongVillage/scripts.pory"
+	end
+
+Tiksi_EventScript_GatewayAttendant::
+# 92 "data/maps/FurongVillage/scripts.pory"
+	msgbox Tiksi_EventScript_GatewayAttendant_Text_0, MSGBOX_NPC
 	return
 
 
 FurongVillage_EventScript_TiksiNpc1_Text_0:
 # 23 "data/maps/FurongVillage/scripts.pory"
 	.string "A boat from Tosa? We don't get many of\n"
-	.string "those. Not legal ones, anyhow.$"
+	.string "those, Outsider. Not legal ones, anyhow.$"
 
 FurongVillage_EventScript_TiksiNpc2_Text_0:
 # 27 "data/maps/FurongVillage/scripts.pory"
 	.string "Tiksi is a hard land. The sea feeds us\n"
-	.string "and the mountain watches over us.$"
+	.string "and the mountain watches over us.\l"
+	.string "You'll learn that, Outsider.$"
 
 FurongVillage_EventScript_TiksiNpc3_Text_0:
 # 31 "data/maps/FurongVillage/scripts.pory"
-	.string "Are you from Tosa? Grandpa says Tosa\n"
-	.string "people are soft. You look all right to\l"
-	.string "me.$"
+	.string "Are you the Outsider? Grandpa says\n"
+	.string "Tosa people are soft. You look all right\l"
+	.string "to me.$"
 
-FurongVillage_EventScript_TiksiGuardianGavaniPath_Text_0:
-# 35 "data/maps/FurongVillage/scripts.pory"
-	.string "I am the guardian of Gavani Path. The\n"
-	.string "thunder giant has come home to its\l"
-	.string "cave.\p"
-	.string "Tiksi's elders swore to keep it from the\n"
-	.string "people. Tread carefully in there.$"
+FurongVillage_EventScript_Stern_Text_0:
+# 40 "data/maps/FurongVillage/scripts.pory"
+	.string "I'll keep the ship ready, {PLAYER}. Do\n"
+	.string "you want to sail back to Wavebreak\l"
+	.string "Town?$"
+
+FurongVillage_EventScript_Stern_Text_1:
+# 42 "data/maps/FurongVillage/scripts.pory"
+	.string "Ask in the villages, then follow the\n"
+	.string "roads. Somebody will have seen Team\l"
+	.string "Torrent.$"
+
+FurongVillage_EventScript_Stern_Text_2:
+# 46 "data/maps/FurongVillage/scripts.pory"
+	.string "Back to Tosa it is.$"
+
+Tiksi_EventScript_GatewayAttendant_Text_0:
+# 92 "data/maps/FurongVillage/scripts.pory"
+	.string "The gate's open to everyone, Outsider.\n"
+	.string "Watch your footing out there.$"
+
+Tiksi_Text_NurseWelcome::
+# 95 "data/maps/FurongVillage/scripts.pory"
+	.string "Welcome to the Pokémon Center,\n"
+	.string "Outsider. It's a hard road to get here.\p"
+	.string "Shall we rest your Pokémon?$"
+
+Tiksi_Text_NurseGoodbye::
+# 96 "data/maps/FurongVillage/scripts.pory"
+	.string "Go safely, Outsider.$"
+
+Tiksi_Text_ClerkWelcome::
+# 97 "data/maps/FurongVillage/scripts.pory"
+	.string "Come in out of the sand, Outsider. What\n"
+	.string "do you need?$"
+
+Tiksi_Text_ClerkGoodbye::
+# 98 "data/maps/FurongVillage/scripts.pory"
+	.string "Safe roads, Outsider.$"
+
+Tiksi_Text_CafeWelcome::
+# 99 "data/maps/FurongVillage/scripts.pory"
+	.string "Kopi, bao, kaya toast! It'll get the dust\n"
+	.string "out of your throat, Outsider.$"
+
+Tiksi_Text_CafeGoodbye::
+# 100 "data/maps/FurongVillage/scripts.pory"
+	.string "Come back while it's hot!$"

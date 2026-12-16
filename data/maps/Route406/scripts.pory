@@ -6,5 +6,5 @@ script Route406_EventScript_Sign {
 }
 
 script Route406_EventScript_Npc1 {
-    msgbox(format("Tanglyn Town is at the east end. Have you seen the murals there? They're older than Tosa!"), MSGBOX_NPC)
+    msgbox(format("Tanglyn Town is at the east end. Have you seen the murals there? They're older than Tosa, Outsider!"), MSGBOX_NPC)
 }

@@ -26,5 +26,5 @@ script TanobyDelta_EventScript_Sign6 {
 }
 
 script TanobyDelta_EventScript_Npc1 {
-    msgbox(format("Nobody knows who built the ruin out there. Some say people came from across the sea, long before Tiksi had towns."), MSGBOX_NPC)
+    msgbox(format("Nobody knows who built the ruin out there, Outsider. Some say people came from across the sea, long before Tiksi had towns."), MSGBOX_NPC)
 }

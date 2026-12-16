@@ -1,10 +1,55 @@
-mapscripts Route401_MapScripts {}
-
+mapscripts Route401_MapScripts {
+    // A beaten guardian stays to one side of the door.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (defeated(TRAINER_GUARDIAN_GAVANI)) {
+            setobjectxyperm(LOCALID_GAVANI_GUARDIAN, 16, 28)
+        }
+    }
+}
 
 script Route401_EventScript_Sign {
     msgbox(format("Route 401"), MSGBOX_SIGN)
 }
 
 script Route401_EventScript_Npc1 {
-    msgbox(format("You came on that boat? Nobody comes to Tiksi on purpose. Furong's just east of here, if you need a bed."), MSGBOX_NPC)
+    msgbox(format("You came on that boat, Outsider? Nobody comes to Tiksi on purpose. Furong's just east of here, if you need a bed."), MSGBOX_NPC)
+}
+
+// The guardian stands in the doorway and steps aside for good once beaten.
+script Route401_EventScript_Guardian {
+    lock
+    faceplayer
+    if (defeated(TRAINER_GUARDIAN_GAVANI)) {
+        msgbox(format("The thunder giant is restless tonight and every night. Tread carefully, Outsider."))
+        release
+        end
+    }
+    msgbox(format("Stop there, Outsider. I am Ines, guardian of Gavani Path.\pThe thunder giant has come home to its cave. Our elders swore to keep people from it, and I keep their word.\pNobody passes on a promise. They pass by beating me, two Pokémon against two. Will you try?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then keep to the road, Outsider. There's no shame in it."))
+        release
+        end
+    }
+    special(HasEnoughMonsForDoubleBattle)
+    if (var(VAR_RESULT) != PLAYER_HAS_TWO_USABLE_MONS) {
+        msgbox(format("You'll need two Pokémon fit to battle, Outsider. Come back when you have them."))
+        release
+        end
+    }
+    trainerbattle_no_intro(TRAINER_GUARDIAN_GAVANI, Route401_Text_GuardianDefeat)
+    msgbox(format("You didn't flinch. Go in, then, Outsider. Keep clear of its sparks."))
+    closemessage
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) > 14) {
+        applymovement(LOCALID_GAVANI_GUARDIAN, moves(walk_left * 2, face_down))
+    } else {
+        applymovement(LOCALID_GAVANI_GUARDIAN, moves(walk_right * 2, face_down))
+    }
+    waitmovement(0)
+    copyobjectxytoperm(LOCALID_GAVANI_GUARDIAN)
+    release
+}
+
+text Route401_Text_GuardianDefeat {
+    format("The storm breaks on you, and you're still standing…")
 }

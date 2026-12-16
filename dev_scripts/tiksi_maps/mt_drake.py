@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+DON'T RUN THIS AGAIN: the maps and people it made have been edited by hand since (Tiksi phase 1, 2026-12-16:
+joins, warps, Guardians, "Outsider" lines), and it would undo that work.
+
 Mt. Drake (Tiksi): placeholder exteriors at every exit and a multi-floor climb to the existing summit,
 built with the Tosa placeholder builder (placeholders.build, like Mt. Batok / Challenger's Trail).
 

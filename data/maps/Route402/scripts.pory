@@ -6,5 +6,5 @@ script Route402_EventScript_Sign {
 }
 
 script Route402_EventScript_Npc1 {
-    msgbox(format("Mt. Drake starts just north of here. Its peaks are higher than anything in Tosa."), MSGBOX_NPC)
+    msgbox(format("Mt. Drake starts just north of here, Outsider. Its peaks are higher than anything in Tosa."), MSGBOX_NPC)
 }

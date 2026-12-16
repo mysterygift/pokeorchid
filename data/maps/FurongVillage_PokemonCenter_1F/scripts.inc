@@ -23,7 +23,7 @@ FurongVillage_PokemonCenter_1F_EventScript_Nurse::
 # 12 "data/maps/FurongVillage_PokemonCenter_1F/scripts.pory"
 	setvar VAR_0x800B, LOCALID_FURONG_VILLAGE_NURSE
 # 13 "data/maps/FurongVillage_PokemonCenter_1F/scripts.pory"
-	call Common_EventScript_PkmnCenterNurse
+	call Tiksi_EventScript_PkmnCenterNurse
 # 14 "data/maps/FurongVillage_PokemonCenter_1F/scripts.pory"
 	waitmessage
 # 15 "data/maps/FurongVillage_PokemonCenter_1F/scripts.pory"

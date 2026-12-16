@@ -10,6 +10,6 @@ FurongVillage_House1_EventScript_Npc1::
 
 FurongVillage_House1_EventScript_Npc1_Text_0:
 # 4 "data/maps/FurongVillage_House1/scripts.pory"
-	.string "That ship you came in on has been\n"
-	.string "running between here and Tosa for\l"
+	.string "That ship you came in on, Outsider, has\n"
+	.string "been running between here and Tosa for\l"
 	.string "months. Always at night.$"

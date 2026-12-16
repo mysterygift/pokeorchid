@@ -1,10 +1,50 @@
-mapscripts MtDrake_Peak_MapScripts {}
-
+mapscripts MtDrake_Peak_MapScripts {
+    // A beaten guardian stays to one side of the door.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (defeated(TRAINER_GUARDIAN_DRAKE)) {
+            setobjectxyperm(LOCALID_DRAKE_GUARDIAN, 20, 6)
+        }
+    }
+}
 
 script MtDrake_Peak_EventScript_Sign {
     msgbox(format("Mt. Drake\nThe peak. The summit cave is above."), MSGBOX_SIGN)
 }
 
-script MtDrake_Peak_EventScript_Npc1 {
-    msgbox(format("Beyond here, the old trail climbs into the summit. They say the dragon giant waits at the top.\pI guard the way. Be ready."), MSGBOX_NPC)
+// The guardian stands in the doorway and steps aside for good once beaten.
+script MtDrake_Peak_EventScript_Guardian {
+    lock
+    faceplayer
+    if (defeated(TRAINER_GUARDIAN_DRAKE)) {
+        msgbox(format("The dragon giant waits at the top, Outsider. Be ready."))
+        release
+        end
+    }
+    if (!flag(FLAG_DEFEATED_REGIELEKI) || !flag(FLAG_DEFEATED_REGIROCK) || !flag(FLAG_DEFEATED_REGISTEEL) || !flag(FLAG_DEFEATED_REGICE)) {
+        msgbox(format("I am Alric, guardian of the summit. The dragon giant waits above, and I can't let you go to it. Not yet, Outsider.\pFour giants sleep below us: thunder, rock, steel and ice. Face all four. Then come back to me."))
+        release
+        end
+    }
+    msgbox(format("You've faced thunder, rock, steel and ice. Every guardian in Tiksi has sent word of you, Outsider.\pI am Alric, guardian of the summit. The last giant is above us, and I am the last door.\pAre you ready?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Rest, then. The mountain isn't going anywhere, Outsider."))
+        release
+        end
+    }
+    trainerbattle_no_intro(TRAINER_GUARDIAN_DRAKE, MtDrake_Peak_Text_GuardianDefeat)
+    msgbox(format("The old trail climbs from here to the summit. Climb well, Outsider."))
+    closemessage
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) > 18) {
+        applymovement(LOCALID_DRAKE_GUARDIAN, moves(walk_left * 2, face_down))
+    } else {
+        applymovement(LOCALID_DRAKE_GUARDIAN, moves(walk_right * 2, face_down))
+    }
+    waitmovement(0)
+    copyobjectxytoperm(LOCALID_DRAKE_GUARDIAN)
+    release
+}
+
+text MtDrake_Peak_Text_GuardianDefeat {
+    format("In all my years… nobody from over the water has ever stood where you're standing.")
 }

@@ -23,4 +23,5 @@ MtDrake_NorthFace_EventScript_Sign_Text_0:
 MtDrake_NorthFace_EventScript_Npc1_Text_0:
 # 9 "data/maps/MtDrake_NorthFace/scripts.pory"
 	.string "Climbers rest at Drake Base Camp before\n"
-	.string "trying for the peak. Smart ones, anyway.$"
+	.string "trying for the peak. Smart ones, anyway.\l"
+	.string "Are you a smart one, Outsider?$"

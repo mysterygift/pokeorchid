@@ -10,7 +10,7 @@ Common_EventScript_OrchidCafe::
 	end
 
 	.align 2
-Common_Pokemart_OrchidCafe:
+Common_Pokemart_OrchidCafe::
 	.2byte ITEM_KOPI
 	.2byte ITEM_STEAMED_BAO
 	.2byte ITEM_KAYA_TOAST

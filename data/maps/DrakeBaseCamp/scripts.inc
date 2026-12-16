@@ -53,16 +53,19 @@ DrakeBaseCamp_EventScript_TiksiNpc1_Text_0:
 # 23 "data/maps/DrakeBaseCamp/scripts.pory"
 	.string "The peak of Mt. Drake is said to be home\n"
 	.string "to an ancient dragon Pokémon. Nobody's\l"
-	.string "climbed high enough to check.$"
+	.string "climbed high enough to check. Will you,\l"
+	.string "Outsider?$"
 
 DrakeBaseCamp_EventScript_TiksiNpc2_Text_0:
 # 27 "data/maps/DrakeBaseCamp/scripts.pory"
-	.string "The old stories say this mountain was\n"
-	.string "carved by beams of light from the maw\l"
-	.string "of an ancient Pokémon.$"
+	.string "Do you know the old stories, Outsider?\n"
+	.string "They say this mountain was carved by\l"
+	.string "beams of light from the maw of an\l"
+	.string "ancient Pokémon.$"
 
 DrakeBaseCamp_EventScript_TiksiNpc3_Text_0:
 # 31 "data/maps/DrakeBaseCamp/scripts.pory"
-	.string "Some strangers in blue came through\n"
-	.string "last week, heading up the mountain.\l"
-	.string "Didn't say hello.$"
+	.string "Some others from over the water came\n"
+	.string "through last week, all in blue, heading\l"
+	.string "up the mountain. You've better manners\l"
+	.string "than they had, Outsider.$"

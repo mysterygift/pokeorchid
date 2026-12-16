@@ -64,6 +64,57 @@ WavebreakTown_EventScript_Npc7::
 	return
 
 
+WavebreakTown_EventScript_Stern::
+# 45 "data/maps/WavebreakTown/scripts.pory"
+	lock
+# 46 "data/maps/WavebreakTown/scripts.pory"
+	faceplayer
+# 47 "data/maps/WavebreakTown/scripts.pory"
+	compare VAR_TIKSI_STORY, 3
+	goto_if_lt WavebreakTown_EventScript_Stern_2
+WavebreakTown_EventScript_Stern_1:
+# 53 "data/maps/WavebreakTown/scripts.pory"
+	msgbox WavebreakTown_EventScript_Stern_Text_3, MSGBOX_YESNO
+# 54 "data/maps/WavebreakTown/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq WavebreakTown_EventScript_Stern_5
+# 59 "data/maps/WavebreakTown/scripts.pory"
+	msgbox WavebreakTown_EventScript_Stern_Text_5
+# 60 "data/maps/WavebreakTown/scripts.pory"
+	closemessage
+# 61 "data/maps/WavebreakTown/scripts.pory"
+	playse SE_SHIP
+# 62 "data/maps/WavebreakTown/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 63 "data/maps/WavebreakTown/scripts.pory"
+	delay 60
+# 64 "data/maps/WavebreakTown/scripts.pory"
+	warpsilent MAP_FURONG_VILLAGE, 22, 11
+# 65 "data/maps/WavebreakTown/scripts.pory"
+	waitstate
+# 66 "data/maps/WavebreakTown/scripts.pory"
+	release
+	return
+
+WavebreakTown_EventScript_Stern_2:
+# 48 "data/maps/WavebreakTown/scripts.pory"
+	msgbox WavebreakTown_EventScript_Stern_Text_0
+# 49 "data/maps/WavebreakTown/scripts.pory"
+	msgbox WavebreakTown_EventScript_Stern_Text_1
+# 50 "data/maps/WavebreakTown/scripts.pory"
+	msgbox WavebreakTown_EventScript_Stern_Text_2
+# 51 "data/maps/WavebreakTown/scripts.pory"
+	setvar VAR_TIKSI_STORY, 3
+	goto WavebreakTown_EventScript_Stern_1
+
+WavebreakTown_EventScript_Stern_5:
+# 55 "data/maps/WavebreakTown/scripts.pory"
+	msgbox WavebreakTown_EventScript_Stern_Text_4
+# 56 "data/maps/WavebreakTown/scripts.pory"
+	release
+	end
+
+
 WavebreakTown_EventScript_TownSign_Text_0:
 # 12 "data/maps/WavebreakTown/scripts.pory"
 	.string "Wavebreak Town\n"
@@ -106,3 +157,47 @@ WavebreakTown_EventScript_Npc7_Text_0:
 	.string "That old sailor's boat goes places my\n"
 	.string "line never reaches. Wonder what bites\l"
 	.string "out there.$"
+
+WavebreakTown_EventScript_Stern_Text_0:
+# 48 "data/maps/WavebreakTown/scripts.pory"
+	.string "There you are, {PLAYER}. Look at this\n"
+	.string "old tub. Not much, is she?\p"
+	.string "She's a smuggling ship. Team Torrent ran\n"
+	.string "her out of this dock at night, when\l"
+	.string "nobody was left in Wavebreak to ask\l"
+	.string "questions.$"
+
+WavebreakTown_EventScript_Stern_Text_1:
+# 49 "data/maps/WavebreakTown/scripts.pory"
+	.string "I've read her log. It's the same course\n"
+	.string "every time: Tiksi, the land across the\l"
+	.string "water. Tosa and Tiksi have hardly\l"
+	.string "spoken in a hundred years.\p"
+	.string "Her last crossing took a full crew over.\n"
+	.string "She came back with barely enough hands\l"
+	.string "to steer.$"
+
+WavebreakTown_EventScript_Stern_Text_2:
+# 50 "data/maps/WavebreakTown/scripts.pory"
+	.string "So most of them are still there, and I\n"
+	.string "want to know why. The League has no say\l"
+	.string "in Tiksi, but a Champion can go where\l"
+	.string "they like.\p"
+	.string "It's hard country: sand, cliffs and wild\n"
+	.string "Pokémon stronger than any in Tosa. And\l"
+	.string "they'll call you Outsider. They mean no\l"
+	.string "harm by it. It's simply what you are,\l"
+	.string "over there.$"
+
+WavebreakTown_EventScript_Stern_Text_3:
+# 53 "data/maps/WavebreakTown/scripts.pory"
+	.string "She still floats, and I know the course.\n"
+	.string "Shall we sail for Tiksi?$"
+
+WavebreakTown_EventScript_Stern_Text_4:
+# 55 "data/maps/WavebreakTown/scripts.pory"
+	.string "Take your time. I'll see to her engine.$"
+
+WavebreakTown_EventScript_Stern_Text_5:
+# 59 "data/maps/WavebreakTown/scripts.pory"
+	.string "Then come aboard. Mind the third plank.$"

@@ -12,4 +12,4 @@ DrakeBaseCamp_House2_EventScript_Npc1_Text_0:
 # 4 "data/maps/DrakeBaseCamp_House2/scripts.pory"
 	.string "The shrine guardians have been on edge.\n"
 	.string "They say something woke up inside the\l"
-	.string "mountain.$"
+	.string "mountain. Go carefully, Outsider.$"

@@ -20,6 +20,6 @@ Route405_EventScript_Sign_Text_0:
 
 Route405_EventScript_Npc1_Text_0:
 # 9 "data/maps/Route405/scripts.pory"
-	.string "Ube City is south of here. It's the only\n"
-	.string "city in Tiksi. Silph Co. even has an\l"
-	.string "office there!$"
+	.string "Ube City is south of here, Outsider. It's\n"
+	.string "the only city in Tiksi. Silph Co. even has\l"
+	.string "an office there!$"

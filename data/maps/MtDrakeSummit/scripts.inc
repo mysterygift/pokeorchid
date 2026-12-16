@@ -61,7 +61,7 @@ MtDrakeSummit_EventScript_Regi::
 # 31 "data/maps/MtDrakeSummit/scripts.pory"
 	waitmoncry
 # 32 "data/maps/MtDrakeSummit/scripts.pory"
-	setwildbattle SPECIES_REGIDRAGO, 40
+	setwildbattle SPECIES_REGIDRAGO, 70
 # 33 "data/maps/MtDrakeSummit/scripts.pory"
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 # 34 "data/maps/MtDrakeSummit/scripts.pory"

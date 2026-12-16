@@ -383,27 +383,59 @@ Class: Guardian
 Pic: Expert M
 Gender: Male
 Music: Intense
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
-Sudowoodo
-Level: 52
+Sudowoodo @ Expert Belt
+Level: 63
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Head Smash
+- Wood Hammer
+- Earthquake
+- Sucker Punch
 
-Shuckle
-Level: 52
+Shuckle @ Leftovers
+Level: 63
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sticky Web
+- Toxic
+- Rock Tomb
+- Protect
 
-Cradily
-Level: 53
+Cradily @ Big Root
+Level: 64
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Ancient Power
+- Sludge Bomb
+- Recover
 
-Armaldo
-Level: 53
+Armaldo @ Scope Lens
+Level: 64
+Ability: Battle Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- X-Scissor
+- Stone Edge
+- Aqua Jet
+- Swords Dance
 
-Solrock
-Level: 54
+Solrock @ Rocky Helmet
+Level: 65
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Psychic
+- Will-O-Wisp
+- Flare Blitz
 
 Tyranitar @ Tyranitarite
-Level: 55
+Level: 66
 Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Stone Edge
 - Crunch
 - Earthquake
@@ -415,35 +447,57 @@ Class: Guardian
 Pic: Expert F
 Gender: Female
 Music: Intense
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
-Sneasel
-Level: 52
+Sneasel @ Focus Sash
+Level: 65
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Crash
+- Night Slash
+- Fake Out
+- Ice Shard
 
-Delibird
-Level: 52
+Delibird @ Sitrus Berry
+Level: 65
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Present
 - Drill Peck
 - Ice Punch
 - Icy Wind
 
-Piloswine
-Level: 53
+Piloswine @ Eviolite
+Level: 66
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Crash
+- Earthquake
+- Ice Shard
+- Stealth Rock
 
-Mantine
-Level: 53
+Mantine @ Leftovers
+Level: 66
+Ability: Water Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Air Slash
+- Ice Beam
+- Tailwind
 
 Walrein @ Never-Melt Ice
-Level: 54
+Level: 67
 Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Surf
 - Earthquake
 - Body Slam
 
 Glalie @ Glalitite
-Level: 55
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Double-Edge
 - Freeze-Dry
 - Earthquake
@@ -455,27 +509,59 @@ Class: Guardian
 Pic: Expert M
 Gender: Male
 Music: Intense
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
-Skarmory
-Level: 52
+Skarmory @ Rocky Helmet
+Level: 62
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spikes
+- Brave Bird
+- Body Press
+- Roost
 
-Forretress
-Level: 52
+Forretress @ Leftovers
+Level: 62
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Toxic Spikes
+- Gyro Ball
+- Volt Switch
+- Body Press
 
-Mawile
-Level: 53
+Mawile @ Iron Plate
+Level: 63
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Swords Dance
 
-Steelix
-Level: 53
+Steelix @ Soft Sand
+Level: 63
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Heavy Slam
+- Stone Edge
+- Curse
 
-Aggron
-Level: 54
+Aggron @ Hard Stone
+Level: 64
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Head Smash
+- Heavy Slam
+- Earthquake
+- Ice Punch
 
 Metagross @ Metagrossite
-Level: 55
+Level: 65
 Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Meteor Mash
 - Zen Headbutt
 - Earthquake
@@ -487,52 +573,59 @@ Class: Guardian
 Pic: Expert F
 Gender: Female
 Music: Intense
+Items: Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
-Plusle
-Level: 52
+Plusle @ Sitrus Berry
+Level: 60
 Ability: Plus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Nasty Plot
 - Helping Hand
 - Protect
 
-Minun
-Level: 52
+Minun @ Focus Sash
+Level: 60
 Ability: Minus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Encore
 - Helping Hand
 - Light Screen
 
-Lanturn
-Level: 53
+Lanturn @ Leftovers
+Level: 61
 Ability: Volt Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Ice Beam
 - Confuse Ray
 - Thunder Wave
 
-Claydol
-Level: 53
+Claydol @ Light Clay
+Level: 61
 Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Reflect
 - Light Screen
 - Earth Power
 - Psychic
 
-Manectric
-Level: 54
+Manectric @ Magnet
+Level: 62
 Ability: Minus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Discharge
 - Fire Fang
 - Thunder Wave
 - Protect
 
 Ampharos @ Ampharosite
-Level: 55
+Level: 63
 Ability: Plus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Discharge
 - Dragon Pulse
 - Power Gem
@@ -544,27 +637,59 @@ Class: Guardian
 Pic: Expert M
 Gender: Male
 Music: Intense
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
-Altaria
-Level: 52
+Altaria @ Leftovers
+Level: 67
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Moonblast
+- Fire Blast
+- Roost
 
-Tropius
-Level: 52
+Tropius @ Sitrus Berry
+Level: 67
+Ability: Harvest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leech Seed
+- Air Slash
+- Energy Ball
+- Protect
 
-Camerupt
-Level: 53
+Camerupt @ Charcoal
+Level: 68
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Lava Plume
+- Rock Slide
+- Stealth Rock
 
-Kingdra
-Level: 53
+Kingdra @ Scope Lens
+Level: 68
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Focus Energy
+- Draco Meteor
+- Surf
+- Ice Beam
 
-Flygon
-Level: 54
+Flygon @ Expert Belt
+Level: 69
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Dragon Claw
+- Stone Edge
+- U-turn
 
 Salamence @ Salamencite
-Level: 55
+Level: 70
 Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Claw
 - Double-Edge
 - Crunch

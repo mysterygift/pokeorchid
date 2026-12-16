@@ -6,5 +6,5 @@ script Route404_EventScript_Sign {
 }
 
 script Route404_EventScript_Npc1 {
-    msgbox(format("Drake Base Camp is where climbers rest before Mt. Drake. Warm stew, cold nights."), MSGBOX_NPC)
+    msgbox(format("Drake Base Camp is where climbers rest before Mt. Drake. Warm stew, hard beds. You'll be glad of both, Outsider."), MSGBOX_NPC)
 }

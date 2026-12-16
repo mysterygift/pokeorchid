@@ -6,5 +6,5 @@ script MtDrake_NorthFace_EventScript_Sign {
 }
 
 script MtDrake_NorthFace_EventScript_Npc1 {
-    msgbox(format("Climbers rest at Drake Base Camp before trying for the peak. Smart ones, anyway."), MSGBOX_NPC)
+    msgbox(format("Climbers rest at Drake Base Camp before trying for the peak. Smart ones, anyway. Are you a smart one, Outsider?"), MSGBOX_NPC)
 }

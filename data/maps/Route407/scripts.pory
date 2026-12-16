@@ -6,5 +6,5 @@ script Route407_EventScript_Sign {
 }
 
 script Route407_EventScript_Npc1 {
-    msgbox(format("Ube City's to the north and Furong Village is south. This road joins the two."), MSGBOX_NPC)
+    msgbox(format("Ube City's to the west, Outsider, and Furong Village is south. This road joins the two."), MSGBOX_NPC)
 }

@@ -12,13 +12,7 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [
-    {
-      "map": "MAP_ROUTE401",
-      "offset": -1,
-      "direction": "up"
-    }
-  ],
+  "connections": null,
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(REGIELEKI)",
@@ -39,8 +33,8 @@
       "x": 8,
       "y": 13,
       "elevation": 3,
-      "dest_map": "MAP_FURONG_VILLAGE",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_ROUTE401",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

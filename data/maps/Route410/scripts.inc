@@ -22,6 +22,6 @@ Route410_EventScript_Sign_Text_0:
 
 Route410_EventScript_Npc1_Text_0:
 # 9 "data/maps/Route410/scripts.pory"
-	.string "Hm? You found this path? Only us locals\n"
-	.string "know about it. It leads down to the\l"
-	.string "delta.$"
+	.string "Hm? You found this path, Outsider? Only\n"
+	.string "us locals know about it. It leads down\l"
+	.string "to the delta.$"

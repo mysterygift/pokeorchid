@@ -10,7 +10,7 @@ DrakeBaseCamp_PokemonCenter_1F_OnTransition:
 
 DrakeBaseCamp_PokemonCenter_1F_EventScript_Nurse::
 	setvar VAR_0x800B, LOCALID_DRAKE_BASE_CAMP_NURSE
-	call Common_EventScript_PkmnCenterNurse
+	call Tiksi_EventScript_PkmnCenterNurse
 	waitmessage
 	waitbuttonpress
 	release

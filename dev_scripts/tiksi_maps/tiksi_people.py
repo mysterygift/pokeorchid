@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+DON'T RUN THIS AGAIN: the maps and people it made have been edited by hand since (Tiksi phase 1, 2026-12-16:
+joins, warps, Guardians, "Outsider" lines), and it would undo that work.
+
 People and doors for the approved Tiksi towns (gen_tiksi_maps.py built the layouts; they stay as they are).
 
   - every house door without a warp gets an interior (shared vanilla house layouts) with its people;

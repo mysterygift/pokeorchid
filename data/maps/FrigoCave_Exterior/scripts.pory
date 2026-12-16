@@ -1,14 +1,49 @@
-mapscripts FrigoCave_Exterior_MapScripts {}
-
+mapscripts FrigoCave_Exterior_MapScripts {
+    // A beaten guardian stays to one side of the door.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (defeated(TRAINER_GUARDIAN_FRIGO)) {
+            setobjectxyperm(LOCALID_FRIGO_GUARDIAN, 17, 4)
+        }
+    }
+}
 
 script FrigoCave_Exterior_EventScript_Sign {
     msgbox(format("Frigo Cave\nA deep cave where Regice resides, off the coast of Tiksi's north shore."), MSGBOX_SIGN)
 }
 
 script FrigoCave_Exterior_EventScript_Npc1 {
-    msgbox(format("The sea's gone cold out here, colder every day. Something in that cave is chilling the whole shore."), MSGBOX_NPC)
+    msgbox(format("The sea's gone cold out here, Outsider, colder every day. Something in that cave is chilling the whole shore."), MSGBOX_NPC)
 }
 
-script FrigoCave_Exterior_EventScript_Guardian1 {
-    msgbox(format("Frigo Cave is colder than it has any right to be. The ice giant is back inside.\pI have guarded this shore all my life. Don't make me regret letting you pass."), MSGBOX_NPC)
+// The guardian stands in the doorway and steps aside for good once beaten.
+script FrigoCave_Exterior_EventScript_Guardian {
+    lock
+    faceplayer
+    if (defeated(TRAINER_GUARDIAN_FRIGO)) {
+        msgbox(format("If your fingers go numb, turn round, Outsider. The cave will wait."))
+        release
+        end
+    }
+    msgbox(format("You've walked a long way into the cold, Outsider. I am Signe. I guard Frigo Cave.\pThe ice giant is back inside, and the frost has crept further down the road every day since.\pI've guarded this shore all my life. I won't let you pass unless you beat me. Will you battle?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Go and warm up, Outsider. I'll be here."))
+        release
+        end
+    }
+    trainerbattle_no_intro(TRAINER_GUARDIAN_FRIGO, FrigoCave_Exterior_Text_GuardianDefeat)
+    msgbox(format("Go in, Outsider. Don't make me regret letting you pass."))
+    closemessage
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) > 15) {
+        applymovement(LOCALID_FRIGO_GUARDIAN, moves(walk_left * 2, face_down))
+    } else {
+        applymovement(LOCALID_FRIGO_GUARDIAN, moves(walk_right * 2, face_down))
+    }
+    waitmovement(0)
+    copyobjectxytoperm(LOCALID_FRIGO_GUARDIAN)
+    release
+}
+
+text FrigoCave_Exterior_Text_GuardianDefeat {
+    format("So there's some warmth in you after all…")
 }

@@ -60,5 +60,6 @@ TanobyDelta_EventScript_Sign2_Text_0:
 TanobyDelta_EventScript_Npc1_Text_0:
 # 29 "data/maps/TanobyDelta/scripts.pory"
 	.string "Nobody knows who built the ruin out\n"
-	.string "there. Some say people came from across\l"
-	.string "the sea, long before Tiksi had towns.$"
+	.string "there, Outsider. Some say people came\l"
+	.string "from across the sea, long before Tiksi\l"
+	.string "had towns.$"

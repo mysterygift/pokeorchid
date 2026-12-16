@@ -24,11 +24,6 @@
       "direction": "down"
     },
     {
-      "map": "MAP_GAVANI_PATH",
-      "offset": 1,
-      "direction": "down"
-    },
-    {
       "map": "MAP_ROUTE407",
       "offset": 108,
       "direction": "up"
@@ -52,9 +47,31 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route401_EventScript_Npc1",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_GAVANI_GUARDIAN",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 14,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route401_EventScript_Guardian",
+      "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 14,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_GAVANI_PATH",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

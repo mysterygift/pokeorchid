@@ -1,10 +1,45 @@
-mapscripts MtDrake_WestFace_MapScripts {}
-
+mapscripts MtDrake_WestFace_MapScripts {
+    // A beaten guardian stays to one side of the door.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (defeated(TRAINER_GUARDIAN_FERRUM)) {
+            setobjectxyperm(LOCALID_FERRUM_GUARDIAN, 22, 28)
+        }
+    }
+}
 
 script MtDrake_WestFace_EventScript_Sign {
     msgbox(format("Mt. Drake\nWest Face. Ferrum Shrine lies within the rock."), MSGBOX_SIGN)
 }
 
-script MtDrake_WestFace_EventScript_Npc1 {
-    msgbox(format("Ferrum Shrine lies at the core of Mt. Drake. The steel giant has returned to it.\pI am sworn to guard this door."), MSGBOX_NPC)
+// The guardian stands in the doorway and steps aside for good once beaten.
+script MtDrake_WestFace_EventScript_Guardian {
+    lock
+    faceplayer
+    if (defeated(TRAINER_GUARDIAN_FERRUM)) {
+        msgbox(format("Can you hear it humming in the rock, Outsider? That's the steel giant."))
+        release
+        end
+    }
+    msgbox(format("Hold, Outsider. I am Bram, and I'm sworn to guard this door.\pFerrum Shrine lies at the core of Mt. Drake. The steel giant has returned to it.\pSteel is tested by striking it. Shall I test you?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then climb on by, Outsider. The door stays shut."))
+        release
+        end
+    }
+    trainerbattle_no_intro(TRAINER_GUARDIAN_FERRUM, MtDrake_WestFace_Text_GuardianDefeat)
+    msgbox(format("You ring true, Outsider. The way is open."))
+    closemessage
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) > 20) {
+        applymovement(LOCALID_FERRUM_GUARDIAN, moves(walk_left * 2, face_down))
+    } else {
+        applymovement(LOCALID_FERRUM_GUARDIAN, moves(walk_right * 2, face_down))
+    }
+    waitmovement(0)
+    copyobjectxytoperm(LOCALID_FERRUM_GUARDIAN)
+    release
+}
+
+text MtDrake_WestFace_Text_GuardianDefeat {
+    format("Ha! Not a crack in you.")
 }

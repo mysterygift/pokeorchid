@@ -6,5 +6,5 @@ script Route405_EventScript_Sign {
 }
 
 script Route405_EventScript_Npc1 {
-    msgbox(format("Ube City is south of here. It's the only city in Tiksi. Silph Co. even has an office there!"), MSGBOX_NPC)
+    msgbox(format("Ube City is south of here, Outsider. It's the only city in Tiksi. Silph Co. even has an office there!"), MSGBOX_NPC)
 }

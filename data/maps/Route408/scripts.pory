@@ -6,5 +6,5 @@ script Route408_EventScript_Sign {
 }
 
 script Route408_EventScript_Npc1 {
-    msgbox(format("This road follows the shore of the bay. On a calm day you can see right across the water."), MSGBOX_NPC)
+    msgbox(format("This road follows the shore of the bay. On a calm day, Outsider, you can see right across the water."), MSGBOX_NPC)
 }

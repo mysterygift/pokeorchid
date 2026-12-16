@@ -22,6 +22,6 @@ Route409_EventScript_Sign_Text_0:
 
 Route409_EventScript_Npc1_Text_0:
 # 9 "data/maps/Route409/scripts.pory"
-	.string "Feel that chill? Tiksi is warm\n"
+	.string "Feel that chill, Outsider? Tiksi is warm\n"
 	.string "everywhere else. The cold comes from\l"
 	.string "the cave at the end of this route…$"

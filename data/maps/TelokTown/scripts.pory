@@ -1,12 +1,24 @@
 raw `
 TelokTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, TelokTown_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, TelokTown_OnFrame
 	.byte 0
 
 TelokTown_OnTransition:
 	setflag FLAG_VISITED_TELOK_TOWN
 	call_if_ne VAR_TELOK_TOWN_STATE, 0, TelokTown_EventScript_HideAide
+	call_if_set FLAG_SYS_GAME_CLEAR, TelokTown_EventScript_ReadySternCall
 	end
+
+@ A new Champion continues in Telok Town, so Captain Stern's call about Tiksi comes here (VAR_TIKSI_STORY).
+TelokTown_EventScript_ReadySternCall:
+	goto_if_ne VAR_TIKSI_STORY, 0, Common_EventScript_NopReturn
+	setvar VAR_TIKSI_STORY, 1
+	return
+
+TelokTown_OnFrame:
+	map_script_2 VAR_TIKSI_STORY, 1, TelokTown_EventScript_SternCall
+	.2byte 0
 
 @ The aide has gone into Palm Labs; FLAG_TEMP_1 is the aide's hide flag (temp flags reset on every map load)
 TelokTown_EventScript_HideAide:
@@ -132,4 +144,20 @@ script TelokTown_EventScript_AideLeadsToLab {
 	waitdooranim
 	setvar(VAR_TELOK_TOWN_STATE, 1)
 	warp(MAP_TELOK_TOWN_PALM_LABS, 6, 12)
+}
+
+script TelokTown_EventScript_SternCall {
+    lockall
+    delay(40)
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(TelokTown_Text_SternCall)
+    waitmessage
+    closemessage
+    setvar(VAR_TIKSI_STORY, 2)
+    releaseall
+}
+
+text TelokTown_Text_SternCall {
+    format("STERN: {PLAYER}? Captain Stern here, of the Elite Four. I hope the new Champion is rested.\pThe League has found something in Wavebreak Town, and I'd rather not say what over the phone.\pMeet me on the old dock there. Bring your strongest team.", 168)
 }

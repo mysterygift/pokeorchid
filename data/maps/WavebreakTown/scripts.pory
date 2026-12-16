@@ -1,5 +1,5 @@
 mapscripts WavebreakTown_MapScripts {
-    // Orchid voyages: the Sailor and his boat wait at the dock only after the Champion.
+    // Orchid: Captain Stern with the smuggling ship (to Tiksi), and the voyages' Sailor with his boat, wait at the dock only after the Champion.
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_WAVEBREAK_TOWN) // Fly
         if (!flag(FLAG_SYS_GAME_CLEAR)) {
@@ -38,4 +38,30 @@ script WavebreakTown_EventScript_Npc6 {
 
 script WavebreakTown_EventScript_Npc7 {
     msgbox(format("That old sailor's boat goes places my line never reaches. Wonder what bites out there."), MSGBOX_NPC)
+}
+
+// Captain Stern and the old Team Torrent smuggling ship: the way to Tiksi, after the Champion.
+script WavebreakTown_EventScript_Stern {
+    lock
+    faceplayer
+    if (var(VAR_TIKSI_STORY) < 3) {
+        msgbox(format("There you are, {PLAYER}. Look at this old tub. Not much, is she?\pShe's a smuggling ship. Team Torrent ran her out of this dock at night, when nobody was left in Wavebreak to ask questions."))
+        msgbox(format("I've read her log. It's the same course every time: Tiksi, the land across the water. Tosa and Tiksi have hardly spoken in a hundred years.\pHer last crossing took a full crew over. She came back with barely enough hands to steer."))
+        msgbox(format("So most of them are still there, and I want to know why. The League has no say in Tiksi, but a Champion can go where they like.\pIt's hard country: sand, cliffs and wild Pokémon stronger than any in Tosa. And they'll call you Outsider. They mean no harm by it. It's simply what you are, over there."))
+        setvar(VAR_TIKSI_STORY, 3)
+    }
+    msgbox(format("She still floats, and I know the course. Shall we sail for Tiksi?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Take your time. I'll see to her engine."))
+        release
+        end
+    }
+    msgbox(format("Then come aboard. Mind the third plank."))
+    closemessage
+    playse(SE_SHIP)
+    fadescreen(FADE_TO_BLACK)
+    delay(60)
+    warpsilent(MAP_FURONG_VILLAGE, 22, 11)
+    waitstate
+    release
 }

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+DON'T RUN THIS AGAIN: the maps and people it made have been edited by hand since (Tiksi phase 1, 2026-12-16:
+joins, warps, Guardians, "Outsider" lines), and it would undo that work.
+
 Placeholder maps for the Tiksi routes (Route 401-410) and Tanoby Delta, laid out from the user's
 Tiksi region-map tagging (dev_scripts/region_map_tagger/tags_tiksi.json) and terrain art.
 

@@ -22,4 +22,4 @@ Route406_EventScript_Npc1_Text_0:
 # 9 "data/maps/Route406/scripts.pory"
 	.string "Tanglyn Town is at the east end. Have\n"
 	.string "you seen the murals there? They're\l"
-	.string "older than Tosa!$"
+	.string "older than Tosa, Outsider!$"

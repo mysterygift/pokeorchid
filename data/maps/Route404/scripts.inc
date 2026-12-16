@@ -21,5 +21,5 @@ Route404_EventScript_Sign_Text_0:
 Route404_EventScript_Npc1_Text_0:
 # 9 "data/maps/Route404/scripts.pory"
 	.string "Drake Base Camp is where climbers rest\n"
-	.string "before Mt. Drake. Warm stew, cold\l"
-	.string "nights.$"
+	.string "before Mt. Drake. Warm stew, hard beds.\l"
+	.string "You'll be glad of both, Outsider.$"

@@ -20,5 +20,6 @@ Route402_EventScript_Sign_Text_0:
 
 Route402_EventScript_Npc1_Text_0:
 # 9 "data/maps/Route402/scripts.pory"
-	.string "Mt. Drake starts just north of here. Its\n"
-	.string "peaks are higher than anything in Tosa.$"
+	.string "Mt. Drake starts just north of here,\n"
+	.string "Outsider. Its peaks are higher than\l"
+	.string "anything in Tosa.$"

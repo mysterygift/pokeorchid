@@ -6,5 +6,5 @@ script Route409_EventScript_Sign {
 }
 
 script Route409_EventScript_Npc1 {
-    msgbox(format("Feel that chill? Tiksi is warm everywhere else. The cold comes from the cave at the end of this route…"), MSGBOX_NPC)
+    msgbox(format("Feel that chill, Outsider? Tiksi is warm everywhere else. The cold comes from the cave at the end of this route…"), MSGBOX_NPC)
 }

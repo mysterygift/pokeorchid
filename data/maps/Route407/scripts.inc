@@ -20,6 +20,6 @@ Route407_EventScript_Sign_Text_0:
 
 Route407_EventScript_Npc1_Text_0:
 # 9 "data/maps/Route407/scripts.pory"
-	.string "Ube City's to the north and Furong\n"
-	.string "Village is south. This road joins the\l"
-	.string "two.$"
+	.string "Ube City's to the west, Outsider, and\n"
+	.string "Furong Village is south. This road joins\l"
+	.string "the two.$"

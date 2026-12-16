@@ -61,7 +61,7 @@ FrigoCave_EventScript_Regi::
 # 31 "data/maps/FrigoCave/scripts.pory"
 	waitmoncry
 # 32 "data/maps/FrigoCave/scripts.pory"
-	setwildbattle SPECIES_REGICE, 40
+	setwildbattle SPECIES_REGICE, 65
 # 33 "data/maps/FrigoCave/scripts.pory"
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 # 34 "data/maps/FrigoCave/scripts.pory"

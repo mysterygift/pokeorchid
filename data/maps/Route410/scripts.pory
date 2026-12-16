@@ -6,5 +6,5 @@ script Route410_EventScript_Sign {
 }
 
 script Route410_EventScript_Npc1 {
-    msgbox(format("Hm? You found this path? Only us locals know about it. It leads down to the delta."), MSGBOX_NPC)
+    msgbox(format("Hm? You found this path, Outsider? Only us locals know about it. It leads down to the delta."), MSGBOX_NPC)
 }

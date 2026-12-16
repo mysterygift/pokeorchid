@@ -20,14 +20,14 @@ DrakeBaseCamp_Text_Sign0:
 // --- tiksi_people.py (generated) ---
 
 script DrakeBaseCamp_EventScript_TiksiNpc1 {
-    msgbox(format("The peak of Mt. Drake is said to be home to an ancient dragon Pokémon. Nobody's climbed high enough to check."), MSGBOX_NPC)
+    msgbox(format("The peak of Mt. Drake is said to be home to an ancient dragon Pokémon. Nobody's climbed high enough to check. Will you, Outsider?"), MSGBOX_NPC)
 }
 
 script DrakeBaseCamp_EventScript_TiksiNpc2 {
-    msgbox(format("The old stories say this mountain was carved by beams of light from the maw of an ancient Pokémon."), MSGBOX_NPC)
+    msgbox(format("Do you know the old stories, Outsider? They say this mountain was carved by beams of light from the maw of an ancient Pokémon."), MSGBOX_NPC)
 }
 
 script DrakeBaseCamp_EventScript_TiksiNpc3 {
-    msgbox(format("Some strangers in blue came through last week, heading up the mountain. Didn't say hello."), MSGBOX_NPC)
+    msgbox(format("Some others from over the water came through last week, all in blue, heading up the mountain. You've better manners than they had, Outsider."), MSGBOX_NPC)
 }
 // --- end tiksi_people.py ---

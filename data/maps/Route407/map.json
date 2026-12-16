@@ -17,6 +17,11 @@
       "map": "MAP_ROUTE401",
       "offset": -108,
       "direction": "down"
+    },
+    {
+      "map": "MAP_UBE_CITY",
+      "offset": 2,
+      "direction": "left"
     }
   ],
   "object_events": [

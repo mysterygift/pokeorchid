@@ -20,18 +20,81 @@ FurongVillage_Text_Sign0:
 // --- tiksi_people.py (generated) ---
 
 script FurongVillage_EventScript_TiksiNpc1 {
-    msgbox(format("A boat from Tosa? We don't get many of those. Not legal ones, anyhow."), MSGBOX_NPC)
+    msgbox(format("A boat from Tosa? We don't get many of those, Outsider. Not legal ones, anyhow."), MSGBOX_NPC)
 }
 
 script FurongVillage_EventScript_TiksiNpc2 {
-    msgbox(format("Tiksi is a hard land. The sea feeds us and the mountain watches over us."), MSGBOX_NPC)
+    msgbox(format("Tiksi is a hard land. The sea feeds us and the mountain watches over us. You'll learn that, Outsider."), MSGBOX_NPC)
 }
 
 script FurongVillage_EventScript_TiksiNpc3 {
-    msgbox(format("Are you from Tosa? Grandpa says Tosa people are soft. You look all right to me."), MSGBOX_NPC)
+    msgbox(format("Are you the Outsider? Grandpa says Tosa people are soft. You look all right to me."), MSGBOX_NPC)
 }
 
-script FurongVillage_EventScript_TiksiGuardianGavaniPath {
-    msgbox(format("I am the guardian of Gavani Path. The thunder giant has come home to its cave.\pTiksi's elders swore to keep it from the people. Tread carefully in there."), MSGBOX_NPC)
-}
 // --- end tiksi_people.py ---
+
+// Captain Stern waits on the pier with the ship, so there is always a way back to Tosa.
+script FurongVillage_EventScript_Stern {
+    lock
+    faceplayer
+    msgbox(format("I'll keep the ship ready, {PLAYER}. Do you want to sail back to Wavebreak Town?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Ask in the villages, then follow the roads. Somebody will have seen Team Torrent."))
+        release
+        end
+    }
+    msgbox(format("Back to Tosa it is."))
+    closemessage
+    playse(SE_SHIP)
+    fadescreen(FADE_TO_BLACK)
+    delay(60)
+    warpsilent(MAP_WAVEBREAK_TOWN, 5, 29)
+    waitstate
+    release
+}
+
+// ---- shared by every town in Tiksi ----
+// The nurses, shop clerks, kopi counters and gate attendants. Everyone in Tiksi calls the player "Outsider": it's the custom there, not an insult.
+
+raw `
+@ Called like Common_EventScript_PkmnCenterNurse (VAR_0x800B holds the nurse); only the greeting is Tiksi's own.
+Tiksi_EventScript_PkmnCenterNurse::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 0
+	msgbox Tiksi_Text_NurseWelcome, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_HealPkmn
+	message Tiksi_Text_NurseGoodbye
+	return
+
+Tiksi_EventScript_MartClerk::
+	lock
+	faceplayer
+	message Tiksi_Text_ClerkWelcome
+	waitmessage
+	pokemart Pokemart_DefaultItemList
+	msgbox Tiksi_Text_ClerkGoodbye, MSGBOX_DEFAULT
+	release
+	end
+
+Tiksi_EventScript_Cafe::
+	lock
+	faceplayer
+	message Tiksi_Text_CafeWelcome
+	waitmessage
+	pokemart Common_Pokemart_OrchidCafe
+	msgbox Tiksi_Text_CafeGoodbye, MSGBOX_DEFAULT
+	release
+	end
+`
+
+script Tiksi_EventScript_GatewayAttendant {
+    msgbox(format("The gate's open to everyone, Outsider. Watch your footing out there."), MSGBOX_NPC)
+}
+
+text Tiksi_Text_NurseWelcome { format("Welcome to the Pokémon Center, Outsider. It's a hard road to get here.\pShall we rest your Pokémon?") }
+text Tiksi_Text_NurseGoodbye { format("Go safely, Outsider.") }
+text Tiksi_Text_ClerkWelcome { format("Come in out of the sand, Outsider. What do you need?") }
+text Tiksi_Text_ClerkGoodbye { format("Safe roads, Outsider.") }
+text Tiksi_Text_CafeWelcome { format("Kopi, bao, kaya toast! It'll get the dust out of your throat, Outsider.") }
+text Tiksi_Text_CafeGoodbye { format("Come back while it's hot!") }

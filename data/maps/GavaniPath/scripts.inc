@@ -61,7 +61,7 @@ GavaniPath_EventScript_Regi::
 # 31 "data/maps/GavaniPath/scripts.pory"
 	waitmoncry
 # 32 "data/maps/GavaniPath/scripts.pory"
-	setwildbattle SPECIES_REGIELEKI, 40
+	setwildbattle SPECIES_REGIELEKI, 65
 # 33 "data/maps/GavaniPath/scripts.pory"
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 # 34 "data/maps/GavaniPath/scripts.pory"

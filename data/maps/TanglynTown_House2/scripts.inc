@@ -10,5 +10,5 @@ TanglynTown_House2_EventScript_Npc1::
 
 TanglynTown_House2_EventScript_Npc1_Text_0:
 # 4 "data/maps/TanglynTown_House2/scripts.pory"
-	.string "Tanglyn's quiet. Just the sea, the\n"
-	.string "murals and the wind.$"
+	.string "Tanglyn's quiet, Outsider. Just the sea,\n"
+	.string "the murals and the wind.$"

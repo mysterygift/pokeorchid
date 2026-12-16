@@ -61,7 +61,7 @@ FerrumShrine_EventScript_Regi::
 # 31 "data/maps/FerrumShrine/scripts.pory"
 	waitmoncry
 # 32 "data/maps/FerrumShrine/scripts.pory"
-	setwildbattle SPECIES_REGISTEEL, 40
+	setwildbattle SPECIES_REGISTEEL, 65
 # 33 "data/maps/FerrumShrine/scripts.pory"
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 # 34 "data/maps/FerrumShrine/scripts.pory"

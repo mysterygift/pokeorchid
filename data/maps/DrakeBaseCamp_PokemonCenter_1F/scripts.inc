@@ -23,7 +23,7 @@ DrakeBaseCamp_PokemonCenter_1F_EventScript_Nurse::
 # 12 "data/maps/DrakeBaseCamp_PokemonCenter_1F/scripts.pory"
 	setvar VAR_0x800B, LOCALID_DRAKE_BASE_CAMP_NURSE
 # 13 "data/maps/DrakeBaseCamp_PokemonCenter_1F/scripts.pory"
-	call Common_EventScript_PkmnCenterNurse
+	call Tiksi_EventScript_PkmnCenterNurse
 # 14 "data/maps/DrakeBaseCamp_PokemonCenter_1F/scripts.pory"
 	waitmessage
 # 15 "data/maps/DrakeBaseCamp_PokemonCenter_1F/scripts.pory"

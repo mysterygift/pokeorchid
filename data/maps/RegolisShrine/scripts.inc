@@ -61,7 +61,7 @@ RegolisShrine_EventScript_Regi::
 # 31 "data/maps/RegolisShrine/scripts.pory"
 	waitmoncry
 # 32 "data/maps/RegolisShrine/scripts.pory"
-	setwildbattle SPECIES_REGIROCK, 40
+	setwildbattle SPECIES_REGIROCK, 65
 # 33 "data/maps/RegolisShrine/scripts.pory"
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 # 34 "data/maps/RegolisShrine/scripts.pory"

@@ -1,14 +1,49 @@
-mapscripts Route403_MapScripts {}
-
+mapscripts Route403_MapScripts {
+    // A beaten guardian stays to one side of the door.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (defeated(TRAINER_GUARDIAN_REGOLIS)) {
+            setobjectxyperm(LOCALID_REGOLIS_GUARDIAN, 17, 4)
+        }
+    }
+}
 
 script Route403_EventScript_Sign {
     msgbox(format("Route 403"), MSGBOX_SIGN)
 }
 
 script Route403_EventScript_Npc1 {
-    msgbox(format("The shrine up north sits in the middle of a desert. The locals won't go near it."), MSGBOX_NPC)
+    msgbox(format("The shrine up north sits in the middle of a desert. We don't go near it, Outsider."), MSGBOX_NPC)
 }
 
-script Route403_EventScript_Guardian1 {
-    msgbox(format("This path leads to Regolis Shrine, in the heart of the desert. The rock giant sleeps there once more.\pI am its guardian. Go if you must."), MSGBOX_NPC)
+// The guardian stands in the doorway and steps aside for good once beaten.
+script Route403_EventScript_Guardian {
+    lock
+    faceplayer
+    if (defeated(TRAINER_GUARDIAN_REGOLIS)) {
+        msgbox(format("Touch nothing in there but the giant, Outsider. The shrine is as our ancestors found it."))
+        release
+        end
+    }
+    msgbox(format("That's far enough, Outsider. I am Tomas, guardian of Regolis Shrine.\pBehind me is a place older than Tiksi. No hand has changed it, and the rock giant sleeps there once more.\pIf you mean to wake it, you'll come through me first. Are you ready?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Sensible. The stone will still be here tomorrow, Outsider."))
+        release
+        end
+    }
+    trainerbattle_no_intro(TRAINER_GUARDIAN_REGOLIS, Route403_Text_GuardianDefeat)
+    msgbox(format("I've stood here forty years and never stepped aside. Go on, Outsider."))
+    closemessage
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) > 15) {
+        applymovement(LOCALID_REGOLIS_GUARDIAN, moves(walk_left * 2, face_down))
+    } else {
+        applymovement(LOCALID_REGOLIS_GUARDIAN, moves(walk_right * 2, face_down))
+    }
+    waitmovement(0)
+    copyobjectxytoperm(LOCALID_REGOLIS_GUARDIAN)
+    release
+}
+
+text Route403_Text_GuardianDefeat {
+    format("Like wind on stone… You've worn me down.")
 }

@@ -74,22 +74,23 @@ UbeCity_EventScript_TiksiNpc4::
 UbeCity_EventScript_TiksiNpc1_Text_0:
 # 31 "data/maps/UbeCity/scripts.pory"
 	.string "Silph Co.'s Tiksi office! Well… it's more\n"
-	.string "of a cupboard. Sales have been slow.$"
+	.string "of a cupboard. Sales have been slow,\l"
+	.string "Outsider.$"
 
 UbeCity_EventScript_TiksiNpc2_Text_0:
 # 35 "data/maps/UbeCity/scripts.pory"
 	.string "Ube's the only city in Tiksi. Which is why\n"
 	.string "it's the only place with a decent cup of\l"
-	.string "tea.$"
+	.string "tea. Have one before you go, Outsider.$"
 
 UbeCity_EventScript_TiksiNpc3_Text_0:
 # 39 "data/maps/UbeCity/scripts.pory"
 	.string "The guardians keep watch at the old\n"
 	.string "shrines. If they're standing at the\l"
-	.string "doors, something's very wrong.$"
+	.string "doors, Outsider, something's very wrong.$"
 
 UbeCity_EventScript_TiksiNpc4_Text_0:
 # 43 "data/maps/UbeCity/scripts.pory"
-	.string "My dad says Tosa people think we're\n"
-	.string "backward. We've got a fountain! Have\l"
-	.string "they got a fountain?$"
+	.string "Hi, Outsider! My dad says Tosa people\n"
+	.string "think we're backward. We've got a\l"
+	.string "fountain! Have they got a fountain?$"
