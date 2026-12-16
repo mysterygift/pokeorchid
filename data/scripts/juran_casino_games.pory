@@ -1,0 +1,345 @@
+// The games, the two windows and the old man on the casino's floor, once it's reopened (docs/orchid/juran_casino_games.md). The people
+// and the tables that call them are in data/maps/JuranCasino/map.json, and the games themselves in src/blackjack.c, src/liars_dice.c
+// and src/lucky_wheel.c. The tables can be reached before it reopens too, so each one has to see whether it's open first
+
+script(local) Casino_EventScript_NotYet {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_REOPENED) {
+        msgbox(format("The tables are all taken, by people who can't seem to lose."))
+        releaseall
+        end
+    }
+    return
+}
+
+script(local) Casino_EventScript_CheckCoinCase {
+    checkitem(ITEM_COIN_CASE)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("You can't play without a Coin Case."))
+        releaseall
+        end
+    }
+    return
+}
+
+// ---- The games ----
+
+script Casino_EventScript_Blackjack {
+    lockall
+    call(Casino_EventScript_NotYet)
+    call(Casino_EventScript_CheckCoinCase)
+    msgbox(format("Blackjack! Get nearer to 21 than I do, but not over it. Care to sit down?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        special(PlayBlackjack)
+    } else {
+        msgbox(format("The cards will be here when you are."))
+    }
+    releaseall
+    end
+}
+
+script Casino_EventScript_LiarsDice {
+    lockall
+    call(Casino_EventScript_NotYet)
+    call(Casino_EventScript_CheckCoinCase)
+    msgbox(format("Liar's dice! Shake your cup, say what you like, and don't get caught. The last one in takes the pot. Are you in?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        special(PlayLiarsDice)
+    } else {
+        msgbox(format("An honest answer! You'd never have lasted."))
+    }
+    releaseall
+    end
+}
+
+script Casino_EventScript_LuckyWheel {
+    lockall
+    call(Casino_EventScript_NotYet)
+    call(Casino_EventScript_CheckCoinCase)
+    msgbox(format("The lucky wheel! Up to six times your coins on one spin, or a Voltorb and nothing at all. Will you try it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        special(PlayLuckyWheel)
+    } else {
+        msgbox(format("It isn't going anywhere. Well, round and round."))
+    }
+    releaseall
+    end
+}
+
+// ---- The booth's left window: coins, at Two Island's prices ----
+
+const COINS_FEW = 50
+const COINS_MANY = 500
+const PRICE_FEW = 1000
+const PRICE_MANY = 10000
+
+script Casino_EventScript_CoinClerk {
+    lock
+    faceplayer
+    checkitem(ITEM_COIN_CASE)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Coins are sold at this window. But you've nothing to keep them in! You'll need a Coin Case."))
+        release
+        end
+    }
+    message(format("Coins are sold at this window. How many would you like?"))
+    waitmessage
+    showmoneybox(0, 0)
+    showcoinsbox(0, 5)
+    multichoicedefault(15, 0, MULTI_GAME_CORNER_COINS, 0, FALSE)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            setvar(VAR_0x8008, COINS_FEW)
+            checkmoney(PRICE_FEW)
+        case 1:
+            setvar(VAR_0x8008, COINS_MANY)
+            checkmoney(PRICE_MANY)
+        default:
+            msgbox(format("Another time, then. Good luck!"))
+            call(Casino_EventScript_HideBoxes)
+            release
+            end
+    }
+    // VAR_RESULT is whether there's the money
+    copyvar(VAR_0x8009, VAR_RESULT)
+    checkcoins(VAR_0x800A)
+    addvar(VAR_0x800A, VAR_0x8008)
+    if (var(VAR_0x800A) > MAX_COINS) {
+        msgbox(format("Your Coin Case won't hold that many more!"))
+    } elif (var(VAR_0x8009) == FALSE) {
+        msgbox(format("You haven't enough money for that many, I'm afraid."))
+    } else {
+        addcoins(VAR_0x8008)
+        if (var(VAR_0x8008) == COINS_FEW) {
+            removemoney(PRICE_FEW)
+        } else {
+            removemoney(PRICE_MANY)
+        }
+        updatemoneybox
+        updatecoinsbox
+        playse(SE_SHOP)
+        msgbox(format("Here are your coins. Good luck!"))
+    }
+    call(Casino_EventScript_HideBoxes)
+    release
+    end
+}
+
+script(local) Casino_EventScript_HideBoxes {
+    closemessage
+    hidemoneybox
+    hidecoinsbox
+    return
+}
+
+// ---- And its right one: Pokémon, for coins ----
+// VAR_0x8008 is the prize, VAR_0x8009 its level and VAR_0x800A what it costs
+
+script Casino_EventScript_PrizeClerk {
+    lock
+    faceplayer
+    checkitem(ITEM_COIN_CASE)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Prizes are at this window, for anybody with the coins. Come back when you've a Coin Case."))
+        release
+        end
+    }
+    msgbox(format("Prizes are at this window! Every one of them has been well looked after, and is hoping for somebody to go home with."))
+    while (var(VAR_RESULT) != MULTI_B_PRESSED) {
+        message(format("Who would you like to meet?"))
+        waitmessage
+        showcoinsbox(0, 0)
+        dynmultipush("Mr. Mime{CLEAR_TO 66}1000", SPECIES_MR_MIME)
+        dynmultipush("Klefki{CLEAR_TO 66}1500", SPECIES_KLEFKI)
+        dynmultipush("Morpeko{CLEAR_TO 66}2000", SPECIES_MORPEKO)
+        dynmultipush("Togepi{CLEAR_TO 66}3000", SPECIES_TOGEPI)
+        dynmultipush("Munchlax{CLEAR_TO 66}4000", SPECIES_MUNCHLAX)
+        dynmultipush("Eevee{CLEAR_TO 66}5000", SPECIES_EEVEE)
+        dynmultipush("Porygon{CLEAR_TO 66}6500", SPECIES_PORYGON)
+        dynmultipush("Dreepy{CLEAR_TO 66}9999", SPECIES_DREEPY)
+        dynmultipush("Nobody today", MULTI_B_PRESSED)
+        dynmultistack(29, 0, FALSE, 6, FALSE, SPECIES_MR_MIME, DYN_MULTICHOICE_CB_SHOW_PKMN)
+        copyvar(VAR_0x8008, VAR_RESULT)
+        setvar(VAR_0x8009, 25)
+        switch (var(VAR_0x8008)) {
+            case SPECIES_MR_MIME: setvar(VAR_0x800A, 1000)
+            case SPECIES_KLEFKI: setvar(VAR_0x800A, 1500)
+            case SPECIES_MORPEKO: setvar(VAR_0x800A, 2000)
+            case SPECIES_TOGEPI:
+                setvar(VAR_0x8009, 10)
+                setvar(VAR_0x800A, 3000)
+            case SPECIES_MUNCHLAX:
+                setvar(VAR_0x8009, 20)
+                setvar(VAR_0x800A, 4000)
+            case SPECIES_EEVEE:
+                setvar(VAR_0x8009, 20)
+                setvar(VAR_0x800A, 5000)
+            case SPECIES_PORYGON: setvar(VAR_0x800A, 6500)
+            case SPECIES_DREEPY:
+                setvar(VAR_0x8009, 30)
+                setvar(VAR_0x800A, 9999)
+            default: setvar(VAR_0x8008, MULTI_B_PRESSED)
+        }
+        if (var(VAR_0x8008) != MULTI_B_PRESSED) {
+            call(Casino_EventScript_OfferPrize)
+        }
+        copyvar(VAR_RESULT, VAR_0x8008)
+    }
+    msgbox(format("Good luck on the floor!"))
+    closemessage
+    hidecoinsbox
+    release
+    end
+}
+
+script(local) Casino_EventScript_OfferPrize {
+    bufferspeciesname(STR_VAR_1, VAR_0x8008)
+    buffernumberstring(STR_VAR_2, VAR_0x8009)
+    buffernumberstring(STR_VAR_3, VAR_0x800A)
+    showmonpic(VAR_0x8008, 10, 3)
+    playmoncry(VAR_0x8008, CRY_MODE_NORMAL)
+    msgbox(format("{STR_VAR_1}, Level {STR_VAR_2}, for {STR_VAR_3} coins. Shall I fetch it?"), MSGBOX_YESNO)
+    hidemonpic
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    checkcoins(VAR_RESULT)
+    if (var(VAR_RESULT) < VAR_0x800A) {
+        msgbox(format("You haven't enough coins for that one. Not yet!"))
+        return
+    }
+    // Paid for only once it's been handed over: if there's nowhere to put it, nothing's taken
+    givemon(VAR_0x8008, VAR_0x8009)
+    copyvar(VAR_0x800B, VAR_RESULT)
+    if (var(VAR_0x800B) == MON_CANT_GIVE) {
+        msgbox(format("You've no room for it, I'm afraid. It'll be here when you have."))
+        return
+    }
+    removecoins(VAR_0x800A)
+    updatecoinsbox
+    playse(SE_SHOP)
+    waitse
+    copyvar(VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8008)
+    bufferspeciesname(STR_VAR_1, VAR_0x8008)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received {STR_VAR_1}!"))
+    waitmessage
+    waitfanfare
+    msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
+    closemessage
+    hidecoinsbox
+    if (var(VAR_0x800B) == MON_GIVEN_TO_PARTY) {
+        if (var(VAR_RESULT) == YES) {
+            call(Common_EventScript_GetGiftMonPartySlot)
+            call(Common_EventScript_NameReceivedPartyMon)
+            lock
+        }
+    } else {
+        if (var(VAR_RESULT) == YES) {
+            call(Common_EventScript_NameReceivedBoxMon)
+        }
+        call(Common_EventScript_TransferredToPC)
+    }
+    return
+}
+
+// ---- The old man: on his way out as you first come in, and never seen again. FLAG_RECEIVED_COIN_CASE is once he's gone ----
+// FLAG_TEMP_4 hides him. VAR_TEMP_4 is 1 when he's to start by himself (JuranCasino's map scripts), in from the front doors or the side
+
+script Casino_EventScript_SetOldMan {
+    setflag(FLAG_TEMP_4)
+    setvar(VAR_TEMP_4, 0)
+    if (flag(FLAG_RECEIVED_COIN_CASE)) {
+        return
+    }
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_REOPENED) {
+        return
+    }
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) < 16) {
+        return // from the back rooms: he can wait until you come in properly
+    }
+    clearflag(FLAG_TEMP_4)
+    setvar(VAR_TEMP_4, 1)
+    if (var(VAR_0x8004) < 8) {
+        setobjectxyperm(LOCALID_JURAN_CASINO_OLD_MAN, 10, 16)
+        setobjectmovementtype(LOCALID_JURAN_CASINO_OLD_MAN, MOVEMENT_TYPE_FACE_LEFT)
+    } elif (var(VAR_0x8004) == 13) {
+        setobjectxyperm(LOCALID_JURAN_CASINO_OLD_MAN, 13, 11)
+    } else {
+        setobjectxyperm(LOCALID_JURAN_CASINO_OLD_MAN, 14, 11)
+    }
+    return
+}
+
+script Casino_EventScript_OldManScene {
+    lockall
+    setvar(VAR_TEMP_4, 0)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) < 8) {
+        // You're in one of the side door's three cells, 2 to 4. He comes along the row above it
+        applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp)
+        switch (var(VAR_0x8004)) {
+            case 2: applymovement(LOCALID_JURAN_CASINO_OLD_MAN, Casino_Movement_OldManLeft8)
+            case 3: applymovement(LOCALID_JURAN_CASINO_OLD_MAN, Casino_Movement_OldManLeft7)
+            default: applymovement(LOCALID_JURAN_CASINO_OLD_MAN, Casino_Movement_OldManLeft6)
+        }
+    } else {
+        applymovement(LOCALID_JURAN_CASINO_OLD_MAN, Casino_Movement_OldManDown)
+    }
+    waitmovement(0)
+    msgbox(format("Blast…can't believe I've lost it all."))
+    checkitem(ITEM_COIN_CASE)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("I won't be needing this coin case anymore, here take it."))
+        giveitem(ITEM_COIN_CASE)
+    } else {
+        msgbox(format("You've got a coin case already? Then you'll be out here next. Hmph."))
+    }
+    closemessage
+    setflag(FLAG_RECEIVED_COIN_CASE)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    switch (var(VAR_0x8004)) {
+        case 13: applymovement(LOCALID_JURAN_CASINO_OLD_MAN, Casino_Movement_OldManOutRight)
+        case 14: applymovement(LOCALID_JURAN_CASINO_OLD_MAN, Casino_Movement_OldManOutLeft)
+        case 4: applymovement(LOCALID_JURAN_CASINO_OLD_MAN, Casino_Movement_OldManOutLeft)
+        default: applymovement(LOCALID_JURAN_CASINO_OLD_MAN, Casino_Movement_OldManOutRight)
+    }
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_JURAN_CASINO_OLD_MAN)
+    delay(20)
+    releaseall
+    end
+}
+
+movement(local) Casino_Movement_OldManDown {
+    walk_down * 5
+}
+
+movement(local) Casino_Movement_OldManLeft8 {
+    walk_left * 8
+    walk_in_place_faster_down
+}
+
+movement(local) Casino_Movement_OldManLeft7 {
+    walk_left * 7
+    walk_in_place_faster_down
+}
+
+movement(local) Casino_Movement_OldManLeft6 {
+    walk_left * 6
+    walk_in_place_faster_down
+}
+
+// The other half of the doorway from yours
+movement(local) Casino_Movement_OldManOutRight {
+    walk_right
+    walk_down
+}
+
+movement(local) Casino_Movement_OldManOutLeft {
+    walk_left
+    walk_down
+}
