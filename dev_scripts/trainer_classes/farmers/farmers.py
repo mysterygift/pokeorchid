@@ -375,7 +375,7 @@ HAT = [".....KKKKKK.....",                                                      
        ".KKKKKKKKKKKKKK."]
 
 
-def ow(base, colour, heads, hat, props):
+def ow(base, colour, heads, hat, props, hat_y=9):
     sheet = load(O + base + ".png", (0, 0, 144, 32))
     out = [["."] * 144 for _ in range(32)]
     for i, view in enumerate(VIEW):
@@ -384,7 +384,7 @@ def ow(base, colour, heads, hat, props):
         stamp(f, 0, 0, ["_" * 16] * (21 + dy))
         remap(f, lambda x, y, v: colour(x, y - dy, v))
         stamp(f, 0, 16 + dy, heads[view])
-        stamp(f, 0, 9 + dy, hat)
+        stamp(f, 0, hat_y + dy, hat)
         props(f, i, view, dy)
         for y in range(32):
             out[y][16 * i:16 * i + 16] = f[y]

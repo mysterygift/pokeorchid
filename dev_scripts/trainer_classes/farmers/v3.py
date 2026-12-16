@@ -169,7 +169,7 @@ def ow_b():
                           "...baabccddnn...",
                           "...chhbccddn....",
                           "....dcccddn....."]}
-        return real(base, colour, heads, hat, props)
+        return real(base, colour, heads, hat, props, hat_y=10)                  # one pixel lower than V2, at the owner's request
     V1.ow = with_hoe
     c = V1.ow_b()
     V1.ow = real
