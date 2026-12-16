@@ -185,21 +185,22 @@ The owner wants all three of the men drawn for him in the game (16 December 2026
 | Look | Battle sprite | Overworld sprite | Who |
 |---|---|---|---|
 | The hotelier: linen suit, Panama hat, jade cane | `TRAINER_PIC_HOTELIER` | `OBJ_EVENT_GFX_HOTELIER` | Tycoon Lee |
-| The banker: bottle-green suit, gold tie, silver hair | `TRAINER_PIC_BANKER` | `OBJ_EVENT_GFX_BANKER` | No name or scene yet |
-| The big boss: cream suit, batik shirt, sunglasses, a carrot | `TRAINER_PIC_BIG_BOSS` | `OBJ_EVENT_GFX_BIG_BOSS` | No name or scene yet |
+| The banker: bottle-green suit, gold tie, silver hair | `TRAINER_PIC_BANKER` | `OBJ_EVENT_GFX_BANKER` | Tycoon Pak, `TRAINER_TYCOON_PAK`. No scene yet |
+| The big boss: cream suit, batik shirt, sunglasses, a carrot | `TRAINER_PIC_BIG_BOSS` | `OBJ_EVENT_GFX_BIG_BOSS` | Tycoon Baz, `TRAINER_TYCOON_BAZ`. No scene yet |
 
-They're drawn by `dev_scripts/pinestamp_allotments/tycoon.py` and put in by `install_tycoons.py`. `TRAINER_CLASS_TYCOON` ("Tycoon") is new, and any of them can use it.
+They're drawn by `dev_scripts/pinestamp_allotments/tycoon.py` and put in by `install_tycoons.py`. `TRAINER_CLASS_TYCOON` ("Tycoon") is new, and all three use it.
+Pak's and Baz's teams (three each, Lv 40 to 42) are stand-ins until they have a scene to be fought in.
 
 ## Notes for T2
 
 - `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED` and the key card open the side door. The act is `ALLOTMENT_ACT_OVER` once he's beaten in Pinestamp.
 - The struct has 7 spare bits (`tycoonSpare`) for T2's own progress.
 - His ledger already says "Paid to T., for loading and for hands", and his last words point at Juran City. Nobody in T1 says "Torrent".
-- The banker and the big boss could be in the counting room or the office. T2's plan has only Lee in it so far.
+- Tycoon Pak and Tycoon Baz could be in the counting room or the office. T2's plan has only Lee in it so far.
 
 ## To decide
 
-1. Who the banker and the big boss are.
+1. What Tycoon Pak and Tycoon Baz do for Team Torrent, where the player meets them, and their real teams.
 
-**Decided** (the owner, 16 December 2026): his name; he's the hotelier; he keeps the spare orange stall, so the ones in `mockups/tycoon_2_stalls.png` aren't used; signing
+**Decided** (the owner, 16 December 2026): his name; he's the hotelier; the banker is Tycoon Pak and the big boss is Tycoon Baz; he keeps the spare orange stall, so the ones in `mockups/tycoon_2_stalls.png` aren't used; signing
 costs no more than the plan says; his grip builds up even if the player refuses, so sales take at most 3 off it a market; and Shelly turns on him in the counting room.

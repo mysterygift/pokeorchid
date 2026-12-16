@@ -192,8 +192,8 @@
 #define TRAINER_DANIAL                      168  // Senoko Gym (was TRAINER_SANTIAGO)
 #define TRAINER_KOK_WAI                     169  // Senoko Gym (was TRAINER_GILBERT)
 #define TRAINER_GRAND_TABLE                 170  // Pinestamp's tycoon (was TRAINER_FRANKLIN)
-#define TRAINER_KEVIN                       171  // FREE
-#define TRAINER_JACK                        172  // FREE
+#define TRAINER_TYCOON_PAK                  171  // Orchid: works with Team Torrent, for later (was TRAINER_KEVIN)
+#define TRAINER_TYCOON_BAZ                  172  // Orchid: the same (was TRAINER_JACK)
 #define TRAINER_DUDLEY                      173  // FREE
 #define TRAINER_CHAD                        174  // FREE
 #define TRAINER_TONY_2                      175
