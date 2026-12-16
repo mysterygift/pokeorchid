@@ -52,6 +52,15 @@ script Casino_EventScript_LiarsDice {
     end
 }
 
+// The other two who play it. What they say is true: LiarsDice_Think plays them that way
+script Casino_EventScript_Mei {
+    msgbox(format("Mei: I only say what I can nearly see. If I bid high, dear, believe me."), MSGBOX_NPC)
+}
+
+script Casino_EventScript_Rex {
+    msgbox(format("Rex: Me, bluff? Never! Well, hardly ever. All right, most of the time."), MSGBOX_NPC)
+}
+
 script Casino_EventScript_LuckyWheel {
     lockall
     call(Casino_EventScript_NotYet)

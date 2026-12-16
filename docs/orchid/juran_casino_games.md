@@ -49,6 +49,7 @@ Calling LIAR lifts the cups, and whoever was wrong is out. The last one in takes
 
 - **Mei** is careful, **the house** plays the odds and **Rex** bluffs. None of them can see under another cup: the code hands them only what a
   player at that seat would know.
+- Mei and Rex stand at the two ends of the table on the casino floor. Talk to them and each gives away how they play.
 - **The pot pays three and a half bets**, not four. With all four, a very good player would have made coins for ever.
 
 | How the player plays | Back per 100 |
