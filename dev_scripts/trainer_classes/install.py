@@ -6,7 +6,7 @@ Run from dev_scripts/trainer_classes/:  python install.py [--force] [id ...]   (
                out/<id>_ow.png    -> graphics/object_events/pics/people/<name>.png
 - Replacements (same job): the vanilla PNG is first copied to <name>-og.png (only if no -og exists yet),
   then overwritten in place.
-- School Kid F: her OW palette out/npc_school_kid_f.pal -> graphics/object_events/palettes/.
+- School Kid F and the Farmers: their OW palettes (OWN_PALETTES) out/<palette>.pal -> graphics/object_events/palettes/.
 
 Every PNG is written as a 4-bit, 16-colour indexed PNG (out/ files carry 256-entry palettes, which would
 make gbagfx emit 512-byte .gbapal files). Checks: front pics 64x64, OW sheets 144x32 (9 frames of 16x32,
@@ -49,11 +49,13 @@ SPRITES = [
     ('punk',              'punk',         'new',     'npc_pink'),
     ('sage',              'sage',         'new',     'npc_pink'),
     ('sage_leader',       'sage_leader',  'new',     'npc_white'),
+    ('farmer_m',          'farmer_m',     'new',     'npc_farmer'),
+    ('farmer_f',          'farmer_f',     'new',     'npc_farmer'),
     # OW only: the Pkmn Ranger class + front pics are vanilla; vanilla reused the Camper/Picnicker OWs
     ('ranger_m',          'pokemon_ranger_m', 'ow',  'npc_white'),
     ('ranger_f',          'pokemon_ranger_f', 'ow',  'npc_white'),
 ]
-OWN_PALETTES = {'npc_school_kid_f'}
+OWN_PALETTES = {'npc_school_kid_f', 'npc_farmer'}
 # 'replace' entries whose OW is new (no vanilla OW to back up as -og)
 NEW_OW = {'edit_school_kid_f'}
 
@@ -146,10 +148,9 @@ def main(only=(), force=False):
             if van.size != (144, 32):
                 errors.append(f'{name}: vanilla OW is {van.size}, not 144x32')
         write16(dst, (144, 32), px, pal)
-    if not only or 'edit_school_kid_f' in only:
-        shutil.copy2(os.path.join(OUT, 'npc_school_kid_f.pal'),
-                     os.path.join(NPC_PAL_DIR, 'npc_school_kid_f.pal'))
-        print('palette -> graphics/object_events/palettes/npc_school_kid_f.pal')
+    for npc in sorted({s[3] for s in SPRITES if (not only or s[0] in only) and s[3] in OWN_PALETTES}):
+        shutil.copy2(os.path.join(OUT, npc + '.pal'), os.path.join(NPC_PAL_DIR, npc + '.pal'))
+        print(f'palette -> graphics/object_events/palettes/{npc}.pal')
     if errors:
         print('\n'.join('ERROR ' + e for e in errors))
         sys.exit(1)

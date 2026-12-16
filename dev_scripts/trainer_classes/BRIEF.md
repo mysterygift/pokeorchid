@@ -17,6 +17,8 @@ Singapore. Round 1 = mockups for design review. Round 2 wired every drawn sprite
   overwrite it from `out/`. Front traced from the owner's art; OW = owner's bald Biker head on the Port Worker body, npc_pink.
 - SAGE, SAGE LEADER (added later): supplied art from Pokémon Heart and Soul 2.0, used as is. `classes/sage.py` converts
   `sheets/sage*.png` to `out/`. OWs match npc_pink (Sage) and npc_white (Sage Leader) exactly.
+- FARMER (added later): `farmers/v3.py` draws them and `classes/farmer.py` copies the picks to `out/`. FARMER_M started from the Bug Maniac
+  and Camper, FARMER_F from Tourist F (with the FRLG Painter's legs) and the Picnicker. The two OWs share npc_farmer (OBJ_EVENT_PAL_TAG_NPC_FARMER).
 - The FRLG shared palettes npc_blue/pink/green/white are now built in Emerald mode too (they were behind
   `#if IS_FRLG`), so Emerald-mode NPCs can use them.
 

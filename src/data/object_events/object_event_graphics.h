@@ -531,6 +531,9 @@ const u32 gObjectEventPic_Banker[] = INCGFX_U32("graphics/object_events/pics/peo
 const u16 gObjectEventPal_Banker[] = INCGFX_U16("graphics/object_events/palettes/banker.pal", ".gbapal");
 const u32 gObjectEventPic_BigBoss[] = INCGFX_U32("graphics/object_events/pics/people/big_boss.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_BigBoss[] = INCGFX_U16("graphics/object_events/palettes/big_boss.pal", ".gbapal");
+const u32 gObjectEventPic_FarmerM[] = INCGFX_U32("graphics/object_events/pics/people/farmer_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_FarmerF[] = INCGFX_U32("graphics/object_events/pics/people/farmer_f.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_NpcFarmer[] = INCGFX_U16("graphics/object_events/palettes/npc_farmer.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SchoolKidF[] = INCGFX_U32("graphics/object_events/pics/people/school_kid_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 // Orchid Holon: Holon Lake stone sphere (the glowing palette is swapped in by Holon_SetSphereGlow)

@@ -1492,6 +1492,14 @@ static const struct SpriteFrameImage sPicTable_BigBoss[] = {
     overworld_ascending_frames(gObjectEventPic_BigBoss, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_FarmerM[] = {
+    overworld_ascending_frames(gObjectEventPic_FarmerM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_FarmerF[] = {
+    overworld_ascending_frames(gObjectEventPic_FarmerF, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_SageLeader[] = {
     overworld_ascending_frames(gObjectEventPic_SageLeader, 2, 4),
 };

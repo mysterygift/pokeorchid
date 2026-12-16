@@ -56,6 +56,8 @@ WIRING = {
     'punk':              ('PUNK',         'PUNK',        'Punk',        'PUNK'),
     'sage':              ('SAGE',         'SAGE',        'Sage',        'SAGE'),
     'sage_leader':       ('SAGE_LEADER',  'SAGE_LEADER', 'Sage Leader', 'SAGE_LEADER'),
+    'farmer_m':          ('FARMER_M',     'FARMER',      'Farmer',      'FARMER_M'),
+    'farmer_f':          ('FARMER_F',     'FARMER',      'Farmer',      'FARMER_F'),
     'ranger_m':          ('POKEMON_RANGER_M', 'PKMN_RANGER', 'PKMN RANGER', 'POKEMON_RANGER_M'),
     'ranger_f':          ('POKEMON_RANGER_F', 'PKMN_RANGER', 'PKMN RANGER', 'POKEMON_RANGER_F'),
 }

@@ -548,6 +548,10 @@ const u32 gTrainerFrontPic_Banker[] = INCGFX_U32("graphics/trainers/front_pics/b
 const u16 gTrainerPalette_Banker[] = INCGFX_U16("graphics/trainers/front_pics/banker.png", ".gbapal");
 const u32 gTrainerFrontPic_BigBoss[] = INCGFX_U32("graphics/trainers/front_pics/big_boss.png", ".4bpp.smol");
 const u16 gTrainerPalette_BigBoss[] = INCGFX_U16("graphics/trainers/front_pics/big_boss.png", ".gbapal");
+const u32 gTrainerFrontPic_FarmerM[] = INCGFX_U32("graphics/trainers/front_pics/farmer_m.png", ".4bpp.smol");
+const u16 gTrainerPalette_FarmerM[] = INCGFX_U16("graphics/trainers/front_pics/farmer_m.png", ".gbapal");
+const u32 gTrainerFrontPic_FarmerF[] = INCGFX_U32("graphics/trainers/front_pics/farmer_f.png", ".4bpp.smol");
+const u16 gTrainerPalette_FarmerF[] = INCGFX_U16("graphics/trainers/front_pics/farmer_f.png", ".gbapal");
 const u32 gTrainerFrontPic_SageLeader[] = INCGFX_U32("graphics/trainers/front_pics/sage_leader.png", ".4bpp.smol");
 const u16 gTrainerPalette_SageLeader[] = INCGFX_U16("graphics/trainers/front_pics/sage_leader.png", ".gbapal");
 
@@ -1430,6 +1434,14 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_BIG_BOSS] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_BigBoss, gTrainerPalette_BigBoss),
+    },
+    [TRAINER_PIC_FARMER_M] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_FarmerM, gTrainerPalette_FarmerM),
+    },
+    [TRAINER_PIC_FARMER_F] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_FarmerF, gTrainerPalette_FarmerF),
     },
     [TRAINER_PIC_SAGE_LEADER] =
     {
