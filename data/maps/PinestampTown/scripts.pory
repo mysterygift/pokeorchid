@@ -1,7 +1,28 @@
 mapscripts PinestampTown_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_PINESTAMP_TOWN) // Fly
+        call(PinestampTown_EventScript_CheckMarket)
     }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
+            call(PinestampTown_EventScript_SetUpMarket)
+        }
+    }
+}
+
+// The market is on Wednesdays and Saturdays, 6:00 to 20:00. Checked on arrival only, so it never changes in front of the player
+script PinestampTown_EventScript_CheckMarket {
+    setflag(FLAG_TEMP_PINESTAMP_HIDE_MARKET)
+    clearflag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)
+    specialvar(VAR_RESULT, Script_GetDayOfWeek)
+    if (var(VAR_RESULT) == WEEKDAY_WED || var(VAR_RESULT) == WEEKDAY_SAT) {
+        gettime
+        if (var(VAR_0x8000) >= 6 && var(VAR_0x8000) < 20) {
+            clearflag(FLAG_TEMP_PINESTAMP_HIDE_MARKET)
+            setflag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)
+        }
+    }
+    return
 }
 
 script PinestampTown_EventScript_TownSign {
@@ -23,4 +44,147 @@ script PinestampTown_EventScript_Npc2 {
 
 script PinestampTown_EventScript_Npc3 {
     msgbox(format("Most Trainers pass straight through on their way somewhere else. Stop and smell the pines, I say."), MSGBOX_NPC)
+}
+
+// Market day
+
+script PinestampTown_EventScript_Greengrocer {
+    msgbox(format("Pak choi, tomatoes, carrots! Everything on this stall grew right here in Pinestamp."), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_Baker {
+    msgbox(format("Bread, still warm! I've been baking since four this morning."), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_HoneySeller {
+    msgbox(format("The jam is my own recipe, dear. The honey is all Combee's work."), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_Florist {
+    msgbox(format("I pick them before sunrise, while they're still cool. That way they last all week."), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_SatayGriller {
+    msgbox(format("The secret is in the peanut sauce. No, I won't tell you what it is!"), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_CoconutSeller {
+    msgbox(format("Fresh coconut! Fresh sugarcane juice! Nothing beats it in the dry season."), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_KuehSeller {
+    msgbox(format("Kueh in every colour! It's my grandmother's recipe, so I'm not allowed to change a thing."), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_ShavedIceSeller {
+    msgbox(format("Shaved ice! Eat it quickly. In this heat, it's a race!"), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_Shopper1 {
+    msgbox(format("I came for the satay. Then I smelled the bread. Now I can't decide!"), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_Shopper2 {
+    msgbox(format("I come up from Changu City every market day. You can't get jam like this at a Poké Mart."), MSGBOX_NPC)
+}
+
+script PinestampTown_EventScript_Shopper3 {
+    msgbox(format("Wednesdays and Saturdays, six in the morning until eight at night. I haven't missed a market in years."), MSGBOX_NPC)
+}
+
+// Any other time. On market day the stall's own seller answers instead
+script PinestampTown_EventScript_PackedStall {
+    if (!flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
+        msgbox(format("The stall is packed up.\p“Market days: Wednesday and Saturday, 6 AM to 8 PM”"), MSGBOX_SIGN)
+    }
+    end
+}
+
+// Printed by dev_scripts/pinestamp_tileset/town_layouts.py --market
+script PinestampTown_EventScript_SetUpMarket {
+    setmetatile(19, 14, 0x2A0, FALSE)
+    setmetatile(20, 14, 0x2A1, FALSE)
+    setmetatile(21, 14, 0x2A2, FALSE)
+    setmetatile(22, 14, 0x330, FALSE)
+    setmetatile(23, 14, 0x331, FALSE)
+    setmetatile(24, 14, 0x332, FALSE)
+    setmetatile(25, 14, 0x310, FALSE)
+    setmetatile(26, 14, 0x311, FALSE)
+    setmetatile(27, 14, 0x312, FALSE)
+    setmetatile(28, 14, 0x350, FALSE)
+    setmetatile(29, 14, 0x351, FALSE)
+    setmetatile(30, 14, 0x352, FALSE)
+    setmetatile(19, 15, 0x2A8, TRUE)
+    setmetatile(20, 15, 0x2A9, TRUE)
+    setmetatile(21, 15, 0x2AA, TRUE)
+    setmetatile(22, 15, 0x338, TRUE)
+    setmetatile(23, 15, 0x339, TRUE)
+    setmetatile(24, 15, 0x33A, TRUE)
+    setmetatile(25, 15, 0x318, TRUE)
+    setmetatile(26, 15, 0x319, TRUE)
+    setmetatile(27, 15, 0x31A, TRUE)
+    setmetatile(28, 15, 0x358, TRUE)
+    setmetatile(29, 15, 0x359, TRUE)
+    setmetatile(30, 15, 0x35A, TRUE)
+    setmetatile(19, 16, 0x2B0, TRUE)
+    setmetatile(20, 16, 0x2B1, FALSE)
+    setmetatile(21, 16, 0x2B2, TRUE)
+    setmetatile(22, 16, 0x340, TRUE)
+    setmetatile(23, 16, 0x341, FALSE)
+    setmetatile(24, 16, 0x342, TRUE)
+    setmetatile(25, 16, 0x320, TRUE)
+    setmetatile(26, 16, 0x321, FALSE)
+    setmetatile(27, 16, 0x322, TRUE)
+    setmetatile(28, 16, 0x360, TRUE)
+    setmetatile(29, 16, 0x361, FALSE)
+    setmetatile(30, 16, 0x362, TRUE)
+    setmetatile(19, 17, 0x2B8, TRUE)
+    setmetatile(20, 17, 0x2B9, TRUE)
+    setmetatile(21, 17, 0x2BA, TRUE)
+    setmetatile(22, 17, 0x348, TRUE)
+    setmetatile(23, 17, 0x349, TRUE)
+    setmetatile(24, 17, 0x34A, TRUE)
+    setmetatile(25, 17, 0x328, TRUE)
+    setmetatile(26, 17, 0x329, TRUE)
+    setmetatile(27, 17, 0x32A, TRUE)
+    setmetatile(28, 17, 0x368, TRUE)
+    setmetatile(29, 17, 0x369, TRUE)
+    setmetatile(30, 17, 0x36A, TRUE)
+    setmetatile(19, 21, 0x2C0, FALSE)
+    setmetatile(20, 21, 0x2C1, FALSE)
+    setmetatile(21, 21, 0x2C2, FALSE)
+    setmetatile(28, 21, 0x2E0, FALSE)
+    setmetatile(29, 21, 0x2E1, FALSE)
+    setmetatile(30, 21, 0x2E2, FALSE)
+    setmetatile(19, 22, 0x2C8, TRUE)
+    setmetatile(20, 22, 0x2C9, TRUE)
+    setmetatile(21, 22, 0x2CA, TRUE)
+    setmetatile(22, 22, 0x296, FALSE)
+    setmetatile(23, 22, 0x297, FALSE)
+    setmetatile(26, 22, 0x2E6, FALSE)
+    setmetatile(27, 22, 0x2E7, FALSE)
+    setmetatile(28, 22, 0x2E8, TRUE)
+    setmetatile(29, 22, 0x2E9, TRUE)
+    setmetatile(30, 22, 0x2EA, TRUE)
+    setmetatile(19, 23, 0x2D0, TRUE)
+    setmetatile(20, 23, 0x2D1, FALSE)
+    setmetatile(21, 23, 0x2D2, TRUE)
+    setmetatile(22, 23, 0x29E, FALSE)
+    setmetatile(23, 23, 0x29F, FALSE)
+    setmetatile(26, 23, 0x2EE, FALSE)
+    setmetatile(27, 23, 0x2EF, FALSE)
+    setmetatile(28, 23, 0x2F0, TRUE)
+    setmetatile(29, 23, 0x2F1, FALSE)
+    setmetatile(30, 23, 0x2F2, TRUE)
+    setmetatile(19, 24, 0x2D8, TRUE)
+    setmetatile(20, 24, 0x2D9, TRUE)
+    setmetatile(21, 24, 0x2DA, TRUE)
+    setmetatile(22, 24, 0x2A6, TRUE)
+    setmetatile(23, 24, 0x2A7, TRUE)
+    setmetatile(26, 24, 0x2F6, TRUE)
+    setmetatile(27, 24, 0x2F7, TRUE)
+    setmetatile(28, 24, 0x2F8, TRUE)
+    setmetatile(29, 24, 0x2F9, TRUE)
+    setmetatile(30, 24, 0x2FA, TRUE)
+    return
 }

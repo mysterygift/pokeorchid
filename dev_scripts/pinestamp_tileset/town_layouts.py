@@ -1,6 +1,7 @@
 """Pinestamp Town map mockups, drawn cell by cell from the installed tilesets, so an approved one can be written as a map.bin as it is.
 usage: .venv/bin/python -B dev_scripts/pinestamp_tileset/town_layouts.py   -> mockups/v3_*.png and the checks, touches no map
        ... town_layouts.py --install   -> writes the normal day of layout B, the one picked, over PinestampTown's map.bin
+       ... town_layouts.py --market    -> prints the script lines that set up the stalls on market day
 
 Rules checked here:
   - a piece stands on the ground it was made for (grass or plain sand), and on nothing else
@@ -203,8 +204,10 @@ def town_b(day, farm=False):
     elif day == "market":
         stalls(t, ["Harvest vegetables", "Bakery", "Honey and jam", "Flowers"], back), stalls(t, ["Satay grill", "Coconut and sugarcane"], front)
         t.piece("Lanterns, 11 cells", 19, 18)
-        t.piece("Kueh cart", 22, 22), t.piece("Shaved ice cart", 26, 22), t.piece("Allotment surplus mat", 24, 9)
-        t.people += [("boy_1.png", 21, 19), ("beauty.png", 26, 18), ("expert_m.png", 25, 8), ("gentleman.png", 28, 19)]
+        t.piece("Kueh cart", 22, 22), t.piece("Shaved ice cart", 26, 22)
+        if farm:
+            t.piece("Allotment surplus mat", 24, 9)
+        t.people += [("hawker_f.png", 22, 23), ("girl_1.png", 26, 23), ("boy_1.png", 21, 19), ("beauty.png", 27, 18), ("gentleman.png", 28, 19)]
     else:
         stalls(t, ["Goldeen scooping", "Candyfloss", "Festival masks", "Ring toss and prizes"], back), stalls(t, ["Satay grill", "Coconut and sugarcane"], front)
         t.piece("Bunting, 11 cells", 19, 18)
@@ -224,9 +227,20 @@ def install():
     print("PinestampTown", t.w, "x", t.h)
 
 
+def market():
+    """the cells market day changes, as the setmetatile lines of PinestampTown_EventScript_SetUpMarket"""
+    a, b = town_b("normal"), town_b("market")
+    for y in range(a.h):
+        for x in range(a.w):
+            if a.g[x, y][:2] != b.g[x, y][:2]:
+                print("    setmetatile(%d, %d, 0x%03X, %s)" % (x, y, b.g[x, y][0], "TRUE" if b.g[x, y][1] else "FALSE"))
+
+
 if __name__ == "__main__":
     if "--install" in sys.argv:
         sys.exit(install())
+    if "--market" in sys.argv:
+        sys.exit(market())
     for k, f, title, sub in (("a", town_a, "Layout A: market square on the road", "The approved festival scene, kept together. 32 x 36, eight rows taller than today"),
                              ("b", town_b, "Layout B: village green", "Stalls on a green with lanes round it, and a fourth log house for the bakery. 42 x 38")):
         ims = []

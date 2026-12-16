@@ -656,3 +656,4 @@ gSpecials::
 	def_special UnfreezeObjectsKeepLock
 	def_special TextAutoScrollOn
 	def_special TextAutoScrollOff
+	def_special Script_GetDayOfWeek
