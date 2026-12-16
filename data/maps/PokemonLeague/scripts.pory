@@ -103,21 +103,38 @@ script VictoryVillage_EventScript_AceTomas {
 }
 
 // Talent scouts: Pokétopia's Battle Park, and Leagues overseas
+// The Battle Park opens after Tiksi, so its four scouts are recruiting for it until FLAG_TEAM_TORRENT_FINISHED is set
 
 script VictoryVillage_EventScript_ScoutFactory {
-    msgbox(format("I'm a talent scout for the Battle Factory on Pokétopia. We lend you the Pokémon, so I'm only interested in how you think.\pThe Trainer on the left thinks very quickly indeed."), MSGBOX_NPC)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("I'm a talent scout for the Battle Factory on Pokétopia. We lend you the Pokémon, so I'm only interested in how you think.\pThe Trainer on the left thinks very quickly indeed."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I'm a talent scout for the Battle Factory, which opens soon on Pokétopia. We'll lend you the Pokémon, so I'm only interested in how you think.\pThe Trainer on the left thinks very quickly indeed."), MSGBOX_NPC)
+    }
 }
 
 script VictoryVillage_EventScript_ScoutDungeon {
-    msgbox(format("I scout for the Battle Dungeon. It goes down thirty floors, and you can't see what's waiting for you on any of them.\pI'm looking for somebody who stays calm in the dark."), MSGBOX_NPC)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("I scout for the Battle Dungeon. It goes down thirty floors, and you can't see what's waiting for you on any of them.\pI'm looking for somebody who stays calm in the dark."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I'm scouting for the Battle Dungeon, which is still being built. It will go down thirty floors, and you won't be able to see what's waiting for you on any of them.\pI'm looking for somebody who stays calm in the dark."), MSGBOX_NPC)
+    }
 }
 
 script VictoryVillage_EventScript_ScoutSpire {
-    msgbox(format("Good day to you. I represent the Battle Spire at the Battle Park on Pokétopia.\pIt has a hundred floors, and the Spire Tycoon waits at the top. If you do well at the League, I do hope that you will think of us."), MSGBOX_NPC)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("Good day to you. I represent the Battle Spire at the Battle Park on Pokétopia.\pIt has a hundred floors, and the Spire Tycoon waits at the top. If you do well at the League, I do hope that you will think of us."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Good day to you. I represent the Battle Spire, part of the Battle Park that will soon open on Pokétopia.\pIt will have a hundred floors, with the Spire Tycoon waiting at the top. If you do well at the League, I do hope that you will think of us when we open."), MSGBOX_NPC)
+    }
 }
 
 script VictoryVillage_EventScript_ScoutClub {
-    msgbox(format("The Battle Club pays me to find Trainers with style. Winning helps, of course, but a crowd wants a show.\pYou have a certain something. I'll be watching how you get on."), MSGBOX_NPC)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("The Battle Club pays me to find Trainers with style. Winning helps, of course, but a crowd wants a show.\pYou have a certain something. I'll be watching how you get on."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The Battle Club is paying me to find Trainers with style before its doors open. Winning helps, of course, but a crowd wants a show.\pYou have a certain something. I'll be watching how you get on."), MSGBOX_NPC)
+    }
 }
 
 script VictoryVillage_EventScript_ScoutPaldea {

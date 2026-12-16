@@ -153,97 +153,125 @@ VictoryVillage_EventScript_AceTomas::
 
 
 VictoryVillage_EventScript_ScoutFactory::
-# 108 "data/maps/PokemonLeague/scripts.pory"
+# 109 "data/maps/PokemonLeague/scripts.pory"
+	goto_if_set FLAG_TEAM_TORRENT_FINISHED, VictoryVillage_EventScript_ScoutFactory_1
+# 112 "data/maps/PokemonLeague/scripts.pory"
+	msgbox VictoryVillage_EventScript_ScoutFactory_Text_1, MSGBOX_NPC
+	return
+
+VictoryVillage_EventScript_ScoutFactory_1:
+# 110 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_ScoutFactory_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_ScoutDungeon::
-# 112 "data/maps/PokemonLeague/scripts.pory"
+# 117 "data/maps/PokemonLeague/scripts.pory"
+	goto_if_set FLAG_TEAM_TORRENT_FINISHED, VictoryVillage_EventScript_ScoutDungeon_1
+# 120 "data/maps/PokemonLeague/scripts.pory"
+	msgbox VictoryVillage_EventScript_ScoutDungeon_Text_1, MSGBOX_NPC
+	return
+
+VictoryVillage_EventScript_ScoutDungeon_1:
+# 118 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_ScoutDungeon_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_ScoutSpire::
-# 116 "data/maps/PokemonLeague/scripts.pory"
+# 125 "data/maps/PokemonLeague/scripts.pory"
+	goto_if_set FLAG_TEAM_TORRENT_FINISHED, VictoryVillage_EventScript_ScoutSpire_1
+# 128 "data/maps/PokemonLeague/scripts.pory"
+	msgbox VictoryVillage_EventScript_ScoutSpire_Text_1, MSGBOX_NPC
+	return
+
+VictoryVillage_EventScript_ScoutSpire_1:
+# 126 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_ScoutSpire_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_ScoutClub::
-# 120 "data/maps/PokemonLeague/scripts.pory"
+# 133 "data/maps/PokemonLeague/scripts.pory"
+	goto_if_set FLAG_TEAM_TORRENT_FINISHED, VictoryVillage_EventScript_ScoutClub_1
+# 136 "data/maps/PokemonLeague/scripts.pory"
+	msgbox VictoryVillage_EventScript_ScoutClub_Text_1, MSGBOX_NPC
+	return
+
+VictoryVillage_EventScript_ScoutClub_1:
+# 134 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_ScoutClub_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_ScoutPaldea::
-# 124 "data/maps/PokemonLeague/scripts.pory"
+# 141 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_ScoutPaldea_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_ScoutGalar::
-# 128 "data/maps/PokemonLeague/scripts.pory"
+# 145 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_ScoutGalar_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_ScoutUnova::
-# 132 "data/maps/PokemonLeague/scripts.pory"
+# 149 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_ScoutUnova_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_TouristGarden::
-# 138 "data/maps/PokemonLeague/scripts.pory"
+# 155 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_TouristGarden_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_TouristLost::
-# 142 "data/maps/PokemonLeague/scripts.pory"
+# 159 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_TouristLost_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_TouristInn::
-# 146 "data/maps/PokemonLeague/scripts.pory"
+# 163 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_TouristInn_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_Cameraman::
-# 150 "data/maps/PokemonLeague/scripts.pory"
+# 167 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_Cameraman_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_PokeFanF::
-# 154 "data/maps/PokemonLeague/scripts.pory"
+# 171 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_PokeFanF_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_PokeFanM::
-# 158 "data/maps/PokemonLeague/scripts.pory"
+# 175 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_PokeFanM_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_PokeFanChild::
-# 162 "data/maps/PokemonLeague/scripts.pory"
+# 179 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_PokeFanChild_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_PokeFanCourt::
-# 166 "data/maps/PokemonLeague/scripts.pory"
+# 183 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_PokeFanCourt_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_SageSpirits::
-# 170 "data/maps/PokemonLeague/scripts.pory"
+# 187 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_SageSpirits_Text_0, MSGBOX_NPC
 	return
 
@@ -359,7 +387,7 @@ VictoryVillage_EventScript_AceTomas_Text_0:
 	.string "through the palace doors.$"
 
 VictoryVillage_EventScript_ScoutFactory_Text_0:
-# 108 "data/maps/PokemonLeague/scripts.pory"
+# 110 "data/maps/PokemonLeague/scripts.pory"
 	.string "I'm a talent scout for the Battle\n"
 	.string "Factory on Pokétopia. We lend you the\l"
 	.string "Pokémon, so I'm only interested in how\l"
@@ -367,16 +395,35 @@ VictoryVillage_EventScript_ScoutFactory_Text_0:
 	.string "The Trainer on the left thinks very\n"
 	.string "quickly indeed.$"
 
-VictoryVillage_EventScript_ScoutDungeon_Text_0:
+VictoryVillage_EventScript_ScoutFactory_Text_1:
 # 112 "data/maps/PokemonLeague/scripts.pory"
+	.string "I'm a talent scout for the Battle\n"
+	.string "Factory, which opens soon on Pokétopia.\l"
+	.string "We'll lend you the Pokémon, so I'm only\l"
+	.string "interested in how you think.\p"
+	.string "The Trainer on the left thinks very\n"
+	.string "quickly indeed.$"
+
+VictoryVillage_EventScript_ScoutDungeon_Text_0:
+# 118 "data/maps/PokemonLeague/scripts.pory"
 	.string "I scout for the Battle Dungeon. It goes\n"
 	.string "down thirty floors, and you can't see\l"
 	.string "what's waiting for you on any of them.\p"
 	.string "I'm looking for somebody who stays calm\n"
 	.string "in the dark.$"
 
+VictoryVillage_EventScript_ScoutDungeon_Text_1:
+# 120 "data/maps/PokemonLeague/scripts.pory"
+	.string "I'm scouting for the Battle Dungeon,\n"
+	.string "which is still being built. It will go\l"
+	.string "down thirty floors, and you won't be\l"
+	.string "able to see what's waiting for you on\l"
+	.string "any of them.\p"
+	.string "I'm looking for somebody who stays calm\n"
+	.string "in the dark.$"
+
 VictoryVillage_EventScript_ScoutSpire_Text_0:
-# 116 "data/maps/PokemonLeague/scripts.pory"
+# 126 "data/maps/PokemonLeague/scripts.pory"
 	.string "Good day to you. I represent the Battle\n"
 	.string "Spire at the Battle Park on Pokétopia.\p"
 	.string "It has a hundred floors, and the Spire\n"
@@ -384,16 +431,35 @@ VictoryVillage_EventScript_ScoutSpire_Text_0:
 	.string "at the League, I do hope that you will\l"
 	.string "think of us.$"
 
+VictoryVillage_EventScript_ScoutSpire_Text_1:
+# 128 "data/maps/PokemonLeague/scripts.pory"
+	.string "Good day to you. I represent the Battle\n"
+	.string "Spire, part of the Battle Park that will\l"
+	.string "soon open on Pokétopia.\p"
+	.string "It will have a hundred floors, with the\n"
+	.string "Spire Tycoon waiting at the top. If you\l"
+	.string "do well at the League, I do hope that\l"
+	.string "you will think of us when we open.$"
+
 VictoryVillage_EventScript_ScoutClub_Text_0:
-# 120 "data/maps/PokemonLeague/scripts.pory"
+# 134 "data/maps/PokemonLeague/scripts.pory"
 	.string "The Battle Club pays me to find\n"
 	.string "Trainers with style. Winning helps, of\l"
 	.string "course, but a crowd wants a show.\p"
 	.string "You have a certain something. I'll be\n"
 	.string "watching how you get on.$"
 
+VictoryVillage_EventScript_ScoutClub_Text_1:
+# 136 "data/maps/PokemonLeague/scripts.pory"
+	.string "The Battle Club is paying me to find\n"
+	.string "Trainers with style before its doors\l"
+	.string "open. Winning helps, of course, but a\l"
+	.string "crowd wants a show.\p"
+	.string "You have a certain something. I'll be\n"
+	.string "watching how you get on.$"
+
 VictoryVillage_EventScript_ScoutPaldea_Text_0:
-# 124 "data/maps/PokemonLeague/scripts.pory"
+# 141 "data/maps/PokemonLeague/scripts.pory"
 	.string "I've flown in from the Paldea League.\n"
 	.string "Our Champions are ranked by how they\l"
 	.string "battle, not by how many battles they\l"
@@ -402,7 +468,7 @@ VictoryVillage_EventScript_ScoutPaldea_Text_0:
 	.string "told, so I'm writing everything down.$"
 
 VictoryVillage_EventScript_ScoutGalar_Text_0:
-# 128 "data/maps/PokemonLeague/scripts.pory"
+# 145 "data/maps/PokemonLeague/scripts.pory"
 	.string "I scout for the Galar League, where we\n"
 	.string "battle in stadiums with fifty thousand\l"
 	.string "people watching.\p"
@@ -411,67 +477,67 @@ VictoryVillage_EventScript_ScoutGalar_Text_0:
 	.string "every bit as good.$"
 
 VictoryVillage_EventScript_ScoutUnova_Text_0:
-# 132 "data/maps/PokemonLeague/scripts.pory"
+# 149 "data/maps/PokemonLeague/scripts.pory"
 	.string "The Unova League sent me to look for\n"
 	.string "new talent. I was only meant to stay for\l"
 	.string "a week, and that was two months ago.\p"
 	.string "The breakfast at the inn is remarkable.$"
 
 VictoryVillage_EventScript_TouristGarden_Text_0:
-# 138 "data/maps/PokemonLeague/scripts.pory"
+# 155 "data/maps/PokemonLeague/scripts.pory"
 	.string "The sages rake this garden every\n"
 	.string "morning, and the whole summit as well.\l"
 	.string "I've been watching the stones for so\l"
 	.string "long that my tour left without me.$"
 
 VictoryVillage_EventScript_TouristLost_Text_0:
-# 142 "data/maps/PokemonLeague/scripts.pory"
+# 159 "data/maps/PokemonLeague/scripts.pory"
 	.string "I only wanted to photograph the palace\n"
 	.string "roof. Nobody told me that I would have\l"
 	.string "to climb a mountain to reach it!$"
 
 VictoryVillage_EventScript_TouristInn_Text_0:
-# 146 "data/maps/PokemonLeague/scripts.pory"
+# 163 "data/maps/PokemonLeague/scripts.pory"
 	.string "I'm staying at the inn. You can hear the\n"
 	.string "Trainers practising their victory\l"
 	.string "speeches through the walls.$"
 
 VictoryVillage_EventScript_Cameraman_Text_0:
-# 150 "data/maps/PokemonLeague/scripts.pory"
+# 167 "data/maps/PokemonLeague/scripts.pory"
 	.string "I film every challenger who walks\n"
 	.string "through that gate. Most of them wave\l"
 	.string "on the way up, and very few of them\l"
 	.string "wave on the way down.$"
 
 VictoryVillage_EventScript_PokeFanF_Text_0:
-# 154 "data/maps/PokemonLeague/scripts.pory"
+# 171 "data/maps/PokemonLeague/scripts.pory"
 	.string "We took the first train this morning to\n"
 	.string "get a good place by the court. My little\l"
 	.string "one has been shouting for both sides at\l"
 	.string "once.$"
 
 VictoryVillage_EventScript_PokeFanM_Text_0:
-# 158 "data/maps/PokemonLeague/scripts.pory"
+# 175 "data/maps/PokemonLeague/scripts.pory"
 	.string "I've got Fue's autograph on this fan,\n"
 	.string "and I've got Mawray's on this cap. I only\l"
 	.string "need Siya's and the captain's, and then\l"
 	.string "I'll have them all!$"
 
 VictoryVillage_EventScript_PokeFanChild_Text_0:
-# 162 "data/maps/PokemonLeague/scripts.pory"
+# 179 "data/maps/PokemonLeague/scripts.pory"
 	.string "I'm going to be in the Elite Four when\n"
 	.string "I'm bigger. I'm going to use only\l"
 	.string "Pikachu, and nobody can stop me.$"
 
 VictoryVillage_EventScript_PokeFanCourt_Text_0:
-# 166 "data/maps/PokemonLeague/scripts.pory"
+# 183 "data/maps/PokemonLeague/scripts.pory"
 	.string "I come to the practice court every\n"
 	.string "weekend. You can see tomorrow's\l"
 	.string "Champion here today, and you don't even\l"
 	.string "need a ticket.$"
 
 VictoryVillage_EventScript_SageSpirits_Text_0:
-# 170 "data/maps/PokemonLeague/scripts.pory"
+# 187 "data/maps/PokemonLeague/scripts.pory"
 	.string "This little house is for the spirits who\n"
 	.string "lived on the hill before the League was\l"
 	.string "built. We keep the flame burning inside\l"
