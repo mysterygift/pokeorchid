@@ -1,0 +1,147 @@
+// The counting room: Tycoon Pak over the money, then Shelly in front of the vault. She battles first, reads the plans for the Grand
+// Juran Resort afterwards, and takes her people away for good
+
+mapscripts JuranCasino_CountingRoom_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(JuranCasino_EventScript_SetPeople)
+        if (var(VAR_RESULT) >= JURAN_CASINO_SHELLY) {
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(JuranCasino_GetState)
+        if (var(VAR_RESULT) >= JURAN_CASINO_SHELLY) {
+            setmetatile(8, 2, METATILE_JuranCasinoBack_VaultDoor, FALSE)
+        }
+    }
+}
+
+script JuranCasino_CountingRoom_EventScript_Pak {
+    trainerbattle_single(TRAINER_TYCOON_PAK, JuranCasino_CountingRoom_Text_PakIntro, JuranCasino_CountingRoom_Text_PakDefeat)
+    msgbox(format("I only lend the money. What it's spent on is between the borrower and the small print.\pAnd I wouldn't bother Torrent's friend over there. She hasn't been paid yet."), MSGBOX_AUTOCLOSE)
+}
+
+text JuranCasino_CountingRoom_Text_PakIntro { format("Four hundred and six, four hundred and seven… You've made me lose count. Do you know what that costs?") }
+text JuranCasino_CountingRoom_Text_PakDefeat { format("A loss. How very unusual.") }
+
+script JuranCasino_CountingRoom_EventScript_ShellyTalk {
+    msgbox(format("SHELLY: Not another step."), MSGBOX_NPC)
+}
+
+// All the way across the room, so there's no getting past her
+script JuranCasino_CountingRoom_EventScript_Shelly {
+    lockall
+    playse(SE_PIN)
+    applymovement(LOCALID_JURAN_CASINO_SHELLY, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    while (var(VAR_0x8004) < 8) {
+        applymovement(LOCALID_PLAYER, moves(walk_right))
+        waitmovement(0)
+        addvar(VAR_0x8004, 1)
+    }
+    while (var(VAR_0x8004) > 8) {
+        applymovement(LOCALID_PLAYER, moves(walk_left))
+        waitmovement(0)
+        subvar(VAR_0x8004, 1)
+    }
+    applymovement(LOCALID_PLAYER, moves(face_up))
+    applymovement(LOCALID_JURAN_CASINO_SHELLY, moves(walk_down))
+    waitmovement(0)
+    msgbox(format("SHELLY: You. Of course it's you.\pI came for our money, and you walk in with half my grunts behind you, sitting on the floor."))
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("SHELLY: There's no team to fight for any more. But these are still my people, and this is how they eat. So come on!"))
+    } else {
+        msgbox(format("SHELLY: Team Torrent doesn't come cheap, and we don't get paid if you get through that vault. So come on!"))
+    }
+    trainerbattle_no_intro(TRAINER_JURAN_CASINO_SHELLY, JuranCasino_CountingRoom_Text_ShellyDefeat)
+    msgbox(format("SHELLY: Fine. Go on through. What's he got in there that's worth all this, anyway? More plans?"))
+    closemessage
+    applymovement(LOCALID_JURAN_CASINO_SHELLY, moves(face_up, delay_16, walk_right * 3, walk_up * 3))
+    waitmovement(0)
+    delay(60)
+    msgbox(format("“Grand Juran Resort.\nPhase one: Pinestamp, car park. Phase two: Tosa Reserve, golf course. Drain the pools. Clear the trees.”"))
+    msgbox(format("“Wild Pokémon: to be relocated.\nSee Sales.”"))
+    closemessage
+    applymovement(LOCALID_JURAN_CASINO_SHELLY, Common_Movement_WalkInPlaceFasterDown)
+    waitmovement(0)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("SHELLY: I told them it was only crates. Load the crates, take the money, don't ask.\pI should have asked. We had one good idea in the whole of Team Torrent, and it was leaving that forest alone."))
+    } else {
+        msgbox(format("SHELLY: He told us it was hotels. Hotels!\pTeam Torrent wants Tosa given back to the Pokémon. All of it. And we've been carrying the bags for a man who's selling it by the square metre."))
+    }
+    msgbox(format("SHELLY: I'm not proud of everything we do. But I won't do this."))
+    closemessage
+    applymovement(LOCALID_JURAN_CASINO_SHELLY, moves(walk_down, walk_left * 3, face_up))
+    waitmovement(0)
+    delay(20)
+    playse(SE_UNLOCK)
+    setmetatile(8, 2, METATILE_JuranCasinoBack_VaultDoor, FALSE)
+    special(DrawWholeMapView)
+    delay(40)
+    applymovement(LOCALID_JURAN_CASINO_SHELLY, Common_Movement_WalkInPlaceFasterDown)
+    waitmovement(0)
+    msgbox(format("SHELLY: There. He's through the vault, and he's on his own now.\pEveryone out! Drop the crates, drop the aprons. We don't work here any more."))
+    msgbox(format("SHELLY: And take this, kid. Your Pokémon look worse than mine. Don't thank me. I'd hate it."))
+    closemessage
+    setvar(VAR_0x8004, JURAN_CASINO_SHELLY)
+    callnative(JuranCasino_SetState)
+    setvar(VAR_TEMP_1, 1)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_JURAN_CASINO_SHELLY)
+    removeobject(LOCALID_JURAN_CASINO_PAK)
+    playfanfare(MUS_HEAL)
+    waitfanfare
+    special(HealPlayerParty)
+    callnative(UpdateFollowingPokemon)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("Shelly's medicine did its work. Your Pokémon are fully healed!\pThe room's very quiet. Tycoon Pak has slipped away too, and some of the money with them."))
+    releaseall
+    end
+}
+
+text JuranCasino_CountingRoom_Text_ShellyDefeat {
+    format("Tch! Every single time!")
+}
+
+script JuranCasino_CountingRoom_EventScript_Plans {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        msgbox(format("The plans for the Grand Juran Resort. Somebody's written “NO” across them, quite large."), MSGBOX_SIGN)
+        end
+    }
+    msgbox(format("“Grand Juran Resort.”\nPinestamp is the car park."), MSGBOX_SIGN)
+    end
+}
+
+script JuranCasino_CountingRoom_EventScript_Vault {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_SHELLY) {
+        msgbox(format("The vault door's shut, and as thick as a mattress."), MSGBOX_SIGN)
+    }
+    end
+}
+
+script JuranCasino_CountingRoom_EventScript_Money {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        msgbox(format("Last night's takings, counted twice."), MSGBOX_SIGN)
+        end
+    }
+    msgbox(format("Stacks of notes, still warm from the machine that counts them. Each one's marked with three green waves."), MSGBOX_SIGN)
+    end
+}
+
+// ---- After it reopens ----
+
+script JuranCasino_CountingRoom_EventScript_Teller1 {
+    msgbox(format("We pay the stalls back today. Every one in the ledger, with interest. The flower stall says no. She wants an apology first."), MSGBOX_NPC)
+}
+
+script JuranCasino_CountingRoom_EventScript_Teller2 {
+    msgbox(format("It doesn't take long to count, now that people win sometimes."), MSGBOX_NPC)
+}
+
+script JuranCasino_CountingRoom_EventScript_Monitors {
+    msgbox(format("All six screens show this room. Somebody doesn't trust the people who do the counting."), MSGBOX_SIGN)
+}

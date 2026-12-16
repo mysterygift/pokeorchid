@@ -422,6 +422,7 @@ extern const u8 Debug_EventScript_AllotmentFurniture[];
 extern const u8 Debug_EventScript_TycoonAct[];
 extern const u8 Debug_EventScript_TycoonContract[];
 extern const u8 Debug_EventScript_TycoonGrip[];
+extern const u8 Debug_EventScript_JuranCasino[];
 extern const u8 Debug_EventScript_GiveCut[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -809,6 +810,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Casino: blackjack"),        DebugAction_ExecuteScript, Debug_EventScript_CasinoBlackjack },
     { COMPOUND_STRING("Casino: liar's dice"),      DebugAction_ExecuteScript, Debug_EventScript_CasinoLiarsDice },
     { COMPOUND_STRING("Casino: lucky wheel"),      DebugAction_ExecuteScript, Debug_EventScript_CasinoLuckyWheel },
+    { COMPOUND_STRING("Juran casino: next step"),  DebugAction_ExecuteScript, Debug_EventScript_JuranCasino },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };

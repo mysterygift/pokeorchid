@@ -992,6 +992,30 @@ const struct Tileset gTileset_GenericBuilding =
     .callback = NULL,
 };
 
+// The casino in Juran City: the floor, and the rigged machines
+const struct Tileset gTileset_JuranCasino =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JuranCasino,
+    .palettes = gTilesetPalettes_JuranCasino,
+    .metatiles = gMetatiles_JuranCasino,
+    .metatileAttributes = gMetatileAttributes_JuranCasino,
+    .callback = NULL,
+};
+
+// Behind them: the stores, the counting room and the office
+const struct Tileset gTileset_JuranCasinoBack =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JuranCasinoBack,
+    .palettes = gTilesetPalettes_JuranCasinoBack,
+    .metatiles = gMetatiles_JuranCasinoBack,
+    .metatileAttributes = gMetatileAttributes_JuranCasinoBack,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_MauvilleGameCorner =
 {
     .isCompressed = TRUE,

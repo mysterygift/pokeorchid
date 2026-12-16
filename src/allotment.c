@@ -19,6 +19,7 @@
 #include "fieldmap.h"
 #include "item.h"
 #include "item_menu.h"
+#include "juran_casino.h"
 #include "line_break.h"
 #include "malloc.h"
 #include "menu.h"
@@ -90,6 +91,7 @@ STATIC_ASSERT(ALLOTMENT_GOOD_COUNT <= ALLOTMENT_GOOD_CAPACITY, AllotmentGoodsFit
 STATIC_ASSERT(ALLOTMENT_GOOD_COUNT <= ALLOTMENT_SELL_EVERYTHING, AllotmentGoodsFitTheMenu);
 STATIC_ASSERT(ALLOTMENT_CROP_COUNT <= ALLOTMENT_SEED_CAPACITY, AllotmentSeedsFitTheSave);
 STATIC_ASSERT(ALLOTMENT_GOOD_COUNT <= ALLOTMENT_GOOD_CAPACITY - ALLOTMENT_CROP_COUNT, AllotmentTycoonsCropsFitTheSave); // see CountSold
+STATIC_ASSERT(KITCHEN_BUYS < 8, AllotmentKitchenFitsTheSave);
 STATIC_ASSERT(OFFER_MARKETS < 8 && UNDERCUT_MARKETS < 7 && SIGNED_MARKETS < 7, AllotmentMarketsFitTheSave);
 STATIC_ASSERT(GRIP_SOLD_OFF_A_DAY < 4, AllotmentGripSoldOffFitsTheSave);
 STATIC_ASSERT(ALLOTMENT_RESIDENT_COUNT <= 8, AllotmentResidentsFitTheDailyBits);
@@ -542,9 +544,15 @@ static u32 GetSoldToday(u32 good, u32 buyer)
     return gSaveBlock3Ptr->allotment.soldDay == GetToday() ? *CountSold(good, buyer) : 0;
 }
 
-// How many more of a good a buyer will take. Only the tycoon ever says no
+// How many more of a good a buyer will take. Only the tycoon and the hotel's kitchen ever say no
 static u32 GetRoomFor(u32 good, u32 buyer)
 {
+    if (buyer == ALLOTMENT_BUYER_KITCHEN) // whatever it is, and only what somebody could eat
+    {
+        if (gSaveBlock3Ptr->allotment.casino != JURAN_CASINO_REOPENED || !(sGoods[good].buyers & ~BUYER(FLORIST)))
+            return 0;
+        return KITCHEN_BUYS - min(gSaveBlock3Ptr->allotment.kitchenSold, KITCHEN_BUYS);
+    }
     if (buyer != ALLOTMENT_BUYER_TYCOON)
         return UINT_MAX;
     if (good >= ALLOTMENT_CROP_COUNT || gSaveBlock3Ptr->allotment.contract != ALLOTMENT_CONTRACT_SIGNED)
@@ -554,7 +562,7 @@ static u32 GetRoomFor(u32 good, u32 buyer)
 
 static bool32 IsBoughtBy(u32 good, u32 buyer)
 {
-    if (buyer == ALLOTMENT_BUYER_TYCOON)
+    if (buyer == ALLOTMENT_BUYER_TYCOON || buyer == ALLOTMENT_BUYER_KITCHEN)
         return GetRoomFor(good, buyer) != 0;
     return buyer == ALLOTMENT_BUYER_MERCHANT || (sGoods[good].buyers >> buyer) & 1;
 }
@@ -590,7 +598,7 @@ u32 Allotment_GetStallPrice(u32 good, u32 buyer, u32 day)
 {
     u32 wanted, glut, price = sGoods[good].price * sBuyerPercents[buyer] / 100;
 
-    if (buyer == ALLOTMENT_BUYER_MERCHANT)
+    if (buyer == ALLOTMENT_BUYER_MERCHANT || buyer == ALLOTMENT_BUYER_KITCHEN)
         return price;
     if (buyer == ALLOTMENT_BUYER_TYCOON) // whatever the rest of the market's doing
         return Allotment_IsPaidWell() ? price : sGoods[good].price * TYCOON_LOW_PERCENT / 100;
@@ -609,7 +617,7 @@ u32 Allotment_GetStallPrice(u32 good, u32 buyer, u32 day)
 // How many of each good it takes before that's enough
 u32 Allotment_GetFullPriceCount(u32 buyer)
 {
-    if (buyer == ALLOTMENT_BUYER_MERCHANT)
+    if (buyer == ALLOTMENT_BUYER_MERCHANT || buyer == ALLOTMENT_BUYER_KITCHEN)
         return UINT_MAX;
     if (buyer == ALLOTMENT_BUYER_TYCOON)
         return TYCOON_BUYS;
@@ -639,7 +647,12 @@ u32 Allotment_Sell(u32 good, u32 buyer, u32 count)
         return 0;
     price = Allotment_GetSalePrice(good, buyer, count);
     farm->goods[good] -= count;
-    if (buyer != ALLOTMENT_BUYER_MERCHANT)
+    if (buyer == ALLOTMENT_BUYER_KITCHEN) // it isn't the market, so the stalls want as much as ever
+    {
+        farm->kitchenSold += count;
+        farm->earned += price;
+    }
+    else if (buyer != ALLOTMENT_BUYER_MERCHANT)
     {
         if (farm->soldDay != day)
         {
@@ -1076,6 +1089,9 @@ void Allotment_NewDay(u32 days)
     farm->giftedToday = 0;
     farm->treatedToday = 0;
     PutByCuts(days);
+    if (Allotment_GetNextMarketDay(0, (GetDayOfWeek() + WEEKDAY_COUNT - (days - 1) % WEEKDAY_COUNT) % WEEKDAY_COUNT) < days)
+        farm->kitchenSold = 0; // there's been a market day, or it's one today
+    JuranCasino_NewDay(days);
     for (i = 0; i < ALLOTMENT_ORDER_COUNT; i++)
     {
         if (farm->orders[i].daysLeft < days)
@@ -2401,7 +2417,7 @@ void Allotment_PushGoodsToSell(void)
         StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ×{STR_VAR_2} ¥{STR_VAR_3}"));
         PushMenuItem(gStringVar4, good);
     }
-    if (kinds > 1)
+    if (kinds > 1 && gSpecialVar_0x8004 != ALLOTMENT_BUYER_KITCHEN) // it hasn't room for everything
     {
         ConvertIntToDecimalStringN(gStringVar1, total, STR_CONV_MODE_LEFT_ALIGN, 6);
         StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Everything ¥{STR_VAR_1}"));
@@ -2417,7 +2433,7 @@ void Allotment_GetMood(void)
 
     StringCopy(gStringVar2, sGoods[good].name);
     Allotment_GetDemand(day, &wanted, &glut);
-    if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT || gSpecialVar_0x8004 == ALLOTMENT_BUYER_TYCOON)
+    if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT || gSpecialVar_0x8004 == ALLOTMENT_BUYER_TYCOON || gSpecialVar_0x8004 == ALLOTMENT_BUYER_KITCHEN)
         gSpecialVar_Result = ALLOTMENT_MOOD_NORMAL;
     else if (GetSoldToday(good, gSpecialVar_0x8004) >= Allotment_GetFullPriceCount(gSpecialVar_0x8004))
         gSpecialVar_Result = ALLOTMENT_MOOD_ENOUGH;
@@ -3751,6 +3767,7 @@ void Allotment_DebugAct(void)
     {
     case ALLOTMENT_ACT_NONE:
         farm->grip = farm->opinionsHeard = farm->contract = farm->evidence = farm->opinion = 0;
+        farm->casino = farm->kitchenSold = 0;
         farm->favours = farm->outsold = farm->signedMarkets = farm->soldToStalls = farm->soldToTycoon = farm->gripSoldOff = 0;
         break;
     case ALLOTMENT_ACT_UNDERCUT:

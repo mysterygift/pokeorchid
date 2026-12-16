@@ -10,6 +10,7 @@
 #include "field_tasks.h"
 #include "fieldmap.h"
 #include "item.h"
+#include "juran_casino.h"
 #include "main.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
@@ -34,6 +35,8 @@
  *      . EndTruckSequence: Sets the moving truck boxes to their final position when the truck sequence ends.
  *      . SecretBasePerStepCallback: Records the decorations in a friend's secret base that the player steps on.
  *      . CrackedFloorPerStepCallback: Breaks cracked floors that the player steps on.
+ *      . RiggedMachinesPerStepCallback: Spins the slot machines in the back rooms of the Juran casino.
+ *      . CasinoCagesPerStepCallback: Keeps the Pokémon in its stores behind their bars.
  *
  *  NOTE: "PerStep" is perhaps misleading. One function in sPerStepCallbacks is called
  *        every frame while in the overworld by Task_RunPerStepCallback regardless of
@@ -68,7 +71,9 @@ static const TaskFunc sPerStepCallbacks[] =
     [STEP_CB_TRUCK]             = EndTruckSequence,
     [STEP_CB_SECRET_BASE]       = SecretBasePerStepCallback,
     [STEP_CB_CRACKED_FLOOR]     = CrackedFloorPerStepCallback,
-    [STEP_CB_ICEFALL_CAVE]      = IcefallCaveIcePerStepCallback
+    [STEP_CB_ICEFALL_CAVE]      = IcefallCaveIcePerStepCallback,
+    [STEP_CB_RIGGED_MACHINES]   = RiggedMachinesPerStepCallback,
+    [STEP_CB_CASINO_CAGES]      = CasinoCagesPerStepCallback,
 };
 
 // The positions of each map space with crackable ice in Icefall Cave.

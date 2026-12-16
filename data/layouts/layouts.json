@@ -7878,6 +7878,72 @@
       "border_filepath": "data/layouts/PinestampCottage_Start/border.bin",
       "blockdata_filepath": "data/layouts/PinestampCottage_Start/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_JURAN_CASINO",
+      "name": "JuranCasino_Layout",
+      "width": 28,
+      "height": 18,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_JuranCasino",
+      "border_filepath": "data/layouts/JuranCasino/border.bin",
+      "blockdata_filepath": "data/layouts/JuranCasino/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_JURAN_CASINO_OPEN",
+      "name": "JuranCasino_Open_Layout",
+      "width": 28,
+      "height": 18,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_JuranCasino",
+      "border_filepath": "data/layouts/JuranCasino_Open/border.bin",
+      "blockdata_filepath": "data/layouts/JuranCasino_Open/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_JURAN_CASINO_MACHINES",
+      "name": "JuranCasino_Machines_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_JuranCasino",
+      "border_filepath": "data/layouts/JuranCasino_Machines/border.bin",
+      "blockdata_filepath": "data/layouts/JuranCasino_Machines/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_JURAN_CASINO_STORES",
+      "name": "JuranCasino_Stores_Layout",
+      "width": 24,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_JuranCasinoBack",
+      "border_filepath": "data/layouts/JuranCasino_Stores/border.bin",
+      "blockdata_filepath": "data/layouts/JuranCasino_Stores/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_JURAN_CASINO_COUNTING_ROOM",
+      "name": "JuranCasino_CountingRoom_Layout",
+      "width": 17,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_JuranCasinoBack",
+      "border_filepath": "data/layouts/JuranCasino_CountingRoom/border.bin",
+      "blockdata_filepath": "data/layouts/JuranCasino_CountingRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_JURAN_CASINO_OFFICE",
+      "name": "JuranCasino_Office_Layout",
+      "width": 15,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_JuranCasinoBack",
+      "border_filepath": "data/layouts/JuranCasino_Office/border.bin",
+      "blockdata_filepath": "data/layouts/JuranCasino_Office/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

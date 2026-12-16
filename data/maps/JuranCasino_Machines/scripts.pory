@@ -1,0 +1,118 @@
+// The rigged machines: one of them's wired to the lock on the doors, and it's the only one that never loses. The spins are in
+// src/juran_casino.c. VAR_TEMP_1 is the machine and VAR_TEMP_2 how the rest of them go. It's a different one each time the player
+// comes in, and after each wrong guess
+
+mapscripts JuranCasino_Machines_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(JuranCasino_EventScript_SetPeople)
+        if (var(VAR_RESULT) < JURAN_CASINO_MACHINES) {
+            callnative(JuranCasino_RigMachines)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(JuranCasino_GetState)
+        if (var(VAR_RESULT) >= JURAN_CASINO_MACHINES) {
+            call(JuranCasino_Machines_EventScript_OpenDoors)
+        }
+    }
+    MAP_SCRIPT_ON_RESUME {
+        setstepcallback(STEP_CB_RIGGED_MACHINES)
+    }
+}
+
+script(local) JuranCasino_Machines_EventScript_OpenDoors {
+    setmetatile(13, 1, METATILE_JuranCasino_MachinesDoor_Left, FALSE)
+    setmetatile(14, 1, METATILE_JuranCasino_MachinesDoor_Right, FALSE)
+    return
+}
+
+script JuranCasino_Machines_EventScript_Machine {
+    lockall
+    callnative(JuranCasino_GetMachine)
+    copyvar(VAR_0x8009, VAR_RESULT)
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        msgbox(format("“Evidence. Do not play.”\nThese are the crooked ones."))
+        releaseall
+        end
+    }
+    if (var(VAR_RESULT) >= JURAN_CASINO_MACHINES) {
+        msgbox(format("The machines have all stopped winning. They've nothing left to hide."))
+        releaseall
+        end
+    }
+    if (var(VAR_0x8009) == CASINO_MACHINE_OFF_1 || var(VAR_0x8009) == CASINO_MACHINE_OFF_2) {
+        msgbox(format("This one's switched off."))
+        releaseall
+        end
+    }
+    msgbox(format("The reels are spinning by themselves.\pIs this the machine that never loses? Pull its lever?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        closemessage
+        releaseall
+        end
+    }
+    closemessage
+    playse(SE_PIN)
+    delay(40)
+    if (var(VAR_0x8009) == VAR_TEMP_1) {
+        playse(SE_UNLOCK)
+        call(JuranCasino_Machines_EventScript_OpenDoors)
+        special(DrawWholeMapView)
+        setvar(VAR_0x8004, JURAN_CASINO_MACHINES)
+        callnative(JuranCasino_SetState)
+        msgbox(format("Three sevens! And behind you, something heavy slides back.\pThe red doors are unlocked!"))
+    } else {
+        playse(SE_FAILURE)
+        callnative(JuranCasino_RigMachines)
+        msgbox(format("Nothing. That one loses now and then.\pThere's a click under the floor. The lock's been wired to a different machine!"))
+    }
+    releaseall
+    end
+}
+
+script JuranCasino_Machines_EventScript_Doors {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) < JURAN_CASINO_MACHINES) {
+        msgbox(format("They're locked, and there's no keyhole. A cable runs from the frame to the slot machines.\pThere's a note taped up for the staff.\p“Wired to the machine that NEVER loses. Watch them a few spins if you forget which. Pull the wrong lever, and it moves!”"), MSGBOX_SIGN)
+    }
+    end
+}
+
+script JuranCasino_Machines_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_JURAN_CASINO_MACHINES_GRUNT_1, JuranCasino_Machines_Text_Grunt1Intro, JuranCasino_Machines_Text_Grunt1Defeat)
+    msgbox(format("They pay out when he says so. All except one. That one can't help itself."), MSGBOX_AUTOCLOSE)
+}
+
+text JuranCasino_Machines_Text_Grunt1Intro { format("Hey! Nobody plays these. They play themselves!") }
+text JuranCasino_Machines_Text_Grunt1Defeat { format("And I had such a good run going.") }
+
+script JuranCasino_Machines_EventScript_Suit {
+    trainerbattle_single(TRAINER_JURAN_CASINO_MACHINES_SUIT, JuranCasino_Machines_Text_SuitIntro, JuranCasino_Machines_Text_SuitDefeat)
+    msgbox(format("From this aisle you can see all sixteen. Four spins is all it takes, if you keep your eyes open."), MSGBOX_AUTOCLOSE)
+}
+
+text JuranCasino_Machines_Text_SuitIntro { format("The house always wins. Allow me to demonstrate.") }
+text JuranCasino_Machines_Text_SuitDefeat { format("Always, I said. Not every time.") }
+
+script JuranCasino_Machines_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_JURAN_CASINO_MACHINES_GRUNT_2, JuranCasino_Machines_Text_Grunt2Intro, JuranCasino_Machines_Text_Grunt2Defeat)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("I had a uniform and no team. He had a team and no uniforms. It made sense at the time."), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(format("You beat me, but you can't beat the doors. I can't either. I've been stuck on this side since lunch."), MSGBOX_AUTOCLOSE)
+    }
+}
+
+text JuranCasino_Machines_Text_Grunt2Intro { format("Nobody gets through these doors. I'm standing right in front of them!") }
+text JuranCasino_Machines_Text_Grunt2Defeat { format("All right, next to them.") }
+
+// ---- After it reopens ----
+
+script JuranCasino_Machines_EventScript_Engineer {
+    msgbox(format("I'm taking the cables out. Thirty metres of them, all to make sure nobody got lucky."), MSGBOX_NPC)
+}
+
+script JuranCasino_Machines_EventScript_Attendant {
+    msgbox(format("We let people look round back here now. The police wanted the machines kept, and the guests want their photo taken with them."), MSGBOX_NPC)
+}

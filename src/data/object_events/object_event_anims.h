@@ -1240,6 +1240,36 @@ static const union AnimCmd sAnim_VehicleGoRight[] =
     ANIMCMD_JUMP(0),
 };
 
+// Parked facing down, rolling facing up and flying facing right. JuranCasino_JetTakesOff does the rest
+static const union AnimCmd sAnim_JetFlying[] =
+{
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_PrivateJet[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_StayStill,
+    [ANIM_STD_FACE_NORTH] = sAnim_VehicleRight,
+    [ANIM_STD_FACE_WEST] = sAnim_StayStill,
+    [ANIM_STD_FACE_EAST] = sAnim_JetFlying,
+    [ANIM_STD_GO_SOUTH] = sAnim_StayStill,
+    [ANIM_STD_GO_NORTH] = sAnim_VehicleRight,
+    [ANIM_STD_GO_WEST] = sAnim_StayStill,
+    [ANIM_STD_GO_EAST] = sAnim_JetFlying,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_StayStill,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_VehicleRight,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_StayStill,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_JetFlying,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_StayStill,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_VehicleRight,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_StayStill,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_JetFlying,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_StayStill,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_VehicleRight,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_StayStill,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_JetFlying,
+};
+
 // Side-on vehicles (digger, forklift): frame 0 faces left, frame 1 right. Any other direction shows the left frame.
 static const union AnimCmd *const sAnimTable_Vehicle[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_StayStill,

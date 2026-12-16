@@ -144,6 +144,7 @@ static const u8 sBuyerPercents[ALLOTMENT_BUYER_COUNT] =
     [ALLOTMENT_BUYER_KUEH]        = 110,
     [ALLOTMENT_BUYER_MERCHANT]    = 50,
     [ALLOTMENT_BUYER_TYCOON]      = 125, // to begin with
+    [ALLOTMENT_BUYER_KITCHEN]     = 125,
 };
 
 // The seed merchant always has these, and more for a friend. The greengrocer has them all
@@ -343,6 +344,7 @@ static const struct { u8 forOrder, forFriend, hearts; } sFurnitureGifts[ALLOTMEN
 
 #define TIGHT_PRICE_COUNT  10   // instead of FULL_PRICE_COUNT
 #define SQUEEZED_CUT       50   // percent of a co-owner's usual share
+#define KITCHEN_BUYS       6    // goods in all, between one market day and the next. struct Allotment's kitchenSold has to hold it
 #define CO_OP_GOODS        20   // sold to any of the stalls in a day, to outsell him
 
 // Where each ALLOTMENT_GRIP_* starts

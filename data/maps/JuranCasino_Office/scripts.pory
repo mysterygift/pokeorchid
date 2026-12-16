@@ -1,0 +1,118 @@
+// The tycoon's office. Tycoon Choi's leaving as the player first comes in. He's on his own after that, and once he's beaten the police
+// take him straight to Changu Airport: the rest of it's in that map's scripts. His name's only in src/data/trainers.party
+
+mapscripts JuranCasino_Office_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(JuranCasino_EventScript_SetPeople)
+        // the others wait for Shelly to leave, but not him
+        if (var(VAR_RESULT) < JURAN_CASINO_GONE) {
+            clearflag(FLAG_TEMP_1)
+        }
+        setflag(FLAG_TEMP_2)
+        if (!flag(FLAG_JURAN_CASINO_CHOI_LEFT) && var(VAR_RESULT) < JURAN_CASINO_GONE) {
+            clearflag(FLAG_TEMP_2)
+            setvar(VAR_TEMP_1, 1)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: JuranCasino_Office_EventScript_ChoiLeaves
+    ]
+}
+
+script JuranCasino_Office_EventScript_ChoiLeaves {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    delay(20)
+    buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI)
+    msgbox(format("TYCOON {STR_VAR_1}: …and if anybody asks, I was never here. I was in Telok, buying carrots."))
+    closemessage
+    applymovement(LOCALID_JURAN_CASINO_CHOI, moves(walk_down * 4, face_left))
+    waitmovement(0)
+    msgbox(format("TYCOON {STR_VAR_1}: Ah. The farmer.\pYou grow a decent carrot. (Crunch.)"))
+    closemessage
+    applymovement(LOCALID_JURAN_CASINO_CHOI, moves(walk_down))
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_JURAN_CASINO_CHOI)
+    setflag(FLAG_JURAN_CASINO_CHOI_LEFT)
+    releaseall
+    end
+}
+
+// Anybody behind the desk is spoken to across it
+script JuranCasino_Office_EventScript_Desk {
+    lockall
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        msgbox(format("Welcome! I'm the new manager. The hotel belongs to the city now, and so does the casino.\pI'm told I have you to thank for the desk. If it's all the same, I'd rather not know what's in the bottom drawer."))
+        releaseall
+        end
+    }
+    if (var(VAR_RESULT) >= JURAN_CASINO_GONE) {
+        msgbox(format("There's a police notice on the desk, and nobody behind it."))
+        releaseall
+        end
+    }
+    copyvar(VAR_0x8009, VAR_0x8005)
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    msgbox(format("TYCOON {STR_VAR_1}: There you are! Pinestamp's finest. I'd offer you a seat, but I'm afraid my staff have all just resigned."))
+    msgbox(format("TYCOON {STR_VAR_1}: Do you know what you were worth to me? I had it worked out. It's all in a little book somewhere."))
+    switch (var(VAR_0x8009)) {
+        case ALLOTMENT_CONTRACT_SIGNED:
+            msgbox(format("TYCOON {STR_VAR_1}: My best investment! A quarter over the market, and you carried every crate to me yourself.\pStrictly speaking, you still work for me. Page four."))
+        case ALLOTMENT_CONTRACT_ENDED:
+            msgbox(format("TYCOON {STR_VAR_1}: A good partner, for a while. Then you tore me up in front of my own pumpkins.\pI kept the pieces, you know. You can still read page four."))
+        default:
+            msgbox(format("TYCOON {STR_VAR_1}: Nothing! Not one carrot did you ever sell me. And you've cost me more than everyone who did.\pI should have offered you half."))
+    }
+    msgbox(format("TYCOON {STR_VAR_1}: It isn't personal. A town like yours is only a car park that hasn't been built yet.\pNo guards, no partners. Just the two of us, and what's on the table. Shall we?"))
+    trainerbattle_no_intro(TRAINER_JURAN_CASINO_LEE, JuranCasino_Office_Text_TycoonDefeat)
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    switch (var(VAR_0x8009)) {
+        case ALLOTMENT_CONTRACT_SIGNED:
+            msgbox(format("TYCOON {STR_VAR_1}: Beaten by my own best grower. I suppose that's the contract over."))
+        case ALLOTMENT_CONTRACT_ENDED:
+            msgbox(format("TYCOON {STR_VAR_1}: You did say you were ending it. I ought to have listened the first time."))
+        default:
+            msgbox(format("TYCOON {STR_VAR_1}: You never did sign anything. It's very hard to win against somebody who doesn't want what you're selling."))
+    }
+    closemessage
+    playse(SE_DOOR)
+    delay(40)
+    msgbox(format("There's a knock at the vault. It's the police, and they'd like to see that ledger."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    warpsilent(MAP_CHANGU_AIRPORT, 23, 48)
+    waitstate
+    end
+}
+
+text JuranCasino_Office_Text_TycoonDefeat {
+    format("Well, well. The house doesn't always win.")
+}
+
+script JuranCasino_Office_EventScript_Aquarium {
+    msgbox(format("A Goldeen swims up to the glass, sees that it's only you, and swims away."), MSGBOX_SIGN)
+}
+
+script JuranCasino_Office_EventScript_Plans {
+    msgbox(format("It's Pinestamp, from above. The green's been coloured in grey."), MSGBOX_SIGN)
+}
+
+script JuranCasino_Office_EventScript_Portrait {
+    msgbox(format("A portrait of the tycoon. There's one on each side, so that he can look at himself."), MSGBOX_SIGN)
+}
+
+script JuranCasino_Office_EventScript_Safe {
+    msgbox(format("It's open, and there's nothing in it but a carrot top."), MSGBOX_SIGN)
+}
+
+script JuranCasino_Office_EventScript_Monitors {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        msgbox(format("Every screen shows the casino floor. Nobody's winning much, and nobody's been told to."), MSGBOX_SIGN)
+        end
+    }
+    msgbox(format("The floor, the machines, the stores, the vault. Every room you came through is on here.\pSomebody's been watching you the whole way."), MSGBOX_SIGN)
+    end
+}

@@ -192,29 +192,29 @@
 #define TRAINER_DANIAL                      168  // Senoko Gym (was TRAINER_SANTIAGO)
 #define TRAINER_KOK_WAI                     169  // Senoko Gym (was TRAINER_GILBERT)
 #define TRAINER_GRAND_TABLE                 170  // Pinestamp's tycoon (was TRAINER_FRANKLIN)
-#define TRAINER_TYCOON_PAK                  171  // Orchid: works with Team Torrent, for later (was TRAINER_KEVIN)
-#define TRAINER_TYCOON_CHOI                 172  // Orchid: the same (was TRAINER_JACK)
-#define TRAINER_DUDLEY                      173  // FREE
-#define TRAINER_CHAD                        174  // FREE
+#define TRAINER_TYCOON_PAK                  171  // Juran casino, the counting room (was TRAINER_KEVIN)
+#define TRAINER_TYCOON_CHOI                 172  // Orchid: only seen leaving the Juran casino so far. The team is a stand-in (was TRAINER_JACK)
+#define TRAINER_JURAN_CASINO_FLOOR_GRUNT    173  // Juran casino, the secret floor (was TRAINER_DUDLEY)
+#define TRAINER_JURAN_CASINO_FLOOR_SUIT     174  // Juran casino, the secret floor (was TRAINER_CHAD)
 #define TRAINER_TONY_2                      175
 #define TRAINER_TONY_3                      176
 #define TRAINER_TONY_4                      177
 #define TRAINER_TONY_5                      178
 #define TRAINER_AH_SENG                     179
-#define TRAINER_HITOSHI                     180  // FREE
-#define TRAINER_KIYO                        181  // FREE
-#define TRAINER_KOICHI                      182  // FREE
+#define TRAINER_JURAN_CASINO_MACHINES_GRUNT_1 180  // Juran casino, the rigged machines (was TRAINER_HITOSHI)
+#define TRAINER_JURAN_CASINO_MACHINES_SUIT  181  // Juran casino, the rigged machines (was TRAINER_KIYO)
+#define TRAINER_JURAN_CASINO_MACHINES_GRUNT_2 182  // Juran casino, the rigged machines (was TRAINER_KOICHI)
 #define TRAINER_NOB_1                       183
 #define TRAINER_NOB_2                       184
 #define TRAINER_NOB_3                       185
 #define TRAINER_NOB_4                       186
 #define TRAINER_NOB_5                       187
-#define TRAINER_YUJI                        188  // FREE
-#define TRAINER_DAISUKE                     189  // FREE
-#define TRAINER_ATSUSHI                     190  // FREE
+#define TRAINER_JURAN_CASINO_STORES_GRUNT_1 188  // Juran casino, the stores (was TRAINER_YUJI)
+#define TRAINER_JURAN_CASINO_STORES_GRUNT_2 189  // Juran casino, the stores (was TRAINER_DAISUKE)
+#define TRAINER_JURAN_CASINO_STORES_SUIT    190  // Juran casino, the stores (was TRAINER_ATSUSHI)
 #define TRAINER_KIRK                        191
-#define TRAINER_GRUNT_AQUA_HIDEOUT_7        192  // FREE
-#define TRAINER_GRUNT_AQUA_HIDEOUT_8        193  // FREE
+#define TRAINER_JURAN_CASINO_SHELLY         192  // Juran casino, the counting room (was TRAINER_GRUNT_AQUA_HIDEOUT_7)
+#define TRAINER_JURAN_CASINO_LEE            193  // Juran casino, the office. The same man as TRAINER_GRAND_TABLE: keep the two names alike (was TRAINER_GRUNT_AQUA_HIDEOUT_8)
 #define TRAINER_SHAWN                       194
 #define TRAINER_FERNANDO_1                  195
 #define TRAINER_DALTON_1                    196

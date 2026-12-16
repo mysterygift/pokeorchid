@@ -1774,5 +1774,12 @@
 #define METATILE_PinestampCottage_Firewood_First             0x36f
 #define METATILE_PinestampCottage_Firewood_Last              0x376
 // end of gTileset_Pinestamp*
+// gTileset_JuranCasino
+#define METATILE_JuranCasino_MachinesDoor_Left    0x2a6
+#define METATILE_JuranCasino_MachinesDoor_Right   0x2a8
+// gTileset_JuranCasinoBack
+#define METATILE_JuranCasinoBack_StoresDoor_Left      0x20f
+#define METATILE_JuranCasinoBack_StoresDoor_Right     0x211
+#define METATILE_JuranCasinoBack_VaultDoor            0x24a
 
 #endif // GUARD_METATILE_LABELS_H
