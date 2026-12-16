@@ -399,6 +399,19 @@ const struct Tileset gTileset_TosaPort =
     .callback = InitTilesetAnim_Slateport,
 };
 
+// Juran City: gTileset_TosaPort's pieces that the town uses, at the same ids and tile slots, with the towers, the flats and the casino
+// in place of the rest; see dev_scripts/juran_city/install.py. None of it is animated
+const struct Tileset gTileset_JuranCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JuranCity,
+    .palettes = gTilesetPalettes_JuranCity,
+    .metatiles = gMetatiles_JuranCity,
+    .metatileAttributes = gMetatileAttributes_JuranCity,
+    .callback = NULL,
+};
+
 // The Tosa Reserve maps: field nurse's tent (from Slateport), wooden viewpoint platform, and the gTileset_TosaPort
 // pieces visible across the Reserve's borders, at TosaPort's ids; see dev_scripts/tosa_reserve_tileset/build.py.
 const struct Tileset gTileset_TosaReserve =

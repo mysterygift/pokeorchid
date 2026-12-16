@@ -31,3 +31,49 @@ script JuranCity_EventScript_Npc4 {
 script JuranCity_EventScript_Npc5 {
     msgbox(format("Keep your wallet close in Juran. Not everyone at the tables plays fair."), MSGBOX_NPC)
 }
+
+// ---- Downtown and the flats (dev_scripts/juran_city) ----
+
+script JuranCity_EventScript_OfficeDoor {
+    msgbox(format("It's locked. The brass plate lists forty companies, and not one of them says what it does."), MSGBOX_SIGN)
+}
+
+script JuranCity_EventScript_FlatsDoor {
+    msgbox(format("JURAN HEIGHTS\nResidents only. Please don't feed the Wingull."), MSGBOX_SIGN)
+}
+
+script JuranCity_EventScript_Downtown1 {
+    msgbox(format("A gold dome, and lights all the way round the front. Nobody builds a hotel like that to go unnoticed."), MSGBOX_NPC)
+}
+
+script JuranCity_EventScript_Downtown2 {
+    msgbox(format("I was counting the floors of that tower, and lost my place at nine. So I started again. It's been a lovely morning."), MSGBOX_NPC)
+}
+
+script JuranCity_EventScript_Downtown3 {
+    msgbox(format("My mum works right at the top. She says the Wingull land on the big H and pretend they're helicopters."), MSGBOX_NPC)
+}
+
+script JuranCity_EventScript_Downtown4 {
+    msgbox(format("These streets were all market gardens once. Now the only thing that grows here is the rent."), MSGBOX_NPC)
+}
+
+script JuranCity_EventScript_Downtown5 {
+    msgbox(format("Downtown starts here. Mind where you're walking. Everybody's always looking up."), MSGBOX_NPC)
+}
+
+script JuranCity_EventScript_Downtown6 {
+    msgbox(format("Our lift only stops at the odd floors. I live on the fourth, so I'm really good at stairs!"), MSGBOX_NPC)
+}
+
+script JuranCity_EventScript_Downtown7 {
+    msgbox(format("I hang my washing out at seven. By eight I know the whole block's business."), MSGBOX_NPC)
+}
+
+script JuranCity_EventScript_Downtown8 {
+    msgbox(format("The stall under Block 64 does the best kaya toast in Tosa. Don't tell the tourists."), MSGBOX_NPC)
+}
+
+script JuranCity_EventScript_Downtown9 {
+    msgbox(format("There's a lane between the towers, just beside the casino. Nobody hangs about down there for the view."), MSGBOX_NPC)
+}

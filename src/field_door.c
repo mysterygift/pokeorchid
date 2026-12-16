@@ -771,6 +771,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_Verdanturf,
         .palettes = sDoorAnimPalettes_PinestampLogHouse
     },
+    {
+        .metatileNum = METATILE_Slateport_Door,
+        .tileset = &gTileset_JuranCity,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Slateport,
+        .palettes = sDoorAnimPalettes_Slateport
+    },
     // Tosa Port uses a copy of Slateport (gTileset_TosaPort) with the same metatile IDs
     {
         .metatileNum = METATILE_Slateport_Door,

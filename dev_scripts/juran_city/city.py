@@ -18,7 +18,7 @@ from scene import sprite  # noqa: E402
 
 TOSA = kit.Pair("primary/general", "secondary/tosa_port")
 RUST = kit.Pair("primary/general", "secondary/rustboro")
-OLD = struct.unpack("<2760H", open(os.path.join(ROOT, "data/layouts/JuranCity/map.bin"), "rb").read())
+OLD = struct.unpack("<2760H", open(os.path.join(HERE, "ref", "JuranCity_60x46.bin"), "rb").read())
 W, H = 76, 52
 FOUNTAIN = False
 GRASS = 1
@@ -127,7 +127,7 @@ class City:
             self.put(fountain(), 54, 30)
         for x, y in ((43, 28), (48, 28), (61, 28), (66, 28), (41, 45), (49, 45), (58, 45), (18, 24), (38, 12), (62, 12)):
             self.lamp(x, y)
-        for x, y in ((20, 37), (70, 9), (40, 9), (44, 9), (66, 9), (54, 29), (44, 29), (64, 29)):
+        for x, y in ((70, 9), (40, 9), (44, 9), (66, 9), (54, 29), (44, 29), (64, 29)):
             self.pave -= {(x + i, y + j) for i in range(2) for j in range(1, 3)}
             self.tree(x, y)
 

@@ -6493,10 +6493,10 @@
     {
       "id": "LAYOUT_JURAN_CITY",
       "name": "JuranCity_Layout",
-      "width": 60,
-      "height": 46,
+      "width": 76,
+      "height": 52,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_JuranCity",
       "border_filepath": "data/layouts/JuranCity/border.bin",
       "blockdata_filepath": "data/layouts/JuranCity/map.bin",
       "layout_version": "emerald"
