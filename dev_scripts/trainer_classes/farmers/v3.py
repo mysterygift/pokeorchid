@@ -133,13 +133,13 @@ def ow_a():
 def ow_b():
     def props(f, i, view, dy):
         if view == "down":
-            stamp(f, 0, 20 + dy, ["nnnnS...........", "nyySSS..........", "nyqnddSS........", "nyyn..ggSS......", "nyqn..ggdSSg....",
-                                  "nyyyn...ddggSS..", "nnnnn......ddSS."])
+            stamp(f, 0, 20 + dy, [".nnn............", "nyySS...........", "nyndSSS.........", "nyn.ddgSS.......", "nyyn..ggdSSg....",
+                                  ".nyyn...ddggSS..", "..nnn......ddSS."])
         elif view == "left":
-            stamp(f, 0, 20 + dy, ["nnnnS.......", "nyySSS......", "nyqnddSS....", "nyyn..dSSS..", "nyqn..ddggS.", "nyyyn...ggSS", "nnnnn.....dd"])
+            stamp(f, 0, 20 + dy, [".nnn........", "nyySS.......", "nyndSSS.....", "nyn.ddSSS...", "nyyn..ddggS.", ".nyyn...ggSS", "..nnn.....dd"])
         else:
-            stamp(f, 0, 20 + dy, ["............nnnn", "...........SSyyn", "............nqyn", "............nyyn", "............nqyn",
-                                  "............nyyn", "............nnnn"])
+            stamp(f, 0, 20 + dy, ["............nnn.", "...........SSyyn", "............dnyn", ".............nyn", "............nyyn",
+                                  "............nyn.", "............nn.."])
 
     real = V1.ow
 
