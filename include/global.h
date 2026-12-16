@@ -259,6 +259,7 @@ struct NPCFollower
 #include "constants/items.h"
 #include "constants/orchard_avenue.h"
 #include "constants/allotment.h"
+#include "constants/ranch.h"
 #include "constants/juran_casino.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
@@ -355,7 +356,7 @@ struct Allotment
     struct AllotmentJob jobs[ALLOTMENT_JOB_COUNT];  // on the work table, in the mill and in the kitchens
     u16 upgrades;       // bit per ALLOTMENT_UPGRADE_*
     u8 land;            // bit per ALLOTMENT_LAND_*, cleared
-    u8 lesson;          // ALLOTMENT_LESSON_*, the one Uncle Seng has set
+    u8 lesson;          // ALLOTMENT_LESSON_*, the one set at the moment
     u8 lessonsDone;     // bit per lesson
     u8 compost;
     u8 gotMetalCoat;
@@ -399,6 +400,69 @@ struct Allotment
     struct AllotmentPaddy paddies[ALLOTMENT_PADDY_COUNT];
 };
 
+// The Pinestamp ranch (src/ranch.c). The Pokémon themselves are gPokemonStoragePtr->herd, and animals[] has the same numbers
+struct RanchAnimal
+{
+    u16 progress:7;     // percent of the way to the next of whatever it makes
+    u16 produce:5;      // ready to collect
+    u16 fed:1;          // today, and so is the next
+    u16 brushed:1;
+    u16 hungry:1;       // had nothing yesterday
+    u16 dengs:1;        // one of Deng's pair, until the player's looked after both
+    u8 daysToWork:3;    // phase 9: for a young one
+    u8 job:3;           // phases 10 and 11
+    u8 unused:2;
+    u8 unused2;
+};
+
+struct RanchHand        // phase 10
+{
+    u8 who;
+    u8 skill;
+    u8 job;
+    u8 wage;
+};
+
+struct RanchContract    // phase 11
+{
+    u8 buyer;
+    u8 good;
+    u8 count;
+    u8 marketsLeft;
+};
+
+struct RanchOrder       // phase 9: for a young animal
+{
+    u16 species;        // SPECIES_NONE = no order
+    u8 stars;
+    u8 daysLeft;
+};
+
+struct Ranch
+{
+    u8 state;           // RANCH_STATE_*
+    u8 townLevel;       // phase 11, and so is the next
+    u16 prosperity;
+    u16 buildings;      // bit per RANCH_BUILDING_*, and the town's projects after them
+    u8 loanPaymentsLeft;
+    u8 feed;            // in the bin
+    u8 pairs[RANCH_PAIR_COUNT][2]; // phase 9: numbers in the herd, plus one
+    s32 account;        // phase 10, and so are the books: this market and the last
+    s32 books[2][RANCH_BOOK_COUNT];
+    struct RanchAnimal animals[RANCH_HERD_COUNT];
+    struct RanchHand hands[RANCH_HAND_COUNT];
+    struct RanchContract contracts[RANCH_CONTRACT_COUNT];
+    u32 eggs[RANCH_PAIR_COUNT]; // phase 9: the personality of one that's been laid
+    struct RanchOrder order;
+    u32 seed;           // for what's the player's own ranch and nobody else's
+    u8 quest;           // RANCH_QUEST_*, the one set at the moment
+    u8 told;            // bit per RANCH_NEWS_* that Deng has rung about
+    u16 questsDone;     // bit per quest
+    u16 rangDay;        // the last day Deng rang
+    u8 outside[RANCH_OUTSIDE_COUNT]; // numbers in the herd, plus one: who's in the paddock
+    u8 unused[32];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -423,7 +487,8 @@ struct SaveBlock3
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
     struct OrchardAvenue orchard;         // Orchid: Orchard Avenue
-    struct Allotment allotment;           // Orchid: the Pinestamp allotments. New fields go at its end, so old saves read them as 0
+    struct Allotment allotment;           // Orchid: the Pinestamp allotments. The ranch is after it now, so it can't grow
+    struct Ranch ranch;                   // Orchid: the Pinestamp ranch. It's fixed as well: phases 9 to 12 have the fields marked for them and the spare bytes
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

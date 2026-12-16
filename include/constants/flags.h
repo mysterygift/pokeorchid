@@ -692,7 +692,7 @@
 #define FLAG_JURAN_CASINO_FREED_KOMALA  0x277 // The same (was FLAG_UNUSED_0x277)
 #define FLAG_JURAN_CASINO_FREED_SINISTEA  0x278 // The same (was FLAG_UNUSED_0x278)
 #define FLAG_JURAN_CASINO_FREED_TADBULB  0x279 // The same (was FLAG_UNUSED_0x279)
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
+#define FLAG_PINESTAMP_DENG_PHONE  0x27A // Pinestamp ranch: Deng is in the Rotom Phone's contacts (was FLAG_UNUSED_0x27A)
 #define FLAG_UNUSED_0x27B  0x27B // Unused Flag
 #define FLAG_UNUSED_0x27C  0x27C // Unused Flag
 #define FLAG_UNUSED_0x27D  0x27D // Unused Flag

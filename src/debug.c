@@ -43,6 +43,7 @@
 #include "pokemon_icon.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
+#include "ranch.h"
 #include "random_mon_generation.h"
 #include "region_map.h"
 #include "rtc.h"
@@ -428,6 +429,12 @@ extern const u8 Debug_EventScript_TycoonAct[];
 extern const u8 Debug_EventScript_TycoonContract[];
 extern const u8 Debug_EventScript_TycoonGrip[];
 extern const u8 Debug_EventScript_JuranCasino[];
+extern const u8 Debug_EventScript_RanchReset[];
+extern const u8 Debug_EventScript_RanchOpen[];
+extern const u8 Debug_EventScript_RanchFill[];
+extern const u8 Debug_EventScript_RanchNextDay[];
+extern const u8 Debug_EventScript_RanchNextQuest[];
+extern const u8 Debug_EventScript_RanchRing[];
 extern const u8 Debug_EventScript_GiveCut[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -821,6 +828,12 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Casino: liar's dice"),      DebugAction_ExecuteScript, Debug_EventScript_CasinoLiarsDice },
     { COMPOUND_STRING("Casino: lucky wheel"),      DebugAction_ExecuteScript, Debug_EventScript_CasinoLuckyWheel },
     { COMPOUND_STRING("Juran casino: next step"),  DebugAction_ExecuteScript, Debug_EventScript_JuranCasino },
+    { COMPOUND_STRING("Ranch: new"),                  DebugAction_ExecuteScript, Debug_EventScript_RanchReset },
+    { COMPOUND_STRING("Ranch: open, road and all"),   DebugAction_ExecuteScript, Debug_EventScript_RanchOpen },
+    { COMPOUND_STRING("Ranch: fill the paddock"),     DebugAction_ExecuteScript, Debug_EventScript_RanchFill },
+    { COMPOUND_STRING("Ranch: one day on"),           DebugAction_ExecuteScript, Debug_EventScript_RanchNextDay },
+    { COMPOUND_STRING("Ranch: next quest"),           DebugAction_ExecuteScript, Debug_EventScript_RanchNextQuest },
+    { COMPOUND_STRING("Ranch: Deng can ring"),        DebugAction_ExecuteScript, Debug_EventScript_RanchRing },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };
@@ -3017,6 +3030,17 @@ static void DebugAction_FlagsVars_PokedexFlags_Reset(u8 taskId)
         if (GetMonData(&gParties[B_TRAINER_PLAYER][partyId], MON_DATA_SANITY_HAS_SPECIES))
         {
             species = GetMonData(&gParties[B_TRAINER_PLAYER][partyId], MON_DATA_SPECIES);
+            GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
+            GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+        }
+    }
+
+    // Orchid: and the herd on the Pinestamp ranch
+    for (boxPosition = 0; boxPosition < RANCH_HERD_COUNT; boxPosition++)
+    {
+        if (Ranch_IsHere(boxPosition))
+        {
+            species = GetBoxMonData(Ranch_GetMon(boxPosition), MON_DATA_SPECIES);
             GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
             GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
         }

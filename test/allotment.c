@@ -16,6 +16,7 @@
 #include "orchard_avenue.h"
 #include "overworld.h"
 #include "pokemon.h"
+#include "ranch.h"
 #include "rtc.h"
 #include "string_util.h"
 #include "text.h"
@@ -35,6 +36,7 @@ static struct Allotment *StartFarm(void)
 {
     Allotment_DebugReset();
     Allotment_DebugSeeds();
+    Ranch_DebugReset(); // its goods have their own tests, in test/ranch.c
     return &gSaveBlock3Ptr->allotment;
 }
 
@@ -995,7 +997,7 @@ TEST("Allotment: orders can always be filled in time, and nobody asks for the sa
             }
         }
     }
-    EXPECT_EQ(seen, ((1 << ALLOTMENT_GOOD_COUNT) - 2) & ~(1 << ALLOTMENT_GOOD_STRAW) & ~(1 << ALLOTMENT_GOOD_FLOUR) & ~(1 << ALLOTMENT_GOOD_RICE_FLOUR));
+    EXPECT_EQ(seen, ((1 << ALLOTMENT_GOOD_WOOL) - 2) & ~(1 << ALLOTMENT_GOOD_STRAW) & ~(1 << ALLOTMENT_GOOD_FLOUR) & ~(1 << ALLOTMENT_GOOD_RICE_FLOUR));
     EXPECT_EQ(people, (1 << ALLOTMENT_RESIDENT_COUNT) - 1);
 }
 
@@ -1561,7 +1563,7 @@ TEST("Allotment: Kaya Toast goes straight into the Bag")
     EXPECT_EQ(farm->goods[ALLOTMENT_GOOD_BREAD], 0);
 }
 
-TEST("Allotment: bread, jam and Eggant Berries can go from the store into the Bag, and nothing else can")
+TEST("Allotment: bread, jam, milk and Eggant Berries can go from the store into the Bag, and nothing else can")
 {
     u32 good;
     struct Allotment *farm = StartFarm();
@@ -1569,7 +1571,7 @@ TEST("Allotment: bread, jam and Eggant Berries can go from the store into the Ba
     for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
     {
         EXPECT_EQ(Allotment_GetBagItem(good) != ITEM_NONE, good == ALLOTMENT_GOOD_BREAD || good == ALLOTMENT_GOOD_STRAWBERRY_JAM || good == ALLOTMENT_GOOD_BERRY_JAM
-                                      || good == ALLOTMENT_GOOD_EGGANT_BERRIES);
+                                      || good == ALLOTMENT_GOOD_EGGANT_BERRIES || good == ALLOTMENT_GOOD_MILK);
     }
     farm->goods[ALLOTMENT_GOOD_EGGANT_BERRIES] = 2;
     EXPECT(Allotment_PackGoods(ALLOTMENT_GOOD_EGGANT_BERRIES, 2));
@@ -1656,8 +1658,8 @@ TEST("Allotment: each stall teaches a partner its recipes, and a co-owner its be
         EXPECT_EQ(Allotment_LearnFrom(stall), ALLOTMENT_RECIPE_NONE);
     }
     farm->terraces = 1; // rice flour only needs rice
-    for (i = 1; i < ALLOTMENT_RECIPE_COUNT; i++)
-        EXPECT(Allotment_KnowsRecipe(i)); // so there's somebody to teach every one of them
+    for (i = 1; i < ALLOTMENT_RECIPE_FEED; i++)
+        EXPECT(Allotment_KnowsRecipe(i)); // so there's somebody to teach every one of them. The rest are Deng's: test/ranch.c
 }
 
 TEST("Allotment: a partner pays ¥2,000 and a co-owner ¥8,000 more, and that's all there is to buy")
@@ -3204,7 +3206,7 @@ TEST("Juran casino: the kitchen's order book turns over on market days and no ot
     FakeRtc_Reset();
 }
 
-TEST("Juran casino: the kitchen buys everything that can be eaten, and no straw or baskets")
+TEST("Juran casino: the kitchen buys everything that can be eaten, and no straw, baskets, wool, cushions or feed")
 {
     u32 good;
     struct Allotment *farm = ReopenCasino();
@@ -3213,7 +3215,8 @@ TEST("Juran casino: the kitchen buys everything that can be eaten, and no straw 
     {
         farm->goods[good] = 1;
         farm->kitchenSold = 0;
-        EXPECT_EQ(Allotment_Sell(good, ALLOTMENT_BUYER_KITCHEN, 1) != 0, good != ALLOTMENT_GOOD_STRAW && good != ALLOTMENT_GOOD_BASKET);
+        EXPECT_EQ(Allotment_Sell(good, ALLOTMENT_BUYER_KITCHEN, 1) != 0, good != ALLOTMENT_GOOD_STRAW && good != ALLOTMENT_GOOD_BASKET
+                                                                        && good != ALLOTMENT_GOOD_WOOL && good != ALLOTMENT_GOOD_CUSHION && good != ALLOTMENT_GOOD_FEED);
     }
 }
 
@@ -3416,7 +3419,8 @@ TEST("Allotment: the Harvest Show has a class for nearly everything, takes the e
     {
         for (class = classes = 0; class < ALLOTMENT_SHOW_COUNT; class++)
             classes += Allotment_IsForShow(good, class);
-        EXPECT_EQ(classes, good != ALLOTMENT_GOOD_STRAW && good != ALLOTMENT_GOOD_BASKET && good != ALLOTMENT_GOOD_FLOUR && good != ALLOTMENT_GOOD_RICE_FLOUR);
+        EXPECT_EQ(classes, good != ALLOTMENT_GOOD_STRAW && good != ALLOTMENT_GOOD_BASKET && good != ALLOTMENT_GOOD_FLOUR && good != ALLOTMENT_GOOD_RICE_FLOUR
+                           && good != ALLOTMENT_GOOD_WOOL && good != ALLOTMENT_GOOD_MILK && good != ALLOTMENT_GOOD_EGGS && good != ALLOTMENT_GOOD_FEED && good != ALLOTMENT_GOOD_CUSHION);
     }
 }
 

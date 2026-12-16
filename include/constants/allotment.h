@@ -37,7 +37,14 @@
 #define ALLOTMENT_GOOD_RICE_FLOUR     22
 #define ALLOTMENT_GOOD_RICE_DUMPLINGS 23
 #define ALLOTMENT_GOOD_PUMPKIN_KUEH   24
-#define ALLOTMENT_GOOD_COUNT          25
+#define ALLOTMENT_GOOD_WOOL           25 // from the ranch (src/ranch.c), and so are the next two
+#define ALLOTMENT_GOOD_MILK           26
+#define ALLOTMENT_GOOD_EGGS           27
+#define ALLOTMENT_GOOD_FEED           28 // for the ranch
+#define ALLOTMENT_GOOD_CHEESE         29
+#define ALLOTMENT_GOOD_CUSHION        30
+#define ALLOTMENT_GOOD_NASI_LEMAK     31
+#define ALLOTMENT_GOOD_COUNT          32
 
 // What mulch adds to a harvest
 #define ALLOTMENT_EXTRA_NONE         0
@@ -98,7 +105,12 @@
 #define ALLOTMENT_RECIPE_RICE_FLOUR 12
 #define ALLOTMENT_RECIPE_RICE_DUMPLINGS 13
 #define ALLOTMENT_RECIPE_PUMPKIN_KUEH 14
-#define ALLOTMENT_RECIPE_COUNT      15
+#define ALLOTMENT_RECIPE_FEED       15
+#define ALLOTMENT_RECIPE_HAY        16 // more feed from the same wheat. Deng teaches it
+#define ALLOTMENT_RECIPE_CHEESE     17
+#define ALLOTMENT_RECIPE_CUSHION    18
+#define ALLOTMENT_RECIPE_NASI_LEMAK 19 // Uncle Seng teaches this one
+#define ALLOTMENT_RECIPE_COUNT      20
 
 // Where it's made
 #define ALLOTMENT_MAKER_TABLE        0 // in the cottage

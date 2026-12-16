@@ -1,5 +1,6 @@
 #include "global.h"
 #include "allotment.h"
+#include "ranch.h"
 #include "berry.h"
 #include "clock.h"
 #include "dewford_trend.h"
@@ -72,6 +73,7 @@ void DoDailyEvents(u32 daysSince)
     DailyResetApricornTrees();
     OrchardAvenue_NewDay(daysSince);
     Allotment_NewDay(daysSince);
+    Ranch_NewDay(daysSince);
 }
 
 static void UpdatePerDay(struct Time *localTime)

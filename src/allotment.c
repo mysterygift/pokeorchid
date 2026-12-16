@@ -30,6 +30,7 @@
 #include "pokemon.h"
 #include "orchard_avenue.h"
 #include "random.h"
+#include "ranch.h"
 #include "rtc.h"
 #include "script_menu.h"
 #include "string_util.h"
@@ -324,6 +325,15 @@ u32 Allotment_AddGoods(u32 good, u32 count)
 
     *goods += added;
     return count - added;
+}
+
+// Whether there were that many
+bool32 Allotment_TakeGoods(u32 good, u32 count)
+{
+    if (gSaveBlock3Ptr->allotment.goods[good] < count)
+        return FALSE;
+    gSaveBlock3Ptr->allotment.goods[good] -= count;
+    return TRUE;
 }
 
 // Whatever else the mulch gives: seeds, something nobody sowed, or the same crop over again. Leaves the plot as it should be
@@ -786,6 +796,8 @@ u32 Allotment_Sell(u32 good, u32 buyer, u32 count)
         LearnLesson(ALLOTMENT_LESSON_SELL);
         MoveGripBySale(buyer, count);
     }
+    if (good == ALLOTMENT_GOOD_WOOL)
+        Ranch_DidQuest(RANCH_QUEST_WOOL);
     AddMoney(&gSaveBlock1Ptr->money, price);
     return price;
 }
@@ -844,6 +856,8 @@ bool32 Allotment_KnowsRecipe(u32 recipe)
 {
     if (recipe == ALLOTMENT_RECIPE_RICE_FLOUR) // nobody needs telling, but there's no rice without a terrace
         return gSaveBlock3Ptr->allotment.terraces != 0;
+    if (recipe == ALLOTMENT_RECIPE_FEED) // and nobody to feed before the ranch opens
+        return Ranch_IsRoadOpen();
     return sRecipes[recipe].known || (gSaveBlock3Ptr->allotment.recipesKnown >> recipe) & 1;
 }
 
@@ -892,6 +906,8 @@ static bool32 HasMaker(u32 maker)
 
 const u8 *Allotment_GetRecipeTitle(u32 recipe)
 {
+    if (sRecipes[recipe].title != NULL)
+        return sRecipes[recipe].title;
     return sRecipes[recipe].good != ALLOTMENT_GOOD_NONE ? sGoods[sRecipes[recipe].good].title : GetItemName(sRecipes[recipe].item);
 }
 
@@ -913,7 +929,7 @@ u32 Allotment_MixGoods(const u8 *goods, u32 count, u32 *found)
             needs[sRecipes[recipe].needs[i].good] += sRecipes[recipe].needs[i].count;
             total += sRecipes[recipe].needs[i].count;
         }
-        if (total < 2 || total > ALLOTMENT_MIX_MAX || sRecipes[recipe].berries != 0)
+        if (total < 2 || total > ALLOTMENT_MIX_MAX || sRecipes[recipe].berries != 0 || recipe == ALLOTMENT_RECIPE_HAY) // Deng's to teach
             continue;
         for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
         {
@@ -957,6 +973,12 @@ u32 Allotment_CountCanMake(u32 recipe)
     return count;
 }
 
+// How many come out of one lot
+u32 Allotment_CountMade(u32 recipe)
+{
+    return max(sRecipes[recipe].makes, 1);
+}
+
 static struct AllotmentJob *GetFreeJob(void)
 {
     u32 i;
@@ -990,7 +1012,7 @@ bool32 Allotment_StartJob(u32 recipe, u32 count)
         RemoveBagItem(sBerry, sRecipes[recipe].berries * count);
     for (i = 0; i < RECIPE_NEEDS; i++)
         gSaveBlock3Ptr->allotment.goods[sRecipes[recipe].needs[i].good] -= sRecipes[recipe].needs[i].count * count;
-    *job = (struct AllotmentJob){.recipe = recipe, .count = count, .minutesLeft = Allotment_GetJobMinutes(recipe, count)};
+    *job = (struct AllotmentJob){.recipe = recipe, .count = count * Allotment_CountMade(recipe), .minutesLeft = Allotment_GetJobMinutes(recipe, count)};
     return TRUE;
 }
 
@@ -1066,6 +1088,12 @@ static bool32 IsGrown(u32 good)
     return good < ALLOTMENT_CROP_COUNT || good == ALLOTMENT_GOOD_RICE;
 }
 
+// What the animals give, before anything's made of it
+static bool32 IsProduce(u32 good)
+{
+    return good == ALLOTMENT_GOOD_WOOL || good == ALLOTMENT_GOOD_MILK || good == ALLOTMENT_GOOD_EGGS;
+}
+
 static bool32 IsGiftable(u32 good)
 {
     return sGoods[good].order != 0 && gSaveBlock3Ptr->allotment.goods[good] != 0;
@@ -1097,7 +1125,7 @@ u32 Allotment_Give(u32 resident, u32 good)
         Allotment_AddFriendship(resident, HalveIfHurt(FAVOURITE_POINTS));
         return ALLOTMENT_GIFT_FAVOURITE;
     }
-    if (!IsGrown(good))
+    if (!IsGrown(good) && !IsProduce(good))
     {
         Allotment_AddFriendship(resident, HalveIfHurt(MADE_GIFT_POINTS));
         return ALLOTMENT_GIFT_MADE;
@@ -1152,6 +1180,23 @@ static bool32 CanBeOrdered(u32 good)
         return TRUE;
     if ((good == ALLOTMENT_GOOD_RICE_DUMPLINGS || good == ALLOTMENT_GOOD_PUMPKIN_KUEH) && gSaveBlock3Ptr->allotment.terraces == 0)
         return FALSE; // a co-owner can know these before there's any rice
+    if (good == ALLOTMENT_GOOD_WOOL || good == ALLOTMENT_GOOD_CUSHION)
+    {
+        if (!Ranch_HasWorker(RANCH_WORK_WOOL))
+            return FALSE;
+    }
+    else if (good == ALLOTMENT_GOOD_MILK || good == ALLOTMENT_GOOD_CHEESE)
+    {
+        if (!Ranch_HasWorker(RANCH_WORK_MILK))
+            return FALSE;
+    }
+    else if (good == ALLOTMENT_GOOD_EGGS || good == ALLOTMENT_GOOD_NASI_LEMAK)
+    {
+        if (!Ranch_HasWorker(RANCH_WORK_EGGS))
+            return FALSE;
+    }
+    if (IsProduce(good))
+        return TRUE;
     if (!((gSaveBlock3Ptr->allotment.lessonsDone >> ALLOTMENT_LESSON_MAKE) & 1))
         return FALSE;
     for (recipe = 1; recipe < ALLOTMENT_RECIPE_COUNT; recipe++)
@@ -1380,7 +1425,7 @@ u32 Allotment_GetShowClass(void)
 // Whether a good could be entered in it. Nobody gives a rosette for a sack of flour
 bool32 Allotment_IsForShow(u32 good, u32 class)
 {
-    if (sGoods[good].order == 0 || good == ALLOTMENT_GOOD_BASKET)
+    if (sGoods[good].order == 0 || good == ALLOTMENT_GOOD_BASKET || good == ALLOTMENT_GOOD_CUSHION || IsProduce(good))
         return FALSE;
     if (good == ALLOTMENT_GOOD_PICKLES || good == ALLOTMENT_GOOD_STRAWBERRY_JAM || good == ALLOTMENT_GOOD_BERRY_JAM)
         return class == ALLOTMENT_SHOW_JARS;
@@ -1396,10 +1441,11 @@ u32 Allotment_EnterShow(u32 good)
 
     for (i = 1; i < ALLOTMENT_GOOD_COUNT; i++)
     {
-        if (Allotment_IsForShow(i, Allotment_GetShowClass()))
+        // The ranch's cooking is worth so much that everything else would score less than it used to
+        if (i != ALLOTMENT_GOOD_CHEESE && i != ALLOTMENT_GOOD_NASI_LEMAK && Allotment_IsForShow(i, Allotment_GetShowClass()))
             best = max(best, sGoods[i].price);
     }
-    score = sGoods[good].price * SHOW_WORTH / best + LocalRandom(&rng) % (SHOW_MOOD + 1);
+    score = min(sGoods[good].price * SHOW_WORTH / best, SHOW_WORTH) + LocalRandom(&rng) % (SHOW_MOOD + 1);
     while (score < sRosettes[rosette].score)
         rosette++;
     farm->goods[good]--;
@@ -1948,22 +1994,26 @@ static void RedrawPlots(void)
     DrawWholeMapView();
 }
 
-// down = how many rows further down the map to put it
-static void CopyRectDown(u32 layout, s32 x0, s32 y0, s32 x1, s32 y1, s32 down)
+// Some of the farm, from its top left corner, and where it goes on the map that's showing: the neighbours' maps have a strip of it
+struct FarmView { u8 width, height, right, down; };
+
+static struct FarmView GetWholeFarm(void)
+{
+    const struct MapLayout *farm = GetMapLayout(LAYOUT_PINESTAMP_ALLOTMENTS);
+
+    return (struct FarmView){farm->width, farm->height, 0, 0};
+}
+
+static void CopyRectTo(const struct FarmView *view, u32 layout, s32 x0, s32 y0, s32 x1, s32 y1)
 {
     const struct MapLayout *from = GetMapLayout(layout);
     s32 x, y;
 
-    for (y = y0; y <= y1; y++)
+    for (y = y0; y <= y1 && y < view->height; y++)
     {
-        for (x = x0; x <= x1; x++)
-            MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + down + MAP_OFFSET, from->map[x + y * from->width]);
+        for (x = x0; x <= x1 && x < view->width; x++)
+            MapGridSetMetatileEntryAt(x + view->right + MAP_OFFSET, y + view->down + MAP_OFFSET, from->map[x + y * from->width]);
     }
-}
-
-static void CopyRect(u32 layout, s32 x0, s32 y0, s32 x1, s32 y1)
-{
-    CopyRectDown(layout, x0, y0, x1, y1, 0);
 }
 
 #define ROAD_CENTRE  METATILE_General_SandPit_Center // its edges and corners are laid out around it, 8 to a row
@@ -1993,11 +2043,12 @@ static s32 GetRoadSide(bool32 before, bool32 after, s32 step)
 
 // Where cleared land meets overgrown land, roads need new edges and trees new tips. Every other cell is left as it was
 // drawn. tidy() in dev_scripts/pinestamp_allotments/stages.py does the same, to check the stages
-static void TidyEdges(s32 top, s32 width, s32 height)
+static void TidyEdges(const struct FarmView *view)
 {
+    s32 left = view->right, top = view->down, width = view->width, height = view->height;
     s32 x, y;
 
-    #define AT(x, y) MapGridGetMetatileIdAt((x) + MAP_OFFSET, (y) + top + MAP_OFFSET)
+    #define AT(x, y) MapGridGetMetatileIdAt((x) + left + MAP_OFFSET, (y) + top + MAP_OFFSET)
     #define ROAD_AT(x, y) ((x) < 0 || (x) >= width || (y) < 0 || (y) >= height || IsRoad(AT(x, y)))
     for (y = 0; y < height; y++)
     {
@@ -2020,7 +2071,7 @@ static void TidyEdges(s32 top, s32 width, s32 height)
             }
             if (metatile != old) // with the cell's own collision and elevation
             {
-                u16 *block = &gBackupMapLayout.map[x + MAP_OFFSET + gBackupMapLayout.width * (y + top + MAP_OFFSET)];
+                u16 *block = &gBackupMapLayout.map[x + left + MAP_OFFSET + gBackupMapLayout.width * (y + top + MAP_OFFSET)];
                 *block = (*block & ~MAPGRID_METATILE_ID_MASK) | metatile;
             }
         }
@@ -2029,25 +2080,54 @@ static void TidyEdges(s32 top, s32 width, s32 height)
     #undef ROAD_AT
 }
 
-// The farm's first rows of land, cleared or not. down = how far down the map they go
-static void DrawLand(s32 height, s32 down)
+// The land, cleared or not
+static void DrawLand(const struct FarmView *view)
 {
     u32 i;
-    s32 y;
+    s32 x, y;
+    const struct AllotmentRect *path = &sLand[ALLOTMENT_LAND_ROCKFALL - 1];
+    const struct MapLayout *cleared = GetMapLayout(LAYOUT_PINESTAMP_ALLOTMENTS_CLEARED);
 
-    CopyRectDown(LAYOUT_PINESTAMP_ALLOTMENTS, 0, 0, GetMapLayout(LAYOUT_PINESTAMP_ALLOTMENTS)->width - 1, height - 1, down);
+    CopyRectTo(view, LAYOUT_PINESTAMP_ALLOTMENTS, 0, 0, view->width - 1, view->height - 1);
     for (i = 0; i < ARRAY_COUNT(sLand); i++)
     {
         if (Allotment_IsLandClear(i + 1))
-            CopyRectDown(LAYOUT_PINESTAMP_ALLOTMENTS_CLEARED, sLand[i].x0, sLand[i].y0, sLand[i].x1, min(sLand[i].y1, height - 1), down);
+            CopyRectTo(view, LAYOUT_PINESTAMP_ALLOTMENTS_CLEARED, sLand[i].x0, sLand[i].y0, sLand[i].x1, sLand[i].y1);
     }
     // The north path stops a little short of the road, where there was never anything to clear
-    if (!Allotment_IsLandClear(ALLOTMENT_LAND_ROCKFALL))
-        return;
-    for (y = sLand[ALLOTMENT_LAND_ROCKFALL - 1].y1 + 1; y < min(FARM_ROAD, height); y++)
+    if (Allotment_IsLandClear(ALLOTMENT_LAND_ROCKFALL))
     {
-        MapGridSetMetatileIdAt(sLand[ALLOTMENT_LAND_ROCKFALL - 1].x0 + MAP_OFFSET, y + down + MAP_OFFSET, ROAD_CENTRE);
-        MapGridSetMetatileIdAt(sLand[ALLOTMENT_LAND_ROCKFALL - 1].x1 + MAP_OFFSET, y + down + MAP_OFFSET, ROAD_CENTRE);
+        for (y = path->y1 + 1; y < min(FARM_ROAD, view->height); y++)
+        {
+            for (x = path->x0; x <= path->x1 && x < view->width; x++)
+                MapGridSetMetatileIdAt(x + view->right + MAP_OFFSET, y + view->down + MAP_OFFSET, ROAD_CENTRE);
+        }
+    }
+    // The last of the rocks, in the farm's first column, are in the way of the ranch until Uncle Seng has sent for Deng
+    if (Ranch_IsRoadOpen())
+    {
+        for (y = FARM_ROAD; y < FARM_ROAD + 2 && y < view->height; y++)
+            MapGridSetMetatileEntryAt(view->right + MAP_OFFSET, y + view->down + MAP_OFFSET, cleared->map[1 + y * cleared->width]);
+    }
+}
+
+// What's been built on it, with the beds bare
+static void DrawUpgrades(const struct FarmView *view)
+{
+    u32 i, land;
+
+    for (i = 0; i < ARRAY_COUNT(sUpgradeRects); i++)
+    {
+        const struct AllotmentRect *rect = &sUpgradeRects[i].rect;
+
+        land = sUpgrades[sUpgradeRects[i].upgrade].land;
+        if (Allotment_HasUpgrade(sUpgradeRects[i].upgrade) && Allotment_IsLandClear(land))
+            CopyRectTo(view, LAYOUT_PINESTAMP_ALLOTMENTS_BUILT, rect->x0, rect->y0, rect->x1, rect->y1);
+    }
+    for (i = 0; i < ALLOTMENT_BED_COUNT; i++)
+    {
+        if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_SPRINKLERS) && Allotment_IsLandClear(sBedLand[i])) // with the fence round it
+            CopyRectTo(view, LAYOUT_PINESTAMP_ALLOTMENTS_BUILT, sBeds[i].x - 2, sBeds[i].y - 3, sBeds[i].x + 7, sBeds[i].y + 4);
     }
 }
 
@@ -2055,22 +2135,25 @@ static void DrawLand(s32 height, s32 down)
 // farm is put together from its three layouts every time
 void Allotment_DrawFarm(void)
 {
-    u32 i, land;
+    struct FarmView view = GetWholeFarm();
 
-    DrawLand(gMapHeader.mapLayout->height, 0);
-    for (i = 0; i < ARRAY_COUNT(sUpgradeRects); i++)
-    {
-        land = sUpgrades[sUpgradeRects[i].upgrade].land;
-        if (Allotment_HasUpgrade(sUpgradeRects[i].upgrade) && Allotment_IsLandClear(land))
-            CopyRect(LAYOUT_PINESTAMP_ALLOTMENTS_BUILT, sUpgradeRects[i].rect.x0, sUpgradeRects[i].rect.y0, sUpgradeRects[i].rect.x1, sUpgradeRects[i].rect.y1);
-    }
-    for (i = 0; i < ALLOTMENT_BED_COUNT; i++)
-    {
-        if (Allotment_HasUpgrade(ALLOTMENT_UPGRADE_SPRINKLERS) && Allotment_IsLandClear(sBedLand[i])) // with the fence round it
-            CopyRect(LAYOUT_PINESTAMP_ALLOTMENTS_BUILT, sBeds[i].x - 2, sBeds[i].y - 3, sBeds[i].x + 7, sBeds[i].y + 4);
-    }
-    TidyEdges(0, gMapHeader.mapLayout->width, gMapHeader.mapLayout->height);
+    DrawLand(&view);
+    DrawUpgrades(&view);
+    TidyEdges(&view);
+    Ranch_DrawEastEdge();
     DrawPlots();
+}
+
+// The farm's first columns, as the ranch sees them. `right` is where they go. Its tileset has no crops, so the beds look bare
+void Allotment_DrawWestEdge(s32 right)
+{
+    struct FarmView view = GetWholeFarm();
+
+    view.width = MAP_OFFSET + 1;
+    view.right = right;
+    DrawLand(&view);
+    DrawUpgrades(&view);
+    TidyEdges(&view);
 }
 
 // The same for the rice terraces: there's a layout for each one that's been rebuilt, with the rice still to be added. The farm's
@@ -2078,6 +2161,7 @@ void Allotment_DrawFarm(void)
 void Allotment_DrawTerraces(void)
 {
     const struct MapLayout *layout = GetMapLayout(LAYOUT_PINESTAMP_TERRACES + min(gSaveBlock3Ptr->allotment.terraces, ALLOTMENT_TERRACE_COUNT));
+    struct FarmView view;
     s32 x, y;
 
     for (y = 0; y < layout->height; y++)
@@ -2091,8 +2175,11 @@ void Allotment_DrawTerraces(void)
             MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, block);
         }
     }
-    DrawLand(MAP_OFFSET, layout->height);
-    TidyEdges(layout->height, GetMapLayout(LAYOUT_PINESTAMP_ALLOTMENTS)->width, MAP_OFFSET);
+    view = GetWholeFarm();
+    view.height = MAP_OFFSET;
+    view.down = layout->height;
+    DrawLand(&view);
+    TidyEdges(&view);
     sChanged = FALSE;
 }
 
@@ -2487,6 +2574,13 @@ void Allotment_PlaceObjects(void)
         FlagSet(FLAG_TEMP_14);
     VarSet(VAR_TEMP_2, sGathered);
     sGathered = FALSE;
+}
+
+// VAR_RESULT = whether Uncle Seng has just thought of nasi lemak: there are eggs to put in it, and the player knows how to make the sambal
+void Allotment_CheckNasiLemak(void)
+{
+    gSpecialVar_Result = gSaveBlock3Ptr->allotment.terraces != 0 && Ranch_HasWorker(RANCH_WORK_EGGS) && Allotment_KnowsRecipe(ALLOTMENT_RECIPE_SAMBAL)
+                      && Allotment_LearnRecipe(ALLOTMENT_RECIPE_NASI_LEMAK);
 }
 
 // VAR_RESULT = ALLOTMENT_PATH_*
@@ -3579,7 +3673,7 @@ static void LookAtFields(struct FieldReport *report)
     }
 }
 
-static u32 FindFullGood(void)
+u32 Allotment_FindFullGood(void)
 {
     u32 good;
 
@@ -3612,7 +3706,7 @@ void Allotment_GetPhoneReport(u8 *dest)
     const struct AllotmentOrder *order = GetNextOrder();
     const u8 *text, *weekday;
     u8 *p;
-    u32 full = FindFullGood(), market, wanted, glut, rice, minutes;
+    u32 full = Allotment_FindFullGood(), market, wanted, glut, rice, minutes;
 
     p = StringExpandPlaceholders(dest, COMPOUND_STRING("SENG: Ah, {PLAYER}! "));
     if (full != ALLOTMENT_GOOD_NONE)
@@ -3723,6 +3817,8 @@ u32 Allotment_CollectJob(u32 slot)
     if (left == count)
         return 0;
     LearnLesson(ALLOTMENT_LESSON_MAKE);
+    if (sRecipes[job->recipe].good == ALLOTMENT_GOOD_FEED)
+        Ranch_DidQuest(RANCH_QUEST_FEED);
     job->count = left;
     if (left == 0)
         *job = (struct AllotmentJob){0};
@@ -3759,6 +3855,12 @@ const struct AllotmentCrop *Allotment_GetCrop(u32 crop)
 const u8 *Allotment_GetGoodTitle(u32 good)
 {
     return sGoods[good].title;
+}
+
+// In a sentence
+const u8 *Allotment_GetGoodName(u32 good)
+{
+    return sGoods[good].name;
 }
 
 bool32 Allotment_HasFreeJob(void)

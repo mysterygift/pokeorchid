@@ -1784,6 +1784,12 @@
 #define METATILE_PinestampCottage_Kitchen_Last               0x36e
 #define METATILE_PinestampCottage_Firewood_First             0x36f
 #define METATILE_PinestampCottage_Firewood_Last              0x376
+#define METATILE_PinestampCottage_WoolRug_TopLeft            0x377
+#define METATILE_PinestampCottage_WoolRug_TopMid             0x378
+#define METATILE_PinestampCottage_WoolRug_TopRight           0x379
+#define METATILE_PinestampCottage_WoolRug_BottomLeft         0x37a
+#define METATILE_PinestampCottage_WoolRug_BottomMid          0x37b
+#define METATILE_PinestampCottage_WoolRug_BottomRight        0x37c
 // end of gTileset_Pinestamp*
 // gTileset_JuranCasino
 #define METATILE_JuranCasino_MachinesDoor_Left    0x2a6

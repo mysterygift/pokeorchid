@@ -593,6 +593,20 @@ static const struct MatchCallStructNPC sSengMatchCallHeader =
     }
 };
 
+// Orchid: Deng, Uncle Seng's cousin, who runs the ranch. The Rotom Phone asks Ranch_GetPhoneReport what to say.
+static const struct MatchCallStructNPC sDengMatchCallHeader =
+{
+    .type = MC_TYPE_NPC,
+    .mapSec = MAPSEC_PINESTAMP_TOWN,
+    .flag = FLAG_PINESTAMP_DENG_PHONE,
+    .desc = COMPOUND_STRING("RANCH HAND"),
+    .name = COMPOUND_STRING("Deng"),
+    .textData = (const match_call_text_data_t[]) {
+        { COMPOUND_STRING("DENG: Hello, {PLAYER}! Come and see\nhow your herd's doing."), ALWAYS_AVAILABLE, NO_FLAG_TO_SET },
+        MATCH_CALL_TEXT_END
+    }
+};
+
 static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_MR_STONE]   = {.npc    = &sMrStoneMatchCallHeader},
     [MC_HEADER_PROF_BIRCH] = {.birch  = &sProfBirchMatchCallHeader},
@@ -617,6 +631,7 @@ static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_WALLACE]    = {.leader = &sWallaceMatchCallHeader},
     [MC_HEADER_CYNTHIA]    = {.npc    = &sCynthiaMatchCallHeader},
     [MC_HEADER_SENG]       = {.npc    = &sSengMatchCallHeader},
+    [MC_HEADER_DENG]       = {.npc    = &sDengMatchCallHeader},
 };
 
 static bool32 (*const sMatchCallGetEnabledFuncs[])(match_call_t) = {

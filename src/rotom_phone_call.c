@@ -24,6 +24,7 @@
 #include "phone_ui.h"
 #include "pokenav.h"
 #include "random.h"
+#include "ranch.h"
 #include "region_map.h"
 #include "scanline_effect.h"
 #include "sound.h"
@@ -245,6 +246,7 @@ static void ContactName(const struct PokenavMatchCallEntry *c, u8 *dest)
 
 static const u8 sText_MomProfile[] = _("Always happy to hear\nfrom you, dear!");
 static const u8 sText_SengProfile[] = _("Looks after your plots.\nCall to hear what's ready.");
+static const u8 sText_DengProfile[] = _("Looks after your herd.\nCall for news of the ranch.");
 static const u8 sText_CynthiaProfile[] = _("Sinnoh's Champion, relaxing\nat the Battle Café.");
 
 // two profile lines (the PokéNav check page's intro lines)
@@ -279,6 +281,11 @@ static void ContactProfile(const struct PokenavMatchCallEntry *c, u8 *dest)
         StringCopy(dest, sText_SengProfile);
         return;
     }
+    else if (c->headerId == MC_HEADER_DENG)
+    {
+        StringCopy(dest, sText_DengProfile);
+        return;
+    }
     *dest = EOS;
     if (a == NULL)
         return;
@@ -301,6 +308,8 @@ static enum TrainerPicID ContactPic(const struct PokenavMatchCallEntry *c)
         return TRAINER_PIC_CYNTHIA;
     if (c->isSpecialTrainer && c->headerId == MC_HEADER_SENG)
         return TRAINER_PIC_EXPERT_M;
+    if (c->isSpecialTrainer && c->headerId == MC_HEADER_DENG)
+        return TRAINER_PIC_FARMER_M;
     return TRAINER_PIC_COUNT;   // none: the card shows the overworld head at 2x
 }
 
@@ -321,6 +330,7 @@ static const struct { u16 pic; u16 gfx; } sPicToOw[] =
     { TRAINER_PIC_GENTLEMAN, OBJ_EVENT_GFX_GENTLEMAN },
     { TRAINER_PIC_EXPERT_M, OBJ_EVENT_GFX_EXPERT_M },
     { TRAINER_PIC_EXPERT_F, OBJ_EVENT_GFX_EXPERT_F },
+    { TRAINER_PIC_FARMER_M, OBJ_EVENT_GFX_FARMER_M },
     { TRAINER_PIC_CYCLING_TRIATHLETE_M, OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M },
     { TRAINER_PIC_CYCLING_TRIATHLETE_F, OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F },
     { TRAINER_PIC_LEADER_ROXANNE, OBJ_EVENT_GFX_ROXANNE },
@@ -1028,6 +1038,9 @@ static bool32 IsTrainerNearby(const struct PokenavMatchCallEntry *c)
     if (c->isSpecialTrainer && c->headerId == MC_HEADER_SENG)
         return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PINESTAMP_ALLOTMENTS)
             && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PINESTAMP_ALLOTMENTS);
+    if (c->isSpecialTrainer && c->headerId == MC_HEADER_DENG)
+        return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PINESTAMP_RANCH)
+            && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PINESTAMP_RANCH);
 #if FREE_MATCH_CALL == FALSE
     if (!c->isSpecialTrainer)
         return c->mapSec == gMapHeader.regionMapSectionId && !gSaveBlock1Ptr->trainerRematches[c->headerId];
@@ -1067,6 +1080,7 @@ static void StartCall(void)
 {
     const struct PokenavMatchCallEntry *c = &sCall->contacts[sCall->cursor];
     static const u8 sText_CantCall[] = _("A call can't be made from here.");
+    static const u8 sText_DengCloseBy[] = _("Deng is just over there.\nGo and say hello!");
     static const u8 sText_SengCloseBy[] = _("Uncle Seng is just over there.\nGo and talk to him!");
     static const u8 sText_CloseBy[] = _("That TRAINER is close by.\nTalk to the TRAINER in person!");
 
@@ -1081,7 +1095,7 @@ static void StartCall(void)
     }
     if (IsTrainerNearby(c))
     {
-        sCall->message = (c->isSpecialTrainer && c->headerId == MC_HEADER_SENG) ? sText_SengCloseBy : sText_CloseBy;
+        sCall->message = !c->isSpecialTrainer ? sText_CloseBy : c->headerId == MC_HEADER_SENG ? sText_SengCloseBy : c->headerId == MC_HEADER_DENG ? sText_DengCloseBy : sText_CloseBy;
         PlaySE(SE_SELECT);
         EnterScreen(SCREEN_TALK);
         return;
@@ -1092,6 +1106,8 @@ static void StartCall(void)
         BuildCynthiaCallMessage(gStringVar4);
     else if (c->headerId == MC_HEADER_SENG)
         Allotment_GetPhoneReport(gStringVar4);
+    else if (c->headerId == MC_HEADER_DENG)
+        Ranch_GetPhoneReport(gStringVar4);
     else
         MatchCall_GetMessage(c->headerId, gStringVar4);
     sCall->message = gStringVar4;

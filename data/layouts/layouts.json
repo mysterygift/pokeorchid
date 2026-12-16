@@ -8021,6 +8021,28 @@
       "border_filepath": "data/layouts/PokemonLeague_Summit/border.bin",
       "blockdata_filepath": "data/layouts/PokemonLeague_Summit/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_RANCH",
+      "name": "PinestampRanch_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampRanch",
+      "border_filepath": "data/layouts/PinestampRanch/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampRanch/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_RANCH_PADDOCK",
+      "name": "PinestampRanch_Paddock_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampRanch",
+      "border_filepath": "data/layouts/PinestampRanch_Paddock/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampRanch_Paddock/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -8,6 +8,7 @@
 #include "gpu_regs.h"
 #include "menu.h"
 #include "overworld.h"
+#include "ranch.h"
 #include "rotating_gate.h"
 #include "sprite.h"
 #include "text.h"
@@ -118,6 +119,23 @@ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLa
             DrawMetatileAt(mapLayout, r6 + temp, x + j / 2, y + i / 2);
         }
     }
+}
+
+// The whole view, as a step begins. Going east, the last of the 16 columns is the one that's still sliding off the left of the
+// screen, so it's left as it is
+static void DrawMapViewInStep(int deltaX)
+{
+    u32 i, j;
+
+    for (i = 0; i < 16; i++)
+    {
+        for (j = 0; j < (deltaX > 0 ? 15 : 16); j++)
+        {
+            DrawMetatileAt(gMapHeader.mapLayout, (sFieldCameraOffset.yTileOffset + i * 2) % 32 * 32 + (sFieldCameraOffset.xTileOffset + j * 2) % 32,
+                           gSaveBlock1Ptr->pos.x + j, gSaveBlock1Ptr->pos.y + i);
+        }
+    }
+    sFieldCameraOffset.copyBGToVRAM = TRUE;
 }
 
 static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y)
@@ -482,6 +500,8 @@ void CameraUpdate(void)
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         TryDespawnOWEsCrossingMapConnection();
+        if (Ranch_IsAtSeam())
+            DrawMapViewInStep(deltaX);
     }
 
     AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);

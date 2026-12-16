@@ -279,6 +279,48 @@ Debug_EventScript_OrchardLevelUp::
 	release
 	end
 
+@ The ranch before anybody's opened the road, with nobody in the herd. Whoever's there goes for good
+Debug_EventScript_RanchReset::
+	callnative Ranch_DebugReset
+	release
+	end
+
+@ The road, with the farm's land clear, and Deng's number. The paddock is still to buy
+Debug_EventScript_RanchOpen::
+	callnative Ranch_DebugOpen
+	startquest QUEST_RANCH_PADDOCK
+	release
+	end
+
+@ The paddock, with a Pokémon of each sort in every place that's left, and a full feed bin
+Debug_EventScript_RanchFill::
+	callnative Ranch_DebugFill
+	release
+	end
+
+@ Feeding, and whatever they make, without the clock
+Debug_EventScript_RanchNextDay::
+	callnative Ranch_DebugNextDay
+	release
+	end
+
+@ Whatever Deng's asked for is done. Go and see Deng about it
+Debug_EventScript_RanchNextQuest::
+	callnative Ranch_DebugNextQuest
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Debug_Text_RanchNextQuest, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_RanchNextQuest:
+	.string "Ranch quest {STR_VAR_1} is done. Talk to Deng.$"
+
+@ On the next step, if there's news and the map allows it
+Debug_EventScript_RanchRing::
+	callnative Ranch_DebugRing
+	release
+	end
+
 @ The allotments before Uncle Seng's offer. Leave and come back for his scene
 Debug_EventScript_AllotmentReset::
 	callnative Allotment_DebugReset
