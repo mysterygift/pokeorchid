@@ -6779,7 +6779,7 @@
     {
       "id": "LAYOUT_KANTU_FALLS",
       "name": "KantuFalls_Layout",
-      "width": 58,
+      "width": 65,
       "height": 84,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_TosaReserveShrines",
