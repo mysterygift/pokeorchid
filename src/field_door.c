@@ -1397,13 +1397,21 @@ static const struct DoorAnimFrame *GetLastDoorFrame(const struct DoorAnimFrame *
 static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx, u16 metatileNum)
 {
     const struct Tileset *primary = gMapHeader.mapLayout->primaryTileset;
+    const struct Tileset *secondary = gMapHeader.mapLayout->secondaryTileset;
 
     // Orchid Holon: gTileset_General_Holon is General with other palettes, so it uses General's doors
     if (primary == &gTileset_General_Holon || primary == &gTileset_General_Snow) // Orchid snow: likewise
         primary = &gTileset_General;
+    // Tiksi: dry copies of General and the towns' tilesets
+    if (primary == &gTileset_General_Tiksi)
+        primary = &gTileset_General;
+    if (secondary == &gTileset_Dewford_Tiksi)
+        secondary = &gTileset_Dewford;
+    else if (secondary == &gTileset_Lilycove_Tiksi)
+        secondary = &gTileset_Lilycove;
     while (gfx->tiles != NULL)
     {
-        if (gfx->metatileNum == metatileNum && (gfx->tileset == primary || gfx->tileset == gMapHeader.mapLayout->secondaryTileset))
+        if (gfx->metatileNum == metatileNum && (gfx->tileset == primary || gfx->tileset == secondary))
             return gfx;
         gfx++;
     }

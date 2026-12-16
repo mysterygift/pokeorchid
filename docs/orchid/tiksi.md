@@ -3,7 +3,7 @@
 Tiksi is the post-game region to the west of Tosa. The owner wants much more depth in its routes and dungeons, and a heavy Sinnoh influence. This is
 the audit of what's there and the plan for the rest.
 
-Status: **phase 1 (the repairs) is built, tested in the emulator and on `dev`** (16 December 2026). Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
+Status: **phase 1 (the repairs) is on `dev`, and phase 2 (the look) is built, tested in the emulator and committed on its own branch** (16 December 2026). Everything after them is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
 questions are at the end.
 
 The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the game:
@@ -13,6 +13,7 @@ The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the
 | `region_today.png` | Every map as it is now, with the broken joins marked |
 | `region_plan.png` | Where the new pieces would go |
 | `route_402_looks.png` | Route 402 in three looks. **A was picked** |
+| `route402.png`, `south_face.png` | The two maps phase 2 built, drawn from the installed tilesets |
 | `north_rugged.png` | Route 402 as picked, beside an example of the harsher ground in the north |
 | `mt_drake_looks.png` | The same cave inside Mt. Drake in three looks. **1 was picked** |
 
@@ -152,7 +153,7 @@ Picked: look A in `route_402_looks.png`. Sinnoh is in the carved stones, the peo
 
 | Where | Look | Weather |
 |---|---|---|
-| Nearly everywhere: the towns, 401, 402, 404 to 408, 410, Mt. Drake's faces | Straw-gold grass and rust-red rock in the south, sand and thorn scrub in the north. Few trees, little water | Hard sun on 402 and the faces, dust storms on 406, plain sun elsewhere |
+| Nearly everywhere: the towns, 401, 402, 404 to 408, 410, Mt. Drake's faces | Straw-gold grass and rust-red rock in the south, sand and thorn scrub in the north. Few trees, little water | **Hard sun on 402 and the South Face** (the owner, 16 December 2026), and on the other faces when they're built. Dust storms on 406, plain sun elsewhere |
 | Route 403, Regolis Shrine | Full desert | Sandstorm |
 | **Route 409, Frigo Cave** | **Frozen. The only snow in Tiksi** | Blizzard |
 
@@ -445,7 +446,7 @@ Each can be built and tested on its own, with mockups before any new map.
 | **2. The look** | The dry palettes and the Tiksi set, proved on Route 402 as in its mockup, with a piece of the harsher north beside it | none new |
 | **3. The south** | Furong, 401, 407, Ube, the Silph Co. office | 2 |
 | **4. Gavani Path** | The crystal puzzle | 3 |
-| **5. The mountain's foot** | Mt. Drake 1F, the South and West Faces, Ferrum Shrine, the climbing Pokémon | 3 |
+| **5. The mountain's foot** | Mt. Drake 1F, the West Face, Ferrum Shrine, the climbing Pokémon, and the trainers and items for 402 and the South Face | 3 |
 | **6. The desert** | 403 and Regolis Shrine | 3 |
 | **7. The high road** | 404, Base Camp, 405, 406, Tanglyn and the Mural Hall, Rimba Wood | 1 + 1 |
 | **8. The coast and the cold** | 408, 409, the lodge, Frigo Cave | 4 |
@@ -466,6 +467,27 @@ Built on 16 December 2026 and tested in the emulator.
 - **"Outsider"** is in everything Tiksi's people say, with Tiksi's own words for the nurses, shop clerks, kopi counters and gate attendants. Stern, who is from Tosa, uses the player's name.
 - **Tiksi's two Marts** sold Telok Town's first Poké Balls and Potions. They now sell Ultra Balls, Hyper and Max Potions, Full Restores, Full Heals, Revives and Max Repels.
 - **Not done:** the five gatehouse rooms still lead nowhere, and nobody has played the Guardians' battles to judge their difficulty.
+
+### What phase 2 did
+
+Built on 16 December 2026 and tested in the emulator.
+
+- **`gTileset_General_Tiksi`:** General's own tiles with dry palettes, as `gTileset_General_Holon` does it. All 20 outdoor maps in Tiksi use it, because the main tileset isn't reloaded at a map edge. Caves and
+  interiors don't.
+- **`gTileset_Tiksi`:** the second tileset for the routes, Mt. Drake's faces and Frigo Cave's outside. Holon's carved stone on gold grass, rock and sand (0x200 to 0x205), then General's ground, scrub, trees, rock and banks
+  again from 0x210, with pale sand where the grass was. 15 tiles used of 512, and palettes 09 to 12 are free.
+- **The towns and Tanoby Delta** have dry copies of their own second tilesets (`gTileset_Dewford_Tiksi` and so on). Palettes only, so the maps look as they did, but gold.
+- **Route 402** is the picked mockup, square for square, with its sign added. It grew from 30 x 60 to 40 x 56. Its river ends in a small pool on Route 401, which phase 3 can replace.
+- **Mt. Drake's South Face** is the piece of the harsher north, 40 x 40. The gorge at the top of 402 carries on into it, then: up onto sand, up again by the far stair, west along a high shelf and over a spur, and down
+  to the cave into 1F. Its cliffs and 402's are one height map, so they meet exactly.
+- **Grass rustling** is gold on gold grass and brown on sand (`src/field_tiksi.c`). Open sand takes footprints.
+- **Wild Pokémon:** the river has Surf and fishing tables, with Dragonair on the Super Rod, and the South Face has its own (Lv. 60 to 63).
+- **Music:** Route 209 from Diamond and Pearl, on Route 402.
+- **Not done:** Route 402's five trainers and its items come with phase 5. The handholds for climbing need a mockup, also in phase 5. The other routes are still placeholders, only gold now. Surf and the two
+  waterfalls on 402 are set up as on Kantu Falls, but nobody has swum them yet.
+
+**For the next maps:** `dev_scripts/tiksi/tileset.py` makes the tilesets and `maps.py` the two maps. Both stop rather than overwrite a file that was edited after they wrote it. Where a town or a map with another second
+tileset touches a route, keep the sand pieces (0x210 and up) out of the last 8 columns or 7 rows, or they'll be drawn wrongly across the edge.
 
 ## Smaller questions
 

@@ -140,7 +140,7 @@ roofs share tiles. Worked example: `dev_scripts/pinestamp_tileset/` (`stalls2.py
   - Contest, BattleFrontier and BattlePalace are also paired with gTileset_Building. Their
     references below 512 are ambiguous, so never merge or move a General tile they point at.
 - **Budget after this work:** General has no free tiles; Tosa Port about 47 free tiles; gTileset_TosaReserve 25 (palette 10
-  full); gTileset_TosaReserveShrines 9; gTileset_Lavaridge 57 (no free metatiles); gTileset_Desert about 310.
+  full); gTileset_TosaReserveShrines 9; gTileset_Lavaridge 57 (no free metatiles); gTileset_Desert about 310; gTileset_Tiksi 497 (palettes 09-12 free).
   Merging duplicate tiles (flips included) is how General gained room.
 - **Metatile layers:**
   - COVERED: both layers draw under sprites. Use it for buildings.
@@ -186,6 +186,9 @@ roofs share tiles. Worked example: `dev_scripts/pinestamp_tileset/` (`stalls2.py
 
 ## Gotchas
 
+- **Recolouring a region:** a palettes-only copy of General (`gTileset_General_Holon`, `gTileset_General_Tiksi`) plus palettes-only copies of its towns' secondaries. Every connected map must
+  use the copy, as the primary isn't reloaded at a map edge. Also needed: `GetDoorGraphics` in `field_door.c`, and the grass rustle's palette (`field_tiksi.c`). A second ground colour costs no tiles: secondary
+  metatiles can draw General's tiles in their own palettes (`dev_scripts/tiksi/tileset.py`).
 - **A map draws its neighbour with its own tileset.** Anything seen across a map border needs the same metatile
   ids in both tilesets, and the same tile slots too if the player can walk over. Warps must be inside their map
   (a y past the last row never fires).

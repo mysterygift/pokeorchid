@@ -19,6 +19,7 @@ that appear in one table and not the other.
 | DampPath | Route 311 tunnel | 5-9 | land | Wet abandoned path through the West Tosa hills: Zubat everywhere, hoodlum Scraggy and Timburr hang about. | Geodude, Tympole, Stunfisk (Galar) | Gastly, Sableye, Misdreavus |
 | Route311_West | Damp Path - Wavebreak | 6-10 | land | Coastal meadow down to Wavebreak; seabirds from three regions. | Skwovet, Fletchling, Rookidee, Wattrel, Cramorant | Hoothoot, Nickit, Murkrow, Gastly, Impidimp |
 | SouthTosaReserve3 | STR2 - NTR / Abandoned House | 25-28 / surf 28 | land, surf, fish | Reserve wetland crossroads; Purrchi stalk the rushes. | Staravia, Trumbeak, Fomantis, Masquerain, Dolliv, Togedemaru | Noctowl, Ariados, Venonat, Gloom, Shiinotic, Haunter |
+| AbandonedHouse | STR3 - STR4 | 26-29 | land | Haunted house from the early days of Tosa; lights seen from Moongrove at night. | Ariados, Murkrow | Haunter, Rotom |
 | SouthTosaReserve4 | Abandoned House - Moongrove | 26-30 / surf 28 | land, surf, fish | Mangrove fringe pond; invasive Paldean Wooper outcompete the natives. Lumewt hunt moths at night. | Staravia, Roselia, Greedent, Gumshoos, Pawmo, Wooper | Noctowl, Haunter, Raticate (Alola), Lumewt, Phantump, Wooper (Paldea) |
 | NorthTosaReserve | STR3 - Timah City | 25-28 / surf 28 | land, surf, fish | Flowering heart of the reserve below Hana's orchid city: bees, blossoms, Tropius. | Trumbeak, Combee, Swadloon, Cottonee, Togedemaru, Steenee | Noctowl, Ariados, Gloom, Venonat, Shiinotic, Laomeow |
 | MoongroveMarsh | East of Moongrove City | 28-32 / surf 30 | land, surf, fish | Mangrove marsh: mudskipper Mudkip, catfish for Tork, elusive Feebas and Dratini on the Super Rod. Lumewt and a rare Gyrewt by night. | Lombre, Mudbray, Stunfisk, Yanma, Mudkip, Surskit | Ariados, Noctowl, Lumewt, Haunter, Gyrewt, Chewtle |
@@ -61,11 +62,12 @@ that appear in one table and not the other.
 | **Tiksi** | | | | | | |
 | DrakeBaseCamp | Drake Base Camp meadows | 62-65 | land | Climbers' camp on the plateau below Mt. Drake: grazing Gogoat and Bouffalant, Torkoal by the vents (user 2026-11-23: town grass gets a table matching the next route). | Fearow, Braviary, Sandslash, Drampa | Noctowl, Honchkrow, Mightyena, Noivern |
 | FurongVillage | Furong fishing village | surf 56 | surf, fish | Fishing village where the smuggling boat lands: Seadra and Octillery for the nets. | Wailmer, Tentacool, Tentacruel, Wailord, Barraskewda | Lanturn, Chinchou, Dhelmise, Jellicent |
-| Route401 | Furong - west coast | 56-60 | land | Warm arid scrub along Tiksi's south coast: Sandslash, Maractus, Krokorok. | Fearow, Tauros, Mandibuzz, Garganacl | Noctowl, Mightyena, Honchkrow, Zoroark |
+| Route401 | Furong - west coast | 56-60 / surf 57 | land, surf, fish | Warm arid scrub along Tiksi's south coast: Sandslash, Maractus, Krokorok. | Fearow, Tauros, Mandibuzz, Garganacl, Pelipper | Noctowl, Mightyena, Honchkrow, Zoroark, Masquerain, Lanturn |
 | Route410 | Hidden locals' path | 57-60 | land | Well-concealed route (only 2 grass tiles): masters of disguise - Kecleon, Ditto, Zoroark, Mimikyu. | Chatot, Audino | Mismagius, Banette, Spiritomb |
 | TanobyDelta | Tanoby Delta | surf 57 | surf, fish | River delta round the Sevii-built ruin: ancient Relicanth, Hisuian Basculegion. | Pelipper, Seaking, Gyarados, Barraskewda | Lanturn, Dhelmise |
 | Route407 | Route 401 - Ube City | 57-60 | land | Dry savanna: Zebstrika, Donphan, Pyroar prides. | Fearow, Tauros, Farigiraf | Noctowl, Mightyena, Zoroark |
-| Route402 | Route 401 - Mt. Drake | 58-62 | land | Rocky foothills of Mt. Drake: Skarmory, Lycanroc, a rare Drampa. | Fearow, Lycanroc, Hawlucha | Noctowl, Lycanroc-Midnight, Houndoom |
+| Route402 | Route 401 - Mt. Drake | 58-62 / surf 59 | land, surf, fish | Rocky foothills of Mt. Drake: Skarmory, Lycanroc, a rare Drampa. The last river in Tiksi, with Dragonair in it. | Fearow, Lycanroc, Hawlucha, Pelipper | Noctowl, Lycanroc-Midnight, Houndoom, Masquerain, Lanturn |
+| MtDrake_SouthFace | Route 402 - Mt. Drake 1F | 60-63 | land | Sand and thorn scrub above the gorge: Krokorok packs, Sandslash, a rare Druddigon. | Fearow, Maractus, Lycanroc | Noctowl, Mightyena, Lycanroc-Midnight |
 | Route405 | Route 404 - Ube farmland | 58-62 | land | Farmland near Ube City and the Silph Co. office: Miltank, Ditto and an escaped Porygon2. | Staraptor, Miltank, Bellossom | Noctowl, Mightyena, Vileplume |
 | MtDrake_1F | Mt. Drake caves | 59-62 | land | Volcanic dragon mountain: Torkoal vents, Gabite and Druddigon; ghost-dragon Drakloak. | Torkoal, Magcargo | Sableye, Dusclops |
 | Route404 | Drake Base Camp plateau | 62-65 | land | High plateau linking the Drake routes: Bouffalant, Braviary, Altaria. | Fearow, Lycanroc, Tauros (Paldea)-Blaze, Braviary, Flygon | Noctowl, Lycanroc-Midnight, Mightyena, Mandibuzz, Houndoom |
@@ -88,7 +90,6 @@ that appear in one table and not the other.
 These maps have a spec but no encounter metatiles yet, so no table is written.
 Paint grass / cave floor (or add water) and re-run the script to switch them on.
 
-- AbandonedHouse
 - IndustrialPark
 - PowerPlant
 
@@ -97,7 +98,10 @@ Paint grass / cave floor (or add water) and re-run the script to switch them on.
 Left empty on purpose (towns get water/fishing only). Add a spec if they should have one.
 
 - RailwayTunnels_B2F (MAP_TYPE_UNDERGROUND): no land_mons table; terrain {'MB_CAVE': 175, 'rocks': 0}
+- KantuFalls (MAP_TYPE_ROUTE): no land_mons table; terrain {'MB_TALL_GRASS': 75, 'MB_OCEAN_WATER': 1064, 'rocks': 0}
 - TelokTown_PalmLabs_Flashback (MAP_TYPE_CITY): no water_mons table; terrain {'MB_DEEP_WATER': 338, 'rocks': 0}
+- PinestampAllotments (MAP_TYPE_TOWN): no land_mons table; terrain {'MB_LONG_GRASS': 114, 'MB_TALL_GRASS': 116, 'rocks': 0}
+- PinestampTerraces (MAP_TYPE_TOWN): no land_mons/water_mons table; terrain {'MB_TALL_GRASS': 167, 'MB_LONG_GRASS': 70, 'MB_POND_WATER': 28, 'rocks': 0}
 
 ## Slot rates
 

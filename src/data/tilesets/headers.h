@@ -54,6 +54,19 @@ const struct Tileset gTileset_General_Holon =
     .callback = InitTilesetAnim_General,
 };
 
+// Tiksi: a palettes-only copy of gTileset_General with everything dried out. Primary of every outdoor map in Tiksi, because walking from one
+// map to the next never reloads the primary; field_door.c treats it as General. See dev_scripts/tiksi/tileset.py.
+const struct Tileset gTileset_General_Tiksi =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General,
+    .palettes = gTilesetPalettes_GeneralTiksi,
+    .metatiles = gMetatiles_General,
+    .metatileAttributes = gMetatileAttributes_General,
+    .callback = InitTilesetAnim_General,
+};
+
 // Orchid snow: gTileset_General with every surface snowed over (own tiles and palettes, General's metatiles,
 // attributes and animations), so any General map turns wintry by swapping its primary. field_door.c treats it
 // as General; field-effect palettes swap in field_snow.c.
@@ -381,6 +394,74 @@ const struct Tileset gTileset_TanobyDelta =
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_TanobyDelta,
     .palettes = gTilesetPalettes_TanobyDelta,
+    .metatiles = gMetatiles_TanobyDelta,
+    .metatileAttributes = gMetatileAttributes_TanobyDelta,
+    .callback = NULL,
+};
+
+// Tiksi's routes, over gTileset_General_Tiksi: carved stones, and General's terrain again with pale sand for grass.
+const struct Tileset gTileset_Tiksi =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Tiksi,
+    .palettes = gTilesetPalettes_Tiksi,
+    .metatiles = gMetatiles_Tiksi,
+    .metatileAttributes = gMetatileAttributes_Tiksi,
+    .callback = NULL,
+};
+
+// Tiksi's towns and Tanoby Delta: palettes-only copies, so their grass matches gTileset_General_Tiksi.
+const struct Tileset gTileset_Dewford_Tiksi =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Dewford,
+    .palettes = gTilesetPalettes_DewfordTiksi,
+    .metatiles = gMetatiles_Dewford,
+    .metatileAttributes = gMetatileAttributes_Dewford,
+    .callback = InitTilesetAnim_Dewford,
+};
+
+const struct Tileset gTileset_Lavaridge_Tiksi =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lavaridge,
+    .palettes = gTilesetPalettes_LavaridgeTiksi,
+    .metatiles = gMetatiles_Lavaridge,
+    .metatileAttributes = gMetatileAttributes_Lavaridge,
+    .callback = InitTilesetAnim_Lavaridge,
+};
+
+const struct Tileset gTileset_Lilycove_Tiksi =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lilycove,
+    .palettes = gTilesetPalettes_LilycoveTiksi,
+    .metatiles = gMetatiles_Lilycove,
+    .metatileAttributes = gMetatileAttributes_Lilycove,
+    .callback = InitTilesetAnim_Lilycove,
+};
+
+const struct Tileset gTileset_UbeCity_Tiksi =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_UbeCity,
+    .palettes = gTilesetPalettes_UbeCityTiksi,
+    .metatiles = gMetatiles_UbeCity,
+    .metatileAttributes = gMetatileAttributes_UbeCity,
+    .callback = InitTilesetAnim_Rustboro,
+};
+
+const struct Tileset gTileset_TanobyDelta_Tiksi =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TanobyDelta,
+    .palettes = gTilesetPalettes_TanobyDeltaTiksi,
     .metatiles = gMetatiles_TanobyDelta,
     .metatileAttributes = gMetatileAttributes_TanobyDelta,
     .callback = NULL,

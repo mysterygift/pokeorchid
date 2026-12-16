@@ -99,6 +99,13 @@ extern const struct Tileset gTileset_AbandonedHouse;
 extern const struct Tileset gTileset_AbandonedHouseInside;
 extern const struct Tileset gTileset_TanobyDelta;
 extern const struct Tileset gTileset_UbeCity;
+extern const struct Tileset gTileset_General_Tiksi;
+extern const struct Tileset gTileset_Tiksi;
+extern const struct Tileset gTileset_Dewford_Tiksi;
+extern const struct Tileset gTileset_Lavaridge_Tiksi;
+extern const struct Tileset gTileset_Lilycove_Tiksi;
+extern const struct Tileset gTileset_UbeCity_Tiksi;
+extern const struct Tileset gTileset_TanobyDelta_Tiksi;
 
 
 

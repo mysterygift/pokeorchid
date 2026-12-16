@@ -289,6 +289,150 @@ const u16 gTilesetPalettes_GeneralHolon[][16] =
     INCGFX_U16("data/tilesets/primary/general_holon/palettes/15.pal", ".gbapal"),
 };
 
+// Tiksi: General's tiles with dry palettes, and the towns' tilesets with their grass to match; see dev_scripts/tiksi/tileset.py
+const u16 gTilesetPalettes_GeneralTiksi[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/general_tiksi/palettes/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_DewfordTiksi[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dewford_tiksi/palettes/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_LavaridgeTiksi[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lavaridge_tiksi/palettes/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_LilycoveTiksi[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lilycove_tiksi/palettes/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_UbeCityTiksi[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ube_city_tiksi/palettes/15.pal", ".gbapal"),
+};
+
+const u16 gTilesetPalettes_TanobyDeltaTiksi[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tanoby_delta_tiksi/palettes/15.pal", ".gbapal"),
+};
+
+// Tiksi's routes: carved stones, and General's terrain again with pale sand for grass
+const u32 gTilesetTiles_Tiksi[] = INCGFX_U32("data/tilesets/secondary/tiksi/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_Tiksi[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tiksi/palettes/15.pal", ".gbapal"),
+};
+
 // Orchid snow: gTileset_General_Snow = General's metatiles over its own snowed tiles and palettes
 // (dev_scripts/snow_tileset/general_snow.py).
 const u32 gTilesetTiles_GeneralSnow[] = INCGFX_U32("data/tilesets/primary/general_snow/tiles.png", ".4bpp.smol");

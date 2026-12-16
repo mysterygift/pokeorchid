@@ -20,7 +20,7 @@
     },
     {
       "map": "MAP_MT_DRAKE_SOUTH_FACE",
-      "offset": 0,
+      "offset": -5,
       "direction": "down"
     },
     {
