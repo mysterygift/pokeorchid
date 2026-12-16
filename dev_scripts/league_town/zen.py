@@ -38,52 +38,68 @@ NnssggssssssnN
 }
 
 
-def garden(cw, ch, rocks):
-    """cw x ch cells. rocks: (x, y, kind) in 8 px steps"""
-    w, h = cw * 16, ch * 16
-    a = Art(w, h)
-    for y in range(h):
-        for x in range(w):
-            c = D if y % 4 == 3 else L if y % 4 == 0 else E
-            for rx, ry, kind in rocks:
-                R = 24 if kind == "big" else 16
-                d = math.hypot(x + .5 - rx * 8, (y + .5 - ry * 8) * 1.2)
-                if d < R - 1:
-                    k = int(d) % 4
-                    c = D if k == 2 else L if k == 3 else E
-            a.put(x, y, c)
+def path_cell(tosa, m):
+    """one of General's sand path blocks, as its palette 5 slots: 15 grass, 14 the rim, 13 the shaded sand by it, 11 and 12 sand"""
+    out = [[0] * 16 for _ in range(16)]
+    for q, e in enumerate(tosa.meta(m)[:4]):
+        t = tosa.tile(e & 0x3FF)
+        for y in range(8):
+            for x in range(8):
+                out[q // 2 * 8 + y][q % 2 * 8 + x] = t[7 - y if e & 0x800 else y][7 - x if e & 0x400 else x]
+    return out
+
+
+def field(tosa, cells, rocks, w, h):
+    """raked gravel over these cells, in the shape of General's sand path, so it ends in the same soft edge of grass.
+    rocks: (x, y, kind) in 8 px steps. -> (gravel, rocks and moss, the cells you can't walk on)"""
+    a, top = Art(w, h), Art(w, h)
+    for cx, cy in cells:
+        n, s, l, r = (cx, cy - 1) in cells, (cx, cy + 1) in cells, (cx - 1, cy) in cells, (cx + 1, cy) in cells
+        t = path_cell(tosa, 0x118 + (0 if not n else 16 if not s else 8) + (0 if not l else 2 if not r else 1))
+        edge = not (n and s and l and r)
+        for j in range(16):
+            for i in range(16):
+                x, y, v = cx * 16 + i, cy * 16 + j, t[j][i]
+                if v == 15:
+                    continue
+                c = D if y % 4 == 3 else L if y % 4 == 0 else E
+                for rx, ry, kind in rocks:
+                    d = math.hypot(x + .5 - rx * 8, (y + .5 - ry * 8) * 1.2)
+                    if d < (31 if kind == "big" else 19):
+                        c = (E, E, D, L)[int(d) % 4]
+                a.put(x, y, K["u"] if v == 14 else D if v == 13 and edge else c)
+    solidc = set()
     for rx, ry, kind in rocks:
         r = 15 if kind == "big" else 10
-        for y in range(h):                                  # the moss it stands in
-            for x in range(w):
+        for y in range(ry * 8 - 16, ry * 8 + 16):           # the moss it stands in
+            for x in range(rx * 8 - 16, rx * 8 + 16):
                 X, Y = x + .5 - rx * 8, (y + .5 - ry * 8) * 1.35
                 d = math.hypot(X, Y) + (.9 if int(math.atan2(abs(Y), abs(X)) * 7) % 2 else 0)
                 if d < r:
-                    a.put(x, y, GR[2] if d > r - 1.2 and Y > 0 else GR[1] if d > r - 2.6 or (x * 3 + y * 5) % 11 == 0 else GR[0])
+                    top.put(x, y, GR[2] if d > r - 1.2 and Y > 0 else GR[1] if d > r - 2.6 or (x * 3 + y * 5) % 11 == 0 else GR[0])
         t = ROCKS[kind].split()
         for j, q in enumerate(t):
             for i, k in enumerate(q):
                 if k != ".":
-                    a.put(rx * 8 - len(q) // 2 + i, ry * 8 - len(t) + (5 if kind == "big" else 3) + j, K[k])
-    for y in range(h):                                      # the kerb: its whole top, a lit edge, its face to the south, its shade inside
-        for x in range(w):
-            n, s, l, rr = y, h - 1 - y, x, w - 1 - x
-            m = min(l, rr)
-            c = None
-            if min(m, n, s) == 0:
-                c = K["n"] if s == 0 else K["s"]
-            elif s < 3:
-                c = K["g"]
-            elif m < 4 or n < 4 or s < 6:
-                c = W if n == 1 or m == 1 else L if not (n == 3 or m == 3 or s == 3) else D
-            elif n == 4 or m == 4:
-                c = K["u"]
-            if c:
-                a.put(x, y, c)
-    for q in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
-        a.px[q[1]][q[0]] = K["g"]
+                    top.put(rx * 8 - len(q) // 2 + i, ry * 8 - len(t) + (5 if kind == "big" else 3) + j, K[k])
+        got = {}
+        for y in range(ry * 8 - 16, ry * 8 + 16):
+            for x in range(rx * 8 - 16, rx * 8 + 16):
+                if top.px[y][x]:
+                    got[x // 16, y // 16] = got.get((x // 16, y // 16), 0) + 1
+        solidc |= {k for k, v in got.items() if v > 50}
+    return a, top, solidc
+
+
+def walk(x0, x1, y0, y1, w, h):
+    """the avenue: dressed slabs a cell deep, laid half over half, with a kerb down each side"""
+    a = Art(w, h)
+    for y in range(y0 * 16, y1 * 16):
+        for x in range(x0 * 16, x1 * 16):
+            u, v = min(x - x0 * 16, x1 * 16 - 1 - x), y % 8
+            j = (x - x0 * 16 - 8 + (4 if y // 8 % 2 else 12)) % 16
+            c = K["o"] if v == 7 or j == 15 else K["y"] if v == 0 or j == 0 else K["O"]
+            if u < 4:
+                c = (K["s"], K["W"], K["E"], K["g"])[u] if y % 16 != 15 else K["g"]
+            a.put(x, y, c)
     return a
-
-
-FRONT = garden(5, 5, [(3, 4, "small"), (6, 6, "big")])
-SIDE = garden(3, 10, [(3, 4, "big"), (2, 10, "small"), (3, 16, "big")])

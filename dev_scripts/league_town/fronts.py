@@ -115,28 +115,15 @@ def chains(st):
                 st.dot(x, y + 1, z, K["n"] if k % 2 else K["s"])
 
 
-POT = """
-...NNNNNNNNN...
-..NkkkkkkkkkN..
-.NkcckkkkkkkkN.
-.NkkkkkkkcckkN.
-.NNkkkkkkkkkNN.
-..NNNNNNNNNNN..
-..NWEEEEEeegN..
-.NWEEEEEEeeggN.
-NWWEEEEEEeeeggN
-NWWEEEEEEeeeggN
-NWEEEEEEEeeeggN
-NWEEEEEEEeeeggN
-.NEEEEEEeeeggN.
-.NEEEEEEeeeggN.
-..NEEEEeeeggN..
-...NNNNNNNNN..."""
-
-
 def pot(st, x, y):
-    """a stone jar brim full of water: three flat tones and a dark outline (the owner: simpler shading, darker outlines)"""
-    st.flat(x - 7, y + 4, 19, POT, {k: K[k] for k in "NkcWEeg"})
+    """a glazed stone jar, brim full: shoulder, belly, foot, and the whole of its mouth"""
+    prof = [4.5, 5.5, 6.5, 7, 7.5, 7.5, 7.5, 7, 6.5, 6, 6.5, 7]
+    solid.turned(st, x + .5, y, prof, 0, [K["W"], K["E"], K["e"], K["g"], K["s"], K["n"]], lambda px, py, z, i: (K["s"] if i > 2 else K["g"]) if z == 9 else None)
+    m = {(x - 5 + i, y - 3 + j) for i, j in oval(11, 7)}
+    for px, py in m:
+        st.dot(px, py, 12, K["n"] if (px, py - 1) not in m or (px - 1, py) not in m and py < y else K["k"])
+    for i, j in ((-3, 1), (-2, 1), (2, -1), (3, -1), (-1, 2), (0, 2), (1, 2)):
+        st.dot(x + i, y + j, 12, K["c"])
 
 
 def lantern(st, x, y, z):

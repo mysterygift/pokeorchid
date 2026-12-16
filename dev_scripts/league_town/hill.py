@@ -70,9 +70,7 @@ class Map:
         lion = P.statue()
         self.things = [("walls", a, *PAL), ("roofs", r, *PAL), ("gate", T.gate(STONE), *GATE),
                        ("statue", lion, CX - 4, LIONS), ("statue", P.mirror(lion), CX + 3, LIONS)]
-        for g, x, y in ((zen.FRONT, CX - 10, PAL[1] + P.CH + 1), (P.mirror(zen.FRONT), CX + 6, PAL[1] + P.CH + 1), (zen.SIDE, PAL[0] - 4, 8), (zen.SIDE, PAL[0] + P.CW + 1, 8)):
-            gravel, moss, _ = P.split(g)
-            self.things += [("gravel", gravel, x, y), ("moss", moss, x, y)]
+        self.things = [("ground", self.gravel, 0, 0), ("rocks", self.rocks, 0, 0), ("ground", self.avenue, 0, 0)] + self.things
 
     def town(self):
         for y in range(OH):
@@ -113,16 +111,16 @@ class Map:
             self.keep |= {(x, y) for x in range(x0 - 1, x1 + 2) for y in range(row - 4, row + 3)}
 
     def front(self):
+        """the summit: raked gravel up to a ring of grass, rocks either side of the palace and the avenue, and a slab walk to the steps"""
         m, y0 = self.m, PAL[1] + P.CH
         foot = C.prof(*HILLS[2])[CX] - 2
-        for y in range(y0, foot):
-            m[y][CX - 1], m[y][CX], m[y][CX + 1] = 0x210, 0x211, 0x212
-        for i, k in enumerate((0x208, 0x209, 0x20A)):
-            m[y0][CX - 1 + i] = k
-        for x in (CX - 5, CX + 5):
-            for y in range(y0 + 1, y0 + 5):
-                m[y][x] = EGB + 0x23B
-        self.keep |= {(x, y) for y in range(3, foot) for x in range(PAL[0] - 4, PAL[0] + P.CW + 4)}
+        cells = {(x, y) for x in range(8, 35) for y in range(3, 26)} | {(x, y) for x in range(12, 31) for y in (26, 27)}
+        cells -= {(x, y) for x in (8, 9, 33, 34) for y in (3, 4)} | {(x, y) for x in (8, 34) for y in (5,)} | {(8, 25), (34, 25)}
+        left = [(19, 15, "big"), (18, 24, "small"), (19, 35, "big"), (21, 46, "small"), (27, 45, "big"), (33, 50, "small")]
+        rocks = left + [((2 * CX + 1) * 2 - x, y, k) for x, y, k in left]
+        self.gravel, self.rocks, self.solid = zen.field(TOSA, cells, rocks, W * 16, 30 * 16)
+        self.avenue = zen.walk(CX - 1, CX + 2, y0 - 1, foot, W * 16, 30 * 16)
+        self.keep |= {(x, y) for y in range(3, foot + 1) for x in range(7, 36)}
 
     def woods(self, rnd):
         """trees, 2 x 3, each in its own pair of columns. Two in a row share one: the near tree's top covers the far one's trunk"""
