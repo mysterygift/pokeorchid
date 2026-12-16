@@ -79,7 +79,7 @@ Steel (Stern) (captain stern, former sea captain)
 Dragon (Mawray)
 
 Champion
-Mix of them all. It's not Haru, but he does catch you out at the end of the Challenger's Trail Wally-style for a "final" fight.
+Haru. Mix of them all.
 
 
 

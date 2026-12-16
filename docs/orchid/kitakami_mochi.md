@@ -219,7 +219,7 @@ installed by `dev_scripts/league_town/install.py`. **Don't run it again after ed
 | 4 | **Mawray** | Dragon | 53–56 | Altaria, Dragalge, Kingdra, Goodra, Dragapult | Glacia |
 | Last | **Haru**, the Champion | Mixed | 56–59 | Torpesquid, Gengar, Typhlosion, Togekiss, Metagross, Haxorus | Wally, as elsewhere in the game |
 
-The Elite Four's types come from `TODO.md`; teams and words are first drafts. **Haru is the Champion** (the owner, 16 December 2026), which replaces the note in `TODO.md` that he wasn't. Haxorus is the Axew
+The Elite Four's types come from `TODO.md`; teams and words are first drafts. **Haru is the Champion** (the owner, 16 December 2026). The surprise battle with him at the end of Challenger's Trail is cut. Haxorus is the Axew
 from Tosa Port Station, and Torpesquid is from the Cold Storage. Hoenn's rival and Professor Birch no longer walk in after the last battle.
 
 **After the Hall of Fame,** Continue puts the player outside Professor Palm's lab in Telok Town (`HEAL_LOCATION_TELOK_TOWN_PALM_LABS`, set in `src/post_battle_event_funcs.c`). A blackout before the next
@@ -353,7 +353,6 @@ Drafts to tune: levels, moves, 1 in 2 to meet one, mochi a terrace, the stall's 
 ## Left for later
 
 - **Sprites of their own** for the Elite Four and Haru.
-- **Haru's surprise battle at the end of Challenger's Trail,** from `TODO.md`. It isn't built, and it needs a rethink now that he's the Champion.
 - **Nobody gives the player Waterfall.** Surf and Dive can be had, but HM07 can't, so Kantu Peak can't be reached without the debug menu. This plan no longer needs it.
 - **Carmine as a Trainer.** A battle with her after Pecharunt would suit her. It needs a battle sprite and a team.
 - **Kieran,** who'd want to see for himself.
