@@ -22,6 +22,7 @@ Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. The
 - **The boiler hall is to feel more climactic.** Redesigned the same day.
 - **Courtney is version B**, with the badge and the cape. (17 December)
 - **The twist stays:** the player saves Boiler 1, and Boiler 2 goes up. (17 December)
+- **The ruin is permanent.** The plant is never rebuilt. (17 December)
 
 Everything else below is a suggestion.
 
@@ -161,6 +162,8 @@ The player solves the puzzle, and it works. Three things keep it honest:
 ### Afterwards in Inka City
 
 The lines are in the table above: the lights are on, but the taps only run for two hours a day, and water comes in on Marlin Co.'s ships. The plant's staff are staying at the Pokémon Centre. The scientist from the forecourt thanks the player there and hands over a Mystic Water.
+
+The plant is never rebuilt, so these lines need an end. **Suggestion:** once the player is Champion, people say the taps run all day again, on a pipe from the rest of Tosa. The crater stays as it is.
 
 ## The maps
 
@@ -342,6 +345,5 @@ Phases 2 to 7 can be tested with a debug switch, before the Power Plant half is 
 ## Questions for the owner
 
 1. **Matt and Courtney** both get away through the outfall. Should Courtney turn up again later, or is this her only scene?
-2. **The plant afterwards:** a ruin for good, or rebuilt after Tiksi?
-3. **Names:** battles still say "Team Aqua" and "Aqua Admin", which are the class names in `src/battle_main.c`. Should they become "Team Torrent" and "Torrent Admin" everywhere? The storyboard shows the new name.
-4. **The route:** is "Inka Coast Road" right, or should it have a number?
+2. **Names:** battles still say "Team Aqua" and "Aqua Admin", which are the class names in `src/battle_main.c`. Should they become "Team Torrent" and "Torrent Admin" everywhere? The storyboard shows the new name.
+3. **The route:** is "Inka Coast Road" right, or should it have a number?
