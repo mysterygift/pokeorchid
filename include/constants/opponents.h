@@ -494,28 +494,28 @@
 #define TRAINER_TAN                         469  // Power Plant (was TRAINER_HEIDI)
 #define TRAINER_GRUNT_POWER_PLANT_1         470  // Power Plant (was TRAINER_BECKY)
 #define TRAINER_GRUNTS_POWER_PLANT          471  // Power Plant (was TRAINER_CAROL)
-#define TRAINER_NANCY                       472  // FREE
-#define TRAINER_MARTHA                      473  // FREE
+#define TRAINER_GRUNT_POWER_PLANT_2         472  // Power Plant (was TRAINER_NANCY)
+#define TRAINER_GRUNT_POWER_PLANT_3         473  // Power Plant (was TRAINER_MARTHA)
 #define TRAINER_DIANA_1                     474
-#define TRAINER_CEDRIC                      475  // FREE
-#define TRAINER_IRENE                       476  // FREE
+#define TRAINER_GRUNT_POWER_PLANT_4         475  // Power Plant (was TRAINER_CEDRIC)
+#define TRAINER_GRUNT_POWER_PLANT_5         476  // Power Plant (was TRAINER_IRENE)
 #define TRAINER_DIANA_2                     477
 #define TRAINER_DIANA_3                     478
 #define TRAINER_DIANA_4                     479
 #define TRAINER_DIANA_5                     480
 #define TRAINER_AMY_AND_LIV_1               481
 #define TRAINER_AMY_AND_LIV_2               482
-#define TRAINER_GINA_AND_MIA_1              483  // FREE
-#define TRAINER_MIU_AND_YUKI                484  // FREE
-#define TRAINER_AMY_AND_LIV_3               485  // FREE
-#define TRAINER_GINA_AND_MIA_2              486  // FREE
+#define TRAINER_GRUNT_POWER_PLANT_6         483  // Power Plant (was TRAINER_GINA_AND_MIA_1)
+#define TRAINER_GRUNT_POWER_PLANT_7         484  // Power Plant (was TRAINER_MIU_AND_YUKI)
+#define TRAINER_GRUNT_POWER_PLANT_8         485  // Power Plant (was TRAINER_AMY_AND_LIV_3)
+#define TRAINER_GRUNT_POWER_PLANT_9         486  // Power Plant (was TRAINER_GINA_AND_MIA_2)
 #define TRAINER_AMY_AND_LIV_4               487
 #define TRAINER_AMY_AND_LIV_5               488
 #define TRAINER_AMY_AND_LIV_6               489
-#define TRAINER_HUEY                        490  // FREE
-#define TRAINER_EDMOND                      491  // FREE
+#define TRAINER_GRUNT_POWER_PLANT_10        490  // Power Plant (was TRAINER_HUEY)
+#define TRAINER_GRUNT_POWER_PLANT_11        491  // Power Plant (was TRAINER_EDMOND)
 #define TRAINER_ERNEST_1                    492
-#define TRAINER_DWAYNE                      493  // FREE
+#define TRAINER_POWER_PLANT_SHELLY          493  // Power Plant (was TRAINER_DWAYNE)
 #define TRAINER_PHILLIP                     494
 #define TRAINER_LEONARD                     495
 #define TRAINER_DUNCAN                      496  // FREE

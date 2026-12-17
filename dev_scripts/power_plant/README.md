@@ -6,6 +6,7 @@ The plan is in `docs/orchid/power_plant.md`. `install_outside.py --write` packs 
 - `art.py FILE.png` draws the first and second passes of most new pieces. The gantry and roof fan rows of `two_passes.png` were added by hand.
 - `install_power.py --write` writes the outdoor puzzle's tables (`src/data/power_plant.h`). Run it after `install_outside.py`.
 - `install_inside.py --write` puts the Station and the Hall in the game: two tilesets, four layouts and `src/data/power_plant_inside.h`. `packer.py` does the packing: tiles, palettes, animated tiles, metatiles.
+- `install_basement.py --write` does the same for B1F. `basement_reentry.py` proves that blacking out can't shut you out of it.
 - `power.py` proves the outdoor puzzle, `board.py` and `basement_board.py` the indoor ones, and `check.py` that the drawn rooms match them.
 - `gust_art.py SHEET.png [--write]` draws the wind on the sea turbine's beam. The game copies of the balancing sprites are in `graphics/object_events/pics/people/*/balancing.png`.
 - `base_art.py` is B1F's new pieces.

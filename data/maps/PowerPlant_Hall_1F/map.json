@@ -179,8 +179,8 @@
       "x": 24,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_POWER_PLANT_HALL_1F",
-      "dest_warp_id": "4"
+      "dest_map": "MAP_POWER_PLANT_BASEMENT",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

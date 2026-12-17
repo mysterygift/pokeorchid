@@ -285,9 +285,11 @@ BREAKERS = {"Crew room": (51, 5), "Control room": (18, 5), "Battery room": (14, 
 LINE_ORDER = ["Timah and Faber", "Tosa Port and Moongrove", "Pinestamp", "Inka", "Telok, Juran and Corral", "Changu and Bura", "Senoko"]      # the seven trunks, left to right
 
 
-def basement(people=True, on=(), over=False, lock=True):
-    """on: the lines already reconnected; over: Shelly beaten and the generator cold. lock=False leaves every gate open"""
-    f = Floor(61, 58, (64, 48, 64)); spare = BB.TOTAL - sum(BB.LINES.get(n, 1) for n in on); f.gates = {}
+def basement(people=True, on=(), over=False, lock=True, spare=None, flip=None, frame=0):
+    """on: the lines already reconnected; over: Shelly beaten and the generator cold. lock=False leaves every gate open.
+    For install_basement.py: spare sets the gates whatever is on, flip turns one of them the other way, frame is the arcs' animation"""
+    f = Floor(61, 58, (64, 48, 64)); f.gates = {}
+    if spare is None: spare = BB.TOTAL - sum(BB.LINES.get(n, 1) for n in on)
     def put(x, y, m, walk=None): f.put(x, y, m, walk, True)
     def pre(n, x, y):
         for dx, dy, m, col, _ in K.prefab("ChanguBase", "Base: " + n)[0]: put(x + dx, y + dy, m, False if col else None)
@@ -300,7 +302,7 @@ def basement(people=True, on=(), over=False, lock=True):
             for y in range(y0, y1 + 1): put(x, y, 512, True)
     late = []                                  # drawn last: gates
     for w, (k, *q) in B1_WAYS.items():
-        g = BB.GATES.get(w); shut = lock and g and not over and (spare >= g[1] if g[0] == "arc" else spare < g[1])
+        g = BB.GATES.get(w); shut = bool(lock and g and not over and (spare >= g[1] if g[0] == "arc" else spare < g[1])) ^ (flip == w)
         if k == "v":
             x, a, b = q
             for y in range(a + 1, b):
@@ -311,16 +313,17 @@ def basement(people=True, on=(), over=False, lock=True):
                 pre("blast door, shut" if shut else "blast door, open", x - 1, b - 2)
                 for j in (1, 2): f.walk -= {(x - 1, b - j), (x + 1, b - j)}; f.walk = f.walk - {(x, b - j)} if shut else f.walk | {(x, b - j)}
                 f.gates[w] = (x, b - 2)
+                for j in (1, 2): f.beh.pop((x, b - j), None)                 # it isn't a way to another map here
             elif g:
                 for i in (-1, 0, 1): put(x + i, b - 3, 514, True)
-                late.append((BA.arc_v2(True, shut), x - 1, b - 4, -2)); f.walk -= {(x - 1, b - 3), (x + 1, b - 3)} | ({(x, b - 3)} if shut else set()); f.gates[w] = (x, b - 4)
+                late.append((BA.arc_v2(True, shut, frame), x - 1, b - 4, -2)); f.walk -= {(x - 1, b - 3), (x + 1, b - 3)} | ({(x, b - 3)} if shut else set()); f.gates[w] = (x, b - 4)
         else:
             a, b, y = q
             for x in range(a + 1, b):
                 wall(x, y - 2, x)
                 for j in (0, 1): put(x, y + j, 512, True)
             if g:
-                x = (a + b) // 2; late.append((BA.arc_v2(False, shut), x, y - 1, -2))
+                x = (a + b) // 2; late.append((BA.arc_v2(False, shut, frame), x, y - 1, -2))
                 if shut: f.walk -= {(x, y), (x, y + 1)}
                 f.gates[w] = (x, y - 1)
     def state(n): return "live" if n in on or (over and n != "Inka") else "dead" if n == "Inka" else "hot"
@@ -373,7 +376,7 @@ def basement(people=True, on=(), over=False, lock=True):
     for j, (n, a, b) in enumerate((("Pinestamp", 21, 27), ("Changu and Bura", 33, 39))): trunk(n, line((a, 49), (b, 49))); put(a if j == 0 else b, 49, 513, False); put(b if j == 0 else a, 49, 513, False)
     pre("drum", 0, 0) if False else None
     # ---- rooms
-    pre("blast door, open", 29, 2); f.walk.add((30, 3)); pre("rack a", 26, 4); pre("filing cabinet", 34, 4)
+    pre("blast door, open", 29, 2); f.walk.add((30, 3)); f.beh[30, 3] = "MB_NON_ANIMATED_DOOR"; pre("rack a", 26, 4); pre("filing cabinet", 34, 4)
     for x, n in ((8, "console l"), (9, "console radar"), (10, "console list"), (11, "console map"), (12, "console radio"), (13, "console r")): pre(n, x, 4)
     pre("planning table", 9, 7); pre("rack a", 15, 4); pre("rack b", 16, 4)
     pre("lockers", 41, 4); pre("lockers", 43, 4); pre("lockers", 45, 4); pre("carton pile", 48, 4); pre("planning table", 43, 7)

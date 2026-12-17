@@ -1056,6 +1056,23 @@ void InitTilesetAnim_PowerPlantGantry(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_PowerPlantGantry;
 }
 
+// The arcs in the Power Plant's basement, a primary tileset: dev_scripts/power_plant/install_basement.py
+static const u16 sPowerPlantBasement0[] = INCGFX_U16("data/tilesets/primary/power_plant_basement/anim/0.png", ".4bpp");
+static const u16 sPowerPlantBasement1[] = INCGFX_U16("data/tilesets/primary/power_plant_basement/anim/1.png", ".4bpp");
+
+static void TilesetAnim_PowerPlantBasement(u16 timer)
+{
+    if (timer % 6 == 0)
+        AppendTilesetAnimToBuffer(timer / 6 % 2 ? sPowerPlantBasement1 : sPowerPlantBasement0, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), sizeof(sPowerPlantBasement0));
+}
+
+void InitTilesetAnim_PowerPlantBasement(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 240;
+    sPrimaryTilesetAnimCallback = TilesetAnim_PowerPlantBasement;
+}
+
 static const u16 sPlantBladesMedium0[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/medium/0.png", ".4bpp");
 static const u16 sPlantBladesMedium1[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/medium/1.png", ".4bpp");
 static const u16 sPlantBladesMedium2[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/medium/2.png", ".4bpp");

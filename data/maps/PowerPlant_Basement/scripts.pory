@@ -1,0 +1,333 @@
+// Under the Generating Hall (docs/orchid/power_plant.md): Shelly, and 15 MW with nowhere to go. The lines, arcs and blast doors are in
+// src/power_plant.c, and the proof that they can't trap you in dev_scripts/power_plant/basement_board.py and basement_reentry.py.
+
+mapscripts PowerPlant_Basement_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: PowerPlant_Basement_OnTransition
+    MAP_SCRIPT_ON_LOAD: PowerPlant_OnLoad
+}
+
+script PowerPlant_Basement_OnTransition {
+    callnative(PowerPlant_Init)
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {
+        savebgm(MUS_ABANDONED_SHIP)
+    }
+    end
+}
+
+// ------------------------------------------------------------------ breakers, arcs and blast doors
+
+script PowerPlant_Basement_EventScript_Breaker {
+    lockall
+    callnative(PowerPlant_ReadBreaker)
+    switch (var(VAR_RESULT)) {
+        case PLANT_BREAKER_LEAVE:
+            msgbox("The line to {STR_VAR_1} is live.\nBest leave it alone.")
+            releaseall
+            end
+        case PLANT_BREAKER_CONNECT:
+            msgbox("{STR_VAR_3}\nSend {STR_VAR_2} MW to\l{STR_VAR_1}?", MSGBOX_YESNO)
+        case PLANT_BREAKER_CUT:
+            msgbox("{STR_VAR_3}\nTake {STR_VAR_2} MW back from\l{STR_VAR_1}?", MSGBOX_YESNO)
+    }
+    closemessage
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    playse(SE_SWITCH)
+    delay(12)
+    if (var(VAR_POWER_PLANT_STORY) == POWER_PLANT_SHELLY) {
+        goto(PowerPlant_Basement_EventScript_Saved)
+    }
+    callnative(PowerPlant_ThrowBreaker)
+    playse(SE_M_THUNDERBOLT2)
+    delay(30)
+    callnative(PowerPlant_ReadBreaker)
+    if (var(VAR_RESULT) == PLANT_BREAKER_CUT) {
+        if (var(VAR_0x8005) > 0) {
+            msgbox(format("Somewhere, an arc sputters and goes out."))
+        }
+        if (var(VAR_0x8006) > 0) {
+            playse(SE_TRUCK_DOOR)
+            msgbox(format("Somewhere, a blast door drops."))
+        }
+    } else {
+        if (var(VAR_0x8005) > 0) {
+            msgbox(format("Somewhere, an arc crackles into life."))
+        }
+        if (var(VAR_0x8006) > 0) {
+            playse(SE_TRUCK_DOOR)
+            msgbox(format("Somewhere, a blast door grinds up."))
+        }
+    }
+    releaseall
+    end
+}
+
+script PowerPlant_Basement_EventScript_Block {
+    lockall
+    callnative(PowerPlant_ReadBlock)
+    switch (var(VAR_RESULT)) {
+        case PLANT_BLOCK_ARC:
+            msgbox("{STR_VAR_3}\nThe arc jumps at {STR_VAR_1} MW or more.")
+        case PLANT_BLOCK_ARC_OUT:
+            msgbox("{STR_VAR_3}\nThe posts are quiet. An arc jumps here\lat {STR_VAR_1} MW or more.")
+        case PLANT_BLOCK_DOOR_DOWN:
+            msgbox("{STR_VAR_3}\nThe blast door needs {STR_VAR_1} MW or\lmore to stay up.")
+        case PLANT_BLOCK_DOOR_UP:
+            msgbox("{STR_VAR_3}\nThe blast door stays up at {STR_VAR_1} MW\lor more.")
+        case PLANT_BLOCK_WEDGED:
+            msgbox(format("Somebody has wedged the blast door open with an office chair."))
+        case PLANT_BLOCK_DEAD:
+            msgbox(format("It has no power, and it isn't in the way."))
+    }
+    releaseall
+    end
+}
+
+script PowerPlant_Basement_EventScript_InkaBreaker {
+    lockall
+    playse(SE_SWITCH)
+    delay(20)
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {
+        msgbox(format("INKA CITY\nThe breaker clicks, and nothing happens."))
+    } else {
+        msgbox(format("INKA CITY\nThe breaker clicks, and nothing happens.\pThe cable behind it has been cut."))
+    }
+    releaseall
+    end
+}
+
+script PowerPlant_Basement_EventScript_InkaCable {
+    msgbox(format("It's the cable to Inka City. Somebody has cut right through it."), MSGBOX_SIGN)
+}
+
+// ------------------------------------------------------------------ the crew room
+
+script PowerPlant_Basement_EventScript_Scientist {
+    lock
+    faceplayer
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SHELLY) {
+        msgbox(format("Scientist: It's stopped humming. I'd got so used to it that my ears are ringing.\pLet me see to your Pokémon. It's the least I can do."))
+    } else {
+        callnative(PowerPlant_AreDoorsWedged)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("Scientist: You were so close! I've been round and wedged the blast doors open with the office chairs. They'll stay up now.\pGive me your Pokémon a minute."))
+        } elif (!flag(FLAG_TEMP_14)) {
+            setflag(FLAG_TEMP_14)
+            msgbox(format("Scientist: They locked me in here with the lockers and the kettle! And then they forgot to lock it.\pThe generator's making 15 MW, and it's got nowhere to go. They cut off every town on purpose. If it keeps building up, this whole place goes.\pThere's a breaker for each line. Put the towns back on, and it'll have somewhere to go."))
+            msgbox(format("Scientist: An arc only jumps when there's power to spare, so send some away and it dies. The blast doors are the other way round. They need it to stay up.\pLet me patch up your Pokémon."))
+        } else {
+            msgbox(format("Scientist: Back again? Good. Sit down, I'll see to your Pokémon."))
+        }
+    }
+    closemessage
+    call(Common_EventScript_OutOfCenterPartyHeal)
+    msgbox(format("Scientist: There. Come back as often as you like."))
+    release
+    end
+}
+
+// ------------------------------------------------------------------ the grunts
+
+script PowerPlant_Basement_EventScript_LobbyGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_2, PowerPlant_Basement_Text_LobbyIntro, PowerPlant_Basement_Text_LobbyDefeat)
+    msgbox(format("There's a man in the crew room who knows how all this works. I was meant to be watching him."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_LobbyIntro { format("That lift was off! How did you turn the lift on?") }
+text PowerPlant_Basement_Text_LobbyDefeat { format("Off. It was definitely off.") }
+
+script PowerPlant_Basement_EventScript_ControlGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_3, PowerPlant_Basement_Text_ControlIntro, PowerPlant_Basement_Text_ControlDefeat)
+    msgbox(format("That breaker's for Timah and Faber. I threw it myself. I've got an aunt in Faber."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_ControlIntro { format("All these lights mean something. Don't touch them, and I won't have to find out what!") }
+text PowerPlant_Basement_Text_ControlDefeat { format("Now they're all flashing.") }
+
+script PowerPlant_Basement_EventScript_GalleryWestGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_4, PowerPlant_Basement_Text_GalleryWestIntro, PowerPlant_Basement_Text_GalleryWestDefeat)
+    msgbox(format("See the cables on the wall? Red's backing up. Blue's going somewhere."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_GalleryWestIntro { format("My hair's been standing up for two hours. I'm in no mood for you!") }
+text PowerPlant_Basement_Text_GalleryWestDefeat { format("It's still standing up.") }
+
+script PowerPlant_Basement_EventScript_GalleryEastGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_5, PowerPlant_Basement_Text_GalleryEastIntro, PowerPlant_Basement_Text_GalleryEastDefeat)
+    msgbox(format("The blast doors drop when the power gets low. One of them nearly had my foot off."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_GalleryEastIntro { format("This is the way to the switchgear. It's the way for us, not for you!") }
+text PowerPlant_Basement_Text_GalleryEastDefeat { format("Fine. It's the way for you.") }
+
+script PowerPlant_Basement_EventScript_TransformerGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_6, PowerPlant_Basement_Text_TransformerIntro, PowerPlant_Basement_Text_TransformerDefeat)
+    msgbox(format("One of these burst this morning, outside. You could hear it from the sea."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_TransformerIntro { format("Don't lean on anything. Really, don't. I'll battle you standing right here.") }
+text PowerPlant_Basement_Text_TransformerDefeat { format("I leaned on something.") }
+
+script PowerPlant_Basement_EventScript_SwitchgearGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_7, PowerPlant_Basement_Text_SwitchgearIntro, PowerPlant_Basement_Text_SwitchgearDefeat)
+    msgbox(format("That's the line to Changu and Bura. If you throw it, mind the doors behind you."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_SwitchgearIntro { format("Shelly said nobody would get this far. She's going to be so annoyed with me.") }
+text PowerPlant_Basement_Text_SwitchgearDefeat { format("So annoyed.") }
+
+script PowerPlant_Basement_EventScript_BatteryGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_8, PowerPlant_Basement_Text_BatteryIntro, PowerPlant_Basement_Text_BatteryDefeat)
+    msgbox(format("Sometimes you've got to cut a town off again to get where you're going. That's what I'd do, anyway."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_BatteryIntro { format("They told me it'd be a quick job. In and out. That was yesterday!") }
+text PowerPlant_Basement_Text_BatteryDefeat { format("Can I go home now?") }
+
+script PowerPlant_Basement_EventScript_PumpGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_9, PowerPlant_Basement_Text_PumpIntro, PowerPlant_Basement_Text_PumpDefeat)
+    msgbox(format("That tank's the cooling water. It's the only thing down here that's still cold."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_PumpIntro { format("You can hear the pipes knocking. They've been at it since noon. Let's make some noise of our own!") }
+text PowerPlant_Basement_Text_PumpDefeat { format("The pipes won that one.") }
+
+script PowerPlant_Basement_EventScript_StoresGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_10, PowerPlant_Basement_Text_StoresIntro, PowerPlant_Basement_Text_StoresDefeat)
+    msgbox(format("The tunnel goes under the generator. Shelly's up at the other end, listening to it."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_StoresIntro { format("I'm counting the fuses, so that nobody can put things right. You've made me lose my place!") }
+text PowerPlant_Basement_Text_StoresDefeat { format("One. Two...") }
+
+script PowerPlant_Basement_EventScript_StashGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_11, PowerPlant_Basement_Text_StashIntro, PowerPlant_Basement_Text_StashDefeat)
+    msgbox(format("It's only helmets and passes. How do you think we got in?"), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Basement_Text_StashIntro { format("Everything in this room is ours! Nearly everything. Some of it.") }
+text PowerPlant_Basement_Text_StashDefeat { format("All right, none of it.") }
+
+script PowerPlant_Basement_EventScript_TunnelGrunt {
+    msgbox(format("The floor's shaking. Can you feel that? I'm leaving as soon as I've finished being scared."), MSGBOX_NPC)
+}
+
+script PowerPlant_Basement_EventScript_ChamberGrunt {
+    msgbox(format("Don't look at me. Look at her."), MSGBOX_NPC)
+}
+
+script PowerPlant_Basement_EventScript_Shelly {
+    end
+}
+
+// ------------------------------------------------------------------ Shelly
+
+script PowerPlant_Basement_EventScript_MeetShelly {
+    lockall
+    playbgm(MUS_ENCOUNTER_AQUA, FALSE)
+    applymovement(LOCALID_PLAYER, PowerPlant_Basement_Movement_WalkUpToShelly)
+    waitmovement(0)
+    delay(30)
+    msgbox(format("Shelly: Hear that? It's nearly ready."))
+    applymovement(LOCALID_PLANT_BASEMENT_SHELLY, Common_Movement_WalkInPlaceFasterDown)
+    waitmovement(0)
+    applymovement(LOCALID_PLANT_BASEMENT_SHELLY, Common_Movement_ExclamationMark)
+    playse(SE_PIN)
+    waitmovement(0)
+    delay(30)
+    if (flag(FLAG_NIGHT_SAFARI_BUST_DONE)) {
+        msgbox(format("Shelly: You again. First my crates, and now this.\pFeel that hum? That's every light in Tosa, with no way out."))
+    } else {
+        msgbox(format("Shelly: You're not one of the contractors. I'd remember.\pFeel that hum? That's every light in Tosa, with no way out."))
+    }
+    msgbox(format("Shelly: People don't leave a place because you ask them. They leave when the taps stop and the lights go out.\pAnd then the sea can have it back.\pYou've been putting my lights on again. I'd like you to stop."))
+    trainerbattle_no_intro(TRAINER_POWER_PLANT_SHELLY, PowerPlant_Basement_Text_ShellyDefeat)
+    setvar(VAR_POWER_PLANT_STORY, POWER_PLANT_SHELLY)
+    callnative(PowerPlant_Repaint)
+    playse(SE_TRUCK_DOOR)
+    delay(40)
+    msgbox(format("Every gate in the basement drops at once."))
+    msgbox(format("Shelly: Did you think this was all of it?\pThis was the half with the lights."))
+    msgbox(format("Shelly: Everybody out! Leave the drills!"))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    setflag(FLAG_TEMP_12)
+    removeobject(LOCALID_PLANT_BASEMENT_SHELLY)
+    removeobject(LOCALID_PLANT_BASEMENT_GRUNT_1)
+    removeobject(LOCALID_PLANT_BASEMENT_GRUNT_2)
+    delay(40)
+    playse(SE_EXIT)
+    delay(40)
+    fadedefaultbgm
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("The generator is still humming.\nSENOKO CITY's breaker is on the left."))
+    releaseall
+    end
+}
+text PowerPlant_Basement_Text_ShellyDefeat { format("Fine. You've got good hands. It was already ringing when you walked in.") }
+
+// ------------------------------------------------------------------ the last breaker, and Mo
+
+script PowerPlant_Basement_EventScript_Saved {
+    callnative(PowerPlant_ThrowBreaker)
+    playse(SE_M_THUNDERBOLT2)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    setvar(VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED)
+    setflag(FLAG_POWER_PLANT_SAVED)
+    callnative(PowerPlant_Repaint)
+    fadeoutbgm(0)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    playse(SE_ELEVATOR)
+    delay(60)
+    playbgm(MUS_ABANDONED_SHIP, TRUE)
+    msgbox(format("The hum sinks, and sinks, and stops.\nEvery line is live but one."))
+    closemessage
+    clearflag(FLAG_TEMP_13)
+    addobject(LOCALID_PLANT_BASEMENT_MO)
+    applymovement(LOCALID_PLANT_BASEMENT_MO, PowerPlant_Basement_Movement_MoRunsIn)
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight)
+    waitmovement(0)
+    msgbox(format("Mo: The lights are on upstairs! I ran the whole way. Let me look at you. You're in one piece? Good.\pEveryone's back. Tosa Port, Pinestamp, Changu..."))
+    applymovement(LOCALID_PLANT_BASEMENT_MO, PowerPlant_Basement_Movement_MoLooksAtInka)
+    waitmovement(0)
+    delay(30)
+    msgbox(format("Mo: Everyone but Inka. They've cut right through the cable. And that isn't all of it. There's something wrong at their end."))
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_PLANT_BASEMENT_MO, Common_Movement_WalkInPlaceFasterLeft)
+    waitmovement(0)
+    msgbox(format("Mo: Hang on, that's my phone.\pHello? Slow down. Say that again?\pIt's the Desalination Plant. They've lost the boiler, and it's getting hotter.\pFrea's shut herself in the cold store with every Ice type she's got, to keep the region's food from spoiling."))
+    msgbox(format("Mo: I can't leave this half wired. You'll have to go.\pI'll call Haru. He'll meet you there.\pCome on, I know a quicker way up."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_ELEVATOR)
+    delay(60)
+    setflag(FLAG_TEMP_13)
+    warpsilent(MAP_POWER_PLANT, 69, 15)
+    waitstate
+    releaseall
+    end
+}
+
+script PowerPlant_Basement_EventScript_Mo {
+    end
+}
+
+movement PowerPlant_Basement_Movement_WalkUpToShelly {
+    walk_up * 7
+}
+
+movement PowerPlant_Basement_Movement_MoRunsIn {
+    walk_fast_up * 6
+    walk_fast_left * 2
+}
+
+movement PowerPlant_Basement_Movement_MoLooksAtInka {
+    walk_right * 2
+    walk_in_place_faster_up
+}
