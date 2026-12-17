@@ -1,0 +1,163 @@
+// Nine Island Gym: Lance's Quiet Walk (S9, docs/orchid/sevii.md). Dragons sleep in the hall, and some of them wake and look about. One that sees
+// the player walks them back to the bottom of that stretch. Rules: src/sevii_gyms.c (SeviiQuietWalk). The way through: dev_scripts/sevii/dragons.py.
+// Tiles: dev_scripts/sevii/quiet_walk.py. Beating Lance is the eighth Badge, and the quake (chapter 6).
+mapscripts NineIsland_Gym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(SeviiQuietWalk_Reset)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        callnative(SeviiQuietWalk_ShowBubbles)
+    }
+}
+
+// A dragon that's awake has seen the player. VAR_0x8004, VAR_0x8005: the bottom of the stretch; VAR_0x8006: what it is. Run by SeviiQuietWalk
+script NineIsland_Gym_EventScript_Seen {
+    lockall
+    playse(SE_PIN)
+    applymovement(VAR_LAST_TALKED, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    playmoncry(VAR_0x8006, CRY_MODE_NORMAL)
+    waitmoncry
+    bufferspeciesname(STR_VAR_1, VAR_0x8006)
+    msgbox(format("The {STR_VAR_1} has seen {PLAYER}! It nudged {PLAYER} all the way back to the stairs, quite gently."))
+    closemessage
+    warpsilent(MAP_NINE_ISLAND_GYM, VAR_0x8004, VAR_0x8005)
+    waitstate
+    releaseall
+    end
+}
+
+script NineIsland_Gym_EventScript_Sleeper {
+    lock
+    if (flag(FLAG_SEVII_BADGE08_GET)) {
+        msgbox(format("It opened one eye, saw who it was and closed it again."))
+    } else {
+        msgbox(format("It's fast asleep. Every breath is a puff of warm air."))
+    }
+    release
+    end
+}
+
+script NineIsland_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_BADGE08_GET)) {
+        msgbox(format("You walked the whole hall, and then you beat Lance. The dragons will be talking about it for weeks.\pWell. Snoring about it."))
+    } else {
+        msgbox(format("Hey, Champion! Lance's dragons are guarding the hall for him. They won't hurt a soul.\pBefore you go up the first stairs, watch them for a little while. They're creatures of habit, like Lance."))
+    }
+    release
+    end
+}
+
+script NineIsland_Gym_EventScript_Statue {
+    if (flag(FLAG_SEVII_BADGE08_GET)) {
+        msgbox(format("Nine Island Pokémon Gym\pLance's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Nine Island Pokémon Gym\pLance's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+script NineIsland_Gym_EventScript_Counter {
+    lockall
+    if (flag(FLAG_SEVII_BADGE08_GET)) {
+        msgbox(format("It's a Grand Table counter. The glass over the dial has cracked right across, and the needle's bent against the stop."))
+    } else {
+        msgbox(format("It's a Grand Table counter. Its needle trembles, a long way into the red. Lance has hung his cape over it."))
+    }
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ Lance
+
+script NineIsland_Gym_EventScript_Lance {
+    trainerbattle_single(TRAINER_LEADER_LANCE, NineIsland_Gym_Text_Intro, NineIsland_Gym_Text_Defeat, NineIsland_Gym_EventScript_Defeated, NO_MUSIC)
+    if (var(VAR_SEVII_STORY) == SEVII_STORY_QUAKE && !flag(FLAG_SEVII_CELIO_QUAKE)) {
+        msgbox(format("Go to One Island. Celio's machine is the heart of all this, and something has torn it out."), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("The dragons have taken to you. I saw it on the walk up. Not one of them meant it when it sent you back."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script NineIsland_Gym_EventScript_Defeated {
+    setflag(FLAG_SEVII_BADGE08_GET)
+    settrainerflag(TRAINER_GARRICK)
+    settrainerflag(TRAINER_WYN)
+    message(format("{PLAYER} received the Apex Badge from Lance!"))
+    waitmessage
+    playfanfare(MUS_OBTAIN_BADGE)
+    waitfanfare
+    msgbox(format("The Apex Badge. The very top of the Rock, and the end of the League.\pYou've earned this too. It's what I carry when I don't intend to lose. I'll find another."))
+    giveitem(ITEM_LIFE_ORB)
+    closemessage
+    delay(30)
+    playse(SE_M_EARTHQUAKE)
+    setvar(VAR_0x8004, 2)
+    setvar(VAR_0x8005, 2)
+    setvar(VAR_0x8006, 20)
+    setvar(VAR_0x8007, 6)
+    special(ShakeCamera)
+    waitstate
+    msgbox(format("The floor shook. Every dragon in the hall is awake!"))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_M_ROCK_THROW)
+    msgbox(format("Then the lamps went out."))
+    closemessage
+    delay(40)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    setvar(VAR_SEVII_STORY, SEVII_STORY_QUAKE)
+    msgbox(format("That was no earthquake. Look at the counter. Its glass broke the moment our battle ended.\pI've been watching those boxes for a week. They aren't counting visitors. They're drinking every battle in.\pAnd my Dragonite says One Island has gone dark. Every light, from the harbour to the Net Center.\pCelio's machine is there. I'd stake the Badge on it. Dragonite can carry you, if you'll go now."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then the ferry. But don't wait for the wind."))
+        release
+        end
+    }
+    closemessage
+    playmoncry(SPECIES_DRAGONITE, CRY_MODE_NORMAL)
+    waitmoncry
+    warp(MAP_ONE_ISLAND, 0)
+    waitstate
+    release
+    end
+}
+
+text NineIsland_Gym_Text_Intro {
+    format("You walked the whole hall. Some of them must have seen you. I'd guess more than once.\pAnd you came anyway. Good.\pI came to Nine Island to see the nests, and stayed to guard them. The village made me its Leader. I let them.\pI'm Lance. A Trainer of dragons, and the last Gym in the Sevii League.\pShow me the Trainer who beat Tosa!")
+}
+
+text NineIsland_Gym_Text_Defeat {
+    format("That's how it should be. Dragons are proud, and so am I. You've beaten both.")
+}
+
+// ------------------------------------------------------------------ Trainers
+
+script NineIsland_Gym_EventScript_Garrick {
+    trainerbattle_single(TRAINER_GARRICK, NineIsland_Gym_Text_GarrickIntro, NineIsland_Gym_Text_GarrickDefeat)
+    msgbox(format("They don't mind the stairs, you know. You're quite safe on those."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text NineIsland_Gym_Text_GarrickIntro {
+    format("Psst! Keep your voice down. We'll battle quietly.")
+}
+
+text NineIsland_Gym_Text_GarrickDefeat {
+    format("Quietly beaten.")
+}
+
+script NineIsland_Gym_EventScript_Wyn {
+    trainerbattle_single(TRAINER_WYN, NineIsland_Gym_Text_WynIntro, NineIsland_Gym_Text_WynDefeat)
+    msgbox(format("Lance raised half of them from eggs. He knows when each one turns over in its sleep. I'm still learning."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text NineIsland_Gym_Text_WynIntro {
+    format("Every one of them has seen me at least twice today. They like me really.")
+}
+
+text NineIsland_Gym_Text_WynDefeat {
+    format("I'll be sent back down for that.")
+}

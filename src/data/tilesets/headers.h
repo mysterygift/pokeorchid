@@ -2790,3 +2790,15 @@ const struct Tileset gTileset_TosaReserveWells =
     .metatileAttributes = gMetatileAttributes_TosaReserveWells,
     .callback = NULL,
 };
+
+// Sevii: Lance's Gym (dev_scripts/sevii/quiet_walk.py)
+const struct Tileset gTileset_QuietWalk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_QuietWalk,
+    .palettes = gTilesetPalettes_QuietWalk,
+    .metatiles = gMetatiles_QuietWalk,
+    .metatileAttributes = gMetatileAttributes_QuietWalk,
+    .callback = NULL,
+};

@@ -5273,3 +5273,26 @@ const u16 gTilesetPalettes_TosaReserveWells[][16] =
     INCGFX_U16("data/tilesets/secondary/tosa_reserve_wells/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/tosa_reserve_wells/palettes/15.pal", ".gbapal"),
 };
+
+// Sevii: Lance's Gym (dev_scripts/sevii/quiet_walk.py)
+const u32 gTilesetTiles_QuietWalk[] = INCGFX_U32("data/tilesets/secondary/quiet_walk/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_QuietWalk[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/15.pal", ".gbapal"),
+};

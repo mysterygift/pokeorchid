@@ -11172,28 +11172,28 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_BRAM ===
 Name: Bram
-Class: Cooltrainer
-Pic: Cooltrainer M
+Class: Hiker
+Pic: Hiker
 Gender: Male
-Music: Cool
+Music: Hiker
 Double Battle: No
 AI: Basic Trainer
 
-Walrein
-Level: 62
+Golem
+Level: 64
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Surf
-- Blizzard
-- Body Slam
-- Rest
-
-Abomasnow
-Level: 63
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Wood Hammer
-- Blizzard
+- Rock Slide
 - Earthquake
-- Ice Shard
+- Explosion
+- Rollout
+
+Tyranitar
+Level: 65
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Crunch
+- Stone Edge
+- Earthquake
+- Dragon Dance
 
 === TRAINER_MAREN ===
 Name: Maren
@@ -12649,44 +12649,88 @@ Baltoy
 Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_GRUNT_SPACE_CENTER_5 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt M
+=== TRAINER_QUIST ===
+Name: Quist
+Class: Holon Researcher
+Pic: Holon Researcher
 Gender: Male
-Music: Magma
+Music: Holon
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zubat
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bronzong
+Level: 66
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Gyro Ball
+- Earthquake
+- Trick Room
 
-=== TRAINER_GRUNT_SPACE_CENTER_6 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt M
+Klefki
+Level: 66
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flash Cannon
+- Dazzling Gleam
+- Thunder Wave
+- Spikes
+
+Electrode
+Level: 67
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Volt Switch
+- Foul Play
+- Explosion
+
+=== TRAINER_PELL ===
+Name: Pell
+Class: Holon Researcher
+Pic: Holon Researcher
 Gender: Male
-Music: Magma
+Music: Holon
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Mightyena
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Porygon2
+Level: 66
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Tri Attack
+- Ice Beam
+- Thunderbolt
+- Recover
 
-=== TRAINER_GRUNT_SPACE_CENTER_7 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
+Magnezone
+Level: 67
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Mirror Coat
+
+=== TRAINER_VARGA ===
+Name: Varga
+Class: Holon Researcher
+Pic: Holon Researcher
+Gender: Female
+Music: Holon
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Baltoy
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Magneton
+Level: 64
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
+Probopass
+Level: 65
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Power Gem
+- Flash Cannon
+- Earth Power
+- Thunder Wave
 
 === TRAINER_MACEY ===
 Name: Macey
@@ -13068,49 +13112,63 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 - Power Gem
 
-=== TRAINER_MAXIE_MAGMA_HIDEOUT ===
-Name: Maxie
-Class: Magma Leader
-Pic: Magma Leader Maxie
+=== TRAINER_WYN ===
+Name: Wyn
+Class: Dragon Tamer
+Pic: Dragon Tamer
 Gender: Male
-Music: Magma
-Items: Super Potion / Super Potion
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Mightyena
-Level: 37
+Altaria
+Level: 67
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Pulse
+- Moonblast
+- Cotton Guard
+- Roost
 
-Crobat
-Level: 38
+Flygon
+Level: 67
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Dragon Claw
+- Crunch
+- U-turn
 
-Camerupt
-Level: 39
+Goodra
+Level: 68
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Pulse
+- Sludge Bomb
+- Fire Blast
+- Rain Dance
 
-=== TRAINER_MAXIE_MT_CHIMNEY ===
-Name: Maxie
-Class: Magma Leader
-Pic: Magma Leader Maxie
+=== TRAINER_GARRICK ===
+Name: Garrick
+Class: Dragon Tamer
+Pic: Dragon Tamer
 Gender: Male
-Music: Magma
-Items: Super Potion / Super Potion
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Mightyena
-Level: 24
+Druddigon
+Level: 66
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Claw
+- Sucker Punch
+- Fire Punch
+- Glare
 
-Zubat
-Level: 24
+Kingdra
+Level: 67
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-
-Camerupt
-Level: 25
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Pulse
+- Surf
+- Ice Beam
+- Focus Energy
 
 === TRAINER_ROHANI ===
 Name: Rohani
@@ -13183,26 +13241,69 @@ Ability: Limber
 - Sand Attack
 - Fury Swipes
 
-=== TRAINER_VIVI ===
-Name: Vivi
-Class: Winstrate
-Pic: Lass
-Gender: Female
-Music: Female
+=== TRAINER_LEADER_LANCE ===
+Name: Lance
+Class: Leader
+Pic: Elite Four Lance Frlg
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Marill
-Level: 15
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Gyarados
+Level: 70
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Ice Fang
+- Earthquake
+- Dragon Dance
 
-Shroomish
-Level: 15
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Charizard
+Level: 71
+Ability: Blaze
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Air Slash
+- Dragon Pulse
+- Focus Blast
 
-Numel
-Level: 15
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Aerodactyl
+Level: 71
+Ability: Unnerve
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Earthquake
+- Dual Wingbeat
+- Ice Fang
+
+Salamence @ Lum Berry
+Level: 72
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Fire Fang
+- Earthquake
+- Dragon Dance
+
+Haxorus @ Life Orb
+Level: 73
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Outrage
+- Earthquake
+- Poison Jab
+- Swords Dance
+
+Dragonite @ Leftovers
+Level: 74
+Ability: Multiscale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Extreme Speed
+- Dragon Claw
+- Fire Punch
+- Dragon Dance
 
 === TRAINER_HALEY_2 ===
 Name: Haley

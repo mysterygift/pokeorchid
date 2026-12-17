@@ -26,7 +26,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NineIsland_EventScript_TicketSeller",
-      "flag": "0"
+      "flag": "0",
+      "local_id": "LOCALID_NINE_TICKET_SELLER"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
@@ -268,6 +269,20 @@
       "elevation": 0,
       "dest_map": "MAP_NINE_ISLAND_GUEST_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 25,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_NAVEL_ROCK_ENTRANCE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 36,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_NINE_ISLAND_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -295,14 +310,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "NineIsland_EventScript_IslandSign"
-    },
-    {
-      "type": "sign",
-      "x": 36,
-      "y": 19,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "NineIsland_EventScript_GymNotice"
     }
   ]
 }

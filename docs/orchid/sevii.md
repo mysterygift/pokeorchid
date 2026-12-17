@@ -2,7 +2,7 @@
 
 The Sevii Islands are an archipelago off the coast of Kanto. All of them are in the game, with Trainers, wild Pokémon and people to talk to, but there's no story. This is the plan for one: a League of eight Gyms, Tycoon Lee's hotels, what sleeps under the islands, and the last of Faba.
 
-Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: S0 to S8, which is the ferry, the groundwork, the first seven islands with their Gyms, the sea routes, and the village on Nine Island. **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
+Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: S0 to S9, which is the ferry, the groundwork, the first seven islands with their Gyms, the sea routes, the village on Nine Island, and Navel Rock with Lance's Gym and the quake. **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
 
 The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside them:
 
@@ -273,6 +273,8 @@ Each island has a short quest, and each gives the main story one thing.
 
 **Built in S8:** the village, a Center, a Mart, a stall, five homes and two guest houses where you can rest for nothing. A Grand Table man stands at the foot of the Rock, whose tickets are still at the printer's, and the Gym's door has Lance's notice on it. S9 takes over both. **On the region map,** the island is the peaked islet that FireRed always had south of Six Island, with Navel Rock as its upper half.
 
+**Built in S9:** Navel Rock's twenty rooms come back from Emerald (the Entrance, B1F, the Fork, four rooms up to the Top and eleven down to the Bottom), entered by the cave mouth above the village. The ticket is ¥1,500, or free if the shrine keeper tells you to say you've come to sweep the steps. At the Top, Lance is turning back two of Faba's measurers; you beat both, and he flies down to open his Gym. **The Quiet Walk** is a sandstone hall in three stretches: dragons sleep on the path, and seven of them wake on a fixed round, look one way and then another, and doze off. A "Zz" bubble over each sleeper goes a beat before it wakes. Being seen walks you back to the bottom of that stretch. `dev_scripts/sevii/dragons.py` holds the rules and proves each stretch can be walked; the game reads the same table (`src/data/sevii_quiet_walk.h`), and a test that walked by the proof's timings was never seen. Beating Lance gives the Apex Badge and starts chapter 6: the floor shakes, the lamps go out, the counter's glass cracks, and Dragonite offers a lift to One Island. Celio is at the Net Center from then until the arc ends, with the Ruby and Sapphire gone; what he says depends on whether Holon is done, and either way he'll ring.
+
 **Both nests are empty,** before and after the arc. The birds *had* nested there, many years ago. They don't come back to Navel Rock.
 
 ## The sea
@@ -394,7 +396,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
 | **S7** | The sea routes (built) | M | The four routes redrawn, a sea floor under each, and Soval Trench with its cave shut | Done: every route crossed both ways, with a dive and a return on each. All the items and Trainers work, and a save made at the bottom of the trench carries on there. Not judged: how hard the battles are |
 | **S8** | Nine Island (built) | M | The village, its rooms, the ferry, flying there and the region map | Done: with seven Badges you can sail there from every island and back, and with six it isn't offered. Every door, shop, guest house, person and item works, and you can fly there and save |
-| **S9** | Navel Rock | L | The Rock, Lance, the Quiet Walk, the quake and the theft | The eighth Badge sets off chapter 6, with Holon done and without |
+| **S9** | Navel Rock (built) | L | The Rock, Lance, the Quiet Walk, the quake and the theft | Done: the ticket both ways, every ladder up and down, the measurers at the Top, the hall walked by the proof four times without being seen, being caught and sent back, both Tamers, Lance, the quake, the lift, and Celio with Holon done and without |
 | **S10** | The laboratory | L | The weather, Lee's last battle, the Dotted Hole, the lab, Faba, Looker and Anabel | It plays from the quake to the arrests, and Palkia appears |
 | **S11** | Shrines and caves | M | Whirl Sea, Ember Vents, the two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | All four can be caught, and one that faints comes back |
 | **S12** | The Navel Cup | M | The Cup and the rematches | The Cup can be run twice |
@@ -428,6 +430,7 @@ Everything is in `dev_scripts/sevii/`:
 | `phase6.py` | S6's maps, Trainers, people, carved slabs and wild Unown. It can be run again |
 | `sea_routes.py`, `sea_maps.py`, `phase7.py` | The sea routes and their floors, the proofs, and S7's maps, Trainers, items and wild Pokémon. It can be run again |
 | `nine_island.py`, `phase8.py` | The village, and S8's rooms, ferry, region map and people. It can be run again |
+| `dragons.py`, `quiet_walk.py`, `sleep_bubble.py`, `phase9.py` | Lance's Gym: its rules and proof, its tiles (built as solids), the Zz bubble, and S9's maps, people and trainers. Navel Rock's rooms come back from git. Each can be run again |
 
 A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shut until its Leader comes home, and a line in `Debug_EventScript_SeviiOpenGyms` (`data/scripts/debug.inc`).
 

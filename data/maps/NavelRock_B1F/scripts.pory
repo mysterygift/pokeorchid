@@ -1,0 +1,5 @@
+mapscripts NavelRock_B1F_MapScripts {}
+
+script NavelRock_B1F_EventScript_Lady {
+    msgbox(format("There are people with instruments all over the Rock today. They hold them against the stone and write things down.\pThey were very rude about my parasol."), MSGBOX_NPC)
+}

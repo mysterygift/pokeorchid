@@ -36,6 +36,7 @@
 #include "constants/rtc.h"
 #include "constants/sevii.h"
 #include "constants/songs.h"
+#include "constants/map_event_ids.h"
 #include "constants/vars.h"
 
 // ---------------------------------------------------------------- locked doors
@@ -56,6 +57,7 @@ extern const u8 FiveIsland_EventScript_GymNotice[];
 extern const u8 FiveIsland_Gym_B1F_EventScript_Lit[];
 extern const u8 SixIsland_EventScript_GymNotice[];
 extern const u8 SevenIsland_EventScript_GymNotice[];
+extern const u8 NineIsland_EventScript_GymNotice[];
 
 static const struct LockedDoor sLockedDoors[] =
 {
@@ -66,6 +68,7 @@ static const struct LockedDoor sLockedDoors[] =
     {MAP_FIVE_ISLAND_GYM_1F, VAR_SEVII_FIVE, SEVII_FIVE_GYM_OPEN, FiveIsland_EventScript_GymNotice},
     {MAP_SIX_ISLAND_GYM, VAR_SEVII_SIX, SEVII_SIX_GYM_OPEN, SixIsland_EventScript_GymNotice},
     {MAP_SEVEN_ISLAND_GYM_1F, VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN, SevenIsland_EventScript_GymNotice},
+    {MAP_NINE_ISLAND_GYM, VAR_SEVII_NINE, SEVII_NINE_GYM_OPEN, NineIsland_EventScript_GymNotice},
 };
 
 bool32 TrySeviiLockedDoor(u32 mapGroup, u32 mapNum)
@@ -1252,6 +1255,170 @@ void SeviiGyms_BoulderPushed(struct ObjectEvent *boulder)
                 MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, TILE_HOLE_SHUT | MAPGRID_COLLISION_MASK);
                 CurrentMapDrawMetatileAt(x + MAP_OFFSET, y + MAP_OFFSET);
             }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- Nine Island: the Quiet Walk
+// Dragons sleep in the hall. Some wake, look one way and then another, and go back to sleep. One that's awake sees along its row or column as far
+// as the first wall, column or Pokémon, and walks the player back to the bottom of that stretch. A bubble shows who's asleep, and it goes a beat
+// before they wake. The clock stops whenever the player can't move, so a battle or a message never costs anyone their place.
+// dev_scripts/sevii/dragons.py has the same rules and proves the way through; it writes the table below. Lance's Badge stops the catching.
+#include "data/sevii_quiet_walk.h"
+
+#define TAG_SLEEP_BUBBLE    0x5A51
+#define BEAT                16      // frames: one step
+#define STIR_BEATS          2       // the bubble goes this long before a dragon wakes
+#define QUIET_WALK_SIGHT    16
+
+extern const u8 NineIsland_Gym_EventScript_Seen[];
+
+static EWRAM_DATA u16 sQuietWalkFrames = 0;
+static const u32 sSleepBubble_Gfx[] = INCGFX_U32("graphics/misc/sevii_sleep_bubble.png", ".4bpp");
+static const u16 sSleepBubble_Pal[] = INCGFX_U16("graphics/misc/emotes.pal", ".gbapal");
+static const struct SpriteSheet sSleepBubble_Sheet = {sSleepBubble_Gfx, sizeof(sSleepBubble_Gfx), TAG_SLEEP_BUBBLE};
+static const struct SpritePalette sSleepBubble_Palette = {sSleepBubble_Pal, TAG_SLEEP_BUBBLE};
+static const struct OamData sSleepBubble_Oam = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
+
+// DIR_NONE asleep, DIR_SOUTH as it stirs (it hasn't opened its eyes yet), or the way it's looking
+static u32 GetDragonLook(const struct QuietWalkDragon *dragon, bool32 *awake)
+{
+    u32 i, t = (sQuietWalkFrames / BEAT + QUIET_WALK_PERIOD - dragon->start) % QUIET_WALK_PERIOD, rest = QUIET_WALK_PERIOD;
+
+    *awake = FALSE;
+    for (i = 0; i < dragon->count; i++)
+    {
+        if (t < dragon->looks[i].beats)
+        {
+            *awake = TRUE;
+            return dragon->looks[i].dir;
+        }
+        t -= dragon->looks[i].beats;
+        rest -= dragon->looks[i].beats;
+    }
+    return t + STIR_BEATS >= rest && dragon->count ? DIR_SOUTH : DIR_NONE;
+}
+
+static bool32 IsSightBlocked(s16 x, s16 y)
+{
+    u32 id = GetObjectEventIdByXY(x, y);
+
+    if (MapGridGetCollisionAt(x, y))
+        return TRUE;
+    return id < OBJECT_EVENTS_COUNT && id != gPlayerAvatar.objectEventId && gObjectEvents[id].localId != OBJ_EVENT_ID_FOLLOWER;
+}
+
+static bool32 DragonSeesPlayer(const struct QuietWalkDragon *dragon, u32 dir)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 x = dragon->x + MAP_OFFSET, y = dragon->y + MAP_OFFSET;
+    u32 i;
+
+    for (i = 0; i < QUIET_WALK_SIGHT; i++)
+    {
+        MoveCoords(dir, &x, &y);
+        if ((x == player->currentCoords.x && y == player->currentCoords.y) || (x == player->previousCoords.x && y == player->previousCoords.y))
+            return TRUE;
+        if (IsSightBlocked(x, y))
+            return FALSE;
+    }
+    return FALSE;
+}
+
+static void Caught(const struct QuietWalkDragon *dragon)
+{
+    u32 i;
+    s32 y = gObjectEvents[gPlayerAvatar.objectEventId].currentCoords.y - MAP_OFFSET;
+
+    for (i = 0; i < ARRAY_COUNT(sQuietWalkStretches) - 1 && y > sQuietWalkStretches[i].bottom; i++)
+        ;
+    gSpecialVar_LastTalked = dragon->localId;
+    gSpecialVar_0x8004 = sQuietWalkStretches[i].x;
+    gSpecialVar_0x8005 = sQuietWalkStretches[i].bottom;
+    gSpecialVar_0x8006 = dragon->species;
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(NineIsland_Gym_EventScript_Seen);
+}
+
+// data[0]: which dragon or sleeper the bubble belongs to. Bubble 0 keeps the clock and does the looking for everyone
+static void SpriteCB_SleepBubble(struct Sprite *sprite)
+{
+    u32 i = sprite->data[0], objectId;
+    bool32 awake = FALSE, locked = ArePlayerFieldControlsLocked() || ScriptContext_IsEnabled();
+    u32 look = DIR_NONE, localId;
+
+    if (i == 0)
+    {
+        if (!locked)
+            sQuietWalkFrames++;
+        for (objectId = 0; objectId < ARRAY_COUNT(sQuietWalkDragons); objectId++)
+        {
+            const struct QuietWalkDragon *dragon = &sQuietWalkDragons[objectId];
+            u32 id = GetObjectEventIdByLocalId(dragon->localId), way = GetDragonLook(dragon, &awake);
+            struct ObjectEvent *object = id < OBJECT_EVENTS_COUNT ? &gObjectEvents[id] : NULL;
+
+            if (object == NULL || object->heldMovementActive)
+                continue;
+            if (way == DIR_NONE)
+                way = DIR_SOUTH;
+            if (object->facingDirection != way)
+                ObjectEventTurn(object, way);
+            if (awake && !locked && !FlagGet(FLAG_SEVII_BADGE08_GET) && DragonSeesPlayer(dragon, way))
+            {
+                Caught(dragon);
+                locked = TRUE;
+            }
+        }
+    }
+    if (i < ARRAY_COUNT(sQuietWalkDragons))
+    {
+        localId = sQuietWalkDragons[i].localId;
+        look = GetDragonLook(&sQuietWalkDragons[i], &awake);
+    }
+    else
+    {
+        localId = sQuietWalkSleepers[i - ARRAY_COUNT(sQuietWalkDragons)];
+    }
+    objectId = GetObjectEventIdByLocalId(localId);
+    sprite->invisible = objectId >= OBJECT_EVENTS_COUNT || look != DIR_NONE || gSprites[gObjectEvents[objectId].spriteId].invisible;
+    if (objectId < OBJECT_EVENTS_COUNT)
+    {
+        struct Sprite *mon = &gSprites[gObjectEvents[objectId].spriteId];
+        sprite->x = mon->x + mon->x2 + 8;
+        sprite->y = mon->y + mon->y2 - 22;
+    }
+    sprite->oam.tileNum = sprite->sheetTileStart + ((sQuietWalkFrames / 40 + i) % 2) * 4;
+}
+
+// The clock starts again on entering the hall, so every visit begins the same way
+void SeviiQuietWalk_Reset(void)
+{
+    sQuietWalkFrames = 0;
+}
+
+void SeviiQuietWalk_ShowBubbles(void)
+{
+    static const struct SpriteTemplate template =
+    {
+        .tileTag = TAG_SLEEP_BUBBLE,
+        .paletteTag = TAG_SLEEP_BUBBLE,
+        .oam = &sSleepBubble_Oam,
+        .anims = gDummySpriteAnimTable,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCB_SleepBubble,
+    };
+    u32 i, id;
+
+    LoadSpriteSheet(&sSleepBubble_Sheet);
+    LoadSpritePalette(&sSleepBubble_Palette);
+    for (i = 0; i < ARRAY_COUNT(sQuietWalkDragons) + ARRAY_COUNT(sQuietWalkSleepers); i++)
+    {
+        id = CreateSpriteAtEnd(&template, 0, 0, 0);
+        if (id != MAX_SPRITES)
+        {
+            gSprites[id].data[0] = i;
+            gSprites[id].invisible = TRUE;
         }
     }
 }
