@@ -1,8 +1,118 @@
 mapscripts SenokoCity_MapScripts {
-    MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_VISITED_MAUVILLE_CITY)
-    }
+    MAP_SCRIPT_ON_TRANSITION: SenokoCity_OnTransition
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: SenokoCity_EventScript_BangAtTheGym
+        VAR_TEMP_1, 2: SenokoCity_EventScript_Bang
+    ]
 }
+
+// The bang at the Power Plant (docs/orchid/power_plant.md) comes as you leave the Gym with Mo's Badge. Somebody who got the Badge before
+// there was a bang, or who left some other way, hears it when they're next in town.
+script SenokoCity_OnTransition {
+    setflag(FLAG_VISITED_MAUVILLE_CITY)
+    setflag(FLAG_TEMP_11)
+    setvar(VAR_TEMP_1, 0)
+    if (flag(FLAG_BADGE05_GET) && var(VAR_POWER_PLANT_STORY) == POWER_PLANT_CALM) {
+        setvar(VAR_POWER_PLANT_STORY, POWER_PLANT_MO_BEATEN)
+    }
+    if (var(VAR_POWER_PLANT_STORY) == POWER_PLANT_MO_BEATEN) {
+        getplayerxy(VAR_0x8004, VAR_0x8005)
+        if (var(VAR_0x8004) == 30 && var(VAR_0x8005) == 13) {
+            setvar(VAR_TEMP_1, 1)
+        } else {
+            setvar(VAR_TEMP_1, 2)
+        }
+    }
+    end
+}
+
+// ------------------------------------------------------------------ the bang
+
+script SenokoCity_EventScript_BangAtTheGym {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    hidefollower
+    call(SenokoCity_EventScript_Explosion)
+    applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp)
+    waitmovement(0)
+    opendoor(30, 13)
+    waitdooranim
+    clearflag(FLAG_TEMP_11)
+    addobject(LOCALID_SENOKO_CITY_MO)
+    applymovement(LOCALID_SENOKO_CITY_MO, SenokoCity_Movement_MoRunsOut)
+    applymovement(LOCALID_PLAYER, SenokoCity_Movement_PushedAside)
+    waitmovement(0)
+    closedoor(30, 13)
+    waitdooranim
+    applymovement(LOCALID_SENOKO_CITY_MO, Common_Movement_ExclamationMark)
+    playse(SE_PIN)
+    waitmovement(0)
+    delay(30)
+    msgbox(format("Mo: What was THAT?!\pThat came from the Power Plant! Stay h... No. You beat me. Come on!"))
+    closemessage
+    applymovement(LOCALID_SENOKO_CITY_MO, SenokoCity_Movement_MoRunsOff)
+    waitmovement(0)
+    setflag(FLAG_TEMP_11)
+    removeobject(LOCALID_SENOKO_CITY_MO)
+    fadeinbgm(0)
+    releaseall
+    end
+}
+
+script SenokoCity_EventScript_Bang {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    call(SenokoCity_EventScript_Explosion)
+    msgbox(format("That came from the Power Plant, south of the city!"))
+    closemessage
+    fadeinbgm(0)
+    releaseall
+    end
+}
+
+// A white flash, and the ground goes left and right, less and less
+script SenokoCity_EventScript_Explosion {
+    fadeoutbgm(0)
+    delay(30)
+    setvar(VAR_0x8004, 0)
+    setvar(VAR_0x8005, 6)
+    setvar(VAR_0x8006, 30)
+    setvar(VAR_0x8007, 3)
+    special(ShakeCamera)
+    playse(SE_M_EXPLOSION)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    callnative(PowerPlant_HideSprites)
+    setvar(VAR_POWER_PLANT_STORY, POWER_PLANT_BANG)
+    callnative(PowerPlant_ShowSprites)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    waitstate
+    setvar(VAR_0x8005, 3)
+    setvar(VAR_0x8006, 16)
+    special(ShakeCamera)
+    playse(SE_THUNDER2)
+    waitstate
+    delay(40)
+    return
+}
+
+movement SenokoCity_Movement_MoRunsOut {
+    walk_fast_down
+}
+
+movement SenokoCity_Movement_PushedAside {
+    lock_facing_direction
+    walk_fast_right
+    unlock_facing_direction
+    walk_in_place_faster_left
+}
+
+movement SenokoCity_Movement_MoRunsOff {
+    walk_fast_down * 2
+    walk_fast_left * 7
+    walk_fast_down * 3
+}
+
+// ------------------------------------------------------------------ people
 
 script SenokoCity_EventScript_TownSign {
     msgbox(format("Senoko City\n“Powering Tosa, one turbine at a time.”"), MSGBOX_SIGN)
@@ -17,29 +127,53 @@ script SenokoCity_EventScript_Sign3 {
 }
 
 script SenokoCity_EventScript_Npc1 {
-    msgbox(format("Mo runs the national power grid from Senoko. If the lights go out anywhere in Tosa, he's the one who gets the call."), MSGBOX_NPC)
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("That was a transformer. I've heard one go before. Not that loud."), MSGBOX_NPC)
+    } elif (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {
+        msgbox(format("They say you walked right down into the basement."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Mo runs the national power grid from Senoko. If the lights go out anywhere in Tosa, he's the one who gets the call."), MSGBOX_NPC)
+    }
 }
 
 script SenokoCity_EventScript_Npc2 {
-    msgbox(format("The wind farms around town spin day and night. Electric Pokémon love napping by the turbines."), MSGBOX_NPC)
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("The lights went brown, then white, then off. That isn't a fault. Somebody did that."), MSGBOX_NPC)
+    } elif (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {
+        msgbox(format("Fifty hertz, steady as anything. Lovely."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The wind farms around town spin day and night. Electric Pokémon love napping by the turbines."), MSGBOX_NPC)
+    }
 }
 
 script SenokoCity_EventScript_Npc3 {
-    msgbox(format("When the wind drops, Mo sends his Electric Pokémon to the Power Plant to help out. True story!"), MSGBOX_NPC)
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("The ground jumped! Was that thunder? Please tell me that was thunder."), MSGBOX_NPC)
+    } else {
+        msgbox(format("When the wind drops, Mo sends his Electric Pokémon to the Power Plant to help out. True story!"), MSGBOX_NPC)
+    }
 }
 
 script SenokoCity_EventScript_Npc4 {
-    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("I was counting the turbines again and they all STOPPED. I didn't do it!"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
         msgbox(format("We've got forty-one turbines, and one's just for the pumps at Kantu."), MSGBOX_NPC)
     } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
         msgbox(format("We've all the power you like, and there's not a drop to pump with it."), MSGBOX_NPC)
+    } elif (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {
+        msgbox(format("Forty-one! I got to forty-one!"), MSGBOX_NPC)
     } else {
         msgbox(format("I counted forty turbines on the hill! Then I lost count."), MSGBOX_NPC)
     }
 }
 
 script SenokoCity_EventScript_Npc5 {
-    msgbox(format("Senoko was a sleepy place before the turbines. Now it powers the whole region."), MSGBOX_NPC)
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("Thirty years of wind, and never a sound like that. I don't like it."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Senoko was a sleepy place before the turbines. Now it powers the whole region."), MSGBOX_NPC)
+    }
 }
 
 // Gives HM Surf, which Marina's Gym in Corral City, the next one, can't be played without. Mo's Badge, the fifth, lets you use it.
@@ -55,6 +189,11 @@ script SenokoCity_EventScript_CaptainHassan {
             end
         }
         setflag(FLAG_RECEIVED_HM_SURF)
+    }
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("Captain Hassan: I saw the flash over the water. Go with Mo, if he'll have you. I'll keep people off the quay."))
+        release
+        end
     }
     msgbox(format("Captain Hassan: Your Pokémon won't Surf for you until you have five Badges. Mo's makes the fifth."))
     release

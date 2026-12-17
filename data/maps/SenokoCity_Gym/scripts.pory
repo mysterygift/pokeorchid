@@ -104,7 +104,11 @@ script SenokoCity_Gym_EventScript_Leader {
     trainerbattle_single(TRAINER_LEADER_MO, SenokoCity_Gym_Text_Intro, SenokoCity_Gym_Text_Defeat, SenokoCity_Gym_EventScript_Defeated, NO_MUSIC)
     lock
     faceplayer
-    msgbox(SenokoCity_Gym_Text_Post)
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {
+        msgbox(format("You put the lights back on, you know. I only run the place."))
+    } else {
+        msgbox(SenokoCity_Gym_Text_Post)
+    }
     callnative(SenokoGym_ReadBoard)
     if (var(VAR_RESULT) != BOARD_ALL_LIT) {
         closemessage
@@ -116,6 +120,9 @@ script SenokoCity_Gym_EventScript_Leader {
 
 script SenokoCity_Gym_EventScript_Defeated {
     setflag(FLAG_BADGE05_GET)
+    if (var(VAR_POWER_PLANT_STORY) == POWER_PLANT_CALM) {
+        setvar(VAR_POWER_PLANT_STORY, POWER_PLANT_MO_BEATEN)
+    }
     settrainerflag(TRAINER_NIZAM)
     settrainerflag(TRAINER_HUI_MIN)
     settrainerflag(TRAINER_VELU)
@@ -159,6 +166,11 @@ text SenokoCity_Gym_Text_Post {
 script SenokoCity_Gym_EventScript_Guide {
     lock
     faceplayer
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("Did the whole Gym just go dark, or was that me?\pMo went straight out. I've never seen him run before."))
+        release
+        end
+    }
     callnative(SenokoGym_ReadBoard)
     switch (var(VAR_RESULT)) {
         case BOARD_AT_START:

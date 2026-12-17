@@ -1,1 +1,11 @@
 mapscripts SenokoCity_Mart_MapScripts {}
+
+// what they say while the Power Plant is dark, and then their work as usual
+script SenokoCity_Mart_EventScript_Clerk {
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        lock
+        faceplayer
+        msgbox(format("The till's died twice. Cash only, please!"))
+    }
+    goto(TelokTown_Mart_EventScript_Clerk)
+}
