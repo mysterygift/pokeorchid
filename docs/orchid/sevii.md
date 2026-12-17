@@ -298,7 +298,7 @@ Then the player can battle it and catch it.
 
 **So each bird is above one of the two sleepers (suggestion).** Ho-Oh's crater is above Groudon's cave, and Lugia's island is just past the head of Kyogre's trench.
 
-**Steam (owner).** Ember Vents and Magma Pass use Fiery Path's rock and its drifting steam, under the game's own fog (`WEATHER_FOG_HORIZONTAL`). Magma Pass has a lake of Mt. Chimney's lava. The caves Mt. Ember already has get the same fog and keep their layouts. None of it needs new tiles.
+**Steam (owner).** Ember Vents and Magma Pass use Fiery Path's rock and its drifting steam, under the game's own fog (`WEATHER_FOG_HORIZONTAL`). Magma Pass has a lake of Mt. Chimney's lava. The caves Mt. Ember already has get the same fog and keep their layouts. None of it needs new tiles. In this build overworld fog starts Fog in battle (`B_OVERWORLD_FOG` is `GEN_4`), which makes moves miss. Steam shouldn't do that, so these maps need an exception in `src/battle_main.c`.
 
 **The whirlpool is new art,** five squares across. It looks the same turned half way round, so it takes 50 tiles, too many for the Sevii set. Whirl Sea gets a small tileset of its own. The sea's edges use only General's squares, so it meets route D without a seam.
 
