@@ -1539,7 +1539,7 @@ PinestampTown_EventScript_TycoonShowdown::
 # 768 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_BeatTycoon
 # 769 "data/maps/PinestampTown/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 770 "data/maps/PinestampTown/scripts.pory"
 	playse SE_TRUCK_MOVE
 # 771 "data/maps/PinestampTown/scripts.pory"
@@ -1580,7 +1580,7 @@ PinestampTown_EventScript_TycoonShowdown_7:
 # 790 "data/maps/PinestampTown/scripts.pory"
 	delay 60
 # 791 "data/maps/PinestampTown/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 792 "data/maps/PinestampTown/scripts.pory"
 	playfanfare MUS_OBTAIN_BADGE
 # 793 "data/maps/PinestampTown/scripts.pory"
@@ -1823,7 +1823,7 @@ PinestampTown_EventScript_Pitch_32:
 # 955 "data/maps/PinestampTown/scripts.pory"
 	closemessage
 # 956 "data/maps/PinestampTown/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 957 "data/maps/PinestampTown/scripts.pory"
 	callnative Allotment_HideTakings
 # 958 "data/maps/PinestampTown/scripts.pory"
@@ -1842,7 +1842,7 @@ PinestampTown_EventScript_Pitch_39:
 # 968 "data/maps/PinestampTown/scripts.pory"
 	clearflag FLAG_TEMP_PINESTAMP_HIDE_SHOPPER
 # 969 "data/maps/PinestampTown/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 970 "data/maps/PinestampTown/scripts.pory"
 	releaseall
 	end

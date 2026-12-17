@@ -181,7 +181,7 @@ ChanguAirport_OrchardAvenue_EventScript_OpenFirstShops_2:
 # 109 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	closemessage
 # 110 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 111 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_AcceptOffer
 # 112 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
@@ -213,7 +213,7 @@ ChanguAirport_OrchardAvenue_EventScript_OpenFirstShops_2:
 # 125 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	delay 48
 # 126 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 127 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
 # 128 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
@@ -468,7 +468,7 @@ ChanguAirport_OrchardAvenue_EventScript_LeeMenu_9:
 # 224 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	closemessage
 # 225 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 226 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	special HealPlayerParty
 # 227 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
@@ -476,7 +476,7 @@ ChanguAirport_OrchardAvenue_EventScript_LeeMenu_9:
 # 228 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	waitfanfare
 # 229 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 230 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_LeeMenu_Text_2
 	goto ChanguAirport_OrchardAvenue_EventScript_LeeMenu_2
@@ -817,7 +817,7 @@ ChanguAirport_OrchardAvenue_EventScript_ChangeShop:
 # 406 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	closemessage
 # 407 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 408 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	copyvar VAR_0x8007, VAR_0x8005
 # 409 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
@@ -878,7 +878,7 @@ ChanguAirport_OrchardAvenue_EventScript_OpenAnother:
 # 437 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	closemessage
 # 438 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 439 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_OpenShop
 # 440 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
@@ -913,7 +913,7 @@ ChanguAirport_OrchardAvenue_EventScript_ShutterGoesUp:
 # 452 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	delay 48
 # 453 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	return
 
 
@@ -933,7 +933,7 @@ ChanguAirport_OrchardAvenue_EventScript_NewFlight::
 # 467 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	closemessage
 # 468 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 469 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	removeobject LOCALID_ORCHARD_SHOPPER_0
 # 470 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
@@ -947,7 +947,7 @@ ChanguAirport_OrchardAvenue_EventScript_NewFlight::
 # 474 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	call ChanguAirport_OrchardAvenue_EventScript_AddShoppers
 # 475 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 476 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	releaseall
 	end

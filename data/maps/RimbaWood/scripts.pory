@@ -53,12 +53,12 @@ script RimbaWood_EventScript_Heal {
 
 // To VAR_0x8004, VAR_0x8005. She's drawn there when the player comes near
 script RimbaWood_EventScript_MelatiGoesOn {
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     setobjectxyperm(LOCALID_RIMBA_MELATI, VAR_0x8004, VAR_0x8005)
     removeobject(LOCALID_RIMBA_MELATI)
     playse(SE_M_POISON_POWDER)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     return
 }
 
@@ -116,11 +116,11 @@ script RimbaWood_EventScript_FirstPairBeaten {
     msgbox(format("Sunniva: Two and two. The wood likes it when the numbers are even.\pEbbe: Let them by. My bugs want their supper."))
     closemessage
     setflag(FLAG_HIDE_RIMBA_WOOD_FIRST_PAIR)
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_RIMBA_SUNNIVA)
     removeobject(LOCALID_RIMBA_EBBE)
     special(HealPlayerParty)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("Melati: That was lovely, Outsider. I've seen to your Pokémon. There's one more gap before the spring, so I'll go on and wait there."))
     closemessage
     setvar(VAR_0x8004, 34)
@@ -133,11 +133,11 @@ script RimbaWood_EventScript_SecondPairBeaten {
     msgbox(format("Elka: Good. We're only here to see that nobody drinks it dry.\pJoren: Take a mouthful, Outsider. Take two. We're going home."))
     closemessage
     setflag(FLAG_HIDE_RIMBA_WOOD_SECOND_PAIR)
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_RIMBA_ELKA)
     removeobject(LOCALID_RIMBA_JOREN)
     special(HealPlayerParty)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("Melati: Come and see the spring. Come on!"))
     closemessage
     setvar(VAR_0x8004, 35)

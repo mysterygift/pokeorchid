@@ -36,13 +36,13 @@ script PinestampCottage_EventScript_Bed {
     msgbox(format("Would you like to sleep until morning?"), MSGBOX_YESNO)
     closemessage
     if (var(VAR_RESULT) == YES) {
-        fadescreen(FADE_TO_BLACK)
+        fadescreenswapbuffers(FADE_TO_BLACK)
         special(HealPlayerParty)
         playfanfare(MUS_HEAL)
         waitfanfare
         callnative(Allotment_Sleep)
         copyvar(VAR_0x8008, VAR_RESULT)
-        fadescreen(FADE_FROM_BLACK)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
         if (var(VAR_0x8008) == TRUE) {
             msgbox(format("It's {STR_VAR_1}, 6 AM. Market day!\pYou and your Pokémon feel well rested."))
         } else {
@@ -153,11 +153,11 @@ script PinestampCottage_EventScript_CatalogueMenu {
             msgbox(format("Pack everything away? It'll all still be in the catalogue."), MSGBOX_YESNO)
             if (var(VAR_RESULT) == YES) {
                 closemessage
-                fadescreen(FADE_TO_BLACK)
+                fadescreenswapbuffers(FADE_TO_BLACK)
                 callnative(Cottage_PackEverything)
                 playse(SE_M_VITAL_THROW2)
                 delay(30)
-                fadescreen(FADE_FROM_BLACK)
+                fadescreenswapbuffers(FADE_FROM_BLACK)
             }
             goto(PinestampCottage_EventScript_CatalogueMenu)
     }

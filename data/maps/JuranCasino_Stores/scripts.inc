@@ -124,7 +124,7 @@ JuranCasino_Stores_EventScript_Cage:
 # 79 "data/maps/JuranCasino_Stores/scripts.pory"
 	delay 30
 # 80 "data/maps/JuranCasino_Stores/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	return
 
 JuranCasino_Stores_EventScript_Cage_2:
@@ -146,7 +146,7 @@ JuranCasino_Stores_EventScript_Freed:
 # 85 "data/maps/JuranCasino_Stores/scripts.pory"
 	delay 20
 # 86 "data/maps/JuranCasino_Stores/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	return
 
 

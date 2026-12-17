@@ -57,7 +57,7 @@ ChoiStory_EventScript_Crate::
 # 32 "data/scripts/tycoon_choi.pory"
 	closemessage
 # 33 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 34 "data/scripts/tycoon_choi.pory"
 	playse SE_EXIT
 # 35 "data/scripts/tycoon_choi.pory"
@@ -69,7 +69,7 @@ ChoiStory_EventScript_Crate::
 # 38 "data/scripts/tycoon_choi.pory"
 	delay 30
 # 39 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 40 "data/scripts/tycoon_choi.pory"
 	msgbox ChoiStory_EventScript_Crate_Text_5
 # 41 "data/scripts/tycoon_choi.pory"
@@ -77,13 +77,13 @@ ChoiStory_EventScript_Crate::
 # 42 "data/scripts/tycoon_choi.pory"
 	closemessage
 # 43 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 44 "data/scripts/tycoon_choi.pory"
 	removeobject LOCALID_TELOK_CHOI_GIRL
 # 45 "data/scripts/tycoon_choi.pory"
 	delay 30
 # 46 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 47 "data/scripts/tycoon_choi.pory"
 	msgbox ChoiStory_EventScript_Crate_Text_7
 # 48 "data/scripts/tycoon_choi.pory"
@@ -292,7 +292,7 @@ ChoiStory_EventScript_OsmanDefeated:
 # 168 "data/scripts/tycoon_choi.pory"
 	closemessage
 # 169 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 170 "data/scripts/tycoon_choi.pory"
 	playse SE_EXIT
 # 171 "data/scripts/tycoon_choi.pory"
@@ -300,7 +300,7 @@ ChoiStory_EventScript_OsmanDefeated:
 # 172 "data/scripts/tycoon_choi.pory"
 	delay 20
 # 173 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 174 "data/scripts/tycoon_choi.pory"
 	releaseall
 	end
@@ -584,7 +584,7 @@ ChoiStory_EventScript_Hold_6:
 # 357 "data/scripts/tycoon_choi.pory"
 	removeobject LOCALID_CHOI_SHIP_CHOI
 # 358 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 359 "data/scripts/tycoon_choi.pory"
 	removeobject LOCALID_CHOI_SHIP_PORTER
 # 360 "data/scripts/tycoon_choi.pory"
@@ -594,7 +594,7 @@ ChoiStory_EventScript_Hold_6:
 # 362 "data/scripts/tycoon_choi.pory"
 	waitse
 # 363 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 364 "data/scripts/tycoon_choi.pory"
 	msgbox ChoiStory_EventScript_Hold_Text_9
 # 365 "data/scripts/tycoon_choi.pory"

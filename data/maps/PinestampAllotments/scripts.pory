@@ -348,7 +348,7 @@ script(local) PinestampAllotments_EventScript_Improve {
     msgbox(format("Leave it to me!"))
     closemessage
     hidemoneybox
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     callnative(Allotment_BuildUpgrade)
     if (var(VAR_0x8004) == ALLOTMENT_UPGRADE_TRACTOR) {
         clearflag(FLAG_TEMP_11)
@@ -358,7 +358,7 @@ script(local) PinestampAllotments_EventScript_Improve {
         playse(SE_M_VITAL_THROW2)
     }
     delay(40)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     switch (var(VAR_0x8004)) {
         case ALLOTMENT_UPGRADE_SCARECROW:
             msgbox(format("There! It's by the second bed. I gave it one of my old hats."))
@@ -1618,7 +1618,7 @@ script PinestampAllotments_EventScript_AllTogether {
     special(ShakeCamera)
     waitstate
     waitmovement(0)
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_M_ROCK_THROW)
     delay(24)
     playse(SE_M_STRENGTH)
@@ -1627,7 +1627,7 @@ script PinestampAllotments_EventScript_AllTogether {
     setvar(VAR_0x8004, ALLOTMENT_LAND_ROCKFALL)
     callnative(Allotment_ClearLandHere)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     playfanfare(MUS_OBTAIN_ITEM)
     applymovement(LOCALID_PINESTAMP_HELPING_BAKER, PinestampAllotments_Movement_Cheer)
     applymovement(LOCALID_PINESTAMP_HELPING_COLLECTOR, PinestampAllotments_Movement_Cheer)
@@ -1643,7 +1643,7 @@ script PinestampAllotments_EventScript_AllTogether {
     msgbox(format("They'll be in a state by now. But the water never stopped, and that's the hard part done.\pCome up when you're ready. I want to see them."))
     msgbox(format("And thank you, all of you! Back to work!"))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_PINESTAMP_HELPING_SENG)
     removeobject(LOCALID_PINESTAMP_HELPING_BAKER)
     removeobject(LOCALID_PINESTAMP_HELPING_BEEKEEPER)
@@ -1653,7 +1653,7 @@ script PinestampAllotments_EventScript_AllTogether {
     removeobject(LOCALID_PINESTAMP_HELPING_MILLER)
     removeobject(LOCALID_PINESTAMP_HELPING_MERCHANT)
     delay(16)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     releaseall
     end
 }
@@ -1690,7 +1690,7 @@ script(local) PinestampAllotments_EventScript_ClearLand {
         default: msgbox(format("{STR_VAR_1} took hold of the biggest tree and pulled!"))
     }
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     call(PinestampAllotments_EventScript_ClearingSound)
     delay(24)
     call(PinestampAllotments_EventScript_ClearingSound)
@@ -1699,7 +1699,7 @@ script(local) PinestampAllotments_EventScript_ClearLand {
     if (var(VAR_0x800A) == TRUE) {
         removeobject(LOCALID_PINESTAMP_HELPER)
     }
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     switch (var(VAR_0x8004)) {
         case ALLOTMENT_LAND_BRUSH:
             msgbox(format("There was another bed under there!\pAnd the road goes on, past the hedge and round to the south."))

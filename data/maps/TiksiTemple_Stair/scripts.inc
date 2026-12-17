@@ -33,7 +33,7 @@ TiksiTemple_Stair_EventScript_Heal::
 # 20 "data/maps/TiksiTemple_Stair/scripts.pory"
 	closemessage
 # 21 "data/maps/TiksiTemple_Stair/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 22 "data/maps/TiksiTemple_Stair/scripts.pory"
 	playfanfare MUS_HEAL
 # 23 "data/maps/TiksiTemple_Stair/scripts.pory"
@@ -41,7 +41,7 @@ TiksiTemple_Stair_EventScript_Heal::
 # 24 "data/maps/TiksiTemple_Stair/scripts.pory"
 	special HealPlayerParty
 # 25 "data/maps/TiksiTemple_Stair/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 26 "data/maps/TiksiTemple_Stair/scripts.pory"
 	msgbox TiksiTemple_Stair_EventScript_Heal_Text_0
 	return

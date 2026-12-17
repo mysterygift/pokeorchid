@@ -83,7 +83,7 @@ PinestampTerraces_EventScript_Seng_22:
 	goto_if_ne PinestampTerraces_EventScript_Seng_26
 PinestampTerraces_EventScript_Seng_25:
 # 73 "data/maps/PinestampTerraces/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 74 "data/maps/PinestampTerraces/scripts.pory"
 	playse SE_M_VITAL_THROW2
 # 75 "data/maps/PinestampTerraces/scripts.pory"
@@ -99,7 +99,7 @@ PinestampTerraces_EventScript_Seng_28:
 # 83 "data/maps/PinestampTerraces/scripts.pory"
 	delay 40
 # 84 "data/maps/PinestampTerraces/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 85 "data/maps/PinestampTerraces/scripts.pory"
 	callnative Allotment_GetTerraces
 # 86 "data/maps/PinestampTerraces/scripts.pory"

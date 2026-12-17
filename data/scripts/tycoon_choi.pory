@@ -30,20 +30,20 @@ script ChoiStory_EventScript_Crate {
     setvar(VAR_CHOI_STORY, CHOI_STORY_CARROTS)
     msgbox(format("SAILOR: Keep them! Every carrot in Telok, that's the order. It's been the same order every week for a month.\pI joined up to see the world, and all I've seen is greengrocers."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_EXIT)
     removeobject(LOCALID_TELOK_CHOI_SAILOR)
     applymovement(LOCALID_TELOK_CHOI_GIRL, moves(face_player))
     waitmovement(0)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("He's left the crate behind. There's a label on the lid.\p“CARROTS. To the Twenty-Four Carrot, at the jetty, Tosa Port. Leave them outside the cabin, and don't knock.”"))
     msgbox(format("The girl hums a few notes. It isn't a tune you know. Then she puts the crate in your arms, and points towards the sea."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_TELOK_CHOI_GIRL)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("When you look up from the label, there's nobody there."))
     releaseall
     end
@@ -166,11 +166,11 @@ script ChoiStory_EventScript_Osman {
 script(local) ChoiStory_EventScript_OsmanDefeated {
     msgbox(format("Go on down, then. I've had enough of it. I told the captain I'd look after the ship, and look at us. We've got two cages in the hold and no captain.\pIt's the first cabin, if you want to know where we're going. And I never said so."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_EXIT)
     removeobject(LOCALID_CHOI_SHIP_MATE)
     delay(20)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     releaseall
     end
 }
@@ -355,12 +355,12 @@ script ChoiStory_EventScript_Hold {
     waitmovement(0)
     playse(SE_EXIT)
     removeobject(LOCALID_CHOI_SHIP_CHOI)
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_CHOI_SHIP_PORTER)
     delay(30)
     playse(SE_M_WHIRLPOOL)
     waitse
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("There's a splash, and then the sound of an engine, getting further away."))
     msgbox(format("Something's been dropped on the floor, next to a carrot top. It's a chart of the sea, drawn by hand. There's an island on it that isn't on any other."))
     setvar(VAR_CHOI_STORY, CHOI_STORY_CHART)

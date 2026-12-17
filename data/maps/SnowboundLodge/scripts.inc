@@ -12,7 +12,7 @@ SnowboundLodge_EventScript_Keeper::
 # 8 "data/maps/SnowboundLodge/scripts.pory"
 	closemessage
 # 9 "data/maps/SnowboundLodge/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 10 "data/maps/SnowboundLodge/scripts.pory"
 	playfanfare MUS_HEAL
 # 11 "data/maps/SnowboundLodge/scripts.pory"
@@ -20,7 +20,7 @@ SnowboundLodge_EventScript_Keeper::
 # 12 "data/maps/SnowboundLodge/scripts.pory"
 	special HealPlayerParty
 # 13 "data/maps/SnowboundLodge/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 14 "data/maps/SnowboundLodge/scripts.pory"
 	msgbox SnowboundLodge_EventScript_Keeper_Text_1
 # 15 "data/maps/SnowboundLodge/scripts.pory"

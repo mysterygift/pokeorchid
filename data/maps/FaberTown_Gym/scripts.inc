@@ -102,7 +102,7 @@ FaberTown_Gym_EventScript_Gauntlet::
 # 61 "data/maps/FaberTown_Gym/scripts.pory"
 	trainerbattle_no_intro TRAINER_AH_SENG, FaberTown_Gym_Text_AhSengDefeat
 # 62 "data/maps/FaberTown_Gym/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 63 "data/maps/FaberTown_Gym/scripts.pory"
 	setobjectxy LOCALID_FABER_GYM_AH_SENG, 1, 5
 # 64 "data/maps/FaberTown_Gym/scripts.pory"
@@ -112,7 +112,7 @@ FaberTown_Gym_EventScript_Gauntlet::
 # 66 "data/maps/FaberTown_Gym/scripts.pory"
 	turnobject LOCALID_FABER_GYM_NURUL, DIR_SOUTH
 # 67 "data/maps/FaberTown_Gym/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 68 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_Gauntlet_Text_1
 # 69 "data/maps/FaberTown_Gym/scripts.pory"
@@ -120,7 +120,7 @@ FaberTown_Gym_EventScript_Gauntlet::
 # 70 "data/maps/FaberTown_Gym/scripts.pory"
 	trainerbattle_no_intro TRAINER_NURUL, FaberTown_Gym_Text_NurulDefeat
 # 71 "data/maps/FaberTown_Gym/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 72 "data/maps/FaberTown_Gym/scripts.pory"
 	setobjectxy LOCALID_FABER_GYM_NURUL, 1, 7
 # 73 "data/maps/FaberTown_Gym/scripts.pory"
@@ -130,7 +130,7 @@ FaberTown_Gym_EventScript_Gauntlet::
 # 75 "data/maps/FaberTown_Gym/scripts.pory"
 	turnobject LOCALID_FABER_GYM_KITTISAK, DIR_SOUTH
 # 76 "data/maps/FaberTown_Gym/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 77 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_EventScript_Gauntlet_Text_2
 # 78 "data/maps/FaberTown_Gym/scripts.pory"
@@ -138,7 +138,7 @@ FaberTown_Gym_EventScript_Gauntlet::
 # 79 "data/maps/FaberTown_Gym/scripts.pory"
 	trainerbattle_no_intro TRAINER_KITTISAK, FaberTown_Gym_Text_KittisakDefeat
 # 80 "data/maps/FaberTown_Gym/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 81 "data/maps/FaberTown_Gym/scripts.pory"
 	setobjectxy LOCALID_FABER_GYM_KITTISAK, 1, 9
 # 82 "data/maps/FaberTown_Gym/scripts.pory"
@@ -152,7 +152,7 @@ FaberTown_Gym_EventScript_Gauntlet::
 # 86 "data/maps/FaberTown_Gym/scripts.pory"
 	waitmovement 0
 # 87 "data/maps/FaberTown_Gym/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 88 "data/maps/FaberTown_Gym/scripts.pory"
 	msgbox FaberTown_Gym_Text_TitleFight
 # 89 "data/maps/FaberTown_Gym/scripts.pory"

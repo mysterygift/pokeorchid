@@ -766,7 +766,7 @@ script PinestampTown_EventScript_TycoonShowdown {
     msgbox(format("I've got a hotel to open, and there are much bigger tables than this one. Do look me up, if you're ever in Juran City.\pI never forget a face that's cost me money."))
     closemessage
     callnative(Allotment_BeatTycoon)
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_TRUCK_MOVE)
     removeobject(LOCALID_PINESTAMP_TYCOON_STALL)
     removeobject(LOCALID_PINESTAMP_GRAND_TABLE_HAND)
@@ -788,7 +788,7 @@ script PinestampTown_EventScript_TycoonShowdown {
         addobject(LOCALID_PINESTAMP_KUEH_SELLER)
     }
     delay(60)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     playfanfare(MUS_OBTAIN_BADGE)
     message(format("Grand Table has packed up and gone!"))
     waitfanfare
@@ -953,7 +953,7 @@ script(local) PinestampTown_EventScript_Pitch {
         msgbox(format("{PLAYER} packed up the pitch."))
     }
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     callnative(Allotment_HideTakings)
     removeobject(LOCALID_PINESTAMP_CUSTOMER_1)
     removeobject(LOCALID_PINESTAMP_CUSTOMER_2)
@@ -966,7 +966,7 @@ script(local) PinestampTown_EventScript_Pitch {
     }
     addobject(LOCALID_PINESTAMP_SHOPPER_3)
     clearflag(FLAG_TEMP_PINESTAMP_HIDE_SHOPPER)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     releaseall
     end
 }

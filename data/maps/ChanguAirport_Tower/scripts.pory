@@ -20,7 +20,7 @@ script ChanguAirport_Tower_EventScript_Archie {
     msgbox(format("ARCHIE: Enjoy the view from up here while it lasts, {PLAYER}. This tower was never the prize."))
     msgbox(format("ARCHIE: You'll be seeing me again. Sooner than you think."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_CHANGU_TOWER_ARCHIE)
     removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_1)
     removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_2)
@@ -29,7 +29,7 @@ script ChanguAirport_Tower_EventScript_Archie {
     // the hall's grunts, 2F to 8F and the cargo door worker go with the same flag next time their map loads
     setflag(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     release
     end
 }

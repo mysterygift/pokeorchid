@@ -14,9 +14,9 @@ script HolonResearchTower_2F_EventScript_FabaDefeated {
     closemessage
     setflag(FLAG_HOLON_FABA_DEFEATED)
     setflag(FLAG_HOLON_POWER_SPOTS_HEALED)
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_HOLON_FABA)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     release
     end
 }

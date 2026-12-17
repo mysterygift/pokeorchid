@@ -52,14 +52,14 @@ script ChoiTiksi_EventScript_FenOwnsUp {
     msgbox(format("When they took the man in blue away, somebody else wrote. Wanted the same pier, the same boats, and every carrot in Tiksi.\pCarrots, Outsider! And the night that shipment came in, Lian fell asleep."))
     msgbox(format("They moved round to the cove when your captain started tying up in daylight. There was a path, south of here. I grew thorns over it, so that nobody would see.\pI'm going to go and cut them down."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_M_CUT)
     waitse
     delay(20)
     playse(SE_M_CUT)
     waitse
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     setvar(VAR_CHOI_TIKSI, CHOI_TIKSI_COVE)
     msgbox(format("Fen: There. It's open. Straight down past my wall, and follow the water round.\pI'd come with you. But if she wakes up, somebody ought to be here."))
     release
@@ -202,13 +202,13 @@ script ChoiTiksi_EventScript_Choi {
     buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI_TIKSI)
     msgbox(format("TYCOON {STR_VAR_1}: No. Wide awake. (Crunch.)\pThere's usually another boat, about now. I usually say so, and then I leave."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     clearflag(FLAG_TEMP_12)
     addobject(LOCALID_QUIET_COVE_STERN)
     addobject(LOCALID_QUIET_COVE_OFFICER)
     playse(SE_EXIT)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("STERN: There isn't another boat. I've tied them all together, and I've got the keys.\pI followed the carrot tops, {PLAYER}. There's one every ten paces, all the way from my ship."))
     buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI_TIKSI)
     msgbox(format("OFFICER: Tycoon {STR_VAR_1}? We've a list here from the casino at Juran City, a ship at Tosa Port, and now this. It's quite a long list."))
@@ -216,12 +216,12 @@ script ChoiTiksi_EventScript_Choi {
     msgbox(format("OFFICER: They're all quiet."))
     msgbox(format("TYCOON {STR_VAR_1}: Then I'm ready. You win, farmer. Take this, it came with the boats. I never got past the first page.\p…They were very good carrots, you know. Yours. I ought to have just bought those."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_EXIT)
     removeobject(LOCALID_QUIET_COVE_CHOI)
     removeobject(LOCALID_QUIET_COVE_OFFICER)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     setvar(VAR_0x8006, VOYAGE_DEST_NEWMOON)
     callnative(Voyage_BufferCode)
     msgbox(format("It's Team Torrent's log. Most of it's about fuel. One page is about an island, and there's nothing on it but a date, the words “one box, cold”, and the password for the boat."))
@@ -233,11 +233,11 @@ script ChoiTiksi_EventScript_Choi {
     msgbox(format("STERN: So that's where they took it from. And that's where it's gone back to, I should think. I would.\pThat old sailor in Wavebreak Town will know the way, if you give him the word. I wouldn't go there tired."))
     msgbox(format("STERN: But it's gone home, and that little girl still hasn't woken up. Go and see Fen, {PLAYER}. I'll see to this lot."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_QUIET_COVE_STERN)
     playse(SE_EXIT)
     delay(20)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     release
     end
 }

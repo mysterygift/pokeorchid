@@ -127,7 +127,7 @@ TosaGateway_RivalEncounter_6:
 # 64 "data/maps/TosaPort_Station/scripts.pory"
 	lockall
 # 65 "data/maps/TosaPort_Station/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 66 "data/maps/TosaPort_Station/scripts.pory"
 	special HealPlayerParty
 # 67 "data/maps/TosaPort_Station/scripts.pory"
@@ -135,7 +135,7 @@ TosaGateway_RivalEncounter_6:
 # 68 "data/maps/TosaPort_Station/scripts.pory"
 	waitfanfare
 # 69 "data/maps/TosaPort_Station/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 70 "data/maps/TosaPort_Station/scripts.pory"
 	bufferleadmonspeciesname STR_VAR_1
 # 71 "data/maps/TosaPort_Station/scripts.pory"

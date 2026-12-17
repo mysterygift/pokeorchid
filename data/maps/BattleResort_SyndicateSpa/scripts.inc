@@ -44,7 +44,7 @@ BattleResort_SyndicateSpa_EventScript_Attendant_13:
 # 34 "data/maps/BattleResort_SyndicateSpa/scripts.pory"
 	closemessage
 # 35 "data/maps/BattleResort_SyndicateSpa/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 36 "data/maps/BattleResort_SyndicateSpa/scripts.pory"
 	callnative Syndicate_Treat
 # 37 "data/maps/BattleResort_SyndicateSpa/scripts.pory"
@@ -52,7 +52,7 @@ BattleResort_SyndicateSpa_EventScript_Attendant_13:
 # 38 "data/maps/BattleResort_SyndicateSpa/scripts.pory"
 	waitfanfare
 # 39 "data/maps/BattleResort_SyndicateSpa/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 40 "data/maps/BattleResort_SyndicateSpa/scripts.pory"
 	msgbox BattleResort_SyndicateSpa_EventScript_Attendant_Text_5
 # 41 "data/maps/BattleResort_SyndicateSpa/scripts.pory"

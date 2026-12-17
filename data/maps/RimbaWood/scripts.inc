@@ -101,7 +101,7 @@ RimbaWood_EventScript_Heal::
 
 RimbaWood_EventScript_MelatiGoesOn::
 # 56 "data/maps/RimbaWood/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 57 "data/maps/RimbaWood/scripts.pory"
 	setobjectxyperm LOCALID_RIMBA_MELATI, VAR_0x8004, VAR_0x8005
 # 58 "data/maps/RimbaWood/scripts.pory"
@@ -111,7 +111,7 @@ RimbaWood_EventScript_MelatiGoesOn::
 # 60 "data/maps/RimbaWood/scripts.pory"
 	delay 30
 # 61 "data/maps/RimbaWood/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	return
 
 
@@ -220,7 +220,7 @@ RimbaWood_EventScript_FirstPairBeaten::
 # 118 "data/maps/RimbaWood/scripts.pory"
 	setflag FLAG_HIDE_RIMBA_WOOD_FIRST_PAIR
 # 119 "data/maps/RimbaWood/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 120 "data/maps/RimbaWood/scripts.pory"
 	removeobject LOCALID_RIMBA_SUNNIVA
 # 121 "data/maps/RimbaWood/scripts.pory"
@@ -228,7 +228,7 @@ RimbaWood_EventScript_FirstPairBeaten::
 # 122 "data/maps/RimbaWood/scripts.pory"
 	special HealPlayerParty
 # 123 "data/maps/RimbaWood/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 124 "data/maps/RimbaWood/scripts.pory"
 	msgbox RimbaWood_EventScript_FirstPairBeaten_Text_1
 # 125 "data/maps/RimbaWood/scripts.pory"
@@ -252,7 +252,7 @@ RimbaWood_EventScript_SecondPairBeaten::
 # 135 "data/maps/RimbaWood/scripts.pory"
 	setflag FLAG_HIDE_RIMBA_WOOD_SECOND_PAIR
 # 136 "data/maps/RimbaWood/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 137 "data/maps/RimbaWood/scripts.pory"
 	removeobject LOCALID_RIMBA_ELKA
 # 138 "data/maps/RimbaWood/scripts.pory"
@@ -260,7 +260,7 @@ RimbaWood_EventScript_SecondPairBeaten::
 # 139 "data/maps/RimbaWood/scripts.pory"
 	special HealPlayerParty
 # 140 "data/maps/RimbaWood/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 141 "data/maps/RimbaWood/scripts.pory"
 	msgbox RimbaWood_EventScript_SecondPairBeaten_Text_1
 # 142 "data/maps/RimbaWood/scripts.pory"

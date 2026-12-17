@@ -107,7 +107,7 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_OpenFirstShops {
     copyvar(VAR_0x8007, VAR_0x8004)
     msgbox(format("Then we're in business! Mind the shutters."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     callnative(OrchardAvenue_AcceptOffer)
     copyvar(VAR_0x8004, VAR_0x8006)
     callnative(OrchardAvenue_OpenShop)
@@ -123,7 +123,7 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_OpenFirstShops {
     delay(48)
     playse(SE_TRUCK_DOOR)
     delay(48)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     playfanfare(MUS_OBTAIN_ITEM)
     message(format("Orchard Avenue is open for business!"))
     waitfanfare
@@ -222,11 +222,11 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_LeeMenu {
             case 3:
                 msgbox(format("Of course! Sit them down here a moment."))
                 closemessage
-                fadescreen(FADE_TO_BLACK)
+                fadescreenswapbuffers(FADE_TO_BLACK)
                 special(HealPlayerParty)
                 playfanfare(MUS_HEAL)
                 waitfanfare
-                fadescreen(FADE_FROM_BLACK)
+                fadescreenswapbuffers(FADE_FROM_BLACK)
                 msgbox(format("There we are. Good as new!"))
             case 4:
                 call(ChanguAirport_OrchardAvenue_EventScript_NameAndGreeting)
@@ -404,7 +404,7 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_ChangeShop {
     }
     removemoney(10000)
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     copyvar(VAR_0x8007, VAR_0x8005)
     addvar(VAR_0x8007, LOCALID_ORCHARD_OWNER_0)
     removeobject(VAR_0x8007)
@@ -435,7 +435,7 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_OpenAnother {
     copyvar(VAR_0x8004, VAR_RESULT)
     removemoney(5000)
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     callnative(OrchardAvenue_OpenShop)
     call(ChanguAirport_OrchardAvenue_EventScript_ShutterGoesUp)
     callnative(OrchardAvenue_BufferTypeName)
@@ -450,7 +450,7 @@ script(local) ChanguAirport_OrchardAvenue_EventScript_ShutterGoesUp {
     special(DrawWholeMapView)
     playse(SE_TRUCK_DOOR)
     delay(48)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     return
 }
 
@@ -465,14 +465,14 @@ script ChanguAirport_OrchardAvenue_EventScript_NewFlight {
     waitmessage
     delay(60)
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_ORCHARD_SHOPPER_0)
     removeobject(LOCALID_ORCHARD_SHOPPER_1)
     removeobject(LOCALID_ORCHARD_SHOPPER_2)
     removeobject(LOCALID_ORCHARD_SHOPPER_3)
     callnative(OrchardAvenue_NewCrowd)
     call(ChanguAirport_OrchardAvenue_EventScript_AddShoppers)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     releaseall
     end
 }

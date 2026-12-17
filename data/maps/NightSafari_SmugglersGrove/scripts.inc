@@ -207,7 +207,7 @@ NightSafari_SmugglersGrove_EventScript_Showdown_1:
 # 134 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	closemessage
 # 135 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 136 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	removeobject LOCALID_NIGHT_SAFARI_SHELLY
 # 137 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
@@ -241,7 +241,7 @@ NightSafari_SmugglersGrove_EventScript_Showdown_1:
 # 151 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	delay 30
 # 152 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 153 "data/maps/NightSafari_SmugglersGrove/scripts.pory"
 	msgbox NightSafari_SmugglersGrove_EventScript_Showdown_Text_3
 # 154 "data/maps/NightSafari_SmugglersGrove/scripts.pory"

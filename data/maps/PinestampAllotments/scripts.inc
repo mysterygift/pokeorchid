@@ -842,7 +842,7 @@ PinestampAllotments_EventScript_Improve_8:
 # 350 "data/maps/PinestampAllotments/scripts.pory"
 	hidemoneybox
 # 351 "data/maps/PinestampAllotments/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 352 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_BuildUpgrade
 # 353 "data/maps/PinestampAllotments/scripts.pory"
@@ -854,7 +854,7 @@ PinestampAllotments_EventScript_Improve_25:
 # 360 "data/maps/PinestampAllotments/scripts.pory"
 	delay 40
 # 361 "data/maps/PinestampAllotments/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 362 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8004
 # 363 "data/maps/PinestampAllotments/scripts.pory"
@@ -3662,7 +3662,7 @@ PinestampAllotments_EventScript_AllTogether::
 # 1620 "data/maps/PinestampAllotments/scripts.pory"
 	waitmovement 0
 # 1621 "data/maps/PinestampAllotments/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 1622 "data/maps/PinestampAllotments/scripts.pory"
 	playse SE_M_ROCK_THROW
 # 1623 "data/maps/PinestampAllotments/scripts.pory"
@@ -3680,7 +3680,7 @@ PinestampAllotments_EventScript_AllTogether::
 # 1629 "data/maps/PinestampAllotments/scripts.pory"
 	delay 30
 # 1630 "data/maps/PinestampAllotments/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 1631 "data/maps/PinestampAllotments/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
 # 1632 "data/maps/PinestampAllotments/scripts.pory"
@@ -3712,7 +3712,7 @@ PinestampAllotments_EventScript_AllTogether::
 # 1645 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
 # 1646 "data/maps/PinestampAllotments/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 1647 "data/maps/PinestampAllotments/scripts.pory"
 	removeobject LOCALID_PINESTAMP_HELPING_SENG
 # 1648 "data/maps/PinestampAllotments/scripts.pory"
@@ -3732,7 +3732,7 @@ PinestampAllotments_EventScript_AllTogether::
 # 1655 "data/maps/PinestampAllotments/scripts.pory"
 	delay 16
 # 1656 "data/maps/PinestampAllotments/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 1657 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
@@ -3785,7 +3785,7 @@ PinestampAllotments_EventScript_ClearLand_7:
 # 1692 "data/maps/PinestampAllotments/scripts.pory"
 	closemessage
 # 1693 "data/maps/PinestampAllotments/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 1694 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_ClearingSound
 # 1695 "data/maps/PinestampAllotments/scripts.pory"
@@ -3801,7 +3801,7 @@ PinestampAllotments_EventScript_ClearLand_7:
 	goto_if_eq PinestampAllotments_EventScript_ClearLand_14
 PinestampAllotments_EventScript_ClearLand_13:
 # 1702 "data/maps/PinestampAllotments/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 1703 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_0x8004
 # 1704 "data/maps/PinestampAllotments/scripts.pory"

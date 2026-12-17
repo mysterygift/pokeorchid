@@ -46,7 +46,7 @@ Villa_EventScript_Sheets_1:
 
 Villa_EventScript_Sheets_2:
 # 25 "data/maps/BattleResort_VillaHall/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 26 "data/maps/BattleResort_VillaHall/scripts.pory"
 	playse SE_M_VITAL_THROW2
 # 27 "data/maps/BattleResort_VillaHall/scripts.pory"
@@ -54,7 +54,7 @@ Villa_EventScript_Sheets_2:
 # 28 "data/maps/BattleResort_VillaHall/scripts.pory"
 	delay 40
 # 29 "data/maps/BattleResort_VillaHall/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 30 "data/maps/BattleResort_VillaHall/scripts.pory"
 	compare VAR_0x8005, 0
 	goto_if_gt Villa_EventScript_Sheets_5
@@ -133,7 +133,7 @@ Villa_EventScript_Bed_1:
 
 Villa_EventScript_Bed_2:
 # 71 "data/maps/BattleResort_VillaHall/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 72 "data/maps/BattleResort_VillaHall/scripts.pory"
 	special HealPlayerParty
 # 73 "data/maps/BattleResort_VillaHall/scripts.pory"
@@ -141,7 +141,7 @@ Villa_EventScript_Bed_2:
 # 74 "data/maps/BattleResort_VillaHall/scripts.pory"
 	waitfanfare
 # 75 "data/maps/BattleResort_VillaHall/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 76 "data/maps/BattleResort_VillaHall/scripts.pory"
 	msgbox Villa_EventScript_Bed_Text_1
 	goto Villa_EventScript_Bed_1

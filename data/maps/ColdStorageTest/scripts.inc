@@ -389,7 +389,7 @@ ColdStorageTest_EventScript_WonMultiBattle::
 # 276 "data/maps/ColdStorageTest/scripts.pory"
 	closemessage
 # 277 "data/maps/ColdStorageTest/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 278 "data/maps/ColdStorageTest/scripts.pory"
 	removeobject LOCALID_COLD_STORAGE_LEADER
 # 279 "data/maps/ColdStorageTest/scripts.pory"
@@ -409,7 +409,7 @@ ColdStorageTest_EventScript_WonMultiBattle::
 # 287 "data/maps/ColdStorageTest/scripts.pory"
 	setvar VAR_COLD_STORAGE_STATE, 1
 # 288 "data/maps/ColdStorageTest/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 289 "data/maps/ColdStorageTest/scripts.pory"
 	applymovement LOCALID_COLD_STORAGE_HARU, ColdStorageTest_EventScript_WonMultiBattle_Movement_0
 # 290 "data/maps/ColdStorageTest/scripts.pory"

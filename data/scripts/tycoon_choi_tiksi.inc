@@ -92,7 +92,7 @@ ChoiTiksi_EventScript_FenOwnsUp::
 # 54 "data/scripts/tycoon_choi_tiksi.pory"
 	closemessage
 # 55 "data/scripts/tycoon_choi_tiksi.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 56 "data/scripts/tycoon_choi_tiksi.pory"
 	playse SE_M_CUT
 # 57 "data/scripts/tycoon_choi_tiksi.pory"
@@ -106,7 +106,7 @@ ChoiTiksi_EventScript_FenOwnsUp::
 # 61 "data/scripts/tycoon_choi_tiksi.pory"
 	delay 30
 # 62 "data/scripts/tycoon_choi_tiksi.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 63 "data/scripts/tycoon_choi_tiksi.pory"
 	setvar VAR_CHOI_TIKSI, CHOI_TIKSI_COVE
 # 64 "data/scripts/tycoon_choi_tiksi.pory"
@@ -335,7 +335,7 @@ ChoiTiksi_EventScript_Choi::
 # 204 "data/scripts/tycoon_choi_tiksi.pory"
 	closemessage
 # 205 "data/scripts/tycoon_choi_tiksi.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 206 "data/scripts/tycoon_choi_tiksi.pory"
 	clearflag FLAG_TEMP_12
 # 207 "data/scripts/tycoon_choi_tiksi.pory"
@@ -347,7 +347,7 @@ ChoiTiksi_EventScript_Choi::
 # 210 "data/scripts/tycoon_choi_tiksi.pory"
 	delay 30
 # 211 "data/scripts/tycoon_choi_tiksi.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 212 "data/scripts/tycoon_choi_tiksi.pory"
 	msgbox ChoiTiksi_EventScript_Choi_Text_7
 # 213 "data/scripts/tycoon_choi_tiksi.pory"
@@ -363,7 +363,7 @@ ChoiTiksi_EventScript_Choi::
 # 218 "data/scripts/tycoon_choi_tiksi.pory"
 	closemessage
 # 219 "data/scripts/tycoon_choi_tiksi.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 220 "data/scripts/tycoon_choi_tiksi.pory"
 	playse SE_EXIT
 # 221 "data/scripts/tycoon_choi_tiksi.pory"
@@ -373,7 +373,7 @@ ChoiTiksi_EventScript_Choi::
 # 223 "data/scripts/tycoon_choi_tiksi.pory"
 	delay 30
 # 224 "data/scripts/tycoon_choi_tiksi.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 225 "data/scripts/tycoon_choi_tiksi.pory"
 	setvar VAR_0x8006, VOYAGE_DEST_NEWMOON
 # 226 "data/scripts/tycoon_choi_tiksi.pory"
@@ -397,7 +397,7 @@ ChoiTiksi_EventScript_Choi::
 # 235 "data/scripts/tycoon_choi_tiksi.pory"
 	closemessage
 # 236 "data/scripts/tycoon_choi_tiksi.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 237 "data/scripts/tycoon_choi_tiksi.pory"
 	removeobject LOCALID_QUIET_COVE_STERN
 # 238 "data/scripts/tycoon_choi_tiksi.pory"
@@ -405,7 +405,7 @@ ChoiTiksi_EventScript_Choi::
 # 239 "data/scripts/tycoon_choi_tiksi.pory"
 	delay 20
 # 240 "data/scripts/tycoon_choi_tiksi.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 241 "data/scripts/tycoon_choi_tiksi.pory"
 	release
 	end
