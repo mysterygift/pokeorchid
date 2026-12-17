@@ -7,8 +7,9 @@ A plan (written 17 December 2026). Nothing here is in the game, and no mockups a
 1. Tosa has no water plant, so every town is rationed, and Marlin Co. sells water by the shipload.
 2. Officials set up tables in Changu City and the small towns. They want to dig for water in the North Tosa Reserve and build a new plant at Kantu Falls. People disagree, for good reasons. The player can sign for or against.
 3. It's approved. The site grows each time the player passes, and the Reserve gets its wells.
-4. After the last Badge, the river at Kantu Falls runs warm. Courtney is in the cave on Kantu Peak, melting the ice above the plant. The player climbs up and stops her.
-5. The plant is finished. The player follows Marlin Co.'s papers to a big ship off Wavebreak Town, and beats Matt there. Matt gets away to Tiksi. The League is next.
+4. After the seventh Badge, the river at Kantu Falls runs warm. Courtney is in the cave on Kantu Peak, melting the ice above the plant. The player climbs up and stops her.
+5. The plant is finished. The player follows Marlin Co.'s papers to a big ship off Wavebreak Town, and beats Matt there. Matt gets away to Tiksi.
+6. Only then does Frea open Inka City's Gym. Her Badge is the eighth, and the League is next.
 
 ## The owner's decisions
 
@@ -23,7 +24,8 @@ All from 17 December 2026.
 - **Courtney returns.** The player has to fight her off in **the cave at the top of Kantu Peak**, before the final Tosa encounter with Matt.
 - **Marlin Co. moves to the Industrial Park by Changu,** and nothing of it stays in Inka City, which already has the Desalination Plant. See "Marlin Co. moves to the Industrial Park".
 - **The final Tosa encounter with Matt is on a big ship anchored off the coast of Wavebreak Town.** It isn't under Changu Airport.
-- **The League stays shut until Matt is beaten on the ship.**
+- **Courtney is arrested** after the battle on Kantu Peak.
+- **Inka City's Gym can only be challenged once Matt is beaten and has left Tosa.** Frea's Badge comes last, so the League waits for Matt too. This replaces an earlier idea of having the League's guards check for it.
 
 Already decided elsewhere, and kept to here:
 
@@ -39,10 +41,10 @@ Already decided elsewhere, and kept to here:
 
 | Found | Why it matters |
 |---|---|
-| **Nobody gives the player Waterfall.** No Tosa script hands out HM07 (Surf is in Senoko City, Dive in Corral City) | Without it there's no way up to Kantu Peak, so this story has to hand it over. It already needs `FLAG_BADGE08_GET`, so nobody can be early |
+| **Nobody gives the player Waterfall.** No Tosa script hands out HM07 (Surf is in Senoko City, Dive in Corral City) | Without it there's no way up to Kantu Peak, so this story has to hand it over. It also needs `FLAG_BADGE08_GET` today, which now comes too late. See "Waterfall moves to Larry's Badge" |
 | **Surf and Waterfall are enough.** I walked both maps with a script. Either river reaches the Peak, and from there it's stairs, one short swim and the cave door at (34, 18) | The Peak's map can stay as it is |
 | **There are two empty floors under Changu Airport.** `ChanguAirport_HiddenBase` leads to `_B1F` (48 x 44, five bare rooms, warp pads), and `_B2F` is a copy of it that no warp reaches | They aren't part of this story any more, now that Matt is on the ship. See question 1 |
-| **Nothing stops a player with eight Badges walking into the League.** The guards check the Badges and nothing else | They could become Champion with Courtney and Matt still waiting. The owner wants the League shut until then. See "The League waits" |
+| **Nothing stops a player with eight Badges walking into the League.** The guards check the Badges and nothing else | They could become Champion with Courtney and Matt still waiting. With Frea's Badge last, the Badges are enough. See "Frea comes last" |
 | **The word "Aquifer" is never said in the game.** It's only in script names and plans | The officials can use it without confusion, as long as nobody in Pinestamp does |
 | **67 flags are free, not the 299 in the Power Plant plan.** That figure counts every line with `FLAG_UNUSED` in it, used ones too. Another 37 are cleared every day, so they're no good for a story | The three plans together need about 55. It fits, but it's worth counting before each phase |
 
@@ -50,54 +52,80 @@ Already decided elsewhere, and kept to here:
 
 ### How the stages move
 
-One variable, `VAR_WATER_PLANT_STATE`, holds the stage. Stages 2 to 5 wait for four things, in any order:
+One variable, `VAR_WATER_PLANT_STATE`, holds the stage. Stages 2 to 4 count three things, in any order:
 
-`FLAG_BADGE06_GET` (Marina), `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED`, `FLAG_BADGE07_GET` (Larry), `FLAG_BADGE08_GET` (Frea).
+`FLAG_BADGE06_GET` (Marina), `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED`, `FLAG_BADGE07_GET` (Larry).
 
-Counting them, rather than naming one for each stage, means it doesn't matter which the player does first. The stage also goes up by **one at most each time the player enters a town**. So somebody who wins three Badges before going to the Desalination Plant still sees every stage.
+Counting them, rather than naming one for each stage, means it doesn't matter which the player does first. The stage also goes up by **one at most each time the player enters a town**. So somebody who does all three before going to the Desalination Plant still sees every stage. Stage 5 needs nothing more: it comes at the next town after stage 4. That makes stage 4 the shortest.
 
 | Stage | When | Kantu Falls | North Tosa Reserve | In the towns |
 |---|---|---|---|---|
 | 0 | Before `FLAG_DESALINATION_PLANT_DESTROYED` | As now | As now | As now |
 | **1. The petition** | The flag above | An official's board by the information stand | Two officials walking about with a map | Water limits. The tables are out |
-| **2. Approved** | One of the four | Pegs, cones and barriers on the east lawn | Three spots marked out | Tables gone. The result is posted |
-| **3. Digging** | Two of the four | Bare earth, crates, a lorry, workers | Three wells being dug. The south pond is lower | People argue about the mud and the lorries |
-| **4. Building** | Three of the four | Walls up, no roof. The pipe from the pool is in | Wells finished and fenced | Both sides start to soften, or don't |
-| **5. The warm river** | All four | Finished outside, with the cones still there. **The water is warm** | Pumps tested. The scientist is worried | A phone call: go to the falls |
+| **2. Approved** | One of the three | Pegs, cones and barriers on the east lawn | Three spots marked out | Tables gone. The result is posted |
+| **3. Digging** | Two of the three | Bare earth, crates, a lorry, workers | Three wells being dug. The south pond is lower | People argue about the mud and the lorries |
+| **4. Building** | All three | Walls up, no roof. The pipe from the pool is in | Wells finished and fenced | Both sides start to soften, or don't |
+| **5. The warm river** | The next town after stage 4 | Finished outside, with the cones still there. **The water is warm** | Pumps tested. The scientist is worried | A phone call: go to the falls |
 | **6. Courtney beaten** | `FLAG_KANTU_COURTNEY_DEFEATED` (new) | Cones gone. "Opening soon" | Quiet | "Did you hear about the Peak?" |
-| **7. Open** | Matt beaten on the ship | Doors open, windows lit | As in 6 | The limits end |
-| The League | `FLAG_SYS_GAME_CLEAR` | As in 7 | As in 7 | Stern's call about Tiksi, as already built |
+| **7. Open** | Matt beaten on the ship | Doors open, windows lit | As in 6 | The limits end. **Inka City's Gym opens** |
+| The eighth Badge | `FLAG_BADGE08_GET` | As in 7 | As in 7 | On to the League |
+| After the League | `FLAG_SYS_GAME_CLEAR` | As in 7 | As in 7 | Stern's call about Tiksi, as already built |
 
-The plant is under construction up to stage 6 and opens at 7, right before the League, as the owner asked.
+The plant is under construction up to stage 6 and opens at 7. Only Frea is left between that and the League, so it fits the owner's "until just before you beat the elite four".
 
 ### Where Haru is
 
 Haru helps at stages 5 and 6, then leaves for the League, where they're Champion. At the cave they say nothing about the League, so the surprise in the last room still works.
 
-### The League waits
+### Frea comes last
 
 **The owner's decision, 17 December 2026.** How it's done is a suggestion.
 
-**Where:** the two guards at the Elite Four's door, inside the League (`EverGrandeCity_PokemonLeague_1F`). After the eight Badges they check one thing more, that Matt has been beaten. Challenger's Trail and Victory Village stay open, so the player can look round, shop and heal.
+**The reason is water.** Frea's yard has coolant pools, which the blue containers freeze into paths. While Tosa is rationed, she has drained them for the town. No pools, no Gym. Matt's ship fills them again.
 
-**Why, in the story:** Captain Stern is one of the Elite Four, and is out at sea looking for Torrent's ships. There's no League with three.
+So the Gym is shut from the start of the game until `FLAG_MATT_SHIP_DEFEATED` (new), and the reason changes as the story goes on. The Gym Guide already stands in front of the door in the blackout, and would simply stand there the rest of the time too:
 
-With all eight Badges, but not Matt:
-
-> Guard: Eight Badges! But the League can't open. We're one short.
-> Guard: Captain Stern's at sea, looking for Team Torrent's ships.
-
-Then one hint, by stage, so nobody is stuck:
-
-| Stage | The hint |
+| When | What the Guide says |
 |---|---|
-| Up to 4 | Guard: It all began with the water, the captain says. Try the towns. |
-| 5 | Guard: Something's wrong at Kantu Falls. They could use you there. |
-| 6 | Guard: The captain's after one big ship. Ask about Marlin Co. |
+| Before the blackout | Guide: Frea only battles Trainers with seven Badges. Come back then! |
+| The blackout | As built: Frea's at the cold store |
+| Water limits, without the other seven | Guide: No pools, no Gym. Frea gave all our water to the town. |
+| Water limits, with the other seven | Guide: You're next on her list! But there's no water for the pools. |
+| Once Courtney is beaten | Guide: They say some ship's got all the water. Try Marlin Co. |
+| Matt beaten | The Guide is back inside, and the door is clear |
 
-**What this makes compulsory.** The League now needs everything before it: the Power Plant, the Desalination Plant, Archie in the control tower, Courtney and Matt. Today it only needs the Badges. So each of those has to be possible to find and impossible to lock yourself out of, and W8 tests that. Until Archie is beaten, the stage-4 hint should name the control tower instead.
+There's never a gap. In the Power Plant's plan the fifth Badge sets off the blackout, so nobody can have seven Badges and still be in the first row.
 
-**Saves from before this.** The guards skip every check once `FLAG_ENTERED_ELITE_FOUR` is set, so nobody who has already been let in is shut out again.
+Frea, before the battle, instead of her line today:
+
+> Frea: A whole shipful of water, on time and signed for. Was that you?
+> Frea: Then you're next on my list. The pools are full. Shall we?
+
+**The League needs no change.** Its guards already check for all eight Badges.
+
+**What this makes compulsory.** The League now needs the Power Plant, the Desalination Plant, Archie in the control tower, Courtney and Matt. Today it only needs the Badges. I checked the order with a script: nothing in it waits for something that comes later. W8 plays it through.
+
+### Waterfall moves to Larry's Badge
+
+Kantu Peak comes before Matt, and Matt before Frea, so **Waterfall can't need Frea's Badge any more.** I'd have it need the seventh, Larry's. It's one line in `src/field_move.c`, next to Dive, which was moved to the fifth Badge for Marina's Gym.
+
+It opens nothing else early. I looked for waterfalls on every map, and before the League the only ones are on Kantu Falls and Kantu Peak.
+
+### The levels climb again
+
+Frea has to be harder than Matt now, and Courtney easier than Frea is today.
+
+| | Levels | Today |
+|---|---|---|
+| Larry | 44 to 46 | The same |
+| **Courtney** | 45 to 47 | Was 48 to 50 in this plan |
+| **Matt** | 47 to 49 | Was 50 to 52 in this plan |
+| **Frea** | 48 to 50 | 46 to 48. Her yard's Trainers go up by two as well |
+| The Elite Four | 50 to 56 | The same |
+
+### Don't shut the Gym early
+
+**The Gym mustn't close until Matt can be beaten,** or nobody could finish the game. So the Guide, Frea's levels and her new line all go in with W7, and not before. A save that already has Frea's Badge keeps it, and the Guide stays inside.
 
 ## The petition
 
@@ -319,7 +347,7 @@ At the falls Haru is getting the workers off the site, and the sage by the secon
 > Sage: The river has always come down to us. Now somebody must go up.
 > Sage: Take this. It was my teacher's, and I am too old to climb.
 
-The player gets **HM07, Waterfall.** They have Frea's Badge by then, which is the one it needs.
+The player gets **HM07, Waterfall.** They have Larry's Badge by then, which is the one it will need.
 
 ### The way up
 
@@ -327,7 +355,7 @@ The player gets **HM07, Waterfall.** They have Frea's Badge by then, which is th
 2. **Kantu Peak.** Land at the bottom, take the steps up the middle, go up the right-hand shelves, swim one short pool, take the last steps, then walk west to the cave. It needs no change. There are **two Torrent grunts** on the top shelf, boot prints in the snow, and crates by the cave door.
 3. **Nothing can be missed.** Going down and coming back is always possible. The cave's first room is the way out.
 
-If somebody gets a Pokémon with Waterfall another way, they can climb up early, after Frea's Badge. Before stage 5 the cave is just its first room, with a wall of ice at the back.
+If somebody gets a Pokémon with Waterfall another way, they can climb up early, after Larry's Badge. Before stage 5 the cave is just its first room, with a wall of ice at the back.
 
 ### Growing the cave
 
@@ -368,14 +396,14 @@ The Spring is lit red by the last heater. Courtney has her back to the player, a
 
 | Pokémon | Level | Why |
 |---|---|---|
-| Torkoal, Drought | 48 | Harsh sun inside an ice cave, which weakens the player's Water moves |
-| Weezing, Levitate | 48 | From the first battle |
-| Houndoom, Flash Fire | 49 | From the first battle |
-| Coalossal, Steam Engine | 49 | She works with boilers. Hit it with water and it speeds up |
-| Camerupt, Solid Rock | 50 | Her strongest, as before |
+| Torkoal, Drought | 45 | Harsh sun inside an ice cave, which weakens the player's Water moves |
+| Weezing, Levitate | 45 | From the first battle |
+| Houndoom, Flash Fire | 46 | From the first battle |
+| Coalossal, Steam Engine | 46 | She works with boilers. Hit it with water and it speeds up |
+| Camerupt, Solid Rock | 47 | Her strongest, as before |
 
-- **The levels** sit between Frea (46 to 48) and the Elite Four (50 to 56).
-- **The four cave grunts and two outside** have Lv. 46 to 48.
+- **The levels** sit between Larry (44 to 46) and Matt (47 to 49).
+- **The four cave grunts and two outside** have Lv. 43 to 45.
 - All five abilities are ones the species can have, which matters because an illegal one crashes the battle.
 
 **Beaten:**
@@ -392,14 +420,14 @@ That answers her last line at the plant, "The gauge is in my pocket". It's only 
 
 ### What happens to her
 
-**I'd have her arrested.** Meru has climbed the outside of the mountain with two Rangers. Meru spars with wild Rock types up there, so it fits.
+**She's arrested,** which is the owner's decision. The rest is a suggestion. Meru has climbed the outside of the mountain with two Rangers. Meru spars with wild Rock types up there, so it fits.
 
 > Meru: Cold, isn't it? Good. Walk.
 > Courtney: One moment. I'd like to see it reach zero.
 
 Then she tells the player where Matt is. She isn't being kind. Matt still owes her for the last job, and she notices that sort of thing.
 
-- **It has to feel like a win.** She got away last time. If she gets away again, the player has achieved nothing twice.
+- **It feels like a win.** She got away last time.
 - **It fits Tiksi.** Nobody there mentions her. The people who used to be in Torrent say Matt is locked up and Shelly has gone straight, and Matt's second in command is Brine.
 - She could still turn up later, with one line in a cell, if the owner wants more of her.
 
@@ -523,7 +551,7 @@ It has been filling up all through the shortage, and the towns have been paying 
 
 ### Matt
 
-About Lv. 50 to 52, with five Pokémon: the Tiksi team, twenty levels lower (Pelipper, Crobat, Alolan Muk, Ferrothorn, Basculegion). Swampert, the sixth, waits for Tiksi. It comes after Courtney at 48 to 50.
+Lv. 47 to 49, with five Pokémon: the Tiksi team, over twenty levels lower (Pelipper, Crobat, Alolan Muk, Ferrothorn, Basculegion). Swampert, the sixth, waits for Tiksi. It comes after Courtney at 45 to 47, and before Frea at 48 to 50.
 
 In the hold:
 
@@ -553,7 +581,7 @@ One line would help, because the player has now seen her before. Stern's "Not mu
 
 ### Afterwards
 
-- **The water goes to the towns,** for nothing, and lasts until the plant is running. That's how the limits can end on the same day.
+- **The water goes to the towns,** for nothing, and to Frea's pools. Inka City is where Tosa's deliveries are sorted, so she's the one who sends it out. It's free, and lasts until the plant is running. That's how the limits can end on the same day.
 - **Archie** is sitting on the dock when the player comes ashore, with a Ranger, and the cages are empty for the right reason. Archie goes quietly.
 - **Wavebreak Town** finally gets some attention:
 
@@ -562,7 +590,7 @@ One line would help, because the player has now seen her before. Stern's "Not mu
 
 ### When, and getting there
 
-After Courtney, before the League. **Wavebreak Town is easy to miss,** because it has no station and nothing in the story sends the player there. The way in on foot is from Telok Town, by Route 311 and the Damp Path. The ship's papers have to name the town, and Haru should offer the way there by phone.
+After Courtney, before Frea. **Wavebreak Town is easy to miss,** because it has no station and nothing in the story sends the player there. The way in on foot is from Telok Town, by Route 311 and the Damp Path. The ship's papers have to name the town, and Haru should offer the way there by phone.
 
 This is big enough to need a plan of its own before it's built.
 
@@ -580,6 +608,7 @@ This is big enough to need a plan of its own before it's built.
 | The water plant's lobby | Optional: one small room for stage 7, with the plaque |
 | Changu, Faber, Pinestamp, Telok, Timah | A table, three or four people, and lines |
 | Nine other towns | Lines only |
+| `InkaCity`, `InkaCity_Gym` | The Gym Guide outside for longer, Frea's new line, two levels on everybody |
 | `IndustrialPark` | A door on Unit 2, and something more like an industrial park: it has lawns and flower beds today. Tarmac, crates and lorries |
 | Marlin Co.'s warehouse | New, one room, in `gMapGroup_ChanguAirport`, which has four maps in it. It starts from `ChanguAirport_Cargo` (20 x 14) |
 | `Route312` | One more layout, with the ship on it, for stage 1 onwards |
@@ -627,11 +656,11 @@ Each can be tested on its own with a debug switch that sets the stage.
 | W1 | **The stage counter,** the debug switch, and the water limits in every town | The Desalination Plant's flag |
 | W2 | **The petition:** five tables, the launch, signing, the result | W1 |
 | W3 | **Kantu Falls and the Reserve** at every stage | W1, and mockups picked |
-| W4 | **The way up:** Meru's call, Haru, the sage, Waterfall, the Peak's grunts | W3 |
+| W4 | **The way up:** Meru's call, Haru, the sage, Waterfall (and its change to the seventh Badge), the Peak's grunts | W3 |
 | W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts | Mockups picked |
 | W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards | W4, W5, and her sprites |
-| W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, then the ship. It also opens the plant. The sign and the Park's first lines can go in with W2, and the ship at anchor with W3 | W6, and the ship's mockups picked |
-| W8 | **The League's door,** with the guards' hints, and a play-through from Badge 5 to the Hall of Fame | W7 |
+| W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, then the ship. It also opens the plant, and shuts Frea's Gym until then, with her new levels and line. The sign and the Park's first lines can go in with W2, and the ship at anchor with W3 | W6, and the ship's mockups picked |
+| W8 | **A play-through** from Badge 5 to the Hall of Fame | W7 |
 
 ### Mockups I'd make
 
@@ -652,9 +681,9 @@ None is drawn yet. In this order:
 ## Questions for the owner
 
 1. **What goes in the two empty floors under Changu Airport?** Matt isn't there any more, but B1F can still be reached after Archie, and it's bare. I'd lock its door until there's a story for it.
-2. ~~Should the League wait for it?~~ **Decided: yes.** It stays shut until Matt is beaten.
+2. ~~Should the League wait for it?~~ **Decided: yes,** because Frea's Badge comes after Matt.
 3. **Is Marlin Co.'s water money the reason Courtney attacks?** I'd say yes. It ties the company, the shortage and the new plant together.
-4. **Is Courtney arrested at the end, or does she escape again?** I'd have her arrested, so this one is a real win.
+4. ~~Is Courtney arrested at the end?~~ **Decided: yes.**
 5. **Does digging leave a mark?** I'd leave one pond in the Reserve a little lower for good.
 6. **Should the player's signature change the result?** I'd say no. It changes what people say, the present and the plaque, but the plant is always built.
 7. **Who gives Waterfall?** I'd use the sage at the foot of the second fall, when the river turns warm.
@@ -674,5 +703,5 @@ None is drawn yet. In this order:
 - **The way up** was checked by a script that follows walls, heights, water and waterfalls. Nobody has swum it in the emulator.
 - **Tile counts** for the new art are guesses until there are mockups. Only the free space was measured.
 - **The 14 x 11 squares** for the building come from the map as it is. Whether a building that size looks right there needs a mockup.
-- **How hard Courtney and Matt are** hasn't been tested.
+- **How hard Courtney, Matt and the stronger Frea are** hasn't been tested.
 - **The ship's size** on Route 312 was measured from the map. How it looks there needs a mockup.
