@@ -514,7 +514,7 @@ const struct Tileset gTileset_BattlePark =
     .palettes = gTilesetPalettes_BattlePark,
     .metatiles = gMetatiles_BattlePark,
     .metatileAttributes = gMetatileAttributes_BattlePark,
-    .callback = NULL,
+    .callback = InitTilesetAnim_BattlePark,
 };
 
 // Juran City: gTileset_TosaPort's pieces that the town uses, at the same ids and tile slots, with the towers, the flats and the casino
