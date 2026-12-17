@@ -241,6 +241,7 @@ def main():
         for i in (0, 1):
             assert not g[y][x + i] & 0xC00, (x + i, y); g[y][x + i] = s.add(s.pair.meta(g[y][x + i] & 1023)[:4], s.pair.meta(b[i])[4:]) | 0x3C00
     s.save(); cells = [v for r in g for v in r]; open(f, 'wb').write(struct.pack('<%dH' % len(cells), *cells))
+    open(K.P('data/layouts', NAME, 'border.bin'), 'wb').write(struct.pack('<4H', *[0x208 | 0x400] * 4))     # it was a bit of wall, over and over
     f = 'data/layouts/layouts.json'; t = K.rd(f); i = t.index('"id": "%s"' % ID); j = t.index('}', i); K.wr(f, t[:i] + t[i:j].replace('gTileset_BikeShop', 'gTileset_PunkDen') + t[j:])
     K.tileset('PunkDen', 'punk_den', note="the punks' den in the old Rocket Warehouse (dev_scripts/sevii/punks.py)")
     print(len(s.metas), 'metatiles', len(s.tiles), 'tiles', len(s.free), 'free'); return s, cells, g, clean

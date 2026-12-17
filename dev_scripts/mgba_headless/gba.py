@@ -159,7 +159,11 @@ class Emu:
         vram = self.read(0x06000000, 0x18000)
         pal = self.read(0x05000000, 0x400)
         oam = self.read(0x07000000, 0x400)
-        img = render(io, regbuf, vram, pal, oam)
+        lines = None                                   # WIN0H for each line, when a circle of light (Flash) is being drawn
+        if 'gScanlineEffect' in self.syms:
+            fx = struct.unpack('<5I4B', self.read(self.syms['gScanlineEffect'], 24))
+            if fx[2] == 0x04000040 and fx[6]: lines = struct.unpack('<160H', self.read(fx[0], 320))
+        img = render(io, regbuf, vram, pal, oam, lines)
         if scale != 1:
             img = img.resize((240 * scale, 160 * scale), 0)
         img.save(path)

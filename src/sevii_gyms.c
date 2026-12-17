@@ -489,7 +489,8 @@ void SeviiColdCount_ShowGauge(void)
     u32 id;
 
     LoadSpritePalette(&sColdGauge_Palette);
-    id = CreateSprite(&template, 16, 22, 0);
+    // At the end of the list: as a saved game is continued, the player's picture is put in the first sprite before the player has one
+    id = CreateSpriteAtEnd(&template, 16, 22, 0);
     if (id != MAX_SPRITES)
     {
         gSprites[id].data[0] = -1;
@@ -691,7 +692,8 @@ static void SetVaultPair(s32 x, s32 y, bool32 on, u32 collision)
     {
         u32 metatile = MapGridGetMetatileIdAt(x + MAP_OFFSET, i);
 
-        MapGridSetMetatileIdAt(x + MAP_OFFSET, i, (metatile & ~1) | on | collision);
+        // the square behind a lantern can be walked on
+        MapGridSetMetatileIdAt(x + MAP_OFFSET, i, (metatile & ~1) | on | (i == y + MAP_OFFSET ? collision : 0));
     }
 }
 
@@ -773,7 +775,7 @@ void SeviiVault_ShowGlows(void)
         x = at->x + MAP_OFFSET;
         y = at->y + MAP_OFFSET;
         SetSpritePosToOffsetMapCoords(&x, &y, 8, 0);
-        id = CreateSprite(&template, x, y, 0);
+        id = CreateSpriteAtEnd(&template, x, y, 0);
         if (id != MAX_SPRITES)
         {
             gSprites[id].coordOffsetEnabled = TRUE;
@@ -808,7 +810,8 @@ static u32 GetLanternAt(s32 x, s32 y)
     return i;
 }
 
-static bool32 CanWispEnter(const struct VaultRoom *room, s32 x, s32 y)
+// where: the square each wisp is on, or is about to be on
+static bool32 CanWispEnter(const struct VaultRoom *room, const struct Coords8 *where, s32 x, s32 y)
 {
     u32 i, lantern = GetLanternAt(x, y);
 
@@ -827,16 +830,14 @@ static bool32 CanWispEnter(const struct VaultRoom *room, s32 x, s32 y)
     }
     for (i = room->first; i < room->first + room->count; i++)
     {
-        struct ObjectEvent *wisp = GetWisp(i);
-
-        if (wisp != NULL && !IsWispInLantern(i) && wisp->currentCoords.x == x + MAP_OFFSET && wisp->currentCoords.y == y + MAP_OFFSET)
+        if (where[i].x == x && where[i].y == y)
             return FALSE;
     }
     return TRUE;
 }
 
 // Which way a wisp goes: along the longer way first, up or down if they're the same, and the other way if that's blocked
-static enum Direction GetWispStep(const struct VaultRoom *room, struct ObjectEvent *wisp)
+static enum Direction GetWispStep(const struct VaultRoom *room, const struct Coords8 *where, struct ObjectEvent *wisp)
 {
     s32 x = wisp->currentCoords.x - MAP_OFFSET, y = wisp->currentCoords.y - MAP_OFFSET;
     s32 dx = gSaveBlock1Ptr->pos.x - x, dy = gSaveBlock1Ptr->pos.y - y;
@@ -851,7 +852,7 @@ static enum Direction GetWispStep(const struct VaultRoom *room, struct ObjectEve
     {
         enum Direction direction = (i == 0) == (abs(dy) >= abs(dx)) ? along : across;
 
-        if (direction != DIR_NONE && CanWispEnter(room, x + gDirectionToVectors[direction].x, y + gDirectionToVectors[direction].y))
+        if (direction != DIR_NONE && CanWispEnter(room, where, x + gDirectionToVectors[direction].x, y + gDirectionToVectors[direction].y))
             return direction;
     }
     return DIR_NONE;
@@ -861,26 +862,37 @@ static enum Direction GetWispStep(const struct VaultRoom *room, struct ObjectEve
 bool32 SeviiVault_Step(void)
 {
     const struct VaultRoom *room;
+    struct Coords8 where[WISPS];
     bool32 lit = FALSE;
     u32 i;
 
     if (!IsMap(MAP_FIVE_ISLAND_GYM_B1F) || (room = GetVaultRoom()) == NULL)
         return FALSE;
+    for (i = 0; i < WISPS; i++)
+    {
+        struct ObjectEvent *wisp = GetWisp(i);
+
+        where[i].x = wisp == NULL || IsWispInLantern(i) ? -1 : wisp->currentCoords.x - MAP_OFFSET;
+        where[i].y = wisp == NULL || IsWispInLantern(i) ? -1 : wisp->currentCoords.y - MAP_OFFSET;
+    }
     for (i = room->first; i < room->first + room->count; i++)
     {
         struct ObjectEvent *wisp = GetWisp(i);
         enum Direction direction;
         u32 lantern;
 
-        if (wisp == NULL || IsWispInLantern(i) || (direction = GetWispStep(room, wisp)) == DIR_NONE)
+        if (wisp == NULL || IsWispInLantern(i) || (direction = GetWispStep(room, where, wisp)) == DIR_NONE)
             continue;
         if (wisp->heldMovementActive && !wisp->heldMovementFinished)
             MoveObjectEventToMapCoords(wisp, wisp->currentCoords.x, wisp->currentCoords.y);
         ObjectEventClearHeldMovementIfActive(wisp);
         ObjectEventSetHeldMovement(wisp, GetWalkFastMovementAction(direction));
-        lantern = GetLanternAt(wisp->currentCoords.x - MAP_OFFSET + gDirectionToVectors[direction].x, wisp->currentCoords.y - MAP_OFFSET + gDirectionToVectors[direction].y);
+        where[i].x += gDirectionToVectors[direction].x;
+        where[i].y += gDirectionToVectors[direction].y;
+        lantern = GetLanternAt(where[i].x, where[i].y);
         if (lantern != WISPS)
         {
+            where[i].x = where[i].y = -1;
             VarSet(VAR_LANTERNS, VarGet(VAR_LANTERNS) | 1 << lantern | 1 << (WISPS + i));
             lit = TRUE;
         }
@@ -1147,11 +1159,6 @@ static const struct Coords8 sHoles[] = {{9, 11}, {8, 12}, {4, 13}};
 static const struct Coords8 sSwitches[] = {{4, 10}, {5, 11}};
 static const struct Coords8 sStoneDoor = {6, 8};
 static const struct Coords8 sKeyHollows[] = {{7, 2}, {4, 4}, {10, 4}, {5, 6}, {9, 6}, {5, 8}, {9, 8}};
-
-static bool32 IsMap(u32 map)
-{
-    return (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) == map;
-}
 
 static bool32 IsBoulderOn(const struct Coords8 *at)
 {

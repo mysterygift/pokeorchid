@@ -14,7 +14,7 @@ def col(pal, i):
     return ((c & 31) << 3, ((c >> 5) & 31) << 3, ((c >> 10) & 31) << 3)
 
 
-def render(io, reg, vram, pal, oam):
+def render(io, reg, vram, pal, oam, lines=None):
     h16 = lambda b, o: struct.unpack_from('<H', b, o)[0]
     dispcnt = h16(reg, 0)
     mode = dispcnt & 7
@@ -164,6 +164,7 @@ def render(io, reg, vram, pal, oam):
 
     def span(hv, limit):
         a, b = hv >> 8, hv & 255
+        if a == b: return 0, 0                          # nothing, even at 255, which is off the screen
         b = min(b, limit) if b else 0
         return a, b
 
@@ -190,7 +191,7 @@ def render(io, reg, vram, pal, oam):
     data = []
     for i in range(W * H):
         x, y = i % W, i // W
-        if win0 and inside(w0, x, y):
+        if win0 and (lines[y] >> 8 <= x < (lines[y] & 255) if lines else inside(w0, x, y)):
             m = winin & 0x3F
         elif win1 and inside(w1, x, y):
             m = (winin >> 8) & 0x3F

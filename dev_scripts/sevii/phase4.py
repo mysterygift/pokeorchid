@@ -39,10 +39,10 @@ def looks():
         t = t.replace('static const union AnimCmd *const sAnimTable_Inanimate[] = {', 'static const union AnimCmd sAnim_Wisp[] =\n{\n' + ''.join(f'    ANIMCMD_FRAME({i}, 8),\n' for i in range(4)) + '    ANIMCMD_JUMP(0),\n};\n\n'
                       '// The same flicker, whichever way it\'s going\nstatic const union AnimCmd *const sAnimTable_Wisp[] = {\n    [0 ... ANIM_STD_COUNT - 1] = sAnim_Wisp,\n};\n\n'
                       'static const union AnimCmd sAnim_CounterOn[] =\n{\n    ANIMCMD_FRAME(0, 8),\n    ANIMCMD_JUMP(0),\n};\n\nstatic const union AnimCmd sAnim_CounterOff[] =\n{\n    ANIMCMD_FRAME(1, 8),\n    ANIMCMD_JUMP(0),\n};\n\n'
-                      'static const union AnimCmd *const sAnimTable_BigCounter[] = {\n    [ANIM_STD_FACE_SOUTH] = sAnim_CounterOn,\n    [ANIM_STD_FACE_NORTH] = sAnim_CounterOff,\n    [ANIM_STD_FACE_WEST ... ANIM_STD_COUNT - 1] = sAnim_CounterOn,\n};\n\nstatic const union AnimCmd *const sAnimTable_Inanimate[] = {', 1); K.wr(f, t)
+                      'static const union AnimCmd *const sAnimTable_BigCounter[] = {\n    [ANIM_STD_FACE_SOUTH] = sAnim_CounterOn,\n    [ANIM_STD_FACE_NORTH] = sAnim_CounterOff,\n    [ANIM_STD_FACE_WEST ... ANIM_STD_GO_SOUTH] = sAnim_CounterOn,\n    [ANIM_STD_GO_NORTH] = sAnim_CounterOff,\n    [ANIM_STD_GO_WEST ... ANIM_STD_COUNT - 1] = sAnim_CounterOn,\n};\n\nstatic const union AnimCmd *const sAnimTable_Inanimate[] = {', 1); K.wr(f, t)
     f = 'src/data/object_events/object_event_graphics_info.h'; t = K.rd(f)
     for c, a in (('Wisp', 'Wisp'), ('BigCounter', 'BigCounter')):
-        i = t.index('gObjectEventGraphicsInfo_%s = {' % c); j = t.index('};', i); t = t[:i] + re.sub(r'\.anims = \w+', '.anims = sAnimTable_' + a, t[i:j]) + t[j:]
+        i = t.index('gObjectEventGraphicsInfo_%s = {' % c); j = t.index('};', i); t = t[:i] + re.sub(r'\.anims = \w+', '.anims = sAnimTable_' + a, t[i:j]).replace('.inanimate = TRUE', '.inanimate = FALSE') + t[j:]
     K.wr(f, t); unguard('Channeler', 'CHANNELER')
 
 

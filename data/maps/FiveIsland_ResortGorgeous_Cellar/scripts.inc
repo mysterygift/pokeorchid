@@ -331,7 +331,7 @@ FiveIsland_ResortGorgeous_Cellar_EventScript_Counter_8:
 # 165 "data/maps/FiveIsland_ResortGorgeous_Cellar/scripts.pory"
 FiveIsland_ResortGorgeous_Cellar_Movement_SwitchOff:
 # 165 "data/maps/FiveIsland_ResortGorgeous_Cellar/scripts.pory"
-	face_up
+	walk_in_place_up
 	step_end
 
 # 166 "data/maps/FiveIsland_ResortGorgeous_Cellar/scripts.pory"

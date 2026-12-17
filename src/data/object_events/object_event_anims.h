@@ -1240,7 +1240,9 @@ static const union AnimCmd sAnim_CounterOff[] =
 static const union AnimCmd *const sAnimTable_BigCounter[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_CounterOn,
     [ANIM_STD_FACE_NORTH] = sAnim_CounterOff,
-    [ANIM_STD_FACE_WEST ... ANIM_STD_COUNT - 1] = sAnim_CounterOn,
+    [ANIM_STD_FACE_WEST ... ANIM_STD_GO_SOUTH] = sAnim_CounterOn,
+    [ANIM_STD_GO_NORTH] = sAnim_CounterOff,
+    [ANIM_STD_GO_WEST ... ANIM_STD_COUNT - 1] = sAnim_CounterOn,
 };
 
 static const union AnimCmd *const sAnimTable_Inanimate[] = {

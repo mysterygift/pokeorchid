@@ -162,7 +162,7 @@ script FiveIsland_ResortGorgeous_Cellar_EventScript_Counter {
     end
 }
 
-movement FiveIsland_ResortGorgeous_Cellar_Movement_SwitchOff { face_up }
+movement FiveIsland_ResortGorgeous_Cellar_Movement_SwitchOff { walk_in_place_up }
 movement FiveIsland_ResortGorgeous_Cellar_Movement_FreeLeft { walk_down * 2 walk_right walk_fast_down * 3 walk_fast_right }
 movement FiveIsland_ResortGorgeous_Cellar_Movement_FreeRight { walk_down * 2 walk_left walk_fast_down * 3 walk_fast_left }
 movement FiveIsland_ResortGorgeous_Cellar_Movement_FreeUp { slide_up * 4 }
