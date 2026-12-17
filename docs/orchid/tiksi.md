@@ -3,7 +3,7 @@
 Tiksi is the post-game region to the west of Tosa. The owner wants much more depth in its routes and dungeons, and a heavy Sinnoh influence. This is
 the audit of what's there and the plan for the rest.
 
-Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built** (17 December 2026), but not committed yet. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
+Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built, tested in the emulator and on `dev`** (17 December 2026). Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
 questions are at the end.
 
 The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the game:
