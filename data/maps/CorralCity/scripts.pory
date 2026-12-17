@@ -1,6 +1,12 @@
+// The beach's east end is the only way to the boardwalk and Battle Resort, on foot or surfing. It's shut until the Battle Park opens
+// (FLAG_TEAM_TORRENT_FINISHED): a column of triggers, from the top of the beach to the bottom of the map, turns back anybody heading east.
+// Heading west is always allowed, so nobody can be shut in out there. To open it for testing: debug menu, Flags & Vars, "Toggle Battle Park".
 mapscripts CorralCity_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_SOOTOPOLIS_CITY)
+        if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setvar(VAR_TEMP_1, 1) // nobody is turned back
+        }
     }
 }
 
@@ -21,6 +27,10 @@ script CorralCity_EventScript_Npc2 {
 }
 
 script CorralCity_EventScript_Npc3 {
+    if (!flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("There's a boardwalk at the east end of the beach. It goes all the way out to Battle Resort, over the water.\pIt isn't open yet, though. I've been to look three times."), MSGBOX_NPC)
+        end
+    }
     msgbox(format("Follow the beach east and you'll come to the boardwalk. It goes all the way out to Battle Resort, over the water."), MSGBOX_NPC)
 }
 
@@ -52,4 +62,36 @@ script CorralCity_EventScript_UncleRaj {
     }
     msgbox(format("Uncle Raj: Dive where the water's dark, and come up where the sand's pale. You'll need five Badges before your Pokémon will try it."))
     release
+}
+
+script CorralCity_EventScript_BoardwalkShut {
+    specialvar(VAR_RESULT, GetPlayerFacingDirection)
+    if (var(VAR_RESULT) != DIR_EAST) {
+        end
+    }
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) { // opened from the debug menu since the player got here
+        setvar(VAR_TEMP_1, 1)
+        end
+    }
+    lockall
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) >= 36) { // in the water, where the attendant may be out of sight
+        msgbox(format("Somebody's blowing a whistle on the beach!\p“Come back, please! Battle Resort isn't open yet, and that goes for the water too!”"))
+    } else {
+        applymovement(LOCALID_CORRAL_BOARDWALK_ATTENDANT, Common_Movement_ExclamationMark)
+        waitmovement(0)
+        msgbox(format("Sorry, the boardwalk's shut! Battle Resort opens on the same day as the Battle Park.\pNobody's told us which day that is."))
+    }
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(walk_left))
+    waitmovement(0)
+    releaseall
+}
+
+script CorralCity_EventScript_BoardwalkAttendant {
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("The boardwalk's open! Keep going east, and you'll walk over the sea all the way to Battle Resort."), MSGBOX_NPC)
+        end
+    }
+    msgbox(format("Battle Resort isn't open yet. It opens on the same day as the Battle Park.\pUntil then I stand here and tell people it isn't open yet. I'm getting very good at it."), MSGBOX_NPC)
 }
