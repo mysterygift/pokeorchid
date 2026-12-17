@@ -458,3 +458,87 @@ TEST("Kitakami: once Pecharunt's caught, nothing comes back")
     EXPECT(!CARMINE->roamers[0].active);
     EXPECT(!CARMINE->roamers[1].active);
 }
+
+TEST("Kitakami: a Champion gets the truth, but not before the free mochi, and not on the day they met")
+{
+    StartTerraces(2);
+    CARMINE->story = KITAKAMI_STORY_MET;
+    CARMINE->freeMochi = TRUE;
+    FlagClear(FLAG_SYS_GAME_CLEAR);
+    Kitakami_CheckTalk();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_TALK_NONE);
+    FlagSet(FLAG_SYS_GAME_CLEAR);
+    CARMINE->freeMochi = FALSE;
+    Kitakami_CheckTalk();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_TALK_NONE);
+    CARMINE->freeMochi = TRUE;
+    CARMINE->metToday = TRUE;
+    Kitakami_CheckTalk();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_TALK_NONE);
+    Kitakami_NewDay();
+    Kitakami_CheckTalk();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_TALK_TRUTH);
+    EXPECT_EQ(gSpecialVar_0x8004, 2); // terraces in the way
+    Kitakami_Tell();
+    EXPECT(IsNationalPokedexEnabled());
+    Kitakami_CheckTalk();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_TALK_GO_UP);
+    Kitakami_StartHunt();
+    Kitakami_CheckTalk();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_TALK_HUNT_BEGUN);
+    Kitakami_CheckTalk();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_TALK_HUNT);
+    Kitakami_CatchPecharunt();
+    Kitakami_CheckTalk();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_TALK_THANKS);
+    Kitakami_CheckTalk();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_TALK_NONE);
+    FlagClear(FLAG_SYS_GAME_CLEAR);
+}
+
+TEST("Kitakami: Pecharunt comes out for all three in the party, whatever state they're in, and for nothing less")
+{
+    u32 i, who = 0, hp = 0;
+    static const u16 species[] = {SPECIES_OKIDOGI, SPECIES_MUNKIDORI, SPECIES_FEZANDIPITI};
+
+    for (i = 0; i < 8; i++)
+        PARAMETRIZE { who = i; }
+    StartHunt();
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 50, 1, OTID_STRUCT_PLAYER_ID);
+    for (i = 0; i < ARRAY_COUNT(species); i++)
+    {
+        if (!(who & (1 << i)))
+            continue;
+        CalculatePlayerPartyCount();
+        CreateMon(&gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]], species[i], 60, 1, OTID_STRUCT_PLAYER_ID);
+        SetMonData(&gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]], MON_DATA_HP, &hp);
+    }
+    CalculatePlayerPartyCount();
+    Kitakami_CheckAquifer();
+    EXPECT_EQ(gSpecialVar_Result, who == 7 ? KITAKAMI_AQUIFER_READY : KITAKAMI_AQUIFER_MISSING);
+}
+
+TEST("Kitakami: Pecharunt's at the water once a day until it's caught, at Lv. 70 with the moves planned")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+
+    StartHunt();
+    Kitakami_StartPecharunt();
+    EXPECT_EQ(GetMonData(mon, MON_DATA_SPECIES), SPECIES_PECHARUNT);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_LEVEL), 70);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE1), MOVE_SHADOW_BALL);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE2), MOVE_MALIGNANT_CHAIN);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE3), MOVE_TOXIC);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE4), MOVE_NASTY_PLOT);
+    Kitakami_CheckAquifer();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_AQUIFER_TOMORROW);
+    EXPECT_EQ(CARMINE->story, KITAKAMI_STORY_SEEN);
+    Kitakami_NewDay();
+    Kitakami_CheckAquifer();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_AQUIFER_MISSING);
+    Kitakami_CatchPecharunt();
+    Kitakami_CheckAquifer();
+    EXPECT_EQ(gSpecialVar_Result, KITAKAMI_AQUIFER_OVER);
+    ZeroEnemyPartyMons();
+}

@@ -1378,9 +1378,9 @@ script(local) PinestampTown_EventScript_FirstMochi {
 }
 
 script(local) PinestampTown_EventScript_CarmineSaysHello {
-    callnative(Kitakami_GetStory)
-    if (var(VAR_RESULT) == KITAKAMI_STORY_SEEN) {
-        call(Kitakami_EventScript_Hunt)
+    setvar(VAR_0x8007, LOCALID_PINESTAMP_PURPLE_MOCHI)
+    call(Kitakami_EventScript_Talk)
+    if (var(VAR_RESULT) == TRUE) {
         return
     }
     if (flag(FLAG_TEMP_PINESTAMP_FESTIVAL)) {
@@ -1391,8 +1391,14 @@ script(local) PinestampTown_EventScript_CarmineSaysHello {
         msgbox(format("That man with the enormous stall offered to buy me out. I've only got one mortar!\pI told him where he could put it."))
         return
     }
-    random(3)
+    callnative(Kitakami_GetStory)
+    if (var(VAR_RESULT) == KITAKAMI_STORY_CAUGHT) {
+        random(4)
+    } else {
+        random(3)
+    }
     switch (var(VAR_RESULT)) {
+        case 3: msgbox(format("There aren't any purple ones today. I look every morning.\p…It's a habit. Leave me alone."))
         case 0: msgbox(format("Oh, it's you. Good. I was running out of people to shout at."))
         case 1: msgbox(format("I've only hit my thumb once this morning. I'm getting better at this."))
         default: msgbox(format("You're late! …All right, you aren't. But you could have been."))

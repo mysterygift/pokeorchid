@@ -538,6 +538,8 @@ const u16 gObjectEventPal_NpcFarmer[] = INCGFX_U16("graphics/object_events/palet
 // Carmine's sprite is from a base by misusin (CREDITS.md)
 const u32 gObjectEventPic_Carmine[] = INCGFX_U32("graphics/object_events/pics/people/carmine.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Carmine[] = INCGFX_U16("graphics/object_events/palettes/carmine.pal", ".gbapal");
+const u32 gObjectEventPic_PurpleMochi[] = INCGFX_U32("graphics/object_events/pics/misc/purple_mochi.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_PurpleMochi[] = INCGFX_U16("graphics/object_events/palettes/purple_mochi.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SchoolKidF[] = INCGFX_U32("graphics/object_events/pics/people/school_kid_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 // Orchid Holon: Holon Lake stone sphere (the glowing palette is swapped in by Holon_SetSphereGlow)

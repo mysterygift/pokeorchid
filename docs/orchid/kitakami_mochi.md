@@ -1,6 +1,6 @@
 # Carmine's mochi, and Pecharunt
 
-Status: **K1, opening the League, is built** and on dev (16 December 2026). **K2, Carmine's stall, is built and tested** (17 December 2026): see "K2, as built". K3 and K4 are design only. The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
+Status: **K1, opening the League, is built** and on dev (16 December 2026). **K2, Carmine's stall, is built and tested** (17 December 2026): see "K2, as built". **K3 and K4 are built and tested as well,** so this plan is finished: see "K3, as built" and "K4, as built". The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
 first drafts to tune. It belongs to `pinestamp_allotments.md` and follows phase 5b, the rice terraces.
 
 ## In short
@@ -341,7 +341,7 @@ Pokémon and two eggs, which loaded unchanged. The owner's play-test is still to
 
 ### K3, as built
 
-Okidogi, Munkidori and Fezandipiti roam 17 of Tosa's maps, as planned above. Nothing in the game starts the hunt until K4: until then it's the debug menu's "Carmine: next step" (to 4) or "Carmine: bring a
+Okidogi, Munkidori and Fezandipiti roam 17 of Tosa's maps, as planned above. The Aquifer starts the hunt (K4), and so can the debug menu's "Carmine: next step" (to 4) or "Carmine: bring a
 roamer", which brings the next of the three to the map the player's on.
 
 **What building it settled:**
@@ -356,7 +356,28 @@ roamer", which brings the next of the three to the map the player's on.
 there the next time; knocked out, gone for the day and back the next with full HP; all three caught with the Ball shortcut; saved, switched off and loaded in the middle; everything Carmine can say about them, at her
 stall and on the terraces; and the Pokédex's AREA tab. They're Poison types, so "poison" in the list below was done with paralysis. The owner's play-test is still to come.
 
-**In the farm's order:** phases 7 to 9 are on dev. K1 to K3 are built, so K4 comes next.
+### K4, as built
+
+It plays from the Hall of Fame to catching Pecharunt, all on the rice terraces. Nothing new is needed on the map but five objects and two triggers.
+
+1. **The purple mochi.** Once the player's Champion and has had their free mochi, there's a purple one beside Carmine, on her counter or at her feet. She tells the truth, sets the Pokédex to National and says how many
+   terraces are still in the way. It's drawn by `dev_scripts/kitakami/purple.py`, in three passes in `mockups/k4_1_purple_mochi.png`. V3, on a leaf, is the one in the game.
+2. **At their supper.** Three steps from the top of the stairs, with all four terraces rebuilt, the player sees the four of them eating. They stop and scatter, and the hunt starts.
+3. **At the water.** Face the fall with all three in the party, fainted or not, and Pecharunt comes out: Lv. 70, with Shadow Ball, Malignant Chain, Toxic and Nasty Plot. With any missing, it says who it's looking for.
+4. **One go a day.** The day's go is used up before the battle starts, so running, knocking it out and blacking out all count, and it's back the next day. **Only catching it ends the story.**
+5. **Afterwards** Carmine says thank you, once, and has two new lines from then on.
+
+**What building it settled:**
+
+- **The battle has the lake behind it,** not the floor the game would have used for the stairs.
+- **Pecharunt comes out beside the player,** on the other half of the stairs, because the player's own head would hide it.
+- **Every box full and a full party:** the game won't let a Ball be thrown, as anywhere else. Pecharunt's back the next day, once there's room.
+
+**Tested** (17 December 2026): three more unit tests (19 in all). In the emulator: the truth at the stall and on the terraces, with two terraces, three and four; every mix of the three in the party; Fezandipiti and the others
+fainted, and one left in a box; running, knocking out and blacking out, and nothing there for the rest of the day; caught into the party and into a box; every box full; and Carmine's lines before, during and after. Nobody has
+listened to the music, and the owner's play-test is still to come.
+
+**In the farm's order:** phases 7 to 9 are on dev. K1 to K4 are all built.
 
 **How each is tested,** in the emulator on a copy of the game:
 
@@ -394,6 +415,12 @@ The owner asked for the rest to be built without waiting (17 December 2026), so 
 | K3 | **Carmine stops telling tales** once she's told the truth. Rumours, and later thanks, take their place |
 | K3 | A rumour names the place, not the reserve's number: the map calls several of them "South Tosa Reserve" |
 | K3 | The three get the legendary music, and so would any other roamer added later |
+| K4 | Carmine only tells the truth after the player's first free mochi, and never on the day they meet |
+| K4 | **The National Pokédex comes from Carmine** when she tells the truth, so the hunt no longer needs to switch it on by itself |
+| K4 | The purple mochi is V3, on a leaf: it's the only one that shows against both her counter and the grass |
+| K4 | Pecharunt is Lv. 70, as hard to catch as it is anywhere else, and healthy again at each new go |
+| K4 | **Running away counts as the day's go,** like knocking it out |
+| K4 | After it's caught she stays in Pinestamp and goes on making mochi |
 
 ## Left for later
 

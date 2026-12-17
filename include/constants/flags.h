@@ -1813,6 +1813,8 @@
 #define FLAG_TEMP_PINESTAMP_HIDE_THANKS         FLAG_TEMP_16 // Orchid: hides the people at the gate, who thank the player at the first festival
 #define FLAG_TEMP_PINESTAMP_HIDE_CUSTOMERS      FLAG_TEMP_17 // Orchid: hides the customers at the player's pitch until it opens
 #define FLAG_TEMP_PINESTAMP_HIDE_CARMINE        FLAG_TEMP_13 // Orchid: hides Carmine in town when the mochi stall's packed up, and on the terraces when it isn't
+#define FLAG_TEMP_KITAKAMI_HIDE_MOCHI           FLAG_TEMP_18 // Orchid: hides the purple mochi beside Carmine, unless she's about to say what it is
+#define FLAG_TEMP_KITAKAMI_HIDE_FOUR            FLAG_TEMP_19 // Orchid: hides Pecharunt, Okidogi, Munkidori and Fezandipiti at the Aquifer, unless one of their scenes is on
 
 // FRLG flags
 

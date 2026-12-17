@@ -486,15 +486,17 @@ struct Roamer
 // Carmine's mochi, and Pecharunt (src/kitakami.c)
 struct Kitakami
 {
-    struct Roamer roamers[KITAKAMI_ROAMER_COUNT]; // phase K3: Okidogi, Munkidori and Fezandipiti
+    struct Roamer roamers[KITAKAMI_ROAMER_COUNT]; // Okidogi, Munkidori and Fezandipiti
     u8 story;           // KITAKAMI_STORY_*
     u8 mochiMade;       // at this market
     u8 talesTold;       // which comes next, from 0 to KITAKAMI_TALE_COUNT
-    u8 beatenToday:1;   // phase K4: Pecharunt was knocked out, so it's back tomorrow
+    u8 beatenToday:1;   // Pecharunt's been fought, and it's back tomorrow
     u8 freeMochi:1;     // the player's had it
     u8 taleToday:1;     // and the next: cleared every day
     u8 metToday:1;
-    u8 unused:4;
+    u8 heardHunt:1;     // what Carmine says when the hunt's just begun
+    u8 heardThanks:1;   // and when it's over
+    u8 unused:2;
 };
 
 struct SaveBlock3

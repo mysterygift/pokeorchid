@@ -6,6 +6,8 @@
 #define MARKET_OPENS        6  // o'clock: the same hours as the rest of the market (PinestampTown_EventScript_CheckMarket)
 #define MARKET_SHUTS        20 // but the harvest festival goes on until midnight
 
+#define PECHARUNT_LEVEL     70 // as the voyages' legendaries are. It knows Shadow Ball, Malignant Chain, Toxic and Nasty Plot by then
+
 // The three on the run. Their catch rates are their own
 static const struct { u16 species; u8 level; u16 moves[MAX_MON_MOVES]; } sRoamers[KITAKAMI_ROAMER_COUNT] =
 {

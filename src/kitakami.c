@@ -5,6 +5,7 @@
 #include "global.h"
 #include "allotment.h"
 #include "event_data.h"
+#include "field_specials.h"
 #include "item.h"
 #include "kitakami.h"
 #include "malloc.h"
@@ -18,6 +19,7 @@
 #include "roamer.h"
 #include "rtc.h"
 #include "script_menu.h"
+#include "script_pokemon_util.h"
 #include "string_util.h"
 #include "strings.h"
 #include "constants/flags.h"
@@ -62,6 +64,7 @@ void Kitakami_NewDay(void)
     CARMINE->mochiMade = 0;
     CARMINE->taleToday = FALSE;
     CARMINE->metToday = FALSE;
+    CARMINE->beatenToday = FALSE;
 }
 
 static bool32 IsMarketOpen(void)
@@ -252,14 +255,123 @@ void Kitakami_GetHunt(void)
 
 // ---------------------------------------------------------------- scripts
 
-// ON_TRANSITION. She's on the terraces whenever she isn't at her stall. VAR_TEMP_1 = 1 if the player hasn't met her
+// The player's Champion, so she can tell. It isn't the first thing she ever says
+static bool32 IsTruthReady(void)
+{
+    return CARMINE->story == KITAKAMI_STORY_MET && CARMINE->freeMochi && !CARMINE->metToday && FlagGet(FLAG_SYS_GAME_CLEAR);
+}
+
+// Which of these it is. VAR_RESULT = KITAKAMI_TALK_*. For the truth and for going up, VAR_0x8004 = how many terraces are in the way
+void Kitakami_CheckTalk(void)
+{
+    gSpecialVar_Result = KITAKAMI_TALK_NONE;
+    gSpecialVar_0x8004 = ALLOTMENT_TERRACE_COUNT - min(gSaveBlock3Ptr->allotment.terraces, ALLOTMENT_TERRACE_COUNT);
+    if (IsTruthReady())
+    {
+        gSpecialVar_Result = KITAKAMI_TALK_TRUTH;
+    }
+    else if (CARMINE->story == KITAKAMI_STORY_TOLD)
+    {
+        gSpecialVar_Result = KITAKAMI_TALK_GO_UP;
+    }
+    else if (CARMINE->story == KITAKAMI_STORY_SEEN)
+    {
+        gSpecialVar_Result = CARMINE->heardHunt ? KITAKAMI_TALK_HUNT : KITAKAMI_TALK_HUNT_BEGUN;
+        CARMINE->heardHunt = TRUE;
+    }
+    else if (CARMINE->story == KITAKAMI_STORY_CAUGHT && !CARMINE->heardThanks)
+    {
+        gSpecialVar_Result = KITAKAMI_TALK_THANKS;
+        CARMINE->heardThanks = TRUE;
+    }
+}
+
+void Kitakami_Tell(void)
+{
+    CARMINE->story = KITAKAMI_STORY_TOLD;
+    EnableNationalPokedex();
+}
+
+static const u8 *const sMissingFormats[] =
+{
+    COMPOUND_STRING("{STR_VAR_1}"),
+    COMPOUND_STRING("{STR_VAR_1} and {STR_VAR_2}"),
+    COMPOUND_STRING("{STR_VAR_1}, {STR_VAR_2} and {STR_VAR_3}"),
+};
+
+// VAR_RESULT = KITAKAMI_AQUIFER_*. If some are missing, STR_VAR_1 = who. Only the party counts, but it doesn't matter how they are
+void Kitakami_CheckAquifer(void)
+{
+    u8 *const names[KITAKAMI_ROAMER_COUNT] = {gStringVar1, gStringVar2, gStringVar3};
+    u32 i, missing = 0;
+
+    if (CARMINE->story == KITAKAMI_STORY_CAUGHT)
+    {
+        gSpecialVar_Result = KITAKAMI_AQUIFER_OVER;
+        return;
+    }
+    if (CARMINE->story != KITAKAMI_STORY_SEEN)
+    {
+        gSpecialVar_Result = KITAKAMI_AQUIFER_NOTHING;
+        return;
+    }
+    if (CARMINE->beatenToday)
+    {
+        gSpecialVar_Result = KITAKAMI_AQUIFER_TOMORROW;
+        return;
+    }
+    for (i = 0; i < KITAKAMI_ROAMER_COUNT; i++)
+    {
+        if (!CheckPartyHasSpecies(sRoamers[i].species))
+            StringCopy(names[missing++], GetSpeciesName(sRoamers[i].species));
+    }
+    if (missing == 0)
+    {
+        gSpecialVar_Result = KITAKAMI_AQUIFER_READY;
+        return;
+    }
+    StringExpandPlaceholders(gStringVar4, sMissingFormats[missing - 1]);
+    StringCopy(gStringVar1, gStringVar4);
+    gSpecialVar_Result = KITAKAMI_AQUIFER_MISSING;
+}
+
+// The day's go is over before the battle starts, so that blacking out counts as well. Catching it is all that ends the story
+void Kitakami_StartPecharunt(void)
+{
+    CARMINE->beatenToday = TRUE;
+    CreateScriptedWildMon(SPECIES_PECHARUNT, PECHARUNT_LEVEL, ITEM_NONE);
+}
+
+void Kitakami_CatchPecharunt(void)
+{
+    CARMINE->story = KITAKAMI_STORY_CAUGHT;
+}
+
+static void PlaceMochi(void)
+{
+    if (IsTruthReady() && !FlagGet(FLAG_TEMP_PINESTAMP_HIDE_CARMINE))
+        FlagClear(FLAG_TEMP_KITAKAMI_HIDE_MOCHI);
+    else
+        FlagSet(FLAG_TEMP_KITAKAMI_HIDE_MOCHI);
+}
+
+// ON_TRANSITION. She's on the terraces whenever she isn't at her stall. VAR_TEMP_1 = 1 if the player hasn't met her, and
+// VAR_TEMP_4 = 1 if the four of them are at the Aquifer, at their supper
 void Kitakami_PlaceOnTerraces(void)
 {
+    bool32 supper = CARMINE->story == KITAKAMI_STORY_TOLD && gSaveBlock3Ptr->allotment.terraces >= ALLOTMENT_TERRACE_COUNT;
+
     if (CARMINE->story == KITAKAMI_STORY_NONE || Kitakami_IsStallOpen())
         FlagSet(FLAG_TEMP_PINESTAMP_HIDE_CARMINE);
     else
         FlagClear(FLAG_TEMP_PINESTAMP_HIDE_CARMINE);
     VarSet(VAR_TEMP_1, CARMINE->story == KITAKAMI_STORY_RICE_CUT);
+    PlaceMochi();
+    if (supper)
+        FlagClear(FLAG_TEMP_KITAKAMI_HIDE_FOUR);
+    else
+        FlagSet(FLAG_TEMP_KITAKAMI_HIDE_FOUR);
+    VarSet(VAR_TEMP_4, supper);
 }
 
 // The same for the town
@@ -269,6 +381,7 @@ void Kitakami_PlaceInTown(void)
         FlagClear(FLAG_TEMP_PINESTAMP_HIDE_CARMINE);
     else
         FlagSet(FLAG_TEMP_PINESTAMP_HIDE_CARMINE);
+    PlaceMochi();
 }
 
 // VAR_RESULT = KITAKAMI_STORY_*
@@ -425,4 +538,10 @@ void Kitakami_DebugBringRoamer(void)
         StringCopy(gStringVar1, GetSpeciesName(sRoamers[roamer].species));
         gSpecialVar_Result = TRUE;
     }
+}
+
+// Back behind the fall, as if it were tomorrow
+void Kitakami_DebugPecharunt(void)
+{
+    CARMINE->beatenToday = FALSE;
 }

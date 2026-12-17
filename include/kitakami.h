@@ -33,9 +33,15 @@ void Kitakami_PushMochi(void);
 void Kitakami_PushAmounts(void);
 void Kitakami_SwapRice(void);
 void Kitakami_GetTip(void);
+void Kitakami_CheckTalk(void);
+void Kitakami_Tell(void);
 void Kitakami_GetHunt(void);
+void Kitakami_CheckAquifer(void);
+void Kitakami_StartPecharunt(void);
+void Kitakami_CatchPecharunt(void);
 void Kitakami_DebugNextStep(void);
 void Kitakami_DebugNextBatch(void);
 void Kitakami_DebugBringRoamer(void);
+void Kitakami_DebugPecharunt(void);
 
 #endif // GUARD_KITAKAMI_H

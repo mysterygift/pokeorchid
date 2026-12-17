@@ -575,6 +575,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_PrivateJet,            OBJ_EVENT_PAL_TAG_PRIVATE_JET},
     {gObjectEventPal_NpcFarmer,             OBJ_EVENT_PAL_TAG_NPC_FARMER},
     {gObjectEventPal_Carmine,               OBJ_EVENT_PAL_TAG_CARMINE},
+    {gObjectEventPal_PurpleMochi,           OBJ_EVENT_PAL_TAG_PURPLE_MOCHI},
     {gObjectEventPal_Tractor,               OBJ_EVENT_PAL_TAG_TRACTOR},
     {gObjectEventPal_Wagon,                 OBJ_EVENT_PAL_TAG_WAGON},
 #if IS_FRLG

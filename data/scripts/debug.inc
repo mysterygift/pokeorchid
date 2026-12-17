@@ -360,6 +360,12 @@ Debug_EventScript_CarmineBringRoamer::
 	release
 	end
 
+@ For another go on the same day
+Debug_EventScript_CarminePecharunt::
+	callnative Kitakami_DebugPecharunt
+	release
+	end
+
 Debug_EventScript_CarmineNoRoamer:
 	msgbox Debug_Text_CarmineNoRoamer, MSGBOX_DEFAULT
 	release

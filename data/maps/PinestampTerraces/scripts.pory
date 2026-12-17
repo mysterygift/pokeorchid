@@ -11,6 +11,14 @@ mapscripts PinestampTerraces_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         callnative(Allotment_DrawTerraces)
     }
+    MAP_SCRIPT_ON_RESUME {
+        if (flag(FLAG_SYS_CTRL_OBJ_DELETE)) { // back from Pecharunt: however it went, they've all gone
+            removeobject(LOCALID_TERRACES_PECHARUNT)
+            removeobject(LOCALID_TERRACES_OKIDOGI)
+            removeobject(LOCALID_TERRACES_MUNKIDORI)
+            removeobject(LOCALID_TERRACES_FEZANDIPITI)
+        }
+    }
 }
 
 // ---- Uncle Seng ----
@@ -158,10 +166,14 @@ script PinestampTerraces_EventScript_Carmine {
         end
     }
     faceplayer
-    if (var(VAR_RESULT) == KITAKAMI_STORY_SEEN) {
-        call(Kitakami_EventScript_Hunt)
-        release
-        end
+    callnative(Kitakami_CheckFreeMochi)
+    if (var(VAR_RESULT) == FALSE) {
+        setvar(VAR_0x8007, LOCALID_TERRACES_PURPLE_MOCHI)
+        call(Kitakami_EventScript_Talk)
+        if (var(VAR_RESULT) == TRUE) {
+            release
+            end
+        }
     }
     callnative(Kitakami_CheckMetToday)
     if (var(VAR_RESULT) == TRUE) {
@@ -174,6 +186,15 @@ script PinestampTerraces_EventScript_Carmine {
         msgbox(format("My stall's in Pinestamp on Wednesdays and Saturdays, just above the Mart. You bring the rice, and I make the mochi.\pYou are coming, aren't you? I've bought a mortar now."))
         release
         end
+    }
+    callnative(Kitakami_GetStory)
+    if (var(VAR_RESULT) == KITAKAMI_STORY_CAUGHT) {
+        random(2)
+        if (var(VAR_RESULT) == 0) {
+            msgbox(format("I'm on holiday. I really am, this time. It's very strange.\pWhat do people do all day?"))
+            release
+            end
+        }
     }
     random(4)
     switch (var(VAR_RESULT)) {
@@ -270,8 +291,148 @@ script PinestampTerraces_EventScript_Ruins {
     msgbox(format("The wall's come down, and the weeds have had it ever since.\pIt used to be a rice terrace."), MSGBOX_SIGN)
 }
 
+script PinestampTerraces_EventScript_PurpleMochi {
+    msgbox(format("It's a purple mochi. It smells wonderful.\p…It smells a bit too wonderful."), MSGBOX_SIGN)
+}
+
+// ---- The Aquifer, and who's behind it ----
+
+// On the last step but two, where all four are on the screen. They only have to be seen once
+script PinestampTerraces_EventScript_AtTheAquifer {
+    lockall
+    setvar(VAR_TEMP_4, 0)
+    hidefollower
+    msgbox(format("There are four Pokémon up at the water. They're eating mochi."))
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_TERRACES_OKIDOGI, PinestampTerraces_Movement_LookDown)
+    applymovement(LOCALID_TERRACES_MUNKIDORI, PinestampTerraces_Movement_LookDown)
+    applymovement(LOCALID_TERRACES_FEZANDIPITI, PinestampTerraces_Movement_LookDown)
+    applymovement(LOCALID_TERRACES_PECHARUNT, PinestampTerraces_Movement_LookDown)
+    waitmovement(0)
+    playmoncry(SPECIES_PECHARUNT, CRY_MODE_ENCOUNTER)
+    msgbox(format("They've stopped."))
+    closemessage
+    waitmoncry
+    playse(SE_FLEE)
+    applymovement(LOCALID_TERRACES_OKIDOGI, PinestampTerraces_Movement_OkidogiGoes)
+    applymovement(LOCALID_TERRACES_MUNKIDORI, PinestampTerraces_Movement_MunkidoriGoes)
+    applymovement(LOCALID_TERRACES_FEZANDIPITI, PinestampTerraces_Movement_FezandipitiGoes)
+    waitmovement(LOCALID_TERRACES_OKIDOGI)
+    waitmovement(LOCALID_TERRACES_MUNKIDORI)
+    waitmovement(LOCALID_TERRACES_FEZANDIPITI)
+    removeobject(LOCALID_TERRACES_OKIDOGI)
+    removeobject(LOCALID_TERRACES_MUNKIDORI)
+    removeobject(LOCALID_TERRACES_FEZANDIPITI)
+    delay(30)
+    playse(SE_M_WATERFALL)
+    applymovement(LOCALID_TERRACES_PECHARUNT, PinestampTerraces_Movement_PecharuntGoes)
+    waitmovement(0)
+    removeobject(LOCALID_TERRACES_PECHARUNT)
+    callnative(Kitakami_StartHunt)
+    msgbox(format("The smallest one went backwards through the water, and it didn't take its eyes off you.\pThe other three are loose in Tosa! Their pages in the Pokédex show where they are."))
+    releaseall
+    end
+}
+
+movement PinestampTerraces_Movement_LookDown {
+    face_down
+    emote_exclamation_mark
+    delay_16 * 2
+}
+
+movement PinestampTerraces_Movement_OkidogiGoes {
+    walk_fast_left * 9
+    set_invisible
+}
+
+movement PinestampTerraces_Movement_MunkidoriGoes {
+    walk_fast_right * 8
+    set_invisible
+}
+
+movement PinestampTerraces_Movement_FezandipitiGoes {
+    jump_in_place_up
+    walk_fast_up * 4
+    set_invisible
+}
+
+movement PinestampTerraces_Movement_PecharuntGoes {
+    lock_facing_direction
+    walk_slow_up
+    set_invisible
+    unlock_facing_direction
+}
+
+// From GetInteractedMetatileScript, for any of the rock. The head of the stairs is the only place to reach it from
 script PinestampTerraces_EventScript_Aquifer {
-    msgbox("There's a dark band in the rock, and\nwater runs out of it all the way along.\pIt's cold, and it never stops.", MSGBOX_SIGN)
+    lockall
+    callnative(Kitakami_CheckAquifer)
+    switch (var(VAR_RESULT)) {
+        case KITAKAMI_AQUIFER_READY:
+            call(PinestampTerraces_EventScript_Pecharunt)
+        case KITAKAMI_AQUIFER_MISSING:
+            playmoncry(SPECIES_PECHARUNT, CRY_MODE_WEAK)
+            msgbox(format("Something behind the water looks past you, at your team. It stays where it is.\pIt's looking for\n{STR_VAR_1}."))
+        case KITAKAMI_AQUIFER_TOMORROW:
+            msgbox(format("The water's running, and nothing looks back at you through it.\pPecharunt's gone somewhere to sulk. It'll be back tomorrow."))
+        default:
+            msgbox("There's a dark band in the rock, and\nwater runs out of it all the way along.\pIt's cold, and it never stops.")
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script(local) PinestampTerraces_EventScript_Pecharunt {
+    hidefollower
+    msgbox(format("Okidogi, Munkidori and Fezandipiti step up to the water."))
+    closemessage
+    playse(SE_BALL_OPEN)
+    addobject(LOCALID_TERRACES_OKIDOGI)
+    addobject(LOCALID_TERRACES_MUNKIDORI)
+    addobject(LOCALID_TERRACES_FEZANDIPITI)
+    playmoncry(SPECIES_OKIDOGI, CRY_MODE_NORMAL)
+    waitmoncry
+    playmoncry(SPECIES_MUNKIDORI, CRY_MODE_NORMAL)
+    waitmoncry
+    playmoncry(SPECIES_FEZANDIPITI, CRY_MODE_NORMAL)
+    waitmoncry
+    delay(30)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    // The foot of the fall, on the side the player isn't: right in front of them, their head would hide it
+    if (var(VAR_0x8004) == 24) {
+        setobjectxyperm(LOCALID_TERRACES_PECHARUNT, 25, 5)
+    } else {
+        setobjectxyperm(LOCALID_TERRACES_PECHARUNT, 24, 5)
+    }
+    playse(SE_M_WATERFALL)
+    addobject(LOCALID_TERRACES_PECHARUNT)
+    applymovement(LOCALID_TERRACES_PECHARUNT, PinestampTerraces_Movement_PecharuntComes)
+    waitmovement(0)
+    playmoncry(SPECIES_PECHARUNT, CRY_MODE_ENCOUNTER)
+    msgbox(format("Something small and round, and very cross, comes out to meet them!"))
+    closemessage
+    waitmoncry
+    callnative(Kitakami_StartPecharunt)
+    setflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    clearflag(FLAG_SYS_CTRL_OBJ_DELETE)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        callnative(Kitakami_CatchPecharunt)
+        msgbox(format("The other three look at the water, and then at you. Nobody's telling them what to do any more.\pThey seem to like it."))
+        return
+    }
+    msgbox(format("Pecharunt went back through the water! It'll be there again tomorrow."))
+    return
+}
+
+movement PinestampTerraces_Movement_PecharuntComes {
+    face_down
+    jump_in_place_down
+    jump_in_place_down
 }
 
 script PinestampTerraces_EventScript_Marker {
