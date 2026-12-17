@@ -8648,6 +8648,17 @@
       "border_filepath": "data/layouts/DesalinationPlant_Ruin/border.bin",
       "blockdata_filepath": "data/layouts/DesalinationPlant_Ruin/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INKA_CITY_COLD_STORE",
+      "name": "InkaCity_ColdStore_Layout",
+      "width": 22,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ColdStorage",
+      "border_filepath": "data/layouts/InkaCity_ColdStore/border.bin",
+      "blockdata_filepath": "data/layouts/InkaCity_ColdStore/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

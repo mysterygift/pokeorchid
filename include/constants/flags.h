@@ -735,8 +735,8 @@
 #define FLAG_DESALINATION_PLANT_DESTROYED  0x2A2 // Orchid: the Desalination Plant has blown up for good (docs/orchid/desalination_plant.md) (was FLAG_UNUSED_0x2A2)
 #define FLAG_ITEM_ROUTE_315_PP_UP  0x2A3 // Route 315 item ball: past the pipes, by Surf (was FLAG_UNUSED_0x2A3)
 #define FLAG_ITEM_ROUTE_315_MAX_ETHER  0x2A4 // Route 315 item ball: in the clearing in the wood (was FLAG_UNUSED_0x2A4)
-#define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
-#define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
+#define FLAG_INKA_CITY_LIGHTS_BACK  0x2A5 // Orchid: Inka City has its power back, after the Desalination Plant; set by the scene in the street. See InkaCity_IsDark (was FLAG_UNUSED_0x2A5)
+#define FLAG_INKA_CITY_MET_FREA  0x2A6 // Orchid: Frea has explained the blackout, in Inka City's cold store (was FLAG_UNUSED_0x2A6)
 #define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
 #define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
 #define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
@@ -1799,6 +1799,7 @@
 #define FLAG_TEMP_HIDE_FOLLOWER                 FLAG_TEMP_E
 #define FLAG_MOONGROVE_GYM_IN_BOAT              FLAG_TEMP_5 // Orchid: hides the moored rowboat while the player is in it
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
+#define FLAG_TEMP_INKA_HIDE_DARK                FLAG_TEMP_5 // Orchid: hides the people who are only about while Inka City is dark
 #define FLAG_TEMP_RESORT_HIDE_PARTY             FLAG_TEMP_1 // Orchid: hides the guests at Villa de Pula's housewarming, set by src/villa.c
 #define FLAG_TEMP_RESORT_HIDE_SENG              FLAG_TEMP_2 // Orchid: the same, and for anybody the player hasn't met
 #define FLAG_TEMP_RESORT_HIDE_DENG              FLAG_TEMP_3

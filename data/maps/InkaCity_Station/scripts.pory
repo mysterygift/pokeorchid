@@ -1,1 +1,12 @@
 mapscripts InkaCity_Station_MapScripts {}
+
+// The railway has a supply of its own, so the trains run and the lights are on
+script InkaCity_Station_EventScript_Receptionist {
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        lock
+        faceplayer
+        msgbox(format("The railway has its own supply. Ours is the only light in town!"))
+    }
+    goto(TosaRail_EventScript_Receptionist)
+}

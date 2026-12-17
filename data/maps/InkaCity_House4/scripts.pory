@@ -1,5 +1,16 @@
-mapscripts InkaCity_House4_MapScripts {}
+mapscripts InkaCity_House4_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(InkaCity_DimIndoors)
+    }
+}
 
 script InkaCity_House4_EventScript_Npc1 {
-    msgbox(format("Frea let me hold her Spheal! It was cold!"), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Frea came for all her Ice types, even Spheal. It looked very proud."), MSGBOX_NPC)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("Spheal's back! It slept for a whole day."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Frea let me hold her Spheal! It was cold!"), MSGBOX_NPC)
+    }
 }

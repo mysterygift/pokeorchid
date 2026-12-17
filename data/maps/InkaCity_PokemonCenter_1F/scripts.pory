@@ -6,9 +6,12 @@ InkaCity_PokemonCenter_1F_MapScripts::
 
 InkaCity_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_INKA_CITY
+	callnative InkaCity_DimIndoors
 	end
 
 InkaCity_PokemonCenter_1F_EventScript_Nurse::
+	callnative InkaCity_CheckDark
+	call_if_eq VAR_RESULT, TRUE, InkaCity_PokemonCenter_1F_EventScript_NurseDark
 	setvar VAR_0x800B, LOCALID_INKA_CITY_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -16,3 +19,10 @@ InkaCity_PokemonCenter_1F_EventScript_Nurse::
 	release
 	end
 `
+
+script InkaCity_PokemonCenter_1F_EventScript_NurseDark {
+    lock
+    faceplayer
+    msgbox(format("The healing machine runs on its own battery, so your Pokémon are in good hands."))
+    return
+}

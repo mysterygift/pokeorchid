@@ -1,11 +1,27 @@
 mapscripts InkaCity_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_RUSTBORO_CITY)
+        callnative(InkaCity_CheckDark)
+        if (var(VAR_RESULT) == TRUE) {
+            setobjectxyperm(LOCALID_INKA_PORT_WORKER_2, 9, 15)
+            if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+                setvar(VAR_TEMP_1, 1)
+            }
+        } else {
+            setflag(FLAG_TEMP_INKA_HIDE_DARK)
+        }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: InkaCity_EventScript_LightsBack
+    ]
     // The map is stored with the road works knocked aside, as the coast road sees it. Until the Power Plant is saved, they stand across the street
     MAP_SCRIPT_ON_LOAD {
         if (!flag(FLAG_POWER_PLANT_SAVED)) {
             call(InkaCity_EventScript_ShutRoad)
+        }
+        callnative(InkaCity_CheckDark)
+        if (var(VAR_RESULT) == FALSE) {
+            setmetatile(10, 13, METATILE_Slateport_ColdStorage_Door, TRUE) // staff only
         }
     }
 }
@@ -27,23 +43,58 @@ script InkaCity_EventScript_Sign4 {
 }
 
 script InkaCity_EventScript_Npc1 {
-    msgbox(format("Every crate of imported food in Tosa passes through Inka. Frea makes sure it's all kept cold and on time."), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("In and out, quick as you can. Every time that door opens, Frea looks at her watch."), MSGBOX_NPC)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("Not one crate lost! Frea had us count them twice."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Every crate of imported food in Tosa passes through Inka. Frea makes sure it's all kept cold and on time."), MSGBOX_NPC)
+    }
 }
 
 script InkaCity_EventScript_Npc2 {
-    msgbox(format("Marlin Co.? Shipping company. Keeps odd hours.\pTheir trucks come and go at night with the lights off."), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Forty pallets of fish, and a Weavile telling me where to put them."), MSGBOX_NPC)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("Marlin Co.'s bringing the water now. Funny how quickly they had the ships ready."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Marlin Co.? Shipping company. Keeps odd hours.\pTheir trucks come and go at night with the lights off."), MSGBOX_NPC)
+    }
 }
 
 script InkaCity_EventScript_Npc3 {
-    msgbox(format("Frea runs the cold store and the Gym. I've never once seen her without a clipboard."), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("I've never seen Frea run before. She didn't drop the clipboard, though."), MSGBOX_NPC)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("The taps are on for two hours a day. I've filled every pan I own."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Frea runs the cold store and the Gym. I've never once seen her without a clipboard."), MSGBOX_NPC)
+    }
 }
 
 script InkaCity_EventScript_Npc4 {
-    msgbox(format("The warehouses never sleep. Forklifts at three in the morning, Ice types cooling the containers… It's noisy!"), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("The warehouses have gone quiet. I never thought I'd miss the forklifts!"), MSGBOX_NPC)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("Forklifts at three in the morning again. Lovely."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The warehouses never sleep. Forklifts at three in the morning, Ice types cooling the containers… It's noisy!"), MSGBOX_NPC)
+    }
 }
 
 script InkaCity_EventScript_Npc5 {
-    msgbox(format("I tried to peek inside Marlin Co. A man in a blue bandana told me to scram!"), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("It's SO dark at night. You can see every star!"), MSGBOX_NPC)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("I saw the flash from my window. The whole sky went white."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I tried to peek inside Marlin Co. A man in a blue bandana told me to scram!"), MSGBOX_NPC)
+    }
 }
 
 script(local) InkaCity_EventScript_ShutRoad {
@@ -52,10 +103,10 @@ script(local) InkaCity_EventScript_ShutRoad {
     setmetatile(40, 17, METATILE_General_Grass, FALSE)
     setmetatile(43, 13, METATILE_TosaPort_Cone_Grass, TRUE)
     setmetatile(43, 16, METATILE_TosaPort_Cone_Grass, TRUE)
-    setmetatile(44, 13, METATILE_TosaPort_Barrier_Grass, TRUE)
-    setmetatile(44, 14, METATILE_TosaPort_Barrier_Cobble, TRUE)
-    setmetatile(44, 15, METATILE_TosaPort_Barrier_Cobble, TRUE)
-    setmetatile(44, 16, METATILE_TosaPort_Barrier_Grass, TRUE)
+    setmetatile(44, 13, METATILE_TosaPort_BarrierV_Top_Grass, TRUE)
+    setmetatile(44, 14, METATILE_TosaPort_BarrierV_Mid_Cobble, TRUE)
+    setmetatile(44, 15, METATILE_TosaPort_BarrierV_Mid_Cobble, TRUE)
+    setmetatile(44, 16, METATILE_TosaPort_BarrierV_End_Grass, TRUE)
     return
 }
 
@@ -72,4 +123,57 @@ script InkaCity_EventScript_Barrier {
         end
     }
     msgbox(format("ROAD CLOSED\nMarlin Co. apologises for any delay."), MSGBOX_SIGN)
+}
+
+// ---- The blackout, from the bang in Senoko until the Desalination Plant is settled (docs/orchid/desalination_plant.md) ----
+
+script InkaCity_EventScript_GymGuide {
+    msgbox(format("Frea's not in! She's at the cold store, with every Ice type she has.\pIt's the big blue roof, past the Pokémon Centre. Wrap up warm!"), MSGBOX_NPC)
+}
+
+script InkaCity_EventScript_ColdStoreDoor {
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        end
+    }
+    msgbox(format("It's locked. The sign says “Staff only”."), MSGBOX_SIGN)
+}
+
+// The first time the player walks in after the Desalination Plant: the windows flicker twice and stay on, and Mo rings
+script InkaCity_EventScript_LightsBack {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    delay(40)
+    call(InkaCity_EventScript_WindowsFlicker)
+    delay(50)
+    call(InkaCity_EventScript_WindowsFlicker)
+    delay(40)
+    setvar(VAR_0x8004, TRUE)
+    callnative(InkaCity_SetWindows)
+    playse(SE_PC_LOGIN)
+    setflag(FLAG_INKA_CITY_LIGHTS_BACK)
+    setflag(FLAG_TEMP_INKA_HIDE_DARK)
+    removeobject(LOCALID_INKA_GYM_GUIDE)
+    setmetatile(10, 13, METATILE_Slateport_ColdStorage_Door, TRUE)
+    delay(60)
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(InkaCity_Text_MoCall)
+    waitmessage
+    closemessage
+    releaseall
+}
+
+text InkaCity_Text_MoCall {
+    format("Mo: Something was eating Inka's power. It's stopped. Look up!\pMo: I heard about the plant. …You got everybody out. Hold on to that.")
+}
+
+script(local) InkaCity_EventScript_WindowsFlicker {
+    setvar(VAR_0x8004, TRUE)
+    callnative(InkaCity_SetWindows)
+    playse(SE_SWITCH)
+    delay(8)
+    setvar(VAR_0x8004, FALSE)
+    callnative(InkaCity_SetWindows)
+    return
 }

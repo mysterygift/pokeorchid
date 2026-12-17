@@ -1,5 +1,16 @@
-mapscripts InkaCity_House3_MapScripts {}
+mapscripts InkaCity_House3_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(InkaCity_DimIndoors)
+    }
+}
 
 script InkaCity_House3_EventScript_Npc1 {
-    msgbox(format("Marlin Co. offered me a job. Good pay, no questions asked.\pThat's exactly what worried me."), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Marlin Co. has a generator running in there. Who keeps one of those ready?"), MSGBOX_NPC)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("They've asked me again about that job. The answer's still no."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Marlin Co. offered me a job. Good pay, no questions asked.\pThat's exactly what worried me."), MSGBOX_NPC)
+    }
 }

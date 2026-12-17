@@ -1,0 +1,96 @@
+// Inka City's Cold Distribution Centre. Its door only opens during the blackout, while Frea and her team keep Tosa's food cold
+mapscripts InkaCity_ColdStore_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(InkaCity_DimIndoors)
+    }
+}
+
+script InkaCity_ColdStore_EventScript_Frea {
+    lock
+    faceplayer
+    if (flag(FLAG_INKA_CITY_MET_FREA)) {
+        if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+            msgbox(format("Frea: I felt the floor shake from here. Nobody's hurt? Good. Then go and stand outside for a minute.\pYou'll see why."))
+        } else {
+            msgbox(format("Frea: The road east, past Marlin Co. It had no permit. Go and see why.\pIf you're not carrying a crate, you're in the way of one."))
+        }
+        release
+        end
+    }
+    msgbox(format("Frea: Door, please. You're letting the warm in."))
+    if (flag(FLAG_POWER_PLANT_SAVED)) {
+        msgbox(format("Frea: Tosa got its lights back. We didn't. No power, no fridges. So we are the fridges."))
+    } else {
+        msgbox(format("Frea: The lights went, all over Tosa. No power, no fridges. So we are the fridges."))
+    }
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("Frea: Every crate of imported food comes through here. If this lot spoils, the whole region goes short by the weekend.\pYou've got my Badge, so you know how I like things done. Carry on."))
+    } else {
+        msgbox(format("Frea: Every crate of imported food comes through here. If this lot spoils, the whole region goes short by the weekend. The Gym can wait."))
+    }
+    if (flag(FLAG_POWER_PLANT_SAVED)) {
+        msgbox(format("Frea: That road east had no permit. I checked. Go and see why."))
+        setflag(FLAG_INKA_CITY_MET_FREA)
+    }
+    release
+}
+
+script InkaCity_ColdStore_EventScript_Avalugg {
+    lock
+    playmoncry(SPECIES_AVALUGG, CRY_MODE_NORMAL)
+    msgbox(format("Avalugg is lying very still, on purpose."))
+    waitmoncry
+    release
+}
+
+script InkaCity_ColdStore_EventScript_Walrein {
+    lock
+    playmoncry(SPECIES_WALREIN, CRY_MODE_NORMAL)
+    msgbox(format("Walrein breathes out. The fish get a fresh coat of frost."))
+    waitmoncry
+    release
+}
+
+script InkaCity_ColdStore_EventScript_Vanilluxe {
+    lock
+    playmoncry(SPECIES_VANILLUXE, CRY_MODE_NORMAL)
+    msgbox(format("One half of Vanilluxe is blowing snow. The other half is having a rest."))
+    waitmoncry
+    release
+}
+
+script InkaCity_ColdStore_EventScript_Pinguin {
+    lock
+    playmoncry(SPECIES_PINGUIN, CRY_MODE_NORMAL)
+    msgbox(format("Pinguin is counting the crates. It starts again whenever you look at it."))
+    waitmoncry
+    release
+}
+
+script InkaCity_ColdStore_EventScript_Weavile {
+    lock
+    playmoncry(SPECIES_WEAVILE, CRY_MODE_NORMAL)
+    msgbox(format("Weavile points at a crate, and then at where the crate should be."))
+    waitmoncry
+    release
+}
+
+script InkaCity_ColdStore_EventScript_Sneasel {
+    lock
+    playmoncry(SPECIES_SNEASEL, CRY_MODE_NORMAL)
+    msgbox(format("Sneasel is sharpening its claws on a block of ice. The shavings go on the fish."))
+    waitmoncry
+    release
+}
+
+script InkaCity_ColdStore_EventScript_Worker1 {
+    msgbox(format("I've got two jumpers on, and I've still never been so cold. Nor has the fish. That's the main thing."), MSGBOX_NPC)
+}
+
+script InkaCity_ColdStore_EventScript_Worker2 {
+    msgbox(format("Eggs, Moomoo Milk, rice, half a ton of prawns… It's all somebody's dinner. We're not losing any of it."), MSGBOX_NPC)
+}
+
+script InkaCity_ColdStore_EventScript_Console {
+    msgbox(format("The thermostat's dead. Somebody has taped a thermometer to it, and a note: “If this says 5, RUN.”\pIt says 2."), MSGBOX_SIGN)
+}
