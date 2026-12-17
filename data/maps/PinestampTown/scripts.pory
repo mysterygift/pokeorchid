@@ -148,8 +148,6 @@ script PinestampTown_EventScript_Greengrocer {
                 call(PinestampAllotments_EventScript_SellGoods)
             }
         case ALLOTMENT_TALK_BUY:
-            showmoneybox(0, 0)
-            message(format("I sell them in packs of six. Which would you like?"))
             call(PinestampAllotments_EventScript_SeedShop)
     }
     msgbox(format("See you next market day!"))
@@ -326,8 +324,7 @@ script PinestampTown_EventScript_Florist {
                 call(PinestampTown_EventScript_ScoopGoldeen)
             case 1:
                 setvar(VAR_0x8004, ALLOTMENT_SHOP_FLORIST)
-                showmoneybox(0, 0)
-                message(format("Pick one you'd like to wake up to!"))
+                msgbox(format("Pick one you'd like to wake up to!"))
                 call(PinestampAllotments_EventScript_FurnitureShop)
             case 2:
                 setvar(VAR_0x8004, ALLOTMENT_BUYER_FLORIST)
@@ -965,9 +962,9 @@ script(local) PinestampTown_EventScript_ServeCustomer {
             }
         case ALLOTMENT_SHOPPER_HAGGLES:
             if (var(VAR_0x8006) < 2) {
-                msgbox(format("{STR_VAR_1}! It's a bit dear, though.\nI'd take {STR_VAR_2}, if you'll do ¥{STR_VAR_3}?"), MSGBOX_YESNO)
+                msgbox(format("{STR_VAR_1}! It's a bit dear, though.\nI'd take {STR_VAR_2}, if you'll do ¥{STR_VAR_3}?"), MSGBOX_NO_FIRST)
             } else {
-                msgbox(format("Hmm, {STR_VAR_1}. If I have {STR_VAR_2},\nwould ¥{STR_VAR_3} do?"), MSGBOX_YESNO)
+                msgbox(format("Hmm, {STR_VAR_1}. If I have {STR_VAR_2},\nwould ¥{STR_VAR_3} do?"), MSGBOX_NO_FIRST)
             }
             if (var(VAR_RESULT) == YES) {
                 message(format("You're very kind. I'll tell all my friends!"))
@@ -1183,7 +1180,7 @@ script PinestampTown_EventScript_ShowJudge {
 // At the florist's stall. VAR_0x8005 = how many are in the bowl. If the net tears they all go back
 script(local) PinestampTown_EventScript_ScoopGoldeen {
     showmoneybox(0, 0)
-    msgbox(format("Goldeen scooping! It's ¥300 a go. The net's only paper, so it gets weaker every time.\pScoop one, keep three, or be very brave and get five, and you take a Goldeen home! Tear it, and they all go back. Fancy a try?"), MSGBOX_YESNO)
+    msgbox(format("Goldeen scooping! It's ¥300 a go. The net's only paper, so it gets weaker every time.\pScoop one, keep three, or be very brave and get five, and you take a Goldeen home! Tear it, and they all go back. ¥300, then. Fancy a try?"), MSGBOX_NO_FIRST)
     while (var(VAR_RESULT) == YES) {
         checkmoney(ALLOTMENT_SCOOP_PRICE)
         if (var(VAR_RESULT) == FALSE) {
@@ -1194,7 +1191,7 @@ script(local) PinestampTown_EventScript_ScoopGoldeen {
         updatemoneybox
         playse(SE_SHOP)
         call(PinestampTown_EventScript_ScoopOnce)
-        msgbox(format("Another go?"), MSGBOX_YESNO)
+        msgbox(format("Another go, for ¥300?"), MSGBOX_NO_FIRST)
     }
     hidemoneybox
     return

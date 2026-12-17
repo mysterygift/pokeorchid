@@ -40,7 +40,7 @@ PinestampTerraces_EventScript_Seng::
 	compare VAR_0x8006, 2
 	goto_if_eq PinestampTerraces_EventScript_Seng_12
 # 36 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_5, MSGBOX_YESNO
+	msgbox PinestampTerraces_EventScript_Seng_Text_5, MSGBOX_NO_FIRST
 PinestampTerraces_EventScript_Seng_4:
 # 39 "data/maps/PinestampTerraces/scripts.pory"
 	compare VAR_RESULT, NO
@@ -126,12 +126,12 @@ PinestampTerraces_EventScript_Seng_19:
 
 PinestampTerraces_EventScript_Seng_11:
 # 32 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_3, MSGBOX_YESNO
+	msgbox PinestampTerraces_EventScript_Seng_Text_3, MSGBOX_NO_FIRST
 	goto PinestampTerraces_EventScript_Seng_4
 
 PinestampTerraces_EventScript_Seng_12:
 # 34 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_4, MSGBOX_YESNO
+	msgbox PinestampTerraces_EventScript_Seng_Text_4, MSGBOX_NO_FIRST
 	goto PinestampTerraces_EventScript_Seng_4
 
 PinestampTerraces_EventScript_Seng_17:

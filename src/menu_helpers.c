@@ -165,6 +165,14 @@ void CreateOrchidYesNoMenuWithCallbacks(u8 taskId, const struct WindowTemplate *
     gTasks[taskId].func = Task_CallYesOrNoCallback;
 }
 
+// The same, with the cursor on NO
+void CreateOrchidYesNoMenuWithCallbacksOnNo(u8 taskId, const struct WindowTemplate *template, u16 frameTile, u8 framePal, const struct YesNoFuncTable *yesNo)
+{
+    CreateOrchidYesNoMenu(template, frameTile, framePal, 1);
+    sYesNo = *yesNo;
+    gTasks[taskId].func = Task_CallYesOrNoCallback;
+}
+
 void CreateOrchidFieldYesNoMenuWithCallbacks(u8 taskId, const struct WindowTemplate *template, const struct YesNoFuncTable *yesNo)
 {
     CreateOrchidFieldYesNoMenu(template, 0);

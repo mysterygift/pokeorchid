@@ -83,7 +83,7 @@
 #define ALLOTMENT_STAKE_CO_OWNER     2 // a cut of every market's takings, and the stall's best recipe
 #define ALLOTMENT_STAKE_COUNT        3
 
-// Allotment_PushAmounts: how the buyer feels about what's on offer
+// Allotment_GetMood: how the buyer feels about what's on offer
 #define ALLOTMENT_MOOD_NORMAL        0
 #define ALLOTMENT_MOOD_WANTED        1
 #define ALLOTMENT_MOOD_GLUT          2

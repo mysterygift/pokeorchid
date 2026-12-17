@@ -137,6 +137,7 @@ gStdScripts::
 	.4byte Std_PutItemAway             @ STD_PUT_ITEM_AWAY
 	.4byte Std_ReceivedItem            @ STD_RECEIVED_ITEM
 	.4byte Std_MsgboxRotom             @ MSGBOX_ROTOM
+	.4byte Std_MsgboxNoFirst           @ MSGBOX_NO_FIRST
 gStdScripts_End::
 
 

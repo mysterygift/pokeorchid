@@ -29,8 +29,7 @@ script PinestampTown_House3_EventScript_Npc1 {
     call(PinestampAllotments_EventScript_Neighbour)
     if (var(VAR_RESULT) == ALLOTMENT_TALK_FURNITURE) {
         setvar(VAR_0x8004, ALLOTMENT_SHOP_CARVER)
-        showmoneybox(0, 0)
-        message(format("It's all pine, and I made every bit of it. What does the cottage need?"))
+        msgbox(format("It's all pine, and I made every bit of it. What does the cottage need?"))
         call(PinestampAllotments_EventScript_FurnitureShop)
     }
     msgbox(format("Watch out for splinters!"))
