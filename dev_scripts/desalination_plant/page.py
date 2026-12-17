@@ -41,7 +41,9 @@ SECTIONS = [
       ("33", "Each new tile beside the nearest vanilla Emerald tile", "Each new piece beside the nearest one in vanilla Emerald.")]),
     ("redraw", "Tiles already in the game", """<p><b>Also waiting for you.</b> I set every new tile already on dev beside vanilla Emerald's. They've all had their perspective and shading pass, but a good many have outlines that are too pale and too much fine detail.</p>
 <p>The rubble and the hand wheels stood out most. The giant boiler, the sign and the furnace windows hold up, so they're unchanged. <b>These are mockups: nothing in the game has changed.</b></p>""",
-     [("35", "The plant, crater and valve hall before and after", "The plant, the crater and the valve hall: as they are now, and redrawn."),
+     [("41", "The rubble three ways, beside vanilla's boulders", "The rubble as it is on dev, as boulders, and as broken blocks and brick. I'd use the blocks and brick, because the boulders look like natural rocks."),
+      ("42", "The new rubble at the crater and in the boiler hall", "The blocks and brick where they lie: at the crater, and in the boiler hall's last seconds."),
+      ("35", "The plant, crater and valve hall before and after", "The plant, the crater and the valve hall: as they are now, and redrawn."),
       ("34", "Each tile on dev beside its redrawn version and vanilla's", "Each piece: as it is now, redrawn, and the nearest one in vanilla Emerald.")]),
     ("game", "In the game", """<p><b>It's built, and on dev.</b> You can play it from the shut road in Inka City to the crater.</p>
 <p>Until the Power Plant's own scripts are finished, start it from the debug menu: in Flags &amp; Vars, switch on "Power Plant won", then go to Inka City. "Desal. Plant gone" skips to the end of the story, or sets it back to the start.</p>

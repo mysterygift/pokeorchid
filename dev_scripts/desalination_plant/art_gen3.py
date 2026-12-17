@@ -147,8 +147,8 @@ def boulder(big):
 CONCRETE = {(189, 205, 230): art.CON[0], (156, 180, 222): art.CON[1], (131, 131, 139): art.CON[3]}
 
 
-def rubble(k):
-    """vanilla's own boulders, in the concrete's colours. A heap is three of them, the near ones over the far one"""
+def boulders(k):
+    """tried, and not used: they read as natural rocks. Vanilla's own boulders, in the concrete's colours. A heap is three of them, the near ones over the far one"""
     one = lambda big: kit.recolour(boulder(big), CONCRETE)
     if k >= 2:
         a = drawn(one(k == 2))
@@ -158,6 +158,43 @@ def rubble(k):
     for big, x, y in (((1, 9, 3), (1, 1, 14), (1, 16, 15)) if k == 0 else ((1, 3, 5), (1, 15, 8), (0, 8, 16))):
         paste(a, one(big), x, y)
     shade(a, {(x + 2, y + 1) for y in range(16, 32) for x in range(32) if solid(a.px[y][x])})
+    return a.image()
+
+
+# the hideout's steel palette: slate, greys and a brick red in one, and it's loaded at the crater and in the boiler hall already
+SLABS = (255, 255, 255), (222, 222, 222), (172, 180, 189), (139, 148, 164)
+BRICKS = (222, 172, 164), (222, 172, 164), (205, 131, 123), (189, 98, 82)
+
+
+def lump(a, x, y, w, t, f, cols, lean=0, broken=""):
+    """a block lying where it fell: t rows of top, f rows of front, an outline all round. lean: how far the top slides sideways.
+    broken: "l" or "r", the end that snapped off in steps"""
+    part = {}
+    for j in range(t + f + 2):
+        s = round(lean * max(0, t + 1 - j) / (t + 1))
+        bite = (4, 4, 4, 2, 2, 2, 1, 1)[min(j, 7)] if broken else 0
+        x0, x1 = x + s + (bite if broken == "l" else 0), x + w - 1 + s - (bite if broken == "r" else 0)
+        for i in range(x0, x1 + 1):
+            part[i, y + j] = cols[0] if j <= 1 else cols[1] if j <= t else cols[2] if i < x1 - 2 else cols[3]
+    for (i, j), c in part.items():
+        edge = any((i + u, j + v) not in part for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        a.put(i, j, INK if edge else c)
+
+
+def rubble(k):
+    """broken concrete and loose bricks: straight edges and flat tops, so it reads as a building that came down and not as rocks. The far pieces first"""
+    n = 32 if k < 2 else 16
+    a = Art(n, n)
+    C, B = SLABS, BRICKS
+    for q in {0: ((9, 2, 14, 5, 5, C, 1, "r"), (3, 9, 9, 3, 3, B, 0, ""), (19, 8, 11, 4, 6, C, -1, ""), (9, 12, 12, 5, 5, C, -1, "l"), (1, 17, 11, 4, 5, C, 1, ""), (20, 18, 9, 3, 3, B, 0, ""),
+                  (12, 21, 8, 2, 3, B, 1, "")),
+              1: ((5, 3, 12, 4, 5, C, 1, "l"), (16, 5, 9, 3, 3, B, 1, ""), (17, 11, 13, 5, 5, C, 1, "r"), (2, 13, 8, 2, 3, B, 0, ""), (8, 12, 12, 4, 6, C, -1, ""), (3, 20, 11, 3, 4, C, 0, "r"),
+                  (19, 21, 8, 2, 3, B, 0, "")),
+              2: ((3, 1, 11, 4, 4, C, 1, "r"), (1, 8, 7, 2, 2, B, 0, ""), (8, 9, 7, 2, 2, C, 0, "")),
+              3: ((2, 3, 7, 2, 2, B, 1, ""), (5, 5, 10, 3, 4, C, 0, "l"), (1, 10, 6, 2, 1, C, 0, ""))}[k]:
+        lump(a, *q)
+    full = {(x, y) for y in range(n) for x in range(n) if solid(a.px[y][x])}
+    shade(a, {(x + 2, y + 1) for x, y in full if y > n // 2})
     return a.image()
 
 
