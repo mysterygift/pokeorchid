@@ -74,6 +74,14 @@ Std_MsgboxRotom:
 	waitbuttonpress
 	return
 
+@ Orchid: MSGBOX_YESNO with the cursor on NO, so that nobody pays for something by tapping A
+Std_MsgboxNoFirst:
+	message NULL
+	waitmessage
+	callnative ScriptMenu_YesNoNoFirst
+	waitstate
+	return
+
 EventScript_UnusedReturn:
 	return
 

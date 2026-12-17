@@ -487,6 +487,29 @@ static void SetIcon(u32 place, u32 icon, s32 x, s32 y)
     }
 }
 
+// For other screens (src/farm_shop.c): one good's picture, with nothing loaded beforehand. It has the tag to itself
+u32 Allotment_CreateGoodIcon(u32 good, u16 tag, s16 x, s16 y)
+{
+    const u32 size = 16 * TILE_SIZE_4BPP, sheetId = sIcons[good].sheet;
+    struct SpriteSheet sheet = {sSheets[sheetId].gfx + size * sIcons[good].frame, size, tag};
+    struct SpritePalette palette = {sSheets[sheetId].pal, tag};
+    struct SpriteTemplate template =
+    {
+        .tileTag = tag, .paletteTag = tag, .oam = &sOam_Icon,
+        .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+    };
+
+    LoadSpriteSheet(&sheet);
+    LoadSpritePalette(&palette);
+    return CreateSprite(&template, x, y, 0);
+}
+
+// What's said about a good, up to 189 wide
+const u8 *Allotment_GetGoodLine(u32 good)
+{
+    return sAbout[good].line;
+}
+
 static void HideIcons(u32 from, u32 count)
 {
     u32 i;

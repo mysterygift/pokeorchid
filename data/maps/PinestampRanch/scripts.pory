@@ -224,6 +224,15 @@ script(local) PinestampRanch_EventScript_OfferPaddock {
             setvar(VAR_RESULT, FALSE)
             return
         }
+        msgbox(format("¥20,000, then, all in one go. Shall we?"), MSGBOX_NO_FIRST)
+    } else {
+        msgbox(format("¥1,100 each market day, twenty times over, then. Shall we?"), MSGBOX_NO_FIRST)
+    }
+    if (var(VAR_RESULT) == NO) {
+        hidemoneybox
+        msgbox(format("No rush. I'll get on with the barn. Bring some Pokémon to look at next time, will you?"))
+        setvar(VAR_RESULT, FALSE)
+        return
     }
     hidemoneybox
     msgbox(format("Then let's get some posts in the ground! Mind your feet."))
@@ -648,7 +657,7 @@ script PinestampRanch_EventScript_Hand {
 
 script(local) PinestampRanch_EventScript_BuyHatchery {
     showmoneybox(17, 0)
-    msgbox(format("A hatchery? There's a spot west of the barn, by the trees. With a shed of its own, we could look after two pairs at once.\pIt comes to ¥12,000. Shall I start?"), MSGBOX_YESNO)
+    msgbox(format("A hatchery? There's a spot west of the barn, by the trees. With a shed of its own, we could look after two pairs at once.\pIt comes to ¥12,000. Shall I start?"), MSGBOX_NO_FIRST)
     if (var(VAR_RESULT) == NO) {
         hidemoneybox
         msgbox(format("Fair enough. One pair's plenty to be going on with."))
@@ -818,35 +827,20 @@ script(local) PinestampRanch_EventScript_TakeEgg {
     return
 }
 
+// Like the farm's shops, on the Mart's screen (src/farm_shop.c)
 script(local) PinestampRanch_EventScript_BuyFeed {
-    showmoneybox(17, 0) // before the numbers, as it uses STR_VAR_1 too
-    callnative(Ranch_GetFeed)
-    message(format("There's {STR_VAR_1} in the bin. How much more would you like?"))
-    waitmessage
-    callnative(Ranch_PushFeedAmounts)
-    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
-        hidemoneybox
-        msgbox(format("It's cheaper to grow it, anyway!"))
-        return
-    }
-    callnative(Ranch_BuyFeedHere)
-    if (var(VAR_RESULT) == RANCH_BUY_NO_MONEY) {
-        hidemoneybox
-        msgbox(format("You're a bit short for that much, I'm afraid."))
-        return
-    }
-    updatemoneybox
-    playse(SE_SHOP)
-    msgbox(format("Straight in the bin with it! They'll be pleased."))
-    hidemoneybox
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(FarmShop_OpenFeed)
+    waitstate
+    msgbox(format("Right, then. Back to work!"))
     return
 }
 
 script(local) PinestampRanch_EventScript_Loan {
     showmoneybox(17, 0)
     callnative(Ranch_GetLoan)
-    msgbox(format("Payments left: {STR_VAR_1}. One goes out of the ranch's account each market day.\pPay the rest off now, for ¥{STR_VAR_2} from your purse?"), MSGBOX_YESNO)
+    msgbox(format("Payments left: {STR_VAR_1}. One goes out of the ranch's account each market day.\pPay the rest off now, for ¥{STR_VAR_2} from your purse?"), MSGBOX_NO_FIRST)
     if (var(VAR_RESULT) == YES) {
         callnative(Ranch_PayLoanHere)
         if (var(VAR_RESULT) == RANCH_BUY_DONE) {

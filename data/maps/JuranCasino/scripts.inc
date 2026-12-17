@@ -157,14 +157,12 @@ JuranCasino_EventScript_KitchenBuyer::
 	compare VAR_RESULT, 0
 	goto_if_eq JuranCasino_EventScript_KitchenBuyer_2
 # 113 "data/maps/JuranCasino/scripts.pory"
-	message JuranCasino_EventScript_KitchenBuyer_Text_1
+	msgbox JuranCasino_EventScript_KitchenBuyer_Text_1
 # 114 "data/maps/JuranCasino/scripts.pory"
-	waitmessage
-# 115 "data/maps/JuranCasino/scripts.pory"
 	call PinestampAllotments_EventScript_SellGoods
-# 116 "data/maps/JuranCasino/scripts.pory"
+# 115 "data/maps/JuranCasino/scripts.pory"
 	msgbox JuranCasino_EventScript_KitchenBuyer_Text_2
-# 117 "data/maps/JuranCasino/scripts.pory"
+# 116 "data/maps/JuranCasino/scripts.pory"
 	release
 	end
 
@@ -177,227 +175,227 @@ JuranCasino_EventScript_KitchenBuyer_2:
 
 
 JuranCasino_EventScript_CheckGame:
-# 124 "data/maps/JuranCasino/scripts.pory"
+# 123 "data/maps/JuranCasino/scripts.pory"
 	callnative JuranCasino_GetState
-# 125 "data/maps/JuranCasino/scripts.pory"
+# 124 "data/maps/JuranCasino/scripts.pory"
 	compare VAR_RESULT, JURAN_CASINO_REOPENED
 	goto_if_lt JuranCasino_EventScript_CheckGame_2
-# 134 "data/maps/JuranCasino/scripts.pory"
+# 133 "data/maps/JuranCasino/scripts.pory"
 	checkitem ITEM_COIN_CASE
-# 135 "data/maps/JuranCasino/scripts.pory"
+# 134 "data/maps/JuranCasino/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq JuranCasino_EventScript_CheckGame_5
 	return
 
 JuranCasino_EventScript_CheckGame_2:
-# 126 "data/maps/JuranCasino/scripts.pory"
+# 125 "data/maps/JuranCasino/scripts.pory"
 	compare VAR_RESULT, JURAN_CASINO_GONE
 	goto_if_ge JuranCasino_EventScript_CheckGame_8
-# 129 "data/maps/JuranCasino/scripts.pory"
+# 128 "data/maps/JuranCasino/scripts.pory"
 	msgbox JuranCasino_EventScript_CheckGame_Text_1
 JuranCasino_EventScript_CheckGame_7:
-# 131 "data/maps/JuranCasino/scripts.pory"
+# 130 "data/maps/JuranCasino/scripts.pory"
 	releaseall
 	end
 
 JuranCasino_EventScript_CheckGame_5:
-# 136 "data/maps/JuranCasino/scripts.pory"
+# 135 "data/maps/JuranCasino/scripts.pory"
 	msgbox JuranCasino_EventScript_CheckGame_Text_2
-# 137 "data/maps/JuranCasino/scripts.pory"
+# 136 "data/maps/JuranCasino/scripts.pory"
 	releaseall
 	end
 
 JuranCasino_EventScript_CheckGame_8:
-# 127 "data/maps/JuranCasino/scripts.pory"
+# 126 "data/maps/JuranCasino/scripts.pory"
 	msgbox JuranCasino_EventScript_CheckGame_Text_0
 	goto JuranCasino_EventScript_CheckGame_7
 
 
 JuranCasino_EventScript_PlaySlots:
-# 144 "data/maps/JuranCasino/scripts.pory"
+# 143 "data/maps/JuranCasino/scripts.pory"
 	copyvar VAR_0x8004, VAR_0x8009
-# 145 "data/maps/JuranCasino/scripts.pory"
+# 144 "data/maps/JuranCasino/scripts.pory"
 	specialvar VAR_RESULT, GetSlotMachineId
-# 146 "data/maps/JuranCasino/scripts.pory"
+# 145 "data/maps/JuranCasino/scripts.pory"
 	playslotmachine VAR_RESULT
-# 147 "data/maps/JuranCasino/scripts.pory"
+# 146 "data/maps/JuranCasino/scripts.pory"
 	releaseall
 	end
 
 
 JuranCasino_EventScript_Slots0::
-# 152 "data/maps/JuranCasino/scripts.pory"
+# 151 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 153 "data/maps/JuranCasino/scripts.pory"
+# 152 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 154 "data/maps/JuranCasino/scripts.pory"
+# 153 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 0
-# 155 "data/maps/JuranCasino/scripts.pory"
+# 154 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots1::
-# 159 "data/maps/JuranCasino/scripts.pory"
+# 158 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 160 "data/maps/JuranCasino/scripts.pory"
+# 159 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 161 "data/maps/JuranCasino/scripts.pory"
+# 160 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 1
-# 162 "data/maps/JuranCasino/scripts.pory"
+# 161 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots2::
-# 166 "data/maps/JuranCasino/scripts.pory"
+# 165 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 167 "data/maps/JuranCasino/scripts.pory"
+# 166 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 168 "data/maps/JuranCasino/scripts.pory"
+# 167 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 2
-# 169 "data/maps/JuranCasino/scripts.pory"
+# 168 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots3::
-# 173 "data/maps/JuranCasino/scripts.pory"
+# 172 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 174 "data/maps/JuranCasino/scripts.pory"
+# 173 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 175 "data/maps/JuranCasino/scripts.pory"
+# 174 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 3
-# 176 "data/maps/JuranCasino/scripts.pory"
+# 175 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots4::
-# 180 "data/maps/JuranCasino/scripts.pory"
+# 179 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 181 "data/maps/JuranCasino/scripts.pory"
+# 180 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 182 "data/maps/JuranCasino/scripts.pory"
+# 181 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 4
-# 183 "data/maps/JuranCasino/scripts.pory"
+# 182 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots5::
-# 187 "data/maps/JuranCasino/scripts.pory"
+# 186 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 188 "data/maps/JuranCasino/scripts.pory"
+# 187 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 189 "data/maps/JuranCasino/scripts.pory"
+# 188 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 5
-# 190 "data/maps/JuranCasino/scripts.pory"
+# 189 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots6::
-# 194 "data/maps/JuranCasino/scripts.pory"
+# 193 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 195 "data/maps/JuranCasino/scripts.pory"
+# 194 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 196 "data/maps/JuranCasino/scripts.pory"
+# 195 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 6
-# 197 "data/maps/JuranCasino/scripts.pory"
+# 196 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots7::
-# 201 "data/maps/JuranCasino/scripts.pory"
+# 200 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 202 "data/maps/JuranCasino/scripts.pory"
+# 201 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 203 "data/maps/JuranCasino/scripts.pory"
+# 202 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 7
-# 204 "data/maps/JuranCasino/scripts.pory"
+# 203 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots8::
-# 208 "data/maps/JuranCasino/scripts.pory"
+# 207 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 209 "data/maps/JuranCasino/scripts.pory"
+# 208 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 210 "data/maps/JuranCasino/scripts.pory"
+# 209 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 8
-# 211 "data/maps/JuranCasino/scripts.pory"
+# 210 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots9::
-# 215 "data/maps/JuranCasino/scripts.pory"
+# 214 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 216 "data/maps/JuranCasino/scripts.pory"
+# 215 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 217 "data/maps/JuranCasino/scripts.pory"
+# 216 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 9
-# 218 "data/maps/JuranCasino/scripts.pory"
+# 217 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots10::
-# 222 "data/maps/JuranCasino/scripts.pory"
+# 221 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 223 "data/maps/JuranCasino/scripts.pory"
+# 222 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 224 "data/maps/JuranCasino/scripts.pory"
+# 223 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 10
-# 225 "data/maps/JuranCasino/scripts.pory"
+# 224 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Slots11::
-# 229 "data/maps/JuranCasino/scripts.pory"
+# 228 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 230 "data/maps/JuranCasino/scripts.pory"
+# 229 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 231 "data/maps/JuranCasino/scripts.pory"
+# 230 "data/maps/JuranCasino/scripts.pory"
 	setvar VAR_0x8009, 11
-# 232 "data/maps/JuranCasino/scripts.pory"
+# 231 "data/maps/JuranCasino/scripts.pory"
 	goto JuranCasino_EventScript_PlaySlots
 	return
 
 
 JuranCasino_EventScript_Roulette::
-# 236 "data/maps/JuranCasino/scripts.pory"
+# 235 "data/maps/JuranCasino/scripts.pory"
 	lockall
-# 237 "data/maps/JuranCasino/scripts.pory"
+# 236 "data/maps/JuranCasino/scripts.pory"
 	call JuranCasino_EventScript_CheckGame
-# 238 "data/maps/JuranCasino/scripts.pory"
+# 237 "data/maps/JuranCasino/scripts.pory"
 	releaseall
-# 239 "data/maps/JuranCasino/scripts.pory"
+# 238 "data/maps/JuranCasino/scripts.pory"
 	goto Roulette_EventScript_Table1
 	return
 
 
 JuranCasino_EventScript_Poker::
-# 243 "data/maps/JuranCasino/scripts.pory"
+# 242 "data/maps/JuranCasino/scripts.pory"
 	msgbox JuranCasino_EventScript_Poker_Text_0, MSGBOX_SIGN
 	return
 
 
 JuranCasino_EventScript_FrontDoors::
-# 247 "data/maps/JuranCasino/scripts.pory"
+# 246 "data/maps/JuranCasino/scripts.pory"
 	callnative JuranCasino_GetState
-# 248 "data/maps/JuranCasino/scripts.pory"
+# 247 "data/maps/JuranCasino/scripts.pory"
 	compare VAR_RESULT, JURAN_CASINO_REOPENED
 	goto_if_lt JuranCasino_EventScript_FrontDoors_2
 JuranCasino_EventScript_FrontDoors_1:
 	end
 
 JuranCasino_EventScript_FrontDoors_2:
-# 249 "data/maps/JuranCasino/scripts.pory"
+# 248 "data/maps/JuranCasino/scripts.pory"
 	msgbox JuranCasino_EventScript_FrontDoors_Text_0, MSGBOX_SIGN
 	goto JuranCasino_EventScript_FrontDoors_1
 
@@ -490,29 +488,29 @@ JuranCasino_EventScript_KitchenBuyer_Text_1:
 	.string "brought?$"
 
 JuranCasino_EventScript_KitchenBuyer_Text_2:
-# 116 "data/maps/JuranCasino/scripts.pory"
+# 115 "data/maps/JuranCasino/scripts.pory"
 	.string "It'll be on somebody's plate tonight.$"
 
 JuranCasino_EventScript_CheckGame_Text_0:
-# 127 "data/maps/JuranCasino/scripts.pory"
+# 126 "data/maps/JuranCasino/scripts.pory"
 	.string "It's switched off. There's a police\n"
 	.string "notice stuck to it.$"
 
 JuranCasino_EventScript_CheckGame_Text_1:
-# 129 "data/maps/JuranCasino/scripts.pory"
+# 128 "data/maps/JuranCasino/scripts.pory"
 	.string "You'd only lose. Everybody here who\n"
 	.string "isn't on the payroll does.$"
 
 JuranCasino_EventScript_CheckGame_Text_2:
-# 136 "data/maps/JuranCasino/scripts.pory"
+# 135 "data/maps/JuranCasino/scripts.pory"
 	.string "You can't play without a Coin Case.$"
 
 JuranCasino_EventScript_Poker_Text_0:
-# 243 "data/maps/JuranCasino/scripts.pory"
+# 242 "data/maps/JuranCasino/scripts.pory"
 	.string "It's a private game.$"
 
 JuranCasino_EventScript_FrontDoors_Text_0:
-# 249 "data/maps/JuranCasino/scripts.pory"
+# 248 "data/maps/JuranCasino/scripts.pory"
 	.string "The front doors are bolted from the\n"
 	.string "inside. “Opening soon”, says the sign.\l"
 	.string "It's been saying it for years.$"

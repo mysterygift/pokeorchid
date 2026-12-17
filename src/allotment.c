@@ -737,7 +737,7 @@ static u32 GetSoldToday(u32 good, u32 buyer)
 }
 
 // How many more of a good a buyer will take. Only the tycoon, the hotel's kitchen and the cargo hall ever say no
-static u32 GetRoomFor(u32 good, u32 buyer)
+u32 Allotment_GetRoomFor(u32 good, u32 buyer)
 {
     if (buyer == ALLOTMENT_BUYER_KITCHEN) // whatever it is, and only what somebody could eat
     {
@@ -757,14 +757,14 @@ static u32 GetRoomFor(u32 good, u32 buyer)
 static bool32 IsBoughtBy(u32 good, u32 buyer)
 {
     if (buyer == ALLOTMENT_BUYER_TYCOON || buyer == ALLOTMENT_BUYER_KITCHEN || buyer == ALLOTMENT_BUYER_CARGO)
-        return GetRoomFor(good, buyer) != 0;
+        return Allotment_GetRoomFor(good, buyer) != 0;
     return buyer == ALLOTMENT_BUYER_MERCHANT || (sGoods[good].buyers >> buyer) & 1;
 }
 
 // What the player has in the store that this buyer would take today
-static u32 CountSellable(u32 good, u32 buyer)
+u32 Allotment_CountSellable(u32 good, u32 buyer)
 {
-    return IsBoughtBy(good, buyer) ? min(gSaveBlock3Ptr->allotment.goods[good], GetRoomFor(good, buyer)) : 0;
+    return IsBoughtBy(good, buyer) ? min(gSaveBlock3Ptr->allotment.goods[good], Allotment_GetRoomFor(good, buyer)) : 0;
 }
 
 // ALLOTMENT_STALL_COUNT for a buyer the player can't go into business with
@@ -847,7 +847,7 @@ u32 Allotment_Sell(u32 good, u32 buyer, u32 count)
     struct Allotment *farm = &gSaveBlock3Ptr->allotment;
     u32 day = GetToday(), price;
 
-    count = min(count, CountSellable(good, buyer));
+    count = min(count, Allotment_CountSellable(good, buyer));
     if (count == 0)
         return 0;
     price = Allotment_GetSalePrice(good, buyer, count);
@@ -910,7 +910,7 @@ u32 Allotment_HandSells(u32 good, u32 day, u32 most, u32 keep)
 u32 Allotment_HandLoads(u32 good, u32 most, u32 keep)
 {
     u8 *goods = &gSaveBlock3Ptr->allotment.goods[good];
-    u32 count = *goods <= keep ? 0 : min(min(most, *goods - keep), GetRoomFor(good, ALLOTMENT_BUYER_CARGO));
+    u32 count = *goods <= keep ? 0 : min(min(most, *goods - keep), Allotment_GetRoomFor(good, ALLOTMENT_BUYER_CARGO));
 
     *goods -= count;
     RanchTown_LoadCargo(count);
@@ -2834,6 +2834,12 @@ void Allotment_PushUpgrades(void)
     }
 }
 
+// VAR_0x8004 = ALLOTMENT_UPGRADE_*. STR_VAR_2 = its price
+void Allotment_GetUpgradePrice(void)
+{
+    ConvertIntToDecimalStringN(gStringVar2, sUpgrades[gSpecialVar_0x8004].price, STR_CONV_MODE_LEFT_ALIGN, 5);
+}
+
 // VAR_0x8004 = ALLOTMENT_UPGRADE_*. VAR_RESULT = ALLOTMENT_BUY_DONE or ALLOTMENT_BUY_NO_MONEY. It's put up by
 // Allotment_BuildUpgrade, once the screen's dark
 void Allotment_PayForUpgrade(void)
@@ -3001,38 +3007,41 @@ void Allotment_GiveSpareSeeds(void)
     AddSeeds(ALLOTMENT_GOOD_PAK_CHOI, SPARE_SEEDS);
 }
 
-// VAR_0x8004 = who's selling
-static u32 GetPacketPrice(u32 crop)
+// `seller` is ALLOTMENT_BUYER_MERCHANT or ALLOTMENT_BUYER_GREENGROCER
+bool32 Allotment_IsSeedSold(u32 crop, u32 seller)
+{
+    return seller != ALLOTMENT_BUYER_MERCHANT || Allotment_HasPerk(sMerchantSells[crop]);
+}
+
+u32 Allotment_GetPacketPrice(u32 crop, u32 seller)
 {
     u32 price = sCrops[crop].seedPrice * SEED_PACK;
 
-    if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT && Allotment_HasPerk(ALLOTMENT_PERK_SEEDS_CHEAP))
+    if (seller == ALLOTMENT_BUYER_MERCHANT && Allotment_HasPerk(ALLOTMENT_PERK_SEEDS_CHEAP))
         return price * CHEAP_PERCENT / 100;
-    if (IsPartnerOf(gSpecialVar_0x8004))
+    if (IsPartnerOf(seller))
         return price * PARTNER_SEED_PERCENT / 100;
     return price;
 }
 
-// VAR_RESULT = the crop picked from Allotment_PushSeedShop. VAR_RESULT = ALLOTMENT_BUY_*
-void Allotment_BuySeeds(void)
+// How many more packets there's room for
+u32 Allotment_GetPacketRoom(u32 crop)
 {
-    u32 crop = gSpecialVar_Result;
-    u32 price = GetPacketPrice(crop);
+    return (SEED_LIMIT - min(gSaveBlock3Ptr->allotment.seeds[crop], SEED_LIMIT)) / SEED_PACK;
+}
 
-    if (gSaveBlock3Ptr->allotment.seeds[crop] + SEED_PACK > SEED_LIMIT)
-    {
-        gSpecialVar_Result = ALLOTMENT_BUY_NO_ROOM;
-    }
-    else if (!IsEnoughMoney(&gSaveBlock1Ptr->money, price))
-    {
-        gSpecialVar_Result = ALLOTMENT_BUY_NO_MONEY;
-    }
-    else
-    {
-        RemoveMoney(&gSaveBlock1Ptr->money, price);
-        AddSeeds(crop, SEED_PACK);
-        gSpecialVar_Result = ALLOTMENT_BUY_DONE;
-    }
+// ALLOTMENT_BUY_*
+u32 Allotment_BuySeeds(u32 crop, u32 seller, u32 packets)
+{
+    u32 price = Allotment_GetPacketPrice(crop, seller) * packets;
+
+    if (packets > Allotment_GetPacketRoom(crop))
+        return ALLOTMENT_BUY_NO_ROOM;
+    if (!IsEnoughMoney(&gSaveBlock1Ptr->money, price))
+        return ALLOTMENT_BUY_NO_MONEY;
+    RemoveMoney(&gSaveBlock1Ptr->money, price);
+    AddSeeds(crop, SEED_PACK * packets);
+    return ALLOTMENT_BUY_DONE;
 }
 
 // ---------------------------------------------------------------- scripts: menus
@@ -3070,23 +3079,6 @@ void Allotment_PushSeeds(void)
     PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
 }
 
-// The price of a pack. VAR_0x8004 = who's selling, ALLOTMENT_BUYER_MERCHANT or ALLOTMENT_BUYER_GREENGROCER
-void Allotment_PushSeedShop(void)
-{
-    u32 crop;
-
-    for (crop = 1; crop < ALLOTMENT_CROP_COUNT; crop++)
-    {
-        if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT && !Allotment_HasPerk(sMerchantSells[crop]))
-            continue;
-        StringCopy(gStringVar1, sGoods[crop].title);
-        ConvertIntToDecimalStringN(gStringVar2, GetPacketPrice(crop), STR_CONV_MODE_LEFT_ALIGN, 4);
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ¥{STR_VAR_2}"));
-        PushMenuItem(gStringVar4, crop);
-    }
-    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
-}
-
 // "1 h 30 min"
 void Allotment_FormatMinutes(u8 *dest, u32 minutes)
 {
@@ -3105,74 +3097,64 @@ void Allotment_FormatMinutes(u8 *dest, u32 minutes)
 }
 
 // ---------------------------------------------------------------- scripts: selling
-// VAR_0x8004 = ALLOTMENT_BUYER_* throughout, VAR_0x8005 = the good, or ALLOTMENT_SELL_EVERYTHING
+// The screen's in src/farm_shop.c
 
-static u32 GetPriceOfEverything(u32 buyer, u32 *kinds)
+u32 Allotment_GetPriceOfEverything(u32 buyer, u32 *kinds)
 {
     u32 good, total = 0;
 
     *kinds = 0;
     for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
     {
-        if (CountSellable(good, buyer) != 0)
+        if (Allotment_CountSellable(good, buyer) != 0)
         {
-            total += Allotment_GetSalePrice(good, buyer, CountSellable(good, buyer));
+            total += Allotment_GetSalePrice(good, buyer, Allotment_CountSellable(good, buyer));
             (*kinds)++;
         }
     }
     return total;
 }
 
-// VAR_RESULT = how many kinds of thing the player has that this buyer wants
+// VAR_0x8004 = ALLOTMENT_BUYER_*. VAR_RESULT = how many kinds of thing the player has that they want
 void Allotment_CountGoodsToSell(void)
 {
     u32 kinds;
 
     DoTimeBasedEvents();
-    GetPriceOfEverything(gSpecialVar_0x8004, &kinds);
+    Allotment_GetPriceOfEverything(gSpecialVar_0x8004, &kinds);
     gSpecialVar_Result = kinds;
 }
 
-void Allotment_PushGoodsToSell(void)
+// What came to Allotment_GetPriceOfEverything
+void Allotment_SellEverything(u32 buyer)
 {
-    u32 good, kinds, total = GetPriceOfEverything(gSpecialVar_0x8004, &kinds);
+    u32 good;
 
     for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
-    {
-        if (CountSellable(good, gSpecialVar_0x8004) == 0)
-            continue;
-        StringCopy(gStringVar1, sGoods[good].title);
-        ConvertIntToDecimalStringN(gStringVar2, CountSellable(good, gSpecialVar_0x8004), STR_CONV_MODE_LEFT_ALIGN, 2);
-        ConvertIntToDecimalStringN(gStringVar3, Allotment_GetSalePrice(good, gSpecialVar_0x8004, 1), STR_CONV_MODE_LEFT_ALIGN, 4);
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ×{STR_VAR_2} ¥{STR_VAR_3}"));
-        PushMenuItem(gStringVar4, good);
-    }
-    if (kinds > 1 && gSpecialVar_0x8004 != ALLOTMENT_BUYER_KITCHEN && gSpecialVar_0x8004 != ALLOTMENT_BUYER_CARGO) // they haven't room for everything
-    {
-        ConvertIntToDecimalStringN(gStringVar1, total, STR_CONV_MODE_LEFT_ALIGN, 6);
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Everything ¥{STR_VAR_1}"));
-        PushMenuItem(gStringVar4, ALLOTMENT_SELL_EVERYTHING);
-    }
-    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
+        Allotment_Sell(good, buyer, gSaveBlock3Ptr->allotment.goods[good]);
 }
 
-// VAR_RESULT = ALLOTMENT_MOOD_*, STR_VAR_2 = the good
-void Allotment_GetMood(void)
+// How many more of a good this buyer pays full price for today
+u32 Allotment_CountAtFullPrice(u32 good, u32 buyer)
 {
-    u32 good = gSpecialVar_0x8005, wanted, glut, day = GetToday();
+    u32 full = Allotment_GetFullPriceCount(buyer);
 
-    StringCopy(gStringVar2, sGoods[good].name);
-    Allotment_GetDemand(day, &wanted, &glut);
-    if (gSpecialVar_0x8004 == ALLOTMENT_BUYER_MERCHANT || gSpecialVar_0x8004 == ALLOTMENT_BUYER_TYCOON || gSpecialVar_0x8004 == ALLOTMENT_BUYER_KITCHEN || gSpecialVar_0x8004 == ALLOTMENT_BUYER_CARGO)
-        gSpecialVar_Result = ALLOTMENT_MOOD_NORMAL;
-    else if (GetSoldToday(good, gSpecialVar_0x8004) >= Allotment_GetFullPriceCount(gSpecialVar_0x8004))
-        gSpecialVar_Result = ALLOTMENT_MOOD_ENOUGH;
-    else if (good == wanted)
-        gSpecialVar_Result = ALLOTMENT_MOOD_WANTED;
-    else if (good == glut)
-        gSpecialVar_Result = ALLOTMENT_MOOD_GLUT;
-    else
-        gSpecialVar_Result = ALLOTMENT_MOOD_NORMAL;
+    return full - min(GetSoldToday(good, buyer), full);
+}
+
+// ALLOTMENT_MOOD_*
+u32 Allotment_GetMood(u32 good, u32 buyer)
+{
+    u32 wanted, glut;
+
+    if (buyer == ALLOTMENT_BUYER_MERCHANT || buyer == ALLOTMENT_BUYER_TYCOON || buyer == ALLOTMENT_BUYER_KITCHEN || buyer == ALLOTMENT_BUYER_CARGO)
+        return ALLOTMENT_MOOD_NORMAL;
+    if (Allotment_CountAtFullPrice(good, buyer) == 0)
+        return ALLOTMENT_MOOD_ENOUGH;
+    Allotment_GetDemand(GetToday(), &wanted, &glut);
+    if (good == wanted)
+        return ALLOTMENT_MOOD_WANTED;
+    return good == glut ? ALLOTMENT_MOOD_GLUT : ALLOTMENT_MOOD_NORMAL;
 }
 
 // ---------------------------------------------------------------- scripts: going into business
@@ -3214,43 +3196,6 @@ void Allotment_CollectCut(void)
     ConvertIntToDecimalStringN(gStringVar1, *takings, STR_CONV_MODE_LEFT_ALIGN, 5);
     AddMoney(&gSaveBlock1Ptr->money, *takings);
     *takings = 0;
-}
-
-static void PushAmount(const u8 *format, u32 count)
-{
-    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 2);
-    ConvertIntToDecimalStringN(gStringVar2, Allotment_GetSalePrice(gSpecialVar_0x8005, gSpecialVar_0x8004, count), STR_CONV_MODE_LEFT_ALIGN, 6);
-    StringExpandPlaceholders(gStringVar4, format);
-    PushMenuItem(gStringVar4, count);
-}
-
-void Allotment_PushAmounts(void)
-{
-    u32 have = CountSellable(gSpecialVar_0x8005, gSpecialVar_0x8004);
-
-    PushAmount(COMPOUND_STRING("One ¥{STR_VAR_2}"), 1);
-    if (have > 5)
-        PushAmount(COMPOUND_STRING("Five ¥{STR_VAR_2}"), 5);
-    if (have > 1)
-        PushAmount(COMPOUND_STRING("All {STR_VAR_1} ¥{STR_VAR_2}"), have);
-    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
-}
-
-// VAR_RESULT = how many. STR_VAR_2 = what they came to (updatemoneybox uses STR_VAR_1)
-void Allotment_SellGoods(void)
-{
-    u32 good, total = 0;
-
-    if (gSpecialVar_0x8005 == ALLOTMENT_SELL_EVERYTHING)
-    {
-        for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
-            total += Allotment_Sell(good, gSpecialVar_0x8004, gSaveBlock3Ptr->allotment.goods[good]);
-    }
-    else
-    {
-        total = Allotment_Sell(gSpecialVar_0x8005, gSpecialVar_0x8004, gSpecialVar_Result);
-    }
-    ConvertIntToDecimalStringN(gStringVar2, total, STR_CONV_MODE_LEFT_ALIGN, 6);
 }
 
 static const u8 *const sWeekdays[WEEKDAY_COUNT] =
@@ -4081,6 +4026,16 @@ u32 Allotment_FindFurniture(u32 decor)
     return i;
 }
 
+u32 Allotment_GetFurniturePrice(u32 i)
+{
+    return sFurniture[i].price;
+}
+
+u32 Allotment_GetDecor(u32 i)
+{
+    return sFurniture[i].decor;
+}
+
 // ALLOTMENT_BUY_*
 u32 Allotment_BuyDecor(u32 i)
 {
@@ -4106,29 +4061,6 @@ u32 Allotment_TakeFurniture(u32 resident, bool32 forOrder)
         return DECOR_NONE;
     gSaveBlock3Ptr->allotment.furnitureGiven |= bit;
     return decor;
-}
-
-// VAR_0x8004 = ALLOTMENT_SHOP_*
-void Allotment_PushFurniture(void)
-{
-    u32 i;
-
-    for (i = 0; i < ARRAY_COUNT(sFurniture); i++)
-    {
-        if (!Allotment_IsFurnitureSold(i, gSpecialVar_0x8004))
-            continue;
-        StringCopy(gStringVar1, gDecorations[sFurniture[i].decor].name);
-        ConvertIntToDecimalStringN(gStringVar2, sFurniture[i].price, STR_CONV_MODE_LEFT_ALIGN, 5);
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} ¥{STR_VAR_2}"));
-        PushMenuItem(gStringVar4, i);
-    }
-    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
-}
-
-// VAR_RESULT = which of them. VAR_RESULT = ALLOTMENT_BUY_*
-void Allotment_BuyFurniture(void)
-{
-    gSpecialVar_Result = Allotment_BuyDecor(gSpecialVar_Result);
 }
 
 static void GetFurniture(bool32 forOrder)

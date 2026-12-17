@@ -22,7 +22,7 @@ RanchShow_EventScript_Judge_1:
 	msgbox RanchShow_EventScript_Judge_Text_4
 RanchShow_EventScript_Judge_10:
 # 30 "data/scripts/ranch_shows.pory"
-	msgbox RanchShow_EventScript_Judge_Text_5, MSGBOX_YESNO
+	msgbox RanchShow_EventScript_Judge_Text_5, MSGBOX_NO_FIRST
 # 31 "data/scripts/ranch_shows.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq RanchShow_EventScript_Judge_15
