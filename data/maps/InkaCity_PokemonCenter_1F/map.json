@@ -40,6 +40,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Common_EventScript_OrchidCafe",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "InkaCity_PokemonCenter_1F_EventScript_Scientist",
+      "flag": "FLAG_TEMP_DESALINATION_HIDE_CROWD"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PORT_WORKER",
+      "x": 10,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "InkaCity_PokemonCenter_1F_EventScript_PlantWorker",
+      "flag": "FLAG_TEMP_DESALINATION_HIDE_CROWD"
     }
   ],
   "warp_events": [

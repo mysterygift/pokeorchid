@@ -1,0 +1,24 @@
+== turns 8 walks 18 states 562 trapped 0 cut-off 0 solved 8 solved-but-door-shut 0 capped 235
+start 22 from 11 door 1 has 113134 step 55261
+term 0 0 0 4 0 0 0 3 5 0 0 0 0 0 0 2 1
+wheels 6  0 3  1 3  2 2  3 2  4 1  5 2
+# walk to D2
+# walk to D1
+# walk to C1
+# walk to C2
+# walk to B2
+# TURN 1 -> water: the outfall
+# walk to C2
+# TURN 2 -> water: the outfall
+# TURN 3 -> water: the outfall
+# TURN 5 -> water: the outfall
+# walk to C1
+# walk to B1
+# walk to A1
+# walk to A2
+# walk to A3
+# TURN 4 -> water: stops at a cap
+# walk to B3
+# walk to C3
+# TURN 6 -> water: filters, then stops at a cap
+# walk to C2

@@ -1,0 +1,102 @@
+// Six valves, each with a blade that turns a quarter, so the water in the channels bends one way or the other. The board itself is in
+// src/desalination_plant.c. Sea water has to go through the filters and then to Boiler 1's grille, and you can only cross a dry channel
+mapscripts DesalinationPlant_ValveHall_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(ValveHall_Paint)
+    }
+}
+
+script DesalinationPlant_ValveHall_EventScript_Wheel {
+    lockall
+    callnative(ValveHall_IsBoilerFed)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("The water's going where it should. Better leave it alone."))
+        releaseall
+        end
+    }
+    msgbox(format("It's a red handwheel.\nTurn it?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    playse(SE_TRUCK_DOOR)
+    delay(14)
+    playse(SE_M_WHIRLPOOL)
+    callnative(ValveHall_Turn)
+    delay(24)
+    switch (var(VAR_RESULT)) {
+        case VALVE_HALL_SALT_TRAP:
+            call(DesalinationPlant_ValveHall_EventScript_CameraThere)
+            playse(SE_BANG)
+            delay(30)
+            msgbox(format("CLANG! The salt trap has snapped shut. That's sea water!"))
+            closemessage
+            call(DesalinationPlant_ValveHall_EventScript_CameraBack)
+        case VALVE_HALL_BOILER_FED:
+            call(DesalinationPlant_ValveHall_EventScript_CameraThere)
+            delay(20)
+            playse(SE_SLIDING_DOOR)
+            callnative(ValveHall_OpenShutter)
+            delay(50)
+            playse(SE_SUCCESS)
+            msgbox(format("Fresh water is pouring into Boiler 1. The shutter's open!"))
+            closemessage
+            call(DesalinationPlant_ValveHall_EventScript_CameraBack)
+    }
+    releaseall
+}
+
+script(local) DesalinationPlant_ValveHall_EventScript_CameraThere {
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, gValveHall_CameraThere)
+    waitmovement(0)
+    return
+}
+
+script(local) DesalinationPlant_ValveHall_EventScript_CameraBack {
+    applymovement(LOCALID_CAMERA, gValveHall_CameraBack)
+    waitmovement(0)
+    special(RemoveCameraObject)
+    return
+}
+
+script DesalinationPlant_ValveHall_EventScript_Board {
+    callnative(ValveHall_IsBoilerFed)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("BOILER 1: FILLING.\nBOILER 2: OUT OF SERVICE."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("BOILER 1: NO WATER.\nBOILER 2: OUT OF SERVICE."), MSGBOX_SIGN)
+    }
+}
+
+script DesalinationPlant_ValveHall_EventScript_Shutter {
+    callnative(ValveHall_IsBoilerFed)
+    if (var(VAR_RESULT) == TRUE) {
+        end
+    }
+    msgbox(format("A steel shutter. A sign says it only opens when Boiler 1 has water."), MSGBOX_SIGN)
+}
+
+script DesalinationPlant_ValveHall_EventScript_Scientist {
+    msgbox(format("Number 2? That's been shut since spring.\pFunny, though. The wall's warm."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_ValveHall_EventScript_Worker {
+    msgbox(format("They've turned every valve in the place! The sea comes in down there and goes straight back out again.\pThe red wheels turn the valves. When a channel's dry, you can cross it at the yellow steps. Don't try it with water in."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_ValveHall_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_GRUNT_DESALINATION_7, format("Hands off the wheels! Do you know how long it took to get them all wrong?"), format("Fine. Get them right, see if I care."))
+    msgbox(format("Sea to the filters, filters to the boiler. I didn't say that, and you didn't hear it."), MSGBOX_AUTOCLOSE)
+}
+
+script DesalinationPlant_ValveHall_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_GRUNT_DESALINATION_8, format("I've been stuck on this side since they moved the water. You can be stuck here too!"), format("I can't even run away. Look at it!"))
+    msgbox(format("I'm not jumping that. These are new boots."), MSGBOX_AUTOCLOSE)
+}
+
+script DesalinationPlant_ValveHall_EventScript_Grunt3 {
+    trainerbattle_single(TRAINER_GRUNT_DESALINATION_9, format("The Admins said nobody gets past me. They were very clear about it."), format("I'll say you were taller."))
+    msgbox(format("Courtney keeps laughing. Nothing's funny. It's just boilers!"), MSGBOX_AUTOCLOSE)
+}

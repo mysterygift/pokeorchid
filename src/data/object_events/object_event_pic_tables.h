@@ -1523,6 +1523,10 @@ static const struct SpriteFrameImage sPicTable_Frea[] = {
     overworld_ascending_frames(gObjectEventPic_Frea, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Courtney[] = {
+    overworld_ascending_frames(gObjectEventPic_Courtney, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_Hotelier[] = {
     overworld_ascending_frames(gObjectEventPic_Hotelier, 2, 4),
 };
@@ -1631,7 +1635,7 @@ static const struct SpriteFrameImage sPicTable_PokemonBreederF[] = {
     overworld_ascending_frames(gObjectEventPic_PokemonBreederF, 2, 4),
 };
 
-// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide, Tycoon Choi's ship). They used to sit inside
+// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide, Tycoon Choi's ship, the Sevii League). They used to sit inside
 // the IS_FRLG block, which left NULL graphics pointers and crashed on respawn ("Jumped to invalid address").
 static const struct SpriteFrameImage sPicTable_Chef[] = {
     overworld_ascending_frames(gObjectEventPic_Chef, 2, 4),
@@ -1707,6 +1711,34 @@ static const struct SpriteFrameImage sPicTable_WorkerM[] = {
 
 static const struct SpriteFrameImage sPicTable_WorkerF[] = {
     overworld_ascending_frames(gObjectEventPic_WorkerF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Celio[] = {
+    overworld_frame(gObjectEventPic_Celio, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Celio, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Celio, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Celio, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Celio, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Celio, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Celio, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Celio, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Celio, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_Lorelei[] = {
+    overworld_ascending_frames(gObjectEventPic_Lorelei, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Lance[] = {
+    overworld_frame(gObjectEventPic_Lance, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Lance, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Lance, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Lance, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Lance, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Lance, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Lance, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Lance, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Lance, 2, 4, 2),
 };
 
 #if IS_FRLG
@@ -2084,18 +2116,6 @@ static const struct SpriteFrameImage sPicTable_RocketM[] = {
     overworld_ascending_frames(gObjectEventPic_RocketM, 2, 4),
 };
 
-static const struct SpriteFrameImage sPicTable_Celio[] = {
-    overworld_frame(gObjectEventPic_Celio, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Celio, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Celio, 2, 4, 2),
-    overworld_frame(gObjectEventPic_Celio, 2, 4, 3),
-    overworld_frame(gObjectEventPic_Celio, 2, 4, 4),
-    overworld_frame(gObjectEventPic_Celio, 2, 4, 5),
-    overworld_frame(gObjectEventPic_Celio, 2, 4, 6),
-    overworld_frame(gObjectEventPic_Celio, 2, 4, 7),
-    overworld_frame(gObjectEventPic_Celio, 2, 4, 8),
-};
-
 static const struct SpriteFrameImage sPicTable_Agatha[] = {
     overworld_frame(gObjectEventPic_Agatha, 2, 4, 0),
     overworld_frame(gObjectEventPic_Agatha, 2, 4, 1),
@@ -2202,22 +2222,6 @@ static const struct SpriteFrameImage sPicTable_Bill[] = {
 
 static const struct SpriteFrameImage sPicTable_Daisy[] = {
     overworld_ascending_frames(gObjectEventPic_Daisy, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_Lorelei[] = {
-    overworld_ascending_frames(gObjectEventPic_Lorelei, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_Lance[] = {
-    overworld_frame(gObjectEventPic_Lance, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Lance, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Lance, 2, 4, 2),
-    overworld_frame(gObjectEventPic_Lance, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Lance, 2, 4, 0),
-    overworld_frame(gObjectEventPic_Lance, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Lance, 2, 4, 1),
-    overworld_frame(gObjectEventPic_Lance, 2, 4, 2),
-    overworld_frame(gObjectEventPic_Lance, 2, 4, 2),
 };
 
 static const struct SpriteFrameImage sPicTable_Blue[] = {

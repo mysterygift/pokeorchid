@@ -1,4 +1,5 @@
 #include "global.h"
+#include "desalination_plant.h"
 #include "palette.h"
 #include "util.h"
 #include "decompress.h"
@@ -928,7 +929,19 @@ void TimeMixPalettes(u32 palettes, u16 *src, u16 *dst, struct BlendSettings *ble
     u32 color0, coeff0, color1, coeff1;
     bool8 tint0, tint1;
     u32 defaultColor = DEFAULT_LIGHT_COLOR;
+    u32 glowing;
 
+    if (!palettes)
+        return;
+
+    // Orchid: the ones that light the room are copied as they are
+    glowing = (src == gPlttBufferUnfaded) ? BoilerHall_GetGlowingPalettes() & palettes : 0;
+    for (u32 i = 0; glowing >> i; i++)
+    {
+        if (glowing >> i & 1)
+            CpuFastCopy(&src[PLTT_ID(i)], &dst[PLTT_ID(i)], PLTT_SIZE_4BPP);
+    }
+    palettes &= ~glowing;
     if (!palettes)
         return;
 

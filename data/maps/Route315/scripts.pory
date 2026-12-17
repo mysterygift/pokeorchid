@@ -1,0 +1,188 @@
+// The road from Inka City to the Desalination Plant: shut off by Marlin Co.'s road works until the Power Plant is saved (docs/orchid/desalination_plant.md)
+mapscripts Route315_MapScripts {}
+
+script Route315_EventScript_Sign {
+    msgbox(format("Route 315\nWest: Inka City\pEast: Tosa Desalination Plant"), MSGBOX_SIGN)
+}
+
+script Route315_EventScript_PlantSign {
+    msgbox(format("Tosa Desalination Plant\nNorth, at the end of the road"), MSGBOX_SIGN)
+}
+
+script Route315_EventScript_Worker {
+    if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+        msgbox(format("Nineteen years I worked there. Every one of us got out. I keep telling myself that."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I've got a shift to start, and two people in blue bandanas say I can't.\pThey had my pass off me. My mates on the night shift never came home."), MSGBOX_NPC)
+    }
+}
+
+script Route315_EventScript_BoonKee {
+    trainerbattle_single(TRAINER_BOON_KEE, Route315_Text_BoonKeeIntro, Route315_Text_BoonKeeDefeat)
+    msgbox(Route315_Text_BoonKeePost, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_BoonKeeIntro {
+    format("Nothing's biting today. The sea's gone warm by the pipes.")
+}
+
+text Route315_Text_BoonKeeDefeat {
+    format("You, on the other hand, do bite.")
+}
+
+text Route315_Text_BoonKeePost {
+    format("The plant's pipes run all the way out there. Usually you can hear the pumps. Not today.")
+}
+
+script Route315_EventScript_Nisha {
+    trainerbattle_single(TRAINER_NISHA, Route315_Text_NishaIntro, Route315_Text_NishaDefeat)
+    msgbox(Route315_Text_NishaPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_NishaIntro {
+    format("I'm guarding the sandcastle! Nobody gets past!")
+}
+
+text Route315_Text_NishaDefeat {
+    format("The sandcastle fell down!")
+}
+
+text Route315_Text_NishaPost {
+    format("That's fine. I'll build a bigger one, with a moat.")
+}
+
+script Route315_EventScript_Darwisy {
+    trainerbattle_single(TRAINER_DARWISY, Route315_Text_DarwisyIntro, Route315_Text_DarwisyDefeat)
+    msgbox(Route315_Text_DarwisyPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_DarwisyIntro {
+    format("I'm attacking the sandcastle! You can be on my side if you beat me!")
+}
+
+text Route315_Text_DarwisyDefeat {
+    format("You're too strong to be on my side!")
+}
+
+text Route315_Text_DarwisyPost {
+    format("She always wins. She has the bucket.")
+}
+
+script Route315_EventScript_Rizwan {
+    trainerbattle_single(TRAINER_RIZWAN, Route315_Text_RizwanIntro, Route315_Text_RizwanDefeat)
+    msgbox(Route315_Text_RizwanPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_RizwanIntro {
+    format("Out here, nobody asks you to fix the printer!")
+}
+
+text Route315_Text_RizwanDefeat {
+    format("That's me sunk.")
+}
+
+text Route315_Text_RizwanPost {
+    format("I work in Inka, in the warehouses. Every lunchtime I swim out here and say nothing to anybody.")
+}
+
+script Route315_EventScript_Annelies {
+    trainerbattle_single(TRAINER_ANNELIES, Route315_Text_AnneliesIntro, Route315_Text_AnneliesDefeat)
+    msgbox(Route315_Text_AnneliesPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_AnneliesIntro {
+    format("Mind the pipes. The water tastes odd round there!")
+}
+
+text Route315_Text_AnneliesDefeat {
+    format("I've swallowed half the sea.")
+}
+
+text Route315_Text_AnneliesPost {
+    format("The plant takes in sea water and sends drinking water back. Half of Tosa is on it. Try doing without for a day.")
+}
+
+script Route315_EventScript_Jeroen {
+    trainerbattle_single(TRAINER_JEROEN, Route315_Text_JeroenIntro, Route315_Text_JeroenDefeat)
+    msgbox(Route315_Text_JeroenPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_JeroenIntro {
+    format("Off watch, on the beach, and still looking at the sea. Battle me, quick!")
+}
+
+text Route315_Text_JeroenDefeat {
+    format("That beat watching waves.")
+}
+
+text Route315_Text_JeroenPost {
+    format("No ship's docked at the plant for two days. They're usually in and out like the tide.")
+}
+
+script Route315_EventScript_Selvam {
+    trainerbattle_single(TRAINER_SELVAM, Route315_Text_SelvamIntro, Route315_Text_SelvamDefeat)
+    msgbox(Route315_Text_SelvamPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_SelvamIntro {
+    format("You found my clearing! That means a battle. My rule.")
+}
+
+text Route315_Text_SelvamDefeat {
+    format("And now it's your clearing.")
+}
+
+text Route315_Text_SelvamPost {
+    format("I camp here for the quiet. Last night there were trucks on the plant's road, with no lights on.")
+}
+
+script Route315_EventScript_ZiYang {
+    trainerbattle_single(TRAINER_ZI_YANG, Route315_Text_ZiYangIntro, Route315_Text_ZiYangDefeat)
+    msgbox(Route315_Text_ZiYangPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_ZiYangIntro {
+    format("I've been told not to go up that road. So I'm telling you!")
+}
+
+text Route315_Text_ZiYangDefeat {
+    format("All right. Go up it, then.")
+}
+
+text Route315_Text_ZiYangPost {
+    format("Two people in blue bandanas sent me back down here. They weren't nice about it.")
+}
+
+script Route315_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_GRUNT_ROUTE_315_1, Route315_Text_Grunt1Intro, Route315_Text_Grunt1Defeat)
+    msgbox(Route315_Text_Grunt1Post, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_Grunt1Intro {
+    format("Road's shut. Didn't you see the barriers?")
+}
+
+text Route315_Text_Grunt1Defeat {
+    format("Then who's minding the barriers?!")
+}
+
+text Route315_Text_Grunt1Post {
+    format("Nobody was meant to get this far. That was the whole point of digging up the street!")
+}
+
+script Route315_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_GRUNT_ROUTE_315_2, Route315_Text_Grunt2Intro, Route315_Text_Grunt2Defeat)
+    msgbox(Route315_Text_Grunt2Post, MSGBOX_AUTOCLOSE)
+}
+
+text Route315_Text_Grunt2Intro {
+    format("Plant's closed for maintenance. We're the maintenance.")
+}
+
+text Route315_Text_Grunt2Defeat {
+    format("We're not very good at maintenance.")
+}
+
+text Route315_Text_Grunt2Post {
+    format("Go on up, then. You'll see a lot of people who know what they're doing. I'm not one of them.")
+}

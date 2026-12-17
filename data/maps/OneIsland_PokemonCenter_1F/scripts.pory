@@ -6,7 +6,94 @@ mapscripts OneIsland_PokemonCenter_1F_MapScripts {
 }
 
 script OneIsland_PokemonCenter_1F_EventScript_NetTech {
-    msgbox(format("This is the POKéMON NET CENTER. The network machine in the back links the Sevii Islands with Tosa. It's still being tuned, though!"), MSGBOX_NPC)
+    msgbox(format("This is the Pokémon Net Center. That big machine links the Sevii Islands with the mainland, and with Tosa too. It's older than it looks, so we try not to lean on it!"), MSGBOX_NPC)
+}
+
+// Celio, the League's first Leader (docs/orchid/sevii.md, chapter 1). The player's name goes in the book beside the machine
+script OneIsland_PokemonCenter_1F_EventScript_Celio {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        call(OneIsland_PokemonCenter_1F_EventScript_CelioSigned)
+    } elif (flag(FLAG_SEVII_MET_CELIO)) {
+        msgbox(format("The book's on the stool, just left of the machine.\pTake your time. Sorry, I'm not hurrying you!"), MSGBOX_DEFAULT)
+    } else {
+        setflag(FLAG_SEVII_MET_CELIO)
+        msgbox(format("Hello! Sorry, one moment, I'm just… There. Sorry about that.\pI'm Celio. I look after the Net Center, and that's the…\pWait. I know your face. You're {PLAYER}!"), MSGBOX_DEFAULT)
+        playse(SE_PIN)
+        applymovement(LOCALID_ONE_ISLAND_CELIO, Common_Movement_ExclamationMark)
+        waitmovement(0)
+        msgbox(format("You're the Champion of Tosa! Your Hall of Fame record came through this very machine. I watched it arrive.\pIt took four seconds. Well, four point two.\pSorry, I should explain. The islands have started a League of their own. Eight Gyms, and eight Badges.\pVisitors used to see One Island, take a photo and sail home. Now they have a reason to see all the others.\pIt would mean a great deal to everyone here if you took part.\pIf you'd like to, just write your name in the book on that stool."), MSGBOX_DEFAULT)
+    }
+    applymovement(LOCALID_ONE_ISLAND_CELIO, Common_Movement_FaceUp)
+    waitmovement(0)
+    release
+    end
+}
+
+script OneIsland_PokemonCenter_1F_EventScript_CelioSigned {
+    msgbox(format("Your name's in the book, {PLAYER}, so it's official!\pThe Gyms aren't quite open yet. I'm still connecting them all, and I'd like to get it right. Sorry!\pPlease enjoy the islands while you wait. Kindle Road is lovely at this time of year."), MSGBOX_DEFAULT)
+    return
+}
+
+// Signing it starts the story. After that it counts the Badges
+script OneIsland_PokemonCenter_1F_EventScript_LeagueBook {
+    lockall
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        call(OneIsland_PokemonCenter_1F_EventScript_CountBadges)
+        if (var(VAR_0x8004) == 0) {
+            msgbox(format("It's the Sevii League's book.\p{PLAYER}'s name is there, with eight empty boxes beside it."), MSGBOX_DEFAULT)
+        } elif (var(VAR_0x8004) == 8) {
+            msgbox(format("It's the Sevii League's book.\pAll eight boxes beside {PLAYER}'s name have been stamped!"), MSGBOX_DEFAULT)
+        } else {
+            buffernumberstring(STR_VAR_1, VAR_0x8004)
+            msgbox(format("It's the Sevii League's book.\pBoxes stamped beside {PLAYER}'s name: {STR_VAR_1} of 8."), MSGBOX_DEFAULT)
+        }
+    } elif (flag(FLAG_SEVII_MET_CELIO)) {
+        msgbox(format("It's the Sevii League's book. The first page is still blank.\pWrite your name in it?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            delay(20)
+            playse(SE_PIN)
+            setflag(FLAG_SEVII_LEAGUE_SIGNED)
+            setvar(VAR_SEVII_STORY, SEVII_STORY_SIGNED)
+            playfanfare(MUS_OBTAIN_ITEM)
+            message(format("{PLAYER} signed the Sevii League's book!"))
+            waitfanfare
+            waitmessage
+            waitbuttonpress
+            closemessage
+            applymovement(LOCALID_ONE_ISLAND_CELIO, Common_Movement_FaceLeft)
+            waitmovement(0)
+            msgbox(format("The very first name! And such neat handwriting.\pSorry, I couldn't help looking."), MSGBOX_DEFAULT)
+            call(OneIsland_PokemonCenter_1F_EventScript_CelioSigned)
+            closemessage
+            applymovement(LOCALID_ONE_ISLAND_CELIO, Common_Movement_FaceUp)
+            waitmovement(0)
+        }
+    } else {
+        msgbox(format("A new book lies open on the stool. “Sevii League” is written at the top, and there's nothing below it.\pThe person at the machine might know more."), MSGBOX_DEFAULT)
+    }
+    releaseall
+    end
+}
+
+script OneIsland_PokemonCenter_1F_EventScript_CountBadges {
+    setvar(VAR_0x8004, 0)
+    if (flag(FLAG_SEVII_BADGE01_GET)) { addvar(VAR_0x8004, 1) }
+    if (flag(FLAG_SEVII_BADGE02_GET)) { addvar(VAR_0x8004, 1) }
+    if (flag(FLAG_SEVII_BADGE03_GET)) { addvar(VAR_0x8004, 1) }
+    if (flag(FLAG_SEVII_BADGE04_GET)) { addvar(VAR_0x8004, 1) }
+    if (flag(FLAG_SEVII_BADGE05_GET)) { addvar(VAR_0x8004, 1) }
+    if (flag(FLAG_SEVII_BADGE06_GET)) { addvar(VAR_0x8004, 1) }
+    if (flag(FLAG_SEVII_BADGE07_GET)) { addvar(VAR_0x8004, 1) }
+    if (flag(FLAG_SEVII_BADGE08_GET)) { addvar(VAR_0x8004, 1) }
+    return
+}
+
+// The Ruby came from Mt. Ember and the Sapphire from the Dotted Hole, years ago. It matters later
+script OneIsland_PokemonCenter_1F_EventScript_NetworkMachine {
+    msgbox(format("The network machine hums. Behind the glass, a Ruby and a Sapphire take turns to glow."), MSGBOX_SIGN)
 }
 
 raw `

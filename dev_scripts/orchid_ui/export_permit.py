@@ -22,6 +22,8 @@ All labels and values are text (BG1). Tier and gender are palette-only
 Writes (under the repo root):
   graphics/trainer_card/orchid/tiles.png    BG0 tiles + 4 grid tiles
   graphics/trainer_card/orchid/badges.png   BG3 tiles: badge k already shifted to spot k
+  graphics/trainer_card/orchid/badges_sevii.png  the same for Sevii's, numbered after Tosa's
+  graphics/trainer_card/orchid/socket.png   OBJ 16x16: the empty disc, while a row slides
   graphics/trainer_card/orchid/card.pal     11 BG palettes
   src/data/trainer_card_orchid.h            layout constants, tilemaps and patches
 
@@ -183,8 +185,9 @@ def export_bg0():
 
 
 # ---------------------------------------------------------------- BG3 badges
-def export_badges():
-    src = Image.open(G_("trainer_card", "badges.png"))
+def export_badges(name="badges.png", base=1):
+    """One region's eight badges. Their tiles are numbered from `base` (tile 0 is the blank one both share)."""
+    src = Image.open(G_("trainer_card", name))
     pal = [snap(tuple(src.getpalette()[k * 3:k * 3 + 3])) for k in range(16)]
     T = Tiler()
     out = []
@@ -202,12 +205,21 @@ def export_badges():
             for i in range(r[2]):
                 ccx, ccy = r[0] + i, r[1] + j
                 vals = tuple(px[ccx * 8 + x, ccy * 8 + y] for y in range(8) for x in range(8))
-                row.append(T.add(vals) if any(vals) else 0)
+                e = T.add(vals) if any(vals) else 0
+                row.append(e + base - 1 if e else 0)
             ent.append(row)
         out.append((r, ent))
-    assert len(T.tiles) <= PIC_BASE_BLOCK, "badge tiles run into the trainer pic window"
-    save_indexed(T.tiles, os.path.join(OUT, "badges.png"), pal)
+    assert base - 1 + len(T.tiles) <= PIC_BASE_BLOCK, "badge tiles run into the trainer pic window"
+    save_indexed(T.tiles, os.path.join(OUT, name), pal)
     return out, len(T.tiles)
+
+
+def export_socket():
+    """The empty disc as a sprite, for the sliding row: the same shape and palette index as on the card."""
+    im = Image.new("P", (16, 16), 0)
+    im.putpalette([c for rgb in pad16(C.card_palette("male", 0)) for c in rgb] + [0] * (768 - 48))
+    disc(Canvas(im), 8, 8, 7, PANEL_SHADE, None)
+    im.save(os.path.join(OUT, "socket.png"), transparency=0)
 
 
 def G_(*p):
@@ -246,7 +258,7 @@ def arr2(rows):
     return "{" + ", ".join("{" + ", ".join("0x%04X" % e for e in r) + "}" for r in rows) + "}"
 
 
-def write_header(bg, badges, n_badge_tiles, pics):
+def write_header(bg, badges, n_badge_tiles, sevii, n_sevii_tiles, pics):
     L = []
     A = L.append
     tx, ty = TEXT_WIN
@@ -260,6 +272,7 @@ def write_header(bg, badges, n_badge_tiles, pics):
     A("#define OCARD_PAL_CARD        0")
     A("#define OCARD_PAL_BADGES      1")
     A("#define OCARD_PAL_GRID        2")
+    A("#define OCARD_PAL_SEVII       3   // Sevii's badges")
     A("#define OCARD_PAL_PIC         8")
     A("#define OCARD_NUM_TIERS       5")
     A("#define OCARD_GRID_PAL_INDEX  10   // palette index of the grid inside card.pal")
@@ -269,6 +282,8 @@ def write_header(bg, badges, n_badge_tiles, pics):
     A("#define OCARD_GRID_TILE       %d" % bg["grid_base"])
     A("// BG3 tiles (badges.png): %d; the trainer pic window follows" % n_badge_tiles)
     A("#define OCARD_NUM_BADGE_TILES %d" % n_badge_tiles)
+    A("// then Sevii's (badges_sevii.png), %d of them. Both files start with a blank tile, and this one's is left out" % n_sevii_tiles)
+    A("#define OCARD_NUM_SEVII_TILES %d" % n_sevii_tiles)
     wx, wy, ww, wh = PIC_WIN
     A("#define OCARD_PIC_WIN_X       %d" % wx)
     A("#define OCARD_PIC_WIN_Y       %d" % wy)
@@ -310,6 +325,13 @@ def write_header(bg, badges, n_badge_tiles, pics):
     A("#define OCARD_PHRASE_GAP      %d   // second word starts at x + width(first) + gap" % P.PHRASE_GAP)
     A("static const u8 sOrchidCardPhraseY[2] = {%s};" % ", ".join(str(v - oy) for v in P.PHRASE_Y))
     A("")
+    A("// The row of badges. Once there's a Sevii Badge, Left and Right swap it for the other region's")
+    A("#define OCARD_BADGE_X         %d   // the first one, in screen pixels" % P.BADGE_X0)
+    A("#define OCARD_BADGE_Y         %d" % P.BADGE_Y)
+    A("#define OCARD_BADGE_PITCH     %d" % P.BADGE_P)
+    A("#define OCARD_CAPTION_X       %d   // centre of the caption under it, in window pixels" % (120 - ox))
+    A("#define OCARD_CAPTION_Y       %d" % (P.BADGE_Y + 16 - oy))
+    A("")
     A("// BG0 full maps (30x20), 0 stars, no badges")
     for name, tm in (("sOrchidCardFront", bg["front"]), ("sOrchidCardLinkFront", bg["link"]),
                      ("sOrchidCardBackMale", bg["back_m"]), ("sOrchidCardBackFemale", bg["back_f"])):
@@ -343,6 +365,13 @@ def write_header(bg, badges, n_badge_tiles, pics):
         full = [row + [0] * (3 - len(row)) for row in ent] + [[0, 0, 0]] * (3 - len(ent))
         A("    {%d, %d, %d, %d, %s}," % (r[0], r[1], r[2], r[3], arr2(full)))
     A("};")
+    A("// the same for Sevii's, palette OCARD_PAL_SEVII")
+    A("static const struct OrchidCardPatch sOrchidCardSeviiBadges[NUM_SEVII_BADGES] = {")
+    for r, ent in sevii:
+        assert r[2] <= 3 and r[3] <= 3
+        full = [row + [0] * (3 - len(row)) for row in ent] + [[0, 0, 0]] * (3 - len(ent))
+        A("    {%d, %d, %d, %d, %s}," % (r[0], r[1], r[2], r[3], arr2(full)))
+    A("};")
     A("")
     A("#endif // GUARD_DATA_TRAINER_CARD_ORCHID_H")
     with open(HEADER, "w") as f:
@@ -353,11 +382,13 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     bg = export_bg0()
     badges, nb = export_badges()
+    sevii, ns = export_badges("badges_sevii.png", nb)
+    export_socket()
     pics = pic_positions()
     export_pal()
-    write_header(bg, badges, nb, pics)
-    print("BG0: %d art tiles (+4 grid = %d); stars rect %s; badges %d tiles; pic offsets %s"
-          % (bg["n_art"], bg["n_tiles"], bg["pip_rect"], nb, pics))
+    write_header(bg, badges, nb, sevii, ns, pics)
+    print("BG0: %d art tiles (+4 grid = %d); stars rect %s; badges %d + %d tiles; pic offsets %s"
+          % (bg["n_art"], bg["n_tiles"], bg["pip_rect"], nb, ns, pics))
 
 
 if __name__ == "__main__":

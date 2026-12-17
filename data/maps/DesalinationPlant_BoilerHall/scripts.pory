@@ -1,0 +1,226 @@
+// Where it ends (docs/orchid/desalination_plant.md). The light, Boiler 2, the steam and the rubble are in src/desalination_plant.c
+mapscripts DesalinationPlant_BoilerHall_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_0x8004, BOILER_HALL_LOW)
+        callnative(BoilerHall_SetLight)
+        setflag(FLAG_TEMP_DESALINATION_HIDE_CROWD)
+        if (var(VAR_DESALINATION_STORY) < DESALINATION_IN_HALL) {
+            setflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_DESALINATION_STORY, DESALINATION_AT_GATE: DesalinationPlant_BoilerHall_EventScript_HaruCatchesUp
+    ]
+}
+
+script DesalinationPlant_BoilerHall_EventScript_HaruCatchesUp {
+    lockall
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 11) {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_up, walk_left, walk_up))
+    } else {
+        applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_up * 2))
+    }
+    waitmovement(0)
+    delay(20)
+    setobjectxyperm(LOCALID_BOILER_HALL_HARU, 11, 24)
+    clearflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
+    playse(SE_EXIT)
+    addobject(LOCALID_BOILER_HALL_HARU)
+    applymovement(LOCALID_BOILER_HALL_HARU, moves(walk_fast_up * 2, face_left))
+    waitmovement(0)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Haru: {PLAYER}! Everybody's out. I counted.\pHold still a moment. Your Pokémon look worn out."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    special(HealPlayerParty)
+    playfanfare(MUS_HEAL)
+    waitfanfare
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    applymovement(LOCALID_BOILER_HALL_HARU, moves(face_up, delay_16 * 2))
+    waitmovement(0)
+    msgbox(format("Haru: You've done it. There's water in Number 1. It's stone cold.\pSo why are Inka's lights still off?"))
+    closemessage
+    applymovement(LOCALID_BOILER_HALL_HARU, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Haru: There's somebody up there. Let's go and ask."))
+    setobjectxyperm(LOCALID_BOILER_HALL_HARU, 11, 22)
+    setvar(VAR_DESALINATION_STORY, DESALINATION_IN_HALL)
+    releaseall
+}
+
+script DesalinationPlant_BoilerHall_EventScript_Haru {
+    msgbox(format("Haru: Up the steps. I'm right behind you."), MSGBOX_NPC)
+}
+
+// The two of them go up together, from whichever square the player stepped on
+script DesalinationPlant_BoilerHall_EventScript_UpTheSteps9 {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_right, face_up))
+    waitmovement(0)
+    goto(DesalinationPlant_BoilerHall_EventScript_Confrontation)
+}
+
+script DesalinationPlant_BoilerHall_EventScript_UpTheSteps10 {
+    lockall
+    goto(DesalinationPlant_BoilerHall_EventScript_Confrontation)
+}
+
+script DesalinationPlant_BoilerHall_EventScript_UpTheSteps11 {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left, face_up))
+    waitmovement(0)
+    goto(DesalinationPlant_BoilerHall_EventScript_Confrontation)
+}
+
+script DesalinationPlant_BoilerHall_EventScript_UpTheSteps12 {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_left * 2, face_up))
+    waitmovement(0)
+    goto(DesalinationPlant_BoilerHall_EventScript_Confrontation)
+}
+
+script DesalinationPlant_BoilerHall_EventScript_Confrontation {
+    applymovement(LOCALID_BOILER_HALL_HARU, moves(walk_fast_up * 8))
+    waitmovement(0)
+    applymovement(LOCALID_BOILER_HALL_HARU, moves(walk_up * 6))
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_up * 6))
+    waitmovement(0)
+    delay(20)
+    playbgm(MUS_ENCOUNTER_AQUA, FALSE)
+    applymovement(LOCALID_BOILER_HALL_MATT, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Matt: So you're the one Shelly lost to.\pThank you for draining the outfall. I was wondering how we'd get out dry."))
+    closemessage
+    applymovement(LOCALID_BOILER_HALL_COURTNEY, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Courtney: They have done everything we needed. How thorough."))
+    closemessage
+    applymovement(LOCALID_BOILER_HALL_HARU, moves(walk_in_place_faster_up))
+    waitmovement(0)
+    msgbox(format("Haru: Two of them, two of us. Ready, {PLAYER}?"))
+    goto(DesalinationPlant_BoilerHall_EventScript_ChooseThree)
+}
+
+raw `
+DesalinationPlant_BoilerHall_EventScript_ChooseThree::
+	closemessage
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, DesalinationPlant_BoilerHall_EventScript_Battle
+	special LoadPlayerParty
+	msgbox DesalinationPlant_BoilerHall_Text_NoGoingBack, MSGBOX_DEFAULT
+	goto DesalinationPlant_BoilerHall_EventScript_ChooseThree
+
+DesalinationPlant_BoilerHall_EventScript_Battle::
+	multi_2_vs_2 TRAINER_MATT_DESALINATION, DesalinationPlant_BoilerHall_Text_MattDefeat, TRAINER_COURTNEY_DESALINATION, DesalinationPlant_BoilerHall_Text_CourtneyDefeat, PARTNER_HARU_DESALINATION
+	goto_if_eq VAR_RESULT, 1, DesalinationPlant_BoilerHall_EventScript_Won
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+	end
+`
+
+text DesalinationPlant_BoilerHall_Text_NoGoingBack {
+    format("Haru: We can't turn round now! Pick three, quick!")
+}
+
+text DesalinationPlant_BoilerHall_Text_MattDefeat {
+    format("Hm. Good.")
+}
+
+text DesalinationPlant_BoilerHall_Text_CourtneyDefeat {
+    format("Yes. That will do.")
+}
+
+script DesalinationPlant_BoilerHall_EventScript_Won {
+    msgbox(format("Matt: Archie will want to hear about you. I'll tell him some of it."))
+    closemessage
+    applymovement(LOCALID_BOILER_HALL_MATT, moves(walk_up * 4))
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_BOILER_HALL_MATT)
+    delay(30)
+    msgbox(format("Courtney: You cooled Number 1. Very good.\pDid nobody read you the board?"))
+    closemessage
+    applymovement(LOCALID_BOILER_HALL_COURTNEY, moves(face_right))
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_up * 4, walk_right * 3))
+    waitmovement(0)
+    msgbox(format("BOILER 1: FULL.\nBOILER 2: OUT OF SERVICE."))
+    closemessage
+    delay(20)
+    applymovement(LOCALID_CAMERA, moves(walk_right * 3, walk_down * 2))
+    waitmovement(0)
+    fadeoutbgm(1)
+    delay(70)
+    // the fire door blazes up, and it's the only lamp in the room from now on
+    playse(SE_M_FLAME_WHEEL2)
+    setvar(VAR_0x8004, BOILER_HALL_RED)
+    callnative(BoilerHall_SetLight)
+    playbgm(MUS_WEATHER_GROUDON, FALSE)
+    delay(70)
+    call(DesalinationPlant_BoilerHall_EventScript_Shake)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_left * 6, walk_fast_down * 2))
+    waitmovement(0)
+    special(RemoveCameraObject)
+    applymovement(LOCALID_BOILER_HALL_COURTNEY, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Courtney: Number 2 has been lit since noon. The valve is welded. The gauge is in my pocket.\pWe're too late. All of us."))
+    closemessage
+    applymovement(LOCALID_BOILER_HALL_COURTNEY, moves(walk_up * 4))
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_BOILER_HALL_COURTNEY)
+    callnative(BoilerHall_StartSteam)
+    call(DesalinationPlant_BoilerHall_EventScript_Shake)
+    applymovement(LOCALID_BOILER_HALL_HARU, moves(walk_in_place_faster_right, walk_in_place_faster_left, walk_in_place_faster_up))
+    waitmovement(0)
+    playse(SE_M_ROCK_THROW)
+    callnative(BoilerHall_DropRubble)
+    call(DesalinationPlant_BoilerHall_EventScript_Shake)
+    call(DesalinationPlant_BoilerHall_EventScript_Shake)
+    applymovement(LOCALID_BOILER_HALL_HARU, moves(face_left))
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Haru: {PLAYER}, hold on to me!"))
+    closemessage
+    playse(SE_BALL_OPEN)
+    addobject(LOCALID_BOILER_HALL_XATU)
+    playmoncry(SPECIES_XATU, CRY_MODE_NORMAL)
+    delay(40)
+    msgbox(format("Haru: Xatu, Teleport!"))
+    closemessage
+    fadeoutbgm(0)
+    playse(SE_M_TELEPORT)
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 2)
+    setvar(VAR_0x8006, 60)
+    setvar(VAR_0x8007, 3)
+    special(ShakeCamera)
+    fadescreenspeed(FADE_TO_WHITE, 4)
+    waitstate
+    playse(SE_M_EXPLOSION)
+    delay(40)
+    playse(SE_M_SELF_DESTRUCT)
+    delay(60)
+    playse(SE_M_EXPLOSION)
+    delay(120)
+    setflag(FLAG_DESALINATION_PLANT_DESTROYED)
+    setvar(VAR_DESALINATION_STORY, DESALINATION_GONE)
+    callnative(BoilerHall_LeaveInWhite)
+    waitstate
+    end
+}
+
+script(local) DesalinationPlant_BoilerHall_EventScript_Shake {
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 2)
+    setvar(VAR_0x8006, 14)
+    setvar(VAR_0x8007, 4)
+    special(ShakeCamera)
+    waitstate
+    return
+}

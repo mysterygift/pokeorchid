@@ -4757,15 +4757,13 @@
     {
       "id": "LAYOUT_ONE_ISLAND_POKEMON_CENTER_1F",
       "name": "OneIsland_PokemonCenter_1F_Layout",
-      "width": 19,
-      "height": 11,
-      "primary_tileset": "gTileset_BuildingFrlg",
-      "secondary_tileset": "gTileset_PokemonCenterFrlg",
-      "border_filepath": "data/layouts/OneIsland_PokemonCenter_1F_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/OneIsland_PokemonCenter_1F_Frlg/map.bin",
-      "border_height": 2,
-      "border_width": 2,
-      "layout_version": "frlg"
+      "width": 22,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_OrchidCentre",
+      "border_filepath": "data/layouts/OneIsland_PokemonCenter_1F/border.bin",
+      "blockdata_filepath": "data/layouts/OneIsland_PokemonCenter_1F/map.bin",
+      "layout_version": "emerald"
     },
     {
       "id": "LAYOUT_TWO_ISLAND_JOYFUL_GAME_CORNER",
@@ -8614,6 +8612,83 @@
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/QuietCove_SeaCave/border.bin",
       "blockdata_filepath": "data/layouts/QuietCove_SeaCave/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE315",
+      "name": "Route315_Layout",
+      "width": 76,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationPlant",
+      "border_filepath": "data/layouts/Route315/border.bin",
+      "blockdata_filepath": "data/layouts/Route315/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT",
+      "name": "DesalinationPlant_Layout",
+      "width": 46,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationPlant",
+      "border_filepath": "data/layouts/DesalinationPlant/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_RUIN",
+      "name": "DesalinationPlant_Ruin_Layout",
+      "width": 46,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationRuin",
+      "border_filepath": "data/layouts/DesalinationPlant_Ruin/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_Ruin/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INKA_CITY_COLD_STORE",
+      "name": "InkaCity_ColdStore_Layout",
+      "width": 22,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ColdStorage",
+      "border_filepath": "data/layouts/InkaCity_ColdStore/border.bin",
+      "blockdata_filepath": "data/layouts/InkaCity_ColdStore/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_FILTER_HALL",
+      "name": "DesalinationPlant_FilterHall_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationInside",
+      "border_filepath": "data/layouts/DesalinationPlant_FilterHall/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_FilterHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_VALVE_HALL",
+      "name": "DesalinationPlant_ValveHall_Layout",
+      "width": 37,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationInside",
+      "border_filepath": "data/layouts/DesalinationPlant_ValveHall/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_ValveHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_BOILER_HALL",
+      "name": "DesalinationPlant_BoilerHall_Layout",
+      "width": 22,
+      "height": 27,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationBoiler",
+      "border_filepath": "data/layouts/DesalinationPlant_BoilerHall/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_BoilerHall/map.bin",
       "layout_version": "emerald"
     }
   ]

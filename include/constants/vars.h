@@ -2,6 +2,7 @@
 #define GUARD_CONSTANTS_VARS_H
 
 #include "constants/vars_frlg.h"
+#include "constants/sevii.h" // the Sevii League's own: VAR_SEVII_*
 
 #define VARS_START 0x4000
 
@@ -117,9 +118,9 @@
 #define VAR_EVER_GRANDE_CITY_STATE                       0x405F // Unused Var
 #define VAR_SOUTHTOSARESERVE_STATE                               0x4060
 #define VAR_POWER_PLANT_STORY                            0x4061 // Orchid: how far the Power Plant half has got (docs/orchid/power_plant.md). 2 from the bang in Senoko (was VAR_ROUTE102_STATE)
-#define VAR_ROUTE103_STATE                               0x4062 // Unused Var
+#define VAR_DESALINATION_STORY                   0x4062 // Orchid: how far the Desalination Plant has got: DESALINATION_* in constants/desalination_plant.h (was VAR_ROUTE103_STATE)
 #define VAR_ROUTE104_STATE                               0x4063
-#define VAR_ROUTE105_STATE                               0x4064 // Unused Var
+#define VAR_DESALINATION_VALVES                  0x4064 // Orchid: its six valves, a bit each, as turned from where they were found (was VAR_ROUTE105_STATE)
 #define VAR_ROUTE106_STATE                               0x4065 // Unused Var
 #define VAR_ROUTE107_STATE                               0x4066 // Unused Var
 #define VAR_ROUTE108_STATE                               0x4067 // Unused Var

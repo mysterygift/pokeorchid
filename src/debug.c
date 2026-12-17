@@ -61,6 +61,7 @@
 #include "constants/battle_frontier.h"
 #include "constants/coins.h"
 #include "constants/decorations.h"
+#include "constants/desalination_plant.h"
 #include "constants/event_objects.h"
 #include "constants/expansion.h"
 #include "constants/flags.h"
@@ -109,6 +110,8 @@ enum FlagsVarsDebugMenu
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_GAME_CLEAR,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK,
+    DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_POWER_PLANT,
+    DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_DESALINATION,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE,
@@ -345,6 +348,8 @@ static void DebugAction_FlagsVars_ToggleBadgeFlags(u8 taskId);
 static void DebugAction_FlagsVars_ToggleGameClear(u8 taskId);
 static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId);
 static void DebugAction_FlagsVars_ToggleBattlePark(u8 taskId);
+static void DebugAction_FlagsVars_TogglePowerPlant(u8 taskId);
+static void DebugAction_FlagsVars_ToggleDesalination(u8 taskId);
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId);
 static void DebugAction_FlagsVars_EncounterOnOff(u8 taskId);
 static void DebugAction_FlagsVars_TrainerSeeOnOff(u8 taskId);
@@ -438,6 +443,9 @@ extern const u8 Debug_EventScript_TycoonContract[];
 extern const u8 Debug_EventScript_TycoonGrip[];
 extern const u8 Debug_EventScript_JuranCasino[];
 extern const u8 Debug_EventScript_ChoiTiksiNextStep[];
+extern const u8 Debug_EventScript_SeviiNextBadge[];
+extern const u8 Debug_EventScript_SeviiAllBadges[];
+extern const u8 Debug_EventScript_SeviiBook[];
 extern const u8 Debug_EventScript_RanchReset[];
 extern const u8 Debug_EventScript_RanchOpen[];
 extern const u8 Debug_EventScript_RanchFill[];
@@ -881,6 +889,15 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
 
 STATIC_ASSERT(ARRAY_COUNT(sDebugMenu_Actions_Scripts) - 1 <= DEBUG_MAX_MENU_ITEMS, DebugScriptsFitTheMenu);
 
+// Orchid: the Sevii League (docs/orchid/sevii.md). Every phase adds its own steps here
+static const struct DebugMenuOption sDebugMenu_Actions_Sevii[] =
+{
+    { COMPOUND_STRING("Badges: one more"),         DebugAction_ExecuteScript, Debug_EventScript_SeviiNextBadge },
+    { COMPOUND_STRING("Badges: all, or none"),     DebugAction_ExecuteScript, Debug_EventScript_SeviiAllBadges },
+    { COMPOUND_STRING("The League's book"),        DebugAction_ExecuteScript, Debug_EventScript_SeviiBook },
+    { NULL }
+};
+
 static const struct DebugMenuOption sDebugMenu_Actions_Trainers[] =
 {
     { COMPOUND_STRING("Choose trainer from map"), DebugAction_Selection_Init, &sTrainerFromMapSelection},
@@ -947,6 +964,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Flags[] =
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_GAME_CLEAR]    = { COMPOUND_STRING("Toggle {STR_VAR_1}Game clear"),      DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleGameClear },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS] = { COMPOUND_STRING("Toggle {STR_VAR_1}Frontier Pass"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleFrontierPass },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Battle Park"),     DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleBattlePark },
+    [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_POWER_PLANT]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Power Plant won"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_TogglePowerPlant },
+    [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_DESALINATION]  = { COMPOUND_STRING("Toggle {STR_VAR_1}Desal. Plant gone"), DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleDesalination },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Collision OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_CollisionOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Encounter OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_EncounterOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Trainer See OFF"), DebugAction_ToggleFlag, DebugAction_FlagsVars_TrainerSeeOnOff },
@@ -977,6 +996,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Main[] =
     { COMPOUND_STRING("Flags & Vars…"), DebugAction_OpenSubMenuFlagsVars, sDebugMenu_Actions_Flags, },
     { COMPOUND_STRING("Sound…"),        DebugAction_OpenSubMenu, sDebugMenu_Actions_Sound, },
     { COMPOUND_STRING("ROM Info…"),     DebugAction_OpenSubMenu, sDebugMenu_Actions_ROMInfo2, },
+    { COMPOUND_STRING("Sevii…"),        DebugAction_OpenSubMenu, sDebugMenu_Actions_Sevii, },
     { COMPOUND_STRING("Cancel"),        DebugAction_Cancel, },
     { NULL }
 };
@@ -1730,6 +1750,12 @@ static u32 Debug_CheckToggleFlags(u8 id)
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK:
         result = FlagGet(FLAG_TEAM_TORRENT_FINISHED);
+        break;
+    case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_POWER_PLANT:
+        result = FlagGet(FLAG_POWER_PLANT_SAVED);
+        break;
+    case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_DESALINATION:
+        result = FlagGet(FLAG_DESALINATION_PLANT_DESTROYED);
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION:
         result = OW_FLAG_NO_COLLISION ? FlagGet(OW_FLAG_NO_COLLISION) : DEBUG_OPTION_CANT_BE_TOGGLED;
@@ -3246,6 +3272,23 @@ static void DebugAction_FlagsVars_ToggleBattlePark(u8 taskId)
     else
         PlaySE(SE_PC_LOGIN);
     FlagToggle(FLAG_TEAM_TORRENT_FINISHED);
+}
+
+// Orchid: Inka City goes dark and the road east of it opens, as if Shelly had just been beaten. Leave the map and come back to see it
+static void DebugAction_FlagsVars_TogglePowerPlant(u8 taskId)
+{
+    PlaySE(FlagGet(FLAG_POWER_PLANT_SAVED) ? SE_PC_OFF : SE_PC_LOGIN);
+    FlagToggle(FLAG_POWER_PLANT_SAVED);
+}
+
+// Orchid: the Desalination Plant as a crater with its story over, or standing again with all of it still to do
+static void DebugAction_FlagsVars_ToggleDesalination(u8 taskId)
+{
+    PlaySE(FlagGet(FLAG_DESALINATION_PLANT_DESTROYED) ? SE_PC_OFF : SE_PC_LOGIN);
+    FlagToggle(FLAG_DESALINATION_PLANT_DESTROYED);
+    VarSet(VAR_DESALINATION_STORY, FlagGet(FLAG_DESALINATION_PLANT_DESTROYED) ? DESALINATION_OVER : DESALINATION_NOT_THERE);
+    VarSet(VAR_DESALINATION_VALVES, 0);
+    FlagClear(FLAG_INKA_CITY_LIGHTS_BACK);
 }
 
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId)
