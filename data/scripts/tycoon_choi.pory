@@ -1,0 +1,476 @@
+// Tycoon Choi, part one: the Twenty-Four Carrot (docs/orchid/tycoon_choi.md). VAR_CHOI_STORY is how far it's got.
+// The maps call in here: Telok Town (the crate of carrots), Tosa Port (the gangway, and the end) and the ship, which is the old S.S. Tidal
+
+// ---- 1. Telok Town: somebody's in the way ----
+
+// ON_TRANSITION. FLAG_TEMP_2 hides the sailor and the quiet girl. VAR_TEMP_3 = 1 if walking past them starts the scene
+script ChoiStory_EventScript_PlaceTelok {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_CHOI_STORY) == CHOI_STORY_NONE && flag(FLAG_SYS_GAME_CLEAR) && var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        setvar(VAR_TEMP_3, 1)
+    } else {
+        setflag(FLAG_TEMP_2)
+    }
+    return
+}
+
+// Walking past them, or speaking to either
+script ChoiStory_EventScript_Crate {
+    lockall
+    setvar(VAR_TEMP_3, 0)
+    msgbox(format("SAILOR: Out of the way, miss! These carrots won't carry themselves, and the boss is hungry."))
+    msgbox(format("The girl doesn't move. She doesn't say a word, either."))
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_TELOK_CHOI_SAILOR, moves(face_player, emote_exclamation_mark, delay_16 * 2))
+    waitmovement(0)
+    msgbox(format("SAILOR: And what are you staring at? …Hang on. I know that face. You're the one from the casino!\pThe boss has got your photograph up over the chart table. It's got holes in it, from the darts."))
+    msgbox(format("SAILOR: If I bring you back as well as the carrots, I'll get the whole weekend off!"))
+    trainerbattle_no_intro(TRAINER_CHOI_STORY_BAKRI, ChoiStory_Text_BakriDefeat)
+    setvar(VAR_CHOI_STORY, CHOI_STORY_CARROTS)
+    msgbox(format("SAILOR: Keep them! Every carrot in Telok, that's the order. It's been the same order every week for a month.\pI joined up to see the world, and all I've seen is greengrocers."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_TELOK_CHOI_SAILOR)
+    applymovement(LOCALID_TELOK_CHOI_GIRL, moves(face_player))
+    waitmovement(0)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("He's left the crate behind. There's a label on the lid.\p“CARROTS. To the Twenty-Four Carrot, at the jetty, Tosa Port. Leave them outside the cabin, and don't knock.”"))
+    msgbox(format("The girl hums a few notes. It isn't a tune you know. Then she puts the crate in your arms, and points towards the sea."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_TELOK_CHOI_GIRL)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("When you look up from the label, there's nobody there."))
+    releaseall
+    end
+}
+
+text ChoiStory_Text_BakriDefeat { format("There goes my weekend!") }
+
+// The boy who likes a quiet town, until the crate's been delivered. VAR_RESULT = whether there was anything to say
+script ChoiStory_EventScript_TelokHint {
+    if (var(VAR_CHOI_STORY) == CHOI_STORY_CARROTS) {
+        msgbox(format("Is that crate for the ship at Tosa Port? There's been a sailor here every week, buying up the carrots.\pWe're a peaceful town, but we'd like a carrot now and then."))
+        setvar(VAR_RESULT, TRUE)
+    } else {
+        setvar(VAR_RESULT, FALSE)
+    }
+    return
+}
+
+// ---- 2. Tosa Port: the gangway ----
+
+// ON_TRANSITION. FLAG_TEMP_3 hides the guard, FLAG_TEMP_4 the captain and FLAG_TEMP_5 the girl. FLAG_TEMP_6 hides Latias, until she's
+// wanted. VAR_TEMP_1 = 1 if the last scene's to start at once, off the ship. VAR_TEMP_2 = 1 if it's to start at the gangway, for anybody
+// who came back another way
+script ChoiStory_EventScript_PlaceTosaPort {
+    setflag(FLAG_TEMP_3)
+    setflag(FLAG_TEMP_4)
+    setflag(FLAG_TEMP_5)
+    setflag(FLAG_TEMP_6)
+    switch (var(VAR_CHOI_STORY)) {
+        case CHOI_STORY_CARROTS:
+        case CHOI_STORY_ABOARD:
+            clearflag(FLAG_TEMP_3)
+        case CHOI_STORY_CHART:
+            clearflag(FLAG_TEMP_4)
+            clearflag(FLAG_TEMP_5)
+            setvar(VAR_TEMP_2, 1)
+            getplayerxy(VAR_0x8004, VAR_0x8005)
+            if (var(VAR_0x8004) == 16 && var(VAR_0x8005) == 35) {
+                setvar(VAR_TEMP_1, 1)
+            }
+        case CHOI_STORY_EON:
+            clearflag(FLAG_TEMP_4)
+    }
+    return
+}
+
+script ChoiStory_EventScript_Guard {
+    lock
+    faceplayer
+    if (var(VAR_CHOI_STORY) == CHOI_STORY_CARROTS) {
+        msgbox(format("Nobody comes aboard the Twenty-Four Carrot. Those are the boss's orders, and the boss is in a mood."))
+        closemessage
+        playse(SE_PIN)
+        applymovement(VAR_LAST_TALKED, moves(emote_exclamation_mark, delay_16 * 2))
+        waitmovement(0)
+        msgbox(format("…Are those carrots? Why didn't you say so? We ran out at breakfast, and it's been dreadful in there!"))
+        msgbox(format("Take them down to the hold. It's round the passage and down the stairs at the far end. And whatever you do, don't ask about the cages.\p…I didn't say anything about cages."))
+        setvar(VAR_CHOI_STORY, CHOI_STORY_ABOARD)
+    } else {
+        msgbox(format("It's the one with the carrots! Are you going aboard?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == NO) {
+            msgbox(format("I don't blame you."))
+            release
+            end
+        }
+    }
+    closemessage
+    playse(SE_EXIT)
+    fadescreen(FADE_TO_BLACK)
+    warpsilent(MAP_SS_TIDAL_CORRIDOR, 2, 11)
+    waitstate
+    end
+}
+
+// ---- 3. The passage and the cabins ----
+
+// ON_TRANSITION. FLAG_TEMP_2 hides the First Mate once he's let the player by, and FLAG_TEMP_3 the other sailor once Choi's gone
+script ChoiStory_EventScript_PlacePassage {
+    if (defeated(TRAINER_CHOI_STORY_OSMAN)) {
+        setflag(FLAG_TEMP_2)
+    }
+    if (var(VAR_CHOI_STORY) >= CHOI_STORY_CHART) {
+        setflag(FLAG_TEMP_2)
+        setflag(FLAG_TEMP_3)
+    }
+    return
+}
+
+// ON_TRANSITION. FLAG_TEMP_2 hides the captain, the cook and the sailor. The Cleanup Brothers stay, so nobody misses them
+script ChoiStory_EventScript_PlaceCabins {
+    if (var(VAR_CHOI_STORY) >= CHOI_STORY_CHART) {
+        setflag(FLAG_TEMP_2)
+    }
+    return
+}
+
+// The foot of the gangway
+script ChoiStory_EventScript_GoAshore {
+    lockall
+    playse(SE_EXIT)
+    fadescreen(FADE_TO_BLACK)
+    warpsilent(MAP_TOSA_PORT, 16, 35)
+    waitstate
+    end
+}
+
+script ChoiStory_EventScript_Dinesh {
+    trainerbattle_single(TRAINER_CHOI_STORY_DINESH, ChoiStory_Text_DineshIntro, ChoiStory_Text_DineshDefeat)
+    msgbox(format("This was a decent ship once. We carried rice, and furniture, and somebody's grand piano.\pThen Tycoon Choi bought us, and we were carrying boxes that growled. Now it's carrots."), MSGBOX_AUTOCLOSE)
+}
+
+text ChoiStory_Text_DineshIntro { format("Deliveries go to the hold. You aren't even wearing a hat! Who let you aboard?") }
+text ChoiStory_Text_DineshDefeat { format("Man overboard!") }
+
+script ChoiStory_EventScript_Osman {
+    trainerbattle_single(TRAINER_CHOI_STORY_OSMAN, ChoiStory_Text_OsmanIntro, ChoiStory_Text_OsmanDefeat, ChoiStory_EventScript_OsmanDefeated)
+    goto(ChoiStory_EventScript_OsmanDefeated)
+}
+
+script(local) ChoiStory_EventScript_OsmanDefeated {
+    msgbox(format("Go on down, then. I've had enough of it. I told the captain I'd look after the ship, and look at us. We've got two cages in the hold and no captain.\pIt's the first cabin, if you want to know where we're going. And I never said so."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_CHOI_SHIP_MATE)
+    delay(20)
+    fadescreen(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+text ChoiStory_Text_OsmanIntro { format("I'm the First Mate, and these are the only stairs to the hold. The boss isn't seeing anybody until the carrots come.\p…I don't care if you've got the carrots. I know who you are.") }
+text ChoiStory_Text_OsmanDefeat { format("That's me sunk.") }
+
+script ChoiStory_EventScript_ShutInCaptain {
+    lock
+    faceplayer
+    msgbox(format("CAPTAIN: Who's there? If it's carrot soup again, you can take it away.\p…You aren't one of mine. I'm the captain. I was, at any rate. I owed some money, and Tycoon Choi bought the debt. The ship came with it."))
+    msgbox(format("CAPTAIN: We're sailing for an island that isn't on any chart but mine. I drew it when I was no older than you are.\pTwo Pokémon live there, a red one and a blue one. They've never done anybody any harm. Did you see the cages?"))
+    msgbox(format("CAPTAIN: I said I wouldn't steer, so I'm shut in here, and Choi has my chart. Get it back for me. Please."))
+    release
+    end
+}
+
+script ChoiStory_EventScript_ShipCook {
+    lock
+    faceplayer
+    msgbox(format("Carrot soup. Carrot pie. Carrot curry, with the carrots cut up to look like prawns.\pI trained for six years in Lumiose City! You look worn out. Have a lie-down on that bed, if you like. Nobody's using it."))
+    release
+    end
+}
+
+script ChoiStory_EventScript_ShipBed {
+    lockall
+    msgbox(format("It's a very clean bed. You could lie down, just for a moment."), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        call(Common_EventScript_OutOfCenterPartyHeal)
+    }
+    releaseall
+    end
+}
+
+script ChoiStory_EventScript_ShipSailor {
+    lock
+    faceplayer
+    msgbox(format("There's been a girl following us. I saw her on the quay at Telok, and I saw her again when we tied up here.\pNobody walks that fast. I looked the other way for one moment, and there was only something red, a long way up."))
+    release
+    end
+}
+
+script ChoiStory_EventScript_ShipBowls {
+    lockall
+    msgbox(format("There are eleven soup bowls on the table, and they've all been licked clean."))
+    releaseall
+    end
+}
+
+// Part two's clue. Nobody says where the pier is
+script ChoiStory_EventScript_ShipLetter {
+    lockall
+    msgbox(format("There's a letter beside the soup bowls.\p“The pier is yours whenever you want it. It's quiet, and nobody here asks any questions. Bring your own lunch. F.”"))
+    releaseall
+    end
+}
+
+script ChoiStory_EventScript_ShipAccounts {
+    lockall
+    msgbox(format("It's the ship's account book.\p“Fuel. Carrots. Rope. Carrots. Two cages, large. Carrots. Two blankets, the soft sort. Carrots.”"))
+    releaseall
+    end
+}
+
+script ChoiStory_EventScript_ShipWingull {
+    lock
+    faceplayer
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("Wingull: Pihyoh! It's found a carrot, and it isn't going to share."))
+    waitmoncry
+    release
+    end
+}
+
+script ChoiStory_EventScript_Phillip {
+    trainerbattle_single(TRAINER_PHILLIP, ChoiStory_Text_PhillipIntro, ChoiStory_Text_PhillipDefeat)
+    msgbox(format("We're the Cleanup Brothers! We came with the ship. Nobody's ever asked us whose side we're on.\pWe're on the side of a clean floor."), MSGBOX_AUTOCLOSE)
+}
+
+text ChoiStory_Text_PhillipIntro { format("There are carrot tops in the bilge. There are carrot tops in the beds! I need to take it out on somebody.") }
+text ChoiStory_Text_PhillipDefeat { format("Little brother, I lost!") }
+
+script ChoiStory_EventScript_Leonard {
+    trainerbattle_single(TRAINER_LEONARD, ChoiStory_Text_LeonardIntro, ChoiStory_Text_LeonardDefeat)
+    msgbox(format("I found a long red feather out on deck. It was warm! I put it in a jar, and in the morning the jar was empty."), MSGBOX_AUTOCLOSE)
+}
+
+text ChoiStory_Text_LeonardIntro { format("Mind where you're standing! I've only just mopped that. Now you've made me cross.") }
+text ChoiStory_Text_LeonardDefeat { format("Big brother, I lost!") }
+
+script ChoiStory_EventScript_ShipPorthole {
+    lockall
+    msgbox(format("There's a fine view of Tosa Port. Somebody has drawn a carrot in the steam on the glass."))
+    releaseall
+    end
+}
+
+script ChoiStory_EventScript_Cabin1 { msgbox(format("Cabin 1. The Captain."), MSGBOX_SIGN) }
+script ChoiStory_EventScript_Cabin2 { msgbox(format("Cabin 2. The Cook."), MSGBOX_SIGN) }
+script ChoiStory_EventScript_Cabin3 { msgbox(format("Cabin 3. The Crew."), MSGBOX_SIGN) }
+script ChoiStory_EventScript_Cabin4 { msgbox(format("Cabin 4. Tycoon Choi. Leave the carrots outside, and don't knock."), MSGBOX_SIGN) }
+
+// ---- 4. The hold ----
+
+// ON_TRANSITION. FLAG_TEMP_2 hides Choi and the porter. VAR_TEMP_1 = 1 if the scene's to start
+script ChoiStory_EventScript_PlaceHold {
+    if (var(VAR_CHOI_STORY) == CHOI_STORY_ABOARD) {
+        setvar(VAR_TEMP_1, 1)
+    } else {
+        setflag(FLAG_TEMP_2)
+    }
+    return
+}
+
+script ChoiStory_EventScript_HoldPorter {
+    lock
+    faceplayer
+    msgbox(format("There's no way round here. It's nets from the floor to the ceiling, and I'm not shifting them twice."))
+    release
+    end
+}
+
+script ChoiStory_EventScript_HoldCage {
+    lockall
+    msgbox(format("There's a cage inside, as big as a garden shed, with a soft blanket on the floor. It's empty.\pThere's a label on the door. “HERS.”"))
+    releaseall
+    end
+}
+
+script ChoiStory_EventScript_HoldCage2 {
+    lockall
+    msgbox(format("There's another empty cage in this one. “HIS.”"))
+    releaseall
+    end
+}
+
+script ChoiStory_EventScript_HoldCarrots {
+    lockall
+    msgbox(format("Carrots. You could feed every Rapidash in Tosa."))
+    releaseall
+    end
+}
+
+// From any of the three cells between the stacks
+script ChoiStory_EventScript_Hold {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    hidefollower
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) == 8) {
+        applymovement(LOCALID_PLAYER, moves(walk_down))
+        waitmovement(0)
+    } elif (var(VAR_0x8005) == 10) {
+        applymovement(LOCALID_PLAYER, moves(walk_up))
+        waitmovement(0)
+    }
+    applymovement(LOCALID_PLAYER, moves(walk_left, face_left))
+    waitmovement(0)
+    buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI)
+    msgbox(format("(Crunch.)\pTYCOON {STR_VAR_1}: Leave them outside the cabin, I said. And don't knock."))
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_CHOI_SHIP_CHOI, moves(face_right, emote_exclamation_mark, delay_16 * 2))
+    waitmovement(0)
+    msgbox(format("TYCOON {STR_VAR_1}: Ah. The farmer. (Crunch.) I ought to have known. You can always taste who grew it."))
+    msgbox(format("TYCOON {STR_VAR_1}: You've cost me a very good customer. Who do you think carried Team Torrent's Pokémon about for them?\pBoats don't ask what's in the boxes. I've always liked that about boats."))
+    msgbox(format("TYCOON {STR_VAR_1}: But I'm tired of carrying other people's things. There's an island that isn't on any chart, except for the one in my pocket.\pTwo Pokémon live there, a red one and a blue one, and nobody has ever owned either of them."))
+    msgbox(format("TYCOON {STR_VAR_1}: Do you know what people will pay for something nobody's ever owned? Nor do I. I can't wait to find out.\pWe sail on the tide. (Crunch.) You can swim home, or we can settle up now."))
+    trainerbattle_no_intro(TRAINER_TYCOON_CHOI, ChoiStory_Text_ChoiDefeat)
+    buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI)
+    msgbox(format("TYCOON {STR_VAR_1}: Keep the ship. I've had my money's worth out of it, and it smells of carrots.\pI wonder why that is."))
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("TYCOON {STR_VAR_1}: There's always another boat. Team Torrent left a good many behind, and they're going very cheap."))
+    } else {
+        msgbox(format("TYCOON {STR_VAR_1}: There's always another boat. Team Torrent has a good many, and at the rate you're going, they'll soon be very cheap."))
+    }
+    msgbox(format("TYCOON {STR_VAR_1}: And I know a quiet little pier, where nobody asks any questions. Goodbye, farmer. Do keep growing them."))
+    closemessage
+    applymovement(LOCALID_CHOI_SHIP_CHOI, moves(walk_fast_left * 4, walk_fast_down))
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_CHOI_SHIP_CHOI)
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_CHOI_SHIP_PORTER)
+    delay(30)
+    playse(SE_M_WHIRLPOOL)
+    waitse
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("There's a splash, and then the sound of an engine, getting further away."))
+    msgbox(format("Something's been dropped on the floor, next to a carrot top. It's a chart of the sea, drawn by hand. There's an island on it that isn't on any other."))
+    setvar(VAR_CHOI_STORY, CHOI_STORY_CHART)
+    setvar(VAR_0x8006, VOYAGE_DEST_EON)
+    callnative(Voyage_BufferCode)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("There's a word written beside it:\n“{STR_VAR_1}”."))
+    waitmessage
+    waitfanfare
+    waitbuttonpress
+    msgbox(format("The captain will want to see this. It's gone very quiet upstairs."))
+    releaseall
+    end
+}
+
+text ChoiStory_Text_ChoiDefeat { format("(Crunch.) …That one was bitter.") }
+
+// ---- 5. Tosa Port again: the quiet girl ----
+
+// The player's come down the gangway at (16,35), with the girl on the left and the captain on the right
+script ChoiStory_EventScript_Jetty {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    setvar(VAR_TEMP_2, 0)
+    hidefollower
+    delay(30)
+    applymovement(LOCALID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("CAPTAIN: The crew let me out and went to look for another job. She's my ship again!\pIs that my chart? I never thought I'd see it again. I drew it when I was a…"))
+    closemessage
+    applymovement(LOCALID_TOSA_PORT_CHOI_GIRL, moves(emote_heart))
+    waitmovement(0)
+    msgbox(format("Somebody's humming behind you."))
+    closemessage
+    applymovement(LOCALID_PLAYER, moves(face_left))
+    waitmovement(0)
+    msgbox(format("CAPTAIN: I know that tune! There's only one place I've ever heard it."))
+    closemessage
+    applymovement(LOCALID_TOSA_PORT_CHOI_GIRL, moves(walk_right))
+    waitmovement(0)
+    msgbox(format("The quiet girl takes the chart out of your hands, and looks at it for a long time. Then she gives it back to you, and smiles."))
+    closemessage
+    playse(SE_M_MORNING_SUN)
+    fadescreen(FADE_TO_WHITE)
+    removeobject(LOCALID_TOSA_PORT_CHOI_GIRL)
+    clearflag(FLAG_TEMP_6)
+    addobject(LOCALID_TOSA_PORT_LATIAS)
+    waitse
+    delay(20)
+    fadescreen(FADE_FROM_WHITE)
+    playmoncry(SPECIES_LATIAS, CRY_MODE_NORMAL)
+    waitmoncry
+    applymovement(LOCALID_TOSA_PORT_LATIAS, moves(delay_16 * 2, emote_heart, delay_16 * 3, walk_fast_left * 2, walk_fast_up, walk_fast_left * 2, face_left))
+    waitmovement(0)
+    playse(SE_M_FLY)
+    applymovement(LOCALID_TOSA_PORT_LATIAS, moves(walk_faster_left * 9))
+    waitmovement(0)
+    removeobject(LOCALID_TOSA_PORT_LATIAS)
+    delay(40)
+    applymovement(LOCALID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("CAPTAIN: …Well. She must have followed us all the way from home, to see what we were up to.\pThere are two of them. You'll only find the red one by day. The blue one comes out at night, and he isn't so friendly."))
+    if (flag(FLAG_VOYAGE_EON)) {
+        msgbox(format("CAPTAIN: You've already been there? Then you know what I'm talking about. I hope you wiped your feet."))
+    } else {
+        msgbox(format("CAPTAIN: I'm not going back. I nearly led Choi there, and I couldn't look them in the eye. But I think you've just been invited.\pFind the old sailor in Wavebreak Town. He won't say he knows the way until he hears the word on that chart."))
+    }
+    call(ChoiStory_EventScript_TheWord)
+    setvar(VAR_CHOI_STORY, CHOI_STORY_EON)
+    msgbox(format("CAPTAIN: I'll stay here until she's had a good scrub. If you forget that word, come and ask me."))
+    releaseall
+    end
+}
+
+// The password, out of src/voyages.c
+script(local) ChoiStory_EventScript_TheWord {
+    setvar(VAR_0x8006, VOYAGE_DEST_EON)
+    callnative(Voyage_BufferCode)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("The word on the chart is\n“{STR_VAR_1}”."))
+    waitmessage
+    waitfanfare
+    waitbuttonpress
+    closemessage
+    return
+}
+
+// On the jetty for good
+script ChoiStory_EventScript_Captain {
+    lock
+    faceplayer
+    if (var(VAR_CHOI_STORY) == CHOI_STORY_CHART) {
+        msgbox(format("CAPTAIN: You're back! Come and stand by the gangway, out of the wind, and tell me what happened."))
+        release
+        end
+    }
+    if (flag(FLAG_VOYAGE_EON)) {
+        msgbox(format("CAPTAIN: How are the pair of them? If you hear her humming, stop and listen. It's worth missing a tide for.\pWe've got the smell of carrots out of everything but the curtains."))
+    } else {
+        msgbox(format("CAPTAIN: Tell the old sailor in Wavebreak Town the word on that chart, and he'll take you to the island."))
+        call(ChoiStory_EventScript_TheWord)
+    }
+    release
+    end
+}
+
+script ChoiStory_EventScript_JettyGirl {
+    lock
+    faceplayer
+    msgbox(format("She's humming. She looks past you, at the gangway."))
+    release
+    end
+}

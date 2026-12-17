@@ -323,6 +323,60 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PakStory_EventScript_Eevee",
       "flag": "FLAG_TEMP_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 16,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChoiStory_EventScript_Guard",
+      "flag": "FLAG_TEMP_3"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CAPTAIN",
+      "x": 17,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChoiStory_EventScript_Captain",
+      "flag": "FLAG_TEMP_4"
+    },
+    {
+      "local_id": "LOCALID_TOSA_PORT_CHOI_GIRL",
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+      "x": 14,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChoiStory_EventScript_JettyGirl",
+      "flag": "FLAG_TEMP_5"
+    },
+    {
+      "local_id": "LOCALID_TOSA_PORT_LATIAS",
+      "graphics_id": "OBJ_EVENT_GFX_LATIAS",
+      "x": 14,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_TEMP_6"
     }
   ],
   "warp_events": [
@@ -403,6 +457,15 @@
       "var": "VAR_TOSA_PORT_STATE",
       "var_value": "1",
       "script": "TosaPort_PassAide"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 35,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "ChoiStory_EventScript_Jetty"
     }
   ],
   "bg_events": [

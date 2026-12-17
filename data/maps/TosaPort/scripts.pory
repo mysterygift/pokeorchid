@@ -2,7 +2,13 @@ raw `
 TosaPort_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, TosaPort_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, TosaPort_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, TosaPort_OnFrame
 	.byte 0
+
+@ The end of Tycoon Choi's story, part one
+TosaPort_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, ChoiStory_EventScript_Jetty
+	.2byte 0
 
 @ The player arrives with their Rotom Phone (PHONE on the start menu). It stays offline until
 @ Prof. Palm connects it in Palm Labs (FLAG_SYS_PHONE_ACTIVE); quest givers wait for that.
@@ -10,6 +16,7 @@ TosaPort_OnTransition:
 	setflag FLAG_VISITED_TOSA_PORT
 	setflag FLAG_SYS_ROTOM_PHONE_GET
 	call PakStory_EventScript_PlaceOwner
+	call ChoiStory_EventScript_PlaceTosaPort
 	end
 
 @ After object events exist; RunScriptImmediately — use only instant cmds (turnobject is OK).

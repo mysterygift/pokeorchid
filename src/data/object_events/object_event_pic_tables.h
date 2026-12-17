@@ -1588,7 +1588,7 @@ static const struct SpriteFrameImage sPicTable_PokemonBreederF[] = {
     overworld_ascending_frames(gObjectEventPic_PokemonBreederF, 2, 4),
 };
 
-// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide). They used to sit inside
+// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide, Tycoon Choi's ship). They used to sit inside
 // the IS_FRLG block, which left NULL graphics pointers and crashed on respawn ("Jumped to invalid address").
 static const struct SpriteFrameImage sPicTable_Chef[] = {
     overworld_ascending_frames(gObjectEventPic_Chef, 2, 4),
@@ -1652,6 +1652,10 @@ static const struct SpriteFrameImage sPicTable_MGDeliveryman[] = {
 
 static const struct SpriteFrameImage sPicTable_GymGuy[] = {
     overworld_ascending_frames(gObjectEventPic_GymGuy, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Captain[] = {
+    overworld_ascending_frames(gObjectEventPic_Captain, 2, 4),
 };
 
 #if IS_FRLG
@@ -1927,10 +1931,6 @@ static const struct SpriteFrameImage sPicTable_GentlemanFrlg[] = {
 
 static const struct SpriteFrameImage sPicTable_SailorFrlg[] = {
     overworld_ascending_frames(gObjectEventPic_SailorFrlg, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_Captain[] = {
-    overworld_ascending_frames(gObjectEventPic_Captain, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_Fisher[] = {

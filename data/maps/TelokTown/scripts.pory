@@ -8,6 +8,7 @@ TelokTown_OnTransition:
 	setflag FLAG_VISITED_TELOK_TOWN
 	call_if_ne VAR_TELOK_TOWN_STATE, 0, TelokTown_EventScript_HideAide
 	call_if_set FLAG_SYS_GAME_CLEAR, TelokTown_EventScript_ReadySternCall
+	call ChoiStory_EventScript_PlaceTelok
 	end
 
 @ A new Champion continues in Telok Town, so Captain Stern's call about Tiksi comes here (VAR_TIKSI_STORY).
@@ -63,6 +64,13 @@ script TelokTown_EventScript_HideSeekLady {
 }
 
 script TelokTown_EventScript_ProfessorGuy {
+	lock
+	faceplayer
+	call(ChoiStory_EventScript_TelokHint)
+	if (var(VAR_RESULT) == TRUE) {
+		release
+		end
+	}
 	msgbox(format("Other than researchers visiting the professor's lab, Telok Town is a peaceful place."), MSGBOX_NPC)
 	release
 	end

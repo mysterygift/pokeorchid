@@ -276,8 +276,8 @@
 #define TRAINER_JACKI_4                     252
 #define TRAINER_JACKI_5                     253
 #define TRAINER_WALTER_1                    254
-#define TRAINER_MICAH                       255
-#define TRAINER_THOMAS                      256
+#define TRAINER_CHOI_STORY_DINESH           255  // Orchid: Tycoon Choi, part one. the ship (was TRAINER_MICAH)
+#define TRAINER_CHOI_STORY_OSMAN            256  // Orchid: Tycoon Choi, part one. the ship, on the stairs to the hold (was TRAINER_THOMAS)
 #define TRAINER_WALTER_2                    257
 #define TRAINER_WALTER_3                    258
 #define TRAINER_WALTER_4                    259
@@ -315,7 +315,7 @@
 #define TRAINER_ANNA_AND_MEG_5              291
 #define TRAINER_ZHI_HAO                     292  // Corral Gym (was TRAINER_VICTOR)
 #define TRAINER_MIGUEL_1                    293
-#define TRAINER_COLTON                      294
+#define TRAINER_CHOI_STORY_BAKRI            294  // Orchid: Tycoon Choi, part one. Telok Town (was TRAINER_COLTON)
 #define TRAINER_MIGUEL_2                    295
 #define TRAINER_MIGUEL_3                    296
 #define TRAINER_MIGUEL_4                    297

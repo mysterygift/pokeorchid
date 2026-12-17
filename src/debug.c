@@ -444,6 +444,7 @@ extern const u8 Debug_EventScript_CarmineNextBatch[];
 extern const u8 Debug_EventScript_CarmineBringRoamer[];
 extern const u8 Debug_EventScript_CarminePecharunt[];
 extern const u8 Debug_EventScript_PakNextStep[];
+extern const u8 Debug_EventScript_ChoiNextStep[];
 extern const u8 Debug_EventScript_RanchHands[];
 extern const u8 Debug_EventScript_RanchMarket[];
 extern const u8 Debug_EventScript_GiveCut[];
@@ -854,6 +855,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Carmine: bring a roamer"),     DebugAction_ExecuteScript, Debug_EventScript_CarmineBringRoamer },
     { COMPOUND_STRING("Carmine: Pecharunt back"),     DebugAction_ExecuteScript, Debug_EventScript_CarminePecharunt },
     { COMPOUND_STRING("Pak: next step"),              DebugAction_ExecuteScript, Debug_EventScript_PakNextStep },
+    { COMPOUND_STRING("Choi: next step"),             DebugAction_ExecuteScript, Debug_EventScript_ChoiNextStep },
     { COMPOUND_STRING("Ranch: 3 hands, all built"),   DebugAction_ExecuteScript, Debug_EventScript_RanchHands },
     { COMPOUND_STRING("Ranch: a market on"),          DebugAction_ExecuteScript, Debug_EventScript_RanchMarket },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },

@@ -357,6 +357,24 @@ Debug_EventScript_PakSay:
 Debug_Text_PakNextStep:
 	.string "Pak's story is at step {STR_VAR_1}.$"
 
+@ Through CHOI_STORY_*, then none of it, with everybody ready for another battle
+Debug_EventScript_ChoiNextStep::
+	addvar VAR_CHOI_STORY, 1
+	goto_if_le VAR_CHOI_STORY, CHOI_STORY_EON, Debug_EventScript_ChoiSay
+	setvar VAR_CHOI_STORY, CHOI_STORY_NONE
+	cleartrainerflag TRAINER_CHOI_STORY_BAKRI
+	cleartrainerflag TRAINER_CHOI_STORY_DINESH
+	cleartrainerflag TRAINER_CHOI_STORY_OSMAN
+	cleartrainerflag TRAINER_TYCOON_CHOI
+Debug_EventScript_ChoiSay:
+	buffernumberstring STR_VAR_1, VAR_CHOI_STORY
+	msgbox Debug_Text_ChoiNextStep, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_ChoiNextStep:
+	.string "Choi's story is at step {STR_VAR_1}.$"
+
 @ Rice cut, met, then forgotten. Leave the map and come back
 Debug_EventScript_CarmineNextStep::
 	callnative Kitakami_DebugNextStep
