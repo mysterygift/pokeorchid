@@ -2614,3 +2614,15 @@ const struct Tileset gTileset_BoulderFloors =
     .metatileAttributes = gMetatileAttributes_BoulderFloors,
     .callback = NULL,
 };
+
+// Sevii: Lucy's Gym on Six Island: the Battle Pike's tiles in other colours (dev_scripts/sevii/silk_curtains.py)
+const struct Tileset gTileset_SilkCurtains =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SilkCurtains,
+    .palettes = gTilesetPalettes_SilkCurtains,
+    .metatiles = gMetatiles_SilkCurtains,
+    .metatileAttributes = gMetatileAttributes_SilkCurtains,
+    .callback = NULL,
+};

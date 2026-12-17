@@ -4502,26 +4502,22 @@
       "name": "SixIsland_OutcastIsland_Layout",
       "width": 24,
       "height": 80,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_SeviiIslands67",
-      "border_filepath": "data/layouts/SixIsland_OutcastIsland_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/SixIsland_OutcastIsland_Frlg/map.bin",
-      "border_height": 2,
-      "border_width": 2,
-      "layout_version": "frlg"
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiIslands",
+      "border_filepath": "data/layouts/SixIsland_OutcastIsland/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_OutcastIsland/map.bin",
+      "layout_version": "emerald"
     },
     {
       "id": "LAYOUT_SIX_ISLAND_GREEN_PATH",
       "name": "SixIsland_GreenPath_Layout",
       "width": 72,
       "height": 20,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_SeviiIslands67",
-      "border_filepath": "data/layouts/SixIsland_GreenPath_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/SixIsland_GreenPath_Frlg/map.bin",
-      "border_height": 2,
-      "border_width": 2,
-      "layout_version": "frlg"
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiIslands",
+      "border_filepath": "data/layouts/SixIsland_GreenPath/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_GreenPath/map.bin",
+      "layout_version": "emerald"
     },
     {
       "id": "LAYOUT_SIX_ISLAND_WATER_PATH",
@@ -5305,13 +5301,11 @@
       "name": "SixIsland_PatternBush_Layout",
       "width": 60,
       "height": 32,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_ViridianForest",
-      "border_filepath": "data/layouts/SixIsland_PatternBush_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/SixIsland_PatternBush_Frlg/map.bin",
-      "border_height": 2,
-      "border_width": 3,
-      "layout_version": "frlg"
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiIslands",
+      "border_filepath": "data/layouts/SixIsland_PatternBush/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_PatternBush/map.bin",
+      "layout_version": "emerald"
     },
     {
       "id": "LAYOUT_THREE_ISLAND_DUNSPARCE_TUNNEL",
@@ -5590,13 +5584,11 @@
       "name": "SixIsland_AlteringCave_Layout",
       "width": 32,
       "height": 24,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_RockTunnel",
-      "border_filepath": "data/layouts/SixIsland_AlteringCave_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/SixIsland_AlteringCave_Frlg/map.bin",
-      "border_height": 2,
-      "border_width": 2,
-      "layout_version": "frlg"
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/SixIsland_AlteringCave/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_AlteringCave/map.bin",
+      "layout_version": "emerald"
     },
     {
       "id": "LAYOUT_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY",
@@ -8755,6 +8747,50 @@
       "secondary_tileset": "gTileset_BoulderFloors",
       "border_filepath": "data/layouts/SevenIsland_Gym_B1F/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_Gym_B1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SIX_ISLAND_GYM",
+      "name": "SixIsland_Gym_Layout",
+      "width": 13,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SilkCurtains",
+      "border_filepath": "data/layouts/SixIsland_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SIX_ISLAND_GYM_HALL",
+      "name": "SixIsland_Gym_Hall_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SilkCurtains",
+      "border_filepath": "data/layouts/SixIsland_Gym_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_Gym_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SIX_ISLAND_GYM_BEHIND_CURTAIN",
+      "name": "SixIsland_Gym_BehindCurtain_Layout",
+      "width": 9,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SilkCurtains",
+      "border_filepath": "data/layouts/SixIsland_Gym_BehindCurtain/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_Gym_BehindCurtain/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SIX_ISLAND_GYM_STAGE",
+      "name": "SixIsland_Gym_Stage_Layout",
+      "width": 11,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SilkCurtains",
+      "border_filepath": "data/layouts/SixIsland_Gym_Stage/border.bin",
+      "blockdata_filepath": "data/layouts/SixIsland_Gym_Stage/map.bin",
       "layout_version": "emerald"
     }
   ]

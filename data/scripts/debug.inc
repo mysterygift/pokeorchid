@@ -1439,6 +1439,7 @@ Debug_EventScript_SeviiOpenGyms::
 	call_if_lt VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN, Debug_EventScript_SeviiOpenTwo
 	call_if_lt VAR_SEVII_THREE, SEVII_THREE_GYM_OPEN, Debug_EventScript_SeviiOpenThree
 	call_if_lt VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN, Debug_EventScript_SeviiOpenFour
+	call_if_lt VAR_SEVII_SIX, SEVII_SIX_GYM_OPEN, Debug_EventScript_SeviiOpenSix
 	call_if_lt VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN, Debug_EventScript_SeviiOpenSeven
 	msgbox Debug_Text_SeviiOpenGyms, MSGBOX_DEFAULT
 	closemessage
@@ -1459,6 +1460,10 @@ Debug_EventScript_SeviiOpenThree:
 
 Debug_EventScript_SeviiOpenFour:
 	setvar VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN
+	return
+
+Debug_EventScript_SeviiOpenSix:
+	setvar VAR_SEVII_SIX, SEVII_SIX_GYM_OPEN
 	return
 
 Debug_EventScript_SeviiOpenSeven:

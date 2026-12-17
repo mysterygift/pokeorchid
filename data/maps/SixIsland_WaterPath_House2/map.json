@@ -27,6 +27,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_WaterPath_House2_EventScript_Man",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_HOUSE_LUCY",
+      "graphics_id": "OBJ_EVENT_GFX_LUCY",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_WaterPath_House2_EventScript_Lucy",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_HOUSE_SHUCKLE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SHUCKLE)",
+      "x": 2,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_WaterPath_House2_EventScript_Shuckle",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [

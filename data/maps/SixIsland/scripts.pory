@@ -1,18 +1,96 @@
 mapscripts SixIsland_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_SIX_ISLAND)
+        // the weaver by the Gym's door comes with the League
+        if (!flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+            setflag(FLAG_TEMP_11)
+        }
+        if (flag(FLAG_SEVII_LUCY_WALKS_HOME)) {
+            setvar(VAR_TEMP_1, 1)
+        } else {
+            setflag(FLAG_TEMP_12)
+        }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: SixIsland_EventScript_LucyOpensUp
+    ]
 }
 
 script SixIsland_EventScript_Boy {
-    msgbox(format("Water Path runs from here all the way to Ruin Valley."), MSGBOX_NPC)
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_SIX) < SEVII_SIX_GYM_OPEN) {
+        msgbox(format("Are you here for Lucy? She ran the Battle Pike, over in Hoenn. Then she retired to the Water Path, for some peace.\pShe got it. Now she stands on the beach and looks at waves. I think she's trying to win."), MSGBOX_NPC)
+    } elif (flag(FLAG_SEVII_BADGE06_GET)) {
+        msgbox(format("You beat Lucy! Did she say anything? She said “Hm” to me this morning. I've told everyone."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Water Path runs from here all the way to Ruin Valley. If you head north on it instead, you come to the Green Path and Pattern Bush.\pBring a net!"), MSGBOX_NPC)
+    }
 }
 
 script SixIsland_EventScript_Hiker {
-    msgbox(format("Ruin Valley has a strange sealed door. Nobody has ever opened it."), MSGBOX_NPC)
+    if (var(VAR_SEVII_SIX) >= SEVII_SIX_GYM_OPEN) {
+        msgbox(format("Ruin Valley's door? Sealed for a thousand years, that is. Nobody's ever had it open.\pWhy are you looking at me like that?"), MSGBOX_NPC)
+    } else {
+        msgbox(format("Ruin Valley has a strange sealed door. Nobody has ever opened it."), MSGBOX_NPC)
+    }
+}
+
+// Comes with the League, and says where Lucy is
+script SixIsland_EventScript_Weaver {
+    if (var(VAR_SEVII_SIX) == 0) {
+        msgbox(format("I wove the curtains for Lucy's Gym. Forty bolts of silk! She looked at them all, and she said, “Fine.” I was so proud.\pBut it hasn't opened. She says she's bored, and she's gone home to the Water Path. It's the house by the water, straight up the path from here. Do knock. She likes visitors. You just can't tell."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SIX) < SEVII_SIX_GYM_OPEN) {
+        msgbox(format("Lucy's playing hide-and-seek in Pattern Bush? Oh, that's wonderful. That's the most she's been out in weeks.\pIt's north up the Water Path, and then left along the Green Path."), MSGBOX_NPC)
+    } elif (flag(FLAG_SEVII_BADGE06_GET)) {
+        msgbox(format("She asked me for more silk! A square of it, to cover up that humming box. She said it spoils the mood."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The Gym's open, and every one of my curtains is up! Please don't wipe your hands on them."), MSGBOX_NPC)
+    }
 }
 
 script SixIsland_EventScript_IslandSign {
     msgbox(format("SIX ISLAND\n"
         "Fortune Island. Water Path to the east."), MSGBOX_SIGN)
+}
+
+// The Gym's door, until Lucy's back (src/sevii_gyms.c)
+script SixIsland_EventScript_GymNotice {
+    lockall
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("There's a card on the door, in very small handwriting.\p“Out. Bored. Water Path. Lucy”"))
+    } else {
+        msgbox(format("The doors are locked. There's a silk curtain drawn right across the inside."))
+    }
+    releaseall
+    end
+}
+
+// Back from Ruin Valley with Lucy: the end of her quest
+script SixIsland_EventScript_LucyOpensUp {
+    lockall
+    setvar(VAR_TEMP_1, 2)
+    clearflag(FLAG_SEVII_LUCY_WALKS_HOME)
+    turnobject(LOCALID_PLAYER, DIR_EAST)
+    delay(40)
+    msgbox(format("…\pThree games. You won three.\pThat hasn't happened before. I've checked how I feel about it. It's fine. It's good.\pThe Gym's open. You'd better come in and win that too."))
+    closemessage
+    applymovement(LOCALID_SIX_ISLAND_LUCY, moves(face_up, delay_16 * 2, face_left))
+    waitmovement(0)
+    msgbox(format("Don't talk about the key. Not out here."))
+    closemessage
+    applymovement(LOCALID_SIX_ISLAND_LUCY, moves(face_up))
+    waitmovement(0)
+    opendoor(21, 18)
+    waitdooranim
+    applymovement(LOCALID_SIX_ISLAND_LUCY, moves(walk_up, set_invisible))
+    waitmovement(0)
+    closedoor(21, 18)
+    waitdooranim
+    removeobject(LOCALID_SIX_ISLAND_LUCY)
+    setvar(VAR_SEVII_SIX, SEVII_SIX_GYM_OPEN)
+    releaseall
+    end
+}
+
+script SixIsland_EventScript_Lucy {
+    end
 }

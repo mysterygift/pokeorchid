@@ -1239,15 +1239,19 @@
     },
     {
       "id": "MAPSEC_PATTERN_BUSH",
-      "name": "PATTERN BUSH",
-      "height": 0,
-      "width": 0
+      "name": "Pattern Bush",
+      "x": 17,
+      "y": 3,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_ALTERING_CAVE_FRLG",
-      "name": "ALTERING CAVE",
-      "height": 0,
-      "width": 0
+      "name": "Altering Cave",
+      "x": 15,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_TANOBY_CHAMBERS",
@@ -1630,6 +1634,22 @@
       "y": 13,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_SIX_GREEN_PATH",
+      "name": "Green Path",
+      "x": 15,
+      "y": 3,
+      "width": 3,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_SIX_OUTCAST_ISLAND",
+      "name": "Outcast Island",
+      "x": 15,
+      "y": 0,
+      "width": 1,
+      "height": 3
     }
   ]
 }
