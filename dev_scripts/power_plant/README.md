@@ -10,5 +10,6 @@ The plan is in `docs/orchid/power_plant.md`. `install_outside.py --write` packs 
 - `power.py` proves the outdoor puzzle, `board.py` and `basement_board.py` the indoor ones, and `check.py` that the drawn rooms match them.
 - `gust_art.py SHEET.png [--write]` draws the wind on the sea turbine's beam. The game copies of the balancing sprites are in `graphics/object_events/pics/people/*/balancing.png`.
 - `base_art.py` is B1F's new pieces.
+- `repaint.py [--write]` puts a piece's new colours into the installed tiles and touches nothing else. It did the third pass of the tank and the transformer. If `install_basement.py` is ever rerun, run this after it: B1F's edges are a step darker than outside, because the slate is its floor's own colour.
 - `yard_art.py` is the outdoor detailing pass, and `count_outside.py` counts the outdoor tiles.
 - `ppkit.py` draws real metatiles and prefabs.
