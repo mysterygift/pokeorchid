@@ -1078,7 +1078,7 @@ static bool32 IsSubMenuAction(const void *action)
 static u32 Debug_GenerateListBasicMenu(const struct DebugMenuOption *items)
 {
     u32 totalItems = 0;
-    for (u32 i = 0; items[i].text != NULL; i++)
+    for (u32 i = 0; i < DEBUG_MAX_MENU_ITEMS && items[i].text != NULL; i++)
     {
         sDebugMenuListData->listItems[i].id = i;
         StringExpandPlaceholders(gStringVar4, items[i].text);
