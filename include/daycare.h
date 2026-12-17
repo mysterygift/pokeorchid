@@ -1,6 +1,7 @@
 #ifndef GUARD_DAYCARE_H
 #define GUARD_DAYCARE_H
 
+#include "regions.h"
 #include "constants/daycare.h"
 #include "constants/species.h"
 
@@ -23,6 +24,10 @@ u8 GetNumLevelsGainedFromDaycare(void);
 void TriggerPendingDaycareEgg(void);
 void RejectEggFromDayCare(void);
 void CreateEgg(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLocation);
+bool32 CreateEggFromDaycare(struct DayCare *daycare, enum Region region, struct Pokemon *egg);
+enum Species GetDaycareEggSpecies(struct DayCare *daycare, enum Region region);
+u32 GetDaycareEggChance(struct DayCare *daycare);
+void TransferEggMoves(struct DayCare *daycare);
 void GiveEggFromDaycare(void);
 bool8 ShouldEggHatch(void);
 enum Species GetSelectedMonNicknameAndSpecies(void);

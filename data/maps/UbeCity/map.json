@@ -2,7 +2,7 @@
   "id": "MAP_UBE_CITY",
   "name": "UbeCity",
   "layout": "LAYOUT_UBE_CITY",
-  "music": "MUS_RUSTBORO",
+  "music": "MUS_DP_HEARTHOME",
   "region_map_section": "MAPSEC_UBE_CITY",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -89,6 +89,58 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_DEVON_EMPLOYEE",
+      "x": 24,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "UbeCity_EventScript_SilphRep",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HAWKER_F",
+      "x": 7,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "UbeCity_EventScript_Tea",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "x": 14,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "UbeCity_EventScript_Tenant",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 27,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "UbeCity_EventScript_Neighbour",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -118,6 +170,13 @@
       "y": 23,
       "elevation": 0,
       "dest_map": "MAP_UBE_CITY_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_UBE_CITY_SILPH_CO_1F",
       "dest_warp_id": "0"
     }
   ],
@@ -165,11 +224,35 @@
     },
     {
       "type": "sign",
-      "x": 22,
+      "x": 20,
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "UbeCity_EventScript_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "UbeCity_EventScript_Flats"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "UbeCity_EventScript_Shop"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "UbeCity_EventScript_Shop"
     }
   ],
   "region": "REGION_HOENN"

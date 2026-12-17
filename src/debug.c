@@ -200,7 +200,7 @@ enum DebugMenuTypes
 #define DEBUG_NUMBER_ICON_X 210
 #define DEBUG_NUMBER_ICON_Y 50
 
-#define DEBUG_MAX_MENU_ITEMS 40
+#define DEBUG_MAX_MENU_ITEMS 64
 #define DEBUG_MAX_SUB_MENU_LEVELS 4
 
 #define DEBUG_OPTION_CANT_BE_TOGGLED 0xFF
@@ -435,6 +435,8 @@ extern const u8 Debug_EventScript_RanchFill[];
 extern const u8 Debug_EventScript_RanchNextDay[];
 extern const u8 Debug_EventScript_RanchNextQuest[];
 extern const u8 Debug_EventScript_RanchRing[];
+extern const u8 Debug_EventScript_RanchBreed[];
+extern const u8 Debug_EventScript_RanchOrder[];
 extern const u8 Debug_EventScript_CarmineNextStep[];
 extern const u8 Debug_EventScript_CarmineNextBatch[];
 extern const u8 Debug_EventScript_GiveCut[];
@@ -836,11 +838,15 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Ranch: one day on"),           DebugAction_ExecuteScript, Debug_EventScript_RanchNextDay },
     { COMPOUND_STRING("Ranch: next quest"),           DebugAction_ExecuteScript, Debug_EventScript_RanchNextQuest },
     { COMPOUND_STRING("Ranch: Deng can ring"),        DebugAction_ExecuteScript, Debug_EventScript_RanchRing },
+    { COMPOUND_STRING("Ranch: 2 pairs and eggs"),     DebugAction_ExecuteScript, Debug_EventScript_RanchBreed },
+    { COMPOUND_STRING("Ranch: breeding order"),       DebugAction_ExecuteScript, Debug_EventScript_RanchOrder },
     { COMPOUND_STRING("Carmine: next step"),          DebugAction_ExecuteScript, Debug_EventScript_CarmineNextStep },
     { COMPOUND_STRING("Carmine: next batch"),         DebugAction_ExecuteScript, Debug_EventScript_CarmineNextBatch },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };
+
+STATIC_ASSERT(ARRAY_COUNT(sDebugMenu_Actions_Scripts) - 1 <= DEBUG_MAX_MENU_ITEMS, DebugScriptsFitTheMenu);
 
 static const struct DebugMenuOption sDebugMenu_Actions_Trainers[] =
 {
@@ -1077,7 +1083,7 @@ static bool32 IsSubMenuAction(const void *action)
 static u32 Debug_GenerateListBasicMenu(const struct DebugMenuOption *items)
 {
     u32 totalItems = 0;
-    for (u32 i = 0; items[i].text != NULL; i++)
+    for (u32 i = 0; i < DEBUG_MAX_MENU_ITEMS && items[i].text != NULL; i++)
     {
         sDebugMenuListData->listItems[i].id = i;
         StringExpandPlaceholders(gStringVar4, items[i].text);

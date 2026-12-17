@@ -94,6 +94,72 @@ Route401_EventScript_Guardian_11:
 	goto Route401_EventScript_Guardian_10
 
 
+Route401_EventScript_SignFork::
+# 58 "data/maps/Route401/scripts.pory"
+	msgbox Route401_EventScript_SignFork_Text_0, MSGBOX_SIGN
+	return
+
+
+Route401_EventScript_SignNorth::
+# 62 "data/maps/Route401/scripts.pory"
+	msgbox Route401_EventScript_SignNorth_Text_0, MSGBOX_SIGN
+	return
+
+
+Route401_EventScript_Crates::
+# 67 "data/maps/Route401/scripts.pory"
+	msgbox Route401_EventScript_Crates_Text_0, MSGBOX_SIGN
+	return
+
+
+Route401_EventScript_Dmitri::
+# 71 "data/maps/Route401/scripts.pory"
+	trainerbattle_single TRAINER_DMITRI, Route401_Text_DmitriIntro, Route401_Text_DmitriDefeat
+# 72 "data/maps/Route401/scripts.pory"
+	msgbox Route401_Text_DmitriPost, MSGBOX_AUTOCLOSE
+	return
+
+
+Route401_EventScript_Perrin::
+# 88 "data/maps/Route401/scripts.pory"
+	trainerbattle_single TRAINER_PERRIN, Route401_Text_PerrinIntro, Route401_Text_PerrinDefeat
+# 89 "data/maps/Route401/scripts.pory"
+	msgbox Route401_Text_PerrinPost, MSGBOX_AUTOCLOSE
+	return
+
+
+Route401_EventScript_Timo::
+# 105 "data/maps/Route401/scripts.pory"
+	trainerbattle_single TRAINER_TIMO, Route401_Text_TimoIntro, Route401_Text_TimoDefeat
+# 106 "data/maps/Route401/scripts.pory"
+	msgbox Route401_Text_TimoPost, MSGBOX_AUTOCLOSE
+	return
+
+
+Route401_EventScript_Ansel::
+# 122 "data/maps/Route401/scripts.pory"
+	trainerbattle_single TRAINER_ANSEL, Route401_Text_AnselIntro, Route401_Text_AnselDefeat
+# 123 "data/maps/Route401/scripts.pory"
+	msgbox Route401_Text_AnselPost, MSGBOX_AUTOCLOSE
+	return
+
+
+Route401_EventScript_Marit::
+# 139 "data/maps/Route401/scripts.pory"
+	trainerbattle_single TRAINER_MARIT, Route401_Text_MaritIntro, Route401_Text_MaritDefeat
+# 140 "data/maps/Route401/scripts.pory"
+	msgbox Route401_Text_MaritPost, MSGBOX_AUTOCLOSE
+	return
+
+
+Route401_EventScript_Aldous::
+# 156 "data/maps/Route401/scripts.pory"
+	trainerbattle_single TRAINER_ALDOUS, Route401_Text_AldousIntro, Route401_Text_AldousDefeat
+# 157 "data/maps/Route401/scripts.pory"
+	msgbox Route401_Text_AldousPost, MSGBOX_AUTOCLOSE
+	return
+
+
 # 44 "data/maps/Route401/scripts.pory"
 Route401_EventScript_Guardian_Movement_0:
 # 44 "data/maps/Route401/scripts.pory"
@@ -116,7 +182,8 @@ Route401_EventScript_Guardian_Movement_1:
 
 Route401_EventScript_Sign_Text_0:
 # 11 "data/maps/Route401/scripts.pory"
-	.string "Route 401$"
+	.string "Route 401\n"
+	.string "East: Furong Village$"
 
 Route401_EventScript_Npc1_Text_0:
 # 15 "data/maps/Route401/scripts.pory"
@@ -157,7 +224,122 @@ Route401_EventScript_Guardian_Text_4:
 	.string "You didn't flinch. Go in, then, Outsider.\n"
 	.string "Keep clear of its sparks.$"
 
+Route401_EventScript_SignFork_Text_0:
+# 58 "data/maps/Route401/scripts.pory"
+	.string "Route 401\n"
+	.string "North: Route 407 and Ube City\p"
+	.string "West: Gavani Path$"
+
+Route401_EventScript_SignNorth_Text_0:
+# 62 "data/maps/Route401/scripts.pory"
+	.string "Route 401\n"
+	.string "North: Route 402 and Mt. Drake\p"
+	.string "West: Gavani Path$"
+
+Route401_EventScript_Crates_Text_0:
+# 67 "data/maps/Route401/scripts.pory"
+	.string "A wooden crate, with rope marks and\n"
+	.string "dried salt up the sides. It came in by\l"
+	.string "boat.\p"
+	.string "The stamp on the lid has been scratched\n"
+	.string "out. There's straw inside, and a few\l"
+	.string "stray feathers.$"
+
 Route401_Text_GuardianDefeat::
 # 53 "data/maps/Route401/scripts.pory"
 	.string "The storm breaks on you, and you're\n"
 	.string "still standing…$"
+
+Route401_Text_DmitriIntro::
+# 75 "data/maps/Route401/scripts.pory"
+	.string "You walk loud for somebody alone,\n"
+	.string "Outsider. Let's see if you hit as hard.$"
+
+Route401_Text_DmitriDefeat::
+# 79 "data/maps/Route401/scripts.pory"
+	.string "Harder.$"
+
+Route401_Text_DmitriPost::
+# 83 "data/maps/Route401/scripts.pory"
+	.string "The road forks past here. North for the\n"
+	.string "city, west for the thunder cave. West is\l"
+	.string "longer.$"
+
+Route401_Text_PerrinIntro::
+# 92 "data/maps/Route401/scripts.pory"
+	.string "Boats come in after dark and leave\n"
+	.string "before light. They don't fish. Are you\l"
+	.string "with them, Outsider?$"
+
+Route401_Text_PerrinDefeat::
+# 96 "data/maps/Route401/scripts.pory"
+	.string "No. They'd have sent somebody worse.$"
+
+Route401_Text_PerrinPost::
+# 100 "data/maps/Route401/scripts.pory"
+	.string "Those crates turned up in the night. I\n"
+	.string "don't touch them, and I sleep with the\l"
+	.string "door shut.$"
+
+Route401_Text_TimoIntro::
+# 109 "data/maps/Route401/scripts.pory"
+	.string "This is my beach! You can stay if you\n"
+	.string "beat me, Outsider.$"
+
+Route401_Text_TimoDefeat::
+# 113 "data/maps/Route401/scripts.pory"
+	.string "All right. You can stay.$"
+
+Route401_Text_TimoPost::
+# 117 "data/maps/Route401/scripts.pory"
+	.string "My sister says the water's too cold to\n"
+	.string "swim in. She's wrong. You just have to\l"
+	.string "shout first.$"
+
+Route401_Text_AnselIntro::
+# 126 "data/maps/Route401/scripts.pory"
+	.string "Up the cliff, down the cliff, up the\n"
+	.string "cliff. That's the road, Outsider. Stop\l"
+	.string "and catch your breath.$"
+
+Route401_Text_AnselDefeat::
+# 130 "data/maps/Route401/scripts.pory"
+	.string "I meant sitting down.$"
+
+Route401_Text_AnselPost::
+# 134 "data/maps/Route401/scripts.pory"
+	.string "They say the road used to run flat\n"
+	.string "along the shore. Then the sea took the\l"
+	.string "shore.$"
+
+Route401_Text_MaritIntro::
+# 143 "data/maps/Route401/scripts.pory"
+	.string "The bridge is the last easy thing on\n"
+	.string "this road, Outsider. I'm the first hard\l"
+	.string "one.$"
+
+Route401_Text_MaritDefeat::
+# 147 "data/maps/Route401/scripts.pory"
+	.string "I'll tell the mountain you're coming.$"
+
+Route401_Text_MaritPost::
+# 151 "data/maps/Route401/scripts.pory"
+	.string "North of here the sun gets worse and\n"
+	.string "the ground gets steeper. Fill your\l"
+	.string "bottle in the river first.$"
+
+Route401_Text_AldousIntro::
+# 160 "data/maps/Route401/scripts.pory"
+	.string "My grandmother walked here to listen to\n"
+	.string "the thunder, Outsider. Show me you can\l"
+	.string "stand in front of a storm.$"
+
+Route401_Text_AldousDefeat::
+# 164 "data/maps/Route401/scripts.pory"
+	.string "You can.$"
+
+Route401_Text_AldousPost::
+# 168 "data/maps/Route401/scripts.pory"
+	.string "Ines stands at the cave door, as Ines's\n"
+	.string "mother did. Be polite. It won't help, but\l"
+	.string "be polite.$"

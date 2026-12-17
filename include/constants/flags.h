@@ -648,10 +648,10 @@
 #define FLAG_HIDDEN_ITEM_SEVII_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE (FLAG_HIDDEN_ITEMS_START + 0x58) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_104_HEART_SCALE)
 #define FLAG_HIDDEN_ITEM_SEVII_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_2 (FLAG_HIDDEN_ITEMS_START + 0x59) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_105_HEART_SCALE)
 #define FLAG_HIDDEN_ITEM_SEVII_TWO_ISLAND_CAPE_BRINK_PP_MAX  (FLAG_HIDDEN_ITEMS_START + 0x5A) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_2)
-#define FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_3             (FLAG_HIDDEN_ITEMS_START + 0x5B)
-#define FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_1             (FLAG_HIDDEN_ITEMS_START + 0x5C)
-#define FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_2             (FLAG_HIDDEN_ITEMS_START + 0x5D)
-#define FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_3             (FLAG_HIDDEN_ITEMS_START + 0x5E)
+#define FLAG_HIDDEN_ITEM_ROUTE_401_COMET_SHARD               (FLAG_HIDDEN_ITEMS_START + 0x5B) // Route 401 (was FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_3)
+#define FLAG_HIDDEN_ITEM_ROUTE_407_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x5C) // Route 407 (was FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_1)
+#define FLAG_HIDDEN_ITEM_ROUTE_407_STAR_PIECE                (FLAG_HIDDEN_ITEMS_START + 0x5D) // Route 407 (was FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_2)
+#define FLAG_HIDDEN_ITEM_ROUTE_401_PEARL_STRING              (FLAG_HIDDEN_ITEMS_START + 0x5E) // Route 401 (was FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_3)
 #define FLAG_HIDDEN_ITEM_SEVII_TWO_ISLAND_CAPE_BRINK_RARE_CANDY (FLAG_HIDDEN_ITEMS_START + 0x5F) // Sevii (was FLAG_HIDDEN_ITEM_PETALBURG_CITY_RARE_CANDY)
 #define FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES             (FLAG_HIDDEN_ITEMS_START + 0x60)
 #define FLAG_HIDDEN_ITEM_SEVII_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_3 (FLAG_HIDDEN_ITEMS_START + 0x61) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_115_HEART_SCALE)
@@ -1398,18 +1398,18 @@
 #define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
 #define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
 #define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
-#define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
-#define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag
-#define FLAG_UNUSED_0x4C2                                           0x4C2 // Unused Flag
-#define FLAG_UNUSED_0x4C3                                           0x4C3 // Unused Flag
-#define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
-#define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
-#define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
-#define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
-#define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
-#define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
-#define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
-#define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
+#define FLAG_ITEM_ROUTE_407_MAX_REVIVE                              0x4C0 // Route 407 item ball (was FLAG_UNUSED_0x4C0)
+#define FLAG_ITEM_ROUTE_407_HEAT_ROCK                               0x4C1 // Route 407 item ball (was FLAG_UNUSED_0x4C1)
+#define FLAG_ITEM_ROUTE_407_DUSK_STONE                              0x4C2 // Route 407 item ball (was FLAG_UNUSED_0x4C2)
+#define FLAG_ITEM_ROUTE_407_RARE_CANDY                              0x4C3 // Route 407 item ball (was FLAG_UNUSED_0x4C3)
+#define FLAG_ITEM_ROUTE_407_EXPERT_BELT                             0x4C4 // Route 407 item ball (was FLAG_UNUSED_0x4C4)
+#define FLAG_ITEM_ROUTE_401_FULL_RESTORE                            0x4C5 // Route 401 item ball (was FLAG_UNUSED_0x4C5)
+#define FLAG_ITEM_ROUTE_401_SMOOTH_ROCK                             0x4C6 // Route 401 item ball (was FLAG_UNUSED_0x4C6)
+#define FLAG_ITEM_ROUTE_401_SUN_STONE                               0x4C7 // Route 401 item ball (was FLAG_UNUSED_0x4C7)
+#define FLAG_ITEM_ROUTE_401_PP_UP                                   0x4C8 // Route 401 item ball (was FLAG_UNUSED_0x4C8)
+#define FLAG_ITEM_ROUTE_401_THUNDER_STONE                           0x4C9 // Route 401 item ball (was FLAG_UNUSED_0x4C9)
+#define FLAG_ITEM_ROUTE_401_BIG_NUGGET                              0x4CA // Route 401 item ball (was FLAG_UNUSED_0x4CA)
+#define FLAG_RECEIVED_SILPH_CO_UP_GRADE                             0x4CB // Silph Co., Ube City (was FLAG_UNUSED_0x4CB)
 #define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
 #define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
 #define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag

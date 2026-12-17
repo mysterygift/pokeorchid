@@ -321,6 +321,18 @@ Debug_EventScript_RanchRing::
 	release
 	end
 
+@ The sixth lesson, the hatchery, two pairs and an egg from each. Whoever was in the herd goes for good
+Debug_EventScript_RanchBreed::
+	callnative Ranch_DebugBreed
+	release
+	end
+
+@ On the farm's notice board, if two of the herd get along
+Debug_EventScript_RanchOrder::
+	callnative Ranch_DebugOrder
+	release
+	end
+
 @ Rice cut, met, then forgotten. Leave the map and come back
 Debug_EventScript_CarmineNextStep::
 	callnative Kitakami_DebugNextStep

@@ -1,6 +1,6 @@
 # Battle Resort and joining up Pokétopia
 
-A plan (started 16 December 2026). Phase B1 is built: the coast road, the avenue and its gateway, and the Night Safari's entrance. The rest isn't. It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
+A plan (started 16 December 2026). Phases B1 and B1b are built: the coast road, the avenue and its gateway, the Night Safari's entrance, and the Battle Park as a theme park. The rest isn't. It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
 The story behind it is in `pinestamp_tycoon.md`, under "For later: Tycoon Pak and Tycoon Choi".
 
 Mockups: `dev_scripts/battle_resort/mockups/`. The resort and the boardwalk are the `r2_` files, drawn by `layouts.py` and `houses.py`. The island and the avenue are the `r3_` files, drawn by `bigisland.py`. They change nothing in the game.
@@ -21,7 +21,7 @@ Mockups: `dev_scripts/battle_resort/mockups/`. The resort and the boardwalk are 
 - The resort has a **tileset of its own**. Buildings may share pieces, and existing tiles come first.
 
 - The **Battle Market** stays in the park, and the Pokétopia Pass says so.
-- A **Ferris wheel** comes after the park is built, mockups first.
+- The **Ferris wheel** goes beside the Spire, in coral and white.
 - **Pak's guards** are as planned below: eight, in seven battles.
 
 Everything else below is a suggestion.
@@ -76,7 +76,7 @@ Built: `PoketopiaCoastRoad`, 40 x 50 tiles, installed by `dev_scripts/battle_res
 
 ### The Battle Park as a theme park
 
-See `r3_3_theme_park.png`. 64 x 76 tiles, in place of today's 56 x 44. Every piece of it is already in the game. Most come from the old Battle Frontier maps, which nothing leads to any more.
+Built, from `r3_3_theme_park.png`; `installed_PoketopiaPark.png` is the map as it stands. 64 x 76 tiles, where the old one was 56 x 44. Every piece of it is already in the game. Most come from the old Battle Frontier maps, which nothing leads to any more.
 
 The gateway's back wall goes at the bottom, and you come in under an arch, walk up a **main street** of stalls, and reach the **hub**, a chequered plaza with the Spire standing over it like a castle.
 
@@ -86,14 +86,18 @@ The gateway's back wall goes at the bottom, and you come in under an arch, walk 
 | **Battle Club** | The old Battle Dome, as a concert hall | Top left |
 | **Battle Dungeon** | The old Battle Pike: you walk into a giant Seviper's mouth | Top right |
 | **Battle Factory** | The old golden Battle Factory | Left |
-| **Battle Garden** | The Japanese hall, with hedges and flowers round it. The Battle Club uses it now | Right |
+| **Battle Garden** | The Japanese hall, with hedges and flowers round it | Right |
 | **Battle Market** | A big top with food stalls and parasol tables | Bottom right |
 
 - **Main street:** game booths, sweet stalls, flowerbeds, flags, a balloon seller, and Pokémon to have your photo taken with.
 - **The Pokémon Centre** is the park's first aid post.
 - **The pyramid isn't used.** The palace isn't used either, so the ribbon syndicate has it to itself.
 - **What people say:** "facility" becomes "attraction" on the Gate's sign, and for the attendant, the park's guide and the signs outside. "Pick a door" becomes "pick a ride".
-- **A ride that moves,** such as a Ferris wheel, would have to be drawn from scratch. It isn't in the mockup.
+- **The Ferris wheel** stands beside the Spire, coral and white, and turns all the time. An attendant and a small boy stand in front of it. You can't ride it.
+  - Art: `wheel_depth.py`, after the owner's perspective pass. Mockups: `r4_*` (the three designs), `r5_*` (the one built).
+  - `install_wheel.py` put it in. It takes the squares at columns 40-47, rows 8-17, where a hedge, some flowers and three trees stood. Only the platform is solid; you can walk behind the wheel.
+  - It turns 4 degrees every 8 frames. 18 pictures bring it round to the same colours. They're in `data/tilesets/secondary/battle_park/anim/wheel`, and `TilesetAnim_BattlePark` copies 197 tiles at a time.
+  - Those 197 tiles have to sit together, so they took the end of the park's secondary tileset, and the tiles that were there moved to the primary. 29 tiles and 17 blocks are left.
 
 ### The Night Safari
 
@@ -182,11 +186,11 @@ Each step waits for the player to leave and come back, so the change is seen on 
 
 ### The Battle Park's tileset
 
-- A new one, `gTileset_BattlePark`. The pieces on the mockup come to **524 tiles, and there's room for 512**.
-- The approved layout keeps the Seviper, so two of the seven stall designs go to bring it under.
-- **Leave room for the Ferris wheel.** It comes after the park, so it has to be allowed for when this is packed.
-- Its seven palettes are enough only if a few small pieces (flags, balloons, the café tables and one stall) are matched to colours already there.
-- The gateway means nothing in the park has to match the avenue. It needs the back of the gatehouse, though, which isn't in the 524.
+- The park has a pair of its own: `gTileset_BattlePark` and `gTileset_BattleParkPrimary`. The second is `gTileset_General` with the pieces the park doesn't use taken out. It works because the park only meets other maps through doors.
+- That makes room for everything on the mockup, so **all seven stall designs stay**. General's pieces keep their numbers and their moving flowers.
+- **Room left after the Ferris wheel:** 29 tile slots, all in the primary, and palette 6 is empty.
+- Every piece keeps the tiles and colours of the map it came from. Only eight small tiles on the arches, and two by the Garden, are matched to near colours.
+- If `gTileset_General` is redrawn one day, the park's copy won't follow by itself.
 
 ### The Gate's tileset
 
@@ -216,7 +220,7 @@ There is room for 512 tiles and 7 palettes.
 | | What | Waits for |
 |---|---|---|
 | **B1** | Coast road, the avenue and its gateway, the Safari Zone building at the Gate, the Teleport fault, the signs, the Pass | Built 16 December 2026 |
-| **B1b** | The Battle Park as a theme park | B1 |
+| **B1b** | The Battle Park as a theme park | Built 17 December 2026 |
 | **B2** | The resort's tileset, the boardwalk and the sleepy town: café, inn, Exchange Corner | B1 |
 | **P2** | The guards and Pak's last battle, in the villa. Needs its four rooms, under dust sheets (story in the tycoon plan) | B2, Choi's and Pak's earlier parts, Tiksi |
 | **V1** | Villa de Pula and steps 1 and 2 | P2 |

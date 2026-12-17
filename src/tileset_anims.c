@@ -40,6 +40,7 @@ static void TilesetAnim_Underwater(u16);
 static void TilesetAnim_SootopolisGym(u16);
 static void TilesetAnim_TimahGym(u16);
 static void TilesetAnim_CorralGym(u16);
+static void TilesetAnim_BattlePark(u16);
 static void TilesetAnim_MoongroveGym(u16);
 static void TilesetAnim_Cave(u16);
 static void TilesetAnim_EliteFour(u16);
@@ -492,6 +493,49 @@ const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame1[] = INCGFX_U16("data
 const u16 gTilesetAnims_SootopolisGym_FrontWaterfall_Frame2[] = INCGFX_U16("data/tilesets/secondary/sootopolis_gym/anim/front_waterfall/2.png", ".4bpp");
 
 // Orchid: the Timah City Gym sprinklers' water (dev_scripts/timah_gym/install.py writes the frames and the slot numbers)
+const u16 gTilesetAnims_BattlePark_Wheel_Frame0[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/00.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame1[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/01.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame2[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/02.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame3[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/03.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame4[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/04.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame5[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/05.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame6[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/06.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame7[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/07.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame8[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/08.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame9[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/09.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame10[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/10.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame11[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/11.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame12[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/12.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame13[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/13.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame14[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/14.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame15[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/15.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame16[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/16.png", ".4bpp");
+const u16 gTilesetAnims_BattlePark_Wheel_Frame17[] = INCGFX_U16("data/tilesets/secondary/battle_park/anim/wheel/17.png", ".4bpp");
+
+const u16 *const gTilesetAnims_BattlePark_Wheel[] = {
+    gTilesetAnims_BattlePark_Wheel_Frame0,
+    gTilesetAnims_BattlePark_Wheel_Frame1,
+    gTilesetAnims_BattlePark_Wheel_Frame2,
+    gTilesetAnims_BattlePark_Wheel_Frame3,
+    gTilesetAnims_BattlePark_Wheel_Frame4,
+    gTilesetAnims_BattlePark_Wheel_Frame5,
+    gTilesetAnims_BattlePark_Wheel_Frame6,
+    gTilesetAnims_BattlePark_Wheel_Frame7,
+    gTilesetAnims_BattlePark_Wheel_Frame8,
+    gTilesetAnims_BattlePark_Wheel_Frame9,
+    gTilesetAnims_BattlePark_Wheel_Frame10,
+    gTilesetAnims_BattlePark_Wheel_Frame11,
+    gTilesetAnims_BattlePark_Wheel_Frame12,
+    gTilesetAnims_BattlePark_Wheel_Frame13,
+    gTilesetAnims_BattlePark_Wheel_Frame14,
+    gTilesetAnims_BattlePark_Wheel_Frame15,
+    gTilesetAnims_BattlePark_Wheel_Frame16,
+    gTilesetAnims_BattlePark_Wheel_Frame17
+};
+
+#define BATTLE_PARK_WHEEL_SLOT   299 // first moving tile in gTileset_BattlePark
+#define BATTLE_PARK_WHEEL_TILES  197
+
 const u16 gTilesetAnims_TimahGym_Water_Frame0[] = INCGFX_U16("data/tilesets/secondary/timah_gym/anim/water/0.png", ".4bpp");
 const u16 gTilesetAnims_TimahGym_Water_Frame1[] = INCGFX_U16("data/tilesets/secondary/timah_gym/anim/water/1.png", ".4bpp");
 const u16 gTilesetAnims_TimahGym_Water_Frame2[] = INCGFX_U16("data/tilesets/secondary/timah_gym/anim/water/2.png", ".4bpp");
@@ -953,6 +997,13 @@ void InitTilesetAnim_TimahGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_TimahGym;
 }
 
+void InitTilesetAnim_BattlePark(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 8 * ARRAY_COUNT(gTilesetAnims_BattlePark_Wheel);
+    sSecondaryTilesetAnimCallback = TilesetAnim_BattlePark;
+}
+
 void InitTilesetAnim_CorralGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -1299,6 +1350,13 @@ static void TilesetAnim_TimahGym(u16 timer)
         u16 i = (timer / 8) % ARRAY_COUNT(gTilesetAnims_TimahGym_Water);
         AppendTilesetAnimToBuffer(gTilesetAnims_TimahGym_Water[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + TIMAH_GYM_WATER_SLOT)), TIMAH_GYM_WATER_TILES * TILE_SIZE_4BPP);
     }
+}
+
+// Orchid: the Battle Park's Ferris wheel turns 4 degrees every 8 frames. Two cabins on, the colours repeat. See dev_scripts/battle_resort/install_wheel.py
+static void TilesetAnim_BattlePark(u16 timer)
+{
+    if (timer % 8 == 6) // when gTileset_General's animations are idle
+        AppendTilesetAnimToBuffer(gTilesetAnims_BattlePark_Wheel[timer / 8], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + BATTLE_PARK_WHEEL_SLOT)), BATTLE_PARK_WHEEL_TILES * TILE_SIZE_4BPP);
 }
 
 // Orchid: Marina's two waterfalls, the Sootopolis Gym's frames in tiles 1-20 of gTileset_CorralGym

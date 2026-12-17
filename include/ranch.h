@@ -6,9 +6,11 @@
 // Rules
 struct BoxPokemon *Ranch_GetMon(u32 animal);
 bool32 Ranch_IsHere(u32 animal);
+bool32 Ranch_IsEgg(u32 animal);
 u32 Ranch_GetWork(u32 species);
 u32 Ranch_GetAnimalsWork(u32 animal);
 u32 Ranch_CountHerd(void);
+u32 Ranch_CountAnimals(void);
 u32 Ranch_GetCapacity(void);
 bool32 Ranch_HasWorker(u32 work);
 bool32 Ranch_HasBuilding(u32 building);
@@ -35,6 +37,29 @@ void Ranch_StartNextQuest(void);
 u32 Ranch_GetNews(void);
 u32 Ranch_GetRemark(u32 animal);
 void Ranch_NewDay(u32 days);
+
+// Breeding
+bool32 Ranch_CanBreed(void);
+u32 Ranch_CountNests(void);
+u32 Ranch_GetNest(u32 nest);
+u32 Ranch_GetParent(u32 nest, u32 which);
+u32 Ranch_GetEgg(u32 nest);
+u32 Ranch_GetPairOf(u32 animal);
+bool32 Ranch_IsYoung(u32 animal);
+u32 Ranch_CheckMate(u32 animal);
+u32 Ranch_GetEggChance(u32 animal, u32 mate);
+bool32 Ranch_SetPair(u32 nest, u32 animal, u32 mate);
+void Ranch_SplitPair(u32 nest);
+bool32 Ranch_LayEgg(u32 nest);
+bool32 Ranch_IsEggReady(u32 animal);
+bool32 Ranch_HatchEgg(u32 animal);
+void Ranch_HatchedOnWalk(u32 laidAt);
+u32 Ranch_BuyHatchery(void);
+u32 Ranch_CheckOrder(u32 animal);
+u32 Ranch_GetOrderPays(void);
+bool32 Ranch_SellToOrder(u32 animal);
+void Ranch_NewOrder(void);
+
 void Ranch_ChooseOutside(void);
 void Ranch_GetPhoneReport(u8 *dest);
 bool32 Ranch_TryRing(void);
@@ -91,10 +116,22 @@ void Ranch_LearnHay(void);
 void Ranch_GiveRug(void);
 void Ranch_LearnCushions(void);
 void Ranch_OpenHerdScreen(void);
+void Ranch_OpenPairsScreen(void);
+void Ranch_OpenOrderScreen(void);
+void Ranch_CheckBreedLesson(void);
+void Ranch_CheckHatchery(void);
+void Ranch_BuyHatcheryHere(void);
+void Ranch_GetEggHere(void);
+void Ranch_TakeEggHere(void);
+void Ranch_GetNameHere(void);
+void Ranch_GetOrderHere(void);
+void Ranch_SellToOrderHere(void);
 void Ranch_DebugReset(void);
 void Ranch_DebugOpen(void);
 void Ranch_DebugFill(void);
 void Ranch_DebugNextDay(void);
+void Ranch_DebugBreed(void);
+void Ranch_DebugOrder(void);
 void Ranch_DebugNextQuest(void);
 void Ranch_DebugRing(void);
 

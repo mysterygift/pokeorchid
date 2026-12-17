@@ -7615,10 +7615,10 @@
     {
       "id": "LAYOUT_POKETOPIA_PARK",
       "name": "PoketopiaPark_Layout",
-      "width": 56,
-      "height": 44,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_BattleFrontierOutsideEast",
+      "width": 64,
+      "height": 76,
+      "primary_tileset": "gTileset_BattleParkPrimary",
+      "secondary_tileset": "gTileset_BattlePark",
       "border_filepath": "data/layouts/PoketopiaPark/border.bin",
       "blockdata_filepath": "data/layouts/PoketopiaPark/map.bin",
       "layout_version": "emerald"
@@ -8053,6 +8053,39 @@
       "secondary_tileset": "gTileset_PoketopiaCoast",
       "border_filepath": "data/layouts/PoketopiaCoastRoad/border.bin",
       "blockdata_filepath": "data/layouts/PoketopiaCoastRoad/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UBE_CITY_SILPH_CO_1F",
+      "name": "UbeCity_SilphCo_1F_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SilphCoTiksi",
+      "border_filepath": "data/layouts/UbeCity_SilphCo_1F/border.bin",
+      "blockdata_filepath": "data/layouts/UbeCity_SilphCo_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UBE_CITY_SILPH_CO_2F",
+      "name": "UbeCity_SilphCo_2F_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SilphCoTiksi",
+      "border_filepath": "data/layouts/UbeCity_SilphCo_2F/border.bin",
+      "blockdata_filepath": "data/layouts/UbeCity_SilphCo_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_RANCH_HATCHERY",
+      "name": "PinestampRanch_Hatchery_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampRanch",
+      "border_filepath": "data/layouts/PinestampRanch_Hatchery/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampRanch_Hatchery/map.bin",
       "layout_version": "emerald"
     }
   ]

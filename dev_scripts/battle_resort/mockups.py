@@ -11,6 +11,9 @@ os.chdir(ROOT); sys.path.insert(0, os.path.join(ROOT, "dev_scripts", "rail_tiles
 import tsio
 OUT = "dev_scripts/battle_resort/mockups/"
 LAY = {l["id"]: l for l in json.load(open("data/layouts/layouts.json"))["layouts"] if l}
+# the Battle Park as it was before it became a theme park: the Spire, the Garden, the Centre and the palace are still cut from it
+LAY["LAYOUT_POKETOPIA_PARK"] = LAY["LAYOUT_POKETOPIA_PARK"] | {"width": 56, "height": 44, "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_BattleFrontierOutsideEast", "blockdata_filepath": "dev_scripts/battle_resort/old_park.bin"}
 HDR = open("src/data/tilesets/headers.h").read(); MT = open("src/data/tilesets/metatiles.h").read()
 
 

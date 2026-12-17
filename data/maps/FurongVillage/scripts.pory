@@ -53,6 +53,14 @@ script FurongVillage_EventScript_Stern {
     release
 }
 
+script FurongVillage_EventScript_Nets {
+    msgbox(format("I mend the nets, the rocks tear them, and I mend them again. That's Tiksi, Outsider."), MSGBOX_NPC)
+}
+
+script FurongVillage_EventScript_Lookout {
+    msgbox(format("I count the boats, Outsider. Nine went out this morning. Last night I counted ten come in."), MSGBOX_NPC)
+}
+
 // ---- shared by every town in Tiksi ----
 // The nurses, shop clerks, kopi counters and gate attendants. Everyone in Tiksi calls the player "Outsider": it's the custom there, not an insult.
 

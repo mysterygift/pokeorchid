@@ -20,7 +20,7 @@
 #define RANCH_ROAD_READY            2 // he only has to be asked. Then his cousin Deng comes to run the ranch
 #define RANCH_ROAD_OPEN             3
 
-// What's been built, a bit each in gSaveBlock3Ptr->ranch.buildings. These are saved. Only the first is for sale in phase 8
+// What's been built, a bit each in gSaveBlock3Ptr->ranch.buildings. These are saved. The paddock and the hatchery are for sale so far
 #define RANCH_BUILDING_PADDOCK      0
 #define RANCH_BUILDING_MILKING_SHED 1
 #define RANCH_BUILDING_BUNKHOUSE    2
@@ -40,7 +40,8 @@
 #define RANCH_WORK_HAULAGE          6 // a driver's cart, from phase 10
 #define RANCH_WORK_HERDING          7 // collects from the whole paddock
 #define RANCH_WORK_SHOWS            8 // from phase 12
-#define RANCH_WORK_COUNT            9
+#define RANCH_WORK_COMPANY          9 // Ditto: it makes nothing, and it's only here to breed
+#define RANCH_WORK_COUNT            10
 
 // Ranch_CheckMon: whether one of the party can be left
 #define RANCH_CAN_COME              0
@@ -72,7 +73,10 @@
 #define RANCH_PLACE_SHUT_BARN       6
 #define RANCH_PLACE_BALE            7
 #define RANCH_PLACE_SIGN            8 // by the gate
-#define RANCH_PLACE_NONE            9
+#define RANCH_PLACE_HATCHERY        9
+#define RANCH_PLACE_NEST            10 // beside the hatchery. What's in it shows
+#define RANCH_PLACE_HATCHERY_SIGN   11
+#define RANCH_PLACE_NONE            12
 
 // Looking after one animal: Ranch_PushCareMenu
 #define RANCH_CARE_FEED             0
@@ -88,8 +92,8 @@
 #define RANCH_CARE_STORE_FULL       4
 #define RANCH_CARE_BAG_FULL         5
 
-// Deng's lessons, the eight ranch quests. gSaveBlock3Ptr->ranch.quest is the one that's set: 0 before the first. Phase 8 has
-// the first five. After those it waits at RANCH_QUEST_BREED, which phase 9 begins. questsDone has a bit for each thing
+// Deng's lessons, the eight ranch quests. gSaveBlock3Ptr->ranch.quest is the one that's set: 0 before the first. The first
+// six are in the game. After those it waits at RANCH_QUEST_HANDS, which phase 10 begins. questsDone has a bit for each thing
 // that's ever been done
 #define RANCH_QUEST_PADDOCK         1
 #define RANCH_QUEST_CARE            2
@@ -100,7 +104,7 @@
 #define RANCH_QUEST_HANDS           7
 #define RANCH_QUEST_BOOKS           8
 #define RANCH_QUEST_COUNT           9
-#define RANCH_QUESTS_READY          RANCH_QUEST_BREED // the first one that isn't in the game yet
+#define RANCH_QUESTS_READY          RANCH_QUEST_HANDS // the first one that isn't in the game yet
 
 // Ranch_GetQuest
 #define RANCH_QUEST_NOT_SET         0
@@ -113,7 +117,8 @@
 #define RANCH_NEWS_FIRST_EGG        1
 #define RANCH_NEWS_NO_FEED          2
 #define RANCH_NEWS_STORE_FULL       3
-#define RANCH_NEWS_COUNT            4
+#define RANCH_NEWS_PAIR_EGG         4 // laid by a pair, with somebody in it. The first egg above is one of Chansey's
+#define RANCH_NEWS_COUNT            5
 #define RANCH_TOLD_SPARE_FEED       7 // in the same byte: Deng's had to lend the player some feed today
 
 // Ranch_GetRemark: how an animal's doing, for whoever's looking at it
@@ -134,6 +139,8 @@
 #define RANCH_TIP_READY             5
 #define RANCH_TIP_BRUSH             6
 #define RANCH_TIP_ALL_WELL          7
+#define RANCH_TIP_EGG_READY         8
+#define RANCH_TIP_EGG               9
 
 // The account's headings, from phase 10: gSaveBlock3Ptr->ranch.books
 #define RANCH_BOOK_GOODS            0
@@ -145,6 +152,37 @@
 #define RANCH_BOOK_COUNT            6
 
 #define RANCH_PAIR_COUNT            2
+
+// What the herd's screens were closed for, in VAR_RESULT
+#define RANCH_SCREEN_CLOSED         0
+#define RANCH_SCREEN_HATCH          1 // VAR_0x8004 = the egg
+#define RANCH_SCREEN_CHOSE          2 // VAR_0x8004 = who's going to the breeding order
+
+// Ranch_CheckMate: whether one of the herd can be in a pair at all
+#define RANCH_MATE_READY            0
+#define RANCH_MATE_NOBODY           1 // nobody there, or an egg
+#define RANCH_MATE_DENGS            2
+#define RANCH_MATE_YOUNG            3 // it hasn't started work yet
+#define RANCH_MATE_TAKEN            4 // it's in a pair
+
+// Ranch_GetNest: how a pair's nest is
+#define RANCH_NEST_NONE             0 // there isn't one: breeding hasn't begun, or it's the second and there's no hatchery
+#define RANCH_NEST_EMPTY            1 // no pair and no egg
+#define RANCH_NEST_PAIR             2
+#define RANCH_NEST_EGG              3 // it'll hatch tomorrow
+#define RANCH_NEST_READY            4 // it'll hatch as soon as anybody looks
+
+// Ranch_CheckOrder: whether one of the herd will do for the breeding order
+#define RANCH_ORDER_FITS            0
+#define RANCH_ORDER_NONE            1 // nobody's asking, or nobody's there
+#define RANCH_ORDER_EGG             2
+#define RANCH_ORDER_OTHER_KIND      3
+#define RANCH_ORDER_NOT_BRED        4 // it didn't hatch from an egg
+#define RANCH_ORDER_STARS           5 // too few
+#define RANCH_ORDER_PAIRED          6
+#define RANCH_ORDER_ITEM            7 // it's holding something
+#define RANCH_ORDER_PRODUCE         8 // there's something to collect first
+
 #define RANCH_HAND_COUNT            3
 #define RANCH_CONTRACT_COUNT        2
 

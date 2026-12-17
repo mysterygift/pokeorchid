@@ -69,6 +69,10 @@ script PinestampRanch_EventScript_Deng {
     if (var(VAR_RESULT) == TRUE && var(VAR_0x8005) == TRUE) {
         call(PinestampRanch_EventScript_BringPair)
     }
+    callnative(Ranch_CheckBreedLesson)
+    if (var(VAR_RESULT) == TRUE) {
+        call(PinestampRanch_EventScript_BreedLesson)
+    }
     callnative(Ranch_CheckSpareFeed)
     if (var(VAR_RESULT) == TRUE) {
         msgbox(format("Nothing in the bin, nothing in the store, and nothing in your purse? We've all been there.\pI've put some of my own feed in. Sell something before it runs out!"))
@@ -88,20 +92,23 @@ script PinestampRanch_EventScript_Deng {
         call(PinestampRanch_EventScript_Tip)
     }
     waitmessage
-    callnative(Ranch_GetLoan)
-    if (var(VAR_RESULT) == 0) {
-        dynmultipush("The herd", 0)
-        dynmultipush("Buy feed", 1)
-        dynmultipush("How it works", 3)
-        dynmultipush("Goodbye", MULTI_B_PRESSED)
-    } else {
-        dynmultipush("The herd", 0)
-        dynmultipush("Buy feed", 1)
-        dynmultipush("The loan", 2)
-        dynmultipush("How it works", 3)
-        dynmultipush("Goodbye", MULTI_B_PRESSED)
+    dynmultipush("The herd", 0)
+    dynmultipush("Buy feed", 1)
+    callnative(Ranch_GetOrderHere)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("The order", 5)
     }
-    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    callnative(Ranch_CheckHatchery)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("A hatchery", 4)
+    }
+    callnative(Ranch_GetLoan)
+    if (var(VAR_RESULT) != 0) {
+        dynmultipush("The loan", 2)
+    }
+    dynmultipush("How it works", 3)
+    dynmultipush("Goodbye", MULTI_B_PRESSED)
+    dynmultistack(0, 0, FALSE, 7, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
     switch (var(VAR_RESULT)) {
         case 0:
             closemessage
@@ -114,6 +121,10 @@ script PinestampRanch_EventScript_Deng {
             call(PinestampRanch_EventScript_Loan)
         case 3:
             call(PinestampRanch_EventScript_HowItWorks)
+        case 4:
+            call(PinestampRanch_EventScript_BuyHatchery)
+        case 5:
+            call(PinestampRanch_EventScript_Order)
         default:
             msgbox(format("Right, then. Back to work!"))
     }
@@ -225,7 +236,18 @@ script(local) PinestampRanch_EventScript_Lessons {
                 message(format("{PLAYER} learned how to make better hay!"))
                 waitfanfare
                 waitmessage
-                msgbox(format("I don't think there's much more I can teach you about keeping them. Bring me some new faces for the paddock!"))
+                msgbox(format("That's keeping them seen to. There's one thing left I'd like to show you, though."))
+            case RANCH_QUEST_BREED:
+                checkitemspace(ITEM_EVERSTONE)
+                if (var(VAR_RESULT) == FALSE) {
+                    msgbox(format("You've hatched one! I've got something for you, but your Bag's full to bursting. Make a bit of room and come back, will you?"))
+                    return
+                }
+                completequest(QUEST_RANCH_BREED)
+                msgbox(format("Look at that! There wasn't anybody there yesterday, and now there is. I never get tired of it."))
+                giveitem(ITEM_EVERSTONE)
+                msgbox(format("Give that to one of a pair to hold, and the young one's likely to take after it in temper. It keeps the kind, too, if they're from far away."))
+                msgbox(format("People will be asking now, you know. If somebody wants a Pokémon like one of ours, they'll pin it up on the farm's notice board. Come and see me if you've got one to send."))
         }
         call(PinestampRanch_EventScript_NextLesson)
         callnative(Ranch_GetQuest)
@@ -240,7 +262,16 @@ script(local) PinestampRanch_EventScript_NextLesson {
         case RANCH_QUEST_PHONE: startquest(QUEST_RANCH_PHONE)
         case RANCH_QUEST_WOOL: startquest(QUEST_RANCH_WOOL)
         case RANCH_QUEST_FEED: startquest(QUEST_RANCH_FEED)
+        // Ranch_CheckBreedLesson starts the sixth, for saves that were already up to it as well
     }
+    return
+}
+
+script(local) PinestampRanch_EventScript_BreedLesson {
+    msgbox(format("You know what this place could do with? Some little ones!\pTell me which two to put together, and I'll make them up a bed in the barn. They have to get along, mind. You can't argue them into it."))
+    msgbox(format("If they've both had their feed, there might be an egg in the morning. It needs a day in the straw, and then it's ready. I won't let it hatch until you're here to see it!"))
+    msgbox(format("Leave some room for it, that's all. An egg takes up a place, the same as anybody else."))
+    startquest(QUEST_RANCH_BREED)
     return
 }
 
@@ -271,6 +302,15 @@ script(local) PinestampRanch_EventScript_Hint {
             message(format("Next time you're out of town, give me a ring. It's in your Rotom Phone, under CALL. I'll tell you how they all are."))
         case RANCH_QUEST_WOOL:
             message(format("Wool next! When there's a fleece ready, collect it, then take it to the florist on market day. Wednesdays and Saturdays, mind."))
+        case RANCH_QUEST_BREED:
+            callnative(Ranch_GetEggHere)
+            if (var(VAR_RESULT) == RANCH_NEST_READY) {
+                message(format("It's rocking about in there! Go on, go and see who it is."))
+            } elif (var(VAR_RESULT) == RANCH_NEST_EGG) {
+                message(format("There's an egg! It's keeping warm in the straw. Come back tomorrow, and it'll be ready."))
+            } else {
+                message(format("Pick two of them who get along. It's under PAIRS, when you look at the herd. Then keep them fed, and look in each morning."))
+            }
         default:
             message(format("Feed's only wheat, you know. If you grow some, you can make your own at the work table in your cottage."))
     }
@@ -293,6 +333,10 @@ script(local) PinestampRanch_EventScript_Tip {
             message(format("We're nearly out of feed. I'd top the bin up if I were you."))
         case RANCH_TIP_READY:
             message(format("Ready for you to collect: {STR_VAR_1}."))
+        case RANCH_TIP_EGG_READY:
+            message(format("There's an egg rocking about in the straw! It's ready when you are."))
+        case RANCH_TIP_EGG:
+            message(format("There's an egg keeping warm in the straw. It should be ready tomorrow."))
         case RANCH_TIP_BRUSH:
             message(format("{STR_VAR_1} hasn't had a brush today. The better they know you, the more they make!"))
         default:
@@ -306,6 +350,182 @@ script(local) PinestampRanch_EventScript_HowItWorks {
     msgbox(format("Tell me at the barn who's staying and who's going. They're still yours, and you can take them along whenever you like. Nothing about them changes, except that they'll know you better."))
     msgbox(format("Each of them eats one feed a day, out of the bin. I'll feed six for you. Brush them when you can!\pA hungry one doesn't make anything, and sulks a bit. But it won't run off."))
     msgbox(format("The stars are how good they are at it. They're born with some of that, and the rest is how well they know you.\pA Lillipup or a Growlithe is worth having, too. With one of those about, you can collect from everybody at once."))
+    callnative(Ranch_GetQuest)
+    if (var(VAR_0x8004) >= RANCH_QUEST_BREED) {
+        msgbox(format("As for eggs, it's just like a day care. A pair that get along might have one each morning, if they've both eaten and there's room for it.\pWhat's in it takes after the two of them. Ditto's no use for wool, but it gets along with nearly anybody."))
+        msgbox(format("It takes a day, and then it waits for you. The little one starts work two days after that. Or take the egg with you, and walk it yourself."))
+    }
+    return
+}
+
+script(local) PinestampRanch_EventScript_BuyHatchery {
+    showmoneybox(17, 0)
+    msgbox(format("A hatchery? There's a spot west of the barn, by the trees. With a shed of its own, we could look after two pairs at once.\pIt comes to ¥12,000. Shall I start?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        hidemoneybox
+        msgbox(format("Fair enough. One pair's plenty to be going on with."))
+        return
+    }
+    checkmoney(12000)
+    if (var(VAR_RESULT) == FALSE) {
+        hidemoneybox
+        msgbox(format("Ah. You're a bit short. It'll keep!"))
+        return
+    }
+    hidemoneybox
+    msgbox(format("Right! I've got the planks already. I was hoping you'd say that."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_SHOP)
+    waitse
+    playse(SE_M_STRENGTH)
+    delay(24)
+    playse(SE_M_VITAL_THROW2)
+    delay(24)
+    playse(SE_M_STRENGTH)
+    callnative(Ranch_BuyHatcheryHere)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("The hatchery's built! There's room for two pairs now."))
+    waitfanfare
+    waitmessage
+    return
+}
+
+// ---- Breeding orders. Deng asks twice, and about a shiny first ----
+
+script(local) PinestampRanch_EventScript_Order {
+    callnative(Ranch_GetOrderHere)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Nobody's asking for anybody just now."))
+        return
+    }
+    message(gStringVar4)
+    waitmessage
+    waitbuttonpress
+    msgbox(format("Have we got one like that? You show me which."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(Ranch_OpenOrderScreen)
+    waitstate
+    if (var(VAR_RESULT) != RANCH_SCREEN_CHOSE) {
+        msgbox(format("No hurry! It'll stay up on the board until they find somebody else."))
+        return
+    }
+    callnative(Ranch_GetNameHere)
+    if (var(VAR_RESULT) == TRUE) {
+        message(format("Hang on! {STR_VAR_1} is shiny! You might never see another. Really send it?"))
+        waitmessage
+        call(PinestampRanch_EventScript_AskSend)
+        if (var(VAR_RESULT) != 0) {
+            msgbox(format("Phew. I'd have cried."))
+            return
+        }
+    }
+    copyvar(VAR_0x8009, VAR_0x8004)
+    callnative(Ranch_GetOrderHere)
+    copyvar(VAR_0x8004, VAR_0x8009)
+    callnative(Ranch_GetNameHere)
+    message(format("{STR_VAR_1}, for {STR_VAR_3}? They'll pay ¥{STR_VAR_2}."))
+    waitmessage
+    call(PinestampRanch_EventScript_AskSend)
+    if (var(VAR_RESULT) == 0) {
+        message(format("You won't get {STR_VAR_1} back, you know. Are you quite sure?"))
+        waitmessage
+        call(PinestampRanch_EventScript_AskSend)
+    }
+    if (var(VAR_RESULT) != 0) {
+        msgbox(format("I don't blame you. {STR_VAR_1} can stay right here."))
+        return
+    }
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(Ranch_SellToOrderHere)
+    copyvar(VAR_0x8009, VAR_RESULT)
+    delay(16)
+    playse(SE_SHOP)
+    waitse
+    fadescreen(FADE_FROM_BLACK)
+    if (var(VAR_0x8009) == TRUE) {
+        msgbox(format("{STR_VAR_1} went off without a backward glance. It's going to be spoilt rotten.\pAnd here's what they paid: ¥{STR_VAR_2}!"))
+    }
+    return
+}
+
+// "No" first. VAR_RESULT = 0 for yes
+script(local) PinestampRanch_EventScript_AskSend {
+    dynmultichoice(20, 8, FALSE, 2, 1, DYN_MULTICHOICE_CB_NONE, "Yes", "No")
+    return
+}
+
+// On the farm's notice board, with the others. VAR_0x8007 counts them
+script PinestampRanch_EventScript_BoardOrder {
+    callnative(Ranch_GetOrderHere)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    addvar(VAR_0x8007, 1)
+    showmonpic(VAR_0x8006, 10, 3)
+    message(gStringVar4)
+    waitmessage
+    waitbuttonpress
+    hidemonpic
+    return
+}
+
+// ---- Eggs ----
+
+// The nest by the hatchery. With two eggs, it's about the one that's nearer to hatching. The herd's screens have them both
+script(local) PinestampRanch_EventScript_Egg {
+    callnative(Ranch_GetEggHere)
+    switch (var(VAR_RESULT)) {
+        case RANCH_NEST_READY:
+            message(format("The egg's rocking about!\nIt looks ready to hatch."))
+            waitmessage
+            dynmultichoice(0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, "Watch it hatch", "Take the egg", "Leave it")
+            if (var(VAR_RESULT) == 0) {
+                call(PinestampRanch_EventScript_Hatch)
+            } elif (var(VAR_RESULT) == 1) {
+                call(PinestampRanch_EventScript_TakeEgg)
+            }
+        case RANCH_NEST_EGG:
+            message(format("There's an egg, snug in the straw.\nIt should hatch tomorrow."))
+            waitmessage
+            dynmultichoice(0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, "Leave it", "Take the egg")
+            if (var(VAR_RESULT) == 1) {
+                call(PinestampRanch_EventScript_TakeEgg)
+            }
+        default:
+            msgbox(format("Clean straw, with a hollow in the middle. All it needs is an egg."))
+    }
+    return
+}
+
+// VAR_0x8004 = the egg, and it's ready
+script(local) PinestampRanch_EventScript_Hatch {
+    copyvar(VAR_0x8009, VAR_0x8004)
+    closemessage
+    callnative(EggHatchAtRanch)
+    waitstate
+    copyvar(VAR_0x8004, VAR_0x8009)
+    callnative(Ranch_GetNameHere)
+    msgbox(format("{STR_VAR_1} has joined the herd! It can start work in two days' time."))
+    return
+}
+
+// VAR_0x8004 = the egg
+script(local) PinestampRanch_EventScript_TakeEgg {
+    callnative(Ranch_TakeEggHere)
+    if (var(VAR_RESULT) == RANCH_PARTY_FULL) {
+        playse(SE_FAILURE)
+        msgbox(format("Your party's full. There's no room for an egg."))
+        return
+    }
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} took the egg.\nIt's lovely and warm."))
+    waitfanfare
+    waitmessage
     return
 }
 
@@ -363,6 +583,7 @@ script PinestampRanch_EventScript_DengRings {
     switch (var(VAR_0x8004)) {
         case RANCH_NEWS_FIRST_EGG: pokenavcall(PinestampRanch_Text_FirstEgg)
         case RANCH_NEWS_NO_FEED: pokenavcall(PinestampRanch_Text_NoFeed)
+        case RANCH_NEWS_PAIR_EGG: pokenavcall(PinestampRanch_Text_PairEgg)
         default: pokenavcall(PinestampRanch_Text_StoreFull)
     }
     waitmessage
@@ -373,6 +594,10 @@ script PinestampRanch_EventScript_DengRings {
 
 text PinestampRanch_Text_FirstEgg {
     format("DENG: {PLAYER}! It's Deng, at the ranch. We've got an egg! Our very first one!\pIt's still warm. Come and see! Well, when you're passing.", 168)
+}
+
+text PinestampRanch_Text_PairEgg {
+    format("DENG: {PLAYER}! There's an egg! Not one of Chansey's. This one's got somebody in it!\pGive it a day in the straw. I'll make it wait until you're here to see it hatch.", 168)
 }
 
 text PinestampRanch_Text_NoFeed {
@@ -494,6 +719,19 @@ script(local) PinestampRanch_EventScript_OpenHerd {
     fadescreen(FADE_TO_BLACK)
     callnative(Ranch_OpenHerdScreen)
     waitstate
+    if (var(VAR_RESULT) == RANCH_SCREEN_HATCH) {
+        call(PinestampRanch_EventScript_Hatch)
+    }
+    return
+}
+
+script(local) PinestampRanch_EventScript_OpenPairs {
+    fadescreen(FADE_TO_BLACK)
+    callnative(Ranch_OpenPairsScreen)
+    waitstate
+    if (var(VAR_RESULT) == RANCH_SCREEN_HATCH) {
+        call(PinestampRanch_EventScript_Hatch)
+    }
     return
 }
 
@@ -517,6 +755,14 @@ script PinestampRanch_EventScript_Place {
             msgbox(format("A stake with a bit of string on it.\n“Paddock goes here! Deng”"))
         case RANCH_PLACE_SHUT_BARN:
             msgbox(format("A big old barn. You can hear Deng's broom has been busy, but there's nobody living here yet."))
+        case RANCH_PLACE_HATCHERY:
+            call(PinestampRanch_EventScript_OpenPairs)
+            releaseall
+            end
+        case RANCH_PLACE_NEST:
+            call(PinestampRanch_EventScript_Egg)
+        case RANCH_PLACE_HATCHERY_SIGN:
+            msgbox(format("“Hatchery. Quiet, please!”\nThere's a little egg painted on it."))
         case RANCH_PLACE_SIGN:
             msgbox(format("“Please shut the gate!”\nThere isn't a gate."))
         default:

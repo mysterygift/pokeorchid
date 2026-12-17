@@ -3,7 +3,7 @@
 Tiksi is the post-game region to the west of Tosa. The owner wants much more depth in its routes and dungeons, and a heavy Sinnoh influence. This is
 the audit of what's there and the plan for the rest.
 
-Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). Everything after them is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
+Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built, tested in the emulator and on `dev`** (17 December 2026). Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
 questions are at the end.
 
 The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the game:
@@ -14,6 +14,9 @@ The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the
 | `region_plan.png` | Where the new pieces would go |
 | `route_402_looks.png` | Route 402 in three looks. **A was picked** |
 | `route402.png`, `south_face.png` | The two maps phase 2 built, drawn from the installed tilesets |
+| `route407_plan.png` | Route 407, labelled, with a graph of the road's height. **Picked as drawn** and built |
+| `route401_plan.png` | Route 401, the same way. **Picked** and built |
+| `ube_city.png`, `silph_co.png` | Ube City filled in, and the two floors of the Silph Co. office. **Picked** and built |
 | `north_rugged.png` | Route 402 as picked, beside an example of the harsher ground in the north |
 | `mt_drake_looks.png` | The same cave inside Mt. Drake in three looks. **1 was picked** |
 
@@ -35,6 +38,7 @@ Picked on 16 December 2026:
 - **Mt. Drake's caves use the purple look,** number 1, Mt. Coronet.
 - **Outdoors uses look A.** Tiksi is "a dry and brutal region. The cold path and cave is an outlier."
 - **The land is rugged and harsh:** "lots of inclines and declines, lots of jagged edges and cliff paths, and lots of sand". Route 402 keeps the mockup that was picked, and **the further north, the harsher**. See "Rugged ground".
+- **Routes wind,** "and shift in altitude and direction much more (but still keep the general sense of direction)", inside the size they are now. Water is crossed on Kantu Falls' plank bridges.
 - **The shrines are ancient, with nothing man-made in them.** See "The shrines".
 - **The way there is an old Team Torrent smuggling ship from Wavebreak Town.** After the League, Captain Stern calls and asks the player to meet there.
 - **Everyone in Tiksi calls the player "Outsider".** It isn't rude, it's just the culture. See "How people talk".
@@ -101,7 +105,7 @@ As found before phase 1.
 | Map | Size | Tileset after General | State |
 |---|---|---|---|
 | Furong Village | 26 x 20 | Dewford | Painted. Centre, two houses, a pier with a boat |
-| Ube City | 32 x 28 | UbeCity | Painted, but wide and empty. Centre, Mart, two houses. The Silph Co. office has no door |
+| Ube City | 32 x 28 | UbeCity | Painted, but wide and empty. Centre, Mart, two houses. The Silph Co. office had no door until phase 3 |
 | Drake Base Camp | 30 x 24 | Lavaridge | Painted. Centre, Mart, two houses |
 | Tanglyn Town | 33 x 28 | Lilycove | Painted, with the owner's own edits. Centre, two houses (shut), the Mural Hall ("closed for restoration") |
 | Tanoby Delta | 44 x 36 | TanobyDelta | Painted. Five sealed chambers, four on islets and a big one in the middle, with Unown pillars |
@@ -475,7 +479,7 @@ Built on 16 December 2026 and tested in the emulator.
 - **`gTileset_General_Tiksi`:** General's own tiles with dry palettes, as `gTileset_General_Holon` does it. All 20 outdoor maps in Tiksi use it, because the main tileset isn't reloaded at a map edge. Caves and
   interiors don't.
 - **`gTileset_Tiksi`:** the second tileset for the routes, Mt. Drake's faces and Frigo Cave's outside. Holon's carved stone on gold grass, rock and sand (0x200 to 0x205), then General's ground, scrub, trees, rock and banks
-  again from 0x210, with pale sand where the grass was. 15 tiles used of 512, and palettes 09 to 12 are free.
+  again from 0x210, with pale sand where the grass was. Phase 3 added Kantu Falls' bridge (0x208 to 0x20A) and the town squares seen from the routes. 251 tiles used of 512, and no palette is free.
 - **The towns and Tanoby Delta** have dry copies of their own second tilesets (`gTileset_Dewford_Tiksi` and so on). Palettes only, so the maps look as they did, but gold.
 - **Route 402** is the picked mockup, square for square, with its sign added. It grew from 30 x 60 to 40 x 56. Its river ends in a small pool on Route 401, which phase 3 can replace.
 - **Mt. Drake's South Face** is the piece of the harsher north, 40 x 40. The gorge at the top of 402 carries on into it, then: up onto sand, up again by the far stair, west along a high shelf and over a spur, and down
@@ -486,7 +490,29 @@ Built on 16 December 2026 and tested in the emulator.
 - **Not done:** Route 402's five trainers and its items come with phase 5. The handholds for climbing need a mockup, also in phase 5. The other routes are still placeholders, only gold now. Surf and the two
   waterfalls on 402 are set up as on Kantu Falls, but nobody has swum them yet.
 
-**For the next maps:** `dev_scripts/tiksi/tileset.py` makes the tilesets and `maps.py` the two maps. Both stop rather than overwrite a file that was edited after they wrote it. Where a town or a map with another second
+### What phase 3 did
+
+16 and 17 December 2026. Each map is its picked mockup, with signs added.
+
+- **Route 401.** Three shelves above a beach, from Furong to Gavani Path: 304 steps, five climbs and five drops, with a plank bridge over the river from Route 402. Six trainers, Lv. 56 to 59 (Dmitri, Perrin, Ansel,
+  Timo, Marit and Aldous), six items and two hidden ones. Team Torrent's crates are on the beach. Ines still guards Gavani Path. Song: Route 202.
+- **Ube City.** An awning shop with a tea seller outside, a block of flats, dry shrubs, and a door to the Silph Co. office. The shop and the flats have no insides. Song: Hearthome City.
+- **The Silph Co. office.** Two floors (`UbeCity_SilphCo_1F` and `_2F`), two trainers at Lv. 59 to 61 (Florian and Ingrid), and a counter selling special balls and the items Pokémon evolve with when traded. Upstairs the manager says
+  the Pokémon came in by boat, and that somebody at Mt. Drake buys them. The delivery log says the same. The manager gives an Up-Grade once.
+- **Furong Village.** Two more people: someone mending nets and a lookout. Nobody mentions the bad dreams.
+
+- **Route 407** is the picked mockup, square for square, with a sign added. Six shelves climb from Route 401 to Ube, with a tarn, a stream, two falls and a plank bridge.
+- **Two ways up.** The long way is the road: 312 steps, five climbs and a drop, over the bridge. The short way is a stair with two Cut trees at its foot, and saves about 100 steps. The mockup had nothing on that stair, so anyone could
+  have walked up it. The trees are a dry copy of the usual one (`OBJ_EVENT_GFX_CUTTABLE_TREE_TIKSI`).
+- **Five trainers,** Lv. 59 to 61, with three or four Pokémon and chosen moves: Jory, Elke, Osric, Casimir and Radek.
+- **Five items and two hidden ones:** Max Revive, Heat Rock, Dusk Stone, Rare Candy and Expert Belt, with a Big Pearl and a Star Piece by the water.
+- **Wild Pokémon:** Luxray and Hisuian Growlithe in the grass, and Gastrodon in the tarn, with Surf and fishing tables.
+- **Town edges.** From a route, the edge of Ube City or Furong Village used to be drawn with the wrong tiles, because each map has its own second tileset. `gTileset_Tiksi` now holds the squares that can be seen, under the towns' own
+  numbers. `dev_scripts/tiksi/seams.py` checks every join. **Tanglyn Town and Drake Base Camp still have the fault,** seen from Routes 406 and 408 and from the North Face. Fix them in phase 7, with their maps.
+
+**If Ube's or Furong's edge is redrawn in Porymap,** run `seams.py --plan`, then `tileset.py --install`. Don't paint with the town squares at the end of `gTileset_Tiksi` (0x2C0 onwards).
+
+**For the next maps:** `dev_scripts/tiksi/tileset.py` makes the tilesets, `maps.py` Route 402 and the South Face, and `south.py --install` the south's routes. All of them stop rather than overwrite a file that was edited after they wrote it. Where a town or a map with another second
 tileset touches a route, keep the sand pieces (0x210 and up) out of the last 8 columns or 7 rows, or they'll be drawn wrongly across the edge.
 
 ## Smaller questions

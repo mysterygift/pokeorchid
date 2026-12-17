@@ -815,6 +815,46 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_SafariZone,
         .palettes = sDoorAnimPalettes_PoketopiaSafari
     },
+    {
+        .metatileNum = METATILE_BattlePark_Door_BattleFactory,
+        .tileset = &gTileset_BattlePark,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_BattleFactory,
+        .palettes = sDoorAnimPalettes_BattleFactory
+    },
+    {
+        .metatileNum = METATILE_BattlePark_Door_BattleSpire,
+        .tileset = &gTileset_BattlePark,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_BattleTower,
+        .palettes = sDoorAnimPalettes_BattleTower
+    },
+    {
+        .metatileNum = METATILE_BattlePark_Door_BattleClub,
+        .tileset = &gTileset_BattlePark,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_BattleDome,
+        .palettes = sDoorAnimPalettes_BattleDome
+    },
+    {
+        .metatileNum = METATILE_BattlePark_Door_BattleMarket,
+        .tileset = &gTileset_BattlePark,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_BattleTent,
+        .palettes = sDoorAnimPalettes_BattleTent
+    },
+    {
+        .metatileNum = METATILE_BattlePark_Door_BattleGarden,
+        .tileset = &gTileset_BattlePark,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_BattleArena,
+        .palettes = sDoorAnimPalettes_BattleArena
+    },
     // Tosa Port uses a copy of Slateport (gTileset_TosaPort) with the same metatile IDs
     {
         .metatileNum = METATILE_Slateport_Door,
@@ -1421,6 +1461,9 @@ static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx
         primary = &gTileset_General;
     // Tiksi: dry copies of General and the towns' tilesets
     if (primary == &gTileset_General_Tiksi)
+        primary = &gTileset_General;
+    // Pokétopia: the Battle Park's own copy of General keeps General's numbers
+    if (primary == &gTileset_BattleParkPrimary)
         primary = &gTileset_General;
     if (secondary == &gTileset_Dewford_Tiksi)
         secondary = &gTileset_Dewford;

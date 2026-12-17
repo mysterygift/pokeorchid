@@ -361,17 +361,17 @@
 #define TRAINER_IVAN                        337  // FREE
 #define TRAINER_CLAUDE                      338  // FREE
 #define TRAINER_ELLIOT_1                    339
-#define TRAINER_NED                         340  // FREE
-#define TRAINER_DALE                        341  // FREE
+#define TRAINER_PERRIN                      340  // Route 401 (was TRAINER_NED)
+#define TRAINER_DMITRI                      341  // Route 401 (was TRAINER_DALE)
 #define TRAINER_NOLAN                       342  // FREE
-#define TRAINER_BARNY                       343  // FREE
-#define TRAINER_WADE                        344  // FREE
-#define TRAINER_CARTER                      345  // FREE
+#define TRAINER_TIMO                        343  // Route 401 (was TRAINER_BARNY)
+#define TRAINER_ANSEL                       344  // Route 401 (was TRAINER_WADE)
+#define TRAINER_MARIT                       345  // Route 401 (was TRAINER_CARTER)
 #define TRAINER_ELLIOT_2                    346
 #define TRAINER_ELLIOT_3                    347
 #define TRAINER_ELLIOT_4                    348
 #define TRAINER_ELLIOT_5                    349
-#define TRAINER_RONALD                      350  // FREE
+#define TRAINER_ALDOUS                      350  // Route 401 (was TRAINER_RONALD)
 #define TRAINER_JACOB                       351  // FREE
 #define TRAINER_ANTHONY                     352  // FREE
 #define TRAINER_BENJAMIN_1                  353
@@ -380,7 +380,7 @@
 #define TRAINER_BENJAMIN_4                  356
 #define TRAINER_BENJAMIN_5                  357
 #define TRAINER_ABIGAIL_1                   358
-#define TRAINER_JASMINE                     359  // FREE
+#define TRAINER_FLORIAN                     359  // Silph Co., Ube City (was TRAINER_JASMINE)
 #define TRAINER_ABIGAIL_2                   360
 #define TRAINER_ABIGAIL_3                   361
 #define TRAINER_ABIGAIL_4                   362
@@ -396,7 +396,7 @@
 #define TRAINER_MARIA_4                     372
 #define TRAINER_MARIA_5                     373
 #define TRAINER_CAMDEN                      374  // FREE
-#define TRAINER_DEMETRIUS                   375  // FREE
+#define TRAINER_INGRID                      375  // Silph Co., Ube City (was TRAINER_DEMETRIUS)
 #define TRAINER_ISAIAH_1                    376
 #define TRAINER_PABLO_1                     377
 #define TRAINER_CHASE                       378  // FREE
@@ -587,7 +587,7 @@
 #define TRAINER_CATHERINE_3                 563
 #define TRAINER_CATHERINE_4                 564
 #define TRAINER_CATHERINE_5                 565
-#define TRAINER_JULIO                       566  // FREE
+#define TRAINER_JORY                        566  // Route 407 (was TRAINER_JULIO)
 #define TRAINER_GRUNT_SEAFLOOR_CAVERN_5     567  // FREE
 #define TRAINER_GRUNT_UNUSED                568  // FREE
 #define TRAINER_GRUNT_MT_PYRE_4             569  // FREE
@@ -597,12 +597,12 @@
 #define TRAINER_LILITH                      573
 #define TRAINER_CRISTIAN                    574
 #define TRAINER_SYLVIA                      575
-#define TRAINER_LEONARDO                    576  // FREE
-#define TRAINER_ATHENA                      577  // FREE
-#define TRAINER_HARRISON                    578  // FREE
+#define TRAINER_ELKE                        576  // Route 407 (was TRAINER_LEONARDO)
+#define TRAINER_OSRIC                       577  // Route 407 (was TRAINER_ATHENA)
+#define TRAINER_CASIMIR                     578  // Route 407 (was TRAINER_HARRISON)
 #define TRAINER_GRUNT_MT_CHIMNEY_2          579  // FREE
 #define TRAINER_CLARENCE                    580  // FREE
-#define TRAINER_TERRY                       581  // FREE
+#define TRAINER_RADEK                       581  // Route 407 (was TRAINER_TERRY)
 #define TRAINER_NATE                        582
 #define TRAINER_KATHLEEN                    583
 #define TRAINER_CLIFFORD                    584

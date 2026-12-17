@@ -102,7 +102,12 @@ const struct SideQuest gSideQuests[QUEST_COUNT] =
         .donedesc = COMPOUND_STRING("Deng taught you how to make\nbetter hay."),
         .map = sText_PinestampTown, .sprite = ITEM_RICH_MULCH, .spritetype = ITEM,
     },
-    [QUEST_14] = PLACEHOLDER_QUEST(14),
+    [QUEST_RANCH_BREED] = {
+        .name = COMPOUND_STRING("Good Breeding"),
+        .desc = COMPOUND_STRING("Pair up two of the herd, and\nhatch the egg they have."),
+        .donedesc = COMPOUND_STRING("Deng gave you an Everstone\nfor the next one."),
+        .map = sText_PinestampTown, .sprite = ITEM_EVERSTONE, .spritetype = ITEM,
+    },
     [QUEST_15] = PLACEHOLDER_QUEST(15), [QUEST_16] = PLACEHOLDER_QUEST(16), [QUEST_17] = PLACEHOLDER_QUEST(17),
     [QUEST_18] = PLACEHOLDER_QUEST(18), [QUEST_19] = PLACEHOLDER_QUEST(19), [QUEST_20] = PLACEHOLDER_QUEST(20),
     [QUEST_21] = PLACEHOLDER_QUEST(21), [QUEST_22] = PLACEHOLDER_QUEST(22), [QUEST_23] = PLACEHOLDER_QUEST(23),

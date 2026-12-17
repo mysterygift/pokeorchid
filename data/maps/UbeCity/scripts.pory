@@ -21,14 +21,14 @@ UbeCity_Text_Sign0:
 
 UbeCity_Text_Sign1:
 	.string "SILPH CO. TIKSI SALES OFFICE\n"
-	.string "Closed today.$"
+	.string "Please come in.$"
 
 `
 
 // --- tiksi_people.py (generated) ---
 
 script UbeCity_EventScript_TiksiNpc1 {
-    msgbox(format("Silph Co.'s Tiksi office! Well… it's more of a cupboard. Sales have been slow, Outsider."), MSGBOX_NPC)
+    msgbox(format("Silph Co.'s Tiksi office! Two whole floors, and I've never seen a customer come out, Outsider."), MSGBOX_NPC)
 }
 
 script UbeCity_EventScript_TiksiNpc2 {
@@ -43,3 +43,34 @@ script UbeCity_EventScript_TiksiNpc4 {
     msgbox(format("Hi, Outsider! My dad says Tosa people think we're backward. We've got a fountain! Have they got a fountain?"), MSGBOX_NPC)
 }
 // --- end tiksi_people.py ---
+
+script UbeCity_EventScript_SilphRep {
+    msgbox(format("Have you thought about a better Poké Ball, Outsider? I'm supposed to ask everybody. You're everybody so far today."), MSGBOX_NPC)
+}
+
+script UbeCity_EventScript_Tenant {
+    msgbox(format("Nine families in the flats, and one tap. You learn to be polite, Outsider."), MSGBOX_NPC)
+}
+
+script UbeCity_EventScript_Neighbour {
+    msgbox(format("Route 407 is all cliffs, Outsider. My knees know every step of it."), MSGBOX_NPC)
+}
+
+script UbeCity_EventScript_Flats {
+    msgbox(format("UBE FLATS\nNo hawkers. No Outsiders after dark.\pSomebody has crossed out the second line."), MSGBOX_SIGN)
+}
+
+script UbeCity_EventScript_Shop {
+    msgbox(format("The awning shop. The shelves are bare until the next cart, but there's tea at the stall outside."), MSGBOX_SIGN)
+}
+
+// The tea seller outside the awning shop.
+script UbeCity_EventScript_Tea {
+    lock
+    faceplayer
+    message(format("Tea, Outsider? Hot tea for a hot day. It works, don't ask me how."))
+    waitmessage
+    pokemart(Common_Pokemart_OrchidCafe)
+    msgbox(format("Sit in the shade and drink it slowly."))
+    release
+}

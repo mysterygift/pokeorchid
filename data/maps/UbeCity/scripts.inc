@@ -45,7 +45,7 @@ UbeCity_Text_Sign1:
 # 23 "data/maps/UbeCity/scripts.pory"
 	.string "SILPH CO. TIKSI SALES OFFICE\n"
 # 24 "data/maps/UbeCity/scripts.pory"
-	.string "Closed today.$"
+	.string "Please come in.$"
 
 UbeCity_EventScript_TiksiNpc1::
 # 31 "data/maps/UbeCity/scripts.pory"
@@ -71,11 +71,59 @@ UbeCity_EventScript_TiksiNpc4::
 	return
 
 
+UbeCity_EventScript_SilphRep::
+# 48 "data/maps/UbeCity/scripts.pory"
+	msgbox UbeCity_EventScript_SilphRep_Text_0, MSGBOX_NPC
+	return
+
+
+UbeCity_EventScript_Tenant::
+# 52 "data/maps/UbeCity/scripts.pory"
+	msgbox UbeCity_EventScript_Tenant_Text_0, MSGBOX_NPC
+	return
+
+
+UbeCity_EventScript_Neighbour::
+# 56 "data/maps/UbeCity/scripts.pory"
+	msgbox UbeCity_EventScript_Neighbour_Text_0, MSGBOX_NPC
+	return
+
+
+UbeCity_EventScript_Flats::
+# 60 "data/maps/UbeCity/scripts.pory"
+	msgbox UbeCity_EventScript_Flats_Text_0, MSGBOX_SIGN
+	return
+
+
+UbeCity_EventScript_Shop::
+# 64 "data/maps/UbeCity/scripts.pory"
+	msgbox UbeCity_EventScript_Shop_Text_0, MSGBOX_SIGN
+	return
+
+
+UbeCity_EventScript_Tea::
+# 69 "data/maps/UbeCity/scripts.pory"
+	lock
+# 70 "data/maps/UbeCity/scripts.pory"
+	faceplayer
+# 71 "data/maps/UbeCity/scripts.pory"
+	message UbeCity_EventScript_Tea_Text_0
+# 72 "data/maps/UbeCity/scripts.pory"
+	waitmessage
+# 73 "data/maps/UbeCity/scripts.pory"
+	pokemart Common_Pokemart_OrchidCafe
+# 74 "data/maps/UbeCity/scripts.pory"
+	msgbox UbeCity_EventScript_Tea_Text_1
+# 75 "data/maps/UbeCity/scripts.pory"
+	release
+	return
+
+
 UbeCity_EventScript_TiksiNpc1_Text_0:
 # 31 "data/maps/UbeCity/scripts.pory"
-	.string "Silph Co.'s Tiksi office! Well… it's more\n"
-	.string "of a cupboard. Sales have been slow,\l"
-	.string "Outsider.$"
+	.string "Silph Co.'s Tiksi office! Two whole\n"
+	.string "floors, and I've never seen a customer\l"
+	.string "come out, Outsider.$"
 
 UbeCity_EventScript_TiksiNpc2_Text_0:
 # 35 "data/maps/UbeCity/scripts.pory"
@@ -94,3 +142,42 @@ UbeCity_EventScript_TiksiNpc4_Text_0:
 	.string "Hi, Outsider! My dad says Tosa people\n"
 	.string "think we're backward. We've got a\l"
 	.string "fountain! Have they got a fountain?$"
+
+UbeCity_EventScript_SilphRep_Text_0:
+# 48 "data/maps/UbeCity/scripts.pory"
+	.string "Have you thought about a better Poké\n"
+	.string "Ball, Outsider? I'm supposed to ask\l"
+	.string "everybody. You're everybody so far\l"
+	.string "today.$"
+
+UbeCity_EventScript_Tenant_Text_0:
+# 52 "data/maps/UbeCity/scripts.pory"
+	.string "Nine families in the flats, and one tap.\n"
+	.string "You learn to be polite, Outsider.$"
+
+UbeCity_EventScript_Neighbour_Text_0:
+# 56 "data/maps/UbeCity/scripts.pory"
+	.string "Route 407 is all cliffs, Outsider. My\n"
+	.string "knees know every step of it.$"
+
+UbeCity_EventScript_Flats_Text_0:
+# 60 "data/maps/UbeCity/scripts.pory"
+	.string "UBE FLATS\n"
+	.string "No hawkers. No Outsiders after dark.\p"
+	.string "Somebody has crossed out the second\n"
+	.string "line.$"
+
+UbeCity_EventScript_Shop_Text_0:
+# 64 "data/maps/UbeCity/scripts.pory"
+	.string "The awning shop. The shelves are bare\n"
+	.string "until the next cart, but there's tea at\l"
+	.string "the stall outside.$"
+
+UbeCity_EventScript_Tea_Text_0:
+# 71 "data/maps/UbeCity/scripts.pory"
+	.string "Tea, Outsider? Hot tea for a hot day. It\n"
+	.string "works, don't ask me how.$"
+
+UbeCity_EventScript_Tea_Text_1:
+# 74 "data/maps/UbeCity/scripts.pory"
+	.string "Sit in the shade and drink it slowly.$"

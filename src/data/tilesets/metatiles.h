@@ -103,6 +103,10 @@ const u16 gMetatiles_TosaPort[] = INCBIN_U16("data/tilesets/secondary/tosa_port/
 const u16 gMetatileAttributes_TosaPort[] = INCBIN_U16("data/tilesets/secondary/tosa_port/metatile_attributes.bin");
 const u16 gMetatiles_PoketopiaCoast[] = INCBIN_U16("data/tilesets/secondary/poketopia_coast/metatiles.bin");
 const u16 gMetatileAttributes_PoketopiaCoast[] = INCBIN_U16("data/tilesets/secondary/poketopia_coast/metatile_attributes.bin");
+const u16 gMetatiles_BattleParkPrimary[] = INCBIN_U16("data/tilesets/primary/battle_park/metatiles.bin");
+const u16 gMetatileAttributes_BattleParkPrimary[] = INCBIN_U16("data/tilesets/primary/battle_park/metatile_attributes.bin");
+const u16 gMetatiles_BattlePark[] = INCBIN_U16("data/tilesets/secondary/battle_park/metatiles.bin");
+const u16 gMetatileAttributes_BattlePark[] = INCBIN_U16("data/tilesets/secondary/battle_park/metatile_attributes.bin");
 
 const u16 gMetatiles_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatiles.bin");
 const u16 gMetatileAttributes_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatile_attributes.bin");
@@ -232,6 +236,9 @@ const u16 gMetatileAttributes_Lab[] = INCBIN_U16("data/tilesets/secondary/lab/me
 // Orchid Holon: Lab metatiles + 0x29E (lab floor 0x269 with MB_INDOOR_ENCOUNTER) for Research Tower 2F
 const u16 gMetatiles_HolonLab[] = INCBIN_U16("data/tilesets/secondary/holon_lab/metatiles.bin");
 const u16 gMetatileAttributes_HolonLab[] = INCBIN_U16("data/tilesets/secondary/holon_lab/metatile_attributes.bin");
+
+const u16 gMetatiles_SilphCoTiksi[] = INCBIN_U16("data/tilesets/secondary/silph_co_tiksi/metatiles.bin");
+const u16 gMetatileAttributes_SilphCoTiksi[] = INCBIN_U16("data/tilesets/secondary/silph_co_tiksi/metatile_attributes.bin");
 
 const u16 gMetatiles_Underwater[] = INCBIN_U16("data/tilesets/secondary/underwater/metatiles.bin");
 const u16 gMetatileAttributes_Underwater[] = INCBIN_U16("data/tilesets/secondary/underwater/metatile_attributes.bin");

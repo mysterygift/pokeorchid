@@ -394,7 +394,9 @@
     "MtDrake_3F",
     "MtDrake_Peak",
     "MtDrake_WestFace",
-    "FrigoCave_Exterior"
+    "FrigoCave_Exterior",
+    "UbeCity_SilphCo_1F",
+    "UbeCity_SilphCo_2F"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",
