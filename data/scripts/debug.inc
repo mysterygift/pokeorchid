@@ -482,7 +482,7 @@ Debug_EventScript_VillaKeys::
 	release
 	end
 
-@ The next time the player comes to the town it has visitors, and then the same again for the Ribbon Syndicate
+@ The next time the player comes to the town it has visitors, then the Ribbon Syndicate, then the contests
 Debug_EventScript_VillaNextStep::
 	callnative Villa_DebugNextStep
 	release

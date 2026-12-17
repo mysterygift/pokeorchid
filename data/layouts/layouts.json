@@ -8307,6 +8307,17 @@
       "border_filepath": "data/layouts/BattleResort_SyndicateSpa/border.bin",
       "blockdata_filepath": "data/layouts/BattleResort_SyndicateSpa/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_CONTEST_HALL",
+      "name": "BattleResort_ContestHall_Layout",
+      "width": 31,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Contest",
+      "border_filepath": "data/layouts/BattleResort_ContestHall/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_ContestHall/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

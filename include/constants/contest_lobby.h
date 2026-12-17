@@ -1,0 +1,12 @@
+#ifndef GUARD_CONSTANTS_CONTEST_LOBBY_H
+#define GUARD_CONSTANTS_CONTEST_LOBBY_H
+
+// How many more Pokéblocks a Pokémon will eat
+enum ContestAppetite
+{
+    CONTEST_APPETITE_LARGE,
+    CONTEST_APPETITE_SMALL,
+    CONTEST_APPETITE_NONE,
+};
+
+#endif // GUARD_CONSTANTS_CONTEST_LOBBY_H

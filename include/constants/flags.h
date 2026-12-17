@@ -727,7 +727,7 @@
 #define FLAG_VILLA_PARTY  0x29A // Villa de Pula: the housewarming's on, until the player leaves Battle Resort (was FLAG_UNUSED_0x29A)
 #define FLAG_RESORT_HAS_SYNDICATE  0x29B // Battle Resort: the party's been, so the Ribbon Syndicate has the old palace (was FLAG_UNUSED_0x29B)
 #define FLAG_SYNDICATE_MEMBER  0x29C // Battle Resort: the player's shown the Ribbon Syndicate a ribbon (was FLAG_UNUSED_0x29C)
-#define FLAG_UNUSED_0x29D  0x29D // Unused Flag
+#define FLAG_RESORT_HAS_CONTESTS  0x29D // Battle Resort: the whole villa's furnished, so the contest hall's open (was FLAG_UNUSED_0x29D)
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
 #define FLAG_UNUSED_0x29F  0x29F // Unused Flag
 #define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
@@ -1805,6 +1805,7 @@
 #define FLAG_TEMP_RESORT_HIDE_HARU              FLAG_TEMP_4
 #define FLAG_TEMP_RESORT_HIDE_SHELLY            FLAG_TEMP_5
 #define FLAG_TEMP_RESORT_HIDE_SYNDICATE         FLAG_TEMP_6 // Orchid: hides the people the Ribbon Syndicate brings to the terraces
+#define FLAG_TEMP_RESORT_HIDE_CONTESTS          FLAG_TEMP_7 // Orchid: hides the people the contests bring, up there and on the beach
 #define FLAG_TEMP_PINESTAMP_HIDE_MARKET         FLAG_TEMP_6 // Orchid: hides the market's sellers and shoppers while it is shut
 #define FLAG_TEMP_PINESTAMP_HIDE_GARDENER      FLAG_TEMP_8 // Orchid: hides the flower lover until the player has a bed at the allotments
 #define FLAG_TEMP_PINESTAMP_MARKET_OPEN         FLAG_TEMP_7 // Orchid: the market is set up; also hides the resident who sells there

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "contest_lobby.h"
 #include "cottage.h"
 #include "decoration.h"
 #include "decoration_inventory.h"
@@ -19,6 +20,7 @@
 #include "constants/flags.h"
 #include "constants/map_groups.h"
 #include "constants/metatile_behaviors.h"
+#include "constants/moves.h"
 #include "constants/species.h"
 
 static const u16 sVillaMaps[VILLA_ROOM_COUNT] =
@@ -276,6 +278,76 @@ TEST("Villa: the party needs two furnished rooms, and the Ribbon Syndicate comes
     EXPECT(FlagGet(FLAG_RESORT_HAS_SYNDICATE));
     EXPECT(FlagGet(FLAG_TEMP_RESORT_HIDE_PARTY));
     Villa_CanHaveParty();
+    EXPECT(!gSpecialVar_Result);
+}
+
+TEST("Villa: the contest hall waits for all four rooms, and for the player to have been away")
+{
+    u32 i, room, rooms, away;
+
+    PARAMETRIZE { rooms = 3; away = TRUE; }
+    PARAMETRIZE { rooms = 4; away = FALSE; }
+    PARAMETRIZE { rooms = 4; away = TRUE; }
+
+    EmptyVilla();
+    FlagClear(FLAG_RESORT_HAS_CONTESTS);
+    FlagSet(FLAG_VILLA_KEYS);
+    for (room = 0; room < rooms; room++)
+    {
+        for (i = 0; i < VILLA_FURNISHED_PIECES; i++)
+            SetOut(&gSaveBlock1Ptr->secretBases[VILLA_FIRST_SLOT + room], i, DECOR_SMALL_CHAIR, i, 7);
+    }
+    gLastUsedWarp.mapGroup = MAP_GROUP(MAP_BATTLE_RESORT);
+    gLastUsedWarp.mapNum = away ? MAP_NUM(MAP_RESORT_BOARDWALK) : MAP_NUM(MAP_BATTLE_RESORT_VILLA_HALL);
+    Villa_EnterTown();
+    EXPECT_EQ(FlagGet(FLAG_RESORT_HAS_CONTESTS), rooms == 4 && away);
+    EXPECT_EQ(FlagGet(FLAG_TEMP_RESORT_HIDE_CONTESTS), !(rooms == 4 && away));
+}
+
+TEST("Contest hall: the judge reads out a Pokémon's condition and its moves, and what it says fits in the box")
+{
+    u8 cool = 255, full = 255;
+    u32 sheen, appetite, i;
+    u8 value;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+
+    PARAMETRIZE { sheen = 0;   appetite = CONTEST_APPETITE_LARGE; }
+    PARAMETRIZE { sheen = 200; appetite = CONTEST_APPETITE_SMALL; }
+    PARAMETRIZE { sheen = 255; appetite = CONTEST_APPETITE_NONE; }
+
+    ZeroPlayerPartyMons();
+    CreateMon(mon, SPECIES_WOBBUFFET, 50, 0, OTID_STRUCT_PLAYER_ID);
+    value = sheen;
+    SetMonData(mon, MON_DATA_COOL, &cool);
+    SetMonData(mon, MON_DATA_SHEEN, &value);
+    SetMonMoveSlot(mon, MOVE_ICE_BEAM, 0);
+    for (i = 1; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(mon, MOVE_NONE, i);
+    gSpecialVar_0x8004 = 0;
+    ContestLobby_JudgeMon();
+    EXPECT(gSpecialVar_Result);
+    EXPECT_EQ(gSpecialVar_0x8005, appetite);
+    EXPECT_EQ(StringCompare(gStringVar2, COMPOUND_STRING("Cool 255, Beauty 0, Cute 0,\nSmart 0, Tough 0")), 0);
+    EXPECT_EQ(StringCompare(gStringVar3, COMPOUND_STRING("Ice Beam: Beauty")), 0);
+
+    SetMonData(mon, MON_DATA_BEAUTY, &full);
+    SetMonData(mon, MON_DATA_CUTE, &full);
+    SetMonData(mon, MON_DATA_SMART, &full);
+    SetMonData(mon, MON_DATA_TOUGH, &full);
+    ContestLobby_JudgeMon();
+    EXPECT_LE(GetStringWidth(FONT_NORMAL, gStringVar2, 0), 208);
+}
+
+TEST("Contest hall: an Egg can't be judged")
+{
+    bool32 egg = TRUE;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+
+    ZeroPlayerPartyMons();
+    CreateMon(mon, SPECIES_WOBBUFFET, 50, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonData(mon, MON_DATA_IS_EGG, &egg);
+    gSpecialVar_0x8004 = 0;
+    ContestLobby_JudgeMon();
     EXPECT(!gSpecialVar_Result);
 }
 

@@ -202,20 +202,20 @@ static const struct BgTemplate sBgTemplatesForPokeblockMenu[] =
 const u8 *const gPokeblockNames[] =
 {
     [PBLOCK_CLR_NONE]      = NULL,
-    [PBLOCK_CLR_RED]       = COMPOUND_STRING("RED {POKEBLOCK}"),
-    [PBLOCK_CLR_BLUE]      = COMPOUND_STRING("BLUE {POKEBLOCK}"),
-    [PBLOCK_CLR_PINK]      = COMPOUND_STRING("PINK {POKEBLOCK}"),
-    [PBLOCK_CLR_GREEN]     = COMPOUND_STRING("GREEN {POKEBLOCK}"),
-    [PBLOCK_CLR_YELLOW]    = COMPOUND_STRING("YELLOW {POKEBLOCK}"),
-    [PBLOCK_CLR_PURPLE]    = COMPOUND_STRING("PURPLE {POKEBLOCK}"),
-    [PBLOCK_CLR_INDIGO]    = COMPOUND_STRING("INDIGO {POKEBLOCK}"),
-    [PBLOCK_CLR_BROWN]     = COMPOUND_STRING("BROWN {POKEBLOCK}"),
-    [PBLOCK_CLR_LITE_BLUE] = COMPOUND_STRING("LITEBLUE {POKEBLOCK}"),
-    [PBLOCK_CLR_OLIVE]     = COMPOUND_STRING("OLIVE {POKEBLOCK}"),
-    [PBLOCK_CLR_GRAY]      = COMPOUND_STRING("GRAY {POKEBLOCK}"),
-    [PBLOCK_CLR_BLACK]     = COMPOUND_STRING("BLACK {POKEBLOCK}"),
-    [PBLOCK_CLR_WHITE]     = COMPOUND_STRING("WHITE {POKEBLOCK}"),
-    [PBLOCK_CLR_GOLD]      = COMPOUND_STRING("GOLD {POKEBLOCK}")
+    [PBLOCK_CLR_RED]       = COMPOUND_STRING("Red Pokéblock"),
+    [PBLOCK_CLR_BLUE]      = COMPOUND_STRING("Blue Pokéblock"),
+    [PBLOCK_CLR_PINK]      = COMPOUND_STRING("Pink Pokéblock"),
+    [PBLOCK_CLR_GREEN]     = COMPOUND_STRING("Green Pokéblock"),
+    [PBLOCK_CLR_YELLOW]    = COMPOUND_STRING("Yellow Pokéblock"),
+    [PBLOCK_CLR_PURPLE]    = COMPOUND_STRING("Purple Pokéblock"),
+    [PBLOCK_CLR_INDIGO]    = COMPOUND_STRING("Indigo Pokéblock"),
+    [PBLOCK_CLR_BROWN]     = COMPOUND_STRING("Brown Pokéblock"),
+    [PBLOCK_CLR_LITE_BLUE] = COMPOUND_STRING("Light Blue Pokéblock"),
+    [PBLOCK_CLR_OLIVE]     = COMPOUND_STRING("Olive Pokéblock"),
+    [PBLOCK_CLR_GRAY]      = COMPOUND_STRING("Gray Pokéblock"),
+    [PBLOCK_CLR_BLACK]     = COMPOUND_STRING("Black Pokéblock"),
+    [PBLOCK_CLR_WHITE]     = COMPOUND_STRING("White Pokéblock"),
+    [PBLOCK_CLR_GOLD]      = COMPOUND_STRING("Gold Pokéblock")
 };
 
 static const struct MenuAction sPokeblockMenuActions[] =
@@ -701,7 +701,7 @@ static void DrawPokeblockMenuTitleText(void)
 {
     u8 i;
 
-    const u8 *itemName = GetItemName(ITEM_POKEBLOCK_CASE);
+    const u8 *itemName = COMPOUND_STRING("Pokéblocks"); // the case's whole name is wider than the window
     PrintOnPokeblockWindow(WIN_TITLE, itemName, GetStringCenterAlignXOffset(FONT_NORMAL, itemName, 0x48));
 
     PrintOnPokeblockWindow(WIN_SPICY,  COMPOUND_STRING("SPICY"),  0);
