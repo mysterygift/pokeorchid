@@ -144,7 +144,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_CLERK",
+      "graphics_id": "OBJ_EVENT_GFX_PETITION_CLERK",
       "x": 16,
       "y": 31,
       "elevation": 3,
@@ -181,6 +181,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TimahCity_EventScript_PetitionHana",
       "flag": "FLAG_TEMP_PETITION_HIDE_NOTABLE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PETITION_TABLE",
+      "x": 16,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WaterPetition_EventScript_Table",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PETITION_BOARD",
+      "x": 14,
+      "y": 32,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WaterPetition_EventScript_Board",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
     }
   ],
   "warp_events": [
@@ -318,6 +344,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "TimahCity_EventScript_GymSign"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 32,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "WaterPetition_EventScript_Table"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 32,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "WaterPetition_EventScript_Table"
     }
   ],
   "region": "REGION_HOENN"

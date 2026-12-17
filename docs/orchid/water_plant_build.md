@@ -110,7 +110,7 @@ In the emulator, on a test build of the same code:
 
 ### What's built
 
-Everything except the table, which waits for the owner's pick (`dev_scripts/water_plant/mockups/10` to `12`). Until it's in, the clerks stand on open ground with nothing in front of them.
+All of it, with the table the owner picked: look C, the folding table with a board beside it, and the pink-haired clerk.
 
 - **The launch,** once, outside Changu City's station. Walking onto the square from any side starts it.
 - **A clerk in five towns.** Sign for, sign against, or not yet. The cursor starts on "Not yet", so pressing A too often signs nothing. Anybody who has signed can cross it out and sign the other way until stage 2.
@@ -144,14 +144,26 @@ The owner hasn't decided. As it stands, no. `WATER_PETITION_CAN_STOP_PLANT` in `
 - The clerk says "We're here until", not "The table's here until".
 - The farmer says "It's easy for some to say no", because there's nobody to answer.
 - The result isn't posted on a notice. The clerks say it.
+- Palm stands by the lab's door, and the Marlin Co. rep at the square's east side. Where the mockups had them, they shut the lab and a house.
 - Two people who wander where the tables go stand elsewhere during stage 1: the businessman in Changu City and the girl by Timah City's gatehouse.
 
-### For the table
+### The table
 
-Its middle squares are Changu City (21, 13), Faber Town (24, 9), Pinestamp Town (13, 30), Telok Town (29, 8) and Timah City (16, 32). It's three squares wide. A sprite only blocks its own square, so the other two need blocking while it's there, and all three should run the town's clerk script, since the clerk stands behind it.
+| Town | Table's middle square | Board |
+|---|---|---|
+| Changu City | 21, 13 | 19, 13 |
+| Faber Town | 24, 9 | 23, 8 |
+| Pinestamp Town | 13, 30 | 11, 30 |
+| Telok Town | 29, 8 | 27, 8 |
+| Timah City | 16, 32 | 14, 32 |
+
+- The table and the board are sprites, so no town's tileset changed. `dev_scripts/water_plant/install_petition.py` writes them from the same drawing as the mockups, in the people's own first palette.
+- It's there at stage 1 only. A sprite blocks just its own square, so `WaterPlant_OnLoadMap` blocks the ones either side. **To move a table, change the town's `map.json` (the sprite and two signs) and `sPetitionTowns` in `src/water_plant.c`.**
+- All three squares can be signed at.
+- The clerk is the usual clerk's picture in another palette (`OBJ_EVENT_GFX_PETITION_CLERK`), which is what makes the hair pink. Other clerks in the game are as they were.
 
 ### Tested
 
-In the emulator, on a test build of the same code: the launch from all four sides; all three answers, changing one and keeping one; everybody's lines in the five towns and the Industrial Park; the result, the presents and what is said afterwards for all three answers; the vote failing, with the switch on; who is there at stages 1 to 5; and the vote waiting for somebody with a Badge behind them. No box has more than two lines.
+In the emulator, on a test build of the same code: the launch from all four sides; signing from all three squares of each table; nobody walking through a table, and open ground once it's gone; all three answers, changing one and keeping one; everybody's lines in the five towns and the Industrial Park; the result, the presents and what is said afterwards for all three answers; the vote failing, with the switch on; who is there at stages 1 to 5; and the vote waiting for somebody with a Badge behind them. No box has more than two lines. A check of the maps found no door or path that the petition cuts off.
 
 **Not tested:** a full Bag when the present is given, a market day in Pinestamp Town, the Industrial Park at stage 7, walking in over a map's edge, and play at an ordinary pace.

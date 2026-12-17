@@ -432,6 +432,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wagon;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WagonEmpty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Digger;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Forklift;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PetitionTable;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PetitionBoard;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PetitionClerk;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PrivateJet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchoolKidF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonSphere;
@@ -899,6 +902,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_WAGON_EMPTY] = &gObjectEventGraphicsInfo_WagonEmpty,
     [OBJ_EVENT_GFX_DIGGER] = &gObjectEventGraphicsInfo_Digger,
     [OBJ_EVENT_GFX_FORKLIFT] = &gObjectEventGraphicsInfo_Forklift,
+    [OBJ_EVENT_GFX_PETITION_TABLE] = &gObjectEventGraphicsInfo_PetitionTable,
+    [OBJ_EVENT_GFX_PETITION_BOARD] = &gObjectEventGraphicsInfo_PetitionBoard,
+    [OBJ_EVENT_GFX_PETITION_CLERK] = &gObjectEventGraphicsInfo_PetitionClerk,
     [OBJ_EVENT_GFX_PRIVATE_JET] = &gObjectEventGraphicsInfo_PrivateJet,
     [OBJ_EVENT_GFX_SCHOOL_KID_F] = &gObjectEventGraphicsInfo_SchoolKidF,
     [OBJ_EVENT_GFX_HOLON_SPHERE] = &gObjectEventGraphicsInfo_HolonSphere,

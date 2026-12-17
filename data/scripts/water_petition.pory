@@ -77,6 +77,25 @@ movement WaterPetition_Movement_StepIn {
 script WaterPetition_EventScript_Clerk {
     lock
     faceplayer
+    call(WaterPetition_EventScript_Sign)
+    release
+}
+
+// The table, from any of its three squares. The outer two are signs on the map, so they're there when the table isn't
+script WaterPetition_EventScript_Table {
+    if (var(VAR_WATER_PLANT_STATE) != WATER_PLANT_PETITION) {
+        end
+    }
+    lockall
+    call(WaterPetition_EventScript_Sign)
+    releaseall
+}
+
+script WaterPetition_EventScript_Board {
+    msgbox(format("TOSA WATER BOARD\nOne question, and everybody's answer."), MSGBOX_SIGN)
+}
+
+script(local) WaterPetition_EventScript_Sign {
     if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_APPROVED) {
         call(WaterPetition_EventScript_ClerkResult)
     } elif (var(VAR_WATER_PETITION) == WATER_PETITION_NOT_SIGNED) {
@@ -87,7 +106,7 @@ script WaterPetition_EventScript_Clerk {
     } else {
         call(WaterPetition_EventScript_AskAgain)
     }
-    release
+    return
 }
 
 // In Changu City, talking to the clerk or to Quek first still plays the launch

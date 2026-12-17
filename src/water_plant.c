@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "fieldmap.h"
 #include "overworld.h"
 #include "water_plant.h"
 #include "constants/desalination_plant.h"
@@ -51,13 +52,14 @@ static const struct
     u16 town;
     u16 indoors;
     u16 badge; // they only come out once this is set
+    u8 x, y;   // the table's middle square. It's three wide
 } sPetitionTowns[] =
 {
-    {MAP_CHANGU_CITY, MAP_UNDEFINED, 0},
-    {MAP_FABER_TOWN, MAP_FABER_TOWN_GYM, FLAG_BADGE02_GET},                   // Meru
-    {MAP_PINESTAMP_TOWN, MAP_UNDEFINED, 0},
-    {MAP_OLDALE_TOWN, MAP_TELOK_TOWN_PALM_LABS, FLAG_DESALINATION_PLANT_DESTROYED}, // Telok Town, and Palm
-    {MAP_TIMAH_CITY, MAP_TIMAH_CITY_GYM, FLAG_BADGE01_GET},                   // Hana
+    {MAP_CHANGU_CITY, MAP_UNDEFINED, 0, 21, 13},
+    {MAP_FABER_TOWN, MAP_FABER_TOWN_GYM, FLAG_BADGE02_GET, 24, 9}, // Meru
+    {MAP_PINESTAMP_TOWN, MAP_UNDEFINED, 0, 13, 30},
+    {MAP_OLDALE_TOWN, MAP_TELOK_TOWN_PALM_LABS, FLAG_DESALINATION_PLANT_DESTROYED, 29, 8}, // Telok Town, and Palm
+    {MAP_TIMAH_CITY, MAP_TIMAH_CITY_GYM, FLAG_BADGE01_GET, 16, 32}, // Hana
 };
 
 static bool32 IsTown(void)
@@ -167,6 +169,23 @@ static void PlacePetition(void)
             if (map == MAP_TIMAH_CITY && stage == WATER_PLANT_PETITION)
                 SetObjEventTemplateCoords(LOCALID_TIMAH_PICNICKER, 10, 32);
             return;
+        }
+    }
+}
+
+// From RunOnLoadMapScript, on every map. The table's sprite only blocks its own square, so the ground blocks the other two
+void WaterPlant_OnLoadMap(void)
+{
+    u32 i, map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+
+    if (VarGet(VAR_WATER_PLANT_STATE) != WATER_PLANT_PETITION)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sPetitionTowns); i++)
+    {
+        if (map == sPetitionTowns[i].town)
+        {
+            MapGridSetMetatileImpassabilityAt(sPetitionTowns[i].x - 1 + MAP_OFFSET, sPetitionTowns[i].y + MAP_OFFSET, TRUE);
+            MapGridSetMetatileImpassabilityAt(sPetitionTowns[i].x + 1 + MAP_OFFSET, sPetitionTowns[i].y + MAP_OFFSET, TRUE);
         }
     }
 }
