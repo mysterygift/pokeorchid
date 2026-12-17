@@ -58,8 +58,8 @@ For Pak's last battle, or anything else that comes after:
 - **The scripts** are all in `data/scripts/tycoon_choi_tiksi.pory`. The maps only call in: `FurongVillage`, its two houses, `QuietCove` and `QuietCove_SeaCave`.
 - **The maps** are drawn by `dev_scripts/tiksi/cove.py`, from tiles that were already there. The cove uses Furong's own tileset, so the two join up.
 - **Furong changed a little:** two squares of hedge at the bottom are now open ground under the thorns, the squares past the map's edge are sea instead of bushes, and the sand at the top has a shoreline.
-- **Shared with part one:** `VAR_CHOI_STORY`, `constants/tycoon_choi.h` and `Voyage_BufferCode` are copied from part one's branch, letter for letter, so the two should merge without a conflict. **Until part one is on `dev`, only
-  the debug menu can start this.**
+- **Shared with part one:** `VAR_CHOI_STORY`, `constants/tycoon_choi.h` and `Voyage_BufferCode` are copied from part one's branch, letter for letter. The two merged without a conflict, and this now
+  starts by itself, in whichever order Matt and part one are finished.
 - **Debug menu:** Scripts, "Choi in Tiksi: next". The first press sets up what has to come first, and each one after that moves the story on a step.
 
 ## Tested
@@ -71,7 +71,12 @@ In the emulator, on a debug save:
 - Losing to Choi: nothing moves on, and Choi is still there.
 - The debug menu's script, all the way round and back to the start.
 
-The battles were entered and then ended by the test, not fought, so **nobody has checked how hard they are**. It also hasn't been played straight on from part one, which is on another branch.
+The battles were entered and then ended by the test, not fought, so **nobody has checked how hard they are**.
+
+Again with part one merged in, in one unbroken run: part one from Telok Town to the jetty, then Matt, then this, to both islands. Furong changed by itself, and did with Matt beaten first as well. **One thing had to be put right:** the line
+where Lian says her word ran to three rows, so `LUNARWING` was below the bottom of the box and never seen.
+
+Both words again, from Captain Stern in Furong and in Wavebreak Town and from Lian indoors and out, and not once they've been used.
 
 ## Assumptions
 
@@ -84,4 +89,6 @@ The owner asked for this to be built without waiting. **Each is easy to change.*
 5. **Choi is arrested,** unlike Lee, who flew out, and like Matt.
 6. The crew, their teams and levels, the name of the boat and all the words.
 7. The cove shows up as Furong Village on the map, and has no name of its own.
-8. The wild Pokémon in the sea cave feed on dreams: Drowzee, Hypno, Musharna, Haunter, Mismagius and so on, Lv. 64 to 67.
+8. **Both words can be heard again** by anybody who skipped past one, until it's been used. Captain Stern repeats `NIGHTMARE`, on the pier at Furong and on the dock in Wavebreak Town, and Lian repeats `LUNARWING`. It's how the
+   ship's captain repeats `SOULDEW` in part one. `DELTA` (Captain Stern) and `SEAGALLOP` (the old sailor at the ranch) could be heard again already.
+9. The wild Pokémon in the sea cave feed on dreams: Drowzee, Hypno, Musharna, Haunter, Mismagius and so on, Lv. 64 to 67.

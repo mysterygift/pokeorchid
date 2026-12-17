@@ -4,6 +4,9 @@ const CARGO_DOOR_X = 16
 const CARGO_DOOR_Y = 1
 
 mapscripts ChanguAirport_Cargo_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(PakStory_EventScript_PlaceCargo)
+    }
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_CHANGU_CARGO_DOOR_OPEN)) {
             call(ChanguAirport_Cargo_EventScript_OpenDoor)

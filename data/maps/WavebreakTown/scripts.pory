@@ -44,12 +44,17 @@ script WavebreakTown_EventScript_Npc7 {
 script WavebreakTown_EventScript_Stern {
     lock
     faceplayer
-    call(PakLast_EventScript_Stern)
     if (var(VAR_TIKSI_STORY) < 3) {
         msgbox(format("There you are, {PLAYER}. Look at this old tub. Not much, is she?\pShe's a smuggling ship. Team Torrent ran her out of this dock at night, when nobody was left in Wavebreak to ask questions."))
         msgbox(format("I've read her log. It's the same course every time: Tiksi, the land across the water. Tosa and Tiksi have hardly spoken in a hundred years.\pHer last crossing took a full crew over. She came back with barely enough hands to steer."))
         msgbox(format("So most of them are still there, and I want to know why. The League has no say in Tiksi, but a Champion can go where they like.\pIt's hard country: sand, cliffs and wild Pokémon stronger than any in Tosa. And they'll call you Outsider. They mean no harm by it. It's simply what you are, over there."))
         setvar(VAR_TIKSI_STORY, 3)
+    } else {
+        call(PakLast_EventScript_Stern)
+        if (var(VAR_RESULT) == FALSE) {
+            call(PakStory_EventScript_Stern)
+            call(ChoiTiksi_EventScript_NightmareAgain)
+        }
     }
     msgbox(format("She still floats, and I know the course. Shall we sail for Tiksi?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {

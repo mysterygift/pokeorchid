@@ -1,0 +1,388 @@
+// Tycoon Pak, part one: who's selling Holon's Pokémon in Tosa (docs/orchid/tycoon_pak.md). VAR_PAK_STORY is how far it's got.
+// The maps call in here: Juran City (the phone call and an owner), Wavebreak Town (Captain Stern), Tosa Port and Changu City (the other
+// two owners), the casino's counting room (the teller) and Changu Airport's cargo hall
+
+// ---- Setting the maps up ----
+
+// VAR_RESULT = whether it can start: the Champion, with Tycoon Lee gone, who's heard Stern out about Tiksi
+script PakStory_EventScript_CheckReady {
+    callnative(JuranCasino_GetState)
+    if (var(VAR_PAK_STORY) < PAK_STORY_ASKED && flag(FLAG_SYS_GAME_CLEAR) && var(VAR_TIKSI_STORY) >= 3 && var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
+        setvar(VAR_RESULT, TRUE)
+    } else {
+        setvar(VAR_RESULT, FALSE)
+    }
+    return
+}
+
+// ON_TRANSITION, for the three owners. FLAG_TEMP_2 hides them, and their Pokémon
+script PakStory_EventScript_PlaceOwner {
+    if (var(VAR_PAK_STORY) < PAK_STORY_ASKED) {
+        setflag(FLAG_TEMP_2)
+    }
+    return
+}
+
+// ---- 1. The phone call, in Juran City ----
+
+script PakStory_EventScript_Call {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    delay(40)
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(PakStory_Text_Call)
+    waitmessage
+    closemessage
+    setvar(VAR_PAK_STORY, PAK_STORY_CALLED)
+    releaseall
+    end
+}
+
+text PakStory_Text_Call {
+    format("STERN: {PLAYER}? Captain Stern here. I'm told you're in Juran City. So was I, this morning.\pI saw a Persian there on a lead. It was made of steel.\pYou remember my Kingler. There's only one place in the world where a Pokémon turns out like that, and it isn't Tosa.\pFind me at the old dock in Wavebreak Town. I'd be grateful if you didn't mention this to anybody.", 168)
+}
+
+// ---- 2 and 6. Captain Stern, on the dock ----
+
+// What Stern says before offering to sail. Nothing, if it can't start yet
+script PakStory_EventScript_Stern {
+    call(PakStory_EventScript_CheckReady)
+    if (var(VAR_RESULT) == TRUE) {
+        goto(PakStory_EventScript_SternAsks)
+    }
+    call(PakStory_EventScript_CountReceipts)
+    switch (var(VAR_PAK_STORY)) {
+        case PAK_STORY_ASKED:
+            if (var(VAR_RESULT) == 3) {
+                msgbox(format("An abacus, on the casino's own paper? You know your way round that place better than I do.\pTry the counting room. Somebody who counts money all day will know whose stamp that is."))
+            } else {
+                msgbox(format("There are three of them in Tosa. One's in Juran City, outside the casino. One's at Tosa Port, above the quay. And one's in Changu City, by the Pokémon Centre.\pI wouldn't start by asking questions. Start with a battle."))
+            }
+        case PAK_STORY_STAMP:
+            msgbox(format("A banker? I was expecting a pirate. I'd know what to do with a pirate.\pGo and look in that cargo hall at Changu Airport. If boxes are still coming in, somebody will be there to count them."))
+        case PAK_STORY_CARGO:
+            goto(PakStory_EventScript_SternTells)
+        case PAK_STORY_HOLON:
+            goto(PakStory_EventScript_SternAfter)
+    }
+    return
+}
+
+script(local) PakStory_EventScript_SternAsks {
+    msgbox(format("I'm glad you're here, {PLAYER}. It isn't about Tiksi this time.\pYou've battled my Kingler, who's as warm as a kettle, and my Gyarados, who gives off sparks. They're called Delta Pokémon. The place they come from makes them like that."))
+    msgbox(format("I found it thirty years ago, and I've never told a soul where it is. I know what people are like. They'd go there with nets.\pNow there are three more Delta Pokémon in Tosa, and I didn't bring them."))
+    msgbox(format("Somebody's selling them. One went to a collector in Juran City, outside the casino. One's at Tosa Port, above the quay. And one's in Changu City, by the Pokémon Centre.\pTheir owners won't talk to the Elite Four. They think I'm going to take their Pokémon away. But nobody can resist a battle with the Champion."))
+    msgbox(format("Find out who sold them. Then come and tell me."))
+    setvar(VAR_PAK_STORY, PAK_STORY_ASKED)
+    return
+}
+
+script(local) PakStory_EventScript_SternTells {
+    msgbox(format("Five boxes, with the same word cut out of every label. And a tower?\pThere wasn't any tower when I was there."))
+    msgbox(format("Thirty years of keeping my mouth shut, and a banker's found it anyway. Then there's no use in keeping the secret from you."))
+    msgbox(format("We'd been blown off course by a typhoon. We put in at a quiet little island that grew its own food and minded its own business.\pThe ground hums there, if you stand still. The Pokémon that live on it come out different. One night a Krabby climbed up our anchor chain, as warm as a teapot, and it wouldn't get off again. That's my Kingler."))
+    msgbox(format("The place is called Holon."))
+    if (flag(FLAG_VOYAGE_HOLON)) {
+        msgbox(format("…You've been there already? I might have known. Thirty years, and I'm the last to hear about it."))
+    } else {
+        msgbox(format("The old sailor here beside me knows the way. He'll say he doesn't, unless he hears the right word. I was the one who taught it to him."))
+    }
+    call(PakStory_EventScript_TheWord)
+    setvar(VAR_PAK_STORY, PAK_STORY_HOLON)
+    msgbox(format("Give it to him just like that. If you forget it, ask me.\pI can't go myself. I promised them I'd never bring anybody, and I'm a little ashamed of how long I've let myself off with that. Find out what's become of them, {PLAYER}."))
+    msgbox(format("There's one more thing. The airport sent those five boxes down to me. Four of them are asleep in the hold, and I'll see that they get home.\pThe fifth has been up the anchor chain twice since breakfast. I know that look. It wants to go places."))
+    call(PakStory_EventScript_OfferKrabby)
+    return
+}
+
+// The password, out of src/voyages.c
+script(local) PakStory_EventScript_TheWord {
+    setvar(VAR_0x8006, VOYAGE_DEST_HOLON)
+    callnative(Voyage_BufferCode)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("Captain Stern whispered a word:\n“{STR_VAR_1}”."))
+    waitmessage
+    waitfanfare
+    waitbuttonpress
+    closemessage
+    return
+}
+
+script(local) PakStory_EventScript_SternAfter {
+    if (flag(FLAG_HOLON_FABA_DEFEATED) && (flag(FLAG_PAK_LAST_PAPERS) || flag(FLAG_VILLA_KEYS))) {
+        // The abacus has been found, and part two has said so already (tycoon_pak_last.pory)
+    } elif (flag(FLAG_HOLON_FABA_DEFEATED)) {
+        msgbox(format("So that's what the tower was for. And you've switched it off? Good. I hope the ground's humming again.\pSomebody paid for all that, though. Keep an eye open for that little abacus."))
+    } else {
+        msgbox(format("Holon, {PLAYER}. Tell the old sailor the word, and he'll take you."))
+        call(PakStory_EventScript_TheWord)
+    }
+    if (!flag(FLAG_PAK_STORY_RECEIVED_KRABBY)) {
+        msgbox(format("That Krabby's still here, by the way. It's been up the anchor chain again."))
+        call(PakStory_EventScript_OfferKrabby)
+    }
+    return
+}
+
+// It stays with Stern until the player wants it and has room for it
+script(local) PakStory_EventScript_OfferKrabby {
+    setvar(VAR_0x8008, SPECIES_KRABBY_DELTA)
+    showmonpic(VAR_0x8008, 10, 3)
+    playmoncry(VAR_0x8008, CRY_MODE_NORMAL)
+    msgbox(format("Will you take this Krabby with you?"), MSGBOX_YESNO)
+    hidemonpic
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then it can help me with the engine. Ask me again whenever you like."))
+        return
+    }
+    givemon(SPECIES_KRABBY_DELTA, 30)
+    copyvar(VAR_0x800B, VAR_RESULT)
+    if (var(VAR_0x800B) == MON_CANT_GIVE) {
+        msgbox(format("You haven't any room for it. Never mind. It can help me with the engine until you have."))
+        return
+    }
+    setflag(FLAG_PAK_STORY_RECEIVED_KRABBY)
+    copyvar(VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8008)
+    bufferspeciesname(STR_VAR_1, VAR_0x8008)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received {STR_VAR_1}!"))
+    waitmessage
+    waitfanfare
+    msgbox(gText_NicknameThisPokemon, MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_0x800B) == MON_GIVEN_TO_PARTY) {
+        if (var(VAR_RESULT) == YES) {
+            call(Common_EventScript_GetGiftMonPartySlot)
+            call(Common_EventScript_NameReceivedPartyMon)
+            lock
+        }
+    } else {
+        if (var(VAR_RESULT) == YES) {
+            call(Common_EventScript_NameReceivedBoxMon)
+        }
+        call(Common_EventScript_TransferredToPC)
+    }
+    msgbox(format("Look after it. They're good company on a long night."))
+    return
+}
+
+// ---- 3. The three owners, and their receipts ----
+
+// VAR_RESULT = how many of the receipts the player has
+script PakStory_EventScript_CountReceipts {
+    setvar(VAR_0x8004, 0)
+    if (defeated(TRAINER_PAK_STORY_DESMOND)) {
+        addvar(VAR_0x8004, 1)
+    }
+    if (defeated(TRAINER_PAK_STORY_PRISCILLA)) {
+        addvar(VAR_0x8004, 1)
+    }
+    if (defeated(TRAINER_PAK_STORY_LIM)) {
+        addvar(VAR_0x8004, 1)
+    }
+    copyvar(VAR_RESULT, VAR_0x8004)
+    return
+}
+
+script(local) PakStory_EventScript_GotReceipt {
+    closemessage
+    playse(SE_PIN)
+    call(PakStory_EventScript_CountReceipts)
+    switch (var(VAR_RESULT)) {
+        case 1:
+            msgbox(format("It's a receipt for one Pokémon. There's no name on it, only a stamp: a tiny abacus."))
+        case 2:
+            msgbox(format("It's another receipt, with the same tiny abacus stamped on it."))
+        default:
+            msgbox(format("All three receipts have the same tiny abacus. Held up to the light, they've all got the same watermark, too: the Grand Juran Casino.\pSomebody in the casino's counting room might know that stamp."))
+    }
+    release
+    end
+}
+
+script PakStory_EventScript_Desmond {
+    trainerbattle_single(TRAINER_PAK_STORY_DESMOND, PakStory_Text_DesmondIntro, PakStory_Text_DesmondDefeat, PakStory_EventScript_DesmondDefeated)
+    if (var(VAR_PAK_STORY) >= PAK_STORY_HOLON) {
+        msgbox(format("Captain Stern came to see us. I thought he'd want her back. He only asked whether she was happy, and whether I was oiling her.\pI wasn't. I am now!"), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(PakStory_Text_DesmondPost, MSGBOX_AUTOCLOSE)
+    }
+}
+
+script(local) PakStory_EventScript_DesmondDefeated {
+    msgbox(PakStory_Text_DesmondPost)
+    goto(PakStory_EventScript_GotReceipt)
+}
+
+text PakStory_Text_DesmondIntro { format("Careful! Mind her tail, I've only just polished it.\pShe's a Persian made of steel. There's one in the whole of Tosa, and she's mine. Would you like to see what I paid for?") }
+text PakStory_Text_DesmondDefeat { format("You've dented her!") }
+text PakStory_Text_DesmondPost { format("I got her out of a catalogue. There weren't any names in it, and you had to pay before you could see her.\pShe came in a box with holes in the lid and CARGO stamped on the side. Here, look. That's the receipt.") }
+
+script PakStory_EventScript_Persian {
+    lock
+    faceplayer
+    playmoncry(SPECIES_PERSIAN_DELTA, CRY_MODE_NORMAL)
+    msgbox(format("Persian: Prrrrr-clank."))
+    waitmoncry
+    release
+}
+
+script PakStory_EventScript_Priscilla {
+    trainerbattle_single(TRAINER_PAK_STORY_PRISCILLA, PakStory_Text_PriscillaIntro, PakStory_Text_PriscillaDefeat, PakStory_EventScript_PriscillaDefeated)
+    if (var(VAR_PAK_STORY) >= PAK_STORY_HOLON) {
+        msgbox(format("The captain told me what they eat where he comes from. He's had two bowls!\pHe still looks at the sea. But now he looks round to see if I'm looking at it too."), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(PakStory_Text_PriscillaPost, MSGBOX_AUTOCLOSE)
+    }
+}
+
+script(local) PakStory_EventScript_PriscillaDefeated {
+    msgbox(PakStory_Text_PriscillaPost)
+    goto(PakStory_EventScript_GotReceipt)
+}
+
+text PakStory_Text_PriscillaIntro { format("Do you know about Pokémon? My Eevee won't eat his dinner. He sits here all day long and looks at the sea.\pThe catalogue said he'd go with the car, because he's silver. Perhaps a battle would cheer him up?") }
+text PakStory_Text_PriscillaDefeat { format("He wagged his tail! Did you see?") }
+text PakStory_Text_PriscillaPost { format("He's homesick, isn't he? I never thought to ask where his home was, and the catalogue didn't say.\pYou can have the receipt. I don't want it. I only want him to eat his dinner.") }
+
+script PakStory_EventScript_Eevee {
+    lock
+    playmoncry(SPECIES_EEVEE_DELTA, CRY_MODE_WEAK)
+    msgbox(format("Eevee: …Vee."))
+    waitmoncry
+    msgbox(format("It's looking out to sea."))
+    release
+}
+
+script PakStory_EventScript_Lim {
+    trainerbattle_single(TRAINER_PAK_STORY_LIM, PakStory_Text_LimIntro, PakStory_Text_LimDefeat, PakStory_EventScript_LimDefeated)
+    if (var(VAR_PAK_STORY) >= PAK_STORY_HOLON) {
+        msgbox(format("I've stopped calling it an asset. It answers to Sparky now, and it's on the payroll.\pWe haven't had an electricity bill since."), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(PakStory_Text_LimPost, MSGBOX_AUTOCLOSE)
+    }
+}
+
+script(local) PakStory_EventScript_LimDefeated {
+    msgbox(PakStory_Text_LimPost)
+    goto(PakStory_EventScript_GotReceipt)
+}
+
+text PakStory_Text_LimIntro { format("That Dragonair isn't a pet. It's an asset. It's worth twice what I paid for it, and I've only had it since Monday.\pIt's also put the lights out in three office blocks. Shall I show you?") }
+text PakStory_Text_LimDefeat { format("My asset!") }
+text PakStory_Text_LimPost { format("It's losing value as we speak. This morning it bit the accountant.\pI sent the money in cash, and this is all I got back, apart from the Dragonair. They say there's another delivery on its way, if you're interested. I'm not. Not until the lifts are working.") }
+
+script PakStory_EventScript_Dragonair {
+    lock
+    faceplayer
+    playmoncry(SPECIES_DRAGONAIR_DELTA, CRY_MODE_NORMAL)
+    msgbox(format("Dragonair: Fzzzt!"))
+    waitmoncry
+    release
+}
+
+// ---- 4. The teller in the counting room ----
+
+// VAR_RESULT = whether there was anything to say
+script PakStory_EventScript_Teller {
+    call(PakStory_EventScript_CountReceipts)
+    if (var(VAR_PAK_STORY) == PAK_STORY_ASKED && var(VAR_RESULT) == 3) {
+        msgbox(format("May I see those? An abacus… That's Tycoon Pak's own stamp. Nobody else was allowed to touch it.\pHe left by the back stairs on the night it all went wrong, and nobody's seen him since. But he never closed his account."))
+        msgbox(format("Money still comes in for him every week, in cash. It's always in the same sort of envelope, from the cargo hall at Changu Airport.\pWe were told to pay back the stalls. Nobody's told us what to do about that."))
+        setvar(VAR_PAK_STORY, PAK_STORY_STAMP)
+        setvar(VAR_RESULT, TRUE)
+    } elif (var(VAR_PAK_STORY) == PAK_STORY_STAMP) {
+        msgbox(format("Tycoon Pak's envelopes come from the cargo hall at Changu Airport. There's another one due today."))
+        setvar(VAR_RESULT, TRUE)
+    } elif (defeated(TRAINER_PAK_LAST)) {
+        msgbox(format("Tycoon Pak has written to us, to close his account. There's no address on the letter.\pHe says we're out by one coin. We've counted all of it again, twice. He's right."))
+        setvar(VAR_RESULT, TRUE)
+    } else {
+        setvar(VAR_RESULT, FALSE)
+    }
+    return
+}
+
+// ---- 5. The cargo hall ----
+
+// ON_TRANSITION. FLAG_TEMP_2 hides the researcher, FLAG_TEMP_3 Pak and FLAG_TEMP_4 the Krabby. VAR_TEMP_1 = 1 if the scene's to start
+script PakStory_EventScript_PlaceCargo {
+    if (var(VAR_PAK_STORY) == PAK_STORY_STAMP) {
+        setvar(VAR_TEMP_1, 1)
+    } else {
+        setflag(FLAG_TEMP_2)
+        setflag(FLAG_TEMP_3)
+        setflag(FLAG_TEMP_4)
+    }
+    return
+}
+
+// From any of the four cells across the way in
+script PakStory_EventScript_Cargo {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    hidefollower
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    while (var(VAR_0x8005) > 10) {
+        applymovement(LOCALID_PLAYER, moves(walk_up))
+        waitmovement(0)
+        subvar(VAR_0x8005, 1)
+    }
+    applymovement(LOCALID_PLAYER, moves(walk_right))
+    waitmovement(0)
+    msgbox(format("PAK: Two hundred and eleven, two hundred and twelve…"))
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_CARGO_PAK, moves(face_left, emote_exclamation_mark, delay_16 * 2))
+    waitmovement(0)
+    msgbox(format("PAK: You again! That's twice you've made me lose count. It's going on your bill."))
+    msgbox(format("PAK: Before you start shouting, nothing in here is stolen. Every one of them has been bought and paid for.\pI lend money to people with ideas, and they pay me back with whatever they've got. Some have a casino. Some have a tower. I don't ask what's in the boxes. I only count them."))
+    closemessage
+    applymovement(LOCALID_CARGO_SOREN, moves(face_left, emote_exclamation_mark, delay_16 * 2))
+    waitmovement(0)
+    msgbox(format("RESEARCHER: But Tycoon, you said nobody would come!"))
+    applymovement(LOCALID_CARGO_PAK, Common_Movement_WalkInPlaceFasterRight)
+    waitmovement(0)
+    msgbox(format("PAK: I said nobody would pay to come. This one does it for nothing. It's dreadful for business.\pSee to it, would you? I've a park to look at."))
+    closemessage
+    applymovement(LOCALID_CARGO_PAK, moves(walk_down * 1, walk_left, walk_down * 2, walk_left * 4))
+    waitmovement(0)
+    playse(SE_EXIT)
+    applymovement(LOCALID_CARGO_PAK, moves(face_down, set_invisible))
+    waitmovement(0)
+    removeobject(LOCALID_CARGO_PAK)
+    applymovement(LOCALID_CARGO_SOREN, moves(walk_left, walk_down, face_left))
+    waitmovement(0)
+    msgbox(format("RESEARCHER: I'm only here to feed them! But if I go back without the money, they'll stop my research.\pI'm sorry about this. I really am."))
+    trainerbattle_no_intro(TRAINER_PAK_STORY_SOREN, PakStory_Text_SorenDefeat)
+    setvar(VAR_PAK_STORY, PAK_STORY_CARGO)
+    msgbox(format("RESEARCHER: Please don't ask me where they're from. I signed a form.\pA tycoon pays for our work. We send him Pokémon from the tower, and he sells them. I've never been told his name, and he's never asked for mine."))
+    msgbox(format("RESEARCHER: They cried all the way here, you know. Every night. I told myself it was the engines.\pI'm going home. And I'm not sending any more."))
+    closemessage
+    applymovement(LOCALID_CARGO_SOREN, moves(walk_down, walk_left, walk_down * 2, walk_left * 4))
+    waitmovement(0)
+    playse(SE_EXIT)
+    applymovement(LOCALID_CARGO_SOREN, moves(face_down, set_invisible))
+    waitmovement(0)
+    removeobject(LOCALID_CARGO_SOREN)
+    delay(30)
+    msgbox(format("There are five boxes, with holes in the lids. Somebody has cut the same word out of every label, so there's nothing to say where they came from."))
+    playmoncry(SPECIES_KRABBY_DELTA, CRY_MODE_NORMAL)
+    msgbox(format("The Pokémon from the smallest box is trying to untie your shoelaces."))
+    waitmoncry
+    msgbox(format("Tycoon Pak's gone, and that's as far as the trail goes. Captain Stern ought to hear about this."))
+    releaseall
+    end
+}
+
+text PakStory_Text_SorenDefeat { format("I told them I was better with a microscope.") }
+
+script PakStory_EventScript_CargoKrabby {
+    lock
+    faceplayer
+    playmoncry(SPECIES_KRABBY_DELTA, CRY_MODE_NORMAL)
+    msgbox(format("Krabby: Kook-ki! It's as warm as a teapot."))
+    waitmoncry
+    release
+}

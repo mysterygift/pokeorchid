@@ -276,8 +276,8 @@
 #define TRAINER_JACKI_4                     252
 #define TRAINER_JACKI_5                     253
 #define TRAINER_WALTER_1                    254
-#define TRAINER_MICAH                       255
-#define TRAINER_THOMAS                      256
+#define TRAINER_CHOI_STORY_DINESH           255  // Orchid: Tycoon Choi, part one. the ship (was TRAINER_MICAH)
+#define TRAINER_CHOI_STORY_OSMAN            256  // Orchid: Tycoon Choi, part one. the ship, on the stairs to the hold (was TRAINER_THOMAS)
 #define TRAINER_WALTER_2                    257
 #define TRAINER_WALTER_3                    258
 #define TRAINER_WALTER_4                    259
@@ -315,7 +315,7 @@
 #define TRAINER_ANNA_AND_MEG_5              291
 #define TRAINER_ZHI_HAO                     292  // Corral Gym (was TRAINER_VICTOR)
 #define TRAINER_MIGUEL_1                    293
-#define TRAINER_COLTON                      294
+#define TRAINER_CHOI_STORY_BAKRI            294  // Orchid: Tycoon Choi, part one. Telok Town (was TRAINER_COLTON)
 #define TRAINER_MIGUEL_2                    295
 #define TRAINER_MIGUEL_3                    296
 #define TRAINER_MIGUEL_4                    297
@@ -687,10 +687,10 @@
 #define TRAINER_BRENDAN_LILYCOVE_TORCHIC    663  // FREE
 #define TRAINER_MAY_LILYCOVE_MUDKIP         664  // FREE
 #define TRAINER_MAY_LILYCOVE_TREECKO        665  // FREE
-#define TRAINER_MAY_LILYCOVE_TORCHIC        666  // FREE
-#define TRAINER_JONAH                       667  // FREE
-#define TRAINER_HENRY                       668  // FREE
-#define TRAINER_ROGER                       669  // FREE
+#define TRAINER_PAK_STORY_DESMOND           666  // Orchid: Tycoon Pak, part one. Juran City (was TRAINER_MAY_LILYCOVE_TORCHIC)
+#define TRAINER_PAK_STORY_PRISCILLA         667  // Orchid: Tycoon Pak, part one. Tosa Port (was TRAINER_JONAH)
+#define TRAINER_PAK_STORY_LIM               668  // Orchid: Tycoon Pak, part one. Changu City (was TRAINER_HENRY)
+#define TRAINER_PAK_STORY_SOREN             669  // Orchid: Tycoon Pak, part one. Changu Airport, the cargo hall (was TRAINER_ROGER)
 #define TRAINER_TYCOON_CHOI_TIKSI           670
 #define TRAINER_TORRENT_COVE_3              671
 #define TRAINER_KOJI_1                      672

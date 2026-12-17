@@ -50270,192 +50270,6 @@
     ]
   },
   {
-    "name": "Pinestamp: Stall: Ring toss and prizes",
-    "width": 3,
-    "height": 4,
-    "primary_tileset": "gTileset_General",
-    "secondary_tileset": "gTileset_PinestampFestival",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 880,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 881,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 2,
-        "y": 0,
-        "metatile_id": 882,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 888,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 889,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 890,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
-        "metatile_id": 896,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 2,
-        "metatile_id": 897,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 2,
-        "y": 2,
-        "metatile_id": 898,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 3,
-        "metatile_id": 904,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 3,
-        "metatile_id": 905,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 3,
-        "metatile_id": 906,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Pinestamp: Stall: Ring toss and prizes, sand",
-    "width": 3,
-    "height": 4,
-    "primary_tileset": "gTileset_General",
-    "secondary_tileset": "gTileset_PinestampFestival",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 883,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 884,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 2,
-        "y": 0,
-        "metatile_id": 885,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 891,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 892,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 1,
-        "metatile_id": 893,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 2,
-        "metatile_id": 899,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 2,
-        "metatile_id": 900,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 2,
-        "y": 2,
-        "metatile_id": 901,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 0,
-        "y": 3,
-        "metatile_id": 907,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 3,
-        "metatile_id": 908,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 2,
-        "y": 3,
-        "metatile_id": 909,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
     "name": "Pinestamp: Bunting, 6 cells",
     "width": 6,
     "height": 2,
@@ -51558,43 +51372,6 @@
         "x": 4,
         "y": 3,
         "metatile_id": 940,
-        "collision": 1,
-        "elevation": 0
-      }
-    ]
-  },
-  {
-    "name": "Pinestamp: Giant pumpkin",
-    "width": 2,
-    "height": 2,
-    "primary_tileset": "gTileset_General",
-    "secondary_tileset": "gTileset_PinestampFestival",
-    "metatiles": [
-      {
-        "x": 0,
-        "y": 0,
-        "metatile_id": 723,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 1,
-        "y": 0,
-        "metatile_id": 724,
-        "collision": 0,
-        "elevation": 3
-      },
-      {
-        "x": 0,
-        "y": 1,
-        "metatile_id": 731,
-        "collision": 1,
-        "elevation": 0
-      },
-      {
-        "x": 1,
-        "y": 1,
-        "metatile_id": 732,
         "collision": 1,
         "elevation": 0
       }
@@ -55961,6 +55738,99 @@
     ]
   },
   {
+    "name": "Pinestamp: Stall: Mochi",
+    "width": 3,
+    "height": 4,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_Pinestamp",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 979,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 980,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 981,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 987,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 988,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 989,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 995,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 996,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 997,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 1003,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 1004,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 1005,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
     "name": "Pinestamp festival: Stall, the player's pitch",
     "width": 3,
     "height": 4,
@@ -56048,6 +55918,99 @@
         "x": 2,
         "y": 3,
         "metatile_id": 1002,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Pinestamp: Stall: Mochi",
+    "width": 3,
+    "height": 4,
+    "primary_tileset": "gTileset_General",
+    "secondary_tileset": "gTileset_PinestampFestival",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 979,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "metatile_id": 980,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "metatile_id": 981,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 987,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "metatile_id": 988,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "metatile_id": 989,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "metatile_id": 995,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "metatile_id": 996,
+        "collision": 0,
+        "elevation": 3
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "metatile_id": 997,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "metatile_id": 1003,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "metatile_id": 1004,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "metatile_id": 1005,
         "collision": 1,
         "elevation": 0
       }

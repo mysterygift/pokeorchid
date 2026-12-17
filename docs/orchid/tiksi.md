@@ -647,8 +647,10 @@ Both passes of the new tiles are in `dev_scripts/tiksi/mockups/`: `frozen_road_t
 - **The ending.** Matt let the player wake the giants, because the Guardians would never have let Torrent near them. Each giant shook the sea, and what came to look is in the net. Once Matt is beaten the net tears and it goes home. Haru comes
   up with two officers, Matt is arrested, and Haru decides to open the Battle Park. Haru offers to walk down to Stern's ship at Furong Village, or the player can stay.
 - **What it sets:** `FLAG_TEAM_TORRENT_FINISHED`, `FLAG_SYS_TIKSI_STORY_CLEAR` and Matt's own Trainer flag.
-- **The Battle Park is shut until then.** The attendant in the gatehouse turns back anybody walking north, and the first visit, the Pokétopia Pass and flying there wait for the same flag. Walking out is always allowed. **To open it for
-  testing: debug menu, Flags & Vars, "Toggle Battle Park".** The gatehouse is the only way in on foot. The Night Safari comes out in front of it, so it needs no check of its own. The boardwalk to Battle Resort is untouched.
+- **The Battle Park is shut until then.** The attendant in the gatehouse turns back anybody walking north, and the first visit and the Pokétopia Pass wait for the same flag. Walking out is always allowed. **To open it for
+  testing: debug menu, Flags & Vars, "Toggle Battle Park".** The gatehouse is the only way in on foot. The Night Safari comes out in front of it, so it needs no check of its own. Battle Resort is shut until the same
+  moment, at the east end of Corral City's beach (`battle_resort.md`). **Nobody can fly to the park, open or shut,** as it has no square of its own on the map: checked on all 420 squares, with `FLAG_LANDMARK_BATTLE_FRONTIER` set. If it's ever given one,
+  its case in `GetMapsecType` (`src/region_map.c`) needs the check that Battle Resort's has. An old save that last healed at the park's Pokémon Centre still wakes up there after losing a battle, and can walk out through the gatehouse.
 - **8 grunts** at Lv. 67 and 68, **Brine** at 69 and 70, **Matt** at 70 to 72 with six Pokémon, 6 items and 3 hidden ones.
 
 `gTileset_TiksiTemple` (`dev_scripts/tiksi/temple.py`) is new, because nothing in the game has broken stone above clouds. It has 487 of its 496 tiles. Both passes are in `tiksi_temple.png`. `gTileset_MtDrake` (`drake.py`) gained the falls.

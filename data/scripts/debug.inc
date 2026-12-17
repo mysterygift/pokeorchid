@@ -333,6 +333,93 @@ Debug_EventScript_RanchOrder::
 	release
 	end
 
+@ Through PAK_STORY_*, then none of it. At the third step the receipts are in the Bag; before it, they aren't
+Debug_EventScript_PakNextStep::
+	addvar VAR_PAK_STORY, 1
+	goto_if_le VAR_PAK_STORY, PAK_STORY_HOLON, Debug_EventScript_PakReceipts
+	setvar VAR_PAK_STORY, PAK_STORY_NONE
+	clearflag FLAG_PAK_STORY_RECEIVED_KRABBY
+	cleartrainerflag TRAINER_PAK_STORY_DESMOND
+	cleartrainerflag TRAINER_PAK_STORY_PRISCILLA
+	cleartrainerflag TRAINER_PAK_STORY_LIM
+	cleartrainerflag TRAINER_PAK_STORY_SOREN
+Debug_EventScript_PakReceipts:
+	goto_if_lt VAR_PAK_STORY, PAK_STORY_STAMP, Debug_EventScript_PakSay
+	settrainerflag TRAINER_PAK_STORY_DESMOND
+	settrainerflag TRAINER_PAK_STORY_PRISCILLA
+	settrainerflag TRAINER_PAK_STORY_LIM
+Debug_EventScript_PakSay:
+	buffernumberstring STR_VAR_1, VAR_PAK_STORY
+	msgbox Debug_Text_PakNextStep, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_PakNextStep:
+	.string "Pak's story is at step {STR_VAR_1}.$"
+
+@ Through CHOI_STORY_*, then none of it, with everybody ready for another battle
+Debug_EventScript_ChoiNextStep::
+	addvar VAR_CHOI_STORY, 1
+	goto_if_le VAR_CHOI_STORY, CHOI_STORY_EON, Debug_EventScript_ChoiSay
+	setvar VAR_CHOI_STORY, CHOI_STORY_NONE
+	cleartrainerflag TRAINER_CHOI_STORY_BAKRI
+	cleartrainerflag TRAINER_CHOI_STORY_DINESH
+	cleartrainerflag TRAINER_CHOI_STORY_OSMAN
+	cleartrainerflag TRAINER_TYCOON_CHOI
+Debug_EventScript_ChoiSay:
+	buffernumberstring STR_VAR_1, VAR_CHOI_STORY
+	msgbox Debug_Text_ChoiNextStep, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_ChoiNextStep:
+	.string "Choi's story is at step {STR_VAR_1}.$"
+
+@ Rice cut, met, then forgotten. Leave the map and come back
+Debug_EventScript_CarmineNextStep::
+	callnative Kitakami_DebugNextStep
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Debug_Text_CarmineNextStep, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_CarmineNextStep:
+	.string "Carmine's story is at step {STR_VAR_1}.\n"
+	.string "0: nothing, 1: rice cut, 2: met,\l"
+	.string "3: told, 4: the hunt, 5: caught$"
+
+@ Another batch of mochi and another tale, without waiting for the next market
+Debug_EventScript_CarmineNextBatch::
+	callnative Kitakami_DebugNextBatch
+	release
+	end
+
+@ Okidogi, Munkidori or Fezandipiti, in turn. It starts the hunt if it hasn't begun
+Debug_EventScript_CarmineBringRoamer::
+	callnative Kitakami_DebugBringRoamer
+	goto_if_eq VAR_RESULT, FALSE, Debug_EventScript_CarmineNoRoamer
+	msgbox Debug_Text_CarmineBringRoamer, MSGBOX_DEFAULT
+	release
+	end
+
+@ For another go on the same day
+Debug_EventScript_CarminePecharunt::
+	callnative Kitakami_DebugPecharunt
+	release
+	end
+
+Debug_EventScript_CarmineNoRoamer:
+	msgbox Debug_Text_CarmineNoRoamer, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_CarmineBringRoamer:
+	.string "{STR_VAR_1} is on this map.\n"
+	.string "Walk in the grass to meet it.$"
+
+Debug_Text_CarmineNoRoamer:
+	.string "None of the three is on the run.$"
+
 @ Everything Deng builds, ¥20,000 in the account and somebody in each job
 Debug_EventScript_RanchHands::
 	callnative Ranch_DebugHands

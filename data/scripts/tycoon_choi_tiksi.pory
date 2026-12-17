@@ -83,6 +83,7 @@ script ChoiTiksi_EventScript_Lian {
         goto(ChoiTiksi_EventScript_LongNight)
     } elif (var(VAR_CHOI_TIKSI) == CHOI_TIKSI_AWAKE) {
         msgbox(format("Lian: Three eggs, Grandpa! I haven't had anything for five days!"))
+        call(ChoiTiksi_EventScript_LunarwingAgain)
         releaseall
         end
     }
@@ -290,18 +291,54 @@ script ChoiTiksi_EventScript_LongNight {
     setvar(VAR_0x8006, VOYAGE_DEST_FULLMOON)
     callnative(Voyage_BufferCode)
     playfanfare(MUS_OBTAIN_ITEM)
-    message(format("Lian: And she told me a word, to say to the boatman:\n“{STR_VAR_1}”."))
+    message(format("Lian: And she told me a secret word:\n“{STR_VAR_1}”."))
     waitmessage
     waitfanfare
     waitbuttonpress
     setvar(VAR_CHOI_TIKSI, CHOI_TIKSI_AWAKE)
-    msgbox(format("Lian: You can have it. I'm not allowed on boats.\pIf you go and see him, will you be nice? And don't stay too late."))
+    msgbox(format("Lian: You can have it. It's for the boatman, and I'm not allowed on boats.\pIf you go and see him, will you be nice? And don't stay too late."))
     msgbox(format("Fen: Two eggs, or three? And the good tea. I've stopped saving it."))
     closemessage
     call(Common_EventScript_OutOfCenterPartyHeal)
     msgbox(format("Your Pokémon had some as well."))
     releaseall
     end
+}
+
+// ---- Both words again, for anybody who's forgotten one, until it's been used ----
+
+// From Captain Stern, on the pier at Furong or on the dock in Wavebreak Town
+script ChoiTiksi_EventScript_NightmareAgain {
+    if (var(VAR_CHOI_TIKSI) < CHOI_TIKSI_LOG || flag(FLAG_VOYAGE_NEWMOON)) {
+        return
+    }
+    msgbox(format("I've still got Team Torrent's log, {PLAYER}. That word in it is for the old sailor with the little boat."))
+    setvar(VAR_0x8006, VOYAGE_DEST_NEWMOON)
+    callnative(Voyage_BufferCode)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("The word in the log is\n“{STR_VAR_1}”."))
+    waitmessage
+    waitfanfare
+    waitbuttonpress
+    closemessage
+    return
+}
+
+// From Lian, indoors or out
+script(local) ChoiTiksi_EventScript_LunarwingAgain {
+    if (flag(FLAG_VOYAGE_FULLMOON)) {
+        return
+    }
+    msgbox(format("Lian: Have you been to see the moon lady yet? You have to say her word to the boatman first!"))
+    setvar(VAR_0x8006, VOYAGE_DEST_FULLMOON)
+    callnative(Voyage_BufferCode)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("Lian: The moon lady's word is\n“{STR_VAR_1}”."))
+    waitmessage
+    waitfanfare
+    waitbuttonpress
+    closemessage
+    return
 }
 
 // ---- Furong's people, while it lasts and afterwards. VAR_RESULT is the mood ----
@@ -328,6 +365,7 @@ script ChoiTiksi_EventScript_Npc2Slept {
 }
 script ChoiTiksi_EventScript_Npc3Slept {
     msgbox(format("Lian: I'm not tired. I'm never going to be tired again. I told everyone about the moon lady, and Grandpa says I'm not to charge for it."))
+    call(ChoiTiksi_EventScript_LunarwingAgain)
     release
     end
 }

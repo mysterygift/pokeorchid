@@ -135,7 +135,13 @@ script JuranCasino_CountingRoom_EventScript_Money {
 // ---- After it reopens ----
 
 script JuranCasino_CountingRoom_EventScript_Teller1 {
-    msgbox(format("We pay the stalls back today. Every one in the ledger, with interest. The flower stall says no. She wants an apology first."), MSGBOX_NPC)
+    lock
+    faceplayer
+    call(PakStory_EventScript_Teller)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("We pay the stalls back today. Every one in the ledger, with interest. The flower stall says no. She wants an apology first."))
+    }
+    release
 }
 
 script JuranCasino_CountingRoom_EventScript_Teller2 {

@@ -201,7 +201,7 @@ enum DebugMenuTypes
 #define DEBUG_NUMBER_ICON_X 210
 #define DEBUG_NUMBER_ICON_Y 50
 
-#define DEBUG_MAX_MENU_ITEMS 64
+#define DEBUG_MAX_MENU_ITEMS 80
 #define DEBUG_MAX_SUB_MENU_LEVELS 4
 
 #define DEBUG_OPTION_CANT_BE_TOGGLED 0xFF
@@ -224,7 +224,7 @@ struct DebugMenuListData
 {
     const struct DebugMenuOption *subMenuItems[DEBUG_MAX_SUB_MENU_LEVELS];
     struct ListMenuItem listItems[DEBUG_MAX_MENU_ITEMS + 1];
-    u8 itemNames[DEBUG_MAX_MENU_ITEMS + 1][26];
+    u8 itemNames[DEBUG_MAX_MENU_ITEMS + 1][32];
     enum DebugMenuTypes menuType:2;
     u32 padding:30;
     s16 data[8];
@@ -443,6 +443,12 @@ extern const u8 Debug_EventScript_RanchNextQuest[];
 extern const u8 Debug_EventScript_RanchRing[];
 extern const u8 Debug_EventScript_RanchBreed[];
 extern const u8 Debug_EventScript_RanchOrder[];
+extern const u8 Debug_EventScript_CarmineNextStep[];
+extern const u8 Debug_EventScript_CarmineNextBatch[];
+extern const u8 Debug_EventScript_CarmineBringRoamer[];
+extern const u8 Debug_EventScript_CarminePecharunt[];
+extern const u8 Debug_EventScript_PakNextStep[];
+extern const u8 Debug_EventScript_ChoiNextStep[];
 extern const u8 Debug_EventScript_RanchHands[];
 extern const u8 Debug_EventScript_RanchMarket[];
 extern const u8 Debug_EventScript_RanchShow[];
@@ -854,6 +860,12 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Ranch: Deng can ring"),        DebugAction_ExecuteScript, Debug_EventScript_RanchRing },
     { COMPOUND_STRING("Ranch: 2 pairs and eggs"),     DebugAction_ExecuteScript, Debug_EventScript_RanchBreed },
     { COMPOUND_STRING("Ranch: breeding order"),       DebugAction_ExecuteScript, Debug_EventScript_RanchOrder },
+    { COMPOUND_STRING("Carmine: next step"),          DebugAction_ExecuteScript, Debug_EventScript_CarmineNextStep },
+    { COMPOUND_STRING("Carmine: next batch"),         DebugAction_ExecuteScript, Debug_EventScript_CarmineNextBatch },
+    { COMPOUND_STRING("Carmine: bring a roamer"),     DebugAction_ExecuteScript, Debug_EventScript_CarmineBringRoamer },
+    { COMPOUND_STRING("Carmine: Pecharunt back"),     DebugAction_ExecuteScript, Debug_EventScript_CarminePecharunt },
+    { COMPOUND_STRING("Pak: next step"),              DebugAction_ExecuteScript, Debug_EventScript_PakNextStep },
+    { COMPOUND_STRING("Choi: next step"),             DebugAction_ExecuteScript, Debug_EventScript_ChoiNextStep },
     { COMPOUND_STRING("Ranch: 3 hands, all built"),   DebugAction_ExecuteScript, Debug_EventScript_RanchHands },
     { COMPOUND_STRING("Ranch: a market on"),          DebugAction_ExecuteScript, Debug_EventScript_RanchMarket },
     { COMPOUND_STRING("Ranch: next show"),            DebugAction_ExecuteScript, Debug_EventScript_RanchShow },

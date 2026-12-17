@@ -537,6 +537,11 @@ const u32 gObjectEventPic_FarmerF[] = INCGFX_U32("graphics/object_events/pics/pe
 const u16 gObjectEventPal_NpcFarmer[] = INCGFX_U16("graphics/object_events/palettes/npc_farmer.pal", ".gbapal");
 const u32 gObjectEventPic_OldSailor[] = INCGFX_U32("graphics/object_events/pics/people/old_sailor.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_NpcOldSailor[] = INCGFX_U16("graphics/object_events/palettes/npc_old_sailor.pal", ".gbapal");
+// Carmine's sprite is from a base by misusin (CREDITS.md)
+const u32 gObjectEventPic_Carmine[] = INCGFX_U32("graphics/object_events/pics/people/carmine.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Carmine[] = INCGFX_U16("graphics/object_events/palettes/carmine.pal", ".gbapal");
+const u32 gObjectEventPic_PurpleMochi[] = INCGFX_U32("graphics/object_events/pics/misc/purple_mochi.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_PurpleMochi[] = INCGFX_U16("graphics/object_events/palettes/purple_mochi.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_SchoolKidF[] = INCGFX_U32("graphics/object_events/pics/people/school_kid_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 // Orchid Holon: Holon Lake stone sphere (the glowing palette is swapped in by Holon_SetSphereGlow)
@@ -565,7 +570,7 @@ const u32 gObjectEventPic_ConstructionWorker[] = INCGFX_U32("graphics/object_eve
 const u32 gObjectEventPic_PokemonBreederM[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_PokemonBreederF[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 
-// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide). They used to sit inside
+// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide, Tycoon Choi's ship). They used to sit inside
 // the IS_FRLG block, which left NULL graphics pointers and crashed on respawn ("Jumped to invalid address").
 const u16 gObjectEventPic_Chef[] = INCGFX_U16("graphics/object_events/pics/people/chef.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Clerk[] = INCGFX_U16("graphics/object_events/pics/people/clerk.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -578,6 +583,7 @@ const u16 gObjectEventPic_CableClubReceptionist[] = INCGFX_U16("graphics/object_
 const u16 gObjectEventPic_MGDeliveryman[] = INCGFX_U16("graphics/object_events/pics/people/mg_deliveryman.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GymGuy[] = INCGFX_U16("graphics/object_events/pics/people/gym_guy.png", ".4bpp", "-mwidth 2 -mheight 4");
 
+const u16 gObjectEventPic_Captain[] = INCGFX_U16("graphics/object_events/pics/people/captain.png", ".4bpp", "-mwidth 2 -mheight 4");
 #if IS_FRLG
 
 const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -645,7 +651,6 @@ const u16 gObjectEventPic_BlackBeltFrlg[] = INCGFX_U16("graphics/object_events/p
 const u16 gObjectEventPic_Scientist[] = INCGFX_U16("graphics/object_events/pics/people/scientist.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GentlemanFrlg[] = INCGFX_U16("graphics/object_events/pics/people/gentleman_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_SailorFrlg[] = INCGFX_U16("graphics/object_events/pics/people/sailor_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_Captain[] = INCGFX_U16("graphics/object_events/pics/people/captain.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Fisher[] = INCGFX_U16("graphics/object_events/pics/people/fisher.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_TeachyTVHost[] = INCGFX_U16("graphics/object_events/pics/people/teachy_tv_host.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_TuberFFrlg[] = INCGFX_U16("graphics/object_events/pics/people/tuber_f_frlg.png", ".4bpp", "-mwidth 2 -mheight 2");

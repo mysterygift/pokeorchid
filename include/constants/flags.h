@@ -535,7 +535,7 @@
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_POKE_BALL    0x1E0 // Railway Tunnels B1F item ball (south hall) (was FLAG_UNUSED_0x1E0)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_SUPER_POTION 0x1E1 // Railway Tunnels B1F item ball (north-west pocket, needs Surf) (was FLAG_UNUSED_0x1E1)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_ETHER        0x1E2 // Railway Tunnels B1F item ball (south pocket, needs Surf) (was FLAG_UNUSED_0x1E2)
-#define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
+#define FLAG_PAK_STORY_RECEIVED_KRABBY       0x1E3 // Orchid: Captain Stern has handed over the Delta Krabby (was FLAG_UNUSED_0x1E3)
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4
@@ -1820,6 +1820,9 @@
 #define FLAG_TEMP_PINESTAMP_HIDE_FESTIVAL       FLAG_TEMP_15 // Orchid: hides the festival's guests
 #define FLAG_TEMP_PINESTAMP_HIDE_THANKS         FLAG_TEMP_16 // Orchid: hides the people at the gate, who thank the player at the first festival
 #define FLAG_TEMP_PINESTAMP_HIDE_CUSTOMERS      FLAG_TEMP_17 // Orchid: hides the customers at the player's pitch until it opens
+#define FLAG_TEMP_PINESTAMP_HIDE_CARMINE        FLAG_TEMP_13 // Orchid: hides Carmine in town when the mochi stall's packed up, and on the terraces when it isn't
+#define FLAG_TEMP_KITAKAMI_HIDE_MOCHI           FLAG_TEMP_18 // Orchid: hides the purple mochi beside Carmine, unless she's about to say what it is
+#define FLAG_TEMP_KITAKAMI_HIDE_FOUR            FLAG_TEMP_19 // Orchid: hides Pecharunt, Okidogi, Munkidori and Fezandipiti at the Aquifer, unless one of their scenes is on
 
 // FRLG flags
 

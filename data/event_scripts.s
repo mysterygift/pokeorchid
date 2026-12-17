@@ -5,6 +5,9 @@
 #include "constants/ribbon_syndicate.h"
 #include "constants/villa.h"
 #include "constants/ranch.h"
+#include "constants/kitakami.h"
+#include "constants/tycoon_choi.h"
+#include "constants/tycoon_pak.h"
 #include "constants/global.h"
 #include "constants/apprentice.h"
 #include "constants/apricorn_tree.h"
@@ -1444,6 +1447,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/JuranCasino_CountingRoom/scripts.inc"
 	.include "data/maps/JuranCasino_Office/scripts.inc"
 	.include "data/scripts/juran_casino_games.inc"
+	.include "data/scripts/kitakami.inc"
+	.include "data/scripts/tycoon_pak.inc"
+	.include "data/scripts/tycoon_choi.inc"
 
 	.include "data/maps/ChanguAirport_TowerFloors/scripts.inc"
 

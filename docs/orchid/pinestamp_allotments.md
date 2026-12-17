@@ -151,6 +151,8 @@ Only the east side is open at first. Walk up to the edge of a piece and press A.
 | Pumpkin kueh | Pumpkin, rice flour | Kitchen | ¥560 | Kueh seller |
 | Nasi lemak | 2 rice, egg, Sambal Eggant | Kitchen | ¥900 | Uncle Seng, once the ranch has eggs |
 
+- **Rice is worth more than ¥40 to Carmine.** She's a traveller from Kitakami who turns up after the first rice is cut, then sells mochi above the Mart on market days. Four rice make one mochi, which trains
+  a Pokémon's stats, and she makes 3 a market for each terrace rebuilt. She isn't a ninth neighbour: no hearts, gifts or orders. See `kitakami_mochi.md`.
 - **Save space:** 20 bytes at the end of the farm's part of the save. The store already has room for 48 goods.
 - **It has its own tileset,** `gTileset_PinestampTerraces`: 201 of 496 tiles and 124 of 512 blocks.
 - **The seam is clean:** what shows across it, in both directions, is General's grass, trees and path, and the tool shed's roof.

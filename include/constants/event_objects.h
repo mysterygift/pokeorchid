@@ -469,6 +469,8 @@ enum
     OBJ_EVENT_GFX_FARMER_F,
     OBJ_EVENT_GFX_CUTTABLE_TREE_TIKSI, // Orchid: the Cut tree dried out, for Tiksi
     OBJ_EVENT_GFX_OLD_SAILOR,     // Orchid: at the Pinestamp ranch, for the Sevii Islands' password (dev_scripts/trainer_classes/old_sailor)
+    OBJ_EVENT_GFX_CARMINE,        // Orchid: Carmine, who sells mochi in Pinestamp. From a base by misusin (dev_scripts/kitakami/carmine.py)
+    OBJ_EVENT_GFX_PURPLE_MOCHI,   // Orchid: left on Carmine's counter (dev_scripts/kitakami/purple.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -652,6 +654,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_PRIVATE_JET             0x114D // Orchid: Tycoon Lee's private jet
 #define OBJ_EVENT_PAL_TAG_NPC_FARMER              0x114E // Orchid: Farmer trainer class, both of them
 #define OBJ_EVENT_PAL_TAG_NPC_OLD_SAILOR          0x114F // Orchid: the old seafarer at the Pinestamp ranch
+#define OBJ_EVENT_PAL_TAG_CARMINE                 0x116B // Orchid: Carmine, who sells mochi in Pinestamp
+#define OBJ_EVENT_PAL_TAG_PURPLE_MOCHI            0x116C // Orchid: and one that isn't hers
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

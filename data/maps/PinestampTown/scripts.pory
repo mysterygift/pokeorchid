@@ -8,6 +8,7 @@ mapscripts PinestampTown_MapScripts {
             clearflag(FLAG_TEMP_PINESTAMP_HIDE_GARDENER)
         }
         call(PinestampTown_EventScript_CheckTycoon)
+        callnative(Kitakami_PlaceInTown)
         call(PinestampTown_EventScript_DressUp)
         callnative(Ranch_HandsLeaveTown)
         callnative(RanchTown_PlacePeople)
@@ -17,6 +18,7 @@ mapscripts PinestampTown_MapScripts {
             call(PinestampTown_EventScript_SetUpMarket)
         }
         call(PinestampTown_EventScript_SetUpGrandTable)
+        call(PinestampTown_EventScript_SetUpMochiStall)
         callnative(RanchTown_DrawTown)
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
@@ -69,6 +71,7 @@ script(local) PinestampTown_EventScript_DressUp {
     callnative(Allotment_CheckFestival)
     if (var(VAR_0x8005) == TRUE) {
         clearflag(FLAG_TEMP_PINESTAMP_HIDE_FESTIVAL)
+        setobjectxyperm(LOCALID_PINESTAMP_SHOPPER_3, 14, 19) // over by the pitch: with Carmine and a follower there'd be 16 at the stalls, and no room for a 17th
         return
     }
     getplayerxy(VAR_0x8006, VAR_0x8007)
@@ -1285,6 +1288,211 @@ script(local) PinestampTown_EventScript_WinGoldeen {
             waitmessage
         default:
             msgbox(format("You've nowhere to put it! It's gone back in with its friends."))
+    }
+    return
+}
+
+// ---- Carmine's mochi ----
+// The rules are in src/kitakami.c and the numbers in src/data/kitakami.h (docs/orchid/kitakami_mochi.md). She isn't one of the
+// market's stallholders: nothing the tycoon or the Co-op does changes what she has
+
+// Grass until the player's met her, and then packed up whenever she isn't there
+script(local) PinestampTown_EventScript_SetUpMochiStall {
+    if (!flag(FLAG_TEMP_PINESTAMP_HIDE_CARMINE)) {
+        setmetatile(34, 16, 0x3D3, FALSE)
+        setmetatile(35, 16, 0x3D4, FALSE)
+        setmetatile(36, 16, 0x3D5, FALSE)
+        setmetatile(34, 17, 0x3DB, TRUE)
+        setmetatile(35, 17, 0x3DC, TRUE)
+        setmetatile(36, 17, 0x3DD, TRUE)
+        setmetatile(34, 18, 0x3E3, TRUE)
+        setmetatile(35, 18, 0x3E4, FALSE)
+        setmetatile(36, 18, 0x3E5, TRUE)
+        setmetatile(34, 19, 0x3EB, TRUE)
+        setmetatile(35, 19, 0x3EC, TRUE)
+        setmetatile(36, 19, 0x3ED, TRUE)
+        return
+    }
+    callnative(Kitakami_GetStory)
+    if (var(VAR_RESULT) >= KITAKAMI_STORY_MET && !flag(FLAG_TEMP_PINESTAMP_FESTIVAL)) {
+        setmetatile(34, 16, 0x3A0, FALSE)
+        setmetatile(35, 16, 0x3A1, FALSE)
+        setmetatile(36, 16, 0x3A2, FALSE)
+        setmetatile(34, 17, 0x3A8, TRUE)
+        setmetatile(35, 17, 0x3A9, TRUE)
+        setmetatile(36, 17, 0x3AA, TRUE)
+        setmetatile(34, 18, 0x3B0, TRUE)
+        setmetatile(35, 18, 0x3B1, TRUE)
+        setmetatile(36, 18, 0x3B2, TRUE)
+        setmetatile(34, 19, 0x3B8, TRUE)
+        setmetatile(35, 19, 0x3B9, TRUE)
+        setmetatile(36, 19, 0x3BA, TRUE)
+    }
+    return
+}
+
+script PinestampTown_EventScript_Carmine {
+    lock
+    faceplayer
+    callnative(Kitakami_CheckFreeMochi)
+    if (var(VAR_RESULT) == TRUE) {
+        call(PinestampTown_EventScript_FirstMochi)
+    } else {
+        call(PinestampTown_EventScript_CarmineSaysHello)
+        callnative(Kitakami_GetStory)
+        if (var(VAR_RESULT) == KITAKAMI_STORY_MET) { // after that she's told the truth
+            callnative(Kitakami_GetTale)
+            call(PinestampTown_EventScript_CarminesTale)
+        }
+    }
+    message(format("So, what do you want?"))
+    waitmessage
+    call(PinestampTown_EventScript_CarminesMenu)
+    while (var(VAR_RESULT) < 2) {
+        if (var(VAR_RESULT) == 0) {
+            call(PinestampTown_EventScript_SwapRice)
+        } else {
+            msgbox(format("They make a Pokémon forget all its training, so that you can start again. ¥300, because they take me ages."))
+            closemessage
+            pokemart(PinestampTown_Mart_Carmine)
+        }
+        message(format("Anything else?"))
+        waitmessage
+        call(PinestampTown_EventScript_CarminesMenu)
+    }
+    msgbox(format("Go on, then. Off you go. I've got rice to hit."))
+    release
+    end
+}
+
+script(local) PinestampTown_EventScript_CarminesMenu {
+    dynmultichoice(12, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Swap some rice", "Fresh-Start Mochi", "Nothing today")
+    return
+}
+
+mart PinestampTown_Mart_Carmine {
+    ITEM_FRESH_START_MOCHI
+}
+
+// Until the player's had the one that's free. If the Bag's full, it waits
+script(local) PinestampTown_EventScript_FirstMochi {
+    msgbox(format("Don't say anything. This is my second mortar."))
+    msgbox(format("You bring the rice, and I do the hitting. It's four bundles to a mochi, and you pick what it's good for.\pGive one to a Pokémon and it'll get a bit stronger, like it does from battling."))
+    msgbox(format("The first one's free. I need somebody to tell me they aren't awful."))
+    message(format("Which sort do you want?"))
+    waitmessage
+    callnative(Kitakami_PushMochi)
+    dynmultistack(14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        msgbox(format("You don't want it? Fine. It'll be here when you change your mind."))
+        return
+    }
+    copyvar(VAR_0x8005, VAR_RESULT)
+    callnative(Kitakami_TakeFreeMochi)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Your Bag's full! Go and sort it out, and I'll keep this one for you."))
+        return
+    }
+    giveitem(VAR_0x8005)
+    msgbox(format("Well? …Don't tell me yet. Let a Pokémon try it first."))
+    return
+}
+
+script(local) PinestampTown_EventScript_CarmineSaysHello {
+    setvar(VAR_0x8007, LOCALID_PINESTAMP_PURPLE_MOCHI)
+    call(Kitakami_EventScript_Talk)
+    if (var(VAR_RESULT) == TRUE) {
+        return
+    }
+    if (flag(FLAG_TEMP_PINESTAMP_FESTIVAL)) {
+        msgbox(format("A whole festival, for vegetables! We've got one at home as well, with masks and lanterns and far too many people.\p…This one's all right, actually."))
+        return
+    }
+    if (flag(FLAG_TEMP_PINESTAMP_GRAND_TABLE_OPEN)) {
+        msgbox(format("That man with the enormous stall offered to buy me out. I've only got one mortar!\pI told him where he could put it."))
+        return
+    }
+    callnative(Kitakami_GetStory)
+    if (var(VAR_RESULT) == KITAKAMI_STORY_CAUGHT) {
+        random(4)
+    } else {
+        random(3)
+    }
+    switch (var(VAR_RESULT)) {
+        case 3: msgbox(format("There aren't any purple ones today. I look every morning.\p…It's a habit. Leave me alone."))
+        case 0: msgbox(format("Oh, it's you. Good. I was running out of people to shout at."))
+        case 1: msgbox(format("I've only hit my thumb once this morning. I'm getting better at this."))
+        default: msgbox(format("You're late! …All right, you aren't. But you could have been."))
+    }
+    return
+}
+
+// One each market, in order and then round again. VAR_RESULT = which. Every one's a clue to part 2, and she never says so
+script(local) PinestampTown_EventScript_CarminesTale {
+    switch (var(VAR_RESULT)) {
+        case 0:
+            msgbox(format("There are three statues up the hill at home. Okidogi, Munkidori and Fezandipiti. Everybody calls them the Loyal Three.\pThey saved the whole town, hundreds of years ago. They're heroes. There's a shrine and everything."))
+            msgbox(format("…It's complicated."))
+        case 1:
+            msgbox(format("There's an old story about a couple who found a Pokémon, no bigger than a peach, and took it in.\pIt loved them so much that it only wanted to bring them presents. So they asked for more, and it brought them more."))
+            msgbox(format("Nobody will tell you how it ends. They just go quiet and put the kettle on."))
+        case 2:
+            msgbox(format("Here's some advice, and it's free. Never accept mochi from somebody you don't know."))
+            msgbox(format("Yes, I do know what I'm doing for a living! You can watch me make mine.\pBut if you ever see a purple one, don't eat it. Come and find me."))
+        case 3:
+            msgbox(format("Everybody in Mossui Town knows the same dance. The old people know it, and the babies know it.\pAnd not one of them can remember who taught them."))
+            msgbox(format("No, I won't show you. Stop asking."))
+        case 4:
+            msgbox(format("Does your spring always run that clear? I mean right at the top, where it comes out of the rock."))
+            msgbox(format("I'm only asking. But if it ever changes colour, or starts to smell sweet, I'd want to know.\p…It's the sort of thing tourists like."))
+    }
+    return
+}
+
+script(local) PinestampTown_EventScript_SwapRice {
+    callnative(Kitakami_CheckMochi)
+    while (var(VAR_RESULT) == KITAKAMI_MOCHI_READY) {
+        message(format("Rice in store: {STR_VAR_2}\nMochi left today: {STR_VAR_1}"))
+        waitmessage
+        callnative(Kitakami_PushMochi)
+        dynmultistack(14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+        if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+            return
+        }
+        copyvar(VAR_0x8005, VAR_RESULT)
+        message(format("How many do you want?"))
+        waitmessage
+        callnative(Kitakami_PushAmounts)
+        // Starts on CANCEL, so pressing A over and over never swaps anything
+        dynmultistack(12, 0, FALSE, 6, FALSE, MULTI_B_PRESSED, DYN_MULTICHOICE_CB_NONE)
+        if (var(VAR_RESULT) != MULTI_B_PRESSED) {
+            copyvar(VAR_0x8006, VAR_RESULT)
+            callnative(Kitakami_SwapRice)
+            if (var(VAR_RESULT) == TRUE) {
+                closemessage
+                playse(SE_M_VITAL_THROW2)
+                delay(24)
+                playse(SE_M_VITAL_THROW2)
+                delay(24)
+                giveitem(VAR_0x8005, VAR_0x8006)
+            } else {
+                msgbox(format("You haven't got room in your Bag for those! I'm not making them twice."))
+            }
+        }
+        callnative(Kitakami_CheckMochi)
+    }
+    if (var(VAR_RESULT) == KITAKAMI_MOCHI_GONE) {
+        msgbox(format("That's the lot. My arms have stopped working. Come back next market."))
+        callnative(Kitakami_GetTip)
+        if (var(VAR_RESULT) == KITAKAMI_TIP_TERRACES) {
+            msgbox(format("If you want more, grow more. There's a terrace up there doing nothing."))
+        }
+        return
+    }
+    msgbox(format("It's four bundles to a mochi, and you haven't got four. I can't pound thin air.\pRice in your store: {STR_VAR_2}"))
+    callnative(Kitakami_GetTip)
+    if (var(VAR_RESULT) == KITAKAMI_TIP_BARN) {
+        msgbox(format("I could have made you more, you know. But that store of yours only holds {STR_VAR_1} bundles. Build yourself a proper barn!"))
     }
     return
 }

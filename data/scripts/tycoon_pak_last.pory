@@ -5,9 +5,11 @@
 // ---- What has to come first ----
 
 // VAR_RESULT = whether Pak's part one is finished.
-// TODO(merge): when VAR_PAK_STORY is on this branch, TRUE if it's PAK_STORY_HOLON. Until then nobody can start this
 script(local) PakLast_EventScript_PartOneIsFinished {
     setvar(VAR_RESULT, FALSE)
+    if (var(VAR_PAK_STORY) == PAK_STORY_HOLON) {
+        setvar(VAR_RESULT, TRUE)
+    }
     return
 }
 
@@ -35,7 +37,8 @@ script(local) PakLast_EventScript_CheckReady {
 
 // ---- 1. Captain Stern, on the dock ----
 
-// What he says before offering to sail. Nothing, if it can't start yet
+// What he says before offering to sail. Nothing, if it can't start yet. VAR_RESULT = whether he's just shown the papers, which is enough for
+// one talk: Wavebreak Town leaves the Krabby and the words for the old sailor until the next one
 script PakLast_EventScript_Stern {
     call(PakLast_EventScript_CheckReady)
     if (var(VAR_RESULT) == TRUE) {
@@ -54,11 +57,12 @@ script PakLast_EventScript_Stern {
 }
 
 script(local) PakLast_EventScript_SternPapers {
-    msgbox(format("{PLAYER}, I've had a parcel. Faba left in a hurry, and Holon's head of research has been through the desks in that tower.\pMachines, glass, three years of wages. One person paid for all of it, and stamped every page. Look at the corner."))
+    msgbox(format("{PLAYER}! They tell me that tower's dark, and the ground's humming again. I'm glad.\pNow, I've had a parcel. Faba left in a hurry, and Holon's head of research has been through the desks in that tower.\pMachines, glass, three years of wages. One person paid for all of it, and stamped every page. Look at the corner."))
     msgbox(format("It's that little abacus again. The banker."))
-    msgbox(format("Now, here's the odd thing. Some of another lot of bills got in with these by mistake. They're for balloons, wooden hoops and eleven hundred sticks of candyfloss.\pI've sailed a long way, and I only know one place that gets through that much candyfloss. It's the Battle Park, on Pokétopia."))
+    msgbox(format("But here's the odd thing. Some of another lot of bills got in with these by mistake. They're for balloons, wooden hoops and eleven hundred sticks of candyfloss.\pI've sailed a long way, and I only know one place that gets through that much candyfloss. It's the Battle Park, on Pokétopia."))
     msgbox(format("Go and ask who pays for it all."))
     setflag(FLAG_PAK_LAST_PAPERS)
+    setvar(VAR_RESULT, TRUE)
     return
 }
 

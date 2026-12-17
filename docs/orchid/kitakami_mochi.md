@@ -1,6 +1,6 @@
 # Carmine's mochi, and Pecharunt
 
-Status: **K1, opening the League, is built** and on dev (16 December 2026). K2 to K4, Carmine and Pecharunt, are design only and wait for the ranch, farm phase 8. The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
+Status: **K1, opening the League, is built** and on dev (16 December 2026). **K2, Carmine's stall, is built and tested** (17 December 2026): see "K2, as built". **K3 and K4 are built and tested as well,** so this plan is finished: see "K3, as built" and "K4, as built". The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
 first drafts to tune. It belongs to `pinestamp_allotments.md` and follows phase 5b, the rice terraces.
 
 ## In short
@@ -56,8 +56,8 @@ A save that has already cut rice sees her after its next cut.
 
 ### The stall
 
-- **Where:** the east side of the lane, blocks (34–36, 13–16), with her at (35, 15). It's open grass today. On a busy market day the town never has more than 13 characters near the player, and a stall here
-  leaves that at 13, which is 15 of the game's 16 with the player and their follower. South of the lower road it would be 16, with nothing to spare.
+- **Where:** above the Mart, blocks (34–36, 16–19), with Carmine at (35, 18). The owner's pick. One tree made way. On a busy market day the town never has more than 13 characters near the player, and the stall
+  doesn't change that: it's 15 of the game's 16 with the player and their follower.
 - **On other days** the packed-up stall that the others use goes there (`setmetatile`, `data/maps/PinestampTown/scripts.pory:439`).
 - **She isn't part of the market.** She's outside Tycoon Lee's grip, the glut, stakes, the Co-op and the stamp card, and she won't buy anything else. She has an opinion about Grand Table if it's still there.
 - **The harvest festival (phase 7):** she's there if she has been met, with a line of her own. Her stall stays where it is, so the festival has nothing to move.
@@ -131,7 +131,7 @@ Everything happens on the existing `PinestampTerraces` map, at the foot of the r
 - **All three roam at once, each on its own.** They use the game's roamer rules: they change route whenever the player changes map, and run on their first turn unless something stops them.
 - **Damage sticks.** HP and status carry over from one meeting to the next. The code does that already.
 - **A little kinder than usual:** 1 in 2 to meet one on its route, not 1 in 4. Their catch rate is 3, so it's still a hunt.
-- **Finding them:** the scene marks all four as seen (`setseenmon`), so each one's Pokédex area page shows where it is now. Carmine passes on rumours too ("Something pink went over Route 305 this morning"), which are always true.
+- **Finding them:** the scene marks all four as seen (`setseenmon`), so each one's Pokédex page shows where it is now. Carmine passes on rumours too ("Something pink went over Route 305 this morning"), which are always true.
 - **Knocked out:** it's back the next in-game day with full HP. Today a roamer that's knocked out is gone for good, so this is new.
 - **Released or traded away before Pecharunt is caught:** if the player hasn't got it in their party, boxes or day care, speaking to Carmine sets it roaming again. After Pecharunt is caught this stops.
 - **Where they go:** 17 maps of Tosa, all with wild Pokémon. Routes 302 to 305 and 307 to 310, Galangal Forest, Moongrove Marsh, and the Tosa Reserves except the first one by Tosa Port. Not water, caves,
@@ -275,9 +275,9 @@ Everything goes in one new struct in `SaveBlock3`, **after the ranch's `struct R
 | Pecharunt knocked out today, free mochi given, and room for six more | 1 |
 | **Total** | **88** |
 
-`SaveBlock3` has 796 bytes free of 1,624. The ranch wants about 192 later, so there's room for everything.
+The whole struct went in with K2, so K3 and K4 move nothing: `SaveBlock3` is at 1,132 of 1,624 bytes, which leaves 492.
 
-- **Order matters.** The order is `struct Allotment`, `struct Ranch` (farm phase 8, about 192 bytes), then this. **Nothing goes inside or between the first two,** so build K2 after the ranch is merged. `struct Allotment`
+- **Order matters.** The order is `struct Allotment`, `struct Ranch` (farm phase 8, on dev), then this. **Nothing goes inside or between the first two,** and neither can grow. `struct Allotment`
   has only 2 spare bits left, and the end of `struct PokemonStorage` is the ranch's herd.
 - **No permanent flags or vars.** The Pokémon and Carmine are shown and hidden with temporary flags worked out on the way in, as Uncle Seng is: `FLAG_TEMP_13` to `16` on the terraces, and two in town.
 - **No new items.** The spare item IDs stay spare.
@@ -285,20 +285,19 @@ Everything goes in one new struct in `SaveBlock3`, **after the ranch's `struct R
 
 ## What it needs from the farm's own files
 
-None of these is done, because another session is working on them. They're for whoever builds this, once the ranch (phase 8) is merged.
+K2's share of these is done.
 
 | File | Change |
 |---|---|
 | `include/global.h` | The new struct, after `struct Ranch` |
 | `src/allotment.c`, `Allotment_CutPaddy` | Note the first cut |
 | `src/allotment.c`, `Allotment_NewDay` | A fresh batch after a market, beside `kitchenSold`; knocked-out Pokémon come back |
-| `src/data/allotment.h` | The rice for one mochi, and mochi per terrace |
-| `data/maps/PinestampTown` | Carmine and her stall at (34–36, 13–16), open and packed up |
+| `src/data/kitakami.h` | Her numbers: the rice for one mochi, and mochi per terrace |
+| `data/maps/PinestampTown` | Carmine and her stall, open and packed up |
 | `data/maps/PinestampTerraces` | Carmine, the four Pokémon, two triggers, and the new branch in the Aquifer's script |
 | `pinestamp_allotments.md` | Who Carmine is, and what rice is now worth |
 
-Carmine's own rules can live in a new `src/kitakami.c`, so the farm's file barely grows. Phase 7 left (34–36, 13–17) in town alone, but **a tree already stands on (34–35, 13–15).** Either it goes or
-the stall moves: the owner's choice, with the mockups. After changing the town's map, run `dev_scripts/pinestamp_tileset/festival_layout.py --install`, so the festival's copy changes too.
+Carmine's own rules can live in a new `src/kitakami.c`, so the farm's file barely grows. After changing the town's map, run `dev_scripts/pinestamp_tileset/festival_layout.py --install`, so the festival's copy changes too.
 
 ## New art
 
@@ -307,7 +306,7 @@ The owner picks everything from mockups first. Supplied art is used as it is.
 | Piece | Size | From |
 |---|---|---|
 | **Carmine, walking** | 16 × 32, 9 frames, one palette | The owner's base sprite **by misusin**, at true size 15 × 19 pixels with 15 colours or fewer, so it drops straight in. Changed to match the owner's reference: yellow headband, red under the hair, navy tracksuit, white and red shoes |
-| **Mochi stall** | 3 × 4 blocks, about 15 to 20 tiles | The market's own stall frame with mochi, a mortar and a Kitakami banner. The town's tileset has 64 tiles free |
+| **Mochi stall** | 3 × 4 blocks, 27 new tiles | **A, the owner's pick:** the satay grill's plank roof over a navy curtain with white mochi on it, a mortar and trays of mochi. The town's tileset has 43 tiles free. The festival's had 7, so the giant pumpkin and the ring toss, which nothing placed, were taken out and freed 53 more |
 | Carmine in battle | 64 × 64 | **Only if she ever battles.** Not in this plan |
 
 The Pokémon need nothing: all four have walking sprites already.
@@ -319,11 +318,66 @@ The Pokémon need nothing: all four have walking sprites already.
 | # | Phase | Size | Waits for | Done when |
 |---|---|---|---|---|
 | K1 | **The League opens:** palace, summit, Victory Village, Tosa's Elite Four, eight badges, where you wake up. **Built** | M | Nothing | A player with eight badges can walk from Challenger's Gate to the Hall of Fame and is Champion. One with seven is turned away |
-| K2 | **Carmine and the stall:** her sprite, the scene, the swap, the tales | M | The ranch (farm phase 8) being merged, for the save's order | Rice becomes mochi, the batch follows the terraces and resets at each market, and an old save loads with the farm as it was |
+| K2 | **Carmine and the stall:** her sprite, the scene, the swap, the tales | M | Nothing: the ranch is on dev | Rice becomes mochi, the batch follows the terraces and resets at each market, and an old save loads with the farm as it was |
 | K3 | **The three on the run:** the roamer changes, Tosa's routes, coming back when knocked out | M | K2, for the save's order | All three can be met, weakened, lost, found and caught, and none can be lost for good |
 | K4 | **The Aquifer:** the purple mochi, both scenes, the party check, Pecharunt | M | K3 | It plays from the Hall of Fame to catching Pecharunt, and knocking it out or running never ends it |
 
-**In the farm's order:** phase 7 (on dev), the ranch (being built), then K2 to K4. K1 is built.
+### K2, as built
+
+Her sprite (look B, long hair), stall A above the Mart in both of the town's tilesets, the meeting on the terraces, the swap, five tales, the Fresh-Start Mochi for ¥300, and two debug entries ("Carmine: next
+step" and "Carmine: next batch"). `dev_scripts/kitakami/install.py` put the art in: don't run it again.
+
+**What building it settled:**
+
+- **"How many?" starts on CANCEL,** so pressing A over and over never swaps any rice. Moving the swap to the Mart-style screen comes later.
+- **The giant pumpkin and the ring toss are gone from the festival's tileset.** Both were drawn for the festival but nothing placed them. Their drawing code is still in `dev_scripts/pinestamp_tileset`.
+- **The crowd:** the game holds 16 people at once. At most there are 13 townspeople in reach, plus the player and a follower. The festival reached 14, so during it the gentleman shopper stands by the pitch, at
+  (14, 19). **Anybody new on the green needs counting again.**
+- **At the festival** her stall stays open until midnight, like the rest.
+
+**Tested** (17 December 2026), with dev merged in: 10 unit tests of her own, and the Allotment, Ranch and Orchard tests. In the emulator: the first cut and the meeting from both sides of the path; one, two and four
+terraces; no barn; a full Bag; too little rice; three markets running, with the days and hours between; all five tales; the festival by day and by night; and a save from dev with a farm, two pairs of ranch
+Pokémon and two eggs, which loaded unchanged. The owner's play-test is still to come.
+
+### K3, as built
+
+Okidogi, Munkidori and Fezandipiti roam 17 of Tosa's maps, as planned above. The Aquifer starts the hunt (K4), and so can the debug menu's "Carmine: next step" (to 4) or "Carmine: bring a
+roamer", which brings the next of the three to the map the player's on.
+
+**What building it settled:**
+
+- **The Pokédex needed more than the plan said.** The game's own Pokédex has an AREA tab of its own, which keeps quiet until a Pokémon's been caught. One that's on the run now shows there anyway: the map goes
+  to it, and the tray says "Right now it's at Route 305".
+- **None of the three is in Tosa's own Pokédex,** and nothing in the game switched the National one on. Starting the hunt does, or they couldn't be looked up at all.
+- **The Roar bug isn't one here.** The game's fix for it is already on, so a roamer that's scared off stays on the run.
+- **The ranch counts too.** One that's in the party, a box, the day care or the ranch isn't lost, so Carmine only sets one roaming again when it's in none of them.
+
+**Tested** (17 December 2026): six more unit tests, among them 60,000 moves along the routes, with nothing stuck and all 17 maps visited. In the emulator: met on Route 302, paralysed, hurt and run from, with the wounds still
+there the next time; knocked out, gone for the day and back the next with full HP; all three caught with the Ball shortcut; saved, switched off and loaded in the middle; everything Carmine can say about them, at her
+stall and on the terraces; and the Pokédex's AREA tab. They're Poison types, so "poison" in the list below was done with paralysis. The owner's play-test is still to come.
+
+### K4, as built
+
+It plays from the Hall of Fame to catching Pecharunt, all on the rice terraces. Nothing new is needed on the map but five objects and two triggers.
+
+1. **The purple mochi.** Once the player's Champion and has had their free mochi, there's a purple one beside Carmine, on her counter or at her feet. She tells the truth, sets the Pokédex to National and says how many
+   terraces are still in the way. It's drawn by `dev_scripts/kitakami/purple.py`, in three passes in `mockups/k4_1_purple_mochi.png`. V3, on a leaf, is the one in the game.
+2. **At their supper.** Three steps from the top of the stairs, with all four terraces rebuilt, the player sees the four of them eating. They stop and scatter, and the hunt starts.
+3. **At the water.** Face the fall with all three in the party, fainted or not, and Pecharunt comes out: Lv. 70, with Shadow Ball, Malignant Chain, Toxic and Nasty Plot. With any missing, it says who it's looking for.
+4. **One go a day.** The day's go is used up before the battle starts, so running, knocking it out and blacking out all count, and it's back the next day. **Only catching it ends the story.**
+5. **Afterwards** Carmine says thank you, once, and has two new lines from then on.
+
+**What building it settled:**
+
+- **The battle has the lake behind it,** not the floor the game would have used for the stairs.
+- **Pecharunt comes out beside the player,** on the other half of the stairs, because the player's own head would hide it.
+- **Every box full and a full party:** the game won't let a Ball be thrown, as anywhere else. Pecharunt's back the next day, once there's room.
+
+**Tested** (17 December 2026): three more unit tests (19 in all). In the emulator: the truth at the stall and on the terraces, with two terraces, three and four; every mix of the three in the party; Fezandipiti and the others
+fainted, and one left in a box; running, knocking out and blacking out, and nothing there for the rest of the day; caught into the party and into a box; every box full; and Carmine's lines before, during and after. Nobody has
+listened to the music, and the owner's play-test is still to come.
+
+**In the farm's order:** phases 7 to 9 are on dev. K1 to K4 are all built.
 
 **How each is tested,** in the emulator on a copy of the game:
 
@@ -349,6 +403,24 @@ By the owner, 16 December 2026:
 7. **Open the League.** Tosa's own Elite Four stand in it with placeholder sprites, and Haru is the Champion.
 
 Drafts to tune: levels, moves, 1 in 2 to meet one, mochi a terrace, the stall's exact place, and all the words.
+
+## Assumptions
+
+The owner asked for the rest to be built without waiting (17 December 2026), so these were chosen for them. **Each is easy to change.**
+
+| Phase | What was assumed |
+|---|---|
+| K3 | Fezandipiti's "attack of its own" is **Cross Poison**, in place of Swagger |
+| K3 | **The National Pokédex comes on** when the hunt starts. Nothing else in the game gives it |
+| K3 | **Carmine stops telling tales** once she's told the truth. Rumours, and later thanks, take their place |
+| K3 | A rumour names the place, not the reserve's number: the map calls several of them "South Tosa Reserve" |
+| K3 | The three get the legendary music, and so would any other roamer added later |
+| K4 | Carmine only tells the truth after the player's first free mochi, and never on the day they meet |
+| K4 | **The National Pokédex comes from Carmine** when she tells the truth, so the hunt no longer needs to switch it on by itself |
+| K4 | The purple mochi is V3, on a leaf: it's the only one that shows against both her counter and the grass |
+| K4 | Pecharunt is Lv. 70, as hard to catch as it is anywhere else, and healthy again at each new go |
+| K4 | **Running away counts as the day's go,** like knocking it out |
+| K4 | After it's caught she stays in Pinestamp and goes on making mochi |
 
 ## Left for later
 

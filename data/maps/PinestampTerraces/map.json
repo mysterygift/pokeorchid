@@ -11,7 +11,7 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
-  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "battle_scene": "MAP_BATTLE_SCENE_LAKE",
   "connections": [
     {
       "map": "MAP_PINESTAMP_ALLOTMENTS",
@@ -60,10 +60,131 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "PinestampTerraces_EventScript_BeeLian",
       "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_TERRACES_CARMINE",
+      "graphics_id": "OBJ_EVENT_GFX_CARMINE",
+      "x": 26,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PinestampTerraces_EventScript_Carmine",
+      "flag": "FLAG_TEMP_PINESTAMP_HIDE_CARMINE"
+    },
+    {
+      "local_id": "LOCALID_TERRACES_PURPLE_MOCHI",
+      "graphics_id": "OBJ_EVENT_GFX_PURPLE_MOCHI",
+      "x": 27,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PinestampTerraces_EventScript_PurpleMochi",
+      "flag": "FLAG_TEMP_KITAKAMI_HIDE_MOCHI"
+    },
+    {
+      "local_id": "LOCALID_TERRACES_PECHARUNT",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PECHARUNT)",
+      "x": 24,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_KITAKAMI_HIDE_FOUR"
+    },
+    {
+      "local_id": "LOCALID_TERRACES_OKIDOGI",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(OKIDOGI)",
+      "x": 22,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_KITAKAMI_HIDE_FOUR"
+    },
+    {
+      "local_id": "LOCALID_TERRACES_MUNKIDORI",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MUNKIDORI)",
+      "x": 27,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_KITAKAMI_HIDE_FOUR"
+    },
+    {
+      "local_id": "LOCALID_TERRACES_FEZANDIPITI",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(FEZANDIPITI)",
+      "x": 29,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_KITAKAMI_HIDE_FOUR"
     }
   ],
   "warp_events": [],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 30,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "PinestampTerraces_EventScript_CarmineLooksUp"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 30,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "PinestampTerraces_EventScript_CarmineLooksUp"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_TEMP_4",
+      "var_value": "1",
+      "script": "PinestampTerraces_EventScript_AtTheAquifer"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_TEMP_4",
+      "var_value": "1",
+      "script": "PinestampTerraces_EventScript_AtTheAquifer"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
