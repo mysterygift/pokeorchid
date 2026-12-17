@@ -34,16 +34,16 @@ InkaCity_House3_EventScript_Npc1_2:
 
 InkaCity_House3_EventScript_Npc1_Text_0:
 # 10 "data/maps/InkaCity_House3/scripts.pory"
-	.string "Marlin Co. has a generator running in\n"
-	.string "there. Who keeps one of those ready?$"
+	.string "The road works had a generator running.\n"
+	.string "Who keeps one of those ready?$"
 
 InkaCity_House3_EventScript_Npc1_Text_1:
 # 12 "data/maps/InkaCity_House3/scripts.pory"
-	.string "They've asked me again about that job.\n"
-	.string "The answer's still no.$"
+	.string "Nobody's called back about that job. I\n"
+	.string "can't say I'm sorry.$"
 
 InkaCity_House3_EventScript_Npc1_Text_2:
 # 14 "data/maps/InkaCity_House3/scripts.pory"
-	.string "Marlin Co. offered me a job. Good pay, no\n"
-	.string "questions asked.\p"
+	.string "I was offered a job on the road works.\n"
+	.string "Good pay, no questions asked.\p"
 	.string "That's exactly what worried me.$"

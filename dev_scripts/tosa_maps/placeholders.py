@@ -67,7 +67,7 @@ PLACES = [
     ("FaberTown", "MAPSEC_FABER_TOWN", "rocky", (28, 24), "Faber Town: nestled in the cliffs, reached by cable car or a treacherous climb. Meru, the town's leader, trains against Rock Pokémon.", None, TOWN, dict(CM, mouths={"batok_w": "W", "batok_e": "E"})),
     ("ChanguCity", "MAPSEC_CHANGU_CITY", "city", (36, 32), "Changu City: home of the Tosa region's airport.", None, CITY, dict(CM)),
     ("ChanguAirport", "MAPSEC_CHANGU_AIRPORT", "city", (36, 28), "Changu Airport: the Tosa region's international airport.", None, CITY, {}),
-    ("InkaCity", "MAPSEC_INKA_CITY", "city", (36, 32), "Inka City: the region's logistics hub. Gym leader Frea runs a cold food distribution centre. Marlin Co. hides a secret.", None, CITY, dict(CM)),
+    ("InkaCity", "MAPSEC_INKA_CITY", "city", (36, 32), "Inka City: the region's logistics hub. Gym leader Frea runs a cold food distribution centre.", None, CITY, dict(CM)),
     ("BuraCity", "MAPSEC_BURA_CITY", "city", (32, 28), "Bura City: a quiet stopover on the way between Changu and Juran.", None, CITY, dict(CM, hawker=True)),
     ("JuranCity", "MAPSEC_JURAN_CITY", "city", (36, 32), "Juran City.", None, CITY, dict(CM)),
     ("SenokoCity", "MAPSEC_SENOKO_CITY", "city", (36, 32), "Senoko City: Mo runs the national power grid and looks after the wind farms around town.", None, CITY, dict(CM)),

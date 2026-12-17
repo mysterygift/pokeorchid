@@ -39,7 +39,7 @@ script InkaCity_EventScript_Sign3 {
 }
 
 script InkaCity_EventScript_Sign4 {
-    msgbox(format("MARLIN CO. SHIPPING\nAuthorised personnel only."), MSGBOX_SIGN)
+    msgbox(format("INKA LORRY DEPOT\nKeep the gates clear."), MSGBOX_SIGN)
 }
 
 script InkaCity_EventScript_Npc1 {
@@ -58,9 +58,9 @@ script InkaCity_EventScript_Npc2 {
     if (var(VAR_RESULT) == TRUE) {
         msgbox(format("Forty pallets of fish, and a Weavile telling me where to put them."), MSGBOX_NPC)
     } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
-        msgbox(format("Marlin Co.'s bringing the water now. Funny how quickly they had the ships ready."), MSGBOX_NPC)
+        msgbox(format("The water comes by ship now. Funny how quickly the ships were ready."), MSGBOX_NPC)
     } else {
-        msgbox(format("Marlin Co.? Shipping company. Keeps odd hours.\pTheir trucks come and go at night with the lights off."), MSGBOX_NPC)
+        msgbox(format("Lorries queue from here to the seawall by six. Mind your toes."), MSGBOX_NPC)
     }
 }
 
@@ -93,7 +93,7 @@ script InkaCity_EventScript_Npc5 {
     } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
         msgbox(format("I saw the flash from my window. The whole sky went white."), MSGBOX_NPC)
     } else {
-        msgbox(format("I tried to peek inside Marlin Co. A man in a blue bandana told me to scram!"), MSGBOX_NPC)
+        msgbox(format("I asked to drive a forklift. They said when I'm taller than one."), MSGBOX_NPC)
     }
 }
 
@@ -111,7 +111,7 @@ script(local) InkaCity_EventScript_ShutRoad {
 }
 
 script InkaCity_EventScript_Workman1 {
-    msgbox(format("Marlin Co. is laying a new water main. Road's shut."), MSGBOX_NPC)
+    msgbox(format("We're laying a new water main. Road's shut."), MSGBOX_NPC)
 }
 
 script InkaCity_EventScript_Workman2 {
@@ -122,7 +122,7 @@ script InkaCity_EventScript_Barrier {
     if (flag(FLAG_POWER_PLANT_SAVED)) {
         end
     }
-    msgbox(format("ROAD CLOSED\nMarlin Co. apologises for any delay."), MSGBOX_SIGN)
+    msgbox(format("ROAD CLOSED\nWe apologise for any delay."), MSGBOX_SIGN)
 }
 
 // ---- The blackout, from the bang in Senoko until the Desalination Plant is settled (docs/orchid/desalination_plant.md) ----

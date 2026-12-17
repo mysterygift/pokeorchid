@@ -12,7 +12,7 @@ script InkaCity_ColdStore_EventScript_Frea {
         if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
             msgbox(format("Frea: I felt the floor shake from here. Nobody's hurt? Good. Then go and stand outside for a minute.\pYou'll see why."))
         } else {
-            msgbox(format("Frea: The road east, past Marlin Co. It had no permit. Go and see why.\pIf you're not carrying a crate, you're in the way of one."))
+            msgbox(format("Frea: The road east. Those road works had no permit. Go and see why.\pIf you're not carrying a crate, you're in the way of one."))
         }
         release
         end

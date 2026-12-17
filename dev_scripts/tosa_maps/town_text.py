@@ -112,18 +112,18 @@ TOWNS["InkaCity"] = dict(
     size=(46, 38), theme="city", road="cobble", trees=0.06,
     sign="Inka City\n“Tosa's logistics hub.”",
     buildings=["centre", "mart", "gym", ("coldstore", "INKA COLD DISTRIBUTION CENTRE\nManaged by Frea. Staff only."),
-               ("warehouse", "MARLIN CO. SHIPPING\nAuthorised personnel only."), "house_p", "house_w", "house_r", "house_p"],
+               ("warehouse", "INKA LORRY DEPOT\nKeep the gates clear."), "house_p", "house_w", "house_r", "house_p"],
     npcs=[
         (G("PORT_WORKER"), "special:3", "look", "Every crate of imported food in Tosa passes through Inka. Frea makes sure it's all kept cold and on time."),
-        (G("PORT_WORKER"), "special:4", "wander", "Marlin Co.? Shipping company. Keeps odd hours.\\pTheir trucks come and go at night with the lights off."),
+        (G("PORT_WORKER"), "special:4", "wander", "Lorries queue from here to the seawall by six. Mind your toes."),
         (G("MAN_1"), "plaza", "wander", "Frea runs the cold store and the Gym. I've never once seen her without a clipboard."),
         (G("WOMAN_4"), "centre", "wander", "The warehouses never sleep. Forklifts at three in the morning, Ice types cooling the containers… It's noisy!"),
-        (G("SCHOOL_KID_M"), "house:5", "wander", "I tried to peek inside Marlin Co. A man in a blue bandana told me to scram!"),
+        (G("SCHOOL_KID_M"), "house:5", "wander", "I asked to drive a forklift. They said when I'm taller than one."),
     ],
     houses=[
         [(G("WOMAN_4"), "My Snorunt works night shifts at the cold store. It gets paid in ice cubes.")],
         [(G("OLD_WOMAN"), "Inka used to be all farmland. Now it's lorries as far as the eye can see.")],
-        [(G("MAN_3"), "Marlin Co. offered me a job. Good pay, no questions asked.\\pThat's exactly what worried me.")],
+        [(G("MAN_3"), "I was offered a job on the road works. Good pay, no questions asked.\\pThat's exactly what worried me.")],
         [(G("TWIN"), "Frea let me hold her Spheal! It was cold!")],
     ],
 )

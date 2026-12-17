@@ -96,7 +96,7 @@ def coast(a=art_depth, people=True, ruined=False):
     ex.wood(m, 0, 18, 9, H - 1)
     for x, y in ((64, 13), (64, 18)):
         ex.tree(m, x, y, 1 if y > 13 else 2)
-    # Inka's cobble, as far as Marlin Co. got with the road
+    # Inka's cobble, as far as Torrent's road works got
     for x in range(0, 10):
         m.block(x, 14, 0x209 if x < 9 else 0x20A, False), m.block(x, 15, 0x219 if x < 9 else 0x21A, False)
     # the plant's road, down to the sand
@@ -127,7 +127,7 @@ def coast(a=art_depth, people=True, ruined=False):
         ex.pipeline(m, a, [(x, 0), (x, y1 - 1 - i)])
     m.block(44, 20, 0x003, True)
     m.block(8, 13, 0x003, True)
-    grass = [kit.meta(AP, 0x241), kit.meta(AP, 0x001)]              # Marlin Co.'s truck and pipes, left beside the street
+    grass = [kit.meta(AP, 0x241), kit.meta(AP, 0x001)]              # the road works' truck and pipes, left beside the street
     for j, r in enumerate(((0x2D5, 0x2D6, 0x2D7), (0x2DD, 0x2DE, 0x2DF))):
         for i, n in enumerate(r):
             m.over(9 + i, 12 + j, n, AP, grass, True)                 # not nearer Inka than this: the town draws these squares with its own tileset
@@ -224,7 +224,7 @@ if __name__ == "__main__":
     c = (26 * 16, 6 * 16, 46 * 16, 24 * 16)
     cut = [k.render().crop(c) for k in (inka(False), blocked(inka(), True), blocked(inka(), False))]
     kit.sheet("01_inka_east_side.png", "Inka City, the east end of the top street", [("Today", cut[0]), ("Before Badge 5: road works", cut[1]), ("After the Power Plant: the men have gone", cut[2])], 2, 3, notes=(
-        "The street runs on to the edge, 30 squares change and nothing else moves. The building is the Marlin Co. warehouse.",))
+        "The street runs on to the edge, 30 squares change and nothing else moves. The building is the lorry depot.",))
     kit.sheet("02_coast_road.png", "The coast road (76 x 40)", [("", m.render())], 2, notes=(
         "In from Inka City on the left, down to the beach, along it, then inland up the plant's own road. The two pipes carry the plant's sea water.",
         "All from General and the airport's tileset. Only the pipes are new (%d tiles)." % b[1]))
