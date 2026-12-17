@@ -1752,6 +1752,7 @@
 // gTileset_Pinestamp*: written by dev_scripts/pinestamp_tileset/install.py --labels
 
 #define METATILE_Pinestamp_Door_LogHouse                     0x21B
+#define METATILE_PinestampAllotments_Door_Cottage            0x2EB
 #define METATILE_PinestampAllotments_Plot_Dry                0x220
 #define METATILE_PinestampAllotments_Plot_Wet                0x221
 #define METATILE_PinestampAllotments_Seedling_Dry            0x222
@@ -1823,12 +1824,27 @@
 #define METATILE_VillaDePula_Prizes_First            0x3ce
 #define METATILE_VillaDePula_Prizes_Last             0x3dd
 // gTileset_JuranCasino
-#define METATILE_JuranCasino_MachinesDoor_Left    0x2a6
+#define METATILE_JuranCasino_MachinesDoor_Left    0x2a6 // all of these are open
 #define METATILE_JuranCasino_MachinesDoor_Right   0x2a8
+#define METATILE_JuranCasino_MachinesDoor_TopLeft  0x2b3
+#define METATILE_JuranCasino_MachinesDoor_TopRight 0x2b4
 // gTileset_JuranCasinoBack
 #define METATILE_JuranCasinoBack_StoresDoor_Left      0x20f
 #define METATILE_JuranCasinoBack_StoresDoor_Right     0x211
+#define METATILE_JuranCasinoBack_StoresDoor_TopLeft   0x2a5
+#define METATILE_JuranCasinoBack_StoresDoor_TopRight  0x2a6
 #define METATILE_JuranCasinoBack_VaultDoor            0x24a
+#define METATILE_JuranCasinoBack_VaultDoor_TopLeft     0x2a7
+#define METATILE_JuranCasinoBack_VaultDoor_TopMid      0x2a8
+#define METATILE_JuranCasinoBack_VaultDoor_TopRight    0x2a9
+#define METATILE_JuranCasinoBack_VaultDoor_MidLeft     0x2aa
+#define METATILE_JuranCasinoBack_VaultDoor_MidMid      0x2ab
+#define METATILE_JuranCasinoBack_VaultDoor_MidRight    0x2ac
+#define METATILE_JuranCasinoBack_VaultDoor_BottomLeft  0x2ad
+#define METATILE_JuranCasinoBack_VaultDoor_BottomRight 0x2ae
+// gTileset_JuranCity
+#define METATILE_JuranCity_Door_CasinoFront  0x342 // like the shut ones in the map, but they open (JuranCasino_SetCityDoors)
+#define METATILE_JuranCity_Door_CasinoSide   0x343
 // gTileset_PinestampTerraces: written by dev_scripts/pinestamp_allotments/install_terraces.py
 #define METATILE_PinestampTerraces_Paddies     0x208 // each rice block four times over: bare, seedlings, young, ripe
 #define METATILE_PinestampTerraces_PaddiesEnd  0x220
