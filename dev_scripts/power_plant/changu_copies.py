@@ -1,8 +1,8 @@
 """The Changu hideout's and warehouse's pieces in the Power Plant, redrawn from the installed tilesets (17 December 2026). It writes tiles,
 palettes and metatiles only: every metatile keeps its id, behaviour and collision, so the maps and src/data/power_plant_*.h stay as they are.
   yard: the big crate, the loaded pallet, the air containers and the two blue drums, in the slots the old ones leave
-  basement: B1F is the hideout's walls, floor and props, so the whole sheet is packed again
-usage: .venv/bin/python -B dev_scripts/power_plant/changu_copies.py yard|basement [--write]"""
+  basement, then stripes, then outlines: B1F is the hideout's walls, floor and props, so the whole sheet is packed again
+usage: .venv/bin/python -B dev_scripts/power_plant/changu_copies.py yard|basement|stripes|outlines [--write]"""
 import json, os, re, struct, sys
 import art, interior as I, install_basement as B, packer
 from PIL import Image
@@ -106,6 +106,41 @@ def stripes(write):
     if write: save(P, slot)
 
 
+def outlines(write):
+    """The packing also made the outlines' navy into slate. Palette 12 had three colours left: they hold both outline colours and the floor's. Only
+    the burnt-out transformer moves to it; the boards' and posts' outlines are the Power Plant's own, drawn on top of this"""
+    import repaint as R
+    third_pass(); have = installed(); P = R.Map(B.NAME + "_Layout", "power_plant_basement", "power_plant_basement", None); want = {}; off = lambda a, b: max(abs(u - v) for u, v in zip(a, b))
+    navy, floor = EDGE_SOFT, (88, 88, 112); P.pal[12] = list(P.pal[12][:13]) + [navy, DARK, floor]; pal = P.pal[12][1:]
+    err = lambda px, pal: sum(min(sum((u - v) ** 2 for u, v in zip(c, q)) for q in pal) for c in px if c)
+    for s in [None, *B.LINES, *B.GATES, "over"]:
+        im = B.draw(s)(0); low, top = im.low.convert("RGBA").load(), im.top.convert("RGBA").load()
+        for (x, y), n in have[s].items():
+            if not (3 <= x <= 5 and 28 <= y <= 31): continue
+            for q in range(4):
+                e = [e for e in (q, 4 + q) if P.meta[n][e] & 1023]
+                for layer in (low, top):
+                    px = tuple((lambda c: c[:3] if c[3] else None)(layer[x * 16 + q % 2 * 8 + i, y * 16 + q // 2 * 8 + j]) for j in range(8) for i in range(8))
+                    if navy not in px or STRIPE in px or len(e) != 1 or P.meta[n][e[0]] & 1023 < 14: continue               # 1 to 13 are animated
+                    if err(px, pal) < err(px, P.pal[P.meta[n][e[0]] >> 12][1:]) and max(min(off(c, v) for v in pal) for c in px if c) <= 17: want[n, e[0]] = px
+    uses = {}
+    for n in {n for m in have.values() for n in m.values()}:
+        for e, t in enumerate(P.meta[n]): uses.setdefault(t & 1023, set()).add((n, e))
+    old = {P.meta[n][e] & 1023 for n, e in want}; free = sorted(s for s in old if uses[s] <= set(want)) + [s for s in range(14, 1008) if s not in uses and s != 512]; slot = {}
+    for (n, e), px in sorted(want.items()):
+        f = tuple(min(range(1, 16), key=lambda i: sum((u - v) ** 2 for u, v in zip(P.pal[12][i], c))) if c else 0 for c in px); t = next((slot[g] | k << 10 for k, g in ((k, R.turn(f, k << 10)) for k in range(4)) if g in slot), None)
+        if t is None: slot[f] = t = free.pop(0)
+        m = list(P.meta[n]); m[e] = t | 12 << 12; P.meta[n] = tuple(m)
+    print("outlines: %d metatiles, %d tiles, %d slots free now" % (len({n for n, _ in want}), len(slot), len(free)))
+    if not write: return
+    save(P, slot)
+    for d in P.dirs: save_pal(d, 12, P.pal[12])
+
+
+def save_pal(d, n, colours):
+    open(os.path.join(ROOT, d, "palettes/%02d.pal" % n), "w", newline="").write("JASC-PAL\r\n0100\r\n16\r\n" + "".join("%d %d %d\r\n" % tuple(c) for c in colours))
+
+
 def save(P, slot):
     import repaint as R
     for t, s in slot.items():
@@ -188,9 +223,9 @@ def yard(write):
     save(P, slot)
     for p in YARD:
         for d in P.dirs:
-            open(os.path.join(ROOT, d, "palettes/%02d.pal" % p), "w", newline="").write("JASC-PAL\r\n0100\r\n16\r\n" + "".join("%d %d %d\r\n" % tuple(c) for c in P.pal[p]))
+            save_pal(d, p, P.pal[p])
 
 
 if __name__ == "__main__":
-    for n, f in (("yard", yard), ("basement", basement), ("stripes", stripes)):
+    for n, f in (("yard", yard), ("basement", basement), ("stripes", stripes), ("outlines", outlines)):
         if n in sys.argv: f("--write" in sys.argv)
