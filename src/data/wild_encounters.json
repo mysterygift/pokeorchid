@@ -10451,7 +10451,7 @@
               {
                 "min_level": 58,
                 "max_level": 62,
-                "species": "SPECIES_OINKOLOGNE"
+                "species": "SPECIES_COMBEE"
               },
               {
                 "min_level": 58,
@@ -10476,7 +10476,7 @@
               {
                 "min_level": 59,
                 "max_level": 63,
-                "species": "SPECIES_GRUMPIG"
+                "species": "SPECIES_BURMY"
               },
               {
                 "min_level": 59,
@@ -10487,6 +10487,75 @@
                 "min_level": 59,
                 "max_level": 63,
                 "species": "SPECIES_PORYGON2"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_RIMBA_WOOD",
+          "base_label": "gRimbaWood",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_COMBEE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_CARNIVINE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BURMY"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_TANGELA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_NUZLEAF"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_CARNIVINE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_COMBEE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_CACTURNE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_VESPIQUEN"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_TANGROWTH"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_ZORUA_HISUI"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_HERACROSS"
               }
             ]
           }
@@ -10520,7 +10589,7 @@
               {
                 "min_level": 58,
                 "max_level": 62,
-                "species": "SPECIES_OINKOLOGNE"
+                "species": "SPECIES_COMBEE"
               },
               {
                 "min_level": 58,
@@ -10545,7 +10614,7 @@
               {
                 "min_level": 59,
                 "max_level": 63,
-                "species": "SPECIES_GRUMPIG"
+                "species": "SPECIES_BURMY"
               },
               {
                 "min_level": 59,
@@ -10556,6 +10625,75 @@
                 "min_level": 59,
                 "max_level": 63,
                 "species": "SPECIES_PORYGON2"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_RIMBA_WOOD",
+          "base_label": "gRimbaWood_Night",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BURMY"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_CARNIVINE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_TANGELA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_NUZLEAF"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_PHANTUMP"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_CACTURNE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_TREVENANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_MISMAGIUS"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_ZORUA_HISUI"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_ZOROARK_HISUI"
               }
             ]
           }
@@ -10865,7 +11003,7 @@
               {
                 "min_level": 62,
                 "max_level": 65,
-                "species": "SPECIES_BOUFFALANT"
+                "species": "SPECIES_DRIFBLIM"
               },
               {
                 "min_level": 62,
@@ -10895,7 +11033,7 @@
               {
                 "min_level": 63,
                 "max_level": 66,
-                "species": "SPECIES_BRAVIARY"
+                "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
                 "min_level": 63,
@@ -10934,7 +11072,7 @@
               {
                 "min_level": 62,
                 "max_level": 65,
-                "species": "SPECIES_BOUFFALANT"
+                "species": "SPECIES_DRIFBLIM"
               },
               {
                 "min_level": 62,
@@ -10964,7 +11102,7 @@
               {
                 "min_level": 63,
                 "max_level": 66,
-                "species": "SPECIES_BRAVIARY"
+                "species": "SPECIES_BRAVIARY_HISUI"
               },
               {
                 "min_level": 63,

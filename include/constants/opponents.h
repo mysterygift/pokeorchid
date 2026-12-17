@@ -749,27 +749,27 @@
 #define TRAINER_GRUNT_MAGMA_HIDEOUT_10      725  // FREE
 #define TRAINER_GRUNT_MAGMA_HIDEOUT_11      726  // FREE
 #define TRAINER_GRUNT_MAGMA_HIDEOUT_12      727  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_13      728  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_14      729  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_15      730  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_16      731  // FREE
-#define TRAINER_TABITHA_MAGMA_HIDEOUT       732  // FREE
-#define TRAINER_DARCY                       733  // FREE
-#define TRAINER_MAXIE_MOSSDEEP              734  // FREE (its party has "Multi Party: Half": drop that line)
-#define TRAINER_PETE                        735  // FREE
-#define TRAINER_ISABELLE                    736  // FREE
+#define TRAINER_JOREN                       728
+#define TRAINER_ELKA                        729
+#define TRAINER_THORA                       730
+#define TRAINER_EBBE                        731
+#define TRAINER_SUNNIVA                     732
+#define TRAINER_SOLVEIG                     733
+#define TRAINER_HAKON                       734
+#define TRAINER_ASLAUG                      735
+#define TRAINER_YLVA                        736
 #define TRAINER_ANDRES_1                    737
-#define TRAINER_JOSUE                       738  // FREE
-#define TRAINER_CAMRON                      739  // FREE
+#define TRAINER_SVERRE                      738
+#define TRAINER_RAGNA                       739
 #define TRAINER_CORY_1                      740
-#define TRAINER_CAROLINA                    741  // FREE
-#define TRAINER_ELIJAH                      742  // FREE
-#define TRAINER_CELIA                       743  // FREE
-#define TRAINER_BRYAN                       744  // FREE
-#define TRAINER_BRANDEN                     745  // FREE
-#define TRAINER_BRYANT                      746  // FREE
-#define TRAINER_SHAYLA                      747  // FREE
-#define TRAINER_KYRA                        748  // FREE
+#define TRAINER_KARSTEN                     741
+#define TRAINER_SINDRE                      742
+#define TRAINER_LIV                         743
+#define TRAINER_ODD                         744
+#define TRAINER_IVOR                        745
+#define TRAINER_MAGDA                       746
+#define TRAINER_ESKIL                       747
+#define TRAINER_RUNA                        748
 #define TRAINER_HEDDA                       749
 #define TRAINER_VADIM                       750
 #define TRAINER_BODIL                       751

@@ -580,13 +580,13 @@
 #define FLAG_HIDDEN_ITEM_REGOLIS_SHRINE_ROOM1_STAR_PIECE (FLAG_HIDDEN_ITEMS_START + 0x14) // RegolisShrine_Room1 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_BIG_PEARL)
 #define FLAG_HIDDEN_ITEM_REGOLIS_SHRINE_ROOM2_RARE_CANDY (FLAG_HIDDEN_ITEMS_START + 0x15) // RegolisShrine_Room2 (was FLAG_HIDDEN_ITEM_UNDERWATER_127_STAR_PIECE)
 #define FLAG_HIDDEN_ITEM_REGOLIS_SHRINE_ROOM3_BIG_NUGGET (FLAG_HIDDEN_ITEMS_START + 0x16) // RegolisShrine_Room3 (was FLAG_HIDDEN_ITEM_UNDERWATER_127_HP_UP)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_127_HEART_SCALE          (FLAG_HIDDEN_ITEMS_START + 0x17)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_127_RED_SHARD            (FLAG_HIDDEN_ITEMS_START + 0x18)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_128_PROTEIN              (FLAG_HIDDEN_ITEMS_START + 0x19)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_128_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x1A)
+#define FLAG_HIDDEN_ITEM_ROUTE404_COMET_SHARD        (FLAG_HIDDEN_ITEMS_START + 0x17) // Route404 (was FLAG_HIDDEN_ITEM_UNDERWATER_127_HEART_SCALE)
+#define FLAG_HIDDEN_ITEM_ROUTE405_HONEY              (FLAG_HIDDEN_ITEMS_START + 0x18) // Route405 (was FLAG_HIDDEN_ITEM_UNDERWATER_127_RED_SHARD)
+#define FLAG_HIDDEN_ITEM_ROUTE405_RARE_CANDY         (FLAG_HIDDEN_ITEMS_START + 0x19) // Route405 (was FLAG_HIDDEN_ITEM_UNDERWATER_128_PROTEIN)
+#define FLAG_HIDDEN_ITEM_ROUTE406_RELIC_VASE         (FLAG_HIDDEN_ITEMS_START + 0x1A) // Route406 (was FLAG_HIDDEN_ITEM_UNDERWATER_128_PEARL)
 #define FLAG_HIDDEN_ITEM_SEVII_FIVE_ISLAND_ROCKET_WAREHOUSE_NET_BALL (FLAG_HIDDEN_ITEMS_START + 0x1B) // Sevii (was FLAG_HIDDEN_ITEM_LILYCOVE_CITY_HEART_SCALE)
 #define FLAG_HIDDEN_ITEM_SEVII_FOUR_ISLAND_PEARL             (FLAG_HIDDEN_ITEMS_START + 0x1C) // Sevii (was FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET)
-#define FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL         (FLAG_HIDDEN_ITEMS_START + 0x1D)
+#define FLAG_HIDDEN_ITEM_ROUTE406_BIG_NUGGET         (FLAG_HIDDEN_ITEMS_START + 0x1D) // Route406 (was FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL)
 #define FLAG_HIDDEN_ITEM_SEVII_MT_EMBER_EXTERIOR_FIRE_STONE  (FLAG_HIDDEN_ITEMS_START + 0x1E) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_1_KEY             (FLAG_HIDDEN_ITEMS_START + 0x1F)
 #define FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_2_KEY             (FLAG_HIDDEN_ITEMS_START + 0x20)
@@ -709,10 +709,10 @@
 #define FLAG_JURAN_CITY_STALLHOLDER_GIFT  0x288 // Juran City: the stallholder has thanked the player for seeing off Tycoon Lee (was FLAG_UNUSED_0x288)
 #define FLAG_TEAM_TORRENT_FINISHED  0x289 // Nothing sets this yet. Set it when the main story has dealt with Team Torrent: the grunts in the Juran casino stayed for the pay, and Shelly has another scene (was FLAG_UNUSED_0x289)
 #define FLAG_JURAN_CASINO_CHOI_LEFT  0x28A // Juran casino: Tycoon Choi has been seen leaving the office (was FLAG_UNUSED_0x28A)
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
+#define FLAG_RIMBA_WOOD_MET_MELATI                                  0x28B // Orchid: Melati walks through Rimba Wood with the player (was FLAG_UNUSED_0x28B)
+#define FLAG_HIDE_RIMBA_WOOD_FIRST_PAIR                             0x28C // Orchid: Sunniva and Ebbe are beaten (was FLAG_UNUSED_0x28C)
+#define FLAG_HIDE_RIMBA_WOOD_SECOND_PAIR                            0x28D // Orchid: Elka and Joren are beaten (was FLAG_UNUSED_0x28D)
+#define FLAG_TIKSI_SAW_MURALS                                       0x28E // Orchid: all of Tanglyn's murals looked at, so the dust on Route 406 has settled (was FLAG_UNUSED_0x28E)
 #define FLAG_UNUSED_0x28F  0x28F // Unused Flag
 #define FLAG_VISITED_BATTLE_RESORT  0x290 // Battle Resort: fly point, set by the map script (was FLAG_UNUSED_0x290)
 #define FLAG_ITEM_RESORT_BOARDWALK_STAR_PIECE  0x291 // Resort boardwalk item ball: on the sandbar (was FLAG_UNUSED_0x291)
@@ -1382,22 +1382,22 @@
 #define FLAG_ITEM_REGOLIS_SHRINE_ROOM2_MAX_ELIXIR                   0x4AD // RegolisShrine_Room2 item ball (was FLAG_UNUSED_0x4AD)
 #define FLAG_ITEM_REGOLIS_SHRINE_ROOM3_ROCKY_HELMET                 0x4AE // RegolisShrine_Room3 item ball (was FLAG_UNUSED_0x4AE)
 #define FLAG_ITEM_REGOLIS_SHRINE_ROOM3_PP_MAX                       0x4AF // RegolisShrine_Room3 item ball (was FLAG_UNUSED_0x4AF)
-#define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
-#define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
-#define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
-#define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
-#define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
-#define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
-#define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
-#define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag
-#define FLAG_UNUSED_0x4BB                                           0x4BB // Unused Flag
-#define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
-#define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
-#define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
-#define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
+#define FLAG_ITEM_ROUTE404_SKY_PLATE                                0x4B0 // Route404 item ball (was FLAG_UNUSED_0x4B0)
+#define FLAG_ITEM_ROUTE404_SHINY_STONE                              0x4B1 // Route404 item ball (was FLAG_UNUSED_0x4B1)
+#define FLAG_ITEM_ROUTE404_FULL_RESTORE                             0x4B2 // Route404 item ball (was FLAG_UNUSED_0x4B2)
+#define FLAG_ITEM_ROUTE405_MEADOW_PLATE                             0x4B3 // Route405 item ball (was FLAG_UNUSED_0x4B3)
+#define FLAG_ITEM_ROUTE405_PP_UP                                    0x4B4 // Route405 item ball (was FLAG_UNUSED_0x4B4)
+#define FLAG_ITEM_ROUTE405_MAX_ETHER                                0x4B5 // Route405 item ball (was FLAG_UNUSED_0x4B5)
+#define FLAG_ITEM_ROUTE405_NUGGET                                   0x4B6 // Route405 item ball (was FLAG_UNUSED_0x4B6)
+#define FLAG_ITEM_ROUTE406_WIDE_LENS                                0x4B7 // Route406 item ball (was FLAG_UNUSED_0x4B7)
+#define FLAG_ITEM_ROUTE406_MIND_PLATE                               0x4B8 // Route406 item ball (was FLAG_UNUSED_0x4B8)
+#define FLAG_ITEM_ROUTE406_RAZOR_FANG                               0x4B9 // Route406 item ball (was FLAG_UNUSED_0x4B9)
+#define FLAG_ITEM_ROUTE406_FULL_RESTORE                             0x4BA // Route406 item ball (was FLAG_UNUSED_0x4BA)
+#define FLAG_ITEM_ROUTE406_MAX_ELIXIR                               0x4BB // Route406 item ball (was FLAG_UNUSED_0x4BB)
+#define FLAG_ITEM_RIMBA_WOOD_INSECT_PLATE                           0x4BC // RimbaWood item ball (was FLAG_UNUSED_0x4BC)
+#define FLAG_ITEM_RIMBA_WOOD_BIG_ROOT                               0x4BD // RimbaWood item ball (was FLAG_UNUSED_0x4BD)
+#define FLAG_ITEM_RIMBA_WOOD_FULL_HEAL                              0x4BE // RimbaWood item ball (was FLAG_UNUSED_0x4BE)
+#define FLAG_ITEM_RIMBA_WOOD_PP_MAX                                 0x4BF // RimbaWood item ball (was FLAG_UNUSED_0x4BF)
 #define FLAG_ITEM_ROUTE_407_MAX_REVIVE                              0x4C0 // Route 407 item ball (was FLAG_UNUSED_0x4C0)
 #define FLAG_ITEM_ROUTE_407_HEAT_ROCK                               0x4C1 // Route 407 item ball (was FLAG_UNUSED_0x4C1)
 #define FLAG_ITEM_ROUTE_407_DUSK_STONE                              0x4C2 // Route 407 item ball (was FLAG_UNUSED_0x4C2)

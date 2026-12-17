@@ -120,6 +120,7 @@ def ruin(plan, seed):
 
 
 class Desert:
+    folder = 'tiksi_desert'
     def __init__(s):
         keep = T.META[:DEEP - 512]; used = {e & 1023 for m in keep for e in m if e & 1023 >= 512}
         s.metas, s.at = [tuple(m) for m in keep], list(T.ATTR[:DEEP - 512]); s.metas += [(0,) * 8] * (DEEP - 512 - len(s.metas)); s.at += [0] * (DEEP - 512 - len(s.at))
@@ -174,7 +175,7 @@ class Desert:
         v = T.Set(); v.tiles.update({512 + i: t for i, t in enumerate(s.tiles)}); v.mt = v.mt[:512] + s.metas; v.at = v.at[:512] + s.at; v.pal = v.pal[:6] + s.pals[6:]; return v
 
     def save(s):
-        d = os.path.join(T.D, 'secondary', 'tiksi_desert'); log = os.path.join(ROOT, 'dev_scripts', 'tiksi', 'installed.json'); had = json.load(open(log)); h = lambda b: hashlib.sha1(b).hexdigest()
+        d = os.path.join(T.D, 'secondary', s.folder); log = os.path.join(ROOT, 'dev_scripts', 'tiksi', 'installed.json'); had = json.load(open(log)); h = lambda b: hashlib.sha1(b).hexdigest()
         rows = -(-len(s.tiles) // 16); im = Image.new('P', (128, rows * 8)); px = im.load()
         for i, q in enumerate(s.tiles):
             for y in range(8):
@@ -183,10 +184,10 @@ class Desert:
         out = {'tiles.png': b.getvalue(), 'metatiles.bin': b''.join(struct.pack('<8H', *m) for m in s.metas), 'metatile_attributes.bin': struct.pack('<%dH' % len(s.at), *s.at)}
         for i, p in enumerate(s.pals): out[f'palettes/{i:02d}.pal'] = T.jasc(p).encode()
         for f, b in out.items():
-            k = f'secondary/tiksi_desert/{f}'
+            k = f'secondary/{s.folder}/{f}'
             if os.path.exists(f'{d}/{f}') and h(open(f'{d}/{f}', 'rb').read()) not in (had.get(k), h(b)): sys.exit(k + ' was edited since it was last written, so nothing was changed')
         os.makedirs(d + '/palettes', exist_ok=True)
-        for f, b in out.items(): open(f'{d}/{f}', 'wb').write(b); had[f'secondary/tiksi_desert/{f}'] = h(b)
+        for f, b in out.items(): open(f'{d}/{f}', 'wb').write(b); had[f'secondary/{s.folder}/{f}'] = h(b)
         json.dump(had, open(log, 'w'), indent=1)
 
 
@@ -252,7 +253,7 @@ def furnish(L, D):
     deep(L, (13, 14, 18, 18), (8, 9, 13, 11), (10, 34, 15, 41), (7, 38, 12, 41), (18, 29, 20, 37), (1, 37, 4, 39), (15, 53, 20, 56), (19, 55, 24, 57), (25, 61, 28, 66), (26, 73, 28, 78), (6, 68, 13, 72), (9, 70, 17, 74), (1, 49, 4, 52), (1, 79, 7, 83), (12, 80, 16, 83))
     was = L.free; L.free = lambda x, y: was(x, y) and (x, y) not in L.deep
     L.rim(bottom=False)
-    for y in range(10, 14): L.over.pop((29, y), 0); L.solid.discard((29, y))
+    for y in (*range(10, 14), *range(30, 34)): L.over.pop((29, y), 0); L.solid.discard((29, y))          # the second is Route 404's far side, under its climbing wall (phase 7)
     scatter(L, (1, 4, 28, 88), 46, 6)
 
 

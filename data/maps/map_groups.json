@@ -406,7 +406,9 @@
     "FerrumShrine_Room3",
     "RegolisShrine_Room1",
     "RegolisShrine_Room2",
-    "RegolisShrine_Room3"
+    "RegolisShrine_Room3",
+    "RimbaWood",
+    "TanglynTown_MuralHall"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",

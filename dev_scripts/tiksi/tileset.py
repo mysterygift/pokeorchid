@@ -11,6 +11,8 @@ gTileset_Tiksi           the routes' second tileset:
                          The twins are General's tiles in palettes 09 and 11, so they cost no tiles.
                            0x2C0-       the squares of Ube City and Furong Village that can be seen from the routes, under the towns' own numbers (seams.py).
                                         Don't paint with them. Palettes 06, 08 and 10 are Ube's, so none is free
+                           0x2C8-0x2DB  a dry ranch: broken fence, trough, well, honey tree (yard.py)
+                           0x300-0x333  cracked earth, four squares to a piece
 gTileset_*_Tiksi         the four towns' and Tanoby Delta's second tilesets with their grass to match. Palettes only, except for what towns() adds to
                          Ube's and Furong's tiles and metatiles.
 
@@ -187,7 +189,46 @@ MB_SAND = 0x21
 HOLD = 0x206                                                     # handholds, for climbing
 from holds import HOLDS, MB_ROCK_CLIMB  # noqa: E402
 BRIDGE = (0x208, 0x209, 0x20A)
-TILES, PALS, META, ATTR, NORTH = tiksi()
+CRACK, YARD = 0x300, 0x2C8                                       # cracked earth: four squares (they repeat every two by two) for each of SHAPES; and the ranch's pieces
+SHAPES = ('', 'n', 's', 'w', 'e', 'nw', 'ne', 'sw', 'se', 'inw', 'ine', 'isw', 'ise')
+PIECES = {'left': 0x2C8, 'ew': 0x2C9, 'right': 0x2CA, 'ns': 0x2CB, 'post': 0x2CC, 'hang': 0x2CD, 'fallen': 0x2CE, 'trough_w': 0x2D0, 'trough_e': 0x2D1, 'well': (0x2D2, 0x2D3, 0x2DA, 0x2DB), 'honey': (0x2D4, 0x2D5), 'moss': (0x2D6, 0x2D7, 0x2DE, 0x2DF)}
+
+
+def high_road(tiles, pals, mt, at, north):
+    """the high road's own pieces (yard.py), in numbers no town uses"""
+    import yard as Y
+    tiles = [[list(r) for r in t] for t in tiles]; mt = list(mt) + [(0,) * 8] * (CRACK - 512 + len(SHAPES) * 4 - len(mt)); at = list(at) + [0] * (len(mt) - len(at)); index = {}
+    blank = [[0] * 8 for _ in range(8)]; used = {e & 1023 for m in mt for e in m}; free = [i for i in range(1, len(tiles)) if 512 + i not in used]
+    for i, t in enumerate(tiles): index.setdefault(str(t), i)
+    def tile(px):
+        for f in range(4):
+            q = [r[::-1] if f & 1 else r for r in (px[::-1] if f & 2 else px)]
+            if str(q) in index: return 512 + index[str(q)] | f << 10
+        i = free.pop(0) if free else len(tiles)
+        if i == len(tiles): tiles.append(None)
+        tiles[i] = px; index[str(px)] = i; return 512 + i
+    def add(i, art, pal, under, a=None):
+        if any(mt[i - 512]): sys.exit(f'{i:#x} is taken')
+        e = []
+        for k in range(4):
+            q = [list(r[(k & 1) * 8:(k & 1) * 8 + 8]) for r in art[(k >> 1) * 8:(k >> 1) * 8 + 8]]; e.append(tile(q) | pal << 12 if q != blank else 0)
+        mt[i - 512] = tuple(under[:4]) + tuple(e); at[i - 512] = 0x1000 if a is None else a
+    sand, grass = mt[north[1] - 512], GEN.metatiles[1]
+    for j, k in enumerate(SHAPES):
+        for q in range(4): add(CRACK + j * 4 + q, Y.cracked(q & 1, q >> 1, k), SCRUB, sand)
+    for k, art in Y.borrowed().items(): add(PIECES[k], art, SCRUB, grass)
+    w = Y.well()
+    for q, i in enumerate(PIECES['well']): add(i, [r[(q & 1) * 16:(q & 1) * 16 + 16] for r in w[(q >> 1) * 16:(q >> 1) * 16 + 16]], CLIFF, grass)
+    w = Y.moss()
+    for q, i in enumerate(PIECES['moss']):                    # General's tall rock, whose middle four tiles are solid, so they can go under the moss
+        rock = list(GEN.metatiles[(0x083, 0x084, 0x08B, 0x08C)[q]]); k = 3 - q; b = [r[(q & 1) * 8:(q & 1) * 8 + 8] for r in w[(q >> 1) * 8:(q >> 1) * 8 + 8]]
+        rock[k], rock[4 + k] = rock[4 + k], tile([list(r) for r in b]) | WOOD << 12; mt[i - 512] = tuple(rock); at[i - 512] = 0x1000
+    for q, i in enumerate(PIECES['honey']): add(i, Y.honey()[q], WOOD, GEN.metatiles[0x1DC + q], GEN.attrs[0x1DC + q])
+    if len(tiles) > 496: sys.exit('gTileset_Tiksi is full')
+    return tiles, pals, mt, at, north
+
+
+TILES, PALS, META, ATTR, NORTH = high_road(*tiksi())
 STONES = {'g': (0x200, 0x201), 'r': (0x202, 0x203), 's': (0x204, 0x205)}
 
 
@@ -249,7 +290,7 @@ def install():
     if edited: sys.exit('edited since they were installed, so nothing was written: ' + ', '.join(edited))
     for f, b in new.items():
         os.makedirs(os.path.dirname(f'{D}/{f}'), exist_ok=True); open(f'{D}/{f}', 'wb').write(b)
-    json.dump({f: h(b) for f, b in new.items()}, open(log, 'w'), indent=1)
+    had.update({f: h(b) for f, b in new.items()}); json.dump(had, open(log, 'w'), indent=1)          # the other scripts here keep their own files' hashes in it too
     print('installed', len(new), 'files')
 
 

@@ -31,3 +31,60 @@ script DrakeBaseCamp_EventScript_TiksiNpc3 {
     msgbox(format("Some others from over the water came through last week, all in blue, heading up the mountain. You've better manners than they had, Outsider."), MSGBOX_NPC)
 }
 // --- end tiksi_people.py ---
+
+script DrakeBaseCamp_EventScript_Supplies {
+    lock
+    faceplayer
+    message(format("Going up, Outsider? Then eat first. All of this came over the mountain on somebody's back."))
+    waitmessage
+    pokemart(DrakeBaseCamp_Mart_Supplies)
+    msgbox(format("Eat the gateau last. It doesn't go off. Nobody knows why."))
+    release
+}
+
+mart DrakeBaseCamp_Mart_Supplies {
+    ITEM_OLD_GATEAU
+    ITEM_RAGE_CANDY_BAR
+    ITEM_LAVA_COOKIE
+    ITEM_MOOMOO_MILK
+    ITEM_ENERGY_ROOT
+    ITEM_REVIVAL_HERB
+    ITEM_MAX_REPEL
+    ITEM_ESCAPE_ROPE
+}
+
+// Who has been beaten is chalked up here.
+script DrakeBaseCamp_EventScript_Board {
+    lockall
+    bufferstring(STR_VAR_1, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_GAVANI)) {
+        bufferstring(STR_VAR_1, DrakeBaseCamp_Text_Beaten)
+    }
+    bufferstring(STR_VAR_2, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_FERRUM)) {
+        bufferstring(STR_VAR_2, DrakeBaseCamp_Text_Beaten)
+    }
+    bufferstring(STR_VAR_3, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_REGOLIS)) {
+        bufferstring(STR_VAR_3, DrakeBaseCamp_Text_Beaten)
+    }
+    msgbox(format("The Guardians, in chalk:\pInes, Gavani Path:\n{STR_VAR_1}\pBram, Ferrum Shrine:\n{STR_VAR_2}\pTomas, Regolis Shrine:\n{STR_VAR_3}"))
+    bufferstring(STR_VAR_1, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_FRIGO)) {
+        bufferstring(STR_VAR_1, DrakeBaseCamp_Text_Beaten)
+    }
+    bufferstring(STR_VAR_2, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_DRAKE)) {
+        bufferstring(STR_VAR_2, DrakeBaseCamp_Text_Beaten)
+    }
+    msgbox(format("Signe, Frigo Cave:\n{STR_VAR_1}\pAlric, Mt. Drake:\n{STR_VAR_2}"))
+    releaseall
+}
+
+text DrakeBaseCamp_Text_Standing {
+    "still standing"
+}
+
+text DrakeBaseCamp_Text_Beaten {
+    "beaten by the Outsider"
+}

@@ -14849,148 +14849,342 @@ Numel
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_13 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt M
+=== TRAINER_JOREN ===
+Name: Joren
+Class: Pkmn Ranger
+Pic: Pokemon Ranger M
 Gender: Male
-Music: Magma
+Music: Cool
 Double Battle: No
-AI: Check Bad Move
+Multi Party: Half
+AI: Basic Trainer
 
-Zubat
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ninetales @ Heat Rock
+Level: 66
+Ability: Drought
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Solar Beam
+- Will-O-Wisp
+- Protect
 
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_14 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt F
+Arcanine @ Assault Vest
+Level: 66
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Close Combat
+
+Houndoom @ Life Orb
+Level: 66
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Dark Pulse
+- Solar Beam
+- Protect
+
+=== TRAINER_ELKA ===
+Name: Elka
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
 Gender: Female
-Music: Magma
+Music: Cool
 Double Battle: No
-AI: Check Bad Move
+Multi Party: Half
+AI: Basic Trainer
 
-Mightyena
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Leafeon @ Life Orb
+Level: 66
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- Double-Edge
+- Swords Dance
+- Protect
 
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_15 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt F
+Torterra @ Leftovers
+Level: 66
+Ability: Shell Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wood Hammer
+- Earthquake
+- Stone Edge
+- Protect
+
+Roserade @ Focus Sash
+Level: 66
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Sludge Bomb
+- Sleep Powder
+- Protect
+
+=== TRAINER_THORA ===
+Name: Thora
+Class: Expert
+Pic: Expert F
 Gender: Female
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
+Music: Intense
+Double Battle: Yes
+AI: Basic Trainer
 
-Numel
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Carnivine @ Leftovers
+Level: 65
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Whip
+- Crunch
+- Sleep Powder
+- Knock Off
 
-=== TRAINER_GRUNT_MAGMA_HIDEOUT_16 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt F
-Gender: Female
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
+Cacturne @ Focus Sash
+Level: 65
+Ability: Water Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sucker Punch
+- Seed Bomb
+- Drain Punch
+- Spiky Shield
 
-Baltoy
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Tangrowth @ Assault Vest
+Level: 66
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Whip
+- Earthquake
+- Knock Off
+- Rock Slide
 
-=== TRAINER_TABITHA_MAGMA_HIDEOUT ===
-Name: Tabitha
-Class: Magma Admin
-Pic: Magma Admin
+Shiftry @ Life Orb
+Level: 66
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- Knock Off
+- Low Kick
+- Fake Out
+
+=== TRAINER_EBBE ===
+Name: Ebbe
+Class: Bug Maniac
+Pic: Bug Maniac
 Gender: Male
-Music: Magma
+Music: Male
 Double Battle: No
-AI: Check Bad Move
+Multi Party: Half
+AI: Basic Trainer
 
-Numel
-Level: 26
-IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Wormadam-Trash @ Leftovers
+Level: 65
+Ability: Overcoat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- Bug Buzz
+- Protect
+- Stealth Rock
 
-Mightyena
-Level: 28
-IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Vespiquen @ Sitrus Berry
+Level: 65
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Attack Order
+- Air Slash
+- Protect
+- Roost
 
-Zubat
-Level: 30
-IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+Yanmega @ Life Orb
+Level: 66
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bug Buzz
+- Air Slash
+- Ancient Power
+- Protect
 
-Camerupt
-Level: 33
-IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+=== TRAINER_SUNNIVA ===
+Name: Sunniva
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Suspicious
+Double Battle: No
+Multi Party: Half
+AI: Basic Trainer
 
-=== TRAINER_DARCY ===
-Name: Darcy
+Trevenant @ Sitrus Berry
+Level: 65
+Ability: Harvest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Horn Leech
+- Shadow Claw
+- Will-O-Wisp
+- Protect
+
+Mismagius @ Focus Sash
+Level: 65
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Thunderbolt
+- Protect
+
+Zoroark-Hisui @ Life Orb
+Level: 66
+Ability: Illusion
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bitter Malice
+- Hyper Voice
+- Flamethrower
+- Protect
+
+=== TRAINER_SOLVEIG ===
+Name: Solveig
 Class: Cooltrainer
 Pic: Cooltrainer F
 Gender: Female
 Music: Cool
-Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Pelipper
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Absol @ Scope Lens
+Level: 67
+Ability: Super Luck
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Slash
+- Psycho Cut
+- Sucker Punch
+- Swords Dance
 
-Camerupt
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Goodra-Hisui @ Assault Vest
+Level: 67
+Ability: Sap Sipper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flash Cannon
+- Draco Meteor
+- Flamethrower
+- Thunderbolt
 
-=== TRAINER_MAXIE_MOSSDEEP ===
-Name: Maxie
-Class: Magma Leader
-Pic: Magma Leader Maxie
+Garchomp @ Focus Sash
+Level: 67
+Ability: Rough Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Outrage
+- Stone Edge
+- Swords Dance
+
+=== TRAINER_HAKON ===
+Name: Hakon
+Class: Black Belt
+Pic: Black Belt
 Gender: Male
-Music: Magma
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
-Multi Party: Half
 
-Mightyena
-Level: 42
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Hariyama @ Flame Orb
+Level: 67
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Knock Off
+- Bullet Punch
+- Fake Out
 
-Crobat
-Level: 43
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Gallade @ Scope Lens
+Level: 67
+Ability: Sharpness
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psycho Cut
+- Sacred Sword
+- Leaf Blade
+- Swords Dance
 
-Camerupt
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Annihilape @ Leftovers
+Level: 67
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rage Fist
+- Drain Punch
+- Bulk Up
+- Taunt
 
-=== TRAINER_PETE ===
-Name: Pete
-Class: Swimmer M
-Pic: Swimmer M
-Gender: Male
-Music: Swimmer
-Double Battle: No
-AI: Check Bad Move
-
-Tentacool
-Level: 15
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_ISABELLE ===
-Name: Isabelle
-Class: Swimmer F
-Pic: Swimmer F
+=== TRAINER_ASLAUG ===
+Name: Aslaug
+Class: Psychic
+Pic: Psychic F
 Gender: Female
-Music: Swimmer
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Marill
-Level: 15
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Espathra @ Life Orb
+Level: 66
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Lumina Crash
+- Dazzling Gleam
+- Shadow Ball
+- Calm Mind
+
+Medicham @ Choice Band
+Level: 66
+Ability: Pure Power
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Bullet Punch
+
+Braviary-Hisui @ Assault Vest
+Level: 67
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Esper Wing
+- Air Slash
+- Heat Wave
+- Dazzling Gleam
+
+=== TRAINER_YLVA ===
+Name: Ylva
+Class: Bird Keeper
+Pic: Bird Keeper
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+Kilowattrel @ Choice Specs
+Level: 66
+Ability: Volt Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Hurricane
+- Volt Switch
+- Air Slash
+
+Drifblim @ Sitrus Berry
+Level: 66
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Acrobatics
+- Shadow Ball
+- Will-O-Wisp
+- Strength Sap
+
+Skarmory @ Leftovers
+Level: 67
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- Drill Peck
+- Spikes
+- Roost
 
 === TRAINER_ANDRES_1 ===
 Name: Andres
@@ -15009,35 +15203,77 @@ Sandshrew
 Level: 25
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-=== TRAINER_JOSUE ===
-Name: Josue
-Class: Bird Keeper
-Pic: Bird Keeper
+=== TRAINER_SVERRE ===
+Name: Sverre
+Class: Ruin Maniac
+Pic: Ruin Maniac
 Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+Sigilyph @ Flame Orb
+Level: 66
+Ability: Magic Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psycho Shift
+- Air Slash
+- Cosmic Power
+- Stored Power
+
+Bronzong @ Leftovers
+Level: 66
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Earthquake
+- Stealth Rock
+- Zen Headbutt
+
+Cradily @ Sitrus Berry
+Level: 66
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Power Gem
+- Recover
+- Curse
+
+=== TRAINER_RAGNA ===
+Name: Ragna
+Class: Pkmn Ranger
+Pic: Pokemon Ranger F
+Gender: Female
 Music: Cool
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Taillow
-Level: 25
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Sandslash @ Life Orb
+Level: 66
+Ability: Sand Rush
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Rock Slide
+- X-Scissor
+- Swords Dance
 
-Wingull
-Level: 25
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Cradily @ Leftovers
+Level: 66
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Ancient Power
+- Recover
+- Toxic
 
-=== TRAINER_CAMRON ===
-Name: Camron
-Class: Triathlete
-Pic: Swimming Triathlete M
-Gender: Male
-Music: Swimmer
-Double Battle: No
-AI: Check Bad Move
-
-Staryu
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Excadrill @ Expert Belt
+Level: 67
+Ability: Sand Rush
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Iron Head
+- Rock Slide
+- Rapid Spin
 
 === TRAINER_CORY_1 ===
 Name: Cory
@@ -15060,146 +15296,293 @@ Tentacool
 Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_CAROLINA ===
-Name: Carolina
+=== TRAINER_KARSTEN ===
+Name: Karsten
 Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
+Pic: Cooltrainer M
+Gender: Male
 Music: Cool
-Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Manectric
-Level: 24
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Porygon-Z @ Choice Specs
+Level: 64
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Dark Pulse
+- Ice Beam
+- Thunderbolt
 
-Swellow
-Level: 24
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Magnezone @ Air Balloon
+Level: 64
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Discharge
 
-Manectric
-Level: 24
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Grumpig @ Light Clay
+Level: 63
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Earth Power
+- Reflect
+- Light Screen
 
-=== TRAINER_ELIJAH ===
-Name: Elijah
+=== TRAINER_SINDRE ===
+Name: Sindre
+Class: Pkmn Ranger
+Pic: Pokemon Ranger M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+Furret @ Silk Scarf
+Level: 63
+Ability: Frisk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Sucker Punch
+- U-Turn
+- Knock Off
+
+Electivire @ Expert Belt
+Level: 64
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Ice Punch
+- Earthquake
+- Cross Chop
+
+Sawsbuck @ Life Orb
+Level: 64
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Horn Leech
+- Jump Kick
+- Swords Dance
+
+=== TRAINER_LIV ===
+Name: Liv
+Class: Farmer
+Pic: Farmer F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Miltank @ Leftovers
+Level: 63
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- Earthquake
+- Milk Drink
+- Stealth Rock
+
+Leavanny @ Focus Sash
+Level: 63
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- X-Scissor
+- Sticky Web
+- Triple Axel
+
+Vespiquen @ Sitrus Berry
+Level: 64
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Attack Order
+- Air Slash
+- Roost
+- Toxic
+
+=== TRAINER_ODD ===
+Name: Odd
+Class: Farmer
+Pic: Farmer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Tauros @ Choice Scarf
+Level: 63
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Rock Slide
+- Zen Headbutt
+
+Mudsdale @ Assault Vest
+Level: 64
+Ability: Stamina
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Horsepower
+- Heavy Slam
+- Rock Slide
+- Close Combat
+
+Oinkologne @ Leftovers
+Level: 63
+Ability: Lingering Aroma
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- Play Rough
+- Yawn
+- Protect
+
+=== TRAINER_IVOR ===
+Name: Ivor
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+Noivern @ Choice Specs
+Level: 66
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Hurricane
+- Flamethrower
+- U-Turn
+
+Altaria @ Leftovers
+Level: 66
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Roost
+
+Flygon @ Yache Berry
+Level: 67
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Dragon Claw
+- Fire Punch
+- Dragon Dance
+
+=== TRAINER_MAGDA ===
+Name: Magda
+Class: Expert
+Pic: Expert F
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+Bouffalant @ Leftovers
+Level: 66
+Ability: Sap Sipper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Head Charge
+- Earthquake
+- Megahorn
+- Swords Dance
+
+Gogoat @ Sitrus Berry
+Level: 65
+Ability: Sap Sipper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Horn Leech
+- Earthquake
+- Milk Drink
+- Bulk Up
+
+Drampa @ Life Orb
+Level: 66
+Ability: Berserk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Draco Meteor
+- Flamethrower
+- Roost
+
+=== TRAINER_ESKIL ===
+Name: Eskil
 Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Skarmory
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Skarmory @ Rocky Helmet
+Level: 65
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Iron Head
+- Spikes
+- Roost
 
-Skarmory
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Staraptor @ Choice Band
+Level: 66
+Ability: Reckless
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- Double-Edge
+- U-Turn
 
-=== TRAINER_CELIA ===
-Name: Celia
-Class: Picnicker
-Pic: Picnicker
+Braviary @ Assault Vest
+Level: 66
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Superpower
+- Rock Slide
+- Zen Headbutt
+
+=== TRAINER_RUNA ===
+Name: Runa
+Class: Cooltrainer
+Pic: Cooltrainer F
 Gender: Female
-Music: Girl
+Music: Cool
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Marill
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Gliscor @ Toxic Orb
+Level: 65
+Ability: Poison Heal
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Acrobatics
+- Toxic
+- Protect
 
-Lombre
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Mienshao @ Life Orb
+Level: 65
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Jump Kick
+- Stone Edge
+- Fake Out
+- Knock Off
 
-=== TRAINER_BRYAN ===
-Name: Bryan
-Class: Ruin Maniac
-Pic: Ruin Maniac
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Check Bad Move
-
-Sandshrew
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Sandslash
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_BRANDEN ===
-Name: Branden
-Class: Camper
-Pic: Camper
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Taillow
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Nuzleaf
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_BRYANT ===
-Name: Bryant
-Class: Kindler
-Pic: Kindler
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Check Bad Move
-
-Numel
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Slugma
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_SHAYLA ===
-Name: Shayla
-Class: Aroma Lady
-Pic: Aroma Lady
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
-
-Shroomish
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Roselia
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_KYRA ===
-Name: Kyra
-Class: Triathlete
-Pic: Running Triathlete F
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
-
-Doduo
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Dodrio
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lycanroc-Midday @ Focus Sash
+Level: 66
+Ability: Sand Rush
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Accelerock
+- Crunch
+- Psychic Fangs
 
 === TRAINER_HEDDA ===
 Name: Hedda

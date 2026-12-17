@@ -584,6 +584,14 @@ const u16 gMetatileAttributes_FerrumShrine[] = INCBIN_U16("data/tilesets/seconda
 
 const u16 gMetatiles_TiksiDesert[] = INCBIN_U16("data/tilesets/secondary/tiksi_desert/metatiles.bin");
 const u16 gMetatileAttributes_TiksiDesert[] = INCBIN_U16("data/tilesets/secondary/tiksi_desert/metatile_attributes.bin");
+const u16 gMetatiles_TiksiNorth[] = INCBIN_U16("data/tilesets/secondary/tiksi_north/metatiles.bin");
+const u16 gMetatileAttributes_TiksiNorth[] = INCBIN_U16("data/tilesets/secondary/tiksi_north/metatile_attributes.bin");
 
 const u16 gMetatiles_RegolisShrine[] = INCBIN_U16("data/tilesets/secondary/regolis_shrine/metatiles.bin");
 const u16 gMetatileAttributes_RegolisShrine[] = INCBIN_U16("data/tilesets/secondary/regolis_shrine/metatile_attributes.bin");
+
+const u16 gMetatiles_MuralHall[] = INCBIN_U16("data/tilesets/secondary/mural_hall/metatiles.bin");
+const u16 gMetatileAttributes_MuralHall[] = INCBIN_U16("data/tilesets/secondary/mural_hall/metatile_attributes.bin");
+
+const u16 gMetatiles_DrakeCamp[] = INCBIN_U16("data/tilesets/secondary/drake_camp/metatiles.bin");
+const u16 gMetatileAttributes_DrakeCamp[] = INCBIN_U16("data/tilesets/secondary/drake_camp/metatile_attributes.bin");

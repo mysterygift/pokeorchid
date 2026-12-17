@@ -63,6 +63,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TanglynTown_EventScript_TiksiNpc3",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TANGLYN_HALL_KEEPER",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 4,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TanglynTown_EventScript_HallKeeper",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -86,9 +100,42 @@
       "elevation": 0,
       "dest_map": "MAP_TANGLYN_TOWN_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_TANGLYN_TOWN_MURAL_HALL",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_TANGLYN_TOWN_MURAL_HALL",
+      "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "TanglynTown_EventScript_HallShut"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "TanglynTown_EventScript_HallShut"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
