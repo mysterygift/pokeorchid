@@ -30,11 +30,16 @@ def fig(n, alt, cap):
 
 
 SECTIONS = [
+    ("game", "In the game", """<p><b>It's built, and on dev.</b> You can play it from the shut road in Inka City to the crater.</p>
+<p>Until the Power Plant's own scripts are finished, start it from the debug menu: in Flags &amp; Vars, switch on "Power Plant won", then go to Inka City. "Desal. Plant gone" skips to the end of the story, or sets it back to the start.</p>
+<p>The battles work, but I tested them with the Pokémon's HP changed by hand. How hard they are is for you to judge.</p>""",
+     [("24", "Nine screens from the emulator", "Screens from the emulator: the map preview, the front door, the salt trap, the open shutter, the battle, Boiler 2, the steam, the Teleport and the crater.")]),
     ("way", "Getting there", """<p>Mo's phone rings after the Power Plant: the Desalination Plant by Inka City has stopped answering. The player takes <b>the train from Senoko to Inka</b>. The script opens the station, so it works even if they've never been.</p>
 <p>Until then, the street east is shut by road works. The workmen are Torrent, hired through Marlin Co., the shipping company whose warehouse is already there.</p>""",
      [("01", "Inka City's east side, three states", "Inka's top street today, shut, and open. 30 squares change."),
       ("02", "The coast road", "The coast road, 72 x 40. Down to the beach, along it, then inland. Past the pipes is beach that only Surf reaches."),
-      ("03", "The coast road and the plant joined", "How the road and the plant join.")]),
+      ("03", "The coast road and the plant joined", "How the road and the plant join."),
+      ("23", "The road barrier running north to south", "The road barrier, now with a version that runs north to south. The game uses the third one: the first board on the second one's feet.")]),
     ("dark", "Inka City in the dark", """<p>Every other town gets its lights back after the Power Plant. <b>Inka doesn't, until this event is over.</b> Torrent is using all its power to heat the boilers.</p>
 <p>The Gym is shut. Frea is in the cold store next to the Pokémon Centre, with her whole team keeping Tosa's food cold. She's also noticed that the road works had no permit. The lights flicker back on the first time you return from the plant.</p>""",
      [("18", "Inka City at night, lit and dark, and by day", "The same map with no new tiles. Only the window colours change."),
@@ -42,7 +47,7 @@ SECTIONS = [
       ("20", "Inka City in four screens", "The shut Gym, Frea, and the lights coming back.")]),
     ("plant", "The plant, before and after", """<p><b>The plant is now one huge building with a small forecourt.</b> It fills the map from fence to fence and its roofs run off the top, so you only ever see the front. Boilers are on the left, the way in is in the middle, and the sea water goes in on the right.</p>
 <p>The after map keeps its crater, 30 x 19 squares of the game's own cliffs, now exactly where the building stood. The two basins were inside it, and a stump of the front wall is left at each end.</p>
-<p>The player's screen never reaches the roofs, so I'd pan the camera up the front once, when Haru speaks at the gate.</p>""",
+<p>The player's screen never reaches the roofs, so the camera pans up the front once, when Haru speaks at the gate.</p>""",
      [("04", "The plant before", "Before. There is one door in, and no way round the sides."),
       ("21", "Walking up to the plant in three screens", "What the player sees on the way in, at the game's own screen size."),
       ("05", "The plant after", "After."),
@@ -67,11 +72,6 @@ SECTIONS = [
     ("courtney", "Courtney", """<p>The game has no picture of Courtney, so this starts from the Magma grunt, who has the same hood. <b>You picked B</b>, with the wave badge and the cape, so that's the one in the battle screen now.</p>""",
      [("15", "Courtney's battle picture", "The battle picture, before and after, beside Matt's."),
       ("16", "Courtney's walking sprite", "The walking sprite, before and after.")]),
-]
-
-QUESTIONS = [
-    ("Should battles say Team Torrent?", 'They still say "Team Aqua" and "Aqua Admin" everywhere in the game.'),
-    ("What is the route called?", 'I\'ve used "Route 315". It could have a number.'),
 ]
 
 CSS = """:root{color-scheme:light dark;--bg:light-dark(#fff,#15182b);--ink:light-dark(#1d2036,#eceefa);--dim:light-dark(#555a78,#a9afd0);--sea:#2f3f9e;--sand:light-dark(#f0dfa6,#3d3526);--rock:light-dark(#8a4b45,#e0a595)}
@@ -103,26 +103,25 @@ ul{max-width:66ch;padding-left:20px}ul li{margin:8px 0}
 @media(max-width:820px){header>div,ol{grid-template-columns:minmax(0,1fr)}}"""
 
 out = ['<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desalination Plant mockups</title>',
-       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. The reader drags a before and after slider, enlarges the pictures and answers two questions. Pixel maps on white with a deep sea-blue header.">',
+       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. It also has screens from the finished version. The reader drags a before and after slider and enlarges the pictures. Pixel maps on white with a deep sea-blue header.">',
        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Pixelify+Sans:wght@600&display=swap"><style>', CSS, '</style></head><body>',
        '<header class="band"><div><div><h1>The Desalination Plant</h1><p>Torrent\'s second attack after Badge 5. The player and Haru get the water back to the boiler, beat Matt and Courtney, and still lose the plant.</p>'
-       '<p>This is the plan and its mockups, painted from the game\'s real tiles. Building has started. There are <a style="color:#fff" href="#questions">two questions for you</a> at the end.</p></div>'
+       '<p>It\'s built, except for joining it to the Power Plant half. Below are screens from the game, then the mockups it was built from.</p></div>'
        '<div><div class="ba" id="ba"><img src="%s" alt="The plant before the explosion"><img src="%s" alt="The same place afterwards: a crater with the sea in it"><i></i></div>'
        '<label class="slide" for="cut">Before<input id="cut" type="range" min="0" max="100" value="50" aria-label="Slide between before and after">After</label></div></div></header>' % (plain("04"), plain("05")),
-       "<nav>" + "".join('<a href="#%s">%s</a>' % s[:2] for s in SECTIONS) + '<a href="#build">Building it</a><a href="#next">What\'s next</a><a href="#questions">Questions</a></nav>']
+       "<nav>" + "".join('<a href="#%s">%s</a>' % s[:2] for s in SECTIONS) + '<a href="#build">What went in</a><a href="#next">What\'s next</a></nav>']
 for i, (k, t, text, pics) in enumerate(SECTIONS):
     out.append('<section class="band%s" id="%s"><div><h2>%s</h2>%s<div class="pics">%s</div></div></section>' % (" sand" if i % 2 else "", k, t, text, "".join(fig(*p) for p in pics)))
-out.append('''<section class="band sand" id="build"><div><h2>Building it</h2><ul>
-<li><b>Tiles:</b> three new tilesets. Plant and road: 156 reused, 59 new. Ruin: 41 reused, 137 new. Interiors: 108 reused, about 270 new. Each has room for 512. The cold store and the blackout need none.</li>
+out.append('''<section class="band sand" id="build"><div><h2>What went in</h2><ul>
+<li><b>Tiles:</b> four new tilesets, for the road and plant, the ruin, the two halls and the boiler hall. The cold store and the blackout needed none.</li>
 <li><b>Levels:</b> Torrent grunts 34 to 37, Courtney 37 to 38, Matt 37 to 39, Haru 37 to 38. Mo has 33 to 35 and Marina 38 to 40.</li>
 <li><b>Teams:</b> Matt has Golbat, Alolan Muk and Swampert. Courtney has Houndoom, Weezing and Camerupt. Haru has Xatu, Torpesquid and Fraxure.</li>
-<li><b>It needs</b> 21 free Trainer slots, about 14 flags, one variable, one new map group and a new partner entry for Haru.</li>
-<li><b>Eight phases:</b> tilesets, the way there, Inka in the dark, the plant, the valve hall, the battle, the ending, then joining it to the Power Plant half.</li></ul>
+<li><b>Names:</b> the road is Route 315. Battles say Team Torrent and Torrent Admin everywhere in the game.</li>
+<li><b>Eight phases:</b> seven are done. The last one joins it to the Power Plant half, and waits for that to be finished.</li></ul>
 <p>I assumed nobody dies, there's no real timer, and the player can come back to the ruin. Inka's Gym shuts at the Power Plant's bang, so Frea's Badge waits for this story. The dialogue and the full plan are in <code>docs/orchid/desalination_plant.md</code>.</p></div></section>''')
 out.append('''<section class="band" id="next"><div><h2>What it leads to</h2>
 <p>The plant is never rebuilt, and the whole region goes onto tight water limits. Officials go round Changu and the small towns, asking people to approve digging for aquifers in the North Tosa Reserve and a new water plant near Kantu Falls. <b>The locals are split over it.</b></p>
-<p>The site is under construction until just before the player beats the Elite Four. Courtney comes back there, and has to be fought off in the cave at the top of Kantu Peak before the last encounter with Matt in Tosa. This gets a plan of its own.</p></div></section>''')
-out.append('<section class="band sand" id="questions"><div><h2>Questions for you</h2><ol>%s</ol></div></section>' % "".join("<li><b>%s</b>%s</li>" % q for q in QUESTIONS))
+<p>The site is under construction until just before the player beats the Elite Four. Courtney comes back there, and has to be fought off in the cave at the top of Kantu Peak before the last encounter with Matt in Tosa. This has a plan of its own, with eight questions for you, on its own branch.</p></div></section>''')
 out.append('''<script>{const c=document.getElementById('cut'),b=document.getElementById('ba'),s=()=>b.style.setProperty('--x',100-c.value+'%');c.addEventListener('input',s);s();
 for(const p of document.querySelectorAll('.pic'))p.addEventListener('click',()=>p.classList.toggle('big'))}</script></body></html>''')
 open(sys.argv[1], "w").write("".join(out))
