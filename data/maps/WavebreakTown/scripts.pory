@@ -51,6 +51,7 @@ script WavebreakTown_EventScript_Stern {
         setvar(VAR_TIKSI_STORY, 3)
     } else {
         call(PakStory_EventScript_Stern)
+        call(ChoiTiksi_EventScript_NightmareAgain)
     }
     msgbox(format("She still floats, and I know the course. Shall we sail for Tiksi?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {

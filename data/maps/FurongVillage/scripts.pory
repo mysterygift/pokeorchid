@@ -75,6 +75,7 @@ script FurongVillage_EventScript_Stern {
     if (var(VAR_RESULT) == 1) {
         call(ChoiTiksi_EventScript_SternHint)
     }
+    call(ChoiTiksi_EventScript_NightmareAgain)
     if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
         msgbox(format("They brought Matt down in the rain. The officers borrowed my second-best tarpaulin.\pYou did that, {PLAYER}. Sail back to Wavebreak Town?"), MSGBOX_YESNO)
     } else {

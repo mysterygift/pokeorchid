@@ -77,7 +77,7 @@ The battles were entered and then ended by the test, not fought, so **nobody has
 Again with part one merged in, in one unbroken run: part one from Telok Town to the jetty, then Matt, then this, to both islands. Furong changed by itself, and did with Matt beaten first as well. **One thing had to be put right:** the line
 where Lian says her word ran to three rows, so `LUNARWING` was below the bottom of the box and never seen.
 
-Neither word is ever said twice. Somebody who skips past one has no way to hear it again, so it might be worth having Captain Stern and Lian repeat them.
+Both words again, from Captain Stern in Furong and in Wavebreak Town and from Lian indoors and out, and not once they've been used.
 
 ## Assumptions
 
@@ -90,4 +90,6 @@ The owner asked for this to be built without waiting. **Each is easy to change.*
 5. **Choi is arrested,** unlike Lee, who flew out, and like Matt.
 6. The crew, their teams and levels, the name of the boat and all the words.
 7. The cove shows up as Furong Village on the map, and has no name of its own.
-8. The wild Pokémon in the sea cave feed on dreams: Drowzee, Hypno, Musharna, Haunter, Mismagius and so on, Lv. 64 to 67.
+8. **Both words can be heard again** by anybody who skipped past one, until it's been used. Captain Stern repeats `NIGHTMARE`, on the pier at Furong and on the dock in Wavebreak Town, and Lian repeats `LUNARWING`. It's how the
+   ship's captain repeats `SOULDEW` in part one. `DELTA` (Captain Stern) and `SEAGALLOP` (the old sailor at the ranch) could be heard again already.
+9. The wild Pokémon in the sea cave feed on dreams: Drowzee, Hypno, Musharna, Haunter, Mismagius and so on, Lv. 64 to 67.
