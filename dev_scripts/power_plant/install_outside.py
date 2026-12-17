@@ -195,7 +195,7 @@ base_tile = lambda c, k: None
 def behaviour(x, y, c):
     b = c.attr & 0xFF; k = E.at(x, y)
     if (x, y) in E.tag and E.tag[x, y] == "beam":
-        return MB["SOUTH_AND_NORTH"] if (x - 1, y) in E.tag or (x + 1, y) in E.tag else MB["WEST_AND_EAST"]
+        return BEAM["UP_DOWN" if (x - 1, y) not in E.tag and (x + 1, y) not in E.tag else "ACROSS_WINDY" if y == WINDY else "ACROSS"]
     if k in (G, QUAY, TAR) and not E.solid[y][x]:           # nobody steps off a quay or a bank into the sea, or climbs out on to one
         s = "".join(n for n, i, j in (("SOUTH", 0, 1), ("NORTH", 0, -1), ("EAST", 1, 0), ("WEST", -1, 0)) if E.at(x + i, y + j) == SEA and (x + i, y + j) not in E.tag and (E.W > x + i >= 0))
         if s: return MB[{"SOUTHNORTH": "SOUTH_AND_NORTH", "EASTWEST": "WEST_AND_EAST"}.get(s, s)]
@@ -205,6 +205,8 @@ def behaviour(x, y, c):
 lines = open(os.path.join(ROOT, "include/constants/metatile_behaviors.h")).read().split("enum")[1]
 names = [w.strip().rstrip(",").split("=")[0].strip() for w in lines[lines.index("{") + 1:lines.index("}")].split("\n")]; names = [n.split("//")[0].strip().rstrip(",") for n in names if n.startswith("MB_")]
 MB = {n[14:]: i for i, n in enumerate(names) if n.startswith("MB_IMPASSABLE_")}
+BEAM = {n[8:]: i for i, n in enumerate(names) if n.startswith("MB_BEAM_")}     # src/beams.c
+WINDY = 56                                               # the row of the sea turbine's beam, where the gusts are
 DOOR = names.index("MB_NON_ANIMATED_DOOR")
 
 if __name__ == "__main__":

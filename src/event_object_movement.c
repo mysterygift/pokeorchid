@@ -2454,7 +2454,9 @@ bool32 IsFollowerVisible(void)
 {
     return !(TestPlayerAvatarFlags(FOLLOWER_INVISIBLE_FLAGS)
             || MetatileBehavior_IsSurfableWaterOrUnderwater(gObjectEvents[gPlayerAvatar.objectEventId].previousMetatileBehavior)
-            || MetatileBehavior_IsForcedMovementTile(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior));
+            || MetatileBehavior_IsForcedMovementTile(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior)
+            || MetatileBehavior_IsBeam(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) // Orchid: nor on a narrow beam,
+            || MetatileBehavior_IsBeam(gObjectEvents[gPlayerAvatar.objectEventId].previousMetatileBehavior)); // until you're a step clear of it
 }
 
 static bool8 SpeciesHasType(enum Species species, u8 type)
@@ -10489,7 +10491,7 @@ static void DoFlaggedGroundEffects(struct ObjectEvent *objEvent, struct Sprite *
     for (i = 0; i < ARRAY_COUNT(sGroundEffectFuncs); i++, flags >>= 1)
         if (flags & 1)
             sGroundEffectFuncs[i](objEvent, sprite);
-    if (!OW_OBJECT_VANILLA_SHADOWS && CurrentMapHasShadows() && !(gWeatherPtr->noShadows || objEvent->inHotSprings || objEvent->inSandPile || objEvent->snowDepth || MetatileBehavior_IsPuddle(objEvent->currentMetatileBehavior)))
+    if (!OW_OBJECT_VANILLA_SHADOWS && CurrentMapHasShadows() && !(gWeatherPtr->noShadows || objEvent->inHotSprings || objEvent->inSandPile || objEvent->snowDepth || MetatileBehavior_IsPuddle(objEvent->currentMetatileBehavior) || MetatileBehavior_IsBeam(objEvent->currentMetatileBehavior)))
     {
         SetUpShadow(objEvent);
     }

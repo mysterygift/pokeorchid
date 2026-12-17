@@ -19,6 +19,7 @@ bool8 MetatileBehavior_IsPokeGrass(u8 metatileBehavior);
 bool8 MetatileBehavior_IsSandOrDeepSand(u8 metatileBehavior);
 bool8 MetatileBehavior_IsDeepSand(u8 metatileBehavior);
 u32 MetatileBehavior_GetSnowDepth(u8 metatileBehavior);
+bool32 MetatileBehavior_IsBeam(u8 metatileBehavior);
 bool8 MetatileBehavior_IsReflective(u8 metatileBehavior);
 bool8 MetatileBehavior_IsIce(u8 metatileBehavior);
 bool8 MetatileBehavior_IsWarpDoor(u8 metatileBehavior);

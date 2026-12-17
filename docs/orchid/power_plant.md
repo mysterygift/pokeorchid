@@ -178,7 +178,7 @@ chamber from the bottom and walk up between seven cables, one for each line. The
 - **Lean for about two seconds more and you fall.** No damage, no lost money.
   - **Upstairs, you land downstairs,** on the same square one floor below, with a thump and a small shake.
   - **Over water, you're washed away.** A splash, the screen fades to black, and you're back on the shore in front of the beam, at the end you stepped on from.
-- **Gusts,** only on the sea turbine's beam: the grass bends, you hear the wind, and half a second later it pushes you one way. Press against it.
+- **Gusts,** only on the sea turbine's beam: streaks of wind blow down the screen, you hear it, and half a second later it pushes you towards the camera. Press Up until it passes.
 - **Nobody battles you on a beam,** and wild Pokémon don't appear there.
 - A follower Pokémon goes back in its Ball at the start of a beam.
 
@@ -246,7 +246,7 @@ Emerald palettes.
 
 - **Joins:** pipes run into the tanks or drop into the ground, beams land on bolted plates, fences meet, and no tree is cut in half. The cooling basin has a concrete rim all round. The Switching Station's second door had no path to the switchyard and now does.
 - **Ground:** numbered bays, lane lines, arrows and drains from the Changu sets, with cracks and oil stains. Soot spreads from under the burst transformer.
-- **Headlands:** sandy tracks to the two big turbines, a beach with a proper shoreline, paler grass, windsocks, and boulders in the sea.
+- **Headlands:** sandy tracks to the two big turbines, a beach with a proper shoreline, paler grass, an anemometer and a wind vane on each (no windsocks: those are for airports), and boulders in the sea. A third anemometer stands on the mole, by the windy beam.
 - **New pieces finished further:** plate seams, bolts and an outlet on the tanks. Lid bolts, lifting lugs and a gauge on the transformers, with wires strung between them. A bolt sign over the Hall's door.
 
 The power puzzle is unchanged: `power.py` still finds 1,510 states and no dead ends.
@@ -270,7 +270,7 @@ A stopped and a turning turbine of the same size share tiles, so they can't be o
 ## Building it
 
 1. **Outside and the gatehouse. Built 17 December 2026**, see "Phase 1 as built".
-2. **The beams.** Sprites in the game, leaning, falling, gusts. Tried on one test beam first.
+2. **The beams. Built 17 December 2026**, see "Phase 2 as built".
 3. **Power outside.** Turbines starting, gates, boards. Reuses `src/senoko_gym.c`.
 4. **Switching Station.**
 5. **Generating Hall, 1F and 2F.**
@@ -299,20 +299,33 @@ Needs one variable for the story and one for the boards (14 free), about 12 flag
 `install_outside.py --write` packs `exterior.py` into the game: tiles, palettes, map and animation code. It stops if a pixel comes back different. Close Porymap first.
 
 - **What's there:** the plant as it is before the bang. Lights on, turbines turning, gates open, boards blue. The Switching Station and Generating Hall are locked, with signs.
-- **Tiles:** real layers needed more than the 1,003 estimated. It fits, with 22 slots to spare, because 194 slots hold the Hall, tanks and transformers in the north and the big and small turbines' blades in the south. They change over at row 28, where neither is on screen. In Porymap the big and small turbines therefore look scrambled; in the game they don't.
+- **Tiles:** real layers needed more than the 1,003 estimated. It fits, with 11 slots to spare, because 194 slots hold the Hall, tanks and transformers in the north and the big and small turbines' blades in the south. They change over at row 28, where neither is on screen. In Porymap the big and small turbines therefore look scrambled; in the game they don't.
 - **Palettes:** all 13 are used. Colours a step or two apart were folded together to get there.
 - **Surf** only starts and ends on the west headland's beach. A check of every shore cell found no other way on or off. You can't fish from the quay for the same reason.
 - **Wild Pokémon:** Voltorb, Magnemite, Electrike, Plusle, Minun and sea birds at Lv. 29 to 34, as in the reserve next door. Surfing and fishing too, and a night list.
 - **People:** the two who were there, plus a quay worker, a switchyard worker and a fisherman. The `WORKER_M` and `WORKER_F` sprites were FireRed-only and crashed the map; they're switched on now, so later phases can use them as electricians.
 - **For phase 3:** `outside.json` lists every cell that changes between calm, bang and saved, and where the gates, boards, turbines and beams are. All three states are already in the tileset. Stopped turbines need `TilesetAnim_PowerPlantTurbines` to hold a size still.
-- **Beams** are walkable and can't be stepped off yet. Balance is phase 2.
 
 Tested: both ways in from Senoko, every yard and headland, behind the turbines, the changeover row, a menu and a battle in the south, all the people, night, and full speed. Not tested: real surfing and fishing, cycling, opening it in Porymap.
 
+## Phase 2 as built
+
+`src/beams.c`, with `in_game_beams.gif` recorded from the game. It works on any square with one of three new behaviours, so later maps only need to use them: `MB_BEAM_ACROSS`, `MB_BEAM_ACROSS_WINDY` (gusts) and `MB_BEAM_UP_DOWN`.
+
+- **Timing,** in frames (60 a second), all at the top of the file: steady for 60, then leaning for about 120 until you fall. A gust gives 30 of warning, then pushes for 60. The first one always comes before you're across; later ones come every 3 to 4.5 seconds.
+- **On a beam across the screen** you lean away and towards the camera, so you press Up or Down. The last lean is always towards the camera, where the fall can be seen.
+- **Falling** fades with the hardware fade, so night stays as bright as it was. In the dark the player is moved back along the beam: the map isn't reloaded, so whatever phase 3 keeps in temporary variables survives.
+- **Height:** the walkway is drawn low in its square, under the player's feet, and hangs 3 px into the square below (the owner's pick, B in `beam_height.png`). So keep the square below a beam free of props. The sea turbine's beam ends on a small landing at its ladder.
+- **The Bike** stops at the start of a beam. The follower comes back out one step after the end.
+- **The sea turbine's last square** is beam too, so phase 3's switch there is pressed while you balance. Talking stops the clock.
+- **For phase 5:** falling to the floor below isn't written yet. `Task_FallOffBeam` is the place.
+
+Tested: all four beams from every end, both protagonists, pressing with and against the lean, gusts, B, the bag and Save screen opened on a beam, a follower, the Bike, night. Not tested: loading a game saved on a beam (the harness can't save), real surfing near one.
+
 ## Not tested
 
-Nothing from phase 2 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
+Nothing from phase 3 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
 
 ## Files
 
-`dev_scripts/power_plant/`: `exterior.py` and `interior.py` draw the maps, `art.py` the new pieces, `teeter.py` the sprites, `scenes.py` every picture here. `base_art.py` draws B1F's new pieces. `power.py`, `board.py`, `basement_board.py` and `check.py` are the proofs.
+`dev_scripts/power_plant/`: `exterior.py` and `interior.py` draw the maps, `art.py` the new pieces, `teeter.py` the sprites, `gust_art.py` the streaks of wind, `scenes.py` every picture here. `base_art.py` draws B1F's new pieces. `power.py`, `board.py`, `basement_board.py` and `check.py` are the proofs.

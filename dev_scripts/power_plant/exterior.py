@@ -466,9 +466,10 @@ def beam(x0, y0, x1, y1):
             piece(art.beam_v2("v"), x0, y, name="beam v"); solid[y][x0] = False; tag[x0, y] = "beam"
 
 
+decal(Y.corner_v2(lambda m: K.tile_img("TosaPort", m)), 13, 29, "landing corner")
 beam(9, 28, 12, 28); beam(14, 25, 14, 27) ; beam(14, 30, 14, 32)
 beam(31, 56, 36, 56)
-for side, x, y in (("e", 8, 28), ("w", 13, 28), ("s", 14, 24), ("n", 14, 28), ("s", 14, 29), ("n", 14, 33), ("e", 30, 56)): piece(Y.landing_v2(side), x, y, name="landing " + side)
+for side, x, y in (("e", 8, 28), ("w", 13, 28), ("s", 14, 24), ("n", 14, 28), ("s", 14, 29), ("n", 14, 33), ("e", 30, 56), ("turbine", 37, 56)): piece(Y.landing_v2(side), x, y, name="landing " + side)
 gates = {}
 
 
@@ -491,8 +492,9 @@ fence_h(1, 4, 34, 648, 650) if 0 else None
 fence_h(9, 21, 34, 648, 650); fence_h(2, 4, 34, 648, 650); fence_v(22, 21, 34, 697); fence_v(22, 35, 45, 699); fence_v(50, 21, 23, 699); fence_h(2, 7, 24, 648, 650)
 fence_h(61, 63, 42, 648, 650) if 0 else None
 
-# the windsocks, and rocks off the headlands
-pre(AP, "Airport: windsock, grass", 18, 36); pre(AP, "Airport: windsock, grass", 67, 49); pre(AP, "Airport: windsock, tarmac", 48, 28)
+# the wind instruments, on both headlands and by the sea turbine's beam, and rocks off the headlands
+for a, n, x, y in ((Y.anemometer_v2(), "anemometer", 18, 36), (Y.vane_v2(), "wind vane", 20, 36), (Y.vane_v2(), "wind vane", 67, 49), (Y.anemometer_v2(), "anemometer", 69, 49), (Y.anemometer_v2(), "anemometer", 28, 53)):
+    piece(a, x, y, (0, 1, 1, 1), name=n)
 for x, y in ((23, 51), (0, 53), (19, 56), (74, 50), (55, 52), (59, 62), (72, 60), (12, 57)):
     if at(x, y) == SEA: decal(Y.sea_rock(), x, y, "sea rock"); solid[y][x] = True
 # tall grass and flowers

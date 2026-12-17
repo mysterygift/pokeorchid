@@ -1695,6 +1695,93 @@ static const union AnimCmd *const sAnimTable_AcroBike[] = {
     [ANIM_MOVING_WHEELIE_EAST] = sAnim_MovingWheelieEast,
 };
 
+// Orchid: leaning and falling on a narrow beam (src/beams.c)
+static const union AnimCmd sAnim_BalanceLeanSouthLeft[] =
+{
+    ANIMCMD_FRAME(9, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_BalanceLeanSouthRight[] =
+{
+    ANIMCMD_FRAME(10, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_BalanceLeanNorthLeft[] =
+{
+    ANIMCMD_FRAME(11, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_BalanceLeanNorthRight[] =
+{
+    ANIMCMD_FRAME(12, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_BalanceLeanWestAway[] =
+{
+    ANIMCMD_FRAME(13, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_BalanceLeanWestNear[] =
+{
+    ANIMCMD_FRAME(14, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_BalanceLeanEastAway[] =
+{
+    ANIMCMD_FRAME(13, 16, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_BalanceLeanEastNear[] =
+{
+    ANIMCMD_FRAME(14, 16, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_BalanceFall[] =
+{
+    ANIMCMD_FRAME(15, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_Balancing[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
+    [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
+    [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
+    [ANIM_STD_FACE_EAST] = sAnim_FaceEast,
+    [ANIM_STD_GO_SOUTH] = sAnim_GoSouth,
+    [ANIM_STD_GO_NORTH] = sAnim_GoNorth,
+    [ANIM_STD_GO_WEST] = sAnim_GoWest,
+    [ANIM_STD_GO_EAST] = sAnim_GoEast,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_GoFastSouth,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_GoFastNorth,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_GoFastWest,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_GoFastEast,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_GoFasterSouth,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_GoFasterNorth,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_GoFasterWest,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_GoFasterEast,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_GoFastestSouth,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_GoFastestNorth,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_GoFastestWest,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_GoFastestEast,
+    [ANIM_BALANCE_LEAN_SOUTH_LEFT] = sAnim_BalanceLeanSouthLeft,
+    [ANIM_BALANCE_LEAN_SOUTH_RIGHT] = sAnim_BalanceLeanSouthRight,
+    [ANIM_BALANCE_LEAN_NORTH_LEFT] = sAnim_BalanceLeanNorthLeft,
+    [ANIM_BALANCE_LEAN_NORTH_RIGHT] = sAnim_BalanceLeanNorthRight,
+    [ANIM_BALANCE_LEAN_WEST_AWAY] = sAnim_BalanceLeanWestAway,
+    [ANIM_BALANCE_LEAN_WEST_NEAR] = sAnim_BalanceLeanWestNear,
+    [ANIM_BALANCE_LEAN_EAST_AWAY] = sAnim_BalanceLeanEastAway,
+    [ANIM_BALANCE_LEAN_EAST_NEAR] = sAnim_BalanceLeanEastNear,
+    [ANIM_BALANCE_FALL] = sAnim_BalanceFall,
+};
+
 static const union AnimCmd *const sAnimTable_Surfing[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,

@@ -256,29 +256,30 @@ def beam_v1(kind):
 
 
 def beam_v2(kind, post=False, end=None):
-    """an I-beam: the top flange you walk on (6 px), its front edge, the web in shade and the bottom flange. Yellow paint every cell."""
-    a = Art(16, 24 if post else 16)
+    """an I-beam: the top flange you walk on (6 px), its front edge, the web in shade and the bottom flange. Yellow paint every cell. The walkway
+    sits under the player's soles (rows 13 and 14, columns 4 to 11; the owner picked it from mockups/beam_height.png), so "h" hangs 3 px into the cell below"""
     if kind == "h":
+        rows = [GREY, PALE, MIST, MIST, MIST, HAZE, GREY, STEEL, SLATE, NAVY]; a = Art(16, 29 if post else 19)
         for x in range(16):
-            rows = [GREY, PALE, MIST, MIST, MIST, HAZE, GREY, STEEL, SLATE, NAVY]
-            for k, c in enumerate(rows): a.put(x, 4 + k, c)
-        for x in (7, 8): 
-            for y in (5, 6, 7, 8): a.put(x, y, YEL)
-            a.put(x, 9, YEL_D)
-        for x in (2, 13): a.put(x, 6, GREY); a.put(x, 8, GREY)                # rivets
-        for x in (0, 15): a.put(x, 11, SLATE)                               # web stiffener
-        a.shadow = {(x, y) for x in range(16) for y in (14, 15)}
+            for k, c in enumerate(rows): a.put(x, 9 + k, c)
+        for x in (7, 8):
+            for y in (10, 11, 12, 13): a.put(x, y, YEL)
+            a.put(x, 14, YEL_D)
+        for x in (2, 13): a.put(x, 11, GREY); a.put(x, 13, GREY)              # rivets
+        for x in (0, 15): a.put(x, 16, SLATE)                               # web stiffener
+        a.shadow = {(x, y) for x in range(16) for y in (19, 20)}
         if post:
-            for y in range(13, 24):
+            for y in range(18, 29):
                 for x, c in ((6, GREY), (7, MIST), (8, HAZE), (9, SLATE)): a.put(x, y, c)
-            a.rect(5, 21, 10, 21, SLATE); a.rect(5, 22, 10, 22, NAVY); a.rect(6, 23, 9, 23, NAVY)
+            a.rect(5, 26, 10, 26, SLATE); a.rect(5, 27, 10, 27, NAVY); a.rect(6, 28, 9, 28, NAVY)
     else:
+        a = Art(16, 16)
         for y in range(16):
-            for k, c in enumerate([GREY, PALE, MIST, MIST, MIST, HAZE, SLATE]): a.put(4 + k, y, c)
+            for k, c in enumerate([GREY, PALE, MIST, MIST, MIST, MIST, HAZE, SLATE]): a.put(4 + k, y, c)
         for y in (7, 8):
-            for x in range(5, 10): a.put(x, y, YEL if x < 9 else YEL_D)
-        for y in (2, 13): a.put(6, y, GREY); a.put(8, y, GREY)
-        a.shadow = {(x, y) for x in (11, 12, 13) for y in range(16)}
+            for x in range(5, 11): a.put(x, y, YEL if x < 10 else YEL_D)
+        for y in (2, 13): a.put(6, y, GREY); a.put(9, y, GREY)
+        a.shadow = {(x, y) for x in (12, 13, 14) for y in range(16)}
     return a
 
 

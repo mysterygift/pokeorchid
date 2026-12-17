@@ -94,7 +94,7 @@ if __name__ == "__main__":
     # ---- inside
     st = I.station(shut=("blue",)).im; who(st, P, "right", 16, 16); S["13_station"] = shot(st, 18, 16)
     m1 = I.main1(shut=("Workshop barrier", "Store barrier", "Cooling barrier")).im; who(m1, P, "up", 24, 19); S["14_hall_floor"] = shot(m1, 24, 18)
-    m2 = I.main2(bridges=("North bridge",)).im; q = teeter.image(teeter.frames("brendan")[14], teeter.load_pal("brendan")).transpose(0); m2.paste(q.convert("RGB"), (31 * T - 8, 18 * T - 32 - 4), q.getchannel("A")); S["15_gantry"] = shot(m2, 31, 17)
+    m2 = I.main2(bridges=("North bridge",)).im; q = teeter.image(teeter.frames("brendan")[14], teeter.load_pal("brendan")).transpose(0); m2.paste(q.convert("RGB"), (31 * T - 8, 18 * T - 32), q.getchannel("A")); S["15_gantry"] = shot(m2, 31, 17)
     two = ("Timah and Faber", "Tosa Port and Moongrove"); base = I.basement(on=two).im
     def low(x, y, f, t, on=two, cx=0, cy=0, **k):
         q = I.basement(on=on, **k).im; who(q, P, f, x, y); return shot(q, x + cx, y + cy, t)
@@ -150,4 +150,5 @@ if __name__ == "__main__":
         art.lay(im, art.beam_v1("h") if not k else art.beam_v2("h"), 104, y + 16)
         for x in (160, 224): art.lay(im, T2, x, y)
         art.lay(im, (Y.wires_v1, Y.wires_v2)[k](), 195, y); art.lay(im, (Y.scorch_v1, Y.scorch_v2)[k](), 284, y + 8); art.lay(im, (Y.sign_v1, Y.sign_v2)[k](), 348, y + 40)
+        for i, q in enumerate(((Y.anemometer_v1, Y.vane_v1), (Y.anemometer_v2, Y.vane_v2))[k]): art.lay(im, q(), 8 + i * 24, y + 34)
     big(im, 3).save(out + "/two_passes_yard.png")
