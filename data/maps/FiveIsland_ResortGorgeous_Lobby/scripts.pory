@@ -1,0 +1,74 @@
+// Resort Gorgeous, Five Island (S4, docs/orchid/sevii.md): Tycoon Lee's hotel. The doors, from the left: the cellar, his suite, and a free room.
+const CELLAR_DOOR = 0x3A3
+const ROOM_DOOR = 0x3A5
+
+mapscripts FiveIsland_ResortGorgeous_Lobby_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_SEVII_FIVE) != SEVII_FIVE_CAVE) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (var(VAR_SEVII_FIVE) < SEVII_FIVE_CAVE) {
+            setmetatile(2, 1, CELLAR_DOOR, TRUE)
+        }
+        if (!flag(FLAG_SEVII_RESORT_ROOM)) {
+            setmetatile(12, 1, ROOM_DOOR, TRUE)
+        }
+    }
+}
+
+script FiveIsland_ResortGorgeous_Lobby_EventScript_Desk {
+    lockall
+    if (var(VAR_SEVII_FIVE) == SEVII_FIVE_CAVE) {
+        msgbox(format("Good evening! The gentleman by the cellar stairs isn't one of our guests, I'm afraid. He came in through the garden.\pHe asked if I could hear crying. I told him it was the boiler. It's only towels down there!\p…\pThat's what I was told to say. I've never been down."))
+    } elif (var(VAR_SEVII_FIVE) >= SEVII_FIVE_GYM_OPEN) {
+        msgbox(format("Welcome back to Resort Gorgeous! I'm so sorry if the rooms are cooler today. They've taken the new boiler away.\pAt five in the morning, with a sheet over it. Nobody signed the book."))
+    } else {
+        msgbox(format("Welcome to Resort Gorgeous! Every room has a view of the sea, and every room's warm.\pThe owner's in the best suite, through the big doors. He likes to meet people."))
+    }
+    releaseall
+    end
+}
+
+script FiveIsland_ResortGorgeous_Lobby_EventScript_Papers {
+    msgbox(format("It's a price list. The sea view costs extra. There's no room without one."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Lobby_EventScript_CellarDoor {
+    if (var(VAR_SEVII_FIVE) < SEVII_FIVE_CAVE) {
+        msgbox(format("“Staff only. Towels.”\pIt's locked. The handle's as warm as a teacup."), MSGBOX_SIGN)
+    }
+    end
+}
+
+script FiveIsland_ResortGorgeous_Lobby_EventScript_FreeRoomDoor {
+    if (!flag(FLAG_SEVII_RESORT_ROOM)) {
+        msgbox(format("It's a guest's room, and it's locked."), MSGBOX_SIGN)
+    }
+    end
+}
+
+script FiveIsland_ResortGorgeous_Lobby_EventScript_Selphy {
+    msgbox(format("Hello! I'm Selphy. This was my family's house. Daddy sold it last spring, and Mr. Lee kept the name, and a room for me. I'm not to call it a hotel.\pWhen I was younger I got lost in Lost Cave, and a Trainer had to come and fetch me. I was dreadful about it.\pI've learned it since. Look at the rocks! Twelve is north, three is east, six is south and nine is west. It's only a clock."), MSGBOX_NPC)
+}
+
+script FiveIsland_ResortGorgeous_Lobby_EventScript_Guest {
+    msgbox(format("I've come all the way from Vermilion for the quiet. And it is quiet! Only I keep waking at three, quite sure that somebody has said my name."), MSGBOX_NPC)
+}
+
+script FiveIsland_ResortGorgeous_Lobby_EventScript_Morty {
+    lock
+    faceplayer
+    msgbox(format("There you are.\pThey went through this door. I don't mean they opened it.\p…\pThe lady at the desk says it's towels. I've known a lot of towels.\pIt isn't locked any more. One of them still likes me. Shall we?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No, you're right. Let's be ready. I'll listen at the door."))
+        release
+        end
+    }
+    closemessage
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_RESORT_GORGEOUS_CELLAR, 7, 11)
+    waitstate
+    end
+}

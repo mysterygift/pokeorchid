@@ -783,198 +783,6 @@ void SeviiVault_ShowGlows(void)
     }
 }
 
-static bool32 PowderAffects(struct Pokemon *mon, u32 status)
-{
-    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
-    u32 type1 = GetSpeciesType(species, 0), type2 = GetSpeciesType(species, 1);
-    enum Ability ability = GetMonAbility(mon);
-
-    if (GetMonData(mon, MON_DATA_HP) == 0 || GetMonData(mon, MON_DATA_STATUS) != 0)
-        return FALSE;
-    if (type1 == TYPE_GRASS || type2 == TYPE_GRASS || ability == ABILITY_OVERCOAT || GetItemHoldEffect(GetMonData(mon, MON_DATA_HELD_ITEM)) == HOLD_EFFECT_SAFETY_GOGGLES)
-        return FALSE;
-    if (status == STATUS1_PARALYSIS)
-        return type1 != TYPE_ELECTRIC && type2 != TYPE_ELECTRIC && ability != ABILITY_LIMBER;
-    if (status == STATUS1_POISON)
-        return type1 != TYPE_POISON && type2 != TYPE_POISON && type1 != TYPE_STEEL && type2 != TYPE_STEEL && ability != ABILITY_IMMUNITY;
-    return ability != ABILITY_INSOMNIA && ability != ABILITY_VITAL_SPIRIT;
-}
-
-// A cloud of powder: one Pokemon in the first set, two in the second, three in the third. VAR_RESULT: how many it got. VAR_0x8004: which powder (0 stun, 1 poison, 2 sleep)
-void SeviiSilkCurtains_Powder(void)
-{
-    static const u32 sPowders[] = {STATUS1_PARALYSIS, STATUS1_POISON, STATUS1_SLEEP_TURN(3)};
-    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
-    u8 order[PARTY_SIZE];
-    u32 i, which = Random() % ARRAY_COUNT(sPowders), status = sPowders[which];
-
-    for (i = 0; i < PARTY_SIZE; i++)
-        order[i] = i;
-    Shuffle(order, gPartiesCount[B_TRAINER_PLAYER], sizeof(order[0]));
-    gSpecialVar_Result = 0;
-    gSpecialVar_0x8004 = which;
-    for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER] && gSpecialVar_Result <= silk.round; i++)
-    {
-        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][order[i]];
-
-        if (!GetMonData(mon, MON_DATA_SPECIES) || GetMonData(mon, MON_DATA_IS_EGG) || !PowderAffects(mon, status))
-            continue;
-        SetMonData(mon, MON_DATA_STATUS, &status);
-        if (gSpecialVar_Result++ == 0)
-            GetMonNickname(mon, gStringVar1);
-    }
-}
-
-// ---------------------------------------------------------------- Six Island: the Silk Curtains
-#define SILK_ROUNDS         3
-#define SILK_DOORS          3
-#define SILK_KIND_BITS      3
-#define SILK_DOOR_SQUARES   0x201   // a doorway is 3 x 4 squares, drawn back, half way and shut, 0x20 apart (dev_scripts/sevii/silk_curtains.py)
-
-union SilkCurtains // VAR_SEVII_GYM_PUZZLE_SILK. Walking into the Gym sets it up afresh
-{
-    u16 value;
-    struct
-    {
-        u16 round:2;        // sets of curtains the player's come through
-        u16 kind0:3;        // SILK_CURTAIN_*, what's behind each
-        u16 kind1:3;
-        u16 kind2:3;
-        u16 hint:2;         // the one the Yanma hovers by
-        u16 door:2;         // the one the player went through
-        u16 done:1;         // and what was behind it is over with
-    };
-};
-
-static const u16 sSilkTrainers[SILK_ROUNDS] = {TRAINER_HOLLIS, TRAINER_CICELY, TRAINER_THADDEUS};
-
-static u32 GetSilkKind(union SilkCurtains silk, u32 door)
-{
-    return door == 0 ? silk.kind0 : door == 1 ? silk.kind1 : silk.kind2;
-}
-
-// Three different things, and a Trainer is always one of them while there's somebody left to battle
-static void DrawSilkLots(u32 round)
-{
-    union SilkCurtains silk = {0};
-    u8 kinds[SILK_CURTAIN_KINDS];
-    u32 count = 0, first = 0;
-
-    if (!HasTrainerBeenFought(sSilkTrainers[round]))
-    {
-        kinds[count++] = SILK_CURTAIN_BATTLE;
-        first = 1; // this one stays put in the first shuffle, so it's always among the three
-    }
-    if (!HasTrainerBeenFought(TRAINER_UNA_AND_KIT))
-        kinds[count++] = SILK_CURTAIN_PAIR;
-    kinds[count++] = SILK_CURTAIN_POWDER;
-    kinds[count++] = SILK_CURTAIN_REST;
-    kinds[count++] = SILK_CURTAIN_NOTHING;
-
-    Shuffle(&kinds[first], count - first, sizeof(kinds[0]));
-    Shuffle(kinds, SILK_DOORS, sizeof(kinds[0]));
-    silk.round = round;
-    silk.kind0 = kinds[0];
-    silk.kind1 = kinds[1];
-    silk.kind2 = kinds[2];
-    silk.hint = Random() % SILK_DOORS;
-    VarSet(VAR_SEVII_GYM_PUZZLE_SILK, silk.value);
-}
-
-void SeviiSilkCurtains_Enter(void)
-{
-    DrawSilkLots(0);
-}
-
-// VAR_RESULT: what's behind the curtain the Yanma's at. VAR_0x8004: which curtain that is
-void SeviiSilkCurtains_GetHint(void)
-{
-    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
-
-    gSpecialVar_Result = GetSilkKind(silk, silk.hint);
-    gSpecialVar_0x8004 = silk.hint;
-}
-
-// VAR_0x8004: the curtain the player's going through
-void SeviiSilkCurtains_Choose(void)
-{
-    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
-
-    silk.door = gSpecialVar_0x8004;
-    silk.done = FALSE;
-    VarSet(VAR_SEVII_GYM_PUZZLE_SILK, silk.value);
-}
-
-// VAR_RESULT: SILK_CURTAIN_*. VAR_0x8004: the round, from 0. VAR_0x8005: it's over with
-void SeviiSilkCurtains_GetRoom(void)
-{
-    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
-
-    gSpecialVar_Result = GetSilkKind(silk, silk.door);
-    gSpecialVar_0x8004 = silk.round;
-    gSpecialVar_0x8005 = silk.done;
-}
-
-void SeviiSilkCurtains_Done(void)
-{
-    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
-
-    silk.done = TRUE;
-    VarSet(VAR_SEVII_GYM_PUZZLE_SILK, silk.value);
-}
-
-// On to the next set. VAR_RESULT: TRUE if there isn't one, and it's Lucy next
-void SeviiSilkCurtains_Next(void)
-{
-    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
-
-    gSpecialVar_Result = silk.round + 1 >= SILK_ROUNDS;
-    if (!gSpecialVar_Result)
-        DrawSilkLots(silk.round + 1);
-}
-
-// VAR_0x8005: the middle of a doorway. VAR_0x8006: 0 drawn back, 1 half way, 2 shut. DrawWholeMapView shows it
-void SeviiSilkCurtains_Draw(void)
-{
-    s32 x, y;
-
-    for (y = 0; y < 4; y++)
-    {
-        for (x = 0; x < 3; x++)
-        {
-            u32 metatile = SILK_DOOR_SQUARES + gSpecialVar_0x8006 * 0x20 + y * 8 + x;
-            bool32 isWay = x == 1 && y == 3 && gSpecialVar_0x8006 == 0;
-
-            MapGridSetMetatileEntryAt(gSpecialVar_0x8005 - 1 + x + MAP_OFFSET, y + MAP_OFFSET, metatile | (isWay ? 3 << MAPGRID_ELEVATION_SHIFT : MAPGRID_IMPASSABLE));
-// ---------------------------------------------------------------- Lucy's quest
-#define QUIET_FRAMES    270
-
-static EWRAM_DATA u16 sQuietTimer = 0;
-
-static bool8 WaitQuietly(void)
-{
-    if (JOY_NEW(KEYS_MASK))
-    {
-        gSpecialVar_Result = FALSE;
-        return TRUE;
-    }
-    return --sQuietTimer == 0;
-}
-
-// The quiet game: VAR_RESULT is FALSE if any button's pressed before it's over
-void SeviiSix_QuietGame(struct ScriptContext *ctx)
-{
-    sQuietTimer = QUIET_FRAMES;
-    gSpecialVar_Result = TRUE;
-    SetupNativeScript(ctx, WaitQuietly);
-    ctx->waitAfterCallNative = TRUE;
-}
-
-// Ten at night, until the next warp. Both scripts that a map runs as it loads call this, so that a save made in the dark opens in the dark
-void SeviiSix_MakeNight(void)
-{
-    SetTimeOfDay(NIGHT_HOUR_BEGIN + 2);
-    UpdateTimeOfDay(TRUE);
 static const struct VaultRoom *GetVaultRoom(void)
 {
     u32 i;
@@ -1125,6 +933,204 @@ void SeviiVault_Reset(void)
     VarSet(VAR_LANTERNS, 0);
 }
 
+// ---------------------------------------------------------------- Six Island: the Silk Curtains
+#define SILK_ROUNDS         3
+#define SILK_DOORS          3
+#define SILK_KIND_BITS      3
+#define SILK_DOOR_SQUARES   0x201   // a doorway is 3 x 4 squares, drawn back, half way and shut, 0x20 apart (dev_scripts/sevii/silk_curtains.py)
+
+union SilkCurtains // VAR_SEVII_GYM_PUZZLE_SILK. Walking into the Gym sets it up afresh
+{
+    u16 value;
+    struct
+    {
+        u16 round:2;        // sets of curtains the player's come through
+        u16 kind0:3;        // SILK_CURTAIN_*, what's behind each
+        u16 kind1:3;
+        u16 kind2:3;
+        u16 hint:2;         // the one the Yanma hovers by
+        u16 door:2;         // the one the player went through
+        u16 done:1;         // and what was behind it is over with
+    };
+};
+
+static const u16 sSilkTrainers[SILK_ROUNDS] = {TRAINER_HOLLIS, TRAINER_CICELY, TRAINER_THADDEUS};
+
+static u32 GetSilkKind(union SilkCurtains silk, u32 door)
+{
+    return door == 0 ? silk.kind0 : door == 1 ? silk.kind1 : silk.kind2;
+}
+
+// Three different things, and a Trainer is always one of them while there's somebody left to battle
+static void DrawSilkLots(u32 round)
+{
+    union SilkCurtains silk = {0};
+    u8 kinds[SILK_CURTAIN_KINDS];
+    u32 count = 0, first = 0;
+
+    if (!HasTrainerBeenFought(sSilkTrainers[round]))
+    {
+        kinds[count++] = SILK_CURTAIN_BATTLE;
+        first = 1; // this one stays put in the first shuffle, so it's always among the three
+    }
+    if (!HasTrainerBeenFought(TRAINER_UNA_AND_KIT))
+        kinds[count++] = SILK_CURTAIN_PAIR;
+    kinds[count++] = SILK_CURTAIN_POWDER;
+    kinds[count++] = SILK_CURTAIN_REST;
+    kinds[count++] = SILK_CURTAIN_NOTHING;
+
+    Shuffle(&kinds[first], count - first, sizeof(kinds[0]));
+    Shuffle(kinds, SILK_DOORS, sizeof(kinds[0]));
+    silk.round = round;
+    silk.kind0 = kinds[0];
+    silk.kind1 = kinds[1];
+    silk.kind2 = kinds[2];
+    silk.hint = Random() % SILK_DOORS;
+    VarSet(VAR_SEVII_GYM_PUZZLE_SILK, silk.value);
+}
+
+void SeviiSilkCurtains_Enter(void)
+{
+    DrawSilkLots(0);
+}
+
+// VAR_RESULT: what's behind the curtain the Yanma's at. VAR_0x8004: which curtain that is
+void SeviiSilkCurtains_GetHint(void)
+{
+    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
+
+    gSpecialVar_Result = GetSilkKind(silk, silk.hint);
+    gSpecialVar_0x8004 = silk.hint;
+}
+
+// VAR_0x8004: the curtain the player's going through
+void SeviiSilkCurtains_Choose(void)
+{
+    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
+
+    silk.door = gSpecialVar_0x8004;
+    silk.done = FALSE;
+    VarSet(VAR_SEVII_GYM_PUZZLE_SILK, silk.value);
+}
+
+// VAR_RESULT: SILK_CURTAIN_*. VAR_0x8004: the round, from 0. VAR_0x8005: it's over with
+void SeviiSilkCurtains_GetRoom(void)
+{
+    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
+
+    gSpecialVar_Result = GetSilkKind(silk, silk.door);
+    gSpecialVar_0x8004 = silk.round;
+    gSpecialVar_0x8005 = silk.done;
+}
+
+void SeviiSilkCurtains_Done(void)
+{
+    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
+
+    silk.done = TRUE;
+    VarSet(VAR_SEVII_GYM_PUZZLE_SILK, silk.value);
+}
+
+// On to the next set. VAR_RESULT: TRUE if there isn't one, and it's Lucy next
+void SeviiSilkCurtains_Next(void)
+{
+    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
+
+    gSpecialVar_Result = silk.round + 1 >= SILK_ROUNDS;
+    if (!gSpecialVar_Result)
+        DrawSilkLots(silk.round + 1);
+}
+
+// VAR_0x8005: the middle of a doorway. VAR_0x8006: 0 drawn back, 1 half way, 2 shut. DrawWholeMapView shows it
+void SeviiSilkCurtains_Draw(void)
+{
+    s32 x, y;
+
+    for (y = 0; y < 4; y++)
+    {
+        for (x = 0; x < 3; x++)
+        {
+            u32 metatile = SILK_DOOR_SQUARES + gSpecialVar_0x8006 * 0x20 + y * 8 + x;
+            bool32 isWay = x == 1 && y == 3 && gSpecialVar_0x8006 == 0;
+
+            MapGridSetMetatileEntryAt(gSpecialVar_0x8005 - 1 + x + MAP_OFFSET, y + MAP_OFFSET, metatile | (isWay ? 3 << MAPGRID_ELEVATION_SHIFT : MAPGRID_IMPASSABLE));
+        }
+    }
+}
+
+static bool32 PowderAffects(struct Pokemon *mon, u32 status)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 type1 = GetSpeciesType(species, 0), type2 = GetSpeciesType(species, 1);
+    enum Ability ability = GetMonAbility(mon);
+
+    if (GetMonData(mon, MON_DATA_HP) == 0 || GetMonData(mon, MON_DATA_STATUS) != 0)
+        return FALSE;
+    if (type1 == TYPE_GRASS || type2 == TYPE_GRASS || ability == ABILITY_OVERCOAT || GetItemHoldEffect(GetMonData(mon, MON_DATA_HELD_ITEM)) == HOLD_EFFECT_SAFETY_GOGGLES)
+        return FALSE;
+    if (status == STATUS1_PARALYSIS)
+        return type1 != TYPE_ELECTRIC && type2 != TYPE_ELECTRIC && ability != ABILITY_LIMBER;
+    if (status == STATUS1_POISON)
+        return type1 != TYPE_POISON && type2 != TYPE_POISON && type1 != TYPE_STEEL && type2 != TYPE_STEEL && ability != ABILITY_IMMUNITY;
+    return ability != ABILITY_INSOMNIA && ability != ABILITY_VITAL_SPIRIT;
+}
+
+// A cloud of powder: one Pokemon in the first set, two in the second, three in the third. VAR_RESULT: how many it got. VAR_0x8004: which powder (0 stun, 1 poison, 2 sleep)
+void SeviiSilkCurtains_Powder(void)
+{
+    static const u32 sPowders[] = {STATUS1_PARALYSIS, STATUS1_POISON, STATUS1_SLEEP_TURN(3)};
+    union SilkCurtains silk = {VarGet(VAR_SEVII_GYM_PUZZLE_SILK)};
+    u8 order[PARTY_SIZE];
+    u32 i, which = Random() % ARRAY_COUNT(sPowders), status = sPowders[which];
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        order[i] = i;
+    Shuffle(order, gPartiesCount[B_TRAINER_PLAYER], sizeof(order[0]));
+    gSpecialVar_Result = 0;
+    gSpecialVar_0x8004 = which;
+    for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER] && gSpecialVar_Result <= silk.round; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][order[i]];
+
+        if (!GetMonData(mon, MON_DATA_SPECIES) || GetMonData(mon, MON_DATA_IS_EGG) || !PowderAffects(mon, status))
+            continue;
+        SetMonData(mon, MON_DATA_STATUS, &status);
+        if (gSpecialVar_Result++ == 0)
+            GetMonNickname(mon, gStringVar1);
+    }
+}
+
+// ---------------------------------------------------------------- Lucy's quest
+#define QUIET_FRAMES    270
+
+static EWRAM_DATA u16 sQuietTimer = 0;
+
+static bool8 WaitQuietly(void)
+{
+    if (JOY_NEW(KEYS_MASK))
+    {
+        gSpecialVar_Result = FALSE;
+        return TRUE;
+    }
+    return --sQuietTimer == 0;
+}
+
+// The quiet game: VAR_RESULT is FALSE if any button's pressed before it's over
+void SeviiSix_QuietGame(struct ScriptContext *ctx)
+{
+    sQuietTimer = QUIET_FRAMES;
+    gSpecialVar_Result = TRUE;
+    SetupNativeScript(ctx, WaitQuietly);
+    ctx->waitAfterCallNative = TRUE;
+}
+
+// Ten at night, until the next warp. Both scripts that a map runs as it loads call this, so that a save made in the dark opens in the dark
+void SeviiSix_MakeNight(void)
+{
+    SetTimeOfDay(NIGHT_HOUR_BEGIN + 2);
+    UpdateTimeOfDay(TRUE);
+}
+
 // ---------------------------------------------------------------- Seven Island: the Boulder Floors, and Tanoby Key
 // Upstairs a boulder goes down a hole as in any cave (HandleBoulderFallThroughHole), and downstairs one lies under each hole that has had one.
 // A hole with a boulder in it is shut to everybody, so nothing can land on top of it. dev_scripts/sevii/boulder_floors.py proves that the way
@@ -1141,6 +1147,11 @@ static const struct Coords8 sHoles[] = {{9, 11}, {8, 12}, {4, 13}};
 static const struct Coords8 sSwitches[] = {{4, 10}, {5, 11}};
 static const struct Coords8 sStoneDoor = {6, 8};
 static const struct Coords8 sKeyHollows[] = {{7, 2}, {4, 4}, {10, 4}, {5, 6}, {9, 6}, {5, 8}, {9, 8}};
+
+static bool32 IsMap(u32 map)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) == map;
+}
 
 static bool32 IsBoulderOn(const struct Coords8 *at)
 {

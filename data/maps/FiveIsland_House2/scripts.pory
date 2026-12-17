@@ -1,5 +1,9 @@
 mapscripts FiveIsland_House2_MapScripts {}
 
 script FiveIsland_House2_EventScript_OldMan {
-    msgbox(format("A ferry hops between the islands from every harbour."), MSGBOX_NPC)
+    msgbox(format("When I was a lad, nobody could cross from here to Four Island but one week in the year. The sea was that rough.\pThen there was that accident in Hoenn, and it's been like a pond ever since. I still don't trust it."), MSGBOX_NPC)
+}
+
+script FiveIsland_House2_EventScript_Woman {
+    msgbox(format("All the way from Tosa? How lovely! Have you been up to the pillar? You must. Take somebody you miss.\pI used to live next door, you know. I gave the house up for the Gym. My brother-in-law's a little deaf, so it's worked out very well."), MSGBOX_NPC)
 }

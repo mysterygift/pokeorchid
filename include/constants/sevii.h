@@ -50,6 +50,14 @@
 #define FLAG_SEVII_THREE_THANKS     (SEVII_FLAGS_THREE + 0x00) // the street's present, for a good night's sleep
 #define SEVII_FLAGS_FOUR            (SEVII_FLAGS_START + 0x58) // S3: Four Island, 24
 #define SEVII_FLAGS_FIVE            (SEVII_FLAGS_START + 0x70) // S4: Five Island, 40
+#define FLAG_SEVII_RESORT_ROOM      (SEVII_FLAGS_FIVE + 0x00) // Tycoon Lee has given the player a room
+#define FLAG_SEVII_HOLON_CRATE      (SEVII_FLAGS_FIVE + 0x01) // the punks' heavy crate has been read
+#define FLAG_SEVII_LABYRINTH_EGG    (SEVII_FLAGS_FIVE + 0x02) // the Egg from the old man on the Water Labyrinth
+#define FLAG_ITEM_SEVII_LOST_CAVE_SILK_SCARF (SEVII_FLAGS_FIVE + 0x03)
+#define FLAG_ITEM_SEVII_LOST_CAVE_LAX_INCENSE (SEVII_FLAGS_FIVE + 0x04)
+#define FLAG_ITEM_SEVII_LOST_CAVE_SEA_INCENSE (SEVII_FLAGS_FIVE + 0x05)
+#define FLAG_ITEM_SEVII_LOST_CAVE_MAX_REVIVE (SEVII_FLAGS_FIVE + 0x06)
+#define FLAG_ITEM_SEVII_LOST_CAVE_RARE_CANDY (SEVII_FLAGS_FIVE + 0x07)
 #define SEVII_FLAGS_SIX             (SEVII_FLAGS_START + 0x98) // S5: Six Island, 32
 #define FLAG_SEVII_LUCY_HIDES_WEST  (SEVII_FLAGS_SIX + 0x00) // hide and seek in Pattern Bush: which of three places she picked (neither: the top)
 #define FLAG_SEVII_LUCY_HIDES_EAST  (SEVII_FLAGS_SIX + 0x01)

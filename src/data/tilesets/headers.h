@@ -2682,3 +2682,15 @@ const struct Tileset gTileset_Vault =
     .metatileAttributes = gMetatileAttributes_Vault,
     .callback = NULL,
 };
+
+// Sevii: the punks' den in the old Rocket Warehouse (dev_scripts/sevii/punks.py)
+const struct Tileset gTileset_PunkDen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PunkDen,
+    .palettes = gTilesetPalettes_PunkDen,
+    .metatiles = gMetatiles_PunkDen,
+    .metatileAttributes = gMetatileAttributes_PunkDen,
+    .callback = NULL,
+};

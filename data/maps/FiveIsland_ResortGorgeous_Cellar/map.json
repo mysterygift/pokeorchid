@@ -1,0 +1,278 @@
+{
+  "id": "MAP_FIVE_ISLAND_RESORT_GORGEOUS_CELLAR",
+  "name": "FiveIsland_ResortGorgeous_Cellar",
+  "layout": "LAYOUT_FIVE_ISLAND_RESORT_GORGEOUS_CELLAR",
+  "music": "MUS_RG_POKE_TOWER",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_FIVE_RESORT_GORGEOUS",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_CELLAR_COUNTER",
+      "graphics_id": "OBJ_EVENT_GFX_BIG_COUNTER",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Counter",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_CELLAR_VOSS",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_2",
+      "x": 5,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Voss",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_CELLAR_LINDT",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_2",
+      "x": 9,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Lindt",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_CELLAR_MORTY",
+      "graphics_id": "OBJ_EVENT_GFX_MORTY",
+      "x": 8,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Morty",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_CELLAR_WISP_1",
+      "graphics_id": "OBJ_EVENT_GFX_WISP",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Wisp",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_CELLAR_WISP_2",
+      "graphics_id": "OBJ_EVENT_GFX_WISP",
+      "x": 9,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Wisp",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_CELLAR_WISP_3",
+      "graphics_id": "OBJ_EVENT_GFX_WISP",
+      "x": 6,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Wisp",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_CELLAR_WISP_4",
+      "graphics_id": "OBJ_EVENT_GFX_WISP",
+      "x": 8,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Wisp",
+      "flag": "FLAG_TEMP_12"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS_LOBBY",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 8,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS_LOBBY",
+      "dest_warp_id": "6"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FiveIsland_ResortGorgeous_Cellar_EventScript_Crates"
+    }
+  ]
+}

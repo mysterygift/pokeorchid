@@ -427,6 +427,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lostelle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Janine;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GrandTableCounter;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Crag;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Morty;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wisp;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BigCounter;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PurpleMochi;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tractor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wagon;
@@ -731,6 +734,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_CELIO]                    = &gObjectEventGraphicsInfo_Celio,
     [OBJ_EVENT_GFX_LORELEI]                  = &gObjectEventGraphicsInfo_Lorelei,
     [OBJ_EVENT_GFX_LANCE]                    = &gObjectEventGraphicsInfo_Lance,
+    [OBJ_EVENT_GFX_CHANNELER]                = &gObjectEventGraphicsInfo_Channeler,
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,
@@ -783,7 +787,6 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SCIENTIST]                = &gObjectEventGraphicsInfo_Scientist,
     [OBJ_EVENT_GFX_HIKER_FRLG]               = &gObjectEventGraphicsInfo_HikerFrlg,
     [OBJ_EVENT_GFX_FISHER]                   = &gObjectEventGraphicsInfo_Fisher,
-    [OBJ_EVENT_GFX_CHANNELER]                = &gObjectEventGraphicsInfo_Channeler,
     [OBJ_EVENT_GFX_GENTLEMAN_FRLG]           = &gObjectEventGraphicsInfo_GentlemanFrlg,
     [OBJ_EVENT_GFX_SAILOR_FRLG]              = &gObjectEventGraphicsInfo_SailorFrlg,
     [OBJ_EVENT_GFX_NURSE_FRLG]               = &gObjectEventGraphicsInfo_NurseFrlg,
@@ -898,6 +901,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_JANINE] = &gObjectEventGraphicsInfo_Janine,
     [OBJ_EVENT_GFX_GRAND_TABLE_COUNTER] = &gObjectEventGraphicsInfo_GrandTableCounter,
     [OBJ_EVENT_GFX_CRAG] = &gObjectEventGraphicsInfo_Crag,
+    [OBJ_EVENT_GFX_MORTY] = &gObjectEventGraphicsInfo_Morty,
+    [OBJ_EVENT_GFX_WISP] = &gObjectEventGraphicsInfo_Wisp,
+    [OBJ_EVENT_GFX_BIG_COUNTER] = &gObjectEventGraphicsInfo_BigCounter,
     [OBJ_EVENT_GFX_PURPLE_MOCHI] = &gObjectEventGraphicsInfo_PurpleMochi,
     [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,
     [OBJ_EVENT_GFX_WAGON] = &gObjectEventGraphicsInfo_Wagon,

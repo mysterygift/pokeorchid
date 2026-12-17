@@ -46,6 +46,7 @@ enum MapPreviewScreenId
     MPS_ROCKET_WAREHOUSE,
     MPS_DESALINATION_PLANT,
     MPS_PATTERN_BUSH,
+    MPS_LOST_CAVE,
     MPS_COUNT
 };
 

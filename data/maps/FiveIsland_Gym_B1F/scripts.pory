@@ -1,0 +1,144 @@
+// Five Island Gym: Morty's Vault (S4, docs/orchid/sevii.md). Three dark rooms. Wisps follow the player, but never while they're being looked at,
+// and one that floats into a lantern lights it. All of a room's lanterns open its door.
+// Rules: src/sevii_gyms.c. The rooms, and the proof that nobody can be stuck: dev_scripts/sevii/wisps.py. Tiles: dev_scripts/sevii/vault.py.
+mapscripts FiveIsland_Gym_B1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(SeviiVault_Enter)
+        setflashlevel(VAR_RESULT)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(SeviiVault_Draw)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        callnative(SeviiVault_ShowGlows)
+    }
+}
+
+// A wisp has gone into a lantern. Run by SeviiVault_Step
+script FiveIsland_Gym_B1F_EventScript_Lit {
+    lockall
+    delay(16)
+    callnative(SeviiVault_Light)
+    playse(SE_M_FLAME_WHEEL)
+    if (var(VAR_0x8004) == TRUE) {
+        switch (var(VAR_RESULT)) {
+            case 0:
+                animateflash(0)
+                setflashlevel(0)
+            case 1:
+                animateflash(1)
+                setflashlevel(1)
+            default:
+                animateflash(2)
+                setflashlevel(2)
+        }
+        playse(SE_UNLOCK)
+        waitse
+        msgbox(format("Every lantern in the room is lit, and it's a little less dark. The door has opened!"))
+    } else {
+        waitse
+        msgbox(format("The wisp has gone into the lantern!"))
+    }
+    releaseall
+    end
+}
+
+script FiveIsland_Gym_B1F_EventScript_Wisp {
+    lockall
+    playse(SE_M_CONFUSE_RAY)
+    callnative(SeviiVault_Touch)
+    msgbox(format("It's as cold as a wet stone. It jumped, and it's gone back to where it came from!"))
+    releaseall
+    end
+}
+
+script FiveIsland_Gym_B1F_EventScript_Lantern {
+    msgbox(format("It's a stone lantern. Something has been in here before, and it liked it."), MSGBOX_SIGN)
+}
+
+script FiveIsland_Gym_B1F_EventScript_Door {
+    msgbox(format("It's an iron door with a lantern's shape cut in it. It won't open in the dark."), MSGBOX_SIGN)
+}
+
+script FiveIsland_Gym_B1F_EventScript_Nettle {
+    trainerbattle_single(TRAINER_NETTLE, FiveIsland_Gym_B1F_Text_NettleIntro, FiveIsland_Gym_B1F_Text_NettleDefeat)
+    msgbox(format("I've named that wisp. It doesn't answer to it. I've decided that's a good sign."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text FiveIsland_Gym_B1F_Text_NettleIntro {
+    format("Shh! You'll make it look round. Battle me instead, and do it quietly.")
+}
+
+text FiveIsland_Gym_B1F_Text_NettleDefeat {
+    format("That wasn't quiet at all!")
+}
+
+script FiveIsland_Gym_B1F_EventScript_Perpetua {
+    trainerbattle_single(TRAINER_PERPETUA, FiveIsland_Gym_B1F_Text_PerpetuaIntro, FiveIsland_Gym_B1F_Text_PerpetuaDefeat)
+    msgbox(format("They're only lonely, you know. That's why they come when you leave."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text FiveIsland_Gym_B1F_Text_PerpetuaIntro {
+    format("Somebody's walking behind you. No, don't look! They've come such a long way.")
+}
+
+text FiveIsland_Gym_B1F_Text_PerpetuaDefeat {
+    format("You looked. Everybody looks.")
+}
+
+script FiveIsland_Gym_B1F_EventScript_Eamon {
+    trainerbattle_single(TRAINER_EAMON, FiveIsland_Gym_B1F_Text_EamonIntro, FiveIsland_Gym_B1F_Text_EamonDefeat)
+    msgbox(format("I came here from Ecruteak, with Morty. I thought he'd go home once he'd seen that the nest was empty.\pHe saw the pillar, and asked the old man if he could help with the polishing."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text FiveIsland_Gym_B1F_Text_EamonIntro {
+    format("There are two of them in the next room, and neither will wait for the other. Have some practice first.")
+}
+
+text FiveIsland_Gym_B1F_Text_EamonDefeat {
+    format("Ah. You'll manage.")
+}
+
+script FiveIsland_Gym_B1F_EventScript_Morty {
+    trainerbattle_single(TRAINER_LEADER_MORTY, FiveIsland_Gym_B1F_Text_MortyIntro, FiveIsland_Gym_B1F_Text_MortyDefeat, FiveIsland_Gym_B1F_EventScript_MortyDefeated, NO_MUSIC)
+    msgbox(format("I went up to the pillar last night. They were all there, going round.\p…\pI counted them twice. There's one more than there was. I don't think it's ours.\pIt can stay, of course."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script FiveIsland_Gym_B1F_EventScript_MortyDefeated {
+    setflag(FLAG_SEVII_BADGE05_GET)
+    settrainerflag(TRAINER_NETTLE)
+    settrainerflag(TRAINER_PERPETUA)
+    settrainerflag(TRAINER_EAMON)
+    message(format("{PLAYER} received the Wisp Badge from Morty!"))
+    waitmessage
+    playfanfare(MUS_OBTAIN_BADGE)
+    waitfanfare
+    msgbox(format("It's shaped like one of them. They all wanted to pose for it. It took weeks.\pThis is for you, as well. It's very old. I've never found out who it was for."))
+    giveitem(ITEM_SPELL_TAG)
+    msgbox(format("I waited most of my life for one Pokémon to come back to a tower. It didn't.\pThen somebody told me that it had nested out here, at Navel Rock. So I came. I was about ten years late.\p…\pIt's all right. I'd have missed the pillar, if I'd been on time.\pIf you go there yourself, go quietly. You never know who's only just left."))
+    release
+    end
+}
+
+text FiveIsland_Gym_B1F_Text_MortyIntro {
+    format("You came through the dark, and you didn't once run. They noticed. They talk about people, you know.\p…\pThank you for the other night. I'm not going to go easy on you because of it. They'd be so disappointed.")
+}
+
+text FiveIsland_Gym_B1F_Text_MortyDefeat {
+    format("…Yes. I thought I saw this.")
+}
+
+script FiveIsland_Gym_B1F_EventScript_Counter {
+    lockall
+    if (flag(FLAG_SEVII_BADGE05_GET)) {
+        msgbox(format("It's a Grand Table counter, with its needle deep in the red.\pThere isn't a wisp within six feet of it."))
+    } else {
+        msgbox(format("It's a Grand Table counter. Morty has turned it round to face the wall.\pThe needle's in the green."))
+    }
+    releaseall
+    end
+}

@@ -551,32 +551,32 @@
 #define TRAINER_MAREN                       526  // Sevii: Four Island Gym (was TRAINER_BRENDAN_ROUTE_103_TORCHIC)
 #define TRAINER_STIG                        527  // Sevii: Icefall Cave (was TRAINER_BRENDAN_ROUTE_110_TORCHIC)
 #define TRAINER_BARLOW                      528  // Sevii: Icefall Cave (was TRAINER_BRENDAN_ROUTE_119_TORCHIC)
-#define TRAINER_MAY_ROUTE_103_MUDKIP        529  // FREE (Sevii)
-#define TRAINER_MAY_ROUTE_110_MUDKIP        530  // FREE (Sevii)
-#define TRAINER_MAY_ROUTE_119_MUDKIP        531  // FREE (Sevii)
-#define TRAINER_MAY_ROUTE_103_TREECKO       532  // FREE (Sevii)
-#define TRAINER_MAY_ROUTE_110_TREECKO       533  // FREE (Sevii)
-#define TRAINER_MAY_ROUTE_119_TREECKO       534  // FREE (Sevii)
-#define TRAINER_MAY_ROUTE_103_TORCHIC       535  // FREE (Sevii)
-#define TRAINER_MAY_ROUTE_110_TORCHIC       536  // FREE (Sevii)
-#define TRAINER_MAY_ROUTE_119_TORCHIC       537  // FREE (Sevii)
+#define TRAINER_LEADER_MORTY                529  // Sevii: Five Island Gym (was TRAINER_MAY_ROUTE_103_MUDKIP)
+#define TRAINER_PERPETUA                    530  // Sevii: Five Island Gym (was TRAINER_MAY_ROUTE_110_MUDKIP)
+#define TRAINER_EAMON                       531  // Sevii: Five Island Gym (was TRAINER_MAY_ROUTE_119_MUDKIP)
+#define TRAINER_NETTLE                      532  // Sevii: Five Island Gym (was TRAINER_MAY_ROUTE_103_TREECKO)
+#define TRAINER_VOSS                        533  // Sevii: the cellars under Resort Gorgeous (was TRAINER_MAY_ROUTE_110_TREECKO)
+#define TRAINER_LINDT                       534  // Sevii: the cellars under Resort Gorgeous (was TRAINER_MAY_ROUTE_119_TREECKO)
+#define TRAINER_GILLIAN                     535  // Sevii: Resort Gorgeous (was TRAINER_MAY_ROUTE_103_TORCHIC)
+#define TRAINER_TOBIN                       536  // Sevii: Resort Gorgeous (was TRAINER_MAY_ROUTE_110_TORCHIC)
+#define TRAINER_LAWSON                      537  // Sevii: Lost Cave (was TRAINER_MAY_ROUTE_119_TORCHIC)
 #define TRAINER_ISAAC_1                     538
-#define TRAINER_DAVIS                       539  // FREE (Sevii)
-#define TRAINER_MITCHELL                    540  // FREE (Sevii)
+#define TRAINER_MAVIS                       539  // Sevii: Lost Cave (was TRAINER_DAVIS)
+#define TRAINER_DOYLE                       540  // Sevii: the punks in the Rocket Warehouse (was TRAINER_MITCHELL)
 #define TRAINER_ISAAC_2                     541
 #define TRAINER_ISAAC_3                     542
 #define TRAINER_ISAAC_4                     543
 #define TRAINER_ISAAC_5                     544
 #define TRAINER_LYDIA_1                     545
-#define TRAINER_HALLE                       546  // FREE (Sevii)
-#define TRAINER_GARRISON                    547  // FREE (Sevii)
+#define TRAINER_KAZ                         546  // Sevii: the punks in the Rocket Warehouse (was TRAINER_HALLE)
+#define TRAINER_MOSS                        547  // Sevii: the punks in the Rocket Warehouse (was TRAINER_GARRISON)
 #define TRAINER_LYDIA_2                     548
 #define TRAINER_LYDIA_3                     549
 #define TRAINER_LYDIA_4                     550
 #define TRAINER_LYDIA_5                     551
 #define TRAINER_JACKSON_1                   552
-#define TRAINER_LORENZO                     553  // FREE (Sevii)
-#define TRAINER_SEBASTIAN                   554  // FREE (Sevii)
+#define TRAINER_RUDI                        553  // Sevii: the punks in the Rocket Warehouse (was TRAINER_LORENZO)
+#define TRAINER_ZED                         554  // Sevii: the punks in the Rocket Warehouse (was TRAINER_SEBASTIAN)
 #define TRAINER_JACKSON_2                   555
 #define TRAINER_JACKSON_3                   556
 #define TRAINER_JACKSON_4                   557

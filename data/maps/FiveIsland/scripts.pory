@@ -4,15 +4,34 @@ mapscripts FiveIsland_MapScripts {
     }
 }
 
+// Morty's Gym is locked until he's home. Run by walking into the door (src/sevii_gyms.c)
+script FiveIsland_EventScript_GymNotice {
+    lockall
+    msgbox(format("There's a note tied to the door handle with a bit of purple wool.\p“Gone after somebody. The lanterns are out, so mind the stairs. If it's urgent, ask at the Memorial Pillar. Morty”"))
+    releaseall
+    end
+}
+
+script FiveIsland_EventScript_Girl {
+    lock
+    faceplayer
+    if (var(VAR_SEVII_FIVE) >= SEVII_FIVE_GYM_OPEN) {
+        msgbox(format("Morty's back! He let me hold a lantern. It tickled."))
+    } else {
+        msgbox(format("There used to be little lights at the pillar, and now there aren't. Morty said he'd bring them home.\pHe went out in a boat. Well, on a Drifblim. He waved."))
+    }
+    release
+    end
+}
+
 script FiveIsland_EventScript_Fisher {
-    msgbox(format("The fishing off Five Island is the best in the Sevii Islands."), MSGBOX_NPC)
+    msgbox(format("Best fishing in the Sevii Islands, right here! North of us it's all rocks. They call it the Water Labyrinth.\pKeep going and you'll come out at Resort Gorgeous. Visitors love it. I've never been in. I'm always fishing."), MSGBOX_NPC)
 }
 
 script FiveIsland_EventScript_BugCatcher {
-    msgbox(format("The meadow east of here is full of bug POKéMON. There's a creepy warehouse there too."), MSGBOX_NPC)
+    msgbox(format("The meadow's just east of here. I've seen a Heracross as big as my bag!\pThere's an old warehouse as well. Team Rocket built it, and now it's full of punks. They're loud, but they did help me look for my net."), MSGBOX_NPC)
 }
 
 script FiveIsland_EventScript_IslandSign {
-    msgbox(format("FIVE ISLAND\n"
-        "Chrono Island. The meadow is to the east."), MSGBOX_SIGN)
+    msgbox(format("FIVE ISLAND\nChrono Island: where time stands still.\pEast: Five Isle Meadow and the Memorial Pillar\nNorth, by sea: Resort Gorgeous and Lost Cave"), MSGBOX_SIGN)
 }

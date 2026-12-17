@@ -152,6 +152,9 @@ static const u8 sDesalinationPlantMapPreviewTilemap[] = INCBIN_U8("graphics/map_
 static const u8 sPatternBushMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/pattern_bush/tiles.png", ".gbapal");
 static const u8 sPatternBushMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/pattern_bush/tiles.png", ".4bpp.smol");
 static const u8 sPatternBushMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/pattern_bush/tilemap.bin.smolTM");
+static const u8 sLostCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/lost_cave/tiles.png", ".gbapal");
+static const u8 sLostCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/lost_cave/tiles.png", ".4bpp.smol");
+static const u8 sLostCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/lost_cave/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
@@ -459,6 +462,13 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilesptr = sPatternBushMapPreviewTiles,
         .tilemapptr = sPatternBushMapPreviewTilemap,
         .palptr = sPatternBushMapPreviewPalette
+    },
+    [MPS_LOST_CAVE] = {
+        .mapsec = MAPSEC_LOST_CAVE,
+        .type = MPS_TYPE_CAVE,
+        .tilesptr = sLostCaveMapPreviewTiles,
+        .tilemapptr = sLostCaveMapPreviewTilemap,
+        .palptr = sLostCaveMapPreviewPalette
     },
 };
 
