@@ -146,6 +146,9 @@ static const u8 sTanobyChambersMapPreviewTilemap[] = INCBIN_U8("graphics/map_pre
 static const u8 sRocketWarehouseMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/rocket_warehouse/tiles.png", ".gbapal");
 static const u8 sRocketWarehouseMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/rocket_warehouse/tiles.png", ".4bpp.smol");
 static const u8 sRocketWarehouseMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/rocket_warehouse/tilemap.bin.smolTM");
+static const u8 sDesalinationPlantMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/desalination_plant/tiles.png", ".gbapal");
+static const u8 sDesalinationPlantMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/desalination_plant/tiles.png", ".4bpp.smol");
+static const u8 sDesalinationPlantMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/desalination_plant/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
@@ -440,6 +443,13 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilemapptr = sRocketWarehouseMapPreviewTilemap,
         .palptr = sRocketWarehouseMapPreviewPalette
     },
+    [MPS_DESALINATION_PLANT] = {
+        .mapsec = MAPSEC_DESALINATION_PLANT,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sDesalinationPlantMapPreviewTiles,
+        .tilemapptr = sDesalinationPlantMapPreviewTilemap,
+        .palptr = sDesalinationPlantMapPreviewPalette
+    },
 };
 
 static const struct WindowTemplate sMapNameWindow = {
@@ -500,6 +510,10 @@ static u32 GetMapPreviewId(u32 mapGroup, u32 mapNum)
     case MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER:
     case MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER:
         return MPS_TANOBY_CHAMBERS;
+    case MAP_DESALINATION_PLANT: // the picture is of the plant as it was
+        if (FlagGet(FLAG_DESALINATION_PLANT_DESTROYED))
+            return MPS_COUNT;
+        break;
     case MAP_FRIGO_CAVE_EXTERIOR: // its preview waits for the cave
         return MPS_COUNT;
     }
