@@ -1,6 +1,6 @@
 # Carmine's mochi, and Pecharunt
 
-Status: **K1, opening the League, is built** and on dev (16 December 2026). **K2, Carmine's stall, is written and compiles, but hasn't been tested:** see "K2, where it stands". K3 and K4 are design only. The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
+Status: **K1, opening the League, is built** and on dev (16 December 2026). **K2, Carmine's stall, is built and tested** (17 December 2026): see "K2, as built". K3 and K4 are design only. The story, Carmine, the Aquifer and the two-step hunt are the owner's, and so are the choices under "Decided". The numbers and dialogue are
 first drafts to tune. It belongs to `pinestamp_allotments.md` and follows phase 5b, the rice terraces.
 
 ## In short
@@ -275,7 +275,7 @@ Everything goes in one new struct in `SaveBlock3`, **after the ranch's `struct R
 | Pecharunt knocked out today, free mochi given, and room for six more | 1 |
 | **Total** | **88** |
 
-`SaveBlock3` is at 1,044 of 1,624 bytes with the ranch in, so 580 are free. The whole struct goes in with K2, so K3 and K4 move nothing.
+The whole struct went in with K2, so K3 and K4 move nothing: `SaveBlock3` is at 1,132 of 1,624 bytes, which leaves 492.
 
 - **Order matters.** The order is `struct Allotment`, `struct Ranch` (farm phase 8, on dev), then this. **Nothing goes inside or between the first two,** and neither can grow. `struct Allotment`
   has only 2 spare bits left, and the end of `struct PokemonStorage` is the ranch's herd.
@@ -285,7 +285,7 @@ Everything goes in one new struct in `SaveBlock3`, **after the ranch's `struct R
 
 ## What it needs from the farm's own files
 
-K2's share of these is written. `pinestamp_allotments.md` is still to do.
+K2's share of these is done.
 
 | File | Change |
 |---|---|
@@ -306,7 +306,7 @@ The owner picks everything from mockups first. Supplied art is used as it is.
 | Piece | Size | From |
 |---|---|---|
 | **Carmine, walking** | 16 × 32, 9 frames, one palette | The owner's base sprite **by misusin**, at true size 15 × 19 pixels with 15 colours or fewer, so it drops straight in. Changed to match the owner's reference: yellow headband, red under the hair, navy tracksuit, white and red shoes |
-| **Mochi stall** | 3 × 4 blocks, 27 new tiles | **A, the owner's pick:** the satay grill's plank roof over a navy curtain with white mochi on it, a mortar and trays of mochi. The town's tileset has 43 tiles free. The festival's has 7, so the giant pumpkin and the ring toss, which nothing places, make way and free 53 more |
+| **Mochi stall** | 3 × 4 blocks, 27 new tiles | **A, the owner's pick:** the satay grill's plank roof over a navy curtain with white mochi on it, a mortar and trays of mochi. The town's tileset has 43 tiles free. The festival's had 7, so the giant pumpkin and the ring toss, which nothing placed, were taken out and freed 53 more |
 | Carmine in battle | 64 × 64 | **Only if she ever battles.** Not in this plan |
 
 The Pokémon need nothing: all four have walking sprites already.
@@ -322,15 +322,24 @@ The Pokémon need nothing: all four have walking sprites already.
 | K3 | **The three on the run:** the roamer changes, Tosa's routes, coming back when knocked out | M | K2, for the save's order | All three can be met, weakened, lost, found and caught, and none can be lost for good |
 | K4 | **The Aquifer:** the purple mochi, both scenes, the party check, Pecharunt | M | K3 | It plays from the Hall of Fame to catching Pecharunt, and knocking it out or running never ends it |
 
-### K2, where it stands
+### K2, as built
 
-**Written, and the game builds with it:** her sprite (look B, long hair), stall A in both of the town's tilesets, the town's and the festival's maps, the whole 88-byte struct, `src/kitakami.c`, the meeting on the
-terraces, the stall, the five tales, and two debug entries ("Carmine: next step" and "Carmine: next batch"). `dev_scripts/kitakami/install.py` put the art in: don't run it again.
+Her sprite (look B, long hair), stall A above the Mart in both of the town's tilesets, the meeting on the terraces, the swap, five tales, the Fresh-Start Mochi for ¥300, and two debug entries ("Carmine: next
+step" and "Carmine: next batch"). `dev_scripts/kitakami/install.py` put the art in: don't run it again.
 
-**Still to do:** unit tests (`test/kitakami.c`), the Allotment, Ranch and Orchard tests, everything in K2's line under "How each is tested", her palette at the stall on a full market day, what she is and what
-rice is worth in `pinestamp_allotments.md`, and the owner's play-test.
+**What building it settled:**
 
-**In the farm's order:** phases 7 and 8 are on dev, so K2 to K4 come next. K1 is built.
+- **"How many?" starts on CANCEL,** so pressing A over and over never swaps any rice. Moving the swap to the Mart-style screen comes later.
+- **The giant pumpkin and the ring toss are gone from the festival's tileset.** Both were drawn for the festival but nothing placed them. Their drawing code is still in `dev_scripts/pinestamp_tileset`.
+- **The crowd:** the game holds 16 people at once. At most there are 13 townspeople in reach, plus the player and a follower. The festival reached 14, so during it the gentleman shopper stands by the pitch, at
+  (14, 19). **Anybody new on the green needs counting again.**
+- **At the festival** her stall stays open until midnight, like the rest.
+
+**Tested** (17 December 2026), with dev merged in: 10 unit tests of her own, and the Allotment, Ranch and Orchard tests. In the emulator: the first cut and the meeting from both sides of the path; one, two and four
+terraces; no barn; a full Bag; too little rice; three markets running, with the days and hours between; all five tales; the festival by day and by night; and a save from dev with a farm, two pairs of ranch
+Pokémon and two eggs, which loaded unchanged. The owner's play-test is still to come.
+
+**In the farm's order:** phases 7 to 9 are on dev. K1 and K2 are built, so K3 comes next.
 
 **How each is tested,** in the emulator on a copy of the game:
 
