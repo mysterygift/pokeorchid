@@ -22,6 +22,12 @@ MtDrake_NorthFace_EventScript_Grigor::
 	return
 
 
+MtDrake_NorthFace_EventScript_Guard::
+# 31 "data/maps/MtDrake_NorthFace/scripts.pory"
+	msgbox MtDrake_NorthFace_EventScript_Guard_Text_0, MSGBOX_NPC
+	return
+
+
 MtDrake_NorthFace_EventScript_Sign_Text_0:
 # 5 "data/maps/MtDrake_NorthFace/scripts.pory"
 	.string "Mt. Drake\n"
@@ -33,6 +39,14 @@ MtDrake_NorthFace_EventScript_Npc1_Text_0:
 	.string "Climbers rest at Drake Base Camp before\n"
 	.string "trying for the peak. Smart ones, anyway.\l"
 	.string "Are you a smart one, Outsider?$"
+
+MtDrake_NorthFace_EventScript_Guard_Text_0:
+# 31 "data/maps/MtDrake_NorthFace/scripts.pory"
+	.string "Cave's shut! Nobody goes in this way\n"
+	.string "and nobody comes out.\p"
+	.string "There's a lake on the ground floor, if\n"
+	.string "you want to get wet. Not that it'll help\l"
+	.string "you, {PLAYER}. We've got the ladder.$"
 
 MtDrake_NorthFace_Text_GrigorIntro::
 # 17 "data/maps/MtDrake_NorthFace/scripts.pory"

@@ -1284,6 +1284,18 @@ const struct Tileset gTileset_FrigoCave =
     .callback = NULL,
 };
 
+// The Tiksi Temple on Mt. Drake's summit: broken stone above a sea of cloud. Written by dev_scripts/tiksi/temple.py
+const struct Tileset gTileset_TiksiTemple =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TiksiTemple,
+    .palettes = gTilesetPalettes_TiksiTemple,
+    .metatiles = gMetatiles_TiksiTemple,
+    .metatileAttributes = gMetatileAttributes_TiksiTemple,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Underwater =
 {
     .isCompressed = TRUE,

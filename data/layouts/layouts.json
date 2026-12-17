@@ -7233,7 +7233,7 @@
       "width": 40,
       "height": 32,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_MtDrake",
       "border_filepath": "data/layouts/MtDrake_2F/border.bin",
       "blockdata_filepath": "data/layouts/MtDrake_2F/map.bin",
       "layout_version": "emerald"
@@ -7255,7 +7255,7 @@
       "width": 36,
       "height": 30,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_MtDrake",
       "border_filepath": "data/layouts/MtDrake_3F/border.bin",
       "blockdata_filepath": "data/layouts/MtDrake_3F/map.bin",
       "layout_version": "emerald"
@@ -8460,6 +8460,39 @@
       "secondary_tileset": "gTileset_PinestampCottage",
       "border_filepath": "data/layouts/SnowboundLodge/border.bin",
       "blockdata_filepath": "data/layouts/SnowboundLodge/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_DRAKE_4F",
+      "name": "MtDrake_4F_Layout",
+      "width": 34,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MtDrake",
+      "border_filepath": "data/layouts/MtDrake_4F/border.bin",
+      "blockdata_filepath": "data/layouts/MtDrake_4F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TIKSI_TEMPLE_STAIR",
+      "name": "TiksiTemple_Stair_Layout",
+      "width": 24,
+      "height": 39,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TiksiTemple",
+      "border_filepath": "data/layouts/TiksiTemple_Stair/border.bin",
+      "blockdata_filepath": "data/layouts/TiksiTemple_Stair/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TIKSI_TEMPLE_HALL",
+      "name": "TiksiTemple_Hall_Layout",
+      "width": 26,
+      "height": 35,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TiksiTemple",
+      "border_filepath": "data/layouts/TiksiTemple_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/TiksiTemple_Hall/map.bin",
       "layout_version": "emerald"
     }
   ]

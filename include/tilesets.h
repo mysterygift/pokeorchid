@@ -112,6 +112,7 @@ extern const struct Tileset gTileset_TiksiDesert;
 extern const struct Tileset gTileset_TiksiNorth;
 extern const struct Tileset gTileset_TiksiSnow;
 extern const struct Tileset gTileset_FrigoCave;
+extern const struct Tileset gTileset_TiksiTemple;
 extern const struct Tileset gTileset_DrakeCamp;
 extern const struct Tileset gTileset_MuralHall;
 extern const struct Tileset gTileset_RegolisShrine;

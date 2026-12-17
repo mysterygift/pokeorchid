@@ -1912,7 +1912,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));
-        RegolisShrine_BoulderPushed(boulder);
+        Tiksi_BoulderPushed(boulder);
     }
     return FALSE;
 }

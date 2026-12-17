@@ -415,7 +415,10 @@
     "FrigoCave_Below2",
     "FrigoCave_Below3",
     "Route408_House",
-    "SnowboundLodge"
+    "SnowboundLodge",
+    "MtDrake_4F",
+    "TiksiTemple_Stair",
+    "TiksiTemple_Hall"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",

@@ -838,10 +838,12 @@
       "width": 0
     },
     {
-      "id": "MAPSEC_ROUTE_24",
-      "name": "ROUTE 24",
-      "height": 0,
-      "width": 0
+      "id": "MAPSEC_TIKSI_TEMPLE",
+      "name": "Tiksi Temple",
+      "x": 1,
+      "y": 4,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_RIMBA_WOOD",

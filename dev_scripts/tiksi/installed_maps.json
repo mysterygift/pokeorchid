@@ -33,5 +33,11 @@
  "FrigoCave_Room3": "387f8fa84b710789714cd95edc0b354cf3d63b15",
  "FrigoCave_Below2": "4a67eea577712445e737d13ed1676037ea174655",
  "FrigoCave_Below3": "8fdf07bd7b8afb8eba2fc97fa8a29396dfbaaa2f",
- "FrigoCave": "4b07e6962e8b742db149d9370f6b4a57379a8987"
+ "FrigoCave": "4b07e6962e8b742db149d9370f6b4a57379a8987",
+ "MtDrake_2F": "fc26aab6f282af81c8088e3f1429344cce9c54d6",
+ "MtDrake_3F": "4fafbb2324f45a31c9fcff1e64c6fc67639081d1",
+ "MtDrake_4F": "8533ce1119ab2e1b43e1176f34d870f04e4101f0",
+ "MtDrake_Peak": "d097578bf9dd3546c2221703935e2387acb2b9e4",
+ "TiksiTemple_Stair": "c28cd26ddf2916037700cc79c570b0c197fc9936",
+ "TiksiTemple_Hall": "5c14acf3971ffec4183e9ea3ea73b55978b383ca"
 }

@@ -723,16 +723,16 @@
 #define TRAINER_KALEB                       699  // FREE
 #define TRAINER_JOSEPH                      700  // FREE
 #define TRAINER_ALYSSA                      701  // FREE
-#define TRAINER_MARCOS                      702  // FREE
-#define TRAINER_RHETT                       703  // FREE
-#define TRAINER_TYRON                       704  // FREE
-#define TRAINER_CELINA                      705  // FREE
-#define TRAINER_BIANCA                      706  // FREE
-#define TRAINER_HAYDEN                      707  // FREE
-#define TRAINER_SOPHIE                      708  // FREE
-#define TRAINER_COBY                        709  // FREE
-#define TRAINER_LAWRENCE                    710  // FREE
-#define TRAINER_WYATT                       711  // FREE
+#define TRAINER_MATT_TEMPLE                 702
+#define TRAINER_BRINE                       703
+#define TRAINER_TORRENT_DRAKE_10            704
+#define TRAINER_TORRENT_DRAKE_9             705
+#define TRAINER_TORRENT_DRAKE_8             706
+#define TRAINER_TORRENT_DRAKE_7             707
+#define TRAINER_TORRENT_DRAKE_6             708
+#define TRAINER_TORRENT_DRAKE_5             709
+#define TRAINER_TORRENT_DRAKE_4             710
+#define TRAINER_TORRENT_DRAKE_3             711
 #define TRAINER_INGVAR                      712
 #define TRAINER_ROLF                        713
 #define TRAINER_SIV                         714

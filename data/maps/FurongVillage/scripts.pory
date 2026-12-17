@@ -37,9 +37,17 @@ script FurongVillage_EventScript_TiksiNpc3 {
 script FurongVillage_EventScript_Stern {
     lock
     faceplayer
-    msgbox(format("I'll keep the ship ready, {PLAYER}. Do you want to sail back to Wavebreak Town?"), MSGBOX_YESNO)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("They brought Matt down in the rain. The officers borrowed my second-best tarpaulin.\pYou did that, {PLAYER}. Sail back to Wavebreak Town?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("I'll keep the ship ready, {PLAYER}. Do you want to sail back to Wavebreak Town?"), MSGBOX_YESNO)
+    }
     if (var(VAR_RESULT) == NO) {
-        msgbox(format("Ask in the villages, then follow the roads. Somebody will have seen Team Torrent."))
+        if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            msgbox(format("No hurry. It's the first time I've tied up in daylight here. I'm enjoying it."))
+        } else {
+            msgbox(format("Ask in the villages, then follow the roads. Somebody will have seen Team Torrent."))
+        }
         release
         end
     }

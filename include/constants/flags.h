@@ -624,9 +624,9 @@
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_CHESTO_BERRY (FLAG_HIDDEN_ITEMS_START + 0x40) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_109_ETHER)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_PECHA_BERRY (FLAG_HIDDEN_ITEMS_START + 0x41) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_110_POKE_BALL)
 #define FLAG_HIDDEN_ITEM_SOUTH_TOSA_RESERVE_HEART_SCALE      (FLAG_HIDDEN_ITEMS_START + 0x42) // Orchid: Heart Scale quest (was FLAG_HIDDEN_ITEM_ROUTE_118_HEART_SCALE)
-#define FLAG_HIDDEN_ITEM_ROUTE_118_IRON                      (FLAG_HIDDEN_ITEMS_START + 0x43)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_FULL_HEAL                 (FLAG_HIDDEN_ITEMS_START + 0x44)
-#define FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_2              (FLAG_HIDDEN_ITEMS_START + 0x45)
+#define FLAG_HIDDEN_ITEM_MT_DRAKE_2F_STAR_PIECE      (FLAG_HIDDEN_ITEMS_START + 0x43) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_118_IRON)
+#define FLAG_HIDDEN_ITEM_MT_DRAKE_3F_BIG_NUGGET      (FLAG_HIDDEN_ITEMS_START + 0x44) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_119_FULL_HEAL)
+#define FLAG_HIDDEN_ITEM_MT_DRAKE_4F_PP_UP           (FLAG_HIDDEN_ITEMS_START + 0x45) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_2)
 #define FLAG_HIDDEN_ITEM_ROUTE_120_ZINC                      (FLAG_HIDDEN_ITEMS_START + 0x46)
 #define FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_1              (FLAG_HIDDEN_ITEMS_START + 0x47)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_RAWST_BERRY (FLAG_HIDDEN_ITEMS_START + 0x48) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_117_REPEL)
@@ -697,7 +697,7 @@
 #define FLAG_HIDE_MT_DRAKE_1F_GRUNTS                                0x27C // Orchid: Torrent has left Mt. Drake 1F and the ladder is back (was FLAG_UNUSED_0x27C)
 #define FLAG_HIDE_FERRUM_SHRINE_PAIR                                0x27D // Orchid: Oda and Varg have left Ferrum Shrine (was FLAG_UNUSED_0x27D)
 #define FLAG_HIDE_WEST_FACE_BRAM                                    0x27E // Orchid: Bram has gone into Ferrum Shrine (was FLAG_UNUSED_0x27E)
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
+#define FLAG_HIDE_DRAKE_NORTH_GUARD                                 0x27F // The grunt in front of the North Face's cave. Set when the player has come up through 1F (was FLAG_UNUSED_0x27F)
 #define FLAG_VISITED_HOLON_VILLAGE 0x280 // Orchid Holon: set on entering Holon Village
 #define FLAG_VISITED_HOLON_LAKE    0x281 // Orchid Holon: set on entering Holon Lake
 #define FLAG_HOLON_BERRIES_PLANTED 0x282 // Orchid Holon: village berry trees planted once
@@ -707,13 +707,13 @@
 #define FLAG_HOLON_FABA_DEFEATED      0x286 // Wavebreak Voyages: Holon Leader Faba beaten (hides him on Tower 2F, unlocks the Eevee-delta gift)
 #define FLAG_HOLON_POWER_SPOTS_HEALED 0x287 // Wavebreak Voyages: drained rings round the Power Spots heal (palette 07 swap, src/holon.c)
 #define FLAG_JURAN_CITY_STALLHOLDER_GIFT  0x288 // Juran City: the stallholder has thanked the player for seeing off Tycoon Lee (was FLAG_UNUSED_0x288)
-#define FLAG_TEAM_TORRENT_FINISHED  0x289 // Nothing sets this yet. Set it when the main story has dealt with Team Torrent: the grunts in the Juran casino stayed for the pay, and Shelly has another scene (was FLAG_UNUSED_0x289)
+#define FLAG_TEAM_TORRENT_FINISHED  0x289 // Matt is beaten (TiksiTemple_Hall sets it). Opens the Battle Park's gatehouse; the grunts in the Juran casino stayed for the pay, and Shelly has another scene (was FLAG_UNUSED_0x289)
 #define FLAG_JURAN_CASINO_CHOI_LEFT  0x28A // Juran casino: Tycoon Choi has been seen leaving the office (was FLAG_UNUSED_0x28A)
 #define FLAG_RIMBA_WOOD_MET_MELATI                                  0x28B // Orchid: Melati walks through Rimba Wood with the player (was FLAG_UNUSED_0x28B)
 #define FLAG_HIDE_RIMBA_WOOD_FIRST_PAIR                             0x28C // Orchid: Sunniva and Ebbe are beaten (was FLAG_UNUSED_0x28C)
 #define FLAG_HIDE_RIMBA_WOOD_SECOND_PAIR                            0x28D // Orchid: Elka and Joren are beaten (was FLAG_UNUSED_0x28D)
 #define FLAG_TIKSI_SAW_MURALS                                       0x28E // Orchid: all of Tanglyn's murals looked at, so the dust on Route 406 has settled (was FLAG_UNUSED_0x28E)
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
+#define FLAG_HIDE_DRAKE_3F_BOULDERS                                 0x28F // Mt. Drake 3F's boulders stay out of the way once the player has been up to 4F (was FLAG_UNUSED_0x28F)
 #define FLAG_VISITED_BATTLE_RESORT  0x290 // Battle Resort: fly point, set by the map script (was FLAG_UNUSED_0x290)
 #define FLAG_ITEM_RESORT_BOARDWALK_STAR_PIECE  0x291 // Resort boardwalk item ball: on the sandbar (was FLAG_UNUSED_0x291)
 #define FLAG_ITEM_RESORT_BOARDWALK_PP_MAX  0x292 // Resort boardwalk item ball: at the north moorings (was FLAG_UNUSED_0x292)
@@ -1429,12 +1429,12 @@
 #define FLAG_ITEM_FRIGO_CAVE_WEAKNESS_POLICY                        0x4DC // Tiksi item ball (was FLAG_UNUSED_0x4DC)
 #define FLAG_ITEM_FRIGO_CAVE_PP_MAX                                 0x4DD // Tiksi item ball (was FLAG_UNUSED_0x4DD)
 #define FLAG_RECEIVED_CHARCOAL_ROUTE408                             0x4DE // Given by the people in the last house on Route 408 (was FLAG_UNUSED_0x4DE)
-#define FLAG_UNUSED_0x4DF                                           0x4DF // Unused Flag
-#define FLAG_UNUSED_0x4E0                                           0x4E0 // Unused Flag
-#define FLAG_UNUSED_0x4E1                                           0x4E1 // Unused Flag
-#define FLAG_UNUSED_0x4E2                                           0x4E2 // Unused Flag
-#define FLAG_UNUSED_0x4E3                                           0x4E3 // Unused Flag
-#define FLAG_UNUSED_0x4E4                                           0x4E4 // Unused Flag
+#define FLAG_ITEM_MT_DRAKE_2F_COMET_SHARD                           0x4DF // Tiksi item ball (was FLAG_UNUSED_0x4DF)
+#define FLAG_ITEM_MT_DRAKE_2F_FULL_RESTORE                          0x4E0 // Tiksi item ball (was FLAG_UNUSED_0x4E0)
+#define FLAG_ITEM_MT_DRAKE_3F_PP_MAX                                0x4E1 // Tiksi item ball (was FLAG_UNUSED_0x4E1)
+#define FLAG_ITEM_MT_DRAKE_4F_RARE_CANDY                            0x4E2 // Tiksi item ball (was FLAG_UNUSED_0x4E2)
+#define FLAG_ITEM_MT_DRAKE_4F_DRACO_PLATE                           0x4E3 // Tiksi item ball (was FLAG_UNUSED_0x4E3)
+#define FLAG_ITEM_TIKSI_TEMPLE_MAX_REVIVE                           0x4E4 // Tiksi item ball (was FLAG_UNUSED_0x4E4)
 #define FLAG_UNUSED_0x4E5                                           0x4E5 // Unused Flag
 #define FLAG_UNUSED_0x4E6                                           0x4E6 // Unused Flag
 #define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag

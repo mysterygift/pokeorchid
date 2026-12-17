@@ -364,13 +364,13 @@
       "kanto": true
     },
     {
-      "key": "MAPSEC_ROUTE_24",
-      "id": "MAPSEC_ROUTE_24",
-      "originalId": "MAPSEC_ROUTE_24",
-      "name": "ROUTE 24",
-      "origName": "ROUTE 24",
-      "kind": "route",
-      "notes": "",
+      "key": "MAPSEC_TIKSI_TEMPLE",
+      "id": "MAPSEC_TIKSI_TEMPLE",
+      "originalId": "MAPSEC_TIKSI_TEMPLE",
+      "name": "Tiksi Temple",
+      "origName": "Tiksi Temple",
+      "kind": "dungeon",
+      "notes": "On top of Mt. Drake, so it has no dot of its own on the map.",
       "kanto": true
     },
     {

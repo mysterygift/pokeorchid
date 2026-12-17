@@ -13048,8 +13048,146 @@
           }
         },
         {
+          "map": "MAP_MT_DRAKE_4F",
+          "base_label": "gMtDrake_4F",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GIGALITH"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_STEELIX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GABITE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_SHELGON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_DRUDDIGON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_FRAXURE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_ZWEILOUS"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_SALAMENCE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_GARCHOMP"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_MT_DRAKE_3F",
           "base_label": "gMtDrake_3F_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GIGALITH"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_STEELIX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_GABITE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_SHELGON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_DRUDDIGON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_ZWEILOUS"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_NOIVERN"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 67,
+                "max_level": 70,
+                "species": "SPECIES_DRAKLOAK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_DRAKE_4F",
+          "base_label": "gMtDrake_4F_Night",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [

@@ -601,3 +601,6 @@ const u16 gMetatileAttributes_TiksiSnow[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_FrigoCave[] = INCBIN_U16("data/tilesets/secondary/frigo_cave/metatiles.bin");
 const u16 gMetatileAttributes_FrigoCave[] = INCBIN_U16("data/tilesets/secondary/frigo_cave/metatile_attributes.bin");
+
+const u16 gMetatiles_TiksiTemple[] = INCBIN_U16("data/tilesets/secondary/tiksi_temple/metatiles.bin");
+const u16 gMetatileAttributes_TiksiTemple[] = INCBIN_U16("data/tilesets/secondary/tiksi_temple/metatile_attributes.bin");

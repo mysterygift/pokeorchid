@@ -379,6 +379,9 @@ gStdScripts_End::
 	.include "data/maps/FrigoCave_Below3/scripts.inc"
 	.include "data/maps/Route408_House/scripts.inc"
 	.include "data/maps/SnowboundLodge/scripts.inc"
+	.include "data/maps/MtDrake_4F/scripts.inc"
+	.include "data/maps/TiksiTemple_Stair/scripts.inc"
+	.include "data/maps/TiksiTemple_Hall/scripts.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes
