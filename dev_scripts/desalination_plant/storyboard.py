@@ -74,7 +74,7 @@ def battle():
                     c = t.getpixel((n % 16 * 8 + (7 - i if e & 0x400 else i), n // 16 * 8 + (7 - j if e & 0x800 else j))) & 15
                     im.putpixel((x * 8 + i, y * 8 + j), p[max(0, (e >> 12) - 2) * 16 + c] + (255,))
     matt = Image.open(co.PICS + "aqua_admin_m.png")
-    im.alpha_composite(co.battle("A"), (118, 22)), im.alpha_composite(co.paint(matt, co.cols(matt)), (172, 22))
+    im.alpha_composite(co.battle("B"), (118, 22)), im.alpha_composite(co.paint(matt, co.cols(matt)), (172, 22))
     return box(im, "You are challenged by Torrent Admin\\nMatt and Torrent Admin Courtney!".replace("\\\\n", "\\n").replace("\\n", "\n"))
 
 
@@ -83,23 +83,23 @@ HARU, YOU, MATT = "wally", "brendan/walking", "team_aqua/aqua_member_m"
 
 
 def frames():
-    hall = lambda *c: it.boiler_hall(cast=c)
-    four = ((P(MATT), 11, 6), (co.overworld(), 12, 6), (P(YOU, "up"), 11, 9), (P(HARU, "up"), 12, 9))
-    late = ((co.overworld("right"), 12, 5), (P(YOU, "up"), 11, 9), (P(HARU, "up"), 12, 9))
-    xatu = ((P(YOU, "right"), 11, 9), (P(HARU, "left"), 12, 9), (kit.pokemon("xatu", 0), 12, 11))
+    hall = lambda state, *c: it.boiler_hall(cast=c, state=state)
+    four = ((P(MATT), 10, 5), (co.overworld(), 11, 5), (P(YOU, "up"), 10, 8), (P(HARU, "up"), 11, 8))
+    late = ((co.overworld("right"), 11, 4), (P(YOU, "up"), 10, 8), (P(HARU, "up"), 11, 8))
+    xatu = it.LAST()
     ruin = ex.ruin(people=False)
     ruin.who(P(YOU, "up"), 22, 30), ruin.who(P(HARU, "up"), 23, 30), ruin.who(kit.pokemon("xatu", 0), 25, 30)
     for n, x, y, f in (("worker_m", 19, 32, "right"), ("worker_f", 18, 32, "right"), ("scientist_1", 27, 32, "left")):
         ruin.who(P(n, f), x, y)
     return [
-        ("1. Boiler 1 is cooling. Matt and Courtney are waiting", screen(hall(*four), 11, 9, "Matt: Thank you for draining the\noutfall. Now we can walk out dry.")),
+        ("1. Boiler 1 is cooling. Matt and Courtney are waiting", screen(hall("arrive", *four), 10, 8, "Matt: Thank you for draining the\noutfall. Now we can walk out dry.")),
         ("2. Double battle, with Haru as your partner", battle()),
-        ("3. Beaten. Matt has left by the outfall already", screen(hall(*late), 11, 9, "Courtney: You cooled Number 1.\nDid nobody read you the board?")),
-        ("4. The camera goes to the board, then Boiler 2", screen(hall(*late), 16, 6, "BOILER 2: OUT OF SERVICE")),
-        ("5. The floor shakes. She goes after Matt", screen(hall(*late), 11, 9, "Courtney: It's been lit since noon.\nWe're too late. All of us.", shake=3)),
-        ("6. Shaking, and the screen going white", screen(hall(*xatu), 11, 9, "Haru: {PLAYER}, hold on to me!\nXatu, Teleport!".replace("{PLAYER}", "ORCHID"), shake=-3, white=.45)),
+        ("3. Beaten. Matt has left by the outfall already", screen(hall("arrive", *late), 10, 8, "Courtney: You cooled Number 1.\nDid nobody read you the board?")),
+        ("4. The camera goes to Boiler 2, and it lights", screen(hall("lit", *late), 13, 6, "BOILER 2: OUT OF SERVICE")),
+        ("5. The floor shakes. She goes after Matt", screen(hall("lit", *late), 10, 8, "Courtney: It's been lit since noon.\nWe're too late. All of us.", shake=3)),
+        ("6. Shaking, and the screen going white", screen(hall("last", *xatu), 10, 8, "Haru: {PLAYER}, hold on to me!\nXatu, Teleport!".replace("{PLAYER}", "ORCHID"), shake=-3, white=.45)),
         ("7. White. One long rumble, then nothing", Image.new("RGBA", (240, 160), (255, 255, 255, 255))),
-        ("8. Back from white, in the yard", screen(ruin, 22, 30, "Haru: Everyone got out. We counted\ntwice. But the plant...")),
+        ("8. Back from white, outside", screen(ruin, 22, 30, "Haru: Everyone got out. We counted\ntwice. But the plant...")),
         ("9. The camera goes up to what is left", screen(ruin, 22, 10)),
     ]
 

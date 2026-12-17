@@ -255,6 +255,29 @@ def stack():
     for y in range(26, 92):
         if a.px[y][12]:
             a.put(12, y, K["g"]) if y % 3 else (a.put(11, y, K["s"]), a.put(12, y, K["s"]), a.put(13, y, K["s"]))
+    # its foot: a round concrete ring, its top showing in front of the shaft, and a shadow to the right
+    cx, cy, r = 15.5, 87, 12.5
+    ring = lambda x, y, k=0: ((x - cx) / (r - k)) ** 2 + ((y - cy) / ((r - k) * .42)) ** 2 <= 1
+    b = Art(32, 96)
+    for x in range(32):
+        ys = [y for y in range(78, 96) if ring(x, y)]
+        for y in ys:
+            b.put(x, y, K["p"] if x < 20 else K["m"])
+        if ys:
+            for k in (1, 2, 3):
+                b.put(x, ys[-1] + k, (K["m"] if x < 9 else K["h"] if x < 22 else K["g"]) if k < 3 else K["s"])
+            b.put(x, ys[-1], K["w"] if x < 20 else K["p"])
+    for y in range(96):
+        for x in range(32):
+            if b.px[y][x] and (not a.px[y][x] or y > 89):
+                inside = a.px[y][x] and ((x - cx) / 9.6) ** 2 + ((y - 86.5) / 4.6) ** 2 <= 1
+                if not inside:
+                    a.px[y][x] = b.px[y][x]
+    for x in range(8, 24):                                           # where the shaft meets it
+        ys = [y for y in range(80, 94) if ((x - cx) / 9.6) ** 2 + ((y - 86.5) / 4.6) ** 2 <= 1]
+        if ys:
+            a.put(x, ys[-1], K["s"])
+    shade(a, {(x, y) for x in range(26, 32) for y in range(86, 95) if (x - 26) + abs(y - 90) < 6})
     return a.image()
 
 
@@ -372,4 +395,109 @@ def fallen():
             if a.px[y][j]:
                 a.put(j, y, K["n"]), a.put(j + 1, y, K["s"])
     shade(a, {(x, y) for x in range(5, n + 2) for y in range(20, 29)})
+    return a.image()
+
+
+def plaque():
+    """second pass: a framed board standing off the wall: lit along the top and left, a shadow under it, the drop rounded"""
+    N, B1, B2, B3, W1, P1, G = art.NV, art.B1, art.B2, art.B3, art.WH, art.PL, art.GY
+    a = Art(48, 16)
+    rect(a, 1, 1, 46, 13, N), rect(a, 1, 1, 46, 1, W1), rect(a, 1, 1, 1, 12, W1), rect(a, 2, 2, 45, 2, P1), rect(a, 46, 2, 46, 13, G), rect(a, 2, 12, 46, 12, G)
+    rect(a, 3, 3, 44, 11, B1), rect(a, 3, 3, 44, 3, N), rect(a, 3, 4, 3, 11, N)
+    rect(a, 2, 14, 46, 14, N)
+    wave = (0, 0, 1, 2, 2, 1)
+    for x in range(5, 43):
+        if not 18 <= x <= 29:
+            y = 5 + wave[x % 6]
+            a.put(x, y, W1), a.put(x, y + 1, B3), a.put(x, y + 3, B2)
+    for y, (l, r) in enumerate(((23, 24), (23, 24), (22, 25), (21, 26), (21, 26), (21, 26), (22, 25))):
+        rect(a, l, 4 + y, r, 4 + y, B3), rect(a, l, 4 + y, l + (r - l) // 2 - (y > 3), 4 + y, W1)
+        a.put(r, 4 + y, B2)
+    return a.image()
+
+
+def furnace():
+    """second pass: an arched opening set back in the brick, a pale sill, the fire brightest low down"""
+    K1, F = art.BK, art.FIRE
+    a = Art(16, 16)
+    for y in range(1, 14):
+        e = {1: 4, 2: 3}.get(y, 2)
+        rect(a, e, y, 15 - e, y, K1[1] if y < 3 else K1[2])
+    for y in range(3, 13):
+        e = {3: 5, 4: 4}.get(y, 4)
+        rect(a, e, y, 15 - e, y, K1[5] if y < 5 else F[2] if y < 7 else F[1] if y < 10 else F[0])
+    rect(a, 4, 4, 4, 12, K1[5])
+    for x in (7, 10):
+        rect(a, x, 4, x, 12, K1[5])
+    rect(a, 4, 8, 11, 8, K1[4])
+    rect(a, 1, 13, 14, 13, K1[0]), rect(a, 1, 14, 14, 14, K1[3])
+    return a.image()
+
+
+def big_boiler(fire="cold"):
+    """second pass. Both ends are the same circle: the far one shows as the arc at the top, the near one is the whole face. Lit from straight above, like the
+    hideout's own boiler, and its hatch and its two safety valves are lifted from that"""
+    a, f, R, cx = Art(96, 144), art.EMBER[fire], 37, 47.5
+    back, front = 48, 92                                             # where the two circles' centres sit
+    arc = lambda x, r=R: r * r - (x - cx) ** 2
+    # plinth: its top, then its front
+    rect(a, 1, 38, 94, 139, D), rect(a, 2, 39, 93, 127, G1), rect(a, 2, 39, 93, 39, W), rect(a, 2, 39, 3, 127, W), rect(a, 4, 40, 7, 126, P)
+    rect(a, 2, 128, 93, 138, G2), rect(a, 2, 128, 93, 129, W), rect(a, 2, 137, 93, 138, S)
+    for x in (10, 85):
+        a.put(x, 133, D), a.put(x, 132, P)
+    # the drum
+    for x in range(96):
+        if arc(x) <= 0:
+            continue
+        h, d = math.sqrt(arc(x)), abs(x - cx)
+        top, bot = round(back - h), round(front)
+        c = W if d < 8 else P if d < 20 else M if d < 24 else G1 if d < 30 else G2 if d < 35 else D
+        for y in range(top, bot + 1):
+            a.put(x, y, D if y == top else c)
+        for k in (14, 30):                                           # hoops, bending with the drum
+            y = top + k
+            a.put(x, y, W if d < 24 else G1), a.put(x, y + 1, M if d < 24 else G2), a.put(x, y + 2, S)
+            if round(d) % 9 == 4 and d < 34:
+                a.put(x, y, S)
+    # the near face: a dark rim, a bolted ring, then the plate
+    for y in range(144):
+        for x in range(96):
+            r = math.hypot(x - cx, y - front)
+            if r <= R and y < 128:
+                up = y - front < 0
+                c = D if r > R - 1 else (W if up and abs(x - cx) < 22 else P if up else M) if r > R - 3 else G2 if r > R - 8 else S if r > R - 9 else G1 if y < front - 8 else G2
+                a.put(x, y, c)
+    for k in range(14):
+        t = math.pi * (k + .5) / 7
+        x, y = round(cx + (R - 5.5) * math.cos(t)), round(front + (R - 5.5) * math.sin(t))
+        if y < 124:
+            a.put(x, y, P), a.put(x, y + 1, D)
+    rect(a, 18, 126, 77, 127, S)                                     # its shadow on the plinth
+    # the fire door: an arched frame, the fire well back behind its bars
+    for y in range(80, 121):
+        for x in range(26, 70):
+            d = abs(x - cx)
+            o = d <= 21 and y >= 80 + max(0, d - 13) ** 2 / 8
+            i = d <= 17 and y >= 84 + max(0, d - 10) ** 2 / 7 and y <= 114
+            if i:
+                a.put(x, y, DARK if y < 88 + max(0, d - 10) ** 2 / 7 else f[0] if y < 94 + (x * 7 % 5) else f[1] if y < 108 + (x * 5 % 4) else f[2])
+            elif o:
+                a.put(x, y, D if d > 20 or y < 81 + max(0, d - 13) ** 2 / 8 else W if y < 83 + max(0, d - 13) ** 2 / 8 else S if y > 118 else G2 if x > cx else G1)
+    for x in (34, 41, 47, 48, 54, 61):
+        for y in range(84, 115):
+            if a.px[y][x] in (*f, DARK):
+                a.put(x, y, D)
+    rect(a, 30, 99, 65, 100, D), rect(a, 30, 98, 65, 98, S)
+    rect(a, 27, 115, 68, 116, P), rect(a, 27, 117, 68, 118, S)        # the sill
+    old = kit.Room(6, 7, "facility", 0x228)
+    old.rows(1, 0, "22B 22C 22D 22E\n233 234 235 236\n23B 23C 23D 23E\n243 244 245 246", True)
+    def lifted(x0, y0, x1, y1, tx, ty, skip=()):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                c = old.im.getpixel((x, y))[:3]
+                if c not in skip:
+                    a.put(tx + x - x0, ty + y - y0, c)
+    lifted(43, 22, 53, 37, 43, 22)                                   # the hatch
+    rect(a, 34, 75, 61, 75, D), rect(a, 35, 76, 60, 76, W)
+    lifted(35, 47, 61, 60, 35, 62)                                   # the two safety valves
     return a.image()

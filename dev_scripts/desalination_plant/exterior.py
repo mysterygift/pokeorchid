@@ -5,6 +5,7 @@ import sys
 import art
 import art_depth
 import crater
+import front
 import kit
 from PIL import Image
 
@@ -21,7 +22,7 @@ CHAR = {(180, 255, 131): (148, 139, 115), (131, 197, 98): (115, 115, 74), (57, 1
         (164, 98, 90): (98, 65, 82)}
 
 
-def put(m, im, px, py, name, solid=None, top=False):
+def put(m, im, px, py, name, solid=None, top=False, dark=None):
     """new art, with its shadow worked out from the ground it falls on"""
     im = im.copy()
     p = im.load()
@@ -29,7 +30,7 @@ def put(m, im, px, py, name, solid=None, top=False):
         for x in range(im.width):
             if p[x, y][3] and p[x, y][:3] == art_depth.SHADOW:
                 g = m.im.getpixel((px + x, py + y))[:3] if 0 <= px + x < m.im.width and 0 <= py + y < m.im.height else (0, 0, 0)
-                p[x, y] = tuple(SHADE.get(g, g)) + (255,)
+                p[x, y] = tuple((dark or SHADE).get(g, g)) + (255,)
     m.art(im, px, py, name, solid=solid, top=top)
 
 
@@ -80,33 +81,6 @@ def regrass(m, xs, y):
                     p[q, r] = c[q % 16, r % 16]
 
 
-def shed(m, x, y, ragged=None, brick=False, skip=0):
-    """the harbour shed, 10 x 7"""
-    raw = """290 293 291 291 291 291 291 291 293 292
-298 29B 299 299 299 299 299 299 29B 29A
-300 301 301 301 301 301 301 301 301 302
-2A0 2A1 2A1 2A1 2AB 2A1 2AB 2A1 2A1 2A2
-2A8 2A9 2AC 2A9 2A9 2A9 2A9 2A9 2A9 2AA
-2B0 2B1 2B4 2B1 2B1 2B1 2B1 2B1 2B1 2B2""".split("\n")
-    if brick:                                                       # a door in the middle of the wall
-        raw[4] = "2A8 2A9 2A9 2A9 2AC 2A9 2A9 2A9 2A9 2AA"
-        raw[5] = "2B0 2B1 2B1 2B1 2B4 2B1 2B1 2B1 2B1 2B2"
-    m.rows(x, y, "\n".join(raw), True)
-    box = (x * 16, y * 16, x * 16 + 160, y * 16 + 96)
-    if brick:
-        m.im.paste(kit.recolour(m.im.crop(box), art.BRICK), box[:2])
-    regrass(m, range(x, x + 10), y + 5)
-    d = raw[5].split().index("2B4")
-    m.solid[y + 5][x + d] = False
-    return x + d, y + 5
-
-
-def control(m, x=32, y=9):
-    """the airport tower's own base, without the tower. Its foot is cut for grass, so the two corners get the concrete put back"""
-    m.rows(x, y, "281 282 286 286 286 286 287\n308 309 309 309 309 309 30E\n310 311 312 313 314 315 316\n3F0 3F1 3F2 3F3 3F4 3F5 3F6\n3F8 3F9 3FA 3FB 3FC 3FD 3FE", True)
-    regrass(m, (x, x + 6), y + 4)
-
-
 def basin(m, x, y, w, h, state):
     for j in range(h):
         for i in range(w):
@@ -139,14 +113,6 @@ def _basin(m, x, y, w, h, state):
             m.solid[y + j][x + i] = True
 
 
-def vessel(m, x, y):
-    """a pressure vessel out of the old hideout, standing in the yard"""
-    floor = [kit.meta("facility", n) for n in (0x228, 0x229)]
-    for j, r in enumerate(((0x282, 0x283), (0x288, 0x289), (0x290, 0x291))):
-        for i, n in enumerate(r):
-            m.over(x + i, y + j, n, "facility", floor, True)
-
-
 def fence(m, x0, x1, y, gap=()):
     for x in range(x0, x1 + 1):
         if x not in gap:
@@ -164,7 +130,7 @@ def fences(m, broken=()):
         m.block(2, y, 0x2B9, True), m.block(43, y, 0x2B9, True)
 
 
-ROAD = range(21, 25)
+ROAD = range(20, 25)
 PIPES = (37, 39)                                                    # sea water in, brine back out
 DOORS = {}
 
@@ -174,8 +140,8 @@ def ground(a=art_depth, ruin=False):
     wood(m, 0, 0, W - 1, 3)
     for x0 in (0, W - 2):
         wood(m, x0, 4 if 0 else 0, x0 + 1, H - 1)
-    wood(m, 2, 38, W - 3, H - 1, lambda x, y: ROAD[0] - 1 <= x <= ROAD[-1] or 36 <= x <= 40)
-    cells = {(x, y) for x in range(4, 42) for y in range(13, 35)} | {(x, y) for x in ROAD for y in range(35, H)}
+    wood(m, 2, 38, W - 3, H - 1, lambda x, y: ROAD[0] <= x <= ROAD[-1] or 36 <= x <= 40)
+    cells = {(x, y) for x in range(4, 42) for y in range(13, 31)} | front.forecourt() | {(x, y) for x in ROAD for y in range(35, H)}
     apron(m, cells)
     return m
 
@@ -192,41 +158,57 @@ def pipeline(m, a, pts, foot=3, only=None):
         if only and not only(*p) or not (0 <= p[0] < m.w and 0 <= p[1] < m.h):
             continue
         s = {side(p, q) for q in path[max(0, i - 1):i] + path[i + 1:i + 2]}
+        if m.im.crop((p[0] * 16, p[1] * 16, p[0] * 16 + 16, p[1] * 16 + 16)).tobytes() == kit.meta(AP, 0x249).tobytes():
+            m.block(*p, 0x241)                                        # over a kerb there's no layer left for it, so the kerb stops either side
         k = "h" if s <= {"e", "w"} else "v" if s <= {"n", "s"} else "".join(sorted(s))
         if k in "hv" and i % foot == 1 and a is art_depth:
             k += "f"
         put(m, a.pipe(k), p[0] * 16, p[1] * 16, ("pipe", k), solid=["#"])
 
 
+def stand(m, x, y, n, sec="changu_cargo", solid=True):
+    """a loose piece from the cargo terminal: it stands on the same concrete, so only the piece itself comes over. What was painted on that floor
+    (arrows, drains) goes into the airport's steel palette, which has the same yellow"""
+    im = kit.lift(kit.meta(sec, n), [kit.meta(sec, 0x2A7), kit.meta(AP, 0x241)])
+    if not solid:
+        steel = [tuple(c) for c in kit.pair(AP).pal(12)][1:]
+        im = kit.recolour(im, {c[:3]: min(steel, key=lambda q: sum((i - j) ** 2 for i, j in zip(c, q))) for c in im.get_flattened_data() if c[3]})
+    m.im.alpha_composite(im, (x * 16, y * 16))
+    m.count(sec, n)
+    m.solid[y][x] = solid
+
+
 def intact(a=art_depth, people=True):
+    """what you find: a gate, a small forecourt, and one building right across"""
     m = ground(a)
     fences(m)
-    # the stacks first: they stand behind the boiler house
-    for x in (18, 25):
-        put(m, a.stack(), x * 16 + 0, 4 * 16, ("stack",), solid=["  "] * 6)
-    DOORS["boiler"] = shed(m, 18, 8, brick=True)
-    DOORS["filter"] = shed(m, 5, 8)
-    # control block: the airport tower's own base, without the tower
-    control(m)
-    m.solid[13][35] = False
-    # pipes: in from the sea to the first basin, basin to basin, the filters, the boilers
-    pipeline(m, a, [(37, H - 1), (37, 28), (34, 28)])
-    pipeline(m, a, [(39, H - 1), (39, 19), (34, 19)])
-    basin(m, 27, 17, 8, 5, "sea"), basin(m, 27, 25, 8, 6, "sea")
-    basin(m, 6, 17, 10, 5, "fresh"), basin(m, 6, 25, 10, 6, "fresh")
-    vessel(m, 29, 11)
-    pipeline(m, a, [(15, 11), (17, 11)])
-    pipeline(m, a, [(16, 19), (17, 19), (17, 14), (16, 14), (16, 12)], foot=9)
-    for x in range(18, 28):
-        m.block(x, 15, 0x29F, False)
-    m.rows(17, 31, "2DD 2DE 2DF", True), m.rows(17, 30, "2D5 2D6 2D7", None)
-    m.rows(26, 33, "21B 21F", True), m.rows(26, 32, "223 24F", None)
-    m.block(20, 37, 0x003, True)
+    for x in (3, 42):                                                # shut off down the sides, so nobody walks round to the back
+        m.block(x, 30, 0x289, True)
+    front.building(m, a)
+    front.garden(m)
+    for x, y1 in zip(PIPES, (30, 30)):
+        pipeline(m, a, [(x, H - 1), (x, y1)])
+    for x, y in ((38, 31), (40, 31), (41, 30), (41, 31)):            # shut in between the pipes
+        m.solid[y][x] = True
+    DOORS["front"] = front.DOOR
+    for x in range(7, 12):
+        m.block(x, 30, 0x29F, False)
+    for x, y, n in ((15, 31, 0x285), (15, 32, 0x285), (15, 33, 0x286), (40, 30, 0x286), (36, 30, 0x285), (38, 30, 0x286),  (29, 32, 0x25A), (29, 33, 0x25A)):
+        stand(m, x, y, n)
+    for x, y in ((17, 32), (27, 32), (31, 30)):
+        stand(m, x, y, 0x248, solid=False)
+    for x, y, n in ((22, 35, 0x239), (22, 37, 0x239), (22, 40, 0x239)):
+        stand(m, x, y, n, solid=False)
+    m.rows(33, 31, "2DD 2DE 2DF", True), m.rows(33, 30, "2D5 2D6 2D7", True)
+    m.rows(30, 33, "21B", True), m.rows(30, 32, "223", True)
+    for x, y in ((19, 32), (25, 32), (19, 34), (25, 34)):             # lights let into the ground, up to the door
+        m.block(x, y, 0x2D3, True)
+    m.block(19, 37, 0x003, True)
     if people:
-        for n, x, y, f in (("team_aqua/aqua_member_m", 21, 29, "down"), ("team_aqua/aqua_member_f", 24, 29, "down"), ("team_aqua/aqua_member_m", 16, 23, "right"),
-                           ("scientist_1", 36, 15, "down"), ("worker_m", 33, 23, "left"), ("worker_f", 9, 23, "down")):
+        for n, x, y, f in (("team_aqua/aqua_member_m", 21, 31, "down"), ("team_aqua/aqua_member_f", 23, 31, "down"), ("team_aqua/aqua_member_m", 36, 31, "down"),
+                           ("scientist_1", 17, 33, "right"), ("worker_f", 18, 33, "left")):
             m.who(kit.person(n, f), x, y)
-        m.who(kit.person("wally", "up"), 23, 34), m.who(kit.person("brendan/walking", "up"), 22, 34, False)
+        m.who(kit.person("wally", "up"), 23, 35), m.who(kit.person("brendan/walking", "up"), 22, 36, False)
     return m
 
 
@@ -265,7 +247,7 @@ HOLE = 21.5, 14, 15, 9.5                                            # the crater
 
 
 def ruin(a=art_depth, people=True):
-    """the same ground, afterwards. Everything north of the two lower basins is gone"""
+    """the same ground, afterwards. The building is gone: its floor is the yard now, with the two basins that were inside it open to the sky"""
     m = ground(a)
     soot(m, HOLE[0] * 16, HOLE[1] * 16)
     fences(m, broken=range(9, 35))
@@ -284,7 +266,10 @@ def ruin(a=art_depth, people=True):
                     (3, 37, 20), (2, 41, 22), (3, 18, 30), (2, 4, 28), (3, 36, 31)):
         n = 2 if k < 2 else 1
         put(m, a.rubble(k), x * 16, y * 16, ("rubble", k), solid=["#" * n] * n)
-    m.block(20, 37, 0x003, True)
+    front.garden(m, after=True)
+    for s_ in "lr":
+        front.stump(m, s_, a is art_depth)
+    m.block(19, 37, 0x003, True)
     if people:
         m.who(kit.person("wally", "up"), 23, 30), m.who(kit.person("brendan/walking", "up"), 22, 30, False)
         m.who(kit.pokemon("xatu", 0), 25, 30)
@@ -294,8 +279,8 @@ def ruin(a=art_depth, people=True):
 
 
 # the palettes each layout needs on top of General's six. A secondary has room for seven
-PALETTES = {"intact": ["concrete and shed (airport 6)", "truck and crates (airport 7)", "steel, fence, control block (airport 12)", "rails and pressure vessel (Facility 6)",
-                       "brick (new: the shed's slots)", "filtered water (new: General 4's slots)"],
+PALETTES = {"intact": ["concrete (airport 6)", "truck and crates (airport 7)", "steel, glass, fence, warehouse, markings (airport 12)", "brick and fire (new: the shed's slots)", "sacks (cargo 7)",
+                       "drums (cargo 8)"],
             "ruin": ["concrete and shed (airport 6)", "steel, fence (airport 12)", "rails (Facility 6)", "soot (new: the concrete's slots)",
                      "burnt trees (new: General 2's slots)", "burnt rim (new: General 3's slots)", "burnt edge on the yard (new: General 3's slots)"]}
 
@@ -322,19 +307,49 @@ def count(m):
     return {"reused": m.budget()[0], "new": len(new) + cut, "of them soot corners": cut}
 
 
+def palettes():
+    """every 8 x 8 of the front has to come out of two layers, so out of two palettes: General's six and the six the set has room for"""
+    pal = lambda sec, n: frozenset(tuple(c) for c in kit.pair(sec).pal(n)[1:])
+    brick = frozenset([*art.BRICK.values(), *art.BK, *art.FIRE, (41, 49, 90), (255, 255, 255)])
+    have = [pal(AP, n) for n in (0, 1, 2, 3, 4, 5, 6, 7, 12)] + [pal("changu_cargo", 7), pal("changu_cargo", 8), brick]
+    bad = misfits(intact(people=False), have)
+    print("front: brick palette has", len(brick), "colours (room for 15); squares that don't fit two palettes:", bad)
+    to = lambda n, sec, t: frozenset(t.get(c, c) for c in pal(sec, n))
+    have = [pal(AP, n) for n in (0, 1, 2, 3, 4, 5, 6, 12)] + [pal("facility", 6), to(6, AP, TAR), to(2, AP, CHAR), to(2, AP, crater.TURF) | to(3, AP, {}), to(2, AP, crater.TAR) | to(3, AP, {})]
+    worse = misfits(ruin(people=False), have)
+    print("ruin: squares that don't fit two palettes:", worse)
+    return not bad and not worse and len(brick) <= 15
+
+
+def misfits(m, have):
+    bad = {}
+    p = m.render(False).convert("RGB").load()
+    for y in range(0, H * 16, 8):
+        for x in range(0, W * 16, 8):
+            c = {p[x + i, y + j] for i in range(8) for j in range(8)}
+            near = [a for a in have if a & c]
+            if not any(c <= a | b for a in near for b in near):
+                bad.setdefault((x // 16, y // 16), c)
+    return bad
+
+
 def check():
     """everything open can be walked to from the road, and the doors too"""
     ok = True
     for f in (intact, ruin):
         m = f()
         got = m.reach((22, H - 1))
-        yard = {(x, y) for x in range(4, 42) for y in range(14, 35) if not m.solid[y][x]}
-        doors = {"intact": [(x, y) for x, y in DOORS.values()] + [(35, 13)], "ruin": []}[f.__name__]
+        yard = {(x, y) for x in range(4, 42) for y in range(30 if f is intact else 14, 35) if not m.solid[y][x]}
+        doors = {"intact": list(DOORS.values()), "ruin": []}[f.__name__]
         lost = yard - got
         bad = [d for d in doors if d not in got]
         out = [(x, y) for x, y in got if x < 2 or x > 43 or y < 4]
         print("%-7s reachable %d, yard squares cut off %s, doors cut off %s, ways out of the map other than the road %s" % (f.__name__, len(got), sorted(lost), bad, out))
+        if f is intact:
+            print("        squares behind the front wall's line that can be walked to:", [q for q in got if q[1] < 30])
+            ok &= not [q for q in got if q[1] < 30]
         ok &= not lost and not bad and not out
+    ok &= palettes()
     print("PASS" if ok else "FAIL")
 
 
@@ -345,10 +360,18 @@ if __name__ == "__main__":
     ni, nr = count(i), count(r)
     print(ni, nr)
     kit.sheet("04_plant_intact.png", "Desalination Plant: before", [("", i.render())], 2, notes=(
-        "Two sea pipes feed the settling basins on the right. Filtered water (pale) goes to the basins on the left, then to the brick boiler house.",
-        "%d tiles reused, %d new. New: the stacks, the pipes, the brick and pale-water palettes." % (ni["reused"], ni["new"])))
+        "One building right across the map, its roofs running off the top: boilers in brick, the way in, then the sea-water intake. The player can't get round the back.",
+        "%d tiles reused, %d new. New: stacks, pipes, furnace windows and the sign. The walls are the airport's and Tosa Port's." % (ni["reused"], ni["new"])))
     kit.sheet("05_plant_ruined.png", "Desalination Plant: after", [("", r.render())], 2, notes=(
-        "Same map and footprint. The crater is %d x %d squares, two terraces down to the sea, and all of it is General's own cliff blocks: no new tiles, two palettes." % (HOLE[2] * 2, HOLE[3] * 2),
+        "Where the building stood. The two basins were inside it; the ends of its front wall are still up. The crater is %d x %d squares of General's own cliff blocks." % (HOLE[2] * 2, HOLE[3] * 2),
         "%d tiles reused, %d new, in a secondary tileset of its own (room for 512)." % (nr["reused"], nr["new"])))
-    c = (2 * 16, 0, 41 * 16, 24 * 16)
-    kit.sheet("06_plant_first_pass.png", "Outdoor tiles: V1, then V2", [("V1, before", intact(art).render().crop(c)), ("V2, before", i.render().crop(c)), ("V1, after", ruin(art).render().crop(c)), ("V2, after", r.render().crop(c))], 1, 2)
+    c, d = (3 * 16, 23 * 16, 43 * 16, 36 * 16), (3 * 16, 21 * 16, 43 * 16, 34 * 16)
+    kit.sheet("06_plant_first_pass.png", "Outdoor tiles: V1, then V2", [("V1, before", intact(art).render().crop(c)), ("V2, before", i.render().crop(c)), ("V1, after", ruin(art).render().crop(d)), ("V2, after", r.render().crop(d))], 2, 1)
+    import storyboard as sb
+    shots = []
+    for t, y in (("From the road: the gate", 37), ("Through the gate", 34), ("At the door", 32)):
+        m = intact()
+        m.people = [q for q in m.people if not (q[2] == 22 * 16 and q[0] == 36 or q[0] == 35)]
+        m.who(kit.person("brendan/walking", "up"), 22, y, False)
+        shots.append((t, sb.screen(m, 22, y)))
+    kit.sheet("21_plant_arrival.png", "Walking up to it, screen by screen", shots, 2, 3)

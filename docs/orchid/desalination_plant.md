@@ -18,6 +18,9 @@ Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. The
 - **Inka City stays dark.** "All towns come back except for Inka City where the boiler is. Power comes back after the event there is complete." (17 December)
 - **Frea is busy.** "Inka's gym leader will be occupied in cold storage with her pokémon keeping all of the food cold to prevent any food shortages across the region." So her Gym can't be challenged until this event is over. (17 December)
 - **No holding tanks** from `gTileset_ChanguBase` (17 December). They were in the first mockups of the yard, filter hall and valve hall, and have been taken out.
+- **The plant is one large building with very little forecourt.** You see only its front, never its back. The owner likes the idea of the after map, so that stays. (17 December)
+- **The boiler hall is to feel more climactic.** Redesigned the same day.
+- **Courtney is version B**, with the badge and the cape. (17 December)
 
 Everything else below is a suggestion.
 
@@ -89,17 +92,17 @@ Then the Gym Guide is back inside, Frea is at the top of her fourth hall, and th
 
 ### At the plant
 
-Haru is at the gate. He was passing and saw the staff being marched into the control block.
+Haru is at the gate. He was passing and saw the staff being marched inside.
 
 > Haru: {PLAYER}! Torrent have shut everyone in. One of them says the boiler's been running dry since this morning.
 > Haru: If it goes up, it won't stop at the fence. Inka City is over that hill.
 > Haru: I'll get the people out. You find out where the water's going. I'll be right behind you.
 
-1. **The yard.** Three grunts. The boiler house's front door is too hot to touch.
+1. **The forecourt.** Three grunts, two of them either side of the door. The brick wing's own door is too hot to touch, and its furnace windows are glowing. The middle door is the only way in.
 2. **The filter hall.** Three grunts. Frightened staff explain the plant: the sea comes in, goes through the filters, and the clean water goes on to the boiler. Salt water would wreck the boiler, so a trap shuts if any reaches it.
 3. **The valve hall.** Three grunts, and the puzzle. Torrent has turned every valve so the sea runs straight back out of the outfall.
 4. **A clue nobody has to read.** The board in the valve hall says: "BOILER 1: NO WATER. BOILER 2: OUT OF SERVICE." A scientist beside it says: "Number 2? Shut since spring. Funny, the wall's warm."
-5. **The boiler hall.** Haru catches up, says that everybody is out, and heals the player's party. Boiler 1 is cooling. Then one more clue:
+5. **The boiler hall.** Haru catches up, says that everybody is out, and heals the player's party. Boiler 1 is cooling, and Boiler 2 looks just as dead. Then one more clue, besides the embers behind Boiler 2's bars:
 
 > Haru: Number 1's stone cold. So why are Inka's lights still off?
 
@@ -118,16 +121,16 @@ Matt walks out through the outfall.
 > Courtney: You cooled Number 1. Very good.
 > Courtney: Did nobody read you the board?
 
-The camera goes to the board, then to Boiler 2, glowing. The floor starts to shake.
+The camera goes to the board, then to Boiler 2. Its fire door blazes up, and the whole room turns red. The floor starts to shake.
 
 > Courtney: Number 2 has been lit since noon. The valve is welded. The gauge is in my pocket.
 > Courtney: We're too late. All of us.
 
-She goes after Matt. The shaking grows, and the screen starts going white.
+She goes after Matt. Steam bursts from the pipes, bits of the roof come down, the shaking grows, and the screen starts going white.
 
 > Haru: {PLAYER}, hold on to me! Xatu, Teleport!
 
-White. One long rumble. Then the yard fades back in, with the plant gone.
+White. One long rumble. Then the forecourt fades back in, with the building gone.
 
 > Haru: Everyone got out. We counted twice. But the plant...
 > Scientist: With both boilers it would have taken the coast. The hill, Inka City, all of it. You stopped one.
@@ -156,7 +159,7 @@ The player solves the puzzle, and it works. Three things keep it honest:
 
 ### Afterwards in Inka City
 
-The lines are in the table above: the lights are on, but the taps only run for two hours a day, and water comes in on Marlin Co.'s ships. The plant's staff are staying at the Pokémon Centre. The scientist from the yard thanks the player there and hands over a Mystic Water.
+The lines are in the table above: the lights are on, but the taps only run for two hours a day, and water comes in on Marlin Co.'s ships. The plant's staff are staying at the Pokémon Centre. The scientist from the forecourt thanks the player there and hands over a Mystic Water.
 
 ## The maps
 
@@ -169,7 +172,7 @@ The lines are in the table above: the lights are on, but the taps only run for t
 | `DesalinationPlant`, ruined layout | 46 x 42 | New: ruin set | `05` |
 | `DesalinationPlant_FilterHall` | 30 x 20 | New: plant interior set | `07` |
 | `DesalinationPlant_ValveHall` | 37 x 22 | New: plant interior set | `08` to `13` |
-| `DesalinationPlant_BoilerHall` | 24 x 18 | New: plant interior set | `14` |
+| `DesalinationPlant_BoilerHall` | 22 x 27 | New: plant interior set | `14` |
 
 - **The biggest is 4,698 squares** counting the border, against a limit of 10,240.
 - **Inka City:** 30 squares change. The top street runs on to the east edge, and one tree moves down two squares. The cold store's door, at 10,13, becomes a real one. In the dark, one port worker moves and the Gym Guide comes outside.
@@ -184,10 +187,36 @@ The lines are in the table above: the lights are on, but the taps only run for t
 In from Inka City on a short cobbled street, down to the beach, along it past rocks and bathers, then north up the plant's own road. Two big pipes run beside it from the plant into the sea.
 The strip of beach past the pipes can only be reached by Surf, which the player has by now. A good place for an item.
 
+### The plant
+
+One building, 38 squares wide, from one side of the fence to the other. Its roofs run off the top of the map, and the fence meets the walls on both sides, so nobody can walk round and see the back.
+
+- **Left, the boilers:** brick, two striped stacks, and furnace windows that glow.
+- **Middle, the way in:** three floors of glass, the water company's sign, and the only door.
+- **Right, the intake:** a blue warehouse with loading doors. The two pipes from the sea go in through its wall.
+
+In front there are five rows at most: a strip of concrete, lawns with trees and flowers, the gate, then the road, which is now five squares wide so the door sits in the middle of it.
+
+The player's screen shows only about four rows above them, so at the door they see the sign and the glass but not the roofs (`21`). **I'd pan the camera up the front once, when Haru speaks at the gate.** That's what shows how big it is.
+
 ### The ruin
 
-The crater is **30 x 19 squares** and takes all three buildings and the two upper basins. The gate, the road, the pipes, the fence and the lower basins are where they were, so the player knows the place.
+The crater is **30 x 19 squares** and stands exactly where the building did. The gate, the road, the pipes, the fence and the lawns are where they were, so the player knows the place. The concrete is the building's floor. The two basins were inside it, and are now open to the sky. A stump of the front wall still stands at each end, one brick and one white.
 It's built from General's own mountain blocks: the grass-topped cliff for the rim, the rock cliff for two terraces, and the rock shore round the sea at the bottom. **It needs no new tiles**, only two palettes for the burnt rim.
+
+### The boiler hall
+
+The player comes in at the bottom and walks up a paved way between two big basins. The left one is full, because they've just filled it. The right one is dry. Steps lead up to a platform with a giant boiler on each side, and Matt and Courtney between them. The hall is narrow enough that both fire doors are on the screen during the talk.
+
+The same map is shown three ways (`14`):
+
+1. **Walking in:** low, cold light. Both boilers look dead. There's a line of embers behind Boiler 2's bars, for anybody who looks.
+2. **After the battle:** Boiler 2 lights, and it's the only light in the room. Everything else goes red.
+3. **The last seconds:** steam, rubble and shaking, then white.
+
+The light is only a change of palettes, so it costs no tiles and no second map. The steam is Rock Climb's dust cloud in white. The steps, flags, rails, stripes and pumps are the old hideout's. Only the big boiler is new, drawn from the hideout's smaller one (`22`).
+
+If the player loses and comes back, the room is as they first saw it.
 
 ## The puzzle
 
@@ -221,7 +250,7 @@ One way through is drawn turn by turn in `11_valve_hall_steps.png`.
 |---|---|---|
 | Coast road | Fisherman, two Tubers, two Swimmers, Sailor, Hiker, Camper | 32 to 35 |
 | Coast road, plant end | Two Torrent grunts | 34 to 35 |
-| Yard | Three grunts | 35 to 36 |
+| Forecourt | Three grunts | 35 to 36 |
 | Filter hall | Three grunts | 35 to 36 |
 | Valve hall | Three grunts | 36 to 37 |
 | Boiler hall | **Matt:** Golbat 37, Muk (Alolan) 38, Swampert 39 | |
@@ -241,15 +270,15 @@ The game has no Courtney picture, so she starts as the Magma grunt, who has the 
 - **B, colours and a little more:** the badge becomes a wave, and the Magma Admin's cape hangs behind her.
 - **Walking sprite:** colours only. It needs a palette of its own, because no existing one has both the blue and the lavender.
 
-I'd take **B**. It reads as an Admin, and the M is gone.
+**The owner picked B** (17 December).
 
 ## Tiles
 
 | Set | Reused | New | Palettes (room for 7) |
 |---|---|---|---|
-| Plant and coast road | 146 | 57 | 6 |
-| Ruin | 41 | 113 | 7 |
-| Plant interior (three rooms) | 132 | about 142 | 7 at most |
+| Plant and coast road | 156 | 59 | 6 |
+| Ruin | 41 | 137 | 7 |
+| Plant interior (three rooms) | 108 | about 270 | 7 |
 | Cold store (the tileset as it is) | 114 | 0 | 6 |
 
 There is room for 512 in each. The counts are from the drawings, with mirrored tiles merged. Packing may move them a little. General's own tiles aren't counted, because every outdoor map has them.
@@ -258,9 +287,11 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 
 | Piece | From |
 |---|---|
-| Yard, sheds, control block, fence, truck, crates, barriers | Changu Airport |
-| Basin rails, interior walls and floor, boilers, consoles, machines | Facility (the old Aqua Hideout) |
-| Filters, and the vessel in the yard | Facility: the old hideout's domed pressure vessel |
+| Forecourt, the brick wing and the middle of the building, fence, truck, crates, barriers | Changu Airport |
+| The blue and white wing | Tosa Port's cold warehouse |
+| Drums, sacks, drains, painted arrows | Changu Cargo |
+| Basin rails in the ruin, interior walls and floor, boilers, consoles, machines | Facility (the old Aqua Hideout) |
+| Filters | Facility: the old hideout's domed pressure vessel |
 | Cold store | Cold storage |
 | Crater, beach, sea, trees, scorched ground | General |
 
@@ -268,9 +299,9 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 
 **Looked at and not used:** Wind Power Plant (kept for the Power Plant half), New Mauville's generator (orange, and it reads as electricity), Abandoned Ship, the Senoko and Inka Gyms, and Fallarbor's craters (two squares wide).
 
-**New, in two passes:** the round valves, channels, steps and handwheels, the boiler's grille and glass pipes, the outdoor pipes, the striped stacks and the fallen one, and the rubble. V1 and V2 are side by side in `06`, `12` and `13`.
+**New, in two passes:** the round valves, channels, steps and handwheels, the boiler's grille and glass pipes, the big boiler, the outdoor pipes, the striped stacks and the fallen one, the sign, the furnace windows, the two wall stumps and the rubble. V1 and V2 are side by side in `06`, `12`, `13` and `22`.
 
-**Only recoloured:** the brick boiler house (the airport's shed), the filtered water, the glowing boiler, the burnt trees and the crater's rim.
+**Only recoloured:** the brick wing (the airport's shed), the filtered water, Boiler 2 alight, the burnt trees and the crater's rim.
 
 ## What it needs
 
@@ -278,7 +309,7 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 |---|---|
 | Flags | About 14: the plant destroyed, Haru met, Frea met, Boiler 1 fed, the lights seen coming back, five to hide people, four items. `FLAG_UNUSED_0x2A1` onwards are free |
 | Variables | One, for the six valves. 32 marked `// Unused Var` in `vars.h` aren't used anywhere, such as `VAR_ROUTE102_STATE` |
-| Code | The valve board, and a small function that darkens Inka City and its rooms |
+| Code | The valve board, and one small function that pulls a map's palettes towards a colour. It darkens Inka City and lights the boiler hall |
 | Trainer slots | 21. I'd take the first 21 marked `// FREE`, `TRAINER_HUGH` to `TRAINER_DENISE`. None is reserved, and the Power Plant half may want the same ones |
 | Partner | One new entry for Haru |
 | Map group | One new |
@@ -289,7 +320,7 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 1. **Tilesets.** Pack the three sets, and render them back to check them against the mockups.
 2. **The way there.** Inka City's street, the road works, the coast road and its Trainers, the region map.
 3. **Inka City in the dark.** The windows, the shut Gym, the cold store and Frea, what people say, and the lights coming back.
-4. **The plant before.** Yard, filter hall, grunts and staff.
+4. **The plant before.** Forecourt, the camera pan, filter hall, grunts and staff.
 5. **The valve hall.** The puzzle in C, checked against the solver.
 6. **The battle.** Courtney, Haru's new team, Matt, losing and coming back.
 7. **The end.** The shake, the white, Teleport, the ruined layout, and what people say afterwards.
@@ -309,9 +340,8 @@ Phases 2 to 7 can be tested with a debug switch, before the Power Plant half is 
 
 ## Questions for the owner
 
-1. **Courtney:** A (colours only) or B (with the cape and the wave)?
-2. **The twist:** is it all right that the player saves Boiler 1 and a second boiler goes up?
-3. **Matt and Courtney** both get away through the outfall. Should Courtney turn up again later, or is this her only scene?
-4. **The plant afterwards:** a ruin for good, or rebuilt after Tiksi?
-5. **Names:** battles still say "Team Aqua" and "Aqua Admin", which are the class names in `src/battle_main.c`. Should they become "Team Torrent" and "Torrent Admin" everywhere? The storyboard shows the new name.
-6. **The route:** is "Inka Coast Road" right, or should it have a number?
+1. **The twist:** is it all right that the player saves Boiler 1 and a second boiler goes up?
+2. **Matt and Courtney** both get away through the outfall. Should Courtney turn up again later, or is this her only scene?
+3. **The plant afterwards:** a ruin for good, or rebuilt after Tiksi?
+4. **Names:** battles still say "Team Aqua" and "Aqua Admin", which are the class names in `src/battle_main.c`. Should they become "Team Torrent" and "Torrent Admin" everywhere? The storyboard shows the new name.
+5. **The route:** is "Inka Coast Road" right, or should it have a number?

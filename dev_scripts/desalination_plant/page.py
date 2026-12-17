@@ -40,11 +40,13 @@ SECTIONS = [
      [("18", "Inka City at night, lit and dark, and by day", "The same map with no new tiles. Only the window colours change."),
       ("19", "The cold store", "The cold store behind the door that has never opened. Every tile is already in the game."),
       ("20", "Inka City in four screens", "The shut Gym, Frea, and the lights coming back.")]),
-    ("plant", "The plant, before and after", """<p>The two maps share a footprint. The gate, road, pipes, fence and lower basins stay where they were. The crater takes everything else.</p>
-<p><b>The crater is now 30 x 19 squares and uses no new tiles.</b> It's the game's own mountain cliffs, two terraces down to the sea. Only two palettes are new, for the burnt rim.</p>""",
-     [("04", "The plant before", "Before. Two sea pipes feed the basins on the right; filtered water is pale."),
+    ("plant", "The plant, before and after", """<p><b>The plant is now one huge building with a small forecourt.</b> It fills the map from fence to fence and its roofs run off the top, so you only ever see the front. Boilers are on the left, the way in is in the middle, and the sea water goes in on the right.</p>
+<p>The after map keeps its crater, 30 x 19 squares of the game's own cliffs, now exactly where the building stood. The two basins were inside it, and a stump of the front wall is left at each end.</p>
+<p>The player's screen never reaches the roofs, so I'd pan the camera up the front once, when Haru speaks at the gate.</p>""",
+     [("04", "The plant before", "Before. There is one door in, and no way round the sides."),
+      ("21", "Walking up to the plant in three screens", "What the player sees on the way in, at the game's own screen size."),
       ("05", "The plant after", "After."),
-      ("06", "Outdoor tiles in two passes", "The outdoor tiles I drew, first pass and second: stacks, pipes and rubble.")]),
+      ("06", "Outdoor tiles in two passes", "The outdoor tiles I drew, first pass and second: stacks, pipes, sign, furnace windows, wall stumps and rubble.")]),
     ("inside", "Filter hall and valve hall", """<p>The puzzle is six valves. Turning one bends the water the other way. Torrent has sent the sea straight out of the outfall. It has to go <b>through the filters first, then to Boiler 1</b>, because salt water would wreck the boiler.</p>
 <p>Channels with water in them can't be crossed. Dry ones can, at the yellow and black steps. So every turn opens one way and shuts another.</p>
 <dl><div><dt>8</dt><dd>turns at the fewest</dd></div><div><dt>562</dt><dd>states a player can reach, all checked</dd></div><div><dt>0</dt><dd>states with no way to finish or leave</dd></div></dl>""",
@@ -57,16 +59,17 @@ SECTIONS = [
       ("13", "New indoor tiles close up", "The new pieces close up.")]),
     ("end", "The battle and the explosion", """<p>You and Haru fight Matt and Courtney. You solved the puzzle, and it did work: Boiler 1 is cold. But the board in the valve hall said <b>"Boiler 2: out of service"</b>, and Torrent lit that one too.</p>
 <p>There's one more clue: Boiler 1 is cold, and Inka's lights are still off.</p>
-<p>So the player's work still counts. One boiler goes up instead of two, everybody gets out, and Inka City is still standing. Matt leaves through the outfall the player has just drained for him.</p>""",
-     [("14", "Boiler hall", "The boiler hall. Boiler 2, on the right, is the same boiler in a second palette."),
+<p>So the player's work still counts. One boiler goes up instead of two, everybody gets out, and Inka City is still standing. Matt leaves through the outfall the player has just drained for him.</p>
+<p><b>The boiler hall has been rebuilt for this.</b> You walk up between a full basin and a dry one, then climb to a platform with a giant boiler on each side. It's quiet and cold until the battle ends. Then Boiler 2 blazes up and the whole room turns red.</p>""",
+     [("14", "The boiler hall in three states", "The same map three times: walking in, after the battle, and the last few seconds. Only the light, steam and rubble change."),
+      ("22", "The new boiler in two passes", "The big boiler is the one new piece, drawn from the hideout's smaller one. The fire lights by palette alone."),
       ("17", "The ending in nine screens", "The ending, screen by screen.")]),
-    ("courtney", "Courtney", """<p>The game has no picture of Courtney, so this starts from the Magma grunt, who has the same hood. <b>I'd take B:</b> it reads as an Admin, and the Magma badge is gone.</p>""",
+    ("courtney", "Courtney", """<p>The game has no picture of Courtney, so this starts from the Magma grunt, who has the same hood. <b>You picked B</b>, with the wave badge and the cape, so that's the one in the battle screen now.</p>""",
      [("15", "Courtney's battle picture", "The battle picture, before and after, beside Matt's."),
       ("16", "Courtney's walking sprite", "The walking sprite, before and after.")]),
 ]
 
 QUESTIONS = [
-    ("Courtney: A or B?", "A changes colours only. B also swaps the badge for a wave and adds a cape."),
     ("Is the second boiler all right?", "The player saves Boiler 1, and Boiler 2 goes up."),
     ("Does Courtney come back later?", "Both of them get away. Matt has to, for Tiksi."),
     ("Is the ruin for good?", "It could stay a crater, or be rebuilt after Tiksi."),
@@ -103,17 +106,17 @@ ul{max-width:66ch;padding-left:20px}ul li{margin:8px 0}
 @media(max-width:820px){header>div,ol{grid-template-columns:minmax(0,1fr)}}"""
 
 out = ['<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desalination Plant mockups</title>',
-       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. The reader drags a before and after slider, enlarges the pictures and answers six questions. Pixel maps on white with a deep sea-blue header.">',
+       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. The reader drags a before and after slider, enlarges the pictures and answers five questions. Pixel maps on white with a deep sea-blue header.">',
        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Pixelify+Sans:wght@600&display=swap"><style>', CSS, '</style></head><body>',
        '<header class="band"><div><div><h1>The Desalination Plant</h1><p>Torrent\'s second attack after Badge 5. The player and Haru get the water back to the boiler, beat Matt and Courtney, and still lose the plant.</p>'
-       '<p>This is a plan with mockups, painted from the game\'s real tiles. Nothing is in the game yet. There are <a style="color:#fff" href="#questions">six questions for you</a> at the end.</p></div>'
+       '<p>This is a plan with mockups, painted from the game\'s real tiles. Nothing is in the game yet. There are <a style="color:#fff" href="#questions">five questions for you</a> at the end.</p></div>'
        '<div><div class="ba" id="ba"><img src="%s" alt="The plant before the explosion"><img src="%s" alt="The same place afterwards: a crater with the sea in it"><i></i></div>'
        '<label class="slide" for="cut">Before<input id="cut" type="range" min="0" max="100" value="50" aria-label="Slide between before and after">After</label></div></div></header>' % (plain("04"), plain("05")),
        "<nav>" + "".join('<a href="#%s">%s</a>' % s[:2] for s in SECTIONS) + '<a href="#build">Building it</a><a href="#questions">Questions</a></nav>']
 for i, (k, t, text, pics) in enumerate(SECTIONS):
     out.append('<section class="band%s" id="%s"><div><h2>%s</h2>%s<div class="pics">%s</div></div></section>' % (" sand" if i % 2 else "", k, t, text, "".join(fig(*p) for p in pics)))
 out.append('''<section class="band sand" id="build"><div><h2>Building it</h2><ul>
-<li><b>Tiles:</b> three new tilesets. Plant and road: 146 reused, 57 new. Ruin: 41 reused, 113 new. Interiors: 132 reused, about 142 new. Each has room for 512. The cold store and the blackout need none.</li>
+<li><b>Tiles:</b> three new tilesets. Plant and road: 156 reused, 59 new. Ruin: 41 reused, 137 new. Interiors: 108 reused, about 270 new. Each has room for 512. The cold store and the blackout need none.</li>
 <li><b>Levels:</b> Torrent grunts 34 to 37, Courtney 37 to 38, Matt 37 to 39, Haru 37 to 38. Mo has 33 to 35 and Marina 38 to 40.</li>
 <li><b>Teams:</b> Matt has Golbat, Alolan Muk and Swampert. Courtney has Houndoom, Weezing and Camerupt. Haru has Xatu, Torpesquid and Fraxure.</li>
 <li><b>It needs</b> 21 free Trainer slots, about 14 flags, one variable, one new map group and a new partner entry for Haru.</li>

@@ -27,7 +27,7 @@ _pairs = {}
 
 def pair(sec):
     if sec not in _pairs:
-        _pairs[sec] = tsio.Pair("primary/general", "secondary/" + sec)
+        _pairs[sec] = tsio.Pair("primary/building" if sec in ("changu_cargo", "cold_storage") else "primary/general", "secondary/" + sec)
     return _pairs[sec]
 
 

@@ -214,3 +214,45 @@ def fallen():
         rect(a, x, 8, x, 25, K1["d"] if x // 16 % 2 else K1["w"])
         a.put(x, 8, K1["n"]), a.put(x, 25, K1["n"])
     return a.image()
+
+
+# the big front's two new pieces. Plaque: the tower's palette (airport 12). Furnace window: brick, with its three spare slots
+NV, B1, B2, B3, WH, PL, GY = (40, 48, 88), (64, 112, 160), (104, 160, 208), (152, 200, 232), (248, 248, 248), (216, 224, 232), (136, 144, 168)
+BK = [(230, 222, 205), (222, 156, 123), (189, 115, 90), (131, 74, 74), (106, 57, 65), (82, 49, 65)]
+FIRE = [(248, 208, 88), (238, 130, 40), (205, 74, 24)]
+
+
+def plaque():
+    """the water company's sign over the door, 3 x 1: a drop between two waves"""
+    a = Art(48, 16)
+    rect(a, 1, 1, 46, 14, B1)
+    for x in range(4, 44):
+        if not 18 <= x <= 29:
+            a.put(x, 8 + (x // 3 % 2), WH)
+    rect(a, 21, 5, 26, 11, WH)
+    return a.image()
+
+
+def furnace():
+    a = Art(16, 16)
+    rect(a, 2, 3, 13, 14, BK[5]), rect(a, 3, 4, 12, 13, FIRE[1])
+    for x in (6, 9):
+        rect(a, x, 4, x, 13, BK[5])
+    return a.image()
+
+
+# ------------------------------------------------------------------ the boiler hall's set piece
+# fire has three slots of its own in the boiler's palette, so lighting it is a palette change: cold, banked (a line of embers), lit
+EMBER = {"cold": [(49, 49, 74)] * 3, "banked": [(49, 49, 74), (49, 49, 74), (148, 57, 24)], "lit": [(205, 49, 24), (246, 131, 24), (255, 230, 123)]}
+
+
+def big_boiler(fire="cold"):
+    """one and a half times the hideout's boiler, 6 x 9: a drum lying away from you with its fire door facing you"""
+    a, f = Art(96, 144), EMBER[fire]
+    rect(a, 2, 40, 93, 135, G1)
+    rect(a, 12, 12, 83, 120, D), rect(a, 13, 13, 82, 119, P)
+    rect(a, 20, 66, 75, 119, G2)
+    rect(a, 30, 84, 65, 110, f[1])
+    for x in range(36, 65, 6):
+        rect(a, x, 84, x + 1, 110, D)
+    return a.image()

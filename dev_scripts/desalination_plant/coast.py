@@ -9,7 +9,7 @@ import kit
 W, H = 72, 40
 AP = "changu_airport"
 OFF = 24                                                            # the plant's left edge, in this map's squares
-ROAD = range(OFF + 21, OFF + 25)
+ROAD = range(OFF + 20, OFF + 25)
 IN = (14, 15)                                                       # Inka's last street, rows 14 and 15: the maps join with no offset
 PIPES = [(x + OFF, 37) for x in (37, 39)]
 
@@ -89,7 +89,7 @@ def coast(a=art_depth, people=True, ruined=False):
     lay(m, world())
     road = set(ROAD)
     # the wood: everything north of the beach but the street out of Inka, a clearing and the road
-    ex.wood(m, 0, 0, W - 1, 11, lambda x, y: x in (ROAD[0] - 1, ROAD[0] + 1, ROAD[0] + 3) or x >= OFF + 36 and x <= OFF + 41)
+    ex.wood(m, 0, 0, W - 1, 11, lambda x, y: x in (ROAD[0], ROAD[0] + 2, ROAD[0] + 4) or x >= OFF + 36 and x <= OFF + 41)
     ex.wood(m, 18, 12, 43, 19, lambda x, y: x in (18, 19) and y < 14 or x in (28, 30, 32) and 14 <= y or x in (22,) and y >= 18)
     ex.wood(m, 52, 12, 59, 19)
     ex.wood(m, 68, 12, W - 1, H - 1)
@@ -103,7 +103,7 @@ def coast(a=art_depth, people=True, ruined=False):
     cells = {(x, y) for x in ROAD for y in range(0, 22)}
     ex.apron(m, cells)
     for x in ROAD:
-        m.block(x, 21, (0x248, 0x249, 0x249, 0x24A)[x - ROAD[0]], False)
+        m.block(x, 21, 0x248 if x == ROAD[0] else 0x24A if x == ROAD[-1] else 0x249, False)
     # tall grass
     for x0, y0, x1, y1 in ((28, 15, 33, 19), (12, 10, 16, 12), (54, 20, 59, 22), (40, 20, 43, 21)):
         for y in range(y0, y1 + 1):
