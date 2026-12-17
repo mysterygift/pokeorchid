@@ -6,7 +6,7 @@ OneIsland_Harbor_EventScript_Sailor::
 	faceplayer
 	message SeviiFerry_Text_WhereTo
 	waitmessage
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, SeviiFerry_Text_TwoIsland, SeviiFerry_Text_ThreeIsland, SeviiFerry_Text_FourIsland, SeviiFerry_Text_FiveIsland, SeviiFerry_Text_SixIsland, SeviiFerry_Text_SevenIsland, OneIsland_Harbor_Text_OtherVoyages, SeviiFerry_Text_Stay_Option
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, SeviiFerry_Text_TwoIsland, SeviiFerry_Text_ThreeIsland, SeviiFerry_Text_FourIsland, SeviiFerry_Text_FiveIsland, SeviiFerry_Text_SixIsland, SeviiFerry_Text_SevenIsland, OneIsland_Harbor_Text_OtherVoyages, SeviiFerry_Text_Stay_Option
 	switch VAR_RESULT
 	case 0, OneIsland_Harbor_EventScript_ToTwoIsland
 	case 1, OneIsland_Harbor_EventScript_ToThreeIsland
@@ -20,8 +20,7 @@ OneIsland_Harbor_EventScript_Sailor::
 	end
 
 OneIsland_Harbor_EventScript_OtherVoyages::
-	release
-	goto Voyage_EventScript_Sailor
+	goto Voyage_EventScript_SailorMenu
 
 OneIsland_Harbor_Text_OtherVoyages:
 	.string "Wavebreak & beyond$"

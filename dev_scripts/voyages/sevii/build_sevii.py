@@ -723,7 +723,7 @@ def harbours(maps, scripts):
         dests.sort(key=lambda h: (CLUSTER[h] != CLUSTER[folder], order.index(h)))
         texts = ", ".join("SeviiFerry_Text_%s" % h.replace("_Harbor", "") for h in dests) + ", SeviiFerry_Text_Stay_Option"
         L = ["%s_EventScript_Sailor::" % folder, "\tlock", "\tfaceplayer", "\tmessage SeviiFerry_Text_WhereTo",
-             "\twaitmessage", "\tdynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, %s" % texts,
+             "\twaitmessage", "\tdynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, %s" % texts,
              "\tswitch VAR_RESULT"]
         L += ["\tcase %d, %s_EventScript_To%s" % (i, folder, h.replace("_Harbor", "")) for i, h in enumerate(dests)]
         L += ["\tmsgbox SeviiFerry_Text_Stay, MSGBOX_DEFAULT", "\trelease", "\tend", ""]
@@ -977,10 +977,10 @@ def common_scripts():
          "SeviiFerry_EventScript_Board::", "\tmsgbox SeviiFerry_Text_AllAboard, MSGBOX_DEFAULT", "\tclosemessage",
          "\tapplymovement VAR_0x8005, Common_Movement_WalkInPlaceFasterDown", "\twaitmovement 0", "\tdelay 20",
          "\tremoveobject VAR_0x8005", "\tcall Common_EventScript_FerryDepartIsland", "\treturn", "",
-         "SeviiFerry_Text_WhereTo:", '\t.string "Ahoy! Mr. Briney\'s boat runs between\\n"',
-         '\t.string "all seven islands. Where to?$"', "",
-         "SeviiFerry_Text_AllAboard:", '\t.string "All aboard! Hold on to your hat!$"', "",
-         "SeviiFerry_Text_Stay:", '\t.string "Right you are. Come back any time!$"', ""]
+         "SeviiFerry_Text_WhereTo:", '\t.string "The old boat\'s ready when you are.\\n"',
+         '\t.string "Which island will it be?$"', "",
+         "SeviiFerry_Text_AllAboard:", '\t.string "Hop in and hold on tight.\\n"', '\t.string "It\'s calm water all the way.$"', "",
+         "SeviiFerry_Text_Stay:", '\t.string "Fair winds, then. I\'ll be here.$"', ""]
     for h in harb:
         L += ["SeviiFerry_Text_%s:" % h.replace("_Harbor", ""), '\t.string "%s$"' % HARBOUR_NAME[h].upper(), ""]
     L += ["SeviiFerry_Text_Stay_Option:", '\t.string "STAY HERE$"', ""]
