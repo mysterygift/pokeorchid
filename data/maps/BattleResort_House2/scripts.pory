@@ -1,0 +1,10 @@
+// A holiday house on the first terrace
+mapscripts BattleResort_House2_MapScripts {}
+
+script BattleResort_House2_EventScript_Mother {
+    msgbox(format("Next door's been shut since we got here. I'd pay good money for a decent chair."), MSGBOX_NPC)
+}
+
+script BattleResort_House2_EventScript_Girl {
+    msgbox(format("I want to see a Contest! Mama says there isn't anywhere to have one."), MSGBOX_NPC)
+}

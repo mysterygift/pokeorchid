@@ -1,0 +1,117 @@
+// The Ribbon Syndicate's water garden, for members (docs/orchid/battle_resort.md). One treatment a day, and the two ribbons that can't be bought
+mapscripts BattleResort_SyndicateSpa_MapScripts {}
+
+script BattleResort_SyndicateSpa_EventScript_Attendant {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_SYNDICATE_SPA)) {
+        msgbox(format("One treatment a day, I'm afraid. Any more and they go wrinkly. See you tomorrow!"))
+        release
+        end
+    }
+    showmoneybox(0, 0)
+    msgbox(format("Would one of your Pokémon like a treatment? Hot towels, sea salt and a good long scrub. They love you for it.\pIt's ¥8,000."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        goto(BattleResort_SyndicateSpa_EventScript_AttendantBye)
+    }
+    checkmoney(SYNDICATE_PRICE_TREATMENT)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Oh, I'm sorry. The salt's imported."))
+        goto(BattleResort_SyndicateSpa_EventScript_AttendantBye)
+    }
+    msgbox(format("Who's having it?"))
+    hidemoneybox
+    call(BattleResort_Syndicate_EventScript_ChooseMon)
+    if (var(VAR_RESULT) == FALSE) {
+        goto(BattleResort_SyndicateSpa_EventScript_AttendantBye)
+    }
+    if (var(VAR_0x8007) >= MAX_FRIENDSHIP) {
+        msgbox(format("{STR_VAR_1} couldn't be any fonder of you. Keep your money!"))
+        goto(BattleResort_SyndicateSpa_EventScript_AttendantBye)
+    }
+    removemoney(SYNDICATE_PRICE_TREATMENT)
+    setflag(FLAG_DAILY_SYNDICATE_SPA)
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(Syndicate_Treat)
+    playfanfare(MUS_HEAL)
+    waitfanfare
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("There! {STR_VAR_1} is glowing, and it can't stop looking at you."))
+    release
+    end
+}
+
+script BattleResort_SyndicateSpa_EventScript_AttendantBye {
+    hidemoneybox
+    msgbox(format("Do enjoy the garden."))
+    release
+    end
+}
+
+script BattleResort_SyndicateSpa_EventScript_Footprint {
+    lock
+    faceplayer
+    msgbox(format("I only ever look at footprints. If a Pokémon truly loves somebody, its prints walk right beside theirs.\pWould you like me to look at one of yours?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        release
+        end
+    }
+    call(BattleResort_Syndicate_EventScript_ChooseMon)
+    if (var(VAR_RESULT) == FALSE) {
+        release
+        end
+    }
+    setvar(VAR_0x8005, SYNDICATE_RIBBON_FOOTPRINT)
+    callnative(Syndicate_HasRibbon)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("{STR_VAR_1} has its Footprint Ribbon, and those prints are still as close as ever."))
+        release
+        end
+    }
+    if (var(VAR_0x8007) < MAX_FRIENDSHIP) {
+        msgbox(format("{STR_VAR_1}'s prints wander off a little, just there. Give it time. And towels."))
+        release
+        end
+    }
+    msgbox(format("Oh, look! Side by side, the whole way. {STR_VAR_1} has to have this."))
+    call(BattleResort_Syndicate_EventScript_PinOn)
+    release
+    end
+}
+
+script BattleResort_SyndicateSpa_EventScript_Chair {
+    lock
+    faceplayer
+    msgbox(format("{PLAYER}, our favourite neighbour! None of this would be here without your party.\pOur own ribbon is for a Pokémon who has ten already. Is there one you'd like me to see?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then come and look at the water."))
+        release
+        end
+    }
+    call(BattleResort_Syndicate_EventScript_ChooseMon)
+    if (var(VAR_RESULT) == FALSE) {
+        release
+        end
+    }
+    setvar(VAR_0x8005, SYNDICATE_RIBBON_SYNDICATE)
+    callnative(Syndicate_HasRibbon)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("{STR_VAR_1} is one of us for life. It may have the good chair."))
+        release
+        end
+    }
+    if (var(VAR_0x8006) < SYNDICATE_RIBBONS_FOR_TOP) {
+        msgbox(format("{STR_VAR_1}'s ribbons: {STR_VAR_3}\pA very promising start! We begin at ten."))
+        release
+        end
+    }
+    msgbox(format("Ten ribbons! Stand up straight, {STR_VAR_1}. This is the only one that matters."))
+    call(BattleResort_Syndicate_EventScript_PinOn)
+    release
+    end
+}
+
+script BattleResort_SyndicateSpa_EventScript_Azumarill {
+    msgbox(format("It's far too comfortable to look up."), MSGBOX_SIGN)
+}

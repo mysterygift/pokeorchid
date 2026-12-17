@@ -244,7 +244,7 @@ void TrySetCurSecretBaseIndex(void)
     u16 i;
 
     gSpecialVar_Result = FALSE;
-    for (i = 0; i < SECRET_BASES_COUNT; i++)
+    for (i = 0; i < SECRET_BASES_SHARED; i++)
     {
         if (sCurSecretBaseId == gSaveBlock1Ptr->secretBases[i].secretBaseId)
         {
@@ -387,7 +387,7 @@ void SetOccupiedSecretBaseEntranceMetatiles(struct MapEvents const *events)
     {
         if (events->bgEvents[bgId].kind == BG_EVENT_SECRET_BASE)
         {
-            for (j = 0; j < SECRET_BASES_COUNT; j++)
+            for (j = 0; j < SECRET_BASES_SHARED; j++)
             {
                 if (gSaveBlock1Ptr->secretBases[j].secretBaseId == events->bgEvents[bgId].bgUnion.secretBaseId)
                 {
@@ -513,7 +513,7 @@ bool8 CurMapIsSecretBase(void)
      && (u8)gSaveBlock1Ptr->location.mapNum <= MAP_NUM(MAP_SECRET_BASE_SHRUB4))
         return TRUE;
     else
-        return CurMapIsCottage();   // Orchid: the cottage on the Pinestamp allotments
+        return CurMapIsFurnished(); // Orchid: the cottage on the Pinestamp allotments, and Villa de Pula
 }
 
 void InitSecretBaseAppearance(bool8 hidePC)
@@ -523,7 +523,7 @@ void InitSecretBaseAppearance(bool8 hidePC)
     u8 *decorations;
     u8 *decorPos;
 
-    if (CurMapIsCottage())
+    if (CurMapIsFurnished())
     {
         Cottage_SetUpRoom();
     }
@@ -574,8 +574,10 @@ void InitSecretBaseDecorationSprites(void)
     else
     {
         u16 secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
-        decorations = gSaveBlock1Ptr->secretBases[secretBaseIdx].decorations;
-        decorationPositions = gSaveBlock1Ptr->secretBases[secretBaseIdx].decorationPositions;
+        struct SecretBase *base = CurMapIsFurnished() ? Cottage_GetBase() : &gSaveBlock1Ptr->secretBases[secretBaseIdx];
+
+        decorations = base->decorations;
+        decorationPositions = base->decorationPositions;
         numDecorations = DECOR_MAX_SECRET_BASE;
     }
 
@@ -872,7 +874,7 @@ static u8 GetNumRegisteredSecretBases(void)
 {
     s16 i;
     u8 count = 0;
-    for (i = 1; i < SECRET_BASES_COUNT; i++)
+    for (i = 1; i < SECRET_BASES_SHARED; i++)
     {
         if (IsSecretBaseRegistered(i) == TRUE)
             count++;
@@ -947,7 +949,7 @@ static void BuildRegistryMenuItems(u8 taskId)
 
     data = gTasks[taskId].data;
     count = 0;
-    for (i = 1; i < SECRET_BASES_COUNT; i++)
+    for (i = 1; i < SECRET_BASES_SHARED; i++)
     {
         if (IsSecretBaseRegistered(i))
         {
@@ -1184,7 +1186,7 @@ void GetSecretBaseOwnerAndState(void)
     secretBaseIdx = VarGet(VAR_CURRENT_SECRET_BASE);
     if (!FlagGet(FLAG_DAILY_SECRET_BASE))
     {
-        for (i = 0; i < SECRET_BASES_COUNT; i++)
+        for (i = 0; i < SECRET_BASES_SHARED; i++)
             gSaveBlock1Ptr->secretBases[i].battledOwnerToday = FALSE;
 
         FlagSet(FLAG_DAILY_SECRET_BASE);
@@ -1400,7 +1402,7 @@ static bool8 SecretBasesBelongToSamePlayer(struct SecretBase *secretBase1, struc
 static s16 GetSecretBaseIndexFromId(u8 secretBaseId)
 {
     s16 i;
-    for (i = 0; i < SECRET_BASES_COUNT; i++)
+    for (i = 0; i < SECRET_BASES_SHARED; i++)
     {
         if (gSaveBlock1Ptr->secretBases[i].secretBaseId == secretBaseId)
             return i;
@@ -1412,7 +1414,7 @@ static s16 GetSecretBaseIndexFromId(u8 secretBaseId)
 static u8 FindAvailableSecretBaseIndex(void)
 {
     s16 i;
-    for (i = 1; i < SECRET_BASES_COUNT; i++)
+    for (i = 1; i < SECRET_BASES_SHARED; i++)
     {
         if (gSaveBlock1Ptr->secretBases[i].secretBaseId == 0)
             return i;
@@ -1424,7 +1426,7 @@ static u8 FindAvailableSecretBaseIndex(void)
 static u8 FindUnregisteredSecretBaseIndex(void)
 {
     s16 i;
-    for (i = 1; i < SECRET_BASES_COUNT; i++)
+    for (i = 1; i < SECRET_BASES_SHARED; i++)
     {
         if (gSaveBlock1Ptr->secretBases[i].registryStatus == UNREGISTERED && gSaveBlock1Ptr->secretBases[i].toRegister == FALSE)
             return i;
@@ -1494,9 +1496,9 @@ static void SortSecretBasesByRegistryStatus(void)
     struct SecretBase *secretBases;
 
     secretBases = gSaveBlock1Ptr->secretBases;
-    for (i = 1; i < SECRET_BASES_COUNT - 1; i++)
+    for (i = 1; i < SECRET_BASES_SHARED - 1; i++)
     {
-        for (j = i + 1; j < SECRET_BASES_COUNT; j++)
+        for (j = i + 1; j < SECRET_BASES_SHARED; j++)
         {
             if ((secretBases[i].registryStatus == UNREGISTERED && secretBases[j].registryStatus == REGISTERED)
              || (secretBases[i].registryStatus == NEW && secretBases[j].registryStatus != NEW))
@@ -1513,7 +1515,7 @@ static void SortSecretBasesByRegistryStatus(void)
 static void TrySaveFriendsSecretBases(struct SecretBaseRecordMixer *mixer, u8 registryStatus)
 {
     u16 i;
-    for (i = 1; i < SECRET_BASES_COUNT; i++)
+    for (i = 1; i < SECRET_BASES_SHARED; i++)
     {
         if (mixer->secretBases[i].registryStatus == registryStatus)
             TrySaveFriendsSecretBase(&mixer->secretBases[i], mixer->version, mixer->language);
@@ -1555,7 +1557,7 @@ static void DeleteFirstOldBaseFromPlayerInRecordMixingFriendsRecords(struct Secr
     u8 i;
     u8 sbFlags = 0;
 
-    for (i = 0; i < SECRET_BASES_COUNT; i++)
+    for (i = 0; i < SECRET_BASES_SHARED; i++)
     {
         if (!(sbFlags & DELETED_BASE_A))
         {
@@ -1600,7 +1602,7 @@ static bool8 ClearDuplicateOwnedSecretBase(struct SecretBase *secretBase, struct
 {
     u8 i;
 
-    for (i = 0; i < SECRET_BASES_COUNT; i++)
+    for (i = 0; i < SECRET_BASES_SHARED; i++)
     {
         if (secretBases[i].secretBaseId != 0)
         {
@@ -1632,7 +1634,7 @@ static void ClearDuplicateOwnedSecretBases(struct SecretBase *playersBases, stru
 {
     u8 i;
 
-    for (i = 1; i < SECRET_BASES_COUNT; i++)
+    for (i = 1; i < SECRET_BASES_SHARED; i++)
     {
         if (playersBases[i].secretBaseId)
         {
@@ -1651,7 +1653,7 @@ static void ClearDuplicateOwnedSecretBases(struct SecretBase *playersBases, stru
             }
         }
     }
-    for (i = 0; i < SECRET_BASES_COUNT; i++)
+    for (i = 0; i < SECRET_BASES_SHARED; i++)
     {
         if (friendsBasesA[i].secretBaseId)
         {
@@ -1662,7 +1664,7 @@ static void ClearDuplicateOwnedSecretBases(struct SecretBase *playersBases, stru
             }
         }
     }
-    for (i = 0; i < SECRET_BASES_COUNT; i++)
+    for (i = 0; i < SECRET_BASES_SHARED; i++)
     {
         if (friendsBasesB[i].secretBaseId)
         {
@@ -1689,7 +1691,7 @@ static void TrySaveRegisteredDuplicates(struct SecretBaseRecordMixer *mixers)
 {
     u16 i;
 
-    for (i = 0; i < SECRET_BASES_COUNT; i++)
+    for (i = 0; i < SECRET_BASES_SHARED; i++)
     {
         TrySaveRegisteredDuplicate(&mixers[0].secretBases[i], mixers[0].version, mixers[0].language);
         TrySaveRegisteredDuplicate(&mixers[1].secretBases[i], mixers[1].version, mixers[1].language);
@@ -1771,7 +1773,7 @@ void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx)
 
         SaveRecordMixBases(mixers);
 
-        for (i = 1; i < SECRET_BASES_COUNT; i++)
+        for (i = 1; i < SECRET_BASES_SHARED; i++)
         {
             // In the process of deleting duplicate bases, if a base the player has registered is deleted it is
             // flagged with the temporary toRegister flag, so it can be re-registered after it has been newly saved
@@ -1783,7 +1785,7 @@ void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx)
         }
 
         SortSecretBasesByRegistryStatus();
-        for (i = 1; i < SECRET_BASES_COUNT; i++)
+        for (i = 1; i < SECRET_BASES_SHARED; i++)
         {
             // Unmark "new" bases, they've been saved now and are no longer important
             if (gSaveBlock1Ptr->secretBases[i].registryStatus == NEW)
@@ -1801,7 +1803,7 @@ void ReceiveSecretBasesData(void *secretBases, size_t recordSize, u8 linkIdx)
 void ClearJapaneseSecretBases(struct SecretBase *bases)
 {
     u32 i;
-    for (i = 0; i < SECRET_BASES_COUNT; i++)
+    for (i = 0; i < SECRET_BASES_SHARED; i++)
     {
         if (bases[i].language == LANGUAGE_JAPANESE)
             ClearSecretBase(&bases[i]);

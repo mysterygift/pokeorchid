@@ -2269,6 +2269,28 @@
       "habitat": "EAST"
     },
     {
+      "key": "MAPSEC_BATTLE_RESORT",
+      "id": "MAPSEC_BATTLE_RESORT",
+      "originalId": null,
+      "name": "Battle Resort",
+      "origName": "",
+      "kind": "town",
+      "notes": "A sleepy resort on an islet of its own, with a villa that keeps itself to itself.",
+      "kanto": false,
+      "habitat": "EAST"
+    },
+    {
+      "key": "MAPSEC_RESORT_BOARDWALK",
+      "id": "MAPSEC_RESORT_BOARDWALK",
+      "originalId": null,
+      "name": "Resort Boardwalk",
+      "origName": "",
+      "kind": "route",
+      "notes": "From Corral City's beach to Battle Resort.",
+      "kanto": false,
+      "habitat": "EAST"
+    },
+    {
       "key": "MAPSEC_RAILWAY_TUNNELS",
       "id": "MAPSEC_RAILWAY_TUNNELS",
       "originalId": "MAPSEC_RAILWAY_TUNNELS",
@@ -2723,7 +2745,7 @@
       null,
       null,
       null,
-      null
+      "MAPSEC_BATTLE_RESORT"
     ],
     [
       null,
@@ -2753,7 +2775,7 @@
       null,
       null,
       null,
-      null
+      "MAPSEC_RESORT_BOARDWALK"
     ],
     [
       null,
@@ -2841,7 +2863,7 @@
     "BattleFrontier_BattleTowerMultiBattleRoom": "MAPSEC_BATTLE_FRONTIER",
     "BattleFrontier_BattleTowerMultiCorridor": "MAPSEC_BATTLE_FRONTIER",
     "BattleFrontier_BattleTowerMultiPartnerRoom": "MAPSEC_BATTLE_FRONTIER",
-    "BattleFrontier_ExchangeServiceCorner": "MAPSEC_BATTLE_FRONTIER",
+    "BattleFrontier_ExchangeServiceCorner": "MAPSEC_BATTLE_RESORT",
     "BattleFrontier_Lounge1": "MAPSEC_BATTLE_FRONTIER",
     "BattleFrontier_Lounge2": "MAPSEC_BATTLE_FRONTIER",
     "BattleFrontier_Lounge3": "MAPSEC_BATTLE_FRONTIER",
@@ -3320,7 +3342,20 @@
     "NightSafari_RainforestTrail": "MAPSEC_NIGHT_SAFARI",
     "NightSafari_GrasslandTrail": "MAPSEC_NIGHT_SAFARI",
     "NightSafari_RidgeTrail": "MAPSEC_NIGHT_SAFARI",
-    "NightSafari_SmugglersGrove": "MAPSEC_NIGHT_SAFARI"
+    "NightSafari_SmugglersGrove": "MAPSEC_NIGHT_SAFARI",
+    "BattleResort": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_Cafe": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_Inn": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_VillaHall": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_VillaLounge": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_VillaBedroom": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_VillaTrophyRoom": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_FurnitureDealer": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_Syndicate": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_SyndicateSpa": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_House1": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_House2": "MAPSEC_BATTLE_RESORT",
+    "ResortBoardwalk": "MAPSEC_RESORT_BOARDWALK"
   },
   "lines": [
     {

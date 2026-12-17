@@ -1,0 +1,115 @@
+// Villa de Pula: the hall, and the scripts for everything that's built into any of its four rooms. Like the farm cottage, each room is one of
+// the player's secret bases (src/cottage.c finds these by their blocks), and its 14 objects are the dolls. docs/orchid/battle_resort.md
+mapscripts BattleResort_VillaHall_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(SecretBase_EventScript_SetDecorationFlags)
+        callnative(Cottage_EnterRoom)
+        setvar(VAR_SECRET_BASE_INITIALIZED, 0)
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_SECRET_BASE_INITIALIZED, 0: SecretBase_EventScript_InitDecorations
+    ]
+    MAP_SCRIPT_ON_RESUME {
+        setstepcallback(STEP_CB_SECRET_BASE)
+    }
+}
+
+// ---- Dust sheets ----
+
+script Villa_EventScript_Sheets {
+    lockall
+    callnative(Villa_GetRoomState)
+    msgbox(format("There's furniture under the dust sheets. Take them all off?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        fadescreen(FADE_TO_BLACK)
+        playse(SE_M_VITAL_THROW2)
+        callnative(Villa_TakeOffSheets)
+        delay(40)
+        fadescreen(FADE_FROM_BLACK)
+        if (var(VAR_0x8005) > 0) {
+            playfanfare(MUS_OBTAIN_ITEM)
+            message(format("What was underneath is as good as new! You put it in the furniture catalogue."))
+            waitmessage
+            waitfanfare
+        }
+        if (var(VAR_0x8006) > 0) {
+            msgbox(format("Your catalogue's full, so the rest had to go."))
+        }
+        closemessage
+    }
+    releaseall
+    end
+}
+
+// ---- The furniture catalogue ----
+
+script Villa_EventScript_Catalogue {
+    lockall
+    callnative(Villa_GetRoomState)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("A furniture catalogue, open at a page of sofas. The dust sheets would have to come off first."))
+        releaseall
+        end
+    }
+    callnative(Cottage_CountFurniture)
+    if (var(VAR_0x8004) == 0) {
+        msgbox(format("The furniture catalogue. It lists everything you own, which is nothing yet."))
+        releaseall
+        end
+    }
+    goto(PinestampCottage_EventScript_CatalogueMenu)
+}
+
+// ---- The bed ----
+
+script Villa_EventScript_Bed {
+    lockall
+    msgbox(format("A wide bed, with the sea outside the window. Have a lie-down?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        fadescreen(FADE_TO_BLACK)
+        special(HealPlayerParty)
+        playfanfare(MUS_HEAL)
+        waitfanfare
+        fadescreen(FADE_FROM_BLACK)
+        msgbox(format("You and your Pokémon feel well rested."))
+    }
+    releaseall
+    end
+}
+
+// ---- And the rest ----
+
+script Villa_EventScript_Window {
+    callnative(Villa_GetRoomState)
+    if (var(VAR_0x8004) == VILLA_LOUNGE) {
+        msgbox(format("The pool, and beyond it nothing but sea."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The terrace, and beyond it nothing but sea."), MSGBOX_SIGN)
+    }
+}
+
+script Villa_EventScript_Books {
+    msgbox(format("“Grow Rich by Friday”, “Grow Richer by Monday”, and one very worn cookbook."), MSGBOX_SIGN)
+}
+
+script Villa_EventScript_Ribbons {
+    lockall
+    if (flag(FLAG_RESORT_HAS_SYNDICATE)) {
+        callnative(Syndicate_CountCollection)
+        if (var(VAR_RESULT) > 0) {
+            msgbox(format("The last owner's ribbons have gone back to the shop. This case is for yours now.\pDifferent ribbons your Pokémon have earned: {STR_VAR_1}"))
+        } else {
+            msgbox(format("The last owner's ribbons have gone back to the shop. There's room here for yours."))
+        }
+    } else {
+        msgbox(format("A case of ribbons. Every one still has its price tag on."))
+    }
+    releaseall
+    end
+}
+
+script Villa_EventScript_Prizes {
+    msgbox(format("Cups and battle symbols, polished until they shine. The name plates are blank."), MSGBOX_SIGN)
+}

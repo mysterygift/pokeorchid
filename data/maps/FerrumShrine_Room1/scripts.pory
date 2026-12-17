@@ -1,0 +1,65 @@
+mapscripts FerrumShrine_Room1_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(FerrumShrine_EventScript_OnTransition)
+        end
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(FerrumShrine_EventScript_OnLoad)
+        end
+    }
+}
+
+// The iron boulders, in all three rooms. How far one rolls is worked out in src/field_tiksi.c, and dev_scripts/tiksi/ferrum.py proves that the
+// rooms can be solved and that nobody can be trapped. Run it after moving anything.
+script FerrumShrine_EventScript_Boulder {
+    lock
+    special(FerrumShrine_PushBoulder)
+    waitstate
+    switch (var(VAR_RESULT)) {
+        case 0:
+            msgbox(format("It's solid iron, and it won't budge that way."))
+        case 2:
+            removeobject(VAR_LAST_TALKED)
+            playse(SE_M_ROCK_THROW)
+    }
+    release
+}
+
+// Boulders that fell in stay in, and a room that has been crossed stays crossed.
+script FerrumShrine_EventScript_OnLoad {
+    special(FerrumShrine_FillChasms)
+    return
+}
+
+script FerrumShrine_EventScript_OnTransition {
+    specialvar(VAR_RESULT, FerrumShrine_GetBridge)
+    if (var(VAR_RESULT) != 0) {
+        setflag(FLAG_TEMP_11)
+        setflag(FLAG_TEMP_12)
+        setflag(FLAG_TEMP_13)
+    }
+    return
+}
+
+script FerrumShrine_EventScript_Across {
+    special(FerrumShrine_KeepBridge)
+    setvar(VAR_TEMP_4, 1)
+    end
+}
+
+script FerrumShrine_Room1_EventScript_Torvald {
+    trainerbattle_single(TRAINER_TORVALD, FerrumShrine_Room1_Text_TorvaldIntro, FerrumShrine_Room1_Text_TorvaldDefeat)
+    msgbox(FerrumShrine_Room1_Text_TorvaldPost, MSGBOX_AUTOCLOSE)
+}
+
+text FerrumShrine_Room1_Text_TorvaldIntro {
+    format("You crossed it. Most turn back, Outsider. Come and be hit!")
+}
+
+text FerrumShrine_Room1_Text_TorvaldDefeat {
+    format("Hit harder than I hit.")
+}
+
+text FerrumShrine_Room1_Text_TorvaldPost {
+    format("I came in with nothing but my Pokémon. That's the rule here. Iron doesn't care what you own.")
+}

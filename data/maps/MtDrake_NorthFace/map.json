@@ -5,7 +5,7 @@
   "music": "MUS_MT_PYRE_EXTERIOR",
   "region_map_section": "MAPSEC_MT_DRAKE",
   "requires_flash": false,
-  "weather": "WEATHER_SUNNY",
+  "weather": "WEATHER_DROUGHT",
   "map_type": "MAP_TYPE_ROUTE",
   "allow_cycling": true,
   "allow_escaping": false,
@@ -32,8 +32,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 10,
-      "y": 24,
+      "x": 11,
+      "y": 26,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -42,12 +42,51 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MtDrake_NorthFace_EventScript_Npc1",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 23,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "6",
+      "script": "MtDrake_NorthFace_EventScript_Grigor",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 3,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_RARE_CANDY",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_MT_DRAKE_NORTH_FACE_RARE_CANDY"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 25,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_FULL_RESTORE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_MT_DRAKE_NORTH_FACE_FULL_RESTORE"
     }
   ],
   "warp_events": [
     {
       "x": 8,
-      "y": 25,
+      "y": 24,
       "elevation": 0,
       "dest_map": "MAP_MT_DRAKE_2F",
       "dest_warp_id": "0"
@@ -57,11 +96,19 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 17,
-      "y": 16,
+      "x": 19,
+      "y": 17,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MtDrake_NorthFace_EventScript_Sign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 24,
+      "y": 27,
+      "elevation": 3,
+      "item": "ITEM_BIG_NUGGET",
+      "flag": "FLAG_HIDDEN_ITEM_MT_DRAKE_NORTH_FACE_BIG_NUGGET"
     }
   ],
   "region": "REGION_HOENN"

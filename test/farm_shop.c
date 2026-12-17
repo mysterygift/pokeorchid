@@ -283,6 +283,8 @@ TEST("Farm shop: everything that's said fits the card and the message box")
         EXPECT(DoesItFit(text, CARD_WIDTH, 3));
         for (line = SHOP_SAYS_HOW_MANY; line <= SHOP_SAYS_FULL; line++)
         {
+            if (line == SHOP_SAYS_HOW_MANY && goods->wholeLot != 0 && ids[i] == goods->wholeLot) // it's never asked about
+                continue;
             for (j = 0; j < ARRAY_COUNT(counts); j++)
             {
                 text[0] = EOS;

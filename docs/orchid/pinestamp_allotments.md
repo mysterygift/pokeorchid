@@ -263,7 +263,8 @@ The mockups are `stall_1` to `stall_4` in `dev_scripts/pinestamp_allotments/mock
 - **The person at the counter is whoever the player talked to.**
 - The kitchens, the work table and the farm store keep their own screens. Real items (Honey, loaves, jam) are sold as in any Mart.
 - **Big purchases stay in conversation**, but each one names its price and starts on NO: stakes, upgrades, terraces, the paddock, the loan, the hatchery,
-  the second Metal Coat and Goldeen scooping. Handing over goods for an order, a favour, a swap or a haggler starts on NO too. (Assumed, as those use goods up.)
+  the second Metal Coat and Goldeen scooping. Handing over goods for an order, a favour, a swap or a haggler starts on NO too. (Assumed, as those use goods up.) Phase 10's own questions, for hiring, the
+  bunkhouse and the second paddock, start on No already, and paying into the account starts at ¥0.
 
 In the code, `OpenGoodsShop` in `src/shop.c` takes a `struct ShopGoods` (`include/shop.h`): what's on the list, names, prices, the most that can be traded, icons, words, and
 what a trade does. `src/farm_shop.c` has the four for Pinestamp, and the rules stay in `src/allotment.c` and `src/ranch.c`. In a script, `MSGBOX_NO_FIRST` is
@@ -824,7 +825,7 @@ Six locals are for hire and up to three can work at once. Each has a favourite j
 | Field hand | Waters, harvests and replants chosen beds |
 | Stock hand | Feeds, brushes and collects from the herd |
 | Stall keeper | Sells from the store on market days, for 90% of the price |
-| Driver | Takes orders to distant buyers (needs a Ponyta or Mudbray) |
+| Driver (phase 11) | Takes orders to distant buyers (needs a Ponyta or Mudbray) |
 
 - **Wages are paid each market day:** low ¥800, fair ¥1,200 or generous ¥1,600. Better pay raises skill faster.
 - **Skill runs from 1 to 5.** A new hand does about half the work, an expert all of it.
@@ -835,7 +836,7 @@ Six locals are for hire and up to three can work at once. Each has a favourite j
 
 ## The books
 
-The ranch has **its own account**, separate from the player's purse. Pay in or take out at the desk in the cottage.
+The ranch has **its own account**, separate from the player's purse. Pay in or take out at the bookshelf in the cottage, or with Deng.
 
 ```
  PINESTAMP RANCH            THIS MARKET    LAST
@@ -964,7 +965,7 @@ Changes to existing code:
 |---|---|---|---|
 | 8 | **The ranch opens** (built): map, first paddock, herd storage, Wooloo, feeding, products, quests 1 to 5, ranch news on the phone | L | Pokémon go in and come out unchanged after saving, old saves load, and every phone report matches the farm |
 | 9 | **Breeding** (built): pairs, hatchery, stars, quest 6, breeding orders | L | Offspring inherit exactly as they do on Four Island |
-| 10 | **Hands and books:** hiring, jobs, wages, account, loan, quests 7 and 8 | L | The books always add up to the account, including after ten days away |
+| 10 | **Hands and books** (built): hiring, jobs, wages, account, loan, quests 7 and 8 | L | The books always add up to the account, including after ten days away |
 | 11 | **The town grows:** prosperity, contracts, cargo sales, projects, new stalls | L | Each level shows on the map, and local and distant selling are both worth doing |
 | 12 | **Shows and balance:** ring, judging, final tuning | M | It plays from quest 1 to Harvest Town without the debug menu |
 | 13 | **The old seafarer:** his battle, aged-up Sailor sprites, and the full-screen window that gives the Sevii password | S | Beating him shows the password, and that password opens the Sevii Islands at Wavebreak Town |
@@ -991,8 +992,8 @@ Changes to existing code:
 - **The new recipes:** feed (1 wheat makes 2), better hay (1 wheat and 1 carrot make 5), cheese (2 milk), a wool cushion (3 wool) and nasi lemak (2 rice, an egg, Sambal Eggant). Cheese comes from Deng once there's
   milk, nasi lemak from Uncle Seng once there are eggs. Kaya Toast is unchanged: the plan had eggs going into it, but that would have changed a Part 1 recipe.
 - **The wool rug** is a real decoration, `DECOR_WOOL_RUG`, for the cottage. Its picture is in the cottage's tileset, which `src/decoration.c` now reads for it.
-- **The loan** comes out of the player's purse each market day, ¥1,100 twenty times. A payment that can't be met waits. The rest can be paid off at any time. Phase 10's account takes it over.
-- **Running costs** aren't charged at all yet: phase 10 starts them after quest 8.
+- **The loan** comes out of the player's purse each market day, ¥1,100 twenty times. A payment that can't be met waits. The rest can be paid off at any time. *Phase 10 moved it to the ranch's account.*
+- **Running costs** weren't charged in this phase. Phase 10 starts them after quest 8.
 - **Quests** are `QUEST_9` to `QUEST_13`, with 14 to 16 kept for the last three. Deng's number is flag 0x27A.
 - **The save:** SaveBlock3 is 1,044 of 1,624 bytes, which leaves 580. The PC's sectors have 128 left.
 - **Screens and icons:** `src/ranch_screens.c`, and the owner's picks of icons (V2). `install_ranch.py --install` and `install_rug.py` have done their job and mustn't be rerun.
@@ -1047,6 +1048,67 @@ Changes to existing code:
   before this phase loads with its farm, herd, party and boxes as they were saved: only the clock's seconds had moved on.
 - **Only set up from outside the game:** quests 1 to 5, most parents, passing days and the order came from the debug menu. The money, the working phone and the shiny were put in by hand. Walking a taken egg
   until it hatches, a full Bag at the reward and an order running out are tested, not played.
+- **Not tried:** the numbers haven't been balanced by playing.
+
+### What phase 10 settled
+
+The owner was away and had asked for sensible assumptions instead of questions, so **everything marked *assumed* is open to change**. The mockups are
+`dev_scripts/pinestamp_allotments/mockups/phase10_*.png`.
+
+**The account and the books**
+
+- **What you sell yourself stays in your purse** (*assumed*), and so does what you buy. The books cover what hands, breeding orders and the ranch itself do. Breeding orders used to pay into the purse and
+  now pay into the account.
+- **They always add up:** account = what was in it before this market + what's been paid in since, less what's been taken out + this page. `RanchBooks_AddUp` checks it. Each market's settlement starts a
+  new page.
+- **Where:** the bookshelf in the cottage offers the catalogue or the books, as a new desk could have landed on somebody's furniture in an old save. Deng has them too.
+- **Paying in and taking out** is one amount that starts at ¥0: left and right for ¥1,000, up and down for ¥10,000. It stops at what there is.
+- **At a market, in this order:** sales, wages, running costs, the loan. Running costs and the loan are paid in full or not at all. A missed loan payment waits, with nothing added. Paying the whole loan
+  off with Deng still comes from the purse.
+
+**Hiring** (*assumed*, except for the wages)
+
+| Who | From | Favourite job |
+|---|---|---|
+| Hana | the green | Field hand |
+| Ikhwan | the camper by the trees | Stock hand |
+| Boon | the hiker by the road | Stall keeper |
+| Wei Jie | a market shopper | Stock hand |
+| Su Ling | the gardener | Field hand |
+| Mr Tan | a market shopper | Stall keeper, and starts a star ahead |
+
+- **One can be hired without the bunkhouse,** so quest 7 doesn't cost ¥8,000 first. The bunkhouse makes it three.
+- **The first ¥800 is paid on the spot,** then wages every market day. Deng asks first, and the answer starts on No. Anybody can be let go at any time, and remembers what they've learnt.
+- **Skill:** six points make a star, and low, fair or generous pay gives one, two or three a market. A favourite job counts as a star more. From one star to five they get through 50, 60, 70, 85 or 100% of the
+  most a hand can do: 48 plots, 18 animals or 120 goods.
+- **Nobody runs up a debt.** Who can't be paid stays in town, and is back as soon as the account can pay, at a market or when the player pays in.
+
+**The jobs**
+
+- **Field hand:** picks, waters and sows the same again if there's seed, on the beds that are ticked. They leave a crop that the store hasn't room for, never buy seed, and don't go to the rice terraces. One
+  in ten of what they pick is lost.
+- **Stock hand:** feeds, brushes and collects. Feed only comes from the bin. Their brushing is worth two friendship and the player's is worth three.
+- **Stall keeper:** sells crops, made goods or ranch goods, for 90%, and can keep ten of each. They stop when the price would drop, and never sell feed or what there's too much of that day. It doesn't count towards the
+  farm's earnings or the tycoon's hold on the market.
+- **Driver:** left for phase 11, as there's nowhere to drive to yet (*assumed*). Job numbers from 4 on are free.
+- **On the map** they stand near their work, all on the ranch: the farm is too close to its limit of 16 people. Their usual selves in town are gone while they work.
+
+**The rest**
+
+- **Buildings:** the bunkhouse (¥8,000) and the second paddock (¥12,000, or ¥6,000 after quest 8) are both Deng's to build, from the purse, from quest 7 on. Whoever has already paid in full for the paddock
+  gets ¥6,000 back at quest 8. The milking shed, the big barn and the show ring aren't built, and nothing depends on them yet.
+- **Quest 7** is done once somebody's hired. **Quest 8** is done by a market that ends with a profit after paying wages. They're `QUEST_15` and `QUEST_16`.
+- **The map** is `LAYOUT_PINESTAMP_RANCH_HANDS`. Only its bunkhouse and second paddock are used, so every mix of buildings works. `install_hands.py --install` has done its job and mustn't be rerun. The
+  east edge is as it was.
+- **More than 60 days away** counts as 60, for the hands, the wages and the loan.
+- **The save is the same size.** 14 of the 32 spare bytes in `struct Ranch` are used, which **leaves 18 for phases 11 and 12**. `townLevel`, `prosperity` and `contracts` are still waiting for phase 11.
+- **Debug menu:** three hands with everything built, and a market on the spot.
+- **Tests:** 14 new in `test/ranch_hands.c`, 60 for the ranch in all. One of them has 24 random ranches, each with its own hands, jobs, wages, account, store, bin and loan, and gets the same result from up to 60 days
+  at once, one at a time and six hours at a time, with the books adding up and no animal or crop lost. Another checks that doing a job in person always earns more than a hand does.
+- **Played in the emulator:** paying in, hiring with and without the bunkhouse, saying no, letting one go, changing jobs, pay and ticks, both buildings, the lessons and rewards of quests 7 and 8, Deng ringing about two hands who
+  couldn't be paid, paying in to bring them back, the town with and without them, the bookshelf, and talking to a hand. Ten days away settle the same twice from the same save, and nothing is paid or sold again
+  after saving and resetting. A save from before this phase loads with its ranch, herd, pairs, eggs, loan, party, boxes and money the same byte for byte.
+- **Only set up from outside the game:** quests 1 to 6, the herd, the goods in the store and the starting money. Days were passed by moving the clock.
 - **Not tried:** the numbers haven't been balanced by playing.
 
 # Both parts

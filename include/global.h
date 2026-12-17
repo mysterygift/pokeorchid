@@ -415,12 +415,16 @@ struct RanchAnimal
     u8 unused2;
 };
 
-struct RanchHand        // phase 10
+struct RanchHand        // phase 10 (src/ranch_hands.c)
 {
-    u8 who;
-    u8 skill;
-    u8 job;
-    u8 wage;
+    u8 who;             // RANCH_PERSON_*. 0 = nobody
+    u8 skill;           // in points, SKILL_STEP to a star
+    u8 job:3;           // RANCH_JOB_*
+    u8 ticks:4;         // bit per thing they've been asked to see to: the beds, for a field hand
+    u8 away:1;          // the account couldn't pay them, so they're at home until it can
+    u8 wage:2;          // RANCH_WAGE_*
+    u8 paid:1;          // for today's market already, as they started today
+    u8 unused:5;
 };
 
 struct RanchContract    // phase 11
@@ -460,7 +464,10 @@ struct Ranch
     u16 questsDone;     // bit per quest
     u16 rangDay;        // the last day Deng rang
     u8 outside[RANCH_OUTSIDE_COUNT]; // numbers in the herd, plus one: who's in the paddock
-    u8 unused[32];
+    s32 opening;        // phase 10: what was in the account before this market
+    s32 paidIn;         // by the player since then, less what's been taken out. account = opening + paidIn + books[0]
+    u8 skills[RANCH_PERSON_COUNT]; // of everybody who's ever worked here, for when they're back
+    u8 unused[18];
 };
 
 struct SaveBlock3

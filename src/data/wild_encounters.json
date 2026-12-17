@@ -12358,8 +12358,422 @@
           }
         },
         {
+          "map": "MAP_FERRUM_SHRINE_ROOM1",
+          "base_label": "gFerrumShrine_Room1",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_EXCADRILL"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM2",
+          "base_label": "gFerrumShrine_Room2",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_EXCADRILL"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM3",
+          "base_label": "gFerrumShrine_Room3",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_EXCADRILL"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_FERRUM_SHRINE",
           "base_label": "gFerrumShrine_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DOUBLADE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM1",
+          "base_label": "gFerrumShrine_Room1_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DOUBLADE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM2",
+          "base_label": "gFerrumShrine_Room2_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DOUBLADE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM3",
+          "base_label": "gFerrumShrine_Room3_Night",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -14174,6 +14588,362 @@
                 "min_level": 34,
                 "max_level": 40,
                 "species": "SPECIES_TORPESQUID"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_RESORT_BOARDWALK",
+          "base_label": "gResortBoardwalk",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PALAFIN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MANTINE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_WISHIWASHI"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TORPESQUID"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_RESORT_BOARDWALK",
+          "base_label": "gResortBoardwalk_Night",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_JELLICENT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_WISHIWASHI"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TORPESQUID"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_BATTLE_RESORT",
+          "base_label": "gBattleResort",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PALAFIN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_GOREBYSS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_HUNTAIL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_BATTLE_RESORT",
+          "base_label": "gBattleResort_Night",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_JELLICENT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_GOREBYSS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_HUNTAIL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MILOTIC"
               }
             ]
           }

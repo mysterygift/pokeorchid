@@ -594,6 +594,7 @@ extern const u8 EventScript_CannotUseWaterfall[];
 extern const u8 EventScript_UseDive[];
 extern const u8 EventScript_UseDiveUnderwater[];
 extern const u8 EventScript_UseRockClimb[];
+extern const u8 Tiksi_EventScript_Handholds[];
 extern const u8 EventScript_FallDownHole[];
 extern const u8 EventScript_FieldPoison[];
 extern const u8 EventScript_EggHatch[];
@@ -822,5 +823,12 @@ extern const u8 PinestampCottage_EventScript_Bed[];
 extern const u8 PinestampCottage_EventScript_WorkTable[];
 extern const u8 PinestampCottage_EventScript_Kitchen[];
 extern const u8 PinestampCottage_EventScript_Firewood[];
+extern const u8 Villa_EventScript_Catalogue[];
+extern const u8 Villa_EventScript_Bed[];
+extern const u8 Villa_EventScript_Sheets[];
+extern const u8 Villa_EventScript_Window[];
+extern const u8 Villa_EventScript_Books[];
+extern const u8 Villa_EventScript_Ribbons[];
+extern const u8 Villa_EventScript_Prizes[];
 
 #endif // GUARD_EVENT_SCRIPTS_H

@@ -1010,6 +1010,50 @@ const u16 gTilesetPalettes_BattlePark[][16] =
     INCGFX_U16("data/tilesets/secondary/battle_park/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_BattleResort[] = INCGFX_U32("data/tilesets/secondary/battle_resort/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_BattleResort[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ResortBoardwalk[] = INCGFX_U32("data/tilesets/secondary/resort_boardwalk/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_ResortBoardwalk[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_JuranCity[] = INCGFX_U32("data/tilesets/secondary/juran_city/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_JuranCity[][16] =
@@ -1382,6 +1426,28 @@ const u16 gTilesetPalettes_PinestampCottage[][16] =
     INCGFX_U16("data/tilesets/secondary/pinestamp_cottage/palettes/13.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/pinestamp_cottage/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/pinestamp_cottage/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_VillaDePula[] = INCGFX_U32("data/tilesets/secondary/villa_de_pula/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_VillaDePula[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/15.pal", ".gbapal"),
 };
 
 const u32 gTilesetTiles_PinestampAllotments[] = INCGFX_U32("data/tilesets/secondary/pinestamp_allotments/tiles.png", ".4bpp.fastSmol");
@@ -4376,4 +4442,46 @@ const u16 gTilesetPalettes_GavaniPath[][16] =
     INCGFX_U16("data/tilesets/secondary/gavani_path/palettes/13.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/gavani_path/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/gavani_path/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_MtDrake[] = INCGFX_U32("data/tilesets/secondary/mt_drake/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_MtDrake[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_drake/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_FerrumShrine[] = INCGFX_U32("data/tilesets/secondary/ferrum_shrine/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_FerrumShrine[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/ferrum_shrine/palettes/15.pal", ".gbapal"),
 };

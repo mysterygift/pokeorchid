@@ -33,6 +33,7 @@
 #include "quests.h"
 #include "random.h"
 #include "ranch.h"
+#include "ranch_hands.h"
 #include "regions.h"
 #include "rtc.h"
 #include "script.h"
@@ -54,6 +55,8 @@
 
 #define PHONE_TEXT_WIDTH 208
 #define NO_ANIMAL RANCH_NONE
+#define OUT_OF_TOWN -100
+#define DEBUG_ACCOUNT 20000
 #define RANCH (&gSaveBlock3Ptr->ranch)
 
 STATIC_ASSERT(sizeof(struct RanchAnimal) == 4, RanchAnimalIsFourBytes);
@@ -62,12 +65,18 @@ STATIC_ASSERT(2 * UNITS_WAITING < 32, RanchProduceFitsTheSave);
 STATIC_ASSERT(DAYS_TO_HATCH < 8 && DAYS_TO_WORK < 8 && RANCH_PAIR_COUNT == 2, RanchDaysFitTheSave);
 STATIC_ASSERT(RANCH_QUEST_COUNT <= 16 && RANCH_NEWS_COUNT <= RANCH_TOLD_SPARE_FEED, RanchBitsFitTheSave);
 STATIC_ASSERT(RANCH_OUTSIDE_COUNT == LOCALID_RANCH_ANIMAL_6 - LOCALID_RANCH_ANIMAL_1 + 1, RanchAnimalsAreInOrder);
+STATIC_ASSERT(RANCH_HAND_COUNT == LOCALID_RANCH_HAND_3 - LOCALID_RANCH_HAND_1 + 1 && LOCALID_RANCH_HAND_1 == LOCALID_RANCH_ANIMAL_6 + 1, RanchHandsAreInOrder);
 
 // Something here has changed since the last whole save. Saves that skip the PC's sectors would split it from the party and the
 // player's money (src/save.c)
 static EWRAM_DATA bool8 sUnsaved = FALSE;
 
 // ---------------------------------------------------------------- the herd
+
+void Ranch_Changed(void)
+{
+    sUnsaved = TRUE;
+}
 
 bool32 Ranch_IsUnsaved(void)
 {
@@ -422,6 +431,25 @@ u32 Ranch_CareFor(u32 animal, u32 care)
     return RANCH_CARE_DONE;
 }
 
+// For the hired hands (src/ranch_hands.c), at the end of the day. Returns whether there was anything to do
+bool32 Ranch_HandFeeds(u32 animal)
+{
+    if (!IsAnimal(animal) || RANCH->animals[animal].fed || RANCH->feed == 0)
+        return FALSE;
+    RANCH->feed--;
+    RANCH->animals[animal].fed = TRUE;
+    return TRUE;
+}
+
+bool32 Ranch_HandBrushes(u32 animal, u32 friendship)
+{
+    if (!IsAnimal(animal) || RANCH->animals[animal].brushed)
+        return FALSE;
+    RANCH->animals[animal].brushed = TRUE;
+    AddFriendship(animal, friendship);
+    return TRUE;
+}
+
 u32 Ranch_GetWorkGood(u32 work)
 {
     return sWork[work].good;
@@ -732,15 +760,40 @@ void Ranch_HatchedOnWalk(u32 laidAt)
         Ranch_DidQuest(RANCH_QUEST_BREED);
 }
 
-// Returns RANCH_BUY_*
-u32 Ranch_BuyHatchery(void)
+// 0 for anything that isn't Deng's to build
+u32 Ranch_GetBuildingPrice(u32 building)
 {
-    if (Ranch_HasBuilding(RANCH_BUILDING_HATCHERY))
+    switch (building)
+    {
+    case RANCH_BUILDING_HATCHERY:
+        return HATCHERY_PRICE;
+    case RANCH_BUILDING_BUNKHOUSE:
+        return BUNKHOUSE_PRICE;
+    case RANCH_BUILDING_PADDOCK2:
+        return RANCH->quest > RANCH_QUEST_BOOKS ? PADDOCK2_REWARD : PADDOCK2_PRICE;
+    }
+    return 0;
+}
+
+// Whether Deng would build it now
+bool32 Ranch_CanBuild(u32 building)
+{
+    if (!Ranch_HasBuilding(RANCH_BUILDING_PADDOCK) || Ranch_HasBuilding(building) || Ranch_GetBuildingPrice(building) == 0)
+        return FALSE;
+    return RANCH->quest >= (building == RANCH_BUILDING_HATCHERY ? RANCH_QUEST_BREED : RANCH_QUEST_HANDS);
+}
+
+// Out of the player's purse. Returns RANCH_BUY_*
+u32 Ranch_Build(u32 building)
+{
+    u32 price = Ranch_GetBuildingPrice(building);
+
+    if (Ranch_HasBuilding(building))
         return RANCH_BUY_DONE;
-    if (!IsEnoughMoney(&gSaveBlock1Ptr->money, HATCHERY_PRICE))
+    if (!IsEnoughMoney(&gSaveBlock1Ptr->money, price))
         return RANCH_BUY_NO_MONEY;
-    RemoveMoney(&gSaveBlock1Ptr->money, HATCHERY_PRICE);
-    RANCH->buildings |= 1 << RANCH_BUILDING_HATCHERY;
+    RemoveMoney(&gSaveBlock1Ptr->money, price);
+    RANCH->buildings |= 1 << building;
     sUnsaved = TRUE;
     return RANCH_BUY_DONE;
 }
@@ -816,7 +869,7 @@ bool32 Ranch_SellToOrder(u32 animal)
 {
     if (Ranch_CheckOrder(animal) != RANCH_ORDER_FITS)
         return FALSE;
-    AddMoney(&gSaveBlock1Ptr->money, Ranch_GetOrderPays());
+    RanchBooks_Add(RANCH_BOOK_ORDERS, Ranch_GetOrderPays());
     RANCH->order = (struct RanchOrder){0};
     ClearPlace(animal);
     return TRUE;
@@ -880,33 +933,34 @@ static void SettleDay(void)
         RANCH->order.species = SPECIES_NONE;
 }
 
-// The loan comes out of the player's purse at each market. One that can't be paid is left for later, and that's all
-static void PayLoan(u32 days)
+// Out of the account, at the end of each market. One that can't be paid is left for later, and that's all
+void Ranch_PayLoan(void)
 {
-    u32 i, weekday;
-
-    for (i = min(days, LOAN_PAYMENTS * WEEKDAY_COUNT); i != 0 && RANCH->loanPaymentsLeft != 0; i--)
-    {
-        weekday = (GetDayOfWeek() + LOAN_PAYMENTS * WEEKDAY_COUNT - i) % WEEKDAY_COUNT;
-        if ((weekday != WEEKDAY_WED && weekday != WEEKDAY_SAT) || !IsEnoughMoney(&gSaveBlock1Ptr->money, LOAN_PAYMENT))
-            continue;
-        RemoveMoney(&gSaveBlock1Ptr->money, LOAN_PAYMENT);
-        RANCH->loanPaymentsLeft--;
-    }
+    if (RANCH->loanPaymentsLeft == 0 || RANCH->account < LOAN_PAYMENT)
+        return;
+    RanchBooks_Add(RANCH_BOOK_LOAN, -LOAN_PAYMENT);
+    RANCH->loanPaymentsLeft--;
 }
 
 // From DoDailyEvents, with however many days have passed
 void Ranch_NewDay(u32 days)
 {
-    u32 i;
+    u32 i, today, weekday;
 
     if (RANCH->state != RANCH_STATE_OPEN)
         return;
+    weekday = GetDayOfWeek(); // and it sets gLocalTime
+    today = gLocalTime.days;
     for (i = min(days, DAYS_SETTLED); i != 0; i--)
+    {
+        if (RanchHands_Count() != 0)
+            Allotment_GrowBedsUntil(i);
+        RanchHands_FeedAndBrush(today - i);
         SettleDay();
+        RanchHands_EndDay(today - i, (weekday + DAYS_SETTLED * WEEKDAY_COUNT - i) % WEEKDAY_COUNT);
+    }
     if (RANCH->order.species == SPECIES_NONE && Random() % 100 < ORDER_CHANCE)
         Ranch_NewOrder();
-    PayLoan(days);
     RANCH->told &= ~(1 << RANCH_TOLD_SPARE_FEED);
     DrawNest();
     sUnsaved = TRUE;
@@ -1088,10 +1142,11 @@ void Ranch_ChooseOutside(void)
 
 static void PlaceAnimals(void)
 {
-    u32 i;
+    u32 i, paddocks = Ranch_HasBuilding(RANCH_BUILDING_PADDOCK2);
 
     for (i = 0; i < RANCH_OUTSIDE_COUNT; i++)
     {
+        SetObjEventTemplateCoords(LOCALID_RANCH_ANIMAL_1 + i, sAnimalSpots[paddocks][i].x, sAnimalSpots[paddocks][i].y);
         if (RANCH->outside[i] == 0)
         {
             FlagSet(FLAG_TEMP_11 + i);
@@ -1102,11 +1157,46 @@ static void PlaceAnimals(void)
     }
 }
 
+// Whoever's been paid. The others are in town
+static void PlaceHands(void)
+{
+    u32 i;
+    u8 there[RANCH_JOB_COUNT] = {0};
+
+    for (i = 0; i < RANCH_HAND_COUNT; i++)
+    {
+        const struct RanchHand *hand = &RANCH->hands[i];
+
+        if (hand->who == RANCH_PERSON_NONE || hand->away)
+        {
+            FlagSet(FLAG_TEMP_17 + i);
+            continue;
+        }
+        FlagClear(FLAG_TEMP_17 + i);
+        VarSet(VAR_OBJ_GFX_ID_6 + i, RanchHands_GetGraphics(hand->who));
+        SetObjEventTemplateCoords(LOCALID_RANCH_HAND_1 + i, sHandSpots[hand->job][there[hand->job]].x, sHandSpots[hand->job][there[hand->job]].y);
+        there[hand->job]++;
+    }
+}
+
+// PinestampTown's ON_TRANSITION, after everything else there. They can't be in two places at once
+void Ranch_HandsLeaveTown(void)
+{
+    u32 i;
+
+    for (i = 0; i < RANCH_HAND_COUNT; i++)
+    {
+        if (RANCH->hands[i].who != RANCH_PERSON_NONE && !RANCH->hands[i].away)
+            SetObjEventTemplateCoords(RanchHands_GetTownId(RANCH->hands[i].who), OUT_OF_TOWN, OUT_OF_TOWN);
+    }
+}
+
 // ON_TRANSITION. The paddock's empty until there's a fence round it, as nobody can be left here before that
 void Ranch_PlaceObjects(void)
 {
     Ranch_ChooseOutside();
     PlaceAnimals();
+    PlaceHands();
 }
 
 // Whether it's in the paddock today
@@ -1140,11 +1230,12 @@ void Ranch_HerdChanged(void)
     DrawNest();
     Ranch_ChooseOutside();
     PlaceAnimals();
+    PlaceHands();
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         u32 localId = gObjectEvents[i].localId;
 
-        if (gObjectEvents[i].active && localId >= LOCALID_RANCH_ANIMAL_1 && localId <= LOCALID_RANCH_ANIMAL_6
+        if (gObjectEvents[i].active && localId >= LOCALID_RANCH_ANIMAL_1 && localId <= LOCALID_RANCH_HAND_3
          && gObjectEvents[i].mapNum == gSaveBlock1Ptr->location.mapNum && gObjectEvents[i].mapGroup == gSaveBlock1Ptr->location.mapGroup)
             gObjectEvents[i].active = FALSE; // its sprite went when the screen opened
     }
@@ -1153,6 +1244,12 @@ void Ranch_HerdChanged(void)
 // ---------------------------------------------------------------- Deng on the phone
 
 #define DENGS_NUMBER FLAG_PINESTAMP_DENG_PHONE
+
+// Whether the next payment's more than there is in the account
+static bool32 IsLoanShort(void)
+{
+    return RANCH->loanPaymentsLeft != 0 && RANCH->account < LOAN_PAYMENT;
+}
 
 // A bit for everything that's true at the moment
 static u32 LookForNews(void)
@@ -1167,17 +1264,19 @@ static u32 LookForNews(void)
         news |= 1 << RANCH_NEWS_PAIR_EGG;
     if (Allotment_FindFullGood() != ALLOTMENT_GOOD_NONE)
         news |= 1 << RANCH_NEWS_STORE_FULL;
+    if (RanchHands_CountAway() != 0 || IsLoanShort())
+        news |= 1 << RANCH_NEWS_SHORT;
     return news;
 }
 
-// The most pressing thing Deng hasn't rung about yet, RANCH_NEWS_NONE if there isn't one. An empty bin and a full store can
-// happen again
+// The most pressing thing Deng hasn't rung about yet, RANCH_NEWS_NONE if there isn't one. An empty bin, a full store
+// and an account that's short can happen again
 u32 Ranch_GetNews(void)
 {
-    static const u8 sOrder[] = {RANCH_NEWS_NO_FEED, RANCH_NEWS_PAIR_EGG, RANCH_NEWS_FIRST_EGG, RANCH_NEWS_STORE_FULL};
+    static const u8 sOrder[] = {RANCH_NEWS_NO_FEED, RANCH_NEWS_SHORT, RANCH_NEWS_PAIR_EGG, RANCH_NEWS_FIRST_EGG, RANCH_NEWS_STORE_FULL};
     u32 i, news = LookForNews();
 
-    RANCH->told &= news | ~(1 << RANCH_NEWS_NO_FEED | 1 << RANCH_NEWS_STORE_FULL);
+    RANCH->told &= news | ~(1 << RANCH_NEWS_NO_FEED | 1 << RANCH_NEWS_STORE_FULL | 1 << RANCH_NEWS_SHORT);
     for (i = 0; i < ARRAY_COUNT(sOrder); i++)
     {
         if ((news & ~RANCH->told) >> sOrder[i] & 1)
@@ -1185,6 +1284,8 @@ u32 Ranch_GetNews(void)
     }
     return RANCH_NEWS_NONE;
 }
+
+static void ListAway(u8 *dest);
 
 static bool32 IsInPinestamp(void)
 {
@@ -1207,7 +1308,10 @@ bool32 Ranch_TryRing(void)
     RANCH->rangDay = gLocalTime.days;
     RANCH->told |= 1 << news;
     gSpecialVar_0x8004 = news;
+    gSpecialVar_0x8005 = RanchHands_CountAway();
     StringCopy(gStringVar1, Allotment_GetGoodName(Allotment_FindFullGood()));
+    if (news == RANCH_NEWS_SHORT)
+        ListAway(gStringVar1);
     ScriptContext_SetupScript(PinestampRanch_EventScript_DengRings);
     return TRUE;
 }
@@ -1223,6 +1327,23 @@ static u8 *AddNumber(u8 *dest, u32 number)
     if (number < ARRAY_COUNT(sNumbers))
         return StringCopy(dest, sNumbers[number]);
     return ConvertIntToDecimalStringN(dest, number, STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
+// "Hana and Boon"
+static void ListAway(u8 *dest)
+{
+    u32 i, listed = 0, away = RanchHands_CountAway();
+
+    *dest = EOS;
+    for (i = 0; i < RANCH_HAND_COUNT; i++)
+    {
+        if (RANCH->hands[i].who == RANCH_PERSON_NONE || !RANCH->hands[i].away)
+            continue;
+        if (listed != 0)
+            dest = StringCopy(dest, listed + 1 == away ? COMPOUND_STRING(" and ") : COMPOUND_STRING(", "));
+        dest = StringCopy(dest, RanchHands_GetName(RANCH->hands[i].who));
+        listed++;
+    }
 }
 
 // "six fleeces, four pails of milk and an egg". Returns how many there are in all
@@ -1288,6 +1409,12 @@ void Ranch_GetPhoneReport(u8 *dest)
         p = StringCopy(p, COMPOUND_STRING("Nobody's hungry, but the feed bin's nearly empty."));
     else
         p = StringCopy(p, herd == 1 ? COMPOUND_STRING("All's well! One animal, and nothing to grumble about.") : COMPOUND_STRING("All's well! Nobody's hungry, and there's plenty in the bin."));
+    if (RanchHands_CountAway() != 0)
+    {
+        ListAway(gStringVar1);
+        p = StringExpandPlaceholders(p, RanchHands_CountAway() == 1 ? COMPOUND_STRING("\p{STR_VAR_1} is at home. There wasn't enough in the account for the wages. Pay some in, and you'll see them back.")
+                                                                  : COMPOUND_STRING("\p{STR_VAR_1} are at home. There wasn't enough in the account for the wages. Pay some in, and you'll see them back."));
+    }
     if (full != ALLOTMENT_GOOD_NONE)
     {
         StringCopy(gStringVar1, Allotment_GetGoodName(full));
@@ -1306,6 +1433,8 @@ void Ranch_GetPhoneReport(u8 *dest)
         p = StringCopy(p, COMPOUND_STRING("\pAnd there's an egg that's ready to hatch! It's waiting for you."));
     else if (Ranch_GetNest(0) == RANCH_NEST_EGG || Ranch_GetNest(1) == RANCH_NEST_EGG)
         p = StringCopy(p, COMPOUND_STRING("\pThere's an egg in the straw, too. It should hatch tomorrow."));
+    if (RanchHands_Do(RANCH_JOB_STOCK, RANCH_STOCK_BRUSH))
+        unbrushed = 0; // they'll get round to it
     if (unbrushed == 1)
     {
         Ranch_GetName(last, gStringVar1);
@@ -1320,6 +1449,18 @@ void Ranch_GetPhoneReport(u8 *dest)
     {
         AddNumber(gStringVar1, RANCH->loanPaymentsLeft);
         p = StringExpandPlaceholders(p, RANCH->loanPaymentsLeft == 1 ? COMPOUND_STRING("\pOnly one more payment on the loan!") : COMPOUND_STRING("\pThere are {STR_VAR_1} payments left on the loan."));
+        if (IsLoanShort())
+            p = StringCopy(p, COMPOUND_STRING(" There isn't enough in the account for the next one, mind. They'll wait."));
+    }
+    if (RanchHands_Count() != 0)
+    {
+        s32 profit = RanchBooks_GetProfit(0);
+
+        ConvertIntToDecimalStringN(gStringVar1, abs(profit), STR_CONV_MODE_LEFT_ALIGN, 7);
+        if (profit > 0)
+            p = StringExpandPlaceholders(p, COMPOUND_STRING("\pThe books are ¥{STR_VAR_1} up since the last market. Not bad!"));
+        else if (profit < 0)
+            p = StringExpandPlaceholders(p, COMPOUND_STRING("\pThe books are ¥{STR_VAR_1} down since the last market. Is anybody minding the stall?"));
     }
     BreakStringAutomatic(dest, PHONE_TEXT_WIDTH, 2, FONT_NORMAL, SHOW_SCROLL_PROMPT);
 }
@@ -1398,9 +1539,22 @@ void Ranch_DrawEastEdge(void)
 // ON_LOAD, and followed by DrawWholeMapView once the map is up. The farm can be seen over the east edge
 void Ranch_DrawRanch(void)
 {
+    const struct MapLayout *hands = GetMapLayout(LAYOUT_PINESTAMP_RANCH_HANDS);
+    u32 i;
+
     CopyLayout(Ranch_HasBuilding(RANCH_BUILDING_PADDOCK) ? LAYOUT_PINESTAMP_RANCH_PADDOCK : LAYOUT_PINESTAMP_RANCH);
     if (Ranch_HasBuilding(RANCH_BUILDING_HATCHERY))
         CopyPart(LAYOUT_PINESTAMP_RANCH_HATCHERY, HATCHERY_X0, HATCHERY_Y0, HATCHERY_X1, HATCHERY_Y1);
+    for (i = 0; i < ARRAY_COUNT(sHandsParts); i++)
+    {
+        if (Ranch_HasBuilding(sHandsParts[i].building))
+            CopyPart(LAYOUT_PINESTAMP_RANCH_HANDS, sHandsParts[i].x0, sHandsParts[i].y0, sHandsParts[i].x1, sHandsParts[i].y1);
+    }
+    if (Ranch_HasBuilding(RANCH_BUILDING_PADDOCK2) && !Ranch_HasBuilding(RANCH_BUILDING_HATCHERY))
+    {
+        for (i = 0; i < 2; i++)
+            MapGridSetMetatileEntryAt(JOIN_X + i + MAP_OFFSET, JOIN_Y + MAP_OFFSET, hands->map[PLAIN_X + JOIN_Y * hands->width]);
+    }
     DrawNest();
     Allotment_DrawWestEdge(gMapHeader.mapLayout->width);
 }
@@ -1463,15 +1617,14 @@ static void PutOutAgain(void)
 {
     u32 i;
 
-    for (i = 0; i < RANCH_OUTSIDE_COUNT; i++)
-        RemoveObjectEventByLocalIdAndMap(LOCALID_RANCH_ANIMAL_1 + i, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+    if (!IsHere())
+        return;
+    for (i = LOCALID_RANCH_ANIMAL_1; i <= LOCALID_RANCH_HAND_3; i++)
+        RemoveObjectEventByLocalIdAndMap(i, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
     Ranch_ChooseOutside();
     PlaceAnimals();
-    for (i = 0; i < RANCH_OUTSIDE_COUNT; i++)
-    {
-        if (RANCH->outside[i] != 0)
-            TrySpawnObjectEvent(LOCALID_RANCH_ANIMAL_1 + i, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
-    }
+    PlaceHands();
+    TrySpawnObjectEvents(0, 0);
 }
 
 // Behind a black screen, once Ranch_CheckPair says there's room. VAR_RESULT = whether they came
@@ -1495,12 +1648,21 @@ void Ranch_BuyPaddockHere(void)
     }
 }
 
-// VAR_RESULT and STR_VAR_1 = payments left. STR_VAR_2 = what that comes to
+// The last lesson's reward is half off the second paddock. VAR_RESULT = whether there's still one to buy. If not, the half comes back
+void Ranch_NoteLastLesson(void)
+{
+    gSpecialVar_Result = !Ranch_HasBuilding(RANCH_BUILDING_PADDOCK2);
+    if (!gSpecialVar_Result)
+        AddMoney(&gSaveBlock1Ptr->money, PADDOCK2_PRICE - PADDOCK2_REWARD);
+}
+
+// VAR_RESULT and STR_VAR_1 = payments left. STR_VAR_2 = what that comes to. VAR_0x8005 = whether the account's short of the next
 void Ranch_GetLoan(void)
 {
     gSpecialVar_Result = RANCH->loanPaymentsLeft;
     ConvertIntToDecimalStringN(gStringVar1, RANCH->loanPaymentsLeft, STR_CONV_MODE_LEFT_ALIGN, 2);
     ConvertIntToDecimalStringN(gStringVar2, RANCH->loanPaymentsLeft * LOAN_PAYMENT, STR_CONV_MODE_LEFT_ALIGN, 5);
+    gSpecialVar_0x8005 = IsLoanShort();
 }
 
 // VAR_RESULT = RANCH_BUY_*
@@ -1563,6 +1725,8 @@ void Ranch_GetTip(void)
         gSpecialVar_Result = RANCH_TIP_NO_FEED;
     else if (hungry != NO_ANIMAL)
         gSpecialVar_Result = RANCH_TIP_HUNGRY, Ranch_GetName(hungry, gStringVar1);
+    else if (RanchHands_CountAway() != 0)
+        gSpecialVar_Result = RANCH_TIP_AWAY, ListAway(gStringVar1);
     else if (full != NO_ANIMAL)
         gSpecialVar_Result = RANCH_TIP_FULL, Ranch_GetName(full, gStringVar1);
     else if (Ranch_GetNest(0) == RANCH_NEST_READY || Ranch_GetNest(1) == RANCH_NEST_READY)
@@ -1573,7 +1737,7 @@ void Ranch_GetTip(void)
         gSpecialVar_Result = RANCH_TIP_EGG;
     else if (ListReady(gStringVar1) != 0)
         gSpecialVar_Result = RANCH_TIP_READY;
-    else if (unbrushed != NO_ANIMAL)
+    else if (unbrushed != NO_ANIMAL && !RanchHands_Do(RANCH_JOB_STOCK, RANCH_STOCK_BRUSH))
         gSpecialVar_Result = RANCH_TIP_BRUSH, Ranch_GetName(unbrushed, gStringVar1);
     else
         gSpecialVar_Result = RANCH_TIP_ALL_WELL;
@@ -1728,28 +1892,78 @@ void Ranch_CheckSpareFeed(void)
 
 // ---------------------------------------------------------------- scripts: pairs, eggs and orders
 
-// VAR_RESULT = whether Deng has still to explain the sixth lesson. A save from before there was one is already up to it
-void Ranch_CheckBreedLesson(void)
+// VAR_RESULT = whether Deng has still to explain the sixth lesson or the seventh, VAR_0x8004 = which. A save from before there was one is
+// already up to it
+void Ranch_CheckLesson(void)
 {
-    gSpecialVar_Result = RANCH->quest == RANCH_QUEST_BREED && Ranch_GetQuestState() == RANCH_QUEST_TO_DO
-                      && !QuestMenu_GetSetQuestState(QUEST_RANCH_BREED, FLAG_GET_ACTIVE);
+    u32 quest = RANCH->quest == RANCH_QUEST_HANDS ? QUEST_RANCH_HANDS : QUEST_RANCH_BREED;
+
+    gSpecialVar_0x8004 = RANCH->quest;
+    gSpecialVar_Result = (RANCH->quest == RANCH_QUEST_BREED || RANCH->quest == RANCH_QUEST_HANDS) && Ranch_GetQuestState() == RANCH_QUEST_TO_DO
+                      && !QuestMenu_GetSetQuestState(quest, FLAG_GET_ACTIVE);
 }
 
-// VAR_RESULT = whether Deng could build one
-void Ranch_CheckHatchery(void)
+// VAR_0x8004 = RANCH_BUILDING_*. VAR_RESULT = whether Deng could build it, STR_VAR_1 = what for, VAR_0x8005 = whether the player has that much
+void Ranch_CheckBuilding(void)
 {
-    gSpecialVar_Result = Ranch_CanBreed() && !Ranch_HasBuilding(RANCH_BUILDING_HATCHERY);
+    u32 price = Ranch_GetBuildingPrice(gSpecialVar_0x8004);
+
+    gSpecialVar_Result = Ranch_CanBuild(gSpecialVar_0x8004);
+    gSpecialVar_0x8005 = IsEnoughMoney(&gSaveBlock1Ptr->money, price);
+    ConvertIntToDecimalStringN(gStringVar1, price, STR_CONV_MODE_LEFT_ALIGN, 5);
 }
 
-// VAR_RESULT = RANCH_BUY_*. Behind a black screen
-void Ranch_BuyHatcheryHere(void)
+// VAR_0x8004 = RANCH_BUILDING_*. VAR_RESULT = RANCH_BUY_*. Behind a black screen
+void Ranch_BuildHere(void)
 {
-    gSpecialVar_Result = Ranch_BuyHatchery();
+    gSpecialVar_Result = Ranch_Build(gSpecialVar_0x8004);
     if (gSpecialVar_Result == RANCH_BUY_DONE)
     {
         Ranch_DrawRanch();
         DrawWholeMapView();
+        PutOutAgain();
     }
+}
+
+// ---------------------------------------------------------------- the hands' scripts
+
+// VAR_0x8004 = RANCH_PERSON_*. VAR_RESULT = RANCH_HIRE_*. Behind a black screen
+void Ranch_HireHere(void)
+{
+    gSpecialVar_Result = RanchHands_Hire(gSpecialVar_0x8004);
+    PutOutAgain();
+}
+
+// VAR_0x8004 = RANCH_PERSON_*. Behind a black screen
+void Ranch_LetGoHere(void)
+{
+    if (RanchHands_Find(gSpecialVar_0x8004) != RANCH_NONE)
+        RanchHands_LetGo(RanchHands_Find(gSpecialVar_0x8004));
+    PutOutAgain();
+}
+
+// VAR_0x8004 = RANCH_PERSON_*. STR_VAR_1 = their name, STR_VAR_2 = the first wage
+void Ranch_GetPersonHere(void)
+{
+    StringCopy(gStringVar1, RanchHands_GetName(gSpecialVar_0x8004));
+    ConvertIntToDecimalStringN(gStringVar2, RanchHands_GetWage(RANCH_WAGE_LOW), STR_CONV_MODE_LEFT_ALIGN, 4);
+}
+
+// The one who's being talked to. VAR_0x8004 = RANCH_PERSON_*, VAR_RESULT = RANCH_JOB_*
+void Ranch_GetHandHere(void)
+{
+    const struct RanchHand *hand = &RANCH->hands[gSpecialVar_LastTalked - LOCALID_RANCH_HAND_1];
+
+    gSpecialVar_0x8004 = hand->who;
+    gSpecialVar_Result = hand->job;
+    Ranch_GetPersonHere();
+}
+
+// VAR_RESULT = how many hands there are. VAR_0x8005 = whether anything's ever gone through the account, or been paid in
+void Ranch_CountHandsHere(void)
+{
+    gSpecialVar_Result = RanchHands_Count();
+    gSpecialVar_0x8005 = RANCH->account != 0 || RANCH->paidIn != 0;
 }
 
 // The egg that wants seeing to first. VAR_RESULT = RANCH_NEST_READY, _EGG, or _EMPTY if there aren't any. VAR_0x8004 = the egg
@@ -1908,6 +2122,32 @@ void Ranch_DebugOrder(void)
     Ranch_DidQuest(RANCH_QUEST_BREED);
     RANCH->quest = max(RANCH->quest, RANCH_QUEST_BREED);
     Ranch_NewOrder();
+}
+
+// Everything that can be built, somebody in each job and something to pay them with
+void Ranch_DebugHands(void)
+{
+    static const u8 sJobs[RANCH_HAND_COUNT][2] = {{RANCH_PERSON_HANA, RANCH_JOB_FIELD}, {RANCH_PERSON_IKHWAN, RANCH_JOB_STOCK}, {RANCH_PERSON_BOON, RANCH_JOB_STALL}};
+    u32 i;
+
+    Ranch_DebugOpen();
+    RANCH->buildings |= 1 << RANCH_BUILDING_PADDOCK | 1 << RANCH_BUILDING_HATCHERY | 1 << RANCH_BUILDING_BUNKHOUSE | 1 << RANCH_BUILDING_PADDOCK2;
+    RANCH->quest = max(RANCH->quest, RANCH_QUEST_HANDS);
+    if (RANCH->account < DEBUG_ACCOUNT)
+    {
+        RANCH->paidIn += DEBUG_ACCOUNT - RANCH->account;
+        RANCH->account = DEBUG_ACCOUNT;
+    }
+    for (i = 0; i < RANCH_HAND_COUNT; i++)
+        RanchHands_Hire(sJobs[i][0]);
+    Ranch_HerdChanged();
+}
+
+// As if yesterday had been one
+void Ranch_DebugMarket(void)
+{
+    RtcCalcLocalTime();
+    RanchHands_EndDay(gLocalTime.days - 1, WEEKDAY_WED);
 }
 
 void Ranch_DebugNextDay(void)

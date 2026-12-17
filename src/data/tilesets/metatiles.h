@@ -108,6 +108,12 @@ const u16 gMetatileAttributes_BattleParkPrimary[] = INCBIN_U16("data/tilesets/pr
 const u16 gMetatiles_BattlePark[] = INCBIN_U16("data/tilesets/secondary/battle_park/metatiles.bin");
 const u16 gMetatileAttributes_BattlePark[] = INCBIN_U16("data/tilesets/secondary/battle_park/metatile_attributes.bin");
 
+const u16 gMetatiles_BattleResort[] = INCBIN_U16("data/tilesets/secondary/battle_resort/metatiles.bin");
+const u16 gMetatileAttributes_BattleResort[] = INCBIN_U16("data/tilesets/secondary/battle_resort/metatile_attributes.bin");
+
+const u16 gMetatiles_ResortBoardwalk[] = INCBIN_U16("data/tilesets/secondary/resort_boardwalk/metatiles.bin");
+const u16 gMetatileAttributes_ResortBoardwalk[] = INCBIN_U16("data/tilesets/secondary/resort_boardwalk/metatile_attributes.bin");
+
 const u16 gMetatiles_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatiles.bin");
 const u16 gMetatileAttributes_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatile_attributes.bin");
 const u16 gMetatiles_LeagueSummit[] = INCBIN_U16("data/tilesets/secondary/league_summit/metatiles.bin");
@@ -151,6 +157,9 @@ const u16 gMetatiles_PinestampFestival[] = INCBIN_U16("data/tilesets/secondary/p
 const u16 gMetatileAttributes_PinestampFestival[] = INCBIN_U16("data/tilesets/secondary/pinestamp_festival/metatile_attributes.bin");
 const u16 gMetatiles_PinestampCottage[] = INCBIN_U16("data/tilesets/secondary/pinestamp_cottage/metatiles.bin");
 const u16 gMetatileAttributes_PinestampCottage[] = INCBIN_U16("data/tilesets/secondary/pinestamp_cottage/metatile_attributes.bin");
+
+const u16 gMetatiles_VillaDePula[] = INCBIN_U16("data/tilesets/secondary/villa_de_pula/metatiles.bin");
+const u16 gMetatileAttributes_VillaDePula[] = INCBIN_U16("data/tilesets/secondary/villa_de_pula/metatile_attributes.bin");
 
 const u16 gMetatiles_PinestampAllotments[] = INCBIN_U16("data/tilesets/secondary/pinestamp_allotments/metatiles.bin");
 const u16 gMetatileAttributes_PinestampAllotments[] = INCBIN_U16("data/tilesets/secondary/pinestamp_allotments/metatile_attributes.bin");
@@ -566,3 +575,9 @@ const u16 gMetatileAttributes_WindPowerPlant[] = INCBIN_U16("data/tilesets/secon
 
 const u16 gMetatiles_GavaniPath[] = INCBIN_U16("data/tilesets/secondary/gavani_path/metatiles.bin");
 const u16 gMetatileAttributes_GavaniPath[] = INCBIN_U16("data/tilesets/secondary/gavani_path/metatile_attributes.bin");
+
+const u16 gMetatiles_MtDrake[] = INCBIN_U16("data/tilesets/secondary/mt_drake/metatiles.bin");
+const u16 gMetatileAttributes_MtDrake[] = INCBIN_U16("data/tilesets/secondary/mt_drake/metatile_attributes.bin");
+
+const u16 gMetatiles_FerrumShrine[] = INCBIN_U16("data/tilesets/secondary/ferrum_shrine/metatiles.bin");
+const u16 gMetatileAttributes_FerrumShrine[] = INCBIN_U16("data/tilesets/secondary/ferrum_shrine/metatile_attributes.bin");

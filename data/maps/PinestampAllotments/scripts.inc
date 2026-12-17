@@ -4087,10 +4087,14 @@ PinestampAllotments_EventScript_BoardOrders_2:
 	goto_if_lt PinestampAllotments_EventScript_BoardOrders_3
 # 1831 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8007, 0
-	goto_if_eq PinestampAllotments_EventScript_BoardOrders_6
-# 1834 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_BoardOrders_Text_3
+	goto_if_ne PinestampAllotments_EventScript_BoardOrders_6
 PinestampAllotments_EventScript_BoardOrders_5:
+# 1834 "data/maps/PinestampAllotments/scripts.pory"
+	call PinestampRanch_EventScript_BoardOrder
+# 1835 "data/maps/PinestampAllotments/scripts.pory"
+	compare VAR_0x8007, 0
+	goto_if_eq PinestampAllotments_EventScript_BoardOrders_12
+PinestampAllotments_EventScript_BoardOrders_11:
 	return
 
 PinestampAllotments_EventScript_BoardOrders_3:
@@ -4098,8 +4102,8 @@ PinestampAllotments_EventScript_BoardOrders_3:
 	callnative Allotment_GetOrder
 # 1823 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
-	goto_if_eq PinestampAllotments_EventScript_BoardOrders_10
-PinestampAllotments_EventScript_BoardOrders_9:
+	goto_if_eq PinestampAllotments_EventScript_BoardOrders_9
+PinestampAllotments_EventScript_BoardOrders_8:
 # 1829 "data/maps/PinestampAllotments/scripts.pory"
 	addvar VAR_0x8005, 1
 	goto PinestampAllotments_EventScript_BoardOrders_2
@@ -4109,7 +4113,7 @@ PinestampAllotments_EventScript_BoardOrders_6:
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_2
 	goto PinestampAllotments_EventScript_BoardOrders_5
 
-PinestampAllotments_EventScript_BoardOrders_10:
+PinestampAllotments_EventScript_BoardOrders_9:
 # 1824 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_0
 # 1825 "data/maps/PinestampAllotments/scripts.pory"
@@ -4118,32 +4122,37 @@ PinestampAllotments_EventScript_BoardOrders_10:
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_1
 # 1827 "data/maps/PinestampAllotments/scripts.pory"
 	addvar VAR_0x8007, 1
-	goto PinestampAllotments_EventScript_BoardOrders_9
+	goto PinestampAllotments_EventScript_BoardOrders_8
+
+PinestampAllotments_EventScript_BoardOrders_12:
+# 1836 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardOrders_Text_3
+	goto PinestampAllotments_EventScript_BoardOrders_11
 
 
 PinestampAllotments_EventScript_Tools::
-# 1840 "data/maps/PinestampAllotments/scripts.pory"
+# 1842 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Tools_Text_0, MSGBOX_SIGN
 	return
 
 
 PinestampAllotments_EventScript_BedMarker::
-# 1844 "data/maps/PinestampAllotments/scripts.pory"
-	lockall
-# 1845 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_GetState
 # 1846 "data/maps/PinestampAllotments/scripts.pory"
+	lockall
+# 1847 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_GetState
+# 1848 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
 	goto_if_eq PinestampAllotments_EventScript_BedMarker_2
-# 1849 "data/maps/PinestampAllotments/scripts.pory"
+# 1851 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BedMarker_Text_1
 PinestampAllotments_EventScript_BedMarker_1:
-# 1851 "data/maps/PinestampAllotments/scripts.pory"
+# 1853 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_BedMarker_2:
-# 1847 "data/maps/PinestampAllotments/scripts.pory"
+# 1849 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BedMarker_Text_0
 	goto PinestampAllotments_EventScript_BedMarker_1
 
@@ -6092,22 +6101,22 @@ PinestampAllotments_EventScript_BoardOrders_Text_1:
 
 PinestampAllotments_EventScript_BoardOrders_Text_2:
 # 1832 "data/maps/PinestampAllotments/scripts.pory"
+	.string "“Please deliver by hand!”$"
+
+PinestampAllotments_EventScript_BoardOrders_Text_3:
+# 1836 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Nobody's ordered anything at the\n"
 	.string "moment.$"
 
-PinestampAllotments_EventScript_BoardOrders_Text_3:
-# 1834 "data/maps/PinestampAllotments/scripts.pory"
-	.string "“Please deliver by hand!”$"
-
 PinestampAllotments_EventScript_Tools_Text_0:
-# 1840 "data/maps/PinestampAllotments/scripts.pory"
+# 1842 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A spade and a fork, worn smooth at the\n"
 	.string "handles.$"
 
 PinestampAllotments_EventScript_BedMarker_Text_0:
-# 1847 "data/maps/PinestampAllotments/scripts.pory"
+# 1849 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Plot 1: {PLAYER}”$"
 
 PinestampAllotments_EventScript_BedMarker_Text_1:
-# 1849 "data/maps/PinestampAllotments/scripts.pory"
+# 1851 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Plot 1: to let”$"

@@ -7222,7 +7222,7 @@
       "width": 44,
       "height": 34,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_MtDrake",
       "border_filepath": "data/layouts/MtDrake_1F/border.bin",
       "blockdata_filepath": "data/layouts/MtDrake_1F/map.bin",
       "layout_version": "emerald"
@@ -8119,6 +8119,204 @@
       "secondary_tileset": "gTileset_GavaniPath",
       "border_filepath": "data/layouts/GavaniPath_Room3/border.bin",
       "blockdata_filepath": "data/layouts/GavaniPath_Room3/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT",
+      "name": "BattleResort_Layout",
+      "width": 66,
+      "height": 64,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattleResort",
+      "border_filepath": "data/layouts/BattleResort/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RESORT_BOARDWALK",
+      "name": "ResortBoardwalk_Layout",
+      "width": 58,
+      "height": 58,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ResortBoardwalk",
+      "border_filepath": "data/layouts/ResortBoardwalk/border.bin",
+      "blockdata_filepath": "data/layouts/ResortBoardwalk/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_INN",
+      "name": "BattleResort_Inn_Layout",
+      "width": 12,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonDayCare",
+      "border_filepath": "data/layouts/BattleResort_Inn/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_Inn/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FERRUM_SHRINE_ROOM1",
+      "name": "FerrumShrine_Room1_Layout",
+      "width": 25,
+      "height": 34,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FerrumShrine",
+      "border_filepath": "data/layouts/FerrumShrine_Room1/border.bin",
+      "blockdata_filepath": "data/layouts/FerrumShrine_Room1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FERRUM_SHRINE_ROOM2",
+      "name": "FerrumShrine_Room2_Layout",
+      "width": 29,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FerrumShrine",
+      "border_filepath": "data/layouts/FerrumShrine_Room2/border.bin",
+      "blockdata_filepath": "data/layouts/FerrumShrine_Room2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FERRUM_SHRINE_ROOM3",
+      "name": "FerrumShrine_Room3_Layout",
+      "width": 29,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FerrumShrine",
+      "border_filepath": "data/layouts/FerrumShrine_Room3/border.bin",
+      "blockdata_filepath": "data/layouts/FerrumShrine_Room3/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_HALL",
+      "name": "BattleResort_VillaHall_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaHall/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_HALL_SHEETS",
+      "name": "BattleResort_VillaHall_Sheets_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaHall_Sheets/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaHall_Sheets/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_LOUNGE",
+      "name": "BattleResort_VillaLounge_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaLounge/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaLounge/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_LOUNGE_SHEETS",
+      "name": "BattleResort_VillaLounge_Sheets_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaLounge_Sheets/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaLounge_Sheets/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_BEDROOM",
+      "name": "BattleResort_VillaBedroom_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaBedroom/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaBedroom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_BEDROOM_SHEETS",
+      "name": "BattleResort_VillaBedroom_Sheets_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaBedroom_Sheets/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaBedroom_Sheets/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_TROPHY_ROOM",
+      "name": "BattleResort_VillaTrophyRoom_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaTrophyRoom/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaTrophyRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_TROPHY_ROOM_SHEETS",
+      "name": "BattleResort_VillaTrophyRoom_Sheets_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaTrophyRoom_Sheets/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaTrophyRoom_Sheets/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_FURNITURE_DEALER",
+      "name": "BattleResort_FurnitureDealer_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_FurnitureDealer/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_FurnitureDealer/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_SYNDICATE",
+      "name": "BattleResort_Syndicate_Layout",
+      "width": 25,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattlePalace",
+      "border_filepath": "data/layouts/BattleResort_Syndicate/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_Syndicate/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_SYNDICATE_SPA",
+      "name": "BattleResort_SyndicateSpa_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattlePalace",
+      "border_filepath": "data/layouts/BattleResort_SyndicateSpa/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_SyndicateSpa/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_RANCH_HANDS",
+      "name": "PinestampRanch_Hands_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampRanch",
+      "border_filepath": "data/layouts/PinestampRanch_Hands/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampRanch_Hands/map.bin",
       "layout_version": "emerald"
     }
   ]

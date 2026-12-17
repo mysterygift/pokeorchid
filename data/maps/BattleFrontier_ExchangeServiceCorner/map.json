@@ -2,9 +2,9 @@
   "id": "MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER",
   "name": "BattleFrontier_ExchangeServiceCorner",
   "layout": "LAYOUT_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER",
-  "music": "MUS_B_TOWER_RS",
+  "music": "MUS_VERDANTURF",
   "region": "REGION_HOENN",
-  "region_map_section": "MAPSEC_BATTLE_FRONTIER",
+  "region_map_section": "MAPSEC_BATTLE_RESORT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -131,6 +131,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BattleFrontier_ExchangeServiceCorner_EventScript_Girl",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 2,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BattleFrontier_Lounge7_EventScript_LeftMoveTutor",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 12,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BattleFrontier_Lounge7_EventScript_RightMoveTutor",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -138,22 +164,22 @@
       "x": 7,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
-      "dest_warp_id": "6"
+      "dest_map": "MAP_BATTLE_RESORT",
+      "dest_warp_id": "2"
     },
     {
       "x": 6,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
-      "dest_warp_id": "6"
+      "dest_map": "MAP_BATTLE_RESORT",
+      "dest_warp_id": "2"
     },
     {
       "x": 8,
       "y": 10,
       "elevation": 0,
-      "dest_map": "MAP_BATTLE_FRONTIER_OUTSIDE_EAST",
-      "dest_warp_id": "6"
+      "dest_map": "MAP_BATTLE_RESORT",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

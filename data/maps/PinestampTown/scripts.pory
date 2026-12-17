@@ -9,6 +9,7 @@ mapscripts PinestampTown_MapScripts {
         }
         call(PinestampTown_EventScript_CheckTycoon)
         call(PinestampTown_EventScript_DressUp)
+        callnative(Ranch_HandsLeaveTown)
     }
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN) && !flag(FLAG_TEMP_PINESTAMP_FESTIVAL)) {

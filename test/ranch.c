@@ -17,6 +17,7 @@
 #include "pokemon_storage_system.h"
 #include "random.h"
 #include "ranch.h"
+#include "ranch_hands.h"
 #include "regions.h"
 #include "rtc.h"
 #include "save.h"
@@ -521,6 +522,8 @@ TEST("Ranch: the road needs the third piece of land and two hearts with Uncle Se
 
 TEST("Ranch: the paddock costs ¥20,000, or nothing today and ¥22,000 over twenty markets")
 {
+    u32 i;
+
     Allotment_DebugReset();
     Ranch_DebugReset();
     Ranch_DebugOpen();
@@ -537,28 +540,35 @@ TEST("Ranch: the paddock costs ¥20,000, or nothing today and ¥22,000 over twen
     SetMoney(&gSaveBlock1Ptr->money, 30000);
     EXPECT_EQ(Ranch_BuyPaddock(TRUE), RANCH_BUY_DONE);
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 30000);
+    EXPECT(RanchBooks_Move(25000)); // it comes out of the account
     Ranch_NewDay(7); // a Wednesday and a Saturday, whatever today is
     EXPECT_EQ(RANCH->loanPaymentsLeft, 18);
-    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 27800);
-    Ranch_NewDay(700);
+    EXPECT_EQ(RANCH->account, 22800);
+    for (i = 0; i < 9; i++)
+        Ranch_NewDay(7);
     EXPECT_EQ(RANCH->loanPaymentsLeft, 0);
-    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 8000);
+    EXPECT_EQ(RANCH->account, 3000);
+    Ranch_NewDay(7);
+    EXPECT_EQ(RANCH->account, 3000);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 5000); // and the purse is left alone
 }
 
-TEST("Ranch: a loan payment the player can't make is left for later")
+TEST("Ranch: a loan payment the account can't make is left for later")
 {
     StartRanch();
-    SetMoney(&gSaveBlock1Ptr->money, 1500);
-    Ranch_NewDay(70);
+    SetMoney(&gSaveBlock1Ptr->money, 9000);
+    EXPECT(RanchBooks_Move(1500));
+    Ranch_NewDay(56);
     EXPECT_EQ(RANCH->loanPaymentsLeft, 19);
-    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 400);
+    EXPECT_EQ(RANCH->account, 400);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 7500);
     SetMoney(&gSaveBlock1Ptr->money, 19 * 1100);
     EXPECT_EQ(Ranch_PayOffLoan(), RANCH_BUY_DONE);
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 0);
     EXPECT_EQ(RANCH->loanPaymentsLeft, 0);
 }
 
-TEST("Ranch: Deng's six lessons can be done in order")
+TEST("Ranch: Deng's eight lessons can be done in order")
 {
     u32 i;
 
@@ -636,10 +646,33 @@ TEST("Ranch: Deng's six lessons can be done in order")
     EXPECT(Ranch_HatchEgg(Ranch_GetEgg(0)));
     EXPECT_EQ(Ranch_GetQuestState(), RANCH_QUEST_DONE);
     Ranch_StartNextQuest();
-    EXPECT_EQ(Ranch_GetQuestState(), RANCH_QUESTS_OVER);
+
+    // a hand
+    EXPECT_EQ(RANCH->quest, RANCH_QUEST_HANDS);
     EXPECT(Ranch_CanBreed());
+    EXPECT_EQ(Ranch_GetQuestState(), RANCH_QUEST_TO_DO);
+    SetMoney(&gSaveBlock1Ptr->money, 20000);
+    EXPECT_EQ(RanchHands_Hire(RANCH_PERSON_BOON), RANCH_HIRE_NO_MONEY);
+    EXPECT(RanchBooks_Move(20000));
+    EXPECT_EQ(RanchHands_Hire(RANCH_PERSON_BOON), RANCH_HIRE_DONE);
+    EXPECT_EQ(Ranch_GetQuestState(), RANCH_QUEST_DONE);
     Ranch_StartNextQuest();
-    EXPECT_EQ(RANCH->quest, RANCH_QUEST_HANDS); // phase 10 starts here
+
+    // and a profit, once there's something to sell
+    EXPECT_EQ(Ranch_GetBuildingPrice(RANCH_BUILDING_PADDOCK2), 12000);
+    Ranch_NewDay(7);
+    EXPECT_EQ(Ranch_GetQuestState(), RANCH_QUEST_TO_DO);
+    gSaveBlock3Ptr->allotment.goods[ALLOTMENT_GOOD_CUSHION] = 30;
+    Ranch_NewDay(7);
+    EXPECT_EQ(Ranch_GetQuestState(), RANCH_QUEST_DONE);
+    EXPECT_EQ(RANCH->books[0][RANCH_BOOK_UPKEEP], 0);
+    Ranch_StartNextQuest();
+    EXPECT_EQ(Ranch_GetQuestState(), RANCH_QUESTS_OVER);
+    EXPECT_EQ(Ranch_GetBuildingPrice(RANCH_BUILDING_PADDOCK2), 6000);
+    Ranch_StartNextQuest();
+    EXPECT_EQ(RANCH->quest, RANCH_QUEST_COUNT);
+    Ranch_NewDay(7);
+    EXPECT_EQ(RANCH->books[0][RANCH_BOOK_UPKEEP], -500);
 }
 
 TEST("Ranch: the pair wait until there's room for both")
@@ -720,6 +753,8 @@ TEST("Ranch: people in town order what the ranch can make, and only what it can"
 TEST("Ranch: Deng's news is only ever what's true, and each thing is said once while it lasts")
 {
     StartRanch();
+    EXPECT_EQ(Ranch_GetNews(), RANCH_NEWS_SHORT); // there's a loan, and nothing in the account
+    RANCH->account = RANCH->opening = 1100;
     EXPECT_EQ(Ranch_GetNews(), RANCH_NEWS_NONE); // an empty bin with nobody to feed isn't news
     ASSUME(Leave(SPECIES_CHANSEY) == 0);
     EXPECT_EQ(Ranch_GetNews(), RANCH_NEWS_NO_FEED);
@@ -800,6 +835,9 @@ TEST("Ranch: even the longest report fits the phone's box and its buffer")
         RANCH->animals[i].hungry = TRUE;
     }
     gSaveBlock3Ptr->allotment.goods[ALLOTMENT_GOOD_WOOL] = Allotment_GetStoreLimit();
+    for (i = 0; i < RANCH_HAND_COUNT; i++)
+        RANCH->hands[i] = (struct RanchHand){.who = RANCH_PERSON_WEI_JIE, .away = TRUE};
+    RANCH->books[0][RANCH_BOOK_WAGES] = -9999999;
     Ranch_GetPhoneReport(gStringVar4);
     EXPECT_LT(StringLength(gStringVar4), 900);
     text[1] = EOS;
@@ -1066,10 +1104,10 @@ TEST("Ranch: one pair until there's a hatchery, and nobody's in two")
     EXPECT_EQ(Ranch_CheckMate(2), RANCH_MATE_READY);
     EXPECT(!Ranch_SetPair(1, 3, 2));
     SetMoney(&gSaveBlock1Ptr->money, 11999);
-    EXPECT_EQ(Ranch_BuyHatchery(), RANCH_BUY_NO_MONEY);
+    EXPECT_EQ(Ranch_Build(RANCH_BUILDING_HATCHERY), RANCH_BUY_NO_MONEY);
     SetMoney(&gSaveBlock1Ptr->money, 12500);
-    EXPECT_EQ(Ranch_BuyHatchery(), RANCH_BUY_DONE);
-    EXPECT_EQ(Ranch_BuyHatchery(), RANCH_BUY_DONE); // and it's only paid for once
+    EXPECT_EQ(Ranch_Build(RANCH_BUILDING_HATCHERY), RANCH_BUY_DONE);
+    EXPECT_EQ(Ranch_Build(RANCH_BUILDING_HATCHERY), RANCH_BUY_DONE); // and it's only paid for once
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 500);
     EXPECT(!Ranch_SetPair(1, 3, 1));
     EXPECT(Ranch_SetPair(1, 3, 2));
@@ -1213,6 +1251,7 @@ TEST("Ranch: an egg isn't an animal: it isn't fed, brushed, seen outside, counte
     ASSUME(Ranch_TakeMon(1));
     EXPECT(!Ranch_HasHerder());
     EXPECT(!Ranch_HasWorker(RANCH_WORK_HERDING));
+    RANCH->loanPaymentsLeft = 0;
     EXPECT_EQ(Ranch_GetNews(), RANCH_NEWS_PAIR_EGG); // an empty bin doesn't matter to an egg
     EXPECT(Ranch_HatchEgg(2));
     EXPECT(!Ranch_HasHerder());
@@ -1470,12 +1509,14 @@ TEST("Ranch: only the right Pokémon goes to an order, once, and it's paid for")
     EXPECT_EQ(Ranch_CheckOrder(egg), RANCH_ORDER_FITS);
     EXPECT_EQ(Ranch_CheckOrder(egg + 1), RANCH_ORDER_NONE);
     EXPECT(Ranch_SellToOrder(egg));
-    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 9100);
+    EXPECT_EQ(RANCH->account, 9000);
+    EXPECT_EQ(RANCH->books[0][RANCH_BOOK_ORDERS], 9000);
     EXPECT(!Ranch_IsHere(egg));
     EXPECT_EQ(Ranch_CountHerd(), 2);
     EXPECT(!Ranch_SellToOrder(egg));
     EXPECT_EQ(Ranch_CheckOrder(0), RANCH_ORDER_NONE);
-    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 9100);
+    EXPECT_EQ(RANCH->account, 9000);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 100);
 }
 
 TEST("Ranch: a ranch from before breeding carries on as it was")

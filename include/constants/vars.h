@@ -272,7 +272,7 @@
 #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
 #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
 #define VAR_GAVANI_CRYSTALS                              0x40FC // Orchid: Gavani Path. 0 the red walls are down, 1 the blue walls are down (was VAR_UNUSED_0x40FC)
-#define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
+#define VAR_FERRUM_BRIDGES                               0x40FD // Orchid: Ferrum Shrine. The column the player crossed each room by, five bits a room (was VAR_UNUSED_0x40FD)
 #define VAR_TIKSI_STORY                                  0x40FE // Orchid: Tiksi. 0 not started, 1 Stern's call is waiting in Telok Town, 2 Stern has called, 3 has heard Stern out at Wavebreak
 #define VAR_CHANGU_GYM_PASSES                            0x40FF // Orchid: Changu Gym, the pass on each of the five desks, 3 bits each; 0 before Reception (src/changu_gym.c)
 

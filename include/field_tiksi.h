@@ -9,4 +9,10 @@ const struct SpritePalette *Tiksi_GetFieldEffectPalette(const struct SpritePalet
 void GavaniPath_SetCrystals(void);
 void GavaniPath_TouchCrystal(void);
 
+// Ferrum Shrine's iron boulders (specials)
+void FerrumShrine_PushBoulder(void);
+void FerrumShrine_FillChasms(void);
+void FerrumShrine_KeepBridge(void);
+u16 FerrumShrine_GetBridge(void);
+
 #endif // GUARD_FIELD_TIKSI_H
