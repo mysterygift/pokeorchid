@@ -353,15 +353,15 @@ To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, th
 
 ## The rebuilt plant
 
-**The owner picked look A (17 December).** They also want its sides to look like a continuous part of the central building: two versions, A1 and A2, are waiting for them. **Still mockups only. Nothing goes in until they've seen those and the new tubes.** The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
+**The owner picked look A2 (17 December):** "I like building A2". The sides join the middle, and the two blue roofs stay. **The plant and the building work are still mockups.** Neither goes in until the owner has seen the new crane (`43`) and the cut-open tube (`44`, `45`). A2 with every pick in it is `46`, and the membrane hall is `47`. The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
 
 All three looks keep the same gate, road, pipes, lawns, middle block and front door. None has a chimney, a boiler or fuel. Sea water comes in through the two pipes, pumps push it through racks of membranes, and Senoko's turbines supply the power, through the transformer on the left-hand lawn.
 
 | Look | Sheet | What it is | Tiles reused | Tiles new or from the Power Plant |
 |---|---|---|---|---|
-| **A. The same building (the owner's pick)** | `25` | The boiler house comes back as a second blue hall, with the membranes behind glass. Two fresh-water tanks on its roof | 99 | 146 |
-| **A1. One building** (suggested) | `38` | A, with the middle's ground floor, windows, piers, white bands and parapet carried right across, and one flat grey roof | 75 | 186 |
-| **A2. Blue roofs kept** | `38` | The same front as A1, with the two blue roofs left as they are in A | 86 | 165 |
+| A. The same building (picked first) | `25` | The boiler house comes back as a second blue hall, with the membranes behind glass. Two fresh-water tanks on its roof | 99 | 146 |
+| A1. One building | `38` | A, with the middle's ground floor, windows, piers, white bands and parapet carried right across, and one flat grey roof | 75 | 186 |
+| **A2. Blue roofs kept (the owner's pick)** | `38` | The same front as A1, with the two blue roofs left as they are in A | 86 | 165 |
 
 B (glass from end to end, `26`) and C (a garden on the roof, `27`) weren't picked.
 
@@ -374,17 +374,19 @@ The owner, 17 December: "Maybe change the sides of the building though to look m
 - The middle still stands one square forward, with the sign and the way in.
 - **At the game's screen size A1 and A2 look almost the same** (`39`), because the roof is off the top of the screen. They only differ when the camera moves up.
 - From the path, A shows two rows of tubes and A1 and A2 show one, as their windows sit one square higher.
-- The building work is drawn to match each (`40`). It takes 202 new tiles for A1 and 200 for A2.
+- The building work is drawn to match each (`40`). For A2, with the picked pieces, it takes 98 tiles again and 223 new.
 
 ### The membrane tubes
 
-The owner, 17 December: "It's because the ends of the tubes in V2 don't seem to connect to the faces". So each body is now its own round end swept backwards (`36`, `37`): one width, one outline, one set of shading. The blue band goes round the tube. There are a quarter as many, twice as wide. Only the top row shows its full length, and the row below tucks in under it. The tubes behind the glass outside are the same ones. A tube cut open on a stand shows visitors the rolled-up membrane inside.
+The owner, 17 December: "It's because the ends of the tubes in V2 don't seem to connect to the faces". So each body is now its own round end swept backwards (`36`, `37`): one width, one outline, one set of shading. The blue band goes round the tube. There are a quarter as many, twice as wide. Only the top row shows its full length, and the row below tucks in under it. The tubes behind the glass outside are the same ones. The owner: "Membrane tube V3 is great".
+
+**One tube is cut open on a stand for visitors** (`44`, `45`). The owner asked for a perspective pass on it, so V2 lies on its side with its cut ends turned towards us. There's the white casing, then the blue membrane rolled up inside it, then the thin pipe that carries the clean water out. The stand shows its top, and two cradles hold the tube. It's a little fatter than the tubes in the racks, because at their size the roll can't be seen. It takes up 4 x 3 squares.
 
 **What the player can see.** From the door, all the looks are the same, because only the middle block fits on the screen. The membranes come into view a few steps to either side. The roof is only ever seen if the camera moves up over it, as it does at the gate today. So the rebuilt plant needs a camera move like that the first time. Sheet `39` has game-size screens.
 
 **The building work** (`29`) is a layout of its own between the two. The crater is filled with sand. The intake is nearly finished, the middle has its ground floor, and the left wing is steel. Barriers stop the player in the forecourt. For A as it was, it uses 119 tiles again and 167 that are new or from the Power Plant.
 
-**Inside** (`30`): one room, where the filter hall was. Sea water on the left, pumps, racks, drinking water on the right. 82 tiles again, 45 new. The owner asked for work on this room, so it's taken to be going in. It would add:
+**Inside** (`30`): one room, where the filter hall was. Sea water on the left, pumps, racks, drinking water on the right. 61 tiles again, 73 new. The owner asked for work on this room, so it's taken to be going in. It would add:
 
 - a place to see what the player's fight was for, with the workers they freed in the filter hall
 - someone to explain the membranes in a line or two
@@ -401,19 +403,34 @@ What the second pass got wrong, measured against vanilla:
 
 - **Outlines were too pale.** Vanilla's machines, rails and boulders have dark slate round 90 to 99% of their edge. Most of ours had between 16 and 72%.
 - **Too much fine detail:** thin ladders, ragged edges, glints one pixel wide.
-- **Some pieces weren't needed.** The crane's mast and cab are now Mossdeep's rocket gantry, the pump is the hideout's domed machine, and the roof trough holds General's bush.
+- **Some pieces weren't needed.** The crane's mast is now Mossdeep's rocket gantry.
 
-The tank and the transformer belong to the Power Plant, and the ones in the game still have the paler outline. If the owner likes this pass, they should match.
+### The owner's picks, piece by piece
 
-### The tiles already on dev
+The owner, 17 December: "I like the: New pipes, old smoke stack, new valve basin, new tank power plant; new crane (do a perspective pass on the top portion of it though), new transformer, old scaffolding, new roof trough, ew pressure vessels, I like the new rubble, old steel frame, new grille / If I'd dint comment on it don't change it".
 
-Every new tile from phases 1 to 7 had its perspective and shading pass. Beside vanilla, though, these stand out, mostly for their pale outlines: the **chimneys, pipes and pipe bends, rubble, fallen chimney, broken wall ends, hand wheels, valve basins, channels, grille, and the pipe pieces by the filters**. Sheet `34` has them before and after, next to vanilla. `35` shows the plant, the crater (with the broken walls) and the valve hall.
+| Piece | Version | Where it stands |
+|---|---|---|
+| Pipes, bends, the pipe between the filters, the pipe with a window | New | **On dev** |
+| Valve basin, grille | New | **On dev** |
+| Rubble and the heap of rubble | New: the boulders. The broken blocks and brick are dropped | **On dev** |
+| Chimneys | Old | Unchanged |
+| Fallen chimney, broken walls, hand wheels, channels, giant boiler | Not mentioned | Unchanged |
+| Tank, transformer, membrane tubes | New | Mockup. The Power Plant session looks after Senoko's own |
+| Crane | New, with its top redrawn (`43`) | Mockup. Waits for the owner |
+| Scaffolding, steel frame | Old | Mockup |
+| Roof light, pump | Not mentioned, so the old ones. The blue pump is back | Mockup |
+| Roof trough | New | Not used: A2 has none |
 
-**The rubble is now broken blocks and loose bricks** (`41`, and where it lies in `42`). An earlier try with Pacifidlog's boulders matched vanilla but looked like natural rocks. It uses the hideout's steel palette, which the crater and the boiler hall already load, so it needs no new colours.
+**The crane's top.** The arm, peak, cab and weight were flat and side-on while the mast and foot weren't. Now you see the arm's top as well as its front, the cab's roof and the weight's top, and the peak has four legs.
 
-These hold up and need no change: the giant boiler, the sign over the door, the furnace windows, and the recoloured pieces. The north-south road barrier is the version the owner picked, so it's left alone.
+### What went into the game
 
-**Nothing in the game has changed.** Squares, collision and palettes would stay the same. It takes slightly fewer tiles: 57 new at the plant (59 now), 135 at the crater (137) and 134 in the valve hall (139). The pipes are on Route 315 too, so they'd change there at the same time. Look for hand edits in `data/tilesets/secondary/desalination_*` before installing, as the owner edits art in place.
+The new pieces are in `art_game.py`: the second pass, with only the picked pieces swapped in. `install.py` and `install_inside.py` use it. The new basin's edges are cut to meet the old channels.
+
+- Before installing, both scripts were run unchanged, and they gave the game's files back exactly. So nobody had edited those tiles by hand.
+- Only the four tilesets changed. Squares, collision, elevation and behaviours are the same, and so is the valve puzzle's data.
+- In the emulator: Route 315, the plant, the filter hall, the valve hall with all six wheels turned, the boiler hall as you walk in, and the crater. The boulders that fall at the end of the boiler hall were only checked as a drawing.
 
 ### When it happens
 
@@ -425,7 +442,7 @@ These hold up and need no change: the giant boiler, the sign over the door, the 
 | 6, Courtney beaten | The building work. People in the towns talk about the rally |
 | 7, Matt beaten on the ship | The new plant is open, the water limits end, and the wells are filled in |
 
-It needs two more layouts of `DesalinationPlant`, picked by `VAR_WATER_PLANT_STATE`, and no new flags.
+It needs two more layouts of `DesalinationPlant` and one of `DesalinationPlant_FilterHall`, picked by `VAR_WATER_PLANT_STATE` as the player walks in, and no new flags. That's been proposed to the water plant's session, which owns the variable.
 
 ### Lines in the game that would have to change
 
@@ -442,9 +459,8 @@ Inka City's three stage 7 lines, about the ships leaving, the taps and the well,
 
 ### Questions for the owner
 
-1. **A1 or A2 for the sides, or A as it was?**
-2. **Are the new tubes clear now?**
-3. **Should the tiles already in the game be redrawn as in `34` and `35`?**
+1. **Is the crane right now?** (`43`)
+2. **Is the cut-open tube right now?** (`44`, `45`)
 
 ## Assumed
 

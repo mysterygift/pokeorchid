@@ -158,12 +158,12 @@ def main():
     if "--check" in sys.argv:
         return check()
     sheet("33_vanilla_rebuilt.png", "The rebuilt plant's new tiles beside vanilla Emerald's", (MEANS,), NEW, ra.pick(2))
-    sheet("34_vanilla_built.png", "The tiles already on dev beside vanilla Emerald's", ("The third pass is a mockup. Nothing in the game has changed.", MEANS), BUILT, two)
+    sheet("34_vanilla_built.png", "The tiles already on dev beside vanilla Emerald's", ("The game has the third pass of the pipes, rubble, valve basin and grille. The rest stayed as they were.", MEANS), BUILT, two)
     yard, hole = (3 * 16, 20 * 16, 43 * 16, 36 * 16), (3 * 16, 13 * 16, 43 * 16, 36 * 16)
     cut = lambda f, a, b: f(a, False).render().crop(b)
     hall = lambda a: valves.room(0, a=a, people=False).render().crop((0, 0, 37 * 16, 16 * 16))
     kit.sheet("35_built_before_after.png", "The plant on dev: as it is, and redrawn closer to vanilla", [(c + n, i) for c, f in (("The plant, ", lambda a: cut(ex.intact, a, yard)), ("The crater, ", lambda a: cut(ex.ruin, a, hole)),
-              ("The valve hall, ", hall)) for n, i in (("before", f(two)), ("after", f(gen3)))], 2, 2, ("Mockups. Nothing in the game has changed.",))
+              ("The valve hall, ", hall)) for n, i in (("before", f(two)), ("after", f(gen3)))], 2, 2, ("The game has the third pass of the pipes, rubble, valve basins and grille only. The rest stayed as they were.",))
 
 
 if __name__ == "__main__":
