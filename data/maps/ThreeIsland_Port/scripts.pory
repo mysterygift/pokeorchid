@@ -1,13 +1,13 @@
 mapscripts ThreeIsland_Port_MapScripts {}
 
 script ThreeIsland_Port_EventScript_Woman {
-    msgbox(format("It's lovely to meet a traveller from Tosa."), MSGBOX_NPC)
+    msgbox(format("You're from Tosa? How lovely! You must try the Berry juice before you go. Tell them I sent you."), MSGBOX_NPC)
 }
 
 script ThreeIsland_Port_EventScript_Biker1 {
-    msgbox(format("Ships used to dock at this port all day long."), MSGBOX_NPC)
+    msgbox(format("Ships used to dock here all day long. Now there's only one, and it comes at night with no lights on. I'm not being funny. It really does!"), MSGBOX_NPC)
 }
 
 script ThreeIsland_Port_EventScript_Biker2 {
-    msgbox(format("Ships used to dock at this port all day long."), MSGBOX_NPC)
+    msgbox(format("I come down here to think. Mostly I think about lunch."), MSGBOX_NPC)
 }

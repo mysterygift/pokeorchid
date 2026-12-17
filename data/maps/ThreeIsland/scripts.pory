@@ -1,27 +1,231 @@
 mapscripts ThreeIsland_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_THREE_ISLAND)
+        setflag(FLAG_TEMP_12) // Janine, until somebody spots her
+        if (!flag(FLAG_SEVII_LEAGUE_SIGNED) || var(VAR_SEVII_THREE) >= SEVII_THREE_GYM_OPEN) {
+            setflag(FLAG_TEMP_11) // the biker who isn't one
+        }
     }
 }
 
+// Three Island's quest (S3): some of the bikers drive at night for cash, and Janine is in the road with them, in disguise
+
 script ThreeIsland_EventScript_AntiBiker1 {
-    msgbox(format("The Sevii Islands are so peaceful. I could stay here forever."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (!flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("We used to have a bit of trouble with that lot. Then Janine gave them all jobs. They mend the fences, they carry the shopping. One of them does my mum's garden!"))
+    } elif (var(VAR_SEVII_THREE) < SEVII_THREE_GYM_OPEN) {
+        setvar(VAR_SEVII_THREE, SEVII_THREE_ASKED)
+        msgbox(format("Are you here for the Gym? You won't find Janine in it. She's out here with the bikers.\pSome of them have been going out at night again, and she wants to know who's paying. So she's dressed up as one of them!\pThere were five bikers in this road last week. Count them now.\pWhich one's her? I honestly couldn't tell you. But she's never told a joke in her life, if that helps."))
+    } elif (!flag(FLAG_SEVII_THREE_THANKS)) {
+        msgbox(format("You found her! I was standing right here and I still missed it.\pThe whole street got a full night's sleep. No engines! We had a whip-round, and this is for you."))
+        giveitem(ITEM_POISON_BARB)
+        if (var(VAR_RESULT) == TRUE) {
+            setflag(FLAG_SEVII_THREE_THANKS)
+        }
+    } else {
+        msgbox(format("It's so quiet at night now that I can hear the sea. I'd forgotten you could."))
+    }
+    release
+    end
 }
 
 script ThreeIsland_EventScript_AntiBiker2 {
-    msgbox(format("Each island has its own character. Have you visited them all?"), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_THREE) < SEVII_THREE_GYM_OPEN) {
+        setvar(VAR_SEVII_THREE, SEVII_THREE_ASKED)
+        msgbox(format("Janine's out there somewhere, in a leather jacket. Have a chat with each of them. I bet you anything she says “good day”."))
+    } elif (flag(FLAG_SEVII_BADGE03_GET)) {
+        msgbox(format("You've got our Badge! Janine doesn't hand those out to just anyone. Well done!"))
+    } else {
+        msgbox(format("They look frightening, but they're soft as butter. The big one knits."))
+    }
+    release
+    end
 }
 
-script ThreeIsland_EventScript_Biker {
-    msgbox(format("The roads on Three Island are short, so we ride in circles."), MSGBOX_NPC)
+script ThreeIsland_EventScript_BikerA {
+    lock
+    faceplayer
+    msgbox(format("All right? Nice weather for it. I've got a fence to mend at ten, and a birthday cake to drop off at eleven. Busy, busy!"))
+    call(ThreeIsland_EventScript_IsItYou)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("Me? Janine? Hahaha! Oi, lads, they think I'm Janine! I'm flattered, mate. I've got a beard under here."))
+    }
+    release
+    end
+}
+
+script ThreeIsland_EventScript_BikerB {
+    lock
+    faceplayer
+    if (var(VAR_SEVII_THREE) >= SEVII_THREE_GYM_OPEN) {
+        msgbox(format("No more nights for me. Janine's got me painting the harbour railings. It's all right, actually. You get to choose the colour."))
+        release
+        end
+    }
+    msgbox(format("What? I wasn't anywhere last night. Who's been saying I was somewhere?"))
+    call(ThreeIsland_EventScript_IsItYou)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("Janine? Where? Is she here? She's not here, is she?\pDon't do that to me!"))
+    }
+    release
+    end
+}
+
+script ThreeIsland_EventScript_BikerC {
+    lock
+    faceplayer
+    msgbox(format("I'm knitting a scarf for my Koffing. It keeps going up into the air before I can get the length."))
+    call(ThreeIsland_EventScript_IsItYou)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("Ha! Janine can't knit. I tried to teach her. She said it was “too many loose ends”."))
+    }
+    release
+    end
+}
+
+script ThreeIsland_EventScript_BikerD {
+    lock
+    faceplayer
+    if (var(VAR_SEVII_THREE) >= SEVII_THREE_GYM_OPEN) {
+        msgbox(format("I never liked those crates. You'd feel them in your teeth. Even the Muk wouldn't sit near them."))
+        release
+        end
+    }
+    msgbox(format("Nice bike, isn't she? Brand new. Cost a packet. I, er, saved up."))
+    call(ThreeIsland_EventScript_IsItYou)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("Nah, mate. Janine would've asked to see the receipt."))
+    }
+    release
+    end
+}
+
+script ThreeIsland_EventScript_BikerE {
+    lock
+    faceplayer
+    msgbox(format("You seen that new one, with the shiny boots? Doesn't say much. I told my best joke, the one about the Snorlax and the ferry. Not a flicker!"))
+    call(ThreeIsland_EventScript_IsItYou)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("Me? Get away! I fell off my bike at the weekend, and Janine's never fallen off anything."))
+    }
+    release
+    end
+}
+
+// Once the player knows she's here, they can ask. VAR_RESULT: YES if they did
+script ThreeIsland_EventScript_IsItYou {
+    if (var(VAR_SEVII_THREE) == SEVII_THREE_ASKED) {
+        msgbox(format("Ask whether this is Janine?"), MSGBOX_YESNO)
+    } else {
+        setvar(VAR_RESULT, NO)
+    }
+    return
+}
+
+script ThreeIsland_EventScript_Disguise {
+    lock
+    faceplayer
+    msgbox(format("Good day. I ride a motorcycle. I enjoy the wind, and the noise."))
+    call(ThreeIsland_EventScript_IsItYou)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Please move along. I am loitering."))
+        release
+        end
+    }
+    msgbox(format("…\pWhat gave me away? Was it the boots?\pVery well."))
+    closemessage
+    playse(SE_M_SAND_ATTACK)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    removeobject(LOCALID_THREE_ISLAND_DISGUISE)
+    clearflag(FLAG_TEMP_12)
+    addobject(LOCALID_THREE_ISLAND_JANINE)
+    delay(16)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    applymovement(LOCALID_THREE_ISLAND_JANINE, Common_Movement_FacePlayer)
+    applymovement(LOCALID_THREE_ISLAND_DINO, Common_Movement_ExclamationMark)
+    applymovement(LOCALID_THREE_ISLAND_DENZ, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    msgbox(format("I am Janine. Nine days I've stood in this road, and nobody looked twice. You have good eyes."))
+    msgbox(format("Janine?! We're done for! Denz, scatter!"))
+    msgbox(format("No. You will stay exactly where you are.\pChampion, these two drive at night. The others don't. Would you keep them busy for me? I'd do it myself, but this jacket doesn't bend."))
+    msgbox(format("You want busy? I'll give you busy!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_DINO, ThreeIsland_Text_DinoDefeat)
+    applymovement(LOCALID_THREE_ISLAND_DENZ, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("Look, I've got payments to make on this bike! Sorry about this!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_DENZ, ThreeIsland_Text_DenzDefeat)
+    applymovement(LOCALID_THREE_ISLAND_JANINE, ThreeIsland_Movement_JanineNods)
+    waitmovement(0)
+    msgbox(format("Now. Who pays you?"))
+    msgbox(format("I don't know his name! He's a man from the resort, on Five Island. Nice suit. Cash in an envelope.\pWe meet a boat at the old port, we take the crates across, and that's it, honest!"))
+    msgbox(format("And what is in the crates?"))
+    msgbox(format("He said not to ask. They're heavy, and they hum. It's one long note, and it never stops. You can feel it in your teeth."))
+    msgbox(format("They hum…\pThe box in my Gym does that. It's very quiet. You have to stand beside it at night.\pYou two will hand back the money and paint the harbour railings. All of them."))
+    msgbox(format("Yes, Janine. Sorry, Janine."))
+    applymovement(LOCALID_THREE_ISLAND_JANINE, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("Thank you, Champion. I've been away from my garden for too long. Come to the Gym when you're ready.\pYou found me once. I wonder whether you can do it again."))
+    closemessage
+    playse(SE_M_JUMP_KICK)
+    applymovement(LOCALID_THREE_ISLAND_JANINE, ThreeIsland_Movement_Leap)
+    waitmovement(0)
+    removeobject(LOCALID_THREE_ISLAND_JANINE)
+    setflag(FLAG_TEMP_11)
+    setflag(FLAG_TEMP_12)
+    setvar(VAR_SEVII_THREE, SEVII_THREE_GYM_OPEN)
+    release
+    end
+}
+
+script ThreeIsland_EventScript_JanineOnRoad { // she's never left here to be talked to
+    end
+}
+
+text ThreeIsland_Text_DinoDefeat {
+    format("That's me off the road!")
+}
+
+text ThreeIsland_Text_DenzDefeat {
+    format("There goes the bike!")
+}
+
+movement ThreeIsland_Movement_JanineNods {
+    walk_in_place_up
+    delay_8
+}
+
+movement ThreeIsland_Movement_Leap {
+    jump_2_up
+    set_invisible
+}
+
+// The Gym's door, until Janine's back (src/sevii_gyms.c)
+script ThreeIsland_EventScript_GymNotice {
+    lockall
+    msgbox(format("There's a card on the door. The writing is very neat.\p“Out on business. Back when it is finished. Do not ask what it is. Janine”\pUnder that, somebody else has written, “Ask the lads by the road!”"))
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        setvar(VAR_SEVII_THREE, SEVII_THREE_ASKED)
+    }
+    releaseall
+    end
 }
 
 script ThreeIsland_EventScript_Woman {
-    msgbox(format("A biker gang used to bother us here. Now they just ride up and down the island."), MSGBOX_NPC)
+    if (var(VAR_SEVII_THREE) >= SEVII_THREE_GYM_OPEN) {
+        msgbox(format("One of the bikers carried my shopping up from the harbour, and wouldn't take a thing for it. Wasn't that kind?"), MSGBOX_NPC)
+    } else {
+        msgbox(format("A biker gang used to bother us here. Now they carry our shopping! Although I did hear engines again last night, long after midnight…"), MSGBOX_NPC)
+    }
 }
 
 script ThreeIsland_EventScript_LittleBoy {
-    msgbox(format("I found a pretty shell on the beach today!"), MSGBOX_NPC)
+    msgbox(format("Doduo can run from here to Bond Bridge while I count to ten. I count quite slowly."), MSGBOX_NPC)
 }
 
 script ThreeIsland_EventScript_Doduo {
@@ -29,16 +233,16 @@ script ThreeIsland_EventScript_Doduo {
     faceplayer
     waitse
     playmoncry(SPECIES_DODUO, CRY_MODE_NORMAL)
-    msgbox(format("DODUO: Gwaa gwaa!"))
+    msgbox(format("Doduo: Gwaa gwaa!"))
     waitmoncry
     release
 }
 
 script ThreeIsland_EventScript_Biker6 {
-    msgbox(format("The roads on Three Island are short, so we ride in circles."), MSGBOX_NPC)
+    msgbox(format("The roads on Three Island are short, so we ride in circles. You get very good at turning left."), MSGBOX_NPC)
 }
 
 script ThreeIsland_EventScript_IslandSign {
-    msgbox(format("THREE ISLAND\n"
+    msgbox(format("Three Island\n"
         "Kin Island. Bond Bridge to the west."), MSGBOX_SIGN)
 }

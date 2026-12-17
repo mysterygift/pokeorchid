@@ -3,17 +3,29 @@
 // A Gym with its Leader away has a notice on its door: walking into the door reads it instead of going in (sLockedDoors).
 // One Island, the Switchboard: a cord joins two of the board's eight sockets, and the two warp pads with their shapes.
 // Two Island, the Mirror Hall: a reflection copies the player left for right; both have to stand on their pads at once.
-// The rooms are drawn and laid by dev_scripts/sevii (switchboard.py, mirror_hall.py), and the numbers below come from them.
+// Three Island, the Bramble Garden: five look-alikes (all in the map's scripts), and thorns that poison the team.
+// Four Island, the Cold Count: so many steps away from a lit stove, and then the cold sends the player back to the last one.
+// Seven Island, the Boulder Floors: boulders go down holes and have to rest on two switches on the floor below.
+// The rooms are drawn and laid by dev_scripts/sevii (switchboard.py, mirror_hall.py, bramble_garden.py, cold_count.py, boulder_floors.py), and the numbers below come from them.
 #include "global.h"
+#include "battle_setup.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
+#include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "pokemon.h"
+#include "overworld.h"
 #include "script.h"
 #include "sevii_gyms.h"
+#include "sound.h"
+#include "sprite.h"
 #include "constants/event_objects.h"
+#include "constants/flags.h"
 #include "constants/map_groups.h"
+#include "constants/opponents.h"
 #include "constants/sevii.h"
+#include "constants/songs.h"
 #include "constants/vars.h"
 
 // ---------------------------------------------------------------- locked doors
@@ -27,11 +39,18 @@ struct LockedDoor
 
 extern const u8 OneIsland_EventScript_GymNotice[];
 extern const u8 TwoIsland_EventScript_GymNotice[];
+extern const u8 ThreeIsland_EventScript_GymNotice[];
+extern const u8 FourIsland_EventScript_GymNotice[];
+extern const u8 FourIsland_Gym_EventScript_TooCold[];
+extern const u8 SevenIsland_EventScript_GymNotice[];
 
 static const struct LockedDoor sLockedDoors[] =
 {
     {MAP_ONE_ISLAND_GYM, VAR_SEVII_ONE, SEVII_ONE_GYM_OPEN, OneIsland_EventScript_GymNotice},
     {MAP_TWO_ISLAND_GYM, VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN, TwoIsland_EventScript_GymNotice},
+    {MAP_THREE_ISLAND_GYM, VAR_SEVII_THREE, SEVII_THREE_GYM_OPEN, ThreeIsland_EventScript_GymNotice},
+    {MAP_FOUR_ISLAND_GYM, VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN, FourIsland_EventScript_GymNotice},
+    {MAP_SEVEN_ISLAND_GYM_1F, VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN, SevenIsland_EventScript_GymNotice},
 };
 
 bool32 TrySeviiLockedDoor(u32 mapGroup, u32 mapNum)
@@ -303,5 +322,391 @@ void SeviiMirrorHall_Pad(void)
     {
         FlagSet(room->flag);
         gSpecialVar_Result = TRUE;
+    }
+}
+
+// ---------------------------------------------------------------- Three Island: the Bramble Garden
+// The player pushes into the thorns. VAR_RESULT: whether that poisoned anybody
+void SeviiBrambleGarden_Thorns(void)
+{
+    u32 i, status = STATUS1_POISON;
+
+    EndPlayerStep();
+    gSpecialVar_Result = FALSE;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+        enum Ability ability = GetMonAbility(mon);
+
+        if (species == SPECIES_NONE || species == SPECIES_EGG || GetMonData(mon, MON_DATA_HP) == 0 || GetMonData(mon, MON_DATA_STATUS) != STATUS1_NONE)
+            continue;
+        if (GetSpeciesType(species, 0) == TYPE_POISON || GetSpeciesType(species, 1) == TYPE_POISON
+         || GetSpeciesType(species, 0) == TYPE_STEEL || GetSpeciesType(species, 1) == TYPE_STEEL
+         || ability == ABILITY_IMMUNITY || ability == ABILITY_PASTEL_VEIL)
+            continue;
+        SetMonData(mon, MON_DATA_STATUS, &status);
+        gSpecialVar_Result = TRUE;
+    }
+}
+
+// ---------------------------------------------------------------- Four Island: the Cold Count
+#define WARMTH          13      // stoves.py: steps away from a lit stove, the last of which is too many
+#define COAL            3
+#define HALL_TOP        9       // the cold part of the map
+#define HALL_BOTTOM     24
+#define FIRST_PAIR      0x27A   // the hall's metatiles from here on are in pairs (cold_count.py)
+#define COAL_TAKEN      0x8000  // the player has been to the bucket
+
+#define VAR_STOVES      VAR_SEVII_GYM_PUZZLE_STOVES     // a bit for each stove that burns the player's coal, and COAL_TAKEN
+#define VAR_COLD_STEPS  VAR_TEMP_1
+#define VAR_WARM_PLACE  VAR_TEMP_2                      // the last warm square: x | y << 8
+
+enum { STOVE_ALWAYS, STOVE_TRAINER, STOVE_COAL };
+
+static const struct
+{
+    u8 x;
+    u8 y;
+    u8 kind;
+    u16 trainer;
+} sStoves[] =
+{
+    {11, 23, STOVE_ALWAYS},
+    {5, 5, STOVE_ALWAYS},
+    {15, 5, STOVE_ALWAYS},
+    {10, 14, STOVE_TRAINER, TRAINER_SIGNE},
+    {13, 14, STOVE_TRAINER, TRAINER_BRAM},
+    {14, 21, STOVE_TRAINER, TRAINER_MAREN},
+    {2, 10, STOVE_COAL},
+    {2, 13, STOVE_COAL},
+    {7, 21, STOVE_COAL},
+    {8, 10, STOVE_COAL},
+    {9, 18, STOVE_COAL},
+    {15, 17, STOVE_COAL},
+    {18, 18, STOVE_COAL},
+};
+
+enum { STOVE_IS_LIT, STOVE_NOT_THEIRS_TO_LIGHT, STOVE_NO_COAL, STOVE_CAN_LIGHT }; // as in the map's scripts.pory
+
+static const u32 sColdGauge_Gfx[] = INCGFX_U32("graphics/misc/sevii_cold_gauge.png", ".4bpp", "-mwidth 2 -mheight 4");
+static const u16 sColdGauge_Pal[] = INCGFX_U16("graphics/misc/sevii_cold_gauge.png", ".gbapal");
+
+#define TAG_COLD_GAUGE      0x5E71
+#define GAUGE_FRAME(n)      {(const u8 *)sColdGauge_Gfx + (n) * (2 * 4 * TILE_SIZE_4BPP), 2 * 4 * TILE_SIZE_4BPP}
+
+static const struct SpriteFrameImage sColdGauge_Images[WARMTH + 1] =
+{
+    GAUGE_FRAME(0), GAUGE_FRAME(1), GAUGE_FRAME(2), GAUGE_FRAME(3), GAUGE_FRAME(4), GAUGE_FRAME(5), GAUGE_FRAME(6),
+    GAUGE_FRAME(7), GAUGE_FRAME(8), GAUGE_FRAME(9), GAUGE_FRAME(10), GAUGE_FRAME(11), GAUGE_FRAME(12), GAUGE_FRAME(13),
+};
+
+static const struct OamData sColdGauge_Oam = {.shape = SPRITE_SHAPE(16x32), .size = SPRITE_SIZE(16x32), .priority = 1};
+static const struct SpritePalette sColdGauge_Palette = {sColdGauge_Pal, TAG_COLD_GAUGE};
+
+static bool32 IsStoveLit(u32 stove)
+{
+    switch (sStoves[stove].kind)
+    {
+    case STOVE_ALWAYS:
+        return TRUE;
+    case STOVE_TRAINER:
+        return HasTrainerBeenFought(sStoves[stove].trainer);
+    default:
+        return VarGet(VAR_STOVES) >> stove & 1;
+    }
+}
+
+static u32 CountCoal(void)
+{
+    u32 i, used = 0;
+
+    if (!(VarGet(VAR_STOVES) & COAL_TAKEN))
+        return 0;
+    for (i = 0; i < ARRAY_COUNT(sStoves); i++)
+        used += VarGet(VAR_STOVES) >> i & 1;
+    return COAL - used;
+}
+
+static bool32 IsWarmAt(s32 x, s32 y)
+{
+    u32 i;
+
+    if (y < HALL_TOP || y > HALL_BOTTOM)
+        return TRUE;
+    for (i = 0; i < ARRAY_COUNT(sStoves); i++)
+    {
+        if (abs(x - sStoves[i].x) <= 1 && abs(y - sStoves[i].y) <= 1 && IsStoveLit(i))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// The thermometer. It empties a step at a time, and is only there where the cold is
+static void SpriteCB_ColdGauge(struct Sprite *sprite)
+{
+    u32 steps = min(VarGet(VAR_COLD_STEPS), WARMTH);
+
+    sprite->invisible = gSaveBlock1Ptr->pos.y < HALL_TOP || gSaveBlock1Ptr->pos.y > HALL_BOTTOM;
+    if (sprite->data[0] != steps)
+    {
+        sprite->data[0] = steps;
+        RequestSpriteFrameImageCopy(WARMTH - steps, sprite->oam.tileNum, sprite->images);
+    }
+}
+
+void SeviiColdCount_ShowGauge(void)
+{
+    static const struct SpriteTemplate template =
+    {
+        .tileTag = TAG_NONE,
+        .paletteTag = TAG_COLD_GAUGE,
+        .oam = &sColdGauge_Oam,
+        .images = sColdGauge_Images,
+        .anims = gDummySpriteAnimTable,
+        .callback = SpriteCB_ColdGauge,
+    };
+    u32 id;
+
+    LoadSpritePalette(&sColdGauge_Palette);
+    id = CreateSprite(&template, 16, 22, 0);
+    if (id != MAX_SPRITES)
+    {
+        gSprites[id].data[0] = -1;
+        gSprites[id].invisible = TRUE;
+    }
+}
+
+// Every square round a stove is one of a pair of metatiles: even in the cold, and the next one when the stove is lit
+void SeviiColdCount_Draw(void)
+{
+    u32 i;
+    s32 x, y;
+
+    for (i = 0; i < ARRAY_COUNT(sStoves); i++)
+    {
+        u32 lit = IsStoveLit(i);
+
+        for (y = sStoves[i].y - 1; y <= sStoves[i].y + 1; y++)
+        {
+            for (x = sStoves[i].x - 1; x <= sStoves[i].x + 1; x++)
+            {
+                u32 metatile = MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET);
+                u32 collision = MapGridGetCollisionAt(x + MAP_OFFSET, y + MAP_OFFSET) << MAPGRID_COLLISION_SHIFT;
+
+                if (metatile >= FIRST_PAIR)
+                    MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, (metatile & ~1) | lit | collision);
+            }
+        }
+    }
+    if (IsWarmAt(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y))
+    {
+        VarSet(VAR_COLD_STEPS, 0);
+        VarSet(VAR_WARM_PLACE, gSaveBlock1Ptr->pos.x | gSaveBlock1Ptr->pos.y << 8);
+    }
+}
+
+void SeviiColdCount_Redraw(void)
+{
+    SeviiColdCount_Draw();
+    DrawWholeMapView();
+}
+
+// After each of the player's steps. TRUE if that was one too many
+bool32 SeviiColdCount_Step(void)
+{
+    u32 steps, place;
+
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_FOUR_ISLAND_GYM) || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_FOUR_ISLAND_GYM))
+        return FALSE;
+    if (IsWarmAt(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y))
+    {
+        VarSet(VAR_COLD_STEPS, 0);
+        VarSet(VAR_WARM_PLACE, gSaveBlock1Ptr->pos.x | gSaveBlock1Ptr->pos.y << 8);
+        return FALSE;
+    }
+    steps = VarGet(VAR_COLD_STEPS) + 1;
+    VarSet(VAR_COLD_STEPS, steps);
+    if (steps < WARMTH)
+    {
+        if (steps >= WARMTH - 4)
+            PlaySE(SE_BALL_TRAY_BALL);
+        return FALSE;
+    }
+    place = VarGet(VAR_WARM_PLACE);
+    gSpecialVar_0x8004 = place & 0xFF;
+    gSpecialVar_0x8005 = place >> 8;
+    ScriptContext_SetupScript(FourIsland_Gym_EventScript_TooCold);
+    return TRUE;
+}
+
+static u32 GetFacedStove(void)
+{
+    u32 i;
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    for (i = 0; i < ARRAY_COUNT(sStoves); i++)
+    {
+        if (sStoves[i].x == x - MAP_OFFSET && sStoves[i].y == y - MAP_OFFSET)
+            break;
+    }
+    return i;
+}
+
+// The player looks at a stove. VAR_RESULT: how it is; VAR_0x8004: how many lumps of coal they have
+void SeviiColdCount_Stove(void)
+{
+    u32 stove = GetFacedStove();
+
+    gSpecialVar_0x8004 = CountCoal();
+    if (stove == ARRAY_COUNT(sStoves) || IsStoveLit(stove))
+        gSpecialVar_Result = STOVE_IS_LIT;
+    else if (sStoves[stove].kind == STOVE_TRAINER)
+        gSpecialVar_Result = STOVE_NOT_THEIRS_TO_LIGHT;
+    else
+        gSpecialVar_Result = gSpecialVar_0x8004 == 0 ? STOVE_NO_COAL : STOVE_CAN_LIGHT;
+}
+
+// VAR_0x8004: how many lumps are left
+void SeviiColdCount_Light(void)
+{
+    u32 stove = GetFacedStove();
+
+    if (stove != ARRAY_COUNT(sStoves) && sStoves[stove].kind == STOVE_COAL && CountCoal() != 0)
+        VarSet(VAR_STOVES, VarGet(VAR_STOVES) | 1 << stove);
+    gSpecialVar_0x8004 = CountCoal();
+    SeviiColdCount_Redraw();
+}
+
+// VAR_RESULT: FALSE if the player already has all the coal there is to carry
+void SeviiColdCount_CheckBucket(void)
+{
+    gSpecialVar_0x8004 = CountCoal();
+    gSpecialVar_Result = gSpecialVar_0x8004 != COAL;
+}
+
+// Fills the player's pockets, and lets the stoves they lit go out
+void SeviiColdCount_TakeCoal(void)
+{
+    VarSet(VAR_STOVES, COAL_TAKEN);
+    SeviiColdCount_Redraw();
+}
+
+// ---------------------------------------------------------------- Seven Island: the Boulder Floors, and Tanoby Key
+// Upstairs a boulder goes down a hole as in any cave (HandleBoulderFallThroughHole), and downstairs one lies under each hole that has had one.
+// A hole with a boulder in it is shut to everybody, so nothing can land on top of it. dev_scripts/sevii/boulder_floors.py proves that the way
+// through exists and that nobody can be shut in. Its rules must match these.
+#define PUZZLE_TOP      9       // the rooms' rows on both maps. The paving below them is too smooth for a boulder to bite on
+#define PUZZLE_BOTTOM   16
+#define TILE_HOLE_SHUT  0x3A0
+#define TILE_DOORWAY    0x3A5
+#define TILE_SILL       0x3A3
+
+extern const u8 SevenIsland_SevaultCanyon_TanobyKey_EventScript_Filled[];
+
+static const struct Coords8 sHoles[] = {{9, 11}, {8, 12}, {4, 13}};
+static const struct Coords8 sSwitches[] = {{4, 10}, {5, 11}};
+static const struct Coords8 sStoneDoor = {6, 8};
+static const struct Coords8 sKeyHollows[] = {{7, 2}, {4, 4}, {10, 4}, {5, 6}, {9, 6}, {5, 8}, {9, 8}};
+
+static bool32 IsMap(u32 map)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) == map;
+}
+
+static bool32 IsBoulderOn(const struct Coords8 *at)
+{
+    u32 id = GetObjectEventIdByXY(at->x + MAP_OFFSET, at->y + MAP_OFFSET);
+
+    return id != OBJECT_EVENTS_COUNT && gObjectEvents[id].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER;
+}
+
+static u32 CountBoulders(const struct Coords8 *at, u32 count)
+{
+    u32 i, boulders = 0;
+
+    for (i = 0; i < count; i++)
+        boulders += IsBoulderOn(&at[i]);
+    return boulders;
+}
+
+// Upstairs, as the player comes in. From the town everything's put back, unless the door downstairs is already open
+void SeviiBoulderFloors_Enter(void)
+{
+    if (FlagGet(FLAG_SEVII_BOULDER_DOOR) || (gLastUsedWarp.mapGroup << 8 | gLastUsedWarp.mapNum) == MAP_SEVEN_ISLAND_GYM_B1F)
+        return;
+    FlagClear(FLAG_SEVII_BOULDER1_FELL);
+    FlagClear(FLAG_SEVII_BOULDER2_FELL);
+    FlagSet(FLAG_SEVII_HIDE_BOULDER_HOLE1);
+    FlagSet(FLAG_SEVII_HIDE_BOULDER_HOLE2);
+    FlagSet(FLAG_SEVII_HIDE_BOULDER_HOLE3);
+}
+
+// Either floor, as it loads
+void SeviiBoulderFloors_Draw(void)
+{
+    u32 i;
+
+    if (IsMap(MAP_SEVEN_ISLAND_GYM_1F))
+    {
+        for (i = 0; i < ARRAY_COUNT(sHoles); i++)
+        {
+            if (!FlagGet(FLAG_SEVII_HIDE_BOULDER_HOLE1 + i))
+                MapGridSetMetatileIdAt(sHoles[i].x + MAP_OFFSET, sHoles[i].y + MAP_OFFSET, TILE_HOLE_SHUT | MAPGRID_COLLISION_MASK);
+        }
+    }
+    else if (FlagGet(FLAG_SEVII_BOULDER_DOOR))
+    {
+        MapGridSetMetatileIdAt(sStoneDoor.x + MAP_OFFSET, sStoneDoor.y - 1 + MAP_OFFSET, TILE_DOORWAY);
+        MapGridSetMetatileIdAt(sStoneDoor.x + MAP_OFFSET, sStoneDoor.y + MAP_OFFSET, TILE_SILL);
+    }
+}
+
+// A boulder's on a switch. VAR_RESULT: whether that's both of them, and the door was shut until now
+void SeviiBoulderFloors_Switch(void)
+{
+    gSpecialVar_Result = FALSE;
+    if (!FlagGet(FLAG_SEVII_BOULDER_DOOR) && CountBoulders(sSwitches, ARRAY_COUNT(sSwitches)) == ARRAY_COUNT(sSwitches))
+    {
+        FlagSet(FLAG_SEVII_BOULDER_DOOR);
+        gSpecialVar_Result = TRUE;
+    }
+}
+
+bool32 SeviiGyms_StopsBoulder(s32 x, s32 y)
+{
+    if (!IsMap(MAP_SEVEN_ISLAND_GYM_1F) && !IsMap(MAP_SEVEN_ISLAND_GYM_B1F))
+        return FALSE;
+    return y < PUZZLE_TOP + MAP_OFFSET || y > PUZZLE_BOTTOM + MAP_OFFSET;
+}
+
+// After every push. The boulder's template keeps its place, so it doesn't go home when it's off the screen
+void SeviiGyms_BoulderPushed(struct ObjectEvent *boulder)
+{
+    u32 i;
+    s32 x = boulder->currentCoords.x - MAP_OFFSET, y = boulder->currentCoords.y - MAP_OFFSET;
+
+    if (IsMap(MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY))
+    {
+        SetObjEventTemplateCoords(boulder->localId, x, y);
+        if (CountBoulders(sKeyHollows, ARRAY_COUNT(sKeyHollows)) == ARRAY_COUNT(sKeyHollows))
+        {
+            LockPlayerFieldControls();
+            ScriptContext_SetupScript(SevenIsland_SevaultCanyon_TanobyKey_EventScript_Filled);
+        }
+    }
+    else if (IsMap(MAP_SEVEN_ISLAND_GYM_1F) || IsMap(MAP_SEVEN_ISLAND_GYM_B1F))
+    {
+        SetObjEventTemplateCoords(boulder->localId, x, y);
+        for (i = 0; IsMap(MAP_SEVEN_ISLAND_GYM_1F) && i < ARRAY_COUNT(sHoles); i++)
+        {
+            if (sHoles[i].x == x && sHoles[i].y == y)
+            {
+                FlagClear(FLAG_SEVII_HIDE_BOULDER_HOLE1 + i);
+                MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, TILE_HOLE_SHUT | MAPGRID_COLLISION_MASK);
+                CurrentMapDrawMetatileAt(x + MAP_OFFSET, y + MAP_OFFSET);
+            }
+        }
     }
 }

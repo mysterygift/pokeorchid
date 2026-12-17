@@ -1,1 +1,5 @@
 mapscripts SevenIsland_TanobyRuins_WeepthChamber_MapScripts {}
+
+script SevenIsland_TanobyRuins_WeepthChamber_EventScript_Wall {
+    msgbox(format("There's a picture carved in the stone. The two sleepers have woken up, and they've met.\pThe fire goes up and the water comes down. Between them, where the land should be, the wall has been left quite blank."), MSGBOX_SIGN)
+}

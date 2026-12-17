@@ -2,7 +2,7 @@
 
 The Sevii Islands are an archipelago off the coast of Kanto. All of them are in the game, with Trainers, wild Pokémon and people to talk to, but there's no story. This is the plan for one: a League of eight Gyms, Tycoon Lee's hotels, what sleeps under the islands, and the last of Faba.
 
-Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: the ferry (S0), the groundwork (S1), and One and Two Island with their Gyms (S2). **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
+Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: the ferry (S0), the groundwork (S1), One and Two Island with their Gyms (S2), and Seven Island with its Gym and the Tanoby chambers (S6). **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
 
 The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside them:
 
@@ -97,7 +97,7 @@ Each Gym is the game's own Gym building, 6 squares by 5, with its door in the fo
 | Four | 9, 16. Left of the Pokémon Center | One tree and some flowers. The sign moves |
 | Five | 10, 3. Left of the Pokémon Center | One red house, and a column of sand |
 | Six | 18, 14. Right of the traditional house | Nothing |
-| Seven | 14, 6. Right of the traditional house | A bite out of the rock. The sign moves |
+| Seven | 15, 6. Right of the traditional house | A bite out of the rock. The sign moves. One column further right than first agreed, because the lane beside the house is the only way up to the Pokémon Center |
 | Nine | 34, 15. On the top square | New |
 
 **The red house on Five Island** has people in it. They move into another house there, so nobody is lost.
@@ -206,7 +206,7 @@ Each island has a short quest, and each gives the main story one thing.
 - **Now:** Koga's daughter, grown up. She left Fuchsia's Gym to make one that was never her father's. Three Island asked her to do something about the bikers, so she gave them jobs.
 - **Quest:** some of the bikers have gone back to bad habits, driving at night for somebody who pays in cash. Janine has joined them in disguise. The player has to work out which biker she is. The cargo goes to Five Island.
 - **For the story:** the first sight of Faba's deliveries.
-- **Gym: the Bramble Garden.** A walled garden inside the Gym. Several people look just like Janine, and each says something true or false about the others. You work out who's who. Pushing through the thorns is quicker, but it poisons your team.
+- **Gym: the Bramble Garden.** A walled garden inside the Gym. Several people look just like Janine, and each says something true or false about the others. You work out who's who. Pushing through the thorns is quicker, but it poisons your team. *Built:* five of them, one to a bed of flowers, and exactly two tell the truth. `bramble_garden.py` proves there's one answer.
 - **Team:** Ariados, Weezing, Venomoth, Muk, **Crobat**.
 
 ### 4. Lorelei, Four Island (Ice, Tundra Badge)
@@ -214,7 +214,7 @@ Each island has a short quest, and each gives the main story one thing.
 - **Now:** Four Island is her home. Her house and her dolls are in the game already. She left the Elite Four to look after Icefall Cave, and thinks tourists leave too much litter.
 - **Quest:** the cave is melting from below, and Lee's people are still cutting ice. The player sees them off, then helps her bring the young Lapras out before a chamber floods.
 - **For the story:** the first proof that the heat is real, and that it comes from the direction of Mt. Ember.
-- **Gym: the Cold Count.** You can only take so many steps before the cold sends you back to the last stove. Trainers stand beside unlit stoves, and beating one lights theirs. The question is always which stove to light next. There's no sliding: Icefall Cave and Tiksi's Frigo Cave both have that.
+- **Gym: the Cold Count.** You can only take so many steps before the cold sends you back to the last stove. Trainers stand beside unlit stoves, and beating one lights theirs. The question is always which stove to light next. There's no sliding: Icefall Cave and Tiksi's Frigo Cave both have that. *Built:* 12 steps from a lit stove, three Trainers' stoves, and three lumps of coal for seven empty ones. `stoves.py` proves there's one set of three that gets you out, and the bucket by the door always has more.
 - **Team:** Dewgong, Cloyster, Jynx, Weavile, **Lapras**.
 
 ### 5. Morty, Five Island (Ghost, Wisp Badge)
@@ -382,10 +382,10 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S0** | The ferry (built) | S | Navel Rock's piers and planks on all seven islands, and the old sailor's own words | Done: every door, every harbour room and the whole ferry loop work in the game |
 | **S1** | The groundwork (built) | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, reserved Trainer slots and flags, a debug menu page, the League's book, the network machine and Celio at the Net Center | Done: a Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
 | **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you |
-| **S3** | Three and Four Island | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei goes | The same |
+| **S3** | Three and Four Island (built) | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei is gone | Done: both quests and both Gyms played from the locked door to the Badge. The ice hall was walked from stove to stove with the coal the solver says |
 | **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
 | **S5** | Six Island | L | Green Path, Outcast Island and Pattern Bush return, with Lucy | The same, and you can walk there from the Water Path |
-| **S6** | Seven Island | M | Crag, the Boulder Floors and the seven chambers of Tanoby Ruins | The same, and leaving puts every boulder back |
+| **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
 | **S7** | The sea routes | M | The four routes redrawn, the places to dive, and Soval Trench with its cave shut | Every route can be crossed both ways, and every dive comes back up |
 | **S8** | Nine Island | M | The village, its rooms, the ferry and the region map | You can sail there with seven Badges and not with six |
 | **S9** | Navel Rock | L | The Rock, Lance, the Quiet Walk, the quake and the theft | The eighth Badge sets off chapter 6, with Holon done and without |
@@ -411,10 +411,16 @@ Everything is in `dev_scripts/sevii/`:
 | `depth_kit.py`, `gyms_depth.py` | The perspective pass |
 | `switchboard.py`, `mirror_hall.py` | The first two Gyms' rooms |
 | `phase2.py` | S2's maps, Trainers and people. It can be run again |
+| `boulder_floors.py`, `crag_depth.py` | Seven Island's Gym: its two floors with the proof that nobody can be trapped, and its stone pieces with their perspective pass |
+| `phase6.py` | S6's maps, Trainers, people, carved slabs and wild Unown. It can be run again |
 
 A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shut until its Leader comes home, and a line in `Debug_EventScript_SeviiOpenGyms` (`data/scripts/debug.inc`).
 
 **A trap with step triggers:** a trigger whose script neither locks the player nor changes its own variable starts again every frame, and the player can't move. Use `TRIGGER_RUN_IMMEDIATELY` for one that shows no text, or end the step in C as `EndPlayerStep()` does.
+
+**Hidden items can't use the Sevii flags:** their number is too big for a hidden item's record, and it spills into the quantity. Use an item ball, or a flag from the vanilla hidden item range.
+
+**Holes** (`MB_MT_PYRE_HOLE`) need a warp event on the hole and another where the player lands.
 
 ## How the build is run
 

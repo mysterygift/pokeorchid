@@ -1,0 +1,220 @@
+// Four Island Gym: Lorelei's Cold Count (S3, docs/orchid/sevii.md). Away from a lit stove the player has so many steps before the cold sends
+// them back to the last one. Three Trainers' stoves light for good when they're beaten, and three lumps of coal light three more.
+// Rules: src/sevii_gyms.c. The hall and the proof that it can be crossed: dev_scripts/sevii/stoves.py. Tiles: dev_scripts/sevii/cold_count.py.
+// Nobody can be shut in: every step can be walked back, and the bucket always has more coal.
+
+const STOVE_IS_LIT = 0
+const STOVE_NOT_THEIRS_TO_LIGHT = 1
+const STOVE_NO_COAL = 2
+const STOVE_CAN_LIGHT = 3
+
+mapscripts FourIsland_Gym_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(SeviiColdCount_Draw)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        callnative(SeviiColdCount_ShowGauge)
+    }
+}
+
+script FourIsland_Gym_EventScript_TooCold {
+    lockall
+    playse(SE_M_ICY_WIND)
+    msgbox(format("It's too cold to go another step! {PLAYER} ran back to the last warm stove."))
+    closemessage
+    warpsilent(MAP_FOUR_ISLAND_GYM, VAR_0x8004, VAR_0x8005)
+    waitstate
+    releaseall
+    end
+}
+
+script FourIsland_Gym_EventScript_Stove {
+    lockall
+    callnative(SeviiColdCount_Stove)
+    switch (var(VAR_RESULT)) {
+        case STOVE_IS_LIT:
+            msgbox(format("The stove's lit. {PLAYER} held out both hands. That's better!"))
+        case STOVE_NOT_THEIRS_TO_LIGHT:
+            msgbox(format("It's full of coal, but it isn't lit. One of Lorelei's Trainers is looking after it."))
+        case STOVE_NO_COAL:
+            msgbox(format("The stove's empty, and {PLAYER} has no coal. There's a bucket of it by the door."))
+        case STOVE_CAN_LIGHT:
+            msgbox(format("The stove's empty. Light it with a lump of coal?"), MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES) {
+                closemessage
+                playse(SE_M_FLAME_WHEEL)
+                callnative(SeviiColdCount_Light)
+                waitse
+                switch (var(VAR_0x8004)) {
+                    case 0: msgbox(format("The stove's lit, and the snow's melting round it! That was the last lump."))
+                    case 1: msgbox(format("The stove's lit, and the snow's melting round it! One lump left."))
+                    default: msgbox(format("The stove's lit, and the snow's melting round it! Two lumps left."))
+                }
+            }
+    }
+    releaseall
+    end
+}
+
+script FourIsland_Gym_EventScript_Bucket {
+    lockall
+    callnative(SeviiColdCount_CheckBucket)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("A bucket of coal. {PLAYER} already has three lumps, and that's all a coat will hold."))
+        releaseall
+        end
+    }
+    if (var(VAR_SEVII_GYM_PUZZLE_STOVES) == 0) {
+        msgbox(format("A bucket of coal, with a card on it. “Three lumps each. No more. L.”\p{PLAYER} took three lumps."))
+        callnative(SeviiColdCount_TakeCoal)
+    } else {
+        msgbox(format("Fill up with three new lumps? The stoves {PLAYER} lit will go out."), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            callnative(SeviiColdCount_TakeCoal)
+            msgbox(format("{PLAYER} took three lumps. Out in the hall, the stoves went quiet."))
+        }
+    }
+    releaseall
+    end
+}
+
+script FourIsland_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_BADGE04_GET)) {
+        msgbox(format("You did it! I'm off to stand by a stove. I can't feel my thumbs."))
+    } else {
+        msgbox(format("H-hey, Champion! Welcome to Four Island's Gym! It's a bit fresh, isn't it?\pYou can go twelve steps from a lit stove. Take one more, and the cold will send you back to the last warm one. Watch the thermometer!\pSome stoves belong to the Trainers. Beat one and theirs stays lit for good. The rest are empty.\pThere's coal in that bucket, but only three lumps at a time. The trick's knowing which three stoves to spend them on.\pLorelei uses Ice-type Pokémon. Bring Fighting, Rock or Fire moves. And gloves!"))
+    }
+    release
+    end
+}
+
+script FourIsland_Gym_EventScript_Statue {
+    if (flag(FLAG_SEVII_BADGE04_GET)) {
+        msgbox(format("Four Island Pokémon Gym\pLorelei's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Four Island Pokémon Gym\pLorelei's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+script FourIsland_Gym_EventScript_Counter {
+    lockall
+    if (flag(FLAG_SEVII_BADGE04_GET)) {
+        msgbox(format("It's a box with a dial. There's frost on everything in this room but the box, and the needle's in the red.\pA little plate says “With the compliments of Grand Table”."))
+    } else {
+        msgbox(format("It's a box with a dial. There's frost on everything in this room but the box.\pA little plate says “With the compliments of Grand Table”."))
+    }
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ Lorelei
+
+script FourIsland_Gym_EventScript_Lorelei {
+    trainerbattle_single(TRAINER_LEADER_LORELEI, FourIsland_Gym_Text_Intro, FourIsland_Gym_Text_Defeat, FourIsland_Gym_EventScript_Defeated, NO_MUSIC)
+    if (flag(FLAG_SEVII_BADGE05_GET)) {
+        msgbox(format("Morty's Badge. Then you've been to the Memorial Pillar. I take flowers there in the spring. Don't tell people."), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(format("I went back down this morning. The water in the cave is a degree warmer than it was last week. Somebody is heating the sea, and I mean to find out who.\pFive Island is next. Wrap up your litter and take it with you."), MSGBOX_AUTOCLOSE)
+    }
+    end
+}
+
+script FourIsland_Gym_EventScript_Defeated {
+    setflag(FLAG_SEVII_BADGE04_GET)
+    settrainerflag(TRAINER_SIGNE)
+    settrainerflag(TRAINER_BRAM)
+    settrainerflag(TRAINER_MAREN)
+    callnative(SeviiColdCount_Redraw)
+    message(format("{PLAYER} received the Tundra Badge from Lorelei!"))
+    waitmessage
+    playfanfare(MUS_OBTAIN_BADGE)
+    waitfanfare
+    msgbox(format("That is yours. You needn't polish it. It looks better with frost on.\pI sat in a chair at the Indigo Plateau for years, waiting for people to come to me. Very few of them were worth the wait. You would have been.\pThe Lapras swims up to the harbour now, by the way. She lets the children feed her. I have asked them to stop, and they haven't."))
+    giveitem(ITEM_NEVER_MELT_ICE)
+    msgbox(format("It won't melt. At the rate things are going, it may be the only ice here that doesn't."))
+    release
+    end
+}
+
+text FourIsland_Gym_Text_Intro {
+    format("You're not shivering. Good. Then you counted.\pMost people run at the cold. It doesn't care how fast you are. It only cares how far you've gone.\pI'm Lorelei. I left the Elite Four to look after one cave and one small Gym, and I have never regretted it.\pYou helped me when you had no need to. Don't expect me to go easy on you for it.")
+}
+
+text FourIsland_Gym_Text_Defeat {
+    format("Well. That was rather warm.")
+}
+
+// ------------------------------------------------------------------ Trainers, each with a stove
+
+script FourIsland_Gym_EventScript_LightTheirs {
+    closemessage
+    playse(SE_M_FLAME_WHEEL)
+    callnative(SeviiColdCount_Redraw)
+    waitse
+    return
+}
+
+script FourIsland_Gym_EventScript_Signe {
+    trainerbattle_single(TRAINER_SIGNE, FourIsland_Gym_Text_SigneIntro, FourIsland_Gym_Text_SigneDefeat, FourIsland_Gym_EventScript_SigneLit)
+    msgbox(format("Don't spend coal just because you can reach a stove. Ask yourself where you'd go from there."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script FourIsland_Gym_EventScript_SigneLit {
+    call(FourIsland_Gym_EventScript_LightTheirs)
+    msgbox(format("There, that's my stove lit. Don't spend coal just because you can reach a stove. Ask yourself where you'd go from there."))
+    release
+    end
+}
+
+text FourIsland_Gym_Text_SigneIntro {
+    format("I've stood by a cold stove for two hours so that I'd be ready for you. Let's make it worth it!")
+}
+
+text FourIsland_Gym_Text_SigneDefeat {
+    format("At least I've warmed up.")
+}
+
+script FourIsland_Gym_EventScript_Bram {
+    trainerbattle_single(TRAINER_BRAM, FourIsland_Gym_Text_BramIntro, FourIsland_Gym_Text_BramDefeat, FourIsland_Gym_EventScript_BramLit)
+    msgbox(format("The way up to Lorelei's in the middle of the far wall, but nobody gets there up the middle. Go round by the west side."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script FourIsland_Gym_EventScript_BramLit {
+    call(FourIsland_Gym_EventScript_LightTheirs)
+    msgbox(format("Fair's fair, that's my stove lit. The way up to Lorelei's in the middle of the far wall, but nobody gets there up the middle. Go round by the west side."))
+    release
+    end
+}
+
+text FourIsland_Gym_Text_BramIntro {
+    format("My gran knitted me three jumpers, and I'm wearing all of them. I can't lift my arms, but I can still battle!")
+}
+
+text FourIsland_Gym_Text_BramDefeat {
+    format("Now I'm too hot.")
+}
+
+script FourIsland_Gym_EventScript_Maren {
+    trainerbattle_single(TRAINER_MAREN, FourIsland_Gym_Text_MarenIntro, FourIsland_Gym_Text_MarenDefeat, FourIsland_Gym_EventScript_MarenLit)
+    msgbox(format("We light ours for nothing, dear. It's only the empty ones that cost you. See all three of us first, and you'll save your coal."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script FourIsland_Gym_EventScript_MarenLit {
+    call(FourIsland_Gym_EventScript_LightTheirs)
+    msgbox(format("There you are, dear. We light ours for nothing. It's only the empty ones that cost you. See all three of us first, and you'll save your coal."))
+    release
+    end
+}
+
+text FourIsland_Gym_Text_MarenIntro {
+    format("I've swum off this island every morning for sixty years. You call this cold?")
+}
+
+text FourIsland_Gym_Text_MarenDefeat {
+    format("Oh, that did me good.")
+}

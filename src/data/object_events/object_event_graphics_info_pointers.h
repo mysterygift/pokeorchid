@@ -426,6 +426,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Carmine;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lostelle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Janine;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GrandTableCounter;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Crag;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PurpleMochi;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tractor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wagon;
@@ -893,6 +894,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LOSTELLE] = &gObjectEventGraphicsInfo_Lostelle,
     [OBJ_EVENT_GFX_JANINE] = &gObjectEventGraphicsInfo_Janine,
     [OBJ_EVENT_GFX_GRAND_TABLE_COUNTER] = &gObjectEventGraphicsInfo_GrandTableCounter,
+    [OBJ_EVENT_GFX_CRAG] = &gObjectEventGraphicsInfo_Crag,
     [OBJ_EVENT_GFX_PURPLE_MOCHI] = &gObjectEventGraphicsInfo_PurpleMochi,
     [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,
     [OBJ_EVENT_GFX_WAGON] = &gObjectEventGraphicsInfo_Wagon,

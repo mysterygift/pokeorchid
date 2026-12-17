@@ -16,10 +16,10 @@ FourIsland_House1_EventScript_FatMan::
 
 FourIsland_House1_EventScript_BodySlamTutor_Text_0:
 # 4 "data/maps/FourIsland_House1/scripts.pory"
-	.string "Big POKéMON win by sheer weight! That's\n"
+	.string "Big Pokémon win by sheer weight! That's\n"
 	.string "my philosophy.$"
 
 FourIsland_House1_EventScript_FatMan_Text_0:
 # 8 "data/maps/FourIsland_House1/scripts.pory"
-	.string "It's lovely to meet a traveller from\n"
-	.string "Tosa.$"
+	.string "Sit down, sit down! You must be frozen.\n"
+	.string "I've just put the kettle on.$"

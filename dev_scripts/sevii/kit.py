@@ -78,12 +78,12 @@ def gfx(n, note, folder='people', w=16, h=32, still=False, pal=True, frames=None
 
 
 # ---------------------------------------------------------------- Trainers
-def trainer(name, note, body):
-    """TRAINER_<NAME> in the lowest slot marked FREE (Sevii), with its entry in trainers.party. body: everything after the === line"""
+def trainer(name, note, body, last=False):
+    """TRAINER_<NAME> in the lowest slot marked FREE (Sevii), or the highest with last, and its entry in trainers.party. body: everything after the === line"""
     f, q = 'include/constants/opponents.h', 'src/data/trainers.party'; t, p = rd(f), rd(q); body = body.strip('\n') + '\n\n'
     was = re.search(r'#define TRAINER_%s\s.*' % name, t); assert not was or '// Sevii' in was[0], was and was[0]
     if not was:
-        m = re.search(r'#define (TRAINER_\w+)(\s+)(\d+)\s+// FREE \(Sevii\)', t); assert m, 'no FREE (Sevii) slot left'
+        m = list(re.finditer(r'#define (TRAINER_\w+)(\s+)(\d+)\s+// FREE \(Sevii\)', t)); m = m and m[-1 if last else 0]; assert m, 'no FREE (Sevii) slot left'
         old = m[1]; t = t[:m.start()] + f'#define TRAINER_{name}'.ljust(44) + m[3] + f'  // {note} (was {old})' + t[m.end():]; wr(f, t)
         p = p.replace(f'=== {old} ===', f'=== TRAINER_{name} ===', 1)
     i = p.index(f'=== TRAINER_{name} ==='); j = p.index('\n', i) + 1; k = p.find('\n=== ', j); k = len(p) if k < 0 else k + 1
@@ -115,8 +115,8 @@ def layout(name, cells, w, primary, secondary, border=None):
 
 
 def const(name):
-    """OneIsland_Gym -> ONE_ISLAND_GYM"""
-    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', name).upper().replace('__', '_')
+    """OneIsland_Gym_B1F -> ONE_ISLAND_GYM_B1F"""
+    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])(?<!\dF)(?!F\b)', '_', name).upper().replace('__', '_')
 
 
 def obj(gfx, x, y, script='0', move='FACE_DOWN', flag='0', id=None, trainer='NONE', sight=0, rx=0, ry=0, z=3):
@@ -164,7 +164,7 @@ class Set:
         self.pair = tsio.Pair('primary/' + primary, 'secondary/' + name); s = self.s = self.pair.s
         self.tiles, self.pals, self.metas, self.attrs = s.tiles, s.pals, s.metatiles, s.attrs
         while len(self.tiles) > 1 and not any(map(any, self.tiles[-1])): self.tiles.pop()
-        self.look = {}
+        self.look, self.free = {}, []
         for base_n, ts in ((0, self.pair.p.tiles), (512, self.tiles)):
             for i, t in enumerate(ts): self._know(t, base_n + i)
 
@@ -174,8 +174,17 @@ class Set:
     def tile(self, t):
         k = tuple(map(tuple, t))
         if not any(map(any, t)): return 0
+        if k not in self.look and self.free: n = self.free.pop(0); self.tiles[n - 512] = [list(r) for r in t]; self._know(t, n)
         if k not in self.look: self.tiles.append([list(r) for r in t]); self._know(t, 511 + len(self.tiles)); assert len(self.tiles) <= 512, 'full'
         return self.look[k]
+
+    def keep(self, ids):
+        """blanks every metatile but these and frees their tiles. Not for a tileset with animated tiles"""
+        for i in range(len(self.metas)):
+            if 512 + i not in ids: self.metas[i] = (0,) * 8; self.attrs[i] = 0
+        used = {e & 1023 for m in self.metas for e in m}; self.free = [n for n in range(513, 512 + len(self.tiles)) if n not in used]; gone = set(self.free)
+        for n in self.free: self.tiles[n - 512] = [[0] * 8 for _ in range(8)]
+        self.look = {k: v for k, v in self.look.items() if v & 1023 not in gone}
 
     def cut(self, im, pal):
         """a 16x16 picture as four entries in palette pal"""
