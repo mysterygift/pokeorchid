@@ -1,23 +1,24 @@
 # Changu base, warehouse, control tower and Gyms: restyle install list
 
-Status: **installed on 17 December 2026** (branch `claude/changu-restyle`), all but the copies in the two plants, listed next. The owner lifted the hold that day, once both plants were on dev.
+Status: **installed on 17 December 2026** (branch `claude/changu-restyle`), all but the copies in the Power Plant, listed next. The owner lifted the hold that day, once both plants were on dev.
 
 To redo the search, which compares finished pixels on every map and writes nothing:
 `.venv/bin/python -W ignore -B dev_scripts/airport_ops_tileset/where_used.py`
 It skips the secret bases and any map paired with the snow copy of General.
 
-## Still to do: the plants' copies
+## Still to do: the Power Plant's copies
 
-These hold copies of the old pieces, found on dev at 065f5c0a1d. They get a commit of their own, agreed first with whoever is working on each plant:
+These hold copies of the old pieces, found on dev at 065f5c0a1d. They get a commit of their own, agreed first with whoever is working on the plant:
 
 | Tileset | Copies |
 |---|---|
-| Desalination Plant | drums, sacks |
 | `gTileset_PowerPlantTurbines` (outside) | the loaded pallet; check the big crate and air containers too |
 | `gTileset_PowerPlantBasement2` | walls, generator, grating, blast door, big crate, vault |
 | `gTileset_PowerPlantInside` (Hall 1F, station cellar, switching station) | the tower's stairs |
 
-Until then, re-running either plant's install may pick up the new art part-way, as their scripts read the installed Changu files.
+Until then, re-running that plant's install may pick up the new art part-way, as its scripts read the installed Changu files.
+
+**Desalination Plant: done.** Its only copies were the blue drum (0x282), the orange drum (0x284) and the sacks (0x28C), all outside. `airport_ops_tileset/copies.py` redraws them from the installed warehouse, in palette 10, which only the drums used; ids, collision and every other block are unchanged. Its rooms and the ruin have no copies. Don't run `desalination_plant/install.py` as it is: it would put the drums and sacks in the old palettes. Picture: `dev_scripts/desalination_plant/mockups/changu_copies_before_after.png`.
 
 ## If you run the scripts again
 
