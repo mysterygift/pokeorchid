@@ -488,6 +488,18 @@ Debug_EventScript_AllotmentFurniture::
 	release
 	end
 
+@ Villa de Pula (docs/orchid/battle_resort.md): the keys, and then the same again takes them back and empties it
+Debug_EventScript_VillaKeys::
+	callnative Villa_DebugKeys
+	release
+	end
+
+@ The town has visitors the next time the player comes to it
+Debug_EventScript_VillaNextStep::
+	callnative Villa_DebugNextStep
+	release
+	end
+
 @ The tycoon (docs/orchid/pinestamp_tycoon.md): none, the offer, undercutting, the squeeze, the Co-op, gone. Then none again, with
 @ everything about him forgotten. The town changes the next time the player comes to it
 Debug_EventScript_TycoonAct::

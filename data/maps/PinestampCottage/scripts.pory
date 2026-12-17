@@ -134,7 +134,8 @@ script PinestampCottage_EventScript_Catalogue {
     goto(PinestampCottage_EventScript_CatalogueMenu)
 }
 
-script(local) PinestampCottage_EventScript_CatalogueMenu {
+// Villa de Pula's four use this one too
+script PinestampCottage_EventScript_CatalogueMenu {
     callnative(Cottage_CountFurniture)
     message("The furniture catalogue.\nYou've set out {STR_VAR_1} of 16 things.") // not format(), which takes the number to be wide
     waitmessage

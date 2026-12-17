@@ -2,6 +2,13 @@
 mapscripts BattleResort_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_BATTLE_RESORT)
+        callnative(Villa_EnterTown)
+        if (flag(FLAG_VILLA_KEYS)) {
+            setvar(VAR_TEMP_0, 1) // the guards' triggers wait for 0
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(Villa_OpenDoors)
     }
 }
 
@@ -22,7 +29,11 @@ script BattleResort_EventScript_CafeSign {
 }
 
 script BattleResort_EventScript_FurnitureDoor {
-    msgbox(format("It's locked. Through the window, there's furniture under dust sheets."), MSGBOX_SIGN)
+    if (flag(FLAG_VILLA_HAS_VISITORS)) {
+        msgbox(format("Pula Interiors\nFurniture for the house with everything"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("It's locked. Through the window, there's furniture under dust sheets."), MSGBOX_SIGN)
+    }
 }
 
 script BattleResort_EventScript_PalaceDoor {
@@ -38,15 +49,27 @@ script BattleResort_EventScript_Sailor {
 }
 
 script BattleResort_EventScript_Gentleman {
-    msgbox(format("Hardly anybody lives here yet. That's exactly what I'm paying for."), MSGBOX_NPC)
+    if (flag(FLAG_VILLA_HAS_VISITORS)) {
+        msgbox(format("Three people said good morning to me today. Three! I'm paying for peace and quiet."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Hardly anybody lives here yet. That's exactly what I'm paying for."), MSGBOX_NPC)
+    }
 }
 
 script BattleResort_EventScript_Lass {
-    msgbox(format("That big house lights up every night. I've never seen anyone go in."), MSGBOX_NPC)
+    if (flag(FLAG_VILLA_KEYS)) {
+        msgbox(format("You're the one with the keys! What's it like in there? Is it all gold?"), MSGBOX_NPC)
+    } else {
+        msgbox(format("That big house lights up every night. I've never seen anyone go in."), MSGBOX_NPC)
+    }
 }
 
 script BattleResort_EventScript_OldMan {
-    msgbox(format("They painted it, they polished it, and nobody moved in. A town needs people, not just houses."), MSGBOX_NPC)
+    if (flag(FLAG_VILLA_HAS_VISITORS)) {
+        msgbox(format("Hear that? Voices. Keep going with that villa of yours. This is how a town starts."), MSGBOX_NPC)
+    } else {
+        msgbox(format("They painted it, they polished it, and nobody moved in. A town needs people, not just houses."), MSGBOX_NPC)
+    }
 }
 
 script BattleResort_EventScript_OldWoman {
@@ -55,6 +78,33 @@ script BattleResort_EventScript_OldWoman {
 
 script BattleResort_EventScript_Cook {
     msgbox(format("The inn's breakfast is famous! Well, it will be. Once somebody stays there."), MSGBOX_NPC)
+}
+
+// ---- Once one of the villa's rooms is furnished (src/villa.c) ----
+
+script BattleResort_EventScript_Visitor1 {
+    lock
+    faceplayer
+    callnative(Villa_GetBestRoom)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Is this your house? Somebody said the {STR_VAR_1}'s lovely. We came all the way from Corral City to look at it from out here."))
+    } else {
+        msgbox(format("Is this your house? Somebody said it was lovely inside. We came all the way from Corral City to look at it from out here."))
+    }
+    release
+    end
+}
+
+script BattleResort_EventScript_Visitor2 {
+    msgbox(format("We're not being nosy. We're being appreciative."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_Visitor3 {
+    msgbox(format("A garden made of gravel! No watering, no weeding. Whoever thought of that is a genius."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_Visitor4 {
+    msgbox(format("If I stand here I can get the villa, the sea and the sunset all in one picture."), MSGBOX_NPC)
 }
 
 // Two guards keep everybody off the headland until the player comes for the owner (docs/orchid/battle_resort.md, "Getting to Pak").

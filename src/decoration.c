@@ -34,6 +34,7 @@
 #include "tilesets.h"
 #include "trader.h"
 #include "tv.h"
+#include "villa.h"
 #include "constants/decorations.h"
 #include "constants/event_objects.h"
 #include "constants/songs.h"
@@ -109,7 +110,7 @@ EWRAM_DATA u8 *gCurDecorationItems = NULL;
 EWRAM_DATA static u8 sDecorationActionsCursorPos = 0;
 EWRAM_DATA static u8 sNumOwnedDecorationsInCurCategory = 0;
 EWRAM_DATA static u8 sSecretBaseItemsIndicesBuffer[DECOR_MAX_SECRET_BASE] = {};
-EWRAM_DATA static u8 sPlayerRoomItemsIndicesBuffer[DECOR_MAX_PLAYERS_HOUSE] = {};
+EWRAM_DATA static u8 sPlayerRoomItemsIndicesBuffer[DECOR_MAX_PLAYERS_HOUSE + (1 + VILLA_ROOM_COUNT) * DECOR_MAX_SECRET_BASE] = {}; // Orchid: and every other room that isn't this one
 EWRAM_DATA static u16 sDecorationsCursorPos = 0;
 EWRAM_DATA static u16 sDecorationsScrollOffset = 0;
 EWRAM_DATA u8 gCurDecorationIndex = 0;
@@ -598,8 +599,8 @@ void InitDecorationContextItems(void)
 
     if (sDecorationContext.isPlayerRoom == FALSE)
     {
-        sDecorationContext.items = gSaveBlock1Ptr->secretBases[0].decorations;
-        sDecorationContext.pos = gSaveBlock1Ptr->secretBases[0].decorationPositions;
+        sDecorationContext.items = Cottage_GetBase()->decorations;
+        sDecorationContext.pos = Cottage_GetBase()->decorationPositions;
     }
 
     if (sDecorationContext.isPlayerRoom == TRUE)
@@ -660,8 +661,8 @@ static void InitDecorationActionsWindow(void)
 void DoSecretBaseDecorationMenu(u8 taskId)
 {
     InitDecorationActionsWindow();
-    sDecorationContext.items = gSaveBlock1Ptr->secretBases[0].decorations;
-    sDecorationContext.pos = gSaveBlock1Ptr->secretBases[0].decorationPositions;
+    sDecorationContext.items = Cottage_GetBase()->decorations;
+    sDecorationContext.pos = Cottage_GetBase()->decorationPositions;
     sDecorationContext.size = DECOR_MAX_SECRET_BASE;
     sDecorationContext.isPlayerRoom = FALSE;
     gTasks[taskId].func = HandleDecorationActionsMenuInput;
@@ -759,7 +760,7 @@ static void DecorationMenuAction_Cancel(u8 taskId)
     RemoveDecorationWindow(WINDOW_MAIN_MENU);
     if (!sDecorationContext.isPlayerRoom)
     {
-        ScriptContext_SetupScript(CurMapIsCottage() ? PinestampCottage_EventScript_CatalogueCancel : SecretBase_EventScript_PCCancel);
+        ScriptContext_SetupScript(CurMapIsFurnished() ? PinestampCottage_EventScript_CatalogueCancel : SecretBase_EventScript_PCCancel);
         DestroyTask(taskId);
     }
     else
@@ -1150,6 +1151,8 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
 {
     u16 i, j, k;
     u16 count;
+    u32 decor;
+    const struct SecretBase *base = Cottage_GetBase();
 
     count = 0;
     memset(sSecretBaseItemsIndicesBuffer, 0, sizeof(sSecretBaseItemsIndicesBuffer));
@@ -1157,11 +1160,11 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
 
     for (i = 0; i < ARRAY_COUNT(sSecretBaseItemsIndicesBuffer); i++)
     {
-        if (gSaveBlock1Ptr->secretBases[0].decorations[i] != DECOR_NONE)
+        if (base->decorations[i] != DECOR_NONE)
         {
             for (j = 0; j < gDecorationInventories[sCurDecorationCategory].size; j++)
             {
-                if (gCurDecorationItems[j] == gSaveBlock1Ptr->secretBases[0].decorations[i])
+                if (gCurDecorationItems[j] == base->decorations[i])
                 {
                     for (k = 0; k < count && sSecretBaseItemsIndicesBuffer[k] != j + 1; k++)
                         ;
@@ -1180,11 +1183,15 @@ static void IdentifyOwnedDecorationsCurrentlyInUseInternal(u8 taskId)
     count = 0;
     for (i = 0; i < ARRAY_COUNT(sPlayerRoomItemsIndicesBuffer); i++)
     {
-        if (gSaveBlock1Ptr->playerRoomDecorations[i] != DECOR_NONE)
+        if (i < DECOR_MAX_PLAYERS_HOUSE)
+            decor = gSaveBlock1Ptr->playerRoomDecorations[i];
+        else if (!Cottage_IsPlacedElsewhere(i - DECOR_MAX_PLAYERS_HOUSE, &decor))
+            break;
+        if (decor != DECOR_NONE)
         {
             for (j = 0; j < gDecorationInventories[sCurDecorationCategory].size; j++)
             {
-                if (gCurDecorationItems[j] == gSaveBlock1Ptr->playerRoomDecorations[i] && IsDecorationIndexInSecretBase(j + 1) != TRUE)
+                if (gCurDecorationItems[j] == decor && IsDecorationIndexInSecretBase(j + 1) != TRUE)
                 {
                     for (k = 0; k < count && sPlayerRoomItemsIndicesBuffer[k] != j + 1; k++);
                     if (k == count)
@@ -1207,13 +1214,13 @@ static void IdentifyOwnedDecorationsCurrentlyInUse(u8 taskId)
 bool8 IsSelectedDecorInThePC(void)
 {
     u16 i;
-    for (i = 0; i < ARRAY_COUNT(sSecretBaseItemsIndicesBuffer); i++)
+    for (i = 0; i < ARRAY_COUNT(sPlayerRoomItemsIndicesBuffer); i++) // Orchid: the longer of the two
     {
-        if (sSecretBaseItemsIndicesBuffer[i] == sDecorationsScrollOffset + sDecorationsCursorPos + 1)
+        if (i < ARRAY_COUNT(sSecretBaseItemsIndicesBuffer)
+         && sSecretBaseItemsIndicesBuffer[i] == sDecorationsScrollOffset + sDecorationsCursorPos + 1)
             return FALSE;
 
-        if (i < ARRAY_COUNT(sPlayerRoomItemsIndicesBuffer)
-         && sPlayerRoomItemsIndicesBuffer[i] == sDecorationsScrollOffset + sDecorationsCursorPos + 1)
+        if (sPlayerRoomItemsIndicesBuffer[i] == sDecorationsScrollOffset + sDecorationsCursorPos + 1)
         {
             return FALSE;
         }
@@ -1677,7 +1684,7 @@ static void AttemptPlaceDecoration_(u8 taskId)
         StringExpandPlaceholders(gStringVar4, gText_CantBePlacedHere);
         DisplayItemMessageOnField(taskId, gStringVar4, CantPlaceDecorationPrompt);
     }
-    else if (CurMapIsCottage() // Orchid: nobody gets shut in, and everything that's built in stays within reach
+    else if (CurMapIsFurnished() // Orchid: nobody gets shut in, and everything that's built in stays within reach
           && Cottage_CheckPlacement(decor, gTasks[taskId].tCursorX - MAP_OFFSET, gTasks[taskId].tCursorY - MAP_OFFSET,
                                     gTasks[taskId].tInitialX, gTasks[taskId].tInitialY) != COTTAGE_PLACE_FITS)
     {
@@ -1747,7 +1754,7 @@ static void PlaceDecoration_(u8 taskId)
     }
     else
     {
-        for (i = 0; i < DECOR_MAX_PLAYERS_HOUSE; i++)
+        for (i = 0; i < ARRAY_COUNT(sPlayerRoomItemsIndicesBuffer); i++)
         {
             if (sPlayerRoomItemsIndicesBuffer[i] == DECOR_NONE)
             {

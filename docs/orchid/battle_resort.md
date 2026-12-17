@@ -1,6 +1,6 @@
 # Battle Resort and joining up Pokétopia
 
-A plan (started 16 December 2026). Phases B1, B1b and B2 are built: the coast road, the avenue and its gateway, the Night Safari's entrance, the Battle Park as a theme park, the boardwalk, and the resort as a sleepy town. Pak, the villa's inside and everything that follows aren't. It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
+A plan (started 16 December 2026). Phases B1, B1b, B2 and V1 are built: the coast road, the avenue and its gateway, the Night Safari's entrance, the Battle Park as a theme park, the boardwalk, the resort as a sleepy town, and the villa's four rooms to furnish. Pak, the ribbon syndicate and the contests aren't. Until Pak is there to be beaten, the villa's keys come from the debug menu ("Villa: keys, or start over"). It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
 The story behind it is in `pinestamp_tycoon.md`, under "For later: Tycoon Pak and Tycoon Choi".
 
 Mockups: `dev_scripts/battle_resort/mockups/`. The resort and the boardwalk are the `r2_` files, drawn by `layouts.py` and `houses.py`. The island and the avenue are the `r3_` files, drawn by `bigisland.py`. They change nothing in the game.
@@ -189,23 +189,41 @@ Each step waits for the player to leave and come back, so the change is seen on 
 
 **The villa has four rooms:** a hall, a lounge, a bedroom, and a trophy room for ribbons and Battle Park symbols. Who comes to the party depends on who the player has helped: Pinestamp's farmers, the League, Shelly.
 
+**Built so far: steps 1 and 2** (`src/villa.c`).
+
+- **Step 1** is the keys (`FLAG_VILLA_KEYS`). The villa's door opens, both guards go, and the Lass asks what it's like inside.
+- **Step 2** (`FLAG_VILLA_HAS_VISITORS`) starts when one room has eight pieces and the player comes back from outside the town. Stepping out of a door doesn't count.
+  - Four visitors arrive: two on the villa's step, who name your best room, one by the gravel garden and one with a camera.
+  - The furniture dealer opens (`BattleResort_FurnitureDealer`), and two townspeople notice the change.
+- **Steps never go back.** Packing the room away again doesn't send anybody home.
+
 ### The villa's rooms
 
-Mockups only, from `villa_rooms.py`: `v1_1_rooms_pass1.png` (plain drawing), `v1_2_rooms_pass2.png` (perspective, shading and colour) and `v1_3_rooms_dust_sheets.png`. **Not approved yet.**
+Built: `BattleResort_VillaHall`, `_VillaLounge`, `_VillaBedroom` and `_VillaTrophyRoom`. `installed_villa.png` shows them as they stand. The mockups are `v1_1_rooms_pass1.png` (plain drawing), `v1_2_rooms_pass2.png` (perspective, shading and colour) and `v1_3_rooms_dust_sheets.png`. They went in without the owner's pick, so that the work could carry on.
 
-| Room | Squares | What's fixed |
-|---|---|---|
-| Hall | 15 x 11 | Front step, a door to each of the other rooms |
-| Lounge | 16 x 12 | Sliding glass on to the pool and the sea, the furniture catalogue on its shelf |
-| Bedroom | 12 x 10 | The bed |
-| Trophy room | 13 x 11 | A case for ribbons, two shelves for Battle Park symbols, a red carpet for Pak's battle |
+| Room | Squares | What's fixed | Under its dust sheets |
+|---|---|---|---|
+| Hall | 15 x 11 | Front step, a door to each of the other rooms | 2 Comfort Chairs |
+| Lounge | 16 x 12 | Sliding glass on to the pool and the sea, a bookcase | A Comfort Desk, 2 Pretty Chairs, a Round TV |
+| Bedroom | 12 x 10 | The bed, which heals the team | A Cute TV |
+| Trophy room | 13 x 11 | A case for ribbons, two shelves for Battle Park symbols, a red carpet for Pak's battle | 2 Heavy Chairs |
+
+**Furnishing works like the farm cottage,** with the same code (`src/cottage.c`) and the same furniture. Each room holds 16 pieces and has a catalogue on a stand. A piece that's out in one room can't be put out in another until it's packed away, and nothing can be put where it would shut the player in or block a door.
 
 Assumptions, made without asking the owner:
 
 - **The colours are the outside's:** white plaster, cedar slats and dark metal. No room in the game looked like that, so the walls, glass, doors and floor are new.
 - **The inner doors lead to the trophy room.** The lounge is on the left of the hall and the bedroom on the right.
-- **Dust sheets** are part of the room until the player takes the keys, then go. The player's own furniture never starts under one.
-- **One tileset for all four rooms.** The secret base's furniture needs blocks 0x200 to 0x343 and palettes 6 and 11, so the rooms have 188 blocks, 414 tiles and five palettes (7 to 10, and 12).
+- **Dust sheets come off a room at a time,** when the player says so. What was under them goes into the catalogue. If that's full, the rest is lost, and the game says so.
+- **The dealer sells what Pinestamp doesn't:** five kinds of chair and desk, three TVs, mats, cushions and a poster, at the usual prices. The showroom is drawn out of the same furniture.
+- **The catalogue is in every room,** not only the lounge, so nobody has to walk back to it.
+- **The ribbon case and the cups** only have a line each, until V2 gives them something to show.
+
+**In the save:** each room has one of the 20 secret base slots, the last four (16 to 19). The cottage keeps the first. Mixing records now fills 15 other people's bases instead of 19, and a friend's base that an old save kept in one of those four is cleared the first time the player walks into that room.
+
+**The tileset:** `gTileset_VillaDePula`, one for all four rooms and the dealer's shop. The furniture needs blocks 0x200 to 0x343 and palettes 6 and 11, so the rooms had 188 blocks, 413 tiles and five palettes to themselves. They use 154 blocks and 311 tiles. `villa_install.py` wrote it and the nine layouts. Don't run it again once the rooms have been edited in Porymap.
+
+**Flags:** 0x293 to 0x299. Tests are in `test/villa.c`.
 
 ## What it needs
 
@@ -214,9 +232,9 @@ Assumptions, made without asking the owner:
 | **Maps** | Coast road with the avenue, boardwalk, resort, and inside: inn, café, Exchange Corner, two holiday houses, furniture dealer, syndicate, contest hall and the villa's four rooms. About 15, in a map group of their own |
 | **Tileset** | A new one for the resort, `gTileset_BattleResort`. The count is below |
 | **At the edges** | Each map draws its neighbour with its own tiles, so only sea, sand and decking go near a join, and the decking keeps Tosa Port's tile numbers |
-| **Save** | Four of the 20 secret base slots, and a few flags. The save gets no bigger |
+| **Save** | Done for the villa: four of the 20 secret base slots, and seven flags. The save got no bigger |
 | **Region map** | Done: the two squares above Corral City |
-| **New art still to draw** | The villa's rooms. Mockups first |
+| **New art still to draw** | None for the villa. V2 and V3's rooms should come from pieces already in the game |
 
 ### The Battle Park's tileset
 
@@ -259,8 +277,8 @@ Assumptions, made without asking the owner:
 | **B1** | Coast road, the avenue and its gateway, the Safari Zone building at the Gate, the Teleport fault, the signs, the Pass | Built 16 December 2026 |
 | **B1b** | The Battle Park as a theme park | Built 17 December 2026 |
 | **B2** | The resort's tileset, the boardwalk and the sleepy town: café, inn, Exchange Corner | Built 17 December 2026 |
-| **P2** | The guards and Pak's last battle, in the villa. Needs its four rooms, under dust sheets (story in the tycoon plan) | B2, Choi's and Pak's earlier parts, Tiksi |
-| **V1** | Villa de Pula and steps 1 and 2 | P2 |
+| **P2** | The guards and Pak's last battle, in the villa's four rooms (story in the tycoon plan) | B2, V1, Choi's and Pak's earlier parts, Tiksi |
+| **V1** | Villa de Pula and steps 1 and 2 | Built 17 December 2026, before P2. The keys come from the debug menu until Pak is there |
 | **V2** | Ribbon syndicate, step 3 | V1 |
 | **V3** | Contests, step 4. The biggest of them | V2 |
 
@@ -268,4 +286,4 @@ The Battle Park's entrance gets its "not open yet" check with the Mt. Drake scen
 
 ## To decide
 
-Nothing for now.
+Nothing is waiting. The villa's rooms and the assumptions under "The villa's rooms" are worth a look.

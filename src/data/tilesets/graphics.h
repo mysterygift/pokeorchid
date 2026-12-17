@@ -1428,6 +1428,28 @@ const u16 gTilesetPalettes_PinestampCottage[][16] =
     INCGFX_U16("data/tilesets/secondary/pinestamp_cottage/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_VillaDePula[] = INCGFX_U32("data/tilesets/secondary/villa_de_pula/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_VillaDePula[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/villa_de_pula/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_PinestampAllotments[] = INCGFX_U32("data/tilesets/secondary/pinestamp_allotments/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_PinestampAllotments[][16] =

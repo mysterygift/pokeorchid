@@ -235,77 +235,77 @@ PinestampCottage_EventScript_Catalogue_11:
 	end
 
 
-PinestampCottage_EventScript_CatalogueMenu:
-# 138 "data/maps/PinestampCottage/scripts.pory"
-	callnative Cottage_CountFurniture
+PinestampCottage_EventScript_CatalogueMenu::
 # 139 "data/maps/PinestampCottage/scripts.pory"
-	message PinestampCottage_EventScript_CatalogueMenu_Text_0
+	callnative Cottage_CountFurniture
 # 140 "data/maps/PinestampCottage/scripts.pory"
-	waitmessage
+	message PinestampCottage_EventScript_CatalogueMenu_Text_0
 # 141 "data/maps/PinestampCottage/scripts.pory"
-	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, PinestampCottage_EventScript_CatalogueMenu_Text_1, PinestampCottage_EventScript_CatalogueMenu_Text_2, PinestampCottage_EventScript_CatalogueMenu_Text_3
+	waitmessage
 # 142 "data/maps/PinestampCottage/scripts.pory"
-	switch VAR_RESULT
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, PinestampCottage_EventScript_CatalogueMenu_Text_1, PinestampCottage_EventScript_CatalogueMenu_Text_2, PinestampCottage_EventScript_CatalogueMenu_Text_3
 # 143 "data/maps/PinestampCottage/scripts.pory"
+	switch VAR_RESULT
+# 144 "data/maps/PinestampCottage/scripts.pory"
 	case 0, PinestampCottage_EventScript_CatalogueMenu_3
-# 146 "data/maps/PinestampCottage/scripts.pory"
+# 147 "data/maps/PinestampCottage/scripts.pory"
 	case 1, PinestampCottage_EventScript_CatalogueMenu_4
 PinestampCottage_EventScript_CatalogueMenu_1:
-# 163 "data/maps/PinestampCottage/scripts.pory"
-	closemessage
 # 164 "data/maps/PinestampCottage/scripts.pory"
+	closemessage
+# 165 "data/maps/PinestampCottage/scripts.pory"
 	releaseall
 	end
 
 PinestampCottage_EventScript_CatalogueMenu_3:
-# 144 "data/maps/PinestampCottage/scripts.pory"
+# 145 "data/maps/PinestampCottage/scripts.pory"
 	special ShowSecretBaseDecorationMenu
 	end
 
 PinestampCottage_EventScript_CatalogueMenu_4:
-# 147 "data/maps/PinestampCottage/scripts.pory"
-	callnative Cottage_CountFurniture
 # 148 "data/maps/PinestampCottage/scripts.pory"
+	callnative Cottage_CountFurniture
+# 149 "data/maps/PinestampCottage/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampCottage_EventScript_CatalogueMenu_6
 PinestampCottage_EventScript_CatalogueMenu_5:
-# 152 "data/maps/PinestampCottage/scripts.pory"
-	msgbox PinestampCottage_EventScript_CatalogueMenu_Text_5, MSGBOX_YESNO
 # 153 "data/maps/PinestampCottage/scripts.pory"
+	msgbox PinestampCottage_EventScript_CatalogueMenu_Text_5, MSGBOX_YESNO
+# 154 "data/maps/PinestampCottage/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampCottage_EventScript_CatalogueMenu_9
 PinestampCottage_EventScript_CatalogueMenu_8:
-# 161 "data/maps/PinestampCottage/scripts.pory"
+# 162 "data/maps/PinestampCottage/scripts.pory"
 	goto PinestampCottage_EventScript_CatalogueMenu
 	goto PinestampCottage_EventScript_CatalogueMenu_1
 
 PinestampCottage_EventScript_CatalogueMenu_6:
-# 149 "data/maps/PinestampCottage/scripts.pory"
-	msgbox PinestampCottage_EventScript_CatalogueMenu_Text_4
 # 150 "data/maps/PinestampCottage/scripts.pory"
+	msgbox PinestampCottage_EventScript_CatalogueMenu_Text_4
+# 151 "data/maps/PinestampCottage/scripts.pory"
 	goto PinestampCottage_EventScript_CatalogueMenu
 	goto PinestampCottage_EventScript_CatalogueMenu_5
 
 PinestampCottage_EventScript_CatalogueMenu_9:
-# 154 "data/maps/PinestampCottage/scripts.pory"
-	closemessage
 # 155 "data/maps/PinestampCottage/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	closemessage
 # 156 "data/maps/PinestampCottage/scripts.pory"
-	callnative Cottage_PackEverything
+	fadescreen FADE_TO_BLACK
 # 157 "data/maps/PinestampCottage/scripts.pory"
-	playse SE_M_VITAL_THROW2
+	callnative Cottage_PackEverything
 # 158 "data/maps/PinestampCottage/scripts.pory"
-	delay 30
+	playse SE_M_VITAL_THROW2
 # 159 "data/maps/PinestampCottage/scripts.pory"
+	delay 30
+# 160 "data/maps/PinestampCottage/scripts.pory"
 	fadescreen FADE_FROM_BLACK
 	goto PinestampCottage_EventScript_CatalogueMenu_8
 
 
 PinestampCottage_EventScript_CatalogueCancel::
-# 169 "data/maps/PinestampCottage/scripts.pory"
-	lockall
 # 170 "data/maps/PinestampCottage/scripts.pory"
+	lockall
+# 171 "data/maps/PinestampCottage/scripts.pory"
 	goto PinestampCottage_EventScript_CatalogueMenu
 	return
 
@@ -389,26 +389,26 @@ PinestampCottage_EventScript_Catalogue_Text_5:
 	.string "furniture.$"
 
 PinestampCottage_EventScript_CatalogueMenu_Text_0:
-# 139 "data/maps/PinestampCottage/scripts.pory"
+# 140 "data/maps/PinestampCottage/scripts.pory"
 	.string "The furniture catalogue.\nYou've set out {STR_VAR_1} of 16 things.$"
 
 PinestampCottage_EventScript_CatalogueMenu_Text_1:
-# 141 "data/maps/PinestampCottage/scripts.pory"
+# 142 "data/maps/PinestampCottage/scripts.pory"
 	.string "Arrange furniture$"
 
 PinestampCottage_EventScript_CatalogueMenu_Text_2:
-# 141 "data/maps/PinestampCottage/scripts.pory"
+# 142 "data/maps/PinestampCottage/scripts.pory"
 	.string "Pack it all away$"
 
 PinestampCottage_EventScript_CatalogueMenu_Text_3:
-# 141 "data/maps/PinestampCottage/scripts.pory"
+# 142 "data/maps/PinestampCottage/scripts.pory"
 	.string "Close it$"
 
 PinestampCottage_EventScript_CatalogueMenu_Text_4:
-# 149 "data/maps/PinestampCottage/scripts.pory"
+# 150 "data/maps/PinestampCottage/scripts.pory"
 	.string "There's nothing to pack away.$"
 
 PinestampCottage_EventScript_CatalogueMenu_Text_5:
-# 152 "data/maps/PinestampCottage/scripts.pory"
+# 153 "data/maps/PinestampCottage/scripts.pory"
 	.string "Pack everything away? It'll all still be\n"
 	.string "in the catalogue.$"
