@@ -13,6 +13,7 @@
 #include "field_camera.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "gpu_regs.h"
 #include "main.h"
 #include "overworld.h"
 #include "power_plant.h"
@@ -501,6 +502,17 @@ void PowerPlant_ReadBreaker(void)
         gSpecialVar_Result = PLANT_BREAKER_CUT;
     else
         gSpecialVar_Result = PLANT_BREAKER_CONNECT;
+}
+
+// While the screen is white: people's shadows are blended in, so a fade doesn't reach them
+void PowerPlant_HideSprites(void)
+{
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
+}
+
+void PowerPlant_ShowSprites(void)
+{
+    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
 }
 
 // After the story has moved on

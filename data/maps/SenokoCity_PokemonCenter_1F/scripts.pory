@@ -9,6 +9,7 @@ SenokoCity_PokemonCenter_1F_OnTransition:
 	end
 
 SenokoCity_PokemonCenter_1F_EventScript_Nurse::
+	call SenokoCity_PokemonCenter_1F_EventScript_LightsDip
 	setvar VAR_0x800B, LOCALID_SENOKO_CITY_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -16,3 +17,23 @@ SenokoCity_PokemonCenter_1F_EventScript_Nurse::
 	release
 	end
 `
+
+// The Nurse, while the Power Plant is dark
+script SenokoCity_PokemonCenter_1F_EventScript_LightsDip {
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        lock
+        faceplayer
+        msgbox(format("The lights keep dipping. The healing machine has its own battery, so let's be quick."))
+    }
+    return
+}
+
+// what they say while the Power Plant is dark, and then their work as usual
+script SenokoCity_PokemonCenter_1F_EventScript_Cafe {
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        lock
+        faceplayer
+        msgbox(format("I've spilt it all down myself. Was that a ship?"))
+    }
+    goto(Common_EventScript_OrchidCafe)
+}

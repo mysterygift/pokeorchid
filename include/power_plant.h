@@ -7,6 +7,8 @@ void PowerPlant_ReadBoard(void);
 void PowerPlant_ListUsers(void);
 void PowerPlant_Flip(void);
 void PowerPlant_Repaint(void);
+void PowerPlant_HideSprites(void);
+void PowerPlant_ShowSprites(void);
 void PowerPlant_StartTurbine(void);
 void PowerPlant_ReadDoor(void);
 void PowerPlant_StartStandbySet(void);

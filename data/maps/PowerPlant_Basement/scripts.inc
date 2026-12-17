@@ -453,76 +453,80 @@ PowerPlant_Basement_EventScript_Saved::
 # 277 "data/maps/PowerPlant_Basement/scripts.pory"
 	fadescreenswapbuffers FADE_TO_WHITE
 # 278 "data/maps/PowerPlant_Basement/scripts.pory"
-	setvar VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED
+	callnative PowerPlant_HideSprites
 # 279 "data/maps/PowerPlant_Basement/scripts.pory"
-	setflag FLAG_POWER_PLANT_SAVED
+	setvar VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED
 # 280 "data/maps/PowerPlant_Basement/scripts.pory"
-	callnative PowerPlant_Repaint
+	setflag FLAG_POWER_PLANT_SAVED
 # 281 "data/maps/PowerPlant_Basement/scripts.pory"
-	fadeoutbgm 0
+	callnative PowerPlant_Repaint
 # 282 "data/maps/PowerPlant_Basement/scripts.pory"
-	delay 30
+	fadeoutbgm 0
 # 283 "data/maps/PowerPlant_Basement/scripts.pory"
-	fadescreenswapbuffers FADE_FROM_WHITE
+	delay 30
 # 284 "data/maps/PowerPlant_Basement/scripts.pory"
-	playse SE_ELEVATOR
+	callnative PowerPlant_ShowSprites
 # 285 "data/maps/PowerPlant_Basement/scripts.pory"
-	delay 60
+	fadescreenswapbuffers FADE_FROM_WHITE
 # 286 "data/maps/PowerPlant_Basement/scripts.pory"
-	playbgm MUS_ABANDONED_SHIP, TRUE
+	playse SE_ELEVATOR
 # 287 "data/maps/PowerPlant_Basement/scripts.pory"
-	msgbox PowerPlant_Basement_EventScript_Saved_Text_0
+	delay 60
 # 288 "data/maps/PowerPlant_Basement/scripts.pory"
-	closemessage
+	playbgm MUS_ABANDONED_SHIP, TRUE
 # 289 "data/maps/PowerPlant_Basement/scripts.pory"
-	clearflag FLAG_TEMP_13
+	msgbox PowerPlant_Basement_EventScript_Saved_Text_0
 # 290 "data/maps/PowerPlant_Basement/scripts.pory"
-	addobject LOCALID_PLANT_BASEMENT_MO
+	closemessage
 # 291 "data/maps/PowerPlant_Basement/scripts.pory"
-	applymovement LOCALID_PLANT_BASEMENT_MO, PowerPlant_Basement_Movement_MoRunsIn
+	clearflag FLAG_TEMP_13
 # 292 "data/maps/PowerPlant_Basement/scripts.pory"
-	waitmovement 0
+	addobject LOCALID_PLANT_BASEMENT_MO
 # 293 "data/maps/PowerPlant_Basement/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLANT_BASEMENT_MO, PowerPlant_Basement_Movement_MoRunsIn
 # 294 "data/maps/PowerPlant_Basement/scripts.pory"
 	waitmovement 0
 # 295 "data/maps/PowerPlant_Basement/scripts.pory"
-	msgbox PowerPlant_Basement_EventScript_Saved_Text_1
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 # 296 "data/maps/PowerPlant_Basement/scripts.pory"
-	applymovement LOCALID_PLANT_BASEMENT_MO, PowerPlant_Basement_Movement_MoLooksAtInka
+	waitmovement 0
 # 297 "data/maps/PowerPlant_Basement/scripts.pory"
-	waitmovement 0
+	msgbox PowerPlant_Basement_EventScript_Saved_Text_1
 # 298 "data/maps/PowerPlant_Basement/scripts.pory"
-	delay 30
+	applymovement LOCALID_PLANT_BASEMENT_MO, PowerPlant_Basement_Movement_MoLooksAtInka
 # 299 "data/maps/PowerPlant_Basement/scripts.pory"
-	msgbox PowerPlant_Basement_EventScript_Saved_Text_2
-# 300 "data/maps/PowerPlant_Basement/scripts.pory"
-	closemessage
-# 301 "data/maps/PowerPlant_Basement/scripts.pory"
-	playse SE_PIN
-# 302 "data/maps/PowerPlant_Basement/scripts.pory"
-	applymovement LOCALID_PLANT_BASEMENT_MO, Common_Movement_WalkInPlaceFasterLeft
-# 303 "data/maps/PowerPlant_Basement/scripts.pory"
 	waitmovement 0
-# 304 "data/maps/PowerPlant_Basement/scripts.pory"
-	msgbox PowerPlant_Basement_EventScript_Saved_Text_3
-# 305 "data/maps/PowerPlant_Basement/scripts.pory"
-	msgbox PowerPlant_Basement_EventScript_Saved_Text_4
-# 306 "data/maps/PowerPlant_Basement/scripts.pory"
+# 300 "data/maps/PowerPlant_Basement/scripts.pory"
+	delay 30
+# 301 "data/maps/PowerPlant_Basement/scripts.pory"
+	msgbox PowerPlant_Basement_EventScript_Saved_Text_2
+# 302 "data/maps/PowerPlant_Basement/scripts.pory"
 	closemessage
+# 303 "data/maps/PowerPlant_Basement/scripts.pory"
+	playse SE_PIN
+# 304 "data/maps/PowerPlant_Basement/scripts.pory"
+	applymovement LOCALID_PLANT_BASEMENT_MO, Common_Movement_WalkInPlaceFasterLeft
+# 305 "data/maps/PowerPlant_Basement/scripts.pory"
+	waitmovement 0
+# 306 "data/maps/PowerPlant_Basement/scripts.pory"
+	msgbox PowerPlant_Basement_EventScript_Saved_Text_3
 # 307 "data/maps/PowerPlant_Basement/scripts.pory"
-	fadescreenswapbuffers FADE_TO_BLACK
+	msgbox PowerPlant_Basement_EventScript_Saved_Text_4
 # 308 "data/maps/PowerPlant_Basement/scripts.pory"
-	playse SE_ELEVATOR
+	closemessage
 # 309 "data/maps/PowerPlant_Basement/scripts.pory"
-	delay 60
+	fadescreenswapbuffers FADE_TO_BLACK
 # 310 "data/maps/PowerPlant_Basement/scripts.pory"
-	setflag FLAG_TEMP_13
+	playse SE_ELEVATOR
 # 311 "data/maps/PowerPlant_Basement/scripts.pory"
-	warpsilent MAP_POWER_PLANT, 69, 15
+	delay 60
 # 312 "data/maps/PowerPlant_Basement/scripts.pory"
-	waitstate
+	setflag FLAG_TEMP_13
 # 313 "data/maps/PowerPlant_Basement/scripts.pory"
+	warpsilent MAP_POWER_PLANT, 69, 15
+# 314 "data/maps/PowerPlant_Basement/scripts.pory"
+	waitstate
+# 315 "data/maps/PowerPlant_Basement/scripts.pory"
 	releaseall
 	end
 
@@ -531,51 +535,51 @@ PowerPlant_Basement_EventScript_Mo::
 	end
 
 
-# 321 "data/maps/PowerPlant_Basement/scripts.pory"
+# 323 "data/maps/PowerPlant_Basement/scripts.pory"
 PowerPlant_Basement_Movement_WalkUpToShelly:
-# 322 "data/maps/PowerPlant_Basement/scripts.pory"
+# 324 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_up
-# 322 "data/maps/PowerPlant_Basement/scripts.pory"
+# 324 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_up
-# 322 "data/maps/PowerPlant_Basement/scripts.pory"
+# 324 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_up
-# 322 "data/maps/PowerPlant_Basement/scripts.pory"
+# 324 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_up
-# 322 "data/maps/PowerPlant_Basement/scripts.pory"
+# 324 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_up
-# 322 "data/maps/PowerPlant_Basement/scripts.pory"
+# 324 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_up
-# 322 "data/maps/PowerPlant_Basement/scripts.pory"
+# 324 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_up
 	step_end
 
-# 325 "data/maps/PowerPlant_Basement/scripts.pory"
+# 327 "data/maps/PowerPlant_Basement/scripts.pory"
 PowerPlant_Basement_Movement_MoRunsIn:
-# 326 "data/maps/PowerPlant_Basement/scripts.pory"
+# 328 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_fast_up
-# 326 "data/maps/PowerPlant_Basement/scripts.pory"
+# 328 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_fast_up
-# 326 "data/maps/PowerPlant_Basement/scripts.pory"
+# 328 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_fast_up
-# 326 "data/maps/PowerPlant_Basement/scripts.pory"
+# 328 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_fast_up
-# 326 "data/maps/PowerPlant_Basement/scripts.pory"
+# 328 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_fast_up
-# 326 "data/maps/PowerPlant_Basement/scripts.pory"
+# 328 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_fast_up
-# 327 "data/maps/PowerPlant_Basement/scripts.pory"
+# 329 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_fast_left
-# 327 "data/maps/PowerPlant_Basement/scripts.pory"
+# 329 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_fast_left
 	step_end
 
-# 330 "data/maps/PowerPlant_Basement/scripts.pory"
-PowerPlant_Basement_Movement_MoLooksAtInka:
-# 331 "data/maps/PowerPlant_Basement/scripts.pory"
-	walk_right
-# 331 "data/maps/PowerPlant_Basement/scripts.pory"
-	walk_right
 # 332 "data/maps/PowerPlant_Basement/scripts.pory"
+PowerPlant_Basement_Movement_MoLooksAtInka:
+# 333 "data/maps/PowerPlant_Basement/scripts.pory"
+	walk_right
+# 333 "data/maps/PowerPlant_Basement/scripts.pory"
+	walk_right
+# 334 "data/maps/PowerPlant_Basement/scripts.pory"
 	walk_in_place_faster_up
 	step_end
 
@@ -811,12 +815,12 @@ PowerPlant_Basement_EventScript_MeetShelly_Text_7:
 	.string "SENOKO CITY's breaker is on the left.$"
 
 PowerPlant_Basement_EventScript_Saved_Text_0:
-# 287 "data/maps/PowerPlant_Basement/scripts.pory"
+# 289 "data/maps/PowerPlant_Basement/scripts.pory"
 	.string "The hum sinks, and sinks, and stops.\n"
 	.string "Every line is live but one.$"
 
 PowerPlant_Basement_EventScript_Saved_Text_1:
-# 295 "data/maps/PowerPlant_Basement/scripts.pory"
+# 297 "data/maps/PowerPlant_Basement/scripts.pory"
 	.string "Mo: The lights are on upstairs! I ran\n"
 	.string "the whole way. Let me look at you. You're\l"
 	.string "in one piece? Good.\p"
@@ -824,14 +828,14 @@ PowerPlant_Basement_EventScript_Saved_Text_1:
 	.string "Changu...$"
 
 PowerPlant_Basement_EventScript_Saved_Text_2:
-# 299 "data/maps/PowerPlant_Basement/scripts.pory"
+# 301 "data/maps/PowerPlant_Basement/scripts.pory"
 	.string "Mo: Everyone but Inka. They've cut\n"
 	.string "right through the cable. And that isn't\l"
 	.string "all of it. There's something wrong at\l"
 	.string "their end.$"
 
 PowerPlant_Basement_EventScript_Saved_Text_3:
-# 304 "data/maps/PowerPlant_Basement/scripts.pory"
+# 306 "data/maps/PowerPlant_Basement/scripts.pory"
 	.string "Mo: Hang on, that's my phone.\p"
 	.string "Hello? Slow down. Say that again?\p"
 	.string "It's the Desalination Plant. They've\n"
@@ -841,7 +845,7 @@ PowerPlant_Basement_EventScript_Saved_Text_3:
 	.string "the region's food from spoiling.$"
 
 PowerPlant_Basement_EventScript_Saved_Text_4:
-# 305 "data/maps/PowerPlant_Basement/scripts.pory"
+# 307 "data/maps/PowerPlant_Basement/scripts.pory"
 	.string "Mo: I can't leave this half wired. You'll\n"
 	.string "have to go.\p"
 	.string "I'll call Haru. He'll meet you there.\p"
