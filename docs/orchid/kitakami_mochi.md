@@ -131,7 +131,7 @@ Everything happens on the existing `PinestampTerraces` map, at the foot of the r
 - **All three roam at once, each on its own.** They use the game's roamer rules: they change route whenever the player changes map, and run on their first turn unless something stops them.
 - **Damage sticks.** HP and status carry over from one meeting to the next. The code does that already.
 - **A little kinder than usual:** 1 in 2 to meet one on its route, not 1 in 4. Their catch rate is 3, so it's still a hunt.
-- **Finding them:** the scene marks all four as seen (`setseenmon`), so each one's Pokédex area page shows where it is now. Carmine passes on rumours too ("Something pink went over Route 305 this morning"), which are always true.
+- **Finding them:** the scene marks all four as seen (`setseenmon`), so each one's Pokédex page shows where it is now. Carmine passes on rumours too ("Something pink went over Route 305 this morning"), which are always true.
 - **Knocked out:** it's back the next in-game day with full HP. Today a roamer that's knocked out is gone for good, so this is new.
 - **Released or traded away before Pecharunt is caught:** if the player hasn't got it in their party, boxes or day care, speaking to Carmine sets it roaming again. After Pecharunt is caught this stops.
 - **Where they go:** 17 maps of Tosa, all with wild Pokémon. Routes 302 to 305 and 307 to 310, Galangal Forest, Moongrove Marsh, and the Tosa Reserves except the first one by Tosa Port. Not water, caves,
@@ -339,7 +339,24 @@ step" and "Carmine: next batch"). `dev_scripts/kitakami/install.py` put the art 
 terraces; no barn; a full Bag; too little rice; three markets running, with the days and hours between; all five tales; the festival by day and by night; and a save from dev with a farm, two pairs of ranch
 Pokémon and two eggs, which loaded unchanged. The owner's play-test is still to come.
 
-**In the farm's order:** phases 7 to 9 are on dev. K1 and K2 are built, so K3 comes next.
+### K3, as built
+
+Okidogi, Munkidori and Fezandipiti roam 17 of Tosa's maps, as planned above. Nothing in the game starts the hunt until K4: until then it's the debug menu's "Carmine: next step" (to 4) or "Carmine: bring a
+roamer", which brings the next of the three to the map the player's on.
+
+**What building it settled:**
+
+- **The Pokédex needed more than the plan said.** The game's own Pokédex has an AREA tab of its own, which keeps quiet until a Pokémon's been caught. One that's on the run now shows there anyway: the map goes
+  to it, and the tray says "Right now it's at Route 305".
+- **None of the three is in Tosa's own Pokédex,** and nothing in the game switched the National one on. Starting the hunt does, or they couldn't be looked up at all.
+- **The Roar bug isn't one here.** The game's fix for it is already on, so a roamer that's scared off stays on the run.
+- **The ranch counts too.** One that's in the party, a box, the day care or the ranch isn't lost, so Carmine only sets one roaming again when it's in none of them.
+
+**Tested** (17 December 2026): six more unit tests, among them 60,000 moves along the routes, with nothing stuck and all 17 maps visited. In the emulator: met on Route 302, paralysed, hurt and run from, with the wounds still
+there the next time; knocked out, gone for the day and back the next with full HP; all three caught with the Ball shortcut; saved, switched off and loaded in the middle; everything Carmine can say about them, at her
+stall and on the terraces; and the Pokédex's AREA tab. They're Poison types, so "poison" in the list below was done with paralysis. The owner's play-test is still to come.
+
+**In the farm's order:** phases 7 to 9 are on dev. K1 to K3 are built, so K4 comes next.
 
 **How each is tested,** in the emulator on a copy of the game:
 
@@ -365,6 +382,18 @@ By the owner, 16 December 2026:
 7. **Open the League.** Tosa's own Elite Four stand in it with placeholder sprites, and Haru is the Champion.
 
 Drafts to tune: levels, moves, 1 in 2 to meet one, mochi a terrace, the stall's exact place, and all the words.
+
+## Assumptions
+
+The owner asked for the rest to be built without waiting (17 December 2026), so these were chosen for them. **Each is easy to change.**
+
+| Phase | What was assumed |
+|---|---|
+| K3 | Fezandipiti's "attack of its own" is **Cross Poison**, in place of Swagger |
+| K3 | **The National Pokédex comes on** when the hunt starts. Nothing else in the game gives it |
+| K3 | **Carmine stops telling tales** once she's told the truth. Rumours, and later thanks, take their place |
+| K3 | A rumour names the place, not the reserve's number: the map calls several of them "South Tosa Reserve" |
+| K3 | The three get the legendary music, and so would any other roamer added later |
 
 ## Left for later
 

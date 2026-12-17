@@ -1,21 +1,31 @@
-// Carmine, who comes to Pinestamp to look at the rice and stays to sell mochi (docs/orchid/kitakami_mochi.md). So far that's part 1:
-// part 2, with Pecharunt, has its fields in the save already.
-// State is gSaveBlock3Ptr->kitakami. The numbers are in src/data/kitakami.h, the words in data/maps/PinestampTown/scripts.pory and
-// PinestampTerraces', and the sprite and the stall in dev_scripts/kitakami.
+// Carmine, who comes to Pinestamp to look at the rice and stays to sell mochi. And what she's really there for (docs/orchid/kitakami_mochi.md).
+// State is gSaveBlock3Ptr->kitakami. The numbers are in src/data/kitakami.h, the words in data/maps/PinestampTown/scripts.pory,
+// PinestampTerraces' and data/scripts/kitakami.pory, and the sprite and the stall in dev_scripts/kitakami.
+// How the three on the run get about is in src/roamer.c.
 #include "global.h"
 #include "allotment.h"
 #include "event_data.h"
 #include "item.h"
 #include "kitakami.h"
 #include "malloc.h"
+#include "overworld.h"
+#include "pokedex.h"
+#include "pokemon.h"
+#include "pokemon_storage_system.h"
+#include "random.h"
+#include "ranch.h"
+#include "region_map.h"
+#include "roamer.h"
 #include "rtc.h"
 #include "script_menu.h"
 #include "string_util.h"
 #include "strings.h"
 #include "constants/flags.h"
 #include "constants/items.h"
+#include "constants/moves.h"
 #include "constants/script_menu.h"
 #include "constants/siirtc.h"
+#include "constants/species.h"
 #include "constants/vars.h"
 #include "data/kitakami.h"
 
@@ -33,9 +43,22 @@ void Kitakami_CutRice(void)
         CARMINE->story = KITAKAMI_STORY_RICE_CUT;
 }
 
+// Caught ones still have some HP
+static bool32 IsKnockedOut(u32 i)
+{
+    return CARMINE->story == KITAKAMI_STORY_SEEN && !CARMINE->roamers[i].active && CARMINE->roamers[i].hp == 0;
+}
+
 // From Allotment_NewDay. A market lasts a day, so whatever she hasn't made by the end of one isn't owed at the next
 void Kitakami_NewDay(void)
 {
+    u32 i;
+
+    for (i = 0; i < KITAKAMI_ROAMER_COUNT; i++)
+    {
+        if (IsKnockedOut(i))
+            SetRoamerActive(KITAKAMI_ROAMER(i));
+    }
     CARMINE->mochiMade = 0;
     CARMINE->taleToday = FALSE;
     CARMINE->metToday = FALSE;
@@ -114,6 +137,117 @@ u32 Kitakami_NextTale(void)
     CARMINE->taleToday = TRUE;
     CARMINE->talesTold = tale + 1;
     return tale;
+}
+
+// ---------------------------------------------------------------- the three on the run
+
+enum Species Kitakami_GetRoamerSpecies(u32 i)
+{
+    return sRoamers[i].species;
+}
+
+static bool32 IsBoxMonSpecies(struct BoxPokemon *mon, enum Species species)
+{
+    return GetBoxMonData(mon, MON_DATA_SPECIES_OR_EGG) == species;
+}
+
+// Anywhere a Pokémon can be: the party, the boxes, the day care and the ranch
+bool32 Kitakami_HasSpecies(enum Species species)
+{
+    u32 i, j;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (IsBoxMonSpecies(&gParties[B_TRAINER_PLAYER][i].box, species))
+            return TRUE;
+    }
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+        {
+            if (IsBoxMonSpecies(&gPokemonStoragePtr->boxes[i][j], species))
+                return TRUE;
+        }
+    }
+    for (i = 0; i < DAYCARE_MON_COUNT; i++)
+    {
+        if (IsBoxMonSpecies(&gSaveBlock1Ptr->daycare.mons[i].mon, species))
+            return TRUE;
+    }
+    for (i = 0; i < RANCH_HERD_COUNT; i++)
+    {
+        if (IsBoxMonSpecies(Ranch_GetMon(i), species))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// They've been seen at the Aquifer. They scatter, and their area pages in the Pokédex show where to. None of them is in Tosa's own
+// Pokédex, so it has to have the National one for that
+void Kitakami_StartHunt(void)
+{
+    u32 i;
+
+    CARMINE->story = KITAKAMI_STORY_SEEN;
+    for (i = 0; i < KITAKAMI_ROAMER_COUNT; i++)
+    {
+        AddRoamerAt(KITAKAMI_ROAMER(i), sRoamers[i].species, sRoamers[i].level);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(sRoamers[i].species), FLAG_SET_SEEN);
+    }
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_PECHARUNT), FLAG_SET_SEEN);
+    if (!IsNationalPokedexEnabled())
+        EnableNationalPokedex();
+}
+
+// From CreateRoamerMonInstance
+void Kitakami_TeachRoamer(u32 i, struct Pokemon *mon)
+{
+    u32 slot;
+
+    for (slot = 0; slot < MAX_MON_MOVES; slot++)
+        SetMonMoveSlot(mon, sRoamers[i].moves[slot], slot);
+}
+
+// One that was caught, and then let go or traded away. A new one would be just as hard to come by, so it's the same one again
+static bool32 IsLetGo(u32 i)
+{
+    return CARMINE->story == KITAKAMI_STORY_SEEN && !CARMINE->roamers[i].active && CARMINE->roamers[i].hp != 0 && !Kitakami_HasSpecies(sRoamers[i].species);
+}
+
+// VAR_RESULT = KITAKAMI_HUNT_*, VAR_0x8004 = which of the three, STR_VAR_1 = its name, STR_VAR_2 = where it is, if it's about
+void Kitakami_GetHunt(void)
+{
+    u32 i, first = Random() % KITAKAMI_ROAMER_COUNT;
+    u8 mapGroup, mapNum;
+
+    gSpecialVar_Result = KITAKAMI_HUNT_OVER;
+    for (i = 0; i < KITAKAMI_ROAMER_COUNT; i++)
+    {
+        u32 which = (first + i) % KITAKAMI_ROAMER_COUNT;
+
+        if (IsLetGo(which))
+        {
+            SetRoamerActive(KITAKAMI_ROAMER(which));
+            gSpecialVar_Result = KITAKAMI_HUNT_LET_GO;
+            gSpecialVar_0x8004 = which;
+            break;
+        }
+        if (CARMINE->roamers[which].active && gSpecialVar_Result != KITAKAMI_HUNT_RUMOUR)
+        {
+            gSpecialVar_Result = KITAKAMI_HUNT_RUMOUR;
+            gSpecialVar_0x8004 = which;
+        }
+        else if (IsKnockedOut(which) && gSpecialVar_Result == KITAKAMI_HUNT_OVER)
+        {
+            gSpecialVar_Result = KITAKAMI_HUNT_RESTING;
+            gSpecialVar_0x8004 = which;
+        }
+    }
+    if (gSpecialVar_Result == KITAKAMI_HUNT_OVER)
+        return;
+    StringCopy(gStringVar1, GetSpeciesName(sRoamers[gSpecialVar_0x8004].species));
+    GetRoamerLocation(KITAKAMI_ROAMER(gSpecialVar_0x8004), &mapGroup, &mapNum);
+    GetMapNameGeneric(gStringVar2, Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
 }
 
 // ---------------------------------------------------------------- scripts
@@ -244,13 +378,15 @@ void Kitakami_GetTip(void)
 
 // ---------------------------------------------------------------- debug
 
-// Rice cut, met some days ago, then forgotten. Leave and come back afterwards. VAR_RESULT = KITAKAMI_STORY_*
+// Rice cut, met some days ago, told, the hunt, all over and then forgotten. Leave and come back afterwards. VAR_RESULT = KITAKAMI_STORY_*
 void Kitakami_DebugNextStep(void)
 {
     u32 story = CARMINE->story + 1;
 
-    if (story > KITAKAMI_STORY_MET) // the last one that's in the game
+    if (story > KITAKAMI_STORY_CAUGHT)
         memset(CARMINE, 0, sizeof(*CARMINE));
+    else if (story == KITAKAMI_STORY_SEEN)
+        Kitakami_StartHunt();
     else
         CARMINE->story = story;
     gSpecialVar_Result = CARMINE->story;
@@ -260,4 +396,33 @@ void Kitakami_DebugNextStep(void)
 void Kitakami_DebugNextBatch(void)
 {
     Kitakami_NewDay();
+}
+
+// The next of the three comes to this map, and the others go somewhere else. Walk about in the grass before leaving.
+// VAR_RESULT = whether there's one to bring, STR_VAR_1 = its name
+void Kitakami_DebugBringRoamer(void)
+{
+    u32 i, which = 0;
+    u8 group = gSaveBlock1Ptr->location.mapGroup, num = gSaveBlock1Ptr->location.mapNum;
+
+    if (CARMINE->story != KITAKAMI_STORY_SEEN)
+        Kitakami_StartHunt();
+    for (i = 0; i < KITAKAMI_ROAMER_COUNT; i++)
+    {
+        if (IsRoamerAt(KITAKAMI_ROAMER(i), group, num))
+            which = i + 1;
+    }
+    for (i = 0; i < KITAKAMI_ROAMER_COUNT; i++)
+        RoamerMoveToOtherLocationSet(KITAKAMI_ROAMER(i));
+    gSpecialVar_Result = FALSE;
+    for (i = 0; i < KITAKAMI_ROAMER_COUNT && !gSpecialVar_Result; i++)
+    {
+        u32 roamer = (which + i) % KITAKAMI_ROAMER_COUNT;
+
+        if (!CARMINE->roamers[roamer].active)
+            continue;
+        SetRoamerLocation(KITAKAMI_ROAMER(roamer), group, num);
+        StringCopy(gStringVar1, GetSpeciesName(sRoamers[roamer].species));
+        gSpecialVar_Result = TRUE;
+    }
 }

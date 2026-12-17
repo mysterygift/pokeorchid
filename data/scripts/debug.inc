@@ -343,13 +343,34 @@ Debug_EventScript_CarmineNextStep::
 
 Debug_Text_CarmineNextStep:
 	.string "Carmine's story is at step {STR_VAR_1}.\n"
-	.string "0: nothing, 1: rice cut, 2: met$"
+	.string "0: nothing, 1: rice cut, 2: met,\l"
+	.string "3: told, 4: the hunt, 5: caught$"
 
 @ Another batch of mochi and another tale, without waiting for the next market
 Debug_EventScript_CarmineNextBatch::
 	callnative Kitakami_DebugNextBatch
 	release
 	end
+
+@ Okidogi, Munkidori or Fezandipiti, in turn. It starts the hunt if it hasn't begun
+Debug_EventScript_CarmineBringRoamer::
+	callnative Kitakami_DebugBringRoamer
+	goto_if_eq VAR_RESULT, FALSE, Debug_EventScript_CarmineNoRoamer
+	msgbox Debug_Text_CarmineBringRoamer, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_CarmineNoRoamer:
+	msgbox Debug_Text_CarmineNoRoamer, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_CarmineBringRoamer:
+	.string "{STR_VAR_1} is on this map.\n"
+	.string "Walk in the grass to meet it.$"
+
+Debug_Text_CarmineNoRoamer:
+	.string "None of the three is on the run.$"
 
 @ The allotments before Uncle Seng's offer. Leave and come back for his scene
 Debug_EventScript_AllotmentReset::

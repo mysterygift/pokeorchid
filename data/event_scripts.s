@@ -1385,6 +1385,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/JuranCasino_CountingRoom/scripts.inc"
 	.include "data/maps/JuranCasino_Office/scripts.inc"
 	.include "data/scripts/juran_casino_games.inc"
+	.include "data/scripts/kitakami.inc"
 
 	.include "data/maps/ChanguAirport_TowerFloors/scripts.inc"
 

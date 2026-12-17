@@ -21,6 +21,7 @@
 #include "pokedex_plus_hgss.h"
 #include "pokemon_summary_screen.h"
 #include "region_map.h"
+#include "roamer.h"
 #include "rtc.h"
 #include "scanline_effect.h"
 #include "sound.h"
@@ -1421,6 +1422,7 @@ static const u8 sODexText_UnkWeight[] = _("???.? kg");
 static const u8 sODexText_LivesIn[] = _("{STR_VAR_1} lives in:");
 static const u8 sODexText_AreaUnknown[] = _("Its habitat is unknown.");
 static const u8 sODexText_CatchAgain[] = _("Catch one more to catalogue it.");
+static const u8 sODexText_Roaming[] = _("It never stays in one place for long.\nRight now it's at {STR_VAR_2}.");
 static const u8 sODexText_AreaLocked[] = _("Catch it to learn where it lives.");
 static const u8 sODexText_AndMore[] = _("…and other places.");
 static const u8 sODexText_CryHint[] = _("Press A to play the cry.");
@@ -2427,6 +2429,12 @@ static u32 ODex_FindHabitats(enum Species species, mapsec_u16_t *found, u8 *meth
 {
     u32 numFound = 0, i, j, t, m;
 
+    found[0] = GetRoamingMapSec(species); // one that's on the run is only in one place
+    if (found[0] != MAPSEC_NONE)
+    {
+        method[0] = 0;
+        return 1;
+    }
     for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED) && numFound < max; i++)
     {
         mapsec_u16_t mapsec = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum)->regionMapSectionId;
@@ -2471,6 +2479,13 @@ static void ODex_PrintAreaTab(enum Species species, bool32 owned)
     u8 str[64];
     u8 *end;
 
+    if (GetRoamingMapSec(species) != MAPSEC_NONE) // the hunt would be hopeless otherwise (docs/orchid/kitakami_mochi.md)
+    {
+        GetMapName(gStringVar2, GetRoamingMapSec(species), 0);
+        StringExpandPlaceholders(gStringVar4, sODexText_Roaming);
+        AddTextPrinterParameterized4(WIN_INFO, FONT_NORMAL, ODEX_DESC_X, ODEX_DESC_Y, 0, (u8)-2, sODexText_Ink, TEXT_SKIP_DRAW, gStringVar4);
+        return;
+    }
     if (!owned)  // Orchid: the first capture records where it lives
     {
         ODex_Print(WIN_INFO, FONT_NORMAL, sODexText_AreaLocked, ODEX_DESC_X, ODEX_DESC_Y, sODexText_InkSoft);

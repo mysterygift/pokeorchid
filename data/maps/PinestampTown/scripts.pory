@@ -1318,8 +1318,11 @@ script PinestampTown_EventScript_Carmine {
         call(PinestampTown_EventScript_FirstMochi)
     } else {
         call(PinestampTown_EventScript_CarmineSaysHello)
-        callnative(Kitakami_GetTale)
-        call(PinestampTown_EventScript_CarminesTale)
+        callnative(Kitakami_GetStory)
+        if (var(VAR_RESULT) == KITAKAMI_STORY_MET) { // after that she's told the truth
+            callnative(Kitakami_GetTale)
+            call(PinestampTown_EventScript_CarminesTale)
+        }
     }
     message(format("So, what do you want?"))
     waitmessage
@@ -1375,6 +1378,11 @@ script(local) PinestampTown_EventScript_FirstMochi {
 }
 
 script(local) PinestampTown_EventScript_CarmineSaysHello {
+    callnative(Kitakami_GetStory)
+    if (var(VAR_RESULT) == KITAKAMI_STORY_SEEN) {
+        call(Kitakami_EventScript_Hunt)
+        return
+    }
     if (flag(FLAG_TEMP_PINESTAMP_FESTIVAL)) {
         msgbox(format("A whole festival, for vegetables! We've got one at home as well, with masks and lanterns and far too many people.\p…This one's all right, actually."))
         return

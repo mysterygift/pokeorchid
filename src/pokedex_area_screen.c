@@ -374,16 +374,17 @@ static void FindMapsWithMon(enum Species species)
     }
 
     // Add roamers to the area map
-    for (i = 0; i < ROAMER_COUNT; i++)
+    for (i = 0; i < ALL_ROAMER_COUNT; i++)
     {
-        roamer = &gSaveBlock1Ptr->roamer[i];
-        if (species == roamer->species && roamer->active)
+        roamer = GetRoamer(i);
+        if (species == roamer->species && roamer->active && sPokedexAreaScreen->numOverworldAreas < MAX_AREA_HIGHLIGHTS)
         {
             // This is a roamer's species, show where this roamer is currently
             struct OverworldArea *roamerLocation = &sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas];
             GetRoamerLocation(i, &roamerLocation->mapGroup, &roamerLocation->mapNum);
             roamerLocation->regionMapSectionId = Overworld_GetMapHeaderByGroupAndId(roamerLocation->mapGroup, roamerLocation->mapNum)->regionMapSectionId;
-            sPokedexAreaScreen->numOverworldAreas++;
+            if (GetRegionMapType(roamerLocation->regionMapSectionId) == currentRegionMapType) // Orchid: not on another region's map
+                sPokedexAreaScreen->numOverworldAreas++;
         }
     }
 }

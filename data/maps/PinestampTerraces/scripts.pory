@@ -158,6 +158,11 @@ script PinestampTerraces_EventScript_Carmine {
         end
     }
     faceplayer
+    if (var(VAR_RESULT) == KITAKAMI_STORY_SEEN) {
+        call(Kitakami_EventScript_Hunt)
+        release
+        end
+    }
     callnative(Kitakami_CheckMetToday)
     if (var(VAR_RESULT) == TRUE) {
         msgbox(format("What are you standing there for? I've got a stall to find, and you've got rice to grow."))
