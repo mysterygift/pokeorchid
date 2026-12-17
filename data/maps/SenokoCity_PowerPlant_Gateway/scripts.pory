@@ -1,1 +1,11 @@
 mapscripts SenokoCity_PowerPlant_Gateway_MapScripts {}
+
+script SenokoCity_PowerPlant_Gateway_EventScript_Attendant {
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("Mo ran straight past me! He said to let you in, and nobody else."), MSGBOX_NPC)
+    } elif (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {
+        msgbox(format("They've got the lights back on! Go on through. You don't need a pass any more, not you."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The Power Plant's through here. Visitors can look round outside, as long as they keep off the beams."), MSGBOX_NPC)
+    }
+}

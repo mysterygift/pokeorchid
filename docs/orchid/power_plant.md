@@ -275,7 +275,7 @@ A stopped and a turning turbine of the same size share tiles, so they can't be o
 4. **Switching Station. Built 17 December 2026**, see "Phases 4 and 5 as built".
 5. **Generating Hall, 1F and 2F. Built 17 December 2026.**
 6. **B1F:** twelve areas, arcs, blast doors and breakers, grunts, Shelly. **Built 17 December 2026**, see "Phase 6 as built".
-7. **The bang and the town,** before and after.
+7. **The bang and the town,** before and after. **Built 17 December 2026**, see "Phase 7 as built".
 8. **Joining up** with the Desalination Plant, then a play-through.
 
 Needs one variable for the story and one for the boards (14 free), about 12 flags (299 free), one new movement behaviour and one new player state.
@@ -367,9 +367,19 @@ Tested in the emulator: both buildings from door to door by the shortest way, ev
 
 Tested in the emulator: the lift, all 11 throws of the shortest way through, every gate they open and shut, the scientist, Shelly battled and beaten, the last breaker, Mo's scene, and the plant afterwards.
 
+## Phase 7 as built
+
+- **The bang** plays as you step out of the Gym with the Lamp Badge: quiet, flash, sideways shake, a second bang, and Mo through the door and into you.
+- **Other ways of hearing it:** a save that already had the Badge, or somebody who left the Gym another way, gets the flash, the shake and one line the next time they walk into Senoko. Mo isn't in that one.
+- **Worried lines** are in for everybody in the table, including the Nurse, the café, the Mart, the station and the gatehouse. They heal, sell and answer as usual afterwards. The station attendant is the one at the ticket window.
+- **Mo isn't in his Gym** while the plant is dark. Afterwards he says: "You put the lights back on, you know. I only run the place."
+- **The music** stops for the bang and comes back when Mo has gone, at its usual volume.
+
+Tested in the emulator: both versions of the bang and every worried line.
+
 ## Not tested
 
-Nothing from phase 7 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
+Nothing from phase 8 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
 
 ## Files
 
