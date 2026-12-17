@@ -479,6 +479,7 @@ enum
     OBJ_EVENT_GFX_LOSTELLE,       // Orchid: Two Island Gym Leader (dev_scripts/sevii/league_sprites.py)
     OBJ_EVENT_GFX_JANINE,         // Orchid: Three Island Gym Leader (dev_scripts/sevii/league_sprites.py)
     OBJ_EVENT_GFX_GRAND_TABLE_COUNTER,// Orchid: Tycoon Lee's counters, one in every Gym (dev_scripts/sevii/things.py)
+    OBJ_EVENT_GFX_CRAG,           // Orchid: Seven Island Gym Leader (dev_scripts/sevii/league_sprites.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -712,6 +713,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_LOSTELLE                0x116D // Orchid: Two Island Gym Leader (dev_scripts/sevii/league_sprites.py)
 #define OBJ_EVENT_PAL_TAG_JANINE                  0x116E // Orchid: Three Island Gym Leader (dev_scripts/sevii/league_sprites.py)
 #define OBJ_EVENT_PAL_TAG_GRAND_TABLE_COUNTER     0x116F // Orchid: Tycoon Lee's counters, one in every Gym (dev_scripts/sevii/things.py)
+#define OBJ_EVENT_PAL_TAG_CRAG                    0x1170 // Orchid: Seven Island Gym Leader (dev_scripts/sevii/league_sprites.py)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

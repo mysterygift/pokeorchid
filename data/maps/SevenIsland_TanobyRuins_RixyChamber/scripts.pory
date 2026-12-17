@@ -1,1 +1,5 @@
 mapscripts SevenIsland_TanobyRuins_RixyChamber_MapScripts {}
+
+script SevenIsland_TanobyRuins_RixyChamber_EventScript_Wall {
+    msgbox(format("There's a picture carved in the stone. The fire's back under its mountain, and the water's back under its sea.\pIn the space between, there are seven islands. Somebody has polished every one of them, again and again, with a thumb."), MSGBOX_SIGN)
+}

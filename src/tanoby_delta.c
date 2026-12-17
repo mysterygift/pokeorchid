@@ -15,7 +15,7 @@
 struct TanobyChamber
 {
     u16 map;
-    const u8 *word;
+    const u8 *word;    // NULL: nothing to say
     const u8 *letters; // the wild Unown behind the door
 };
 
@@ -26,6 +26,14 @@ static const struct TanobyChamber sChambers[] =
     {MAP_TANOBY_DELTA_VOID_CHAMBER,   COMPOUND_STRING("VOID"),   COMPOUND_STRING("VODJU")},
     {MAP_TANOBY_DELTA_HEART_CHAMBER,  COMPOUND_STRING("HEART"),  COMPOUND_STRING("HRLYE")},
     {MAP_TANOBY_DELTA_MIDDLE_CHAMBER, COMPOUND_STRING("ORIGIN"), COMPOUND_STRING("GNQXZ!?")},
+    // Seven Island's chambers (Sevii, S6). There's no word to say, and each has the letters it had in FireRed
+    {MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,  NULL, COMPOUND_STRING("A?")},
+    {MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER,  NULL, COMPOUND_STRING("CDHOU")},
+    {MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER,  NULL, COMPOUND_STRING("NSEI")},
+    {MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER, NULL, COMPOUND_STRING("PLJRQ")},
+    {MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER,  NULL, COMPOUND_STRING("YTGFK")},
+    {MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER,    NULL, COMPOUND_STRING("VWXMB")},
+    {MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER, NULL, COMPOUND_STRING("Z!")},
 };
 
 static const struct TanobyChamber *GetChamber(void)
@@ -52,7 +60,7 @@ void Tanoby_CheckWord(void)
     const u8 *typed = gStringVar2, *word;
 
     gSpecialVar_Result = FALSE;
-    if (chamber == NULL)
+    if (chamber == NULL || chamber->word == NULL)
         return;
     for (word = chamber->word; *word != EOS; word++, typed++)
     {

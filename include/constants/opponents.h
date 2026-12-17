@@ -678,16 +678,16 @@
 #define TRAINER_RILEY                       653  // FREE (Sevii)
 #define TRAINER_FLINT                       654
 #define TRAINER_ASHLEY                      655
-#define TRAINER_WALLY_MAUVILLE              656  // FREE (Sevii)
+#define TRAINER_WHITLOCK                    656  // Sevii: Sevault Canyon (was TRAINER_WALLY_MAUVILLE)
 #define TRAINER_WALLY_VR_2                  657
 #define TRAINER_WALLY_VR_3                  658
 #define TRAINER_WALLY_VR_4                  659
 #define TRAINER_WALLY_VR_5                  660
-#define TRAINER_BRENDAN_LILYCOVE_MUDKIP     661  // FREE (Sevii)
-#define TRAINER_BRENDAN_LILYCOVE_TREECKO    662  // FREE (Sevii)
-#define TRAINER_BRENDAN_LILYCOVE_TORCHIC    663  // FREE (Sevii)
-#define TRAINER_MAY_LILYCOVE_MUDKIP         664  // FREE (Sevii)
-#define TRAINER_MAY_LILYCOVE_TREECKO        665  // FREE (Sevii)
+#define TRAINER_BASTIAN                     661  // Sevii: Sevault Canyon (was TRAINER_BRENDAN_LILYCOVE_MUDKIP)
+#define TRAINER_DIGBY                       662  // Sevii: Seven Island Gym (was TRAINER_BRENDAN_LILYCOVE_TREECKO)
+#define TRAINER_OSSIAN                      663  // Sevii: Seven Island Gym (was TRAINER_BRENDAN_LILYCOVE_TORCHIC)
+#define TRAINER_BRANNOC                     664  // Sevii: Seven Island Gym (was TRAINER_MAY_LILYCOVE_MUDKIP)
+#define TRAINER_LEADER_CRAG                 665  // Sevii: Seven Island Gym (was TRAINER_MAY_LILYCOVE_TREECKO)
 #define TRAINER_PAK_STORY_DESMOND           666  // Orchid: Tycoon Pak, part one. Juran City (was TRAINER_MAY_LILYCOVE_TORCHIC)
 #define TRAINER_PAK_STORY_PRISCILLA         667  // Orchid: Tycoon Pak, part one. Tosa Port (was TRAINER_JONAH)
 #define TRAINER_PAK_STORY_LIM               668  // Orchid: Tycoon Pak, part one. Changu City (was TRAINER_HENRY)

@@ -5,7 +5,8 @@
 // Two Island, the Mirror Hall: a reflection copies the player left for right; both have to stand on their pads at once.
 // Three Island, the Bramble Garden: five look-alikes (all in the map's scripts), and thorns that poison the team.
 // Four Island, the Cold Count: so many steps away from a lit stove, and then the cold sends the player back to the last one.
-// The rooms are drawn and laid by dev_scripts/sevii (switchboard.py, mirror_hall.py, bramble_garden.py, cold_count.py), and the numbers below come from them.
+// Seven Island, the Boulder Floors: boulders go down holes and have to rest on two switches on the floor below.
+// The rooms are drawn and laid by dev_scripts/sevii (switchboard.py, mirror_hall.py, bramble_garden.py, cold_count.py, boulder_floors.py), and the numbers below come from them.
 #include "global.h"
 #include "battle_setup.h"
 #include "event_data.h"
@@ -14,11 +15,13 @@
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "pokemon.h"
+#include "overworld.h"
 #include "script.h"
 #include "sevii_gyms.h"
 #include "sound.h"
 #include "sprite.h"
 #include "constants/event_objects.h"
+#include "constants/flags.h"
 #include "constants/map_groups.h"
 #include "constants/opponents.h"
 #include "constants/sevii.h"
@@ -39,6 +42,7 @@ extern const u8 TwoIsland_EventScript_GymNotice[];
 extern const u8 ThreeIsland_EventScript_GymNotice[];
 extern const u8 FourIsland_EventScript_GymNotice[];
 extern const u8 FourIsland_Gym_EventScript_TooCold[];
+extern const u8 SevenIsland_EventScript_GymNotice[];
 
 static const struct LockedDoor sLockedDoors[] =
 {
@@ -46,6 +50,7 @@ static const struct LockedDoor sLockedDoors[] =
     {MAP_TWO_ISLAND_GYM, VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN, TwoIsland_EventScript_GymNotice},
     {MAP_THREE_ISLAND_GYM, VAR_SEVII_THREE, SEVII_THREE_GYM_OPEN, ThreeIsland_EventScript_GymNotice},
     {MAP_FOUR_ISLAND_GYM, VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN, FourIsland_EventScript_GymNotice},
+    {MAP_SEVEN_ISLAND_GYM_1F, VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN, SevenIsland_EventScript_GymNotice},
 };
 
 bool32 TrySeviiLockedDoor(u32 mapGroup, u32 mapNum)
@@ -586,4 +591,122 @@ void SeviiColdCount_TakeCoal(void)
 {
     VarSet(VAR_STOVES, COAL_TAKEN);
     SeviiColdCount_Redraw();
+}
+
+// ---------------------------------------------------------------- Seven Island: the Boulder Floors, and Tanoby Key
+// Upstairs a boulder goes down a hole as in any cave (HandleBoulderFallThroughHole), and downstairs one lies under each hole that has had one.
+// A hole with a boulder in it is shut to everybody, so nothing can land on top of it. dev_scripts/sevii/boulder_floors.py proves that the way
+// through exists and that nobody can be shut in. Its rules must match these.
+#define PUZZLE_TOP      9       // the rooms' rows on both maps. The paving below them is too smooth for a boulder to bite on
+#define PUZZLE_BOTTOM   16
+#define TILE_HOLE_SHUT  0x3A0
+#define TILE_DOORWAY    0x3A5
+#define TILE_SILL       0x3A3
+
+extern const u8 SevenIsland_SevaultCanyon_TanobyKey_EventScript_Filled[];
+
+static const struct Coords8 sHoles[] = {{9, 11}, {8, 12}, {4, 13}};
+static const struct Coords8 sSwitches[] = {{4, 10}, {5, 11}};
+static const struct Coords8 sStoneDoor = {6, 8};
+static const struct Coords8 sKeyHollows[] = {{7, 2}, {4, 4}, {10, 4}, {5, 6}, {9, 6}, {5, 8}, {9, 8}};
+
+static bool32 IsMap(u32 map)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) == map;
+}
+
+static bool32 IsBoulderOn(const struct Coords8 *at)
+{
+    u32 id = GetObjectEventIdByXY(at->x + MAP_OFFSET, at->y + MAP_OFFSET);
+
+    return id != OBJECT_EVENTS_COUNT && gObjectEvents[id].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER;
+}
+
+static u32 CountBoulders(const struct Coords8 *at, u32 count)
+{
+    u32 i, boulders = 0;
+
+    for (i = 0; i < count; i++)
+        boulders += IsBoulderOn(&at[i]);
+    return boulders;
+}
+
+// Upstairs, as the player comes in. From the town everything's put back, unless the door downstairs is already open
+void SeviiBoulderFloors_Enter(void)
+{
+    if (FlagGet(FLAG_SEVII_BOULDER_DOOR) || (gLastUsedWarp.mapGroup << 8 | gLastUsedWarp.mapNum) == MAP_SEVEN_ISLAND_GYM_B1F)
+        return;
+    FlagClear(FLAG_SEVII_BOULDER1_FELL);
+    FlagClear(FLAG_SEVII_BOULDER2_FELL);
+    FlagSet(FLAG_SEVII_HIDE_BOULDER_HOLE1);
+    FlagSet(FLAG_SEVII_HIDE_BOULDER_HOLE2);
+    FlagSet(FLAG_SEVII_HIDE_BOULDER_HOLE3);
+}
+
+// Either floor, as it loads
+void SeviiBoulderFloors_Draw(void)
+{
+    u32 i;
+
+    if (IsMap(MAP_SEVEN_ISLAND_GYM_1F))
+    {
+        for (i = 0; i < ARRAY_COUNT(sHoles); i++)
+        {
+            if (!FlagGet(FLAG_SEVII_HIDE_BOULDER_HOLE1 + i))
+                MapGridSetMetatileIdAt(sHoles[i].x + MAP_OFFSET, sHoles[i].y + MAP_OFFSET, TILE_HOLE_SHUT | MAPGRID_COLLISION_MASK);
+        }
+    }
+    else if (FlagGet(FLAG_SEVII_BOULDER_DOOR))
+    {
+        MapGridSetMetatileIdAt(sStoneDoor.x + MAP_OFFSET, sStoneDoor.y - 1 + MAP_OFFSET, TILE_DOORWAY);
+        MapGridSetMetatileIdAt(sStoneDoor.x + MAP_OFFSET, sStoneDoor.y + MAP_OFFSET, TILE_SILL);
+    }
+}
+
+// A boulder's on a switch. VAR_RESULT: whether that's both of them, and the door was shut until now
+void SeviiBoulderFloors_Switch(void)
+{
+    gSpecialVar_Result = FALSE;
+    if (!FlagGet(FLAG_SEVII_BOULDER_DOOR) && CountBoulders(sSwitches, ARRAY_COUNT(sSwitches)) == ARRAY_COUNT(sSwitches))
+    {
+        FlagSet(FLAG_SEVII_BOULDER_DOOR);
+        gSpecialVar_Result = TRUE;
+    }
+}
+
+bool32 SeviiGyms_StopsBoulder(s32 x, s32 y)
+{
+    if (!IsMap(MAP_SEVEN_ISLAND_GYM_1F) && !IsMap(MAP_SEVEN_ISLAND_GYM_B1F))
+        return FALSE;
+    return y < PUZZLE_TOP + MAP_OFFSET || y > PUZZLE_BOTTOM + MAP_OFFSET;
+}
+
+// After every push. The boulder's template keeps its place, so it doesn't go home when it's off the screen
+void SeviiGyms_BoulderPushed(struct ObjectEvent *boulder)
+{
+    u32 i;
+    s32 x = boulder->currentCoords.x - MAP_OFFSET, y = boulder->currentCoords.y - MAP_OFFSET;
+
+    if (IsMap(MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY))
+    {
+        SetObjEventTemplateCoords(boulder->localId, x, y);
+        if (CountBoulders(sKeyHollows, ARRAY_COUNT(sKeyHollows)) == ARRAY_COUNT(sKeyHollows))
+        {
+            LockPlayerFieldControls();
+            ScriptContext_SetupScript(SevenIsland_SevaultCanyon_TanobyKey_EventScript_Filled);
+        }
+    }
+    else if (IsMap(MAP_SEVEN_ISLAND_GYM_1F) || IsMap(MAP_SEVEN_ISLAND_GYM_B1F))
+    {
+        SetObjEventTemplateCoords(boulder->localId, x, y);
+        for (i = 0; IsMap(MAP_SEVEN_ISLAND_GYM_1F) && i < ARRAY_COUNT(sHoles); i++)
+        {
+            if (sHoles[i].x == x && sHoles[i].y == y)
+            {
+                FlagClear(FLAG_SEVII_HIDE_BOULDER_HOLE1 + i);
+                MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, TILE_HOLE_SHUT | MAPGRID_COLLISION_MASK);
+                CurrentMapDrawMetatileAt(x + MAP_OFFSET, y + MAP_OFFSET);
+            }
+        }
+    }
 }

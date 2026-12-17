@@ -1,1 +1,5 @@
 mapscripts SevenIsland_TanobyRuins_ScufibChamber_MapScripts {}
+
+script SevenIsland_TanobyRuins_ScufibChamber_EventScript_Wall {
+    msgbox(format("There's a picture carved in the stone. The figure's standing in the gap, with its arms held out to both sides.\pIt isn't touching either of them. It's only keeping a space."), MSGBOX_SIGN)
+}

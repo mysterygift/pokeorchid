@@ -5536,7 +5536,7 @@
       "width": 23,
       "height": 17,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_TanobyChamber",
       "border_filepath": "data/layouts/SevenIsland_TanobyRuins_MoneanChamber/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_MoneanChamber/map.bin",
       "layout_version": "emerald"
@@ -5547,7 +5547,7 @@
       "width": 23,
       "height": 17,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_TanobyChamber",
       "border_filepath": "data/layouts/SevenIsland_TanobyRuins_LiptooChamber/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_LiptooChamber/map.bin",
       "layout_version": "emerald"
@@ -5558,7 +5558,7 @@
       "width": 23,
       "height": 17,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_TanobyChamber",
       "border_filepath": "data/layouts/SevenIsland_TanobyRuins_WeepthChamber/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_WeepthChamber/map.bin",
       "layout_version": "emerald"
@@ -5569,7 +5569,7 @@
       "width": 23,
       "height": 17,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_TanobyChamber",
       "border_filepath": "data/layouts/SevenIsland_TanobyRuins_DilfordChamber/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_DilfordChamber/map.bin",
       "layout_version": "emerald"
@@ -5580,7 +5580,7 @@
       "width": 23,
       "height": 17,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_TanobyChamber",
       "border_filepath": "data/layouts/SevenIsland_TanobyRuins_ScufibChamber/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_ScufibChamber/map.bin",
       "layout_version": "emerald"
@@ -5875,7 +5875,7 @@
       "width": 23,
       "height": 17,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_TanobyChamber",
       "border_filepath": "data/layouts/SevenIsland_TanobyRuins_RixyChamber/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_RixyChamber/map.bin",
       "layout_version": "emerald"
@@ -5886,7 +5886,7 @@
       "width": 23,
       "height": 17,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_TanobyChamber",
       "border_filepath": "data/layouts/SevenIsland_TanobyRuins_ViapoisChamber/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_TanobyRuins_ViapoisChamber/map.bin",
       "layout_version": "emerald"
@@ -8733,6 +8733,28 @@
       "secondary_tileset": "gTileset_ColdCount",
       "border_filepath": "data/layouts/FourIsland_Gym/border.bin",
       "blockdata_filepath": "data/layouts/FourIsland_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEVEN_ISLAND_GYM_1F",
+      "name": "SevenIsland_Gym_1F_Layout",
+      "width": 13,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BoulderFloors",
+      "border_filepath": "data/layouts/SevenIsland_Gym_1F/border.bin",
+      "blockdata_filepath": "data/layouts/SevenIsland_Gym_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEVEN_ISLAND_GYM_B1F",
+      "name": "SevenIsland_Gym_B1F_Layout",
+      "width": 13,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BoulderFloors",
+      "border_filepath": "data/layouts/SevenIsland_Gym_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/SevenIsland_Gym_B1F/map.bin",
       "layout_version": "emerald"
     }
   ]

@@ -78,12 +78,12 @@ def gfx(n, note, folder='people', w=16, h=32, still=False, pal=True, frames=None
 
 
 # ---------------------------------------------------------------- Trainers
-def trainer(name, note, body):
-    """TRAINER_<NAME> in the lowest slot marked FREE (Sevii), with its entry in trainers.party. body: everything after the === line"""
+def trainer(name, note, body, last=False):
+    """TRAINER_<NAME> in the lowest slot marked FREE (Sevii), or the highest with last, and its entry in trainers.party. body: everything after the === line"""
     f, q = 'include/constants/opponents.h', 'src/data/trainers.party'; t, p = rd(f), rd(q); body = body.strip('\n') + '\n\n'
     was = re.search(r'#define TRAINER_%s\s.*' % name, t); assert not was or '// Sevii' in was[0], was and was[0]
     if not was:
-        m = re.search(r'#define (TRAINER_\w+)(\s+)(\d+)\s+// FREE \(Sevii\)', t); assert m, 'no FREE (Sevii) slot left'
+        m = list(re.finditer(r'#define (TRAINER_\w+)(\s+)(\d+)\s+// FREE \(Sevii\)', t)); m = m and m[-1 if last else 0]; assert m, 'no FREE (Sevii) slot left'
         old = m[1]; t = t[:m.start()] + f'#define TRAINER_{name}'.ljust(44) + m[3] + f'  // {note} (was {old})' + t[m.end():]; wr(f, t)
         p = p.replace(f'=== {old} ===', f'=== TRAINER_{name} ===', 1)
     i = p.index(f'=== TRAINER_{name} ==='); j = p.index('\n', i) + 1; k = p.find('\n=== ', j); k = len(p) if k < 0 else k + 1
@@ -115,8 +115,8 @@ def layout(name, cells, w, primary, secondary, border=None):
 
 
 def const(name):
-    """OneIsland_Gym -> ONE_ISLAND_GYM"""
-    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', name).upper().replace('__', '_')
+    """OneIsland_Gym_B1F -> ONE_ISLAND_GYM_B1F"""
+    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])(?<!\dF)(?!F\b)', '_', name).upper().replace('__', '_')
 
 
 def obj(gfx, x, y, script='0', move='FACE_DOWN', flag='0', id=None, trainer='NONE', sight=0, rx=0, ry=0, z=3):

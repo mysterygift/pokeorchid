@@ -582,6 +582,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Lostelle,              OBJ_EVENT_PAL_TAG_LOSTELLE},
     {gObjectEventPal_Janine,                OBJ_EVENT_PAL_TAG_JANINE},
     {gObjectEventPal_GrandTableCounter,     OBJ_EVENT_PAL_TAG_GRAND_TABLE_COUNTER},
+    {gObjectEventPal_Crag,                  OBJ_EVENT_PAL_TAG_CRAG},
     {gObjectEventPal_PurpleMochi,           OBJ_EVENT_PAL_TAG_PURPLE_MOCHI},
     {gObjectEventPal_Tractor,               OBJ_EVENT_PAL_TAG_TRACTOR},
     {gObjectEventPal_Wagon,                 OBJ_EVENT_PAL_TAG_WAGON},

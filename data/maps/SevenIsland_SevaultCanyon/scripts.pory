@@ -1,11 +1,100 @@
-mapscripts SevenIsland_SevaultCanyon_MapScripts {}
+mapscripts SevenIsland_SevaultCanyon_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // the League is on: Grand Table is here, and so is Crag
+        if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_SEVEN) == 0) {
+            setvar(VAR_SEVII_SEVEN, SEVII_SEVEN_QUARRY)
+        }
+        if (var(VAR_SEVII_SEVEN) != SEVII_SEVEN_QUARRY) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+// Seven Island's quest (S6): Tycoon Lee wants the cliff for a lobby, and Crag's standing in front of it
+script SevenIsland_SevaultCanyon_EventScript_Quarry {
+    lockall
+    if (!defeated(TRAINER_BASTIAN)) {
+        applymovement(LOCALID_CANYON_WHITLOCK, Common_Movement_FaceLeft)
+        waitmovement(0)
+        msgbox(format("We've been more than patient. It's one cliff! Tycoon Lee wants a lobby that people will remember, and he'll pay this island more than the whole canyon's worth."))
+        msgbox(format("I don't mind waiting. I've nowhere else to be, and the rock's got even less on."))
+        msgbox(format("Crag's been stood there since Tuesday, boss. I can't cut round a person. I've measured."))
+        closemessage
+        applymovement(LOCALID_CANYON_CRAG, Common_Movement_FacePlayer)
+        waitmovement(0)
+        msgbox(format("Hello. You'll have come for the Gym. Sorry about the walk.\pIf I step away, the Excadrill start digging. So I haven't stepped away."))
+        applymovement(LOCALID_CANYON_WHITLOCK, Common_Movement_FacePlayer)
+        applymovement(LOCALID_CANYON_BASTIAN, Common_Movement_FacePlayer)
+        waitmovement(0)
+        msgbox(format("A Trainer? Good. Then let's settle this the way you people settle things, and I can still catch the four o'clock ferry.\pBeat the two of us, and we'll pack up. If you can't, Crag steps aside. Agreed?"))
+        msgbox(format("Suits me. The rock's in no hurry. Would you mind?"))
+        msgbox(format("I'm first, then. Nothing personal. I only tell the Excadrill where to dig!"))
+        closemessage
+        trainerbattle_no_intro(TRAINER_BASTIAN, format("Well, that's me out of puff."))
+    } else {
+        msgbox(format("Back again? I've still got one battle in me, and one ferry to catch."))
+        closemessage
+    }
+    if (!defeated(TRAINER_WHITLOCK)) {
+        applymovement(LOCALID_CANYON_WHITLOCK, Common_Movement_FacePlayer)
+        waitmovement(0)
+        msgbox(format("Fine. Once more, and from somebody who's read the contract."))
+        closemessage
+        trainerbattle_no_intro(TRAINER_WHITLOCK, format("There was nothing about this in the contract!"))
+    }
+    applymovement(LOCALID_CANYON_WHITLOCK, Common_Movement_FacePlayer)
+    applymovement(LOCALID_CANYON_BASTIAN, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("So I'm to tell Tycoon Lee that it isn't for sale. I don't believe I've ever had to say that to him. I'm not sure he knows the words."))
+    msgbox(format("Tell him it was here before money was. He might like that. It's a good line for a lobby."))
+    msgbox(format("To be honest, I'm glad. It's a lovely cliff. My dad cut stone, and he'd have stood there too.\pSorry for the noise, Crag. I'll clear up on the way out."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_CANYON_WHITLOCK)
+    removeobject(LOCALID_CANYON_BASTIAN)
+    removeobject(LOCALID_CANYON_STONE1)
+    removeobject(LOCALID_CANYON_STONE2)
+    delay(40)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    applymovement(LOCALID_CANYON_CRAG, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("Well. Thank you. I'm Crag. I'd shake your hand, but mine's gone to sleep. The rest of me isn't far behind.\pTell me something before we go. Put your palm on the rock there. Flat. Now wait."))
+    closemessage
+    playse(SE_M_EARTHQUAKE)
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 0)
+    setvar(VAR_0x8006, 12)
+    setvar(VAR_0x8007, 4)
+    special(ShakeCamera)
+    waitstate
+    msgbox(format("The cliff is humming. It's so low that {PLAYER} can feel it more than hear it."))
+    msgbox(format("You've got it too, then. I hoped it was only my knees.\pStone settles and it creaks, and that's just weather. This isn't weather. It started the week Grand Table put their counting box in my Gym.\pI'll think about it on the way home. Give me time to get there. The Gym will be open when you are."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_CANYON_CRAG)
+    setflag(FLAG_TEMP_11)
+    setvar(VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+script SevenIsland_SevaultCanyon_EventScript_CutStone {
+    msgbox(format("It's a lump of the cliff, freshly cut. Somebody has chalked a number on it."), MSGBOX_SIGN)
+}
 
 script SevenIsland_SevaultCanyon_EventScript_Cyndy {
     msgbox(format("The hot springs here are the best for sore muscles."), MSGBOX_NPC)
 }
 
 script SevenIsland_SevaultCanyon_EventScript_Evan {
-    msgbox(format("It's lovely to meet a traveller from Tosa."), MSGBOX_NPC)
+    if (var(VAR_SEVII_SEVEN) >= SEVII_SEVEN_GYM_OPEN) {
+        msgbox(format("Crag taught me to look at rock. You start at the bottom, because the bottom was there first."), MSGBOX_NPC)
+    } else {
+        msgbox(format("It's lovely to meet a traveller from Tosa."), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_SevaultCanyon_EventScript_Jackson {
@@ -26,7 +115,11 @@ text SevenIsland_SevaultCanyon_Text_JacksonPost {
 }
 
 script SevenIsland_SevaultCanyon_EventScript_Katelyn {
-    msgbox(format("Hiking all day is tiring, but the views make it worth it."), MSGBOX_NPC)
+    if (var(VAR_SEVII_SEVEN) >= SEVII_SEVEN_RUINS) {
+        msgbox(format("We're walking down to see the seven chambers. We'd have gone by boat, but then you miss the canyon!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("Hiking all day is tiring, but the views make it worth it."), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_SevaultCanyon_EventScript_Leroy {
@@ -64,15 +157,31 @@ text SevenIsland_SevaultCanyon_Text_MichellePost {
 }
 
 script SevenIsland_SevaultCanyon_EventScript_Lex {
-    msgbox(format("Each island has its own character. Have you visited them all?"), MSGBOX_NPC)
+    if (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_QUARRY) {
+        msgbox(format("Did you see them, up on the ledge? They've brought Excadrill to cut the cliff up with.\pCrag hasn't said a word against them. Crag's just standing there. It's the politest fight I've ever seen."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SEVEN) >= SEVII_SEVEN_GYM_OPEN) {
+        msgbox(format("The Excadrill went home on the ferry. They had to have their own tickets!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("Each island has its own character. Have you visited them all?"), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_SevaultCanyon_EventScript_Nya {
-    msgbox(format("A ferry hops between the islands from every harbour."), MSGBOX_NPC)
+    if (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_QUARRY) {
+        msgbox(format("They told us they'd only take the one cliff. I've heard that about biscuits."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SEVEN) >= SEVII_SEVEN_GYM_OPEN) {
+        msgbox(format("You can hear the wind in the canyon again. I'd missed it."), MSGBOX_NPC)
+    } else {
+        msgbox(format("A ferry hops between the islands from every harbour."), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_SevaultCanyon_EventScript_BlackBelt {
-    msgbox(format("The ruins are south of here, past the canyon."), MSGBOX_NPC)
+    if (var(VAR_SEVII_SEVEN) >= SEVII_SEVEN_RUINS) {
+        msgbox(format("The ruins are south of here, and they're open! I ran there and back. Twice!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("The ruins are south of here, past the canyon."), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_SevaultCanyon_EventScript_RouteSign {

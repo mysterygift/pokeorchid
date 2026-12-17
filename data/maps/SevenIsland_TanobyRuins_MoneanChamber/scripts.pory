@@ -1,1 +1,5 @@
 mapscripts SevenIsland_TanobyRuins_MoneanChamber_MapScripts {}
+
+script SevenIsland_TanobyRuins_MoneanChamber_EventScript_Wall {
+    msgbox(format("There's a picture carved in the stone. It's a mountain, cut away to show the inside.\pSomething huge is curled up at the bottom of it, with fire drawn all round. Its eyes are shut."), MSGBOX_SIGN)
+}
