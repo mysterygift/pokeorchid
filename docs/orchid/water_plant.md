@@ -26,6 +26,12 @@ All from 17 December 2026.
 - **The final Tosa encounter with Matt is on a big ship anchored off the coast of Wavebreak Town.** It isn't under Changu Airport.
 - **Courtney is arrested** after the battle on Kantu Peak.
 - **Inka City's Gym can only be challenged once Matt is beaten and has left Tosa.** Frea's Badge comes last, so the League waits for Matt too. This replaces an earlier idea of having the League's guards check for it.
+- **Archie isn't in this game. It's only Matt.** Archie was a placeholder in Changu's control tower, and that battle should be Matt's. See "Matt in the control tower".
+- **Courtney was brought to Tosa by Shelly,** after Team Magma was defeated years ago. That's her motive, and her lines have to show the bond between them.
+- **Her dialogue is all in full sentences.** I've done the same for the story's other lines in this plan.
+- **The sage at the falls gives Waterfall,** because they recognise the player as a prominent and capable Trainer who has earned the trust of their Pokémon.
+- **One pond in the Reserve stays a little lower for good.**
+- **The door to B1F, under Changu Airport, stays open.** The owner is still working on it, so nothing here touches it.
 
 Already decided elsewhere, and kept to here:
 
@@ -43,7 +49,7 @@ Already decided elsewhere, and kept to here:
 |---|---|
 | **Nobody gives the player Waterfall.** No Tosa script hands out HM07 (Surf is in Senoko City, Dive in Corral City) | Without it there's no way up to Kantu Peak, so this story has to hand it over. It also needs `FLAG_BADGE08_GET` today, which now comes too late. See "Waterfall moves to Larry's Badge" |
 | **Surf and Waterfall are enough.** I walked both maps with a script. Either river reaches the Peak, and from there it's stairs, one short swim and the cave door at (34, 18) | The Peak's map can stay as it is |
-| **There are two empty floors under Changu Airport.** `ChanguAirport_HiddenBase` leads to `_B1F` (48 x 44, five bare rooms, warp pads), and `_B2F` is a copy of it that no warp reaches | They aren't part of this story any more, now that Matt is on the ship. See question 1 |
+| **There are two empty floors under Changu Airport.** `ChanguAirport_HiddenBase` leads to `_B1F` (48 x 44, five bare rooms, warp pads), and `_B2F` is a copy of it that no warp reaches | They aren't part of this story any more, now that Matt is on the ship. The owner is working on B1F |
 | **Nothing stops a player with eight Badges walking into the League.** The guards check the Badges and nothing else | They could become Champion with Courtney and Matt still waiting. With Frea's Badge last, the Badges are enough. See "Frea comes last" |
 | **The word "Aquifer" is never said in the game.** It's only in script names and plans | The officials can use it without confusion, as long as nobody in Pinestamp does |
 | **67 flags are free, not the 299 in the Power Plant plan.** That figure counts every line with `FLAG_UNUSED` in it, used ones too. Another 37 are cleared every day, so they're no good for a story | The three plans together need about 55. It fits, but it's worth counting before each phase |
@@ -54,7 +60,7 @@ Already decided elsewhere, and kept to here:
 
 One variable, `VAR_WATER_PLANT_STATE`, holds the stage. Stages 2 to 4 count three things, in any order:
 
-`FLAG_BADGE06_GET` (Marina), `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED`, `FLAG_BADGE07_GET` (Larry).
+`FLAG_BADGE06_GET` (Marina), `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED` (Matt in the control tower; the name is left over from the placeholder), `FLAG_BADGE07_GET` (Larry).
 
 Counting them, rather than naming one for each stage, means it doesn't matter which the player does first. The stage also goes up by **one at most each time the player enters a town**. So somebody who does all three before going to the Desalination Plant still sees every stage. Stage 5 needs nothing more: it comes at the next town after stage 4. That makes stage 4 the shortest.
 
@@ -81,29 +87,29 @@ Haru helps at stages 5 and 6, then leaves for the League, where they're Champion
 
 **The owner's decision, 17 December 2026.** How it's done is a suggestion.
 
-**The reason is water.** Frea's yard has coolant pools, which the blue containers freeze into paths. While Tosa is rationed, she has drained them for the town. No pools, no Gym. Matt's ship fills them again.
+**The reason is water.** Frea's yard has coolant pools, which the blue containers freeze into paths. While Tosa is rationed, she has drained them for the town, and the Gym can't run without them. Matt's ship fills them again.
 
 So the Gym is shut from the start of the game until `FLAG_MATT_SHIP_DEFEATED` (new), and the reason changes as the story goes on. The Gym Guide already stands in front of the door in the blackout, and would simply stand there the rest of the time too:
 
 | When | What the Guide says |
 |---|---|
-| Before the blackout | Guide: Frea only battles Trainers with seven Badges. Come back then! |
+| Before the blackout | Guide: Frea only battles Trainers with seven Badges, so come back then! |
 | The blackout | As built: Frea's at the cold store |
-| Water limits, without the other seven | Guide: No pools, no Gym. Frea gave all our water to the town. |
-| Water limits, with the other seven | Guide: You're next on her list! But there's no water for the pools. |
-| Once Courtney is beaten | Guide: They say some ship's got all the water. Try Marlin Co. |
+| Water limits, without the other seven | Guide: The Gym is shut, because Frea gave all our water to the town. |
+| Water limits, with the other seven | Guide: You're next on Frea's list, but there's no water for the pools. |
+| Once Courtney is beaten | Guide: They say one ship has all the water. Ask about Marlin Co. |
 | Matt beaten | The Guide is back inside, and the door is clear |
 
 There's never a gap. In the Power Plant's plan the fifth Badge sets off the blackout, so nobody can have seven Badges and still be in the first row.
 
 Frea, before the battle, instead of her line today:
 
-> Frea: A whole shipful of water, on time and signed for. Was that you?
-> Frea: Then you're next on my list. The pools are full. Shall we?
+> Frea: I was sent a whole shipful of water, and I'm told that was you.
+> Frea: The pools are full again, and you're next on my list. Shall we begin?
 
 **The League needs no change.** Its guards already check for all eight Badges.
 
-**What this makes compulsory.** The League now needs the Power Plant, the Desalination Plant, Archie in the control tower, Courtney and Matt. Today it only needs the Badges. I checked the order with a script: nothing in it waits for something that comes later. W8 plays it through.
+**What this makes compulsory.** The League now needs the Power Plant, the Desalination Plant, Matt in the control tower, Courtney, and Matt on the ship. Today it only needs the Badges. I checked the order with a script: nothing in it waits for something that comes later. W8 plays it through.
 
 ### Waterfall moves to Larry's Badge
 
@@ -133,7 +139,7 @@ Frea has to be harder than Matt now, and Courtney easier than Frea is today.
 
 **Secretary Quek** of the Tosa Water Board goes from town to town with a folding table, two clerks and a very long list. Quek isn't a villain. They're tired, polite and probably right about the numbers.
 
-Somebody from **Marlin Co.** stands at the edge of the crowd in Changu, with a smart suit and a leaflet with the company's address on it (Unit 2, the Industrial Park): why dig, when the ships are already here? The company front for Torrent is making money from the shortage, and a working plant would end that. **This is my suggestion for Courtney's motive, not the owner's.**
+Somebody from **Marlin Co.** stands at the edge of the crowd in Changu, with a smart suit and a leaflet with the company's address on it (Unit 2, the Industrial Park): why dig, when the ships are already here? The company front for Torrent is making money from the shortage, and a working plant would end that. The money is Matt's reason for all of this. It isn't Courtney's.
 
 ### Where the tables are
 
@@ -188,8 +194,8 @@ Each line below is one message box.
 > Quek: There is clean water under the North Reserve. We call it an aquifer.
 > Quek: We'd like your permission to dig for it, and to build at Kantu Falls.
 > Woman: My baby's bath is a soup bowl. Where do I sign?
-> Ranger: You're asking the wrong people. Ask what lives there!
-> Marlin Co. rep: Or simply do nothing. Our ships will look after you.
+> Ranger: You're asking the wrong people. You should ask what lives there!
+> Marlin Co. rep: You could simply do nothing. Our ships will look after you.
 
 **At any table**
 
@@ -197,26 +203,26 @@ Each line below is one message box.
 
 | Answer | Reply |
 |---|---|
-| For | Thank you. That's one more. Mind the ink, it's still wet. |
+| For | Thank you. That's one more. Please mind the ink, because it's still wet. |
 | Against | Thank you. We count those too. I do mean that. |
-| Not yet | Take your time. The table's here until they've all been counted. |
+| Not yet | Please take your time. The table's here until they've all been counted. |
 
 **Faber Town**
 
 > Old woman: I was washed in those falls the day I was born.
-> Old woman: And last night I washed in a cup. So don't ask me. I don't know!
-> Meru: I carried forty buckets up this cliff today. Good training. Bad plan.
-> Meru: Build it. But if one pool goes dry, they'll answer to me.
+> Old woman: Last night I washed in a cup, so don't ask me. I don't know!
+> Meru: I carried forty buckets up here today. That's no way to live.
+> Meru: They should build it, but if one pool goes dry, they'll answer to me.
 
 **Pinestamp Town**
 
 > Farmer: Our spring's never stopped. I don't want to find out what stops it.
-> Farmer: Easy for you. My pak choi's had nothing since Tuesday.
+> Farmer: That's easy for you to say. My pak choi's had nothing since Tuesday.
 
 **Telok Town**
 
 > Palm: They say three wells is nothing. They always say it's nothing, {PLAYER}.
-> Palm: But people need to drink. So let's measure it, and tell them the truth.
+> Palm: People need to drink, though. Let's measure it, and be honest.
 
 **Timah City**
 
@@ -225,8 +231,8 @@ Each line below is one message box.
 
 **The result, at stage 2**
 
-> Quek: It's carried. It was closer than I'd like.
-> Quek: Three wells, not five. And nobody touches the temple, or the pools.
+> Quek: The vote has passed, and it was closer than I'd like.
+> Quek: We'll dig three wells, not five. The temple and the pools are safe.
 
 ### The water limits, town by town
 
@@ -234,19 +240,19 @@ Inka City's lines belong to the Desalination Plant. **It will need one more set 
 
 | Town | Stages 1 to 6 | Stage 7, the plant is open |
 |---|---|---|
-| Telok Town | A-ma says hide and seek is fine. Water fights are not. | Water fight! Water fight! |
-| Tosa Port | Two water ships in this morning. They're charging by the bucket. | No water ships today. Just the fruit from Hoenn. |
-| Moongrove City | Water up to my knees, and I can't drink a drop of it. | Fresh water from the tap. I'd forgotten it doesn't taste of mud. |
+| Telok Town | A-ma says hide and seek is fine, but water fights are not. | We're having a water fight, and A-ma started it! |
+| Tosa Port | Two water ships came in this morning. They're charging by the bucket. | There are no water ships today. It's just the fruit from Hoenn. |
+| Moongrove City | I've got water up to my knees, and I can't drink a drop of it. | The tap's running! I'd forgotten that water doesn't taste of mud. |
 | Timah City | The garden sprinklers are off. The Roselia are sulking. | Hana's planting again. She started at five this morning. |
-| Faber Town | We're the last on the pipe. By the time it gets here, it's a drip. | First town on the new pipe! Who'd have thought it? |
-| Pinestamp Town | I water at midnight, with the washing-up. Don't tell anyone. | The beans have never looked better. Nor have I. |
-| Changu City | Synergise! Innovate! Flush only when necessary! | Our office has its water cooler back. Morale is up nine per cent. |
-| Bura City | Chicken rice on a paper plate. No water for the washing-up, lah. | Real plates! Real bowls! Extra soup, no charge! |
-| Juran City | The hotel still washes its steps every day. It buys from Marlin Co. | The hotel's steps are spotless. So are mine, now. Come and look! |
-| Corral City | Two minutes in the shower! I've still got half the beach on me. | I had a shower for a whole HOUR. Don't tell Marina. |
-| Senoko City | We've all the power you like, and not a drop to pump with it. | Forty-one turbines, and one's just for the pumps at Kantu. |
-| Wavebreak Town | Nobody came here with a petition. Nobody ever does. | It rained all week here. We were never short, you know. |
-| Challenger Gate | The café's only doing kopi-o. No milk, no ice, half a cup. | Full cups again. Now I've no excuse not to walk the Trail. |
+| Faber Town | We're the last on the pipe. By the time it gets here, it's a drip. | We're the first town on the new pipe! Who'd have thought it? |
+| Pinestamp Town | I water at midnight, with the washing-up. Don't tell anyone. | The beans have never looked better, and neither have I. |
+| Changu City | We must synergise, innovate, and flush only when necessary! | Our office has its water cooler back. Morale is up nine per cent. |
+| Bura City | You'll get a paper plate. There's no water for the washing-up, lah. | We've got real plates again, and the extra soup is free! |
+| Juran City | The hotel still washes its steps every day. It buys from Marlin Co. | The hotel's steps are spotless. Mine are too, now. Come and look! |
+| Corral City | I only get two minutes in the shower! I've still got half the beach on me. | I had a shower for a whole HOUR. Don't tell Marina. |
+| Senoko City | We've all the power you like, and there's not a drop to pump with it. | We've got forty-one turbines, and one's just for the pumps at Kantu. |
+| Wavebreak Town | Nobody came here with a petition, but then nobody ever does. | It rained all week here. We were never short, you know. |
+| Challenger Gate | The café's only doing kopi-o, and you only get half a cup. | The cups are full again, so I've no excuse not to walk the Trail. |
 | Victory Village | The jars by the palace have been full all along. The sages share. | The sages have gone back to only raking. They seem relieved. |
 
 "Forty-one" follows the boy in the Power Plant plan, and the jars follow the sage on the League's summit.
@@ -310,11 +316,11 @@ The map is `NorthTosaReserve`, 40 x 100, south of Timah City. It opens with Badg
 | 3 | Bare earth, a lorry, a worker at each. **The south pond (22 to 27, 48 to 53) is one ring smaller,** with a sandy edge | General's sand and pond edges |
 | 4 to 7 | Three small fenced well houses with hand pumps | Pinestamp's allotments: tool shed, fence, hand pump. Vents from Changu Cargo |
 
-- **The pond stays a little lower for good** (question 5). It's the cost people warned about, and it's small and real.
+- **The pond stays a little lower for good** as the owner agreed. It's the cost people warned about, and it's small and real.
 - **The two people there now** tell that story. The Ranger at (15, 46) watches the Pokémon move. Palm's scientist at (20, 46) is already counting them, and now has a reason to.
 
 > Ranger: The Surskit have moved to the middle pond. They didn't sign anything.
-> Scientist: The pond's down by a hand. They said it would be a finger.
+> Scientist: The pond's down by a hand, and they said it would be a finger.
 
 **Tiles:** the Reserve's own set is nearly full (471 of 512), and nine maps share it. This one only uses 50 of those tiles, so it can have a small set of its own. The well houses must stay out of the first and last seven rows. `SouthTosaReserve3` shows the bottom ones, and they're all General trees today.
 
@@ -328,7 +334,14 @@ The river that fills the falls starts under the ice on Kantu Peak. Courtney has 
 
 It's the trick from the Desalination Plant again. There she let a boiler overheat, and here she's warming a glacier. She's good at this, she works alone, and she's always on schedule.
 
-**Why:** no plant means Tosa goes on buying water by the shipload. She isn't angry with anybody. It's an order, and the sum works out.
+**Why:** she's doing it for Shelly.
+
+- **Years ago,** Shelly was in Team Aqua and Courtney was in Team Magma, and each spent most of her time spoiling the other's plans. Then Team Magma was defeated. Everybody in it went home, and Courtney had nowhere to go.
+- **Shelly went to find her.** Courtney was minding a boiler in a factory and not eating properly. Shelly brought her soup, told her she was wasted there, and asked her to come to Tosa.
+- **So Courtney doesn't work for Matt, or for the sea, or for money.** She works for the one person who came looking for her.
+- **Both plants were Shelly's plan:** she calls it "clearing the coast" in the Power Plant. If the lights and the taps stop, people leave. Shelly's half failed, because the player stopped her. Courtney promised to finish her own half, and a new water plant undoes it. So here she is.
+
+She's precise, polite and a little odd, and she only sounds warm when she talks about Shelly.
 
 **Why it's different this time:** last time the player did everything right and the plant still blew up. This time there's no second boiler. If the player gets there, it works.
 
@@ -336,16 +349,23 @@ It's the trick from the Desalination Plant again. There she let a boiler overhea
 
 Entering any town at stage 5, the phone rings. It's Meru.
 
-> Meru: {PLAYER}? Meru, from Faber. The river's warm.
-> Meru: Everybody's thrilled. I'm not. Snow melts from the top.
-> Meru: Come to the falls. Bring something that can climb water.
+> Meru: Is that {PLAYER}? It's Meru, from Faber. The river's gone warm.
+> Meru: Everybody's thrilled, but I'm not. Snow melts from the top.
+> Meru: Please come to the falls. There's a sage here who wants to meet you.
 
 At the falls Haru is getting the workers off the site, and the sage by the second fall has been waiting.
 
-> Haru: {PLAYER}! I've seen her. The one with the gauge. She went UP.
+> Haru: {PLAYER}! I've just seen the woman with the gauge, and she went UP.
 > Haru: I'll clear the site. If that ice comes down, it'll land on nobody.
-> Sage: The river has always come down to us. Now somebody must go up.
-> Sage: Take this. It was my teacher's, and I am too old to climb.
+
+The sage has heard of the player, and says why they're the one to ask:
+
+> Sage: So you are {PLAYER}. They speak of you in every town in Tosa.
+> Sage: Seven Leaders have trusted you with a Badge. That is no small thing.
+> Sage: I have been watching your Pokémon. They trust you completely.
+> Sage: Nobody can be given that kind of trust. You have earned it.
+> Sage: The river has always come down to us, and now somebody must go up.
+> Sage: My teacher gave me this, and I would like you to have it.
 
 The player gets **HM07, Waterfall.** They have Larry's Badge by then, which is the one it will need.
 
@@ -387,10 +407,27 @@ It should look different from Frigo Cave. That one is frozen and still. This one
 
 The Spring is lit red by the last heater. Courtney has her back to the player, and she's reading a gauge.
 
-> Courtney: You're late. I allowed for that.
-> Courtney: Ice above. River below. And a nice new plant at the bottom of it.
-> Courtney: No plant, no wells. Then Tosa buys its water by the boat.
-> Courtney: You've turned off five. You may try for the sixth.
+> Courtney: You are late, but I allowed for that.
+> Courtney: The ice is above us, and your new plant is right below it.
+> Courtney: Both plants were Shelly's idea. She calls it clearing the coast.
+> Courtney: You stopped her half. I promised her that I would finish mine.
+
+The player can't answer, so she does it for them:
+
+> Courtney: You are wondering why I would do all this for Shelly.
+> Courtney: Team Magma was defeated years ago, and the others went home.
+> Courtney: I had no home to go to. I found a boiler, and I looked after it.
+> Courtney: Shelly had been my enemy for years, and she came and found me.
+> Courtney: She brought me soup. Then she asked me to come to Tosa with her.
+
+One more line, which depends on whether Shelly has walked out of the Juran casino yet. That part of the game can be done before or after this:
+
+| Shelly | What Courtney says |
+|---|---|
+| Still in Torrent | Courtney: She still rings me every night to ask if I have eaten. |
+| Has left Torrent | Courtney: She has left the team now. I told her I had one thing to finish. |
+
+> Courtney: You have turned off five of my heaters. You may try for the sixth.
 
 **The battle.** Single, with no partner: Haru was beside the player last time, and this is the player's own.
 
@@ -408,28 +445,38 @@ The Spring is lit red by the last heater. Courtney has her back to the player, a
 
 **Beaten:**
 
-> Courtney: ...That isn't in the plan.
+> Courtney: That was not in the plan.
 
 The player shuts the last heater. The red light goes out, the room turns blue, and the dripping stops.
 
-> Courtney: You're looking for the other one. There isn't another one.
-> Courtney: I told Matt one would be enough. I'd like that written down.
-> Courtney: Here. The gauge from Number 2. It's heavier than it looks.
+> Courtney: You are looking for a second boiler, but there isn't one this time.
+> Courtney: I kept this gauge from the sea plant. I was going to show Shelly.
+> Courtney: Please tell her that I kept my promise for as long as I could.
 
-That answers her last line at the plant, "The gauge is in my pocket". It's only text: there's no room for a new item.
+That answers her last line at the plant, "The gauge is in my pocket". It's only text: there's no item.
 
 ### What happens to her
 
 **She's arrested,** which is the owner's decision. The rest is a suggestion. Meru has climbed the outside of the mountain with two Rangers. Meru spars with wild Rock types up there, so it fits.
 
-> Meru: Cold, isn't it? Good. Walk.
-> Courtney: One moment. I'd like to see it reach zero.
+> Meru: It's cold up here, isn't it? You can warm up by walking.
+> Courtney: May I stay for one minute? I would like to see it reach zero.
 
-Then she tells the player where Matt is. She isn't being kind. Matt still owes her for the last job, and she notices that sort of thing.
+Then she tells the player where Matt is. She has no reason to protect Matt, who never did for her what Shelly did. Her lines are in "Marlin Co. moves to the Industrial Park".
 
 - **It feels like a win.** She got away last time.
 - **It fits Tiksi.** Nobody there mentions her. The people who used to be in Torrent say Matt is locked up and Shelly has gone straight, and Matt's second in command is Brine.
 - She could still turn up later, with one line in a cell, if the owner wants more of her.
+
+### Shelly's side of it
+
+It only works if Shelly feels the same. These are lines for scenes that belong to other plans, so they're suggestions to pass on:
+
+| Where | Line |
+|---|---|
+| The Power Plant, Shelly beaten (not built yet) | Shelly: My friend's at the other plant, and she's never been late in her life. |
+| The Juran casino, if Courtney has been arrested | SHELLY: I brought Courtney to Tosa. I should have taken her home, too. |
+| The Juran casino, if she hasn't, and the player has met her | SHELLY: I asked Courtney to come too. She says she has one thing to finish. |
 
 ### Afterwards
 
@@ -464,7 +511,7 @@ It's a short stop, not a dungeon. There's no hatch and no tunnel.
 | Who | Before | Stages 1 to 6 | Stage 7 |
 |---|---|---|---|
 | Unit 2's sign | UNIT 2: MARLIN CO. SHIPPING / Authorised personnel only. | The same | UNIT 2 / Closed by order of the police. |
-| Port worker by Unit 1 | Marlin Co.? Keeps odd hours. Trucks at night, with the lights off. | Marlin Co.'s never been busier. Water goes out, money comes in. | Police all over Unit 2. And I'd only just learned their names. |
+| Port worker by Unit 1 | Marlin Co. keeps odd hours. Its trucks come at night with the lights off. | Marlin Co.'s never been busier. The water goes out and the money comes in. | The police are all over Unit 2, and I'd only just learned their names. |
 | Woman by Unit 2 | Her line about companies nobody's heard of, as now | Everyone's heard of Marlin Co. now. I liked it better before. | I said it was funny, didn't I? Nobody ever listens. |
 | A boy (new) | I peeked inside Unit 2! A man in a blue bandana told me to scram! | They've got a hundred crates in there, and they're ALL water! | The police carried out every single crate! I counted them ALL! |
 
@@ -472,8 +519,8 @@ It's a short stop, not a dungeon. There's no hatch and no tunnel.
 
 Courtney, as she's led away:
 
-> Courtney: Matt's on the ship. Unit 2 has the papers. The Industrial Park.
-> Courtney: I'm still owed for the sea plant. Do mention it.
+> Courtney: Matt is on a ship. The papers are in Unit 2, at the Industrial Park.
+> Courtney: I don't mind telling you. Matt has never once brought me soup.
 
 ### What changes in Inka City
 
@@ -509,8 +556,8 @@ These need the same change: `desalination_plant.md`, and the Inka lines in `dev_
 | The game's scripts | **Nothing.** Matt's only battle is in Tiksi (`TRAINER_MATT_TEMPLE`, Lv. 70 to 72). No map in Tosa has Matt in it |
 | `TODO.md`, the broad plot | Matt is beaten in Tosa, escapes, and flees to Tiksi with the team. The five Regis and the last battle, on Mt. Drake, belong to Tiksi |
 | `TODO.md`, Inka City | Team Torrent's hidden base was there, behind Marlin Co. The owner has moved Marlin Co. to the Industrial Park |
-| Under Changu Airport | Torrent's base is built, opens after Archie, and leads to the two empty floors |
-| Archie, beaten | "This tower was never the prize." / "You'll be seeing me again. Sooner than you think." Nothing in the game brings Archie back |
+| Under Changu Airport | Torrent's base is built, and opens after the control tower. The owner is working on the floors below |
+| Changu's control tower | Archie, as a placeholder. It should be Matt, which makes the ship the third battle with Matt in Tosa |
 | Captain Stern, after the League | A Torrent ship left Wavebreak Town at night. "Her last crossing took a full crew over" |
 | `desalination_plant.md` | Matt's first battle, beside Courtney, Lv. 37 to 39 |
 
@@ -539,7 +586,7 @@ It has been filling up all through the shortage, and the towns have been paying 
 | | Room | What happens |
 |---|---|---|
 | 1 | **The passage and cabins** | Grunts throwing things into bags. One cabin has a chart of a coast that isn't Tosa's, with five places ringed in red. That's all anybody says about the Regis here |
-| 2 | **The hold** | Water tanks, crates and empty cages. **Archie** is here, and has just worked out what the cages were for (question 8) |
+| 2 | **The hold** | Water tanks, crates and empty cages. One grunt has had enough, and opens the door to the bridge |
 | 3 | **The bridge** | The first mate, the last Trainer before Matt. The chance to heal |
 | 4 | **The foredeck** | Matt, in heavy rain |
 
@@ -551,23 +598,23 @@ It has been filling up all through the shortage, and the towns have been paying 
 
 ### Matt
 
-Lv. 47 to 49, with five Pokémon: the Tiksi team, over twenty levels lower (Pelipper, Crobat, Alolan Muk, Ferrothorn, Basculegion). Swampert, the sixth, waits for Tiksi. It comes after Courtney at 45 to 47, and before Frea at 48 to 50.
+The same six as in Tiksi, over twenty levels lower: Pelipper 47, Crobat 47, Alolan Muk 48, Ferrothorn 48, Basculegion 48, Swampert 49. It comes after Courtney at 45 to 47, and before Frea at 48 to 50.
 
 In the hold:
 
-> Archie: Cages. Matt told me we were setting them free.
-> Archie: I'll see to the locks down here. You go on up.
+> Grunt: I joined Team Torrent to help Pokémon, and all I do is move cages.
+> Grunt: I'm not stopping you. Matt's up on deck, and the door's open.
 
 On the foredeck:
 
-> Matt: Shelly. Archie. Courtney. I'm running out of people to send you.
-> Matt: Look at it. A whole ship, and it's only water. Everybody needs it.
-> Matt: And nobody asks who they're buying from. Not when they're thirsty.
+> Matt: You've beaten Shelly and Courtney, and you've beaten me twice.
+> Matt: Do you know what's on this ship? It's only water, and everybody needs it.
+> Matt: When people are thirsty, they never ask who they're buying it from.
 
 Beaten:
 
-> Matt: Keep the ship, then. Keep the water. It was only ever money.
-> Matt: There's a coast out there where nobody asks any questions at all.
+> Matt: You can keep the ship, and you can keep the water. It was only money.
+> Matt: I know a coast where nobody asks any questions at all.
 
 **The escape.** A small boat has been tied up on the far side all along, with the crew already in it. Matt goes over the rail, and it's gone into the rain before the player reaches the side.
 
@@ -577,22 +624,53 @@ Beaten:
 
 One line would help, because the player has now seen her before. Stern's "Not much, is she?" could become:
 
-> Stern: You've met, I think. Matt left your ship in this one.
+> Stern: I think you've met. This is the boat that Matt got away in.
 
 ### Afterwards
 
 - **The water goes to the towns,** for nothing, and to Frea's pools. Inka City is where Tosa's deliveries are sorted, so she's the one who sends it out. It's free, and lasts until the plant is running. That's how the limits can end on the same day.
-- **Archie** is sitting on the dock when the player comes ashore, with a Ranger, and the cages are empty for the right reason. Archie goes quietly.
 - **Wavebreak Town** finally gets some attention:
 
-> Fisherman: Three weeks that ship sat there. I thought it was the view.
-> Old man: A ship, the police and the news, all in one day! Like old times.
+> Fisherman: That ship sat there for weeks. I thought it was the view.
+> Old man: We had a ship, the police and the news in one day! It's like old times.
 
 ### When, and getting there
 
 After Courtney, before Frea. **Wavebreak Town is easy to miss,** because it has no station and nothing in the story sends the player there. The way in on foot is from Telok Town, by Route 311 and the Damp Path. The ship's papers have to name the town, and Haru should offer the way there by phone.
 
 This is big enough to need a plan of its own before it's built.
+
+## Matt in the control tower
+
+**The owner's decision, 17 December 2026:** the battle at the top of Changu's control tower is Matt's. Archie was only holding the place. It isn't part of the water plant, but this story counts on it, so the changes are listed here. **None of them is made yet.**
+
+It comes after the sixth Badge, so it's the player's second battle with Matt: the boiler hall (37 to 39), **the tower (41 to 44)**, the ship (47 to 49), then Tiksi (70 to 72).
+
+| Where | Now | Instead |
+|---|---|---|
+| `ChanguAirport_Tower`, the sprite | Archie's | Matt's, as in the boiler hall |
+| `TRAINER_CHANGU_TOWER_ARCHIE` | Archie: Crobat 41, Cloyster 42, Tentacruel 42, Houndoom 43, Sharpedo 44 | Matt, in the same slot: Pelipper 41, Crobat 42, Alolan Muk 42, Basculegion 43, Swampert 44. The boiler hall's three are all in it |
+| The tower's lines | Archie's | Below |
+| `DesalinationPlant_BoilerHall`, Matt beaten | Archie will want to hear about you. I'll tell him some of it. | Matt: I'll remember you, and I don't say that to many people. |
+| `MtDrake_4F`, Brine | Shelly had a page on you. Archie had two. Both of them thought it was about trees. | Brine: Shelly had a page on you. She thought this was all about trees. |
+| `TiksiTemple_Hall`, Matt | Archie wanted to save the sea. I only want to own it. | **Can stay.** Matt was Archie's admin in Team Aqua, years ago in Hoenn |
+| `ColdStorageTest` | Shelly and Archie | A test map. Change it or leave it |
+| Names in the code | `TRAINER_CHANGU_TOWER_ARCHIE`, `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED` | `..._MATT...`, all at once. The flag's number must stay the same, for saves. The casino uses it too |
+| Other plans | `desalination_plant.md`, `pinestamp_tycoon.md`, `power_plant.md`, `sevii.md`, `tiksi.md` | Each calls the tower's battle Archie's. Sevii's Maxie can still wonder where Archie is, but the player no longer knows |
+
+In the tower, with the grunts listening:
+
+> Matt: A plane lands here every ninety seconds, and it's full of people.
+> Matt: It's you again. Somebody had to Teleport you out of our last meeting.
+> Matt: This land belonged to the Pokémon first. I'm only giving it back.
+
+Beaten:
+
+> Matt: That's twice now, and I'm starting to take it personally.
+> Matt: Enjoy the view, {PLAYER}. This tower was never the prize.
+> Matt: You'll be seeing me again, and it'll be sooner than you think.
+
+The grunts still believe the part about giving the land back. Matt doesn't, and says so on the ship, where there's nobody left to pretend to.
 
 ## What it needs
 
@@ -612,7 +690,7 @@ This is big enough to need a plan of its own before it's built.
 | `IndustrialPark` | A door on Unit 2, and something more like an industrial park: it has lawns and flower beds today. Tarmac, crates and lorries |
 | Marlin Co.'s warehouse | New, one room, in `gMapGroup_ChanguAirport`, which has four maps in it. It starts from `ChanguAirport_Cargo` (20 x 14) |
 | `Route312` | One more layout, with the ship on it, for stage 1 onwards |
-| `WavebreakTown` | Lines, and Archie on the dock |
+| `WavebreakTown` | Lines only |
 | The ship: passage and cabins, hold, bridge, foredeck | Four new maps, in `gMapGroup_Voyages`, which has five. The S.S. Tidal's three maps are Tycoon Choi's ship, so copy from them and don't change them |
 
 With their borders, the biggest are Route 312 at 8,470 squares and Kantu Falls at 7,840. The limit is 10,240.
@@ -637,7 +715,7 @@ Each town has its own tileset, and several are nearly full. **If the table won't
 
 | | Needs | Available |
 |---|---|---|
-| Flags | About 28. Up to Courtney, 18: how the player signed (2), the launch seen, Waterfall given, Courtney beaten, the two presents, people to hide (5), items (6). Unit 2 and the ship, about 10: the papers, Archie, Matt, people to hide (3), items (4) | 67 on this branch, before the two plants take about 26 |
+| Flags | About 27. Up to Courtney, 18: how the player signed (2), the launch seen, Waterfall given, Courtney beaten, the two presents, people to hide (5), items (6). Unit 2 and the ship, about 9: the papers, Matt, people to hide (3), items (4) | 67 on this branch, before the two plants take about 26 |
 | Variables | 2: the stage, and the heaters | 33 marked `// Unused Var` in `vars.h`, and none is used anywhere. The two plants want 3 |
 | Trainer slots | About 17: Courtney and six grunts, then two grunts in Unit 2, six on the ship, the first mate and Matt | 133 marked `// FREE`. The two plants want 53, which leaves 80 |
 | Sprites | None. Courtney's are part of the Desalination Plant. Meru, Hana, the Rangers, sages and workers are in the game | |
@@ -678,16 +756,13 @@ None is drawn yet. In this order:
 10. The ship on Route 312, in two or three looks, and as seen from the town's beach.
 11. The ship's four rooms, with the foredeck in the rain.
 
-## Questions for the owner
+## Question for the owner
 
-1. **What goes in the two empty floors under Changu Airport?** Matt isn't there any more, but B1F can still be reached after Archie, and it's bare. I'd lock its door until there's a story for it.
-2. ~~Should the League wait for it?~~ **Decided: yes,** because Frea's Badge comes after Matt.
-3. **Is Marlin Co.'s water money the reason Courtney attacks?** I'd say yes. It ties the company, the shortage and the new plant together.
-4. ~~Is Courtney arrested at the end?~~ **Decided: yes.**
-5. **Does digging leave a mark?** I'd leave one pond in the Reserve a little lower for good.
-6. **Should the player's signature change the result?** I'd say no. It changes what people say, the present and the plaque, but the plant is always built.
-7. **Who gives Waterfall?** I'd use the sage at the foot of the second fall, when the river turns warm.
-8. **Does Archie come back?** Archie promises to, and nothing does it yet. I'd put Archie in the ship's hold, finding out what Matt has been selling.
+Only one is left.
+
+**Can the player's answer at the petition stop the new plant?** At the tables, an official asks the player to sign for or against digging in the Reserve and building at Kantu Falls. The plant has to be built, because Courtney's and Matt's scenes need it. So I'd say no: the vote passes whatever the player signs. Their answer only changes a few lines, which side thanks them with a present, and how they're named on the plaque when the plant opens.
+
+Answered on 17 December: Courtney's motive, her arrest, the League, the lower pond, who gives Waterfall, B1F's door, and Archie. They're all under "The owner's decisions".
 
 ## Assumed
 
