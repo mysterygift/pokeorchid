@@ -65,6 +65,7 @@ script(local) PinestampTown_EventScript_DressUp {
     callnative(Allotment_CheckFestival)
     if (var(VAR_0x8005) == TRUE) {
         clearflag(FLAG_TEMP_PINESTAMP_HIDE_FESTIVAL)
+        setobjectxyperm(LOCALID_PINESTAMP_SHOPPER_3, 14, 19) // over by the pitch: with Carmine and a follower there'd be 16 at the stalls, and no room for a 17th
         return
     }
     getplayerxy(VAR_0x8006, VAR_0x8007)
