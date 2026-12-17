@@ -1,22 +1,28 @@
 # The story plan
 
-Suggestions to choose from. Nothing here is built unless it says so. It replaces `palm_research.md` and follows the
+Suggestions to choose from, and the owner's decisions so far. Nothing here is built unless it says so. It replaces `palm_research.md` and follows the
 owner's notes of 17 December 2026. The facts come from reading the scripts and maps on dev that day. Nobody has played
 it through.
 
-**Built already:** the train to Corral City (Palm rings after the Desalination Plant and rides there with you), Tiksi's region map, and one catch counting as a full Pokédex entry.
+**Built already:** the train to Corral City (Palm rings after the Desalination Plant and rides there with you), Tiksi's region map, one catch counting as a full Pokédex entry, and Waterfall from the sage at Kantu Falls, usable with Larry's Badge (phase W4).
 
-## Choices to make
+## Choices
 
-| | Choice | Suggested |
+| | Choice | Decided (17 December, evening) or suggested |
 |---|---|---|
-| 1 | What Palm's quests give you | Each one changes a place for the better, and all six earn a partner Pokémon |
-| 2 | How many the League asks for | Four of six |
-| 3 | Where riding permits are earned | A short test where you learn the move. City Hall handles flying |
-| 4 | Where the false President runs to | The Snowbound Lodge, where the real one is on holiday |
-| 5 | How everybody meets the Tycoons | An evening at City Hall after the seventh Badge |
-| 6 | Which friendly events Tiksi gets | The climbing race, the runaway Porygon and the Guardians' supper |
-| 7 | Whether Arceus waits for the Unown story | Yes |
+| 1 | What Palm's quests give you | **Open.** Suggested: each one changes a place for the better, and all six earn a partner Pokémon |
+| 2 | How many the League asks for | **Open.** Suggested: four of six |
+| 3 | Where riding permits are earned | **Decided:** City Hall, once you have enough Badges, after a test of Pokémon and Tosa trivia. No Fly |
+| 4 | Where the false President runs to | **Decided:** the Snowbound Lodge |
+| 5 | How everybody meets the Tycoons | **Decided:** small scenes along the way. The casino key card is found at City Hall, where a patron leaves it in the bathrooms |
+| 6 | Which friendly events Tiksi gets | **Decided:** the climbing race |
+| 7 | Whether Arceus waits for the Unown story | **Decided:** no |
+
+**Also from the owner that evening:**
+
+- Captain Hassan giving you Surf and Uncle Raj giving you Dive are placeholders for testing. Both need story moments.
+  **Open:** what those moments are.
+- Nobody needs to give you Fly.
 
 ## 1. Palm's quests
 
@@ -54,30 +60,31 @@ or a Prism Scale before the League, so those two should be among the items.
 
 | Move | First needed | Given today | Problem |
 |---|---|---|---|
-| Surf | Marina's Gym, the sixth | Captain Hassan in Senoko City. Usable after Mo | None |
-| Dive | Marina's Gym, and nowhere else | Uncle Raj in Corral City. Usable after Mo | Marina's guide doesn't check for Mo's Badge |
-| Waterfall | Mt. Drake in Tiksi, and Kantu Peak once Courtney's there | **Nobody** | You can't finish Tiksi without it |
+| Surf | Marina's Gym, the sixth | Captain Hassan in Senoko City. Usable after Mo | A placeholder: needs a story moment |
+| Dive | Marina's Gym, and nowhere else | Uncle Raj in Corral City. Usable after Mo | A placeholder: needs a story moment. Marina's guide doesn't check for Mo's Badge |
+| Waterfall | Kantu Falls and Kantu Peak, then Mt. Drake in Tiksi | The sage at Kantu Falls, when the river turns warm (W4, on dev). Usable with Larry's Badge | None now |
 | Cut | Never, only useful on the farm | Uncle Seng | None |
 | Strength | Meant for Mt. Drake's third floor | **Nobody** | A gap in the wall lets you skip the puzzle |
-| Fly | Never | **Nobody** | The map is ready for it |
+| Fly | Never | **Nobody** | The owner doesn't want it given |
 | Rock Smash | Never in Tosa or Tiksi | **Nobody** | One rock in the Reserve |
 | Flash | Never | **Nobody** | Nothing uses it. I'd leave it out |
 
-**The idea.** Palm's aide already says that Trainers are certified at eight ranks and that very few may ride their
+**The idea (the stamps, not yet who signs them).** Palm's aide already says that Trainers are certified at eight ranks and that very few may ride their
 Pokémon. So each Badge is a rank, and the Permit gets a page of riding stamps. Having the move isn't enough: you need
 the stamp. Palm mentions it early, and the metro exists because most people have none.
 
-| Stamp | Rank | Who signs | The test |
-|---|---|---|---|
-| Surf | 5 | Captain Hassan, Senoko City | Follow his boat round the buoys |
-| Dive | 5 | Uncle Raj, Corral City | Bring up something he dropped |
-| Waterfall | 7 | The sage at Kantu Falls (phase W4) | Climb the first fall together |
-| Fly | 7 | City Hall, Changu City | A form, a photo and a nervous examiner |
+**Decided (choice 3): every stamp comes from City Hall** in Changu City, once you have enough Badges. The test is a few
+questions of Pokémon and Tosa trivia. There's no Fly stamp.
 
-**Where you earn them (choice 3)**
+| Stamp | Rank | Questions about |
+|---|---|---|
+| Surf | 5 | Water types, and Tosa's coast and towns |
+| Dive | 5 | What lives under the sea, and Corral's reef |
+| Waterfall | 7 | The Reserve, its falls and its Pokémon |
 
-- **A. On the spot,** as in the table. No walking back, and each test is a small scene.
-- **B. All at City Hall.** Simpler to build, but the player crosses the region for each stamp.
+**To settle while building:** Waterfall is on dev already and works with Larry's Badge alone, from the sage. Either
+the stamp is added later and the sage sends you to City Hall, or Waterfall keeps no stamp. Surf and Dive are reached
+before City Hall has anything else to do, so the counter opens at the fifth Badge.
 
 **Fishing rods have the same problem:** nobody in Tosa gives you one, so Pokémon that only bite on a rod can't be
 caught. An angler by the pond in Timah City could hand over the first.
@@ -89,10 +96,10 @@ closed. Marina's guide checks for Mo's Badge. I'd check what Sevii's boulders an
 
 The city already has an office block with no door and a sign saying "Offices to let". That becomes City Hall.
 
-- **Permit counter:** Fly, and a look at your ranks and stamps.
+- **Permit counter:** the riding stamps and their trivia tests, and a look at your ranks.
 - **Residents' desk:** three small jobs for neighbours, one after each of the last Badges.
 - **Council chamber:** the petition's result is read here, and later the vote to rebuild at Inka.
-- **The evening** with the Tycoons, in section 5.
+- **The bathrooms:** a casino patron leaves a key card there, which gives a second way into the casino (section 5).
 
 ## 4. Bura City's library
 
@@ -120,13 +127,10 @@ then stay locked, and so does the last battle of the game.
 | Wavebreak, after the plants | Choi | A carrot-stamped ship is the only one still selling fresh water |
 | The Industrial Park | Pak | His name is on Marlin Co.'s loan (agreed with the water plant session first) |
 
-**An evening at City Hall (choice 5).** After Larry, you're invited to a dinner for the water fund. Lee, Pak and Choi are
-all there, and Haru is thanking Pak for the Battle Park money without knowing where it comes from. The lights flicker,
-somebody drops a casino key card, and you battle Lee's bodyguard for it. The casino now has a second way in, so
-**nobody needs the farm to reach the ending.**
-
-- **A.** The evening, plus the small scenes.
-- **B.** Only the small scenes, and the farm stays the one way in.
+**Decided (choice 5): the small scenes, and a key card at City Hall.** There's no evening. A casino patron leaves a
+key card in City Hall's bathrooms, and finding it gives the casino a second way in, so **nobody needs the farm to reach
+the ending.** **To settle while building:** when the card turns up (suggested: after Larry, as the casino's other
+way in needs Matt beaten in the control tower), and whether the patron is anybody you've met.
 
 **After they've fallen:** Lee's mother keeps a seat for him. Choi's strays at the port need feeding. Pak's umbrella bill
 turns up in the villa.
@@ -142,12 +146,10 @@ turns up in the villa.
    forgotten his tea order, and he books seven rooms at a time. He has a new top floor, and nobody is allowed up.
 4. **The President's office.** He gives himself away, battles you and goes out of the window, still in the suit.
 
-### Where he goes (choice 4)
+### Where he goes (decided: the Snowbound Lodge)
 
-- **A. The Snowbound Lodge.** The real President is there, on a holiday "the company" gave him. Two Presidents are at
-  dinner, and you work out which is which. It's beside Frigo Cave, where you're going anyway.
-- **B. Drake Base Camp,** as a tour guide who has never been up the mountain.
-- **C. Route 403's desert,** digging with the fossil hunters.
+The real President is there, on a holiday "the company" gave him. Two Presidents are at dinner, and you work out which
+is which. It's beside Frigo Cave, where you're going anyway.
 
 Beaten again, he hands over his Torrent pass, which gets you past the guards at the mountain. The ladder inside still
 waits for the four giants, as now.
@@ -173,14 +175,10 @@ waits for the four giants, as now.
   side with the police, which is how he reaches the Temple in time, as now.
 - **Later:** the Battle Park, as now, and a rematch.
 
-### Good days in Tiksi (choice 6, pick any)
+### Good days in Tiksi (decided: the climbing race)
 
-- **The climbing race.** Base Camp times you up the practice wall with Bram's Sneasler.
-- **The runaway Porygon.** It's loose in Ube's signs and shop screens. Follow the scrambled ones and coax it out.
-- **The Guardians' supper.** After Matt, the four Guardians eat together for the first time in years, and somebody calls
-  you by your name and not "Outsider".
-- **Ghost stories at the Lodge.** A different guest tells one each night.
-- **Boat night in Furong.** The village floats lanterns once the sea is quiet.
+**The climbing race.** Base Camp times you up the practice wall with Bram's Sneasler, as a small minigame. The other
+ideas (a runaway Porygon, the Guardians' supper, ghost stories at the Lodge, boat night in Furong) are left out.
 
 ### The lakes
 
@@ -210,22 +208,22 @@ It opens once Faba is beaten in Holon.
 5. **What it says.** The Unown are what's left of a thought, from whoever made time, space and the dark between them.
    It ends with a question, the one the Delta's last door asks.
 
-**Arceus (choice 7):** the battle stays in Tanoby Delta. I'd have its door wait for this story, so the answer means
-something. The Sevii session keeps Palkia and its own ending.
+**Arceus (decided, choice 7):** the battle stays in Tanoby Delta and doesn't wait for this story. The Sevii session keeps
+Palkia and its own ending.
 
 ## Order of building
 
 | Phase | What | Waits for |
 |---|---|---|
-| **G2** | Riding permits: the stamps, the tests and the Mt. Drake repairs | Agreed with W4, which gives Waterfall |
-| **G3** | City Hall | Mockups |
+| **G2** | Riding permits: the stamps, the trivia tests and the Mt. Drake repairs. Story moments for Surf and Dive | G3, and the owner's ideas for Hassan and Raj |
+| **G3** | City Hall, with the permit counter and the key card | Mockups |
 | **G4** | Bura's library | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |
 | **G7** | Palm's six quests, the League's check and the findings | W6 and W7 for the findings |
-| **G8** | The Tycoons on the way, and the evening | G3. Agreed with W7 about Marlin Co. |
+| **G8** | The Tycoons on the way, and the key card | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube and the two Presidents | Mockups of the office |
 | **G10** | Tiksi: the hints and Haru | G9 |
-| **G11** | Tiksi's good days | G9 |
+| **G11** | Tiksi's climbing race | Nothing |
 | **G12** | Tanoby Delta's sprites | Mockups |
 | **G13** | The Unown and Cynthia | G4, G12 and the Sevii phases |
 
@@ -233,4 +231,4 @@ something. The Sevii session keeps Palkia and its own ending.
 
 - Whether you can walk round the outside of Mt. Drake from the south to the west, which would pass the guards.
 - Whether one harvest is quick enough for a player who only starts the farm at the seventh Badge.
-- Room: the game file is at 90.13% of its limit, and 293 Trainer slots were free on 17 December.
+- Room: the game file is at 90.97% of its limit (17 December, evening).
