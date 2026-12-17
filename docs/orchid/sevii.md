@@ -395,7 +395,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S12** | The Navel Cup | M | The Cup and the rematches | The Cup can be run twice |
 | **S13** | The new Pike Brain | S | Their name, picture, sprite and lines, in Lucy's place | The Pike's silver and gold battles both work, and nothing there says Lucy |
 
-**What waits for what:** S1 comes first, once Tosa's new Badge icons are on `dev`. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.
+**What waits for what:** S1 comes first. Tosa's new Badge icons, which it needed, are on `dev` (`928825da09`), and it starts when the owner says so. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.
 
 **New tiles and sprites get two passes,** and the owner sees them before they go in.
 
