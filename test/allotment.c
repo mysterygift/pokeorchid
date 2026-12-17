@@ -3057,21 +3057,21 @@ TEST("Allotment: Uncle Seng mentions ripe rice, but ripe crops and a player with
     EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_REPORT_NO_SEEDS);
 }
 
-TEST("Juran casino: the side door's guarded until the tycoon's beaten in Pinestamp and Archie in the tower")
+TEST("Juran casino: the side door's guarded until the tycoon's beaten in Pinestamp and Matt in the tower")
 {
     struct Allotment *farm = StartFarm();
 
-    FlagClear(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+    FlagClear(FLAG_CHANGU_TOWER_MATT_DEFEATED);
     EXPECT(!JuranCasino_IsTorrentGone());
     farm->act = ALLOTMENT_ACT_CO_OP;
-    FlagSet(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+    FlagSet(FLAG_CHANGU_TOWER_MATT_DEFEATED);
     EXPECT(!JuranCasino_IsTorrentGone());
-    FlagClear(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+    FlagClear(FLAG_CHANGU_TOWER_MATT_DEFEATED);
     Allotment_BeatTycoon();
     EXPECT(!JuranCasino_IsTorrentGone());
-    FlagSet(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+    FlagSet(FLAG_CHANGU_TOWER_MATT_DEFEATED);
     EXPECT(JuranCasino_IsTorrentGone());
-    FlagClear(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED);
+    FlagClear(FLAG_CHANGU_TOWER_MATT_DEFEATED);
 }
 
 TEST("Juran casino: the story only goes forwards")

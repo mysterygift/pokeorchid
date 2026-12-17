@@ -11,6 +11,7 @@
 #include "fieldmap.h"
 #include "script.h"
 #include "string_util.h"
+#include "constants/power_plant.h"
 #include "constants/event_object_movement.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
@@ -107,6 +108,16 @@ static void Paint(u32 lit)
     }
 }
 
+#define PERSON_MO 5
+
+// From the bang until the plant is saved Mo is down there, not here
+static bool32 IsPowerPlantDark(void)
+{
+    u32 story = VarGet(VAR_POWER_PLANT_STORY);
+
+    return story >= POWER_PLANT_BANG && story < POWER_PLANT_SAVED;
+}
+
 // You can't see anybody in the dark, and they can't see you. Those who come back appear with SenokoGym_ShowPeople.
 static void HidePeople(void)
 {
@@ -114,7 +125,7 @@ static void HidePeople(void)
 
     for (i = 0; i < ARRAY_COUNT(sPeople); i++)
     {
-        if (IsLit(sLit, sPeople[i]))
+        if (IsLit(sLit, sPeople[i]) && !(i == PERSON_MO && IsPowerPlantDark()))
         {
             FlagClear(FLAG_TEMP_11 + i);
         }

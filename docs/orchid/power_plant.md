@@ -1,6 +1,6 @@
 # Senoko Power Plant: plan and mockups
 
-Status: **phase 1 (outside and the gatehouse) is built and tested in the emulator, 17 December 2026. Phases 2 to 8 are planned, with mockups.** The Desalination Plant by Inka City is the other half of the story and has its own plan, written in its own session.
+Status: **all eight phases are built and on `dev`, 17 December 2026.** Each was tested in the emulator as it was finished, but nobody has played it for difficulty. The Desalination Plant by Inka City is the other half of the story, with its own plan in `desalination_plant.md`. The two now join up.
 
 Pictures are in `dev_scripts/power_plant/mockups/`. Every map picture is drawn from the game's real tiles by the scripts beside it, so the layouts can be turned into maps as they stand.
 
@@ -24,7 +24,7 @@ towns, one breaker at a time. Everywhere gets its lights back except Inka City. 
 | 8 | Generating Hall, B1F | Twelve areas and the breakers, then **Shelly**, then the last two breakers | 5 |
 | 9 | B1F | Every town is back but Inka. Mo's phone rings. `FLAG_POWER_PLANT_SAVED` is set, and the Desalination Plant opens | 6 |
 
-**Nothing can be missed or got stuck.** Each board resets if you leave the building, and the outdoor one is proved below. If you leave before the end, you find the plant as you left it.
+**Nothing can be missed or got stuck.** The Station starts again each time you walk in, so you can always get through. Everywhere else you find the plant as you left it, and that's proved below.
 
 ### What Torrent is doing
 
@@ -105,7 +105,7 @@ big turbine, then the Yard gate. Cut that too, and the Hall door has its 4 MW.
 It has 2 MW, and the fans are using 1 of them.
 
 1. **Entry.** A green barrier, 1 MW. There's just enough, so it opens. You learn the board.
-2. **The pit.** A beam over a drop with a soft landing. Fall and you land in the cellar below, with stairs back up to the near side. (The cellar is one small room, not drawn yet.)
+2. **The pit.** A beam over a drop with a soft landing. Fall and you land in the cellar below, with stairs back up to the near side. (The cellar is one small room.)
 3. **The far side.** The blue barrier needs both megawatts. Cut the green one *behind* you and you're still one short: something else is running.
 4. **The fan room,** back where you started. Cut the fans. Something here feeds something there, which is the trick the big building is built on.
 
@@ -200,15 +200,15 @@ Mo's are 33 and 34 and Marina, the next Gym, is 38 to 40, so this sits between. 
 | Switchyard | Electrician Murali | Electabuzz 33 |
 | East headland | Guitarist Hakim | Toxel 31, Manectric 33 |
 | East headland | Pokémon Collector Cuthbert (optional) | Plusle 33, Minun 33 |
-| Station, fan room | Scientist Priya | Klink 32, Magnemite 33 |
-| Station, pit | Electrician Joanne | Machoke 33, Voltorb 33 |
+| Station, fan room | Scientist Prakash | Klink 32, Magnemite 33 |
+| Station, pit | Electrician Johari | Machoke 33, Voltorb 33 |
 | Station, way out | Guitarist Dex | Exploud 34 |
 | Hall, floor | Scientist Osman | Magneton 34 |
-| Hall, floor | Electrician Lina | Electrike 33, Electabuzz 34 |
+| Hall, floor | Electrician Lim | Electrike 33, Electabuzz 34 |
 | Hall, store | Pokémon Collector Percy | Rotom 34, Porygon 34 |
 | Hall, control room | Scientist Chua | Klang 35 |
 | Hall, cooling room | Guitarist Jax | Manectric 34, Loudred 34 |
-| Hall, gantries | Scientist Nadia, Electrician Tan | Magneton 34; Luxio 34, Voltorb 34 |
+| Hall, gantries | Scientist Nadir, Electrician Tan, a Torrent grunt | Magneton 34; Luxio 34, Voltorb 34; Wailmer 33, Golbat 34 |
 | Hall, gallery | Two Torrent grunts, as a pair | Carvanha 34; Golbat 34 |
 | B1F | Ten Torrent grunts, about one a room (three more just run) | One or two each of Wailmer, Carvanha, Golbat, Mightyena and Tentacool, 34 to 35 |
 | **B1F** | **Shelly** | **Mightyena 36, Golbat 36, Lanturn 37, Sharpedo 38** |
@@ -227,11 +227,11 @@ Mo's are 33 and 34 and Marina, the next Gym, is 38 to 40, so this sits between. 
 >
 > Did you think this was all of it? This was the half with the *lights*.
 
-She goes out by the lift with the grunts. She has met the player at the Night Safari if `FLAG_NIGHT_SAFARI_BUST_DONE` is set, and has a first line for each case. Archie's line in Changu Tower, "the kid Shelly keeps going on about", already follows on from this.
+She goes out by the lift with the grunts. She has met the player at the Night Safari if `FLAG_NIGHT_SAFARI_BUST_DONE` is set, and has a first line for each case. Matt's line in the control tower, "the one Shelly keeps talking about", follows on from this, for a player who hasn't met Matt yet.
 
-> **Mo:** Everyone's back. Everyone but Inka... That isn't our end. Something's wrong at theirs.
+> **Mo:** Everyone's back. Everyone but Inka. They've cut the cable, so I've put Inka on the spare, and the power just vanishes. Something at their end is eating it.
 >
-> *(phone)* Say that again? ...It's the Desalination Plant. They've lost the boiler controls. Frea's shut in the cold store with every Ice type she's got, keeping the food from spoiling. I can't leave this half wired. **You go.** I'll call Haru.
+> *(phone)* Hello? Slow down. Say that again? It's the Desalination Plant. Nobody's answering there, and the steam's been going up all morning. Frea's shut herself in the cold store with every Ice type she's got, to keep the region's food from spoiling. I can't leave this half wired. **You'll have to go.** I'll call Haru.
 
 ## Tiles
 
@@ -241,6 +241,8 @@ She goes out by the lift with the grunts. She has met the player at the Night Sa
 
 **New, each in two passes** (`two_passes.png`): storage tank, transformer (whole and burnt), pipes, gate, power board, narrow beam, steel gantry, the Hall's roof fans. For B1F (`two_passes_basement.png`): the generator's housing, cable trunks, arc gates. The first pass is the flat shape. The second is built from its footprint, with a full top, light from the top left, a ground shadow and only
 Emerald palettes.
+
+The tank and the transformer had a third pass on 17 December, matched to vanilla's machines: a slate outline all the way round, the owner's pick, so that both plants draw them the same. It's in the game, put there by `repaint.py`. In B1F the outline is a step darker, because slate is its floor's own colour. The same pass for the boards, gates, pipes, gantry, arc posts, cables and generator housing is a mockup waiting for the owner: `indoor_vanilla.png` and `indoor_before_after.png`, drawn by `third.py`.
 
 **The detailing pass outside** (17 December 2026, `yard_art.py`, `two_passes_yard.png`):
 
@@ -272,17 +274,17 @@ A stopped and a turning turbine of the same size share tiles, so they can't be o
 1. **Outside and the gatehouse. Built 17 December 2026**, see "Phase 1 as built".
 2. **The beams. Built 17 December 2026**, see "Phase 2 as built".
 3. **Power outside. Built 17 December 2026**, see "Phase 3 as built".
-4. **Switching Station.**
-5. **Generating Hall, 1F and 2F.**
-6. **B1F:** twelve areas, arcs, blast doors and breakers, grunts, Shelly.
-7. **The bang and the town,** before and after.
-8. **Joining up** with the Desalination Plant, then a play-through.
+4. **Switching Station. Built 17 December 2026**, see "Phases 4 and 5 as built".
+5. **Generating Hall, 1F and 2F. Built 17 December 2026.**
+6. **B1F:** twelve areas, arcs, blast doors and breakers, grunts, Shelly. **Built 17 December 2026**, see "Phase 6 as built".
+7. **The bang and the town,** before and after. **Built 17 December 2026**, see "Phase 7 as built".
+8. **Joining up** with the Desalination Plant, then a play-through. **Done 17 December 2026**, see "Phase 8 as built".
 
 Needs one variable for the story and one for the boards (14 free), about 12 flags (299 free), one new movement behaviour and one new player state.
 
 ## Assumptions
 
-- **It starts after Mo, always.** You can walk away from it and do Marina first, but the town stays worried, and Changu Tower's story waits for it.
+- **It starts after Mo, always.** You can walk away from it and do Marina first, but the town stays worried. Changu's control tower doesn't wait for it: Matt has other lines there for somebody who hasn't met him yet.
 - **Wild Pokémon:** the old map had none, so phase 1 gave the headlands a list of their own.
 - **Captain Hassan** still gives Surf first. The beach on the west headland is the only place to surf from, so it can't skip a gate.
 - **Mo doesn't battle beside you here,** because Haru does in the Desalination Plant.
@@ -336,9 +338,63 @@ The puzzle is in `src/power_plant.c`. Its tables are `src/data/power_plant.h`, w
 
 Tested: the shortest way through from start to finish, all five turbines, every board used on it, being short of power, Mo's scene, being seen and battled by Raju, every trainer's line, the ordinary day and the day after, and coming back in stuck. Not tested: battle balance.
 
+## Phases 4 and 5 as built
+
+Four maps in a group of their own: `PowerPlant_SwitchingStation`, `PowerPlant_StationCellar`, `PowerPlant_Hall_1F` and `PowerPlant_Hall_2F`. `install_inside.py --write` packs them from `interior.py`. Don't run it again after editing these maps in Porymap.
+
+- **Tiles:** two small sets on the Building primary. `PowerPlantInside` (192 tiles of 495) is the Station, the cellar and 1F. `PowerPlantGantry` (268) is 2F, because the floor seen from above needs dark palettes of its own. New Mauville's lamps and fans still move.
+- **Power:** the same boards, script and code as outdoors (`src/power_plant.c`). `VAR_POWER_PLANT_INSIDE` has a bit for each load and each standby set.
+- **The Station** starts again by the door you come in by: fans on from the west, blue barrier open from the east. `board.py`'s rules say it can be crossed both ways from there.
+- **The Hall** stays as you left it. Waking up in a Pokémon Centre and walking back in was checked from all 213 states of the boards: none is a dead end.
+- **Falling:** off the gantries you land on the same square downstairs, and off the Station's beam in the cellar.
+- **People:** Mo waits in the Hall's lobby. Once the plant is saved the doors stay open, the trainers have gone home and a worker is sweeping up.
+- **Added to the plan:** a grunt on the north gantry, a Thunder Stone in the cellar and a Magnet upstairs by the Control room.
+- **The lift** works, but goes nowhere until the basement is built.
+
+Tested in the emulator: both buildings from door to door by the shortest way, every board on it, both standby sets, a fall in each, a trainer spotting you, the pair of grunts battled to the end, and the plant before, during and after.
+
+## Phase 6 as built
+
+`PowerPlant_Basement`, packed from `interior.py` by `install_basement.py --write`. Don't run it again after editing the map in Porymap.
+
+- **Tiles:** two sheets of its own, 1,001 of 1,006 tiles and all 13 palettes. No pixel differs from the drawing. The arcs flicker between two frames.
+- **Power:** `VAR_POWER_PLANT_LINES` has a bit for each line. `src/power_plant.c` works out which arcs are jumping and which doors are down. Posts and doors tell you their number and what's spare.
+- **Coming back after a blackout:** the proof in `basement_board.py` started from nothing connected, and missed this. Eight of the 32 mixes of lines would have shut you out at the lift, all with Pinestamp and Changu both on (`basement_reentry.py`). So:
+  - with those two on, Changu's breaker has tripped when you come back in;
+  - once all five have been on, which is how you lose to Shelly, the scientist has been round and wedged every blast door open with an office chair, and you can walk straight back to her.
+- **People:** the scientist in the crew room heals you. Ten grunts battle, three only talk.
+- **Added to the plan:** an Electirizer in Torrent's stash and a Max Revive in the stores.
+- **After Senoko's breaker** Mo takes you up, so you come out in front of the Hall with the lights on.
+- **The cut cable stays cut** afterwards, whatever happens to Inka.
+
+Tested in the emulator: the lift, all 11 throws of the shortest way through, every gate they open and shut, the scientist, Shelly battled and beaten, the last breaker, Mo's scene, and the plant afterwards.
+
+## Phase 7 as built
+
+- **The bang** plays as you step out of the Gym with the Lamp Badge: quiet, flash, sideways shake, a second bang, and Mo through the door and into you.
+- **Other ways of hearing it:** a save that already had the Badge, or somebody who left the Gym another way, gets the flash, the shake and one line the next time they walk into Senoko. Mo isn't in that one.
+- **Worried lines** are in for everybody in the table, including the Nurse, the café, the Mart, the station and the gatehouse. They heal, sell and answer as usual afterwards. The station attendant is the one at the ticket window.
+- **Mo isn't in his Gym** while the plant is dark. Afterwards he says: "You put the lights back on, you know. I only run the place."
+- **The music** stops for the bang and comes back when Mo has gone, at its usual volume.
+
+Tested in the emulator: both versions of the bang and every worried line.
+
+## Phase 8 as built
+
+- **Senoko's last breaker** sets `FLAG_POWER_PLANT_SAVED`, opens Inka City's station, and Mo says where to go. The road east of Inka is open from then on, and Haru is at the Desalination Plant's gate.
+- **Why Inka stays dark:** Mo puts it on the spare cable and the power still vanishes, because the Desalination Plant is eating it. That agrees with what he says on the phone when its lights come back.
+- **Changu's control tower** doesn't wait for this. It only asks for Marina's Badge, and Matt has lines for both orders.
+- **Debug menu:** "Power Plant won", "Plant dark" and the water plant's stages all keep the story's variable in step now.
+
+**Played in one go, by a program pressing the buttons:** out of the Gym, the bang, the gatehouse, Mo at the transformer, every turbine, gate and board of the shortest way through outside, the Station, both floors of the Hall, the basement, Shelly, the last breaker, and back to Senoko. Then, as separate runs, the train to Inka, the road east, and Haru at the gate.
+
+The basement runs at full speed with its arcs going: walking covers the squares it should in the gallery and in the chamber.
+
 ## Not tested
 
-Nothing from phase 4 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
+- **Difficulty.** The tests used a strong party and skipped most of the Trainers, so nobody knows yet how hard the battles are.
+- **Walking feel and how long it takes.** A person hasn't walked it.
+- **Link play, and saving halfway through a scene.**
 
 ## Files
 

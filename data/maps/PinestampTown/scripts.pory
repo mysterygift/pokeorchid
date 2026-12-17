@@ -97,7 +97,13 @@ script PinestampTown_EventScript_TownSign {
 }
 
 script PinestampTown_EventScript_Npc1 {
-    msgbox(format("The pine trees keep Pinestamp cool, even in the dry season."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The pine trees keep Pinestamp cool, even in the dry season."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("The pines smell lovely, and it's a good thing, because we don't."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The pines are doing fine. It's the rest of us who need watering."), MSGBOX_NPC)
+    }
 }
 
 script PinestampTown_EventScript_Npc2 {
@@ -105,7 +111,15 @@ script PinestampTown_EventScript_Npc2 {
 }
 
 script PinestampTown_EventScript_Npc3 {
-    msgbox(format("Most Trainers pass straight through on their way somewhere else. Stop and smell the pines, I say."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The beans have never looked better, and neither have I."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("No more holes in the Reserve! I painted that on a sheet, and then I marched."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("I water at midnight, with the washing-up. Don't tell anyone."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Most Trainers pass straight through on their way somewhere else. Stop and smell the pines, I say."), MSGBOX_NPC)
+    }
 }
 
 // Only here once the player has a bed at the allotments: a hint about the mulch seller at Changu Airport

@@ -8,6 +8,8 @@ script InkaCity_House2_EventScript_Npc1 {
     callnative(InkaCity_CheckDark)
     if (var(VAR_RESULT) == TRUE) {
         msgbox(format("No lorries all day. It sounds like it did when this was all fields."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("Nobody needs our well any more. I rather miss the queue."), MSGBOX_NPC)
     } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
         msgbox(format("The well still works. We've had half the street round with buckets."), MSGBOX_NPC)
     } else {

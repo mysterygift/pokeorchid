@@ -56015,5 +56015,51 @@
         "elevation": 0
       }
     ]
+  },
+  {
+    "name": "Base: wall, rock l",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 678,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 686,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
+  },
+  {
+    "name": "Base: wall, rock r",
+    "width": 1,
+    "height": 2,
+    "primary_tileset": "",
+    "secondary_tileset": "gTileset_ChanguBase",
+    "metatiles": [
+      {
+        "x": 0,
+        "y": 0,
+        "metatile_id": 679,
+        "collision": 1,
+        "elevation": 0
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "metatile_id": 687,
+        "collision": 1,
+        "elevation": 0
+      }
+    ]
   }
 ]

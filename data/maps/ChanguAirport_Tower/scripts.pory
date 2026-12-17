@@ -1,39 +1,48 @@
 // The control tower: the hall (1F) at the bottom of the layout, the control room (9F) at the top.
-// Team Torrent holds the tower until Archie is beaten in the control room. Every member here and on 2F to 8F,
-// Archie himself, and the "worker" at the cargo terminal door outside, hide on FLAG_CHANGU_TOWER_ARCHIE_DEFEATED.
+// Team Torrent holds the tower until Matt is beaten in the control room. Every member here and on 2F to 8F,
+// Matt, and the "worker" at the cargo terminal door outside, hide on FLAG_CHANGU_TOWER_MATT_DEFEATED.
 
 mapscripts ChanguAirport_Tower_MapScripts {}
 
-script ChanguAirport_Tower_EventScript_Archie {
+script ChanguAirport_Tower_EventScript_Matt {
     lock
-    // he is watching the runway, and only turns round once he has finished
-    msgbox(format("ARCHIE: Another plane every ninety seconds. Another thousand people pouring into Tosa, every one of them taking something from it."))
+    // Matt is watching the runway, and only turns round once the line is finished
+    msgbox(format("Matt: A plane lands here every ninety seconds, and it's full of people.\pEvery one of them takes something from Tosa."))
     closemessage
     playse(SE_PIN)
-    applymovement(LOCALID_CHANGU_TOWER_ARCHIE, Common_Movement_ExclamationMark)
+    applymovement(LOCALID_CHANGU_TOWER_MATT, Common_Movement_ExclamationMark)
     waitmovement(0)
     faceplayer
-    msgbox(format("ARCHIE: So you're the kid Shelly keeps going on about. You've walked right into the middle of Team Torrent's business."))
-    msgbox(format("ARCHIE: This land belonged to the Pokémon long before anyone poured concrete over it. I'm only giving it back!"))
-    trainerbattle_no_intro(TRAINER_CHANGU_TOWER_ARCHIE, ChanguAirport_Tower_Text_ArchieDefeat)
-    msgbox(format("ARCHIE: Bwahaha! You've got guts, I'll give you that."))
-    msgbox(format("ARCHIE: Enjoy the view from up here while it lasts, {PLAYER}. This tower was never the prize."))
-    msgbox(format("ARCHIE: You'll be seeing me again. Sooner than you think."))
+    // the player can get here without having been to the Desalination Plant
+    if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+        msgbox(format("Matt: It's you again. Somebody had to Teleport you out of our last meeting."))
+    } else {
+        msgbox(format("Matt: So you're the one Shelly keeps talking about.\pMy name is Matt, and these are my people."))
+    }
+    msgbox(format("Matt: This land belonged to the Pokémon first. I'm only giving it back."))
+    trainerbattle_no_intro(TRAINER_CHANGU_TOWER_MATT, ChanguAirport_Tower_Text_MattDefeat)
+    if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+        msgbox(format("Matt: That's twice now, and I'm starting to take it personally."))
+    } else {
+        msgbox(format("Matt: Shelly told me you were good, and I should have listened."))
+    }
+    msgbox(format("Matt: Enjoy the view, {PLAYER}. This tower was never the prize."))
+    msgbox(format("Matt: You'll be seeing me again, and it'll be sooner than you think."))
     closemessage
     fadescreenswapbuffers(FADE_TO_BLACK)
-    removeobject(LOCALID_CHANGU_TOWER_ARCHIE)
+    removeobject(LOCALID_CHANGU_TOWER_MATT)
     removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_1)
     removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_2)
     removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_3)
     removeobject(LOCALID_CHANGU_TOWER_9F_GRUNT_4)
     // the hall's grunts, 2F to 8F and the cargo door worker go with the same flag next time their map loads
-    setflag(FLAG_CHANGU_TOWER_ARCHIE_DEFEATED)
+    setflag(FLAG_CHANGU_TOWER_MATT_DEFEATED)
     delay(30)
     fadescreenswapbuffers(FADE_FROM_BLACK)
     release
     end
 }
 
-text ChanguAirport_Tower_Text_ArchieDefeat {
-    format("Heh. Not bad, kid. Not bad at all.")
+text ChanguAirport_Tower_Text_MattDefeat {
+    format("Hm. I came all the way up here for some peace and quiet.")
 }

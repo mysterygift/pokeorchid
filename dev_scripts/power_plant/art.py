@@ -62,6 +62,18 @@ def outline(a, foot=None):
     return a
 
 
+def ink(a, warm=False):
+    """third pass, matched to vanilla's machines (the owner's pick, 17 December 2026): the edge is slate, a step softer along the top and left.
+    warm: slate all round, but red pieces keep a red edge. It changes colours only, never the shape"""
+    full = {(x, y) for y in range(a.h) for x in range(a.w) if a.px[y][x]}
+    for x, y in full:
+        east, west = (x + 1, y) not in full or (x, y + 1) not in full, (x - 1, y) not in full or (x, y - 1) not in full
+        if warm and (east or west): a.px[y][x] = RED if a.px[y][x][0] > a.px[y][x][2] + 60 else STEEL
+        elif east: a.px[y][x] = STEEL
+        elif west: a.px[y][x] = SLATE
+    return a
+
+
 def ovalmask(cx, cy, r, sq=.62):
     return {(x, y) for x in range(int(cx - r - 2), int(cx + r + 3)) for y in range(int(cy - r - 2), int(cy + r + 3))
             if ((x + .5 - cx) / r) ** 2 + ((y + .5 - cy) / (r * sq)) ** 2 <= 1}
@@ -79,7 +91,7 @@ def tank_v1():
     return a
 
 
-def tank_v2(band=(SKY, SKY_D)):
+def tank_v2(band=(SKY, SKY_D), third=True):
     a = Art(64, 80); st = depth.Stage(a, 0)
     cx, cy, R, H = 32, 58, 28, 34
     ramp = [WHITE, PALE, PALE, MIST, HAZE]
@@ -120,6 +132,7 @@ def tank_v2(band=(SKY, SKY_D)):
             if x in (18, 23): st.dot(x, y, z, SLATE)
             elif z % 4 == 1: st.dot(x, y, z, GREY)
     outline(a)
+    if third: ink(a)
     a.shadow = {(x + 4, y + 3) for x, y in base} | {(x + 2, y + 2) for x, y in base}
     return a
 
@@ -199,7 +212,7 @@ def transformer_v1():
     return a
 
 
-def transformer_v2(blown=False):
+def transformer_v2(blown=False, third=True):
     a = Art(48, 64); st = depth.Stage(a, 0)
     top, f = (SLATE, STEEL) if blown else (MIST, PALE)
     body = depth.chamfer(5, 42, 36, 57, 5)
@@ -232,6 +245,7 @@ def transformer_v2(blown=False):
         for x, y in ovalmask(24, 46, 8):
             st.dot(x, y, 25, INK if ((x - 24) / 6) ** 2 + ((y - 46) / 3.6) ** 2 < 1 else STEEL)
     outline(a)
+    if third and not blown: ink(a, warm=True)
     a.shadow = {(x + 4, y + 3) for x, y in body} | {(x + 2, y + 2) for x, y in body}
     return a
 

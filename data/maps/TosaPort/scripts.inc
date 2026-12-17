@@ -429,577 +429,622 @@ TosaPort_ScrubbingSailor::
 # 222 "data/maps/TosaPort/scripts.pory"
 	faceplayer
 # 223 "data/maps/TosaPort/scripts.pory"
-	msgbox TosaPort_ScrubbingSailor_Text_0
-# 225 "data/maps/TosaPort/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_NONE
+	goto_if_eq TosaPort_ScrubbingSailor_2
+# 223 "data/maps/TosaPort/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq TosaPort_ScrubbingSailor_2
+# 226 "data/maps/TosaPort/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
+	goto_if_ge TosaPort_ScrubbingSailor_3
+# 229 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_ScrubbingSailor_Text_2
+TosaPort_ScrubbingSailor_1:
+# 231 "data/maps/TosaPort/scripts.pory"
 	release
 	end
+
+TosaPort_ScrubbingSailor_2:
+# 224 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_ScrubbingSailor_Text_0
+	goto TosaPort_ScrubbingSailor_1
+
+TosaPort_ScrubbingSailor_3:
+# 227 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_ScrubbingSailor_Text_1
+	goto TosaPort_ScrubbingSailor_1
 
 
 TosaPort_ShuntingSailor::
-# 230 "data/maps/TosaPort/scripts.pory"
+# 236 "data/maps/TosaPort/scripts.pory"
 	lock
-# 231 "data/maps/TosaPort/scripts.pory"
+# 237 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 232 "data/maps/TosaPort/scripts.pory"
-	msgbox TosaPort_ShuntingSailor_Text_0
-# 234 "data/maps/TosaPort/scripts.pory"
+# 238 "data/maps/TosaPort/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq TosaPort_ShuntingSailor_2
+# 240 "data/maps/TosaPort/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
+	goto_if_eq TosaPort_ShuntingSailor_3
+# 242 "data/maps/TosaPort/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
+	goto_if_ge TosaPort_ShuntingSailor_4
+# 245 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_ShuntingSailor_Text_3
+TosaPort_ShuntingSailor_1:
+# 248 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
+TosaPort_ShuntingSailor_2:
+# 239 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_ShuntingSailor_Text_0
+	goto TosaPort_ShuntingSailor_1
+
+TosaPort_ShuntingSailor_3:
+# 241 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_ShuntingSailor_Text_1
+	goto TosaPort_ShuntingSailor_1
+
+TosaPort_ShuntingSailor_4:
+# 243 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_ShuntingSailor_Text_2
+	goto TosaPort_ShuntingSailor_1
+
 
 TosaPort_VigorothCry::
-# 239 "data/maps/TosaPort/scripts.pory"
+# 253 "data/maps/TosaPort/scripts.pory"
 	lock
-# 240 "data/maps/TosaPort/scripts.pory"
+# 254 "data/maps/TosaPort/scripts.pory"
 	playmoncry SPECIES_VIGOROTH, CRY_MODE_NORMAL
-# 241 "data/maps/TosaPort/scripts.pory"
+# 255 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_VigorothCry_Text_0
-# 242 "data/maps/TosaPort/scripts.pory"
+# 256 "data/maps/TosaPort/scripts.pory"
 	waitmoncry
-# 243 "data/maps/TosaPort/scripts.pory"
+# 257 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_ChefStall::
-# 248 "data/maps/TosaPort/scripts.pory"
+# 262 "data/maps/TosaPort/scripts.pory"
 	lock
-# 249 "data/maps/TosaPort/scripts.pory"
+# 263 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 250 "data/maps/TosaPort/scripts.pory"
+# 264 "data/maps/TosaPort/scripts.pory"
 	goto_if_unset FLAG_CHEF_STALL_MET, TosaPort_ChefStall_2
-# 267 "data/maps/TosaPort/scripts.pory"
+# 281 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_ChefStall_Text_2
-# 269 "data/maps/TosaPort/scripts.pory"
+# 283 "data/maps/TosaPort/scripts.pory"
 	call TosaPort_ChefStall_GateauHint
-# 270 "data/maps/TosaPort/scripts.pory"
+# 284 "data/maps/TosaPort/scripts.pory"
 	pokemart ChefStallGoods
-# 271 "data/maps/TosaPort/scripts.pory"
+# 285 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_ChefStall_Text_3
-# 272 "data/maps/TosaPort/scripts.pory"
+# 286 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_ChefStall_2:
-# 251 "data/maps/TosaPort/scripts.pory"
+# 265 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_ChefStall_Text_0
-# 260 "data/maps/TosaPort/scripts.pory"
+# 274 "data/maps/TosaPort/scripts.pory"
 	setflag FLAG_CHEF_STALL_MET
-# 261 "data/maps/TosaPort/scripts.pory"
+# 275 "data/maps/TosaPort/scripts.pory"
 	call TosaPort_ChefStall_GateauHint
-# 262 "data/maps/TosaPort/scripts.pory"
+# 276 "data/maps/TosaPort/scripts.pory"
 	pokemart ChefStallGoods
-# 263 "data/maps/TosaPort/scripts.pory"
+# 277 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_ChefStall_Text_1
-# 264 "data/maps/TosaPort/scripts.pory"
+# 278 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_ChefStall_GateauHint::
-# 279 "data/maps/TosaPort/scripts.pory"
+# 293 "data/maps/TosaPort/scripts.pory"
 	questmenu QUEST_MENU_CHECK_ACTIVE, QUEST_TASTE_OF_HOME
-# 280 "data/maps/TosaPort/scripts.pory"
+# 294 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_ChefStall_GateauHint_3
 TosaPort_ChefStall_GateauHint_1:
 	return
 
 TosaPort_ChefStall_GateauHint_2:
-# 281 "data/maps/TosaPort/scripts.pory"
+# 295 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_ChefStall_GateauHint_Text_0
-# 282 "data/maps/TosaPort/scripts.pory"
+# 296 "data/maps/TosaPort/scripts.pory"
 	giveitem ITEM_OLD_GATEAU
-# 283 "data/maps/TosaPort/scripts.pory"
+# 297 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_ChefStall_GateauHint_6
 	goto TosaPort_ChefStall_GateauHint_1
 
 TosaPort_ChefStall_GateauHint_3:
-# 280 "data/maps/TosaPort/scripts.pory"
+# 294 "data/maps/TosaPort/scripts.pory"
 	goto_if_unset FLAG_RECEIVED_CHEF_OLD_GATEAU, TosaPort_ChefStall_GateauHint_2
 	goto TosaPort_ChefStall_GateauHint_1
 
 TosaPort_ChefStall_GateauHint_6:
-# 284 "data/maps/TosaPort/scripts.pory"
+# 298 "data/maps/TosaPort/scripts.pory"
 	setflag FLAG_RECEIVED_CHEF_OLD_GATEAU
 	goto TosaPort_ChefStall_GateauHint_1
 
 
 	.align 2
-# 290 "data/maps/TosaPort/scripts.pory"
+# 304 "data/maps/TosaPort/scripts.pory"
 ChefStallGoods:
-# 291 "data/maps/TosaPort/scripts.pory"
+# 305 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_LAVA_COOKIE
-# 292 "data/maps/TosaPort/scripts.pory"
+# 306 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_PEWTER_CRUNCHIES
-# 293 "data/maps/TosaPort/scripts.pory"
+# 307 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_OLD_GATEAU
-# 294 "data/maps/TosaPort/scripts.pory"
+# 308 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_BIG_MALASADA
-# 295 "data/maps/TosaPort/scripts.pory"
+# 309 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_SHALOUR_SABLE
 	.2byte ITEM_NONE
 
 TosaPort_GBAKid::
-# 301 "data/maps/TosaPort/scripts.pory"
+# 315 "data/maps/TosaPort/scripts.pory"
 	lock
-# 302 "data/maps/TosaPort/scripts.pory"
+# 316 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 303 "data/maps/TosaPort/scripts.pory"
+# 317 "data/maps/TosaPort/scripts.pory"
 	goto_if_unset FLAG_SYS_PHONE_ACTIVE, TosaPort_GBAKid_2
-# 309 "data/maps/TosaPort/scripts.pory"
+# 323 "data/maps/TosaPort/scripts.pory"
 	questmenu QUEST_MENU_CHECK_COMPLETE, QUEST_GBA_BATTERIES
-# 310 "data/maps/TosaPort/scripts.pory"
+# 324 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_GBAKid_5
-# 315 "data/maps/TosaPort/scripts.pory"
+# 329 "data/maps/TosaPort/scripts.pory"
 	questmenu QUEST_MENU_CHECK_ACTIVE, QUEST_GBA_BATTERIES
-# 316 "data/maps/TosaPort/scripts.pory"
+# 330 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_GBAKid_8
-# 344 "data/maps/TosaPort/scripts.pory"
+# 358 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_0
-# 346 "data/maps/TosaPort/scripts.pory"
+# 360 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_9
-# 347 "data/maps/TosaPort/scripts.pory"
+# 361 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_10, MSGBOX_YESNO
-# 348 "data/maps/TosaPort/scripts.pory"
+# 362 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq TosaPort_GBAKid_11
-# 353 "data/maps/TosaPort/scripts.pory"
+# 367 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_12
-# 354 "data/maps/TosaPort/scripts.pory"
+# 368 "data/maps/TosaPort/scripts.pory"
 	startquest QUEST_GBA_BATTERIES
-# 355 "data/maps/TosaPort/scripts.pory"
+# 369 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_GBAKid_2:
-# 304 "data/maps/TosaPort/scripts.pory"
+# 318 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_0
-# 306 "data/maps/TosaPort/scripts.pory"
+# 320 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_GBAKid_5:
-# 311 "data/maps/TosaPort/scripts.pory"
+# 325 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_1
-# 312 "data/maps/TosaPort/scripts.pory"
+# 326 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_GBAKid_8:
-# 317 "data/maps/TosaPort/scripts.pory"
+# 331 "data/maps/TosaPort/scripts.pory"
 	subquestmenu QUEST_MENU_CHECK_COMPLETE, QUEST_GBA_BATTERIES, SUB_QUEST_1
-# 318 "data/maps/TosaPort/scripts.pory"
+# 332 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_GBAKid_14
-# 340 "data/maps/TosaPort/scripts.pory"
+# 354 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_8
-# 341 "data/maps/TosaPort/scripts.pory"
+# 355 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_GBAKid_11:
-# 349 "data/maps/TosaPort/scripts.pory"
+# 363 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_11
-# 350 "data/maps/TosaPort/scripts.pory"
+# 364 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_GBAKid_14:
-# 319 "data/maps/TosaPort/scripts.pory"
+# 333 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_2
-# 320 "data/maps/TosaPort/scripts.pory"
+# 334 "data/maps/TosaPort/scripts.pory"
 	checkitem ITEM_CELL_BATTERY
-# 321 "data/maps/TosaPort/scripts.pory"
+# 335 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq TosaPort_GBAKid_17
-# 326 "data/maps/TosaPort/scripts.pory"
+# 340 "data/maps/TosaPort/scripts.pory"
 	removeitem ITEM_CELL_BATTERY
-# 327 "data/maps/TosaPort/scripts.pory"
+# 341 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_4
-# 328 "data/maps/TosaPort/scripts.pory"
+# 342 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_5
-# 329 "data/maps/TosaPort/scripts.pory"
+# 343 "data/maps/TosaPort/scripts.pory"
 	checkplayergender
-# 330 "data/maps/TosaPort/scripts.pory"
+# 344 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, MALE
 	goto_if_eq TosaPort_GBAKid_20
-# 333 "data/maps/TosaPort/scripts.pory"
+# 347 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_7
 TosaPort_GBAKid_19:
-# 335 "data/maps/TosaPort/scripts.pory"
+# 349 "data/maps/TosaPort/scripts.pory"
 	subquestmenu QUEST_MENU_COMPLETE_QUEST, QUEST_GBA_BATTERIES, SUB_QUEST_2
-# 336 "data/maps/TosaPort/scripts.pory"
+# 350 "data/maps/TosaPort/scripts.pory"
 	completequest QUEST_GBA_BATTERIES
-# 337 "data/maps/TosaPort/scripts.pory"
+# 351 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_GBAKid_17:
-# 322 "data/maps/TosaPort/scripts.pory"
+# 336 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_3
-# 323 "data/maps/TosaPort/scripts.pory"
+# 337 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_GBAKid_20:
-# 331 "data/maps/TosaPort/scripts.pory"
+# 345 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_GBAKid_Text_6
 	goto TosaPort_GBAKid_19
 
 
 TosaPort_StallDad::
-# 360 "data/maps/TosaPort/scripts.pory"
+# 374 "data/maps/TosaPort/scripts.pory"
 	lock
-# 361 "data/maps/TosaPort/scripts.pory"
+# 375 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 362 "data/maps/TosaPort/scripts.pory"
+# 376 "data/maps/TosaPort/scripts.pory"
 	questmenu QUEST_MENU_CHECK_ACTIVE, QUEST_GBA_BATTERIES
-# 363 "data/maps/TosaPort/scripts.pory"
+# 377 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_StallDad_2
-# 382 "data/maps/TosaPort/scripts.pory"
+# 396 "data/maps/TosaPort/scripts.pory"
 	questmenu QUEST_MENU_CHECK_COMPLETE, QUEST_GBA_BATTERIES
-# 383 "data/maps/TosaPort/scripts.pory"
+# 397 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_StallDad_5
-# 388 "data/maps/TosaPort/scripts.pory"
+# 402 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_StallDad_Text_5
-# 389 "data/maps/TosaPort/scripts.pory"
+# 403 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_StallDad_2:
-# 364 "data/maps/TosaPort/scripts.pory"
+# 378 "data/maps/TosaPort/scripts.pory"
 	subquestmenu QUEST_MENU_CHECK_COMPLETE, QUEST_GBA_BATTERIES, SUB_QUEST_1
-# 365 "data/maps/TosaPort/scripts.pory"
+# 379 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_StallDad_8
-# 370 "data/maps/TosaPort/scripts.pory"
+# 384 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_StallDad_Text_1
-# 371 "data/maps/TosaPort/scripts.pory"
+# 385 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_StallDad_Text_2
-# 372 "data/maps/TosaPort/scripts.pory"
+# 386 "data/maps/TosaPort/scripts.pory"
 	giveitem ITEM_CELL_BATTERY
-# 373 "data/maps/TosaPort/scripts.pory"
+# 387 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq TosaPort_StallDad_11
-# 377 "data/maps/TosaPort/scripts.pory"
+# 391 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_StallDad_Text_3
-# 378 "data/maps/TosaPort/scripts.pory"
+# 392 "data/maps/TosaPort/scripts.pory"
 	completesubquest QUEST_GBA_BATTERIES, SUB_QUEST_1
-# 379 "data/maps/TosaPort/scripts.pory"
+# 393 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_StallDad_5:
-# 384 "data/maps/TosaPort/scripts.pory"
+# 398 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_StallDad_Text_4
-# 385 "data/maps/TosaPort/scripts.pory"
+# 399 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_StallDad_8:
-# 366 "data/maps/TosaPort/scripts.pory"
+# 380 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_StallDad_Text_0
-# 367 "data/maps/TosaPort/scripts.pory"
+# 381 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_StallDad_11:
-# 374 "data/maps/TosaPort/scripts.pory"
+# 388 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_RepelGuy::
-# 394 "data/maps/TosaPort/scripts.pory"
+# 408 "data/maps/TosaPort/scripts.pory"
 	lock
-# 395 "data/maps/TosaPort/scripts.pory"
+# 409 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 396 "data/maps/TosaPort/scripts.pory"
+# 410 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_RepelGuy_Text_0
-# 399 "data/maps/TosaPort/scripts.pory"
+# 413 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_BreakTrucker::
-# 404 "data/maps/TosaPort/scripts.pory"
+# 418 "data/maps/TosaPort/scripts.pory"
 	lock
-# 405 "data/maps/TosaPort/scripts.pory"
+# 419 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 406 "data/maps/TosaPort/scripts.pory"
+# 420 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_BreakTrucker_Text_0
-# 407 "data/maps/TosaPort/scripts.pory"
+# 421 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_LoadingTrucker::
-# 412 "data/maps/TosaPort/scripts.pory"
+# 426 "data/maps/TosaPort/scripts.pory"
 	lock
-# 413 "data/maps/TosaPort/scripts.pory"
+# 427 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 414 "data/maps/TosaPort/scripts.pory"
+# 428 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_LoadingTrucker_Text_0
-# 416 "data/maps/TosaPort/scripts.pory"
+# 430 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_OldMan::
-# 423 "data/maps/TosaPort/scripts.pory"
+# 437 "data/maps/TosaPort/scripts.pory"
 	lock
-# 424 "data/maps/TosaPort/scripts.pory"
+# 438 "data/maps/TosaPort/scripts.pory"
 	goto_if_unset FLAG_SYS_PHONE_ACTIVE, TosaPort_OldMan_2
-# 430 "data/maps/TosaPort/scripts.pory"
+# 444 "data/maps/TosaPort/scripts.pory"
 	questmenu QUEST_MENU_CHECK_COMPLETE, QUEST_HEART_SCALE
-# 431 "data/maps/TosaPort/scripts.pory"
+# 445 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_OldMan_5
-# 436 "data/maps/TosaPort/scripts.pory"
+# 450 "data/maps/TosaPort/scripts.pory"
 	questmenu QUEST_MENU_CHECK_ACTIVE, QUEST_HEART_SCALE
-# 437 "data/maps/TosaPort/scripts.pory"
+# 451 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_OldMan_8
-# 447 "data/maps/TosaPort/scripts.pory"
+# 461 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldMan_Text_0
-# 449 "data/maps/TosaPort/scripts.pory"
+# 463 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 450 "data/maps/TosaPort/scripts.pory"
+# 464 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldMan_Text_3
-# 451 "data/maps/TosaPort/scripts.pory"
+# 465 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldMan_Text_4
-# 452 "data/maps/TosaPort/scripts.pory"
+# 466 "data/maps/TosaPort/scripts.pory"
 	startquest QUEST_HEART_SCALE
-# 453 "data/maps/TosaPort/scripts.pory"
+# 467 "data/maps/TosaPort/scripts.pory"
 	checkitem ITEM_HEART_SCALE
-# 454 "data/maps/TosaPort/scripts.pory"
+# 468 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_OldMan_11
 TosaPort_OldMan_10:
-# 457 "data/maps/TosaPort/scripts.pory"
+# 471 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_OldMan_2:
-# 425 "data/maps/TosaPort/scripts.pory"
+# 439 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldMan_Text_0
-# 427 "data/maps/TosaPort/scripts.pory"
+# 441 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_OldMan_5:
-# 432 "data/maps/TosaPort/scripts.pory"
+# 446 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldMan_Text_1
-# 433 "data/maps/TosaPort/scripts.pory"
+# 447 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_OldMan_8:
-# 438 "data/maps/TosaPort/scripts.pory"
+# 452 "data/maps/TosaPort/scripts.pory"
 	checkitem ITEM_HEART_SCALE
-# 439 "data/maps/TosaPort/scripts.pory"
+# 453 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_OldMan_14
 TosaPort_OldMan_13:
-# 442 "data/maps/TosaPort/scripts.pory"
+# 456 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 443 "data/maps/TosaPort/scripts.pory"
+# 457 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldMan_Text_2
-# 444 "data/maps/TosaPort/scripts.pory"
+# 458 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_OldMan_11:
-# 455 "data/maps/TosaPort/scripts.pory"
+# 469 "data/maps/TosaPort/scripts.pory"
 	goto TosaPort_OldMan_ShowHeartScale
 	goto TosaPort_OldMan_10
 
 TosaPort_OldMan_14:
-# 440 "data/maps/TosaPort/scripts.pory"
+# 454 "data/maps/TosaPort/scripts.pory"
 	goto TosaPort_OldMan_ShowHeartScale
 	goto TosaPort_OldMan_13
 
 
 TosaPort_OldMan_ShowHeartScale::
-# 462 "data/maps/TosaPort/scripts.pory"
+# 476 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 463 "data/maps/TosaPort/scripts.pory"
+# 477 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldMan_ShowHeartScale_Text_0, MSGBOX_YESNO
-# 464 "data/maps/TosaPort/scripts.pory"
+# 478 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq TosaPort_OldMan_ShowHeartScale_2
-# 469 "data/maps/TosaPort/scripts.pory"
+# 483 "data/maps/TosaPort/scripts.pory"
 	checkitemspace ITEM_SOOTHE_BELL
-# 470 "data/maps/TosaPort/scripts.pory"
+# 484 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq TosaPort_OldMan_ShowHeartScale_5
-# 475 "data/maps/TosaPort/scripts.pory"
-	removeitem ITEM_HEART_SCALE
-# 476 "data/maps/TosaPort/scripts.pory"
-	msgbox TosaPort_OldMan_ShowHeartScale_Text_3
-# 477 "data/maps/TosaPort/scripts.pory"
-	closemessage
-# 478 "data/maps/TosaPort/scripts.pory"
-	applymovement LOCALID_TOSA_PORT_OLD_MAN, TosaPort_PassAide_Movement_2
-# 479 "data/maps/TosaPort/scripts.pory"
-	applymovement LOCALID_TOSA_PORT_OLD_WOMAN, TosaPort_OldMan_ShowHeartScale_Movement_0
-# 480 "data/maps/TosaPort/scripts.pory"
-	waitmovement 0
-# 481 "data/maps/TosaPort/scripts.pory"
-	msgbox TosaPort_OldMan_ShowHeartScale_Text_4
-# 482 "data/maps/TosaPort/scripts.pory"
-	closemessage
-# 483 "data/maps/TosaPort/scripts.pory"
-	applymovement LOCALID_TOSA_PORT_OLD_WOMAN, TosaPort_OldMan_ShowHeartScale_Movement_1
-# 484 "data/maps/TosaPort/scripts.pory"
-	waitmovement 0
-# 485 "data/maps/TosaPort/scripts.pory"
-	msgbox TosaPort_OldMan_ShowHeartScale_Text_5
-# 486 "data/maps/TosaPort/scripts.pory"
-	closemessage
-# 487 "data/maps/TosaPort/scripts.pory"
-	applymovement LOCALID_TOSA_PORT_OLD_WOMAN, TosaPort_PassAide_Movement_3
-# 488 "data/maps/TosaPort/scripts.pory"
-	waitmovement 0
 # 489 "data/maps/TosaPort/scripts.pory"
-	msgbox TosaPort_OldMan_ShowHeartScale_Text_6
+	removeitem ITEM_HEART_SCALE
 # 490 "data/maps/TosaPort/scripts.pory"
-	giveitem ITEM_SOOTHE_BELL
+	msgbox TosaPort_OldMan_ShowHeartScale_Text_3
 # 491 "data/maps/TosaPort/scripts.pory"
-	completequest QUEST_HEART_SCALE
+	closemessage
 # 492 "data/maps/TosaPort/scripts.pory"
-	applymovement LOCALID_TOSA_PORT_OLD_MAN, TosaPort_OldMan_ShowHeartScale_Movement_2
+	applymovement LOCALID_TOSA_PORT_OLD_MAN, TosaPort_PassAide_Movement_2
 # 493 "data/maps/TosaPort/scripts.pory"
-	applymovement LOCALID_TOSA_PORT_OLD_WOMAN, TosaPort_OldMan_ShowHeartScale_Movement_2
+	applymovement LOCALID_TOSA_PORT_OLD_WOMAN, TosaPort_OldMan_ShowHeartScale_Movement_0
 # 494 "data/maps/TosaPort/scripts.pory"
 	waitmovement 0
 # 495 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_OldMan_ShowHeartScale_Text_4
+# 496 "data/maps/TosaPort/scripts.pory"
+	closemessage
+# 497 "data/maps/TosaPort/scripts.pory"
+	applymovement LOCALID_TOSA_PORT_OLD_WOMAN, TosaPort_OldMan_ShowHeartScale_Movement_1
+# 498 "data/maps/TosaPort/scripts.pory"
+	waitmovement 0
+# 499 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_OldMan_ShowHeartScale_Text_5
+# 500 "data/maps/TosaPort/scripts.pory"
+	closemessage
+# 501 "data/maps/TosaPort/scripts.pory"
+	applymovement LOCALID_TOSA_PORT_OLD_WOMAN, TosaPort_PassAide_Movement_3
+# 502 "data/maps/TosaPort/scripts.pory"
+	waitmovement 0
+# 503 "data/maps/TosaPort/scripts.pory"
+	msgbox TosaPort_OldMan_ShowHeartScale_Text_6
+# 504 "data/maps/TosaPort/scripts.pory"
+	giveitem ITEM_SOOTHE_BELL
+# 505 "data/maps/TosaPort/scripts.pory"
+	completequest QUEST_HEART_SCALE
+# 506 "data/maps/TosaPort/scripts.pory"
+	applymovement LOCALID_TOSA_PORT_OLD_MAN, TosaPort_OldMan_ShowHeartScale_Movement_2
+# 507 "data/maps/TosaPort/scripts.pory"
+	applymovement LOCALID_TOSA_PORT_OLD_WOMAN, TosaPort_OldMan_ShowHeartScale_Movement_2
+# 508 "data/maps/TosaPort/scripts.pory"
+	waitmovement 0
+# 509 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_OldMan_ShowHeartScale_2:
-# 465 "data/maps/TosaPort/scripts.pory"
+# 479 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldMan_ShowHeartScale_Text_1
-# 466 "data/maps/TosaPort/scripts.pory"
+# 480 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_OldMan_ShowHeartScale_5:
-# 471 "data/maps/TosaPort/scripts.pory"
+# 485 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldMan_ShowHeartScale_Text_2
-# 472 "data/maps/TosaPort/scripts.pory"
+# 486 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_OldWoman::
-# 500 "data/maps/TosaPort/scripts.pory"
+# 514 "data/maps/TosaPort/scripts.pory"
 	lock
-# 501 "data/maps/TosaPort/scripts.pory"
+# 515 "data/maps/TosaPort/scripts.pory"
 	questmenu QUEST_MENU_CHECK_COMPLETE, QUEST_HEART_SCALE
-# 502 "data/maps/TosaPort/scripts.pory"
+# 516 "data/maps/TosaPort/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne TosaPort_OldWoman_2
-# 507 "data/maps/TosaPort/scripts.pory"
+# 521 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldWoman_Text_1
-# 509 "data/maps/TosaPort/scripts.pory"
+# 523 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 TosaPort_OldWoman_2:
-# 503 "data/maps/TosaPort/scripts.pory"
+# 517 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_OldWoman_Text_0
-# 504 "data/maps/TosaPort/scripts.pory"
+# 518 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_Skitty::
-# 514 "data/maps/TosaPort/scripts.pory"
+# 528 "data/maps/TosaPort/scripts.pory"
 	lock
-# 515 "data/maps/TosaPort/scripts.pory"
+# 529 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 516 "data/maps/TosaPort/scripts.pory"
+# 530 "data/maps/TosaPort/scripts.pory"
 	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
-# 517 "data/maps/TosaPort/scripts.pory"
+# 531 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_Skitty_Text_0
-# 518 "data/maps/TosaPort/scripts.pory"
+# 532 "data/maps/TosaPort/scripts.pory"
 	waitmoncry
-# 519 "data/maps/TosaPort/scripts.pory"
+# 533 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_Fisherman::
-# 524 "data/maps/TosaPort/scripts.pory"
+# 538 "data/maps/TosaPort/scripts.pory"
 	lock
-# 525 "data/maps/TosaPort/scripts.pory"
+# 539 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 526 "data/maps/TosaPort/scripts.pory"
+# 540 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_Fisherman_Text_0
-# 528 "data/maps/TosaPort/scripts.pory"
+# 542 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_Tuber::
-# 533 "data/maps/TosaPort/scripts.pory"
+# 547 "data/maps/TosaPort/scripts.pory"
 	lock
-# 534 "data/maps/TosaPort/scripts.pory"
+# 548 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 535 "data/maps/TosaPort/scripts.pory"
+# 549 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_Tuber_Text_0
-# 539 "data/maps/TosaPort/scripts.pory"
+# 553 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_ColdStorageGuard::
-# 544 "data/maps/TosaPort/scripts.pory"
+# 558 "data/maps/TosaPort/scripts.pory"
 	lock
-# 545 "data/maps/TosaPort/scripts.pory"
+# 559 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 546 "data/maps/TosaPort/scripts.pory"
+# 560 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_ColdStorageGuard_Text_0
-# 548 "data/maps/TosaPort/scripts.pory"
+# 562 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 TosaPort_Martin::
-# 553 "data/maps/TosaPort/scripts.pory"
+# 567 "data/maps/TosaPort/scripts.pory"
 	lock
-# 554 "data/maps/TosaPort/scripts.pory"
+# 568 "data/maps/TosaPort/scripts.pory"
 	faceplayer
-# 555 "data/maps/TosaPort/scripts.pory"
+# 569 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_Martin_Text_0
-# 557 "data/maps/TosaPort/scripts.pory"
+# 571 "data/maps/TosaPort/scripts.pory"
 	pokemart MartinsMartGoods
-# 558 "data/maps/TosaPort/scripts.pory"
+# 572 "data/maps/TosaPort/scripts.pory"
 	msgbox TosaPort_Martin_Text_1
-# 559 "data/maps/TosaPort/scripts.pory"
+# 573 "data/maps/TosaPort/scripts.pory"
 	release
 	end
 
 
 	.align 2
-# 563 "data/maps/TosaPort/scripts.pory"
+# 577 "data/maps/TosaPort/scripts.pory"
 MartinsMartGoods:
-# 564 "data/maps/TosaPort/scripts.pory"
+# 578 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_POTION
-# 565 "data/maps/TosaPort/scripts.pory"
+# 579 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_POKE_BALL
-# 566 "data/maps/TosaPort/scripts.pory"
+# 580 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_ANTIDOTE
-# 567 "data/maps/TosaPort/scripts.pory"
+# 581 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_PARALYZE_HEAL
-# 568 "data/maps/TosaPort/scripts.pory"
+# 582 "data/maps/TosaPort/scripts.pory"
 	.2byte ITEM_REPEL
 	.2byte ITEM_NONE
 
@@ -1051,21 +1096,21 @@ TosaPort_PassAide_Movement_4:
 	walk_fast_down
 	step_end
 
-# 479 "data/maps/TosaPort/scripts.pory"
+# 493 "data/maps/TosaPort/scripts.pory"
 TosaPort_OldMan_ShowHeartScale_Movement_0:
-# 479 "data/maps/TosaPort/scripts.pory"
+# 493 "data/maps/TosaPort/scripts.pory"
 	face_left
 	step_end
 
-# 483 "data/maps/TosaPort/scripts.pory"
+# 497 "data/maps/TosaPort/scripts.pory"
 TosaPort_OldMan_ShowHeartScale_Movement_1:
-# 483 "data/maps/TosaPort/scripts.pory"
+# 497 "data/maps/TosaPort/scripts.pory"
 	emote_heart
 	step_end
 
-# 492 "data/maps/TosaPort/scripts.pory"
+# 506 "data/maps/TosaPort/scripts.pory"
 TosaPort_OldMan_ShowHeartScale_Movement_2:
-# 492 "data/maps/TosaPort/scripts.pory"
+# 506 "data/maps/TosaPort/scripts.pory"
 	face_down
 	step_end
 
@@ -1097,21 +1142,46 @@ TosaPort_PassAide_Text_4:
 	.string "Professor waiting!$"
 
 TosaPort_ScrubbingSailor_Text_0:
-# 223 "data/maps/TosaPort/scripts.pory"
+# 224 "data/maps/TosaPort/scripts.pory"
 	.string "Gotta keep this jetty looking ship-\n"
 	.string "shape!$"
 
+TosaPort_ScrubbingSailor_Text_1:
+# 227 "data/maps/TosaPort/scripts.pory"
+	.string "I scrub with sea water, and it dries\n"
+	.string "white. Then I scrub off the salt.$"
+
+TosaPort_ScrubbingSailor_Text_2:
+# 229 "data/maps/TosaPort/scripts.pory"
+	.string "I'm not allowed tap water for the jetty.\n"
+	.string "Luckily, I've got the sea.$"
+
 TosaPort_ShuntingSailor_Text_0:
-# 232 "data/maps/TosaPort/scripts.pory"
+# 239 "data/maps/TosaPort/scripts.pory"
+	.string "There are no water ships today. It's\n"
+	.string "just the fruit from Hoenn.$"
+
+TosaPort_ShuntingSailor_Text_1:
+# 241 "data/maps/TosaPort/scripts.pory"
+	.string "They're rebuilding at Inka City! My\n"
+	.string "Vigoroth gave them its lunch money.$"
+
+TosaPort_ShuntingSailor_Text_2:
+# 243 "data/maps/TosaPort/scripts.pory"
+	.string "Two water ships came in this morning.\n"
+	.string "They're charging by the bucket.$"
+
+TosaPort_ShuntingSailor_Text_3:
+# 245 "data/maps/TosaPort/scripts.pory"
 	.string "It's a good thing I have my Vigoroth\n"
 	.string "with me!$"
 
 TosaPort_VigorothCry_Text_0:
-# 241 "data/maps/TosaPort/scripts.pory"
+# 255 "data/maps/TosaPort/scripts.pory"
 	.string "Vigoroth: Urraw!$"
 
 TosaPort_ChefStall_Text_0:
-# 251 "data/maps/TosaPort/scripts.pory"
+# 265 "data/maps/TosaPort/scripts.pory"
 	.string "Bonjour!\p"
 	.string "I have travelled many miles from my\n"
 	.string "home in Kalos...mais alors I have grown\l"
@@ -1123,201 +1193,201 @@ TosaPort_ChefStall_Text_0:
 	.string "the most fresh, non?$"
 
 TosaPort_ChefStall_Text_1:
-# 263 "data/maps/TosaPort/scripts.pory"
+# 277 "data/maps/TosaPort/scripts.pory"
 	.string "See you again, mon ami!$"
 
 TosaPort_ChefStall_Text_2:
-# 267 "data/maps/TosaPort/scripts.pory"
+# 281 "data/maps/TosaPort/scripts.pory"
 	.string "Good to see you mon ami!\n"
 	.string "What can I get for you?$"
 
 TosaPort_ChefStall_Text_3:
-# 271 "data/maps/TosaPort/scripts.pory"
+# 285 "data/maps/TosaPort/scripts.pory"
 	.string "Always a pleasure, mon ami!$"
 
 TosaPort_ChefStall_GateauHint_Text_0:
-# 281 "data/maps/TosaPort/scripts.pory"
+# 295 "data/maps/TosaPort/scripts.pory"
 	.string "Quoi? Someone from Kalos is missing\n"
 	.string "home? Bien sûr, they only need a taste\l"
 	.string "of my delicious gateau! Bring this to\l"
 	.string "ton ami, mon ami.$"
 
 TosaPort_GBAKid_Text_0:
-# 304 "data/maps/TosaPort/scripts.pory"
+# 318 "data/maps/TosaPort/scripts.pory"
 	.string "Ugh, Dad's making me watch his stall.\n"
 	.string "At least he let me bring my GBA.$"
 
 TosaPort_GBAKid_Text_1:
-# 311 "data/maps/TosaPort/scripts.pory"
+# 325 "data/maps/TosaPort/scripts.pory"
 	.string "I've been helping my Dad sell fruit we\n"
 	.string "import from Hoenn.$"
 
 TosaPort_GBAKid_Text_2:
-# 319 "data/maps/TosaPort/scripts.pory"
+# 333 "data/maps/TosaPort/scripts.pory"
 	.string "You found Dad? Did he give you some\n"
 	.string "batteries?$"
 
 TosaPort_GBAKid_Text_3:
-# 322 "data/maps/TosaPort/scripts.pory"
+# 336 "data/maps/TosaPort/scripts.pory"
 	.string "Huh? Dad said he gave you one. Did you\n"
 	.string "lose it?$"
 
 TosaPort_GBAKid_Text_4:
-# 327 "data/maps/TosaPort/scripts.pory"
+# 341 "data/maps/TosaPort/scripts.pory"
 	.string "{PLAYER} handed over the Cell\n"
 	.string "Battery.$"
 
 TosaPort_GBAKid_Text_5:
-# 328 "data/maps/TosaPort/scripts.pory"
+# 342 "data/maps/TosaPort/scripts.pory"
 	.string "A Cell Battery? I guess that'd work!$"
 
 TosaPort_GBAKid_Text_6:
-# 331 "data/maps/TosaPort/scripts.pory"
+# 345 "data/maps/TosaPort/scripts.pory"
 	.string "Thanks mister. Now that I've got some\n"
 	.string "power again, do you fancy trading\l"
 	.string "Pokémon with me? If you have a\l"
 	.string "Magnemite I can trade you my Corsola.$"
 
 TosaPort_GBAKid_Text_7:
-# 333 "data/maps/TosaPort/scripts.pory"
+# 347 "data/maps/TosaPort/scripts.pory"
 	.string "Thanks miss. Now that I've got some\n"
 	.string "power again, do you fancy trading\l"
 	.string "Pokémon with me? If you have a\l"
 	.string "Magnemite I can trade you my Corsola.$"
 
 TosaPort_GBAKid_Text_8:
-# 340 "data/maps/TosaPort/scripts.pory"
+# 354 "data/maps/TosaPort/scripts.pory"
 	.string "Did you find Dad yet? He said he was\n"
 	.string "only getting a snack. That was ages\l"
 	.string "ago…$"
 
 TosaPort_GBAKid_Text_9:
-# 346 "data/maps/TosaPort/scripts.pory"
+# 360 "data/maps/TosaPort/scripts.pory"
 	.string "…And now the batteries are flat! Dad\n"
 	.string "wandered off for a snack ages ago.$"
 
 TosaPort_GBAKid_Text_10:
-# 347 "data/maps/TosaPort/scripts.pory"
+# 361 "data/maps/TosaPort/scripts.pory"
 	.string "Could you find him and ask him for some\n"
 	.string "batteries?$"
 
 TosaPort_GBAKid_Text_11:
-# 349 "data/maps/TosaPort/scripts.pory"
+# 363 "data/maps/TosaPort/scripts.pory"
 	.string "Ugh, adults are so lame!$"
 
 TosaPort_GBAKid_Text_12:
-# 353 "data/maps/TosaPort/scripts.pory"
+# 367 "data/maps/TosaPort/scripts.pory"
 	.string "Thanks! Dad said he was in the mood for\n"
 	.string "something sweet.$"
 
 TosaPort_StallDad_Text_0:
-# 366 "data/maps/TosaPort/scripts.pory"
+# 380 "data/maps/TosaPort/scripts.pory"
 	.string "Go on, take that battery to my boy. I'll\n"
 	.string "be back… after one more gateau.$"
 
 TosaPort_StallDad_Text_1:
-# 370 "data/maps/TosaPort/scripts.pory"
+# 384 "data/maps/TosaPort/scripts.pory"
 	.string "Huh? My boy sent you? He wants\n"
 	.string "batteries for that game of his?$"
 
 TosaPort_StallDad_Text_2:
-# 371 "data/maps/TosaPort/scripts.pory"
+# 385 "data/maps/TosaPort/scripts.pory"
 	.string "Hmm… All I've got is this. I picked it up\n"
 	.string "at the market this morning. A battery's\l"
 	.string "a battery, right?$"
 
 TosaPort_StallDad_Text_3:
-# 377 "data/maps/TosaPort/scripts.pory"
+# 391 "data/maps/TosaPort/scripts.pory"
 	.string "Tell him I'll be back once I've finished\n"
 	.string "my Old Gateau. Or two.$"
 
 TosaPort_StallDad_Text_4:
-# 384 "data/maps/TosaPort/scripts.pory"
+# 398 "data/maps/TosaPort/scripts.pory"
 	.string "My boy runs that fruit stall better\n"
 	.string "than I do! Shh… don't tell him I said\l"
 	.string "that.$"
 
 TosaPort_StallDad_Text_5:
-# 388 "data/maps/TosaPort/scripts.pory"
+# 402 "data/maps/TosaPort/scripts.pory"
 	.string "Mmm! The Old Gateau at this stall is\n"
 	.string "magnifique. Don't tell anyone you saw me\l"
 	.string "here. I'm meant to be minding our fruit\l"
 	.string "stall.$"
 
 TosaPort_RepelGuy_Text_0:
-# 396 "data/maps/TosaPort/scripts.pory"
+# 410 "data/maps/TosaPort/scripts.pory"
 	.string "I read in “Pokémon Garden” that\n"
 	.string "spraying repel on your flowers can keep\l"
 	.string "bug Pokémon at bay.$"
 
 TosaPort_BreakTrucker_Text_0:
-# 406 "data/maps/TosaPort/scripts.pory"
+# 420 "data/maps/TosaPort/scripts.pory"
 	.string "Buzz off, I'm on my break!$"
 
 TosaPort_LoadingTrucker_Text_0:
-# 414 "data/maps/TosaPort/scripts.pory"
+# 428 "data/maps/TosaPort/scripts.pory"
 	.string "I wish my Pokémon was strong enough to\n"
 	.string "load this truck...$"
 
 TosaPort_OldMan_Text_0:
-# 425 "data/maps/TosaPort/scripts.pory"
+# 439 "data/maps/TosaPort/scripts.pory"
 	.string "Fu-fu-fu...I met my wife at this very\n"
 	.string "spot 10 years ago.$"
 
 TosaPort_OldMan_Text_1:
-# 432 "data/maps/TosaPort/scripts.pory"
+# 446 "data/maps/TosaPort/scripts.pory"
 	.string "Fu-fu-fu… I asked her again, and she\n"
 	.string "said yes again. Some things never\l"
 	.string "change.$"
 
 TosaPort_OldMan_Text_2:
-# 443 "data/maps/TosaPort/scripts.pory"
+# 457 "data/maps/TosaPort/scripts.pory"
 	.string "(Psst… When I was young, Heart Scales\n"
 	.string "used to wash up on the riverbanks of\l"
 	.string "the reserve, just north of here.)$"
 
 TosaPort_OldMan_Text_3:
-# 450 "data/maps/TosaPort/scripts.pory"
+# 464 "data/maps/TosaPort/scripts.pory"
 	.string "(Psst… I proposed to her right here,\n"
 	.string "with a Heart Scale. I lost it years ago.)$"
 
 TosaPort_OldMan_Text_4:
-# 451 "data/maps/TosaPort/scripts.pory"
+# 465 "data/maps/TosaPort/scripts.pory"
 	.string "(I'd love to see one again… Fu-fu…)$"
 
 TosaPort_OldMan_ShowHeartScale_Text_0:
-# 463 "data/maps/TosaPort/scripts.pory"
+# 477 "data/maps/TosaPort/scripts.pory"
 	.string "Wh-what's that? A Heart Scale?! Could\n"
 	.string "I… borrow it? There's something I'd like\l"
 	.string "to do.$"
 
 TosaPort_OldMan_ShowHeartScale_Text_1:
-# 465 "data/maps/TosaPort/scripts.pory"
+# 479 "data/maps/TosaPort/scripts.pory"
 	.string "Fu-fu… I understand. It's a precious\n"
 	.string "thing.$"
 
 TosaPort_OldMan_ShowHeartScale_Text_2:
-# 471 "data/maps/TosaPort/scripts.pory"
+# 485 "data/maps/TosaPort/scripts.pory"
 	.string "Hm? Your Bag looks awfully full, young\n"
 	.string "one. Come back once you've made a little\l"
 	.string "room.$"
 
 TosaPort_OldMan_ShowHeartScale_Text_3:
-# 476 "data/maps/TosaPort/scripts.pory"
+# 490 "data/maps/TosaPort/scripts.pory"
 	.string "{PLAYER} handed over the Heart Scale.$"
 
 TosaPort_OldMan_ShowHeartScale_Text_4:
-# 481 "data/maps/TosaPort/scripts.pory"
+# 495 "data/maps/TosaPort/scripts.pory"
 	.string "Dear… do you remember this? Will you\n"
 	.string "marry me… again?$"
 
 TosaPort_OldMan_ShowHeartScale_Text_5:
-# 485 "data/maps/TosaPort/scripts.pory"
+# 499 "data/maps/TosaPort/scripts.pory"
 	.string "Ha-ha-ha! You old romantic… Of course I\n"
 	.string "will!$"
 
 TosaPort_OldMan_ShowHeartScale_Text_6:
-# 489 "data/maps/TosaPort/scripts.pory"
+# 503 "data/maps/TosaPort/scripts.pory"
 	.string "Thank you, dearie. Please, take this. It\n"
 	.string "was a gift for our Pokémon we received\l"
 	.string "on our wedding day. I hope it brings you\l"
@@ -1325,41 +1395,41 @@ TosaPort_OldMan_ShowHeartScale_Text_6:
 	.string "for us.$"
 
 TosaPort_OldWoman_Text_0:
-# 503 "data/maps/TosaPort/scripts.pory"
+# 517 "data/maps/TosaPort/scripts.pory"
 	.string "Ha-ha-ha… he proposed again! At our\n"
 	.string "age! Life is too short, dearie.$"
 
 TosaPort_OldWoman_Text_1:
-# 507 "data/maps/TosaPort/scripts.pory"
+# 521 "data/maps/TosaPort/scripts.pory"
 	.string "Ha-ha-ha...we were so reckless back\n"
 	.string "then...life is too short...$"
 
 TosaPort_Skitty_Text_0:
-# 517 "data/maps/TosaPort/scripts.pory"
+# 531 "data/maps/TosaPort/scripts.pory"
 	.string "Skitty: Meooow!$"
 
 TosaPort_Fisherman_Text_0:
-# 526 "data/maps/TosaPort/scripts.pory"
+# 540 "data/maps/TosaPort/scripts.pory"
 	.string "I came all this way from Pasira City to\n"
 	.string "fish in the reserve.$"
 
 TosaPort_Tuber_Text_0:
-# 535 "data/maps/TosaPort/scripts.pory"
+# 549 "data/maps/TosaPort/scripts.pory"
 	.string "Awww...\n"
 	.string "I was hoping to swim while visiting\l"
 	.string "Daddy, but the current here is too\l"
 	.string "strong!$"
 
 TosaPort_ColdStorageGuard_Text_0:
-# 546 "data/maps/TosaPort/scripts.pory"
+# 560 "data/maps/TosaPort/scripts.pory"
 	.string "The site's open, pal, but mind your\n"
 	.string "step. The floor in there is solid ice.$"
 
 TosaPort_Martin_Text_0:
-# 555 "data/maps/TosaPort/scripts.pory"
+# 569 "data/maps/TosaPort/scripts.pory"
 	.string "Welcome to Martin's Mart!\n"
 	.string "Trainer Supplies and Sundries.$"
 
 TosaPort_Martin_Text_1:
-# 558 "data/maps/TosaPort/scripts.pory"
+# 572 "data/maps/TosaPort/scripts.pory"
 	.string "Come back soon!$"

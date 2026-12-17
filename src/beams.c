@@ -1,7 +1,7 @@
 // Orchid: narrow beams (the Senoko Power Plant, docs/orchid/power_plant.md).
 // On a beam (MB_BEAM_*) you walk slowly with your arms out. Stand still and after a second you lean, one way and then the other, further each
 // time; a step along the beam, or a press against the lean, steadies you. Two seconds of leaning and you fall in: washed away, and back on the
-// shore at the end you stepped on from. On a windy beam a gust also comes, half a second after you see and hear it, and you press against it.
+// shore at the end you stepped on from. Indoors you land on the floor below instead. On a windy beam a gust also comes, half a second after you see and hear it, and you press against it.
 // The player's movement code (field_player_avatar.c) asks here at each of its steps, so nothing runs while a menu or a script has the controls.
 #include "global.h"
 #include "beams.h"
@@ -9,12 +9,14 @@
 #include "field_camera.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "field_screen_effect.h"
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "gpu_regs.h"
 #include "main.h"
 #include "metatile_behavior.h"
 #include "palette.h"
+#include "power_plant.h"
 #include "random.h"
 #include "script.h"
 #include "sound.h"
@@ -178,6 +180,7 @@ static s32 GetPressAcross(u32 beam, u16 heldKeys)
 #define tSide  data[2]
 #define tDrop  data[3]
 #define tBeam  data[4]
+#define tBelow data[5] // there is a floor down there, not water
 
 static void FallOffBeam(u32 beam, s32 side)
 {
@@ -348,6 +351,7 @@ bool32 Beams_TryWalkOnBeam(enum Direction direction)
 // ---- falling in
 
 #define FALL_FRAMES 22
+#define BELOW_DROP  20 // pixels further, when there is a floor to land on
 
 enum { FALL_START, FALL_DROP, FALL_SPLASH, FALL_FADE_OUT, FALL_TO_SHORE, FALL_WAIT, FALL_FADE_IN };
 
@@ -399,7 +403,8 @@ static void Task_FallOffBeam(u8 taskId)
         StartSpriteAnim(sprite, ANIM_BALANCE_FALL);
         sprite->animPaused = FALSE;
         PlaySE(SE_LEDGE);
-        task->tDrop = (y - player->currentCoords.y) * 16 + (upDown ? 4 : 0);
+        task->tBelow = PowerPlant_SetFloorBelow(x - MAP_OFFSET, y - MAP_OFFSET);
+        task->tDrop = (y - player->currentCoords.y) * 16 + (upDown ? 4 : 0) + (task->tBelow ? BELOW_DROP : 0);
         task->tTimer = 0;
         task->tState++;
         break;
@@ -411,6 +416,12 @@ static void Task_FallOffBeam(u8 taskId)
         if (task->tTimer == FALL_FRAMES)
         {
             player->invisible = TRUE;
+            if (task->tBelow)
+            {
+                DoFallWarp();
+                DestroyTask(taskId);
+                return;
+            }
             PlaySE(SE_M_DIVE);
             StartSplash(x, y);
             task->tTimer = 0;

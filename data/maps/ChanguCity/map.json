@@ -26,6 +26,7 @@
   ],
   "object_events": [
     {
+      "local_id": "LOCALID_CHANGU_COMMUTER",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
       "x": 23,
       "y": 13,
@@ -141,6 +142,114 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PakStory_EventScript_Dragonair",
       "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_CHANGU_PETITION_QUEK",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "x": 20,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChanguCity_EventScript_Quek",
+      "flag": "FLAG_TEMP_PETITION_HIDE_THANKS"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PETITION_CLERK",
+      "x": 22,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChanguCity_EventScript_PetitionClerk",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
+    },
+    {
+      "local_id": "LOCALID_CHANGU_PETITION_WOMAN",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 19,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChanguCity_EventScript_PetitionWoman",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 23,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChanguCity_EventScript_PetitionOldMan",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
+    },
+    {
+      "local_id": "LOCALID_CHANGU_PETITION_RANGER",
+      "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_M",
+      "x": 24,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChanguCity_EventScript_PetitionRanger",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
+    },
+    {
+      "local_id": "LOCALID_CHANGU_PETITION_REP",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 26,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChanguCity_EventScript_PetitionRep",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PETITION_TABLE",
+      "x": 21,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WaterPetition_EventScript_Table",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PETITION_BOARD",
+      "x": 19,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WaterPetition_EventScript_Board",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
     }
   ],
   "warp_events": [
@@ -222,7 +331,143 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromNorth"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromNorth"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromNorth"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromWest"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromWest"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromEast"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "WaterPetition_EventScript_LaunchFromEast"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
@@ -287,6 +532,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "ChanguCity_EventScript_CafeSign"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "WaterPetition_EventScript_Table"
+    },
+    {
+      "type": "sign",
+      "x": 22,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "WaterPetition_EventScript_Table"
     }
   ],
   "region": "REGION_HOENN"

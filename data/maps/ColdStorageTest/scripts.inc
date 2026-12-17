@@ -587,7 +587,7 @@ ColdStorageTest_EventScript_BossTrigger_Text_1:
 
 ColdStorageTest_EventScript_BossTrigger_Text_2:
 # 247 "data/maps/ColdStorageTest/scripts.pory"
-	.string "Archie: …Two children. How tiresome.\p"
+	.string "Matt: …Two children. How tiresome.\p"
 	.string "This cargo leaves on tonight's tide.\n"
 	.string "Stand aside, or be put on ice with it.$"
 
@@ -598,7 +598,7 @@ ColdStorageTest_EventScript_BossTrigger_Text_3:
 
 ColdStorageTest_EventScript_WonMultiBattle_Text_0:
 # 275 "data/maps/ColdStorageTest/scripts.pory"
-	.string "Archie: …Hmph. A cold reception indeed.\p"
+	.string "Matt: …Hmph. A cold reception indeed.\p"
 	.string "Keep the cargo, children. There are\n"
 	.string "other ports.$"
 
@@ -621,7 +621,7 @@ ColdStorageTest_EventScript_Haru_Text_1:
 
 ColdStorageTest_EventScript_Leader_Text_0:
 # 310 "data/maps/ColdStorageTest/scripts.pory"
-	.string "Archie: …$"
+	.string "Matt: …$"
 
 ColdStorageTest_EventScript_Admin_Text_0:
 # 315 "data/maps/ColdStorageTest/scripts.pory"

@@ -28,7 +28,7 @@ FourIsland_EventScript_LoreleiByPond::
 # 15 "data/maps/FourIsland/scripts.pory"
 	lockall
 # 16 "data/maps/FourIsland/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 # 17 "data/maps/FourIsland/scripts.pory"
 	waitmovement 0
 # 18 "data/maps/FourIsland/scripts.pory"

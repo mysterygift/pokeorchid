@@ -163,11 +163,25 @@ script JuranCity_EventScript_Downtown5 {
 }
 
 script JuranCity_EventScript_Downtown6 {
-    msgbox(format("Our lift only stops at the odd floors. I live on the fourth, so I'm really good at stairs!"), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("Our lift only stops at the odd floors. I live on the fourth, so I'm really good at stairs!"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("I carry our water up four floors. I've got bigger arms than my dad!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("The water only gets as far as the second floor. We live on the fourth!"), MSGBOX_NPC)
+    }
 }
 
 script JuranCity_EventScript_Downtown7 {
-    msgbox(format("I hang my washing out at seven. By eight I know the whole block's business."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The hotel's steps are spotless. Mine are too, now. Come and look!"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("It'll cost a fortune to rebuild, and for once nobody here minds paying."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("The hotel still washes its steps every day. It buys from Marlin Co."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I hang my washing out at seven. By eight I know the whole block's business."), MSGBOX_NPC)
+    }
 }
 
 script JuranCity_EventScript_Downtown8 {

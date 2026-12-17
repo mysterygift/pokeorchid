@@ -8,9 +8,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..
 D = json.load(open(HERE + "/outside.json")); L = D["left"]
 GATES = [("South gate", "GATE_SOUTH"), ("Headland gate", "GATE_HEADLAND"), ("Hall road", "GATE_HALL_ROAD"), ("Yard gate", "GATE_YARD"), ("Station door", "GATE_STATION"), ("Hall door", "GATE_HALL")]
 TURB = [("T1", "TURBINE_FORECOURT"), ("T2", "TURBINE_BASIN"), ("T3", "TURBINE_WEST"), ("T4", "TURBINE_SEA"), ("T5", "TURBINE_EAST")]
-DOORS = [P.STATION_W, P.STATION_E]                           # the cell in front of each
+DOORS = [(P.STATION_W, "GATE_STATION"), (P.STATION_E, "GATE_STATION"), ((69 - L, 15), "GATE_HALL")]      # the cell in front of each, and whose power opens it
 
-owner = {}
+owner = {(69, 13): "GATE_HALL", (69, 14): "GATE_HALL"}        # the Hall's door lights up
 for n, c in GATES:
     mw, cells, panels = P.GATES[n]
     for x, y in panels: owner[x + L, y] = owner[x + L, y - 1] = c
@@ -29,7 +29,7 @@ out += "static const struct { u8 megawatts; } sTurbines[TURBINES] =\n{\n" + "".j
 out += "static const u8 sGateMegawatts[GATES] =\n{\n" + "".join("    [%s] = %d,\n" % (c, P.GATES[n][0]) for n, c in GATES) + "};\n\n"
 out += "// where you stand in front of each, and look\nstatic const struct PlantBoard sBoards[] =\n{\n" + "".join("    {%d, %d, %s},\n" % b for b in boards) + "};\n\n"
 out += "static const struct PlantBoard sTurbineFeet[] =\n{\n" + "".join("    {%d, %d, %s},\n" % f for f in feet) + "};\n\n"
-out += "static const struct { u8 x, y; } sStationDoors[] = {" + ", ".join("{%d, %d}" % (x + L, y - 1) for x, y in DOORS) + "};\n\n"
+out += "static const struct { u8 x, y, gate; } sDoors[] = {" + ", ".join("{%d, %d, %s}" % (x + L, y - 1, g) for (x, y), g in DOORS) + "};\n\n"
 cell = lambda v: "0x%03X%s" % (v & 1023, " | MAPGRID_COLLISION_MASK" if v >> 10 & 3 else "")
 bang = [(x, y, v, owner.get((x, y), "SCENERY")) for x, y, v in D["changes"]["bang"]]
 out += "// every cell that looks different without power, and whose power it is\nstatic const struct PlantCell sWithoutPower[] =\n{\n" + "".join("    {%d, %d, %s, %s},\n" % (x, y, cell(v), g) for x, y, v, g in bang) + "};\n\n"

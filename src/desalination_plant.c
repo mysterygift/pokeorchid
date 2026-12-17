@@ -14,6 +14,7 @@
 #include "sprite.h"
 #include "task.h"
 #include "tilesets.h"
+#include "constants/power_plant.h"
 #include "constants/desalination_plant.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
@@ -43,7 +44,7 @@ bool32 InkaCity_IsDark(void)
 {
     if (FlagGet(FLAG_INKA_CITY_LIGHTS_BACK))
         return FALSE;
-    return FlagGet(FLAG_POWER_PLANT_SAVED) || VarGet(VAR_POWER_PLANT_STORY) >= POWER_PLANT_STORY_BANG;
+    return FlagGet(FLAG_POWER_PLANT_SAVED) || VarGet(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG;
 }
 
 void InkaCity_CheckDark(struct ScriptContext *ctx)

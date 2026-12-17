@@ -7,7 +7,7 @@
 A map draws its neighbour with its own tileset, so whatever is seen across a join has the same block numbers and tile slots in both sets: Inka City's last
 columns are kept from gTileset_TosaPort, and the road and pipes between the coast and the plant are packed first, for both.
 
-usage: .venv/bin/python -B dev_scripts/desalination_plant/install.py [--dry] [--out FOLDER]   (don't run it again after editing the maps in Porymap)"""
+usage: .venv/bin/python -B dev_scripts/desalination_plant/install.py [--dry] [--out FOLDER] [--force]   (don't run it again after editing the maps in Porymap)"""
 import copy
 import json
 import os
@@ -16,6 +16,7 @@ import sys
 
 import pack                                                        # first: it teaches kit.Room to remember its blocks
 import art
+import art_game
 import coast
 import crater
 import exterior as ex
@@ -77,8 +78,11 @@ def town(tp):
 
 
 def main():
+    if not {"--dry", "--out", "--force"} & set(sys.argv):
+        sys.exit("Stopped: the drums and sacks were redrawn in place on 17 December 2026, and this would draw the old ones back. docs/orchid/desalination_plant.md says what "
+                 "to bring up to date first. --dry and --out FOLDER are safe, and --force goes ahead anyway.")
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else kit.ROOT
-    road, before, after = coast.coast(people=False), ex.intact(people=False), ex.ruin(people=False)
+    road, before, after = coast.coast(art_game, False), ex.intact(art_game, False), ex.ruin(art_game, False)
     kept = {n: kit.pair("tosa_port").meta(n) for n in INKA_IDS}
     tiles, metas = town(kit.tsio.Tileset("secondary/tosa_port"))
     base = pack.Pack({6: pal(AP, 6), 12: pal(AP, 12)})

@@ -13,7 +13,15 @@ script MoongroveCity_EventScript_GymSign {
 }
 
 script MoongroveCity_EventScript_Npc1 {
-    msgbox(format("Tork, our Gym Leader, was out on the mudflats before dawn again.\pHe swears the big catfish only bite when the tide turns."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The tap's running! I'd forgotten that water doesn't taste of mud."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("I put the small ones back now. If the Reserve's worth saving, so is this."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("I've been up to my knees in water all day, and I can't drink a drop of it."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Tork, our Gym Leader, was out on the mudflats before dawn again.\pHe swears the big catfish only bite when the tide turns."), MSGBOX_NPC)
+    }
 }
 
 script MoongroveCity_EventScript_Npc2 {

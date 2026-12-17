@@ -13,7 +13,15 @@ script WavebreakTown_EventScript_TownSign {
 }
 
 script WavebreakTown_EventScript_Npc1 {
-    msgbox(format("Wavebreak was Tosa's first port, you know. Then Tosa Port opened and the ships stopped coming."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("It rained all week here. We were never short, you know."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("Somebody came here about the rally! They were lost, but they had some tea."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("Nobody came here with a petition, but then nobody ever does."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Wavebreak was Tosa's first port, you know. Then Tosa Port opened and the ships stopped coming."), MSGBOX_NPC)
+    }
 }
 
 script WavebreakTown_EventScript_Npc2 {
@@ -21,7 +29,13 @@ script WavebreakTown_EventScript_Npc2 {
 }
 
 script WavebreakTown_EventScript_Npc3 {
-    msgbox(format("My husband worked the docks here for forty years. Now the only thing that washes in is seaweed."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("My husband worked the docks here for forty years. Now the only thing that washes in is seaweed."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("A man from Changu tried to buy my rain barrel. He'd never seen one before."), MSGBOX_NPC)
+    } else {
+        msgbox(format("We've a full rain barrel and nobody to share it with. It's quite a feeling."), MSGBOX_NPC)
+    }
 }
 
 script WavebreakTown_EventScript_Npc4 {

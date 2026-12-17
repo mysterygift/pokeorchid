@@ -1,0 +1,238 @@
+#include "global.h"
+#include "event_data.h"
+#include "fieldmap.h"
+#include "overworld.h"
+#include "water_plant.h"
+#include "constants/power_plant.h"
+#include "constants/desalination_plant.h"
+#include "constants/flags.h"
+#include "constants/map_event_ids.h"
+#include "constants/map_types.h"
+#include "constants/maps.h"
+#include "constants/region_map_sections.h"
+#include "constants/vars.h"
+#include "constants/water_plant.h"
+
+// The story after the Desalination Plant: docs/orchid/water_plant.md, and water_plant_build.md for what's built.
+// The towns' lines are in their own scripts, and go by VAR_WATER_PLANT_STATE
+
+// Phases W6 and W7 put their flags here. Until then nothing sets them, and the story waits at WATER_PLANT_WARM_RIVER
+#define FLAG_WATER_PLANT_COURTNEY  0 // W6: FLAG_KANTU_COURTNEY_DEFEATED
+#define FLAG_WATER_PLANT_MATT      0 // W7: FLAG_MATT_SHIP_DEFEATED
+
+// Stages 2 to 4 count these, in any order
+static const u16 sMilestones[] =
+{
+    FLAG_BADGE06_GET,
+    FLAG_CHANGU_TOWER_MATT_DEFEATED,
+    FLAG_BADGE07_GET,
+};
+
+static const mapsec_u16_t sTowns[] =
+{
+    MAPSEC_OLDALE_TOWN, // Telok Town
+    MAPSEC_TOSA_PORT,
+    MAPSEC_MOONGROVE_CITY,
+    MAPSEC_TIMAH_CITY,
+    MAPSEC_FABER_TOWN,
+    MAPSEC_PINESTAMP_TOWN,
+    MAPSEC_CHANGU_CITY,
+    MAPSEC_BURA_CITY,
+    MAPSEC_JURAN_CITY,
+    MAPSEC_CORRAL_CITY,
+    MAPSEC_SENOKO_CITY,
+    MAPSEC_WAVEBREAK_TOWN,
+    MAPSEC_CHALLENGER_GATE,
+    MAPSEC_PKMN_LEAGUE, // Victory Village
+    MAPSEC_INKA_CITY,
+};
+
+// Where the petition's tables are, and who comes out to theirs. `indoors` is where that person is the rest of the time
+static const struct
+{
+    u16 town;
+    u16 indoors;
+    u16 badge; // they only come out once this is set
+    u8 x, y;   // the table's middle square. It's three wide
+} sPetitionTowns[] =
+{
+    {MAP_CHANGU_CITY, MAP_UNDEFINED, 0, 21, 13},
+    {MAP_FABER_TOWN, MAP_FABER_TOWN_GYM, FLAG_BADGE02_GET, 24, 9}, // Meru
+    {MAP_PINESTAMP_TOWN, MAP_UNDEFINED, 0, 13, 30},
+    {MAP_OLDALE_TOWN, MAP_TELOK_TOWN_PALM_LABS, FLAG_DESALINATION_PLANT_DESTROYED, 29, 8}, // Telok Town, and Palm
+    {MAP_TIMAH_CITY, MAP_TIMAH_CITY_GYM, FLAG_BADGE01_GET, 16, 32}, // Hana
+};
+
+static bool32 IsTown(void)
+{
+    if (gMapHeader.mapType != MAP_TYPE_TOWN && gMapHeader.mapType != MAP_TYPE_CITY)
+        return FALSE;
+    for (u32 i = 0; i < ARRAY_COUNT(sTowns); i++)
+    {
+        if (gMapHeader.regionMapSectionId == sTowns[i])
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 CanStageBegin(u32 stage)
+{
+    u32 i, count = 0;
+
+    switch (stage)
+    {
+    case WATER_PLANT_PETITION:
+    case WATER_PLANT_WARM_RIVER: // just the next town
+        return TRUE;
+    case WATER_PLANT_APPROVED:
+        // Somebody with a milestone behind them already would miss the petition, as the next town would count the vote
+        if (!FlagGet(FLAG_WATER_PETITION_LAUNCHED) && VarGet(VAR_WATER_PETITION) == WATER_PETITION_NOT_SIGNED)
+            return FALSE;
+        // fallthrough
+    case WATER_PLANT_DIGGING:
+    case WATER_PLANT_BUILDING:
+        for (i = 0; i < ARRAY_COUNT(sMilestones); i++)
+            count += FlagGet(sMilestones[i]) ? 1 : 0;
+        return count >= stage - WATER_PLANT_PETITION;
+    case WATER_PLANT_COURTNEY_BEATEN:
+        return FlagGet(FLAG_WATER_PLANT_COURTNEY);
+    case WATER_PLANT_OPEN:
+        return FlagGet(FLAG_WATER_PLANT_MATT);
+    default:
+        return FALSE;
+    }
+}
+
+// Before every map's ON_TRANSITION, so the town's own scripts already see the new stage. One stage at most each time the player enters a town,
+// so a save that has everything behind it still sees them all. Houses, Gyms and gatehouses don't count as leaving: only another place outdoors
+static void MoveStage(void)
+{
+    u32 place = gMapHeader.regionMapSectionId + 1, stage;
+
+    if (!FlagGet(FLAG_DESALINATION_PLANT_DESTROYED))
+        return;
+    if (!IsTown())
+    {
+        if (IsMapTypeOutdoors(gMapHeader.mapType) && VarGet(VAR_WATER_PLANT_TOWN) != place)
+            VarSet(VAR_WATER_PLANT_TOWN, 0);
+        return;
+    }
+    if (VarGet(VAR_WATER_PLANT_TOWN) == place)
+        return;
+    VarSet(VAR_WATER_PLANT_TOWN, place);
+    stage = VarGet(VAR_WATER_PLANT_STATE) + 1;
+    if (CanStageBegin(stage))
+        VarSet(VAR_WATER_PLANT_STATE, stage);
+}
+
+// VAR_RESULT = WATER_PETITION_PASSED or _REFUSED. Only means anything from WATER_PLANT_APPROVED on
+void WaterPetition_GetResult(void)
+{
+    if (WATER_PETITION_CAN_STOP_PLANT && VarGet(VAR_WATER_PETITION) == WATER_PETITION_AGAINST)
+        gSpecialVar_Result = WATER_PETITION_REFUSED;
+    else
+        gSpecialVar_Result = WATER_PETITION_PASSED;
+}
+
+// VAR_RESULT = which of sPetitionTowns this is
+void WaterPetition_GetTown(void)
+{
+    u32 i, map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+
+    for (i = 0; i < ARRAY_COUNT(sPetitionTowns); i++)
+    {
+        if (map == sPetitionTowns[i].town)
+            break;
+    }
+    gSpecialVar_Result = i;
+}
+
+static void SetHidden(u32 flag, bool32 hidden)
+{
+    if (hidden)
+        FlagSet(flag);
+    else
+        FlagClear(flag);
+}
+
+// The petition's people are on their maps all the time, behind temporary flags
+static void PlacePetition(void)
+{
+    u32 i, map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8), stage = VarGet(VAR_WATER_PLANT_STATE);
+
+    for (i = 0; i < ARRAY_COUNT(sPetitionTowns); i++)
+    {
+        bool32 isOut = stage == WATER_PLANT_PETITION && FlagGet(sPetitionTowns[i].badge);
+
+        if (map == sPetitionTowns[i].indoors)
+        {
+            SetHidden(FLAG_TEMP_PETITION_HIDE_NOTABLE, isOut);
+            return;
+        }
+        if (map == sPetitionTowns[i].town)
+        {
+            SetHidden(FLAG_TEMP_PETITION_HIDE_NOTABLE, !isOut);
+            SetHidden(FLAG_TEMP_PETITION_HIDE_CROWD, stage != WATER_PLANT_PETITION);
+            SetHidden(FLAG_TEMP_PETITION_HIDE_CLERK, stage != WATER_PLANT_PETITION && stage != WATER_PLANT_APPROVED);
+            SetHidden(FLAG_TEMP_PETITION_HIDE_THANKS, stage < WATER_PLANT_PETITION || stage > WATER_PLANT_BUILDING);
+            if (map == MAP_CHANGU_CITY) // the launch's triggers
+                VarSet(VAR_TEMP_E, stage == WATER_PLANT_PETITION && !FlagGet(FLAG_WATER_PETITION_LAUNCHED));
+            // These two usually wander about where the table goes
+            if (map == MAP_CHANGU_CITY && stage == WATER_PLANT_PETITION)
+                SetObjEventTemplateCoords(LOCALID_CHANGU_COMMUTER, 22, 18);
+            if (map == MAP_TIMAH_CITY && stage == WATER_PLANT_PETITION)
+                SetObjEventTemplateCoords(LOCALID_TIMAH_PICNICKER, 10, 32);
+            return;
+        }
+    }
+}
+
+// From RunOnLoadMapScript, on every map. The table's sprite only blocks its own square, so the ground blocks the other two
+void WaterPlant_OnLoadMap(void)
+{
+    u32 i, map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+
+    if (VarGet(VAR_WATER_PLANT_STATE) != WATER_PLANT_PETITION)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sPetitionTowns); i++)
+    {
+        if (map == sPetitionTowns[i].town)
+        {
+            MapGridSetMetatileImpassabilityAt(sPetitionTowns[i].x - 1 + MAP_OFFSET, sPetitionTowns[i].y + MAP_OFFSET, TRUE);
+            MapGridSetMetatileImpassabilityAt(sPetitionTowns[i].x + 1 + MAP_OFFSET, sPetitionTowns[i].y + MAP_OFFSET, TRUE);
+        }
+    }
+}
+
+// From RunOnTransitionMapScript, on every map
+void WaterPlant_OnEnterMap(void)
+{
+    MoveStage();
+    PlacePetition();
+}
+
+// The debug menu. The two plants go along with it, or Inka City would be out of step: standing for WATER_PLANT_NONE, over and done with for the rest.
+// The player counts as having just entered the town they're in, so the stage stays put until they leave and come back, or reach another
+void WaterPlant_DebugSetStage(u32 stage)
+{
+    bool32 destroyed = stage != WATER_PLANT_NONE;
+
+    if (destroyed != FlagGet(FLAG_DESALINATION_PLANT_DESTROYED))
+    {
+        if (destroyed)
+        {
+            FlagSet(FLAG_POWER_PLANT_SAVED);
+            VarSet(VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED);
+            FlagSet(FLAG_DESALINATION_PLANT_DESTROYED);
+        }
+        else
+        {
+            FlagClear(FLAG_DESALINATION_PLANT_DESTROYED);
+        }
+        VarSet(VAR_DESALINATION_STORY, destroyed ? DESALINATION_OVER : DESALINATION_NOT_THERE);
+        VarSet(VAR_DESALINATION_VALVES, 0);
+        FlagClear(FLAG_INKA_CITY_LIGHTS_BACK);
+    }
+    VarSet(VAR_WATER_PLANT_STATE, stage);
+    VarSet(VAR_WATER_PLANT_TOWN, destroyed && IsTown() ? gMapHeader.regionMapSectionId + 1 : 0);
+}

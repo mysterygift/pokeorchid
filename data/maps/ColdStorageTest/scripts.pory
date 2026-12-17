@@ -244,7 +244,7 @@ script ColdStorageTest_EventScript_BossTrigger {
     applymovement(LOCALID_COLD_STORAGE_HARU, moves(delay_16 * 2, face_up))
     waitmovement(0)
     msgbox(format("Shelly: Boss, another brat got past the gate."))
-    msgbox(format("Archie: …Two children. How tiresome.\pThis cargo leaves on tonight's tide. Stand aside, or be put on ice with it."))
+    msgbox(format("Matt: …Two children. How tiresome.\pThis cargo leaves on tonight's tide. Stand aside, or be put on ice with it."))
     msgbox(format("Haru: Two of them, two of us. Battle with me, {PLAYER}!"))
     closemessage
     goto(ColdStorageTest_EventScript_ChoosePartyForMultiBattle)
@@ -272,7 +272,7 @@ ColdStorageTest_EventScript_DoMultiBattle::
 `
 
 script ColdStorageTest_EventScript_WonMultiBattle {
-    msgbox(format("Archie: …Hmph. A cold reception indeed.\pKeep the cargo, children. There are other ports."))
+    msgbox(format("Matt: …Hmph. A cold reception indeed.\pKeep the cargo, children. There are other ports."))
     closemessage
     fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_COLD_STORAGE_LEADER)
@@ -307,7 +307,7 @@ script ColdStorageTest_EventScript_Haru {
 }
 
 script ColdStorageTest_EventScript_Leader {
-    msgbox(format("Archie: …"), MSGBOX_NPC)
+    msgbox(format("Matt: …"), MSGBOX_NPC)
     end
 }
 

@@ -164,8 +164,8 @@ script(local) ChanguAirport_EventScript_FindLabel {
     return
 }
 
-// Guy stopping you from getting into the cargo door: a Team Torrent lookout. He hides on FLAG_CHANGU_TOWER_ARCHIE_DEFEATED,
-// once Archie is beaten at the top of the control tower.
+// Guy stopping you from getting into the cargo door: a Team Torrent lookout. He hides on FLAG_CHANGU_TOWER_MATT_DEFEATED,
+// once Matt is beaten at the top of the control tower.
 script ChanguAirport_SuspiciousWorker {
     msgbox(format("Sorry, uhhh, you can't go in there. Authorised personnel only. Can't you read the sign?"), MSGBOX_NPC)
 }

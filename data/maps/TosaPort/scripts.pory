@@ -220,8 +220,14 @@ script TosaPort_PassAide {
 script TosaPort_ScrubbingSailor {
 	lock
 	faceplayer
-	msgbox("Gotta keep this jetty looking ship-\n"
-	"shape!")
+	if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+		msgbox("Gotta keep this jetty looking ship-\n"
+		"shape!")
+	} elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+		msgbox(format("I scrub with sea water, and it dries white. Then I scrub off the salt."))
+	} else {
+		msgbox(format("I'm not allowed tap water for the jetty. Luckily, I've got the sea."))
+	}
 	release
 	end
 }
@@ -229,8 +235,16 @@ script TosaPort_ScrubbingSailor {
 script TosaPort_ShuntingSailor {
 	lock
 	faceplayer
-	msgbox("It's a good thing I have my Vigoroth\n"
-	"with me!")
+	if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+		msgbox(format("There are no water ships today. It's just the fruit from Hoenn."))
+	} elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+		msgbox(format("They're rebuilding at Inka City! My Vigoroth gave them its lunch money."))
+	} elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+		msgbox(format("Two water ships came in this morning. They're charging by the bucket."))
+	} else {
+		msgbox("It's a good thing I have my Vigoroth\n"
+		"with me!")
+	}
 	release
 	end
 }

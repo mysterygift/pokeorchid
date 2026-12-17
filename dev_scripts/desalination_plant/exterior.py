@@ -163,7 +163,7 @@ def pipeline(m, a, pts, foot=3, only=None):
             if here == kit.meta(AP, edge).tobytes():
                 m.block(*p, plain)                                    # over a kerb or a shoreline there's no layer left for it, so that stops either side
         k = "h" if s <= {"e", "w"} else "v" if s <= {"n", "s"} else "".join(sorted(s))
-        if k in "hv" and i % foot == 1 and a is art_depth:
+        if k in "hv" and i % foot == 1 and a is not art:
             k += "f"
         put(m, a.pipe(k), p[0] * 16, p[1] * 16, ("pipe", k), solid=["#"])
 
@@ -270,8 +270,8 @@ def ruin(a=art_depth, people=True):
         put(m, a.rubble(k), x * 16, y * 16, ("rubble", k), solid=["#" * n] * n)
     front.garden(m, after=True)
     for s_ in "lr":
-        front.stump(m, s_, a is art_depth)
-    old = intact(people=False)                                       # from the gate down nothing has changed: the coast road shows these rows from the first map
+        front.stump(m, s_, a is not art, getattr(a, "wall", None))
+    old = intact(a, people=False)                                       # from the gate down nothing has changed: the coast road shows these rows from the first map
     m.im.paste(old.im.crop((0, 35 * 16, W * 16, H * 16)), (0, 35 * 16))
     m.solid[35:] = [list(r) for r in old.solid[35:]]
     m.__dict__.setdefault("base", {}).update({k: v for k, v in getattr(old, "base", {}).items() if k[1] >= 35})

@@ -1,1 +1,11 @@
 mapscripts SenokoCity_Station_MapScripts {}
+
+// what they say while the Power Plant is dark, and then their work as usual
+script SenokoCity_Station_EventScript_Receptionist {
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        lock
+        faceplayer
+        msgbox(format("The trains are on the spare line. Expect a wait, and hold on to something."))
+    }
+    goto(TosaRail_EventScript_Receptionist)
+}

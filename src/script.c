@@ -7,6 +7,7 @@
 #include "task.h"
 #include "trainer_see.h"
 #include "util.h"
+#include "water_plant.h"
 #include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/map_scripts.h"
@@ -429,11 +430,13 @@ const u8 *MapHeaderCheckScriptTable(u8 tag)
 
 void RunOnLoadMapScript(void)
 {
+    WaterPlant_OnLoadMap();
     MapHeaderRunScriptType(MAP_SCRIPT_ON_LOAD);
 }
 
 void RunOnTransitionMapScript(void)
 {
+    WaterPlant_OnEnterMap();
     MapHeaderRunScriptType(MAP_SCRIPT_ON_TRANSITION);
 }
 

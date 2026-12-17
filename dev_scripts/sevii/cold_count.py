@@ -110,7 +110,8 @@ def gauge():
 def main():
     s = K.Set('sootopolis_gym', 'cold_count'); V = dict(snow=0x211, wall=0x209, cap=0x226, l=0x25D, r=0x25E, tl=0x225, tr=0x227, bl=0x21D, br=0x21E, lip=0x219, step=0x20F, outl=0x235, outr=0x237, orb=0x217, plate=0x21F)
     snow_pic = s.img(V['snow']); orb, plate = s.img(V['orb'], (1,)), s.img(V['plate'], (1,))
-    s.keep(set(V.values())); s.palette(10, PAL10); s.palette(11, PAL11); walk, solid = 0x3000, 0x400
+    s.keep(set(V.values())); s.attrs[V['step'] - 512] = 0               # in Sootopolis the steps slide you back down
+    s.palette(10, PAL10); s.palette(11, PAL11); walk, solid = 0x3000, 0x400
     rows = [list(r) for r in TOP] + [None, None] + [list(r) for r in Z.ROOM[1:]]; w, h = W * 16, len(rows) * 16
     cells = {(x + 1, y): c for y, r in enumerate(rows) if r for x, c in enumerate(r)}
     for c in ((5, 3), (15, 3)): cells[c] = 'L'                         # Lorelei's own two, always lit

@@ -22,9 +22,10 @@ LOCATIONS
 * Pokétopia – resort island off the coast accessible via train. Resort is home to the night safari, a marina where players can travel to a number of small islands. Gym leader is Marina – a woman who's mastered the seas.
 * Juran City – A popular shopping city where players can travel to Pokétopia via a dedicated train line. The city is home to a number of luxury hotels, and casinos. Here the player uncovers an underground ring of criminals fixing gambling odds and strongarming local small businessses while bigger chains can pay their dues.
 * Changu City – The region's international airport is here, bringing in businesspeople from around the world to synergise, innovate and above all make a profit. The gym leader, Larry recently moved here from the Paldea region after being sent over as an expat by Paldea's Champion Geeta to build relationships with Tosa's Pokémon League.
+* Industrial Park – south of Route 308, next to Changu City. Team Torrent's shipping company, Marlin Co., is the front here (Unit 2). Its big water ship, anchored off Wavebreak Town, is where the player last meets Matt in Tosa.
 * Faber Town – A town nestled in the cliffs of the Tosa region accessible via cable car or a trecherous climb up the cliff. The leader of the town is Meru, a fierce fighter who trains against Rock Pokémon in the mountains solo.
 * Moongrove City – Nestled in the mangroves, gym leader Tork enjoys hunting for catfish.
-* Inka City – Gym leader Frea heads up a cold food distribution centre here. Inka City is the domestic logistics hub of the city, and Frea makes sure all the imported food from Hoenn and Johto gets on the plates of the Tosa people. Team Torrent's hidden base is here, with a shipping company as the front (Marlin Co.)
+* Inka City – Gym leader Frea heads up a cold food distribution centre here. Inka City is the domestic logistics hub of the city, and Frea makes sure all the imported food from Hoenn and Johto gets on the plates of the Tosa people.
 * Bura City – Maria. Cat lady who frequently travels to Juran City for a weekend of gambling. Loves to put her Pokémon in costumes. Great foodhall here.
 * Senoko City – Mo, runs the national power grid. He looks after the wind farms that dot around this town.
 * Tosa Port – where our player first arrives. Mainly a domestic port, there is also a cold storage warehouse here.

@@ -1,6 +1,6 @@
 # The Desalination Plant
 
-**Built 17 December 2026**, all but the joining to the Power Plant half (phase 8); see "Build status" at the end. It covers the second half of Team Torrent's double attack after the fifth Badge: the road east of Inka City, the plant, the water puzzle, the battle beside Haru against Matt and Courtney, and the explosion.
+**Built 17 December 2026**, and joined to the Power Plant half; see "Build status" at the end. It covers the second half of Team Torrent's double attack after the fifth Badge: the road east of Inka City, the plant, the water puzzle, the battle beside Haru against Matt and Courtney, and the explosion.
 The first half (Senoko City, the Power Plant and Shelly) has a plan of its own. This half starts when that one sets `FLAG_POWER_PLANT_SAVED` and every town but Inka City has its lights back. **Everything inside Inka City belongs to this half.**
 
 Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. They are painted from the real tilesets by the scripts beside them and change nothing in the game.
@@ -22,10 +22,12 @@ Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. The
 - **The boiler hall is to feel more climactic.** Redesigned the same day.
 - **Courtney is version B**, with the badge and the cape. (17 December)
 - **The twist stays:** the player saves Boiler 1, and Boiler 2 goes up. (17 December)
-- **The ruin is permanent, and it starts the next part of the story.** See "What it leads to". (17 December)
+- **The plant is a crater until Courtney is beaten on Kantu Peak. Then it's rebuilt on the same site,** by public support and in spite of the cost, so that the Reserve is left alone. (17 December. This replaces "a ruin for good".) See "The rebuilt plant".
+- **The new plant works by reverse osmosis.** It doesn't burn fuel to heat water. (17 December)
+- **The loss starts the next part of the story.** See "What it leads to". (17 December)
 - **Courtney returns later in the game.** (17 December)
 - **Build it.** The owner gave the go-ahead on 17 December.
-- **Battles say "Team Torrent" or "Torrent Admin",** everywhere in the game. Archie and Matt count as Admins. (17 December)
+- **Battles say "Team Torrent" or "Torrent Admin",** everywhere in the game. Matt counts as an Admin. (17 December)
 - **The road is Route 315,** the next number after Tosa's highest. (17 December)
 
 Everything else below is a suggestion.
@@ -120,7 +122,7 @@ Haru is at the gate. He was passing and saw the staff being marched inside.
 
 The player and Haru fight Matt and Courtney. After it:
 
-> Matt: Hm. Good. Archie will want to hear about you. I'll tell him some of it.
+> Matt: Hm. Good. I'll remember you, and I don't say that to many people.
 
 Matt walks out through the outfall.
 
@@ -158,9 +160,9 @@ The player solves the puzzle, and it works. Three things keep it honest:
 | Already in the game | How this fits |
 |---|---|
 | Matt in Tiksi: "I let you get on with it", "Whoever keeps it keeps the harbour" | Here too he lets the player do the work, and walks out through a tunnel they drained |
-| Matt only wants to own the sea; Archie wanted to save it | Without the plant Tosa has to buy its water, and water comes by ship. Marlin Co., at the Industrial Park by Changu, has the ships. Matt will tell Archie "some of it" |
-| Archie in the control tower, after Badge 6 | He comes later, and nothing here needs him |
-| Shelly turns her back on Torrent in the Juran casino | A whole plant blown up behind Archie's back is a good reason. One line there could mention it |
+| Matt only wants to own the sea; Archie wanted to save it | Without the plant Tosa has to buy its water, and water comes by ship. Marlin Co., at the Industrial Park by Changu, has the ships. |
+| Matt in the control tower, after Badge 6 | It comes later, and Matt's lines there remember this battle |
+| Shelly turns her back on Torrent in the Juran casino | A whole plant blown up is a good reason. One line there could mention it |
 | Haru, later the Champion | His first real defeat. He has an Xatu here, and not in his Champion team |
 
 ### Afterwards in Inka City
@@ -171,13 +173,14 @@ The lines are in the table above: the lights are on, but the taps only run for t
 
 ### What it leads to
 
-The owner's outline, 17 December. It has a plan of its own, written in another session:
+The owner's outline, 17 December. Its plan is `water_plant.md`, in another session:
 
-- **Officials go round Changu and the small towns** asking people to approve digging for aquifers in the **North Tosa Reserve**.
-- They propose **a new water plant near Kantu Falls**.
+- **Officials go round Changu and the small towns** asking people to approve digging for aquifers in the **North Tosa Reserve**. The wells and the first surveys there stay in the story.
+- They propose **a new water plant near Kantu Falls**. Work starts, but **it never opens**.
 - **It divides the locals,** who are living under the water limits.
-- **The site is under construction until just before the player beats the Elite Four.**
-- **Courtney comes back there.** The player has to fight her off in the cave at the top of **Kantu Peak**, before the last encounter with Matt in Tosa.
+- **Courtney comes back there.** The player has to fight her off in the cave at the top of **Kantu Peak**.
+- **Beating her comes with a rally of public support** for rebuilding on the old site by Inka City, whatever it costs, to protect the Reserve. People all over Tosa take up conservation.
+- **The wells are filled in** once Courtney is beaten and this plant is open again.
 
 What this half leaves for it: `FLAG_DESALINATION_PLANT_DESTROYED` set, Courtney's sprites and Trainer pictures, and Courtney and Matt both free.
 
@@ -344,15 +347,130 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 5. **The valve hall.** Built: the puzzle in C, checked against the solver.
 6. **The battle.** Built.
 7. **The end.** Built.
-8. **Joining the halves.** Waits for the Power Plant's own scripts: the bang, Mo's call, the train, and a play-through from Badge 5.
+8. **Joining the halves.** Done 17 December 2026: see "Phase 8 as built" in `power_plant.md`.
 
 To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, then go to Inka City. "Desal. Plant gone" sets the story to its end, or back to the start.
+
+## The rebuilt plant
+
+**The owner picked look A2 (17 December):** "I like building A2". The sides join the middle, and the two blue roofs stay. **The plant and the building work are still mockups.** Neither goes in until the owner has seen the new crane (`43`) and the cut-open tube (`44`, `45`). A2 with every pick in it is `46`, and the membrane hall is `47`. The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
+
+All three looks keep the same gate, road, pipes, lawns, middle block and front door. None has a chimney, a boiler or fuel. Sea water comes in through the two pipes, pumps push it through racks of membranes, and Senoko's turbines supply the power, through the transformer on the left-hand lawn.
+
+| Look | Sheet | What it is | Tiles reused | Tiles new or from the Power Plant |
+|---|---|---|---|---|
+| A. The same building (picked first) | `25` | The boiler house comes back as a second blue hall, with the membranes behind glass. Two fresh-water tanks on its roof | 99 | 146 |
+| A1. One building | `38` | A, with the middle's ground floor, windows, piers, white bands and parapet carried right across, and one flat grey roof | 75 | 186 |
+| **A2. Blue roofs kept (the owner's pick)** | `38` | The same front as A1, with the two blue roofs left as they are in A | 86 | 165 |
+
+B (glass from end to end, `26`) and C (a garden on the roof, `27`) weren't picked.
+
+### The sides, joined to the middle
+
+The owner, 17 December: "Maybe change the sides of the building though to look more like a continuous part of the central building?" The code is `joined.py`, and `joined.py --check` tests it.
+
+- Nearly everything is the middle block's own tiles. The old plant's blue stays as a line along the parapet.
+- The membranes sit in two wide bays between the middle's own piers. The loading doors are set into the ground floor on the right.
+- The middle still stands one square forward, with the sign and the way in.
+- **At the game's screen size A1 and A2 look almost the same** (`39`), because the roof is off the top of the screen. They only differ when the camera moves up.
+- From the path, A shows two rows of tubes and A1 and A2 show one, as their windows sit one square higher.
+- The building work is drawn to match each (`40`). For A2, with the picked pieces, it takes 98 tiles again and 223 new.
+
+### The membrane tubes
+
+The owner, 17 December: "It's because the ends of the tubes in V2 don't seem to connect to the faces". So each body is now its own round end swept backwards (`36`, `37`): one width, one outline, one set of shading. The blue band goes round the tube. There are a quarter as many, twice as wide. Only the top row shows its full length, and the row below tucks in under it. The tubes behind the glass outside are the same ones. The owner: "Membrane tube V3 is great".
+
+**One tube is cut open on a stand for visitors** (`44`, `45`). The owner asked for a perspective pass on it, so V2 lies on its side with its cut ends turned towards us. There's the white casing, then the blue membrane rolled up inside it, then the thin pipe that carries the clean water out. The stand shows its top, and two cradles hold the tube. It's a little fatter than the tubes in the racks, because at their size the roll can't be seen. It takes up 4 x 3 squares.
+
+**What the player can see.** From the door, all the looks are the same, because only the middle block fits on the screen. The membranes come into view a few steps to either side. The roof is only ever seen if the camera moves up over it, as it does at the gate today. So the rebuilt plant needs a camera move like that the first time. Sheet `39` has game-size screens.
+
+**The building work** (`29`) is a layout of its own between the two. The crater is filled with sand. The intake is nearly finished, the middle has its ground floor, and the left wing is steel. Barriers stop the player in the forecourt. For A as it was, it uses 119 tiles again and 167 that are new or from the Power Plant.
+
+**Inside** (`30`): one room, where the filter hall was. Sea water on the left, pumps, racks, drinking water on the right. 61 tiles again, 73 new. The owner asked for work on this room, so it's taken to be going in. It would add:
+
+- a place to see what the player's fight was for, with the workers they freed in the filter hall
+- someone to explain the membranes in a line or two
+- a first glass of the new water, which could heal the party
+- one item
+
+The new tiles' three passes are side by side in `31` and `32`.
+
+### The third pass: closer to vanilla Emerald
+
+The owner, 17 December: "Do a perspective pass on all new Tiles. And make sure it aligns with the look of Gen 3 base pokeemerald tile set". The code is `art_gen3.py`, and `compare.py` draws each piece beside the nearest vanilla one (`33`).
+
+What the second pass got wrong, measured against vanilla:
+
+- **Outlines were too pale.** Vanilla's machines, rails and boulders have dark slate round 90 to 99% of their edge. Most of ours had between 16 and 72%.
+- **Too much fine detail:** thin ladders, ragged edges, glints one pixel wide.
+- **Some pieces weren't needed.** The crane's mast is now Mossdeep's rocket gantry.
+
+### The owner's picks, piece by piece
+
+The owner, 17 December: "I like the: New pipes, old smoke stack, new valve basin, new tank power plant; new crane (do a perspective pass on the top portion of it though), new transformer, old scaffolding, new roof trough, ew pressure vessels, I like the new rubble, old steel frame, new grille / If I'd dint comment on it don't change it".
+
+| Piece | Version | Where it stands |
+|---|---|---|
+| Pipes, bends, the pipe between the filters, the pipe with a window | New | **On dev** |
+| Valve basin, grille | New | **On dev** |
+| Rubble and the heap of rubble | New: the boulders. The broken blocks and brick are dropped | **On dev** |
+| Chimneys | Old | Unchanged |
+| Fallen chimney, broken walls, hand wheels, channels, giant boiler | Not mentioned | Unchanged |
+| Tank, transformer, membrane tubes | New | Mockup. The Power Plant session looks after Senoko's own |
+| Crane | New, with its top redrawn (`43`) | Mockup. Waits for the owner |
+| Scaffolding, steel frame | Old | Mockup |
+| Roof light, pump | Not mentioned, so the old ones. The blue pump is back | Mockup |
+| Roof trough | New | Not used: A2 has none |
+
+**The crane's top.** The arm, peak, cab and weight were flat and side-on while the mast and foot weren't. Now you see the arm's top as well as its front, the cab's roof and the weight's top, and the peak has four legs.
+
+### What went into the game
+
+The new pieces are in `art_game.py`: the second pass, with only the picked pieces swapped in. `install.py` and `install_inside.py` use it. The new basin's edges are cut to meet the old channels.
+
+- Before installing, both scripts were run unchanged, and they gave the game's files back exactly. So nobody had edited those tiles by hand.
+- Only the four tilesets changed. Squares, collision, elevation and behaviours are the same, and so is the valve puzzle's data.
+- In the emulator: Route 315, the plant, the filter hall, the valve hall with all six wheels turned, the boiler hall as you walk in, and the crater. The end of the boiler hall was played from the battle to the crater, and the boulders fall where they should.
+
+**A sheet never changes once the owner has seen it.** A redrawn piece gets a sheet with a new number, so that a pick always points at the picture it was made from. `33` to `35` are the ones these picks came from.
+
+**Don't rerun the install scripts as they are.** The forecourt's drums and sacks were redrawn in place on 17 December to match the Changu warehouse (0b563c286a: blocks 0x282, 0x284 and 0x28C, and palette 10). `install.py` would draw the old ones back, so it now stops unless it's told `--force`. Before it installs the rebuilt plant, it has to load the new pieces: they use the warehouse's palettes 10 and 12 instead of 7 and 8, and `dev_scripts/airport_ops_tileset/copies.py` packs them into one. The halls have no copies, so `install_inside.py` is unaffected.
+
+### When it happens
+
+**Decided.** The owner, 17 December: "Timing sounds good". The water plant plan's session keeps the stages:
+
+| Stage | The plant |
+|---|---|
+| 1 to 5 | The crater, as now |
+| 6, Courtney beaten | The building work. People in the towns talk about the rally |
+| 7, Matt beaten on the ship | The new plant is open, the water limits end, and the wells are filled in |
+
+It needs two more layouts of `DesalinationPlant` and one of `DesalinationPlant_FilterHall`, picked by `VAR_WATER_PLANT_STATE` as the player walks in, and no new flags. That's been proposed to the water plant's session, which owns the variable.
+
+### Lines in the game that would have to change
+
+Nothing in the game says outright that the plant can never be rebuilt. These would be wrong once it is, or are about Kantu Falls opening:
+
+| Where | Line now | When it goes wrong |
+|---|---|---|
+| The sign at the plant | The paint has blistered, but the sign's still standing. | Stage 6 |
+| `DesalinationPlant/scripts.pory`, line 1 | A comment: "a crater for good" | When this is built |
+| Faber Town, the worker at stage 7 | We're the first town on the new pipe! Who'd have thought it? | It's about Kantu Falls, which never opens |
+| Senoko City, the boy who counts turbines at stage 7 | We've got forty-one turbines, and one's just for the pumps at Kantu. | The same. "The pumps at Inka" would do |
+
+Inka City's three stage 7 lines, about the ships leaving, the taps and the well, still fit. So do the other towns'.
+
+### Questions for the owner
+
+1. **Is the crane right now?** (`43`)
+2. **Is the cut-open tube right now?** (`44`, `45`)
 
 ## Assumed
 
 - The player can go to Inka City before Badge 5, so something has to shut the road.
 - Nobody dies. Every worker gets out.
-- The ruin stays a ruin, and the player can come back to it.
+- The player can come back to the ruin for as long as it's there.
 - Haru has an Xatu only here.
 - Inka City goes dark at the bang, with everywhere else, and the Gym shuts then. Anybody who puts the story off can't get Frea's Badge until it's done.
 - Torrent's boilers are what is using Inka's power, so it comes back even though the plant is gone.
@@ -360,13 +478,13 @@ To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, th
 
 ## Questions for the owner
 
-None left. Both were answered on 17 December.
+Both of the first ones were answered on 17 December. The new ones are under "The rebuilt plant".
 
 ## Build status (2026-12-17)
 
-Phases 1 to 7 are on `dev`.
+All eight phases are on `dev`.
 
-**What the Power Plant half still has to set**
+**What the Power Plant half sets**
 - `VAR_POWER_PLANT_STORY` at 2 or more from the bang: Inka City goes dark.
 - `FLAG_POWER_PLANT_SAVED` once Shelly is beaten: the way east of Inka City opens.
 - `settrainstation` for Inka City, in the same scene.
