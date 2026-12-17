@@ -1,6 +1,6 @@
 # Tycoon Pak, part two: his guards and the last battle
 
-Status: **built and tested on `claude/battle-resort-villa` (17 December 2026), not on `dev`.** This is phase **P2** on the tracker. It picks up where `tycoon_pak.md` (part one, **P1**) leaves off, and ends the game's story. It waits for P1. Choi's part two (**C2**) is there already: see "Before it goes on dev".
+Status: **built, tested and on `dev` (17 December 2026).** This is phase **P2** on the tracker. It picks up where `tycoon_pak.md` (part one, **P1**) and `tycoon_choi_part_two.md` (**C2**) leave off, and ends the game's story.
 
 The rooms, the town and what the villa brings to it are built already: see `battle_resort.md`.
 
@@ -28,26 +28,25 @@ Three flags have the trail, and the trainers' own flags say who's beaten. `FLAG_
 - **Steps 2 to 4 are talk, with no battles.** A player who knows the island can do them in a few minutes.
 - **Before step 4 nothing changes at the resort.** The guards turn people away, as they do now, and a player who goes there early learns only that the owner isn't receiving visitors.
 
-## Before it goes on dev
+## What has to come first
 
 `PakLast_EventScript_CheckReady`, in `data/scripts/tycoon_pak_last.pory`, is the only place that decides whether step 1 can start. It needs all three:
 
-| | How it's told | Now |
-|---|---|---|
-| Part one is finished | `PakLast_EventScript_PartOneIsFinished` | **Always no** |
-| Faba is beaten | `FLAG_HOLON_FABA_DEFEATED` | Real |
-| Choi is beaten for good (C2) | `FLAG_TYCOON_CHOI_FINISHED`, in `PakLast_EventScript_ChoiIsFinished` | Real |
+| | How it's told |
+|---|---|
+| Part one is finished (P1) | `VAR_PAK_STORY` is `PAK_STORY_HOLON` |
+| Faba is beaten | `FLAG_HOLON_FABA_DEFEATED` |
+| Choi is beaten for good (C2) | `FLAG_TYCOON_CHOI_FINISHED`, which covers Matt too: Choi's part two only opens once Matt is beaten |
 
-Choi's check covers Matt too, as Choi's part two only opens once Matt is beaten. Until part one's check is real, nobody can start this without the debug menu.
+**What Stern says, in order,** whenever he's talked to:
 
-**When P1 is on `dev`:**
+1. **The papers,** the first time all three are done. Nothing else in that talk but the offer to sail.
+2. **After that:** where to look next for Pak, then the Krabby if it's still with him, then the word in Team Torrent's log if Newmoon Island hasn't been found.
+3. **Last, always:** shall we sail for Tiksi?
 
-1. Merge `dev` into the branch.
-2. `PartOneIsFinished`: yes if `VAR_PAK_STORY` is `PAK_STORY_HOLON`. It's marked `TODO(merge)`.
-3. Stern's talk is in two scripts. Mine is called first, then part one's. Once the papers have been shown, part one's `PakStory_EventScript_SternAfter` shouldn't go on to say "keep an eye open for that little abacus". The Krabby he offers there must stay.
-4. Give the counting room's teller in Juran a new line for afterwards. It was left out, because part one changes the same script.
-5. Build, so the `.inc` files are made again, and play steps 1 to 4 without the debug menu.
-6. Pak is two levels ahead of Choi's last battle (Lv 72 to 74) now. Keep it that way if Choi's team changes.
+His old line, about keeping an eye open for the abacus, stops once he's shown the papers.
+
+Pak is two levels ahead of Choi's last battle (Lv 72 to 74). Keep it that way if Choi's team changes.
 
 ## The guards
 
@@ -107,7 +106,7 @@ Plain, short and a little sad. He isn't Matt: he never hurt anybody himself, he 
 
 - The keys set `FLAG_VILLA_KEYS`, which takes the guards away, and the town starts to grow as it does now with the debug menu's keys.
 - **One guard stays on as the villa's doorkeeper.** Another turns up at the café, and a third on the beach.
-- The man at the inn finally gets his own letters. The guide at the Spire, Stern and the rich boy in the park each get a new line. The counting room's teller still needs one.
+- The man at the inn finally gets his own letters. The guide at the Spire, Stern and the rich boy in the park each get a new line. The teller in the casino's counting room has had a letter from Pak, to close the account.
 - **The Spire Tycoon,** if the player ever gets to the top, mentions being mistaken for a banker.
 
 ## What it needs
@@ -126,12 +125,14 @@ Plain, short and a little sad. He isn't Matt: he never hurt anybody himself, he 
 
 ## Tested in the emulator
 
-- Stern's scene with the checks forced to yes in a test copy, and what he says at each step. With part one's check forced, he starts only once Choi's flag is set. As it is, he says nothing new.
+- **The whole story,** from Stern's papers to the keys, without the debug menu's steps, on a save where Holon, Faba and Choi are finished. With any one of those missing, it doesn't start.
+- Everything Stern says, before, during and after, with and without the Krabby and the log.
 - Every step of the trail, and the bridge, the steps and the villa's rooms visited too early.
 - All eight guards and Pak beaten. The hall as a double battle, and one after the other with one Pokémon.
 - The garden guard seeing the player. The poolside guard told no, then yes.
 - The inner doors with no keys, one and two. The dust sheet from all four sides.
-- Losing to Pak: the guards stay beaten, and only Pak has to be battled again.
+- Losing to Pak and to every guard in turn: whoever was beaten before stays beaten, and the same battle is waiting. In the hall with one Pokémon, beating Marcus and losing to Nadia leaves only Nadia.
+- A save from the build before this one, with the debug menu's keys: it loads, the villa is still the player's, and there are no guards. Stern never brings the papers on a save like that. To play the story on it, use "Pak's end: next step" until it says "back to the start", which takes the keys and furniture away.
 - Saving in the lounge with the guard still hidden, and loading it.
 - The sheets, the catalogue and the bed refuse the player before it's their turn, and the sheets come off once the keys are theirs.
 - The debug menu's steps, its keys, and going back to the start.
@@ -140,9 +141,7 @@ Plain, short and a little sad. He isn't Matt: he never hurt anybody himself, he 
 **Not tested:**
 
 - Surfing round the bridge. The steps' guard was checked by coming down from the villa instead, with the story not started.
-- Losing to each guard in turn. They use the same battle command as Pak, or the game's ordinary one.
 - How hard the battles are. The test beat them by setting the other side's HP to 1.
-- A save from before this phase where the debug menu had already given the keys.
 
 ## Assumptions
 

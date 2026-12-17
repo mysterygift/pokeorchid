@@ -42,7 +42,7 @@ to Tiksi all the way through. `DELTA` still works for any Champion who types it,
 - **Pak is free.** He was last seen walking out of the cargo hall, unbeaten there and with no new battle. `TRAINER_TYCOON_PAK` is still only his battle in the counting room, so his last one needs a slot of its own.
 - **What the player knows:** Pak lends to people with ideas. "Some have a casino. Some have a tower." As he leaves he says he has "a park to look at". Nobody has said which park, where he lives or who pays its bills.
 - **What the player doesn't know:** that Faba's tower was Pak's money. The researcher only says a tycoon pays for their work. Faba leaves no papers behind yet, so P2 can add them.
-- **Stern's last line** changes once Faba is beaten (`FLAG_HOLON_FABA_DEFEATED`). He says somebody paid for that tower, and to look out for the abacus. P2 can replace it: `PakStory_EventScript_SternAfter` in
+- **Stern's last line** changes once Faba is beaten (`FLAG_HOLON_FABA_DEFEATED`). He says somebody paid for that tower, and to look out for the abacus. It stops once he's shown the papers in P2 (`tycoon_pak_last_battle.md`): `PakStory_EventScript_SternAfter` in
   `data/scripts/tycoon_pak.pory`.
 - **The abacus** is Pak's private stamp. It's there to be found again, on the bills at Battle Resort for example.
 
