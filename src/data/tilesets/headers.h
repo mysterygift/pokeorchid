@@ -1152,6 +1152,18 @@ const struct Tileset gTileset_SilphCoTiksi =
     .callback = NULL,
 };
 
+// Gavani Path's three puzzle rooms: gTileset_Cave's pale rock, with red and blue crystal walls. Written by dev_scripts/tiksi/gavani.py
+const struct Tileset gTileset_GavaniPath =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GavaniPath,
+    .palettes = gTilesetPalettes_GavaniPath,
+    .metatiles = gMetatiles_GavaniPath,
+    .metatileAttributes = gMetatileAttributes_GavaniPath,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Underwater =
 {
     .isCompressed = TRUE,
