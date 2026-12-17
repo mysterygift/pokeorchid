@@ -562,8 +562,8 @@
 #define FLAG_HIDDEN_ITEM_SEVII_FIVE_ISLAND_MEMORIAL_PILLAR_SITRUS_BERRY (FLAG_HIDDEN_ITEMS_START + 0x02) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_111_STARDUST)
 #define FLAG_HIDDEN_ITEM_SEVII_FIVE_ISLAND_MEMORIAL_PILLAR_BLUK_BERRY (FLAG_HIDDEN_ITEMS_START + 0x03) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_113_ETHER)
 #define FLAG_HIDDEN_ITEM_SEVII_FIVE_ISLAND_ROCKET_WAREHOUSE_NEST_BALL (FLAG_HIDDEN_ITEMS_START + 0x04) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_114_CARBOS)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM                   (FLAG_HIDDEN_ITEMS_START + 0x05)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_ULTRA_BALL                (FLAG_HIDDEN_ITEMS_START + 0x06)
+#define FLAG_HIDDEN_ITEM_GAVANI_PATH_BLUE_SHARD              (FLAG_HIDDEN_ITEMS_START + 0x05) // Gavani Path (was FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM)
+#define FLAG_HIDDEN_ITEM_GAVANI_PATH_RED_SHARD               (FLAG_HIDDEN_ITEMS_START + 0x06) // Gavani Path (was FLAG_HIDDEN_ITEM_ROUTE_119_ULTRA_BALL)
 #define FLAG_HIDDEN_ITEM_ROUTE_123_SUPER_REPEL               (FLAG_HIDDEN_ITEMS_START + 0x07)
 #define FLAG_HIDDEN_ITEM_UNDERWATER_124_CARBOS               (FLAG_HIDDEN_ITEMS_START + 0x08)
 #define FLAG_HIDDEN_ITEM_UNDERWATER_124_GREEN_SHARD          (FLAG_HIDDEN_ITEMS_START + 0x09)
@@ -1410,13 +1410,13 @@
 #define FLAG_ITEM_ROUTE_401_THUNDER_STONE                           0x4C9 // Route 401 item ball (was FLAG_UNUSED_0x4C9)
 #define FLAG_ITEM_ROUTE_401_BIG_NUGGET                              0x4CA // Route 401 item ball (was FLAG_UNUSED_0x4CA)
 #define FLAG_RECEIVED_SILPH_CO_UP_GRADE                             0x4CB // Silph Co., Ube City (was FLAG_UNUSED_0x4CB)
-#define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
-#define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
-#define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
-#define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
-#define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag
-#define FLAG_UNUSED_0x4D1                                           0x4D1 // Unused Flag
-#define FLAG_UNUSED_0x4D2                                           0x4D2 // Unused Flag
+#define FLAG_ITEM_GAVANI_PATH_ROOM1_MAGNET                          0x4CC // Gavani Path item ball (was FLAG_UNUSED_0x4CC)
+#define FLAG_ITEM_GAVANI_PATH_ROOM2_MAX_ELIXIR                      0x4CD // Gavani Path item ball (was FLAG_UNUSED_0x4CD)
+#define FLAG_ITEM_GAVANI_PATH_ROOM2_LIFE_ORB                        0x4CE // Gavani Path item ball (was FLAG_UNUSED_0x4CE)
+#define FLAG_ITEM_GAVANI_PATH_ROOM3_RARE_CANDY                      0x4CF // Gavani Path item ball (was FLAG_UNUSED_0x4CF)
+#define FLAG_ITEM_GAVANI_PATH_ROOM3_ZAP_PLATE                       0x4D0 // Gavani Path item ball (was FLAG_UNUSED_0x4D0)
+#define FLAG_ITEM_GAVANI_PATH_ROOM3_FULL_RESTORE                    0x4D1 // Gavani Path item ball (was FLAG_UNUSED_0x4D1)
+#define FLAG_TOUCHED_GAVANI_CRYSTAL                                 0x4D2 // Has touched a crystal in Gavani Path once (was FLAG_UNUSED_0x4D2)
 #define FLAG_UNUSED_0x4D3                                           0x4D3 // Unused Flag
 #define FLAG_UNUSED_0x4D4                                           0x4D4 // Unused Flag
 #define FLAG_UNUSED_0x4D5                                           0x4D5 // Unused Flag

@@ -396,7 +396,10 @@
     "MtDrake_WestFace",
     "FrigoCave_Exterior",
     "UbeCity_SilphCo_1F",
-    "UbeCity_SilphCo_2F"
+    "UbeCity_SilphCo_2F",
+    "GavaniPath_Room1",
+    "GavaniPath_Room2",
+    "GavaniPath_Room3"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",
