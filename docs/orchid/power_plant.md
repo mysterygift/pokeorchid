@@ -242,6 +242,8 @@ She goes out by the lift with the grunts. She has met the player at the Night Sa
 **New, each in two passes** (`two_passes.png`): storage tank, transformer (whole and burnt), pipes, gate, power board, narrow beam, steel gantry, the Hall's roof fans. For B1F (`two_passes_basement.png`): the generator's housing, cable trunks, arc gates. The first pass is the flat shape. The second is built from its footprint, with a full top, light from the top left, a ground shadow and only
 Emerald palettes.
 
+The tank and the transformer had a third pass on 17 December, matched to vanilla's machines: a slate outline all the way round, the owner's pick, so that both plants draw them the same. It's in the game, put there by `repaint.py`. In B1F the outline is a step darker, because slate is its floor's own colour. The same pass for the boards, gates, pipes, gantry, arc posts, cables and generator housing is a mockup waiting for the owner: `indoor_vanilla.png` and `indoor_before_after.png`, drawn by `third.py`.
+
 **The detailing pass outside** (17 December 2026, `yard_art.py`, `two_passes_yard.png`):
 
 - **Joins:** pipes run into the tanks or drop into the ground, beams land on bolted plates, fences meet, and no tree is cut in half. The cooling basin has a concrete rim all round. The Switching Station's second door had no path to the switchyard and now does.

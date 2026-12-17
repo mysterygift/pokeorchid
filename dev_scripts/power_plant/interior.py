@@ -366,7 +366,7 @@ def basement(people=True, on=(), over=False, lock=True, spare=None, flip=None, f
     for x in range(64):
         for y in range(64):
             if ((x - 31.5) / 25) ** 2 + ((y - 29) / 28.5) ** 2 <= 1 and q[x, y] not in PLINTH: px[cx0 + x, cy0 + y] = q[x, y] if over else HOT(q[x, y])
-    for x in (20, 38): f.piece(dim(art.tank_v2((art.CORAL, art.BRICK) if not over else (art.SKY, art.SKY_D))), x - (1 if x == 20 else 0), 23, solid=[(i, j) for i in range(x - (1 if x == 20 else 0), x + (3 if x == 20 else 4)) for j in range(25, 28)])
+    for x in (20, 38): f.piece(dim(art.tank_v2((art.CORAL, art.BRICK) if not over else (art.SKY, art.SKY_D), False)), x - (1 if x == 20 else 0), 23, solid=[(i, j) for i in range(x - (1 if x == 20 else 0), x + (3 if x == 20 else 4)) for j in range(25, 28)])
     cols = art.PIPE if over else art.HOT
     for x in list(range(23, 26)) + list(range(35, 38)): f.piece(art.pipe_v2("h", cols, collar=x in (24, 36)), x, 26, solid=[(x, 26)])
     # ---- the cable gallery: the same six lines go by along its wall, then down into the floor
@@ -380,14 +380,14 @@ def basement(people=True, on=(), over=False, lock=True, spare=None, flip=None, f
     for x, n in ((8, "console l"), (9, "console radar"), (10, "console list"), (11, "console map"), (12, "console radio"), (13, "console r")): pre(n, x, 4)
     pre("planning table", 9, 7); pre("rack a", 15, 4); pre("rack b", 16, 4)
     pre("lockers", 41, 4); pre("lockers", 43, 4); pre("lockers", 45, 4); pre("carton pile", 48, 4); pre("planning table", 43, 7)
-    for x in (3, 12): f.piece(art.transformer_v2(), x, 23, solid=[(i, j) for i in range(x, x + 3) for j in (25, 26)])
+    for x in (3, 12): f.piece(art.transformer_v2(third=False), x, 23, solid=[(i, j) for i in range(x, x + 3) for j in (25, 26)])
     f.piece(art.transformer_v2(True), 3, 28, solid=[(i, j) for i in range(3, 6) for j in (30, 31)]); pre("rack a", 13, 28); pre("rack b", 14, 28); pre("carton pile", 7, 30)
     for x in (46, 47, 48, 53, 54): pre("rack a" if x % 2 else "rack b", x, 24)
     for x in (46, 47, 48, 49): pre("rack b" if x % 2 else "rack a", x, 28)
     for y in (37, 39, 41): pre("generator", 3, y)
     for y in (41,): pre("generator", 12, y)
     pre("rack b", 12, 37); pre("filing cabinet", 11, 37)
-    f.piece(dim(art.tank_v2()), 54, 37, solid=[(i, j) for i in range(54, 58) for j in (39, 40, 41)])
+    f.piece(dim(art.tank_v2(third=False)), 54, 37, solid=[(i, j) for i in range(54, 58) for j in (39, 40, 41)])
     f.piece(art.pipe_v2("es"), 53, 40, solid=[(53, 40)]); pre("rack a", 46, 37); pre("rack b", 47, 37); pre("console l", 48, 37)
     for y in (41, 42): f.piece(art.pipe_v2("v", valve=y == 41), 53, y, solid=[(53, y)])
     put(53, 43, 513, False); pre("generator", 46, 41)
