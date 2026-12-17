@@ -64,8 +64,8 @@ static const struct { const u8 *name; u8 megawatts; } sLoads[LOADS] =
     [LOAD_COOLING_BARRIER]  = {COMPOUND_STRING("Cooling barrier"), 2},
     [LOAD_WORKSHOP_BARRIER] = {COMPOUND_STRING("Workshop barrier"), 2},
     [LOAD_CONTROL_BARRIER]  = {COMPOUND_STRING("Control barrier"), 1},
-    [LOAD_CRANE_BRIDGE]     = {COMPOUND_STRING("Crane bridge"), 2},
-    [LOAD_NORTH_BRIDGE]     = {COMPOUND_STRING("North bridge"), 2},
+    [LOAD_CRANE_BRIDGE]     = {COMPOUND_STRING("Gantry platform"), 2},
+    [LOAD_NORTH_BRIDGE]     = {COMPOUND_STRING("North platform"), 2},
     [LOAD_LIFT]             = {COMPOUND_STRING("Lift"), 3},
 };
 

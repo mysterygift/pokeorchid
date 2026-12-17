@@ -115,8 +115,8 @@ script PowerPlant_Basement_EventScript_Scientist {
             msgbox(format("Scientist: You were so close! I've been round and wedged the blast doors open with the office chairs. They'll stay up now.\pGive me your Pokémon a minute."))
         } elif (!flag(FLAG_TEMP_14)) {
             setflag(FLAG_TEMP_14)
-            msgbox(format("Scientist: They locked me in here with the lockers and the kettle! And then they forgot to lock it.\pThe generator's making 15 MW, and it's got nowhere to go. They cut off every town on purpose. If it keeps building up, this whole place goes.\pThere's a breaker for each line. Put the towns back on, and it'll have somewhere to go."))
-            msgbox(format("Scientist: An arc only jumps when there's power to spare, so send some away and it dies. The blast doors are the other way round. They need it to stay up.\pLet me patch up your Pokémon."))
+            msgbox(format("Scientist: They locked me in here with the lockers and the kettle! And then they forgot to lock it.\pThey've cut off every town on purpose, so the generator's power has nowhere to go. If it keeps building up, this whole place goes."))
+            msgbox(format("Scientist: There's a breaker for each line. See if you can put the towns back on.\pLet me patch up your Pokémon."))
         } else {
             msgbox(format("Scientist: Back again? Good. Sit down, I'll see to your Pokémon."))
         }

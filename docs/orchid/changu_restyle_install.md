@@ -1,22 +1,20 @@
 # Changu base, warehouse, control tower and Gyms: restyle install list
 
-Status: **installed on 17 December 2026** (branch `claude/changu-restyle`), all but the copies in the Power Plant, listed next. The owner lifted the hold that day, once both plants were on dev.
+Status: **installed on 17 December 2026** (branch `claude/changu-restyle`), with the copies in the two plants, listed next. The owner lifted the hold that day, once both plants were on dev.
 
 To redo the search, which compares finished pixels on every map and writes nothing:
 `.venv/bin/python -W ignore -B dev_scripts/airport_ops_tileset/where_used.py`
 It skips the secret bases and any map paired with the snow copy of General.
 
-## Still to do: the Power Plant's copies
+## The copies in the two plants
 
-These hold copies of the old pieces, found on dev at 065f5c0a1d. They get a commit of their own, agreed first with whoever is working on the plant:
+**Power Plant: `dev_scripts/power_plant/changu_copies.py yard|basement|stripes [--write]`.** Every metatile keeps its id, behaviour and collision. Don't run `install_outside.py` or `install_basement.py`: they'd put the old art back.
 
-| Tileset | Copies |
-|---|---|
-| `gTileset_PowerPlantTurbines` (outside) | the loaded pallet; check the big crate and air containers too |
-| `gTileset_PowerPlantBasement2` | walls, generator, grating, blast door, big crate, vault |
-| `gTileset_PowerPlantInside` (Hall 1F, station cellar, switching station) | the tower's stairs |
+- **Yard: installed.** The big crate, loaded pallet, air containers and two blue drums: 15 metatiles, 38 cells, nothing else changes. They go in the tile slots the old ones leave and take colours that no tile of the yard used, in any frame. 14 slots are free now (there were 10). Pictures: `dev_scripts/power_plant/mockups/changu_yard_before_after.png`.
+- **Basement (B1F): waits for the owner to see it.** The whole room is the hideout's walls, floor and props, so its look changes. It was made with `basement --write`, then `stripes --write`, which gives the arcs' floor stripes their dark half back. 19 tile slots and 3 colours (palette 12) are free. Pictures: `dev_scripts/power_plant/mockups/changu_basement_before_after.png`.
+- **Stairs: nothing to do.** They're the museum's, not the tower's. The Generating Hall's lift differs by one row of pixels at the top.
 
-Until then, re-running that plant's install may pick up the new art part-way, as its scripts read the installed Changu files.
+Each part is for running once, on the old art. Running it again changes nothing you can see, but can move tiles about.
 
 **Desalination Plant: done.** Its only copies were the blue drum (0x282), the orange drum (0x284) and the sacks (0x28C), all outside. `airport_ops_tileset/copies.py` redraws them from the installed warehouse, in palette 10, which only the drums used; ids, collision and every other block are unchanged. Its rooms and the ruin have no copies. Don't run `desalination_plant/install.py` as it is: it would put the drums and sacks in the old palettes. Picture: `dev_scripts/desalination_plant/mockups/changu_copies_before_after.png`.
 
@@ -30,6 +28,7 @@ Until then, re-running that plant's install may pick up the new art part-way, as
 
 - Collision and behaviours are the same as before on every map. The base, warehouse and tower kept all their metatile ids.
 - The same walk was done in the emulator on a build from before and one from after: every floor, the warehouse's sliding panel, both warp pad directions, the lifts and their doors, the stairs, the Gym's reception, desks, pass doors (shut and open) and lift, and two switches in the Senoko Gym. The player ended in the same place every time.
+- Power Plant: the same walk before and after, in the yard (calm, and after the explosion) and the basement (no lines, one thrown by hand, two, three, all of them, and after Shelly), with arcs live and out and blast doors shut and open. Same places every time. The battles with Shelly and her grunts weren't fought.
 - Not tested: the Trainer battles, or the Gym's green and blue doors opened by their own pass (they were walked through with the badge).
 
 Pictures from the game: `dev_scripts/airport_ops_tileset/mockups/installed_before_after.png`, `dev_scripts/changu_gym/mockups/09_in_game_before_after.png`.

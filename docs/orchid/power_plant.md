@@ -18,7 +18,7 @@ towns, one breaker at a time. Everywhere gets its lights back except Inka City. 
 | 2 | Outside the Gym | **The bang.** White flash, the screen shakes left and right, two explosion sounds. Mo runs out, pushes you aside and dashes off west and south | 2 |
 | 3 | Senoko City | Everybody is worried, in the houses, Centre, Mart and station too | 2 |
 | 4 | Gatehouse | The attendant lets you through. Until step 2, only visitors with a pass get in, and nobody has one | 2 |
-| 5 | Outside the plant | Mo is at the burnt transformer. He explains the boards, then goes ahead | 3 |
+| 5 | Outside the plant | Mo is at the burnt transformer. He gives you a nudge, then goes ahead | 3 |
 | 6 | Switching Station | The small building: one idea per room | 3 |
 | 7 | Generating Hall, 1F and 2F | The big one. Torrent grunts hold the gallery and the lift | 4 |
 | 8 | Generating Hall, B1F | Twelve areas and the breakers, then **Shelly**, then the last two breakers | 5 |
@@ -117,14 +117,14 @@ Supply 5 MW, and two standby sets worth 1 MW each once you reach them.
 
 | On 1F | MW | On 2F | MW |
 |---|---|---|---|
-| Store barrier | 1 | Crane bridge (a short cut) | 2 |
-| Cooling room barrier | 2 | North bridge, to the gallery | 2 |
+| Store barrier | 1 | Gantry platform (a short cut) | 2 |
+| Cooling room barrier | 2 | North platform, to the gallery | 2 |
 | Workshop barrier | 2 | **Lift to B1F** | 3 |
 | Control room barrier | 1 | | |
 
 The stairs go up from the Workshop and the Control room to two gantries. Narrow beams lead from those to two islands over the hall. **You can fall off on purpose:** it's the only quick way down to the hall floor, and the route uses it once.
 
-1,261 positions, none a dead end, 10 switches and one deliberate fall. Every drawn room was checked against the puzzle: each opens where it should and nowhere else.
+1,261 positions, none a dead end, 10 switches and one deliberate fall. Every drawn room was checked against the puzzle: each opens where it should and nowhere else. `doors.py` then checks the same thing in the installed maps and tables, which is what the game reads: it paints every mix of power and makes sure that whatever is drawn shut can't be walked through. (Until 2026-12-17 six barriers in the Station and the Hall could be.) Run it after any `install_*.py`.
 
 ### B1F: the rule turned round
 
@@ -213,7 +213,7 @@ Mo's are 33 and 34 and Marina, the next Gym, is 38 to 40, so this sits between. 
 | B1F | Ten Torrent grunts, about one a room (three more just run) | One or two each of Wailmer, Carvanha, Golbat, Mightyena and Tentacool, 34 to 35 |
 | **B1F** | **Shelly** | **Mightyena 36, Golbat 36, Lanturn 37, Sharpedo 38** |
 
-**Why the staff battle you:** Torrent got in dressed as contractors, so nobody trusts a stranger. Once beaten, each has something useful to say about the next board. One scientist is being held in B1F's crew room, right by the lift, and heals your team as often as you like.
+**Why the staff battle you:** Torrent got in dressed as contractors, so nobody trusts a stranger. Once beaten, some of them give you a hint. **Hints are a nudge towards where to start, and no more** (the owner's note after playing, 2026-12-17): no megawatts, no step by step, and nothing the board itself tells you. One scientist is being held in B1F's crew room, right by the lift, and heals your team as often as you like.
 
 32 battles, from 138 free trainer slots. The two Collectors on the headlands can be walked round.
 
@@ -331,7 +331,7 @@ The puzzle is in `src/power_plant.c`. Its tables are `src/data/power_plant.h`, w
 - **Variables:** `VAR_POWER_PLANT_STORY` (the names are in `constants/power_plant.h`) and `VAR_POWER_PLANT_BOARD`: five turbines and six gates, a bit each. The plant stays as you left it when you leave or save.
 - **Coming back in:** with every megawatt switched on beyond the South gate, somebody who blacked out or flew off couldn't have opened it again. Walking in from the gatehouse like that makes the Station door let go of its 2 MW. `power.py` proves there's no dead end even if you leave at any moment: 1,744 states.
 - **Blades:** the medium and big turbines stand still until you start them, then gather speed over two seconds. The small ones at sea never stop.
-- **Mo** meets you at the burnt transformer, explains the boards and goes over the fence.
+- **Mo** meets you at the burnt transformer, gives you a nudge and goes over the fence.
 - **Trainers:** ten. Names changed where the only sprite is male or the name was taken: Mervyn, Sabri, Murali, Hakim and Cuthbert. "Electrician" is a trainer class of its own, with the FireRed Engineer's picture.
 - **Board tops and gate posts** can't be walked behind any more, because they hid the player. The one exception is the Headland gate's west post: it's the only way to its board from the north.
 - **Debug:** "Toggle Plant dark", at the end of the flags list. Leave the map and come back.
