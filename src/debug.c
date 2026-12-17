@@ -200,7 +200,7 @@ enum DebugMenuTypes
 #define DEBUG_NUMBER_ICON_X 210
 #define DEBUG_NUMBER_ICON_Y 50
 
-#define DEBUG_MAX_MENU_ITEMS 64
+#define DEBUG_MAX_MENU_ITEMS 80
 #define DEBUG_MAX_SUB_MENU_LEVELS 4
 
 #define DEBUG_OPTION_CANT_BE_TOGGLED 0xFF
@@ -223,7 +223,7 @@ struct DebugMenuListData
 {
     const struct DebugMenuOption *subMenuItems[DEBUG_MAX_SUB_MENU_LEVELS];
     struct ListMenuItem listItems[DEBUG_MAX_MENU_ITEMS + 1];
-    u8 itemNames[DEBUG_MAX_MENU_ITEMS + 1][26];
+    u8 itemNames[DEBUG_MAX_MENU_ITEMS + 1][32];
     enum DebugMenuTypes menuType:2;
     u32 padding:30;
     s16 data[8];
@@ -447,6 +447,8 @@ extern const u8 Debug_EventScript_PakNextStep[];
 extern const u8 Debug_EventScript_ChoiNextStep[];
 extern const u8 Debug_EventScript_RanchHands[];
 extern const u8 Debug_EventScript_RanchMarket[];
+extern const u8 Debug_EventScript_RanchShow[];
+extern const u8 Debug_EventScript_RanchSailor[];
 extern const u8 Debug_EventScript_TownLevel[];
 extern const u8 Debug_EventScript_TownProjects[];
 extern const u8 Debug_EventScript_GiveCut[];
@@ -860,6 +862,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Choi: next step"),             DebugAction_ExecuteScript, Debug_EventScript_ChoiNextStep },
     { COMPOUND_STRING("Ranch: 3 hands, all built"),   DebugAction_ExecuteScript, Debug_EventScript_RanchHands },
     { COMPOUND_STRING("Ranch: a market on"),          DebugAction_ExecuteScript, Debug_EventScript_RanchMarket },
+    { COMPOUND_STRING("Ranch: next show"),            DebugAction_ExecuteScript, Debug_EventScript_RanchShow },
+    { COMPOUND_STRING("Ranch: the old sailor"),      DebugAction_ExecuteScript, Debug_EventScript_RanchSailor },
     { COMPOUND_STRING("Town: next level"),            DebugAction_ExecuteScript, Debug_EventScript_TownLevel },
     { COMPOUND_STRING("Town: all projects"),          DebugAction_ExecuteScript, Debug_EventScript_TownProjects },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },

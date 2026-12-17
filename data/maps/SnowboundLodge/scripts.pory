@@ -1,0 +1,34 @@
+mapscripts SnowboundLodge_MapScripts {}
+
+// The only rest on any road in Tiksi. It's free.
+script SnowboundLodge_EventScript_Keeper {
+    lock
+    faceplayer
+    msgbox(format("In, in, and shut the door! There. You're blue, Outsider. So are your Pokémon.\pSit by the stove. We don't charge for it. Out here it wouldn't be right."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    playfanfare(MUS_HEAL)
+    waitfanfare
+    special(HealPlayerParty)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("That's better. You've some colour in you.\pThe cave's at the far end. Up the steps, along the top and down again. Signe's on the door, and Signe doesn't move for anybody."))
+    release
+}
+
+script SnowboundLodge_EventScript_Guest1 {
+    lock
+    faceplayer
+    msgbox(format("We had a crowd in here three nights ago. Seven of them, in those big blue coats. They didn't give a name and they didn't take the coats off.\pThey asked how old the cave was. Nobody asks that! They ask if it's far."))
+    if (flag(FLAG_DEFEATED_REGICE)) {
+        msgbox(format("I saw one of them drop a list. Five names on it, and four were crossed out."))
+    }
+    release
+}
+
+script SnowboundLodge_EventScript_Guest2 {
+    msgbox(format("I only came in to warm my hands. That was in March.\pTwo things about deep snow, Outsider. You can't run in it, and you can't see what's living under it."), MSGBOX_NPC)
+}
+
+script SnowboundLodge_EventScript_Stove {
+    msgbox(format("The stove is roaring. Your face hurts, in a good way."), MSGBOX_SIGN)
+}

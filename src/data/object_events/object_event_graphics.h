@@ -535,6 +535,8 @@ const u16 gObjectEventPal_BigBoss[] = INCGFX_U16("graphics/object_events/palette
 const u32 gObjectEventPic_FarmerM[] = INCGFX_U32("graphics/object_events/pics/people/farmer_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_FarmerF[] = INCGFX_U32("graphics/object_events/pics/people/farmer_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_NpcFarmer[] = INCGFX_U16("graphics/object_events/palettes/npc_farmer.pal", ".gbapal");
+const u32 gObjectEventPic_OldSailor[] = INCGFX_U32("graphics/object_events/pics/people/old_sailor.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_NpcOldSailor[] = INCGFX_U16("graphics/object_events/palettes/npc_old_sailor.pal", ".gbapal");
 // Carmine's sprite is from a base by misusin (CREDITS.md)
 const u32 gObjectEventPic_Carmine[] = INCGFX_U32("graphics/object_events/pics/people/carmine.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Carmine[] = INCGFX_U16("graphics/object_events/palettes/carmine.pal", ".gbapal");

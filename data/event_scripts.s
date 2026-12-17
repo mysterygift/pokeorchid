@@ -373,6 +373,15 @@ gStdScripts_End::
 	.include "data/maps/RegolisShrine_Room1/scripts.inc"
 	.include "data/maps/RegolisShrine_Room2/scripts.inc"
 	.include "data/maps/RegolisShrine_Room3/scripts.inc"
+	.include "data/maps/RimbaWood/scripts.inc"
+	.include "data/maps/TanglynTown_MuralHall/scripts.inc"
+	.include "data/maps/FrigoCave_Room1/scripts.inc"
+	.include "data/maps/FrigoCave_Room2/scripts.inc"
+	.include "data/maps/FrigoCave_Room3/scripts.inc"
+	.include "data/maps/FrigoCave_Below2/scripts.inc"
+	.include "data/maps/FrigoCave_Below3/scripts.inc"
+	.include "data/maps/Route408_House/scripts.inc"
+	.include "data/maps/SnowboundLodge/scripts.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes
@@ -1341,6 +1350,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/BattleClub_Floor/scripts.inc"
 	.include "data/scripts/battle_garden.inc"
 	.include "data/scripts/ranch_town.inc"
+	.include "data/scripts/ranch_shows.inc"
 	.include "data/maps/BattleGarden_Field/scripts.inc"
 	.include "data/maps/BattleGarden_Court/scripts.inc"
 	.include "data/scripts/battle_dungeon.inc"

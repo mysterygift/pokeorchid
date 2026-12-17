@@ -406,7 +406,16 @@
     "FerrumShrine_Room3",
     "RegolisShrine_Room1",
     "RegolisShrine_Room2",
-    "RegolisShrine_Room3"
+    "RegolisShrine_Room3",
+    "RimbaWood",
+    "TanglynTown_MuralHall",
+    "FrigoCave_Room1",
+    "FrigoCave_Room2",
+    "FrigoCave_Room3",
+    "FrigoCave_Below2",
+    "FrigoCave_Below3",
+    "Route408_House",
+    "SnowboundLodge"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",

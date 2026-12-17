@@ -1,10 +1,89 @@
 mapscripts Route404_MapScripts {}
 
-
 script Route404_EventScript_Sign {
-    msgbox(format("Route 404"), MSGBOX_SIGN)
+    msgbox(format("Route 404\pSouth: Drake Base Camp. Beds, stew and bandages."), MSGBOX_SIGN)
+}
+
+script Route404_EventScript_SignWest {
+    msgbox(format("Route 404\pWest: the desert, Outsider. Are you sure?"), MSGBOX_SIGN)
+}
+
+script Route404_EventScript_SignSouth {
+    msgbox(format("Route 404\pSouth: Route 405 and Ube City."), MSGBOX_SIGN)
+}
+
+script Route404_EventScript_SignEast {
+    msgbox(format("Route 404\pEast: Route 406 and Tanglyn Town. Cover your eyes."), MSGBOX_SIGN)
 }
 
 script Route404_EventScript_Npc1 {
     msgbox(format("Drake Base Camp is where climbers rest before Mt. Drake. Warm stew, hard beds. You'll be glad of both, Outsider."), MSGBOX_NPC)
+}
+
+script Route404_EventScript_Runa {
+    trainerbattle_single(TRAINER_RUNA, Route404_Text_RunaIntro, Route404_Text_RunaDefeat)
+    msgbox(Route404_Text_RunaPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route404_Text_RunaIntro {
+    format("You've come up out of the desert, Outsider? Nobody does that. Show me you're real.")
+}
+
+text Route404_Text_RunaDefeat {
+    format("Real enough.")
+}
+
+text Route404_Text_RunaPost {
+    format("The plateau looks flat from below. It isn't, Outsider. It's all edges.")
+}
+
+script Route404_EventScript_Eskil {
+    trainerbattle_single(TRAINER_ESKIL, Route404_Text_EskilIntro, Route404_Text_EskilDefeat)
+    msgbox(Route404_Text_EskilPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route404_Text_EskilIntro {
+    format("Stand still, Outsider! They dive at anything that moves. Oh, you moved.")
+}
+
+text Route404_Text_EskilDefeat {
+    format("Grounded. All of us.")
+}
+
+text Route404_Text_EskilPost {
+    format("The wind comes up those gullies like a fist. My birds lean on it and wait.")
+}
+
+script Route404_EventScript_Magda {
+    trainerbattle_single(TRAINER_MAGDA, Route404_Text_MagdaIntro, Route404_Text_MagdaDefeat)
+    msgbox(Route404_Text_MagdaPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route404_Text_MagdaIntro {
+    format("Sixty years I've walked this plateau, Outsider, and the cracks get longer every one of them. Come. Keep an old woman busy.")
+}
+
+text Route404_Text_MagdaDefeat {
+    format("Hah! That'll do me until next year.")
+}
+
+text Route404_Text_MagdaPost {
+    format("It rained here once. I'd have been four.")
+}
+
+script Route404_EventScript_Ivor {
+    trainerbattle_single(TRAINER_IVOR, Route404_Text_IvorIntro, Route404_Text_IvorDefeat)
+    msgbox(Route404_Text_IvorPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route404_Text_IvorIntro {
+    format("From here you can see Mt. Drake and the dust over 406 at once, Outsider. One of them's where dragons live. Guess which.")
+}
+
+text Route404_Text_IvorDefeat {
+    format("Both, then. You live in both.")
+}
+
+text Route404_Text_IvorPost {
+    format("They nest on the mountain and feed on the plateau. I just follow them back and forth.")
 }

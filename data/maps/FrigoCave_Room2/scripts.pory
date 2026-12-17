@@ -1,0 +1,45 @@
+mapscripts FrigoCave_Room2_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_ICE_STEP_COUNT, 1)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        special(FrigoCave_SetIce)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        setstepcallback(STEP_CB_FRIGO_ICE)
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_ICE_STEP_COUNT, 0: FrigoCave_Room2_EventScript_Fall
+    ]
+}
+
+// Two pools of thin ice. Each holds you once, and sets hard when every square of it has cracked.
+// The ice itself is in src/field_tiksi.c. dev_scripts/tiksi/frigo.py proves that the room can be solved and that nobody can be trapped. Run it
+// with --check after moving anything.
+script FrigoCave_Room2_EventScript_Fall {
+    lockall
+    delay(20)
+    applymovement(LOCALID_PLAYER, moves(set_invisible))
+    waitmovement(0)
+    playse(SE_FALL)
+    delay(60)
+    warphole(MAP_FRIGO_CAVE_BELOW2)
+    waitstate
+}
+
+script FrigoCave_Room2_EventScript_Rolf {
+    trainerbattle_single(TRAINER_ROLF, FrigoCave_Room2_Text_RolfIntro, FrigoCave_Room2_Text_RolfDefeat)
+    msgbox(FrigoCave_Room2_Text_RolfPost, MSGBOX_AUTOCLOSE)
+}
+
+text FrigoCave_Room2_Text_RolfIntro {
+    format("Go on, ask me how I got across, Outsider. I fell in four times! Four! Now it's your turn to have a bad day.")
+}
+
+text FrigoCave_Room2_Text_RolfDefeat {
+    format("Five.")
+}
+
+text FrigoCave_Room2_Text_RolfPost {
+    format("Tread on every square once and the whole sheet locks solid. Leave one out and you'll find out what's underneath.")
+}

@@ -552,6 +552,8 @@ const u32 gTrainerFrontPic_FarmerM[] = INCGFX_U32("graphics/trainers/front_pics/
 const u16 gTrainerPalette_FarmerM[] = INCGFX_U16("graphics/trainers/front_pics/farmer_m.png", ".gbapal");
 const u32 gTrainerFrontPic_FarmerF[] = INCGFX_U32("graphics/trainers/front_pics/farmer_f.png", ".4bpp.smol");
 const u16 gTrainerPalette_FarmerF[] = INCGFX_U16("graphics/trainers/front_pics/farmer_f.png", ".gbapal");
+const u32 gTrainerFrontPic_OldSailor[] = INCGFX_U32("graphics/trainers/front_pics/old_sailor.png", ".4bpp.smol");
+const u16 gTrainerPalette_OldSailor[] = INCGFX_U16("graphics/trainers/front_pics/old_sailor.png", ".gbapal");
 const u32 gTrainerFrontPic_SageLeader[] = INCGFX_U32("graphics/trainers/front_pics/sage_leader.png", ".4bpp.smol");
 const u16 gTrainerPalette_SageLeader[] = INCGFX_U16("graphics/trainers/front_pics/sage_leader.png", ".gbapal");
 
@@ -572,6 +574,7 @@ const u16 gTrainerBackPicPalette_Brendan[] = INCGFX_U16("graphics/trainers/back_
 const u16 gTrainerBackPicPalette_May[] = INCGFX_U16("graphics/trainers/back_pics/may.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Red[] = INCGFX_U16("graphics/trainers/back_pics/red.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Leaf[] = INCGFX_U16("graphics/trainers/back_pics/leaf.png", ".gbapal");
+const u16 gTrainerBackPicPalette_Melati[] = INCGFX_U16("graphics/trainers/back_pics/melati.pal", ".gbapal"); // Leaf in a straw hat
 const u16 gTrainerBackPicPalette_Pokedude[] = INCGFX_U16("graphics/trainers/back_pics/pokedude.png", ".gbapal");
 const u16 gTrainerBackPicPalette_OldMan[] = INCGFX_U16("graphics/trainers/back_pics/old_man.png", ".gbapal");
 
@@ -790,6 +793,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_AROMA_LADY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AromaLady, gTrainerPalette_AromaLady),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_Leaf, gTrainerBackPicPalette_Melati, sBackAnims_Kanto), // Melati, in Rimba Wood
     },
     [TRAINER_PIC_RUIN_MANIAC] =
     {
@@ -1442,6 +1446,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_FARMER_F] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_FarmerF, gTrainerPalette_FarmerF),
+    },
+    [TRAINER_PIC_OLD_SAILOR] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_OldSailor, gTrainerPalette_OldSailor),
     },
     [TRAINER_PIC_SAGE_LEADER] =
     {

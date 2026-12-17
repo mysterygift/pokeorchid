@@ -1,0 +1,204 @@
+mapscripts RimbaWood_MapScripts {
+    // Melati waits a little further on each time.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_HIDE_RIMBA_WOOD_SECOND_PAIR)) {
+            setobjectxyperm(LOCALID_RIMBA_MELATI, 35, 10)
+        } elif (flag(FLAG_HIDE_RIMBA_WOOD_FIRST_PAIR)) {
+            setobjectxyperm(LOCALID_RIMBA_MELATI, 34, 16)
+        } elif (flag(FLAG_RIMBA_WOOD_MET_MELATI)) {
+            setobjectxyperm(LOCALID_RIMBA_MELATI, 20, 31)
+        }
+    }
+}
+
+script RimbaWood_EventScript_Melati {
+    lock
+    faceplayer
+    if (flag(FLAG_HIDE_RIMBA_WOOD_SECOND_PAIR)) {
+        msgbox(format("Melati: Listen. Water! It's the only spring for miles, Outsider.\pThat rock with the moss on it is why people come. They say an Eevee that grows up beside it grows leaves.\pSit down. Let me see to your Pokémon."))
+        call(RimbaWood_EventScript_Heal)
+        release
+        end
+    }
+    if (flag(FLAG_HIDE_RIMBA_WOOD_FIRST_PAIR)) {
+        msgbox(format("Melati: It's lighter this way. There are two more at the next gap, and they're good.\pHold still, all of you."))
+        call(RimbaWood_EventScript_Heal)
+        msgbox(format("Melati: Speak to them when you're ready. I'm right behind you."))
+        release
+        end
+    }
+    if (flag(FLAG_RIMBA_WOOD_MET_MELATI)) {
+        msgbox(format("Melati: There you are, Outsider. These two stand in the gap and won't have anybody pass on their own. So we won't be on our own."))
+        call(RimbaWood_EventScript_Heal)
+        msgbox(format("Melati: Speak to them when you're ready."))
+        release
+        end
+    }
+    msgbox(format("Melati: Stop there, Outsider. You were going to walk into Rimba Wood by yourself, weren't you?\pPeople do, and then I have to go and fetch them. I'm Melati. I grow herbs, and everything I grow comes out of this wood.\pThey fight in twos in here. It's an old custom, from when it wasn't safe to do it any other way. So let's be two. I'll look after your Pokémon, and you look after the fighting."))
+    call(RimbaWood_EventScript_Heal)
+    msgbox(format("Melati: The path doubles back on itself. I'll go on to the first gap and wait for you there."))
+    closemessage
+    setflag(FLAG_RIMBA_WOOD_MET_MELATI)
+    setvar(VAR_0x8004, 20)
+    setvar(VAR_0x8005, 31)
+    call(RimbaWood_EventScript_MelatiGoesOn)
+    release
+}
+
+script RimbaWood_EventScript_Heal {
+    closemessage
+    call(Common_EventScript_OutOfCenterPartyHeal)
+    return
+}
+
+// To VAR_0x8004, VAR_0x8005. She's drawn there when the player comes near
+script RimbaWood_EventScript_MelatiGoesOn {
+    fadescreen(FADE_TO_BLACK)
+    setobjectxyperm(LOCALID_RIMBA_MELATI, VAR_0x8004, VAR_0x8005)
+    removeobject(LOCALID_RIMBA_MELATI)
+    playse(SE_M_POISON_POWDER)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    return
+}
+
+raw `
+@ Both pairs stand across a gap. Melati fights them beside the player.
+RimbaWood_EventScript_FirstPair::
+	lockall
+	faceplayer
+	msgbox RimbaWood_Text_FirstPairIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RimbaWood_EventScript_PairNotYet
+	call RimbaWood_EventScript_ChooseThree
+	goto_if_eq VAR_RESULT, 0, RimbaWood_EventScript_PairNotYet
+	multi_2_vs_2 TRAINER_SUNNIVA, RimbaWood_Text_SunnivaDefeat, TRAINER_EBBE, RimbaWood_Text_EbbeDefeat, PARTNER_MELATI
+	switch VAR_RESULT
+	case 1, RimbaWood_EventScript_FirstPairBeaten
+	goto RimbaWood_EventScript_PairLost
+
+RimbaWood_EventScript_SecondPair::
+	lockall
+	faceplayer
+	msgbox RimbaWood_Text_SecondPairIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RimbaWood_EventScript_PairNotYet
+	call RimbaWood_EventScript_ChooseThree
+	goto_if_eq VAR_RESULT, 0, RimbaWood_EventScript_PairNotYet
+	multi_2_vs_2 TRAINER_ELKA, RimbaWood_Text_ElkaDefeat, TRAINER_JOREN, RimbaWood_Text_JorenDefeat, PARTNER_MELATI
+	switch VAR_RESULT
+	case 1, RimbaWood_EventScript_SecondPairBeaten
+	goto RimbaWood_EventScript_PairLost
+
+@ VAR_RESULT is 0 if the player backs out
+RimbaWood_EventScript_ChooseThree::
+	msgbox RimbaWood_Text_MelatiJoins, MSGBOX_DEFAULT
+	closemessage
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, RimbaWood_EventScript_Chosen
+	special LoadPlayerParty
+RimbaWood_EventScript_Chosen::
+	return
+
+RimbaWood_EventScript_PairNotYet::
+	msgbox RimbaWood_Text_PairNotYet, MSGBOX_DEFAULT
+	releaseall
+	end
+
+RimbaWood_EventScript_PairLost::
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+	end
+`
+
+script RimbaWood_EventScript_FirstPairBeaten {
+    msgbox(format("Sunniva: Two and two. The wood likes it when the numbers are even.\pEbbe: Let them by. My bugs want their supper."))
+    closemessage
+    setflag(FLAG_HIDE_RIMBA_WOOD_FIRST_PAIR)
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_RIMBA_SUNNIVA)
+    removeobject(LOCALID_RIMBA_EBBE)
+    special(HealPlayerParty)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("Melati: That was lovely, Outsider. I've seen to your Pokémon. There's one more gap before the spring, so I'll go on and wait there."))
+    closemessage
+    setvar(VAR_0x8004, 34)
+    setvar(VAR_0x8005, 16)
+    call(RimbaWood_EventScript_MelatiGoesOn)
+    releaseall
+}
+
+script RimbaWood_EventScript_SecondPairBeaten {
+    msgbox(format("Elka: Good. We're only here to see that nobody drinks it dry.\pJoren: Take a mouthful, Outsider. Take two. We're going home."))
+    closemessage
+    setflag(FLAG_HIDE_RIMBA_WOOD_SECOND_PAIR)
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_RIMBA_ELKA)
+    removeobject(LOCALID_RIMBA_JOREN)
+    special(HealPlayerParty)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("Melati: Come and see the spring. Come on!"))
+    closemessage
+    setvar(VAR_0x8004, 35)
+    setvar(VAR_0x8005, 10)
+    call(RimbaWood_EventScript_MelatiGoesOn)
+    releaseall
+}
+
+text RimbaWood_Text_FirstPairIntro {
+    format("Sunniva: It's dark past here, Outsider. We keep it that way.\pEbbe: You'll need two to get by two. Will you fight us?")
+}
+
+text RimbaWood_Text_SecondPairIntro {
+    format("Elka: The spring's behind us. It's the only clean water between Ube and Tanglyn.\pJoren: So we're careful who we let near it. Will you fight us, Outsider?")
+}
+
+text RimbaWood_Text_MelatiJoins {
+    format("Melati: I'm here, Outsider. Choose three, and I'll bring three.")
+}
+
+text RimbaWood_Text_PairNotYet {
+    format("Then go back the way you came. Mind the thorns.")
+}
+
+text RimbaWood_Text_SunnivaDefeat {
+    format("Back into the dark with us…")
+}
+
+text RimbaWood_Text_EbbeDefeat {
+    format("My poor wings!")
+}
+
+text RimbaWood_Text_ElkaDefeat {
+    format("The spring's yours.")
+}
+
+text RimbaWood_Text_JorenDefeat {
+    format("Fair. Two against two.")
+}
+
+script RimbaWood_EventScript_MossRock {
+    msgbox(format("The rock is thick with cool, damp moss. It smells of rain."), MSGBOX_SIGN)
+}
+
+script RimbaWood_EventScript_Thora {
+    trainerbattle_double(TRAINER_THORA, RimbaWood_Text_ThoraIntro, RimbaWood_Text_ThoraDefeat, RimbaWood_Text_ThoraNeedTwo)
+    msgbox(RimbaWood_Text_ThoraPost, MSGBOX_AUTOCLOSE)
+}
+
+text RimbaWood_Text_ThoraIntro {
+    format("Two at a time in this wood, Outsider. That's the custom. I've nobody with me, so I'll be both.")
+}
+
+text RimbaWood_Text_ThoraDefeat {
+    format("Both of me lose, then.")
+}
+
+text RimbaWood_Text_ThoraPost {
+    format("The wood was here before the desert. It grew thorns because it meant to stay.")
+}
+
+text RimbaWood_Text_ThoraNeedTwo {
+    format("Come back with two that can stand, Outsider. Fair is fair.")
+}

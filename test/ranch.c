@@ -18,6 +18,7 @@
 #include "random.h"
 #include "ranch.h"
 #include "ranch_hands.h"
+#include "ranch_shows.h"
 #include "regions.h"
 #include "rtc.h"
 #include "save.h"
@@ -31,6 +32,7 @@
 #include "constants/ranch.h"
 #include "constants/region_map_sections.h"
 #include "constants/species.h"
+#include "constants/voyages.h"
 
 #define RANCH (&gSaveBlock3Ptr->ranch)
 
@@ -838,8 +840,12 @@ TEST("Ranch: even the longest report fits the phone's box and its buffer")
     for (i = 0; i < RANCH_HAND_COUNT; i++)
         RANCH->hands[i] = (struct RanchHand){.who = RANCH_PERSON_WEI_JIE, .away = TRUE};
     RANCH->books[0][RANCH_BOOK_WAGES] = -9999999;
+    RANCH->loanPaymentsLeft = 18; // with nothing in the account
+    RANCH->buildings |= 1 << RANCH_BUILDING_SHOW_RING;
+    FakeRtc_AdvanceTimeBy(RanchShow_GetDaysLeft(), 0, 0, 0);
     Ranch_GetPhoneReport(gStringVar4);
-    EXPECT_LT(StringLength(gStringVar4), 900);
+    EXPECT(Contains(gStringVar4, COMPOUND_STRING("the show today")));
+    EXPECT_LT(StringLength(gStringVar4), 1000);
     text[1] = EOS;
     for (line = gStringVar4; *line != EOS; line++)
     {
@@ -1544,4 +1550,33 @@ TEST("Ranch: a ranch from before breeding carries on as it was")
     for (i = 0; i < 6; i++)
         EXPECT_EQ(Personality(i), GetBoxMonData(&before[i], MON_DATA_PERSONALITY));
     Free(before);
+}
+
+TEST("Ranch: the old sailor waits for the last quest and for the Champion, whichever comes last")
+{
+    u32 quest = 0, champion = 0;
+
+    PARAMETRIZE { quest = RANCH_QUEST_COUNT - 1; champion = TRUE; }
+    PARAMETRIZE { quest = RANCH_QUEST_COUNT; champion = FALSE; }
+    PARAMETRIZE { quest = RANCH_QUEST_COUNT; champion = TRUE; }
+    StartRanch();
+    RANCH->quest = quest;
+    if (champion)
+        FlagSet(FLAG_SYS_GAME_CLEAR);
+    else
+        FlagClear(FLAG_SYS_GAME_CLEAR);
+    EXPECT_EQ(Ranch_IsSailorHere(), quest == RANCH_QUEST_COUNT && champion);
+    FlagClear(FLAG_SYS_GAME_CLEAR);
+}
+
+void Voyage_CheckCode(void); // a special
+
+TEST("Ranch: the old sailor's password is the one that opens the Sevii Islands")
+{
+    FlagClear(FLAG_VOYAGE_SEVII);
+    StringCopy(gStringVar2, COMPOUND_STRING("Seagallop"));
+    Voyage_CheckCode();
+    EXPECT_EQ(gSpecialVar_Result, VOYAGE_DEST_SEVII);
+    EXPECT(FlagGet(FLAG_VOYAGE_SEVII));
+    FlagClear(FLAG_VOYAGE_SEVII);
 }

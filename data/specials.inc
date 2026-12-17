@@ -669,3 +669,4 @@ gSpecials::
 	def_special RegolisShrine_SetSand
 	def_special RegolisShrine_LetSandRunOut
 	def_special RegolisShrine_HasSandRunOut
+	def_special FrigoCave_SetIce

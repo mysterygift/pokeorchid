@@ -39,7 +39,7 @@ const struct SpritePalette *Tiksi_GetFieldEffectPalette(const struct SpritePalet
     if (palette->tag != FLDEFF_PAL_TAG_GENERAL_1 || !IsTiksiOverworld())
         return palette;
     PlayerGetDestCoords(&x, &y);
-    if ((gMapHeader.mapLayout->secondaryTileset == &gTileset_Tiksi || gMapHeader.mapLayout->secondaryTileset == &gTileset_TiksiDesert)
+    if ((gMapHeader.mapLayout->secondaryTileset == &gTileset_Tiksi || gMapHeader.mapLayout->secondaryTileset == &gTileset_TiksiDesert || gMapHeader.mapLayout->secondaryTileset == &gTileset_TiksiNorth || gMapHeader.mapLayout->secondaryTileset == &gTileset_DrakeCamp || gMapHeader.mapLayout->secondaryTileset == &gTileset_TiksiSnow)
      && MapGridGetMetatileIdAt(x, y) >= NUM_METATILES_IN_PRIMARY)
         return &sSpritePalette_TiksiSandFieldEffect1;
     return &sSpritePalette_TiksiFieldEffect1;
@@ -487,3 +487,141 @@ void RegolisShrine_BoulderPushed(struct ObjectEvent *boulder)
     LockPlayerFieldControls();
     MoveSand(before, shut, FALSE);
 }
+
+// Frigo Cave's thin ice. The first step on a square cracks it and the second goes through, into the cave below. Once a pool has cracked all
+// over, it sets hard and the icicles beyond it come down, for good (VAR_FRIGO_ICE, a bit for each pool). Until then, leaving the room makes its
+// ice whole again. dev_scripts/tiksi/frigo.py proves that the rooms can be solved and that nobody can be trapped. Its rules must match these.
+#define FRIGO_POOLS       3
+#define FRIGO_CRACK_DELAY 4
+#define FRIGO_SHAKE_TIME  24
+
+enum
+{
+    ICE_START,
+    ICE_WAIT,
+    ICE_CRACK,
+    ICE_BREAK,
+    ICE_SHAKE,
+};
+
+#define tState data[1] // data[0] is the callback's number
+#define tPrevX data[2]
+#define tPrevY data[3]
+#define tIceX  data[4]
+#define tIceY  data[5]
+#define tTimer data[6]
+
+static bool32 IsFrigoPoolLeft(u32 pool)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+
+    for (s32 y = 0; y < layout->height; y++)
+    {
+        for (s32 x = 0; x < layout->width; x++)
+        {
+            if (MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET) == METATILE_FrigoCave_ThinIce + pool)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// When a room loads, and when a pool sets
+void FrigoCave_SetIce(void)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    u32 set = VarGet(VAR_FRIGO_ICE);
+
+    for (s32 y = 0; y < layout->height; y++)
+    {
+        for (s32 x = 0; x < layout->width; x++)
+        {
+            u32 metatile = layout->map[y * layout->width + x] & MAPGRID_METATILE_ID_MASK;
+
+            if (metatile >= METATILE_FrigoCave_ThinIce && metatile < METATILE_FrigoCave_ThinIce + FRIGO_POOLS)
+            {
+                if ((set >> (metatile - METATILE_FrigoCave_ThinIce)) & 1)
+                    MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, METATILE_FrigoCave_FirmIce);
+            }
+            else if (metatile >= METATILE_FrigoCave_Icicles && metatile < METATILE_FrigoCave_Shards)
+            {
+                u32 icicle = metatile - METATILE_FrigoCave_Icicles;
+
+                if ((set >> (icicle / 2)) & 1)
+                    MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, (icicle & 1) ? METATILE_FrigoCave_Shards : METATILE_FrigoCave_Floor);
+            }
+        }
+    }
+}
+
+void FrigoCaveIcePerStepCallback(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    s16 x, y;
+    u32 metatile;
+
+    switch (tState)
+    {
+    case ICE_START:
+        PlayerGetDestCoords(&tPrevX, &tPrevY);
+        tState = ICE_WAIT;
+        break;
+    case ICE_WAIT:
+        PlayerGetDestCoords(&x, &y);
+        if (x == tPrevX && y == tPrevY)
+            break;
+        tPrevX = tIceX = x;
+        tPrevY = tIceY = y;
+        tTimer = FRIGO_CRACK_DELAY;
+        metatile = MapGridGetMetatileIdAt(x, y);
+        if (metatile >= METATILE_FrigoCave_ThinIce && metatile < METATILE_FrigoCave_ThinIce + FRIGO_POOLS)
+            tState = ICE_CRACK;
+        else if (metatile == METATILE_FrigoCave_CrackedIce)
+            tState = ICE_BREAK;
+        break;
+    case ICE_CRACK:
+        if (tTimer-- > 0)
+            break;
+        metatile = MapGridGetMetatileIdAt(tIceX, tIceY);
+        MapGridSetMetatileIdAt(tIceX, tIceY, METATILE_FrigoCave_CrackedIce);
+        tState = ICE_WAIT;
+        if (IsFrigoPoolLeft(metatile - METATILE_FrigoCave_ThinIce))
+        {
+            PlaySE(SE_ICE_CRACK);
+            CurrentMapDrawMetatileAt(tIceX, tIceY);
+            break;
+        }
+        VarSet(VAR_FRIGO_ICE, VarGet(VAR_FRIGO_ICE) | 1 << (metatile - METATILE_FrigoCave_ThinIce));
+        FrigoCave_SetIce();
+        DrawWholeMapView();
+        PlaySE(SE_ICE_STAIRS);
+        SetCameraPanningCallback(NULL);
+        tTimer = FRIGO_SHAKE_TIME;
+        tState = ICE_SHAKE;
+        break;
+    case ICE_BREAK:
+        if (tTimer-- > 0)
+            break;
+        PlaySE(SE_ICE_BREAK);
+        MapGridSetMetatileIdAt(tIceX, tIceY, METATILE_FrigoCave_Hole);
+        CurrentMapDrawMetatileAt(tIceX, tIceY);
+        VarSet(VAR_ICE_STEP_COUNT, 0); // the room's script takes it from here
+        tState = ICE_WAIT;
+        break;
+    case ICE_SHAKE:
+        SetCameraPanning(0, (tTimer & 2) ? 1 : -1);
+        if (tTimer-- > 0)
+            break;
+        SetCameraPanning(0, 0);
+        InstallCameraPanAheadCallback();
+        tState = ICE_WAIT;
+        break;
+    }
+}
+
+#undef tState
+#undef tPrevX
+#undef tPrevY
+#undef tIceX
+#undef tIceY
+#undef tTimer

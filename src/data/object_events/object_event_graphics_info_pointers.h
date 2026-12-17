@@ -417,6 +417,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hotelier;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Banker;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BigBoss;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FarmerM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OldSailor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FarmerF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Carmine;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PurpleMochi;
@@ -878,6 +879,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BIG_BOSS] = &gObjectEventGraphicsInfo_BigBoss,
     [OBJ_EVENT_GFX_FARMER_M] = &gObjectEventGraphicsInfo_FarmerM,
     [OBJ_EVENT_GFX_FARMER_F] = &gObjectEventGraphicsInfo_FarmerF,
+    [OBJ_EVENT_GFX_OLD_SAILOR] = &gObjectEventGraphicsInfo_OldSailor,
     [OBJ_EVENT_GFX_CARMINE] = &gObjectEventGraphicsInfo_Carmine,
     [OBJ_EVENT_GFX_PURPLE_MOCHI] = &gObjectEventGraphicsInfo_PurpleMochi,
     [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,

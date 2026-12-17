@@ -20,7 +20,7 @@
 #define RANCH_ROAD_READY            2 // he only has to be asked. Then his cousin Deng comes to run the ranch
 #define RANCH_ROAD_OPEN             3
 
-// What's been built, a bit each in gSaveBlock3Ptr->ranch.buildings. These are saved. The paddocks, the bunkhouse and the hatchery are for sale so far
+// What's been built, a bit each in gSaveBlock3Ptr->ranch.buildings. These are saved. Deng builds them all
 #define RANCH_BUILDING_PADDOCK      0
 #define RANCH_BUILDING_MILKING_SHED 1
 #define RANCH_BUILDING_BUNKHOUSE    2
@@ -51,7 +51,7 @@
 #define RANCH_WORK_MUSHROOMS        5
 #define RANCH_WORK_HAULAGE          6 // a driver's cart, from phase 10
 #define RANCH_WORK_HERDING          7 // collects from the whole paddock
-#define RANCH_WORK_SHOWS            8 // from phase 12
+#define RANCH_WORK_SHOWS            8 // it does nothing else, and has an edge at them
 #define RANCH_WORK_COMPANY          9 // Ditto: it makes nothing, and it's only here to breed
 #define RANCH_WORK_COUNT            10
 
@@ -94,7 +94,13 @@
 #define RANCH_PLACE_HAY2            15
 #define RANCH_PLACE_SIGN2           16
 #define RANCH_PLACE_POND            17
-#define RANCH_PLACE_NONE            18
+#define RANCH_PLACE_BIG_BARN        18
+#define RANCH_PLACE_BALES           19 // beside it
+#define RANCH_PLACE_MILKING_SHED    20
+#define RANCH_PLACE_CHURN           21 // either side of the milking shed
+#define RANCH_PLACE_CHURN2          22
+#define RANCH_PLACE_RING_SIGN       23
+#define RANCH_PLACE_NONE            24
 
 // Looking after one animal: Ranch_PushCareMenu
 #define RANCH_CARE_FEED             0
@@ -161,6 +167,9 @@
 #define RANCH_TIP_EGG_READY         8
 #define RANCH_TIP_EGG               9
 #define RANCH_TIP_AWAY              10 // a hand, until they can be paid
+#define RANCH_TIP_SHOW              11 // there's one today
+#define RANCH_TIP_SHOW_SOON         12 // or tomorrow
+#define RANCH_TIP_SAILOR            13 // there's an old one at the gate
 
 // The account's headings: gSaveBlock3Ptr->ranch.books. Only what the hands, the orders and the ranch itself do goes through the
 // account. What the player sells or buys in person is their purse's
@@ -208,6 +217,23 @@
 #define RANCH_ORDER_PAIRED          6
 #define RANCH_ORDER_ITEM            7 // it's holding something
 #define RANCH_ORDER_PRODUCE         8 // there's something to collect first
+
+// A day at the show ring
+#define RANCH_SHOW_ENTRIES          4
+#define RANCH_SHOW_PLAYER           1 // second from the left
+
+// RanchShow_Check: whether one of the herd can be entered. The first two can
+#define RANCH_SHOW_READY            0
+#define RANCH_SHOW_NOT_BRUSHED      1 // it'll lose marks
+#define RANCH_SHOW_HUNGRY           2
+#define RANCH_SHOW_YOUNG            3
+#define RANCH_SHOW_DENGS            4
+#define RANCH_SHOW_NOBODY           5
+
+// RanchShow_GetHere
+#define RANCH_SHOW_STATE_OPEN       0
+#define RANCH_SHOW_STATE_ENTERED    1 // one entry each
+#define RANCH_SHOW_STATE_OVER       2
 
 #define RANCH_HAND_COUNT            3 // at once, with the bunkhouse
 

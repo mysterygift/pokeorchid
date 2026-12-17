@@ -6,6 +6,7 @@
 #include "field_camera.h"
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
+#include "field_tiksi.h"
 #include "field_special_scene.h"
 #include "field_tasks.h"
 #include "fieldmap.h"
@@ -74,6 +75,7 @@ static const TaskFunc sPerStepCallbacks[] =
     [STEP_CB_ICEFALL_CAVE]      = IcefallCaveIcePerStepCallback,
     [STEP_CB_RIGGED_MACHINES]   = RiggedMachinesPerStepCallback,
     [STEP_CB_CASINO_CAGES]      = CasinoCagesPerStepCallback,
+    [STEP_CB_FRIGO_ICE]         = FrigoCaveIcePerStepCallback,
 };
 
 // The positions of each map space with crackable ice in Icefall Cave.

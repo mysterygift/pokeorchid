@@ -43,6 +43,7 @@ Everybody on Choi's team either eats too much or looks like they'd like a carrot
 - **`VAR_CHOI_STORY` is 4** (`CHOI_STORY_EON`) from the moment the captain has explained the chart. Nothing here uses a higher number, so C2 can carry on from 5. C2 should wait for it to be 4 as well as for
   `FLAG_TEAM_TORRENT_FINISHED`.
 - **Choi got away,** by boat, unhurt and still eating. The player has beaten Choi once. `TRAINER_TYCOON_CHOI` is that battle, so the last one needs a slot of its own, and a higher level: this team stops at 65, and Matt's is 70 to 72.
+  Take one marked `// FREE` in `opponents.h`, but not 592 to 600: Pak's last battle has those, on `claude/battle-resort-villa`.
 - **Choi has no ship.** The captain took the Twenty-Four Carrot back. Choi said there's always another boat, that Team Torrent has a good many, and that they'll be going cheap before long.
 - **The player has heard that Choi knows a quiet pier** where nobody asks questions. A letter in Cabin 4 says the same, and is signed "F." Neither says where it is, and nobody has said Furong or Tiksi. The letter can be C2's clue.
 - **Nothing here mentions** bad dreams, Darkrai, Cresselia, or anybody sleeping badly. That's still C2's to tell.
@@ -68,6 +69,7 @@ Everybody on Choi's team either eats too much or looks like they'd like a carrot
 - The end on the jetty, both straight off the ship and after coming back to Tosa Port on foot. The captain's lines before and after the word has been used.
 - `SOULDEW` typed on the keyboard screen at the old sailor, and the boat taken to Eon Island.
 - Saving aboard and loading again, and the region map aboard.
+- Again after merging Tiksi phases 7 and 8 and ranch phases 11 to 13: Telok, the end aboard and on the jetty, and all three of the old sailor's words (`SEAGALLOP`, `DELTA`, `SOULDEW`) in one save. No slot, variable or sprite of this story had to move.
 
 Still to come: the owner's play-test, how hard the battles are with a real team, and the music by ear.
 

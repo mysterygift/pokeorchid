@@ -12,5 +12,6 @@
 #define STEP_CB_ICEFALL_CAVE        8
 #define STEP_CB_RIGGED_MACHINES     9
 #define STEP_CB_CASINO_CAGES       10
+#define STEP_CB_FRIGO_ICE          11
 
 #endif // GUARD_CONSTANTS_FIELD_TASKS_H
