@@ -16033,54 +16033,59 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Extreme Speed
 - Swords Dance
 
-=== TRAINER_CHANGU_TOWER_ARCHIE ===
-Name: Archie
+=== TRAINER_CHANGU_TOWER_MATT ===
+Name: Matt
 Class: Aqua Leader
-Pic: Aqua Leader Archie
+Pic: Aqua Admin M
 Gender: Male
 Music: Aqua
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching
+
+Pelipper
+Level: 41
+Ability: Drizzle
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Surf
+- Air Slash
+- Roost
+- Protect
 
 Crobat
-Level: 41
+Level: 42
+Ability: Inner Focus
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Air Slash
 - Cross Poison
 - Bite
 - Confuse Ray
 
-Cloyster
+Muk-Alola
 Level: 42
+Ability: Poison Touch
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Icicle Spear
-- Razor Shell
-- Spikes
-- Protect
+- Poison Jab
+- Knock Off
+- Shadow Sneak
+- Disable
 
-Tentacruel
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Brine
-- Sludge Bomb
-- Toxic Spikes
-- Barrier
-
-Houndoom
+Basculegion
 Level: 43
+Ability: Adaptability
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Crunch
-- Flamethrower
-- Thunder Fang
-- Beat Up
-
-Sharpedo @ Sitrus Berry
-Level: 44
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Crunch
-- Waterfall
-- Ice Fang
+- Liquidation
 - Aqua Jet
+- Crunch
+- Ice Fang
+
+Swampert @ Sitrus Berry
+Level: 44
+Ability: Torrent
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Waterfall
+- Earthquake
+- Rock Slide
+- Protect
 
 === TRAINER_CHANGU_CARGO_GRUNT ===
 Name: Grunt
@@ -20946,9 +20951,9 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Scary Face
 
 === TRAINER_COLD_STORAGE_LEADER ===
-Name: Archie
+Name: Matt
 Class: Aqua Leader
-Pic: Aqua Leader Archie
+Pic: Aqua Admin M
 Gender: Male
 Music: Aqua
 Double Battle: No

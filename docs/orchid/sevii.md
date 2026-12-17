@@ -312,7 +312,7 @@ Then the player can battle it and catch it.
 
 **None of the four can be lost.** The caves wait for the birds to be *caught*, so one that faints or gets away has to come back. Each has a "caught" flag, and unless it's set the Pokémon is there again the next time the map loads.
 
-**Maxie plays once,** and it's the only scene he has. He has no battle. Archie was beaten in Changu's control tower, so the player knows something Maxie doesn't, and can't tell him.
+**Maxie plays once,** and it's the only scene he has. He has no battle. Archie isn't anywhere in Tosa, so the player has no answer for him.
 
 ## Order and levels
 

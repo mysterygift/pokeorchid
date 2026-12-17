@@ -26,7 +26,7 @@ All from 17 December 2026.
 - **The final Tosa encounter with Matt is on a big ship anchored off the coast of Wavebreak Town.** It isn't under Changu Airport.
 - **Courtney is arrested** after the battle on Kantu Peak.
 - **Inka City's Gym can only be challenged once Matt is beaten and has left Tosa.** Frea's Badge comes last, so the League waits for Matt too. This replaces an earlier idea of having the League's guards check for it.
-- **Archie isn't in this game. It's only Matt.** Archie was a placeholder in Changu's control tower, and that battle should be Matt's. See "Matt in the control tower".
+- **Archie isn't in this game. It's only Matt.** Archie was a placeholder in Changu's control tower, and that battle is now Matt's. See "Matt in the control tower".
 - **Courtney was brought to Tosa by Shelly,** after Team Magma was defeated years ago. That's her motive, and her lines have to show the bond between them.
 - **Her dialogue is all in full sentences.** I've done the same for the story's other lines in this plan.
 - **The sage at the falls gives Waterfall,** because they recognise the player as a prominent and capable Trainer who has earned the trust of their Pokémon.
@@ -60,7 +60,7 @@ Already decided elsewhere, and kept to here:
 
 One variable, `VAR_WATER_PLANT_STATE`, holds the stage. Stages 2 to 4 count three things, in any order:
 
-`FLAG_BADGE06_GET` (Marina), `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED` (Matt in the control tower; the name is left over from the placeholder), `FLAG_BADGE07_GET` (Larry).
+`FLAG_BADGE06_GET` (Marina), `FLAG_CHANGU_TOWER_MATT_DEFEATED` (Matt in the control tower), `FLAG_BADGE07_GET` (Larry).
 
 Counting them, rather than naming one for each stage, means it doesn't matter which the player does first. The stage also goes up by **one at most each time the player enters a town**. So somebody who does all three before going to the Desalination Plant still sees every stage. Stage 5 needs nothing more: it comes at the next town after stage 4. That makes stage 4 the shortest.
 
@@ -557,7 +557,7 @@ These need the same change: `desalination_plant.md`, and the Inka lines in `dev_
 | `TODO.md`, the broad plot | Matt is beaten in Tosa, escapes, and flees to Tiksi with the team. The five Regis and the last battle, on Mt. Drake, belong to Tiksi |
 | `TODO.md`, Inka City | Team Torrent's hidden base was there, behind Marlin Co. The owner has moved Marlin Co. to the Industrial Park |
 | Under Changu Airport | Torrent's base is built, and opens after the control tower. The owner is working on the floors below |
-| Changu's control tower | Archie, as a placeholder. It should be Matt, which makes the ship the third battle with Matt in Tosa |
+| Changu's control tower | Matt, after the sixth Badge, so the ship is the third battle with Matt in Tosa |
 | Captain Stern, after the League | A Torrent ship left Wavebreak Town at night. "Her last crossing took a full crew over" |
 | `desalination_plant.md` | Matt's first battle, beside Courtney, Lv. 37 to 39 |
 
@@ -642,29 +642,35 @@ This is big enough to need a plan of its own before it's built.
 
 ## Matt in the control tower
 
-**The owner's decision, 17 December 2026:** the battle at the top of Changu's control tower is Matt's. Archie was only holding the place. It isn't part of the water plant, but this story counts on it, so the changes are listed here. **None of them is made yet.**
+**The owner's decision, 17 December 2026:** the battle at the top of Changu's control tower is Matt's. Archie was only holding the place. **This is done,** on the owner's go-ahead the same day.
 
 It comes after the sixth Badge, so it's the player's second battle with Matt: the boiler hall (37 to 39), **the tower (41 to 44)**, the ship (47 to 49), then Tiksi (70 to 72).
 
-| Where | Now | Instead |
-|---|---|---|
-| `ChanguAirport_Tower`, the sprite | Archie's | Matt's, as in the boiler hall |
-| `TRAINER_CHANGU_TOWER_ARCHIE` | Archie: Crobat 41, Cloyster 42, Tentacruel 42, Houndoom 43, Sharpedo 44 | Matt, in the same slot: Pelipper 41, Crobat 42, Alolan Muk 42, Basculegion 43, Swampert 44. The boiler hall's three are all in it |
-| The tower's lines | Archie's | Below |
-| `DesalinationPlant_BoilerHall`, Matt beaten | Archie will want to hear about you. I'll tell him some of it. | Matt: I'll remember you, and I don't say that to many people. |
-| `MtDrake_4F`, Brine | Shelly had a page on you. Archie had two. Both of them thought it was about trees. | Brine: Shelly had a page on you. She thought this was all about trees. |
-| `TiksiTemple_Hall`, Matt | Archie wanted to save the sea. I only want to own it. | **Can stay.** Matt was Archie's admin in Team Aqua, years ago in Hoenn |
-| `ColdStorageTest` | Shelly and Archie | A test map. Change it or leave it |
-| Names in the code | `TRAINER_CHANGU_TOWER_ARCHIE`, `FLAG_CHANGU_TOWER_ARCHIE_DEFEATED` | `..._MATT...`, all at once. The flag's number must stay the same, for saves. The casino uses it too |
-| Other plans | `desalination_plant.md`, `pinestamp_tycoon.md`, `power_plant.md`, `sevii.md`, `tiksi.md` | Each calls the tower's battle Archie's. Sevii's Maxie can still wonder where Archie is, but the player no longer knows |
+| Where | What changed |
+|---|---|
+| `ChanguAirport_Tower` | Matt's sprite and lines. It's the same sprite as the grunts', as in the boiler hall and in Tiksi |
+| `TRAINER_CHANGU_TOWER_MATT` | The same Trainer slot, with Matt's team: Pelipper 41, Crobat 42, Alolan Muk 42, Basculegion 43, Swampert 44. The levels are the same as before |
+| `DesalinationPlant_BoilerHall`, `MtDrake_4F` | One line each no longer mentions Archie |
+| `ColdStorageTest` | Matt there too, though it's only a test map |
+| `FLAG_CHANGU_TOWER_MATT_DEFEATED` | The old flag with a new name and the same number, so saves still work. The casino uses it too |
+| `TiksiTemple_Hall` | **Left alone:** "Archie wanted to save the sea. I only want to own it." Archie led Team Aqua years ago in Hoenn |
+| The other plans | They all say Matt now |
 
 In the tower, with the grunts listening:
 
 > Matt: A plane lands here every ninety seconds, and it's full of people.
-> Matt: It's you again. Somebody had to Teleport you out of our last meeting.
+> Matt: Every one of them takes something from Tosa.
+
+Then one of two lines, because the player can get here without having been to the Desalination Plant until the Power Plant is joined to the fifth Badge:
+
+| Before | Matt says |
+|---|---|
+| Already met in the boiler hall | Matt: It's you again. Somebody had to Teleport you out of our last meeting. |
+| Not met yet | Matt: So you're the one Shelly keeps talking about. |
+
 > Matt: This land belonged to the Pokémon first. I'm only giving it back.
 
-Beaten:
+Beaten, again with two versions of the first line ("Shelly told me you were good, and I should have listened." for a first meeting):
 
 > Matt: That's twice now, and I'm starting to take it personally.
 > Matt: Enjoy the view, {PLAYER}. This tower was never the prize.
