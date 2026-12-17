@@ -33,8 +33,8 @@
       "x": 7,
       "y": 12,
       "elevation": 3,
-      "dest_map": "MAP_FRIGO_CAVE_EXTERIOR",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_FRIGO_CAVE_ROOM3",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

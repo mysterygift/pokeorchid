@@ -1838,6 +1838,7 @@ script PinestampAllotments_EventScript_Board {
     switch (var(VAR_RESULT)) {
         case 0:
             call(PinestampAllotments_EventScript_BoardMarket)
+            call(RanchShow_EventScript_Board)
         case 1:
             call(PinestampAllotments_EventScript_BoardOrders)
         case 2:

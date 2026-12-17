@@ -1212,6 +1212,18 @@ const struct Tileset gTileset_TiksiDesert =
     .callback = NULL,
 };
 
+// Routes 406 and 408 (Tiksi), which touch Tanglyn Town: the same numbers below 0x2C0, then the town's pieces that can be seen from them, cracked earth and an old wall.
+const struct Tileset gTileset_TiksiNorth =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TiksiNorth,
+    .palettes = gTilesetPalettes_TiksiNorth,
+    .metatiles = gMetatiles_TiksiNorth,
+    .metatileAttributes = gMetatileAttributes_TiksiNorth,
+    .callback = NULL,
+};
+
 // Regolis Shrine's three puzzle rooms: gTileset_Cave's brown rock, with sandfalls, cracks and dunes. Written by dev_scripts/tiksi/regolis.py
 const struct Tileset gTileset_RegolisShrine =
 {
@@ -1222,6 +1234,90 @@ const struct Tileset gTileset_RegolisShrine =
     .metatiles = gMetatiles_RegolisShrine,
     .metatileAttributes = gMetatileAttributes_RegolisShrine,
     .callback = NULL,
+};
+
+// Tanglyn Town's Mural Hall: some of gTileset_LilycoveMuseum, and six slabs of painted rock. Written by dev_scripts/tiksi/murals.py
+const struct Tileset gTileset_MuralHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MuralHall,
+    .palettes = gTilesetPalettes_MuralHall,
+    .metatiles = gMetatiles_MuralHall,
+    .metatileAttributes = gMetatileAttributes_MuralHall,
+    .callback = NULL,
+};
+
+// Drake Base Camp and Mt. Drake's North Face: gTileset_Tiksi's numbers below 0x2C0, then the camp's buildings and tents. Written by dev_scripts/tiksi/camp.py
+const struct Tileset gTileset_DrakeCamp =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DrakeCamp,
+    .palettes = gTilesetPalettes_DrakeCamp,
+    .metatiles = gMetatiles_DrakeCamp,
+    .metatileAttributes = gMetatileAttributes_DrakeCamp,
+    .callback = NULL,
+};
+
+// Route 409 and Frigo Cave's outside: gTileset_Tiksi's numbers below 0x2C0, then Kantu Peak's snow, pack ice and the lodge. Written by dev_scripts/tiksi/snow.py
+const struct Tileset gTileset_TiksiSnow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TiksiSnow,
+    .palettes = gTilesetPalettes_TiksiSnow,
+    .metatiles = gMetatiles_TiksiSnow,
+    .metatileAttributes = gMetatileAttributes_TiksiSnow,
+    .callback = NULL,
+};
+
+// Frigo Cave: gTileset_Cave's blue ice, with thin ice, icicles and a natural mouth. Written by dev_scripts/tiksi/frigo.py
+const struct Tileset gTileset_FrigoCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FrigoCave,
+    .palettes = gTilesetPalettes_FrigoCave,
+    .metatiles = gMetatiles_FrigoCave,
+    .metatileAttributes = gMetatileAttributes_FrigoCave,
+    .callback = NULL,
+};
+
+// The Tiksi Temple on Mt. Drake's summit: broken stone above a sea of cloud. Written by dev_scripts/tiksi/temple.py
+const struct Tileset gTileset_TiksiTemple =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TiksiTemple,
+    .palettes = gTilesetPalettes_TiksiTemple,
+    .metatiles = gMetatiles_TiksiTemple,
+    .metatileAttributes = gMetatileAttributes_TiksiTemple,
+    .callback = NULL,
+};
+
+// Inside Tanoby Delta: the cave's pale rock in the delta's sandstone. Written by dev_scripts/tiksi/chamber.py
+const struct Tileset gTileset_TanobyChamber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TanobyChamber,
+    .palettes = gTilesetPalettes_TanobyChamber,
+    .metatiles = gMetatiles_TanobyChamber,
+    .metatileAttributes = gMetatileAttributes_TanobyChamber,
+    .callback = NULL,
+};
+
+// The vents under Mt. Drake: the cave's rock turned red, with lava and steam vents. Written by dev_scripts/tiksi/vents.py
+const struct Tileset gTileset_DrakeVents =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DrakeVents,
+    .palettes = gTilesetPalettes_DrakeVents,
+    .metatiles = gMetatiles_DrakeVents,
+    .metatileAttributes = gMetatileAttributes_DrakeVents,
+    .callback = InitTilesetAnim_Cave,
 };
 
 const struct Tileset gTileset_Underwater =

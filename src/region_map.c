@@ -1709,6 +1709,14 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
     sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
 }
 
+// Battle Resort is shut until the Battle Park opens, even for a save that has been there already (see CorralCity/scripts.pory)
+static bool32 CanFlyToLocation(u32 mapsec, u32 visitedFlag)
+{
+    if (mapsec == MAPSEC_BATTLE_RESORT && !FlagGet(FLAG_TEAM_TORRENT_FINISHED))
+        return FALSE;
+    return FlagGet(visitedFlag);
+}
+
 static u8 GetMapsecType(mapsec_u16_t mapSecId)
 {
     switch (mapSecId)
@@ -1764,7 +1772,7 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_POKETOPIA_GATE:
         return FlagGet(FLAG_VISITED_POKETOPIA_GATE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_BATTLE_RESORT:
-        return FlagGet(FLAG_VISITED_BATTLE_RESORT) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+        return CanFlyToLocation(MAPSEC_BATTLE_RESORT, FLAG_VISITED_BATTLE_RESORT) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_TANGLYN_TOWN:   // Tiksi
         return FlagGet(FLAG_VISITED_TANGLYN_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_DRAKE_BASE_CAMP:   // Tiksi
@@ -2623,7 +2631,7 @@ static void CreateFlyDestIcons(void)
         {
             gSprites[spriteId].oam.shape = shape;
 
-            if (FlagGet(sFlyLocations[i].flag))
+            if (CanFlyToLocation(sFlyLocations[i].mapsec, sFlyLocations[i].flag))
                 gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
             else
                 shape += 3;

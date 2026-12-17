@@ -1,0 +1,58 @@
+mapscripts MtDrake_4F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_HIDE_DRAKE_3F_BOULDERS)
+    }
+}
+
+// Brine stands in a gap one square wide, so nobody gets to the Peak without this battle.
+
+script MtDrake_4F_EventScript_Grunt9 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_9, MtDrake_4F_Text_Grunt9Intro, MtDrake_4F_Text_Grunt9Defeat)
+    msgbox(MtDrake_4F_Text_Grunt9Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_4F_Text_Grunt9Intro {
+    format("How are you climbing that? We had to use ropes!")
+}
+
+text MtDrake_4F_Text_Grunt9Defeat {
+    format("A Sneasler. Nobody gave US a Sneasler.")
+}
+
+text MtDrake_4F_Text_Grunt9Post {
+    format("They said we'd be setting Pokémon free. I haven't opened one cage since I joined.")
+}
+
+script MtDrake_4F_EventScript_Grunt10 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_10, MtDrake_4F_Text_Grunt10Intro, MtDrake_4F_Text_Grunt10Defeat)
+    msgbox(MtDrake_4F_Text_Grunt10Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_4F_Text_Grunt10Intro {
+    format("Stop right there! Brine said nobody goes up while the boss is fishing.")
+}
+
+text MtDrake_4F_Text_Grunt10Defeat {
+    format("Fishing. Did I say fishing?")
+}
+
+text MtDrake_4F_Text_Grunt10Post {
+    format("Forget I said that. Forget all of it.")
+}
+
+script MtDrake_4F_EventScript_Brine {
+    trainerbattle_single(TRAINER_BRINE, MtDrake_4F_Text_BrineIntro, MtDrake_4F_Text_BrineDefeat)
+    msgbox(MtDrake_4F_Text_BrinePost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_4F_Text_BrineIntro {
+    format("Brine: {PLAYER}. Shelly had a page on you. Archie had two. Both of them thought it was about trees.\pI do the accounts, so I know what it's about. I get paid when the net comes up. Not before.")
+}
+
+text MtDrake_4F_Text_BrineDefeat {
+    format("Brine: That's a loss, then. I'll write it down.")
+}
+
+text MtDrake_4F_Text_BrinePost {
+    format("Brine: Go on up. He's expecting you. He's been expecting you since you set foot in Tiksi.\pAsk him who woke the giants. Then ask yourself.")
+}

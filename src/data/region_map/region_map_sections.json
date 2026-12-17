@@ -814,40 +814,52 @@
       "width": 0
     },
     {
-      "id": "MAPSEC_ROUTE_20",
-      "name": "ROUTE 20",
-      "height": 0,
-      "width": 0
+      "id": "MAPSEC_LAKE_RASA",
+      "name": "Lake Rasa",
+      "x": 5,
+      "y": 7,
+      "width": 1,
+      "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_21",
-      "name": "ROUTE 21",
-      "height": 0,
-      "width": 0
+      "id": "MAPSEC_LAKE_INGAT",
+      "name": "Lake Ingat",
+      "x": 10,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_22",
-      "name": "ROUTE 22",
-      "height": 0,
-      "width": 0
+      "id": "MAPSEC_LAKE_TEKAD",
+      "name": "Lake Tekad",
+      "x": 17,
+      "y": 4,
+      "width": 1,
+      "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_23",
-      "name": "ROUTE 23",
-      "height": 0,
-      "width": 0
+      "id": "MAPSEC_OLD_TUNNELS",
+      "name": "Old Tunnels",
+      "x": 8,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_24",
-      "name": "ROUTE 24",
-      "height": 0,
-      "width": 0
+      "id": "MAPSEC_TIKSI_TEMPLE",
+      "name": "Tiksi Temple",
+      "x": 1,
+      "y": 4,
+      "width": 1,
+      "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_25",
-      "name": "ROUTE 25",
-      "height": 0,
-      "width": 0
+      "id": "MAPSEC_RIMBA_WOOD",
+      "name": "Rimba Wood",
+      "x": 7,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_VIRIDIAN_FOREST",

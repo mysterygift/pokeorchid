@@ -1,0 +1,12 @@
+mapscripts LakeTekad_MapScripts {}
+
+script LakeTekad_EventScript_Visitor {
+    lock
+    faceplayer
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("I swam it! There and back! I just got up and did it, Outsider. Everything I've put off all year.\pSomething went past me on the way. It was blue. It looked pleased."))
+    } else {
+        msgbox(format("I was going to swim to the island. I said so to everyone. Then I got here, and I sat down.\pIt's the lake, I think. It's waiting for something, so I am too."))
+    }
+    release
+}

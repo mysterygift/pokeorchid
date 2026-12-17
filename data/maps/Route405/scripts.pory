@@ -1,10 +1,174 @@
 mapscripts Route405_MapScripts {}
 
-
 script Route405_EventScript_Sign {
-    msgbox(format("Route 405"), MSGBOX_SIGN)
+    msgbox(format("Route 405\pNorth: Route 404. South: Ube City, a long way down."), MSGBOX_SIGN)
+}
+
+script Route405_EventScript_SignSouth {
+    msgbox(format("Route 405\pSouth: Ube City. North: ranch land. Shut the gates behind you, if you can find one."), MSGBOX_SIGN)
+}
+
+script Route405_EventScript_SignWood {
+    msgbox(format("Rimba Wood\pDon't go in alone."), MSGBOX_SIGN)
 }
 
 script Route405_EventScript_Npc1 {
-    msgbox(format("Ube City is south of here, Outsider. It's the only city in Tiksi. Silph Co. even has an office there!"), MSGBOX_NPC)
+    msgbox(format("Ube City is just south of here, Outsider. It's the only city in Tiksi. Silph Co. even has an office there!"), MSGBOX_NPC)
+}
+
+script Route405_EventScript_Well {
+    msgbox(format("A well. A long way down, something glitters. It might be water."), MSGBOX_SIGN)
+}
+
+script Route405_EventScript_Miltank {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MILTANK, CRY_MODE_NORMAL)
+    msgbox(format("Miltank: Moooh."))
+    waitmoncry
+    release
+}
+
+script Route405_EventScript_Tauros {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_TAUROS, CRY_MODE_NORMAL)
+    msgbox(format("Tauros: Brrmph!"))
+    waitmoncry
+    release
+}
+
+script Route405_EventScript_Bouffalant {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_BOUFFALANT, CRY_MODE_NORMAL)
+    msgbox(format("Bouffalant is thinking about charging. It thinks for a long time, and then it eats some grass."))
+    waitmoncry
+    release
+}
+
+script Route405_EventScript_HoneySeller {
+    lock
+    faceplayer
+    message(format("See the trees with gold running down them, Outsider? Put honey on one and stand back. You never know who'll come down for it.\pI keep bees, so I keep honey. Would you like some?"))
+    waitmessage
+    pokemart(Route405_Mart_Honey)
+    msgbox(format("The big one in the far south once had a Snorlax in it. Don't ask me how."))
+    release
+}
+
+mart Route405_Mart_Honey {
+    ITEM_HONEY
+    ITEM_MOOMOO_MILK
+    ITEM_ENERGY_ROOT
+    ITEM_REVIVAL_HERB
+}
+
+// One pot of Honey brings one Pokemon down.
+script Route405_EventScript_HoneyTree {
+    lockall
+    if (!checkitem(ITEM_HONEY)) {
+        msgbox(format("Sweet golden sap is running down the bark. Something up there likes sweet things."))
+        releaseall
+        end
+    }
+    msgbox(format("Sweet golden sap is running down the bark. Would you like to spread some Honey on it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    removeitem(ITEM_HONEY)
+    playse(SE_M_LICK)
+    msgbox(format("You spread the Honey on the tree…"))
+    delay(40)
+    playse(SE_M_SAND_ATTACK)
+    waitse
+    msgbox(format("Something's coming down!"))
+    closemessage
+    random(10)
+    switch (var(VAR_RESULT)) {
+        case 0:
+        case 1:
+        case 2: setwildbattle(SPECIES_COMBEE, 62)
+        case 3:
+        case 4: setwildbattle(SPECIES_AMBIPOM, 63)
+        case 5:
+        case 6: setwildbattle(SPECIES_HERACROSS, 64)
+        case 7:
+        case 8: setwildbattle(SPECIES_VESPIQUEN, 64)
+        case 9: setwildbattle(SPECIES_SNORLAX, 65)
+    }
+    dowildbattle
+    releaseall
+}
+
+script Route405_EventScript_Odd {
+    trainerbattle_single(TRAINER_ODD, Route405_Text_OddIntro, Route405_Text_OddDefeat)
+    msgbox(Route405_Text_OddPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route405_Text_OddIntro {
+    format("Mind where you step, Outsider. And mind what's behind you!")
+}
+
+text Route405_Text_OddDefeat {
+    format("They've gone soft. I've gone soft.")
+}
+
+text Route405_Text_OddPost {
+    format("You never own cattle. You only follow them somewhere worse.")
+}
+
+script Route405_EventScript_Liv {
+    trainerbattle_single(TRAINER_LIV, Route405_Text_LivIntro, Route405_Text_LivDefeat)
+    msgbox(Route405_Text_LivPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route405_Text_LivIntro {
+    format("That fence was standing this morning. Was it you, Outsider? Never mind. Somebody's paying for it.")
+}
+
+text Route405_Text_LivDefeat {
+    format("All right. It was the wind.")
+}
+
+text Route405_Text_LivPost {
+    format("The bees mend faster than I do. If you want to see what lives in the sap trees, bring honey.")
+}
+
+script Route405_EventScript_Sindre {
+    trainerbattle_single(TRAINER_SINDRE, Route405_Text_SindreIntro, Route405_Text_SindreDefeat)
+    msgbox(Route405_Text_SindrePost, MSGBOX_AUTOCLOSE)
+}
+
+text Route405_Text_SindreIntro {
+    format("I've a question for you, Outsider. Are you going into Rimba Wood alone? Wrong answer, whatever it is.")
+}
+
+text Route405_Text_SindreDefeat {
+    format("Maybe you could.")
+}
+
+text Route405_Text_SindrePost {
+    format("Nobody goes into the wood alone. Somebody in there will walk with you, if you ask.")
+}
+
+script Route405_EventScript_Karsten {
+    trainerbattle_single(TRAINER_KARSTEN, Route405_Text_KarstenIntro, Route405_Text_KarstenDefeat)
+    msgbox(Route405_Text_KarstenPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route405_Text_KarstenIntro {
+    format("City people walk as far as this well, take a photo and go home, Outsider. I check whether they can go any further.")
+}
+
+text Route405_Text_KarstenDefeat {
+    format("You can go further.")
+}
+
+text Route405_Text_KarstenPost {
+    format("Ube's just down there. You'll smell the fish market before you see it.")
 }

@@ -1861,5 +1861,15 @@
 #define METATILE_RegolisShrine_SoftSand   0x3D8 // no boulder rolls through it
 #define METATILE_RegolisShrine_Wall       0x3D9
 // end of gTileset_RegolisShrine
+// gTileset_FrigoCave: written by dev_scripts/tiksi/frigo.py, which prints these numbers. Thin ice comes once for each pool: two in room 2, then
+// room 3's. So do the icicles that stand beyond it, top then foot.
+#define METATILE_FrigoCave_Floor          0x381
+#define METATILE_FrigoCave_ThinIce        0x39E
+#define METATILE_FrigoCave_CrackedIce     0x3A1
+#define METATILE_FrigoCave_Hole           0x3A2
+#define METATILE_FrigoCave_FirmIce        0x3A3 // thin ice that has set hard
+#define METATILE_FrigoCave_Icicles        0x3A4
+#define METATILE_FrigoCave_Shards         0x3AA // where icicles came down
+// end of gTileset_FrigoCave
 
 #endif // GUARD_METATILE_LABELS_H

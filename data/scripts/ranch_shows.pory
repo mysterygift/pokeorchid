@@ -1,0 +1,203 @@
+// The Pinestamp Show, at the ranch's show ring (Part 2 of docs/orchid/pinestamp_allotments.md). The rules are in src/ranch_shows.c, and the
+// numbers in src/data/ranch_shows.h. Called from data/maps/PinestampRanch and the farm's notice board.
+// FLAG_TEMP_1A hides the judge and the visitors. For the show itself, the first four animals stand for whoever's in the ring.
+
+// From Juran City's Contest Hall, and only there on the day
+script RanchShow_EventScript_Judge {
+    lock
+    faceplayer
+    callnative(RanchShow_GetHere)
+    if (var(VAR_0x8005) == TRUE) {
+        msgbox(format("I've still got your shield here! It's a good job I don't travel light."))
+        call(RanchShow_EventScript_GiveShield)
+        callnative(RanchShow_GetHere)
+    }
+    if (var(VAR_RESULT) == RANCH_SHOW_STATE_ENTERED) {
+        msgbox(format("One entry each, I'm afraid. But what a turnout! We'll be back two weeks from today."))
+        release
+        end
+    }
+    if (var(VAR_RESULT) == RANCH_SHOW_STATE_OVER) {
+        msgbox(format("That's it for today, I'm afraid! I've got a train to catch, and straw in my shoes."))
+        release
+        end
+    }
+    if (var(VAR_0x8006) == 0) {
+        msgbox(format("Welcome to the Pinestamp Show! I judge Contests, as a rule. All ribbons and bright lights. It's lovely to get some mud on my shoes.\pI'm looking for quality, and for somebody who's obviously well looked after. A good brushing never hurts, either."))
+    } else {
+        msgbox(format("Welcome back to the Pinestamp Show! Word's got round about you, you know. They've all been practising."))
+    }
+    msgbox(format("Have you got somebody to enter? It's free, and there's a prize for everybody."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("We're here until eight, if you change your mind."))
+        release
+        end
+    }
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(Ranch_OpenShowScreen)
+    waitstate
+    lock // coming back from the screen lets the judge go
+    faceplayer
+    if (var(VAR_RESULT) != RANCH_SCREEN_CHOSE) {
+        msgbox(format("We're here until eight, if you change your mind."))
+        release
+        end
+    }
+    copyvar(VAR_0x800A, VAR_0x8004)
+    callnative(Ranch_GetNameHere)
+    msgbox(format("{STR_VAR_1}, is it? Splendid! Take your places, everybody!"))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    copyvar(VAR_0x8004, VAR_0x800A)
+    callnative(RanchShow_LineUpHere)
+    delay(30)
+    applymovement(LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp)
+    applymovement(LOCALID_RANCH_JUDGE, Common_Movement_WalkInPlaceFasterUp)
+    waitmovement(0)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox("From all over Tosa, we have…\p{STR_VAR_1},\n{STR_VAR_2},\land {STR_VAR_3}!")
+    callnative(Ranch_GetNameHere)
+    playse(SE_M_ATTRACT)
+    applymovement(LOCALID_RANCH_ANIMAL_2, moves(jump_in_place_down * 2)) // RANCH_SHOW_PLAYER
+    waitmovement(0)
+    msgbox(format("And our hosts today are Pinestamp Ranch! Please give a big hand to {STR_VAR_1}!"))
+    closemessage
+    delay(20)
+    callnative(RanchShow_EnterHere)
+    copyvar(VAR_0x800A, VAR_RESULT) // its place
+    switch (var(VAR_0x8005)) {
+        case 5:
+            msgbox(format("Five stars. I've been doing this for thirty years, and I could count the others on one hand."))
+        case 4:
+            msgbox(format("Four stars, if I'm any judge. And I am. That's a very fine animal."))
+        case 3:
+            msgbox(format("Three stars. Good and solid. You can see somebody's thought about this."))
+        case 2:
+            msgbox(format("Two stars. There's something there, and it'll only get better."))
+        default:
+            msgbox(format("One star. But it's holding its head up, and I do like that."))
+    }
+    switch (var(VAR_0x8006)) {
+        case 2:
+            msgbox(format("It hasn't taken its eyes off you since you came in."))
+        case 1:
+            msgbox(format("It seems fond of you, too."))
+        default:
+            msgbox(format("It keeps looking about for the way out, mind. It doesn't know you very well yet, does it?"))
+    }
+    if (var(VAR_0x8007) == FALSE) {
+        msgbox(format("There's half a hedge in its coat, though. Where's your brush?"))
+    } elif (var(VAR_0x8009) == TRUE) {
+        msgbox(format("And look at the way it stands there! Some of them are just born for this."))
+    }
+    msgbox("The results! In third place…\p{STR_VAR_3}!")
+    msgbox("In second place…\p{STR_VAR_2}!")
+    message("And first prize goes to…")
+    waitmessage
+    delay(40)
+    playse(SE_PIN)
+    applymovement(VAR_0x8008, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    msgbox("{STR_VAR_1}!")
+    closemessage
+    applymovement(VAR_0x8008, moves(jump_in_place_down * 2))
+    waitmovement(0)
+    switch (var(VAR_0x800A)) {
+        case 0:
+            playfanfare(MUS_OBTAIN_BADGE)
+            message(format("{PLAYER} came first, and won ¥8,000!"))
+            waitfanfare
+        case 1:
+            playfanfare(MUS_OBTAIN_ITEM)
+            message(format("{PLAYER} came second, and won ¥4,000!"))
+            waitfanfare
+        case 2:
+            playfanfare(MUS_OBTAIN_ITEM)
+            message(format("{PLAYER} came third, and won ¥2,000!"))
+            waitfanfare
+        default:
+            playse(SE_SHOP)
+            message(format("{PLAYER} came fourth, and won ¥500 and a pat on the back."))
+    }
+    waitmessage
+    waitbuttonpress
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    callnative(RanchShow_GoHomeHere)
+    delay(20)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    faceplayer
+    callnative(RanchShow_GetHere)
+    if (var(VAR_0x8005) == TRUE) {
+        msgbox(format("Your first win! Then you'd better have this, as well. It's for the wall."))
+        call(RanchShow_EventScript_GiveShield)
+    } elif (var(VAR_0x800A) == 0) {
+        msgbox(format("Well done! The others will want another go at you. Two weeks from today?"))
+    } else {
+        msgbox(format("Feed it well, keep brushing it, and bring it back! There's another show two weeks from today."))
+    }
+    release
+    end
+}
+
+script(local) RanchShow_EventScript_GiveShield {
+    givedecoration(DECOR_SILVER_SHIELD)
+    if (var(VAR_RESULT) == TRUE) {
+        callnative(RanchShow_GaveShield)
+        msgbox(format("It looks best over a fireplace. Failing that, over a hole."))
+    } else {
+        msgbox(format("You haven't got room for it at home? I'll bring it again next time, then. Come and find me."))
+    }
+    return
+}
+
+script RanchShow_EventScript_Visitor1 {
+    msgbox(format("I only came for the walk. Now I've got opinions about Miltank."), MSGBOX_NPC)
+    end
+}
+
+script RanchShow_EventScript_Visitor2 {
+    msgbox(format("I want the fluffy one to win! Which one's the fluffy one?"), MSGBOX_NPC)
+    end
+}
+
+script RanchShow_EventScript_Visitor3 {
+    msgbox(format("There was a show here every fortnight when I was a boy. I came second with a Skiddo, once. It ate the rosette."), MSGBOX_NPC)
+    end
+}
+
+script RanchShow_EventScript_Visitor4 {
+    msgbox(format("The others get better every time somebody beats them. That's what my dad says. He's one of the others."), MSGBOX_NPC)
+    end
+}
+
+// The sign by the ring
+script RanchShow_EventScript_Sign {
+    callnative(RanchShow_GetNextHere)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            msgbox(format("“THE PINESTAMP SHOW\nToday, 6 AM to 8 PM! Ask the judge.”"))
+        case 1:
+            msgbox(format("“THE PINESTAMP SHOW\nTomorrow, 6 AM to 8 PM!”"))
+        default:
+            msgbox(format("“THE PINESTAMP SHOW\nDays to the next one: {STR_VAR_1}”"))
+    }
+    return
+}
+
+// On the farm's notice board, with the market
+script RanchShow_EventScript_Board {
+    callnative(RanchShow_GetNextHere)
+    if (var(VAR_RESULT) == RANCH_NONE) {
+        return
+    }
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("“THE PINESTAMP SHOW!\nAt the ranch today, until 8 PM.”"))
+    } elif (var(VAR_RESULT) == 1) {
+        msgbox(format("“THE PINESTAMP SHOW!\nAt the ranch tomorrow, from 6 AM.”"))
+    } else {
+        msgbox(format("“THE PINESTAMP SHOW!\nDays to go: {STR_VAR_1}”"))
+    }
+    return
+}

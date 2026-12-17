@@ -419,7 +419,7 @@
 #define TRAINER_NICOLAS_4                   395
 #define TRAINER_NICOLAS_5                   396
 #define TRAINER_WINSTON                     397  // Resort boardwalk (was TRAINER_AARON)
-#define TRAINER_PERRY                       398  // FREE
+#define TRAINER_OLD_SAILOR                  398  // Orchid: at the Pinestamp ranch, once it's finished and the player's Champion (was TRAINER_PERRY)
 #define TRAINER_HUGH                        399  // FREE
 #define TRAINER_PHIL                        400  // FREE
 #define TRAINER_JARED                       401
@@ -699,77 +699,77 @@
 #define TRAINER_REED                        675  // FREE
 #define TRAINER_TISHA                       676  // FREE
 #define TRAINER_TORI_AND_TIA                677  // FREE
-#define TRAINER_KIM_AND_IRIS                678  // FREE
-#define TRAINER_TYRA_AND_IVY                679  // FREE
-#define TRAINER_MEL_AND_PAUL                680  // FREE
+#define TRAINER_GUARDIAN_DRAKE_AGAIN        678
+#define TRAINER_GUARDIAN_FRIGO_AGAIN        679
+#define TRAINER_GUARDIAN_REGOLIS_AGAIN      680
 #define TRAINER_JOHN_AND_JAY_1              681
 #define TRAINER_JOHN_AND_JAY_2              682
 #define TRAINER_JOHN_AND_JAY_3              683
 #define TRAINER_JOHN_AND_JAY_4              684
 #define TRAINER_JOHN_AND_JAY_5              685
-#define TRAINER_RELI_AND_IAN                686  // FREE
+#define TRAINER_GUARDIAN_FERRUM_AGAIN       686
 #define TRAINER_LILA_AND_ROY_1              687
 #define TRAINER_LILA_AND_ROY_2              688
 #define TRAINER_LILA_AND_ROY_3              689
 #define TRAINER_LILA_AND_ROY_4              690
 #define TRAINER_LILA_AND_ROY_5              691
-#define TRAINER_LISA_AND_RAY                692  // FREE
-#define TRAINER_CHRIS                       693  // FREE
-#define TRAINER_DAWSON                      694  // FREE
+#define TRAINER_GUARDIAN_GAVANI_AGAIN       692
+#define TRAINER_ODDNY                       693
+#define TRAINER_YRSA                        694
 #define TRAINER_MEENA                       695
-#define TRAINER_DARIAN                      696  // FREE
-#define TRAINER_HAILEY                      697  // FREE
-#define TRAINER_CHANDLER                    698  // FREE
-#define TRAINER_KALEB                       699  // FREE
-#define TRAINER_JOSEPH                      700  // FREE
-#define TRAINER_ALYSSA                      701  // FREE
-#define TRAINER_MARCOS                      702  // FREE
-#define TRAINER_RHETT                       703  // FREE
-#define TRAINER_TYRON                       704  // FREE
-#define TRAINER_CELINA                      705  // FREE
-#define TRAINER_BIANCA                      706  // FREE
-#define TRAINER_HAYDEN                      707  // FREE
-#define TRAINER_SOPHIE                      708  // FREE
-#define TRAINER_COBY                        709  // FREE
-#define TRAINER_LAWRENCE                    710  // FREE
-#define TRAINER_WYATT                       711  // FREE
-#define TRAINER_ANGELINA                    712  // FREE
-#define TRAINER_KAI                         713  // FREE
-#define TRAINER_CHARLOTTE                   714  // FREE
-#define TRAINER_DEANDRE                     715  // FREE
+#define TRAINER_HALVAR                      696
+#define TRAINER_GORM                        697
+#define TRAINER_SIGRUN                      698
+#define TRAINER_HROAR                       699
+#define TRAINER_EMBLA                       700
+#define TRAINER_IDUNN                       701
+#define TRAINER_MATT_TEMPLE                 702
+#define TRAINER_BRINE                       703
+#define TRAINER_TORRENT_DRAKE_10            704
+#define TRAINER_TORRENT_DRAKE_9             705
+#define TRAINER_TORRENT_DRAKE_8             706
+#define TRAINER_TORRENT_DRAKE_7             707
+#define TRAINER_TORRENT_DRAKE_6             708
+#define TRAINER_TORRENT_DRAKE_5             709
+#define TRAINER_TORRENT_DRAKE_4             710
+#define TRAINER_TORRENT_DRAKE_3             711
+#define TRAINER_INGVAR                      712
+#define TRAINER_ROLF                        713
+#define TRAINER_SIV                         714
+#define TRAINER_VIDAR                       715
 #define TRAINER_CHANGU_TOWER_ARCHIE        716  // Changu Airport control room (was TRAINER_GRUNT_MAGMA_HIDEOUT_1)
 #define TRAINER_CHANGU_CARGO_GRUNT         717  // Changu Airport cargo terminal (was TRAINER_GRUNT_MAGMA_HIDEOUT_2)
 #define TRAINER_CHANGU_BASE_GRUNT          718  // Changu Airport hidden base (was TRAINER_GRUNT_MAGMA_HIDEOUT_3)
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_4       719  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_5       720  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_6       721  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_7       722  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_8       723  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_9       724  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_10      725  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_11      726  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_12      727  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_13      728  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_14      729  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_15      730  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_16      731  // FREE
-#define TRAINER_TABITHA_MAGMA_HIDEOUT       732  // FREE
-#define TRAINER_DARCY                       733  // FREE
-#define TRAINER_MAXIE_MOSSDEEP              734  // FREE (its party has "Multi Party: Half": drop that line)
-#define TRAINER_PETE                        735  // FREE
-#define TRAINER_ISABELLE                    736  // FREE
+#define TRAINER_GERD                        719
+#define TRAINER_LINNEA                      720
+#define TRAINER_FRIDA                       721
+#define TRAINER_ARVID                       722
+#define TRAINER_JORUN                       723
+#define TRAINER_ASTRID                      724
+#define TRAINER_STEN                        725
+#define TRAINER_BRITTA                      726
+#define TRAINER_NILS                        727
+#define TRAINER_JOREN                       728
+#define TRAINER_ELKA                        729
+#define TRAINER_THORA                       730
+#define TRAINER_EBBE                        731
+#define TRAINER_SUNNIVA                     732
+#define TRAINER_SOLVEIG                     733
+#define TRAINER_HAKON                       734
+#define TRAINER_ASLAUG                      735
+#define TRAINER_YLVA                        736
 #define TRAINER_ANDRES_1                    737
-#define TRAINER_JOSUE                       738  // FREE
-#define TRAINER_CAMRON                      739  // FREE
+#define TRAINER_SVERRE                      738
+#define TRAINER_RAGNA                       739
 #define TRAINER_CORY_1                      740
-#define TRAINER_CAROLINA                    741  // FREE
-#define TRAINER_ELIJAH                      742  // FREE
-#define TRAINER_CELIA                       743  // FREE
-#define TRAINER_BRYAN                       744  // FREE
-#define TRAINER_BRANDEN                     745  // FREE
-#define TRAINER_BRYANT                      746  // FREE
-#define TRAINER_SHAYLA                      747  // FREE
-#define TRAINER_KYRA                        748  // FREE
+#define TRAINER_KARSTEN                     741
+#define TRAINER_SINDRE                      742
+#define TRAINER_LIV                         743
+#define TRAINER_ODD                         744
+#define TRAINER_IVOR                        745
+#define TRAINER_MAGDA                       746
+#define TRAINER_ESKIL                       747
+#define TRAINER_RUNA                        748
 #define TRAINER_HEDDA                       749
 #define TRAINER_VADIM                       750
 #define TRAINER_BODIL                       751

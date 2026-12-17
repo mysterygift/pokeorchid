@@ -27,7 +27,29 @@ def tiles():
     d.add('stone top', floor, art(0x35A), 8, 8, over=True); d.add('stone', floor, art(0x35C), 8, 8)
     for n, m, r in (('pillar top', 0x35E, 16), ('pillar', 0x35F, 16), ('pillar foot', 0x360, 10)): d.add(n, floor, art(m, r), 8, 8, over=n != 'pillar foot')
     holds(d, 'handholds', 0x219, 6)
+    falls(d); d.copy('quiet', 0x211, 0)
     return d
+
+
+def falls(d):
+    """water coming down through a notch in the rock: the main tileset's own waterfall in this lake's colours, so it moves by itself. l, m and r are its left, middle and right squares"""
+    G = tsio.Tileset('primary/general').metatiles; wall = d.flat(0x219, 6)
+    lf, rt = (3, 3, 4, 4, 3, 3, 2, 3, 3, 4, 4, 4, 3, 3, 3, 4), (4, 3, 3, 3, 4, 4, 4, 3, 3, 2, 3, 3, 4, 4, 3, 3)
+    for k in ('top', 'fall', 'foot'):
+        for side in 'lmr':
+            f = [[0] * 16 for _ in range(16)]
+            for y in range(16):
+                if side == 'l':
+                    for x in range(lf[y]): f[y][x] = wall[y][x]
+                    f[y][lf[y] - 1] = 7
+                if side == 'r':
+                    for x in range(16 - rt[y], 16): f[y][x] = wall[y][x]
+                    f[y][16 - rt[y]] = 6
+                for x in range(16):
+                    if f[y][x]: continue
+                    if k == 'top' and y in (0, 1): f[y][x] = 1 if y == 0 or (x * 3 + y) % 5 else 0                     # the lip, where it turns over
+                    if k == 'foot' and y > 11 and (x * 5 + y * 3) % 7 < y - 10: f[y][x] = 1                              # spray
+            n = d.add(f'{k} {side}', None, f, 6); m = d.metas[n - 512]; d.metas[n - 512] = tuple([q & 0xfff | 12 << 12 for q in G[0xb3][:4]] + list(m[4:])); d.at[n - 512] = 0x1000 | MB['MB_WATERFALL']
 
 
 D = tiles(); STONE, PILLAR = (D.names['stone top'], D.names['stone']), (D.names['pillar top'], D.names['pillar'], D.names['pillar foot'])

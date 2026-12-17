@@ -1,0 +1,20 @@
+mapscripts LakeRasa_MapScripts {}
+
+script LakeRasa_EventScript_Visitor {
+    lock
+    faceplayer
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("It woke up! I was crying, and laughing, and I didn't know why, and then it went over the water, small and pink, and looked at me.\pI'm going home to Ube now. I've got to tell my sister I'm sorry."))
+    } else {
+        msgbox(format("Listen, Outsider. No, not with your ears. I was miserable when I got here. I'd walked out on my sister. Then I sat down by the water, and I was sorry, all at once.\pI don't know what's in that cave. It was asleep when I looked."))
+    }
+    release
+}
+
+// The way back through the trees. The gap is at (0, 13) and (0, 14) in Ube.
+script LakeRasa_EventScript_ToUbe {
+    lockall
+    warp(MAP_UBE_CITY, 1, 13)
+    waitstate
+    releaseall
+}

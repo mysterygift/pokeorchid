@@ -5,6 +5,7 @@ FurongVillage_MapScripts::
 
 FurongVillage_OnTransition:
 	setflag FLAG_VISITED_FURONG_VILLAGE
+	call FurongVillage_EventScript_SetTideSeller
 	end
 
 FurongVillage_EventScript_Sign0::
@@ -37,9 +38,17 @@ script FurongVillage_EventScript_TiksiNpc3 {
 script FurongVillage_EventScript_Stern {
     lock
     faceplayer
-    msgbox(format("I'll keep the ship ready, {PLAYER}. Do you want to sail back to Wavebreak Town?"), MSGBOX_YESNO)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("They brought Matt down in the rain. The officers borrowed my second-best tarpaulin.\pYou did that, {PLAYER}. Sail back to Wavebreak Town?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("I'll keep the ship ready, {PLAYER}. Do you want to sail back to Wavebreak Town?"), MSGBOX_YESNO)
+    }
     if (var(VAR_RESULT) == NO) {
-        msgbox(format("Ask in the villages, then follow the roads. Somebody will have seen Team Torrent."))
+        if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            msgbox(format("No hurry. It's the first time I've tied up in daylight here. I'm enjoying it."))
+        } else {
+            msgbox(format("Ask in the villages, then follow the roads. Somebody will have seen Team Torrent."))
+        }
         release
         end
     }
@@ -58,7 +67,79 @@ script FurongVillage_EventScript_Nets {
 }
 
 script FurongVillage_EventScript_Lookout {
-    msgbox(format("I count the boats, Outsider. Nine went out this morning. Last night I counted ten come in."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("And a door's come open in the hill, Outsider, just west of here. The old tunnels. They go to Ube, and the Base Camp, and all the way to Tanglyn. My father used to say so. We used to laugh at him."))
+    } else {
+        msgbox(format("I count the boats, Outsider. Nine went out this morning. Last night I counted ten come in."))
+    }
+    release
+}
+
+// From ON_TRANSITION. Once Team Torrent is finished, somebody on the quay sells what came in on the tide. What that is goes by the day.
+script FurongVillage_EventScript_SetTideSeller {
+    if (!flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        setflag(FLAG_TEMP_11)
+    }
+    return
+}
+
+script FurongVillage_EventScript_TideSeller {
+    lock
+    faceplayer
+    specialvar(VAR_RESULT, Script_GetDayOfWeek)
+    if (var(VAR_RESULT) == WEEKDAY_SUN || var(VAR_RESULT) == WEEKDAY_THU) {
+        message(format("Nets, floats, a crate of balls that came off somebody's deck. None of it's wet now."))
+        waitmessage
+        pokemart(FurongVillage_Mart_TideNets)
+    } elif (var(VAR_RESULT) == WEEKDAY_MON || var(VAR_RESULT) == WEEKDAY_FRI) {
+        message(format("The nets came up full of teeth, Outsider. And scales. Not all off the same thing."))
+        waitmessage
+        pokemart(FurongVillage_Mart_TideScales)
+    } elif (var(VAR_RESULT) == WEEKDAY_TUE || var(VAR_RESULT) == WEEKDAY_SAT) {
+        message(format("Shells today. Hold one to your ear. No, the other one's broken."))
+        waitmessage
+        pokemart(FurongVillage_Mart_TideShells)
+    } else {
+        message(format("The tide moved some rocks in the night. Look what was under them."))
+        waitmessage
+        pokemart(FurongVillage_Mart_TideStones)
+    }
+    msgbox(format("It'll be something else tomorrow. It always is."))
+    release
+}
+
+mart FurongVillage_Mart_TideNets {
+    ITEM_NET_BALL
+    ITEM_DIVE_BALL
+    ITEM_DUSK_BALL
+    ITEM_FRESH_WATER
+    ITEM_MOOMOO_MILK
+}
+
+mart FurongVillage_Mart_TideScales {
+    ITEM_DEEP_SEA_TOOTH
+    ITEM_DEEP_SEA_SCALE
+    ITEM_DRAGON_SCALE
+    ITEM_PRISM_SCALE
+    ITEM_KINGS_ROCK
+}
+
+mart FurongVillage_Mart_TideShells {
+    ITEM_SHELL_BELL
+    ITEM_SEA_INCENSE
+    ITEM_WAVE_INCENSE
+    ITEM_MYSTIC_WATER
+    ITEM_DAMP_ROCK
+}
+
+mart FurongVillage_Mart_TideStones {
+    ITEM_WATER_STONE
+    ITEM_MOON_STONE
+    ITEM_BLACK_AUGURITE
+    ITEM_PEAT_BLOCK
+    ITEM_LINKING_CORD
 }
 
 // ---- shared by every town in Tiksi ----

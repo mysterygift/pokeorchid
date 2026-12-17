@@ -1,0 +1,243 @@
+{
+  "id": "MAP_MT_DRAKE_B1F",
+  "name": "MtDrake_B1F",
+  "layout": "LAYOUT_MT_DRAKE_B1F",
+  "music": "MUS_MT_CHIMNEY",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MT_DRAKE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_MT_DRAKE_HEATRAN",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(HEATRAN)",
+      "x": 19,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtDrake_B1F_EventScript_Heatran",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 28,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MtDrake_B1F_EventScript_Embla",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 19,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MtDrake_B1F_EventScript_Hroar",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 8,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "MtDrake_B1F_EventScript_Sigrun",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 6,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_BIG_NUGGET",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_MT_DRAKE_B1F_BIG_NUGGET"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 32,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_FLAME_PLATE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_MT_DRAKE_B1F_FLAME_PLATE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MAGMARIZER",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_MT_DRAKE_B1F_MAGMARIZER"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 19,
+      "y": 22,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_1F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 7,
+      "y": 13,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 17,
+      "y": 24,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 11,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 18,
+      "y": 14,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 7,
+      "y": 22,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 29,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "8"
+    },
+    {
+      "x": 30,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 29,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "10"
+    },
+    {
+      "x": 22,
+      "y": 14,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "9"
+    },
+    {
+      "x": 19,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "12"
+    },
+    {
+      "x": 30,
+      "y": 22,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "11"
+    },
+    {
+      "x": 31,
+      "y": 12,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "14"
+    },
+    {
+      "x": 21,
+      "y": 24,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "13"
+    },
+    {
+      "x": 6,
+      "y": 24,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "16"
+    },
+    {
+      "x": 29,
+      "y": 24,
+      "elevation": 3,
+      "dest_map": "MAP_MT_DRAKE_B1F",
+      "dest_warp_id": "15"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 31,
+      "y": 24,
+      "elevation": 3,
+      "item": "ITEM_HEAT_ROCK",
+      "flag": "FLAG_HIDDEN_ITEM_MT_DRAKE_B1F_HEAT_ROCK"
+    }
+  ]
+}

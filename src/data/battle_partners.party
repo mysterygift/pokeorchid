@@ -109,3 +109,38 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Heavy Slam
 - Ice Punch
 - Protect
+
+=== PARTNER_MELATI ===
+Name: Melati
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Blissey @ Leftovers
+Level: 65
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heal Pulse
+- Hyper Voice
+- Thunder Wave
+- Protect
+
+Florges @ Sitrus Berry
+Level: 65
+Ability: Flower Veil
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Giga Drain
+- Heal Pulse
+- Protect
+
+Lilligant @ Miracle Seed
+Level: 65
+Ability: Own Tempo
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Petal Dance
+- Sleep Powder
+- Quiver Dance
+- Pollen Puff

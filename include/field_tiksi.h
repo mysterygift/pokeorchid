@@ -20,6 +20,10 @@ void RegolisShrine_SetSand(void);
 void RegolisShrine_LetSandRunOut(void);
 bool8 RegolisShrine_HasSandRunOut(void);
 bool32 RegolisShrine_StopsBoulder(s32 x, s32 y);
-void RegolisShrine_BoulderPushed(struct ObjectEvent *boulder);
+void Tiksi_BoulderPushed(struct ObjectEvent *boulder);
+
+// Frigo Cave's thin ice
+void FrigoCave_SetIce(void); // a special
+void FrigoCaveIcePerStepCallback(u8 taskId);
 
 #endif // GUARD_FIELD_TIKSI_H

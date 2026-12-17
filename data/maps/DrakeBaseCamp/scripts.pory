@@ -5,6 +5,7 @@ DrakeBaseCamp_MapScripts::
 
 DrakeBaseCamp_OnTransition:
 	setflag FLAG_VISITED_DRAKE_BASE_CAMP
+	call DrakeBaseCamp_EventScript_SetGuardian
 	end
 
 DrakeBaseCamp_EventScript_Sign0::
@@ -31,3 +32,174 @@ script DrakeBaseCamp_EventScript_TiksiNpc3 {
     msgbox(format("Some others from over the water came through last week, all in blue, heading up the mountain. You've better manners than they had, Outsider."), MSGBOX_NPC)
 }
 // --- end tiksi_people.py ---
+
+script DrakeBaseCamp_EventScript_Supplies {
+    lock
+    faceplayer
+    message(format("Going up, Outsider? Then eat first. All of this came over the mountain on somebody's back."))
+    waitmessage
+    pokemart(DrakeBaseCamp_Mart_Supplies)
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("There's warm air coming out of the mountain, Outsider. Down in the first cave, north of the water, between the two tall stones. The floor's opened up."))
+    } else {
+        msgbox(format("Eat the gateau last. It doesn't go off. Nobody knows why."))
+    }
+    release
+}
+
+mart DrakeBaseCamp_Mart_Supplies {
+    ITEM_OLD_GATEAU
+    ITEM_RAGE_CANDY_BAR
+    ITEM_LAVA_COOKIE
+    ITEM_MOOMOO_MILK
+    ITEM_ENERGY_ROOT
+    ITEM_REVIVAL_HERB
+    ITEM_MAX_REPEL
+    ITEM_ESCAPE_ROPE
+}
+
+// Who has been beaten is chalked up here.
+script DrakeBaseCamp_EventScript_Board {
+    lockall
+    bufferstring(STR_VAR_1, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_GAVANI)) {
+        bufferstring(STR_VAR_1, DrakeBaseCamp_Text_Beaten)
+    }
+    bufferstring(STR_VAR_2, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_FERRUM)) {
+        bufferstring(STR_VAR_2, DrakeBaseCamp_Text_Beaten)
+    }
+    bufferstring(STR_VAR_3, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_REGOLIS)) {
+        bufferstring(STR_VAR_3, DrakeBaseCamp_Text_Beaten)
+    }
+    msgbox(format("The Guardians, in chalk:\pInes, Gavani Path:\n{STR_VAR_1}\pBram, Ferrum Shrine:\n{STR_VAR_2}\pTomas, Regolis Shrine:\n{STR_VAR_3}"))
+    bufferstring(STR_VAR_1, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_FRIGO)) {
+        bufferstring(STR_VAR_1, DrakeBaseCamp_Text_Beaten)
+    }
+    bufferstring(STR_VAR_2, DrakeBaseCamp_Text_Standing)
+    if (defeated(TRAINER_GUARDIAN_DRAKE)) {
+        bufferstring(STR_VAR_2, DrakeBaseCamp_Text_Beaten)
+    }
+    msgbox(format("Signe, Frigo Cave:\n{STR_VAR_1}\pAlric, Mt. Drake:\n{STR_VAR_2}"))
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("Underneath, in new chalk:\pWho has the fire. Monday, Ines. Tuesday, Bram. Wednesday, Tomas. Thursday, Signe. Friday, Alric.\pOutsider welcome."))
+    }
+    releaseall
+}
+
+text DrakeBaseCamp_Text_Standing {
+    "still standing"
+}
+
+text DrakeBaseCamp_Text_Beaten {
+    "beaten by the Outsider"
+}
+
+// ---- after Team Torrent ----
+// From ON_TRANSITION. The Guardians take it in turns to come into camp, Monday to Friday, and battle the player once a day at higher levels.
+// FLAG_TEMP_11 and FLAG_TEMP_12 hide the two objects; which Guardian they are goes by the day.
+script DrakeBaseCamp_EventScript_SetGuardian {
+    setflag(FLAG_TEMP_11)
+    setflag(FLAG_TEMP_12)
+    if (!flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        return
+    }
+    specialvar(VAR_RESULT, Script_GetDayOfWeek)
+    if (var(VAR_RESULT) == WEEKDAY_MON || var(VAR_RESULT) == WEEKDAY_THU) {
+        clearflag(FLAG_TEMP_11)
+    } elif (var(VAR_RESULT) == WEEKDAY_TUE || var(VAR_RESULT) == WEEKDAY_WED || var(VAR_RESULT) == WEEKDAY_FRI) {
+        clearflag(FLAG_TEMP_12)
+    }
+    return
+}
+
+script DrakeBaseCamp_EventScript_GuardianCheck {
+    msgbox(format("Two against two, like the last time?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("I'm here until sundown, Outsider."))
+        release
+        end
+    }
+    special(HasEnoughMonsForDoubleBattle)
+    if (var(VAR_RESULT) != PLAYER_HAS_TWO_USABLE_MONS) {
+        msgbox(format("You'll need two Pokémon fit to battle, Outsider. There's stew. Come back."))
+        release
+        end
+    }
+    return
+}
+
+script DrakeBaseCamp_EventScript_GuardianDone {
+    msgbox(format("That's enough for one day, Outsider. Somebody else has the fire tomorrow."))
+    release
+    end
+}
+
+script DrakeBaseCamp_EventScript_GuardianF {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_GUARDIAN_REMATCH)) {
+        goto(DrakeBaseCamp_EventScript_GuardianDone)
+    }
+    specialvar(VAR_RESULT, Script_GetDayOfWeek)
+    if (var(VAR_RESULT) == WEEKDAY_MON) {
+        msgbox(format("Ines: Back again, Outsider? The storm hasn't got any gentler, and nor have I."))
+        call(DrakeBaseCamp_EventScript_GuardianCheck)
+        setflag(FLAG_DAILY_GUARDIAN_REMATCH)
+        trainerbattle_no_intro(TRAINER_GUARDIAN_GAVANI_AGAIN, DrakeBaseCamp_Text_InesDefeat)
+    } else {
+        msgbox(format("Signe: It's too warm here. I'm only staying until my hands stop hurting. One battle."))
+        call(DrakeBaseCamp_EventScript_GuardianCheck)
+        setflag(FLAG_DAILY_GUARDIAN_REMATCH)
+        trainerbattle_no_intro(TRAINER_GUARDIAN_FRIGO_AGAIN, DrakeBaseCamp_Text_SigneDefeat)
+    }
+    goto(DrakeBaseCamp_EventScript_GuardianDone)
+}
+
+text DrakeBaseCamp_Text_InesDefeat {
+    format("Still standing. Still both of us.")
+}
+
+text DrakeBaseCamp_Text_SigneDefeat {
+    format("That did it. I can feel my fingers.")
+}
+
+script DrakeBaseCamp_EventScript_GuardianM {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_GUARDIAN_REMATCH)) {
+        goto(DrakeBaseCamp_EventScript_GuardianDone)
+    }
+    specialvar(VAR_RESULT, Script_GetDayOfWeek)
+    if (var(VAR_RESULT) == WEEKDAY_TUE) {
+        msgbox(format("Bram: How's that Sneasler of mine? Eating you out of house and home? Let's see what it's taught you."))
+        call(DrakeBaseCamp_EventScript_GuardianCheck)
+        setflag(FLAG_DAILY_GUARDIAN_REMATCH)
+        trainerbattle_no_intro(TRAINER_GUARDIAN_FERRUM_AGAIN, DrakeBaseCamp_Text_BramDefeat)
+    } elif (var(VAR_RESULT) == WEEKDAY_WED) {
+        msgbox(format("Tomas: The sand's blown over my footprints twice since you were there, Outsider. I'd like to make some new ones."))
+        call(DrakeBaseCamp_EventScript_GuardianCheck)
+        setflag(FLAG_DAILY_GUARDIAN_REMATCH)
+        trainerbattle_no_intro(TRAINER_GUARDIAN_REGOLIS_AGAIN, DrakeBaseCamp_Text_TomasDefeat)
+    } else {
+        msgbox(format("Alric: You went up that stair and you came down again. Nobody's done that in my time, Outsider. Show me how."))
+        call(DrakeBaseCamp_EventScript_GuardianCheck)
+        setflag(FLAG_DAILY_GUARDIAN_REMATCH)
+        trainerbattle_no_intro(TRAINER_GUARDIAN_DRAKE_AGAIN, DrakeBaseCamp_Text_AlricDefeat)
+    }
+    goto(DrakeBaseCamp_EventScript_GuardianDone)
+}
+
+text DrakeBaseCamp_Text_BramDefeat {
+    format("Ha! It never climbed like that for me.")
+}
+
+text DrakeBaseCamp_Text_TomasDefeat {
+    format("And there they go.")
+}
+
+text DrakeBaseCamp_Text_AlricDefeat {
+    format("So that's how.")
+}

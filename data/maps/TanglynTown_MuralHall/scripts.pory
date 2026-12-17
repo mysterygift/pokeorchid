@@ -1,0 +1,80 @@
+mapscripts TanglynTown_MuralHall_MapScripts {}
+
+
+script TanglynTown_MuralHall_EventScript_Mural1 {
+    lockall
+    msgbox(format("The thunder giant. Its arms are lightning, and they never touch its body.\pPeople are carrying a crystal between them. Behind them, a mountain is shut like a door."))
+    setflag(FLAG_TEMP_1)
+    goto(TanglynTown_MuralHall_EventScript_SeenAll)
+}
+
+script TanglynTown_MuralHall_EventScript_Mural2 {
+    lockall
+    msgbox(format("The steel giant. Seven marks for seven eyes.\pThe painter has drawn iron stones all round it, leaning in, as if they were listening."))
+    setflag(FLAG_TEMP_2)
+    goto(TanglynTown_MuralHall_EventScript_SeenAll)
+}
+
+script TanglynTown_MuralHall_EventScript_Mural3 {
+    lockall
+    msgbox(format("The rock giant. Sand pours out of the sky on both sides of it.\pThe people are no taller than its foot, and they have their arms up. It isn't clear whether they're afraid."))
+    setflag(FLAG_TEMP_3)
+    goto(TanglynTown_MuralHall_EventScript_SeenAll)
+}
+
+script TanglynTown_MuralHall_EventScript_Mural4 {
+    lockall
+    msgbox(format("The ice giant. It's the only blue in the room, so somebody must have carried the colour a very long way.\pUnder it, a row of people walk in single file through snow."))
+    setflag(FLAG_TEMP_4)
+    goto(TanglynTown_MuralHall_EventScript_SeenAll)
+}
+
+script TanglynTown_MuralHall_EventScript_Mural5 {
+    lockall
+    msgbox(format("The dragon giant. It has no body, only a head, with a mountain where the rest should be.\pAt the top of the mountain there's a stair, and nobody on it."))
+    setflag(FLAG_TEMP_5)
+    goto(TanglynTown_MuralHall_EventScript_SeenAll)
+}
+
+// Somebody who has looked at all five puts the dust to sleep on Route 406.
+script TanglynTown_MuralHall_EventScript_SeenAll {
+    if (!flag(FLAG_TIKSI_SAW_MURALS) && flag(FLAG_TEMP_1) && flag(FLAG_TEMP_2) && flag(FLAG_TEMP_3) && flag(FLAG_TEMP_4) && flag(FLAG_TEMP_5)) {
+        closemessage
+        delay(40)
+        playse(SE_M_GUST2)
+        delay(100)
+        msgbox(format("Maren: Outsider. Listen.\p…\pThe wind's dropped. Do you hear? That's the dust coming down, all along the high road.\pThe giants breathe, and the dust gets up. They settle when somebody looks at them properly. That's what my grandmother said, and I've dusted these five for thirty years without it working once.\pIt must want somebody who's met them."))
+        setflag(FLAG_TIKSI_SAW_MURALS)
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script TanglynTown_MuralHall_EventScript_Mural6 {
+    lockall
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("The white has been cleaned off. Three lakes, seen from above, each with one small island.\pA red ring round the first, by a city with trees all round it. A gold one round the second, under a long cliff. A blue one round the third, out on a point, with the sea on three sides.\pSomebody small is floating over each of them, and all three have their eyes shut."))
+    } else {
+        msgbox(format("This one has been painted over, quickly, by somebody in a hurry. Three rings show through the white. One red, one blue, one gold."))
+    }
+    releaseall
+}
+
+script TanglynTown_MuralHall_EventScript_Maren {
+    lock
+    faceplayer
+    msgbox(format("Maren: You've met two of the giants, Outsider. Then you've a right to see them all.\pFive giants, shut away in five places by the people who painted this. The walls say why. While even one sleeps, the top of the mountain stays shut.\pA man in blue came to see them last month. He didn't look at the paintings. He counted them, and he asked me where the stair began."))
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("Maren: The sixth one's clean, Outsider! The night the storm stopped, the white came off in my hands. All of it.\pThree lakes. They painted over them so that nobody would go and look. One by Ube City, one under the cliffs of Route 406, and one on the point on Route 408. I'd go at once, if I were you."))
+    } elif (flag(FLAG_TIKSI_SAW_MURALS)) {
+        msgbox(format("Maren: The sixth? It was like that when my grandmother got here. I've started to clean one corner. It's slow. There's water behind it, I think. Three lots of water."))
+    } else {
+        msgbox(format("Maren: Look at each of the five, and take your time. Nobody ever does."))
+    }
+    release
+}
+
+script TanglynTown_MuralHall_EventScript_Girl {
+    msgbox(format("I like the one with the rings best, because nobody can tell me I'm wrong about it, Outsider."), MSGBOX_NPC)
+}
