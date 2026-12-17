@@ -2874,9 +2874,7 @@ PinestampRanch_EventScript_Build_Text_6:
 
 PinestampRanch_EventScript_Hands_Text_0:
 # 511 "data/maps/PinestampRanch/scripts.pory"
-	.string "Hire {STR_VAR_1}? It's\n"
-	.string "¥{STR_VAR_2} now and every market\l"
-	.string "day, out of the account.$"
+	.string "Hire {STR_VAR_1}? It's ¥{STR_VAR_2} now and every\nmarket day, out of the account.$"
 
 PinestampRanch_EventScript_Hands_Text_1:
 # 518 "data/maps/PinestampRanch/scripts.pory"
