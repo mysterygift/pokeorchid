@@ -15,7 +15,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "graphics", "map_preview")
 OLD = os.path.join(OUT, "frlg_originals")
-PICKS = dict(tiksi_temple="", abandoned_house="v2", railway_tunnels="v2", power_plant="v2", kantu_falls="v3", mt_batok="v3", mt_drake="v3", frigo_cave="v3")
+PICKS = dict(tiksi_temple="", abandoned_house="v2", railway_tunnels="v2", power_plant="plants", kantu_falls="v3", mt_batok="v3", mt_drake="v3", frigo_cave="v3")
 LIMIT = 0x1C2                                                     # the name's window starts at this tile
 
 
@@ -98,7 +98,7 @@ if __name__ == "__main__":
                 screen(os.path.join(OLD, n)).save(os.path.join(OLD, n, "preview.png"))
         sys.exit()
     jobs = [(k, os.path.join(HERE, "mockups", v, k + ".png")) for k, v in PICKS.items()]
-    for new in (os.path.join(HERE, "mockups", v) for v in ("new", "sevii", "sevii_old")):
+    for new in (os.path.join(HERE, "mockups", v) for v in ("new", "sevii", "sevii_old", "plants")):
         jobs += [(f[:-4], os.path.join(new, f)) for f in sorted(os.listdir(new)) if f.endswith(".png") and not f.startswith(("sheet", "v1_"))]
-    for k, f in jobs:
+    for k, f in dict(jobs).items():                               # plants last: its Desalination Plant replaces the one in new
         convert(k, f)
