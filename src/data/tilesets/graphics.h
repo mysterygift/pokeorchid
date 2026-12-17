@@ -5118,6 +5118,52 @@ const u16 gTilesetPalettes_SilkCurtains[][16] =
     INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/15.pal", ".gbapal"),
 };
 
+// Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
+const u32 gTilesetTiles_Vault[] = INCGFX_U32("data/tilesets/secondary/vault/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_Vault[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/15.pal", ".gbapal"),
+};
+
+// Sevii: the punks' den in the old Rocket Warehouse (dev_scripts/sevii/punks.py)
+const u32 gTilesetTiles_PunkDen[] = INCGFX_U32("data/tilesets/secondary/punk_den/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_PunkDen[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/punk_den/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_KantuFallsDigging[] = INCGFX_U32("data/tilesets/secondary/kantu_falls_digging/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_KantuFallsDigging[][16] =

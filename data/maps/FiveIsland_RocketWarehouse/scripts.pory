@@ -1,34 +1,126 @@
+// Team Rocket left this warehouse years ago, and now it belongs to the local punks (S4, docs/orchid/sevii.md). None of them is part of anybody's plan,
+// but a man from Resort Gorgeous paid them to carry some crates, and they kept one. The paint: dev_scripts/sevii/punks.py.
 mapscripts FiveIsland_RocketWarehouse_MapScripts {}
 
-script FiveIsland_RocketWarehouse_EventScript_Grunt2 {
-    msgbox(format("We're just... looking after this place. Nothing to see."), MSGBOX_NPC)
+script FiveIsland_RocketWarehouse_EventScript_Doyle {
+    trainerbattle_single(TRAINER_DOYLE, FiveIsland_RocketWarehouse_Text_DoyleIntro, FiveIsland_RocketWarehouse_Text_DoyleDefeat)
+    msgbox(format("Bikes by the wall, boots off the sofa. Them's the rules. We had a third one, but somebody painted over it."), MSGBOX_AUTOCLOSE)
+    end
 }
 
-script FiveIsland_RocketWarehouse_EventScript_Grunt3 {
-    msgbox(format("The boss said to keep an eye on the islands. So I'm keeping an eye."), MSGBOX_NPC)
+text FiveIsland_RocketWarehouse_Text_DoyleIntro {
+    format("Oi! Who said you could come in? It wasn't me, and I'm the door!")
 }
 
-script FiveIsland_RocketWarehouse_EventScript_Admin1 {
-    msgbox(format("This place is a front, I tell you. Shipping crates full of who-knows-what."), MSGBOX_NPC)
+text FiveIsland_RocketWarehouse_Text_DoyleDefeat {
+    format("Fine. Come in. You were in anyway.")
 }
 
-script FiveIsland_RocketWarehouse_EventScript_Admin2 {
-    msgbox(format("Hey! This is official business. Move along."), MSGBOX_NPC)
+script FiveIsland_RocketWarehouse_EventScript_Kaz {
+    trainerbattle_single(TRAINER_KAZ, FiveIsland_RocketWarehouse_Text_KazIntro, FiveIsland_RocketWarehouse_Text_KazDefeat)
+    msgbox(format("Team Rocket? They're ancient! My gran used to sell them sandwiches.\pShe said they never once said please."), MSGBOX_AUTOCLOSE)
+    end
 }
 
-script FiveIsland_RocketWarehouse_EventScript_Grunt1 {
-    msgbox(format("Hey! This is official business. Move along."), MSGBOX_NPC)
+text FiveIsland_RocketWarehouse_Text_KazIntro {
+    format("Turn the music down? You turn the music down!")
 }
 
-script FiveIsland_RocketWarehouse_EventScript_Gideon {
-    msgbox(format("This placeholder lab needs a lot more work. Please come back later!"), MSGBOX_NPC)
+text FiveIsland_RocketWarehouse_Text_KazDefeat {
+    format("It isn't even on.")
 }
 
-script FiveIsland_RocketWarehouse_EventScript_Cage {
-    msgbox(format("A cage. It's empty, thankfully."), MSGBOX_SIGN)
+script FiveIsland_RocketWarehouse_EventScript_Moss {
+    trainerbattle_single(TRAINER_MOSS, FiveIsland_RocketWarehouse_Text_MossIntro, FiveIsland_RocketWarehouse_Text_MossDefeat)
+    msgbox(format("I rode for that lot on Three Island for a bit. Then Janine gave everybody proper jobs, with hats.\pI can't wear a hat. Look at my hair!"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text FiveIsland_RocketWarehouse_Text_MossIntro {
+    format("I've ridden round this room two hundred times today. Finally, something in the way!")
+}
+
+text FiveIsland_RocketWarehouse_Text_MossDefeat {
+    format("Two hundred and one.")
+}
+
+script FiveIsland_RocketWarehouse_EventScript_Rudi {
+    trainerbattle_single(TRAINER_RUDI, FiveIsland_RocketWarehouse_Text_RudiIntro, FiveIsland_RocketWarehouse_Text_RudiDefeat)
+    if (var(VAR_SEVII_FIVE) >= SEVII_FIVE_GYM_OPEN) {
+        msgbox(format("That bloke from the resort never came back for his box. Suits me. It's a good table."), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(format("All right, all right. A bloke from the resort paid us to carry his crates over there, at night, and forget about it.\pSo we forgot one. It weighed a ton! You try it."), MSGBOX_AUTOCLOSE)
+    }
+    end
+}
+
+text FiveIsland_RocketWarehouse_Text_RudiIntro {
+    format("Hands off the box! It isn't ours! I mean, it is! I mean, what box?")
+}
+
+text FiveIsland_RocketWarehouse_Text_RudiDefeat {
+    format("You never saw a box.")
+}
+
+script FiveIsland_RocketWarehouse_EventScript_HolonCrate {
+    lockall
+    msgbox(format("It's the only crate here that nobody has opened. It's warm, and it hums.\pSomebody has painted half a Koffing over the label. “HOLON. Spa parts. This way up.”"))
+    setflag(FLAG_SEVII_HOLON_CRATE)
+    releaseall
+    end
+}
+
+script FiveIsland_RocketWarehouse_EventScript_Zed {
+    lock
+    faceplayer
+    if (!defeated(TRAINER_ZED)) {
+        msgbox(format("Don't lean on that! It's wet.\pThat's mine, that is. The big pink one. Took me all week. What do you think? Be honest."), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            msgbox(format("You like it? You really like it? Nobody's ever… I mean, yeah. Obviously.\pI've got to battle you now, or they'll all think I've gone soft."))
+        } else {
+            msgbox(format("Oh.\p…\pWell, I said be honest, didn't I? Right. Outside! No, in here. It's got better light."))
+        }
+        closemessage
+        trainerbattle_no_intro(TRAINER_ZED, FiveIsland_RocketWarehouse_Text_ZedDefeat)
+        settrainerflag(TRAINER_ZED)
+    }
+    msgbox(format("I'd do the resort next, only they'd just paint over it. Nobody paints over anything here. That's why I like it."))
+    release
+    applymovement(LOCALID_WAREHOUSE_ZED, Common_Movement_FaceUp)
+    end
+}
+
+text FiveIsland_RocketWarehouse_Text_ZedDefeat {
+    format("I'm better with a can.")
+}
+
+script FiveIsland_RocketWarehouse_EventScript_Osk {
+    lockall
+    msgbox(format("Shove off. I'm on the good sofa, and I'm not getting up.\pThere's a spring in it. I'm the only one who knows where."))
+    releaseall
+    end
+}
+
+script FiveIsland_RocketWarehouse_EventScript_Nev {
+    msgbox(format("It wants a password. I've tried “Rocket”, “rocket”, and “Rocket1”.\pWho locks a computer and leaves the door open?"), MSGBOX_NPC)
+}
+
+script FiveIsland_RocketWarehouse_EventScript_Crate {
+    msgbox(format("It's an old crate with nothing in it but crisp packets."), MSGBOX_SIGN)
+}
+
+script FiveIsland_RocketWarehouse_EventScript_Graffiti {
+    msgbox(format("It's paint, on top of paint, on top of paint. You can't read a word of it, and you feel that you aren't meant to."), MSGBOX_SIGN)
+}
+
+script FiveIsland_RocketWarehouse_EventScript_OldSign {
+    msgbox(format("There's a big red R under all this. Somebody has given it a smile."), MSGBOX_SIGN)
+}
+
+script FiveIsland_RocketWarehouse_EventScript_Stereo {
+    msgbox(format("It's as big as a Snorlax, and the plug's been chewed through."), MSGBOX_SIGN)
 }
 
 script FiveIsland_RocketWarehouse_EventScript_Computer {
-    msgbox(format("The screen is full of shipping notes.\n"
-        "Someone has been busy here."), MSGBOX_SIGN)
+    msgbox(format("“Password incorrect. 4,012 attempts.”"), MSGBOX_SIGN)
 }

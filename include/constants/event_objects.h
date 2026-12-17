@@ -483,6 +483,9 @@ enum
     OBJ_EVENT_GFX_PETITION_TABLE, // Orchid: the water petition's folding table, 64 x 32 (dev_scripts/water_plant/install_petition.py)
     OBJ_EVENT_GFX_PETITION_BOARD, // Orchid: and the board beside it
     OBJ_EVENT_GFX_PETITION_CLERK, // Orchid: the clerk in the people's first palette, so with pink hair
+    OBJ_EVENT_GFX_MORTY,          // Orchid: Five Island Gym Leader (dev_scripts/sevii/league_sprites.py)
+    OBJ_EVENT_GFX_WISP,           // Orchid: the spirits of Five Island (dev_scripts/sevii/things.py)
+    OBJ_EVENT_GFX_BIG_COUNTER,    // Orchid: the counter under Resort Gorgeous: facing down it's on, facing up it's off (dev_scripts/sevii/things.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -717,6 +720,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_JANINE                  0x116E // Orchid: Three Island Gym Leader (dev_scripts/sevii/league_sprites.py)
 #define OBJ_EVENT_PAL_TAG_GRAND_TABLE_COUNTER     0x116F // Orchid: Tycoon Lee's counters, one in every Gym (dev_scripts/sevii/things.py)
 #define OBJ_EVENT_PAL_TAG_CRAG                    0x1170 // Orchid: Seven Island Gym Leader (dev_scripts/sevii/league_sprites.py)
+#define OBJ_EVENT_PAL_TAG_MORTY                   0x1171 // Orchid: Five Island Gym Leader (dev_scripts/sevii/league_sprites.py)
+#define OBJ_EVENT_PAL_TAG_WISP                    0x1172 // Orchid: the spirits of Five Island (dev_scripts/sevii/things.py)
+#define OBJ_EVENT_PAL_TAG_BIG_COUNTER             0x1173 // Orchid: the counter under Resort Gorgeous: facing down it's on, facing up it's off (dev_scripts/sevii/things.py)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

@@ -674,6 +674,14 @@ const u16 gMetatileAttributes_BoulderFloors[] = INCBIN_U16("data/tilesets/second
 const u16 gMetatiles_SilkCurtains[] = INCBIN_U16("data/tilesets/secondary/silk_curtains/metatiles.bin");
 const u16 gMetatileAttributes_SilkCurtains[] = INCBIN_U16("data/tilesets/secondary/silk_curtains/metatile_attributes.bin");
 
+// Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
+const u16 gMetatiles_Vault[] = INCBIN_U16("data/tilesets/secondary/vault/metatiles.bin");
+const u16 gMetatileAttributes_Vault[] = INCBIN_U16("data/tilesets/secondary/vault/metatile_attributes.bin");
+
+// Sevii: the punks' den in the old Rocket Warehouse (dev_scripts/sevii/punks.py)
+const u16 gMetatiles_PunkDen[] = INCBIN_U16("data/tilesets/secondary/punk_den/metatiles.bin");
+const u16 gMetatileAttributes_PunkDen[] = INCBIN_U16("data/tilesets/secondary/punk_den/metatile_attributes.bin");
+
 const u16 gMetatiles_KantuFallsDigging[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_digging/metatiles.bin");
 const u16 gMetatileAttributes_KantuFallsDigging[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_digging/metatile_attributes.bin");
 

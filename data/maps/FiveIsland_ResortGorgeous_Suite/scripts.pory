@@ -1,0 +1,67 @@
+// Resort Gorgeous's best suite (S4, docs/orchid/sevii.md): Tycoon Lee, once he's been beaten in Juran City. Until then, and after the arc, his manager.
+mapscripts FiveIsland_ResortGorgeous_Suite_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // FLAG_TEMP_11 hides Lee, and FLAG_TEMP_12 his manager
+        if (defeated(TRAINER_JURAN_CASINO_LEE) && !flag(FLAG_SEVII_ARC_FINISHED)) {
+            setflag(FLAG_TEMP_12)
+        } else {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Desk {
+    lockall
+    if (flag(FLAG_SEVII_ARC_FINISHED)) {
+        msgbox(format("Good morning! The islands run the house between them now. Selphy's asked for the harp back.\pThe desk's to go to the Net Center. They've a use for the drawers."))
+        releaseall
+        end
+    }
+    if (!defeated(TRAINER_JURAN_CASINO_LEE)) {
+        msgbox(format("Welcome to Resort Gorgeous! I'm the manager. The owner's expected any day. He has a little business to finish in Tosa first.\pI'm keeping his chair warm. It's a very good chair."))
+        releaseall
+        end
+    }
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    if (!flag(FLAG_SEVII_RESORT_ROOM)) {
+        msgbox(format("TYCOON {STR_VAR_1}: Partner! Come in, come in, you're letting the view out.\pYou're surprised. The police had some questions about a certain ledger. I had some very good lawyers, and a sudden need for sea air."))
+        msgbox(format("TYCOON {STR_VAR_1}: And look what I found! Seven islands, the kindest people in the world, and not one decent hot tub between them. I'm in spas now. No casinos. I've been as good as gold.\pThe counters in the Gyms? A present. I like to give something back."))
+        msgbox(format("TYCOON {STR_VAR_1}: No hard feelings about Juran City. In fact, you'll stay as my guest! The room on the right's yours, for as long as you like.\pThere's nothing to sign. No page four. My word on it."))
+        setflag(FLAG_SEVII_RESORT_ROOM)
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{PLAYER} has a free room at Resort Gorgeous!"))
+        waitfanfare
+    }
+    buffertrainername(STR_VAR_1, TRAINER_JURAN_CASINO_LEE)
+    if (var(VAR_SEVII_FIVE) >= SEVII_FIVE_GYM_OPEN) {
+        if (!flag(FLAG_SEVII_BADGE05_GET)) {
+            msgbox(format("TYCOON {STR_VAR_1}: My cellar? Towels, partner. Towels, and a boiler that I was told was very modern.\pScientists! Fancy that. I rent out cellars. I don't ask what people keep in them. It's only good manners.\pGo down and look, by all means. You'll find it very clean."))
+        } else {
+            msgbox(format("TYCOON {STR_VAR_1}: Another Badge! You do collect things. So do I. It's why we get on.\pEvery one you win sells me ten more rooms, did you know? People do like to say they've seen a Champion in the lift. I must put in a lift."))
+        }
+    } else {
+        msgbox(format("TYCOON {STR_VAR_1}: Just look at that view. It'd be perfect, if it weren't for that stone on the cape.\pI've offered to have it moved. With respect! At my own expense! They just smile, and ask whether I've eaten."))
+    }
+    releaseall
+    end
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Aquarium {
+    msgbox(format("It's a Luvdisc. There's only one, and it's looking at its reflection."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Plans {
+    msgbox(format("It's a plan of Five Island. Where the Memorial Pillar stands, somebody has drawn a swimming pool."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Portrait {
+    msgbox(format("A portrait of the tycoon. It's had to be folded to fit in a suitcase, and the crease goes right across his smile."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Safe {
+    msgbox(format("It's locked. It smells, very faintly, of carrots."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Suite_EventScript_Monitors {
+    msgbox(format("Every screen shows a Gym. You can see the needle on each of the counters.\p“Security,” says a note stuck underneath."), MSGBOX_SIGN)
+}

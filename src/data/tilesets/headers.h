@@ -2707,6 +2707,30 @@ const struct Tileset gTileset_SilkCurtains =
     .callback = NULL,
 };
 
+// Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
+const struct Tileset gTileset_Vault =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Vault,
+    .palettes = gTilesetPalettes_Vault,
+    .metatiles = gMetatiles_Vault,
+    .metatileAttributes = gMetatileAttributes_Vault,
+    .callback = NULL,
+};
+
+// Sevii: the punks' den in the old Rocket Warehouse (dev_scripts/sevii/punks.py)
+const struct Tileset gTileset_PunkDen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PunkDen,
+    .palettes = gTilesetPalettes_PunkDen,
+    .metatiles = gMetatiles_PunkDen,
+    .metatileAttributes = gMetatileAttributes_PunkDen,
+    .callback = NULL,
+};
+
 // The water plant at Kantu Falls (dev_scripts/water_plant/install_site.py): gTileset_TosaReserveShrines as that map uses it, with the site at stages 2 and 3
 const struct Tileset gTileset_KantuFallsDigging =
 {

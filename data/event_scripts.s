@@ -557,7 +557,7 @@ gStdScripts_End::
 	.include "data/maps/SixIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/SevenIsland/scripts.inc" @ sevii-maps
 	.include "data/maps/FiveIsland_Harbor/scripts.inc" @ sevii-maps
-	.include "data/maps/FiveIsland_House1/scripts.inc" @ sevii-maps
+	.include "data/maps/FiveIsland_ResortGorgeous_Lobby/scripts.inc"
 	.include "data/maps/FiveIsland_House2/scripts.inc" @ sevii-maps
 	.include "data/maps/FiveIsland_Meadow/scripts.inc" @ sevii-maps
 	.include "data/maps/FiveIsland_MemorialPillar/scripts.inc" @ sevii-maps
@@ -1508,3 +1508,29 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/SixIsland_OutcastIsland/scripts.inc"
 	.include "data/maps/SixIsland_PatternBush/scripts.inc"
 	.include "data/maps/SixIsland_AlteringCave/scripts.inc"
+	.include "data/maps/FiveIsland_Gym_1F/scripts.inc"
+	.include "data/maps/FiveIsland_Gym_B1F/scripts.inc"
+	.include "data/maps/FiveIsland_WaterLabyrinth/scripts.inc"
+	.include "data/maps/FiveIsland_ResortGorgeous/scripts.inc"
+	.include "data/maps/FiveIsland_ResortGorgeous_Cellar/scripts.inc"
+	.include "data/maps/FiveIsland_ResortGorgeous_Suite/scripts.inc"
+	.include "data/maps/FiveIsland_ResortGorgeous_Room/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Entrance/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room1/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room2/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room3/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room4/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room5/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room6/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room7/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room8/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room9/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room10/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room11/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room12/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room13/scripts.inc"
+	.include "data/maps/FiveIsland_LostCave_Room14/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteA/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteB/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteC/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteD/scripts.inc"

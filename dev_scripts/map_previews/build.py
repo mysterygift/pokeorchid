@@ -47,7 +47,7 @@ PLANTS = scenes_plants.PLACES                                     # both drawn a
 
 
 # average colour strength for each, read off the originals: 0.11 to 0.2 for buildings, about 0.2 for rock, 0.3 to 0.45 for woods
-SAT = dict(hidden_base=.20, control_tower=.19, desalination_plant=.24, cold_storage=.22, moongrove_marsh=.20, rimba_wood=.34, route410=.32, route409=.11,
+SAT = dict(hidden_base=.20, control_tower=.19, desalination_plant=.24, desalination_rebuilt=.26, cold_storage=.22, moongrove_marsh=.20, rimba_wood=.34, route410=.32, route409=.11,
            route403=.26, regolis_shrine=.32, old_tunnels=.26, gavani_path=.17, ferrum_shrine=.15, lake_ingat=.28, lake_rasa=.21, lake_tekad=.22,
            challengers_trail=.26, pokemon_league=.34, allotments=.36,
            bronze_shrine=.22, tin_shrine=.28, soval_trench=.34, magma_pass=.46, nine_island=.32,
@@ -67,7 +67,7 @@ for _m in (scenes_tosa, scenes_tiksi, scenes_home, scenes_sevii, scenes_sevii_ol
 
 
 class PLANT:
-    desalination_plant, power_plant = staticmethod(scenes_plants.desalination_plant), staticmethod(scenes_plants.power_plant)
+    desalination_plant, desalination_rebuilt, power_plant = (staticmethod(f) for f in (scenes_plants.desalination_plant, scenes_plants.desalination_rebuilt, scenes_plants.power_plant))
 
 if __name__ == "__main__":
     args = [v for v in sys.argv[1:] if v not in ("--v2", "--v3", "--new", "--sevii", "--sevii-old", "--plants")]     # --v2: second pass; --v3: its rock scenes with lighter darks
@@ -96,8 +96,9 @@ if __name__ == "__main__":
             g, v = DARK[key]
             art.pal = {k: tuple((lambda n: n << 3 | n >> 2)(round(31 * v * (q / 255) ** g)) for q in c) for k, c in art.pal.items()}
         print(key, "colours %d, tiles %d, checker %.1f%%" % kit.stats(art))
-        shots[name] = kit.frame(art, name)
-        shots[name].save(os.path.join(out, key + ".png"))
+        shot = kit.frame(art, name)
+        shot.save(os.path.join(out, key + ".png"))
+        shots[key if name in shots else name] = shot                # one place can have two pictures
     if len(shots) == len(NAMES):                                  # 2x contact sheet
         ims = list(shots.values())
         groups = {"sheet": ims} if src is not NEWER or "--sevii" in sys.argv or "--sevii-old" in sys.argv else {"sheet_1_tosa": ims[:5], "sheet_2_routes": ims[5:15], "sheet_3_dungeons": ims[15:24], "sheet_4_tosa": ims[24:]}

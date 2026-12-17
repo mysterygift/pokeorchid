@@ -50,6 +50,14 @@
 #define FLAG_SEVII_THREE_THANKS     (SEVII_FLAGS_THREE + 0x00) // the street's present, for a good night's sleep
 #define SEVII_FLAGS_FOUR            (SEVII_FLAGS_START + 0x58) // S3: Four Island, 24
 #define SEVII_FLAGS_FIVE            (SEVII_FLAGS_START + 0x70) // S4: Five Island, 40
+#define FLAG_SEVII_RESORT_ROOM      (SEVII_FLAGS_FIVE + 0x00) // Tycoon Lee has given the player a room
+#define FLAG_SEVII_HOLON_CRATE      (SEVII_FLAGS_FIVE + 0x01) // the punks' heavy crate has been read
+#define FLAG_SEVII_LABYRINTH_EGG    (SEVII_FLAGS_FIVE + 0x02) // the Egg from the old man on the Water Labyrinth
+#define FLAG_ITEM_SEVII_LOST_CAVE_SILK_SCARF (SEVII_FLAGS_FIVE + 0x03)
+#define FLAG_ITEM_SEVII_LOST_CAVE_LAX_INCENSE (SEVII_FLAGS_FIVE + 0x04)
+#define FLAG_ITEM_SEVII_LOST_CAVE_SEA_INCENSE (SEVII_FLAGS_FIVE + 0x05)
+#define FLAG_ITEM_SEVII_LOST_CAVE_MAX_REVIVE (SEVII_FLAGS_FIVE + 0x06)
+#define FLAG_ITEM_SEVII_LOST_CAVE_RARE_CANDY (SEVII_FLAGS_FIVE + 0x07)
 #define SEVII_FLAGS_SIX             (SEVII_FLAGS_START + 0x98) // S5: Six Island, 32
 #define FLAG_SEVII_LUCY_HIDES_WEST  (SEVII_FLAGS_SIX + 0x00) // hide and seek in Pattern Bush: which of three places she picked (neither: the top)
 #define FLAG_SEVII_LUCY_HIDES_EAST  (SEVII_FLAGS_SIX + 0x01)
@@ -73,6 +81,18 @@
 #define FLAG_ITEM_SEVII_TANOBY_PP_MAX (SEVII_FLAGS_SEVEN + 0x07) // Rixy Chamber
 #define FLAG_ITEM_SEVII_TANOBY_STAR_PIECE (SEVII_FLAGS_SEVEN + 0x08) // Monean Chamber
 #define SEVII_FLAGS_SEA             (SEVII_FLAGS_START + 0xD8) // S7: the sea routes, 24
+#define FLAG_SEVII_TRENCH_OPEN      (SEVII_FLAGS_SEA + 0x00) // the boulder has gone from Soval Trench's cave. Hides it
+#define FLAG_SEVII_SEA_DIVE_BALLS   (SEVII_FLAGS_SEA + 0x01) // the quiet angler's present
+#define FLAG_ITEM_SEVII_UNDERWATER_HEART_SCALE (SEVII_FLAGS_SEA + 0x02)
+#define FLAG_ITEM_SEVII_UNDERWATER_PEARL_STRING (SEVII_FLAGS_SEA + 0x03)
+#define FLAG_ITEM_SEVII_UNDERWATER_DEEP_SEA_SCALE (SEVII_FLAGS_SEA + 0x04)
+#define FLAG_ITEM_SEVII_UNDERWATER_MAX_ELIXIR (SEVII_FLAGS_SEA + 0x05)
+#define FLAG_ITEM_SEVII_UNDERWATER_DEEP_SEA_TOOTH (SEVII_FLAGS_SEA + 0x06)
+#define FLAG_ITEM_SEVII_UNDERWATER_SPLASH_PLATE (SEVII_FLAGS_SEA + 0x07)
+#define FLAG_ITEM_SEVII_UNDERWATER_RARE_CANDY (SEVII_FLAGS_SEA + 0x08)
+#define FLAG_ITEM_SEVII_UNDERWATER_PP_MAX (SEVII_FLAGS_SEA + 0x09)
+#define FLAG_ITEM_SEVII_UNDERWATER_COMET_SHARD (SEVII_FLAGS_SEA + 0x0A)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_D_SHELL_BELL (SEVII_FLAGS_SEA + 0x0B)
 #define SEVII_FLAGS_NINE            (SEVII_FLAGS_START + 0xF0) // S8 and S9: Nine Island and Navel Rock, 32
 #define SEVII_FLAGS_LAB             (SEVII_FLAGS_START + 0x110) // S10: the laboratory, 32
 #define SEVII_FLAGS_SHRINES         (SEVII_FLAGS_START + 0x130) // S11: the shrines and the caves, 32
@@ -108,6 +128,9 @@
 #define SEVII_FOUR_CAVE_CLEAR       2 // Lee's ice cutters have gone
 #define SEVII_FOUR_LAPRAS_OUT       3 // the chamber's under water; Lorelei and the Lapras are by the pond
 #define SEVII_FOUR_GYM_OPEN         4
+#define SEVII_FIVE_ASKED            1 // the spirits have left the pillar, and Morty's followed them into Lost Cave
+#define SEVII_FIVE_CAVE             2 // Morty's been found in the last chamber, and the spirits have gone under the resort
+#define SEVII_FIVE_GYM_OPEN         3 // the counter in the cellar's off, and he's home
 #define SEVII_SIX_HIDING            1 // Lucy's lost the quiet game, and she's hiding in Pattern Bush
 #define SEVII_SIX_LIGHTS            2 // found. She wants to count the lights there, after dark
 #define SEVII_SIX_GYM_OPEN          3 // beaten at that as well, and the two of them have seen the Dotted Hole opened with a key
@@ -120,6 +143,7 @@
 // each Gym's puzzle: which way it's set. 0x10 to 0x17, in the Badges' order
 #define VAR_SEVII_GYM_PUZZLES       (SEVII_VARS_START + 0x10)
 #define VAR_SEVII_GYM_PUZZLE_STOVES (VAR_SEVII_GYM_PUZZLES + 3) // the Cold Count: the stoves that burn the player's coal
+#define VAR_SEVII_GYM_PUZZLE_LANTERNS (VAR_SEVII_GYM_PUZZLES + 4) // the Vault: lanterns lit, and wisps that are in them
 #define VAR_SEVII_GYM_PUZZLE_SILK   (VAR_SEVII_GYM_PUZZLES + 5) // the Silk Curtains: how far in, and what's behind each curtain
 
 #define SILK_CURTAIN_BATTLE         0

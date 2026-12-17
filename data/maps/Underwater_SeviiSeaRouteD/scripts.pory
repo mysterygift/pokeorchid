@@ -1,0 +1,9 @@
+mapscripts Underwater_SeviiSeaRouteD_MapScripts {}
+
+// It goes once the arc is finished and Ho-Oh and Lugia are caught (S11). Then the cave mouth behind it needs its warp.
+script Underwater_SeviiSeaRouteD_EventScript_Boulder {
+    lockall
+    msgbox(format("A boulder has come down in front of a cave.\pThe water round it is warm. It pulls in, and then it pushes out again, very slowly."))
+    releaseall
+    end
+}

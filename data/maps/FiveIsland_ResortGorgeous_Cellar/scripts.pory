@@ -1,0 +1,179 @@
+// The cellars under Resort Gorgeous (S4, docs/orchid/sevii.md). Faba's people run a counter here that's bigger than any Gym's, and it draws in the
+// spirits from the Memorial Pillar. Morty and the player switch it off. By the next time anybody looks, it has all been taken away.
+const FLOOR = 0x220
+
+mapscripts FiveIsland_ResortGorgeous_Cellar_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_SEVII_FIVE) != SEVII_FIVE_CAVE) {
+            setflag(FLAG_TEMP_11)
+            setflag(FLAG_TEMP_12)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (var(VAR_SEVII_FIVE) != SEVII_FIVE_CAVE) {
+            setmetatile(6, 3, FLOOR, FALSE)
+            setmetatile(7, 3, FLOOR, FALSE)
+            setmetatile(8, 3, FLOOR, FALSE)
+            setmetatile(6, 4, FLOOR, FALSE)
+            setmetatile(7, 4, FLOOR, FALSE)
+            setmetatile(8, 4, FLOOR, FALSE)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_0, 0: FiveIsland_ResortGorgeous_Cellar_EventScript_Enter
+    ]
+}
+
+script FiveIsland_ResortGorgeous_Cellar_EventScript_Enter {
+    setvar(VAR_TEMP_0, 1)
+    if (var(VAR_SEVII_FIVE) != SEVII_FIVE_CAVE) {
+        end
+    }
+    if (defeated(TRAINER_LINDT)) {
+        end
+    }
+    lockall
+    applymovement(LOCALID_PLAYER, FiveIsland_ResortGorgeous_Cellar_Movement_WalkIn)
+    applymovement(LOCALID_CELLAR_MORTY, FiveIsland_ResortGorgeous_Cellar_Movement_WalkIn)
+    waitmovement(0)
+    msgbox(format("Voss: Thirty-one more since Tuesday. Where are they all coming from?"))
+    msgbox(format("Lindt: Does it matter? It's the best reading we've had since the tower. Turn it up."))
+    applymovement(LOCALID_CELLAR_MORTY, FiveIsland_ResortGorgeous_Cellar_Movement_Forward)
+    waitmovement(0)
+    msgbox(format("Morty: Please don't."))
+    playse(SE_PIN)
+    applymovement(LOCALID_CELLAR_VOSS, FiveIsland_ResortGorgeous_Cellar_Movement_Startled)
+    applymovement(LOCALID_CELLAR_LINDT, FiveIsland_ResortGorgeous_Cellar_Movement_Startled)
+    waitmovement(0)
+    if (!defeated(TRAINER_VOSS)) {
+        msgbox(format("Voss: This is a private cellar! The man upstairs said there'd be no guests!"))
+        closemessage
+        applymovement(LOCALID_CELLAR_VOSS, FiveIsland_ResortGorgeous_Cellar_Movement_VossComes)
+        waitmovement(0)
+        trainerbattle_no_intro(TRAINER_VOSS, FiveIsland_ResortGorgeous_Cellar_Text_VossDefeat)
+        settrainerflag(TRAINER_VOSS)
+    }
+    msgbox(format("Lindt: Never mind the readings! Get them out, before he hears about it!"))
+    closemessage
+    applymovement(LOCALID_CELLAR_LINDT, FiveIsland_ResortGorgeous_Cellar_Movement_LindtComes)
+    waitmovement(0)
+    trainerbattle_no_intro(TRAINER_LINDT, FiveIsland_ResortGorgeous_Cellar_Text_LindtDefeat)
+    settrainerflag(TRAINER_LINDT)
+    applymovement(LOCALID_CELLAR_LINDT, FiveIsland_ResortGorgeous_Cellar_Movement_LindtBacksOff)
+    waitmovement(0)
+    msgbox(format("Morty: It's that machine. They can't leave it alone, and it won't leave them alone.\pWould you turn it off? I think they'd like it to be you."))
+    releaseall
+    end
+}
+
+movement FiveIsland_ResortGorgeous_Cellar_Movement_WalkIn { walk_up * 2 }
+movement FiveIsland_ResortGorgeous_Cellar_Movement_Forward { walk_up }
+movement FiveIsland_ResortGorgeous_Cellar_Movement_Startled { face_down emote_exclamation_mark delay_16 }
+movement FiveIsland_ResortGorgeous_Cellar_Movement_VossComes { walk_down * 2 walk_right * 2 face_down }
+movement FiveIsland_ResortGorgeous_Cellar_Movement_LindtComes { walk_down face_left }
+movement FiveIsland_ResortGorgeous_Cellar_Movement_LindtBacksOff { walk_right face_left }
+
+text FiveIsland_ResortGorgeous_Cellar_Text_VossDefeat {
+    format("I only read the dials!")
+}
+
+text FiveIsland_ResortGorgeous_Cellar_Text_LindtDefeat {
+    format("We're going to be in such trouble.")
+}
+
+script FiveIsland_ResortGorgeous_Cellar_EventScript_Voss {
+    lockall
+    if (!defeated(TRAINER_LINDT)) {
+        msgbox(format("They're both watching the dials."))
+    } else {
+        msgbox(format("He's cut the name out of his white coat, and put the threads in his pocket.\pVoss: I don't work for anybody. I was told to say that."))
+    }
+    releaseall
+    end
+}
+
+script FiveIsland_ResortGorgeous_Cellar_EventScript_Lindt {
+    lockall
+    if (!defeated(TRAINER_LINDT)) {
+        msgbox(format("They're both watching the dials."))
+    } else {
+        msgbox(format("Lindt: It's only heat! It goes into the pipes. The man upstairs gets his spa, and we get the readings. Nobody's hurt!\pThey aren't anybody. They're a number on a dial."))
+    }
+    releaseall
+    end
+}
+
+script FiveIsland_ResortGorgeous_Cellar_EventScript_Morty {
+    lock
+    faceplayer
+    msgbox(format("Can you hear them? They aren't frightened. They're tired. It's like being shouted at for a week.\pThe switch is on the front, I think."))
+    release
+    end
+}
+
+script FiveIsland_ResortGorgeous_Cellar_EventScript_Wisp {
+    lockall
+    playse(SE_M_CONFUSE_RAY)
+    msgbox(format("It's straining to get away from the glass jar, and it can't."))
+    releaseall
+    end
+}
+
+script FiveIsland_ResortGorgeous_Cellar_EventScript_Counter {
+    lockall
+    if (!defeated(TRAINER_LINDT)) {
+        releaseall
+        end
+    }
+    msgbox(format("It's a Grand Table counter, as big as a van. The needle's as far over as it'll go, and the jars are full of lights.\pThere's a switch under the dial. Turn it off?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_CELLAR_COUNTER, FiveIsland_ResortGorgeous_Cellar_Movement_SwitchOff)
+    waitmovement(0)
+    playse(SE_M_CONFUSE_RAY)
+    delay(30)
+    applymovement(LOCALID_CELLAR_WISP_1, FiveIsland_ResortGorgeous_Cellar_Movement_FreeLeft)
+    applymovement(LOCALID_CELLAR_WISP_2, FiveIsland_ResortGorgeous_Cellar_Movement_FreeRight)
+    applymovement(LOCALID_CELLAR_WISP_3, FiveIsland_ResortGorgeous_Cellar_Movement_FreeUp)
+    applymovement(LOCALID_CELLAR_WISP_4, FiveIsland_ResortGorgeous_Cellar_Movement_FreeUp)
+    waitmovement(0)
+    setflag(FLAG_TEMP_12)
+    removeobject(LOCALID_CELLAR_WISP_1)
+    removeobject(LOCALID_CELLAR_WISP_2)
+    removeobject(LOCALID_CELLAR_WISP_3)
+    removeobject(LOCALID_CELLAR_WISP_4)
+    msgbox(format("The needle drops, and the hum stops. All at once the cellar's cold, and very quiet.\pThe lights went round Morty twice, and then up, straight through the ceiling."))
+    msgbox(format("Morty: There. Home's south. You know the way.\p…\pThey're gone. I don't think they'll stop until they get to the pillar."))
+    if (flag(FLAG_SEVII_HOLON_CRATE)) {
+        msgbox(format("Morty: Look at these crates. They've cut the name off their coats, and they forgot about the boxes. “Holon.”\pIt's the label that's on the punks' crate, in the warehouse."))
+    } else {
+        msgbox(format("Morty: Look at these crates. They've cut the name off their coats, and they forgot about the boxes. “Holon.”\pI don't know the name. Remember it for me, would you?"))
+    }
+    msgbox(format("Morty: Somebody upstairs lent them this cellar. I'd go and be angry with him, but I'm no good at it. You might have better luck. He's behind the big doors.\pThen come and see me. I'll have the lanterns out, I'm afraid. It's that sort of Gym."))
+    setvar(VAR_SEVII_FIVE, SEVII_FIVE_GYM_OPEN)
+    closemessage
+    playse(SE_EXIT)
+    warp(MAP_FIVE_ISLAND_RESORT_GORGEOUS_LOBBY, 2, 2)
+    waitstate
+    end
+}
+
+movement FiveIsland_ResortGorgeous_Cellar_Movement_SwitchOff { walk_in_place_up }
+movement FiveIsland_ResortGorgeous_Cellar_Movement_FreeLeft { walk_down * 2 walk_right walk_fast_down * 3 walk_fast_right }
+movement FiveIsland_ResortGorgeous_Cellar_Movement_FreeRight { walk_down * 2 walk_left walk_fast_down * 3 walk_fast_left }
+movement FiveIsland_ResortGorgeous_Cellar_Movement_FreeUp { slide_up * 4 }
+
+script FiveIsland_ResortGorgeous_Cellar_EventScript_Crates {
+    lockall
+    if (var(VAR_SEVII_FIVE) == SEVII_FIVE_CAVE) {
+        msgbox(format("It's a heavy crate with a strip of packing tape over the label."))
+    } else {
+        msgbox(format("They're empty, and somebody has swept the floor. Where the counter stood, there are four deep dents.\pThere's one label left, stuck to the side of a crate. “Holon. This way up.”"))
+    }
+    releaseall
+    end
+}
