@@ -356,7 +356,7 @@ To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, th
 
 ## The rebuilt plant
 
-**The owner picked look A2 (17 December):** "I like building A2". The sides join the middle, and the two blue roofs stay. **The owner approved the crane on 17 December** ("new crane is better"), so the building work, the new plant and the membrane hall are all in the game. The cut-open tube's new shading (`48`) is the only thing still waiting for them. A2 with every pick in it is `46`, and the membrane hall is `47`. The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
+**The owner picked look A2 (17 December):** "I like building A2". The sides join the middle, and the two blue roofs stay. **The owner approved the crane on 17 December** ("new crane is better"), so the building work, the new plant and the membrane hall are all in the game. The cut-open tube with its new shading (`48`) is approved as well ("yes it's better"), so every piece is picked. A2 with every pick in it is `46`, and the membrane hall is `47`. The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
 
 All three looks keep the same gate, road, pipes, lawns, middle block and front door. None has a chimney, a boiler or fuel. Sea water comes in through the two pipes, pumps push it through racks of membranes, and Senoko's turbines supply the power, through the transformer on the left-hand lawn.
 
@@ -385,7 +385,7 @@ The owner, 17 December: "It's because the ends of the tubes in V2 don't seem to 
 
 **One tube is cut open on a stand for visitors** (`44`, `45`). The owner asked for a perspective pass on it, so V2 lies on its side with its cut ends turned towards us. There's the white casing, then the blue membrane rolled up inside it, then the thin pipe that carries the clean water out. The stand shows its top, and two cradles hold the tube. It's a little fatter than the tubes in the racks, because at their size the roll can't be seen. It took up 4 x 3 squares.
 
-**V2 wasn't right.** The owner, 17 December: "the tube has lost the side on profile. It just needed better shading". So V3 (`48`) is V1's drawing again, pixel for pixel in outline, and only the shading is new: each layer is shaded as a round tube, with a thin shade where it comes out of the one before, and a shadow on the stand. It takes up 3 x 2 squares. V3 is the one in the game until the owner has said yes or no. To swap it, change `art_gen3.cutaway()` and run `install_rebuilt.py` again.
+**V2 wasn't right.** The owner, 17 December: "the tube has lost the side on profile. It just needed better shading". So V3 (`48`) is V1's drawing again, pixel for pixel in outline, and only the shading is new: each layer is shaded as a round tube, with a thin shade where it comes out of the one before, and a shadow on the stand. It takes up 3 x 2 squares. The owner: "yes it's better".
 
 **What the player can see.** From the door, all the looks are the same, because only the middle block fits on the screen. The membranes come into view a few steps to either side. The roof is only ever seen if the camera moves up over it, as it does at the gate today. A camera move up the new roof the first time would show it, but that's a scene, so it's the owner's call. Sheet `39` has game-size screens.
 
@@ -463,6 +463,8 @@ No scene is planned at the rebuilt plant. Ordinary people have a line each at st
 - The plant's bottom rows are the same blocks in every layout, so Route 315 joins all four without a seam.
 - At the building work the player can walk round the ends of the barrier, but the door is shut and nobody can get behind the front wall.
 - Nobody's lines, and nothing on the maps, changes before stage 6.
+- **The crane is never on screen.** Its foot is six rows behind the front wall, like the roof of the finished plant, so only a camera move would show either. That's the owner's call.
+- Screens from the emulator are in `49`.
 
 **Played in the emulator,** with the stage set in the debug menu: before the explosion, and stages 0, 1, 5, 6 and 7; walking in from Route 315 and out again; everybody at the building work, on the forecourt and in the hall; both signs, the barrier, the consoles and the tube; the Big Pearl; a party healed from 1 HP; saving on the forecourt, continuing, and going in; Inka City's lines in the street, the two houses and the Pokémon Centre; the old front door; and the old ending again, from the boiler hall's battle to the crater.
 
@@ -481,10 +483,6 @@ Nothing in the game says outright that the plant can never be rebuilt. These wou
 
 Inka City's three stage 7 lines, about the ships leaving, the taps and the well, still fit. So do the other towns'.
 
-### Questions for the owner
-
-1. **Is the cut-open tube right now?** (`48`)
-
 ## Assumed
 
 - The player can go to Inka City before Badge 5, so something has to shut the road.
@@ -497,7 +495,7 @@ Inka City's three stage 7 lines, about the ships leaving, the taps and the well,
 
 ## Questions for the owner
 
-Both of the first ones were answered on 17 December. The new ones are under "The rebuilt plant".
+Both of the first ones were answered on 17 December. Nothing about the rebuilt plant is waiting for an answer. Whether it gets a proper opening scene is the owner's call.
 
 ## Build status (2026-12-17)
 
