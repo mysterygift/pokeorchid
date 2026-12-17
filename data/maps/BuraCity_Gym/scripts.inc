@@ -501,8 +501,7 @@ BuraCity_Gym_EventScript_Maria_Text_12:
 
 BuraCity_Gym_EventScript_Defeated_Text_0:
 # 74 "data/maps/BuraCity_Gym/scripts.pory"
-	.string "{PLAYER} received the Maria Gym\n"
-	.string "Badge!$"
+	.string "{PLAYER} received the Bell Badge!$"
 
 BuraCity_Gym_EventScript_Defeated_Text_1:
 # 77 "data/maps/BuraCity_Gym/scripts.pory"

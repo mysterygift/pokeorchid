@@ -71,7 +71,7 @@ script BuraCity_Gym_EventScript_Defeated {
     callnative(BuraGym_ReturnCats)
     setflag(FLAG_BADGE03_GET)
     playfanfare(MUS_OBTAIN_BADGE)
-    message(format("{PLAYER} received the Maria Gym Badge!"))
+    message(format("{PLAYER} received the Bell Badge!"))
     waitfanfare
     waitmessage
     msgbox(format("The six cats climbed back into the gachapon, and your own Pokémon are back with you."))
