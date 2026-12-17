@@ -252,10 +252,10 @@ static void BuildList(void)
             struct HabitatCounts c;
             Habitats_CountSections(&sQ->steps6[i], 1, &c);
             sQ->list[i] = i;
-            sQ->stepDone[i] = c.catalogued;
+            sQ->stepDone[i] = c.captured;
             sQ->stepTotal[i] = c.total;
             sQ->stepSeen[i] = c.seen;
-            sQ->stepState[i] = (c.total && c.catalogued == c.total) ? STATE_DONE : (c.seen ? STATE_ACTIVE : STATE_NEW);
+            sQ->stepState[i] = (c.total && c.captured == c.total) ? STATE_DONE : (c.seen ? STATE_ACTIVE : STATE_NEW);
         }
         return;
     }
@@ -737,7 +737,7 @@ static void PrintTray(void)
         const struct ResearchTask *task = Research_GetTask(sQ->parent);
         ConvertIntToDecimalStringN(gStringVar1, sQ->stepTotal[k], STR_CONV_MODE_LEFT_ALIGN, 3);
         ConvertIntToDecimalStringN(gStringVar3, sQ->stepDone[k], STR_CONV_MODE_LEFT_ALIGN, 3);
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Catalogue all {STR_VAR_1} species,\nday and night: {STR_VAR_3} done."));
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Catch all {STR_VAR_1} species,\nday and night: {STR_VAR_3} done."));
         StringCopy(sTrayText, gStringVar4);
         text = sTrayText;
         sprite = task->sprite;

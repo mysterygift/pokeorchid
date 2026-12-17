@@ -7,6 +7,13 @@
 #define DESALINATION_IN_HALL    2 // Haru has caught up in the boiler hall
 #define DESALINATION_GONE       3 // it has just blown up, and everybody is outside
 #define DESALINATION_OVER       4
+#define DESALINATION_SEEN_SITE  5 // the view of the crane has played, once WATER_PLANT_COURTNEY_BEATEN
+#define DESALINATION_SEEN_OPEN  6 // the view of the new roof has played, once WATER_PLANT_OPEN
+
+// VAR_TEMP_1 on MAP_DESALINATION_PLANT: the view that's still to play, at the top of the drive
+#define DESALINATION_VIEW_NONE  0
+#define DESALINATION_VIEW_SITE  1
+#define DESALINATION_VIEW_OPEN  2
 
 // BoilerHall_SetLight, in VAR_0x8004
 #define BOILER_HALL_LOW         0 // as you walk in: cold, and half the lamps off
