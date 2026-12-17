@@ -2522,6 +2522,8 @@ PinestampRanch_EventScript_OldSailor_1:
 # 1194 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_OldSailor_Text_8
 # 1195 "data/maps/PinestampRanch/scripts.pory"
+	playfanfare MUS_OBTAIN_ITEM
+# 1196 "data/maps/PinestampRanch/scripts.pory"
 	goto PinestampRanch_EventScript_OldSailorsWord
 	return
 
@@ -2549,10 +2551,8 @@ PinestampRanch_EventScript_OldSailor_8:
 
 
 PinestampRanch_EventScript_OldSailorsWord:
-# 1199 "data/maps/PinestampRanch/scripts.pory"
-	closemessage
 # 1200 "data/maps/PinestampRanch/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
+	closemessage
 # 1201 "data/maps/PinestampRanch/scripts.pory"
 	setvar VAR_0x8006, VOYAGE_DEST_SEVII
 # 1202 "data/maps/PinestampRanch/scripts.pory"
