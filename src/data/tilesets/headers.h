@@ -2730,3 +2730,63 @@ const struct Tileset gTileset_PunkDen =
     .metatileAttributes = gMetatileAttributes_PunkDen,
     .callback = NULL,
 };
+
+// The water plant at Kantu Falls (dev_scripts/water_plant/install_site.py): gTileset_TosaReserveShrines as that map uses it, with the site at stages 2 and 3
+const struct Tileset gTileset_KantuFallsDigging =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsDigging,
+    .palettes = gTilesetPalettes_KantuFallsDigging,
+    .metatiles = gMetatiles_KantuFallsDigging,
+    .metatileAttributes = gMetatileAttributes_KantuFallsDigging,
+    .callback = NULL,
+};
+
+// The same at stage 4
+const struct Tileset gTileset_KantuFallsBuilding =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsBuilding,
+    .palettes = gTilesetPalettes_KantuFallsBuilding,
+    .metatiles = gMetatiles_KantuFallsBuilding,
+    .metatileAttributes = gMetatileAttributes_KantuFallsBuilding,
+    .callback = NULL,
+};
+
+// The same at stages 5 and 6
+const struct Tileset gTileset_KantuFallsRiver =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsRiver,
+    .palettes = gTilesetPalettes_KantuFallsRiver,
+    .metatiles = gMetatiles_KantuFallsRiver,
+    .metatileAttributes = gMetatileAttributes_KantuFallsRiver,
+    .callback = NULL,
+};
+
+// The same at stage 7, the visitor centre
+const struct Tileset gTileset_KantuFallsCentre =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsCentre,
+    .palettes = gTilesetPalettes_KantuFallsCentre,
+    .metatiles = gMetatiles_KantuFallsCentre,
+    .metatileAttributes = gMetatileAttributes_KantuFallsCentre,
+    .callback = NULL,
+};
+
+// The Reserve's wells (dev_scripts/water_plant/install_site.py): gTileset_TosaReserve as North Tosa Reserve uses it, with the wells at every stage
+const struct Tileset gTileset_TosaReserveWells =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TosaReserveWells,
+    .palettes = gTilesetPalettes_TosaReserveWells,
+    .metatiles = gMetatiles_TosaReserveWells,
+    .metatileAttributes = gMetatileAttributes_TosaReserveWells,
+    .callback = NULL,
+};

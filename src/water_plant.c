@@ -187,6 +187,18 @@ static void PlacePetition(void)
     }
 }
 
+// Everybody who's at the building site or the wells is on those two maps all the time, and only this stage's people show.
+// The maps' own scripts pick the layout
+static void PlaceSite(void)
+{
+    u32 i, map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8), stage = VarGet(VAR_WATER_PLANT_STATE);
+
+    if (map != MAP_KANTU_FALLS && map != MAP_NORTH_TOSA_RESERVE)
+        return;
+    for (i = WATER_PLANT_PETITION; i < WATER_PLANT_STAGE_COUNT; i++)
+        SetHidden(FLAG_TEMP_WATER_SITE_HIDE_1 + i - WATER_PLANT_PETITION, i != stage);
+}
+
 // From RunOnLoadMapScript, on every map. The table's sprite only blocks its own square, so the ground blocks the other two
 void WaterPlant_OnLoadMap(void)
 {
@@ -209,6 +221,7 @@ void WaterPlant_OnEnterMap(void)
 {
     MoveStage();
     PlacePetition();
+    PlaceSite();
 }
 
 // The debug menu. The two plants go along with it, or Inka City would be out of step: standing for WATER_PLANT_NONE, over and done with for the rest.

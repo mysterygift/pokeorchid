@@ -76,8 +76,13 @@ DEEPS.update({c: W.E2 for c in set(kit.meta(SH, 0x170).convert("RGB").get_flatte
 DEEPS.update({c: W.E3 for c in set(kit.meta(SH, 0x171).convert("RGB").get_flattened_data()) if c not in DEEPS})
 
 
+ROUTE304 = False                                                # whether Route 304's road carries on to the stairs. Sheet 13 has it; the owner hasn't said yet
+
+
 def road(m, to_yard=True):
-    cells = {(x, y) for x in range(53, 65) for y in (40, 41)} | {(x, 39) for x in (53, 54)}
+    if not ROUTE304 and not to_yard:
+        return set()
+    cells = {(x, y) for x in range(53, 65 if ROUTE304 else 56) for y in (40, 41)} | {(x, 39) for x in (53, 54)}
     if to_yard:
         cells |= {(x, y) for x in (54, 55) for y in range(40, 48)} | {(x, y) for x in (55, 56) for y in range(47, 54)} | {(x, y) for x in range(X0, 57) for y in YARD}
     lay(m, cells, SAND)
@@ -135,7 +140,7 @@ def scaffold(m, x, y=FOOT - 2):
 
 
 def pipe(m):
-    F.put(m, W.headwall(), 45, 41, ("headwall",), dy=2, dx=4, solid=None)
+    F.put(m, W.headwall(), 45, 41, ("headwall",), dy=2, dx=4, solid=["###", "###"])
 
 
 def beds(m, state):
@@ -153,11 +158,12 @@ def beds(m, state):
     F.put(m, W.sluice(), 50, YARD[0] - 1, ("sluice",), dy=3)
 
 
+FLOOD = [(x, 42) for x in range(44, 49)] + [(39, 57), (40, 57), (38, 57), (42, 58), (43, 58), (45, 59), (46, 59), (47, 59), (39, 50), (38, 51), (37, 52), (36, 53), (48, 60)]
+
+
 def flood(m):
     """stage 5: the pool is over its near edge and the river over its bank"""
-    for x in range(43, 50):
-        b(m, x, 42, 0x170, True) if 44 <= x <= 48 else None
-    for x, y in ((39, 57), (40, 57), (38, 57), (42, 58), (43, 58), (45, 59), (46, 59), (47, 59), (39, 50), (38, 51), (37, 52), (36, 53), (48, 60)):
+    for x, y in FLOOD:
         b(m, x, y, 0x170, True)
 
 
