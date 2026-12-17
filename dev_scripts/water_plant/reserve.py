@@ -4,7 +4,7 @@ usage, from the repo root: .venv/bin/python -B dev_scripts/water_plant/reserve.p
 import json
 
 import falls as F
-import wart
+import wart_gen3 as wart
 from falls import AP, CG, TP, kit
 
 PA = "pinestamp_allotments"
@@ -75,6 +75,25 @@ def clear(m):
             b(m, x, y, 0x001, False)
 
 
+def brim(m):
+    """stage 5: meltwater. Every pond is over its near edge"""
+    for x in range(22, 28):
+        b(m, x, 54, 0x0D0 if x == 22 else 0x0D2 if x == 27 else 0x0D1, True)
+        b(m, x, 55, 0x0D8 if x == 22 else 0x0DA if x == 27 else 0x0D9, True)
+
+
+def filled(m):
+    """stage 7: the well is a patch of turned earth again, with saplings, flowers and a low log round it"""
+    x, y = WELL
+    clear(m)
+    earth(m, {(x + i, y + j) for i in range(1, 5) for j in (2, 3)})
+    for i in (1, 3):
+        for v, w in ((0, 0x1CE), (1, 0x1DC)):
+            b(m, x + i, y + v, w, v == 1), b(m, x + i + 1, y + v, w + 1, v == 1)
+    for i, j, n in ((0, 1, 0x004), (5, 1, 0x004), (0, 3, 0x025), (5, 3, 0x025), (1, 4, 0x004), (4, 4, 0x004), (0, 2, 0x00D), (5, 2, 0x00D)):
+        b(m, x + i, y + j, n, n == 0x025)
+
+
 def stage(n):
     m = Reserve()
     x, y = WELL
@@ -85,6 +104,12 @@ def stage(n):
         return m
     if n == 0:
         return m
+    if n == 7:
+        low_pond(m), filled(m)
+        for q, u, v in (("lotad", 25, 52), ("lotad", 28, 52)):
+            m.who(kit.pokemon(q), u - X0, v - Y0)
+        who(m, "pokemon_ranger_f", 28, 50, "right"), who(m, "little_boy", 31, 54, "up"), who(m, "little_girl", 32, 54, "up")
+        return m
     if n == 2:
         clear(m)
         for i in (0, 2, 4):
@@ -94,7 +119,7 @@ def stage(n):
         put(m, wart.peg(), x + 2, y + 2, ("peg",))
         who(m, "construction_worker", x + 1, y + 2, "right")
         return m
-    low_pond(m)
+    brim(m) if n == 5 else low_pond(m)
     if n == 3:
         clear(m)
         earth(m, {(x + i, y + j) for i in range(5) for j in range(5)})
@@ -115,6 +140,6 @@ def stage(n):
 
 
 if __name__ == "__main__":
-    names = ("As it is now", "1. The petition: officials with a map", "2. Approved: a spot marked out", "3. Digging. The pond has dropped a ring", "4 to 7. The well works, and the pond stays low")
-    kit.sheet("03_reserve_stages.png", "North Tosa Reserve: the south pond and its well", [(t, stage(i).render()) for i, t in enumerate(names)], 2, 3, (
-        "The other two ponds get the same well and don't drop.",))
+    names = {1: "1. The petition: officials with a map", 2: "2. Approved: a spot marked out", 3: "3. Digging. The pond has dropped a ring", 4: "4. The well works, and the pond stays low", 5: "5. Meltwater: the pond is warm and over its edge", 7: "7. The well is filled in and planted. The pond stays a little low"}
+    kit.sheet("03_reserve_stages.png", "North Tosa Reserve: the south pond and its well", [(t, stage(i).render()) for i, t in names.items()], 2, 3, (
+        "The other two ponds get the same well and don't drop. Stage 6 looks like 4, with the pump off. Nothing here is in the game.",))

@@ -133,7 +133,7 @@ class Hall:
         s.door, s.mat = (x + 2, y - 5), (corner(1, 2)[0] + 2, corner(1, 2)[1] + LH - 1)
         s.items = [(corner(0, 2)[0] + 1, corner(0, 2)[1] + 2)]
         a, b = corner(1, 1), corner(2, 1)
-        s.people = [("recruit", a[0] + 3, a[1] + 1, "left"), ("recruit", b[0] + 3, b[1] + 1, "left")]           # they stand still, so the proof counts them as walls
+        s.people = [("team_aqua/aqua_member_m", a[0] + 3, a[1] + 1, "left"), ("team_aqua/aqua_member_f", b[0] + 3, b[1] + 1, "left")]           # they stand still, so the proof counts them as walls
         for k, sd in (seeds or SEED).items():
             s.rocks |= stones(s.pools[k], sd, k)
         s.start, s.goal = s.mat, (s.door[0], s.door[1] + 1)
@@ -238,7 +238,7 @@ class Galleries(Hall):
         s.door, s.mat = (x0 + 6, 4), (x0 + 6, low + 2)
         s.start, s.goal = s.mat, (x0 + 6, 5)
         s.items = [(x0 + a + 5, mid + 1), (x0, mid + 1)]
-        s.people = [("recruit", x0 + 3, mid + 2, "down"), ("recruit", x0 + 8, 5, "left")]
+        s.people = [("team_aqua/aqua_member_m", x0 + 3, mid + 2, "down"), ("team_aqua/aqua_member_f", x0 + 8, 5, "left")]
         for x in range(x0 + 4, x0 + 9):                                   # one way on to each sheet at the narrow ledges, so nobody walks round
             for y in (y0, low - 1):
                 if x != x0 + 6:

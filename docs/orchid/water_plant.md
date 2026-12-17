@@ -281,11 +281,12 @@ The map is `KantuFalls`, 65 x 84. The site goes on **the east lawn**, the big em
 **Kept clear, so nobody is ever stuck:**
 
 - the strip under the cliff, y 40 to 43. Route 304's road comes in at y 40 and 41, and it's the way to the stairs at (53, 38);
-- the west side of the lawn, x 41 to 43, which is the way up from the footbridge at (37, 58);
-- everything from y 56 down;
+- the way up from the footbridge at (37, 58), which goes round the south of the site and up its east side;
 - the last seven columns, x 58 to 64. Route 304 shows those before the map changes, so they can only use General's tiles and have to look the same at every stage.
 
-That leaves about **14 x 11 squares,** x 44 to 57 and y 45 to 55. One building fills it and faces south. Two benches have to move.
+**Route 304's road should come in from the start.** It stops dead at the border today. It would run along y 40 and 41 to the foot of the stairs at (53, 39), at every stage.
+
+**The site is about 13 x 17 squares,** x 41 to 53 and y 43 to 60, in the corner between the cliff and the pool. The pump house is x 41 to 47 and y 43 to 50. The beds are x 49 to 52, and the yard is y 52 and 53. Both benches go. `dev_scripts/water_plant/falls_site.py` checks at every stage that you can still walk from the footbridge to the stairs, the door, the pool and Route 304.
 
 | Stage | What's there | Existing tiles that could show it |
 |---|---|---|
@@ -301,10 +302,10 @@ That leaves about **14 x 11 squares,** x 44 to 57 and y 45 to 55. One building f
 
 **Set into the land,** as the owner asked:
 
-- it stands against the cliff side of the lawn and follows the stream, instead of in the middle of the grass;
-- the filter beds step down beside it, with banks of earth and stone, and water running from one to the next and on to the river;
-- worn earth paths join it to the stairs, the bridge and Route 304, and the grass is thin where people walk and lorries turn;
-- bamboo, trees, rocks and flowers that are already on the map close in round it.
+- it stands in the corner between the cliff and the pool, instead of in the middle of the grass;
+- the beds step down the slope beside it, with General's own pond banks and a ledge between them. Water falls from one to the next, goes under the road, and winds down to the river;
+- Route 304's road runs on down to the yard and the door, and the ground is bare earth where they're digging;
+- bushes, flowers, a mossy log and bamboo close in round it, and it gets the Reserve's own thatch and timber as a visitor centre.
 
 **Tiles:** the map uses 215 of the 486 tiles in `gTileset_TosaReserveShrines`, and it's the only map on that set. Dropping the pieces it doesn't use leaves nearly 300 of 512 free. It uses two of the seven palettes a map's second set can have.
 
@@ -550,11 +551,11 @@ The owner's decision, 17 December 2026: the half-built site at Kantu Falls is tu
 
 ### Outside
 
-The pump house gets its roof, a timber porch and a green door. **The two filter beds become ponds,** joined by a short boardwalk, with reeds, lilies and wild Lotad and Marill in them. The pipe from the pool has gone, and the stream runs there instead. One length of pipe is left by the path, with flowers growing out of it.
+The pump house gets its roof, a thatched timber front and green doors. **The two filter beds become ponds,** with reeds, lilies and wild Lotad and Marill in them. The pipe from the pool has gone, and the stream runs there instead.
 
 ### Inside
 
-One room, about 21 x 15. It's built from the museum tiles already in the game, with green floors and trim, and plants in and round the cases, as the owner asked. Signs and panels use the invented script.
+One room, 21 x 16. It's built from the museum tiles already in the game, with green floors and trim, and plants in and round the cases, as the owner asked. Signs and panels use the invented script.
 
 Five model habitats, each a real place with Pokémon that live there in the game's own tables:
 
@@ -805,7 +806,7 @@ The grunts still believe the part about giving the land back. Matt doesn't, and 
 | `KantuPeak` | One more layout, for stage 5: bare rock, puddles and running meltwater. Grunts, crates, boot prints, wild Pokémon |
 | `KantuCave` | One gap in the back wall |
 | `KantuCave_Galleries`, `_MeltHall`, `_Spring` | New, in `gMapGroup_KantuPeak`, which has two maps in it. `gMapGroup_TosaRoutesAndInteriors` is full |
-| The visitor centre | New, one room, about 21 x 15. The group is still to be chosen, because `gMapGroup_TosaRoutesAndInteriors` is full |
+| The visitor centre | New, one room, 21 x 16. The group is still to be chosen, because `gMapGroup_TosaRoutesAndInteriors` is full |
 | Changu, Faber, Pinestamp, Telok, Timah | A table, three or four people, and lines |
 | Nine other towns | Lines only |
 | `InkaCity`, `InkaCity_Gym` | The Gym Guide outside for longer, Frea's new line, two levels on everybody |
@@ -864,16 +865,16 @@ Each can be tested on its own with a debug switch that sets the stage.
 
 ### Mockups
 
-In `dev_scripts/water_plant/mockups/`. Sheets 10 to 12 (the petition) are picked and in the game. The others wait for the owner.
+In `dev_scripts/water_plant/mockups/`. Sheets 10 to 12 (the petition) are picked and in the game. Sheets 1 and 2 are the first round, where C was picked. The others wait for the owner.
 
-1. Kantu Falls at stages 2 to 7, with look C set into the land.
+1. Kantu Falls at stages 2 to 7, with look C set into the land (sheet 13).
 2. The building's front in three looks (sheet 1). **C is picked.**
-3. The North Reserve at stages 1 to 7, with the low pond, and the wells filled in.
-4. The four cave rooms, and the puzzle step by step.
-5. Courtney's room in red and in blue, with the water rising.
-6. The Peak's top shelf, melting, with the grunts and crates.
-7. The visitor centre, outside and in, with the crowd, and Courtney in plain clothes.
-8. Every new piece: before, after, and the nearest one from Emerald.
+3. The North Reserve at stages 1 to 7, with the low pond, and the wells filled in (sheet 3).
+4. The four cave rooms, and the puzzle step by step (sheets 4 to 8).
+5. Courtney's room in red and in blue, with the water rising (sheet 9).
+6. The Peak's top shelf, melting, with the grunts (sheet 15).
+7. The visitor centre's room with its crowd, the museums it's made from, and Courtney in plain clothes (sheet 14).
+8. Every new piece: before, after, and the nearest one from Emerald (sheet 16).
 
 Still to come, with their phases: the Industrial Park with Marlin Co.'s door and its warehouse; the ship on Route 312, in two or three looks; and the ship's four rooms.
 
