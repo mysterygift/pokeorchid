@@ -336,19 +336,22 @@ SenokoCity_EventScript_Npc3_3:
 SenokoCity_EventScript_Npc4::
 # 160 "data/maps/SenokoCity/scripts.pory"
 	compare VAR_POWER_PLANT_STORY, POWER_PLANT_BANG
-	goto_if_ge SenokoCity_EventScript_Npc4_9
-SenokoCity_EventScript_Npc4_8:
+	goto_if_ge SenokoCity_EventScript_Npc4_11
+SenokoCity_EventScript_Npc4_10:
 # 162 "data/maps/SenokoCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq SenokoCity_EventScript_Npc4_2
 # 164 "data/maps/SenokoCity/scripts.pory"
-	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
-	goto_if_ge SenokoCity_EventScript_Npc4_3
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
+	goto_if_eq SenokoCity_EventScript_Npc4_3
 # 166 "data/maps/SenokoCity/scripts.pory"
-	compare VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
 	goto_if_ge SenokoCity_EventScript_Npc4_4
-# 169 "data/maps/SenokoCity/scripts.pory"
-	msgbox SenokoCity_EventScript_Npc4_Text_4, MSGBOX_NPC
+# 168 "data/maps/SenokoCity/scripts.pory"
+	compare VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED
+	goto_if_ge SenokoCity_EventScript_Npc4_5
+# 171 "data/maps/SenokoCity/scripts.pory"
+	msgbox SenokoCity_EventScript_Npc4_Text_5, MSGBOX_NPC
 	return
 
 SenokoCity_EventScript_Npc4_1:
@@ -371,81 +374,86 @@ SenokoCity_EventScript_Npc4_4:
 	msgbox SenokoCity_EventScript_Npc4_Text_3, MSGBOX_NPC
 	return
 
-SenokoCity_EventScript_Npc4_9:
+SenokoCity_EventScript_Npc4_5:
+# 169 "data/maps/SenokoCity/scripts.pory"
+	msgbox SenokoCity_EventScript_Npc4_Text_4, MSGBOX_NPC
+	return
+
+SenokoCity_EventScript_Npc4_11:
 # 160 "data/maps/SenokoCity/scripts.pory"
 	compare VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED
 	goto_if_lt SenokoCity_EventScript_Npc4_1
-	goto SenokoCity_EventScript_Npc4_8
+	goto SenokoCity_EventScript_Npc4_10
 
 
 SenokoCity_EventScript_Npc5::
-# 174 "data/maps/SenokoCity/scripts.pory"
+# 176 "data/maps/SenokoCity/scripts.pory"
 	compare VAR_POWER_PLANT_STORY, POWER_PLANT_BANG
 	goto_if_ge SenokoCity_EventScript_Npc5_3
 SenokoCity_EventScript_Npc5_2:
-# 177 "data/maps/SenokoCity/scripts.pory"
+# 179 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_Npc5_Text_1, MSGBOX_NPC
 	return
 
 SenokoCity_EventScript_Npc5_1:
-# 175 "data/maps/SenokoCity/scripts.pory"
+# 177 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_Npc5_Text_0, MSGBOX_NPC
 	return
 
 SenokoCity_EventScript_Npc5_3:
-# 174 "data/maps/SenokoCity/scripts.pory"
+# 176 "data/maps/SenokoCity/scripts.pory"
 	compare VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED
 	goto_if_lt SenokoCity_EventScript_Npc5_1
 	goto SenokoCity_EventScript_Npc5_2
 
 
 SenokoCity_EventScript_CaptainHassan::
-# 183 "data/maps/SenokoCity/scripts.pory"
-	lock
-# 184 "data/maps/SenokoCity/scripts.pory"
-	faceplayer
 # 185 "data/maps/SenokoCity/scripts.pory"
+	lock
+# 186 "data/maps/SenokoCity/scripts.pory"
+	faceplayer
+# 187 "data/maps/SenokoCity/scripts.pory"
 	goto_if_unset FLAG_RECEIVED_HM_SURF, SenokoCity_EventScript_CaptainHassan_2
 SenokoCity_EventScript_CaptainHassan_1:
-# 195 "data/maps/SenokoCity/scripts.pory"
+# 197 "data/maps/SenokoCity/scripts.pory"
 	compare VAR_POWER_PLANT_STORY, POWER_PLANT_BANG
 	goto_if_ge SenokoCity_EventScript_CaptainHassan_6
 SenokoCity_EventScript_CaptainHassan_4:
-# 200 "data/maps/SenokoCity/scripts.pory"
+# 202 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_CaptainHassan_Text_3
-# 201 "data/maps/SenokoCity/scripts.pory"
+# 203 "data/maps/SenokoCity/scripts.pory"
 	release
 	return
 
 SenokoCity_EventScript_CaptainHassan_2:
-# 186 "data/maps/SenokoCity/scripts.pory"
-	msgbox SenokoCity_EventScript_CaptainHassan_Text_0
-# 187 "data/maps/SenokoCity/scripts.pory"
-	giveitem ITEM_HM_SURF
 # 188 "data/maps/SenokoCity/scripts.pory"
+	msgbox SenokoCity_EventScript_CaptainHassan_Text_0
+# 189 "data/maps/SenokoCity/scripts.pory"
+	giveitem ITEM_HM_SURF
+# 190 "data/maps/SenokoCity/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq SenokoCity_EventScript_CaptainHassan_10
-# 193 "data/maps/SenokoCity/scripts.pory"
+# 195 "data/maps/SenokoCity/scripts.pory"
 	setflag FLAG_RECEIVED_HM_SURF
 	goto SenokoCity_EventScript_CaptainHassan_1
 
 SenokoCity_EventScript_CaptainHassan_5:
-# 196 "data/maps/SenokoCity/scripts.pory"
+# 198 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_CaptainHassan_Text_2
-# 197 "data/maps/SenokoCity/scripts.pory"
+# 199 "data/maps/SenokoCity/scripts.pory"
 	release
 	end
 
 SenokoCity_EventScript_CaptainHassan_6:
-# 195 "data/maps/SenokoCity/scripts.pory"
+# 197 "data/maps/SenokoCity/scripts.pory"
 	compare VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED
 	goto_if_lt SenokoCity_EventScript_CaptainHassan_5
 	goto SenokoCity_EventScript_CaptainHassan_4
 
 SenokoCity_EventScript_CaptainHassan_10:
-# 189 "data/maps/SenokoCity/scripts.pory"
+# 191 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_CaptainHassan_Text_1
-# 190 "data/maps/SenokoCity/scripts.pory"
+# 192 "data/maps/SenokoCity/scripts.pory"
 	release
 	end
 
@@ -528,35 +536,40 @@ SenokoCity_EventScript_Npc4_Text_0:
 SenokoCity_EventScript_Npc4_Text_1:
 # 163 "data/maps/SenokoCity/scripts.pory"
 	.string "We've got forty-one turbines, and one's\n"
-	.string "just for the pumps at Kantu.$"
+	.string "just for the new plant at Inka.$"
 
 SenokoCity_EventScript_Npc4_Text_2:
 # 165 "data/maps/SenokoCity/scripts.pory"
-	.string "We've all the power you like, and there's\n"
-	.string "not a drop to pump with it.$"
+	.string "The new plant won't burn a thing! It'll\n"
+	.string "run on our turbines. I told them all.$"
 
 SenokoCity_EventScript_Npc4_Text_3:
 # 167 "data/maps/SenokoCity/scripts.pory"
-	.string "Forty-one! I got to forty-one!$"
+	.string "We've all the power you like, and there's\n"
+	.string "not a drop to pump with it.$"
 
 SenokoCity_EventScript_Npc4_Text_4:
 # 169 "data/maps/SenokoCity/scripts.pory"
+	.string "Forty-one! I got to forty-one!$"
+
+SenokoCity_EventScript_Npc4_Text_5:
+# 171 "data/maps/SenokoCity/scripts.pory"
 	.string "I counted forty turbines on the hill!\n"
 	.string "Then I lost count.$"
 
 SenokoCity_EventScript_Npc5_Text_0:
-# 175 "data/maps/SenokoCity/scripts.pory"
+# 177 "data/maps/SenokoCity/scripts.pory"
 	.string "Thirty years of wind, and never a sound\n"
 	.string "like that. I don't like it.$"
 
 SenokoCity_EventScript_Npc5_Text_1:
-# 177 "data/maps/SenokoCity/scripts.pory"
+# 179 "data/maps/SenokoCity/scripts.pory"
 	.string "Senoko was a sleepy place before the\n"
 	.string "turbines. Now it powers the whole\l"
 	.string "region.$"
 
 SenokoCity_EventScript_CaptainHassan_Text_0:
-# 186 "data/maps/SenokoCity/scripts.pory"
+# 188 "data/maps/SenokoCity/scripts.pory"
 	.string "Captain Hassan: I ran the ferry from\n"
 	.string "here to Corral City for twenty years.\l"
 	.string "Then the trains came.\p"
@@ -564,18 +577,18 @@ SenokoCity_EventScript_CaptainHassan_Text_0:
 	.string "and let your Pokémon be the ferry.$"
 
 SenokoCity_EventScript_CaptainHassan_Text_1:
-# 189 "data/maps/SenokoCity/scripts.pory"
+# 191 "data/maps/SenokoCity/scripts.pory"
 	.string "Captain Hassan: No room in your Bag?\n"
 	.string "Sort it out, then come back.$"
 
 SenokoCity_EventScript_CaptainHassan_Text_2:
-# 196 "data/maps/SenokoCity/scripts.pory"
+# 198 "data/maps/SenokoCity/scripts.pory"
 	.string "Captain Hassan: I saw the flash over\n"
 	.string "the water. Go with Mo, if he'll have you.\l"
 	.string "I'll keep people off the quay.$"
 
 SenokoCity_EventScript_CaptainHassan_Text_3:
-# 200 "data/maps/SenokoCity/scripts.pory"
+# 202 "data/maps/SenokoCity/scripts.pory"
 	.string "Captain Hassan: Your Pokémon won't\n"
 	.string "Surf for you until you have five Badges.\l"
 	.string "Mo's makes the fifth.$"

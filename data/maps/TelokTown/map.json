@@ -149,6 +149,58 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ChoiStory_EventScript_Crate",
       "flag": "FLAG_TEMP_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PETITION_CLERK",
+      "x": 29,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WaterPetition_EventScript_Clerk",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CLERK"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+      "x": 32,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TelokTown_EventScript_PetitionPalm",
+      "flag": "FLAG_TEMP_PETITION_HIDE_NOTABLE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PETITION_TABLE",
+      "x": 29,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WaterPetition_EventScript_Table",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PETITION_BOARD",
+      "x": 27,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "WaterPetition_EventScript_Board",
+      "flag": "FLAG_TEMP_PETITION_HIDE_CROWD"
     }
   ],
   "warp_events": [
@@ -259,6 +311,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Common_EventScript_ShowPokemartSign"
+    },
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "WaterPetition_EventScript_Table"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "WaterPetition_EventScript_Table"
     }
   ],
   "region": "REGION_HOENN"

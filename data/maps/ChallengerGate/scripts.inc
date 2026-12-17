@@ -38,10 +38,13 @@ ChallengerGate_EventScript_Npc4::
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq ChallengerGate_EventScript_Npc4_1
 # 26 "data/maps/ChallengerGate/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
+	goto_if_eq ChallengerGate_EventScript_Npc4_2
+# 28 "data/maps/ChallengerGate/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
-	goto_if_ge ChallengerGate_EventScript_Npc4_2
-# 29 "data/maps/ChallengerGate/scripts.pory"
-	msgbox ChallengerGate_EventScript_Npc4_Text_2, MSGBOX_NPC
+	goto_if_ge ChallengerGate_EventScript_Npc4_3
+# 31 "data/maps/ChallengerGate/scripts.pory"
+	msgbox ChallengerGate_EventScript_Npc4_Text_3, MSGBOX_NPC
 	return
 
 ChallengerGate_EventScript_Npc4_1:
@@ -52,6 +55,11 @@ ChallengerGate_EventScript_Npc4_1:
 ChallengerGate_EventScript_Npc4_2:
 # 27 "data/maps/ChallengerGate/scripts.pory"
 	msgbox ChallengerGate_EventScript_Npc4_Text_1, MSGBOX_NPC
+	return
+
+ChallengerGate_EventScript_Npc4_3:
+# 29 "data/maps/ChallengerGate/scripts.pory"
+	msgbox ChallengerGate_EventScript_Npc4_Text_2, MSGBOX_NPC
 	return
 
 
@@ -84,10 +92,15 @@ ChallengerGate_EventScript_Npc4_Text_0:
 
 ChallengerGate_EventScript_Npc4_Text_1:
 # 27 "data/maps/ChallengerGate/scripts.pory"
-	.string "The café's only doing kopi-o, and you\n"
-	.string "only get half a cup.$"
+	.string "The café gives you a whole cup of kopi\n"
+	.string "if you're off to the rally.$"
 
 ChallengerGate_EventScript_Npc4_Text_2:
 # 29 "data/maps/ChallengerGate/scripts.pory"
+	.string "The café's only doing kopi-o, and you\n"
+	.string "only get half a cup.$"
+
+ChallengerGate_EventScript_Npc4_Text_3:
+# 31 "data/maps/ChallengerGate/scripts.pory"
 	.string "One day I'll walk the Trail. Today I'm\n"
 	.string "just here for the café.$"
