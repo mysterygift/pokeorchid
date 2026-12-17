@@ -3,6 +3,7 @@
 Landmarks are shot from low down on a long lens, and caves have their shadows dithered in from the edges, as in scenes_sevii.
 """
 import math
+import os
 
 from kit import Art, H, W, _h, noise
 from persp import Cam, blades, leaves
@@ -485,6 +486,20 @@ def tanoby_chambers():
     return a
 
 
+def script(_made={}):
+    """The made-up script of the gateway boards (dev_scripts/gateways/sign_font.txt) as strokes, one unit tall: {letter: (width, strokes)}."""
+    if not _made:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gateways", "sign_font.txt")
+        for part in open(path).read().split("\n:")[1:]:
+            name, *rows = part.split()
+            on = {(x, y) for y, r in enumerate(rows) for x, q in enumerate(r) if q == "#"}
+            at = lambda x, y: (x * .18, 1 - y / 6)
+            lines = [at(x, y) + at(x + i, y + j) for x, y in sorted(on) for i, j in ((1, 0), (0, 1), (1, 1), (-1, 1))
+                     if (x + i, y + j) in on and not (i and j and ((x + i, y) in on or (x, y + j) in on))]
+            _made[name] = (max(x for x, _ in on) * .18, lines)
+    return _made
+
+
 def rocket_warehouse():
     """Five Island's old warehouse: a den for the local punks, sprayed from floor to rafters, with a fire in a drum."""
     a = Art(dict(k="1c1828", k1="343048", g0="4c4c64", g1="707484", g2="989c9c", y0="64443c", y1="98683c", y2="c89850", p="ec5490", b="3cb8d8", l="98d848", r="d0403c", o="f88830", f="fce070", white="f4f4e8"))
@@ -493,21 +508,23 @@ def rocket_warehouse():
 
     # ---- spray paint, in the units of each wall
     def letters(u, v, word, h=1.0):
-        """Fat bubble letters, u along and v up; 2 = fill, 1 = outline, 0 = nothing."""
-        G = {"N": ((0, 0, 0, 1), (0, 1, 1, 0), (1, 0, 1, 1)), "O": ((0, .1, 0, .9), (0, 1, 1, 1), (1, .9, 1, .1), (1, 0, 0, 0)), "F": ((0, 0, 0, 1), (0, 1, 1, 1), (0, .55, .8, .55)), "A": ((0, 0, .5, 1), (.5, 1, 1, 0), (.25, .4, .75, .4)),
-             "S": ((1, .95, .1, .95), (.1, .95, .1, .55), (.1, .55, .95, .5), (.95, .5, .95, .05), (.95, .05, 0, .05)), "T": ((.5, 0, .5, 1), (0, 1, 1, 1)), "Y": ((.5, 0, .5, .5), (.5, .5, 0, 1), (.5, .5, 1, 1)), "R": ((0, 0, 0, 1), (0, 1, .9, .95), (.9, .95, .9, .55), (.9, .55, 0, .5), (.3, .5, 1, 0)),
-             "P": ((0, 0, 0, 1), (0, 1, .9, .95), (.9, .95, .9, .5), (.9, .5, 0, .5)), "K": ((0, 0, 0, 1), (0, .5, .9, 1), (0, .5, 1, 0)), "I": ((.5, 0, .5, 1),), "H": ((0, 0, 0, 1), (1, 0, 1, 1), (0, .5, 1, .5)), "U": ((0, 1, 0, .1), (0, 0, 1, 0), (1, .1, 1, 1)), "Z": ((0, 1, 1, 1), (1, 1, 0, 0), (0, 0, 1, 0)), "G": ((1, .95, .1, .95), (.05, .9, .05, .1), (.1, 0, 1, 0), (1, 0, 1, .45), (1, .45, .5, .45)), "E": ((0, 0, 0, 1), (0, 1, 1, 1), (0, .5, .8, .5), (0, 0, 1, 0))}
-        best = 9
+        """Sprayed letters of the invented script, u along and v up; 2 = fill, 1 = outline, 0 = nothing."""
+        best, x0 = 9, .1 * h
         for n, ch in enumerate(word):
-            x0 = n * h * .92 + .06 * h; w = h * .56; b = .10 * h * math.sin(n * 2.1)
-            if not x0 - h * .3 < u < x0 + w + h * .3:
-                continue
-            for q in G[ch]:
-                ax, ay, bx, by = x0 + q[0] * w, b + q[1] * h, x0 + q[2] * w, b + q[3] * h
-                dx, dy = bx - ax, by - ay
-                t = max(0, min(1, ((u - ax) * dx + (v - ay) * dy) / (dx * dx + dy * dy)))
-                best = min(best, math.hypot(u - ax - dx * t, v - ay - dy * t) / h)
-        return 2 if best < .12 else 1 if best < .205 else 0
+            w, strokes = script()[ch]
+            if x0 - h * .2 < u < x0 + (w + .2) * h:
+                b = .07 * h * math.sin(n * 2.1)
+                for ax, ay, bx, by in strokes:
+                    dx, dy, x, y = bx - ax, by - ay, (u - x0) / h - ax, (v - b) / h - ay
+                    t = max(0, min(1, (x * dx + y * dy) / (dx * dx + dy * dy)))
+                    best = min(best, math.hypot(x - dx * t, y - dy * t))
+            x0 += (w + .27) * h
+        return 2 if best < .082 else 1 if best < .15 else 0
+
+    def emblem(u, v):
+        """Team Rocket's R: a badge, so it stays one."""
+        near = lambda ax, ay, bx, by: math.hypot(u - ax - (bx - ax) * (q := max(0, min(1, ((u - ax) * (bx - ax) + (v - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))), v - ay - (by - ay) * q)
+        return min(near(*q) for q in ((.06, 0, .06, 1), (.06, 1, .56, .95), (.56, .95, .56, .55), (.56, .55, .06, .5), (.23, .5, .62, 0))) < .205
 
     def skull(u, v):
         """A grinning Koffing with its skull and crossbones; returns a colour."""
@@ -553,13 +570,13 @@ def rocket_warehouse():
             if v:
                 return v
             return "g0" if t % .34 < .07 else "g2" if t % .34 > .24 else "g1"
-        m = letters(u + 5.9, t - 2.7, "NOPE", 1.12)
+        m = letters(u + 6.0, t - 2.55, "nahe", 1.25)
         if m:
             return "k" if m == 1 else "l" if t < 3.3 else "f"
-        m = letters(u - 3.6, t - 2.2, "ZAP", .95)
+        m = letters(u - 3.6, t - 2.95, "sof", 1.15)
         if m:
-            return "white" if m == 1 else "r" if t < 2.7 else "o"
-        m = letters(u + 5.2, t - .9, "OIOI", .8) or letters(u - 3.5, t - .7, "ZZZ", .8)
+            return "k" if m == 1 else "r" if t < 3.45 else "o"
+        m = letters(u + 5.6, t - .9, "tuk", 1.1) or letters(u - 3.7, t - .7, "dle", .95)
         if m:
             return "k" if m == 1 else "b" if u < 0 else "l"
         if drips(u, t, 4, 2.7):
@@ -577,20 +594,20 @@ def rocket_warehouse():
                 if abs(z - 8.4) < 1.5 and abs(t - 2.5) < 1.5:
                     if abs((z - 8.4) - (t - 2.5)) < .20 or abs((z - 8.4) + (t - 2.5)) < .20:
                         return "l"
-                    if letters(z - 7.85, t - 1.55, "R", 1.8):
+                    if emblem((z - 7.85) / 1.8, (t - 1.55) / 1.8):
                         return "r"
-                m = letters(z - 10.5, t - 1.6, "SKUZ", 1.1) if z > 10 else 0
+                m = letters(z - 10.4, t - 1.4, "skur", 1.3) if z > 10 else 0
                 if m:
                     return "k" if m == 1 else "b"
-                m = letters(z - 3.1, t - 1.7, "FATE", 1.15)
+                m = letters(z - 3.1, t - 1.6, "vat", 1.5)
             else:
-                m = letters(8.8 - z, t - 1.5, "RATS", 1.4)
+                m = letters(8.9 - z, t - 1.4, "hats", 1.7)
                 if m:
                     return "k" if m == 1 else "p" if t < 2.1 else "o"
-                m = letters(14.3 - z, t - 1.6, "GRR", 1.3)
+                m = letters(14.4 - z, t - 1.5, "med", 1.5)
             if m:
                 return "white" if m == 1 else "b" if side > 0 else "p"
-            m = letters(z - 9.9, t - 3.7, "YEAH", 1.0) if side < 0 else letters(13.8 - z, t - 3.6, "PUNK", 1.1) or letters(8.2 - z, t - 3.9, "OI", 1.2)
+            m = letters(z - 10.0, t - 3.5, "heka", 1.3) if side < 0 else letters(14.2 - z, t - 3.5, "funk", 1.35) or letters(8.3 - z, t - 3.7, "kl", 1.6)
             if m:
                 return "k1" if m == 1 else ("f" if t < 4.2 else "o") if side < 0 else ("l" if t < 4.2 else "f")
             if drips(z, t, 7, 1.5):
@@ -616,15 +633,16 @@ def rocket_warehouse():
         b = Spot(c, x, z, turn, y)
 
         def f(u, t, px):
-            if tag and letters(u - w * .14, t - h * .24, tag, h * .5):
-                return "k" if letters(u - w * .14, t - h * .24, tag, h * .5) == 1 else "p"
+            m = letters(u - w * .16, t - h * .20, tag, h * .64) if tag else 0
+            if m:
+                return "k" if m == 1 else "p"
             if abs(u - w / 2) < .07:
                 return "y2"
             return "y0" if t < .06 or u < .05 else "y1"
         b.box(0, 0, 0, w, h, d, f, lambda u, t, px: "y0", lambda u, t, px: "y0", lambda u, t, px: "y2")
     for q in ((-6.0, 11.6, 1.5, 1.4, 1.4), (-4.4, 12.4, 1.3, 1.2, 1.2), (-5.7, 11.8, 1.3, 1.2, 1.2, 1.4), (4.2, 12.2, 1.4, 1.3, 1.3), (4.6, 12.4, 1.1, 1.0, 1.0, 1.3)):
         carton(*q)
-    carton(-5.9, 8.3, 1.4, .55, 1.1); carton(3.0, 8.2, 1.4, .55, 1.0, 0, None, -.1); carton(5.2, 8.9, 1.2, 1.1, 1.1, 0, "OI")
+    carton(-5.9, 8.3, 1.4, .55, 1.1); carton(3.0, 8.2, 1.4, .55, 1.0, 0, None, -.1); carton(5.2, 8.9, 1.2, 1.1, 1.1, 0, "v")
 
     # the fire in its drum
     FX, FZ = -2.5, 8.8
