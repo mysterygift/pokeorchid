@@ -1,4 +1,4 @@
-"""Nine Island: the village round Navel Rock, in two layouts. usage: .venv/bin/python -B dev_scripts/sevii/nine_island.py"""
+"""Nine Island: the village that climbs to Navel Rock. usage: .venv/bin/python -B dev_scripts/sevii/nine_island.py"""
 from sv import *
 sys.path.insert(0, os.path.join(ROOT, 'dev_scripts', 'kantu_falls'))
 import cliffs as C                                                    # noqa: E402
@@ -25,8 +25,8 @@ def lane(*boxes):
 
 
 def harbour(g, x, y):
-    """the harbour hall, with the pier running up from its door; x is the pier's left plank"""
-    stamp(g, x - 4, y, piece('harbour'))
+    """the ferry terminal, with its sill on the last planks; x is the pier's left plank"""
+    stamp(g, x, y - 1, piece('sill')); stamp(g, x - 2, y, piece('harbour'))
 
 
 def rocks(g, *pts):
@@ -39,7 +39,7 @@ def tree(g, *pts):
 
 
 def terraces():
-    """B: the Rock fills the north, and the village steps down its front to the sea"""
+    """the Rock fills the north, and the village steps down its front to the sea"""
     lv = [
         P((0, N), (3, 12), (4, 30), (6, 36), (9, 41), (14, 43), (36, 43), (41, 41), (45, 36), (47, 28), (48, 10), (49, N)),
         P((0, N), (5, 20), (7, 28), (11, 31), (16, 32), (34, 32), (39, 31), (43, 27), (45, 18), (46, N)),
@@ -68,12 +68,12 @@ def terraces():
 
 def dress_terraces(g):
     put = lambda n, x, y: stamp(g, x, y, piece(n))
-    put('centre', 15, 15); put('stall', 30, 15); put('dark', 35, 15)
+    put('centre', 15, 15); put('stall', 30, 15); put('gym', 34, 15)
     put('hut', 12, 23); put('dark', 18, 23); put('dark', 34, 23); put('hut', 25, 23)
     put('mart', 13, 34); put('hut', 29, 34); put('dark', 35, 34); put('dark', 21, 34)
-    road(g, lane((24, 15, 26, 20), (18, 20, 34, 21), (30, 20, 32, 21), (30, 23, 32, 28), (14, 28, 36, 29), (18, 28, 20, 31), (18, 33, 20, 40), (14, 39, 38, 40), (24, 39, 26, 42)))
+    road(g, lane((24, 15, 26, 20), (18, 20, 36, 21), (30, 20, 32, 21), (30, 23, 32, 28), (14, 28, 36, 29), (18, 28, 20, 31), (18, 33, 20, 40), (14, 39, 38, 40), (24, 39, 26, 42)))
     for y in (44, 45): stamp(g, 24, y, [[PLANK if y == 44 else BOARD] * 3])
-    stamp(g, 24, 46, [[0x118, 0x3D5, 0x11A]]); harbour(g, 25 - 0, 47)
+    harbour(g, 24, 47)
     tree(g, (10, 10), (10, 12), (10, 14), (12, 16), (39, 6), (39, 8), (41, 10), (39, 12), (7, 8), (7, 10), (7, 12), (7, 14), (7, 16), (9, 18), (44, 6), (44, 8), (44, 10), (44, 12), (42, 18), (42, 20), (42, 22), (10, 23), (10, 25), (40, 25), (40, 27),
          (4, 8), (4, 10), (4, 6), (7, 32), (7, 34), (9, 36), (9, 38), (42, 32), (42, 34), (42, 36), (41, 38), (45, 30), (45, 14), (45, 16))
     for x, y in ((22, 16), (22, 18), (28, 16), (28, 18), (23, 26), (24, 27), (33, 27), (27, 36), (28, 37), (34, 41), (16, 41)): g[y][x] = FLOWER
@@ -82,67 +82,16 @@ def dress_terraces(g):
     return g
 
 
-def ring():
-    """A: the old crater wall stays whole, and the village fills the ring inside it"""
-    v = old('data/layouts/NavelRock_Exterior/map.bin', 21)[:15]
-    for y in range(5, 11):
-        for x in range(7, 14): v[y][x] = 0x121
-    v[5][14] = v[8][6] = v[9][6] = v[5][6] = v[6][6] = v[10][13] = 0x121
-    a, b = 11, 11                                                     # columns and rows added
-    rows = [r[:9] + [r[8]] * a + r[9:12] + [r[12]] * a + r[12:] for r in v]
-    rows = rows[:7] + [list(rows[7]) for _ in range(b)] + rows[7:]
-    g = [[0x170] * W for _ in range(H - 6)]
-    for y, r in enumerate(rows): g[y + 2][4:4 + len(r)] = list(r)
-    for y in range(1, 4):
-        for x in range(W):
-            if g[y][x] in (0x150, 0x151, 0x158, 0x159): g[y][x] = 0x170
-    # the Rock in the middle, as it was, only bigger
-    n = 11; mid = n // 2
-    R = [[0x80] + [0x81] * n + [0x82]] + [[0x88, 0x73] + [0x71] * (n - 2) + [0x75, 0x8A] for _ in range(5)]
-    R += [[0x88, 0x7B, 0x89] + [0x71] * (n - 4) + [0x74, 0x7D, 0x8A]]
-    R += [[0x90, 0x89, 0x7B] + [0x7C] * (mid - 2) + [0x9F] + [0x7C] * (mid - 2) + [0x7D, 0x74, 0x92]]
-    R += [[0x121, 0x90] + [0x91] * (mid - 1) + [0xA7] + [0x91] * (mid - 1) + [0x92, 0x121]]
-    stamp(g, 19, 7, R)
-    lawns = lane((11, 8, 17, 22), (34, 8, 40, 22), (19, 18, 23, 22), (27, 18, 31, 22))
-    lawns = {c for c in lawns if g[c[1]][c[0]] == 0x121}
-    for x, y in lawns: g[y][x] = PLAIN
-    put = lambda n, x, y: stamp(g, x, y, piece(n))
-    for y in range(6, 25):                                            # sand keeps an edge against the lawns
-        for x in range(5, 46):
-            if g[y][x] != 0x121: continue
-            f = lambda a, b: (a, b) not in lawns
-            k = ('' if f(x, y - 1) else 'n') + ('' if f(x, y + 1) else 's') + ('' if f(x - 1, y) else 'w') + ('' if f(x + 1, y) else 'e')
-            if k: g[y][x] = PATH.get(k[:2]) or PATH[k[:1]]
-    put('centre', 12, 8); put('hut', 12, 13); put('dark', 12, 18); put('dark', 35, 8); put('mart', 35, 13); put('hut', 35, 18); put('hut', 19, 18); put('dark', 27, 18)
-    for x, y in ((11, 8), (17, 13), (17, 19), (34, 13), (34, 19), (40, 13), (11, 22), (40, 22)): g[y][x] = FLOWER
-    g[22][24] = SIGN if g[22][24] == PLAIN else g[22][24]
-    return g
-
-
-def wharf(g, x, y):
-    for j in range(2): stamp(g, x, y + j, [[PLANK if j == 0 else BOARD] * 3])
-    stamp(g, x, y + 2, [[0x118, 0x3D5, 0x11A]]); harbour(g, x + 1, y + 3)
-
-
 if __name__ == '__main__':
-    m, g = terraces(); dress_terraces(g)
-    B = draw(g, T)
-    for p in (('lance', 25, 16), ('hiker', 20, 18), ('old_sailor', 22, 40), ('little_girl', 24, 30), ('little_boy', 27, 30), ('woman_2', 33, 20), ('sage', 29, 15), ('sailor', 25, 46), ('brendan/walking', 25, 41), ('pokefan_f', 34, 40), ('camper', 16, 30)): person(B, *p)
-    a = ring(); wharf(a, 24, 27)
-    rocks(a, (3, 33), (12, 36), (40, 34), (47, 20), (1, 12), (34, 40), (47, 40), (16, 40))
-    A = draw(a, T)
-    for p in (('lance', 25, 16), ('hiker', 33, 11), ('old_sailor', 21, 24), ('little_girl', 29, 24), ('little_boy', 31, 24), ('woman_2', 33, 18), ('sailor', 25, 29), ('brendan/walking', 25, 26)): person(A, *p)
-    k, top = 2, 150
-    A, B = (i.convert('RGB').resize((i.width * k, i.height * k), 0) for i in (A.crop((32, 40, 800, 736)), B))
-    Wd = A.width + B.width + 90; o = Image.new('RGB', (Wd, top + B.height + 250), BG); d = ImageDraw.Draw(o)
-    d.text((30, 24), 'Nine Island: the village round Navel Rock', font=font(52, True), fill=INK)
-    d.text((30, 90), "Traditional houses throughout. Both use only tiles the Sevii maps already have. Lance stands at the door of his Gym, which is inside the Rock.", font=font(28), fill=SOFT)
-    o.paste(A, (30, top + 56)); o.paste(B, (60 + A.width, top + 56))
-    d.text((30, top + 8), 'A. The ring', font=font(36, True), fill=GOLD); d.text((60 + A.width, top + 8), 'B. The terraces (recommended)', font=font(36, True), fill=GOLD)
-    y = top + A.height + 80
-    y = paragraph(d, 30, y, "The old island, kept as it was and made bigger. The village shelters inside the crater wall and the Rock sits in the middle. Small and close, "
-                  "and anyone who played FireRed or Emerald will know it at once. It has no room to grow, and the Rock looks low.", font(27), A.width, SOFT)
-    y = top + B.height + 80
-    paragraph(d, 60 + A.width, y, "The Rock fills the north and the village steps down from it to the harbour: the port, then the houses, then the square at the Rock's foot. "
-              "You see where you're going from the moment you land, and you climb towards Lance. There's room for more houses as the story goes on.", font(27), B.width, SOFT)
+    m, g = terraces(); dress_terraces(g); im = draw(g, T)
+    for p in (('lance', 25, 16), ('hiker', 20, 18), ('old_sailor', 22, 40), ('little_girl', 24, 30), ('little_boy', 27, 30), ('woman_2', 33, 22), ('sailor', 25, 44), ('brendan/walking', 25, 41), ('pokefan_f', 34, 40), ('camper', 16, 30)): person(im, *p)
+    K = 2; im = im.convert('RGB').resize((im.width * K, im.height * K), 0); o = Image.new('RGB', (im.width + 640, im.height + 150), BG); d = ImageDraw.Draw(o)
+    d.text((30, 22), 'Nine Island: the terraces', font=font(46, True), fill=INK); d.text((30, 82), 'The village climbs from the harbour to the foot of Navel Rock. Traditional houses throughout, and only tiles that the Sevii maps already have.', font=font(24), fill=SOFT)
+    o.paste(im, (30, 130)); y = 140
+    for n, (x, yy) in enumerate(((37.5, 14.6), (25.5, 12.6), (12, 24), (14.5, 33.6), (25.5, 46.2)), 1): pin(d, int(30 + x * 16 * K), int(130 + yy * 16 * K), n)
+    notes(d, im.width + 60, y, 560, ((1, "Lance's Gym", "A full Gym building on the top square. It opens once you've found Lance, at the top of the Rock."),
+                                     (2, 'Navel Rock', 'The way in. Lance is at the top, guarding two empty nests.'),
+                                     (3, 'The houses', 'Two are guest houses. Nine Island is the newest place to go, and people there are delighted that you came.'),
+                                     (4, 'The Center, the Mart and the stall', 'The Center is on the top square and the Mart is down by the port.'),
+                                     (5, 'The ferry terminal', 'The same one as on the other islands.')), 22)
     o.save(os.path.join(OUT, 'nine_island.png')); print(o.size)

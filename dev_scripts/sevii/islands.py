@@ -1,34 +1,62 @@
-"""Where each Gym would go, on the maps as they are today. usage: .venv/bin/python -B dev_scripts/sevii/islands.py"""
+"""The eight Gyms in their towns. usage: .venv/bin/python -B dev_scripts/sevii/islands.py
+
+site() holds what each town gives up for its Gym, square by square, so S1 can be checked against it.
+"""
 from sv import *
 import nine_island as N9
 T = Tiles('sevii_islands'); CW, CH, K = 24, 20, 2
+PLAIN = 1
 
-# island, map, crop x y, Leader, Badge and type, Gym pin, scene pin, Gym, scene
+
+def fill(g, x0, y0, x1, y1, t=PLAIN):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1): g[y][x] = t
+
+
+def site(m):
+    g = grid(m)
+    if m == 'OneIsland':                                              # the cliff goes back a column, and the lawn runs on to the Center
+        fill(g, 6, 1, 11, 6); stamp(g, 5, 0, [[0x74, 0x7C, 0x7C, 0x7C, 0x7C, 0x7D]])
+        for y in range(1, 7): g[y][5] = 0x75
+        stamp(g, 4, 6, [[0x71]]); stamp(g, 4, 7, [[0x74, 0x7D, 0x79, 0x79, 0x79, 0x79, 0x79, 0x79]]); stamp(g, 5, 8, [[0x1CE, 0x1CF]]); at = 6, 1
+    if m == 'TwoIsland':                                              # the trees beside the Game Corner
+        fill(g, 42, 4, 47, 10); at = 42, 5
+    if m == 'ThreeIsland':                                            # part of the wood beside the road
+        stamp(g, 0, 17, [[0x1DC, 0x1DD] * 3 + [0x16]]); fill(g, 0, 18, 6, 24); stamp(g, 0, 25, [[0x1CE, 0x1CF] * 3 + [0x0E]]); at = 1, 19
+    if m == 'FourIsland':                                             # one tree; the sign moves
+        fill(g, 13, 17, 15, 20); g[21][15] = 3; at = 9, 16
+    if m == 'FiveIsland':                                             # the red house, and one column of sand
+        fill(g, 10, 3, 15, 8)
+        for y in range(3, 9): g[y][9] = 0x75
+        g[2][9], g[2][10], g[9][9], g[9][10] = 0x73, 0xC6, 0x7B, 0x79; at = 10, 3
+    if m == 'SixIsland': at = 18, 14                                  # open lawn
+    if m == 'SevenIsland':                                            # a bite out of the rock; the sign moves
+        fill(g, 17, 6, 19, 11); stamp(g, 17, 5, [[0x7B, 0x7C, 0x7C, 0x89]]); g[11][13] = 3; at = 14, 6
+    stamp(g, *at, GYM); return g, at
+
+
+# island, map, crop x y, Leader, Badge and type, what the town gives up, where the Leader is
 SPOTS = (
-    ('One Island', 'OneIsland', 0, 0, 'Celio', 'Ferrum Badge, Steel', (14, 2), (14.5, 6.5), 'Upstairs in the Net Center', 'The network machine, with the Ruby and the Sapphire in it'),
-    ('Two Island', 'TwoIsland', 24, 0, 'Lostelle', 'Mirage Badge, Psychic', (39, 6.6), (39, 9.6), 'A hall behind the Game Corner, through a door inside it', "Her father's Game Corner, then Berry Forest on Three Island"),
-    ('Three Island', 'ThreeIsland', 0, 0, 'Janine', 'Bramble Badge, Poison', (4.5, 4.6), (8, 7.5), 'A walled garden, out of the back door of this house', 'The road, with the old biker gang'),
-    ('Four Island', 'FourIsland', 24, 8, 'Lorelei', 'Tundra Badge, Ice', (38.5, 11), (33.5, 24.3), 'A side door just inside Icefall Cave', 'Her house, already there with all the dolls'),
-    ('Five Island', 'FiveIsland_MemorialPillar', 0, 37, 'Morty', 'Wisp Badge, Ghost', (10, 47), (9, 41), "A vault under the Memorial Pillar: one new doorway", 'The pillar itself, at night'),
-    ('Six Island', 'SixIsland_WaterPath', 0, 0, 'Lucy', 'Chitin Badge, Bug', (.7, 9.5), (6, 13.6), "Pattern Bush, west along the old Green Path. Both come back", "A house on the Water Path that's there already"),
-    ('Seven Island', 'SevenIsland_SevaultCanyon', 0, 6, 'Crag', 'Monolith Badge, Rock (to confirm)', None, (16, 22), 'The old key chamber in Sevault Canyon', 'Tanoby Ruins, whose seven doors are shut'),
+    ('One Island', 'OneIsland', 0, 0, 'Celio', 'Alloy Badge, Steel', 'Four trees, and one column of the cliff', 'At the Gym. Nobody has to look for Celio'),
+    ('Two Island', 'TwoIsland', 24, 0, 'Lostelle', 'Mirage Badge, Psychic', 'The trees beside the Game Corner', 'In Berry Forest, with a boy who walks in his sleep'),
+    ('Three Island', 'ThreeIsland', 0, 12, 'Janine', 'Bramble Badge, Poison', 'Part of the wood beside the road', 'Among the bikers, in disguise'),
+    ('Four Island', 'FourIsland', 4, 8, 'Lorelei', 'Tundra Badge, Ice', 'One tree. The sign moves', 'In Icefall Cave, stopping the ice being taken'),
+    ('Five Island', 'FiveIsland', 0, 0, 'Morty', 'Wisp Badge, Ghost', 'One red house, and one column of sand', 'In Lost Cave, off Resort Gorgeous'),
+    ('Six Island', 'SixIsland', 0, 8, 'Lucy', 'Chitin Badge, Bug', 'Nothing: the lawn is empty', 'At her house on the Water Path, bored'),
+    ('Seven Island', 'SevenIsland', 0, 0, 'Crag', 'Monolith Badge, Rock', 'A bite out of the rock. The sign moves', 'In Sevault Canyon, where the digging is'),
 )
 
 if __name__ == '__main__':
-    W, pad, txt, top = CW * 16 * K, 30, 236, 150; o = Image.new('RGB', ((W + pad) * 4 + pad, top + 2 * (CH * 16 * K + txt)), BG); d = ImageDraw.Draw(o)
-    d.text((30, 22), 'The eight Gyms, on the islands as they are today', font=font(52, True), fill=INK)
-    d.text((30, 90), "Yellow: the Gym's door. Blue: where the Leader's scene starts. The original islands keep their layouts. The only change out of doors is one doorway on Five Island. Nine Island is new.", font=font(27), fill=SOFT)
-    warp = next(w for w in maps('SevenIsland_SevaultCanyon')['warp_events'] if 'TANOBY_KEY' in w['dest_map'])
-    for n, s in enumerate(SPOTS + (('Nine Island', None, 13, 8, 'Lance', 'Apex Badge, Dragon', (25.5, 13), (25.5, 9.5), 'Inside Navel Rock', 'The two empty nests, at the top and the bottom of the Rock'),)):
-        name, m, cx, cy, who, badge, gym, scene, gt, st = s
-        if m:
-            g = grid(m)
-        else:
-            q, g = N9.terraces(); N9.dress_terraces(g)
-        gym = gym or (warp['x'] + .5, warp['y'])
+    W, pad, txt, top = CW * 16 * K, 30, 190, 150; o = Image.new('RGB', ((W + pad) * 4 + pad, top + 2 * (CH * 16 * K + txt)), BG); d = ImageDraw.Draw(o)
+    d.text((30, 22), 'The eight Gyms, in their towns', font=font(52, True), fill=INK)
+    d.text((30, 90), "The game's own Gym building, at full size. Everything else on the maps stays where it is.", font=font(27), fill=SOFT)
+    for n, s in enumerate(SPOTS + (('Nine Island', None, 22, 8, 'Lance', 'Apex Badge, Dragon', 'New: on the top square of the village', 'At the top of Navel Rock'),)):
+        name, m, cx, cy, who, badge, cost, where = s
+        if m: g, at = site(m)
+        else: q, g = N9.terraces(); N9.dress_terraces(g); at = 34, 15
+        cy = min(cy, len(g) - CH); cx = min(cx, len(g[0]) - CW)
         im = draw(g, T).convert('RGB').crop((cx * 16, cy * 16, (cx + CW) * 16, (cy + CH) * 16)).resize((W, CH * 16 * K), 0)
-        x, y = pad + n % 4 * (W + pad), top + n // 4 * (CH * 16 * K + txt); o.paste(im, (x, y))
-        for (a, b), c in ((gym, GOLD), (scene, BLUE)): pin(d, int(x + (a - cx) * 16 * K), int(y + (b - cy) * 16 * K), '', c, 17)
-        y += CH * 16 * K + 10; d.text((x, y), f'{name}: {who}', font=font(30, True), fill=INK); d.text((x, y + 38), badge, font=font(23, True), fill=SOFT)
-        pin(d, x + 14, y + 86, '', GOLD, 9); yy = paragraph(d, x + 34, y + 73, gt, font(22), W - 40, SOFT, 1.2); pin(d, x + 14, yy + 19, '', BLUE, 9); paragraph(d, x + 34, yy + 6, st, font(22), W - 40, SOFT, 1.2)
+        x, y = pad + n % 4 * (W + pad), top + n // 4 * (CH * 16 * K + txt); o.paste(im, (x, y)); pin(d, int(x + (at[0] + 3.5 - cx) * 16 * K), int(y + (at[1] - .1 - cy) * 16 * K), '', GOLD, 13)
+        y += CH * 16 * K + 10; d.text((x, y), f'{name}: {who}', font=font(30, True), fill=INK); d.text((x, y + 38), badge, font=font(23, True), fill=GOLD)
+        d.text((x, y + 70), 'Makes room: ' + cost, font=font(21), fill=SOFT); d.text((x, y + 99), 'To find: ' + where, font=font(21), fill=SOFT)
     o.save(os.path.join(OUT, 'islands_and_gyms.png')); print(o.size)

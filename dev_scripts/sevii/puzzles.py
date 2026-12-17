@@ -2,8 +2,7 @@
 
 Mirror Hall (Two Island): the player walks on one side of a glass wall, and the reflection walks on the other, left for right. If something stops
 the player, neither moves. If something stops only the reflection, it stays and the two fall out of step. Both pads must be stood on at once.
-Monoliths (Seven Island): a stone twice as tall as it's wide. Pushed while standing it falls over, away from you. Pushed on its end it stands up
-again. Pushed on its long side it rolls. It has to finish upright in its socket.
+Boulders (Seven Island): two floors of Strength boulders. Push them down the right holes, then onto the switches underneath.
 
 usage: .venv/bin/python -B dev_scripts/sevii/puzzles.py      (finds rooms again and prints them)
 """
@@ -61,19 +60,7 @@ def find_mirror(seed, h, n, tries=60000):
     return best
 
 
-# ---- Monoliths: '#' rock, '.' floor, 'S' socket. The stone is (x, y, kind): 'u' upright, 'h' lying to x + 1, 'v' lying to y + 1
-def cells(s):
-    x, y, k = s
-    return [(x, y)] if k == 'u' else [(x, y), (x + 1, y)] if k == 'h' else [(x, y), (x, y + 1)]
-
-
-def tip(s, d):
-    x, y, k = s; dx, dy = D[d]
-    if k == 'u': return {'L': (x - 2, y, 'h'), 'R': (x + 1, y, 'h'), 'U': (x, y - 2, 'v'), 'D': (x, y + 1, 'v')}[d]
-    if k == 'h': return {'L': (x - 1, y, 'u'), 'R': (x + 2, y, 'u')}.get(d) or (x, y + dy, 'h')
-    return {'U': (x, y - 1, 'u'), 'D': (x, y + 2, 'u')}.get(d) or (x + dx, y, 'v')
-
-
+# ---- Boulders: '#' rock, 'O' a hole, 'S' a switch, '.' floor. A boulder is pushed one square at a time, as with Strength
 def reach(free, at, block):
     seen = {at}; q = [at]
     while q:
@@ -84,45 +71,60 @@ def reach(free, at, block):
     return seen
 
 
-def monolith(rows, stone, at, limit=40):
-    free = {(x, y) for y, r in enumerate(rows) for x, v in enumerate(r) if v != '#'}; goal = next((x, y, 'u') for y, r in enumerate(rows) for x, v in enumerate(r) if v == 'S')
-    start = (stone, min(reach(free, at, cells(stone)))); seen = {start: None}; q = deque([start])
-    while q:
-        c = q.popleft(); s, p = c
-        if s == goal:
+def boulders(rows, stones, at, done, limit=40000):
+    """the fewest pushes until done(where the boulders are, which holes they went down), or None. A boulder pushed into a hole is gone from this floor"""
+    cell = {(x, y): v for y, r in enumerate(rows) for x, v in enumerate(r)}; free = {c for c, v in cell.items() if v in '.S'}; holes = {c for c, v in cell.items() if v == 'O'}
+    s = (frozenset(stones), frozenset()); start = (s, min(reach(free, at, s[0]))); seen = {start: None}; q = deque([start])
+    while q and len(seen) < limit:
+        c = q.popleft(); (b, f), p = c
+        if done(b, f):
             path = []
-            while seen[c]: path.append((seen[c][1], seen[c][2], c[0])); c = seen[c][0]
-            return list(reversed(path)), len(seen)
-        here = reach(free, p, cells(s))
-        for d, (dx, dy) in D.items():
-            for x, y in cells(s):
-                f = (x - dx, y - dy)
-                if f in here and f not in cells(s):
-                    n = tip(s, d)
-                    if all(z in free for z in cells(n)):
-                        t = (n, min(reach(free, (x, y), cells(n))))
-                        if (x, y) in cells(n): continue
-                        if t not in seen: seen[t] = (c, d, f); q.append(t)
-                    break
+            while seen[c]: path.append(seen[c][1:]); c = seen[c][0]
+            return path[::-1]
+        here = reach(free, p, b)
+        for x, y in b:
+            for k, (dx, dy) in D.items():
+                n = (x + dx, y + dy)
+                if (x - dx, y - dy) not in here or n in b or (n not in free and n not in holes): continue
+                nb = b - {(x, y)} | ({n} if n in free else set()); nf = f | ({n} if n in holes else set())
+                if n in holes and n in f: continue                    # one boulder to a hole
+                t = ((nb, nf), min(reach(free, (x, y), nb)))
+                if t not in seen: seen[t] = (c, (x, y), k); q.append(t)
     return None
 
 
-def find_monolith(seed, w, h, n, tries=6000):
-    r = random.Random(seed); best = None
-    for _ in range(tries):
-        g = [['.'] * w for _ in range(h)]
-        for _ in range(n): g[r.randrange(h)][r.randrange(w)] = '#'
-        at = (w // 2, h - 1); st = (r.randrange(2, w - 2), r.randrange(h // 2, h - 2), 'u'); so = (r.randrange(1, w - 1), r.randrange(0, 2))
-        if any(g[c[1]][c[0]] == '#' for c in (at, st, so)): continue
-        g[so[1]][so[0]] = 'S'; rows = [''.join(x) for x in g]; m = monolith(rows, st, at)
-        if m and (best is None or len(m[0]) > len(best[2][0])): best = (rows, st, m, at)
-    return best
+def find_boulders(seed, w, h, seconds=40):
+    """a lower floor with two switches where only one pair out of three holes works, then an upper floor that leads to that pair"""
+    import time
+    from itertools import combinations
+    r = random.Random(seed); at = (w // 2, h - 1); spots = [(x, y) for x in range(w) for y in range(h) if (x, y) != at]; R = lambda g: [''.join(g.get((x, y), '.') for x in range(w)) for y in range(h)]
+    inner = [(x, y) for x in range(1, w - 1) for y in range(1, h - 2)]
+    def best(make, t):
+        top, end = None, time.time() + t
+        while time.time() < end:
+            m = make()
+            if m and (top is None or len(m[-1]) > len(top[-1])): top = m
+        return top
+    def lower():
+        holes = r.sample(inner, 3); sw = r.sample([(x, y) for x in range(1, w - 1) for y in range(0, 3)], 2)
+        if set(holes) & set(sw): return
+        g = {c: '#' for c in r.sample([c for c in spots if c not in holes and c not in sw], 16)}; g.update({c: 'S' for c in sw}); L = R(g)
+        good = [(p, b) for p in combinations(holes, 2) if (b := boulders(L, p, at, lambda q, f: q == frozenset(sw), 1500))]
+        return (L, holes, good[0][0], good[0][1]) if len(good) == 1 else None
+    lo = best(lower, seconds)
+    if not lo: return None
+    L, holes, pair, b = lo
+    def upper():
+        st = r.sample([c for c in inner if c not in holes], 2); g = {c: '#' for c in r.sample([c for c in spots if c not in holes and c not in st], 16)}; g.update({c: 'O' for c in holes}); U = R(g)
+        a = boulders(U, st, at, lambda q, f: f == frozenset(pair), 2500); return (U, st, a) if a else None
+    up = best(upper, seconds)
+    return up and (0, up[0], L, up[1], pair, up[2], b)
 
 
 if __name__ == '__main__':
     for seed, h, n in ((1, 7, 12), (2, 7, 14), (3, 7, 16), (4, 7, 16), (5, 7, 18)):
         b = find_mirror(seed, h, n)
         if b: print(seed, len(b[1][0]), b[1]); print('\n'.join(b[0]))
-    for seed, w, h, n in ((1, 11, 8, 16), (2, 11, 8, 20), (3, 11, 8, 22), (4, 11, 8, 26)):
-        b = find_monolith(seed, w, h, n)
-        if b: print(seed, len(b[2][0]), b[1], b[3], b[2][1]); print('\n'.join(b[0]))
+    for seed in range(1, 7):
+        b = find_boulders(seed, 11, 8)
+        if b: print(seed, len(b[5]), len(b[6]), b[3], b[4]); print('\n'.join(u + '   ' + l for u, l in zip(b[1], b[2])))
