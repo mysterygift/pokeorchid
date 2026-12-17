@@ -3,14 +3,23 @@ mapscripts DesalinationPlant_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
             setmaplayoutindex(LAYOUT_DESALINATION_PLANT_RUIN)
-            setflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
-        } elif (var(VAR_DESALINATION_STORY) == DESALINATION_AT_GATE) {
+            if (var(VAR_DESALINATION_STORY) != DESALINATION_GONE) {
+                setflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
+                setflag(FLAG_TEMP_DESALINATION_HIDE_CROWD)
+            }
+            end
+        }
+        setflag(FLAG_TEMP_DESALINATION_HIDE_CROWD)
+        if (var(VAR_DESALINATION_STORY) == DESALINATION_AT_GATE) {
             setobjectxyperm(LOCALID_DESALINATION_HARU, 19, 33)
             setobjectmovementtype(LOCALID_DESALINATION_HARU, MOVEMENT_TYPE_FACE_LEFT)
         } elif (var(VAR_DESALINATION_STORY) >= DESALINATION_IN_HALL) {
             setflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
         }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_DESALINATION_STORY, DESALINATION_GONE: DesalinationPlant_EventScript_Afterwards
+    ]
 }
 
 script DesalinationPlant_EventScript_Sign {
@@ -80,4 +89,52 @@ script DesalinationPlant_EventScript_Grunt2 {
 script DesalinationPlant_EventScript_Grunt3 {
     trainerbattle_single(TRAINER_GRUNT_DESALINATION_3, format("Oi! That's our getaway van!"), format("It isn't even ours. And I don't have the keys."))
     msgbox(format("They told me to stand by the van. They didn't tell me what happens after that."), MSGBOX_AUTOCLOSE)
+}
+
+// Straight from the boiler hall, by Xatu's Teleport. Everybody is on the forecourt, looking at where the building was
+script DesalinationPlant_EventScript_Afterwards {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    waitmovement(0)
+    delay(60)
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_up * 14))
+    waitmovement(0)
+    delay(90)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_down * 14))
+    waitmovement(0)
+    special(RemoveCameraObject)
+    delay(30)
+    msgbox(format("Haru: Everyone got out. We counted twice. But the plant…"))
+    closemessage
+    applymovement(LOCALID_DESALINATION_SURVIVOR, moves(walk_right, walk_down, face_right))
+    waitmovement(0)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Scientist: With both boilers, it would have taken the coast. The hill, Inka City, all of it.\pYou stopped one."))
+    closemessage
+    applymovement(LOCALID_DESALINATION_HARU, moves(face_left, delay_16))
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Haru: They let us win that. I'm not letting them do it again.\pI'll see everybody back to Inka. You get some rest, {PLAYER}. I mean it."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    setvar(VAR_DESALINATION_STORY, DESALINATION_OVER)
+    setflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
+    setflag(FLAG_TEMP_DESALINATION_HIDE_CROWD)
+    callnative(DesalinationPlant_SendEverybodyHome)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    waitmovement(0)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+}
+
+// Nobody can be spoken to before the scene above sends them home
+script DesalinationPlant_EventScript_Survivor {
+    end
+}
+
+script DesalinationPlant_EventScript_Xatu {
+    end
 }

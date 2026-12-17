@@ -740,7 +740,7 @@
 #define FLAG_ITEM_DESALINATION_FILTER_HALL_HYPER_POTION  0x2A7 // Desalination Plant, filter hall item ball (was FLAG_UNUSED_0x2A7)
 #define FLAG_ITEM_DESALINATION_VALVE_HALL_WATER_STONE  0x2A8 // Desalination Plant, valve hall item ball: top left (was FLAG_UNUSED_0x2A8)
 #define FLAG_ITEM_DESALINATION_VALVE_HALL_RARE_CANDY  0x2A9 // Desalination Plant, valve hall item ball: bottom left (was FLAG_UNUSED_0x2A9)
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
+#define FLAG_INKA_CITY_RECEIVED_MYSTIC_WATER  0x2AA // Orchid: the Desalination Plant's scientist, staying at Inka City's Pokémon Centre, has said thank you (was FLAG_UNUSED_0x2AA)
 #define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
 #define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
 #define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
@@ -1801,6 +1801,9 @@
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
 #define FLAG_TEMP_INKA_HIDE_DARK                FLAG_TEMP_5 // Orchid: hides the people who are only about while Inka City is dark
 #define FLAG_TEMP_DESALINATION_HIDE_HARU         FLAG_TEMP_5 // Orchid: hides Haru, and whoever else isn't there yet, at the Desalination Plant
+#define FLAG_TEMP_DESALINATION_HIDE_CROWD        FLAG_TEMP_6 // Orchid: hides everybody who got out, until it's all over, and Haru's Xatu
+#define FLAG_TEMP_DESALINATION_HIDE_MATT         FLAG_TEMP_7 // Orchid: the two of them have walked out of the boiler hall
+#define FLAG_TEMP_DESALINATION_HIDE_COURTNEY     FLAG_TEMP_8
 #define FLAG_TEMP_RESORT_HIDE_PARTY             FLAG_TEMP_1 // Orchid: hides the guests at Villa de Pula's housewarming, set by src/villa.c
 #define FLAG_TEMP_RESORT_HIDE_SENG              FLAG_TEMP_2 // Orchid: the same, and for anybody the player hasn't met
 #define FLAG_TEMP_RESORT_HIDE_DENG              FLAG_TEMP_3

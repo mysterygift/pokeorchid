@@ -144,3 +144,35 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sleep Powder
 - Quiver Dance
 - Pollen Puff
+
+=== PARTNER_HARU_DESALINATION ===
+Name: Haru
+Class: Pkmn Trainer 1
+Pic: Wally
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Xatu
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Air Slash
+- Night Shade
+- Wish
+
+Torpesquid
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Waterfall
+- Brick Break
+- Aqua Jet
+- Bulk Up
+
+Fraxure (M) @ Sitrus Berry
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Dragon Claw
+- Crunch
+- Slash
+- Dragon Dance

@@ -9450,35 +9450,73 @@ Weezing
 Level: 37
 IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 
-=== TRAINER_KYLA ===
-Name: Kyla
-Class: Swimmer F
-Pic: Swimmer F
-Gender: Female
-Music: Swimmer
+=== TRAINER_MATT_DESALINATION ===
+Name: Matt
+Class: Aqua Leader
+Pic: Aqua Admin M
+Gender: Male
+Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
+Multi Party: Half
 
-Wailmer
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Golbat
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Air Cutter
+- Poison Fang
+- Bite
+- Confuse Ray
 
-=== TRAINER_DENISE ===
-Name: Denise
-Class: Swimmer F
-Pic: Swimmer F
+Muk-Alola
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Poison Jab
+- Knock Off
+- Minimize
+- Shadow Sneak
+
+Swampert @ Sitrus Berry
+Level: 39
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Waterfall
+- Mud Shot
+- Rock Slide
+- Protect
+
+=== TRAINER_COURTNEY_DESALINATION ===
+Name: Courtney
+Class: Aqua Admin
+Pic: Courtney
 Gender: Female
-Music: Swimmer
+Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
+Multi Party: Half
 
-Wingull
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Houndoom
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Flamethrower
+- Crunch
+- Will-O-Wisp
+- Beat Up
 
-Goldeen
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Weezing
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Sludge Bomb
+- Clear Smog
+- Smokescreen
+- Flamethrower
+
+Camerupt @ Sitrus Berry
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Lava Plume
+- Earth Power
+- Rock Slide
+- Amnesia
 
 === TRAINER_BETH ===
 Name: Beth

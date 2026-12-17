@@ -464,8 +464,8 @@
 #define TRAINER_MADELINE_5                  440
 #define TRAINER_GRUNT_DESALINATION_8       441  // Desalination Plant (was TRAINER_BEVERLY)
 #define TRAINER_GRUNT_DESALINATION_9       442  // Desalination Plant (was TRAINER_IMANI)
-#define TRAINER_KYLA                        443  // FREE
-#define TRAINER_DENISE                      444  // FREE
+#define TRAINER_MATT_DESALINATION          443  // Desalination Plant (was TRAINER_KYLA)
+#define TRAINER_COURTNEY_DESALINATION      444  // Desalination Plant (was TRAINER_DENISE)
 #define TRAINER_BETH                        445  // FREE
 #define TRAINER_TARA                        446  // FREE
 #define TRAINER_MISSY                       447  // FREE

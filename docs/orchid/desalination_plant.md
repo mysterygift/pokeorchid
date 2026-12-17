@@ -361,3 +361,13 @@ Phases 2 to 7 can be tested with a debug switch, before the Power Plant half is 
 ## Questions for the owner
 
 None left. Both were answered on 17 December.
+
+## Build status (2026-12-17)
+
+Phases 1 to 7 are built on `claude/desalination-plant-fdd4ee`, not pushed or merged. Phase 8 (joining to the Power Plant half) waits for that session.
+
+- It hands over with `VAR_POWER_PLANT_STORY` (2 or more: the lights are out) and `FLAG_POWER_PLANT_SAVED` (opens the way east of Inka City). Both are still to be set by the Power Plant's scripts.
+- `VAR_DESALINATION_STORY` goes through the `DESALINATION_*` steps in `include/constants/desalination_plant.h`; `FLAG_DESALINATION_PLANT_DESTROYED` is set in the boiler hall, before the warp outside.
+- The boiler hall's light, Boiler 2's fire, the steam and the rubble are in `src/desalination_plant.c`. Courtney's sprites come from `courtney.py --install`.
+- Played in the emulator: the gate, the valves, Haru's arrival, the battle (won, with the enemies' HP lowered by the test), the explosion and the crater scene.
+- Not played yet: losing the battle and coming back, the Trainer battles with the grunts, the salt trap, the item balls, wild Pokémon, and the scientist's Mystic Water at Inka City's Pokémon Centre. Difficulty is untested.

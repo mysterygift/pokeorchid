@@ -1033,7 +1033,7 @@ void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout, bool8 skipFa
 {
     LoadTilesetPalette(mapLayout->secondaryTileset, GetNumPalsInPrimary(mapLayout) * 16, (NUM_PALS_TOTAL - GetNumPalsInPrimary(mapLayout)) * PLTT_SIZE_4BPP, skipFaded, GetNumPalsInPrimary(mapLayout));
     Holon_LoadHealedRingsPalette(mapLayout, skipFaded); // Wavebreak Voyages: rings heal after Faba
-    InkaCity_LoadWindowPalettes(mapLayout, skipFaded);  // Orchid: the blackout
+    DesalinationPlant_LoadPalettes(mapLayout, skipFaded);
 }
 
 void CopyMapTilesetsToVram(struct MapLayout const *mapLayout)
