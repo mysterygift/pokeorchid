@@ -27,6 +27,7 @@
 #include "constants/coins.h"
 #include "constants/comparison_operators.h"
 #include "constants/contest.h"
+#include "constants/contest_lobby.h"
 #include "constants/daycare.h"
 #include "constants/decorations.h"
 #include "constants/difficulty.h"
@@ -368,6 +369,9 @@ gStdScripts_End::
 	.include "data/maps/FerrumShrine_Room1/scripts.inc"
 	.include "data/maps/FerrumShrine_Room2/scripts.inc"
 	.include "data/maps/FerrumShrine_Room3/scripts.inc"
+	.include "data/maps/RegolisShrine_Room1/scripts.inc"
+	.include "data/maps/RegolisShrine_Room2/scripts.inc"
+	.include "data/maps/RegolisShrine_Room3/scripts.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes
@@ -440,6 +444,7 @@ gStdScripts_End::
 	.include "data/maps/BattleResort_FurnitureDealer/scripts.inc"
 	.include "data/maps/BattleResort_Syndicate/scripts.inc"
 	.include "data/maps/BattleResort_SyndicateSpa/scripts.inc"
+	.include "data/maps/BattleResort_ContestHall/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiPartnerRoom/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiCorridor/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiBattleRoom/scripts.inc"

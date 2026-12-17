@@ -51,7 +51,11 @@ script BattleResort_EventScript_PalaceDoor {
 }
 
 script BattleResort_EventScript_ContestDoor {
-    msgbox(format("It's locked. Inside there's one big, empty room."), MSGBOX_SIGN)
+    if (flag(FLAG_RESORT_HAS_CONTESTS)) {
+        msgbox(format("Battle Resort Contest Hall\nCool, Beauty, Cute, Smart and Tough!"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("It's locked. Inside there's one big, empty room."), MSGBOX_SIGN)
+    }
 }
 
 script BattleResort_EventScript_Sailor {
@@ -59,7 +63,9 @@ script BattleResort_EventScript_Sailor {
 }
 
 script BattleResort_EventScript_Gentleman {
-    if (flag(FLAG_VILLA_HAS_VISITORS)) {
+    if (flag(FLAG_RESORT_HAS_CONTESTS)) {
+        msgbox(format("I came here to be alone. Yesterday I judged a sandcastle competition. I've never been so happy."), MSGBOX_NPC)
+    } elif (flag(FLAG_VILLA_HAS_VISITORS)) {
         msgbox(format("Three people said good morning to me today. Three! I'm paying for peace and quiet."), MSGBOX_NPC)
     } else {
         msgbox(format("Hardly anybody lives here yet. That's exactly what I'm paying for."), MSGBOX_NPC)
@@ -75,7 +81,9 @@ script BattleResort_EventScript_Lass {
 }
 
 script BattleResort_EventScript_OldMan {
-    if (flag(FLAG_VILLA_HAS_VISITORS)) {
+    if (flag(FLAG_RESORT_HAS_CONTESTS)) {
+        msgbox(format("I said it needed people. I didn't say how many. Can't hear myself think! Marvellous."), MSGBOX_NPC)
+    } elif (flag(FLAG_VILLA_HAS_VISITORS)) {
         msgbox(format("Hear that? Voices. Keep going with that villa of yours. This is how a town starts."), MSGBOX_NPC)
     } else {
         msgbox(format("They painted it, they polished it, and nobody moved in. A town needs people, not just houses."), MSGBOX_NPC)
@@ -91,7 +99,11 @@ script BattleResort_EventScript_OldWoman {
 }
 
 script BattleResort_EventScript_Cook {
-    msgbox(format("The inn's breakfast is famous! Well, it will be. Once somebody stays there."), MSGBOX_NPC)
+    if (flag(FLAG_RESORT_HAS_CONTESTS)) {
+        msgbox(format("Forty breakfasts this morning! Forty! Yours is on the house, if there's any left."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The inn's breakfast is famous! Well, it will be. Once somebody stays there."), MSGBOX_NPC)
+    }
 }
 
 // ---- Once one of the villa's rooms is furnished (src/villa.c) ----
@@ -268,3 +280,71 @@ movement BattleResort_Movement_FaceUp { walk_in_place_faster_up }
 movement BattleResort_Movement_FaceDown { walk_in_place_faster_down }
 movement BattleResort_Movement_WalkRight { walk_right }
 movement BattleResort_Movement_WalkDown { walk_down }
+
+// ---- Once every room of the villa is furnished: the contest hall, the yachts and a full beach ----
+
+script BattleResort_EventScript_ContestReporter {
+    msgbox(format("We're live from Battle Resort, where the contests are back! Not live right now. Right now I'm waiting for the van."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_ContestUsher {
+    msgbox(format("Contests all day, every day! Any Pokémon can enter. Most of them should have a bath first."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_ContestEntrant {
+    msgbox(format("Chin up. Other chin up. Perfect."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_ContestGardevoir {
+    lock
+    faceplayer
+    playmoncry(SPECIES_GARDEVOIR, CRY_MODE_NORMAL)
+    msgbox(format("Gardevoir is far too busy being looked at to look at you."))
+    waitmoncry
+    release
+    end
+}
+
+script BattleResort_EventScript_YachtOwner {
+    msgbox(format("Every berth's taken! I had to tie up behind somebody's cousin. You've made this place very popular."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_BeachTuberF {
+    msgbox(format("I'm going to bury my brother in the sand. He doesn't know yet."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_BeachTuberM {
+    msgbox(format("My sister keeps looking at me and then looking at her spade."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_BeachCorsola {
+    lock
+    faceplayer
+    playmoncry(SPECIES_CORSOLA, CRY_MODE_NORMAL)
+    msgbox(format("Corsola is sunbathing. It's the only thing on the beach that matches the towels."))
+    waitmoncry
+    release
+    end
+}
+
+script BattleResort_EventScript_BeachTourist {
+    msgbox(format("We couldn't get a room, so we brought a towel. Then we couldn't get a space for the towel."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_BeachSailor {
+    msgbox(format("Lovely boats, all of them. Not one owner who knows how to tie a knot."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_BeachPokefan {
+    msgbox(format("I bought an ice cream. I turned round for one second."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_BeachWingull {
+    lock
+    faceplayer
+    playmoncry(SPECIES_WINGULL, CRY_MODE_NORMAL)
+    msgbox(format("Wingull has ice cream on its beak, and no regrets."))
+    waitmoncry
+    release
+    end
+}

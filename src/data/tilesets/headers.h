@@ -1200,6 +1200,30 @@ const struct Tileset gTileset_FerrumShrine =
     .callback = NULL,
 };
 
+// Route 403: gTileset_Tiksi's own pieces under the same numbers, then deep sand and buried ruins. Written by dev_scripts/tiksi/desert.py
+const struct Tileset gTileset_TiksiDesert =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TiksiDesert,
+    .palettes = gTilesetPalettes_TiksiDesert,
+    .metatiles = gMetatiles_TiksiDesert,
+    .metatileAttributes = gMetatileAttributes_TiksiDesert,
+    .callback = NULL,
+};
+
+// Regolis Shrine's three puzzle rooms: gTileset_Cave's brown rock, with sandfalls, cracks and dunes. Written by dev_scripts/tiksi/regolis.py
+const struct Tileset gTileset_RegolisShrine =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RegolisShrine,
+    .palettes = gTilesetPalettes_RegolisShrine,
+    .metatiles = gMetatiles_RegolisShrine,
+    .metatileAttributes = gMetatileAttributes_RegolisShrine,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Underwater =
 {
     .isCompressed = TRUE,

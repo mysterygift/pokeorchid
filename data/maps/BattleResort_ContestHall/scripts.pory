@@ -1,0 +1,345 @@
+// Battle Resort's contest hall, open once every room of Villa de Pula is furnished (docs/orchid/battle_resort.md). It's the lobby contests used
+// to have in Hoenn. What the receptionist says is in data/scripts/contest_hall.inc, and the blenders are in data/scripts/berry_blender.inc
+mapscripts BattleResort_ContestHall_MapScripts {
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_LILYCOVE_CONTEST_LOBBY_STATE, 1: BattleResort_ContestHall_EventScript_PortraitPainted
+    ]
+}
+
+// SpeakToContestReceptionist either ends, or comes back once a Pokémon's entered
+script BattleResort_ContestHall_EventScript_Receptionist {
+    special(ClearLinkContestFlags)
+    call(LilycoveCity_ContestLobby_EventScript_SpeakToContestReceptionist)
+    call(BattleResort_ContestHall_EventScript_WalkToStage)
+    special(SetContestTrainerGfxIds)
+    call(LilycoveCity_ContestLobby_EventScript_SetPlayerGfx)
+    switch (var(VAR_CONTEST_RANK)) {
+        case CONTEST_RANK_NORMAL: setvar(VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_NORMAL)
+        case CONTEST_RANK_SUPER:  setvar(VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_SUPER)
+        case CONTEST_RANK_HYPER:  setvar(VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_HYPER)
+        case CONTEST_RANK_MASTER: setvar(VAR_CONTEST_TYPE, CONTEST_TYPE_NPC_MASTER)
+    }
+    setflag(FLAG_ENTERED_CONTEST)
+    switch (var(VAR_CONTEST_CATEGORY)) {
+        case CONTEST_CATEGORY_COOL:   setwarp(MAP_CONTEST_HALL_COOL, 7, 5)
+        case CONTEST_CATEGORY_BEAUTY: setwarp(MAP_CONTEST_HALL_BEAUTY, 7, 5)
+        case CONTEST_CATEGORY_CUTE:   setwarp(MAP_CONTEST_HALL_CUTE, 7, 5)
+        case CONTEST_CATEGORY_SMART:  setwarp(MAP_CONTEST_HALL_SMART, 7, 5)
+        case CONTEST_CATEGORY_TOUGH:  setwarp(MAP_CONTEST_HALL_TOUGH, 7, 5)
+    }
+    special(DoContestHallWarp)
+    waitstate
+    end
+}
+
+script BattleResort_ContestHall_EventScript_WalkToStage {
+    lockall
+    applymovement(LOCALID_CONTEST_LOBBY_RECEPTIONIST, BattleResort_ContestHall_Movement_ToFlap)
+    waitmovement(0)
+    playse(SE_BRIDGE_WALK)
+    setmetatile(12, 2, METATILE_Contest_WallShadow, TRUE)
+    setmetatile(12, 3, METATILE_Contest_FloorShadow, TRUE)
+    special(DrawWholeMapView)
+    applymovement(LOCALID_CONTEST_LOBBY_RECEPTIONIST, BattleResort_ContestHall_Movement_ThroughFlap)
+    waitmovement(0)
+    playse(SE_BRIDGE_WALK)
+    setmetatile(12, 2, METATILE_Contest_CounterFlap_Top, TRUE)
+    setmetatile(12, 3, METATILE_Contest_CounterFlap_Bottom, TRUE)
+    special(DrawWholeMapView)
+    delay(20)
+    applymovement(LOCALID_CONTEST_LOBBY_RECEPTIONIST, BattleResort_ContestHall_Movement_FaceRight)
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, BattleResort_ContestHall_Movement_PlayerStepUp)
+    waitmovement(0)
+    msgbox(LilycoveCity_ContestLobby_Text_ComeThroughHere)
+    closemessage
+    applymovement(LOCALID_CONTEST_LOBBY_RECEPTIONIST, BattleResort_ContestHall_Movement_LeadToStage)
+    applymovement(LOCALID_PLAYER, BattleResort_ContestHall_Movement_FollowToStage)
+    waitmovement(0)
+    releaseall
+    return
+}
+
+movement BattleResort_ContestHall_Movement_ToFlap {
+    walk_left * 2
+    walk_in_place_faster_down
+}
+
+movement BattleResort_ContestHall_Movement_ThroughFlap {
+    walk_down * 2
+    walk_in_place_faster_up
+}
+
+movement BattleResort_ContestHall_Movement_FaceRight {
+    walk_in_place_faster_right
+}
+
+movement BattleResort_ContestHall_Movement_FaceLeft {
+    walk_in_place_faster_left
+}
+
+movement BattleResort_ContestHall_Movement_PlayerStepUp {
+    walk_in_place_faster_left
+    walk_left
+}
+
+movement BattleResort_ContestHall_Movement_LeadToStage {
+    walk_left * 3
+    walk_up * 3
+    delay_8
+    set_invisible
+}
+
+movement BattleResort_ContestHall_Movement_FollowToStage {
+    walk_left * 4
+    walk_up * 3
+    delay_8
+    set_invisible
+}
+
+// ---- A Master Rank win with a good enough score gets painted. The portraits hang along the right of the hall, one for each contest ----
+
+script BattleResort_ContestHall_EventScript_PortraitPainted {
+    lockall
+    setvar(VAR_LILYCOVE_CONTEST_LOBBY_STATE, 0)
+    addobject(LOCALID_CONTEST_LOBBY_ARTIST)
+    applymovement(LOCALID_CONTEST_LOBBY_ARTIST, BattleResort_ContestHall_Movement_ArtistToPlayer)
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, BattleResort_ContestHall_Movement_FaceLeft)
+    waitmovement(0)
+    msgbox(format("Don't move! No, you can move, I've finished. I painted your Pokémon while it was up there. Look!"))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    showcontestpainting(CONTEST_WINNER_ARTIST)
+    lockall
+    msgbox(format("It ought to hang here, where everybody can see it. May I?\pIt'd take the place of any portrait you've already got for the same contest."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Oh. Well, I'll keep it at home, then. I like it."))
+    } else {
+        special(SaveMuseumContestPainting)
+        switch (var(VAR_CONTEST_CATEGORY)) {
+            case CONTEST_CATEGORY_COOL:   setflag(FLAG_COOL_PAINTING_MADE)
+            case CONTEST_CATEGORY_BEAUTY: setflag(FLAG_BEAUTY_PAINTING_MADE)
+            case CONTEST_CATEGORY_CUTE:   setflag(FLAG_CUTE_PAINTING_MADE)
+            case CONTEST_CATEGORY_SMART:  setflag(FLAG_SMART_PAINTING_MADE)
+            case CONTEST_CATEGORY_TOUGH:  setflag(FLAG_TOUGH_PAINTING_MADE)
+        }
+        msgbox(format("Wonderful! Look for it on the right, past the judge."))
+        specialvar(VAR_RESULT, GiveMonArtistRibbon)
+        if (var(VAR_RESULT) == TRUE) {
+            incrementgamestat(GAME_STAT_RECEIVED_RIBBONS)
+            special(BufferContestWinnerMonName)
+            msgbox(format("And this is for sitting so beautifully. I only make these for the ones I've painted."))
+            playfanfare(MUS_OBTAIN_ITEM)
+            msgbox(format("{STR_VAR_1} received the Artist Ribbon!"))
+            waitfanfare
+        }
+    }
+    closemessage
+    applymovement(LOCALID_CONTEST_LOBBY_ARTIST, BattleResort_ContestHall_Movement_ArtistLeaves)
+    waitmovement(0)
+    removeobject(LOCALID_CONTEST_LOBBY_ARTIST)
+    releaseall
+    end
+}
+
+movement BattleResort_ContestHall_Movement_ArtistToPlayer {
+    walk_down * 3
+    walk_right * 4
+}
+
+movement BattleResort_ContestHall_Movement_ArtistLeaves {
+    walk_left * 4
+    walk_up * 3
+    set_invisible
+}
+
+script BattleResort_ContestHall_EventScript_PortraitCool {
+    lockall
+    if (flag(FLAG_COOL_PAINTING_MADE)) {
+        fadescreen(FADE_TO_BLACK)
+        showcontestpainting(CONTEST_WINNER_MUSEUM_COOL)
+    } else {
+        msgbox(format("An empty frame. The plate under it says “Cool”."))
+    }
+    releaseall
+    end
+}
+
+script BattleResort_ContestHall_EventScript_PortraitBeauty {
+    lockall
+    if (flag(FLAG_BEAUTY_PAINTING_MADE)) {
+        fadescreen(FADE_TO_BLACK)
+        showcontestpainting(CONTEST_WINNER_MUSEUM_BEAUTY)
+    } else {
+        msgbox(format("An empty frame. The plate under it says “Beauty”."))
+    }
+    releaseall
+    end
+}
+
+script BattleResort_ContestHall_EventScript_PortraitCute {
+    lockall
+    if (flag(FLAG_CUTE_PAINTING_MADE)) {
+        fadescreen(FADE_TO_BLACK)
+        showcontestpainting(CONTEST_WINNER_MUSEUM_CUTE)
+    } else {
+        msgbox(format("An empty frame. The plate under it says “Cute”."))
+    }
+    releaseall
+    end
+}
+
+script BattleResort_ContestHall_EventScript_PortraitSmart {
+    lockall
+    if (flag(FLAG_SMART_PAINTING_MADE)) {
+        fadescreen(FADE_TO_BLACK)
+        showcontestpainting(CONTEST_WINNER_MUSEUM_SMART)
+    } else {
+        msgbox(format("An empty frame. The plate under it says “Smart”."))
+    }
+    releaseall
+    end
+}
+
+script BattleResort_ContestHall_EventScript_PortraitTough {
+    lockall
+    if (flag(FLAG_TOUGH_PAINTING_MADE)) {
+        fadescreen(FADE_TO_BLACK)
+        showcontestpainting(CONTEST_WINNER_MUSEUM_TOUGH)
+    } else {
+        msgbox(format("An empty frame. The plate under it says “Tough”."))
+    }
+    releaseall
+    end
+}
+
+// ---- The last four winners, whoever they were ----
+
+script BattleResort_ContestHall_EventScript_Winner1 {
+    lockall
+    fadescreen(FADE_TO_BLACK)
+    showcontestpainting(CONTEST_WINNER_HALL_1)
+    releaseall
+    end
+}
+
+script BattleResort_ContestHall_EventScript_Winner2 {
+    lockall
+    fadescreen(FADE_TO_BLACK)
+    showcontestpainting(CONTEST_WINNER_HALL_2)
+    releaseall
+    end
+}
+
+script BattleResort_ContestHall_EventScript_Winner3 {
+    lockall
+    fadescreen(FADE_TO_BLACK)
+    showcontestpainting(CONTEST_WINNER_HALL_3)
+    releaseall
+    end
+}
+
+script BattleResort_ContestHall_EventScript_Winner4 {
+    lockall
+    fadescreen(FADE_TO_BLACK)
+    showcontestpainting(CONTEST_WINNER_HALL_4)
+    releaseall
+    end
+}
+
+// ---- Everybody else ----
+
+// Nothing else in the game says how a Pokémon's condition is coming along, or what sort of moves it knows
+script BattleResort_ContestHall_EventScript_Judge {
+    lock
+    faceplayer
+    msgbox(format("I'm a judge, and I'm on my break. I can't stop, though. I judge everything.\pShall I look at one of your Pokémon?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        goto(BattleResort_ContestHall_EventScript_JudgeBye)
+    }
+    closemessage
+    special(ChoosePartyMon)
+    waitstate
+    if (var(VAR_0x8004) >= PARTY_SIZE) {
+        goto(BattleResort_ContestHall_EventScript_JudgeBye)
+    }
+    callnative(ContestLobby_JudgeMon)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Smooth. Round. But I can't judge an Egg."))
+        release
+        end
+    }
+    msgbox(format("{STR_VAR_1}! Out of 255, I'd say…"))
+    msgbox("{STR_VAR_2}.")
+    switch (var(VAR_0x8005)) {
+        case CONTEST_APPETITE_LARGE: msgbox(format("It still has plenty of room for Pokéblocks."))
+        case CONTEST_APPETITE_SMALL: msgbox(format("It's had a lot of Pokéblocks. It'll only manage a few more, so make them good ones."))
+        case CONTEST_APPETITE_NONE:  msgbox(format("It couldn't eat another Pokéblock. That's as good as it gets."))
+    }
+    msgbox(format("Now, its moves. They should match the contest, or the crowd won't like it."))
+    msgbox("{STR_VAR_3}")
+    release
+    end
+}
+
+script BattleResort_ContestHall_EventScript_JudgeBye {
+    msgbox(format("No? I'd have been kind."))
+    release
+    end
+}
+
+script BattleResort_ContestHall_EventScript_Doorway {
+    msgbox(format("The stage is through there. Contestants go in with the receptionist."), MSGBOX_SIGN)
+}
+
+script BattleResort_ContestHall_EventScript_Leaflet {
+    msgbox(format("“Your First Contest”\p1. Blend Berries into Pokéblocks, and feed them to your Pokémon from the case.\p2. Spicy makes it Cool, dry is Beauty, sweet is Cute, bitter is Smart and sour is Tough.\p3. Show a judge how it's coming along.\p4. Enter!"), MSGBOX_SIGN)
+}
+
+script BattleResort_ContestHall_EventScript_BlenderRecords {
+    lockall
+    special(ShowBerryBlenderRecordWindow)
+    waitbuttonpress
+    special(RemoveRecordsWindow)
+    releaseall
+    end
+}
+
+script BattleResort_ContestHall_EventScript_BlenderBoy {
+    msgbox(BerryBlender_Text_LetsGetBlendingAlready, MSGBOX_NPC)
+}
+
+script BattleResort_ContestHall_EventScript_BlenderGirl {
+    msgbox(BerryBlender_Text_WhatKindOfPokeblockWillIGet, MSGBOX_NPC)
+}
+
+script BattleResort_ContestHall_EventScript_LittleGirl {
+    if (flag(FLAG_RECEIVED_POKEBLOCK_CASE)) {
+        msgbox(format("Everybody round the blender has to put in a different Berry. My brother always brings the same one as me."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The lady at the desk gave me a Pokéblock Case! She's got loads. Ask her!"), MSGBOX_NPC)
+    }
+}
+
+script BattleResort_ContestHall_EventScript_Fisherman {
+    msgbox(format("I've brushed this Pokémon every single day. It's never been in better condition. I haven't slept since Sunday."), MSGBOX_NPC)
+}
+
+script BattleResort_ContestHall_EventScript_Beauty {
+    msgbox(format("We've won at Normal Rank, so it's Super Rank next. One rank at a time, isn't it, darling?"), MSGBOX_NPC)
+}
+
+script BattleResort_ContestHall_EventScript_Roselia {
+    lock
+    faceplayer
+    playmoncry(SPECIES_ROSELIA, CRY_MODE_NORMAL)
+    msgbox(format("Roselia strikes a pose. It holds it for much longer than it needs to."))
+    waitmoncry
+    release
+    end
+}
+
+script BattleResort_ContestHall_EventScript_BlackBelt {
+    msgbox(format("They told me to enter the Tough contest. I've entered Cute. My Pokémon IS cute."), MSGBOX_NPC)
+}

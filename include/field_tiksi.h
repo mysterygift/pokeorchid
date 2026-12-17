@@ -15,4 +15,11 @@ void FerrumShrine_FillChasms(void);
 void FerrumShrine_KeepBridge(void);
 u16 FerrumShrine_GetBridge(void);
 
+// Regolis Shrine's sand. The first three are specials
+void RegolisShrine_SetSand(void);
+void RegolisShrine_LetSandRunOut(void);
+bool8 RegolisShrine_HasSandRunOut(void);
+bool32 RegolisShrine_StopsBoulder(s32 x, s32 y);
+void RegolisShrine_BoulderPushed(struct ObjectEvent *boulder);
+
 #endif // GUARD_FIELD_TIKSI_H

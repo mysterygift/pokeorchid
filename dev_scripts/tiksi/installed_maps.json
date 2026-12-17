@@ -13,5 +13,9 @@
  "FerrumShrine_Room2": "45c683b8fc75d183e29d6e04342818b8c432b9ad",
  "FerrumShrine_Room3": "85ef7bd6f4f7a5fddbcadcb71ff7135cae099e67",
  "MtDrake_WestFace": "d341e2b3afbb244d46c63c7b25502f111e81d186",
- "MtDrake_NorthFace": "cdc51b563de9339f19ee3038fcb9bc670af50153"
+ "MtDrake_NorthFace": "cdc51b563de9339f19ee3038fcb9bc670af50153",
+ "RegolisShrine_Room1": "d3ec0a41f5c8f4a130de1973a83a4cb39112a1d8",
+ "RegolisShrine_Room2": "b18449387c437a03e37dbde819f677fba815efc9",
+ "RegolisShrine_Room3": "ca76fda37fc208fc8cd7b99465ac3a7bf7fa490b",
+ "Route403": "9b6d980119ce9822cdb19e98e6b45b9e84d5252b"
 }

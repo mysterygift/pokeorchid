@@ -1,0 +1,27 @@
+mapscripts RegolisShrine_Room2_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(RegolisShrine_EventScript_OnTransition)
+        end
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(RegolisShrine_EventScript_OnLoad)
+        end
+    }
+}
+
+script RegolisShrine_Room2_EventScript_Vadim {
+    trainerbattle_single(TRAINER_VADIM, RegolisShrine_Room2_Text_VadimIntro, RegolisShrine_Room2_Text_VadimDefeat)
+    msgbox(RegolisShrine_Room2_Text_VadimPost, MSGBOX_AUTOCLOSE)
+}
+
+text RegolisShrine_Room2_Text_VadimIntro {
+    format("I knew you were coming, Outsider. Well. I heard the boulders.")
+}
+
+text RegolisShrine_Room2_Text_VadimDefeat {
+    format("I didn't see that coming.")
+}
+
+text RegolisShrine_Room2_Text_VadimPost {
+    format("Two falls, two boulders. I sat here a whole day to see which fall fills which passage. Roll one off its crack again if you have to.")
+}
