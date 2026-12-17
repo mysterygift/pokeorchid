@@ -2,8 +2,8 @@
 Battle Park's all face you. Same object and same colours as the airport's (0x317): a striped board on feet, 16 colours of General's palette 1.
 
 You look along the board, so its top is what shows, with the feet sticking out on both sides. The south end shows the board's end and its leg.
-V1 = first pass, V2 = the perspective, colour and shading pass. usage: barrier.py (writes mockups/23_barrier.png)
-       barrier.py --install (V2 into gTileset_TosaPort, on grass and on cobble, in tiles no block uses any more; safe to run again)"""
+V1 = first pass, V2 = the perspective, colour and shading pass, V3 = what went in: V1's board on V2's feet. usage: barrier.py (writes mockups/23_barrier.png)
+       barrier.py --install (the pick into gTileset_TosaPort, on grass and on cobble, in tiles no block uses any more; safe to run again)"""
 import struct
 import sys
 
@@ -107,7 +107,7 @@ V2 = {
 .....hhhhhda....
 .....eeeeeea....
 .....eeeegga....
-.....eeggggа....
+.....eegggga....
 .....ggggeea....
 .....ggeeeea....
 .....aaaaaaa....
@@ -117,11 +117,19 @@ V2 = {
 ..hddddddccccbc.
 ..aaaaaaaaaaaaa."""}
 
+# the owner's pick, 17 December: V1's board on V2's feet
+V3 = {
+    "top": V1["top"].replace("...bbahhhhabb...\n...bbaffffabb...\n.....affffa.....", "..hggahhhhagbc..\n..hbbaffffabbc..\n..aaaaffffaaaa.."),
+    "mid": V1["mid"].replace("...bbahhhhabb...\n...bbaffffabb...\n.....affffa.....", "..hggahhhhagbc..\n..hbbaffffabbc..\n..aaaaffffaaaa.."),
+    "end": V1["end"].replace("......bbbb......\n......bbbb......\n...bbbbbbbbbb...\n...aaaaaaaaaa...\n................",
+                             "......hgbc......\n......hgbc......\n..hhggggbbbbcc..\n..hdddddcccccb..\n..aaaaaaaaaaaa..")}
+assert all(V3[k] != V1[k] for k in V3)
+
 
 def piece(v, k):
     from PIL import Image
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    rows = (V1 if v == 1 else V2)[k].replace("а", "a").strip("\n").split("\n")
+    rows = (V1, V2, V3)[v - 1][k].strip("\n").split("\n")
     assert len(rows) == 16 and all(len(r) == 16 for r in rows), (v, k, [len(r) for r in rows])
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
@@ -162,7 +170,7 @@ def install():
     for (k, g), n in IDS.items():
         top = []
         for q in range(4):
-            t = piece(2, k).crop((q % 2 * 8, q // 2 * 8, q % 2 * 8 + 8, q // 2 * 8 + 8))
+            t = piece(3, k).crop((q % 2 * 8, q // 2 * 8, q % 2 * 8 + 8, q // 2 * 8 + 8))
             t = tuple(pal[c[:3]] if c[3] else 0 for c in t.get_flattened_data())
             if t not in slot:
                 slot[t] = i = free.pop(0)
@@ -179,5 +187,5 @@ def install():
 if __name__ == "__main__":
     if "--install" in sys.argv:
         sys.exit(install())
-    kit.sheet("23_barrier.png", "Road barrier, running north-south", [("Before: the airport's, facing you", street(0)), ("V1: first pass", street(1)), ("V2: perspective, colour and shading", street(2))], 3, 3, notes=(
+    kit.sheet("23_barrier.png", "Road barrier, running north-south", [("Before: the airport's, facing you", street(0)), ("V1: first pass", street(1)), ("V2: perspective, colour and shading", street(2)), ("Picked: V1's board, V2's feet", street(3))], 3, 4, notes=(
         "Nothing in the game's tilesets has a barrier this way round. The same colours as the one it's made from.",))
