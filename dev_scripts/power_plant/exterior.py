@@ -476,16 +476,17 @@ gates = {}
 def gate(name, mw, x, y, across, panels, is_open=False):
     gates[name] = dict(mw=mw, cells=[(x + 1, y), (x + 2, y)] if across else [(x, y + 1), (x, y + 2)], panels=panels)
     if across:
-        piece(art.gate_v2(True, is_open), x, y - 1, name="gate across"); block(x, y); block(x + 3, y)
+        piece(art.gate_v2(True, is_open), x, y - 1, name="gate across"); block(x, y - 1, 1, 2); block(x + 3, y - 1, 1, 2)
+        if name == "Headland gate": solid[y - 1][x] = False  # the only way up to its board from the north
     else:
         piece(art.gate_v2(False, is_open), x, y, name="gate along"); block(x, y); block(x, y + 3)
     for (px_, py_) in panels:
-        piece(art.panel_v2(1 if is_open else 0), px_, py_ - 1, (0, 1, 1, 1), name="panel")
+        piece(art.panel_v2(1 if is_open else 0), px_, py_ - 1, (0, 0, 1, 2), name="panel")
 
 
 gate("South gate", 1, 33, 20, True, [(32, 19), (37, 22)])
 gate("Headland gate", 1, 5, 34, True, [(9 - 5, 33), (9, 35)])
-piece(art.panel_v2(0), 47, 30, (0, 1, 1, 1), name="panel"); piece(art.panel_v2(0), 63, 14, (0, 1, 1, 1), name="panel")
+piece(art.panel_v2(0), 47, 30, (0, 0, 1, 2), name="panel"); piece(art.panel_v2(0), 63, 14, (0, 0, 1, 2), name="panel")
 gate("Hall road", 2, 47, 15, False, [(48, 14)])
 gate("Yard gate", 2, 59, 23, True, [(58, 21), (63, 25)]) if 0 else gate("Yard gate", 2, 59, 22, True, [(58, 20), (63, 24)])
 fence_h(1, 4, 34, 648, 650) if 0 else None

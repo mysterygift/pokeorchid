@@ -409,6 +409,7 @@ def export():
     import export_map_v2
     route_cells = mock_map.classify()
     route_cells[27, 13] = "land"         # the boardwalk to Battle Resort, which is newer than tosa_routes.png
+    route_cells[16, 14] = route_cells[17, 14] = "land"      # the coast road from Inka City to the Desalination Plant, newer too
     nodes = tags.nodes()
     for _, c, _ in nodes:
         route_cells.pop(c, None)

@@ -199,6 +199,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_PUNK,
     TRAINER_PIC_SAGE,
     TRAINER_PIC_SAGE_LEADER,
+    TRAINER_PIC_COURTNEY, // Orchid: Torrent Admin (dev_scripts/desalination_plant/courtney.py)
     TRAINER_PIC_MARIA,
     TRAINER_PIC_MARINA,
     TRAINER_PIC_HANA,
@@ -581,6 +582,7 @@ enum TrainerClassID
     TRAINER_CLASS_SAGE_LEADER,
     TRAINER_CLASS_TYCOON,
     TRAINER_CLASS_FARMER,
+    TRAINER_CLASS_ELECTRICIAN,
 
     TRAINER_CLASS_COUNT,
 };

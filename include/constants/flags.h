@@ -732,16 +732,16 @@
 #define FLAG_PAK_LAST_PAPERS             0x29E // Orchid: Tycoon Pak, part two (docs/orchid/tycoon_pak_last_battle.md): Stern has shown the player Faba's papers (was FLAG_UNUSED_0x29E)
 #define FLAG_PAK_LAST_PARK               0x29F // Orchid: the Spire's guide has said where the Battle Park's bills go (was FLAG_UNUSED_0x29F)
 #define FLAG_PAK_LAST_BILLS              0x2A0 // Orchid: the man at the Cove Inn has given Pak away, so the villa's guards will battle (was FLAG_UNUSED_0x2A0)
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
-#define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
-#define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
-#define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
-#define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
+#define FLAG_POWER_PLANT_SAVED  0x2A1 // Orchid: Shelly is beaten at the Power Plant and every town but Inka City has its lights back. Set by the Power Plant half; opens the way east of Inka City (was FLAG_UNUSED_0x2A1)
+#define FLAG_DESALINATION_PLANT_DESTROYED  0x2A2 // Orchid: the Desalination Plant has blown up for good (docs/orchid/desalination_plant.md) (was FLAG_UNUSED_0x2A2)
+#define FLAG_ITEM_ROUTE_315_PP_UP  0x2A3 // Route 315 item ball: past the pipes, by Surf (was FLAG_UNUSED_0x2A3)
+#define FLAG_ITEM_ROUTE_315_MAX_ETHER  0x2A4 // Route 315 item ball: in the clearing in the wood (was FLAG_UNUSED_0x2A4)
+#define FLAG_INKA_CITY_LIGHTS_BACK  0x2A5 // Orchid: Inka City has its power back, after the Desalination Plant; set by the scene in the street. See InkaCity_IsDark (was FLAG_UNUSED_0x2A5)
+#define FLAG_INKA_CITY_MET_FREA  0x2A6 // Orchid: Frea has explained the blackout, in Inka City's cold store (was FLAG_UNUSED_0x2A6)
+#define FLAG_ITEM_DESALINATION_FILTER_HALL_HYPER_POTION  0x2A7 // Desalination Plant, filter hall item ball (was FLAG_UNUSED_0x2A7)
+#define FLAG_ITEM_DESALINATION_VALVE_HALL_WATER_STONE  0x2A8 // Desalination Plant, valve hall item ball: top left (was FLAG_UNUSED_0x2A8)
+#define FLAG_ITEM_DESALINATION_VALVE_HALL_RARE_CANDY  0x2A9 // Desalination Plant, valve hall item ball: bottom left (was FLAG_UNUSED_0x2A9)
+#define FLAG_INKA_CITY_RECEIVED_MYSTIC_WATER  0x2AA // Orchid: the Desalination Plant's scientist, staying at Inka City's Pokémon Centre, has said thank you (was FLAG_UNUSED_0x2AA)
 #define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
 #define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
 #define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
@@ -1800,6 +1800,11 @@
 #define FLAG_TEMP_HIDE_FOLLOWER                 FLAG_TEMP_E
 #define FLAG_MOONGROVE_GYM_IN_BOAT              FLAG_TEMP_5 // Orchid: hides the moored rowboat while the player is in it
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
+#define FLAG_TEMP_INKA_HIDE_DARK                FLAG_TEMP_5 // Orchid: hides the people who are only about while Inka City is dark
+#define FLAG_TEMP_DESALINATION_HIDE_HARU         FLAG_TEMP_5 // Orchid: hides Haru, and whoever else isn't there yet, at the Desalination Plant
+#define FLAG_TEMP_DESALINATION_HIDE_CROWD        FLAG_TEMP_6 // Orchid: hides everybody who got out, until it's all over, and Haru's Xatu
+#define FLAG_TEMP_DESALINATION_HIDE_MATT         FLAG_TEMP_7 // Orchid: the two of them have walked out of the boiler hall
+#define FLAG_TEMP_DESALINATION_HIDE_COURTNEY     FLAG_TEMP_8
 #define FLAG_TEMP_RESORT_HIDE_PARTY             FLAG_TEMP_1 // Orchid: hides the guests at Villa de Pula's housewarming, set by src/villa.c
 #define FLAG_TEMP_RESORT_HIDE_SENG              FLAG_TEMP_2 // Orchid: the same, and for anybody the player hasn't met
 #define FLAG_TEMP_RESORT_HIDE_DENG              FLAG_TEMP_3

@@ -672,6 +672,20 @@
 #define METATILE_Lilycove_Wailmer2         0x2A0
 #define METATILE_Lilycove_Wailmer3         0x2A1
 
+// gTileset_TosaPort: Inka City's road works
+#define METATILE_TosaPort_Barrier_Grass   0x2EC
+#define METATILE_TosaPort_Barrier_Cobble  0x2ED
+#define METATILE_TosaPort_Cone_Grass      0x2EE
+#define METATILE_TosaPort_Cone_Cobble     0x2EF
+#define METATILE_TosaPort_BarrierV_Top_Grass   0x2F0
+#define METATILE_TosaPort_BarrierV_Top_Cobble  0x2F1
+#define METATILE_TosaPort_BarrierV_Mid_Grass   0x2F2
+#define METATILE_TosaPort_BarrierV_Mid_Cobble  0x2F3
+#define METATILE_TosaPort_BarrierV_End_Grass   0x2F4
+#define METATILE_TosaPort_BarrierV_End_Cobble  0x2F5
+#define METATILE_TosaPort_CobbleTop       0x209
+#define METATILE_TosaPort_CobbleBottom    0x219
+
 // gTileset_PoketopiaCoast
 #define METATILE_PoketopiaCoast_Door_SafariZone  0x22E
 

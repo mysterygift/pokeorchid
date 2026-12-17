@@ -421,28 +421,28 @@
 #define TRAINER_NICOLAS_5                   396
 #define TRAINER_WINSTON                     397  // Resort boardwalk (was TRAINER_AARON)
 #define TRAINER_OLD_SAILOR                  398  // Orchid: at the Pinestamp ranch, once it's finished and the player's Champion (was TRAINER_PERRY)
-#define TRAINER_HUGH                        399  // FREE
-#define TRAINER_PHIL                        400  // FREE
+#define TRAINER_BOON_KEE                    399  // Route 315 (was TRAINER_HUGH)
+#define TRAINER_NISHA                       400  // Route 315 (was TRAINER_PHIL)
 #define TRAINER_JARED                       401
 #define TRAINER_HUMBERTO                    402
-#define TRAINER_PRESLEY                     403  // FREE
+#define TRAINER_DARWISY                     403  // Route 315 (was TRAINER_PRESLEY)
 #define TRAINER_EDWARDO                     404
-#define TRAINER_COLIN                       405  // FREE
+#define TRAINER_RIZWAN                      405  // Route 315 (was TRAINER_COLIN)
 #define TRAINER_ROBERT_1                    406
-#define TRAINER_BENNY                       407  // FREE
-#define TRAINER_CHESTER                     408  // FREE
+#define TRAINER_ANNELIES                    407  // Route 315 (was TRAINER_BENNY)
+#define TRAINER_JEROEN                      408  // Route 315 (was TRAINER_CHESTER)
 #define TRAINER_ROBERT_2                    409
 #define TRAINER_ROBERT_3                    410
 #define TRAINER_ROBERT_4                    411
 #define TRAINER_ROBERT_5                    412
-#define TRAINER_ALEX                        413  // FREE
-#define TRAINER_BECK                        414  // FREE
-#define TRAINER_YASU                        415  // FREE
-#define TRAINER_TAKASHI                     416  // FREE
-#define TRAINER_DIANNE                      417  // FREE
-#define TRAINER_JANI                        418  // FREE
+#define TRAINER_SELVAM                      413  // Route 315 (was TRAINER_ALEX)
+#define TRAINER_ZI_YANG                     414  // Route 315 (was TRAINER_BECK)
+#define TRAINER_GRUNT_ROUTE_315_1          415  // Route 315 (was TRAINER_YASU)
+#define TRAINER_GRUNT_ROUTE_315_2          416  // Route 315 (was TRAINER_TAKASHI)
+#define TRAINER_GRUNT_DESALINATION_1       417  // Desalination Plant (was TRAINER_DIANNE)
+#define TRAINER_GRUNT_DESALINATION_2       418  // Desalination Plant (was TRAINER_JANI)
 #define TRAINER_LAO_1                       419
-#define TRAINER_LUNG                        420  // FREE
+#define TRAINER_GRUNT_DESALINATION_3       420  // Desalination Plant (was TRAINER_LUNG)
 #define TRAINER_LAO_2                       421
 #define TRAINER_LAO_3                       422
 #define TRAINER_LAO_4                       423
@@ -450,34 +450,34 @@
 #define TRAINER_NURUL                       425
 #define TRAINER_KITTISAK                    426
 #define TRAINER_CYNDY_1                     427
-#define TRAINER_CORA                        428  // FREE
-#define TRAINER_PAULA                       429  // FREE
+#define TRAINER_GRUNT_DESALINATION_4       428  // Desalination Plant (was TRAINER_CORA)
+#define TRAINER_GRUNT_DESALINATION_5       429  // Desalination Plant (was TRAINER_PAULA)
 #define TRAINER_CYNDY_2                     430
 #define TRAINER_CYNDY_3                     431
 #define TRAINER_CYNDY_4                     432
 #define TRAINER_CYNDY_5                     433
 #define TRAINER_MADELINE_1                  434
-#define TRAINER_CLARISSA                    435  // FREE
-#define TRAINER_ANGELICA                    436  // FREE
+#define TRAINER_GRUNT_DESALINATION_6       435  // Desalination Plant (was TRAINER_CLARISSA)
+#define TRAINER_GRUNT_DESALINATION_7       436  // Desalination Plant (was TRAINER_ANGELICA)
 #define TRAINER_MADELINE_2                  437
 #define TRAINER_MADELINE_3                  438
 #define TRAINER_MADELINE_4                  439
 #define TRAINER_MADELINE_5                  440
-#define TRAINER_BEVERLY                     441  // FREE
-#define TRAINER_IMANI                       442  // FREE
-#define TRAINER_KYLA                        443  // FREE
-#define TRAINER_DENISE                      444  // FREE
-#define TRAINER_BETH                        445  // FREE
-#define TRAINER_TARA                        446  // FREE
-#define TRAINER_MISSY                       447  // FREE
-#define TRAINER_ALICE                       448  // FREE
+#define TRAINER_GRUNT_DESALINATION_8       441  // Desalination Plant (was TRAINER_BEVERLY)
+#define TRAINER_GRUNT_DESALINATION_9       442  // Desalination Plant (was TRAINER_IMANI)
+#define TRAINER_MATT_DESALINATION          443  // Desalination Plant (was TRAINER_KYLA)
+#define TRAINER_COURTNEY_DESALINATION      444  // Desalination Plant (was TRAINER_DENISE)
+#define TRAINER_RAJU                        445  // Senoko Power Plant (was TRAINER_BETH)
+#define TRAINER_MERVYN                      446  // Senoko Power Plant (was TRAINER_TARA)
+#define TRAINER_BALA                        447  // Senoko Power Plant (was TRAINER_MISSY)
+#define TRAINER_ZACK                        448  // Senoko Power Plant (was TRAINER_ALICE)
 #define TRAINER_JENNY_1                     449
-#define TRAINER_GRACE                       450  // FREE
-#define TRAINER_TANYA                       451  // FREE
-#define TRAINER_SHARON                      452  // FREE
-#define TRAINER_NIKKI                       453  // FREE
-#define TRAINER_BRENDA                      454  // FREE
-#define TRAINER_KATIE                       455  // FREE
+#define TRAINER_ALOYSIUS                    450  // Senoko Power Plant (was TRAINER_GRACE)
+#define TRAINER_SABRI                       451  // Senoko Power Plant (was TRAINER_TANYA)
+#define TRAINER_GOH                         452  // Senoko Power Plant (was TRAINER_SHARON)
+#define TRAINER_MURALI                      453  // Senoko Power Plant (was TRAINER_NIKKI)
+#define TRAINER_HAKIM                       454  // Senoko Power Plant (was TRAINER_BRENDA)
+#define TRAINER_CUTHBERT                    455  // Senoko Power Plant (was TRAINER_KATIE)
 #define TRAINER_SUSIE                       456  // FREE
 #define TRAINER_KARA                        457  // FREE
 #define TRAINER_DANA                        458  // FREE

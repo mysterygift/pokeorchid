@@ -1,4 +1,5 @@
 #include "global.h"
+#include "desalination_plant.h"
 #include "overworld.h"
 #include "research.h"
 #include "radio.h"
@@ -1789,6 +1790,8 @@ void UpdateTimeOfDay(bool32 updateBlend)
         }
         gTimeOfDay = TIME_DAY;
     }
+    if (updateBlend)
+        BoilerHall_GetLight(&gTimeBlend); // Orchid: the Desalination Plant's boiler hall has a light of its own
 }
 
 #undef MORNING_HOUR_MIDDLE
@@ -1802,7 +1805,8 @@ bool32 MapHasNaturalLight(enum MapType mapType)
          && (mapType == MAP_TYPE_TOWN
           || mapType == MAP_TYPE_CITY
           || mapType == MAP_TYPE_ROUTE
-          || mapType == MAP_TYPE_OCEAN_ROUTE));
+          || mapType == MAP_TYPE_OCEAN_ROUTE
+          || BoilerHall_HasOwnLight()));
 }
 
 bool32 CurrentMapHasShadows(void)

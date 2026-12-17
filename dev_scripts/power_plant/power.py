@@ -43,7 +43,8 @@ def build():
     return reg, names, gates, {t: (mw, near(reg, *c)) for t, (mw, c) in TURB.items()}
 
 
-def solve(verbose=True):
+def solve(verbose=True, leave=False):
+    """leave: you can also black out or fly off at any time, and come back in by the gatehouse with every board as you left it"""
     reg, names, gates, turb = build(); T = list(turb)
     if verbose:
         for n, g in gates.items(): print("%-14s %d MW joins %s, panels in %s" % (n, g[0], sorted(g[1]), sorted(g[2])))
@@ -69,6 +70,12 @@ def solve(verbose=True):
         for o, how in step(s):
             back.setdefault(o, []).append(s)
             if o not in prev: prev[o] = (s, how); q.append(o)
+        if leave:
+            lit, tu = s[1:]; bit = lambda n: 1 << names.index(n)
+            spare = sum(turb[T[i]][0] for i in range(len(T)) if tu >> i & 1) - sum(gates[n][0] for i, n in enumerate(names) if lit >> i & 1)
+            if not lit & bit("South gate") and spare < 1: lit &= ~bit("Station door")      # PowerPlant_Init does the same
+            o = (reg[START], lit, tu)
+            if o not in prev: prev[o] = (s, "leave, come back"); q.append(o)
     ok, q = set(goal), deque(goal)
     while q:
         for s in back.get(q.popleft(), []):
@@ -92,4 +99,5 @@ def views():
 
 
 if __name__ == "__main__":
-    r = solve(); print(r["states"], "states,", r["trapped"], "trapped;", len(r["path"]), "actions"); print(" > ".join(r["path"])); print("fewest turbines", r["allturb"]); views()
+    r = solve(); print(r["states"], "states,", r["trapped"], "trapped;", len(r["path"]), "actions"); print(" > ".join(r["path"])); print("fewest turbines", r["allturb"])
+    r = solve(False, True); print("leaving and coming back at any time:", r["states"], "states,", r["trapped"], "trapped"); views()

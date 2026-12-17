@@ -4,6 +4,7 @@
 #include "fieldmap.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
+#include "desalination_plant.h"
 #include "holon.h"
 #include "frontier_util.h"
 #include "menu.h"
@@ -1032,6 +1033,7 @@ void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout, bool8 skipFa
 {
     LoadTilesetPalette(mapLayout->secondaryTileset, GetNumPalsInPrimary(mapLayout) * 16, (NUM_PALS_TOTAL - GetNumPalsInPrimary(mapLayout)) * PLTT_SIZE_4BPP, skipFaded, GetNumPalsInPrimary(mapLayout));
     Holon_LoadHealedRingsPalette(mapLayout, skipFaded); // Wavebreak Voyages: rings heal after Faba
+    DesalinationPlant_LoadPalettes(mapLayout, skipFaded);
 }
 
 void CopyMapTilesetsToVram(struct MapLayout const *mapLayout)

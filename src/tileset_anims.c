@@ -6,6 +6,7 @@
 #include "task.h"
 #include "battle_transition.h"
 #include "fieldmap.h"
+#include "power_plant.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -1038,6 +1039,7 @@ static const u16 sPlantNorth[] = INCGFX_U16("data/tilesets/secondary/power_plant
 // The Hall, tanks and transformers in the north and the big and small turbines in the south are never on screen together, so they share
 // tiles 590-783. Rows 22-32 show neither, which is where they change over.
 #define PLANT_SOUTH_ROW 28
+#define PLANT_BIG_TILES 165 // of the south's, the big turbines' blades; the rest are the small ones
 enum { PLANT_NONE, PLANT_NORTH, PLANT_SOUTH };
 static EWRAM_DATA u8 sPlantHalf = PLANT_NONE;
 
@@ -1046,7 +1048,7 @@ static void TilesetAnim_PowerPlantTurbines(u16 timer)
     u32 frame = timer / 8 % 4;
 
     if (timer % 8 == 6)
-        AppendTilesetAnimToBuffer(sPlantBladesMedium[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(sPlantBladesMedium0));
+        AppendTilesetAnimToBuffer(sPlantBladesMedium[PowerPlant_GetBladeFrame(FALSE, frame)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(sPlantBladesMedium0));
 
     if (gSaveBlock1Ptr->pos.y < PLANT_SOUTH_ROW)
     {
@@ -1057,7 +1059,11 @@ static void TilesetAnim_PowerPlantTurbines(u16 timer)
     else
     {
         if (sPlantHalf != PLANT_SOUTH || timer % 8 == 7)
-            AppendTilesetAnimToBuffer(sPlantBladesSouth[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(590)), sizeof(sPlantBladesSouth0));
+        {
+            // the big turbines stop while the plant is dark, the small ones far out at sea don't
+            AppendTilesetAnimToBuffer(sPlantBladesSouth[PowerPlant_GetBladeFrame(TRUE, frame)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(590)), PLANT_BIG_TILES * TILE_SIZE_4BPP);
+            AppendTilesetAnimToBuffer(sPlantBladesSouth[frame] + PLANT_BIG_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(590 + PLANT_BIG_TILES)), sizeof(sPlantBladesSouth0) - PLANT_BIG_TILES * TILE_SIZE_4BPP);
+        }
         sPlantHalf = PLANT_SOUTH;
     }
 }

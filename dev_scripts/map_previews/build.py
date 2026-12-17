@@ -1,4 +1,4 @@
-"""Render the mockups.  .venv/bin/python -B dev_scripts/map_previews/build.py OUT_DIR [scene ...] [--v2 | --v3 | --new | --sevii | --sevii-old]"""
+"""Render the mockups.  .venv/bin/python -B dev_scripts/map_previews/build.py OUT_DIR [scene ...] [--v2 | --v3 | --new | --sevii | --sevii-old | --plants]"""
 import os
 import sys
 
@@ -13,6 +13,7 @@ import scenes_tiksi
 import scenes_home
 import scenes_sevii
 import scenes_sevii_old
+import scenes_plants
 import rock3d
 import world
 
@@ -42,14 +43,15 @@ NEW = TOSA + [(k, n) for k, n in scenes_tiksi.PLACES] + HOME
 
 SEVII = [("bronze_shrine", "Bronze Shrine"), ("tin_shrine", "Tin Shrine"), ("soval_trench", "Soval Trench"), ("magma_pass", "Magma Pass"), ("nine_island", "Nine Island")]
 SEVII_OLD = scenes_sevii_old.PLACES                               # the places that came from FireRed and LeafGreen, drawn again
+PLANTS = scenes_plants.PLACES                                     # both drawn again from their finished maps; these replace the older two
 
 
 # average colour strength for each, read off the originals: 0.11 to 0.2 for buildings, about 0.2 for rock, 0.3 to 0.45 for woods
-SAT = dict(hidden_base=.20, control_tower=.19, desalination_plant=.20, cold_storage=.22, moongrove_marsh=.20, rimba_wood=.34, route410=.32, route409=.11,
+SAT = dict(hidden_base=.20, control_tower=.19, desalination_plant=.24, cold_storage=.22, moongrove_marsh=.20, rimba_wood=.34, route410=.32, route409=.11,
            route403=.26, regolis_shrine=.32, old_tunnels=.26, gavani_path=.17, ferrum_shrine=.15, lake_ingat=.28, lake_rasa=.21, lake_tekad=.22,
            challengers_trail=.26, pokemon_league=.34, allotments=.36,
            bronze_shrine=.22, tin_shrine=.28, soval_trench=.34, magma_pass=.46, nine_island=.32,
-           mt_ember=.28, berry_forest=.34, pattern_bush=.34, icefall_cave=.46, lost_cave=.24, dotted_hole=.30, tanoby_chambers=.30, rocket_warehouse=.26)
+           mt_ember=.28, berry_forest=.34, pattern_bush=.34, icefall_cave=.46, lost_cave=.24, dotted_hole=.30, tanoby_chambers=.30, rocket_warehouse=.26, power_plant=.27)
 
 DARK = dict(soval_trench=(1.42, .90))                             # (gamma, strength): the finished colours, all of them darker and just as rich
 
@@ -63,8 +65,12 @@ for _m in (scenes_tosa, scenes_tiksi, scenes_home, scenes_sevii, scenes_sevii_ol
         if callable(_v) and _k in dict(NEW + SEVII + SEVII_OLD):
             setattr(NEWER, _k, staticmethod(_v))
 
+
+class PLANT:
+    desalination_plant, power_plant = staticmethod(scenes_plants.desalination_plant), staticmethod(scenes_plants.power_plant)
+
 if __name__ == "__main__":
-    args = [v for v in sys.argv[1:] if v not in ("--v2", "--v3", "--new", "--sevii", "--sevii-old")]     # --v2: second pass; --v3: its rock scenes with lighter darks
+    args = [v for v in sys.argv[1:] if v not in ("--v2", "--v3", "--new", "--sevii", "--sevii-old", "--plants")]     # --v2: second pass; --v3: its rock scenes with lighter darks
     src_new = "--new" in sys.argv or "--sevii" in sys.argv or "--sevii-old" in sys.argv
     if "--new" in sys.argv:                                       # the places added after the first eight
         NAMES, src = NEW, None
@@ -73,16 +79,18 @@ if __name__ == "__main__":
     if "--sevii-old" in sys.argv:
         NAMES, src = SEVII_OLD, None
     src = scenes_v3 if "--v3" in sys.argv else scenes_v2 if "--v2" in sys.argv else NEWER if src_new else scenes
+    if "--plants" in sys.argv:
+        NAMES, src = PLANTS, PLANT
     out = args[0]
     os.makedirs(out, exist_ok=True)
     shots = {}
     for key, name in NAMES:
         if (args[1:] and key not in args[1:]) or not hasattr(src, key):
             continue
-        rock3d.DITHER = .05 if src is NEWER else .022
-        kit.SOFT_BANDS = src is NEWER
+        rock3d.DITHER = .05 if src in (NEWER, PLANT) else .022
+        kit.SOFT_BANDS = src in (NEWER, PLANT)
         art = getattr(src, key)()
-        if src is NEWER:
+        if src in (NEWER, PLANT):
             world.finish(art, SAT.get(key, .25))
         if src is NEWER and key in DARK:
             g, v = DARK[key]

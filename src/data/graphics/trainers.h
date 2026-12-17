@@ -542,6 +542,8 @@ const u32 gTrainerFrontPic_Larry[] = INCGFX_U32("graphics/trainers/front_pics/la
 const u16 gTrainerPalette_Larry[] = INCGFX_U16("graphics/trainers/front_pics/larry.png", ".gbapal");
 const u32 gTrainerFrontPic_Frea[] = INCGFX_U32("graphics/trainers/front_pics/frea.png", ".4bpp.smol");
 const u16 gTrainerPalette_Frea[] = INCGFX_U16("graphics/trainers/front_pics/frea.png", ".gbapal");
+const u32 gTrainerFrontPic_Courtney[] = INCGFX_U32("graphics/trainers/front_pics/courtney.png", ".4bpp.smol");
+const u16 gTrainerPalette_Courtney[] = INCGFX_U16("graphics/trainers/front_pics/courtney.png", ".gbapal");
 const u32 gTrainerFrontPic_Hotelier[] = INCGFX_U32("graphics/trainers/front_pics/hotelier.png", ".4bpp.smol");
 const u16 gTrainerPalette_Hotelier[] = INCGFX_U16("graphics/trainers/front_pics/hotelier.png", ".gbapal");
 const u32 gTrainerFrontPic_Banker[] = INCGFX_U32("graphics/trainers/front_pics/banker.png", ".4bpp.smol");
@@ -1466,5 +1468,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SAGE_LEADER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SageLeader, gTrainerPalette_SageLeader),
+    },
+    [TRAINER_PIC_COURTNEY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Courtney, gTrainerPalette_Courtney),
     },
 };

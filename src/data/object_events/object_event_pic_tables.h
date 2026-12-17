@@ -1523,6 +1523,10 @@ static const struct SpriteFrameImage sPicTable_Frea[] = {
     overworld_ascending_frames(gObjectEventPic_Frea, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Courtney[] = {
+    overworld_ascending_frames(gObjectEventPic_Courtney, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_Hotelier[] = {
     overworld_ascending_frames(gObjectEventPic_Hotelier, 2, 4),
 };

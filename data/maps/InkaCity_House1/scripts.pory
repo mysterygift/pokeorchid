@@ -1,5 +1,16 @@
-mapscripts InkaCity_House1_MapScripts {}
+mapscripts InkaCity_House1_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(InkaCity_DimIndoors)
+    }
+}
 
 script InkaCity_House1_EventScript_Npc1 {
-    msgbox(format("My Snorunt works night shifts at the cold store. It gets paid in ice cubes."), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("My Snorunt's been at the cold store since the lights went. It's never had so much overtime."), MSGBOX_NPC)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("My Snorunt got a whole tray of ice cubes. And a certificate."), MSGBOX_NPC)
+    } else {
+        msgbox(format("My Snorunt works night shifts at the cold store. It gets paid in ice cubes."), MSGBOX_NPC)
+    }
 }
