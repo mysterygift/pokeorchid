@@ -604,3 +604,9 @@ const u16 gMetatileAttributes_FrigoCave[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_TiksiTemple[] = INCBIN_U16("data/tilesets/secondary/tiksi_temple/metatiles.bin");
 const u16 gMetatileAttributes_TiksiTemple[] = INCBIN_U16("data/tilesets/secondary/tiksi_temple/metatile_attributes.bin");
+
+const u16 gMetatiles_TanobyChamber[] = INCBIN_U16("data/tilesets/secondary/tanoby_chamber/metatiles.bin");
+const u16 gMetatileAttributes_TanobyChamber[] = INCBIN_U16("data/tilesets/secondary/tanoby_chamber/metatile_attributes.bin");
+
+const u16 gMetatiles_DrakeVents[] = INCBIN_U16("data/tilesets/secondary/drake_vents/metatiles.bin");
+const u16 gMetatileAttributes_DrakeVents[] = INCBIN_U16("data/tilesets/secondary/drake_vents/metatile_attributes.bin");

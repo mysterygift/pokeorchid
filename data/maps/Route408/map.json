@@ -176,6 +176,13 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE408_HOUSE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 90,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_LAKE_TEKAD",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

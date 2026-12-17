@@ -1,4 +1,11 @@
 mapscripts Route401_MapScripts {
+    // The old tunnel's mouth is a plain cliff until Team Torrent is finished.
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setmetatile(147, 7, 0x0A9, TRUE)
+            setmetatile(147, 8, 0x091, TRUE)
+        }
+    }
     // A beaten guardian stays to one side of the door.
     MAP_SCRIPT_ON_TRANSITION {
         if (defeated(TRAINER_GUARDIAN_GAVANI)) {

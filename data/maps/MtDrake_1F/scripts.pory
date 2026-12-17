@@ -9,6 +9,10 @@ mapscripts MtDrake_1F_MapScripts {
         if (!flag(FLAG_HIDE_MT_DRAKE_1F_GRUNTS)) {
             setmetatile(20, 15, METATILE_MtDrake_Floor, FALSE)
         }
+        // The way down to the vents opens once Team Torrent is finished.
+        if (!flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setmetatile(26, 5, METATILE_MtDrake_Floor, FALSE)
+        }
         end
     }
 }

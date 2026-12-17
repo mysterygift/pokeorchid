@@ -418,7 +418,21 @@
     "SnowboundLodge",
     "MtDrake_4F",
     "TiksiTemple_Stair",
-    "TiksiTemple_Hall"
+    "TiksiTemple_Hall",
+    "TanobyDelta_TimeChamber",
+    "TanobyDelta_SpaceChamber",
+    "TanobyDelta_VoidChamber",
+    "TanobyDelta_HeartChamber",
+    "TanobyDelta_MiddleChamber",
+    "TanobyDelta_OriginChamber",
+    "MtDrake_B1F",
+    "LakeRasa",
+    "LakeRasa_Cave",
+    "LakeIngat",
+    "LakeIngat_Cave",
+    "LakeTekad",
+    "LakeTekad_Cave",
+    "TiksiTunnels"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",

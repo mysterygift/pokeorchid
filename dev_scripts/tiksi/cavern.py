@@ -136,7 +136,7 @@ def write_map(name, ids, col, border=None):
     had[name] = h(new); json.dump(had, open(LOG, 'w'), indent=1); print('wrote', name, len(ids[0]), 'x', len(ids))
 
 
-REPLACE = {'MtDrake_1F', 'MtDrake_WestFace', 'MtDrake_NorthFace', 'MtDrake_2F', 'MtDrake_3F', 'MtDrake_Peak'}                                                   # placeholder maps this plan redraws, the first time only
+REPLACE = {'MtDrake_1F', 'MtDrake_WestFace', 'MtDrake_NorthFace', 'MtDrake_2F', 'MtDrake_3F', 'MtDrake_Peak', 'Route410'}                                                   # placeholder maps this plan redraws, the first time only
 
 
 # ---- tilesets made from gTileset_Cave ---------------------------------------------------------------------------------------------------------

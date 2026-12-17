@@ -627,24 +627,24 @@
 #define FLAG_HIDDEN_ITEM_MT_DRAKE_2F_STAR_PIECE      (FLAG_HIDDEN_ITEMS_START + 0x43) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_118_IRON)
 #define FLAG_HIDDEN_ITEM_MT_DRAKE_3F_BIG_NUGGET      (FLAG_HIDDEN_ITEMS_START + 0x44) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_119_FULL_HEAL)
 #define FLAG_HIDDEN_ITEM_MT_DRAKE_4F_PP_UP           (FLAG_HIDDEN_ITEMS_START + 0x45) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_2)
-#define FLAG_HIDDEN_ITEM_ROUTE_120_ZINC                      (FLAG_HIDDEN_ITEMS_START + 0x46)
-#define FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_1              (FLAG_HIDDEN_ITEMS_START + 0x47)
+#define FLAG_HIDDEN_ITEM_ROUTE410_BIG_MUSHROOM       (FLAG_HIDDEN_ITEMS_START + 0x46) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_120_ZINC)
+#define FLAG_HIDDEN_ITEM_ROUTE410_RARE_BONE          (FLAG_HIDDEN_ITEMS_START + 0x47) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_1)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_RAWST_BERRY (FLAG_HIDDEN_ITEMS_START + 0x48) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_117_REPEL)
-#define FLAG_HIDDEN_ITEM_ROUTE_121_FULL_HEAL                 (FLAG_HIDDEN_ITEMS_START + 0x49)
-#define FLAG_HIDDEN_ITEM_ROUTE_123_HYPER_POTION              (FLAG_HIDDEN_ITEMS_START + 0x4A)
+#define FLAG_HIDDEN_ITEM_MT_DRAKE_B1F_HEAT_ROCK      (FLAG_HIDDEN_ITEMS_START + 0x49) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_121_FULL_HEAL)
+#define FLAG_HIDDEN_ITEM_LAKE_RASA_HEART_SCALE       (FLAG_HIDDEN_ITEMS_START + 0x4A) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_123_HYPER_POTION)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_ASPEAR_BERRY (FLAG_HIDDEN_ITEMS_START + 0x4B) // Sevii (was FLAG_HIDDEN_ITEM_LILYCOVE_CITY_POKE_BALL)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_PERSIM_BERRY (FLAG_HIDDEN_ITEMS_START + 0x4C) // Sevii (was FLAG_HIDDEN_ITEM_JAGGED_PASS_GREAT_BALL)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_PINAP_BERRY (FLAG_HIDDEN_ITEMS_START + 0x4D) // Sevii (was FLAG_HIDDEN_ITEM_JAGGED_PASS_FULL_HEAL)
-#define FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_MAX_ETHER          (FLAG_HIDDEN_ITEMS_START + 0x4E)
-#define FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_ZINC                 (FLAG_HIDDEN_ITEMS_START + 0x4F)
-#define FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_RARE_CANDY           (FLAG_HIDDEN_ITEMS_START + 0x50)
+#define FLAG_HIDDEN_ITEM_LAKE_INGAT_BIG_PEARL        (FLAG_HIDDEN_ITEMS_START + 0x4E) // Tiksi (was FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_MAX_ETHER)
+#define FLAG_HIDDEN_ITEM_LAKE_TEKAD_STAR_PIECE       (FLAG_HIDDEN_ITEMS_START + 0x4F) // Tiksi (was FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_ZINC)
+#define FLAG_HIDDEN_ITEM_TUNNELS_COMET_SHARD         (FLAG_HIDDEN_ITEMS_START + 0x50) // Tiksi (was FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_RARE_CANDY)
 #define FLAG_HIDDEN_ITEM_SEVII_FOUR_ISLAND_ULTRA_BALL        (FLAG_HIDDEN_ITEMS_START + 0x51) // Sevii (was FLAG_HIDDEN_ITEM_VICTORY_ROAD_1F_ULTRA_BALL)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_LUM_BERRY (FLAG_HIDDEN_ITEMS_START + 0x52) // Sevii (was FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_ELIXIR)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BOND_BRIDGE_MAX_REPEL (FLAG_HIDDEN_ITEMS_START + 0x53) // Sevii (was FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_MAX_REPEL)
-#define FLAG_HIDDEN_ITEM_ROUTE_120_REVIVE                    (FLAG_HIDDEN_ITEMS_START + 0x54)
+#define FLAG_HIDDEN_ITEM_TUNNELS_RARE_BONE           (FLAG_HIDDEN_ITEMS_START + 0x54) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_120_REVIVE)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BOND_BRIDGE_PEARL (FLAG_HIDDEN_ITEMS_START + 0x55) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_104_ANTIDOTE)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_BOND_BRIDGE_STARDUST (FLAG_HIDDEN_ITEMS_START + 0x56) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_108_RARE_CANDY)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_MAX_ETHER                 (FLAG_HIDDEN_ITEMS_START + 0x57)
+#define FLAG_HIDDEN_ITEM_TUNNELS_STAR_PIECE          (FLAG_HIDDEN_ITEMS_START + 0x57) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_119_MAX_ETHER)
 #define FLAG_HIDDEN_ITEM_SEVII_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE (FLAG_HIDDEN_ITEMS_START + 0x58) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_104_HEART_SCALE)
 #define FLAG_HIDDEN_ITEM_SEVII_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_2 (FLAG_HIDDEN_ITEMS_START + 0x59) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_105_HEART_SCALE)
 #define FLAG_HIDDEN_ITEM_SEVII_TWO_ISLAND_CAPE_BRINK_PP_MAX  (FLAG_HIDDEN_ITEMS_START + 0x5A) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_2)
@@ -1435,17 +1435,17 @@
 #define FLAG_ITEM_MT_DRAKE_4F_RARE_CANDY                            0x4E2 // Tiksi item ball (was FLAG_UNUSED_0x4E2)
 #define FLAG_ITEM_MT_DRAKE_4F_DRACO_PLATE                           0x4E3 // Tiksi item ball (was FLAG_UNUSED_0x4E3)
 #define FLAG_ITEM_TIKSI_TEMPLE_MAX_REVIVE                           0x4E4 // Tiksi item ball (was FLAG_UNUSED_0x4E4)
-#define FLAG_UNUSED_0x4E5                                           0x4E5 // Unused Flag
-#define FLAG_UNUSED_0x4E6                                           0x4E6 // Unused Flag
-#define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag
-#define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
-#define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
-#define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag
-#define FLAG_UNUSED_0x4EB                                           0x4EB // Unused Flag
-#define FLAG_UNUSED_0x4EC                                           0x4EC // Unused Flag
-#define FLAG_UNUSED_0x4ED                                           0x4ED // Unused Flag
-#define FLAG_UNUSED_0x4EE                                           0x4EE // Unused Flag
-#define FLAG_UNUSED_0x4EF                                           0x4EF // Unused Flag
+#define FLAG_ITEM_TANOBY_DELTA_ADAMANT_ORB                          0x4E5 // Tiksi item ball (was FLAG_UNUSED_0x4E5)
+#define FLAG_ITEM_TANOBY_DELTA_LUSTROUS_ORB                         0x4E6 // Tiksi item ball (was FLAG_UNUSED_0x4E6)
+#define FLAG_ITEM_TANOBY_DELTA_GRISEOUS_ORB                         0x4E7 // Tiksi item ball (was FLAG_UNUSED_0x4E7)
+#define FLAG_ITEM_TANOBY_DELTA_DESTINY_KNOT                         0x4E8 // Tiksi item ball (was FLAG_UNUSED_0x4E8)
+#define FLAG_ITEM_ROUTE410_MAX_ELIXIR                               0x4E9 // Tiksi item ball (was FLAG_UNUSED_0x4E9)
+#define FLAG_ITEM_ROUTE410_LEAF_STONE                               0x4EA // Tiksi item ball (was FLAG_UNUSED_0x4EA)
+#define FLAG_ITEM_MT_DRAKE_B1F_BIG_NUGGET                           0x4EB // Tiksi item ball (was FLAG_UNUSED_0x4EB)
+#define FLAG_ITEM_MT_DRAKE_B1F_FLAME_PLATE                          0x4EC // Tiksi item ball (was FLAG_UNUSED_0x4EC)
+#define FLAG_ITEM_MT_DRAKE_B1F_MAGMARIZER                           0x4ED // Tiksi item ball (was FLAG_UNUSED_0x4ED)
+#define FLAG_ITEM_LAKE_RASA_SOOTHE_BELL                             0x4EE // Tiksi item ball (was FLAG_UNUSED_0x4EE)
+#define FLAG_ITEM_LAKE_INGAT_WISE_GLASSES                           0x4EF // Tiksi item ball (was FLAG_UNUSED_0x4EF)
 
 #define FLAG_DEFEATED_RUSTBORO_GYM                                  0x4F0
 #define FLAG_DEFEATED_DEWFORD_GYM                                   0x4F1
@@ -1655,30 +1655,30 @@
 #define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
 #define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag
 #define FLAG_UNUSED_0x8EE                           (SYSTEM_FLAGS + 0x8E) // Unused Flag
-#define FLAG_UNUSED_0x8EF                           (SYSTEM_FLAGS + 0x8F) // Unused Flag
-#define FLAG_UNUSED_0x8F0                           (SYSTEM_FLAGS + 0x90) // Unused Flag
-#define FLAG_UNUSED_0x8F1                           (SYSTEM_FLAGS + 0x91) // Unused Flag
-#define FLAG_UNUSED_0x8F2                           (SYSTEM_FLAGS + 0x92) // Unused Flag
-#define FLAG_UNUSED_0x8F3                           (SYSTEM_FLAGS + 0x93) // Unused Flag
-#define FLAG_UNUSED_0x8F4                           (SYSTEM_FLAGS + 0x94) // Unused Flag
-#define FLAG_UNUSED_0x8F5                           (SYSTEM_FLAGS + 0x95) // Unused Flag
-#define FLAG_UNUSED_0x8F6                           (SYSTEM_FLAGS + 0x96) // Unused Flag
-#define FLAG_UNUSED_0x8F7                           (SYSTEM_FLAGS + 0x97) // Unused Flag
-#define FLAG_UNUSED_0x8F8                           (SYSTEM_FLAGS + 0x98) // Unused Flag
-#define FLAG_UNUSED_0x8F9                           (SYSTEM_FLAGS + 0x99) // Unused Flag
-#define FLAG_UNUSED_0x8FA                           (SYSTEM_FLAGS + 0x9A) // Unused Flag
-#define FLAG_UNUSED_0x8FB                           (SYSTEM_FLAGS + 0x9B) // Unused Flag
-#define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag
-#define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag
-#define FLAG_UNUSED_0x8FE                           (SYSTEM_FLAGS + 0x9E) // Unused Flag
-#define FLAG_UNUSED_0x8FF                           (SYSTEM_FLAGS + 0x9F) // Unused Flag
-#define FLAG_UNUSED_0x900                           (SYSTEM_FLAGS + 0xA0) // Unused Flag
-#define FLAG_UNUSED_0x901                           (SYSTEM_FLAGS + 0xA1) // Unused Flag
-#define FLAG_UNUSED_0x902                           (SYSTEM_FLAGS + 0xA2) // Unused Flag
-#define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
-#define FLAG_UNUSED_0x904                           (SYSTEM_FLAGS + 0xA4) // Unused Flag
-#define FLAG_UNUSED_0x905                           (SYSTEM_FLAGS + 0xA5) // Unused Flag
-#define FLAG_UNUSED_0x906                           (SYSTEM_FLAGS + 0xA6) // Unused Flag
+#define FLAG_TANOBY_TIME                            (SYSTEM_FLAGS + 0x8F) // Tanoby Delta: the first chamber has been answered (was FLAG_UNUSED_0x8EF)
+#define FLAG_TANOBY_SPACE                           (SYSTEM_FLAGS + 0x90) // Tanoby Delta: the second chamber (was FLAG_UNUSED_0x8F0)
+#define FLAG_TANOBY_VOID                            (SYSTEM_FLAGS + 0x91) // Tanoby Delta: the third chamber (was FLAG_UNUSED_0x8F1)
+#define FLAG_TANOBY_HEART                           (SYSTEM_FLAGS + 0x92) // Tanoby Delta: the fourth chamber (was FLAG_UNUSED_0x8F2)
+#define FLAG_TANOBY_ORIGIN                          (SYSTEM_FLAGS + 0x93) // Tanoby Delta: the middle chamber (was FLAG_UNUSED_0x8F3)
+#define FLAG_TANOBY_CHAMBER_OF_ORIGIN               (SYSTEM_FLAGS + 0x94) // Tanoby Delta: the Chamber of Origin is open (was FLAG_UNUSED_0x8F4)
+#define FLAG_CAUGHT_DIALGA                          (SYSTEM_FLAGS + 0x95) // Tanoby Delta (was FLAG_UNUSED_0x8F5)
+#define FLAG_CAUGHT_PALKIA                          (SYSTEM_FLAGS + 0x96) // Tanoby Delta (was FLAG_UNUSED_0x8F6)
+#define FLAG_CAUGHT_GIRATINA                        (SYSTEM_FLAGS + 0x97) // Tanoby Delta (was FLAG_UNUSED_0x8F7)
+#define FLAG_CAUGHT_ARCEUS                          (SYSTEM_FLAGS + 0x98) // Tanoby Delta. Also hides it (was FLAG_UNUSED_0x8F8)
+#define FLAG_UNOWN_REPORT_10                        (SYSTEM_FLAGS + 0x99) // Tanoby Delta: paid for ten letters (was FLAG_UNUSED_0x8F9)
+#define FLAG_UNOWN_REPORT_20                        (SYSTEM_FLAGS + 0x9A) // Tanoby Delta: paid for twenty letters (was FLAG_UNUSED_0x8FA)
+#define FLAG_UNOWN_REPORT_28                        (SYSTEM_FLAGS + 0x9B) // Tanoby Delta: paid for every letter (was FLAG_UNUSED_0x8FB)
+#define FLAG_SEVII_ARC_FINISHED                     (SYSTEM_FLAGS + 0x9C) // Nothing sets it yet. The Sevii Arc has to when it ends: Tanoby Delta reads it for Palkia (was FLAG_UNUSED_0x8FC)
+#define FLAG_CAUGHT_HEATRAN                         (SYSTEM_FLAGS + 0x9D) // Tiksi phase 10: caught, so it never comes back (was FLAG_UNUSED_0x8FD)
+#define FLAG_CAUGHT_MESPRIT                         (SYSTEM_FLAGS + 0x9E) // Tiksi phase 10: caught, so it never comes back (was FLAG_UNUSED_0x8FE)
+#define FLAG_CAUGHT_UXIE                            (SYSTEM_FLAGS + 0x9F) // Tiksi phase 10: caught, so it never comes back (was FLAG_UNUSED_0x8FF)
+#define FLAG_CAUGHT_AZELF                           (SYSTEM_FLAGS + 0xA0) // Tiksi phase 10: caught, so it never comes back (was FLAG_UNUSED_0x900)
+#define FLAG_ITEM_LAKE_TEKAD_MUSCLE_BAND            (SYSTEM_FLAGS + 0xA1) // Tiksi item ball (was FLAG_UNUSED_0x901)
+#define FLAG_ITEM_TUNNELS_EARTH_PLATE               (SYSTEM_FLAGS + 0xA2) // Tiksi item ball (was FLAG_UNUSED_0x902)
+#define FLAG_ITEM_TUNNELS_ABILITY_CAPSULE           (SYSTEM_FLAGS + 0xA3) // Tiksi item ball (was FLAG_UNUSED_0x903)
+#define FLAG_ITEM_TUNNELS_PP_MAX                    (SYSTEM_FLAGS + 0xA4) // Tiksi item ball (was FLAG_UNUSED_0x904)
+#define FLAG_ITEM_TUNNELS_RARE_CANDY                (SYSTEM_FLAGS + 0xA5) // Tiksi item ball (was FLAG_UNUSED_0x905)
+#define FLAG_ITEM_TUNNELS_OVAL_STONE                (SYSTEM_FLAGS + 0xA6) // Tiksi item ball (was FLAG_UNUSED_0x906)
 #define FLAG_UNUSED_0x907                           (SYSTEM_FLAGS + 0xA7) // Unused Flag
 #define FLAG_UNUSED_0x908                           (SYSTEM_FLAGS + 0xA8) // Unused Flag
 #define FLAG_UNUSED_0x909                           (SYSTEM_FLAGS + 0xA9) // Unused Flag
@@ -1732,25 +1732,25 @@
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
 
 #define FLAG_DAILY_SYNDICATE_SPA                    (DAILY_FLAGS_START + 0x15) // Ribbon Syndicate: today's treatment (was FLAG_UNUSED_0x935)
-#define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
-#define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
-#define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
-#define FLAG_UNUSED_0x939                           (DAILY_FLAGS_START + 0x19) // Unused Flag
+#define FLAG_DAILY_TUNNELS_DUG_1                    (DAILY_FLAGS_START + 0x16) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x936)
+#define FLAG_DAILY_TUNNELS_DUG_2                    (DAILY_FLAGS_START + 0x17) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x937)
+#define FLAG_DAILY_TUNNELS_DUG_3                    (DAILY_FLAGS_START + 0x18) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x938)
+#define FLAG_DAILY_TUNNELS_DUG_4                    (DAILY_FLAGS_START + 0x19) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x939)
 #define FLAG_UNUSED_0x93A                           (DAILY_FLAGS_START + 0x1A) // Unused Flag
 #define FLAG_UNUSED_0x93B                           (DAILY_FLAGS_START + 0x1B) // Unused Flag
 #define FLAG_UNUSED_0x93C                           (DAILY_FLAGS_START + 0x1C) // Unused Flag
 #define FLAG_UNUSED_0x93D                           (DAILY_FLAGS_START + 0x1D) // Unused Flag
 #define FLAG_UNUSED_0x93E                           (DAILY_FLAGS_START + 0x1E) // Unused Flag
 #define FLAG_UNUSED_0x93F                           (DAILY_FLAGS_START + 0x1F) // Unused Flag
-#define FLAG_UNUSED_0x940                           (DAILY_FLAGS_START + 0x20) // Unused Flag
-#define FLAG_UNUSED_0x941                           (DAILY_FLAGS_START + 0x21) // Unused Flag
-#define FLAG_UNUSED_0x942                           (DAILY_FLAGS_START + 0x22) // Unused Flag
-#define FLAG_UNUSED_0x943                           (DAILY_FLAGS_START + 0x23) // Unused Flag
-#define FLAG_UNUSED_0x944                           (DAILY_FLAGS_START + 0x24) // Unused Flag
-#define FLAG_UNUSED_0x945                           (DAILY_FLAGS_START + 0x25) // Unused Flag
-#define FLAG_UNUSED_0x946                           (DAILY_FLAGS_START + 0x26) // Unused Flag
-#define FLAG_UNUSED_0x947                           (DAILY_FLAGS_START + 0x27) // Unused Flag
-#define FLAG_UNUSED_0x948                           (DAILY_FLAGS_START + 0x28) // Unused Flag
+#define FLAG_DAILY_TUNNELS_DUG_5                    (DAILY_FLAGS_START + 0x20) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x940)
+#define FLAG_DAILY_TUNNELS_DUG_6                    (DAILY_FLAGS_START + 0x21) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x941)
+#define FLAG_DAILY_TUNNELS_DUG_7                    (DAILY_FLAGS_START + 0x22) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x942)
+#define FLAG_DAILY_TUNNELS_DUG_8                    (DAILY_FLAGS_START + 0x23) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x943)
+#define FLAG_DAILY_TUNNELS_DUG_9                    (DAILY_FLAGS_START + 0x24) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x944)
+#define FLAG_DAILY_TUNNELS_DUG_10                   (DAILY_FLAGS_START + 0x25) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x945)
+#define FLAG_DAILY_TUNNELS_DUG_11                   (DAILY_FLAGS_START + 0x26) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x946)
+#define FLAG_DAILY_TUNNELS_DUG_12                   (DAILY_FLAGS_START + 0x27) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x947)
+#define FLAG_DAILY_GUARDIAN_REMATCH                 (DAILY_FLAGS_START + 0x28) // Drake Base Camp: the Guardian in camp has battled today (was FLAG_UNUSED_0x948)
 #define FLAG_UNUSED_0x949                           (DAILY_FLAGS_START + 0x29) // Unused Flag
 #define FLAG_UNUSED_0x94A                           (DAILY_FLAGS_START + 0x2A) // Unused Flag
 #define FLAG_UNUSED_0x94B                           (DAILY_FLAGS_START + 0x2B) // Unused Flag

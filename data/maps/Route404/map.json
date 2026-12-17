@@ -140,7 +140,15 @@
       "flag": "FLAG_ITEM_ROUTE404_FULL_RESTORE"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 36,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_TIKSI_TUNNELS",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

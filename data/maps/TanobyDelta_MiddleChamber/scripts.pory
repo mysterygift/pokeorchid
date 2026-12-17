@@ -1,0 +1,270 @@
+// The word is in src/tanoby_delta.c. The Unown spell it, the line over the door says how to read them, and the right answer opens the door for good.
+mapscripts TanobyDelta_MiddleChamber_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_TANOBY_ORIGIN)) {
+            call(TanobyDelta_MiddleChamber_EventScript_SetDoor)
+        }
+        if (flag(FLAG_TANOBY_CHAMBER_OF_ORIGIN)) {
+            call(TanobyDelta_MiddleChamber_EventScript_SetWayDown)
+        }
+    }
+    // The last six Unown only come once the other four chambers have been answered.
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_12)
+        setflag(FLAG_TEMP_13)
+        setflag(FLAG_TEMP_14)
+        if (flag(FLAG_TANOBY_ORIGIN) || !flag(FLAG_TANOBY_TIME) || !flag(FLAG_TANOBY_SPACE) || !flag(FLAG_TANOBY_VOID) || !flag(FLAG_TANOBY_HEART)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script TanobyDelta_MiddleChamber_EventScript_SetDoor {
+    setmetatile(11, 16, 0x3A3, TRUE)
+    setmetatile(11, 17, 0x3A6, FALSE)
+    return
+}
+
+script TanobyDelta_MiddleChamber_EventScript_Door {
+    lockall
+    if (flag(FLAG_TANOBY_ORIGIN)) {
+        msgbox(format("The eye on the door is open."))
+        releaseall
+        end
+    }
+    if (flag(FLAG_TEMP_11)) {
+        msgbox(format("The door is shut, and there's nobody here. Six worn squares have been cut round the floor, in a ring.\pFour marks on the door. One for each of the other chambers."))
+        releaseall
+        end
+    }
+    msgbox(format("Six Unown have come, and they're standing in a ring. There's a line cut over the door.\p“READ US AS THE SUN GOES ROUND, FROM THE TOP. WHERE DID YOU COME FROM?”"))
+    msgbox(format("Say a word to the door?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        closemessage
+        releaseall
+        end
+    }
+    closemessage
+    special(EnterCode)
+    waitstate
+    special(Tanoby_CheckWord)
+    if (var(VAR_RESULT) == FALSE) {
+        playse(SE_FAILURE)
+        msgbox(format("Nothing. The Unown turned to look at you, all at once, and turned away again."))
+        releaseall
+        end
+    }
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    waitmoncry
+    fadescreen(FADE_TO_WHITE)
+    removeobject(LOCALID_TANOBY_ORIGIN_1)
+    removeobject(LOCALID_TANOBY_ORIGIN_2)
+    removeobject(LOCALID_TANOBY_ORIGIN_3)
+    removeobject(LOCALID_TANOBY_ORIGIN_4)
+    removeobject(LOCALID_TANOBY_ORIGIN_5)
+    removeobject(LOCALID_TANOBY_ORIGIN_6)
+    setflag(FLAG_TANOBY_ORIGIN)
+    call(TanobyDelta_MiddleChamber_EventScript_SetDoor)
+    special(DrawWholeMapView)
+    fadescreen(FADE_FROM_WHITE)
+    playse(SE_DOOR)
+    delay(30)
+    msgbox(format("The Unown are gone, and the stone went with them. The way in is open."))
+    releaseall
+}
+
+// The three stones round the heart of the ruins. Each wakes after something that happens a long way from here (TODO.md): Dialga after Holon, Palkia after the Sevii Arc,
+// Giratina with every silver symbol. One that's beaten, or run from, can be called again.
+
+script TanobyDelta_MiddleChamber_EventScript_Dialga {
+    lockall
+    if (flag(FLAG_CAUGHT_DIALGA)) {
+        msgbox(format("TIME is cut into the stone. It's quiet now."))
+        releaseall
+        end
+    }
+    if (!flag(FLAG_HOLON_FABA_DEFEATED)) {
+        msgbox(format("TIME is cut into the stone, and under it:\p“SOMEBODY FAR AWAY IS STEALING LIGHT OUT OF THE GROUND. I WILL NOT WAKE UNTIL IT IS GIVEN BACK.”"))
+        releaseall
+        end
+    }
+    msgbox(format("TIME is cut into the stone. It's humming, and your shadow is pointing the wrong way.\pTouch it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        closemessage
+        releaseall
+        end
+    }
+    closemessage
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    waitmoncry
+    fadescreen(FADE_TO_WHITE)
+    clearflag(FLAG_TEMP_12)
+    addobject(LOCALID_TANOBY_DIALGA)
+    fadescreen(FADE_FROM_WHITE)
+    delay(20)
+    playmoncry(SPECIES_DIALGA, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_DIALGA, 75)
+    setvar(VAR_LAST_TALKED, LOCALID_TANOBY_DIALGA)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    fadescreen(FADE_TO_WHITE)
+    removeobject(LOCALID_TANOBY_DIALGA)
+    setflag(FLAG_TEMP_12)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_DIALGA)
+        fadescreen(FADE_FROM_WHITE)
+    } else {
+        fadescreen(FADE_FROM_WHITE)
+        msgbox(format("It went back the way it came. The stone is still humming."))
+    }
+    releaseall
+}
+
+script TanobyDelta_MiddleChamber_EventScript_Palkia {
+    lockall
+    if (flag(FLAG_CAUGHT_PALKIA)) {
+        msgbox(format("SPACE is cut into the stone. It's quiet now."))
+        releaseall
+        end
+    }
+    if (!flag(FLAG_SEVII_ARC_FINISHED)) {
+        msgbox(format("SPACE is cut into the stone, and under it:\p“THE SEA TURNS OVER IN ITS SLEEP, AND SO DOES THE FIRE, OUT AMONG SEVEN ISLANDS. UNTIL THEY ARE SETTLED I HAVE NO ROOM.”"))
+        releaseall
+        end
+    }
+    msgbox(format("SPACE is cut into the stone. It's humming. The walls look further away than they did.\pTouch it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        closemessage
+        releaseall
+        end
+    }
+    closemessage
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    waitmoncry
+    fadescreen(FADE_TO_WHITE)
+    clearflag(FLAG_TEMP_13)
+    addobject(LOCALID_TANOBY_PALKIA)
+    fadescreen(FADE_FROM_WHITE)
+    delay(20)
+    playmoncry(SPECIES_PALKIA, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_PALKIA, 75)
+    setvar(VAR_LAST_TALKED, LOCALID_TANOBY_PALKIA)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    fadescreen(FADE_TO_WHITE)
+    removeobject(LOCALID_TANOBY_PALKIA)
+    setflag(FLAG_TEMP_13)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_PALKIA)
+        fadescreen(FADE_FROM_WHITE)
+    } else {
+        fadescreen(FADE_FROM_WHITE)
+        msgbox(format("It went back the way it came. The stone is still humming."))
+    }
+    releaseall
+}
+
+script TanobyDelta_MiddleChamber_EventScript_Giratina {
+    lockall
+    if (flag(FLAG_CAUGHT_GIRATINA)) {
+        msgbox(format("VOID is cut into the stone. It's quiet now."))
+        releaseall
+        end
+    }
+    if (!flag(FLAG_COLLECTED_ALL_SILVER_SYMBOLS)) {
+        msgbox(format("VOID is cut into the stone, and under it:\p“SEVEN DOORS, SEVEN MASTERS, SEVEN MARKS OF SILVER. BRING THEM AND I WILL LOOK BACK AT YOU.”"))
+        releaseall
+        end
+    }
+    msgbox(format("VOID is cut into the stone. It's humming, and it has no reflection. Nor has anything near it.\pTouch it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        closemessage
+        releaseall
+        end
+    }
+    closemessage
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    waitmoncry
+    fadescreen(FADE_TO_WHITE)
+    clearflag(FLAG_TEMP_14)
+    addobject(LOCALID_TANOBY_GIRATINA)
+    fadescreen(FADE_FROM_WHITE)
+    delay(20)
+    playmoncry(SPECIES_GIRATINA, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_GIRATINA, 78)
+    setvar(VAR_LAST_TALKED, LOCALID_TANOBY_GIRATINA)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    fadescreen(FADE_TO_WHITE)
+    removeobject(LOCALID_TANOBY_GIRATINA)
+    setflag(FLAG_TEMP_14)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_GIRATINA)
+        fadescreen(FADE_FROM_WHITE)
+    } else {
+        fadescreen(FADE_FROM_WHITE)
+        msgbox(format("It went back the way it came. The stone is still humming."))
+    }
+    releaseall
+}
+
+script TanobyDelta_MiddleChamber_EventScript_SetWayDown {
+    setmetatile(11, 2, 0x3A3, TRUE)
+    setmetatile(11, 3, 0x3A6, FALSE)
+    return
+}
+
+// The Chamber of Origin: every gold symbol, and all three in the party.
+script TanobyDelta_MiddleChamber_EventScript_WayDown {
+    lockall
+    if (flag(FLAG_TANOBY_CHAMBER_OF_ORIGIN)) {
+        msgbox(format("The eye on the door is open."))
+        releaseall
+        end
+    }
+    msgbox(format("A door with no word to it, only three hollows, and seven marks that were gold once.\p“TIME, AND SPACE, AND WHAT IS UNDER THEM. ALL THREE AT MY DOOR TOGETHER, AND NOT BEFORE THE GOLD.”"))
+    if (!flag(FLAG_COLLECTED_ALL_GOLD_SYMBOLS)) {
+        releaseall
+        end
+    }
+    checkspecies(SPECIES_DIALGA)
+    if (var(VAR_RESULT) == FALSE) {
+        releaseall
+        end
+    }
+    checkspecies(SPECIES_PALKIA)
+    if (var(VAR_RESULT) == FALSE) {
+        releaseall
+        end
+    }
+    checkspecies(SPECIES_GIRATINA)
+    if (var(VAR_RESULT) == FALSE) {
+        releaseall
+        end
+    }
+    closemessage
+    playmoncry(SPECIES_DIALGA, CRY_MODE_NORMAL)
+    waitmoncry
+    playmoncry(SPECIES_PALKIA, CRY_MODE_NORMAL)
+    waitmoncry
+    playmoncry(SPECIES_GIRATINA, CRY_MODE_NORMAL)
+    waitmoncry
+    fadescreen(FADE_TO_WHITE)
+    setflag(FLAG_TANOBY_CHAMBER_OF_ORIGIN)
+    call(TanobyDelta_MiddleChamber_EventScript_SetWayDown)
+    special(DrawWholeMapView)
+    fadescreen(FADE_FROM_WHITE)
+    playse(SE_DOOR)
+    delay(30)
+    msgbox(format("The door is open. There's no sound from below. There's no sound from anywhere."))
+    releaseall
+}

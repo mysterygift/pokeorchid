@@ -1,0 +1,32 @@
+mapscripts LakeTekad_Cave_MapScripts {
+    // Asleep until Team Torrent is finished, and gone for good once caught. Beaten or run from, it's back the next time the player comes in.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_TEAM_TORRENT_FINISHED) || flag(FLAG_CAUGHT_AZELF)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script LakeTekad_Cave_EventScript_Azelf {
+    lock
+    faceplayer
+    msgbox(format("It's hanging in the air with its arms folded. It looks as though it's been waiting for somebody to make up their mind."))
+    closemessage
+    playmoncry(SPECIES_AZELF, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_AZELF, 70)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_AZELF)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_LAKE_TEKAD_AZELF)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_CAUGHT_AZELF)) {
+        msgbox(format("It's gone. You've never felt less like giving up."))
+    }
+    release
+}
