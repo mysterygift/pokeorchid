@@ -248,6 +248,36 @@ The bakery, honey stall and kueh cart pay 10% more than the greengrocer.
   This reuses Orchard Avenue's shopper code.
 - **Between markets**, the seed merchant buys anything at half price, so a full store never blocks planting.
 
+### Buying and selling use the Mart's screen
+
+The owner asked for this on 17 December 2026: in the pop-up lists, a second press of A bought whatever the cursor was on.
+They picked **look B**, the Mart's screen dressed as a farm stall, with a green awning, produce on the shelf and a green-trimmed counter.
+The carver and the florist have pots and small furniture on the shelf instead (our own addition, not a pick of the owner's).
+The mockups are `stall_1` to `stall_4` in `dev_scripts/pinestamp_allotments/mockups/`.
+
+- **Four presses to spend anything:** the item, how many, UP to YES, and A. YES/NO starts on **NO**, so tapping A never buys or sells.
+  Afterwards the cursor is on the same item, or on the next one down if that was the last of it.
+- **The tag always shows what will be paid**, with every price rule in it. The card says what's wanted, what there's a glut of, how many more go at full price,
+  and how many more the kitchen or Grand Table will take.
+- **Seeds come in packets of 6**, feed by the day, and furniture one piece at a time. The list says FULL once there's no room for more.
+- **"Everything"** is on the list when there's more than one kind to sell, with its total. The hotel's kitchen doesn't offer it, as it only takes six things.
+- **The screen closes by itself** when there's nothing left to sell.
+- **The person at the counter is whoever the player talked to.**
+- The kitchens, the work table and the farm store keep their own screens. Real items (Honey, loaves, jam) are sold as in any Mart.
+- **Big purchases stay in conversation**, but each one names its price and starts on NO: stakes, upgrades, terraces, the paddock, the loan, the hatchery,
+  the second Metal Coat and Goldeen scooping. Handing over goods for an order, a favour, a swap or a haggler starts on NO too. (Assumed, as those use goods up.) Phase 10's own questions, for hiring, the
+  bunkhouse and the second paddock, start on No already, and paying into the account starts at ¥0.
+  So do phases 11 and 12's: contracts, the town's projects, the milking shed, the big barn and the show ring. The day care's bill does now too.
+  Entering the Pinestamp Show is free, but there's only one entry in two weeks, so it starts on No as well (assumption).
+- **Changu Airport's cargo hall** buys on the same screen. It says how many more crates there's room for, and has no "Everything", like the kitchen.
+
+In the code, `OpenGoodsShop` in `src/shop.c` takes a `struct ShopGoods` (`include/shop.h`): what's on the list, names, prices, the most that can be traded, icons, words, and
+what a trade does. `src/farm_shop.c` has the four for Pinestamp, and the rules stay in `src/allotment.c` and `src/ranch.c`. In a script, `MSGBOX_NO_FIRST` is
+`MSGBOX_YESNO` starting on NO; use it for anything that costs money. The art is made by `export_stall_mart.py`.
+
+Carmine's rice for mochi isn't on this screen yet. It would need a `ShopGoods` of its own with her daily limit as `getMost`, and one new hook for the currency,
+since the price tag, the coin and the money left are all in money.
+
 ## Making and investing
 
 **The flour chain**, which teaches everything else:
@@ -421,6 +451,7 @@ The crop blocks themselves are cheap: about 40 of the tileset's 512.
 |---|---|
 | `src/allotment.c`, `include/allotment.h` | Plots, growth, store, market, orders, friendship, stakes |
 | `include/constants/allotment.h` | IDs and limits, shared with scripts |
+| `src/farm_shop.c` | What Pinestamp's shops and buyers put on the Mart's screen |
 | `src/data/allotment.h` | **Every number worth tuning:** crops, recipes, prices, upgrades, people |
 | `data/maps/PinestampAllotments/scripts.pory` and the town's | Dialogue, menus, market setup |
 | `test/allotment.c` | Unit tests, in the style of Orchard Avenue's |
@@ -479,8 +510,7 @@ Two details to get right:
 
 - **Redrawing:** the field only checks the clock about every two minutes, so talking to a plot or to Uncle Seng checks it too. Otherwise a ripe
   crop can look unripe.
-- **Menus:** begin with the scrolling list menu Orchard Avenue uses, with amounts in the names. Give the store a proper
-  screen only in the last phase.
+- **Menus:** conversations use the scrolling list menu. Anything bought or sold uses the Mart's screen. See "Buying and selling use the Mart's screen".
 
 ## Phases for Part 1
 

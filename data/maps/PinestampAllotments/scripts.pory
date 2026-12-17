@@ -265,7 +265,7 @@ script(local) PinestampAllotments_EventScript_MetalCoat {
 // In case the first one went on something else: without a Scizor the rest of the land stays shut
 script(local) PinestampAllotments_EventScript_AnotherMetalCoat {
     showmoneybox(17, 0)
-    msgbox(format("If you've used that Metal Coat up, I could send off for another. They want ¥3,000 for it. Shall I?"), MSGBOX_YESNO)
+    msgbox(format("If you've used that Metal Coat up, I could send off for another. They want ¥3,000 for it. Shall I?"), MSGBOX_NO_FIRST)
     if (var(VAR_RESULT) == NO) {
         hidemoneybox
         return
@@ -312,25 +312,26 @@ script(local) PinestampAllotments_EventScript_Improve {
         return
     }
     copyvar(VAR_0x8004, VAR_RESULT)
+    callnative(Allotment_GetUpgradePrice)
     switch (var(VAR_0x8004)) {
         case ALLOTMENT_UPGRADE_SCARECROW:
-            msgbox(format("Wild Pokémon pinch a bite now and then. A scarecrow would put a stop to that. Shall I?"), MSGBOX_YESNO)
+            msgbox(format("Wild Pokémon pinch a bite now and then. A scarecrow would put a stop to that. It'd be ¥{STR_VAR_2}. Shall I?"), MSGBOX_NO_FIRST)
         case ALLOTMENT_UPGRADE_SHED:
-            msgbox(format("If we fix up the old tool shed, there's a hose in there that'll water a whole row at once. Shall I?"), MSGBOX_YESNO)
+            msgbox(format("If we fix up the old tool shed, there's a hose in there that'll water a whole row at once. It'd be ¥{STR_VAR_2}. Shall I?"), MSGBOX_NO_FIRST)
         case ALLOTMENT_UPGRADE_COMPOST:
-            msgbox(format("A compost bay. Put in what you can't sell, and dig it in when you sow. Things grow a quarter faster! Shall I?"), MSGBOX_YESNO)
+            msgbox(format("A compost bay. Put in what you can't sell, and dig it in when you sow. Things grow a quarter faster! It'd be ¥{STR_VAR_2}. Shall I?"), MSGBOX_NO_FIRST)
         case ALLOTMENT_UPGRADE_BARN:
-            msgbox(format("A proper barn! You could keep 99 of everything, instead of 30. And there's a hand mill for your wheat. Shall I?"), MSGBOX_YESNO)
+            msgbox(format("A proper barn! You could keep 99 of everything, instead of 30. And there's a hand mill for your wheat. It'd be ¥{STR_VAR_2}. Shall I?"), MSGBOX_NO_FIRST)
         case ALLOTMENT_UPGRADE_SPRINKLERS:
-            msgbox(format("A pump, and sprinklers on every bed. You'd never carry a pail again. Shall I?"), MSGBOX_YESNO)
+            msgbox(format("A pump, and sprinklers on every bed. You'd never carry a pail again. It'd be ¥{STR_VAR_2}. Shall I?"), MSGBOX_NO_FIRST)
         case ALLOTMENT_UPGRADE_GREENHOUSE:
-            msgbox(format("With a greenhouse, whatever you sow is a young plant already. Saves you half the wait. Shall I?"), MSGBOX_YESNO)
+            msgbox(format("With a greenhouse, whatever you sow is a young plant already. Saves you half the wait. It'd be ¥{STR_VAR_2}. Shall I?"), MSGBOX_NO_FIRST)
         case ALLOTMENT_UPGRADE_KITCHEN:
-            msgbox(format("A kitchen for the cottage! A sink, a hob, and the old stove lit at last. You could cook anything you know, right at home. Shall I?"), MSGBOX_YESNO)
+            msgbox(format("A kitchen for the cottage! A sink, a hob, and the old stove lit at last. You could cook anything you know, right at home. It'd be ¥{STR_VAR_2}. Shall I?"), MSGBOX_NO_FIRST)
         case ALLOTMENT_UPGRADE_EXTENSION:
-            msgbox(format("We'd open up the old wing. You'd have twice the room!\pThey'll pack your furniture away first. Don't worry, it'll all be in the catalogue. Shall I?"), MSGBOX_YESNO)
+            msgbox(format("We'd open up the old wing. You'd have twice the room!\pThey'll pack your furniture away first. Don't worry, it'll all be in the catalogue. It'd be ¥{STR_VAR_2}. Shall I?"), MSGBOX_NO_FIRST)
         default:
-            msgbox(format("A tractor! You could sow or harvest a whole bed in one go. Shall I?"), MSGBOX_YESNO)
+            msgbox(format("A tractor! You could sow or harvest a whole bed in one go. It'd be ¥{STR_VAR_2}. Shall I?"), MSGBOX_NO_FIRST)
     }
     if (var(VAR_RESULT) == NO) {
         hidemoneybox
@@ -507,7 +508,7 @@ script(local) PinestampAllotments_EventScript_Order {
         msgbox(format("I'm after {STR_VAR_1} by {STR_VAR_2}.\pYou've got this many so far: {STR_VAR_3}"))
         return
     }
-    msgbox(format("Is that my {STR_VAR_1}? Shall I take them off your hands?"), MSGBOX_YESNO)
+    msgbox(format("Is that my {STR_VAR_1}? Shall I take them off your hands?"), MSGBOX_NO_FIRST)
     if (var(VAR_RESULT) == NO) {
         msgbox(format("Bring them by {STR_VAR_2}, then, if you can."))
         return
@@ -630,7 +631,12 @@ script(local) PinestampAllotments_EventScript_Swap {
         copyvar(VAR_0x8005, VAR_RESULT)
         setvar(VAR_ITEM_ID, 1) // anything but none
         callnative(Allotment_SwapNeedsBerries)
-        if (var(VAR_RESULT) == TRUE) {
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("That one? Shall we swap?"), MSGBOX_NO_FIRST)
+            if (var(VAR_RESULT) == NO) {
+                setvar(VAR_ITEM_ID, ITEM_NONE)
+            }
+        } else {
             msgbox(format("Any kind will do, as long as it's five of the same. Which can you spare?"))
             fadescreen(FADE_TO_BLACK)
             closemessage
@@ -804,7 +810,7 @@ script(local) PinestampAllotments_EventScript_Favour {
         msgbox(format("It's {STR_VAR_1} I'm after. There's no hurry.\pYou've got this many so far: {STR_VAR_3}"))
         return
     }
-    msgbox(format("Is that {STR_VAR_1}? For me?"), MSGBOX_YESNO)
+    msgbox(format("Is that {STR_VAR_1}? For me?"), MSGBOX_NO_FIRST)
     if (var(VAR_RESULT) == NO) {
         msgbox(format("It'll keep. You know where I am."))
         return
@@ -960,7 +966,7 @@ script PinestampAllotments_EventScript_Stake {
         if (var(VAR_0x8004) == ALLOTMENT_STALL_GREENGROCER) {
             msgbox(format("You'd get a tenth off your seeds, too."))
         }
-        msgbox(format("Shall we shake on it?"), MSGBOX_YESNO)
+        msgbox(format("¥{STR_VAR_1}, then. Shall we shake on it?"), MSGBOX_NO_FIRST)
     } else {
         switch (var(VAR_0x8004)) {
             case ALLOTMENT_STALL_BAKERY:
@@ -972,7 +978,7 @@ script PinestampAllotments_EventScript_Stake {
             default:
                 msgbox(format("Go halves on the stall? It'd be ¥{STR_VAR_1}.\pYou'd get a share of the takings from every market, rain or shine.\pAnd I'd show you how my family wraps rice dumplings. You'd need the rice, of course."))
         }
-        msgbox(format("What do you say?"), MSGBOX_YESNO)
+        msgbox(format("¥{STR_VAR_1}, then. What do you say?"), MSGBOX_NO_FIRST)
     }
     if (var(VAR_RESULT) == NO) {
         hidemoneybox
@@ -1104,8 +1110,6 @@ script PinestampAllotments_EventScript_SeedMerchant {
     switch (var(VAR_RESULT)) {
         case ALLOTMENT_TALK_BUY:
             setvar(VAR_0x8004, ALLOTMENT_BUYER_MERCHANT)
-            showmoneybox(0, 0)
-            message(format("They come in packets of six. Which would you like?"))
             call(PinestampAllotments_EventScript_SeedShop)
         case ALLOTMENT_TALK_SELL:
             setvar(VAR_0x8004, ALLOTMENT_BUYER_MERCHANT)
@@ -1150,112 +1154,42 @@ script PinestampAllotments_EventScript_Combee {
 
 // ---- Buying and selling ----
 
-// VAR_0x8004 = who's selling. They show the money box, then say hello with `message` (the box would overwrite it)
+// On the Mart's screen (src/farm_shop.c), so whoever calls these has nothing on the map's: no money box, no `message` left up
+
+// VAR_0x8004 = who's selling, ALLOTMENT_BUYER_*
 script PinestampAllotments_EventScript_SeedShop {
-    waitmessage
-    callnative(Allotment_PushSeedShop)
-    dynmultistack(14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    while (var(VAR_RESULT) != MULTI_B_PRESSED) {
-        callnative(Allotment_BuySeeds)
-        switch (var(VAR_RESULT)) {
-            case ALLOTMENT_BUY_DONE:
-                updatemoneybox
-                playse(SE_SHOP)
-                message(format("Thank you! Anything else?"))
-            case ALLOTMENT_BUY_NO_MONEY:
-                message(format("You're a bit short for those. Something else?"))
-            default:
-                message(format("You've got plenty of those already! Something else?"))
-        }
-        waitmessage
-        callnative(Allotment_PushSeedShop)
-        dynmultistack(14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    }
-    hidemoneybox
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(FarmShop_OpenSeeds)
+    waitstate
     return
 }
 
-// VAR_0x8004 = ALLOTMENT_SHOP_*. Like the seed shop, after the money box and a `message`
+// VAR_0x8004 = ALLOTMENT_SHOP_*
 script PinestampAllotments_EventScript_FurnitureShop {
-    waitmessage
-    callnative(Allotment_PushFurniture)
-    dynmultistack(12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    while (var(VAR_RESULT) != MULTI_B_PRESSED) {
-        callnative(Allotment_BuyFurniture)
-        switch (var(VAR_RESULT)) {
-            case ALLOTMENT_BUY_DONE:
-                updatemoneybox
-                playse(SE_SHOP)
-                message(format("It'll be in your catalogue at the cottage. Anything else?"))
-            case ALLOTMENT_BUY_NO_MONEY:
-                message(format("You're a bit short for that one. Something else?"))
-            default:
-                message(format("Your catalogue hasn't got a page left for one of those! Something else?"))
-        }
-        waitmessage
-        callnative(Allotment_PushFurniture)
-        dynmultistack(12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-    }
-    hidemoneybox
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(FarmShop_OpenFurniture)
+    waitstate
     return
 }
 
-// VAR_0x8004 = who's buying, and Allotment_CountGoodsToSell has found something for them. Goes on until the player stops
-// or they've had everything
+// VAR_0x8004 = who's buying, and Allotment_CountGoodsToSell has found something for them
 script PinestampAllotments_EventScript_SellGoods {
-    showmoneybox(0, 0)
-    while (var(VAR_RESULT) != 0) {
-        message(format("What are you selling?"))
-        waitmessage
-        callnative(Allotment_PushGoodsToSell)
-        dynmultistack(12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
-        if (var(VAR_RESULT) == MULTI_B_PRESSED) {
-            break
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(FarmShop_OpenSell)
+    waitstate
+    if (var(VAR_0x8004) != ALLOTMENT_BUYER_MERCHANT) {
+        callnative(Allotment_CheckOutsold)
+        if (var(VAR_RESULT) == TRUE) {
+            playfanfare(MUS_OBTAIN_ITEM)
+            message(format("The Pinestamp Co-op has outsold Grand Table!"))
+            waitfanfare
+            waitmessage
+            msgbox(format("Across the lane, a certain tycoon has stopped smiling."))
         }
-        copyvar(VAR_0x8005, VAR_RESULT)
-        if (var(VAR_0x8005) == ALLOTMENT_SELL_EVERYTHING) {
-            msgbox(format("The whole lot? Are you sure?"), MSGBOX_YESNO)
-        } else {
-            call(PinestampAllotments_EventScript_HowMany)
-        }
-        if (var(VAR_RESULT) != 0 && var(VAR_RESULT) != MULTI_B_PRESSED) {
-            callnative(Allotment_SellGoods)
-            updatemoneybox
-            playse(SE_SHOP)
-            msgbox(format("That's ¥{STR_VAR_2}. Thank you!"))
-            if (var(VAR_0x8004) != ALLOTMENT_BUYER_MERCHANT) {
-                callnative(Allotment_CheckOutsold)
-                if (var(VAR_RESULT) == TRUE) {
-                    closemessage
-                    playfanfare(MUS_OBTAIN_ITEM)
-                    message(format("The Pinestamp Co-op has outsold Grand Table!"))
-                    waitfanfare
-                    waitmessage
-                    msgbox(format("Across the lane, a certain tycoon has stopped smiling."))
-                }
-            }
-        }
-        callnative(Allotment_CountGoodsToSell)
     }
-    hidemoneybox
-    return
-}
-
-script(local) PinestampAllotments_EventScript_HowMany {
-    callnative(Allotment_GetMood)
-    switch (var(VAR_RESULT)) {
-        case ALLOTMENT_MOOD_WANTED:
-            message(format("Everybody's asking for {STR_VAR_2} today! I'll pay extra. How many?"))
-        case ALLOTMENT_MOOD_GLUT:
-            message(format("Every stall's full of {STR_VAR_2} today, so I can't pay much. How many?"))
-        case ALLOTMENT_MOOD_ENOUGH:
-            message(format("I've had a lot of {STR_VAR_2} today, so I can't pay as much now. How many?"))
-        default:
-            message(format("Ah, {STR_VAR_2}! How many?"))
-    }
-    waitmessage
-    callnative(Allotment_PushAmounts)
-    dynmultistack(16, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
     return
 }
 

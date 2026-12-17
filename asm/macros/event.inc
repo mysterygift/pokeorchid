@@ -2122,6 +2122,7 @@
 	MSGBOX_GETPOINTS = 9
 	MSGBOX_POKENAV = 10
 	MSGBOX_ROTOM = 13     @ Orchid: the Rotom Phone speaks (Rotom's cry, then a default message box)
+	MSGBOX_NO_FIRST = 14  @ Orchid: MSGBOX_YESNO with the cursor on NO, for anything that costs money
 
 	YES = 1
 	NO  = 0

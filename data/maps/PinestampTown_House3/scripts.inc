@@ -47,9 +47,9 @@ PinestampTown_House3_EventScript_Npc1_7:
 	compare VAR_RESULT, ALLOTMENT_TALK_FURNITURE
 	goto_if_eq PinestampTown_House3_EventScript_Npc1_13
 PinestampTown_House3_EventScript_Npc1_12:
-# 36 "data/maps/PinestampTown_House3/scripts.pory"
+# 35 "data/maps/PinestampTown_House3/scripts.pory"
 	msgbox PinestampTown_House3_EventScript_Npc1_Text_5
-# 37 "data/maps/PinestampTown_House3/scripts.pory"
+# 36 "data/maps/PinestampTown_House3/scripts.pory"
 	release
 	end
 
@@ -79,10 +79,8 @@ PinestampTown_House3_EventScript_Npc1_13:
 # 31 "data/maps/PinestampTown_House3/scripts.pory"
 	setvar VAR_0x8004, ALLOTMENT_SHOP_CARVER
 # 32 "data/maps/PinestampTown_House3/scripts.pory"
-	showmoneybox 0, 0
+	msgbox PinestampTown_House3_EventScript_Npc1_Text_4
 # 33 "data/maps/PinestampTown_House3/scripts.pory"
-	message PinestampTown_House3_EventScript_Npc1_Text_4
-# 34 "data/maps/PinestampTown_House3/scripts.pory"
 	call PinestampAllotments_EventScript_FurnitureShop
 	goto PinestampTown_House3_EventScript_Npc1_12
 
@@ -112,10 +110,10 @@ PinestampTown_House3_EventScript_Npc1_Text_3:
 	.string "instead.$"
 
 PinestampTown_House3_EventScript_Npc1_Text_4:
-# 33 "data/maps/PinestampTown_House3/scripts.pory"
+# 32 "data/maps/PinestampTown_House3/scripts.pory"
 	.string "It's all pine, and I made every bit of it.\n"
 	.string "What does the cottage need?$"
 
 PinestampTown_House3_EventScript_Npc1_Text_5:
-# 36 "data/maps/PinestampTown_House3/scripts.pory"
+# 35 "data/maps/PinestampTown_House3/scripts.pory"
 	.string "Watch out for splinters!$"

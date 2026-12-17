@@ -235,19 +235,13 @@ TEST("Allotment: buying seeds takes the money, and stops when there isn't enough
     struct Allotment *farm = StartFarm();
 
     SetMoney(&gSaveBlock1Ptr->money, 200);
-    gSpecialVar_Result = ALLOTMENT_GOOD_CARROTS;
-    Allotment_BuySeeds();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_BUY_DONE);
+    EXPECT_EQ(Allotment_BuySeeds(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_GREENGROCER, 1), ALLOTMENT_BUY_DONE);
     EXPECT_EQ(farm->seeds[ALLOTMENT_GOOD_CARROTS], 18);
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 80);
-    gSpecialVar_Result = ALLOTMENT_GOOD_CARROTS;
-    Allotment_BuySeeds();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_BUY_NO_MONEY);
+    EXPECT_EQ(Allotment_BuySeeds(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_GREENGROCER, 1), ALLOTMENT_BUY_NO_MONEY);
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 80);
     farm->seeds[ALLOTMENT_GOOD_CARROTS] = 94;
-    gSpecialVar_Result = ALLOTMENT_GOOD_CARROTS;
-    Allotment_BuySeeds();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_BUY_NO_ROOM);
+    EXPECT_EQ(Allotment_BuySeeds(ALLOTMENT_GOOD_CARROTS, ALLOTMENT_BUYER_GREENGROCER, 1), ALLOTMENT_BUY_NO_ROOM);
     EXPECT_EQ(farm->seeds[ALLOTMENT_GOOD_CARROTS], 94);
 }
 
@@ -386,7 +380,7 @@ TEST("Allotment: buyers only take their own goods, and the seed merchant takes a
 
 TEST("Allotment: selling everything comes to what the menu said")
 {
-    u32 buyer = 0, i, before, kinds;
+    u32 buyer = 0, i, before, kinds, said;
     struct Allotment *farm = StartFarm();
 
     for (i = 0; i < ALLOTMENT_BUYER_KITCHEN; i++) // which never offers to
@@ -399,11 +393,12 @@ TEST("Allotment: selling everything comes to what the menu said")
     for (kinds = 0, before = 0, i = 1; i < ALLOTMENT_GOOD_COUNT; i++)
         before += Allotment_GetSalePrice(i, buyer, farm->goods[i]);
     gSpecialVar_0x8004 = buyer;
-    gSpecialVar_0x8005 = ALLOTMENT_SELL_EVERYTHING;
     Allotment_CountGoodsToSell();
-    kinds = gSpecialVar_Result;
-    EXPECT(kinds != 0);
-    Allotment_SellGoods();
+    EXPECT(gSpecialVar_Result != 0);
+    said = Allotment_GetPriceOfEverything(buyer, &kinds);
+    EXPECT_EQ(kinds, gSpecialVar_Result);
+    Allotment_SellEverything(buyer);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), said);
     EXPECT(GetMoney(&gSaveBlock1Ptr->money) != 0);
     if (buyer == ALLOTMENT_BUYER_MERCHANT)
         EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), before);
@@ -1131,10 +1126,7 @@ TEST("Allotment: the seed merchant charges a good friend a fifth less, and the g
     farm = StartFarm();
     SetHearts(ALLOTMENT_RESIDENT_MERCHANT, hearts);
     SetMoney(&gSaveBlock1Ptr->money, 1000);
-    gSpecialVar_0x8004 = seller;
-    gSpecialVar_Result = ALLOTMENT_GOOD_WHEAT;
-    Allotment_BuySeeds();
-    EXPECT_EQ(gSpecialVar_Result, ALLOTMENT_BUY_DONE);
+    EXPECT_EQ(Allotment_BuySeeds(ALLOTMENT_GOOD_WHEAT, seller, 1), ALLOTMENT_BUY_DONE);
     EXPECT_EQ(farm->seeds[ALLOTMENT_GOOD_WHEAT], 18);
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 1000 - paid);
 }
@@ -1718,9 +1710,7 @@ TEST("Allotment: the greengrocer's partner pays a tenth less for seeds, and nobo
     farm = StartFarm();
     farm->stakes[stall] = ALLOTMENT_STAKE_PARTNER;
     SetMoney(&gSaveBlock1Ptr->money, 1000);
-    gSpecialVar_0x8004 = ALLOTMENT_BUYER_GREENGROCER;
-    gSpecialVar_Result = ALLOTMENT_GOOD_WHEAT;
-    Allotment_BuySeeds();
+    Allotment_BuySeeds(ALLOTMENT_GOOD_WHEAT, ALLOTMENT_BUYER_GREENGROCER, 1);
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 1000 - paid);
 }
 

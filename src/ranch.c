@@ -364,6 +364,16 @@ u32 Ranch_FillBin(void)
     return count;
 }
 
+u32 Ranch_GetFeedPrice(void)
+{
+    return FEED_PRICE;
+}
+
+u32 Ranch_GetFeedRoom(void)
+{
+    return FEED_LIMIT - min(RANCH->feed, FEED_LIMIT);
+}
+
 // Returns RANCH_BUY_*
 u32 Ranch_BuyFeed(u32 count)
 {
@@ -1963,29 +1973,6 @@ void Ranch_FillBinHere(void)
 {
     gSpecialVar_Result = Ranch_FillBin();
     ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, 2);
-}
-
-void Ranch_PushFeedAmounts(void)
-{
-    static const u8 sAmounts[] = {6, 12, 24};
-    u32 i, room = FEED_LIMIT - min(RANCH->feed, FEED_LIMIT);
-
-    for (i = 0; i < ARRAY_COUNT(sAmounts); i++)
-    {
-        if (sAmounts[i] > room)
-            break;
-        ConvertIntToDecimalStringN(gStringVar1, sAmounts[i], STR_CONV_MODE_LEFT_ALIGN, 2);
-        ConvertIntToDecimalStringN(gStringVar2, sAmounts[i] * FEED_PRICE, STR_CONV_MODE_LEFT_ALIGN, 4);
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} feed  ¥{STR_VAR_2}"));
-        PushMenuItem(gStringVar4, sAmounts[i]);
-    }
-    PushMenuItem(gText_Cancel2, MULTI_B_PRESSED);
-}
-
-// VAR_RESULT = how much. VAR_RESULT = RANCH_BUY_*
-void Ranch_BuyFeedHere(void)
-{
-    gSpecialVar_Result = Ranch_BuyFeed(gSpecialVar_Result);
 }
 
 // VAR_RESULT = whether Deng's just lent the player some, who'd no way of getting any

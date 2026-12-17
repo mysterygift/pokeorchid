@@ -611,7 +611,7 @@ static void Task_HandleMultichoiceInput(u8 taskId)
     }
 }
 
-bool8 ScriptMenu_YesNo(u8 left, u8 top)
+static bool32 OpenYesNo(u32 cursor)
 {
     if (FuncIsActiveTask(Task_HandleYesNoInput) == TRUE)
     {
@@ -620,10 +620,21 @@ bool8 ScriptMenu_YesNo(u8 left, u8 top)
     else
     {
         gSpecialVar_Result = 0xFF;
-        DisplayYesNoMenuDefaultYes();
+        DisplayYesNoMenuWithDefault(cursor);
         CreateTask(Task_HandleYesNoInput, 0x50);
         return TRUE;
     }
+}
+
+bool8 ScriptMenu_YesNo(u8 left, u8 top)
+{
+    return OpenYesNo(0);
+}
+
+// callnative, then waitstate (Std_MsgboxNoFirst)
+void ScriptMenu_YesNoNoFirst(void)
+{
+    OpenYesNo(1);
 }
 
 static void Task_HandleYesNoInput(u8 taskId)

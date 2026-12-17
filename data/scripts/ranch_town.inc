@@ -522,7 +522,7 @@ RanchTown_EventScript_TakeMon_4:
 # 304 "data/scripts/ranch_town.pory"
 	special GetDaycareCostAndPrepareString
 # 305 "data/scripts/ranch_town.pory"
-	msgbox RanchTown_EventScript_TakeMon_Text_1, MSGBOX_YESNO
+	msgbox RanchTown_EventScript_TakeMon_Text_1, MSGBOX_NO_FIRST
 # 306 "data/scripts/ranch_town.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq RanchTown_EventScript_TakeMon_8
@@ -600,32 +600,32 @@ RanchTown_EventScript_CargoDesk::
 # 340 "data/scripts/ranch_town.pory"
 	lockall
 # 341 "data/scripts/ranch_town.pory"
-	call RanchTown_EventScript_Cargo
+	setvar VAR_LAST_TALKED, LOCALID_CHANGU_CARGO_AGENT
 # 342 "data/scripts/ranch_town.pory"
+	call RanchTown_EventScript_Cargo
+# 343 "data/scripts/ranch_town.pory"
 	releaseall
 	end
 
 
 RanchTown_EventScript_Cargo:
-# 347 "data/scripts/ranch_town.pory"
-	callnative RanchTown_GetCargoHere
 # 348 "data/scripts/ranch_town.pory"
-	switch VAR_RESULT
+	callnative RanchTown_GetCargoHere
 # 349 "data/scripts/ranch_town.pory"
+	switch VAR_RESULT
+# 350 "data/scripts/ranch_town.pory"
 	case RANCH_CARGO_CLOSED, RanchTown_EventScript_Cargo_3
-# 351 "data/scripts/ranch_town.pory"
+# 352 "data/scripts/ranch_town.pory"
 	case RANCH_CARGO_FULL, RanchTown_EventScript_Cargo_4
-# 354 "data/scripts/ranch_town.pory"
-	setvar VAR_0x8004, ALLOTMENT_BUYER_CARGO
 # 355 "data/scripts/ranch_town.pory"
-	callnative Allotment_CountGoodsToSell
+	setvar VAR_0x8004, ALLOTMENT_BUYER_CARGO
 # 356 "data/scripts/ranch_town.pory"
+	callnative Allotment_CountGoodsToSell
+# 357 "data/scripts/ranch_town.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq RanchTown_EventScript_Cargo_6
-# 359 "data/scripts/ranch_town.pory"
-	message RanchTown_EventScript_Cargo_Text_3
 # 360 "data/scripts/ranch_town.pory"
-	waitmessage
+	msgbox RanchTown_EventScript_Cargo_Text_3
 # 361 "data/scripts/ranch_town.pory"
 	call PinestampAllotments_EventScript_SellGoods
 # 362 "data/scripts/ranch_town.pory"
@@ -634,17 +634,17 @@ RanchTown_EventScript_Cargo_1:
 	return
 
 RanchTown_EventScript_Cargo_3:
-# 350 "data/scripts/ranch_town.pory"
+# 351 "data/scripts/ranch_town.pory"
 	msgbox RanchTown_EventScript_Cargo_Text_0
 	goto RanchTown_EventScript_Cargo_1
 
 RanchTown_EventScript_Cargo_4:
-# 352 "data/scripts/ranch_town.pory"
+# 353 "data/scripts/ranch_town.pory"
 	msgbox RanchTown_EventScript_Cargo_Text_1
 	goto RanchTown_EventScript_Cargo_1
 
 RanchTown_EventScript_Cargo_6:
-# 357 "data/scripts/ranch_town.pory"
+# 358 "data/scripts/ranch_town.pory"
 	msgbox RanchTown_EventScript_Cargo_Text_2
 	goto RanchTown_EventScript_Cargo_1
 
@@ -946,19 +946,19 @@ RanchTown_EventScript_TakeMon_Text_4:
 	.string "Bye-bye! Come and see me again!$"
 
 RanchTown_EventScript_Cargo_Text_0:
-# 350 "data/scripts/ranch_town.pory"
+# 351 "data/scripts/ranch_town.pory"
 	.string "Freight only, I'm afraid. If you ever\n"
 	.string "have forty crates of something, I'm the\l"
 	.string "one to see.$"
 
 RanchTown_EventScript_Cargo_Text_1:
-# 352 "data/scripts/ranch_town.pory"
+# 353 "data/scripts/ranch_town.pory"
 	.string "That's the plane full! There's another\n"
 	.string "after the next market day in Pinestamp.\l"
 	.string "Bring me something then.$"
 
 RanchTown_EventScript_Cargo_Text_2:
-# 357 "data/scripts/ranch_town.pory"
+# 358 "data/scripts/ranch_town.pory"
 	.string "Pinestamp's grower? There are people\n"
 	.string "overseas who'd pay a quarter more than\l"
 	.string "your market does.\p"
@@ -968,7 +968,7 @@ RanchTown_EventScript_Cargo_Text_2:
 	.string "something in your store!$"
 
 RanchTown_EventScript_Cargo_Text_3:
-# 359 "data/scripts/ranch_town.pory"
+# 360 "data/scripts/ranch_town.pory"
 	.string "Pinestamp's grower! We pay a quarter\n"
 	.string "over the market, and there's still room\l"
 	.string "for {STR_VAR_1}. What have you got?$"
