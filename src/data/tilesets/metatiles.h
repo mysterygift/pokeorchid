@@ -661,6 +661,10 @@ const u16 gMetatileAttributes_ColdCount[] = INCBIN_U16("data/tilesets/secondary/
 const u16 gMetatiles_BoulderFloors[] = INCBIN_U16("data/tilesets/secondary/boulder_floors/metatiles.bin");
 const u16 gMetatileAttributes_BoulderFloors[] = INCBIN_U16("data/tilesets/secondary/boulder_floors/metatile_attributes.bin");
 
+// Sevii: Lucy's Gym on Six Island: the Battle Pike's tiles in other colours (dev_scripts/sevii/silk_curtains.py)
+const u16 gMetatiles_SilkCurtains[] = INCBIN_U16("data/tilesets/secondary/silk_curtains/metatiles.bin");
+const u16 gMetatileAttributes_SilkCurtains[] = INCBIN_U16("data/tilesets/secondary/silk_curtains/metatile_attributes.bin");
+
 // Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
 const u16 gMetatiles_Vault[] = INCBIN_U16("data/tilesets/secondary/vault/metatiles.bin");
 const u16 gMetatileAttributes_Vault[] = INCBIN_U16("data/tilesets/secondary/vault/metatile_attributes.bin");

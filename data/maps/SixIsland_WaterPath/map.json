@@ -23,6 +23,11 @@
       "map": "MAP_SIX_ISLAND_RUIN_VALLEY",
       "offset": 80,
       "direction": "left"
+    },
+    {
+      "map": "MAP_SIX_ISLAND_GREEN_PATH",
+      "offset": 0,
+      "direction": "left"
     }
   ],
   "object_events": [

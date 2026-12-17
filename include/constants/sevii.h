@@ -51,6 +51,17 @@
 #define SEVII_FLAGS_FOUR            (SEVII_FLAGS_START + 0x58) // S3: Four Island, 24
 #define SEVII_FLAGS_FIVE            (SEVII_FLAGS_START + 0x70) // S4: Five Island, 40
 #define SEVII_FLAGS_SIX             (SEVII_FLAGS_START + 0x98) // S5: Six Island, 32
+#define FLAG_SEVII_LUCY_HIDES_WEST  (SEVII_FLAGS_SIX + 0x00) // hide and seek in Pattern Bush: which of three places she picked (neither: the top)
+#define FLAG_SEVII_LUCY_HIDES_EAST  (SEVII_FLAGS_SIX + 0x01)
+#define FLAG_SEVII_PATTERN_NIGHT    (SEVII_FLAGS_SIX + 0x02) // it's dark in Pattern Bush, whatever the clock says
+#define FLAG_SEVII_DOTTED_WATCH     (SEVII_FLAGS_SIX + 0x03) // the scene at the Dotted Hole
+#define FLAG_SEVII_LUCY_WALKS_HOME  (SEVII_FLAGS_SIX + 0x04) // and the one outside her Gym, after it
+#define FLAG_ITEM_SEVII_GREEN_PATH_ULTRA_BALL (SEVII_FLAGS_SIX + 0x05)
+#define FLAG_ITEM_SEVII_OUTCAST_ISLAND_PP_UP (SEVII_FLAGS_SIX + 0x06)
+#define FLAG_ITEM_SEVII_OUTCAST_ISLAND_STAR_PIECE (SEVII_FLAGS_SIX + 0x07)
+#define FLAG_ITEM_SEVII_OUTCAST_ISLAND_NET_BALL (SEVII_FLAGS_SIX + 0x0A)
+#define FLAG_ITEM_SEVII_PATTERN_BUSH_SILVER_POWDER (SEVII_FLAGS_SIX + 0x08)
+#define FLAG_ITEM_SEVII_ALTERING_CAVE_ABILITY_CAPSULE (SEVII_FLAGS_SIX + 0x09)
 #define SEVII_FLAGS_SEVEN           (SEVII_FLAGS_START + 0xB8) // S6: Seven Island, 32
 #define FLAG_SEVII_BOULDER1_FELL    (SEVII_FLAGS_SEVEN + 0x00) // Crag's Gym: the two boulders upstairs, gone down a hole
 #define FLAG_SEVII_BOULDER2_FELL    (SEVII_FLAGS_SEVEN + 0x01)
@@ -100,6 +111,9 @@
 #define SEVII_FIVE_ASKED            1 // the spirits have left the pillar, and Morty's followed them into Lost Cave
 #define SEVII_FIVE_CAVE             2 // Morty's been found in the last chamber, and the spirits have gone under the resort
 #define SEVII_FIVE_GYM_OPEN         3 // the counter in the cellar's off, and he's home
+#define SEVII_SIX_HIDING            1 // Lucy's lost the quiet game, and she's hiding in Pattern Bush
+#define SEVII_SIX_LIGHTS            2 // found. She wants to count the lights there, after dark
+#define SEVII_SIX_GYM_OPEN          3 // beaten at that as well, and the two of them have seen the Dotted Hole opened with a key
 #define SEVII_SEVEN_QUARRY          1 // Grand Table is cutting Sevault Canyon, and Crag's in the way
 #define SEVII_SEVEN_GYM_OPEN        2 // they've gone, and Crag's home
 #define SEVII_SEVEN_KEY             3 // the Badge is won: Crag's at Tanoby Key
@@ -110,6 +124,14 @@
 #define VAR_SEVII_GYM_PUZZLES       (SEVII_VARS_START + 0x10)
 #define VAR_SEVII_GYM_PUZZLE_STOVES (VAR_SEVII_GYM_PUZZLES + 3) // the Cold Count: the stoves that burn the player's coal
 #define VAR_SEVII_GYM_PUZZLE_LANTERNS (VAR_SEVII_GYM_PUZZLES + 4) // the Vault: lanterns lit, and wisps that are in them
+#define VAR_SEVII_GYM_PUZZLE_SILK   (VAR_SEVII_GYM_PUZZLES + 5) // the Silk Curtains: how far in, and what's behind each curtain
+
+#define SILK_CURTAIN_BATTLE         0
+#define SILK_CURTAIN_PAIR           1
+#define SILK_CURTAIN_POWDER         2
+#define SILK_CURTAIN_REST           3
+#define SILK_CURTAIN_NOTHING        4
+#define SILK_CURTAIN_KINDS          5
 
 #define SEVII_STORY_NONE            0
 #define SEVII_STORY_SIGNED          1 // Celio's League has a challenger

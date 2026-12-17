@@ -1,0 +1,246 @@
+// Pattern Bush, between the two halves of the Green Path (S5, docs/orchid/sevii.md). Lucy's second and third games are here: hide-and-seek by day, and
+// counting the lights by night. The night is FLAG_SEVII_PATTERN_NIGHT, so it works at any hour. Walking out onto the Green Path ends it.
+mapscripts SixIsland_PatternBush_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_11) // Lucy
+        setflag(FLAG_TEMP_13) // six lights
+        setflag(FLAG_TEMP_14) // and the one behind her
+        if (flag(FLAG_SEVII_PATTERN_NIGHT)) {
+            callnative(SeviiSix_MakeNight)
+            setflag(FLAG_TEMP_12)
+            clearflag(FLAG_TEMP_11)
+            clearflag(FLAG_TEMP_13)
+            clearflag(FLAG_TEMP_14)
+            setobjectxyperm(LOCALID_PATTERN_BUSH_LUCY, 5, 22)
+            setobjectmovementtype(LOCALID_PATTERN_BUSH_LUCY, MOVEMENT_TYPE_FACE_LEFT)
+            setvar(VAR_TEMP_1, 1)
+        } else {
+            gettimeofday
+            if (var(VAR_0x8000) == TIME_NIGHT) {
+                clearflag(FLAG_TEMP_13)
+            }
+            if (var(VAR_SEVII_SIX) == SEVII_SIX_HIDING || var(VAR_SEVII_SIX) == SEVII_SIX_LIGHTS) {
+                clearflag(FLAG_TEMP_11)
+                if (flag(FLAG_SEVII_LUCY_HIDES_WEST)) {
+                    setobjectxyperm(LOCALID_PATTERN_BUSH_LUCY, 11, 22)
+                } elif (flag(FLAG_SEVII_LUCY_HIDES_EAST)) {
+                    setobjectxyperm(LOCALID_PATTERN_BUSH_LUCY, 45, 9)
+                }
+            }
+        }
+    }
+    MAP_SCRIPT_ON_RESUME {
+        if (flag(FLAG_SEVII_PATTERN_NIGHT)) {
+            callnative(SeviiSix_MakeNight)
+        }
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_1, 1: SixIsland_PatternBush_EventScript_FaceLucy
+    ]
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: SixIsland_PatternBush_EventScript_NightFalls
+    ]
+}
+
+script SixIsland_PatternBush_EventScript_FaceLucy {
+    turnobject(LOCALID_PLAYER, DIR_EAST)
+    end
+}
+
+script SixIsland_PatternBush_EventScript_NightFalls {
+    lockall
+    setvar(VAR_TEMP_1, 2)
+    delay(40)
+    msgbox(format("Dark now. Good.\pThere are lights in here. Volbeat. Illumise. I count them, most nights.\pSo. Count them on your way across. I'll be at the other gate, on the east side. Tell me how many. If it's more than I've got, you win.\pThey don't bite. Mostly."))
+    closemessage
+    applymovement(LOCALID_PATTERN_BUSH_LUCY, moves(walk_fast_right * 12))
+    waitmovement(0)
+    removeobject(LOCALID_PATTERN_BUSH_LUCY)
+    setobjectxyperm(LOCALID_PATTERN_BUSH_LUCY, 55, 22)
+    setobjectmovementtype(LOCALID_PATTERN_BUSH_LUCY, MOVEMENT_TYPE_FACE_UP)
+    clearflag(FLAG_TEMP_11)
+    releaseall
+    end
+}
+
+script SixIsland_PatternBush_EventScript_Lucy {
+    lockall
+    if (flag(FLAG_SEVII_PATTERN_NIGHT)) {
+        goto(SixIsland_PatternBush_EventScript_HowMany)
+    }
+    if (var(VAR_SEVII_SIX) == SEVII_SIX_HIDING) {
+        applymovement(LOCALID_PATTERN_BUSH_LUCY, moves(emote_exclamation_mark, delay_16 * 3))
+        waitmovement(0)
+        applymovement(LOCALID_PATTERN_BUSH_LUCY, Common_Movement_FacePlayer)
+        waitmovement(0)
+        msgbox(format("…\pFound.\pI wasn't even breathing.\pThat's two. One more. It needs the dark."))
+        setvar(VAR_SEVII_SIX, SEVII_SIX_LIGHTS)
+    } else {
+        applymovement(LOCALID_PATTERN_BUSH_LUCY, Common_Movement_FacePlayer)
+        waitmovement(0)
+    }
+    msgbox(format("The last game's after dark. Wait here with me until it is? I brought a flask."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("…\pI'll wait. I'm good at that as well."))
+        closemessage
+        releaseall
+        end
+    }
+    msgbox(format("Good. You don't have to talk."))
+    closemessage
+    setflag(FLAG_SEVII_PATTERN_NIGHT)
+    warp(MAP_SIX_ISLAND_PATTERN_BUSH, 4, 22)
+    waitstate
+    releaseall
+    end
+}
+
+script SixIsland_PatternBush_EventScript_HowMany {
+    message(format("Well? How many lights?"))
+    waitmessage
+    dynmultichoice(0, 0, TRUE, 6, 0, DYN_MULTICHOICE_CB_NONE, "Five", "Six", "Seven", "Eight", "Still counting")
+    closemessage
+    switch (var(VAR_RESULT)) {
+        case 0:
+            msgbox(format("Five? I've got six.\pThere's one you walked past. Go and look again. I'm not going anywhere."))
+        case 1:
+            msgbox(format("Six. So have I. It's always six.\p…\pThat's a draw. I don't want a draw. Have another look. Look everywhere."))
+        case 2:
+            goto(SixIsland_PatternBush_EventScript_Seven)
+        case 3:
+            msgbox(format("Eight? Show me eight.\p…\pYou counted one twice. They move about a bit. Try again."))
+        default:
+            msgbox(format("Take your time. I've plenty."))
+    }
+    closemessage
+    releaseall
+    end
+}
+
+script SixIsland_PatternBush_EventScript_Seven {
+    msgbox(format("Seven? No. It's six. It's been six every night for a month.\pWhere's the seventh?"))
+    closemessage
+    applymovement(LOCALID_PATTERN_BUSH_LUCY, moves(face_left, delay_16, face_right, delay_16, face_down, delay_16, emote_exclamation_mark, delay_16 * 3))
+    waitmovement(0)
+    msgbox(format("…\pIt's behind me.\pIt's been behind me every night, hasn't it?"))
+    closemessage
+    applymovement(LOCALID_PATTERN_BUSH_LUCY, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("Seven. You win. That's three.\p…\pWait. If that one's the seventh, then there's an eighth. I've always left it out. It's too far off, and it's too slow.\pDown there, in Ruin Valley. By the Dotted Hole. See it?\pThat isn't a Volbeat. Come on. Quietly."))
+    closemessage
+    clearflag(FLAG_SEVII_PATTERN_NIGHT)
+    setflag(FLAG_SEVII_DOTTED_WATCH)
+    warp(MAP_SIX_ISLAND_RUIN_VALLEY, 21, 28)
+    waitstate
+    releaseall
+    end
+}
+
+script SixIsland_PatternBush_EventScript_Glow {
+    msgbox(format("Something small and bright is dancing on the spot. It's a Volbeat, or an Illumise. It glows too much to tell."), MSGBOX_SIGN)
+}
+
+// Where Lucy's hiding, if anybody has seen her go by
+script SixIsland_PatternBush_EventScript_SeenLucy {
+    if (var(VAR_SEVII_SIX) == SEVII_SIX_HIDING) {
+        if (flag(FLAG_SEVII_LUCY_HIDES_WEST)) {
+            msgbox(format("Have I seen a tall person with long hair? She went that way, down into the south-west corner. She said “Shh” before I'd even opened my mouth."), MSGBOX_AUTOCLOSE)
+        } elif (flag(FLAG_SEVII_LUCY_HIDES_EAST)) {
+            msgbox(format("Have I seen a tall person with long hair? She's over in the north-east. She said “Shh” before I'd even opened my mouth."), MSGBOX_AUTOCLOSE)
+        } else {
+            msgbox(format("Have I seen a tall person with long hair? She's right up at the north end, in the middle. She said “Shh” before I'd even opened my mouth."), MSGBOX_AUTOCLOSE)
+        }
+        end
+    }
+    return
+}
+
+script SixIsland_PatternBush_EventScript_Merle {
+    trainerbattle_single(TRAINER_MERLE, SixIsland_PatternBush_Text_MerleIntro, SixIsland_PatternBush_Text_MerleDefeat)
+    call(SixIsland_PatternBush_EventScript_SeenLucy)
+    msgbox(format("Have you noticed the bare patches in the grass? They make shapes! I've seen them from a balloon. Well, from a tree."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_PatternBush_Text_MerleIntro {
+    format("Pattern Bush is the best place for bugs in all of Sevii! Want to see why?")
+}
+
+text SixIsland_PatternBush_Text_MerleDefeat {
+    format("They flew off without me!")
+}
+
+script SixIsland_PatternBush_EventScript_Wilf {
+    trainerbattle_single(TRAINER_WILF, SixIsland_PatternBush_Text_WilfIntro, SixIsland_PatternBush_Text_WilfDefeat)
+    call(SixIsland_PatternBush_EventScript_SeenLucy)
+    msgbox(format("My mum says I've to be home before the lights come out. The lights are the whole point!"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_PatternBush_Text_WilfIntro {
+    format("Shh! You'll frighten my Kricketune. No, hang on. You'll frighten it with a battle! Come on!")
+}
+
+text SixIsland_PatternBush_Text_WilfDefeat {
+    format("Now everything's frightened.")
+}
+
+script SixIsland_PatternBush_EventScript_Tansy {
+    trainerbattle_single(TRAINER_TANSY, SixIsland_PatternBush_Text_TansyIntro, SixIsland_PatternBush_Text_TansyDefeat)
+    call(SixIsland_PatternBush_EventScript_SeenLucy)
+    msgbox(format("I came for a picnic, and the ants came too. It's only polite to lay them a place."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_PatternBush_Text_TansyIntro {
+    format("You're just in time! I've laid the rug, I've cut the cake, and I've nobody to battle.")
+}
+
+text SixIsland_PatternBush_Text_TansyDefeat {
+    format("That takes the cake.")
+}
+
+script SixIsland_PatternBush_EventScript_Osbert {
+    trainerbattle_single(TRAINER_OSBERT, SixIsland_PatternBush_Text_OsbertIntro, SixIsland_PatternBush_Text_OsbertDefeat)
+    call(SixIsland_PatternBush_EventScript_SeenLucy)
+    msgbox(format("Heracross or Pinsir? People fall out over it. I say, carry both, and eat your lunch in peace."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_PatternBush_Text_OsbertIntro {
+    format("I've measured four hundred and twelve horns in this bush. Yours would be a first, but have you got a moment?")
+}
+
+text SixIsland_PatternBush_Text_OsbertDefeat {
+    format("You've taken the measure of me.")
+}
+
+script SixIsland_PatternBush_EventScript_Dewey {
+    trainerbattle_single(TRAINER_DEWEY, SixIsland_PatternBush_Text_DeweyIntro, SixIsland_PatternBush_Text_DeweyDefeat)
+    call(SixIsland_PatternBush_EventScript_SeenLucy)
+    msgbox(format("I pitched my tent on a Sudowoodo. Neither of us said anything until morning. We're best friends now."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_PatternBush_Text_DeweyIntro {
+    format("Mind the guy ropes! Too late? Never mind. Battle?")
+}
+
+text SixIsland_PatternBush_Text_DeweyDefeat {
+    format("Folded like a tent.")
+}
+
+script SixIsland_PatternBush_EventScript_Corin {
+    trainerbattle_single(TRAINER_CORIN, SixIsland_PatternBush_Text_CorinIntro, SixIsland_PatternBush_Text_CorinDefeat)
+    call(SixIsland_PatternBush_EventScript_SeenLucy)
+    msgbox(format("At night you can see a light from here, down in Ruin Valley. It goes in and out. I thought it was a thought of mine."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_PatternBush_Text_CorinIntro {
+    format("Every bug in here is thinking the same thing. It's “leaf”. It's very restful. Do you mind if I think at you for a bit?")
+}
+
+text SixIsland_PatternBush_Text_CorinDefeat {
+    format("Leaf.")
+}

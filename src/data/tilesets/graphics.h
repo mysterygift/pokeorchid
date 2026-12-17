@@ -5029,6 +5029,29 @@ const u16 gTilesetPalettes_BoulderFloors[][16] =
     INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/15.pal", ".gbapal"),
 };
 
+// Sevii: Lucy's Gym on Six Island: the Battle Pike's tiles in other colours (dev_scripts/sevii/silk_curtains.py)
+const u32 gTilesetTiles_SilkCurtains[] = INCGFX_U32("data/tilesets/secondary/silk_curtains/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SilkCurtains[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/silk_curtains/palettes/15.pal", ".gbapal"),
+};
+
 // Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
 const u32 gTilesetTiles_Vault[] = INCGFX_U32("data/tilesets/secondary/vault/tiles.png", ".4bpp.fastSmol");
 

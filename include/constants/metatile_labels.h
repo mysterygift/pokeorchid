@@ -1292,6 +1292,7 @@
 #define METATILE_SeviiIslands_Cottage_OldThatch_27A     0x375
 #define METATILE_SeviiIslands_Cottage_OldThatch_27C     0x376
 #define METATILE_SeviiIslands_DottedDoor_Open           0x3D7
+#define METATILE_SeviiIslands_DottedDoor_Shut           0x3C0
 #define METATILE_SeviiIslands_MarketStall_0_0           0x378
 #define METATILE_SeviiIslands_MarketStall_0_1           0x37B
 #define METATILE_SeviiIslands_MarketStall_0_2           0x37E

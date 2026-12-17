@@ -642,40 +642,40 @@
 #define TRAINER_JOSE                        617  // FREE (Sevii)
 #define TRAINER_DOUG                        618  // FREE (Sevii)
 #define TRAINER_GREG                        619  // FREE (Sevii)
-#define TRAINER_KENT                        620  // FREE (Sevii)
+#define TRAINER_OSWIN                       620  // Sevii: the Green Path (was TRAINER_KENT)
 #define TRAINER_JAMES_1                     621
 #define TRAINER_JAMES_2                     622
 #define TRAINER_JAMES_3                     623
 #define TRAINER_JAMES_4                     624
 #define TRAINER_JAMES_5                     625
-#define TRAINER_BRICE                       626  // FREE (Sevii)
+#define TRAINER_NERYS                       626  // Sevii: Outcast Island (was TRAINER_BRICE)
 #define TRAINER_TRENT_1                     627
-#define TRAINER_LENNY                       628  // FREE (Sevii)
-#define TRAINER_LUCAS_1                     629  // FREE (Sevii)
-#define TRAINER_ALAN                        630  // FREE (Sevii)
-#define TRAINER_CLARK                       631  // FREE (Sevii)
-#define TRAINER_ERIC                        632  // FREE (Sevii)
-#define TRAINER_LUCAS_2                     633  // FREE (Sevii)
-#define TRAINER_MIKE_1                      634  // FREE (Sevii)
-#define TRAINER_MIKE_2                      635  // FREE (Sevii)
+#define TRAINER_CASPIAN                     628  // Sevii: Outcast Island (was TRAINER_LENNY)
+#define TRAINER_SELWYN                      629  // Sevii: Outcast Island (was TRAINER_LUCAS_1)
+#define TRAINER_CORIN                       630  // Sevii: Pattern Bush (was TRAINER_ALAN)
+#define TRAINER_DEWEY                       631  // Sevii: Pattern Bush (was TRAINER_CLARK)
+#define TRAINER_OSBERT                      632  // Sevii: Pattern Bush (was TRAINER_ERIC)
+#define TRAINER_TANSY                       633  // Sevii: Pattern Bush (was TRAINER_LUCAS_2)
+#define TRAINER_WILF                        634  // Sevii: Pattern Bush (was TRAINER_MIKE_1)
+#define TRAINER_MERLE                       635  // Sevii: Pattern Bush (was TRAINER_MIKE_2)
 #define TRAINER_TRENT_2                     636
 #define TRAINER_TRENT_3                     637
 #define TRAINER_TRENT_4                     638
 #define TRAINER_TRENT_5                     639
-#define TRAINER_DEZ_AND_LUKE                640  // FREE (Sevii)
+#define TRAINER_UNA_AND_KIT                 640  // Sevii: Six Island Gym (was TRAINER_DEZ_AND_LUKE)
 #define TRAINER_LEA_AND_JED                 641
 #define TRAINER_KIRA_AND_DAN_1              642
 #define TRAINER_KIRA_AND_DAN_2              643
 #define TRAINER_KIRA_AND_DAN_3              644
 #define TRAINER_KIRA_AND_DAN_4              645
 #define TRAINER_KIRA_AND_DAN_5              646
-#define TRAINER_JOHANNA                     647  // FREE (Sevii)
+#define TRAINER_THADDEUS                    647  // Sevii: Six Island Gym (was TRAINER_JOHANNA)
 #define TRAINER_JUN_HAO                     648
 #define TRAINER_VIVIAN                      649
 #define TRAINER_DANIELLE                    650
-#define TRAINER_HIDEO                       651  // FREE (Sevii)
-#define TRAINER_KEIGO                       652  // FREE (Sevii)
-#define TRAINER_RILEY                       653  // FREE (Sevii)
+#define TRAINER_CICELY                      651  // Sevii: Six Island Gym (was TRAINER_HIDEO)
+#define TRAINER_HOLLIS                      652  // Sevii: Six Island Gym (was TRAINER_KEIGO)
+#define TRAINER_LEADER_LUCY                 653  // Sevii: Six Island Gym (was TRAINER_RILEY)
 #define TRAINER_FLINT                       654
 #define TRAINER_ASHLEY                      655
 #define TRAINER_WHITLOCK                    656  // Sevii: Sevault Canyon (was TRAINER_WALLY_MAUVILLE)

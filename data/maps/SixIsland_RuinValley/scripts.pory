@@ -9,14 +9,91 @@ mapscripts SixIsland_RuinValley_MapScripts {
             setobjectxyperm(LOCALID_RUIN_VALLEY_SCIENTIST, 26, 25)
             setobjectmovementtype(LOCALID_RUIN_VALLEY_SCIENTIST, MOVEMENT_TYPE_FACE_LEFT)
         }
+        setflag(FLAG_TEMP_12)
+        setflag(FLAG_TEMP_13)
+        setflag(FLAG_TEMP_14)
+        if (flag(FLAG_SEVII_DOTTED_WATCH)) {
+            callnative(SeviiSix_MakeNight)
+            setflag(FLAG_TEMP_11)
+            clearflag(FLAG_TEMP_12)
+            setvar(VAR_TEMP_1, 1)
+        }
     }
+    MAP_SCRIPT_ON_RESUME {
+        if (flag(FLAG_SEVII_DOTTED_WATCH)) {
+            callnative(SeviiSix_MakeNight)
+        }
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: SixIsland_RuinValley_EventScript_Watch
+    ]
+}
+
+// Lucy's third game ends here, at night, behind the rocks (S5): somebody has a key to the Dotted Hole. Nobody finds out who until the laboratory
+script SixIsland_RuinValley_EventScript_Watch {
+    lockall
+    setvar(VAR_TEMP_1, 2)
+    turnobject(LOCALID_PLAYER, DIR_EAST)
+    delay(40)
+    msgbox(format("Down. Behind the rocks. Watch the door."))
+    closemessage
+    delay(60)
+    playse(SE_DOOR)
+    setmetatile(24, 24, METATILE_SeviiIslands_DottedDoor_Open, TRUE)
+    special(DrawWholeMapView)
+    delay(30)
+    clearflag(FLAG_TEMP_13)
+    addobject(LOCALID_RUIN_VALLEY_COAT)
+    applymovement(LOCALID_RUIN_VALLEY_COAT, moves(walk_down * 2, delay_16, face_up))
+    waitmovement(0)
+    clearflag(FLAG_TEMP_14)
+    setobjectxyperm(LOCALID_RUIN_VALLEY_KEY, 24, 24)
+    addobject(LOCALID_RUIN_VALLEY_KEY)
+    applymovement(LOCALID_RUIN_VALLEY_KEY, moves(walk_down, delay_16, walk_in_place_up))
+    waitmovement(0)
+    playse(SE_DOOR)
+    setmetatile(24, 24, METATILE_SeviiIslands_DottedDoor_Shut, TRUE)
+    special(DrawWholeMapView)
+    waitse
+    delay(20)
+    playse(SE_UNLOCK)
+    waitse
+    msgbox(format("“That's the last of it for tonight. Is it locked?”"))
+    closemessage
+    applymovement(LOCALID_RUIN_VALLEY_KEY, moves(face_down))
+    waitmovement(0)
+    msgbox(format("“It's locked. I don't know why we bother. Nobody has ever so much as tried the handle.”"))
+    msgbox(format("“It hasn't got a handle.”"))
+    msgbox(format("“Well. That'll be why.”"))
+    msgbox(format("“Same time tomorrow. And keep that key out of sight.”"))
+    closemessage
+    applymovement(LOCALID_RUIN_VALLEY_COAT, moves(walk_down * 8))
+    applymovement(LOCALID_RUIN_VALLEY_KEY, moves(delay_16, walk_down * 8))
+    waitmovement(LOCALID_RUIN_VALLEY_KEY)
+    removeobject(LOCALID_RUIN_VALLEY_COAT)
+    removeobject(LOCALID_RUIN_VALLEY_KEY)
+    delay(40)
+    applymovement(LOCALID_RUIN_VALLEY_LUCY, moves(emote_exclamation_mark, delay_16 * 3))
+    waitmovement(0)
+    msgbox(format("…\pThat door's been sealed for a thousand years. Everybody says so.\pThey had a key.\pI've watched that light for a month. I thought it was a bug that was bad at being a bug.\pLet's go. Before they count us."))
+    closemessage
+    clearflag(FLAG_SEVII_DOTTED_WATCH)
+    setflag(FLAG_SEVII_LUCY_WALKS_HOME)
+    warp(MAP_SIX_ISLAND, 20, 19)
+    waitstate
+    releaseall
+    end
 }
 
 script SixIsland_RuinValley_EventScript_Scientist {
     if (flag(FLAG_SEVII_DOTTED_HOLE_OPEN)) {
         msgbox(format("The dotted door finally opened! I only hope what's down there is friendly."), MSGBOX_NPC)
     } else {
-        msgbox(format("That dotted door is a puzzle from ancient times. I've studied it for years with no luck."), MSGBOX_NPC)
+        if (var(VAR_SEVII_SIX) >= SEVII_SIX_GYM_OPEN) {
+            msgbox(format("A key? To that door? Ha! It hasn't got a keyhole. I'd have noticed.\p…\pHow odd. There's fresh oil on the hinges. I didn't know it had hinges."), MSGBOX_NPC)
+        } else {
+            msgbox(format("That dotted door is a puzzle from ancient times. I've studied it for years with no luck."), MSGBOX_NPC)
+        }
     }
 }
 
@@ -38,11 +115,11 @@ text SixIsland_RuinValley_Text_StanlyPost {
 }
 
 script SixIsland_RuinValley_EventScript_Foster {
-    msgbox(format("The ground here rumbles sometimes. Mt. Ember isn't fully asleep."), MSGBOX_NPC)
+    msgbox(format("I come for the stones. My wife comes for the quiet. We meet in the middle for lunch."), MSGBOX_NPC)
 }
 
 script SixIsland_RuinValley_EventScript_Larry {
-    msgbox(format("I've climbed every hill in the Sevii Islands. Some twice!"), MSGBOX_NPC)
+    msgbox(format("There are fresh boot prints all round the ruin of a morning. I keep early hours, and I've never once seen the boots."), MSGBOX_NPC)
 }
 
 script SixIsland_RuinValley_EventScript_Daryl {

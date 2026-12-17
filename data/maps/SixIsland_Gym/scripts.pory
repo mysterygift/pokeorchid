@@ -1,0 +1,137 @@
+// Six Island Gym: Lucy's Silk Curtains (S5, docs/orchid/sevii.md). Three sets of three curtains, and something different behind each. The first set is
+// here, and the other two are in SixIsland_Gym_Hall. What's behind a curtain plays out in SixIsland_Gym_BehindCurtain, and Lucy's in SixIsland_Gym_Stage.
+// Coming in here from anywhere puts up a fresh set. Rules: src/sevii_gyms.c. Tiles and rooms: dev_scripts/sevii/silk_curtains.py.
+mapscripts SixIsland_Gym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(SeviiSilkCurtains_Enter)
+        callnative(SeviiSilkCurtains_GetHint)
+        call(SixIsland_Gym_EventScript_YanmaSquare)
+        setobjectxyperm(LOCALID_SILK_YANMA, VAR_TEMP_4, 4)
+    }
+}
+
+// The Yanma's by the right-hand edge of the curtain it's giving away. VAR_TEMP_4: the column
+script SixIsland_Gym_EventScript_YanmaSquare {
+    if (var(VAR_0x8004) == 0) {
+        setvar(VAR_TEMP_4, 3)
+    } elif (var(VAR_0x8004) == 1) {
+        setvar(VAR_TEMP_4, 7)
+    } else {
+        setvar(VAR_TEMP_4, 11)
+    }
+    return
+}
+
+script SixIsland_Gym_EventScript_Curtain1 {
+    lockall
+    setvar(VAR_TEMP_2, 0)
+    setvar(VAR_TEMP_3, 2)
+    goto(SixIsland_Gym_EventScript_Curtain)
+}
+
+script SixIsland_Gym_EventScript_Curtain2 {
+    lockall
+    setvar(VAR_TEMP_2, 1)
+    setvar(VAR_TEMP_3, 6)
+    goto(SixIsland_Gym_EventScript_Curtain)
+}
+
+script SixIsland_Gym_EventScript_Curtain3 {
+    lockall
+    setvar(VAR_TEMP_2, 2)
+    setvar(VAR_TEMP_3, 10)
+    goto(SixIsland_Gym_EventScript_Curtain)
+}
+
+// VAR_TEMP_2: which curtain. VAR_TEMP_3: its middle square
+script SixIsland_Gym_EventScript_Curtain {
+    if (flag(FLAG_SEVII_BADGE06_GET)) {
+        msgbox(format("It's a silk curtain. Lucy had them all rehung, so any of them leads to her now. Go through?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("It's a silk curtain, heavy and quite still. Go through?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) {
+        releaseall
+        end
+    }
+    closemessage
+    copyvar(VAR_0x8005, VAR_TEMP_3)
+    call(SixIsland_Gym_EventScript_DrawBack)
+    applymovement(LOCALID_PLAYER, moves(walk_up))
+    waitmovement(0)
+    if (flag(FLAG_SEVII_BADGE06_GET)) {
+        warp(MAP_SIX_ISLAND_GYM_STAGE, 5, 11)
+    } else {
+        copyvar(VAR_0x8004, VAR_TEMP_2)
+        callnative(SeviiSilkCurtains_Choose)
+        warp(MAP_SIX_ISLAND_GYM_BEHIND_CURTAIN, 4, 9)
+    }
+    waitstate
+    releaseall
+    end
+}
+
+// VAR_0x8005: the curtain's middle square
+script SixIsland_Gym_EventScript_DrawBack {
+    playse(SE_PIKE_CURTAIN_OPEN)
+    setvar(VAR_0x8006, 1)
+    callnative(SeviiSilkCurtains_Draw)
+    special(DrawWholeMapView)
+    delay(6)
+    setvar(VAR_0x8006, 0)
+    callnative(SeviiSilkCurtains_Draw)
+    special(DrawWholeMapView)
+    delay(6)
+    return
+}
+
+script SixIsland_Gym_EventScript_TurnNorth {
+    setvar(VAR_TEMP_8, 1)
+    turnobject(LOCALID_PLAYER, DIR_NORTH)
+    end
+}
+
+script SixIsland_Gym_EventScript_Yanma {
+    lockall
+    playmoncry(SPECIES_YANMA, CRY_MODE_NORMAL)
+    if (flag(FLAG_SEVII_BADGE06_GET)) {
+        msgbox(format("The Yanma flies once round {PLAYER}'s head and goes back to its curtain. It's off duty."))
+    } else {
+        callnative(SeviiSilkCurtains_GetHint)
+        switch (var(VAR_RESULT)) {
+            case SILK_CURTAIN_BATTLE:
+                msgbox(format("The Yanma's wings are beating hard. It won't take its eyes off the curtain."))
+            case SILK_CURTAIN_PAIR:
+                msgbox(format("The Yanma looks at the left of the curtain. Then at the right. Then at the left again."))
+            case SILK_CURTAIN_POWDER:
+                msgbox(format("The Yanma sneezes."))
+            case SILK_CURTAIN_REST:
+                msgbox(format("The Yanma is nearly asleep. It drops a little, remembers, and flaps back up."))
+            default:
+                msgbox(format("The Yanma isn't interested in the curtain at all. It's looking at you."))
+        }
+    }
+    waitmoncry
+    releaseall
+    end
+}
+
+script SixIsland_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_BADGE06_GET)) {
+        msgbox(format("The Chitin Badge! Lucy asked me to write down how you did it. It's the longest conversation we've ever had.\pShe's had the curtains rehung, by the way. Pick any of them if you want to see her."))
+    } else {
+        msgbox(format("Hey, Champion! Welcome to the Silk Curtains. Three sets of three, and Lucy's at the far end.\pBehind one curtain there might be a battle, or two people at once. There might be a cloud of powder, somewhere to rest, or nothing whatsoever. She's very proud of the nothing.\pWatch the Yanma! It can feel what's behind its curtain through the silk. If its wings are going hard, that's a battle. If it can't decide where to look, that's two. Sneezing is powder. Dozing is a rest. And if it would sooner look at you, there's nothing there.\pIt only tells you about the one curtain, mind. The others are up to you. If you walk out, they all get shuffled.\pLucy uses Bug-type Pokémon. Fire, Flying and Rock moves are your friends!"))
+    }
+    release
+    end
+}
+
+script SixIsland_Gym_EventScript_Statue {
+    if (flag(FLAG_SEVII_BADGE06_GET)) {
+        msgbox(format("Six Island Pokémon Gym\pLucy's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Six Island Pokémon Gym\pLucy's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
