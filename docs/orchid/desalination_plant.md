@@ -36,14 +36,14 @@ Everything else below is a suggestion.
 
 | Step | What happens |
 |---|---|
-| Before Badge 5 | Inka City's top street ends in road works, behind Marlin Co.'s warehouse. Two workmen stand at the barriers: "Marlin Co. is laying a new water main. Road's shut." / "Nobody told the plant, mind." |
+| Before Badge 5 | Inka City's top street ends in road works, beside the lorry depot. Two workmen stand at the barriers: "We're laying a new water main. Road's shut." / "Nobody told the plant, mind." |
 | Badge 5 | The Senoko half: the explosion, the Power Plant, Shelly beaten. She says the plant was only half of it |
 | The call | Mo's phone rings: the Desalination Plant by Inka City has stopped answering. Mo sends the player on |
 | Senoko to Inka | **By train.** The script opens Inka City's station (`settrainstation`), so it works even if the player has never been there. Going overland is possible too, but it's most of the way round Tosa: the only way in on foot is Route 314 and the seawall, from the west |
 | Inka City, in the dark | The only town without power. The Gym is shut. Frea is in the cold store, and points the player east (next section) |
 | The east road | The workmen have gone and their barriers are knocked aside. They were Torrent's, and the road was shut so that nobody would see the plant being taken |
 
-Marlin Co. is already in the game as a front for Torrent: trucks with their lights off, and a man in a blue bandana who tells people to scram. This makes use of it.
+Marlin Co., Torrent's front, used to have its warehouse in Inka. The owner moved it all to the Industrial Park by Changu (17 December 2026), because Inka already has the Desalination Plant. So the road works have no company's name on them.
 
 ### Inka City in the dark
 
@@ -75,13 +75,13 @@ Marlin Co. is already in the game as a front for Torrent: trucks with their ligh
 | Who | In the dark | Afterwards |
 |---|---|---|
 | Port worker by the cold store | In and out, quick as you can. Every time that door opens, Frea looks at her watch. | Not one crate lost! Frea had us count them twice. |
-| Second port worker (moves here from Marlin Co.) | Forty pallets of fish, and a Weavile telling me where to put them. | Marlin Co.'s bringing the water now. Funny how quickly they had the ships ready. |
+| Second port worker (moves here from the lorry depot) | Forty pallets of fish, and a Weavile telling me where to put them. | The water comes by ship now. Funny how quickly the ships were ready. |
 | Man in the square | I've never seen Frea run before. She didn't drop the clipboard, though. | The taps are on for two hours a day. I've filled every pan I own. |
 | Woman by the Centre | The warehouses have gone quiet. I never thought I'd miss the forklifts! | Forklifts at three in the morning again. Lovely. |
 | Schoolkid | It's SO dark at night. You can see every star! | I saw the flash from my window. The whole sky went white. |
 | House, Snorunt's owner | My Snorunt's been at the cold store since the lights went. It's never had so much overtime. | My Snorunt got a whole tray of ice cubes. And a certificate. |
 | House, old farming family | No lorries all day. It sounds like it did when this was all fields. | The well still works. We've had half the street round with buckets. |
-| House, Marlin Co. job | Marlin Co. has a generator running in there. Who keeps one of those ready? | They've asked me again about that job. The answer's still no. |
+| House, road works job | The road works had a generator running. Who keeps one of those ready? | Nobody's called back about that job. I can't say I'm sorry. |
 | House, Spheal fan | Frea came for all her Ice types, even Spheal. It looked very proud. | Spheal's back! It slept for a whole day. |
 | Nurse | The healing machine runs on its own battery, so your Pokémon are in good hands. (heals as normal) | (as normal) |
 | Mart clerk | The fridges are empty. Frea's people took the lot. Everything else is on the shelf. (sells as normal) | (as normal) |
@@ -158,14 +158,14 @@ The player solves the puzzle, and it works. Three things keep it honest:
 | Already in the game | How this fits |
 |---|---|
 | Matt in Tiksi: "I let you get on with it", "Whoever keeps it keeps the harbour" | Here too he lets the player do the work, and walks out through a tunnel they drained |
-| Matt only wants to own the sea; Archie wanted to save it | Without the plant Tosa has to buy its water, and water comes by ship. Marlin Co. has the ships. Matt will tell Archie "some of it" |
+| Matt only wants to own the sea; Archie wanted to save it | Without the plant Tosa has to buy its water, and water comes by ship. Marlin Co., at the Industrial Park by Changu, has the ships. Matt will tell Archie "some of it" |
 | Archie in the control tower, after Badge 6 | He comes later, and nothing here needs him |
 | Shelly turns her back on Torrent in the Juran casino | A whole plant blown up behind Archie's back is a good reason. One line there could mention it |
 | Haru, later the Champion | His first real defeat. He has an Xatu here, and not in his Champion team |
 
 ### Afterwards in Inka City
 
-The lines are in the table above: the lights are on, but the taps only run for two hours a day, and water comes in on Marlin Co.'s ships. The plant's staff are staying at the Pokémon Centre. The scientist from the forecourt thanks the player there and hands over a Mystic Water.
+The lines are in the table above: the lights are on, but the taps only run for two hours a day, and water comes in by ship. The plant's staff are staying at the Pokémon Centre. The scientist from the forecourt thanks the player there and hands over a Mystic Water.
 
 **The shortage is all over Tosa, not only here.** Every town is under tight water limits after the explosion, so other towns need a line or two about it as well. Those belong to the next part of the story.
 

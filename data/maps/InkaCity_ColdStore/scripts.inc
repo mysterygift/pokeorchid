@@ -179,7 +179,7 @@ InkaCity_ColdStore_EventScript_Frea_Text_0:
 
 InkaCity_ColdStore_EventScript_Frea_Text_1:
 # 15 "data/maps/InkaCity_ColdStore/scripts.pory"
-	.string "Frea: The road east, past Marlin Co. It\n"
+	.string "Frea: The road east. Those road works\n"
 	.string "had no permit. Go and see why.\p"
 	.string "If you're not carrying a crate, you're in\n"
 	.string "the way of one.$"

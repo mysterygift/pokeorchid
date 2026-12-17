@@ -1,4 +1,4 @@
-// The road from Inka City to the Desalination Plant: shut off by Marlin Co.'s road works until the Power Plant is saved (docs/orchid/desalination_plant.md)
+// The road from Inka City to the Desalination Plant: shut off by Team Torrent's road works until the Power Plant is saved (docs/orchid/desalination_plant.md)
 mapscripts Route315_MapScripts {}
 
 script Route315_EventScript_Sign {

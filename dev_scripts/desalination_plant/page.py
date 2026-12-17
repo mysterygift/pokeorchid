@@ -35,7 +35,7 @@ SECTIONS = [
 <p>The battles work, but I tested them with the Pokémon's HP changed by hand. How hard they are is for you to judge.</p>""",
      [("24", "Nine screens from the emulator", "Screens from the emulator: the map preview, the front door, the salt trap, the open shutter, the battle, Boiler 2, the steam, the Teleport and the crater.")]),
     ("way", "Getting there", """<p>Mo's phone rings after the Power Plant: the Desalination Plant by Inka City has stopped answering. The player takes <b>the train from Senoko to Inka</b>. The script opens the station, so it works even if they've never been.</p>
-<p>Until then, the street east is shut by road works. The workmen are Torrent, hired through Marlin Co., the shipping company whose warehouse is already there.</p>""",
+<p>Until then, the street east is shut by road works. The workmen are Torrent.</p>""",
      [("01", "Inka City's east side, three states", "Inka's top street today, shut, and open. 30 squares change."),
       ("02", "The coast road", "The coast road, 72 x 40. Down to the beach, along it, then inland. Past the pipes is beach that only Surf reaches."),
       ("03", "The coast road and the plant joined", "How the road and the plant join."),

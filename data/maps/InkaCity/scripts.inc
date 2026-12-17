@@ -341,8 +341,8 @@ InkaCity_EventScript_Sign3_Text_0:
 
 InkaCity_EventScript_Sign4_Text_0:
 # 42 "data/maps/InkaCity/scripts.pory"
-	.string "MARLIN CO. SHIPPING\n"
-	.string "Authorised personnel only.$"
+	.string "INKA LORRY DEPOT\n"
+	.string "Keep the gates clear.$"
 
 InkaCity_EventScript_Npc1_Text_0:
 # 48 "data/maps/InkaCity/scripts.pory"
@@ -368,16 +368,13 @@ InkaCity_EventScript_Npc2_Text_0:
 
 InkaCity_EventScript_Npc2_Text_1:
 # 61 "data/maps/InkaCity/scripts.pory"
-	.string "Marlin Co.'s bringing the water now.\n"
-	.string "Funny how quickly they had the ships\l"
-	.string "ready.$"
+	.string "The water comes by ship now. Funny how\n"
+	.string "quickly the ships were ready.$"
 
 InkaCity_EventScript_Npc2_Text_2:
 # 63 "data/maps/InkaCity/scripts.pory"
-	.string "Marlin Co.? Shipping company. Keeps odd\n"
-	.string "hours.\p"
-	.string "Their trucks come and go at night with\n"
-	.string "the lights off.$"
+	.string "Lorries queue from here to the seawall\n"
+	.string "by six. Mind your toes.$"
 
 InkaCity_EventScript_Npc3_Text_0:
 # 70 "data/maps/InkaCity/scripts.pory"
@@ -423,13 +420,13 @@ InkaCity_EventScript_Npc5_Text_1:
 
 InkaCity_EventScript_Npc5_Text_2:
 # 96 "data/maps/InkaCity/scripts.pory"
-	.string "I tried to peek inside Marlin Co. A man in\n"
-	.string "a blue bandana told me to scram!$"
+	.string "I asked to drive a forklift. They said\n"
+	.string "when I'm taller than one.$"
 
 InkaCity_EventScript_Workman1_Text_0:
 # 114 "data/maps/InkaCity/scripts.pory"
-	.string "Marlin Co. is laying a new water main.\n"
-	.string "Road's shut.$"
+	.string "We're laying a new water main. Road's\n"
+	.string "shut.$"
 
 InkaCity_EventScript_Workman2_Text_0:
 # 118 "data/maps/InkaCity/scripts.pory"
@@ -438,7 +435,7 @@ InkaCity_EventScript_Workman2_Text_0:
 InkaCity_EventScript_Barrier_Text_0:
 # 125 "data/maps/InkaCity/scripts.pory"
 	.string "ROAD CLOSED\n"
-	.string "Marlin Co. apologises for any delay.$"
+	.string "We apologise for any delay.$"
 
 InkaCity_EventScript_GymGuide_Text_0:
 # 131 "data/maps/InkaCity/scripts.pory"
