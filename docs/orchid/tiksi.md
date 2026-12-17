@@ -3,7 +3,7 @@
 Tiksi is the post-game region to the west of Tosa. The owner wants much more depth in its routes and dungeons, and a heavy Sinnoh influence. This is
 the audit of what's there and the plan for the rest.
 
-Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built, tested in the emulator and on `dev`** (17 December 2026). Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
+Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 4 (Gavani Path) is built, tested in the emulator and on `dev`** (17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
 questions are at the end.
 
 The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the game:
@@ -17,6 +17,8 @@ The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the
 | `route407_plan.png` | Route 407, labelled, with a graph of the road's height. **Picked as drawn** and built |
 | `route401_plan.png` | Route 401, the same way. **Picked** and built |
 | `ube_city.png`, `silph_co.png` | Ube City filled in, and the two floors of the Silph Co. office. **Picked** and built |
+| `gavani_crystals.png`, `gavani_touch.png` | Gavani Path's crystals in three styles and two rock colours, and what one touch does. **B (clusters) and today's rock were picked**, and built |
+| `gavani_room1.png` to `gavani_room3.png` | The three rooms before Regieleki's, with the shortest way through marked. Built |
 | `north_rugged.png` | Route 402 as picked, beside an example of the harsher ground in the north |
 | `mt_drake_looks.png` | The same cave inside Mt. Drake in three looks. **1 was picked** |
 
@@ -514,6 +516,19 @@ Built on 16 December 2026 and tested in the emulator.
 
 **For the next maps:** `dev_scripts/tiksi/tileset.py` makes the tilesets, `maps.py` Route 402 and the South Face, and `south.py --install` the south's routes. All of them stop rather than overwrite a file that was edited after they wrote it. Where a town or a map with another second
 tileset touches a route, keep the sand pieces (0x210 and up) out of the last 8 columns or 7 rows, or they'll be drawn wrongly across the edge.
+
+### What phase 4 did
+
+17 December 2026. Three rooms (`GavaniPath_Room1` to `_Room3`) stand between Route 401 and Regieleki's room, which hasn't changed.
+
+- **The puzzle.** Red and blue crystal walls take turns: while one colour is down, the other stands. Touching a big crystal puts its own colour down. The rooms need 1, 3 and 5 touches, and 95, 148 and 188 steps. The colour carries on from room to
+  room, and is kept in `VAR_GAVANI_CRYSTALS`. Ledges in room 3 lead straight back to its entrance.
+- **Nobody can be trapped.** `dev_scripts/tiksi/gavani.py --check` proves it from the installed maps, all three rooms together. **Run it after changing a room in Porymap.**
+- **How the walls work.** `gTileset_GavaniPath` (296 tiles, 455 metatiles) gives every square that changes three metatiles in a row: red down, moving, blue down. The maps hold the first one, and `src/field_tiksi.c` shows the others. So paint
+  walls with the first of each three.
+- **Four trainers,** Lv. 59 to 62: Bogdan, Tarek, Leonid and Evander. They've left their things outside.
+- **Six items and two hidden ones:** Magnet, Max Elixir, Life Orb, Rare Candy, Zap Plate and Full Restore, with a Blue Shard and a Red Shard.
+- **Wild Pokémon** are the ones Regieleki's room had, but only on the rough ground, so they don't interrupt every step of the puzzle.
 
 ## Smaller questions
 

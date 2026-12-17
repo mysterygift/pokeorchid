@@ -289,7 +289,7 @@
       "x": 14,
       "y": 27,
       "elevation": 0,
-      "dest_map": "MAP_GAVANI_PATH",
+      "dest_map": "MAP_GAVANI_PATH_ROOM1",
       "dest_warp_id": "0"
     }
   ],

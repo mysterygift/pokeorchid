@@ -1812,5 +1812,12 @@
 #define METATILE_PinestampTerraces_Paddies     0x208 // each rice block four times over: bare, seedlings, young, ripe
 #define METATILE_PinestampTerraces_PaddiesEnd  0x220
 // end of gTileset_PinestampTerraces
+// gTileset_GavaniPath: written by dev_scripts/tiksi/gavani.py, which prints these numbers. Every square the crystals change has three
+// metatiles in a row: red walls down, walls moving, blue walls down. map.bin holds the first.
+#define METATILE_GavaniPath_RedWalls      0x21A // the feet of red walls
+#define METATILE_GavaniPath_BlueWalls     0x250 // the feet of blue walls
+#define METATILE_GavaniPath_OnlySeen      0x27A // tops of walls, and the big crystals: no change to where you can walk
+#define METATILE_GavaniPath_CrystalsEnd   0x3C7
+// end of gTileset_GavaniPath
 
 #endif // GUARD_METATILE_LABELS_H

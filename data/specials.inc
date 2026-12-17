@@ -660,3 +660,5 @@ gSpecials::
 	def_special TextAutoScrollOn
 	def_special TextAutoScrollOff
 	def_special Script_GetDayOfWeek
+	def_special GavaniPath_SetCrystals
+	def_special GavaniPath_TouchCrystal

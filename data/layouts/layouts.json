@@ -8087,6 +8087,39 @@
       "border_filepath": "data/layouts/PinestampRanch_Hatchery/border.bin",
       "blockdata_filepath": "data/layouts/PinestampRanch_Hatchery/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GAVANI_PATH_ROOM1",
+      "name": "GavaniPath_Room1_Layout",
+      "width": 43,
+      "height": 41,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_GavaniPath",
+      "border_filepath": "data/layouts/GavaniPath_Room1/border.bin",
+      "blockdata_filepath": "data/layouts/GavaniPath_Room1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GAVANI_PATH_ROOM2",
+      "name": "GavaniPath_Room2_Layout",
+      "width": 55,
+      "height": 41,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_GavaniPath",
+      "border_filepath": "data/layouts/GavaniPath_Room2/border.bin",
+      "blockdata_filepath": "data/layouts/GavaniPath_Room2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GAVANI_PATH_ROOM3",
+      "name": "GavaniPath_Room3_Layout",
+      "width": 55,
+      "height": 52,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_GavaniPath",
+      "border_filepath": "data/layouts/GavaniPath_Room3/border.bin",
+      "blockdata_filepath": "data/layouts/GavaniPath_Room3/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

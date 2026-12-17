@@ -1,0 +1,61 @@
+mapscripts GavaniPath_Room1_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        special(GavaniPath_SetCrystals)
+        end
+    }
+}
+
+// The big crystals, in all three rooms. Touching one sinks the walls of its colour and raises the other colour's.
+// VAR_GAVANI_CRYSTALS: 0 red walls down, 1 blue walls down. The walls themselves are in src/field_tiksi.c.
+script GavaniPath_EventScript_RedCrystal {
+    lockall
+    if (var(VAR_GAVANI_CRYSTALS) == 0) {
+        msgbox(format("The red crystal hums like a kettle. The red walls are already down."))
+        releaseall
+        end
+    }
+    setvar(VAR_GAVANI_CRYSTALS, 0)
+    call(GavaniPath_EventScript_Swap)
+    releaseall
+}
+
+script GavaniPath_EventScript_BlueCrystal {
+    lockall
+    if (var(VAR_GAVANI_CRYSTALS) == 1) {
+        msgbox(format("The blue crystal hums like a kettle. The blue walls are already down."))
+        releaseall
+        end
+    }
+    setvar(VAR_GAVANI_CRYSTALS, 1)
+    call(GavaniPath_EventScript_Swap)
+    releaseall
+}
+
+script GavaniPath_EventScript_Swap {
+    playse(SE_M_CHARGE)
+    delay(24)
+    special(GavaniPath_TouchCrystal)
+    waitstate
+    if (!flag(FLAG_TOUCHED_GAVANI_CRYSTAL)) {
+        setflag(FLAG_TOUCHED_GAVANI_CRYSTAL)
+        msgbox(format("The whole cave shook! One colour's walls slid into the floor, and the other colour's rose out of it."))
+    }
+    return
+}
+
+script GavaniPath_Room1_EventScript_Bogdan {
+    trainerbattle_single(TRAINER_BOGDAN, GavaniPath_Room1_Text_BogdanIntro, GavaniPath_Room1_Text_BogdanDefeat)
+    msgbox(GavaniPath_Room1_Text_BogdanPost, MSGBOX_AUTOCLOSE)
+}
+
+text GavaniPath_Room1_Text_BogdanIntro {
+    format("I left my pack, my boots and my lunch outside, Outsider. Nothing made by hands comes in here. Pokémon are fine!")
+}
+
+text GavaniPath_Room1_Text_BogdanDefeat {
+    format("I should've kept the lunch.")
+}
+
+text GavaniPath_Room1_Text_BogdanPost {
+    format("The dark ones are asleep. Put a hand on one and its walls lie down. The other colour gets up, though. They never agree.")
+}

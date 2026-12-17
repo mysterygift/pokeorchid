@@ -239,14 +239,14 @@
 #define TRAINER_MEI_QI                      215  // Pokétopia coast road (was TRAINER_JUSTIN)
 #define TRAINER_ETHAN_1                     216
 #define TRAINER_BEE_LIAN                    217  // Pinestamp Terraces (was TRAINER_AUTUMN)
-#define TRAINER_TRAVIS                      218  // FREE
+#define TRAINER_BOGDAN                      218
 #define TRAINER_ETHAN_2                     219
 #define TRAINER_ETHAN_3                     220
 #define TRAINER_ETHAN_4                     221
 #define TRAINER_ETHAN_5                     222
-#define TRAINER_BRENT                       223  // FREE
-#define TRAINER_DONALD                      224  // FREE
-#define TRAINER_TAYLOR                      225  // FREE
+#define TRAINER_TAREK                       223
+#define TRAINER_LEONID                      224
+#define TRAINER_EVANDER                     225
 #define TRAINER_JEFFREY_1                   226
 #define TRAINER_DEREK                       227  // FREE
 #define TRAINER_JEFFREY_2                   228
