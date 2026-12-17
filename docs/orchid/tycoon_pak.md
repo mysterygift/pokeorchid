@@ -62,7 +62,8 @@ to Tiksi all the way through. `DELTA` still works for any Champion who types it,
 - All three owners beaten, with the receipts in the order Changu City, Tosa Port, Juran City. Their lines before, after and at the end.
 - The teller, the cargo hall won and lost (lost, the whole scene plays again), and Stern's line at every step.
 - The Krabby turned down, taken into the party, sent to a box, and refused with every box full.
-- Two unit tests check that the password read out is the one the sailor takes. **Nobody has typed it in on the keyboard screen in this pass,** or sailed to Holon with it: neither was changed.
+- Two unit tests check that the password read out is the one the sailor takes.
+- `DELTA` typed on the keyboard screen at the old sailor, and the boat taken to Holon's Mirage Forest.
 
 Still to come: the owner's play-test, how hard the four battles are with a real team, and the music by ear.
 
