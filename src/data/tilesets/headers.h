@@ -2480,3 +2480,27 @@ const struct Tileset gTileset_WindPowerPlant =
     .metatileAttributes = gMetatileAttributes_WindPowerPlant,
     .callback = InitTilesetAnim_WindPowerPlant,
 };
+
+// The Power Plant outdoors: dev_scripts/power_plant/install_outside.py
+const struct Tileset gTileset_PowerPlantOutside =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PowerPlantOutside,
+    .palettes = gTilesetPalettes_PowerPlantOutside,
+    .metatiles = gMetatiles_PowerPlantOutside,
+    .metatileAttributes = gMetatileAttributes_PowerPlantOutside,
+    .callback = InitTilesetAnim_PowerPlantOutside,
+};
+
+// The Power Plant outdoors: dev_scripts/power_plant/install_outside.py
+const struct Tileset gTileset_PowerPlantTurbines =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PowerPlantTurbines,
+    .palettes = gTilesetPalettes_PowerPlantTurbines,
+    .metatiles = gMetatiles_PowerPlantTurbines,
+    .metatileAttributes = gMetatileAttributes_PowerPlantTurbines,
+    .callback = InitTilesetAnim_PowerPlantTurbines,
+};

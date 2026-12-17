@@ -1,0 +1,10 @@
+# Senoko Power Plant: mockups and installer
+
+The plan is in `docs/orchid/power_plant.md`. Only `install_outside.py --write` writes to the game: it packs the outdoor map and rewrites `map.bin`, so don't run it after editing the map in Porymap. Run from the repo root with `.venv/bin/python -B`.
+
+- `scenes.py dev_scripts/power_plant/mockups` redraws the maps, scenes and animations. `teeter.py` (same argument) redraws the balancing sprites.
+- `art.py FILE.png` draws the first and second passes of most new pieces. The gantry and roof fan rows of `two_passes.png` were added by hand.
+- `power.py` proves the outdoor puzzle, `board.py` and `basement_board.py` the indoor ones, and `check.py` that the drawn rooms match them.
+- `base_art.py` is B1F's new pieces.
+- `yard_art.py` is the outdoor detailing pass, and `count_outside.py` counts the outdoor tiles.
+- `ppkit.py` draws real metatiles and prefabs.

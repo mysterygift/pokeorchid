@@ -3477,10 +3477,10 @@
     {
       "id": "LAYOUT_POWER_PLANT",
       "name": "PowerPlant_Layout",
-      "width": 28,
-      "height": 22,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_WindPowerPlant",
+      "width": 90,
+      "height": 64,
+      "primary_tileset": "gTileset_PowerPlantOutside",
+      "secondary_tileset": "gTileset_PowerPlantTurbines",
       "border_filepath": "data/layouts/PowerPlant/border.bin",
       "blockdata_filepath": "data/layouts/PowerPlant/map.bin",
       "layout_version": "emerald"
