@@ -17,7 +17,7 @@ def route_b():
     s = Sea(36, 22)
     s.islet(blob((14, -1, 30), (14, 0, 30), (14, 1, 30), (14, 2, 30), (16, 3, 28), (16, 4, 28), (18, 5, 26), (21, 6, 23), (21, 7, 23), (24, 8, 20), (24, 9, 20), (24, 10, 20), (27, 11, 17)))
     s.islet(blob((8, 10, 3), (7, 11, 5), (7, 12, 6), (8, 13, 5)))
-    s.sandbar(oval(6, 18, 3.2, 1.4)); s.shallows(oval(19, 9.5, 2.5, 1.4))
+    s.sandbar(oval(6, 16.5, 3.2, 1.4)); s.shallows(oval(19, 9.5, 2.5, 1.4))
     s.dive(oval(4, 6, 2, 1.7)); s.dive(oval(20.5, 18, 2.3, 1.6))
     s.reef((10, 3), (12, 5), (14, 7), (2, 11), (12, 16), (14, 17), (25, 13), (27, 14), (16, 14)); s.spire((8, 5), (29, 18), (16, 19))
     return s, ((5, 0), (35, 15)), [('swimmer_m', 7, 8), ('swimmer_f', 17, 12), ('swimmer_m', 31, 16)]
@@ -35,30 +35,47 @@ def route_c():
 
 def route_d():
     """Seven Island to Six Island, over Soval Trench: the deepest water in Sevii"""
-    s = Sea(40, 48)
-    s.islet(blob((11, 0, 4), (10, 1, 6), (10, 2, 6))); s.islet(blob((28, 8, 5), (27, 9, 8), (27, 10, 9), (28, 11, 8), (29, 12, 6))); s.islet(blob((28, 34, 4), (27, 35, 6), (27, 36, 6), (28, 37, 4)))
-    s.sandbar(oval(32, 41, 3.4, 1.6))
-    m = floor(); q, deep = [(5, 5)], {(5, 5)}                         # the dark water is exactly the bottom of the chasm
-    while q:
-        x, y = q.pop()
-        for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            if c not in deep and 0 <= c[0] < 40 and 0 <= c[1] < 48 and m[c[1]][c[0]]: deep.add(c); q.append(c)
+    s = Sea(40, TRENCH[3])
+    s.islet(blob((11, 0, 4), (10, 1, 6), (10, 2, 6))); s.islet(blob((28, 8, 5), (27, 9, 8), (27, 10, 9), (28, 11, 8), (29, 12, 6))); s.islet(blob((35, 29, 3), (34, 30, 5), (34, 31, 5), (35, 32, 4)))
+    s.sandbar(oval(33.5, 46, 3, 1.5))
+    deep = floor()                                                    # the dark water is exactly the bottom of the chasms
     s.dive({c for c in deep if s.g[c[1]][c[0]] == WATER})
-    s.reef((18, 3), (20, 4), (22, 6), (2, 12), (1, 15), (2, 19), (1, 24), (31, 17), (33, 18), (35, 20), (36, 23), (12, 12), (14, 14), (15, 17), (35, 32), (37, 36), (2, 33), (1, 37), (26, 40)); s.spire((24, 2), (31, 14), (3, 28), (36, 28), (36, 5), (1, 43), (17, 7))
-    return s, ((0, 4), (39, 4)), [('swimmer_m', 20, 11), ('swimmer_f', 27, 20), ('swimmer_m', 24, 42)]
+    s.reef((18, 3), (20, 4), (22, 6), (33, 18), (35, 20), (36, 23), (13, 12), (15, 14), (16, 17), (22, 22)); s.spire((24, 2), (33, 14), (3, 28), (36, 5), (17, 7), (14, 26))
+    return s, ((0, 4), (39, 4)), [('swimmer_m', 20, 11), ('swimmer_f', 23, 18), ('swimmer_m', 22, 46)]
 
 
-def floor():
-    """what can be swum under route D: True where it isn't rock"""
+TRENCH = (20, 8, 40, 54)                                              # the piece of Route 127's sea floor: x, y, width, height
+CAP = ((55, 25, 38), (56, 27, 36), (57, 29, 34))                      # the big chasm goes on to the south there. Here it narrows and stops: row, first and last square
+
+
+def seabed():
     p = 'data/layouts/Underwater_Route127/map.bin'; c = subprocess.run(['git', 'log', '--format=%H', '--all', '--diff-filter=D', '--', p], capture_output=True, text=True, cwd=ROOT).stdout.split()[-1]
-    raw = subprocess.run(['git', 'show', c + '^:' + p], capture_output=True, cwd=ROOT).stdout; v = struct.unpack('<%dH' % (len(raw) // 2), raw)
-    return [[not v[y * 80 + x] >> 10 & 3 for x in range(20, 60)] for y in range(12, 60)]
+    v = struct.unpack('<6400H', subprocess.run(['git', 'show', c + '^:' + p], capture_output=True, cwd=ROOT).stdout); g = [[a & 1023 for a in v[y * 80:y * 80 + 80]] for y in range(80)]; f = set()
+    for start in ((25, 13), (48, 29)):                                # the big chasm, and the small one beside it
+        q = [start]; f.add(start)
+        while q:
+            x, y = q.pop()
+            for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if c not in f and 0 <= c[0] < 80 and 0 <= c[1] < 80 and not v[c[1] * 80 + c[0]] >> 10 & 3: f.add(c); q.append(c)
+    keep = {(x, y) for x, y in f if y < CAP[0][0] or x > 41 or any(y == r and a <= x <= b for r, a, b in CAP)}; DEEP = {'N': 0x221, 'NE': 0x209, 'NW': 0x208, 'E': 0x211, 'W': 0x210}
+    for y in range(CAP[0][0], TRENCH[1] + TRENCH[3]):
+        for x in range(23, 42):
+            if (x, y) in keep or (x, y) not in f and not any((x + i, y + j) in keep for i in (-1, 0, 1) for j in (-1, 0, 1)) and x not in range(24, 40): continue
+            side = ''.join(k for k, i, j in (('N', 0, -1), ('E', 1, 0), ('W', -1, 0)) if (x + i, y + j) in keep)
+            g[y][x] = DEEP[side] if side else 0x223 if (x + 1, y - 1) in keep else 0x222 if (x - 1, y - 1) in keep else 0x213
+    other = {(x, y) for y in range(80) for x in range(54, 62) if not v[y * 80 + x] >> 10 & 3}    # Route 127's other hollows, filled in
+    for x, y in other:
+        for i in (-1, 0, 1):
+            for j in (-2, -1, 0, 1):
+                if x + i >= 54 and 0 <= y + j: g[y + j][x + i] = 0x213
+    g[12][24] = 0x22E; x0, y0, w, h = TRENCH                          # the cave mouth, in the wall at the head of the big chasm
+    return [r[x0:x0 + w] for r in g[y0:y0 + h]], {(x - x0, y - y0) for x, y in keep if 0 <= x - x0 < w and 0 <= y - y0 < h}
 
 
-def trench():
-    """the sea floor under route D, from Hoenn's Route 127"""
-    g = cut(old('data/layouts/Underwater_Route127/map.bin', 80), 20, 12, 59, 59); g[0][4] = 0x22E   # the cave mouth
-    return g
+def floor(): return seabed()[1]
+
+
+def trench(): return seabed()[0]
 
 
 ROUTES = (('A', 'One to Two Island', 'SeviiSeaRouteA', route_a, "Holiday water. A sandbar to land on, with tubers on it."),

@@ -1,0 +1,25 @@
+mapscripts NineIsland_GuestHouse1_MapScripts {}
+
+script NineIsland_GuestHouse1_EventScript_Host {
+    lock
+    faceplayer
+    msgbox(format("You've come at the right time, dear. There's a bed made up and something on the stove. Will you lie down for a bit?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then have a look round, and come back when your feet hurt."))
+        release
+        end
+    }
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playfanfare(MUS_HEAL)
+    special(HealPlayerParty)
+    waitfanfare
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("There. You've got some colour back, and so have your Pokémon. No, no, put your money away."))
+    release
+    end
+}
+
+script NineIsland_GuestHouse1_EventScript_Guest {
+    msgbox(format("I booked one night. This is my ninth. It seemed like the right number for the island."), MSGBOX_NPC)
+}

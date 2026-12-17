@@ -11270,170 +11270,261 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Focus Blast
 - Lava Plume
 
-=== TRAINER_MAY_ROUTE_103_MUDKIP ===
-Name: May
-Class: Rival
-Pic: May
+=== TRAINER_LEADER_MORTY ===
+Name: Morty
+Class: Leader
+Pic: Morty
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
+
+Sableye @ Leftovers
+Level: 66
+Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Will-O-Wisp
+- Recover
+- Night Shade
+
+Drifblim @ Sitrus Berry
+Level: 66
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Acrobatics
+- Shadow Ball
+- Thunderbolt
+- Destiny Bond
+
+Mismagius
+Level: 67
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Mystical Fire
+- Dazzling Gleam
+- Confuse Ray
+
+Dusknoir
+Level: 67
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Punch
+- Earthquake
+- Ice Punch
+- Will-O-Wisp
+
+Gengar @ Spell Tag
+Level: 68
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Hypnosis
+
+=== TRAINER_PERPETUA ===
+Name: Perpetua
+Class: Channeler Frlg
+Pic: Channeler Frlg
 Gender: Female
-Music: Female
+Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Treecko
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_MAY_ROUTE_110_MUDKIP ===
-Name: May
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Grovyle
-Level: 20
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_MAY_ROUTE_119_MUDKIP ===
-Name: May
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-Slugma
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Lombre
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Grovyle
-Level: 31
+Banette
+Level: 63
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Shadow Claw
+- Sucker Punch
+- Will-O-Wisp
+- Knock Off
 
-=== TRAINER_MAY_ROUTE_103_TREECKO ===
-Name: May
-Class: Rival
-Pic: May
+Chandelure
+Level: 64
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flamethrower
+- Shadow Ball
+- Energy Ball
+- Confuse Ray
+
+=== TRAINER_EAMON ===
+Name: Eamon
+Class: Sage
+Pic: Sage
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+Cofagrigus
+Level: 64
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Shadow Ball
+- Body Press
+- Protect
+- Will-O-Wisp
+
+Trevenant
+Level: 65
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Wood Hammer
+- Shadow Claw
+- Leech Seed
+- Earthquake
+
+=== TRAINER_NETTLE ===
+Name: Nettle
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+Froslass
+Level: 63
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Shadow Ball
+- Confuse Ray
+- Destiny Bond
+
+Misdreavus @ Eviolite
+Level: 64
+Ability: Levitate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Shadow Ball
+- Power Gem
+- Mean Look
+- Perish Song
+
+=== TRAINER_VOSS ===
+Name: Voss
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+Magneton
+Level: 63
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Thunder Wave
+
+Electrode
+Level: 64
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Light Screen
+- Taunt
+- Explosion
+
+=== TRAINER_LINDT ===
+Name: Lindt
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+Porygon2
+Level: 64
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Tri Attack
+- Ice Beam
+- Thunderbolt
+- Recover
+
+Rotom
+Level: 65
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Shadow Ball
+- Will-O-Wisp
+- Discharge
+
+=== TRAINER_GILLIAN ===
+Name: Gillian
+Class: Lady
+Pic: Lady
 Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer
 
-Torchic
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Delcatty
+Level: 62
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Return
+- Sing
+- Ice Beam
+- Sucker Punch
 
-=== TRAINER_MAY_ROUTE_110_TREECKO ===
-Name: May
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Milotic
+Level: 63
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Ice Beam
+- Recover
+- Dragon Pulse
+
+=== TRAINER_TOBIN ===
+Name: Tobin
+Class: Swimmer M
+Pic: Swimmer M
+Gender: Male
+Music: Swimmer
 Double Battle: No
 AI: Basic Trainer
 
-Wingull
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Combusken
-Level: 20
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_MAY_ROUTE_119_TREECKO ===
-Name: May
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
+Sharpedo
+Level: 62
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Crunch
+- Aqua Jet
+- Ice Fang
 
 Pelipper
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Lombre
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Combusken
-Level: 31
+Level: 62
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Hurricane
+- Roost
+- Ice Beam
 
-=== TRAINER_MAY_ROUTE_103_TORCHIC ===
-Name: May
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+=== TRAINER_LAWSON ===
+Name: Lawson
+Class: Ruin Maniac
+Pic: Ruin Maniac
+Gender: Male
+Music: Hiker
 Double Battle: No
 AI: Basic Trainer
 
-Mudkip
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_MAY_ROUTE_110_TORCHIC ===
-Name: May
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-Lombre
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Slugma
-Level: 18
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Marshtomp
-Level: 20
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-=== TRAINER_MAY_ROUTE_119_TORCHIC ===
-Name: May
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Basic Trainer
-
-Lombre
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Slugma
-Level: 29
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-
-Marshtomp
-Level: 31
+Graveler
+Level: 62
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Slide
+- Earthquake
+- Sucker Punch
+- Explosion
+
+Crobat
+Level: 62
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Cross Poison
+- Air Slash
+- U-turn
+- Confuse Ray
 
 === TRAINER_ISAAC_1 ===
 Name: Isaac
@@ -11468,43 +11559,58 @@ Makuhita
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_DAVIS ===
-Name: Davis
-Class: Bug Catcher
-Pic: Bug Catcher
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Pinsir
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_MITCHELL ===
-Name: Mitchell
-Class: Cooltrainer
-Pic: Cooltrainer M
-Gender: Male
-Music: Cool
+=== TRAINER_MAVIS ===
+Name: Mavis
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Lunatone
-Level: 43
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Explosion
-- Reflect
-- Light Screen
-- Psychic
+Dusclops @ Eviolite
+Level: 62
+Ability: Pressure
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Shadow Punch
+- Will-O-Wisp
+- Ice Beam
+- Protect
 
-Solrock
-Level: 43
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Honchkrow
+Level: 63
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Night Slash
+- Drill Peck
+- Sucker Punch
+- Superpower
+
+=== TRAINER_DOYLE ===
+Name: Doyle
+Class: Biker Frlg
+Pic: Biker Frlg
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+Weezing
+Level: 60
+Ability: Levitate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Sludge Bomb
+- Will-O-Wisp
+- Assurance
 - Explosion
-- Reflect
-- Light Screen
-- Shadow Ball
+
+Scrafty
+Level: 61
+Ability: Intimidate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Crunch
+- Drain Punch
+- Dragon Dance
+- Head Smash
 
 === TRAINER_ISAAC_2 ===
 Name: Isaac
@@ -11671,36 +11777,58 @@ Goldeen
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_HALLE ===
-Name: Halle
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Cool
-Items: Full Restore
+=== TRAINER_KAZ ===
+Name: Kaz
+Class: Punk
+Pic: Punk
+Gender: Male
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Sableye
-Level: 43
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Toxtricity-Amped
+Level: 61
+Ability: Punk Rock
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Overdrive
+- Sludge Bomb
+- Boomburst
+- Protect
 
-Absol
-Level: 43
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Obstagoon
+Level: 61
+Ability: Guts
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Night Slash
+- Facade
+- Obstruct
+- Parting Shot
 
-=== TRAINER_GARRISON ===
-Name: Garrison
-Class: Ruin Maniac
-Pic: Ruin Maniac
+=== TRAINER_MOSS ===
+Name: Moss
+Class: Biker Frlg
+Pic: Biker Frlg
 Gender: Male
-Music: Hiker
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Sandslash
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Revavroom
+Level: 61
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Gunk Shot
+- Iron Head
+- Shift Gear
+- High Horsepower
+
+Arbok
+Level: 61
+Ability: Intimidate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Gunk Shot
+- Crunch
+- Glare
+- Earthquake
 
 === TRAINER_LYDIA_2 ===
 Name: Lydia
@@ -11848,41 +11976,58 @@ Breloom
 Level: 27
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-=== TRAINER_LORENZO ===
-Name: Lorenzo
-Class: Pkmn Ranger
-Pic: Pokemon Ranger M
+=== TRAINER_RUDI ===
+Name: Rudi
+Class: Punk
+Pic: Punk
 Gender: Male
-Music: Cool
-Items: Full Restore
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Seedot
-Level: 28
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Garbodor
+Level: 61
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Gunk Shot
+- Body Slam
+- Toxic Spikes
+- Explosion
 
-Nuzleaf
-Level: 28
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Krookodile
+Level: 62
+Ability: Intimidate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Crunch
+- Stone Edge
+- Swagger
 
-Lombre
-Level: 28
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-=== TRAINER_SEBASTIAN ===
-Name: Sebastian
-Class: Pkmn Ranger
-Pic: Pokemon Ranger M
+=== TRAINER_ZED ===
+Name: Zed
+Class: Punk
+Pic: Punk
 Gender: Male
-Music: Cool
-Items: Full Restore
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Cacturne
-Level: 39
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Grafaiai
+Level: 62
+Ability: Prankster
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Gunk Shot
+- Knock Off
+- U-turn
+- Encore
+
+Muk-Alola
+Level: 62
+Ability: Poison Touch
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Gunk Shot
+- Crunch
+- Minimize
+- Shadow Sneak
 
 === TRAINER_JACKSON_2 ===
 Name: Jackson
@@ -13206,98 +13351,137 @@ Wailmer
 Level: 39
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
-=== TRAINER_RICK ===
-Name: Rick
-Class: Bug Catcher
-Pic: Bug Catcher
+=== TRAINER_THALASSA ===
+Name: Thalassa
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+Cloyster
+Level: 64
+Ability: Skill Link
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Icicle Spear
+- Razor Shell
+- Shell Smash
+- Protect
+
+Milotic
+Level: 65
+Ability: Marvel Scale
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Ice Beam
+- Recover
+- Dragon Pulse
+
+=== TRAINER_CADOC ===
+Name: Cadoc
+Class: Swimmer M
+Pic: Swimmer M
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+Sharpedo
+Level: 64
+Ability: Speed Boost
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Walrein
+Level: 64
+Ability: Thick Fat
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Blizzard
+- Body Slam
+- Rest
+
+=== TRAINER_MIRELA ===
+Name: Mirela
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+Mantine
+Level: 60
+Ability: Water Absorb
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Air Slash
+- Confuse Ray
+- Roost
+
+Lumineon
+Level: 61
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Ice Beam
+- U-turn
+- Safeguard
+
+=== TRAINER_KIP ===
+Name: Kip
+Class: Tuber M
+Pic: Tuber M
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Wurmple
-Level: 4
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Kingler
+Level: 59
+Ability: Hyper Cutter
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Crabhammer
+- X-Scissor
+- Rock Slide
+- Swords Dance
 
-Wurmple
-Level: 4
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Crawdaunt
+Level: 59
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Crabhammer
+- Crunch
+- Aerial Ace
+- Protect
 
-=== TRAINER_LYLE ===
-Name: Lyle
-Class: Bug Catcher
-Pic: Bug Catcher
-Gender: Male
-Music: Male
+=== TRAINER_POSY ===
+Name: Posy
+Class: Tuber F
+Pic: Tuber F
+Gender: Female
+Music: Girl
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Wurmple
-Level: 3
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Azumarill
+Level: 58
+Ability: Huge Power
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Play Rough
+- Aqua Jet
+- Rain Dance
 
-Wurmple
-Level: 3
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Wurmple
-Level: 3
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Wurmple
-Level: 3
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_JOSE ===
-Name: Jose
-Class: Bug Catcher
-Pic: Bug Catcher
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Wurmple
-Level: 8
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Nincada
-Level: 8
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-=== TRAINER_DOUG ===
-Name: Doug
-Class: Bug Catcher
-Pic: Bug Catcher
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Nincada
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Ninjask
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GREG ===
-Name: Greg
-Class: Bug Catcher
-Pic: Bug Catcher
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Volbeat
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Illumise
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pelipper
+Level: 58
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Air Slash
+- Roost
+- Protect
 
 === TRAINER_OSWIN ===
 Name: Oswin

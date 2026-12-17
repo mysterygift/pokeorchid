@@ -172,7 +172,7 @@ def pipe_v1(kind, cols=PIPE):
     return a
 
 
-def pipe_v2(kind, cols=PIPE, foot=False, valve=False, collar=False, third=False):
+def pipe_v2(kind, cols=PIPE, foot=False, valve=False, collar=False, third=False, low=False):
     """h, v, and elbows named by the two sides they join (es, ws, en, wn). The pipe lies on saddles 3 px off the ground"""
     a = Art(16, 16)
     dk = DEEP[cols[3]] if cols is PIPE else (131, 40, 60)
@@ -222,7 +222,7 @@ def pipe_v2(kind, cols=PIPE, foot=False, valve=False, collar=False, third=False)
             for x in (3, 12): a.put(x, 8, SLATE); a.put(x, 9, NAVY)
     if valve:
         a.rows(3, 0, "..rrrrr.. .rppppcr. rp.www.cr rp.wgw.cr rc.ggg.br .rccccbr. ..rrrrr..".replace(" ", " "), {"r": RED, "p": PEACH, "c": CORAL, "b": BRICK, "w": PALE, "g": GREY})
-    if third: ink_out(a, {"h": "ew", "v": "ns"}.get(kind, kind))
+    if third: ink_out(a, {"h": "ew", "v": "ns"}.get(kind, kind), low)
     return a
 
 
@@ -356,8 +356,8 @@ def gate_v2(across=True, is_open=False, third=False):
 
 
 # ------------------------------------------------------------------ the switchboard that feeds a gate (1 x 2, base 1 x 1)
-def panel_v2(state=0, third=False):
-    """state 0 off (red), 1 on (blue)"""
+def panel_v2(state=0, third=False, low=False):
+    """state 0 off (red), 1 on (blue). low: in B1F, where the outline is a step darker"""
     a = Art(16, 32); st = depth.Stage(a, 0)
     st.block(depth.chamfer(2, 13, 21, 28, 2), 0, 18, MIST, lambda x, z, f: STEEL if z < 2 else PALE if f == "l" else GREY if f == "r" else HAZE)
     for x in range(4, 12):
@@ -368,7 +368,7 @@ def panel_v2(state=0, third=False):
     for x in (5, 6): st.dot(x, 29, 5, YEL if state else SLATE)
     for x in (9, 10): st.dot(x, 29, 5, SLATE if state else BRICK)
     outline(a)
-    if third: ink_out(a, skip=lamp(a))                                    # the Station, the Hall and the yard have it; B1F is still to come
+    if third: ink_out(a, low=low, skip=lamp(a))
     a.shadow = {(x + 3, y + 2) for x, y in depth.chamfer(2, 13, 21, 28, 2)}
     return a
 

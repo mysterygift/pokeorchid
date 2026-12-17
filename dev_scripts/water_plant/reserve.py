@@ -40,6 +40,32 @@ def earth(m, cells):
         b(m, x, y, F.EARTH_IDS[1 if u and d else 0 if d else 2, 1 if l and r else 0 if r else 2], False)
 
 
+WELLS = (30, 17), (28, 31), WELL                                    # the north pond's, the middle one's and the south one's
+BRIM = [(x, 14) for x in range(30, 34)], [(x, 28) for x in range(22, 28)], [(x, 54) for x in range(22, 28)]       # the row each pond spills on to
+
+SPILL = {q for p in BRIM for q in p}
+
+
+def land(n):
+    """the whole map at a stage, for install_site.py: all three ponds, nobody in it"""
+    global X0, Y0, X1, Y1
+    was, (X0, Y0, X1, Y1) = (X0, Y0, X1, Y1), (0, 0, 39, 99)
+    try:
+        m = Reserve()
+        if n >= 3 and n != 5:
+            low_pond(m)
+        for w in WELLS:
+            well(m, n, w)
+        if n == 3:
+            lorry(m)
+        if n == 5:
+            brim(m)
+        m.wet = {(x, y) for x in range(23, 27) for y in (50, 51, 52)} if n >= 3 and n != 5 else ()      # what's left of the south pond can still be surfed on
+        return m
+    finally:
+        X0, Y0, X1, Y1 = was
+
+
 def low_pond(m):
     """one ring smaller. The ring it lost is mud, with the pond's own bank moved in"""
     earth(m, POND)
@@ -68,30 +94,67 @@ def prefab(m, name, x, y):
             b(m, x + i, y + j, int(n, 16), col == "1", PA)
 
 
-def clear(m):
+def clear(m, well=WELL):
     """the grass a well stands on"""
-    for x in range(WELL[0], WELL[0] + 6):
-        for y in range(WELL[1] - 1, WELL[1] + 6):
+    for x in range(well[0], well[0] + 6):
+        for y in range(well[1] - 1, well[1] + 6):
             b(m, x, y, 0x001, False)
 
 
 def brim(m):
-    """stage 5: meltwater. Every pond is over its near edge"""
-    for x in range(22, 28):
-        b(m, x, 54, 0x0D0 if x == 22 else 0x0D2 if x == 27 else 0x0D1, True)
-        b(m, x, 55, 0x0D8 if x == 22 else 0x0DA if x == 27 else 0x0D9, True)
+    """stage 5: meltwater. Every pond is over its near edge, in General's puddles, so it can be waded through"""
+    for x, y in ((x, y) for p in BRIM for x, y in p):
+        if X0 <= x <= X1 and Y0 <= y < Y1:
+            e = 0 if (x - 1, y) not in SPILL else 2 if (x + 1, y) not in SPILL else 1
+            b(m, x, y, 0x0D0 + e, False), b(m, x, y + 1, 0x0D8 + e, False)
 
 
-def filled(m):
+def filled(m, well=WELL):
     """stage 7: the well is a patch of turned earth again, with saplings, flowers and a low log round it"""
-    x, y = WELL
-    clear(m)
+    x, y = well
+    clear(m, well)
     earth(m, {(x + i, y + j) for i in range(1, 5) for j in (2, 3)})
     for i in (1, 3):
         for v, w in ((0, 0x1CE), (1, 0x1DC)):
             b(m, x + i, y + v, w, v == 1), b(m, x + i + 1, y + v, w + 1, v == 1)
     for i, j, n in ((0, 1, 0x004), (5, 1, 0x004), (0, 3, 0x025), (5, 3, 0x025), (1, 4, 0x004), (4, 4, 0x004), (0, 2, 0x00D), (5, 2, 0x00D)):
         b(m, x + i, y + j, n, n == 0x025)
+
+
+def well(m, n, at):
+    """one well's patch at a stage"""
+    x, y = at
+    if n == 7:
+        return filled(m, at)
+    clear(m, at)
+    if n == 2:
+        for i in (0, 2, 4):
+            b(m, x + i, y + 4, 0x2EC, True, TP), b(m, x + i, y, 0x2EC, True, TP)
+        for i, j in ((0, 2), (4, 2)):
+            b(m, x + i, y + j, 0x2EE, True, TP)
+        put(m, wart.peg(), x + 2, y + 2, ("peg",), solid=["#"])
+    elif n == 3:
+        earth(m, {(x + i, y + j) for i in range(5) for j in range(5)})
+        put(m, wart.shaft(), x + 1, y, ("shaft",), solid=["###"] * 3, dx=0, dy=8)
+        for j in range(1, 4):
+            for i in range(1, 4):
+                m.solid[y + j - Y0][x + i - X0] = True
+        put(m, wart.heap(), x + 3, y - 1, ("heap",), dx=6, dy=10)
+        for i, j in ((4, 0), (5, 0), (4, 1), (5, 1)):
+            m.solid[y + j - Y0][x + i - X0] = True
+    else:
+        prefab(m, "Tool shed", x, y - 1)
+        prefab(m, "Hand pump", x + 4, y + 1)
+        for i in range(6):
+            b(m, x + i, y + 5, 0x2A8 if i == 0 else 0x2AA if i == 5 else 0x2A9, True, PA) if i != 2 else b(m, x + i, y + 5, 0x001, False)
+
+
+def lorry(m):
+    for i, (q, r) in enumerate(((0x2D5, 0x2DD), (0x2D6, 0x2DE), (0x2D7, 0x2DF))):
+        for j, k in enumerate((q, r)):
+            im = kit.lift(kit.meta(AP, k), [kit.meta(AP, 0x241), kit.meta(AP, 0x001)])
+            m.im.alpha_composite(im, ((22 + i - X0) * 16, (55 + j - Y0) * 16)), m.count(AP, k)
+            m.solid[55 + j - Y0][22 + i - X0] = True
 
 
 def stage(n):
@@ -110,32 +173,14 @@ def stage(n):
             m.who(kit.pokemon(q), u - X0, v - Y0)
         who(m, "pokemon_ranger_f", 28, 50, "right"), who(m, "little_boy", 31, 54, "up"), who(m, "little_girl", 32, 54, "up")
         return m
-    if n == 2:
-        clear(m)
-        for i in (0, 2, 4):
-            b(m, x + i, y + 4, 0x2EC, True, TP), b(m, x + i, y, 0x2EC, True, TP)
-        for i, j in ((0, 2), (4, 2)):
-            b(m, x + i, y + j, 0x2EE, True, TP)
-        put(m, wart.peg(), x + 2, y + 2, ("peg",))
-        who(m, "construction_worker", x + 1, y + 2, "right")
-        return m
-    brim(m) if n == 5 else low_pond(m)
+    if n != 2:
+        brim(m) if n == 5 else low_pond(m)
+    well(m, n, WELL)
     if n == 3:
-        clear(m)
-        earth(m, {(x + i, y + j) for i in range(5) for j in range(5)})
-        put(m, wart.shaft(), x + 1, y, ("shaft",), solid=["###"] * 3, dx=0, dy=8)
-        put(m, wart.heap(), x + 3, y - 1, ("heap",), dx=6, dy=10)
-        for i, (q, r) in enumerate(((0x2D5, 0x2DD), (0x2D6, 0x2DE), (0x2D7, 0x2DF))):
-            for j, k in enumerate((q, r)):
-                im = kit.lift(kit.meta(AP, k), [kit.meta(AP, 0x241), kit.meta(AP, 0x001)])
-                m.im.alpha_composite(im, ((22 + i - X0) * 16, (55 + j - Y0) * 16)), m.count(AP, k)
+        lorry(m)
         who(m, "construction_worker", x, y + 3, "right"), who(m, "construction_worker", x + 4, y + 3, "left")
-    else:
-        clear(m)
-        prefab(m, "Tool shed", x, y - 1)
-        prefab(m, "Hand pump", x + 4, y + 1)
-        for i in range(6):
-            b(m, x + i, y + 5, 0x2A8 if i == 0 else 0x2AA if i == 5 else 0x2A9, True, PA) if i != 2 else b(m, x + i, y + 5, 0x001, False)
+    elif n == 2:
+        who(m, "construction_worker", x + 1, y + 2, "right")
     return m
 
 

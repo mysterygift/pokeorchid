@@ -11,14 +11,17 @@ from scenes_v2 import cumulus
 from world import poly3, puff, tree, water
 
 
-def desalination_plant():
-    """On the drive, looking up at the front: boiler house, offices with the wave sign, filter hall."""
+def desalination_plant(rebuilt=False):
+    """On the drive, looking up at the front: boiler house, offices with the wave sign, filter hall.
+
+    Rebuilt (the map's look A2), from the other side of the drive: no chimneys, and both sides carry on the offices' front under blue roofs.
+    """
     a = Art(dict(s1="8cbcec", s2="c0dcf4", white="fcfcf4", k="384060", c1="6c7490", c2="a0a8c0", c3="d4d8e4", b0="7c4440", b1="b46850", u0="5890c8",
                  red="d04c4c", y="f0c850", g0="3c7850", g1="6cb468", g2="a8dc84"))
     a.bands([(0, "s1"), (46, "s2")])
     cumulus(a, 34, 46, 44, 18, ["s2", "white", "white"], 5); cumulus(a, 196, 40, 50, 20, ["s2", "white", "white"], 12)
     hz = 84
-    c = Cam(a, (12.0, 1.9, -1.5), -.40, 206, 120, hz)
+    c = Cam(a, (-15.0, 1.9, 4.5), .30, 176, 120, hz) if rebuilt else Cam(a, (12.0, 1.9, -1.5), -.40, 206, 120, hz)
     Z = 30.0
 
     def ground(x, z, px):
@@ -44,34 +47,35 @@ def desalination_plant():
         for sg in (-1, 1):
             tree(c, sg * (22.5 + 2.6 * k) + .6, 38 + (k % 3) * 2.5, 8.5 + 1.5 * _h(k, sg, 4), ("g0", "g1", "g2"), ("k", "b0", "b0"), k + 20 * sg, 0, "tall")
 
-    # ---- the boiler house: brick, a long red roof, fire in the windows
-    def brick(s, t, px):
-        if t > 5.35:
-            return "c3" if t > 5.6 else "b0"
-        x = s - 18
-        if abs(x + 12.0) < .85 and t < 2.4:
-            return "k"
-        for wx in (-13.5, -10.5):
-            if abs(x - wx) < .5 and 2.9 < t < 3.9:
-                return "b0" if abs(x - wx) > .36 or t > 3.75 else "k" if abs(x - wx) < .06 else "y" if t < 3.45 else "red"
-        if t % .74 < max(.16, px):
-            return "b0"
-        return "red" if t % .74 > .60 and noise(s * .7, int(t / .74), 4) > .45 else "b1"
-    c.quad((-18, 0, Z), (11, 0, 0), (0, 5.9, 0), brick)
-    c.quad((-18.2, 5.8, Z - .2), (11.3, 0, 0), (0, 4.6, 12), lambda s, t, px: "b0" if s % .62 < .2 or t < .3 or t % 4.4 < .25 else "b1")
-    # ---- the filter hall: ribbed steel under a blue roof
-    def steel(s, t, px):
-        if t > 4.9:
-            return "k" if t < 5.2 and s % 1.5 < .9 else "c1" if t < 5.3 else "u0"
-        if 2.2 < s < 6.4 and t < 2.9:
-            if t > 2.6:
-                return "k" if s % .8 < .5 else "c2"
-            if abs(s - 4.3) < .10 or s < 2.35 or s > 6.25:
+    if not rebuilt:
+        # ---- the boiler house: brick, a long red roof, fire in the windows
+        def brick(s, t, px):
+            if t > 5.35:
+                return "c3" if t > 5.6 else "b0"
+            x = s - 18
+            if abs(x + 12.0) < .85 and t < 2.4:
                 return "k"
-            return "y" if t < .3 and (s + t) % .6 < .3 else "c1" if t % .6 < .14 else "white"
-        return "c2" if s % .46 < .17 else "c3"
-    c.quad((7.5, 0, Z), (12.2, 0, 0), (0, 5.6, 0), steel)
-    c.quad((7.4, 5.5, Z - .25), (12.5, 0, 0), (0, 4.4, 12), lambda s, t, px: "u0" if s % .9 < .42 or t < .25 else "s2" if s % .9 > .74 else "s1")
+            for wx in (-13.5, -10.5):
+                if abs(x - wx) < .5 and 2.9 < t < 3.9:
+                    return "b0" if abs(x - wx) > .36 or t > 3.75 else "k" if abs(x - wx) < .06 else "y" if t < 3.45 else "red"
+            if t % .74 < max(.16, px):
+                return "b0"
+            return "red" if t % .74 > .60 and noise(s * .7, int(t / .74), 4) > .45 else "b1"
+        c.quad((-18, 0, Z), (11, 0, 0), (0, 5.9, 0), brick)
+        c.quad((-18.2, 5.8, Z - .2), (11.3, 0, 0), (0, 4.6, 12), lambda s, t, px: "b0" if s % .62 < .2 or t < .3 or t % 4.4 < .25 else "b1")
+        # ---- the filter hall: ribbed steel under a blue roof
+        def steel(s, t, px):
+            if t > 4.9:
+                return "k" if t < 5.2 and s % 1.5 < .9 else "c1" if t < 5.3 else "u0"
+            if 2.2 < s < 6.4 and t < 2.9:
+                if t > 2.6:
+                    return "k" if s % .8 < .5 else "c2"
+                if abs(s - 4.3) < .10 or s < 2.35 or s > 6.25:
+                    return "k"
+                return "y" if t < .3 and (s + t) % .6 < .3 else "c1" if t % .6 < .14 else "white"
+            return "c2" if s % .46 < .17 else "c3"
+        c.quad((7.5, 0, Z), (12.2, 0, 0), (0, 5.6, 0), steel)
+        c.quad((7.4, 5.5, Z - .25), (12.5, 0, 0), (0, 4.4, 12), lambda s, t, px: "u0" if s % .9 < .42 or t < .25 else "s2" if s % .9 > .74 else "s1")
 
     # ---- the offices stand forward of both
     X0, X1, F = -7.4, 7.4, Z - 2.2
@@ -105,6 +109,8 @@ def desalination_plant():
             return "k"
         g = (x * .9 + t * .9 + 20) % 7.2                          # the sky in the panes
         return "white" if g < .8 else "s2" if g < 2.6 or f < .34 else "s1" if f < 1.2 else "u0"
+    if rebuilt:
+        wings(a, c, Z, base, glass)
     c.box(X0, 0, F, X1, 3.2, Z + 6, base, None, lambda s, t, px: "c2" if t > 3 else "b1" if .5 < t < .75 else ("k" if 1.95 < t < 2.2 else "u0") if .95 < t < 2.2 and (s - .6) % 1.95 < 1.2 else "k")
     c.quad((-7.0, 3.2, F + .35), (14.0, 0, 0), (0, 6.7, 0), glass)
     c.quad((7.0, 3.2, F + .35), (0, 0, Z + 6 - F), (0, 6.7, 0), lambda s, t, px: "c3" if t > 6.15 else "c2" if t % 2.05 > 1.72 or s < .4 or abs(s - 4) < .2 else "k" if s % 1.08 < .12 else "s1" if (s + t) % 5 < .9 else "u0")
@@ -126,41 +132,45 @@ def desalination_plant():
     c.quad((-3.2, 3.3, F - .45), (6.4, 0, 0), (0, 2.0, 0), sign)
     c.quad((-1.5, 2.5, F - .9), (3.0, 0, 0), (0, .45, 0), lambda s, t, px: "y" if t > .12 else "b1")      # the awning over the doors
 
-    # ---- the two chimneys in front of the boiler house
-    for x, top in ((-15.6, 12.2), (-9.2, 12.2)):
-        c.cyl(x, Z - 2.0, 1.05, 0, .5, lambda q, y, px: "white" if y > .35 else "c2" if q < .4 else "c1", "c3")
+    if not rebuilt:
+        # ---- the two chimneys in front of the boiler house
+        for x, top in ((-15.6, 12.2), (-9.2, 12.2)):
+            c.cyl(x, Z - 2.0, 1.05, 0, .5, lambda q, y, px: "white" if y > .35 else "c2" if q < .4 else "c1", "c3")
 
-        def stack(q, y, px):
-            band = y % 4.4 > 2.2
-            if y > 11.7:
-                return "white" if q < -.2 else "c2" if q < .5 else "c1"
-            if abs(q + .05) < .10 and y % .5 < .25:               # rungs
-                return "k"
-            return ("red" if q < .42 else "b0") if band else ("white" if q < .05 else "c3" if q < .5 else "c2" if q < .82 else "c1")
-        c.cyl(x, Z - 2.0, .78, .5, top, stack)
-        sx, sy, _ = c.to((x, top, Z - 2.0))
-        plume(a, sx, sy - 1, 30, 2.6, .20, ("c2", "c3", "white"), int(-x) + 3)
+            def stack(q, y, px):
+                band = y % 4.4 > 2.2
+                if y > 11.7:
+                    return "white" if q < -.2 else "c2" if q < .5 else "c1"
+                if abs(q + .05) < .10 and y % .5 < .25:               # rungs
+                    return "k"
+                return ("red" if q < .42 else "b0") if band else ("white" if q < .05 else "c3" if q < .5 else "c2" if q < .82 else "c1")
+            c.cyl(x, Z - 2.0, .78, .5, top, stack)
+            sx, sy, _ = c.to((x, top, Z - 2.0))
+            plume(a, sx, sy - 1, 30, 2.6, .20, ("c2", "c3", "white"), int(-x) + 3)
 
     # ---- pipes from the hall, down the lawn and under our feet
     for x in (13.6, 15.6):
         c.tube((x, .55, Z - .3), (x - .4, .55, 7.5), .42, .42, ["k", "c1", "c2", "c3", "white", "white"])
         for z in (26, 21, 17, 13.6, 11):
             c.tube((x - .4 * (Z - z) / 21, .55, z), (x - .4 * (Z - z) / 21, .55, z - .35), .52, .52, ["k", "c1", "c1", "c2", "c3"])
-    # ---- the yellow truck by the hall's shutters
-    tx, tz = 8.3, 26.3
-    c.box(tx, .5, tz, tx + 5.2, 1.15, tz + 1.8, lambda s, t, px: "b1" if t < .14 else "y", lambda s, t, px: "y", None)
-    c.box(tx + 1.8, 1.15, tz, tx + 5.2, 2.3, tz + 1.8, lambda s, t, px: "c3" if t > .98 or s < .12 or s > 3.28 else "c1" if s % .5 < .14 else "k", lambda s, t, px: "c3")
-    c.box(tx, 1.15, tz, tx + 1.6, 2.5, tz + 1.8, lambda s, t, px: "k" if .2 < t < .95 and (abs(s - .75) < .06) else "s2" if .2 < t < .95 and .2 < s < 1.4 else "white", lambda s, t, px: "s1" if .2 < t < .95 else "white")
-    for x in (tx + 1.0, tx + 4.1):
-        sx, sy, d = c.to((x, .48, tz - .05)); a.fill(a.ell(sx, sy, 3.5, 3.5), "k"); a.fill(a.ell(sx, sy, 1.3, 1.3), "c2")
-    # ---- drums, crates and lamps round the forecourt
-    for x, z, k in ((-7.6, 25.6, "u0"), (-7.6, 24.3, "u0"), (-7.5, 23.0, "red"), (6.6, 26.4, "red"), (17.9, 25.5, "red")):
-        c.cyl(x, z, .5, 0, 1.25, lambda q, y, px, k=k: "k" if abs(y % .45 - .04) < .05 or q > .8 else "white" if abs(q + .45) < .14 else k, k)
+    if rebuilt:
+        transformer(a, c, -19.0, 22.8)
+    else:
+        # ---- the yellow truck by the hall's shutters
+        tx, tz = 8.3, 26.3
+        c.box(tx, .5, tz, tx + 5.2, 1.15, tz + 1.8, lambda s, t, px: "b1" if t < .14 else "y", lambda s, t, px: "y", None)
+        c.box(tx + 1.8, 1.15, tz, tx + 5.2, 2.3, tz + 1.8, lambda s, t, px: "c3" if t > .98 or s < .12 or s > 3.28 else "c1" if s % .5 < .14 else "k", lambda s, t, px: "c3")
+        c.box(tx, 1.15, tz, tx + 1.6, 2.5, tz + 1.8, lambda s, t, px: "k" if .2 < t < .95 and (abs(s - .75) < .06) else "s2" if .2 < t < .95 and .2 < s < 1.4 else "white", lambda s, t, px: "s1" if .2 < t < .95 else "white")
+        for x in (tx + 1.0, tx + 4.1):
+            sx, sy, d = c.to((x, .48, tz - .05)); a.fill(a.ell(sx, sy, 3.5, 3.5), "k"); a.fill(a.ell(sx, sy, 1.3, 1.3), "c2")
+        # ---- drums, crates and lamps round the forecourt
+        for x, z, k in ((-7.6, 25.6, "u0"), (-7.6, 24.3, "u0"), (-7.5, 23.0, "red"), (6.6, 26.4, "red"), (17.9, 25.5, "red")):
+            c.cyl(x, z, .5, 0, 1.25, lambda q, y, px, k=k: "k" if abs(y % .45 - .04) < .05 or q > .8 else "white" if abs(q + .45) < .14 else k, k)
     for z in (23.2, 21.2):
         for x in (-3.9, 3.9):
             c.cyl(x, z, .12, 0, .55, lambda q, y, px: "c1"); c.cyl(x, z, .55, .55, .80, lambda q, y, px: "white" if q < .2 else "c2", "c3")
     # ---- lawns: hedges, flowers, trees, and the low fence
-    for x, z, h in ((-17.0, 23.5, 4.0), (-13.4, 22.8, 3.8), (-10.2, 23.4, 3.6), (18.6, 23.5, 4.2)):
+    for x, z, h in ((-22.5, 25.5, 4.2), (9.6, 23.6, 3.8), (12.0, 22.6, 3.6), (18.6, 23.5, 4.2)) if rebuilt else ((-17.0, 23.5, 4.0), (-13.4, 22.8, 3.8), (-10.2, 23.4, 3.6), (18.6, 23.5, 4.2)):
         tree(c, x, z, h, ("g0", "g1", "g2"), ("k", "b0", "b0"), int(x * 3) + 90, 0, "tall")
     for k in range(26):
         sg = -1 if k % 2 else 1
@@ -182,6 +192,92 @@ def desalination_plant():
                 c.path([(x, .95, 17.65), (x + sg * 2.2, .95, 17.65)], "white"); c.path([(x, .55, 17.65), (x + sg * 2.2, .55, 17.65)], "c2")
     blades(a, -4, 38, 114, 13, lambda x: .4 - x / 80, ["g0", "g1", "g2"], 5, 30)
     return a
+
+
+def wings(a, c, Z, base, glass):
+    """The rebuilt plant's two sides: the offices' own front carried on, with membrane tubes behind the glass on the left."""
+    TOP = 7.6
+
+    def foot(s, t, px):
+        return base(9.1 + (s - .45) % 3.9, t, px)                 # past the doors: windows all the way
+
+    def racks(s, t, px):
+        if t > 4.0:
+            return "u0" if t > 4.28 else "white" if t > 4.16 else "c3"
+        u = s % 5.3
+        if u < .42 or s > 10.6:
+            return "c3" if u < .16 else "c2"
+        if t < .34:
+            return "c3" if t > .18 else "c2"
+        x, y = (u - .48) % 1.6 - .8, (t - .46) % 1.76 - .88
+        q = math.hypot(x, y)
+        if q > .78 or u > 5.24:
+            return "k"
+        if q < .22:
+            return "u0"
+        if q < .40:
+            return "s1"
+        return "white" if y - x > -.25 else "s2" if y - x > -.75 else "u0"
+
+    def panes(s, t, px):
+        if t > 4.0:
+            return "u0" if t > 4.28 else "white" if t > 4.16 else "c3"
+        return glass(s + 2.4, t, px)
+    roof = lambda s, t, px: "white" if t < .22 else "u0" if s % 1.2 < .78 else "s2" if s % 1.2 > 1.0 else "s1"
+    # the two roofs run back behind the offices
+    c.quad((-18.2, TOP - .1, Z - .2), (11.2, 0, 0), (0, 4.4, 13), roof)
+    c.quad((7.2, TOP - .1, Z - .2), (12.5, 0, 0), (0, 4.4, 13), lambda s, t, px: "white" if t < .22 else "u0" if s % 2.4 < 1.6 else "s1")
+    c.quad((-18, 0, Z), (11.2, 0, 0), (0, 3.2, 0), foot)
+    c.quad((-18, 3.2, Z + .25), (11.2, 0, 0), (0, 4.4, 0), racks)
+
+    def dock(s, t, px):                                           # the loading doors
+        if 1.6 < s < 5.8 and t < 2.9:
+            if t > 2.6:
+                return "k" if s % .8 < .5 else "c2"
+            if abs(s - 3.7) < .10 or s < 1.75 or s > 5.65:
+                return "k"
+            return "y" if t < .3 and (s + t) % .6 < .3 else "c1" if t % .6 < .14 else "white"
+        return foot(s + .6, t, px)
+    c.quad((7.4, 0, Z), (12.2, 0, 0), (0, 3.2, 0), dock)
+    c.quad((7.4, 3.2, Z + .25), (12.2, 0, 0), (0, 4.4, 0), panes)
+
+    # ---- two tanks on the left roof, and the pipe from them across to the other one
+    for x in (-15.2, -10.6):
+        def tank(q, y, px):
+            t = y - 7.9
+            if t > 3.3:
+                return "white" if q < .35 else "c3"
+            if abs(q + .30) < .08:
+                return "k" if t % .5 < .26 else "c2"
+            if 1.7 < t < 2.4:
+                return "s1" if q < .45 else "u0"
+            return "white" if q < -.15 else "c3" if q < .5 else "c2"
+        c.cyl(x, Z + 5.5, 1.75, 7.9, 11.5, tank, "c3")
+    pipe = ["k", "c1", "c2", "c3", "white", "white"]
+    c.tube((-9.0, 8.9, Z + 5.5), (8.0, 8.9, Z + 5.5), .34, .34, pipe)
+    c.tube((8.0, 8.9, Z + 5.5), (15.2, 8.9, Z + 5.5), .34, .34, pipe)
+    c.tube((15.2, 9.0, Z + 5.5), (15.2, 10.4, Z + 13), .34, .34, pipe)
+    for x in (9.4, 12.4, 14.9):
+        c.tube((x, 8.9, Z + 5.45), (x + .35, 8.9, Z + 5.45), .46, .46, ["k", "c1", "c1", "c2", "c3"])
+
+
+    # the offices' near side, which only shows from here
+    side = lambda s, t, px: "c3" if t > 6.15 else "c2" if t % 2.05 > 1.72 or s < .3 or s > 2.0 else "k" if abs(s - 1.15) < .07 else "s1" if (s + t) % 5 < .9 else "u0"
+    c.quad((-7.4, 0, Z), (0, 0, -2.2), (0, 3.2, 0), lambda s, t, px: "c2" if t > 3 else "b1" if .5 < t < .75 else "k")
+    c.quad((-7.0, 3.2, Z + .25), (0, 0, -2.1), (0, 6.7, 0), side)
+
+
+def transformer(a, c, x, z):
+    """The power comes in here now, instead of from the boilers."""
+    c.cyl(x, z, 1.15, 0, 2.5, lambda q, y, px: "k" if y < .2 else "y" if abs(q) < .24 and .5 < y < 1.2 else "k" if abs(q) < .74 and (q * 5) % 1 < .34 and .3 < y < 1.7 else "white" if q < -.1 else "c3" if q < .6 else "c2", "white")
+    for dx in (-.66, 0, .66):
+        c.cyl(x + dx, z, .17, 2.5, 4.5, lambda q, y, px: "b1")
+        for k in range(5):                                        # its ribs
+            c.cyl(x + dx, z - .1, .29 - .015 * k, 2.6 + .4 * k, 2.82 + .4 * k, lambda q, y, px: "b1" if q > .45 else "red", "red")
+
+
+def desalination_rebuilt():
+    return desalination_plant(True)
 
 
 def power_plant():
@@ -347,4 +443,4 @@ def power_plant():
     return a
 
 
-PLACES = [("desalination_plant", "Desalination Plant"), ("power_plant", "Power Plant")]
+PLACES = [("desalination_plant", "Desalination Plant"), ("desalination_rebuilt", "Desalination Plant"), ("power_plant", "Power Plant")]

@@ -1,7 +1,60 @@
-mapscripts FiveIsland_MemorialPillar_MapScripts {}
+mapscripts FiveIsland_MemorialPillar_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // the surveyor goes once Morty's been beaten, and the lights come back when he does
+        if (flag(FLAG_SEVII_BADGE05_GET)) {
+            setflag(FLAG_TEMP_11)
+        }
+        if (var(VAR_SEVII_FIVE) < SEVII_FIVE_GYM_OPEN) {
+            setflag(FLAG_TEMP_12)
+        }
+    }
+}
 
 script FiveIsland_MemorialPillar_EventScript_MemorialMan {
-    msgbox(format("I come every day to polish this pillar for my old partner. It helps me remember."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (var(VAR_SEVII_FIVE) >= SEVII_FIVE_GYM_OPEN) {
+        msgbox(format("They came back on their own, just after dark. Round and round, as if they'd never been away.\pThank you. I don't know which one is mine. I say good evening to all of them, to be safe."))
+        release
+        end
+    }
+    if (!flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("I come every day to polish this pillar for my old partner. It helps me remember."))
+        release
+        end
+    }
+    if (var(VAR_SEVII_FIVE) == SEVII_FIVE_CAVE) {
+        msgbox(format("You found him? Oh, that's good news. And he's gone on to the resort? Then so should you. He's no good at being cross with people."))
+        release
+        end
+    }
+    if (var(VAR_SEVII_FIVE) == 0) {
+        msgbox(format("I come every day to polish this pillar for my old partner.\pThere used to be lights here of an evening. Little ones, going round and round the stone. We all liked to think we knew who they were.\pThey went last week. They went in a line, out over the sea to the north, as if somebody had hold of a string."))
+        setvar(VAR_SEVII_FIVE, SEVII_FIVE_ASKED)
+    }
+    msgbox(format("Morty followed them to Lost Cave, out past Resort Gorgeous. That's our Gym Leader. Purple scarf, and never in a hurry.\pHe ought to be back by now. It's easy to go round in circles in there.\pMy partner never did. She'd look at the rocks in a room, and off she'd go. Three for the east, she had it. Like the hours on a clock."))
+    release
+    end
+}
+
+script FiveIsland_MemorialPillar_EventScript_Surveyor {
+    lock
+    faceplayer
+    if (var(VAR_SEVII_FIVE) >= SEVII_FIVE_GYM_OPEN) {
+        msgbox(format("Grand Table still wants it moved. I've told them the ground's too hard.\pIt isn't. But one of those lights sat on my tape measure last night, and I haven't liked to mention it to the office."))
+    } else {
+        msgbox(format("Good morning! I'm from Grand Table. You'd have the finest view in the islands from our terrace, if it weren't for this stone. So we've offered to move it. Only thirty metres!\pI thought people would shout at me. They've brought me sandwiches. It's making it very hard to measure."))
+    }
+    release
+    end
+}
+
+script FiveIsland_MemorialPillar_EventScript_Spirit {
+    lockall
+    playse(SE_M_CONFUSE_RAY)
+    msgbox(format("It dips, once, as if it knew you, and goes on round the pillar."))
+    releaseall
+    end
 }
 
 script FiveIsland_MemorialPillar_EventScript_Milo {
@@ -10,15 +63,15 @@ script FiveIsland_MemorialPillar_EventScript_Milo {
 }
 
 text FiveIsland_MemorialPillar_Text_MiloIntro {
-    format("My birds soar over Five Isle! Battle!")
+    format("Look up! No, higher! That's my team!")
 }
 
 text FiveIsland_MemorialPillar_Text_MiloDefeat {
-    format("Grounded!")
+    format("Come down, everybody. Well flown.")
 }
 
 text FiveIsland_MemorialPillar_Text_MiloPost {
-    format("A ferry hops between the islands from every harbour.")
+    format("I bring them up here to say hello to my first Pidgey. It'd have liked you.")
 }
 
 script FiveIsland_MemorialPillar_EventScript_Chaz {
@@ -31,11 +84,11 @@ text FiveIsland_MemorialPillar_Text_ChazIntro {
 }
 
 text FiveIsland_MemorialPillar_Text_ChazDefeat {
-    format("My birds lost their wind.")
+    format("And there goes the wind.")
 }
 
 text FiveIsland_MemorialPillar_Text_ChazPost {
-    format("People come here to remember POKéMON they've lost. It's very quiet.")
+    format("People come here to remember Pokémon they've lost. Nobody minds if you talk out loud.")
 }
 
 script FiveIsland_MemorialPillar_EventScript_Harold {
@@ -44,18 +97,18 @@ script FiveIsland_MemorialPillar_EventScript_Harold {
 }
 
 text FiveIsland_MemorialPillar_Text_HaroldIntro {
-    format("Hoo! Hoo! Battle me!")
+    format("Hoo! Did you hear that? That wasn't me!")
 }
 
 text FiveIsland_MemorialPillar_Text_HaroldDefeat {
-    format("My owl saw that coming...")
+    format("Hoo dear.")
 }
 
 text FiveIsland_MemorialPillar_Text_HaroldPost {
-    format("A ferry hops between the islands from every harbour.")
+    format("Noctowl won't sit near that fellow with the tape measure. I'd listen to a Noctowl.")
 }
 
 script FiveIsland_MemorialPillar_EventScript_Memorial {
-    msgbox(format("In memory of a dear partner.\n"
-        "The stone is clean and freshly polished."), MSGBOX_SIGN)
+    msgbox(format("Here we remember the Pokémon who walked with us.\p"
+        "The stone is clean, and somebody has just polished it."), MSGBOX_SIGN)
 }

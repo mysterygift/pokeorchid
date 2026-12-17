@@ -23,13 +23,31 @@
       "map": "MAP_SIX_ISLAND",
       "offset": -22,
       "direction": "right"
+    },
+    {
+      "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_D",
+      "offset": 0,
+      "direction": "dive"
     }
   ],
   "object_events": [
     {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 34,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SHELL_BELL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SEVII_SEA_ROUTE_D_SHELL_BELL"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M",
-      "x": 10,
-      "y": 4,
+      "x": 20,
+      "y": 11,
       "elevation": 1,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 2,
@@ -41,8 +59,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
-      "x": 26,
-      "y": 5,
+      "x": 22,
+      "y": 18,
       "elevation": 1,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 2,
@@ -50,6 +68,32 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SeviiSeaRouteD_EventScript_Swimmer2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M",
+      "x": 24,
+      "y": 8,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SeviiSeaRouteD_EventScript_Cadoc",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F",
+      "x": 22,
+      "y": 44,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "SeviiSeaRouteD_EventScript_Thalassa",
       "flag": "0"
     }
   ],

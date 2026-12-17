@@ -12,7 +12,7 @@ The mockups are in `dev_scripts/sevii/mockups/`. "Cave" shows every time you go 
 | **Magma Pass** | Under Mt. Ember, through the Ruby's chamber | Cave | A steamy dark-red cavern in Fiery Path's rock, with a wide lake of Mt. Chimney's bright lava against the back wall and steam drifting over it | `two_caves.png`, bottom left |
 | **Ember Vents** (new) | The climb to the Tin Shrine, from Mt. Ember's east side | Cave | Fiery Path's rock and steam, with no lava. It could share Mt. Ember's picture if a separate one isn't worth it | `ember_vents.png`, left |
 | **Whirl Sea** (no picture) | You swim in from the sea route without a door, and pictures only show on going through a door | - | - | `whirl_sea.png`, left |
-| **Nine Island** | New, west of the others | Open air | Navel Rock over a village of traditional houses in three steps, seen from the harbour | `nine_island.png` |
+| **Nine Island** | New, south of Six Island | Open air | Navel Rock over a village of traditional houses in three steps, seen from the harbour | `nine_island.png` |
 | **Navel Rock** | Nine Island | Cave | The path that climbs inside the Rock, with sleeping dragons | Not drawn yet |
 | **Resort Gorgeous** | North of Five Island | Open air | A grand hotel on a small island, all money and no guests | Not drawn yet |
 | **The laboratory** | Under the strait between Six and Seven | Cave | Holon's machines in a cave that was never meant to hold them | Not drawn yet |

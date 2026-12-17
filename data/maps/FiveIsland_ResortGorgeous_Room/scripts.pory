@@ -1,0 +1,26 @@
+// The player's free room at Resort Gorgeous, with Tycoon Lee's compliments
+mapscripts FiveIsland_ResortGorgeous_Room_MapScripts {}
+
+script FiveIsland_ResortGorgeous_Room_EventScript_Bed {
+    lockall
+    msgbox(format("It's a very soft bed, and somebody has left a chocolate on the pillow. Have a lie-down?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        special(HealPlayerParty)
+        playfanfare(MUS_HEAL)
+        waitfanfare
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+        msgbox(format("You and your Pokémon feel well rested."))
+    }
+    releaseall
+    end
+}
+
+script FiveIsland_ResortGorgeous_Room_EventScript_Window {
+    msgbox(format("The sea's as flat as a plate, all the way to Kanto."), MSGBOX_SIGN)
+}
+
+script FiveIsland_ResortGorgeous_Room_EventScript_Card {
+    msgbox(format("“With my compliments, partner.”\pOn the back, in very small print: “Guests may be photographed for our brochure.”"), MSGBOX_SIGN)
+}

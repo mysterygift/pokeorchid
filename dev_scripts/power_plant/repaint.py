@@ -8,7 +8,7 @@ import art, ppkit as K
 from PIL import Image
 
 ROOT = K.ROOT; T = 16; five = lambda c: tuple(v >> 3 for v in c[:3])
-PNG = {}; SKIPPED = []                                  # what was left alone: (pixel, metatile, colour there, colours expected)
+PNG = {}; SKIPPED = []; FOLDED = Counter(); ANIMATED = {}                                  # what was left alone: (pixel, metatile, colour there, colours expected)
 
 
 def png(path):
@@ -45,8 +45,9 @@ class Map:
 turn = lambda t, e: tuple(t[(7 - j if e >> 11 & 1 else j) * 8 + (7 - i if e >> 10 & 1 else i)] for j in range(8) for i in range(8))
 
 
-def repaint(m, places, moving=range(0), shade=lambda c: c):
-    """places: [(old drawing, new drawing, x, y) in map pixels, and for a piece with two looks, a test of (cell, metatile) that says which look that is]; moving: animated slots, never touched; shade: what a new colour becomes in this map"""
+def repaint(m, places, moving=range(0), shade=lambda c: c, same={}):
+    """places: [(old drawing, new drawing, x, y) in map pixels, and for a piece with two looks, a test of (cell, metatile) that says which look that is]; moving: animated slots, never touched; shade: what a new colour becomes in this map;
+    same: {an old drawing's colour: what else it may have been packed as}"""
     want = defaultdict(list); tally = Counter()            # a place can have two old looks, such as the tanks' band before and after
     for old, new, X, Y, *when in places:
         for j in range(old.h):
@@ -63,9 +64,10 @@ def repaint(m, places, moving=range(0), shade=lambda c: c):
                 for q in range(64):
                     at = x * T + k % 2 * 8 + q % 8, y * T + k // 2 * 8 + q // 8; p = next((p for p, t in lay if t[q]), None)
                     if at not in want or p is None: continue
-                    new = next((b for a, b, when in want[at] if all(f((x, y), n) for f in when) and max(abs(u - v) for u, v in zip(five(col[p][q]), five(a))) <= 2), None)
+                    new = next((b for a, b, when in want[at] if all(f((x, y), n) for f in when) and min(max(abs(u - v) for u, v in zip(five(col[p][q]), five(o))) for o in (a, *same.get(a, ()))) <= 2), None)
                     if not new: tally["left alone, something else is drawn there"] += 1; SKIPPED.append((at, n, col[p][q], [a for a, b, when in want[at] if all(f((x, y), n) for f in when)])); continue
-                    if e[p] & 1023 in moving: tally["left alone, animated"] += 1; continue
+                    if col[p][q] == new: continue                       # it's been done
+                    if e[p] & 1023 in moving: tally["left alone, animated"] += 1; ANIMATED.setdefault((e[p] & 1023, (7 - q // 8 if e[p] >> 11 & 1 else q // 8) * 8 + (7 - q % 8 if e[p] >> 10 & 1 else q % 8)), set()).add((e[p] >> 12, col[p][q], new)); continue
                     col[p][q] = new; hit.add(p); tally["changed"] += 1
                 for p, _ in lay:
                     w = m.where(e[p] & 1023, y); v = tuple(col[p]) if p in hit else None
@@ -81,6 +83,8 @@ def repaint(m, places, moving=range(0), shade=lambda c: c):
             near = {c: min(range(1, 16), key=lambda i: off(cols[i], c)) for c in n}; cost[p] = (sum(k * off(cols[near[c]], c) ** 2 for c, k in n.items()), p != own), near
         p = min(cost, key=lambda p: cost[p][0]); near = cost[p][1]
         for c in n: worst[round(off(m.pal[p][near[c]], c))] += n[c]
+        for c in n:
+            if off(m.pal[p][near[c]], c) > 1: FOLDED[own, p, c, m.pal[p][near[c]]] += n[c]
         return p, tuple(near[c] if c else 0 for c in v)
     for w, u in uses.items():
         new = {}

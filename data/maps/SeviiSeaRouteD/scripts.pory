@@ -1,9 +1,35 @@
 mapscripts SeviiSeaRouteD_MapScripts {}
 
 script SeviiSeaRouteD_EventScript_Swimmer1 {
-    msgbox(format("Seven Island is west and Six Island is east."), MSGBOX_NPC)
+    msgbox(format("Seven Island's west and Six Island's east. It's a long way, but the water's lovely."), MSGBOX_NPC)
 }
 
 script SeviiSeaRouteD_EventScript_Swimmer2 {
-    msgbox(format("Seven Island is west and Six Island is east."), MSGBOX_NPC)
+    msgbox(format("That dark water's Soval Trench. It goes down further than anybody's been.\pI float over it sometimes and look. It's like being in a plane."), MSGBOX_NPC)
+}
+
+script SeviiSeaRouteD_EventScript_Cadoc {
+    trainerbattle_single(TRAINER_CADOC, SeviiSeaRouteD_Text_CadocIntro, SeviiSeaRouteD_Text_CadocDefeat)
+    msgbox(format("There's a cave at the north end of the trench, right at the bottom. A boulder came down over it years ago, and nobody's shifted it since."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_CadocIntro {
+    format("There's nothing under us but sea! Doesn't that make you want to battle?")
+}
+
+text SeviiSeaRouteD_Text_CadocDefeat {
+    format("Now it makes me want a towel.")
+}
+
+script SeviiSeaRouteD_EventScript_Thalassa {
+    trainerbattle_single(TRAINER_THALASSA, SeviiSeaRouteD_Text_ThalassaIntro, SeviiSeaRouteD_Text_ThalassaDefeat)
+    msgbox(format("There are two trenches here, did you know? The little one's just east of us, and hardly anybody bothers with it."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_ThalassaIntro {
+    format("You came all this way south? Nobody comes south! Let's make it worth your while.")
+}
+
+text SeviiSeaRouteD_Text_ThalassaDefeat {
+    format("Oh, that was worth mine!")
 }

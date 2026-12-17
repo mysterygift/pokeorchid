@@ -2,7 +2,7 @@ mapscripts SeviiSeaRouteC_MapScripts {}
 
 script SeviiSeaRouteC_EventScript_Swimmer1 {
     trainerbattle_single(TRAINER_SEVII_RORY, SeviiSeaRouteC_Text_Swimmer1Intro, SeviiSeaRouteC_Text_Swimmer1Defeat)
-    msgbox(SeviiSeaRouteC_Text_Swimmer1Post, MSGBOX_AUTOCLOSE)
+    msgbox(format("The currents are gentle today. Perfect for a long swim."), MSGBOX_AUTOCLOSE)
 }
 
 text SeviiSeaRouteC_Text_Swimmer1Intro {
@@ -13,13 +13,9 @@ text SeviiSeaRouteC_Text_Swimmer1Defeat {
     format("I'm sunk!")
 }
 
-text SeviiSeaRouteC_Text_Swimmer1Post {
-    format("The currents are gentle today. Perfect for a long swim.")
-}
-
 script SeviiSeaRouteC_EventScript_Swimmer2 {
     trainerbattle_single(TRAINER_SEVII_LANA, SeviiSeaRouteC_Text_Swimmer2Intro, SeviiSeaRouteC_Text_Swimmer2Defeat)
-    msgbox(SeviiSeaRouteC_Text_Swimmer2Post, MSGBOX_AUTOCLOSE)
+    msgbox(format("There's a garden under here, if you can Dive. It's all weed and Corsola. I go down when it rains."), MSGBOX_AUTOCLOSE)
 }
 
 text SeviiSeaRouteC_Text_Swimmer2Intro {
@@ -27,13 +23,29 @@ text SeviiSeaRouteC_Text_Swimmer2Intro {
 }
 
 text SeviiSeaRouteC_Text_Swimmer2Defeat {
-    format("I need a rest...")
-}
-
-text SeviiSeaRouteC_Text_Swimmer2Post {
-    format("Sometimes Lapras swim past these islands. It's beautiful.")
+    format("I need a rest…")
 }
 
 script SeviiSeaRouteC_EventScript_Swimmer3 {
-    msgbox(format("Four Island is north and Five Island is east of here."), MSGBOX_NPC)
+    msgbox(format("Four Island's north and Five Island's east. The sandbar's halfway, so that's where you have your lunch."), MSGBOX_NPC)
+}
+
+script SeviiSeaRouteC_EventScript_Amos {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_SEA_DIVE_BALLS)) {
+        msgbox(format("Nothing's biting. It's a perfect day."))
+        release
+        end
+    }
+    msgbox(format("Shh.\p…\pYou came up the beach without splashing. People always splash.\pHere. I only ever need the one."))
+    giveitem(ITEM_DIVE_BALL, 5)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("No room? Never mind. They'll keep, and so will I."))
+        release
+        end
+    }
+    setflag(FLAG_SEVII_SEA_DIVE_BALLS)
+    release
+    end
 }

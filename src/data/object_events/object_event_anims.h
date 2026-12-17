@@ -1211,6 +1211,40 @@ static const union AnimCmd *const sAnimTable_MartSign[] = {
     sAnim_MartSignSpin,
 };
 
+static const union AnimCmd sAnim_Wisp[] =
+{
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_FRAME(2, 8),
+    ANIMCMD_FRAME(3, 8),
+    ANIMCMD_JUMP(0),
+};
+
+// The same flicker, whichever way it's going
+static const union AnimCmd *const sAnimTable_Wisp[] = {
+    [0 ... ANIM_STD_COUNT - 1] = sAnim_Wisp,
+};
+
+static const union AnimCmd sAnim_CounterOn[] =
+{
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_CounterOff[] =
+{
+    ANIMCMD_FRAME(1, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_BigCounter[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_CounterOn,
+    [ANIM_STD_FACE_NORTH] = sAnim_CounterOff,
+    [ANIM_STD_FACE_WEST ... ANIM_STD_GO_SOUTH] = sAnim_CounterOn,
+    [ANIM_STD_GO_NORTH] = sAnim_CounterOff,
+    [ANIM_STD_GO_WEST ... ANIM_STD_COUNT - 1] = sAnim_CounterOn,
+};
+
 static const union AnimCmd *const sAnimTable_Inanimate[] = {
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };

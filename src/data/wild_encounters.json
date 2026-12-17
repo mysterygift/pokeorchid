@@ -36731,6 +36731,1239 @@
           }
         },
         {
+          "map": "MAP_NINE_ISLAND",
+          "base_label": "gSevii_NineIsland",
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM14",
+          "base_label": "gSevii_FiveIslandLostCaveRoom14",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM13",
+          "base_label": "gSevii_FiveIslandLostCaveRoom13",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM12",
+          "base_label": "gSevii_FiveIslandLostCaveRoom12",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM11",
+          "base_label": "gSevii_FiveIslandLostCaveRoom11",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM10",
+          "base_label": "gSevii_FiveIslandLostCaveRoom10",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM9",
+          "base_label": "gSevii_FiveIslandLostCaveRoom9",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM8",
+          "base_label": "gSevii_FiveIslandLostCaveRoom8",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM7",
+          "base_label": "gSevii_FiveIslandLostCaveRoom7",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM6",
+          "base_label": "gSevii_FiveIslandLostCaveRoom6",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM5",
+          "base_label": "gSevii_FiveIslandLostCaveRoom5",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM4",
+          "base_label": "gSevii_FiveIslandLostCaveRoom4",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM3",
+          "base_label": "gSevii_FiveIslandLostCaveRoom3",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM2",
+          "base_label": "gSevii_FiveIslandLostCaveRoom2",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM1",
+          "base_label": "gSevii_FiveIslandLostCaveRoom1",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MURKROW"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_DUSCLOPS"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DUSCLOPS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS",
+          "base_label": "gSevii_FiveIslandResortGorgeous",
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_WATER_LABYRINTH",
+          "base_label": "gSevii_FiveIslandWaterLabyrinth",
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
           "base_label": "gSevii_SixIslandAlteringCave",
           "land_mons": {
@@ -49574,6 +50807,40 @@
           }
         },
         {
+          "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_A",
+          "base_label": "gSevii_UnderwaterSeviiSeaRouteA",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 59,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 56,
+                "max_level": 59,
+                "species": "SPECIES_CLAMPERL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 60,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MANTYKE"
+              },
+              {
+                "min_level": 58,
+                "max_level": 61,
+                "species": "SPECIES_LANTURN"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_SEVII_SEA_ROUTE_B",
           "base_label": "gSevii_SeviiSeaRouteB",
           "water_mons": {
@@ -49603,6 +50870,40 @@
                 "min_level": 62,
                 "max_level": 63,
                 "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_B",
+          "base_label": "gSevii_UnderwaterSeviiSeaRouteB",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_CLAMPERL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 61,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_HUNTAIL"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_GOREBYSS"
               }
             ]
           }
@@ -49697,6 +50998,40 @@
           }
         },
         {
+          "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_C",
+          "base_label": "gSevii_UnderwaterSeviiSeaRouteC",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GOREBYSS"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_SEVII_SEA_ROUTE_D",
           "base_label": "gSevii_SeviiSeaRouteD",
           "water_mons": {
@@ -49781,6 +51116,40 @@
                 "min_level": 59,
                 "max_level": 62,
                 "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_D",
+          "base_label": "gSevii_UnderwaterSeviiSeaRouteD",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_HUNTAIL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOREBYSS"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_KINGDRA"
               }
             ]
           }

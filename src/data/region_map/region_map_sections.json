@@ -1235,9 +1235,11 @@
     },
     {
       "id": "MAPSEC_LOST_CAVE",
-      "name": "LOST CAVE",
-      "height": 0,
-      "width": 0
+      "name": "Lost Cave",
+      "x": 18,
+      "y": 9,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_PATTERN_BUSH",
@@ -1429,7 +1431,11 @@
     },
     {
       "id": "MAPSEC_NAVEL_ROCK",
-      "name": "NAVEL ROCK"
+      "name": "Navel Rock",
+      "x": 18,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_TRAINER_HILL",
@@ -1652,6 +1658,36 @@
       "y": 0,
       "width": 1,
       "height": 3
+    },
+    {
+      "id": "MAPSEC_FIVE_RESORT_GORGEOUS",
+      "name": "Resort Gorgeous",
+      "x": 16,
+      "y": 9,
+      "width": 3,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_FIVE_WATER_LABYRINTH",
+      "name": "Water Labyrinth",
+      "x": 14,
+      "y": 10,
+      "width": 3,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_SOVAL_TRENCH",
+      "name": "Soval Trench",
+      "height": 0,
+      "width": 0
+    },
+    {
+      "id": "MAPSEC_NINE_ISLAND",
+      "name": "Nine Island",
+      "x": 18,
+      "y": 13,
+      "width": 1,
+      "height": 1
     }
   ]
 }

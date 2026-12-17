@@ -1,0 +1,8 @@
+// See FiveIsland_LostCave_Entrance
+mapscripts FiveIsland_LostCave_Room10_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_SEVII_LEAGUE_SIGNED) || var(VAR_SEVII_FIVE) >= SEVII_FIVE_CAVE) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
