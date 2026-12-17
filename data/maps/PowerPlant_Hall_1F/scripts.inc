@@ -187,14 +187,14 @@ PowerPlant_Hall_EventScript_GantryGrunt::
 
 PowerPlant_Hall_EventScript_Mo_Text_0:
 # 12 "data/maps/PowerPlant_Hall_1F/scripts.pory"
-	.string "Mo: There you are. The batteries give us\n"
-	.string "5 MW in here. Everything else is going\l"
-	.string "down to the basement, and I can't see\l"
-	.string "what for.\p"
-	.string "The lift's in the gallery at the back,\n"
-	.string "and the only way there is along the\l"
-	.string "gantries upstairs.\p"
-	.string "Go on. I'll keep this door open.$"
+	.string "Mo: There you are. We're on batteries in\n"
+	.string "here. Everything else is going down to\l"
+	.string "the basement, and I can't see what for.\p"
+	.string "The lift's at the back, along the\n"
+	.string "gantries upstairs. See if you can\l"
+	.string "redirect some power to the doors and\l"
+	.string "make your way through.\p"
+	.string "I'll keep this one open.$"
 
 PowerPlant_Hall_EventScript_SweeperAfter_Text_0:
 # 16 "data/maps/PowerPlant_Hall_1F/scripts.pory"
@@ -227,38 +227,32 @@ PowerPlant_Hall_EventScript_LiftDoor_Text_1:
 
 PowerPlant_Hall_EventScript_WorkshopWorker_Text_0:
 # 66 "data/maps/PowerPlant_Hall_1F/scripts.pory"
-	.string "Those stairs go up to the west gantry.\n"
-	.string "There's a beam from it to the first\l"
-	.string "island.\p"
-	.string "If you fall, you'll land on the hall floor.\n"
-	.string "Some of us do it to save the stairs.$"
+	.string "Those stairs go up to the gantries. If\n"
+	.string "you fall off a beam, you'll land back\l"
+	.string "down here. Some of us do it to save the\l"
+	.string "stairs.$"
 
 PowerPlant_Hall_EventScript_Osman_Text_0:
 # 71 "data/maps/PowerPlant_Hall_1F/scripts.pory"
-	.string "There are two standby sets in here, one\n"
-	.string "in the Store and one in the Cooling\l"
-	.string "room.\p"
-	.string "They're worth 1 MW each. Start them\n"
-	.string "when you can.$"
+	.string "If you find a standby set, start it up.\n"
+	.string "We need all the power we can get.$"
 
 PowerPlant_Hall_EventScript_Lim_Text_0:
 # 79 "data/maps/PowerPlant_Hall_1F/scripts.pory"
-	.string "The Control room is through there. Its\n"
-	.string "board's on the wall between the\l"
-	.string "generators.\p"
-	.string "It only wants 1 MW.$"
+	.string "The Control room's through there, if you\n"
+	.string "can get it open.$"
 
 PowerPlant_Hall_EventScript_Percy_Text_0:
 # 87 "data/maps/PowerPlant_Hall_1F/scripts.pory"
-	.string "One of these boards moves a bridge\n"
+	.string "One of these boards moves a platform\n"
 	.string "upstairs. I've been sending it in and\l"
 	.string "out all morning.$"
 
 PowerPlant_Hall_EventScript_Chua_Text_0:
 # 95 "data/maps/PowerPlant_Hall_1F/scripts.pory"
-	.string "Take the stairs. The Crane bridge joins\n"
-	.string "the two islands, and its board is up\l"
-	.string "there on the wall.$"
+	.string "Take the stairs. There's a platform up\n"
+	.string "there that extends out from the\l"
+	.string "gantry, if you can get power to it.$"
 
 PowerPlant_Hall_EventScript_Jax_Text_0:
 # 103 "data/maps/PowerPlant_Hall_1F/scripts.pory"
@@ -278,9 +272,9 @@ PowerPlant_Hall_EventScript_GalleryGruntF_Text_0:
 
 PowerPlant_Hall_EventScript_Nadir_Text_0:
 # 131 "data/maps/PowerPlant_Hall_1F/scripts.pory"
-	.string "They went along to the gallery. The\n"
-	.string "North bridge is the only way, and its\l"
-	.string "board's down in the Store.$"
+	.string "They went along to the gallery, and\n"
+	.string "pulled the platform in after them. There\l"
+	.string "must be a board for it downstairs.$"
 
 PowerPlant_Hall_EventScript_Tan_Text_0:
 # 139 "data/maps/PowerPlant_Hall_1F/scripts.pory"
