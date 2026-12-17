@@ -404,13 +404,13 @@ script ChoiStory_EventScript_Jetty {
     msgbox(format("The quiet girl takes the chart out of your hands, and looks at it for a long time. Then she gives it back to you, and smiles."))
     closemessage
     playse(SE_M_MORNING_SUN)
-    fadescreen(FADE_TO_WHITE)
+    fadescreenswapbuffers(FADE_TO_WHITE)
     removeobject(LOCALID_TOSA_PORT_CHOI_GIRL)
     clearflag(FLAG_TEMP_6)
     addobject(LOCALID_TOSA_PORT_LATIAS)
     waitse
     delay(20)
-    fadescreen(FADE_FROM_WHITE)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
     playmoncry(SPECIES_LATIAS, CRY_MODE_NORMAL)
     waitmoncry
     applymovement(LOCALID_TOSA_PORT_LATIAS, moves(delay_16 * 2, emote_heart, delay_16 * 3, walk_fast_left * 2, walk_fast_up, walk_fast_left * 2, face_left))

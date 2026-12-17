@@ -687,7 +687,7 @@ ChoiStory_EventScript_Jetty::
 # 406 "data/scripts/tycoon_choi.pory"
 	playse SE_M_MORNING_SUN
 # 407 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 # 408 "data/scripts/tycoon_choi.pory"
 	removeobject LOCALID_TOSA_PORT_CHOI_GIRL
 # 409 "data/scripts/tycoon_choi.pory"
@@ -699,7 +699,7 @@ ChoiStory_EventScript_Jetty::
 # 412 "data/scripts/tycoon_choi.pory"
 	delay 20
 # 413 "data/scripts/tycoon_choi.pory"
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 # 414 "data/scripts/tycoon_choi.pory"
 	playmoncry SPECIES_LATIAS, CRY_MODE_NORMAL
 # 415 "data/scripts/tycoon_choi.pory"
