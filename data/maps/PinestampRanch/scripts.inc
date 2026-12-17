@@ -29,7 +29,7 @@ PinestampRanch_EventScript_OpenRoad::
 # 26 "data/maps/PinestampRanch/scripts.pory"
 	closemessage
 # 27 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 28 "data/maps/PinestampRanch/scripts.pory"
 	clearflag FLAG_TEMP_15
 # 29 "data/maps/PinestampRanch/scripts.pory"
@@ -49,7 +49,7 @@ PinestampRanch_EventScript_OpenRoad::
 # 36 "data/maps/PinestampRanch/scripts.pory"
 	delay 30
 # 37 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 38 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_OpenRoad_Text_4
 # 39 "data/maps/PinestampRanch/scripts.pory"
@@ -61,13 +61,13 @@ PinestampRanch_EventScript_OpenRoad::
 # 42 "data/maps/PinestampRanch/scripts.pory"
 	startquest QUEST_RANCH_PADDOCK
 # 43 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 44 "data/maps/PinestampRanch/scripts.pory"
 	removeobject LOCALID_PINESTAMP_DENG
 # 45 "data/maps/PinestampRanch/scripts.pory"
 	delay 16
 # 46 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 47 "data/maps/PinestampRanch/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
 # 48 "data/maps/PinestampRanch/scripts.pory"
@@ -500,7 +500,7 @@ PinestampRanch_EventScript_OfferPaddock_6:
 # 230 "data/maps/PinestampRanch/scripts.pory"
 	copyvar VAR_0x8004, VAR_0x8006
 # 231 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 232 "data/maps/PinestampRanch/scripts.pory"
 	playse SE_SHOP
 # 233 "data/maps/PinestampRanch/scripts.pory"
@@ -520,7 +520,7 @@ PinestampRanch_EventScript_OfferPaddock_6:
 # 240 "data/maps/PinestampRanch/scripts.pory"
 	delay 30
 # 241 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 242 "data/maps/PinestampRanch/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
 # 243 "data/maps/PinestampRanch/scripts.pory"
@@ -854,7 +854,7 @@ PinestampRanch_EventScript_BringPair:
 # 381 "data/maps/PinestampRanch/scripts.pory"
 	closemessage
 # 382 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 383 "data/maps/PinestampRanch/scripts.pory"
 	playmoncry SPECIES_WOOLOO, CRY_MODE_NORMAL
 # 384 "data/maps/PinestampRanch/scripts.pory"
@@ -862,7 +862,7 @@ PinestampRanch_EventScript_BringPair:
 # 385 "data/maps/PinestampRanch/scripts.pory"
 	callnative Ranch_BringPairHere
 # 386 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 387 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_BringPair_Text_1
 # 388 "data/maps/PinestampRanch/scripts.pory"
@@ -999,7 +999,7 @@ PinestampRanch_EventScript_Tip:
 # 461 "data/maps/PinestampRanch/scripts.pory"
 	case RANCH_TIP_BRUSH, PinestampRanch_EventScript_Tip_14
 # 464 "data/maps/PinestampRanch/scripts.pory"
-	message PinestampRanch_EventScript_Tip_Text_12
+	message PinestampRanch_EventScript_Tip_Text_11
 PinestampRanch_EventScript_Tip_1:
 	return
 
@@ -1045,22 +1045,22 @@ PinestampRanch_EventScript_Tip_10:
 
 PinestampRanch_EventScript_Tip_11:
 # 456 "data/maps/PinestampRanch/scripts.pory"
-	message PinestampRanch_EventScript_Tip_Text_8
+	message gStringVar4
 	goto PinestampRanch_EventScript_Tip_1
 
 PinestampRanch_EventScript_Tip_12:
 # 458 "data/maps/PinestampRanch/scripts.pory"
-	message PinestampRanch_EventScript_Tip_Text_9
+	message PinestampRanch_EventScript_Tip_Text_8
 	goto PinestampRanch_EventScript_Tip_1
 
 PinestampRanch_EventScript_Tip_13:
 # 460 "data/maps/PinestampRanch/scripts.pory"
-	message PinestampRanch_EventScript_Tip_Text_10
+	message PinestampRanch_EventScript_Tip_Text_9
 	goto PinestampRanch_EventScript_Tip_1
 
 PinestampRanch_EventScript_Tip_14:
 # 462 "data/maps/PinestampRanch/scripts.pory"
-	message PinestampRanch_EventScript_Tip_Text_11
+	message PinestampRanch_EventScript_Tip_Text_10
 	goto PinestampRanch_EventScript_Tip_1
 
 
@@ -1154,7 +1154,7 @@ PinestampRanch_EventScript_Build_1:
 # 523 "data/maps/PinestampRanch/scripts.pory"
 	closemessage
 # 524 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 525 "data/maps/PinestampRanch/scripts.pory"
 	playse SE_SHOP
 # 526 "data/maps/PinestampRanch/scripts.pory"
@@ -1176,7 +1176,7 @@ PinestampRanch_EventScript_Build_1:
 # 534 "data/maps/PinestampRanch/scripts.pory"
 	delay 30
 # 535 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 536 "data/maps/PinestampRanch/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
 # 537 "data/maps/PinestampRanch/scripts.pory"
@@ -1315,7 +1315,7 @@ PinestampRanch_EventScript_Hands_11:
 # 576 "data/maps/PinestampRanch/scripts.pory"
 	closemessage
 # 577 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 578 "data/maps/PinestampRanch/scripts.pory"
 	copyvar VAR_0x8004, VAR_0x8009
 # 579 "data/maps/PinestampRanch/scripts.pory"
@@ -1323,7 +1323,7 @@ PinestampRanch_EventScript_Hands_11:
 # 580 "data/maps/PinestampRanch/scripts.pory"
 	delay 16
 # 581 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 582 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_Hands_Text_2
 	return
@@ -1333,7 +1333,7 @@ PinestampRanch_EventScript_Hire:
 # 597 "data/maps/PinestampRanch/scripts.pory"
 	closemessage
 # 598 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 599 "data/maps/PinestampRanch/scripts.pory"
 	copyvar VAR_0x8004, VAR_0x8009
 # 600 "data/maps/PinestampRanch/scripts.pory"
@@ -1354,7 +1354,7 @@ PinestampRanch_EventScript_Hire:
 # 612 "data/maps/PinestampRanch/scripts.pory"
 	waitse
 # 613 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 614 "data/maps/PinestampRanch/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
 # 615 "data/maps/PinestampRanch/scripts.pory"
@@ -1367,7 +1367,7 @@ PinestampRanch_EventScript_Hire:
 
 PinestampRanch_EventScript_Hire_2:
 # 606 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 607 "data/maps/PinestampRanch/scripts.pory"
 	playse SE_FAILURE
 # 608 "data/maps/PinestampRanch/scripts.pory"
@@ -1445,7 +1445,7 @@ PinestampRanch_EventScript_BuyHatchery:
 # 662 "data/maps/PinestampRanch/scripts.pory"
 	closemessage
 # 663 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 664 "data/maps/PinestampRanch/scripts.pory"
 	playse SE_SHOP
 # 665 "data/maps/PinestampRanch/scripts.pory"
@@ -1467,7 +1467,7 @@ PinestampRanch_EventScript_BuyHatchery:
 # 673 "data/maps/PinestampRanch/scripts.pory"
 	delay 30
 # 674 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 675 "data/maps/PinestampRanch/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
 # 676 "data/maps/PinestampRanch/scripts.pory"
@@ -1548,7 +1548,7 @@ PinestampRanch_EventScript_Order_10:
 # 728 "data/maps/PinestampRanch/scripts.pory"
 	closemessage
 # 729 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 730 "data/maps/PinestampRanch/scripts.pory"
 	callnative Ranch_SellToOrderHere
 # 731 "data/maps/PinestampRanch/scripts.pory"
@@ -1560,7 +1560,7 @@ PinestampRanch_EventScript_Order_10:
 # 734 "data/maps/PinestampRanch/scripts.pory"
 	waitse
 # 735 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 736 "data/maps/PinestampRanch/scripts.pory"
 	compare VAR_0x8009, TRUE
 	goto_if_eq PinestampRanch_EventScript_Order_19
@@ -2140,7 +2140,7 @@ PinestampRanch_EventScript_TakeAnimal_9:
 # 1008 "data/maps/PinestampRanch/scripts.pory"
 	closemessage
 # 1009 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 1010 "data/maps/PinestampRanch/scripts.pory"
 	callnative Ranch_TakeHere
 # 1011 "data/maps/PinestampRanch/scripts.pory"
@@ -2152,7 +2152,7 @@ PinestampRanch_EventScript_TakeAnimal_9:
 # 1014 "data/maps/PinestampRanch/scripts.pory"
 	delay 16
 # 1015 "data/maps/PinestampRanch/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 1016 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_TakeAnimal_Text_3
 	goto PinestampRanch_EventScript_TakeAnimal_8
@@ -2387,20 +2387,22 @@ PinestampRanch_EventScript_Shed_1:
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampRanch_EventScript_Shed_6
 # 1119 "data/maps/PinestampRanch/scripts.pory"
-	msgbox PinestampRanch_EventScript_Shed_Text_2, MSGBOX_YESNO
+	callnative Ranch_GetShedHere
 # 1120 "data/maps/PinestampRanch/scripts.pory"
+	msgbox gStringVar4, MSGBOX_YESNO
+# 1121 "data/maps/PinestampRanch/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq PinestampRanch_EventScript_Shed_9
-# 1123 "data/maps/PinestampRanch/scripts.pory"
-	callnative Ranch_CollectAllHere
 # 1124 "data/maps/PinestampRanch/scripts.pory"
+	callnative Ranch_CollectAllHere
+# 1125 "data/maps/PinestampRanch/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampRanch_EventScript_Shed_12
-# 1128 "data/maps/PinestampRanch/scripts.pory"
-	playse SE_M_SAND_ATTACK
 # 1129 "data/maps/PinestampRanch/scripts.pory"
-	msgbox PinestampRanch_EventScript_Shed_Text_4
+	playse SE_M_SAND_ATTACK
 # 1130 "data/maps/PinestampRanch/scripts.pory"
+	msgbox PinestampRanch_EventScript_Shed_Text_3
+# 1131 "data/maps/PinestampRanch/scripts.pory"
 	compare VAR_0x8005, FALSE
 	goto_if_eq PinestampRanch_EventScript_Shed_15
 PinestampRanch_EventScript_Shed_14:
@@ -2420,66 +2422,66 @@ PinestampRanch_EventScript_Shed_9:
 	return
 
 PinestampRanch_EventScript_Shed_12:
-# 1125 "data/maps/PinestampRanch/scripts.pory"
-	msgbox PinestampRanch_EventScript_Shed_Text_3
+# 1126 "data/maps/PinestampRanch/scripts.pory"
+	msgbox PinestampRanch_EventScript_Shed_Text_2
 	return
 
 PinestampRanch_EventScript_Shed_15:
-# 1131 "data/maps/PinestampRanch/scripts.pory"
-	msgbox PinestampRanch_EventScript_Shed_Text_5
+# 1132 "data/maps/PinestampRanch/scripts.pory"
+	msgbox PinestampRanch_EventScript_Shed_Text_4
 	goto PinestampRanch_EventScript_Shed_14
 
 
 PinestampRanch_EventScript_FillBin:
-# 1137 "data/maps/PinestampRanch/scripts.pory"
-	callnative Ranch_GetFeed
 # 1138 "data/maps/PinestampRanch/scripts.pory"
+	callnative Ranch_GetFeed
+# 1139 "data/maps/PinestampRanch/scripts.pory"
 	compare VAR_0x8006, 0
 	goto_if_eq PinestampRanch_EventScript_FillBin_2
-# 1142 "data/maps/PinestampRanch/scripts.pory"
-	msgbox PinestampRanch_EventScript_FillBin_Text_1, MSGBOX_YESNO
 # 1143 "data/maps/PinestampRanch/scripts.pory"
+	msgbox PinestampRanch_EventScript_FillBin_Text_1, MSGBOX_YESNO
+# 1144 "data/maps/PinestampRanch/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq PinestampRanch_EventScript_FillBin_5
 PinestampRanch_EventScript_FillBin_4:
 	return
 
 PinestampRanch_EventScript_FillBin_2:
-# 1139 "data/maps/PinestampRanch/scripts.pory"
+# 1140 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_FillBin_Text_0
 	return
 
 PinestampRanch_EventScript_FillBin_5:
-# 1144 "data/maps/PinestampRanch/scripts.pory"
-	callnative Ranch_FillBinHere
 # 1145 "data/maps/PinestampRanch/scripts.pory"
+	callnative Ranch_FillBinHere
+# 1146 "data/maps/PinestampRanch/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq PinestampRanch_EventScript_FillBin_7
-# 1148 "data/maps/PinestampRanch/scripts.pory"
-	playse SE_M_SAND_ATTACK
 # 1149 "data/maps/PinestampRanch/scripts.pory"
+	playse SE_M_SAND_ATTACK
+# 1150 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_FillBin_Text_3
 	goto PinestampRanch_EventScript_FillBin_4
 
 PinestampRanch_EventScript_FillBin_7:
-# 1146 "data/maps/PinestampRanch/scripts.pory"
+# 1147 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_FillBin_Text_2
 	goto PinestampRanch_EventScript_FillBin_4
 
 
 PinestampRanch_EventScript_Sign::
-# 1156 "data/maps/PinestampRanch/scripts.pory"
-	callnative Ranch_GetState
 # 1157 "data/maps/PinestampRanch/scripts.pory"
+	callnative Ranch_GetState
+# 1158 "data/maps/PinestampRanch/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq PinestampRanch_EventScript_Sign_2
-# 1160 "data/maps/PinestampRanch/scripts.pory"
+# 1161 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_Sign_Text_1, MSGBOX_SIGN
 PinestampRanch_EventScript_Sign_1:
 	end
 
 PinestampRanch_EventScript_Sign_2:
-# 1158 "data/maps/PinestampRanch/scripts.pory"
+# 1159 "data/maps/PinestampRanch/scripts.pory"
 	msgbox PinestampRanch_EventScript_Sign_Text_0, MSGBOX_SIGN
 	goto PinestampRanch_EventScript_Sign_1
 
@@ -3051,27 +3053,22 @@ PinestampRanch_EventScript_Tip_Text_7:
 	.string "today.$"
 
 PinestampRanch_EventScript_Tip_Text_8:
-# 456 "data/maps/PinestampRanch/scripts.pory"
-	.string "Ready for you to collect:\n"
-	.string "{STR_VAR_1}.$"
-
-PinestampRanch_EventScript_Tip_Text_9:
 # 458 "data/maps/PinestampRanch/scripts.pory"
 	.string "There's an egg rocking about in the\n"
 	.string "straw! It's ready when you are.$"
 
-PinestampRanch_EventScript_Tip_Text_10:
+PinestampRanch_EventScript_Tip_Text_9:
 # 460 "data/maps/PinestampRanch/scripts.pory"
 	.string "There's an egg keeping warm in the\n"
 	.string "straw. It should be ready tomorrow.$"
 
-PinestampRanch_EventScript_Tip_Text_11:
+PinestampRanch_EventScript_Tip_Text_10:
 # 462 "data/maps/PinestampRanch/scripts.pory"
 	.string "{STR_VAR_1} hasn't had a brush\n"
 	.string "today. The better they know you, the\l"
 	.string "more they make!$"
 
-PinestampRanch_EventScript_Tip_Text_12:
+PinestampRanch_EventScript_Tip_Text_11:
 # 464 "data/maps/PinestampRanch/scripts.pory"
 	.string "Fed, brushed and happy, the lot of them.\n"
 	.string "You've a gift for this.$"
@@ -3654,27 +3651,22 @@ PinestampRanch_EventScript_Shed_Text_1:
 	.string "trouble.$"
 
 PinestampRanch_EventScript_Shed_Text_2:
-# 1119 "data/maps/PinestampRanch/scripts.pory"
-	.string "Ready to collect: {STR_VAR_2}. Bring\n"
-	.string "it all in?$"
-
-PinestampRanch_EventScript_Shed_Text_3:
-# 1125 "data/maps/PinestampRanch/scripts.pory"
+# 1126 "data/maps/PinestampRanch/scripts.pory"
 	.string "There's no room for any of it! It can\n"
 	.string "wait here until there is.$"
 
-PinestampRanch_EventScript_Shed_Text_4:
-# 1129 "data/maps/PinestampRanch/scripts.pory"
+PinestampRanch_EventScript_Shed_Text_3:
+# 1130 "data/maps/PinestampRanch/scripts.pory"
 	.string "{PLAYER} collected everything that\n"
 	.string "was ready, all {STR_VAR_1} of it.$"
 
-PinestampRanch_EventScript_Shed_Text_5:
-# 1131 "data/maps/PinestampRanch/scripts.pory"
+PinestampRanch_EventScript_Shed_Text_4:
+# 1132 "data/maps/PinestampRanch/scripts.pory"
 	.string "Well, nearly everything. There wasn't\n"
 	.string "room for the rest, so it can wait here.$"
 
 PinestampRanch_EventScript_FillBin_Text_0:
-# 1139 "data/maps/PinestampRanch/scripts.pory"
+# 1140 "data/maps/PinestampRanch/scripts.pory"
 	.string "The feed bin. There's {STR_VAR_1} in\n"
 	.string "it.\p"
 	.string "There's none in the farm store to fill it\n"
@@ -3682,27 +3674,27 @@ PinestampRanch_EventScript_FillBin_Text_0:
 	.string "from wheat.$"
 
 PinestampRanch_EventScript_FillBin_Text_1:
-# 1142 "data/maps/PinestampRanch/scripts.pory"
+# 1143 "data/maps/PinestampRanch/scripts.pory"
 	.string "The feed bin. There's {STR_VAR_1} in\n"
 	.string "it.\p"
 	.string "Fill it up from the farm store? There's\n"
 	.string "{STR_VAR_2} in there.$"
 
 PinestampRanch_EventScript_FillBin_Text_2:
-# 1146 "data/maps/PinestampRanch/scripts.pory"
+# 1147 "data/maps/PinestampRanch/scripts.pory"
 	.string "The bin's already full to the brim.$"
 
 PinestampRanch_EventScript_FillBin_Text_3:
-# 1149 "data/maps/PinestampRanch/scripts.pory"
+# 1150 "data/maps/PinestampRanch/scripts.pory"
 	.string "Feed added to the bin: {STR_VAR_1}.$"
 
 PinestampRanch_EventScript_Sign_Text_0:
-# 1158 "data/maps/PinestampRanch/scripts.pory"
+# 1159 "data/maps/PinestampRanch/scripts.pory"
 	.string "“Pinestamp Ranch”\n"
 	.string "Somebody's just wiped the moss off.$"
 
 PinestampRanch_EventScript_Sign_Text_1:
-# 1160 "data/maps/PinestampRanch/scripts.pory"
+# 1161 "data/maps/PinestampRanch/scripts.pory"
 	.string "“Pinestamp Ranch”\n"
 	.string "“{PLAYER} and Deng”$"
 

@@ -50,7 +50,7 @@ RanchShow_EventScript_Judge_10:
 # 50 "data/scripts/ranch_shows.pory"
 	closemessage
 # 51 "data/scripts/ranch_shows.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 52 "data/scripts/ranch_shows.pory"
 	copyvar VAR_0x8004, VAR_0x800A
 # 53 "data/scripts/ranch_shows.pory"
@@ -64,7 +64,7 @@ RanchShow_EventScript_Judge_10:
 # 57 "data/scripts/ranch_shows.pory"
 	waitmovement 0
 # 58 "data/scripts/ranch_shows.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 59 "data/scripts/ranch_shows.pory"
 	msgbox RanchShow_EventScript_Judge_Text_8
 # 60 "data/scripts/ranch_shows.pory"
@@ -158,13 +158,13 @@ RanchShow_EventScript_Judge_37:
 # 125 "data/scripts/ranch_shows.pory"
 	closemessage
 # 126 "data/scripts/ranch_shows.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 127 "data/scripts/ranch_shows.pory"
 	callnative RanchShow_GoHomeHere
 # 128 "data/scripts/ranch_shows.pory"
 	delay 20
 # 129 "data/scripts/ranch_shows.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 130 "data/scripts/ranch_shows.pory"
 	faceplayer
 # 131 "data/scripts/ranch_shows.pory"
@@ -630,5 +630,4 @@ RanchShow_EventScript_Board_Text_1:
 RanchShow_EventScript_Board_Text_2:
 # 200 "data/scripts/ranch_shows.pory"
 	.string "“THE PINESTAMP SHOW!\n"
-	.string "At the ranch. Days to go:\l"
-	.string "{STR_VAR_1}”$"
+	.string "Days to go: {STR_VAR_1}”$"

@@ -1401,6 +1401,13 @@ static u32 ListReady(u8 *dest)
     return total;
 }
 
+// Into gStringVar4, for a list that might be too long for anybody to have broken up beforehand
+static void SayReady(const u8 *text)
+{
+    StringExpandPlaceholders(gStringVar4, text);
+    BreakStringAutomatic(gStringVar4, PHONE_TEXT_WIDTH, 2, FONT_NORMAL, SHOW_SCROLL_PROMPT);
+}
+
 // What Deng says when the player calls: the most pressing first. Every page is looked up there and then
 void Ranch_GetPhoneReport(u8 *dest)
 {
@@ -1766,7 +1773,7 @@ void Ranch_LearnCushions(void)
     Allotment_LearnRecipe(ALLOTMENT_RECIPE_CUSHION);
 }
 
-// Something that's true at the moment. VAR_RESULT = RANCH_TIP_*, STR_VAR_1 = who or what
+// Something that's true at the moment. VAR_RESULT = RANCH_TIP_*, STR_VAR_1 = who. For RANCH_TIP_READY, gStringVar4 is all of it
 void Ranch_GetTip(void)
 {
     u32 animal, hungry = NO_ANIMAL, unbrushed = NO_ANIMAL, full = NO_ANIMAL;
@@ -1801,8 +1808,8 @@ void Ranch_GetTip(void)
         gSpecialVar_Result = RANCH_TIP_LOW_FEED;
     else if (Ranch_GetNest(0) == RANCH_NEST_EGG || Ranch_GetNest(1) == RANCH_NEST_EGG)
         gSpecialVar_Result = RANCH_TIP_EGG;
-    else if (ListReady(gStringVar1) != 0)
-        gSpecialVar_Result = RANCH_TIP_READY;
+    else if (ListReady(gStringVar2) != 0)
+        gSpecialVar_Result = RANCH_TIP_READY, SayReady(COMPOUND_STRING("Ready for you to collect: {STR_VAR_2}."));
     else if (unbrushed != NO_ANIMAL && !RanchHands_Do(RANCH_JOB_STOCK, RANCH_STOCK_BRUSH))
         gSpecialVar_Result = RANCH_TIP_BRUSH, Ranch_GetName(unbrushed, gStringVar1);
     else
@@ -1992,7 +1999,7 @@ void Ranch_CheckLesson(void)
                       && !QuestMenu_GetSetQuestState(quest, FLAG_GET_ACTIVE);
 }
 
-// The milking shed, where everything's collected in one go. VAR_RESULT = how many things there are, STR_VAR_2 = what. VAR_0x8005 = whether
+// The milking shed, where everything's collected in one go. VAR_RESULT = how many things there are, and gStringVar4 asks about them. VAR_0x8005 = whether
 // there's somebody here to keep its lights on, and STR_VAR_3 = who
 void Ranch_GetShedHere(void)
 {
@@ -2000,6 +2007,7 @@ void Ranch_GetShedHere(void)
 
     DoTimeBasedEvents();
     gSpecialVar_Result = ListReady(gStringVar2);
+    SayReady(COMPOUND_STRING("Ready to collect: {STR_VAR_2}. Bring it all in?"));
     gSpecialVar_0x8005 = FALSE;
     for (animal = 0; animal < RANCH_HERD_COUNT && !gSpecialVar_0x8005; animal++)
     {

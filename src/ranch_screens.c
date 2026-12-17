@@ -199,7 +199,7 @@ static const struct { const u8 *tag, *line1, *line2; } sShowReasons[] =
 {
     [RANCH_SHOW_READY]       = {COMPOUND_STRING("Ready"),       COMPOUND_STRING("Fed, brushed and ready. It looks"), COMPOUND_STRING("very pleased with itself.")},
     [RANCH_SHOW_NOT_BRUSHED] = {COMPOUND_STRING("Not brushed"), COMPOUND_STRING("It can go in, but the judge likes"), COMPOUND_STRING("them brushed on the day.")},
-    [RANCH_SHOW_HUNGRY]      = {COMPOUND_STRING("Hungry"),      COMPOUND_STRING("It didn't get anything to eat"), COMPOUND_STRING("yesterday. It isn't in the mood.")},
+    [RANCH_SHOW_HUNGRY]      = {COMPOUND_STRING("Hungry"),      COMPOUND_STRING("It isn't in the mood. Give it"), COMPOUND_STRING("something to eat first.")},
     [RANCH_SHOW_YOUNG]       = {COMPOUND_STRING("Too young"),   COMPOUND_STRING("It'd only fall asleep. Give it a"), COMPOUND_STRING("day or two.")},
     [RANCH_SHOW_DENGS]       = {COMPOUND_STRING("Deng's"),      COMPOUND_STRING("It's still Deng's."), NULL},
 };

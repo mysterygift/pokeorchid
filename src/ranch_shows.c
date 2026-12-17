@@ -244,14 +244,16 @@ void RanchShow_GaveShield(void)
     Ranch_Changed();
 }
 
-// The morning of the next one, with a ring to hold it in. VAR_RESULT = days passed
+// The morning of the next one, with a ring to hold it in and nobody hungry
 void RanchShow_DebugNext(void)
 {
-    u32 left;
+    u32 animal;
 
     RANCH->buildings |= 1 << RANCH_BUILDING_PADDOCK | 1 << RANCH_BUILDING_PADDOCK2 | 1 << RANCH_BUILDING_SHOW_RING;
-    left = RanchShow_GetDaysLeft();
-    FakeRtc_AdvanceTimeBy(left, 0, 0, 0);
-    FakeRtc_ForwardTimeTo(9, 0, 0);
+    FakeRtc_ForwardTimeTo(9, 0, 0); // tomorrow's, if it's later than that
     DoTimeBasedEvents();
+    FakeRtc_AdvanceTimeBy(RanchShow_GetDaysLeft(), 0, 0, 0);
+    DoTimeBasedEvents();
+    for (animal = 0; animal < RANCH_HERD_COUNT; animal++)
+        RANCH->animals[animal].hungry = FALSE;
 }
