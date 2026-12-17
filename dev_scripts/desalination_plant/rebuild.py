@@ -4,6 +4,7 @@ import sys
 
 import art
 import art_depth
+import art_gen3
 import exterior as ex
 import front
 import interior as inside
@@ -14,6 +15,10 @@ from PIL import Image
 
 W, H = ex.W, ex.H
 GRASS, FLOWER, BUSH, FLOWER_BOX = 0x001, 0x004, 0x025, (0x213, 0x214)
+
+
+def passes(deep):
+    return art_gen3 if deep is True else art_depth if deep else art
 
 
 def warehouse(m, x0, w, shutters=(), gauges=()):
@@ -39,7 +44,7 @@ def warehouse(m, x0, w, shutters=(), gauges=()):
 def glaze(m, x, y, widths, deep, h=48):
     """bays of the membrane hall's glass, each so many squares wide"""
     for w in widths:
-        ex.put(m, ra.hall_glass(h, w * 16, deep), x * 16, y * 16, ("glass", h, w), solid=["#" * w] * (h // 16))
+        ex.put(m, ra.pick(deep).hall_glass(h, w * 16), x * 16, y * 16, ("glass", h, w), solid=["#" * w] * (h // 16))
         x += w
 
 
@@ -82,7 +87,7 @@ def base(people=False):
 def finish(m, deep=True, people=True):
     """the forecourt: the sea pipes, the lawns, the sign, and who is about now"""
     front.garden(m)
-    a = art_depth if deep else art
+    a = passes(deep)
     for x in ex.PIPES:
         ex.pipeline(m, a, [(x, H - 1), (x, 30)])
     for x, y in ((38, 30), (38, 31), (40, 30), (40, 31), (41, 30), (41, 31)):
@@ -101,12 +106,12 @@ def finish(m, deep=True, people=True):
         m.who(kit.person("brendan/walking", "up"), 22, 35, False)
 
 
-def power(m):
+def power(m, deep):
     """where Senoko's current comes in: the Power Plant's own transformer, on the left-hand lawn"""
     for x in range(4, 7):
         for y in range(32, 36):
             m.block(x, y, GRASS, False)
-    ex.put(m, ra.transformer(), 4 * 16, 31 * 16, ("transformer",), solid=["   ", "   ", "###", "###"])
+    ex.put(m, ra.pick(deep).transformer(), 4 * 16, 31 * 16, ("transformer",), solid=["   ", "   ", "###", "###"])
 
 
 ROOF = {**ex.SHADE, (115, 189, 246): (82, 139, 197), (139, 148, 172): (98, 98, 123)}
@@ -114,42 +119,42 @@ ROOF = {**ex.SHADE, (115, 189, 246): (82, 139, 197), (139, 148, 172): (98, 98, 1
 
 def look_a(deep=True, people=True):
     """the same building put back, without its chimneys: the boiler house is a second blue warehouse with the membranes behind glass"""
-    a = art_depth if deep else art
+    a = passes(deep)
     m = base()
     warehouse(m, L0, C0 - L0 + 1, gauges=((6, 0x3A6), (12, 0x3A6)))
     glaze(m, L0 + 1, FOOT - 4, (3, 3, 3), deep)
     front.intake(m, None), front.middle(m, a)
     ex.pipeline(m, a, [(14, 20), (31, 20)], foot=6)
     for x in (5, 10):
-        ex.put(m, ra.tank(), x * 16, 17 * 16, ("tank",), dark=ROOF)
+        ex.put(m, ra.pick(deep).tank(), x * 16, 17 * 16, ("tank",), dark=ROOF)
     finish(m, deep, people)
-    power(m)
+    power(m, deep)
     return m
 
 
 def look_b(deep=True, people=True):
     """glass from end to end: the racks are the front of the building"""
-    a = art_depth if deep else art
+    a = passes(deep)
     m = base()
     deck(m, L0, C0 - L0 + 1, FOOT - 5), deck(m, R0 - 1, END - R0 + 1, FOOT - 5)
     glaze(m, L0, FOOT - 4, (4, 4, 3), deep, 64), glaze(m, R0, FOOT - 4, (4, 4, 4), deep, 64)
     front.middle(m, a)
     for y in (3, 8, 22):
         for x in (6, 10, 32, 35):
-            ex.put(m, ra.skylight(deep), x * 16, y * 16, ("skylight",), dark=ROOF)
+            ex.put(m, ra.pick(deep).skylight(), x * 16, y * 16, ("skylight",), dark=ROOF)
     for x in (17, 25):
         ex.put(m, ra.turbine(), x * 16 - 16, 9 * 16, ("turbine",), dark=ROOF)
     for x in (5, 10):
-        ex.put(m, ra.tank(), x * 16, 15 * 16, ("tank",), dark=ROOF)
+        ex.put(m, ra.pick(deep).tank(), x * 16, 15 * 16, ("tank",), dark=ROOF)
     ex.pipeline(m, a, [(14, 18), (39, 18), (39, 0)], foot=6)
     finish(m, deep, people)
-    power(m)
+    power(m, deep)
     return m
 
 
 def look_c(deep=True, people=True):
     """a garden on the roof: the same glass, lower, and everything above it planted"""
-    a = art_depth if deep else art
+    a = passes(deep)
     m = base()
     deck(m, L0, C0 - L0 + 1, FOOT - 4), deck(m, R0 - 1, END - R0 + 1, FOOT - 4)
     glaze(m, L0, FOOT - 3, (4, 4, 3), deep), glaze(m, R0, FOOT - 3, (4, 4, 4), deep)
@@ -170,11 +175,11 @@ def look_c(deep=True, people=True):
         if (x, y) not in shade:
             m.block(x, y, FLOWER, True)
     for x in range(L0, END):                                          # the trough along the edge: the one bit of the garden you can see from the door
-        ex.put(m, ra.planter(deep), x * 16, (FOOT - 5 if C0 <= x < R0 else FOOT - 4) * 16, ("planter",))
+        ex.put(m, ra.pick(deep).planter(), x * 16, (FOOT - 5 if C0 <= x < R0 else FOOT - 4) * 16, ("planter",))
     for x in (8, 34):
         ex.put(m, ra.turbine(), x * 16, 9 * 16, ("turbine",))
     finish(m, deep, people)
-    power(m)
+    power(m, deep)
     return m
 
 
@@ -183,7 +188,7 @@ SANDY = {**ex.SHADE, (222, 205, 131): (205, 156, 82), (213, 180, 106): (205, 156
 
 def site(deep=True, people=True):
     """the building work: the crater filled in with sand, the steel going up, and a crane over it"""
-    a = art_depth if deep else art
+    a = passes(deep)
     m = kit.Room(W, H, AP, GRASS)
     old = ex.ground()
     m.im.paste(old.im), setattr(m, "solid", [list(r) for r in old.solid]), m.blocks.update(old.blocks), m.tiles.update(old.tiles)
@@ -221,7 +226,7 @@ def site(deep=True, people=True):
             for x in range(x0, x0 + 3):
                 for y in (y0, y0 + 1):
                     m.block(x, y, 0x241, True)
-    st = ra.frame(deep)
+    st = ra.pick(deep).frame()
     for x in range(L0, C0 - 1, 2):
         for y in (FOOT - 4, FOOT - 2):
             ex.put(m, st, x * 16, y * 16, ("frame",), solid=["##", "##"])
@@ -231,15 +236,15 @@ def site(deep=True, people=True):
     ex.put(m, st.crop((0, 0, 16, 32)), (R0 - 1) * 16, (FOOT - 5) * 16, ("frame", 0)), ex.put(m, st.crop((0, 0, 16, 32)), (R0 - 1) * 16, (FOOT - 3) * 16, ("frame", 0))
     for y in (FOOT - 4, FOOT - 2):
         ex.put(m, st.crop((0, 0, 16, 32)), (C0 - 1) * 16, y * 16, ("frame", 0), solid=["#", "#"])
-    ex.put(m, ra.tank(), 6 * 16, 9 * 16, ("tank",), dark=SANDY), ex.put(m, ra.tank(), 33 * 16, 10 * 16, ("tank",), dark=SANDY)
+    ex.put(m, ra.pick(deep).tank(), 6 * 16, 9 * 16, ("tank",), dark=SANDY), ex.put(m, ra.pick(deep).tank(), 33 * 16, 10 * 16, ("tank",), dark=SANDY)
     for x, y, n in ((24, 21, 0x223), (25, 21, 0x21B), (26, 21, 0x21B), (25, 20, 0x223)):      # crates, off their concrete
         ex.stand(m, x, y, n, AP)
     for x in (36, 38, 40):
         for y in (FOOT - 4, FOOT - 2):
-            ex.put(m, ra.scaffold(deep), x * 16, y * 16, ("scaffold",), solid=["##", "##"])
+            ex.put(m, ra.pick(deep).scaffold(), x * 16, y * 16, ("scaffold",), solid=["##", "##"])
     for x in (4, 6):
-        ex.put(m, ra.scaffold(deep), x * 16, (FOOT - 2) * 16, ("scaffold",), solid=["##", "##"])
-    ex.put(m, ra.crane(deep), 14 * 16, 13 * 16, ("crane",), dark=SANDY)
+        ex.put(m, ra.pick(deep).scaffold(), x * 16, (FOOT - 2) * 16, ("scaffold",), solid=["##", "##"])
+    ex.put(m, ra.pick(deep).crane(), 14 * 16, 13 * 16, ("crane",), dark=SANDY)
     front.garden(m)
     for x in ex.PIPES:
         ex.pipeline(m, a, [(x, H - 1), (x, 30)])
@@ -263,7 +268,7 @@ def site(deep=True, people=True):
 
 def membrane_hall(deep=True, people=True):
     """where the filter hall was. Sea water on the left, racks in the middle, drinking water on the right: one look and you know what the place does"""
-    a = art_depth if deep else art
+    a = passes(deep)
     m = inside.shell(30, 20, 14)
     for y in range(13, 18):
         for x in range(2, 29):
@@ -272,11 +277,15 @@ def membrane_hall(deep=True, people=True):
     inside.pool(m, 2, 4, 6, 8, "sea"), inside.pool(m, 23, 4, 6, 8, "fresh")
     dark = inside.dark()
     for y in (5, 9):
-        ex.put(m, ra.pump(deep), 9 * 16, y * 16, ("pump",), solid=["##", "##"], dark=dark)
+        if deep is True:
+            inside.filters(m, 9, y - 1, 1)                            # the hideout's own machine does for a pump
+            m.solid[y - 1][9] = m.solid[y - 1][10] = True
+        else:
+            ex.put(m, ra.pick(deep).pump(), 9 * 16, y * 16, ("pump",), solid=["##", "##"], dark=dark)
         ex.put(m, inside.pipes(a, "h"), 8 * 16, y * 16 + 8, ("pipe", "h"), dark=dark), m.solid[y].__setitem__(8, True), m.solid[y + 1].__setitem__(8, True)
     for y in (4, 8):
         for x in (12, 17):
-            ex.put(m, ra.rack(deep), x * 16, y * 16, ("rack",), solid=["#####"] * 4, dark=dark)
+            ex.put(m, ra.pick(deep).rack(), x * 16, y * 16, ("rack",), solid=["#####"] * 4, dark=dark)
         ex.put(m, inside.pipes(a, "h"), 11 * 16, (y + 1) * 16 + 8, ("pipe", "h"), dark=dark), ex.put(m, inside.pipes(a, "h"), 22 * 16, (y + 1) * 16 + 8, ("pipe", "h"), dark=dark)
         for x in (11, 22):
             m.solid[y + 1][x] = m.solid[y + 2][x] = True
@@ -358,9 +367,10 @@ def main():
     kit.sheet("30_membrane_hall.png", "Inside: the membrane hall (30 x 20)", [("", m.render())], 2, notes=(
         "Where the filter hall was. Sea water on the left, pumps, racks of membranes, drinking water on the right. One room, with visitors.", "%d tiles reused, %d new." % m.budget()[:2]))
     hall = (8 * 16, 3 * 16, 23 * 16, 13 * 16)
-    kit.sheet("31_rebuilt_passes.png", "New tiles: V1, then V2", [("V1", look_c(False).render().crop(front_)), ("V2", look_c().render().crop(front_)), ("V1, building work", site(False).render().crop((2 * 16, 13 * 16, 44 * 16, 33 * 16))),
-                                                                   ("V2, building work", site().render().crop((2 * 16, 13 * 16, 44 * 16, 33 * 16)))], 1.5 if 0 else 1, 2)
-    kit.sheet("32_membrane_passes.png", "New indoor tiles: V1, then V2", [("V1", membrane_hall(False, False).render().crop(hall)), ("V2", membrane_hall(True, False).render().crop(hall))], 2, 2)
+    site_ = (2 * 16, 13 * 16, 44 * 16, 33 * 16)
+    kit.sheet("31_rebuilt_passes.png", "The new outdoor tiles: three passes", [("V%d%s" % (n, t), f(d).render().crop(b)) for f, b, t in ((look_c, front_, ""), (site, site_, ", building work")) for n, d in ((1, False), (2, 2), (3, True))], 1, 3,
+              ("V1 is the shapes, V2 adds perspective and shading, and V3 brings the outlines, shades and detail into line with vanilla Emerald.",))
+    kit.sheet("32_membrane_passes.png", "The new indoor tiles: three passes", [("V%d" % n, membrane_hall(d, False).render().crop(hall)) for n, d in ((1, False), (2, 2), (3, True))], 2, 3)
 
 
 if __name__ == "__main__":

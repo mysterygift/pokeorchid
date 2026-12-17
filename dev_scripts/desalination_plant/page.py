@@ -39,8 +39,13 @@ SECTIONS = [
       ("28", "Nine game-size screens, three for each look", "What the player sees: a few steps left of the door, at the door, and when the camera looks at the roof."),
       ("29", "The site with a crane, steel frames and a half-finished hall", "The building work, between the crater and the new plant. The barriers stop the player at the front."),
       ("30", "A hall with sea water on the left, racks in the middle and fresh water on the right", "Inside, if you'd like the player to visit. It would add people explaining the membranes, a first glass of the new water, and an item. The story works without it."),
-      ("31", "The new outdoor tiles in two passes", "The new outdoor tiles: first pass, then second."),
-      ("32", "The new indoor tiles in two passes", "The new indoor tiles: first pass, then second.")]),
+      ("31", "The new outdoor tiles in three passes", "The new outdoor tiles, in three passes. The third brings them closer to vanilla Emerald."),
+      ("32", "The new indoor tiles in three passes", "The new indoor tiles, in three passes."),
+      ("33", "Each new tile beside the nearest vanilla Emerald tile", "Each new piece beside the nearest one in vanilla Emerald. The crane, the pump and the roof bushes now use vanilla's own pieces.")]),
+    ("redraw", "Tiles already in the game", """<p><b>Also waiting for you.</b> I set every new tile already on dev beside vanilla Emerald's. They've all had their perspective and shading pass, but a good many have outlines that are too pale and too much fine detail.</p>
+<p>The rubble and the hand wheels stood out most. The giant boiler, the sign and the furnace windows hold up, so they're unchanged. <b>These are mockups: nothing in the game has changed.</b></p>""",
+     [("35", "The plant, crater and valve hall before and after", "The plant, the crater and the valve hall: as they are now, and redrawn."),
+      ("34", "Each tile on dev beside its redrawn version and vanilla's", "Each piece: as it is now, redrawn, and the nearest one in vanilla Emerald.")]),
     ("game", "In the game", """<p><b>It's built, and on dev.</b> You can play it from the shut road in Inka City to the crater.</p>
 <p>Until the Power Plant's own scripts are finished, start it from the debug menu: in Flags &amp; Vars, switch on "Power Plant won", then go to Inka City. "Desal. Plant gone" skips to the end of the story, or sets it back to the start.</p>
 <p>The battles work, but I tested them with the Pokémon's HP changed by hand. How hard they are is for you to judge.</p>""",
