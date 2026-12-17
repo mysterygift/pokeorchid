@@ -1,9 +1,9 @@
 mapscripts ThreeIsland_House4_MapScripts {}
 
 script ThreeIsland_House4_EventScript_BaldingMan {
-    msgbox(format("Each island has its own character. Have you visited them all?"), MSGBOX_NPC)
+    msgbox(format("The sea used to be too rough to swim in. Then it changed, after that accident in Hoenn years ago. Now look at it. Like glass!"), MSGBOX_NPC)
 }
 
 script ThreeIsland_House4_EventScript_LittleBoy {
-    msgbox(format("Do you have a POKéMON from Tosa? Can I see it?"), MSGBOX_NPC)
+    msgbox(format("Do you have a Pokémon from Tosa? Can I see it? Can I stroke it? Does it bite?"), MSGBOX_NPC)
 }

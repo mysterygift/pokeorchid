@@ -30,23 +30,18 @@ def fig(n, alt, cap):
 
 
 SECTIONS = [
-    ("rebuilt", "The rebuilt plant", """<p><b>You picked A.</b> Below are A's sides joined to the middle, and the membrane tubes redrawn. None of it is in the game yet.</p>
-<p><b>I'd pick A1.</b> It's the one that reads as a single building. A2 keeps the two blue roofs. On the game's own screen the two look almost the same, because the roof only shows when the camera moves up.</p>
+    ("rebuilt", "The rebuilt plant", """<p><b>You picked A2,</b> with the shared front and the blue roofs. Two pieces are waiting for you: <b>the crane and the cut-open tube.</b> Nothing here goes into the game until you've seen them.</p>
 <p>The timing is settled: a crater until Courtney is beaten, building work after that, and open once Matt is beaten.</p>""",
-     [("38", "Look A before and after the new tubes, then two versions with joined-up sides", "A with the old tubes, A with the new ones, then A1 (one flat roof) and A2 (blue roofs kept)."),
-      ("39", "Nine game-size screens, three for each version", "What the player sees: a few steps left, at the door, and a few steps right."),
-      ("36", "The old tubes beside the new ones", "The membrane tubes. In V2 the bodies and the round ends didn't meet. In V3 each body runs straight into its own end."),
-      ("37", "The membrane hall with the old and the new tubes", "The same change in the room, with visitors. The tube on the stand is cut open to show the membrane rolled up inside."),
-      ("40", "The building site, drawn for A1 and for A2", "The building work, to match each version."),
-      ("33", "Each new tile beside the nearest vanilla Emerald tile", "Each new piece beside the nearest one in vanilla Emerald.")]),
-    ("redraw", "Tiles already in the game", """<p><b>Also waiting for you.</b> I set every new tile already on dev beside vanilla Emerald's. They've all had their perspective and shading pass, but a good many have outlines that are too pale and too much fine detail.</p>
-<p>The rubble and the hand wheels stood out most. The giant boiler, the sign and the furnace windows hold up, so they're unchanged. <b>These are mockups: nothing in the game has changed.</b></p>""",
-     [("41", "The rubble three ways, beside vanilla's boulders", "The rubble as it is on dev, as boulders, and as broken blocks and brick. I'd use the blocks and brick, because the boulders look like natural rocks."),
-      ("42", "The new rubble at the crater and in the boiler hall", "The blocks and brick where they lie: at the crater, and in the boiler hall's last seconds."),
-      ("35", "The plant, crater and valve hall before and after", "The plant, the crater and the valve hall: as they are now, and redrawn."),
-      ("34", "Each tile on dev beside its redrawn version and vanilla's", "Each piece: as it is now, redrawn, and the nearest one in vanilla Emerald.")]),
+     [("43", "The crane before and after", "The crane. You now see the top of its arm, the roof of its cab and the top of its weight. The mast and the foot haven't changed."),
+      ("44", "The cut-open tube before and after, close up", "The cut-open tube: the white casing, the membrane rolled up inside it, and the pipe that carries the clean water out."),
+      ("45", "The cut-open tube before and after, in the hall", "The same two in the membrane hall."),
+      ("46", "The building work and the finished plant", "A2 with all your picks: the building work, then the finished plant."),
+      ("47", "The membrane hall", "The whole membrane hall. The blue pumps are back.")]),
+    ("redraw", "Tiles redrawn in the game", """<p><b>The ones you picked are on dev:</b> the new pipes, valve basins, grille and boulders. The pipes changed on Route 315 too.</p>
+<p>The chimneys, hand wheels, channels, broken walls and giant boiler are as they were.</p>""",
+     [("34", "Each tile in its old and new version, beside vanilla's", "Each piece: the second pass, the third, and the nearest one in vanilla Emerald. This is the sheet you picked from, so its heading is from before they went in.")]),
     ("game", "In the game", """<p><b>It's built, and on dev.</b> You can play it from the shut road in Inka City to the crater.</p>
-<p>Until the Power Plant's own scripts are finished, start it from the debug menu: in Flags &amp; Vars, switch on "Power Plant won", then go to Inka City. "Desal. Plant gone" skips to the end of the story, or sets it back to the start.</p>
+<p>It follows on from the Power Plant now. To jump straight to it, open the debug menu, switch on "Power Plant won" in Flags &amp; Vars, then go to Inka City. "Desal. Plant gone" skips to the end of the story, or sets it back to the start.</p>
 <p>The battles work, but I tested them with the Pokémon's HP changed by hand. How hard they are is for you to judge.</p>""",
      [("24", "Nine screens from the emulator", "Screens from the emulator: the map preview, the front door, the salt trap, the open shutter, the battle, Boiler 2, the steam, the Teleport and the crater.")]),
     ("way", "Getting there", """<p>Mo's phone rings after the Power Plant: the Desalination Plant by Inka City has stopped answering. The player takes <b>the train from Senoko to Inka</b>. The script opens the station, so it works even if they've never been.</p>
@@ -121,7 +116,7 @@ out = ['<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="v
        '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. It also has screens from the finished version. The reader drags a before and after slider and enlarges the pictures. Pixel maps on white with a deep sea-blue header.">',
        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Pixelify+Sans:wght@600&display=swap"><style>', CSS, '</style></head><body>',
        '<header class="band"><div><div><h1>The Desalination Plant</h1><p>Torrent\'s second attack after Badge 5. The player and Haru get the water back to the boiler, beat Matt and Courtney, and still lose the plant.</p>'
-       '<p>It\'s built, except for joining it to the Power Plant half. First come three looks for the plant when it\'s rebuilt, then screens from the game, then the mockups it was built from.</p></div>'
+       '<p>It\'s built, and it follows on from the Power Plant. First comes the plant as it will be rebuilt, then screens from the game, then the mockups it was built from.</p></div>'
        '<div><div class="ba" id="ba"><img src="%s" alt="The plant before the explosion"><img src="%s" alt="The same place afterwards: a crater with the sea in it"><i></i></div>'
        '<label class="slide" for="cut">Before<input id="cut" type="range" min="0" max="100" value="50" aria-label="Slide between before and after">After</label></div></div></header>' % (plain("04"), plain("05")),
        "<nav>" + "".join('<a href="#%s">%s</a>' % s[:2] for s in SECTIONS) + '<a href="#build">What went in</a><a href="#next">What\'s next</a></nav>']
@@ -132,7 +127,7 @@ out.append('''<section class="band sand" id="build"><div><h2>What went in</h2><u
 <li><b>Levels:</b> Torrent grunts 34 to 37, Courtney 37 to 38, Matt 37 to 39, Haru 37 to 38. Mo has 33 to 35 and Marina 38 to 40.</li>
 <li><b>Teams:</b> Matt has Golbat, Alolan Muk and Swampert. Courtney has Houndoom, Weezing and Camerupt. Haru has Xatu, Torpesquid and Fraxure.</li>
 <li><b>Names:</b> the road is Route 315. Battles say Team Torrent and Torrent Admin everywhere in the game.</li>
-<li><b>Eight phases:</b> seven are done. The last one joins it to the Power Plant half, and waits for that to be finished.</li></ul>
+<li><b>Eight phases:</b> all done, joined to the Power Plant half.</li></ul>
 <p>I assumed nobody dies, there's no real timer, and the player can come back to the ruin until it's rebuilt. Inka's Gym shuts at the Power Plant's bang, so Frea's Badge waits for this story. The dialogue and the full plan are in <code>docs/orchid/desalination_plant.md</code>.</p></div></section>''')
 out.append('''<section class="band" id="next"><div><h2>What it leads to</h2>
 <p>The whole region goes onto tight water limits. Officials go round Changu and the small towns, asking people to approve digging for aquifers in the North Tosa Reserve and a new water plant near Kantu Falls. <b>The locals are split.</b> The wells are dug and work starts at the falls, but that plant never opens.</p>

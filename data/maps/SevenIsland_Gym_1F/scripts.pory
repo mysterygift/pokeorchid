@@ -1,0 +1,56 @@
+// Seven Island Gym, upstairs: Crag's Boulder Floors (S6, docs/orchid/sevii.md). Two boulders go down two of the three holes, and have to come to
+// rest on the two switches below. Going back out to the town puts every boulder back, until the stone door's open. Then it stays open.
+// Rules: src/sevii_gyms.c. Tiles, rooms and the proof that nobody can be shut in: dev_scripts/sevii/boulder_floors.py.
+mapscripts SevenIsland_Gym_1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // Crag cut these boulders round, so anybody can push them
+        setflag(FLAG_SYS_USE_STRENGTH)
+        callnative(SeviiBoulderFloors_Enter)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(SeviiBoulderFloors_Draw)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        setflag(FLAG_SYS_USE_STRENGTH)
+    }
+}
+
+script SevenIsland_Gym_1F_EventScript_Guide {
+    lock
+    faceplayer
+    if (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_KEY) {
+        msgbox(format("The Monolith Badge! Crag shook my hand on the way out. I can nearly feel my fingers again.\pThat was the way to Tanoby Key, if you're wondering. It's the little cave in Sevault Canyon."))
+    } elif (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_RUINS) {
+        msgbox(format("Crag's down at Tanoby Ruins. The chambers are open! I'd go and look, but somebody has to mind the boulders."))
+    } elif (flag(FLAG_SEVII_BADGE07_GET)) {
+        msgbox(format("It's good to have Crag back downstairs. The stones look happier. Don't ask me how I know."))
+    } elif (flag(FLAG_SEVII_BOULDER_DOOR)) {
+        msgbox(format("You've got the door open! It'll stay that way, so take your time.\pCrag uses Rock-type Pokémon. Water and Grass moves are your friends!"))
+    } else {
+        msgbox(format("Hey, Champion! Welcome to the Boulder Floors. Crag cut those boulders so round that anyone can push them. You won't need Strength.\pThere's a stone door downstairs, and two switches in front of it. Something heavy has to sit on each.\pThe heavy things are up here. The way down for a boulder is a hole, and there are three. One's no use at all!\pIf it goes wrong, walk out to the town and come back in. Crag puts everything back. You can jump down a hole yourself, too. It doesn't hurt much.\pCrag uses Rock-type Pokémon. Water and Grass moves are your friends!"))
+    }
+    release
+    end
+}
+
+script SevenIsland_Gym_1F_EventScript_Statue {
+    if (flag(FLAG_SEVII_BADGE07_GET)) {
+        msgbox(format("Seven Island Pokémon Gym\pCrag's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Seven Island Pokémon Gym\pCrag's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+script SevenIsland_Gym_1F_EventScript_Brannoc {
+    trainerbattle_single(TRAINER_BRANNOC, SevenIsland_Gym_1F_Text_BrannocIntro, SevenIsland_Gym_1F_Text_BrannocDefeat)
+    msgbox(format("Walk all the way round a boulder before you lean on it. You can push, but you can't pull."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SevenIsland_Gym_1F_Text_BrannocIntro {
+    format("Every morning I push that boulder there. Every evening Crag puts it back. This is training!")
+}
+
+text SevenIsland_Gym_1F_Text_BrannocDefeat {
+    format("Moved, at last!")
+}

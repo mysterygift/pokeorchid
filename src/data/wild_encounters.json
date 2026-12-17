@@ -38142,6 +38142,489 @@
           }
         },
         {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER",
+          "base_label": "gSevii_SevenIslandViapoisChamber",
+          "land_mons": {
+            "encounter_rate": 12,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER",
+          "base_label": "gSevii_SevenIslandRixyChamber",
+          "land_mons": {
+            "encounter_rate": 12,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER",
+          "base_label": "gSevii_SevenIslandScufibChamber",
+          "land_mons": {
+            "encounter_rate": 12,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER",
+          "base_label": "gSevii_SevenIslandDilfordChamber",
+          "land_mons": {
+            "encounter_rate": 12,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER",
+          "base_label": "gSevii_SevenIslandWeepthChamber",
+          "land_mons": {
+            "encounter_rate": 12,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER",
+          "base_label": "gSevii_SevenIslandLiptooChamber",
+          "land_mons": {
+            "encounter_rate": 12,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER",
+          "base_label": "gSevii_SevenIslandMoneanChamber",
+          "land_mons": {
+            "encounter_rate": 12,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_UNOWN"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_ROUTE1",
           "base_label": "sRoute1_FireRed",
           "land_mons": {

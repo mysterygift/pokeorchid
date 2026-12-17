@@ -147,8 +147,8 @@ def boulder(big):
 CONCRETE = {(189, 205, 230): art.CON[0], (156, 180, 222): art.CON[1], (131, 131, 139): art.CON[3]}
 
 
-def boulders(k):
-    """tried, and not used: they read as natural rocks. Vanilla's own boulders, in the concrete's colours. A heap is three of them, the near ones over the far one"""
+def rubble(k):
+    """vanilla's own boulders, in the concrete's colours. A heap is three of them, the near ones over the far one"""
     one = lambda big: kit.recolour(boulder(big), CONCRETE)
     if k >= 2:
         a = drawn(one(k == 2))
@@ -158,43 +158,6 @@ def boulders(k):
     for big, x, y in (((1, 9, 3), (1, 1, 14), (1, 16, 15)) if k == 0 else ((1, 3, 5), (1, 15, 8), (0, 8, 16))):
         paste(a, one(big), x, y)
     shade(a, {(x + 2, y + 1) for y in range(16, 32) for x in range(32) if solid(a.px[y][x])})
-    return a.image()
-
-
-# the hideout's steel palette: slate, greys and a brick red in one, and it's loaded at the crater and in the boiler hall already
-SLABS = (255, 255, 255), (222, 222, 222), (172, 180, 189), (139, 148, 164)
-BRICKS = (222, 172, 164), (222, 172, 164), (205, 131, 123), (189, 98, 82)
-
-
-def lump(a, x, y, w, t, f, cols, lean=0, broken=""):
-    """a block lying where it fell: t rows of top, f rows of front, an outline all round. lean: how far the top slides sideways.
-    broken: "l" or "r", the end that snapped off in steps"""
-    part = {}
-    for j in range(t + f + 2):
-        s = round(lean * max(0, t + 1 - j) / (t + 1))
-        bite = (4, 4, 4, 2, 2, 2, 1, 1)[min(j, 7)] if broken else 0
-        x0, x1 = x + s + (bite if broken == "l" else 0), x + w - 1 + s - (bite if broken == "r" else 0)
-        for i in range(x0, x1 + 1):
-            part[i, y + j] = cols[0] if j <= 1 else cols[1] if j <= t else cols[2] if i < x1 - 2 else cols[3]
-    for (i, j), c in part.items():
-        edge = any((i + u, j + v) not in part for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-        a.put(i, j, INK if edge else c)
-
-
-def rubble(k):
-    """broken concrete and loose bricks: straight edges and flat tops, so it reads as a building that came down and not as rocks. The far pieces first"""
-    n = 32 if k < 2 else 16
-    a = Art(n, n)
-    C, B = SLABS, BRICKS
-    for q in {0: ((9, 2, 14, 5, 5, C, 1, "r"), (3, 9, 9, 3, 3, B, 0, ""), (19, 8, 11, 4, 6, C, -1, ""), (9, 12, 12, 5, 5, C, -1, "l"), (1, 17, 11, 4, 5, C, 1, ""), (20, 18, 9, 3, 3, B, 0, ""),
-                  (12, 21, 8, 2, 3, B, 1, "")),
-              1: ((5, 3, 12, 4, 5, C, 1, "l"), (16, 5, 9, 3, 3, B, 1, ""), (17, 11, 13, 5, 5, C, 1, "r"), (2, 13, 8, 2, 3, B, 0, ""), (8, 12, 12, 4, 6, C, -1, ""), (3, 20, 11, 3, 4, C, 0, "r"),
-                  (19, 21, 8, 2, 3, B, 0, "")),
-              2: ((3, 1, 11, 4, 4, C, 1, "r"), (1, 8, 7, 2, 2, B, 0, ""), (8, 9, 7, 2, 2, C, 0, "")),
-              3: ((2, 3, 7, 2, 2, B, 1, ""), (5, 5, 10, 3, 4, C, 0, "l"), (1, 10, 6, 2, 1, C, 0, ""))}[k]:
-        lump(a, *q)
-    full = {(x, y) for y in range(n) for x in range(n) if solid(a.px[y][x])}
-    shade(a, {(x + 2, y + 1) for x, y in full if y > n // 2})
     return a.image()
 
 
@@ -278,8 +241,9 @@ def channel_v(state):
     return over(two.water(state), a)
 
 
-def basin(pos, a_state, b_state, sides="NESW"):
-    """the second pass's pit, with the outline it lacked, and its gate in three flat shades"""
+def basin(pos, a_state, b_state, sides="NESW", across=None, down=None):
+    """the second pass's pit, with the outline it lacked, and its gate in three flat shades. across, down: the channels it has to meet"""
+    across, down = across or channel_h, down or channel_v
     im = two.basin(pos, a_state, b_state, sides)
     a = drawn(im)
     full = {(x, y) for y in range(48) for x in range(48) if a.px[y][x]}
@@ -291,7 +255,7 @@ def basin(pos, a_state, b_state, sides="NESW"):
     for side, (x0, y0, w, h) in {"N": (16, 0, 16, 3), "S": (16, 45, 16, 3), "W": (0, 16, 3, 16), "E": (45, 16, 3, 16)}.items():
         if side in sides:                                            # the channel's kerbs run on into the rim
             st = {"N": a_state, "S": b_state, "E": a_state if pos == 0 else b_state, "W": b_state if pos == 0 else a_state}[side]
-            c = drawn(channel_v(st) if side in "NS" else channel_h(st))
+            c = drawn(down(st) if side in "NS" else across(st))
             for y in range(h):
                 for x in range(w):
                     k = x if side in "NS" else y
@@ -457,8 +421,8 @@ def gantry():
     return kit.meta("mossdeep", 0x389, True)
 
 
-def crane():
-    """vanilla's gantry for the mast and its control box for the cab. Only the arm, the stays and the hook are drawn, in the gantry's own colours"""
+def crane_flat():
+    """V1, for the before and after. Vanilla's gantry for the mast and its control box for the cab. Only the arm, the stays and the hook are drawn, in the gantry's own colours"""
     a = Art(112, 160)
     R1, R2, R3, mx = K["c"], K["r"], K["d"], 24
     depth.extrude(a, 16, 132, depth.slab(32, 18, 3), 6, [PALE], [MIST, HAZE], INK, INK, lip=WHITE)
@@ -490,6 +454,90 @@ def crane():
     rect(a, 81, y0 + 48, 91, y0 + 54, INK), rect(a, 82, y0 + 49, 90, y0 + 50, WHITE), rect(a, 82, y0 + 51, 90, y0 + 53, HAZE)
     for x, y in ((86, 55), (86, 56), (87, 57), (88, 58), (88, 59), (87, 60), (86, 60), (85, 60), (84, 59)):
         a.put(x, y0 + y, INK), a.put(x + 1, y0 + y, INK)
+    shade(a, {(x, y) for x in range(48, 58) for y in range(142, 156) if (x - 48) + abs(y - 149) < 9})
+    return a.image()
+
+
+def box(a, x, y, w, d, h, top, front, lip=None):
+    """a plain box: its top w x d at (x, y), its front h high under that, slate all round"""
+    rect(a, x, y, x + w - 1, y + d + h - 1, INK)
+    rect(a, x + 1, y + 1, x + w - 2, y + d - 1, top)
+    for i in range(1, w - 1):
+        rect(a, x + i, y + d, x + i, y + d + h - 2, front[0] if i < w * .4 else front[1] if i < w * .75 else front[2])
+    if lip:
+        rect(a, x + 1, y + d - 1, x + w - 2, y + d - 1, lip)
+
+
+def crane():
+    """the same mast and foot, with the top turned into solids: you see the top of the arm as well as its front, the cab's roof, the weight's top, and the peak's four legs"""
+    a = Art(112, 160)
+    R1, R2, R3, mx = K["c"], K["r"], K["d"], 24
+    depth.extrude(a, 16, 132, depth.slab(32, 18, 3), 6, [PALE], [MIST, HAZE], INK, INK, lip=WHITE)
+    ink(a)
+    for k in range(7):
+        paste(a, gantry(), mx, 28 + k * 16)
+    rect(a, mx, 140, mx + 15, 140, INK)
+    depth.extrude(a, 20, 31, depth.oval(24, 12), 4, [PALE], [PALE, MIST, HAZE], INK, INK, lip=WHITE)      # the ring it turns on
+    T = 17                                                            # the arm: a box of lattice. Its top is 11 deep, its front 10 high
+    for x in range(112):
+        k = x % 16
+        z = k if k < 8 else 15 - k                                    # 0..7..0
+        for y, c in ((0, INK), (1, R1), (2, R2), (3, INK), (8, INK), (9, R1), (10, R1), (11, R2), (12, INK), (17, INK), (18, R2), (19, R3), (20, INK)):
+            a.put(x, T + y, c)
+        if k in (0, 1, 2, 3):                                         # struts square across the top
+            for y in range(4, 8):
+                a.put(x, T + y, (INK, R1, R2, INK)[k])
+    for x in range(-16, 112, 16):                                    # and a zigzag down the front
+        for t in range(6):
+            for s, e in ((1, 0), (-1, 15)):
+                for d, c in ((0, R2), (1, R3), (-1, INK), (2, INK)):
+                    X = x + e + s * (t * 8 // 6) + d
+                    if 0 <= X < 112 and 12 <= 12 + t <= 17 and (c != INK or a.px[T + 12 + t][X] is None):
+                        a.put(X, T + 12 + t, c)
+    for x, c in ((0, INK), (111, INK), (1, R1), (110, R3)):
+        rect(a, x, T, x, T + 20, c)
+    # the peak: near legs lit, far legs behind them, drawing in to a cap
+    cx = mx + 7.5
+    for far in (True, False):
+        for y in range(3, 26 if not far else 20):
+            t = (y - 3) / 22
+            hw = 2.5 + 5.5 * t if not far else 2 + 4 * t
+            x0, x1 = round(cx - hw), round(cx + hw)
+            if far:
+                a.put(x0, y, R3), a.put(x0 + 1, y, INK), a.put(x1, y, INK), a.put(x1 - 1, y, R3)
+                continue
+            if y in (9, 16, 22):
+                rect(a, x0, y, x1, y, R1), rect(a, x0, y + 1, x1, y + 1, INK)
+            for i, c in enumerate((INK, R1, R2, INK)):
+                a.put(x0 + i, y, c)
+            for i, c in enumerate((INK, R3, R2, INK)):
+                a.put(x1 - i, y, c)
+    depth.extrude(a, mx + 3, 0, depth.slab(10, 5, 1), 2, [WHITE], [MIST, HAZE], INK, INK, lip=PALE)
+    # stays, a pair each way: one to the far rail of the arm, one to the near
+    def line(x0, y0, x1, y1):
+        n = max(abs(x1 - x0), abs(y1 - y0))
+        for t in range(n + 1):
+            a.put(round(x0 + (x1 - x0) * t / n), round(y0 + (y1 - y0) * t / n), INK)
+    line(mx + 13, 2, 92, T + 1), line(mx + 13, 4, 92, T + 10)
+    line(mx + 2, 2, 14, T - 4)
+    # the weight: three blocks of concrete across the short end
+    for i in range(3):
+        box(a, i * 6, T - 5, 7, 12, 17, WHITE if i == 0 else PALE, (MIST, MIST, HAZE) if i < 2 else (HAZE, HAZE, HAZE), WHITE)
+    # the cab, hung in front of the mast: roof, window wrapped round, red sill
+    X, Y = mx + 15, T + 18
+    box(a, X, Y, 18, 8, 15, PALE, (MIST, MIST, HAZE), WHITE)
+    rect(a, X + 2, Y + 9, X + 15, Y + 16, INK), rect(a, X + 3, Y + 10, X + 10, Y + 15, SKY), rect(a, X + 12, Y + 10, X + 14, Y + 15, SKY_D)
+    rect(a, X + 3, Y + 10, X + 10, Y + 10, SEA_D), rect(a, X + 12, Y + 10, X + 14, Y + 10, SEA_D)
+    for t in range(4):
+        a.put(X + 5 + t, Y + 14 - t, WHITE), a.put(X + 6 + t, Y + 14 - t, WHITE)
+    rect(a, X + 1, Y + 18, X + 16, Y + 19, R2), rect(a, X + 1, Y + 20, X + 16, Y + 20, R3)
+    # the trolley under the arm, two ropes, and the hook on its block
+    box(a, 79, T + 18, 16, 4, 6, PALE, (PALE, MIST, HAZE), WHITE)
+    for x in (83, 89):
+        rect(a, x, T + 28, x, T + 46, INK)
+    box(a, 80, T + 44, 14, 5, 6, WHITE, (PALE, MIST, HAZE), WHITE)
+    for x, y in ((86, 55), (86, 56), (87, 57), (88, 58), (88, 59), (87, 60), (86, 60), (85, 60), (84, 59)):
+        a.put(x, T + y, INK), a.put(x + 1, T + y, INK)
     shade(a, {(x, y) for x in range(48, 58) for y in range(142, 156) if (x - 48) + abs(y - 149) < 9})
     return a.image()
 
@@ -533,8 +581,8 @@ def rack(w=80):
     return a.image()
 
 
-def cutaway():
-    """one for the visitors: a vessel on a stand, opened up in steps. White shell, the blue membrane rolled up inside it, the mesh between its turns, and the pipe down the middle"""
+def cutaway_flat():
+    """V1, for the before and after. One for the visitors: a vessel on a stand, opened up in steps. White shell, the blue membrane rolled up inside it, the mesh between its turns, and the pipe down the middle"""
     a = Art(48, 32)
     depth.extrude(a, 1, 12, depth.slab(45, 12, 2), 5, [PALE], [MIST, HAZE], INK, INK, lip=WHITE)
     for x in (8, 36):                                                 # two cradles
@@ -557,4 +605,42 @@ def cutaway():
                 c = SKY if v < .45 else SKY_D
             a.put(x, y, INK if off[0] or off[1] or off[2] else SOFT if off[3] else c)
     shade(a, {(x, y) for x in range(4, 48) for y in (29, 30)})
+    return a.image()
+
+
+def cutaway():
+    """the rack's tube on its side, its cut ends turned towards you. A thin white casing, the membrane rolled up inside it like a carpet, and the pipe in the middle"""
+    a = Art(64, 48)
+    depth.extrude(a, 6, 26, depth.slab(42, 13, 2), 4, [PALE], [MIST, HAZE], INK, INK, lip=WHITE)
+    rect(a, 8, 28, 45, 31, HAZE)       # what the tube throws on its stand
+    cy = 17
+    def part(x0, x1, rx, ry, body, face, band=()):
+        cells = {}
+        for y in range(cy - ry, cy + ry):
+            v = (y + .5 - cy) / ry
+            e = rx * math.sqrt(max(0, 1 - v * v))
+            for x in range(x0, x1 + rx + 1):
+                on = (x + .5 - x1) / rx
+                if on * on + v * v <= 1:
+                    cells[x, y] = face(on, v)
+                elif x < x1 and x + .5 > x0 + rx - e:
+                    cells[x, y] = (SKY if v < .3 else SKY_D) if round(x - e) in band else body(v)
+        for (x, y), c in cells.items():
+            e = [(x + i, y + j) not in cells for i, j in ((1, 0), (0, 1), (-1, 0), (0, -1))]
+            a.put(x, y, INK if e[0] or e[1] else SOFT if any(e) else c)
+    white = lambda v: PALE if v < -.75 else WHITE if v < -.25 else PALE if v < .15 else MIST if v < .6 else HAZE
+    blue = lambda v: SKY if v < -.05 else SKY_D if v < .5 else SEA_D
+    steel = lambda v: WHITE if v < -.1 else MIST if v < .4 else GREY
+    def roll(on, v):
+        r, t = math.hypot(on, v), (math.atan2(v, on) / (2 * math.pi)) % 1
+        if r > .84:
+            return SOFT
+        return (SKY_D if v < .2 else SEA_D) if (r * 2 - t) % 1 < .45 else WHITE if v < .3 else PALE
+    part(2, 28, 8, 11, white, lambda on, v: (WHITE if v < .25 else MIST) if math.hypot(on, v) > .86 else NAVY, range(5, 9))
+    part(28 - 7, 40, 7, 9, blue, roll)
+    part(40, 49, 2, 3, steel, lambda on, v: INK if math.hypot(on, v) < .7 else PALE)
+    for x, t in ((10, 24), (27, 24)):                                  # the cradles: the tube lies in them, so their near side covers its foot
+        rect(a, x, t, x + 9, 33, INK), rect(a, x + 1, t + 1, x + 8, t + 2, WHITE), rect(a, x + 1, t + 3, x + 8, 32, MIST), rect(a, x + 6, t + 3, x + 8, 32, HAZE)
+        a.put(x, t, None) , a.put(x + 9, t, None)
+    shade(a, {(x, y) for x in range(9, 51) for y in range(30, 45) if x + y < 92})
     return a.image()

@@ -16,10 +16,11 @@ ThreeIsland_House2_EventScript_Man::
 
 ThreeIsland_House2_EventScript_Rocker_Text_0:
 # 4 "data/maps/ThreeIsland_House2/scripts.pory"
-	.string "It's lovely to meet a traveller from\n"
-	.string "Tosa.$"
+	.string "I play in a band with two of the bikers.\n"
+	.string "We're loud, but we stop at nine. Janine\l"
+	.string "asked us to.$"
 
 ThreeIsland_House2_EventScript_Man_Text_0:
 # 8 "data/maps/ThreeIsland_House2/scripts.pory"
-	.string "The Sevii Islands are so peaceful. I\n"
-	.string "could stay here forever.$"
+	.string "I came here for a week's holiday. That\n"
+	.string "was six years ago!$"

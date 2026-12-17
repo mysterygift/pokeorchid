@@ -1,1 +1,5 @@
 mapscripts SevenIsland_TanobyRuins_DilfordChamber_MapScripts {}
+
+script SevenIsland_TanobyRuins_DilfordChamber_EventScript_Wall {
+    msgbox(format("There's a picture carved in the stone. Fire on one side, water on the other, and a small figure coming down between them.\pIt's been cut so lightly that you can't say whose shape it is. It might be a person. It might not."), MSGBOX_SIGN)
+}

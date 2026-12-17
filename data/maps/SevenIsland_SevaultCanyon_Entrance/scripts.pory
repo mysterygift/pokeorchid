@@ -60,7 +60,11 @@ text SevenIsland_SevaultCanyon_Entrance_Text_MadelinePost {
 }
 
 script SevenIsland_SevaultCanyon_Entrance_EventScript_Mason {
-    msgbox(format("The canyon ahead is steep. Get ready for a climb!"), MSGBOX_NPC)
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_SEVEN) < SEVII_SEVEN_GYM_OPEN) {
+        msgbox(format("If it's Crag you're after, go into the canyon on the right and up the first steps. You can't miss it. It's the only cliff with somebody in front of it."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The canyon ahead is steep. Get ready for a climb!"), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_SevaultCanyon_Entrance_EventScript_RouteSign {

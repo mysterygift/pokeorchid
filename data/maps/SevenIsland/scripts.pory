@@ -1,22 +1,75 @@
 mapscripts SevenIsland_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_SEVEN_ISLAND)
+        // the child by the Gym's door comes with the League
+        if (!flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+            setflag(FLAG_TEMP_11)
+        }
     }
 }
 
 script SevenIsland_EventScript_SwordsDanceTutor {
-    msgbox(format("Seven Island is the last stop. Past the canyon, there are only the old ruins."), MSGBOX_NPC)
+    if (!flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("Seven Island is the last stop. Past the canyon, there are only the old ruins."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SEVEN) < SEVII_SEVEN_GYM_OPEN) {
+        msgbox(format("Grand Table's people came round with an envelope for everyone on the island. “For the noise,” they said.\pWhat noise? Then I heard it. They've started on the canyon."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SEVEN) < SEVII_SEVEN_RUINS) {
+        msgbox(format("We took the envelopes back. All of us, in one go. The lady at the counter didn't have a form for that."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Seven Island used to be the last stop. Now people come just for the ruins. It's lovely. I've bought a second kettle."), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_EventScript_OldWoman {
-    msgbox(format("Tanoby Ruins hold chambers older than anyone remembers. They're all sealed now."), MSGBOX_NPC)
+    if (!flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("Tanoby Ruins hold chambers older than anyone remembers. They're all sealed now."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SEVEN) < SEVII_SEVEN_GYM_OPEN) {
+        msgbox(format("Here for Crag, dear? The Gym's shut. Crag's in Sevault Canyon, standing in front of a cliff, and won't move until those hotel people do.\pDown through the Canyon Entrance, then in on the right. Would you take a look? It's been three days, and Crag won't accept so much as a sandwich."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SEVEN) < SEVII_SEVEN_KEY) {
+        msgbox(format("Crag's home! The whole sandwich went down in two bites. The Gym's open, dear. Off you go."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SEVEN) < SEVII_SEVEN_RUINS) {
+        msgbox(format("You've seen Crag's Gym, then. Tanoby Key's the one that beat me. I pushed those stones about all one summer, when I was young."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The ruins are open. All seven! My grandmother wanted to see that, and so did hers.\pI'm going down tomorrow with a torch and a flask. I shall tell them both about it."), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_EventScript_Scientist {
-    msgbox(format("I study the Unown that live in the ruins. They're shy around visitors."), MSGBOX_NPC)
+    if (var(VAR_SEVII_SEVEN) >= SEVII_SEVEN_RUINS) {
+        msgbox(format("The chambers are full of Unown! Each one has its own letters, and between the seven of them I've counted all twenty-eight.\pThey aren't shy at all. They were only shut in!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("I study the Unown that live in the ruins. They're shy around visitors."), MSGBOX_NPC)
+    }
+}
+
+// Comes with the League, and says where Crag is
+script SevenIsland_EventScript_Sweeper {
+    if (var(VAR_SEVII_SEVEN) < SEVII_SEVEN_GYM_OPEN) {
+        msgbox(format("I sweep the Gym for Crag. There's always dust. It's that sort of Gym.\pIt's locked, though. Crag went down to Sevault Canyon to stop some people cutting it up, and I'm minding the door.\pNobody's tried to take it yet. Only you."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_KEY) {
+        msgbox(format("Crag's gone to Tanoby Key and left me in charge again. I've swept the door twice."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_RUINS) {
+        msgbox(format("Crag's at the ruins! I asked if they need sweeping in there. Crag said, “Not for another thousand years.”"), MSGBOX_NPC)
+    } elif (flag(FLAG_SEVII_BADGE07_GET)) {
+        msgbox(format("When I'm big, I'm going to cut stone. Crag gave me a pebble to start on. I've to look at it for a year first."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Crag's back! You can go in. Wipe your feet. No, really, it makes hardly any difference."), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_EventScript_IslandSign {
     msgbox(format("SEVEN ISLAND\n"
         "Quest Island. Sevault Canyon to the south."), MSGBOX_SIGN)
+}
+
+// The Gym's door, until Crag's back (src/sevii_gyms.c)
+script SevenIsland_EventScript_GymNotice {
+    lockall
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("There's a slate on the door. The letters are cut into it, very neatly.\p“In the canyon. Back when they stop. Crag”"))
+    } else {
+        msgbox(format("The doors are locked. A slate on them says “Not finished yet”, cut very neatly into the stone."))
+    }
+    releaseall
+    end
 }

@@ -1,0 +1,254 @@
+// Three Island Gym: Janine's Bramble Garden (S3, docs/orchid/sevii.md). Five people look like Janine, one to a bed of flowers, and exactly two
+// of them tell the truth. What they say is STATEMENTS in dev_scripts/sevii/bramble_garden.py, which proves there's one answer: change both or
+// neither. Picking the wrong one is a battle, and then their disguise is off for good. The thorns are short cuts (src/sevii_gyms.c).
+
+mapscripts ThreeIsland_Gym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_JANINE)
+        setvar(VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_JANINE)
+        setvar(VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_JANINE)
+        setvar(VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_JANINE)
+        if (defeated(TRAINER_TILDA)) {
+            setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_LASS)
+        }
+        if (defeated(TRAINER_BARNEY)) {
+            setvar(VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_CAMPER)
+        }
+        if (defeated(TRAINER_SHONA)) {
+            setvar(VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_PICNICKER)
+        }
+        if (defeated(TRAINER_JIRO)) {
+            setvar(VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_NINJA_BOY)
+        }
+    }
+}
+
+script ThreeIsland_Gym_EventScript_Thorns {
+    callnative(SeviiBrambleGarden_Thorns)
+    if (var(VAR_RESULT) == TRUE) {
+        lockall
+        playse(SE_M_POISON_POWDER)
+        msgbox(format("{PLAYER} pushed through the thorns. They're poisonous!"))
+        releaseall
+    }
+    end
+}
+
+script ThreeIsland_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_BADGE03_GET)) {
+        msgbox(format("You found Janine! I've worked here for months and I still say good morning to the wrong one."))
+    } else {
+        msgbox(format("Hey, Champion! Welcome to Three Island's Gym!\pThere are five Janines in there, one by each bed of flowers. Four of them are her pupils, dressed up.\pJanine's rule is this. Exactly two of the five will tell you the truth. The other three will fib, and she might be one of those!\pHear all five before you choose. If you pick a pupil, you'll have to battle them.\pAnd mind the brambles. You can push through them, and it's quicker, but they'll poison your team.\pJanine uses Poison-type Pokémon. Ground and Psychic moves will do nicely!"))
+    }
+    release
+    end
+}
+
+script ThreeIsland_Gym_EventScript_Statue {
+    if (flag(FLAG_SEVII_BADGE03_GET)) {
+        msgbox(format("Three Island Pokémon Gym\pJanine's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Three Island Pokémon Gym\pJanine's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+script ThreeIsland_Gym_EventScript_Counter {
+    lockall
+    msgbox(format("It's a box with a dial, with a pot plant put in front of it. Somebody doesn't like looking at it.\pA little plate says “With the compliments of Grand Table”."))
+    releaseall
+    end
+}
+
+script ThreeIsland_Gym_EventScript_BedR { msgbox(format("Red flowers, all cut to the same height."), MSGBOX_SIGN) }
+script ThreeIsland_Gym_EventScript_BedP { msgbox(format("Purple flowers, all cut to the same height."), MSGBOX_SIGN) }
+script ThreeIsland_Gym_EventScript_BedB { msgbox(format("Blue flowers, all cut to the same height."), MSGBOX_SIGN) }
+script ThreeIsland_Gym_EventScript_BedW { msgbox(format("White flowers, all cut to the same height."), MSGBOX_SIGN) }
+script ThreeIsland_Gym_EventScript_BedY { msgbox(format("Yellow flowers, all cut to the same height."), MSGBOX_SIGN) }
+
+// The screen goes white and the disguise is off. VAR_0x8004: who
+script ThreeIsland_Gym_EventScript_Unmask {
+    closemessage
+    playse(SE_M_SAND_ATTACK)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    removeobject(VAR_0x8004)
+    addobject(VAR_0x8004)
+    turnobject(VAR_0x8004, DIR_SOUTH)
+    delay(16)
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    applymovement(VAR_0x8004, Common_Movement_FacePlayer)
+    waitmovement(0)
+    return
+}
+
+// ------------------------------------------------------------------ Janine, by the red flowers
+
+script ThreeIsland_Gym_EventScript_Janine {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_BADGE03_GET)) {
+        if (flag(FLAG_SEVII_BADGE04_GET)) {
+            msgbox(format("You have Lorelei's Badge too. Good. Did you drop any litter in the cave? No. Then you did well."))
+        } else {
+            msgbox(format("I asked about the crates at the harbour. Nobody signs for them. They go to Five Island at night, and they come back empty.\pI shall keep watching. Go on to Four Island, and take a coat."))
+        }
+        release
+        end
+    }
+    msgbox(format("The real Janine stands by the purple flowers.\pIs it me you choose?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then hear the others."))
+        release
+        end
+    }
+    msgbox(format("…\pYou are right. I lied to you, and you were not taken in.\pI am Janine. This is my Gym. It is not my father's, and it is nothing like my father's. Please do not mention my father.\pNow you've found me, I have nowhere left to hide. Let us begin!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_JANINE, ThreeIsland_Gym_Text_JanineDefeat)
+    setflag(FLAG_SEVII_BADGE03_GET)
+    settrainerflag(TRAINER_TILDA)
+    settrainerflag(TRAINER_BARNEY)
+    settrainerflag(TRAINER_SHONA)
+    settrainerflag(TRAINER_JIRO)
+    message(format("{PLAYER} received the Bramble Badge from Janine!"))
+    waitmessage
+    playfanfare(MUS_OBTAIN_BADGE)
+    waitfanfare
+    msgbox(format("It has thorns. Pin it on with care.\pMy father would say that a true ninja is never found. I've thought about that, and I believe he's wrong. If nobody finds you, you're only a person on their own in a hedge.\pThe counter's needle moved when we battled. It was not counting visitors. I've turned it to face the wall.\pLorelei, on Four Island, is next. Thank you for the battle."))
+    release
+    end
+}
+
+text ThreeIsland_Gym_Text_JanineDefeat {
+    format("Found, and then beaten. A thorough job.")
+}
+
+// ------------------------------------------------------------------ Her pupils
+
+script ThreeIsland_Gym_EventScript_Tilda {
+    lock
+    faceplayer
+    if (defeated(TRAINER_TILDA)) {
+        if (flag(FLAG_SEVII_BADGE03_GET)) {
+            msgbox(format("I stood by the purple ones and told the truth all day. Do you know how hard it is to look shifty while you're being honest?"))
+        } else {
+            msgbox(format("What I said about the white flowers was true, honestly! I'm one of the two."))
+        }
+        release
+        end
+    }
+    msgbox(format("Janine does not stand by the white flowers.\pIs it me you choose?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then hear the others."))
+        release
+        end
+    }
+    msgbox(format("Hee hee! Wrong!"))
+    setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_LASS)
+    setvar(VAR_0x8004, LOCALID_THREE_ISLAND_GYM_TILDA)
+    call(ThreeIsland_Gym_EventScript_Unmask)
+    msgbox(format("The wig itches something awful. Shall we battle while I've got it off?"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_TILDA, ThreeIsland_Gym_Text_TildaDefeat)
+    msgbox(format("What I said about the white flowers was true, honestly! I'm one of the two."))
+    release
+    end
+}
+
+text ThreeIsland_Gym_Text_TildaDefeat {
+    format("Oh! I'd have done better in the costume.")
+}
+
+script ThreeIsland_Gym_EventScript_Barney {
+    lock
+    faceplayer
+    if (defeated(TRAINER_BARNEY)) {
+        if (flag(FLAG_SEVII_BADGE03_GET)) {
+            msgbox(format("I told people that Janine was a liar, in front of Janine. She said it was my best work."))
+        } else {
+            msgbox(format("I wasn't fibbing, you know. Janine made something up for today, and she's very pleased with it."))
+        }
+        release
+        end
+    }
+    msgbox(format("Whatever the real Janine tells you today is a lie.\pIs it me you choose?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then hear the others."))
+        release
+        end
+    }
+    msgbox(format("Got you!"))
+    setvar(VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_CAMPER)
+    setvar(VAR_0x8004, LOCALID_THREE_ISLAND_GYM_BARNEY)
+    call(ThreeIsland_Gym_EventScript_Unmask)
+    msgbox(format("I practised her walk for a week! Nobody's asked me to walk yet. Anyway, battle time!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_BARNEY, ThreeIsland_Gym_Text_BarneyDefeat)
+    msgbox(format("I wasn't fibbing, you know. Janine made something up for today, and she's very pleased with it."))
+    release
+    end
+}
+
+text ThreeIsland_Gym_Text_BarneyDefeat {
+    format("Well, I looked the part!")
+}
+
+script ThreeIsland_Gym_EventScript_Shona {
+    lock
+    faceplayer
+    if (defeated(TRAINER_SHONA)) {
+        msgbox(format("Mine was a whopper. Forget the purple and the yellow!\pWhite's my favourite, so I don't mind standing here. You should see it when the moths come."))
+        release
+        end
+    }
+    msgbox(format("The real Janine is by the purple flowers, or else by the yellow.\pIs it me you choose?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then hear the others."))
+        release
+        end
+    }
+    msgbox(format("Oh, you were so sure, too!"))
+    setvar(VAR_OBJ_GFX_ID_2, OBJ_EVENT_GFX_PICNICKER)
+    setvar(VAR_0x8004, LOCALID_THREE_ISLAND_GYM_SHONA)
+    call(ThreeIsland_Gym_EventScript_Unmask)
+    msgbox(format("I only came in to look at the garden, and Janine said I had the right sort of chin. Come on, then!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_SHONA, ThreeIsland_Gym_Text_ShonaDefeat)
+    msgbox(format("Mine was a whopper. Forget the purple and the yellow!\pWhite's my favourite, so I don't mind standing here. You should see it when the moths come."))
+    release
+    end
+}
+
+text ThreeIsland_Gym_Text_ShonaDefeat {
+    format("Nipped in the bud!")
+}
+
+script ThreeIsland_Gym_EventScript_Jiro {
+    lock
+    faceplayer
+    if (defeated(TRAINER_JIRO)) {
+        msgbox(format("The one by the blue flowers never lied to you. That was me!\pI stand on a box. Nobody ever looks down."))
+        release
+        end
+    }
+    msgbox(format("The one by the blue flowers is lying to you.\pIs it me you choose?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then hear the others."))
+        release
+        end
+    }
+    msgbox(format("Ha! Fooled you!"))
+    setvar(VAR_OBJ_GFX_ID_3, OBJ_EVENT_GFX_NINJA_BOY)
+    setvar(VAR_0x8004, LOCALID_THREE_ISLAND_GYM_JIRO)
+    call(ThreeIsland_Gym_EventScript_Unmask)
+    msgbox(format("I came all the way from Fuchsia to be a ninja! On guard!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_JIRO, ThreeIsland_Gym_Text_JiroDefeat)
+    msgbox(format("The one by the blue flowers never lied to you. That was me!\pI stand on a box. Nobody ever looks down."))
+    release
+    end
+}
+
+text ThreeIsland_Gym_Text_JiroDefeat {
+    format("I fell off my box!")
+}

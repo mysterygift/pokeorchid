@@ -4,6 +4,7 @@ import sys
 
 import art
 import art_depth
+import art_game
 import art_gen3
 import exterior as ex
 import front
@@ -18,7 +19,7 @@ GRASS, FLOWER, BUSH, FLOWER_BOX = 0x001, 0x004, 0x025, (0x213, 0x214)
 
 
 def passes(deep):
-    return art_gen3 if deep is True else art_depth if deep else art
+    return art_game if deep is True else art_depth if deep else art
 
 
 def warehouse(m, x0, w, shutters=(), gauges=()):
@@ -186,7 +187,7 @@ def look_c(deep=True, people=True):
 SANDY = {**ex.SHADE, (222, 205, 131): (205, 156, 82), (213, 180, 106): (205, 156, 82)}
 
 
-def site(deep=True, people=True, build=None):
+def site(deep=True, people=True, build=None, flat=False):
     """the building work: the crater filled in with sand, the steel going up, and a crane over it. build: puts the finished building in another room, to take its
     right-hand side and its ground floor from"""
     a = passes(deep)
@@ -252,7 +253,10 @@ def site(deep=True, people=True, build=None):
             ex.put(m, ra.pick(deep).scaffold(), x * 16, y * 16, ("scaffold",), solid=["##", "##"])
     for x in (4, 6):
         ex.put(m, ra.pick(deep).scaffold(), x * 16, (FOOT - 2) * 16, ("scaffold",), solid=["##", "##"])
-    ex.put(m, ra.pick(deep).crane(), 14 * 16, 13 * 16, ("crane",), dark=SANDY)
+    end = ra.pick(deep).scaffold().crop((0, 0, 5, 32))                # a last upright, so the boards don't end in the air
+    for x, y in ((8 * 16 - 5, FOOT - 2), (42 * 16 - 5, FOOT - 4), (42 * 16 - 5, FOOT - 2)):
+        ex.put(m, end, x, y * 16, ("scaffold end",), solid=None)
+    ex.put(m, art_gen3.crane_flat() if flat else ra.pick(deep).crane(), 14 * 16, 13 * 16, ("crane",), dark=SANDY)
     front.garden(m)
     for x in ex.PIPES:
         ex.pipeline(m, a, [(x, H - 1), (x, 30)])
@@ -274,7 +278,7 @@ def site(deep=True, people=True, build=None):
     return m
 
 
-def membrane_hall(deep=True, people=True):
+def membrane_hall(deep=True, people=True, flat=False):
     """where the filter hall was. Sea water on the left, racks in the middle, drinking water on the right: one look and you know what the place does"""
     a = passes(deep)
     m = inside.shell(30, 20, 14)
@@ -285,11 +289,7 @@ def membrane_hall(deep=True, people=True):
     inside.pool(m, 2, 4, 6, 8, "sea"), inside.pool(m, 23, 4, 6, 8, "fresh")
     dark = inside.dark()
     for y in (5, 9):
-        if deep is True:
-            inside.filters(m, 9, y - 1, 1)                            # the hideout's own machine does for a pump
-            m.solid[y - 1][9] = m.solid[y - 1][10] = True
-        else:
-            ex.put(m, ra.pick(deep).pump(), 9 * 16, y * 16, ("pump",), solid=["##", "##"], dark=dark)
+        ex.put(m, ra.pick(deep).pump(), 9 * 16, y * 16, ("pump",), solid=["##", "##"], dark=dark)
         ex.put(m, inside.pipes(a, "h"), 8 * 16, y * 16 + 8, ("pipe", "h"), dark=dark), m.solid[y].__setitem__(8, True), m.solid[y + 1].__setitem__(8, True)
     for y in (4, 8):
         for x in (12, 17):
@@ -298,7 +298,11 @@ def membrane_hall(deep=True, people=True):
         for x in (11, 22):
             m.solid[y + 1][x] = m.solid[y + 2][x] = True
     if deep is True:
-        ex.put(m, art_gen3.cutaway(), 20 * 16, 13 * 16, ("cutaway",), solid=["###", "###"], dark=dark)
+        if flat:
+            ex.put(m, art_gen3.cutaway_flat(), 20 * 16, 13 * 16, ("cutaway",), solid=["###", "###"], dark=dark)
+        else:
+            ex.put(m, art_gen3.cutaway(), 20 * 16, 12 * 16, ("cutaway",), solid=["####"] * 3, dark=dark)
+            m.solid[11][22] = True                                    # the corner behind it
     for y in (7, 8):
         for x in (8, 9, 10, 11, 22):
             m.solid[y][x] = True

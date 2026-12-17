@@ -10,5 +10,6 @@ ThreeIsland_House3_EventScript_Beauty::
 
 ThreeIsland_House3_EventScript_Beauty_Text_0:
 # 4 "data/maps/ThreeIsland_House3/scripts.pory"
-	.string "Each island has its own character. Have\n"
-	.string "you visited them all?$"
+	.string "I see tourists go by all summer long,\n"
+	.string "and I wave at every one of them. Nearly\l"
+	.string "all of them wave back!$"

@@ -16,10 +16,12 @@ ThreeIsland_House4_EventScript_LittleBoy::
 
 ThreeIsland_House4_EventScript_BaldingMan_Text_0:
 # 4 "data/maps/ThreeIsland_House4/scripts.pory"
-	.string "Each island has its own character. Have\n"
-	.string "you visited them all?$"
+	.string "The sea used to be too rough to swim in.\n"
+	.string "Then it changed, after that accident in\l"
+	.string "Hoenn years ago. Now look at it. Like\l"
+	.string "glass!$"
 
 ThreeIsland_House4_EventScript_LittleBoy_Text_0:
 # 8 "data/maps/ThreeIsland_House4/scripts.pory"
-	.string "Do you have a POKéMON from Tosa? Can I\n"
-	.string "see it?$"
+	.string "Do you have a Pokémon from Tosa? Can I\n"
+	.string "see it? Can I stroke it? Does it bite?$"

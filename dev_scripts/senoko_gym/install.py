@@ -7,13 +7,17 @@
 
 Registration (layouts.json, tileset headers, the turbines' animation) is added once and left alone after that.
 The map is painted from map.bin and sDark/sSpecial, so a tile changed in Porymap keeps its old dark picture: run this again, from new art, instead.
-usage: GRID=<solver> .venv/bin/python -B dev_scripts/senoko_gym/install.py [--maps]   (close Porymap first)"""
+usage: GRID=<solver> .venv/bin/python -B dev_scripts/senoko_gym/install.py [--maps]   (close Porymap first)
+
+Since the tower was redrawn (17 December 2026) this stops with "a tile on no palette": it borrows the old tower's walls. See
+docs/orchid/changu_restyle_install.md, "If you run the scripts again"."""
 import json
 import os
 import struct
 import sys
 
 import kit
+import switch_depth
 import tosa
 from kit import T
 
@@ -22,6 +26,7 @@ from PIL import Image
 ROOT = kit.ROOT
 TS, LAY = os.path.join(ROOT, "data/tilesets/secondary/senoko_gym"), os.path.join(ROOT, "data/layouts/SenokoCity_Gym")
 COVERED, NORMAL, WARP = 0x1000, 0, 0x65
+tosa.cabinet = switch_depth.v2                             # the owner's pick, 17 December 2026
 t = tosa.Tosa()
 if t.check():
     raise SystemExit(t.check())
