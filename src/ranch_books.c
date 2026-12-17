@@ -453,11 +453,12 @@ static u8 *AddYen(u8 *dest, s32 amount)
 }
 
 // The account's always in the corner
+// The ranch's account is at the top, or the player's purse on the page where that's what pays
 static void DrawHeader(const u8 *title)
 {
     u8 account[16];
 
-    AddYen(account, RANCH->account);
+    AddYen(account, sBooks->mode == MODE_TOWN ? GetMoney(&gSaveBlock1Ptr->money) : RANCH->account);
     FillWindowPixelBuffer(WIN_TITLE, PIXEL_FILL(0));
     BlitBitmapRectToWindow(WIN_TITLE, sRanchGlyphs_Gfx, 0, 0, 32, 16, 4, 2, 14, 12);
     Print(WIN_TITLE, FONT_NORMAL, 23, 0, sTitle, title);
@@ -835,7 +836,7 @@ static void DrawTown(void)
     PhoneUI_RoundBox(WIN_BODY, 160, 24 - 16, 68, 8, 2, KIT_PANEL_DARK, KIT_INK, KIT_PANEL_SHADE, KIT_PANEL_DARK, TRUE);
     if (progress * 66 / 100 > 2)
         PhoneUI_RoundBox(WIN_BODY, 160, 24 - 16, progress * 66 / 100 + 2, 8, 2, KIT_ACCENT, KIT_INK, KIT_ACCENT_LIGHT, KIT_ACCENT_DARK, TRUE);
-    Panel(6, 39, 228, 73, 4, FALSE);
+    Panel(6, 39, 228, 76, 4, FALSE);
     for (i = 0; i < TOWN_ROWS; i++)
         DrawTownRow(i);
     DrawTownTray();

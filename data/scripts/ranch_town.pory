@@ -12,6 +12,8 @@ script RanchTown_EventScript_OpenPage {
     callnative(Ranch_OpenTownScreen)
     waitstate
     while (var(VAR_RESULT) != RANCH_SCREEN_CLOSED) {
+        lock // coming back from the screen lets Deng go
+        faceplayer
         copyvar(VAR_0x8009, VAR_0x8004)
         if (var(VAR_RESULT) == RANCH_SCREEN_CONTRACT) {
             call(RanchTown_EventScript_Contract)
@@ -143,7 +145,7 @@ script RanchTown_EventScript_GardenChild {
         case RANCH_GARDEN_CROPS:
             msgbox(format("{PLAYER}! This is our garden. You paid for it, so some of it's yours. Teacher says that's fair."))
             playfanfare(MUS_OBTAIN_ITEM)
-            message(format("{PLAYER} received {STR_VAR_2} {STR_VAR_1}! They went into the farm's store."))
+            message("{PLAYER} received {STR_VAR_2} {STR_VAR_1}!\nThey went into the farm's store.")
             waitfanfare
             waitmessage
             msgbox(format("I grew the biggest one. You can tell which one it is, because it's the biggest."))
@@ -328,6 +330,20 @@ script(local) RanchTown_EventScript_TakeMon {
 script RanchTown_EventScript_CargoAgent {
     lock
     faceplayer
+    call(RanchTown_EventScript_Cargo)
+    release
+    end
+}
+
+// Across the desk, which is too deep to talk over otherwise
+script RanchTown_EventScript_CargoDesk {
+    lockall
+    call(RanchTown_EventScript_Cargo)
+    releaseall
+    end
+}
+
+script(local) RanchTown_EventScript_Cargo {
     callnative(RanchTown_GetCargoHere)
     switch (var(VAR_RESULT)) {
         case RANCH_CARGO_CLOSED:
@@ -346,6 +362,5 @@ script RanchTown_EventScript_CargoAgent {
                 msgbox(format("It'll be on the other side of the sea by breakfast."))
             }
     }
-    release
-    end
+    return
 }
