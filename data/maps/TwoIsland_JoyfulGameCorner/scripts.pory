@@ -1,5 +1,6 @@
 raw `
 TwoIsland_JoyfulGameCorner_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, TwoIsland_JoyfulGameCorner_OnTransition
 	.byte 0
 
 	@ Game Corner prices
@@ -786,8 +787,26 @@ script TwoIsland_JoyfulGameCorner_EventScript_JoyfulGentleman {
     msgbox(format("I sailed all the way from Tosa just to play here. The owner's smile is worth the trip."), MSGBOX_NPC)
 }
 
+// Lostelle's father. She's gone to Berry Forest after Toby, who walks in his sleep, and Tycoon Lee's buyer has picked today to call (S2)
 script TwoIsland_JoyfulGameCorner_EventScript_JoyfulOldMan {
-    msgbox(format("I opened this Game Corner so the islanders would have somewhere joyful to gather."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (!flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("I opened this Game Corner so the islanders would have somewhere joyful to gather."))
+    } elif (var(VAR_SEVII_TWO) == 0) {
+        setvar(VAR_SEVII_TWO, SEVII_TWO_ASKED)
+        msgbox(format("Not now, sir, I've told you, it's not for…\pOh! Forgive me. You're not with him. You're here for my Lostelle, aren't you? For the Gym?\pShe's on Three Island. Half the town's been having the same dream, and little Toby got up and walked off in the middle of it. He got on the ferry fast asleep!\pSomebody saw him going into Berry Forest. That's where Lostelle went missing, when she was his age. She was out of the door before I'd got my shoes on.\pShe's the best there is, I know that. But would you go and see that they're both all right? An old man worries."))
+    } elif (var(VAR_SEVII_TWO) == SEVII_TWO_ASKED) {
+        msgbox(format("Berry Forest, on Three Island. Cross Bond Bridge and keep going. Bless you for this."))
+    } else {
+        msgbox(format("She's back, and Toby's back, and that fellow from Grand Table has gone away with his pen still in his pocket.\pThis is an island's Game Corner. It isn't for sale, not for any money. Go and give my girl a good battle!"))
+    }
+    release
+    end
+}
+
+script TwoIsland_JoyfulGameCorner_EventScript_GrandTableMan {
+    msgbox(format("I'm with Grand Table. We'd like to buy this charming place. It's a very generous offer, and the pen's very generous too.\pWe'd keep the name! Well, some of it. “Joyful, by Grand Table.”\pHe says he won't sign without his daughter here. She isn't here. I've got all day."), MSGBOX_NPC)
 }
 
 script TwoIsland_JoyfulGameCorner_EventScript_JoyfulCook {
@@ -804,4 +823,12 @@ script TwoIsland_JoyfulGameCorner_EventScript_JoyfulManiac {
 
 script TwoIsland_JoyfulGameCorner_EventScript_JoyfulWoman {
     msgbox(format("The prize corner has dolls you can't get anywhere else in the islands."), MSGBOX_NPC)
+}
+
+// Grand Table's buyer is only here while Lostelle's away
+script TwoIsland_JoyfulGameCorner_OnTransition {
+    if (!flag(FLAG_SEVII_LEAGUE_SIGNED) || var(VAR_SEVII_TWO) >= SEVII_TWO_GYM_OPEN) {
+        setflag(FLAG_TEMP_11)
+    }
+    end
 }

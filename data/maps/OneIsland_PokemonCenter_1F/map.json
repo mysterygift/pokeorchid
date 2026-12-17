@@ -67,7 +67,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OneIsland_PokemonCenter_1F_EventScript_Celio",
-      "flag": "0"
+      "flag": "FLAG_SEVII_HIDE_CELIO_CENTER"
     }
   ],
   "warp_events": [

@@ -1,0 +1,208 @@
+// One Island Gym: Celio's Switchboard (S2, docs/orchid/sevii.md). The board in the first room has eight sockets, and every warp pad has a
+// socket's shape. A cord joins two sockets, so their pads take you to each other. A cord reaches two sockets along at the most.
+// Rules: src/sevii_gyms.c. Tiles and rooms: dev_scripts/sevii/switchboard.py. Which cord is where is saved, so leaving changes nothing,
+// and nobody can be shut in: the cords only move from the first room.
+
+const SOCKET_FIRST_END = 0
+const SOCKET_JOINED = 1
+const SOCKET_UNPLUGGED = 2
+const SOCKET_TOO_FAR = 3
+const SOCKET_NO_CORDS = 4
+const SOCKET_PUT_BACK = 5
+
+mapscripts OneIsland_Gym_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(SeviiSwitchboard_Draw)
+    }
+}
+
+script OneIsland_Gym_EventScript_Socket {
+    lockall
+    callnative(SeviiSwitchboard_Socket)
+    switch (var(VAR_RESULT)) {
+        case SOCKET_FIRST_END:
+            playse(SE_CLICK)
+            msgbox(format("{PLAYER} plugged in one end of a cord.\pThe other end goes in another socket. It reaches two along, and no further."))
+        case SOCKET_JOINED:
+            playse(SE_SWITCH)
+            waitse
+            playse(SE_M_THUNDERBOLT2)
+            msgbox(format("The other end clicked in, and the two shapes lit up!"))
+        case SOCKET_UNPLUGGED:
+            playse(SE_CLICK)
+            msgbox(format("{PLAYER} pulled the cord out, both ends of it."))
+        case SOCKET_TOO_FAR:
+            playse(SE_FAILURE)
+            msgbox(format("The cord won't reach that far."))
+        case SOCKET_NO_CORDS:
+            if (flag(FLAG_SEVII_SWITCHBOARD_CORD)) {
+                msgbox(format("All three cords are in the board. Pull one out first."))
+            } else {
+                msgbox(format("Both cords are in the board. Pull one out first."))
+            }
+        case SOCKET_PUT_BACK:
+            playse(SE_CLICK)
+            msgbox(format("{PLAYER} took the loose end out again."))
+    }
+    releaseall
+    end
+}
+
+script OneIsland_Gym_EventScript_Pad {
+    callnative(SeviiSwitchboard_Pad)
+    if (var(VAR_RESULT) == TRUE) {
+        lockall
+        warpteleport(MAP_ONE_ISLAND_GYM, VAR_0x8004, VAR_0x8005)
+        waitstate
+        releaseall
+    }
+    end
+}
+
+script OneIsland_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_BADGE01_GET)) {
+        msgbox(format("That's the League's first Badge, and you're the first to have it! One Island's very proud of you."))
+    } else {
+        msgbox(format("Hey, Champion! Welcome to the first Gym in the Sevii League!\pCelio wired this place himself. Every warp pad has a shape on it, and so has every socket on that board.\pJoin two sockets with a cord and those two pads take you to each other. You've got two cords to start with.\pCelio's behind the diamond. I counted, and two cords aren't enough. Somebody in here has a third.\pCelio uses Steel-type Pokémon. Bring something with Fire, Fighting or Ground moves!"))
+    }
+    release
+    end
+}
+
+script OneIsland_Gym_EventScript_Statue {
+    if (flag(FLAG_SEVII_BADGE01_GET)) {
+        msgbox(format("One Island Pokémon Gym\pCelio's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("One Island Pokémon Gym\pCelio's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+script OneIsland_Gym_EventScript_Counter {
+    lockall
+    if (flag(FLAG_SEVII_BADGE01_GET)) {
+        msgbox(format("It's a box with a dial. The needle hasn't come back out of the red since your battle with Celio.\pA little plate says “With the compliments of Grand Table”."))
+    } else {
+        msgbox(format("It's a box with a dial. The needle's resting in the green.\pA little plate says “With the compliments of Grand Table”."))
+    }
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ Celio
+
+script OneIsland_Gym_EventScript_Celio {
+    lock
+    faceplayer
+    if (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_ASKED) {
+        setvar(VAR_SEVII_ONE, SEVII_ONE_SPA_PART)
+        msgbox(format("Ember Spa rang? Too hot by how much? Nine degrees?\pOh no. Sorry. That'll be the relay. I fitted it myself, so it's my fault, really.\pHere, take this one. It only goes in one way round."))
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{PLAYER} took the relay from Celio!"))
+        waitfanfare
+        waitmessage
+        msgbox(format("It goes in the back of the counter, the box with the dial. Mind the steam.\pI'd go myself, but somebody might come for a battle. You, for example! Whenever you're ready."))
+        release
+        end
+    }
+    if (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_FITTED) {
+        setvar(VAR_SEVII_ONE, SEVII_ONE_SPA_DONE)
+        msgbox(format("It works? And the needle went into the red, then came back? How long did it take?\pThat's odd. A counter adds up visitors. It shouldn't care about hot water at all.\pSorry, I'm thinking out loud. You've saved everyone's toes. Please take this!"))
+        giveitem(ITEM_METAL_COAT)
+        msgbox(format("Grand Table gave us a counter for every Gym, you know. They're paying for all of it. I ought to read the manual properly."))
+        release
+        end
+    }
+    trainerbattle_single(TRAINER_LEADER_CELIO, OneIsland_Gym_Text_Intro, OneIsland_Gym_Text_Defeat, OneIsland_Gym_EventScript_Defeated, NO_MUSIC)
+    if (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_PART) {
+        msgbox(format("The relay goes in the back of the counter at Ember Spa, up Kindle Road. Sorry to send you so far!"), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("Seven to go! Two Island's the nearest. It's twenty minutes on the ferry, or nineteen with the wind behind you.\pSome of the other Leaders have gone out, I'm afraid. I did send a timetable. If a Gym's shut, ask about. People there are kind, and somebody will know."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script OneIsland_Gym_EventScript_Defeated {
+    setflag(FLAG_SEVII_BADGE01_GET)
+    settrainerflag(TRAINER_DIRK)
+    settrainerflag(TRAINER_ORRIN)
+    settrainerflag(TRAINER_WES)
+    message(format("{PLAYER} received the Alloy Badge from Celio!"))
+    waitmessage
+    playfanfare(MUS_OBTAIN_BADGE)
+    waitfanfare
+    msgbox(format("It's the first one we've ever given out. I polished it twice. Three times, if you count this morning.\pAn alloy's two metals that are stronger together than either is alone. That's what I'd like the islands to be.\pOh! Look at the counter. It's gone right into the red. It's never done that before…\pIt's only meant to count visitors. Sorry, never mind. Congratulations, {PLAYER}!"))
+    release
+    end
+}
+
+text OneIsland_Gym_Text_Intro {
+    format("You found the way through! Was it three cords? I hoped it would be three.\pI've never had a challenger before. I've practised this part, so please bear with me.\pAhem. I'm Celio, the Leader of One Island Gym! I join things together, and steel is how I do it.\pSorry, was that too loud? Let's begin!")
+}
+
+text OneIsland_Gym_Text_Defeat {
+    format("Everything was connected properly, and you still beat me. How wonderful!")
+}
+
+// ------------------------------------------------------------------ Trainers
+
+script OneIsland_Gym_EventScript_Dirk {
+    trainerbattle_single(TRAINER_DIRK, OneIsland_Gym_Text_DirkIntro, OneIsland_Gym_Text_DirkDefeat)
+    msgbox(format("Two pads in every room out here, mate. Once you've seen a shape, you know which room it belongs to. Write it down!"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text OneIsland_Gym_Text_DirkIntro {
+    format("They said it was a Steel Gym. I said, “I play metal.” And here I am!")
+}
+
+text OneIsland_Gym_Text_DirkDefeat {
+    format("That's my encore over.")
+}
+
+script OneIsland_Gym_EventScript_Orrin {
+    trainerbattle_single(TRAINER_ORRIN, OneIsland_Gym_Text_OrrinIntro, OneIsland_Gym_Text_OrrinDefeat)
+    msgbox(format("Cords go in and out as often as you like. If you're stuck, go back to the first room and try another pair."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text OneIsland_Gym_Text_OrrinIntro {
+    format("I used to dig for ore on Mt. Ember. Now I stand about in a nice clean room. My Pokémon miss the digging!")
+}
+
+text OneIsland_Gym_Text_OrrinDefeat {
+    format("You've hit rock bottom. No, hang on. I have.")
+}
+
+// He has the third cord
+script OneIsland_Gym_EventScript_Wes {
+    trainerbattle_single(TRAINER_WES, OneIsland_Gym_Text_WesIntro, OneIsland_Gym_Text_WesDefeat, OneIsland_Gym_EventScript_WesCord)
+    if (!flag(FLAG_SEVII_SWITCHBOARD_CORD)) {
+        goto(OneIsland_Gym_EventScript_WesCord)
+    }
+    msgbox(format("You'll want all three cords in the board to reach the diamond."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script OneIsland_Gym_EventScript_WesCord {
+    if (!flag(FLAG_SEVII_SWITCHBOARD_CORD)) {
+        msgbox(format("Here, this is the spare. Celio leaves it with me, because I'm the one who always knows where things are."))
+        setflag(FLAG_SEVII_SWITCHBOARD_CORD)
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("{PLAYER} got a third cord for the board!"))
+        waitfanfare
+        waitmessage
+        closemessage
+    }
+    release
+    end
+}
+
+text OneIsland_Gym_Text_WesIntro {
+    format("I carried every bit of this Gym off the ferry. Let's see if you can carry yourself!")
+}
+
+text OneIsland_Gym_Text_WesDefeat {
+    format("Dropped it.")
+}

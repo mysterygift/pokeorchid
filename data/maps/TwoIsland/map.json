@@ -177,6 +177,13 @@
       "elevation": 3,
       "dest_map": "MAP_TWO_ISLAND_HARBOR",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 45,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_TWO_ISLAND_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -191,7 +198,7 @@
     },
     {
       "type": "sign",
-      "x": 40,
+      "x": 38,
       "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

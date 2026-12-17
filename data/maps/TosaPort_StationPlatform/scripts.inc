@@ -251,14 +251,15 @@ TosaPortStation_EventScript_GuardReward_Text_0:
 TosaPortStation_EventScript_GuardReward_Text_1:
 # 55 "data/maps/TosaPort_StationPlatform/scripts.pory"
 	.string "{PLAYER} told the guard about the\n"
-	.string "Team Aqua Grunt and the police officer.$"
+	.string "Team Torrent Grunt and the police\l"
+	.string "officer.$"
 
 TosaPortStation_EventScript_GuardReward_Text_2:
 # 56 "data/maps/TosaPort_StationPlatform/scripts.pory"
 	.string "Guard: A police officer, taking money\n"
-	.string "from Team Aqua to keep our trains shut?\l"
-	.string "I'll report it to head office, but I'm\l"
-	.string "not sure who'll believe us.$"
+	.string "from Team Torrent to keep our trains\l"
+	.string "shut? I'll report it to head office, but\l"
+	.string "I'm not sure who'll believe us.$"
 
 TosaPortStation_EventScript_GuardReward_Text_3:
 # 57 "data/maps/TosaPort_StationPlatform/scripts.pory"

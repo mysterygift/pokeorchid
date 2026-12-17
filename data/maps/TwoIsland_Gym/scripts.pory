@@ -1,0 +1,160 @@
+// Two Island Gym: Lostelle's Mirror Hall (S2, docs/orchid/sevii.md). In each of two rooms the player's reflection walks behind a glass wall, left
+// for right. A mirror in the player's way stops them both; one in the reflection's way stops only the reflection. With both on their pads
+// at once, the glass door opens for good. Walking out of a room at the bottom puts everything back.
+// Rules: src/sevii_gyms.c. Rooms, tiles and the solver: dev_scripts/sevii/mirror_hall.py, puzzles.py.
+
+mapscripts TwoIsland_Gym_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_11)
+        checkplayergender
+        if (var(VAR_RESULT) == MALE) {
+            setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL)
+        } else {
+            setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(SeviiMirrorHall_Draw)
+    }
+}
+
+script TwoIsland_Gym_EventScript_Enter {
+    callnative(SeviiMirrorHall_Enter)
+    if (var(VAR_RESULT) == TRUE) {
+        setobjectxyperm(LOCALID_MIRROR_REFLECTION, VAR_0x8004, VAR_0x8005)
+        addobject(LOCALID_MIRROR_REFLECTION)
+        turnobject(LOCALID_MIRROR_REFLECTION, DIR_NORTH)
+    }
+    end
+}
+
+script TwoIsland_Gym_EventScript_Leave {
+    removeobject(LOCALID_MIRROR_REFLECTION)
+    end
+}
+
+script TwoIsland_Gym_EventScript_Pad {
+    callnative(SeviiMirrorHall_Pad)
+    if (var(VAR_RESULT) == TRUE) {
+        lockall
+        playse(SE_PIN)
+        delay(20)
+        callnative(SeviiMirrorHall_Draw)
+        special(DrawWholeMapView)
+        playse(SE_SLIDING_DOOR)
+        waitse
+        msgbox(format("You and your reflection are both in place. The glass door slid open!"))
+        releaseall
+    }
+    end
+}
+
+script TwoIsland_Gym_EventScript_Guide {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_BADGE02_GET)) {
+        msgbox(format("Did your reflection get a Badge too? I'd check, if I were you."))
+    } else {
+        msgbox(format("Hey, Champion! Don't be startled, but there's somebody behind the glass in here, and it's you.\pIt copies every step, left for right. Put yourself on one pad and your reflection on the other, both at once, and the door opens.\pIf a mirror stops you, nobody moves. If a mirror stops only your reflection, you can walk on without it. That's the trick!\pMuddled? Go back out of the room and start again.\pLostelle uses Psychic-type Pokémon. Dark, Ghost and Bug moves are what you want."))
+    }
+    release
+    end
+}
+
+script TwoIsland_Gym_EventScript_Statue {
+    if (flag(FLAG_SEVII_BADGE02_GET)) {
+        msgbox(format("Two Island Pokémon Gym\pLostelle's certified Trainers:\n{PLAYER}"), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Two Island Pokémon Gym\pLostelle's certified Trainers:\nNone yet."), MSGBOX_SIGN)
+    }
+}
+
+script TwoIsland_Gym_EventScript_Counter {
+    lockall
+    if (flag(FLAG_SEVII_BADGE02_GET)) {
+        msgbox(format("The dial's needle is trembling in the red.\pPut your ear to the box and you can hear it humming."))
+    } else {
+        msgbox(format("It's a Grand Table counter. The needle's in the green, and somebody's put a pot plant's saucer on top of it."))
+    }
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ Lostelle
+
+script TwoIsland_Gym_EventScript_Lostelle {
+    trainerbattle_single(TRAINER_LEADER_LOSTELLE, TwoIsland_Gym_Text_Intro, TwoIsland_Gym_Text_Defeat, TwoIsland_Gym_EventScript_Defeated, NO_MUSIC)
+    if (flag(FLAG_SEVII_BADGE03_GET)) {
+        msgbox(format("You've got Janine's Badge as well! Did you spot Janine straight away, or did you have to be told?"), MSGBOX_AUTOCLOSE)
+    } else {
+        msgbox(format("Going to Three Island next? Look out for Janine. No, I mean really look. That's my only hint!"), MSGBOX_AUTOCLOSE)
+    }
+    end
+}
+
+script TwoIsland_Gym_EventScript_Defeated {
+    setflag(FLAG_SEVII_BADGE02_GET)
+    settrainerflag(TRAINER_ELIO)
+    settrainerflag(TRAINER_MARLA)
+    settrainerflag(TRAINER_ISOLDE)
+    message(format("{PLAYER} received the Mirage Badge from Lostelle!"))
+    waitmessage
+    playfanfare(MUS_OBTAIN_BADGE)
+    waitfanfare
+    msgbox(format("There! It looks like one thing, and it's another. Tilt it and see.\pI'm putting you on the wall next to Toby's drawing of a boat. That's the best spot I've got.\pNobody's had the dream since we brought Toby home, you know. I hope it stays away. Hypno still sits up at night, just in case."))
+    giveitem(ITEM_TWISTED_SPOON)
+    release
+    end
+}
+
+text TwoIsland_Gym_Text_Intro {
+    format("You made it! How was the other you? Not too much trouble, I hope?\pWhen I was seven, I followed a Hypno into Berry Forest because it looked like a friend. Everybody came out with lamps to find me.\pThe silly thing is that it was a friend, in the end. It's been with me ever since.\pSo that's what I teach here. Look twice! Now, show me what Tosa's Champion can do.")
+}
+
+text TwoIsland_Gym_Text_Defeat {
+    format("Ha! I didn't see that coming, and seeing things coming is my whole job!")
+}
+
+// ------------------------------------------------------------------ Trainers
+
+script TwoIsland_Gym_EventScript_Elio {
+    trainerbattle_single(TRAINER_ELIO, TwoIsland_Gym_Text_ElioIntro, TwoIsland_Gym_Text_ElioDefeat)
+    msgbox(format("Work out where your reflection has to wait. Then give it something to bump into."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text TwoIsland_Gym_Text_ElioIntro {
+    format("I knew you'd come round that corner. I'd also have said so if you hadn't.")
+}
+
+text TwoIsland_Gym_Text_ElioDefeat {
+    format("I knew that as well. I was hoping to be wrong.")
+}
+
+script TwoIsland_Gym_EventScript_Marla {
+    trainerbattle_single(TRAINER_MARLA, TwoIsland_Gym_Text_MarlaIntro, TwoIsland_Gym_Text_MarlaDefeat)
+    msgbox(format("This room's longer than the first. I only come in here to do my hair."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text TwoIsland_Gym_Text_MarlaIntro {
+    format("So many mirrors, and every one of them likes me. Will you?")
+}
+
+text TwoIsland_Gym_Text_MarlaDefeat {
+    format("Seven years' bad luck!")
+}
+
+script TwoIsland_Gym_EventScript_Isolde {
+    trainerbattle_single(TRAINER_ISOLDE, TwoIsland_Gym_Text_IsoldeIntro, TwoIsland_Gym_Text_IsoldeDefeat)
+    msgbox(format("In my dream there was a light a long way down in the sea. I've never told Lostelle that part."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text TwoIsland_Gym_Text_IsoldeIntro {
+    format("I had the dream too, you know. The boat and the dark water. You weren't in it. Let's put you in it.")
+}
+
+text TwoIsland_Gym_Text_IsoldeDefeat {
+    format("I'm awake now.")
+}

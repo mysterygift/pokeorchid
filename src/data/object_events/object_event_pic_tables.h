@@ -1555,6 +1555,18 @@ static const struct SpriteFrameImage sPicTable_Carmine[] = {
     overworld_ascending_frames(gObjectEventPic_Carmine, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Lostelle[] = {
+    overworld_ascending_frames(gObjectEventPic_Lostelle, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Janine[] = {
+    overworld_ascending_frames(gObjectEventPic_Janine, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_GrandTableCounter[] = {
+    obj_frame_tiles(gObjectEventPic_GrandTableCounter),
+};
+
 static const struct SpriteFrameImage sPicTable_PurpleMochi[] = {
     obj_frame_tiles(gObjectEventPic_PurpleMochi),
 };

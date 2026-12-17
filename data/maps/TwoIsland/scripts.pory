@@ -5,11 +5,19 @@ mapscripts TwoIsland_MapScripts {
 }
 
 script TwoIsland_EventScript_Woman {
-    msgbox(format("The stall sells goods you can't find anywhere else. The prices, though... ouch."), MSGBOX_NPC)
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_TWO) < SEVII_TWO_GYM_OPEN) {
+        msgbox(format("Sorry, I'm yawning. I had the dream again. A boat, dark water, and somebody calling from a long way down.\pMy neighbour had it too. So did my neighbour's neighbour!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("The stall sells goods you can't find anywhere else. The prices, though… Ouch!"), MSGBOX_NPC)
+    }
 }
 
 script TwoIsland_EventScript_Beauty {
-    msgbox(format("The Game Corner here is run by a sweet old man. Everyone on the island plays there."), MSGBOX_NPC)
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_TWO) < SEVII_TWO_GYM_OPEN) {
+        msgbox(format("Are you here for the Gym? It's shut. Lostelle went out this morning in a terrible hurry.\pAsk in the Game Corner. Lostelle's father runs it, and he'll know."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The Game Corner here is run by a sweet old man. Everyone on the island plays there."), MSGBOX_NPC)
+    }
 }
 
 script TwoIsland_EventScript_Sailor {
@@ -21,7 +29,11 @@ script TwoIsland_EventScript_SuperNerd {
 }
 
 script TwoIsland_EventScript_LittleBoy {
-    msgbox(format("My big brother lets me ride on his Lapras sometimes!"), MSGBOX_NPC)
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_TWO) < SEVII_TWO_GYM_OPEN) {
+        msgbox(format("Toby walks about when he's asleep. He walked all the way to the harbour! I only ever walk to the bathroom."), MSGBOX_NPC)
+    } else {
+        msgbox(format("My big brother lets me ride on his Lapras sometimes!"), MSGBOX_NPC)
+    }
 }
 
 script TwoIsland_EventScript_Boy {
@@ -41,4 +53,12 @@ script TwoIsland_EventScript_JoyfulGameCornerSign {
 script TwoIsland_EventScript_FastCurrentSign {
     msgbox(format("The currents around here used to be fierce.\n"
         "These days the sea is calm enough to Surf."), MSGBOX_SIGN)
+}
+
+// The Gym's door, until Lostelle's back (src/sevii_gyms.c)
+script TwoIsland_EventScript_GymNotice {
+    lockall
+    msgbox(format("There's a notice on the door, in purple ink.\p“Gone to fetch somebody. Sorry! Ask my dad at the Game Corner, and be nice to him, he's tired. Love, Lostelle”"))
+    releaseall
+    end
 }

@@ -182,6 +182,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Common_EventScript_TypeRpsMinigame",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JOYFUL_GRAND_TABLE",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 19,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TwoIsland_JoyfulGameCorner_EventScript_GrandTableMan",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [
