@@ -1,7 +1,9 @@
 mapscripts SenokoCity_House2_MapScripts {}
 
 script SenokoCity_House2_EventScript_Npc1 {
-    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("The meter's going round backwards. Can it do that?"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
         msgbox(format("My electricity bill is the lowest in Tosa. Perks of living next to the Power Plant."), MSGBOX_NPC)
     } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
         msgbox(format("I could boil a kettle for next to nothing, if I had anything to put in it."), MSGBOX_NPC)

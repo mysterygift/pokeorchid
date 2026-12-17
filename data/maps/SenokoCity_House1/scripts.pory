@@ -1,5 +1,11 @@
 mapscripts SenokoCity_House1_MapScripts {}
 
 script SenokoCity_House1_EventScript_Npc1 {
-    msgbox(format("I climb turbines for a living. Magnemite keep sticking to my hard hat."), MSGBOX_NPC)
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("My crew's up on the farm today. Nobody's answering the radio."), MSGBOX_NPC)
+    } elif (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {
+        msgbox(format("All down safe. One of them had a Magnemite on her hat."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I climb turbines for a living. Magnemite keep sticking to my hard hat."), MSGBOX_NPC)
+    }
 }

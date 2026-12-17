@@ -16,6 +16,7 @@ import sys
 
 import pack                                                        # first: it teaches kit.Room to remember its blocks
 import art
+import art_game
 import coast
 import crater
 import exterior as ex
@@ -78,7 +79,7 @@ def town(tp):
 
 def main():
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else kit.ROOT
-    road, before, after = coast.coast(people=False), ex.intact(people=False), ex.ruin(people=False)
+    road, before, after = coast.coast(art_game, False), ex.intact(art_game, False), ex.ruin(art_game, False)
     kept = {n: kit.pair("tosa_port").meta(n) for n in INKA_IDS}
     tiles, metas = town(kit.tsio.Tileset("secondary/tosa_port"))
     base = pack.Pack({6: pal(AP, 6), 12: pal(AP, 12)})

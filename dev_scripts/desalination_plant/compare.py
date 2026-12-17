@@ -8,6 +8,7 @@ import art
 import art_depth as two
 import art_gen3 as gen3
 import exterior as ex
+import interior as it
 import rebuild as R
 import rebuild_art as ra
 import valves
@@ -121,6 +122,12 @@ def check():
         print("walking:", ex.check())
     finally:
         ex.intact, ex.ruin = i, r
+    real = it.boiler_hall
+    it.boiler_hall = lambda a=gen3, *k, **kw: real(gen3, *k, **kw)
+    try:
+        print("boiler hall fits its palettes:", it.palettes())
+    finally:
+        it.boiler_hall = real
     hall = {}
     for a in (two, gen3):                                            # the valve hall over all 64 settings, the water left out: it runs underneath
         wet, tot = two.water, kit.Room(1, 1, "facility", valves.F)

@@ -271,7 +271,7 @@ def ruin(a=art_depth, people=True):
     front.garden(m, after=True)
     for s_ in "lr":
         front.stump(m, s_, a is not art, getattr(a, "wall", None))
-    old = intact(people=False)                                       # from the gate down nothing has changed: the coast road shows these rows from the first map
+    old = intact(a, people=False)                                       # from the gate down nothing has changed: the coast road shows these rows from the first map
     m.im.paste(old.im.crop((0, 35 * 16, W * 16, H * 16)), (0, 35 * 16))
     m.solid[35:] = [list(r) for r in old.solid[35:]]
     m.__dict__.setdefault("base", {}).update({k: v for k, v in getattr(old, "base", {}).items() if k[1] >= 35})

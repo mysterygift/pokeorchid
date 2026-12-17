@@ -241,8 +241,9 @@ def channel_v(state):
     return over(two.water(state), a)
 
 
-def basin(pos, a_state, b_state, sides="NESW"):
-    """the second pass's pit, with the outline it lacked, and its gate in three flat shades"""
+def basin(pos, a_state, b_state, sides="NESW", across=None, down=None):
+    """the second pass's pit, with the outline it lacked, and its gate in three flat shades. across, down: the channels it has to meet"""
+    across, down = across or channel_h, down or channel_v
     im = two.basin(pos, a_state, b_state, sides)
     a = drawn(im)
     full = {(x, y) for y in range(48) for x in range(48) if a.px[y][x]}
@@ -254,7 +255,7 @@ def basin(pos, a_state, b_state, sides="NESW"):
     for side, (x0, y0, w, h) in {"N": (16, 0, 16, 3), "S": (16, 45, 16, 3), "W": (0, 16, 3, 16), "E": (45, 16, 3, 16)}.items():
         if side in sides:                                            # the channel's kerbs run on into the rim
             st = {"N": a_state, "S": b_state, "E": a_state if pos == 0 else b_state, "W": b_state if pos == 0 else a_state}[side]
-            c = drawn(channel_v(st) if side in "NS" else channel_h(st))
+            c = drawn(down(st) if side in "NS" else across(st))
             for y in range(h):
                 for x in range(w):
                     k = x if side in "NS" else y

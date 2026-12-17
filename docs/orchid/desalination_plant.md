@@ -409,9 +409,11 @@ The tank and the transformer belong to the Power Plant, and the ones in the game
 
 Every new tile from phases 1 to 7 had its perspective and shading pass. Beside vanilla, though, these stand out, mostly for their pale outlines: the **chimneys, pipes and pipe bends, rubble, fallen chimney, broken wall ends, hand wheels, valve basins, channels, grille, and the pipe pieces by the filters**. Sheet `34` has them before and after, next to vanilla. `35` shows the plant, the crater (with the broken walls) and the valve hall.
 
+**The rubble is now broken blocks and loose bricks** (`41`, and where it lies in `42`). An earlier try with Pacifidlog's boulders matched vanilla but looked like natural rocks. It uses the hideout's steel palette, which the crater and the boiler hall already load, so it needs no new colours.
+
 These hold up and need no change: the giant boiler, the sign over the door, the furnace windows, and the recoloured pieces. The north-south road barrier is the version the owner picked, so it's left alone.
 
-**Nothing in the game has changed.** Squares, collision and palettes would stay the same. It takes slightly fewer tiles: 57 new at the plant (59 now), 130 at the crater (137) and 134 in the valve hall (139). The pipes are on Route 315 too, so they'd change there at the same time. Look for hand edits in `data/tilesets/secondary/desalination_*` before installing, as the owner edits art in place.
+**Nothing in the game has changed.** Squares, collision and palettes would stay the same. It takes slightly fewer tiles: 57 new at the plant (59 now), 135 at the crater (137) and 134 in the valve hall (139). The pipes are on Route 315 too, so they'd change there at the same time. Look for hand edits in `data/tilesets/secondary/desalination_*` before installing, as the owner edits art in place.
 
 ### When it happens
 
