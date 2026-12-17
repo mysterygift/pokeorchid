@@ -1,5 +1,6 @@
+// The sea line to Pokétopia Gate and Corral City opens with Professor Palm, who waits here (data/scripts/palm_train.pory)
 mapscripts JuranCity_StationPlatform_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        call(JuranCity_EventScript_OpenPoketopiaLine)
+        call(PalmTrain_EventScript_PlaceAtJuran)
     }
 }

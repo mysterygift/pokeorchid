@@ -1,0 +1,29 @@
+mapscripts NavelRock_Fork_MapScripts {}
+
+script NavelRock_Fork_EventScript_Bram {
+    trainerbattle_single(TRAINER_BRAM, NavelRock_Fork_Text_BramIntro, NavelRock_Fork_Text_BramDefeat)
+    msgbox(format("Up is the nest that was Ho-Oh's. Down is the nest that was Lugia's. I've done both twice. Neither one's improved."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text NavelRock_Fork_Text_BramIntro {
+    format("Bought a ticket, did you? I climbed it before there were tickets!")
+}
+
+text NavelRock_Fork_Text_BramDefeat {
+    format("That's me back down the ladder, then.")
+}
+
+script NavelRock_Fork_EventScript_Varga {
+    trainerbattle_single(TRAINER_VARGA, NavelRock_Fork_Text_VargaIntro, NavelRock_Fork_Text_VargaDefeat)
+    msgbox(format("The readings get stronger towards the top. What's reading what? I'm not paid to know that. I'm paid to write it down."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text NavelRock_Fork_Text_VargaIntro {
+    format("You're standing on my reading! Do you know how long this stone takes to settle?")
+}
+
+text NavelRock_Fork_Text_VargaDefeat {
+    format("Now the needle's all over the place.")
+}

@@ -100,6 +100,12 @@
 #define FLAG_ITEM_SEVII_NINE_ISLAND_DRAGON_FANG (SEVII_FLAGS_NINE + 0x03)
 #define FLAG_ITEM_SEVII_NINE_ISLAND_MAX_REVIVE (SEVII_FLAGS_NINE + 0x04)
 #define FLAG_ITEM_SEVII_NINE_ISLAND_PP_UP (SEVII_FLAGS_NINE + 0x05)
+#define FLAG_SEVII_NINE_SWEEPER     (SEVII_FLAGS_NINE + 0x06) // the shrine keeper's word: the ticket seller lets the player up for nothing
+#define FLAG_SEVII_NINE_LANCE_LEFT  (SEVII_FLAGS_NINE + 0x07) // the measurers are beaten, and Lance has flown down to his Gym
+#define FLAG_SEVII_CELIO_QUAKE      (SEVII_FLAGS_NINE + 0x08) // Celio has told the player what's gone from the machine
+#define FLAG_ITEM_SEVII_NAVEL_ROCK_MAX_ELIXIR (SEVII_FLAGS_NINE + 0x09)
+#define FLAG_ITEM_SEVII_NAVEL_ROCK_SACRED_ASH (SEVII_FLAGS_NINE + 0x0A)
+#define FLAG_ITEM_SEVII_NAVEL_ROCK_BIG_NUGGET (SEVII_FLAGS_NINE + 0x0B)
 #define SEVII_FLAGS_LAB             (SEVII_FLAGS_START + 0x110) // S10: the laboratory, 32
 #define SEVII_FLAGS_SHRINES         (SEVII_FLAGS_START + 0x130) // S11: the shrines and the caves, 32
 #define SEVII_FLAGS_CUP             (SEVII_FLAGS_START + 0x150) // S12: the Navel Cup, 16
@@ -145,6 +151,8 @@
 #define SEVII_SEVEN_KEY             3 // the Badge is won: Crag's at Tanoby Key
 #define SEVII_SEVEN_RUINS           4 // the seven chambers are open, and Crag's in the last of them
 #define SEVII_SEVEN_DONE            5 // the walls have been read
+#define SEVII_NINE_TICKET           1 // the Rock is open: a ticket, or the keeper's word
+#define SEVII_NINE_GYM_OPEN         2 // the measurers have gone from the top, and Lance is in his Gym
 
 // each Gym's puzzle: which way it's set. 0x10 to 0x17, in the Badges' order
 #define VAR_SEVII_GYM_PUZZLES       (SEVII_VARS_START + 0x10)

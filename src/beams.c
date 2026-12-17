@@ -235,7 +235,7 @@ bool32 Beams_UpdateWind(void)
     switch (sBeam.wind)
     {
     case WIND_CALM:
-        PlaySE(SE_M_GUST);
+        PlayGustSE(GUST_WARNING + GUST_PUSH, 3);
         SetWind(WIND_WARNING, GUST_WARNING);
         break;
     case WIND_WARNING:

@@ -1,0 +1,140 @@
+{
+  "id": "MAP_NAVEL_ROCK_TOP",
+  "name": "NavelRock_Top",
+  "layout": "LAYOUT_NAVEL_ROCK_TOP",
+  "music": "MUS_RG_SEVII_CAVE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_NAVEL_ROCK",
+  "requires_flash": false,
+  "weather": "WEATHER_SHADE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": false,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_NAVEL_TOP_LANCE",
+      "graphics_id": "OBJ_EVENT_GFX_LANCE",
+      "x": 12,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NavelRock_Top_EventScript_Lance",
+      "flag": "FLAG_SEVII_NINE_LANCE_LEFT"
+    },
+    {
+      "local_id": "LOCALID_NAVEL_TOP_PELL",
+      "graphics_id": "OBJ_EVENT_GFX_HOLON_RESEARCHER",
+      "x": 12,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NavelRock_Top_EventScript_Lance",
+      "flag": "FLAG_SEVII_NINE_LANCE_LEFT"
+    },
+    {
+      "local_id": "LOCALID_NAVEL_TOP_QUIST",
+      "graphics_id": "OBJ_EVENT_GFX_HOLON_RESEARCHER",
+      "x": 11,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NavelRock_Top_EventScript_Lance",
+      "flag": "FLAG_SEVII_NINE_LANCE_LEFT"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 12,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SACRED_ASH",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SEVII_NAVEL_ROCK_SACRED_ASH"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 13,
+      "y": 20,
+      "elevation": 3,
+      "dest_map": "MAP_NAVEL_ROCK_UP4",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_SEVII_NINE",
+      "var_value": "1",
+      "script": "NavelRock_Top_EventScript_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_SEVII_NINE",
+      "var_value": "1",
+      "script": "NavelRock_Top_EventScript_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_SEVII_NINE",
+      "var_value": "1",
+      "script": "NavelRock_Top_EventScript_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_SEVII_NINE",
+      "var_value": "1",
+      "script": "NavelRock_Top_EventScript_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_SEVII_NINE",
+      "var_value": "1",
+      "script": "NavelRock_Top_EventScript_Scene"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "NavelRock_Top_EventScript_Nest"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+// The top of Navel Rock: Lance, and two of Faba's people measuring the stone (S9, chapter 6 begins after his Badge)
+mapscripts NavelRock_Top_MapScripts {}
+
+script NavelRock_Top_EventScript_Scene {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterUp)
+    waitmovement(0)
+    msgbox(format("Lance: I won't say it again. There's nothing up here. The nest has been empty for a hundred years.\pPell: We're not here for the nest. We're here for the stone. We have tickets!\pLance: A ticket gets you up a ladder. It doesn't make this place yours."))
+    applymovement(LOCALID_NAVEL_TOP_PELL, Common_Movement_FaceDown)
+    waitmovement(0)
+    playse(SE_PIN)
+    applymovement(LOCALID_NAVEL_TOP_PELL, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    msgbox(format("Pell: Another one? Look, kid, we've got two readings left. Stand back and you won't get hurt."))
+    trainerbattle_no_intro(TRAINER_PELL, NavelRock_Top_Text_PellDefeat)
+    applymovement(LOCALID_NAVEL_TOP_QUIST, Common_Movement_FaceRight)
+    waitmovement(0)
+    msgbox(format("Quist: Pell, don't be dramatic. I'll take this. My readings were all done anyway."))
+    trainerbattle_no_intro(TRAINER_QUIST, NavelRock_Top_Text_QuistDefeat)
+    msgbox(format("Quist: Fine. We've got what we came for. The boss will want to see these numbers.\pPell: The stone here could power a city. All of it wasted on a nest."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_NAVEL_TOP_PELL)
+    removeobject(LOCALID_NAVEL_TOP_QUIST)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    applymovement(LOCALID_NAVEL_TOP_LANCE, NavelRock_Top_Movement_LanceDown)
+    waitmovement(0)
+    msgbox(format("Lance: Thank you. They've been up and down this Rock for a week, with their tape measures and their boxes.\pI'd have thrown them off, but I'd rather the Rock didn't remember me that way.\pYou're the Champion of Tosa. The whole village has been telling me. And you've seven of the islands' Badges.\pThen you've come for the eighth. My Gym's on the square at the foot of the Rock. I've let it sit empty far too long.\pI'll be waiting at the end of the hall. Walk softly. My dragons are light sleepers."))
+    closemessage
+    playmoncry(SPECIES_DRAGONITE, CRY_MODE_NORMAL)
+    waitmoncry
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_NAVEL_TOP_LANCE)
+    setflag(FLAG_SEVII_NINE_LANCE_LEFT)
+    setvar(VAR_SEVII_NINE, SEVII_NINE_GYM_OPEN)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+movement NavelRock_Top_Movement_LanceDown {
+    walk_down * 4
+    face_down
+}
+
+text NavelRock_Top_Text_PellDefeat {
+    format("My instruments! Mind the instruments!")
+}
+
+text NavelRock_Top_Text_QuistDefeat {
+    format("Our numbers are still good, you know.")
+}
+
+script NavelRock_Top_EventScript_Lance {
+    lock
+    msgbox(format("Lance: Not now, please. I'll deal with these two first."))
+    release
+    end
+}
+
+script NavelRock_Top_EventScript_Nest {
+    msgbox(format("It's a great hollow of woven branches, bleached white by the sun. Something enormous once slept here.\pThere's nothing in it but a few red threads, caught in the weave."), MSGBOX_SIGN)
+}

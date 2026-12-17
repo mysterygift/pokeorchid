@@ -1,1 +1,8 @@
-mapscripts CorralCity_StationPlatform_MapScripts {}
+mapscripts CorralCity_StationPlatform_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(PalmTrain_EventScript_PlaceAtCorral)
+    }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: PalmTrain_EventScript_Goodbye
+    ]
+}
