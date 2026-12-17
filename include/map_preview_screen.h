@@ -48,6 +48,7 @@ enum MapPreviewScreenId
     MPS_PATTERN_BUSH,
     MPS_LOST_CAVE,
     MPS_SOVAL_TRENCH,
+    MPS_DESALINATION_REBUILT,
     MPS_COUNT
 };
 

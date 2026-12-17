@@ -681,3 +681,18 @@ const u16 gMetatileAttributes_Vault[] = INCBIN_U16("data/tilesets/secondary/vaul
 // Sevii: the punks' den in the old Rocket Warehouse (dev_scripts/sevii/punks.py)
 const u16 gMetatiles_PunkDen[] = INCBIN_U16("data/tilesets/secondary/punk_den/metatiles.bin");
 const u16 gMetatileAttributes_PunkDen[] = INCBIN_U16("data/tilesets/secondary/punk_den/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsDigging[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_digging/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsDigging[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_digging/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsBuilding[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_building/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsBuilding[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_building/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsRiver[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_river/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsRiver[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_river/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_centre/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_centre/metatile_attributes.bin");
+
+const u16 gMetatiles_TosaReserveWells[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_wells/metatiles.bin");
+const u16 gMetatileAttributes_TosaReserveWells[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_wells/metatile_attributes.bin");

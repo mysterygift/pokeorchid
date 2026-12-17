@@ -284,7 +284,7 @@ The map is `KantuFalls`, 65 x 84. The site goes on **the east lawn**, the big em
 - the way up from the footbridge at (37, 58), which goes round the south of the site and up its east side;
 - the last seven columns, x 58 to 64. Route 304 shows those before the map changes, so they can only use General's tiles and have to look the same at every stage.
 
-**Route 304's road should come in from the start.** It stops dead at the border today. It would run along y 40 and 41 to the foot of the stairs at (53, 39), at every stage.
+**Route 304's road runs on to the stairs,** at every stage. It used to stop dead at the border. It follows y 40 and 41 to the foot of the stairs at (53, 39). From stage 3 a track branches off it down to the yard.
 
 **The site is about 13 x 17 squares,** x 41 to 53 and y 43 to 60, in the corner between the cliff and the pool. The pump house is x 41 to 47 and y 43 to 50. The beds are x 49 to 52, and the yard is y 52 and 53. Both benches go. `dev_scripts/water_plant/falls_site.py` checks at every stage that you can still walk from the footbridge to the stairs, the door, the pool and Route 304.
 
@@ -304,7 +304,7 @@ The map is `KantuFalls`, 65 x 84. The site goes on **the east lawn**, the big em
 
 - it stands in the corner between the cliff and the pool, instead of in the middle of the grass;
 - the beds step down the slope beside it, with General's own pond banks and a ledge between them. Water falls from one to the next, goes under the road, and winds down to the river;
-- Route 304's road runs on down to the yard and the door, and the ground is bare earth where they're digging;
+- a sandy track runs from the stairs down to the yard and the door, and the ground is bare earth where they're digging;
 - bushes, flowers, a mossy log and bamboo close in round it, and it gets the Reserve's own thatch and timber as a visitor centre.
 
 **Tiles:** the map uses 215 of the 486 tiles in `gTileset_TosaReserveShrines`, and it's the only map on that set. Dropping the pieces it doesn't use leaves nearly 300 of 512 free. It uses two of the seven palettes a map's second set can have.
@@ -550,6 +550,8 @@ The second line still works: it's only heard between the arrest and the centre o
 The owner's decision, 17 December 2026: the half-built site at Kantu Falls is turned into a visitor centre for the Reserve, full of children, parents and Trainers, with Rangers explaining small displays of places in Tosa. How it's done is a suggestion. It's phase W6c, and it opens at stage 7.
 
 ### Outside
+
+**Being redrawn.** Sheet 17 has three versions on the pump house's own footprint, made by `centre_out.py`: A, one big thatched roof with a gable over the doors; B, a garden on the roof and glass below; C, a thatched hall between two garden wings. All three have a veranda, two ponds with a boardwalk between them, and a plank bridge over the stream. Until one's picked, the game has the older outside described here.
 
 The pump house gets its roof, a thatched timber front and green doors. **The two filter beds become ponds,** with reeds, lilies and wild Lotad and Marill in them. The pipe from the pool has gone, and the stream runs there instead.
 
@@ -801,8 +803,8 @@ The grunts still believe the part about giving the land back. Matt doesn't, and 
 
 | Map | Change |
 |---|---|
-| `KantuFalls` | Five more layouts of the same map (stages 2, 3, 4 and 6, 5, and 7), changed with `setmaplayoutindex`, as Pinestamp's festival does. Cones and barriers are single squares |
-| `NorthTosaReserve` | Four more layouts (stages 2, 3, 4 to 6, and 7) |
+| `KantuFalls` | Done: six more layouts of the same map (stages 2 to 7), changed with `setmaplayoutindex`, as Pinestamp's festival does. Cones and barriers are single squares |
+| `NorthTosaReserve` | Done: five more layouts (stages 2, 3, 4 and 6, 5, and 7) |
 | `KantuPeak` | One more layout, for stage 5: bare rock, puddles and running meltwater. Grunts, crates, boot prints, wild Pokémon |
 | `KantuCave` | One gap in the back wall |
 | `KantuCave_Galleries`, `_MeltHall`, `_Spring` | New, in `gMapGroup_KantuPeak`, which has two maps in it. `gMapGroup_TosaRoutesAndInteriors` is full |
@@ -822,8 +824,8 @@ With their borders, the biggest are Route 312 at 8,470 squares and Kantu Falls a
 
 | Set | What for | New art expected |
 |---|---|---|
-| A copy of the Shrines set for Kantu Falls | The site, then the visitor centre | Unfinished walls, the banks of the filter beds, the porch |
-| A small set for the North Reserve | Wells, and where they were | Little or none |
+| Copies of the Shrines set for Kantu Falls | The site, then the visitor centre | Done: four sets, because one couldn't hold every stage |
+| A set for the North Reserve | Wells, and where they were | Done |
 | A copy of a museum set, in green | Inside the visitor centre | The five models |
 | A cave set: Frigo Cave's ice with drips and heaters | The four cave rooms | The heater, puddles, the gap in the ice |
 | `gTileset_ChanguCargo`, as it is | Marlin Co.'s warehouse | Little or none. It's being redrawn in another session, so use it once that's in |
@@ -855,7 +857,7 @@ Each can be tested on its own with a debug switch that sets the stage.
 |---|---|---|
 | W1 | **The stage counter,** the debug switch, and the water limits in every town | The Desalination Plant's flag |
 | W2 | **The petition:** five tables, the launch, signing, the result | W1 |
-| W3 | **Kantu Falls and the Reserve** at every stage | W1, and mockups picked |
+| W3 | **Kantu Falls and the Reserve** at every stage. Built: see `water_plant_build.md` | W1, and mockups picked |
 | W4 | **The way up:** Meru's call, Haru, the sage, Waterfall (and its change to the seventh Badge), the Peak's grunts | W3 |
 | W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts | Mockups picked |
 | W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards | W4, W5, and her sprites |
@@ -880,7 +882,11 @@ Still to come, with their phases: the Industrial Park with Marlin Co.'s door and
 
 ## Questions for the owner
 
-None. What I've taken for granted is below, so say if any of it is wrong.
+- Which outside should the visitor centre have: A, B or C on sheet 17?
+
+The owner's answer on the second round, 17 December 2026: "Yes to all but let's give the outdoor visitor centre a nicer look it needs more finesse." That covers the centre's room (sheet 14), the melting Peak (15), Courtney's room (9), the heater puzzle (6) and Route 304's road. Sheets 4, 7 and 8 weren't asked about, so show anything in them that differs from 5, 6 and 9 first.
+
+What I've taken for granted is below, so say if any of it is wrong.
 
 ## Assumed
 

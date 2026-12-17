@@ -35,7 +35,6 @@ class Falls(kit.Room):
                 self.block(x - X0, y - Y0, g[y][x], s[y][x])
         for x, y in ((44, 43), (44, 44), (43, 46), (43, 47)):      # the two benches, put back where each stage wants them
             self.block(x - X0, y - Y0, 0x001, False)
-        self.base = {}
 
 
 def bench(m):

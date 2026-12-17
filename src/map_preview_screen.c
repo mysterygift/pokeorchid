@@ -17,6 +17,7 @@
 #include "string_util.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
+#include "constants/water_plant.h"
 
 static EWRAM_DATA bool8 sHasVisitedMapBefore = FALSE;
 static EWRAM_DATA bool8 sAllocedBg0TilemapBuffer = FALSE;
@@ -159,6 +160,9 @@ static const u8 sLostCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/l
 static const u8 sSovalTrenchMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/soval_trench/tiles.png", ".gbapal");
 static const u8 sSovalTrenchMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/soval_trench/tiles.png", ".4bpp.smol");
 static const u8 sSovalTrenchMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/soval_trench/tilemap.bin.smolTM");
+static const u8 sDesalinationRebuiltMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/desalination_rebuilt/tiles.png", ".gbapal");
+static const u8 sDesalinationRebuiltMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/desalination_rebuilt/tiles.png", ".4bpp.smol");
+static const u8 sDesalinationRebuiltMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/desalination_rebuilt/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
@@ -437,6 +441,13 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilemapptr = sSovalTrenchMapPreviewTilemap,
         .palptr = sSovalTrenchMapPreviewPalette
     },
+    [MPS_DESALINATION_REBUILT] = {
+        .mapsec = MAPSEC_DESALINATION_PLANT,
+        .byMap = TRUE,
+        .tilesptr = sDesalinationRebuiltMapPreviewTiles,
+        .tilemapptr = sDesalinationRebuiltMapPreviewTilemap,
+        .palptr = sDesalinationRebuiltMapPreviewPalette
+    },
 };
 
 static const struct WindowTemplate sMapNameWindow = {
@@ -497,10 +508,10 @@ static u32 GetMapPreviewId(u32 mapGroup, u32 mapNum)
     case MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER:
     case MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER:
         return MPS_TANOBY_CHAMBERS;
-    case MAP_DESALINATION_PLANT: // the picture is of the plant as it was
-        if (FlagGet(FLAG_DESALINATION_PLANT_DESTROYED))
-            return MPS_COUNT;
-        break;
+    case MAP_DESALINATION_PLANT: // as it was, then nothing for the crater and the building work, then the new plant (as the map's own script picks its layout)
+        if (!FlagGet(FLAG_DESALINATION_PLANT_DESTROYED))
+            return MPS_DESALINATION_PLANT;
+        return VarGet(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN ? MPS_DESALINATION_REBUILT : MPS_COUNT;
     case MAP_FRIGO_CAVE_EXTERIOR: // its preview waits for the cave
         return MPS_COUNT;
     }

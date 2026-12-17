@@ -8892,6 +8892,127 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_KANTU_FALLS_PEGS",
+      "name": "KantuFalls_Pegs_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsDigging",
+      "border_filepath": "data/layouts/KantuFalls_Pegs/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Pegs/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_DIGGING",
+      "name": "KantuFalls_Digging_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsDigging",
+      "border_filepath": "data/layouts/KantuFalls_Digging/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Digging/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_BUILDING",
+      "name": "KantuFalls_Building_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsBuilding",
+      "border_filepath": "data/layouts/KantuFalls_Building/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Building/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_WARM_RIVER",
+      "name": "KantuFalls_WarmRiver_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsRiver",
+      "border_filepath": "data/layouts/KantuFalls_WarmRiver/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_WarmRiver/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_STOPPED",
+      "name": "KantuFalls_Stopped_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsRiver",
+      "border_filepath": "data/layouts/KantuFalls_Stopped/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Stopped/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_CENTRE",
+      "name": "KantuFalls_Centre_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsCentre",
+      "border_filepath": "data/layouts/KantuFalls_Centre/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Centre/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_PEGS",
+      "name": "NorthTosaReserve_Pegs_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_Pegs/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_Pegs/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_DIGGING",
+      "name": "NorthTosaReserve_Digging_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_Digging/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_Digging/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_WELLS",
+      "name": "NorthTosaReserve_Wells_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_Wells/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_Wells/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_WARM_PONDS",
+      "name": "NorthTosaReserve_WarmPonds_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_WarmPonds/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_WarmPonds/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_FILLED_IN",
+      "name": "NorthTosaReserve_FilledIn_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_FilledIn/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_FilledIn/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_UNDERWATER_SEVII_SEA_ROUTE_A",
       "name": "Underwater_SeviiSeaRouteA_Layout",
       "width": 40,

@@ -317,14 +317,14 @@ def basement(people=True, on=(), over=False, lock=True, spare=None, flip=None, f
                 for j in (1, 2): f.beh.pop((x, b - j), None)                 # it isn't a way to another map here
             elif g:
                 for i in (-1, 0, 1): put(x + i, b - 3, 514, True)
-                late.append((BA.arc_v2(True, shut, frame), x - 1, b - 4, -2)); f.walk -= {(x - 1, b - 3), (x + 1, b - 3)} | ({(x, b - 3)} if shut else set()); f.gates[w] = (x, b - 4)
+                late.append((BA.arc_v2(True, shut, frame, True), x - 1, b - 4, -2)); f.walk -= {(x - 1, b - 3), (x + 1, b - 3)} | ({(x, b - 3)} if shut else set()); f.gates[w] = (x, b - 4)
         else:
             a, b, y = q
             for x in range(a + 1, b):
                 wall(x, y - 2, x)
                 for j in (0, 1): put(x, y + j, 512, True)
             if g:
-                x = (a + b) // 2; late.append((BA.arc_v2(False, shut, frame), x, y - 1, -2))
+                x = (a + b) // 2; late.append((BA.arc_v2(False, shut, frame, True), x, y - 1, -2))
                 if shut: f.walk -= {(x, y), (x, y + 1)}
                 f.gates[w] = (x, y - 1)
     def state(n): return "live" if n in on or (over and n != "Inka") else "dead" if n == "Inka" else "hot"
@@ -335,7 +335,7 @@ def basement(people=True, on=(), over=False, lock=True, spare=None, flip=None, f
             s = {d(p, q) for q in (c[i], c[i + 2]) if q}
             if len(s) == 1: s |= {{"n": "s", "s": "n", "e": "w", "w": "e"}[next(iter(s))]}
             kind = "ns" if s == {"n", "s"} else "ew" if s == {"e", "w"} else ("s" if "s" in s else "n") + ("e" if "e" in s else "w")
-            f.piece(BA.trunk_v2(kind, state(n), clamp=kind in ("ns", "ew") and i % 4 == 2), p[0], p[1], solid=[p] if block else [])
+            f.piece(BA.trunk_v2(kind, state(n), clamp=kind in ("ns", "ew") and i % 4 == 2, third=True), p[0], p[1], solid=[p] if block else [])
     line = lambda *pts: [p for a, b in zip(pts, pts[1:]) for p in [(a[0] + (k if b[0] > a[0] else -k if b[0] < a[0] else 0), a[1] + (k if b[1] > a[1] else -k if b[1] < a[1] else 0)) for k in range(max(abs(a[0] - b[0]), abs(a[1] - b[1])))]] + [pts[-1]]
     # ---- the generator chamber. Seven trunks come up the floor and into the housing; the middle one, Inka's, has been cut through
     hx, hy = CX * T + 8 - BA.W // 2, 24 * T + 8; foot = 24 + (8 + BA.H) // T                     # foot: the first floor row under the sockets
@@ -357,7 +357,7 @@ def basement(people=True, on=(), over=False, lock=True, spare=None, flip=None, f
     for k, (i, j) in enumerate(((4, 0), (6, 2), (8, 1), (10, 3), (5, 3), (9, 4))): g.put(i, j, art.CORAL); g.put(i, j + 1, art.BRICK)
     if not over: BA.bolt(g, [(6, 4), (9, 8), (5, 11), (10, 14)])
     f.piece(g, CX, foot + 2, solid=[(CX, foot + 2)])
-    f.piece(BA.housing_v2(not over, tuple(state(n) for n in LINE_ORDER)), hx / T, hy / T, solid=[(x, y) for x in range(CX - 4, CX + 5) for y in range(26, foot)])
+    f.piece(BA.housing_v2(not over, tuple(state(n) for n in LINE_ORDER), True), hx / T, hy / T, solid=[(x, y) for x in range(CX - 4, CX + 5) for y in range(26, foot)])
     src = Image.new("RGB", (64, 64))
     for j, r in enumerate(GEN):
         for i, m in enumerate(r): src.paste(NM(m), (i * T, j * T))
@@ -369,7 +369,7 @@ def basement(people=True, on=(), over=False, lock=True, spare=None, flip=None, f
             if ((x - 31.5) / 25) ** 2 + ((y - 29) / 28.5) ** 2 <= 1 and q[x, y] not in PLINTH: px[cx0 + x, cy0 + y] = q[x, y] if over else HOT(q[x, y])
     for x in (20, 38): f.piece(dim(art.tank_v2((art.CORAL, art.BRICK) if not over else (art.SKY, art.SKY_D), False)), x - (1 if x == 20 else 0), 23, solid=[(i, j) for i in range(x - (1 if x == 20 else 0), x + (3 if x == 20 else 4)) for j in range(25, 28)])
     cols = art.PIPE if over else art.HOT
-    for x in list(range(23, 26)) + list(range(35, 38)): f.piece(art.pipe_v2("h", cols, collar=x in (24, 36)), x, 26, solid=[(x, 26)])
+    for x in list(range(23, 26)) + list(range(35, 38)): f.piece(art.pipe_v2("h", cols, collar=x in (24, 36), third=True, low=True), x, 26, solid=[(x, 26)])
     # ---- the cable gallery: the same six lines go by along its wall, then down into the floor
     for j, (n, x0, x1) in enumerate((("Timah and Faber", 5, 26), ("Tosa Port and Moongrove", 34, 55))): trunk(n, line((x0, 15), (x1, 15)), end=None); put(x0 if j == 0 else x1, 15, 513, False); put(x1 if j == 0 else x0, 15, 513, False)
     for x in (12, 20, 40, 47): pre("rack a", x, 16) if False else None
@@ -389,14 +389,14 @@ def basement(people=True, on=(), over=False, lock=True, spare=None, flip=None, f
     for y in (41,): pre("generator", 12, y)
     pre("rack b", 12, 37); pre("filing cabinet", 11, 37)
     f.piece(dim(art.tank_v2(third=False)), 54, 37, solid=[(i, j) for i in range(54, 58) for j in (39, 40, 41)])
-    f.piece(art.pipe_v2("es"), 53, 40, solid=[(53, 40)]); pre("rack a", 46, 37); pre("rack b", 47, 37); pre("console l", 48, 37)
-    for y in (41, 42): f.piece(art.pipe_v2("v", valve=y == 41), 53, y, solid=[(53, y)])
+    f.piece(art.pipe_v2("es", third=True, low=True), 53, 40, solid=[(53, 40)]); pre("rack a", 46, 37); pre("rack b", 47, 37); pre("console l", 48, 37)
+    for y in (41, 42): f.piece(art.pipe_v2("v", valve=y == 41, third=True, low=True), 53, y, solid=[(53, y)])
     put(53, 43, 513, False); pre("generator", 46, 41)
     for x, y in ((3, 49), (6, 49), (11, 49)): pre("racking a", x, y)
     pre("big crate", 3, 53); pre("carton pile", 6, 53)
     for x, y, n in ((46, 49, "loaded pallet"), (54, 49, "vault"), (56, 49, "big crate"), (46, 52, "big crate"), (55, 53, "loaded pallet"), (53, 53, "carton pile")): pre(n, x, y)
     for n, (x, y) in BREAKERS.items():
-        ln = next((l for l, r in BB.BREAKERS.items() if r == n), n); f.piece(art.panel_v2(1 if ln in on or over and n != "Inka" else 0), x, y - 1, solid=[(x, y)])
+        ln = next((l for l, r in BB.BREAKERS.items() if r == n), n); f.piece(art.panel_v2(1 if ln in on or over and n != "Inka" else 0, True, True), x, y - 1, solid=[(x, y)])
     for a, x, y, dy in late: f.piece(a, x, y, dy=dy)
     if people:
         M, W_ = "team_aqua/aqua_member_m", "team_aqua/aqua_member_f"; q = [("scientist_1", "down", 47, 6), (M, "down", 33, 7), (W_, "left", 17, 8), (M, "right", 13, 17), (W_, "left", 44, 17), (M, "down", 8, 28), (W_, "down", 52, 28), (M, "right", 10, 40), (M, "left", 51, 41), (W_, "down", 9, 52),

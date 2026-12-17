@@ -457,6 +457,7 @@ No scene is planned at the rebuilt plant. Ordinary people have a line each at st
 | Layouts | `LAYOUT_DESALINATION_PLANT_SITE`, `_REBUILT` and `_MEMBRANE_HALL` |
 | Map | `DesalinationPlant_MembraneHall`, the only new one |
 | Tilesets | `gTileset_DesalinationSite` (392 tiles of 496), `gTileset_DesalinationRebuilt` (319), `gTileset_DesalinationMembranes` (166) |
+| Map preview | The old plant until it blows up, none for the crater or the building work, then a new picture from stage 7 (`MPS_DESALINATION_REBUILT`) |
 | Flag | `FLAG_DESALINATION_RECEIVED_BIG_PEARL`, 0x2AF. No new variable |
 | Temporary flags | `FLAG_TEMP_DESALINATION_HIDE_BUILDERS`, `FLAG_TEMP_DESALINATION_HIDE_VISITORS` |
 
