@@ -22,7 +22,9 @@ Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. The
 - **The boiler hall is to feel more climactic.** Redesigned the same day.
 - **Courtney is version B**, with the badge and the cape. (17 December)
 - **The twist stays:** the player saves Boiler 1, and Boiler 2 goes up. (17 December)
-- **The ruin is permanent, and it starts the next part of the story.** See "What it leads to". (17 December)
+- **The plant is a crater until Courtney is beaten on Kantu Peak. Then it's rebuilt on the same site,** by public support and in spite of the cost, so that the Reserve is left alone. (17 December. This replaces "a ruin for good".) See "The rebuilt plant".
+- **The new plant works by reverse osmosis.** It doesn't burn fuel to heat water. (17 December)
+- **The loss starts the next part of the story.** See "What it leads to". (17 December)
 - **Courtney returns later in the game.** (17 December)
 - **Build it.** The owner gave the go-ahead on 17 December.
 - **Battles say "Team Torrent" or "Torrent Admin",** everywhere in the game. Matt counts as an Admin. (17 December)
@@ -171,13 +173,14 @@ The lines are in the table above: the lights are on, but the taps only run for t
 
 ### What it leads to
 
-The owner's outline, 17 December. It has a plan of its own, written in another session:
+The owner's outline, 17 December. Its plan is `water_plant.md`, in another session:
 
-- **Officials go round Changu and the small towns** asking people to approve digging for aquifers in the **North Tosa Reserve**.
-- They propose **a new water plant near Kantu Falls**.
+- **Officials go round Changu and the small towns** asking people to approve digging for aquifers in the **North Tosa Reserve**. The wells and the first surveys there stay in the story.
+- They propose **a new water plant near Kantu Falls**. Work starts, but **it never opens**.
 - **It divides the locals,** who are living under the water limits.
-- **The site is under construction until just before the player beats the Elite Four.**
-- **Courtney comes back there.** The player has to fight her off in the cave at the top of **Kantu Peak**, before the last encounter with Matt in Tosa.
+- **Courtney comes back there.** The player has to fight her off in the cave at the top of **Kantu Peak**.
+- **Beating her comes with a rally of public support** for rebuilding on the old site by Inka City, whatever it costs, to protect the Reserve. People all over Tosa take up conservation.
+- **The wells are filled in** once Courtney is beaten and this plant is open again.
 
 What this half leaves for it: `FLAG_DESALINATION_PLANT_DESTROYED` set, Courtney's sprites and Trainer pictures, and Courtney and Matt both free.
 
@@ -348,11 +351,70 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 
 To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, then go to Inka City. "Desal. Plant gone" sets the story to its end, or back to the start.
 
+## The rebuilt plant
+
+**Mockups only. Nothing here is in the game, and nothing goes in until the owner picks a look.** The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
+
+All three looks keep the same gate, road, pipes, lawns, middle block and front door. None has a chimney, a boiler or fuel. Sea water comes in through the two pipes, pumps push it through racks of membranes, and Senoko's turbines supply the power, through the transformer on the left-hand lawn.
+
+| Look | Sheet | What it is | Tiles reused | Tiles new or from the Power Plant |
+|---|---|---|---|---|
+| A. The same building | `25` | The boiler house comes back as a second blue hall, with the membranes behind glass. Two fresh-water tanks on its roof | 99 | 152 |
+| B. All glass | `26` | Glass from end to end, so the racks are the front of the building. Tanks, roof lights and two turbines on top | 65 | 228 |
+| **C. A garden on the roof** (suggested) | `27` | Lower glass, and the whole roof planted with trees and flowers, with two turbines in the beds | 65 | 146 |
+
+**Why C:** the plant was rebuilt to protect the Reserve, and this is the only look that shows it.
+
+**What the player can see.** From the door, all three look the same, because only the middle block fits on the screen. The membranes come into view a few steps to either side. The roof is only ever seen if the camera moves up over it, as it does at the gate today. So the rebuilt plant needs a camera move like that the first time, above all for C. Sheet `28` has game-size screens.
+
+**The building work** (`29`) is a layout of its own between the two. The crater is filled with sand. The intake is nearly finished, the middle has its ground floor, and the left wing is steel. Barriers stop the player in the forecourt. It uses 119 tiles again and 155 that are new or from the Power Plant.
+
+**Inside** (`30`): one room, where the filter hall was. Sea water on the left, pumps, racks, drinking water on the right. 61 tiles again, 29 new. It would add:
+
+- a place to see what the player's fight was for, with the workers they freed in the filter hall
+- someone to explain the membranes in a line or two
+- a first glass of the new water, which could heal the party
+- one item
+
+Without it, the door stays shut with a line about visiting hours. It doesn't change the story either way.
+
+The new tiles' first and second passes are side by side in `31` and `32`.
+
+### When it happens
+
+Suggested to the water plant plan's session, which keeps the stages:
+
+| Stage | The plant |
+|---|---|
+| 1 to 5 | The crater, as now |
+| 6, Courtney beaten | The building work. People in the towns talk about the rally |
+| 7, Matt beaten on the ship | The new plant is open, the water limits end, and the wells are filled in |
+
+It needs two more layouts of `DesalinationPlant`, picked by `VAR_WATER_PLANT_STATE`, and no new flags.
+
+### Lines in the game that would have to change
+
+Nothing in the game says outright that the plant can never be rebuilt. These would be wrong once it is, or are about Kantu Falls opening:
+
+| Where | Line now | When it goes wrong |
+|---|---|---|
+| The sign at the plant | The paint has blistered, but the sign's still standing. | Stage 6 |
+| `DesalinationPlant/scripts.pory`, line 1 | A comment: "a crater for good" | When this is built |
+| Faber Town, the worker at stage 7 | We're the first town on the new pipe! Who'd have thought it? | It's about Kantu Falls, which never opens |
+| Senoko City, the boy who counts turbines at stage 7 | We've got forty-one turbines, and one's just for the pumps at Kantu. | The same. "The pumps at Inka" would do |
+
+Inka City's three stage 7 lines, about the ships leaving, the taps and the well, still fit. So do the other towns'.
+
+### Questions for the owner
+
+1. **Which look: A, B or C?**
+2. **Can the player go inside?**
+
 ## Assumed
 
 - The player can go to Inka City before Badge 5, so something has to shut the road.
 - Nobody dies. Every worker gets out.
-- The ruin stays a ruin, and the player can come back to it.
+- The player can come back to the ruin for as long as it's there.
 - Haru has an Xatu only here.
 - Inka City goes dark at the bang, with everywhere else, and the Gym shuts then. Anybody who puts the story off can't get Frea's Badge until it's done.
 - Torrent's boilers are what is using Inka's power, so it comes back even though the plant is gone.
@@ -360,7 +422,7 @@ To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, th
 
 ## Questions for the owner
 
-None left. Both were answered on 17 December.
+Both of the first ones were answered on 17 December. Two new ones are under "The rebuilt plant".
 
 ## Build status (2026-12-17)
 

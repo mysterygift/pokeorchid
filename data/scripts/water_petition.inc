@@ -392,7 +392,7 @@ WaterPetition_EventScript_QuekPresent:
 # 205 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekPresent_Text_0, MSGBOX_DEFAULT
 # 206 "data/scripts/water_petition.pory"
-	giveitem ITEM_MYSTIC_WATER
+	giveitem ITEM_SOFT_SAND
 # 207 "data/scripts/water_petition.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq WaterPetition_EventScript_QuekPresent_2

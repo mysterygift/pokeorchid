@@ -8712,6 +8712,61 @@
       "border_filepath": "data/layouts/TwoIsland_Gym/border.bin",
       "blockdata_filepath": "data/layouts/TwoIsland_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POWER_PLANT_SWITCHING_STATION",
+      "name": "PowerPlant_SwitchingStation_Layout",
+      "width": 39,
+      "height": 23,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PowerPlantInside",
+      "border_filepath": "data/layouts/PowerPlant_SwitchingStation/border.bin",
+      "blockdata_filepath": "data/layouts/PowerPlant_SwitchingStation/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POWER_PLANT_STATION_CELLAR",
+      "name": "PowerPlant_StationCellar_Layout",
+      "width": 20,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PowerPlantInside",
+      "border_filepath": "data/layouts/PowerPlant_StationCellar/border.bin",
+      "blockdata_filepath": "data/layouts/PowerPlant_StationCellar/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POWER_PLANT_HALL_1F",
+      "name": "PowerPlant_Hall_1F_Layout",
+      "width": 48,
+      "height": 35,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PowerPlantInside",
+      "border_filepath": "data/layouts/PowerPlant_Hall_1F/border.bin",
+      "blockdata_filepath": "data/layouts/PowerPlant_Hall_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POWER_PLANT_HALL_2F",
+      "name": "PowerPlant_Hall_2F_Layout",
+      "width": 48,
+      "height": 35,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PowerPlantGantry",
+      "border_filepath": "data/layouts/PowerPlant_Hall_2F/border.bin",
+      "blockdata_filepath": "data/layouts/PowerPlant_Hall_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POWER_PLANT_BASEMENT",
+      "name": "PowerPlant_Basement_Layout",
+      "width": 61,
+      "height": 58,
+      "primary_tileset": "gTileset_PowerPlantBasement",
+      "secondary_tileset": "gTileset_PowerPlantBasement2",
+      "border_filepath": "data/layouts/PowerPlant_Basement/border.bin",
+      "blockdata_filepath": "data/layouts/PowerPlant_Basement/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

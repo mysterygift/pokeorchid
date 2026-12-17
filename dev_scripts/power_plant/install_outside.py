@@ -193,6 +193,7 @@ base_tile = lambda c, k: None
 
 
 def behaviour(x, y, c):
+    if (x, y) == HALL_DOOR: return DOOR
     b = c.attr & 0xFF; k = E.at(x, y)
     if (x, y) in E.tag and E.tag[x, y] == "beam":
         return BEAM["UP_DOWN" if (x - 1, y) not in E.tag and (x + 1, y) not in E.tag else "ACROSS_WINDY" if y == WINDY else "ACROSS"]
@@ -206,6 +207,7 @@ lines = open(os.path.join(ROOT, "include/constants/metatile_behaviors.h")).read(
 names = [w.strip().rstrip(",").split("=")[0].strip() for w in lines[lines.index("{") + 1:lines.index("}")].split("\n")]; names = [n.split("//")[0].strip().rstrip(",") for n in names if n.startswith("MB_")]
 MB = {n[14:]: i for i, n in enumerate(names) if n.startswith("MB_IMPASSABLE_")}
 BEAM = {n[8:]: i for i, n in enumerate(names) if n.startswith("MB_BEAM_")}     # src/beams.c
+HALL_DOOR = 69 - 8, 14                                  # exterior.py's x: the Generating Hall's door
 WINDY = 56                                               # the row of the sea turbine's beam, where the gusts are
 DOOR = names.index("MB_NON_ANIMATED_DOOR")
 

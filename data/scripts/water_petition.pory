@@ -203,7 +203,7 @@ script(local) WaterPetition_EventScript_QuekResult {
 
 script(local) WaterPetition_EventScript_QuekPresent {
     msgbox(format("Quek: You signed for it, so please take this. It isn't a bribe, because I asked."), MSGBOX_DEFAULT)
-    giveitem(ITEM_MYSTIC_WATER)
+    giveitem(ITEM_SOFT_SAND)
     if (var(VAR_RESULT) == FALSE) {
         msgbox(format("Quek: Your Bag's full. I'll look after it for you, then."), MSGBOX_DEFAULT)
         return

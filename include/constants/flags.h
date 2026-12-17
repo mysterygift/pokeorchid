@@ -742,10 +742,10 @@
 #define FLAG_ITEM_DESALINATION_VALVE_HALL_WATER_STONE  0x2A8 // Desalination Plant, valve hall item ball: top left (was FLAG_UNUSED_0x2A8)
 #define FLAG_ITEM_DESALINATION_VALVE_HALL_RARE_CANDY  0x2A9 // Desalination Plant, valve hall item ball: bottom left (was FLAG_UNUSED_0x2A9)
 #define FLAG_INKA_CITY_RECEIVED_MYSTIC_WATER  0x2AA // Orchid: the Desalination Plant's scientist, staying at Inka City's Pokémon Centre, has said thank you (was FLAG_UNUSED_0x2AA)
-#define FLAG_WATER_PETITION_LAUNCHED  0x2AB // Changu City: the petition's launch has been seen (was FLAG_UNUSED_0x2AB)
-#define FLAG_WATER_PETITION_RESULT    0x2AC // Changu City: Quek has told the player the result (was FLAG_UNUSED_0x2AC)
-#define FLAG_WATER_PETITION_PRESENT   0x2AD // The present from Quek or from the Rangers, whichever side was signed (was FLAG_UNUSED_0x2AD)
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
+#define FLAG_ITEM_POWER_PLANT_CELLAR_THUNDER_STONE  0x2AB // Orchid: Power Plant item ball, the Switching Station's cellar (was FLAG_UNUSED_0x2AB)
+#define FLAG_ITEM_POWER_PLANT_HALL_MAGNET  0x2AC // Orchid: Power Plant item ball, the Generating Hall, 2F (was FLAG_UNUSED_0x2AC)
+#define FLAG_ITEM_POWER_PLANT_STASH_ELECTIRIZER  0x2AD // Orchid: Power Plant item ball, the basement, Torrent's stash (was FLAG_UNUSED_0x2AD)
+#define FLAG_ITEM_POWER_PLANT_STORES_MAX_REVIVE  0x2AE // Orchid: Power Plant item ball, the basement's stores (was FLAG_UNUSED_0x2AE)
 #define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
 #define FLAG_TYCOON_CHOI_FINISHED                                   0x2B0 // Orchid: Tycoon Choi has been beaten for good, in the sea cave by Furong Village. Pak's last battle waits for this (docs/orchid/tycoon_choi_part_two.md) (was FLAG_UNUSED_0x2B0)
 #define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
@@ -756,9 +756,9 @@
 #define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
 #define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
 #define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_WATER_PETITION_LAUNCHED  0x2B9 // Changu City: the petition's launch has been seen (was FLAG_UNUSED_0x2B9)
+#define FLAG_WATER_PETITION_RESULT    0x2BA // Changu City: Quek has told the player the result (was FLAG_UNUSED_0x2BA)
+#define FLAG_WATER_PETITION_PRESENT   0x2BB // The present from Quek or from the Rangers, whichever side was signed (was FLAG_UNUSED_0x2BB)
 
 // Event Flags
 #define FLAG_HIDE_SOUTH_TOSA_RESERVE_BIRCH_STARTERS_BAG                      0x2BC

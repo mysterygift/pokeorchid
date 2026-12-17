@@ -92,9 +92,9 @@ if __name__ == "__main__":
     S["11_station_yard"] = ext(45, 33, "up"); S["12_hall"] = ext(61, 18, "up")
     S["12b_hall_lit"] = ext(61, 18, "up", im=done)
     # ---- inside
-    st = I.station(shut=("blue",)).im; who(st, P, "right", 16, 16); S["13_station"] = shot(st, 18, 16)
-    m1 = I.main1(shut=("Workshop barrier", "Store barrier", "Cooling barrier")).im; who(m1, P, "up", 24, 19); S["14_hall_floor"] = shot(m1, 24, 18)
-    m2 = I.main2(bridges=("North bridge",)).im; q = teeter.image(teeter.frames("brendan")[14], teeter.load_pal("brendan")).transpose(0); m2.paste(q.convert("RGB"), (31 * T - 8, 18 * T - 32), q.getchannel("A")); S["15_gantry"] = shot(m2, 31, 17)
+    st = I.station(on=("fans", "green")).im; who(st, P, "right", 16, 16); S["13_station"] = shot(st, 18, 16)
+    m1 = I.main1(("Control barrier",)).im; who(m1, P, "up", 24, 19); S["14_hall_floor"] = shot(m1, 24, 18)
+    m2 = I.main2(on=("North bridge",)).im; q = teeter.image(teeter.frames("brendan")[14], teeter.load_pal("brendan")).transpose(0); m2.paste(q.convert("RGB"), (31 * T - 8, 18 * T - 32), q.getchannel("A")); S["15_gantry"] = shot(m2, 31, 17)
     two = ("Timah and Faber", "Tosa Port and Moongrove"); base = I.basement(on=two).im
     def low(x, y, f, t, on=two, cx=0, cy=0, **k):
         q = I.basement(on=on, **k).im; who(q, P, f, x, y); return shot(q, x + cx, y + cy, t)
@@ -110,7 +110,7 @@ if __name__ == "__main__":
     W.save(out + "/scenes.png")
     # ---- whole maps
     g.save(out + "/map_gatehouse.png"); E.render(False, 0, True, (33, 8, "down")).save(out + "/map_outside_before.png"); done.save(out + "/map_outside_after.png")
-    I.station().im.save(out + "/map_station.png"); I.main1(shut=("Workshop barrier", "Control barrier", "Store barrier", "Cooling barrier")).im.save(out + "/map_main_1f.png"); I.main2(bridges=("North bridge",)).im.save(out + "/map_main_2f.png"); base.save(out + "/map_main_b1f.png"); I.basement(on=tuple(BB.LINES), over=True).im.save(out + "/map_main_b1f_after.png")
+    I.station().im.save(out + "/map_station.png"); I.main1().im.save(out + "/map_main_1f.png"); I.main2(on=("North bridge",)).im.save(out + "/map_main_2f.png"); base.save(out + "/map_main_b1f.png"); I.basement(on=tuple(BB.LINES), over=True).im.save(out + "/map_main_b1f_after.png")
     # ---- the explosion, moving
     fr = [shot(city((P, "down", px, py)), px, py)] * 6
     for i in range(16):

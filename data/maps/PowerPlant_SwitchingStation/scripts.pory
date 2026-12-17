@@ -1,0 +1,39 @@
+// The Switching Station (docs/orchid/power_plant.md): the way through to the plant's east side, and one idea about the boards in each room.
+// The boards' script is the outdoor one, PowerPlant_EventScript_Board. Which board does what is in src/data/power_plant_inside.h.
+
+mapscripts PowerPlant_SwitchingStation_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: PowerPlant_OnTransition
+    MAP_SCRIPT_ON_LOAD: PowerPlant_OnLoad
+}
+
+script PowerPlant_SwitchingStation_EventScript_Worker {
+    msgbox(format("The lines are down, so the Station's on its battery. 2 MW, and that's your lot.\pA board only feeds what it says on the label. That might be in another room."), MSGBOX_NPC)
+}
+
+script PowerPlant_SwitchingStation_EventScript_WorkerAfter {
+    msgbox(format("We leave the doors open now. Mo says you've earned it.\pMind the pit."), MSGBOX_NPC)
+}
+
+script PowerPlant_SwitchingStation_EventScript_Prakash {
+    trainerbattle_single(TRAINER_PRAKASH, PowerPlant_SwitchingStation_Text_PrakashIntro, PowerPlant_SwitchingStation_Text_PrakashDefeat)
+    msgbox(format("The fans use 1 MW all by themselves. Nobody's too warm today.\pSwitch them off if you need it."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_SwitchingStation_Text_PrakashIntro { format("Somebody's been in my tool cupboard. Was it you?") }
+text PowerPlant_SwitchingStation_Text_PrakashDefeat { format("Not even a screwdriver on you. My mistake.") }
+
+script PowerPlant_SwitchingStation_EventScript_Johari {
+    trainerbattle_single(TRAINER_JOHARI, PowerPlant_SwitchingStation_Text_JohariIntro, PowerPlant_SwitchingStation_Text_JohariDefeat)
+    msgbox(format("The blue barrier needs both megawatts. You can cut the green one from here.\pStill short? Then something else in this building is running."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_SwitchingStation_Text_JohariIntro { format("Three contractors came over that beam this morning. Now the whole yard's dead. So who are you?") }
+text PowerPlant_SwitchingStation_Text_JohariDefeat { format("Not a contractor, then.") }
+
+script PowerPlant_SwitchingStation_EventScript_Dex {
+    trainerbattle_single(TRAINER_DEX, PowerPlant_SwitchingStation_Text_DexIntro, PowerPlant_SwitchingStation_Text_DexDefeat)
+    msgbox(format("The Hall's still humming, and it's getting higher. Like something winding itself up.\pSomebody should look at that."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_SwitchingStation_Text_DexIntro { format("Shh! Hear that? The big Hall's humming in B flat. It's never in B flat!") }
+text PowerPlant_SwitchingStation_Text_DexDefeat { format("And now I'm flat as well.") }

@@ -116,7 +116,7 @@ Everything except the table, which waits for the owner's pick (`dev_scripts/wate
 - **A clerk in five towns.** Sign for, sign against, or not yet. The cursor starts on "Not yet", so pressing A too often signs nothing. Anybody who has signed can cross it out and sign the other way until stage 2.
 - **The people round each table,** with the plan's lines, and a few more for after the player signs.
 - **Meru, Hana and Palm come out** to their tables at stage 1, and aren't in their Gyms or the lab meanwhile. Meru and Hana only come out once the player has their Badge, so a Gym is never without its Leader when it matters.
-- **The result.** Quek gives it in Changu City, and each of the other four clerks can be asked at stage 2. Mystic Water from Quek for signing for, Miracle Seed from the Ranger in Timah City for signing against, nothing for neither. Both wait until the end of stage 4.
+- **The result.** Quek gives it in Changu City, and each of the other four clerks can be asked at stage 2. Soft Sand from Quek for signing for, Miracle Seed from the Ranger in Timah City for signing against, nothing for neither. Both wait until the end of stage 4.
 - **The Industrial Park.** Unit 2 is Marlin Co. Shipping, with the plan's lines and a new boy outside it.
 
 | What | Where |
@@ -124,7 +124,7 @@ Everything except the table, which waits for the owner's pick (`dev_scripts/wate
 | The lines, the signing and the result | `data/scripts/water_petition.pory` |
 | Who is out at which stage | `PlacePetition` in `src/water_plant.c` |
 | What the player signed | `VAR_WATER_PETITION` (0x4077): `WATER_PETITION_NOT_SIGNED`, `_FOR`, `_AGAINST` |
-| The launch seen, the result heard, the present given | `FLAG_WATER_PETITION_LAUNCHED`, `_RESULT`, `_PRESENT` (0x2AB to 0x2AD) |
+| The launch seen, the result heard, the present given | `FLAG_WATER_PETITION_LAUNCHED`, `_RESULT`, `_PRESENT` (0x2B9 to 0x2BB) |
 | Temporary flags that hide people | `FLAG_TEMP_1C` to `1F`, in those five towns, the two Gyms and the lab only |
 
 ### Can signing against stop the plant?
