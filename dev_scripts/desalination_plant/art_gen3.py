@@ -608,7 +608,7 @@ def cutaway_flat():
     return a.image()
 
 
-def cutaway():
+def cutaway_turned():
     """the rack's tube on its side, its cut ends turned towards you. A thin white casing, the membrane rolled up inside it like a carpet, and the pipe in the middle"""
     a = Art(64, 48)
     depth.extrude(a, 6, 26, depth.slab(42, 13, 2), 4, [PALE], [MIST, HAZE], INK, INK, lip=WHITE)
@@ -643,4 +643,47 @@ def cutaway():
         rect(a, x, t, x + 9, 33, INK), rect(a, x + 1, t + 1, x + 8, t + 2, WHITE), rect(a, x + 1, t + 3, x + 8, 32, MIST), rect(a, x + 6, t + 3, x + 8, 32, HAZE)
         a.put(x, t, None) , a.put(x + 9, t, None)
     shade(a, {(x, y) for x in range(9, 51) for y in range(30, 45) if x + y < 92})
+    return a.image()
+
+
+def cutaway():
+    """V3, the owner's "it just needed better shading": V1's drawing, side on, pixel for pixel in outline, with every layer shaded as a round tube in the steps of the
+    racks' tubes. Each layer is in shadow where it comes out of the one before, and the tube throws a shadow on its stand. (V2, with its ends turned to us, is cutaway_turned)"""
+    a = Art(48, 32)
+    depth.extrude(a, 1, 12, depth.slab(45, 12, 2), 5, [WHITE], [MIST, HAZE], INK, INK, lip=WHITE)
+    for x in range(3, 45):                                            # the stand: its top is pale, its front a clear step darker
+        for y in range(13, 24):
+            if a.px[y][x] == WHITE:
+                a.put(x, y, PALE if y < 23 else WHITE)
+    for x in range(3, 46):                                            # the tube's shadow on it: deepest under the fat end
+        for y in range(14, 16 if x > 39 else 17 if x > 25 else 20):
+            if a.px[y][x] in (PALE, WHITE):
+                a.put(x, y, HAZE)
+    for x in (8, 36):                                                 # two cradles
+        rect(a, x, 16, x + 4, 19, INK), rect(a, x + 1, 17, x + 1, 18, WHITE), rect(a, x + 2, 17, x + 3, 18, MIST)
+    body = (PALE, PALE, WHITE, WHITE, WHITE, WHITE, PALE, PALE, PALE, MIST, MIST, MIST, HAZE, HAZE, HAZE, HAZE)      # the racks' tube, top to bottom
+    blue = (SKY, SKY, SKY, SKY, SKY, SKY_D, SKY_D, SKY_D, SEA_D, SEA_D, SEA_D, SEA_D)
+    mesh = (WHITE, WHITE, WHITE, WHITE, PALE, PALE, MIST, MIST, HAZE, HAZE)
+    pipe_ = (WHITE, WHITE, HAZE, HAZE)
+    dim = {WHITE: MIST, PALE: HAZE, MIST: HAZE, HAZE: HAZE, SKY: SKY_D, SKY_D: SEA_D, SEA_D: SEA_D}
+    cy = 9
+    for r, x1, before, ramp in ((2, 45, 39, pipe_), (5, 39, 31, mesh), (6, 31, 22, blue), (8, 22, None, body)):
+        part = set()
+        for x in range(2, x1 + 3):
+            for y in range(cy - r, cy + r):
+                v, over_ = (y + .5 - cy) / r, x - x1 + 2
+                if not (over_ > 0 and (over_ / 3) ** 2 + v * v > 1 or x < 4 and (4 - x) / 3 > 1 - v * v * .7):
+                    part.add((x, y))
+        for x, y in part:
+            off = [(x + i, y + j) not in part for i, j in ((1, 0), (0, 1), (-1, 0), (0, -1))]
+            i = y - cy + r
+            c = ramp[i]
+            if r == 8 and 15 <= x <= 17:
+                c = SKY if i < 8 else SKY_D if i < 12 else SEA_D
+            if r == 5 and (x + y) % 4 == 0 and i < 8:
+                c = HAZE                                              # the mesh
+            elif before and x <= before + 2:
+                c = dim[c]                                            # in the shade of the layer it comes out of
+            a.put(x, y, INK if off[0] or off[1] or off[2] else SOFT if off[3] else c)
+    shade(a, {(x, y) for x in range(4, 48) for y in (29, 30)})
     return a.image()

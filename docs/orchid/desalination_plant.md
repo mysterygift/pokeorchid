@@ -446,7 +446,9 @@ The new pieces are in `art_game.py`: the second pass, with only the picked piece
 | 6, Courtney beaten | The building work. People in the towns talk about the rally |
 | 7, Matt beaten on the ship | The new plant is open, the water limits end, and the wells are filled in |
 
-It needs two more layouts of `DesalinationPlant` and one of `DesalinationPlant_FilterHall`, picked by `VAR_WATER_PLANT_STATE` as the player walks in, and no new flags. That's been proposed to the water plant's session, which owns the variable.
+It needs two more layouts of `DesalinationPlant` and one of `DesalinationPlant_FilterHall`, picked by `VAR_WATER_PLANT_STATE` as the player walks in, and no new flags. Agreed with the water plant's session on 17 December: it owns the variable, which only moves as the player enters a town, so the map never changes under them. This plan owns the plant, Route 315, Inka City's maps and their lines.
+
+No scene is planned at the rebuilt plant. One or two ordinary people will have a line each at stages 6 and 7, and Inka City gets stage 6 lines about the rally. They go in with the building work. **A proper opening scene would be a new idea, for the owner to decide.**
 
 ### Lines in the game that would have to change
 

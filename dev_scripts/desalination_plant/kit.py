@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-OUT = os.path.join(HERE, "mockups")
+OUT = MINE = os.path.join(HERE, "mockups")
 os.chdir(ROOT)
 for d in ("dev_scripts/rail_tileset", "dev_scripts/tile_depth"):
     sys.path.insert(0, os.path.join(ROOT, d))
@@ -273,7 +273,7 @@ def font(n):
 
 def keep(im, path):
     """a sheet is never redrawn once the owner may have seen it: their picks point at it. Use a new number, or delete a sheet nobody has been shown"""
-    if os.path.exists(os.path.join(OUT, path)):
+    if OUT == MINE and os.path.exists(os.path.join(OUT, path)):       # only this plant's own folder: other plans use this file too
         return print("kept as it was:", path)
     im.save(os.path.join(OUT, path))
 
