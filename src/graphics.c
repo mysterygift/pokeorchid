@@ -1890,6 +1890,13 @@ const u16 gOrchidStartObj_Pal[] = INCGFX_U16("graphics/start_menu/start_obj.pal"
 const u8 gOrchidCardTiles_Gfx[] = INCGFX_U8("graphics/trainer_card/orchid/tiles.png", ".4bpp");
 const u8 gOrchidCardBadges_Gfx[] = INCGFX_U8("graphics/trainer_card/orchid/badges.png", ".4bpp");
 const u16 gOrchidCardBadges_Pal[] = INCGFX_U16("graphics/trainer_card/orchid/badges.png", ".gbapal");
+const u8 gOrchidCardSeviiBadges_Gfx[] = INCGFX_U8("graphics/trainer_card/orchid/badges_sevii.png", ".4bpp");
+// one 16x16 sprite each, for the Permit's sliding row and the Pokétopia Pass
+const u8 gTosaBadgeIcons_Gfx[] = INCGFX_U8("graphics/trainer_card/badges.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gTosaBadgeIcons_Pal[] = INCGFX_U16("graphics/trainer_card/badges.png", ".gbapal");
+const u8 gSeviiBadgeIcons_Gfx[] = INCGFX_U8("graphics/trainer_card/badges_sevii.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gSeviiBadgeIcons_Pal[] = INCGFX_U16("graphics/trainer_card/badges_sevii.png", ".gbapal");
+const u8 gOrchidCardSocket_Gfx[] = INCGFX_U8("graphics/trainer_card/orchid/socket.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gOrchidCard_Pal[] = INCGFX_U16("graphics/trainer_card/orchid/card.pal", ".gbapal");
 
 const u32 gBattlePyramidBag_Gfx[]          = INCGFX_U32("graphics/bag/bag_pyramid.png", ".4bpp.smol");

@@ -90,6 +90,15 @@ PLACES = [
 
 # ------------------------------------------------------------------ pictograms (white + 1px shadow)
 PICT = {
+    "badge": ["...XXXXX...",
+              "..X.....X..",
+              ".X...X...X.",
+              ".X..XXX..X.",
+              ".X.XXXXX.X.",
+              ".X..XXX..X.",
+              ".X..X.X..X.",
+              "..X.....X..",
+              "...XXXXX..."],
     "spire": [".....X.....",
               "....XXX....",
               "....X.X....",
@@ -295,7 +304,7 @@ CLOSED_W = 110                    # closed book: one page + leather
 TAB_X = RPAGE[1] + 1              # tabs come out from between the pages: root at the paper edge, over the leather
 TAB_Y0, TAB_PITCH, TAB_H, TAB_W = 18, 22, 20, 18   # TAB_W = length from the paper edge
 TAB_OUT = 3                       # selected tab pokes out further
-TABS = [("id", "PASS", "blue"), ("map", "MAP", "green"), ("stamp", "STAMPS", "red")]
+TABS = [("id", "PASS", "blue"), ("map", "MAP", "green"), ("stamp", "STAMPS", "red"), ("badge", "BADGES", "purple")]
 
 
 def guilloche(cv, x0, x1, y0, y1, colour=PRINT, step=16):

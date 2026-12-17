@@ -4,6 +4,7 @@
 #include "constants/trainers.h"
 #include "constants/opponents.h"
 #include "constants/rematches.h"
+#include "constants/sevii.h" // the Sevii League's own: FLAG_SEVII_*
 
 
 // Temporary Flags
@@ -1668,7 +1669,7 @@
 #define FLAG_UNOWN_REPORT_10                        (SYSTEM_FLAGS + 0x99) // Tanoby Delta: paid for ten letters (was FLAG_UNUSED_0x8F9)
 #define FLAG_UNOWN_REPORT_20                        (SYSTEM_FLAGS + 0x9A) // Tanoby Delta: paid for twenty letters (was FLAG_UNUSED_0x8FA)
 #define FLAG_UNOWN_REPORT_28                        (SYSTEM_FLAGS + 0x9B) // Tanoby Delta: paid for every letter (was FLAG_UNUSED_0x8FB)
-#define FLAG_SEVII_ARC_FINISHED                     (SYSTEM_FLAGS + 0x9C) // Nothing sets it yet. The Sevii Arc has to when it ends: Tanoby Delta reads it for Palkia (was FLAG_UNUSED_0x8FC)
+#define FLAG_SEVII_ARC_FINISHED                     (SYSTEM_FLAGS + 0x9C) // Set when the Sevii League's story ends (S10, docs/orchid/sevii.md): Tanoby Delta reads it for Palkia (was FLAG_UNUSED_0x8FC)
 #define FLAG_CAUGHT_HEATRAN                         (SYSTEM_FLAGS + 0x9D) // Tiksi phase 10: caught, so it never comes back (was FLAG_UNUSED_0x8FD)
 #define FLAG_CAUGHT_MESPRIT                         (SYSTEM_FLAGS + 0x9E) // Tiksi phase 10: caught, so it never comes back (was FLAG_UNUSED_0x8FE)
 #define FLAG_CAUGHT_UXIE                            (SYSTEM_FLAGS + 0x9F) // Tiksi phase 10: caught, so it never comes back (was FLAG_UNUSED_0x8FF)

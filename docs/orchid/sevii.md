@@ -346,15 +346,13 @@ The eight Gyms count up by island. The first seven can be done in any order, as 
 
 **On a Badges page in the Pokétopia Pass (owner),** as an extra for players who have the Pass. It's a fourth tab: Tosa's eight above Sevii's eight, and the chosen Badge large on the right with its Leader and place. Sevii's half stays hidden until the first Sevii Badge is won, as on the Permit. The Permit is still the main place, because a player can reach Sevii without the Pass. Both halves of the page are built in S1.
 
-**The icons are finished,** in `dev_scripts/gym_badges/`, by another session. That folder isn't on `dev` yet.
+**The icons are finished,** in `dev_scripts/gym_badges/`, by another session.
 
 | File | What it is |
 |---|---|
 | `mockups/badges_sevii.png` | Sevii's eight final icons, 128 by 16 with a 16-colour palette of their own. The order is One to Seven, then Navel Rock. Monolith is an obelisk |
 | `mockups/scroll_row.png` and `.gif` | The Permit's row. They replace `permit_badges.png`, which has blanks for icons |
 | `mockups/sixteen.png` | The Pass's Badges page is option C |
-
-**S1 starts from a `dev` that has Tosa's new icons and names.** They change `graphics/trainer_card/`, `src/data/trainer_card_orchid.h` and the eight Gym scripts, and S1 changes the same Permit files.
 
 ## What's reused and what's new
 
@@ -363,16 +361,17 @@ The eight Gyms count up by island. The first seven can be done in any order, as 
 | **Maps** | 98 that exist. Green Path, Pattern Bush, Outcast Island, Resort Gorgeous, the Water Labyrinth, Lost Cave and Navel Rock, from git. Groudon's cavern from the Magma Hideout, and Soval Trench from Hoenn's sea floor | Nine Island and its rooms, the Gyms' rooms, Whirl Sea, Ember Vents and the shrines, the rest of Magma Pass, the places to dive, the laboratory. About 45 maps, the restored ones included |
 | **Tiles** | The Gym building, Mossdeep's Gym, the caves, the Magma Hideout, Sevii's own towns, Holon's lab | The glass wall and mirrors, the boulder hole and switch, stoves, silk curtains, plugs. The whirlpool. The two shrines are recolours |
 | **Battle pictures** | Lorelei, Lance, Lucy, Lee, Faba | Celio, Lostelle, Janine, Morty, Crag, the new Pike Brain |
-| **Walking sprites** | Lorelei, Lance, Celio (in the game, but switched off in this build), Lucy, Lee, Anabel, Faba, Maxie and the four legendary Pokémon | Lostelle, Janine, Morty, Crag, Looker, the new Pike Brain, a sage |
+| **Walking sprites** | Lorelei, Lance, Celio, Lucy, Lee, Anabel, Faba, Maxie and the four legendary Pokémon | Lostelle, Janine, Morty, Crag, Looker, the new Pike Brain, a sage |
 | **Music** | FireRed and LeafGreen's Gym, Leader and island songs, and Sevii's battle songs | Nothing |
 
 **Limits to know about:**
 
 - **The Sevii tileset has room,** about 310 metatiles and some tiles. Its palettes are nearly used up, so new outdoor art has to share colours.
 - **The Sevii map group has 98 maps,** and a group stops at 128. New maps go in a new group, `gMapGroup_SeviiLeague`.
-- **No unused variables are left,** and about 66 flags. Progress goes in a small `struct Sevii` in the save, after `struct Kitakami`: the chapter, the Badges, each island's quest and each puzzle's state. About 490 bytes are free there. Measure first.
-- **136 free Trainer slots.** The arc needs about 75: 8 Leaders, 24 to 28 in their Gyms, Lee and his people, Faba and crew, and the rematches.
-- **Walking sprites inside `#if IS_FRLG` crash the map they're on.** Lorelei, Lance and Celio have to be moved out of it first.
+- **The main flags and variables are full,** so Sevii has its own, 384 flags and 32 variables, in `struct Sevii` at the end of the save (112 bytes; 372 are left). They're numbered from `0x4800` in `include/constants/sevii.h`, and scripts use them like any others. Each phase has a block of its own there. Add new ones at the end of a block and never renumber one.
+- **78 Trainer slots are kept for the arc,** marked `// FREE (Sevii)` in `opponents.h`. It needs about 75: 8 Leaders, 24 to 28 in their Gyms, Lee and his people, Faba and crew, and the rematches.
+- **Walking sprites inside `#if IS_FRLG` crash the map they're on.** Lorelei, Lance and Celio have been moved out of it. Lance has only three frames, standing still.
+- **The network machine** is FireRed's, back in One Island's Pokémon Center (`dev_scripts/sevii/net_center.py`). The Center is eight squares wider for it. The Ruby and the Sapphire are in it until chapter 6.
 
 ## The phases
 
@@ -381,7 +380,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | | Phase | Size | What it adds | Done when |
 |---|---|---|---|---|
 | **S0** | The ferry (built) | S | Navel Rock's piers and planks on all seven islands, and the old sailor's own words | Done: every door, every harbour room and the whole ferry loop work in the game |
-| **S1** | The groundwork | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, the map group, reserved Trainer slots and flags, a debug menu page, the League's book and Celio at the Net Center | A Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
+| **S1** | The groundwork (built) | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, reserved Trainer slots and flags, a debug menu page, the League's book, the network machine and Celio at the Net Center | Done: a Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
 | **S2** | One and Two Island | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Both Gyms can be finished, and neither can trap you |
 | **S3** | Three and Four Island | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei goes | The same |
 | **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
@@ -395,7 +394,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S12** | The Navel Cup | M | The Cup and the rematches | The Cup can be run twice |
 | **S13** | The new Pike Brain | S | Their name, picture, sprite and lines, in Lucy's place | The Pike's silver and gold battles both work, and nothing there says Lucy |
 
-**What waits for what:** S1 comes first. Tosa's new Badge icons, which it needed, are on `dev` (`928825da09`), and it starts when the owner says so. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.
+**What waits for what:** S1 came first. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.
 
 **New tiles and sprites get two passes,** and the owner sees them before they go in.
 
@@ -405,11 +404,11 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 - **One session coordinates.** It keeps this plan and the tracker up to date, gives out the phases, checks what comes back and raises decisions. Each phase is built in a session and branch of its own.
 - **At most two phases are built at once.** They'd share the Trainer list, the flags and the ferry's script, so S1 reserves each phase's slots and names before the others start.
 - **Every phase's brief includes** the rules under "What the owner has said" and the "How people talk" section.
-- **Nothing is pushed without the owner's go-ahead.**
+- **The owner's go-ahead (2026-12-17):** "keep going until fully implemented, merging to dev and pushing as you go". Each phase goes to `dev` once it passes its own checks.
 
 ## Still open
 
-Neither of these holds up S1.
+Neither of these holds anything up.
 
 1. **Is Lee arrested at the end, with Faba?** Choi was arrested and Pak wasn't. *Recommended: yes. It finishes the last of the three tycoons.*
 2. **Who is the new Pike Brain?** *Recommended: a few designs to choose from, when S13 comes up.*
