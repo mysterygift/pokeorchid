@@ -611,9 +611,9 @@
 #define TRAINER_NICHOLAS                    585
 #define TRAINER_GRUNT_SPACE_CENTER_3        586  // FREE (Sevii)
 #define TRAINER_GRUNT_SPACE_CENTER_4        587  // FREE (Sevii)
-#define TRAINER_GRUNT_SPACE_CENTER_5        588  // FREE (Sevii)
-#define TRAINER_GRUNT_SPACE_CENTER_6        589  // FREE (Sevii)
-#define TRAINER_GRUNT_SPACE_CENTER_7        590  // FREE (Sevii)
+#define TRAINER_QUIST                       588  // Sevii: Navel Rock, the top (was TRAINER_GRUNT_SPACE_CENTER_5)
+#define TRAINER_PELL                        589  // Sevii: Navel Rock, the top (was TRAINER_GRUNT_SPACE_CENTER_6)
+#define TRAINER_VARGA                       590  // Sevii: Navel Rock (was TRAINER_GRUNT_SPACE_CENTER_7)
 #define TRAINER_MACEY                       591
 #define TRAINER_PAK_GUARD_BRIDGE            592  // Orchid: Tycoon Pak, part two. The little bridge (was TRAINER_BRENDAN_RUSTBORO_TREECKO)
 #define TRAINER_PAK_GUARD_STEPS             593  // Orchid: Tycoon Pak, part two. The villa's steps (was TRAINER_BRENDAN_RUSTBORO_MUDKIP)
@@ -624,16 +624,16 @@
 #define TRAINER_PAK_GUARD_LOUNGE            598  // Orchid: Tycoon Pak, part two. The lounge, under a dust sheet (was TRAINER_JONATHAN)
 #define TRAINER_PAK_GUARD_BEDROOM           599  // Orchid: Tycoon Pak, part two. The bedroom (was TRAINER_BRENDAN_RUSTBORO_TORCHIC)
 #define TRAINER_PAK_LAST                    600  // Orchid: Tycoon Pak, part two. Pak himself, the last battle of the story (was TRAINER_MAY_RUSTBORO_MUDKIP)
-#define TRAINER_MAXIE_MAGMA_HIDEOUT         601  // FREE (Sevii)
-#define TRAINER_MAXIE_MT_CHIMNEY            602  // FREE (Sevii)
+#define TRAINER_WYN                         601  // Sevii: Nine Island Gym (was TRAINER_MAXIE_MAGMA_HIDEOUT)
+#define TRAINER_GARRICK                     602  // Sevii: Nine Island Gym (was TRAINER_MAXIE_MT_CHIMNEY)
 #define TRAINER_ROHANI                      603
 #define TRAINER_HALEY_1                     604
 #define TRAINER_DEVI                        605
-#define TRAINER_VIVI                        606  // FREE (Sevii)
-#define TRAINER_HALEY_2                     607 // FREE
-#define TRAINER_HALEY_3                     608 // FREE
-#define TRAINER_HALEY_4                     609 // FREE
-#define TRAINER_HALEY_5                     610 // FREE
+#define TRAINER_LEADER_LANCE                606  // Sevii: Nine Island Gym (was TRAINER_VIVI)
+#define TRAINER_GRUNT_KANTU_PEAK_1          607  // Kantu Peak, by the cave (was TRAINER_HALEY_2)
+#define TRAINER_GRUNT_KANTU_PEAK_2          608  // Kantu Peak, by the cave (was TRAINER_HALEY_3)
+#define TRAINER_GRUNT_KANTU_CAVE_1          609 // Orchid: Kantu Cave, W5 (was TRAINER_HALEY_4)
+#define TRAINER_GRUNT_KANTU_CAVE_2          610 // Orchid: Kantu Cave, W5 (was TRAINER_HALEY_5)
 #define TRAINER_GEOK_LAN                    611
 #define TRAINER_FARAH                       612
 #define TRAINER_ANDREA                      613
@@ -645,8 +645,8 @@
 #define TRAINER_POSY                        619  // Sevii: the sea between One and Two Island (was TRAINER_GREG)
 #define TRAINER_OSWIN                       620  // Sevii: the Green Path (was TRAINER_KENT)
 #define TRAINER_JAMES_1                     621
-#define TRAINER_JAMES_2                     622 // FREE
-#define TRAINER_JAMES_3                     623 // FREE
+#define TRAINER_GRUNT_KANTU_CAVE_3          622 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_2)
+#define TRAINER_GRUNT_KANTU_CAVE_4          623 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_3)
 #define TRAINER_JAMES_4                     624 // FREE
 #define TRAINER_JAMES_5                     625 // FREE
 #define TRAINER_NERYS                       626  // Sevii: Outcast Island (was TRAINER_BRICE)

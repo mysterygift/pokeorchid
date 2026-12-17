@@ -564,6 +564,15 @@ void PlaySE(u16 songNum)
         m4aSongNumStart(songNum);
 }
 
+// SE_M_GUST loops until something stops it, so this plays it for some frames and then fades it out. The sound engine does the
+// counting, so it still ends if a menu opens or the map changes. fadeSpeed: frames for each of the fade's 16 steps
+void PlayGustSE(u16 frames, u16 fadeSpeed)
+{
+    PlaySE(SE_M_GUST);
+    m4aMPlayFadeOut(&gMPlayInfo_SE2, fadeSpeed);
+    gMPlayInfo_SE2.fadeOC = frames;
+}
+
 void PlaySE12WithPanning(u16 songNum, s8 pan)
 {
     m4aSongNumStart(songNum);

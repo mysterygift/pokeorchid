@@ -1,0 +1,21 @@
+mapscripts NavelRock_Entrance_MapScripts {}
+
+script NavelRock_Entrance_EventScript_Guide {
+    lock
+    faceplayer
+    if (var(VAR_SEVII_STORY) >= SEVII_STORY_QUAKE) {
+        msgbox(format("After that shake? I'm not taking anybody up today. Or down. I'm staying exactly here."))
+    } else {
+        msgbox(format("Welcome to the Rock! The ladder goes up to Ho-Oh's nest, then down to Lugia's.\pAll our nests are guaranteed authentic. Please don't ask whether anything is in them."))
+    }
+    release
+    end
+}
+
+script NavelRock_Entrance_EventScript_Boy {
+    msgbox(format("We went to the top and it was empty! Then we went to the bottom and that was empty too! Mum says that's the best kind of nest. Nobody's using it."), MSGBOX_NPC)
+}
+
+script NavelRock_Entrance_EventScript_Mother {
+    msgbox(format("Eleven ladders down, with him. I'm having a sit-down and an ice cream, in that order."), MSGBOX_NPC)
+}

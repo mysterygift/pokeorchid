@@ -9077,6 +9077,149 @@
       "border_filepath": "data/layouts/NineIsland_GuestHouse/border.bin",
       "blockdata_filepath": "data/layouts/NineIsland_GuestHouse/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TRAIN_CARRIAGE",
+      "name": "TrainCarriage_Layout",
+      "width": 11,
+      "height": 5,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainCarriage",
+      "border_filepath": "data/layouts/TrainCarriage/border.bin",
+      "blockdata_filepath": "data/layouts/TrainCarriage/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_PEAK_MELTING",
+      "name": "KantuPeak_Melting_Layout",
+      "width": 58,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuPeakMelting",
+      "border_filepath": "data/layouts/KantuPeak_Melting/border.bin",
+      "blockdata_filepath": "data/layouts/KantuPeak_Melting/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NINE_ISLAND_GYM",
+      "name": "NineIsland_Gym_Layout",
+      "width": 15,
+      "height": 46,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_QuietWalk",
+      "border_filepath": "data/layouts/NineIsland_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/NineIsland_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NAVEL_ROCK_ENTRANCE",
+      "name": "NavelRock_Entrance_Layout",
+      "width": 21,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_NavelRock",
+      "border_filepath": "data/layouts/NavelRock_Entrance/border.bin",
+      "blockdata_filepath": "data/layouts/NavelRock_Entrance/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NAVEL_ROCK_B1F",
+      "name": "NavelRock_B1F_Layout",
+      "width": 23,
+      "height": 11,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_NavelRock",
+      "border_filepath": "data/layouts/NavelRock_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/NavelRock_B1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NAVEL_ROCK_FORK",
+      "name": "NavelRock_Fork_Layout",
+      "width": 27,
+      "height": 86,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_NavelRock",
+      "border_filepath": "data/layouts/NavelRock_Fork/border.bin",
+      "blockdata_filepath": "data/layouts/NavelRock_Fork/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NAVEL_ROCK_LADDER_ROOM1",
+      "name": "NavelRock_LadderRoom1_Layout",
+      "width": 9,
+      "height": 8,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_NavelRock",
+      "border_filepath": "data/layouts/NavelRock_LadderRoom1/border.bin",
+      "blockdata_filepath": "data/layouts/NavelRock_LadderRoom1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NAVEL_ROCK_LADDER_ROOM2",
+      "name": "NavelRock_LadderRoom2_Layout",
+      "width": 9,
+      "height": 8,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_NavelRock",
+      "border_filepath": "data/layouts/NavelRock_LadderRoom2/border.bin",
+      "blockdata_filepath": "data/layouts/NavelRock_LadderRoom2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NAVEL_ROCK_TOP",
+      "name": "NavelRock_Top_Layout",
+      "width": 25,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_NavelRock",
+      "border_filepath": "data/layouts/NavelRock_Top/border.bin",
+      "blockdata_filepath": "data/layouts/NavelRock_Top/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NAVEL_ROCK_BOTTOM",
+      "name": "NavelRock_Bottom_Layout",
+      "width": 22,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_NavelRock",
+      "border_filepath": "data/layouts/NavelRock_Bottom/border.bin",
+      "blockdata_filepath": "data/layouts/NavelRock_Bottom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_CAVE_GALLERIES",
+      "name": "KantuCave_Galleries_Layout",
+      "width": 27,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuCaveIce",
+      "border_filepath": "data/layouts/KantuCave_Galleries/border.bin",
+      "blockdata_filepath": "data/layouts/KantuCave_Galleries/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_CAVE_MELT_HALL",
+      "name": "KantuCave_MeltHall_Layout",
+      "width": 35,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuCaveIce",
+      "border_filepath": "data/layouts/KantuCave_MeltHall/border.bin",
+      "blockdata_filepath": "data/layouts/KantuCave_MeltHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_CAVE_SPRING",
+      "name": "KantuCave_Spring_Layout",
+      "width": 23,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuCaveIce",
+      "border_filepath": "data/layouts/KantuCave_Spring/border.bin",
+      "blockdata_filepath": "data/layouts/KantuCave_Spring/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

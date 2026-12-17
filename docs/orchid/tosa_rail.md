@@ -162,3 +162,24 @@ What one install adds (Petalburg: tiles 320-378, metatiles 0x290-0x2E7; render w
   so a script can raise or lower one with `setmetatile` + `special DrawWholeMapView`.
 - `export_rails.py` is retired as an installer (its General slots now hold the Centre/Mart); it is
   still the art source for the track pieces.
+
+## Palm's ride: the sea line opens (December 2026)
+
+The owner's request: Professor Palm rings after an arc near that point of the story and asks to meet at Juran City's station; he talks to the
+guard, the two of them ride to Corral City together, and on the way, inside the train, he asks how the journey's going and remarks on what
+the player has done. Built in `data/scripts/palm_train.pory`.
+
+- **Until then the sea line is shut.** Pokétopia Gate and Corral City no longer open on reaching Juran City: a road joins the two, so both
+  wait for Palm. Juran's platform guard says the line is shut while the bridge is checked. Saves that have been to Corral City already
+  aren't affected.
+- **The call** comes once the Desalination Plant is over (`VAR_DESALINATION_STORY` ≥ `DESALINATION_OVER`), on the next visit to Inka City
+  after Mo's call, or to Changu or Juran City. Palm waits on Juran's platform from then on, call or no call.
+- **The platform:** talk to Palm (or the guard sends you to him). He shows the guard the bridge report, the train pulls in, Palm boards
+  first (`special TrainTravel_DepartWithCompanion`, `VAR_0x8006` = his local id).
+- **The carriage** (`MAP_TRAIN_CARRIAGE`, gTileset_TrainCarriage, `dev_scripts/train_carriage/`): 11x5, the size of the train sprite. The
+  sea and the bridge's rail go past the windows (16 frames, `TilesetAnim_TrainCarriage`), and the view's palette follows the time of day.
+  Palm asks how you're finding Tosa (three answers), then talks about the Pokédex, the plant, and up to three of: the petition, Tycoon Lee
+  or Grand Table's contract, the ranch or Uncle Seng's allotment, Choi's carrots. Then your lead Pokémon.
+  `special TrainTravel_LeaveCarriage` (`VAR_0x8004` = station, `VAR_0x8006` = who gets off with you there) fades out to the station.
+- **Corral City's platform:** Palm gets off first and steps aside, says goodbye, and both stations open.
+- Flags: `FLAG_PALM_CORRAL_CALL`, `_BOARDED`, `_DONE`. Palm isn't in Telok Town between the call and the goodbye.

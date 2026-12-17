@@ -193,7 +193,7 @@ Kantu Falls is look C, as the owner picked it: "Yes, use it". **Nobody asked the
 | 2 | Pegs, tape, cones and barriers | The same at three spots, one for each pond |
 | 3 | Footings, the first bed, heaps of earth, a lorry, and a track down from the stairs | Three wells being dug. The south pond is a ring smaller |
 | 4 | Walls up, beds dug and dry, the intake in the pool | Three sheds with hand pumps |
-| 5 | Half a roof. The pool and the river are over their banks, and the beds have filled | The ponds are over their near edges, in puddles you can wade through |
+| 5 | Half a roof. The pool and the river are over their banks, the beds have filled, and the pool's hopping stone is under water (W4) | The ponds are over their near edges, in puddles you can wade through |
 | 6 | Nobody's building. A Ranger and a sign | As at stage 4, with the pumps tied down |
 | 7 | The visitor centre from outside, with two ponds, trees and visitors | Young trees where the wells were. The south pond stays lower |
 
@@ -233,4 +233,62 @@ In the emulator, on a test build of the same code, with `play_site.py` beside th
 
 On paper, with `check_site.py`: everybody can be reached, and nobody shuts off a way through, at any stage. The new tiles match the approved drawing exactly.
 
-**Not tested:** the edge between the falls and Kantu Peak, which needs Waterfall (W4); surfing on the Reserve's ponds and in the flooded river; wading in the Reserve's puddles; a wild battle or an old save on either map; and play at an ordinary pace.
+**Not tested:** surfing on the Reserve's ponds and in the flooded river; wading in the Reserve's puddles; a wild battle or an old save on either map; and play at an ordinary pace.
+
+## W4: the way up Kantu Peak (17 December 2026)
+
+### What's built
+
+- **Waterfall needs Larry's Badge, the seventh,** not the eighth (`src/field_move.c`). Larry says so when he hands it over. Nothing else opens early: before the League the only waterfalls are on Kantu Falls and Kantu Peak.
+- **Meru rings** in the first town the player is in at stage 5, once (`WaterPlant_TryCall` in `src/water_plant.c`, from `ProcessPlayerFieldInput`). New flag `FLAG_KANTU_FALLS_MERU_CALLED`, 0x2B4.
+- **Haru at Kantu Falls** at stage 5, on Route 304's road at (55, 41). Two triggers across the road, at x 58, bring Haru over to the player, and two by the pool, (50, 42) and (49, 43), have Haru call across for somebody who came from the south. They wait for `VAR_TEMP_E`, which `PlaceSite` sets until `FLAG_KANTU_FALLS_HARU_SEEN` (0x2B5).
+- **The sage gives HM07** from stage 5 on, with the plan's lines, then a nudge: follow the water up. Somebody who has already been up gets a shorter line and the HM anyway. `FLAG_RECEIVED_HM_WATERFALL` was already in the game.
+- **Kantu Peak melts at stage 5:** its own layout, `LAYOUT_KANTU_PEAK_MELTING` on `gTileset_KantuPeakMelting` (70 tiles), drawn by `peak.py` (sheet 15) and put in by `install_site.py peak`. Two of General's moving waterfalls come down the face, the meltwater is the Peak's own puddles, so it can be walked through, the big pool's bank has moved two squares out, and there's bare earth round the cave door. No snow falls that day.
+- **Two Torrent grunts by the cave,** at stage 5 only: `TRAINER_GRUNT_KANTU_PEAK_1` and `_2`, slots 607 and 608 (were `TRAINER_HALEY_2` and `_3`, marked FREE), levels 42 and 43. Two of the plan's three lines are theirs.
+
+### Changed from the plan
+
+- **The sage comes down to the shore** at stage 5, to (49, 41), next to the scientist. They usually stand behind the bamboo, where only somebody who knows can reach them.
+- **The pool's hopping stone is under water at stage 5.** With the intake in the pool, a surfer couldn't get round it to the falls. The plan already says the stones are under water that day.
+- **The first grunt only sees one square.** The square in front of them is the only way to the cave door, and a Trainer who walks over to the player stays where they stopped.
+- Meru's call says "Please go to Kantu Falls. There's a sage there", because Meru is in Faber when they ring.
+
+### Tested
+
+In the emulator, with `play_up.py`, on a test build whose debug party knows Waterfall:
+
+- **The whole way up at stage 5,** with seven Badges and not the eighth: Haru on the road, the sage and the HM, surfing out from the shore, five falls and a footbridge up Kantu Falls, over the edge, two falls up Kantu Peak, the puddles, both grunts (one each way they can be met), into the cave and out.
+- **The Peak at stages 4 and 6:** the ordinary layout, snow, and nobody there.
+- **Haru by the pool,** for somebody who came round the triggers on the road.
+- **Meru's call** in Faber Town: not on Route 304, once in a town, and not again.
+- **W3's walk at stages 4 to 7 again,** with the save and load at stage 5.
+
+**Not tested:** the cave past its first room, which is W5; a save on Kantu Peak; somebody who already has Waterfall before stage 5; and play at an ordinary pace.
+
+## W5: the cave's three new rooms (17 December 2026)
+
+### What's built
+
+- **Three maps in `gMapGroup_KantuPeak`:** `KantuCave_Galleries` (27 x 33), `KantuCave_MeltHall` (35 x 33) and `KantuCave_Spring` (23 x 26), one after the other. Each room's way out at the bottom is a south arrow mat and its way on is an icicle door at the top.
+- **Put in from the drawings of sheets 5, 6 and 9** (`cave.py`, `melt_hall.py`) by `install_cave.py`. Every room is drawn with every heater on and off (20 drawings), and all of it fits in one new tileset, `gTileset_KantuCaveIce`: 413 of 496 tiles, 129 blocks, with the heaters in a palette of their own (12) for W6's red light. Frozen pools are the cave's own sliding ice.
+- **The heaters.** `VAR_KANTU_CAVE_HEATERS` (0x4052, was `VAR_DEWFORD_TOWN_STATE`) has a bit for each, 1 when it's off: 0 to 3 in the Melt Hall, 4 in the Galleries, 5 in the Spring. Every heater is on to begin with. You work one from the square in front of it, with a yes or no. `src/kantu_cave.c` redraws the squares it changes, from the tables `install_cave.py` writes to `src/data/kantu_cave.h`, and sets them again whenever a room is loaded, so the rooms stay as the player left them. The Melt Hall's warm stream only freezes once all four are off.
+- **Four Torrent grunts,** two to a room, each seeing one square, so that they stay where the proof counts them as walls: `TRAINER_GRUNT_KANTU_CAVE_1` to `_4`, slots 609, 610, 622 and 623 (were `TRAINER_HALEY_4`, `_5`, `TRAINER_JAMES_2` and `_3`, marked FREE), levels 43 to 45. One of the Melt Hall's says that Courtney told them Shelly would be proud of her.
+- **Three items:** a Never-Melt Ice and a Max Repel in the Galleries, a Full Restore in the Melt Hall. Flags 0x2B6 to 0x2B8.
+
+### Not built yet
+
+- **The way in from the first room** waits for the owner's answer on sheet 4 (the gap melted in its back wall). Until then nothing leads to the Galleries, and the Galleries' mat leads back to the first room's door.
+- **The Spring's heater** only has a line to read. What happens there, Courtney and the red light, is W6.
+
+### Checks
+
+- `install_cave.py` reads its squares back: every square the player can or can't walk on agrees with the puzzle's own model in all 18 heater settings of the Galleries and the Melt Hall, no heater changes the ground under a square somebody stands on, and every setting can be rebuilt from the header's table.
+
+### Tested
+
+In the emulator, with `play_cave.py`, which plays the rooms by the proof's own shortest way:
+
+- **The Galleries** in 22 moves, and **the Melt Hall** in 166, with eight heater switches (3, 0, 3, 2, 0, 3, 1, 0). Every walk and slide ended on the square the proof says, and after each switch the whole map matched that setting's table.
+- The grunt who sees that way was fought. Through both doors, into the Spring and back down to the Melt Hall, and the heaters as the save has them when a room is entered again.
+
+**Not tested:** the grunts the shortest way doesn't pass; play at an ordinary pace; a save in the cave.

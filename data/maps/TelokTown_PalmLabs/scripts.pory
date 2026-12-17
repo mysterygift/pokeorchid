@@ -11,6 +11,7 @@ TelokTown_PalmLabs_OnTransition:
 	call_if_eq VAR_TELOK_TOWN_STATE, 0, TelokTown_PalmLabs_EventScript_HideAide
 	call_if_eq VAR_TELOK_TOWN_STATE, 1, TelokTown_PalmLabs_EventScript_AideAtDoor
 	call_if_eq VAR_TELOK_TOWN_STATE, 3, TelokTown_PalmLabs_EventScript_ProfFacesPlayer
+	call PalmTrain_EventScript_HideFromTelok
 	end
 
 @ Aide is still waiting outside in Telok Town

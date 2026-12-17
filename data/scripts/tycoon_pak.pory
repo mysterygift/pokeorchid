@@ -86,7 +86,12 @@ script(local) PakStory_EventScript_SternTells {
     if (flag(FLAG_VOYAGE_HOLON)) {
         msgbox(format("…You've been there already? I might have known. Thirty years, and I'm the last to hear about it."))
     } else {
-        msgbox(format("The old sailor here beside me knows the way. He'll say he doesn't, unless he hears the right word. I was the one who taught it to him."))
+        call(WavebreakTown_EventScript_IsSailorAtDock)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("The old sailor here beside me knows the way. He'll say he doesn't, unless he hears the right word. I was the one who taught it to him."))
+        } else {
+            msgbox(format("The old sailor in the hut along the quay knows the way. He'll say he doesn't, unless he hears the right word. I was the one who taught it to him."))
+        }
     }
     call(PakStory_EventScript_TheWord)
     setvar(VAR_PAK_STORY, PAK_STORY_HOLON)

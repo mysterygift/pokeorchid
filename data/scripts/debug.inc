@@ -1443,6 +1443,7 @@ Debug_EventScript_SeviiOpenGyms::
 	call_if_lt VAR_SEVII_FIVE, SEVII_FIVE_GYM_OPEN, Debug_EventScript_SeviiOpenFive
 	call_if_lt VAR_SEVII_SIX, SEVII_SIX_GYM_OPEN, Debug_EventScript_SeviiOpenSix
 	call_if_lt VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN, Debug_EventScript_SeviiOpenSeven
+	call_if_lt VAR_SEVII_NINE, SEVII_NINE_GYM_OPEN, Debug_EventScript_SeviiOpenNine
 	msgbox Debug_Text_SeviiOpenGyms, MSGBOX_DEFAULT
 	closemessage
 	releaseall
@@ -1474,6 +1475,11 @@ Debug_EventScript_SeviiOpenSix:
 
 Debug_EventScript_SeviiOpenSeven:
 	setvar VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN
+	return
+
+Debug_EventScript_SeviiOpenNine::
+	setvar VAR_SEVII_NINE, SEVII_NINE_GYM_OPEN
+	setflag FLAG_SEVII_NINE_LANCE_LEFT
 	return
 
 Debug_Text_SeviiOpenGyms:

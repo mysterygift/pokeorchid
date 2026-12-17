@@ -14,6 +14,12 @@ mapscripts OneIsland_Gym_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         callnative(SeviiSwitchboard_Draw)
     }
+    MAP_SCRIPT_ON_TRANSITION {
+        // from the quake until the end of the arc, Celio's at the Net Center
+        if (var(VAR_SEVII_STORY) >= SEVII_STORY_QUAKE && !flag(FLAG_SEVII_ARC_FINISHED)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
 }
 
 script OneIsland_Gym_EventScript_Socket {

@@ -1,0 +1,20 @@
+mapscripts KantuCave_Galleries_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(KantuCave_DrawHeaters)
+    }
+}
+
+script KantuCave_Galleries_EventScript_Heater4 {
+    setvar(VAR_0x8004, 4)
+    goto(KantuCave_EventScript_Heater)
+}
+
+script KantuCave_Galleries_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_GRUNT_KANTU_CAVE_1, format("Mind your feet. Nothing in here stays where you put it."), format("I didn't stay where I put me, either."))
+    msgbox(format("That heater keeps the water warm. Nobody is crossing it while it's going."), MSGBOX_AUTOCLOSE)
+}
+
+script KantuCave_Galleries_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_GRUNT_KANTU_CAVE_2, format("Courtney is further in, and she said nobody gets through. That includes you!"), format("Well, that includes me now."))
+    msgbox(format("She wanted a heater in every room. I didn't ask why, but I can hear the ice dripping."), MSGBOX_AUTOCLOSE)
+}
