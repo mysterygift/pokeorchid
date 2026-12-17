@@ -1,6 +1,6 @@
 # Battle Resort and joining up Pokétopia
 
-A plan (started 16 December 2026). Phases B1, B1b, B2 and V1 are built: the coast road, the avenue and its gateway, the Night Safari's entrance, the Battle Park as a theme park, the boardwalk, the resort as a sleepy town, and the villa's four rooms to furnish. Pak, the ribbon syndicate and the contests aren't. Until Pak is there to be beaten, the villa's keys come from the debug menu ("Villa: keys, or start over"). It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
+A plan (started 16 December 2026). Phases B1, B1b, B2, V1 and V2 are built: the coast road, the avenue and its gateway, the Night Safari's entrance, the Battle Park as a theme park, the boardwalk, the resort as a sleepy town, the villa's four rooms to furnish, and the housewarming party that brings the Ribbon Syndicate. Pak and the contests aren't. Until Pak is there to be beaten, the villa's keys come from the debug menu ("Villa: keys, or start over"). It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
 The story behind it is in `pinestamp_tycoon.md`, under "For later: Tycoon Pak and Tycoon Choi".
 
 Mockups: `dev_scripts/battle_resort/mockups/`. The resort and the boardwalk are the `r2_` files, drawn by `layouts.py` and `houses.py`. The island and the avenue are the `r3_` files, drawn by `bigisland.py`. They change nothing in the game.
@@ -189,12 +189,16 @@ Each step waits for the player to leave and come back, so the change is seen on 
 
 **The villa has four rooms:** a hall, a lounge, a bedroom, and a trophy room for ribbons and Battle Park symbols. Who comes to the party depends on who the player has helped: Pinestamp's farmers, the League, Shelly.
 
-**Built so far: steps 1 and 2** (`src/villa.c`).
+**Built so far: steps 1 to 3** (`src/villa.c`).
 
 - **Step 1** is the keys (`FLAG_VILLA_KEYS`). The villa's door opens, both guards go, and the Lass asks what it's like inside.
 - **Step 2** (`FLAG_VILLA_HAS_VISITORS`) starts when one room has eight pieces and the player comes back from outside the town. Stepping out of a door doesn't count.
   - Four visitors arrive: two on the villa's step, who name your best room, one by the gravel garden and one with a camera.
   - The furniture dealer opens (`BattleResort_FurnitureDealer`), and two townspeople notice the change.
+- **Step 3** starts with the party. With two rooms furnished, the visitor on the villa's step offers to invite everybody.
+  - Guests stand round the lawn and the pool, with music, until the player leaves the town (`FLAG_VILLA_PARTY`).
+  - **Who comes:** Madam Goh, the inn's chef, a reporter and a dancing Ludicolo always. Uncle Seng and Deng if their numbers are in the Rotom Phone, Haru once he's been beaten, and Shelly if the player beat her in the Juran casino.
+  - When the player comes back, the Ribbon Syndicate has the old palace (`FLAG_RESORT_HAS_SYNDICATE`), and four more people and Pokémon stand about the terraces.
 - **Steps never go back.** Packing the room away again doesn't send anybody home.
 
 ### The villa's rooms
@@ -217,13 +221,37 @@ Assumptions, made without asking the owner:
 - **Dust sheets come off a room at a time,** when the player says so. What was under them goes into the catalogue. If that's full, the rest is lost, and the game says so.
 - **The dealer sells what Pinestamp doesn't:** five kinds of chair and desk, three TVs, mats, cushions and a poster, at the usual prices. The showroom is drawn out of the same furniture.
 - **The catalogue is in every room,** not only the lounge, so nobody has to walk back to it.
-- **The ribbon case and the cups** only have a line each, until V2 gives them something to show.
+- **The ribbon case** counts every different ribbon on the player's Pokémon, in the team and in the PC, once the Syndicate has come. The cups only have a line.
 
 **In the save:** each room has one of the 20 secret base slots, the last four (16 to 19). The cottage keeps the first. Mixing records now fills 15 other people's bases instead of 19, and a friend's base that an old save kept in one of those four is cleared the first time the player walks into that room.
 
 **The tileset:** `gTileset_VillaDePula`, one for all four rooms and the dealer's shop. The furniture needs blocks 0x200 to 0x343 and palettes 6 and 11, so the rooms had 188 blocks, 413 tiles and five palettes to themselves. They use 154 blocks and 311 tiles. `villa_install.py` wrote it and the nine layouts. Don't run it again once the rooms have been edited in Porymap.
 
 **Flags:** 0x293 to 0x299. Tests are in `test/villa.c`.
+
+### The Ribbon Syndicate
+
+Built: `BattleResort_Syndicate` (the hall) and `BattleResort_SyndicateSpa` (the water garden). Both are the old Battle Palace's rooms, copied, with the score machines and the battle doors taken out, so there's no new art. The code is `src/ribbon_syndicate.c`.
+
+| Who | What they do |
+|---|---|
+| **Doorkeeper** | Makes the player a member for showing one ribbon, then steps aside from the garden's door |
+| **Seller** | The Gorgeous Ribbon for ¥10,000, the Royal for ¥100,000 and the Gorgeous Royal for ¥999,999, as in Platinum. Members only |
+| **Registrar** | Reads out every ribbon a Pokémon has. Nothing else in the game shows them |
+| **Old woman in the corner** | The Effort Ribbon, for the Pokémon at the front when its training is maxed out. Nobody else gives it |
+| **Spa attendant** | One treatment a day for ¥8,000: 40 more friendship |
+| **Footprint reader** | The Footprint Ribbon, for a Pokémon that couldn't be fonder of the player |
+| **Madam Goh** | The Syndicate Ribbon, for a Pokémon with ten |
+
+Assumptions, made without asking the owner:
+
+- **One ribbon is enough to join.** The Champion Ribbon does it, so nobody who has finished the League is turned away. Platinum asks for ten, but before the contests are open there are only six to be had.
+- **Ten for the Syndicate Ribbon** needs at least four from the contests: without them a Pokémon can have the Champion, Effort and Footprint Ribbons and the three for sale. The Battle Tower's two belong to its old lobby, which nothing leads to.
+- **The ribbons use slots the game never gave out:** Marine, Land, Sky, Country and World. National and Earth are still spare, and one would suit Pak. The save is the same size.
+- **They have no pictures.** Nothing in the game draws ribbons any more.
+- **Madam Goh** is a new name.
+
+**Flags:** 0x29A to 0x29C, and the daily 0x935.
 
 ## What it needs
 
@@ -279,7 +307,7 @@ Assumptions, made without asking the owner:
 | **B2** | The resort's tileset, the boardwalk and the sleepy town: café, inn, Exchange Corner | Built 17 December 2026 |
 | **P2** | The guards and Pak's last battle, in the villa's four rooms (story in the tycoon plan) | B2, V1, Choi's and Pak's earlier parts, Tiksi |
 | **V1** | Villa de Pula and steps 1 and 2 | Built 17 December 2026, before P2. The keys come from the debug menu until Pak is there |
-| **V2** | Ribbon syndicate, step 3 | V1 |
+| **V2** | Ribbon syndicate, step 3 | Built 17 December 2026 |
 | **V3** | Contests, step 4. The biggest of them | V2 |
 
 The Battle Park's entrance gets its "not open yet" check with the Mt. Drake scene.

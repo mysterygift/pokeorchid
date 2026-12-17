@@ -13,5 +13,6 @@ enum VillaRoom
 
 #define VILLA_FIRST_SLOT       SECRET_BASES_SHARED
 #define VILLA_FURNISHED_PIECES 8 // out of the 16 a room holds
+#define VILLA_ROOMS_FOR_PARTY  2
 
 #endif // GUARD_CONSTANTS_VILLA_H

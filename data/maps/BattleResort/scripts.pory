@@ -6,7 +6,13 @@ mapscripts BattleResort_MapScripts {
         if (flag(FLAG_VILLA_KEYS)) {
             setvar(VAR_TEMP_0, 1) // the guards' triggers wait for 0
         }
+        if (flag(FLAG_VILLA_PARTY)) {
+            setvar(VAR_TEMP_1, 1)
+        }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: BattleResort_EventScript_PartyMusic
+    ]
     MAP_SCRIPT_ON_LOAD {
         callnative(Villa_OpenDoors)
     }
@@ -37,7 +43,11 @@ script BattleResort_EventScript_FurnitureDoor {
 }
 
 script BattleResort_EventScript_PalaceDoor {
-    msgbox(format("The old palace is shut. The bolts haven't been drawn in years."), MSGBOX_SIGN)
+    if (flag(FLAG_RESORT_HAS_SYNDICATE)) {
+        msgbox(format("The Ribbon Syndicate\nMembers only. Ribbons must be worn."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The old palace is shut. The bolts haven't been drawn in years."), MSGBOX_SIGN)
+    }
 }
 
 script BattleResort_EventScript_ContestDoor {
@@ -73,7 +83,11 @@ script BattleResort_EventScript_OldMan {
 }
 
 script BattleResort_EventScript_OldWoman {
-    msgbox(format("The old palace was here long before the houses. There was music in it once."), MSGBOX_NPC)
+    if (flag(FLAG_RESORT_HAS_SYNDICATE)) {
+        msgbox(format("There's music in the old palace again! They won't let me in without a ribbon, so I listen from here."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The old palace was here long before the houses. There was music in it once."), MSGBOX_NPC)
+    }
 }
 
 script BattleResort_EventScript_Cook {
@@ -85,6 +99,15 @@ script BattleResort_EventScript_Cook {
 script BattleResort_EventScript_Visitor1 {
     lock
     faceplayer
+    if (flag(FLAG_VILLA_PARTY)) {
+        msgbox(format("What a party! I told one person. Just the one."))
+        release
+        end
+    }
+    callnative(Villa_CanHaveParty)
+    if (var(VAR_RESULT) == TRUE) {
+        goto(BattleResort_EventScript_OfferParty)
+    }
     callnative(Villa_GetBestRoom)
     if (var(VAR_RESULT) == TRUE) {
         msgbox(format("Is this your house? Somebody said the {STR_VAR_1}'s lovely. We came all the way from Corral City to look at it from out here."))
@@ -93,6 +116,86 @@ script BattleResort_EventScript_Visitor1 {
     }
     release
     end
+}
+
+// ---- The housewarming, once two rooms are furnished. It lasts until the player leaves the town ----
+
+script BattleResort_EventScript_OfferParty {
+    msgbox(format("Two whole rooms done! You know what that means? A housewarming party!\pJust say the word and I'll tell everyone. Shall I?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Shy? It'll keep. I'll be right here."))
+        release
+        end
+    }
+    msgbox(format("Leave it to me! Go and put something nice on."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    setflag(FLAG_VILLA_PARTY)
+    playse(SE_DING_DONG)
+    waitse
+    delay(40)
+    warpsilent(MAP_BATTLE_RESORT, 18, 14)
+    waitstate
+    end
+}
+
+script BattleResort_EventScript_PartyMusic {
+    setvar(VAR_TEMP_1, 2)
+    playbgm(MUS_SAFARI_ZONE, FALSE)
+    end
+}
+
+script BattleResort_EventScript_PartyChair {
+    msgbox(format("So you're our host! I'm Madam Goh. I run the Ribbon Syndicate, for Pokémon of distinction.\pWe've been looking for somewhere with a view. And there's a palace over there with nobody in it.\pEnjoy your party. By the time you're back from your next trip, you'll have new neighbours."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_PartyChef {
+    msgbox(format("I said the inn's food would be famous one day. I've made four hundred prawn toasts. I have about six left."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_PartyReporter {
+    msgbox(format("“Sleepy Resort Wakes Up!” No, wait. “Party of the Year!” Can I put you down as “mysterious owner”?"), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_PartyLudicolo {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_LUDICOLO, CRY_MODE_NORMAL)
+    msgbox(format("Ludicolo hasn't stopped dancing since it got here. Nobody's sure who invited it."))
+    waitmoncry
+    release
+    end
+}
+
+script BattleResort_EventScript_PartySeng {
+    msgbox(format("Is this your place? And to think you started out with one muddy bed and a borrowed hoe!\pI brought you a pumpkin. I ate some of it on the train."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_PartyDeng {
+    msgbox(format("You could fit my whole herd on this lawn. I'm not asking. I'm only saying it'd fit."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_PartyHaru {
+    msgbox(format("{PLAYER}! I can't believe this is all yours. I've got a whole League to look after, and I still don't have a pool."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_PartyShelly {
+    msgbox(format("Don't look at me like that. I was invited. I'm only here for the prawn toast."), MSGBOX_NPC)
+}
+
+// ---- And after it, the Ribbon Syndicate's people ----
+
+script BattleResort_EventScript_Member1 {
+    msgbox(format("Delcatty has four ribbons. I have none. Guess which of us gets the good chair."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_Member2 {
+    msgbox(format("I came for a weekend with the Syndicate, and I've taken the house for a year. It's the air. And the spa."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_Member3 {
+    msgbox(format("If you want a seat in the café these days, you'd better get there early."), MSGBOX_NPC)
 }
 
 script BattleResort_EventScript_Visitor2 {
