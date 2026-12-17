@@ -308,18 +308,62 @@ def cap(a, x, y, dim=False):
                 a.put(x + i, y + j, key[c])
 
 
+def vessel(a, x0, y0, long, dim=False):
+    """one pressure vessel, 16 across, its round end 14 high at (x0, y0) and its body going back from it, long pixels up the screen.
+    The body is that same disc swept backwards, so it can't help meeting the face: one width, one outline. The blue band goes round it"""
+    key = [WHITE, PALE, MIST, HAZE, GREY, SKY, SKY_D] if not dim else [PALE, MIST, HAZE, GREY, GREY, SKY_D, SEA_D]
+    W0, P0, M0, H0, G0, B0, B1 = key
+    body = (M0, M0, P0, W0, W0, W0, W0, P0, P0, M0, M0, M0, H0, H0, H0, H0)
+    disc = depth.oval(16, 14)
+    far = {}
+    for t in range(long + 1):
+        for x, y in disc:
+            far.setdefault((x, y - t), t)
+    inner = lambda x, y, r: ((2 * x - 15) / (16 - 2 * r)) ** 2 + ((2 * y - 13) / (14 - 2 * r)) ** 2 <= 1
+    for (x, y), t in far.items():
+        edge = [(x + i, y + j) not in far for i, j in ((1, 0), (0, 1), (-1, 0), (0, -1))]
+        if any(edge):
+            c = INK if edge[0] or edge[1] else SOFT
+        elif t:
+            c = (B0 if x < 11 else B1) if 2 <= t <= 4 else body[x]
+        elif not inner(x, y, 2.6):                                    # the rim: the body's own light carried round, a step darker underneath
+            c = (W0 if x < 11 else P0) if y < 6 else body[x] if y < 9 else M0 if x < 8 else H0
+        elif 6 <= x <= 9 and 5 <= y <= 8:                             # the port in the middle, where the water leaves it
+            c = (INK if y == 5 or x == 6 else B0 if y == 8 or x == 9 else B1) if (x, y) not in ((6, 5), (9, 5), (6, 8), (9, 8)) else SOFT
+        else:
+            c = H0 if not inner(x, y, 3.8) and y < 8 else M0      # a flat plate, set in a pixel, so the rim shades the top of it
+        a.put(x0 + x, y0 + y, c)
+
+
+def vessels(a, x0, y0, n, rows, long):
+    """a stack of them. The lowest row first: the one above sits over its body, so only the top row shows its full length"""
+    for j in reversed(range(rows)):
+        for i in range(n):
+            vessel(a, x0 + i * 16, y0 + j * 16, long)
+
+
+def bay(w):
+    """a bay of the hall between the middle block's own piers: three floors high, with the same sill along the bottom"""
+    a, n = Art(w, 48), (w - 8) // 16
+    rect(a, 0, 0, w - 1, 41, NAVY), rect(a, 0, 0, w - 1, 0, INK), rect(a, 0, 1, w - 1, 1, SOFT)
+    rect(a, 0, 43, w - 1, 43, WHITE), rect(a, 0, 44, w - 1, 47, MIST)
+    vessels(a, (w - n * 16) // 2, 10, n, 2, 7)
+    rect(a, 0, 42, w - 1, 42, INK)
+    return a.image()
+
+
 def hall_glass(h=48, w=48):
-    """the bay's frame is outlined like every other window in the game, the far rows sit in the shade of the roof, and one slanting glint"""
+    """a bay of the membrane hall, let into a wall. The frame is outlined like every other window in the game"""
     a = Art(w, h)
     rect(a, 0, 0, w - 1, h - 1, INK)
     rect(a, 1, 1, w - 2, 2, WHITE), rect(a, 1, 3, w - 2, 3, HAZE), rect(a, 1, 1, 2, h - 3, WHITE), rect(a, w - 3, 3, w - 2, h - 3, MIST)
     rect(a, 1, h - 5, w - 2, h - 4, WHITE), rect(a, 1, h - 3, w - 2, h - 2, HAZE)
     rect(a, 3, 4, w - 4, h - 6, NAVY)
-    for y in range(8, h - 8, 8):
-        for x in range(8, w - 8, 8):
-            cap(a, x, y, y == 8)
-    rect(a, 5, 6, 6, h - 6, HAZE), rect(a, 7, 6, 7, h - 6, INK), rect(a, w - 8, 6, w - 8, h - 6, HAZE), rect(a, w - 7, 6, w - 7, h - 6, GREY), rect(a, w - 6, 6, w - 6, h - 6, INK)
-    rect(a, 5, 5, w - 6, 5, HAZE), rect(a, 5, 6, w - 6, 6, SOFT)
+    rows = (h - 16) // 16
+    vessels(a, 8, h - 6 - 16 * rows, (w - 16) // 16, rows, 5)
+    rect(a, 3, 4, w - 4, 4, SOFT)
+    for x, c, d in ((4, SEA_D, NAVY), (w - 7, SKY, SKY_D)):           # sea water in on the left, fresh water out on the right
+        rect(a, x - 1, 5, x - 1, h - 6, INK), rect(a, x, 5, x, h - 6, c if x > 9 else SKY_D), rect(a, x + 1, 5, x + 1, h - 6, c), rect(a, x + 2, 5, x + 2, h - 6, d if x > 9 else INK)
     return a.image()
 
 
@@ -336,10 +380,6 @@ def skylight():
     ink(a)
     shade(a, {(x, y) for x in range(5, 48) for y in range(24, 30)})
     return a.image()
-
-
-def bushes():
-    return kit.lift(kit.meta("changu_airport", 0x025, True), []), kit.meta("changu_airport", 0x025)
 
 
 def planter():
@@ -442,15 +482,10 @@ def frame():
 
 
 def rack(w=80):
-    """free-standing, indoors: you look along the top row, then at the ends. Outlined posts with their tops showing"""
-    a, n, x0 = Art(w, 64), (w - 16) // 8, 8
+    """free-standing, indoors. Outlined posts with their tops showing, and the vessels lying on a shelf between them"""
+    a = Art(w, 64)
     rect(a, 2, 4, w - 3, 60, INK), rect(a, 4, 6, w - 5, 58, NAVY)
-    for k in range(n):
-        for i, c in enumerate((INK, WHITE, WHITE, PALE, PALE, MIST, HAZE, INK)):
-            rect(a, x0 + k * 8 + i, 8, x0 + k * 8 + i, 23, c)
-        rect(a, x0 + k * 8 + 1, 13, x0 + k * 8 + 6, 14, SKY)
-        for y in range(24, 56, 8):
-            cap(a, x0 + k * 8, y)
+    vessels(a, 8, 26, (w - 16) // 16, 2, 20)
     for x in (0, w - 8):
         rect(a, x, 2, x + 7, 60, INK)
         for i, c in enumerate((WHITE, WHITE, PALE, MIST, HAZE, HAZE)):
@@ -458,4 +493,31 @@ def rack(w=80):
         rect(a, x + 1, 3, x + 6, 5, WHITE), rect(a, x + 1, 6, x + 6, 6, HAZE)
     rect(a, 8, 56, w - 9, 57, WHITE), rect(a, 8, 58, w - 9, 59, HAZE), rect(a, 8, 60, w - 9, 60, INK)
     shade(a, {(x, y) for x in range(3, w) for y in (61, 62)})
+    return a.image()
+
+
+def cutaway():
+    """one for the visitors: a vessel on a stand, opened up in steps. White shell, the blue membrane rolled up inside it, the mesh between its turns, and the pipe down the middle"""
+    a = Art(48, 32)
+    depth.extrude(a, 1, 12, depth.slab(45, 12, 2), 5, [PALE], [MIST, HAZE], INK, INK, lip=WHITE)
+    for x in (8, 36):                                                 # two cradles
+        rect(a, x, 16, x + 4, 19, INK), rect(a, x + 1, 17, x + 3, 18, HAZE)
+    for r, x1, cols in ((2, 45, (GREY, MIST, GREY)), (5, 39, (PALE, WHITE, MIST)), (6, 31, (SKY, SKY_D, SEA_D)), (8, 22, (WHITE, PALE, HAZE))):
+        cy, part = 9, {}
+        for x in range(2, x1 + 3):
+            for y in range(cy - r, cy + r):
+                v = (y + .5 - cy) / r
+                over = x - x1 + 2
+                if over > 0 and (over / 3) ** 2 + v * v > 1 or x < 4 and (4 - x) / 3 > 1 - v * v * .7:
+                    continue
+                part[x, y] = v
+        for (x, y), v in part.items():
+            off = [(x + i, y + j) not in part for i, j in ((1, 0), (0, 1), (-1, 0), (0, -1))]
+            c = cols[0] if v < -.25 else cols[1] if v < .45 else cols[2]
+            if r == 5 and (x + y) % 4 == 0 and v > -.6:
+                c = HAZE                                              # the mesh
+            if r == 8 and 15 <= x <= 17:
+                c = SKY if v < .45 else SKY_D
+            a.put(x, y, INK if off[0] or off[1] or off[2] else SOFT if off[3] else c)
+    shade(a, {(x, y) for x in range(4, 48) for y in (29, 30)})
     return a.image()

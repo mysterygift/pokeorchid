@@ -186,8 +186,9 @@ def look_c(deep=True, people=True):
 SANDY = {**ex.SHADE, (222, 205, 131): (205, 156, 82), (213, 180, 106): (205, 156, 82)}
 
 
-def site(deep=True, people=True):
-    """the building work: the crater filled in with sand, the steel going up, and a crane over it"""
+def site(deep=True, people=True, build=None):
+    """the building work: the crater filled in with sand, the steel going up, and a crane over it. build: puts the finished building in another room, to take its
+    right-hand side and its ground floor from"""
     a = passes(deep)
     m = kit.Room(W, H, AP, GRASS)
     old = ex.ground()
@@ -209,13 +210,20 @@ def site(deep=True, people=True):
     # the intake is nearly done, with a roof as far as it goes; the middle has its ground floor; the rest is steel
     keep = m.im.crop((0, 0, W * 16, 17 * 16))
     done = kit.Room(W, H, AP, GRASS)
-    front.intake(done, None), front.middle(done, a)
+    build(done) if build else (front.intake(done, None), front.middle(done, a))
     m.blocks.update(done.blocks), m.tiles.update(done.tiles), m.new.update({k: v for k, v in done.new.items() if k[0] != "pipe"})
     m.im.paste(done.im.crop((R0 * 16, 17 * 16, END * 16, FOOT * 16)), (R0 * 16, 17 * 16))
     m.im.paste(keep, (0, 0))
     art_ = art.Art(192, 4)
     art.rect(art_, 0, 0, 191, 0, ra.WHITE), art.rect(art_, 0, 1, 191, 1, ra.HAZE), art.rect(art_, 0, 2, 191, 3, ra.SLATE)
     ex.put(m, art_.image(), R0 * 16, 17 * 16, ("roof edge",))
+    side = art.Art(4, 16)
+    art.rect(side, 0, 0, 0, 15, ra.SLATE), art.rect(side, 1, 0, 2, 15, ra.PALE), art.rect(side, 3, 0, 3, 15, ra.HAZE)
+    ex.put(m, side.image().crop((0, 0, 4, 12)), R0 * 16, 17 * 16 + 4, ("roof side", 0))
+    for y in range(18, FOOT - 6 if build else FOOT - 5):
+        ex.put(m, side.image(), R0 * 16, y * 16, ("roof side",))
+    if build:
+        ex.put(m, side.image().crop((0, 0, 4, 10)), R0 * 16, (FOOT - 6) * 16, ("roof side", 1))
     foot = done.im.crop((C0 * 16, (FOOT - 1) * 16, R0 * 16, (FOOT + 1) * 16))
     m.im.paste(foot, (C0 * 16, (FOOT - 1) * 16))
     for y in range(17, FOOT + 1):
@@ -289,13 +297,15 @@ def membrane_hall(deep=True, people=True):
         ex.put(m, inside.pipes(a, "h"), 11 * 16, (y + 1) * 16 + 8, ("pipe", "h"), dark=dark), ex.put(m, inside.pipes(a, "h"), 22 * 16, (y + 1) * 16 + 8, ("pipe", "h"), dark=dark)
         for x in (11, 22):
             m.solid[y + 1][x] = m.solid[y + 2][x] = True
+    if deep is True:
+        ex.put(m, art_gen3.cutaway(), 20 * 16, 13 * 16, ("cutaway",), solid=["###", "###"], dark=dark)
     for y in (7, 8):
         for x in (8, 9, 10, 11, 22):
             m.solid[y][x] = True
     m.rows(3, 1, "230 231 230 232", True), m.rows(3, 2, "238 239 238 23A", True)
     m.rows(24, 1, "224 223", True), m.block(13, 1, 0x222, True)
     if people:
-        for n, x, y, f in (("scientist_1", 15, 13, "down"), ("worker_f", 9, 13, "up"), ("school_kid_m", 13, 15, "up"), ("old_man", 18, 15, "up"), ("worker_m", 25, 13, "up")):
+        for n, x, y, f in (("scientist_1", 15, 13, "down"), ("worker_f", 9, 13, "up"), ("school_kid_m", 13, 15, "up"), ("old_man", 21, 15, "up"), ("worker_m", 25, 13, "up")):
             m.who(kit.person(n, f), x, y)
         m.who(kit.person("brendan/walking", "up"), 15, 15, False)
     return m
