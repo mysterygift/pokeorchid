@@ -28,8 +28,8 @@ static const struct { u16 points; const u8 *name; } sLevels[RANCH_TOWN_LEVELS + 
     [1] = {0,    COMPOUND_STRING("A quiet town")},
     [2] = {500,  COMPOUND_STRING("A tidy town")},
     [3] = {1500, COMPOUND_STRING("A busy town")},
-    [4] = {3500, COMPOUND_STRING("A day out")},
-    [5] = {7000, COMPOUND_STRING("Harvest Town")},
+    [4] = {3000, COMPOUND_STRING("A day out")},
+    [5] = {5500, COMPOUND_STRING("Harvest Town")},
 };
 
 static const struct { const u8 *name; u16 price; } sProjects[RANCH_PROJECT_COUNT] =

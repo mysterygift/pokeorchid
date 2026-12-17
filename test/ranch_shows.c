@@ -8,12 +8,17 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
+#include "overworld.h"
 #include "ranch.h"
+#include "ranch_hands.h"
 #include "ranch_shows.h"
+#include "ranch_town.h"
 #include "rtc.h"
+#include "string_util.h"
 #include "test/test.h"
 #include "constants/allotment.h"
 #include "constants/ranch.h"
+#include "constants/region_map_sections.h"
 #include "constants/siirtc.h"
 #include "constants/species.h"
 #include "../src/data/ranch_shows.h"
@@ -290,4 +295,146 @@ TEST("Ranch shows: breeding orders pay a quarter more with a ring")
     plain = Ranch_GetOrderPays();
     RANCH->buildings |= 1 << RANCH_BUILDING_SHOW_RING;
     EXPECT_EQ(Ranch_GetOrderPays(), plain * 125 / 100);
+}
+
+// ---------------------------------------------------------------- all of it, in order
+
+static void Sell(u32 good, u32 buyer)
+{
+    if (FARM->goods[good] != 0)
+        Allotment_Sell(good, buyer, FARM->goods[good]);
+}
+
+static bool32 BuildIfPossible(u32 building)
+{
+    return Ranch_CanBuild(building) && GetMoney(&gSaveBlock1Ptr->money) >= Ranch_GetBuildingPrice(building) && Ranch_Build(building) == RANCH_BUY_DONE;
+}
+
+// The farm's crops are put in the store, at about ¥8,000 a market. Everything else is done as the player would do it, a day at a time
+TEST("Ranch shows: it can be played from Deng's first lesson to Harvest Town and the show, with nothing but an ordinary farm's takings")
+{
+    static const u16 sSpecies[] = {SPECIES_MILTANK, SPECIES_CHANSEY, SPECIES_COMBEE, SPECIES_LILLIPUP, SPECIES_TAUROS, SPECIES_MAREEP};
+    u32 i, day, weekday, markets = 0, found = 0, shows = 0, last = 0, quest = 0, level = 1, built = 0, lesson = 0;
+    bool32 hired = FALSE;
+
+    StartShows();
+    RANCH->buildings = 0;
+    RANCH->quest = RANCH_QUEST_PADDOCK;
+    RANCH->questsDone = 0;
+    RANCH->prosperity = 0;
+    RANCH->townLevel = 1;
+    gMapHeader.regionMapSectionId = MAPSEC_TIMAH_CITY; // where the player is when they ring Deng
+    EXPECT_EQ(Ranch_BuyPaddock(TRUE), RANCH_BUY_DONE); // on the loan
+
+    for (day = 0; day < 400 && (RanchTown_GetLevel() < RANCH_TOWN_LEVELS || RANCH->showWins == 0); day++)
+    {
+        FakeRtc_AdvanceTimeBy(1, 0, 0, 0);
+        DoTimeBasedEvents();
+        weekday = GetDayOfWeek();
+
+        // Deng's lessons
+        if (RANCH->quest == RANCH_QUEST_CARE)
+            Ranch_BringPair();
+        if (Ranch_GetQuestState() == RANCH_QUEST_DONE && RANCH->quest < RANCH_QUEST_COUNT)
+        {
+            if (RANCH->quest == RANCH_QUEST_FEED)
+                Ranch_LearnHay();
+            Ranch_StartNextQuest();
+            quest = day;
+        }
+        EXPECT(RANCH->quest == RANCH_QUEST_COUNT || day - quest < 60); // never stuck on one
+        if (RANCH->quest == RANCH_QUEST_PHONE)
+            Ranch_GetPhoneReport(gStringVar4);
+        if (RANCH->quest == RANCH_QUEST_FEED)
+        {
+            FARM->goods[ALLOTMENT_GOOD_WHEAT] += 2;
+            Allotment_StartJob(ALLOTMENT_RECIPE_FEED, 2);
+            Allotment_DebugFinishJobs();
+            for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
+                Allotment_CollectJob(i);
+        }
+        if (RANCH->quest == RANCH_QUEST_BREED && Ranch_GetParent(0, 0) == RANCH_NONE)
+            Ranch_SetPair(0, 0, 1);
+        if (RANCH->quest >= RANCH_QUEST_HANDS && !hired)
+        {
+            if (GetMoney(&gSaveBlock1Ptr->money) >= 4000)
+                RanchBooks_Move(4000);
+            hired = RanchHands_Hire(RANCH_PERSON_BOON) == RANCH_HIRE_DONE;
+        }
+
+        // the herd
+        if (RANCH->feed < Ranch_CountHerd() * 2)
+            Ranch_BuyFeed(min(24, GetMoney(&gSaveBlock1Ptr->money) / 25));
+        if (RANCH->feed == 0)
+            Ranch_CheckSpareFeed();
+        if (day % 4 == 0 && Ranch_CountHerd() < Ranch_GetCapacity())
+        {
+            CreateRandomMonWithIVs(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 20, USE_RANDOM_IVS);
+            CreateRandomMonWithIVs(&gParties[B_TRAINER_PLAYER][1], sSpecies[found++ % ARRAY_COUNT(sSpecies)], 20, USE_RANDOM_IVS);
+            CalculatePlayerPartyCount();
+            EXPECT_NE(Ranch_LeaveMon(1), RANCH_NONE);
+        }
+        for (i = 0; i < RANCH_HERD_COUNT; i++)
+        {
+            if (Ranch_IsEgg(i) && Ranch_IsEggReady(i))
+                EXPECT(Ranch_HatchEgg(i));
+            else if (Ranch_IsHere(i) && !Ranch_IsEgg(i))
+            {
+                Ranch_CareFor(i, RANCH_CARE_FEED);
+                Ranch_CareFor(i, RANCH_CARE_BRUSH);
+                Ranch_Collect(i);
+            }
+        }
+        EXPECT_LE(Ranch_CountHerd(), Ranch_GetCapacity());
+
+        // the market
+        if (weekday == WEEKDAY_WED || weekday == WEEKDAY_SAT)
+        {
+            markets++;
+            FARM->goods[ALLOTMENT_GOOD_VEG_BOX] = 10;
+            FARM->goods[ALLOTMENT_GOOD_PICKLES] = 10;
+            Sell(ALLOTMENT_GOOD_VEG_BOX, ALLOTMENT_BUYER_GREENGROCER);
+            Sell(ALLOTMENT_GOOD_PICKLES, ALLOTMENT_BUYER_HONEY);
+            if (RANCH->quest == RANCH_QUEST_BOOKS && hired)
+                continue; // Boon sells the rest, for the books
+            Sell(ALLOTMENT_GOOD_WOOL, ALLOTMENT_BUYER_FLORIST);
+            Sell(ALLOTMENT_GOOD_MILK, ALLOTMENT_BUYER_BAKER);
+            Sell(ALLOTMENT_GOOD_EGGS, ALLOTMENT_BUYER_BAKER);
+            if (RANCH->account < 4000 && GetMoney(&gSaveBlock1Ptr->money) >= 6000)
+                RanchBooks_Move(3000);
+        }
+
+        // what it's all spent on
+        for (i = 0; i < RANCH_BUILDING_COUNT; i++)
+            BuildIfPossible(i);
+        if ((RANCH->buildings & ((1 << RANCH_BUILDING_COUNT) - 1)) == (1 << RANCH_BUILDING_COUNT) - 1)
+        {
+            for (i = RANCH_PROJECT_FIRST; i < RANCH_PROJECT_FIRST + RANCH_PROJECT_COUNT; i++)
+                RanchTown_PayForProject(i);
+        }
+        if (RanchTown_GetLevel() != level || RANCH->buildings != built || RANCH->quest != lesson)
+            Test_MgbaPrintf("market %d: lesson %d, buildings %d, town level %d, purse %d", markets, RANCH->quest, RANCH->buildings, RanchTown_GetLevel(), GetMoney(&gSaveBlock1Ptr->money));
+        level = RanchTown_GetLevel(), built = RANCH->buildings, lesson = RANCH->quest;
+        if (RanchShow_IsOn())
+        {
+            u32 best = RANCH_NONE;
+
+            for (i = 0; i < RANCH_HERD_COUNT; i++)
+            {
+                if (RanchShow_Check(i) == RANCH_SHOW_READY && (best == RANCH_NONE || RanchShow_GetMarks(i) > RanchShow_GetMarks(best)))
+                    best = i;
+            }
+            EXPECT_NE(best, RANCH_NONE);
+            EXPECT_NE(RanchShow_Enter(best), RANCH_NONE);
+            if (shows++ != 0)
+                EXPECT_EQ(day - last, SHOW_DAYS);
+            last = day;
+        }
+    }
+    Test_MgbaPrintf("played to Harvest Town in %d markets and %d shows, with %d yen to spare", markets, shows, GetMoney(&gSaveBlock1Ptr->money));
+    EXPECT_EQ(RANCH->quest, RANCH_QUEST_COUNT);
+    EXPECT_EQ(RANCH->buildings & ((1 << RANCH_BUILDING_COUNT) - 1), (1 << RANCH_BUILDING_COUNT) - 1);
+    EXPECT_EQ(RanchTown_GetLevel(), RANCH_TOWN_LEVELS);
+    EXPECT(RANCH->showWins != 0);
+    EXPECT(markets < 80);
 }
