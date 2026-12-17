@@ -675,6 +675,13 @@
 // gTileset_PoketopiaCoast
 #define METATILE_PoketopiaCoast_Door_SafariZone  0x22E
 
+// gTileset_BattlePark
+#define METATILE_BattlePark_Door_BattleFactory 0x32E
+#define METATILE_BattlePark_Door_BattleSpire   0x224
+#define METATILE_BattlePark_Door_BattleClub    0x280
+#define METATILE_BattlePark_Door_BattleMarket  0x36C
+#define METATILE_BattlePark_Door_BattleGarden  0x2EA
+
 // gTileset_LilycoveMuseum
 #define METATILE_LilycoveMuseum_Painting0_Left   0x25A
 #define METATILE_LilycoveMuseum_Painting0_Right  0x25B

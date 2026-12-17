@@ -24,12 +24,52 @@ script PoketopiaPark_EventScript_Sign_Garden {
     msgbox("BATTLE GARDEN\nCatch your team with Park Balls.$", MSGBOX_SIGN)
 }
 
+script PoketopiaPark_EventScript_Sign_FirstAid {
+    msgbox("FIRST AID\nRest your Pokémon at the Centre.$", MSGBOX_SIGN)
+}
+
 script PoketopiaPark_EventScript_Sign_Gateway {
-    msgbox("WAY OUT\nAvenue to the coast road and trains.$", MSGBOX_SIGN)
+    msgbox("BATTLE PARK\nUp the main street: all attractions.\pWay out: the avenue, the coast road\nand trains.$", MSGBOX_SIGN)
 }
 
 script PoketopiaPark_EventScript_Guide {
-    msgbox(format("Welcome to the Battle Park! Every attraction on Pokétopia is right here, so pick a ride."), MSGBOX_NPC)
+    msgbox(format("Welcome to the Battle Park! There are six attractions, and every one of them is a battle.\pGo up the main street to the big plaza. You can see the Spire from anywhere, so nobody stays lost for long."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_BalloonSeller {
+    msgbox(format("Balloons! Get your balloons! They don't do anything, but nobody's ever been sad holding one."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Boy {
+    msgbox(format("I want the Drifloon one. Mum says no. Mum says it might want me back."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Girl {
+    msgbox(format("If I hold all of them at once, I'll get to the top of the Spire before anybody."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Tourist {
+    msgbox(format("I've been on the main street for an hour and I haven't got past the food."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_SweetStall {
+    msgbox(format("Pink stall or blue stall? I'll have to try both again, to be fair to them."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Prize {
+    msgbox(format("It's three hoops a go. I've spent more than that toy costs. It's the principle."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_RichBoy {
+    msgbox(format("Papa says one person paid for all of this. The park, the Spire, the lot. He won't tell me who."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Photo {
+    msgbox(format("Hold it there. Ears up. Lovely! That's the one for the wall."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Reporter {
+    msgbox(format("Is it my turn with Pikachu yet? I've done my hair specially."), MSGBOX_NPC)
 }
 
 script PoketopiaPark_EventScript_Fan {
@@ -38,4 +78,85 @@ script PoketopiaPark_EventScript_Fan {
 
 script PoketopiaPark_EventScript_Lass {
     msgbox(format("We're off to the Night Safari after this. It's down at Pokétopia Gate, and it only starts after dark."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Expert {
+    msgbox(format("I come for the flowers. My grandson comes for the Spire. He comes back down much faster than he goes up."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Queue {
+    msgbox(format("You can hear the Battle Club from here. My Pokémon are already dancing."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Dancer {
+    msgbox(format("The trick at the Battle Club is the beat. Miss it and you'll know about it."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Scared {
+    msgbox(format("You walk in through its mouth. Its mouth! And then there are thirty floors of it."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Relics {
+    msgbox(format("I got eleven floors down in the Battle Dungeon before my lamp hand started shaking. Good relics, mind."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Factory {
+    msgbox(format("They lend you the Pokémon at the Battle Factory. So if I lose, I lose with somebody else's."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Garden {
+    msgbox(format("At the Battle Garden you catch your team there and then, with Park Balls. It's all quite civilised until the last round."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Dance {
+    msgbox(format("Ludicolo does a dance if you clap. It does a dance if you don't clap, too."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Hungry {
+    msgbox(format("Smell that? Some of it's for the Battle Market's customers. Some of it, I'm happy to say, isn't."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_MarketCook {
+    msgbox(format("I cook for the Battle Market. Trainers do the battling, I do the frying, and the customers shout at us both."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Couple {
+    msgbox(format("We met at that table. He'd lost nine in a row and I'd a spare portion of chips."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Nurse {
+    msgbox(format("The Pokémon Centre here is the first aid post. They say the Dungeon keeps them busiest."), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_Pikachu {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_PIKACHU, CRY_MODE_NORMAL)
+    msgbox("Pikachu: Pika pika!$")
+    waitmoncry
+    release
+    end
+}
+
+script PoketopiaPark_EventScript_Ludicolo {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_LUDICOLO, CRY_MODE_NORMAL)
+    msgbox("Ludicolo: Colo, colo!$")
+    waitmoncry
+    release
+    end
+}
+
+script PoketopiaPark_EventScript_Jigglypuff {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_JIGGLYPUFF, CRY_MODE_NORMAL)
+    msgbox("Jigglypuff: Jiggly…$")
+    waitmoncry
+    release
+    end
 }

@@ -108,7 +108,12 @@ def safari():
 
 
 class Land(Islet):
-    """adds 'a', the pale stone path that every tileset has, and 'f', close-set trees"""
+    """keeps each piece's blocks for the installer, and adds 'a', the pale stone path that every tileset has, and 'f', close-set trees"""
+    def prop(self, im, x, y, **how):
+        self.pieces = getattr(self, "pieces", [])
+        self.pieces.append((im, x, y, how))
+        super().prop(im, x, y)
+
     def cell(self, x, y):
         ch = self.g[y][x]
         if ch == "a":
@@ -138,11 +143,13 @@ def park():
     """the Battle Park as a theme park: arches, a main street of stalls, a hub before the Spire, six attractions round it"""
     w, h, c = PK
     r = Land(w, h)
+    r.top_ids = {}
     r.box(".", 0, 0, w - 1, h - 1)
     r.trees(0, 0, 1, h - 3), r.trees(w - 2, 0, w - 1, h - 3)
-    r.box("f", 0, 0, w - 1, 1).box("f", 0, h - 4, c - 4, h - 1).box("f", c + 9, h - 4, w - 1, h - 1)
+    r.box("f", 0, 0, w - 1, 1).box("f", 0, h - 4, c - 4, h - 1).box("f", c + 7, h - 4, w - 1, h - 1)
     # ways: in, main street, the hub, and a loop past every attraction
-    r.box("a", c, h - 12, c + 4, h - 1).box("a", c - 5, 34, c + 9, h - 13)
+    r.box("a", c, h - 12, c + 4, h - 1).box("a", c - 5, 34, c + 9, h - 13).box(".", c, h - 4, c + 4, h - 1)
+    r.prop(GATEHOUSE, c - 2, h - 5)
     r.box("a", 17, 18, 46, 33).box("a", 5, 20, 16, 23).box("a", 47, 22, 58, 25)
     r.box("a", 5, 42, c - 5, 45).box("a", c + 9, 42, 58, 45).box("a", 8, 38, 14, 42)
     r.box("a", 9, 58, c - 5, 61).box("a", c + 9, 56, 59, 63)
@@ -150,12 +157,14 @@ def park():
     for x in range(20, 44):
         for y in range(19, 33):
             r.top[x, y] = check[y % 2 * 2 + x % 2]
+            r.top_ids[x, y] = (966, 965, 974, 973)[y % 2 * 2 + x % 2]
     for x in range(50, 55):
         for y in range(9, 22):
             r.top[x, y] = grab(W_, 41, 31, 1, 1)
+            r.top_ids[x, y] = blocks(W_)[1][31 * blocks(W_)[0]["width"] + 41] & 1023
     # the attractions
-    for im, x, y in ((grab("PoketopiaPark", 20, 2, 17, 16), 23, 2), (lift(grab(W_, 13, 4, 13, 14), check[0], check[1], check[2], check[3]), 4, 5), (SNAKE, 50, 8),
-                     (GOLD, 4, 30), (grab("PoketopiaPark", 3, 24, 12, 7), 47, 31), (cut(grab("PoketopiaPark", 8, 35, 5, 5)), 12, 53), (TENT, 49, 52)):
+    for im, x, y in ((grab("PoketopiaPark", 20, 2, 17, 16), 23, 2), (lift(DOME, *check), 4, 5), (SNAKE, 50, 8),
+                     (GOLD, 4, 30), (grab("PoketopiaPark", 3, 24, 12, 7), 47, 31), (CENTRE, 12, 53), (TENT, 49, 52)):
         r.prop(im, x, y)
     # main street
     stalls = [cut(sheet(FEST, 0, y, 3, 2)) for y in (17, 23, 19, 21)]
@@ -170,9 +179,9 @@ def park():
         r.prop(FLAG, c - 4, y), r.prop(FLAG, c + 7, y)
     # the market: the big top and its food stalls
     for i, (x, y) in enumerate(((42, 58), (46, 58), (55, 58), (59, 58))):
-        r.prop(cut(sheet(FEST, 8, (21, 10, 19, 23)[i], 3, 2)) if x < 58 else L.TABLE[0], x, y)
+        r.prop(cut(sheet(FEST, 8, (21, 10, 19, 23)[i], 3, 2)) if x < 58 else TABLE[0], x, y)
     for i, (x, y) in enumerate(((43, 61), (47, 61), (51, 61), (55, 61), (59, 61))):
-        r.prop(L.TABLE[i % 2], x, y)
+        r.prop(TABLE[i % 2], x, y)
     # green things
     hedge, foot, bloom = cut(meta(14)), cut(meta(22)), cut(meta(4))
 
@@ -182,12 +191,12 @@ def park():
                 r.prop(hedge, x, y - 1), r.prop(foot, x, y)
             else:
                 r.prop(bloom, x, y)
-    row(4, 16, 4), row(47, 49, 9), row(56, 60, 9), row(4, 6, 25, "b"), row(14, 18, 25, "b"), row(48, 60, 28), row(48, 60, 29, "b"), row(5, 12, 47), row(5, 16, 48, "b"), row(15, 22, 47)
-    row(45, 49, 48), row(54, 60, 48), row(45, 60, 49, "b"), row(2, c - 1, h - 11), row(c + 5, w - 3, h - 11), row(c - 8, c - 1, h - 10, "b"), row(c + 5, c + 12, h - 10, "b"), row(20, 22, 6), row(40, 44, 6), row(20, 22, 7, "b"), row(40, 44, 7, "b")
-    for y in range(12, 22):
-        for x in (48, 57):
-            r.prop(hedge, x, y - 1), r.prop(foot, x, y)
-    for t in ((2, 8), (18, 11), (41, 11), (44, 13), (46, 14), (59, 14), (59, 18), (2, 26), (2, 50), (5, 51), (6, 61), (18, 62), (2, 61), (12, 62), (19, 49), (59, 52), (44, 51), (60, 39), (21, 11), (2, 38), (2, 14)):
+    row(4, 16, 4), row(47, 49, 9), row(56, 60, 9), row(4, 6, 25, "b"), row(14, 16, 25, "b"), row(48, 60, 28), row(48, 60, 29, "b"), row(5, 12, 47), row(5, 16, 48, "b"), row(15, 20, 47)
+    row(45, 49, 48), row(54, 60, 48), row(45, 60, 49, "b"), row(2, c - 1, h - 11), row(c + 5, w - 3, h - 11), row(c - 8, c - 1, h - 10, "b"), row(c + 5, c + 12, h - 10, "b"), row(20, 22, 6), row(40, 44, 6), row(20, 22, 7, "b"), row(40, 44, 7, "b"), row(10, 22, 63, "b")
+    for x, y0, y1 in ((48, 11, 21), (57, 11, 21), (c - 3, h - 4, h - 1)):     # the last is beside the gateway, where half a tree won't fit
+        for y in range(y0, y1 + 1):
+            r.prop(cut(meta(14 if y == y0 else 23 if y == y1 else 198)), x, y)
+    for t in ((2, 8), (18, 11), (41, 11), (44, 13), (46, 14), (59, 14), (59, 18), (2, 26), (2, 50), (5, 51), (6, 61), (2, 61), (19, 49), (59, 52), (44, 51), (60, 39), (21, 11), (2, 38), (2, 14)):
         r.tree(*t)
     for i, (x, y) in enumerate(((27, 30), (35, 28), (33, 60))):
         r.prop(BALLOONS, x, y)
@@ -252,9 +261,39 @@ def world():
     return im
 
 
+def gatehouse():
+    """the back of the gateway: the way in from the avenue. The wood below hides its front"""
+    rows = json.load(open("dev_scripts/station_gatehouse/kit.json"))["tosa"]["checkpoint_ns"]["rows"][:5]
+    im = Image.new("RGBA", (144, 80))
+    im.src = "gTileset_TosaPort", [[((v or 1) & 1023, bool(v) and not v >> 10 & 3) for v in row] for row in rows]
+    for y, row in enumerate(rows):
+        for x, v in enumerate(row):
+            if v:
+                im.paste(meta(v & 1023), (x * 16, y * 16))
+    top = lift(im.crop((0, 0, 144, 16)))                           # the canopy, without its lawn
+    im.paste(top, (0, 0))
+    return im
+
+
+GATEHOUSE, DOME, CENTRE = gatehouse(), grab(W_, 13, 4, 13, 14), grab("PoketopiaPark", 8, 35, 5, 5)
+TABLE = [cut(sheet(L.PN, 6, r, 2, 2)) for r in (9, 14)]
 TENT = cut(sheet("gTileset_Slateport", 1, 23, 5, 3))
 _g = grab(W_, 25, 35, 1, 1)
 ARCH = lift(grab(W_, 24, 45, 5, 6), _g, grab(W_, 25, 41, 1, 1), path=False)
+
+
+def clear(im, seeds, colours):
+    """see-through where these colours spread from these spots"""
+    px, todo = im.load(), list(seeds)
+    while todo:
+        x, y = todo.pop()
+        if 0 <= x < im.width and 0 <= y < im.height and px[x, y][3] and px[x, y][:3] in colours:
+            px[x, y] = (0, 0, 0, 0)
+            todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+
+
+# the paving in the arch's opening and behind its top, so people show through
+clear(ARCH, ((40, 60), (40, 18), (18, 18), (61, 18), (2, 34), (78, 34)), {p for _, p in meta(265).getcolors(99)})
 BED, BED3 = (lift(hcat(*(grab(W_, x, 45, 1, 3) for x in (31, *[33] * n, 40))), _g) for n in (7, 1))
 FLAG = lift(grab(E_, 1, 54, 2, 2))
 GOLD = blank(lift(grab(W_, 4, 30, 15, 9), _g, meta(368)), (0, 0, 72, 8), (168, 0, 240, 8), (228, 0, 240, 24))       # the old Battle Factory

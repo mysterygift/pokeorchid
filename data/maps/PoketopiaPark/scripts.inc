@@ -38,28 +38,214 @@ PoketopiaPark_EventScript_Sign_Garden::
 	return
 
 
-PoketopiaPark_EventScript_Sign_Gateway::
+PoketopiaPark_EventScript_Sign_FirstAid::
 # 28 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Sign_FirstAid_Text_0, MSGBOX_SIGN
+	return
+
+
+PoketopiaPark_EventScript_Sign_Gateway::
+# 32 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Sign_Gateway_Text_0, MSGBOX_SIGN
 	return
 
 
 PoketopiaPark_EventScript_Guide::
-# 32 "data/maps/PoketopiaPark/scripts.pory"
+# 36 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Guide_Text_0, MSGBOX_NPC
 	return
 
 
+PoketopiaPark_EventScript_BalloonSeller::
+# 40 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_BalloonSeller_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Boy::
+# 44 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Boy_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Girl::
+# 48 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Girl_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Tourist::
+# 52 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Tourist_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_SweetStall::
+# 56 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_SweetStall_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Prize::
+# 60 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Prize_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_RichBoy::
+# 64 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_RichBoy_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Photo::
+# 68 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Photo_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Reporter::
+# 72 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Reporter_Text_0, MSGBOX_NPC
+	return
+
+
 PoketopiaPark_EventScript_Fan::
-# 36 "data/maps/PoketopiaPark/scripts.pory"
+# 76 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Fan_Text_0, MSGBOX_NPC
 	return
 
 
 PoketopiaPark_EventScript_Lass::
-# 40 "data/maps/PoketopiaPark/scripts.pory"
+# 80 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Lass_Text_0, MSGBOX_NPC
 	return
+
+
+PoketopiaPark_EventScript_Expert::
+# 84 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Expert_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Queue::
+# 88 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Queue_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Dancer::
+# 92 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Dancer_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Scared::
+# 96 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Scared_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Relics::
+# 100 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Relics_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Factory::
+# 104 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Factory_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Garden::
+# 108 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Garden_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Dance::
+# 112 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Dance_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Hungry::
+# 116 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Hungry_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_MarketCook::
+# 120 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_MarketCook_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Couple::
+# 124 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Couple_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Nurse::
+# 128 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Nurse_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Pikachu::
+# 132 "data/maps/PoketopiaPark/scripts.pory"
+	lock
+# 133 "data/maps/PoketopiaPark/scripts.pory"
+	faceplayer
+# 134 "data/maps/PoketopiaPark/scripts.pory"
+	waitse
+# 135 "data/maps/PoketopiaPark/scripts.pory"
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+# 136 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Pikachu_Text_0
+# 137 "data/maps/PoketopiaPark/scripts.pory"
+	waitmoncry
+# 138 "data/maps/PoketopiaPark/scripts.pory"
+	release
+	end
+
+
+PoketopiaPark_EventScript_Ludicolo::
+# 143 "data/maps/PoketopiaPark/scripts.pory"
+	lock
+# 144 "data/maps/PoketopiaPark/scripts.pory"
+	faceplayer
+# 145 "data/maps/PoketopiaPark/scripts.pory"
+	waitse
+# 146 "data/maps/PoketopiaPark/scripts.pory"
+	playmoncry SPECIES_LUDICOLO, CRY_MODE_NORMAL
+# 147 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Ludicolo_Text_0
+# 148 "data/maps/PoketopiaPark/scripts.pory"
+	waitmoncry
+# 149 "data/maps/PoketopiaPark/scripts.pory"
+	release
+	end
+
+
+PoketopiaPark_EventScript_Jigglypuff::
+# 154 "data/maps/PoketopiaPark/scripts.pory"
+	lock
+# 155 "data/maps/PoketopiaPark/scripts.pory"
+	faceplayer
+# 156 "data/maps/PoketopiaPark/scripts.pory"
+	waitse
+# 157 "data/maps/PoketopiaPark/scripts.pory"
+	playmoncry SPECIES_JIGGLYPUFF, CRY_MODE_NORMAL
+# 158 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_Jigglypuff_Text_0
+# 159 "data/maps/PoketopiaPark/scripts.pory"
+	waitmoncry
+# 160 "data/maps/PoketopiaPark/scripts.pory"
+	release
+	end
 
 
 PoketopiaPark_EventScript_Sign_Factory_Text_0:
@@ -86,24 +272,159 @@ PoketopiaPark_EventScript_Sign_Garden_Text_0:
 # 24 "data/maps/PoketopiaPark/scripts.pory"
 	.string "BATTLE GARDEN\nCatch your team with Park Balls.$"
 
-PoketopiaPark_EventScript_Sign_Gateway_Text_0:
+PoketopiaPark_EventScript_Sign_FirstAid_Text_0:
 # 28 "data/maps/PoketopiaPark/scripts.pory"
-	.string "WAY OUT\nAvenue to the coast road and trains.$"
+	.string "FIRST AID\nRest your Pokémon at the Centre.$"
+
+PoketopiaPark_EventScript_Sign_Gateway_Text_0:
+# 32 "data/maps/PoketopiaPark/scripts.pory"
+	.string "BATTLE PARK\nUp the main street: all attractions.\pWay out: the avenue, the coast road\nand trains.$"
 
 PoketopiaPark_EventScript_Guide_Text_0:
-# 32 "data/maps/PoketopiaPark/scripts.pory"
-	.string "Welcome to the Battle Park! Every\n"
-	.string "attraction on Pokétopia is right here,\l"
-	.string "so pick a ride.$"
+# 36 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Welcome to the Battle Park! There are\n"
+	.string "six attractions, and every one of them\l"
+	.string "is a battle.\p"
+	.string "Go up the main street to the big plaza.\n"
+	.string "You can see the Spire from anywhere, so\l"
+	.string "nobody stays lost for long.$"
+
+PoketopiaPark_EventScript_BalloonSeller_Text_0:
+# 40 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Balloons! Get your balloons! They don't\n"
+	.string "do anything, but nobody's ever been sad\l"
+	.string "holding one.$"
+
+PoketopiaPark_EventScript_Boy_Text_0:
+# 44 "data/maps/PoketopiaPark/scripts.pory"
+	.string "I want the Drifloon one. Mum says no.\n"
+	.string "Mum says it might want me back.$"
+
+PoketopiaPark_EventScript_Girl_Text_0:
+# 48 "data/maps/PoketopiaPark/scripts.pory"
+	.string "If I hold all of them at once, I'll get to\n"
+	.string "the top of the Spire before anybody.$"
+
+PoketopiaPark_EventScript_Tourist_Text_0:
+# 52 "data/maps/PoketopiaPark/scripts.pory"
+	.string "I've been on the main street for an hour\n"
+	.string "and I haven't got past the food.$"
+
+PoketopiaPark_EventScript_SweetStall_Text_0:
+# 56 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Pink stall or blue stall? I'll have to try\n"
+	.string "both again, to be fair to them.$"
+
+PoketopiaPark_EventScript_Prize_Text_0:
+# 60 "data/maps/PoketopiaPark/scripts.pory"
+	.string "It's three hoops a go. I've spent more\n"
+	.string "than that toy costs. It's the principle.$"
+
+PoketopiaPark_EventScript_RichBoy_Text_0:
+# 64 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Papa says one person paid for all of\n"
+	.string "this. The park, the Spire, the lot. He\l"
+	.string "won't tell me who.$"
+
+PoketopiaPark_EventScript_Photo_Text_0:
+# 68 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Hold it there. Ears up. Lovely! That's\n"
+	.string "the one for the wall.$"
+
+PoketopiaPark_EventScript_Reporter_Text_0:
+# 72 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Is it my turn with Pikachu yet? I've\n"
+	.string "done my hair specially.$"
 
 PoketopiaPark_EventScript_Fan_Text_0:
-# 36 "data/maps/PoketopiaPark/scripts.pory"
+# 76 "data/maps/PoketopiaPark/scripts.pory"
 	.string "The Spire's guards change the battle on\n"
 	.string "every floor. Listen to what they tell\l"
 	.string "you!$"
 
 PoketopiaPark_EventScript_Lass_Text_0:
-# 40 "data/maps/PoketopiaPark/scripts.pory"
+# 80 "data/maps/PoketopiaPark/scripts.pory"
 	.string "We're off to the Night Safari after\n"
 	.string "this. It's down at Pokétopia Gate, and\l"
 	.string "it only starts after dark.$"
+
+PoketopiaPark_EventScript_Expert_Text_0:
+# 84 "data/maps/PoketopiaPark/scripts.pory"
+	.string "I come for the flowers. My grandson\n"
+	.string "comes for the Spire. He comes back down\l"
+	.string "much faster than he goes up.$"
+
+PoketopiaPark_EventScript_Queue_Text_0:
+# 88 "data/maps/PoketopiaPark/scripts.pory"
+	.string "You can hear the Battle Club from here.\n"
+	.string "My Pokémon are already dancing.$"
+
+PoketopiaPark_EventScript_Dancer_Text_0:
+# 92 "data/maps/PoketopiaPark/scripts.pory"
+	.string "The trick at the Battle Club is the\n"
+	.string "beat. Miss it and you'll know about it.$"
+
+PoketopiaPark_EventScript_Scared_Text_0:
+# 96 "data/maps/PoketopiaPark/scripts.pory"
+	.string "You walk in through its mouth. Its\n"
+	.string "mouth! And then there are thirty floors\l"
+	.string "of it.$"
+
+PoketopiaPark_EventScript_Relics_Text_0:
+# 100 "data/maps/PoketopiaPark/scripts.pory"
+	.string "I got eleven floors down in the Battle\n"
+	.string "Dungeon before my lamp hand started\l"
+	.string "shaking. Good relics, mind.$"
+
+PoketopiaPark_EventScript_Factory_Text_0:
+# 104 "data/maps/PoketopiaPark/scripts.pory"
+	.string "They lend you the Pokémon at the\n"
+	.string "Battle Factory. So if I lose, I lose with\l"
+	.string "somebody else's.$"
+
+PoketopiaPark_EventScript_Garden_Text_0:
+# 108 "data/maps/PoketopiaPark/scripts.pory"
+	.string "At the Battle Garden you catch your\n"
+	.string "team there and then, with Park Balls.\l"
+	.string "It's all quite civilised until the last\l"
+	.string "round.$"
+
+PoketopiaPark_EventScript_Dance_Text_0:
+# 112 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Ludicolo does a dance if you clap. It\n"
+	.string "does a dance if you don't clap, too.$"
+
+PoketopiaPark_EventScript_Hungry_Text_0:
+# 116 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Smell that? Some of it's for the Battle\n"
+	.string "Market's customers. Some of it, I'm\l"
+	.string "happy to say, isn't.$"
+
+PoketopiaPark_EventScript_MarketCook_Text_0:
+# 120 "data/maps/PoketopiaPark/scripts.pory"
+	.string "I cook for the Battle Market. Trainers\n"
+	.string "do the battling, I do the frying, and\l"
+	.string "the customers shout at us both.$"
+
+PoketopiaPark_EventScript_Couple_Text_0:
+# 124 "data/maps/PoketopiaPark/scripts.pory"
+	.string "We met at that table. He'd lost nine in a\n"
+	.string "row and I'd a spare portion of chips.$"
+
+PoketopiaPark_EventScript_Nurse_Text_0:
+# 128 "data/maps/PoketopiaPark/scripts.pory"
+	.string "The Pokémon Centre here is the first\n"
+	.string "aid post. They say the Dungeon keeps\l"
+	.string "them busiest.$"
+
+PoketopiaPark_EventScript_Pikachu_Text_0:
+# 136 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Pikachu: Pika pika!$"
+
+PoketopiaPark_EventScript_Ludicolo_Text_0:
+# 147 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Ludicolo: Colo, colo!$"
+
+PoketopiaPark_EventScript_Jigglypuff_Text_0:
+# 158 "data/maps/PoketopiaPark/scripts.pory"
+	.string "Jigglypuff: Jiggly…$"
