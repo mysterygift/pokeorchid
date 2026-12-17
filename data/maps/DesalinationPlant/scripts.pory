@@ -8,9 +8,15 @@ mapscripts DesalinationPlant_MapScripts {
             if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN) {
                 setmaplayoutindex(LAYOUT_DESALINATION_PLANT_REBUILT)
                 clearflag(FLAG_TEMP_DESALINATION_HIDE_VISITORS)
+                if (var(VAR_DESALINATION_STORY) == DESALINATION_OVER || var(VAR_DESALINATION_STORY) == DESALINATION_SEEN_SITE) {
+                    setvar(VAR_TEMP_1, DESALINATION_VIEW_OPEN)
+                }
             } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
                 setmaplayoutindex(LAYOUT_DESALINATION_PLANT_SITE)
                 clearflag(FLAG_TEMP_DESALINATION_HIDE_BUILDERS)
+                if (var(VAR_DESALINATION_STORY) == DESALINATION_OVER) {
+                    setvar(VAR_TEMP_1, DESALINATION_VIEW_SITE)
+                }
             } else {
                 setmaplayoutindex(LAYOUT_DESALINATION_PLANT_RUIN)
             }
@@ -39,6 +45,40 @@ mapscripts DesalinationPlant_MapScripts {
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_DESALINATION_STORY, DESALINATION_GONE: DesalinationPlant_EventScript_Afterwards
     ]
+}
+
+// The crane stands too far back to be seen from the forecourt, so the camera goes up to it, once
+script DesalinationPlant_EventScript_ViewOfTheSite {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    waitmovement(0)
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_up * 19, walk_fast_left * 4))
+    waitmovement(0)
+    delay(80)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_right * 4, walk_fast_down * 19))
+    waitmovement(0)
+    special(RemoveCameraObject)
+    setvar(VAR_TEMP_1, DESALINATION_VIEW_NONE)
+    setvar(VAR_DESALINATION_STORY, DESALINATION_SEEN_SITE)
+    releaseall
+}
+
+// The same for the finished plant: up the new front, then along to the tanks on the roof, above the membranes
+script DesalinationPlant_EventScript_ViewOfTheNewPlant {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    waitmovement(0)
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_up * 14, walk_fast_left * 10))
+    waitmovement(0)
+    delay(80)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_right * 10, walk_fast_down * 14))
+    waitmovement(0)
+    special(RemoveCameraObject)
+    setvar(VAR_TEMP_1, DESALINATION_VIEW_NONE)
+    setvar(VAR_DESALINATION_STORY, DESALINATION_SEEN_OPEN)
+    releaseall
 }
 
 script DesalinationPlant_EventScript_Sign {

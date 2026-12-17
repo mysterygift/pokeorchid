@@ -34,6 +34,7 @@ SECTIONS = [
 <p>Courtney's and Matt's battles for this part aren't built yet. Until they are, open the debug menu's Flags &amp; Vars, choose "Water plant stage", and pick 6 (Rebuilding) or 7 (Reopened). Then walk in from Route 315.</p>
 <p>In the hall, somebody pours your team a glass of the new water, which heals them. The engineer by the pumps has something for you too.</p>""",
      [("49", "Eight screens from the emulator", "Screens from the emulator: the building work, the new front, and the membrane hall."),
+      ("50", "The two camera views", "The first time you come up the drive, the camera goes up to the crane. Once the plant is open, it goes along the new roof. Each plays once."),
       ("46", "The building work and the finished plant", "A2 with all your picks: the building work, then the finished plant."),
       ("48", "The cut-open tube, the first version and the one in the game", "The cut-open tube, side on as it was, with better shading."),
       ("43", "The crane before and after", "The crane with its new top, which you approved.")]),

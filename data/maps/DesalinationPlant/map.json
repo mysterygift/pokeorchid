@@ -325,6 +325,96 @@
       "var": "VAR_DESALINATION_STORY",
       "var_value": "0",
       "script": "DesalinationPlant_EventScript_AtTheGate"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_SITE",
+      "script": "DesalinationPlant_EventScript_ViewOfTheSite"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_SITE",
+      "script": "DesalinationPlant_EventScript_ViewOfTheSite"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_SITE",
+      "script": "DesalinationPlant_EventScript_ViewOfTheSite"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_SITE",
+      "script": "DesalinationPlant_EventScript_ViewOfTheSite"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_SITE",
+      "script": "DesalinationPlant_EventScript_ViewOfTheSite"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_OPEN",
+      "script": "DesalinationPlant_EventScript_ViewOfTheNewPlant"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_OPEN",
+      "script": "DesalinationPlant_EventScript_ViewOfTheNewPlant"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_OPEN",
+      "script": "DesalinationPlant_EventScript_ViewOfTheNewPlant"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_OPEN",
+      "script": "DesalinationPlant_EventScript_ViewOfTheNewPlant"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "DESALINATION_VIEW_OPEN",
+      "script": "DesalinationPlant_EventScript_ViewOfTheNewPlant"
     }
   ],
   "bg_events": [
