@@ -386,11 +386,12 @@ Tested in the emulator: both versions of the bang and every worried line.
 
 **Played in one go, by a program pressing the buttons:** out of the Gym, the bang, the gatehouse, Mo at the transformer, every turbine, gate and board of the shortest way through outside, the Station, both floors of the Hall, the basement, Shelly, the last breaker, and back to Senoko. Then, as separate runs, the train to Inka, the road east, and Haru at the gate.
 
+The basement runs at full speed with its arcs going: walking covers the squares it should in the gallery and in the chamber.
+
 ## Not tested
 
 - **Difficulty.** The tests used a strong party and skipped most of the Trainers, so nobody knows yet how hard the battles are.
 - **Walking feel and how long it takes.** A person hasn't walked it.
-- **Frame rate in the basement** with its arcs, which has only been looked at in stills.
 - **Link play, and saving halfway through a scene.**
 
 ## Files
