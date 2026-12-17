@@ -1,8 +1,8 @@
 """The Changu hideout's and warehouse's pieces in the Power Plant, redrawn from the installed tilesets (17 December 2026). It writes tiles,
 palettes and metatiles only: every metatile keeps its id, behaviour and collision, so the maps and src/data/power_plant_*.h stay as they are.
   yard: the big crate, the loaded pallet, the air containers and the two blue drums, in the slots the old ones leave
-  basement, then stripes, then outlines: B1F is the hideout's walls, floor and props, so the whole sheet is packed again
-usage: .venv/bin/python -B dev_scripts/power_plant/changu_copies.py yard|basement|stripes|outlines [--write]"""
+  basement, then stripes, outlines and doorways: B1F is the hideout's walls, floor and props, so the whole sheet is packed again
+usage: .venv/bin/python -B dev_scripts/power_plant/changu_copies.py yard|basement|stripes|outlines|doorways [--write]"""
 import json, os, re, struct, sys
 import art, interior as I, install_basement as B, packer
 from PIL import Image
@@ -137,6 +137,31 @@ def outlines(write):
     for d in P.dirs: save_pal(d, 12, P.pal[12])
 
 
+def doorways(write):
+    """The open doorways' dark inside, as base_depth.blast_door(True) draws it since the owner picked it: seven metatiles, in palette 11"""
+    import repaint as R
+    third_pass(); have = installed(); P = R.Map(B.NAME + "_Layout", "power_plant_basement", "power_plant_basement", None); lift = (29, 2); pal = P.pal[11]
+    low = B.draw(None)(0).low.convert("RGB").load(); doors = [lift] + [(x, y) for x, y in have[None] if have[None][x, y] == have[None][lift] and (x, y) != lift]; want = {}
+    for X, Y in doors:
+        for i in range(6):
+            x, y = X + i % 3, Y + i // 3; n = have[None][x, y]
+            for q in range(4):
+                if not (1 <= i % 3 * 2 + q % 2 <= 4 and i // 3 * 2 + q // 2 >= 1): continue                     # the opening: pixels 8 to 39 across, 8 to 31 down
+                px = tuple(low[x * 16 + q % 2 * 8 + i8, y * 16 + q // 2 * 8 + j] for j in range(8) for i8 in range(8))
+                assert want.setdefault((n, q), px) == px and all(c in pal[1:] for c in px) and not P.meta[n][4 + q] & 1023, (hex(n), q)
+    ids = {n for n, _ in want}; assert all(c in {(X + i % 3, Y + i // 3) for X, Y in doors for i in range(6)} for m in have.values() for c, n in m.items() if n in ids), "used somewhere else"
+    uses = {}
+    for n in {n for m in have.values() for n in m.values()}:
+        for e, t in enumerate(P.meta[n]): uses.setdefault(t & 1023, set()).add((n, e))
+    free = sorted(s for s in {P.meta[n][q] & 1023 for n, q in want} if uses[s] <= set(want)) + [s for s in range(14, 1008) if s not in uses and s != 512]; slot = {}
+    for (n, q), px in sorted(want.items()):
+        f = tuple(pal.index(c) for c in px); t = next((slot[g] | k << 10 for k, g in ((k, R.turn(f, k << 10)) for k in range(4)) if g in slot), None)
+        if t is None: slot[f] = t = free.pop(0)
+        m = list(P.meta[n]); m[q] = t | 11 << 12; P.meta[n] = tuple(m)
+    print("doorways: %d doors, metatiles %s, %d tiles, %d slots free now" % (len(doors), sorted(map(hex, ids)), len(slot), len(free)))
+    if write: save(P, slot)
+
+
 def save_pal(d, n, colours):
     open(os.path.join(ROOT, d, "palettes/%02d.pal" % n), "w", newline="").write("JASC-PAL\r\n0100\r\n16\r\n" + "".join("%d %d %d\r\n" % tuple(c) for c in colours))
 
@@ -227,5 +252,5 @@ def yard(write):
 
 
 if __name__ == "__main__":
-    for n, f in (("yard", yard), ("basement", basement), ("stripes", stripes), ("outlines", outlines)):
+    for n, f in (("yard", yard), ("basement", basement), ("stripes", stripes), ("outlines", outlines), ("doorways", doorways)):
         if n in sys.argv: f("--write" in sys.argv)
