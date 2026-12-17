@@ -351,6 +351,12 @@ Debug_EventScript_RanchShow::
 	release
 	end
 
+@ Finished, and Champion. Come in by the road to find him
+Debug_EventScript_RanchSailor::
+	callnative Ranch_DebugSailor
+	release
+	end
+
 @ Pinestamp at its next level, and round again after Harvest Town. Deng hasn't said so yet. Leave town and come back to see it
 Debug_EventScript_TownLevel::
 	callnative RanchTown_DebugLevelUp

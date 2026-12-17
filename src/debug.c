@@ -442,6 +442,7 @@ extern const u8 Debug_EventScript_RanchOrder[];
 extern const u8 Debug_EventScript_RanchHands[];
 extern const u8 Debug_EventScript_RanchMarket[];
 extern const u8 Debug_EventScript_RanchShow[];
+extern const u8 Debug_EventScript_RanchSailor[];
 extern const u8 Debug_EventScript_TownLevel[];
 extern const u8 Debug_EventScript_TownProjects[];
 extern const u8 Debug_EventScript_GiveCut[];
@@ -850,6 +851,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Ranch: 3 hands, all built"),   DebugAction_ExecuteScript, Debug_EventScript_RanchHands },
     { COMPOUND_STRING("Ranch: a market on"),          DebugAction_ExecuteScript, Debug_EventScript_RanchMarket },
     { COMPOUND_STRING("Ranch: next show"),            DebugAction_ExecuteScript, Debug_EventScript_RanchShow },
+    { COMPOUND_STRING("Ranch: the old sailor"),      DebugAction_ExecuteScript, Debug_EventScript_RanchSailor },
     { COMPOUND_STRING("Town: next level"),            DebugAction_ExecuteScript, Debug_EventScript_TownLevel },
     { COMPOUND_STRING("Town: all projects"),          DebugAction_ExecuteScript, Debug_EventScript_TownProjects },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },

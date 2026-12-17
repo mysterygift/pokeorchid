@@ -229,6 +229,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "RanchShow_EventScript_Visitor4",
       "flag": "FLAG_TEMP_1A"
+    },
+    {
+      "local_id": "LOCALID_RANCH_OLD_SAILOR",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_SAILOR",
+      "x": 44,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PinestampRanch_EventScript_OldSailor",
+      "flag": "FLAG_TEMP_1B"
     }
   ],
   "warp_events": [],

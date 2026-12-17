@@ -9,6 +9,7 @@
 // anybody who asks to be shown a Pokémon, who wants to see it in the party. The Pokédex remembers them as it does any other.
 #include "global.h"
 #include "allotment.h"
+#include "battle_setup.h"
 #include "clock.h"
 #include "daycare.h"
 #include "decoration_inventory.h"
@@ -46,6 +47,7 @@
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/flags.h"
+#include "constants/opponents.h"
 #include "constants/items.h"
 #include "constants/layouts.h"
 #include "constants/maps.h"
@@ -1205,13 +1207,23 @@ void Ranch_HandsLeaveTown(void)
     }
 }
 
-// The judge, and whoever's come to look
+// He has the way to the Sevii Islands, and the sailor who'd take the player only listens to the Champion (src/voyages.c)
+bool32 Ranch_IsSailorHere(void)
+{
+    return Ranch_AreLessonsOver() && FlagGet(FLAG_SYS_GAME_CLEAR);
+}
+
+// The judge, and whoever's come to look. And the old sailor, by the gate
 static void PlaceVisitors(void)
 {
     if (RanchShow_IsOn())
         FlagClear(FLAG_TEMP_1A);
     else
         FlagSet(FLAG_TEMP_1A);
+    if (Ranch_IsSailorHere())
+        FlagClear(FLAG_TEMP_1B);
+    else
+        FlagSet(FLAG_TEMP_1B);
 }
 
 // ON_TRANSITION. The paddock's empty until there's a fence round it, as nobody can be left here before that
@@ -1806,6 +1818,8 @@ void Ranch_GetTip(void)
         gSpecialVar_Result = RanchShow_GetDaysLeft() == 0 ? RANCH_TIP_SHOW : RANCH_TIP_SHOW_SOON;
     else if (RANCH->feed < Ranch_CountAnimals() * 2)
         gSpecialVar_Result = RANCH_TIP_LOW_FEED;
+    else if (Ranch_IsSailorHere() && !HasTrainerBeenFought(TRAINER_OLD_SAILOR))
+        gSpecialVar_Result = RANCH_TIP_SAILOR;
     else if (Ranch_GetNest(0) == RANCH_NEST_EGG || Ranch_GetNest(1) == RANCH_NEST_EGG)
         gSpecialVar_Result = RANCH_TIP_EGG;
     else if (ListReady(gStringVar2) != 0)
@@ -2246,6 +2260,15 @@ void Ranch_DebugOrder(void)
     Ranch_DidQuest(RANCH_QUEST_BREED);
     RANCH->quest = max(RANCH->quest, RANCH_QUEST_BREED);
     Ranch_NewOrder();
+}
+
+// Everything the old sailor waits for. He can be battled again
+void Ranch_DebugSailor(void)
+{
+    Ranch_DebugOpen();
+    RANCH->quest = RANCH_QUEST_COUNT;
+    FlagSet(FLAG_SYS_GAME_CLEAR);
+    ClearTrainerFlag(TRAINER_OLD_SAILOR);
 }
 
 // Everything that can be built, somebody in each job and something to pay them with
