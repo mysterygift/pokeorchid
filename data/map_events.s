@@ -15,6 +15,7 @@
 #include "constants/species.h"
 #include "constants/apricorn_tree.h"
 #include "constants/power_plant.h"
+#include "constants/desalination_plant.h"
 	.include "asm/macros.inc"
 	.include "constants/constants.inc"
 

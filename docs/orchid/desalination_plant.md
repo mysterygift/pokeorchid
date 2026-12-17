@@ -463,7 +463,8 @@ No scene is planned at the rebuilt plant. Ordinary people have a line each at st
 - The plant's bottom rows are the same blocks in every layout, so Route 315 joins all four without a seam.
 - At the building work the player can walk round the ends of the barrier, but the door is shut and nobody can get behind the front wall.
 - Nobody's lines, and nothing on the maps, changes before stage 6.
-- **The crane is never on screen.** Its foot is six rows behind the front wall, like the roof of the finished plant, so only a camera move would show either. That's the owner's call.
+- **Two views, each played once.** The crane and the new roof stand too far back to be seen from the forecourt. So the first time the player comes up the drive, the camera goes up to the crane at stage 6, and along the new roof to the tanks and membranes at stage 7 (`50`). Each takes about eight seconds and has no words. Somebody who misses stage 6 only sees the second.
+- **They can't clash with W7.** They only start on the plant's own drive, the stage only moves as the player enters a town, and W7 happens at the Industrial Park and on the ship. `VAR_DESALINATION_STORY` remembers them, as `DESALINATION_SEEN_SITE` and `DESALINATION_SEEN_OPEN`. To see one again, set the stage to 0 in the debug menu and then back.
 - Screens from the emulator are in `49`.
 
 **Played in the emulator,** with the stage set in the debug menu: before the explosion, and stages 0, 1, 5, 6 and 7; walking in from Route 315 and out again; everybody at the building work, on the forecourt and in the hall; both signs, the barrier, the consoles and the tube; the Big Pearl; a party healed from 1 HP; saving on the forecourt, continuing, and going in; Inka City's lines in the street, the two houses and the Pokémon Centre; the old front door; and the old ending again, from the boiler hall's battle to the crater.
@@ -495,7 +496,7 @@ Inka City's three stage 7 lines, about the ships leaving, the taps and the well,
 
 ## Questions for the owner
 
-Both of the first ones were answered on 17 December. Nothing about the rebuilt plant is waiting for an answer. Whether it gets a proper opening scene is the owner's call.
+Both of the first ones were answered on 17 December. Nothing about the rebuilt plant is waiting for an answer. The owner agreed to the two camera views ("that's fine").
 
 ## Build status (2026-12-17)
 
