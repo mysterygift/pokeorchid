@@ -3,7 +3,7 @@
 Tiksi is the post-game region to the west of Tosa. The owner wants much more depth in its routes and dungeons, and a heavy Sinnoh influence. This is
 the audit of what's there and the plan for the rest.
 
-Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 4 (Gavani Path) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 5 (the mountain's foot) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 6 (the desert) is built, tested in the emulator and on `dev`** (17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
+Status: **phases 1 to 7 are built, tested in the emulator and on `dev`** (16 and 17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
 questions are at the end.
 
 The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the game:
@@ -510,7 +510,7 @@ Built on 16 December 2026 and tested in the emulator.
 - **Five items and two hidden ones:** Max Revive, Heat Rock, Dusk Stone, Rare Candy and Expert Belt, with a Big Pearl and a Star Piece by the water.
 - **Wild Pokémon:** Luxray and Hisuian Growlithe in the grass, and Gastrodon in the tarn, with Surf and fishing tables.
 - **Town edges.** From a route, the edge of Ube City or Furong Village used to be drawn with the wrong tiles, because each map has its own second tileset. `gTileset_Tiksi` now holds the squares that can be seen, under the towns' own
-  numbers. `dev_scripts/tiksi/seams.py` checks every join. **Tanglyn Town and Drake Base Camp still have the fault,** seen from Routes 406 and 408 and from the North Face. Fix them in phase 7, with their maps.
+  numbers. `dev_scripts/tiksi/seams.py` checks every join. Phase 7 did the same for Tanglyn Town and Drake Base Camp (`gTileset_TiksiNorth`, `gTileset_DrakeCamp`).
 
 **If Ube's or Furong's edge is redrawn in Porymap,** run `seams.py --plan`, then `tileset.py --install`. Don't paint with the town squares at the end of `gTileset_Tiksi` (0x2C0 onwards).
 
@@ -576,6 +576,31 @@ handholds and dark sand out of them. Use `cavern.py`'s doorways rather than the 
 3. The boulders in the shrine move without Strength, as a puzzle that needs a hidden move could stop somebody at the door.
 4. Tomas now hints at the puzzle once beaten: the sand pours where it likes, unless something sits on the crack.
 5. Golurk and Torkoal left Route 403 to make room. Both are still found elsewhere in Tiksi.
+
+### What phase 7 did
+
+17 December 2026. The high road: Routes 404, 405 and 406 are laid again, Drake Base Camp has its camp, the Mural Hall is open, and Rimba Wood is new.
+
+- **Route 404** (144 x 48) is a dry plateau of cracked earth above a strip of grass. The short way runs along the grass. The plateau has the Trainers and items, and three climbs. Its west end also meets the far side of Route 403.
+- **Route 405** (30 x 150) is an old ranch going back to thorn: broken fences, dry wells, Miltank and Tauros, honey trees that can be used, and somebody who sells honey.
+- **Route 406** (210 x 30) is an open ridge where the dust never stops, until the player has looked at all five giants in the Mural Hall. Then it clears for good (`FLAG_TIKSI_SAW_MURALS`).
+- **Rimba Wood** (44 x 44, new, through the trees east of Route 405). Melati looks after the player's Pokémon and fights beside them at two gaps, each held by a pair of Trainers. The player picks three. Losing or backing out leaves the pair where it was.
+  At the end are a spring and the moss rock: Eevee becomes Leafeon by levelling up in the wood.
+- **Tanglyn's Mural Hall** (15 x 14, new) opens to anybody who has beaten two of the five giants. It shows the five, and a sixth painted over. The stairs up to it had been set at the wrong height, so nobody could climb them.
+- **Drake Base Camp** has tents, fires, a stall, and a board where the beaten Guardians are chalked up.
+- **19 Trainers,** Lv. 63 to 67, 16 items and 5 hidden ones.
+- `dev_scripts/check_trainer_abilities.py` finds Trainers' Pokémon with an ability they can't have. One of those stops the game as the battle starts.
+
+Both passes of the new tiles are in `dev_scripts/tiksi/mockups/high_road_tiles.png` and `murals.png`.
+
+**Assumptions to check:**
+
+1. The look of all of it: cracked earth, the ranch, the tents, the murals and the moss rock. None was shown as a mockup first.
+2. Names: Rimba Wood, Melati and Maren are drafts.
+3. Melati's picture from behind is Leaf's, in a straw hat and a rose top. The game has no Aroma Lady from behind.
+4. The hall opens after two giants, not all five. Seeing the murals is what settles the dust.
+5. Rimba Wood has no dot of its own on the region map. The cursor shows its name beside Route 405.
+6. Base Camp sells food and herbs only. The Mart has everything else.
 
 ## Smaller questions
 

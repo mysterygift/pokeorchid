@@ -1212,6 +1212,18 @@ const struct Tileset gTileset_TiksiDesert =
     .callback = NULL,
 };
 
+// Routes 406 and 408 (Tiksi), which touch Tanglyn Town: the same numbers below 0x2C0, then the town's pieces that can be seen from them, cracked earth and an old wall.
+const struct Tileset gTileset_TiksiNorth =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TiksiNorth,
+    .palettes = gTilesetPalettes_TiksiNorth,
+    .metatiles = gMetatiles_TiksiNorth,
+    .metatileAttributes = gMetatileAttributes_TiksiNorth,
+    .callback = NULL,
+};
+
 // Regolis Shrine's three puzzle rooms: gTileset_Cave's brown rock, with sandfalls, cracks and dunes. Written by dev_scripts/tiksi/regolis.py
 const struct Tileset gTileset_RegolisShrine =
 {
@@ -1221,6 +1233,30 @@ const struct Tileset gTileset_RegolisShrine =
     .palettes = gTilesetPalettes_RegolisShrine,
     .metatiles = gMetatiles_RegolisShrine,
     .metatileAttributes = gMetatileAttributes_RegolisShrine,
+    .callback = NULL,
+};
+
+// Tanglyn Town's Mural Hall: some of gTileset_LilycoveMuseum, and six slabs of painted rock. Written by dev_scripts/tiksi/murals.py
+const struct Tileset gTileset_MuralHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MuralHall,
+    .palettes = gTilesetPalettes_MuralHall,
+    .metatiles = gMetatiles_MuralHall,
+    .metatileAttributes = gMetatileAttributes_MuralHall,
+    .callback = NULL,
+};
+
+// Drake Base Camp and Mt. Drake's North Face: gTileset_Tiksi's numbers below 0x2C0, then the camp's buildings and tents. Written by dev_scripts/tiksi/camp.py
+const struct Tileset gTileset_DrakeCamp =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DrakeCamp,
+    .palettes = gTilesetPalettes_DrakeCamp,
+    .metatiles = gMetatiles_DrakeCamp,
+    .metatileAttributes = gMetatileAttributes_DrakeCamp,
     .callback = NULL,
 };
 

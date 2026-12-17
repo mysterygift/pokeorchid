@@ -6958,7 +6958,7 @@
       "width": 30,
       "height": 24,
       "primary_tileset": "gTileset_General_Tiksi",
-      "secondary_tileset": "gTileset_Lavaridge_Tiksi",
+      "secondary_tileset": "gTileset_DrakeCamp",
       "border_filepath": "data/layouts/DrakeBaseCamp/border.bin",
       "blockdata_filepath": "data/layouts/DrakeBaseCamp/map.bin",
       "layout_version": "emerald"
@@ -7134,7 +7134,7 @@
       "width": 210,
       "height": 30,
       "primary_tileset": "gTileset_General_Tiksi",
-      "secondary_tileset": "gTileset_Tiksi",
+      "secondary_tileset": "gTileset_TiksiNorth",
       "border_filepath": "data/layouts/Route406/border.bin",
       "blockdata_filepath": "data/layouts/Route406/map.bin",
       "layout_version": "emerald"
@@ -7156,7 +7156,7 @@
       "width": 130,
       "height": 52,
       "primary_tileset": "gTileset_General_Tiksi",
-      "secondary_tileset": "gTileset_Tiksi",
+      "secondary_tileset": "gTileset_TiksiNorth",
       "border_filepath": "data/layouts/Route408/border.bin",
       "blockdata_filepath": "data/layouts/Route408/map.bin",
       "layout_version": "emerald"
@@ -7244,7 +7244,7 @@
       "width": 30,
       "height": 30,
       "primary_tileset": "gTileset_General_Tiksi",
-      "secondary_tileset": "gTileset_Tiksi",
+      "secondary_tileset": "gTileset_DrakeCamp",
       "border_filepath": "data/layouts/MtDrake_NorthFace/border.bin",
       "blockdata_filepath": "data/layouts/MtDrake_NorthFace/map.bin",
       "layout_version": "emerald"
@@ -8361,6 +8361,28 @@
       "secondary_tileset": "gTileset_Contest",
       "border_filepath": "data/layouts/BattleResort_ContestHall/border.bin",
       "blockdata_filepath": "data/layouts/BattleResort_ContestHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RIMBA_WOOD",
+      "name": "RimbaWood_Layout",
+      "width": 44,
+      "height": 44,
+      "primary_tileset": "gTileset_General_Tiksi",
+      "secondary_tileset": "gTileset_Tiksi",
+      "border_filepath": "data/layouts/RimbaWood/border.bin",
+      "blockdata_filepath": "data/layouts/RimbaWood/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TANGLYN_TOWN_MURAL_HALL",
+      "name": "TanglynTown_MuralHall_Layout",
+      "width": 15,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MuralHall",
+      "border_filepath": "data/layouts/TanglynTown_MuralHall/border.bin",
+      "blockdata_filepath": "data/layouts/TanglynTown_MuralHall/map.bin",
       "layout_version": "emerald"
     },
     {

@@ -374,13 +374,13 @@
       "kanto": true
     },
     {
-      "key": "MAPSEC_ROUTE_25",
-      "id": "MAPSEC_ROUTE_25",
-      "originalId": "MAPSEC_ROUTE_25",
-      "name": "ROUTE 25",
-      "origName": "ROUTE 25",
-      "kind": "route",
-      "notes": "",
+      "key": "MAPSEC_RIMBA_WOOD",
+      "id": "MAPSEC_RIMBA_WOOD",
+      "originalId": "MAPSEC_RIMBA_WOOD",
+      "name": "Rimba Wood",
+      "origName": "Rimba Wood",
+      "kind": "dungeon",
+      "notes": "Thorn trees between Route 405 and the sea. It has no dot of its own on the map.",
       "kanto": true
     },
     {
@@ -1213,7 +1213,7 @@
       null,
       null,
       "MAPSEC_ROUTE_405",
-      null,
+      "MAPSEC_RIMBA_WOOD",
       null,
       null,
       null,

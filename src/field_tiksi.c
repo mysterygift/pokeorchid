@@ -39,7 +39,7 @@ const struct SpritePalette *Tiksi_GetFieldEffectPalette(const struct SpritePalet
     if (palette->tag != FLDEFF_PAL_TAG_GENERAL_1 || !IsTiksiOverworld())
         return palette;
     PlayerGetDestCoords(&x, &y);
-    if ((gMapHeader.mapLayout->secondaryTileset == &gTileset_Tiksi || gMapHeader.mapLayout->secondaryTileset == &gTileset_TiksiDesert)
+    if ((gMapHeader.mapLayout->secondaryTileset == &gTileset_Tiksi || gMapHeader.mapLayout->secondaryTileset == &gTileset_TiksiDesert || gMapHeader.mapLayout->secondaryTileset == &gTileset_TiksiNorth || gMapHeader.mapLayout->secondaryTileset == &gTileset_DrakeCamp)
      && MapGridGetMetatileIdAt(x, y) >= NUM_METATILES_IN_PRIMARY)
         return &sSpritePalette_TiksiSandFieldEffect1;
     return &sSpritePalette_TiksiFieldEffect1;
