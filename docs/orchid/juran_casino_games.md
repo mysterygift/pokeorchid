@@ -139,6 +139,15 @@ border, so Route 310 looks the same from both sides. `gTileset_TosaPort` isn't c
 The drawings and the map come from `dev_scripts/juran_city/`: `kit.py`, `casino.py` and `city.py` draw, and `install.py` writes the files.
 **`install.py` overwrites the city's map**, so after editing it in Porymap, don't run it again.
 
+## The doors
+
+- **In the street,** both doors open as the player walks in. They're shut blocks in the map, and `JuranCasino_SetCityDoors` swaps in ones that open: the side door
+  after the key card, the front after the reopening.
+- **Inside,** the two sets of red doors and the vault stand open for good once they're unlocked.
+- **The art** is put in by `dev_scripts/juran_casino/open_doors.py`. The casino's and the city's `install.py` write their tilesets without it, so run it again after either.
+- **The towns' Centres, Marts, Gyms and houses** use General's doors in a lit palette. `GetLitDoorGraphics` in `src/field_door.c` knows them by their tiles, so a new
+  town's tileset needs no entry of its own if it keeps those tiles in palette 11 or 12.
+
 ## Where things are
 
 | | |
