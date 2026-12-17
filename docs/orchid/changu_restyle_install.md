@@ -1,0 +1,87 @@
+# Changu base, warehouse, control tower and Gyms: restyle install list
+
+Status: **installed on 17 December 2026** (branch `claude/changu-restyle`), all but the copies in the two plants, listed next. The owner lifted the hold that day, once both plants were on dev.
+
+To redo the search, which compares finished pixels on every map and writes nothing:
+`.venv/bin/python -W ignore -B dev_scripts/airport_ops_tileset/where_used.py`
+It skips the secret bases and any map paired with the snow copy of General.
+
+## Still to do: the plants' copies
+
+These hold copies of the old pieces, found on dev at 065f5c0a1d. They get a commit of their own, agreed first with whoever is working on each plant:
+
+| Tileset | Copies |
+|---|---|
+| Desalination Plant | drums, sacks |
+| `gTileset_PowerPlantTurbines` (outside) | the loaded pallet; check the big crate and air containers too |
+| `gTileset_PowerPlantBasement2` | walls, generator, grating, blast door, big crate, vault |
+| `gTileset_PowerPlantInside` (Hall 1F, station cellar, switching station) | the tower's stairs |
+
+Until then, re-running either plant's install may pick up the new art part-way, as their scripts read the installed Changu files.
+
+## If you run the scripts again
+
+- `airport_ops_tileset/install.py` and `changu_gym/install.py` (no `--maps`) can be run again.
+- **`senoko_gym/install.py` can't, for now.** It borrows the tower's walls and screens, which have changed, and its own are meant to stay as they were. It stops with "a tile on no palette" and writes nothing. To run it, first point its `tower` pair at a copy of `data/tilesets/secondary/changu_tower` from before this change (commit 065f5c0a1d).
+- `airport_ops_tileset/shade.py` adds the 28 shaded floor cells (0x2B0 to 0x2CB) to the hideout. Run on its own, it shades ChanguAirport_HiddenBase. The install only adds the cells, never touches the map.
+
+## What was tested
+
+- Collision and behaviours are the same as before on every map. The base, warehouse and tower kept all their metatile ids.
+- The same walk was done in the emulator on a build from before and one from after: every floor, the warehouse's sliding panel, both warp pad directions, the lifts and their doors, the stairs, the Gym's reception, desks, pass doors (shut and open) and lift, and two switches in the Senoko Gym. The player ended in the same place every time.
+- Not tested: the Trainer battles, or the Gym's green and blue doors opened by their own pass (they were walked through with the badge).
+
+Pictures from the game: `dev_scripts/airport_ops_tileset/mockups/installed_before_after.png`, `dev_scripts/changu_gym/mockups/09_in_game_before_after.png`.
+
+## What changes, and where it is kept
+
+| Tileset | Maps | New art | How it gets installed |
+|---|---|---|---|
+| `gTileset_ChanguBase` | ChanguAirport_HiddenBase, _B1F, _B2F | `base_depth.py` | `airport_ops_tileset/install.py`, use `base_depth_mock.new_set()` |
+| `gTileset_ChanguCargo` | ChanguAirport_Cargo | `cargo_depth.py` | the same run: use `cargo_depth.new_set()` |
+| `gTileset_ChanguTower` | ChanguAirport_Tower, _TowerFloors, _TowerLift | `tower_depth.py` | the same run: use `tower_depth.new_set()` |
+| `gTileset_ChanguGymPrimary` + `gTileset_ChanguGym` | ChanguCity_Gym, _2F to _6F | nothing of its own | run `changu_gym/install.py` **after** the tower: it copies the installed tower |
+| `gTileset_SenokoGym` | SenokoCity_Gym | **only the switch** (`senoko_gym/switch_depth.py`, **V2**, the owner's pick). Its walls and screens stay as they are | use `switch_depth.v2` for `tosa.cabinet`, then `senoko_gym/install.py` **before** the tower: it draws its walls and screens from the installed tower |
+
+## What must not move
+
+Checked on 17 December: with the same piece names, sizes and order, `install.py` gives every piece its present metatile id and collision. The scripts and C code need these:
+
+- `METATILE_ChanguCargo_SlidingPanel` and `_Top`: `data/maps/ChanguAirport_Cargo/scripts.pory`
+- `METATILE_ChanguTower_Lift_Door` and `_CabLift_Door`: `src/field_door.c`
+- `METATILE_ChanguTower_LiftCar_Wall0` to `2`: `src/field_specials.c`
+- The Gym's doors, desks and lifts: `src/data/changu_gym.h`, which its own install writes. Its ids do move, and its maps are rewritten with them.
+
+The two lift doors in `graphics/door_anims/` can stay: the tower keeps its dark walls (the owner's pick, 17 December), and the lift's middle cells haven't changed.
+
+## Doorways
+
+Every doorway was checked against the wall and floor beside it. The fixes are in the new art, except for two places, both done:
+
+- **Map:** in `ChanguAirport_Tower`, the floor cells (11, 22) and (18, 22), under the hall's lift and stairs, go from "lino" to "lino, shade" (`tower_depth.SHADE_FIX`). Every other doorway already has the shaded floor.
+- **Changu Gym:** the wall ends beside a way through have their outline carried up to the top (`kit.post()`, called from `plan_a2.py`).
+
+## Sizes (504 tiles at most in the first three)
+
+| Set | Tiles | Palette clashes |
+|---|---|---|
+| Base, everything in | 349 | 0 |
+| Warehouse | 426 | 0 |
+| Control tower | 450 | 0 |
+| Changu Gym | 680, over its two tilesets | 0 |
+| Senoko Gym | 435 | 0 |
+
+## The last base pieces
+
+Drawn on 17 December (`mockups/base_v2/6_last_pieces.png`): floor hatch shut (base and warehouse) and open (warehouse only), the four turning chairs in the tower's red, and the seven edge pieces. No ids or collision change.
+
+- **Edges: V2, steel wall tops** (`base_depth.steel_edge`, the owner's pick, 17 December). It's what `new_set()` uses. No map uses the edge pieces yet.
+- **New cells, added at the end so nothing moves:** the floor in shade, and the rock wall's two ends.
+- **Floor shade** is placed in ChanguAirport_HiddenBase only (69 cells). B1F and B2F are the owner's, still being laid out, so their maps weren't touched: use the shaded cells there when they're furnished.
+- The five crates carried over from the old map (590, 591, 598, 606, 621) stay as they are, in palette 12.
+
+## Left alone
+
+- **Crates** in Tosa Port, Wavebreak Town, South Tosa Reserve, the Night Safari, Palm Labs and the airport hall: older art the warehouse borrowed, not part of this set.
+- **Juran casino cage:** borrows the tank creature's shape, and the creature isn't changing.
+- **Bura, Timah, Faber, Moongrove, Corral and Inka Gyms:** they share none of this art and already sit close to vanilla.

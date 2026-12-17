@@ -192,9 +192,9 @@ def badge(colour):
     return im
 
 
-def post():
+def post(left=False, right=False):
     """the end of an inside wall beside an open way through: the left half of the tower's right corner and the right half of its
-    left one. A metatile of its own, no new tiles"""
+    left one. On a side that is open (left, right) its outline runs up to the top, with the lit edge just inside"""
     im = Image.new("RGBA", (16, 32))
     for j in (0, 1):
         a, b = Image.new("RGB", (16, 16)), Image.new("RGB", (16, 16))
@@ -202,6 +202,11 @@ def post():
         TOWER.render_meta(b, TL[j] & 0x3FF, 0, 0)
         im.paste(a.crop((0, 0, 8, 16)), (0, j * 16))
         im.paste(b.crop((8, 0, 16, 16)), (8, j * 16))
+    for x, go in ((0, left), (15, right)):
+        for y in range(32 if go else 0):
+            im.putpixel((x, y), (64, 72, 104, 255))
+    for y in range(1, 32 if left else 0):
+        im.putpixel((1, y), (160, 168, 192, 255))
     return im
 
 
