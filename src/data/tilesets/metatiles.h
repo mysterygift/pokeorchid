@@ -642,3 +642,9 @@ const u16 gMetatileAttributes_PowerPlantInside[] = INCBIN_U16("data/tilesets/sec
 
 const u16 gMetatiles_PowerPlantGantry[] = INCBIN_U16("data/tilesets/secondary/power_plant_gantry/metatiles.bin");
 const u16 gMetatileAttributes_PowerPlantGantry[] = INCBIN_U16("data/tilesets/secondary/power_plant_gantry/metatile_attributes.bin");
+
+const u16 gMetatiles_PowerPlantBasement[] = INCBIN_U16("data/tilesets/primary/power_plant_basement/metatiles.bin");
+const u16 gMetatileAttributes_PowerPlantBasement[] = INCBIN_U16("data/tilesets/primary/power_plant_basement/metatile_attributes.bin");
+
+const u16 gMetatiles_PowerPlantBasement2[] = INCBIN_U16("data/tilesets/secondary/power_plant_basement/metatiles.bin");
+const u16 gMetatileAttributes_PowerPlantBasement2[] = INCBIN_U16("data/tilesets/secondary/power_plant_basement/metatile_attributes.bin");

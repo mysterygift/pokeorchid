@@ -490,6 +490,7 @@ gStdScripts_End::
 	.include "data/maps/PowerPlant_StationCellar/scripts.inc"
 	.include "data/maps/PowerPlant_Hall_1F/scripts.inc"
 	.include "data/maps/PowerPlant_Hall_2F/scripts.inc"
+	.include "data/maps/PowerPlant_Basement/scripts.inc"
 	.include "data/scripts/tycoon_pak_last.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiPartnerRoom/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiCorridor/scripts.inc"

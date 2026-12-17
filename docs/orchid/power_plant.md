@@ -274,7 +274,7 @@ A stopped and a turning turbine of the same size share tiles, so they can't be o
 3. **Power outside. Built 17 December 2026**, see "Phase 3 as built".
 4. **Switching Station. Built 17 December 2026**, see "Phases 4 and 5 as built".
 5. **Generating Hall, 1F and 2F. Built 17 December 2026.**
-6. **B1F:** twelve areas, arcs, blast doors and breakers, grunts, Shelly.
+6. **B1F:** twelve areas, arcs, blast doors and breakers, grunts, Shelly. **Built 17 December 2026**, see "Phase 6 as built".
 7. **The bang and the town,** before and after.
 8. **Joining up** with the Desalination Plant, then a play-through.
 
@@ -351,9 +351,25 @@ Four maps in a group of their own: `PowerPlant_SwitchingStation`, `PowerPlant_St
 
 Tested in the emulator: both buildings from door to door by the shortest way, every board on it, both standby sets, a fall in each, a trainer spotting you, the pair of grunts battled to the end, and the plant before, during and after.
 
+## Phase 6 as built
+
+`PowerPlant_Basement`, packed from `interior.py` by `install_basement.py --write`. Don't run it again after editing the map in Porymap.
+
+- **Tiles:** two sheets of its own, 1,001 of 1,006 tiles and all 13 palettes. No pixel differs from the drawing. The arcs flicker between two frames.
+- **Power:** `VAR_POWER_PLANT_LINES` has a bit for each line. `src/power_plant.c` works out which arcs are jumping and which doors are down. Posts and doors tell you their number and what's spare.
+- **Coming back after a blackout:** the proof in `basement_board.py` started from nothing connected, and missed this. Eight of the 32 mixes of lines would have shut you out at the lift, all with Pinestamp and Changu both on (`basement_reentry.py`). So:
+  - with those two on, Changu's breaker has tripped when you come back in;
+  - once all five have been on, which is how you lose to Shelly, the scientist has been round and wedged every blast door open with an office chair, and you can walk straight back to her.
+- **People:** the scientist in the crew room heals you. Ten grunts battle, three only talk.
+- **Added to the plan:** an Electirizer in Torrent's stash and a Max Revive in the stores.
+- **After Senoko's breaker** Mo takes you up, so you come out in front of the Hall with the lights on.
+- **The cut cable stays cut** afterwards, whatever happens to Inka.
+
+Tested in the emulator: the lift, all 11 throws of the shortest way through, every gate they open and shut, the scientist, Shelly battled and beaten, the last breaker, Mo's scene, and the plant afterwards.
+
 ## Not tested
 
-Nothing from phase 6 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
+Nothing from phase 7 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
 
 ## Files
 

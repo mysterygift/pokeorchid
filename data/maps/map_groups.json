@@ -708,6 +708,7 @@
     "PowerPlant_SwitchingStation",
     "PowerPlant_StationCellar",
     "PowerPlant_Hall_1F",
-    "PowerPlant_Hall_2F"
+    "PowerPlant_Hall_2F",
+    "PowerPlant_Basement"
   ]
 }

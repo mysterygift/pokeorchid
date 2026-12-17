@@ -744,8 +744,8 @@
 #define FLAG_INKA_CITY_RECEIVED_MYSTIC_WATER  0x2AA // Orchid: the Desalination Plant's scientist, staying at Inka City's Pokémon Centre, has said thank you (was FLAG_UNUSED_0x2AA)
 #define FLAG_ITEM_POWER_PLANT_CELLAR_THUNDER_STONE  0x2AB // Orchid: Power Plant item ball, the Switching Station's cellar (was FLAG_UNUSED_0x2AB)
 #define FLAG_ITEM_POWER_PLANT_HALL_MAGNET  0x2AC // Orchid: Power Plant item ball, the Generating Hall, 2F (was FLAG_UNUSED_0x2AC)
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
+#define FLAG_ITEM_POWER_PLANT_STASH_ELECTIRIZER  0x2AD // Orchid: Power Plant item ball, the basement, Torrent's stash (was FLAG_UNUSED_0x2AD)
+#define FLAG_ITEM_POWER_PLANT_STORES_MAX_REVIVE  0x2AE // Orchid: Power Plant item ball, the basement's stores (was FLAG_UNUSED_0x2AE)
 #define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
 #define FLAG_TYCOON_CHOI_FINISHED                                   0x2B0 // Orchid: Tycoon Choi has been beaten for good, in the sea cave by Furong Village. Pak's last battle waits for this (docs/orchid/tycoon_choi_part_two.md) (was FLAG_UNUSED_0x2B0)
 #define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag

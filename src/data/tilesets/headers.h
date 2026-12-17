@@ -2600,3 +2600,25 @@ const struct Tileset gTileset_PowerPlantGantry =
     .metatileAttributes = gMetatileAttributes_PowerPlantGantry,
     .callback = InitTilesetAnim_PowerPlantGantry,
 };
+
+const struct Tileset gTileset_PowerPlantBasement =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PowerPlantBasement,
+    .palettes = gTilesetPalettes_PowerPlantBasement,
+    .metatiles = gMetatiles_PowerPlantBasement,
+    .metatileAttributes = gMetatileAttributes_PowerPlantBasement,
+    .callback = InitTilesetAnim_PowerPlantBasement,
+};
+
+const struct Tileset gTileset_PowerPlantBasement2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PowerPlantBasement2,
+    .palettes = gTilesetPalettes_PowerPlantBasement2,
+    .metatiles = gMetatiles_PowerPlantBasement2,
+    .metatileAttributes = gMetatileAttributes_PowerPlantBasement2,
+    .callback = NULL,
+};

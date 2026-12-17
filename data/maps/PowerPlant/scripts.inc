@@ -28,7 +28,7 @@ PowerPlant_EventScript_StationDoor::
 # 26 "data/maps/PowerPlant/scripts.pory"
 	lockall
 # 27 "data/maps/PowerPlant/scripts.pory"
-	setvar VAR_0x8004, FALSE
+	setvar VAR_0x8004, PLANT_DOOR_OF_STATION
 # 28 "data/maps/PowerPlant/scripts.pory"
 	callnative PowerPlant_ReadDoor
 # 29 "data/maps/PowerPlant/scripts.pory"
@@ -64,7 +64,7 @@ PowerPlant_EventScript_HallDoor::
 # 39 "data/maps/PowerPlant/scripts.pory"
 	lockall
 # 40 "data/maps/PowerPlant/scripts.pory"
-	setvar VAR_0x8004, TRUE
+	setvar VAR_0x8004, PLANT_DOOR_OF_HALL
 # 41 "data/maps/PowerPlant/scripts.pory"
 	callnative PowerPlant_ReadDoor
 # 42 "data/maps/PowerPlant/scripts.pory"

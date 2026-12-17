@@ -48,7 +48,16 @@ script PowerPlant_Hall_EventScript_StandbySet {
 }
 
 script PowerPlant_Hall_EventScript_LiftDoor {
-    msgbox(format("The lift has no power."), MSGBOX_SIGN)
+    lockall
+    setvar(VAR_0x8004, PLANT_DOOR_OF_LIFT)
+    callnative(PowerPlant_ReadDoor)
+    if (var(VAR_RESULT) == PLANT_DOOR_OPEN) {
+        msgbox(format("It's the lift to the basement. Its doors are open."))
+    } else {
+        msgbox(format("It's the lift to the basement. It has no power."))
+    }
+    releaseall
+    end
 }
 
 // ------------------------------------------------------------------ 1F
