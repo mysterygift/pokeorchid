@@ -10,7 +10,11 @@ script Route315_EventScript_PlantSign {
 }
 
 script Route315_EventScript_Worker {
-    if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN) {
+        msgbox(format("I've got my pass back! They took a new photo. I look much happier in this one."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("They're building it again, and they've kept my job for me. I come and look every day."), MSGBOX_NPC)
+    } elif (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
         msgbox(format("Nineteen years I worked there. Every one of us got out. I keep telling myself that."), MSGBOX_NPC)
     } else {
         msgbox(format("I've got a shift to start, and two people in blue bandanas say I can't.\pThey had my pass off me. My mates on the night shift never came home."), MSGBOX_NPC)

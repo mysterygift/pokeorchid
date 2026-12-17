@@ -8,6 +8,10 @@ script InkaCity_House3_EventScript_Npc1 {
     callnative(InkaCity_CheckDark)
     if (var(VAR_RESULT) == TRUE) {
         msgbox(format("The road works had a generator running. Who keeps one of those ready?"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The new plant's finished, and they've kept me on! I still ask a lot of questions."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("I've got a job on the new plant. Good pay, and I asked ALL the questions."), MSGBOX_NPC)
     } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
         msgbox(format("Nobody's called back about that job. I can't say I'm sorry."), MSGBOX_NPC)
     } else {

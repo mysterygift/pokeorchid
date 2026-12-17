@@ -193,9 +193,12 @@ What this half leaves for it: `FLAG_DESALINATION_PLANT_DESTROYED` set, Courtney'
 | `Route315` | 76 x 40 | New: plant set | `02`, `03` |
 | `DesalinationPlant` | 46 x 42 | New: plant set | `04` |
 | `DesalinationPlant`, ruined layout | 46 x 42 | New: ruin set | `05` |
+| `DesalinationPlant`, building work | 46 x 42 | New: site set | `46` |
+| `DesalinationPlant`, rebuilt | 46 x 42 | New: rebuilt set | `46` |
 | `DesalinationPlant_FilterHall` | 30 x 20 | New: plant interior set | `07` |
 | `DesalinationPlant_ValveHall` | 37 x 22 | New: plant interior set | `08` to `13` |
 | `DesalinationPlant_BoilerHall` | 22 x 27 | New: plant interior set | `14` |
+| `DesalinationPlant_MembraneHall` | 30 x 20 | New: membranes set | `47`, with the tube from `48` |
 
 - **The biggest is 4,698 squares** counting the border, against a limit of 10,240.
 - **Inka City:** 30 squares change. The top street runs on to the east edge, and one tree moves down two squares. The cold store's door, at 10,13, becomes a real one. In the dark, one port worker moves and the Gym Guide comes outside.
@@ -353,7 +356,7 @@ To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, th
 
 ## The rebuilt plant
 
-**The owner picked look A2 (17 December):** "I like building A2". The sides join the middle, and the two blue roofs stay. **The plant and the building work are still mockups.** Neither goes in until the owner has seen the new crane (`43`) and the cut-open tube (`44`, `45`). A2 with every pick in it is `46`, and the membrane hall is `47`. The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
+**The owner picked look A2 (17 December):** "I like building A2". The sides join the middle, and the two blue roofs stay. **The owner approved the crane on 17 December** ("new crane is better"), so the building work, the new plant and the membrane hall are all in the game. The cut-open tube's new shading (`48`) is the only thing still waiting for them. A2 with every pick in it is `46`, and the membrane hall is `47`. The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
 
 All three looks keep the same gate, road, pipes, lawns, middle block and front door. None has a chimney, a boiler or fuel. Sea water comes in through the two pipes, pumps push it through racks of membranes, and Senoko's turbines supply the power, through the transformer on the left-hand lawn.
 
@@ -380,18 +383,15 @@ The owner, 17 December: "Maybe change the sides of the building though to look m
 
 The owner, 17 December: "It's because the ends of the tubes in V2 don't seem to connect to the faces". So each body is now its own round end swept backwards (`36`, `37`): one width, one outline, one set of shading. The blue band goes round the tube. There are a quarter as many, twice as wide. Only the top row shows its full length, and the row below tucks in under it. The tubes behind the glass outside are the same ones. The owner: "Membrane tube V3 is great".
 
-**One tube is cut open on a stand for visitors** (`44`, `45`). The owner asked for a perspective pass on it, so V2 lies on its side with its cut ends turned towards us. There's the white casing, then the blue membrane rolled up inside it, then the thin pipe that carries the clean water out. The stand shows its top, and two cradles hold the tube. It's a little fatter than the tubes in the racks, because at their size the roll can't be seen. It takes up 4 x 3 squares.
+**One tube is cut open on a stand for visitors** (`44`, `45`). The owner asked for a perspective pass on it, so V2 lies on its side with its cut ends turned towards us. There's the white casing, then the blue membrane rolled up inside it, then the thin pipe that carries the clean water out. The stand shows its top, and two cradles hold the tube. It's a little fatter than the tubes in the racks, because at their size the roll can't be seen. It took up 4 x 3 squares.
 
-**What the player can see.** From the door, all the looks are the same, because only the middle block fits on the screen. The membranes come into view a few steps to either side. The roof is only ever seen if the camera moves up over it, as it does at the gate today. So the rebuilt plant needs a camera move like that the first time. Sheet `39` has game-size screens.
+**V2 wasn't right.** The owner, 17 December: "the tube has lost the side on profile. It just needed better shading". So V3 (`48`) is V1's drawing again, pixel for pixel in outline, and only the shading is new: each layer is shaded as a round tube, with a thin shade where it comes out of the one before, and a shadow on the stand. It takes up 3 x 2 squares. V3 is the one in the game until the owner has said yes or no. To swap it, change `art_gen3.cutaway()` and run `install_rebuilt.py` again.
+
+**What the player can see.** From the door, all the looks are the same, because only the middle block fits on the screen. The membranes come into view a few steps to either side. The roof is only ever seen if the camera moves up over it, as it does at the gate today. A camera move up the new roof the first time would show it, but that's a scene, so it's the owner's call. Sheet `39` has game-size screens.
 
 **The building work** (`29`) is a layout of its own between the two. The crater is filled with sand. The intake is nearly finished, the middle has its ground floor, and the left wing is steel. Barriers stop the player in the forecourt. For A as it was, it uses 119 tiles again and 167 that are new or from the Power Plant.
 
-**Inside** (`30`): one room, where the filter hall was. Sea water on the left, pumps, racks, drinking water on the right. 61 tiles again, 73 new. The owner asked for work on this room, so it's taken to be going in. It would add:
-
-- a place to see what the player's fight was for, with the workers they freed in the filter hall
-- someone to explain the membranes in a line or two
-- a first glass of the new water, which could heal the party
-- one item
+**Inside** (`30`, `47`): one room, where the filter hall was. Sea water on the left, pumps, racks, drinking water on the right. A scientist explains the membranes, somebody by the clean water pours a glass for you and heals your party, and the engineer by the pumps gives you a Big Pearl that was stuck in the intake. A schoolboy and an old man are visiting, and the tube and the consoles can be read.
 
 The new tiles' three passes are side by side in `31` and `32`.
 
@@ -416,10 +416,10 @@ The owner, 17 December: "I like the: New pipes, old smoke stack, new valve basin
 | Rubble and the heap of rubble | New: the boulders. The broken blocks and brick are dropped | **On dev** |
 | Chimneys | Old | Unchanged |
 | Fallen chimney, broken walls, hand wheels, channels, giant boiler | Not mentioned | Unchanged |
-| Tank, transformer, membrane tubes | New | Mockup. The Power Plant session looks after Senoko's own |
-| Crane | New, with its top redrawn (`43`) | Mockup. Waits for the owner |
-| Scaffolding, steel frame | Old | Mockup |
-| Roof light, pump | Not mentioned, so the old ones. The blue pump is back | Mockup |
+| Tank, transformer, membrane tubes | New | In the game at stages 6 and 7. The Power Plant session looks after Senoko's own |
+| Crane | New, with its top redrawn (`43`), approved | In the game at stage 6 |
+| Scaffolding, steel frame | Old | In the game at stage 6 |
+| Roof light, pump | Not mentioned, so the old ones. The blue pump is back | The pump is in the membrane hall. A2 has no roof light |
 | Roof trough | New | Not used: A2 has none |
 
 **The crane's top.** The arm, peak, cab and weight were flat and side-on while the mast and foot weren't. Now you see the arm's top as well as its front, the cab's roof and the weight's top, and the peak has four legs.
@@ -434,7 +434,7 @@ The new pieces are in `art_game.py`: the second pass, with only the picked piece
 
 **A sheet never changes once the owner has seen it.** A redrawn piece gets a sheet with a new number, so that a pick always points at the picture it was made from. `33` to `35` are the ones these picks came from.
 
-**Don't rerun the install scripts as they are.** The forecourt's drums and sacks were redrawn in place on 17 December to match the Changu warehouse (0b563c286a: blocks 0x282, 0x284 and 0x28C, and palette 10). `install.py` would draw the old ones back, so it now stops unless it's told `--force`. Before it installs the rebuilt plant, it has to load the new pieces: they use the warehouse's palettes 10 and 12 instead of 7 and 8, and `dev_scripts/airport_ops_tileset/copies.py` packs them into one. The halls have no copies, so `install_inside.py` is unaffected.
+**The install scripts.** On 17 December the forecourt's drums and sacks were redrawn in place to match the Changu warehouse (0b563c286a). `install.py` now draws the same ones, from the warehouse's own tiles and packed into palette 10 the same way, and gives the game's three maps back exactly. Run the scripts in this order: `install.py`, then `install_rebuilt.py`, which copies the rows that Route 315 can see. `install_inside.py` stands alone. Don't run any of them after editing a map in Porymap.
 
 ### When it happens
 
@@ -446,9 +446,27 @@ The new pieces are in `art_game.py`: the second pass, with only the picked piece
 | 6, Courtney beaten | The building work. People in the towns talk about the rally |
 | 7, Matt beaten on the ship | The new plant is open, the water limits end, and the wells are filled in |
 
-It needs two more layouts of `DesalinationPlant` and one of `DesalinationPlant_FilterHall`, picked by `VAR_WATER_PLANT_STATE` as the player walks in, and no new flags. Agreed with the water plant's session on 17 December: it owns the variable, which only moves as the player enters a town, so the map never changes under them. This plan owns the plant, Route 315, Inka City's maps and their lines.
+The plant's map has two more layouts, picked by `VAR_WATER_PLANT_STATE` as the player walks in. The membrane hall is a map of its own, and the front door leads there or to the old filter hall, whichever is right (`setdynamicwarp`, in the map's `ON_LOAD`). Agreed with the water plant's session on 17 December: it owns the variable, which only moves as the player enters a town, so the map never changes under them. This plan owns the plant, Route 315, Inka City's maps and their lines.
 
-No scene is planned at the rebuilt plant. One or two ordinary people will have a line each at stages 6 and 7, and Inka City gets stage 6 lines about the rally. They go in with the building work. **A proper opening scene would be a new idea, for the owner to decide.**
+No scene is planned at the rebuilt plant. Ordinary people have a line each at stages 6 and 7: five at the building work with a Machoke, three on the forecourt, five in the hall, and the worker on Route 315. Inka City has stage 6 lines about the rally, in the street, two houses and the Pokémon Centre. **A proper opening scene would be a new idea, for the owner to decide.**
+
+### What's built (phase W6b)
+
+| | |
+|---|---|
+| Layouts | `LAYOUT_DESALINATION_PLANT_SITE`, `_REBUILT` and `_MEMBRANE_HALL` |
+| Map | `DesalinationPlant_MembraneHall`, the only new one |
+| Tilesets | `gTileset_DesalinationSite` (392 tiles of 496), `gTileset_DesalinationRebuilt` (319), `gTileset_DesalinationMembranes` (166) |
+| Flag | `FLAG_DESALINATION_RECEIVED_BIG_PEARL`, 0x2AF. No new variable |
+| Temporary flags | `FLAG_TEMP_DESALINATION_HIDE_BUILDERS`, `FLAG_TEMP_DESALINATION_HIDE_VISITORS` |
+
+- The plant's bottom rows are the same blocks in every layout, so Route 315 joins all four without a seam.
+- At the building work the player can walk round the ends of the barrier, but the door is shut and nobody can get behind the front wall.
+- Nobody's lines, and nothing on the maps, changes before stage 6.
+
+**Played in the emulator,** with the stage set in the debug menu: before the explosion, and stages 0, 1, 5, 6 and 7; walking in from Route 315 and out again; everybody at the building work, on the forecourt and in the hall; both signs, the barrier, the consoles and the tube; the Big Pearl; a party healed from 1 HP; saving on the forecourt, continuing, and going in; Inka City's lines in the street, the two houses and the Pokémon Centre; the old front door; and the old ending again, from the boiler hall's battle to the crater.
+
+**Not tested:** getting to stages 6 and 7 by playing, as Courtney's and Matt's battles aren't built yet. Nor a full Bag for the pearl, or the building work at night.
 
 ### Lines in the game that would have to change
 
@@ -456,17 +474,16 @@ Nothing in the game says outright that the plant can never be rebuilt. These wou
 
 | Where | Line now | When it goes wrong |
 |---|---|---|
-| The sign at the plant | The paint has blistered, but the sign's still standing. | Stage 6 |
-| `DesalinationPlant/scripts.pory`, line 1 | A comment: "a crater for good" | When this is built |
-| Faber Town, the worker at stage 7 | We're the first town on the new pipe! Who'd have thought it? | It's about Kantu Falls, which never opens |
-| Senoko City, the boy who counts turbines at stage 7 | We've got forty-one turbines, and one's just for the pumps at Kantu. | The same. "The pumps at Inka" would do |
+| The sign at the plant | The paint has blistered, but the sign's still standing. | Stage 6. **Changed** |
+| `DesalinationPlant/scripts.pory`, line 1 | A comment: "a crater for good" | When this is built. **Changed** |
+| Faber Town, the worker at stage 7 | We're the first town on the new pipe! Who'd have thought it? | It's about Kantu Falls, which never opens. **Changed** |
+| Senoko City, the boy who counts turbines at stage 7 | We've got forty-one turbines, and one's just for the pumps at Kantu. | The same. **Changed** |
 
 Inka City's three stage 7 lines, about the ships leaving, the taps and the well, still fit. So do the other towns'.
 
 ### Questions for the owner
 
-1. **Is the crane right now?** (`43`)
-2. **Is the cut-open tube right now?** (`44`, `45`)
+1. **Is the cut-open tube right now?** (`48`)
 
 ## Assumed
 
