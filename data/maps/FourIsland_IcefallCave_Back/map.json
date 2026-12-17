@@ -14,7 +14,36 @@
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_ICEFALL_LORELEI",
+      "graphics_id": "OBJ_EVENT_GFX_LORELEI",
+      "x": 11,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FourIsland_IcefallCave_Back_EventScript_Scene",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_ICEFALL_LAPRAS",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LAPRAS)",
+      "x": 13,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FourIsland_IcefallCave_Back_EventScript_Scene",
+      "flag": "FLAG_TEMP_11"
+    }
+  ],
   "warp_events": [
     {
       "x": 12,
@@ -24,6 +53,61 @@
       "dest_warp_id": "5"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_SEVII_FOUR",
+      "var_value": "2",
+      "script": "FourIsland_IcefallCave_Back_EventScript_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_SEVII_FOUR",
+      "var_value": "2",
+      "script": "FourIsland_IcefallCave_Back_EventScript_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_SEVII_FOUR",
+      "var_value": "2",
+      "script": "FourIsland_IcefallCave_Back_EventScript_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_SEVII_FOUR",
+      "var_value": "2",
+      "script": "FourIsland_IcefallCave_Back_EventScript_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_SEVII_FOUR",
+      "var_value": "2",
+      "script": "FourIsland_IcefallCave_Back_EventScript_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_SEVII_FOUR",
+      "var_value": "2",
+      "script": "FourIsland_IcefallCave_Back_EventScript_Scene"
+    }
+  ],
   "bg_events": []
 }

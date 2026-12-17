@@ -3286,6 +3286,7 @@ static void DebugAction_FlagsVars_TogglePowerPlant(u8 taskId)
 {
     PlaySE(FlagGet(FLAG_POWER_PLANT_SAVED) ? SE_PC_OFF : SE_PC_LOGIN);
     FlagToggle(FLAG_POWER_PLANT_SAVED);
+    VarSet(VAR_POWER_PLANT_STORY, FlagGet(FLAG_POWER_PLANT_SAVED) ? POWER_PLANT_SAVED : POWER_PLANT_CALM);
 }
 
 // Orchid: the Desalination Plant as a crater with its story over, or standing again with all of it still to do
@@ -3317,8 +3318,8 @@ static void DebugSelectionStep_UpdateWaterPlant(u8 taskId, u8 digits, u32 min, u
         [WATER_PLANT_DIGGING]         = COMPOUND_STRING("Digging"),
         [WATER_PLANT_BUILDING]        = COMPOUND_STRING("Building"),
         [WATER_PLANT_WARM_RIVER]      = COMPOUND_STRING("Warm river"),
-        [WATER_PLANT_COURTNEY_BEATEN] = COMPOUND_STRING("Courtney"),
-        [WATER_PLANT_OPEN]            = COMPOUND_STRING("Open"),
+        [WATER_PLANT_COURTNEY_BEATEN] = COMPOUND_STRING("Rebuilding"),
+        [WATER_PLANT_OPEN]            = COMPOUND_STRING("Reopened"),
     };
 
     ConvertIntToDecimalStringN(gStringVar3, gTasks[taskId].tInput, STR_CONV_MODE_LEADING_ZEROS, digits);
@@ -3386,6 +3387,9 @@ static void DebugAction_FlagsVars_TogglePlantDark(u8 taskId)
     PlaySE(dark ? SE_PC_OFF : SE_PC_LOGIN);
     VarSet(VAR_POWER_PLANT_STORY, dark ? POWER_PLANT_CALM : POWER_PLANT_BANG);
     VarSet(VAR_POWER_PLANT_BOARD, 0);
+    VarSet(VAR_POWER_PLANT_INSIDE, 0);
+    VarSet(VAR_POWER_PLANT_LINES, 0);
+    FlagClear(FLAG_POWER_PLANT_SAVED);
 }
 
 static void DebugAction_FlagsVars_TrainerSeeOnOff(u8 taskId)

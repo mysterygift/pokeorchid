@@ -2622,3 +2622,39 @@ const struct Tileset gTileset_PowerPlantBasement2 =
     .metatileAttributes = gMetatileAttributes_PowerPlantBasement2,
     .callback = NULL,
 };
+
+// Sevii: Janine's Gym (dev_scripts/sevii/bramble_garden.py)
+const struct Tileset gTileset_BrambleGarden =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BrambleGarden,
+    .palettes = gTilesetPalettes_BrambleGarden,
+    .metatiles = gMetatiles_BrambleGarden,
+    .metatileAttributes = gMetatileAttributes_BrambleGarden,
+    .callback = NULL,
+};
+
+// Sevii: Lorelei's Gym (dev_scripts/sevii/cold_count.py)
+const struct Tileset gTileset_ColdCount =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ColdCount,
+    .palettes = gTilesetPalettes_ColdCount,
+    .metatiles = gMetatiles_ColdCount,
+    .metatileAttributes = gMetatileAttributes_ColdCount,
+    .callback = NULL,
+};
+
+// Sevii: Crag's Gym (dev_scripts/sevii/boulder_floors.py)
+const struct Tileset gTileset_BoulderFloors =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BoulderFloors,
+    .palettes = gTilesetPalettes_BoulderFloors,
+    .metatiles = gMetatiles_BoulderFloors,
+    .metatileAttributes = gMetatileAttributes_BoulderFloors,
+    .callback = NULL,
+};

@@ -60,7 +60,7 @@ def find_mirror(seed, h, n, tries=60000):
     return best
 
 
-# ---- Boulders: '#' rock, 'O' a hole, 'S' a switch, '.' floor. A boulder is pushed one square at a time, as with Strength
+# ---- Boulders: '#' rock, 'O' a hole, 'S' a switch, '.' floor, '_' floor that boulders won't roll on. A boulder is pushed one square at a time, as with Strength
 def reach(free, at, block):
     seen = {at}; q = [at]
     while q:
@@ -73,24 +73,41 @@ def reach(free, at, block):
 
 def boulders(rows, stones, at, done, limit=40000):
     """the fewest pushes until done(where the boulders are, which holes they went down), or None. A boulder pushed into a hole is gone from this floor"""
-    cell = {(x, y): v for y, r in enumerate(rows) for x, v in enumerate(r)}; free = {c for c, v in cell.items() if v in '.S'}; holes = {c for c, v in cell.items() if v == 'O'}
-    s = (frozenset(stones), frozenset()); start = (s, min(reach(free, at, s[0]))); seen = {start: None}; q = deque([start])
+    cell = {(x, y): v for y, r in enumerate(rows) for x, v in enumerate(r)}; free = {c for c, v in cell.items() if v in '.S'}; holes = {c for c, v in cell.items() if v == 'O'}; walk = free | {c for c, v in cell.items() if v == '_'}
+    s = (frozenset(stones), frozenset()); start = (s, min(reach(walk, at, s[0]))); seen = {start: None}; q = deque([start])
     while q and len(seen) < limit:
         c = q.popleft(); (b, f), p = c
         if done(b, f):
             path = []
             while seen[c]: path.append(seen[c][1:]); c = seen[c][0]
             return path[::-1]
-        here = reach(free, p, b)
+        here = reach(walk, p, b)
         for x, y in b:
             for k, (dx, dy) in D.items():
                 n = (x + dx, y + dy)
                 if (x - dx, y - dy) not in here or n in b or (n not in free and n not in holes): continue
                 nb = b - {(x, y)} | ({n} if n in free else set()); nf = f | ({n} if n in holes else set())
                 if n in holes and n in f: continue                    # one boulder to a hole
-                t = ((nb, nf), min(reach(free, (x, y), nb)))
+                t = ((nb, nf), min(reach(walk, (x, y), nb)))
                 if t not in seen: seen[t] = (c, (x, y), k); q.append(t)
     return None
+
+
+def trapped(rows, stones, at, out):
+    """every position the player can get a floor into, and those from which they could neither walk to `out` nor jump down an open hole.
+    Should be (some number, [])"""
+    cell = {(x, y): v for y, r in enumerate(rows) for x, v in enumerate(r)}; free = {c for c, v in cell.items() if v in '.S'}; holes = {c for c, v in cell.items() if v == 'O'}; walk = free | {c for c, v in cell.items() if v == '_'}
+    start = (frozenset(stones), frozenset(), min(reach(walk, at, frozenset(stones)))); seen = {start}; q = [start]; bad = []
+    while q:
+        b, f, p = q.pop(); here = reach(walk, p, b)
+        if out not in here and not any((x + dx, y + dy) in here for x, y in holes - f for dx, dy in D.values()): bad.append((b, f, p))
+        for x, y in b:
+            for dx, dy in D.values():
+                n = (x + dx, y + dy)
+                if (x - dx, y - dy) not in here or n in b or n in f or (n not in free and n not in holes): continue
+                nb = b - {(x, y)} | ({n} if n in free else set()); t = (nb, f | ({n} if n in holes else set()), min(reach(walk, (x, y), nb)))
+                if t not in seen: seen.add(t); q.append(t)
+    return len(seen), bad
 
 
 def find_boulders(seed, w, h, seconds=40):

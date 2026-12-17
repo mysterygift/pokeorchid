@@ -4959,3 +4959,72 @@ const u16 gTilesetPalettes_PowerPlantBasement2[][16] =
     INCGFX_U16("data/tilesets/secondary/power_plant_basement/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/power_plant_basement/palettes/15.pal", ".gbapal"),
 };
+
+// Sevii: Janine's Gym (dev_scripts/sevii/bramble_garden.py)
+const u32 gTilesetTiles_BrambleGarden[] = INCGFX_U32("data/tilesets/secondary/bramble_garden/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_BrambleGarden[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bramble_garden/palettes/15.pal", ".gbapal"),
+};
+
+// Sevii: Lorelei's Gym (dev_scripts/sevii/cold_count.py)
+const u32 gTilesetTiles_ColdCount[] = INCGFX_U32("data/tilesets/secondary/cold_count/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_ColdCount[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/cold_count/palettes/15.pal", ".gbapal"),
+};
+
+// Sevii: Crag's Gym (dev_scripts/sevii/boulder_floors.py)
+const u32 gTilesetTiles_BoulderFloors[] = INCGFX_U32("data/tilesets/secondary/boulder_floors/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_BoulderFloors[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/15.pal", ".gbapal"),
+};

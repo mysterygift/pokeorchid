@@ -1,0 +1,136 @@
+// Seven Island Gym, downstairs: two switches, a stone door, and Crag behind it (S6, docs/orchid/sevii.md). See SevenIsland_Gym_1F.
+mapscripts SevenIsland_Gym_B1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_SYS_USE_STRENGTH)
+        if (flag(FLAG_SEVII_BOULDER_DOOR)) {
+            setobjectxyperm(LOCALID_BOULDER_FLOORS_LOW1, 5, 11)
+            setobjectxyperm(LOCALID_BOULDER_FLOORS_LOW2, 4, 10)
+        }
+        // Crag's out with the player: first at Tanoby Key, then in the ruins
+        if (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_KEY || var(VAR_SEVII_SEVEN) == SEVII_SEVEN_RUINS) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(SeviiBoulderFloors_Draw)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        setflag(FLAG_SYS_USE_STRENGTH)
+    }
+}
+
+// A boulder has rolled onto a switch (HandleBoulderActivateVictoryRoadSwitch). Nobody sets it off by standing there
+script SevenIsland_Gym_B1F_EventScript_Switch {
+    lockall
+    playse(SE_SWITCH)
+    waitse
+    callnative(SeviiBoulderFloors_Switch)
+    if (var(VAR_RESULT) == TRUE) {
+        delay(20)
+        playse(SE_M_ROCK_THROW)
+        setvar(VAR_0x8004, 1)
+        setvar(VAR_0x8005, 1)
+        setvar(VAR_0x8006, 10)
+        setvar(VAR_0x8007, 4)
+        special(ShakeCamera)
+        waitstate
+        callnative(SeviiBoulderFloors_Draw)
+        special(DrawWholeMapView)
+        playse(SE_DOOR)
+        waitse
+        msgbox(format("Both switches are down. The stone door sank into the floor!"))
+    } elif (!flag(FLAG_SEVII_BOULDER_DOOR)) {
+        msgbox(format("The switch went down under the boulder. Something behind the wall moved, but only halfway."))
+    }
+    releaseall
+    end
+}
+
+script SevenIsland_Gym_B1F_EventScript_Door {
+    if (!flag(FLAG_SEVII_BOULDER_DOOR)) {
+        msgbox(format("It's a stone door with two rings cut in it, one above the other. There's no handle."), MSGBOX_SIGN)
+    }
+    end
+}
+
+script SevenIsland_Gym_B1F_EventScript_Monolith {
+    msgbox(format("It's a single piece of canyon stone, as tall as a person. It's a little warm."), MSGBOX_SIGN)
+}
+
+script SevenIsland_Gym_B1F_EventScript_Counter {
+    lockall
+    if (flag(FLAG_SEVII_BADGE07_GET)) {
+        msgbox(format("It's a Grand Table counter. The needle's hard over in the red.\pThe box is humming, and the stone it stands on is humming back."))
+    } else {
+        msgbox(format("It's a Grand Table counter. The needle's in the green. Somebody has been using the top of it to sharpen a chisel."))
+    }
+    releaseall
+    end
+}
+
+// ------------------------------------------------------------------ Crag
+
+script SevenIsland_Gym_B1F_EventScript_Crag {
+    trainerbattle_single(TRAINER_LEADER_CRAG, SevenIsland_Gym_B1F_Text_Intro, SevenIsland_Gym_B1F_Text_Defeat, SevenIsland_Gym_B1F_EventScript_Defeated, NO_MUSIC)
+    if (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_KEY) {
+        msgbox(format("Tanoby Key, then. It's the little cave in Sevault Canyon, just south of where they were digging.\pI'll be along. I walk at the speed I walk."), MSGBOX_AUTOCLOSE)
+        end
+    }
+    msgbox(format("Dry in the canyon today. Good day for granite. Sandstone won't thank you for it.\pGrand Table wrote to me, by the way. They've put the hotel off. I've put the letter under a table leg. It had a wobble."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script SevenIsland_Gym_B1F_EventScript_Defeated {
+    setflag(FLAG_SEVII_BADGE07_GET)
+    settrainerflag(TRAINER_BRANNOC)
+    settrainerflag(TRAINER_OSSIAN)
+    settrainerflag(TRAINER_DIGBY)
+    setvar(VAR_SEVII_SEVEN, SEVII_SEVEN_KEY)
+    message(format("{PLAYER} received the Monolith Badge from Crag!"))
+    waitmessage
+    playfanfare(MUS_OBTAIN_BADGE)
+    waitfanfare
+    msgbox(format("Cut it myself. Took eleven days. It's small, and small things are hard.\pHere's something else. I was carving a doorstop, and it came out as a hat."))
+    giveitem(ITEM_ROCKY_HELMET)
+    msgbox(format("Did you feel that, at the end? When the last one fell, the floor hummed. Louder than the canyon did.\pIt does that after every battle in here. It never used to.\pThere's an old answer to that, if it's the question I think it is. It's cut into the walls at Tanoby Ruins. Seven chambers, shut since before my family had a name.\pWe've looked after the ruins ever since, and we've never once been in. My grandmother said they'd open when somebody needed to read them.\pMeet me at Tanoby Key. It's the little cave in Sevault Canyon. Bring both arms."))
+    release
+    end
+}
+
+text SevenIsland_Gym_B1F_Text_Intro {
+    format("You got here, then. I heard them come down. One. Then the other. Nice, even landings.\pPeople hurry stone, and it cracks. You didn't hurry. That's most of it.\pI'm Crag. I cut stone, and I look after this Gym. It was a cave, and I tidied it.\pMy Pokémon aren't quick either. They've never seen the need. Shall we?")
+}
+
+text SevenIsland_Gym_B1F_Text_Defeat {
+    format("Hm. Clean break.")
+}
+
+// ------------------------------------------------------------------ Trainers
+
+script SevenIsland_Gym_B1F_EventScript_Ossian {
+    trainerbattle_single(TRAINER_OSSIAN, SevenIsland_Gym_B1F_Text_OssianIntro, SevenIsland_Gym_B1F_Text_OssianDefeat)
+    msgbox(format("Three holes up there, and three places to land down here. From one of them, there's no shifting a boulder anywhere useful. I'd go and look at all three from below!"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SevenIsland_Gym_B1F_Text_OssianIntro {
+    format("Mind your head! They come down without any warning. So do I!")
+}
+
+text SevenIsland_Gym_B1F_Text_OssianDefeat {
+    format("Landed badly.")
+}
+
+script SevenIsland_Gym_B1F_EventScript_Digby {
+    trainerbattle_single(TRAINER_DIGBY, SevenIsland_Gym_B1F_Text_DigbyIntro, SevenIsland_Gym_B1F_Text_DigbyDefeat)
+    msgbox(format("Crag's family have looked after Tanoby Ruins for longer than anyone's kept count. They don't dig there. They sweep it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SevenIsland_Gym_B1F_Text_DigbyIntro {
+    format("I came to Seven Island to dig up the ruins. Crag asked me, very politely, not to. Now I dust the monoliths. Wait, where are you going?")
+}
+
+text SevenIsland_Gym_B1F_Text_DigbyDefeat {
+    format("Dust to dust.")
+}

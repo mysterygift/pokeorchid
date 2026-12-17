@@ -379,6 +379,14 @@ static const struct SpriteFrameImage sPicTable_Digger[] = {
     overworld_frame(gObjectEventPic_Digger, 8, 4, 1),
 };
 
+static const struct SpriteFrameImage sPicTable_PetitionTable[] = {
+    overworld_frame(gObjectEventPic_PetitionTable, 8, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_PetitionBoard[] = {
+    overworld_frame(gObjectEventPic_PetitionBoard, 2, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_Tractor[] = {
     overworld_frame(gObjectEventPic_Tractor, 8, 8, 0),
     overworld_frame(gObjectEventPic_Tractor, 8, 8, 1),
@@ -1565,6 +1573,10 @@ static const struct SpriteFrameImage sPicTable_Janine[] = {
 
 static const struct SpriteFrameImage sPicTable_GrandTableCounter[] = {
     obj_frame_tiles(gObjectEventPic_GrandTableCounter),
+};
+
+static const struct SpriteFrameImage sPicTable_Crag[] = {
+    overworld_ascending_frames(gObjectEventPic_Crag, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_PurpleMochi[] = {

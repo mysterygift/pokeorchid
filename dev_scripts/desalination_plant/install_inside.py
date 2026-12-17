@@ -15,6 +15,7 @@ import sys
 import pack
 import art
 import art_depth
+import art_game
 import interior as it
 import kit
 import valves
@@ -94,8 +95,8 @@ def own(pk, t):
 def main():
     pals, hot = palettes()
     inside, boiler = packer(pals), packer(pals)
-    halls = {"filter": it.filter_hall(people=False), **{"v%d" % b: hall(b) for b in range(64)}}
-    boil = {s: it.boiler_hall(people=False, state=s) for s in ("arrive", "lit", "last")}
+    halls = {"filter": it.filter_hall(art_game, False), **{"v%d" % b: hall(b) for b in range(64)}}
+    boil = {s: it.boiler_hall(art_game, False, s) for s in ("arrive", "lit", "last")}
     for s, m in boil.items():                                        # cold, whatever the scene: its heat is a palette
         m.two = art_depth.big_boiler("banked" if s == "arrive" else "lit")
     two = {}
@@ -138,9 +139,9 @@ MARK = {"sea": (8, 0, 0), "fresh": (16, 0, 0), None: (24, 0, 0)}
 
 def hall(b):
     """the valve hall, with what every channel and basin holds marked in flat colours: (the room, the marks)"""
-    m, real = valves.room(b, people=False), art_depth.water
+    m, real = valves.room(b, art_game, False), art_depth.water
     art_depth.water = lambda s: Image.new("RGBA", (16, 16), MARK[s] + (255,))
-    k = valves.room(b, people=False)
+    k = valves.room(b, art_game, False)
     art_depth.water = real
     m.marks = k.im
     return m

@@ -1,1 +1,5 @@
 mapscripts SevenIsland_TanobyRuins_LiptooChamber_MapScripts {}
+
+script SevenIsland_TanobyRuins_LiptooChamber_EventScript_Wall {
+    msgbox(format("There's a picture carved in the stone. It's the sea, all the way down, wave under wave.\pSomething huge is lying on the seabed. Its eyes are shut too."), MSGBOX_SIGN)
+}

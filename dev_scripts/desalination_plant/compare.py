@@ -106,7 +106,7 @@ def sheet(path, title, notes, rows, old, cols=2, s=3):
         d.text((12, 40 + 18 * i), n, fill=kit.DIM, font=kit.font(14))
     for c, x, y in put:
         out.paste(c, (x, y))
-    out.save(kit.OUT + "/" + path)
+    kit.keep(out, path)
     print(path, out.size)
 
 
@@ -158,17 +158,13 @@ def main():
     if "--check" in sys.argv:
         return check()
     sheet("33_vanilla_rebuilt.png", "The rebuilt plant's new tiles beside vanilla Emerald's", (MEANS,), NEW, ra.pick(2))
-    sheet("34_vanilla_built.png", "The tiles already on dev beside vanilla Emerald's", ("The third pass is a mockup. Nothing in the game has changed.", MEANS), BUILT, two)
+    sheet("34_vanilla_built.png", "The tiles already on dev beside vanilla Emerald's", ("The game has the third pass of the pipes, rubble, valve basin and grille. The rest stayed as they were.", MEANS), BUILT, two)
     yard, hole = (3 * 16, 20 * 16, 43 * 16, 36 * 16), (3 * 16, 13 * 16, 43 * 16, 36 * 16)
     cut = lambda f, a, b: f(a, False).render().crop(b)
     hall = lambda a: valves.room(0, a=a, people=False).render().crop((0, 0, 37 * 16, 16 * 16))
     kit.sheet("35_built_before_after.png", "The plant on dev: as it is, and redrawn closer to vanilla", [(c + n, i) for c, f in (("The plant, ", lambda a: cut(ex.intact, a, yard)), ("The crater, ", lambda a: cut(ex.ruin, a, hole)),
-              ("The valve hall, ", hall)) for n, i in (("before", f(two)), ("after", f(gen3)))], 2, 2, ("Mockups. Nothing in the game has changed.",))
-    cells = [("%s, %s" % (w, n), on(f(k), CON)) for n, k in (("heap", 0), ("heap", 1), ("loose", 2), ("loose", 3)) for w, f in (("On dev", two.rubble), ("Boulders", gen3.boulders), ("Blocks and brick", gen3.rubble))]
-    kit.sheet("41_rubble.png", "The rubble: on dev, as boulders, and as broken blocks and brick", cells + [("Vanilla: Pacifidlog's boulders", on(ROCKS, CON))], 4, 3, (
-        "The blocks and bricks use the hideout's steel palette, with vanilla's dark outline. The boulders match vanilla too, but look like natural rocks.",))
-    b = it.boiler_hall(gen3, state="last", cast=it.LAST())
-    kit.sheet("42_rubble_places.png", "The new rubble where it lies", [("The crater", ex.ruin(gen3).render().crop(hole)), ("The boiler hall, the last few seconds", b.render())], 2, 2, ("Mockups. Nothing in the game has changed.",))
+              ("The valve hall, ", hall)) for n, i in (("before", f(two)), ("after", f(gen3)))], 2, 2, ("The game has the third pass of the pipes, rubble, valve basins and grille only. The rest stayed as they were.",))
+
 
 if __name__ == "__main__":
     main()

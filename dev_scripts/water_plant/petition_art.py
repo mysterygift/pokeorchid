@@ -64,8 +64,8 @@ def papers():
     return im
 
 
-def board():
-    """a folding board to stand beside it: 16 x 32"""
+def board_one():
+    """a folding board to stand beside it, first pass: one flat leaf"""
     im = new(16, 32)
     for y in range(11, 30):                                            # legs, spread a little
         k = (y - 11) // 9
@@ -78,4 +78,27 @@ def board():
                 dot(im, 5 + i, 12 + j, BLUE if not (i == 1 and j in (3, 4)) else SKY)
     for j, w in ((21, 8), (23, 6)):
         box(im, 4, j, 3 + w, j, OLIVE)
+    return im
+
+
+def board():
+    """the same from above: two leaves that lean together. The far one shows past the top and down the right, with the gap between them in shade"""
+    im = new(16, 32)
+    for x, y0, y1, c in ((14, 20, 28, DARK), (4, 27, 30, OLIVE), (11, 27, 30, OLIVE), (5, 28, 30, DARK), (12, 28, 30, DARK)):      # feet: the far leaf's, then ours
+        box(im, x, y0, x, y1, c)
+    for y in range(8, 25):                                             # the far leaf, leaning away
+        k = (y - 8) // 6
+        box(im, 13, y, 13 + min(k, 1), y, BLUE if k else SKY)
+    box(im, 12, 11, 12, 26, NAVY)                                      # the gap
+    box(im, 2, 7, 12, 7, WHITE), box(im, 1, 8, 12, 9, SKY), box(im, 13, 8, 13, 9, BLUE)                                           # both top edges
+    for y in range(10, 27):                                            # our leaf comes forward as it comes down
+        x = 1
+        box(im, x, y, 11, y, WHITE), dot(im, x, y, SKY)
+    box(im, 1, 10, 11, 10, WHITE), box(im, 1, 26, 11, 26, SKY), box(im, 1, 27, 11, 27, NAVY), box(im, 4, 28, 4, 30, OLIVE), box(im, 11, 28, 11, 30, OLIVE)
+    for j, r in enumerate(("..##..", "..##..", ".####.", "######", "######", "######", ".####.")):
+        for i, c in enumerate(r):
+            if c == "#":
+                dot(im, 3 + i, 12 + j, BLUE if not (i == 1 and j in (3, 4)) else SKY)
+    for j, w in ((21, 7), (23, 5)):
+        box(im, 3, j, 2 + w, j, OLIVE)
     return im

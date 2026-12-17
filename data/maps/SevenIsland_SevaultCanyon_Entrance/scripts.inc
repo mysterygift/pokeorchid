@@ -40,12 +40,26 @@ SevenIsland_SevaultCanyon_Entrance_EventScript_Madeline::
 
 SevenIsland_SevaultCanyon_Entrance_EventScript_Mason::
 # 63 "data/maps/SevenIsland_SevaultCanyon_Entrance/scripts.pory"
+	goto_if_set FLAG_SEVII_LEAGUE_SIGNED, SevenIsland_SevaultCanyon_Entrance_EventScript_Mason_3
+SevenIsland_SevaultCanyon_Entrance_EventScript_Mason_2:
+# 66 "data/maps/SevenIsland_SevaultCanyon_Entrance/scripts.pory"
 	msgbox SevenIsland_SevaultCanyon_Entrance_EventScript_Eve_Text_0, MSGBOX_NPC
 	return
 
+SevenIsland_SevaultCanyon_Entrance_EventScript_Mason_1:
+# 64 "data/maps/SevenIsland_SevaultCanyon_Entrance/scripts.pory"
+	msgbox SevenIsland_SevaultCanyon_Entrance_EventScript_Mason_Text_0, MSGBOX_NPC
+	return
+
+SevenIsland_SevaultCanyon_Entrance_EventScript_Mason_3:
+# 63 "data/maps/SevenIsland_SevaultCanyon_Entrance/scripts.pory"
+	compare VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN
+	goto_if_lt SevenIsland_SevaultCanyon_Entrance_EventScript_Mason_1
+	goto SevenIsland_SevaultCanyon_Entrance_EventScript_Mason_2
+
 
 SevenIsland_SevaultCanyon_Entrance_EventScript_RouteSign::
-# 67 "data/maps/SevenIsland_SevaultCanyon_Entrance/scripts.pory"
+# 71 "data/maps/SevenIsland_SevaultCanyon_Entrance/scripts.pory"
 	msgbox SevenIsland_SevaultCanyon_Entrance_EventScript_RouteSign_Text_0, MSGBOX_SIGN
 	return
 
@@ -60,8 +74,15 @@ SevenIsland_SevaultCanyon_Entrance_EventScript_Jon_Text_0:
 	.string "The Sevii Islands are so peaceful. I\n"
 	.string "could stay here forever.$"
 
+SevenIsland_SevaultCanyon_Entrance_EventScript_Mason_Text_0:
+# 64 "data/maps/SevenIsland_SevaultCanyon_Entrance/scripts.pory"
+	.string "If it's Crag you're after, go into the\n"
+	.string "canyon on the right and up the first\l"
+	.string "steps. You can't miss it. It's the only\l"
+	.string "cliff with somebody in front of it.$"
+
 SevenIsland_SevaultCanyon_Entrance_EventScript_RouteSign_Text_0:
-# 67 "data/maps/SevenIsland_SevaultCanyon_Entrance/scripts.pory"
+# 71 "data/maps/SevenIsland_SevaultCanyon_Entrance/scripts.pory"
 	.string "SEVAULT CANYON ENTRANCE\n"
 	.string "Tanoby Ruins lie beyond the canyon.$"
 

@@ -533,24 +533,24 @@
 #define TRAINER_ELIO                        508  // Sevii: Two Island Gym (was TRAINER_MARLEY)
 #define TRAINER_MARLA                       509  // Sevii: Two Island Gym (was TRAINER_REYNA)
 #define TRAINER_ISOLDE                      510  // Sevii: Two Island Gym (was TRAINER_HUDSON)
-#define TRAINER_CONOR                       511  // FREE (Sevii)
+#define TRAINER_LEADER_JANINE               511  // Sevii: Three Island Gym (was TRAINER_CONOR)
 #define TRAINER_EDWIN_1                     512
-#define TRAINER_HECTOR                      513  // FREE (Sevii)
-#define TRAINER_TABITHA_MOSSDEEP            514  // FREE (Sevii) (its party has "Multi Party: Half": drop that line)
+#define TRAINER_TILDA                       513  // Sevii: Three Island Gym (was TRAINER_HECTOR)
+#define TRAINER_BARNEY                      514  // Sevii: Three Island Gym (was TRAINER_TABITHA_MOSSDEEP) (its party has "Multi Party: Half": drop that line)
 #define TRAINER_EDWIN_2                     515
 #define TRAINER_EDWIN_3                     516
 #define TRAINER_EDWIN_4                     517
 #define TRAINER_EDWIN_5                     518
-#define TRAINER_WALLY_VR_1                  519  // FREE (Sevii)
-#define TRAINER_BRENDAN_ROUTE_103_MUDKIP    520  // FREE (Sevii)
-#define TRAINER_BRENDAN_ROUTE_110_MUDKIP    521  // FREE (Sevii)
-#define TRAINER_BRENDAN_ROUTE_119_MUDKIP    522  // FREE (Sevii)
-#define TRAINER_BRENDAN_ROUTE_103_TREECKO   523  // FREE (Sevii)
-#define TRAINER_BRENDAN_ROUTE_110_TREECKO   524  // FREE (Sevii)
-#define TRAINER_BRENDAN_ROUTE_119_TREECKO   525  // FREE (Sevii)
-#define TRAINER_BRENDAN_ROUTE_103_TORCHIC   526  // FREE (Sevii)
-#define TRAINER_BRENDAN_ROUTE_110_TORCHIC   527  // FREE (Sevii)
-#define TRAINER_BRENDAN_ROUTE_119_TORCHIC   528  // FREE (Sevii)
+#define TRAINER_SHONA                       519  // Sevii: Three Island Gym (was TRAINER_WALLY_VR_1)
+#define TRAINER_JIRO                        520  // Sevii: Three Island Gym (was TRAINER_BRENDAN_ROUTE_103_MUDKIP)
+#define TRAINER_DINO                        521  // Sevii: the road on Three Island (was TRAINER_BRENDAN_ROUTE_110_MUDKIP)
+#define TRAINER_DENZ                        522  // Sevii: the road on Three Island (was TRAINER_BRENDAN_ROUTE_119_MUDKIP)
+#define TRAINER_LEADER_LORELEI              523  // Sevii: Four Island Gym (was TRAINER_BRENDAN_ROUTE_103_TREECKO)
+#define TRAINER_SIGNE                       524  // Sevii: Four Island Gym (was TRAINER_BRENDAN_ROUTE_110_TREECKO)
+#define TRAINER_BRAM                        525  // Sevii: Four Island Gym (was TRAINER_BRENDAN_ROUTE_119_TREECKO)
+#define TRAINER_MAREN                       526  // Sevii: Four Island Gym (was TRAINER_BRENDAN_ROUTE_103_TORCHIC)
+#define TRAINER_STIG                        527  // Sevii: Icefall Cave (was TRAINER_BRENDAN_ROUTE_110_TORCHIC)
+#define TRAINER_BARLOW                      528  // Sevii: Icefall Cave (was TRAINER_BRENDAN_ROUTE_119_TORCHIC)
 #define TRAINER_MAY_ROUTE_103_MUDKIP        529  // FREE (Sevii)
 #define TRAINER_MAY_ROUTE_110_MUDKIP        530  // FREE (Sevii)
 #define TRAINER_MAY_ROUTE_119_MUDKIP        531  // FREE (Sevii)
@@ -678,16 +678,16 @@
 #define TRAINER_RILEY                       653  // FREE (Sevii)
 #define TRAINER_FLINT                       654
 #define TRAINER_ASHLEY                      655
-#define TRAINER_WALLY_MAUVILLE              656  // FREE (Sevii)
+#define TRAINER_WHITLOCK                    656  // Sevii: Sevault Canyon (was TRAINER_WALLY_MAUVILLE)
 #define TRAINER_WALLY_VR_2                  657
 #define TRAINER_WALLY_VR_3                  658
 #define TRAINER_WALLY_VR_4                  659
 #define TRAINER_WALLY_VR_5                  660
-#define TRAINER_BRENDAN_LILYCOVE_MUDKIP     661  // FREE (Sevii)
-#define TRAINER_BRENDAN_LILYCOVE_TREECKO    662  // FREE (Sevii)
-#define TRAINER_BRENDAN_LILYCOVE_TORCHIC    663  // FREE (Sevii)
-#define TRAINER_MAY_LILYCOVE_MUDKIP         664  // FREE (Sevii)
-#define TRAINER_MAY_LILYCOVE_TREECKO        665  // FREE (Sevii)
+#define TRAINER_BASTIAN                     661  // Sevii: Sevault Canyon (was TRAINER_BRENDAN_LILYCOVE_MUDKIP)
+#define TRAINER_DIGBY                       662  // Sevii: Seven Island Gym (was TRAINER_BRENDAN_LILYCOVE_TREECKO)
+#define TRAINER_OSSIAN                      663  // Sevii: Seven Island Gym (was TRAINER_BRENDAN_LILYCOVE_TORCHIC)
+#define TRAINER_BRANNOC                     664  // Sevii: Seven Island Gym (was TRAINER_MAY_LILYCOVE_MUDKIP)
+#define TRAINER_LEADER_CRAG                 665  // Sevii: Seven Island Gym (was TRAINER_MAY_LILYCOVE_TREECKO)
 #define TRAINER_PAK_STORY_DESMOND           666  // Orchid: Tycoon Pak, part one. Juran City (was TRAINER_MAY_LILYCOVE_TORCHIC)
 #define TRAINER_PAK_STORY_PRISCILLA         667  // Orchid: Tycoon Pak, part one. Tosa Port (was TRAINER_JONAH)
 #define TRAINER_PAK_STORY_LIM               668  // Orchid: Tycoon Pak, part one. Changu City (was TRAINER_HENRY)

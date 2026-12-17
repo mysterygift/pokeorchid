@@ -1,1 +1,52 @@
-mapscripts FourIsland_IcefallCave_1F_MapScripts {}
+mapscripts FourIsland_IcefallCave_1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_SEVII_LEAGUE_SIGNED) || var(VAR_SEVII_FOUR) >= SEVII_FOUR_CAVE_CLEAR) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+// Four Island's quest (S3): Lee's ice cutters, in front of the way through to Lorelei
+script FourIsland_IcefallCave_1F_EventScript_Cutters {
+    lockall
+    applymovement(LOCALID_ICEFALL_BARLOW, Common_Movement_FacePlayer)
+    applymovement(LOCALID_ICEFALL_STIG, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("Mind yourself, friend. This is a place of work. We're cutting ice for the hotels.\pIt's the best ice there is. Forty thousand years old, and it goes in a glass of orange juice."))
+    msgbox(format("Tell them about the water, Barlow."))
+    msgbox(format("Nobody asked you about the water, Stig.\pAll right, so it's coming up through the holes. It does that. We cut faster, that's all. Grand Table pays by the block.\pThat Gym Leader's through there, and she's been very rude about it. Nobody's to go in until we've finished the order."))
+    msgbox(format("Unless you want to argue? We don't mind an argument. It warms you up."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_STIG, FourIsland_IcefallCave_1F_Text_StigDefeat)
+    msgbox(format("My turn, then. I brought Magmortar along to dry my socks, but it does this as well!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_BARLOW, FourIsland_IcefallCave_1F_Text_BarlowDefeat)
+    playse(SE_M_ROCK_THROW)
+    setvar(VAR_0x8004, 0)
+    setvar(VAR_0x8005, 2)
+    setvar(VAR_0x8006, 8)
+    setvar(VAR_0x8007, 4)
+    special(ShakeCamera)
+    waitstate
+    msgbox(format("Barlow… that wasn't us. That was the floor."))
+    msgbox(format("Right. Leave the saws. Leave the ice. Leave everything!\pShe's still in there, you know. She wouldn't come out without some Lapras or other. You're the strong one, so you can go and tell her!"))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_ICEFALL_BARLOW)
+    removeobject(LOCALID_ICEFALL_STIG)
+    setflag(FLAG_TEMP_11)
+    setvar(VAR_SEVII_FOUR, SEVII_FOUR_CAVE_CLEAR)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+text FourIsland_IcefallCave_1F_Text_StigDefeat {
+    format("Slipped up there.")
+}
+
+text FourIsland_IcefallCave_1F_Text_BarlowDefeat {
+    format("Put on ice. Typical.")
+}

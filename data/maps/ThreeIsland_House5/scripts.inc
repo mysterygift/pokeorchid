@@ -10,5 +10,6 @@ ThreeIsland_House5_EventScript_LittleGirl::
 
 ThreeIsland_House5_EventScript_LittleGirl_Text_0:
 # 4 "data/maps/ThreeIsland_House5/scripts.pory"
-	.string "I found a pretty shell on the beach\n"
-	.string "today!$"
+	.string "Janine came to our school to teach us\n"
+	.string "how to hide. We're still looking for\l"
+	.string "Tomas.$"

@@ -11,4 +11,4 @@ FourIsland_PokemonDayCare_EventScript_DaycareWoman::
 FourIsland_PokemonDayCare_EventScript_DaycareWoman_Text_0:
 # 4 "data/maps/FourIsland_PokemonDayCare/scripts.pory"
 	.string "My husband is outside. We take good\n"
-	.string "care of the POKéMON left with us.$"
+	.string "care of the Pokémon left with us.$"

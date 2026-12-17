@@ -426,12 +426,16 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Carmine;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lostelle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Janine;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GrandTableCounter;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Crag;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PurpleMochi;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tractor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wagon;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WagonEmpty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Digger;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Forklift;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PetitionTable;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PetitionBoard;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PetitionClerk;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PrivateJet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchoolKidF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HolonSphere;
@@ -893,12 +897,16 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LOSTELLE] = &gObjectEventGraphicsInfo_Lostelle,
     [OBJ_EVENT_GFX_JANINE] = &gObjectEventGraphicsInfo_Janine,
     [OBJ_EVENT_GFX_GRAND_TABLE_COUNTER] = &gObjectEventGraphicsInfo_GrandTableCounter,
+    [OBJ_EVENT_GFX_CRAG] = &gObjectEventGraphicsInfo_Crag,
     [OBJ_EVENT_GFX_PURPLE_MOCHI] = &gObjectEventGraphicsInfo_PurpleMochi,
     [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,
     [OBJ_EVENT_GFX_WAGON] = &gObjectEventGraphicsInfo_Wagon,
     [OBJ_EVENT_GFX_WAGON_EMPTY] = &gObjectEventGraphicsInfo_WagonEmpty,
     [OBJ_EVENT_GFX_DIGGER] = &gObjectEventGraphicsInfo_Digger,
     [OBJ_EVENT_GFX_FORKLIFT] = &gObjectEventGraphicsInfo_Forklift,
+    [OBJ_EVENT_GFX_PETITION_TABLE] = &gObjectEventGraphicsInfo_PetitionTable,
+    [OBJ_EVENT_GFX_PETITION_BOARD] = &gObjectEventGraphicsInfo_PetitionBoard,
+    [OBJ_EVENT_GFX_PETITION_CLERK] = &gObjectEventGraphicsInfo_PetitionClerk,
     [OBJ_EVENT_GFX_PRIVATE_JET] = &gObjectEventGraphicsInfo_PrivateJet,
     [OBJ_EVENT_GFX_SCHOOL_KID_F] = &gObjectEventGraphicsInfo_SchoolKidF,
     [OBJ_EVENT_GFX_HOLON_SPHERE] = &gObjectEventGraphicsInfo_HolonSphere,

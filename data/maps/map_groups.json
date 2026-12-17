@@ -25,8 +25,8 @@
     "gMapGroup_PinestampFarm",
     "gMapGroup_BattleResort",
     "gMapGroup_DesalinationPlant",
-    "gMapGroup_SeviiLeague",
-    "gMapGroup_PowerPlant"
+    "gMapGroup_PowerPlant",
+    "gMapGroup_SeviiLeague"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -700,15 +700,19 @@
     "DesalinationPlant_ValveHall",
     "DesalinationPlant_BoilerHall"
   ],
-  "gMapGroup_SeviiLeague": [
-    "OneIsland_Gym",
-    "TwoIsland_Gym"
-  ],
   "gMapGroup_PowerPlant": [
     "PowerPlant_SwitchingStation",
     "PowerPlant_StationCellar",
     "PowerPlant_Hall_1F",
     "PowerPlant_Hall_2F",
     "PowerPlant_Basement"
+  ],
+  "gMapGroup_SeviiLeague": [
+    "OneIsland_Gym",
+    "TwoIsland_Gym",
+    "ThreeIsland_Gym",
+    "FourIsland_Gym",
+    "SevenIsland_Gym_1F",
+    "SevenIsland_Gym_B1F"
   ]
 }
