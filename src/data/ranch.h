@@ -147,6 +147,7 @@ static const struct { u8 x, y; } sHandSpots[RANCH_JOB_COUNT][RANCH_HAND_COUNT] =
     [RANCH_JOB_FIELD] = {{38, 17}, {40, 14}, {32, 13}},
     [RANCH_JOB_STOCK] = {{33, 20}, {36, 20}, {28, 21}},
     [RANCH_JOB_STALL] = {{31, 11}, {28, 11}, {30, 13}},
+    [RANCH_JOB_DRIVER] = {{25, 13}, {25, 17}, {23, 14}}, // by the road
 };
 
 struct RanchPlace { u8 x0, y0, x1, y1; u8 building, built; };

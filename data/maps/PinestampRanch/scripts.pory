@@ -90,6 +90,7 @@ script PinestampRanch_EventScript_Deng {
         waitfanfare
         waitmessage
     }
+    call(RanchTown_EventScript_TellLevel)
     callnative(Ranch_GetQuest)
     if (var(VAR_RESULT) == RANCH_QUEST_TO_DO) {
         call(PinestampRanch_EventScript_Hint)
@@ -107,6 +108,9 @@ script PinestampRanch_EventScript_Deng {
     callnative(Ranch_GetQuest)
     if (var(VAR_0x8004) >= RANCH_QUEST_HANDS) {
         dynmultipush("Hired hands", 7)
+    }
+    if (var(VAR_0x8004) >= RANCH_QUEST_COUNT) {
+        dynmultipush("The town", 10)
     }
     setvar(VAR_0x8004, RANCH_BUILDING_HATCHERY)
     callnative(Ranch_CheckBuilding)
@@ -161,6 +165,8 @@ script PinestampRanch_EventScript_Deng {
         case 9:
             setvar(VAR_0x8009, RANCH_BUILDING_PADDOCK2)
             call(PinestampRanch_EventScript_Build)
+        case 10:
+            call(RanchTown_EventScript_OpenPage)
         default:
             msgbox(format("Right, then. Back to work!"))
     }
@@ -307,6 +313,7 @@ script(local) PinestampRanch_EventScript_Lessons {
                     waitmessage
                 }
                 msgbox(format("One thing, though. A place this size costs a bit to keep up. Paint, nails, the odd hinge. It's ¥500 each market day, out of the account."))
+                msgbox(format("And it isn't only us it's paid for. Every time you sell something in Pinestamp, or pay somebody who lives there, the town does a bit better.\pAsk me about the town, when you've a minute. There are one or two things people have been hoping for."))
         }
         call(PinestampRanch_EventScript_NextLesson)
         callnative(Ranch_GetQuest)
@@ -444,6 +451,10 @@ script(local) PinestampRanch_EventScript_HowItWorks {
     if (var(VAR_0x8004) >= RANCH_QUEST_HANDS) {
         msgbox(format("If you hire somebody, you choose what they do. Field hands pick, water and sow the same again. Stock hands see to the animals. Stall keepers sell for you on market days.\pThey're not quite as good at it as you are, but they don't go wandering off round Tosa."))
         msgbox(format("They're paid every market day, out of the account. If there isn't enough, they stay at home until there is. Nobody here works for nothing, but nobody walks out, either."))
+        msgbox(format("If there's a Ponyta or a Mudbray here that's old enough, you could have a driver, too. Changu Airport's cargo hall pays a quarter more than the market does. It doesn't do much for Pinestamp, though."))
+    }
+    if (var(VAR_0x8004) >= RANCH_QUEST_COUNT) {
+        msgbox(format("The town grows when you sell to it, hire from it, or help with something on its list. It never shrinks, so take your time.\pAnd if you sign a contract, put that much by. I'll hand it over when the market shuts, before anybody else can sell it."))
     }
     return
 }
@@ -821,6 +832,13 @@ script PinestampRanch_EventScript_DengRings {
                 pokenavcall(PinestampRanch_Text_HandsUnpaid)
             } else {
                 pokenavcall(PinestampRanch_Text_LoanShort)
+            }
+        case RANCH_NEWS_TOWN:
+            switch (var(VAR_0x8005)) {
+                case 2: pokenavcall(RanchTown_Text_Level2)
+                case 3: pokenavcall(RanchTown_Text_Level3)
+                case 4: pokenavcall(RanchTown_Text_Level4)
+                default: pokenavcall(RanchTown_Text_Level5)
             }
         default: pokenavcall(PinestampRanch_Text_StoreFull)
     }

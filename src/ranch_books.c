@@ -1,7 +1,7 @@
-// The ranch's books, and who's been hired to help: opened from the shelf in the cottage, with Deng or at the bunkhouse.
+// The ranch's books, who's been hired to help, and how the town's doing: opened from the shelf in the cottage, with Deng or at the bunkhouse.
 // Drawn first in dev_scripts/pinestamp_allotments/mock_phase10.py, in the style of the herd's screens (src/ranch_screens.c) and with their
-// pictures. This is only what's on the screen. Every rule is in src/ranch_hands.c. Hiring somebody or letting them go costs something, so
-// that's left to the script, which asks first.
+// pictures. This is only what's on the screen. Every rule is in src/ranch_hands.c and src/ranch_town.c. Hiring somebody, signing a contract
+// or paying for a project is left to the script, which asks first.
 //
 // Layers: BG3 grid, BG2 the header band and the tray, BG0 windows for everything that changes. The people are sprites.
 #include "global.h"
@@ -22,6 +22,7 @@
 #include "phone_ui.h"
 #include "ranch.h"
 #include "ranch_hands.h"
+#include "ranch_town.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
@@ -55,8 +56,9 @@ static const u8 sRanchGlyphs_Gfx[] = INCGFX_U8("graphics/pinestamp_farm/ranch_gl
 #define STEP_BIG        10000 // up and down
 
 enum { WIN_TITLE, WIN_BODY, WIN_TRAY };
-enum { MODE_BOOKS, MODE_MOVE, MODE_LIST, MODE_HAND, MODE_MESSAGE };
+enum { MODE_BOOKS, MODE_MOVE, MODE_LIST, MODE_HAND, MODE_TOWN, MODE_MESSAGE };
 enum { LINE_JOB, LINE_PAY, LINE_TICKS, LINE_LET_GO = LINE_TICKS + RANCH_TICK_COUNT, LINE_COUNT }; // on a hand's page
+#define TOWN_ROWS (RANCH_CONTRACT_COUNT + RANCH_PROJECT_COUNT)
 
 struct BooksScreens
 {
@@ -129,6 +131,7 @@ static const u8 *const sJobLines[RANCH_JOB_COUNT] =
     [RANCH_JOB_FIELD] = COMPOUND_STRING("Picks, waters and sows the same again\nif there's seed. Keeps one in ten."),
     [RANCH_JOB_STOCK] = COMPOUND_STRING("Looks after the herd, every day."),
     [RANCH_JOB_STALL] = COMPOUND_STRING("Sells on market days, for nine tenths\nof what you'd get. Stops at a fair price."),
+    [RANCH_JOB_DRIVER] = COMPOUND_STRING("Takes a load to the cargo hall on market\ndays. It pays a quarter more than here."),
 };
 
 // A hand's tick boxes, and what the tray says about them
@@ -149,6 +152,13 @@ static const struct { const u8 *name, *line; } sTicks[RANCH_JOB_COUNT][RANCH_TIC
         [RANCH_STALL_CROPS]    = {COMPOUND_STRING("Crops"),       COMPOUND_STRING("What you've picked, as it is. Never\nwhat there's too much of that day.")},
         [RANCH_STALL_MADE]     = {COMPOUND_STRING("Made goods"),  COMPOUND_STRING("Whatever you've made at a work table\nor in a kitchen.")},
         [RANCH_STALL_PRODUCE]  = {COMPOUND_STRING("Ranch goods"), COMPOUND_STRING("Wool, milk and eggs. Never the feed!")},
+        [RANCH_STALL_KEEP_TEN] = {COMPOUND_STRING("Keep ten"),    COMPOUND_STRING("Ten of everything stay in the store,\nfor cooking and for orders.")},
+    },
+    [RANCH_JOB_DRIVER] =
+    {
+        [RANCH_STALL_CROPS]    = {COMPOUND_STRING("Crops"),       COMPOUND_STRING("What you've picked, as it is. Not the\nstraw, though.")},
+        [RANCH_STALL_MADE]     = {COMPOUND_STRING("Made goods"),  COMPOUND_STRING("Whatever you've made at a work table\nor in a kitchen.")},
+        [RANCH_STALL_PRODUCE]  = {COMPOUND_STRING("Ranch goods"), COMPOUND_STRING("Wool, milk and eggs, packed in straw.")},
         [RANCH_STALL_KEEP_TEN] = {COMPOUND_STRING("Keep ten"),    COMPOUND_STRING("Ten of everything stay in the store,\nfor cooking and for orders.")},
     },
 };
@@ -208,6 +218,16 @@ void Ranch_OpenHandsScreen(void)
         sBooks->mode = MODE_HAND;
         sBooks->hand = RanchHands_Find(who);
     }
+}
+
+// VAR_0x8004 = the row to start at
+void Ranch_OpenTownScreen(void)
+{
+    u32 row = gSpecialVar_0x8004;
+
+    RanchTown_HeardLevel();
+    if (Open(MODE_TOWN) && row < TOWN_ROWS)
+        sBooks->cursor = row;
 }
 
 static void VBlankCB_Books(void)
@@ -632,6 +652,11 @@ static void DrawHandTray(void)
     case LINE_JOB:
         title = RanchHands_GetJobName(hand->job);
         text = sJobLines[hand->job];
+        if (hand->job == RANCH_JOB_DRIVER && !RanchHands_CanDrive())
+        {
+            title = COMPOUND_STRING("Nobody to pull the cart");
+            text = COMPOUND_STRING("It takes a Ponyta or a Mudbray, living\nat the ranch and old enough to work.");
+        }
         if (hand->away)
         {
             title = COMPOUND_STRING("Unpaid");
@@ -698,6 +723,124 @@ static void DrawHand(void)
     DrawHandTray();
 }
 
+// ---------------------------------------------------------------- the town
+// Its level, the two contracts and the three projects
+
+static u32 GetProject(u32 row)
+{
+    return RANCH_PROJECT_FIRST + row - RANCH_CONTRACT_COUNT;
+}
+
+// The contract on a row, or what's on offer there. Returns FALSE if there's neither
+static bool32 GetContract(u32 row, struct RanchContract *contract)
+{
+    *contract = RANCH->contracts[row];
+    return contract->buyer != 0 || RanchTown_GetOffer(row, contract);
+}
+
+// "12 carrots"
+static u8 *AddGoods(u8 *dest, const struct RanchContract *contract)
+{
+    dest = ConvertIntToDecimalStringN(dest, contract->count, STR_CONV_MODE_LEFT_ALIGN, 2);
+    *dest++ = CHAR_SPACE;
+    return StringCopy(dest, Allotment_GetGoodName(contract->good));
+}
+
+static void DrawTownRow(u32 row)
+{
+    struct RanchContract contract;
+    bool32 selected = sBooks->cursor == row;
+    s32 y = 42 + 14 * row;
+    u8 text[48];
+
+    if (selected)
+        PhoneUI_RoundBox(WIN_BODY, 9, y - 16, 222, 14, 3, KIT_SELECT, KIT_INK, KIT_SELECT_LIGHT, KIT_SELECT_DARK, FALSE);
+    if (row >= RANCH_CONTRACT_COUNT)
+    {
+        Text(14, y, sInk[selected], RanchTown_GetProjectName(GetProject(row)));
+        if (Ranch_HasBuilding(GetProject(row)))
+        {
+            TextRight(226, y, sGreen[selected], COMPOUND_STRING("Done"));
+            return;
+        }
+        AddYen(text, RanchTown_GetProjectPrice(GetProject(row)));
+        TextRight(226, y, sSoft[selected], text);
+        return;
+    }
+    if (!GetContract(row, &contract))
+    {
+        Text(14, y, sSoft[selected], COMPOUND_STRING("Nobody's asking"));
+        return;
+    }
+    AddGoods(text, &contract);
+    Text(14, y, sInk[selected], text);
+    if (RANCH->contracts[row].buyer != 0)
+        TextRight(226, y, sGreen[selected], COMPOUND_STRING("Signed"));
+    else
+        TextRight(226, y, sSoft[selected], COMPOUND_STRING("On offer"));
+}
+
+static void DrawTownTray(void)
+{
+    static const u8 *const sProjectLines[RANCH_PROJECT_COUNT][2] = // before and after
+    {
+        {COMPOUND_STRING("Lanterns all round the green. The\nmarket could stay open until midnight."), COMPOUND_STRING("The market's open until midnight.")},
+        {COMPOUND_STRING("They'd give you some of what they grow,\nevery day you go by."), COMPOUND_STRING("Go by for some of what they've grown.\nThere's more every day.")},
+        {COMPOUND_STRING("Somewhere to leave a Pokémon for a\nwhile. My niece would run it."), COMPOUND_STRING("My niece is up by the north road, if you\nwant to leave somebody with her.")},
+    };
+    struct RanchContract contract;
+    u32 row = sBooks->cursor, project = GetProject(row), have;
+    u8 title[48], *end;
+
+    if (row >= RANCH_CONTRACT_COUNT)
+    {
+        bool32 done = Ranch_HasBuilding(project);
+
+        DrawTray(RanchTown_GetProjectName(project), sProjectLines[row - RANCH_CONTRACT_COUNT][done], done ? NULL : COMPOUND_STRING("Pay for it"), COMPOUND_STRING("Close"));
+        return;
+    }
+    if (!GetContract(row, &contract))
+    {
+        DrawTray(COMPOUND_STRING("Contracts"), COMPOUND_STRING("Grow something, and somebody will want\nit every market."), NULL, COMPOUND_STRING("Close"));
+        return;
+    }
+    end = StringCopy(title, COMPOUND_STRING("For "));
+    StringCopy(end, RanchTown_GetContractBuyer(&contract));
+    end = AddYen(gStringVar4, RanchTown_GetContractPays(&contract));
+    if (RANCH->contracts[row].buyer == 0)
+    {
+        end = StringCopy(end, COMPOUND_STRING(" each market, for the next "));
+        end = ConvertIntToDecimalStringN(end, contract.marketsLeft, STR_CONV_MODE_LEFT_ALIGN, 1);
+        StringCopy(end, COMPOUND_STRING(".\nIt comes out of the farm's store."));
+        DrawTray(title, gStringVar4, COMPOUND_STRING("Sign"), COMPOUND_STRING("Close"));
+        return;
+    }
+    end = StringCopy(end, COMPOUND_STRING(" each market. Markets left: "));
+    end = ConvertIntToDecimalStringN(end, contract.marketsLeft, STR_CONV_MODE_LEFT_ALIGN, 1);
+    end = StringCopy(end, COMPOUND_STRING("\nIn the farm's store: "));
+    have = gSaveBlock3Ptr->allotment.goods[contract.good];
+    ConvertIntToDecimalStringN(end, have, STR_CONV_MODE_LEFT_ALIGN, 2);
+    DrawTray(title, gStringVar4, NULL, COMPOUND_STRING("Close"));
+}
+
+static void DrawTown(void)
+{
+    u32 i, level = RanchTown_GetLevel(), progress = RanchTown_GetProgress();
+
+    DrawHeader(COMPOUND_STRING("PINESTAMP"));
+    FillWindowPixelBuffer(WIN_BODY, PIXEL_FILL(0));
+    Panel(6, 18, 228, 20, 4, FALSE);
+    Text(13, 20, sInk[0], RanchTown_GetLevelName(level));
+    Stars(104, 24, level);
+    PhoneUI_RoundBox(WIN_BODY, 160, 24 - 16, 68, 8, 2, KIT_PANEL_DARK, KIT_INK, KIT_PANEL_SHADE, KIT_PANEL_DARK, TRUE);
+    if (progress * 66 / 100 > 2)
+        PhoneUI_RoundBox(WIN_BODY, 160, 24 - 16, progress * 66 / 100 + 2, 8, 2, KIT_ACCENT, KIT_INK, KIT_ACCENT_LIGHT, KIT_ACCENT_DARK, TRUE);
+    Panel(6, 39, 228, 73, 4, FALSE);
+    for (i = 0; i < TOWN_ROWS; i++)
+        DrawTownRow(i);
+    DrawTownTray();
+}
+
 static void Redraw(void)
 {
     HidePeople();
@@ -712,6 +855,9 @@ static void Redraw(void)
         break;
     case MODE_HAND:
         DrawHand();
+        break;
+    case MODE_TOWN:
+        DrawTown();
         break;
     }
     CopyWindowToVram(WIN_BODY, COPYWIN_GFX);
@@ -905,6 +1051,46 @@ static void HandleHand(void)
         ChangeLine(1);
 }
 
+static void ChooseTownRow(void)
+{
+    struct RanchContract offer;
+    u32 row = sBooks->cursor;
+    bool32 contract = row < RANCH_CONTRACT_COUNT;
+
+    if (contract ? !RanchTown_GetOffer(row, &offer) : Ranch_HasBuilding(GetProject(row)))
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+    PlaySE(SE_SELECT);
+    if (contract)
+        Leave(RANCH_SCREEN_CONTRACT, row);
+    else
+        Leave(RANCH_SCREEN_PROJECT, GetProject(row));
+}
+
+static void HandleTown(void)
+{
+    u32 cursor = sBooks->cursor;
+
+    if (JOY_NEW(A_BUTTON))
+        ChooseTownRow();
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        Leave(RANCH_SCREEN_CLOSED, 0);
+    }
+    else if (JOY_REPEAT(DPAD_UP) && cursor != 0)
+        cursor--;
+    else if (JOY_REPEAT(DPAD_DOWN) && cursor != TOWN_ROWS - 1)
+        cursor++;
+    if (cursor == sBooks->cursor)
+        return;
+    PlaySE(SE_SELECT);
+    sBooks->cursor = cursor;
+    Redraw();
+}
+
 static void FieldCB_BackFromBooks(void)
 {
     Ranch_ShowAnimals();
@@ -947,6 +1133,9 @@ static void Task_Books(u8 taskId)
         break;
     case MODE_HAND:
         HandleHand();
+        break;
+    case MODE_TOWN:
+        HandleTown();
         break;
     case MODE_MESSAGE:
         if (!JOY_NEW(A_BUTTON | B_BUTTON))

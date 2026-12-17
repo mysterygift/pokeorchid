@@ -13,6 +13,8 @@ static const u8 sStarWork[RANCH_STARS_MAX + 1] = {0, 50, 60, 70, 85, 100};
 #define ALL_PLOTS          ALLOTMENT_PLOT_COUNT // in a night
 #define ALL_ANIMALS        RANCH_HERD_COUNT     // in a day
 #define ALL_SALES          120                  // goods at a market
+#define ALL_CARGO          40                   // and on a cart to the airport, at a quarter more
+#define WAGES_WORTH        200                  // percent of a wage that counts for the town, if it's a local's
 
 // Every market day. points = what it adds to their skill
 static const struct { u16 pay; u8 points; } sWages[RANCH_WAGE_COUNT] =
@@ -48,4 +50,5 @@ static const u8 sDefaultTicks[RANCH_JOB_COUNT] =
     [RANCH_JOB_FIELD] = 1 << 0,
     [RANCH_JOB_STOCK] = 1 << RANCH_STOCK_FEED | 1 << RANCH_STOCK_BRUSH | 1 << RANCH_STOCK_COLLECT,
     [RANCH_JOB_STALL] = 1 << RANCH_STALL_MADE | 1 << RANCH_STALL_PRODUCE | 1 << RANCH_STALL_KEEP_TEN,
+    [RANCH_JOB_DRIVER] = 1 << RANCH_STALL_CROPS | 1 << RANCH_STALL_MADE | 1 << RANCH_STALL_PRODUCE | 1 << RANCH_STALL_KEEP_TEN,
 };

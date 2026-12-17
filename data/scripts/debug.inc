@@ -345,6 +345,22 @@ Debug_EventScript_RanchMarket::
 	release
 	end
 
+@ Pinestamp at its next level, and round again after Harvest Town. Deng hasn't said so yet. Leave town and come back to see it
+Debug_EventScript_TownLevel::
+	callnative RanchTown_DebugLevelUp
+	msgbox Debug_Text_TownLevel, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_TownLevel:
+	.string "Pinestamp: level {STR_VAR_1}, “{STR_VAR_2}”.$"
+
+@ The street lamps, the school's garden and the public day care
+Debug_EventScript_TownProjects::
+	callnative RanchTown_DebugProjects
+	release
+	end
+
 @ The allotments before Uncle Seng's offer. Leave and come back for his scene
 Debug_EventScript_AllotmentReset::
 	callnative Allotment_DebugReset
