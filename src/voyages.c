@@ -6,22 +6,34 @@
 // sVoyageDestinations -- that is the only hook. Until then the Sailor says the seas are too rough.
 #include "global.h"
 #include "event_data.h"
+#include "international_string_util.h"
 #include "list_menu.h"
+#include "main.h"
 #include "malloc.h"
+#include "menu.h"
 #include "overworld.h"
+#include "palette.h"
+#include "script.h"
 #include "script_menu.h"
+#include "sound.h"
 #include "string_util.h"
+#include "task.h"
+#include "text.h"
+#include "text_window.h"
 #include "voyages.h"
+#include "window.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/region_map_sections.h"
 #include "constants/seagallop.h"
+#include "constants/songs.h"
 
 void DoSeagallopFerryScene(void);
 
 struct VoyageDestination
 {
     const u8 *name;
+    const u8 *arc;             // what the password's window calls it. NULL = its name
     const u8 *code;            // passcode, upper case (matched case-insensitively); NULL = always open
     u16 unlockFlag;            // 0 = always open (Wavebreak)
     u16 arrivalMap;            // MAP_UNDEFINED = no maps yet: "the seas are too rough"
@@ -52,6 +64,7 @@ static const struct VoyageDestination sVoyageDestinations[VOYAGE_DEST_COUNT] =
     [VOYAGE_DEST_SEVII] =
     {
         .name = COMPOUND_STRING("Sevii Islands"),
+        .arc = COMPOUND_STRING("The Sevii Arc"),
         .code = COMPOUND_STRING("SEAGALLOP"),
         .unlockFlag = FLAG_VOYAGE_SEVII,
         .arrivalMap = MAP_ONE_ISLAND_HARBOR,   // One Island harbour dock
@@ -230,3 +243,84 @@ bool32 IsVoyageMapSec(u32 mapSecId)
 {
     return (mapSecId >= MAPSEC_ONE_ISLAND && mapSecId < MAPSEC_SPECIAL_AREA) || mapSecId == MAPSEC_EON_ISLAND;
 }
+
+// ---------------------------------------------------------------- a password, in a window over the whole screen
+
+#define PASSWORD_WIDTH  28
+#define PASSWORD_HEIGHT 18
+
+static const struct WindowTemplate sPasswordWindow =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = PASSWORD_WIDTH,
+    .height = PASSWORD_HEIGHT,
+    .paletteNum = 15, // the messages'
+    .baseBlock = 1, // over the message box's tiles, which are drawn again for the next message
+};
+
+// Down the window, a line at a time. NULL is the name of it, and then the password
+static const struct { const u8 *text; u8 y, color; } sPasswordLines[] =
+{
+    {COMPOUND_STRING("You've unlocked bonus content:"),     12, TEXT_COLOR_DARK_GRAY},
+    {NULL,                                                  34, TEXT_COLOR_BLUE},
+    {COMPOUND_STRING("Find the old sailor in"),             62, TEXT_COLOR_DARK_GRAY},
+    {COMPOUND_STRING("Wavebreak Town and give him"),        78, TEXT_COLOR_DARK_GRAY},
+    {COMPOUND_STRING("this password:"),                     94, TEXT_COLOR_DARK_GRAY},
+    {NULL,                                                 118, TEXT_COLOR_RED},
+};
+
+#define tWindowId data[0]
+#define tLine     data[1]
+#define tDest     data[2]
+
+static void Task_ShowPassword(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    const struct VoyageDestination *d = &sVoyageDestinations[tDest];
+
+    RunTextPrinters();
+    if (IsTextPrinterActiveOnWindow(tWindowId))
+        return;
+    if (tLine < ARRAY_COUNT(sPasswordLines))
+    {
+        const u8 *text = sPasswordLines[tLine].text;
+        u8 colors[] = {TEXT_COLOR_WHITE, sPasswordLines[tLine].color, TEXT_COLOR_LIGHT_GRAY};
+
+        if (text == NULL)
+            text = tLine == ARRAY_COUNT(sPasswordLines) - 1 ? d->code : d->arc != NULL ? d->arc : d->name;
+        AddTextPrinterParameterized3(tWindowId, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, text, PASSWORD_WIDTH * 8), sPasswordLines[tLine].y, colors, GetPlayerTextSpeedDelay(), text);
+        tLine++;
+        return;
+    }
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        ClearStdWindowAndFrame(tWindowId, TRUE);
+        RemoveWindow(tWindowId);
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+    }
+}
+
+// VAR_0x8006 = destination. Once it's all printed, A or B shuts it. Use with waitstate, and with no message on the screen
+void Voyage_ShowPassword(void)
+{
+    u32 dest = gSpecialVar_0x8006, taskId;
+
+    if (dest >= VOYAGE_DEST_COUNT || sVoyageDestinations[dest].code == NULL)
+    {
+        ScriptContext_Enable();
+        return;
+    }
+    taskId = CreateTask(Task_ShowPassword, 80);
+    gTasks[taskId].tDest = dest;
+    gTasks[taskId].tWindowId = AddWindow(&sPasswordWindow);
+    DrawStdWindowFrame(gTasks[taskId].tWindowId, FALSE);
+    CopyWindowToVram(gTasks[taskId].tWindowId, COPYWIN_FULL);
+}
+
+#undef tWindowId
+#undef tLine
+#undef tDest

@@ -8471,18 +8471,69 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Nasty Plot
 - Thunderbolt
 
-=== TRAINER_PERRY ===
-Name: Perry
-Class: Bird Keeper
-Pic: Bird Keeper
+=== TRAINER_OLD_SAILOR ===
+Name: Awang
+Class: Sailor
+Pic: Old Sailor
 Gender: Male
-Music: Cool
+Music: Male
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching / Ace Pokemon
 
-Wingull
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pelipper (M) @ Damp Rock
+Level: 62
+Ability: Drizzle
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Surf
+- U-turn
+- Roost
+
+Tentacruel (M) @ Black Sludge
+Level: 62
+Ability: Rain Dish
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Sludge Bomb
+- Giga Drain
+- Ice Beam
+
+Dhelmise @ Leftovers
+Level: 63
+Ability: Steelworker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Anchor Shot
+- Power Whip
+- Phantom Force
+- Body Slam
+
+Walrein (M)
+Level: 63
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Surf
+- Earthquake
+- Yawn
+
+Kingdra (M) @ Scope Lens
+Level: 64
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Draco Meteor
+- Flash Cannon
+- Focus Energy
+
+Wailord (M) @ Sitrus Berry
+Level: 65
+Ability: Water Veil
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Water Spout
+- Heavy Slam
+- Ice Beam
+- Body Press
 
 === TRAINER_HUGH ===
 Name: Hugh

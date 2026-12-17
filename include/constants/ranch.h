@@ -169,6 +169,7 @@
 #define RANCH_TIP_AWAY              10 // a hand, until they can be paid
 #define RANCH_TIP_SHOW              11 // there's one today
 #define RANCH_TIP_SHOW_SOON         12 // or tomorrow
+#define RANCH_TIP_SAILOR            13 // there's an old one at the gate
 
 // The account's headings: gSaveBlock3Ptr->ranch.books. Only what the hands, the orders and the ranch itself do goes through the
 // account. What the player sells or buys in person is their purse's

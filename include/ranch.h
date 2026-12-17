@@ -150,6 +150,7 @@ void Ranch_DebugOpen(void);
 void Ranch_DebugFill(void);
 void Ranch_DebugNextDay(void);
 void Ranch_DebugHands(void);
+void Ranch_DebugSailor(void);
 void Ranch_DebugMarket(void);
 void Ranch_DebugBreed(void);
 void Ranch_DebugOrder(void);

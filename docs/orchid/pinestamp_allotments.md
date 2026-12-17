@@ -906,7 +906,7 @@ can't disagree.
   before that. This way nobody is sent to Wavebreak Town only to be turned away.
 - **Talking to him again shows the window again,** so the password can't be lost.
 - **No new save space.** His trainer flag is enough, from the `// FREE` slots in `opponents.h`.
-- **Still to choose:** where he stands (the ranch gate is the suggestion), his name and his team.
+- **Chosen while the owner was away:** where he stands, his name and his team ("What phase 13 settled", below).
 
 ## Code for Part 2
 
@@ -942,7 +942,7 @@ Changes to existing code:
 | 10 | **Hands and books** (built): hiring, jobs, wages, account, loan, quests 7 and 8 | L | The books always add up to the account, including after ten days away |
 | 11 | **The town grows** (built): prosperity, contracts, cargo sales, projects, new stalls | L | Each level shows on the map, and local and distant selling are both worth doing |
 | 12 | **Shows and balance** (built): ring, judging, final tuning | M | It plays from quest 1 to Harvest Town without the debug menu |
-| 13 | **The old seafarer:** his battle, aged-up Sailor sprites, and the full-screen window that gives the Sevii password | S | Beating him shows the password, and that password opens the Sevii Islands at Wavebreak Town |
+| 13 | **The old seafarer** (built): his battle, aged-up Sailor sprites, and the full-screen window that gives the Sevii password | S | Beating him shows the password, and that password opens the Sevii Islands at Wavebreak Town |
 
 ### What phase 8 settled
 
@@ -1153,6 +1153,22 @@ Built while the owner was away, so **all of this is assumed** unless the plan ab
 **Still free** for later phases: 14 bytes and 5 bits of `struct Ranch`, bits 11 to 15 of its `buildings`, and jobs 5 to 7.
 
 **Left out:** the tractor and wagon from the old mockup, as there was nowhere to put them that wasn't in somebody's way.
+
+### What phase 13 settled
+
+Built on 17 December 2026 while the owner was away, so everything here is an assumption the owner can change.
+
+- **Where he is:** just inside the ranch gate, across from the sign (44, 14). He comes as soon as the player next walks in with both things done, and stays for good. `Ranch_PlaceObjects` decides,
+  with `FLAG_TEMP_1B`, so nothing about him is saved except his trainer flag.
+- **His name is Awang,** an old Malay sailor's name. His slot is 398 (`TRAINER_OLD_SAILOR`, was Perry), his class is Sailor, and his picture is his own.
+- **His team** is a little over the Champion's (56 to 59), as he comes after: Pelipper 62 (Drizzle), Tentacruel 62, Dhelmise 63 (he jokes about anchors), Walrein 63, Kingdra 64 (Swift Swim)
+  and Wailord 65, with two Full Restores. He pays 2,080. He asks first and takes no for an answer. Losing to him is an ordinary loss, and he'll battle again until he's beaten.
+- **The window is `Voyage_ShowPassword`** in `src/voyages.c`. It takes a destination in `VAR_0x8006` and reads the password out of `sVoyageDestinations`, so any of the four can be given out
+  with it. `.arc` is what it calls the bonus content; without one it uses the destination's name.
+- **Deng mentions him** when there's nothing on the ranch that needs doing, until he's beaten.
+- **His sprites** are the Sailor's, redrawn by `dev_scripts/trainer_classes/old_sailor/old_sailor.py` into new files. Both passes are in `mockups/phase13_1_sailor.png`, and the window is in
+  `phase13_2_window.png`.
+- **The debug menu has "Ranch: the old sailor",** which finishes the quests, makes the player Champion and lets him be battled again. Use it on a spare save.
 
 ## Risks
 

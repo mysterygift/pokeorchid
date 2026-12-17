@@ -419,7 +419,7 @@
 #define TRAINER_NICOLAS_4                   395
 #define TRAINER_NICOLAS_5                   396
 #define TRAINER_WINSTON                     397  // Resort boardwalk (was TRAINER_AARON)
-#define TRAINER_PERRY                       398  // FREE
+#define TRAINER_OLD_SAILOR                  398  // Orchid: at the Pinestamp ranch, once it's finished and the player's Champion (was TRAINER_PERRY)
 #define TRAINER_HUGH                        399  // FREE
 #define TRAINER_PHIL                        400  // FREE
 #define TRAINER_JARED                       401

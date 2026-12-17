@@ -468,6 +468,7 @@ enum
     OBJ_EVENT_GFX_FARMER_M,       // Orchid: Farmer trainer class, one palette between them (dev_scripts/trainer_classes/farmers)
     OBJ_EVENT_GFX_FARMER_F,
     OBJ_EVENT_GFX_CUTTABLE_TREE_TIKSI, // Orchid: the Cut tree dried out, for Tiksi
+    OBJ_EVENT_GFX_OLD_SAILOR,     // Orchid: at the Pinestamp ranch, for the Sevii Islands' password (dev_scripts/trainer_classes/old_sailor)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -650,6 +651,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_BIG_BOSS                0x114C // Orchid: Tycoon Choi, the same
 #define OBJ_EVENT_PAL_TAG_PRIVATE_JET             0x114D // Orchid: Tycoon Lee's private jet
 #define OBJ_EVENT_PAL_TAG_NPC_FARMER              0x114E // Orchid: Farmer trainer class, both of them
+#define OBJ_EVENT_PAL_TAG_NPC_OLD_SAILOR          0x114F // Orchid: the old seafarer at the Pinestamp ranch
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

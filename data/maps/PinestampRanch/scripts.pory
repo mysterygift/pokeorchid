@@ -2,7 +2,8 @@
 // The rules are in src/ranch.c, the numbers in src/data/ranch.h, the herd's screens in src/ranch_screens.c and the map in
 // dev_scripts/pinestamp_allotments/install_ranch.py.
 // FLAG_TEMP_11 to FLAG_TEMP_16 hide the six Pokémon in the paddock, and VAR_OBJ_GFX_ID_0 to 5 are what they look like. FLAG_TEMP_17 to 19
-// and VAR_OBJ_GFX_ID_6 to 8 are the hired hands'. FLAG_TEMP_1A hides the show's judge and visitors (data/scripts/ranch_shows.pory).
+// and VAR_OBJ_GFX_ID_6 to 8 are the hired hands'. FLAG_TEMP_1A hides the show's judge and visitors (data/scripts/ranch_shows.pory),
+// and FLAG_TEMP_1B the old sailor.
 
 mapscripts PinestampRanch_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
@@ -450,6 +451,8 @@ script(local) PinestampRanch_EventScript_Tip {
             message(format("We're nearly out of feed. I'd top the bin up if I were you."))
         case RANCH_TIP_SHOW:
             message(format("It's show day! The judge is down at the ring until eight. Have you given somebody a good brush?"))
+        case RANCH_TIP_SAILOR:
+            message(format("There's an old sailor standing at our gate. I asked what he was after, and he said “a proper battle”. I said I'd tell you."))
         case RANCH_TIP_SHOW_SOON:
             message(format("The show's tomorrow! Whoever's going in, see that they get something to eat today."))
         case RANCH_TIP_READY:
@@ -1161,4 +1164,51 @@ script PinestampRanch_EventScript_Sign {
         msgbox(format("“Pinestamp Ranch”\n“{PLAYER} and Deng”"), MSGBOX_SIGN)
     }
     end
+}
+
+// ---- The old sailor, by the gate once the ranch is finished and the player's Champion. Beating him is the way to the Sevii Islands ----
+
+script PinestampRanch_EventScript_OldSailor {
+    lock
+    faceplayer
+    if (defeated(TRAINER_OLD_SAILOR)) {
+        if (flag(FLAG_VOYAGE_SEVII)) {
+            msgbox(format("You found him, then? Ha! I knew he'd still be afloat. Here, I'll write the word down for you again."))
+        } else {
+            msgbox(format("Still here? I'd have thought you'd be halfway to Wavebreak Town by now. Forgotten the word, have you? Here."))
+        }
+        goto(PinestampRanch_EventScript_OldSailorsWord)
+    }
+    msgbox(format("Ahoy! You'll be the one with the ranch. And the Champion too, so they tell me in town.\pI've been walking inland for a week. I said I'd stop at the first place where nobody asked me what an anchor was. Your friend over there asked me what an anchor was."))
+    msgbox(format("Sixty years at sea, and I've battled in every port there is. I've never lost to a farmer, mind you.\pHow about it? Have you got time for an old sailor?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No hurry. I've waited longer for a tide."))
+        release
+        end
+    }
+    msgbox(format("That's the spirit! Batten down your hens!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_OLD_SAILOR, PinestampRanch_Text_OldSailorDefeat)
+    msgbox(format("Well, that's me sunk. By a farmer!\pIt's been a long time since anybody's done that. The last one was a shipmate of mine."))
+    msgbox(format("I used to sail with an old fella… last I saw him he said he was heading out to Wavebreak Town in the West."))
+    msgbox(format("If you ever see him, tell him this:"))
+    playfanfare(MUS_OBTAIN_ITEM)
+    goto(PinestampRanch_EventScript_OldSailorsWord)
+}
+
+script(local) PinestampRanch_EventScript_OldSailorsWord {
+    closemessage
+    setvar(VAR_0x8006, VOYAGE_DEST_SEVII)
+    callnative(Voyage_ShowPassword)
+    waitstate
+    waitfanfare
+    if (!flag(FLAG_VOYAGE_SEVII)) {
+        msgbox(format("He'll know who it's from. And if you forget it, come and find me. I like it here. It doesn't rock."))
+    }
+    release
+    end
+}
+
+text PinestampRanch_Text_OldSailorDefeat {
+    format("All hands lost!")
 }

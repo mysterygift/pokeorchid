@@ -24,6 +24,7 @@
 #include "save.h"
 #include "string_util.h"
 #include "text.h"
+#include "voyages.h"
 #include "test/test.h"
 #include "constants/allotment.h"
 #include "constants/items.h"
@@ -32,6 +33,7 @@
 #include "constants/ranch.h"
 #include "constants/region_map_sections.h"
 #include "constants/species.h"
+#include "constants/voyages.h"
 
 #define RANCH (&gSaveBlock3Ptr->ranch)
 
@@ -1549,4 +1551,32 @@ TEST("Ranch: a ranch from before breeding carries on as it was")
     for (i = 0; i < 6; i++)
         EXPECT_EQ(Personality(i), GetBoxMonData(&before[i], MON_DATA_PERSONALITY));
     Free(before);
+}
+
+TEST("Ranch: the old sailor waits for the last quest and for the Champion, whichever comes last")
+{
+    u32 quest = 0, champion = 0;
+
+    PARAMETRIZE { quest = RANCH_QUEST_COUNT - 1; champion = TRUE; }
+    PARAMETRIZE { quest = RANCH_QUEST_COUNT; champion = FALSE; }
+    PARAMETRIZE { quest = RANCH_QUEST_COUNT; champion = TRUE; }
+    StartRanch();
+    RANCH->quest = quest;
+    if (champion)
+        FlagSet(FLAG_SYS_GAME_CLEAR);
+    else
+        FlagClear(FLAG_SYS_GAME_CLEAR);
+    Ranch_PlaceObjects();
+    EXPECT_EQ(!FlagGet(FLAG_TEMP_1B), quest == RANCH_QUEST_COUNT && champion);
+    FlagClear(FLAG_SYS_GAME_CLEAR);
+}
+
+TEST("Ranch: the old sailor's password is the one that opens the Sevii Islands")
+{
+    FlagClear(FLAG_VOYAGE_SEVII);
+    StringCopy(gStringVar2, COMPOUND_STRING("Seagallop"));
+    Voyage_CheckCode();
+    EXPECT_EQ(gSpecialVar_Result, VOYAGE_DEST_SEVII);
+    EXPECT(FlagGet(FLAG_VOYAGE_SEVII));
+    FlagClear(FLAG_VOYAGE_SEVII);
 }
