@@ -2,7 +2,7 @@ mapscripts FrigoCave_Exterior_MapScripts {
     // A beaten guardian stays to one side of the door.
     MAP_SCRIPT_ON_TRANSITION {
         if (defeated(TRAINER_GUARDIAN_FRIGO)) {
-            setobjectxyperm(LOCALID_FRIGO_GUARDIAN, 17, 4)
+            setobjectxyperm(LOCALID_FRIGO_GUARDIAN, 17, 8)
         }
     }
 }

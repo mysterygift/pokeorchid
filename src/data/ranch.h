@@ -18,6 +18,9 @@
 #define HATCHERY_PRICE     12000
 #define BUNKHOUSE_PRICE    8000
 #define PADDOCK2_PRICE     12000
+#define MILKING_SHED_PRICE 8000
+#define BIG_BARN_PRICE     15000
+#define SHOW_RING_PRICE    15000
 #define PADDOCK2_REWARD    6000 // for a player who's done Deng's last lesson
 #define DAYS_TO_HATCH      1    // the chance of an egg is the day care's own (src/daycare.c)
 #define DAYS_TO_WORK       2    // after hatching
@@ -120,13 +123,19 @@ static const struct { u16 species; u8 work; } sLines[] =
 #define NEST_ONE_EGG       0x2b3
 #define NEST_TWO_EGGS      0x295
 
-// The parts of LAYOUT_PINESTAMP_RANCH_HANDS that are copied over whatever's there once each of them is built (install_hands.py: HANDS_PARTS)
-static const struct { u8 building, x0, y0, x1, y1; } sHandsParts[] =
+// The parts of each layout that are copied over whatever's there once each of them is built, in this order (install_hands.py: HANDS_PARTS, and
+// install_shows.py)
+static const struct { u8 building; u16 layout; u8 x0, y0, x1, y1; } sParts[] =
 {
-    {RANCH_BUILDING_BUNKHOUSE, 34,  7, 39, 15},
-    {RANCH_BUILDING_PADDOCK2,   4, 17, 19, 33}, // the field
-    {RANCH_BUILDING_PADDOCK2,  12, 13, 13, 18}, // the way in
-    {RANCH_BUILDING_PADDOCK2,  14, 15, 25, 18}, // and the road to it
+    {RANCH_BUILDING_BUNKHOUSE,    LAYOUT_PINESTAMP_RANCH_HANDS, 34,  7, 39, 15},
+    {RANCH_BUILDING_PADDOCK2,     LAYOUT_PINESTAMP_RANCH_HANDS,  4, 17, 19, 33}, // the field
+    {RANCH_BUILDING_PADDOCK2,     LAYOUT_PINESTAMP_RANCH_HANDS, 12, 13, 13, 18}, // the way in
+    {RANCH_BUILDING_PADDOCK2,     LAYOUT_PINESTAMP_RANCH_HANDS, 14, 15, 25, 18}, // and the road to it
+    {RANCH_BUILDING_MILKING_SHED, LAYOUT_PINESTAMP_RANCH_SHOWS, 16,  1, 27, 13},
+    {RANCH_BUILDING_BIG_BARN,     LAYOUT_PINESTAMP_RANCH_SHOWS,  2,  8, 11, 17}, // this and the ring are off the second paddock's road
+    {RANCH_BUILDING_BIG_BARN,     LAYOUT_PINESTAMP_RANCH_SHOWS, 12, 15, 12, 16},
+    {RANCH_BUILDING_SHOW_RING,    LAYOUT_PINESTAMP_RANCH_SHOWS, 14, 31, 32, 39},
+    {RANCH_BUILDING_SHOW_RING,    LAYOUT_PINESTAMP_RANCH_SHOWS, 22, 16, 23, 32}, // the way to it
 };
 #define JOIN_X             14 // where the hatchery's path meets that road, two blocks wide
 #define JOIN_Y             15
@@ -147,9 +156,13 @@ static const struct { u8 x, y; } sHandSpots[RANCH_JOB_COUNT][RANCH_HAND_COUNT] =
     [RANCH_JOB_FIELD] = {{38, 17}, {40, 14}, {32, 13}},
     [RANCH_JOB_STOCK] = {{33, 20}, {36, 20}, {28, 21}},
     [RANCH_JOB_STALL] = {{31, 11}, {28, 11}, {30, 13}},
+    [RANCH_JOB_DRIVER] = {{25, 13}, {25, 17}, {23, 14}}, // by the road
 };
 
 struct RanchPlace { u8 x0, y0, x1, y1; u8 building, built; };
+
+// Where they're lined up in the ring, looking at the judge
+static const struct { u8 x, y; } sRingSpots[RANCH_SHOW_ENTRIES] = {{18, 34}, {20, 34}, {25, 34}, {27, 34}};
 
 static const struct RanchPlace sPlaces[RANCH_PLACE_NONE] =
 {
@@ -171,4 +184,10 @@ static const struct RanchPlace sPlaces[RANCH_PLACE_NONE] =
     [RANCH_PLACE_HAY2]      = { 5, 20,  6, 21, RANCH_BUILDING_PADDOCK2, TRUE},
     [RANCH_PLACE_SIGN2]     = {15, 18, 15, 18, RANCH_BUILDING_PADDOCK2, TRUE},
     [RANCH_PLACE_POND]      = { 5, 27,  9, 29, RANCH_BUILDING_PADDOCK2, TRUE},
+    [RANCH_PLACE_BIG_BARN]  = { 4,  9, 10, 13, RANCH_BUILDING_BIG_BARN, TRUE},
+    [RANCH_PLACE_BALES]     = { 2, 12,  3, 13, RANCH_BUILDING_BIG_BARN, TRUE},
+    [RANCH_PLACE_MILKING_SHED] = {18,  3, 22,  7, RANCH_BUILDING_MILKING_SHED, TRUE},
+    [RANCH_PLACE_CHURN]     = {17,  6, 17,  7, RANCH_BUILDING_MILKING_SHED, TRUE},
+    [RANCH_PLACE_CHURN2]    = {23,  6, 23,  7, RANCH_BUILDING_MILKING_SHED, TRUE},
+    [RANCH_PLACE_RING_SIGN] = {20, 32, 20, 32, RANCH_BUILDING_SHOW_RING, TRUE},
 };

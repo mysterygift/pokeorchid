@@ -30,6 +30,8 @@ static struct Allotment *StartShop(u32 person, u32 money)
         Allotment_SetContract(ALLOTMENT_CONTRACT_SIGNED);
     if (person == ALLOTMENT_BUYER_KITCHEN)
         farm->casino = JURAN_CASINO_REOPENED;
+    if (person == ALLOTMENT_BUYER_CARGO)
+        Ranch_DebugOpen();
     FarmShop_SetPerson(person);
     SetMoney(&gSaveBlock1Ptr->money, money);
     return farm;
@@ -180,6 +182,7 @@ TEST("Farm shop: each buyer's list is what they'll take, and the total on the ta
 
     for (i = 0; i <= ALLOTMENT_BUYER_KITCHEN; i++)
         PARAMETRIZE { buyer = i; }
+    PARAMETRIZE { buyer = ALLOTMENT_BUYER_CARGO; }
     farm = StartShop(buyer, 0);
     for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
         farm->goods[good] = 40;
@@ -229,6 +232,7 @@ TEST("Farm shop: everything can go at once if there's more than one kind, but no
     PARAMETRIZE { buyer = ALLOTMENT_BUYER_MERCHANT; offered = TRUE; }
     PARAMETRIZE { buyer = ALLOTMENT_BUYER_TYCOON; offered = TRUE; }
     PARAMETRIZE { buyer = ALLOTMENT_BUYER_KITCHEN; offered = FALSE; }
+    PARAMETRIZE { buyer = ALLOTMENT_BUYER_CARGO; offered = FALSE; }
     farm = StartShop(buyer, 0);
     farm->goods[ALLOTMENT_GOOD_CARROTS] = 20;
     EXPECT(!IsListed(&gFarmShop_Sell, ALLOTMENT_SELL_EVERYTHING));
@@ -257,6 +261,7 @@ TEST("Farm shop: everything that's said fits the card and the message box")
         PARAMETRIZE { shop = 0; person = i; stock = 12; } // some of them under the glut or in demand
     for (i = 0; i <= ALLOTMENT_BUYER_KITCHEN; i++)
         PARAMETRIZE { shop = 0; person = i; stock = 99; }
+    PARAMETRIZE { shop = 0; person = ALLOTMENT_BUYER_CARGO; stock = 12; }
     PARAMETRIZE { shop = 1; person = ALLOTMENT_BUYER_GREENGROCER; stock = 0; }
     PARAMETRIZE { shop = 1; person = ALLOTMENT_BUYER_GREENGROCER; stock = 99; }
     PARAMETRIZE { shop = 2; person = ALLOTMENT_SHOP_CARVER; }

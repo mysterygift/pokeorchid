@@ -1,10 +1,106 @@
 mapscripts Route408_MapScripts {}
 
-
 script Route408_EventScript_Sign {
-    msgbox(format("Route 408"), MSGBOX_SIGN)
+    msgbox(format("Route 408\pNorth: Tanglyn Town.\nSouth and east: the coast."), MSGBOX_SIGN)
+}
+
+script Route408_EventScript_SignPoint {
+    msgbox(format("Route 408\pWest: Tanglyn Town.\pEast: somebody has painted over the rest."), MSGBOX_SIGN)
+}
+
+script Route408_EventScript_SignHouse {
+    msgbox(format("The last house.\pIf you have to go on, knock first."), MSGBOX_SIGN)
 }
 
 script Route408_EventScript_Npc1 {
-    msgbox(format("This road follows the shore of the bay. On a calm day, Outsider, you can see right across the water."), MSGBOX_NPC)
+    msgbox(format("This road follows the shore of the bay. On a calm day, Outsider, you can see right across the water.\pThere's been fog over there since summer. Fog doesn't glitter, though, does it?"), MSGBOX_NPC)
+}
+
+script Route408_EventScript_Npc2 {
+    msgbox(format("I've put my washing out. It dries in ten minutes here.\pIf I hang it at that end of the garden, it freezes. At THIS end, ten minutes. Don't ask me to explain it, Outsider."), MSGBOX_NPC)
+}
+
+script Route408_EventScript_Nils {
+    trainerbattle_single(TRAINER_NILS, Route408_Text_NilsIntro, Route408_Text_NilsDefeat)
+    msgbox(Route408_Text_NilsPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route408_Text_NilsIntro {
+    format("Forty years I've fished off this beach, Outsider, and never a bite before noon. Pass the time with me?")
+}
+
+text Route408_Text_NilsDefeat {
+    format("That's the biggest thing I've landed all week, and it landed me.")
+}
+
+text Route408_Text_NilsPost {
+    format("The water comes in cold lately. From the east. Fish don't like it, and nor do I.")
+}
+
+script Route408_EventScript_Britta {
+    trainerbattle_single(TRAINER_BRITTA, Route408_Text_BrittaIntro, Route408_Text_BrittaDefeat)
+    msgbox(Route408_Text_BrittaPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route408_Text_BrittaIntro {
+    format("The road goes up over every headland and down to every beach, Outsider. I've to know you won't fall off one.")
+}
+
+text Route408_Text_BrittaDefeat {
+    format("You won't.")
+}
+
+text Route408_Text_BrittaPost {
+    format("Stay off the edges. The rock's baked through, and it breaks like bread.")
+}
+
+script Route408_EventScript_Sten {
+    trainerbattle_single(TRAINER_STEN, Route408_Text_StenIntro, Route408_Text_StenDefeat)
+    msgbox(Route408_Text_StenPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route408_Text_StenIntro {
+    format("I can see every ship in the bay from here, Outsider. You know how many I've seen this month? None. So, you'll have to do.")
+}
+
+text Route408_Text_StenDefeat {
+    format("Sunk.")
+}
+
+text Route408_Text_StenPost {
+    format("They used to come round this point into Wavebreak. Now the captains say there's ice out there. Ice! Here!")
+}
+
+script Route408_EventScript_Astrid {
+    trainerbattle_single(TRAINER_ASTRID, Route408_Text_AstridIntro, Route408_Text_AstridDefeat)
+    msgbox(Route408_Text_AstridPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route408_Text_AstridIntro {
+    format("Sand in my boots, salt in my eyes, and now an Outsider in my way. It's been that sort of day!")
+}
+
+text Route408_Text_AstridDefeat {
+    format("And it isn't getting better.")
+}
+
+text Route408_Text_AstridPost {
+    format("I turn round here. Nobody walks past the last house without a reason.")
+}
+
+script Route408_EventScript_Jorun {
+    trainerbattle_single(TRAINER_JORUN, Route408_Text_JorunIntro, Route408_Text_JorunDefeat)
+    msgbox(Route408_Text_JorunPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route408_Text_JorunIntro {
+    format("Look down there, Outsider. Sun on the sand. Now look east. Do you see where the light changes? Let me see what you're made of before you go that way.")
+}
+
+text Route408_Text_JorunDefeat {
+    format("Enough. More than enough.")
+}
+
+text Route408_Text_JorunPost {
+    format("When I was a boy there was sand all the way round this coast. I don't know when it stopped. One morning it had.")
 }

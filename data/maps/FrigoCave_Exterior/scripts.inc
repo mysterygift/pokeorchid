@@ -11,7 +11,7 @@ FrigoCave_Exterior_MapScripts_MAP_SCRIPT_ON_TRANSITION:
 
 FrigoCave_Exterior_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 5 "data/maps/FrigoCave_Exterior/scripts.pory"
-	setobjectxyperm LOCALID_FRIGO_GUARDIAN, 17, 4
+	setobjectxyperm LOCALID_FRIGO_GUARDIAN, 17, 8
 	return
 
 

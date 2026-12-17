@@ -19,6 +19,7 @@ Singapore. Round 1 = mockups for design review. Round 2 wired every drawn sprite
   `sheets/sage*.png` to `out/`. OWs match npc_pink (Sage) and npc_white (Sage Leader) exactly.
 - FARMER (added later): `farmers/v3.py` draws them and `classes/farmer.py` copies the picks to `out/`. FARMER_M started from the Bug Maniac
   and Camper, FARMER_F from Tourist F (with the FRLG Painter's legs) and the Picnicker. The two OWs share npc_farmer (OBJ_EVENT_PAL_TAG_NPC_FARMER).
+- OLD_SAILOR (added later): `old_sailor/old_sailor.py` ages the vanilla Sailor, battle and OW. A picture only, his class is SAILOR. Palette npc_old_sailor.
 - The FRLG shared palettes npc_blue/pink/green/white are now built in Emerald mode too (they were behind
   `#if IS_FRLG`), so Emerald-mode NPCs can use them.
 

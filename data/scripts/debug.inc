@@ -333,7 +333,7 @@ Debug_EventScript_RanchOrder::
 	release
 	end
 
-@ The bunkhouse, the hatchery and both paddocks, ¥20,000 in the account and somebody in each job
+@ Everything Deng builds, ¥20,000 in the account and somebody in each job
 Debug_EventScript_RanchHands::
 	callnative Ranch_DebugHands
 	release
@@ -342,6 +342,34 @@ Debug_EventScript_RanchHands::
 @ What the hands sell, their wages, the costs and the loan, as if yesterday had been a market day
 Debug_EventScript_RanchMarket::
 	callnative Ranch_DebugMarket
+	release
+	end
+
+@ 9 AM on the day of the next show, with a ring to hold it in. Leave the ranch and come back to see it
+Debug_EventScript_RanchShow::
+	callnative RanchShow_DebugNext
+	release
+	end
+
+@ Finished, and Champion. Come in by the road to find him
+Debug_EventScript_RanchSailor::
+	callnative Ranch_DebugSailor
+	release
+	end
+
+@ Pinestamp at its next level, and round again after Harvest Town. Deng hasn't said so yet. Leave town and come back to see it
+Debug_EventScript_TownLevel::
+	callnative RanchTown_DebugLevelUp
+	msgbox Debug_Text_TownLevel, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_TownLevel:
+	.string "Pinestamp: level {STR_VAR_1}, “{STR_VAR_2}”.$"
+
+@ The street lamps, the school's garden and the public day care
+Debug_EventScript_TownProjects::
+	callnative RanchTown_DebugProjects
 	release
 	end
 
@@ -494,7 +522,7 @@ Debug_EventScript_VillaKeys::
 	release
 	end
 
-@ The next time the player comes to the town it has visitors, and then the same again for the Ribbon Syndicate
+@ The next time the player comes to the town it has visitors, then the Ribbon Syndicate, then the contests
 Debug_EventScript_VillaNextStep::
 	callnative Villa_DebugNextStep
 	release

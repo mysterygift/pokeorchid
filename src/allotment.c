@@ -31,6 +31,7 @@
 #include "orchard_avenue.h"
 #include "random.h"
 #include "ranch.h"
+#include "ranch_town.h"
 #include "rtc.h"
 #include "script_menu.h"
 #include "string_util.h"
@@ -733,7 +734,7 @@ static u32 GetSoldToday(u32 good, u32 buyer)
     return gSaveBlock3Ptr->allotment.soldDay == GetToday() ? *CountSold(good, buyer) : 0;
 }
 
-// How many more of a good a buyer will take. Only the tycoon and the hotel's kitchen ever say no
+// How many more of a good a buyer will take. Only the tycoon, the hotel's kitchen and the cargo hall ever say no
 u32 Allotment_GetRoomFor(u32 good, u32 buyer)
 {
     if (buyer == ALLOTMENT_BUYER_KITCHEN) // whatever it is, and only what somebody could eat
@@ -742,6 +743,8 @@ u32 Allotment_GetRoomFor(u32 good, u32 buyer)
             return 0;
         return KITCHEN_BUYS - min(gSaveBlock3Ptr->allotment.kitchenSold, KITCHEN_BUYS);
     }
+    if (buyer == ALLOTMENT_BUYER_CARGO) // and they'll fly anything but hay
+        return good == ALLOTMENT_GOOD_FEED || good == ALLOTMENT_GOOD_STRAW ? 0 : RanchTown_GetCargoRoom();
     if (buyer != ALLOTMENT_BUYER_TYCOON)
         return UINT_MAX;
     if (good >= ALLOTMENT_CROP_COUNT || gSaveBlock3Ptr->allotment.contract != ALLOTMENT_CONTRACT_SIGNED)
@@ -751,7 +754,7 @@ u32 Allotment_GetRoomFor(u32 good, u32 buyer)
 
 static bool32 IsBoughtBy(u32 good, u32 buyer)
 {
-    if (buyer == ALLOTMENT_BUYER_TYCOON || buyer == ALLOTMENT_BUYER_KITCHEN)
+    if (buyer == ALLOTMENT_BUYER_TYCOON || buyer == ALLOTMENT_BUYER_KITCHEN || buyer == ALLOTMENT_BUYER_CARGO)
         return Allotment_GetRoomFor(good, buyer) != 0;
     return buyer == ALLOTMENT_BUYER_MERCHANT || (sGoods[good].buyers >> buyer) & 1;
 }
@@ -796,6 +799,8 @@ u32 Allotment_GetStallPrice(u32 good, u32 buyer, u32 day)
         }
         return price;
     }
+    if (buyer == ALLOTMENT_BUYER_CARGO) // a quarter more than that
+        return Allotment_GetStallPrice(good, ALLOTMENT_BUYER_PITCH, day) * sBuyerPercents[buyer] / 100;
     if (buyer == ALLOTMENT_BUYER_MERCHANT || buyer == ALLOTMENT_BUYER_KITCHEN)
         return price;
     if (buyer == ALLOTMENT_BUYER_TYCOON) // whatever the rest of the market's doing
@@ -815,11 +820,11 @@ u32 Allotment_GetStallPrice(u32 good, u32 buyer, u32 day)
 // How many of each good it takes before that's enough
 u32 Allotment_GetFullPriceCount(u32 buyer)
 {
-    if (buyer == ALLOTMENT_BUYER_MERCHANT || buyer == ALLOTMENT_BUYER_KITCHEN || buyer == ALLOTMENT_BUYER_PITCH)
+    if (buyer == ALLOTMENT_BUYER_MERCHANT || buyer == ALLOTMENT_BUYER_KITCHEN || buyer == ALLOTMENT_BUYER_PITCH || buyer == ALLOTMENT_BUYER_CARGO)
         return UINT_MAX;
     if (buyer == ALLOTMENT_BUYER_TYCOON)
         return TYCOON_BUYS;
-    return Allotment_GetGripBand() >= ALLOTMENT_GRIP_FEWER ? TIGHT_PRICE_COUNT : FULL_PRICE_COUNT;
+    return Allotment_GetGripBand() >= ALLOTMENT_GRIP_FEWER ? TIGHT_PRICE_COUNT : RanchTown_GetFullPriceCount();
 }
 
 // What `buyer` pays for `count` more of a good today
@@ -849,6 +854,12 @@ u32 Allotment_Sell(u32 good, u32 buyer, u32 count)
     {
         farm->kitchenSold += count;
         farm->earned += price;
+        RanchTown_AddSale(price, KITCHEN_WORTH);
+    }
+    else if (buyer == ALLOTMENT_BUYER_CARGO) // nor is this, and it does nothing for the town either
+    {
+        RanchTown_LoadCargo(count);
+        farm->earned += price;
     }
     else if (buyer != ALLOTMENT_BUYER_MERCHANT)
     {
@@ -862,6 +873,8 @@ u32 Allotment_Sell(u32 good, u32 buyer, u32 count)
         farm->earned += price;
         LearnLesson(ALLOTMENT_LESSON_SELL);
         MoveGripBySale(buyer, count);
+        if (buyer != ALLOTMENT_BUYER_TYCOON)
+            RanchTown_AddSale(price, 100);
     }
     if (good == ALLOTMENT_GOOD_WOOL)
         Ranch_DidQuest(RANCH_QUEST_WOOL);
@@ -891,7 +904,36 @@ u32 Allotment_HandSells(u32 good, u32 day, u32 most, u32 keep)
     return count;
 }
 
+// And for its drivers, to the cargo hall: whatever there's room for, at any time of the year
+u32 Allotment_HandLoads(u32 good, u32 most, u32 keep)
+{
+    u8 *goods = &gSaveBlock3Ptr->allotment.goods[good];
+    u32 count = *goods <= keep ? 0 : min(min(most, *goods - keep), Allotment_GetRoomFor(good, ALLOTMENT_BUYER_CARGO));
+
+    *goods -= count;
+    RanchTown_LoadCargo(count);
+    return count;
+}
+
+// What a stall pays for one when the market has nothing to do with it. 0 if it doesn't buy them. ALLOTMENT_BUYER_PITCH for the plain price
+u32 Allotment_GetPlainPrice(u32 good, u32 buyer)
+{
+    if (buyer != ALLOTMENT_BUYER_PITCH && !((sGoods[good].buyers >> buyer) & 1))
+        return 0;
+    return sGoods[good].price * sBuyerPercents[buyer] / 100;
+}
+
 // ---------------------------------------------------------------- stakes
+
+// What the player's paid for their share of a stall
+u32 Allotment_GetStakePaid(u32 stall)
+{
+    u32 stake, paid = 0;
+
+    for (stake = 1; stake <= gSaveBlock3Ptr->allotment.stakes[stall]; stake++)
+        paid += sStakePrices[stake];
+    return paid;
+}
 
 // A co-owner's share of what a stall took on a market day
 u32 Allotment_GetCut(u32 stall, u32 day)
@@ -932,8 +974,10 @@ u32 Allotment_BuyInto(u32 stall)
 
     if (*stake + 1 >= ALLOTMENT_STAKE_COUNT || !IsEnoughMoney(&gSaveBlock1Ptr->money, sStakePrices[*stake + 1]))
         return ALLOTMENT_BUY_NO_MONEY;
+    RanchTown_Begin(); // before this counts
     RemoveMoney(&gSaveBlock1Ptr->money, sStakePrices[*stake + 1]);
     (*stake)++;
+    RanchTown_AddSale(sStakePrices[*stake], 100);
     if (*stake == ALLOTMENT_STAKE_CO_OWNER)
         MoveGrip(-GRIP_PER_STAKE);
     return ALLOTMENT_BUY_DONE;
@@ -1257,7 +1301,7 @@ u32 Allotment_GetOrderPrice(const struct AllotmentOrder *order)
 }
 
 // Nobody asks for something the player couldn't make
-static bool32 CanBeOrdered(u32 good)
+bool32 Allotment_CanBeOrdered(u32 good)
 {
     u32 recipe;
 
@@ -1296,6 +1340,12 @@ static bool32 CanBeOrdered(u32 good)
     return FALSE;
 }
 
+// The most anybody asks for at once
+u32 Allotment_GetOrderSize(u32 good)
+{
+    return sGoods[good].order;
+}
+
 // If there's room on the board: from somebody who isn't waiting for anything, for a good nobody else has asked for
 void Allotment_PostOrder(void)
 {
@@ -1313,13 +1363,13 @@ void Allotment_PostOrder(void)
     do
     {
         good = 1 + Random() % (ALLOTMENT_GOOD_COUNT - 1);
-    } while (!CanBeOrdered(good) || IsOrdered(good));
+    } while (!Allotment_CanBeOrdered(good) || IsOrdered(good));
     do
     {
         resident = Random() % ALLOTMENT_RESIDENT_COUNT;
     } while (GetOrderFrom(resident) != NULL);
 
-    most = sGoods[good].order;
+    most = RanchTown_GetOrderSize(sGoods[good].order);
     *order = (struct AllotmentOrder)
     {
         .good = good,
@@ -1343,6 +1393,7 @@ bool32 Allotment_FillOrder(u32 resident)
     farm->stamps = min(farm->stamps + (Allotment_HasPerk(ALLOTMENT_PERK_STAMPS_DOUBLE) ? 2 : 1), 255);
     *order = (struct AllotmentOrder){0};
     MoveGrip(-GRIP_PER_ORDER);
+    RanchTown_FilledOrder();
     return TRUE;
 }
 
@@ -1372,7 +1423,7 @@ void Allotment_NewDay(u32 days)
     // Nobody orders from a farm that hasn't grown anything yet
     if ((farm->lessonsDone >> ALLOTMENT_LESSON_HARVEST) & 1)
     {
-        for (i = 0; i < min(days, ALLOTMENT_ORDER_COUNT); i++)
+        for (i = 0; i < min(RanchTown_GetOrders(days), ALLOTMENT_ORDER_COUNT); i++)
             Allotment_PostOrder();
     }
 }
@@ -1394,7 +1445,7 @@ bool32 Allotment_HasPitch(void)
 // Still to come today
 u32 Allotment_CountShoppers(void)
 {
-    u32 most = Allotment_GetFestival() == ALLOTMENT_FESTIVAL_TODAY ? FESTIVAL_SHOPPERS : PITCH_SHOPPERS;
+    u32 most = Allotment_GetFestival() == ALLOTMENT_FESTIVAL_TODAY ? FESTIVAL_SHOPPERS : RanchTown_GetShoppers();
 
     return most - min(gSaveBlock3Ptr->allotment.shoppersServed, most);
 }
@@ -1459,6 +1510,7 @@ u32 Allotment_ServeShopper(const struct AllotmentShopper *shopper, bool32 sold)
     farm->goods[shopper->good] -= count;
     farm->earned += count * shopper->price;
     AddMoney(&gSaveBlock1Ptr->money, count * shopper->price);
+    RanchTown_AddSale(count * shopper->price, 100);
     return count * shopper->price;
 }
 
@@ -1709,6 +1761,7 @@ bool32 Allotment_DoFavour(u32 resident)
     Allotment_AddFriendship(resident, ORDER_POINTS);
     farm->favours |= 1 << i;
     MoveGrip(-GRIP_PER_ORDER);
+    RanchTown_FilledOrder();
     return TRUE;
 }
 
@@ -2230,6 +2283,7 @@ void Allotment_DrawFarm(void)
     DrawUpgrades(&view);
     TidyEdges(&view);
     Ranch_DrawEastEdge();
+    RanchTown_DrawEdge();
     DrawPlots();
 }
 
@@ -3090,7 +3144,7 @@ u32 Allotment_GetMood(u32 good, u32 buyer)
 {
     u32 wanted, glut;
 
-    if (buyer == ALLOTMENT_BUYER_MERCHANT || buyer == ALLOTMENT_BUYER_TYCOON || buyer == ALLOTMENT_BUYER_KITCHEN)
+    if (buyer == ALLOTMENT_BUYER_MERCHANT || buyer == ALLOTMENT_BUYER_TYCOON || buyer == ALLOTMENT_BUYER_KITCHEN || buyer == ALLOTMENT_BUYER_CARGO)
         return ALLOTMENT_MOOD_NORMAL;
     if (Allotment_CountAtFullPrice(good, buyer) == 0)
         return ALLOTMENT_MOOD_ENOUGH;
@@ -3155,7 +3209,7 @@ static const u8 *const sWeekdays[WEEKDAY_COUNT] =
 // The day of the next market, which may be today
 u32 Allotment_FindNextMarket(u32 *wanted, u32 *glut, const u8 **weekdayName)
 {
-    u32 today = GetToday(), weekday = GetDayOfWeek(), closed = (gLocalTime.hours >= MARKET_CLOSES);
+    u32 today = GetToday(), weekday = GetDayOfWeek(), closed = (gLocalTime.hours >= RanchTown_GetClosingTime());
     u32 day = Allotment_GetNextMarketDay(today + closed, (weekday + closed) % WEEKDAY_COUNT);
 
     Allotment_GetDemand(day, wanted, glut);

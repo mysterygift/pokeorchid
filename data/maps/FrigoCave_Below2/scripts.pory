@@ -1,0 +1,2 @@
+// Where the player lands when the ice breaks in room 2. The way out leads back to the start of that room.
+mapscripts FrigoCave_Below2_MapScripts {}

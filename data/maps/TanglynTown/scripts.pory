@@ -5,6 +5,7 @@ TanglynTown_MapScripts::
 
 TanglynTown_OnTransition:
 	setflag FLAG_VISITED_TANGLYN_TOWN
+	call TanglynTown_EventScript_CountGiants
 	end
 
 TanglynTown_EventScript_Sign0::
@@ -22,8 +23,7 @@ TanglynTown_Text_Sign0:
 
 TanglynTown_Text_Sign1:
 	.string "TANGLYN MURAL HALL\n"
-	.string "Home of TIKSI's ancient murals.\l"
-	.string "(Closed for restoration.)$"
+	.string "Home of TIKSI's ancient murals.$"
 
 `
 
@@ -42,3 +42,49 @@ script TanglynTown_EventScript_TiksiNpc3 {
 }
 
 // --- end tiksi_people.py ---
+
+// VAR_TEMP_1 is 1 once the player has met two of the five giants, and then the Mural Hall is open.
+script TanglynTown_EventScript_CountGiants {
+    setvar(VAR_TEMP_2, 0)
+    if (flag(FLAG_DEFEATED_REGIELEKI)) {
+        addvar(VAR_TEMP_2, 1)
+    }
+    if (flag(FLAG_DEFEATED_REGISTEEL)) {
+        addvar(VAR_TEMP_2, 1)
+    }
+    if (flag(FLAG_DEFEATED_REGIROCK)) {
+        addvar(VAR_TEMP_2, 1)
+    }
+    if (flag(FLAG_DEFEATED_REGICE)) {
+        addvar(VAR_TEMP_2, 1)
+    }
+    if (flag(FLAG_DEFEATED_REGIDRAGO)) {
+        addvar(VAR_TEMP_2, 1)
+    }
+    if (var(VAR_TEMP_2) >= 2) {
+        setvar(VAR_TEMP_1, 1)
+    }
+    return
+}
+
+script TanglynTown_EventScript_HallKeeper {
+    lock
+    faceplayer
+    if (var(VAR_TEMP_1) == 1) {
+        msgbox(format("Two of them! You've stood in front of two of them, and here you are. Go in, Outsider. Go in. Wipe your feet."))
+    } else {
+        msgbox(format("The hall's shut to people who only want to look at pictures, Outsider. Those are our giants in there.\pMeet two of them yourself. Then you can come and see if we got the likeness right."))
+    }
+    release
+}
+
+script TanglynTown_EventScript_HallShut {
+    lockall
+    applymovement(LOCALID_TANGLYN_HALL_KEEPER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Not yet, Outsider. Come back when you've met two of the giants."))
+    closemessage
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(walk_down))
+    waitmovement(0)
+    releaseall
+}

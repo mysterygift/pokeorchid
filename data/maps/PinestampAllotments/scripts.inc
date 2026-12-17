@@ -3960,14 +3960,14 @@ PinestampAllotments_EventScript_Board_1:
 	switch VAR_RESULT
 # 1773 "data/maps/PinestampAllotments/scripts.pory"
 	case 0, PinestampAllotments_EventScript_Board_11
-# 1775 "data/maps/PinestampAllotments/scripts.pory"
+# 1776 "data/maps/PinestampAllotments/scripts.pory"
 	case 1, PinestampAllotments_EventScript_Board_12
-# 1777 "data/maps/PinestampAllotments/scripts.pory"
+# 1778 "data/maps/PinestampAllotments/scripts.pory"
 	case 2, PinestampAllotments_EventScript_Board_13
 PinestampAllotments_EventScript_Board_9:
-# 1784 "data/maps/PinestampAllotments/scripts.pory"
-	closemessage
 # 1785 "data/maps/PinestampAllotments/scripts.pory"
+	closemessage
+# 1786 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
@@ -3988,171 +3988,193 @@ PinestampAllotments_EventScript_Board_7:
 PinestampAllotments_EventScript_Board_11:
 # 1774 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_BoardMarket
+# 1775 "data/maps/PinestampAllotments/scripts.pory"
+	call RanchShow_EventScript_Board
 	goto PinestampAllotments_EventScript_Board_9
 
 PinestampAllotments_EventScript_Board_12:
-# 1776 "data/maps/PinestampAllotments/scripts.pory"
+# 1777 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampAllotments_EventScript_BoardOrders
 	goto PinestampAllotments_EventScript_Board_9
 
 PinestampAllotments_EventScript_Board_13:
-# 1778 "data/maps/PinestampAllotments/scripts.pory"
-	message PinestampAllotments_EventScript_Board_Text_6
 # 1779 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_ShowAllHearts
+	message PinestampAllotments_EventScript_Board_Text_6
 # 1780 "data/maps/PinestampAllotments/scripts.pory"
-	waitmessage
+	callnative Allotment_ShowAllHearts
 # 1781 "data/maps/PinestampAllotments/scripts.pory"
-	waitbuttonpress
+	waitmessage
 # 1782 "data/maps/PinestampAllotments/scripts.pory"
+	waitbuttonpress
+# 1783 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_HideHearts
 	goto PinestampAllotments_EventScript_Board_9
 
 
 PinestampAllotments_EventScript_BoardMarket:
-# 1790 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_CheckFestival
 # 1791 "data/maps/PinestampAllotments/scripts.pory"
-	copyvar VAR_0x8006, VAR_RESULT
-# 1792 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_GetMarketNews
-# 1793 "data/maps/PinestampAllotments/scripts.pory"
-	switch VAR_RESULT
-# 1794 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_MARKET_TODAY, PinestampAllotments_EventScript_BoardMarket_3
-# 1798 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_MARKET_TOMORROW, PinestampAllotments_EventScript_BoardMarket_4
-# 1801 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_BoardMarket_Text_2
-PinestampAllotments_EventScript_BoardMarket_1:
-# 1803 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_GetMarketNews
-# 1804 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_BoardMarket_Text_3
-# 1805 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_CheckFestival
-# 1806 "data/maps/PinestampAllotments/scripts.pory"
+# 1792 "data/maps/PinestampAllotments/scripts.pory"
+	copyvar VAR_0x8006, VAR_RESULT
+# 1793 "data/maps/PinestampAllotments/scripts.pory"
+	callnative RanchTown_CheckClosing
+# 1794 "data/maps/PinestampAllotments/scripts.pory"
+	copyvar VAR_0x8007, VAR_0x8004
+# 1795 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_GetMarketNews
+# 1796 "data/maps/PinestampAllotments/scripts.pory"
 	switch VAR_RESULT
-# 1807 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_FESTIVAL_TODAY, PinestampAllotments_EventScript_BoardMarket_8
-# 1809 "data/maps/PinestampAllotments/scripts.pory"
-	case ALLOTMENT_FESTIVAL_PLANNED, PinestampAllotments_EventScript_BoardMarket_9
+# 1797 "data/maps/PinestampAllotments/scripts.pory"
+	case ALLOTMENT_MARKET_TODAY, PinestampAllotments_EventScript_BoardMarket_3
+# 1805 "data/maps/PinestampAllotments/scripts.pory"
+	case ALLOTMENT_MARKET_TOMORROW, PinestampAllotments_EventScript_BoardMarket_4
+# 1808 "data/maps/PinestampAllotments/scripts.pory"
+	compare VAR_0x8007, 24
+	goto_if_eq PinestampAllotments_EventScript_BoardMarket_13
 # 1811 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_4
+PinestampAllotments_EventScript_BoardMarket_1:
+# 1814 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_GetMarketNews
+# 1815 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_5
+# 1816 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_CheckFestival
+# 1817 "data/maps/PinestampAllotments/scripts.pory"
+	switch VAR_RESULT
+# 1818 "data/maps/PinestampAllotments/scripts.pory"
+	case ALLOTMENT_FESTIVAL_TODAY, PinestampAllotments_EventScript_BoardMarket_8
+# 1820 "data/maps/PinestampAllotments/scripts.pory"
+	case ALLOTMENT_FESTIVAL_PLANNED, PinestampAllotments_EventScript_BoardMarket_9
+# 1822 "data/maps/PinestampAllotments/scripts.pory"
 	case ALLOTMENT_FESTIVAL_STAKES, PinestampAllotments_EventScript_BoardMarket_10
 PinestampAllotments_EventScript_BoardMarket_6:
 	return
 
 PinestampAllotments_EventScript_BoardMarket_3:
-# 1795 "data/maps/PinestampAllotments/scripts.pory"
+# 1798 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8006, ALLOTMENT_FESTIVAL_TODAY
 	goto_if_ne PinestampAllotments_EventScript_BoardMarket_11
 	goto PinestampAllotments_EventScript_BoardMarket_1
 
 PinestampAllotments_EventScript_BoardMarket_4:
-# 1799 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_BoardMarket_Text_1
+# 1806 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_2
 	goto PinestampAllotments_EventScript_BoardMarket_1
 
 PinestampAllotments_EventScript_BoardMarket_8:
-# 1808 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_BoardMarket_Text_4
-	goto PinestampAllotments_EventScript_BoardMarket_6
-
-PinestampAllotments_EventScript_BoardMarket_9:
-# 1810 "data/maps/PinestampAllotments/scripts.pory"
-	msgbox PinestampAllotments_EventScript_BoardMarket_Text_5
-	goto PinestampAllotments_EventScript_BoardMarket_6
-
-PinestampAllotments_EventScript_BoardMarket_10:
-# 1812 "data/maps/PinestampAllotments/scripts.pory"
-	callnative Allotment_CountStakesToGo
-# 1813 "data/maps/PinestampAllotments/scripts.pory"
+# 1819 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardMarket_Text_6
 	goto PinestampAllotments_EventScript_BoardMarket_6
 
+PinestampAllotments_EventScript_BoardMarket_9:
+# 1821 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_7
+	goto PinestampAllotments_EventScript_BoardMarket_6
+
+PinestampAllotments_EventScript_BoardMarket_10:
+# 1823 "data/maps/PinestampAllotments/scripts.pory"
+	callnative Allotment_CountStakesToGo
+# 1824 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_8
+	goto PinestampAllotments_EventScript_BoardMarket_6
+
 PinestampAllotments_EventScript_BoardMarket_11:
-# 1796 "data/maps/PinestampAllotments/scripts.pory"
+# 1799 "data/maps/PinestampAllotments/scripts.pory"
+	compare VAR_0x8007, 24
+	goto_if_eq PinestampAllotments_EventScript_BoardMarket_16
+# 1802 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_1
+	goto PinestampAllotments_EventScript_BoardMarket_1
+
+PinestampAllotments_EventScript_BoardMarket_13:
+# 1809 "data/maps/PinestampAllotments/scripts.pory"
+	msgbox PinestampAllotments_EventScript_BoardMarket_Text_3
+	goto PinestampAllotments_EventScript_BoardMarket_1
+
+PinestampAllotments_EventScript_BoardMarket_16:
+# 1800 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardMarket_Text_0
 	goto PinestampAllotments_EventScript_BoardMarket_1
 
 
 PinestampAllotments_EventScript_BoardOrders:
-# 1819 "data/maps/PinestampAllotments/scripts.pory"
+# 1830 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8005, 0
-# 1820 "data/maps/PinestampAllotments/scripts.pory"
+# 1831 "data/maps/PinestampAllotments/scripts.pory"
 	setvar VAR_0x8007, 0
 PinestampAllotments_EventScript_BoardOrders_2:
-# 1821 "data/maps/PinestampAllotments/scripts.pory"
+# 1832 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8005, ALLOTMENT_ORDER_COUNT
 	goto_if_lt PinestampAllotments_EventScript_BoardOrders_3
-# 1831 "data/maps/PinestampAllotments/scripts.pory"
+# 1842 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8007, 0
 	goto_if_ne PinestampAllotments_EventScript_BoardOrders_6
 PinestampAllotments_EventScript_BoardOrders_5:
-# 1834 "data/maps/PinestampAllotments/scripts.pory"
+# 1845 "data/maps/PinestampAllotments/scripts.pory"
 	call PinestampRanch_EventScript_BoardOrder
-# 1835 "data/maps/PinestampAllotments/scripts.pory"
+# 1846 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_0x8007, 0
 	goto_if_eq PinestampAllotments_EventScript_BoardOrders_12
 PinestampAllotments_EventScript_BoardOrders_11:
 	return
 
 PinestampAllotments_EventScript_BoardOrders_3:
-# 1822 "data/maps/PinestampAllotments/scripts.pory"
+# 1833 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetOrder
-# 1823 "data/maps/PinestampAllotments/scripts.pory"
+# 1834 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq PinestampAllotments_EventScript_BoardOrders_9
 PinestampAllotments_EventScript_BoardOrders_8:
-# 1829 "data/maps/PinestampAllotments/scripts.pory"
+# 1840 "data/maps/PinestampAllotments/scripts.pory"
 	addvar VAR_0x8005, 1
 	goto PinestampAllotments_EventScript_BoardOrders_2
 
 PinestampAllotments_EventScript_BoardOrders_6:
-# 1832 "data/maps/PinestampAllotments/scripts.pory"
+# 1843 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_2
 	goto PinestampAllotments_EventScript_BoardOrders_5
 
 PinestampAllotments_EventScript_BoardOrders_9:
-# 1824 "data/maps/PinestampAllotments/scripts.pory"
+# 1835 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_0
-# 1825 "data/maps/PinestampAllotments/scripts.pory"
+# 1836 "data/maps/PinestampAllotments/scripts.pory"
 	buffernumberstring STR_VAR_1, VAR_0x8006
-# 1826 "data/maps/PinestampAllotments/scripts.pory"
+# 1837 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_1
-# 1827 "data/maps/PinestampAllotments/scripts.pory"
+# 1838 "data/maps/PinestampAllotments/scripts.pory"
 	addvar VAR_0x8007, 1
 	goto PinestampAllotments_EventScript_BoardOrders_8
 
 PinestampAllotments_EventScript_BoardOrders_12:
-# 1836 "data/maps/PinestampAllotments/scripts.pory"
+# 1847 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BoardOrders_Text_3
 	goto PinestampAllotments_EventScript_BoardOrders_11
 
 
 PinestampAllotments_EventScript_Tools::
-# 1842 "data/maps/PinestampAllotments/scripts.pory"
+# 1853 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_Tools_Text_0, MSGBOX_SIGN
 	return
 
 
 PinestampAllotments_EventScript_BedMarker::
-# 1846 "data/maps/PinestampAllotments/scripts.pory"
+# 1857 "data/maps/PinestampAllotments/scripts.pory"
 	lockall
-# 1847 "data/maps/PinestampAllotments/scripts.pory"
+# 1858 "data/maps/PinestampAllotments/scripts.pory"
 	callnative Allotment_GetState
-# 1848 "data/maps/PinestampAllotments/scripts.pory"
+# 1859 "data/maps/PinestampAllotments/scripts.pory"
 	compare VAR_RESULT, ALLOTMENT_STATE_STARTED
 	goto_if_eq PinestampAllotments_EventScript_BedMarker_2
-# 1851 "data/maps/PinestampAllotments/scripts.pory"
+# 1862 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BedMarker_Text_1
 PinestampAllotments_EventScript_BedMarker_1:
-# 1853 "data/maps/PinestampAllotments/scripts.pory"
+# 1864 "data/maps/PinestampAllotments/scripts.pory"
 	releaseall
 	end
 
 PinestampAllotments_EventScript_BedMarker_2:
-# 1849 "data/maps/PinestampAllotments/scripts.pory"
+# 1860 "data/maps/PinestampAllotments/scripts.pory"
 	msgbox PinestampAllotments_EventScript_BedMarker_Text_0
 	goto PinestampAllotments_EventScript_BedMarker_1
 
@@ -6049,41 +6071,50 @@ PinestampAllotments_EventScript_Board_Text_5:
 	.string "Neighbours$"
 
 PinestampAllotments_EventScript_Board_Text_6:
-# 1778 "data/maps/PinestampAllotments/scripts.pory"
+# 1779 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Good neighbours, and how well\n"
 	.string "{PLAYER} knows them”$"
 
 PinestampAllotments_EventScript_BoardMarket_Text_0:
-# 1796 "data/maps/PinestampAllotments/scripts.pory"
-	.string "“Market day today, until 8 PM!”$"
+# 1800 "data/maps/PinestampAllotments/scripts.pory"
+	.string "“Market day today, until midnight!”$"
 
 PinestampAllotments_EventScript_BoardMarket_Text_1:
-# 1799 "data/maps/PinestampAllotments/scripts.pory"
-	.string "“Market day tomorrow, from 6 AM!”$"
+# 1802 "data/maps/PinestampAllotments/scripts.pory"
+	.string "“Market day today, until 8 PM!”$"
 
 PinestampAllotments_EventScript_BoardMarket_Text_2:
-# 1801 "data/maps/PinestampAllotments/scripts.pory"
+# 1806 "data/maps/PinestampAllotments/scripts.pory"
+	.string "“Market day tomorrow, from 6 AM!”$"
+
+PinestampAllotments_EventScript_BoardMarket_Text_3:
+# 1809 "data/maps/PinestampAllotments/scripts.pory"
+	.string "“Next market: {STR_VAR_3},\n"
+	.string "6 AM to midnight.”$"
+
+PinestampAllotments_EventScript_BoardMarket_Text_4:
+# 1811 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Next market: {STR_VAR_3},\n"
 	.string "6 AM to 8 PM.”$"
 
-PinestampAllotments_EventScript_BoardMarket_Text_3:
-# 1804 "data/maps/PinestampAllotments/scripts.pory"
+PinestampAllotments_EventScript_BoardMarket_Text_5:
+# 1815 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Wanted: {STR_VAR_1}\n"
 	.string "Too many: {STR_VAR_2}”$"
 
-PinestampAllotments_EventScript_BoardMarket_Text_4:
-# 1808 "data/maps/PinestampAllotments/scripts.pory"
+PinestampAllotments_EventScript_BoardMarket_Text_6:
+# 1819 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“THE HARVEST FESTIVAL!\n"
 	.string "On the green today, until midnight.”$"
 
-PinestampAllotments_EventScript_BoardMarket_Text_5:
-# 1810 "data/maps/PinestampAllotments/scripts.pory"
+PinestampAllotments_EventScript_BoardMarket_Text_7:
+# 1821 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“THE HARVEST FESTIVAL!\n"
 	.string "{STR_VAR_1}, on the green. Days to\l"
 	.string "go: {STR_VAR_2}”$"
 
-PinestampAllotments_EventScript_BoardMarket_Text_6:
-# 1813 "data/maps/PinestampAllotments/scripts.pory"
+PinestampAllotments_EventScript_BoardMarket_Text_8:
+# 1824 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Shall we have a harvest festival\n"
 	.string "again? Not until {PLAYER} has a share\l"
 	.string "in every stall, says the Co-op.”\p"
@@ -6091,32 +6122,32 @@ PinestampAllotments_EventScript_BoardMarket_Text_6:
 	.string "“{STR_VAR_1} to go!”$"
 
 PinestampAllotments_EventScript_BoardOrders_Text_0:
-# 1824 "data/maps/PinestampAllotments/scripts.pory"
+# 1835 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Wanted by {STR_VAR_3}:\n"
 	.string "{STR_VAR_1}, for {STR_VAR_2}.”$"
 
 PinestampAllotments_EventScript_BoardOrders_Text_1:
-# 1826 "data/maps/PinestampAllotments/scripts.pory"
+# 1837 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Pays ¥{STR_VAR_1}”$"
 
 PinestampAllotments_EventScript_BoardOrders_Text_2:
-# 1832 "data/maps/PinestampAllotments/scripts.pory"
+# 1843 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Please deliver by hand!”$"
 
 PinestampAllotments_EventScript_BoardOrders_Text_3:
-# 1836 "data/maps/PinestampAllotments/scripts.pory"
+# 1847 "data/maps/PinestampAllotments/scripts.pory"
 	.string "Nobody's ordered anything at the\n"
 	.string "moment.$"
 
 PinestampAllotments_EventScript_Tools_Text_0:
-# 1842 "data/maps/PinestampAllotments/scripts.pory"
+# 1853 "data/maps/PinestampAllotments/scripts.pory"
 	.string "A spade and a fork, worn smooth at the\n"
 	.string "handles.$"
 
 PinestampAllotments_EventScript_BedMarker_Text_0:
-# 1849 "data/maps/PinestampAllotments/scripts.pory"
+# 1860 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Plot 1: {PLAYER}”$"
 
 PinestampAllotments_EventScript_BedMarker_Text_1:
-# 1851 "data/maps/PinestampAllotments/scripts.pory"
+# 1862 "data/maps/PinestampAllotments/scripts.pory"
 	.string "“Plot 1: to let”$"

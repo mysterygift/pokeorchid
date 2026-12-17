@@ -429,7 +429,7 @@ struct RanchHand        // phase 10 (src/ranch_hands.c)
 
 struct RanchContract    // phase 11
 {
-    u8 buyer;
+    u8 buyer;           // 0 = nobody. An offer isn't saved
     u8 good;
     u8 count;
     u8 marketsLeft;
@@ -445,8 +445,8 @@ struct RanchOrder       // phase 9: for a young animal
 struct Ranch
 {
     u8 state;           // RANCH_STATE_*
-    u8 townLevel;       // phase 11, and so is the next
-    u16 prosperity;
+    u8 townLevel;       // phase 11 (src/ranch_town.c): the one Deng's told the player about. 0 = nobody's counted yet
+    u16 prosperity;     // in points
     u16 buildings;      // bit per RANCH_BUILDING_*, and the town's projects after them
     u8 loanPaymentsLeft;
     u8 feed;            // in the bin
@@ -467,7 +467,14 @@ struct Ranch
     s32 opening;        // phase 10: what was in the account before this market
     s32 paidIn;         // by the player since then, less what's been taken out. account = opening + paidIn + books[0]
     u8 skills[RANCH_PERSON_COUNT]; // of everybody who's ever worked here, for when they're back
-    u8 unused[18];
+    u8 cargoSold;       // phase 11: goods the cargo hall's taken since the last market
+    u8 townChange;      // yen that haven't made up a point yet
+    u8 gardenToday:1;   // the school's crops have been handed over
+    u8 showToday:1;     // phase 12 (src/ranch_shows.c): somebody's been entered in today's show
+    u8 showShield:1;    // the first win's
+    u8 unusedBits:5;
+    u8 showWins;
+    u8 unused[14];
 };
 
 struct SaveBlock3

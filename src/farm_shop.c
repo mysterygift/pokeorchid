@@ -329,7 +329,7 @@ static u32 Sell_GetList(u16 *ids)
         if (Allotment_CountSellable(good, sPerson) != 0)
             ids[count++] = good;
     }
-    if (count > 1 && sPerson != ALLOTMENT_BUYER_KITCHEN) // it hasn't room for everything
+    if (count > 1 && sPerson != ALLOTMENT_BUYER_KITCHEN && sPerson != ALLOTMENT_BUYER_CARGO) // they haven't room for everything
         ids[count++] = ALLOTMENT_SELL_EVERYTHING;
     return count;
 }
@@ -396,6 +396,10 @@ static void Sell_Describe(u8 *dest, u32 good)
     case ALLOTMENT_BUYER_KITCHEN:
         left = Allotment_GetRoomFor(good, sPerson);
         Expand(dest, left == 1 ? COMPOUND_STRING("\nThe kitchen can take one more thing.") : COMPOUND_STRING("\nThe kitchen can take {STR_VAR_1} more things."), left, 0, gText_EmptyString2);
+        return;
+    case ALLOTMENT_BUYER_CARGO:
+        left = Allotment_GetRoomFor(good, sPerson);
+        Expand(dest, left == 1 ? COMPOUND_STRING("\nThere's room for one more crate.") : COMPOUND_STRING("\nThere's room for {STR_VAR_1} more crates."), left, 0, gText_EmptyString2);
         return;
     case ALLOTMENT_BUYER_TYCOON:
         Expand(dest, COMPOUND_STRING("\nGrand Table will take {STR_VAR_1} more."), Allotment_GetRoomFor(good, sPerson), 0, gText_EmptyString2);

@@ -20,7 +20,7 @@
 #define RANCH_ROAD_READY            2 // he only has to be asked. Then his cousin Deng comes to run the ranch
 #define RANCH_ROAD_OPEN             3
 
-// What's been built, a bit each in gSaveBlock3Ptr->ranch.buildings. These are saved. The paddocks, the bunkhouse and the hatchery are for sale so far
+// What's been built, a bit each in gSaveBlock3Ptr->ranch.buildings. These are saved. Deng builds them all
 #define RANCH_BUILDING_PADDOCK      0
 #define RANCH_BUILDING_MILKING_SHED 1
 #define RANCH_BUILDING_BUNKHOUSE    2
@@ -29,6 +29,18 @@
 #define RANCH_BUILDING_BIG_BARN     5
 #define RANCH_BUILDING_SHOW_RING    6
 #define RANCH_BUILDING_COUNT        7
+// The town's projects are in the same field, after them
+#define RANCH_PROJECT_LAMPS         8
+#define RANCH_PROJECT_GARDEN        9
+#define RANCH_PROJECT_DAY_CARE      10
+#define RANCH_PROJECT_FIRST         RANCH_PROJECT_LAMPS
+#define RANCH_PROJECT_COUNT         3
+
+#define RANCH_TOWN_LEVELS           5
+// What the levels do, besides how the town looks (src/data/ranch_town_map.h)
+#define RANCH_TOWN_BUYS_MORE        3 // the stalls pay in full for 20 of each good
+#define RANCH_TOWN_DAY_TRIPPERS     4
+#define RANCH_TOWN_HARVEST          5 // and for 30
 
 // What an animal does for its keep
 #define RANCH_WORK_NONE             0 // not a ranch Pokémon
@@ -39,7 +51,7 @@
 #define RANCH_WORK_MUSHROOMS        5
 #define RANCH_WORK_HAULAGE          6 // a driver's cart, from phase 10
 #define RANCH_WORK_HERDING          7 // collects from the whole paddock
-#define RANCH_WORK_SHOWS            8 // from phase 12
+#define RANCH_WORK_SHOWS            8 // it does nothing else, and has an edge at them
 #define RANCH_WORK_COMPANY          9 // Ditto: it makes nothing, and it's only here to breed
 #define RANCH_WORK_COUNT            10
 
@@ -82,7 +94,13 @@
 #define RANCH_PLACE_HAY2            15
 #define RANCH_PLACE_SIGN2           16
 #define RANCH_PLACE_POND            17
-#define RANCH_PLACE_NONE            18
+#define RANCH_PLACE_BIG_BARN        18
+#define RANCH_PLACE_BALES           19 // beside it
+#define RANCH_PLACE_MILKING_SHED    20
+#define RANCH_PLACE_CHURN           21 // either side of the milking shed
+#define RANCH_PLACE_CHURN2          22
+#define RANCH_PLACE_RING_SIGN       23
+#define RANCH_PLACE_NONE            24
 
 // Looking after one animal: Ranch_PushCareMenu
 #define RANCH_CARE_FEED             0
@@ -124,7 +142,8 @@
 #define RANCH_NEWS_STORE_FULL       3
 #define RANCH_NEWS_PAIR_EGG         4 // laid by a pair, with somebody in it. The first egg above is one of Chansey's
 #define RANCH_NEWS_SHORT            5 // the account can't pay a hand, or the loan
-#define RANCH_NEWS_COUNT            6
+#define RANCH_NEWS_TOWN             6 // Pinestamp's gone up a level. Once for each
+#define RANCH_NEWS_COUNT            7
 #define RANCH_TOLD_SPARE_FEED       7 // in the same byte: Deng's had to lend the player some feed today
 
 // Ranch_GetRemark: how an animal's doing, for whoever's looking at it
@@ -148,6 +167,9 @@
 #define RANCH_TIP_EGG_READY         8
 #define RANCH_TIP_EGG               9
 #define RANCH_TIP_AWAY              10 // a hand, until they can be paid
+#define RANCH_TIP_SHOW              11 // there's one today
+#define RANCH_TIP_SHOW_SOON         12 // or tomorrow
+#define RANCH_TIP_SAILOR            13 // there's an old one at the gate
 
 // The account's headings: gSaveBlock3Ptr->ranch.books. Only what the hands, the orders and the ranch itself do goes through the
 // account. What the player sells or buys in person is their purse's
@@ -168,6 +190,8 @@
 #define RANCH_SCREEN_CHOSE          2 // VAR_0x8004 = who's going to the breeding order
 #define RANCH_SCREEN_HIRE           3 // VAR_0x8004 = RANCH_PERSON_*, as it is for the next
 #define RANCH_SCREEN_LET_GO         4
+#define RANCH_SCREEN_CONTRACT       5 // VAR_0x8004 = which of the two
+#define RANCH_SCREEN_PROJECT        6 // VAR_0x8004 = RANCH_PROJECT_*
 
 // Ranch_CheckMate: whether one of the herd can be in a pair at all
 #define RANCH_MATE_READY            0
@@ -194,6 +218,23 @@
 #define RANCH_ORDER_ITEM            7 // it's holding something
 #define RANCH_ORDER_PRODUCE         8 // there's something to collect first
 
+// A day at the show ring
+#define RANCH_SHOW_ENTRIES          4
+#define RANCH_SHOW_PLAYER           1 // second from the left
+
+// RanchShow_Check: whether one of the herd can be entered. The first two can
+#define RANCH_SHOW_READY            0
+#define RANCH_SHOW_NOT_BRUSHED      1 // it'll lose marks
+#define RANCH_SHOW_HUNGRY           2
+#define RANCH_SHOW_YOUNG            3
+#define RANCH_SHOW_DENGS            4
+#define RANCH_SHOW_NOBODY           5
+
+// RanchShow_GetHere
+#define RANCH_SHOW_STATE_OPEN       0
+#define RANCH_SHOW_STATE_ENTERED    1 // one entry each
+#define RANCH_SHOW_STATE_OVER       2
+
 #define RANCH_HAND_COUNT            3 // at once, with the bunkhouse
 
 // Who's for hire. These are saved
@@ -206,12 +247,13 @@
 #define RANCH_PERSON_TAN            6
 #define RANCH_PERSON_COUNT          6 // without RANCH_PERSON_NONE
 
-// What a hand does. These are saved. There's room for three more: a driver, once anybody far away is buying (phase 11)
+// What a hand does. These are saved. There's room for three more
 #define RANCH_JOB_NONE              0
 #define RANCH_JOB_FIELD             1 // a tick per bed
 #define RANCH_JOB_STOCK             2
 #define RANCH_JOB_STALL             3
-#define RANCH_JOB_COUNT             4
+#define RANCH_JOB_DRIVER            4 // to Changu Airport's cargo hall, with a Ponyta or a Mudbray. The ticks are the stall keeper's
+#define RANCH_JOB_COUNT             5
 
 #define RANCH_TICK_COUNT            4
 
@@ -238,5 +280,18 @@
 #define RANCH_HIRE_NO_ROOM          2 // there are as many as there can be
 #define RANCH_HIRE_ALREADY          3
 #define RANCH_CONTRACT_COUNT        2
+
+// struct RanchContract's buyer: 0 = there isn't one, then the five stalls (ALLOTMENT_BUYER_* plus one). These are saved
+#define RANCH_CONTRACT_SCHOOL       6
+
+// RanchTown_TakeCrops
+#define RANCH_GARDEN_NONE           0 // there's no garden, or they've had today's
+#define RANCH_GARDEN_CROPS          1
+#define RANCH_GARDEN_STORE_FULL     2
+
+// RanchTown_GetCargoHere
+#define RANCH_CARGO_CLOSED          0 // the ranch isn't open yet, so nobody here has heard of the player
+#define RANCH_CARGO_FULL            1
+#define RANCH_CARGO_ROOM            2
 
 #endif // GUARD_CONSTANTS_RANCH_H

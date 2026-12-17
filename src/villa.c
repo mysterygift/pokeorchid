@@ -36,7 +36,12 @@ static const struct { u16 flag; u8 x, y; } sDoors[] =
     {FLAG_VILLA_KEYS,          13, 11},
     {FLAG_VILLA_HAS_VISITORS,  37, 33},     // the furniture dealer's
     {FLAG_RESORT_HAS_SYNDICATE, 55, 24},    // the old palace
+    {FLAG_RESORT_HAS_CONTESTS, 54, 9},      // the contest hall
 };
+
+// The yachts that come with the contests, by their top left blocks. They're the one at the jetty again
+static const struct { u8 x, y; } sYachts[] = {{20, 47}, {27, 50}, {11, 49}, {29, 45}};
+static const u16 sYachtBlocks[2][3] = {{0x170, 0x344, 0x345}, {0x346, 0x347, 0x348}};
 
 bool32 Villa_IsFurnished(enum VillaRoom room)
 {
@@ -82,6 +87,8 @@ void Villa_EnterTown(void)
             FlagClear(FLAG_VILLA_PARTY);
             FlagSet(FLAG_RESORT_HAS_SYNDICATE);
         }
+        if (Villa_CountFurnished() == VILLA_ROOM_COUNT)
+            FlagSet(FLAG_RESORT_HAS_CONTESTS);
     }
     HideUnless(FLAG_HIDE_VILLA_VISITORS, FlagGet(FLAG_VILLA_HAS_VISITORS));
 
@@ -93,6 +100,7 @@ void Villa_EnterTown(void)
     HideUnless(FLAG_TEMP_RESORT_HIDE_HARU, party && FlagGet(FLAG_SYS_GAME_CLEAR));
     HideUnless(FLAG_TEMP_RESORT_HIDE_SHELLY, party && HasTrainerBeenFought(TRAINER_JURAN_CASINO_SHELLY));
     HideUnless(FLAG_TEMP_RESORT_HIDE_SYNDICATE, FlagGet(FLAG_RESORT_HAS_SYNDICATE));
+    HideUnless(FLAG_TEMP_RESORT_HIDE_CONTESTS, FlagGet(FLAG_RESORT_HAS_CONTESTS));
 }
 
 // VAR_RESULT = whether there's a party to be had: two rooms furnished, and there hasn't been one
@@ -105,12 +113,22 @@ void Villa_CanHaveParty(void)
 // ON_LOAD
 void Villa_OpenDoors(void)
 {
-    u32 i;
+    u32 i, x, y;
 
     for (i = 0; i < ARRAY_COUNT(sDoors); i++)
     {
         if (FlagGet(sDoors[i].flag))
             MapGridSetMetatileImpassabilityAt(sDoors[i].x + MAP_OFFSET, sDoors[i].y + MAP_OFFSET, FALSE);
+    }
+    if (!FlagGet(FLAG_RESORT_HAS_CONTESTS))
+        return;
+    for (i = 0; i < ARRAY_COUNT(sYachts); i++)
+    {
+        for (y = 0; y < ARRAY_COUNT(sYachtBlocks); y++)
+        {
+            for (x = 0; x < ARRAY_COUNT(sYachtBlocks[y]); x++)
+                MapGridSetMetatileIdAt(sYachts[i].x + x + MAP_OFFSET, sYachts[i].y + y + MAP_OFFSET, sYachtBlocks[y][x] | MAPGRID_IMPASSABLE);
+        }
     }
 }
 
@@ -179,6 +197,7 @@ void Villa_DebugKeys(void)
     FlagClear(FLAG_VILLA_PARTY);
     FlagClear(FLAG_RESORT_HAS_SYNDICATE);
     FlagClear(FLAG_SYNDICATE_MEMBER);
+    FlagClear(FLAG_RESORT_HAS_CONTESTS);
     for (room = 0; room < VILLA_ROOM_COUNT; room++)
     {
         FlagClear(sRooms[room].sheetsFlag);
@@ -186,9 +205,12 @@ void Villa_DebugKeys(void)
     }
 }
 
-// As if a room had been furnished, then as if there'd been a party. The town changes the next time the player comes to it
+// As if a room had been furnished, then as if there'd been a party, then as if every room was done. The town changes the next
+// time the player comes to it
 void Villa_DebugNextStep(void)
 {
+    if (FlagGet(FLAG_RESORT_HAS_SYNDICATE))
+        FlagSet(FLAG_RESORT_HAS_CONTESTS);
     if (FlagGet(FLAG_VILLA_HAS_VISITORS))
     {
         FlagClear(FLAG_VILLA_PARTY);

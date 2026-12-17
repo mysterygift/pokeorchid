@@ -212,6 +212,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_BIG_BOSS,
     TRAINER_PIC_FARMER_M,
     TRAINER_PIC_FARMER_F,
+    TRAINER_PIC_OLD_SAILOR,
     TRAINER_PIC_COUNT,
 };
 

@@ -1,6 +1,6 @@
 # Battle Resort and joining up Pokétopia
 
-A plan (started 16 December 2026). Phases B1, B1b, B2, V1 and V2 are built: the coast road, the avenue and its gateway, the Night Safari's entrance, the Battle Park as a theme park, the boardwalk, the resort as a sleepy town, the villa's four rooms to furnish, and the housewarming party that brings the Ribbon Syndicate. Pak and the contests aren't. Until Pak is there to be beaten, the villa's keys come from the debug menu ("Villa: keys, or start over"). It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
+A plan (started 16 December 2026). Phases B1, B1b, B2, V1, V2 and V3 are built: the coast road, the avenue and its gateway, the Night Safari's entrance, the Battle Park as a theme park, the boardwalk, the resort as a sleepy town, the villa's four rooms to furnish, the housewarming party that brings the Ribbon Syndicate, and the contest hall. Pak isn't. Until Pak is there to be beaten, the villa's keys come from the debug menu ("Villa: keys, or start over"). It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
 The story behind it is in `pinestamp_tycoon.md`, under "For later: Tycoon Pak and Tycoon Choi".
 
 Mockups: `dev_scripts/battle_resort/mockups/`. The resort and the boardwalk are the `r2_` files, drawn by `layouts.py` and `houses.py`. The island and the avenue are the `r3_` files, drawn by `bigisland.py`. They change nothing in the game.
@@ -155,7 +155,7 @@ Files: `resort.py` draws the two maps, `pack.py` turns a drawing into a tileset 
 
 ### Getting to Pak
 
-The guards are the owner's idea. The details are suggestions.
+The guards are the owner's idea. The details are suggestions. **The full plan is in `tycoon_pak_last_battle.md`,** which has the last word where the two differ.
 
 | Where | Guards | |
 |---|---|---|
@@ -189,7 +189,7 @@ Each step waits for the player to leave and come back, so the change is seen on 
 
 **The villa has four rooms:** a hall, a lounge, a bedroom, and a trophy room for ribbons and Battle Park symbols. Who comes to the party depends on who the player has helped: Pinestamp's farmers, the League, Shelly.
 
-**Built so far: steps 1 to 3** (`src/villa.c`).
+**All four steps are built** (`src/villa.c`).
 
 - **Step 1** is the keys (`FLAG_VILLA_KEYS`). The villa's door opens, both guards go, and the Lass asks what it's like inside.
 - **Step 2** (`FLAG_VILLA_HAS_VISITORS`) starts when one room has eight pieces and the player comes back from outside the town. Stepping out of a door doesn't count.
@@ -199,6 +199,10 @@ Each step waits for the player to leave and come back, so the change is seen on 
   - Guests stand round the lawn and the pool, with music, until the player leaves the town (`FLAG_VILLA_PARTY`).
   - **Who comes:** Madam Goh, the inn's chef, a reporter and a dancing Ludicolo always. Uncle Seng and Deng if their numbers are in the Rotom Phone, Haru once he's been beaten, and Shelly if the player beat her in the Juran casino.
   - When the player comes back, the Ribbon Syndicate has the old palace (`FLAG_RESORT_HAS_SYNDICATE`), and four more people and Pokémon stand about the terraces.
+- **Step 4** (`FLAG_RESORT_HAS_CONTESTS`) starts when all four rooms have eight pieces and the player comes back from outside the town. It doesn't need the party to have happened.
+  - The contest hall opens, with a reporter, an usher and a contestant outside it.
+  - Four more yachts are moored in the cove. They're the one at the jetty again, put down by `Villa_OpenDoors`, so they aren't in Porymap.
+  - Eight people and Pokémon come to the two beaches and the jetty, and three townspeople notice.
 - **Steps never go back.** Packing the room away again doesn't send anybody home.
 
 ### The villa's rooms
@@ -253,6 +257,29 @@ Assumptions, made without asking the owner:
 
 **Flags:** 0x29A to 0x29C, and the daily 0x935.
 
+### The contest hall
+
+Built: `BattleResort_ContestHall`. It's the lobby that contests used to have, put back with the doorway, machine and blender for linked contests taken out. Contests themselves never left the game: only the way in had gone. There's no new art.
+
+| What | |
+|---|---|
+| **Reception** | Five contests, four ranks, and the Pokéblock Case for free. The old flow, in `data/scripts/contest_hall.inc` |
+| **Berry Blenders** | Three, for one, two or three partners. The farm's Berries finally have a second use |
+| **The judge** | Reads out a Pokémon's condition, how many more Pokéblocks it will eat, and which contest each of its moves suits (`src/contest_lobby.c`). The summary screen hides all of that (`C_HIDE_CONTEST_DATA`) |
+| **Frames on the left** | The last four winners, whoever they were |
+| **Frames on the right** | The player's own portraits, one for each contest. The artist offers one after a Master Rank win with 800 points or more, and gives the Artist Ribbon with the first |
+| **Leaflet** | How to start: blend, feed, show the judge, enter |
+
+Assumptions, made without asking the owner:
+
+- **Contest data stays hidden in the summary screen.** The Orchid summary has no contest page, so the judge does the job.
+- **Portraits hang in the hall,** as there's no museum for them.
+- **Opponents and prizes are Emerald's,** with Hoenn Pokémon and Trainers. Rewriting them is a job of its own.
+- **No linked contests.** The counter for them isn't there.
+- **Text in capitals** (POKéMON, CONTEST, BERRY) was put in ordinary case in the contest and blender scripts, the rank and contest names, and everywhere a Pokéblock's named in an item or its case. The old one-piece "POKéBLOCK" was hard to read in the new font. The contest and blender screens themselves still have some.
+
+**Flags:** 0x29D.
+
 ## What it needs
 
 | | |
@@ -305,13 +332,13 @@ Assumptions, made without asking the owner:
 | **B1** | Coast road, the avenue and its gateway, the Safari Zone building at the Gate, the Teleport fault, the signs, the Pass | Built 16 December 2026 |
 | **B1b** | The Battle Park as a theme park | Built 17 December 2026 |
 | **B2** | The resort's tileset, the boardwalk and the sleepy town: café, inn, Exchange Corner | Built 17 December 2026 |
-| **P2** | The guards and Pak's last battle, in the villa's four rooms (story in the tycoon plan) | B2, V1, Choi's and Pak's earlier parts, Tiksi |
+| **P2** | The guards and Pak's last battle, in the villa's four rooms. Planned in `tycoon_pak_last_battle.md` | B2, V1, Choi's and Pak's earlier parts, Tiksi |
 | **V1** | Villa de Pula and steps 1 and 2 | Built 17 December 2026, before P2. The keys come from the debug menu until Pak is there |
 | **V2** | Ribbon syndicate, step 3 | Built 17 December 2026 |
-| **V3** | Contests, step 4. The biggest of them | V2 |
+| **V3** | Contests, step 4 | Built 17 December 2026 |
 
 The Battle Park's entrance gets its "not open yet" check with the Mt. Drake scene.
 
 ## To decide
 
-Nothing is waiting. The villa's rooms and the assumptions under "The villa's rooms" are worth a look.
+Nothing is waiting. The assumptions under "The villa's rooms", "The Ribbon Syndicate" and "The contest hall" are worth a look.

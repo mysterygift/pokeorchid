@@ -2,7 +2,8 @@
 // The rules are in src/ranch.c, the numbers in src/data/ranch.h, the herd's screens in src/ranch_screens.c and the map in
 // dev_scripts/pinestamp_allotments/install_ranch.py.
 // FLAG_TEMP_11 to FLAG_TEMP_16 hide the six Pokémon in the paddock, and VAR_OBJ_GFX_ID_0 to 5 are what they look like. FLAG_TEMP_17 to 19
-// and VAR_OBJ_GFX_ID_6 to 8 are the hired hands'.
+// and VAR_OBJ_GFX_ID_6 to 8 are the hired hands'. FLAG_TEMP_1A hides the show's judge and visitors (data/scripts/ranch_shows.pory),
+// and FLAG_TEMP_1B the old sailor.
 
 mapscripts PinestampRanch_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
@@ -24,7 +25,7 @@ script PinestampRanch_EventScript_OpenRoad {
     }
     msgbox(format("I hoped you'd say that. DENG! {PLAYER} said yes!"))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     clearflag(FLAG_TEMP_15)
     addobject(LOCALID_PINESTAMP_DENG)
     playse(SE_M_ROCK_THROW)
@@ -34,16 +35,16 @@ script PinestampRanch_EventScript_OpenRoad {
     playse(SE_M_ROCK_THROW)
     callnative(Ranch_OpenRoad)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("DENG: Phew! That's the last of the rocks. Hello! I'm Deng. You must be {PLAYER}.\pUncle Seng never stops talking about you. “Best pak choi in Pinestamp”, he says."))
     msgbox(format("SENG: I only said it the once."))
     msgbox(format("DENG: I'll go on ahead and see if the barn's still standing. Come down the road when you're ready!"))
     closemessage
     startquest(QUEST_RANCH_PADDOCK)
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_PINESTAMP_DENG)
     delay(16)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     playfanfare(MUS_OBTAIN_ITEM)
     message(format("The road west is open!"))
     waitfanfare
@@ -90,6 +91,7 @@ script PinestampRanch_EventScript_Deng {
         waitfanfare
         waitmessage
     }
+    call(RanchTown_EventScript_TellLevel)
     callnative(Ranch_GetQuest)
     if (var(VAR_RESULT) == RANCH_QUEST_TO_DO) {
         call(PinestampRanch_EventScript_Hint)
@@ -108,6 +110,9 @@ script PinestampRanch_EventScript_Deng {
     if (var(VAR_0x8004) >= RANCH_QUEST_HANDS) {
         dynmultipush("Hired hands", 7)
     }
+    if (var(VAR_0x8004) >= RANCH_QUEST_COUNT) {
+        dynmultipush("The town", 10)
+    }
     setvar(VAR_0x8004, RANCH_BUILDING_HATCHERY)
     callnative(Ranch_CheckBuilding)
     if (var(VAR_RESULT) == TRUE) {
@@ -122,6 +127,21 @@ script PinestampRanch_EventScript_Deng {
     callnative(Ranch_CheckBuilding)
     if (var(VAR_RESULT) == TRUE) {
         dynmultipush("Another paddock", 9)
+    }
+    setvar(VAR_0x8004, RANCH_BUILDING_MILKING_SHED)
+    callnative(Ranch_CheckBuilding)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("A milking shed", 11)
+    }
+    setvar(VAR_0x8004, RANCH_BUILDING_BIG_BARN)
+    callnative(Ranch_CheckBuilding)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("A bigger barn", 12)
+    }
+    setvar(VAR_0x8004, RANCH_BUILDING_SHOW_RING)
+    callnative(Ranch_CheckBuilding)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("A show ring", 13)
     }
     callnative(Ranch_GetLoan)
     if (var(VAR_RESULT) != 0) {
@@ -160,6 +180,17 @@ script PinestampRanch_EventScript_Deng {
             call(PinestampRanch_EventScript_Build)
         case 9:
             setvar(VAR_0x8009, RANCH_BUILDING_PADDOCK2)
+            call(PinestampRanch_EventScript_Build)
+        case 10:
+            call(RanchTown_EventScript_OpenPage)
+        case 11:
+            setvar(VAR_0x8009, RANCH_BUILDING_MILKING_SHED)
+            call(PinestampRanch_EventScript_Build)
+        case 12:
+            setvar(VAR_0x8009, RANCH_BUILDING_BIG_BARN)
+            call(PinestampRanch_EventScript_Build)
+        case 13:
+            setvar(VAR_0x8009, RANCH_BUILDING_SHOW_RING)
             call(PinestampRanch_EventScript_Build)
         default:
             msgbox(format("Right, then. Back to work!"))
@@ -207,7 +238,7 @@ script(local) PinestampRanch_EventScript_OfferPaddock {
     msgbox(format("Then let's get some posts in the ground! Mind your feet."))
     closemessage
     copyvar(VAR_0x8004, VAR_0x8006)
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_SHOP)
     waitse
     playse(SE_M_STRENGTH)
@@ -217,7 +248,7 @@ script(local) PinestampRanch_EventScript_OfferPaddock {
     playse(SE_M_STRENGTH)
     callnative(Ranch_BuyPaddockHere)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     playfanfare(MUS_OBTAIN_ITEM)
     message(format("{PLAYER}'s first paddock!"))
     waitfanfare
@@ -316,6 +347,7 @@ script(local) PinestampRanch_EventScript_Lessons {
                     waitmessage
                 }
                 msgbox(format("One thing, though. A place this size costs a bit to keep up. Paint, nails, the odd hinge. It's ¥500 each market day, out of the account."))
+                msgbox(format("And it isn't only us it's paid for. Every time you sell something in Pinestamp, or pay somebody who lives there, the town does a bit better.\pAsk me about the town, when you've a minute. There are one or two things people have been hoping for."))
         }
         call(PinestampRanch_EventScript_NextLesson)
         callnative(Ranch_GetQuest)
@@ -357,11 +389,11 @@ script(local) PinestampRanch_EventScript_HandsLesson {
 script(local) PinestampRanch_EventScript_BringPair {
     msgbox(format("Wait there a minute. I've got two friends for you to meet."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playmoncry(SPECIES_WOOLOO, CRY_MODE_NORMAL)
     waitmoncry
     callnative(Ranch_BringPairHere)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("There! Two Wooloo. I brought them with me. You won't find any in the wild around here.\pGive them both some feed and a good brush, on the same day, and we'll see what they make of you."))
     msgbox(format("I've put a bit of feed in the bin to start you off."))
     return
@@ -426,8 +458,14 @@ script(local) PinestampRanch_EventScript_Tip {
             message(format("{STR_VAR_1} can't carry any more! Go and collect it, or it'll go to waste."))
         case RANCH_TIP_LOW_FEED:
             message(format("We're nearly out of feed. I'd top the bin up if I were you."))
+        case RANCH_TIP_SHOW:
+            message(format("It's show day! The judge is down at the ring until eight. Have you given somebody a good brush?"))
+        case RANCH_TIP_SAILOR:
+            message(format("There's an old sailor standing at our gate. I asked what he was after, and he said “a proper battle”. I said I'd tell you."))
+        case RANCH_TIP_SHOW_SOON:
+            message(format("The show's tomorrow! Whoever's going in, see that they get something to eat today."))
         case RANCH_TIP_READY:
-            message(format("Ready for you to collect: {STR_VAR_1}."))
+            message(gStringVar4)
         case RANCH_TIP_EGG_READY:
             message(format("There's an egg rocking about in the straw! It's ready when you are."))
         case RANCH_TIP_EGG:
@@ -453,19 +491,31 @@ script(local) PinestampRanch_EventScript_HowItWorks {
     if (var(VAR_0x8004) >= RANCH_QUEST_HANDS) {
         msgbox(format("If you hire somebody, you choose what they do. Field hands pick, water and sow the same again. Stock hands see to the animals. Stall keepers sell for you on market days.\pThey're not quite as good at it as you are, but they don't go wandering off round Tosa."))
         msgbox(format("They're paid every market day, out of the account. If there isn't enough, they stay at home until there is. Nobody here works for nothing, but nobody walks out, either."))
+        msgbox(format("If there's a Ponyta or a Mudbray here that's old enough, you could have a driver, too. Changu Airport's cargo hall pays a quarter more than the market does. It doesn't do much for Pinestamp, though."))
+    }
+    if (var(VAR_0x8004) >= RANCH_QUEST_COUNT) {
+        msgbox(format("The town grows when you sell to it, hire from it, or help with something on its list. It never shrinks, so take your time.\pAnd if you sign a contract, put that much by. I'll hand it over when the market shuts, before anybody else can sell it."))
+        msgbox(format("With a ring, there'd be a show every other week. Good stars and a good brush go a long way, and so does knowing you. Tauros were born for it, if you ask me."))
     }
     return
 }
 
-// VAR_0x8009 = RANCH_BUILDING_BUNKHOUSE or _PADDOCK2. It says what it costs, and starts on "No"
+// VAR_0x8009 = RANCH_BUILDING_*, any but the first paddock and the hatchery. It says what it costs, and starts on "No"
 script(local) PinestampRanch_EventScript_Build {
     showmoneybox(17, 0) // before the price, as it uses STR_VAR_1 too
     copyvar(VAR_0x8004, VAR_0x8009)
     callnative(Ranch_CheckBuilding)
-    if (var(VAR_0x8009) == RANCH_BUILDING_BUNKHOUSE) {
-        message(format("A bunkhouse, next to the barn? Three beds, a stove, and a door that shuts. You could have three people here at once.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
-    } else {
-        message(format("Another paddock? There's room to the west. Six more places, and a pond this time!\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+    switch (var(VAR_0x8009)) {
+        case RANCH_BUILDING_BUNKHOUSE:
+            message(format("A bunkhouse, next to the barn? Three beds, a stove, and a door that shuts. You could have three people here at once.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+        case RANCH_BUILDING_MILKING_SHED:
+            message(format("A milking shed? We'd shear in there, as well. Everything would be in one place, so you could collect the lot in one go.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+        case RANCH_BUILDING_BIG_BARN:
+            message(format("A bigger barn, past the hatchery? That'd make room for eighteen. And that really is as many as I can count.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+        case RANCH_BUILDING_SHOW_RING:
+            message(format("A show ring! Pinestamp used to have a show every other week. We'd get a judge from Juran City, prizes, and people who'd pay more for our young ones.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+        default:
+            message(format("Another paddock? There's room to the west. Six more places, and a pond this time!\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
     }
     waitmessage
     call(PinestampRanch_EventScript_AskSend)
@@ -483,7 +533,7 @@ script(local) PinestampRanch_EventScript_Build {
     }
     msgbox(format("Right! Stand back, and mind your toes."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_SHOP)
     waitse
     playse(SE_M_STRENGTH)
@@ -494,12 +544,19 @@ script(local) PinestampRanch_EventScript_Build {
     copyvar(VAR_0x8004, VAR_0x8009)
     callnative(Ranch_BuildHere)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     playfanfare(MUS_OBTAIN_ITEM)
-    if (var(VAR_0x8009) == RANCH_BUILDING_BUNKHOUSE) {
-        message(format("The bunkhouse is built! There's room for three hands now."))
-    } else {
-        message(format("The second paddock's ready! There's room for six more now."))
+    switch (var(VAR_0x8009)) {
+        case RANCH_BUILDING_BUNKHOUSE:
+            message(format("The bunkhouse is built! There's room for three hands now."))
+        case RANCH_BUILDING_MILKING_SHED:
+            message(format("The milking shed's ready! Everything can be collected there in one go."))
+        case RANCH_BUILDING_BIG_BARN:
+            message(format("The big barn is built! There's room for eighteen Pokémon now."))
+        case RANCH_BUILDING_SHOW_RING:
+            message(format("The show ring's ready! The sign beside it says when the next show is."))
+        default:
+            message(format("The second paddock's ready! There's room for six more now."))
     }
     waitfanfare
     waitmessage
@@ -529,11 +586,11 @@ script(local) PinestampRanch_EventScript_Hands {
             call(PinestampRanch_EventScript_AskSend)
             if (var(VAR_RESULT) == 0) {
                 closemessage
-                fadescreen(FADE_TO_BLACK)
+                fadescreenswapbuffers(FADE_TO_BLACK)
                 copyvar(VAR_0x8004, VAR_0x8009)
                 callnative(Ranch_LetGoHere)
                 delay(16)
-                fadescreen(FADE_FROM_BLACK)
+                fadescreenswapbuffers(FADE_FROM_BLACK)
                 msgbox(format("{STR_VAR_1} went back to town."))
                 return
             }
@@ -550,7 +607,7 @@ script(local) PinestampRanch_EventScript_Hands {
 // VAR_0x8009 = who
 script(local) PinestampRanch_EventScript_Hire {
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     copyvar(VAR_0x8004, VAR_0x8009)
     callnative(Ranch_HireHere)
     copyvar(VAR_0x8008, VAR_RESULT)
@@ -558,14 +615,14 @@ script(local) PinestampRanch_EventScript_Hire {
     callnative(Ranch_GetPersonHere)
     delay(30)
     if (var(VAR_0x8008) != RANCH_HIRE_DONE) {
-        fadescreen(FADE_FROM_BLACK)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
         playse(SE_FAILURE)
         msgbox(format("It didn't work out with {STR_VAR_1} just now."))
         return
     }
     playse(SE_SHOP)
     waitse
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     playfanfare(MUS_OBTAIN_ITEM)
     message(format("{STR_VAR_1} works at the ranch now!"))
     waitfanfare
@@ -615,7 +672,7 @@ script(local) PinestampRanch_EventScript_BuyHatchery {
     hidemoneybox
     msgbox(format("Right! I've got the planks already. I was hoping you'd say that."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_SHOP)
     waitse
     playse(SE_M_STRENGTH)
@@ -626,7 +683,7 @@ script(local) PinestampRanch_EventScript_BuyHatchery {
     setvar(VAR_0x8004, RANCH_BUILDING_HATCHERY)
     callnative(Ranch_BuildHere)
     delay(30)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     playfanfare(MUS_OBTAIN_ITEM)
     message(format("The hatchery's built! There's room for two pairs now."))
     waitfanfare
@@ -681,13 +738,13 @@ script(local) PinestampRanch_EventScript_Order {
         return
     }
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     callnative(Ranch_SellToOrderHere)
     copyvar(VAR_0x8009, VAR_RESULT)
     delay(16)
     playse(SE_SHOP)
     waitse
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     if (var(VAR_0x8009) == TRUE) {
         msgbox(format("{STR_VAR_1} went off without a backward glance. It's going to be spoilt rotten.\pThey paid ¥{STR_VAR_2}, and it's gone in the ranch's account."))
     }
@@ -816,6 +873,13 @@ script PinestampRanch_EventScript_DengRings {
             } else {
                 pokenavcall(PinestampRanch_Text_LoanShort)
             }
+        case RANCH_NEWS_TOWN:
+            switch (var(VAR_0x8005)) {
+                case 2: pokenavcall(RanchTown_Text_Level2)
+                case 3: pokenavcall(RanchTown_Text_Level3)
+                case 4: pokenavcall(RanchTown_Text_Level4)
+                default: pokenavcall(RanchTown_Text_Level5)
+            }
         default: pokenavcall(PinestampRanch_Text_StoreFull)
     }
     waitmessage
@@ -939,13 +1003,13 @@ script(local) PinestampRanch_EventScript_TakeAnimal {
     }
     if (var(VAR_RESULT) == YES) {
         closemessage
-        fadescreen(FADE_TO_BLACK)
+        fadescreenswapbuffers(FADE_TO_BLACK)
         callnative(Ranch_TakeHere)
         removeobject(VAR_LAST_TALKED)
         callnative(UpdateFollowingPokemon)
         playse(SE_BALL_OPEN)
         delay(16)
-        fadescreen(FADE_FROM_BLACK)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
         msgbox(format("{STR_VAR_1} joined your party!"))
     }
     closemessage
@@ -979,7 +1043,7 @@ script PinestampRanch_EventScript_Place {
     lockall
     callnative(Ranch_GetPlace)
     switch (var(VAR_RESULT)) {
-        case RANCH_PLACE_BARN:
+        case RANCH_PLACE_BARN: case RANCH_PLACE_BIG_BARN:
             call(PinestampRanch_EventScript_OpenHerd)
             releaseall
             end
@@ -1011,6 +1075,14 @@ script PinestampRanch_EventScript_Place {
             end
         case RANCH_PLACE_BUNKHOUSE_SIGN:
             msgbox(format("“Bunkhouse. Boots off!”\nThere's a little bed painted on it."))
+        case RANCH_PLACE_BALES:
+            msgbox(format("Bales of hay. Deng's stacked them up like stairs, and swears it was an accident."))
+        case RANCH_PLACE_MILKING_SHED:
+            call(PinestampRanch_EventScript_Shed)
+        case RANCH_PLACE_CHURN: case RANCH_PLACE_CHURN2:
+            msgbox(format("A milk churn. It's cold to the touch, and shinier than anything else here."))
+        case RANCH_PLACE_RING_SIGN:
+            call(RanchShow_EventScript_Sign)
         case RANCH_PLACE_TROUGH2:
             msgbox(format("Fresh water, and somebody's hoofprint on the rim."))
         case RANCH_PLACE_HAY2:
@@ -1027,6 +1099,36 @@ script PinestampRanch_EventScript_Place {
     closemessage
     releaseall
     end
+}
+
+// Everything at once, with or without somebody to round them up
+script(local) PinestampRanch_EventScript_Shed {
+    callnative(Ranch_GetShedHere)
+    if (var(VAR_0x8005) == TRUE) {
+        msgbox(format("The milking shed. The lights hum, and dim a bit whenever {STR_VAR_3} yawns."))
+    } else {
+        msgbox(format("The milking shed. There's a hand crank for the lights. A Mareep would be less trouble."))
+    }
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("There's nothing to collect just now."))
+        return
+    }
+    callnative(Ranch_GetShedHere) // again, as the first message used gStringVar4
+    msgbox(gStringVar4, MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    callnative(Ranch_CollectAllHere)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("There's no room for any of it! It can wait here until there is."))
+        return
+    }
+    playse(SE_M_SAND_ATTACK)
+    msgbox(format("{PLAYER} collected everything that was ready, all {STR_VAR_1} of it."))
+    if (var(VAR_0x8005) == FALSE) {
+        msgbox(format("Well, nearly everything. There wasn't room for the rest, so it can wait here."))
+    }
+    return
 }
 
 script(local) PinestampRanch_EventScript_FillBin {
@@ -1056,4 +1158,51 @@ script PinestampRanch_EventScript_Sign {
         msgbox(format("“Pinestamp Ranch”\n“{PLAYER} and Deng”"), MSGBOX_SIGN)
     }
     end
+}
+
+// ---- The old sailor, by the gate once the ranch is finished and the player's Champion. Beating him is the way to the Sevii Islands ----
+
+script PinestampRanch_EventScript_OldSailor {
+    lock
+    faceplayer
+    if (defeated(TRAINER_OLD_SAILOR)) {
+        if (flag(FLAG_VOYAGE_SEVII)) {
+            msgbox(format("You found him, then? Ha! I knew he'd still be afloat. Here, I'll write the word down for you again."))
+        } else {
+            msgbox(format("Still here? I'd have thought you'd be halfway to Wavebreak Town by now. Forgotten the word, have you? Here."))
+        }
+        goto(PinestampRanch_EventScript_OldSailorsWord)
+    }
+    msgbox(format("Ahoy! You'll be the one with the ranch. And the Champion too, so they tell me in town.\pI've been walking inland for a week. I said I'd stop at the first place where nobody asked me what an anchor was. Your friend over there asked me what an anchor was."))
+    msgbox(format("Sixty years at sea, and I've battled in every port there is. I've never lost to a farmer, mind you.\pHow about it? Have you got time for an old sailor?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No hurry. I've waited longer for a tide."))
+        release
+        end
+    }
+    msgbox(format("That's the spirit! Batten down your hens!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_OLD_SAILOR, PinestampRanch_Text_OldSailorDefeat)
+    msgbox(format("Well, that's me sunk. By a farmer!\pIt's been a long time since anybody's done that. The last one was a shipmate of mine."))
+    msgbox(format("I used to sail with an old fella… last I saw him he said he was heading out to Wavebreak Town in the West."))
+    msgbox(format("If you ever see him, tell him this:"))
+    playfanfare(MUS_OBTAIN_ITEM)
+    goto(PinestampRanch_EventScript_OldSailorsWord)
+}
+
+script(local) PinestampRanch_EventScript_OldSailorsWord {
+    closemessage
+    setvar(VAR_0x8006, VOYAGE_DEST_SEVII)
+    callnative(Voyage_ShowPassword)
+    waitstate
+    waitfanfare
+    if (!flag(FLAG_VOYAGE_SEVII)) {
+        msgbox(format("He'll know who it's from. And if you forget it, come and find me. I like it here. It doesn't rock."))
+    }
+    release
+    end
+}
+
+text PinestampRanch_Text_OldSailorDefeat {
+    format("All hands lost!")
 }

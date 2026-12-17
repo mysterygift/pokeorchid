@@ -1,0 +1,37 @@
+// Sliding ice. dev_scripts/tiksi/frigo.py proves that the room can be solved and that nobody can be trapped. Run it with --check after moving
+// anything, people included.
+mapscripts FrigoCave_Room1_MapScripts {}
+
+script FrigoCave_Room1_EventScript_Vidar {
+    trainerbattle_single(TRAINER_VIDAR, FrigoCave_Room1_Text_VidarIntro, FrigoCave_Room1_Text_VidarDefeat)
+    msgbox(FrigoCave_Room1_Text_VidarPost, MSGBOX_AUTOCLOSE)
+}
+
+text FrigoCave_Room1_Text_VidarIntro {
+    format("Don't fight the ice, Outsider. Fight me. The ice you only wait for.")
+}
+
+text FrigoCave_Room1_Text_VidarDefeat {
+    format("I slipped.")
+}
+
+text FrigoCave_Room1_Text_VidarPost {
+    format("You can't stop on it. So look where you'd stop before you start.")
+}
+
+script FrigoCave_Room1_EventScript_Siv {
+    trainerbattle_single(TRAINER_SIV, FrigoCave_Room1_Text_SivIntro, FrigoCave_Room1_Text_SivDefeat)
+    msgbox(FrigoCave_Room1_Text_SivPost, MSGBOX_AUTOCLOSE)
+}
+
+text FrigoCave_Room1_Text_SivIntro {
+    format("It knew you were coming before I did, Outsider. The giant. It's awake, and it's bored.")
+}
+
+text FrigoCave_Room1_Text_SivDefeat {
+    format("It's less bored now.")
+}
+
+text FrigoCave_Room1_Text_SivPost {
+    format("The next room's floor doesn't like to be stepped on twice.")
+}
