@@ -8309,6 +8309,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_PINESTAMP_RANCH_HANDS",
+      "name": "PinestampRanch_Hands_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampRanch",
+      "border_filepath": "data/layouts/PinestampRanch_Hands/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampRanch_Hands/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_BATTLE_RESORT_CONTEST_HALL",
       "name": "BattleResort_ContestHall_Layout",
       "width": 31,
