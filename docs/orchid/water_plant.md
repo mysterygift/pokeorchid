@@ -23,6 +23,7 @@ All from 17 December 2026.
 - **Courtney returns.** The player has to fight her off in **the cave at the top of Kantu Peak**, before the final Tosa encounter with Matt.
 - **Marlin Co. moves to the Industrial Park by Changu,** and nothing of it stays in Inka City, which already has the Desalination Plant. See "Marlin Co. moves to the Industrial Park".
 - **The final Tosa encounter with Matt is on a big ship anchored off the coast of Wavebreak Town.** It isn't under Changu Airport.
+- **The League stays shut until Matt is beaten on the ship.**
 
 Already decided elsewhere, and kept to here:
 
@@ -41,7 +42,7 @@ Already decided elsewhere, and kept to here:
 | **Nobody gives the player Waterfall.** No Tosa script hands out HM07 (Surf is in Senoko City, Dive in Corral City) | Without it there's no way up to Kantu Peak, so this story has to hand it over. It already needs `FLAG_BADGE08_GET`, so nobody can be early |
 | **Surf and Waterfall are enough.** I walked both maps with a script. Either river reaches the Peak, and from there it's stairs, one short swim and the cave door at (34, 18) | The Peak's map can stay as it is |
 | **There are two empty floors under Changu Airport.** `ChanguAirport_HiddenBase` leads to `_B1F` (48 x 44, five bare rooms, warp pads), and `_B2F` is a copy of it that no warp reaches | They aren't part of this story any more, now that Matt is on the ship. See question 1 |
-| **Nothing stops a player with eight Badges walking into the League.** The guards check the Badges and nothing else | They could become Champion with Courtney and Matt still waiting. See question 2 |
+| **Nothing stops a player with eight Badges walking into the League.** The guards check the Badges and nothing else | They could become Champion with Courtney and Matt still waiting. The owner wants the League shut until then. See "The League waits" |
 | **The word "Aquifer" is never said in the game.** It's only in script names and plans | The officials can use it without confusion, as long as nobody in Pinestamp does |
 | **67 flags are free, not the 299 in the Power Plant plan.** That figure counts every line with `FLAG_UNUSED` in it, used ones too. Another 37 are cleared every day, so they're no good for a story | The three plans together need about 55. It fits, but it's worth counting before each phase |
 
@@ -72,6 +73,31 @@ The plant is under construction up to stage 6 and opens at 7, right before the L
 ### Where Haru is
 
 Haru helps at stages 5 and 6, then leaves for the League, where they're Champion. At the cave they say nothing about the League, so the surprise in the last room still works.
+
+### The League waits
+
+**The owner's decision, 17 December 2026.** How it's done is a suggestion.
+
+**Where:** the two guards at the Elite Four's door, inside the League (`EverGrandeCity_PokemonLeague_1F`). After the eight Badges they check one thing more, that Matt has been beaten. Challenger's Trail and Victory Village stay open, so the player can look round, shop and heal.
+
+**Why, in the story:** Captain Stern is one of the Elite Four, and is out at sea looking for Torrent's ships. There's no League with three.
+
+With all eight Badges, but not Matt:
+
+> Guard: Eight Badges! But the League can't open. We're one short.
+> Guard: Captain Stern's at sea, looking for Team Torrent's ships.
+
+Then one hint, by stage, so nobody is stuck:
+
+| Stage | The hint |
+|---|---|
+| Up to 4 | Guard: It all began with the water, the captain says. Try the towns. |
+| 5 | Guard: Something's wrong at Kantu Falls. They could use you there. |
+| 6 | Guard: The captain's after one big ship. Ask about Marlin Co. |
+
+**What this makes compulsory.** The League now needs everything before it: the Power Plant, the Desalination Plant, Archie in the control tower, Courtney and Matt. Today it only needs the Badges. So each of those has to be possible to find and impossible to lock yourself out of, and W8 tests that. Until Archie is beaten, the stage-4 hint should name the control tower instead.
+
+**Saves from before this.** The guards skip every check once `FLAG_ENTERED_ELITE_FOUR` is set, so nobody who has already been let in is shut out again.
 
 ## The petition
 
@@ -605,7 +631,7 @@ Each can be tested on its own with a debug switch that sets the stage.
 | W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts | Mockups picked |
 | W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards | W4, W5, and her sprites |
 | W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, then the ship. It also opens the plant. The sign and the Park's first lines can go in with W2, and the ship at anchor with W3 | W6, and the ship's mockups picked |
-| W8 | **The League's door** (question 2), and a play-through from Badge 5 to the Hall of Fame | W7 |
+| W8 | **The League's door,** with the guards' hints, and a play-through from Badge 5 to the Hall of Fame | W7 |
 
 ### Mockups I'd make
 
@@ -626,7 +652,7 @@ None is drawn yet. In this order:
 ## Questions for the owner
 
 1. **What goes in the two empty floors under Changu Airport?** Matt isn't there any more, but B1F can still be reached after Archie, and it's bare. I'd lock its door until there's a story for it.
-2. **Should the League wait for it?** I'd say yes. Captain Stern is out looking for Torrent's ships, and there's no League with only three of the Elite Four. The guards say so until Matt is beaten.
+2. ~~Should the League wait for it?~~ **Decided: yes.** It stays shut until Matt is beaten.
 3. **Is Marlin Co.'s water money the reason Courtney attacks?** I'd say yes. It ties the company, the shortage and the new plant together.
 4. **Is Courtney arrested at the end, or does she escape again?** I'd have her arrested, so this one is a real win.
 5. **Does digging leave a mark?** I'd leave one pond in the Reserve a little lower for good.
