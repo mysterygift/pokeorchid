@@ -828,7 +828,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Cottage: next size"),       DebugAction_ExecuteScript, Debug_EventScript_AllotmentCottage },
     { COMPOUND_STRING("Cottage: furniture"),       DebugAction_ExecuteScript, Debug_EventScript_AllotmentFurniture },
     { COMPOUND_STRING("Villa: keys, or start over"), DebugAction_ExecuteScript, Debug_EventScript_VillaKeys },
-    { COMPOUND_STRING("Villa: visitors come"),    DebugAction_ExecuteScript, Debug_EventScript_VillaNextStep },
+    { COMPOUND_STRING("Villa: the town's next step"), DebugAction_ExecuteScript, Debug_EventScript_VillaNextStep },
     { COMPOUND_STRING("Tycoon: next act"),         DebugAction_ExecuteScript, Debug_EventScript_TycoonAct },
     { COMPOUND_STRING("Tycoon: next contract"),    DebugAction_ExecuteScript, Debug_EventScript_TycoonContract },
     { COMPOUND_STRING("Tycoon: more grip"),        DebugAction_ExecuteScript, Debug_EventScript_TycoonGrip },

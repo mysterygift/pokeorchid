@@ -1,6 +1,7 @@
 // Villa de Pula, and how Battle Resort grows round it (docs/orchid/battle_resort.md, "How it grows"). The rooms' furniture is
 // src/cottage.c's, like the farm cottage's. Everything here is kept in flags.
 #include "global.h"
+#include "battle_setup.h"
 #include "cottage.h"
 #include "decoration_inventory.h"
 #include "event_data.h"
@@ -12,6 +13,7 @@
 #include "constants/flags.h"
 #include "constants/layouts.h"
 #include "constants/map_groups.h"
+#include "constants/opponents.h"
 
 STATIC_ASSERT(VILLA_FIRST_SLOT + VILLA_ROOM_COUNT <= SECRET_BASES_COUNT, VillaRoomsHaveSlots);
 
@@ -33,6 +35,7 @@ static const struct { u16 flag; u8 x, y; } sDoors[] =
 {
     {FLAG_VILLA_KEYS,          13, 11},
     {FLAG_VILLA_HAS_VISITORS,  37, 33},     // the furniture dealer's
+    {FLAG_RESORT_HAS_SYNDICATE, 55, 24},    // the old palace
 };
 
 bool32 Villa_IsFurnished(enum VillaRoom room)
@@ -48,23 +51,55 @@ static bool32 HasBeenAway(void)
     return gLastUsedWarp.mapGroup != MAP_GROUP(MAP_BATTLE_RESORT) || gLastUsedWarp.mapNum == MAP_NUM(MAP_RESORT_BOARDWALK);
 }
 
+u32 Villa_CountFurnished(void)
+{
+    u32 room, count = 0;
+
+    for (room = 0; room < VILLA_ROOM_COUNT; room++)
+        count += Villa_IsFurnished(room);
+    return count;
+}
+
+static void HideUnless(u32 flag, bool32 shown)
+{
+    if (shown)
+        FlagClear(flag);
+    else
+        FlagSet(flag);
+}
+
 // ON_TRANSITION
 void Villa_EnterTown(void)
 {
-    u32 room;
+    bool32 party;
 
     if (FlagGet(FLAG_VILLA_KEYS) && HasBeenAway())
     {
-        for (room = 0; room < VILLA_ROOM_COUNT; room++)
+        if (Villa_CountFurnished() != 0)
+            FlagSet(FLAG_VILLA_HAS_VISITORS);
+        if (FlagGet(FLAG_VILLA_PARTY))
         {
-            if (Villa_IsFurnished(room))
-                FlagSet(FLAG_VILLA_HAS_VISITORS);
+            FlagClear(FLAG_VILLA_PARTY);
+            FlagSet(FLAG_RESORT_HAS_SYNDICATE);
         }
     }
-    if (FlagGet(FLAG_VILLA_HAS_VISITORS))
-        FlagClear(FLAG_HIDE_VILLA_VISITORS);
-    else
-        FlagSet(FLAG_HIDE_VILLA_VISITORS);
+    HideUnless(FLAG_HIDE_VILLA_VISITORS, FlagGet(FLAG_VILLA_HAS_VISITORS));
+
+    // Whoever the player's helped comes to the party
+    party = FlagGet(FLAG_VILLA_PARTY);
+    HideUnless(FLAG_TEMP_RESORT_HIDE_PARTY, party);
+    HideUnless(FLAG_TEMP_RESORT_HIDE_SENG, party && FlagGet(FLAG_PINESTAMP_SENG_PHONE));
+    HideUnless(FLAG_TEMP_RESORT_HIDE_DENG, party && FlagGet(FLAG_PINESTAMP_DENG_PHONE));
+    HideUnless(FLAG_TEMP_RESORT_HIDE_HARU, party && FlagGet(FLAG_SYS_GAME_CLEAR));
+    HideUnless(FLAG_TEMP_RESORT_HIDE_SHELLY, party && HasTrainerBeenFought(TRAINER_JURAN_CASINO_SHELLY));
+    HideUnless(FLAG_TEMP_RESORT_HIDE_SYNDICATE, FlagGet(FLAG_RESORT_HAS_SYNDICATE));
+}
+
+// VAR_RESULT = whether there's a party to be had: two rooms furnished, and there hasn't been one
+void Villa_CanHaveParty(void)
+{
+    gSpecialVar_Result = (FlagGet(FLAG_VILLA_HAS_VISITORS) && !FlagGet(FLAG_VILLA_PARTY) && !FlagGet(FLAG_RESORT_HAS_SYNDICATE)
+                       && Villa_CountFurnished() >= VILLA_ROOMS_FOR_PARTY);
 }
 
 // ON_LOAD
@@ -141,6 +176,9 @@ void Villa_DebugKeys(void)
     }
     FlagClear(FLAG_VILLA_KEYS);
     FlagClear(FLAG_VILLA_HAS_VISITORS);
+    FlagClear(FLAG_VILLA_PARTY);
+    FlagClear(FLAG_RESORT_HAS_SYNDICATE);
+    FlagClear(FLAG_SYNDICATE_MEMBER);
     for (room = 0; room < VILLA_ROOM_COUNT; room++)
     {
         FlagClear(sRooms[room].sheetsFlag);
@@ -148,9 +186,14 @@ void Villa_DebugKeys(void)
     }
 }
 
-// As if a room had been furnished. The town changes the next time the player comes to it
+// As if a room had been furnished, then as if there'd been a party. The town changes the next time the player comes to it
 void Villa_DebugNextStep(void)
 {
+    if (FlagGet(FLAG_VILLA_HAS_VISITORS))
+    {
+        FlagClear(FLAG_VILLA_PARTY);
+        FlagSet(FLAG_RESORT_HAS_SYNDICATE);
+    }
     FlagSet(FLAG_VILLA_KEYS);
     FlagSet(FLAG_VILLA_HAS_VISITORS);
 }

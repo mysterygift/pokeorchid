@@ -653,6 +653,8 @@
     "BattleResort_VillaLounge",
     "BattleResort_VillaBedroom",
     "BattleResort_VillaTrophyRoom",
-    "BattleResort_FurnitureDealer"
+    "BattleResort_FurnitureDealer",
+    "BattleResort_Syndicate",
+    "BattleResort_SyndicateSpa"
   ]
 }

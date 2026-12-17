@@ -8287,6 +8287,28 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_BATTLE_RESORT_SYNDICATE",
+      "name": "BattleResort_Syndicate_Layout",
+      "width": 25,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattlePalace",
+      "border_filepath": "data/layouts/BattleResort_Syndicate/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_Syndicate/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_SYNDICATE_SPA",
+      "name": "BattleResort_SyndicateSpa_Layout",
+      "width": 17,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattlePalace",
+      "border_filepath": "data/layouts/BattleResort_SyndicateSpa/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_SyndicateSpa/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_PINESTAMP_RANCH_HANDS",
       "name": "PinestampRanch_Hands_Layout",
       "width": 48,

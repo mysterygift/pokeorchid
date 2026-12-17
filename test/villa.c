@@ -7,7 +7,11 @@
 #include "link.h"
 #include "malloc.h"
 #include "overworld.h"
+#include "pokemon.h"
+#include "ribbon_syndicate.h"
 #include "secret_base.h"
+#include "string_util.h"
+#include "text.h"
 #include "villa.h"
 #include "test/test.h"
 #include "constants/characters.h"
@@ -15,6 +19,7 @@
 #include "constants/flags.h"
 #include "constants/map_groups.h"
 #include "constants/metatile_behaviors.h"
+#include "constants/species.h"
 
 static const u16 sVillaMaps[VILLA_ROOM_COUNT] =
 {
@@ -47,6 +52,8 @@ static void EmptyVilla(void)
     ClearSecretBases();
     FlagClear(FLAG_VILLA_KEYS);
     FlagClear(FLAG_VILLA_HAS_VISITORS);
+    FlagClear(FLAG_VILLA_PARTY);
+    FlagClear(FLAG_RESORT_HAS_SYNDICATE);
     for (room = 0; room < VILLA_ROOM_COUNT; room++)
         FlagSet(sSheetFlags[room]);
 }
@@ -236,4 +243,112 @@ TEST("Villa: the dust sheets are only there until they're taken off")
     FlagSet(FLAG_VILLA_SHEETS_OFF_HALL);
     EnterMap(MAP_BATTLE_RESORT_VILLA_HALL);
     EXPECT_EQ(Cottage_GetFixtureAt(2 + MAP_OFFSET, 4 + MAP_OFFSET), COTTAGE_FIXTURE_NONE);
+}
+
+TEST("Villa: the party needs two furnished rooms, and the Ribbon Syndicate comes once the player's been away")
+{
+    u32 i, room, rooms;
+
+    PARAMETRIZE { rooms = 1; }
+    PARAMETRIZE { rooms = 2; }
+
+    EmptyVilla();
+    FlagSet(FLAG_VILLA_KEYS);
+    FlagSet(FLAG_VILLA_HAS_VISITORS);
+    for (room = 0; room < rooms; room++)
+    {
+        for (i = 0; i < VILLA_FURNISHED_PIECES; i++)
+            SetOut(&gSaveBlock1Ptr->secretBases[VILLA_FIRST_SLOT + room], i, DECOR_SMALL_CHAIR, i, 7);
+    }
+    Villa_CanHaveParty();
+    EXPECT_EQ(gSpecialVar_Result, rooms == 2);
+
+    FlagSet(FLAG_VILLA_PARTY);
+    gLastUsedWarp.mapGroup = MAP_GROUP(MAP_BATTLE_RESORT);
+    gLastUsedWarp.mapNum = MAP_NUM(MAP_BATTLE_RESORT_VILLA_HALL);
+    Villa_EnterTown();
+    EXPECT(FlagGet(FLAG_VILLA_PARTY));
+    EXPECT(!FlagGet(FLAG_RESORT_HAS_SYNDICATE));
+    EXPECT(!FlagGet(FLAG_TEMP_RESORT_HIDE_PARTY));
+    gLastUsedWarp.mapNum = MAP_NUM(MAP_RESORT_BOARDWALK);
+    Villa_EnterTown();
+    EXPECT(!FlagGet(FLAG_VILLA_PARTY));
+    EXPECT(FlagGet(FLAG_RESORT_HAS_SYNDICATE));
+    EXPECT(FlagGet(FLAG_TEMP_RESORT_HIDE_PARTY));
+    Villa_CanHaveParty();
+    EXPECT(!gSpecialVar_Result);
+}
+
+TEST("Ribbons: the Syndicate's are counted and read out with the rest, and a contest's ranks are a ribbon each")
+{
+    u32 held = 0;
+    u8 one = 1, two = 2, master = 4;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+
+    ZeroPlayerPartyMons();
+    CreateMon(mon, SPECIES_WOBBUFFET, 50, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonData(mon, MON_DATA_CHAMPION_RIBBON, &one);
+    SetMonData(mon, MON_DATA_COOL_RIBBON, &two);
+    gSpecialVar_0x8004 = 0;
+    for (gSpecialVar_0x8005 = 0; gSpecialVar_0x8005 < SYNDICATE_RIBBON_COUNT; gSpecialVar_0x8005++)
+    {
+        Syndicate_HasRibbon();
+        EXPECT(!gSpecialVar_Result);
+        Syndicate_GiveRibbon();
+        Syndicate_HasRibbon();
+        EXPECT(gSpecialVar_Result);
+    }
+    Syndicate_LookAtMon();
+    EXPECT(gSpecialVar_Result);
+    EXPECT_EQ(gSpecialVar_0x8006, 3 + SYNDICATE_RIBBON_COUNT);
+    EXPECT_EQ(Ribbons_CountKinds(GetMonData(mon, MON_DATA_RIBBONS)), 3 + SYNDICATE_RIBBON_COUNT);
+
+    // another Pokémon's better rank counts, and the same ribbon twice doesn't
+    Ribbons_AddTo(&held, GetMonData(mon, MON_DATA_RIBBONS));
+    Ribbons_AddTo(&held, GetMonData(mon, MON_DATA_RIBBONS));
+    SetMonData(mon, MON_DATA_COOL_RIBBON, &master);
+    Ribbons_AddTo(&held, GetMonData(mon, MON_DATA_RIBBONS));
+    EXPECT_EQ(Ribbons_CountKinds(held), 5 + SYNDICATE_RIBBON_COUNT);
+}
+
+TEST("Ribbons: every one at once can be read out, and each line fits in the box")
+{
+    u32 i, lines = 1;
+    u8 *start = gStringVar4, *end;
+
+    end = Ribbons_WriteList(gStringVar4, 0x7FFFFFF);
+    EXPECT(end - gStringVar4 < 900);
+    for (i = 0; gStringVar4 + i <= end; i++)
+    {
+        if (gStringVar4[i] == CHAR_NEWLINE || gStringVar4[i] == CHAR_PROMPT_CLEAR || gStringVar4[i] == EOS)
+        {
+            bool32 last = (gStringVar4[i] == EOS);
+
+            gStringVar4[i] = EOS;
+            EXPECT_LT(GetStringWidth(FONT_NORMAL, start, 0), 208);
+            start = &gStringVar4[i + 1];
+            if (last)
+                break;
+            lines++;
+        }
+    }
+    EXPECT_EQ(lines, 12 + 5);
+}
+
+TEST("Ribbons: a treatment makes a Pokémon fonder of the player, up to a point")
+{
+    u8 friendship;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+
+    PARAMETRIZE { friendship = 100; }
+    PARAMETRIZE { friendship = 250; }
+    PARAMETRIZE { friendship = 255; }
+
+    ZeroPlayerPartyMons();
+    CreateMon(mon, SPECIES_WOBBUFFET, 50, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+    gSpecialVar_0x8004 = 0;
+    Syndicate_Treat();
+    EXPECT_EQ(gSpecialVar_Result, friendship < 255);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_FRIENDSHIP), friendship == 100 ? 140 : 255);
 }

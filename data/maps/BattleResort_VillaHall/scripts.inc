@@ -171,12 +171,34 @@ Villa_EventScript_Books::
 
 Villa_EventScript_Ribbons::
 # 98 "data/maps/BattleResort_VillaHall/scripts.pory"
-	msgbox Villa_EventScript_Ribbons_Text_0, MSGBOX_SIGN
-	return
+	lockall
+# 99 "data/maps/BattleResort_VillaHall/scripts.pory"
+	goto_if_set FLAG_RESORT_HAS_SYNDICATE, Villa_EventScript_Ribbons_2
+# 107 "data/maps/BattleResort_VillaHall/scripts.pory"
+	msgbox Villa_EventScript_Ribbons_Text_2
+Villa_EventScript_Ribbons_1:
+# 109 "data/maps/BattleResort_VillaHall/scripts.pory"
+	releaseall
+	end
+
+Villa_EventScript_Ribbons_2:
+# 100 "data/maps/BattleResort_VillaHall/scripts.pory"
+	callnative Syndicate_CountCollection
+# 101 "data/maps/BattleResort_VillaHall/scripts.pory"
+	compare VAR_RESULT, 0
+	goto_if_gt Villa_EventScript_Ribbons_5
+# 104 "data/maps/BattleResort_VillaHall/scripts.pory"
+	msgbox Villa_EventScript_Ribbons_Text_1
+	goto Villa_EventScript_Ribbons_1
+
+Villa_EventScript_Ribbons_5:
+# 102 "data/maps/BattleResort_VillaHall/scripts.pory"
+	msgbox Villa_EventScript_Ribbons_Text_0
+	goto Villa_EventScript_Ribbons_1
 
 
 Villa_EventScript_Prizes::
-# 102 "data/maps/BattleResort_VillaHall/scripts.pory"
+# 114 "data/maps/BattleResort_VillaHall/scripts.pory"
 	msgbox Villa_EventScript_Prizes_Text_0, MSGBOX_SIGN
 	return
 
@@ -232,11 +254,24 @@ Villa_EventScript_Books_Text_0:
 	.string "Monday”, and one very worn cookbook.$"
 
 Villa_EventScript_Ribbons_Text_0:
-# 98 "data/maps/BattleResort_VillaHall/scripts.pory"
+# 102 "data/maps/BattleResort_VillaHall/scripts.pory"
+	.string "The last owner's ribbons have gone back\n"
+	.string "to the shop. This case is for yours now.\p"
+	.string "Different ribbons your Pokémon have\n"
+	.string "earned: {STR_VAR_1}$"
+
+Villa_EventScript_Ribbons_Text_1:
+# 104 "data/maps/BattleResort_VillaHall/scripts.pory"
+	.string "The last owner's ribbons have gone back\n"
+	.string "to the shop. There's room here for\l"
+	.string "yours.$"
+
+Villa_EventScript_Ribbons_Text_2:
+# 107 "data/maps/BattleResort_VillaHall/scripts.pory"
 	.string "A case of ribbons. Every one still has\n"
 	.string "its price tag on.$"
 
 Villa_EventScript_Prizes_Text_0:
-# 102 "data/maps/BattleResort_VillaHall/scripts.pory"
+# 114 "data/maps/BattleResort_VillaHall/scripts.pory"
 	.string "Cups and battle symbols, polished until\n"
 	.string "they shine. The name plates are blank.$"

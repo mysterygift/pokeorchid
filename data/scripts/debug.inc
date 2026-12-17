@@ -494,7 +494,7 @@ Debug_EventScript_VillaKeys::
 	release
 	end
 
-@ The town has visitors the next time the player comes to it
+@ The next time the player comes to the town it has visitors, and then the same again for the Ribbon Syndicate
 Debug_EventScript_VillaNextStep::
 	callnative Villa_DebugNextStep
 	release

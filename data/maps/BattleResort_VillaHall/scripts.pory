@@ -95,7 +95,19 @@ script Villa_EventScript_Books {
 }
 
 script Villa_EventScript_Ribbons {
-    msgbox(format("A case of ribbons. Every one still has its price tag on."), MSGBOX_SIGN)
+    lockall
+    if (flag(FLAG_RESORT_HAS_SYNDICATE)) {
+        callnative(Syndicate_CountCollection)
+        if (var(VAR_RESULT) > 0) {
+            msgbox(format("The last owner's ribbons have gone back to the shop. This case is for yours now.\pDifferent ribbons your Pokémon have earned: {STR_VAR_1}"))
+        } else {
+            msgbox(format("The last owner's ribbons have gone back to the shop. There's room here for yours."))
+        }
+    } else {
+        msgbox(format("A case of ribbons. Every one still has its price tag on."))
+    }
+    releaseall
+    end
 }
 
 script Villa_EventScript_Prizes {
