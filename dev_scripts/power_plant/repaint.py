@@ -8,7 +8,7 @@ import art, ppkit as K
 from PIL import Image
 
 ROOT = K.ROOT; T = 16; five = lambda c: tuple(v >> 3 for v in c[:3])
-PNG = {}
+PNG = {}; SKIPPED = []                                  # what was left alone: (pixel, metatile, colour there, colours expected)
 
 
 def png(path):
@@ -46,13 +46,13 @@ turn = lambda t, e: tuple(t[(7 - j if e >> 11 & 1 else j) * 8 + (7 - i if e >> 1
 
 
 def repaint(m, places, moving=range(0), shade=lambda c: c):
-    """places: [(old drawing, new drawing, x, y) in map pixels]; moving: animated slots, never touched; shade: what a new colour becomes in this map"""
+    """places: [(old drawing, new drawing, x, y) in map pixels, and for a piece with two looks, a test of (cell, metatile) that says which look that is]; moving: animated slots, never touched; shade: what a new colour becomes in this map"""
     want = defaultdict(list); tally = Counter()            # a place can have two old looks, such as the tanks' band before and after
-    for old, new, X, Y in places:
+    for old, new, X, Y, *when in places:
         for j in range(old.h):
             for i in range(old.w):
                 a, b = old.px[j][i], new.px[j][i]; assert bool(a) == bool(b)
-                if a and a != b: want[X + i, Y + j].append((a, shade(b)))
+                if a and a != b: want[X + i, Y + j].append((a, shade(b), when))
     uses = defaultdict(dict)                                # slot -> {(metatile, entry): its 64 new colours, or None where it stays as it is}
     for (x, y), ms in m.seen.items():
         for n in ms:
@@ -63,8 +63,8 @@ def repaint(m, places, moving=range(0), shade=lambda c: c):
                 for q in range(64):
                     at = x * T + k % 2 * 8 + q % 8, y * T + k // 2 * 8 + q // 8; p = next((p for p, t in lay if t[q]), None)
                     if at not in want or p is None: continue
-                    new = next((b for a, b in want[at] if max(abs(u - v) for u, v in zip(five(col[p][q]), five(a))) <= 2), None)
-                    if not new: tally["left alone, something else is drawn there"] += 1; continue
+                    new = next((b for a, b, when in want[at] if all(f((x, y), n) for f in when) and max(abs(u - v) for u, v in zip(five(col[p][q]), five(a))) <= 2), None)
+                    if not new: tally["left alone, something else is drawn there"] += 1; SKIPPED.append((at, n, col[p][q], [a for a, b, when in want[at] if all(f((x, y), n) for f in when)])); continue
                     if e[p] & 1023 in moving: tally["left alone, animated"] += 1; continue
                     col[p][q] = new; hit.add(p); tally["changed"] += 1
                 for p, _ in lay:
