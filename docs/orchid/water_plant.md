@@ -858,7 +858,7 @@ Each can be tested on its own with a debug switch that sets the stage.
 | W1 | **The stage counter,** the debug switch, and the water limits in every town | The Desalination Plant's flag |
 | W2 | **The petition:** five tables, the launch, signing, the result | W1 |
 | W3 | **Kantu Falls and the Reserve** at every stage. Built: see `water_plant_build.md` | W1, and mockups picked |
-| W4 | **The way up:** Meru's call, Haru, the sage, Waterfall (and its change to the seventh Badge), the Peak's grunts | W3 |
+| W4 | **The way up:** Meru's call, Haru, the sage, Waterfall (and its change to the seventh Badge), the Peak's grunts. Built: see `water_plant_build.md` | W3 |
 | W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts | Mockups picked |
 | W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards | W4, W5, and her sprites |
 | W6c | **The visitor centre,** outside and in, and Courtney's goodbye | W3 and W6, and mockups picked |

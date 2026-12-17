@@ -2,6 +2,7 @@
 #include "event_data.h"
 #include "fieldmap.h"
 #include "overworld.h"
+#include "script.h"
 #include "water_plant.h"
 #include "constants/power_plant.h"
 #include "constants/desalination_plant.h"
@@ -14,6 +15,8 @@
 #include "constants/water_plant.h"
 
 // The story after the Desalination Plant: docs/orchid/water_plant.md, and water_plant_build.md for what's built.
+extern const u8 KantuFalls_EventScript_MeruCall[];
+
 // The towns' lines are in their own scripts, and go by VAR_WATER_PLANT_STATE
 
 // Phases W6 and W7 put their flags here. Until then nothing sets them, and the story waits at WATER_PLANT_WARM_RIVER
@@ -188,15 +191,30 @@ static void PlacePetition(void)
 }
 
 // Everybody who's at the building site or the wells is on those two maps all the time, and only this stage's people show.
-// The maps' own scripts pick the layout
+// The maps' own scripts pick the layout. Torrent's two on Kantu Peak are there at the same stage as the warm river
 static void PlaceSite(void)
 {
     u32 i, map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8), stage = VarGet(VAR_WATER_PLANT_STATE);
 
-    if (map != MAP_KANTU_FALLS && map != MAP_NORTH_TOSA_RESERVE)
+    if (map != MAP_KANTU_FALLS && map != MAP_NORTH_TOSA_RESERVE && map != MAP_KANTU_PEAK)
         return;
     for (i = WATER_PLANT_PETITION; i < WATER_PLANT_STAGE_COUNT; i++)
         SetHidden(FLAG_TEMP_WATER_SITE_HIDE_1 + i - WATER_PLANT_PETITION, i != stage);
+    if (map == MAP_KANTU_FALLS && stage == WATER_PLANT_WARM_RIVER)
+    {
+        SetObjEventTemplateCoords(LOCALID_KANTU_FALLS_SAGE, 49, 41); // out from behind the trees, to meet the player
+        VarSet(VAR_TEMP_E, !FlagGet(FLAG_KANTU_FALLS_HARU_SEEN));    // Haru's triggers
+    }
+}
+
+// Meru rings once, in the first town the player is in at WATER_PLANT_WARM_RIVER. From ProcessPlayerFieldInput, so nothing else is going on
+bool32 WaterPlant_TryCall(void)
+{
+    if (VarGet(VAR_WATER_PLANT_STATE) != WATER_PLANT_WARM_RIVER || FlagGet(FLAG_KANTU_FALLS_MERU_CALLED) || !IsTown())
+        return FALSE;
+    FlagSet(FLAG_KANTU_FALLS_MERU_CALLED);
+    ScriptContext_SetupScript(KantuFalls_EventScript_MeruCall);
+    return TRUE;
 }
 
 // From RunOnLoadMapScript, on every map. The table's sprite only blocks its own square, so the ground blocks the other two

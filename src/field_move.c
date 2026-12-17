@@ -116,7 +116,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .unlockType = BADGE_UNLOCK,
         .moveID = MOVE_WATERFALL,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
-        .arg = IS_FRLG ? FLAG_TO_BADGE(FLAG_BADGE07_GET) : FLAG_TO_BADGE(FLAG_BADGE08_GET),
+        .arg = FLAG_TO_BADGE(FLAG_BADGE07_GET), // Orchid: Kantu Peak comes before the eighth Gym
     },
 
     [FIELD_MOVE_TELEPORT] =

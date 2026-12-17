@@ -1466,6 +1466,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/juran_casino_games.inc"
 	.include "data/scripts/kitakami.inc"
 	.include "data/scripts/tycoon_pak.inc"
+	.include "data/scripts/palm_train.inc"
 	.include "data/scripts/tycoon_choi.inc"
 	.include "data/scripts/map_preview.inc"
 
@@ -1566,3 +1567,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/NavelRock_Down11/scripts.inc"
 	.include "data/maps/NavelRock_Bottom/scripts.inc"
 	.include "data/maps/NineIsland_Gym/scripts.inc"
+	.include "data/maps/TrainCarriage/scripts.inc"

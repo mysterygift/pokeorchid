@@ -630,8 +630,8 @@
 #define TRAINER_HALEY_1                     604
 #define TRAINER_DEVI                        605
 #define TRAINER_LEADER_LANCE                606  // Sevii: Nine Island Gym (was TRAINER_VIVI)
-#define TRAINER_HALEY_2                     607 // FREE
-#define TRAINER_HALEY_3                     608 // FREE
+#define TRAINER_GRUNT_KANTU_PEAK_1          607  // Kantu Peak, by the cave (was TRAINER_HALEY_2)
+#define TRAINER_GRUNT_KANTU_PEAK_2          608  // Kantu Peak, by the cave (was TRAINER_HALEY_3)
 #define TRAINER_HALEY_4                     609 // FREE
 #define TRAINER_HALEY_5                     610 // FREE
 #define TRAINER_GEOK_LAN                    611

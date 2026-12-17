@@ -5296,3 +5296,47 @@ const u16 gTilesetPalettes_QuietWalk[][16] =
     INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/quiet_walk/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_TrainCarriage[] = INCGFX_U32("data/tilesets/secondary/train_carriage/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_TrainCarriage[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/train_carriage/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_KantuPeakMelting[] = INCGFX_U32("data/tilesets/secondary/kantu_peak_melting/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_KantuPeakMelting[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kantu_peak_melting/palettes/15.pal", ".gbapal"),
+};

@@ -16,6 +16,7 @@
   "connections": null,
   "object_events": [
     {
+      "local_id": "LOCALID_JURAN_PLATFORM_ATTENDANT",
       "graphics_id": "OBJ_EVENT_GFX_MAN_2",
       "x": 11,
       "y": 5,
@@ -25,8 +26,22 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "TosaRail_EventScript_PlatformAttendant",
+      "script": "PalmTrain_EventScript_Attendant",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JURAN_PLATFORM_PALM",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+      "x": 10,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalmTrain_EventScript_Meet",
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [

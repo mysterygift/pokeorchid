@@ -700,3 +700,9 @@ const u16 gMetatileAttributes_TosaReserveWells[] = INCBIN_U16("data/tilesets/sec
 // Sevii: Lance's Gym (dev_scripts/sevii/quiet_walk.py)
 const u16 gMetatiles_QuietWalk[] = INCBIN_U16("data/tilesets/secondary/quiet_walk/metatiles.bin");
 const u16 gMetatileAttributes_QuietWalk[] = INCBIN_U16("data/tilesets/secondary/quiet_walk/metatile_attributes.bin");
+
+const u16 gMetatiles_TrainCarriage[] = INCBIN_U16("data/tilesets/secondary/train_carriage/metatiles.bin");
+const u16 gMetatileAttributes_TrainCarriage[] = INCBIN_U16("data/tilesets/secondary/train_carriage/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuPeakMelting[] = INCBIN_U16("data/tilesets/secondary/kantu_peak_melting/metatiles.bin");
+const u16 gMetatileAttributes_KantuPeakMelting[] = INCBIN_U16("data/tilesets/secondary/kantu_peak_melting/metatile_attributes.bin");

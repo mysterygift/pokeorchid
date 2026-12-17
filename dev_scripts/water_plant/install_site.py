@@ -8,7 +8,7 @@
 Every block the map has now keeps its number and its tile slots in the new sets, so the squares that don't change stay byte for byte the same, and whatever
 shows across a map's edge still matches.
 
-usage, from the repo root: .venv/bin/python -B dev_scripts/water_plant/install_site.py road|falls|reserve [--dry]   (not again after editing the layouts in Porymap)"""
+usage, from the repo root: .venv/bin/python -B dev_scripts/water_plant/install_site.py road|falls|reserve|peak [--dry]   (not again after editing the layouts in Porymap)"""
 import os
 import struct
 import sys
@@ -242,5 +242,21 @@ def reserve(dry):
             im.crop((15 * 16, 5 * 16, 40 * 16, 60 * 16)).save(sys.argv[-1] + "/reserve_%d.png" % n) if "--show" in sys.argv else None
 
 
+def peak(dry):
+    import peak as K
+    sec = "kantu_peak"
+    P = kit.pair(sec)
+    used = {e >> 12 for r in kit.grid("KantuPeak")[0] for n in r for e in P.meta(n)} - set(range(6))
+    today, m = K.shelf(False), K.shelf(True)
+    pk, got = build("KantuPeak", {5: m}, edge("KantuFalls", "down"), {i: [tuple(c) for c in P.pal(i)] for i in used}, [i for i in range(6, 13) if i not in used], (K.X0, K.Y0, today))
+    files("KantuPeak", {"kantu_peak_melting": (pk, (5,))}, {5: ("Melting", got[5])}, dry)
+    w, h, v = stored("KantuPeak")
+    c = got[5]
+    was, now = walk(v, w, h, (34, 20)), walk(c, w, h, (34, 20))
+    print("the cave door:", (34, 18) in now, "the stairs:", (45, 24) in now, "lost:", sorted(was - now), "gained:", sorted(now - was), "first and last nine rows the same:", all(c[k] == v[k] for k in [*range(9 * w), *range((h - 9) * w, h * w)]))
+    if not dry:
+        print("differs from the mockup at", differ(render(c, w, h, "kantu_peak_melting"), m, K.X0, K.Y0))
+
+
 if __name__ == "__main__":
-    {"road": road, "falls": falls, "reserve": reserve}[sys.argv[1]]("--dry" in sys.argv)
+    {"road": road, "falls": falls, "reserve": reserve, "peak": peak}[sys.argv[1]]("--dry" in sys.argv)

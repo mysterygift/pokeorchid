@@ -9079,6 +9079,28 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_TRAIN_CARRIAGE",
+      "name": "TrainCarriage_Layout",
+      "width": 11,
+      "height": 5,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainCarriage",
+      "border_filepath": "data/layouts/TrainCarriage/border.bin",
+      "blockdata_filepath": "data/layouts/TrainCarriage/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_PEAK_MELTING",
+      "name": "KantuPeak_Melting_Layout",
+      "width": 58,
+      "height": 60,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuPeakMelting",
+      "border_filepath": "data/layouts/KantuPeak_Melting/border.bin",
+      "blockdata_filepath": "data/layouts/KantuPeak_Melting/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_NINE_ISLAND_GYM",
       "name": "NineIsland_Gym_Layout",
       "width": 15,

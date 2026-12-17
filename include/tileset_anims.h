@@ -38,6 +38,7 @@ void InitTilesetAnim_PowerPlantInside(void);
 void InitTilesetAnim_PowerPlantBasement(void);
 void InitTilesetAnim_PowerPlantGantry(void);
 void InitTilesetAnim_TimahGym(void);
+void InitTilesetAnim_TrainCarriage(void);
 void InitTilesetAnim_CorralGym(void);
 void InitTilesetAnim_BattlePark(void);
 void InitTilesetAnim_MoongroveGym(void);
