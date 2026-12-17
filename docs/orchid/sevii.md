@@ -2,7 +2,7 @@
 
 The Sevii Islands are an archipelago off the coast of Kanto. All of them are in the game, with Trainers, wild Pokémon and people to talk to, but there's no story. This is the plan for one: a League of eight Gyms, Tycoon Lee's hotels, what sleeps under the islands, and the last of Faba.
 
-Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: the ferry (S0), the groundwork (S1), One and Two Island with their Gyms (S2), and Seven Island with its Gym and the Tanoby chambers (S6). **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
+Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: S0 to S7, which is the ferry, the groundwork, the first seven islands with their Gyms, and the sea routes. **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
 
 The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside them:
 
@@ -13,6 +13,7 @@ The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside the
 | `gym_mirror_hall.png` | Lostelle's Gym |
 | `gym_boulders.png` | Crag's Gym |
 | `sea_routes.png` | The four plain sea routes, today and redrawn, with the places to dive |
+| `sea_maps.png` | The sea routes as they went into the game, each beside its sea floor |
 | `whirl_sea.png` | Whirl Sea, its island and the Bronze Shrine |
 | `ember_vents.png` | Ember Vents, the Tin Shrine and the way in from Mt. Ember |
 | `two_caves.png` | Soval Trench and Magma Pass |
@@ -274,16 +275,18 @@ Each island has a short quest, and each gives the main story one thing.
 
 ## The sea
 
-**Four of the sea routes are plain open water today.** `sea_routes.png` shows each one now and redrawn, with sandbars, shallows, small islets, reefs and rock spires, all from tiles the game has. The scripts check that no way through is cut off and that each edge meets its neighbour.
+**Four of the sea routes were plain open water.** They're now redrawn with sandbars, shallows, small islets, reefs and rock spires, all from tiles the game already had. `sea_maps.png` shows each one beside the sea floor under it. `sea_maps.py` proves that no way through is cut off, that the sides which lead nowhere are closed, and that there's open water above every place you can come up.
 
 | Route | Between | Size | What it's like |
 |---|---|---|---|
 | A, `SeviiSeaRouteA` | One and Two | 40 by 17 | Holiday water, with a sandbar to land on. Two places to dive |
 | B, `SeviiSeaRouteB` | Two and Three | 36 by 22 | Cliffs, and a short cut under the rocks. Two places to dive |
 | C, `SeviiSeaRouteC` | Four and Five | 40 by 24 | Quiet, with a long curved sandbar. Three places to dive |
-| D, `SeviiSeaRouteD` | Six and Seven | 40 by 48 | Dark water, with **Soval Trench** underneath. **Whirl Sea** (40 by 46) joins its north side |
+| D, `SeviiSeaRouteD` | Six and Seven | 40 by 54 | Dark water, with **Soval Trench** underneath: a long chasm with a cave at its north end, and a small one to the east. **Whirl Sea** (40 by 46) will join its north side in S11, through the reefs along the top |
 
-**Diving (owner)** uses Dive as it already works. The player has it from Uncle Raj in Corral City. Each place to dive needs an underwater map joined to the one above, as `Underwater_CorralCity_Gym` is. Down there: items, wild Pokémon, and the trench's closed mouth, which can be seen long before it opens.
+**Diving (owner)** uses Dive as it already works. The player has it from Uncle Raj in Corral City. Each route has a sea floor, `Underwater_SeviiSeaRouteA` to `D`, the same size as the map above it. Down there: nine items, wild Pokémon in the weed, and the trench's cave. **A boulder stands in front of the cave,** and the water round it is warm and moves slowly in and out. `FLAG_SEVII_TRENCH_OPEN` takes it away in S11, and the cave mouth behind it at (4, 4) needs its warp then.
+
+**People (built):** five new Trainers with Dylan, Rory and Lana (Lv. 58 to 65), and a quiet angler on route C's sandbar who hands over five Dive Balls.
 
 ## After the arc: four legendary Pokémon
 
@@ -387,7 +390,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S4** | Five Island (built) | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | Done: the punks' den, Lost Cave, the cellars, the Gym and the Badge all played in the game. Lee is in his suite only after his defeat in Tosa; before it, his manager answers the door. Saving in the dark carries on in the dark. Not judged: how hard the battles are |
 | **S5** | Six Island (built) | L | Lucy, her three games and the Silk Curtains. Green Path, Outcast Island, Pattern Bush and Altering Cave return | Done: played from the locked door to the Badge, at any hour of the day. You can walk there from the Water Path. Every curtain leads on, leaving shuffles them all, and a save made behind a curtain or in Pattern Bush carries on from there. All the route Trainers, items, doorways and crossings work. Not judged: how hard the battles are |
 | **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
-| **S7** | The sea routes | M | The four routes redrawn, the places to dive, and Soval Trench with its cave shut | Every route can be crossed both ways, and every dive comes back up |
+| **S7** | The sea routes (built) | M | The four routes redrawn, a sea floor under each, and Soval Trench with its cave shut | Done: every route crossed both ways, with a dive and a return on each. All the items and Trainers work, and a save made at the bottom of the trench carries on there. Not judged: how hard the battles are |
 | **S8** | Nine Island | M | The village, its rooms, the ferry and the region map | You can sail there with seven Badges and not with six |
 | **S9** | Navel Rock | L | The Rock, Lance, the Quiet Walk, the quake and the theft | The eighth Badge sets off chapter 6, with Holon done and without |
 | **S10** | The laboratory | L | The weather, Lee's last battle, the Dotted Hole, the lab, Faba, Looker and Anabel | It plays from the quake to the arrests, and Palkia appears |
@@ -421,6 +424,7 @@ Everything is in `dev_scripts/sevii/`:
 | `phase4.py` | S4's maps, Trainers, people and wild Pokémon. It can be run again |
 | `phase5.py` | S5's maps, Trainers, people and wild Pokémon. It can be run again |
 | `phase6.py` | S6's maps, Trainers, people, carved slabs and wild Unown. It can be run again |
+| `sea_routes.py`, `sea_maps.py`, `phase7.py` | The sea routes and their floors, the proofs, and S7's maps, Trainers, items and wild Pokémon. It can be run again |
 
 A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shut until its Leader comes home, and a line in `Debug_EventScript_SeviiOpenGyms` (`data/scripts/debug.inc`).
 

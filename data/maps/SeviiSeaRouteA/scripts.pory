@@ -2,21 +2,43 @@ mapscripts SeviiSeaRouteA_MapScripts {}
 
 script SeviiSeaRouteA_EventScript_Swimmer1 {
     trainerbattle_single(TRAINER_SEVII_DYLAN, SeviiSeaRouteA_Text_Swimmer1Intro, SeviiSeaRouteA_Text_Swimmer1Defeat)
-    msgbox(SeviiSeaRouteA_Text_Swimmer1Post, MSGBOX_AUTOCLOSE)
+    msgbox(format("Two Island's that way, past the sandbar. Stop for a minute when you get there. Everybody does."), MSGBOX_AUTOCLOSE)
 }
 
 text SeviiSeaRouteA_Text_Swimmer1Intro {
-    format("Crossing the strait? Race you... in battle!")
+    format("Crossing the strait? Race you… in battle!")
 }
 
 text SeviiSeaRouteA_Text_Swimmer1Defeat {
     format("You're faster than the current!")
 }
 
-text SeviiSeaRouteA_Text_Swimmer1Post {
-    format("This strait links One Island and Two Island.")
+script SeviiSeaRouteA_EventScript_Swimmer2 {
+    msgbox(format("My gran says nobody would swim here when she was little. The sea was grey, and it smelled.\pThen there was that accident in Hoenn, years ago, and it's been blue ever since. You won't hear anybody here complaining!"), MSGBOX_NPC)
 }
 
-script SeviiSeaRouteA_EventScript_Swimmer2 {
-    msgbox(format("This strait links One Island and Two Island."), MSGBOX_NPC)
+script SeviiSeaRouteA_EventScript_Posy {
+    trainerbattle_single(TRAINER_POSY, SeviiSeaRouteA_Text_PosyIntro, SeviiSeaRouteA_Text_PosyDefeat)
+    msgbox(format("There's a dark bit of water over there. Kip says it goes all the way down.\pI'm not putting my head in it to find out."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteA_Text_PosyIntro {
+    format("This is our sandbar! You can stay if you're good at battling.")
+}
+
+text SeviiSeaRouteA_Text_PosyDefeat {
+    format("Okay. You can stay.")
+}
+
+script SeviiSeaRouteA_EventScript_Kip {
+    trainerbattle_single(TRAINER_KIP, SeviiSeaRouteA_Text_KipIntro, SeviiSeaRouteA_Text_KipDefeat)
+    msgbox(format("If you can Dive, will you look in the dark water for me? Then come back and tell me what's there!"), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteA_Text_KipIntro {
+    format("I found a Krabby here, and now it's bigger than my head!")
+}
+
+text SeviiSeaRouteA_Text_KipDefeat {
+    format("It's still bigger than my head.")
 }

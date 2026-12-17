@@ -1670,6 +1670,12 @@
       "y": 10,
       "width": 3,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_SOVAL_TRENCH",
+      "name": "Soval Trench",
+      "height": 0,
+      "width": 0
     }
   ]
 }

@@ -50718,6 +50718,40 @@
           }
         },
         {
+          "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_A",
+          "base_label": "gSevii_UnderwaterSeviiSeaRouteA",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 59,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 56,
+                "max_level": 59,
+                "species": "SPECIES_CLAMPERL"
+              },
+              {
+                "min_level": 56,
+                "max_level": 60,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_MANTYKE"
+              },
+              {
+                "min_level": 58,
+                "max_level": 61,
+                "species": "SPECIES_LANTURN"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_SEVII_SEA_ROUTE_B",
           "base_label": "gSevii_SeviiSeaRouteB",
           "water_mons": {
@@ -50747,6 +50781,40 @@
                 "min_level": 62,
                 "max_level": 63,
                 "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_B",
+          "base_label": "gSevii_UnderwaterSeviiSeaRouteB",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_CLAMPERL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 61,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_HUNTAIL"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_GOREBYSS"
               }
             ]
           }
@@ -50841,6 +50909,40 @@
           }
         },
         {
+          "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_C",
+          "base_label": "gSevii_UnderwaterSeviiSeaRouteC",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GOREBYSS"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_SEVII_SEA_ROUTE_D",
           "base_label": "gSevii_SeviiSeaRouteD",
           "water_mons": {
@@ -50925,6 +51027,40 @@
                 "min_level": 59,
                 "max_level": 62,
                 "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_UNDERWATER_SEVII_SEA_ROUTE_D",
+          "base_label": "gSevii_UnderwaterSeviiSeaRouteD",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_HUNTAIL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOREBYSS"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_KINGDRA"
               }
             ]
           }

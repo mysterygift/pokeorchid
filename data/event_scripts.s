@@ -1530,3 +1530,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/FiveIsland_LostCave_Room12/scripts.inc"
 	.include "data/maps/FiveIsland_LostCave_Room13/scripts.inc"
 	.include "data/maps/FiveIsland_LostCave_Room14/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteA/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteB/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteC/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteD/scripts.inc"

@@ -1,13 +1,22 @@
 mapscripts SeviiSeaRouteB_MapScripts {}
 
 script SeviiSeaRouteB_EventScript_Swimmer1 {
-    msgbox(format("Sometimes Lapras swim past these islands. It's beautiful."), MSGBOX_NPC)
+    msgbox(format("Sometimes Lapras swim past these islands. It's beautiful.\pTread water and keep quiet, and they come quite close."), MSGBOX_NPC)
 }
 
-script SeviiSeaRouteB_EventScript_Swimmer2 {
-    msgbox(format("Two Island and Three Isle Port are joined by this strait."), MSGBOX_NPC)
+script SeviiSeaRouteB_EventScript_Mirela {
+    trainerbattle_single(TRAINER_MIRELA, SeviiSeaRouteB_Text_MirelaIntro, SeviiSeaRouteB_Text_MirelaDefeat)
+    msgbox(format("You can go round the rocks, or you can Dive and go under them. Under's prettier."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_MirelaIntro {
+    format("I came here for a week, and that was in spring! Come on, show me what you've got!")
+}
+
+text SeviiSeaRouteB_Text_MirelaDefeat {
+    format("Lovely. That beats a week at the office.")
 }
 
 script SeviiSeaRouteB_EventScript_Swimmer3 {
-    msgbox(format("Two Island and Three Isle Port are joined by this strait."), MSGBOX_NPC)
+    msgbox(format("Three Isle Port's just along the cliff. If you hear engines, it's only the bikers.\pWave at them. They love it."), MSGBOX_NPC)
 }

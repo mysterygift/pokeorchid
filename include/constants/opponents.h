@@ -638,11 +638,11 @@
 #define TRAINER_FARAH                       612
 #define TRAINER_ANDREA                      613
 #define TRAINER_CRISSY                      614
-#define TRAINER_RICK                        615  // FREE (Sevii)
-#define TRAINER_LYLE                        616  // FREE (Sevii)
-#define TRAINER_JOSE                        617  // FREE (Sevii)
-#define TRAINER_DOUG                        618  // FREE (Sevii)
-#define TRAINER_GREG                        619  // FREE (Sevii)
+#define TRAINER_THALASSA                    615  // Sevii: the sea between Six and Seven Island (was TRAINER_RICK)
+#define TRAINER_CADOC                       616  // Sevii: the sea between Six and Seven Island (was TRAINER_LYLE)
+#define TRAINER_MIRELA                      617  // Sevii: the sea between Two and Three Island (was TRAINER_JOSE)
+#define TRAINER_KIP                         618  // Sevii: the sea between One and Two Island (was TRAINER_DOUG)
+#define TRAINER_POSY                        619  // Sevii: the sea between One and Two Island (was TRAINER_GREG)
 #define TRAINER_OSWIN                       620  // Sevii: the Green Path (was TRAINER_KENT)
 #define TRAINER_JAMES_1                     621
 #define TRAINER_JAMES_2                     622 // FREE
