@@ -92,6 +92,7 @@ extern const struct Tileset gTileset_Desert;
 extern const struct Tileset gTileset_Pinestamp;
 extern const struct Tileset gTileset_PinestampFestival;
 extern const struct Tileset gTileset_PinestampAllotments;
+extern const struct Tileset gTileset_VillaDePula;
 extern const struct Tileset gTileset_PinestampTerraces;
 extern const struct Tileset gTileset_PinestampRanch;
 extern const struct Tileset gTileset_JuranCasinoBack;

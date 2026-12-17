@@ -1,4 +1,5 @@
-"""Villa de Pula's four rooms: hall, lounge, bedroom and trophy room. Mockups only: nothing here touches a tileset or a map.
+"""Villa de Pula's four rooms: hall, lounge, bedroom and trophy room, and the furniture dealer's showroom, which is drawn from the same set.
+Nothing here touches a tileset or a map: villa_install.py does that, from the same drawings.
 
 Two passes, as the owner asks for new tiles: PASS 1 is the plain drawing, PASS 2 adds perspective, shading and colour.
 The colours are the villa's own from outside (houses.py): white plaster, cedar slats, dark metal, plus the sea.
@@ -229,6 +230,26 @@ class Room:
             if self.p:
                 self.rect(k + 1, y + 4, k + 2, y + 4, a, True), self.rect(k, y + 5, k, y + 6, a, True), self.rect(k + 4, y + 13, k + 4, y + 14, c, True), self.rect(k + 5, y + 7, k + 5, y + 8, c, True)
 
+    def console(self, c):
+        """a narrow cabinet against the wall with the furniture catalogue lying open on it. One in every room, always the same"""
+        x, y = c * 16, 20
+        self.shadow(x + 1, y + 8, x + 14, y + 23)
+        self.rect(x + 1, y, x + 14, y + 10, C1, True), self.rect(x + 1, y + 11, x + 14, y + 23, C3, True)
+        if self.p:
+            self.rect(x + 1, y, x + 14, y, C2, True), self.rect(x + 14, y, x + 14, y + 10, C2, True)
+            self.rect(x + 1, y + 11, x + 14, y + 11, C4, True), self.rect(x + 1, y + 12, x + 1, y + 23, C2, True)
+            self.rect(x + 14, y + 11, x + 14, y + 23, C4, True), self.rect(x + 1, y + 23, x + 14, y + 23, C4, True)
+            self.rect(x + 3, y + 17, x + 12, y + 17, C4, True)                  # two drawers
+            for yy in (14, 20):
+                self.rect(x + 7, y + yy, x + 8, y + yy, D1, True)
+        for x0 in (x + 2, x + 8):                                       # the two pages, with a picture and some lines on them
+            self.rect(x0, y + 2, x0 + 5, y + 8, L1, True)
+        if self.p:
+            self.rect(x + 7, y + 2, x + 8, y + 8, L3, True), self.rect(x + 2, y + 9, x + 13, y + 9, C4, True), self.rect(x + 2, y + 1, x + 13, y + 1, C3, True)
+            self.rect(x + 3, y + 3, x + 5, y + 5, B1, True), self.rect(x + 3, y + 5, x + 5, y + 5, B2, True), self.rect(x + 3, y + 7, x + 5, y + 7, L3, True)
+            for yy in (3, 5, 7):
+                self.rect(x + 10, y + yy, x + 12, y + yy, L4 if yy == 3 else L3, True)
+
     def sheeted(self, x, y, w, h, top):
         """furniture under a dust sheet. top: how much of it is the top"""
         self.shadow(x, y + top // 2, x + w - 1, y + h - 1)
@@ -272,6 +293,7 @@ def hall(p, dusty=False):
     r.floor(), r.stone(9, 11), r.plaster(0, 14)
     r.slats(4, 4), r.slats(10, 10)
     r.door(2), r.door(7, 3), r.door(12)
+    r.console(4)
     r.mat(6, 3)
     if dusty:
         r.sheeted(34, 66, *CHAIR), r.sheeted(194, 66, *CHAIR)
@@ -281,7 +303,8 @@ def hall(p, dusty=False):
 def lounge(p, dusty=False):
     r = Room(16, 12, p)
     r.floor(), r.plaster(0, 15), r.slats(0, 1), r.glass(3, 12)
-    r.shelf(13 * 16 + 8, 6, 32, 36, 7, r.books)
+    r.console(1)
+    r.shelf(14 * 16, 6, 32, 36, 7, r.books)
     r.mat(7)
     if dusty:
         r.sheeted(66, 66, *SOFA), r.sheeted(162, 98, *CHAIR), r.sheeted(34, 130, *CHAIR), r.sheeted(2, 66, *CHAIR)
@@ -291,7 +314,8 @@ def lounge(p, dusty=False):
 def bedroom(p, dusty=False):
     r = Room(12, 10, p)
     r.floor(), r.plaster(0, 11), r.glass(1, 4, False), r.slats(6, 11)
-    r.bed(7 * 16 + 8, 20)
+    r.console(6)
+    r.bed(8 * 16, 20)
     r.mat(5)
     if dusty:
         r.sheeted(34, 98, *CHAIR)
@@ -304,11 +328,33 @@ def trophy(p, dusty=False):
     r.rug(4, 4, 8, 6)
     r.shelf(16, 6, 44, 36, 7, r.prizes), r.shelf(13 * 16 - 60, 6, 44, 36, 7, r.prizes)
     r.ribbons(72, 6, 64)
+    r.console(12)
     r.mat(6, 1)
     if dusty:
         r.sheeted(2, 98, *CHAIR), r.sheeted(162, 98, *CHAIR)
     return r
 
+
+def showroom(p):
+    """the furniture dealer's, in the white house by the Exchange Corner. The furniture on show is the game's own (villa_install.py)"""
+    r = Room(13, 10, p)
+    r.floor(), r.plaster(0, 12), r.slats(0, 0), r.slats(12, 12), r.slats(6, 6)
+    r.console(6)
+    r.mat(6, 1)
+    return r
+
+
+# What the squares are, as (first column, first row, last column, last row). villa_install.py turns these into blocks src/cottage.c can tell apart
+PLACES = {
+    "hall": {"door": [(6, 10, 8, 10)], "DoorLeft": [(2, 1, 2, 1)], "DoorMiddle": [(7, 1, 7, 1)], "doorside": [(6, 1, 6, 1), (8, 1, 8, 1)], "DoorRight": [(12, 1, 12, 1)],
+             "Catalogue": [(4, 1, 4, 2)], "Sheets": [(2, 4, 3, 5), (12, 4, 13, 5)]},
+    "lounge": {"door": [(7, 11, 8, 11)], "Catalogue": [(1, 1, 1, 2)], "Window": [(3, 1, 12, 1)], "Books": [(14, 0, 15, 2)],
+               "Sheets": [(0, 4, 1, 5), (4, 4, 7, 5), (10, 6, 11, 7), (2, 8, 3, 9)]},
+    "bedroom": {"door": [(5, 9, 6, 9)], "Catalogue": [(6, 1, 6, 2)], "Window": [(1, 1, 4, 1)], "Bed": [(8, 1, 10, 4)], "Sheets": [(2, 6, 3, 7)]},
+    "trophy": {"door": [(6, 10, 6, 10)], "Catalogue": [(12, 1, 12, 2)], "Ribbons": [(4, 0, 8, 1)], "Prizes": [(1, 0, 3, 2), (9, 0, 11, 2)],
+               "Sheets": [(0, 6, 1, 7), (10, 6, 11, 7)]},
+    "showroom": {"door": [(6, 9, 6, 9)], "Catalogue": [(6, 1, 6, 2)]},
+}
 
 ROOMS = (("Hall", hall), ("Lounge", lounge), ("Bedroom", bedroom), ("Trophy room", trophy))
 

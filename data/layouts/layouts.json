@@ -8153,6 +8153,105 @@
       "border_filepath": "data/layouts/BattleResort_Inn/border.bin",
       "blockdata_filepath": "data/layouts/BattleResort_Inn/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_HALL",
+      "name": "BattleResort_VillaHall_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaHall/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_HALL_SHEETS",
+      "name": "BattleResort_VillaHall_Sheets_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaHall_Sheets/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaHall_Sheets/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_LOUNGE",
+      "name": "BattleResort_VillaLounge_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaLounge/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaLounge/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_LOUNGE_SHEETS",
+      "name": "BattleResort_VillaLounge_Sheets_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaLounge_Sheets/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaLounge_Sheets/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_BEDROOM",
+      "name": "BattleResort_VillaBedroom_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaBedroom/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaBedroom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_BEDROOM_SHEETS",
+      "name": "BattleResort_VillaBedroom_Sheets_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaBedroom_Sheets/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaBedroom_Sheets/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_TROPHY_ROOM",
+      "name": "BattleResort_VillaTrophyRoom_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaTrophyRoom/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaTrophyRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_VILLA_TROPHY_ROOM_SHEETS",
+      "name": "BattleResort_VillaTrophyRoom_Sheets_Layout",
+      "width": 13,
+      "height": 11,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_VillaTrophyRoom_Sheets/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_VillaTrophyRoom_Sheets/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_FURNITURE_DEALER",
+      "name": "BattleResort_FurnitureDealer_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_VillaDePula",
+      "border_filepath": "data/layouts/BattleResort_FurnitureDealer/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_FurnitureDealer/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

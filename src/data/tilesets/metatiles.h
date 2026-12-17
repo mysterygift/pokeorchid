@@ -158,6 +158,9 @@ const u16 gMetatileAttributes_PinestampFestival[] = INCBIN_U16("data/tilesets/se
 const u16 gMetatiles_PinestampCottage[] = INCBIN_U16("data/tilesets/secondary/pinestamp_cottage/metatiles.bin");
 const u16 gMetatileAttributes_PinestampCottage[] = INCBIN_U16("data/tilesets/secondary/pinestamp_cottage/metatile_attributes.bin");
 
+const u16 gMetatiles_VillaDePula[] = INCBIN_U16("data/tilesets/secondary/villa_de_pula/metatiles.bin");
+const u16 gMetatileAttributes_VillaDePula[] = INCBIN_U16("data/tilesets/secondary/villa_de_pula/metatile_attributes.bin");
+
 const u16 gMetatiles_PinestampAllotments[] = INCBIN_U16("data/tilesets/secondary/pinestamp_allotments/metatiles.bin");
 const u16 gMetatileAttributes_PinestampAllotments[] = INCBIN_U16("data/tilesets/secondary/pinestamp_allotments/metatile_attributes.bin");
 

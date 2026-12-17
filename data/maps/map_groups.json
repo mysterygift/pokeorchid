@@ -645,6 +645,11 @@
     "BattleResort_Cafe",
     "BattleResort_Inn",
     "BattleResort_House1",
-    "BattleResort_House2"
+    "BattleResort_House2",
+    "BattleResort_VillaHall",
+    "BattleResort_VillaLounge",
+    "BattleResort_VillaBedroom",
+    "BattleResort_VillaTrophyRoom",
+    "BattleResort_FurnitureDealer"
   ]
 }

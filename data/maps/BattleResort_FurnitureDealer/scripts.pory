@@ -1,0 +1,51 @@
+// The furniture dealer, who opens once one of Villa de Pula's rooms is furnished (docs/orchid/battle_resort.md, step 2). What's on show is drawn
+// on the map out of the decorations' own blocks. Sells what Pinestamp's carver and florist don't
+mapscripts BattleResort_FurnitureDealer_MapScripts {}
+
+script BattleResort_FurnitureDealer_EventScript_Dealer {
+    lock
+    faceplayer
+    message(format("I'd given this place up! Then somebody started furnishing the villa, and now people want a chair to sit and look at it from."))
+    waitmessage
+    waitbuttonpress
+    message(gText_HowMayIServeYou)
+    waitmessage
+    pokemartdecoration(BattleResort_FurnitureDealer_Pokemart)
+    msgbox(gText_PleaseComeAgain)
+    release
+    end
+}
+
+script BattleResort_FurnitureDealer_EventScript_Customer {
+    msgbox(format("I only came in for a cushion. Then I sat on that chair. I live here now."), MSGBOX_NPC)
+}
+
+raw `
+	.align 2
+BattleResort_FurnitureDealer_Pokemart:
+	.2byte DECOR_COMFORT_CHAIR
+	.2byte DECOR_PRETTY_CHAIR
+	.2byte DECOR_HEAVY_CHAIR
+	.2byte DECOR_BRICK_CHAIR
+	.2byte DECOR_HARD_CHAIR
+	.2byte DECOR_COMFORT_DESK
+	.2byte DECOR_PRETTY_DESK
+	.2byte DECOR_HEAVY_DESK
+	.2byte DECOR_BRICK_DESK
+	.2byte DECOR_HARD_DESK
+	.2byte DECOR_TV
+	.2byte DECOR_ROUND_TV
+	.2byte DECOR_CUTE_TV
+	.2byte DECOR_SAND_ORNAMENT
+	.2byte DECOR_SOLID_BOARD
+	.2byte DECOR_SURF_MAT
+	.2byte DECOR_GLITTER_MAT
+	.2byte DECOR_SPIN_MAT
+	.2byte DECOR_BLUE_POSTER
+	.2byte DECOR_ROUND_CUSHION
+	.2byte DECOR_DIAMOND_CUSHION
+	.2byte DECOR_BALL_CUSHION
+	.2byte DECOR_WATER_CUSHION
+	.2byte DECOR_GRASS_CUSHION
+	pokemartlistend
+`

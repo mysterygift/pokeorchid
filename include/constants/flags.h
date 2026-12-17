@@ -717,13 +717,13 @@
 #define FLAG_VISITED_BATTLE_RESORT  0x290 // Battle Resort: fly point, set by the map script (was FLAG_UNUSED_0x290)
 #define FLAG_ITEM_RESORT_BOARDWALK_STAR_PIECE  0x291 // Resort boardwalk item ball: on the sandbar (was FLAG_UNUSED_0x291)
 #define FLAG_ITEM_RESORT_BOARDWALK_PP_MAX  0x292 // Resort boardwalk item ball: at the north moorings (was FLAG_UNUSED_0x292)
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
+#define FLAG_VILLA_KEYS  0x293 // Villa de Pula's keys. Hides the two guards too (was FLAG_UNUSED_0x293)
+#define FLAG_VILLA_SHEETS_OFF_HALL  0x294 // Villa de Pula: the hall's dust sheets are off (was FLAG_UNUSED_0x294)
+#define FLAG_VILLA_SHEETS_OFF_LOUNGE  0x295 // Villa de Pula: the lounge's (was FLAG_UNUSED_0x295)
+#define FLAG_VILLA_SHEETS_OFF_BEDROOM  0x296 // Villa de Pula: the bedroom's (was FLAG_UNUSED_0x296)
+#define FLAG_VILLA_SHEETS_OFF_TROPHY_ROOM  0x297 // Villa de Pula: the trophy room's (was FLAG_UNUSED_0x297)
+#define FLAG_VILLA_HAS_VISITORS  0x298 // Battle Resort: one room's furnished, so people come to see it and the furniture dealer opens (was FLAG_UNUSED_0x298)
+#define FLAG_HIDE_VILLA_VISITORS  0x299 // Battle Resort: set by the map script until they come (was FLAG_UNUSED_0x299)
 #define FLAG_UNUSED_0x29A  0x29A // Unused Flag
 #define FLAG_UNUSED_0x29B  0x29B // Unused Flag
 #define FLAG_UNUSED_0x29C  0x29C // Unused Flag

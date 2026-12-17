@@ -1,6 +1,7 @@
-// Inside the cottage on the Pinestamp allotments (docs/orchid/pinestamp_allotments.md). It's the player's secret base:
-// the furniture is in slot 0 of gSaveBlock1Ptr->secretBases, and src/decoration.c has the menus that move it.
-// Slot 0's secretBaseId stays 0, so to everything else, record mixing included, the player has no secret base.
+// Inside the cottage on the Pinestamp allotments (docs/orchid/pinestamp_allotments.md), and the four rooms of Villa de Pula
+// (docs/orchid/battle_resort.md). They're the player's secret bases: the cottage's furniture is in slot 0 of
+// gSaveBlock1Ptr->secretBases and the villa's is in the last four, and src/decoration.c has the menus that move it.
+// A slot's secretBaseId stays 0, so to everything else, record mixing included, the player has no secret base.
 // LAYOUT_PINESTAMP_COTTAGE is the room with everything built, and _START is the same room before any of it.
 // Owning furniture is separate from placing it (src/decoration_inventory.c), so taking something out of slot 0 never loses it.
 #include "global.h"
@@ -17,8 +18,10 @@
 #include "overworld.h"
 #include "secret_base.h"
 #include "string_util.h"
+#include "villa.h"
 #include "constants/allotment.h"
 #include "constants/decorations.h"
+#include "constants/flags.h"
 #include "constants/layouts.h"
 #include "constants/map_groups.h"
 #include "constants/metatile_behaviors.h"
@@ -29,6 +32,7 @@
 STATIC_ASSERT(COTTAGE_CELLS <= 255, CottageCellsFitAByte);
 
 struct CottagePart { u8 upgrade, x0, y0, x1, y1; };
+struct FixtureBlocks { u16 first, last; };
 
 // What changes when it's built
 static const struct CottagePart sParts[] =
@@ -39,7 +43,7 @@ static const struct CottagePart sParts[] =
 };
 
 // The blocks each of them is drawn with (dev_scripts/pinestamp_allotments/cottage_install.py)
-static const struct { u16 first, last; } sFixtureBlocks[] =
+static const struct FixtureBlocks sCottageBlocks[COTTAGE_FIXTURE_NONE] =
 {
     [COTTAGE_FIXTURE_CATALOGUE] = {METATILE_PinestampCottage_Catalogue_First, METATILE_PinestampCottage_Catalogue_Last},
     [COTTAGE_FIXTURE_BED]       = {METATILE_PinestampCottage_Bed_First, METATILE_PinestampCottage_Bed_Last},
@@ -48,15 +52,90 @@ static const struct { u16 first, last; } sFixtureBlocks[] =
     [COTTAGE_FIXTURE_FIREWOOD]  = {METATILE_PinestampCottage_Firewood_First, METATILE_PinestampCottage_Firewood_Last},
 };
 
-static struct SecretBase *GetBase(void)
+// and the villa's, which are the same in all of its rooms (dev_scripts/battle_resort/villa_install.py)
+#define VILLA(name) {METATILE_VillaDePula_##name##_First, METATILE_VillaDePula_##name##_Last}
+static const struct FixtureBlocks sVillaBlocks[COTTAGE_FIXTURE_NONE] =
 {
-    return &gSaveBlock1Ptr->secretBases[0];
+    [COTTAGE_FIXTURE_CATALOGUE]   = VILLA(Catalogue),
+    [COTTAGE_FIXTURE_BED]         = VILLA(Bed),
+    [COTTAGE_FIXTURE_DOOR_LEFT]   = VILLA(DoorLeft),
+    [COTTAGE_FIXTURE_DOOR_MIDDLE] = VILLA(DoorMiddle),
+    [COTTAGE_FIXTURE_DOOR_RIGHT]  = VILLA(DoorRight),
+    [COTTAGE_FIXTURE_SHEETS]      = VILLA(Sheets),
+    [COTTAGE_FIXTURE_WINDOW]      = VILLA(Window),
+    [COTTAGE_FIXTURE_BOOKS]       = VILLA(Books),
+    [COTTAGE_FIXTURE_RIBBONS]     = VILLA(Ribbons),
+    [COTTAGE_FIXTURE_PRIZES]      = VILLA(Prizes),
+};
+
+// In the order of the slots. The cottage's is the first, and the villa's are VILLA_FIRST_SLOT on
+struct FurnishedRoom
+{
+    u16 map;
+    u16 sheets;     // the villa's: the same room under dust sheets
+    u16 sheetsFlag; // set once they're off
+};
+
+static const struct FurnishedRoom sRooms[1 + VILLA_ROOM_COUNT] =
+{
+    {MAP_PINESTAMP_COTTAGE},
+    [1 + VILLA_HALL]        = {MAP_BATTLE_RESORT_VILLA_HALL,        LAYOUT_BATTLE_RESORT_VILLA_HALL_SHEETS,        FLAG_VILLA_SHEETS_OFF_HALL},
+    [1 + VILLA_LOUNGE]      = {MAP_BATTLE_RESORT_VILLA_LOUNGE,      LAYOUT_BATTLE_RESORT_VILLA_LOUNGE_SHEETS,      FLAG_VILLA_SHEETS_OFF_LOUNGE},
+    [1 + VILLA_BEDROOM]     = {MAP_BATTLE_RESORT_VILLA_BEDROOM,     LAYOUT_BATTLE_RESORT_VILLA_BEDROOM_SHEETS,     FLAG_VILLA_SHEETS_OFF_BEDROOM},
+    [1 + VILLA_TROPHY_ROOM] = {MAP_BATTLE_RESORT_VILLA_TROPHY_ROOM, LAYOUT_BATTLE_RESORT_VILLA_TROPHY_ROOM_SHEETS, FLAG_VILLA_SHEETS_OFF_TROPHY_ROOM},
+};
+
+static struct SecretBase *GetRoomBase(u32 room)
+{
+    return &gSaveBlock1Ptr->secretBases[room == 0 ? 0 : VILLA_FIRST_SLOT + room - 1];
 }
 
-bool32 CurMapIsCottage(void)
+// Which of sRooms the player's in, or ARRAY_COUNT(sRooms)
+static u32 GetRoom(void)
 {
-    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PINESTAMP_COTTAGE)
-        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PINESTAMP_COTTAGE);
+    u32 room, map = gSaveBlock1Ptr->location.mapGroup << 8 | (u8)gSaveBlock1Ptr->location.mapNum;
+
+    for (room = 0; room < ARRAY_COUNT(sRooms); room++)
+    {
+        if (sRooms[room].map == map)
+            break;
+    }
+    return room;
+}
+
+bool32 CurMapIsFurnished(void)
+{
+    return GetRoom() < ARRAY_COUNT(sRooms);
+}
+
+// enum VillaRoom, or VILLA_ROOM_COUNT if the player isn't in one
+enum VillaRoom Villa_GetRoom(void)
+{
+    u32 room = GetRoom();
+
+    return (room == 0 || room == ARRAY_COUNT(sRooms)) ? VILLA_ROOM_COUNT : room - 1;
+}
+
+// Anywhere else it's slot 0, where the player's own secret base has always been
+struct SecretBase *Cottage_GetBase(void)
+{
+    u32 room = GetRoom();
+
+    return GetRoomBase(room < ARRAY_COUNT(sRooms) ? room : 0);
+}
+
+// Everything that's out in the other rooms, one after the other from 0, so that the same chair can't be put down in two of them.
+// FALSE once there's no more. *decor can be DECOR_NONE
+bool32 Cottage_IsPlacedElsewhere(u32 i, u32 *decor)
+{
+    u32 room = i / DECOR_MAX_SECRET_BASE;
+    const struct SecretBase *base;
+
+    if (room >= ARRAY_COUNT(sRooms))
+        return FALSE;
+    base = GetRoomBase(room);
+    *decor = (base == Cottage_GetBase() || base->secretBaseId != 0) ? DECOR_NONE : base->decorations[i % DECOR_MAX_SECRET_BASE];
+    return TRUE;
 }
 
 // ---------------------------------------------------------------- the way through
@@ -131,23 +210,39 @@ static bool32 IsOpen(s32 mapX, s32 mapY)
 enum CottageFixture Cottage_GetFixtureAt(s32 mapX, s32 mapY)
 {
     u32 fixture, metatile = MapGridGetMetatileIdAt(mapX, mapY);
+    const struct FixtureBlocks *blocks = (Villa_GetRoom() == VILLA_ROOM_COUNT) ? sCottageBlocks : sVillaBlocks;
 
-    for (fixture = 0; fixture < ARRAY_COUNT(sFixtureBlocks); fixture++)
+    for (fixture = 0; fixture < COTTAGE_FIXTURE_NONE; fixture++)
     {
-        if (metatile >= sFixtureBlocks[fixture].first && metatile <= sFixtureBlocks[fixture].last)
+        if (blocks[fixture].first != 0 && metatile >= blocks[fixture].first && metatile <= blocks[fixture].last)
             return fixture;
     }
     return COTTAGE_FIXTURE_NONE;
+}
+
+static u32 RoomWidth(void)
+{
+    return min(gMapHeader.mapLayout->width, COTTAGE_WIDTH);
+}
+
+static u32 RoomHeight(void)
+{
+    return min(gMapHeader.mapLayout->height, COTTAGE_HEIGHT);
 }
 
 // The room as it is on the map now. The dolls aren't on the map, so they come from the save
 static void ReadRoom(u8 *cells)
 {
     u32 i, x, y, fixture;
-    const struct SecretBase *base = GetBase();
+    const struct SecretBase *base = Cottage_GetBase();
 
     for (i = 0; i < COTTAGE_CELLS; i++)
     {
+        if (i % COTTAGE_WIDTH >= RoomWidth() || i / COTTAGE_WIDTH >= RoomHeight())
+        {
+            cells[i] = COTTAGE_CELL_BLOCKED;
+            continue;
+        }
         x = i % COTTAGE_WIDTH + MAP_OFFSET;
         y = i / COTTAGE_WIDTH + MAP_OFFSET;
         fixture = Cottage_GetFixtureAt(x, y);
@@ -179,7 +274,7 @@ static bool32 DoesItFit(u32 decor, s32 x, s32 y)
     GetDecorationSize(decor, &width, &height);
     if (decoration->permission == DECORPERM_SPRITE)
         height = 1; // a big doll leans over the cell behind
-    if (x < 0 || y >= COTTAGE_HEIGHT || x + width > COTTAGE_WIDTH || y - height + 1 < 0)
+    if (x < 0 || y >= (s32)RoomHeight() || x + width > (s32)RoomWidth() || y - height + 1 < 0)
         return FALSE;
     for (j = 0; j < height; j++)
     {
@@ -244,10 +339,10 @@ u32 Cottage_CheckPlacement(u32 decor, s32 x, s32 y, s32 playerX, s32 playerY)
 
 // ---------------------------------------------------------------- the room
 
-// An old save may have a real secret base in slot 0. The cottage takes it over, empty
+// An old save may have a real secret base in the room's slot. The room takes it over, empty
 void Cottage_ClaimBase(void)
 {
-    struct SecretBase *base = GetBase();
+    struct SecretBase *base = Cottage_GetBase();
     u32 received = base->numSecretBasesReceived;
 
     if (base->secretBaseId == 0)
@@ -256,24 +351,42 @@ void Cottage_ClaimBase(void)
     base->numSecretBasesReceived = received;
 }
 
-void Cottage_PackAway(void)
+static void PackAway(struct SecretBase *base)
 {
-    memset(GetBase()->decorations, DECOR_NONE, sizeof(GetBase()->decorations));
-    memset(GetBase()->decorationPositions, 0, sizeof(GetBase()->decorationPositions));
+    memset(base->decorations, DECOR_NONE, sizeof(base->decorations));
+    memset(base->decorationPositions, 0, sizeof(base->decorationPositions));
 }
 
-u32 Cottage_CountPlaced(void)
+// The farm's cottage, from wherever the player is
+void Cottage_PackAway(void)
+{
+    PackAway(GetRoomBase(0));
+}
+
+static u32 CountPlaced(const struct SecretBase *base)
 {
     u32 i, count = 0;
 
     for (i = 0; i < DECOR_MAX_SECRET_BASE; i++)
-        count += (GetBase()->decorations[i] != DECOR_NONE);
+        count += (base->decorations[i] != DECOR_NONE);
     return count;
 }
 
-static void CopyFromStart(const struct CottagePart *part)
+u32 Villa_CountPlaced(enum VillaRoom room)
 {
-    const struct MapLayout *start = GetMapLayout(LAYOUT_PINESTAMP_COTTAGE_START);
+    const struct SecretBase *base = GetRoomBase(1 + room);
+
+    return base->secretBaseId == 0 ? CountPlaced(base) : 0;
+}
+
+u32 Cottage_CountPlaced(void)
+{
+    return CountPlaced(Cottage_GetBase());
+}
+
+static void CopyFrom(u32 layout, const struct CottagePart *part)
+{
+    const struct MapLayout *start = GetMapLayout(layout);
     u32 x, y;
 
     for (y = part->y0; y <= part->y1; y++)
@@ -283,24 +396,39 @@ static void CopyFromStart(const struct CottagePart *part)
     }
 }
 
+static void BuildRoom(void)
+{
+    u32 i, room = GetRoom();
+
+    if (Villa_GetRoom() != VILLA_ROOM_COUNT)
+    {
+        const struct CottagePart all = {0, 0, 0, gMapHeader.mapLayout->width - 1, gMapHeader.mapLayout->height - 1};
+
+        if (!FlagGet(sRooms[room].sheetsFlag))
+            CopyFrom(sRooms[room].sheets, &all);
+        return;
+    }
+    for (i = 0; i < ARRAY_COUNT(sParts); i++)
+    {
+        if (!Allotment_HasUpgrade(sParts[i].upgrade))
+            CopyFrom(LAYOUT_PINESTAMP_COTTAGE_START, &sParts[i]);
+    }
+}
+
 // From InitSecretBaseAppearance, once the map's loaded and before anybody sees it. Anything that no longer fits goes back to
 // the catalogue, so the room can be changed without leaving a save with a wardrobe across the door
 void Cottage_SetUpRoom(void)
 {
     u32 i, dolls;
-    struct SecretBase *base = GetBase();
+    struct SecretBase *base = Cottage_GetBase();
     u8 decorations[DECOR_MAX_SECRET_BASE], positions[DECOR_MAX_SECRET_BASE];
 
     Cottage_ClaimBase();
-    for (i = 0; i < ARRAY_COUNT(sParts); i++)
-    {
-        if (!Allotment_HasUpgrade(sParts[i].upgrade))
-            CopyFromStart(&sParts[i]);
-    }
+    BuildRoom();
 
     memcpy(decorations, base->decorations, sizeof(decorations));
     memcpy(positions, base->decorationPositions, sizeof(positions));
-    Cottage_PackAway();
+    PackAway(base);
     for (dolls = FALSE; dolls <= TRUE; dolls++) // after what they sit on
     {
         for (i = 0; i < DECOR_MAX_SECRET_BASE; i++)
@@ -318,11 +446,28 @@ void Cottage_SetUpRoom(void)
     }
 }
 
+// One for each kind, and the rooms with a window or a bed say what's different
+static const u8 *const sVillaScripts[COTTAGE_FIXTURE_NONE] =
+{
+    [COTTAGE_FIXTURE_CATALOGUE] = Villa_EventScript_Catalogue,
+    [COTTAGE_FIXTURE_BED]       = Villa_EventScript_Bed,
+    [COTTAGE_FIXTURE_SHEETS]    = Villa_EventScript_Sheets,
+    [COTTAGE_FIXTURE_WINDOW]    = Villa_EventScript_Window,
+    [COTTAGE_FIXTURE_BOOKS]     = Villa_EventScript_Books,
+    [COTTAGE_FIXTURE_RIBBONS]   = Villa_EventScript_Ribbons,
+    [COTTAGE_FIXTURE_PRIZES]    = Villa_EventScript_Prizes,
+};
+
 const u8 *Cottage_GetInteractedScript(s32 mapX, s32 mapY)
 {
-    if (!CurMapIsCottage())
+    enum CottageFixture fixture;
+
+    if (!CurMapIsFurnished())
         return NULL;
-    switch (Cottage_GetFixtureAt(mapX, mapY))
+    fixture = Cottage_GetFixtureAt(mapX, mapY);
+    if (Villa_GetRoom() != VILLA_ROOM_COUNT)
+        return fixture < COTTAGE_FIXTURE_NONE ? sVillaScripts[fixture] : NULL;
+    switch (fixture)
     {
     case COTTAGE_FIXTURE_CATALOGUE:
         return PinestampCottage_EventScript_Catalogue;
@@ -341,7 +486,7 @@ const u8 *Cottage_GetInteractedScript(s32 mapX, s32 mapY)
 
 // ---------------------------------------------------------------- scripts
 
-// ON_TRANSITION. This is the player's own secret base
+// ON_TRANSITION. To the rest of the game, 0 means it's the player's own secret base, whichever slot the room has
 void Cottage_EnterRoom(void)
 {
     VarSet(VAR_CURRENT_SECRET_BASE, 0);
@@ -362,13 +507,13 @@ void Cottage_PackEverything(void)
     u32 x, y;
     const struct MapLayout *layout = gMapHeader.mapLayout;
 
-    Cottage_PackAway();
-    if (!CurMapIsCottage())
+    PackAway(Cottage_GetBase());
+    if (!CurMapIsFurnished())
         return;
     HideSecretBaseDecorationSprites();
-    for (y = 0; y < COTTAGE_HEIGHT; y++)
+    for (y = 0; y < RoomHeight(); y++)
     {
-        for (x = 0; x < COTTAGE_WIDTH; x++)
+        for (x = 0; x < RoomWidth(); x++)
             MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, layout->map[x + y * layout->width]);
     }
     Cottage_SetUpRoom();

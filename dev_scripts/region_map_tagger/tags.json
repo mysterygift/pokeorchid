@@ -3346,6 +3346,11 @@
     "BattleResort": "MAPSEC_BATTLE_RESORT",
     "BattleResort_Cafe": "MAPSEC_BATTLE_RESORT",
     "BattleResort_Inn": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_VillaHall": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_VillaLounge": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_VillaBedroom": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_VillaTrophyRoom": "MAPSEC_BATTLE_RESORT",
+    "BattleResort_FurnitureDealer": "MAPSEC_BATTLE_RESORT",
     "BattleResort_House1": "MAPSEC_BATTLE_RESORT",
     "BattleResort_House2": "MAPSEC_BATTLE_RESORT",
     "ResortBoardwalk": "MAPSEC_RESORT_BOARDWALK"
