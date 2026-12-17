@@ -434,7 +434,7 @@ The new pieces are in `art_game.py`: the second pass, with only the picked piece
 
 **A sheet never changes once the owner has seen it.** A redrawn piece gets a sheet with a new number, so that a pick always points at the picture it was made from. `33` to `35` are the ones these picks came from.
 
-**Don't rerun the install scripts once the Changu restyle is in.** It changes palette 8 of `gTileset_ChanguCargo`, which these tilesets copy, and its session restyles the copies here.
+**Don't rerun the install scripts as they are.** The forecourt's drums and sacks were redrawn in place on 17 December to match the Changu warehouse (0b563c286a: blocks 0x282, 0x284 and 0x28C, and palette 10). `install.py` would draw the old ones back, so it now stops unless it's told `--force`. Before it installs the rebuilt plant, it has to load the new pieces: they use the warehouse's palettes 10 and 12 instead of 7 and 8, and `dev_scripts/airport_ops_tileset/copies.py` packs them into one. The halls have no copies, so `install_inside.py` is unaffected.
 
 ### When it happens
 
