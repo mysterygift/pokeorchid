@@ -15,7 +15,7 @@ def pipe_end_v1(side):
     return a
 
 
-def pipe_end_v2(side):
+def pipe_end_v2(side, third=False):
     """the pipe bends over and drops into a bolted steel collar set in the ground"""
     a = Art(16, 16); cx = {"e": 7, "w": 8}.get(side, 8); plate = ovalmask(cx, 11, 6.4, .56)
     for x, y in plate: a.put(x, y, MIST if x + y * 1.5 < cx + 15 else HAZE)
@@ -37,6 +37,7 @@ def pipe_end_v2(side):
     for x in range(cx - 3, cx + 3): a.put(x, 12, SLATE)
     for x, y in ((cx - 5, 11), (cx + 4, 11), (cx - 3, 14), (cx + 2, 14)): a.put(x, y, SLATE)
     outline(a)
+    if third: art.ink_out(a, side)
     a.shadow = {(x + 2, y + 2) for x, y in plate}
     return a
 

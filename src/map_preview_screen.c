@@ -508,6 +508,19 @@ static bool32 HasSeenMapPreview(u32 id)
     return (gSaveBlock3Ptr->mapPreviewsSeen[id / 8] >> (id % 8)) & 1;
 }
 
+// For the region map, which lights up the places the player has been to
+bool32 MapPreview_HasSeenMapSec(u32 mapsec)
+{
+    u32 i;
+
+    for (i = 0; i < MPS_COUNT; i++)
+    {
+        if (!sMapPreviewScreenData[i].byMap && sMapPreviewScreenData[i].mapsec == mapsec && HasSeenMapPreview(i))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 // In a house or a gatehouse the player hasn't left the area yet
 static bool32 IsMapPartOfAnyPreviewArea(u32 mapGroup, u32 mapNum)
 {

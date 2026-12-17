@@ -4740,6 +4740,72 @@ const u16 gTilesetPalettes_DesalinationRuin[][16] =
     INCGFX_U16("data/tilesets/secondary/desalination_ruin/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_DesalinationSite[] = INCGFX_U32("data/tilesets/secondary/desalination_site/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_DesalinationSite[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_site/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_DesalinationRebuilt[] = INCGFX_U32("data/tilesets/secondary/desalination_rebuilt/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_DesalinationRebuilt[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_rebuilt/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_DesalinationMembranes[] = INCGFX_U32("data/tilesets/secondary/desalination_membranes/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_DesalinationMembranes[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/desalination_membranes/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_DesalinationBoiler[] = INCGFX_U32("data/tilesets/secondary/desalination_boiler/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_DesalinationBoiler[][16] =

@@ -1,0 +1,51 @@
+// The rebuilt plant, from WATER_PLANT_OPEN on: reverse osmosis, so nothing in it burns (docs/orchid/desalination_plant.md)
+mapscripts DesalinationPlant_MembraneHall_MapScripts {}
+
+script DesalinationPlant_MembraneHall_EventScript_Scientist {
+    msgbox(format("The pumps push the sea through these tubes. The fresh water gets through the skin inside, and the salt doesn't.\pThat's all there is to it! No fire, no steam. Senoko's wind does the pushing."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_MembraneHall_EventScript_Engineer {
+    lock
+    faceplayer
+    if (flag(FLAG_DESALINATION_RECEIVED_BIG_PEARL)) {
+        msgbox(format("Yesterday it was a boot. I kept the boot."))
+        release
+        end
+    }
+    msgbox(format("You wouldn't believe what comes up the pipe. This was stuck in the intake this morning. You have it!"))
+    giveitem(ITEM_BIG_PEARL)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Your Bag's full! I'll put it on the shelf, next to the boot."))
+        release
+        end
+    }
+    setflag(FLAG_DESALINATION_RECEIVED_BIG_PEARL)
+    release
+}
+
+script DesalinationPlant_MembraneHall_EventScript_SchoolKid {
+    msgbox(format("We had to pick our favourite tube. Mine's that one. No, that one!"), MSGBOX_NPC)
+}
+
+script DesalinationPlant_MembraneHall_EventScript_OldMan {
+    msgbox(format("I queued for water when I was a boy. Now it comes out of one of these. I've read the sign three times!"), MSGBOX_NPC)
+}
+
+script DesalinationPlant_MembraneHall_EventScript_Pourer {
+    lock
+    faceplayer
+    msgbox(format("This is the good end! Have a glass, fresh out of the sea. One for each of your Pokémon, too."))
+    closemessage
+    call(Common_EventScript_OutOfCenterPartyHeal)
+    msgbox(format("You can't taste the sea at all, can you? I check every hour. It's a hard job."))
+    release
+}
+
+script DesalinationPlant_MembraneHall_EventScript_Console {
+    msgbox(format("SEA IN: PLENTY.\nMEMBRANES: FINE.\pWATER OUT: PLENTY.\nBOILERS: NONE."), MSGBOX_SIGN)
+}
+
+script DesalinationPlant_MembraneHall_EventScript_CutOpenTube {
+    msgbox(format("WHAT'S IN A TUBE?\nA case, a membrane rolled up tight, and a pipe down the middle for the clean water."), MSGBOX_SIGN)
+}

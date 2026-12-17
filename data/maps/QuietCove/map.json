@@ -4,7 +4,7 @@
   "layout": "LAYOUT_QUIET_COVE",
   "music": "MUS_DEWFORD",
   "region": "REGION_HOENN",
-  "region_map_section": "MAPSEC_FURONG_VILLAGE",
+  "region_map_section": "MAPSEC_QUIET_COVE",
   "requires_flash": false,
   "weather": "WEATHER_FOG_HORIZONTAL",
   "map_type": "MAP_TYPE_ROUTE",

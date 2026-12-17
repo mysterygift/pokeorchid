@@ -1421,7 +1421,6 @@ static const u8 sODexText_UnkHeight[] = _("???.? m");
 static const u8 sODexText_UnkWeight[] = _("???.? kg");
 static const u8 sODexText_LivesIn[] = _("{STR_VAR_1} lives in:");
 static const u8 sODexText_AreaUnknown[] = _("Its habitat is unknown.");
-static const u8 sODexText_CatchAgain[] = _("Catch one more to catalogue it.");
 static const u8 sODexText_Roaming[] = _("It never stays in one place for long.\nRight now it's at {STR_VAR_2}.");
 static const u8 sODexText_AreaLocked[] = _("Catch it to learn where it lives.");
 static const u8 sODexText_AndMore[] = _("…and other places.");
@@ -1514,7 +1513,6 @@ static void Task_ODexToHabitats(u8 taskId);
 static void Task_WaitForExitHabitats(u8 taskId);
 static void Task_ODexEntryBackToHabitats(u8 taskId);
 static void Task_ODexResumeHabitats(u8 taskId);
-static const u8 *ODex_BallGfx(u16 dexNum);
 
 // ---------------------------------------------------------------- shared helpers
 
@@ -1838,13 +1836,7 @@ static void ODex_PrintListRow(s32 entry)
         ODex_Print(ODEX_LWIN_LIST, FONT_NARROW, sODexText_Dashes, ODEX_ROW_NAME_X, y, sODexText_InkSoft);
     }
     if (item->owned)
-        BlitBitmapToWindow(ODEX_LWIN_LIST, ODex_BallGfx(item->dexNum), ODEX_ROW_BALL_X, y + ODEX_ROW_BALL_Y, 8, 8);
-}
-
-// Caught marker: grey ball after the first capture, colour once catalogued (second capture)
-static const u8 *ODex_BallGfx(u16 dexNum)
-{
-    return IsSpeciesCatalogued(dexNum) ? gOrchidDexBall_Gfx : gOrchidDexBallGrey_Gfx;
+        BlitBitmapToWindow(ODEX_LWIN_LIST, gOrchidDexBall_Gfx, ODEX_ROW_BALL_X, y + ODEX_ROW_BALL_Y, 8, 8);
 }
 
 // The cursor row is the gold pill: palette 1 on its 17x2 cells
@@ -2393,12 +2385,9 @@ static void ODex_PrintInfoTab(enum Species species, bool32 owned)
 
     // Description in the tray: 14px line pitch (FONT_NORMAL is 16px; the printer adds
     // maxLetterHeight + lineSpacing to its u8 currentY, so (u8)-2 wraps to +14)
-    // Orchid: the description needs a second capture (catalogued); one capture = measurements only
-    if (owned && IsSpeciesCatalogued(SpeciesToNationalPokedexNum(species)))
+    if (owned)
         AddTextPrinterParameterized4(WIN_INFO, FONT_NORMAL, ODEX_DESC_X, ODEX_DESC_Y, 0, (u8)-2,
                                      sODexText_Ink, TEXT_SKIP_DRAW, GetSpeciesPokedexDescription(species));
-    else if (owned)
-        ODex_Print(WIN_INFO, FONT_NORMAL, sODexText_CatchAgain, ODEX_DESC_X, ODEX_DESC_Y, sODexText_InkSoft);
 }
 
 // AREA: where the species lives (wild encounter tables), listed in the tray
@@ -2698,7 +2687,7 @@ static void ODex_PrintEntry(u8 tab)
     ODex_PrintCentered(WIN_INFO, FONT_NORMAL, str, ODEX_E_X + 1, ODEX_E_NUM_CAP, ODEX_E_NAME_Y - 1, sODexText_Label);
     ODex_Print(WIN_INFO, FONT_NORMAL, GetSpeciesName(species), ODEX_E_X + ODEX_E_NUM_CAP + 6, ODEX_E_NAME_Y - 1, sODexText_Ink);
     if (item->owned)
-        BlitBitmapToWindow(WIN_INFO, ODex_BallGfx(item->dexNum), ODEX_E_X + ODEX_E_W - 15, ODEX_E_NAME_Y + 3, 8, 8);
+        BlitBitmapToWindow(WIN_INFO, gOrchidDexBall_Gfx, ODEX_E_X + ODEX_E_W - 15, ODEX_E_NAME_Y + 3, 8, 8);
 
     switch (tab)
     {
@@ -5081,7 +5070,7 @@ static void ODex_PrintRegistered(enum Species species)
     ConvertIntToDecimalStringN(str, num, STR_CONV_MODE_LEADING_ZEROS, num > 999 ? 4 : 3);
     ODex_PrintCentered(WIN_INFO, FONT_NORMAL, str, ODEX_E_X + 1, ODEX_E_NUM_CAP, ODEX_E_NAME_Y - 1, sODexText_Label);
     ODex_Print(WIN_INFO, FONT_NORMAL, GetSpeciesName(species), ODEX_E_X + ODEX_E_NUM_CAP + 6, ODEX_E_NAME_Y - 1, sODexText_Ink);
-    BlitBitmapToWindow(WIN_INFO, ODex_BallGfx(SpeciesToNationalPokedexNum(species)), ODEX_E_X + ODEX_E_W - 15, ODEX_E_NAME_Y + 3, 8, 8);
+    BlitBitmapToWindow(WIN_INFO, gOrchidDexBall_Gfx, ODEX_E_X + ODEX_E_W - 15, ODEX_E_NAME_Y + 3, 8, 8);
     ODex_PrintInfoTab(species, TRUE);
 }
 
@@ -5585,21 +5574,6 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
     }
 
     return retVal;
-}
-
-// Orchid: Seen -> Captured -> Catalogued. Captured = the vanilla caught flag; a species is catalogued
-// once it has been caught a second time (Cmd_trysetcaughtmondexflags), which unlocks its dex
-// description and its encounter rates in the HABITATS view.
-bool32 IsSpeciesCatalogued(enum NationalDexOrder nationalDexNo)
-{
-    nationalDexNo--;
-    return (gSaveBlock3Ptr->dexCatalogued[nationalDexNo / 8] & (1 << (nationalDexNo % 8))) != 0;
-}
-
-void SetSpeciesCatalogued(enum NationalDexOrder nationalDexNo)
-{
-    nationalDexNo--;
-    gSaveBlock3Ptr->dexCatalogued[nationalDexNo / 8] |= 1 << (nationalDexNo % 8);
 }
 
 u16 GetNationalPokedexCount(u8 caseID)
