@@ -6,14 +6,18 @@ The mockups are in `dev_scripts/sevii/mockups/`. "Cave" shows every time you go 
 
 | Place | Where it is | Type | The picture | Look at |
 |---|---|---|---|---|
-| **Bronze Shrine** | Outcast Island, a lone rock in the sea north of Six Island | Open air | A very small bronze-roofed shrine between two stone lanterns, on a grassy shelf under a cliff, with trees close round it and open sea beyond. Still, and a little cold | `shrines.png`, left |
-| **Tin Shrine** | One Island, a shelf behind Mt. Ember's summit | Open air | A very small tin-roofed shrine with gold trim between two roped stone fangs, on warm ash-red rock, with steam behind. Evening light | `shrines.png`, right |
+| **Bronze Shrine** | Inside an island in **Whirl Sea**, new water north of the sea route between Six and Seven Island. A ring of big whirlpools goes all the way round the island | Open air | The very small bronze-roofed shrine between two stone lanterns, in a green hollow with rock walls all round, trees against the walls, and a square spring. If the picture has room for the sea, show it past the rim with a whirlpool or two turning in it | `whirl_sea.png`, right for the shrine, left for the island |
+| **Tin Shrine** | A crater near the top of Mt. Ember, at the end of a new steamy cave called **Ember Vents** | Open air | The very small tin-roofed shrine with gold trim between two roped stone fangs, at the back of a red crater with stepped dark-red walls. Steam rises through the floor, and there are a few pale ash-covered trees | `ember_vents.png`, top right |
 | **Soval Trench** | The sea floor between Six and Seven Island | Cave | A long black chasm going down between purple walls, with light coming from far above and a cave mouth at the top end | `two_caves.png`, top left |
-| **Magma Pass** | Under Mt. Ember, through the Ruby's chamber | Cave | A red cavern with plank ladders up its ledges, and the glow of lava from further in | `two_caves.png`, bottom |
+| **Magma Pass** | Under Mt. Ember, through the Ruby's chamber | Cave | A steamy dark-red cavern in Fiery Path's rock, with a wide lake of Mt. Chimney's bright lava against the back wall and steam drifting over it | `two_caves.png`, bottom left |
+| **Ember Vents** (new) | The climb to the Tin Shrine, from Mt. Ember's east side | Cave | Fiery Path's rock and steam, with no lava. It could share Mt. Ember's picture if a separate one isn't worth it | `ember_vents.png`, left |
+| **Whirl Sea** (no picture) | You swim in from the sea route without a door, and pictures only show on going through a door | - | - | `whirl_sea.png`, left |
 | **Nine Island** | New, west of the others | Open air | Navel Rock over a village of traditional houses in three steps, seen from the harbour | `nine_island.png` |
 | **Navel Rock** | Nine Island | Cave | The path that climbs inside the Rock, with sleeping dragons | Not drawn yet |
 | **Resort Gorgeous** | North of Five Island | Open air | A grand hotel on a small island, all money and no guests | Not drawn yet |
 | **The laboratory** | Under the strait between Six and Seven | Cave | Holon's machines in a cave that was never meant to hold them | Not drawn yet |
+
+**Changed on 17 December 2026:** the Bronze Shrine, the Tin Shrine and Magma Pass have moved or look different. Outcast Island and the shelf behind the summit are no longer used. Any picture already drawn for them needs another pass.
 
 **Most urgent:** the first four. The last three aren't designed closely enough to draw.
 

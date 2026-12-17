@@ -13,7 +13,8 @@ The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside the
 | `gym_mirror_hall.png` | Lostelle's Gym |
 | `gym_boulders.png` | Crag's Gym |
 | `sea_routes.png` | The four plain sea routes, today and redrawn, with the places to dive |
-| `shrines.png` | The Bronze Shrine and the Tin Shrine |
+| `whirl_sea.png` | Whirl Sea, its island and the Bronze Shrine |
+| `ember_vents.png` | Ember Vents, the Tin Shrine and the way in from Mt. Ember |
 | `two_caves.png` | Soval Trench and Magma Pass |
 | `permit_badges.png` | The first drawing of Sevii's Badges on the Trainer's Permit. Option A was picked, and the finished one is in `dev_scripts/gym_badges/` |
 | `terminals_in_game.png` | The ferry terminals, photographed in the game |
@@ -55,9 +56,10 @@ Decided on 17 December 2026:
 | **Nine Island** | The terraces |
 | **The Permit** | Sevii's Badges go on the front, and Left and Right swap the two rows. The Pokétopia Pass gets a Badges page as well |
 | **The laboratory** | Under the strait, with a way in from Six Island and from Seven |
-| **Ho-Oh and Lugia** | Caught afterwards at the Tin and Bronze Shrines, hidden on the islands. A sage speaks first |
+| **Ho-Oh and Lugia** | Caught afterwards at the Tin and Bronze Shrines, in new areas joined to maps that exist. Lugia's is an island ringed by whirlpools, off one of the new sea routes. A sage speaks first |
 | **Kyogre** | In **Soval Trench**, an undersea cave that opens once the arc is finished and both birds are caught. Not Primal |
-| **Groudon** | In **Magma Pass**, a new cave under Mt. Ember. Maxie is there, and leaves |
+| **Groudon** | In **Magma Pass**, a new cave under Mt. Ember. Maxie is there, in a darker uniform, and leaves |
+| **Steam** | Mt. Ember is full of it, with Fiery Path's tiles. Magma Pass is the same, with Mt. Chimney's lava |
 | **Sea routes** | Redrawn, with places to dive |
 | **Tiles** | Only ones that exist for Magma Pass. The shrines are small, and recoloured from shrines the game has |
 | **The ferry** | The original red-roofed terminals, and the old sailor from Wavebreak Town at every one |
@@ -270,18 +272,18 @@ Each island has a short quest, and each gives the main story one thing.
 | A, `SeviiSeaRouteA` | One and Two | 40 by 17 | Holiday water, with a sandbar to land on. Two places to dive |
 | B, `SeviiSeaRouteB` | Two and Three | 36 by 22 | Cliffs, and a short cut under the rocks. Two places to dive |
 | C, `SeviiSeaRouteC` | Four and Five | 40 by 24 | Quiet, with a long curved sandbar. Three places to dive |
-| D, `SeviiSeaRouteD` | Six and Seven | 40 by 48 | Dark water, with **Soval Trench** underneath |
+| D, `SeviiSeaRouteD` | Six and Seven | 40 by 48 | Dark water, with **Soval Trench** underneath. **Whirl Sea** (40 by 46) joins its north side |
 
 **Diving (owner)** uses Dive as it already works. The player has it from Uncle Raj in Corral City. Each place to dive needs an underwater map joined to the one above, as `Underwater_CorralCity_Gym` is. Down there: items, wild Pokémon, and the trench's closed mouth, which can be seen long before it opens.
 
 ## After the arc: four legendary Pokémon
 
-**1. Two shrines, hidden away (owner).** Both open when `FLAG_SEVII_ARC_FINISHED` is set. They're small: each is a shrine two squares wide on a shelf of its own.
+**1. Two shrines, hidden away (owner).** Both open when `FLAG_SEVII_ARC_FINISHED` is set. Each is small, two squares wide, on a map of its own at the end of a new area.
 
 | | Where | How to get there | Who's there |
 |---|---|---|---|
-| **Tin Shrine** | One Island, a shelf behind Mt. Ember's summit | On foot, from the summit | **Ho-Oh**, Lv. 75 |
-| **Bronze Shrine** | Outcast Island, north of Six Island. It comes back with the Green Path | By sea | **Lugia**, Lv. 75 |
+| **Tin Shrine** | A crater near the top of Mt. Ember, open to the sky | On foot. The grassy path on Mt. Ember's east side was always a dead end. A cave opens there, into **Ember Vents**, a steamy climb with Trainers and wild Pokémon | **Ho-Oh**, Lv. 75 |
+| **Bronze Shrine** | A green hollow inside an island in **Whirl Sea**, a new sea map joined to the north of route D | By sea. One ring of whirlpools goes all the way round the island. The gap by the beach has a whirlpool in it too, until the arc is finished | **Lugia**, Lv. 75 |
 
 Each shrine has a sage, who says, in the owner's words:
 
@@ -294,7 +296,11 @@ Then the player can battle it and catch it.
 - **Soval Trench (owner).** The deep chasm under route D. A rock has fallen away from the cave at its north end. Inside, the player comes up in Kyogre's chamber. **Kyogre**, Lv. 80, the ordinary one.
 - **Magma Pass (owner).** The back wall of the Ruby's chamber under Mt. Ember has opened. **Maxie**, once the Leader of Team Magma, is in the first cavern. He's remembering his meeting with the player who's now Hoenn's Champion, and wondering where Archie is. Then he notices this player, says "Excuse me", and walks off the screen. He's never seen again. Further in, across the lava, is **Groudon**, Lv. 80.
 
-**So Ho-Oh's shrine is above Groudon's cave, and Lugia's is across the sea from Kyogre's.**
+**So each bird is above one of the two sleepers (suggestion).** Ho-Oh's crater is above Groudon's cave, and Lugia's island is just past the head of Kyogre's trench.
+
+**Steam (owner).** Ember Vents and Magma Pass use Fiery Path's rock and its drifting steam, under the game's own fog (`WEATHER_FOG_HORIZONTAL`). Magma Pass has a lake of Mt. Chimney's lava. The caves Mt. Ember already has get the same fog and keep their layouts. None of it needs new tiles.
+
+**The whirlpool is new art,** five squares across. It looks the same turned half way round, so it takes 50 tiles, too many for the Sevii set. Whirl Sea gets a small tileset of its own. The sea's edges use only General's squares, so it meets route D without a seam.
 
 **None of the four can be lost.** The caves wait for the birds to be *caught*, so one that faints or gets away has to come back. Each has a "caught" flag, and unless it's set the Pokémon is there again the next time the map loads.
 
@@ -346,8 +352,8 @@ The eight Gyms count up by island. The first seven can be done in any order, as 
 
 | | Reused | New |
 |---|---|---|
-| **Maps** | 98 that exist. Green Path, Pattern Bush, Outcast Island, Resort Gorgeous, the Water Labyrinth, Lost Cave and Navel Rock, from git. Magma Pass from the Magma Hideout, and Soval Trench from Hoenn's sea floor | Nine Island and its rooms, the Gyms' rooms, the shrines, the places to dive, the laboratory. About 45 maps, the restored ones included |
-| **Tiles** | The Gym building, Mossdeep's Gym, the caves, the Magma Hideout, Sevii's own towns, Holon's lab | The glass wall and mirrors, the boulder hole and switch, stoves, silk curtains, plugs. The two shrines are recolours |
+| **Maps** | 98 that exist. Green Path, Pattern Bush, Outcast Island, Resort Gorgeous, the Water Labyrinth, Lost Cave and Navel Rock, from git. Groudon's cavern from the Magma Hideout, and Soval Trench from Hoenn's sea floor | Nine Island and its rooms, the Gyms' rooms, Whirl Sea, Ember Vents and the shrines, the rest of Magma Pass, the places to dive, the laboratory. About 45 maps, the restored ones included |
+| **Tiles** | The Gym building, Mossdeep's Gym, the caves, the Magma Hideout, Sevii's own towns, Holon's lab | The glass wall and mirrors, the boulder hole and switch, stoves, silk curtains, plugs. The whirlpool. The two shrines are recolours |
 | **Battle pictures** | Lorelei, Lance, Lucy, Lee, Faba | Celio, Lostelle, Janine, Morty, Crag, the new Pike Brain |
 | **Walking sprites** | Lorelei, Lance, Celio (in the game, but switched off in this build), Lucy, Lee, Anabel, Faba, Maxie and the four legendary Pokémon | Lostelle, Janine, Morty, Crag, Looker, the new Pike Brain, a sage |
 | **Music** | FireRed and LeafGreen's Gym, Leader and island songs, and Sevii's battle songs | Nothing |
@@ -377,7 +383,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S8** | Nine Island | M | The village, its rooms, the ferry and the region map | You can sail there with seven Badges and not with six |
 | **S9** | Navel Rock | L | The Rock, Lance, the Quiet Walk, the quake and the theft | The eighth Badge sets off chapter 6, with Holon done and without |
 | **S10** | The laboratory | L | The weather, Lee's last battle, the Dotted Hole, the lab, Faba, Looker and Anabel | It plays from the quake to the arrests, and Palkia appears |
-| **S11** | Shrines and caves | M | The two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | All four can be caught, and one that faints comes back |
+| **S11** | Shrines and caves | M | Whirl Sea, Ember Vents, the two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | All four can be caught, and one that faints comes back |
 | **S12** | The Navel Cup | M | The Cup and the rematches | The Cup can be run twice |
 | **S13** | The new Pike Brain | S | Their name, picture, sprite and lines, in Lucy's place | The Pike's silver and gold battles both work, and nothing there says Lucy |
 
