@@ -11044,8 +11044,422 @@
           }
         },
         {
+          "map": "MAP_GAVANI_PATH_ROOM1",
+          "base_label": "gGavaniPath_Room1",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_ELECTRODE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GALVANTULA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_EELEKTRIK"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_LUXRAY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_TOXTRICITY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_MAGNEZONE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_GAVANI_PATH_ROOM2",
+          "base_label": "gGavaniPath_Room2",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_ELECTRODE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GALVANTULA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_EELEKTRIK"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_LUXRAY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_TOXTRICITY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_MAGNEZONE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_GAVANI_PATH_ROOM3",
+          "base_label": "gGavaniPath_Room3",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_ELECTRODE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GALVANTULA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_EELEKTRIK"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_LUXRAY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_TOXTRICITY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_MAGNEZONE"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_GAVANI_PATH",
           "base_label": "gGavaniPath_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_ELECTRODE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GALVANTULA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_EELEKTRIK"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_LUXRAY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_TOXTRICITY_LOW_KEY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_MAGNEZONE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_GAVANI_PATH_ROOM1",
+          "base_label": "gGavaniPath_Room1_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_ELECTRODE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GALVANTULA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_EELEKTRIK"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_LUXRAY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_TOXTRICITY_LOW_KEY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_MAGNEZONE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_GAVANI_PATH_ROOM2",
+          "base_label": "gGavaniPath_Room2_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_ELECTRODE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_GALVANTULA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_EELEKTRIK"
+              },
+              {
+                "min_level": 60,
+                "max_level": 63,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_LUXRAY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_TOXTRICITY_LOW_KEY"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 61,
+                "max_level": 64,
+                "species": "SPECIES_MAGNEZONE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_GAVANI_PATH_ROOM3",
+          "base_label": "gGavaniPath_Room3_Night",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
@@ -11944,8 +12358,422 @@
           }
         },
         {
+          "map": "MAP_FERRUM_SHRINE_ROOM1",
+          "base_label": "gFerrumShrine_Room1",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_EXCADRILL"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM2",
+          "base_label": "gFerrumShrine_Room2",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_EXCADRILL"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM3",
+          "base_label": "gFerrumShrine_Room3",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_PROBOPASS"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_EXCADRILL"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_FERRUM_SHRINE",
           "base_label": "gFerrumShrine_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DOUBLADE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM1",
+          "base_label": "gFerrumShrine_Room1_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DOUBLADE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM2",
+          "base_label": "gFerrumShrine_Room2_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_AGGRON"
+              },
+              {
+                "min_level": 62,
+                "max_level": 65,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_DOUBLADE"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 63,
+                "max_level": 66,
+                "species": "SPECIES_COPPERAJAH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FERRUM_SHRINE_ROOM3",
+          "base_label": "gFerrumShrine_Room3_Night",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [

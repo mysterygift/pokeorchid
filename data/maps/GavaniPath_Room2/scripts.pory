@@ -1,0 +1,23 @@
+mapscripts GavaniPath_Room2_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        special(GavaniPath_SetCrystals)
+        end
+    }
+}
+
+script GavaniPath_Room2_EventScript_Tarek {
+    trainerbattle_single(TRAINER_TAREK, GavaniPath_Room2_Text_TarekIntro, GavaniPath_Room2_Text_TarekDefeat)
+    msgbox(GavaniPath_Room2_Text_TarekPost, MSGBOX_AUTOCLOSE)
+}
+
+text GavaniPath_Room2_Text_TarekIntro {
+    format("Every morning I punch the red wall, Outsider. Every morning it wins. You look softer.")
+}
+
+text GavaniPath_Room2_Text_TarekDefeat {
+    format("Back to the wall.")
+}
+
+text GavaniPath_Room2_Text_TarekPost {
+    format("Look before you jump off a ledge. You can get back up, but it's a long walk, and I'll see you do it.")
+}

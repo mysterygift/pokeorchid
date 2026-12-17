@@ -1812,5 +1812,22 @@
 #define METATILE_PinestampTerraces_Paddies     0x208 // each rice block four times over: bare, seedlings, young, ripe
 #define METATILE_PinestampTerraces_PaddiesEnd  0x220
 // end of gTileset_PinestampTerraces
+// gTileset_GavaniPath: written by dev_scripts/tiksi/gavani.py, which prints these numbers. Every square the crystals change has three
+// metatiles in a row: red walls down, walls moving, blue walls down. map.bin holds the first.
+#define METATILE_GavaniPath_RedWalls      0x21A // the feet of red walls
+#define METATILE_GavaniPath_BlueWalls     0x250 // the feet of blue walls
+#define METATILE_GavaniPath_OnlySeen      0x27A // tops of walls, and the big crystals: no change to where you can walk
+#define METATILE_GavaniPath_CrystalsEnd   0x3C7
+// end of gTileset_GavaniPath
+// gTileset_MtDrake: written by dev_scripts/tiksi/drake.py
+#define METATILE_MtDrake_Floor            0x211
+#define METATILE_MtDrake_Handholds        0x3A3
+// end of gTileset_MtDrake
+// gTileset_FerrumShrine: written by dev_scripts/tiksi/ferrum.py, which prints these numbers. A chasm is one, the top or the foot of a deep
+// one, then the same three filled in by a boulder.
+#define METATILE_FerrumShrine_Chasm        0x39E
+#define METATILE_FerrumShrine_Seam         0x3A4
+#define METATILE_FerrumShrine_BouldersStop 0x3A6 // floor, but no boulder rolls past it
+// end of gTileset_FerrumShrine
 
 #endif // GUARD_METATILE_LABELS_H

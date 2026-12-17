@@ -1,0 +1,106 @@
+mapscripts FerrumShrine_Room3_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(FerrumShrine_EventScript_OnTransition)
+        end
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(FerrumShrine_EventScript_OnLoad)
+        end
+    }
+}
+
+raw `
+@ Oda and Varg stand at the foot of the climb. Bram fights them beside the player.
+FerrumShrine_Room3_EventScript_Pair::
+	lockall
+	faceplayer
+	msgbox FerrumShrine_Room3_Text_PairIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FerrumShrine_Room3_EventScript_PairNotYet
+	msgbox FerrumShrine_Room3_Text_BramJoins, MSGBOX_DEFAULT
+	closemessage
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, FerrumShrine_Room3_EventScript_PairBattle
+	special LoadPlayerParty
+FerrumShrine_Room3_EventScript_PairNotYet::
+	msgbox FerrumShrine_Room3_Text_PairNotYet, MSGBOX_DEFAULT
+	releaseall
+	end
+
+FerrumShrine_Room3_EventScript_PairBattle::
+	multi_2_vs_2 TRAINER_ODA, FerrumShrine_Room3_Text_OdaDefeat, TRAINER_VARG, FerrumShrine_Room3_Text_VargDefeat, PARTNER_BRAM
+	switch VAR_RESULT
+	case 1, FerrumShrine_Room3_EventScript_PairBeaten
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+	end
+`
+
+script FerrumShrine_Room3_EventScript_PairBeaten {
+    msgbox(format("Oda: Two against two, and we still lost. The wall's yours, Outsider.\pVarg: It was never ours. Come on. Home."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    setflag(FLAG_HIDE_FERRUM_SHRINE_PAIR)
+    removeobject(LOCALID_FERRUM_ODA)
+    removeobject(LOCALID_FERRUM_VARG)
+    special(HealPlayerParty)
+    fadescreen(FADE_FROM_BLACK)
+    call(FerrumShrine_Room3_EventScript_LendSneasler)
+    releaseall
+    end
+}
+
+script FerrumShrine_Room3_EventScript_LendSneasler {
+    msgbox(format("Bram: You fight well beside somebody, Outsider. That's rarer than fighting well.\pThe steel giant is at the top of that wall, and you haven't the arms for it. Take my Sneasler. She'll come when you find handholds."))
+    playfanfare(MUS_OBTAIN_ITEM)
+    msgbox(format("Bram lent you a Sneasler! It isn't in your team, but it'll climb handholds with you on its back, anywhere in Tiksi."))
+    waitfanfare
+    setflag(FLAG_TIKSI_LENT_SNEASLER)
+    msgbox(format("Bram: She likes the cracks in a cliff better than any path. Let her choose the way."))
+    closemessage
+    return
+}
+
+script FerrumShrine_Room3_EventScript_Bram {
+    lock
+    faceplayer
+    if (!flag(FLAG_HIDE_FERRUM_SHRINE_PAIR)) {
+        msgbox(format("Bram: See those two at the wall, Outsider? Oda and Varg. They've tried to climb it since before you were born, and they won't let anybody else.\pTwo of them. Two of us. Speak to them when you're ready."))
+        release
+        end
+    }
+    if (!flag(FLAG_TIKSI_LENT_SNEASLER)) {
+        call(FerrumShrine_Room3_EventScript_LendSneasler)
+        release
+        end
+    }
+    if (flag(FLAG_DEFEATED_REGISTEEL)) {
+        msgbox(format("Bram: The humming has changed, Outsider. The giant has met you, then. Keep the Sneasler. She's decided."))
+        release
+        end
+    }
+    msgbox(format("Bram: Up the wall. Can you hear it humming, Outsider? That's the steel giant."))
+    release
+}
+
+text FerrumShrine_Room3_Text_PairIntro {
+    format("Oda: This wall is ours, Outsider.\pVarg: Forty years we've been climbing it.\pOda: Forty years we've been falling off it. Nobody goes up before us. Do you want to argue?")
+}
+
+text FerrumShrine_Room3_Text_BramJoins {
+    format("Bram: Then the Outsider argues with me beside them. Choose three Pokémon, Outsider. I'll bring three.")
+}
+
+text FerrumShrine_Room3_Text_PairNotYet {
+    format("Varg: Good. Sit down. Listen to the iron.")
+}
+
+text FerrumShrine_Room3_Text_OdaDefeat {
+    format("Oda: Off the wall again!")
+}
+
+text FerrumShrine_Room3_Text_VargDefeat {
+    format("Varg: Same as ever.")
+}

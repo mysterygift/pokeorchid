@@ -569,3 +569,12 @@ const u16 gMetatileAttributes_SenokoGym[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_WindPowerPlant[] = INCBIN_U16("data/tilesets/secondary/wind_power_plant/metatiles.bin");
 const u16 gMetatileAttributes_WindPowerPlant[] = INCBIN_U16("data/tilesets/secondary/wind_power_plant/metatile_attributes.bin");
+
+const u16 gMetatiles_GavaniPath[] = INCBIN_U16("data/tilesets/secondary/gavani_path/metatiles.bin");
+const u16 gMetatileAttributes_GavaniPath[] = INCBIN_U16("data/tilesets/secondary/gavani_path/metatile_attributes.bin");
+
+const u16 gMetatiles_MtDrake[] = INCBIN_U16("data/tilesets/secondary/mt_drake/metatiles.bin");
+const u16 gMetatileAttributes_MtDrake[] = INCBIN_U16("data/tilesets/secondary/mt_drake/metatile_attributes.bin");
+
+const u16 gMetatiles_FerrumShrine[] = INCBIN_U16("data/tilesets/secondary/ferrum_shrine/metatiles.bin");
+const u16 gMetatileAttributes_FerrumShrine[] = INCBIN_U16("data/tilesets/secondary/ferrum_shrine/metatile_attributes.bin");
