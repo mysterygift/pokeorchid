@@ -1,5 +1,6 @@
 """Install the water plant's outdoor stages (W3) from the code that drew the approved mockups. Close Porymap first.
 
+  road      Route 304's road to the stairs, on KantuFalls' own layout
   falls     KantuFalls, stages 2 to 7: one layout each, the same size as the map's own, which stays for stages 0 and 1
             gTileset_KantuFallsDigging (2 and 3), Building (4), River (5 and 6) and Centre (7)
   reserve   NorthTosaReserve, stages 2 to 5 and 7 (6 looks like 4): gTileset_TosaReserveWells
@@ -7,7 +8,7 @@
 Every block the map has now keeps its number and its tile slots in the new sets, so the squares that don't change stay byte for byte the same, and whatever
 shows across a map's edge still matches.
 
-usage, from the repo root: .venv/bin/python -B dev_scripts/water_plant/install_site.py falls|reserve [--dry]   (not again after editing the layouts in Porymap)"""
+usage, from the repo root: .venv/bin/python -B dev_scripts/water_plant/install_site.py road|falls|reserve [--dry]   (not again after editing the layouts in Porymap)"""
 import os
 import struct
 import sys
@@ -198,6 +199,20 @@ def falls(dry):
             assert all(im.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)).tobytes() == full.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)).tobytes() for y in range(h) for x in range(w) if c[y * w + x] == v[y * w + x])
 
 
+def road(dry):
+    """Route 304's road on the map's own layout, for stages 0 and 1. The other stages start from this one, so run it before `falls`"""
+    w, h, v = stored("KantuFalls")
+    v = list(v)
+    cells = {(x, y) for x in range(53, 65) for y in (40, 41)} | {(53, 39), (54, 39)}
+    for x, y in sorted(cells):
+        u, d, l, r = (x, y - 1) in cells, (x, y + 1) in cells, (x - 1, y) in cells, (x + 1, y) in cells or x == 64
+        n = 0x120 if (x, y) == (53, 39) else 0x122 if (x, y) == (54, 39) else S.SAND[(1 if u and d else 0 if d else 2) * 3 + (1 if l and r else 0 if r else 2)]
+        assert v[y * w + x] in (0x3001, 0x3004, 3 << 12 | n), ("something stands there", x, y, hex(v[y * w + x]))
+        v[y * w + x] = 3 << 12 | n
+    if not dry:
+        open(f"{kit.ROOT}/{kit.layouts()['KantuFalls']['blockdata_filepath']}", "wb").write(struct.pack("<%dH" % len(v), *v))
+
+
 RESERVE = {2: "Pegs", 3: "Digging", 4: "Wells", 5: "WarmPonds", 7: "FilledIn"}
 
 
@@ -228,4 +243,4 @@ def reserve(dry):
 
 
 if __name__ == "__main__":
-    {"falls": falls, "reserve": reserve}[sys.argv[1]]("--dry" in sys.argv)
+    {"road": road, "falls": falls, "reserve": reserve}[sys.argv[1]]("--dry" in sys.argv)
