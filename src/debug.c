@@ -439,6 +439,9 @@ extern const u8 Debug_EventScript_TycoonContract[];
 extern const u8 Debug_EventScript_TycoonGrip[];
 extern const u8 Debug_EventScript_JuranCasino[];
 extern const u8 Debug_EventScript_ChoiTiksiNextStep[];
+extern const u8 Debug_EventScript_SeviiNextBadge[];
+extern const u8 Debug_EventScript_SeviiAllBadges[];
+extern const u8 Debug_EventScript_SeviiBook[];
 extern const u8 Debug_EventScript_RanchReset[];
 extern const u8 Debug_EventScript_RanchOpen[];
 extern const u8 Debug_EventScript_RanchFill[];
@@ -882,6 +885,15 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
 
 STATIC_ASSERT(ARRAY_COUNT(sDebugMenu_Actions_Scripts) - 1 <= DEBUG_MAX_MENU_ITEMS, DebugScriptsFitTheMenu);
 
+// Orchid: the Sevii League (docs/orchid/sevii.md). Every phase adds its own steps here
+static const struct DebugMenuOption sDebugMenu_Actions_Sevii[] =
+{
+    { COMPOUND_STRING("Badges: one more"),         DebugAction_ExecuteScript, Debug_EventScript_SeviiNextBadge },
+    { COMPOUND_STRING("Badges: all, or none"),     DebugAction_ExecuteScript, Debug_EventScript_SeviiAllBadges },
+    { COMPOUND_STRING("The League's book"),        DebugAction_ExecuteScript, Debug_EventScript_SeviiBook },
+    { NULL }
+};
+
 static const struct DebugMenuOption sDebugMenu_Actions_Trainers[] =
 {
     { COMPOUND_STRING("Choose trainer from map"), DebugAction_Selection_Init, &sTrainerFromMapSelection},
@@ -979,6 +991,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Main[] =
     { COMPOUND_STRING("Flags & Vars…"), DebugAction_OpenSubMenuFlagsVars, sDebugMenu_Actions_Flags, },
     { COMPOUND_STRING("Sound…"),        DebugAction_OpenSubMenu, sDebugMenu_Actions_Sound, },
     { COMPOUND_STRING("ROM Info…"),     DebugAction_OpenSubMenu, sDebugMenu_Actions_ROMInfo2, },
+    { COMPOUND_STRING("Sevii…"),        DebugAction_OpenSubMenu, sDebugMenu_Actions_Sevii, },
     { COMPOUND_STRING("Cancel"),        DebugAction_Cancel, },
     { NULL }
 };

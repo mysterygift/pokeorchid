@@ -4757,15 +4757,13 @@
     {
       "id": "LAYOUT_ONE_ISLAND_POKEMON_CENTER_1F",
       "name": "OneIsland_PokemonCenter_1F_Layout",
-      "width": 19,
-      "height": 11,
-      "primary_tileset": "gTileset_BuildingFrlg",
-      "secondary_tileset": "gTileset_PokemonCenterFrlg",
-      "border_filepath": "data/layouts/OneIsland_PokemonCenter_1F_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/OneIsland_PokemonCenter_1F_Frlg/map.bin",
-      "border_height": 2,
-      "border_width": 2,
-      "layout_version": "frlg"
+      "width": 22,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_OrchidCentre",
+      "border_filepath": "data/layouts/OneIsland_PokemonCenter_1F/border.bin",
+      "blockdata_filepath": "data/layouts/OneIsland_PokemonCenter_1F/map.bin",
+      "layout_version": "emerald"
     },
     {
       "id": "LAYOUT_TWO_ISLAND_JOYFUL_GAME_CORNER",

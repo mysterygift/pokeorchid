@@ -63,6 +63,12 @@ struct TrainerCardData
     bool8 unused_F;
     bool8 hasTrades;
     u8 badgeCount[NUM_BADGES];
+    u8 seviiBadges;         // Orchid: a bit for each. 0 = the front has Tosa's row and nothing else
+    u8 badgeRow;            // BADGE_ROW_*
+    s8 slideDir;            // 1 = the new row comes in from the right
+    u8 slideFrame;
+    u8 captionTimer;
+    u8 slideIds[2][NUM_BADGES];
     u8 easyChatProfile[TRAINER_CARD_PROFILE_LENGTH][13];
     u8 textPlayersCard[70];
     u8 textHofTime[70];
@@ -186,6 +192,13 @@ static void OrchidCard_PrintTime(void);
 static void OrchidCard_PrintLinkProfile(void);
 static void OrchidCard_DrawGrid(void);
 static void OrchidCard_DrawBadges(void);
+static void OrchidCard_InitBadgeRows(void);
+static u32 OrchidCard_EarnedBadges(void);
+static void OrchidCard_SetSockets(u32 earned);
+static void OrchidCard_PrintCaption(bool32 clear);
+static void OrchidCard_UpdateCaption(void);
+static void OrchidCard_StartSlide(s32 dir);
+static bool32 OrchidCard_StepSlide(void);
 static void FillCardTilemapBuffer(u16 *ptr);
 
 static const u32 sTrainerCardStickers_Gfx[]      = INCGFX_U32("graphics/trainer_card/frlg/stickers.png", ".4bpp.smol");
@@ -404,6 +417,40 @@ static const u8 sText_OrchidPokeblocksWFriends[] = _("POKéBLOCKS W/FRIENDS"); /
 static const u8 sText_OrchidWinsLosses[] = _("W:{STR_VAR_1}  L:{STR_VAR_2}");
 static const u8 sText_OrchidNumBP[] = _("{STR_VAR_1}BP");
 
+// The two rows of badges on the front. Before the first Sevii Badge there's only Tosa's, with no caption
+enum {
+    BADGE_ROW_TOSA,
+    BADGE_ROW_SEVII,
+    BADGE_ROW_COUNT,
+};
+
+static const u8 *const sOrchidCardCaptions[BADGE_ROW_COUNT] = {
+    [BADGE_ROW_TOSA]  = COMPOUND_STRING("TOSA"),
+    [BADGE_ROW_SEVII] = COMPOUND_STRING("SEVII ISLANDS"),
+};
+
+#define SLIDE_STEP      216     // px from one row to the other
+#define SLIDE_FRAMES    12
+#define SLIDE_CLIP_L    10      // the card's face, inside its edge
+#define SLIDE_CLIP_R    230
+#define CAPTION_BOB     24      // frames between one bob of the arrows and the next
+
+#define TAG_BADGES_TOSA     0x7C00
+#define TAG_BADGES_SEVII    0x7C01
+#define TAG_BADGE_SOCKET    0x7C02
+
+static const struct OamData sOam_Badge = { .shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1 };
+static const struct SpriteTemplate sSpriteTemplate_Badge =
+{
+    .tileTag = TAG_BADGES_TOSA,
+    .paletteTag = TAG_BADGES_TOSA,
+    .oam = &sOam_Badge,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
 // Back rows, in the order they are listed (only non-zero rows are shown, up to OCARD_BACK_MAX_ROWS)
 enum {
     OCARD_ROW_HOF,
@@ -498,6 +545,7 @@ static void CloseTrainerCard(u8 taskId)
 #define STATE_CLOSE_CARD          14
 #define STATE_WAIT_LINK_PARTNER   15
 #define STATE_CLOSE_CARD_LINK     16
+#define STATE_SLIDE_BADGES        17
 
 static void Task_TrainerCard(u8 taskId)
 {
@@ -535,6 +583,8 @@ static void Task_TrainerCard(u8 taskId)
         break;
     case 6:
         DrawStarsAndBadgesOnCard();
+        if (sData->seviiBadges)
+            OrchidCard_InitBadgeRows();
         sData->mainState++;
         break;
     // Fade in
@@ -568,7 +618,14 @@ static void Task_TrainerCard(u8 taskId)
             DrawTrainerCardWindow(WIN_CARD_TEXT);
             sData->timeColonNeedDraw = FALSE;
         }
-        if (JOY_NEW(A_BUTTON))
+        OrchidCard_UpdateCaption();
+        if (sData->seviiBadges && JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
+        {
+            OrchidCard_StartSlide(JOY_NEW(DPAD_RIGHT) ? 1 : -1);
+            PlaySE(SE_SELECT);
+            sData->mainState = STATE_SLIDE_BADGES;
+        }
+        else if (JOY_NEW(A_BUTTON))
         {
             FlipTrainerCard();
             PlaySE(SE_RG_CARD_FLIP);
@@ -650,6 +707,10 @@ static void Task_TrainerCard(u8 taskId)
             sData->mainState = STATE_HANDLE_INPUT_FRONT;
             PlaySE(SE_RG_CARD_OPEN);
         }
+        break;
+    case STATE_SLIDE_BADGES:
+        if (!OrchidCard_StepSlide())
+            sData->mainState = STATE_HANDLE_INPUT_FRONT;
         break;
    }
 }
@@ -1000,6 +1061,15 @@ static void SetDataFromTrainerCard(void)
     {
         if (FlagGet(badgeFlag))
             sData->badgeCount[i]++;
+    }
+    sData->seviiBadges = 0;
+    if (sData->orchid && !sData->isLink)
+    {
+        for (i = 0; i < NUM_SEVII_BADGES; i++)
+        {
+            if (FlagGet(FLAG_SEVII_BADGE01_GET + i))
+                sData->seviiBadges |= 1 << i;
+        }
     }
 }
 
@@ -1612,6 +1682,8 @@ static u8 SetCardBgsAndPals(void)
         if (sData->orchid)
         {
             LoadBgTiles(3, gOrchidCardBadges_Gfx, OCARD_NUM_BADGE_TILES * TILE_SIZE_4BPP, 0);
+            if (sData->seviiBadges)
+                LoadBgTiles(3, gOrchidCardSeviiBadges_Gfx + TILE_SIZE_4BPP, (OCARD_NUM_SEVII_TILES - 1) * TILE_SIZE_4BPP, OCARD_NUM_BADGE_TILES);
             break;
         }
         LoadBgTiles(3, sData->badgeTiles, ARRAY_COUNT(sData->badgeTiles), 0);
@@ -1631,6 +1703,8 @@ static u8 SetCardBgsAndPals(void)
                 tier += OCARD_NUM_TIERS;
             LoadPalette(&gOrchidCard_Pal[tier * 16], BG_PLTT_ID(OCARD_PAL_CARD), PLTT_SIZE_4BPP);
             LoadPalette(gOrchidCardBadges_Pal, BG_PLTT_ID(OCARD_PAL_BADGES), PLTT_SIZE_4BPP);
+            if (sData->seviiBadges)
+                LoadPalette(gSeviiBadgeIcons_Pal, BG_PLTT_ID(OCARD_PAL_SEVII), PLTT_SIZE_4BPP);
             LoadPalette(&gOrchidCard_Pal[OCARD_GRID_PAL_INDEX * 16], BG_PLTT_ID(OCARD_PAL_GRID), PLTT_SIZE_4BPP);
             break;
         }
@@ -2233,7 +2307,7 @@ static void OrchidCard_BufferBackRows(void)
 // + header stars and the earned badge spots. Every label and value is text.
 static void OrchidCard_BuildTilemaps(void)
 {
-    u32 i, j, k;
+    u32 i, j;
     u32 tier = min(sData->trainerCard.stars, OCARD_NUM_TIERS - 1);
     u16 *front = sData->frontTilemap;
     u16 *back = sData->backTilemap;
@@ -2250,15 +2324,40 @@ static void OrchidCard_BuildTilemaps(void)
         }
     }
 
+    if (!sData->isLink)
+        OrchidCard_SetSockets(OrchidCard_EarnedBadges());
+}
+
+// The badges the player has in the row that's showing, as bits
+static u32 OrchidCard_EarnedBadges(void)
+{
+    u32 k, earned = 0;
+
+    if (sData->badgeRow == BADGE_ROW_SEVII)
+        return sData->seviiBadges;
+    for (k = 0; k < NUM_BADGES; k++)
+    {
+        if (sData->badgeCount[k])
+            earned |= 1 << k;
+    }
+    return earned;
+}
+
+// An empty disc for each badge that isn't there yet
+static void OrchidCard_SetSockets(u32 earned)
+{
+    u32 i, j, k;
+
     for (k = 0; k < NUM_BADGES; k++)
     {
         const struct OrchidCardPatch *p = &sOrchidCardSockets[k];
-        if (sData->isLink || !sData->badgeCount[k])
-            continue;
         for (j = 0; j < p->h; j++)
         {
             for (i = 0; i < p->w; i++)
-                front[(p->y + j) * 30 + p->x + i] = p->map[j][i];
+            {
+                u32 cell = (p->y + j) * 30 + p->x + i;
+                sData->frontTilemap[cell] = (earned & (1 << k)) ? p->map[j][i] : sOrchidCardFront[cell];
+            }
         }
     }
 }
@@ -2319,6 +2418,8 @@ static bool8 OrchidCard_PrintFront(void)
     case 5:
         if (sData->isLink)
             OrchidCard_PrintLinkProfile();
+        else if (sData->seviiBadges)
+            OrchidCard_PrintCaption(FALSE);
         break;
     default:
         sData->printState = 0;
@@ -2436,22 +2537,176 @@ static void OrchidCard_DrawGrid(void)
 // Earned badges (BG3), each pre-shifted to its socket
 static void OrchidCard_DrawBadges(void)
 {
-    u32 i, j, k;
+    u32 i, j, k, earned = sData->isLink ? 0 : OrchidCard_EarnedBadges();
+    u32 pal = (sData->badgeRow == BADGE_ROW_SEVII) ? OCARD_PAL_SEVII : OCARD_PAL_BADGES;
+    const struct OrchidCardPatch *badges = (sData->badgeRow == BADGE_ROW_SEVII) ? sOrchidCardSeviiBadges : sOrchidCardBadges;
     u16 *map = GetBgTilemapBuffer(3);
 
     for (k = 0; k < NUM_BADGES; k++)
     {
-        const struct OrchidCardPatch *p = &sOrchidCardBadges[k];
-        if (sData->isLink || !sData->badgeCount[k])
+        const struct OrchidCardPatch *p = &badges[k];
+        if (!(earned & (1 << k)))
             continue;
         for (j = 0; j < p->h; j++)
         {
             for (i = 0; i < p->w; i++)
             {
                 if (p->map[j][i])
-                    map[(p->y + j) * 32 + p->x + i] = p->map[j][i] | (OCARD_PAL_BADGES << 12);
+                    map[(p->y + j) * 32 + p->x + i] = p->map[j][i] | (pal << 12);
             }
         }
     }
     CopyBgTilemapBufferToVram(3);
+}
+
+// ---- The second row. The card folds when it turns over and sprites can't, so a row at rest is in the BGs like everything else, and it's
+// made of sprites only while it slides.
+static void OrchidCard_InitBadgeRows(void)
+{
+    static const struct SpriteSheet sheets[] =
+    {
+        { gTosaBadgeIcons_Gfx, NUM_BADGES * 4 * TILE_SIZE_4BPP, TAG_BADGES_TOSA },
+        { gSeviiBadgeIcons_Gfx, NUM_SEVII_BADGES * 4 * TILE_SIZE_4BPP, TAG_BADGES_SEVII },
+        { gOrchidCardSocket_Gfx, 4 * TILE_SIZE_4BPP, TAG_BADGE_SOCKET },
+        {}
+    };
+    struct SpritePalette pals[] =
+    {
+        { gTosaBadgeIcons_Pal, TAG_BADGES_TOSA },
+        { gSeviiBadgeIcons_Pal, TAG_BADGES_SEVII },
+        { &gPlttBufferUnfaded[BG_PLTT_ID(OCARD_PAL_CARD)], TAG_BADGE_SOCKET }, // the disc is the card's colour, whatever its theme
+        {}
+    };
+    u32 row, k;
+
+    LoadSpriteSheets(sheets);
+    LoadSpritePalettes(pals);
+    for (row = 0; row < BADGE_ROW_COUNT; row++)
+    {
+        for (k = 0; k < NUM_BADGES; k++)
+        {
+            bool32 have = (row == BADGE_ROW_SEVII) ? (sData->seviiBadges >> k) & 1 : sData->badgeCount[k];
+            u32 tag = !have ? TAG_BADGE_SOCKET : (row == BADGE_ROW_SEVII) ? TAG_BADGES_SEVII : TAG_BADGES_TOSA;
+            u8 id = CreateSprite(&sSpriteTemplate_Badge, 0, OCARD_BADGE_Y + 8, 0);
+
+            sData->slideIds[row][k] = id;
+            if (id == MAX_SPRITES)
+                continue;
+            gSprites[id].oam.tileNum = GetSpriteTileStartByTag(tag) + (have ? k * 4 : 0);
+            gSprites[id].oam.paletteNum = IndexOfSpritePaletteTag(tag);
+            gSprites[id].invisible = TRUE;
+        }
+    }
+}
+
+static void OrchidCard_PrintArrow(s32 x, s32 y, bool32 right)
+{
+    u32 i;
+
+    for (i = 0; i < 7; i++)
+        FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(7), x + (right ? 3 - abs(3 - (s32)i) : abs(3 - (s32)i)), y + i, 1, 1);
+}
+
+// TOSA or SEVII ISLANDS under the row, with an arrow on each side
+static void OrchidCard_PrintCaption(bool32 clear)
+{
+    const u8 *caption = sOrchidCardCaptions[sData->badgeRow];
+    s32 w = GetStringWidth(FONT_SMALL, caption, 0);
+    s32 x = OCARD_CAPTION_X - w / 2;
+    s32 bob = sData->captionTimer >= CAPTION_BOB;
+
+    if (clear)
+        FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(0), OCARD_CAPTION_X - 64, OCARD_CAPTION_Y, 128, 15);
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_SMALL, x, OCARD_CAPTION_Y, sOrchidCardLabelColors, TEXT_SKIP_DRAW, caption);
+    OrchidCard_PrintArrow(x - 14 - bob, OCARD_CAPTION_Y + 4, FALSE);
+    OrchidCard_PrintArrow(x + w + 10 + bob, OCARD_CAPTION_Y + 4, TRUE);
+}
+
+// the arrows move in and out by a pixel
+static void OrchidCard_UpdateCaption(void)
+{
+    if (!sData->seviiBadges)
+        return;
+    if (++sData->captionTimer >= CAPTION_BOB * 2)
+        sData->captionTimer = 0;
+    if (sData->captionTimer % CAPTION_BOB == 0)
+    {
+        OrchidCard_PrintCaption(TRUE);
+        CopyWindowToVram(WIN_CARD_TEXT, COPYWIN_GFX);
+    }
+}
+
+static void OrchidCard_PlaceSlidingRows(u32 frame)
+{
+    u32 row, k;
+    s32 gone = frame * frame * (3 * SLIDE_FRAMES - 2 * frame) * SLIDE_STEP / (SLIDE_FRAMES * SLIDE_FRAMES * SLIDE_FRAMES); // eases in and out
+
+    for (row = 0; row < BADGE_ROW_COUNT; row++)
+    {
+        // badgeRow is already the one that's coming in
+        s32 shift = (row == sData->badgeRow) ? (SLIDE_STEP - gone) * sData->slideDir : -gone * sData->slideDir;
+        for (k = 0; k < NUM_BADGES; k++)
+        {
+            s32 x = OCARD_BADGE_X + (s32)k * OCARD_BADGE_PITCH + shift;
+            struct Sprite *sprite;
+
+            if (sData->slideIds[row][k] == MAX_SPRITES)
+                continue;
+            sprite = &gSprites[sData->slideIds[row][k]];
+            sprite->x = x + 8;
+            sprite->invisible = (x <= SLIDE_CLIP_L - 16 || x >= SLIDE_CLIP_R);
+        }
+    }
+}
+
+static void OrchidCard_ClearBadgeCells(void)
+{
+    FillBgTilemapBufferRect_Palette0(3, 0, 0, sOrchidCardBadges[0].y, 32, 3);
+    CopyBgTilemapBufferToVram(3);
+}
+
+static void OrchidCard_StartSlide(s32 dir)
+{
+    OrchidCard_ClearBadgeCells();
+    OrchidCard_SetSockets(0xFF);
+    DrawCardFrontOrBack(sData->frontTilemap);
+    sData->badgeRow ^= 1;
+    sData->slideDir = dir;
+    sData->slideFrame = 0;
+    sData->captionTimer = 0;
+    OrchidCard_PlaceSlidingRows(0);
+    // the sprites stay inside the card's edge
+    SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG_ALL);
+    SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(SLIDE_CLIP_L, SLIDE_CLIP_R));
+}
+
+// FALSE once the new row is in its place
+static bool32 OrchidCard_StepSlide(void)
+{
+    u32 row, k;
+
+    if (++sData->slideFrame <= SLIDE_FRAMES)
+    {
+        OrchidCard_PlaceSlidingRows(sData->slideFrame);
+        if (sData->slideFrame == SLIDE_FRAMES / 2)
+        {
+            OrchidCard_PrintCaption(TRUE);
+            CopyWindowToVram(WIN_CARD_TEXT, COPYWIN_GFX);
+        }
+        return TRUE;
+    }
+    OrchidCard_SetSockets(OrchidCard_EarnedBadges());
+    DrawCardFrontOrBack(sData->frontTilemap);
+    OrchidCard_DrawBadges();
+    for (row = 0; row < BADGE_ROW_COUNT; row++)
+    {
+        for (k = 0; k < NUM_BADGES; k++)
+        {
+            if (sData->slideIds[row][k] != MAX_SPRITES)
+                gSprites[sData->slideIds[row][k]].invisible = TRUE;
+        }
+    }
+    SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG2 | WINOUT_WIN01_OBJ);
+    SetGpuReg(REG_OFFSET_WIN0H, DISPLAY_WIDTH);
+    return FALSE;
 }

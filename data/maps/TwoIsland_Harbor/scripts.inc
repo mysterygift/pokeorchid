@@ -15,7 +15,7 @@ TwoIsland_Harbor_EventScript_Sailor::
 # 8 "data/maps/TwoIsland_Harbor/scripts.pory"
 	waitmessage
 # 9 "data/maps/TwoIsland_Harbor/scripts.pory"
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, SeviiFerry_Text_OneIsland, SeviiFerry_Text_ThreeIsland, SeviiFerry_Text_FourIsland, SeviiFerry_Text_FiveIsland, SeviiFerry_Text_SixIsland, SeviiFerry_Text_SevenIsland, SeviiFerry_Text_Stay_Option
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, SeviiFerry_Text_OneIsland, SeviiFerry_Text_ThreeIsland, SeviiFerry_Text_FourIsland, SeviiFerry_Text_FiveIsland, SeviiFerry_Text_SixIsland, SeviiFerry_Text_SevenIsland, SeviiFerry_Text_Stay_Option
 # 10 "data/maps/TwoIsland_Harbor/scripts.pory"
 	switch VAR_RESULT
 # 11 "data/maps/TwoIsland_Harbor/scripts.pory"

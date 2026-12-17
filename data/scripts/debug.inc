@@ -1369,3 +1369,130 @@ Debug_EventScript_BrainBattleEnd::
 	special HealPlayerParty
 	releaseall
 	end
+
+@ The Sevii League (docs/orchid/sevii.md). The next Badge in the order of the islands
+Debug_EventScript_SeviiNextBadge::
+	call_if_unset FLAG_SEVII_LEAGUE_SIGNED, Debug_EventScript_SeviiSign
+	goto_if_unset FLAG_SEVII_BADGE01_GET, Debug_EventScript_SeviiBadge1
+	goto_if_unset FLAG_SEVII_BADGE02_GET, Debug_EventScript_SeviiBadge2
+	goto_if_unset FLAG_SEVII_BADGE03_GET, Debug_EventScript_SeviiBadge3
+	goto_if_unset FLAG_SEVII_BADGE04_GET, Debug_EventScript_SeviiBadge4
+	goto_if_unset FLAG_SEVII_BADGE05_GET, Debug_EventScript_SeviiBadge5
+	goto_if_unset FLAG_SEVII_BADGE06_GET, Debug_EventScript_SeviiBadge6
+	goto_if_unset FLAG_SEVII_BADGE07_GET, Debug_EventScript_SeviiBadge7
+	goto_if_unset FLAG_SEVII_BADGE08_GET, Debug_EventScript_SeviiBadge8
+	msgbox Debug_Text_SeviiBadgesAll, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_SeviiBadge1:
+	setflag FLAG_SEVII_BADGE01_GET
+	setvar VAR_0x8004, 1
+	goto Debug_EventScript_SeviiSayBadge
+
+Debug_EventScript_SeviiBadge2:
+	setflag FLAG_SEVII_BADGE02_GET
+	setvar VAR_0x8004, 2
+	goto Debug_EventScript_SeviiSayBadge
+
+Debug_EventScript_SeviiBadge3:
+	setflag FLAG_SEVII_BADGE03_GET
+	setvar VAR_0x8004, 3
+	goto Debug_EventScript_SeviiSayBadge
+
+Debug_EventScript_SeviiBadge4:
+	setflag FLAG_SEVII_BADGE04_GET
+	setvar VAR_0x8004, 4
+	goto Debug_EventScript_SeviiSayBadge
+
+Debug_EventScript_SeviiBadge5:
+	setflag FLAG_SEVII_BADGE05_GET
+	setvar VAR_0x8004, 5
+	goto Debug_EventScript_SeviiSayBadge
+
+Debug_EventScript_SeviiBadge6:
+	setflag FLAG_SEVII_BADGE06_GET
+	setvar VAR_0x8004, 6
+	goto Debug_EventScript_SeviiSayBadge
+
+Debug_EventScript_SeviiBadge7:
+	setflag FLAG_SEVII_BADGE07_GET
+	setvar VAR_0x8004, 7
+	goto Debug_EventScript_SeviiSayBadge
+
+Debug_EventScript_SeviiBadge8:
+	setflag FLAG_SEVII_BADGE08_GET
+	setvar VAR_0x8004, 8
+	goto Debug_EventScript_SeviiSayBadge
+
+Debug_EventScript_SeviiSayBadge:
+	buffernumberstring STR_VAR_1, VAR_0x8004
+	msgbox Debug_Text_SeviiBadges, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_SeviiAllBadges::
+	goto_if_set FLAG_SEVII_BADGE08_GET, Debug_EventScript_SeviiNoBadges
+	call Debug_EventScript_SeviiSign
+	setflag FLAG_SEVII_BADGE01_GET
+	setflag FLAG_SEVII_BADGE02_GET
+	setflag FLAG_SEVII_BADGE03_GET
+	setflag FLAG_SEVII_BADGE04_GET
+	setflag FLAG_SEVII_BADGE05_GET
+	setflag FLAG_SEVII_BADGE06_GET
+	setflag FLAG_SEVII_BADGE07_GET
+	setflag FLAG_SEVII_BADGE08_GET
+	msgbox Debug_Text_SeviiBadgesAll, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_SeviiNoBadges:
+	clearflag FLAG_SEVII_BADGE01_GET
+	clearflag FLAG_SEVII_BADGE02_GET
+	clearflag FLAG_SEVII_BADGE03_GET
+	clearflag FLAG_SEVII_BADGE04_GET
+	clearflag FLAG_SEVII_BADGE05_GET
+	clearflag FLAG_SEVII_BADGE06_GET
+	clearflag FLAG_SEVII_BADGE07_GET
+	clearflag FLAG_SEVII_BADGE08_GET
+	msgbox Debug_Text_SeviiBadgesNone, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_SeviiSign:
+	setflag FLAG_SEVII_LEAGUE_SIGNED
+	goto_if_gt VAR_SEVII_STORY, SEVII_STORY_NONE, Debug_EventScript_SeviiSigned
+	setvar VAR_SEVII_STORY, SEVII_STORY_SIGNED
+Debug_EventScript_SeviiSigned:
+	return
+
+@ Signed, or not yet
+Debug_EventScript_SeviiBook::
+	goto_if_set FLAG_SEVII_LEAGUE_SIGNED, Debug_EventScript_SeviiUnsign
+	call Debug_EventScript_SeviiSign
+	msgbox Debug_Text_SeviiSigned, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_EventScript_SeviiUnsign:
+	clearflag FLAG_SEVII_LEAGUE_SIGNED
+	setvar VAR_SEVII_STORY, SEVII_STORY_NONE
+	msgbox Debug_Text_SeviiUnsigned, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_SeviiBadges:
+	.string "Sevii Badges: {STR_VAR_1} of 8.$"
+
+Debug_Text_SeviiBadgesAll:
+	.string "All eight Sevii Badges.$"
+
+Debug_Text_SeviiBadgesNone:
+	.string "No Sevii Badges.$"
+
+Debug_Text_SeviiSigned:
+	.string "The League's book is signed.$"
+
+Debug_Text_SeviiUnsigned:
+	.string "The League's book isn't signed, and the\n"
+	.string "story's back at the start.$"

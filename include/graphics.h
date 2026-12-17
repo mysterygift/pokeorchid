@@ -1994,6 +1994,12 @@ extern const u16 gOrchidStartObj_Pal[];
 extern const u8 gOrchidCardTiles_Gfx[];
 extern const u8 gOrchidCardBadges_Gfx[];
 extern const u16 gOrchidCardBadges_Pal[];
+extern const u8 gOrchidCardSeviiBadges_Gfx[];
+extern const u8 gTosaBadgeIcons_Gfx[];
+extern const u16 gTosaBadgeIcons_Pal[];
+extern const u8 gSeviiBadgeIcons_Gfx[];
+extern const u16 gSeviiBadgeIcons_Pal[];
+extern const u8 gOrchidCardSocket_Gfx[];
 extern const u16 gOrchidCard_Pal[];
 
 // item menu icons graphics

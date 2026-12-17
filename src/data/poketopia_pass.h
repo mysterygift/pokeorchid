@@ -8,7 +8,7 @@
 #define PASS_BOOK_TILES                  56
 #define PASS_GRID_TILE                   52  // first of the 4 grid tiles (TL, TR, BL, BR)
 #define PASS_PARTS_W                     136
-#define PASS_PARTS_H                     488
+#define PASS_PARTS_H                     536
 enum PassPart
 {
     PART_HDR_L,
@@ -83,6 +83,10 @@ enum PassPart
     PART_PICT_STAMP,
     PART_PICT_BP,
     PART_PICT_BRAIN,
+    PART_PICT_BADGE,
+    PART_BADGE_NONE,
+    PART_BADGE_PLATE,
+    PART_BADGE_NONE_BIG,
     PART_COUNT,
 };
 static const u16 sPassParts[PART_COUNT][4] = // x, y, w, h in parts.png
@@ -159,6 +163,10 @@ static const u16 sPassParts[PART_COUNT][4] = // x, y, w, h in parts.png
     [PART_PICT_STAMP] = {50, 471, 12, 10},
     [PART_PICT_BP] = {63, 471, 11, 10},
     [PART_PICT_BRAIN] = {75, 471, 10, 10},
+    [PART_PICT_BADGE] = {86, 471, 12, 10},
+    [PART_BADGE_NONE] = {99, 471, 16, 16},
+    [PART_BADGE_PLATE] = {0, 488, 48, 48},
+    [PART_BADGE_NONE_BIG] = {49, 488, 32, 32},
 };
 #define PASS_COVER_W                     110
 #define PASS_COVER_H                     150

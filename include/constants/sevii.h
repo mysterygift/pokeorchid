@@ -12,4 +12,70 @@
 // cell and warp id; the ferry sailor stands at (8,5) and Mr. Briney's boat at (8,7).
 #define SEVII_HARBOR_LANDING_WARP_ID  1
 
+// ---------------------------------------------------------------- the Sevii League (docs/orchid/sevii.md)
+// The main flag and variable lists are full, so the Sevii Islands' own are in gSaveBlock3Ptr->sevii. FlagGet, VarGet and the rest know these
+// ranges, so scripts use them like any others (setflag, goto_if_eq, an object's "flag"...). They're saved: add new ones at the end of a
+// block, and never renumber one.
+#define SEVII_FLAGS_START           0x4800
+#define SEVII_FLAG_BYTES            48
+#define SEVII_FLAGS_COUNT           (SEVII_FLAG_BYTES * 8)
+#define SEVII_FLAGS_END             (SEVII_FLAGS_START + SEVII_FLAGS_COUNT - 1)
+#define SEVII_VARS_START            0x4800
+#define SEVII_VARS_COUNT            32
+#define SEVII_VARS_END              (SEVII_VARS_START + SEVII_VARS_COUNT - 1)
+
+// The Badges. They're apart from Tosa's on purpose: NUM_BADGES stays at 8, and these don't change obedience or field moves
+#define NUM_SEVII_BADGES            8
+#define FLAG_SEVII_BADGE01_GET      (SEVII_FLAGS_START + 0x00) // Alloy: Celio, One Island
+#define FLAG_SEVII_BADGE02_GET      (SEVII_FLAGS_START + 0x01) // Mirage: Lostelle, Two Island
+#define FLAG_SEVII_BADGE03_GET      (SEVII_FLAGS_START + 0x02) // Bramble: Janine, Three Island
+#define FLAG_SEVII_BADGE04_GET      (SEVII_FLAGS_START + 0x03) // Tundra: Lorelei, Four Island
+#define FLAG_SEVII_BADGE05_GET      (SEVII_FLAGS_START + 0x04) // Wisp: Morty, Five Island
+#define FLAG_SEVII_BADGE06_GET      (SEVII_FLAGS_START + 0x05) // Chitin: Lucy, Six Island
+#define FLAG_SEVII_BADGE07_GET      (SEVII_FLAGS_START + 0x06) // Monolith: Crag, Seven Island
+#define FLAG_SEVII_BADGE08_GET      (SEVII_FLAGS_START + 0x07) // Apex: Lance, Navel Rock
+
+#define FLAG_SEVII_LEAGUE_SIGNED    (SEVII_FLAGS_START + 0x08) // the player's name is in the League's book
+
+// Each phase has a block of its own, so that two can be built at once
+#define SEVII_FLAGS_ONE             (SEVII_FLAGS_START + 0x10) // S2: One Island, 24
+#define FLAG_SEVII_MET_CELIO        (SEVII_FLAGS_ONE + 0x00) // he's explained the League
+#define SEVII_FLAGS_TWO             (SEVII_FLAGS_START + 0x28) // S2: Two Island, 24
+#define SEVII_FLAGS_THREE           (SEVII_FLAGS_START + 0x40) // S3: Three Island, 24
+#define SEVII_FLAGS_FOUR            (SEVII_FLAGS_START + 0x58) // S3: Four Island, 24
+#define SEVII_FLAGS_FIVE            (SEVII_FLAGS_START + 0x70) // S4: Five Island, 40
+#define SEVII_FLAGS_SIX             (SEVII_FLAGS_START + 0x98) // S5: Six Island, 32
+#define SEVII_FLAGS_SEVEN           (SEVII_FLAGS_START + 0xB8) // S6: Seven Island, 32
+#define SEVII_FLAGS_SEA             (SEVII_FLAGS_START + 0xD8) // S7: the sea routes, 24
+#define SEVII_FLAGS_NINE            (SEVII_FLAGS_START + 0xF0) // S8 and S9: Nine Island and Navel Rock, 32
+#define SEVII_FLAGS_LAB             (SEVII_FLAGS_START + 0x110) // S10: the laboratory, 32
+#define SEVII_FLAGS_SHRINES         (SEVII_FLAGS_START + 0x130) // S11: the shrines and the caves, 32
+#define SEVII_FLAGS_CUP             (SEVII_FLAGS_START + 0x150) // S12: the Navel Cup, 16
+#define SEVII_FLAGS_DAILY           (SEVII_FLAGS_START + 0x160) // cleared every day, 32
+#define SEVII_FLAGS_DAILY_BYTES     4
+
+// The chapters of the story, and each island's quest. An island's quest counts up from 0, and its values are named beside its flags
+#define VAR_SEVII_STORY             (SEVII_VARS_START + 0x00) // SEVII_STORY_*
+#define VAR_SEVII_ONE               (SEVII_VARS_START + 0x01)
+#define VAR_SEVII_TWO               (SEVII_VARS_START + 0x02)
+#define VAR_SEVII_THREE             (SEVII_VARS_START + 0x03)
+#define VAR_SEVII_FOUR              (SEVII_VARS_START + 0x04)
+#define VAR_SEVII_FIVE              (SEVII_VARS_START + 0x05)
+#define VAR_SEVII_SIX               (SEVII_VARS_START + 0x06)
+#define VAR_SEVII_SEVEN             (SEVII_VARS_START + 0x07)
+#define VAR_SEVII_NINE              (SEVII_VARS_START + 0x08)
+#define VAR_SEVII_LEE               (SEVII_VARS_START + 0x09)
+#define VAR_SEVII_LAB               (SEVII_VARS_START + 0x0A)
+#define VAR_SEVII_BIRDS             (SEVII_VARS_START + 0x0B)
+#define VAR_SEVII_CUP               (SEVII_VARS_START + 0x0C)
+// each Gym's puzzle: which way it's set. 0x10 to 0x17, in the Badges' order
+#define VAR_SEVII_GYM_PUZZLES       (SEVII_VARS_START + 0x10)
+
+#define SEVII_STORY_NONE            0
+#define SEVII_STORY_SIGNED          1 // Celio's League has a challenger
+#define SEVII_STORY_QUAKE           2 // the eighth Badge, and the gems are gone
+#define SEVII_STORY_WEATHER         3 // Celio's rung, and the sun and the rain have come
+#define SEVII_STORY_KEY             4 // Lee has handed over the key to the laboratory
+#define SEVII_STORY_FINISHED        5 // FLAG_SEVII_ARC_FINISHED is set as well, for Tanoby Delta
+
 #endif // GUARD_CONSTANTS_SEVII_H

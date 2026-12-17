@@ -2,6 +2,7 @@
 #define GUARD_CONSTANTS_VARS_H
 
 #include "constants/vars_frlg.h"
+#include "constants/sevii.h" // the Sevii League's own: VAR_SEVII_*
 
 #define VARS_START 0x4000
 

@@ -261,6 +261,7 @@ struct NPCFollower
 #include "constants/allotment.h"
 #include "constants/ranch.h"
 #include "constants/kitakami.h"
+#include "constants/sevii.h"
 #include "constants/juran_casino.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
@@ -513,6 +514,14 @@ struct Kitakami
     u8 unused:2;
 };
 
+// The Sevii League (docs/orchid/sevii.md). Its flags and variables, which FlagGet and VarGet find by their numbers (constants/sevii.h).
+// The first byte of the flags is the eight Badges
+struct Sevii
+{
+    u8 flags[SEVII_FLAG_BYTES];
+    u16 vars[SEVII_VARS_COUNT];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -541,6 +550,7 @@ struct SaveBlock3
     struct Ranch ranch;                   // Orchid: the Pinestamp ranch. It's fixed as well: phases 9 to 12 have the fields marked for them and the spare bytes
     struct Kitakami kitakami;             // Orchid: Carmine's mochi. Phases K3 and K4 have their fields in it already
     u8 mapPreviewsSeen[8];                // Orchid: a bit for each of enum MapPreviewScreenId
+    struct Sevii sevii;                   // Orchid: the Sevii League
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

@@ -14,15 +14,17 @@ SeviiFerry_EventScript_Board::
 	call Common_EventScript_FerryDepartIsland
 	return
 
+@ The old sailor from Wavebreak Town, who brought you here (Voyage_EventScript_Sailor in voyages.inc). He and his boat are at every harbour.
 SeviiFerry_Text_WhereTo:
-	.string "Ahoy! Mr. Briney's boat runs between\n"
-	.string "all seven islands. Where to?$"
+	.string "The old boat's ready when you are.\n"
+	.string "Which island will it be?$"
 
 SeviiFerry_Text_AllAboard:
-	.string "All aboard! Hold on to your hat!$"
+	.string "Hop in and hold on tight.\n"
+	.string "It's calm water all the way.$"
 
 SeviiFerry_Text_Stay:
-	.string "Right you are. Come back any time!$"
+	.string "Fair winds, then. I'll be here.$"
 
 SeviiFerry_Text_OneIsland:
 	.string "ONE ISLAND$"
