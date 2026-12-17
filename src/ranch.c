@@ -1208,7 +1208,7 @@ void Ranch_HandsLeaveTown(void)
 }
 
 // He has the way to the Sevii Islands, and the sailor who'd take the player only listens to the Champion (src/voyages.c)
-static bool32 IsSailorHere(void)
+bool32 Ranch_IsSailorHere(void)
 {
     return Ranch_AreLessonsOver() && FlagGet(FLAG_SYS_GAME_CLEAR);
 }
@@ -1220,7 +1220,7 @@ static void PlaceVisitors(void)
         FlagClear(FLAG_TEMP_1A);
     else
         FlagSet(FLAG_TEMP_1A);
-    if (IsSailorHere())
+    if (Ranch_IsSailorHere())
         FlagClear(FLAG_TEMP_1B);
     else
         FlagSet(FLAG_TEMP_1B);
@@ -1818,7 +1818,7 @@ void Ranch_GetTip(void)
         gSpecialVar_Result = RanchShow_GetDaysLeft() == 0 ? RANCH_TIP_SHOW : RANCH_TIP_SHOW_SOON;
     else if (RANCH->feed < Ranch_CountAnimals() * 2)
         gSpecialVar_Result = RANCH_TIP_LOW_FEED;
-    else if (IsSailorHere() && !HasTrainerBeenFought(TRAINER_OLD_SAILOR))
+    else if (Ranch_IsSailorHere() && !HasTrainerBeenFought(TRAINER_OLD_SAILOR))
         gSpecialVar_Result = RANCH_TIP_SAILOR;
     else if (Ranch_GetNest(0) == RANCH_NEST_EGG || Ranch_GetNest(1) == RANCH_NEST_EGG)
         gSpecialVar_Result = RANCH_TIP_EGG;

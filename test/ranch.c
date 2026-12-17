@@ -24,7 +24,6 @@
 #include "save.h"
 #include "string_util.h"
 #include "text.h"
-#include "voyages.h"
 #include "test/test.h"
 #include "constants/allotment.h"
 #include "constants/items.h"
@@ -1566,10 +1565,11 @@ TEST("Ranch: the old sailor waits for the last quest and for the Champion, which
         FlagSet(FLAG_SYS_GAME_CLEAR);
     else
         FlagClear(FLAG_SYS_GAME_CLEAR);
-    Ranch_PlaceObjects();
-    EXPECT_EQ(!FlagGet(FLAG_TEMP_1B), quest == RANCH_QUEST_COUNT && champion);
+    EXPECT_EQ(Ranch_IsSailorHere(), quest == RANCH_QUEST_COUNT && champion);
     FlagClear(FLAG_SYS_GAME_CLEAR);
 }
+
+void Voyage_CheckCode(void); // a special
 
 TEST("Ranch: the old sailor's password is the one that opens the Sevii Islands")
 {
