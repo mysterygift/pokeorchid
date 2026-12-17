@@ -1,4 +1,4 @@
-"""Kantu Cave's four rooms, and the Melt Hall's puzzle step by step (docs/orchid/water_plant.md, W5). Mockups only: nothing here changes the game.
+"""Kantu Cave's four rooms, and the Melt Hall's puzzle step by step (docs/orchid/water_plant.md, W5). install_cave.py puts the three new rooms in the game from these drawings.
 
 usage, from the repo root: .venv/bin/python -B dev_scripts/water_plant/cave.py [rooms] [steps] [spring] [heater]"""
 import os
@@ -182,7 +182,8 @@ def tint(im, k=1.0):
     return im
 
 
-def spring(on, scene=True):
+def spring(on, scene=True, tinted=True):
+    """tinted: red, as the room's light makes it. install_cave.py draws it untinted, and the game does the light"""
     h = Spring()
     m, _ = ground(h, 8, rough=False)
     pool(m, h.pools[0], h.rocks, on, 12)
@@ -195,7 +196,8 @@ def spring(on, scene=True):
         for x, y, k in ((9, 11, 1), (11, 17, 0), (9, 22, 1)):
             m.art(A.puddle(k), x * 16, y * 16, ("puddle", k))
         m.art(A.puddle(1), 13 * 16, 10 * 16 - 3, ("puddle", 1))
-        m.im, m.topim = tint(m.im), tint(m.topim)
+        if tinted:
+            m.im, m.topim = tint(m.im), tint(m.topim)
     m.art(A.heater(on), 13 * 16, 9 * 16 - 24, ("heater", on))                                                # it has a palette of its own, so it stays as bright as it is
     if scene:
         for n, f, x, y in (("courtney", "up" if on else "down", 11, 10), ("brendan/walking", "up", 11, 13 if on else 12)):

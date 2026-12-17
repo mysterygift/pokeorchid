@@ -1,0 +1,46 @@
+{
+  "id": "MAP_KANTU_CAVE_SPRING",
+  "name": "KantuCave_Spring",
+  "layout": "LAYOUT_KANTU_CAVE_SPRING",
+  "music": "MUS_SEALED_CHAMBER",
+  "region_map_section": "MAPSEC_KANTU_CAVE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 22,
+      "elevation": 3,
+      "dest_map": "MAP_KANTU_CAVE_MELT_HALL",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "KantuCave_Spring_EventScript_Heater5"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "KantuCave_Spring_EventScript_Heater5"
+    }
+  ],
+  "region": "REGION_HOENN"
+}
