@@ -15,6 +15,8 @@ script WavebreakTown_EventScript_TownSign {
 script WavebreakTown_EventScript_Npc1 {
     if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
         msgbox(format("It rained all week here. We were never short, you know."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("Somebody came here about the rally! They were lost, but they had some tea."), MSGBOX_NPC)
     } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
         msgbox(format("Nobody came here with a petition, but then nobody ever does."), MSGBOX_NPC)
     } else {

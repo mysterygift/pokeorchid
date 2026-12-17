@@ -1,26 +1,40 @@
-# The water plant at Kantu Falls
+# The water plant that never opened
 
-A plan (written 17 December 2026). Nothing here is in the game, and no mockups are drawn yet. It picks up where `desalination_plant.md` ends, with the plant by Inka City a crater for good. It covers the water limits, the petition, the new plant, and Courtney's return on Kantu Peak. It ends with an outline of the last Tosa encounter with Matt, on a ship off Wavebreak Town.
+A plan (written 17 December 2026, and rewritten the same day when the owner changed the ending). It picks up where `desalination_plant.md` leaves the plant by Inka City as a crater. It covers the water limits, the petition, the building site at Kantu Falls, Courtney's return on Kantu Peak, the visitor centre, and an outline of the last Tosa encounter with Matt, on a ship off Wavebreak Town. What's already in the game is in `water_plant_build.md`.
 
 ## In short
 
 1. Tosa has no water plant, so every town is rationed, and Marlin Co. sells water by the shipload.
 2. Officials set up tables in Changu City and the small towns. They want to dig for water in the North Tosa Reserve and build a new plant at Kantu Falls. People disagree, for good reasons. The player can sign for or against.
-3. It's approved. The site grows each time the player passes, and the Reserve gets its wells.
-4. After the seventh Badge, the river at Kantu Falls runs warm. Courtney is in the cave on Kantu Peak, melting the ice above the plant. The player climbs up and stops her.
-5. The plant is finished. The player follows Marlin Co.'s papers to a big ship off Wavebreak Town, and beats Matt there. Matt gets away to Tiksi.
-6. Only then does Frea open Inka City's Gym. Her Badge is the eighth, and the League is next.
+3. It's approved. Walls go up at the falls, and the Reserve gets its wells.
+4. After the seventh Badge, the river at Kantu Falls runs warm. Courtney is in the cave on Kantu Peak, melting the mountain's ice caps to flood the people out. The player climbs up and stops her.
+5. **The plant at Kantu Falls never opens.** Tosa rallies instead to rebuild on the old site by Inka City, whatever it costs, and to look after the Reserve.
+6. The player follows Marlin Co.'s papers to a big ship off Wavebreak Town, and beats Matt there. Matt gets away to Tiksi.
+7. The rebuilt plant opens by Inka City, making fresh water from the sea without burning anything. The water limits end, the wells are filled in, and the half-built site at the falls becomes a visitor centre for the Reserve. Courtney is there, out of uniform, to say goodbye.
+8. Only then does Frea open Inka City's Gym. Her Badge is the eighth, and the League is next.
 
 ## The owner's decisions
 
 All from 17 December 2026.
 
-- The Desalination Plant stays a ruin, and its loss starts this story.
+- The loss of the Desalination Plant starts this story. It's a crater **until Courtney is beaten** (changed later the same day: it was going to be a ruin for good).
 - **Water limits** are severe, all over the region.
 - **Government officials** go round **Changu and small towns**, petitioning for approval to dig for **aquifers in the North Tosa Reserve**.
 - They also propose **a new water plant near Kantu Falls**.
 - **It divides the locals.**
-- The site is **under construction until just before the player beats the Elite Four**.
+- **The plant at Kantu Falls never opens** (this replaces "under construction until just before the Elite Four"). "There's no way that the water plant ever gets opened."
+- **Beating Courtney brings a rally of public support** for rebuilding on the original site by Inka City, "despite soaring costs to protect the reserve", and "a surge of conservationsim across the region".
+- **The well digging and the surveys stay in the story.** The wells are filled in after Courtney is beaten and the plant has reopened by Inka City.
+- **The rebuilt plant works by reverse osmosis,** "not one that burns fossil fuels to heat water". It's look A, and belongs to `desalination_plant.md`.
+- **When:** a crater at stages 1 to 5, building work at stage 6, and open at stage 7, when the water limits end and the wells are filled in.
+- **Courtney is trying to cause a massive flood,** by melting the mountain's ice caps: "Washing away the scourge of humanity's encroachment on innocent Pokémon's habitats".
+- **The half-built site becomes a visitor centre for the Reserve.** It teaches the natural history of Tosa and why its habitats matter, with small displays and models of places in Tosa. Rangers explain how Pokémon and their surroundings depend on each other, and how people can live with them better. It's full of fascinated children, their parents and other Trainers.
+- **Courtney is at the centre once, in plain clothes.** She says a few last words and goodbye, then leaves on her own journey.
+- **Inside the centre:** "You can repurpose existing museum tiles Just make it more green and conservationy".
+- **The site is look C,** a pump house and two filter beds, but "really cleanly integrated into the landscape".
+- **The cave's guards are Team Torrent grunts** (the Aqua sprites), not recruits.
+- **The petition's table is look C,** with the pink-haired clerk.
+- **Every new tile gets a perspective pass,** and has to sit well beside Emerald's own tiles.
 - **Courtney returns.** The player has to fight her off in **the cave at the top of Kantu Peak**, before the final Tosa encounter with Matt.
 - **Marlin Co. moves to the Industrial Park by Changu,** and nothing of it stays in Inka City, which already has the Desalination Plant. See "Marlin Co. moves to the Industrial Park".
 - **The final Tosa encounter with Matt is on a big ship anchored off the coast of Wavebreak Town.** It isn't under Changu Airport.
@@ -71,13 +85,13 @@ Counting them, rather than naming one for each stage, means it doesn't matter wh
 | **2. Approved** | One of the three | Pegs, cones and barriers on the east lawn | Three spots marked out | Tables gone. The result is posted |
 | **3. Digging** | Two of the three | Bare earth, crates, a lorry, workers | Three wells being dug. The south pond is lower | People argue about the mud and the lorries |
 | **4. Building** | All three | Walls up, no roof. The pipe from the pool is in | Wells finished and fenced | Both sides start to soften, or don't |
-| **5. The warm river** | The next town after stage 4 | Finished outside, with the cones still there. **The water is warm** | Pumps tested. The scientist is worried | A phone call: go to the falls |
-| **6. Courtney beaten** | `FLAG_KANTU_COURTNEY_DEFEATED` (new) | Cones gone. "Opening soon" | Quiet | "Did you hear about the Peak?" |
-| **7. Open** | Matt beaten on the ship | Doors open, windows lit | As in 6 | The limits end. **Inka City's Gym opens** |
+| **5. The warm river** | The next town after stage 4 | Half the roof is on. **The water is warm, and higher** | The ponds are warm and brim-full. The scientist is worried | A phone call: go to the falls |
+| **6. The rally** | `FLAG_KANTU_COURTNEY_DEFEATED` (new) | Work has stopped. Nobody is on the site but a Ranger | The pumps are off | Everybody wants the old plant rebuilt. **The building work starts by Inka City** |
+| **7. Reopened** | Matt beaten on the ship | **The visitor centre is open** | The wells are filled in and planted over | **The plant by Inka City opens** and the limits end. Inka City's Gym opens |
 | The eighth Badge | `FLAG_BADGE08_GET` | As in 7 | As in 7 | On to the League |
 | After the League | `FLAG_SYS_GAME_CLEAR` | As in 7 | As in 7 | Stern's call about Tiksi, as already built |
 
-The plant is under construction up to stage 6 and opens at 7. Only Frea is left between that and the League, so it fits the owner's "until just before you beat the elite four".
+The stages keep their names in the code. `WATER_PLANT_COURTNEY_BEATEN` is the rally, and `WATER_PLANT_OPEN` means the plant by Inka City. `VAR_WATER_PLANT_STATE` picks that map's layout too, so neither plan needs a flag of its own for it.
 
 ### Where Haru is
 
@@ -109,7 +123,7 @@ Frea, before the battle, instead of her line today:
 
 **The League needs no change.** Its guards already check for all eight Badges.
 
-**What this makes compulsory.** The League now needs the Power Plant, the Desalination Plant, Matt in the control tower, Courtney, and Matt on the ship. Today it only needs the Badges. I checked the order with a script: nothing in it waits for something that comes later. W8 plays it through.
+**What this makes compulsory.** The League now needs the Power Plant, the Desalination Plant, Matt in the control tower, Courtney, and Matt on the ship. Today it only needs the Badges. I checked the order with a script: nothing in it waits for something that comes later. W8 plays it through. The visitor centre isn't on the way to anything.
 
 ### Waterfall moves to Larry's Badge
 
@@ -159,13 +173,13 @@ Pinestamp's green is already at the game's limit of 16 people on market and fest
 
 Talk to the official at any table and there are three answers: **sign for, sign against, not yet**. The player signs once, and every other table knows. They can change their mind until stage 2.
 
-**The vote passes either way,** because the owner's story needs the plant. The player's answer still counts:
+**The vote passes either way,** because the surveys, the digging and Courtney's flood need the site. That's my reading, and it's under Assumed. The player's answer still counts:
 
 - **What people say.** Those on the same side remember it. Those on the other side are polite about it, mostly.
 - **What they're given afterwards.** One present of the same worth from either side: from Quek, or from the Rangers.
-- **The plaque.** When the plant opens, a plaque names those who spoke up, for and against, and the player is on it.
+- **The wall of names.** The visitor centre has the petition itself on its wall, both sides of it, and the player can find their own line.
 
-**The objectors win something too.** The Board wanted five wells and gets three. The temple island, the pools and the bathing days stay as they are. So nobody's argument was pointless, whichever one the player agreed with.
+**The objectors win something too.** The Board wanted five wells and gets three. The temple island, the pools and the bathing days stay as they are. In the end they win everything, since the wells are filled in and the falls are left alone. Those who signed for it get what they needed too, which was water.
 
 ### Both sides
 
@@ -177,6 +191,7 @@ Talk to the official at any table and there are three answers: **sign for, sign 
 | **Farmers** | Crops are dying now | Wells nearby could lower everybody's springs |
 | **Money** | Ships are dearer every week | Who gets paid to build it? |
 | **Trust** | The sea plant was attacked. This one is inland | "Safe" is what they said about the last one |
+| **The old site** | Rebuilding by the sea would cost three times as much | Then pay it. That's what the sea is for |
 
 Two people are torn, which I'd like the player to notice:
 
@@ -236,24 +251,24 @@ Each line below is one message box.
 
 ### The water limits, town by town
 
-Inka City's lines belong to the Desalination Plant. **It will need one more set for after the new plant opens,** because its "afterwards" lines have the taps on for two hours a day and the water coming by ship.
+Inka City's lines belong to the Desalination Plant.
 
-| Town | Stages 1 to 6 | Stage 7, the plant is open |
-|---|---|---|
-| Telok Town | A-ma says hide and seek is fine, but water fights are not. | We're having a water fight, and A-ma started it! |
-| Tosa Port | Two water ships came in this morning. They're charging by the bucket. | There are no water ships today. It's just the fruit from Hoenn. |
-| Moongrove City | I've got water up to my knees, and I can't drink a drop of it. | The tap's running! I'd forgotten that water doesn't taste of mud. |
-| Timah City | The garden sprinklers are off. The Roselia are sulking. | Hana's planting again. She started at five this morning. |
-| Faber Town | We're the last on the pipe. By the time it gets here, it's a drip. | We're the first town on the new pipe! Who'd have thought it? |
-| Pinestamp Town | I water at midnight, with the washing-up. Don't tell anyone. | The beans have never looked better, and neither have I. |
-| Changu City | We must synergise, innovate, and flush only when necessary! | Our office has its water cooler back. Morale is up nine per cent. |
-| Bura City | You'll get a paper plate. There's no water for the washing-up, lah. | We've got real plates again, and the extra soup is free! |
-| Juran City | The hotel still washes its steps every day. It buys from Marlin Co. | The hotel's steps are spotless. Mine are too, now. Come and look! |
-| Corral City | I only get two minutes in the shower! I've still got half the beach on me. | I had a shower for a whole HOUR. Don't tell Marina. |
-| Senoko City | We've all the power you like, and there's not a drop to pump with it. | We've got forty-one turbines, and one's just for the pumps at Kantu. |
-| Wavebreak Town | Nobody came here with a petition, but then nobody ever does. | It rained all week here. We were never short, you know. |
-| Challenger Gate | The café's only doing kopi-o, and you only get half a cup. | The cups are full again, so I've no excuse not to walk the Trail. |
-| Victory Village | The jars by the palace have been full all along. The sages share. | The sages have gone back to only raking. They seem relieved. |
+| Town | Stages 1 to 5 | Stage 6, the rally | Stage 7, the plant by Inka City is open |
+|---|---|---|---|
+| Telok Town | A-ma says hide and seek is fine, but water fights are not. | The whole town walked to the rally! I hid behind the banner. | We're having a water fight, and A-ma started it! |
+| Tosa Port | Two water ships came in this morning. They're charging by the bucket. | They're rebuilding at Inka City! My Vigoroth gave them its lunch money. | There are no water ships today. It's just the fruit from Hoenn. |
+| Moongrove City | I've got water up to my knees, and I can't drink a drop of it. | I put the small ones back now. If the Reserve's worth saving, so is this. | The tap's running! I'd forgotten that water doesn't taste of mud. |
+| Timah City | The garden sprinklers are off. The Roselia are sulking. | Nobody picks orchids in the Reserve any more. They ask Hana for seeds. | Hana's planting again. She started at five this morning. |
+| Faber Town | We're the last on the pipe. By the time it gets here, it's a drip. | They're rebuilding by the sea, so the falls stay as they are. I cheered. | We're still the last on the pipe, but now it runs all day. I could hug it. |
+| Pinestamp Town | I water at midnight, with the washing-up. Don't tell anyone. | No more holes in the Reserve! I painted that on a sheet, and then I marched. | The beans have never looked better, and neither have I. |
+| Changu City | We must synergise, innovate, and flush only when necessary! | My firm's sponsoring a swamp! It looks wonderful in the annual report. | Our office has its water cooler back. Morale is up nine per cent. |
+| Bura City | You'll get a paper plate. There's no water for the washing-up, lah. | One coin from every bowl goes to the new plant. Nobody's complained, lah! | We've got real plates again, and the extra soup is free! |
+| Juran City | The hotel still washes its steps every day. It buys from Marlin Co. | It'll cost a fortune to rebuild, and for once nobody here minds paying. | The hotel's steps are spotless. Mine are too, now. Come and look! |
+| Corral City | I only get two minutes in the shower! I've still got half the beach on me. | We picked up all the rubbish on the beach! The Krabby watched us do it. | I had a shower for a whole HOUR. Don't tell Marina. |
+| Senoko City | We've all the power you like, and there's not a drop to pump with it. | The new plant won't burn a thing! It'll run on our turbines. I told them all. | We've got forty-one turbines, and one's just for the new plant at Inka. |
+| Wavebreak Town | Nobody came here with a petition, but then nobody ever does. | Somebody came here about the rally! They were lost, but they had some tea. | It rained all week here. We were never short, you know. |
+| Challenger Gate | The café's only doing kopi-o, and you only get half a cup. | The café gives you a whole cup of kopi if you're off to the rally. | The cups are full again, so I've no excuse not to walk the Trail. |
+| Victory Village | The jars by the palace have been full all along. The sages share. | The sages sent a jar of water to the rally. They carried it down by hand. | The sages have gone back to only raking. They seem relieved. |
 
 "Forty-one" follows the boy in the Power Plant plan, and the jars follow the sage on the League's summit.
 
@@ -266,30 +281,31 @@ The map is `KantuFalls`, 65 x 84. The site goes on **the east lawn**, the big em
 **Kept clear, so nobody is ever stuck:**
 
 - the strip under the cliff, y 40 to 43. Route 304's road comes in at y 40 and 41, and it's the way to the stairs at (53, 38);
-- the west side of the lawn, x 41 to 43, which is the way up from the footbridge at (37, 58);
-- everything from y 56 down;
+- the way up from the footbridge at (37, 58), which goes round the south of the site and up its east side;
 - the last seven columns, x 58 to 64. Route 304 shows those before the map changes, so they can only use General's tiles and have to look the same at every stage.
 
-That leaves about **14 x 11 squares,** x 44 to 57 and y 45 to 55. One building fills it and faces south. Two benches have to move.
+**Route 304's road should come in from the start.** It stops dead at the border today. It would run along y 40 and 41 to the foot of the stairs at (53, 39), at every stage.
+
+**The site is about 13 x 17 squares,** x 41 to 53 and y 43 to 60, in the corner between the cliff and the pool. The pump house is x 41 to 47 and y 43 to 50. The beds are x 49 to 52, and the yard is y 52 and 53. Both benches go. `dev_scripts/water_plant/falls_site.py` checks at every stage that you can still walk from the footbridge to the stairs, the door, the pool and Route 304.
 
 | Stage | What's there | Existing tiles that could show it |
 |---|---|---|
 | 1 | A second board | The information stand's own sign |
 | 2 | Cones, barriers, pegs | Changu Airport: "cone and barrier, grass". Pinestamp's plot markers |
 | 3 | Bare earth, crates, pallets, a lorry, four workers | General's sand. Cargo: big crate, loaded pallet. The truck and `CONSTRUCTION_WORKER` are sprites already |
-| 4 | Walls without a roof, and a pipe from the pool at (44 to 48, 39 to 41) | The Desalination Plant's outdoor pipes, once they're installed. The unfinished walls would be new |
-| 5 and 6 | The building finished, windows dark | See below |
-| 7 | Windows lit, door open, plaque, cones gone | The same, with lit windows |
+| 4 | Walls without a roof, the filter beds dug and dry, and a pipe from the pool | The Desalination Plant's outdoor pipes, once they're installed. The unfinished walls would be new |
+| 5 | Half the roof. The river is over its banks at the pool, and the dry beds are filling by themselves | General's water and shore |
+| 6 | The same, with nobody working. The scaffolding and the pipe are coming down | Nothing new |
+| 7 | **The visitor centre.** The pump house is finished as its hall, and the filter beds are ponds with reeds, lilies and wild Lotad. The pipe has gone | General's and the Reserve's own ponds, grass, trees and flowers |
 
-**The building.** I looked at these, from drawings and prefabs only:
+**The building is look C,** which the owner picked: Tosa Port's blue warehouse as a small pump house, with two filter beds beside it. It's blue like the water, and nothing like the old plant's brick.
 
-| Set | Verdict |
-|---|---|
-| Tosa Port's cold warehouse (blue and white) | First choice. Clean, civic and clearly about water. The old plant's intake wing uses it too, so people will see it's the replacement |
-| Changu Airport's sheds and control tower | Parts only. They're the front of the old plant, and this shouldn't look like the same building |
-| The waterfall temple's blue tiled roof, already on this map | Worth trying on the entrance alone, so it belongs beside the falls and looks Chinese |
-| The Power Plant's tanks and pipes | Pipes maybe. The tanks look industrial, and people were promised something discreet |
-| `gTileset_ChanguBase` holding tanks | Not allowed |
+**Set into the land,** as the owner asked:
+
+- it stands in the corner between the cliff and the pool, instead of in the middle of the grass;
+- the beds step down the slope beside it, with General's own pond banks and a ledge between them. Water falls from one to the next, goes under the road, and winds down to the river;
+- Route 304's road runs on down to the yard and the door, and the ground is bare earth where they're digging;
+- bushes, flowers, a mossy log and bamboo close in round it, and it gets the Reserve's own thatch and timber as a visitor centre.
 
 **Tiles:** the map uses 215 of the 486 tiles in `gTileset_TosaReserveShrines`, and it's the only map on that set. Dropping the pieces it doesn't use leaves nearly 300 of 512 free. It uses two of the seven palettes a map's second set can have.
 
@@ -300,10 +316,10 @@ That leaves about **14 x 11 squares,** x 44 to 57 and y 45 to 55. One building f
 | Boy by the water | Brrr! The water's freezing… but I feel ten years younger! | Stage 5: **It's WARM! It's never been warm! This is the best day ever!** |
 | Old woman | People of Faber come once or twice a year | Stage 3: They promised not to touch the pools. I come and count them. |
 | Sage by the second fall, (49, 39) | Has no script | Gives Waterfall at stage 5 |
-| Expert at the temple, (16, 56) | Has no script | Stage 4: The temple was here first. So was the water. We'll all have to share. |
+| Expert at the temple, (16, 56) | Has no script | Stage 4: The temple was here first. So was the water. We'll all have to share. Stage 7: The temple was here first, and it looks as if it'll be here last, too. |
 | Hiker, swimmers, the other sage | Have no script | One line each, for and against |
 
-The warm water is the clue. It's the best thing that has ever happened to the bathers, and it's the start of a flood.
+The warm water is the clue. It's the best thing that has ever happened to the bathers, and it's the start of a flood. **The river is higher too:** at stage 5 the pool is over its edge, and the stones the boy used to stand on are under water.
 
 ## The North Tosa Reserve
 
@@ -314,13 +330,20 @@ The map is `NorthTosaReserve`, 40 x 100, south of Timah City. It opens with Badg
 | 1 | Two officials. The sign by the path gets a notice | People only |
 | 2 | Pegs and barriers at three spots | Cone and barrier, plot markers |
 | 3 | Bare earth, a lorry, a worker at each. **The south pond (22 to 27, 48 to 53) is one ring smaller,** with a sandy edge | General's sand and pond edges |
-| 4 to 7 | Three small fenced well houses with hand pumps | Pinestamp's allotments: tool shed, fence, hand pump. Vents from Changu Cargo |
+| 4 to 6 | Three small fenced well houses with hand pumps. At stage 5 the ponds are warm, and over their edges | Pinestamp's allotments: tool shed, fence, hand pump. Vents from Changu Cargo |
+| 7 | **The wells are filled in.** Three patches of turned earth with saplings, a low fence and flowers | General's earth, the Reserve's small trees |
 
-- **The pond stays a little lower for good** as the owner agreed. It's the cost people warned about, and it's small and real.
+- **The pond stays a little lower for good** as the owner agreed. It's the cost people warned about, and it's small and real. Filling in the wells doesn't bring it back, and a Ranger says so.
 - **The two people there now** tell that story. The Ranger at (15, 46) watches the Pokémon move. Palm's scientist at (20, 46) is already counting them, and now has a reason to.
 
 > Ranger: The Surskit have moved to the middle pond. They didn't sign anything.
 > Scientist: The pond's down by a hand, and they said it would be a finger.
+
+At stage 5, and at stage 7:
+
+> Scientist: The pond's back up, and it's warm. That isn't good news. It's melt.
+> Ranger: We filled in the last well this morning. The Lotad came to watch.
+> Scientist: The south pond won't come all the way back. I've left the peg in.
 
 **Tiles:** the Reserve's own set is nearly full (471 of 512), and nine maps share it. This one only uses 50 of those tiles, so it can have a small set of its own. The well houses must stay out of the first and last seven rows. `SouthTosaReserve3` shows the bottom ones, and they're all General trees today.
 
@@ -330,16 +353,21 @@ The map is `NorthTosaReserve`, 40 x 100, south of Timah City. It opens with Badg
 
 ### What she's doing
 
-The river that fills the falls starts under the ice on Kantu Peak. Courtney has put **six heaters** in the cave. When the ice goes, it all comes down at once: over the falls, through the new plant, and into the pools.
+**She's going to flood them out.** The owner's words: she's "trying to cause a massive flood by melting to glacial caps of the mountain, Washing away the scourge of humanity's encroachment on innocent Pokémon's habitats".
+
+The river that fills the falls starts under the ice caps of Kantu Peak. Courtney has put **six heaters** in the cave below them. When the ice goes, it all comes down at once: over the falls, through the building site, along the river and out across the Reserve. It takes the walls, the wells, the roads and everybody on them.
 
 It's the trick from the Desalination Plant again. There she let a boiler overheat, and here she's warming a glacier. She's good at this, she works alone, and she's always on schedule.
+
+**She has a point, and that's what makes it work.** The Reserve does need protecting. She's wrong about how: the flood would drown the very places she wants to save. Afterwards Tosa chooses to look after them without her.
 
 **Why:** she's doing it for Shelly.
 
 - **Years ago,** Shelly was in Team Aqua and Courtney was in Team Magma, and each spent most of her time spoiling the other's plans. Then Team Magma was defeated. Everybody in it went home, and Courtney had nowhere to go.
 - **Shelly went to find her.** Courtney was minding a boiler in a factory and not eating properly. Shelly brought her soup, told her she was wasted there, and asked her to come to Tosa.
 - **So Courtney doesn't work for Matt, or for the sea, or for money.** She works for the one person who came looking for her.
-- **Both plants were Shelly's plan:** she calls it "clearing the coast" in the Power Plant. If the lights and the taps stop, people leave. Shelly's half failed, because the player stopped her. Courtney promised to finish her own half, and a new water plant undoes it. So here she is.
+- **Both plants were Shelly's plan:** she calls it "clearing the coast" in the Power Plant. If the lights and the taps stop, people leave. Shelly's half failed, because the player stopped her. Courtney promised to finish her own.
+- **Then people didn't leave.** They went up the river with pegs and string, and started digging in the Reserve. So she stopped waiting for them to go.
 
 She's precise, polite and a little odd, and she only sounds warm when she talks about Shelly.
 
@@ -350,13 +378,15 @@ She's precise, polite and a little odd, and she only sounds warm when she talks 
 Entering any town at stage 5, the phone rings. It's Meru.
 
 > Meru: Is that {PLAYER}? It's Meru, from Faber. The river's gone warm.
-> Meru: Everybody's thrilled, but I'm not. Snow melts from the top.
+> Meru: It's up to the second step as well, and it hasn't rained for weeks.
+> Meru: Everybody's thrilled, but I'm not. That's the mountain coming down.
 > Meru: Please come to the falls. There's a sage here who wants to meet you.
 
 At the falls Haru is getting the workers off the site, and the sage by the second fall has been waiting.
 
 > Haru: {PLAYER}! I've just seen the woman with the gauge, and she went UP.
-> Haru: I'll clear the site. If that ice comes down, it'll land on nobody.
+> Haru: If the ice caps go, all of this goes with them, right down to the sea.
+> Haru: I'll get everybody off the river. Please go and turn it off!
 
 The sage has heard of the player, and says why they're the one to ask:
 
@@ -364,7 +394,8 @@ The sage has heard of the player, and says why they're the one to ask:
 > Sage: Seven Leaders have trusted you with a Badge. That is no small thing.
 > Sage: I have been watching your Pokémon. They trust you completely.
 > Sage: Nobody can be given that kind of trust. You have earned it.
-> Sage: The river has always come down to us, and now somebody must go up.
+> Sage: This river is cold. It has been cold since before there was a temple.
+> Sage: It has always come down to us, and now somebody must go up.
 > Sage: My teacher gave me this, and I would like you to have it.
 
 The player gets **HM07, Waterfall.** They have Larry's Badge by then, which is the one it will need.
@@ -372,8 +403,14 @@ The player gets **HM07, Waterfall.** They have Larry's Badge by then, which is t
 ### The way up
 
 1. **Kantu Falls.** Up the second river, from the pool by the sage: five falls to the top of the map. The bigger west river works as well.
-2. **Kantu Peak.** Land at the bottom, take the steps up the middle, go up the right-hand shelves, swim one short pool, take the last steps, then walk west to the cave. It needs no change. There are **two Torrent grunts** on the top shelf, boot prints in the snow, and crates by the cave door.
+2. **Kantu Peak.** Land at the bottom, take the steps up the middle, go up the right-hand shelves, swim one short pool, take the last steps, then walk west to the cave. It needs no change. There are **two Torrent grunts** on the top shelf, boot prints in the snow, and crates by the cave door. **The snow is going:** bare rock and puddles on the top shelves, meltwater running down the steps, and the pool up over its edge. It all freezes again at stage 6.
 3. **Nothing can be missed.** Going down and coming back is always possible. The cave's first room is the way out.
+
+The grunts don't all know what they're guarding:
+
+> Grunt: She said to bring a coat. Now she says to bring a boat!
+> Grunt: When the ice goes, it all goes. The site, the wells and the road.
+> Grunt: I asked where WE should stand. She said that I should stand higher.
 
 If somebody gets a Pokémon with Waterfall another way, they can climb up early, after Larry's Badge. Before stage 5 the cave is just its first room, with a wall of ice at the back.
 
@@ -386,7 +423,7 @@ Today `KantuCave` is one room, 19 x 16, with a patch of ice and some rocks. I'd 
 | `KantuCave` (as now) | 19 x 16 | The way in. A heater's cable runs along the floor and out through a gap melted in the back wall |
 | **The Galleries** | 27 x 33 | Sliding ice, two grunts, and the first heater, which teaches the rule of the next room. Two items |
 | **The Melt Hall** | 35 x 33 | The puzzle. Four heaters, four pools, two grunts, one item |
-| **The Spring** | 23 x 26 | Where the river starts. Courtney, on a shelf of ice over the water |
+| **The Spring** | 23 x 26 | Where the river starts, right under the ice caps. Cracks in the ceiling, water pouring down the walls, and the lake up over its shore. Courtney, on a shelf of ice over the water |
 
 **The puzzle.** Each heater does two things: it keeps one pool warm, and it stops one curtain of icicles from forming.
 
@@ -410,16 +447,18 @@ Two things changed from the first draft when I drew it. A warm pool can't be swu
 | Red light, then blue | The Desalination Plant's planned palette function |
 | The heater | **Probably new.** I'd look first at the old hideout's small boiler, which the Desalination Plant has drawn already |
 
-It should look different from Frigo Cave. That one is frozen and still. This one drips: puddles, steam, and a lower sound.
+It should look different from Frigo Cave. That one is frozen and still. This one drips: puddles, steam, and a lower sound. The water gets deeper from room to room, so the player can see what's coming.
 
 ### The scene
 
 The Spring is lit red by the last heater. Courtney has her back to the player, and she's reading a gauge.
 
 > Courtney: You are late, but I allowed for that.
-> Courtney: The ice is above us, and your new plant is right below it.
-> Courtney: Both plants were Shelly's idea. She calls it clearing the coast.
-> Courtney: You stopped her half. I promised her that I would finish mine.
+> Courtney: This ice is older than every town in Tosa, and today it melts.
+> Courtney: It will all go down at once, and it will take the site with it.
+> Courtney: It will take the wells, and the roads, and everybody on them.
+> Courtney: The Pokémon were here first. I am only giving them the room back.
+> Courtney: Shelly calls it clearing the coast, and I promised her my half.
 
 The player can't answer, so she does it for them:
 
@@ -456,6 +495,13 @@ One more line, which depends on whether Shelly has walked out of the Juran casin
 
 > Courtney: That was not in the plan.
 
+Meru has come in behind the player, and asks what nobody has asked her:
+
+> Meru: There are Lotad in those pools, and Marill. Where do they go?
+> Courtney: They float.
+> Meru: They float down a cliff?
+> Courtney: I did not have a column for that. I should have had a column.
+
 The player shuts the last heater. The red light goes out, the room turns blue, and the dripping stops.
 
 > Courtney: You are looking for a second boiler, but there isn't one this time.
@@ -466,7 +512,7 @@ That answers her last line at the plant, "The gauge is in my pocket". It's only 
 
 ### What happens to her
 
-**She's arrested,** which is the owner's decision. The rest is a suggestion. Meru has climbed the outside of the mountain with two Rangers. Meru spars with wild Rock types up there, so it fits.
+**She's arrested,** which is the owner's decision, and by stage 7 she has been let go (see "Courtney says goodbye"). The rest is a suggestion. Meru has climbed the outside of the mountain with two Rangers. Meru spars with wild Rock types up there, so it fits.
 
 > Meru: It's cold up here, isn't it? You can warm up by walking.
 > Courtney: May I stay for one minute? I would like to see it reach zero.
@@ -475,7 +521,6 @@ Then she tells the player where Matt is. She has no reason to protect Matt, who 
 
 - **It feels like a win.** She got away last time.
 - **It fits Tiksi.** Nobody there mentions her. The people who used to be in Torrent say Matt is locked up and Shelly has gone straight, and Matt's second in command is Brine.
-- She could still turn up later, with one line in a cell, if the owner wants more of her.
 
 ### Shelly's side of it
 
@@ -486,12 +531,75 @@ It only works if Shelly feels the same. These are lines for scenes that belong t
 | The Power Plant, Shelly beaten (not built yet) | Shelly: My friend's at the other plant, and she's never been late in her life. |
 | The Juran casino, if Courtney has been arrested | SHELLY: I brought Courtney to Tosa. I should have taken her home, too. |
 | The Juran casino, if she hasn't, and the player has met her | SHELLY: I asked Courtney to come too. She says she has one thing to finish. |
+| The Juran casino, once the visitor centre is open | SHELLY: Courtney rang me from the road. She'd eaten, and she told me what. |
+
+The second line still works: it's only heard between the arrest and the centre opening, which is when she's in a cell. Shelly's scene in the casino hasn't got any of these lines yet.
 
 ### Afterwards
 
 - **Kantu Falls:** the water is freezing again, and the boy is furious.
+- **The rally.** Nobody wants a plant under that mountain any more, and nobody wants the Reserve dug up either. Every town talks about rebuilding by the sea, and about what else they could look after. One board at the site says it plainly:
+
+> TOSA WATER BOARD / Work here has stopped. See you by the sea.
+
 - **The cave** stays open, with the heaters cold and everything frozen. Wild Pokémon appear there and on the Peak. Neither has any today.
 - **The sage** has a Never-Melt Ice for the player.
+
+## The visitor centre
+
+The owner's decision, 17 December 2026: the half-built site at Kantu Falls is turned into a visitor centre for the Reserve, full of children, parents and Trainers, with Rangers explaining small displays of places in Tosa. How it's done is a suggestion. It's phase W6c, and it opens at stage 7.
+
+### Outside
+
+The pump house gets its roof, a thatched timber front and green doors. **The two filter beds become ponds,** with reeds, lilies and wild Lotad and Marill in them. The pipe from the pool has gone, and the stream runs there instead.
+
+### Inside
+
+One room, 21 x 16. It's built from the museum tiles already in the game, with green floors and trim, and plants in and round the cases, as the owner asked. Signs and panels use the invented script.
+
+Five model habitats, each a real place with Pokémon that live there in the game's own tables:
+
+| Model | Place | Pokémon | What the Ranger says |
+|---|---|---|---|
+| **In the middle, the biggest** | Kantu Falls and the Reserve's ponds | Marill, Psyduck, Lotad | Lotad carry smaller Pokémon across the pond. If the pond shrinks, nobody crosses. |
+| **The marsh** | Moongrove Marsh | Wooper, Goomy, Croagunk | A marsh holds on to the rain, so Moongrove doesn't flood. It asks for nothing. |
+| **The grassland** | The East Reserve | Phanpy, Girafarig, Doduo | Phanpy dig for water in the dry months, and everybody else drinks after them. |
+| **The reef** | The sea by Corral City | Corsola, Luvdisc, Mantine | Corsola only grow where the sea is clean. If you see one, we're doing well. |
+| **The cave** | Mt. Batok | Aron, Geodude, Zubat | Aron eat iron, so please take your cans home. They can't tell which are ours. |
+
+**Who's there:** a Ranger at each model, six or seven children, three or four parents, two Trainers, the Water Board's clerk on the front desk, and Courtney, once.
+
+> Clerk: It's you! There's nothing to sign this time. You just walk in.
+> Girl: Mum, that one's WATCHING us! Can we stay until it blinks?
+> Dad: We only came in for the toilet. That was three hours ago.
+> Boy: I'm going to be a Ranger, or a Lotad. I haven't decided yet.
+> Trainer: I've caught one of these, and I never once asked what it eats.
+> Ranger: You don't have to keep away. You only have to notice them.
+
+**The wall of names** is the petition, framed. The player can look for their own line:
+
+| Signed | What it says |
+|---|---|
+| For | Your name is on page nine, under "for". There's still a blot beside it. |
+| Against | Your name is on page nine, under "against". Somebody has drawn a Lotad beside it. |
+| Not at all | There's an empty line on page nine. It's about the right length for your name. |
+
+### Courtney says goodbye
+
+She's in front of the model of the falls, in ordinary clothes, reading every label. Matt has been beaten by then, so she can mention it.
+
+> Courtney: You are early. I did not allow for that.
+> Courtney: They let me go. The Rangers spoke up for me. I did not plan for that.
+> Courtney: I showed them where to put the water, so that nobody has to dig.
+> Courtney: I used to think that a place was only safe with nobody in it.
+> Courtney: That boy has been talking to a model Lotad for ten minutes.
+> Courtney: He will never build on a pond. No flood could have done that.
+> Courtney: Shelly still rings every night to ask. Now I tell her what I had.
+> Courtney: Matt has gone, and for once nobody needs me to be on time.
+> Courtney: So I am going for a walk. I would like to see it all for myself.
+> Courtney: Goodbye, {PLAYER}. Thank you for being in the way.
+
+She walks out, and she's gone for good. On the model's rail she leaves **the gauge** from the sea plant, reading zero. It's only something to look at.
 
 ## Marlin Co. moves to the Industrial Park
 
@@ -637,7 +745,7 @@ One line would help, because the player has now seen her before. Stern's "Not mu
 
 ### Afterwards
 
-- **The water goes to the towns,** for nothing, and to Frea's pools. Inka City is where Tosa's deliveries are sorted, so she's the one who sends it out. It's free, and lasts until the plant is running. That's how the limits can end on the same day.
+- **The water goes to the towns,** for nothing, and to Frea's pools. Inka City is where Tosa's deliveries are sorted, so she's the one who sends it out. It's free, and it's what keeps everybody going until the rebuilt plant by Inka City is up to speed. That's how the limits can end on the same day.
 - **Wavebreak Town** finally gets some attention:
 
 > Fisherman: That ship sat there for weeks. I thought it was the view.
@@ -693,12 +801,12 @@ The grunts still believe the part about giving the land back. Matt doesn't, and 
 
 | Map | Change |
 |---|---|
-| `KantuFalls` | Four more layouts of the same map (stages 2, 3, 4, and 5 to 7), changed with `setmaplayoutindex`, as Pinestamp's festival does. The lit windows and the cones are single squares |
-| `NorthTosaReserve` | Three more layouts (stages 2, 3 and 4 to 7) |
-| `KantuPeak` | No new layout. Grunts, crates, boot prints, wild Pokémon |
+| `KantuFalls` | Five more layouts of the same map (stages 2, 3, 4 and 6, 5, and 7), changed with `setmaplayoutindex`, as Pinestamp's festival does. Cones and barriers are single squares |
+| `NorthTosaReserve` | Four more layouts (stages 2, 3, 4 to 6, and 7) |
+| `KantuPeak` | One more layout, for stage 5: bare rock, puddles and running meltwater. Grunts, crates, boot prints, wild Pokémon |
 | `KantuCave` | One gap in the back wall |
 | `KantuCave_Galleries`, `_MeltHall`, `_Spring` | New, in `gMapGroup_KantuPeak`, which has two maps in it. `gMapGroup_TosaRoutesAndInteriors` is full |
-| The water plant's lobby | Optional: one small room for stage 7, with the plaque |
+| The visitor centre | New, one room, 21 x 16. The group is still to be chosen, because `gMapGroup_TosaRoutesAndInteriors` is full |
 | Changu, Faber, Pinestamp, Telok, Timah | A table, three or four people, and lines |
 | Nine other towns | Lines only |
 | `InkaCity`, `InkaCity_Gym` | The Gym Guide outside for longer, Frea's new line, two levels on everybody |
@@ -714,17 +822,16 @@ With their borders, the biggest are Route 312 at 8,470 squares and Kantu Falls a
 
 | Set | What for | New art expected |
 |---|---|---|
-| A copy of the Shrines set for Kantu Falls | The site and the building | Unfinished walls, the sign, perhaps the roof |
-| A small set for the North Reserve | Wells | Little or none |
+| A copy of the Shrines set for Kantu Falls | The site, then the visitor centre | Unfinished walls, the banks of the filter beds, the porch |
+| A small set for the North Reserve | Wells, and where they were | Little or none |
+| A copy of a museum set, in green | Inside the visitor centre | The five models |
 | A cave set: Frigo Cave's ice with drips and heaters | The four cave rooms | The heater, puddles, the gap in the ice |
 | `gTileset_ChanguCargo`, as it is | Marlin Co.'s warehouse | Little or none. It's being redrawn in another session, so use it once that's in |
 | `gTileset_InsideShip` (169 tiles drawn of 512) | Inside the ship | Water tanks, the bridge's wheel and window. The hold, crates, passage and cabins are there already |
 | A set for Route 312 and the foredeck | The ship from outside, and its deck | **The biggest new piece in this plan.** Nothing in the game is a ship this size. Two passes, as usual |
 | `gTileset_TosaPort`, as it is | The Industrial Park | Perhaps a door for the shed |
 | `gTileset_KantuPeak` (103 tiles used of 512) | Crates and boot prints | None. The boot prints are in Tiksi's snow set |
-| The petition table | The five towns | Perhaps none: I'd try Pinestamp's packed-up stall and the airport's counter first |
-
-Each town has its own tileset, and several are nearly full. **If the table won't fit, make it a sprite.**
+| The petition's table | The five towns | Done. It's a sprite, so it costs no tiles |
 
 ### Flags, variables and Trainers
 
@@ -733,7 +840,7 @@ Each town has its own tileset, and several are nearly full. **If the table won't
 | Flags | About 27. Up to Courtney, 18: how the player signed (2), the launch seen, Waterfall given, Courtney beaten, the two presents, people to hide (5), items (6). Unit 2 and the ship, about 9: the papers, Matt, people to hide (3), items (4) | 67 on this branch, before the two plants take about 26 |
 | Variables | 2: the stage, and the heaters | 33 marked `// Unused Var` in `vars.h`, and none is used anywhere. The two plants want 3 |
 | Trainer slots | About 17: Courtney and six grunts, then two grunts in Unit 2, six on the ship, the first mate and Matt | 133 marked `// FREE`. The two plants want 53, which leaves 80 |
-| Sprites | None. Courtney's are part of the Desalination Plant. Meru, Hana, the Rangers, sages and workers are in the game | |
+| Sprites | One: Courtney in plain clothes. Her others are part of the Desalination Plant. Meru, Hana, the Rangers, sages and workers are in the game | |
 | HM | HM07 exists already. Only the sage's script is missing | |
 
 - **Pick Trainer slots from the middle of the list,** because the Desalination Plant takes the first 21.
@@ -752,46 +859,46 @@ Each can be tested on its own with a debug switch that sets the stage.
 | W4 | **The way up:** Meru's call, Haru, the sage, Waterfall (and its change to the seventh Badge), the Peak's grunts | W3 |
 | W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts | Mockups picked |
 | W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards | W4, W5, and her sprites |
-| W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, then the ship. It also opens the plant, and shuts Frea's Gym until then, with her new levels and line. The sign and the Park's first lines can go in with W2, and the ship at anchor with W3 | W6, and the ship's mockups picked |
+| W6c | **The visitor centre,** outside and in, and Courtney's goodbye | W3 and W6, and mockups picked |
+| W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, then the ship. It shuts Frea's Gym until then, with her new levels and line. Beating Matt sets stage 7, which opens the rebuilt plant (the Desalination Plant's plan), ends the limits and opens the centre | W6, and the ship's mockups picked |
 | W8 | **A play-through** from Badge 5 to the Hall of Fame | W7 |
 
-### Mockups I'd make
+### Mockups
 
-Numbers 1 to 5 and 7 are drawn, in `dev_scripts/water_plant/mockups/`, and wait for the owner's pick. The rest come with their phases. In this order:
+In `dev_scripts/water_plant/mockups/`. Sheets 10 to 12 (the petition) are picked and in the game. Sheets 1 and 2 are the first round, where C was picked. The others wait for the owner.
 
-1. Kantu Falls at stages 2 to 7, side by side.
-2. The building's front, in two or three looks.
-3. The North Reserve at stages 1, 3 and 4, with the low pond.
-4. The four cave rooms, and the puzzle step by step.
-5. Courtney's room in red and in blue.
-6. The petition in Changu, and the table in each of the other four towns.
-7. The heater and anything else new, as first and second passes.
-8. The Peak's top shelf with the grunts and crates.
-9. The Industrial Park with Marlin Co.'s door, and its warehouse.
-10. The ship on Route 312, in two or three looks, and as seen from the town's beach.
-11. The ship's four rooms, with the foredeck in the rain.
+1. Kantu Falls at stages 2 to 7, with look C set into the land (sheet 13).
+2. The building's front in three looks (sheet 1). **C is picked.**
+3. The North Reserve at stages 1 to 7, with the low pond, and the wells filled in (sheet 3).
+4. The four cave rooms, and the puzzle step by step (sheets 4 to 8).
+5. Courtney's room in red and in blue, with the water rising (sheet 9).
+6. The Peak's top shelf, melting, with the grunts (sheet 15).
+7. The visitor centre's room with its crowd, the museums it's made from, and Courtney in plain clothes (sheet 14).
+8. Every new piece: before, after, and the nearest one from Emerald (sheet 16).
 
-## Question for the owner
+Still to come, with their phases: the Industrial Park with Marlin Co.'s door and its warehouse; the ship on Route 312, in two or three looks; and the ship's four rooms.
 
-Only one is left.
+## Questions for the owner
 
-**Can the player's answer at the petition stop the new plant?** At the tables, an official asks the player to sign for or against digging in the Reserve and building at Kantu Falls. The plant has to be built, because Courtney's and Matt's scenes need it. So I'd say no: the vote passes whatever the player signs. Their answer only changes a few lines, which side thanks them with a present, and how they're named on the plaque when the plant opens.
-
-Answered on 17 December: Courtney's motive, her arrest, the League, the lower pond, who gives Waterfall, B1F's door, and Archie. They're all under "The owner's decisions".
+None. What I've taken for granted is below, so say if any of it is wrong.
 
 ## Assumed
 
 - "Small towns" means Faber, Pinestamp and Telok. I added Timah City and left out Wavebreak.
-- Nobody is hurt, and the plant isn't damaged.
+- **The petition passes whatever the player signs.** The surveys, the digging and Courtney's flood all need the site to be there. `WATER_PETITION_CAN_STOP_PLANT` in the code can still change it, though the story after it would need another version.
+- **Courtney is arrested on the Peak, and let go before the centre opens.** The owner decided on the arrest earlier and hasn't withdrawn it. The Rangers speak up for her, because nobody was hurt and she showed them how every heater worked.
+- **The visitor centre opens at stage 7,** with the plant by Inka City and the filled-in wells, so the Reserve is whole again when the player visits.
+- **She's right that the Reserve needs protecting and wrong about how,** and Tosa then protects it without her.
+- The old plant's boilers stay as they are in the story so far. Only the rebuilt one works by reverse osmosis.
+- The pond that stays a little lower does so even after the wells are filled in.
+- Nobody is hurt, and the site isn't washed away.
 - The player can always reach every other part of the game while the site is being built.
 - Names such as Secretary Quek, the Galleries, the Melt Hall, the Spring and the *Blue Marlin* are drafts.
 
 ## Not confirmed
 
-- **No flag for this exists yet.** `FLAG_DESALINATION_PLANT_DESTROYED` and `FLAG_POWER_PLANT_SAVED` are only in plans on this branch, and so are Courtney's sprites, the palette function and the plant's pipes.
 - **The Power Plant's plan** was read from the main checkout, where it isn't committed. It may change.
 - **The way up** was checked by a script that follows walls, heights, water and waterfalls. Nobody has swum it in the emulator.
 - **Tile counts** for the new art are guesses until there are mockups. Only the free space was measured.
-- **The 14 x 11 squares** for the building come from the map as it is. Whether a building that size looks right there needs a mockup.
 - **How hard Courtney, Matt and the stronger Frea are** hasn't been tested.
 - **The ship's size** on Route 312 was measured from the map. How it looks there needs a mockup.

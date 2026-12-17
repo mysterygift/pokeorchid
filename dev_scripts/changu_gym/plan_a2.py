@@ -140,7 +140,7 @@ def floors():
 
 def dress(fl, on):
     """the passes lying on this floor's desks, and the wall ends"""
-    fl.over = [(kit.post(), x * 16, y * 16, False) for x, y in fl.ends] + [(kit.badge(COL[on[k]]), px, py, False) for k, px, py in fl.trays]
+    fl.over = [(kit.post((x - 1, y) in fl.cells, (x + 1, y) in fl.cells), x * 16, y * 16, False) for x, y in fl.ends] + [(kit.badge(COL[on[k]]), px, py, False) for k, px, py in fl.trays]
 
 
 def live(fl, worn, on):

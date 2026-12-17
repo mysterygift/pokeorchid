@@ -1,6 +1,7 @@
 """Look A with its wings drawn as one building with the middle. Two versions: "one" (a flat grey roof right across) and "blue" (the two blue roofs kept).
 Both share the front: the middle's ground floor, glass, piers, white bands and parapet, carried on from end to end."""
 import art
+import art_game
 import art_gen3
 import exterior as ex
 import front
@@ -110,21 +111,21 @@ def middle(m, a, blue):
 
 
 def look(blue, people=True):
-    a = art_gen3
+    a = art_game
     m = R.base()
     wings(m, blue), middle(m, a, blue)
     ex.regrass(m, (L0, END - 1), F)
     ex.pipeline(m, a, [(14, 20), (39, 20), (39, 0)], foot=6)
     for x in (5, 10):
-        ex.put(m, a.tank(), x * 16, 17 * 16, ("tank",), dark=R.ROOF)
+        ex.put(m, ra.pick(True).tank(), x * 16, 17 * 16, ("tank",), dark=R.ROOF)
     if blue:
         for x, n in ((6, 0x3A6), (12, 0x3A6), (33, 0x3A6), (36, 0x3A5)):
             m.block(x, F - 6, n, True, TP)
     else:
         for x in (31, 35):
-            ex.put(m, a.skylight(), x * 16, 21 * 16 + 8, ("skylight",), dark=R.ROOF)
+            ex.put(m, ra.pick(True).skylight(), x * 16, 21 * 16 + 8, ("skylight",), dark=R.ROOF)
         for x, y in ((6, 4), (10, 4), (18, 6), (25, 6), (18, 12), (25, 12), (6, 10), (10, 10), (31, 6), (35, 6), (31, 12), (35, 12)):
-            ex.put(m, a.skylight(), x * 16, y * 16 + 8, ("skylight",), dark=R.ROOF)
+            ex.put(m, ra.pick(True).skylight(), x * 16, y * 16 + 8, ("skylight",), dark=R.ROOF)
     R.finish(m, True, people), R.power(m, True)
     return m
 
@@ -138,11 +139,11 @@ def look_blue(deep=True, people=True):
 
 
 def site_one(people=True):
-    return R.site(True, people, lambda m: (wings(m, False), middle(m, art_gen3, False)))
+    return R.site(True, people, lambda m: (wings(m, False), middle(m, art_game, False)))
 
 
-def site_blue(people=True):
-    return R.site(True, people, lambda m: (wings(m, True), middle(m, art_gen3, True)))
+def site_blue(people=True, flat=False):
+    return R.site(True, people, lambda m: (wings(m, True), middle(m, art_game, True)), flat)
 
 
 def check():
@@ -179,7 +180,7 @@ def main():
     kit.sheet("36_tubes.png", "The membrane tubes, before and after", [
         ("V2: the bodies and the ends don't meet", on(two.rack(), floor)), ("V3: each body runs into its own end", on(art_gen3.rack(), floor)),
         ("V2, behind glass", on(two.hall_glass(), con)), ("V3, behind glass", on(art_gen3.hall_glass(), con)),
-        ("Vanilla: the hideout's machine", on(co.MACHINE, floor)), ("New: one cut open, for the visitors", on(art_gen3.cutaway(), floor))], 5, 2, (
+        ("Vanilla: the hideout's machine", on(co.MACHINE, floor)), ("New: one cut open, for the visitors", on(art_gen3.cutaway_flat(), floor))], 5, 2, (
         "A quarter as many tubes, each twice as wide. Only the top row shows its whole length; the row below tucks in under it.",
         "The blue band goes round each tube. Same outline and shading on the body and the rim."))
     hall = (2 * 16, 3 * 16, 29 * 16, 17 * 16)

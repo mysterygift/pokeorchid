@@ -26,10 +26,13 @@ MoongroveCity_EventScript_Npc1::
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq MoongroveCity_EventScript_Npc1_1
 # 18 "data/maps/MoongroveCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
+	goto_if_eq MoongroveCity_EventScript_Npc1_2
+# 20 "data/maps/MoongroveCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
-	goto_if_ge MoongroveCity_EventScript_Npc1_2
-# 21 "data/maps/MoongroveCity/scripts.pory"
-	msgbox MoongroveCity_EventScript_Npc1_Text_2, MSGBOX_NPC
+	goto_if_ge MoongroveCity_EventScript_Npc1_3
+# 23 "data/maps/MoongroveCity/scripts.pory"
+	msgbox MoongroveCity_EventScript_Npc1_Text_3, MSGBOX_NPC
 	return
 
 MoongroveCity_EventScript_Npc1_1:
@@ -42,27 +45,32 @@ MoongroveCity_EventScript_Npc1_2:
 	msgbox MoongroveCity_EventScript_Npc1_Text_1, MSGBOX_NPC
 	return
 
+MoongroveCity_EventScript_Npc1_3:
+# 21 "data/maps/MoongroveCity/scripts.pory"
+	msgbox MoongroveCity_EventScript_Npc1_Text_2, MSGBOX_NPC
+	return
+
 
 MoongroveCity_EventScript_Npc2::
-# 26 "data/maps/MoongroveCity/scripts.pory"
+# 28 "data/maps/MoongroveCity/scripts.pory"
 	msgbox MoongroveCity_EventScript_Npc2_Text_0, MSGBOX_NPC
 	return
 
 
 MoongroveCity_EventScript_Npc3::
-# 30 "data/maps/MoongroveCity/scripts.pory"
+# 32 "data/maps/MoongroveCity/scripts.pory"
 	msgbox MoongroveCity_EventScript_Npc3_Text_0, MSGBOX_NPC
 	return
 
 
 MoongroveCity_EventScript_Npc4::
-# 34 "data/maps/MoongroveCity/scripts.pory"
+# 36 "data/maps/MoongroveCity/scripts.pory"
 	msgbox MoongroveCity_EventScript_Npc4_Text_0, MSGBOX_NPC
 	return
 
 
 MoongroveCity_EventScript_Npc5::
-# 38 "data/maps/MoongroveCity/scripts.pory"
+# 40 "data/maps/MoongroveCity/scripts.pory"
 	msgbox MoongroveCity_EventScript_Npc5_Text_0, MSGBOX_NPC
 	return
 
@@ -84,37 +92,42 @@ MoongroveCity_EventScript_Npc1_Text_0:
 
 MoongroveCity_EventScript_Npc1_Text_1:
 # 19 "data/maps/MoongroveCity/scripts.pory"
-	.string "I've been up to my knees in water all\n"
-	.string "day, and I can't drink a drop of it.$"
+	.string "I put the small ones back now. If the\n"
+	.string "Reserve's worth saving, so is this.$"
 
 MoongroveCity_EventScript_Npc1_Text_2:
 # 21 "data/maps/MoongroveCity/scripts.pory"
+	.string "I've been up to my knees in water all\n"
+	.string "day, and I can't drink a drop of it.$"
+
+MoongroveCity_EventScript_Npc1_Text_3:
+# 23 "data/maps/MoongroveCity/scripts.pory"
 	.string "Tork, our Gym Leader, was out on the\n"
 	.string "mudflats before dawn again.\p"
 	.string "He swears the big catfish only bite\n"
 	.string "when the tide turns.$"
 
 MoongroveCity_EventScript_Npc2_Text_0:
-# 26 "data/maps/MoongroveCity/scripts.pory"
+# 28 "data/maps/MoongroveCity/scripts.pory"
 	.string "The mangroves keep the sea from\n"
 	.string "swallowing the town. Their roots hold\l"
 	.string "this whole place together.$"
 
 MoongroveCity_EventScript_Npc3_Text_0:
-# 30 "data/maps/MoongroveCity/scripts.pory"
+# 32 "data/maps/MoongroveCity/scripts.pory"
 	.string "Have you seen the lights at the\n"
 	.string "Abandoned House? My brother says it's\l"
 	.string "a ghost.\p"
 	.string "I say it's Mum looking for her keys.$"
 
 MoongroveCity_EventScript_Npc4_Text_0:
-# 34 "data/maps/MoongroveCity/scripts.pory"
+# 36 "data/maps/MoongroveCity/scripts.pory"
 	.string "Moongrove Marsh is a fisher's dream.\n"
 	.string "Bring a rod, some patience… and bug\l"
 	.string "spray.$"
 
 MoongroveCity_EventScript_Npc5_Text_0:
-# 38 "data/maps/MoongroveCity/scripts.pory"
+# 40 "data/maps/MoongroveCity/scripts.pory"
 	.string "The train's made Moongrove easy to\n"
 	.string "reach. Shame half the visitors only\l"
 	.string "come to gawk at the haunted house.$"

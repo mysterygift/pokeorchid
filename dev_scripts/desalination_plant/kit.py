@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-OUT = os.path.join(HERE, "mockups")
+OUT = MINE = os.path.join(HERE, "mockups")
 os.chdir(ROOT)
 for d in ("dev_scripts/rail_tileset", "dev_scripts/tile_depth"):
     sys.path.insert(0, os.path.join(ROOT, d))
@@ -271,6 +271,13 @@ def font(n):
     return ImageFont.load_default(size=n)
 
 
+def keep(im, path):
+    """a sheet is never redrawn once the owner may have seen it: their picks point at it. Use a new number, or delete a sheet nobody has been shown"""
+    if OUT == MINE and os.path.exists(os.path.join(OUT, path)):       # only this plant's own folder: other plans use this file too
+        return print("kept as it was:", path)
+    im.save(os.path.join(OUT, path))
+
+
 def sheet(path, title, cells, scale=2, cols=1, notes=(), gap=14):
     """cells: [(caption, image 1x)], laid out in columns"""
     ims = [(c, i.convert("RGBA").resize((i.width * scale, i.height * scale), Image.NEAREST)) for c, i in cells]
@@ -293,6 +300,6 @@ def sheet(path, title, cells, scale=2, cols=1, notes=(), gap=14):
             x += i.width + gap
         y += max(i.height for _, i in r) + 24 + gap
     os.makedirs(OUT, exist_ok=True)
-    im.save(os.path.join(OUT, path))
+    keep(im, path)
     print(path, im.size)
     return im

@@ -54,6 +54,8 @@ TelokTown_Text_TownSign:
 script TelokTown_EventScript_HideSeekBoy {
 	if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
 		msgbox(format("We're having a water fight, and A-ma started it!"), MSGBOX_NPC)
+	} elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+		msgbox(format("The whole town walked to the rally! I hid behind the banner."), MSGBOX_NPC)
 	} elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
 		msgbox(format("A-ma says hide and seek is fine, but water fights are not."), MSGBOX_NPC)
 	} else {

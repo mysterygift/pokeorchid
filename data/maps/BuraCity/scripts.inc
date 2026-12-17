@@ -63,10 +63,13 @@ BuraCity_EventScript_Npc4::
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq BuraCity_EventScript_Npc4_1
 # 36 "data/maps/BuraCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
+	goto_if_eq BuraCity_EventScript_Npc4_2
+# 38 "data/maps/BuraCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
-	goto_if_ge BuraCity_EventScript_Npc4_2
-# 39 "data/maps/BuraCity/scripts.pory"
-	msgbox BuraCity_EventScript_Npc4_Text_2, MSGBOX_NPC
+	goto_if_ge BuraCity_EventScript_Npc4_3
+# 41 "data/maps/BuraCity/scripts.pory"
+	msgbox BuraCity_EventScript_Npc4_Text_3, MSGBOX_NPC
 	return
 
 BuraCity_EventScript_Npc4_1:
@@ -79,9 +82,14 @@ BuraCity_EventScript_Npc4_2:
 	msgbox BuraCity_EventScript_Npc4_Text_1, MSGBOX_NPC
 	return
 
+BuraCity_EventScript_Npc4_3:
+# 39 "data/maps/BuraCity/scripts.pory"
+	msgbox BuraCity_EventScript_Npc4_Text_2, MSGBOX_NPC
+	return
+
 
 BuraCity_EventScript_Npc5::
-# 44 "data/maps/BuraCity/scripts.pory"
+# 46 "data/maps/BuraCity/scripts.pory"
 	msgbox BuraCity_EventScript_Npc5_Text_0, MSGBOX_NPC
 	return
 
@@ -130,16 +138,21 @@ BuraCity_EventScript_Npc4_Text_0:
 
 BuraCity_EventScript_Npc4_Text_1:
 # 37 "data/maps/BuraCity/scripts.pory"
-	.string "You'll get a paper plate. There's no\n"
-	.string "water for the washing-up, lah.$"
+	.string "One coin from every bowl goes to the\n"
+	.string "new plant. Nobody's complained, lah!$"
 
 BuraCity_EventScript_Npc4_Text_2:
 # 39 "data/maps/BuraCity/scripts.pory"
+	.string "You'll get a paper plate. There's no\n"
+	.string "water for the washing-up, lah.$"
+
+BuraCity_EventScript_Npc4_Text_3:
+# 41 "data/maps/BuraCity/scripts.pory"
 	.string "Chicken rice! Laksa! Char kway teow!\n"
 	.string "The best food between Changu and\l"
 	.string "Juran!$"
 
 BuraCity_EventScript_Npc5_Text_0:
-# 44 "data/maps/BuraCity/scripts.pory"
+# 46 "data/maps/BuraCity/scripts.pory"
 	.string "Skitty: Nyaa!\p"
 	.string "(It's wearing a tiny sailor hat.)$"

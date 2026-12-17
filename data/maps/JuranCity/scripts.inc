@@ -322,10 +322,13 @@ JuranCity_EventScript_Downtown7::
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq JuranCity_EventScript_Downtown7_1
 # 178 "data/maps/JuranCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
+	goto_if_eq JuranCity_EventScript_Downtown7_2
+# 180 "data/maps/JuranCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
-	goto_if_ge JuranCity_EventScript_Downtown7_2
-# 181 "data/maps/JuranCity/scripts.pory"
-	msgbox JuranCity_EventScript_Downtown7_Text_2, MSGBOX_NPC
+	goto_if_ge JuranCity_EventScript_Downtown7_3
+# 183 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Downtown7_Text_3, MSGBOX_NPC
 	return
 
 JuranCity_EventScript_Downtown7_1:
@@ -338,15 +341,20 @@ JuranCity_EventScript_Downtown7_2:
 	msgbox JuranCity_EventScript_Downtown7_Text_1, MSGBOX_NPC
 	return
 
+JuranCity_EventScript_Downtown7_3:
+# 181 "data/maps/JuranCity/scripts.pory"
+	msgbox JuranCity_EventScript_Downtown7_Text_2, MSGBOX_NPC
+	return
+
 
 JuranCity_EventScript_Downtown8::
-# 186 "data/maps/JuranCity/scripts.pory"
+# 188 "data/maps/JuranCity/scripts.pory"
 	msgbox JuranCity_EventScript_Downtown8_Text_0, MSGBOX_NPC
 	return
 
 
 JuranCity_EventScript_Downtown9::
-# 190 "data/maps/JuranCity/scripts.pory"
+# 192 "data/maps/JuranCity/scripts.pory"
 	msgbox JuranCity_EventScript_Downtown9_Text_0, MSGBOX_NPC
 	return
 
@@ -525,22 +533,27 @@ JuranCity_EventScript_Downtown7_Text_0:
 
 JuranCity_EventScript_Downtown7_Text_1:
 # 179 "data/maps/JuranCity/scripts.pory"
-	.string "The hotel still washes its steps every\n"
-	.string "day. It buys from Marlin Co.$"
+	.string "It'll cost a fortune to rebuild, and for\n"
+	.string "once nobody here minds paying.$"
 
 JuranCity_EventScript_Downtown7_Text_2:
 # 181 "data/maps/JuranCity/scripts.pory"
+	.string "The hotel still washes its steps every\n"
+	.string "day. It buys from Marlin Co.$"
+
+JuranCity_EventScript_Downtown7_Text_3:
+# 183 "data/maps/JuranCity/scripts.pory"
 	.string "I hang my washing out at seven. By\n"
 	.string "eight I know the whole block's business.$"
 
 JuranCity_EventScript_Downtown8_Text_0:
-# 186 "data/maps/JuranCity/scripts.pory"
+# 188 "data/maps/JuranCity/scripts.pory"
 	.string "The stall under Block 64 does the best\n"
 	.string "kaya toast in Tosa. Don't tell the\l"
 	.string "tourists.$"
 
 JuranCity_EventScript_Downtown9_Text_0:
-# 190 "data/maps/JuranCity/scripts.pory"
+# 192 "data/maps/JuranCity/scripts.pory"
 	.string "There's a lane between the towers, just\n"
 	.string "beside the casino. Nobody hangs about\l"
 	.string "down there for the view.$"

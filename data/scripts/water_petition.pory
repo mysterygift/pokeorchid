@@ -1,0 +1,394 @@
+// The petition for wells in the North Tosa Reserve and a water plant at Kantu Falls (docs/orchid/water_plant.md, W2).
+// VAR_WATER_PETITION is the player's answer, kept for the rest of the story. src/water_plant.c decides who stands in each town at which
+// stage, and whether the vote has passed (WaterPetition_GetResult)
+
+// ---- The launch, outside Changu City's station. The triggers round the square wait for VAR_TEMP_E to be 1 ----
+
+script WaterPetition_EventScript_LaunchFromNorth {
+    lockall
+    turnobject(LOCALID_PLAYER, DIR_SOUTH)
+    call(WaterPetition_EventScript_Launch)
+    releaseall
+}
+
+script WaterPetition_EventScript_LaunchFromSouth {
+    lockall
+    turnobject(LOCALID_PLAYER, DIR_NORTH)
+    call(WaterPetition_EventScript_Launch)
+    releaseall
+}
+
+script WaterPetition_EventScript_LaunchFromWest {
+    lockall
+    turnobject(LOCALID_PLAYER, DIR_EAST)
+    call(WaterPetition_EventScript_Launch)
+    releaseall
+}
+
+script WaterPetition_EventScript_LaunchFromEast {
+    lockall
+    turnobject(LOCALID_PLAYER, DIR_WEST)
+    call(WaterPetition_EventScript_Launch)
+    releaseall
+}
+
+script(local) WaterPetition_EventScript_Launch {
+    msgbox(format("Quek: Hello, everybody. My name is Quek, from the Tosa Water Board."), MSGBOX_DEFAULT)
+    msgbox(format("Quek: The plant by Inka City is gone, and it isn't coming back."), MSGBOX_DEFAULT)
+    msgbox(format("Quek: There is clean water under the North Reserve. We call it an aquifer."), MSGBOX_DEFAULT)
+    msgbox(format("Quek: We'd like your permission to dig for it, and to build at Kantu Falls."), MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_CHANGU_PETITION_WOMAN, WaterPetition_Movement_SpeakUp)
+    waitmovement(0)
+    msgbox(format("Woman: My baby's bath is a soup bowl. Where do I sign?"), MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_CHANGU_PETITION_RANGER, WaterPetition_Movement_SpeakUpLeft)
+    waitmovement(0)
+    msgbox(format("Ranger: You're asking the wrong people. You should ask what lives there!"), MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_CHANGU_PETITION_REP, WaterPetition_Movement_StepIn)
+    waitmovement(0)
+    msgbox(format("Marlin Co. rep: You could simply do nothing. Our ships will look after you."), MSGBOX_DEFAULT)
+    closemessage
+    setflag(FLAG_WATER_PETITION_LAUNCHED)
+    setvar(VAR_TEMP_E, 0)
+    return
+}
+
+movement WaterPetition_Movement_SpeakUp {
+    jump_in_place_up
+    delay_16
+}
+
+movement WaterPetition_Movement_SpeakUpLeft {
+    jump_in_place_left
+    delay_16
+}
+
+movement WaterPetition_Movement_StepIn {
+    face_down
+    delay_16
+    face_left
+    delay_16
+}
+
+// ---- Signing. The same at every table ----
+
+script WaterPetition_EventScript_Clerk {
+    lock
+    faceplayer
+    call(WaterPetition_EventScript_Sign)
+    release
+}
+
+// The table, from any of its three squares. The outer two are signs on the map, so they're there when the table isn't
+script WaterPetition_EventScript_Table {
+    if (var(VAR_WATER_PLANT_STATE) != WATER_PLANT_PETITION) {
+        end
+    }
+    lockall
+    call(WaterPetition_EventScript_Sign)
+    releaseall
+}
+
+script WaterPetition_EventScript_Board {
+    msgbox(format("TOSA WATER BOARD\nOne question, and everybody's answer."), MSGBOX_SIGN)
+}
+
+script(local) WaterPetition_EventScript_Sign {
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_APPROVED) {
+        call(WaterPetition_EventScript_ClerkResult)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_NOT_SIGNED) {
+        if (!flag(FLAG_WATER_PETITION_LAUNCHED)) {
+            msgbox(format("Clerk: We're from the Tosa Water Board. There's water under the North Reserve."), MSGBOX_DEFAULT)
+        }
+        call(WaterPetition_EventScript_Ask)
+    } else {
+        call(WaterPetition_EventScript_ClerkChat)
+        call(WaterPetition_EventScript_AskAgain)
+    }
+    return
+}
+
+// It's the same clerk in every town, and they've been sitting there all day
+script(local) WaterPetition_EventScript_ClerkChat {
+    callnative(WaterPetition_GetTown)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            msgbox(format("Clerk: I sharpened forty pencils for today.\pClerk: Then they told me it had to be ink."), MSGBOX_DEFAULT)
+        case 1:
+            msgbox(format("Clerk: I carried this table up the hill by myself. The table folds, but I don't."), MSGBOX_DEFAULT)
+        case 2:
+            msgbox(format("Clerk: Somebody signed with a carrot. I've put it down as “not yet”."), MSGBOX_DEFAULT)
+        case 3:
+            msgbox(format("Clerk: The Professor corrected our leaflet twice. Both times were fair."), MSGBOX_DEFAULT)
+        case 4:
+            msgbox(format("Clerk: A Roselia has fallen asleep on the spare pens. We're managing."), MSGBOX_DEFAULT)
+    }
+    return
+}
+
+// In Changu City, talking to the clerk or to Quek first still plays the launch
+script ChanguCity_EventScript_PetitionClerk {
+    if (flag(FLAG_WATER_PETITION_LAUNCHED)) {
+        goto(WaterPetition_EventScript_Clerk)
+    }
+    goto(WaterPetition_EventScript_LaunchFromSouth)
+}
+
+script(local) WaterPetition_EventScript_Ask {
+    message(format("Clerk: Should Tosa dig in the Reserve, and build at the falls?"))
+    waitmessage
+    dynmultichoice(19, 5, FALSE, 3, 2, DYN_MULTICHOICE_CB_NONE, "Sign for", "Sign against", "Not yet")
+    switch (var(VAR_RESULT)) {
+        case 0:
+            setvar(VAR_WATER_PETITION, WATER_PETITION_FOR)
+            playse(SE_PIN)
+            waitse
+            msgbox(format("Clerk: Thank you. That's one more.\pClerk: Please mind the ink, because it's still wet."), MSGBOX_DEFAULT)
+        case 1:
+            setvar(VAR_WATER_PETITION, WATER_PETITION_AGAINST)
+            playse(SE_PIN)
+            waitse
+            msgbox(format("Clerk: Thank you. We count those too. I do mean that."), MSGBOX_DEFAULT)
+        default:
+            msgbox(format("Clerk: Please take your time. We're here until they've all been counted."), MSGBOX_DEFAULT)
+    }
+    return
+}
+
+script(local) WaterPetition_EventScript_AskAgain {
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        msgbox(format("Clerk: You've signed for it already.\pClerk: Would you like to cross that out and sign against?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("Clerk: You've signed against it already.\pClerk: Would you like to cross that out and sign for it?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) != YES) {
+        msgbox(format("Clerk: Then it stays just as it is. Thank you."), MSGBOX_DEFAULT)
+        return
+    }
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        setvar(VAR_WATER_PETITION, WATER_PETITION_AGAINST)
+    } else {
+        setvar(VAR_WATER_PETITION, WATER_PETITION_FOR)
+    }
+    playse(SE_PIN)
+    waitse
+    msgbox(format("Clerk: That's done. You wouldn't be the first today, or the last."), MSGBOX_DEFAULT)
+    return
+}
+
+// ---- The result ----
+
+script(local) WaterPetition_EventScript_ClerkResult {
+    callnative(WaterPetition_GetResult)
+    if (var(VAR_RESULT) == WATER_PETITION_REFUSED) {
+        msgbox(format("Clerk: The vote didn't pass. There'll be no digging, and no building."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Clerk: The vote has passed. It's three wells, though, and not five."), MSGBOX_DEFAULT)
+    }
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        msgbox(format("Clerk: I have your name on page nine, under “for”. We keep every page."), MSGBOX_DEFAULT)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST) {
+        msgbox(format("Clerk: I have your name on page nine, under “against”. We keep every page."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Clerk: I don't think we ever got your name. There was a line for it."), MSGBOX_DEFAULT)
+    }
+    return
+}
+
+script ChanguCity_EventScript_Quek {
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_PETITION && !flag(FLAG_WATER_PETITION_LAUNCHED)) {
+        goto(WaterPetition_EventScript_LaunchFromSouth)
+    }
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_PETITION) {
+        msgbox(format("Quek: I have five towns and a very long list. Thank you for stopping."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_WATER_PETITION_RESULT)) {
+        call(WaterPetition_EventScript_QuekAfterwards)
+    } else {
+        call(WaterPetition_EventScript_QuekResult)
+    }
+    release
+}
+
+script(local) WaterPetition_EventScript_QuekResult {
+    callnative(WaterPetition_GetResult)
+    if (var(VAR_RESULT) == WATER_PETITION_REFUSED) {
+        msgbox(format("Quek: The vote didn't pass. I counted it three times to be sure."), MSGBOX_DEFAULT)
+        msgbox(format("Quek: So there'll be no wells and no plant. I'll have to think again."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Quek: The vote has passed, and it was closer than I'd like."), MSGBOX_DEFAULT)
+        msgbox(format("Quek: We'll dig three wells, not five. The temple and the pools are safe."), MSGBOX_DEFAULT)
+    }
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST) {
+        msgbox(format("Quek: You signed against it, and I read every one of those."), MSGBOX_DEFAULT)
+        callnative(WaterPetition_GetResult)
+        if (var(VAR_RESULT) == WATER_PETITION_PASSED) {
+            msgbox(format("Quek: They're the reason it isn't five."), MSGBOX_DEFAULT)
+        }
+        msgbox(format("Quek: A Ranger in Timah City would like to thank you. Please do go."), MSGBOX_DEFAULT)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_NOT_SIGNED) {
+        msgbox(format("Quek: I never did get your name. There's always another list, though."), MSGBOX_DEFAULT)
+    }
+    setflag(FLAG_WATER_PETITION_RESULT)
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        call(WaterPetition_EventScript_QuekPresent)
+    }
+    return
+}
+
+script(local) WaterPetition_EventScript_QuekPresent {
+    msgbox(format("Quek: You signed for it, so please take this. It isn't a bribe, because I asked."), MSGBOX_DEFAULT)
+    giveitem(ITEM_SOFT_SAND)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Quek: Your Bag's full. I'll look after it for you, then."), MSGBOX_DEFAULT)
+        return
+    }
+    setflag(FLAG_WATER_PETITION_PRESENT)
+    return
+}
+
+script(local) WaterPetition_EventScript_QuekAfterwards {
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_FOR && !flag(FLAG_WATER_PETITION_PRESENT)) {
+        goto(WaterPetition_EventScript_QuekPresent)
+    }
+    callnative(WaterPetition_GetResult)
+    if (var(VAR_RESULT) == WATER_PETITION_REFUSED) {
+        msgbox(format("Quek: I asked a question and I got an answer. That's how it's meant to work."), MSGBOX_DEFAULT)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_APPROVED) {
+        msgbox(format("Quek: They start digging soon. I'm told I have to sign for the shovels."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Quek: Three wells, all on time. I haven't slept since the vote."), MSGBOX_DEFAULT)
+    }
+    return
+}
+
+// ---- Changu City's crowd ----
+
+script ChanguCity_EventScript_PetitionWoman {
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        msgbox(format("You signed for it too? Then I'm not the only one washing up in a puddle."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST) {
+        msgbox(format("You signed against it? I'm sure you had your reasons.\pI'd love to hear them after a bath."), MSGBOX_NPC)
+    } else {
+        msgbox(format("She's six months old, and she's never had a bath she could splash in."), MSGBOX_NPC)
+    }
+}
+
+script ChanguCity_EventScript_PetitionRanger {
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST) {
+        msgbox(format("You spoke up for the Reserve! It can't thank you itself, so I will."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        msgbox(format("You signed for it? Well, people do need water. I only wish they'd ask the Lotad."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Mend the leaks first, I say. Then fine the hotels.\pThen come and talk to us about wells."), MSGBOX_NPC)
+    }
+}
+
+script ChanguCity_EventScript_PetitionRep {
+    msgbox(format("Why dig, when the ships are already here? Do take a leaflet.\pMarlin Co., Unit 2, the Industrial Park.\pWe never close. We never really open, either."), MSGBOX_NPC)
+}
+
+script ChanguCity_EventScript_PetitionOldMan {
+    msgbox(format("I signed for it, and then I signed against it.\pThey made me choose, so I'm still choosing."), MSGBOX_NPC)
+}
+
+// ---- Faber Town ----
+
+script FaberTown_EventScript_PetitionMeru {
+    lock
+    faceplayer
+    msgbox(format("Meru: I carried forty buckets up here today. That's no way to live."), MSGBOX_DEFAULT)
+    msgbox(format("Meru: They should build it, but if one pool goes dry, they'll answer to me."), MSGBOX_DEFAULT)
+    release
+}
+
+script FaberTown_EventScript_PetitionOldWoman {
+    lock
+    faceplayer
+    msgbox(format("I was washed in those falls the day I was born."), MSGBOX_DEFAULT)
+    msgbox(format("Last night I washed in a cup, so don't ask me. I don't know!"), MSGBOX_DEFAULT)
+    release
+}
+
+// ---- Pinestamp Town ----
+
+script PinestampTown_EventScript_PetitionFarmerAgainst {
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST) {
+        msgbox(format("You signed the same way I did.\pIf our spring's still running next year, we'll know why."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        msgbox(format("You signed for it, then. I won't hold it against you.\pI'll just keep an eye on my spring."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Our spring's never stopped. I don't want to find out what stops it."), MSGBOX_NPC)
+    }
+}
+
+script PinestampTown_EventScript_PetitionFarmerFor {
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        msgbox(format("You signed for it? My pak choi would thank you.\pIt can't lift its head, or it would."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST) {
+        msgbox(format("You signed against it? Then you can come and tell my pak choi yourself."), MSGBOX_NPC)
+    } else {
+        msgbox(format("It's easy for some to say no. My pak choi's had nothing since Tuesday."), MSGBOX_NPC)
+    }
+}
+
+// ---- Telok Town ----
+
+script TelokTown_EventScript_PetitionPalm {
+    lock
+    faceplayer
+    msgbox(format("Palm: They say a few wells are nothing.\pPalm: They always say it's nothing, {PLAYER}."), MSGBOX_DEFAULT)
+    msgbox(format("Palm: People need to drink, though. Let's measure it, and be honest."), MSGBOX_DEFAULT)
+    release
+}
+
+// ---- Timah City ----
+
+script TimahCity_EventScript_PetitionHana {
+    lock
+    faceplayer
+    msgbox(format("Hana: Orchids drink more than you'd think. I've let half the garden go."), MSGBOX_DEFAULT)
+    msgbox(format("Hana: I'd still rather lose the garden than the wood."), MSGBOX_DEFAULT)
+    release
+}
+
+// The Rangers' present is worth the same as Quek's
+script TimahCity_EventScript_PetitionRanger {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_PETITION) {
+        msgbox(format("The Reserve starts right behind that gatehouse.\pNobody's asked anybody who lives in it."), MSGBOX_DEFAULT)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST && !flag(FLAG_WATER_PETITION_PRESENT)) {
+        call(WaterPetition_EventScript_RangerPresent)
+    } else {
+        call(WaterPetition_EventScript_RangerAfterwards)
+    }
+    release
+}
+
+script(local) WaterPetition_EventScript_RangerPresent {
+    msgbox(format("You're {PLAYER}! You signed against the digging, and we don't forget that."), MSGBOX_DEFAULT)
+    msgbox(format("The Rangers wanted you to have this. It grew in the Reserve."), MSGBOX_DEFAULT)
+    giveitem(ITEM_MIRACLE_SEED)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Your Bag's full! It'll keep. It's very patient, for a seed."), MSGBOX_DEFAULT)
+        return
+    }
+    setflag(FLAG_WATER_PETITION_PRESENT)
+    return
+}
+
+script(local) WaterPetition_EventScript_RangerAfterwards {
+    callnative(WaterPetition_GetResult)
+    if (var(VAR_RESULT) == WATER_PETITION_REFUSED) {
+        msgbox(format("No wells at all! I told the Lotad, and I think they took it well."), MSGBOX_DEFAULT)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        msgbox(format("You signed for it, didn't you?\pThey promised us three wells, and I'm going to count them."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("They wanted five wells, and they're getting three. I'll be counting them."), MSGBOX_DEFAULT)
+    }
+    return
+}

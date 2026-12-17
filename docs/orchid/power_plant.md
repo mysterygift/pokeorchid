@@ -1,6 +1,6 @@
 # Senoko Power Plant: plan and mockups
 
-Status: **phase 1 (outside and the gatehouse) is built and tested in the emulator, 17 December 2026. Phases 2 to 8 are planned, with mockups.** The Desalination Plant by Inka City is the other half of the story and has its own plan, written in its own session.
+Status: **all eight phases are built and on `dev`, 17 December 2026.** Each was tested in the emulator as it was finished, but nobody has played it for difficulty. The Desalination Plant by Inka City is the other half of the story, with its own plan in `desalination_plant.md`. The two now join up.
 
 Pictures are in `dev_scripts/power_plant/mockups/`. Every map picture is drawn from the game's real tiles by the scripts beside it, so the layouts can be turned into maps as they stand.
 
@@ -229,9 +229,9 @@ Mo's are 33 and 34 and Marina, the next Gym, is 38 to 40, so this sits between. 
 
 She goes out by the lift with the grunts. She has met the player at the Night Safari if `FLAG_NIGHT_SAFARI_BUST_DONE` is set, and has a first line for each case. Matt's line in the control tower, "the one Shelly keeps talking about", follows on from this, for a player who hasn't met Matt yet.
 
-> **Mo:** Everyone's back. Everyone but Inka... That isn't our end. Something's wrong at theirs.
+> **Mo:** Everyone's back. Everyone but Inka. They've cut the cable, so I've put Inka on the spare, and the power just vanishes. Something at their end is eating it.
 >
-> *(phone)* Say that again? ...It's the Desalination Plant. They've lost the boiler controls. Frea's shut in the cold store with every Ice type she's got, keeping the food from spoiling. I can't leave this half wired. **You go.** I'll call Haru.
+> *(phone)* Hello? Slow down. Say that again? It's the Desalination Plant. Nobody's answering there, and the steam's been going up all morning. Frea's shut herself in the cold store with every Ice type she's got, to keep the region's food from spoiling. I can't leave this half wired. **You'll have to go.** I'll call Haru.
 
 ## Tiles
 
@@ -241,6 +241,8 @@ She goes out by the lift with the grunts. She has met the player at the Night Sa
 
 **New, each in two passes** (`two_passes.png`): storage tank, transformer (whole and burnt), pipes, gate, power board, narrow beam, steel gantry, the Hall's roof fans. For B1F (`two_passes_basement.png`): the generator's housing, cable trunks, arc gates. The first pass is the flat shape. The second is built from its footprint, with a full top, light from the top left, a ground shadow and only
 Emerald palettes.
+
+The tank and the transformer had a third pass on 17 December, matched to vanilla's machines: a slate outline all the way round, the owner's pick, so that both plants draw them the same. It's in the game, put there by `repaint.py`. In B1F the outline is a step darker, because slate is its floor's own colour. The owner then picked the same outline for the boards, gates, pipes, arc posts, cables and generator housing, but not the gantry (`indoor_vanilla.png`, drawn by `third.py`). The Station and the Hall have it on their boards, the only one of these pieces in there. The yard and B1F are still to come, after the redrawn Changu pieces.
 
 **The detailing pass outside** (17 December 2026, `yard_art.py`, `two_passes_yard.png`):
 
@@ -276,13 +278,13 @@ A stopped and a turning turbine of the same size share tiles, so they can't be o
 5. **Generating Hall, 1F and 2F. Built 17 December 2026.**
 6. **B1F:** twelve areas, arcs, blast doors and breakers, grunts, Shelly. **Built 17 December 2026**, see "Phase 6 as built".
 7. **The bang and the town,** before and after. **Built 17 December 2026**, see "Phase 7 as built".
-8. **Joining up** with the Desalination Plant, then a play-through.
+8. **Joining up** with the Desalination Plant, then a play-through. **Done 17 December 2026**, see "Phase 8 as built".
 
 Needs one variable for the story and one for the boards (14 free), about 12 flags (299 free), one new movement behaviour and one new player state.
 
 ## Assumptions
 
-- **It starts after Mo, always.** You can walk away from it and do Marina first, but the town stays worried, and Changu Tower's story waits for it.
+- **It starts after Mo, always.** You can walk away from it and do Marina first, but the town stays worried. Changu's control tower doesn't wait for it: Matt has other lines there for somebody who hasn't met him yet.
 - **Wild Pokémon:** the old map had none, so phase 1 gave the headlands a list of their own.
 - **Captain Hassan** still gives Surf first. The beach on the west headland is the only place to surf from, so it can't skip a gate.
 - **Mo doesn't battle beside you here,** because Haru does in the Desalination Plant.
@@ -377,9 +379,22 @@ Tested in the emulator: the lift, all 11 throws of the shortest way through, eve
 
 Tested in the emulator: both versions of the bang and every worried line.
 
+## Phase 8 as built
+
+- **Senoko's last breaker** sets `FLAG_POWER_PLANT_SAVED`, opens Inka City's station, and Mo says where to go. The road east of Inka is open from then on, and Haru is at the Desalination Plant's gate.
+- **Why Inka stays dark:** Mo puts it on the spare cable and the power still vanishes, because the Desalination Plant is eating it. That agrees with what he says on the phone when its lights come back.
+- **Changu's control tower** doesn't wait for this. It only asks for Marina's Badge, and Matt has lines for both orders.
+- **Debug menu:** "Power Plant won", "Plant dark" and the water plant's stages all keep the story's variable in step now.
+
+**Played in one go, by a program pressing the buttons:** out of the Gym, the bang, the gatehouse, Mo at the transformer, every turbine, gate and board of the shortest way through outside, the Station, both floors of the Hall, the basement, Shelly, the last breaker, and back to Senoko. Then, as separate runs, the train to Inka, the road east, and Haru at the gate.
+
+The basement runs at full speed with its arcs going: walking covers the squares it should in the gallery and in the chamber.
+
 ## Not tested
 
-Nothing from phase 8 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
+- **Difficulty.** The tests used a strong party and skipped most of the Trainers, so nobody knows yet how hard the battles are.
+- **Walking feel and how long it takes.** A person hasn't walked it.
+- **Link play, and saving halfway through a scene.**
 
 ## Files
 

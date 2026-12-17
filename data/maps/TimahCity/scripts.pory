@@ -46,6 +46,8 @@ script TimahCity_EventScript_GymSign {
 script TimahCity_EventScript_Npc1 {
     if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
         msgbox(format("Hana's planting again. She started at five this morning."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("Nobody picks orchids in the Reserve any more. They ask Hana for seeds."), MSGBOX_NPC)
     } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
         msgbox(format("The garden sprinklers are off. The Roselia are sulking."), MSGBOX_NPC)
     } else {

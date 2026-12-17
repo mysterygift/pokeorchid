@@ -430,6 +430,7 @@ const u8 *MapHeaderCheckScriptTable(u8 tag)
 
 void RunOnLoadMapScript(void)
 {
+    WaterPlant_OnLoadMap();
     MapHeaderRunScriptType(MAP_SCRIPT_ON_LOAD);
 }
 

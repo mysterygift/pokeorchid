@@ -16,6 +16,7 @@ import wart  # noqa: E402
 from PIL import Image  # noqa: E402
 
 kit.OUT = os.path.join(HERE, "mockups")
+kit.PALS["courtney"] = "courtney"
 AP, TP, SH, CG = "changu_airport", "tosa_port", "tosa_reserve_shrines", "changu_cargo"
 X0, Y0, X1, Y1 = 36, 34, 64, 59                                    # the part of the map that's drawn
 B0, B1, FOOT = 45, 57, 53                                          # the building: 13 wide, its front wall's bottom row

@@ -175,6 +175,8 @@ script JuranCity_EventScript_Downtown6 {
 script JuranCity_EventScript_Downtown7 {
     if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
         msgbox(format("The hotel's steps are spotless. Mine are too, now. Come and look!"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("It'll cost a fortune to rebuild, and for once nobody here minds paying."), MSGBOX_NPC)
     } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
         msgbox(format("The hotel still washes its steps every day. It buys from Marlin Co."), MSGBOX_NPC)
     } else {

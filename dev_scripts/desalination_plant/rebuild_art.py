@@ -294,11 +294,12 @@ def pump(deep=True):
 
 
 def pick(deep):
-    """the drawing code for a pass: False, 2 or True (the last)"""
-    if deep is True:
-        import art_gen3
-        return art_gen3
+    """the drawing code for a pass: False, 2, or True for the owner's mix (17 December 2026): the third pass, with the second's scaffolding, steel frame, roof light and
+    pump"""
     import types
     old = globals()
+    if deep is True:
+        import art_gen3
+        return types.SimpleNamespace(**{**vars(art_gen3), **{n: old[n] for n in ("scaffold", "frame", "skylight", "pump")}})
     fix = {n: (lambda f: lambda *k: f(*k, deep=bool(deep)))(old[n]) for n in ("hall_glass", "planter", "skylight", "crane", "scaffold", "frame", "rack", "pump")}
     return types.SimpleNamespace(tank=borrowed_tank, transformer=borrowed_transformer, pipe=(__import__("art_depth") if deep else art).pipe, **fix)

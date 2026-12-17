@@ -15,8 +15,11 @@ import struct
 from PIL import Image
 
 import art_tower
+import base_depth_mock
+import cargo_depth
 import carried
-import sets
+import shade
+import tower_depth
 from kit import BACKDROP, HERE, ROOT, TOWER, cut
 
 NORMAL, DOOR, LADDER, SOUTH, SPIN, SLIDE, COUNTER = 0, 0x60, 0x61, 0x65, 0x67, 0x69, 0x80     # MB_*
@@ -27,6 +30,7 @@ WAYS = {"doorway": DOOR, "sliding wall panel": DOOR, "shutter, open": DOOR, "sta
 DESKS = {"front desk", "dispatch desk"}                                                         # talk across the bottom row
 SETS = {"cargo": ("gTileset_ChanguCargo", "Cargo: "), "tower": ("gTileset_ChanguTower", "Tower: "),
         "base": ("gTileset_ChanguBase", "Base: ")}
+NEW = {"cargo": cargo_depth.new_set, "tower": tower_depth.new_set, "base": base_depth_mock.new_set}        # sets.py has the first look, piece for piece
 LABELS = {"lift, shut": "Lift_Door", "cab lift, shut": "CabLift_Door", "car wall 0": "LiftCar_Wall0", "car wall 1": "LiftCar_Wall1",
           "car wall 2": "LiftCar_Wall2", "sliding wall panel": "SlidingPanel"}
 DOOR_TILES = 504                                         # the game draws opening doors in the last 8 tiles
@@ -127,6 +131,9 @@ def doors():
 
 def labels(kits):
     path = os.path.join(ROOT, "include/constants/metatile_labels.h")
+    if all(len(re.findall(r"#define METATILE_%s_%s\s+0x%X\n" % (SETS[n][0][9:], lab, (r[-1] if "Door" in lab or "Panel" in lab else r[0])["Lift_Door" in lab] & 1023),
+                          open(path).read())) == 1 for n in ("cargo", "tower") for piece, lab in LABELS.items() for r in [kits[n].get(piece)] if r):
+        return                                                                   # there already, wherever they stand
     text = re.sub(r"// gTileset_Changu(Cargo|Tower) \(dev_scripts/airport_ops[^\n]*\n(#define [^\n]*\n)+\n", "", open(path).read())
     new = ""
     for name in ("cargo", "tower"):
@@ -145,25 +152,30 @@ def labels(kits):
 
 def prefabs(kits):
     path = os.path.join(ROOT, "prefabs.json")
-    names = {v[0] for v in SETS.values()}
-    data = [p for p in json.load(open(path)) if p["secondary_tileset"] not in names]
-    n = len(data)
+    data = json.load(open(path))                                                # each keeps its place in the list; new ones go last
+    n, at = 0, {(p["secondary_tileset"], p["name"]): i for i, p in enumerate(data)}
     for name, (ts, tag) in SETS.items():
         for piece, rows in kits[name].items():
             if len(rows) * len(rows[0]) > 1:
-                data.append({"name": tag + piece.removeprefix("base "), "width": len(rows[0]), "height": len(rows),
+                new = {"name": tag + piece.removeprefix("base "), "width": len(rows[0]), "height": len(rows),
                              "primary_tileset": "", "secondary_tileset": ts,
                              "metatiles": [{"x": x, "y": y, "metatile_id": v & 1023, "collision": v >> 10 & 3, "elevation": v >> 12}
-                                           for y, r in enumerate(rows) for x, v in enumerate(r)]})
+                                           for y, r in enumerate(rows) for x, v in enumerate(r)]}
+                i, n = at.get((ts, new["name"])), n + 1
+                if i is None:
+                    data.append(new)
+                else:
+                    data[i] = new
     json.dump(data, open(path, "w"), indent=2)
-    print(len(data) - n, "prefabs")
+    print(n, "prefabs")
 
 
 if __name__ == "__main__":
     KITS = {}
     for NAME in SETS:
-        PACK, PIECES = getattr(sets, NAME)()
+        PACK, PIECES = NEW[NAME]()
         KITS[NAME] = write(NAME, PACK, PIECES)
+    shade.append()
     print("door palettes", doors())
     labels(KITS)
     prefabs(KITS)

@@ -62,6 +62,41 @@ def outline(a, foot=None):
     return a
 
 
+def ink(a, warm=False):
+    """third pass, matched to vanilla's machines (the owner's pick, 17 December 2026): the edge is slate, a step softer along the top and left.
+    warm: slate all round, but red pieces keep a red edge. It changes colours only, never the shape"""
+    full = {(x, y) for y in range(a.h) for x in range(a.w) if a.px[y][x]}
+    for x, y in full:
+        east, west = (x + 1, y) not in full or (x, y + 1) not in full, (x - 1, y) not in full or (x, y - 1) not in full
+        if warm and (east or west): a.px[y][x] = RED if a.px[y][x][0] > a.px[y][x][2] + 60 else STEEL
+        elif east: a.px[y][x] = STEEL
+        elif west: a.px[y][x] = SLATE
+    return a
+
+
+DARK = {STEEL: (32, 32, 48), SLATE: (41, 49, 90)}                       # B1F: slate is its floor's own colour
+
+
+def ink_out(a, open_="", low=False, skip=lambda x, y: False):
+    """the edge a piece shows to the outside (not its mesh or gaps) goes to slate; red parts keep a red edge. open_: sides where it joins the next one"""
+    at = lambda x, y: 0 <= x < a.w and 0 <= y < a.h and a.px[y][x]
+    out = {(x, y) for x in range(-1, a.w + 1) for y in range(-1, a.h + 1) if not (0 <= x < a.w and 0 <= y < a.h)}; todo = list(out)
+    while todo:
+        x, y = todo.pop()
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= q[0] < a.w and 0 <= q[1] < a.h and q not in out and not at(*q): out.add(q); todo.append(q)
+    side = {"n": lambda x, y: y < 0, "s": lambda x, y: y >= a.h, "w": lambda x, y: x < 0, "e": lambda x, y: x >= a.w}
+    edge = [(x, y) for y in range(a.h) for x in range(a.w) if at(x, y) and any(q in out and not any(side[s](*q) for s in open_) for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))]
+    for x, y in edge:
+        if not skip(x, y): a.px[y][x] = RED if a.px[y][x][0] > a.px[y][x][2] + 60 else DARK[STEEL] if low else STEEL
+    return a
+
+
+def lamp(a):
+    """the bulb on top keeps its colour: the rows above the case"""
+    top = min(y for y in range(a.h) if sum(1 for c in a.px[y] if c) > 4); return lambda x, y: y < top
+
+
 def ovalmask(cx, cy, r, sq=.62):
     return {(x, y) for x in range(int(cx - r - 2), int(cx + r + 3)) for y in range(int(cy - r - 2), int(cy + r + 3))
             if ((x + .5 - cx) / r) ** 2 + ((y + .5 - cy) / (r * sq)) ** 2 <= 1}
@@ -79,7 +114,7 @@ def tank_v1():
     return a
 
 
-def tank_v2(band=(SKY, SKY_D)):
+def tank_v2(band=(SKY, SKY_D), third=True):
     a = Art(64, 80); st = depth.Stage(a, 0)
     cx, cy, R, H = 32, 58, 28, 34
     ramp = [WHITE, PALE, PALE, MIST, HAZE]
@@ -120,6 +155,7 @@ def tank_v2(band=(SKY, SKY_D)):
             if x in (18, 23): st.dot(x, y, z, SLATE)
             elif z % 4 == 1: st.dot(x, y, z, GREY)
     outline(a)
+    if third: ink(a)
     a.shadow = {(x + 4, y + 3) for x, y in base} | {(x + 2, y + 2) for x, y in base}
     return a
 
@@ -199,7 +235,7 @@ def transformer_v1():
     return a
 
 
-def transformer_v2(blown=False):
+def transformer_v2(blown=False, third=True):
     a = Art(48, 64); st = depth.Stage(a, 0)
     top, f = (SLATE, STEEL) if blown else (MIST, PALE)
     body = depth.chamfer(5, 42, 36, 57, 5)
@@ -232,6 +268,7 @@ def transformer_v2(blown=False):
         for x, y in ovalmask(24, 46, 8):
             st.dot(x, y, 25, INK if ((x - 24) / 6) ** 2 + ((y - 46) / 3.6) ** 2 < 1 else STEEL)
     outline(a)
+    if third and not blown: ink(a, warm=True)
     a.shadow = {(x + 4, y + 3) for x, y in body} | {(x + 2, y + 2) for x, y in body}
     return a
 
@@ -317,7 +354,7 @@ def gate_v2(across=True, is_open=False):
 
 
 # ------------------------------------------------------------------ the switchboard that feeds a gate (1 x 2, base 1 x 1)
-def panel_v2(state=0):
+def panel_v2(state=0, third=False):
     """state 0 off (red), 1 on (blue)"""
     a = Art(16, 32); st = depth.Stage(a, 0)
     st.block(depth.chamfer(2, 13, 21, 28, 2), 0, 18, MIST, lambda x, z, f: STEEL if z < 2 else PALE if f == "l" else GREY if f == "r" else HAZE)
@@ -329,6 +366,7 @@ def panel_v2(state=0):
     for x in (5, 6): st.dot(x, 29, 5, YEL if state else SLATE)
     for x in (9, 10): st.dot(x, 29, 5, SLATE if state else BRICK)
     outline(a)
+    if third: ink_out(a, skip=lamp(a))                                    # the Station and the Hall have it; the yard and B1F are still to come
     a.shadow = {(x + 3, y + 2) for x, y in depth.chamfer(2, 13, 21, 28, 2)}
     return a
 
