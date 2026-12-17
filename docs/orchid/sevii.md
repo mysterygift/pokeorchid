@@ -2,7 +2,7 @@
 
 The Sevii Islands are an archipelago off the coast of Kanto. All of them are in the game, with Trainers, wild Pokémon and people to talk to, but there's no story. This is the plan for one: a League of eight Gyms, Tycoon Lee's hotels, what sleeps under the islands, and the last of Faba.
 
-Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. Only the ferry is in the game so far (phase S0). **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
+Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: the ferry (S0), the groundwork (S1), and One and Two Island with their Gyms (S2). **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
 
 The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside them:
 
@@ -312,7 +312,7 @@ Then the player can battle it and catch it.
 
 **None of the four can be lost.** The caves wait for the birds to be *caught*, so one that faints or gets away has to come back. Each has a "caught" flag, and unless it's set the Pokémon is there again the next time the map loads.
 
-**Maxie plays once,** and it's the only scene he has. He has no battle. Archie was beaten in Changu's control tower, so the player knows something Maxie doesn't, and can't tell him.
+**Maxie plays once,** and it's the only scene he has. He has no battle. Archie isn't anywhere in Tosa, so the player has no answer for him.
 
 ## Order and levels
 
@@ -381,7 +381,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 |---|---|---|---|---|
 | **S0** | The ferry (built) | S | Navel Rock's piers and planks on all seven islands, and the old sailor's own words | Done: every door, every harbour room and the whole ferry loop work in the game |
 | **S1** | The groundwork (built) | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, reserved Trainer slots and flags, a debug menu page, the League's book, the network machine and Celio at the Net Center | Done: a Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
-| **S2** | One and Two Island | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Both Gyms can be finished, and neither can trap you |
+| **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you |
 | **S3** | Three and Four Island | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei goes | The same |
 | **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
 | **S5** | Six Island | L | Green Path, Outcast Island and Pattern Bush return, with Lucy | The same, and you can walk there from the Water Path |
@@ -396,7 +396,25 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 
 **What waits for what:** S1 came first. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.
 
-**New tiles and sprites get two passes,** and the owner sees them before they go in.
+**New tiles and sprites get two passes,** and the owner sees them before they go in. The second is a perspective pass: the piece rebuilt as solids with `dev_scripts/tile_depth/depth.py`, not shading on top of the first drawing (`dev_scripts/sevii/gyms_depth.py` is the example).
+
+### What a phase is built with
+
+Everything is in `dev_scripts/sevii/`:
+
+| File | What it does |
+|---|---|
+| `kit.py` | Installs things: pictures, Trainers (into a slot marked `FREE (Sevii)`), tilesets, layouts and maps |
+| `towns.py` | Puts an island's Gym building on its town map, from `islands.py` |
+| `league_sprites.py` | The Leaders' battle pictures and their sprites |
+| `things.py` | Objects that aren't people, such as Grand Table's counter |
+| `depth_kit.py`, `gyms_depth.py` | The perspective pass |
+| `switchboard.py`, `mirror_hall.py` | The first two Gyms' rooms |
+| `phase2.py` | S2's maps, Trainers and people. It can be run again |
+
+A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shut until its Leader comes home, and a line in `Debug_EventScript_SeviiOpenGyms` (`data/scripts/debug.inc`).
+
+**A trap with step triggers:** a trigger whose script neither locks the player nor changes its own variable starts again every frame, and the player can't move. Use `TRIGGER_RUN_IMMEDIATELY` for one that shows no text, or end the step in C as `EndPlayerStep()` does.
 
 ## How the build is run
 

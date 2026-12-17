@@ -136,7 +136,7 @@ text DesalinationPlant_BoilerHall_Text_CourtneyDefeat {
 }
 
 script DesalinationPlant_BoilerHall_EventScript_Won {
-    msgbox(format("Matt: Archie will want to hear about you. I'll tell him some of it."))
+    msgbox(format("Matt: I'll remember you, and I don't say that to many people."))
     closemessage
     applymovement(LOCALID_BOILER_HALL_MATT, moves(walk_up * 4))
     waitmovement(0)

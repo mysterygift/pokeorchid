@@ -525,14 +525,14 @@
 #define TRAINER_ERNEST_5                    500
 #define TRAINER_ELI                         501
 #define TRAINER_ANNIKA                      502
-#define TRAINER_JAZMYN                      503  // FREE (Sevii)
-#define TRAINER_JONAS                       504  // FREE (Sevii)
-#define TRAINER_KAYLEY                      505  // FREE (Sevii)
-#define TRAINER_AURON                       506  // FREE (Sevii)
-#define TRAINER_KELVIN                      507  // FREE (Sevii)
-#define TRAINER_MARLEY                      508  // FREE (Sevii)
-#define TRAINER_REYNA                       509  // FREE (Sevii)
-#define TRAINER_HUDSON                      510  // FREE (Sevii)
+#define TRAINER_LEADER_CELIO                503  // Sevii: One Island Gym (was TRAINER_JAZMYN)
+#define TRAINER_DIRK                        504  // Sevii: One Island Gym (was TRAINER_JONAS)
+#define TRAINER_ORRIN                       505  // Sevii: One Island Gym (was TRAINER_KAYLEY)
+#define TRAINER_WES                         506  // Sevii: One Island Gym (was TRAINER_AURON)
+#define TRAINER_LEADER_LOSTELLE             507  // Sevii: Two Island Gym (was TRAINER_KELVIN)
+#define TRAINER_ELIO                        508  // Sevii: Two Island Gym (was TRAINER_MARLEY)
+#define TRAINER_MARLA                       509  // Sevii: Two Island Gym (was TRAINER_REYNA)
+#define TRAINER_ISOLDE                      510  // Sevii: Two Island Gym (was TRAINER_HUDSON)
 #define TRAINER_CONOR                       511  // FREE (Sevii)
 #define TRAINER_EDWIN_1                     512
 #define TRAINER_HECTOR                      513  // FREE (Sevii)
@@ -738,7 +738,7 @@
 #define TRAINER_ROLF                        713
 #define TRAINER_SIV                         714
 #define TRAINER_VIDAR                       715
-#define TRAINER_CHANGU_TOWER_ARCHIE        716  // Changu Airport control room (was TRAINER_GRUNT_MAGMA_HIDEOUT_1)
+#define TRAINER_CHANGU_TOWER_MATT        716  // Changu Airport control room (was TRAINER_GRUNT_MAGMA_HIDEOUT_1)
 #define TRAINER_CHANGU_CARGO_GRUNT         717  // Changu Airport cargo terminal (was TRAINER_GRUNT_MAGMA_HIDEOUT_2)
 #define TRAINER_CHANGU_BASE_GRUNT          718  // Changu Airport hidden base (was TRAINER_GRUNT_MAGMA_HIDEOUT_3)
 #define TRAINER_GERD                        719

@@ -14,7 +14,7 @@ script OneIsland_PokemonCenter_1F_EventScript_Celio {
     lock
     faceplayer
     if (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
-        call(OneIsland_PokemonCenter_1F_EventScript_CelioSigned)
+        goto(OneIsland_PokemonCenter_1F_EventScript_CelioSigned)
     } elif (flag(FLAG_SEVII_MET_CELIO)) {
         msgbox(format("The book's on the stool, just left of the machine.\pTake your time. Sorry, I'm not hurrying you!"), MSGBOX_DEFAULT)
     } else {
@@ -31,9 +31,19 @@ script OneIsland_PokemonCenter_1F_EventScript_Celio {
     end
 }
 
+// He goes off to his Gym, and it's open from then on
 script OneIsland_PokemonCenter_1F_EventScript_CelioSigned {
-    msgbox(format("Your name's in the book, {PLAYER}, so it's official!\pThe Gyms aren't quite open yet. I'm still connecting them all, and I'd like to get it right. Sorry!\pPlease enjoy the islands while you wait. Kindle Road is lovely at this time of year."), MSGBOX_DEFAULT)
-    return
+    msgbox(format("Your name's in the book, {PLAYER}, so it's official!\pMine's the first Gym. It's the big building up the steps, to the left as you go out. I wired it myself.\pI'd better go and switch it on. Sorry, I'll only be a minute ahead of you!"), MSGBOX_DEFAULT)
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_ONE_ISLAND_CELIO)
+    setflag(FLAG_SEVII_HIDE_CELIO_CENTER)
+    setvar(VAR_SEVII_ONE, SEVII_ONE_GYM_OPEN)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
 }
 
 // Signing it starts the story. After that it counts the Badges
@@ -66,10 +76,7 @@ script OneIsland_PokemonCenter_1F_EventScript_LeagueBook {
             applymovement(LOCALID_ONE_ISLAND_CELIO, Common_Movement_FaceLeft)
             waitmovement(0)
             msgbox(format("The very first name! And such neat handwriting.\pSorry, I couldn't help looking."), MSGBOX_DEFAULT)
-            call(OneIsland_PokemonCenter_1F_EventScript_CelioSigned)
-            closemessage
-            applymovement(LOCALID_ONE_ISLAND_CELIO, Common_Movement_FaceUp)
-            waitmovement(0)
+            goto(OneIsland_PokemonCenter_1F_EventScript_CelioSigned)
         }
     } else {
         msgbox(format("A new book lies open on the stool. “Sevii League” is written at the top, and there's nothing below it.\pThe person at the machine might know more."), MSGBOX_DEFAULT)

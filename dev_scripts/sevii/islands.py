@@ -20,7 +20,7 @@ def site(m):
         for y in range(1, 7): g[y][5] = 0x75
         stamp(g, 4, 6, [[0x71]]); stamp(g, 4, 7, [[0x74, 0x7D, 0x79, 0x79, 0x79, 0x79, 0x79, 0x79]]); stamp(g, 5, 8, [[0x1CE, 0x1CF]]); at = 6, 1
     if m == 'TwoIsland':                                              # the trees beside the Game Corner
-        fill(g, 42, 4, 47, 10); at = 42, 5
+        fill(g, 42, 4, 47, 10); g[10][38] = g[10][40]; g[10][40] = g[10][41] = PLAIN; at = 42, 5                # the sign moves to the door's other side, or it'd shut the Gym off
     if m == 'ThreeIsland':                                            # part of the wood beside the road
         stamp(g, 0, 17, [[0x1DC, 0x1DD] * 3 + [0x16]]); fill(g, 0, 18, 6, 24); stamp(g, 0, 25, [[0x1CE, 0x1CF] * 3 + [0x0E]]); at = 1, 19
     if m == 'FourIsland':                                             # one tree; the sign moves

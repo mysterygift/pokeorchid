@@ -40,7 +40,12 @@
 // Each phase has a block of its own, so that two can be built at once
 #define SEVII_FLAGS_ONE             (SEVII_FLAGS_START + 0x10) // S2: One Island, 24
 #define FLAG_SEVII_MET_CELIO        (SEVII_FLAGS_ONE + 0x00) // he's explained the League
+#define FLAG_SEVII_SWITCHBOARD_CORD (SEVII_FLAGS_ONE + 0x01) // the third cord, from the Trainer in the moon and drop room
+#define FLAG_SEVII_SPA_REWARD       (SEVII_FLAGS_ONE + 0x02) // Celio's thanks for the relay
+#define FLAG_SEVII_HIDE_CELIO_CENTER (SEVII_FLAGS_ONE + 0x03) // he's at his Gym
 #define SEVII_FLAGS_TWO             (SEVII_FLAGS_START + 0x28) // S2: Two Island, 24
+#define FLAG_SEVII_MIRROR_DOOR1     (SEVII_FLAGS_TWO + 0x00)
+#define FLAG_SEVII_MIRROR_DOOR2     (SEVII_FLAGS_TWO + 0x01)
 #define SEVII_FLAGS_THREE           (SEVII_FLAGS_START + 0x40) // S3: Three Island, 24
 #define SEVII_FLAGS_FOUR            (SEVII_FLAGS_START + 0x58) // S3: Four Island, 24
 #define SEVII_FLAGS_FIVE            (SEVII_FLAGS_START + 0x70) // S4: Five Island, 40
@@ -68,6 +73,15 @@
 #define VAR_SEVII_LAB               (SEVII_VARS_START + 0x0A)
 #define VAR_SEVII_BIRDS             (SEVII_VARS_START + 0x0B)
 #define VAR_SEVII_CUP               (SEVII_VARS_START + 0x0C)
+
+#define SEVII_ONE_GYM_OPEN          1 // the book's signed, and Celio has gone to his Gym
+#define SEVII_ONE_SPA_ASKED         2 // Ember Spa is too hot: ask Celio for a relay
+#define SEVII_ONE_SPA_PART          3
+#define SEVII_ONE_SPA_FITTED        4
+#define SEVII_ONE_SPA_DONE          5
+#define SEVII_TWO_ASKED             1 // Lostelle's father: she's gone after Toby, to Berry Forest
+#define SEVII_TWO_GYM_OPEN          2 // Toby's home, and so is she
+
 // each Gym's puzzle: which way it's set. 0x10 to 0x17, in the Badges' order
 #define VAR_SEVII_GYM_PUZZLES       (SEVII_VARS_START + 0x10)
 

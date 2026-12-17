@@ -10560,135 +10560,265 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Return
 - Attract
 
-=== TRAINER_JAZMYN ===
-Name: Jazmyn
-Class: Cooltrainer 2
-Pic: Cooltrainer F
-Gender: Female
-Music: Cool
-Items: Hyper Potion
+=== TRAINER_LEADER_CELIO ===
+Name: Celio
+Class: Leader
+Pic: Celio
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
+
+Klinklang
+Level: 60
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gear Grind
+- Wild Charge
+- Shift Gear
+- Return
+
+Forretress @ Leftovers
+Level: 61
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Earthquake
+- Stealth Rock
+- Explosion
+
+Skarmory
+Level: 61
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Steel Wing
+- Drill Peck
+- Spikes
+- Roost
+
+Bronzong
+Level: 62
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Flash Cannon
+- Earthquake
+- Hypnosis
+
+Magnezone @ Magnet
+Level: 63
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Signal Beam
+
+=== TRAINER_DIRK ===
+Name: Dirk
+Class: Guitarist
+Pic: Guitarist
+Gender: Male
+Music: Intense
 Double Battle: No
 AI: Basic Trainer
 
-Absol
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Metang
+Level: 58
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Meteor Mash
+- Zen Headbutt
+- Hammer Arm
+- Bullet Punch
 
-=== TRAINER_JONAS ===
-Name: Jonas
-Class: Ninja Boy
-Pic: Ninja Boy
+Exploud
+Level: 59
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Hyper Voice
+- Crunch
+- Fire Punch
+- Screech
+
+=== TRAINER_ORRIN ===
+Name: Orrin
+Class: Hiker
+Pic: Hiker
 Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+Steelix
+Level: 58
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Iron Tail
+- Earthquake
+- Crunch
+- Sandstorm
+
+Aggron
+Level: 59
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Iron Head
+- Rock Slide
+- Take Down
+- Protect
+
+=== TRAINER_WES ===
+Name: Wes
+Class: Port Worker
+Pic: Port Worker
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Excadrill
+Level: 58
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Drill Run
+- Iron Head
+- Rock Slide
+- Swords Dance
+
+Ferrothorn
+Level: 59
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Power Whip
+- Gyro Ball
+- Leech Seed
+- Protect
+
+=== TRAINER_LEADER_LOSTELLE ===
+Name: Lostelle
+Class: Leader
+Pic: Lostelle
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
+
+Mr. Mime
+Level: 61
+Ability: Filter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Dazzling Gleam
+- Light Screen
+- Reflect
+
+Slowbro @ Leftovers
+Level: 62
+Ability: Own Tempo
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Surf
+- Slack Off
+- Calm Mind
+
+Espeon
+Level: 62
+Ability: Synchronize
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Dazzling Gleam
+- Morning Sun
+
+Gardevoir
+Level: 63
+Ability: Trace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Moonblast
+- Thunderbolt
+- Will-O-Wisp
+
+Hypno @ Twisted Spoon
+Level: 64
+Ability: Insomnia
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hypnosis
+- Dream Eater
+- Psychic
+- Focus Blast
+
+=== TRAINER_ELIO ===
+Name: Elio
+Class: Psychic
+Pic: Psychic M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+Wobbuffet
+Level: 58
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Counter
+- Mirror Coat
+- Safeguard
+- Destiny Bond
+
+Alakazam
+Level: 60
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Shadow Ball
+- Reflect
+- Recover
+
+=== TRAINER_MARLA ===
+Name: Marla
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Jynx
+Level: 59
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Psychic
+- Lovely Kiss
+- Dream Eater
+
+Grumpig
+Level: 60
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Power Gem
+- Confuse Ray
+- Magic Coat
+
+=== TRAINER_ISOLDE ===
+Name: Isolde
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
 Music: Suspicious
 Double Battle: No
 AI: Basic Trainer
 
-Koffing
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Toxic
-- Thunder
-- Self Destruct
-- Sludge Bomb
-
-=== TRAINER_KAYLEY ===
-Name: Kayley
-Class: Parasol Lady
-Pic: Parasol Lady
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
-
-Castform
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sunny Day
-- Weather Ball
-- Flamethrower
-- Solar Beam
-
-=== TRAINER_AURON ===
-Name: Auron
-Class: Expert
-Pic: Expert M
-Gender: Male
-Music: Intense
-Double Battle: No
-AI: Check Bad Move
-
-Manectric
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Machamp
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_KELVIN ===
-Name: Kelvin
-Class: Sailor
-Pic: Sailor
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Machoke
-Level: 33
+Claydol
+Level: 60
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Earth Power
+- Cosmic Power
+- Ancient Power
 
-Spheal
-Level: 33
+Musharna
+Level: 61
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-
-=== TRAINER_MARLEY ===
-Name: Marley
-Class: Cooltrainer
-Pic: Cooltrainer F
-Gender: Female
-Music: Cool
-Items: Hyper Potion
-Double Battle: No
-AI: Basic Trainer
-
-Manectric
-Level: 34
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bite
-- Roar
-- Thunder Wave
-- Thunderbolt
-
-=== TRAINER_REYNA ===
-Name: Reyna
-Class: Battle Girl
-Pic: Battle Girl
-Gender: Female
-Music: Intense
-Double Battle: No
-AI: Check Bad Move
-
-Meditite
-Level: 33
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-
-Hariyama
-Level: 33
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-
-=== TRAINER_HUDSON ===
-Name: Hudson
-Class: Sailor
-Pic: Sailor
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Wailmer
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Psychic
+- Moonlight
+- Hypnosis
+- Dream Eater
 
 === TRAINER_CONOR ===
 Name: Conor
@@ -16033,54 +16163,59 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Extreme Speed
 - Swords Dance
 
-=== TRAINER_CHANGU_TOWER_ARCHIE ===
-Name: Archie
+=== TRAINER_CHANGU_TOWER_MATT ===
+Name: Matt
 Class: Aqua Leader
-Pic: Aqua Leader Archie
+Pic: Aqua Admin M
 Gender: Male
 Music: Aqua
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching
+
+Pelipper
+Level: 41
+Ability: Drizzle
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Surf
+- Air Slash
+- Roost
+- Protect
 
 Crobat
-Level: 41
+Level: 42
+Ability: Inner Focus
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Air Slash
 - Cross Poison
 - Bite
 - Confuse Ray
 
-Cloyster
+Muk-Alola
 Level: 42
+Ability: Poison Touch
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Icicle Spear
-- Razor Shell
-- Spikes
-- Protect
+- Poison Jab
+- Knock Off
+- Shadow Sneak
+- Disable
 
-Tentacruel
-Level: 42
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Brine
-- Sludge Bomb
-- Toxic Spikes
-- Barrier
-
-Houndoom
+Basculegion
 Level: 43
+Ability: Adaptability
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Crunch
-- Flamethrower
-- Thunder Fang
-- Beat Up
-
-Sharpedo @ Sitrus Berry
-Level: 44
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Crunch
-- Waterfall
-- Ice Fang
+- Liquidation
 - Aqua Jet
+- Crunch
+- Ice Fang
+
+Swampert @ Sitrus Berry
+Level: 44
+Ability: Torrent
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Waterfall
+- Earthquake
+- Rock Slide
+- Protect
 
 === TRAINER_CHANGU_CARGO_GRUNT ===
 Name: Grunt
@@ -20946,9 +21081,9 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Scary Face
 
 === TRAINER_COLD_STORAGE_LEADER ===
-Name: Archie
+Name: Matt
 Class: Aqua Leader
-Pic: Aqua Leader Archie
+Pic: Aqua Admin M
 Gender: Male
 Music: Aqua
 Double Battle: No

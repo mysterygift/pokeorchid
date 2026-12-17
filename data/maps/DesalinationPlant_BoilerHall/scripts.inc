@@ -639,8 +639,8 @@ DesalinationPlant_BoilerHall_EventScript_Confrontation_Text_2:
 
 DesalinationPlant_BoilerHall_EventScript_Won_Text_0:
 # 139 "data/maps/DesalinationPlant_BoilerHall/scripts.pory"
-	.string "Matt: Archie will want to hear about\n"
-	.string "you. I'll tell him some of it.$"
+	.string "Matt: I'll remember you, and I don't say\n"
+	.string "that to many people.$"
 
 DesalinationPlant_BoilerHall_EventScript_Won_Text_1:
 # 146 "data/maps/DesalinationPlant_BoilerHall/scripts.pory"

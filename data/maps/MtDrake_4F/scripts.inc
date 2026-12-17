@@ -64,8 +64,8 @@ MtDrake_4F_Text_Grunt10Post::
 MtDrake_4F_Text_BrineIntro::
 # 48 "data/maps/MtDrake_4F/scripts.pory"
 	.string "Brine: {PLAYER}. Shelly had a page on\n"
-	.string "you. Archie had two. Both of them\l"
-	.string "thought it was about trees.\p"
+	.string "you. She thought this was all about\l"
+	.string "trees.\p"
 	.string "I do the accounts, so I know what it's\n"
 	.string "about. I get paid when the net comes up.\l"
 	.string "Not before.$"

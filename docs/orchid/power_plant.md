@@ -227,7 +227,7 @@ Mo's are 33 and 34 and Marina, the next Gym, is 38 to 40, so this sits between. 
 >
 > Did you think this was all of it? This was the half with the *lights*.
 
-She goes out by the lift with the grunts. She has met the player at the Night Safari if `FLAG_NIGHT_SAFARI_BUST_DONE` is set, and has a first line for each case. Archie's line in Changu Tower, "the kid Shelly keeps going on about", already follows on from this.
+She goes out by the lift with the grunts. She has met the player at the Night Safari if `FLAG_NIGHT_SAFARI_BUST_DONE` is set, and has a first line for each case. Matt's line in the control tower, "the one Shelly keeps talking about", follows on from this, for a player who hasn't met Matt yet.
 
 > **Mo:** Everyone's back. Everyone but Inka... That isn't our end. Something's wrong at theirs.
 >

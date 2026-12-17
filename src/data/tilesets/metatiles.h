@@ -628,3 +628,11 @@ const u16 gMetatileAttributes_PowerPlantOutside[] = INCBIN_U16("data/tilesets/pr
 
 const u16 gMetatiles_PowerPlantTurbines[] = INCBIN_U16("data/tilesets/secondary/power_plant_outside/metatiles.bin");
 const u16 gMetatileAttributes_PowerPlantTurbines[] = INCBIN_U16("data/tilesets/secondary/power_plant_outside/metatile_attributes.bin");
+
+// Sevii: Celio's Gym (dev_scripts/sevii/switchboard.py)
+const u16 gMetatiles_SwitchboardGym[] = INCBIN_U16("data/tilesets/secondary/switchboard_gym/metatiles.bin");
+const u16 gMetatileAttributes_SwitchboardGym[] = INCBIN_U16("data/tilesets/secondary/switchboard_gym/metatile_attributes.bin");
+
+// Sevii: Lostelle's Gym (dev_scripts/sevii/mirror_hall.py)
+const u16 gMetatiles_MirrorHall[] = INCBIN_U16("data/tilesets/secondary/mirror_hall/metatiles.bin");
+const u16 gMetatileAttributes_MirrorHall[] = INCBIN_U16("data/tilesets/secondary/mirror_hall/metatile_attributes.bin");

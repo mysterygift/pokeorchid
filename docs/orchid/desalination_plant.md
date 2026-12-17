@@ -25,7 +25,7 @@ Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. The
 - **The ruin is permanent, and it starts the next part of the story.** See "What it leads to". (17 December)
 - **Courtney returns later in the game.** (17 December)
 - **Build it.** The owner gave the go-ahead on 17 December.
-- **Battles say "Team Torrent" or "Torrent Admin",** everywhere in the game. Archie and Matt count as Admins. (17 December)
+- **Battles say "Team Torrent" or "Torrent Admin",** everywhere in the game. Matt counts as an Admin. (17 December)
 - **The road is Route 315,** the next number after Tosa's highest. (17 December)
 
 Everything else below is a suggestion.
@@ -120,7 +120,7 @@ Haru is at the gate. He was passing and saw the staff being marched inside.
 
 The player and Haru fight Matt and Courtney. After it:
 
-> Matt: Hm. Good. Archie will want to hear about you. I'll tell him some of it.
+> Matt: Hm. Good. I'll remember you, and I don't say that to many people.
 
 Matt walks out through the outfall.
 
@@ -158,9 +158,9 @@ The player solves the puzzle, and it works. Three things keep it honest:
 | Already in the game | How this fits |
 |---|---|
 | Matt in Tiksi: "I let you get on with it", "Whoever keeps it keeps the harbour" | Here too he lets the player do the work, and walks out through a tunnel they drained |
-| Matt only wants to own the sea; Archie wanted to save it | Without the plant Tosa has to buy its water, and water comes by ship. Marlin Co., at the Industrial Park by Changu, has the ships. Matt will tell Archie "some of it" |
-| Archie in the control tower, after Badge 6 | He comes later, and nothing here needs him |
-| Shelly turns her back on Torrent in the Juran casino | A whole plant blown up behind Archie's back is a good reason. One line there could mention it |
+| Matt only wants to own the sea; Archie wanted to save it | Without the plant Tosa has to buy its water, and water comes by ship. Marlin Co., at the Industrial Park by Changu, has the ships. |
+| Matt in the control tower, after Badge 6 | It comes later, and Matt's lines there remember this battle |
+| Shelly turns her back on Torrent in the Juran casino | A whole plant blown up is a good reason. One line there could mention it |
 | Haru, later the Champion | His first real defeat. He has an Xatu here, and not in his Champion team |
 
 ### Afterwards in Inka City

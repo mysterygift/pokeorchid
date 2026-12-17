@@ -31,7 +31,7 @@ the pay".
 | **The tycoon** | Cheap land and no competition | Muscle for his protection racket, his crates through their cargo hall, and shut stations that starve small shops of stock |
 
 **He is cheating them.** There is no promise to keep: his office has the plans for the **Grand Juran Resort, Pinestamp**, with a car park where the
-allotments are. Archie wants the concrete gone, and has been paying for more of it.
+allotments are. Torrent's grunts want the concrete gone, and have been paying for more of it.
 
 How it shows, a little at a time:
 
@@ -41,11 +41,11 @@ How it shows, a little at a time:
 - **In the casino (T2)** the grunts drop the aprons. The player finds the resort plans and shows them to **Shelly**, who is there to collect. She calls her people out
   on the spot, so he has nobody left to hide behind.
 
-**Archie isn't in it.** His story isn't finished being written, so nothing here decides how it ends: he only loses his banker. If the main story has already dealt
+**Matt isn't in it.** Nothing here decides how that story ends: Matt only loses a banker. If the main story has already dealt
 with Torrent by then, the grunts are the ones who stayed for the pay, and Shelly's scene needs a second version.
 
-**When the casino opens.** T1 can be played from about Lv 20. The casino's side door also needs Archie beaten in the control tower
-(`FLAG_CHANGU_TOWER_ARCHIE_DEFEATED`, badge 6, where his team is Lv 41 to 43). Until then Torrent guards the door in force, and the key card waits. That puts the back
+**When the casino opens.** T1 can be played from about Lv 20. The casino's side door also needs Matt beaten in the control tower
+(`FLAG_CHANGU_TOWER_MATT_DEFEATED`, badge 6, where Matt's team is Lv 41 to 44). Until then Torrent guards the door in force, and the key card waits. That puts the back
 rooms at about Lv 43 to 47.
 
 ## Who he is
@@ -62,7 +62,7 @@ Friendly, generous and always closing a deal. He never shouts. His name is **Tyc
 | 3. The squeeze | Three or four markets later | **Signed:** the small print cuts the player's price below the market's. **Refused:** he tries to buy the baker out instead. Then he goes after the allotments themselves |
 | 4. The evidence | The squeeze | The stamp collector spots that the "Grown in Pinestamp" stamp on his crates is a fake. The trail leads to the crates by the trucks at Changu Airport, outside the cargo hall, where the labels are being swapped. (The hall itself is shut until badge 6, so nothing in T1 may need it.) A signed player can also read his ledger |
 | 5. The showdown | Evidence, and enough locals on side | The stalls join up as the **Pinestamp Co-op** for one market and outsell him. He demands a battle to settle it, and loses |
-| 6. The back rooms | He's beaten in Pinestamp, and Archie in the control tower | He drops a casino key card. See below |
+| 6. The back rooms | He's beaten in Pinestamp, and Matt in the control tower | He drops a casino key card. See below |
 
 ## What the contract means
 
@@ -201,7 +201,7 @@ Pak has a real team since T2 (Sableye, Klefki, Carbink and Grimmsnarl, Lv 44 to 
 
 | | Step | What moves it on |
 |---|---|---|
-| 0 | Shut | Until Lee is beaten in Pinestamp **and** Archie in the control tower, two guards stand at the side door |
+| 0 | Shut | Until Lee is beaten in Pinestamp **and** Matt in the control tower, two guards stand at the side door |
 | 1 | Opened | The key card, at the side door |
 | 2 | Machines | Pulling the lever of the one machine that never loses. It unlocks the red doors |
 | 3 | Ledger | The ledger on a crate in the stores has the number for the next doors, and the cages' keys are with it |

@@ -1,15 +1,87 @@
-mapscripts ThreeIsland_BerryForest_MapScripts {}
+mapscripts ThreeIsland_BerryForest_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_SEVII_TWO) != SEVII_TWO_ASKED) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
 
-script ThreeIsland_BerryForest_EventScript_Lostelle {
-    msgbox(format("I came here to pick Berries and got turned around... I think the exit is south!"), MSGBOX_NPC)
+// Two Island's quest (S2): Toby, asleep, with Lostelle's Hypno trying to wake him. Janine got there first
+script ThreeIsland_BerryForest_EventScript_Scene {
+    lockall
+    applymovement(LOCALID_BERRY_FOREST_LOSTELLE, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("Shh! Don't shout. He's still asleep, and I don't want him to fall over.\pI'm Lostelle. Did my dad send you? He did, didn't he? He worries."))
+    closemessage
+    applymovement(LOCALID_BERRY_FOREST_LOSTELLE, Common_Movement_FaceUp)
+    waitmovement(0)
+    msgbox(format("That's Toby. And that's my Hypno. I know how it looks! Everyone sees a Hypno and a child and thinks the worst.\pBut Hypno didn't bring him here. Hypno's the one trying to wake him up."))
+    closemessage
+    applymovement(LOCALID_BERRY_FOREST_JANINE, ThreeIsland_BerryForest_Movement_Nod)
+    waitmovement(0)
+    msgbox(format("It's true. I was in that tree when the boy walked in. The Hypno came after him, not before.\pI kept the Ariados off the path. He never knew they were there."))
+    msgbox(format("This is Janine, from the Gym here. Don't ask which tree. Nobody's ever spotted her yet.\pNow then. Hypno, gently. One more time…"))
+    closemessage
+    playse(SE_M_PSYBEAM)
+    applymovement(LOCALID_BERRY_FOREST_HYPNO, ThreeIsland_BerryForest_Movement_Swing)
+    waitmovement(0)
+    delay(30)
+    applymovement(LOCALID_BERRY_FOREST_BOY, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    applymovement(LOCALID_BERRY_FOREST_BOY, Common_Movement_FaceDown)
+    waitmovement(0)
+    msgbox(format("Huh? Where's my bed?\pI was on a boat, Lostelle. It was all dark. Somebody was asleep at the bottom of the sea, and they were having a bad dream, and they wanted to get up.\pSo I got up. And then I was here."))
+    msgbox(format("I know, Toby. We've all had that one. But you're awake now, and I've got biscuits in my bag."))
+    applymovement(LOCALID_BERRY_FOREST_JANINE, ThreeIsland_BerryForest_Movement_Nod)
+    waitmovement(0)
+    msgbox(format("The same dream, on every side of the island… I don't like that. It started the week those boxes were put in our Gyms.\pI'll keep my ears open. Excuse me."))
+    closemessage
+    playse(SE_M_JUMP_KICK)
+    applymovement(LOCALID_BERRY_FOREST_JANINE, ThreeIsland_BerryForest_Movement_Leap)
+    waitmovement(0)
+    removeobject(LOCALID_BERRY_FOREST_JANINE)
+    delay(20)
+    applymovement(LOCALID_BERRY_FOREST_LOSTELLE, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("She does that.\pRight! I'm taking this one home. You came for the League, didn't you? You've got that look.\pGive me time to get back to Two Island, and the Gym's yours. And thank you. It's nice not to be in here on my own."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_BERRY_FOREST_LOSTELLE)
+    removeobject(LOCALID_BERRY_FOREST_BOY)
+    removeobject(LOCALID_BERRY_FOREST_HYPNO)
+    setflag(FLAG_TEMP_11)
+    setvar(VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+movement ThreeIsland_BerryForest_Movement_Nod {
+    walk_in_place_left
+    delay_8
+    walk_in_place_left
+}
+
+movement ThreeIsland_BerryForest_Movement_Swing {
+    walk_in_place_slow_left
+    delay_16
+    walk_in_place_slow_left
+    delay_16
+    walk_in_place_slow_left
+}
+
+movement ThreeIsland_BerryForest_Movement_Leap {
+    jump_2_up
+    set_invisible
 }
 
 script ThreeIsland_BerryForest_EventScript_BewareSign {
-    msgbox(format("Beware of wild POKéMON!\n"
+    msgbox(format("Beware of wild Pokémon!\n"
         "Don't stray from the path."), MSGBOX_SIGN)
 }
 
 script ThreeIsland_BerryForest_EventScript_WelcomeSign {
-    msgbox(format("Welcome to BERRY FOREST.\n"
-        "Please leave the Berries for the POKéMON."), MSGBOX_SIGN)
+    msgbox(format("Welcome to Berry Forest.\n"
+        "Please leave the Berries for the Pokémon."), MSGBOX_SIGN)
 }
