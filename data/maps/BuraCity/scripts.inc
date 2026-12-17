@@ -35,18 +35,53 @@ BuraCity_EventScript_Npc2::
 
 BuraCity_EventScript_Npc3::
 # 24 "data/maps/BuraCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_NONE
+	goto_if_eq BuraCity_EventScript_Npc3_1
+# 24 "data/maps/BuraCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq BuraCity_EventScript_Npc3_1
+# 26 "data/maps/BuraCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
+	goto_if_ge BuraCity_EventScript_Npc3_2
+# 29 "data/maps/BuraCity/scripts.pory"
+	msgbox BuraCity_EventScript_Npc3_Text_2, MSGBOX_NPC
+	return
+
+BuraCity_EventScript_Npc3_1:
+# 25 "data/maps/BuraCity/scripts.pory"
 	msgbox BuraCity_EventScript_Npc3_Text_0, MSGBOX_NPC
+	return
+
+BuraCity_EventScript_Npc3_2:
+# 27 "data/maps/BuraCity/scripts.pory"
+	msgbox BuraCity_EventScript_Npc3_Text_1, MSGBOX_NPC
 	return
 
 
 BuraCity_EventScript_Npc4::
-# 28 "data/maps/BuraCity/scripts.pory"
+# 34 "data/maps/BuraCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq BuraCity_EventScript_Npc4_1
+# 36 "data/maps/BuraCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
+	goto_if_ge BuraCity_EventScript_Npc4_2
+# 39 "data/maps/BuraCity/scripts.pory"
+	msgbox BuraCity_EventScript_Npc4_Text_2, MSGBOX_NPC
+	return
+
+BuraCity_EventScript_Npc4_1:
+# 35 "data/maps/BuraCity/scripts.pory"
 	msgbox BuraCity_EventScript_Npc4_Text_0, MSGBOX_NPC
+	return
+
+BuraCity_EventScript_Npc4_2:
+# 37 "data/maps/BuraCity/scripts.pory"
+	msgbox BuraCity_EventScript_Npc4_Text_1, MSGBOX_NPC
 	return
 
 
 BuraCity_EventScript_Npc5::
-# 32 "data/maps/BuraCity/scripts.pory"
+# 44 "data/maps/BuraCity/scripts.pory"
 	msgbox BuraCity_EventScript_Npc5_Text_0, MSGBOX_NPC
 	return
 
@@ -74,17 +109,37 @@ BuraCity_EventScript_Npc2_Text_0:
 	.string "Monday.$"
 
 BuraCity_EventScript_Npc3_Text_0:
-# 24 "data/maps/BuraCity/scripts.pory"
+# 25 "data/maps/BuraCity/scripts.pory"
 	.string "Maria dressed her Skitty up as a Wingull\n"
 	.string "yesterday. It did not look happy.$"
 
+BuraCity_EventScript_Npc3_Text_1:
+# 27 "data/maps/BuraCity/scripts.pory"
+	.string "I tried to wash like a cat. I got as far\n"
+	.string "as my elbows.$"
+
+BuraCity_EventScript_Npc3_Text_2:
+# 29 "data/maps/BuraCity/scripts.pory"
+	.string "Maria says her cats wash without any\n"
+	.string "water, so why can't we?$"
+
 BuraCity_EventScript_Npc4_Text_0:
-# 28 "data/maps/BuraCity/scripts.pory"
+# 35 "data/maps/BuraCity/scripts.pory"
+	.string "We've got real plates again, and the\n"
+	.string "extra soup is free!$"
+
+BuraCity_EventScript_Npc4_Text_1:
+# 37 "data/maps/BuraCity/scripts.pory"
+	.string "You'll get a paper plate. There's no\n"
+	.string "water for the washing-up, lah.$"
+
+BuraCity_EventScript_Npc4_Text_2:
+# 39 "data/maps/BuraCity/scripts.pory"
 	.string "Chicken rice! Laksa! Char kway teow!\n"
 	.string "The best food between Changu and\l"
 	.string "Juran!$"
 
 BuraCity_EventScript_Npc5_Text_0:
-# 32 "data/maps/BuraCity/scripts.pory"
+# 44 "data/maps/BuraCity/scripts.pory"
 	.string "Skitty: Nyaa!\p"
 	.string "(It's wearing a tiny sailor hat.)$"

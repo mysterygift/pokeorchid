@@ -141,8 +141,8 @@
 #define VAR_ROUTE123_STATE                               0x4076 // Unused Var
 #define VAR_ROUTE124_STATE                               0x4077 // Unused Var
 #define VAR_ROUTE125_STATE                               0x4078 // Unused Var
-#define VAR_ROUTE126_STATE                               0x4079 // Unused Var
-#define VAR_ROUTE127_STATE                               0x407A // Unused Var
+#define VAR_WATER_PLANT_STATE                            0x4079 // Orchid: the story after the Desalination Plant: WATER_PLANT_* in constants/water_plant.h (was VAR_ROUTE126_STATE)
+#define VAR_WATER_PLANT_TOWN                             0x407A // Orchid: the town the player is in or was last in, its MAPSEC + 1, so that src/water_plant.c counts each visit once (was VAR_ROUTE127_STATE)
 #define VAR_ROUTE128_STATE                               0x407B
 #define VAR_ROUTE129_STATE                               0x407C // Unused Var
 #define VAR_ROUTE130_STATE                               0x407D // Unused Var

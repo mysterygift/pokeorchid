@@ -112,9 +112,12 @@ InkaCity_EventScript_Npc2::
 	compare VAR_RESULT, TRUE
 	goto_if_eq InkaCity_EventScript_Npc2_1
 # 60 "data/maps/InkaCity/scripts.pory"
-	goto_if_set FLAG_INKA_CITY_LIGHTS_BACK, InkaCity_EventScript_Npc2_2
-# 63 "data/maps/InkaCity/scripts.pory"
-	msgbox InkaCity_EventScript_Npc2_Text_2, MSGBOX_NPC
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq InkaCity_EventScript_Npc2_2
+# 62 "data/maps/InkaCity/scripts.pory"
+	goto_if_set FLAG_INKA_CITY_LIGHTS_BACK, InkaCity_EventScript_Npc2_3
+# 65 "data/maps/InkaCity/scripts.pory"
+	msgbox InkaCity_EventScript_Npc2_Text_3, MSGBOX_NPC
 	return
 
 InkaCity_EventScript_Npc2_1:
@@ -127,114 +130,127 @@ InkaCity_EventScript_Npc2_2:
 	msgbox InkaCity_EventScript_Npc2_Text_1, MSGBOX_NPC
 	return
 
+InkaCity_EventScript_Npc2_3:
+# 63 "data/maps/InkaCity/scripts.pory"
+	msgbox InkaCity_EventScript_Npc2_Text_2, MSGBOX_NPC
+	return
+
 
 InkaCity_EventScript_Npc3::
-# 68 "data/maps/InkaCity/scripts.pory"
+# 70 "data/maps/InkaCity/scripts.pory"
 	callnative InkaCity_CheckDark
-# 69 "data/maps/InkaCity/scripts.pory"
+# 71 "data/maps/InkaCity/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq InkaCity_EventScript_Npc3_1
-# 71 "data/maps/InkaCity/scripts.pory"
-	goto_if_set FLAG_INKA_CITY_LIGHTS_BACK, InkaCity_EventScript_Npc3_2
-# 74 "data/maps/InkaCity/scripts.pory"
-	msgbox InkaCity_EventScript_Npc3_Text_2, MSGBOX_NPC
+# 73 "data/maps/InkaCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq InkaCity_EventScript_Npc3_2
+# 75 "data/maps/InkaCity/scripts.pory"
+	goto_if_set FLAG_INKA_CITY_LIGHTS_BACK, InkaCity_EventScript_Npc3_3
+# 78 "data/maps/InkaCity/scripts.pory"
+	msgbox InkaCity_EventScript_Npc3_Text_3, MSGBOX_NPC
 	return
 
 InkaCity_EventScript_Npc3_1:
-# 70 "data/maps/InkaCity/scripts.pory"
+# 72 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Npc3_Text_0, MSGBOX_NPC
 	return
 
 InkaCity_EventScript_Npc3_2:
-# 72 "data/maps/InkaCity/scripts.pory"
+# 74 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Npc3_Text_1, MSGBOX_NPC
+	return
+
+InkaCity_EventScript_Npc3_3:
+# 76 "data/maps/InkaCity/scripts.pory"
+	msgbox InkaCity_EventScript_Npc3_Text_2, MSGBOX_NPC
 	return
 
 
 InkaCity_EventScript_Npc4::
-# 79 "data/maps/InkaCity/scripts.pory"
+# 83 "data/maps/InkaCity/scripts.pory"
 	callnative InkaCity_CheckDark
-# 80 "data/maps/InkaCity/scripts.pory"
+# 84 "data/maps/InkaCity/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq InkaCity_EventScript_Npc4_1
-# 82 "data/maps/InkaCity/scripts.pory"
+# 86 "data/maps/InkaCity/scripts.pory"
 	goto_if_set FLAG_INKA_CITY_LIGHTS_BACK, InkaCity_EventScript_Npc4_2
-# 85 "data/maps/InkaCity/scripts.pory"
+# 89 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Npc4_Text_2, MSGBOX_NPC
 	return
 
 InkaCity_EventScript_Npc4_1:
-# 81 "data/maps/InkaCity/scripts.pory"
+# 85 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Npc4_Text_0, MSGBOX_NPC
 	return
 
 InkaCity_EventScript_Npc4_2:
-# 83 "data/maps/InkaCity/scripts.pory"
+# 87 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Npc4_Text_1, MSGBOX_NPC
 	return
 
 
 InkaCity_EventScript_Npc5::
-# 90 "data/maps/InkaCity/scripts.pory"
+# 94 "data/maps/InkaCity/scripts.pory"
 	callnative InkaCity_CheckDark
-# 91 "data/maps/InkaCity/scripts.pory"
+# 95 "data/maps/InkaCity/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq InkaCity_EventScript_Npc5_1
-# 93 "data/maps/InkaCity/scripts.pory"
+# 97 "data/maps/InkaCity/scripts.pory"
 	goto_if_set FLAG_INKA_CITY_LIGHTS_BACK, InkaCity_EventScript_Npc5_2
-# 96 "data/maps/InkaCity/scripts.pory"
+# 100 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Npc5_Text_2, MSGBOX_NPC
 	return
 
 InkaCity_EventScript_Npc5_1:
-# 92 "data/maps/InkaCity/scripts.pory"
+# 96 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Npc5_Text_0, MSGBOX_NPC
 	return
 
 InkaCity_EventScript_Npc5_2:
-# 94 "data/maps/InkaCity/scripts.pory"
+# 98 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Npc5_Text_1, MSGBOX_NPC
 	return
 
 
 InkaCity_EventScript_ShutRoad:
-# 101 "data/maps/InkaCity/scripts.pory"
-	setmetatile 42, 12, METATILE_General_Grass, FALSE
-# 102 "data/maps/InkaCity/scripts.pory"
-	setmetatile 41, 16, METATILE_General_Grass, FALSE
-# 103 "data/maps/InkaCity/scripts.pory"
-	setmetatile 40, 17, METATILE_General_Grass, FALSE
-# 104 "data/maps/InkaCity/scripts.pory"
-	setmetatile 43, 13, METATILE_TosaPort_Cone_Grass, TRUE
 # 105 "data/maps/InkaCity/scripts.pory"
-	setmetatile 43, 16, METATILE_TosaPort_Cone_Grass, TRUE
+	setmetatile 42, 12, METATILE_General_Grass, FALSE
 # 106 "data/maps/InkaCity/scripts.pory"
-	setmetatile 44, 13, METATILE_TosaPort_BarrierV_Top_Grass, TRUE
+	setmetatile 41, 16, METATILE_General_Grass, FALSE
 # 107 "data/maps/InkaCity/scripts.pory"
-	setmetatile 44, 14, METATILE_TosaPort_BarrierV_Mid_Cobble, TRUE
+	setmetatile 40, 17, METATILE_General_Grass, FALSE
 # 108 "data/maps/InkaCity/scripts.pory"
-	setmetatile 44, 15, METATILE_TosaPort_BarrierV_Mid_Cobble, TRUE
+	setmetatile 43, 13, METATILE_TosaPort_Cone_Grass, TRUE
 # 109 "data/maps/InkaCity/scripts.pory"
+	setmetatile 43, 16, METATILE_TosaPort_Cone_Grass, TRUE
+# 110 "data/maps/InkaCity/scripts.pory"
+	setmetatile 44, 13, METATILE_TosaPort_BarrierV_Top_Grass, TRUE
+# 111 "data/maps/InkaCity/scripts.pory"
+	setmetatile 44, 14, METATILE_TosaPort_BarrierV_Mid_Cobble, TRUE
+# 112 "data/maps/InkaCity/scripts.pory"
+	setmetatile 44, 15, METATILE_TosaPort_BarrierV_Mid_Cobble, TRUE
+# 113 "data/maps/InkaCity/scripts.pory"
 	setmetatile 44, 16, METATILE_TosaPort_BarrierV_End_Grass, TRUE
 	return
 
 
 InkaCity_EventScript_Workman1::
-# 114 "data/maps/InkaCity/scripts.pory"
+# 118 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Workman1_Text_0, MSGBOX_NPC
 	return
 
 
 InkaCity_EventScript_Workman2::
-# 118 "data/maps/InkaCity/scripts.pory"
+# 122 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Workman2_Text_0, MSGBOX_NPC
 	return
 
 
 InkaCity_EventScript_Barrier::
-# 122 "data/maps/InkaCity/scripts.pory"
+# 126 "data/maps/InkaCity/scripts.pory"
 	goto_if_set FLAG_POWER_PLANT_SAVED, InkaCity_EventScript_Barrier_2
-# 125 "data/maps/InkaCity/scripts.pory"
+# 129 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_Barrier_Text_0, MSGBOX_SIGN
 	return
 
@@ -243,18 +259,18 @@ InkaCity_EventScript_Barrier_2:
 
 
 InkaCity_EventScript_GymGuide::
-# 131 "data/maps/InkaCity/scripts.pory"
+# 135 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_GymGuide_Text_0, MSGBOX_NPC
 	return
 
 
 InkaCity_EventScript_ColdStoreDoor::
-# 135 "data/maps/InkaCity/scripts.pory"
+# 139 "data/maps/InkaCity/scripts.pory"
 	callnative InkaCity_CheckDark
-# 136 "data/maps/InkaCity/scripts.pory"
+# 140 "data/maps/InkaCity/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq InkaCity_EventScript_ColdStoreDoor_2
-# 139 "data/maps/InkaCity/scripts.pory"
+# 143 "data/maps/InkaCity/scripts.pory"
 	msgbox InkaCity_EventScript_ColdStoreDoor_Text_0, MSGBOX_SIGN
 	return
 
@@ -263,63 +279,63 @@ InkaCity_EventScript_ColdStoreDoor_2:
 
 
 InkaCity_EventScript_LightsBack::
-# 144 "data/maps/InkaCity/scripts.pory"
-	lockall
-# 145 "data/maps/InkaCity/scripts.pory"
-	setvar VAR_TEMP_1, 0
-# 146 "data/maps/InkaCity/scripts.pory"
-	delay 40
-# 147 "data/maps/InkaCity/scripts.pory"
-	call InkaCity_EventScript_WindowsFlicker
 # 148 "data/maps/InkaCity/scripts.pory"
-	delay 50
+	lockall
 # 149 "data/maps/InkaCity/scripts.pory"
-	call InkaCity_EventScript_WindowsFlicker
+	setvar VAR_TEMP_1, 0
 # 150 "data/maps/InkaCity/scripts.pory"
 	delay 40
 # 151 "data/maps/InkaCity/scripts.pory"
-	setvar VAR_0x8004, TRUE
+	call InkaCity_EventScript_WindowsFlicker
 # 152 "data/maps/InkaCity/scripts.pory"
-	callnative InkaCity_SetWindows
+	delay 50
 # 153 "data/maps/InkaCity/scripts.pory"
-	playse SE_PC_LOGIN
+	call InkaCity_EventScript_WindowsFlicker
 # 154 "data/maps/InkaCity/scripts.pory"
-	setflag FLAG_INKA_CITY_LIGHTS_BACK
+	delay 40
 # 155 "data/maps/InkaCity/scripts.pory"
-	setflag FLAG_TEMP_INKA_HIDE_DARK
+	setvar VAR_0x8004, TRUE
 # 156 "data/maps/InkaCity/scripts.pory"
-	removeobject LOCALID_INKA_GYM_GUIDE
+	callnative InkaCity_SetWindows
 # 157 "data/maps/InkaCity/scripts.pory"
-	setmetatile 10, 13, METATILE_Slateport_ColdStorage_Door, TRUE
+	playse SE_PC_LOGIN
 # 158 "data/maps/InkaCity/scripts.pory"
-	delay 60
+	setflag FLAG_INKA_CITY_LIGHTS_BACK
 # 159 "data/maps/InkaCity/scripts.pory"
-	playse SE_POKENAV_CALL
+	setflag FLAG_TEMP_INKA_HIDE_DARK
 # 160 "data/maps/InkaCity/scripts.pory"
-	waitse
+	removeobject LOCALID_INKA_GYM_GUIDE
 # 161 "data/maps/InkaCity/scripts.pory"
-	pokenavcall InkaCity_Text_MoCall
+	setmetatile 10, 13, METATILE_Slateport_ColdStorage_Door, TRUE
 # 162 "data/maps/InkaCity/scripts.pory"
-	waitmessage
+	delay 60
 # 163 "data/maps/InkaCity/scripts.pory"
-	closemessage
+	playse SE_POKENAV_CALL
 # 164 "data/maps/InkaCity/scripts.pory"
+	waitse
+# 165 "data/maps/InkaCity/scripts.pory"
+	pokenavcall InkaCity_Text_MoCall
+# 166 "data/maps/InkaCity/scripts.pory"
+	waitmessage
+# 167 "data/maps/InkaCity/scripts.pory"
+	closemessage
+# 168 "data/maps/InkaCity/scripts.pory"
 	releaseall
 	return
 
 
 InkaCity_EventScript_WindowsFlicker:
-# 172 "data/maps/InkaCity/scripts.pory"
-	setvar VAR_0x8004, TRUE
-# 173 "data/maps/InkaCity/scripts.pory"
-	callnative InkaCity_SetWindows
-# 174 "data/maps/InkaCity/scripts.pory"
-	playse SE_SWITCH
-# 175 "data/maps/InkaCity/scripts.pory"
-	delay 8
 # 176 "data/maps/InkaCity/scripts.pory"
-	setvar VAR_0x8004, FALSE
+	setvar VAR_0x8004, TRUE
 # 177 "data/maps/InkaCity/scripts.pory"
+	callnative InkaCity_SetWindows
+# 178 "data/maps/InkaCity/scripts.pory"
+	playse SE_SWITCH
+# 179 "data/maps/InkaCity/scripts.pory"
+	delay 8
+# 180 "data/maps/InkaCity/scripts.pory"
+	setvar VAR_0x8004, FALSE
+# 181 "data/maps/InkaCity/scripts.pory"
 	callnative InkaCity_SetWindows
 	return
 
@@ -368,88 +384,98 @@ InkaCity_EventScript_Npc2_Text_0:
 
 InkaCity_EventScript_Npc2_Text_1:
 # 61 "data/maps/InkaCity/scripts.pory"
-	.string "The water comes by ship now. Funny how\n"
-	.string "quickly the ships were ready.$"
+	.string "The water ships have all gone. Funny\n"
+	.string "how quickly they left, too.$"
 
 InkaCity_EventScript_Npc2_Text_2:
 # 63 "data/maps/InkaCity/scripts.pory"
+	.string "The water comes by ship now. Funny how\n"
+	.string "quickly the ships were ready.$"
+
+InkaCity_EventScript_Npc2_Text_3:
+# 65 "data/maps/InkaCity/scripts.pory"
 	.string "Lorries queue from here to the seawall\n"
 	.string "by six. Mind your toes.$"
 
 InkaCity_EventScript_Npc3_Text_0:
-# 70 "data/maps/InkaCity/scripts.pory"
+# 72 "data/maps/InkaCity/scripts.pory"
 	.string "I've never seen Frea run before. She\n"
 	.string "didn't drop the clipboard, though.$"
 
 InkaCity_EventScript_Npc3_Text_1:
-# 72 "data/maps/InkaCity/scripts.pory"
+# 74 "data/maps/InkaCity/scripts.pory"
+	.string "The taps run all day now. I can finally\n"
+	.string "use my pans for cooking.$"
+
+InkaCity_EventScript_Npc3_Text_2:
+# 76 "data/maps/InkaCity/scripts.pory"
 	.string "The taps are on for two hours a day.\n"
 	.string "I've filled every pan I own.$"
 
-InkaCity_EventScript_Npc3_Text_2:
-# 74 "data/maps/InkaCity/scripts.pory"
+InkaCity_EventScript_Npc3_Text_3:
+# 78 "data/maps/InkaCity/scripts.pory"
 	.string "Frea runs the cold store and the Gym.\n"
 	.string "I've never once seen her without a\l"
 	.string "clipboard.$"
 
 InkaCity_EventScript_Npc4_Text_0:
-# 81 "data/maps/InkaCity/scripts.pory"
+# 85 "data/maps/InkaCity/scripts.pory"
 	.string "The warehouses have gone quiet. I\n"
 	.string "never thought I'd miss the forklifts!$"
 
 InkaCity_EventScript_Npc4_Text_1:
-# 83 "data/maps/InkaCity/scripts.pory"
+# 87 "data/maps/InkaCity/scripts.pory"
 	.string "Forklifts at three in the morning again.\n"
 	.string "Lovely.$"
 
 InkaCity_EventScript_Npc4_Text_2:
-# 85 "data/maps/InkaCity/scripts.pory"
+# 89 "data/maps/InkaCity/scripts.pory"
 	.string "The warehouses never sleep. Forklifts\n"
 	.string "at three in the morning, Ice types\l"
 	.string "cooling the containers… It's noisy!$"
 
 InkaCity_EventScript_Npc5_Text_0:
-# 92 "data/maps/InkaCity/scripts.pory"
+# 96 "data/maps/InkaCity/scripts.pory"
 	.string "It's SO dark at night. You can see every\n"
 	.string "star!$"
 
 InkaCity_EventScript_Npc5_Text_1:
-# 94 "data/maps/InkaCity/scripts.pory"
+# 98 "data/maps/InkaCity/scripts.pory"
 	.string "I saw the flash from my window. The\n"
 	.string "whole sky went white.$"
 
 InkaCity_EventScript_Npc5_Text_2:
-# 96 "data/maps/InkaCity/scripts.pory"
+# 100 "data/maps/InkaCity/scripts.pory"
 	.string "I asked to drive a forklift. They said\n"
 	.string "when I'm taller than one.$"
 
 InkaCity_EventScript_Workman1_Text_0:
-# 114 "data/maps/InkaCity/scripts.pory"
+# 118 "data/maps/InkaCity/scripts.pory"
 	.string "We're laying a new water main. Road's\n"
 	.string "shut.$"
 
 InkaCity_EventScript_Workman2_Text_0:
-# 118 "data/maps/InkaCity/scripts.pory"
+# 122 "data/maps/InkaCity/scripts.pory"
 	.string "Nobody told the plant, mind.$"
 
 InkaCity_EventScript_Barrier_Text_0:
-# 125 "data/maps/InkaCity/scripts.pory"
+# 129 "data/maps/InkaCity/scripts.pory"
 	.string "ROAD CLOSED\n"
 	.string "We apologise for any delay.$"
 
 InkaCity_EventScript_GymGuide_Text_0:
-# 131 "data/maps/InkaCity/scripts.pory"
+# 135 "data/maps/InkaCity/scripts.pory"
 	.string "Frea's not in! She's at the cold store,\n"
 	.string "with every Ice type she has.\p"
 	.string "It's the big blue roof, past the Pokémon\n"
 	.string "Centre. Wrap up warm!$"
 
 InkaCity_EventScript_ColdStoreDoor_Text_0:
-# 139 "data/maps/InkaCity/scripts.pory"
+# 143 "data/maps/InkaCity/scripts.pory"
 	.string "It's locked. The sign says “Staff only”.$"
 
 InkaCity_Text_MoCall::
-# 167 "data/maps/InkaCity/scripts.pory"
+# 171 "data/maps/InkaCity/scripts.pory"
 	.string "Mo: Something was eating Inka's power.\n"
 	.string "It's stopped. Look up!\p"
 	.string "Mo: I heard about the plant. …You got\n"

@@ -16,9 +16,12 @@ InkaCity_House2_EventScript_Npc1::
 	compare VAR_RESULT, TRUE
 	goto_if_eq InkaCity_House2_EventScript_Npc1_1
 # 11 "data/maps/InkaCity_House2/scripts.pory"
-	goto_if_set FLAG_INKA_CITY_LIGHTS_BACK, InkaCity_House2_EventScript_Npc1_2
-# 14 "data/maps/InkaCity_House2/scripts.pory"
-	msgbox InkaCity_House2_EventScript_Npc1_Text_2, MSGBOX_NPC
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq InkaCity_House2_EventScript_Npc1_2
+# 13 "data/maps/InkaCity_House2/scripts.pory"
+	goto_if_set FLAG_INKA_CITY_LIGHTS_BACK, InkaCity_House2_EventScript_Npc1_3
+# 16 "data/maps/InkaCity_House2/scripts.pory"
+	msgbox InkaCity_House2_EventScript_Npc1_Text_3, MSGBOX_NPC
 	return
 
 InkaCity_House2_EventScript_Npc1_1:
@@ -31,6 +34,11 @@ InkaCity_House2_EventScript_Npc1_2:
 	msgbox InkaCity_House2_EventScript_Npc1_Text_1, MSGBOX_NPC
 	return
 
+InkaCity_House2_EventScript_Npc1_3:
+# 14 "data/maps/InkaCity_House2/scripts.pory"
+	msgbox InkaCity_House2_EventScript_Npc1_Text_2, MSGBOX_NPC
+	return
+
 
 InkaCity_House2_EventScript_Npc1_Text_0:
 # 10 "data/maps/InkaCity_House2/scripts.pory"
@@ -39,10 +47,15 @@ InkaCity_House2_EventScript_Npc1_Text_0:
 
 InkaCity_House2_EventScript_Npc1_Text_1:
 # 12 "data/maps/InkaCity_House2/scripts.pory"
-	.string "The well still works. We've had half the\n"
-	.string "street round with buckets.$"
+	.string "Nobody needs our well any more. I rather\n"
+	.string "miss the queue.$"
 
 InkaCity_House2_EventScript_Npc1_Text_2:
 # 14 "data/maps/InkaCity_House2/scripts.pory"
+	.string "The well still works. We've had half the\n"
+	.string "street round with buckets.$"
+
+InkaCity_House2_EventScript_Npc1_Text_3:
+# 16 "data/maps/InkaCity_House2/scripts.pory"
 	.string "Inka used to be all farmland. Now it's\n"
 	.string "lorries as far as the eye can see.$"

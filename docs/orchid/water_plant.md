@@ -384,18 +384,27 @@ Today `KantuCave` is one room, 19 x 16, with a patch of ice and some rocks. I'd 
 | Room | Size | What's in it |
 |---|---|---|
 | `KantuCave` (as now) | 19 x 16 | The way in. A heater's cable runs along the floor and out through a gap melted in the back wall |
-| **The Galleries** | about 40 x 30 | Sliding ice, two grunts, and the first heater. Thin ice, which cracks at the first step and gives way at the second. Two items |
-| **The Melt Hall** | about 36 x 28 | The puzzle. Four heaters, four pools, two grunts |
-| **The Spring** | about 24 x 26 | Where the river starts. Courtney, on a shelf of ice over the water |
+| **The Galleries** | 27 x 33 | Sliding ice, two grunts, and the first heater, which teaches the rule of the next room. Two items |
+| **The Melt Hall** | 35 x 33 | The puzzle. Four heaters, four pools, two grunts, one item |
+| **The Spring** | 23 x 26 | Where the river starts. Courtney, on a shelf of ice over the water |
 
-**The puzzle.** Each heater keeps one pool melted. Shut a heater and its pool freezes: now you can slide across it, but not swim. Start it again and the pool melts. So each heater opens one way and closes another, until all four can stay off. As in the plans for the Power Plant and the Desalination Plant, **a script has to prove that it can't get stuck** before anything is drawn.
+**The puzzle.** Each heater does two things: it keeps one pool warm, and it stops one curtain of icicles from forming.
+
+- **On:** the pool is too hot for any Pokémon to swim in, and the passage is open.
+- **Off:** the pool is ice, so you can slide across it, but icicles close the passage.
+
+So each heater opens one way and closes another. The way on is across a warm stream, which freezes only when all four are off.
+
+**Proved** by `dev_scripts/water_plant/melt_hall.py --check`, square by square, with the sliding, the grunts and the items counted. The shortest answer is eight switches. From every position you can reach, the hall can still be solved, and you can still get back out. Run it again after moving anything.
+
+Two things changed from the first draft when I drew it. A warm pool can't be swum, because if it could, there'd be no reason to shut a heater. And there's no thin ice, because that would need a fifth map to fall into, and it's Frigo Cave's trick.
 
 **Already there to build it from:**
 
 | Need | From |
 |---|---|
 | Walls, floor, ice | `gTileset_Cave`, as the room uses now |
-| Sliding and thin ice, icicles | `gTileset_FrigoCave` and `src/field_tiksi.c`, from Tiksi's Frigo Cave |
+| Sliding ice, icicles | `gTileset_FrigoCave` and `src/field_tiksi.c`, from Tiksi's Frigo Cave |
 | Freezing and thawing a patch from a switch | The coolant console in `ColdStorageTest`. That's a test map, but the script works |
 | Crates and drums | Changu Cargo |
 | Red light, then blue | The Desalination Plant's planned palette function |
@@ -748,7 +757,7 @@ Each can be tested on its own with a debug switch that sets the stage.
 
 ### Mockups I'd make
 
-None is drawn yet. In this order:
+Numbers 1 to 5 and 7 are drawn, in `dev_scripts/water_plant/mockups/`, and wait for the owner's pick. The rest come with their phases. In this order:
 
 1. Kantu Falls at stages 2 to 7, side by side.
 2. The building's front, in two or three looks.

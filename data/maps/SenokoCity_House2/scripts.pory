@@ -1,5 +1,11 @@
 mapscripts SenokoCity_House2_MapScripts {}
 
 script SenokoCity_House2_EventScript_Npc1 {
-    msgbox(format("My electricity bill is the lowest in Tosa. Perks of living next to the Power Plant."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("My electricity bill is the lowest in Tosa. Perks of living next to the Power Plant."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("I could boil a kettle for next to nothing, if I had anything to put in it."), MSGBOX_NPC)
+    } else {
+        msgbox(format("My electricity bill's the lowest in Tosa. My water bill's the highest."), MSGBOX_NPC)
+    }
 }

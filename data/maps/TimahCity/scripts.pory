@@ -44,7 +44,13 @@ script TimahCity_EventScript_GymSign {
 }
 
 script TimahCity_EventScript_Npc1 {
-    msgbox(format("Hana is a renowned botanist who specialises in cultivating rare orchids. Her gym is a gardeners paradise!"), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("Hana's planting again. She started at five this morning."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("The garden sprinklers are off. The Roselia are sulking."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Hana is a renowned botanist who specialises in cultivating rare orchids. Her gym is a gardeners paradise!"), MSGBOX_NPC)
+    }
 }
 
 script TimahCity_EventScript_Npc2 {
@@ -60,5 +66,11 @@ script TimahCity_EventScript_Npc4 {
 }
 
 script TimahCity_EventScript_Npc5 {
-    msgbox(format("Mum says I shouldn't disturb Pokémon in the reserve. She says they're 'puro-tec-tid'."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("Mum says I shouldn't disturb Pokémon in the reserve. She says they're 'puro-tec-tid'."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("Mum says there's no bath until Sunday. I've never been so happy."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Mum says we have to share the bath with Lotad. Lotad goes first."), MSGBOX_NPC)
+    }
 }

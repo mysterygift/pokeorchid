@@ -29,7 +29,13 @@ script SenokoCity_EventScript_Npc3 {
 }
 
 script SenokoCity_EventScript_Npc4 {
-    msgbox(format("I counted forty turbines on the hill! Then I lost count."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("We've got forty-one turbines, and one's just for the pumps at Kantu."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("We've all the power you like, and there's not a drop to pump with it."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I counted forty turbines on the hill! Then I lost count."), MSGBOX_NPC)
+    }
 }
 
 script SenokoCity_EventScript_Npc5 {
