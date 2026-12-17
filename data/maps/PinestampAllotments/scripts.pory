@@ -1894,10 +1894,12 @@ script(local) PinestampAllotments_EventScript_BoardOrders {
         }
         addvar(VAR_0x8005, 1)
     }
+    if (var(VAR_0x8007) != 0) {
+        msgbox(format("“Please deliver by hand!”"))
+    }
+    call(PinestampRanch_EventScript_BoardOrder) // Deng's to see about
     if (var(VAR_0x8007) == 0) {
         msgbox(format("Nobody's ordered anything at the moment."))
-    } else {
-        msgbox(format("“Please deliver by hand!”"))
     }
     return
 }

@@ -211,7 +211,8 @@ static void TransferEggMovesFromBoxmonToBoxmon(struct BoxPokemon *receiver, stru
     }
 }
 
-static void TransferEggMoves(struct DayCare *daycare)
+// Orchid: not static, for the Pinestamp ranch
+void TransferEggMoves(struct DayCare *daycare)
 {
     TransferEggMovesFromBoxmonToBoxmon(&daycare->mons[0].mon, &daycare->mons[1].mon);
     TransferEggMovesFromBoxmonToBoxmon(&daycare->mons[1].mon, &daycare->mons[0].mon);
@@ -914,14 +915,13 @@ static void AlterEggSpeciesWithIncenseItem(enum Species *species, struct DayCare
 
 STATIC_ASSERT(P_SCATTERBUG_LINE_FORM_BREED == SPECIES_SCATTERBUG_ICY_SNOW || (P_SCATTERBUG_LINE_FORM_BREED >= SPECIES_SCATTERBUG_POLAR && P_SCATTERBUG_LINE_FORM_BREED <= SPECIES_SCATTERBUG_POKEBALL), ScatterbugLineFormBreedMustBeAValidScatterbugForm);
 
-static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u8 *parentSlots)
+static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u8 *parentSlots, enum Region currentRegion)
 {
     u32 i;
     enum Species species[DAYCARE_MON_COUNT];
     enum Species eggSpecies;
     bool32 hasMotherEverstone, hasFatherEverstone, motherIsForeign, fatherIsForeign;
     bool32 motherEggSpecies, fatherEggSpecies;
-    enum Region currentRegion = GetCurrentRegion();
 
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
@@ -997,27 +997,48 @@ static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u
     return eggSpecies;
 }
 
-static void _GiveEggFromDaycare(struct DayCare *daycare)
+// Orchid: just what kind of egg these two would have, laid in `region`
+enum Species GetDaycareEggSpecies(struct DayCare *daycare, enum Region region)
 {
-    struct Pokemon egg;
+    u8 parentSlots[DAYCARE_MON_COUNT] = {0};
+
+    if (GetDaycareCompatibilityScore(daycare) == PARENTS_INCOMPATIBLE)
+        return SPECIES_NONE;
+    return DetermineEggSpeciesAndParentSlots(daycare, parentSlots, region);
+}
+
+// Orchid: the egg these two would have, in `egg`. It changes nothing else, so the Pinestamp ranch (src/ranch.c) can use it with a
+// day care of its own. `region` is where it's laid, which decides its regional form. Returns FALSE if they don't get on
+bool32 CreateEggFromDaycare(struct DayCare *daycare, enum Region region, struct Pokemon *egg)
+{
     enum Species species;
     u8 parentSlots[DAYCARE_MON_COUNT] = {0};
     bool8 isEgg;
 
     if (GetDaycareCompatibilityScore(daycare) == PARENTS_INCOMPATIBLE)
-        return;
+        return FALSE;
 
-    species = DetermineEggSpeciesAndParentSlots(daycare, parentSlots);
+    species = DetermineEggSpeciesAndParentSlots(daycare, parentSlots, region);
     if (P_INCENSE_BREEDING < GEN_9)
         AlterEggSpeciesWithIncenseItem(&species, daycare);
-    SetInitialEggData(&egg, species, daycare);
-    InheritIVs(&egg, daycare);
-    InheritPokeball(&egg, daycare);
-    BuildEggMoveset(&egg, &daycare->mons[parentSlots[1]].mon, &daycare->mons[parentSlots[0]].mon);
-    InheritAbility(&egg, daycare);
+    SetInitialEggData(egg, species, daycare);
+    InheritIVs(egg, daycare);
+    InheritPokeball(egg, daycare);
+    BuildEggMoveset(egg, &daycare->mons[parentSlots[1]].mon, &daycare->mons[parentSlots[0]].mon);
+    InheritAbility(egg, daycare);
 
     isEgg = TRUE;
-    SetMonData(&egg, MON_DATA_IS_EGG, &isEgg);
+    SetMonData(egg, MON_DATA_IS_EGG, &isEgg);
+    return TRUE;
+}
+
+static void _GiveEggFromDaycare(struct DayCare *daycare)
+{
+    struct Pokemon egg;
+
+    if (!CreateEggFromDaycare(daycare, GetCurrentRegion(), &egg))
+        return;
+
     gParties[B_TRAINER_PLAYER][PARTY_SIZE - 1] = egg;
     CompactPartySlots();
     CalculatePlayerPartyCount();
@@ -1072,6 +1093,12 @@ void GiveEggFromDaycare(void)
     _GiveEggFromDaycare(&gSaveBlock1Ptr->daycare);
 }
 
+// Orchid: the percentage, with the Oval Charm's help
+u32 GetDaycareEggChance(struct DayCare *daycare)
+{
+    return ModifyBreedingScoreForOvalCharm(GetDaycareCompatibilityScore(daycare));
+}
+
 static void _IncrementDaycareSteps(struct DayCare *daycare)
 {
     u32 daycareParentCount = 0;
@@ -1089,8 +1116,7 @@ static void _IncrementDaycareSteps(struct DayCare *daycare)
 
     if ((daycare->mons[1].steps & 0xFF) == 0xFF)
     {
-        u8 compatibility = ModifyBreedingScoreForOvalCharm(GetDaycareCompatibilityScore(daycare));
-        if (RandomPercentage(RNG_DAYCARE_MAKE_EGG, compatibility))
+        if (RandomPercentage(RNG_DAYCARE_MAKE_EGG, GetDaycareEggChance(daycare)))
             _TriggerPendingDaycareEgg(daycare);
     }
 }

@@ -15,6 +15,11 @@
 #define DAYS_SETTLED       60   // the most that's worked out after a long time away
 #define UNITS_WAITING      6    // days' worth that one animal carries before it's collected
 #define PAIR_LEVEL         10   // Deng's Wooloo
+#define HATCHERY_PRICE     12000
+#define DAYS_TO_HATCH      1    // the chance of an egg is the day care's own (src/daycare.c)
+#define DAYS_TO_WORK       2    // after hatching
+#define ORDER_DAYS         14   // before they ask somebody else
+#define ORDER_CHANCE       35   // percent, each day there isn't one
 
 #define FED_FRIENDSHIP     1    // a day
 #define BRUSHED_FRIENDSHIP 3
@@ -29,6 +34,9 @@
 #define KEY_STAT_WEIGHT    3
 static const u8 sStarScores[RANCH_STARS_MAX + 1] = {0, 0, 30, 50, 70, 85};
 static const u8 sStarPercents[RANCH_STARS_MAX + 1] = {0, 80, 100, 125, 150, 180}; // of what it makes in a day
+
+// Breeding orders: how many stars they want, how often out of 100, and what they pay
+static const struct { u8 chance; u16 pays; } sOrders[RANCH_STARS_MAX + 1] = {[2] = {30, 3000}, [3] = {35, 6000}, [4] = {25, 9000}, [5] = {10, 15000}};
 
 struct RanchWork
 {
@@ -92,9 +100,22 @@ static const struct { u16 species; u8 work; } sLines[] =
     {SPECIES_TAUROS_PALDEA_COMBAT, RANCH_WORK_SHOWS},
     {SPECIES_TAUROS_PALDEA_BLAZE,  RANCH_WORK_SHOWS},
     {SPECIES_TAUROS_PALDEA_AQUA,   RANCH_WORK_SHOWS},
+    {SPECIES_DITTO,           RANCH_WORK_COMPANY},
 };
 
-// ---------------------------------------------------------------- the map (dev_scripts/pinestamp_allotments/install_ranch.py checks these)
+// ---------------------------------------------------------------- the map (dev_scripts/pinestamp_allotments/install_ranch.py checks these, and
+// install_hatchery.py the hatchery's)
+
+// The part of LAYOUT_PINESTAMP_RANCH_HATCHERY that's copied over the paddock's map once it's built
+#define HATCHERY_X0        11
+#define HATCHERY_Y0        7
+#define HATCHERY_X1        25
+#define HATCHERY_Y1        18
+#define NEST_X             16
+#define NEST_Y             10
+#define NEST_EMPTY         0x2b2 // blocks in gTileset_PinestampRanch
+#define NEST_ONE_EGG       0x2b3
+#define NEST_TWO_EGGS      0x295
 
 struct RanchPlace { u8 x0, y0, x1, y1; u8 building, built; };
 
@@ -109,4 +130,7 @@ static const struct RanchPlace sPlaces[RANCH_PLACE_NONE] =
     [RANCH_PLACE_SHUT_BARN] = {27,  5, 31,  9, RANCH_BUILDING_PADDOCK, FALSE},
     [RANCH_PLACE_BALE]      = {32,  8, 33,  9, RANCH_BUILDING_PADDOCK, TRUE},
     [RANCH_PLACE_SIGN]      = {33, 18, 33, 18, RANCH_BUILDING_PADDOCK, TRUE},
+    [RANCH_PLACE_HATCHERY]  = {13,  7, 15, 10, RANCH_BUILDING_HATCHERY, TRUE},
+    [RANCH_PLACE_NEST]      = {NEST_X, NEST_Y, NEST_X, NEST_Y, RANCH_BUILDING_HATCHERY, TRUE},
+    [RANCH_PLACE_HATCHERY_SIGN] = {12, 10, 12, 10, RANCH_BUILDING_HATCHERY, TRUE},
 };

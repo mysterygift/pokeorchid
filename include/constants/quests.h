@@ -69,11 +69,12 @@
 #define QUEST_FARM_HARVEST      QUEST_6
 #define QUEST_FARM_MAKE         QUEST_7
 #define QUEST_FARM_SELL         QUEST_8     // the reward is HM01 Cut
-#define QUEST_RANCH_PADDOCK     QUEST_9     // Pinestamp ranch: Deng's lessons, in order (RANCH_QUEST_*). QUEST_14 to QUEST_16 are kept for the last three
+#define QUEST_RANCH_PADDOCK     QUEST_9     // Pinestamp ranch: Deng's lessons, in order (RANCH_QUEST_*). QUEST_15 and QUEST_16 are kept for the last two
 #define QUEST_RANCH_CARE        QUEST_10
 #define QUEST_RANCH_PHONE       QUEST_11
 #define QUEST_RANCH_WOOL        QUEST_12
 #define QUEST_RANCH_FEED        QUEST_13
+#define QUEST_RANCH_BREED       QUEST_14
 
 // steps per quest that has them
 #define QUEST_GBA_BATTERIES_SUB_COUNT 2

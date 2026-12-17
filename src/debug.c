@@ -200,7 +200,7 @@ enum DebugMenuTypes
 #define DEBUG_NUMBER_ICON_X 210
 #define DEBUG_NUMBER_ICON_Y 50
 
-#define DEBUG_MAX_MENU_ITEMS 40
+#define DEBUG_MAX_MENU_ITEMS 64
 #define DEBUG_MAX_SUB_MENU_LEVELS 4
 
 #define DEBUG_OPTION_CANT_BE_TOGGLED 0xFF
@@ -435,6 +435,8 @@ extern const u8 Debug_EventScript_RanchFill[];
 extern const u8 Debug_EventScript_RanchNextDay[];
 extern const u8 Debug_EventScript_RanchNextQuest[];
 extern const u8 Debug_EventScript_RanchRing[];
+extern const u8 Debug_EventScript_RanchBreed[];
+extern const u8 Debug_EventScript_RanchOrder[];
 extern const u8 Debug_EventScript_GiveCut[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -834,9 +836,12 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Ranch: one day on"),           DebugAction_ExecuteScript, Debug_EventScript_RanchNextDay },
     { COMPOUND_STRING("Ranch: next quest"),           DebugAction_ExecuteScript, Debug_EventScript_RanchNextQuest },
     { COMPOUND_STRING("Ranch: Deng can ring"),        DebugAction_ExecuteScript, Debug_EventScript_RanchRing },
+    { COMPOUND_STRING("Ranch: 2 pairs and eggs"),     DebugAction_ExecuteScript, Debug_EventScript_RanchBreed },
+    { COMPOUND_STRING("Ranch: breeding order"),       DebugAction_ExecuteScript, Debug_EventScript_RanchOrder },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };
+STATIC_ASSERT(ARRAY_COUNT(sDebugMenu_Actions_Scripts) - 1 <= DEBUG_MAX_MENU_ITEMS, DebugScriptsFitTheMenu);
 
 static const struct DebugMenuOption sDebugMenu_Actions_Trainers[] =
 {

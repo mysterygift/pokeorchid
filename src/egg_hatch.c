@@ -17,6 +17,7 @@
 #include "menu.h"
 #include "trig.h"
 #include "random.h"
+#include "ranch.h"
 #include "malloc.h"
 #include "dma3.h"
 #include "gpu_regs.h"
@@ -53,7 +54,7 @@ struct EggHatchData
     u8 state;
     u8 delayTimer;
     u8 eggPartyId;
-    u8 unused_5;
+    bool8 atRanch; // Orchid: eggPartyId is a place in the Pinestamp ranch's herd (src/ranch.c)
     u8 unused_6;
     u8 eggShardVelocityId;
     u8 windowId;
@@ -81,6 +82,7 @@ static void CreateRandomEggShardSprite(void);
 static void CreateEggShardSprite(u8, u8, s16, s16, s16, u8);
 
 static struct EggHatchData *sEggHatchData;
+static EWRAM_DATA bool8 sAtRanch = FALSE;
 
 static const u16 sEggPalette[]  = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
 static const u8 sEggHatchTiles[] = INCGFX_U8("graphics/pokemon/egg/hatch.png", ".4bpp");
@@ -304,50 +306,57 @@ static const s16 sEggShardVelocities[][2] =
     {Q_8_8(2.5),        Q_8_8(-7.5)},
 };
 
-static void AddHatchedMonToParty(u8 id)
+// Orchid: the egg itself, in the party or at the Pinestamp ranch (src/ranch.c), and where it's hatched
+void HatchBoxMon(struct BoxPokemon *mon, u32 metLocation)
 {
     enum Species species;
     enum NationalDexOrder nationalDexNum;
     u8 name[POKEMON_NAME_LENGTH + 1];
     u32 metLevel, friendship;
     enum Language language;
-    metloc_u8_t metLocation;
-    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][id];
 
     bool32 isEgg = FALSE;
-    SetMonData(mon, MON_DATA_IS_EGG, &isEgg);
+    SetBoxMonData(mon, MON_DATA_IS_EGG, &isEgg);
 
-    species = GetMonData(mon, MON_DATA_SPECIES);
+    species = GetBoxMonData(mon, MON_DATA_SPECIES);
+    memset(name, EOS, sizeof(name)); // all of it goes in the save, so nothing's left over from something else
     StringCopy(name, GetSpeciesName(species));
-    SetMonData(mon, MON_DATA_NICKNAME, name);
+    SetBoxMonData(mon, MON_DATA_NICKNAME, name);
 
     nationalDexNum = SpeciesToNationalPokedexNum(species);
     GetSetPokedexFlag(nationalDexNum, FLAG_SET_SEEN);
     GetSetPokedexFlag(nationalDexNum, FLAG_SET_CAUGHT);
 
-    GetMonNickname(mon, gStringVar1);
+    GetBoxMonNickname(mon, gStringVar1);
 
     language = GAME_LANGUAGE;
-    SetMonData(mon, MON_DATA_LANGUAGE, &language);
+    SetBoxMonData(mon, MON_DATA_LANGUAGE, &language);
 
     friendship = 120;
-    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+    SetBoxMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
 
     // A met level of 0 is interpreted on the summary screen as "hatched at"
     metLevel = 0;
-    SetMonData(mon, MON_DATA_MET_LEVEL, &metLevel);
+    SetBoxMonData(mon, MON_DATA_MET_LEVEL, &metLevel);
 
-    metLocation = GetCurrentRegionMapSectionId();
-    SetMonData(mon, MON_DATA_MET_LOCATION, &metLocation);
+    SetBoxMonData(mon, MON_DATA_MET_LOCATION, &metLocation);
 
-    SetMonData(mon, MON_DATA_MET_GAME, &gGameVersion);
+    SetBoxMonData(mon, MON_DATA_MET_GAME, &gGameVersion);
 
     u32 otId = READ_OTID_FROM_SAVE;
-    SetMonData(mon, MON_DATA_OT_ID, &otId);
-    SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
-    SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
+    SetBoxMonData(mon, MON_DATA_OT_ID, &otId);
+    SetBoxMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
+    SetBoxMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
 
-    MonRestorePP(mon);
+    BoxMonRestorePP(mon);
+}
+
+static void AddHatchedMonToParty(u8 id)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][id];
+
+    Ranch_HatchedOnWalk(GetMonData(mon, MON_DATA_MET_LOCATION));
+    HatchBoxMon(&mon->box, GetCurrentRegionMapSectionId());
     CalculateMonStats(mon);
 }
 
@@ -356,35 +365,41 @@ void ScriptHatchMon(void)
     AddHatchedMonToParty(gSpecialVar_0x8004);
 }
 
-static u8 EggHatchCreateMonSprite(u8 useAlt, u8 state, u8 partyId, enum Species *speciesLoc)
+// Orchid: whoever's hatching. The herd moves about in memory with the PC, so it's looked up each time
+static struct BoxPokemon *GetHatchingMon(void)
+{
+    if (sEggHatchData->atRanch)
+        return Ranch_GetMon(sEggHatchData->eggPartyId);
+    return &gParties[B_TRAINER_PLAYER][sEggHatchData->eggPartyId].box;
+}
+
+static u8 EggHatchCreateMonSprite(u8 useAlt, u8 state, enum Species *speciesLoc)
 {
     u8 position = 0;
     u8 spriteId = 0;
-    struct Pokemon *mon = NULL;
+    struct BoxPokemon *mon = GetHatchingMon();
     enum Species species = SPECIES_NONE;
 
     if (useAlt == FALSE)
     {
-        mon = &gParties[B_TRAINER_PLAYER][partyId];
         position = B_POSITION_OPPONENT_LEFT;
     }
     if (useAlt == TRUE)
     {
         // Alternate sprite allocation position. Never reached.
-        mon = &gParties[B_TRAINER_PLAYER][partyId];
         position = B_POSITION_OPPONENT_RIGHT;
     }
-    species = GetMonData(mon, MON_DATA_SPECIES);
+    species = GetBoxMonData(mon, MON_DATA_SPECIES);
     switch (state)
     {
     case 0:
         // Load mon sprite gfx
         {
-            u32 pid = GetMonData(mon, MON_DATA_PERSONALITY);
+            u32 pid = GetBoxMonData(mon, MON_DATA_PERSONALITY);
             HandleLoadSpecialPokePicIsEgg(TRUE,
                                      gMonSpritesGfxPtr->spritesGfx[(useAlt * 2) + B_POSITION_OPPONENT_LEFT],
                                      species, pid, FALSE);
-            LoadSpritePaletteWithTag(GetMonFrontSpritePal(mon), species);
+            LoadSpritePaletteWithTag(GetMonSpritePalFromSpeciesAndPersonality(species, GetBoxMonData(mon, MON_DATA_IS_SHINY), pid), species);
             *speciesLoc = species;
         }
         break;
@@ -406,8 +421,16 @@ static void VBlankCB_EggHatch(void)
     TransferPlttBuffer();
 }
 
+// Orchid: VAR_0x8004 = the egg's place in the Pinestamp ranch's herd. It has to be ready. Followed by waitstate
+void EggHatchAtRanch(void)
+{
+    EggHatch();
+    sAtRanch = TRUE;
+}
+
 void EggHatch(void)
 {
+    sAtRanch = FALSE;
     LockPlayerFieldControls();
     CreateTask(Task_EggHatch, 10);
     FadeScreen(FADE_TO_BLACK, 0);
@@ -434,6 +457,7 @@ static void CB2_LoadEggHatch(void)
         sEggHatchData = Alloc(sizeof(*sEggHatchData));
         AllocateMonSpritesGfx();
         sEggHatchData->eggPartyId = gSpecialVar_0x8004;
+        sEggHatchData->atRanch = sAtRanch;
         sEggHatchData->eggShardVelocityId = 0;
 
         SetVBlankCallback(VBlankCB_EggHatch);
@@ -474,7 +498,7 @@ static void CB2_LoadEggHatch(void)
         break;
     case 3:
     {
-        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][sEggHatchData->eggPartyId], MON_DATA_SPECIES);
+        enum Species species = GetBoxMonData(GetHatchingMon(), MON_DATA_SPECIES);
         if (gSpeciesInfo[species].eggId != EGG_ID_NONE)
         {
             u32 *tempSprite = malloc_and_decompress(gEggDatas[gSpeciesInfo[species].eggId].eggHatchGfx, NULL);
@@ -512,15 +536,18 @@ static void CB2_LoadEggHatch(void)
     }
     case 4:
         CopyBgTilemapBufferToVram(0);
-        AddHatchedMonToParty(sEggHatchData->eggPartyId);
+        if (sEggHatchData->atRanch)
+            Ranch_HatchEgg(sEggHatchData->eggPartyId);
+        else
+            AddHatchedMonToParty(sEggHatchData->eggPartyId);
         gMain.state++;
         break;
     case 5:
-        EggHatchCreateMonSprite(FALSE, 0, sEggHatchData->eggPartyId, &sEggHatchData->species);
+        EggHatchCreateMonSprite(FALSE, 0, &sEggHatchData->species);
         gMain.state++;
         break;
     case 6:
-        sEggHatchData->monSpriteId = EggHatchCreateMonSprite(FALSE, 1, sEggHatchData->eggPartyId, &sEggHatchData->species);
+        sEggHatchData->monSpriteId = EggHatchCreateMonSprite(FALSE, 1, &sEggHatchData->species);
         gMain.state++;
         break;
     case 7:
@@ -545,7 +572,7 @@ static void CB2_LoadEggHatch(void)
 
 static void EggHatchSetMonNickname(void)
 {
-    SetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_NICKNAME, gStringVar3);
+    SetBoxMonData(GetHatchingMon(), MON_DATA_NICKNAME, gStringVar3);
     FreeMonSpritesGfx();
     Free(sEggHatchData);
     SetMainCallback2(CB2_ReturnToField);
@@ -608,7 +635,7 @@ static void CB2_EggHatch(void)
         // Wait for hatching animation to finish
         if (gSprites[sEggHatchData->eggSpriteId].callback == SpriteCallbackDummy)
         {
-            species = GetMonData(&gParties[B_TRAINER_PLAYER][sEggHatchData->eggPartyId], MON_DATA_SPECIES);
+            species = GetBoxMonData(GetHatchingMon(), MON_DATA_SPECIES);
             DoMonFrontSpriteAnimation(&gSprites[sEggHatchData->monSpriteId], species, FALSE, 1);
             sEggHatchData->state++;
         }
@@ -620,7 +647,7 @@ static void CB2_EggHatch(void)
         break;
     case 5:
         // "{mon} hatched from egg" message/fanfare
-        GetMonNickname(&gParties[B_TRAINER_PLAYER][sEggHatchData->eggPartyId], gStringVar1);
+        GetBoxMonNickname(GetHatchingMon(), gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_HatchedFromEgg);
         EggHatchPrintMessage(sEggHatchData->windowId, gStringVar4, 0, 3, TEXT_SKIP_DRAW);
         PlayFanfare(MUS_EVOLVED);
@@ -638,7 +665,7 @@ static void CB2_EggHatch(void)
         break;
     case 8:
         // Ready the nickname prompt
-        GetMonNickname(&gParties[B_TRAINER_PLAYER][sEggHatchData->eggPartyId], gStringVar1);
+        GetBoxMonNickname(GetHatchingMon(), gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_NicknameHatchPrompt);
         EggHatchPrintMessage(sEggHatchData->windowId, gStringVar4, 0, 2, 1);
         sEggHatchData->state++;
@@ -657,10 +684,10 @@ static void CB2_EggHatch(void)
         switch (Menu_ProcessInputNoWrapClearOnChoose())
         {
         case 0: // Yes
-            GetMonNickname(&gParties[B_TRAINER_PLAYER][sEggHatchData->eggPartyId], gStringVar3);
-            species = GetMonData(&gParties[B_TRAINER_PLAYER][sEggHatchData->eggPartyId], MON_DATA_SPECIES);
-            gender = GetMonGender(&gParties[B_TRAINER_PLAYER][sEggHatchData->eggPartyId]);
-            personality = GetMonData(&gParties[B_TRAINER_PLAYER][sEggHatchData->eggPartyId], MON_DATA_PERSONALITY, 0);
+            GetBoxMonNickname(GetHatchingMon(), gStringVar3);
+            species = GetBoxMonData(GetHatchingMon(), MON_DATA_SPECIES);
+            gender = GetBoxMonGender(GetHatchingMon());
+            personality = GetBoxMonData(GetHatchingMon(), MON_DATA_PERSONALITY, 0);
             DoNamingScreen(NAMING_SCREEN_NICKNAME, gStringVar3, species, gender, personality, EggHatchSetMonNickname);
             break;
         case 1: // No

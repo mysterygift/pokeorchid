@@ -4,7 +4,7 @@ A smallholding west of Pinestamp Town. The player grows crops and berries, sells
 the locals, buys into their stalls, improves the farm and furnishes a cottage. Once the farm is earning, it grows into a
 ranch, with real Pokémon to raise and breed, hired hands, books to balance and a town that grows with it.
 
-Status: **Part 1 is built** (16 December 2026). Phases 1 to 7, 5b, T1 to T3 and mulch are all on `dev`. **Phase 8, the first of the ranch, is built** and on `dev`; 9 to 13 are still plans. Names, prices and times are first drafts to tune.
+Status: **Part 1 is built** (16 December 2026). Phases 1 to 7, 5b, T1 to T3 and mulch are all on `dev`. **Phase 8, the first of the ranch, is built** and on `dev`. **Phase 9, breeding, is built** but not on `dev` yet (17 December 2026); 10 to 13 are still plans. Names, prices and times are first drafts to tune.
 The tilesets are installed, and the town has been rebuilt as layout B, the village green. Mockups of every state are in
 `dev_scripts/pinestamp_allotments/mockups/`, drawn by `mock_screens.py` from the installed tiles.
 
@@ -761,6 +761,7 @@ with their moves, levels and shininess intact. All of these already have overwor
 | Ponyta, Mudbray | Haulage: carry goods to distant buyers | Routes 302, 303 and 307; Moongrove Marsh |
 | Lillipup, Growlithe | Herding: one collects from a whole paddock | Routes 302 and 308 |
 | Tauros | Shows and breeding orders | Route 308 |
+| Ditto | Nothing: it's a partner for breeding | Wherever the player finds one |
 
 - **Moomoo Milk, Honey and mushrooms are existing items**, so they can go in the Bag. Wool, cheese and eggs are store goods.
 - **They link back to the farm:** eggs go in nasi lemak, wool becomes rugs and cushions for the cottage, and wheat and
@@ -936,7 +937,7 @@ Changes to existing code:
 | # | Phase | Size | Done when |
 |---|---|---|---|
 | 8 | **The ranch opens** (built): map, first paddock, herd storage, Wooloo, feeding, products, quests 1 to 5, ranch news on the phone | L | Pokémon go in and come out unchanged after saving, old saves load, and every phone report matches the farm |
-| 9 | **Breeding:** pairs, hatchery, stars, quest 6, breeding orders | L | Offspring inherit exactly as they do on Four Island |
+| 9 | **Breeding** (built): pairs, hatchery, stars, quest 6, breeding orders | L | Offspring inherit exactly as they do on Four Island |
 | 10 | **Hands and books:** hiring, jobs, wages, account, loan, quests 7 and 8 | L | The books always add up to the account, including after ten days away |
 | 11 | **The town grows:** prosperity, contracts, cargo sales, projects, new stalls | L | Each level shows on the map, and local and distant selling are both worth doing |
 | 12 | **Shows and balance:** ring, judging, final tuning | M | It plays from quest 1 to Harvest Town without the debug menu |
@@ -975,6 +976,52 @@ Changes to existing code:
   resetting too), feeding, brushing, collecting, selling wool, making feed and filling the bin, calling Deng from Tosa Port, Deng ringing about an empty bin and the first egg, the rug in the cottage,
   learning cheese and nasi lemak, and the seam both ways. A save made by the game as it was before the ranch loads with its party, boxes and farm intact and an empty ranch.
 - **Only set up with the debug menu:** the hearts and cleared land, most of the herd and its produce, passing days, and the goods for some recipes. Deng ringing about a full store is tested, not played.
+
+### What phase 9 settled
+
+- **The owner's picks** (17 December 2026): the hatchery has a path of its own (B), both pairs are on one page (B), and a breeding order shows a picture of who's wanted (A). The mockups are
+  `dev_scripts/pinestamp_allotments/mockups/phase9_*.png`.
+- **Pairs open with quest 6.** There's room for one pair from then on, and the hatchery makes it two. Deng builds it for ¥12,000, west of the barn. Pairs are a third page of the herd's screen, at the
+  barn, with Deng, or at the hatchery's door.
+- **It is Four Island's breeding.** `CreateEggFromDaycare` in `src/daycare.c` makes the egg for both. The ranch copies a pair into a day care of its own, which only exists while it's needed. The Oval
+  Charm counts, and a Mirror Herb works when two are paired up.
+- **Where an egg is from.** It counts as laid in Pinestamp, wherever the player is when the day changes, so a regional form never depends on where they were.
+- **An egg is a real one** in a place of the herd's, so it's saved, moved and taken like any Pokémon. It eats nothing and isn't counted, brushed or shown outside, but it does take up a place. A full ranch
+  lays no eggs.
+- **When a pair lays:** in the morning, if both ate the day before, there's no egg in their nest yet and there's room.
+- **A ready egg waits.** It takes a day, then stays until the player comes to watch, with the usual hatching scene and the chance to name it. *The owner can still change this to eggs hatching by
+  themselves.*
+- **Or take the egg** into the party, ready or not, and walk it. It can't be put back, and it still counts for quest 6.
+- **A parent can leave at any time.** The pair is over, and the egg stays.
+- **The young one** has a day off the day it hatches and starts work two days later. It can't be in a pair until then.
+- **Ditto can live at the ranch.** It makes nothing and gets on with nearly anybody.
+- **Stars** were there since phase 8: the Pokémon's own IVs, and its friendship.
+- **Quest 6, Good Breeding,** is `QUEST_14`. Saves that were already up to it start it the next time they talk to Deng. If the Bag is full, the Everstone waits.
+- **Breeding orders** start after quest 6. If there isn't one, there's a 35% chance of one each morning, only for a kind that two of the herd could have, and it stays up for 14 days.
+
+| Stars asked for | How often | Pays |
+|---|---|---|
+| 2 | 30% | ¥3,000 |
+| 3 | 35% | ¥6,000 |
+| 4 | 25% | ¥9,000 |
+| 5 | 10% | ¥15,000 |
+
+- **Who can be sent:** one that hatched from an egg, with enough stars, that isn't in a pair, isn't holding anything and has nothing left to collect. Deng asks twice, and once more first for a shiny. The
+  answer starts on No.
+- **Deng on the phone** says when there's an egg and when it's ready, and rings once about the first a pair has. Chansey's eggs are goods, and have their own call.
+- **The map** is `LAYOUT_PINESTAMP_RANCH_HATCHERY`, of which only the hatchery's corner is used. `install_hatchery.py --install` made it and the two new nest blocks, and mustn't be rerun after the map or
+  the tileset has been edited. The ranch's east edge is as it was.
+- **The save** is the same size: everything went in space that phase 8 kept.
+- **Debug menu:** two pairs with an egg each, and a breeding order. The script list had grown past the 40 entries it had room for, so the ranch's couldn't be reached and it wrote past its memory. It holds
+  64 now, and the build stops if it's ever over.
+- **Tests:** 16 new in `test/ranch.c`, 46 in all. Eleven pairs of parents, each with the same random numbers at Four Island and at the ranch, have the same egg byte for byte, but for where it was laid. Six
+  random runs of 700 steps each, with days away, full herds, eggs, orders and Pokémon coming and going, never lost or doubled one.
+- **Played in the emulator:** quest 6 from Deng's lesson to the Everstone, buying the hatchery, pairing, splitting up, an egg laid and then ready, hatching with and without a name, taking an egg, the board,
+  sending one to an order (and saying no to a shiny), calling Deng and Deng ringing. The herd, its eggs and the party are the same byte for byte after saving and resetting. A save made by the game as it was
+  before this phase loads with its farm, herd, party and boxes as they were saved: only the clock's seconds had moved on.
+- **Only set up from outside the game:** quests 1 to 5, most parents, passing days and the order came from the debug menu. The money, the working phone and the shiny were put in by hand. Walking a taken egg
+  until it hatches, a full Bag at the reward and an order running out are tested, not played.
+- **Not tried:** the numbers haven't been balanced by playing.
 
 # Both parts
 

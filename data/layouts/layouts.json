@@ -8054,6 +8054,17 @@
       "border_filepath": "data/layouts/PoketopiaCoastRoad/border.bin",
       "blockdata_filepath": "data/layouts/PoketopiaCoastRoad/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_RANCH_HATCHERY",
+      "name": "PinestampRanch_Hatchery_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampRanch",
+      "border_filepath": "data/layouts/PinestampRanch_Hatchery/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampRanch_Hatchery/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

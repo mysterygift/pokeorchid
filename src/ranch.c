@@ -1,7 +1,8 @@
 // The Pinestamp ranch, west of the allotments: a herd of the player's own Pokémon, what they need and what they give, and the
 // lessons Deng sets (Part 2 of docs/orchid/pinestamp_allotments.md).
 // The Pokémon are gPokemonStoragePtr->herd and everything else is gSaveBlock3Ptr->ranch. animals[] goes with the herd, number for
-// number. The numbers to tune are in src/data/ranch.h, the words in data/maps/PinestampRanch/scripts.pory, the map in
+// number. A pair's egg is a real one, in a place of its own in the herd from the moment it's laid: whatever counts, feeds or
+// shows the animals has to leave the eggs out (IsAnimal). The numbers to tune are in src/data/ranch.h, the words in data/maps/PinestampRanch/scripts.pory, the map in
 // dev_scripts/pinestamp_allotments/install_ranch.py and the screens in src/ranch_screens.c.
 //
 // Nothing else in the game counts the herd: not the PC's own searches (free room, the lottery, ribbons and Contest condition), nor
@@ -9,7 +10,9 @@
 #include "global.h"
 #include "allotment.h"
 #include "clock.h"
+#include "daycare.h"
 #include "decoration_inventory.h"
+#include "egg_hatch.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -27,8 +30,10 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
+#include "quests.h"
 #include "random.h"
 #include "ranch.h"
+#include "regions.h"
 #include "rtc.h"
 #include "script.h"
 #include "script_menu.h"
@@ -40,6 +45,7 @@
 #include "constants/items.h"
 #include "constants/layouts.h"
 #include "constants/maps.h"
+#include "constants/quests.h"
 #include "constants/region_map_sections.h"
 #include "constants/siirtc.h"
 #include "constants/script_menu.h"
@@ -53,6 +59,7 @@
 STATIC_ASSERT(sizeof(struct RanchAnimal) == 4, RanchAnimalIsFourBytes);
 STATIC_ASSERT(FEED_LIMIT < 256 && CAPACITY_BARN == RANCH_HERD_COUNT, RanchFitsTheSave);
 STATIC_ASSERT(2 * UNITS_WAITING < 32, RanchProduceFitsTheSave);
+STATIC_ASSERT(DAYS_TO_HATCH < 8 && DAYS_TO_WORK < 8 && RANCH_PAIR_COUNT == 2, RanchDaysFitTheSave);
 STATIC_ASSERT(RANCH_QUEST_COUNT <= 16 && RANCH_NEWS_COUNT <= RANCH_TOLD_SPARE_FEED, RanchBitsFitTheSave);
 STATIC_ASSERT(RANCH_OUTSIDE_COUNT == LOCALID_RANCH_ANIMAL_6 - LOCALID_RANCH_ANIMAL_1 + 1, RanchAnimalsAreInOrder);
 
@@ -97,6 +104,23 @@ bool32 Ranch_IsHere(u32 animal)
     return animal < RANCH_HERD_COUNT && GetSpeciesOf(animal) != SPECIES_NONE;
 }
 
+bool32 Ranch_IsEgg(u32 animal)
+{
+    return Ranch_IsHere(animal) && GetBoxMonData(Ranch_GetMon(animal), MON_DATA_IS_EGG);
+}
+
+// One that eats, walks about and knows the player. An egg's friendship is how long it has left to be walked, so it mustn't be touched
+static bool32 IsAnimal(u32 animal)
+{
+    return Ranch_IsHere(animal) && !Ranch_IsEgg(animal);
+}
+
+// Hatched, but too young to do anything yet
+bool32 Ranch_IsYoung(u32 animal)
+{
+    return IsAnimal(animal) && RANCH->animals[animal].daysToWork != 0;
+}
+
 // RANCH_WORK_NONE for one that doesn't belong on a ranch
 u32 Ranch_GetWork(u32 species)
 {
@@ -115,6 +139,14 @@ u32 Ranch_GetAnimalsWork(u32 animal)
     return Ranch_GetWork(GetSpeciesOf(animal));
 }
 
+static void DrawNest(void);
+
+static bool32 IsHere(void)
+{
+    return gMapHeader.mapLayoutId == LAYOUT_PINESTAMP_RANCH;
+}
+
+// Places taken, with the eggs
 u32 Ranch_CountHerd(void)
 {
     u32 animal, count = 0;
@@ -124,14 +156,24 @@ u32 Ranch_CountHerd(void)
     return count;
 }
 
-// Whether there's an animal that does this. Deng's pair don't count until they're the player's
+// Mouths to feed
+u32 Ranch_CountAnimals(void)
+{
+    u32 animal, count = 0;
+
+    for (animal = 0; animal < RANCH_HERD_COUNT; animal++)
+        count += IsAnimal(animal);
+    return count;
+}
+
+// Whether there's an animal that does this. Deng's pair don't count until they're the player's, nor the young until they've started
 bool32 Ranch_HasWorker(u32 work)
 {
     u32 animal;
 
     for (animal = 0; animal < RANCH_HERD_COUNT; animal++)
     {
-        if (Ranch_IsHere(animal) && !RANCH->animals[animal].dengs && Ranch_GetAnimalsWork(animal) == work)
+        if (IsAnimal(animal) && !RANCH->animals[animal].dengs && !Ranch_IsYoung(animal) && Ranch_GetAnimalsWork(animal) == work)
             return TRUE;
     }
     return FALSE;
@@ -164,8 +206,28 @@ static u32 GetFreePlace(void)
 
 void Ranch_GetName(u32 animal, u8 *dest)
 {
+    if (Ranch_IsEgg(animal))
+    {
+        StringCopy(dest, COMPOUND_STRING("Egg")); // its own name is the Japanese for it, as any egg's is
+        return;
+    }
     GetBoxMonData(Ranch_GetMon(animal), MON_DATA_NICKNAME, dest);
     StringGet_Nickname(dest);
+}
+
+// Once it's gone to somewhere else. A pair it was in is over, and its egg stays where it is
+static void ClearPlace(u32 animal)
+{
+    u32 nest;
+
+    for (nest = 0; nest < RANCH_PAIR_COUNT; nest++)
+    {
+        if (RANCH->pairs[nest][0] == animal + 1 || RANCH->pairs[nest][1] == animal + 1)
+            Ranch_SplitPair(nest);
+    }
+    ZeroBoxMonData(Ranch_GetMon(animal));
+    RANCH->animals[animal] = (struct RanchAnimal){0};
+    sUnsaved = TRUE;
 }
 
 // Whether one of the party can be left, RANCH_CAN_COME or why not
@@ -221,19 +283,19 @@ bool32 Ranch_TakeMon(u32 animal)
     if (Ranch_CheckTake(animal) != RANCH_CAN_GO)
         return FALSE;
     BoxMonToMon(Ranch_GetMon(animal), &gParties[B_TRAINER_PLAYER][CalculatePlayerPartyCount()]);
-    ZeroBoxMonData(Ranch_GetMon(animal));
-    RANCH->animals[animal] = (struct RanchAnimal){0};
+    ClearPlace(animal);
     CalculatePlayerPartyCount();
-    sUnsaved = TRUE;
     return TRUE;
 }
 
-// 1 to RANCH_STARS_MAX
+// 1 to RANCH_STARS_MAX. 0 for an egg: nobody can tell yet
 u32 Ranch_GetStars(u32 animal)
 {
     u32 stat, weight, stars, score = 0, most = 0;
     u32 stats = sWork[Ranch_GetAnimalsWork(animal)].stats;
 
+    if (Ranch_IsEgg(animal))
+        return 0;
     for (stat = 0; stat < NUM_STATS; stat++)
     {
         weight = (stats >> stat) & 1 ? KEY_STAT_WEIGHT : 1;
@@ -326,6 +388,8 @@ u32 Ranch_CareFor(u32 animal, u32 care)
 {
     struct RanchAnimal *state = &RANCH->animals[animal];
 
+    if (!IsAnimal(animal))
+        return RANCH_CARE_NOTHING;
     if (care == RANCH_CARE_FEED)
     {
         if (state->fed)
@@ -394,7 +458,7 @@ bool32 Ranch_HasHerder(void)
 
     for (animal = 0; animal < RANCH_HERD_COUNT; animal++)
     {
-        if (Ranch_IsHere(animal) && Ranch_GetAnimalsWork(animal) == RANCH_WORK_HERDING && !RANCH->animals[animal].hungry)
+        if (IsAnimal(animal) && !Ranch_IsYoung(animal) && Ranch_GetAnimalsWork(animal) == RANCH_WORK_HERDING && !RANCH->animals[animal].hungry)
             return TRUE;
     }
     return FALSE;
@@ -444,6 +508,310 @@ u32 Ranch_GetRemark(u32 animal)
     return Ranch_GetStars(animal) >= 4 ? RANCH_REMARK_HAPPY : RANCH_REMARK_FINE;
 }
 
+// ---------------------------------------------------------------- pairs and their eggs
+// The rules of who gets on, and everything the young inherit, are the day care's (src/daycare.c), in a day care of the ranch's own
+// that only exists while it's needed. Four Island's is never touched.
+// RANCH->pairs is two numbers in the herd, each + 1, and RANCH->eggs is the personality of the egg in that nest. Both are
+// checked whenever they're used, so one that's been taken away leaves nothing behind.
+
+bool32 Ranch_CanBreed(void)
+{
+    return Ranch_HasBuilding(RANCH_BUILDING_PADDOCK) && RANCH->quest >= RANCH_QUEST_BREED;
+}
+
+// One, and the hatchery has room for another
+u32 Ranch_CountNests(void)
+{
+    if (!Ranch_CanBreed())
+        return 0;
+    return Ranch_HasBuilding(RANCH_BUILDING_HATCHERY) ? RANCH_PAIR_COUNT : 1;
+}
+
+// The pair it's in, or RANCH_NONE
+u32 Ranch_GetPairOf(u32 animal)
+{
+    u32 nest;
+
+    for (nest = 0; nest < RANCH_PAIR_COUNT; nest++)
+    {
+        if (RANCH->pairs[nest][0] == animal + 1 || RANCH->pairs[nest][1] == animal + 1)
+            return nest;
+    }
+    return RANCH_NONE;
+}
+
+// One of a pair, 0 or 1. RANCH_NONE if there isn't a pair
+u32 Ranch_GetParent(u32 nest, u32 which)
+{
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        if (RANCH->pairs[nest][i] == 0 || !IsAnimal(RANCH->pairs[nest][i] - 1))
+            return NO_ANIMAL;
+    }
+    return RANCH->pairs[nest][which] - 1;
+}
+
+// The egg in a nest, or RANCH_NONE
+u32 Ranch_GetEgg(u32 nest)
+{
+    u32 animal;
+
+    if (RANCH->eggs[nest] == 0)
+        return NO_ANIMAL;
+    for (animal = 0; animal < RANCH_HERD_COUNT; animal++)
+    {
+        if (Ranch_IsEgg(animal) && GetBoxMonData(Ranch_GetMon(animal), MON_DATA_PERSONALITY) == RANCH->eggs[nest])
+            return animal;
+    }
+    return NO_ANIMAL;
+}
+
+bool32 Ranch_IsEggReady(u32 animal)
+{
+    return Ranch_IsEgg(animal) && RANCH->animals[animal].daysToWork == 0;
+}
+
+// RANCH_NEST_*. An egg comes before the pair: they won't lay another while it's there
+u32 Ranch_GetNest(u32 nest)
+{
+    u32 egg = Ranch_GetEgg(nest);
+
+    if (egg != NO_ANIMAL)
+        return Ranch_IsEggReady(egg) ? RANCH_NEST_READY : RANCH_NEST_EGG;
+    if (nest >= Ranch_CountNests())
+        return RANCH_NEST_NONE;
+    return Ranch_GetParent(nest, 0) == NO_ANIMAL ? RANCH_NEST_EMPTY : RANCH_NEST_PAIR;
+}
+
+// RANCH_MATE_*
+u32 Ranch_CheckMate(u32 animal)
+{
+    if (!IsAnimal(animal))
+        return RANCH_MATE_NOBODY;
+    if (RANCH->animals[animal].dengs)
+        return RANCH_MATE_DENGS;
+    if (Ranch_IsYoung(animal))
+        return RANCH_MATE_YOUNG;
+    return Ranch_GetPairOf(animal) != RANCH_NONE ? RANCH_MATE_TAKEN : RANCH_MATE_READY;
+}
+
+// These two in a day care of their own. NULL if there's no memory for it. Whoever asks frees it
+static struct DayCare *BorrowDayCare(u32 animal, u32 mate)
+{
+    struct DayCare *daycare = AllocZeroed(sizeof(*daycare));
+
+    if (daycare == NULL)
+        return NULL;
+    daycare->mons[0].mon = *Ranch_GetMon(animal);
+    daycare->mons[1].mon = *Ranch_GetMon(mate);
+    return daycare;
+}
+
+// Out of 100, each day. 0 if they don't get on
+u32 Ranch_GetEggChance(u32 animal, u32 mate)
+{
+    struct DayCare *daycare;
+    u32 chance = 0;
+
+    if (animal == mate || !IsAnimal(animal) || !IsAnimal(mate) || (daycare = BorrowDayCare(animal, mate)) == NULL)
+        return 0;
+    chance = GetDaycareEggChance(daycare);
+    Free(daycare);
+    return chance;
+}
+
+// Whoever was in that nest goes back to the herd. Returns FALSE, and changes nothing, if these two can't be a pair
+bool32 Ranch_SetPair(u32 nest, u32 animal, u32 mate)
+{
+    struct DayCare *daycare;
+    u32 state;
+
+    if (nest >= Ranch_CountNests() || Ranch_GetEggChance(animal, mate) == 0)
+        return FALSE;
+    state = Ranch_CheckMate(animal);
+    if (state != RANCH_MATE_READY && (state != RANCH_MATE_TAKEN || Ranch_GetPairOf(animal) != nest))
+        return FALSE;
+    state = Ranch_CheckMate(mate);
+    if (state != RANCH_MATE_READY && (state != RANCH_MATE_TAKEN || Ranch_GetPairOf(mate) != nest))
+        return FALSE;
+    daycare = BorrowDayCare(animal, mate);
+    if (daycare == NULL)
+        return FALSE;
+    TransferEggMoves(daycare); // one that's holding a Mirror Herb learns the other's, as it would on Four Island
+    *Ranch_GetMon(animal) = daycare->mons[0].mon;
+    *Ranch_GetMon(mate) = daycare->mons[1].mon;
+    Free(daycare);
+    RANCH->pairs[nest][0] = animal + 1;
+    RANCH->pairs[nest][1] = mate + 1;
+    sUnsaved = TRUE;
+    return TRUE;
+}
+
+// Their egg stays in the nest
+void Ranch_SplitPair(u32 nest)
+{
+    RANCH->pairs[nest][0] = RANCH->pairs[nest][1] = 0;
+    sUnsaved = TRUE;
+}
+
+// A pair's egg, into the herd. It's as if it had been laid at Four Island's day care, but in Pinestamp, wherever the player is at the
+// time. Returns FALSE, and changes nothing, if there's already one in the nest or there's no place for it
+bool32 Ranch_LayEgg(u32 nest)
+{
+    u32 animal = Ranch_GetParent(nest, 0), mate = Ranch_GetParent(nest, 1), place = GetFreePlace();
+    metloc_u8_t laidAt = MAPSEC_PINESTAMP_TOWN;
+    struct DayCare *daycare;
+    struct Pokemon *egg;
+    bool32 laid = FALSE;
+
+    if (animal == NO_ANIMAL || place == NO_ANIMAL || Ranch_GetEgg(nest) != NO_ANIMAL)
+        return FALSE;
+    daycare = BorrowDayCare(animal, mate);
+    egg = Alloc(sizeof(*egg));
+    if (daycare != NULL && egg != NULL && CreateEggFromDaycare(daycare, GetRegionForSectionId(laidAt), egg))
+    {
+        SetMonData(egg, MON_DATA_MET_LOCATION, &laidAt);
+        *Ranch_GetMon(place) = egg->box;
+        RANCH->animals[place] = (struct RanchAnimal){.daysToWork = DAYS_TO_HATCH};
+        RANCH->eggs[nest] = GetBoxMonData(Ranch_GetMon(place), MON_DATA_PERSONALITY);
+        sUnsaved = TRUE;
+        laid = TRUE;
+    }
+    TRY_FREE_AND_SET_NULL(egg);
+    TRY_FREE_AND_SET_NULL(daycare);
+    return laid;
+}
+
+// In the morning, if they both had something to eat yesterday
+static void TryLayEgg(u32 nest)
+{
+    u32 animal = Ranch_GetParent(nest, 0), mate = Ranch_GetParent(nest, 1);
+
+    if (nest >= Ranch_CountNests() || animal == NO_ANIMAL || RANCH->animals[animal].hungry || RANCH->animals[mate].hungry
+     || Ranch_GetEgg(nest) != NO_ANIMAL || GetFreePlace() == NO_ANIMAL)
+        return;
+    if (RandomPercentage(RNG_DAYCARE_MAKE_EGG, Ranch_GetEggChance(animal, mate)))
+        Ranch_LayEgg(nest);
+}
+
+// It stays in the same place in the herd
+bool32 Ranch_HatchEgg(u32 animal)
+{
+    u32 nest;
+
+    if (!Ranch_IsEggReady(animal))
+        return FALSE;
+    for (nest = 0; nest < RANCH_PAIR_COUNT; nest++)
+    {
+        if (Ranch_GetEgg(nest) == animal)
+            RANCH->eggs[nest] = 0;
+    }
+    HatchBoxMon(Ranch_GetMon(animal), MAPSEC_PINESTAMP_TOWN);
+    RANCH->animals[animal] = (struct RanchAnimal){.daysToWork = DAYS_TO_WORK};
+    sUnsaved = TRUE;
+    Ranch_DidQuest(RANCH_QUEST_BREED);
+    return TRUE;
+}
+
+// From src/egg_hatch.c, for any egg that hatches in the party. One of the ranch's counts for Deng's lesson just the same
+void Ranch_HatchedOnWalk(u32 laidAt)
+{
+    if (laidAt == MAPSEC_PINESTAMP_TOWN)
+        Ranch_DidQuest(RANCH_QUEST_BREED);
+}
+
+// Returns RANCH_BUY_*
+u32 Ranch_BuyHatchery(void)
+{
+    if (Ranch_HasBuilding(RANCH_BUILDING_HATCHERY))
+        return RANCH_BUY_DONE;
+    if (!IsEnoughMoney(&gSaveBlock1Ptr->money, HATCHERY_PRICE))
+        return RANCH_BUY_NO_MONEY;
+    RemoveMoney(&gSaveBlock1Ptr->money, HATCHERY_PRICE);
+    RANCH->buildings |= 1 << RANCH_BUILDING_HATCHERY;
+    sUnsaved = TRUE;
+    return RANCH_BUY_DONE;
+}
+
+// ---------------------------------------------------------------- breeding orders
+
+// The kind of egg these two would have, SPECIES_NONE if they don't get on
+static u32 GetYoung(u32 animal, u32 mate)
+{
+    struct DayCare *daycare;
+    u32 species = SPECIES_NONE;
+
+    if (Ranch_GetEggChance(animal, mate) == 0 || (daycare = BorrowDayCare(animal, mate)) == NULL)
+        return SPECIES_NONE;
+    species = GetDaycareEggSpecies(daycare, GetRegionForSectionId(MAPSEC_PINESTAMP_TOWN));
+    Free(daycare);
+    return species;
+}
+
+// Somebody asks for a kind that two of the herd could have. If no two of them get on, nobody asks
+void Ranch_NewOrder(void)
+{
+    u32 i, j, stars, roll, first = Random() % RANCH_HERD_COUNT, second = Random() % RANCH_HERD_COUNT;
+
+    if (!((RANCH->questsDone >> RANCH_QUEST_BREED) & 1) || !Ranch_CanBreed())
+        return;
+    for (i = 0; i < RANCH_HERD_COUNT; i++)
+    {
+        for (j = 0; j < RANCH_HERD_COUNT; j++)
+        {
+            u32 animal = (first + i) % RANCH_HERD_COUNT, mate = (second + j) % RANCH_HERD_COUNT;
+            u32 species = animal < mate ? GetYoung(animal, mate) : SPECIES_NONE;
+
+            if (species == SPECIES_NONE || Ranch_GetWork(species) == RANCH_WORK_NONE)
+                continue;
+            roll = Random() % 100;
+            for (stars = 2; stars < RANCH_STARS_MAX && roll >= sOrders[stars].chance; stars++)
+                roll -= sOrders[stars].chance;
+            RANCH->order = (struct RanchOrder){.species = species, .stars = stars, .daysLeft = ORDER_DAYS};
+            sUnsaved = TRUE;
+            return;
+        }
+    }
+}
+
+u32 Ranch_GetOrderPays(void)
+{
+    return RANCH->order.species == SPECIES_NONE ? 0 : sOrders[min(RANCH->order.stars, RANCH_STARS_MAX)].pays;
+}
+
+// RANCH_ORDER_*. Only one that hatched from an egg will do, so nobody can send off something they caught by mistake
+u32 Ranch_CheckOrder(u32 animal)
+{
+    if (RANCH->order.species == SPECIES_NONE || !Ranch_IsHere(animal) || RANCH->animals[animal].dengs)
+        return RANCH_ORDER_NONE;
+    if (Ranch_IsEgg(animal))
+        return RANCH_ORDER_EGG;
+    if (GetSpeciesOf(animal) != RANCH->order.species)
+        return RANCH_ORDER_OTHER_KIND;
+    if (GetBoxMonData(Ranch_GetMon(animal), MON_DATA_MET_LEVEL) != 0)
+        return RANCH_ORDER_NOT_BRED;
+    if (Ranch_GetStars(animal) < RANCH->order.stars)
+        return RANCH_ORDER_STARS;
+    if (Ranch_GetPairOf(animal) != RANCH_NONE)
+        return RANCH_ORDER_PAIRED;
+    if (GetBoxMonData(Ranch_GetMon(animal), MON_DATA_HELD_ITEM) != ITEM_NONE)
+        return RANCH_ORDER_ITEM;
+    return RANCH->animals[animal].produce != 0 ? RANCH_ORDER_PRODUCE : RANCH_ORDER_FITS;
+}
+
+// It's gone for good. Whoever calls this has asked twice
+bool32 Ranch_SellToOrder(u32 animal)
+{
+    if (Ranch_CheckOrder(animal) != RANCH_ORDER_FITS)
+        return FALSE;
+    AddMoney(&gSaveBlock1Ptr->money, Ranch_GetOrderPays());
+    RANCH->order = (struct RanchOrder){0};
+    ClearPlace(animal);
+    return TRUE;
+}
+
 // ---------------------------------------------------------------- a day at a time
 
 static void Produce(u32 animal)
@@ -471,7 +839,9 @@ static void SettleDay(void)
     {
         struct RanchAnimal *state = &RANCH->animals[animal];
 
-        if (!Ranch_IsHere(animal))
+        if (Ranch_IsEgg(animal) && state->daysToWork != 0) // it eats nothing. At 0 it's ready, and waits for somebody to see it
+            state->daysToWork--;
+        if (!IsAnimal(animal))
             continue;
         if (helped++ < DENGS_ANIMALS && !state->fed && RANCH->feed != 0)
         {
@@ -481,7 +851,8 @@ static void SettleDay(void)
         if (state->fed)
         {
             AddFriendship(animal, FED_FRIENDSHIP);
-            Produce(animal);
+            if (!Ranch_IsYoung(animal))
+                Produce(animal);
         }
         else
         {
@@ -490,7 +861,13 @@ static void SettleDay(void)
         state->hungry = !state->fed;
         state->fed = FALSE;
         state->brushed = FALSE;
+        if (state->daysToWork != 0)
+            state->daysToWork--;
     }
+    for (animal = 0; animal < RANCH_PAIR_COUNT; animal++)
+        TryLayEgg(animal);
+    if (RANCH->order.species != SPECIES_NONE && --RANCH->order.daysLeft == 0)
+        RANCH->order.species = SPECIES_NONE;
 }
 
 // The loan comes out of the player's purse at each market. One that can't be paid is left for later, and that's all
@@ -517,8 +894,11 @@ void Ranch_NewDay(u32 days)
         return;
     for (i = min(days, DAYS_SETTLED); i != 0; i--)
         SettleDay();
+    if (RANCH->order.species == SPECIES_NONE && Random() % 100 < ORDER_CHANCE)
+        Ranch_NewOrder();
     PayLoan(days);
     RANCH->told &= ~(1 << RANCH_TOLD_SPARE_FEED);
+    DrawNest();
     sUnsaved = TRUE;
 }
 
@@ -690,15 +1070,10 @@ void Ranch_ChooseOutside(void)
         for (i = 0; i < RANCH_HERD_COUNT && outside < RANCH_OUTSIDE_COUNT; i++)
         {
             animal = order[i];
-            if (Ranch_IsHere(animal) && RANCH->animals[animal].dengs == (pass == 0) && CountPictures(outside, animal) <= RANCH_OUTSIDE_SPECIES)
+            if (IsAnimal(animal) && RANCH->animals[animal].dengs == (pass == 0) && CountPictures(outside, animal) <= RANCH_OUTSIDE_SPECIES)
                 RANCH->outside[outside++] = animal + 1;
         }
     }
-}
-
-static bool32 IsHere(void)
-{
-    return gMapHeader.mapLayoutId == LAYOUT_PINESTAMP_RANCH;
 }
 
 static void PlaceAnimals(void)
@@ -745,13 +1120,14 @@ void Ranch_ShowAnimals(void)
 }
 
 // After the herd's screen, where anybody may have come or gone, and before the map's loaded again. They're all chosen and put out
-// afresh: Ranch_ShowAnimals does the second part, once it is
+// afresh, and the nest shows what's in it: Ranch_ShowAnimals does the second part, once it is
 void Ranch_HerdChanged(void)
 {
     u32 i;
 
     if (!IsHere())
         return;
+    DrawNest();
     Ranch_ChooseOutside();
     PlaceAnimals();
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
@@ -775,8 +1151,10 @@ static u32 LookForNews(void)
 
     if (Ranch_CountReady(RANCH_WORK_EGGS) != 0)
         news |= 1 << RANCH_NEWS_FIRST_EGG;
-    if (Ranch_CountHerd() != 0 && RANCH->feed == 0)
+    if (Ranch_CountAnimals() != 0 && RANCH->feed == 0)
         news |= 1 << RANCH_NEWS_NO_FEED;
+    if (Ranch_GetEgg(0) != NO_ANIMAL || Ranch_GetEgg(1) != NO_ANIMAL)
+        news |= 1 << RANCH_NEWS_PAIR_EGG;
     if (Allotment_FindFullGood() != ALLOTMENT_GOOD_NONE)
         news |= 1 << RANCH_NEWS_STORE_FULL;
     return news;
@@ -786,7 +1164,7 @@ static u32 LookForNews(void)
 // happen again
 u32 Ranch_GetNews(void)
 {
-    static const u8 sOrder[] = {RANCH_NEWS_NO_FEED, RANCH_NEWS_FIRST_EGG, RANCH_NEWS_STORE_FULL};
+    static const u8 sOrder[] = {RANCH_NEWS_NO_FEED, RANCH_NEWS_PAIR_EGG, RANCH_NEWS_FIRST_EGG, RANCH_NEWS_STORE_FULL};
     u32 i, news = LookForNews();
 
     RANCH->told &= news | ~(1 << RANCH_NEWS_NO_FEED | 1 << RANCH_NEWS_STORE_FULL);
@@ -865,7 +1243,7 @@ static u32 ListReady(u8 *dest)
 void Ranch_GetPhoneReport(u8 *dest)
 {
     u8 *p;
-    u32 animal, hungry = 0, unbrushed = 0, last = 0, herd = Ranch_CountHerd(), full = Allotment_FindFullGood(), ready;
+    u32 animal, hungry = 0, unbrushed = 0, last = 0, herd = Ranch_CountAnimals(), full = Allotment_FindFullGood(), ready;
 
     if (!IsInPinestamp())
         Ranch_DidQuest(RANCH_QUEST_PHONE);
@@ -878,7 +1256,7 @@ void Ranch_GetPhoneReport(u8 *dest)
     }
     for (animal = 0; animal < RANCH_HERD_COUNT; animal++)
     {
-        if (!Ranch_IsHere(animal))
+        if (!IsAnimal(animal))
             continue;
         hungry += RANCH->animals[animal].hungry;
         if (!RANCH->animals[animal].brushed)
@@ -914,6 +1292,10 @@ void Ranch_GetPhoneReport(u8 *dest)
         else
             p = StringCopy(p, COMPOUND_STRING("\pThere's nothing to collect just now."));
     }
+    if (Ranch_GetNest(0) == RANCH_NEST_READY || Ranch_GetNest(1) == RANCH_NEST_READY)
+        p = StringCopy(p, COMPOUND_STRING("\pAnd there's an egg that's ready to hatch! It's waiting for you."));
+    else if (Ranch_GetNest(0) == RANCH_NEST_EGG || Ranch_GetNest(1) == RANCH_NEST_EGG)
+        p = StringCopy(p, COMPOUND_STRING("\pThere's an egg in the straw, too. It should hatch tomorrow."));
     if (unbrushed == 1)
     {
         Ranch_GetName(last, gStringVar1);
@@ -959,16 +1341,33 @@ const u8 *Ranch_GetInteractedScript(s32 x, s32 y)
     return PinestampRanch_EventScript_Place;
 }
 
-static void CopyLayout(u32 id)
+static void CopyPart(u32 id, s32 x0, s32 y0, s32 x1, s32 y1)
 {
     const struct MapLayout *layout = GetMapLayout(id);
     s32 x, y;
 
-    for (y = 0; y < layout->height; y++)
+    for (y = y0; y <= y1; y++)
     {
-        for (x = 0; x < layout->width; x++)
+        for (x = x0; x <= x1; x++)
             MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, layout->map[x + y * layout->width]);
     }
+}
+
+static void CopyLayout(u32 id)
+{
+    const struct MapLayout *layout = GetMapLayout(id);
+
+    CopyPart(id, 0, 0, layout->width - 1, layout->height - 1);
+}
+
+// As many eggs as there are. It isn't on the screen until the map's drawn again
+static void DrawNest(void)
+{
+    static const u16 sNests[] = {NEST_EMPTY, NEST_ONE_EGG, NEST_TWO_EGGS};
+    u32 eggs = (Ranch_GetEgg(0) != NO_ANIMAL) + (Ranch_GetEgg(1) != NO_ANIMAL);
+
+    if (IsHere() && Ranch_HasBuilding(RANCH_BUILDING_HATCHERY))
+        MapGridSetMetatileIdAt(NEST_X + MAP_OFFSET, NEST_Y + MAP_OFFSET, sNests[eggs] | MAPGRID_IMPASSABLE);
 }
 
 // The ranch's last columns, as the farm sees them
@@ -990,6 +1389,9 @@ void Ranch_DrawEastEdge(void)
 void Ranch_DrawRanch(void)
 {
     CopyLayout(Ranch_HasBuilding(RANCH_BUILDING_PADDOCK) ? LAYOUT_PINESTAMP_RANCH_PADDOCK : LAYOUT_PINESTAMP_RANCH);
+    if (Ranch_HasBuilding(RANCH_BUILDING_HATCHERY))
+        CopyPart(LAYOUT_PINESTAMP_RANCH_HATCHERY, HATCHERY_X0, HATCHERY_Y0, HATCHERY_X1, HATCHERY_Y1);
+    DrawNest();
     Allotment_DrawWestEdge(gMapHeader.mapLayout->width);
 }
 
@@ -1022,7 +1424,7 @@ void Ranch_OpenRoad(void)
 void Ranch_GetState(void)
 {
     gSpecialVar_Result = Ranch_HasBuilding(RANCH_BUILDING_PADDOCK);
-    gSpecialVar_0x8005 = Ranch_CountHerd();
+    gSpecialVar_0x8005 = Ranch_CountAnimals();
 }
 
 // VAR_RESULT = RANCH_QUEST_NOT_SET, _TO_DO, _DONE or RANCH_QUESTS_OVER, VAR_0x8004 = which one
@@ -1046,15 +1448,11 @@ void Ranch_CheckPair(void)
     gSpecialVar_Result = RANCH->quest == RANCH_QUEST_CARE && CountDengs() == 0 && !((RANCH->questsDone >> RANCH_QUEST_CARE) & 1);
 }
 
-// Behind a black screen, once Ranch_CheckPair says there's room. VAR_RESULT = whether they came
-void Ranch_BringPairHere(void)
+// With the map up, but behind a black screen
+static void PutOutAgain(void)
 {
     u32 i;
 
-    gSpecialVar_Result = Ranch_BringPair();
-    if (!gSpecialVar_Result)
-        return;
-    Ranch_AddFeed(SPARE_FEED); // so they can be fed, whatever the player has
     for (i = 0; i < RANCH_OUTSIDE_COUNT; i++)
         RemoveObjectEventByLocalIdAndMap(LOCALID_RANCH_ANIMAL_1 + i, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
     Ranch_ChooseOutside();
@@ -1064,6 +1462,16 @@ void Ranch_BringPairHere(void)
         if (RANCH->outside[i] != 0)
             TrySpawnObjectEvent(LOCALID_RANCH_ANIMAL_1 + i, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
     }
+}
+
+// Behind a black screen, once Ranch_CheckPair says there's room. VAR_RESULT = whether they came
+void Ranch_BringPairHere(void)
+{
+    gSpecialVar_Result = Ranch_BringPair();
+    if (!gSpecialVar_Result)
+        return;
+    Ranch_AddFeed(SPARE_FEED); // so they can be fed, whatever the player has
+    PutOutAgain();
 }
 
 // VAR_0x8004 = whether it's on the loan. VAR_RESULT = RANCH_BUY_*. Behind a black screen
@@ -1094,7 +1502,7 @@ void Ranch_PayLoanHere(void)
 // VAR_RESULT and STR_VAR_1 = how much went in
 void Ranch_GiveWeeksFeed(void)
 {
-    u32 count = max(Ranch_CountHerd() * WEEKDAY_COUNT, WEEKS_FEED);
+    u32 count = max(Ranch_CountAnimals() * WEEKDAY_COUNT, WEEKS_FEED);
 
     gSpecialVar_Result = count - Ranch_AddFeed(count);
     ConvertIntToDecimalStringN(gStringVar1, gSpecialVar_Result, STR_CONV_MODE_LEFT_ALIGN, 2);
@@ -1130,7 +1538,7 @@ void Ranch_GetTip(void)
     DoTimeBasedEvents();
     for (animal = 0; animal < RANCH_HERD_COUNT; animal++)
     {
-        if (!Ranch_IsHere(animal))
+        if (!IsAnimal(animal))
             continue;
         if (RANCH->animals[animal].hungry)
             hungry = animal;
@@ -1139,7 +1547,7 @@ void Ranch_GetTip(void)
         if (!RANCH->animals[animal].brushed)
             unbrushed = animal;
     }
-    if (Ranch_CountHerd() == 0)
+    if (Ranch_CountAnimals() == 0)
         gSpecialVar_Result = RANCH_TIP_NOBODY;
     else if (RANCH->feed == 0)
         gSpecialVar_Result = RANCH_TIP_NO_FEED;
@@ -1147,8 +1555,12 @@ void Ranch_GetTip(void)
         gSpecialVar_Result = RANCH_TIP_HUNGRY, Ranch_GetName(hungry, gStringVar1);
     else if (full != NO_ANIMAL)
         gSpecialVar_Result = RANCH_TIP_FULL, Ranch_GetName(full, gStringVar1);
-    else if (RANCH->feed < Ranch_CountHerd() * 2)
+    else if (Ranch_GetNest(0) == RANCH_NEST_READY || Ranch_GetNest(1) == RANCH_NEST_READY)
+        gSpecialVar_Result = RANCH_TIP_EGG_READY;
+    else if (RANCH->feed < Ranch_CountAnimals() * 2)
         gSpecialVar_Result = RANCH_TIP_LOW_FEED;
+    else if (Ranch_GetNest(0) == RANCH_NEST_EGG || Ranch_GetNest(1) == RANCH_NEST_EGG)
+        gSpecialVar_Result = RANCH_TIP_EGG;
     else if (ListReady(gStringVar1) != 0)
         gSpecialVar_Result = RANCH_TIP_READY;
     else if (unbrushed != NO_ANIMAL)
@@ -1319,12 +1731,118 @@ void Ranch_BuyFeedHere(void)
 void Ranch_CheckSpareFeed(void)
 {
     gSpecialVar_Result = FALSE;
-    if (Ranch_CountHerd() == 0 || RANCH->feed != 0 || gSaveBlock3Ptr->allotment.goods[ALLOTMENT_GOOD_FEED] != 0
+    if (Ranch_CountAnimals() == 0 || RANCH->feed != 0 || gSaveBlock3Ptr->allotment.goods[ALLOTMENT_GOOD_FEED] != 0
      || IsEnoughMoney(&gSaveBlock1Ptr->money, SPARE_FEED * FEED_PRICE) || (RANCH->told >> RANCH_TOLD_SPARE_FEED) & 1)
         return;
     RANCH->told |= 1 << RANCH_TOLD_SPARE_FEED;
     Ranch_AddFeed(SPARE_FEED);
     gSpecialVar_Result = TRUE;
+}
+
+// ---------------------------------------------------------------- scripts: pairs, eggs and orders
+
+// VAR_RESULT = whether Deng has still to explain the sixth lesson. A save from before there was one is already up to it
+void Ranch_CheckBreedLesson(void)
+{
+    gSpecialVar_Result = RANCH->quest == RANCH_QUEST_BREED && Ranch_GetQuestState() == RANCH_QUEST_TO_DO
+                      && !QuestMenu_GetSetQuestState(QUEST_RANCH_BREED, FLAG_GET_ACTIVE);
+}
+
+// VAR_RESULT = whether Deng could build one
+void Ranch_CheckHatchery(void)
+{
+    gSpecialVar_Result = Ranch_CanBreed() && !Ranch_HasBuilding(RANCH_BUILDING_HATCHERY);
+}
+
+// VAR_RESULT = RANCH_BUY_*. Behind a black screen
+void Ranch_BuyHatcheryHere(void)
+{
+    gSpecialVar_Result = Ranch_BuyHatchery();
+    if (gSpecialVar_Result == RANCH_BUY_DONE)
+    {
+        Ranch_DrawRanch();
+        DrawWholeMapView();
+    }
+}
+
+// The egg that wants seeing to first. VAR_RESULT = RANCH_NEST_READY, _EGG, or _EMPTY if there aren't any. VAR_0x8004 = the egg
+void Ranch_GetEggHere(void)
+{
+    u32 nest;
+
+    DoTimeBasedEvents();
+    gSpecialVar_Result = RANCH_NEST_EMPTY;
+    for (nest = 0; nest < RANCH_PAIR_COUNT; nest++)
+    {
+        u32 state = Ranch_GetNest(nest);
+
+        if (state > RANCH_NEST_PAIR && state > gSpecialVar_Result)
+            gSpecialVar_Result = state, gSpecialVar_0x8004 = Ranch_GetEgg(nest);
+    }
+}
+
+// VAR_0x8004 = the egg. VAR_RESULT = RANCH_CAN_GO, and it's in the party, or why not
+void Ranch_TakeEggHere(void)
+{
+    gSpecialVar_Result = Ranch_CheckTake(gSpecialVar_0x8004);
+    if (gSpecialVar_Result != RANCH_CAN_GO)
+        return;
+    Ranch_TakeMon(gSpecialVar_0x8004);
+    DrawNest();
+    CurrentMapDrawMetatileAt(NEST_X + MAP_OFFSET, NEST_Y + MAP_OFFSET);
+}
+
+// VAR_0x8004 = one of the herd. STR_VAR_1 = its name, VAR_RESULT = whether it's shiny
+void Ranch_GetNameHere(void)
+{
+    Ranch_GetName(gSpecialVar_0x8004, gStringVar1);
+    gSpecialVar_Result = GetBoxMonData(Ranch_GetMon(gSpecialVar_0x8004), MON_DATA_IS_SHINY);
+}
+
+// Whose order it is follows from the order, so it needn't be saved
+static const u8 *GetBuyer(void)
+{
+    static const u8 *const sBuyers[] =
+    {
+        COMPOUND_STRING("a family in Juran City"), COMPOUND_STRING("a breeder in Timah City"), COMPOUND_STRING("a farmer in Changu City"),
+        COMPOUND_STRING("a school in Corral City"), COMPOUND_STRING("a couple in Moongrove City"), COMPOUND_STRING("a sailor in Telok Town"),
+    };
+
+    return sBuyers[(RANCH->order.species * 7 + RANCH->order.stars * 5) % ARRAY_COUNT(sBuyers)];
+}
+
+// VAR_RESULT = whether there's a breeding order, VAR_0x8006 = the species. gStringVar4 = what it says, STR_VAR_1 = the species, STR_VAR_2 =
+// what it pays, STR_VAR_3 = who it's for
+void Ranch_GetOrderHere(void)
+{
+    static const u8 *const sStars[] = {gText_EmptyString2, gText_EmptyString2, COMPOUND_STRING("two"), COMPOUND_STRING("three"), COMPOUND_STRING("four"), COMPOUND_STRING("five")};
+    u8 *p;
+
+    DoTimeBasedEvents();
+    gSpecialVar_Result = RANCH->order.species != SPECIES_NONE;
+    if (!gSpecialVar_Result)
+        return;
+    gSpecialVar_0x8006 = RANCH->order.species;
+    StringCopy(gStringVar1, sStars[min(RANCH->order.stars, RANCH_STARS_MAX)]);
+    StringCopy(gStringVar2, GetSpeciesName(RANCH->order.species));
+    StringCopy(gStringVar3, GetBuyer());
+    p = StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("“Wanted: a {STR_VAR_1}-star {STR_VAR_2}, for {STR_VAR_3}. "));
+    ConvertIntToDecimalStringN(gStringVar2, Ranch_GetOrderPays(), STR_CONV_MODE_LEFT_ALIGN, 5);
+    ConvertIntToDecimalStringN(gStringVar1, RANCH->order.daysLeft, STR_CONV_MODE_LEFT_ALIGN, 2);
+    StringExpandPlaceholders(p, RANCH->order.daysLeft == 1
+                              ? COMPOUND_STRING("Pays ¥{STR_VAR_2}.”\p“Hatched from an egg, please. Today only! Ask for Deng, at the ranch.”")
+                              : COMPOUND_STRING("Pays ¥{STR_VAR_2}.”\p“Hatched from an egg, please. Days left: {STR_VAR_1}. Ask for Deng, at the ranch.”"));
+    BreakStringAutomatic(gStringVar4, PHONE_TEXT_WIDTH, 2, FONT_NORMAL, SHOW_SCROLL_PROMPT);
+    StringCopy(gStringVar1, GetSpeciesName(RANCH->order.species));
+}
+
+// VAR_0x8004 = who's going. Behind a black screen, and once the player's been asked twice. VAR_RESULT = whether it went, STR_VAR_2 =
+// what they paid
+void Ranch_SellToOrderHere(void)
+{
+    ConvertIntToDecimalStringN(gStringVar2, Ranch_GetOrderPays(), STR_CONV_MODE_LEFT_ALIGN, 5);
+    gSpecialVar_Result = Ranch_SellToOrder(gSpecialVar_0x8004);
+    PutOutAgain();
 }
 
 // ---------------------------------------------------------------- debug
@@ -1365,6 +1883,44 @@ void Ranch_DebugFill(void)
     RANCH->feed = FEED_LIMIT;
     Free(mon);
     Ranch_HerdChanged();
+}
+
+// Up to the sixth lesson, with a hatchery and two pairs, and an egg from each. The herd's sent away first
+void Ranch_DebugBreed(void)
+{
+    static const u16 sParents[] = {SPECIES_WOOLOO, SPECIES_WOOLOO, SPECIES_PONYTA, SPECIES_DITTO};
+    struct Pokemon *mon = Alloc(sizeof(*mon));
+    u32 i;
+
+    Ranch_DebugOpen();
+    Ranch_ClearHerd();
+    memset(RANCH->animals, 0, sizeof(RANCH->animals));
+    memset(RANCH->pairs, 0, sizeof(RANCH->pairs));
+    memset(RANCH->eggs, 0, sizeof(RANCH->eggs));
+    RANCH->buildings |= 1 << RANCH_BUILDING_PADDOCK | 1 << RANCH_BUILDING_HATCHERY;
+    RANCH->quest = max(RANCH->quest, RANCH_QUEST_BREED);
+    RANCH->feed = FEED_LIMIT;
+    for (i = 0; i < ARRAY_COUNT(sParents); i++)
+    {
+        CreateMonWithIVs(mon, sParents[i], 15 + i, GetMonPersonality(sParents[i], i % 2 ? MON_FEMALE : MON_MALE, NATURE_RANDOM, RANDOM_UNOWN_LETTER), OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+        GiveMonInitialMoveset(mon);
+        *Ranch_GetMon(i) = mon->box;
+    }
+    Free(mon);
+    for (i = 0; i < RANCH_PAIR_COUNT; i++)
+    {
+        Ranch_SetPair(i, i * 2, i * 2 + 1);
+        Ranch_LayEgg(i);
+    }
+    Ranch_HerdChanged();
+}
+
+// Whoever's wanted is somebody this herd could have
+void Ranch_DebugOrder(void)
+{
+    Ranch_DidQuest(RANCH_QUEST_BREED);
+    RANCH->quest = max(RANCH->quest, RANCH_QUEST_BREED);
+    Ranch_NewOrder();
 }
 
 void Ranch_DebugNextDay(void)
