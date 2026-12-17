@@ -97,8 +97,8 @@ if __name__ == "__main__":
             if os.path.isdir(os.path.join(OLD, n)):
                 screen(os.path.join(OLD, n)).save(os.path.join(OLD, n, "preview.png"))
         sys.exit()
-    new = os.path.join(HERE, "mockups", "new")
     jobs = [(k, os.path.join(HERE, "mockups", v, k + ".png")) for k, v in PICKS.items()]
-    jobs += [(f[:-4], os.path.join(new, f)) for f in sorted(os.listdir(new)) if f.endswith(".png") and not f.startswith("sheet")]
+    for new in (os.path.join(HERE, "mockups", v) for v in ("new", "sevii", "sevii_old")):
+        jobs += [(f[:-4], os.path.join(new, f)) for f in sorted(os.listdir(new)) if f.endswith(".png") and not f.startswith(("sheet", "v1_"))]
     for k, f in jobs:
         convert(k, f)

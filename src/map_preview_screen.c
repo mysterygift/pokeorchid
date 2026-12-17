@@ -128,6 +128,24 @@ static const u8 sPokemonLeagueMapPreviewTilemap[] = INCBIN_U8("graphics/map_prev
 static const u8 sAllotmentsMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/allotments/tiles.png", ".gbapal");
 static const u8 sAllotmentsMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/allotments/tiles.png", ".4bpp.smol");
 static const u8 sAllotmentsMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/allotments/tilemap.bin.smolTM");
+static const u8 sMtEmberMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/mt_ember/tiles.png", ".gbapal");
+static const u8 sMtEmberMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/mt_ember/tiles.png", ".4bpp.smol");
+static const u8 sMtEmberMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/mt_ember/tilemap.bin.smolTM");
+static const u8 sBerryForestMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/berry_forest/tiles.png", ".gbapal");
+static const u8 sBerryForestMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/berry_forest/tiles.png", ".4bpp.smol");
+static const u8 sBerryForestMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/berry_forest/tilemap.bin.smolTM");
+static const u8 sIcefallCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/icefall_cave/tiles.png", ".gbapal");
+static const u8 sIcefallCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/icefall_cave/tiles.png", ".4bpp.smol");
+static const u8 sIcefallCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/icefall_cave/tilemap.bin.smolTM");
+static const u8 sDottedHoleMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/dotted_hole/tiles.png", ".gbapal");
+static const u8 sDottedHoleMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/dotted_hole/tiles.png", ".4bpp.smol");
+static const u8 sDottedHoleMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/dotted_hole/tilemap.bin.smolTM");
+static const u8 sTanobyChambersMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/tanoby_chambers/tiles.png", ".gbapal");
+static const u8 sTanobyChambersMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/tanoby_chambers/tiles.png", ".4bpp.smol");
+static const u8 sTanobyChambersMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/tanoby_chambers/tilemap.bin.smolTM");
+static const u8 sRocketWarehouseMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/rocket_warehouse/tiles.png", ".gbapal");
+static const u8 sRocketWarehouseMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/rocket_warehouse/tiles.png", ".4bpp.smol");
+static const u8 sRocketWarehouseMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/rocket_warehouse/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
@@ -378,6 +396,50 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilemapptr = sAllotmentsMapPreviewTilemap,
         .palptr = sAllotmentsMapPreviewPalette
     },
+    [MPS_MT_EMBER] = {
+        .mapsec = MAPSEC_MT_EMBER,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sMtEmberMapPreviewTiles,
+        .tilemapptr = sMtEmberMapPreviewTilemap,
+        .palptr = sMtEmberMapPreviewPalette
+    },
+    [MPS_BERRY_FOREST] = {
+        .mapsec = MAPSEC_BERRY_FOREST,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sBerryForestMapPreviewTiles,
+        .tilemapptr = sBerryForestMapPreviewTilemap,
+        .palptr = sBerryForestMapPreviewPalette
+    },
+    [MPS_ICEFALL_CAVE] = {
+        .mapsec = MAPSEC_ICEFALL_CAVE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sIcefallCaveMapPreviewTiles,
+        .tilemapptr = sIcefallCaveMapPreviewTilemap,
+        .palptr = sIcefallCaveMapPreviewPalette
+    },
+    [MPS_DOTTED_HOLE] = {
+        .mapsec = MAPSEC_DOTTED_HOLE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sDottedHoleMapPreviewTiles,
+        .tilemapptr = sDottedHoleMapPreviewTilemap,
+        .palptr = sDottedHoleMapPreviewPalette
+    },
+    [MPS_TANOBY_CHAMBERS] = {
+        .mapsec = MAPSEC_TANOBY_CHAMBERS,
+        .byMap = TRUE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sTanobyChambersMapPreviewTiles,
+        .tilemapptr = sTanobyChambersMapPreviewTilemap,
+        .palptr = sTanobyChambersMapPreviewPalette
+    },
+    [MPS_ROCKET_WAREHOUSE] = {
+        .mapsec = MAPSEC_ROCKET_WAREHOUSE,
+        .byMap = TRUE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRocketWarehouseMapPreviewTiles,
+        .tilemapptr = sRocketWarehouseMapPreviewTilemap,
+        .palptr = sRocketWarehouseMapPreviewPalette
+    },
 };
 
 static const struct WindowTemplate sMapNameWindow = {
@@ -428,6 +490,16 @@ static u32 GetMapPreviewId(u32 mapGroup, u32 mapNum)
         return MPS_COLD_STORAGE;
     case MAP_PINESTAMP_ALLOTMENTS:
         return MPS_ALLOTMENTS;
+    case MAP_FIVE_ISLAND_ROCKET_WAREHOUSE: // indoors, but a place of its own
+        return MPS_ROCKET_WAREHOUSE;
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER: // one picture for the seven, each with its own name on it
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER:
+        return MPS_TANOBY_CHAMBERS;
     case MAP_FRIGO_CAVE_EXTERIOR: // its preview waits for the cave
         return MPS_COUNT;
     }
