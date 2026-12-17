@@ -47,46 +47,62 @@ SenokoCity_EventScript_Npc3::
 
 SenokoCity_EventScript_Npc4::
 # 32 "data/maps/SenokoCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq SenokoCity_EventScript_Npc4_1
+# 34 "data/maps/SenokoCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
+	goto_if_ge SenokoCity_EventScript_Npc4_2
+# 37 "data/maps/SenokoCity/scripts.pory"
+	msgbox SenokoCity_EventScript_Npc4_Text_2, MSGBOX_NPC
+	return
+
+SenokoCity_EventScript_Npc4_1:
+# 33 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_Npc4_Text_0, MSGBOX_NPC
+	return
+
+SenokoCity_EventScript_Npc4_2:
+# 35 "data/maps/SenokoCity/scripts.pory"
+	msgbox SenokoCity_EventScript_Npc4_Text_1, MSGBOX_NPC
 	return
 
 
 SenokoCity_EventScript_Npc5::
-# 36 "data/maps/SenokoCity/scripts.pory"
+# 42 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_Npc5_Text_0, MSGBOX_NPC
 	return
 
 
 SenokoCity_EventScript_CaptainHassan::
-# 41 "data/maps/SenokoCity/scripts.pory"
+# 47 "data/maps/SenokoCity/scripts.pory"
 	lock
-# 42 "data/maps/SenokoCity/scripts.pory"
+# 48 "data/maps/SenokoCity/scripts.pory"
 	faceplayer
-# 43 "data/maps/SenokoCity/scripts.pory"
+# 49 "data/maps/SenokoCity/scripts.pory"
 	goto_if_unset FLAG_RECEIVED_HM_SURF, SenokoCity_EventScript_CaptainHassan_2
 SenokoCity_EventScript_CaptainHassan_1:
-# 53 "data/maps/SenokoCity/scripts.pory"
+# 59 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_CaptainHassan_Text_2
-# 54 "data/maps/SenokoCity/scripts.pory"
+# 60 "data/maps/SenokoCity/scripts.pory"
 	release
 	return
 
 SenokoCity_EventScript_CaptainHassan_2:
-# 44 "data/maps/SenokoCity/scripts.pory"
+# 50 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_CaptainHassan_Text_0
-# 45 "data/maps/SenokoCity/scripts.pory"
+# 51 "data/maps/SenokoCity/scripts.pory"
 	giveitem ITEM_HM_SURF
-# 46 "data/maps/SenokoCity/scripts.pory"
+# 52 "data/maps/SenokoCity/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq SenokoCity_EventScript_CaptainHassan_5
-# 51 "data/maps/SenokoCity/scripts.pory"
+# 57 "data/maps/SenokoCity/scripts.pory"
 	setflag FLAG_RECEIVED_HM_SURF
 	goto SenokoCity_EventScript_CaptainHassan_1
 
 SenokoCity_EventScript_CaptainHassan_5:
-# 47 "data/maps/SenokoCity/scripts.pory"
+# 53 "data/maps/SenokoCity/scripts.pory"
 	msgbox SenokoCity_EventScript_CaptainHassan_Text_1
-# 48 "data/maps/SenokoCity/scripts.pory"
+# 54 "data/maps/SenokoCity/scripts.pory"
 	release
 	end
 
@@ -125,18 +141,28 @@ SenokoCity_EventScript_Npc3_Text_0:
 	.string "help out. True story!$"
 
 SenokoCity_EventScript_Npc4_Text_0:
-# 32 "data/maps/SenokoCity/scripts.pory"
+# 33 "data/maps/SenokoCity/scripts.pory"
+	.string "We've got forty-one turbines, and one's\n"
+	.string "just for the pumps at Kantu.$"
+
+SenokoCity_EventScript_Npc4_Text_1:
+# 35 "data/maps/SenokoCity/scripts.pory"
+	.string "We've all the power you like, and there's\n"
+	.string "not a drop to pump with it.$"
+
+SenokoCity_EventScript_Npc4_Text_2:
+# 37 "data/maps/SenokoCity/scripts.pory"
 	.string "I counted forty turbines on the hill!\n"
 	.string "Then I lost count.$"
 
 SenokoCity_EventScript_Npc5_Text_0:
-# 36 "data/maps/SenokoCity/scripts.pory"
+# 42 "data/maps/SenokoCity/scripts.pory"
 	.string "Senoko was a sleepy place before the\n"
 	.string "turbines. Now it powers the whole\l"
 	.string "region.$"
 
 SenokoCity_EventScript_CaptainHassan_Text_0:
-# 44 "data/maps/SenokoCity/scripts.pory"
+# 50 "data/maps/SenokoCity/scripts.pory"
 	.string "Captain Hassan: I ran the ferry from\n"
 	.string "here to Corral City for twenty years.\l"
 	.string "Then the trains came.\p"
@@ -144,12 +170,12 @@ SenokoCity_EventScript_CaptainHassan_Text_0:
 	.string "and let your Pokémon be the ferry.$"
 
 SenokoCity_EventScript_CaptainHassan_Text_1:
-# 47 "data/maps/SenokoCity/scripts.pory"
+# 53 "data/maps/SenokoCity/scripts.pory"
 	.string "Captain Hassan: No room in your Bag?\n"
 	.string "Sort it out, then come back.$"
 
 SenokoCity_EventScript_CaptainHassan_Text_2:
-# 53 "data/maps/SenokoCity/scripts.pory"
+# 59 "data/maps/SenokoCity/scripts.pory"
 	.string "Captain Hassan: Your Pokémon won't\n"
 	.string "Surf for you until you have five Badges.\l"
 	.string "Mo's makes the fifth.$"

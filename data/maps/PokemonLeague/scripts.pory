@@ -152,7 +152,13 @@ script VictoryVillage_EventScript_ScoutUnova {
 // Tourists and Poké Fans
 
 script VictoryVillage_EventScript_TouristGarden {
-    msgbox(format("The sages rake this garden every morning, and the whole summit as well. I've been watching the stones for so long that my tour left without me."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The sages have gone back to only raking. They seem relieved."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("The jars by the palace have been full all along. The sages share."), MSGBOX_NPC)
+    } else {
+        msgbox(format("The sages rake this garden every morning, and the whole summit as well. I've been watching the stones for so long that my tour left without me."), MSGBOX_NPC)
+    }
 }
 
 script VictoryVillage_EventScript_TouristLost {
@@ -160,7 +166,13 @@ script VictoryVillage_EventScript_TouristLost {
 }
 
 script VictoryVillage_EventScript_TouristInn {
-    msgbox(format("I'm staying at the inn. You can hear the Trainers practising their victory speeches through the walls."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("I'm staying at the inn. You can hear the Trainers practising their victory speeches through the walls."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("The inn gives you a bucket for your bath, and asks for it back afterwards."), MSGBOX_NPC)
+    } else {
+        msgbox(format("A bath at the inn is one bucket. You have to choose which half to wash."), MSGBOX_NPC)
+    }
 }
 
 script VictoryVillage_EventScript_Cameraman {

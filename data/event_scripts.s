@@ -33,6 +33,7 @@
 #include "constants/daycare.h"
 #include "constants/decorations.h"
 #include "constants/desalination_plant.h"
+#include "constants/water_plant.h"
 #include "constants/difficulty.h"
 #include "constants/easy_chat.h"
 #include "constants/event_objects.h"
