@@ -9,6 +9,7 @@ TosaPort_MapScripts::
 TosaPort_OnTransition:
 	setflag FLAG_VISITED_TOSA_PORT
 	setflag FLAG_SYS_ROTOM_PHONE_GET
+	call PakStory_EventScript_PlaceOwner
 	end
 
 @ After object events exist; RunScriptImmediately — use only instant cmds (turnobject is OK).

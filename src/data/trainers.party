@@ -14416,73 +14416,137 @@ Numel
 Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_SOPHIE ===
-Name: Sophie
-Class: Picnicker
-Pic: Picnicker
-Gender: Female
-Music: Girl
-Double Battle: No
-AI: Check Bad Move
-
-Marill
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Lombre
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_COBY ===
-Name: Coby
-Class: Bird Keeper
-Pic: Bird Keeper
-Gender: Male
-Music: Cool
-Double Battle: No
-AI: Check Bad Move
-
-Skarmory
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Swellow
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_LAWRENCE ===
-Name: Lawrence
-Class: Camper
-Pic: Camper
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Baltoy
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Sandshrew
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_WYATT ===
-Name: Wyatt
-Class: Pokemaniac
-Pic: Pokemaniac
+=== TRAINER_PAK_STORY_DESMOND ===
+Name: Desmond
+Class: Collector
+Pic: Collector
 Gender: Male
 Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Aron
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Aerodactyl
+Level: 57
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Rock Slide
+- Crunch
+- Thunder Fang
+- Wing Attack
 
-Aron
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lapras
+Level: 57
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Sing
+
+SPECIES_PERSIAN_DELTA @ Sitrus Berry
+Level: 59
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Iron Head
+- Foul Play
+- Fake Out
+- Swift
+
+=== TRAINER_PAK_STORY_PRISCILLA ===
+Name: Priscilla
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Rich
+Double Battle: No
+AI: Basic Trainer
+
+Delcatty
+Level: 57
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Play Rough
+- Sing
+- Body Slam
+- Charm
+
+Roserade
+Level: 58
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Petal Blizzard
+- Sludge Bomb
+- Shadow Ball
+- Synthesis
+
+SPECIES_EEVEE_DELTA @ Eviolite
+Level: 58
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Iron Head
+- Quick Attack
+- Bite
+- Baby-Doll Eyes
+
+=== TRAINER_PAK_STORY_LIM ===
+Name: Lim
+Class: Gentleman
+Pic: Gentleman
+Gender: Male
+Music: Rich
+Double Battle: No
+AI: Basic Trainer
+
+Bronzong
+Level: 57
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Gyro Ball
+- Extrasensory
+- Hypnosis
+- Safeguard
+
+Porygon2 @ Eviolite
+Level: 58
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Tri Attack
+- Recover
+- Shadow Ball
+- Ice Beam
+
+SPECIES_DRAGONAIR_DELTA
+Level: 59
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Thunderbolt
+- Aqua Tail
+- Thunder Wave
+- Slam
+
+=== TRAINER_PAK_STORY_SOREN ===
+Name: Soren
+Class: Holon Researcher
+Pic: Holon Researcher
+Gender: Male
+Music: Holon
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_FLYGON_DELTA
+Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Dragon Claw
+- Crunch
+- Rock Slide
+
+SPECIES_GOLDUCK_DELTA
+Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Psychic
+- Ice Beam
+- Calm Mind
+
+SPECIES_METAGROSS_DELTA @ Sitrus Berry
+Level: 63
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Hammer Arm
 
 === TRAINER_ANGELINA ===
 Name: Angelina

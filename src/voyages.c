@@ -152,6 +152,17 @@ void Voyage_CheckCode(void)
     }
 }
 
+// VAR_0x8006 = destination. gStringVar1 = its password, for whoever gives it away
+void Voyage_BufferCode(void)
+{
+    u32 dest = gSpecialVar_0x8006;
+
+    if (dest < VOYAGE_DEST_COUNT && sVoyageDestinations[dest].code != NULL)
+        StringCopy(gStringVar1, sVoyageDestinations[dest].code);
+    else
+        gStringVar1[0] = EOS;
+}
+
 static void PushMenuItem(const u8 *name, u32 id)
 {
     struct ListMenuItem item;

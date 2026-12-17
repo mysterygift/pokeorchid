@@ -334,6 +334,30 @@ Debug_EventScript_RanchOrder::
 	end
 
 @ Rice cut, met, then forgotten. Leave the map and come back
+@ Through PAK_STORY_*, then none of it. At the third step the receipts are in the Bag; before it, they aren't
+Debug_EventScript_PakNextStep::
+	addvar VAR_PAK_STORY, 1
+	goto_if_le VAR_PAK_STORY, PAK_STORY_HOLON, Debug_EventScript_PakReceipts
+	setvar VAR_PAK_STORY, PAK_STORY_NONE
+	clearflag FLAG_PAK_STORY_RECEIVED_KRABBY
+	cleartrainerflag TRAINER_PAK_STORY_DESMOND
+	cleartrainerflag TRAINER_PAK_STORY_PRISCILLA
+	cleartrainerflag TRAINER_PAK_STORY_LIM
+	cleartrainerflag TRAINER_PAK_STORY_SOREN
+Debug_EventScript_PakReceipts:
+	goto_if_lt VAR_PAK_STORY, PAK_STORY_STAMP, Debug_EventScript_PakSay
+	settrainerflag TRAINER_PAK_STORY_DESMOND
+	settrainerflag TRAINER_PAK_STORY_PRISCILLA
+	settrainerflag TRAINER_PAK_STORY_LIM
+Debug_EventScript_PakSay:
+	buffernumberstring STR_VAR_1, VAR_PAK_STORY
+	msgbox Debug_Text_PakNextStep, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_PakNextStep:
+	.string "Pak's story is at step {STR_VAR_1}.$"
+
 Debug_EventScript_CarmineNextStep::
 	callnative Kitakami_DebugNextStep
 	buffernumberstring STR_VAR_1, VAR_RESULT

@@ -729,10 +729,10 @@
 #define TRAINER_CELINA                      705  // FREE
 #define TRAINER_BIANCA                      706  // FREE
 #define TRAINER_HAYDEN                      707  // FREE
-#define TRAINER_SOPHIE                      708  // FREE
-#define TRAINER_COBY                        709  // FREE
-#define TRAINER_LAWRENCE                    710  // FREE
-#define TRAINER_WYATT                       711  // FREE
+#define TRAINER_PAK_STORY_DESMOND           708  // Orchid: Tycoon Pak, part one. Juran City (was TRAINER_SOPHIE)
+#define TRAINER_PAK_STORY_PRISCILLA         709  // Orchid: Tycoon Pak, part one. Tosa Port (was TRAINER_COBY)
+#define TRAINER_PAK_STORY_LIM               710  // Orchid: Tycoon Pak, part one. Changu City (was TRAINER_LAWRENCE)
+#define TRAINER_PAK_STORY_SOREN             711  // Orchid: Tycoon Pak, part one. Changu Airport, the cargo hall (was TRAINER_WYATT)
 #define TRAINER_ANGELINA                    712  // FREE
 #define TRAINER_KAI                         713  // FREE
 #define TRAINER_CHARLOTTE                   714  // FREE

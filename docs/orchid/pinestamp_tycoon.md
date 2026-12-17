@@ -295,6 +295,8 @@ What's already in the game to build on:
 - **All four passwords work now,** for a player who is Champion (`src/voyages.c`). Phase 13's full-screen window can be reused to give them out.
 - **`FLAG_TEAM_TORRENT_FINISHED`** can open the Tiksi side quest, once the scene on Mt. Drake sets it.
 
+**Pak's part one is built** (17 December 2026): the story with Captain Stern, up to the password for Holon. See `tycoon_pak.md`, which also says what it leaves for the last battle.
+
 Suggestions, not decided:
 
 - **Pak's side quest in two parts, like Choi's,** with Holon between them:

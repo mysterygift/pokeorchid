@@ -441,6 +441,7 @@ extern const u8 Debug_EventScript_CarmineNextStep[];
 extern const u8 Debug_EventScript_CarmineNextBatch[];
 extern const u8 Debug_EventScript_CarmineBringRoamer[];
 extern const u8 Debug_EventScript_CarminePecharunt[];
+extern const u8 Debug_EventScript_PakNextStep[];
 extern const u8 Debug_EventScript_GiveCut[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -845,7 +846,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Carmine: next step"),          DebugAction_ExecuteScript, Debug_EventScript_CarmineNextStep },
     { COMPOUND_STRING("Carmine: next batch"),         DebugAction_ExecuteScript, Debug_EventScript_CarmineNextBatch },
     { COMPOUND_STRING("Carmine: bring a roamer"),     DebugAction_ExecuteScript, Debug_EventScript_CarmineBringRoamer },
-    { COMPOUND_STRING("Carmine: Pecharunt back"),    DebugAction_ExecuteScript, Debug_EventScript_CarminePecharunt },
+    { COMPOUND_STRING("Carmine: Pecharunt back"),     DebugAction_ExecuteScript, Debug_EventScript_CarminePecharunt },
+    { COMPOUND_STRING("Pak: next step"),              DebugAction_ExecuteScript, Debug_EventScript_PakNextStep },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };

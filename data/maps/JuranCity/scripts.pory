@@ -6,7 +6,16 @@ mapscripts JuranCity_MapScripts {
         if (var(VAR_0x8006) == FALSE) {
             setflag(FLAG_TEMP_1)
         }
+        // Captain Stern phones about a steel Persian (data/scripts/tycoon_pak.pory)
+        call(PakStory_EventScript_PlaceOwner)
+        call(PakStory_EventScript_CheckReady)
+        if (var(VAR_RESULT) == TRUE && var(VAR_PAK_STORY) == PAK_STORY_NONE) {
+            setvar(VAR_TEMP_1, 1)
+        }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: PakStory_EventScript_Call
+    ]
     MAP_SCRIPT_ON_LOAD {
         callnative(JuranCasino_SetCityDoors)
     }

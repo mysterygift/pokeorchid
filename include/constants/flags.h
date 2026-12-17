@@ -535,7 +535,7 @@
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_POKE_BALL    0x1E0 // Railway Tunnels B1F item ball (south hall) (was FLAG_UNUSED_0x1E0)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_SUPER_POTION 0x1E1 // Railway Tunnels B1F item ball (north-west pocket, needs Surf) (was FLAG_UNUSED_0x1E1)
 #define FLAG_ITEM_RAILWAY_TUNNELS_B1F_ETHER        0x1E2 // Railway Tunnels B1F item ball (south pocket, needs Surf) (was FLAG_UNUSED_0x1E2)
-#define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
+#define FLAG_PAK_STORY_RECEIVED_KRABBY       0x1E3 // Orchid: Captain Stern has handed over the Delta Krabby (was FLAG_UNUSED_0x1E3)
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4

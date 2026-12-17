@@ -72,27 +72,29 @@ WavebreakTown_EventScript_Stern::
 # 47 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_TIKSI_STORY, 3
 	goto_if_lt WavebreakTown_EventScript_Stern_2
-WavebreakTown_EventScript_Stern_1:
 # 53 "data/maps/WavebreakTown/scripts.pory"
+	call PakStory_EventScript_Stern
+WavebreakTown_EventScript_Stern_1:
+# 55 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Stern_Text_3, MSGBOX_YESNO
-# 54 "data/maps/WavebreakTown/scripts.pory"
+# 56 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_RESULT, NO
-	goto_if_eq WavebreakTown_EventScript_Stern_5
-# 59 "data/maps/WavebreakTown/scripts.pory"
-	msgbox WavebreakTown_EventScript_Stern_Text_5
-# 60 "data/maps/WavebreakTown/scripts.pory"
-	closemessage
+	goto_if_eq WavebreakTown_EventScript_Stern_6
 # 61 "data/maps/WavebreakTown/scripts.pory"
-	playse SE_SHIP
+	msgbox WavebreakTown_EventScript_Stern_Text_5
 # 62 "data/maps/WavebreakTown/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	closemessage
 # 63 "data/maps/WavebreakTown/scripts.pory"
-	delay 60
+	playse SE_SHIP
 # 64 "data/maps/WavebreakTown/scripts.pory"
-	warpsilent MAP_FURONG_VILLAGE, 22, 11
+	fadescreen FADE_TO_BLACK
 # 65 "data/maps/WavebreakTown/scripts.pory"
-	waitstate
+	delay 60
 # 66 "data/maps/WavebreakTown/scripts.pory"
+	warpsilent MAP_FURONG_VILLAGE, 22, 11
+# 67 "data/maps/WavebreakTown/scripts.pory"
+	waitstate
+# 68 "data/maps/WavebreakTown/scripts.pory"
 	release
 	return
 
@@ -107,10 +109,10 @@ WavebreakTown_EventScript_Stern_2:
 	setvar VAR_TIKSI_STORY, 3
 	goto WavebreakTown_EventScript_Stern_1
 
-WavebreakTown_EventScript_Stern_5:
-# 55 "data/maps/WavebreakTown/scripts.pory"
+WavebreakTown_EventScript_Stern_6:
+# 57 "data/maps/WavebreakTown/scripts.pory"
 	msgbox WavebreakTown_EventScript_Stern_Text_4
-# 56 "data/maps/WavebreakTown/scripts.pory"
+# 58 "data/maps/WavebreakTown/scripts.pory"
 	release
 	end
 
@@ -190,14 +192,14 @@ WavebreakTown_EventScript_Stern_Text_2:
 	.string "over there.$"
 
 WavebreakTown_EventScript_Stern_Text_3:
-# 53 "data/maps/WavebreakTown/scripts.pory"
+# 55 "data/maps/WavebreakTown/scripts.pory"
 	.string "She still floats, and I know the course.\n"
 	.string "Shall we sail for Tiksi?$"
 
 WavebreakTown_EventScript_Stern_Text_4:
-# 55 "data/maps/WavebreakTown/scripts.pory"
+# 57 "data/maps/WavebreakTown/scripts.pory"
 	.string "Take your time. I'll see to her engine.$"
 
 WavebreakTown_EventScript_Stern_Text_5:
-# 59 "data/maps/WavebreakTown/scripts.pory"
+# 61 "data/maps/WavebreakTown/scripts.pory"
 	.string "Then come aboard. Mind the third plank.$"
