@@ -1451,6 +1451,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/kitakami.inc"
 	.include "data/scripts/tycoon_pak.inc"
 	.include "data/scripts/tycoon_choi.inc"
+	.include "data/scripts/map_preview.inc"
 
 	.include "data/maps/ChanguAirport_TowerFloors/scripts.inc"
 
