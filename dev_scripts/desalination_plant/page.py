@@ -70,7 +70,6 @@ SECTIONS = [
 ]
 
 QUESTIONS = [
-    ("Is the second boiler all right?", "The player saves Boiler 1, and Boiler 2 goes up."),
     ("Does Courtney come back later?", "Both of them get away. Matt has to, for Tiksi."),
     ("Is the ruin for good?", "It could stay a crater, or be rebuilt after Tiksi."),
     ("Should battles say Team Torrent?", 'They still say "Team Aqua" and "Aqua Admin" everywhere in the game.'),
@@ -106,10 +105,10 @@ ul{max-width:66ch;padding-left:20px}ul li{margin:8px 0}
 @media(max-width:820px){header>div,ol{grid-template-columns:minmax(0,1fr)}}"""
 
 out = ['<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desalination Plant mockups</title>',
-       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. The reader drags a before and after slider, enlarges the pictures and answers five questions. Pixel maps on white with a deep sea-blue header.">',
+       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. The reader drags a before and after slider, enlarges the pictures and answers four questions. Pixel maps on white with a deep sea-blue header.">',
        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Pixelify+Sans:wght@600&display=swap"><style>', CSS, '</style></head><body>',
        '<header class="band"><div><div><h1>The Desalination Plant</h1><p>Torrent\'s second attack after Badge 5. The player and Haru get the water back to the boiler, beat Matt and Courtney, and still lose the plant.</p>'
-       '<p>This is a plan with mockups, painted from the game\'s real tiles. Nothing is in the game yet. There are <a style="color:#fff" href="#questions">five questions for you</a> at the end.</p></div>'
+       '<p>This is a plan with mockups, painted from the game\'s real tiles. Nothing is in the game yet. There are <a style="color:#fff" href="#questions">four questions for you</a> at the end.</p></div>'
        '<div><div class="ba" id="ba"><img src="%s" alt="The plant before the explosion"><img src="%s" alt="The same place afterwards: a crater with the sea in it"><i></i></div>'
        '<label class="slide" for="cut">Before<input id="cut" type="range" min="0" max="100" value="50" aria-label="Slide between before and after">After</label></div></div></header>' % (plain("04"), plain("05")),
        "<nav>" + "".join('<a href="#%s">%s</a>' % s[:2] for s in SECTIONS) + '<a href="#build">Building it</a><a href="#questions">Questions</a></nav>']

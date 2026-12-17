@@ -21,6 +21,7 @@ Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. The
 - **The plant is one large building with very little forecourt.** You see only its front, never its back. The owner likes the idea of the after map, so that stays. (17 December)
 - **The boiler hall is to feel more climactic.** Redesigned the same day.
 - **Courtney is version B**, with the badge and the cape. (17 December)
+- **The twist stays:** the player saves Boiler 1, and Boiler 2 goes up. (17 December)
 
 Everything else below is a suggestion.
 
@@ -340,8 +341,7 @@ Phases 2 to 7 can be tested with a debug switch, before the Power Plant half is 
 
 ## Questions for the owner
 
-1. **The twist:** is it all right that the player saves Boiler 1 and a second boiler goes up?
-2. **Matt and Courtney** both get away through the outfall. Should Courtney turn up again later, or is this her only scene?
-3. **The plant afterwards:** a ruin for good, or rebuilt after Tiksi?
-4. **Names:** battles still say "Team Aqua" and "Aqua Admin", which are the class names in `src/battle_main.c`. Should they become "Team Torrent" and "Torrent Admin" everywhere? The storyboard shows the new name.
-5. **The route:** is "Inka Coast Road" right, or should it have a number?
+1. **Matt and Courtney** both get away through the outfall. Should Courtney turn up again later, or is this her only scene?
+2. **The plant afterwards:** a ruin for good, or rebuilt after Tiksi?
+3. **Names:** battles still say "Team Aqua" and "Aqua Admin", which are the class names in `src/battle_main.c`. Should they become "Team Torrent" and "Torrent Admin" everywhere? The storyboard shows the new name.
+4. **The route:** is "Inka Coast Road" right, or should it have a number?
