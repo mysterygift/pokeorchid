@@ -26,7 +26,7 @@ The pictures shown when the player enters a place are listed in `sevii_map_previ
 - **The islands have started a League of their own.** Eight full Gyms, one in each town. Lance is last.
 - **Tycoon Lee paid for the tourist boom.** He was banned from Tosa, so he came here. Most of the Leaders are away from their Gyms, busy with trouble that his hotels have caused.
 - **Winning Badges is what powers Faba's machine.** Lee sold the islands cheap equipment for their Gyms. It's Faba's, and it collects the energy of every big battle.
-- **Faba wants Groudon and Kyogre,** asleep under Mt. Ember and the sea. It ends in a laboratory under the strait between Six and Seven Island, where Lee and Faba are both arrested.
+- **Faba wants Groudon and Kyogre,** asleep under Mt. Ember and the sea. It ends in a laboratory under the strait between Six and Seven Island, where Lee and Faba are both arrested (the owner's decision, 17 December 2026).
 - **Afterwards, four legendary Pokémon can be caught.** Ho-Oh and Lugia come first, at two hidden shrines. Then Groudon and Kyogre, in two new caves.
 - **The original islands keep their layouts,** apart from room for the Gyms.
 
@@ -238,6 +238,7 @@ Each island has a short quest, and each gives the main story one thing.
 - **Quest:** she wants to be beaten at something, and doesn't mind what. Three small contests, the last a walk through Pattern Bush at night, where she shows the player the lights at the Dotted Hole.
 - **For the story:** somebody has a key to a sealed ruin.
 - **Gym: the Silk Curtains.** A hall hung with silk. It's a small version of her Battle Pike: three curtains each time, and behind them a battle, two at once, a cloud of powder, a place to rest or nothing. A Yanma over one of them gives a hint.
+- **As built (S5):** the quiet game at her house (her Shuckle sneezes, and she says “Bless you”), hide-and-seek in Pattern Bush, and counting the lights there by night. She has counted six every night, and the seventh has been behind her. An eighth, down in Ruin Valley, isn't a Volbeat: two people come out of the Dotted Hole and lock it behind them. The night is a scene of its own, so it works at any hour.
 - **Team:** Shuckle, Heracross, Galvantula, Scolipede, **Centiskorch**, the nearest a bug gets to a snake.
 
 ### 7. Crag, Seven Island (Rock, Monolith Badge)
@@ -384,7 +385,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you |
 | **S3** | Three and Four Island (built) | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei is gone | Done: both quests and both Gyms played from the locked door to the Badge. The ice hall was walked from stove to stove with the coal the solver says |
 | **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
-| **S5** | Six Island | L | Green Path, Outcast Island and Pattern Bush return, with Lucy | The same, and you can walk there from the Water Path |
+| **S5** | Six Island (built) | L | Lucy, her three games and the Silk Curtains. Green Path, Outcast Island, Pattern Bush and Altering Cave return | Done: played from the locked door to the Badge, at any hour of the day. You can walk there from the Water Path. Every curtain leads on, leaving shuffles them all, and a save made behind a curtain or in Pattern Bush carries on from there. All the route Trainers, items, doorways and crossings work. Not judged: how hard the battles are |
 | **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
 | **S7** | The sea routes | M | The four routes redrawn, the places to dive, and Soval Trench with its cave shut | Every route can be crossed both ways, and every dive comes back up |
 | **S8** | Nine Island | M | The village, its rooms, the ferry and the region map | You can sail there with seven Badges and not with six |
@@ -412,6 +413,9 @@ Everything is in `dev_scripts/sevii/`:
 | `switchboard.py`, `mirror_hall.py` | The first two Gyms' rooms |
 | `phase2.py` | S2's maps, Trainers and people. It can be run again |
 | `boulder_floors.py`, `crag_depth.py` | Seven Island's Gym: its two floors with the proof that nobody can be trapped, and its stone pieces with their perspective pass |
+| `six_routes.py` | Six Island's three lost maps, drawn again in Sevii's tiles from FireRed's, and Emerald's own Altering Cave. Run once |
+| `silk_curtains.py` | Six Island's Gym: the Battle Pike's tiles in undyed silk and green, and its four rooms |
+| `phase5.py` | S5's maps, Trainers, people and wild Pokémon. It can be run again |
 | `phase6.py` | S6's maps, Trainers, people, carved slabs and wild Unown. It can be run again |
 
 A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shut until its Leader comes home, and a line in `Debug_EventScript_SeviiOpenGyms` (`data/scripts/debug.inc`).
@@ -419,6 +423,10 @@ A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shu
 **A trap with step triggers:** a trigger whose script neither locks the player nor changes its own variable starts again every frame, and the player can't move. Use `TRIGGER_RUN_IMMEDIATELY` for one that shows no text, or end the step in C as `EndPlayerStep()` does.
 
 **Hidden items can't use the Sevii flags:** their number is too big for a hidden item's record, and it spills into the quantity. Use an item ball, or a flag from the vanilla hidden item range.
+
+**Night on demand:** `SeviiSix_MakeNight` makes it ten at night until the next warp. Call it from both `MAP_SCRIPT_ON_TRANSITION` and `MAP_SCRIPT_ON_RESUME`, so that a save made in the dark opens in the dark. Pattern Bush and Ruin Valley use it.
+
+**A `callnative` that waits** has to set `ctx->waitAfterCallNative` as well as calling `SetupNativeScript`, or the script runs straight on.
 
 **Holes** (`MB_MT_PYRE_HOLE`) need a warp event on the hole and another where the player lands.
 
@@ -432,7 +440,6 @@ A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shu
 
 ## Still open
 
-Neither of these holds anything up.
+This doesn't hold anything up.
 
-1. **Is Lee arrested at the end, with Faba?** Choi was arrested and Pak wasn't. *Recommended: yes. It finishes the last of the three tycoons.*
-2. **Who is the new Pike Brain?** *Recommended: a few designs to choose from, when S13 comes up.*
+1. **Who is the new Pike Brain?** *Recommended: a few designs to choose from, when S13 comes up.*

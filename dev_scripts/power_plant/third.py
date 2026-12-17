@@ -3,35 +3,12 @@ Not in the game. Draws indoor_vanilla.png (pieces beside vanilla's) and indoor_b
 usage: .venv/bin/python -B dev_scripts/power_plant/third.py [--fit]"""
 import colorsys, contextlib, os, sys, types
 import art, base_art as BA, interior as I, ppkit as K
-from art import RED, SLATE, STEEL
+from art import STEEL, ink_out, lamp
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mockups"); T = 16
-DARK = {STEEL: (32, 32, 48), SLATE: (41, 49, 90)}                       # B1F: slate is its floor's own colour
-
-
-def ink_out(a, open_="", low=False, skip=lambda x, y: False):
-    """the edge a piece shows to the outside (not its mesh or gaps) goes to slate; red parts keep a red edge. open_: sides where it joins the next one"""
-    at = lambda x, y: 0 <= x < a.w and 0 <= y < a.h and a.px[y][x]
-    out = {(x, y) for x in range(-1, a.w + 1) for y in range(-1, a.h + 1) if not (0 <= x < a.w and 0 <= y < a.h)}; todo = list(out)
-    while todo:
-        x, y = todo.pop()
-        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            if 0 <= q[0] < a.w and 0 <= q[1] < a.h and q not in out and not at(*q): out.add(q); todo.append(q)
-    side = {"n": lambda x, y: y < 0, "s": lambda x, y: y >= a.h, "w": lambda x, y: x < 0, "e": lambda x, y: x >= a.w}
-    edge = [(x, y) for y in range(a.h) for x in range(a.w) if at(x, y) and any(q in out and not any(side[s](*q) for s in open_) for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))]
-    for x, y in edge:
-        if not skip(x, y): a.px[y][x] = RED if a.px[y][x][0] > a.px[y][x][2] + 60 else DARK[STEEL] if low else STEEL
-    return a
-
-
 LOW = [False]; OLD = types.SimpleNamespace(panel=art.panel_v2, gate=art.gate_v2, pipe=art.pipe_v2, arc=BA.arc_v2, trunk=BA.trunk_v2, house=BA.housing_v2, plate=I.Floor.plate)
 ENDS = lambda kind: {"h": "ew", "v": "ns"}.get(kind, kind)
-
-
-def lamp(a):
-    """the bulb on top keeps its colour: the rows above the case"""
-    top = min(y for y in range(a.h) if sum(1 for c in a.px[y] if c) > 4); return lambda x, y: y < top
 
 
 def arc(*k, **kw):

@@ -121,6 +121,13 @@ void FadeInFromBlack(void)
 void WarpFadeOutScreen(void)
 {
     enum MapType currentMapType = GetCurrentMapType();
+
+    if (DoesDestinationWarpHaveMapPreview()) // a preview comes in from black, and has the white of a cave's way in after it
+    {
+        FadeScreen(FADE_TO_BLACK, 0);
+        return;
+    }
+
     switch (GetMapPairFadeToType(currentMapType, GetDestinationWarpMapHeader()->mapType))
     {
     case 0:

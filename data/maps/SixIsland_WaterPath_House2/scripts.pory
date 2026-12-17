@@ -1,5 +1,97 @@
-mapscripts SixIsland_WaterPath_House2_MapScripts {}
+mapscripts SixIsland_WaterPath_House2_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // Lucy has the front room, until somebody beats her at something
+        if (!flag(FLAG_SEVII_LEAGUE_SIGNED) || var(VAR_SEVII_SIX) != 0) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
 
 script SixIsland_WaterPath_House2_EventScript_Man {
-    msgbox(format("Out here between the islands, you can hear the sea from every room."), MSGBOX_NPC)
+    if (!flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("Out here between the islands, you can hear the sea from every room."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SIX) == 0) {
+        msgbox(format("Lucy rents my front room. She's the best lodger I've ever had. I only wish I could tell whether she's here."), MSGBOX_NPC)
+    } elif (var(VAR_SEVII_SIX) < SEVII_SIX_GYM_OPEN) {
+        msgbox(format("Lucy went out! She put her good boots on and everything. She said she was going to hide in a bush.\pIt's north up the path, then left along the Green Path. Pattern Bush, it's called."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Lucy's at the Gym all day now. The house is no quieter than it was. She still has the room, mind. She pays in silk."), MSGBOX_NPC)
+    }
+}
+
+script SixIsland_WaterPath_House2_EventScript_Shuckle {
+    lock
+    faceplayer
+    playmoncry(SPECIES_SHUCKLE, CRY_MODE_NORMAL)
+    msgbox(format("The Shuckle has something up its nose. It's being very brave about it."))
+    waitmoncry
+    release
+    end
+}
+
+// Lucy's first game: the first to speak or move loses (S5). Any button is moving (src/sevii_gyms.c: SeviiSix_QuietGame)
+script SixIsland_WaterPath_House2_EventScript_Lucy {
+    lockall
+    applymovement(LOCALID_HOUSE_LUCY, Common_Movement_FacePlayer)
+    waitmovement(0)
+    if (!flag(FLAG_TEMP_2)) {
+        setflag(FLAG_TEMP_2)
+        msgbox(format("…\pYou're here about the Gym.\pIt's shut. I wanted a quiet life. I've had a month of one.\pI'm bored."))
+        msgbox(format("I never lose. That's the trouble. Beat me at something, and I'll open up. I don't mind what.\pThree games. The quiet game's first. We sit still. Whoever speaks or moves has lost.\pReady?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("The quiet game. Don't speak. Don't move. Don't touch anything.\pReady?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("…\pI'll be here. Obviously."))
+        releaseall
+        end
+    }
+    msgbox(format("Not a word. Not a finger.\pStarting now."))
+    closemessage
+    delay(30)
+    callnative(SeviiSix_QuietGame)
+    if (var(VAR_RESULT) == FALSE) {
+        goto(SixIsland_WaterPath_House2_EventScript_Moved)
+    }
+    applymovement(LOCALID_HOUSE_LUCY, moves(emote_question_mark, delay_16 * 2))
+    waitmovement(0)
+    callnative(SeviiSix_QuietGame)
+    if (var(VAR_RESULT) == FALSE) {
+        goto(SixIsland_WaterPath_House2_EventScript_Moved)
+    }
+    playmoncry(SPECIES_SHUCKLE, CRY_MODE_NORMAL)
+    applymovement(LOCALID_HOUSE_SHUCKLE, moves(emote_exclamation_mark, jump_in_place_down, delay_16 * 2))
+    waitmovement(0)
+    waitmoncry
+    delay(40)
+    msgbox(format("Bless you."))
+    closemessage
+    applymovement(LOCALID_HOUSE_LUCY, moves(emote_exclamation_mark, delay_16 * 3))
+    waitmovement(0)
+    msgbox(format("…\pI spoke.\pThat's one to you. I've never lost that before.\pAgain. Something else. Hide-and-seek. I'm good at it. I once hid for two days. It turned out nobody was looking.\pPattern Bush. North up the Water Path, then left. Give me a minute's start."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_HOUSE_LUCY)
+    removeobject(LOCALID_HOUSE_SHUCKLE)
+    setflag(FLAG_TEMP_11)
+    setvar(VAR_SEVII_SIX, SEVII_SIX_HIDING)
+    random(3)
+    if (var(VAR_RESULT) == 0) {
+        setflag(FLAG_SEVII_LUCY_HIDES_WEST)
+    } elif (var(VAR_RESULT) == 1) {
+        setflag(FLAG_SEVII_LUCY_HIDES_EAST)
+    }
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+script SixIsland_WaterPath_House2_EventScript_Moved {
+    applymovement(LOCALID_HOUSE_LUCY, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("You moved.\p…\pI win. I always win.\pTry again. Please."))
+    releaseall
+    end
 }

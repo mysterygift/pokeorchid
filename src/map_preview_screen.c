@@ -23,6 +23,7 @@ static EWRAM_DATA bool8 sAllocedBg0TilemapBuffer = FALSE;
 static EWRAM_INIT u8 sPreviewArea = MPS_COUNT;       // the place the player is in, MPS_COUNT if it has no preview
 static EWRAM_DATA bool8 sPreviewPending = FALSE;
 static EWRAM_DATA bool8 sPreviewJustShown = FALSE;
+static EWRAM_DATA bool8 sWalkInPreview = FALSE;
 
 static void Task_MapPreviewScreen_FadeIn(u8 taskId);
 
@@ -149,48 +150,45 @@ static const u8 sRocketWarehouseMapPreviewTilemap[] = INCBIN_U8("graphics/map_pr
 static const u8 sDesalinationPlantMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/desalination_plant/tiles.png", ".gbapal");
 static const u8 sDesalinationPlantMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/desalination_plant/tiles.png", ".4bpp.smol");
 static const u8 sDesalinationPlantMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/desalination_plant/tilemap.bin.smolTM");
+static const u8 sPatternBushMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/pattern_bush/tiles.png", ".gbapal");
+static const u8 sPatternBushMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/pattern_bush/tiles.png", ".4bpp.smol");
+static const u8 sPatternBushMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/pattern_bush/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
 static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
     [MPS_KANTU_FALLS] = {
         .mapsec = MAPSEC_KANTU_FALLS,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sKantuFallsMapPreviewTiles,
         .tilemapptr = sKantuFallsMapPreviewTilemap,
         .palptr = sKantuFallsMapPreviewPalette
     },
     [MPS_MT_BATOK] = {
         .mapsec = MAPSEC_MT_BATOK,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sMtBatokMapPreviewTiles,
         .tilemapptr = sMtBatokMapPreviewTilemap,
         .palptr = sMtBatokMapPreviewPalette
     },
     [MPS_ABANDONED_HOUSE] = {
         .mapsec = MAPSEC_ABANDONED_HOUSE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sAbandonedHouseMapPreviewTiles,
         .tilemapptr = sAbandonedHouseMapPreviewTilemap,
         .palptr = sAbandonedHouseMapPreviewPalette
     },
     [MPS_RAILWAY_TUNNELS] = {
         .mapsec = MAPSEC_RAILWAY_TUNNELS,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRailwayTunnelsMapPreviewTiles,
         .tilemapptr = sRailwayTunnelsMapPreviewTilemap,
         .palptr = sRailwayTunnelsMapPreviewPalette
     },
     [MPS_POWER_PLANT] = {
         .mapsec = MAPSEC_TOSA_POWER_PLANT,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sPowerPlantMapPreviewTiles,
         .tilemapptr = sPowerPlantMapPreviewTilemap,
         .palptr = sPowerPlantMapPreviewPalette
     },
     [MPS_MOONGROVE_MARSH] = {
         .mapsec = MAPSEC_MOONGROVE_MARSH,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sMoongroveMarshMapPreviewTiles,
         .tilemapptr = sMoongroveMarshMapPreviewTilemap,
         .palptr = sMoongroveMarshMapPreviewPalette
@@ -199,7 +197,6 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .mapsec = MAPSEC_CHANGU_AIRPORT,
         .byMap = TRUE,
         .name = COMPOUND_STRING("Hidden Base"),
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sHiddenBaseMapPreviewTiles,
         .tilemapptr = sHiddenBaseMapPreviewTilemap,
         .palptr = sHiddenBaseMapPreviewPalette
@@ -208,7 +205,6 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .mapsec = MAPSEC_CHANGU_AIRPORT,
         .byMap = TRUE,
         .name = COMPOUND_STRING("Control Tower"),
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sControlTowerMapPreviewTiles,
         .tilemapptr = sControlTowerMapPreviewTilemap,
         .palptr = sControlTowerMapPreviewPalette
@@ -217,175 +213,150 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .mapsec = MAPSEC_TOSA_PORT,
         .byMap = TRUE,
         .name = COMPOUND_STRING("Cold Storage"),
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sColdStorageMapPreviewTiles,
         .tilemapptr = sColdStorageMapPreviewTilemap,
         .palptr = sColdStorageMapPreviewPalette
     },
     [MPS_ROUTE_401] = {
         .mapsec = MAPSEC_ROUTE_401,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute401MapPreviewTiles,
         .tilemapptr = sRoute401MapPreviewTilemap,
         .palptr = sRoute401MapPreviewPalette
     },
     [MPS_ROUTE_402] = {
         .mapsec = MAPSEC_ROUTE_402,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute402MapPreviewTiles,
         .tilemapptr = sRoute402MapPreviewTilemap,
         .palptr = sRoute402MapPreviewPalette
     },
     [MPS_ROUTE_403] = {
         .mapsec = MAPSEC_ROUTE_403,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute403MapPreviewTiles,
         .tilemapptr = sRoute403MapPreviewTilemap,
         .palptr = sRoute403MapPreviewPalette
     },
     [MPS_ROUTE_404] = {
         .mapsec = MAPSEC_ROUTE_404,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute404MapPreviewTiles,
         .tilemapptr = sRoute404MapPreviewTilemap,
         .palptr = sRoute404MapPreviewPalette
     },
     [MPS_ROUTE_405] = {
         .mapsec = MAPSEC_ROUTE_405,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute405MapPreviewTiles,
         .tilemapptr = sRoute405MapPreviewTilemap,
         .palptr = sRoute405MapPreviewPalette
     },
     [MPS_ROUTE_406] = {
         .mapsec = MAPSEC_ROUTE_406,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute406MapPreviewTiles,
         .tilemapptr = sRoute406MapPreviewTilemap,
         .palptr = sRoute406MapPreviewPalette
     },
     [MPS_ROUTE_407] = {
         .mapsec = MAPSEC_ROUTE_407,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute407MapPreviewTiles,
         .tilemapptr = sRoute407MapPreviewTilemap,
         .palptr = sRoute407MapPreviewPalette
     },
     [MPS_ROUTE_408] = {
         .mapsec = MAPSEC_ROUTE_408,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute408MapPreviewTiles,
         .tilemapptr = sRoute408MapPreviewTilemap,
         .palptr = sRoute408MapPreviewPalette
     },
     [MPS_ROUTE_409] = {
         .mapsec = MAPSEC_ROUTE_409,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute409MapPreviewTiles,
         .tilemapptr = sRoute409MapPreviewTilemap,
         .palptr = sRoute409MapPreviewPalette
     },
     [MPS_ROUTE_410] = {
         .mapsec = MAPSEC_ROUTE_410,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRoute410MapPreviewTiles,
         .tilemapptr = sRoute410MapPreviewTilemap,
         .palptr = sRoute410MapPreviewPalette
     },
     [MPS_MT_DRAKE] = {
         .mapsec = MAPSEC_MT_DRAKE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sMtDrakeMapPreviewTiles,
         .tilemapptr = sMtDrakeMapPreviewTilemap,
         .palptr = sMtDrakeMapPreviewPalette
     },
     [MPS_FRIGO_CAVE] = {
         .mapsec = MAPSEC_FRIGO_CAVE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sFrigoCaveMapPreviewTiles,
         .tilemapptr = sFrigoCaveMapPreviewTilemap,
         .palptr = sFrigoCaveMapPreviewPalette
     },
     [MPS_TIKSI_TEMPLE] = {
         .mapsec = MAPSEC_TIKSI_TEMPLE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sTiksiTempleMapPreviewTiles,
         .tilemapptr = sTiksiTempleMapPreviewTilemap,
         .palptr = sTiksiTempleMapPreviewPalette
     },
     [MPS_GAVANI_PATH] = {
         .mapsec = MAPSEC_GAVANI_PATH,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sGavaniPathMapPreviewTiles,
         .tilemapptr = sGavaniPathMapPreviewTilemap,
         .palptr = sGavaniPathMapPreviewPalette
     },
     [MPS_FERRUM_SHRINE] = {
         .mapsec = MAPSEC_FERRUM_SHRINE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sFerrumShrineMapPreviewTiles,
         .tilemapptr = sFerrumShrineMapPreviewTilemap,
         .palptr = sFerrumShrineMapPreviewPalette
     },
     [MPS_REGOLIS_SHRINE] = {
         .mapsec = MAPSEC_REGOLIS_SHRINE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRegolisShrineMapPreviewTiles,
         .tilemapptr = sRegolisShrineMapPreviewTilemap,
         .palptr = sRegolisShrineMapPreviewPalette
     },
     [MPS_RIMBA_WOOD] = {
         .mapsec = MAPSEC_RIMBA_WOOD,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRimbaWoodMapPreviewTiles,
         .tilemapptr = sRimbaWoodMapPreviewTilemap,
         .palptr = sRimbaWoodMapPreviewPalette
     },
     [MPS_TANOBY_DELTA] = {
         .mapsec = MAPSEC_TANOBY_DELTA,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sTanobyDeltaMapPreviewTiles,
         .tilemapptr = sTanobyDeltaMapPreviewTilemap,
         .palptr = sTanobyDeltaMapPreviewPalette
     },
     [MPS_OLD_TUNNELS] = {
         .mapsec = MAPSEC_OLD_TUNNELS,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sOldTunnelsMapPreviewTiles,
         .tilemapptr = sOldTunnelsMapPreviewTilemap,
         .palptr = sOldTunnelsMapPreviewPalette
     },
     [MPS_LAKE_RASA] = {
         .mapsec = MAPSEC_LAKE_RASA,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sLakeRasaMapPreviewTiles,
         .tilemapptr = sLakeRasaMapPreviewTilemap,
         .palptr = sLakeRasaMapPreviewPalette
     },
     [MPS_LAKE_INGAT] = {
         .mapsec = MAPSEC_LAKE_INGAT,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sLakeIngatMapPreviewTiles,
         .tilemapptr = sLakeIngatMapPreviewTilemap,
         .palptr = sLakeIngatMapPreviewPalette
     },
     [MPS_LAKE_TEKAD] = {
         .mapsec = MAPSEC_LAKE_TEKAD,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sLakeTekadMapPreviewTiles,
         .tilemapptr = sLakeTekadMapPreviewTilemap,
         .palptr = sLakeTekadMapPreviewPalette
     },
     [MPS_CHALLENGERS_TRAIL] = {
         .mapsec = MAPSEC_CHALLENGERS_TRAIL,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sChallengersTrailMapPreviewTiles,
         .tilemapptr = sChallengersTrailMapPreviewTilemap,
         .palptr = sChallengersTrailMapPreviewPalette
     },
     [MPS_POKEMON_LEAGUE] = {
         .mapsec = MAPSEC_LEAGUE_SUMMIT,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sPokemonLeagueMapPreviewTiles,
         .tilemapptr = sPokemonLeagueMapPreviewTilemap,
         .palptr = sPokemonLeagueMapPreviewPalette
@@ -394,35 +365,30 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .mapsec = MAPSEC_PINESTAMP_TOWN,
         .byMap = TRUE,
         .name = COMPOUND_STRING("Allotments"),
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sAllotmentsMapPreviewTiles,
         .tilemapptr = sAllotmentsMapPreviewTilemap,
         .palptr = sAllotmentsMapPreviewPalette
     },
     [MPS_MT_EMBER] = {
         .mapsec = MAPSEC_MT_EMBER,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sMtEmberMapPreviewTiles,
         .tilemapptr = sMtEmberMapPreviewTilemap,
         .palptr = sMtEmberMapPreviewPalette
     },
     [MPS_BERRY_FOREST] = {
         .mapsec = MAPSEC_BERRY_FOREST,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sBerryForestMapPreviewTiles,
         .tilemapptr = sBerryForestMapPreviewTilemap,
         .palptr = sBerryForestMapPreviewPalette
     },
     [MPS_ICEFALL_CAVE] = {
         .mapsec = MAPSEC_ICEFALL_CAVE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sIcefallCaveMapPreviewTiles,
         .tilemapptr = sIcefallCaveMapPreviewTilemap,
         .palptr = sIcefallCaveMapPreviewPalette
     },
     [MPS_DOTTED_HOLE] = {
         .mapsec = MAPSEC_DOTTED_HOLE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sDottedHoleMapPreviewTiles,
         .tilemapptr = sDottedHoleMapPreviewTilemap,
         .palptr = sDottedHoleMapPreviewPalette
@@ -430,7 +396,6 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
     [MPS_TANOBY_CHAMBERS] = {
         .mapsec = MAPSEC_TANOBY_CHAMBERS,
         .byMap = TRUE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sTanobyChambersMapPreviewTiles,
         .tilemapptr = sTanobyChambersMapPreviewTilemap,
         .palptr = sTanobyChambersMapPreviewPalette
@@ -438,17 +403,21 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
     [MPS_ROCKET_WAREHOUSE] = {
         .mapsec = MAPSEC_ROCKET_WAREHOUSE,
         .byMap = TRUE,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sRocketWarehouseMapPreviewTiles,
         .tilemapptr = sRocketWarehouseMapPreviewTilemap,
         .palptr = sRocketWarehouseMapPreviewPalette
     },
     [MPS_DESALINATION_PLANT] = {
         .mapsec = MAPSEC_DESALINATION_PLANT,
-        .type = MPS_TYPE_BASIC,
         .tilesptr = sDesalinationPlantMapPreviewTiles,
         .tilemapptr = sDesalinationPlantMapPreviewTilemap,
         .palptr = sDesalinationPlantMapPreviewPalette
+    },
+    [MPS_PATTERN_BUSH] = {
+        .mapsec = MAPSEC_PATTERN_BUSH,
+        .tilesptr = sPatternBushMapPreviewTiles,
+        .tilemapptr = sPatternBushMapPreviewTilemap,
+        .palptr = sPatternBushMapPreviewPalette
     },
 };
 
@@ -539,21 +508,33 @@ static bool32 HasSeenMapPreview(u32 id)
     return (gSaveBlock3Ptr->mapPreviewsSeen[id / 8] >> (id % 8)) & 1;
 }
 
+// In a house or a gatehouse the player hasn't left the area yet
+static bool32 IsMapPartOfAnyPreviewArea(u32 mapGroup, u32 mapNum)
+{
+    return GetMapPreviewId(mapGroup, mapNum) == MPS_COUNT
+        && Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->mapType == MAP_TYPE_INDOOR;
+}
+
 // Called once for each change of map, by a warp or on foot, as soon as the new location is set.
-// Caves and buildings show their preview whenever they're entered from somewhere else, and open-air places only the first time.
+// A place shows its preview every time it's entered from somewhere else, but not between its own maps.
 void MapPreview_OnChangeMap(void)
 {
     u32 group = (u8)gSaveBlock1Ptr->location.mapGroup, num = (u8)gSaveBlock1Ptr->location.mapNum;
     u32 id = GetMapPreviewId(group, num);
-    enum MapType mapType = Overworld_GetMapHeaderByGroupAndId(group, num)->mapType;
 
     sPreviewJustShown = FALSE;
-    if (id == MPS_COUNT && mapType == MAP_TYPE_INDOOR) // in a house or a gatehouse the player hasn't left the area yet
-        return;
-    if (id == sPreviewArea)
+    if (IsMapPartOfAnyPreviewArea(group, num) || id == sPreviewArea)
         return;
     sPreviewArea = id;
-    sPreviewPending = id != MPS_COUNT && !(IsMapTypeOutdoors(mapType) && HasSeenMapPreview(id));
+    sPreviewPending = id != MPS_COUNT;
+}
+
+// Whether a warp to this map is going to show a preview
+bool32 MapPreview_WillShowFor(u32 mapGroup, u32 mapNum)
+{
+    u32 id = GetMapPreviewId(mapGroup, mapNum);
+
+    return MPS_ENABLE_MAP_PREVIEWS && id != MPS_COUNT && id != sPreviewArea && !FlagGet(FLAG_HIDE_MAP_NAME_POPUP);
 }
 
 // A loaded save starts where it left off, with no preview.
@@ -588,17 +569,45 @@ bool32 TryStartWalkInMapPreview(void)
 // the name's window would bring a tilemap of its own and hide the picture. The heap is reset on the way back.
 void ShowWalkInMapPreview(void)
 {
-    SetMainCallback2(CB2_DoChangeMap);
-    gMain.savedCallback = CB2_ReturnToFieldContinueScript;
+    if (CurrentMapHasPreviewScreen(MPS_TYPE_FADE_IN))
+    {
+        sWalkInPreview = TRUE;
+        SetMainCallback2(CB2_ReturnToFieldContinueScript);
+    }
+    else
+    {
+        SetMainCallback2(CB2_DoChangeMap);
+        gMain.savedCallback = CB2_ReturnToFieldContinueScript;
+    }
+}
+
+// The field is reloaded after every battle and menu too, so there it only counts straight after ShowWalkInMapPreview.
+bool32 TakeWalkInMapPreview(void)
+{
+    bool32 walkIn = sWalkInPreview;
+
+    sWalkInPreview = FALSE;
+    return walkIn && ShouldRunMapPreview();
+}
+
+// How the picture comes and goes depends on where it leads, as in FireRed and LeafGreen: the open air dissolves out of it
+// like Viridian Forest, caves have the white of the way in after it, and buildings fade to black.
+static enum MapPreviewScreenType GetCurrentMapPreviewType(void)
+{
+    enum MapType mapType = GetCurrentMapType();
+
+    if (IsMapTypeOutdoors(mapType))
+        return MPS_TYPE_FADE_IN;
+    if (mapType == MAP_TYPE_UNDERGROUND)
+        return MPS_TYPE_CAVE;
+    return MPS_TYPE_BASIC;
 }
 
 bool32 CurrentMapHasPreviewScreen(enum MapPreviewScreenType type)
 {
-    u32 id = GetCurrentMapPreviewId();
-
-    if (id == MPS_COUNT)
+    if (GetCurrentMapPreviewId() == MPS_COUNT)
         return FALSE;
-    return type == MPS_TYPE_ANY || sMapPreviewScreenData[id].type == type;
+    return type == MPS_TYPE_ANY || GetCurrentMapPreviewType() == type;
 }
 
 void MapPreview_InitBgs(void)
@@ -636,7 +645,8 @@ void MapPreview_LoadGfx(mapsec_u8_t mapsec)
 
 void MapPreview_Unload(s32 windowId)
 {
-    RemoveWindow(windowId);
+    if (windowId != WINDOW_NONE)
+        RemoveWindow(windowId);
     if (sAllocedBg0TilemapBuffer)
     {
         Free(GetBgTilemapBuffer(0));
@@ -695,11 +705,6 @@ u16 MapPreview_CreateMapNameWindow(mapsec_u8_t mapsec)
 #define tMapSecId   data[3]
 #define tWindowId   data[4]
 
-static bool32 IsEnteringCave(void)
-{
-    return GetMapPairFadeToType(GetLastUsedWarpMapType(), GetCurrentMapType());
-}
-
 static bool32 IsLeavingCave(void)
 {
     return GetMapPairFadeFromType(GetLastUsedWarpMapType(), GetCurrentMapType());
@@ -724,7 +729,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
         SetVBlankCallback(NULL);
         MapPreview_InitBgs();
         MapPreview_LoadGfx(tMapSecId);
-        BlendPalettes(PALETTES_ALL, 0x10, RGB_WHITE);
+        BlendPalettes(PALETTES_ALL, 0x10, RGB_BLACK);
         tState++;
         break;
     case 1:
@@ -743,11 +748,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
     case 2:
         if (!IsDma3ManagerBusyWithBgCopy())
         {
-            if (IsEnteringCave()) // the way in has faded to white
-                BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_WHITE);
-            else
-                BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
-
+            BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
             SetVBlankCallback((IntrCallback)GetWordTaskArg(taskId, 5));
             tState++;
         }
@@ -763,7 +764,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
         tCounter++;
         if (tCounter > tDuration || JOY_NEW(B_BUTTON))
         {
-            if (IsEnteringCave() || IsLeavingCave())
+            if (CurrentMapHasPreviewScreen(MPS_TYPE_CAVE) || IsLeavingCave())
                 BeginNormalPaletteFade(PALETTES_ALL, -2, 0, 16, RGB_WHITE);
             else
                 BeginNormalPaletteFade(PALETTES_ALL, MPS_BASIC_FADE_SPEED, 0, 16, RGB_BLACK);
@@ -779,7 +780,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
                 data[i] = 0;
             }
             MapPreview_Unload(tWindowId);
-            if (IsEnteringCave())
+            if (CurrentMapHasPreviewScreen(MPS_TYPE_CAVE))
                 gTasks[taskId].func = Task_EnterCaveTransition2;
             else
                 SetMainCallback2(gMain.savedCallback);
@@ -792,39 +793,44 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
 #undef tMapSecId
 #undef tWindowId
 
-#define tBGPriority     data[2]
-#define tDISPCNT        data[3]
+#define tDuration       data[2]
+#define tWindowId       data[3]
 #define tBLDCNT         data[4]
-#define tBLDALPHA       data[5]
-#define tWININ          data[6]
-#define tWINOUT         data[7]
-#define tBlendTgt1      data[8]
-#define tBlendTgt2      data[9]
-#define tDuration       data[10]
-#define tWindowId       data[11]
+#define tWININ          data[5]
+#define tWINOUT         data[6]
+#define tBlendEVA       data[7]
+#define tBlendEVB       data[8]
+#define tSavedPals      9 // and 10
 
+#define PREVIEW_PALS_SIZE   (3 * PLTT_SIZE_4BPP)
+#define DISSOLVE_STEPS      16
+#define DISSOLVE_DELAY      2 // frames for each step
+#define RESTORE_STEPS       16
+
+// The open air: the picture lies over the map, which is already loaded, and dissolves into it. Call this once the map is drawn
+// and before the field callback. The callback fades the picture in along with everything else, and whatever it waits to do
+// (walk out of a door, land, go on with a script) waits for the picture too: see IsWeatherNotFadingIn.
 void RunMapPreviewScreenFadeIn(mapsec_u8_t mapsec)
 {
-    u8 taskId;
     u32 idx = GetCurrentMapPreviewId();
+    u8 taskId = CreateTask(Task_MapPreviewScreen_FadeIn, 0xFF); // after the weather, which sets the blend registers as well
+    s16 *data = gTasks[taskId].data;
+    u16 *savedPals = Alloc(PREVIEW_PALS_SIZE);
 
-    taskId = CreateTask(Task_MapPreviewScreen_FadeIn, 0);
-    gTasks[taskId].tBGPriority = GetBgAttribute(0, BG_ATTR_PRIORITY);
-    gTasks[taskId].tBLDCNT = GetGpuReg(REG_OFFSET_BLDCNT);
-    gTasks[taskId].tBLDALPHA = GetGpuReg(REG_OFFSET_BLDALPHA);
-    gTasks[taskId].tDISPCNT = GetGpuReg(REG_OFFSET_DISPCNT);
-    gTasks[taskId].tWININ = GetGpuReg(REG_OFFSET_WININ);
-    gTasks[taskId].tWINOUT = GetGpuReg(REG_OFFSET_WINOUT);
-    gTasks[taskId].tDuration = MapPreview_GetDuration();
-    gTasks[taskId].tBlendTgt1 = 16;
-    gTasks[taskId].tBlendTgt2 = 0;
-    SetBgAttribute(0, BG_ATTR_PRIORITY, 0);
-    SetGpuRegBits(REG_OFFSET_WININ, WININ_WIN0_CLR | WININ_WIN1_CLR);
-    SetGpuRegBits(REG_OFFSET_WINOUT, WINOUT_WIN01_CLR);
+    sPreviewPending = FALSE;
+    sPreviewJustShown = TRUE;
+
+    CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(13)], savedPals, PREVIEW_PALS_SIZE);
+    SetWordTaskArg(taskId, tSavedPals, (uintptr_t)savedPals);
+    tDuration = MapPreview_GetDuration();
+
+    MapPreview_LoadGfx(mapsec);
+    tWindowId = WINDOW_NONE;
     if (!sMapPreviewScreenData[idx].nameDisabled)
-        gTasks[taskId].tWindowId = MapPreview_CreateMapNameWindow(mapsec);
-
-    LockPlayerFieldControls();
+    {
+        tWindowId = MapPreview_CreateMapNameWindow(mapsec);
+        CopyWindowToVram(tWindowId, COPYWIN_FULL);
+    }
 }
 
 bool32 FadeInMapPreviewScreenIsRunning(void)
@@ -832,98 +838,120 @@ bool32 FadeInMapPreviewScreenIsRunning(void)
     return FuncIsActiveTask(Task_MapPreviewScreen_FadeIn);
 }
 
+// The map has to wait for the picture before anything is faded in.
+bool32 FadeInMapPreviewScreenIsLoading(void)
+{
+    return FadeInMapPreviewScreenIsRunning() && (MapPreview_IsGfxLoadFinished() || IsDma3ManagerBusyWithBgCopy());
+}
+
+// While the picture is up it has to cover every sprite. Translucent ones (shadows, fog, clouds) would come out solid in the
+// dissolve, since the GBA only blends two layers, so they stay hidden until it's over.
+void MapPreview_UpdateOamBuffer(void)
+{
+    u32 i;
+
+    if (!FadeInMapPreviewScreenIsRunning())
+        return;
+
+    for (i = 0; i < ARRAY_COUNT(gMain.oamBuffer); i++)
+    {
+        struct OamData *oam = &gMain.oamBuffer[i];
+
+        if (oam->objMode == ST_OAM_OBJ_BLEND)
+        {
+            oam->affineMode = ST_OAM_AFFINE_ERASE;
+            oam->objMode = ST_OAM_OBJ_NORMAL;
+        }
+        else if (oam->priority == 0)
+        {
+            oam->priority = 1;
+        }
+    }
+}
+
+static void SetPreviewBlend(u32 eva, u32 evb)
+{
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ | BLDCNT_TGT2_BD);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(eva, evb));
+}
+
 static void Task_MapPreviewScreen_FadeIn(u8 taskId)
 {
-    s16 * data;
+    s16 *data = gTasks[taskId].data;
+    u16 *savedPals;
 
-    data = gTasks[taskId].data;
     switch (tState)
     {
-    case 0:
-        if (!MapPreview_IsGfxLoadFinished() && !IsDma3ManagerBusyWithBgCopy())
+    case 0: // the field callback's fade
+        if (!gPaletteFade.active && gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_IN)
         {
-            CopyWindowToVram(tWindowId, COPYWIN_FULL);
+            // Some weather stops its fade just short of the picture's own colours
+            CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(13)], &gPlttBufferFaded[BG_PLTT_ID(13)], PREVIEW_PALS_SIZE);
             tState++;
         }
         break;
     case 1:
-        if (!IsDma3ManagerBusyWithBgCopy())
+        if (++tCounter > tDuration || JOY_NEW(B_BUTTON))
         {
-            FadeInFromBlack();
-            tState++;
-        }
-        break;
-    case 2:
-        if (IsWeatherNotFadingIn())
-        {
-            Overworld_PlaySpecialMapMusic();
-            tState++;
-        }
-        break;
-    case 3:
-        tCounter++;
-        if (tCounter > tDuration || JOY_NEW(B_BUTTON))
-        {
-            SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ | BLDCNT_TGT2_BD);
-            SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(16, 0));
+            // Not before now: the weather has its own say in these when it starts
+            tBLDCNT = GetGpuReg(REG_OFFSET_BLDCNT);
+            tWININ = GetGpuReg(REG_OFFSET_WININ);
+            tWINOUT = GetGpuReg(REG_OFFSET_WINOUT);
+            SetGpuRegBits(REG_OFFSET_WININ, WININ_WIN0_CLR | WININ_WIN1_CLR);
+            SetGpuRegBits(REG_OFFSET_WINOUT, WINOUT_WIN01_CLR);
+            SetPreviewBlend(16, 0);
             tCounter = 0;
             tState++;
         }
         break;
-    case 4:
-        switch (tCounter)
-        {
-        case 0:
-            tBlendTgt2++;
-            if (tBlendTgt2 > 16)
-            {
-                tBlendTgt2 = 16;
-            }
-            break;
-        case 1:
-            tBlendTgt1--;
-            if (tBlendTgt1 < 0)
-            {
-                tBlendTgt1 = 0;
-            }
-            break;
-        }
-        tCounter = (tCounter + 1) % 3;
-        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(tBlendTgt1, tBlendTgt2));
-        if (tBlendTgt1 == 0 && tBlendTgt2 == 16)
+    case 2:
+        tCounter++;
+        SetPreviewBlend(16 - tCounter / DISSOLVE_DELAY, tCounter / DISSOLVE_DELAY);
+        if (tCounter == DISSOLVE_STEPS * DISSOLVE_DELAY)
         {
             FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 32, 32);
             CopyBgTilemapBufferToVram(0);
             tState++;
         }
         break;
-    case 5:
+    case 3:
+        SetPreviewBlend(0, 16);
         if (!IsDma3ManagerBusyWithBgCopy())
         {
+            // An empty tilemap is all tile 0, which the picture has drawn over
+            CpuFastFill16(0, (void *)BG_CHAR_ADDR(GetBgAttribute(0, BG_ATTR_CHARBASEINDEX)), TILE_SIZE_4BPP);
             MapPreview_Unload(tWindowId);
-            SetBgAttribute(0, BG_ATTR_PRIORITY, tBGPriority);
-            SetGpuReg(REG_OFFSET_DISPCNT, tDISPCNT);
+            savedPals = (u16 *)GetWordTaskArg(taskId, tSavedPals);
+            LoadPalette(savedPals, BG_PLTT_ID(13), PREVIEW_PALS_SIZE);
+            Free(savedPals);
+
             SetGpuReg(REG_OFFSET_BLDCNT, tBLDCNT);
-            SetGpuReg(REG_OFFSET_BLDALPHA, tBLDALPHA);
             SetGpuReg(REG_OFFSET_WININ, tWININ);
             SetGpuReg(REG_OFFSET_WINOUT, tWINOUT);
-            UnlockPlayerFieldControls();
-            DestroyTask(taskId);
+            tBlendEVA = gWeatherPtr->targetBlendEVA;
+            tBlendEVB = gWeatherPtr->targetBlendEVB;
+            Weather_SetBlendCoeffs(0, 16);
+            tCounter = 0;
+            tState++;
         }
+        break;
+    case 4: // bring back the shadows and the weather
+        tCounter++;
+        Weather_SetBlendCoeffs(tBlendEVA * tCounter / RESTORE_STEPS, 16 - (16 - tBlendEVB) * tCounter / RESTORE_STEPS);
+        if (tCounter == RESTORE_STEPS)
+            DestroyTask(taskId);
         break;
     }
 }
 
-#undef tBGPriority
-#undef tDISPCNT
-#undef tBLDCNT
-#undef tBLDALPHA
-#undef tWININ
-#undef tWINOUT
-#undef tBlendTgt1
-#undef tBlendTgt2
 #undef tDuration
 #undef tWindowId
+#undef tBLDCNT
+#undef tWININ
+#undef tWINOUT
+#undef tBlendEVA
+#undef tBlendEVB
+#undef tSavedPals
 
 u16 MapPreview_GetDuration(void)
 {

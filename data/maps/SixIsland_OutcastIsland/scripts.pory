@@ -1,0 +1,44 @@
+// Outcast Island, north of the Green Path by sea (S5, docs/orchid/sevii.md)
+mapscripts SixIsland_OutcastIsland_MapScripts {}
+
+script SixIsland_OutcastIsland_EventScript_Selwyn {
+    trainerbattle_single(TRAINER_SELWYN, SixIsland_OutcastIsland_Text_SelwynIntro, SixIsland_OutcastIsland_Text_SelwynDefeat)
+    msgbox(format("It's only called Outcast Island because the tide kept casting things out onto it. Boots, mostly. I've found nine, and no two the same."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_OutcastIsland_Text_SelwynIntro {
+    format("Oh, company! Pull up some sand. I'd offer you a sandwich, but I used it.")
+}
+
+text SixIsland_OutcastIsland_Text_SelwynDefeat {
+    format("The one that got away!")
+}
+
+script SixIsland_OutcastIsland_EventScript_Caspian {
+    trainerbattle_single(TRAINER_CASPIAN, SixIsland_OutcastIsland_Text_CaspianIntro, SixIsland_OutcastIsland_Text_CaspianDefeat)
+    msgbox(format("There's a cave on the island. I've heard it has a different sort of Pokémon in it every time anybody tells the story."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_OutcastIsland_Text_CaspianIntro {
+    format("Keep to the middle! There are rocks on the left, rocks on the right, and me!")
+}
+
+text SixIsland_OutcastIsland_Text_CaspianDefeat {
+    format("Run aground!")
+}
+
+script SixIsland_OutcastIsland_EventScript_Nerys {
+    trainerbattle_single(TRAINER_NERYS, SixIsland_OutcastIsland_Text_NerysIntro, SixIsland_OutcastIsland_Text_NerysDefeat)
+    msgbox(format("If you swim here after dark, the Lanturn light the way between the rocks. It's the prettiest road on Six Island, and nobody had to build it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_OutcastIsland_Text_NerysIntro {
+    format("You're going all the way to the island? Good for you! Have a battle first. It'll warm you up.")
+}
+
+text SixIsland_OutcastIsland_Text_NerysDefeat {
+    format("That was bracing!")
+}

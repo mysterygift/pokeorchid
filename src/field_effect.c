@@ -18,6 +18,7 @@
 #include "gpu_regs.h"
 #include "main.h"
 #include "malloc.h"
+#include "map_preview_screen.h"
 #include "mirage_tower.h"
 #include "menu.h"
 #include "metatile_behavior.h"
@@ -1586,7 +1587,7 @@ static void Task_FlyIntoMap(u8 taskId)
     task = &gTasks[taskId];
     if (taskState == tWaitPaletteFadeIn)
     {
-        if (gPaletteFade.active)
+        if (gPaletteFade.active || FadeInMapPreviewScreenIsRunning())
         {
             return;
         }

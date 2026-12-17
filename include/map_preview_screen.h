@@ -45,25 +45,25 @@ enum MapPreviewScreenId
     MPS_TANOBY_CHAMBERS,
     MPS_ROCKET_WAREHOUSE,
     MPS_DESALINATION_PLANT,
+    MPS_PATTERN_BUSH,
     MPS_COUNT
 };
 
 enum MapPreviewScreenType
 {
-    MPS_TYPE_CAVE,
-    MPS_TYPE_FADE_IN,
-    MPS_TYPE_BASIC,
+    MPS_TYPE_CAVE,    // before the map loads, then white and the way into the cave
+    MPS_TYPE_FADE_IN, // over the map, then dissolves into it
+    MPS_TYPE_BASIC,   // before the map loads, then black
     MPS_TYPE_ANY
 };
 
 struct MapPreviewScreen
 {
     mapsec_u8_t mapsec;
-    enum MapPreviewScreenType type:2;
     u8 usesAllPalettes:1;
     u8 nameDisabled:1;
     u8 byMap:1;       // found by its map, not its map section: see GetMapPreviewId
-    u8 padding:3;
+    u8 padding:5;
     const u8 *name;   // if it isn't the map section's
     const void *tilesptr;
     const void *tilemapptr;
@@ -78,8 +78,12 @@ void MapPreview_OnContinue(void);
 bool32 MapPreview_ReplacesNamePopup(void);
 bool32 TryStartWalkInMapPreview(void);
 void ShowWalkInMapPreview(void);
+bool32 TakeWalkInMapPreview(void);
+bool32 MapPreview_WillShowFor(u32 mapGroup, u32 mapNum);
 bool32 CurrentMapHasPreviewScreen(enum MapPreviewScreenType type);
 bool32 FadeInMapPreviewScreenIsRunning(void);
+bool32 FadeInMapPreviewScreenIsLoading(void);
+void MapPreview_UpdateOamBuffer(void);
 void MapPreview_InitBgs(void);
 void MapPreview_LoadGfx(mapsec_u8_t mapsec);
 bool32 MapPreview_IsGfxLoadFinished(void);

@@ -36731,6 +36731,322 @@
           }
         },
         {
+          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "base_label": "gSevii_SixIslandAlteringCave",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_AMPHAROS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_FORRETRESS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_URSARING"
+              },
+              {
+                "min_level": 58,
+                "max_level": 61,
+                "species": "SPECIES_AMBIPOM"
+              },
+              {
+                "min_level": 58,
+                "max_level": 61,
+                "species": "SPECIES_STANTLER"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SHUCKLE"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SMEARGLE"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_SMEARGLE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SIX_ISLAND_PATTERN_BUSH",
+          "base_label": "gSevii_SixIslandPatternBush",
+          "land_mons": {
+            "encounter_rate": 21,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 59,
+                "species": "SPECIES_BUTTERFREE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 59,
+                "species": "SPECIES_BEEDRILL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_ARIADOS"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_LEDIAN"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_VOLBEAT"
+              },
+              {
+                "min_level": 57,
+                "max_level": 60,
+                "species": "SPECIES_ILLUMISE"
+              },
+              {
+                "min_level": 58,
+                "max_level": 61,
+                "species": "SPECIES_HERACROSS"
+              },
+              {
+                "min_level": 58,
+                "max_level": 61,
+                "species": "SPECIES_PINSIR"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_HERACROSS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_PINSIR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_HERACROSS"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_PINSIR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SIX_ISLAND_OUTCAST_ISLAND",
+          "base_label": "gSevii_SixIslandOutcastIsland",
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_SIX_ISLAND_GREEN_PATH",
+          "base_label": "gSevii_SixIslandGreenPath",
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_SIX_ISLAND_RUIN_VALLEY",
           "base_label": "sSixIslandRuinValley_FireRed",
           "land_mons": {

@@ -714,6 +714,14 @@
     "ThreeIsland_Gym",
     "FourIsland_Gym",
     "SevenIsland_Gym_1F",
-    "SevenIsland_Gym_B1F"
+    "SevenIsland_Gym_B1F",
+    "SixIsland_Gym",
+    "SixIsland_Gym_Hall",
+    "SixIsland_Gym_BehindCurtain",
+    "SixIsland_Gym_Stage",
+    "SixIsland_GreenPath",
+    "SixIsland_OutcastIsland",
+    "SixIsland_PatternBush",
+    "SixIsland_AlteringCave"
   ]
 }
