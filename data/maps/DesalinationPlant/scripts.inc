@@ -187,7 +187,7 @@ DesalinationPlant_EventScript_Afterwards::
 # 103 "data/maps/DesalinationPlant/scripts.pory"
 	delay 90
 # 104 "data/maps/DesalinationPlant/scripts.pory"
-	applymovement LOCALID_CAMERA, DesalinationPlant_EventScript_AtTheGate_Movement_3
+	applymovement LOCALID_CAMERA, DesalinationPlant_EventScript_Afterwards_Movement_1
 # 105 "data/maps/DesalinationPlant/scripts.pory"
 	waitmovement 0
 # 106 "data/maps/DesalinationPlant/scripts.pory"
@@ -199,11 +199,11 @@ DesalinationPlant_EventScript_Afterwards::
 # 109 "data/maps/DesalinationPlant/scripts.pory"
 	closemessage
 # 110 "data/maps/DesalinationPlant/scripts.pory"
-	applymovement LOCALID_DESALINATION_SURVIVOR, DesalinationPlant_EventScript_Afterwards_Movement_1
+	applymovement LOCALID_DESALINATION_SURVIVOR, DesalinationPlant_EventScript_Afterwards_Movement_2
 # 111 "data/maps/DesalinationPlant/scripts.pory"
 	waitmovement 0
 # 112 "data/maps/DesalinationPlant/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, DesalinationPlant_EventScript_Afterwards_Movement_2
+	applymovement OBJ_EVENT_ID_PLAYER, DesalinationPlant_EventScript_Afterwards_Movement_3
 # 113 "data/maps/DesalinationPlant/scripts.pory"
 	waitmovement 0
 # 114 "data/maps/DesalinationPlant/scripts.pory"
@@ -211,9 +211,9 @@ DesalinationPlant_EventScript_Afterwards::
 # 115 "data/maps/DesalinationPlant/scripts.pory"
 	closemessage
 # 116 "data/maps/DesalinationPlant/scripts.pory"
-	applymovement LOCALID_DESALINATION_HARU, DesalinationPlant_EventScript_Afterwards_Movement_3
+	applymovement LOCALID_DESALINATION_HARU, DesalinationPlant_EventScript_Afterwards_Movement_4
 # 117 "data/maps/DesalinationPlant/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, DesalinationPlant_EventScript_Afterwards_Movement_4
+	applymovement OBJ_EVENT_ID_PLAYER, DesalinationPlant_EventScript_Afterwards_Movement_5
 # 118 "data/maps/DesalinationPlant/scripts.pory"
 	waitmovement 0
 # 119 "data/maps/DesalinationPlant/scripts.pory"
@@ -291,30 +291,10 @@ DesalinationPlant_EventScript_AtTheGate_Movement_2:
 	walk_fast_up
 # 49 "data/maps/DesalinationPlant/scripts.pory"
 	walk_fast_up
-# 49 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_up
-# 49 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_up
-# 49 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_up
-# 49 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_up
-# 49 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_up
 	step_end
 
 # 52 "data/maps/DesalinationPlant/scripts.pory"
 DesalinationPlant_EventScript_AtTheGate_Movement_3:
-# 52 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_down
-# 52 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_down
-# 52 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_down
-# 52 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_down
-# 52 "data/maps/DesalinationPlant/scripts.pory"
-	walk_fast_down
 # 52 "data/maps/DesalinationPlant/scripts.pory"
 	walk_fast_down
 # 52 "data/maps/DesalinationPlant/scripts.pory"
@@ -387,8 +367,40 @@ DesalinationPlant_EventScript_Afterwards_Movement_0:
 	walk_up
 	step_end
 
-# 110 "data/maps/DesalinationPlant/scripts.pory"
+# 104 "data/maps/DesalinationPlant/scripts.pory"
 DesalinationPlant_EventScript_Afterwards_Movement_1:
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+# 104 "data/maps/DesalinationPlant/scripts.pory"
+	walk_fast_down
+	step_end
+
+# 110 "data/maps/DesalinationPlant/scripts.pory"
+DesalinationPlant_EventScript_Afterwards_Movement_2:
 # 110 "data/maps/DesalinationPlant/scripts.pory"
 	walk_right
 # 110 "data/maps/DesalinationPlant/scripts.pory"
@@ -398,13 +410,13 @@ DesalinationPlant_EventScript_Afterwards_Movement_1:
 	step_end
 
 # 112 "data/maps/DesalinationPlant/scripts.pory"
-DesalinationPlant_EventScript_Afterwards_Movement_2:
+DesalinationPlant_EventScript_Afterwards_Movement_3:
 # 112 "data/maps/DesalinationPlant/scripts.pory"
 	face_left
 	step_end
 
 # 116 "data/maps/DesalinationPlant/scripts.pory"
-DesalinationPlant_EventScript_Afterwards_Movement_3:
+DesalinationPlant_EventScript_Afterwards_Movement_4:
 # 116 "data/maps/DesalinationPlant/scripts.pory"
 	face_left
 # 116 "data/maps/DesalinationPlant/scripts.pory"
@@ -412,7 +424,7 @@ DesalinationPlant_EventScript_Afterwards_Movement_3:
 	step_end
 
 # 117 "data/maps/DesalinationPlant/scripts.pory"
-DesalinationPlant_EventScript_Afterwards_Movement_4:
+DesalinationPlant_EventScript_Afterwards_Movement_5:
 # 117 "data/maps/DesalinationPlant/scripts.pory"
 	face_right
 	step_end

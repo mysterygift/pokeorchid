@@ -46,10 +46,10 @@ script DesalinationPlant_EventScript_AtTheGate {
     closemessage
     applymovement(LOCALID_DESALINATION_HARU, moves(face_up))
     special(SpawnCameraObject)
-    applymovement(LOCALID_CAMERA, moves(walk_fast_up * 14))
+    applymovement(LOCALID_CAMERA, moves(walk_fast_up * 9))
     waitmovement(0)
     delay(50)
-    applymovement(LOCALID_CAMERA, moves(walk_fast_down * 14))
+    applymovement(LOCALID_CAMERA, moves(walk_fast_down * 9))
     waitmovement(0)
     special(RemoveCameraObject)
     applymovement(LOCALID_DESALINATION_HARU, moves(face_down))

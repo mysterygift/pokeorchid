@@ -119,20 +119,20 @@ text Route315_Text_JeroenPost {
     format("No ship's docked at the plant for two days. They're usually in and out like the tide.")
 }
 
-script Route315_EventScript_Murali {
-    trainerbattle_single(TRAINER_MURALI, Route315_Text_MuraliIntro, Route315_Text_MuraliDefeat)
-    msgbox(Route315_Text_MuraliPost, MSGBOX_AUTOCLOSE)
+script Route315_EventScript_Selvam {
+    trainerbattle_single(TRAINER_SELVAM, Route315_Text_SelvamIntro, Route315_Text_SelvamDefeat)
+    msgbox(Route315_Text_SelvamPost, MSGBOX_AUTOCLOSE)
 }
 
-text Route315_Text_MuraliIntro {
+text Route315_Text_SelvamIntro {
     format("You found my clearing! That means a battle. My rule.")
 }
 
-text Route315_Text_MuraliDefeat {
+text Route315_Text_SelvamDefeat {
     format("And now it's your clearing.")
 }
 
-text Route315_Text_MuraliPost {
+text Route315_Text_SelvamPost {
     format("I camp here for the quiet. Last night there were trucks on the plant's road, with no lights on.")
 }
 

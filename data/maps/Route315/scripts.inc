@@ -75,11 +75,11 @@ Route315_EventScript_Jeroen::
 	return
 
 
-Route315_EventScript_Murali::
+Route315_EventScript_Selvam::
 # 123 "data/maps/Route315/scripts.pory"
-	trainerbattle_single TRAINER_MURALI, Route315_Text_MuraliIntro, Route315_Text_MuraliDefeat
+	trainerbattle_single TRAINER_SELVAM, Route315_Text_SelvamIntro, Route315_Text_SelvamDefeat
 # 124 "data/maps/Route315/scripts.pory"
-	msgbox Route315_Text_MuraliPost, MSGBOX_AUTOCLOSE
+	msgbox Route315_Text_SelvamPost, MSGBOX_AUTOCLOSE
 	return
 
 
@@ -218,16 +218,16 @@ Route315_Text_JeroenPost::
 	.string "days. They're usually in and out like the\l"
 	.string "tide.$"
 
-Route315_Text_MuraliIntro::
+Route315_Text_SelvamIntro::
 # 127 "data/maps/Route315/scripts.pory"
 	.string "You found my clearing! That means a\n"
 	.string "battle. My rule.$"
 
-Route315_Text_MuraliDefeat::
+Route315_Text_SelvamDefeat::
 # 131 "data/maps/Route315/scripts.pory"
 	.string "And now it's your clearing.$"
 
-Route315_Text_MuraliPost::
+Route315_Text_SelvamPost::
 # 135 "data/maps/Route315/scripts.pory"
 	.string "I camp here for the quiet. Last night\n"
 	.string "there were trucks on the plant's road,\l"

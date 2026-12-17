@@ -434,7 +434,7 @@
 #define TRAINER_ROBERT_3                    410
 #define TRAINER_ROBERT_4                    411
 #define TRAINER_ROBERT_5                    412
-#define TRAINER_MURALI                      413  // Route 315 (was TRAINER_ALEX)
+#define TRAINER_SELVAM                      413  // Route 315 (was TRAINER_ALEX)
 #define TRAINER_ZI_YANG                     414  // Route 315 (was TRAINER_BECK)
 #define TRAINER_GRUNT_ROUTE_315_1          415  // Route 315 (was TRAINER_YASU)
 #define TRAINER_GRUNT_ROUTE_315_2          416  // Route 315 (was TRAINER_TAKASHI)
