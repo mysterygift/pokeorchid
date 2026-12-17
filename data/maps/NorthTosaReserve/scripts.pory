@@ -1,16 +1,164 @@
-mapscripts NorthTosaReserve_MapScripts {}
+// North Tosa Reserve. The wells by its three ponds go by VAR_WATER_PLANT_STATE, like the site at Kantu Falls: a layout for each stage
+// (dev_scripts/water_plant/install_site.py), and people behind FLAG_TEMP_WATER_SITE_HIDE_1 to _7, set by src/water_plant.c
+mapscripts NorthTosaReserve_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        switch (var(VAR_WATER_PLANT_STATE)) {
+            case WATER_PLANT_APPROVED:
+                setmaplayoutindex(LAYOUT_NORTH_TOSA_RESERVE_PEGS)
+            case WATER_PLANT_DIGGING:
+                setmaplayoutindex(LAYOUT_NORTH_TOSA_RESERVE_DIGGING)
+            case WATER_PLANT_BUILDING:
+            case WATER_PLANT_COURTNEY_BEATEN:
+                setmaplayoutindex(LAYOUT_NORTH_TOSA_RESERVE_WELLS)
+            case WATER_PLANT_WARM_RIVER:
+                setmaplayoutindex(LAYOUT_NORTH_TOSA_RESERVE_WARM_PONDS)
+            case WATER_PLANT_OPEN:
+                setmaplayoutindex(LAYOUT_NORTH_TOSA_RESERVE_FILLED_IN)
+        }
+    }
+}
 
 script NorthTosaReserve_EventScript_PlaceholderSign {
     msgbox(format("North Tosa Reserve. A sprawling nature reserve at the heart of the Tosa region, home to all manner of species. Pokémon Rangers watch over it; invasive species from other regions are a growing problem. Placeholder map."), MSGBOX_SIGN)
 }
 
-// --- route_people.py (generated) ---
-
-script NorthTosaReserve_EventScript_Route1 {
-    msgbox(format("Rangers patrol the Tosa Reserve to protect the native Pokémon. Lately we spend most of our time tracking invasive species."), MSGBOX_NPC)
+script NorthTosaReserve_EventScript_Ranger {
+    lock
+    faceplayer
+    switch (var(VAR_WATER_PLANT_STATE)) {
+        case WATER_PLANT_PETITION:
+            msgbox(format("They want to dig by all three ponds. I asked if the Pokémon could sign, too."))
+        case WATER_PLANT_APPROVED:
+            msgbox(format("They've marked out three spots. One of the flags has already been eaten."))
+        case WATER_PLANT_DIGGING:
+            msgbox(format("The Surskit have moved to the middle pond. They didn't sign anything."))
+        case WATER_PLANT_BUILDING:
+            msgbox(format("The pumps run all day, so the Pokémon only come to drink at night now."))
+        case WATER_PLANT_WARM_RIVER:
+            msgbox(format("The ponds are over their banks, and the Pokémon won't go near the water."))
+        case WATER_PLANT_COURTNEY_BEATEN:
+            msgbox(format("The pumps are off, and I can hear the insects again. It's wonderful!"))
+        case WATER_PLANT_OPEN:
+            msgbox(format("We filled in the last well this morning. The Lotad came to watch."))
+        default:
+            msgbox(format("Rangers patrol the Tosa Reserve to protect the native Pokémon. Lately we spend most of our time tracking invasive species."))
+    }
+    release
 }
 
-script NorthTosaReserve_EventScript_Route2 {
-    msgbox(format("Professor Palm asked me to count the Pokémon here. The numbers keep changing every year."), MSGBOX_NPC)
+script NorthTosaReserve_EventScript_Scientist {
+    lock
+    faceplayer
+    switch (var(VAR_WATER_PLANT_STATE)) {
+        case WATER_PLANT_PETITION:
+            msgbox(format("I've put a peg in each pond, right at the water line. If the water drops, I'll know."))
+        case WATER_PLANT_APPROVED:
+            msgbox(format("My pegs get mixed up with theirs. Mine are the ones without a flag."))
+        case WATER_PLANT_DIGGING:
+        case WATER_PLANT_BUILDING:
+            msgbox(format("The pond's down by a hand, and they said it would be a finger."))
+        case WATER_PLANT_WARM_RIVER:
+            msgbox(format("The pond's back up, and it's warm. That isn't good news. It's melt."))
+        case WATER_PLANT_COURTNEY_BEATEN:
+            msgbox(format("The pond's cold again, and it's gone back down. I'm glad, for once."))
+        case WATER_PLANT_OPEN:
+            msgbox(format("The south pond won't come all the way back. I've left the peg in."))
+        default:
+            msgbox(format("Professor Palm asked me to count the Pokémon here. The numbers keep changing every year."))
+    }
+    release
 }
-// --- end route_people.py ---
+
+script NorthTosaReserve_EventScript_OfficialM {
+    msgbox(format("There's plenty of water under here. Three small wells won't hurt anybody."), MSGBOX_NPC)
+}
+
+script NorthTosaReserve_EventScript_OfficialF {
+    msgbox(format("The map says there's enough for ten years. It doesn't mention year eleven."), MSGBOX_NPC)
+}
+
+script NorthTosaReserve_EventScript_Worker1 {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_APPROVED) {
+        msgbox(format("This is the spot. We'll be finished before the Pokémon even notice."))
+    } else {
+        msgbox(format("We're twelve metres down, and the rope's still going."))
+    }
+    release
+}
+
+script NorthTosaReserve_EventScript_Worker2 {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_APPROVED) {
+        msgbox(format("Please don't move the peg. It took us all morning to agree on it."))
+    } else {
+        msgbox(format("Something pushes the earth back in every night. We've stopped asking what."))
+    }
+    release
+}
+
+script NorthTosaReserve_EventScript_Worker3 {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_APPROVED) {
+        msgbox(format("It's a lovely pond. I'm only looking at it. The digging's going to be over here."))
+    } else {
+        msgbox(format("We've struck water! There's more down there than you'd think."))
+    }
+    release
+}
+
+script NorthTosaReserve_EventScript_Worker4 {
+    msgbox(format("The pond's gone down a bit since we started. I expect it's the heat."), MSGBOX_NPC)
+}
+
+// What stands on each patch. Every one only says something while it's there, as the next stage puts something else on the square
+script NorthTosaReserve_EventScript_Peg {
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_APPROVED) {
+        msgbox(format("It's a peg with a red flag on it. There's a drop of water on the flag."), MSGBOX_SIGN)
+    }
+}
+
+script NorthTosaReserve_EventScript_Hole {
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_DIGGING) {
+        msgbox(format("It's a very deep hole. You can hear water a long way down."), MSGBOX_SIGN)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The earth's been raked smooth. Little green shoots are coming up already."), MSGBOX_SIGN)
+    }
+}
+
+script NorthTosaReserve_EventScript_Shed {
+    switch (var(VAR_WATER_PLANT_STATE)) {
+        case WATER_PLANT_BUILDING:
+        case WATER_PLANT_WARM_RIVER:
+            msgbox(format("Tosa Water Board\nThis well belongs to everybody."), MSGBOX_SIGN)
+        case WATER_PLANT_COURTNEY_BEATEN:
+            msgbox(format("Tosa Water Board\nThis well will be filled in soon."), MSGBOX_SIGN)
+    }
+}
+
+script NorthTosaReserve_EventScript_Pump {
+    switch (var(VAR_WATER_PLANT_STATE)) {
+        case WATER_PLANT_BUILDING:
+            msgbox(format("{PLAYER} worked the handle. The water's cold and clear."), MSGBOX_SIGN)
+        case WATER_PLANT_WARM_RIVER:
+            msgbox(format("{PLAYER} worked the handle. The water's warm!"), MSGBOX_SIGN)
+        case WATER_PLANT_COURTNEY_BEATEN:
+            msgbox(format("The handle's been tied down with string."), MSGBOX_SIGN)
+    }
+}
+
+// --- stage 7 ---
+script NorthTosaReserve_EventScript_PlantingRanger {
+    msgbox(format("People from Timah City planted these trees. The holes were already dug!"), MSGBOX_NPC)
+}
+
+script NorthTosaReserve_EventScript_PlantingBoy {
+    msgbox(format("That one's mine! It's already taller than my thumb."), MSGBOX_NPC)
+}
+
+script NorthTosaReserve_EventScript_PlantingGirl {
+    msgbox(format("I gave mine too much water. The Ranger says that's a nice problem to have."), MSGBOX_NPC)
+}

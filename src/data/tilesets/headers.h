@@ -2706,3 +2706,15 @@ const struct Tileset gTileset_KantuFallsCentre =
     .metatileAttributes = gMetatileAttributes_KantuFallsCentre,
     .callback = NULL,
 };
+
+// The Reserve's wells (dev_scripts/water_plant/install_site.py): gTileset_TosaReserve as North Tosa Reserve uses it, with the wells at every stage
+const struct Tileset gTileset_TosaReserveWells =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TosaReserveWells,
+    .palettes = gTilesetPalettes_TosaReserveWells,
+    .metatiles = gMetatiles_TosaReserveWells,
+    .metatileAttributes = gMetatileAttributes_TosaReserveWells,
+    .callback = NULL,
+};

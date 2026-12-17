@@ -672,3 +672,6 @@ const u16 gMetatileAttributes_KantuFallsRiver[] = INCBIN_U16("data/tilesets/seco
 
 const u16 gMetatiles_KantuFallsCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_centre/metatiles.bin");
 const u16 gMetatileAttributes_KantuFallsCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_centre/metatile_attributes.bin");
+
+const u16 gMetatiles_TosaReserveWells[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_wells/metatiles.bin");
+const u16 gMetatileAttributes_TosaReserveWells[] = INCBIN_U16("data/tilesets/secondary/tosa_reserve_wells/metatile_attributes.bin");

@@ -8877,6 +8877,61 @@
       "border_filepath": "data/layouts/KantuFalls_Centre/border.bin",
       "blockdata_filepath": "data/layouts/KantuFalls_Centre/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_PEGS",
+      "name": "NorthTosaReserve_Pegs_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_Pegs/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_Pegs/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_DIGGING",
+      "name": "NorthTosaReserve_Digging_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_Digging/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_Digging/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_WELLS",
+      "name": "NorthTosaReserve_Wells_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_Wells/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_Wells/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_WARM_PONDS",
+      "name": "NorthTosaReserve_WarmPonds_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_WarmPonds/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_WarmPonds/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTH_TOSA_RESERVE_FILLED_IN",
+      "name": "NorthTosaReserve_FilledIn_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TosaReserveWells",
+      "border_filepath": "data/layouts/NorthTosaReserve_FilledIn/border.bin",
+      "blockdata_filepath": "data/layouts/NorthTosaReserve_FilledIn/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
