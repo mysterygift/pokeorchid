@@ -39,7 +39,7 @@ SECTIONS = [
       ("47", "The membrane hall", "The whole membrane hall. The blue pumps are back.")]),
     ("redraw", "Tiles redrawn in the game", """<p><b>The ones you picked are on dev:</b> the new pipes, valve basins, grille and boulders. The pipes changed on Route 315 too.</p>
 <p>The chimneys, hand wheels, channels, broken walls and giant boiler are as they were.</p>""",
-     [("34", "Each tile in its old and new version, beside vanilla's", "Each piece: the second pass, the third, and the nearest one in vanilla Emerald. Only the ones you picked went in.")]),
+     [("34", "Each tile in its old and new version, beside vanilla's", "Each piece: the second pass, the third, and the nearest one in vanilla Emerald. This is the sheet you picked from, so its heading is from before they went in.")]),
     ("game", "In the game", """<p><b>It's built, and on dev.</b> You can play it from the shut road in Inka City to the crater.</p>
 <p>It follows on from the Power Plant now. To jump straight to it, open the debug menu, switch on "Power Plant won" in Flags &amp; Vars, then go to Inka City. "Desal. Plant gone" skips to the end of the story, or sets it back to the start.</p>
 <p>The battles work, but I tested them with the Pokémon's HP changed by hand. How hard they are is for you to judge.</p>""",

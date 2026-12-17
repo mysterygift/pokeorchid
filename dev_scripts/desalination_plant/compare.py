@@ -106,7 +106,7 @@ def sheet(path, title, notes, rows, old, cols=2, s=3):
         d.text((12, 40 + 18 * i), n, fill=kit.DIM, font=kit.font(14))
     for c, x, y in put:
         out.paste(c, (x, y))
-    out.save(kit.OUT + "/" + path)
+    kit.keep(out, path)
     print(path, out.size)
 
 
