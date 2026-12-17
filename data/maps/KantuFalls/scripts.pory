@@ -126,14 +126,103 @@ script KantuFalls_EventScript_SageBelow {
     release
 }
 
-// W4: at WATER_PLANT_WARM_RIVER this sage gives the player Waterfall
+// At WATER_PLANT_WARM_RIVER the sage is down on the shore (src/water_plant.c), and gives the player Waterfall
 script KantuFalls_EventScript_Sage {
     lock
     faceplayer
+    if (!flag(FLAG_RECEIVED_HM_WATERFALL) && var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_WARM_RIVER) {
+        if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
+            msgbox(format("Sage: So you are {PLAYER}. They speak of you in every town in Tosa."))
+            msgbox(format("Sage: Seven Leaders have trusted you with a Badge. That is no small thing."))
+            msgbox(format("Sage: I have been watching your Pokémon. They trust you completely."))
+            msgbox(format("Sage: Nobody can be given that kind of trust. You have earned it."))
+            msgbox(format("Sage: This river is cold. It has been cold since before there was a temple."))
+            msgbox(format("Sage: It has always come down to us, and now somebody must go up."))
+        } else {
+            msgbox(format("Sage: You went up to the Peak without this. The river must have carried you."))
+        }
+        msgbox(format("Sage: My teacher gave me this, and I would like you to have it."))
+        giveitem(ITEM_HM_WATERFALL)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Sage: Your bag is full. The river and I can wait."))
+            release
+            end
+        }
+        setflag(FLAG_RECEIVED_HM_WATERFALL)
+        msgbox(format("Sage: With Waterfall, your Pokémon can climb as the river falls."))
+    }
     if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
-        msgbox(format("This pool has been cold for as long as anybody can remember.\pSomething has changed on the Peak."))
+        msgbox(format("Sage: Follow the water up. It starts in a cave, under the ice."))
     } else {
         msgbox(format("This is the quietest of the pools. Even the water seems to whisper."))
+    }
+    release
+}
+
+// --- the warm river ---
+// src/water_plant.c starts this in the first town the player reaches at WATER_PLANT_WARM_RIVER
+script KantuFalls_EventScript_MeruCall {
+    lockall
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(format("Meru: Is that {PLAYER}? It's Meru, from Faber. The river's gone warm.\pMeru: It's up to the second step as well, and it hasn't rained for weeks.\pMeru: Everybody's thrilled, but I'm not. That's the mountain coming down.\pMeru: Please go to Kantu Falls. There's a sage there who wants to meet you."))
+    waitmessage
+    closemessage
+    releaseall
+}
+
+// The triggers wait for VAR_TEMP_E to be 1. Two are across Route 304's road, and Haru comes to meet the player
+script KantuFalls_EventScript_HaruRoadNorth {
+    lockall
+    applymovement(LOCALID_KANTU_FALLS_HARU, moves(emote_exclamation_mark, walk_up, walk_right * 2))
+    waitmovement(0)
+    turnobject(LOCALID_PLAYER, DIR_WEST)
+    call(KantuFalls_EventScript_HaruAsks)
+    releaseall
+}
+
+script KantuFalls_EventScript_HaruRoadSouth {
+    lockall
+    applymovement(LOCALID_KANTU_FALLS_HARU, moves(emote_exclamation_mark, walk_right * 2))
+    waitmovement(0)
+    turnobject(LOCALID_PLAYER, DIR_WEST)
+    call(KantuFalls_EventScript_HaruAsks)
+    releaseall
+}
+
+// The other two are on the way to the sage, for somebody who came from the south. Haru calls over from the road
+script KantuFalls_EventScript_HaruPoolside {
+    lockall
+    applymovement(LOCALID_KANTU_FALLS_HARU, moves(face_left, emote_exclamation_mark))
+    waitmovement(0)
+    turnobject(LOCALID_PLAYER, DIR_EAST)
+    call(KantuFalls_EventScript_HaruAsks)
+    releaseall
+}
+
+script KantuFalls_EventScript_HaruAsks {
+    setvar(VAR_TEMP_E, 0)
+    setflag(FLAG_KANTU_FALLS_HARU_SEEN)
+    msgbox(format("Haru: {PLAYER}! I've just seen the woman with the gauge, and she went UP."))
+    msgbox(format("Haru: If the ice caps go, all of this goes with them, right down to the sea."))
+    if (flag(FLAG_RECEIVED_HM_WATERFALL)) {
+        msgbox(format("Haru: I'll get everybody off the river. Please go and turn it off!"))
+    } else {
+        msgbox(format("Haru: I'll get everybody off the river. That sage by the pool knows the way up!"))
+    }
+    closemessage
+    return
+}
+
+script KantuFalls_EventScript_Haru {
+    lock
+    faceplayer
+    if (!flag(FLAG_KANTU_FALLS_HARU_SEEN)) {
+        call(KantuFalls_EventScript_HaruAsks)
+    } elif (flag(FLAG_RECEIVED_HM_WATERFALL)) {
+        msgbox(format("Haru: Go on up! I'll have everybody off the river by the time you're back."))
+    } else {
+        msgbox(format("Haru: The sage by the pool has been asking for you. Please hurry!"))
     }
     release
 }

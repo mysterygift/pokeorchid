@@ -748,8 +748,8 @@
 #define FLAG_ITEM_POWER_PLANT_STORES_MAX_REVIVE  0x2AE // Orchid: Power Plant item ball, the basement's stores (was FLAG_UNUSED_0x2AE)
 #define FLAG_DESALINATION_RECEIVED_BIG_PEARL  0x2AF // Orchid: the membrane hall's engineer has given away what was stuck in the intake (was FLAG_UNUSED_0x2AF)
 #define FLAG_TYCOON_CHOI_FINISHED                                   0x2B0 // Orchid: Tycoon Choi has been beaten for good, in the sea cave by Furong Village. Pak's last battle waits for this (docs/orchid/tycoon_choi_part_two.md) (was FLAG_UNUSED_0x2B0)
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
+#define FLAG_KANTU_FALLS_MERU_CALLED  0x2B1 // Meru has rung about the warm river (was FLAG_UNUSED_0x2B1)
+#define FLAG_KANTU_FALLS_HARU_SEEN    0x2B2 // Kantu Falls: Haru has asked the player to go up the Peak (was FLAG_UNUSED_0x2B2)
 #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
 #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
 #define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag

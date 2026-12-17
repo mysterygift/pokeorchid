@@ -287,288 +287,486 @@ KantuFalls_EventScript_Sage::
 # 132 "data/maps/KantuFalls/scripts.pory"
 	faceplayer
 # 133 "data/maps/KantuFalls/scripts.pory"
-	compare VAR_WATER_PLANT_STATE, WATER_PLANT_WARM_RIVER
-	goto_if_eq KantuFalls_EventScript_Sage_2
-# 136 "data/maps/KantuFalls/scripts.pory"
-	msgbox KantuFalls_EventScript_Sage_Text_1
+	goto_if_unset FLAG_RECEIVED_HM_WATERFALL, KantuFalls_EventScript_Sage_3
 KantuFalls_EventScript_Sage_1:
-# 138 "data/maps/KantuFalls/scripts.pory"
+# 154 "data/maps/KantuFalls/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_WARM_RIVER
+	goto_if_eq KantuFalls_EventScript_Sage_7
+# 157 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_11
+KantuFalls_EventScript_Sage_6:
+# 159 "data/maps/KantuFalls/scripts.pory"
 	release
 	return
 
 KantuFalls_EventScript_Sage_2:
 # 134 "data/maps/KantuFalls/scripts.pory"
-	msgbox KantuFalls_EventScript_Sage_Text_0
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_WARM_RIVER
+	goto_if_eq KantuFalls_EventScript_Sage_11
+# 142 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_6
+KantuFalls_EventScript_Sage_10:
+# 144 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_7
+# 145 "data/maps/KantuFalls/scripts.pory"
+	giveitem ITEM_HM_WATERFALL
+# 146 "data/maps/KantuFalls/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq KantuFalls_EventScript_Sage_15
+# 151 "data/maps/KantuFalls/scripts.pory"
+	setflag FLAG_RECEIVED_HM_WATERFALL
+# 152 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_9
 	goto KantuFalls_EventScript_Sage_1
+
+KantuFalls_EventScript_Sage_3:
+# 133 "data/maps/KantuFalls/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_WARM_RIVER
+	goto_if_ge KantuFalls_EventScript_Sage_2
+	goto KantuFalls_EventScript_Sage_1
+
+KantuFalls_EventScript_Sage_7:
+# 155 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_10
+	goto KantuFalls_EventScript_Sage_6
+
+KantuFalls_EventScript_Sage_11:
+# 135 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_0
+# 136 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_1
+# 137 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_2
+# 138 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_3
+# 139 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_4
+# 140 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_5
+	goto KantuFalls_EventScript_Sage_10
+
+KantuFalls_EventScript_Sage_15:
+# 147 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Sage_Text_8
+# 148 "data/maps/KantuFalls/scripts.pory"
+	release
+	end
+
+
+KantuFalls_EventScript_MeruCall::
+# 165 "data/maps/KantuFalls/scripts.pory"
+	lockall
+# 166 "data/maps/KantuFalls/scripts.pory"
+	playse SE_POKENAV_CALL
+# 167 "data/maps/KantuFalls/scripts.pory"
+	waitse
+# 168 "data/maps/KantuFalls/scripts.pory"
+	pokenavcall KantuFalls_EventScript_MeruCall_Text_0
+# 169 "data/maps/KantuFalls/scripts.pory"
+	waitmessage
+# 170 "data/maps/KantuFalls/scripts.pory"
+	closemessage
+# 171 "data/maps/KantuFalls/scripts.pory"
+	releaseall
+	return
+
+
+KantuFalls_EventScript_HaruRoadNorth::
+# 176 "data/maps/KantuFalls/scripts.pory"
+	lockall
+# 177 "data/maps/KantuFalls/scripts.pory"
+	applymovement LOCALID_KANTU_FALLS_HARU, KantuFalls_EventScript_HaruRoadNorth_Movement_0
+# 178 "data/maps/KantuFalls/scripts.pory"
+	waitmovement 0
+# 179 "data/maps/KantuFalls/scripts.pory"
+	turnobject LOCALID_PLAYER, DIR_WEST
+# 180 "data/maps/KantuFalls/scripts.pory"
+	call KantuFalls_EventScript_HaruAsks
+# 181 "data/maps/KantuFalls/scripts.pory"
+	releaseall
+	return
+
+
+KantuFalls_EventScript_HaruRoadSouth::
+# 185 "data/maps/KantuFalls/scripts.pory"
+	lockall
+# 186 "data/maps/KantuFalls/scripts.pory"
+	applymovement LOCALID_KANTU_FALLS_HARU, KantuFalls_EventScript_HaruRoadSouth_Movement_0
+# 187 "data/maps/KantuFalls/scripts.pory"
+	waitmovement 0
+# 188 "data/maps/KantuFalls/scripts.pory"
+	turnobject LOCALID_PLAYER, DIR_WEST
+# 189 "data/maps/KantuFalls/scripts.pory"
+	call KantuFalls_EventScript_HaruAsks
+# 190 "data/maps/KantuFalls/scripts.pory"
+	releaseall
+	return
+
+
+KantuFalls_EventScript_HaruPoolside::
+# 195 "data/maps/KantuFalls/scripts.pory"
+	lockall
+# 196 "data/maps/KantuFalls/scripts.pory"
+	applymovement LOCALID_KANTU_FALLS_HARU, KantuFalls_EventScript_HaruPoolside_Movement_0
+# 197 "data/maps/KantuFalls/scripts.pory"
+	waitmovement 0
+# 198 "data/maps/KantuFalls/scripts.pory"
+	turnobject LOCALID_PLAYER, DIR_EAST
+# 199 "data/maps/KantuFalls/scripts.pory"
+	call KantuFalls_EventScript_HaruAsks
+# 200 "data/maps/KantuFalls/scripts.pory"
+	releaseall
+	return
+
+
+KantuFalls_EventScript_HaruAsks::
+# 204 "data/maps/KantuFalls/scripts.pory"
+	setvar VAR_TEMP_E, 0
+# 205 "data/maps/KantuFalls/scripts.pory"
+	setflag FLAG_KANTU_FALLS_HARU_SEEN
+# 206 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_HaruAsks_Text_0
+# 207 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_HaruAsks_Text_1
+# 208 "data/maps/KantuFalls/scripts.pory"
+	goto_if_set FLAG_RECEIVED_HM_WATERFALL, KantuFalls_EventScript_HaruAsks_2
+# 211 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_HaruAsks_Text_3
+KantuFalls_EventScript_HaruAsks_1:
+# 213 "data/maps/KantuFalls/scripts.pory"
+	closemessage
+	return
+
+KantuFalls_EventScript_HaruAsks_2:
+# 209 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_HaruAsks_Text_2
+	goto KantuFalls_EventScript_HaruAsks_1
+
+
+KantuFalls_EventScript_Haru::
+# 218 "data/maps/KantuFalls/scripts.pory"
+	lock
+# 219 "data/maps/KantuFalls/scripts.pory"
+	faceplayer
+# 220 "data/maps/KantuFalls/scripts.pory"
+	goto_if_unset FLAG_KANTU_FALLS_HARU_SEEN, KantuFalls_EventScript_Haru_2
+# 222 "data/maps/KantuFalls/scripts.pory"
+	goto_if_set FLAG_RECEIVED_HM_WATERFALL, KantuFalls_EventScript_Haru_3
+# 225 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Haru_Text_1
+KantuFalls_EventScript_Haru_1:
+# 227 "data/maps/KantuFalls/scripts.pory"
+	release
+	return
+
+KantuFalls_EventScript_Haru_2:
+# 221 "data/maps/KantuFalls/scripts.pory"
+	call KantuFalls_EventScript_HaruAsks
+	goto KantuFalls_EventScript_Haru_1
+
+KantuFalls_EventScript_Haru_3:
+# 223 "data/maps/KantuFalls/scripts.pory"
+	msgbox KantuFalls_EventScript_Haru_Text_0
+	goto KantuFalls_EventScript_Haru_1
 
 
 KantuFalls_EventScript_Board::
-# 143 "data/maps/KantuFalls/scripts.pory"
+# 232 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Board_Text_0, MSGBOX_SIGN
 	return
 
 
 KantuFalls_EventScript_Official::
-# 147 "data/maps/KantuFalls/scripts.pory"
+# 236 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Official_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_Surveyor::
-# 151 "data/maps/KantuFalls/scripts.pory"
+# 240 "data/maps/KantuFalls/scripts.pory"
 	lock
-# 152 "data/maps/KantuFalls/scripts.pory"
+# 241 "data/maps/KantuFalls/scripts.pory"
 	faceplayer
-# 153 "data/maps/KantuFalls/scripts.pory"
+# 242 "data/maps/KantuFalls/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_APPROVED
 	goto_if_eq KantuFalls_EventScript_Surveyor_2
-# 156 "data/maps/KantuFalls/scripts.pory"
+# 245 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Surveyor_Text_1
 KantuFalls_EventScript_Surveyor_1:
-# 158 "data/maps/KantuFalls/scripts.pory"
+# 247 "data/maps/KantuFalls/scripts.pory"
 	release
 	return
 
 KantuFalls_EventScript_Surveyor_2:
-# 154 "data/maps/KantuFalls/scripts.pory"
+# 243 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Surveyor_Text_0
 	goto KantuFalls_EventScript_Surveyor_1
 
 
 KantuFalls_EventScript_Counter::
-# 163 "data/maps/KantuFalls/scripts.pory"
+# 252 "data/maps/KantuFalls/scripts.pory"
 	lock
-# 164 "data/maps/KantuFalls/scripts.pory"
+# 253 "data/maps/KantuFalls/scripts.pory"
 	faceplayer
-# 165 "data/maps/KantuFalls/scripts.pory"
+# 254 "data/maps/KantuFalls/scripts.pory"
 	switch VAR_WATER_PLANT_STATE
-# 166 "data/maps/KantuFalls/scripts.pory"
+# 255 "data/maps/KantuFalls/scripts.pory"
 	case WATER_PLANT_APPROVED, KantuFalls_EventScript_Counter_3
-# 168 "data/maps/KantuFalls/scripts.pory"
+# 257 "data/maps/KantuFalls/scripts.pory"
 	case WATER_PLANT_BUILDING, KantuFalls_EventScript_Counter_4
-# 170 "data/maps/KantuFalls/scripts.pory"
+# 259 "data/maps/KantuFalls/scripts.pory"
 	case WATER_PLANT_WARM_RIVER, KantuFalls_EventScript_Counter_5
-# 173 "data/maps/KantuFalls/scripts.pory"
+# 262 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Counter_Text_3
 KantuFalls_EventScript_Counter_1:
-# 175 "data/maps/KantuFalls/scripts.pory"
+# 264 "data/maps/KantuFalls/scripts.pory"
 	release
 	return
 
 KantuFalls_EventScript_Counter_3:
-# 167 "data/maps/KantuFalls/scripts.pory"
+# 256 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Counter_Text_0
 	goto KantuFalls_EventScript_Counter_1
 
 KantuFalls_EventScript_Counter_4:
-# 169 "data/maps/KantuFalls/scripts.pory"
+# 258 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Counter_Text_1
 	goto KantuFalls_EventScript_Counter_1
 
 KantuFalls_EventScript_Counter_5:
-# 171 "data/maps/KantuFalls/scripts.pory"
+# 260 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Counter_Text_2
 	goto KantuFalls_EventScript_Counter_1
 
 
 KantuFalls_EventScript_Hiker::
-# 179 "data/maps/KantuFalls/scripts.pory"
+# 268 "data/maps/KantuFalls/scripts.pory"
 	lock
-# 180 "data/maps/KantuFalls/scripts.pory"
+# 269 "data/maps/KantuFalls/scripts.pory"
 	faceplayer
-# 181 "data/maps/KantuFalls/scripts.pory"
+# 270 "data/maps/KantuFalls/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
 	goto_if_eq KantuFalls_EventScript_Hiker_2
-# 184 "data/maps/KantuFalls/scripts.pory"
+# 273 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Hiker_Text_1
 KantuFalls_EventScript_Hiker_1:
-# 186 "data/maps/KantuFalls/scripts.pory"
+# 275 "data/maps/KantuFalls/scripts.pory"
 	release
 	return
 
 KantuFalls_EventScript_Hiker_2:
-# 182 "data/maps/KantuFalls/scripts.pory"
+# 271 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Hiker_Text_0
 	goto KantuFalls_EventScript_Hiker_1
 
 
 KantuFalls_EventScript_Worker1::
-# 190 "data/maps/KantuFalls/scripts.pory"
+# 279 "data/maps/KantuFalls/scripts.pory"
 	lock
-# 191 "data/maps/KantuFalls/scripts.pory"
+# 280 "data/maps/KantuFalls/scripts.pory"
 	faceplayer
-# 192 "data/maps/KantuFalls/scripts.pory"
+# 281 "data/maps/KantuFalls/scripts.pory"
 	switch VAR_WATER_PLANT_STATE
-# 193 "data/maps/KantuFalls/scripts.pory"
+# 282 "data/maps/KantuFalls/scripts.pory"
 	case WATER_PLANT_APPROVED, KantuFalls_EventScript_Worker1_3
-# 195 "data/maps/KantuFalls/scripts.pory"
+# 284 "data/maps/KantuFalls/scripts.pory"
 	case WATER_PLANT_DIGGING, KantuFalls_EventScript_Worker1_4
-# 197 "data/maps/KantuFalls/scripts.pory"
+# 286 "data/maps/KantuFalls/scripts.pory"
 	case WATER_PLANT_BUILDING, KantuFalls_EventScript_Worker1_5
-# 200 "data/maps/KantuFalls/scripts.pory"
+# 289 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Worker1_Text_3
 KantuFalls_EventScript_Worker1_1:
-# 202 "data/maps/KantuFalls/scripts.pory"
+# 291 "data/maps/KantuFalls/scripts.pory"
 	release
 	return
 
 KantuFalls_EventScript_Worker1_3:
-# 194 "data/maps/KantuFalls/scripts.pory"
+# 283 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Worker1_Text_0
 	goto KantuFalls_EventScript_Worker1_1
 
 KantuFalls_EventScript_Worker1_4:
-# 196 "data/maps/KantuFalls/scripts.pory"
+# 285 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Worker1_Text_1
 	goto KantuFalls_EventScript_Worker1_1
 
 KantuFalls_EventScript_Worker1_5:
-# 198 "data/maps/KantuFalls/scripts.pory"
+# 287 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Worker1_Text_2
 	goto KantuFalls_EventScript_Worker1_1
 
 
 KantuFalls_EventScript_Worker2::
-# 206 "data/maps/KantuFalls/scripts.pory"
+# 295 "data/maps/KantuFalls/scripts.pory"
 	lock
-# 207 "data/maps/KantuFalls/scripts.pory"
+# 296 "data/maps/KantuFalls/scripts.pory"
 	faceplayer
-# 208 "data/maps/KantuFalls/scripts.pory"
+# 297 "data/maps/KantuFalls/scripts.pory"
 	switch VAR_WATER_PLANT_STATE
-# 209 "data/maps/KantuFalls/scripts.pory"
+# 298 "data/maps/KantuFalls/scripts.pory"
 	case WATER_PLANT_DIGGING, KantuFalls_EventScript_Worker2_3
-# 211 "data/maps/KantuFalls/scripts.pory"
+# 300 "data/maps/KantuFalls/scripts.pory"
 	case WATER_PLANT_BUILDING, KantuFalls_EventScript_Worker2_4
-# 214 "data/maps/KantuFalls/scripts.pory"
+# 303 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Worker2_Text_2
 KantuFalls_EventScript_Worker2_1:
-# 216 "data/maps/KantuFalls/scripts.pory"
+# 305 "data/maps/KantuFalls/scripts.pory"
 	release
 	return
 
 KantuFalls_EventScript_Worker2_3:
-# 210 "data/maps/KantuFalls/scripts.pory"
+# 299 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Worker2_Text_0
 	goto KantuFalls_EventScript_Worker2_1
 
 KantuFalls_EventScript_Worker2_4:
-# 212 "data/maps/KantuFalls/scripts.pory"
+# 301 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Worker2_Text_1
 	goto KantuFalls_EventScript_Worker2_1
 
 
 KantuFalls_EventScript_Worker3::
-# 220 "data/maps/KantuFalls/scripts.pory"
+# 309 "data/maps/KantuFalls/scripts.pory"
 	lock
-# 221 "data/maps/KantuFalls/scripts.pory"
+# 310 "data/maps/KantuFalls/scripts.pory"
 	faceplayer
-# 222 "data/maps/KantuFalls/scripts.pory"
+# 311 "data/maps/KantuFalls/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
 	goto_if_eq KantuFalls_EventScript_Worker3_2
-# 225 "data/maps/KantuFalls/scripts.pory"
+# 314 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Worker3_Text_1
 KantuFalls_EventScript_Worker3_1:
-# 227 "data/maps/KantuFalls/scripts.pory"
+# 316 "data/maps/KantuFalls/scripts.pory"
 	release
 	return
 
 KantuFalls_EventScript_Worker3_2:
-# 223 "data/maps/KantuFalls/scripts.pory"
+# 312 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Worker3_Text_0
 	goto KantuFalls_EventScript_Worker3_1
 
 
 KantuFalls_EventScript_Ranger::
-# 231 "data/maps/KantuFalls/scripts.pory"
+# 320 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Ranger_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_SiteSign::
-# 236 "data/maps/KantuFalls/scripts.pory"
+# 325 "data/maps/KantuFalls/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
 	goto_if_eq KantuFalls_EventScript_SiteSign_1
 	return
 
 KantuFalls_EventScript_SiteSign_1:
-# 237 "data/maps/KantuFalls/scripts.pory"
+# 326 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_SiteSign_Text_0, MSGBOX_SIGN
 	return
 
 
 KantuFalls_EventScript_MapBoard::
-# 242 "data/maps/KantuFalls/scripts.pory"
+# 331 "data/maps/KantuFalls/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq KantuFalls_EventScript_MapBoard_1
 	return
 
 KantuFalls_EventScript_MapBoard_1:
-# 243 "data/maps/KantuFalls/scripts.pory"
+# 332 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_MapBoard_Text_0, MSGBOX_SIGN
 	return
 
 
 KantuFalls_EventScript_Door::
-# 249 "data/maps/KantuFalls/scripts.pory"
+# 338 "data/maps/KantuFalls/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq KantuFalls_EventScript_Door_1
-# 251 "data/maps/KantuFalls/scripts.pory"
+# 340 "data/maps/KantuFalls/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_BUILDING
 	goto_if_ge KantuFalls_EventScript_Door_2
 	return
 
 KantuFalls_EventScript_Door_1:
-# 250 "data/maps/KantuFalls/scripts.pory"
+# 339 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Door_Text_0, MSGBOX_SIGN
 	return
 
 KantuFalls_EventScript_Door_2:
-# 252 "data/maps/KantuFalls/scripts.pory"
+# 341 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_Door_Text_1, MSGBOX_SIGN
 	return
 
 
 KantuFalls_EventScript_CentreRanger::
-# 258 "data/maps/KantuFalls/scripts.pory"
+# 347 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreRanger_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreBoy::
-# 262 "data/maps/KantuFalls/scripts.pory"
+# 351 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreBoy_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreGirl::
-# 266 "data/maps/KantuFalls/scripts.pory"
+# 355 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreGirl_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreParent::
-# 270 "data/maps/KantuFalls/scripts.pory"
+# 359 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreParent_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreLittleBoy::
-# 274 "data/maps/KantuFalls/scripts.pory"
+# 363 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreLittleBoy_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentrePicnicker::
-# 278 "data/maps/KantuFalls/scripts.pory"
+# 367 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentrePicnicker_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreCamper::
-# 282 "data/maps/KantuFalls/scripts.pory"
+# 371 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreCamper_Text_0, MSGBOX_NPC
 	return
 
+
+# 177 "data/maps/KantuFalls/scripts.pory"
+KantuFalls_EventScript_HaruRoadNorth_Movement_0:
+# 177 "data/maps/KantuFalls/scripts.pory"
+	emote_exclamation_mark
+# 177 "data/maps/KantuFalls/scripts.pory"
+	walk_up
+# 177 "data/maps/KantuFalls/scripts.pory"
+	walk_right
+# 177 "data/maps/KantuFalls/scripts.pory"
+	walk_right
+	step_end
+
+# 186 "data/maps/KantuFalls/scripts.pory"
+KantuFalls_EventScript_HaruRoadSouth_Movement_0:
+# 186 "data/maps/KantuFalls/scripts.pory"
+	emote_exclamation_mark
+# 186 "data/maps/KantuFalls/scripts.pory"
+	walk_right
+# 186 "data/maps/KantuFalls/scripts.pory"
+	walk_right
+	step_end
+
+# 196 "data/maps/KantuFalls/scripts.pory"
+KantuFalls_EventScript_HaruPoolside_Movement_0:
+# 196 "data/maps/KantuFalls/scripts.pory"
+	face_left
+# 196 "data/maps/KantuFalls/scripts.pory"
+	emote_exclamation_mark
+	step_end
 
 KantuFalls_EventScript_PlaceholderSign_Text_0:
 # 23 "data/maps/KantuFalls/scripts.pory"
@@ -674,172 +872,262 @@ KantuFalls_EventScript_SageBelow_Text_1:
 	.string "they've never been late.$"
 
 KantuFalls_EventScript_Sage_Text_0:
-# 134 "data/maps/KantuFalls/scripts.pory"
-	.string "This pool has been cold for as long as\n"
-	.string "anybody can remember.\p"
-	.string "Something has changed on the Peak.$"
+# 135 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: So you are {PLAYER}. They speak\n"
+	.string "of you in every town in Tosa.$"
 
 KantuFalls_EventScript_Sage_Text_1:
 # 136 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: Seven Leaders have trusted you\n"
+	.string "with a Badge. That is no small thing.$"
+
+KantuFalls_EventScript_Sage_Text_2:
+# 137 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: I have been watching your\n"
+	.string "Pokémon. They trust you completely.$"
+
+KantuFalls_EventScript_Sage_Text_3:
+# 138 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: Nobody can be given that kind of\n"
+	.string "trust. You have earned it.$"
+
+KantuFalls_EventScript_Sage_Text_4:
+# 139 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: This river is cold. It has been\n"
+	.string "cold since before there was a temple.$"
+
+KantuFalls_EventScript_Sage_Text_5:
+# 140 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: It has always come down to us,\n"
+	.string "and now somebody must go up.$"
+
+KantuFalls_EventScript_Sage_Text_6:
+# 142 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: You went up to the Peak without\n"
+	.string "this. The river must have carried you.$"
+
+KantuFalls_EventScript_Sage_Text_7:
+# 144 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: My teacher gave me this, and I\n"
+	.string "would like you to have it.$"
+
+KantuFalls_EventScript_Sage_Text_8:
+# 147 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: Your bag is full. The river and I\n"
+	.string "can wait.$"
+
+KantuFalls_EventScript_Sage_Text_9:
+# 152 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: With Waterfall, your Pokémon can\n"
+	.string "climb as the river falls.$"
+
+KantuFalls_EventScript_Sage_Text_10:
+# 155 "data/maps/KantuFalls/scripts.pory"
+	.string "Sage: Follow the water up. It starts in\n"
+	.string "a cave, under the ice.$"
+
+KantuFalls_EventScript_Sage_Text_11:
+# 157 "data/maps/KantuFalls/scripts.pory"
 	.string "This is the quietest of the pools. Even\n"
 	.string "the water seems to whisper.$"
 
+KantuFalls_EventScript_MeruCall_Text_0:
+# 168 "data/maps/KantuFalls/scripts.pory"
+	.string "Meru: Is that {PLAYER}? It's Meru,\n"
+	.string "from Faber. The river's gone warm.\p"
+	.string "Meru: It's up to the second step as\n"
+	.string "well, and it hasn't rained for weeks.\p"
+	.string "Meru: Everybody's thrilled, but I'm not.\n"
+	.string "That's the mountain coming down.\p"
+	.string "Meru: Please go to Kantu Falls. There's\n"
+	.string "a sage there who wants to meet you.$"
+
+KantuFalls_EventScript_HaruAsks_Text_0:
+# 206 "data/maps/KantuFalls/scripts.pory"
+	.string "Haru: {PLAYER}! I've just seen the\n"
+	.string "woman with the gauge, and she went UP.$"
+
+KantuFalls_EventScript_HaruAsks_Text_1:
+# 207 "data/maps/KantuFalls/scripts.pory"
+	.string "Haru: If the ice caps go, all of this\n"
+	.string "goes with them, right down to the sea.$"
+
+KantuFalls_EventScript_HaruAsks_Text_2:
+# 209 "data/maps/KantuFalls/scripts.pory"
+	.string "Haru: I'll get everybody off the river.\n"
+	.string "Please go and turn it off!$"
+
+KantuFalls_EventScript_HaruAsks_Text_3:
+# 211 "data/maps/KantuFalls/scripts.pory"
+	.string "Haru: I'll get everybody off the river.\n"
+	.string "That sage by the pool knows the way up!$"
+
+KantuFalls_EventScript_Haru_Text_0:
+# 223 "data/maps/KantuFalls/scripts.pory"
+	.string "Haru: Go on up! I'll have everybody off\n"
+	.string "the river by the time you're back.$"
+
+KantuFalls_EventScript_Haru_Text_1:
+# 225 "data/maps/KantuFalls/scripts.pory"
+	.string "Haru: The sage by the pool has been\n"
+	.string "asking for you. Please hurry!$"
+
 KantuFalls_EventScript_Board_Text_0:
-# 143 "data/maps/KantuFalls/scripts.pory"
+# 232 "data/maps/KantuFalls/scripts.pory"
 	.string "Tosa Water Board\n"
 	.string "A new water plant is proposed here.\p"
 	.string "Have your say! You can sign the\n"
 	.string "petition in five towns.$"
 
 KantuFalls_EventScript_Official_Text_0:
-# 147 "data/maps/KantuFalls/scripts.pory"
+# 236 "data/maps/KantuFalls/scripts.pory"
 	.string "It's only a field today. I'm asking\n"
 	.string "people to imagine a small pump house.$"
 
 KantuFalls_EventScript_Surveyor_Text_0:
-# 154 "data/maps/KantuFalls/scripts.pory"
+# 243 "data/maps/KantuFalls/scripts.pory"
 	.string "I've measured this field four times. The\n"
 	.string "field never changes. The budget does.$"
 
 KantuFalls_EventScript_Surveyor_Text_1:
-# 156 "data/maps/KantuFalls/scripts.pory"
+# 245 "data/maps/KantuFalls/scripts.pory"
 	.string "The river's four degrees warmer than\n"
 	.string "last week.\p"
 	.string "Rivers don't do that by themselves.$"
 
 KantuFalls_EventScript_Counter_Text_0:
-# 167 "data/maps/KantuFalls/scripts.pory"
+# 256 "data/maps/KantuFalls/scripts.pory"
 	.string "Ten pegs yesterday, and ten today. I'll\n"
 	.string "be back tomorrow to count them again.$"
 
 KantuFalls_EventScript_Counter_Text_1:
-# 169 "data/maps/KantuFalls/scripts.pory"
+# 258 "data/maps/KantuFalls/scripts.pory"
 	.string "They said it would be small. I've\n"
 	.string "counted an awful lot of beams.$"
 
 KantuFalls_EventScript_Counter_Text_2:
-# 171 "data/maps/KantuFalls/scripts.pory"
+# 260 "data/maps/KantuFalls/scripts.pory"
 	.string "The pool's over its edge, and nobody has\n"
 	.string "turned a tap.$"
 
 KantuFalls_EventScript_Counter_Text_3:
-# 173 "data/maps/KantuFalls/scripts.pory"
+# 262 "data/maps/KantuFalls/scripts.pory"
 	.string "I came to count the pegs, and there are\n"
 	.string "none! It's my favourite number.$"
 
 KantuFalls_EventScript_Hiker_Text_0:
-# 182 "data/maps/KantuFalls/scripts.pory"
+# 271 "data/maps/KantuFalls/scripts.pory"
 	.string "I used to eat my lunch right there. Now\n"
 	.string "there's a hole where my lunch goes.$"
 
 KantuFalls_EventScript_Hiker_Text_1:
-# 184 "data/maps/KantuFalls/scripts.pory"
+# 273 "data/maps/KantuFalls/scripts.pory"
 	.string "That box in the pool takes the water in.\n"
 	.string "They say it only sips.$"
 
 KantuFalls_EventScript_Worker1_Text_0:
-# 194 "data/maps/KantuFalls/scripts.pory"
+# 283 "data/maps/KantuFalls/scripts.pory"
 	.string "Mind the tape! It's a field now, but it'll\n"
 	.string "be a pump house by the time you're back.$"
 
 KantuFalls_EventScript_Worker1_Text_1:
-# 196 "data/maps/KantuFalls/scripts.pory"
+# 285 "data/maps/KantuFalls/scripts.pory"
 	.string "We hit rock at two metres. The building\n"
 	.string "likes it, but my back doesn't.$"
 
 KantuFalls_EventScript_Worker1_Text_2:
-# 198 "data/maps/KantuFalls/scripts.pory"
+# 287 "data/maps/KantuFalls/scripts.pory"
 	.string "The walls are up! The roof's going to be\n"
 	.string "blue, to match the water.$"
 
 KantuFalls_EventScript_Worker1_Text_3:
-# 200 "data/maps/KantuFalls/scripts.pory"
+# 289 "data/maps/KantuFalls/scripts.pory"
 	.string "The beds filled up overnight, and we\n"
 	.string "haven't even joined up the pipe!$"
 
 KantuFalls_EventScript_Worker2_Text_0:
-# 210 "data/maps/KantuFalls/scripts.pory"
+# 299 "data/maps/KantuFalls/scripts.pory"
 	.string "This hole's for a filter bed. The water\n"
 	.string "gets cleaned by running through sand.$"
 
 KantuFalls_EventScript_Worker2_Text_1:
-# 212 "data/maps/KantuFalls/scripts.pory"
+# 301 "data/maps/KantuFalls/scripts.pory"
 	.string "Don't lean on the scaffolding. I put it\n"
 	.string "up, so I should know.$"
 
 KantuFalls_EventScript_Worker2_Text_2:
-# 214 "data/maps/KantuFalls/scripts.pory"
+# 303 "data/maps/KantuFalls/scripts.pory"
 	.string "I'm not going back on that roof until we\n"
 	.string "know where the water's coming from.$"
 
 KantuFalls_EventScript_Worker3_Text_0:
-# 223 "data/maps/KantuFalls/scripts.pory"
+# 312 "data/maps/KantuFalls/scripts.pory"
 	.string "That lorry came all the way from Changu\n"
 	.string "City. It's had a longer day than I have.$"
 
 KantuFalls_EventScript_Worker3_Text_1:
-# 225 "data/maps/KantuFalls/scripts.pory"
+# 314 "data/maps/KantuFalls/scripts.pory"
 	.string "The water will run from the top bed to\n"
 	.string "the bottom one, then under the road.$"
 
 KantuFalls_EventScript_Ranger_Text_0:
-# 231 "data/maps/KantuFalls/scripts.pory"
+# 320 "data/maps/KantuFalls/scripts.pory"
 	.string "The work here has stopped for good.\n"
 	.string "They're rebuilding by Inka City instead.\p"
 	.string "The falls are staying just as they are.$"
 
 KantuFalls_EventScript_SiteSign_Text_0:
-# 237 "data/maps/KantuFalls/scripts.pory"
+# 326 "data/maps/KantuFalls/scripts.pory"
 	.string "Tosa Water Board\n"
 	.string "All work on this site has stopped.$"
 
 KantuFalls_EventScript_MapBoard_Text_0:
-# 243 "data/maps/KantuFalls/scripts.pory"
+# 332 "data/maps/KantuFalls/scripts.pory"
 	.string "It's a map of the Tosa Reserve. There's\n"
 	.string "a little Lotad on every pond.$"
 
 KantuFalls_EventScript_Door_Text_0:
-# 250 "data/maps/KantuFalls/scripts.pory"
+# 339 "data/maps/KantuFalls/scripts.pory"
 	.string "The doors are shut. Somebody's moving\n"
 	.string "something heavy inside.$"
 
 KantuFalls_EventScript_Door_Text_1:
-# 252 "data/maps/KantuFalls/scripts.pory"
+# 341 "data/maps/KantuFalls/scripts.pory"
 	.string "The doorway's boarded up.$"
 
 KantuFalls_EventScript_CentreRanger_Text_0:
-# 258 "data/maps/KantuFalls/scripts.pory"
+# 347 "data/maps/KantuFalls/scripts.pory"
 	.string "This was going to be a pump house. Now\n"
 	.string "it's a visitor centre!\p"
 	.string "It'll show people what lives in the\n"
 	.string "Reserve, and why it needs looking after.$"
 
 KantuFalls_EventScript_CentreBoy_Text_0:
-# 262 "data/maps/KantuFalls/scripts.pory"
+# 351 "data/maps/KantuFalls/scripts.pory"
 	.string "That Lotad hasn't moved for an hour. I\n"
 	.string "haven't, either. I think I'm winning.$"
 
 KantuFalls_EventScript_CentreGirl_Text_0:
-# 266 "data/maps/KantuFalls/scripts.pory"
+# 355 "data/maps/KantuFalls/scripts.pory"
 	.string "The Marill keeps going under the little\n"
 	.string "waterfall and coming back out again!$"
 
 KantuFalls_EventScript_CentreParent_Text_0:
-# 270 "data/maps/KantuFalls/scripts.pory"
+# 359 "data/maps/KantuFalls/scripts.pory"
 	.string "We only came to look at the ponds. I've\n"
 	.string "been told we live here now.$"
 
 KantuFalls_EventScript_CentreLittleBoy_Text_0:
-# 274 "data/maps/KantuFalls/scripts.pory"
+# 363 "data/maps/KantuFalls/scripts.pory"
 	.string "When I grow up, I'm going to be a Ranger!\n"
 	.string "Or a Lotad.$"
 
 KantuFalls_EventScript_CentrePicnicker_Text_0:
-# 278 "data/maps/KantuFalls/scripts.pory"
+# 367 "data/maps/KantuFalls/scripts.pory"
 	.string "I signed for the plant, and I was wrong.\n"
 	.string "It's a much better place for a picnic.$"
 
 KantuFalls_EventScript_CentreCamper_Text_0:
-# 282 "data/maps/KantuFalls/scripts.pory"
+# 371 "data/maps/KantuFalls/scripts.pory"
 	.string "They dug those ponds for us, but the\n"
 	.string "Pokémon got here first!$"

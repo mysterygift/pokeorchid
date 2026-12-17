@@ -24,8 +24,8 @@ SIGNS = {"SiteSign": (6,), "MapBoard": (7,), "Door": (4, 6, 7), "Peg": (2,), "Ho
 WAYS = {"KantuFalls": ((53, 39), (49, 42), (52, 60), (37, 56), (63, 41)), "NorthTosaReserve": ((28, 12), (27, 55), (20, 92))}
 V = "VAR_WATER_PLANT_STATE", "VAR_WATER_PLANT_TOWN"
 M = "MAP_KANTU_FALLS", "MAP_ROUTE304", "MAP_NORTH_TOSA_RESERVE"
-c = play.constants(["%s - VARS_START" % v for v in V] + list(M))
-VV, MM = dict(zip(V, c)), dict(zip(M, c[len(V):]))
+c = play.constants(["%s - VARS_START" % v for v in V] + list(M) + ["FLAG_KANTU_FALLS_HARU_SEEN"])
+VV, MM, HARU = dict(zip(V, c)), dict(zip(M, c[len(V):-1])), c[-1]
 G = play.Game(sys.argv[1], sys.argv[2])
 e = G.e
 stored = lambda p: list(struct.unpack("<%dH" % (os.path.getsize(p) // 2), open(p, "rb").read()))
@@ -123,6 +123,7 @@ def look(m, n):
 
 def stage(m, n):
     var("VAR_WATER_PLANT_STATE", n)
+    G.flag(HARU, 1)                                                  # Haru's meeting on the road (W4) has its own test, play_up.py
     if m == "KantuFalls":
         warp("MAP_ROUTE304")
         var("VAR_WATER_PLANT_STATE", n)

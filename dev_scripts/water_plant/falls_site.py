@@ -158,7 +158,8 @@ def beds(m, state):
     F.put(m, W.sluice(), 50, YARD[0] - 1, ("sluice",), dy=3)
 
 
-FLOOD = [(x, 42) for x in range(44, 49)] + [(39, 57), (40, 57), (38, 57), (42, 58), (43, 58), (45, 59), (46, 59), (47, 59), (39, 50), (38, 51), (37, 52), (36, 53), (48, 60)]
+# (48, 40) is the hopping stone in the pool. With the intake in, a surfer couldn't get past it to the falls
+FLOOD = [(x, 42) for x in range(44, 49)] + [(48, 40), (39, 57), (40, 57), (38, 57), (42, 58), (43, 58), (45, 59), (46, 59), (47, 59), (39, 50), (38, 51), (37, 52), (36, 53), (48, 60)]
 
 
 def flood(m):
