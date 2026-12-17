@@ -359,6 +359,12 @@
       "map": "MAP_OLDALE_TOWN",
       "x": 31,
       "y": 7
+    },
+    {
+      "id": "HEAL_LOCATION_BATTLE_RESORT",
+      "map": "MAP_BATTLE_RESORT",
+      "x": 37,
+      "y": 19
     }
   ]
 }

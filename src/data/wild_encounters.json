@@ -13765,6 +13765,362 @@
           }
         },
         {
+          "map": "MAP_RESORT_BOARDWALK",
+          "base_label": "gResortBoardwalk",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PALAFIN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MANTINE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_WISHIWASHI"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TORPESQUID"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_RESORT_BOARDWALK",
+          "base_label": "gResortBoardwalk_Night",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_JELLICENT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_BRUXISH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_WISHIWASHI"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TORPESQUID"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_BATTLE_RESORT",
+          "base_label": "gBattleResort",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PALAFIN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_LUVDISC"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_GOREBYSS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_HUNTAIL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_BATTLE_RESORT",
+          "base_label": "gBattleResort_Night",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_JELLICENT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 28,
+                "max_level": 33,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_LUMINEON"
+              },
+              {
+                "min_level": 50,
+                "max_level": 58,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_GOREBYSS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_HUNTAIL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 66,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsMoneanChamber_FireRed",
           "land_mons": {

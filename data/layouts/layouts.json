@@ -8089,6 +8089,39 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_BATTLE_RESORT",
+      "name": "BattleResort_Layout",
+      "width": 66,
+      "height": 64,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattleResort",
+      "border_filepath": "data/layouts/BattleResort/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RESORT_BOARDWALK",
+      "name": "ResortBoardwalk_Layout",
+      "width": 58,
+      "height": 58,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ResortBoardwalk",
+      "border_filepath": "data/layouts/ResortBoardwalk/border.bin",
+      "blockdata_filepath": "data/layouts/ResortBoardwalk/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_RESORT_INN",
+      "name": "BattleResort_Inn_Layout",
+      "width": 12,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonDayCare",
+      "border_filepath": "data/layouts/BattleResort_Inn/border.bin",
+      "blockdata_filepath": "data/layouts/BattleResort_Inn/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_PINESTAMP_RANCH_HANDS",
       "name": "PinestampRanch_Hands_Layout",
       "width": 48,

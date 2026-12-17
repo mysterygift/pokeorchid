@@ -1,0 +1,117 @@
+// Battle Resort, before its villa has an owner worth visiting: half the houses are shut. Doors, terraces and what comes later: docs/orchid/battle_resort.md
+mapscripts BattleResort_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_BATTLE_RESORT)
+    }
+}
+
+script BattleResort_EventScript_Sign {
+    msgbox(format("Battle Resort\n“Peace, quiet and a sea view.”"), MSGBOX_SIGN)
+}
+
+script BattleResort_EventScript_InnSign {
+    msgbox(format("The Cove Inn\nRooms, baths and breakfast"), MSGBOX_SIGN)
+}
+
+script BattleResort_EventScript_ExchangeSign {
+    msgbox(format("Exchange Corner\nSpend your Battle Points here!"), MSGBOX_SIGN)
+}
+
+script BattleResort_EventScript_CafeSign {
+    msgbox(format("Café Kopi Kosong\nOne battle a day with our guest"), MSGBOX_SIGN)
+}
+
+script BattleResort_EventScript_FurnitureDoor {
+    msgbox(format("It's locked. Through the window, there's furniture under dust sheets."), MSGBOX_SIGN)
+}
+
+script BattleResort_EventScript_PalaceDoor {
+    msgbox(format("The old palace is shut. The bolts haven't been drawn in years."), MSGBOX_SIGN)
+}
+
+script BattleResort_EventScript_ContestDoor {
+    msgbox(format("It's locked. Inside there's one big, empty room."), MSGBOX_SIGN)
+}
+
+script BattleResort_EventScript_Sailor {
+    msgbox(format("I used to row the guests over from Corral City. Then they built the boardwalk. Now I just sit here and look nautical."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_Gentleman {
+    msgbox(format("Hardly anybody lives here yet. That's exactly what I'm paying for."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_Lass {
+    msgbox(format("That big house lights up every night. I've never seen anyone go in."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_OldMan {
+    msgbox(format("They painted it, they polished it, and nobody moved in. A town needs people, not just houses."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_OldWoman {
+    msgbox(format("The old palace was here long before the houses. There was music in it once."), MSGBOX_NPC)
+}
+
+script BattleResort_EventScript_Cook {
+    msgbox(format("The inn's breakfast is famous! Well, it will be. Once somebody stays there."), MSGBOX_NPC)
+}
+
+// Two guards keep everybody off the headland until the player comes for the owner (docs/orchid/battle_resort.md, "Getting to Pak").
+// The one at the bridge can be got round by surfing to the beach beyond it, so the one at the villa's steps is the one that counts.
+script BattleResort_EventScript_BridgeGuard {
+    lock
+    faceplayer
+    msgbox(BattleResort_Text_NoVisitors)
+    applymovement(LOCALID_BATTLE_RESORT_BRIDGE_GUARD, BattleResort_Movement_FaceRight)
+    waitmovement(0)
+    release
+}
+
+script BattleResort_EventScript_BridgeTrigger {
+    lockall
+    applymovement(LOCALID_BATTLE_RESORT_BRIDGE_GUARD, BattleResort_Movement_FaceDown)
+    applymovement(OBJ_EVENT_ID_PLAYER, BattleResort_Movement_FaceUp)
+    waitmovement(0)
+    msgbox(BattleResort_Text_NoVisitors)
+    applymovement(OBJ_EVENT_ID_PLAYER, BattleResort_Movement_WalkRight)
+    applymovement(LOCALID_BATTLE_RESORT_BRIDGE_GUARD, BattleResort_Movement_FaceRight)
+    waitmovement(0)
+    releaseall
+}
+
+script BattleResort_EventScript_StepsGuard {
+    lock
+    faceplayer
+    msgbox(BattleResort_Text_NotUpHere)
+    applymovement(LOCALID_BATTLE_RESORT_STEPS_GUARD, BattleResort_Movement_FaceDown)
+    waitmovement(0)
+    release
+}
+
+script BattleResort_EventScript_StepsTrigger {
+    lockall
+    applymovement(LOCALID_BATTLE_RESORT_STEPS_GUARD, BattleResort_Movement_FaceRight)
+    applymovement(OBJ_EVENT_ID_PLAYER, BattleResort_Movement_FaceLeft)
+    waitmovement(0)
+    msgbox(BattleResort_Text_NotUpHere)
+    applymovement(OBJ_EVENT_ID_PLAYER, BattleResort_Movement_WalkDown)
+    applymovement(LOCALID_BATTLE_RESORT_STEPS_GUARD, BattleResort_Movement_FaceDown)
+    waitmovement(0)
+    releaseall
+}
+
+text BattleResort_Text_NoVisitors {
+    format("The owner isn't receiving visitors.")
+}
+
+text BattleResort_Text_NotUpHere {
+    format("How did you get past the bridge?\pNever mind. The owner isn't receiving visitors, wet or dry.")
+}
+
+movement BattleResort_Movement_FaceRight { walk_in_place_faster_right }
+movement BattleResort_Movement_FaceLeft { walk_in_place_faster_left }
+movement BattleResort_Movement_FaceUp { walk_in_place_faster_up }
+movement BattleResort_Movement_FaceDown { walk_in_place_faster_down }
+movement BattleResort_Movement_WalkRight { walk_right }
+movement BattleResort_Movement_WalkDown { walk_down }

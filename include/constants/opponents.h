@@ -248,28 +248,28 @@
 #define TRAINER_DONALD                      224  // FREE
 #define TRAINER_TAYLOR                      225  // FREE
 #define TRAINER_JEFFREY_1                   226
-#define TRAINER_DEREK                       227  // FREE
+#define TRAINER_ADELINE                     227  // Resort boardwalk (was TRAINER_DEREK)
 #define TRAINER_JEFFREY_2                   228
 #define TRAINER_JEFFREY_3                   229
 #define TRAINER_JEFFREY_4                   230
 #define TRAINER_JEFFREY_5                   231
-#define TRAINER_EDWARD                      232  // FREE
+#define TRAINER_MAARTEN                     232  // Resort boardwalk (was TRAINER_EDWARD)
 #define TRAINER_PRESTON                     233
 #define TRAINER_VIRGIL                      234
 #define TRAINER_BLAKE                       235
-#define TRAINER_WILLIAM                     236  // FREE
-#define TRAINER_JOSHUA                      237  // FREE
+#define TRAINER_CHERYL                      236  // Resort boardwalk (was TRAINER_WILLIAM)
+#define TRAINER_HUI_XIN                     237  // Resort boardwalk (was TRAINER_JOSHUA)
 #define TRAINER_CAMERON_1                   238
 #define TRAINER_CAMERON_2                   239
 #define TRAINER_CAMERON_3                   240
 #define TRAINER_CAMERON_4                   241
 #define TRAINER_CAMERON_5                   242
-#define TRAINER_JACLYN                      243  // FREE
+#define TRAINER_SULAIMAN                    243  // Resort boardwalk (was TRAINER_JACLYN)
 #define TRAINER_HANNAH                      244
 #define TRAINER_SAMANTHA                    245
 #define TRAINER_MAURA                       246
-#define TRAINER_KAYLA                       247  // FREE
-#define TRAINER_ALEXIS                      248  // FREE
+#define TRAINER_TECK_WAH                    247  // Resort boardwalk (was TRAINER_KAYLA)
+#define TRAINER_SWEE_KENG                   248  // Resort boardwalk (was TRAINER_ALEXIS)
 #define TRAINER_JACKI_1                     249
 #define TRAINER_JACKI_2                     250
 #define TRAINER_JACKI_3                     251
@@ -307,7 +307,7 @@
 #define TRAINER_KAREN_3                     283
 #define TRAINER_KAREN_4                     284
 #define TRAINER_KAREN_5                     285
-#define TRAINER_KATE_AND_JOY                286  // FREE
+#define TRAINER_GERALDINE                   286  // Resort boardwalk (was TRAINER_KATE_AND_JOY)
 #define TRAINER_ANNA_AND_MEG_1              287
 #define TRAINER_ANNA_AND_MEG_2              288
 #define TRAINER_ANNA_AND_MEG_3              289
@@ -355,15 +355,15 @@
 #define TRAINER_CALVIN_5                    331
 #define TRAINER_WEE_KIAT                    332  // Changu Gym (was TRAINER_EDDIE)
 #define TRAINER_BOON_HUAT                   333  // Changu Gym (was TRAINER_ALLEN)
-#define TRAINER_TIMMY                       334  // FREE
+#define TRAINER_FAIZAL                      334  // Resort boardwalk (was TRAINER_TIMMY)
 #define TRAINER_HARU_CHAMPION               335
-#define TRAINER_ANDREW                      336  // FREE
-#define TRAINER_IVAN                        337  // FREE
-#define TRAINER_CLAUDE                      338  // FREE
+#define TRAINER_HARPREET                    336  // Resort boardwalk (was TRAINER_ANDREW)
+#define TRAINER_EUGENE                      337  // Resort boardwalk (was TRAINER_IVAN)
+#define TRAINER_AH_HOCK                     338  // Resort boardwalk (was TRAINER_CLAUDE)
 #define TRAINER_ELLIOT_1                    339
 #define TRAINER_PERRIN                      340  // Route 401 (was TRAINER_NED)
 #define TRAINER_DMITRI                      341  // Route 401 (was TRAINER_DALE)
-#define TRAINER_NOLAN                       342  // FREE
+#define TRAINER_JOOST                       342  // Resort boardwalk (was TRAINER_NOLAN)
 #define TRAINER_TIMO                        343  // Route 401 (was TRAINER_BARNY)
 #define TRAINER_ANSEL                       344  // Route 401 (was TRAINER_WADE)
 #define TRAINER_MARIT                       345  // Route 401 (was TRAINER_CARTER)
@@ -372,8 +372,8 @@
 #define TRAINER_ELLIOT_4                    348
 #define TRAINER_ELLIOT_5                    349
 #define TRAINER_ALDOUS                      350  // Route 401 (was TRAINER_RONALD)
-#define TRAINER_JACOB                       351  // FREE
-#define TRAINER_ANTHONY                     352  // FREE
+#define TRAINER_AZRI                        351  // Resort boardwalk (was TRAINER_JACOB)
+#define TRAINER_MADAM_ONG                   352  // Battle Resort café (was TRAINER_ANTHONY)
 #define TRAINER_BENJAMIN_1                  353
 #define TRAINER_BENJAMIN_2                  354
 #define TRAINER_BENJAMIN_3                  355
@@ -395,20 +395,20 @@
 #define TRAINER_MARIA_3                     371
 #define TRAINER_MARIA_4                     372
 #define TRAINER_MARIA_5                     373
-#define TRAINER_CAMDEN                      374  // FREE
+#define TRAINER_LESTER                      374  // Battle Resort café (was TRAINER_CAMDEN)
 #define TRAINER_INGRID                      375  // Silph Co., Ube City (was TRAINER_DEMETRIUS)
 #define TRAINER_ISAIAH_1                    376
 #define TRAINER_PABLO_1                     377
-#define TRAINER_CHASE                       378  // FREE
+#define TRAINER_RUKMINI                     378  // Battle Resort café (was TRAINER_CHASE)
 #define TRAINER_ISAIAH_2                    379
 #define TRAINER_ISAIAH_3                    380
 #define TRAINER_ISAIAH_4                    381
 #define TRAINER_ISAIAH_5                    382
-#define TRAINER_ISOBEL                      383  // FREE
-#define TRAINER_DONNY                       384  // FREE
-#define TRAINER_TALIA                       385  // FREE
+#define TRAINER_AMIR                        383  // Battle Resort café (was TRAINER_ISOBEL)
+#define TRAINER_HALIM                       384  // Resort boardwalk (was TRAINER_DONNY)
+#define TRAINER_XIU_WEN                     385  // Resort boardwalk (was TRAINER_TALIA)
 #define TRAINER_KATELYN_1                   386
-#define TRAINER_ALLISON                     387  // FREE
+#define TRAINER_JUNAID                      387  // Resort boardwalk (was TRAINER_ALLISON)
 #define TRAINER_KATELYN_2                   388
 #define TRAINER_KATELYN_3                   389
 #define TRAINER_KATELYN_4                   390
@@ -418,7 +418,7 @@
 #define TRAINER_NICOLAS_3                   394
 #define TRAINER_NICOLAS_4                   395
 #define TRAINER_NICOLAS_5                   396
-#define TRAINER_AARON                       397  // FREE
+#define TRAINER_WINSTON                     397  // Resort boardwalk (was TRAINER_AARON)
 #define TRAINER_PERRY                       398  // FREE
 #define TRAINER_HUGH                        399  // FREE
 #define TRAINER_PHIL                        400  // FREE

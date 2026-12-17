@@ -1010,6 +1010,50 @@ const u16 gTilesetPalettes_BattlePark[][16] =
     INCGFX_U16("data/tilesets/secondary/battle_park/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_BattleResort[] = INCGFX_U32("data/tilesets/secondary/battle_resort/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_BattleResort[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_resort/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ResortBoardwalk[] = INCGFX_U32("data/tilesets/secondary/resort_boardwalk/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_ResortBoardwalk[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/resort_boardwalk/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_JuranCity[] = INCGFX_U32("data/tilesets/secondary/juran_city/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_JuranCity[][16] =
