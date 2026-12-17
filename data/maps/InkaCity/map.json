@@ -17,6 +17,11 @@
       "map": "MAP_INKA_SEAWALL",
       "offset": 4,
       "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE315",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -97,6 +102,32 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
+      "x": 43,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "InkaCity_EventScript_Workman1",
+      "flag": "FLAG_POWER_PLANT_SAVED"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_CONSTRUCTION_WORKER",
+      "x": 43,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "InkaCity_EventScript_Workman2",
+      "flag": "FLAG_POWER_PLANT_SAVED"
     }
   ],
   "warp_events": [
@@ -236,6 +267,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "InkaCity_EventScript_Sign4"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "InkaCity_EventScript_Barrier"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "InkaCity_EventScript_Barrier"
     }
   ],
   "region": "REGION_HOENN"

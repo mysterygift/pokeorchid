@@ -731,10 +731,10 @@
 #define FLAG_PAK_LAST_PAPERS             0x29E // Orchid: Tycoon Pak, part two (docs/orchid/tycoon_pak_last_battle.md): Stern has shown the player Faba's papers (was FLAG_UNUSED_0x29E)
 #define FLAG_PAK_LAST_PARK               0x29F // Orchid: the Spire's guide has said where the Battle Park's bills go (was FLAG_UNUSED_0x29F)
 #define FLAG_PAK_LAST_BILLS              0x2A0 // Orchid: the man at the Cove Inn has given Pak away, so the villa's guards will battle (was FLAG_UNUSED_0x2A0)
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
+#define FLAG_POWER_PLANT_SAVED  0x2A1 // Orchid: Shelly is beaten at the Power Plant and every town but Inka City has its lights back. Set by the Power Plant half; opens the way east of Inka City (was FLAG_UNUSED_0x2A1)
+#define FLAG_DESALINATION_PLANT_DESTROYED  0x2A2 // Orchid: the Desalination Plant has blown up for good (docs/orchid/desalination_plant.md) (was FLAG_UNUSED_0x2A2)
+#define FLAG_ITEM_ROUTE_315_PP_UP  0x2A3 // Route 315 item ball: past the pipes, by Surf (was FLAG_UNUSED_0x2A3)
+#define FLAG_ITEM_ROUTE_315_MAX_ETHER  0x2A4 // Route 315 item ball: in the clearing in the wood (was FLAG_UNUSED_0x2A4)
 #define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
 #define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
 #define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag

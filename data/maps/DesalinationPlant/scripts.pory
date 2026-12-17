@@ -1,0 +1,16 @@
+// The Desalination Plant from outside. Afterwards it's a crater for good: the same map with its other layout (docs/orchid/desalination_plant.md)
+mapscripts DesalinationPlant_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+            setmaplayoutindex(LAYOUT_DESALINATION_PLANT_RUIN)
+        }
+    }
+}
+
+script DesalinationPlant_EventScript_Sign {
+    if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+        msgbox(format("Tosa Desalination Plant\n“Every drop, every day.”\pThe paint has blistered, but the sign's still standing."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Tosa Desalination Plant\n“Every drop, every day.”"), MSGBOX_SIGN)
+    }
+}

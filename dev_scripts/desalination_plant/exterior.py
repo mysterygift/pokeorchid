@@ -140,7 +140,7 @@ def ground(a=art_depth, ruin=False):
     wood(m, 0, 0, W - 1, 3)
     for x0 in (0, W - 2):
         wood(m, x0, 4 if 0 else 0, x0 + 1, H - 1)
-    wood(m, 2, 38, W - 3, H - 1, lambda x, y: ROAD[0] <= x <= ROAD[-1] or 36 <= x <= 40)
+    wood(m, 2, 38, W - 3, H - 1, lambda x, y: ROAD[0] <= x <= ROAD[-1] or 36 <= x <= 38)
     cells = {(x, y) for x in range(4, 42) for y in range(13, 31)} | front.forecourt() | {(x, y) for x in ROAD for y in range(35, H)}
     apron(m, cells)
     return m
@@ -158,8 +158,10 @@ def pipeline(m, a, pts, foot=3, only=None):
         if only and not only(*p) or not (0 <= p[0] < m.w and 0 <= p[1] < m.h):
             continue
         s = {side(p, q) for q in path[max(0, i - 1):i] + path[i + 1:i + 2]}
-        if m.im.crop((p[0] * 16, p[1] * 16, p[0] * 16 + 16, p[1] * 16 + 16)).tobytes() == kit.meta(AP, 0x249).tobytes():
-            m.block(*p, 0x241)                                        # over a kerb there's no layer left for it, so the kerb stops either side
+        here = m.im.crop((p[0] * 16, p[1] * 16, p[0] * 16 + 16, p[1] * 16 + 16)).tobytes()
+        for edge, plain in ((0x249, 0x241), (0x119, 0x121), (0x1A6, 0x19E)):
+            if here == kit.meta(AP, edge).tobytes():
+                m.block(*p, plain)                                    # over a kerb or a shoreline there's no layer left for it, so that stops either side
         k = "h" if s <= {"e", "w"} else "v" if s <= {"n", "s"} else "".join(sorted(s))
         if k in "hv" and i % foot == 1 and a is art_depth:
             k += "f"
@@ -269,6 +271,17 @@ def ruin(a=art_depth, people=True):
     front.garden(m, after=True)
     for s_ in "lr":
         front.stump(m, s_, a is art_depth)
+    old = intact(people=False)                                       # from the gate down nothing has changed: the coast road shows these rows from the first map
+    m.im.paste(old.im.crop((0, 35 * 16, W * 16, H * 16)), (0, 35 * 16))
+    m.solid[35:] = [list(r) for r in old.solid[35:]]
+    m.__dict__.setdefault("base", {}).update({k: v for k, v in getattr(old, "base", {}).items() if k[1] >= 35})
+    # the right-hand corner's last post stands on the kerb: four pixels taller, it covers the kerb and the grass behind it, which are one layer too many
+    x, y = 41 * 16, 27 * 16
+    post = m.im.crop((x + 11, y + 4, x + 16, y + 12))
+    top = m.im.crop((x, y, x + 11, y + 16))
+    m.im.paste(post, (x + 11, y))
+    m.im.paste(kit.meta(AP, 0x241).crop((0, 0, 11, 4)), (x, y))
+    m.__dict__.setdefault("base", {})[x // 16, y // 16] = AP, 0x241
     m.block(19, 37, 0x003, True)
     if people:
         m.who(kit.person("wally", "up"), 23, 30), m.who(kit.person("brendan/walking", "up"), 22, 30, False)

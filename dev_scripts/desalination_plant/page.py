@@ -71,7 +71,7 @@ SECTIONS = [
 
 QUESTIONS = [
     ("Should battles say Team Torrent?", 'They still say "Team Aqua" and "Aqua Admin" everywhere in the game.'),
-    ("What is the route called?", 'I\'ve used "Inka Coast Road". It could have a number.'),
+    ("What is the route called?", 'I\'ve used "Route 315". It could have a number.'),
 ]
 
 CSS = """:root{color-scheme:light dark;--bg:light-dark(#fff,#15182b);--ink:light-dark(#1d2036,#eceefa);--dim:light-dark(#555a78,#a9afd0);--sea:#2f3f9e;--sand:light-dark(#f0dfa6,#3d3526);--rock:light-dark(#8a4b45,#e0a595)}

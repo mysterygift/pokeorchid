@@ -2480,3 +2480,28 @@ const struct Tileset gTileset_WindPowerPlant =
     .metatileAttributes = gMetatileAttributes_WindPowerPlant,
     .callback = InitTilesetAnim_WindPowerPlant,
 };
+
+// The road from Inka City and the Desalination Plant as you find it. Inka City's last columns are at gTileset_TosaPort's ids and tile slots, and the road and
+// pipes between the two maps at the same ones as in gTileset_DesalinationRuin; see dev_scripts/desalination_plant/install.py
+const struct Tileset gTileset_DesalinationPlant =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DesalinationPlant,
+    .palettes = gTilesetPalettes_DesalinationPlant,
+    .metatiles = gMetatiles_DesalinationPlant,
+    .metatileAttributes = gMetatileAttributes_DesalinationPlant,
+    .callback = NULL,
+};
+
+// The Desalination Plant afterwards: the crater is gTileset_General's own cliffs, with palettes of its own for the burnt ground
+const struct Tileset gTileset_DesalinationRuin =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DesalinationRuin,
+    .palettes = gTilesetPalettes_DesalinationRuin,
+    .metatiles = gMetatiles_DesalinationRuin,
+    .metatileAttributes = gMetatileAttributes_DesalinationRuin,
+    .callback = NULL,
+};

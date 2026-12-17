@@ -2,6 +2,12 @@ mapscripts InkaCity_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_RUSTBORO_CITY)
     }
+    // The map is stored with the road works knocked aside, as the coast road sees it. Until the Power Plant is saved, they stand across the street
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_POWER_PLANT_SAVED)) {
+            call(InkaCity_EventScript_ShutRoad)
+        }
+    }
 }
 
 script InkaCity_EventScript_TownSign {
@@ -38,4 +44,32 @@ script InkaCity_EventScript_Npc4 {
 
 script InkaCity_EventScript_Npc5 {
     msgbox(format("I tried to peek inside Marlin Co. A man in a blue bandana told me to scram!"), MSGBOX_NPC)
+}
+
+script(local) InkaCity_EventScript_ShutRoad {
+    setmetatile(42, 12, METATILE_General_Grass, FALSE)
+    setmetatile(41, 16, METATILE_General_Grass, FALSE)
+    setmetatile(40, 17, METATILE_General_Grass, FALSE)
+    setmetatile(43, 13, METATILE_TosaPort_Cone_Grass, TRUE)
+    setmetatile(43, 16, METATILE_TosaPort_Cone_Grass, TRUE)
+    setmetatile(44, 13, METATILE_TosaPort_Barrier_Grass, TRUE)
+    setmetatile(44, 14, METATILE_TosaPort_Barrier_Cobble, TRUE)
+    setmetatile(44, 15, METATILE_TosaPort_Barrier_Cobble, TRUE)
+    setmetatile(44, 16, METATILE_TosaPort_Barrier_Grass, TRUE)
+    return
+}
+
+script InkaCity_EventScript_Workman1 {
+    msgbox(format("Marlin Co. is laying a new water main. Road's shut."), MSGBOX_NPC)
+}
+
+script InkaCity_EventScript_Workman2 {
+    msgbox(format("Nobody told the plant, mind."), MSGBOX_NPC)
+}
+
+script InkaCity_EventScript_Barrier {
+    if (flag(FLAG_POWER_PLANT_SAVED)) {
+        end
+    }
+    msgbox(format("ROAD CLOSED\nMarlin Co. apologises for any delay."), MSGBOX_SIGN)
 }

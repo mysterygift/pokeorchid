@@ -108,6 +108,8 @@ enum FlagsVarsDebugMenu
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_GAME_CLEAR,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK,
+    DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_POWER_PLANT,
+    DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_DESALINATION,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE,
@@ -343,6 +345,8 @@ static void DebugAction_FlagsVars_ToggleBadgeFlags(u8 taskId);
 static void DebugAction_FlagsVars_ToggleGameClear(u8 taskId);
 static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId);
 static void DebugAction_FlagsVars_ToggleBattlePark(u8 taskId);
+static void DebugAction_FlagsVars_TogglePowerPlant(u8 taskId);
+static void DebugAction_FlagsVars_ToggleDesalination(u8 taskId);
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId);
 static void DebugAction_FlagsVars_EncounterOnOff(u8 taskId);
 static void DebugAction_FlagsVars_TrainerSeeOnOff(u8 taskId);
@@ -944,6 +948,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Flags[] =
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_GAME_CLEAR]    = { COMPOUND_STRING("Toggle {STR_VAR_1}Game clear"),      DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleGameClear },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS] = { COMPOUND_STRING("Toggle {STR_VAR_1}Frontier Pass"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleFrontierPass },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Battle Park"),     DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleBattlePark },
+    [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_POWER_PLANT]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Power Plant won"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_TogglePowerPlant },
+    [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_DESALINATION]  = { COMPOUND_STRING("Toggle {STR_VAR_1}Desal. Plant gone"), DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleDesalination },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Collision OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_CollisionOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Encounter OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_EncounterOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Trainer See OFF"), DebugAction_ToggleFlag, DebugAction_FlagsVars_TrainerSeeOnOff },
@@ -1726,6 +1732,12 @@ static u32 Debug_CheckToggleFlags(u8 id)
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK:
         result = FlagGet(FLAG_TEAM_TORRENT_FINISHED);
+        break;
+    case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_POWER_PLANT:
+        result = FlagGet(FLAG_POWER_PLANT_SAVED);
+        break;
+    case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_DESALINATION:
+        result = FlagGet(FLAG_DESALINATION_PLANT_DESTROYED);
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION:
         result = OW_FLAG_NO_COLLISION ? FlagGet(OW_FLAG_NO_COLLISION) : DEBUG_OPTION_CANT_BE_TOGGLED;
@@ -3239,6 +3251,20 @@ static void DebugAction_FlagsVars_ToggleBattlePark(u8 taskId)
     else
         PlaySE(SE_PC_LOGIN);
     FlagToggle(FLAG_TEAM_TORRENT_FINISHED);
+}
+
+// Orchid: Inka City goes dark and the road east of it opens, as if Shelly had just been beaten. Leave the map and come back to see it
+static void DebugAction_FlagsVars_TogglePowerPlant(u8 taskId)
+{
+    PlaySE(FlagGet(FLAG_POWER_PLANT_SAVED) ? SE_PC_OFF : SE_PC_LOGIN);
+    FlagToggle(FLAG_POWER_PLANT_SAVED);
+}
+
+// Orchid: the Desalination Plant as a crater, or standing again
+static void DebugAction_FlagsVars_ToggleDesalination(u8 taskId)
+{
+    PlaySE(FlagGet(FLAG_DESALINATION_PLANT_DESTROYED) ? SE_PC_OFF : SE_PC_LOGIN);
+    FlagToggle(FLAG_DESALINATION_PLANT_DESTROYED);
 }
 
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId)

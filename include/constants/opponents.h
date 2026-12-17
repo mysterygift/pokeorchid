@@ -420,24 +420,24 @@
 #define TRAINER_NICOLAS_5                   396
 #define TRAINER_WINSTON                     397  // Resort boardwalk (was TRAINER_AARON)
 #define TRAINER_OLD_SAILOR                  398  // Orchid: at the Pinestamp ranch, once it's finished and the player's Champion (was TRAINER_PERRY)
-#define TRAINER_HUGH                        399  // FREE
-#define TRAINER_PHIL                        400  // FREE
+#define TRAINER_BOON_KEE                    399  // Route 315 (was TRAINER_HUGH)
+#define TRAINER_NISHA                       400  // Route 315 (was TRAINER_PHIL)
 #define TRAINER_JARED                       401
 #define TRAINER_HUMBERTO                    402
-#define TRAINER_PRESLEY                     403  // FREE
+#define TRAINER_DARWISY                     403  // Route 315 (was TRAINER_PRESLEY)
 #define TRAINER_EDWARDO                     404
-#define TRAINER_COLIN                       405  // FREE
+#define TRAINER_RIZWAN                      405  // Route 315 (was TRAINER_COLIN)
 #define TRAINER_ROBERT_1                    406
-#define TRAINER_BENNY                       407  // FREE
-#define TRAINER_CHESTER                     408  // FREE
+#define TRAINER_ANNELIES                    407  // Route 315 (was TRAINER_BENNY)
+#define TRAINER_JEROEN                      408  // Route 315 (was TRAINER_CHESTER)
 #define TRAINER_ROBERT_2                    409
 #define TRAINER_ROBERT_3                    410
 #define TRAINER_ROBERT_4                    411
 #define TRAINER_ROBERT_5                    412
-#define TRAINER_ALEX                        413  // FREE
-#define TRAINER_BECK                        414  // FREE
-#define TRAINER_YASU                        415  // FREE
-#define TRAINER_TAKASHI                     416  // FREE
+#define TRAINER_MURALI                      413  // Route 315 (was TRAINER_ALEX)
+#define TRAINER_ZI_YANG                     414  // Route 315 (was TRAINER_BECK)
+#define TRAINER_GRUNT_ROUTE_315_1          415  // Route 315 (was TRAINER_YASU)
+#define TRAINER_GRUNT_ROUTE_315_2          416  // Route 315 (was TRAINER_TAKASHI)
 #define TRAINER_DIANNE                      417  // FREE
 #define TRAINER_JANI                        418  // FREE
 #define TRAINER_LAO_1                       419

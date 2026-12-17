@@ -6,7 +6,7 @@ import art_depth
 import exterior as ex
 import kit
 
-W, H = 72, 40
+W, H = 76, 40
 AP = "changu_airport"
 OFF = 24                                                            # the plant's left edge, in this map's squares
 ROAD = range(OFF + 20, OFF + 25)
@@ -89,10 +89,10 @@ def coast(a=art_depth, people=True, ruined=False):
     lay(m, world())
     road = set(ROAD)
     # the wood: everything north of the beach but the street out of Inka, a clearing and the road
-    ex.wood(m, 0, 0, W - 1, 11, lambda x, y: x in (ROAD[0], ROAD[0] + 2, ROAD[0] + 4) or x >= OFF + 36 and x <= OFF + 41)
+    ex.wood(m, 0, 0, W - 1, 11, lambda x, y: x in (ROAD[0], ROAD[0] + 2, ROAD[0] + 4) or x >= OFF + 36 and x <= OFF + 39)
     ex.wood(m, 18, 12, 43, 19, lambda x, y: x in (18, 19) and y < 14 or x in (28, 30, 32) and 14 <= y or x in (22,) and y >= 18)
     ex.wood(m, 52, 12, 59, 19)
-    ex.wood(m, 68, 12, W - 1, H - 1)
+    ex.wood(m, 68, 0, W - 1, H - 1)
     ex.wood(m, 0, 18, 9, H - 1)
     for x, y in ((64, 13), (64, 18)):
         ex.tree(m, x, y, 1 if y > 13 else 2)
@@ -110,7 +110,7 @@ def coast(a=art_depth, people=True, ruined=False):
             for x in range(x0, x1 + 1):
                 if not m.solid[y][x]:
                     m.block(x, y, 0x00D, False)
-    for x, y in ((49, 19), (50, 19), (50, 20), (17, 13), (10, 12)):
+    for x, y in ((49, 19), (50, 19), (50, 20), (17, 13)):
         if not m.solid[y][x]:
             m.block(x, y, 0x004, False)
     # rocks: on the sand (they bend the path), and in the sea
@@ -126,12 +126,12 @@ def coast(a=art_depth, people=True, ruined=False):
     for i, (x, y1) in enumerate(PIPES):
         ex.pipeline(m, a, [(x, 0), (x, y1 - 1 - i)])
     m.block(44, 20, 0x003, True)
-    m.block(11, 13, 0x003, True)
+    m.block(8, 13, 0x003, True)
     grass = [kit.meta(AP, 0x241), kit.meta(AP, 0x001)]              # Marlin Co.'s truck and pipes, left beside the street
     for j, r in enumerate(((0x2D5, 0x2D6, 0x2D7), (0x2DD, 0x2DE, 0x2DF))):
         for i, n in enumerate(r):
-            m.over(3 + i, 12 + j, n, AP, grass, True)
-    m.over(7, 13, 0x317, AP, grass, True), m.over(8, 13, 0x30F, AP, grass, True)
+            m.over(9 + i, 12 + j, n, AP, grass, True)                 # not nearer Inka than this: the town draws these squares with its own tileset
+    m.over(12, 13, 0x317, AP, grass, True), m.over(13, 13, 0x30F, AP, grass, True)
     if people:
         for n, x, y, f, p in (("fisherman", 15, 29, "down", None), ("tuber_f", 24, 26, "right", None), ("tuber_m", 26, 26, "left", None), ("swimmer_m", 31, 33, "left", None),
                               ("swimmer_f", 39, 34, "left", None), ("sailor", 34, 27, "down", None), ("hiker", 31, 17, "down", None), ("camper", 42, 24, "left", None),
@@ -225,7 +225,7 @@ if __name__ == "__main__":
     cut = [k.render().crop(c) for k in (inka(False), blocked(inka(), True), blocked(inka(), False))]
     kit.sheet("01_inka_east_side.png", "Inka City, the east end of the top street", [("Today", cut[0]), ("Before Badge 5: road works", cut[1]), ("After the Power Plant: the men have gone", cut[2])], 2, 3, notes=(
         "The street runs on to the edge, 30 squares change and nothing else moves. The building is the Marlin Co. warehouse.",))
-    kit.sheet("02_coast_road.png", "The coast road (72 x 40)", [("", m.render())], 2, notes=(
+    kit.sheet("02_coast_road.png", "The coast road (76 x 40)", [("", m.render())], 2, notes=(
         "In from Inka City on the left, down to the beach, along it, then inland up the plant's own road. The two pipes carry the plant's sea water.",
         "All from General and the airport's tileset. Only the pipes are new (%d tiles)." % b[1]))
     # the two maps as one picture

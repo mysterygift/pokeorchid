@@ -8615,6 +8615,39 @@
       "border_filepath": "data/layouts/QuietCove_SeaCave/border.bin",
       "blockdata_filepath": "data/layouts/QuietCove_SeaCave/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE315",
+      "name": "Route315_Layout",
+      "width": 76,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationPlant",
+      "border_filepath": "data/layouts/Route315/border.bin",
+      "blockdata_filepath": "data/layouts/Route315/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT",
+      "name": "DesalinationPlant_Layout",
+      "width": 46,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationPlant",
+      "border_filepath": "data/layouts/DesalinationPlant/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_RUIN",
+      "name": "DesalinationPlant_Ruin_Layout",
+      "width": 46,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationRuin",
+      "border_filepath": "data/layouts/DesalinationPlant_Ruin/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_Ruin/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

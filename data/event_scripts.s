@@ -477,6 +477,8 @@ gStdScripts_End::
 	.include "data/maps/BattleResort_Syndicate/scripts.inc"
 	.include "data/maps/BattleResort_SyndicateSpa/scripts.inc"
 	.include "data/maps/BattleResort_ContestHall/scripts.inc"
+	.include "data/maps/Route315/scripts.inc"
+	.include "data/maps/DesalinationPlant/scripts.inc"
 	.include "data/scripts/tycoon_pak_last.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiPartnerRoom/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiCorridor/scripts.inc"

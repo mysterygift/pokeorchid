@@ -25,6 +25,8 @@ Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. The
 - **The ruin is permanent, and it starts the next part of the story.** See "What it leads to". (17 December)
 - **Courtney returns later in the game.** (17 December)
 - **Build it.** The owner gave the go-ahead on 17 December.
+- **Battles say "Team Torrent" or "Torrent Admin",** everywhere in the game. Archie and Matt count as Admins. (17 December)
+- **The road is Route 315,** the next number after Tosa's highest. (17 December)
 
 Everything else below is a suggestion.
 
@@ -185,7 +187,7 @@ What this half leaves for it: `FLAG_DESALINATION_PLANT_DESTROYED` set, Courtney'
 |---|---|---|---|
 | `InkaCity` (changed) | 46 x 38, as now | Tosa Port, as now | `01`, `18` |
 | `InkaCity_ColdStore` | 22 x 17 | Cold storage, as it is | `19` |
-| `InkaCoastRoad` | 72 x 40 | New: plant set | `02`, `03` |
+| `Route315` | 76 x 40 | New: plant set | `02`, `03` |
 | `DesalinationPlant` | 46 x 42 | New: plant set | `04` |
 | `DesalinationPlant`, ruined layout | 46 x 42 | New: ruin set | `05` |
 | `DesalinationPlant_FilterHall` | 30 x 20 | New: plant interior set | `07` |
@@ -195,7 +197,7 @@ What this half leaves for it: `FLAG_DESALINATION_PLANT_DESTROYED` set, Courtney'
 - **The biggest is 4,698 squares** counting the border, against a limit of 10,240.
 - **Inka City:** 30 squares change. The top street runs on to the east edge, and one tree moves down two squares. The cold store's door, at 10,13, becomes a real one. In the dark, one port worker moves and the Gym Guide comes outside.
 - **The dark needs no second map and no new tiles.** The game marks the window colours that glow at night. A small function leaves them unlit and dulls them while Inka is dark.
-- **The coast road** joins Inka City with no offset. The plant joins on top of it, 24 squares in.
+- **The coast road (Route 315)** joins Inka City with no offset. The plant joins on top of it, 24 squares in.
 - **The ruin is a second layout of the same map**, switched by `setmaplayoutindex`, as Juran Casino and Pinestamp's festival do. The old doors are under the crater, where nobody can walk.
 - **Region map:** the road at 16,14 and the plant at 17,13. No Orchid place uses either square.
 - **The region's map group is full** (128 maps), so these go in a new one, `gMapGroup_DesalinationPlant`.
@@ -335,8 +337,8 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 
 ## Phases
 
-1. **Tilesets.** Pack the three sets, and render them back to check them against the mockups.
-2. **The way there.** Inka City's street, the road works, the coast road and its Trainers, the region map.
+1. **Tilesets.** (The two outdoor sets are built, 17 December.) Pack the three sets, and render them back to check them against the mockups.
+2. **The way there.** (Built, 17 December.) Inka City's street, the road works, the coast road and its Trainers, the region map.
 3. **Inka City in the dark.** The windows, the shut Gym, the cold store and Frea, what people say, and the lights coming back.
 4. **The plant before.** Forecourt, the camera pan, filter hall, grunts and staff.
 5. **The valve hall.** The puzzle in C, checked against the solver.
@@ -358,5 +360,4 @@ Phases 2 to 7 can be tested with a debug switch, before the Power Plant half is 
 
 ## Questions for the owner
 
-1. **Names:** battles still say "Team Aqua" and "Aqua Admin", which are the class names in `src/battle_main.c`. Should they become "Team Torrent" and "Torrent Admin" everywhere? The storyboard shows the new name.
-2. **The route:** is "Inka Coast Road" right, or should it have a number?
+None left. Both were answered on 17 December.
