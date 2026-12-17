@@ -30,17 +30,21 @@ def fig(n, alt, cap):
 
 
 SECTIONS = [
-    ("rebuilt", "The rebuilt plant", """<p><b>New, and waiting for you to pick.</b> Once Courtney is beaten on Kantu Peak, the plant is rebuilt here. It works by reverse osmosis: pumps push sea water through membranes, so there are no chimneys, boilers or fuel. The power comes from Senoko's turbines. None of this is in the game yet.</p>
-<p>All three looks keep the same gate, road, pipes and front door. <b>I'd pick C.</b> The plant is rebuilt here to protect the Reserve, and C is the look that shows it.</p>
-<p>From the door they look the same, because only the middle block fits on the screen. The membranes come into view a few steps to either side, and the roof needs the camera to move up over it, as it does at the gate now.</p>""",
-     [("25", "The rebuilt plant with two blue halls", "A. The same building, without the chimneys. The boiler house comes back as a second blue hall, with two fresh-water tanks on top."),
-      ("26", "The rebuilt plant with glass along the whole front", "B. All glass. The racks of membranes are the front of the building."),
-      ("27", "The rebuilt plant with trees and flowers on the roof", "C. A garden on the roof. The glass is lower, and everything above it is planted."),
-      ("28", "Nine game-size screens, three for each look", "What the player sees: a few steps left of the door, at the door, and when the camera looks at the roof."),
-      ("29", "The site with a crane, steel frames and a half-finished hall", "The building work, between the crater and the new plant. The barriers stop the player at the front."),
-      ("30", "A hall with sea water on the left, racks in the middle and fresh water on the right", "Inside, if you'd like the player to visit. It would add people explaining the membranes, a first glass of the new water, and an item. The story works without it."),
-      ("31", "The new outdoor tiles in two passes", "The new outdoor tiles: first pass, then second."),
-      ("32", "The new indoor tiles in two passes", "The new indoor tiles: first pass, then second.")]),
+    ("rebuilt", "The rebuilt plant", """<p><b>You picked A.</b> Below are A's sides joined to the middle, and the membrane tubes redrawn. None of it is in the game yet.</p>
+<p><b>I'd pick A1.</b> It's the one that reads as a single building. A2 keeps the two blue roofs. On the game's own screen the two look almost the same, because the roof only shows when the camera moves up.</p>
+<p>The timing is settled: a crater until Courtney is beaten, building work after that, and open once Matt is beaten.</p>""",
+     [("38", "Look A before and after the new tubes, then two versions with joined-up sides", "A with the old tubes, A with the new ones, then A1 (one flat roof) and A2 (blue roofs kept)."),
+      ("39", "Nine game-size screens, three for each version", "What the player sees: a few steps left, at the door, and a few steps right."),
+      ("36", "The old tubes beside the new ones", "The membrane tubes. In V2 the bodies and the round ends didn't meet. In V3 each body runs straight into its own end."),
+      ("37", "The membrane hall with the old and the new tubes", "The same change in the room, with visitors. The tube on the stand is cut open to show the membrane rolled up inside."),
+      ("40", "The building site, drawn for A1 and for A2", "The building work, to match each version."),
+      ("33", "Each new tile beside the nearest vanilla Emerald tile", "Each new piece beside the nearest one in vanilla Emerald.")]),
+    ("redraw", "Tiles already in the game", """<p><b>Also waiting for you.</b> I set every new tile already on dev beside vanilla Emerald's. They've all had their perspective and shading pass, but a good many have outlines that are too pale and too much fine detail.</p>
+<p>The rubble and the hand wheels stood out most. The giant boiler, the sign and the furnace windows hold up, so they're unchanged. <b>These are mockups: nothing in the game has changed.</b></p>""",
+     [("41", "The rubble three ways, beside vanilla's boulders", "The rubble as it is on dev, as boulders, and as broken blocks and brick. I'd use the blocks and brick, because the boulders look like natural rocks."),
+      ("42", "The new rubble at the crater and in the boiler hall", "The blocks and brick where they lie: at the crater, and in the boiler hall's last seconds."),
+      ("35", "The plant, crater and valve hall before and after", "The plant, the crater and the valve hall: as they are now, and redrawn."),
+      ("34", "Each tile on dev beside its redrawn version and vanilla's", "Each piece: as it is now, redrawn, and the nearest one in vanilla Emerald.")]),
     ("game", "In the game", """<p><b>It's built, and on dev.</b> You can play it from the shut road in Inka City to the crater.</p>
 <p>Until the Power Plant's own scripts are finished, start it from the debug menu: in Flags &amp; Vars, switch on "Power Plant won", then go to Inka City. "Desal. Plant gone" skips to the end of the story, or sets it back to the start.</p>
 <p>The battles work, but I tested them with the Pokémon's HP changed by hand. How hard they are is for you to judge.</p>""",

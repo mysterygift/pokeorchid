@@ -1,4 +1,5 @@
 """The rebuilt plant's new pieces. Each one takes deep=False for the first pass (flat) and deep=True for the second (perspective, shading, colour).
+The third pass, against vanilla's own tiles, is in art_gen3.py: pick() is what the maps draw with.
 Tanks, turbines and the transformer are the Power Plant's own, brought over as they are."""
 import importlib
 import os
@@ -39,11 +40,11 @@ def shaded(a):
     return im
 
 
-def tank():
+def borrowed_tank():
     return shaded(borrow()[0].tank_v2())
 
 
-def transformer():
+def borrowed_transformer():
     return shaded(borrow()[0].transformer_v2())
 
 
@@ -290,3 +291,14 @@ def pump(deep=True):
             if a.px[y][x] is None and x > 4:
                 a.px[y][x] = SHADOW
     return a.image()
+
+
+def pick(deep):
+    """the drawing code for a pass: False, 2 or True (the last)"""
+    if deep is True:
+        import art_gen3
+        return art_gen3
+    import types
+    old = globals()
+    fix = {n: (lambda f: lambda *k: f(*k, deep=bool(deep)))(old[n]) for n in ("hall_glass", "planter", "skylight", "crane", "scaffold", "frame", "rack", "pump")}
+    return types.SimpleNamespace(tank=borrowed_tank, transformer=borrowed_transformer, pipe=(__import__("art_depth") if deep else art).pipe, **fix)

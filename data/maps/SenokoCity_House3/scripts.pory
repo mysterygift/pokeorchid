@@ -1,5 +1,11 @@
 mapscripts SenokoCity_House3_MapScripts {}
 
 script SenokoCity_House3_EventScript_Npc1 {
-    msgbox(format("Mo's Pikachu came to my birthday party and lit all the candles! Then it blew a fuse."), MSGBOX_NPC)
+    if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
+        msgbox(format("Is Mo's Pikachu all right? It doesn't like loud bangs."), MSGBOX_NPC)
+    } elif (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {
+        msgbox(format("Pikachu came round! It only blew one fuse."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Mo's Pikachu came to my birthday party and lit all the candles! Then it blew a fuse."), MSGBOX_NPC)
+    }
 }
