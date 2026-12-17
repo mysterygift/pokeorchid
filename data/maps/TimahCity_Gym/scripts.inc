@@ -805,10 +805,7 @@ TimahCity_Gym_EventScript_RestoreSprinklers_8:
 
 TimahCity_Gym_EventScript_Defeated_Text_0:
 # 23 "data/maps/TimahCity_Gym/scripts.pory"
-	.string "{PLAYER} received the Hana Gym\n"
-	.string "Badge!\p"
-	.string "(Placeholder Gym: the badge flag is\n"
-	.string "set.)$"
+	.string "{PLAYER} received the Orchid Badge!$"
 
 TimahCity_Gym_EventScript_Guide_Text_0:
 # 31 "data/maps/TimahCity_Gym/scripts.pory"

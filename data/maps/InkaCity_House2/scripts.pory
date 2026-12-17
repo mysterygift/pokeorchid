@@ -1,5 +1,16 @@
-mapscripts InkaCity_House2_MapScripts {}
+mapscripts InkaCity_House2_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(InkaCity_DimIndoors)
+    }
+}
 
 script InkaCity_House2_EventScript_Npc1 {
-    msgbox(format("Inka used to be all farmland. Now it's lorries as far as the eye can see."), MSGBOX_NPC)
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("No lorries all day. It sounds like it did when this was all fields."), MSGBOX_NPC)
+    } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
+        msgbox(format("The well still works. We've had half the street round with buckets."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Inka used to be all farmland. Now it's lorries as far as the eye can see."), MSGBOX_NPC)
+    }
 }

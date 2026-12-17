@@ -339,10 +339,7 @@ FaberTown_Gym_EventScript_Gauntlet_Text_2:
 
 FaberTown_Gym_EventScript_Defeated_Text_0:
 # 110 "data/maps/FaberTown_Gym/scripts.pory"
-	.string "{PLAYER} received the Meru Gym\n"
-	.string "Badge!\p"
-	.string "(Placeholder Gym: the badge flag is\n"
-	.string "set.)$"
+	.string "{PLAYER} received the Triumph Badge!$"
 
 FaberTown_Gym_EventScript_Meru_Text_0:
 # 120 "data/maps/FaberTown_Gym/scripts.pory"

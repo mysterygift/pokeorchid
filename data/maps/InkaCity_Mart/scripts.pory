@@ -1,1 +1,15 @@
-mapscripts InkaCity_Mart_MapScripts {}
+mapscripts InkaCity_Mart_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(InkaCity_DimIndoors)
+    }
+}
+
+script InkaCity_Mart_EventScript_Clerk {
+    callnative(InkaCity_CheckDark)
+    if (var(VAR_RESULT) == TRUE) {
+        lock
+        faceplayer
+        msgbox(format("The fridges are empty. Frea's people took the lot. Everything else is on the shelf."))
+    }
+    goto(TelokTown_Mart_EventScript_Clerk)
+}

@@ -23,7 +23,8 @@
     "gMapGroup_ChanguGym",
     "gMapGroup_InkaGym",
     "gMapGroup_PinestampFarm",
-    "gMapGroup_BattleResort"
+    "gMapGroup_BattleResort",
+    "gMapGroup_DesalinationPlant"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -688,5 +689,13 @@
     "BattleResort_Syndicate",
     "BattleResort_SyndicateSpa",
     "BattleResort_ContestHall"
+  ],
+  "gMapGroup_DesalinationPlant": [
+    "Route315",
+    "DesalinationPlant",
+    "InkaCity_ColdStore",
+    "DesalinationPlant_FilterHall",
+    "DesalinationPlant_ValveHall",
+    "DesalinationPlant_BoilerHall"
   ]
 }

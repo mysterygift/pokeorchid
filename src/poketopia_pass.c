@@ -26,6 +26,7 @@
 #include "event_data.h"
 #include "constants/vars.h"
 #include "gpu_regs.h"
+#include "graphics.h"
 #include "main.h"
 #include "malloc.h"
 #include "menu.h"
@@ -88,6 +89,8 @@ static const u16 sHeadMay_Pal[] = INCGFX_U16("graphics/pokenav/region_map/may_ic
 #define TAG_STAMP       0x7B06  // the stamp that lands (one 64x64 frame of stamps.png; the book palette)
 #define TAG_HEAD        0x7B09
 #define TAG_PHOTO       0x7B0A
+#define TAG_BADGES_TOSA     0x7B0B
+#define TAG_BADGES_SEVII    0x7B0C
 
 #define BOOK_SLOT_SIZE  (64 * 320 / 2)
 #define SEAM_OVERLAP    5       // Q8: 64 px * 5/256 = 1.25 px
@@ -98,6 +101,7 @@ enum
     TAB_PASS,
     TAB_MAP,
     TAB_STAMPS,
+    TAB_BADGES,
     TAB_COUNT,
 };
 
@@ -148,6 +152,15 @@ enum
 #define PHOTO_SPR_X (PASS_PHOTO_X + PASS_PHOTO_W / 2 - 32)
 #define PHOTO_SPR_Y (PASS_PHOTO_Y - 4)
 #define MAX_CONTENT_SPRITES 24
+// BADGES: four to a row, Tosa's two rows over Sevii's two. The chosen one is drawn at twice its size on the right page
+#define BADGE_REGIONS       2
+#define BADGE_COLS          4
+#define BADGE_BOX           22                      // the brackets around one
+#define BADGE_TOP(region)   ((region) ? 86 : 28)    // a region's heading
+#define BADGE_X(i)          (PASS_LPAGE_X0 + 8 + (i) % BADGE_COLS * 24)
+#define BADGE_Y(i)          (BADGE_TOP((i) / NUM_BADGES) + 16 + (i) % NUM_BADGES / BADGE_COLS * 20)
+#define BADGE_BIG_X         ((PASS_RPAGE_X0 + PASS_RPAGE_X1) / 2 + 1)
+#define BADGE_BIG_Y         56
 #define STAMP_TILES         (64 * 64 / 2)
 #define THUD_LAND           4   // frame the stamp hits the page
 #define THUD_FRAMES         22
@@ -201,6 +214,8 @@ struct PoketopiaPass
     u8 photoId;
     u8 ringId;
     u8 bracketIds[4];
+    u8 bigBadgeId;
+    u8 bigBadgeMatrix;
     u8 shown[PASS_FACILITY_COUNT];   // stamp grade drawn on the STAMPS page (an unseen one lands later)
     u8 thudId;              // the landing stamp sprite, or MAX_SPRITES
     u8 thudFacility;
@@ -229,6 +244,7 @@ static EWRAM_DATA struct PoketopiaPass *sPass = NULL;
 static EWRAM_DATA void (*sPassExitCallback)(void) = NULL;
 static EWRAM_DATA u8 sPassLastTab = 0;          // 0 = not opened since power-on, else tab + 1
 static EWRAM_DATA u8 sPassLastStamp = 0;
+static EWRAM_DATA u8 sPassLastBadge = 0;
 
 static void InitPass(bool32 skipOpen);
 static void CB2_SetupPass(void);
@@ -283,6 +299,38 @@ static const u8 sText_TosaRail[] = _("Tosa Rail");
 static const u8 sText_Unknown[] = _("???");
 static const u8 sText_BeatBrain[] = _("Beat the Brain");
 static const u8 sText_Rematch[] = _("Win a rematch");
+static const u8 sText_Badges[] = _("BADGES");
+static const u8 sText_Of8[] = _("/8");
+
+struct PassBadge
+{
+    const u8 *name;
+    const u8 *leader;
+    const u8 *place;
+};
+
+static const u8 *const sBadgeRegions[BADGE_REGIONS] = { COMPOUND_STRING("TOSA"), COMPOUND_STRING("SEVII") };
+
+static const struct PassBadge sBadges[BADGE_REGIONS * NUM_BADGES] =
+{
+    { COMPOUND_STRING("ORCHID"),   COMPOUND_STRING("Hana"),     COMPOUND_STRING("Timah") },
+    { COMPOUND_STRING("TRIUMPH"),  COMPOUND_STRING("Meru"),     COMPOUND_STRING("Faber") },
+    { COMPOUND_STRING("BELL"),     COMPOUND_STRING("Maria"),    COMPOUND_STRING("Bura") },
+    { COMPOUND_STRING("TECTONIC"), COMPOUND_STRING("Tork"),     COMPOUND_STRING("Moongrove") },
+    { COMPOUND_STRING("LAMP"),     COMPOUND_STRING("Mo"),       COMPOUND_STRING("Senoko") },
+    { COMPOUND_STRING("PEARL"),    COMPOUND_STRING("Marina"),   COMPOUND_STRING("Corral") },
+    { COMPOUND_STRING("PLAIN"),    COMPOUND_STRING("Larry"),    COMPOUND_STRING("Changu") },
+    { COMPOUND_STRING("FROST"),    COMPOUND_STRING("Frea"),     COMPOUND_STRING("Inka") },
+    { COMPOUND_STRING("ALLOY"),    COMPOUND_STRING("Celio"),    COMPOUND_STRING("One Island") },
+    { COMPOUND_STRING("MIRAGE"),   COMPOUND_STRING("Lostelle"), COMPOUND_STRING("Two Island") },
+    { COMPOUND_STRING("BRAMBLE"),  COMPOUND_STRING("Janine"),   COMPOUND_STRING("Three Island") },
+    { COMPOUND_STRING("TUNDRA"),   COMPOUND_STRING("Lorelei"),  COMPOUND_STRING("Four Island") },
+    { COMPOUND_STRING("WISP"),     COMPOUND_STRING("Morty"),    COMPOUND_STRING("Five Island") },
+    { COMPOUND_STRING("CHITIN"),   COMPOUND_STRING("Lucy"),     COMPOUND_STRING("Six Island") },
+    { COMPOUND_STRING("MONOLITH"), COMPOUND_STRING("Crag"),     COMPOUND_STRING("Seven Island") },
+    { COMPOUND_STRING("APEX"),     COMPOUND_STRING("Lance"),    COMPOUND_STRING("Navel Rock") },
+};
+STATIC_ASSERT(NUM_SEVII_BADGES == NUM_BADGES, PassBadgeRegionsAreTheSameSize);
 
 // ---------------------------------------------------------------- sprites
 static const struct OamData sOam_64x64 = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 0 };
@@ -292,15 +340,17 @@ static const struct OamData sOam_Tab = { .shape = SPRITE_SHAPE(32x32), .size = S
 static const struct OamData sOam_16x16 = { .shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0 };
 static const struct OamData sOam_8x8 = { .shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 0 };
 static const struct OamData sOam_Photo = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1 };
+static const struct OamData sOam_BigBadge = { .shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0,
+    .affineMode = ST_OAM_AFFINE_DOUBLE };
 static const struct OamData sOam_Thud = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 0,
     .affineMode = ST_OAM_AFFINE_DOUBLE };
 
 #define FRAME_ANIM(n, t) static const union AnimCmd sAnim_##n[] = { ANIMCMD_FRAME(t, 0), ANIMCMD_END };
 FRAME_ANIM(T0, 0) FRAME_ANIM(T16, 16) FRAME_ANIM(T32, 32) FRAME_ANIM(T64, 64) FRAME_ANIM(T128, 128)
-FRAME_ANIM(T48, 48) FRAME_ANIM(T80, 80) FRAME_ANIM(T192, 192) FRAME_ANIM(T256, 256) FRAME_ANIM(T288, 288)
+FRAME_ANIM(T48, 48) FRAME_ANIM(T80, 80) FRAME_ANIM(T96, 96) FRAME_ANIM(T112, 112) FRAME_ANIM(T192, 192) FRAME_ANIM(T256, 256) FRAME_ANIM(T288, 288)
 static const union AnimCmd *const sAnims_Book[] = { sAnim_T0, sAnim_T64, sAnim_T128, sAnim_T192, sAnim_T256, sAnim_T288 };
-// 0-2 = PASS / MAP / STAMPS, 3-5 = the same, 3 px longer (selected)
-static const union AnimCmd *const sAnims_Tabs[] = { sAnim_T0, sAnim_T16, sAnim_T32, sAnim_T48, sAnim_T64, sAnim_T80 };
+// PASS / MAP / STAMPS / BADGES, then the same, 3 px longer (selected)
+static const union AnimCmd *const sAnims_Tabs[TAB_COUNT * 2] = { sAnim_T0, sAnim_T16, sAnim_T32, sAnim_T48, sAnim_T64, sAnim_T80, sAnim_T96, sAnim_T112 };
 
 // the 2x3 group that makes up the cover / leaf (sprite top-left inside the 128x160 art, size)
 static const u8 sBookCells[6][4] = { {0, 0, 64, 64}, {64, 0, 64, 64}, {0, 64, 64, 64}, {64, 64, 64, 64}, {0, 128, 64, 32}, {64, 128, 64, 32} };
@@ -315,6 +365,8 @@ SIMPLE_TEMPLATE(sTemplate_Tab, TAG_TABS, TAG_TABS, &sOam_Tab, sAnims_Tabs);
 SIMPLE_TEMPLATE(sTemplate_Ring, TAG_CURSOR, TAG_CURSOR, &sOam_32x32, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Bracket, TAG_CURSOR, TAG_CURSOR, &sOam_8x8, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Marker, TAG_MARK_A, TAG_MARK_A, &sOam_16x16, gDummySpriteAnimTable);
+SIMPLE_TEMPLATE(sTemplate_Badge, TAG_BADGES_TOSA, TAG_BADGES_TOSA, &sOam_16x16, gDummySpriteAnimTable);
+SIMPLE_TEMPLATE(sTemplate_BigBadge, TAG_BADGES_TOSA, TAG_BADGES_TOSA, &sOam_BigBadge, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Thud, TAG_STAMP, TAG_STAMP, &sOam_Thud, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Head, TAG_HEAD, TAG_HEAD, &sOam_16x16, gDummySpriteAnimTable);
 SIMPLE_TEMPLATE(sTemplate_Photo, TAG_PHOTO, TAG_PHOTO, &sOam_Photo, gDummySpriteAnimTable);
@@ -381,6 +433,26 @@ static u32 SymbolPoints(void)
     for (i = 0; i < PASS_FACILITY_COUNT; i++)
         n += SymbolState(i);
     return n;
+}
+
+// ---------------------------------------------------------------- badges (0 to 7 Tosa's, 8 to 15 Sevii's)
+static bool32 HasBadge(u32 i)
+{
+    return FlagGet(i < NUM_BADGES ? FLAG_BADGE01_GET + i : FLAG_SEVII_BADGE01_GET + i - NUM_BADGES);
+}
+
+static u32 CountBadges(u32 region)
+{
+    u32 i, n = 0;
+    for (i = 0; i < NUM_BADGES; i++)
+        n += HasBadge(region * NUM_BADGES + i);
+    return n;
+}
+
+// Sevii's half of the page stays out of sight until the first of its Badges, as it does on the Permit
+static u32 CountBadgesShown(void)
+{
+    return CountBadges(1) ? BADGE_REGIONS * NUM_BADGES : NUM_BADGES;
 }
 
 static u32 PlayerTrainerId(void)
@@ -548,6 +620,9 @@ static void DestroyContentSprites(void)
         DestroySprite(&gSprites[sPass->photoId]);
     sPass->photoId = MAX_SPRITES;
     sPass->ringId = MAX_SPRITES;
+    if (sPass->bigBadgeId != MAX_SPRITES)
+        FreeOamMatrix(sPass->bigBadgeMatrix);
+    sPass->bigBadgeId = MAX_SPRITES;
     memset(sPass->bracketIds, MAX_SPRITES, sizeof(sPass->bracketIds));
 }
 
@@ -558,6 +633,11 @@ static void CursorTarget(u32 c, s16 *x, s16 *y)
     {
         *x = sPassNodes[c][0];
         *y = sPassNodes[c][1];
+    }
+    else if (sPass->tab == TAB_BADGES)
+    {
+        *x = BADGE_X(c) - (BADGE_BOX - 16) / 2;
+        *y = BADGE_Y(c) - (BADGE_BOX - 16) / 2;
     }
     else
     {
@@ -579,6 +659,8 @@ static void UpdateCursorSprites(void)
     if (sPass->bracketIds[0] != MAX_SPRITES)
     {
         s32 w = PASS_CELL_W + 4, h = PASS_CELL_H + 4;
+        if (sPass->tab == TAB_BADGES)
+            w = h = BADGE_BOX;
         gSprites[sPass->bracketIds[0]].x = x + 4;
         gSprites[sPass->bracketIds[0]].y = y + 4;
         gSprites[sPass->bracketIds[1]].x = x + w - 8 + 4;
@@ -818,6 +900,21 @@ static void DrawStampDetails(void)
     CopyPage(WIN_RIGHT);
 }
 
+static void AddBrackets(void)
+{
+    u32 i;
+
+    for (i = 0; i < 4; i++)
+    {
+        u8 id = AddContentSprite(&sTemplate_Bracket, 0, 0, 1);
+        sPass->bracketIds[i] = id;
+        if (id == MAX_SPRITES)
+            continue;
+        SetSpriteFrame(id, 16, TAG_CURSOR);
+        gSprites[id].oam.matrixNum = ((i & 1) ? ST_OAM_HFLIP : 0) | ((i & 2) ? ST_OAM_VFLIP : 0);
+    }
+}
+
 static void StampXY(u32 facility, s32 *x, s32 *y)
 {
     *x = sPassCells[facility][0] + 1 + sPassStampNudge[facility][0];
@@ -839,17 +936,76 @@ static void DrawStampsSpread(void)
         StampXY(i, &x, &y);
         BlitPart(WIN_LEFT, sPassFacilities[i].stampPart + sPass->shown[i], x, y);
     }
-    for (i = 0; i < 4; i++)
-    {
-        u8 id = AddContentSprite(&sTemplate_Bracket, 0, 0, 1);
-        sPass->bracketIds[i] = id;
-        if (id == MAX_SPRITES)
-            continue;
-        SetSpriteFrame(id, 16, TAG_CURSOR);
-        gSprites[id].oam.matrixNum = ((i & 1) ? ST_OAM_HFLIP : 0) | ((i & 2) ? ST_OAM_VFLIP : 0);
-    }
+    AddBrackets();
     SnapCursor();
     DrawStampDetails();
+}
+
+// ---- BADGES
+static void SetBadgeFrame(u8 id, u32 badge)
+{
+    u32 tag = (badge < NUM_BADGES) ? TAG_BADGES_TOSA : TAG_BADGES_SEVII;
+    if (id == MAX_SPRITES)
+        return;
+    gSprites[id].oam.tileNum = GetSpriteTileStartByTag(tag) + badge % NUM_BADGES * 4;
+    gSprites[id].oam.paletteNum = IndexOfSpritePaletteTag(tag);
+}
+
+static void DrawBadgeDetails(void)
+{
+    const struct PassBadge *badge = &sBadges[sPass->cursor];
+    bool32 have = HasBadge(sPass->cursor);
+    s32 rx0 = PASS_RPAGE_X0;
+
+    ClearPage(WIN_RIGHT);
+    DrawHeader(WIN_RIGHT, PART_PICT_BADGE, have ? badge->name : sText_Unknown);
+    BlitPart(WIN_RIGHT, PART_BADGE_PLATE, BADGE_BIG_X - 24, BADGE_BIG_Y - 24);
+    if (!have)
+        BlitPart(WIN_RIGHT, PART_BADGE_NONE_BIG, BADGE_BIG_X - 16, BADGE_BIG_Y - 16);
+    DrawCap(WIN_RIGHT, PART_CAP17, PART_PICT_BRAIN, rx0 + 6, 90);
+    Print(WIN_RIGHT, FONT_NARROW, rx0 + 30, 90, sColors_Body, badge->leader);
+    DrawCap(WIN_RIGHT, PART_CAP17, PART_PICT_CITY, rx0 + 6, 111);
+    Print(WIN_RIGHT, FONT_NARROW, rx0 + 30, 111, sColors_Body, badge->place);
+    CopyPage(WIN_RIGHT);
+
+    if (sPass->bigBadgeId != MAX_SPRITES)
+    {
+        SetBadgeFrame(sPass->bigBadgeId, sPass->cursor);
+        gSprites[sPass->bigBadgeId].x2 = have ? 0 : DISPLAY_WIDTH; // SetContentVisible looks after `invisible`
+    }
+}
+
+static void DrawBadgesSpread(void)
+{
+    u32 i, count = CountBadgesShown();
+    u8 buf[8];
+
+    DrawHeader(WIN_LEFT, PART_PICT_BADGE, sText_Badges);
+    for (i = 0; i < count; i++)
+    {
+        if (i % NUM_BADGES == 0)
+        {
+            u32 region = i / NUM_BADGES;
+            Print(WIN_LEFT, FONT_SMALL, PASS_LPAGE_X0 + 6, BADGE_TOP(region), sColors_Label, sBadgeRegions[region]);
+            StringCopy(ConvertIntToDecimalStringN(buf, CountBadges(region), STR_CONV_MODE_LEFT_ALIGN, 1), sText_Of8);
+            PrintRight(WIN_LEFT, FONT_SMALL, PASS_LPAGE_X1 - 6, BADGE_TOP(region), sColors_Label, buf);
+        }
+        if (HasBadge(i))
+            SetBadgeFrame(AddContentSprite(&sTemplate_Badge, BADGE_X(i) + 8, BADGE_Y(i) + 8, 3), i);
+        else
+            BlitPart(WIN_LEFT, PART_BADGE_NONE, BADGE_X(i), BADGE_Y(i));
+    }
+    sPass->bigBadgeId = AddContentSprite(&sTemplate_BigBadge, BADGE_BIG_X, BADGE_BIG_Y, 3);
+    if (sPass->bigBadgeId != MAX_SPRITES)
+    {
+        sPass->bigBadgeMatrix = AllocOamMatrix();
+        gSprites[sPass->bigBadgeId].oam.matrixNum = sPass->bigBadgeMatrix;
+        gSprites[sPass->bigBadgeId].affineAnimPaused = TRUE;
+        SetOamMatrix(sPass->bigBadgeMatrix, 0x80, 0, 0, 0x80);
+    }
+    AddBrackets();
+    SnapCursor();
+    DrawBadgeDetails();
 }
 
 // ---------------------------------------------------------------- new stamp
@@ -980,6 +1136,11 @@ static void DrawSpread(void)
         SetBookTilemap(sBook_Tilemap);
         sPass->cursor = sPassLastStamp < PASS_FACILITY_COUNT ? sPassLastStamp : 0;
         DrawStampsSpread();
+        break;
+    case TAB_BADGES:
+        SetBookTilemap(sBook_Tilemap);
+        sPass->cursor = sPassLastBadge < CountBadgesShown() ? sPassLastBadge : 0;
+        DrawBadgesSpread();
         break;
     }
     CopyBgTilemapBufferToVram(1);
@@ -1125,10 +1286,12 @@ static void LoadPassGraphics(void)
     static const struct SpriteSheet sheets[] =
     {
         { sCoverFront_Gfx, BOOK_SLOT_SIZE, TAG_BOOK },
-        { sTabs_Gfx, 32 * 192 / 2, TAG_TABS },
+        { sTabs_Gfx, 32 * 32 / 2 * TAB_COUNT * 2, TAG_TABS },
         { sCursor_Gfx, 32 * 40 / 2, TAG_CURSOR },
         { sMarkers_Gfx, 16 * 16 / 2 * 11, TAG_MARK_A },
         { sStamps_Gfx, STAMP_TILES, TAG_STAMP },
+        { gTosaBadgeIcons_Gfx, 16 * 16 / 2 * NUM_BADGES, TAG_BADGES_TOSA },
+        { gSeviiBadgeIcons_Gfx, 16 * 16 / 2 * NUM_SEVII_BADGES, TAG_BADGES_SEVII },
         {}
     };
     static const struct SpritePalette pals[] =
@@ -1140,6 +1303,8 @@ static void LoadPassGraphics(void)
         { sMarkers_Pal, TAG_MARK_A },
         { sMarkers_Pal + 16, TAG_MARK_B },
         { sBook_Pal, TAG_STAMP },
+        { gTosaBadgeIcons_Pal, TAG_BADGES_TOSA },
+        { gSeviiBadgeIcons_Pal, TAG_BADGES_SEVII },
         {}
     };
 
@@ -1187,7 +1352,8 @@ static void LoadPassGraphics(void)
     sPass->stampPal = IndexOfSpritePaletteTag(TAG_STAMP);
     sPass->contentPalMask = (1 << IndexOfSpritePaletteTag(TAG_CURSOR)) | (1 << IndexOfSpritePaletteTag(TAG_MARK_A))
                           | (1 << IndexOfSpritePaletteTag(TAG_MARK_B)) | (1 << IndexOfSpritePaletteTag(TAG_HEAD))
-                          | (1 << IndexOfSpritePaletteTag(TAG_PHOTO));
+                          | (1 << IndexOfSpritePaletteTag(TAG_PHOTO)) | (1 << IndexOfSpritePaletteTag(TAG_BADGES_TOSA))
+                          | (1 << IndexOfSpritePaletteTag(TAG_BADGES_SEVII));
 }
 
 static void CreatePassSprites(void)
@@ -1254,6 +1420,7 @@ static void InitPass(bool32 skipOpen)
     sPass->fadeCoeff = 16;
     memset(sPass->bracketIds, MAX_SPRITES, sizeof(sPass->bracketIds));
     sPass->thudId = MAX_SPRITES;
+    sPass->bigBadgeId = MAX_SPRITES;
     gMain.state = 0;
     SetMainCallback2(CB2_SetupPass);
 }
@@ -1442,6 +1609,18 @@ static void StampHop(s32 dx, s32 dy)
     DrawStampDetails();
 }
 
+static void BadgeHop(s32 dx, s32 dy)
+{
+    s32 col = sPass->cursor % BADGE_COLS + dx, row = sPass->cursor / BADGE_COLS + dy;
+    if (col < 0 || col >= BADGE_COLS || row < 0 || row >= (s32)CountBadgesShown() / BADGE_COLS)
+        return;
+    PlaySE(SE_SELECT);
+    GlideCursorTo(row * BADGE_COLS + col);
+    sPassLastBadge = sPass->cursor;
+    QueueReset();
+    DrawBadgeDetails();
+}
+
 static void HandleInput(void)
 {
     s32 dx = 0, dy = 0;
@@ -1493,6 +1672,10 @@ static void HandleInput(void)
     case TAB_STAMPS:
         if (dx || dy)
             StampHop(dx, dy);
+        break;
+    case TAB_BADGES:
+        if (dx || dy)
+            BadgeHop(dx, dy);
         break;
     }
 }

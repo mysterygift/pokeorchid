@@ -210,6 +210,12 @@ bool8 MetatileBehavior_IsDeepSand(u8 metatileBehavior)
         return FALSE;
 }
 
+// Orchid: the narrow beams of the Power Plant (src/beams.c)
+bool32 MetatileBehavior_IsBeam(u8 metatileBehavior)
+{
+    return metatileBehavior >= MB_BEAM_ACROSS && metatileBehavior <= MB_BEAM_UP_DOWN;
+}
+
 // Orchid snow: how deep an object sinks (SNOW_DEPTH_*); 0 off the snow
 u32 MetatileBehavior_GetSnowDepth(u8 metatileBehavior)
 {
@@ -921,7 +927,8 @@ bool8 MetatileBehavior_IsEastBlocked(u8 metatileBehavior)
      || metatileBehavior == MB_IMPASSABLE_NORTHEAST
      || metatileBehavior == MB_IMPASSABLE_SOUTHEAST
      || metatileBehavior == MB_IMPASSABLE_WEST_AND_EAST
-     || metatileBehavior == MB_SECRET_BASE_BREAKABLE_DOOR)
+     || metatileBehavior == MB_SECRET_BASE_BREAKABLE_DOOR
+     || metatileBehavior == MB_BEAM_UP_DOWN)
         return TRUE;
     else
         return FALSE;
@@ -933,7 +940,8 @@ bool8 MetatileBehavior_IsWestBlocked(u8 metatileBehavior)
      || metatileBehavior == MB_IMPASSABLE_NORTHWEST
      || metatileBehavior == MB_IMPASSABLE_SOUTHWEST
      || metatileBehavior == MB_IMPASSABLE_WEST_AND_EAST
-     || metatileBehavior == MB_SECRET_BASE_BREAKABLE_DOOR)
+     || metatileBehavior == MB_SECRET_BASE_BREAKABLE_DOOR
+     || metatileBehavior == MB_BEAM_UP_DOWN)
         return TRUE;
     else
         return FALSE;
@@ -944,7 +952,9 @@ bool8 MetatileBehavior_IsNorthBlocked(u8 metatileBehavior)
     if (metatileBehavior == MB_IMPASSABLE_NORTH
      || metatileBehavior == MB_IMPASSABLE_NORTHEAST
      || metatileBehavior == MB_IMPASSABLE_NORTHWEST
-     || metatileBehavior == MB_IMPASSABLE_SOUTH_AND_NORTH)
+     || metatileBehavior == MB_IMPASSABLE_SOUTH_AND_NORTH
+     || metatileBehavior == MB_BEAM_ACROSS
+     || metatileBehavior == MB_BEAM_ACROSS_WINDY)
         return TRUE;
     else
         return FALSE;
@@ -955,7 +965,9 @@ bool8 MetatileBehavior_IsSouthBlocked(u8 metatileBehavior)
     if (metatileBehavior == MB_IMPASSABLE_SOUTH
      || metatileBehavior == MB_IMPASSABLE_SOUTHEAST
      || metatileBehavior == MB_IMPASSABLE_SOUTHWEST
-     || metatileBehavior == MB_IMPASSABLE_SOUTH_AND_NORTH)
+     || metatileBehavior == MB_IMPASSABLE_SOUTH_AND_NORTH
+     || metatileBehavior == MB_BEAM_ACROSS
+     || metatileBehavior == MB_BEAM_ACROSS_WINDY)
         return TRUE;
     else
         return FALSE;
@@ -1254,6 +1266,7 @@ bool8 MetatileBehavior_IsRunningDisallowed(u8 metatileBehavior)
     if (metatileBehavior == MB_NO_RUNNING
      || metatileBehavior == MB_LONG_GRASS
      || metatileBehavior == MB_HOT_SPRINGS
+     || MetatileBehavior_IsBeam(metatileBehavior)
      || MetatileBehavior_IsPacifidlogLog(metatileBehavior) != FALSE)
         return TRUE;
     else

@@ -1,13 +1,152 @@
+// The Senoko Power Plant, outdoors (docs/orchid/power_plant.md). An ordinary day until the bang, then dark until it's saved.
+// The puzzle is in src/power_plant.c, and the proof that it can't trap you in dev_scripts/power_plant/power.py.
+
 mapscripts PowerPlant_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: PowerPlant_OnTransition
+    MAP_SCRIPT_ON_LOAD: PowerPlant_OnLoad
+}
+
+script PowerPlant_OnTransition {
+    callnative(PowerPlant_Init)
+    end
+}
+
+script PowerPlant_OnLoad {
+    callnative(PowerPlant_Paint)
+    end
 }
 
 script PowerPlant_EventScript_TownSign {
     msgbox(format("Power Plant\n“Senoko City Wind Power Plant.”"), MSGBOX_SIGN)
 }
 
-script PowerPlant_EventScript_Sign0 {
-    msgbox(format("SENOKO WIND POWER PLANT\nControl building. Staff only."), MSGBOX_SIGN)
+// ------------------------------------------------------------------ doors, boards and turbines
+
+script PowerPlant_EventScript_StationDoor {
+    lockall
+    setvar(VAR_0x8004, FALSE)
+    callnative(PowerPlant_ReadDoor)
+    switch (var(VAR_RESULT)) {
+        case PLANT_DOOR_LOCKED: msgbox(format("SWITCHING STATION\nStaff only. The door is locked."))
+        case PLANT_DOOR_NO_POWER: msgbox(format("SWITCHING STATION\nThe door has no power."))
+        case PLANT_DOOR_OPEN: msgbox(format("SWITCHING STATION\nThe door is open."))
+    }
+    releaseall
+    end
 }
+
+// Phase 5 of the plan builds the Hall. Until then its door only says so.
+script PowerPlant_EventScript_HallDoor {
+    lockall
+    setvar(VAR_0x8004, TRUE)
+    callnative(PowerPlant_ReadDoor)
+    switch (var(VAR_RESULT)) {
+        case PLANT_DOOR_LOCKED: msgbox(format("GENERATING HALL\nStaff only. The door is locked."))
+        case PLANT_DOOR_NO_POWER: msgbox(format("GENERATING HALL\nThe door has no power."))
+        case PLANT_DOOR_OPEN: msgbox(format("GENERATING HALL\nThe door has power. (The Hall isn't built yet.)"))
+    }
+    releaseall
+    end
+}
+
+script PowerPlant_EventScript_Board {
+    lockall
+    callnative(PowerPlant_ReadBoard)
+    switch (var(VAR_RESULT)) {
+        case PLANT_BOARD_NOT_NEEDED:
+            msgbox(format("It's a power board. Its light is a steady blue."))
+            releaseall
+            end
+        case PLANT_BOARD_NO_POWER:
+            playse(SE_FAILURE)
+            msgbox("{STR_VAR_3}\nThe {STR_VAR_1} needs {STR_VAR_2} MW.")
+            callnative(PowerPlant_ListUsers)
+            if (var(VAR_RESULT) > 0) {
+                msgbox("Using power now:\n{STR_VAR_1}.")
+            }
+            releaseall
+            end
+        case PLANT_BOARD_SWITCH_ON:
+            msgbox("{STR_VAR_3}\nPower the {STR_VAR_1}? ({STR_VAR_2} MW)", MSGBOX_YESNO)
+        case PLANT_BOARD_CUT:
+            msgbox("{STR_VAR_3}\nCut the {STR_VAR_1}'s {STR_VAR_2} MW?", MSGBOX_YESNO)
+    }
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        playse(SE_SWITCH)
+        delay(12)
+        callnative(PowerPlant_Flip)
+        playse(SE_TRUCK_DOOR)
+        delay(20)
+    }
+    releaseall
+    end
+}
+
+script PowerPlant_EventScript_Turbine {
+    lockall
+    callnative(PowerPlant_StartTurbine)
+    switch (var(VAR_RESULT)) {
+        case PLANT_TURBINE_CALM:
+            msgbox("The turbine is turning.\nIt makes {STR_VAR_1} MW.")
+        case PLANT_TURBINE_TURNING:
+            msgbox("The turbine is turning well.\nIt adds {STR_VAR_1} MW to the grid.")
+        case PLANT_TURBINE_STARTED:
+            playse(SE_SWITCH)
+            delay(16)
+            playse(SE_M_GUST)
+            msgbox("The brake is off.\nThe turbine adds {STR_VAR_1} MW to the grid!")
+    }
+    releaseall
+    end
+}
+
+script PowerPlant_EventScript_Transformer {
+    if (var(VAR_POWER_PLANT_STORY) < POWER_PLANT_BANG) {
+        msgbox(format("The transformer hums."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("It's burnt right through."), MSGBOX_SIGN)
+    }
+}
+
+// ------------------------------------------------------------------ Mo, by the burnt transformer
+
+script PowerPlant_EventScript_MoExplains {
+    lockall
+    applymovement(LOCALID_PLAYER, Common_Movement_FaceDown)
+    playse(SE_PIN)
+    applymovement(LOCALID_POWER_PLANT_MO, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    switch (var(VAR_0x8004)) {
+        case 41: applymovement(LOCALID_POWER_PLANT_MO, PowerPlant_Movement_MoToFarSide)
+        case 42: applymovement(LOCALID_POWER_PLANT_MO, PowerPlant_Movement_MoToMiddle)
+        default: applymovement(LOCALID_POWER_PLANT_MO, PowerPlant_Movement_MoToNearSide)
+    }
+    waitmovement(0)
+    msgbox(format("Mo: You came! Good. That transformer didn't fail. Somebody made it.\pEvery turbine has stopped, and every gate has shut. You beat my Gym, so you know how this goes."))
+    msgbox(format("Mo: Let the brake off a turbine and it feeds the grid. Then share that out at the boards. A thing works while it has power, and no longer.\pThe Generating Hall needs 4 MW."))
+    msgbox(format("Mo: I'm going over the fence. My knees can do that once, so you'll have to do it the proper way. See you at the Hall!"))
+    closemessage
+    applymovement(LOCALID_POWER_PLANT_MO, PowerPlant_Movement_MoGoes)
+    waitmovement(0)
+    removeobject(LOCALID_POWER_PLANT_MO)
+    setflag(FLAG_TEMP_13)
+    setvar(VAR_POWER_PLANT_STORY, POWER_PLANT_MO_SPOKEN)
+    releaseall
+    end
+}
+
+script PowerPlant_EventScript_Mo {
+    msgbox(format("Mo: Not like this. Come round by the path."), MSGBOX_NPC)
+}
+
+movement PowerPlant_Movement_MoToFarSide { walk_fast_left * 8 walk_fast_up * 4 }
+movement PowerPlant_Movement_MoToMiddle { walk_fast_left * 7 walk_fast_up * 4 }
+movement PowerPlant_Movement_MoToNearSide { walk_fast_left * 6 walk_fast_up * 4 }
+movement PowerPlant_Movement_MoGoes { walk_fast_down * 4 walk_fast_right * 9 }
+
+// ------------------------------------------------------------------ an ordinary day
 
 script PowerPlant_EventScript_Npc1 {
     msgbox(format("The turbines feed straight into Mo's grid. When the wind drops, his Electric Pokémon pick up the slack."), MSGBOX_NPC)
@@ -16,3 +155,97 @@ script PowerPlant_EventScript_Npc1 {
 script PowerPlant_EventScript_Npc2 {
     msgbox(format("Voltorb keep rolling in from the hills. We think the hum of the generators attracts them."), MSGBOX_NPC)
 }
+
+script PowerPlant_EventScript_QuayWorker {
+    msgbox(format("Blades, bolts, cable drums. It all comes in by sea and leaves from this quay."), MSGBOX_NPC)
+}
+
+script PowerPlant_EventScript_SwitchyardWorker {
+    msgbox(format("Every light in Tosa goes through this yard. Please don't lean on anything that buzzes."), MSGBOX_NPC)
+}
+
+script PowerPlant_EventScript_BeachMan {
+    msgbox(format("It's the only bit of beach here. I come to watch the turbines go round."), MSGBOX_NPC)
+}
+
+// ------------------------------------------------------------------ while it's dark: Torrent came in as contractors, so nobody trusts a stranger
+
+script PowerPlant_EventScript_Raju {
+    trainerbattle_single(TRAINER_RAJU, PowerPlant_Text_RajuIntro, PowerPlant_Text_RajuDefeat)
+    msgbox(format("See the turbine by the road? Let its brake off and you'll have 1 MW.\pThat's enough for one gate, and only one."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_RajuIntro { format("Stop there! Somebody walked in here dressed as a contractor, and now half the plant's on fire!") }
+text PowerPlant_Text_RajuDefeat { format("All right. You don't battle like a saboteur.") }
+
+script PowerPlant_EventScript_Mervyn {
+    trainerbattle_single(TRAINER_MERVYN, PowerPlant_Text_MervynIntro, PowerPlant_Text_MervynDefeat)
+    msgbox(format("The turbine behind the basin has stopped too. The only way to it is over the beams.\pGo slowly. The water's cold."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_MervynIntro { format("I've counted everyone on this shift twice. You weren't on it!") }
+text PowerPlant_Text_MervynDefeat { format("You're with Mo? You could have opened with that.") }
+
+script PowerPlant_EventScript_Bala {
+    trainerbattle_single(TRAINER_BALA, PowerPlant_Text_BalaIntro, PowerPlant_Text_BalaDefeat)
+    msgbox(format("The boards are Mo's design. A gate stays open while its board has power, and shuts when you cut it.\pYou get every megawatt back."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_BalaIntro { format("Contractor? Show me your pass!") }
+text PowerPlant_Text_BalaDefeat { format("No pass, but good manners.") }
+
+script PowerPlant_EventScript_Zack {
+    trainerbattle_single(TRAINER_ZACK, PowerPlant_Text_ZackIntro, PowerPlant_Text_ZackDefeat)
+    msgbox(format("That big one's worth 2 MW. Start it up, would you? My album needs the hum."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_ZackIntro { format("I was recording the turbines. Then the bang! Then nothing! Now there's you!") }
+text PowerPlant_Text_ZackDefeat { format("Great solo. Shame about the silence.") }
+
+script PowerPlant_EventScript_Aloysius {
+    trainerbattle_single(TRAINER_ALOYSIUS, PowerPlant_Text_AloysiusIntro, PowerPlant_Text_AloysiusDefeat)
+    msgbox(format("The Pachirisu were all chattering before the bang. I should have listened."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_AloysiusIntro { format("I collect Pokémon that like the weather here. Care to see?") }
+text PowerPlant_Text_AloysiusDefeat { format("Oh, a change in the wind.") }
+
+script PowerPlant_EventScript_Sabri {
+    trainerbattle_single(TRAINER_SABRI, PowerPlant_Text_SabriIntro, PowerPlant_Text_SabriDefeat)
+    msgbox(format("There's a turbine at the end of the mole, out along a beam. 1 MW.\pThe wind's strong out there. Lean into it."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_SabriIntro { format("Nobody goes near that mole. The last people who did had wire cutters!") }
+text PowerPlant_Text_SabriDefeat { format("You've got no wire cutters. Sorry.") }
+
+script PowerPlant_EventScript_Goh {
+    trainerbattle_single(TRAINER_GOH, PowerPlant_Text_GohIntro, PowerPlant_Text_GohDefeat)
+    msgbox(format("Something in the Generating Hall is drawing power it shouldn't.\pThe Switching Station door needs 2 MW. Cut a gate behind you if you're short."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_GohIntro { format("My instruments say the load is climbing. With everything switched off! Explain that!") }
+text PowerPlant_Text_GohDefeat { format("You can't explain it either. Right.") }
+
+script PowerPlant_EventScript_Murali {
+    trainerbattle_single(TRAINER_MURALI, PowerPlant_Text_MuraliIntro, PowerPlant_Text_MuraliDefeat)
+    msgbox(format("The Yard gate is north of here. It needs 2 MW, and the Hall door needs 4.\pThe big turbine on the headland will help."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_MuraliIntro { format("This yard's live! Who let you through?") }
+text PowerPlant_Text_MuraliDefeat { format("The Station let you through? Then it's working. Good.") }
+
+script PowerPlant_EventScript_Hakim {
+    trainerbattle_single(TRAINER_HAKIM, PowerPlant_Text_HakimIntro, PowerPlant_Text_HakimDefeat)
+    msgbox(format("Get this one turning and I can plug in again. It's 2 MW. I only need a bit."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_HakimIntro { format("No power, no amp. No amp, no gig. So I'm battling!") }
+text PowerPlant_Text_HakimDefeat { format("Unplugged!") }
+
+script PowerPlant_EventScript_Cuthbert {
+    trainerbattle_single(TRAINER_CUTHBERT, PowerPlant_Text_CuthbertIntro, PowerPlant_Text_CuthbertDefeat)
+    msgbox(format("I only came to photograph the transformers. Yard 3 is the best one."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Text_CuthbertIntro { format("A matched pair! Positive and negative! Do have a look.") }
+text PowerPlant_Text_CuthbertDefeat { format("Neutral, I suppose.") }

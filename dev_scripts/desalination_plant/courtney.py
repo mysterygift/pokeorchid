@@ -87,7 +87,32 @@ def on(im):
     return out
 
 
+def install():
+    """B, the owner's pick, into the game: the same numbers as the Magma grunt's picture with these colours"""
+    def save(rgba, pal, path):
+        seen = {tuple(c): i for i, c in reversed(list(enumerate(pal))) if i}
+        im = Image.new("P", rgba.size, 0)
+        im.putpalette([v for c in pal for v in c])
+        im.putdata([seen[c[:3]] if c[3] else 0 for c in rgba.get_flattened_data()])
+        im.save(path, bits=4)
+    c = cols(Image.open(PICS + "magma_grunt_f.png"))
+    for i, k in NEW.items():
+        c[i] = k
+    save(battle("B"), c, PICS + "courtney.png")
+    c = [tuple(x) for x in kit.tsio.load_pal(PEOPLE + "../../palettes/npc_2.pal")]
+    for i, k in OW.items():
+        c[i] = k
+    out = Image.new("RGBA", (144, 32))
+    for i in range(9):
+        out.alpha_composite(overworld(frame=i), (i * 16, 0))
+    save(out, c, PEOPLE + "courtney.png")
+    open(PEOPLE + "../../palettes/courtney.pal", "w", newline="").write("JASC-PAL\r\n0100\r\n16\r\n" + "".join("%d %d %d\r\n" % tuple(q) for q in c))
+
+
 if __name__ == "__main__":
+    import sys
+    if "--install" in sys.argv:
+        sys.exit(install())
     a = kit.sheet("15_courtney_battle.png", "Courtney, battle picture", [("Before: Magma grunt", on(battle("before"))), ("A: colours only", on(battle("A"))), ("B: badge and cape too", on(battle("B"))),
                   ("Beside Matt's picture", on(paint(Image.open(PICS + "aqua_admin_m.png"), cols(Image.open(PICS + "aqua_admin_m.png")))))], 5, 4, notes=(
         "The game has no Courtney picture. Blues are the Aqua Admins' own, five of sixteen colours change.",))

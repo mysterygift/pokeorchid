@@ -31,7 +31,8 @@ static const struct OrchidMapNode sOrchidMapNodes[] =
     { 10, 12, TRUE,  MAPSEC_MOONGROVE_MARSH,         0x000 }, // Moongrove Marsh
     { 23, 12, FALSE, MAPSEC_JURAN_CITY,              0x020 }, // Juran City
     { 27, 12, FALSE, MAPSEC_BATTLE_RESORT,           0x820 }, // Battle Resort
-    { 15, 14, FALSE, MAPSEC_INKA_CITY,               0x01E }, // Inka City
+    { 17, 13, TRUE,  MAPSEC_DESALINATION_PLANT,      0x820 }, // Desalination Plant
+    { 15, 14, FALSE, MAPSEC_INKA_CITY,               0x012 }, // Inka City
     { 26, 14, TRUE,  MAPSEC_POKETOPIA_GATE,          0x000 }, // Pokétopia Gate
     { 27, 14, FALSE, MAPSEC_CORRAL_CITY,             0x020 }, // Corral City
 };
@@ -49,11 +50,12 @@ static const u32 sOrchidMapComponents[] =
     0x00026080, // Pinestamp Town, Changu City, Bura City, Industrial Park
     0x00000C00, // Wavebreak Town, Damp Path
     0x00001800, // Damp Path, Telok Town
-    0x01000400, // Wavebreak Town, Inka City
+    0x02000400, // Wavebreak Town, Inka City
     0x00041000, // Telok Town, Tosa Port
     0x00012000, // Changu City, Changu Airport
     0x00108000, // Abandoned House, Moongrove City
-    0x04800000, // Battle Resort, Corral City
+    0x08800000, // Battle Resort, Corral City
+    0x03000000, // Desalination Plant, Inka City
 };
 
 static const struct OrchidMapTube sOrchidMapTubes[] =
@@ -131,4 +133,6 @@ static const struct OrchidMapTube sOrchidMapTubes[] =
     { 12, 14, FALSE, 10, 0x011 },
     { 13, 14, FALSE, 10, 0x011 },
     { 14, 14, FALSE, 10, 0x011 },
+    { 16, 14, FALSE, 15, 0x011 },
+    { 17, 14, FALSE, 15, 0x01A },
 };

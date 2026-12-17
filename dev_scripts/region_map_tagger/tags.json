@@ -608,9 +608,9 @@
     {
       "key": "MAPSEC_NIGHT_SAFARI",
       "id": "MAPSEC_NIGHT_SAFARI",
-      "originalId": "MAPSEC_SAFARI_ZONE",
+      "originalId": "MAPSEC_NIGHT_SAFARI",
       "name": "Night Safari",
-      "origName": "SAFARI ZONE",
+      "origName": "Night Safari",
       "kind": "landmark",
       "notes": "Pokétopia's night safari, behind the lodge in Corral City: four trails, open by day, safari after dark.",
       "kanto": false,
@@ -770,16 +770,6 @@
       "kanto": false
     },
     {
-      "key": "MAPSEC_SOUTHERN_ISLAND",
-      "id": "MAPSEC_SOUTHERN_ISLAND",
-      "originalId": "MAPSEC_SOUTHERN_ISLAND",
-      "name": "SOUTHERN ISLAND",
-      "origName": "SOUTHERN ISLAND",
-      "kind": "water",
-      "notes": "",
-      "kanto": false
-    },
-    {
       "key": "MAPSEC_FIERY_PATH",
       "id": "MAPSEC_FIERY_PATH",
       "originalId": "MAPSEC_FIERY_PATH",
@@ -920,96 +910,6 @@
       "kanto": false
     },
     {
-      "key": "MAPSEC_PALLET_TOWN",
-      "id": "MAPSEC_PALLET_TOWN",
-      "originalId": "MAPSEC_PALLET_TOWN",
-      "name": "PALLET TOWN",
-      "origName": "PALLET TOWN",
-      "kind": "town",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_VIRIDIAN_CITY",
-      "id": "MAPSEC_VIRIDIAN_CITY",
-      "originalId": "MAPSEC_VIRIDIAN_CITY",
-      "name": "VIRIDIAN CITY",
-      "origName": "VIRIDIAN CITY",
-      "kind": "city",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_PEWTER_CITY",
-      "id": "MAPSEC_PEWTER_CITY",
-      "originalId": "MAPSEC_PEWTER_CITY",
-      "name": "PEWTER CITY",
-      "origName": "PEWTER CITY",
-      "kind": "city",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_CERULEAN_CITY",
-      "id": "MAPSEC_CERULEAN_CITY",
-      "originalId": "MAPSEC_CERULEAN_CITY",
-      "name": "CERULEAN CITY",
-      "origName": "CERULEAN CITY",
-      "kind": "city",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_LAVENDER_TOWN",
-      "id": "MAPSEC_LAVENDER_TOWN",
-      "originalId": "MAPSEC_LAVENDER_TOWN",
-      "name": "LAVENDER TOWN",
-      "origName": "LAVENDER TOWN",
-      "kind": "town",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_VERMILION_CITY",
-      "id": "MAPSEC_VERMILION_CITY",
-      "originalId": "MAPSEC_VERMILION_CITY",
-      "name": "VERMILION CITY",
-      "origName": "VERMILION CITY",
-      "kind": "city",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_CELADON_CITY",
-      "id": "MAPSEC_CELADON_CITY",
-      "originalId": "MAPSEC_CELADON_CITY",
-      "name": "CELADON CITY",
-      "origName": "CELADON CITY",
-      "kind": "city",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_FUCHSIA_CITY",
-      "id": "MAPSEC_FUCHSIA_CITY",
-      "originalId": "MAPSEC_FUCHSIA_CITY",
-      "name": "FUCHSIA CITY",
-      "origName": "FUCHSIA CITY",
-      "kind": "city",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_CINNABAR_ISLAND",
-      "id": "MAPSEC_CINNABAR_ISLAND",
-      "originalId": "MAPSEC_CINNABAR_ISLAND",
-      "name": "CINNABAR ISLAND",
-      "origName": "CINNABAR ISLAND",
-      "kind": "water",
-      "notes": "",
-      "kanto": true
-    },
-    {
       "key": "MAPSEC_INDIGO_PLATEAU",
       "id": "MAPSEC_INDIGO_PLATEAU",
       "originalId": "MAPSEC_INDIGO_PLATEAU",
@@ -1045,116 +945,6 @@
       "originalId": "MAPSEC_ROUTE_10_POKECENTER",
       "name": "ROUTE 10",
       "origName": "ROUTE 10",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_1",
-      "id": "MAPSEC_ROUTE_1",
-      "originalId": "MAPSEC_ROUTE_1",
-      "name": "ROUTE 1",
-      "origName": "ROUTE 1",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_2",
-      "id": "MAPSEC_ROUTE_2",
-      "originalId": "MAPSEC_ROUTE_2",
-      "name": "ROUTE 2",
-      "origName": "ROUTE 2",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_3",
-      "id": "MAPSEC_ROUTE_3",
-      "originalId": "MAPSEC_ROUTE_3",
-      "name": "ROUTE 3",
-      "origName": "ROUTE 3",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_4",
-      "id": "MAPSEC_ROUTE_4",
-      "originalId": "MAPSEC_ROUTE_4",
-      "name": "ROUTE 4",
-      "origName": "ROUTE 4",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_5",
-      "id": "MAPSEC_ROUTE_5",
-      "originalId": "MAPSEC_ROUTE_5",
-      "name": "ROUTE 5",
-      "origName": "ROUTE 5",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_6",
-      "id": "MAPSEC_ROUTE_6",
-      "originalId": "MAPSEC_ROUTE_6",
-      "name": "ROUTE 6",
-      "origName": "ROUTE 6",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_7",
-      "id": "MAPSEC_ROUTE_7",
-      "originalId": "MAPSEC_ROUTE_7",
-      "name": "ROUTE 7",
-      "origName": "ROUTE 7",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_8",
-      "id": "MAPSEC_ROUTE_8",
-      "originalId": "MAPSEC_ROUTE_8",
-      "name": "ROUTE 8",
-      "origName": "ROUTE 8",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_9",
-      "id": "MAPSEC_ROUTE_9",
-      "originalId": "MAPSEC_ROUTE_9",
-      "name": "ROUTE 9",
-      "origName": "ROUTE 9",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_10",
-      "id": "MAPSEC_ROUTE_10",
-      "originalId": "MAPSEC_ROUTE_10",
-      "name": "ROUTE 10",
-      "origName": "ROUTE 10",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_11",
-      "id": "MAPSEC_ROUTE_11",
-      "originalId": "MAPSEC_ROUTE_11",
-      "name": "ROUTE 11",
-      "origName": "ROUTE 11",
       "kind": "route",
       "notes": "",
       "kanto": true
@@ -1235,66 +1025,6 @@
       "originalId": "MAPSEC_ROUTE_19",
       "name": "ROUTE 19",
       "origName": "ROUTE 19",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_20",
-      "id": "MAPSEC_ROUTE_20",
-      "originalId": "MAPSEC_ROUTE_20",
-      "name": "ROUTE 20",
-      "origName": "ROUTE 20",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_21",
-      "id": "MAPSEC_ROUTE_21",
-      "originalId": "MAPSEC_ROUTE_21",
-      "name": "ROUTE 21",
-      "origName": "ROUTE 21",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_22",
-      "id": "MAPSEC_ROUTE_22",
-      "originalId": "MAPSEC_ROUTE_22",
-      "name": "ROUTE 22",
-      "origName": "ROUTE 22",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_23",
-      "id": "MAPSEC_ROUTE_23",
-      "originalId": "MAPSEC_ROUTE_23",
-      "name": "ROUTE 23",
-      "origName": "ROUTE 23",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_24",
-      "id": "MAPSEC_ROUTE_24",
-      "originalId": "MAPSEC_ROUTE_24",
-      "name": "ROUTE 24",
-      "origName": "ROUTE 24",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_ROUTE_25",
-      "id": "MAPSEC_ROUTE_25",
-      "originalId": "MAPSEC_ROUTE_25",
-      "name": "ROUTE 25",
-      "origName": "ROUTE 25",
       "kind": "route",
       "notes": "",
       "kanto": true
@@ -1590,26 +1320,6 @@
       "kanto": true
     },
     {
-      "key": "MAPSEC_RESORT_GORGEOUS",
-      "id": "MAPSEC_RESORT_GORGEOUS",
-      "originalId": "MAPSEC_RESORT_GORGEOUS",
-      "name": "RESORT GORGEOUS",
-      "origName": "RESORT GORGEOUS",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_WATER_LABYRINTH",
-      "id": "MAPSEC_WATER_LABYRINTH",
-      "originalId": "MAPSEC_WATER_LABYRINTH",
-      "name": "WATER LABYRINTH",
-      "origName": "WATER LABYRINTH",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
       "key": "MAPSEC_FIVE_ISLE_MEADOW",
       "id": "MAPSEC_FIVE_ISLE_MEADOW",
       "originalId": "MAPSEC_FIVE_ISLE_MEADOW",
@@ -1626,26 +1336,6 @@
       "name": "MEMORIAL PILLAR",
       "origName": "MEMORIAL PILLAR",
       "kind": "dungeon",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_OUTCAST_ISLAND",
-      "id": "MAPSEC_OUTCAST_ISLAND",
-      "originalId": "MAPSEC_OUTCAST_ISLAND",
-      "name": "OUTCAST ISLAND",
-      "origName": "OUTCAST ISLAND",
-      "kind": "water",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_GREEN_PATH",
-      "id": "MAPSEC_GREEN_PATH",
-      "originalId": "MAPSEC_GREEN_PATH",
-      "name": "GREEN PATH",
-      "origName": "GREEN PATH",
-      "kind": "landmark",
       "notes": "",
       "kanto": true
     },
@@ -1706,46 +1396,6 @@
       "name": "TANOBY RUINS",
       "origName": "TANOBY RUINS",
       "kind": "dungeon",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_SEVII_ISLE_22",
-      "id": "MAPSEC_SEVII_ISLE_22",
-      "originalId": "MAPSEC_SEVII_ISLE_22",
-      "name": "SEVII ISLE 22",
-      "origName": "SEVII ISLE 22",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_SEVII_ISLE_23",
-      "id": "MAPSEC_SEVII_ISLE_23",
-      "originalId": "MAPSEC_SEVII_ISLE_23",
-      "name": "SEVII ISLE 23",
-      "origName": "SEVII ISLE 23",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_SEVII_ISLE_24",
-      "id": "MAPSEC_SEVII_ISLE_24",
-      "originalId": "MAPSEC_SEVII_ISLE_24",
-      "name": "SEVII ISLE 24",
-      "origName": "SEVII ISLE 24",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_NAVEL_ROCK_FRLG",
-      "id": "MAPSEC_NAVEL_ROCK_FRLG",
-      "originalId": "MAPSEC_NAVEL_ROCK_FRLG",
-      "name": "NAVEL ROCK",
-      "origName": "NAVEL ROCK",
-      "kind": "landmark",
       "notes": "",
       "kanto": true
     },
@@ -1850,32 +1500,12 @@
       "kanto": true
     },
     {
-      "key": "MAPSEC_THREE_ISLE_PATH",
-      "id": "MAPSEC_THREE_ISLE_PATH",
-      "originalId": "MAPSEC_THREE_ISLE_PATH",
-      "name": "THREE ISLE PATH",
-      "origName": "THREE ISLE PATH",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
       "key": "MAPSEC_TANOBY_KEY",
       "id": "MAPSEC_TANOBY_KEY",
       "originalId": "MAPSEC_TANOBY_KEY",
       "name": "TANOBY KEY",
       "origName": "TANOBY KEY",
       "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_BIRTH_ISLAND_FRLG",
-      "id": "MAPSEC_BIRTH_ISLAND_FRLG",
-      "originalId": "MAPSEC_BIRTH_ISLAND_FRLG",
-      "name": "BIRTH ISLAND",
-      "origName": "BIRTH ISLAND",
-      "kind": "water",
       "notes": "",
       "kanto": true
     },
@@ -2134,7 +1764,7 @@
       "id": "MAPSEC_PKMN_LEAGUE",
       "originalId": "MAPSEC_PKMN_LEAGUE",
       "name": "Victory Village",
-      "origName": "Pokémon League",
+      "origName": "Victory Village",
       "kind": "landmark",
       "notes": "",
       "kanto": false,
@@ -2271,9 +1901,9 @@
     {
       "key": "MAPSEC_BATTLE_RESORT",
       "id": "MAPSEC_BATTLE_RESORT",
-      "originalId": null,
+      "originalId": "MAPSEC_BATTLE_RESORT",
       "name": "Battle Resort",
-      "origName": "",
+      "origName": "Battle Resort",
       "kind": "town",
       "notes": "A sleepy resort on an islet of its own, with a villa that keeps itself to itself.",
       "kanto": false,
@@ -2282,13 +1912,35 @@
     {
       "key": "MAPSEC_RESORT_BOARDWALK",
       "id": "MAPSEC_RESORT_BOARDWALK",
-      "originalId": null,
+      "originalId": "MAPSEC_RESORT_BOARDWALK",
       "name": "Resort Boardwalk",
-      "origName": "",
+      "origName": "Resort Boardwalk",
       "kind": "route",
       "notes": "From Corral City's beach to Battle Resort.",
       "kanto": false,
       "habitat": "EAST"
+    },
+    {
+      "key": "MAPSEC_ROUTE_315",
+      "id": "MAPSEC_ROUTE_315",
+      "originalId": "MAPSEC_ROUTE_315",
+      "name": "Route 315",
+      "origName": "Route 315",
+      "kind": "route",
+      "notes": "From Inka City to the Desalination Plant. Shut by road works until the Power Plant is saved.",
+      "kanto": false,
+      "habitat": "SOUTH"
+    },
+    {
+      "key": "MAPSEC_DESALINATION_PLANT",
+      "id": "MAPSEC_DESALINATION_PLANT",
+      "originalId": "MAPSEC_DESALINATION_PLANT",
+      "name": "Desalination Plant",
+      "origName": "Desalination Plant",
+      "kind": "landmark",
+      "notes": "Makes half of Tosa's drinking water, until Team Torrent blows it up.",
+      "kanto": false,
+      "habitat": "SOUTH"
     },
     {
       "key": "MAPSEC_RAILWAY_TUNNELS",
@@ -2765,7 +2417,7 @@
       null,
       null,
       null,
-      null,
+      "MAPSEC_DESALINATION_PLANT",
       null,
       null,
       null,
@@ -2794,8 +2446,8 @@
       "MAPSEC_ROUTE_314",
       "MAPSEC_INKA_SEAWALL",
       "MAPSEC_INKA_CITY",
-      null,
-      null,
+      "MAPSEC_ROUTE_315",
+      "MAPSEC_ROUTE_315",
       null,
       null,
       null,
@@ -3356,7 +3008,9 @@
     "BattleResort_ContestHall": "MAPSEC_BATTLE_RESORT",
     "BattleResort_House1": "MAPSEC_BATTLE_RESORT",
     "BattleResort_House2": "MAPSEC_BATTLE_RESORT",
-    "ResortBoardwalk": "MAPSEC_RESORT_BOARDWALK"
+    "ResortBoardwalk": "MAPSEC_RESORT_BOARDWALK",
+    "Route315": "MAPSEC_ROUTE_315",
+    "DesalinationPlant": "MAPSEC_DESALINATION_PLANT"
   },
   "lines": [
     {

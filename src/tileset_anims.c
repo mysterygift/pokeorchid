@@ -6,6 +6,7 @@
 #include "task.h"
 #include "battle_transition.h"
 #include "fieldmap.h"
+#include "power_plant.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -989,6 +990,93 @@ void InitTilesetAnim_WindPowerPlant(void)
     sSecondaryTilesetAnimCounterMax = 256;
     sSecondaryTilesetAnimCallback = TilesetAnim_WindPowerPlant;
 }
+
+// Power Plant, outdoors: written by dev_scripts/power_plant/install_outside.py
+// General's water, shores and flowers, only the tiles this map uses
+static void TilesetAnim_PowerPlantOutside(u16 timer)
+{
+    if (timer % 16 == 1)
+    {
+        const u16 *src = gTilesetAnims_General_Water[timer / 16 % ARRAY_COUNT(gTilesetAnims_General_Water)];
+
+        AppendTilesetAnimToBuffer(src + 22 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(454)), 6 * TILE_SIZE_4BPP);
+    }
+    if (timer % 16 == 2)
+    {
+        const u16 *src = gTilesetAnims_General_SandWaterEdge[timer / 16 % ARRAY_COUNT(gTilesetAnims_General_SandWaterEdge)];
+
+        AppendTilesetAnimToBuffer(src + 0 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(464)), 3 * TILE_SIZE_4BPP);
+        AppendTilesetAnimToBuffer(src + 4 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(468)), 1 * TILE_SIZE_4BPP);
+        AppendTilesetAnimToBuffer(src + 6 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(470)), 2 * TILE_SIZE_4BPP);
+    }
+    if (timer % 16 == 0)
+    {
+        const u16 *src = gTilesetAnims_General_Flower[timer / 16 % ARRAY_COUNT(gTilesetAnims_General_Flower)];
+
+        AppendTilesetAnimToBuffer(src + 0 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(508)), 4 * TILE_SIZE_4BPP);
+    }
+}
+
+void InitTilesetAnim_PowerPlantOutside(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_PowerPlantOutside;
+}
+
+static const u16 sPlantBladesMedium0[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/medium/0.png", ".4bpp");
+static const u16 sPlantBladesMedium1[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/medium/1.png", ".4bpp");
+static const u16 sPlantBladesMedium2[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/medium/2.png", ".4bpp");
+static const u16 sPlantBladesMedium3[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/medium/3.png", ".4bpp");
+static const u16 *const sPlantBladesMedium[] = {sPlantBladesMedium0, sPlantBladesMedium1, sPlantBladesMedium2, sPlantBladesMedium3};
+static const u16 sPlantBladesSouth0[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/south/0.png", ".4bpp");
+static const u16 sPlantBladesSouth1[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/south/1.png", ".4bpp");
+static const u16 sPlantBladesSouth2[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/south/2.png", ".4bpp");
+static const u16 sPlantBladesSouth3[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/south/3.png", ".4bpp");
+static const u16 *const sPlantBladesSouth[] = {sPlantBladesSouth0, sPlantBladesSouth1, sPlantBladesSouth2, sPlantBladesSouth3};
+static const u16 sPlantNorth[] = INCGFX_U16("data/tilesets/secondary/power_plant_outside/anim/north.png", ".4bpp");
+
+// The Hall, tanks and transformers in the north and the big and small turbines in the south are never on screen together, so they share
+// tiles 590-783. Rows 22-32 show neither, which is where they change over.
+#define PLANT_SOUTH_ROW 28
+#define PLANT_BIG_TILES 165 // of the south's, the big turbines' blades; the rest are the small ones
+enum { PLANT_NONE, PLANT_NORTH, PLANT_SOUTH };
+static EWRAM_DATA u8 sPlantHalf = PLANT_NONE;
+
+static void TilesetAnim_PowerPlantTurbines(u16 timer)
+{
+    u32 frame = timer / 8 % 4;
+
+    if (timer % 8 == 6)
+        AppendTilesetAnimToBuffer(sPlantBladesMedium[PowerPlant_GetBladeFrame(FALSE, frame)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(sPlantBladesMedium0));
+
+    if (gSaveBlock1Ptr->pos.y < PLANT_SOUTH_ROW)
+    {
+        if (sPlantHalf != PLANT_NORTH)
+            AppendTilesetAnimToBuffer(sPlantNorth, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(590)), sizeof(sPlantNorth));
+        sPlantHalf = PLANT_NORTH;
+    }
+    else
+    {
+        if (sPlantHalf != PLANT_SOUTH || timer % 8 == 7)
+        {
+            // the big turbines stop while the plant is dark, the small ones far out at sea don't
+            AppendTilesetAnimToBuffer(sPlantBladesSouth[PowerPlant_GetBladeFrame(TRUE, frame)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(590)), PLANT_BIG_TILES * TILE_SIZE_4BPP);
+            AppendTilesetAnimToBuffer(sPlantBladesSouth[frame] + PLANT_BIG_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(590 + PLANT_BIG_TILES)), sizeof(sPlantBladesSouth0) - PLANT_BIG_TILES * TILE_SIZE_4BPP);
+        }
+        sPlantHalf = PLANT_SOUTH;
+    }
+}
+
+void InitTilesetAnim_PowerPlantTurbines(void)
+{
+    sPlantHalf = PLANT_NONE;
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_PowerPlantTurbines;
+}
+
+// Power Plant, outdoors: end
 
 void InitTilesetAnim_TimahGym(void)
 {

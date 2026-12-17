@@ -7,6 +7,7 @@
 #define OCARD_PAL_CARD        0
 #define OCARD_PAL_BADGES      1
 #define OCARD_PAL_GRID        2
+#define OCARD_PAL_SEVII       3   // Sevii's badges
 #define OCARD_PAL_PIC         8
 #define OCARD_NUM_TIERS       5
 #define OCARD_GRID_PAL_INDEX  10   // palette index of the grid inside card.pal
@@ -16,6 +17,8 @@
 #define OCARD_GRID_TILE       261
 // BG3 tiles (badges.png): 45; the trainer pic window follows
 #define OCARD_NUM_BADGE_TILES 45
+// then Sevii's (badges_sevii.png), 50 of them. Both files start with a blank tile, and this one's is left out
+#define OCARD_NUM_SEVII_TILES 50
 #define OCARD_PIC_WIN_X       2
 #define OCARD_PIC_WIN_Y       4
 #define OCARD_PIC_WIN_W       9
@@ -54,6 +57,13 @@ static const u8 sOrchidCardRowY[OCARD_FRONT_MAX_ROWS] = {26, 41, 56, 71, 86};
 #define OCARD_PHRASE_X        56
 #define OCARD_PHRASE_GAP      6   // second word starts at x + width(first) + gap
 static const u8 sOrchidCardPhraseY[2] = {107, 121};
+
+// The row of badges. Once there's a Sevii Badge, Left and Right swap it for the other region's
+#define OCARD_BADGE_X         18   // the first one, in screen pixels
+#define OCARD_BADGE_Y         121
+#define OCARD_BADGE_PITCH     26
+#define OCARD_CAPTION_X       112   // centre of the caption under it, in window pixels
+#define OCARD_CAPTION_Y       129
 
 // BG0 full maps (30x20), 0 stars, no badges
 static const u16 sOrchidCardFront[20 * 30] = {
@@ -174,12 +184,23 @@ static const struct OrchidCardPatch sOrchidCardSockets[NUM_BADGES] = {
 static const struct OrchidCardPatch sOrchidCardBadges[NUM_BADGES] = {
     {2, 15, 3, 3, {{0x0001, 0x0002, 0x0003}, {0x0004, 0x0005, 0x0006}, {0x0000, 0x0000, 0x0000}}},
     {5, 15, 3, 3, {{0x0007, 0x0008, 0x0009}, {0x000A, 0x000B, 0x000C}, {0x0000, 0x0000, 0x0000}}},
-    {8, 15, 3, 3, {{0x0000, 0x000D, 0x000E}, {0x000F, 0x0010, 0x0011}, {0x0000, 0x0000, 0x0000}}},
-    {12, 15, 2, 3, {{0x0012, 0x0013, 0x0000}, {0x0014, 0x0015, 0x0000}, {0x0016, 0x0000, 0x0000}}},
-    {15, 15, 3, 3, {{0x0017, 0x0018, 0x0000}, {0x0019, 0x001A, 0x001B}, {0x0000, 0x0019, 0x0000}}},
-    {18, 15, 3, 3, {{0x001C, 0x001D, 0x0003}, {0x001E, 0x001F, 0x0020}, {0x0000, 0x0021, 0x0000}}},
-    {21, 15, 3, 3, {{0x0022, 0x0023, 0x0024}, {0x0025, 0x0026, 0x0027}, {0x0000, 0x0000, 0x0000}}},
-    {25, 15, 2, 3, {{0x0028, 0x0029, 0x0000}, {0x002A, 0x002B, 0x0000}, {0x002C, 0x002C, 0x0000}}},
+    {8, 15, 3, 3, {{0x000D, 0x000E, 0x000F}, {0x0010, 0x0011, 0x0012}, {0x0000, 0x0000, 0x0000}}},
+    {12, 15, 2, 3, {{0x0013, 0x0014, 0x0000}, {0x0015, 0x0016, 0x0000}, {0x080D, 0x0C0D, 0x0000}}},
+    {15, 15, 3, 3, {{0x0017, 0x0018, 0x0019}, {0x001A, 0x001B, 0x0000}, {0x0000, 0x0000, 0x0000}}},
+    {18, 15, 3, 3, {{0x001C, 0x001D, 0x001E}, {0x001F, 0x0020, 0x0021}, {0x0000, 0x0000, 0x0000}}},
+    {21, 15, 3, 3, {{0x0022, 0x0023, 0x0024}, {0x0025, 0x0026, 0x0027}, {0x0000, 0x0028, 0x0000}}},
+    {25, 15, 2, 3, {{0x0029, 0x002A, 0x0000}, {0x002B, 0x002C, 0x0000}, {0x080D, 0x0C0D, 0x0000}}},
+};
+// the same for Sevii's, palette OCARD_PAL_SEVII
+static const struct OrchidCardPatch sOrchidCardSeviiBadges[NUM_SEVII_BADGES] = {
+    {2, 15, 3, 3, {{0x002D, 0x002E, 0x002F}, {0x0030, 0x0031, 0x0032}, {0x0000, 0x0033, 0x0000}}},
+    {5, 15, 3, 3, {{0x0034, 0x0035, 0x0036}, {0x0037, 0x0038, 0x0039}, {0x0000, 0x0000, 0x0000}}},
+    {8, 15, 3, 3, {{0x003A, 0x003B, 0x003C}, {0x003D, 0x003E, 0x003F}, {0x0000, 0x0040, 0x0000}}},
+    {12, 15, 2, 3, {{0x0041, 0x0042, 0x0000}, {0x0043, 0x0044, 0x0000}, {0x0045, 0x0445, 0x0000}}},
+    {15, 15, 3, 3, {{0x0046, 0x0047, 0x0000}, {0x0048, 0x0049, 0x004A}, {0x004B, 0x004C, 0x0000}}},
+    {18, 15, 3, 3, {{0x004D, 0x004E, 0x004F}, {0x0050, 0x0051, 0x0052}, {0x0000, 0x0053, 0x0000}}},
+    {21, 15, 3, 3, {{0x0000, 0x0054, 0x0055}, {0x0000, 0x0056, 0x0057}, {0x0000, 0x0058, 0x0059}}},
+    {25, 15, 2, 3, {{0x005A, 0x005B, 0x0000}, {0x005C, 0x005D, 0x0000}, {0x004B, 0x044B, 0x0000}}},
 };
 
 #endif // GUARD_DATA_TRAINER_CARD_ORCHID_H

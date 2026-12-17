@@ -69,6 +69,7 @@ void ClearTempFieldEventData(void)
 void ClearDailyFlags(void)
 {
     memset(&gSaveBlock1Ptr->flags[DAILY_FLAGS_START / 8], 0, DAILY_FLAGS_SIZE);
+    memset(&gSaveBlock3Ptr->sevii.flags[(SEVII_FLAGS_DAILY - SEVII_FLAGS_START) / 8], 0, SEVII_FLAGS_DAILY_BYTES);
 }
 
 void DisableNationalPokedex(void)
@@ -164,6 +165,8 @@ u16 *GetVarPointer(u16 id)
 {
     if (id < VARS_START)
         return NULL;
+    else if (id >= SEVII_VARS_START && id <= SEVII_VARS_END)
+        return &gSaveBlock3Ptr->sevii.vars[id - SEVII_VARS_START];
     else if (id < SPECIAL_VARS_START)
         return &gSaveBlock1Ptr->vars[id - VARS_START];
 #if TESTING
@@ -210,6 +213,8 @@ u8 *GetFlagPointer(u16 id)
         return NULL;
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
+    else if (id >= SEVII_FLAGS_START && id <= SEVII_FLAGS_END)
+        return &gSaveBlock3Ptr->sevii.flags[(id - SEVII_FLAGS_START) / 8];
 #if TESTING
     else if (id >= TESTING_FLAGS_START)
         return &sTestFlags[(id - TESTING_FLAGS_START) / 8];

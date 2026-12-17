@@ -25,6 +25,7 @@ const u32 gObjectEventPic_BrendanSurfing[] = INCGFX_U32("graphics/object_events/
 const u32 gObjectEventPic_BrendanMachBike[] = INCGFX_U32("graphics/object_events/pics/people/brendan/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_BrendanAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/brendan/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_BrendanFishing[] = INCGFX_U32("graphics/object_events/pics/people/brendan/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_BrendanBalancing[] = INCGFX_U32("graphics/object_events/pics/people/brendan/balancing.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_BrendanWatering[] = INCGFX_U32("graphics/object_events/pics/people/brendan/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_BrendanDecorating[] = INCGFX_U32("graphics/object_events/pics/people/brendan/decorating.png", ".4bpp");
 const u32 gObjectEventPic_MayDecorating[] = INCGFX_U32("graphics/object_events/pics/people/may/decorating.png", ".4bpp");
@@ -57,6 +58,7 @@ const u32 gObjectEventPic_MayAcroBike[] = INCGFX_U32("graphics/object_events/pic
 const u32 gObjectEventPic_MaySurfing[] = INCGFX_U32("graphics/object_events/pics/people/may/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_MayFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/may/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_MayFishing[] = INCGFX_U32("graphics/object_events/pics/people/may/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_MayBalancing[] = INCGFX_U32("graphics/object_events/pics/people/may/balancing.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_MayWatering[] = INCGFX_U32("graphics/object_events/pics/people/may/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_Npc1[] = INCGFX_U16("graphics/object_events/palettes/npc_1.pal", ".gbapal");
 const u16 gObjectEventPal_Npc2[] = INCGFX_U16("graphics/object_events/palettes/npc_2.pal", ".gbapal");
@@ -526,6 +528,8 @@ const u32 gObjectEventPic_Frea[] = INCGFX_U32("graphics/object_events/pics/peopl
 const u16 gObjectEventPal_Frea[] = INCGFX_U16("graphics/object_events/palettes/frea.pal", ".gbapal");
 const u32 gObjectEventPic_PrivateJet[] = INCGFX_U32("graphics/object_events/pics/misc/private_jet.png", ".4bpp", "-mwidth 8 -mheight 4");
 const u16 gObjectEventPal_PrivateJet[] = INCGFX_U16("graphics/object_events/palettes/private_jet.pal", ".gbapal");
+const u32 gObjectEventPic_Courtney[] = INCGFX_U32("graphics/object_events/pics/people/courtney.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Courtney[] = INCGFX_U16("graphics/object_events/palettes/courtney.pal", ".gbapal");
 const u32 gObjectEventPic_Hotelier[] = INCGFX_U32("graphics/object_events/pics/people/hotelier.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Hotelier[] = INCGFX_U16("graphics/object_events/palettes/hotelier.pal", ".gbapal");
 const u32 gObjectEventPic_Banker[] = INCGFX_U32("graphics/object_events/pics/people/banker.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -570,7 +574,7 @@ const u32 gObjectEventPic_ConstructionWorker[] = INCGFX_U32("graphics/object_eve
 const u32 gObjectEventPic_PokemonBreederM[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_m.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_PokemonBreederF[] = INCGFX_U32("graphics/object_events/pics/people/pokemon_breeder_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 
-// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide, Tycoon Choi's ship). They used to sit inside
+// Orchid: FRLG sprites used on Emerald-build maps (stations, hawker centre, cafe, the Faber Gym's Guide, Tycoon Choi's ship, the Sevii League). They used to sit inside
 // the IS_FRLG block, which left NULL graphics pointers and crashed on respawn ("Jumped to invalid address").
 const u16 gObjectEventPic_Chef[] = INCGFX_U16("graphics/object_events/pics/people/chef.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Clerk[] = INCGFX_U16("graphics/object_events/pics/people/clerk.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -584,6 +588,11 @@ const u16 gObjectEventPic_MGDeliveryman[] = INCGFX_U16("graphics/object_events/p
 const u16 gObjectEventPic_GymGuy[] = INCGFX_U16("graphics/object_events/pics/people/gym_guy.png", ".4bpp", "-mwidth 2 -mheight 4");
 
 const u16 gObjectEventPic_Captain[] = INCGFX_U16("graphics/object_events/pics/people/captain.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_WorkerM[] = INCGFX_U16("graphics/object_events/pics/people/worker_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_WorkerF[] = INCGFX_U16("graphics/object_events/pics/people/worker_f.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Celio[] = INCGFX_U16("graphics/object_events/pics/people/celio.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Lorelei[] = INCGFX_U16("graphics/object_events/pics/people/lorelei.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_Lance[] = INCGFX_U16("graphics/object_events/pics/people/lance.png", ".4bpp", "-mwidth 2 -mheight 4");
 #if IS_FRLG
 
 const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -610,7 +619,6 @@ const u16 gObjectEventPic_Giovanni[] = INCGFX_U16("graphics/object_events/pics/p
 const u16 gObjectEventPic_Blaine[] = INCGFX_U16("graphics/object_events/pics/people/blaine.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Sabrina[] = INCGFX_U16("graphics/object_events/pics/people/sabrina.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Daisy[] = INCGFX_U16("graphics/object_events/pics/people/daisy.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_Lorelei[] = INCGFX_U16("graphics/object_events/pics/people/lorelei.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Erika[] = INCGFX_U16("graphics/object_events/pics/people/erika.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Koga[] = INCGFX_U16("graphics/object_events/pics/people/koga.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Brock[] = INCGFX_U16("graphics/object_events/pics/people/brock.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -631,8 +639,6 @@ const u16 gObjectEventPic_BaldingMan[] = INCGFX_U16("graphics/object_events/pics
 const u16 gObjectEventPic_Woman2Frlg[] = INCGFX_U16("graphics/object_events/pics/people/woman_2_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_OldMan1[] = INCGFX_U16("graphics/object_events/pics/people/old_man_1.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_OldManLyingDown[] = INCGFX_U16("graphics/object_events/pics/people/old_man_lying_down.png", ".4bpp");
-const u16 gObjectEventPic_WorkerM[] = INCGFX_U16("graphics/object_events/pics/people/worker_m.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_WorkerF[] = INCGFX_U16("graphics/object_events/pics/people/worker_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_BeautyFrlg[] = INCGFX_U16("graphics/object_events/pics/people/beauty_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_OldMan2[] = INCGFX_U16("graphics/object_events/pics/people/old_man_2.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_OldWomanFrlg[] = INCGFX_U16("graphics/object_events/pics/people/old_woman_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -666,10 +672,8 @@ const u16 gObjectEventPic_MrFuji[] = INCGFX_U16("graphics/object_events/pics/peo
 const u16 gObjectEventPic_Bruno[] = INCGFX_U16("graphics/object_events/pics/people/bruno.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_TrainerTowerDude[] = INCGFX_U16("graphics/object_events/pics/people/trainer_tower_dude.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RocketM[] = INCGFX_U16("graphics/object_events/pics/people/rocket_m.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_Celio[] = INCGFX_U16("graphics/object_events/pics/people/celio.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Agatha[] = INCGFX_U16("graphics/object_events/pics/people/agatha.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_Misty[] = INCGFX_U16("graphics/object_events/pics/people/misty.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_Lance[] = INCGFX_U16("graphics/object_events/pics/people/lance.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GBAKid[] = INCGFX_U16("graphics/object_events/pics/people/gba_kid.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_MomFrlg[] = INCGFX_U16("graphics/object_events/pics/people/mom_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
 

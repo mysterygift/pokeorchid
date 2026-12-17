@@ -16,7 +16,7 @@ Writes (under the repo root):
   graphics/poketopia_pass/cover_front.png OBJ 2x3 sprites (64x64 x4, 64x32 x2, 1D order), cover / inside / leaf
   graphics/poketopia_pass/cover_inside.png
   graphics/poketopia_pass/leaf.png
-  graphics/poketopia_pass/tabs.png        OBJ 32x32 x6 (PASS, MAP, STAMPS, then the same 3 px longer for the selected
+  graphics/poketopia_pass/tabs.png        OBJ 32x32 x8 (PASS, MAP, STAMPS, BADGES, then the same 3 px longer for the selected
                                           tab); tabs.pal = pal 0 normal, pal 1 gold
   graphics/poketopia_pass/cursor.png      OBJ 32x32 gold ring + 8x8 bracket corner (tabs.pal pal 1)
   graphics/poketopia_pass/markers.png     OBJ 16x16 x11 map markers; markers.pal = pal 0 (A) + pal 1 (B)
@@ -258,7 +258,7 @@ for g, grade in GRADES:
     pw, ph = P.pict_size("stamp")
     PARTS.append(("RSTAMP_" + g, pw, ph, part_rubber(grade)))
 PICT_KEYS = ["spire", "club", "garden", "market", "factory", "dungeon", "rail", "city", "anchor", "moon",
-             "map", "stamp", "bp", "brain"]
+             "map", "stamp", "bp", "brain", "badge"]
 DIG = {"0": ["XXX", "X.X", "X.X", "X.X", "XXX"], "1": [".X.", "XX.", ".X.", ".X.", "XXX"],
        "2": ["XXX", "..X", "XXX", "X..", "XXX"], "3": ["XXX", "..X", ".XX", "..X", "XXX"],
        "4": ["X.X", "X.X", "XXX", "..X", "..X"], "5": ["XXX", "X..", "XXX", "..X", "XXX"],
@@ -281,6 +281,12 @@ for ch in "0123456789":
 for k in PICT_KEYS:
     w, h = P.pict_size(k)
     PARTS.append(("PICT_" + k.upper(), w, h, part_pict(k)))
+
+
+# BADGES spread (dev_scripts/gym_badges/sixteen.py, option C). The badges themselves are sprites
+PARTS.append(("BADGE_NONE", 16, 16, lambda cv: disc(cv, 8, 8, 7, PAPER_SHADE, None)))
+PARTS.append(("BADGE_PLATE", 48, 48, lambda cv: disc(cv, 23.5, 23.5, 23, PRINT, PAPER_SHADE)))
+PARTS.append(("BADGE_NONE_BIG", 32, 32, lambda cv: disc(cv, 16, 16, 14, PAPER_SHADE, None)))
 
 
 def export_parts():
@@ -339,20 +345,21 @@ def export_cover():
 
 
 # ---------------------------------------------------------------- OBJ: tabs + cursor
-TAB_COLS = ["blue", "green", "red"]
+TAB_COLS = ["blue", "green", "red", "purple"]
 GOLD_RAMP = ((248, 240, 168), (248, 208, 88), (216, 128, 32))
 TAB_PAL = [(0, 0, 0), (40, 40, 64), (248, 248, 248)] + [c for k in TAB_COLS for c in P.RAMPS[k]]
-TAB_GOLD = [(0, 0, 0), (40, 40, 64), (40, 40, 64)] + list(GOLD_RAMP) * 3
+TAB_GOLD = [(0, 0, 0), (40, 40, 64), (40, 40, 64)] + list(GOLD_RAMP) * 4
 
 
 def export_tabs():
-    sheet = p_img(32, 192, TAB_PAL)
+    n = len(P.TABS)
+    sheet = p_img(32, 2 * n * 32, TAB_PAL)
     cv = Canvas(sheet)
     for sel in range(2):
         for i, (key, _, col) in enumerate(P.TABS):
             k = TAB_COLS.index(col)
             L, F, D = 3 + k * 3, 4 + k * 3, 5 + k * 3
-            P.draw_tab(cv, 0, (sel * 3 + i) * 32, P.TAB_W + sel * P.TAB_OUT, key, 1, L, F, D, 2)
+            P.draw_tab(cv, 0, (sel * n + i) * 32, P.TAB_W + sel * P.TAB_OUT, key, 1, L, F, D, 2)
     save(sheet, os.path.join(OUT, "tabs.png"), TAB_PAL)
     write_jasc(os.path.join(OUT, "tabs.pal"), pad16(TAB_PAL) + pad16(TAB_GOLD))
     # cursor: ring 32x32 (21 px ring centred at 16,16) + bracket corner 8x8, gold = tabs.pal pal 1 (3 L, 4 F, 5 D)

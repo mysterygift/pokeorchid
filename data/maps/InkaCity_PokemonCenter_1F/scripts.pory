@@ -6,9 +6,15 @@ InkaCity_PokemonCenter_1F_MapScripts::
 
 InkaCity_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_INKA_CITY
+	callnative InkaCity_DimIndoors
+	goto_if_set FLAG_DESALINATION_PLANT_DESTROYED, InkaCity_PokemonCenter_1F_OnTransition_PlantStaff
+	setflag FLAG_TEMP_DESALINATION_HIDE_CROWD
+InkaCity_PokemonCenter_1F_OnTransition_PlantStaff:
 	end
 
 InkaCity_PokemonCenter_1F_EventScript_Nurse::
+	callnative InkaCity_CheckDark
+	call_if_eq VAR_RESULT, TRUE, InkaCity_PokemonCenter_1F_EventScript_NurseDark
 	setvar VAR_0x800B, LOCALID_INKA_CITY_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
@@ -16,3 +22,34 @@ InkaCity_PokemonCenter_1F_EventScript_Nurse::
 	release
 	end
 `
+
+script InkaCity_PokemonCenter_1F_EventScript_NurseDark {
+    lock
+    faceplayer
+    msgbox(format("The healing machine runs on its own battery, so your Pokémon are in good hands."))
+    return
+}
+
+script InkaCity_PokemonCenter_1F_EventScript_Scientist {
+    lock
+    faceplayer
+    if (flag(FLAG_INKA_CITY_RECEIVED_MYSTIC_WATER)) {
+        msgbox(format("I keep drawing the plant on napkins, so I don't forget where everything went."))
+        release
+        end
+    }
+    msgbox(format("You're the one who fed Number 1! They've put us up here until somebody decides what to do with us.\pThis was on my desk. It's the only thing I carried out, apart from the mug. Please have it."))
+    giveitem(ITEM_MYSTIC_WATER)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Your Bag's full! I'll look after it for you. I'm not going anywhere."))
+        release
+        end
+    }
+    setflag(FLAG_INKA_CITY_RECEIVED_MYSTIC_WATER)
+    msgbox(format("It never runs dry. I used to think the plant was like that."))
+    release
+}
+
+script InkaCity_PokemonCenter_1F_EventScript_PlantWorker {
+    msgbox(format("Eighteen years I've worked there. This morning I moaned about the stairs.\pI'd give anything for those stairs."), MSGBOX_NPC)
+}

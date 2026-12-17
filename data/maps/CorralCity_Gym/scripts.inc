@@ -128,10 +128,7 @@ CorralCity_Gym_EventScript_Statue_1:
 
 CorralCity_Gym_EventScript_Defeated_Text_0:
 # 21 "data/maps/CorralCity_Gym/scripts.pory"
-	.string "{PLAYER} received the Marina Gym\n"
-	.string "Badge!\p"
-	.string "(Placeholder Gym: the badge flag is\n"
-	.string "set.)$"
+	.string "{PLAYER} received the Pearl Badge!$"
 
 CorralCity_Gym_EventScript_Guide_Text_0:
 # 30 "data/maps/CorralCity_Gym/scripts.pory"

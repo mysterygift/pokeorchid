@@ -1,4 +1,5 @@
 #include "global.h"
+#include "desalination_plant.h"
 #include "overworld.h"
 #include "research.h"
 #include "radio.h"
@@ -625,6 +626,7 @@ void ApplyCurrentWarp(void)
     gSaveBlock1Ptr->location = sWarpDestination;
     sFixedDiveWarp = sDummyWarpData;
     sFixedHoleWarp = sDummyWarpData;
+    MapPreview_OnChangeMap();
 }
 
 static void ClearDiveAndHoleWarps(void)
@@ -682,6 +684,7 @@ static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
+    MapPreview_OnContinue();
 }
 
 static void SetPlayerCoordsFromWarp(void)
@@ -917,7 +920,11 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ResetFieldTasksArgs();
     RunOnResumeMapScript();
 
-    if (OW_HIDE_REPEAT_MAP_POPUP)
+    if (MapPreview_ReplacesNamePopup())
+    {
+        // TryStartWalkInMapPreview shows it after this step
+    }
+    else if (OW_HIDE_REPEAT_MAP_POPUP)
     {
         if (gMapHeader.regionMapSectionId != sLastMapSectionId)
             ShowMapNamePopup();
@@ -1783,6 +1790,8 @@ void UpdateTimeOfDay(bool32 updateBlend)
         }
         gTimeOfDay = TIME_DAY;
     }
+    if (updateBlend)
+        BoilerHall_GetLight(&gTimeBlend); // Orchid: the Desalination Plant's boiler hall has a light of its own
 }
 
 #undef MORNING_HOUR_MIDDLE
@@ -1796,7 +1805,8 @@ bool32 MapHasNaturalLight(enum MapType mapType)
          && (mapType == MAP_TYPE_TOWN
           || mapType == MAP_TYPE_CITY
           || mapType == MAP_TYPE_ROUTE
-          || mapType == MAP_TYPE_OCEAN_ROUTE));
+          || mapType == MAP_TYPE_OCEAN_ROUTE
+          || BoilerHall_HasOwnLight()));
 }
 
 bool32 CurrentMapHasShadows(void)
@@ -2376,7 +2386,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
             MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
             RunMapPreviewScreenFadeIn(gMapHeader.regionMapSectionId);
         }
-        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE)
+        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE && !MapPreview_ReplacesNamePopup())
             ShowMapNamePopup();
         (*state)++;
         break;

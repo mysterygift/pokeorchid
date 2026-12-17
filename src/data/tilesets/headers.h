@@ -2480,3 +2480,77 @@ const struct Tileset gTileset_WindPowerPlant =
     .metatileAttributes = gMetatileAttributes_WindPowerPlant,
     .callback = InitTilesetAnim_WindPowerPlant,
 };
+
+// The road from Inka City and the Desalination Plant as you find it. Inka City's last columns are at gTileset_TosaPort's ids and tile slots, and the road and
+// pipes between the two maps at the same ones as in gTileset_DesalinationRuin; see dev_scripts/desalination_plant/install.py
+const struct Tileset gTileset_DesalinationPlant =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DesalinationPlant,
+    .palettes = gTilesetPalettes_DesalinationPlant,
+    .metatiles = gMetatiles_DesalinationPlant,
+    .metatileAttributes = gMetatileAttributes_DesalinationPlant,
+    .callback = NULL,
+};
+
+// The plant's filter hall and valve hall. The water in the channels is gTileset_General's, and filtered water is the same tiles in palette 12.
+// Packed by dev_scripts/desalination_plant/install_inside.py
+const struct Tileset gTileset_DesalinationInside =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DesalinationInside,
+    .palettes = gTilesetPalettes_DesalinationInside,
+    .metatiles = gMetatiles_DesalinationInside,
+    .metatileAttributes = gMetatileAttributes_DesalinationInside,
+    .callback = NULL,
+};
+
+// The plant's boiler hall. Palette 11 is Boiler 2's alone, in palette 10's order, so that src/desalination_plant.c can light it
+const struct Tileset gTileset_DesalinationBoiler =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DesalinationBoiler,
+    .palettes = gTilesetPalettes_DesalinationBoiler,
+    .metatiles = gMetatiles_DesalinationBoiler,
+    .metatileAttributes = gMetatileAttributes_DesalinationBoiler,
+    .callback = NULL,
+};
+
+// The Desalination Plant afterwards: the crater is gTileset_General's own cliffs, with palettes of its own for the burnt ground
+const struct Tileset gTileset_DesalinationRuin =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DesalinationRuin,
+    .palettes = gTilesetPalettes_DesalinationRuin,
+    .metatiles = gMetatiles_DesalinationRuin,
+    .metatileAttributes = gMetatileAttributes_DesalinationRuin,
+    .callback = NULL,
+};
+
+// The Power Plant outdoors: dev_scripts/power_plant/install_outside.py
+const struct Tileset gTileset_PowerPlantOutside =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PowerPlantOutside,
+    .palettes = gTilesetPalettes_PowerPlantOutside,
+    .metatiles = gMetatiles_PowerPlantOutside,
+    .metatileAttributes = gMetatileAttributes_PowerPlantOutside,
+    .callback = InitTilesetAnim_PowerPlantOutside,
+};
+
+// The Power Plant outdoors: dev_scripts/power_plant/install_outside.py
+const struct Tileset gTileset_PowerPlantTurbines =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PowerPlantTurbines,
+    .palettes = gTilesetPalettes_PowerPlantTurbines,
+    .metatiles = gMetatiles_PowerPlantTurbines,
+    .metatileAttributes = gMetatileAttributes_PowerPlantTurbines,
+    .callback = InitTilesetAnim_PowerPlantTurbines,
+};
