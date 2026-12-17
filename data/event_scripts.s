@@ -7,6 +7,7 @@
 #include "constants/ranch.h"
 #include "constants/kitakami.h"
 #include "constants/tycoon_choi.h"
+#include "constants/power_plant.h"
 #include "constants/tycoon_pak.h"
 #include "constants/global.h"
 #include "constants/apprentice.h"

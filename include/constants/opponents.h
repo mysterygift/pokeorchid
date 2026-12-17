@@ -524,17 +524,17 @@
 #define TRAINER_ERNEST_5                    500
 #define TRAINER_ELI                         501
 #define TRAINER_ANNIKA                      502
-#define TRAINER_JAZMYN                      503  // FREE
-#define TRAINER_JONAS                       504  // FREE
-#define TRAINER_KAYLEY                      505  // FREE
-#define TRAINER_AURON                       506  // FREE
-#define TRAINER_KELVIN                      507  // FREE
-#define TRAINER_MARLEY                      508  // FREE
-#define TRAINER_REYNA                       509  // FREE
-#define TRAINER_HUDSON                      510  // FREE
-#define TRAINER_CONOR                       511  // FREE
+#define TRAINER_RAJU                        503  // Senoko Power Plant (was TRAINER_JAZMYN)
+#define TRAINER_MERVYN                      504  // Senoko Power Plant (was TRAINER_JONAS)
+#define TRAINER_BALA                        505  // Senoko Power Plant (was TRAINER_KAYLEY)
+#define TRAINER_ZACK                        506  // Senoko Power Plant (was TRAINER_AURON)
+#define TRAINER_ALOYSIUS                    507  // Senoko Power Plant (was TRAINER_KELVIN)
+#define TRAINER_SABRI                       508  // Senoko Power Plant (was TRAINER_MARLEY)
+#define TRAINER_GOH                         509  // Senoko Power Plant (was TRAINER_REYNA)
+#define TRAINER_MURALI                      510  // Senoko Power Plant (was TRAINER_HUDSON)
+#define TRAINER_HAKIM                       511  // Senoko Power Plant (was TRAINER_CONOR)
 #define TRAINER_EDWIN_1                     512
-#define TRAINER_HECTOR                      513  // FREE
+#define TRAINER_CUTHBERT                    513  // Senoko Power Plant (was TRAINER_HECTOR)
 #define TRAINER_TABITHA_MOSSDEEP            514  // FREE (its party has "Multi Party: Half": drop that line)
 #define TRAINER_EDWIN_2                     515
 #define TRAINER_EDWIN_3                     516

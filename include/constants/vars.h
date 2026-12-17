@@ -116,7 +116,7 @@
 #define VAR_SOOTOPOLIS_CITY_STATE                        0x405E
 #define VAR_EVER_GRANDE_CITY_STATE                       0x405F // Unused Var
 #define VAR_SOUTHTOSARESERVE_STATE                               0x4060
-#define VAR_ROUTE102_STATE                               0x4061 // Unused Var
+#define VAR_POWER_PLANT_STORY                            0x4061 // Orchid: how far the Power Plant half has got (docs/orchid/power_plant.md). 2 from the bang in Senoko (was VAR_ROUTE102_STATE)
 #define VAR_ROUTE103_STATE                               0x4062 // Unused Var
 #define VAR_ROUTE104_STATE                               0x4063
 #define VAR_ROUTE105_STATE                               0x4064 // Unused Var
@@ -125,7 +125,7 @@
 #define VAR_ROUTE108_STATE                               0x4067 // Unused Var
 #define VAR_ROUTE109_STATE                               0x4068 // Unused Var
 #define VAR_ROUTE110_STATE                               0x4069
-#define VAR_ROUTE111_STATE                               0x406A // Unused Var
+#define VAR_POWER_PLANT_BOARD                            0x406A // Orchid: the Power Plant outdoors: turbines turning (bits 0-4), gates with power (5-10), see src/power_plant.c (was VAR_ROUTE111_STATE)
 #define VAR_ROUTE112_STATE                               0x406B // Unused Var
 #define VAR_ROUTE113_STATE                               0x406C // Unused Var
 #define VAR_ROUTE114_STATE                               0x406D // Unused Var

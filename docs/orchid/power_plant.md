@@ -191,15 +191,15 @@ Mo's are 33 and 34 and Marina, the next Gym, is 38 to 40, so this sits between. 
 | Where | Who | Team |
 |---|---|---|
 | Forecourt | Electrician Raju | Voltorb 31, Electrike 32 |
-| Tank farm | Scientist Mei Lin | Koffing 31, Magnemite 32 |
+| Tank farm | Scientist Mervyn | Koffing 31, Magnemite 32 |
 | Tank farm | Electrician Bala | Machoke 32 |
 | West headland | Guitarist Zack | Loudred 31, Electrike 32 |
 | West headland | Pokémon Collector Aloysius (optional) | Castform 31, Pachirisu 32, Helioptile 32 |
-| Quay | Electrician Siti | Magnemite 32, Voltorb 32 |
+| Quay | Electrician Sabri | Magnemite 32, Voltorb 32 |
 | Quay | Scientist Goh | Porygon 33 |
-| Switchyard | Electrician Ravi | Electabuzz 33 |
-| East headland | Guitarist Faye | Toxel 31, Manectric 33 |
-| East headland | Pokémon Collector Winston (optional) | Plusle 33, Minun 33 |
+| Switchyard | Electrician Murali | Electabuzz 33 |
+| East headland | Guitarist Hakim | Toxel 31, Manectric 33 |
+| East headland | Pokémon Collector Cuthbert (optional) | Plusle 33, Minun 33 |
 | Station, fan room | Scientist Priya | Klink 32, Magnemite 33 |
 | Station, pit | Electrician Joanne | Machoke 33, Voltorb 33 |
 | Station, way out | Guitarist Dex | Exploud 34 |
@@ -271,7 +271,7 @@ A stopped and a turning turbine of the same size share tiles, so they can't be o
 
 1. **Outside and the gatehouse. Built 17 December 2026**, see "Phase 1 as built".
 2. **The beams. Built 17 December 2026**, see "Phase 2 as built".
-3. **Power outside.** Turbines starting, gates, boards. Reuses `src/senoko_gym.c`.
+3. **Power outside. Built 17 December 2026**, see "Phase 3 as built".
 4. **Switching Station.**
 5. **Generating Hall, 1F and 2F.**
 6. **B1F:** twelve areas, arcs, blast doors and breakers, grunts, Shelly.
@@ -322,9 +322,23 @@ Tested: both ways in from Senoko, every yard and headland, behind the turbines, 
 
 Tested: all four beams from every end, both protagonists, pressing with and against the lean, gusts, B, the bag and Save screen opened on a beam, a follower, the Bike, night. Not tested: loading a game saved on a beam (the harness can't save), real surfing near one.
 
+## Phase 3 as built
+
+The puzzle is in `src/power_plant.c`. Its tables are `src/data/power_plant.h`, written by `dev_scripts/power_plant/install_power.py --write` from `outside.json` and `power.py`, so the game and the proof can't disagree.
+
+- **Variables:** `VAR_POWER_PLANT_STORY` (the names are in `constants/power_plant.h`) and `VAR_POWER_PLANT_BOARD`: five turbines and six gates, a bit each. The plant stays as you left it when you leave or save.
+- **Coming back in:** with every megawatt switched on beyond the South gate, somebody who blacked out or flew off couldn't have opened it again. Walking in from the gatehouse like that makes the Station door let go of its 2 MW. `power.py` proves there's no dead end even if you leave at any moment: 1,744 states.
+- **Blades:** the medium and big turbines stand still until you start them, then gather speed over two seconds. The small ones at sea never stop.
+- **Mo** meets you at the burnt transformer, explains the boards and goes over the fence.
+- **Trainers:** ten. Names changed where the only sprite is male or the name was taken: Mervyn, Sabri, Murali, Hakim and Cuthbert. "Electrician" is a trainer class of its own, with the FireRed Engineer's picture.
+- **Board tops and gate posts** can't be walked behind any more, because they hid the player. The one exception is the Headland gate's west post: it's the only way to its board from the north.
+- **Debug:** "Toggle Plant dark", at the end of the flags list. Leave the map and come back.
+
+Tested: the shortest way through from start to finish, all five turbines, every board used on it, being short of power, Mo's scene, being seen and battled by Raju, every trainer's line, the ordinary day and the day after, and coming back in stuck. Not tested: battle balance.
+
 ## Not tested
 
-Nothing from phase 3 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
+Nothing from phase 4 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
 
 ## Files
 

@@ -66,6 +66,7 @@
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/map_groups.h"
+#include "constants/power_plant.h"
 #include "constants/random_mon_generation.h"
 #include "constants/rgb.h"
 #include "constants/script_commands.h"
@@ -111,6 +112,7 @@ enum FlagsVarsDebugMenu
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE,
+    DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_PLANT_DARK,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_CATCHING,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BAG_USE,
 };
@@ -346,6 +348,7 @@ static void DebugAction_FlagsVars_ToggleBattlePark(u8 taskId);
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId);
 static void DebugAction_FlagsVars_EncounterOnOff(u8 taskId);
 static void DebugAction_FlagsVars_TrainerSeeOnOff(u8 taskId);
+static void DebugAction_FlagsVars_TogglePlantDark(u8 taskId);
 static void DebugAction_FlagsVars_BagUseOnOff(u8 taskId);
 static void DebugAction_FlagsVars_CatchingOnOff(u8 taskId);
 static void DebugAction_FlagsVars_RunningShoes(u8 taskId);
@@ -947,6 +950,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Flags[] =
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Collision OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_CollisionOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Encounter OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_EncounterOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Trainer See OFF"), DebugAction_ToggleFlag, DebugAction_FlagsVars_TrainerSeeOnOff },
+    [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_PLANT_DARK]    = { COMPOUND_STRING("Toggle {STR_VAR_1}Plant dark"),      DebugAction_ToggleFlag, DebugAction_FlagsVars_TogglePlantDark },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_CATCHING]      = { COMPOUND_STRING("Toggle {STR_VAR_1}Catching OFF"),    DebugAction_ToggleFlag, DebugAction_FlagsVars_CatchingOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BAG_USE]       = { COMPOUND_STRING("Toggle {STR_VAR_1}Bag Use OFF"),     DebugAction_ToggleFlag, DebugAction_FlagsVars_BagUseOnOff },
     { NULL }
@@ -1732,6 +1736,9 @@ static u32 Debug_CheckToggleFlags(u8 id)
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER:
         result = WE_FLAG_NO_ENCOUNTER ? FlagGet(WE_FLAG_NO_ENCOUNTER) : DEBUG_OPTION_CANT_BE_TOGGLED;
+        break;
+    case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_PLANT_DARK:
+        result = VarGet(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && VarGet(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED;
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE:
         result = OW_FLAG_NO_TRAINER_SEE ? FlagGet(OW_FLAG_NO_TRAINER_SEE) : DEBUG_OPTION_CANT_BE_TOGGLED;
@@ -3265,6 +3272,16 @@ static void DebugAction_FlagsVars_EncounterOnOff(u8 taskId)
         PlaySE(SE_PC_LOGIN);
     FlagToggle(WE_FLAG_NO_ENCOUNTER);
 #endif
+}
+
+// Orchid: the Senoko Power Plant just after the bang, with nothing switched on, or an ordinary day again. Leave the map and come back to see it
+static void DebugAction_FlagsVars_TogglePlantDark(u8 taskId)
+{
+    bool32 dark = VarGet(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && VarGet(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED;
+
+    PlaySE(dark ? SE_PC_OFF : SE_PC_LOGIN);
+    VarSet(VAR_POWER_PLANT_STORY, dark ? POWER_PLANT_CALM : POWER_PLANT_BANG);
+    VarSet(VAR_POWER_PLANT_BOARD, 0);
 }
 
 static void DebugAction_FlagsVars_TrainerSeeOnOff(u8 taskId)
