@@ -34,6 +34,8 @@ void InitTilesetAnim_SenokoGym(void);
 void InitTilesetAnim_WindPowerPlant(void);
 void InitTilesetAnim_PowerPlantOutside(void);
 void InitTilesetAnim_PowerPlantTurbines(void);
+void InitTilesetAnim_PowerPlantInside(void);
+void InitTilesetAnim_PowerPlantGantry(void);
 void InitTilesetAnim_TimahGym(void);
 void InitTilesetAnim_CorralGym(void);
 void InitTilesetAnim_BattlePark(void);

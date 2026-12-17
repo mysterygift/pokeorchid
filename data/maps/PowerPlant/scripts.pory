@@ -35,7 +35,6 @@ script PowerPlant_EventScript_StationDoor {
     end
 }
 
-// Phase 5 of the plan builds the Hall. Until then its door only says so.
 script PowerPlant_EventScript_HallDoor {
     lockall
     setvar(VAR_0x8004, TRUE)
@@ -43,7 +42,7 @@ script PowerPlant_EventScript_HallDoor {
     switch (var(VAR_RESULT)) {
         case PLANT_DOOR_LOCKED: msgbox(format("GENERATING HALL\nStaff only. The door is locked."))
         case PLANT_DOOR_NO_POWER: msgbox(format("GENERATING HALL\nThe door has no power."))
-        case PLANT_DOOR_OPEN: msgbox(format("GENERATING HALL\nThe door has power. (The Hall isn't built yet.)"))
+        case PLANT_DOOR_OPEN: msgbox(format("GENERATING HALL\nThe door is open."))
     }
     releaseall
     end

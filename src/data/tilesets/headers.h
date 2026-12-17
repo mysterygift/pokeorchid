@@ -2578,3 +2578,25 @@ const struct Tileset gTileset_MirrorHall =
     .metatileAttributes = gMetatileAttributes_MirrorHall,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_PowerPlantInside =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PowerPlantInside,
+    .palettes = gTilesetPalettes_PowerPlantInside,
+    .metatiles = gMetatiles_PowerPlantInside,
+    .metatileAttributes = gMetatileAttributes_PowerPlantInside,
+    .callback = InitTilesetAnim_PowerPlantInside,
+};
+
+const struct Tileset gTileset_PowerPlantGantry =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PowerPlantGantry,
+    .palettes = gTilesetPalettes_PowerPlantGantry,
+    .metatiles = gMetatiles_PowerPlantGantry,
+    .metatileAttributes = gMetatileAttributes_PowerPlantGantry,
+    .callback = InitTilesetAnim_PowerPlantGantry,
+};

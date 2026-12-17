@@ -67,7 +67,7 @@ static const struct PlantBoard sTurbineFeet[] =
     {73, 57, TURBINE_EAST},
 };
 
-static const struct { u8 x, y; } sStationDoors[] = {{53, 30}, {61, 30}};
+static const struct { u8 x, y, gate; } sDoors[] = {{53, 30, GATE_STATION}, {61, 30, GATE_STATION}, {69, 14, GATE_HALL}};
 
 // every cell that looks different without power, and whose power it is
 static const struct PlantCell sWithoutPower[] =
@@ -131,7 +131,7 @@ static const struct PlantCell sWithoutPower[] =
     {66, 13, 0x26D | MAPGRID_COLLISION_MASK, SCENERY},
     {67, 13, 0x270 | MAPGRID_COLLISION_MASK, SCENERY},
     {68, 13, 0x261 | MAPGRID_COLLISION_MASK, SCENERY},
-    {69, 13, 0x287 | MAPGRID_COLLISION_MASK, SCENERY},
+    {69, 13, 0x287 | MAPGRID_COLLISION_MASK, GATE_HALL},
     {70, 13, 0x261 | MAPGRID_COLLISION_MASK, SCENERY},
     {71, 13, 0x271 | MAPGRID_COLLISION_MASK, SCENERY},
     {72, 13, 0x26F | MAPGRID_COLLISION_MASK, SCENERY},
@@ -146,7 +146,7 @@ static const struct PlantCell sWithoutPower[] =
     {56, 14, 0x292 | MAPGRID_COLLISION_MASK, GATE_HALL_ROAD},
     {67, 14, 0x295 | MAPGRID_COLLISION_MASK, SCENERY},
     {68, 14, 0x266 | MAPGRID_COLLISION_MASK, SCENERY},
-    {69, 14, 0x296 | MAPGRID_COLLISION_MASK, SCENERY},
+    {69, 14, 0x296 | MAPGRID_COLLISION_MASK, GATE_HALL},
     {70, 14, 0x266 | MAPGRID_COLLISION_MASK, SCENERY},
     {71, 14, 0x297 | MAPGRID_COLLISION_MASK, GATE_HALL},
     {49, 15, 0x298, SCENERY},

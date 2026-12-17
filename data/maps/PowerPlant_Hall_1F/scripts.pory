@@ -1,0 +1,142 @@
+// The Generating Hall, 1F and 2F (docs/orchid/power_plant.md). Both floors' people are here: 2F is the gantries over 1F, and one puzzle runs
+// through the two of them. The power is in src/power_plant.c, the proof that it can't trap you in dev_scripts/power_plant/board.py.
+
+mapscripts PowerPlant_Hall_1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: PowerPlant_OnTransition
+    MAP_SCRIPT_ON_LOAD: PowerPlant_OnLoad
+}
+
+// ------------------------------------------------------------------ the lobby
+
+script PowerPlant_Hall_EventScript_Mo {
+    msgbox(format("Mo: There you are. The batteries give us 5 MW in here. Everything else is going down to the basement, and I can't see what for.\pThe lift's in the gallery at the back, and the only way there is along the gantries upstairs.\pGo on. I'll keep this door open."), MSGBOX_NPC)
+}
+
+script PowerPlant_Hall_EventScript_SweeperAfter {
+    msgbox(format("Two days of sweeping, and it's nearly back to normal. Go anywhere you like."), MSGBOX_NPC)
+}
+
+// ------------------------------------------------------------------ standby sets and the lift
+
+script PowerPlant_Hall_EventScript_StandbySet1 {
+    setvar(VAR_0x8004, 0)
+    goto(PowerPlant_Hall_EventScript_StandbySet)
+}
+
+script PowerPlant_Hall_EventScript_StandbySet2 {
+    setvar(VAR_0x8004, 1)
+    goto(PowerPlant_Hall_EventScript_StandbySet)
+}
+
+script PowerPlant_Hall_EventScript_StandbySet {
+    lockall
+    callnative(PowerPlant_StartStandbySet)
+    switch (var(VAR_RESULT)) {
+        case PLANT_TURBINE_CALM:
+            msgbox(format("It's a standby set. It's switched off."))
+        case PLANT_TURBINE_TURNING:
+            msgbox(format("The standby set is running.\nIt adds 1 MW to the Hall's supply."))
+        case PLANT_TURBINE_STARTED:
+            playse(SE_SWITCH)
+            delay(16)
+            playse(SE_TRUCK_DOOR)
+            delay(20)
+            msgbox(format("The standby set coughs, and runs.\nIt adds 1 MW to the Hall's supply!"))
+    }
+    releaseall
+    end
+}
+
+script PowerPlant_Hall_EventScript_LiftDoor {
+    msgbox(format("The lift has no power."), MSGBOX_SIGN)
+}
+
+// ------------------------------------------------------------------ 1F
+
+script PowerPlant_Hall_EventScript_WorkshopWorker {
+    msgbox(format("Those stairs go up to the west gantry. There's a beam from it to the first island.\pIf you fall, you'll land on the hall floor. Some of us do it to save the stairs."), MSGBOX_NPC)
+}
+
+script PowerPlant_Hall_EventScript_Osman {
+    trainerbattle_single(TRAINER_OSMAN, PowerPlant_Hall_Text_OsmanIntro, PowerPlant_Hall_Text_OsmanDefeat)
+    msgbox(format("There are two standby sets in here, one in the Store and one in the Cooling room.\pThey're worth 1 MW each. Start them when you can."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_OsmanIntro { format("The generators have stopped, and the meters say they're running. One of us is lying!") }
+text PowerPlant_Hall_Text_OsmanDefeat { format("It isn't you.") }
+
+script PowerPlant_Hall_EventScript_Lim {
+    trainerbattle_single(TRAINER_LIM, PowerPlant_Hall_Text_LimIntro, PowerPlant_Hall_Text_LimDefeat)
+    msgbox(format("The Control room is through there. Its board's on the wall between the generators.\pIt only wants 1 MW."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_LimIntro { format("They had passes. They had helmets and everything. What have you got?") }
+text PowerPlant_Hall_Text_LimDefeat { format("Better Pokémon than they had.") }
+
+script PowerPlant_Hall_EventScript_Percy {
+    trainerbattle_single(TRAINER_PERCY, PowerPlant_Hall_Text_PercyIntro, PowerPlant_Hall_Text_PercyDefeat)
+    msgbox(format("One of these boards moves a bridge upstairs. I've been sending it in and out all morning."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_PercyIntro { format("I came on the visitors' tour, and I'm not leaving until somebody's looked at my Rotom!") }
+text PowerPlant_Hall_Text_PercyDefeat { format("Thank you for looking.") }
+
+script PowerPlant_Hall_EventScript_Chua {
+    trainerbattle_single(TRAINER_CHUA, PowerPlant_Hall_Text_ChuaIntro, PowerPlant_Hall_Text_ChuaDefeat)
+    msgbox(format("Take the stairs. The Crane bridge joins the two islands, and its board is up there on the wall."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_ChuaIntro { format("The Control room is closed to visitors. Today that means everybody!") }
+text PowerPlant_Hall_Text_ChuaDefeat { format("All right. It's open to you.") }
+
+script PowerPlant_Hall_EventScript_Jax {
+    trainerbattle_single(TRAINER_JAX, PowerPlant_Hall_Text_JaxIntro, PowerPlant_Hall_Text_JaxDefeat)
+    msgbox(format("That machine behind me is a standby set. Give it a thump and it goes.\pI mean, press the button."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_JaxIntro { format("This room's got the best echo in the building. Listen!") }
+text PowerPlant_Hall_Text_JaxDefeat { format("It echoes when you lose, too.") }
+
+script PowerPlant_Hall_EventScript_GalleryGruntM {
+    trainerbattle_double(TRAINER_GRUNTS_POWER_PLANT, PowerPlant_Hall_Text_GalleryGruntMIntro, PowerPlant_Hall_Text_GalleryGruntMDefeat, PowerPlant_Hall_Text_GalleryGruntsOneMon)
+    msgbox(format("Take the lift, then. Shelly's down there, and she's in a mood."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_GalleryGruntMIntro { format("The lift's out of order. We're the ones who put it out of order!") }
+text PowerPlant_Hall_Text_GalleryGruntMDefeat { format("We should have taken the stairs.") }
+
+script PowerPlant_Hall_EventScript_GalleryGruntF {
+    trainerbattle_double(TRAINER_GRUNTS_POWER_PLANT, PowerPlant_Hall_Text_GalleryGruntFIntro, PowerPlant_Hall_Text_GalleryGruntFDefeat, PowerPlant_Hall_Text_GalleryGruntsOneMon)
+    msgbox(format("It doesn't matter. You can't switch it off now. I don't think anybody can."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_GalleryGruntFIntro { format("Nobody goes down there. Not until it's finished!") }
+text PowerPlant_Hall_Text_GalleryGruntFDefeat { format("I said we should guard the stairs. Nobody listens.") }
+
+text PowerPlant_Hall_Text_GalleryGruntsOneMon { format("There are two of us. Come back with two Pokémon and we'll make it fair.") }
+
+// ------------------------------------------------------------------ 2F
+
+script PowerPlant_Hall_EventScript_Nadir {
+    trainerbattle_single(TRAINER_NADIR, PowerPlant_Hall_Text_NadirIntro, PowerPlant_Hall_Text_NadirDefeat)
+    msgbox(format("They went along to the gallery. The North bridge is the only way, and its board's down in the Store."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_NadirIntro { format("Nobody's meant to be up here. Not me, not you, and not them!") }
+text PowerPlant_Hall_Text_NadirDefeat { format("Then I'll go back to being scared.") }
+
+script PowerPlant_Hall_EventScript_Tan {
+    trainerbattle_single(TRAINER_TAN, PowerPlant_Hall_Text_TanIntro, PowerPlant_Hall_Text_TanDefeat)
+    msgbox(format("Arms out, look ahead, and don't stop. It's when you stop that you wobble."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_TanIntro { format("I'm not going back over that beam. So whatever you are, I'll have to face you here!") }
+text PowerPlant_Hall_Text_TanDefeat { format("All right. Over you go.") }
+
+script PowerPlant_Hall_EventScript_GantryGrunt {
+    trainerbattle_single(TRAINER_GRUNT_POWER_PLANT_1, PowerPlant_Hall_Text_GantryGruntIntro, PowerPlant_Hall_Text_GantryGruntDefeat)
+    msgbox(format("There are two more on the lift. They're better than me. Everyone's better than me."), MSGBOX_AUTOCLOSE)
+    end
+}
+text PowerPlant_Hall_Text_GantryGruntIntro { format("You came over the beams? On purpose? Who does that?") }
+text PowerPlant_Hall_Text_GantryGruntDefeat { format("I was looking down. You shouldn't look down.") }

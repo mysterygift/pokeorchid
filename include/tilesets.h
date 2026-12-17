@@ -148,5 +148,7 @@ extern const struct Tileset gTileset_SeviiIslands;
 
 extern const struct Tileset gTileset_Gateway;
 extern const struct Tileset gTileset_UrbanPlatform;
+extern const struct Tileset gTileset_PowerPlantInside;
+extern const struct Tileset gTileset_PowerPlantGantry;
 
 #endif //GUARD_tilesets_H

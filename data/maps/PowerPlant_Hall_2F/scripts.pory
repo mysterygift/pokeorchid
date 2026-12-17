@@ -1,0 +1,6 @@
+// The gantries over the Generating Hall. Its people's scripts are with 1F's.
+
+mapscripts PowerPlant_Hall_2F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: PowerPlant_OnTransition
+    MAP_SCRIPT_ON_LOAD: PowerPlant_OnLoad
+}

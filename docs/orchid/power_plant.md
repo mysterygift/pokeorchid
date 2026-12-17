@@ -24,7 +24,7 @@ towns, one breaker at a time. Everywhere gets its lights back except Inka City. 
 | 8 | Generating Hall, B1F | Twelve areas and the breakers, then **Shelly**, then the last two breakers | 5 |
 | 9 | B1F | Every town is back but Inka. Mo's phone rings. `FLAG_POWER_PLANT_SAVED` is set, and the Desalination Plant opens | 6 |
 
-**Nothing can be missed or got stuck.** Each board resets if you leave the building, and the outdoor one is proved below. If you leave before the end, you find the plant as you left it.
+**Nothing can be missed or got stuck.** The Station starts again each time you walk in, so you can always get through. Everywhere else you find the plant as you left it, and that's proved below.
 
 ### What Torrent is doing
 
@@ -105,7 +105,7 @@ big turbine, then the Yard gate. Cut that too, and the Hall door has its 4 MW.
 It has 2 MW, and the fans are using 1 of them.
 
 1. **Entry.** A green barrier, 1 MW. There's just enough, so it opens. You learn the board.
-2. **The pit.** A beam over a drop with a soft landing. Fall and you land in the cellar below, with stairs back up to the near side. (The cellar is one small room, not drawn yet.)
+2. **The pit.** A beam over a drop with a soft landing. Fall and you land in the cellar below, with stairs back up to the near side. (The cellar is one small room.)
 3. **The far side.** The blue barrier needs both megawatts. Cut the green one *behind* you and you're still one short: something else is running.
 4. **The fan room,** back where you started. Cut the fans. Something here feeds something there, which is the trick the big building is built on.
 
@@ -200,15 +200,15 @@ Mo's are 33 and 34 and Marina, the next Gym, is 38 to 40, so this sits between. 
 | Switchyard | Electrician Murali | Electabuzz 33 |
 | East headland | Guitarist Hakim | Toxel 31, Manectric 33 |
 | East headland | Pokémon Collector Cuthbert (optional) | Plusle 33, Minun 33 |
-| Station, fan room | Scientist Priya | Klink 32, Magnemite 33 |
-| Station, pit | Electrician Joanne | Machoke 33, Voltorb 33 |
+| Station, fan room | Scientist Prakash | Klink 32, Magnemite 33 |
+| Station, pit | Electrician Johari | Machoke 33, Voltorb 33 |
 | Station, way out | Guitarist Dex | Exploud 34 |
 | Hall, floor | Scientist Osman | Magneton 34 |
-| Hall, floor | Electrician Lina | Electrike 33, Electabuzz 34 |
+| Hall, floor | Electrician Lim | Electrike 33, Electabuzz 34 |
 | Hall, store | Pokémon Collector Percy | Rotom 34, Porygon 34 |
 | Hall, control room | Scientist Chua | Klang 35 |
 | Hall, cooling room | Guitarist Jax | Manectric 34, Loudred 34 |
-| Hall, gantries | Scientist Nadia, Electrician Tan | Magneton 34; Luxio 34, Voltorb 34 |
+| Hall, gantries | Scientist Nadir, Electrician Tan, a Torrent grunt | Magneton 34; Luxio 34, Voltorb 34; Wailmer 33, Golbat 34 |
 | Hall, gallery | Two Torrent grunts, as a pair | Carvanha 34; Golbat 34 |
 | B1F | Ten Torrent grunts, about one a room (three more just run) | One or two each of Wailmer, Carvanha, Golbat, Mightyena and Tentacool, 34 to 35 |
 | **B1F** | **Shelly** | **Mightyena 36, Golbat 36, Lanturn 37, Sharpedo 38** |
@@ -272,8 +272,8 @@ A stopped and a turning turbine of the same size share tiles, so they can't be o
 1. **Outside and the gatehouse. Built 17 December 2026**, see "Phase 1 as built".
 2. **The beams. Built 17 December 2026**, see "Phase 2 as built".
 3. **Power outside. Built 17 December 2026**, see "Phase 3 as built".
-4. **Switching Station.**
-5. **Generating Hall, 1F and 2F.**
+4. **Switching Station. Built 17 December 2026**, see "Phases 4 and 5 as built".
+5. **Generating Hall, 1F and 2F. Built 17 December 2026.**
 6. **B1F:** twelve areas, arcs, blast doors and breakers, grunts, Shelly.
 7. **The bang and the town,** before and after.
 8. **Joining up** with the Desalination Plant, then a play-through.
@@ -336,9 +336,24 @@ The puzzle is in `src/power_plant.c`. Its tables are `src/data/power_plant.h`, w
 
 Tested: the shortest way through from start to finish, all five turbines, every board used on it, being short of power, Mo's scene, being seen and battled by Raju, every trainer's line, the ordinary day and the day after, and coming back in stuck. Not tested: battle balance.
 
+## Phases 4 and 5 as built
+
+Four maps in a group of their own: `PowerPlant_SwitchingStation`, `PowerPlant_StationCellar`, `PowerPlant_Hall_1F` and `PowerPlant_Hall_2F`. `install_inside.py --write` packs them from `interior.py`. Don't run it again after editing these maps in Porymap.
+
+- **Tiles:** two small sets on the Building primary. `PowerPlantInside` (192 tiles of 495) is the Station, the cellar and 1F. `PowerPlantGantry` (268) is 2F, because the floor seen from above needs dark palettes of its own. New Mauville's lamps and fans still move.
+- **Power:** the same boards, script and code as outdoors (`src/power_plant.c`). `VAR_POWER_PLANT_INSIDE` has a bit for each load and each standby set.
+- **The Station** starts again by the door you come in by: fans on from the west, blue barrier open from the east. `board.py`'s rules say it can be crossed both ways from there.
+- **The Hall** stays as you left it. Waking up in a Pokémon Centre and walking back in was checked from all 213 states of the boards: none is a dead end.
+- **Falling:** off the gantries you land on the same square downstairs, and off the Station's beam in the cellar.
+- **People:** Mo waits in the Hall's lobby. Once the plant is saved the doors stay open, the trainers have gone home and a worker is sweeping up.
+- **Added to the plan:** a grunt on the north gantry, a Thunder Stone in the cellar and a Magnet upstairs by the Control room.
+- **The lift** works, but goes nowhere until the basement is built.
+
+Tested in the emulator: both buildings from door to door by the shortest way, every board on it, both standby sets, a fall in each, a trainer spotting you, the pair of grunts battled to the end, and the plant before, during and after.
+
 ## Not tested
 
-Nothing from phase 4 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
+Nothing from phase 6 on has been run in the emulator. The puzzles are proved by program and the tile counts are measured from the drawings, but walking feel, battle balance and frame rate aren't known.
 
 ## Files
 

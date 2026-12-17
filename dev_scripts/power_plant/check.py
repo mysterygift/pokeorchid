@@ -41,17 +41,17 @@ def want(model, spots, opened=()):
 
 def floors():
     st = {"Entry": (6, 17), "Fan room": (8, 7), "Pit, west side": (16, 15), "Pit, east side": (24, 15), "Exit": (33, 16)}
-    f = I.station(people=False); ok = True
+    ok = True
     for op in ((), ("green",), ("green", "blue")):
-        a, b = joined(f, st, [n for n in ("green", "blue") if n not in op]), want(B.STATION, st, op); ok &= a == b; print("Station, open:", op or "none", "ok" if a == b else (a ^ b))
+        f = I.station(on=op, people=False); a, b = joined(f, st, [n for n in ("green", "blue") if n not in op]), want(B.STATION, st, op); ok &= a == b; print("Station, open:", op or "none", "ok" if a == b else (a ^ b))
     m1 = {"Lobby": (24, 29), "Generator hall": (24, 18), "Store": (6, 29), "Cooling room": (42, 30), "Workshop": (6, 18), "Control room": (41, 18)}
-    f = I.main1(people=False); G = ("Workshop barrier", "Control barrier", "Store barrier", "Cooling barrier")
+    G = ("Workshop barrier", "Control barrier", "Store barrier", "Cooling barrier")
     for op in ((), *[(g,) for g in G], G):
-        a, b = joined(f, m1, [n for n in G if n not in op]), want(B.MAIN, m1, op); ok &= a == b; print("Main 1F, open:", op or "none", "ok" if a == b else (a ^ b))
+        f = I.main1(op, people=False); a, b = joined(f, m1, [n for n in G if n not in op]), want(B.MAIN, m1, op); ok &= a == b; print("Main 1F, open:", op or "none", "ok" if a == b else (a ^ b))
     r = flood(f.walk - {(x, y) for x, y in f.walk if y > 8}, (24, 5)); print("the north gallery is cut off from the rest of 1F:", (24, 18) not in flood(f.walk, (24, 5))); ok &= (24, 18) not in flood(f.walk, (24, 5))
     m2 = {"West gantry": (12, 17), "East gantry": (35, 17), "Island 1": (19, 17), "Island 2": (28, 17), "North gantry": (25, 10)}
     for op in ((), ("Crane bridge",), ("North bridge",), ("Crane bridge", "North bridge")):
-        a, b = joined(I.main2(people=False, bridges=op), m2), want(B.MAIN, m2, op); ok &= a == b; print("Main 2F, out:", op or "none", "ok" if a == b else (a ^ b))
+        a, b = joined(I.main2(people=False, on=op), m2), want(B.MAIN, m2, op); ok &= a == b; print("Main 2F, out:", op or "none", "ok" if a == b else (a ^ b))
     import basement_board as BB
     spots = {"Lobby": (30, 8), "Control room": (14, 9), "Crew room": (50, 9), "Cable gallery": (30, 17), "Transformer hall": (9, 27), "Switchgear room": (51, 27), "Battery room": (9, 40), "Pump room": (51, 43), "Stores": (9, 52), "Torrent's stash": (51, 52), "Cable tunnel": (30, 52), "Generator chamber": (30, 41)}
     names = list(BB.LINES)
@@ -72,7 +72,7 @@ def counts():
     for k in (dict(f=0), dict(f=0, lit=True)): gym.tiles_of(E.render(people=False, **k), a)
     print("exterior: %d tiles in the two flat pictures; %d different metatiles of %s; new pieces %d" % (len(a), len({t for t in E.used}), sorted({t[0] for t in E.used if isinstance(t, tuple)}), len(E.new_art)))
     nm = {}
-    for f in (I.station(people=False), I.main1(people=False, shut=("Workshop barrier", "Control barrier")), I.main2(people=False), I.main2(people=False, bridges=("Crane bridge", "North bridge"))): gym.tiles_of(f.im, nm)
+    for f in (I.station(people=False), I.main1(people=False), I.main2(people=False), I.main2(("Crane bridge", "North bridge"), people=False)): gym.tiles_of(f.im, nm)
     print("Station, 1F and 2F together, flattened: %d tiles" % len(nm)); b1_count()
 
 

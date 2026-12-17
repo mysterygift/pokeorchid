@@ -150,7 +150,7 @@ if __name__ == "__main__":
         return land
     movies = [f for who in sets for f in movie(who, full, (bx, by), 30, 56, washed(who), steps(8, 3))]
     import interior as I
-    up, downstairs = I.main2(bridges=("North bridge",)).im, I.main1(shut=("Workshop barrier", "Store barrier", "Cooling barrier")).im
+    up, downstairs = I.main2(on=("North bridge",)).im, I.main1(("Control barrier",)).im
     def dropped(who):
         def land(view, px, py):
             lo = view(downstairs); out = fade(view(up))[1:4]; p = sets[who][15]

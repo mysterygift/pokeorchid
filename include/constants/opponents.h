@@ -478,22 +478,22 @@
 #define TRAINER_MURALI                      453  // Senoko Power Plant (was TRAINER_NIKKI)
 #define TRAINER_HAKIM                       454  // Senoko Power Plant (was TRAINER_BRENDA)
 #define TRAINER_CUTHBERT                    455  // Senoko Power Plant (was TRAINER_KATIE)
-#define TRAINER_SUSIE                       456  // FREE
-#define TRAINER_KARA                        457  // FREE
-#define TRAINER_DANA                        458  // FREE
-#define TRAINER_SIENNA                      459  // FREE
-#define TRAINER_DEBRA                       460  // FREE
-#define TRAINER_LINDA                       461  // FREE
-#define TRAINER_KAYLEE                      462  // FREE
-#define TRAINER_LAUREL                      463  // FREE
-#define TRAINER_CARLEE                      464  // FREE
+#define TRAINER_PRAKASH                     456  // Power Plant (was TRAINER_SUSIE)
+#define TRAINER_JOHARI                      457  // Power Plant (was TRAINER_KARA)
+#define TRAINER_DEX                         458  // Power Plant (was TRAINER_DANA)
+#define TRAINER_OSMAN                       459  // Power Plant (was TRAINER_SIENNA)
+#define TRAINER_LIM                         460  // Power Plant (was TRAINER_DEBRA)
+#define TRAINER_PERCY                       461  // Power Plant (was TRAINER_LINDA)
+#define TRAINER_CHUA                        462  // Power Plant (was TRAINER_KAYLEE)
+#define TRAINER_JAX                         463  // Power Plant (was TRAINER_LAUREL)
+#define TRAINER_NADIR                       464  // Power Plant (was TRAINER_CARLEE)
 #define TRAINER_JENNY_2                     465
 #define TRAINER_JENNY_3                     466
 #define TRAINER_JENNY_4                     467
 #define TRAINER_JENNY_5                     468
-#define TRAINER_HEIDI                       469  // FREE
-#define TRAINER_BECKY                       470  // FREE
-#define TRAINER_CAROL                       471  // FREE
+#define TRAINER_TAN                         469  // Power Plant (was TRAINER_HEIDI)
+#define TRAINER_GRUNT_POWER_PLANT_1         470  // Power Plant (was TRAINER_BECKY)
+#define TRAINER_GRUNTS_POWER_PLANT          471  // Power Plant (was TRAINER_CAROL)
 #define TRAINER_NANCY                       472  // FREE
 #define TRAINER_MARTHA                      473  // FREE
 #define TRAINER_DIANA_1                     474
