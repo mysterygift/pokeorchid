@@ -475,6 +475,9 @@ enum
     OBJ_EVENT_GFX_PURPLE_MOCHI,   // Orchid: left on Carmine's counter (dev_scripts/kitakami/purple.py)
     OBJ_EVENT_GFX_BRENDAN_BALANCING, // Orchid: on a narrow beam (src/beams.c, dev_scripts/power_plant/teeter.py)
     OBJ_EVENT_GFX_MAY_BALANCING,
+    OBJ_EVENT_GFX_LOSTELLE,       // Orchid: Two Island Gym Leader (dev_scripts/sevii/league_sprites.py)
+    OBJ_EVENT_GFX_JANINE,         // Orchid: Three Island Gym Leader (dev_scripts/sevii/league_sprites.py)
+    OBJ_EVENT_GFX_GRAND_TABLE_COUNTER,// Orchid: Tycoon Lee's counters, one in every Gym (dev_scripts/sevii/things.py)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -704,6 +707,9 @@ enum
 #define OBJ_EVENT_PAL_TAG_NEON_LIGHT              0x8004
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
+#define OBJ_EVENT_PAL_TAG_LOSTELLE                0x116D // Orchid: Two Island Gym Leader (dev_scripts/sevii/league_sprites.py)
+#define OBJ_EVENT_PAL_TAG_JANINE                  0x116E // Orchid: Three Island Gym Leader (dev_scripts/sevii/league_sprites.py)
+#define OBJ_EVENT_PAL_TAG_GRAND_TABLE_COUNTER     0x116F // Orchid: Tycoon Lee's counters, one in every Gym (dev_scripts/sevii/things.py)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

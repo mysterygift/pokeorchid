@@ -1,11 +1,19 @@
 mapscripts OneIsland_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_ONE_ISLAND)
+        if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_ONE) == 0) { // the book was signed before there was a Gym to open
+            setvar(VAR_SEVII_ONE, SEVII_ONE_GYM_OPEN)
+            setflag(FLAG_SEVII_HIDE_CELIO_CENTER)
+        }
     }
 }
 
 script OneIsland_EventScript_BILL {
-    msgbox(format("I'm visiting an old friend who runs the Net Center. He's always tinkering with the network machine."), MSGBOX_NPC)
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("Celio ran past me with a coil of cable over one shoulder. I haven't seen my old friend so happy in years!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("I'm visiting an old friend, Celio, who runs the Net Center. Celio's always tinkering with that network machine."), MSGBOX_NPC)
+    }
 }
 
 script OneIsland_EventScript_OldMan {
@@ -24,4 +32,12 @@ script OneIsland_EventScript_IslandSign {
 script OneIsland_EventScript_PokemonNetCenterSign {
     msgbox(format("POKéMON NET CENTER\n"
         "Healing and long-distance links for travellers."), MSGBOX_SIGN)
+}
+
+// The Gym's door, until the League's book has a name in it (src/sevii_gyms.c)
+script OneIsland_EventScript_GymNotice {
+    lockall
+    msgbox(format("There's a notice on the door.\p“One Island Gym. Opening soon! I'm at the Net Center if you need me. Sorry! Celio”"))
+    releaseall
+    end
 }

@@ -35,6 +35,7 @@
 #include "ranch.h"
 #include "safari_zone.h"
 #include "script.h"
+#include "sevii_gyms.h"
 #include "secret_base.h"
 #include "sound.h"
 #include "start_menu.h"
@@ -1147,6 +1148,10 @@ static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, enu
             warpEventId = GetWarpEventAtMapPosition(&gMapHeader, position);
             if (warpEventId != WARP_ID_NONE && IsWarpMetatileBehavior(metatileBehavior) == TRUE)
             {
+                const struct WarpEvent *warp = &gMapHeader.events->warps[warpEventId];
+
+                if (TrySeviiLockedDoor(warp->mapGroup, warp->mapNum))
+                    return TRUE;
                 StoreInitialPlayerAvatarState();
                 SetupWarp(&gMapHeader, warpEventId, position);
                 DoDoorWarp();

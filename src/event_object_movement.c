@@ -358,6 +358,7 @@ static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
     [MOVEMENT_TYPE_WATCH_PLAYER_OWE] = MovementType_OverworldWildEncounter_WatchPlayer,
     [MOVEMENT_TYPE_APPROACH_PLAYER_OWE] = MovementType_OverworldWildEncounter_ApproachPlayer,
     [MOVEMENT_TYPE_DESPAWN_OWE] = MovementType_OverworldWildEncounter_Despawn,
+    [MOVEMENT_TYPE_COPY_PLAYER_MIRROR] = MovementType_CopyPlayer,
 };
 
 static const bool8 sMovementTypeHasRange[NUM_MOVEMENT_TYPES] = {
@@ -493,6 +494,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
     [MOVEMENT_TYPE_WATCH_PLAYER_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_APPROACH_PLAYER_OWE] = DIR_SOUTH,
     [MOVEMENT_TYPE_DESPAWN_OWE] = DIR_SOUTH,
+    [MOVEMENT_TYPE_COPY_PLAYER_MIRROR] = DIR_NORTH,
 };
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -576,6 +578,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NpcFarmer,             OBJ_EVENT_PAL_TAG_NPC_FARMER},
     {gObjectEventPal_NpcOldSailor,          OBJ_EVENT_PAL_TAG_NPC_OLD_SAILOR},
     {gObjectEventPal_Carmine,               OBJ_EVENT_PAL_TAG_CARMINE},
+    {gObjectEventPal_Lostelle,              OBJ_EVENT_PAL_TAG_LOSTELLE},
+    {gObjectEventPal_Janine,                OBJ_EVENT_PAL_TAG_JANINE},
+    {gObjectEventPal_GrandTableCounter,     OBJ_EVENT_PAL_TAG_GRAND_TABLE_COUNTER},
     {gObjectEventPal_PurpleMochi,           OBJ_EVENT_PAL_TAG_PURPLE_MOCHI},
     {gObjectEventPal_Tractor,               OBJ_EVENT_PAL_TAG_TRACTOR},
     {gObjectEventPal_Wagon,                 OBJ_EVENT_PAL_TAG_WAGON},
@@ -5427,6 +5432,8 @@ bool8 MovementType_CopyPlayer_Step0(struct ObjectEvent *objectEvent, struct Spri
     ClearObjectEventMovement(objectEvent, sprite);
     if (objectEvent->directionSequenceIndex == 0)
         objectEvent->directionSequenceIndex = GetPlayerFacingDirection();
+    if (objectEvent->movementType == MOVEMENT_TYPE_COPY_PLAYER_MIRROR) // left for right, whichever way the player was facing
+        objectEvent->directionSequenceIndex = DIR_NORTH;
     sprite->sTypeFuncId = 1;
     return TRUE;
 }
@@ -5435,6 +5442,10 @@ bool8 MovementType_CopyPlayer_Step1(struct ObjectEvent *objectEvent, struct Spri
 {
     if (gObjectEvents[gPlayerAvatar.objectEventId].movementActionId == MOVEMENT_ACTION_NONE || gPlayerAvatar.tileTransitionState == T_TILE_CENTER)
         return FALSE;
+
+    if (objectEvent->movementType == MOVEMENT_TYPE_COPY_PLAYER_MIRROR
+     && (GetPlayerMovementDirection() == DIR_WEST || GetPlayerMovementDirection() == DIR_EAST))
+        return gCopyPlayerMovementFuncs[PlayerGetCopyableMovement()](objectEvent, sprite, GetOppositeDirection(GetPlayerMovementDirection()), NULL);
 
     return gCopyPlayerMovementFuncs[PlayerGetCopyableMovement()](objectEvent, sprite, GetPlayerMovementDirection(), NULL);
 }

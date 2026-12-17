@@ -8613,6 +8613,28 @@
       "border_filepath": "data/layouts/QuietCove_SeaCave/border.bin",
       "blockdata_filepath": "data/layouts/QuietCove_SeaCave/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ONE_ISLAND_GYM",
+      "name": "OneIsland_Gym_Layout",
+      "width": 29,
+      "height": 34,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SwitchboardGym",
+      "border_filepath": "data/layouts/OneIsland_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/OneIsland_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TWO_ISLAND_GYM",
+      "name": "TwoIsland_Gym_Layout",
+      "width": 11,
+      "height": 31,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MirrorHall",
+      "border_filepath": "data/layouts/TwoIsland_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/TwoIsland_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

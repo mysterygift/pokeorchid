@@ -438,6 +438,7 @@ extern const u8 Debug_EventScript_ChoiTiksiNextStep[];
 extern const u8 Debug_EventScript_SeviiNextBadge[];
 extern const u8 Debug_EventScript_SeviiAllBadges[];
 extern const u8 Debug_EventScript_SeviiBook[];
+extern const u8 Debug_EventScript_SeviiOpenGyms[];
 extern const u8 Debug_EventScript_RanchReset[];
 extern const u8 Debug_EventScript_RanchOpen[];
 extern const u8 Debug_EventScript_RanchFill[];
@@ -887,6 +888,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Sevii[] =
     { COMPOUND_STRING("Badges: one more"),         DebugAction_ExecuteScript, Debug_EventScript_SeviiNextBadge },
     { COMPOUND_STRING("Badges: all, or none"),     DebugAction_ExecuteScript, Debug_EventScript_SeviiAllBadges },
     { COMPOUND_STRING("The League's book"),        DebugAction_ExecuteScript, Debug_EventScript_SeviiBook },
+    { COMPOUND_STRING("Gyms: every Leader home"), DebugAction_ExecuteScript, Debug_EventScript_SeviiOpenGyms },
     { NULL }
 };
 

@@ -1478,3 +1478,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/InkaCity_Gym_Hall3/scripts.inc"
 
 	.include "data/maps/InkaCity_Gym_Hall4/scripts.inc"
+	.include "data/maps/OneIsland_Gym/scripts.inc"
+	.include "data/maps/TwoIsland_Gym/scripts.inc"

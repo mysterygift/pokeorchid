@@ -542,6 +542,12 @@ const u16 gObjectEventPal_NpcOldSailor[] = INCGFX_U16("graphics/object_events/pa
 // Carmine's sprite is from a base by misusin (CREDITS.md)
 const u32 gObjectEventPic_Carmine[] = INCGFX_U32("graphics/object_events/pics/people/carmine.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Carmine[] = INCGFX_U16("graphics/object_events/palettes/carmine.pal", ".gbapal");
+const u32 gObjectEventPic_Lostelle[] = INCGFX_U32("graphics/object_events/pics/people/lostelle.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Lostelle[] = INCGFX_U16("graphics/object_events/palettes/lostelle.pal", ".gbapal");
+const u32 gObjectEventPic_Janine[] = INCGFX_U32("graphics/object_events/pics/people/janine.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Janine[] = INCGFX_U16("graphics/object_events/palettes/janine.pal", ".gbapal");
+const u32 gObjectEventPic_GrandTableCounter[] = INCGFX_U32("graphics/object_events/pics/misc/grand_table_counter.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_GrandTableCounter[] = INCGFX_U16("graphics/object_events/palettes/grand_table_counter.pal", ".gbapal");
 const u32 gObjectEventPic_PurpleMochi[] = INCGFX_U32("graphics/object_events/pics/misc/purple_mochi.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PurpleMochi[] = INCGFX_U16("graphics/object_events/palettes/purple_mochi.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");

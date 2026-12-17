@@ -94,6 +94,13 @@
       "elevation": 3,
       "dest_map": "MAP_ONE_ISLAND_HARBOR",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_ONE_ISLAND_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

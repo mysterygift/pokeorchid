@@ -2504,3 +2504,27 @@ const struct Tileset gTileset_PowerPlantTurbines =
     .metatileAttributes = gMetatileAttributes_PowerPlantTurbines,
     .callback = InitTilesetAnim_PowerPlantTurbines,
 };
+
+// Sevii: Celio's Gym (dev_scripts/sevii/switchboard.py)
+const struct Tileset gTileset_SwitchboardGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SwitchboardGym,
+    .palettes = gTilesetPalettes_SwitchboardGym,
+    .metatiles = gMetatiles_SwitchboardGym,
+    .metatileAttributes = gMetatileAttributes_SwitchboardGym,
+    .callback = NULL,
+};
+
+// Sevii: Lostelle's Gym (dev_scripts/sevii/mirror_hall.py)
+const struct Tileset gTileset_MirrorHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MirrorHall,
+    .palettes = gTilesetPalettes_MirrorHall,
+    .metatiles = gMetatiles_MirrorHall,
+    .metatileAttributes = gMetatileAttributes_MirrorHall,
+    .callback = NULL,
+};

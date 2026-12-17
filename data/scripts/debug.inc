@@ -1431,6 +1431,29 @@ Debug_EventScript_SeviiSayBadge:
 	release
 	end
 
+@ Every island's story as far as its Leader coming home: each phase adds its own line
+Debug_EventScript_SeviiOpenGyms::
+	call_if_unset FLAG_SEVII_LEAGUE_SIGNED, Debug_EventScript_SeviiSign
+	setflag FLAG_SEVII_HIDE_CELIO_CENTER
+	call_if_lt VAR_SEVII_ONE, SEVII_ONE_GYM_OPEN, Debug_EventScript_SeviiOpenOne
+	call_if_lt VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN, Debug_EventScript_SeviiOpenTwo
+	msgbox Debug_Text_SeviiOpenGyms, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+Debug_EventScript_SeviiOpenOne:
+	setvar VAR_SEVII_ONE, SEVII_ONE_GYM_OPEN
+	return
+
+Debug_EventScript_SeviiOpenTwo:
+	setvar VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN
+	return
+
+Debug_Text_SeviiOpenGyms:
+	.string "Every Leader the story has so far\n"
+	.string "is back in their Gym.$"
+
 Debug_EventScript_SeviiAllBadges::
 	goto_if_set FLAG_SEVII_BADGE08_GET, Debug_EventScript_SeviiNoBadges
 	call Debug_EventScript_SeviiSign
