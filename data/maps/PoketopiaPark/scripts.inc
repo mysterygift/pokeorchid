@@ -194,56 +194,68 @@ PoketopiaPark_EventScript_Nurse::
 	return
 
 
-PoketopiaPark_EventScript_Pikachu::
+PoketopiaPark_EventScript_WheelOperator::
 # 132 "data/maps/PoketopiaPark/scripts.pory"
-	lock
-# 133 "data/maps/PoketopiaPark/scripts.pory"
-	faceplayer
-# 134 "data/maps/PoketopiaPark/scripts.pory"
-	waitse
-# 135 "data/maps/PoketopiaPark/scripts.pory"
-	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+	msgbox PoketopiaPark_EventScript_WheelOperator_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_WheelBoy::
 # 136 "data/maps/PoketopiaPark/scripts.pory"
+	msgbox PoketopiaPark_EventScript_WheelBoy_Text_0, MSGBOX_NPC
+	return
+
+
+PoketopiaPark_EventScript_Pikachu::
+# 140 "data/maps/PoketopiaPark/scripts.pory"
+	lock
+# 141 "data/maps/PoketopiaPark/scripts.pory"
+	faceplayer
+# 142 "data/maps/PoketopiaPark/scripts.pory"
+	waitse
+# 143 "data/maps/PoketopiaPark/scripts.pory"
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+# 144 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Pikachu_Text_0
-# 137 "data/maps/PoketopiaPark/scripts.pory"
+# 145 "data/maps/PoketopiaPark/scripts.pory"
 	waitmoncry
-# 138 "data/maps/PoketopiaPark/scripts.pory"
+# 146 "data/maps/PoketopiaPark/scripts.pory"
 	release
 	end
 
 
 PoketopiaPark_EventScript_Ludicolo::
-# 143 "data/maps/PoketopiaPark/scripts.pory"
+# 151 "data/maps/PoketopiaPark/scripts.pory"
 	lock
-# 144 "data/maps/PoketopiaPark/scripts.pory"
+# 152 "data/maps/PoketopiaPark/scripts.pory"
 	faceplayer
-# 145 "data/maps/PoketopiaPark/scripts.pory"
+# 153 "data/maps/PoketopiaPark/scripts.pory"
 	waitse
-# 146 "data/maps/PoketopiaPark/scripts.pory"
+# 154 "data/maps/PoketopiaPark/scripts.pory"
 	playmoncry SPECIES_LUDICOLO, CRY_MODE_NORMAL
-# 147 "data/maps/PoketopiaPark/scripts.pory"
+# 155 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Ludicolo_Text_0
-# 148 "data/maps/PoketopiaPark/scripts.pory"
+# 156 "data/maps/PoketopiaPark/scripts.pory"
 	waitmoncry
-# 149 "data/maps/PoketopiaPark/scripts.pory"
+# 157 "data/maps/PoketopiaPark/scripts.pory"
 	release
 	end
 
 
 PoketopiaPark_EventScript_Jigglypuff::
-# 154 "data/maps/PoketopiaPark/scripts.pory"
+# 162 "data/maps/PoketopiaPark/scripts.pory"
 	lock
-# 155 "data/maps/PoketopiaPark/scripts.pory"
+# 163 "data/maps/PoketopiaPark/scripts.pory"
 	faceplayer
-# 156 "data/maps/PoketopiaPark/scripts.pory"
+# 164 "data/maps/PoketopiaPark/scripts.pory"
 	waitse
-# 157 "data/maps/PoketopiaPark/scripts.pory"
+# 165 "data/maps/PoketopiaPark/scripts.pory"
 	playmoncry SPECIES_JIGGLYPUFF, CRY_MODE_NORMAL
-# 158 "data/maps/PoketopiaPark/scripts.pory"
+# 166 "data/maps/PoketopiaPark/scripts.pory"
 	msgbox PoketopiaPark_EventScript_Jigglypuff_Text_0
-# 159 "data/maps/PoketopiaPark/scripts.pory"
+# 167 "data/maps/PoketopiaPark/scripts.pory"
 	waitmoncry
-# 160 "data/maps/PoketopiaPark/scripts.pory"
+# 168 "data/maps/PoketopiaPark/scripts.pory"
 	release
 	end
 
@@ -417,14 +429,26 @@ PoketopiaPark_EventScript_Nurse_Text_0:
 	.string "aid post. They say the Dungeon keeps\l"
 	.string "them busiest.$"
 
-PoketopiaPark_EventScript_Pikachu_Text_0:
+PoketopiaPark_EventScript_WheelOperator_Text_0:
+# 132 "data/maps/PoketopiaPark/scripts.pory"
+	.string "This is our Ferris wheel. From the top\n"
+	.string "you can see all the way to Corral City.\p"
+	.string "Every cabin's full just now, so give\n"
+	.string "them a wave as they go past!$"
+
+PoketopiaPark_EventScript_WheelBoy_Text_0:
 # 136 "data/maps/PoketopiaPark/scripts.pory"
+	.string "My sister's in the red cabin. No, not\n"
+	.string "that one. The other red one.$"
+
+PoketopiaPark_EventScript_Pikachu_Text_0:
+# 144 "data/maps/PoketopiaPark/scripts.pory"
 	.string "Pikachu: Pika pika!$"
 
 PoketopiaPark_EventScript_Ludicolo_Text_0:
-# 147 "data/maps/PoketopiaPark/scripts.pory"
+# 155 "data/maps/PoketopiaPark/scripts.pory"
 	.string "Ludicolo: Colo, colo!$"
 
 PoketopiaPark_EventScript_Jigglypuff_Text_0:
-# 158 "data/maps/PoketopiaPark/scripts.pory"
+# 166 "data/maps/PoketopiaPark/scripts.pory"
 	.string "Jigglypuff: Jiggly…$"

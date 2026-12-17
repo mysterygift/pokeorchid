@@ -128,6 +128,14 @@ script PoketopiaPark_EventScript_Nurse {
     msgbox(format("The Pokémon Centre here is the first aid post. They say the Dungeon keeps them busiest."), MSGBOX_NPC)
 }
 
+script PoketopiaPark_EventScript_WheelOperator {
+    msgbox(format("This is our Ferris wheel. From the top you can see all the way to Corral City.\pEvery cabin's full just now, so give them a wave as they go past!"), MSGBOX_NPC)
+}
+
+script PoketopiaPark_EventScript_WheelBoy {
+    msgbox(format("My sister's in the red cabin. No, not that one. The other red one."), MSGBOX_NPC)
+}
+
 script PoketopiaPark_EventScript_Pikachu {
     lock
     faceplayer
