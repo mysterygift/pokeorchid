@@ -5,26 +5,196 @@ script TanobyDelta_EventScript_Sign1 {
     msgbox(format("Tanoby Delta\nA river delta with a mysterious ruin at its centre."), MSGBOX_SIGN)
 }
 
-script TanobyDelta_EventScript_Sign2 {
-    msgbox(format("An ancient stone chamber. Strange carvings cover the sealed doorway.\pIt's said the delta's ruins were built by people who came from across the sea."), MSGBOX_SIGN)
-}
-
-script TanobyDelta_EventScript_Sign3 {
-    msgbox(format("An ancient stone chamber. Strange carvings cover the sealed doorway.\pIt's said the delta's ruins were built by people who came from across the sea."), MSGBOX_SIGN)
-}
-
-script TanobyDelta_EventScript_Sign4 {
-    msgbox(format("An ancient stone chamber. Strange carvings cover the sealed doorway.\pIt's said the delta's ruins were built by people who came from across the sea."), MSGBOX_SIGN)
-}
-
-script TanobyDelta_EventScript_Sign5 {
-    msgbox(format("An ancient stone chamber. Strange carvings cover the sealed doorway.\pIt's said the delta's ruins were built by people who came from across the sea."), MSGBOX_SIGN)
-}
-
-script TanobyDelta_EventScript_Sign6 {
-    msgbox(format("An ancient stone chamber. Strange carvings cover the sealed doorway.\pIt's said the delta's ruins were built by people who came from across the sea."), MSGBOX_SIGN)
-}
-
 script TanobyDelta_EventScript_Npc1 {
-    msgbox(format("Nobody knows who built the ruin out there, Outsider. Some say people came from across the sea, long before Tiksi had towns."), MSGBOX_NPC)
+    msgbox(format("Nobody knows who built the ruins out there, Outsider. Some say people came from across the sea, long before Tiksi had towns.\pThe doors only ever had words for locks. It kept the fools out, and I suppose it kept us out too."), MSGBOX_NPC)
+}
+
+// Oriel keeps the Unown report. The letters are counted from the party and the PC each time (src/tanoby_delta.c).
+script TanobyDelta_EventScript_Oriel {
+    lock
+    faceplayer
+    special(Tanoby_CountLetters)
+    copyvar(VAR_TEMP_1, VAR_RESULT)
+    if (flag(FLAG_UNOWN_REPORT_28)) {
+        msgbox(format("Oriel: Twenty-eight knots. I've hung it over the bed.\pMy mother would have liked you, Outsider, and she didn't like anybody."))
+        release
+        end
+    }
+    if (!flag(FLAG_UNOWN_REPORT_10)) {
+        msgbox(format("Oriel: The ones in the ruins, Outsider. Unown. No two kinds have the same shape.\pMy mother tied a knot in this string for each one she'd seen. She got to twenty-one. I've got her string, and I've got bad knees.\pCatch them for me and I'll tie the rest. They live behind the doors, and the doors want a word. Look at who's standing in front of them."))
+    }
+    if (var(VAR_TEMP_1) == 0) {
+        release
+        end
+    }
+    buffernumberstring(STR_VAR_1, VAR_TEMP_1)
+    msgbox(format("Oriel: Let me look. That's {STR_VAR_1} of the shapes, out of twenty-eight."))
+    if (var(VAR_TEMP_1) >= 10 && !flag(FLAG_UNOWN_REPORT_10)) {
+        msgbox(format("Oriel: Ten knots! That's a proper start. Here."))
+        giveitem(ITEM_PP_UP, 3)
+        if (var(VAR_RESULT) == FALSE) {
+            goto(TanobyDelta_EventScript_OrielNoRoom)
+        }
+        setflag(FLAG_UNOWN_REPORT_10)
+    }
+    if (var(VAR_TEMP_1) >= 20 && !flag(FLAG_UNOWN_REPORT_20)) {
+        msgbox(format("Oriel: Twenty. One more and you've caught up with my mother. She left this for whoever did."))
+        giveitem(ITEM_GOLD_BOTTLE_CAP)
+        if (var(VAR_RESULT) == FALSE) {
+            goto(TanobyDelta_EventScript_OrielNoRoom)
+        }
+        setflag(FLAG_UNOWN_REPORT_20)
+    }
+    if (var(VAR_TEMP_1) >= 28) {
+        msgbox(format("Oriel: …That's all of them.\pThat's all of them! Give me a moment, Outsider. It's the wind.\pThis was in the sand by the middle island, the year I was born. Nobody's ever had a use for it. You will."))
+        giveitem(ITEM_ABILITY_PATCH)
+        if (var(VAR_RESULT) == FALSE) {
+            goto(TanobyDelta_EventScript_OrielNoRoom)
+        }
+        setflag(FLAG_UNOWN_REPORT_28)
+        release
+        end
+    }
+    msgbox(format("Oriel: There are more in there. The ones with the odd shapes keep to the middle island, and it won't open until the other four have been answered."))
+    release
+}
+
+script TanobyDelta_EventScript_OrielNoRoom {
+    msgbox(format("Oriel: Your bag's full. I'll hold on to it. I'm not going anywhere."))
+    release
+}
+
+script TanobyDelta_EventScript_UnownA {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter A."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownC {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter C."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownD {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter D."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownE {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter E."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownG {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter G."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownH {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter H."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownI {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter I."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownM {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter M."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownN {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter N."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownO {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter O."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownP {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter P."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownR {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter R."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownS {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter S."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownT {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter T."))
+    waitmoncry
+    release
+}
+
+script TanobyDelta_EventScript_UnownV {
+    lock
+    faceplayer
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    msgbox(format("It's shaped like the letter V."))
+    waitmoncry
+    release
 }

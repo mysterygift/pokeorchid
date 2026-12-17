@@ -78,15 +78,20 @@ that appear in one table and not the other.
 | GavaniPath | Gavani Path (Regileki) | 60-63 | land | Electromagnetic cave: Magneton, Galvantula, Eelektrik in the charged rock. No Regileki (static). | Klang, Toxtricity | Sableye, Toxtricity-Low-Key |
 | TanglynTown | Tanglyn shore | surf 62 | surf, fish | Mural town shore: Relicanth from the old stories. | Pelipper, Mantine, Tentacool, Tentacruel | Lanturn, Jellicent, Chinchou |
 | MtDrake_2F | Mt. Drake caves | 65-68 | land | Middle galleries: Steelix, Zweilous, Fraxure. | Torkoal, Golem | Sableye, Dusclops |
-| Route408 | Tanglyn - Route 409 coast | 64-67 / surf 62 | land, surf, fish | North coast turning cold: Abomasnow, Delibird, dawn flocks of Pinguin. | Staraptor, Cramorant, Altaria, Frosmoth, Pelipper, Tentacool | Noctowl, Sneasel, Froslass, Weavile, Lanturn, Chinchou |
-| Route403 | Mt. Drake west - Regolis desert | 63-66 | land | Desert to the Regirock shrine: Krookodile, Flygon, ancient Golurk and Claydol; mummies at night. | Maractus, Torkoal, Garchomp | Cacturne, Cofagrigus, Runerigus |
+| Route408 | Tanglyn - Route 409 coast | 64-67 / surf 62 | land, surf, fish | Dry north coast: Gastrodon and Drapion in the scrub, dawn flocks of Pinguin from the frozen side. | Staraptor, Cramorant, Altaria, Pelipper, Tentacool, Tentacruel | Noctowl, Sandaconda, Honchkrow, Lanturn, Chinchou |
+| Route403 | Mt. Drake west - Regolis desert | 63-66 | land | Desert to the Regirock shrine: Krookodile, Flygon, ancient Golurk and Claydol; mummies at night. | Maractus, Garchomp | Cacturne, Runerigus |
 | FerrumShrine | Ferrum Shrine (Registeel) | 62-65 | land | Iron-cored shrine: Steel types only. No Registeel (static). | Probopass, Excadrill | Sableye, Doublade |
 | MtDrake_3F | Mt. Drake upper caves | 66-69 | land | Upper caves under the peak: Noivern roosts, rare Salamence and Garchomp. | Fraxure, Salamence, Garchomp | Sableye, Dusclops, Drakloak |
 | RegolisShrine | Regolis Shrine (Regirock) | 64-67 | land | Desert shrine of stone: Golurk, Claydol, monolith Stonjourner. No Regirock (static). | Gigalith, Golem, Sudowoodo | Sableye, Cofagrigus, Runerigus |
-| Route409 | Frozen route | 65-68 / surf 63 | land, surf, fish | Strangely frozen route (Regice's chill): Pinguin flocks crow at dawn, Glalie, Avalugg, rare Arctibax. Night is harsher. | Cetitan, Mamoswine, Tentacruel, Wishiwashi | Froslass, Weavile, Lanturn, Chinchou, Jellicent |
+| Route409 | Frozen route | 65-68 / surf 63 | land, surf, fish | Strangely frozen route (Regice's chill): Pinguin flocks crow at dawn, Glalie, Avalugg, rare Arctibax. Night is harsher. | Delibird, Cetitan, Mamoswine, Tentacruel, Wishiwashi | Glalie, Weavile, Lanturn, Chinchou, Jellicent |
 | FrigoCave_Exterior | Frigo Cave cove | 65-68 / surf 63 | land, surf, fish | Icy north-shore cove outside Regice's cave: Cryogonal and Walrein. | Vanillish, Cetitan, Pelipper, Tentacruel | Froslass, Weavile, Lanturn, Chinchou |
-| FrigoCave | Frigo Cave (Regice) | 65-68 | land | Deep ice cave: Glalie, Vanilluxe, Cryogonal, Arctibax. No Regice (static). | Beartic, Walrein, Abomasnow | Froslass, Weavile, Sableye |
+| FrigoCave | Frigo Cave (Regice) | 65-68 | land | Deep ice cave: Glalie, Vanilluxe, Cryogonal, Arctibax. No Regice (static). | Beartic, Piloswine, Walrein, Abomasnow | Froslass, Froslass, Weavile, Sableye |
 | MtDrakeSummit | Mt. Drake summit (Regidrago) | 67-70 | land | Summit chamber carved by an ancient maw: dragons of every region. No Regidrago (static). | Flygon, Altaria, Garchomp | Drakloak, Noivern, Hydreigon |
+| MtDrake_B1F | The vents under Mt. Drake | 68-70 | land | Red floor deep under the mountain, open after Matt: Torkoal, Magcargo, Turtonator, Salazzle. No Heatran (static). | Golem, Ceruledge | Sableye, Armarouge |
+| LakeRasa | Lake Rasa (Mesprit) | 62-65 / surf 62 | land, surf, fish | Green lake west of Ube, all flowers: Roserade, Vespiquen, Gardevoir. No Mesprit (static). | Staraptor, Combee, Beautifly, Vespiquen, Swanna | Noctowl, Dustox, Illumise, Quagsire |
+| LakeIngat | Lake Ingat (Uxie) | 64-67 / surf 64 | land, surf, fish | Long lake under Route 406's cliffs, where nothing is forgotten: Xatu, Noctowl, Slowking. No Uxie (static). | Staraptor, Togetic, Medicham, Swanna | Noctowl, Clefairy, Dusclops, Lanturn |
+| LakeTekad | Lake Tekad (Azelf) | 65-68 / surf 65 | land, surf, fish | Round lake in a ring of rock on Route 408's point: Luxray, Lucario, Infernape of the willful sort. No Azelf (static). | Staraptor, Wyrdeer, Swanna | Noctowl, Weavile, Quagsire, Lanturn |
+| TiksiTunnels | The old tunnels | 65-68 | land | One long dig under the region, open after Matt: Onix, Steelix, Excadrill, and things that had been extinct. | Sandslash, Steelix | Sableye, Dusclops |
 
 ## Specs waiting for terrain
 
@@ -104,6 +109,17 @@ Left empty on purpose (towns get water/fishing only). Add a spec if they should 
 - KantuFalls (MAP_TYPE_ROUTE): no land_mons table; terrain {'MB_TALL_GRASS': 75, 'MB_OCEAN_WATER': 1064, 'rocks': 0}
 - TelokTown_PalmLabs_Flashback (MAP_TYPE_CITY): no water_mons table; terrain {'MB_DEEP_WATER': 338, 'rocks': 0}
 - PinestampAllotments (MAP_TYPE_TOWN): no land_mons table; terrain {'MB_LONG_GRASS': 114, 'MB_TALL_GRASS': 116, 'rocks': 0}
+- Route403 (MAP_TYPE_ROUTE): no water_mons table; terrain {'MB_TALL_GRASS': 101, 'MB_SEAWEED': 352, 'rocks': 0}
+- MtDrake_1F (MAP_TYPE_UNDERGROUND): no water_mons table; terrain {'MB_CAVE': 933, 'MB_OCEAN_WATER': 241, 'rocks': 0}
+- MtDrake_2F (MAP_TYPE_UNDERGROUND): no water_mons table; terrain {'MB_CAVE': 765, 'MB_OCEAN_WATER': 177, 'rocks': 0}
+- MtDrake_NorthFace (MAP_TYPE_ROUTE): no land_mons table; terrain {'MB_TALL_GRASS': 37, 'rocks': 0}
+- MtDrake_Peak (MAP_TYPE_ROUTE): no land_mons table; terrain {'MB_TALL_GRASS': 57, 'rocks': 0}
+- MtDrake_WestFace (MAP_TYPE_ROUTE): no land_mons table; terrain {'MB_TALL_GRASS': 46, 'rocks': 0}
+- MtDrake_B1F (MAP_TYPE_UNDERGROUND): no water_mons table; terrain {'MB_CAVE': 98, 'MB_OCEAN_WATER': 140, 'rocks': 0}
+- LakeRasa_Cave (MAP_TYPE_UNDERGROUND): no land_mons table; terrain {'MB_CAVE': 210, 'rocks': 0}
+- LakeIngat_Cave (MAP_TYPE_UNDERGROUND): no land_mons table; terrain {'MB_CAVE': 210, 'rocks': 0}
+- LakeTekad_Cave (MAP_TYPE_UNDERGROUND): no land_mons table; terrain {'MB_CAVE': 210, 'rocks': 0}
+- TiksiTunnels (MAP_TYPE_UNDERGROUND): no water_mons/rock_smash_mons table; terrain {'MB_CAVE': 5993, 'MB_OCEAN_WATER': 77, 'rocks': 12}
 - PinestampTerraces (MAP_TYPE_TOWN): no land_mons/water_mons table; terrain {'MB_TALL_GRASS': 167, 'MB_LONG_GRASS': 70, 'MB_POND_WATER': 28, 'rocks': 0}
 
 ## Slot rates

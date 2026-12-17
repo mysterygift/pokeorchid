@@ -382,6 +382,20 @@ gStdScripts_End::
 	.include "data/maps/MtDrake_4F/scripts.inc"
 	.include "data/maps/TiksiTemple_Stair/scripts.inc"
 	.include "data/maps/TiksiTemple_Hall/scripts.inc"
+	.include "data/maps/TanobyDelta_TimeChamber/scripts.inc"
+	.include "data/maps/TanobyDelta_SpaceChamber/scripts.inc"
+	.include "data/maps/TanobyDelta_VoidChamber/scripts.inc"
+	.include "data/maps/TanobyDelta_HeartChamber/scripts.inc"
+	.include "data/maps/TanobyDelta_MiddleChamber/scripts.inc"
+	.include "data/maps/TanobyDelta_OriginChamber/scripts.inc"
+	.include "data/maps/MtDrake_B1F/scripts.inc"
+	.include "data/maps/LakeRasa/scripts.inc"
+	.include "data/maps/LakeRasa_Cave/scripts.inc"
+	.include "data/maps/LakeIngat/scripts.inc"
+	.include "data/maps/LakeIngat_Cave/scripts.inc"
+	.include "data/maps/LakeTekad/scripts.inc"
+	.include "data/maps/LakeTekad_Cave/scripts.inc"
+	.include "data/maps/TiksiTunnels/scripts.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes

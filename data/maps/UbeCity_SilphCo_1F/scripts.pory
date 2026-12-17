@@ -3,11 +3,42 @@ mapscripts UbeCity_SilphCo_1F_MapScripts {}
 // Silph Co. sells what nobody else in Tiksi does.
 script UbeCity_SilphCo_1F_EventScript_Sales {
     lock
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        message(format("Silph Co., Tiksi Sales Office, under new management! Everything on the list now exists, Outsider. Head office sent us the good catalogue."))
+        waitmessage
+        pokemart(UbeCity_SilphCo_1F_MartAfter)
+        msgbox(format("Thank you! Did you see? I had to ring the till twice today."))
+        release
+        end
+    }
     message(format("Silph Co., Tiksi Sales Office! You're our first customer since… well, welcome, Outsider! Please look. Please buy something."))
     waitmessage
     pokemart(UbeCity_SilphCo_1F_Mart)
     msgbox(format("Thank you! Tell everyone. Tell anyone."))
     release
+}
+
+mart UbeCity_SilphCo_1F_MartAfter {
+    ITEM_QUICK_BALL
+    ITEM_DUSK_BALL
+    ITEM_TIMER_BALL
+    ITEM_REPEAT_BALL
+    ITEM_METAL_COAT
+    ITEM_PROTECTOR
+    ITEM_ELECTIRIZER
+    ITEM_MAGMARIZER
+    ITEM_DUBIOUS_DISC
+    ITEM_REAPER_CLOTH
+    ITEM_UPGRADE
+    ITEM_LINKING_CORD
+    ITEM_LUXURY_BALL
+    ITEM_EVIOLITE
+    ITEM_SAFETY_GOGGLES
+    ITEM_HEAVY_DUTY_BOOTS
+    ITEM_EJECT_BUTTON
+    ITEM_ASSAULT_VEST
+    ITEM_FOCUS_SASH
+    ITEM_ABILITY_CAPSULE
 }
 
 mart UbeCity_SilphCo_1F_Mart {
@@ -24,7 +55,14 @@ mart UbeCity_SilphCo_1F_Mart {
 }
 
 script UbeCity_SilphCo_1F_EventScript_Samples {
-    msgbox(format("These are only samples, so please don't open them. We had thirty once, Outsider. The sand gets into the hinges."), MSGBOX_NPC)
+    lock
+    faceplayer
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        goto(UbeCity_SilphCo_1F_EventScript_Fossils)
+    } else {
+        msgbox(format("These are only samples, so please don't open them. We had thirty once, Outsider. The sand gets into the hinges."))
+    }
+    release
 }
 
 script UbeCity_SilphCo_1F_EventScript_Worker {
@@ -54,4 +92,98 @@ text UbeCity_SilphCo_1F_Text_FlorianDefeat {
 
 text UbeCity_SilphCo_1F_Text_FlorianPost {
     format("I collect things that nobody else in Tiksi has. The manager upstairs sends me a list. Lately it's been a very odd list.")
+}
+
+// Wakes up the fossils that come out of the old tunnels, at Lv 60. The first one in the Bag, in this order.
+script UbeCity_SilphCo_1F_EventScript_Fossils {
+    setvar(VAR_0x8008, ITEM_NONE)
+    checkitem(ITEM_SAIL_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_SAIL_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_AMAURA)
+    }
+    checkitem(ITEM_JAW_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_JAW_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_TYRUNT)
+    }
+    checkitem(ITEM_PLUME_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_PLUME_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_ARCHEN)
+    }
+    checkitem(ITEM_COVER_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_COVER_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_TIRTOUGA)
+    }
+    checkitem(ITEM_ARMOR_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_ARMOR_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_SHIELDON)
+    }
+    checkitem(ITEM_SKULL_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_SKULL_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_CRANIDOS)
+    }
+    checkitem(ITEM_CLAW_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_CLAW_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_ANORITH)
+    }
+    checkitem(ITEM_ROOT_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_ROOT_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_LILEEP)
+    }
+    checkitem(ITEM_OLD_AMBER)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_OLD_AMBER)
+        setvar(VAR_0x8009, SPECIES_AERODACTYL)
+    }
+    checkitem(ITEM_DOME_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_DOME_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_KABUTO)
+    }
+    checkitem(ITEM_HELIX_FOSSIL)
+    if (var(VAR_RESULT) == TRUE) {
+        setvar(VAR_0x8008, ITEM_HELIX_FOSSIL)
+        setvar(VAR_0x8009, SPECIES_OMANYTE)
+    }
+    if (var(VAR_0x8008) == ITEM_NONE) {
+        msgbox(format("The old manager had a machine in the back room, under a sheet, Outsider. It wakes up fossils! It had never once been plugged in.\pIf you dig one up, bring it to me. Please. I've read the handbook four times."))
+        release
+        end
+    }
+    bufferitemname(STR_VAR_1, VAR_0x8008)
+    bufferspeciesname(STR_VAR_2, VAR_0x8009)
+    msgbox(format("Is that… may I? That's a real {STR_VAR_1}, Outsider! There's a {STR_VAR_2} asleep in there. Shall I wake it up?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No, you're right. It's been a hundred million years. What's one more day?"))
+        release
+        end
+    }
+    closemessage
+    playse(SE_M_CHARGE)
+    fadescreen(FADE_TO_WHITE)
+    waitse
+    fadescreen(FADE_FROM_WHITE)
+    givemon(VAR_0x8009, 60)
+    if (var(VAR_RESULT) == MON_CANT_GIVE) {
+        msgbox(format("It's ready, but you've nowhere to put it, Outsider. Make some room first. I'll hold the switch."))
+        release
+        end
+    }
+    removeitem(VAR_0x8008)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received {STR_VAR_2}!"))
+    waitmessage
+    waitfanfare
+    if (var(VAR_RESULT) == MON_GIVEN_TO_PC) {
+        msgbox(format("Your party's full, so it's gone to your PC."))
+    }
+    msgbox(format("It blinked at me! Did you see? It BLINKED!"))
+    release
 }

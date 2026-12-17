@@ -3,7 +3,7 @@
 Tiksi is the post-game region to the west of Tosa. The owner wants much more depth in its routes and dungeons, and a heavy Sinnoh influence. This is
 the audit of what's there and the plan for the rest.
 
-Status: **phases 1 to 9 are built, tested in the emulator and on `dev`** (16 and 17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
+Status: **all ten phases are built, tested in the emulator and on `dev`** (16 and 17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. The owner hasn't played it yet. Tycoon Choi's part two has a plan of its own, `tycoon_choi_part_two.md`. The owner's choices are under "Choices for the owner", and smaller
 questions are at the end.
 
 The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the game:
@@ -13,6 +13,8 @@ The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the
 | `region_today.png` | Every map as it is now, with the broken joins marked |
 | `region_plan.png` | Where the new pieces would go |
 | `mt_drake_top.png`, `tiksi_temple.png` | The top of Mt. Drake as built in phase 9, and both passes of the Tiksi Temple |
+| `tanoby_chambers.png`, `drake_vents.png` | The chambers under Tanoby and the vents under Mt. Drake, both passes of each. Built in phase 10 |
+| `lakes.png`, `tunnels.png` | The three lakes and the old tunnels, as built in phase 10 |
 | `route_402_looks.png` | Route 402 in three looks. **A was picked** |
 | `route402.png`, `south_face.png` | The two maps phase 2 built, drawn from the installed tilesets |
 | `route407_plan.png` | Route 407, labelled, with a graph of the road's height. **Picked as drawn** and built |
@@ -667,11 +669,50 @@ the game's own rules (one-way edges, ledges, handholds, water) and lists what ca
 8. If Regidrago flees, or the player runs, the wall stays shut and it can be faced again.
 9. "Toggle Battle Park" uses the story's own flag, so Torrent counts as finished at the Juran casino too.
 
+### What phase 10 did
+
+17 December 2026. Everything there is to come back for once Matt is beaten. None of it's needed for the story.
+
+**Tanoby Delta and Route 410**
+
+- **Four chambers,** each asking for a word in Unown at the door. The answers are TIME, SPACE, VOID and HEART, and each is spelled out by the wild Unown inside. With all four answered, the middle chamber asks for a fifth, ORIGIN, and the way down opens.
+- **Who's there:** Dialga (Lv. 75, once Holon is finished), Palkia (75, once the Sevii Arc is), Giratina (78, with every silver symbol from the Battle Park) and Arceus (80, with every gold symbol and the other three in the party). Until then each
+  is a stone, and reading it says what it's waiting for.
+- **Oriel** counts the Unown letters the player has caught, and gives something at 10, 20 and 28.
+- **Route 410** has a new Trainer, two items and two hidden ones.
+
+**The vents** are under Mt. Drake's first floor, down a ladder that appears once Matt is beaten. Eight pairs of steam vents throw the player across the lava. Heatran (72), three Trainers (70 to 73), three items and a hidden one.
+
+**The three lakes:** Rasa through a gap in the trees west of Ube City, Ingat through a cave on Route 406, Tekad through one on Route 408. They can be visited at any time. Mesprit, Uxie and Azelf (70) wake in the caves on their islands after Matt.
+
+**The old tunnels** (104 x 70) join Route 401, Route 404, Route 406 and Route 407. The four mouths are plain cliff until Matt is beaten. Four Trainers, five items, three hidden ones, and twelve places to dig each day, with the odd fossil.
+
+**Elsewhere, after Matt**
+
+| Place | What's new |
+|---|---|
+| **Drake Base Camp** | One Guardian a day, Monday to Friday (Ines, Bram, Tomas, Signe, Alric), takes a rematch at higher levels. A chalk board says who |
+| **Furong Village** | Somebody on the quay sells what came in on the tide, from four stocks that go by the day. New lines in both houses |
+| **Ube City** | Silph Co. sells rarer things, and its scientist wakes fossils at Lv. 60 |
+| **Tanglyn Town** | The sixth mural is clean, and shows the three lakes |
+
+The maps are drawn by `chamber.py`, `hidden.py`, `vents.py`, `lakes.py` and `tunnels.py`. Two tilesets are new: `gTileset_TanobyChamber` and `gTileset_DrakeVents`. The lakes and tunnels use tiles that were already there.
+
+**Assumptions to check:**
+
+1. **Palkia waits for `FLAG_SEVII_ARC_FINISHED`, and nothing sets it yet.** The Sevii Arc has to. Until then Palkia and Arceus can't be woken.
+2. The five words, who sleeps in which chamber, and that Giratina and Arceus go by the Battle Park's symbols.
+3. The lakes are green, not dry. Somebody at each one has been made to feel sorry, remember or finally do something, and that's the only hint of who sleeps there.
+4. Nobody guards the lakes, and the three don't roam.
+5. The tunnels were dug by soldiers in an old war, so that people could cross Tiksi unseen. Nothing in them mentions smugglers or Choi.
+6. The Guardians' rematches give the usual prize money and no items.
+7. The levels: 68 to 73 for new Trainers (Idunn, on Route 410, is 61 and 62), and 70 to 80 for what can be caught.
+
 ## Smaller questions
 
 1. **Do worn, carved stones count as man-made inside the shrines?** The plan has none inside, only natural rock, and keeps carvings for outdoors, the Tiksi Temple and Tanoby.
 2. **Is the Merlion Pokémon still part of Matt's last scene?** `TODO.md` has it captured there. If so, it's needed by phase 9.
-3. **Heatran in the vents?** It isn't anywhere in the game yet.
+3. **Heatran in the vents?** It went in with phase 10.
 4. **Who is Matt's lieutenant?** Shelly and Archie have both been beaten in Tosa, and Shelly has her own ending at the casino.
 5. **The names:** Rimba Wood, Lakes Rasa, Ingat and Tekad, the Snowbound Lodge and the Tiksi Temple are drafts, apart from the last, which is in `TODO.md`.
 6. **Four more Diamond and Pearl songs** are in the owner's `dppt conv` folder. If they're meant for Tiksi, which places are they for?

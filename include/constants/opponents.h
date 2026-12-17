@@ -699,30 +699,30 @@
 #define TRAINER_REED                        675  // FREE
 #define TRAINER_TISHA                       676  // FREE
 #define TRAINER_TORI_AND_TIA                677  // FREE
-#define TRAINER_KIM_AND_IRIS                678  // FREE
-#define TRAINER_TYRA_AND_IVY                679  // FREE
-#define TRAINER_MEL_AND_PAUL                680  // FREE
+#define TRAINER_GUARDIAN_DRAKE_AGAIN        678
+#define TRAINER_GUARDIAN_FRIGO_AGAIN        679
+#define TRAINER_GUARDIAN_REGOLIS_AGAIN      680
 #define TRAINER_JOHN_AND_JAY_1              681
 #define TRAINER_JOHN_AND_JAY_2              682
 #define TRAINER_JOHN_AND_JAY_3              683
 #define TRAINER_JOHN_AND_JAY_4              684
 #define TRAINER_JOHN_AND_JAY_5              685
-#define TRAINER_RELI_AND_IAN                686  // FREE
+#define TRAINER_GUARDIAN_FERRUM_AGAIN       686
 #define TRAINER_LILA_AND_ROY_1              687
 #define TRAINER_LILA_AND_ROY_2              688
 #define TRAINER_LILA_AND_ROY_3              689
 #define TRAINER_LILA_AND_ROY_4              690
 #define TRAINER_LILA_AND_ROY_5              691
-#define TRAINER_LISA_AND_RAY                692  // FREE
-#define TRAINER_CHRIS                       693  // FREE
-#define TRAINER_DAWSON                      694  // FREE
+#define TRAINER_GUARDIAN_GAVANI_AGAIN       692
+#define TRAINER_ODDNY                       693
+#define TRAINER_YRSA                        694
 #define TRAINER_MEENA                       695
-#define TRAINER_DARIAN                      696  // FREE
-#define TRAINER_HAILEY                      697  // FREE
-#define TRAINER_CHANDLER                    698  // FREE
-#define TRAINER_KALEB                       699  // FREE
-#define TRAINER_JOSEPH                      700  // FREE
-#define TRAINER_ALYSSA                      701  // FREE
+#define TRAINER_HALVAR                      696
+#define TRAINER_GORM                        697
+#define TRAINER_SIGRUN                      698
+#define TRAINER_HROAR                       699
+#define TRAINER_EMBLA                       700
+#define TRAINER_IDUNN                       701
 #define TRAINER_MATT_TEMPLE                 702
 #define TRAINER_BRINE                       703
 #define TRAINER_TORRENT_DRAKE_10            704

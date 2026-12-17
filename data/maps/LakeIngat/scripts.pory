@@ -1,0 +1,12 @@
+mapscripts LakeIngat_MapScripts {}
+
+script LakeIngat_EventScript_Visitor {
+    lock
+    faceplayer
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("Margit! That was the dog's name! Sixty years, Outsider, and it came back to me this morning, with the sun.\pDon't look whatever's in that cave in the eyes. It keeps them shut. That's out of kindness, I think."))
+    } else {
+        msgbox(format("Ah… Who are you? I came here to remember something, Outsider. My grandfather used to bring me. He said the lake keeps what we drop in it.\pSome nights there's a light under the island. It never comes out."))
+    }
+    release
+}

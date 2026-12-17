@@ -1,0 +1,56 @@
+// The word is in src/tanoby_delta.c. The Unown spell it, the line over the door says how to read them, and the right answer opens the door for good.
+mapscripts TanobyDelta_SpaceChamber_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_TANOBY_SPACE)) {
+            call(TanobyDelta_SpaceChamber_EventScript_SetDoor)
+        }
+    }
+}
+
+script TanobyDelta_SpaceChamber_EventScript_SetDoor {
+    setmetatile(9, 12, 0x3A3, TRUE)
+    setmetatile(9, 13, 0x3A6, FALSE)
+    return
+}
+
+script TanobyDelta_SpaceChamber_EventScript_Door {
+    lockall
+    if (flag(FLAG_TANOBY_SPACE)) {
+        msgbox(format("The eye on the door is open."))
+        releaseall
+        end
+    }
+    msgbox(format("Five Unown, and no two of them at the same height. There's a line cut over the door.\p“READ US AS THE RAIN FALLS. WE ARE EVERY PLACE AT ONCE.”"))
+    msgbox(format("Say a word to the door?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        closemessage
+        releaseall
+        end
+    }
+    closemessage
+    special(EnterCode)
+    waitstate
+    special(Tanoby_CheckWord)
+    if (var(VAR_RESULT) == FALSE) {
+        playse(SE_FAILURE)
+        msgbox(format("Nothing. The Unown turned to look at you, all at once, and turned away again."))
+        releaseall
+        end
+    }
+    playmoncry(SPECIES_UNOWN, CRY_MODE_NORMAL)
+    waitmoncry
+    fadescreen(FADE_TO_WHITE)
+    removeobject(LOCALID_TANOBY_SPACE_1)
+    removeobject(LOCALID_TANOBY_SPACE_2)
+    removeobject(LOCALID_TANOBY_SPACE_3)
+    removeobject(LOCALID_TANOBY_SPACE_4)
+    removeobject(LOCALID_TANOBY_SPACE_5)
+    setflag(FLAG_TANOBY_SPACE)
+    call(TanobyDelta_SpaceChamber_EventScript_SetDoor)
+    special(DrawWholeMapView)
+    fadescreen(FADE_FROM_WHITE)
+    playse(SE_DOOR)
+    delay(30)
+    msgbox(format("The Unown are gone, and the stone went with them. The way in is open."))
+    releaseall
+}
