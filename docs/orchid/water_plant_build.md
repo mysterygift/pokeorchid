@@ -1,6 +1,6 @@
 # The water plant: what's built
 
-The plan is `docs/orchid/water_plant.md`, which is still on the branch `claude/kantu-water-plant-95ca46`. This file says what is in the game.
+The plan is `docs/orchid/water_plant.md`. This file says what is in the game.
 
 ## W1: the stage counter and the water limits (17 December 2026)
 
@@ -33,7 +33,6 @@ It goes up by one at most on each visit to a town. Houses, Gyms, stations and ga
 - **W6 and W7** each put their flag in one of the two marked lines at the top of `src/water_plant.c`. Nothing else is needed for stages 6 and 7.
 - **Until then the story waits at stage 5,** so the water limits go on for ever, through the League and after it. Stages 6 and 7 can only be seen with the debug switch.
 - **Scripts** read `var(VAR_WATER_PLANT_STATE)`. The new stage is already set when a town's `MAP_SCRIPT_ON_TRANSITION` runs.
-- **The tower's flag** is being renamed from Archie to Matt on the plan's branch. `src/water_plant.c` accepts either name. The old one can go once that's merged.
 - **Frea's Gym, Waterfall and the Industrial Park** are as they were.
 
 ### Old saves

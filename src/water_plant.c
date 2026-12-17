@@ -12,13 +12,6 @@
 // The story after the Desalination Plant: docs/orchid/water_plant.md, and water_plant_build.md for what's built.
 // The towns' lines are in their own scripts, and go by VAR_WATER_PLANT_STATE
 
-// Matt in Changu's control tower. The flag is being renamed: drop whichever name is gone
-#ifdef FLAG_CHANGU_TOWER_MATT_DEFEATED
-#define FLAG_WATER_PLANT_TOWER  FLAG_CHANGU_TOWER_MATT_DEFEATED
-#else
-#define FLAG_WATER_PLANT_TOWER  FLAG_CHANGU_TOWER_ARCHIE_DEFEATED
-#endif
-
 // Phases W6 and W7 put their flags here. Until then nothing sets them, and the story waits at WATER_PLANT_WARM_RIVER
 #define FLAG_WATER_PLANT_COURTNEY  0 // W6: FLAG_KANTU_COURTNEY_DEFEATED
 #define FLAG_WATER_PLANT_MATT      0 // W7: FLAG_MATT_SHIP_DEFEATED
@@ -27,7 +20,7 @@
 static const u16 sMilestones[] =
 {
     FLAG_BADGE06_GET,
-    FLAG_WATER_PLANT_TOWER,
+    FLAG_CHANGU_TOWER_MATT_DEFEATED,
     FLAG_BADGE07_GET,
 };
 
