@@ -18,6 +18,8 @@ mapscripts JuranCasino_Stores_MapScripts {
 }
 
 script(local) JuranCasino_Stores_EventScript_OpenDoors {
+    setmetatile(21, 0, METATILE_JuranCasinoBack_StoresDoor_TopLeft, TRUE)
+    setmetatile(22, 0, METATILE_JuranCasinoBack_StoresDoor_TopRight, TRUE)
     setmetatile(21, 1, METATILE_JuranCasinoBack_StoresDoor_Left, FALSE)
     setmetatile(22, 1, METATILE_JuranCasinoBack_StoresDoor_Right, FALSE)
     return
@@ -77,13 +79,13 @@ script(local) JuranCasino_Stores_EventScript_Cage {
     closemessage
     playse(SE_UNLOCK)
     delay(30)
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     return
 }
 
 script(local) JuranCasino_Stores_EventScript_Freed {
     delay(20)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     return
 }
 

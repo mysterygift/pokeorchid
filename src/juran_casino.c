@@ -283,7 +283,7 @@ void JuranCasino_SetState(void)
 }
 
 // The casino's doors in the city, wherever they are: the front one opens once it's an honest place, and the side one with the key card.
-// Both are shut in the map. Anywhere else a warp to the casino lands is left alone
+// Both are shut in the map, and have a block each that opens as the player walks in. Anywhere else a warp to the casino lands is left alone
 void JuranCasino_SetCityDoors(void)
 {
     const struct MapEvents *events = gMapHeader.events;
@@ -295,10 +295,12 @@ void JuranCasino_SetCityDoors(void)
 
         if (warp->mapGroup != MAP_GROUP(MAP_JURAN_CASINO) || warp->mapNum != MAP_NUM(MAP_JURAN_CASINO))
             continue;
+        if (casino < (warp->warpId == 0 ? JURAN_CASINO_REOPENED : JURAN_CASINO_OPENED))
+            continue;
         x = warp->x + MAP_OFFSET;
         y = warp->y + MAP_OFFSET;
         if (MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)))
-            MapGridSetMetatileImpassabilityAt(x, y, casino < (warp->warpId == 0 ? JURAN_CASINO_REOPENED : JURAN_CASINO_OPENED));
+            MapGridSetMetatileIdAt(x, y, (warp->warpId == 0 ? METATILE_JuranCity_Door_CasinoFront : METATILE_JuranCity_Door_CasinoSide) | MAPGRID_IMPASSABLE);
     }
 }
 

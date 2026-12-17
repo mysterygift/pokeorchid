@@ -37,11 +37,11 @@ script Villa_EventScript_Sheets {
     msgbox(format("There's furniture under the dust sheets. Take them all off?"), MSGBOX_YESNO)
     closemessage
     if (var(VAR_RESULT) == YES) {
-        fadescreen(FADE_TO_BLACK)
+        fadescreenswapbuffers(FADE_TO_BLACK)
         playse(SE_M_VITAL_THROW2)
         callnative(Villa_TakeOffSheets)
         delay(40)
-        fadescreen(FADE_FROM_BLACK)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
         if (var(VAR_0x8005) > 0) {
             playfanfare(MUS_OBTAIN_ITEM)
             message(format("What was underneath is as good as new! You put it in the furniture catalogue."))
@@ -93,11 +93,11 @@ script Villa_EventScript_Bed {
     msgbox(format("A wide bed, with the sea outside the window. Have a lie-down?"), MSGBOX_YESNO)
     closemessage
     if (var(VAR_RESULT) == YES) {
-        fadescreen(FADE_TO_BLACK)
+        fadescreenswapbuffers(FADE_TO_BLACK)
         special(HealPlayerParty)
         playfanfare(MUS_HEAL)
         waitfanfare
-        fadescreen(FADE_FROM_BLACK)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
         msgbox(format("You and your Pokémon feel well rested."))
     }
     releaseall

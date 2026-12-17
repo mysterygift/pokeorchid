@@ -426,12 +426,12 @@ script PakLast_EventScript_Pak {
     setvar(VAR_TEMP_1, 1)
     msgbox(format("Don't thank me. It's on loan, until I'm back with a better offer. And I will be back.\pKeep the park open. And somebody there wants a lift, I believe. Let them have it."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(VAR_LAST_TALKED)
     playse(SE_DOOR)
     waitse
     delay(40)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     release
     end
 }

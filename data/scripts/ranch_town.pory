@@ -302,7 +302,7 @@ script(local) RanchTown_EventScript_TakeMon {
         }
     }
     special(GetDaycareCostAndPrepareString)
-    msgbox("{STR_VAR_1}'s breakfasts come to\n¥{STR_VAR_2}. Is that all right?", MSGBOX_YESNO) // not format(), which takes the name to be wide
+    msgbox("{STR_VAR_1}'s breakfasts come to\n¥{STR_VAR_2}. Is that all right?", MSGBOX_NO_FIRST) // not format(), which takes the name to be wide
     if (var(VAR_RESULT) == NO) {
         msgbox(format("They're fine where they are! See you soon."))
         return
@@ -338,6 +338,7 @@ script RanchTown_EventScript_CargoAgent {
 // Across the desk, which is too deep to talk over otherwise
 script RanchTown_EventScript_CargoDesk {
     lockall
+    setvar(VAR_LAST_TALKED, LOCALID_CHANGU_CARGO_AGENT) // for who's at the counter on the shop's screen
     call(RanchTown_EventScript_Cargo)
     releaseall
     end
@@ -356,8 +357,7 @@ script(local) RanchTown_EventScript_Cargo {
             if (var(VAR_RESULT) == 0) {
                 msgbox(format("Pinestamp's grower? There are people overseas who'd pay a quarter more than your market does.\pI've room for forty crates from one market day to the next. Anything that isn't hay. Come back when there's something in your store!"))
             } else {
-                message(format("Pinestamp's grower! We pay a quarter over the market, and there's still room for {STR_VAR_1}. What have you got?"))
-                waitmessage
+                msgbox(format("Pinestamp's grower! We pay a quarter over the market, and there's still room for {STR_VAR_1}. What have you got?"))
                 call(PinestampAllotments_EventScript_SellGoods)
                 msgbox(format("It'll be on the other side of the sea by breakfast."))
             }

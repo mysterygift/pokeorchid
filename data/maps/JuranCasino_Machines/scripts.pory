@@ -21,6 +21,8 @@ mapscripts JuranCasino_Machines_MapScripts {
 }
 
 script(local) JuranCasino_Machines_EventScript_OpenDoors {
+    setmetatile(13, 0, METATILE_JuranCasino_MachinesDoor_TopLeft, TRUE)
+    setmetatile(14, 0, METATILE_JuranCasino_MachinesDoor_TopRight, TRUE)
     setmetatile(13, 1, METATILE_JuranCasino_MachinesDoor_Left, FALSE)
     setmetatile(14, 1, METATILE_JuranCasino_MachinesDoor_Right, FALSE)
     return

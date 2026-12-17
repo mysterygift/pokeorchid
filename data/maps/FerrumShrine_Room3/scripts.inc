@@ -77,7 +77,7 @@ FerrumShrine_Room3_EventScript_PairBeaten::
 # 43 "data/maps/FerrumShrine_Room3/scripts.pory"
 	closemessage
 # 44 "data/maps/FerrumShrine_Room3/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 45 "data/maps/FerrumShrine_Room3/scripts.pory"
 	setflag FLAG_HIDE_FERRUM_SHRINE_PAIR
 # 46 "data/maps/FerrumShrine_Room3/scripts.pory"
@@ -87,7 +87,7 @@ FerrumShrine_Room3_EventScript_PairBeaten::
 # 48 "data/maps/FerrumShrine_Room3/scripts.pory"
 	special HealPlayerParty
 # 49 "data/maps/FerrumShrine_Room3/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 50 "data/maps/FerrumShrine_Room3/scripts.pory"
 	call FerrumShrine_Room3_EventScript_LendSneasler
 # 51 "data/maps/FerrumShrine_Room3/scripts.pory"

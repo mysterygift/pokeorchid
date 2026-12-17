@@ -87,6 +87,10 @@ static const u8 sDoorAnimTiles_SootopolisPeakedRoof[] = INCGFX_U8("graphics/door
 static const u16 sDoorNullPalette18[16] = {};
 static const u8 sDoorAnimTiles_Sootopolis[] = INCGFX_U8("graphics/door_anims/sootopolis.png", ".4bpp");
 static const u16 sDoorNullPalette19[16] = {};
+static const u8 sDoorAnimTiles_PokeCenterLit[] = INCGFX_U8("graphics/door_anims/poke_center_lit.png", ".4bpp"); // dev_scripts/juran_casino/open_doors.py
+static const u8 sDoorAnimTiles_PokeMartLit[] = INCGFX_U8("graphics/door_anims/poke_mart_lit.png", ".4bpp");
+static const u8 sDoorAnimTiles_JuranCasinoFront[] = INCGFX_U8("graphics/door_anims/juran_casino_front.png", ".4bpp");
+static const u8 sDoorAnimTiles_JuranCasinoSide[] = INCGFX_U8("graphics/door_anims/juran_casino_side.png", ".4bpp");
 static const u8 sDoorAnimTiles_LeagueSummit[] = INCGFX_U8("graphics/door_anims/league_summit.png", ".4bpp");
 static const u8 sDoorAnimTiles_VictoryVillage[] = INCGFX_U8("graphics/door_anims/victory_village.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokemonLeague[] = INCGFX_U8("graphics/door_anims/pokemon_league.png", ".4bpp");
@@ -278,6 +282,7 @@ static const u8 sDoorAnimPalettes_FallarborLightRoof[] = {7, 7, 7, 7, 7, 7, 7, 7
 static const u8 sDoorAnimPalettes_Lilycove[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_Oldale[] = {10, 10, 9, 9, 9, 9, 9, 9};
 static const u8 sDoorAnimPalettes_Mossdeep[] = {9, 9, 1, 1, 1, 1, 1, 1};
+static const u8 sDoorAnimPalettes_JuranCasino[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_LeagueSummit[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_PokemonLeague[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_Pacifidlog[] = {9, 9, 9, 9, 9, 9, 9, 9};
@@ -854,6 +859,57 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_BattleArena,
         .palettes = sDoorAnimPalettes_BattleArena
+    },
+    // The player's cottage, and the ranch's house
+    {
+        .metatileNum = METATILE_PinestampAllotments_Door_Cottage,
+        .tileset = &gTileset_PinestampAllotments,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Verdanturf,
+        .palettes = sDoorAnimPalettes_PinestampLogHouse
+    },
+    {
+        .metatileNum = METATILE_Pinestamp_Door_LogHouse,
+        .tileset = &gTileset_PinestampRanch,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Verdanturf,
+        .palettes = sDoorAnimPalettes_PinestampLogHouse
+    },
+    // Both only once they're open: JuranCasino_SetCityDoors
+    {
+        .metatileNum = METATILE_JuranCity_Door_CasinoFront,
+        .tileset = &gTileset_JuranCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_JuranCasinoFront,
+        .palettes = sDoorAnimPalettes_JuranCasino
+    },
+    {
+        .metatileNum = METATILE_JuranCity_Door_CasinoSide,
+        .tileset = &gTileset_JuranCity,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_JuranCasinoSide,
+        .palettes = sDoorAnimPalettes_JuranCasino
+    },
+    // Ube City has Rustboro's houses
+    {
+        .metatileNum = METATILE_Rustboro_Door_Tan,
+        .tileset = &gTileset_UbeCity_Tiksi,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_RustboroTan,
+        .palettes = sDoorAnimPalettes_RustboroTan
+    },
+    {
+        .metatileNum = METATILE_Rustboro_Door_Gray,
+        .tileset = &gTileset_UbeCity_Tiksi,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_RustboroGray,
+        .palettes = sDoorAnimPalettes_RustboroGray
     },
     // Tosa Port uses a copy of Slateport (gTileset_TosaPort) with the same metatile IDs
     {
@@ -1451,6 +1507,49 @@ static const struct DoorAnimFrame *GetLastDoorFrame(const struct DoorAnimFrame *
     return frame - 1;
 }
 
+#if !IS_FRLG
+// Most towns have General's doors again in their own tileset, in a palette whose glass lights up at night (dev_scripts/orchid_dns). The
+// blocks' numbers differ from town to town, so these are known by their first tile and its palette instead. The top halves aren't lit
+#define LIT_DOOR(tile, palette) ((tile) | ((palette) << 12))
+
+static const u8 sDoorAnimPalettes_PokeCenterLit11[] = {1, 1, 1, 1, 11, 11, 11, 11};
+static const u8 sDoorAnimPalettes_PokeCenterLit12[] = {1, 1, 1, 1, 12, 12, 12, 12};
+static const u8 sDoorAnimPalettes_PokeMartLit11[] = {0, 0, 0, 0, 11, 11, 11, 11};
+static const u8 sDoorAnimPalettes_PokeMartLit12[] = {0, 0, 0, 0, 12, 12, 12, 12};
+static const u8 sDoorAnimPalettes_GymLit11[] = {5, 5, 5, 5, 11, 11, 11, 11};
+static const u8 sDoorAnimPalettes_GeneralLit11[] = {1, 1, 1, 1, 11, 11, 11, 1};
+static const u8 sDoorAnimPalettes_GeneralLit12[] = {1, 1, 1, 1, 12, 12, 12, 1};
+
+static const struct DoorGraphics sLitDoorGraphicsTable[] =
+{
+    {LIT_DOOR(0x1A7, 1), NULL, DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_PokeCenter, sDoorAnimPalettes_PokeCenter}, // Furong Village's isn't lit
+    {LIT_DOOR(0x1A7, 11), NULL, DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_PokeCenterLit, sDoorAnimPalettes_PokeCenterLit11},
+    {LIT_DOOR(0x1A7, 12), NULL, DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_PokeCenterLit, sDoorAnimPalettes_PokeCenterLit12},
+    {LIT_DOOR(0x0DE, 11), NULL, DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_PokeMartLit, sDoorAnimPalettes_PokeMartLit11},
+    {LIT_DOOR(0x0DE, 12), NULL, DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_PokeMartLit, sDoorAnimPalettes_PokeMartLit12},
+    {LIT_DOOR(0x0DA, 11), NULL, DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_Gym, sDoorAnimPalettes_GymLit11},
+    {LIT_DOOR(0x0D6, 11), NULL, DOOR_SOUND_NORMAL, DOOR_SIZE_1x2, sDoorAnimTiles_General, sDoorAnimPalettes_GeneralLit11},
+    {LIT_DOOR(0x0D6, 12), NULL, DOOR_SOUND_NORMAL, DOOR_SIZE_1x2, sDoorAnimTiles_General, sDoorAnimPalettes_GeneralLit12},
+};
+
+static const struct DoorGraphics *GetLitDoorGraphics(const struct Tileset *secondary, u16 metatileNum)
+{
+    u32 i, primaryCount = GetNumMetatilesInPrimary(gMapHeader.mapLayout);
+    const u16 *tiles;
+
+    if (metatileNum < primaryCount)
+        return NULL;
+    tiles = secondary->metatiles + (metatileNum - primaryCount) * NUM_TILES_PER_METATILE;
+    for (i = 0; i < ARRAY_COUNT(sLitDoorGraphicsTable); i++)
+    {
+        // The Gyms' doors are in the top layer, on grass
+        if (tiles[0] == sLitDoorGraphicsTable[i].metatileNum || tiles[4] == sLitDoorGraphicsTable[i].metatileNum)
+            return &sLitDoorGraphicsTable[i];
+    }
+    return NULL;
+}
+#endif
+
 static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx, u16 metatileNum)
 {
     const struct Tileset *primary = gMapHeader.mapLayout->primaryTileset;
@@ -1475,6 +1574,10 @@ static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx
             return gfx;
         gfx++;
     }
+#if !IS_FRLG
+    if (primary == &gTileset_General)
+        return GetLitDoorGraphics(gMapHeader.mapLayout->secondaryTileset, metatileNum);
+#endif
     return NULL;
 }
 

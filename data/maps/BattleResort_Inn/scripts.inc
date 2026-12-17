@@ -15,7 +15,7 @@ BattleResort_Inn_EventScript_Keeper::
 # 13 "data/maps/BattleResort_Inn/scripts.pory"
 	closemessage
 # 14 "data/maps/BattleResort_Inn/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 15 "data/maps/BattleResort_Inn/scripts.pory"
 	playfanfare MUS_HEAL
 # 16 "data/maps/BattleResort_Inn/scripts.pory"
@@ -23,7 +23,7 @@ BattleResort_Inn_EventScript_Keeper::
 # 17 "data/maps/BattleResort_Inn/scripts.pory"
 	special HealPlayerParty
 # 18 "data/maps/BattleResort_Inn/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 19 "data/maps/BattleResort_Inn/scripts.pory"
 	msgbox BattleResort_Inn_EventScript_Keeper_Text_2
 # 20 "data/maps/BattleResort_Inn/scripts.pory"

@@ -32,7 +32,7 @@ ChanguAirport_Tower_EventScript_Archie::
 # 22 "data/maps/ChanguAirport_Tower/scripts.pory"
 	closemessage
 # 23 "data/maps/ChanguAirport_Tower/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 24 "data/maps/ChanguAirport_Tower/scripts.pory"
 	removeobject LOCALID_CHANGU_TOWER_ARCHIE
 # 25 "data/maps/ChanguAirport_Tower/scripts.pory"
@@ -48,7 +48,7 @@ ChanguAirport_Tower_EventScript_Archie::
 # 31 "data/maps/ChanguAirport_Tower/scripts.pory"
 	delay 30
 # 32 "data/maps/ChanguAirport_Tower/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 33 "data/maps/ChanguAirport_Tower/scripts.pory"
 	release
 	end

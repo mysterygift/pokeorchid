@@ -77,7 +77,7 @@ SouthernIsland_Interior_EventScript_HideLatiosite::
 # 39 "data/maps/SouthernIsland_Interior/scripts.pory"
 SouthernIsland_Interior_EventScript_SetUpLatios::
 # 40 "data/maps/SouthernIsland_Interior/scripts.pory"
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_LATIOS
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_SPECIES(LATIOS)
 # 41 "data/maps/SouthernIsland_Interior/scripts.pory"
 	setvar VAR_TEMP_4, SPECIES_LATIOS
 # 42 "data/maps/SouthernIsland_Interior/scripts.pory"
@@ -87,7 +87,7 @@ SouthernIsland_Interior_EventScript_SetUpLatios::
 # 44 "data/maps/SouthernIsland_Interior/scripts.pory"
 SouthernIsland_Interior_EventScript_SetUpLatias::
 # 45 "data/maps/SouthernIsland_Interior/scripts.pory"
-	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_LATIAS
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_SPECIES(LATIAS)
 # 46 "data/maps/SouthernIsland_Interior/scripts.pory"
 	setvar VAR_TEMP_4, SPECIES_LATIAS
 # 47 "data/maps/SouthernIsland_Interior/scripts.pory"

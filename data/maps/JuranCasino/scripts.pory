@@ -110,8 +110,7 @@ script JuranCasino_EventScript_KitchenBuyer {
         release
         end
     }
-    message(format("Pinestamp's grower! The kitchen's waiting. Anything you can eat, a quarter over the market. What have you brought?"))
-    waitmessage
+    msgbox(format("Pinestamp's grower! The kitchen's waiting. Anything you can eat, a quarter over the market. What have you brought?"))
     call(PinestampAllotments_EventScript_SellGoods)
     msgbox(format("It'll be on somebody's plate tonight."))
     release

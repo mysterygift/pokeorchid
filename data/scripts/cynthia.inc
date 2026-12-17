@@ -19,11 +19,11 @@ Common_EventScript_CynthiaHolonLake::
 # 26 "data/scripts/cynthia.pory"
 	setflag FLAG_CYNTHIA_BEATEN_AT_LAKE
 # 27 "data/scripts/cynthia.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 28 "data/scripts/cynthia.pory"
 	removeobject VAR_LAST_TALKED
 # 29 "data/scripts/cynthia.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 30 "data/scripts/cynthia.pory"
 	fadedefaultbgm
 # 31 "data/scripts/cynthia.pory"

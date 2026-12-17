@@ -6,11 +6,11 @@ script SnowboundLodge_EventScript_Keeper {
     faceplayer
     msgbox(format("In, in, and shut the door! There. You're blue, Outsider. So are your Pokémon.\pSit by the stove. We don't charge for it. Out here it wouldn't be right."))
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playfanfare(MUS_HEAL)
     waitfanfare
     special(HealPlayerParty)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("That's better. You've some colour in you.\pThe cave's at the far end. Up the steps, along the top and down again. Signe's on the door, and Signe doesn't move for anybody."))
     release
 }

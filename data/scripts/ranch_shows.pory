@@ -27,7 +27,7 @@ script RanchShow_EventScript_Judge {
     } else {
         msgbox(format("Welcome back to the Pinestamp Show! Word's got round about you, you know. They've all been practising."))
     }
-    msgbox(format("Have you got somebody to enter? It's free, and there's a prize for everybody."), MSGBOX_YESNO)
+    msgbox(format("Have you got somebody to enter? It's free, and there's a prize for everybody."), MSGBOX_NO_FIRST) // there's only one entry in two weeks
     if (var(VAR_RESULT) == NO) {
         msgbox(format("We're here until eight, if you change your mind."))
         release

@@ -39,11 +39,11 @@ script PinestampTerraces_EventScript_Seng {
     } else {
         showmoneybox(17, 0)
         if (var(VAR_0x8006) == 1) {
-            msgbox(format("One terrace up, three to go. Rebuild the next one for ¥{STR_VAR_3}?"), MSGBOX_YESNO)
+            msgbox(format("One terrace up, three to go. Rebuild the next one for ¥{STR_VAR_3}?"), MSGBOX_NO_FIRST)
         } elif (var(VAR_0x8006) == 2) {
-            msgbox(format("Halfway up the hill! Rebuild the third one for ¥{STR_VAR_3}?"), MSGBOX_YESNO)
+            msgbox(format("Halfway up the hill! Rebuild the third one for ¥{STR_VAR_3}?"), MSGBOX_NO_FIRST)
         } else {
-            msgbox(format("Just the top one left, right under the spring. Rebuild it for ¥{STR_VAR_3}?"), MSGBOX_YESNO)
+            msgbox(format("Just the top one left, right under the spring. Rebuild it for ¥{STR_VAR_3}?"), MSGBOX_NO_FIRST)
         }
     }
     if (var(VAR_RESULT) == NO) {
@@ -70,7 +70,7 @@ script PinestampTerraces_EventScript_Seng {
     if (var(VAR_0x8006) != 0) {
         hidemoneybox
     }
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_M_VITAL_THROW2)
     callnative(Allotment_RedrawFarm)
     if (var(VAR_0x8006) == 0) { // the farmers have heard there's a terrace
@@ -81,7 +81,7 @@ script PinestampTerraces_EventScript_Seng {
     delay(40)
     playse(SE_M_WATERFALL)
     delay(40)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     callnative(Allotment_GetTerraces)
     switch (var(VAR_RESULT)) {
         case 1:

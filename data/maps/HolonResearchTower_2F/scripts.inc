@@ -20,11 +20,11 @@ HolonResearchTower_2F_EventScript_FabaDefeated::
 # 16 "data/maps/HolonResearchTower_2F/scripts.pory"
 	setflag FLAG_HOLON_POWER_SPOTS_HEALED
 # 17 "data/maps/HolonResearchTower_2F/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 18 "data/maps/HolonResearchTower_2F/scripts.pory"
 	removeobject LOCALID_HOLON_FABA
 # 19 "data/maps/HolonResearchTower_2F/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 20 "data/maps/HolonResearchTower_2F/scripts.pory"
 	release
 	end

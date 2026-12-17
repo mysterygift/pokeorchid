@@ -11,11 +11,11 @@ script BattleResort_Inn_EventScript_Keeper {
         end
     }
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playfanfare(MUS_HEAL)
     waitfanfare
     special(HealPlayerParty)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("There! You all look much better. Do tell your friends about us. Please."))
     release
 }

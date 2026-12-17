@@ -60,7 +60,7 @@ PinestampTerraces_EventScript_Seng::
 	compare VAR_0x8006, 2
 	goto_if_eq PinestampTerraces_EventScript_Seng_12
 # 46 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_5, MSGBOX_YESNO
+	msgbox PinestampTerraces_EventScript_Seng_Text_5, MSGBOX_NO_FIRST
 PinestampTerraces_EventScript_Seng_4:
 # 49 "data/maps/PinestampTerraces/scripts.pory"
 	compare VAR_RESULT, NO
@@ -83,7 +83,7 @@ PinestampTerraces_EventScript_Seng_22:
 	goto_if_ne PinestampTerraces_EventScript_Seng_26
 PinestampTerraces_EventScript_Seng_25:
 # 73 "data/maps/PinestampTerraces/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 74 "data/maps/PinestampTerraces/scripts.pory"
 	playse SE_M_VITAL_THROW2
 # 75 "data/maps/PinestampTerraces/scripts.pory"
@@ -99,7 +99,7 @@ PinestampTerraces_EventScript_Seng_28:
 # 83 "data/maps/PinestampTerraces/scripts.pory"
 	delay 40
 # 84 "data/maps/PinestampTerraces/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 85 "data/maps/PinestampTerraces/scripts.pory"
 	callnative Allotment_GetTerraces
 # 86 "data/maps/PinestampTerraces/scripts.pory"
@@ -146,12 +146,12 @@ PinestampTerraces_EventScript_Seng_19:
 
 PinestampTerraces_EventScript_Seng_11:
 # 42 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_3, MSGBOX_YESNO
+	msgbox PinestampTerraces_EventScript_Seng_Text_3, MSGBOX_NO_FIRST
 	goto PinestampTerraces_EventScript_Seng_4
 
 PinestampTerraces_EventScript_Seng_12:
 # 44 "data/maps/PinestampTerraces/scripts.pory"
-	msgbox PinestampTerraces_EventScript_Seng_Text_4, MSGBOX_YESNO
+	msgbox PinestampTerraces_EventScript_Seng_Text_4, MSGBOX_NO_FIRST
 	goto PinestampTerraces_EventScript_Seng_4
 
 PinestampTerraces_EventScript_Seng_17:

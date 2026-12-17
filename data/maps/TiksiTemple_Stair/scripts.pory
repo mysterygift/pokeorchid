@@ -18,10 +18,10 @@ script TiksiTemple_Stair_EventScript_Alric {
 
 script TiksiTemple_Stair_EventScript_Heal {
     closemessage
-    fadescreen(FADE_TO_BLACK)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     playfanfare(MUS_HEAL)
     waitfanfare
     special(HealPlayerParty)
-    fadescreen(FADE_FROM_BLACK)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("Alric looked after your Pokémon. They're all well again."))
 }

@@ -11,9 +11,22 @@ mapscripts JuranCasino_CountingRoom_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         callnative(JuranCasino_GetState)
         if (var(VAR_RESULT) >= JURAN_CASINO_SHELLY) {
-            setmetatile(8, 2, METATILE_JuranCasinoBack_VaultDoor, FALSE)
+            call(JuranCasino_CountingRoom_EventScript_OpenVault)
         }
     }
+}
+
+script(local) JuranCasino_CountingRoom_EventScript_OpenVault {
+    setmetatile(7, 0, METATILE_JuranCasinoBack_VaultDoor_TopLeft, TRUE)
+    setmetatile(8, 0, METATILE_JuranCasinoBack_VaultDoor_TopMid, TRUE)
+    setmetatile(9, 0, METATILE_JuranCasinoBack_VaultDoor_TopRight, TRUE)
+    setmetatile(7, 1, METATILE_JuranCasinoBack_VaultDoor_MidLeft, TRUE)
+    setmetatile(8, 1, METATILE_JuranCasinoBack_VaultDoor_MidMid, TRUE)
+    setmetatile(9, 1, METATILE_JuranCasinoBack_VaultDoor_MidRight, TRUE)
+    setmetatile(7, 2, METATILE_JuranCasinoBack_VaultDoor_BottomLeft, TRUE)
+    setmetatile(8, 2, METATILE_JuranCasinoBack_VaultDoor, FALSE)
+    setmetatile(9, 2, METATILE_JuranCasinoBack_VaultDoor_BottomRight, TRUE)
+    return
 }
 
 script JuranCasino_CountingRoom_EventScript_Pak {
@@ -76,7 +89,7 @@ script JuranCasino_CountingRoom_EventScript_Shelly {
     waitmovement(0)
     delay(20)
     playse(SE_UNLOCK)
-    setmetatile(8, 2, METATILE_JuranCasinoBack_VaultDoor, FALSE)
+    call(JuranCasino_CountingRoom_EventScript_OpenVault)
     special(DrawWholeMapView)
     delay(40)
     applymovement(LOCALID_JURAN_CASINO_SHELLY, Common_Movement_WalkInPlaceFasterDown)

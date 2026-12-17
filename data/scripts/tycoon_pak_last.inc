@@ -806,7 +806,7 @@ PakLast_EventScript_Pak::
 # 428 "data/scripts/tycoon_pak_last.pory"
 	closemessage
 # 429 "data/scripts/tycoon_pak_last.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 430 "data/scripts/tycoon_pak_last.pory"
 	removeobject VAR_LAST_TALKED
 # 431 "data/scripts/tycoon_pak_last.pory"
@@ -816,7 +816,7 @@ PakLast_EventScript_Pak::
 # 433 "data/scripts/tycoon_pak_last.pory"
 	delay 40
 # 434 "data/scripts/tycoon_pak_last.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 435 "data/scripts/tycoon_pak_last.pory"
 	release
 	end

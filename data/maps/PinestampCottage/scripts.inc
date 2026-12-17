@@ -68,7 +68,7 @@ PinestampCottage_EventScript_Bed_5:
 
 PinestampCottage_EventScript_Bed_8:
 # 39 "data/maps/PinestampCottage/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 40 "data/maps/PinestampCottage/scripts.pory"
 	special HealPlayerParty
 # 41 "data/maps/PinestampCottage/scripts.pory"
@@ -80,7 +80,7 @@ PinestampCottage_EventScript_Bed_8:
 # 44 "data/maps/PinestampCottage/scripts.pory"
 	copyvar VAR_0x8008, VAR_RESULT
 # 45 "data/maps/PinestampCottage/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 46 "data/maps/PinestampCottage/scripts.pory"
 	compare VAR_0x8008, TRUE
 	goto_if_eq PinestampCottage_EventScript_Bed_10
@@ -290,7 +290,7 @@ PinestampCottage_EventScript_CatalogueMenu_9:
 # 155 "data/maps/PinestampCottage/scripts.pory"
 	closemessage
 # 156 "data/maps/PinestampCottage/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 # 157 "data/maps/PinestampCottage/scripts.pory"
 	callnative Cottage_PackEverything
 # 158 "data/maps/PinestampCottage/scripts.pory"
@@ -298,7 +298,7 @@ PinestampCottage_EventScript_CatalogueMenu_9:
 # 159 "data/maps/PinestampCottage/scripts.pory"
 	delay 30
 # 160 "data/maps/PinestampCottage/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	goto PinestampCottage_EventScript_CatalogueMenu_8
 
 

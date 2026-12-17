@@ -46,6 +46,7 @@
 #include "constants/songs.h"
 
 #include "data/shop_orchid.h"
+#include "data/shop_farm.h"
 
 #define TAG_ITEM_ICON_BASE 9110 // immune to time blending
 #define TAG_ITEM_ICON_BONUS (TAG_ITEM_ICON_BASE + 2)
@@ -54,6 +55,7 @@
 #define TAG_OSHOP_CHEVRONS  2102
 #define TAG_OSHOP_COIN      2103
 #define TAG_OSHOP_TM_DISCS  2104 // tiles + palette
+#define TAG_OSHOP_ARROWS    2105 // tiles + palette
 
 #define MAX_ITEMS_SHOWN OSHOP_LIST_ROWS
 
@@ -89,6 +91,7 @@ enum {
     MART_TYPE_NORMAL,
     MART_TYPE_DECOR,
     MART_TYPE_DECOR2,
+    MART_TYPE_GOODS, // things that aren't items, bought or sold (struct ShopGoods)
 };
 
 struct MartInfo
@@ -96,6 +99,7 @@ struct MartInfo
     void (*callback)(void);
     const struct MenuAction *menuActions;
     const u16 *itemList;
+    const struct ShopGoods *goods; // MART_TYPE_GOODS
     u16 itemCount;
     u8 windowId;
     u8 martType;
@@ -121,6 +125,11 @@ struct ShopData
     u8 chevronSpriteIds[2];
     u8 discSpriteIds[OSHOP_LIST_ROWS];
     TaskFunc messageNextTask;
+    // MART_TYPE_GOODS
+    u16 goodsIds[SHOP_GOODS_MAX];
+    u16 behindPlate[SHOP_PLATE_H][SHOP_PLATE_W]; // the counter's front, without the plate on it
+    u8 plateWindowId;
+    u8 arrowSpriteIds[OSHOP_LIST_ROWS];
 };
 
 static EWRAM_DATA struct MartInfo sMartInfo = {0};
@@ -169,6 +178,16 @@ static void OrchidShop_DrawRows(u16 scroll, u16 selectedRow);
 static void OrchidShop_PrintMoney(void);
 static void OrchidShop_ShowQuantityTag(bool32 show);
 static void OrchidShop_ShowBonusBall(bool32 show);
+static void GoodsShop_FillList(void);
+static void GoodsShop_ReturnToList(u8 taskId);
+static void GoodsShop_Choose(u8 taskId);
+static void GoodsShop_Say(u8 taskId, u32 line, TaskFunc callback);
+static void GoodsShop_Trade(u8 taskId);
+static void GoodsShop_LoadLook(void);
+static void GoodsShop_ShowPlate(u32 id);
+static void GoodsShop_CreateArrows(void);
+static void GoodsShop_DrawArrow(u32 row, u32 id);
+static u32 GoodsShop_GetWholeLotVariant(void);
 
 static const struct YesNoFuncTable sShopPurchaseYesNoFuncs =
 {
@@ -378,6 +397,26 @@ static const struct SpriteSheet sOrchidShopSpriteSheets[] =
     {0}
 };
 
+// The farm's look (dev_scripts/pinestamp_allotments/export_stall_mart.py)
+static const u8 sFarm_Gfx[] = INCGFX_U8("graphics/shop/orchid/farm_tiles.png", ".4bpp");
+static const u16 sFarm_Pal[] = INCGFX_U16("graphics/shop/orchid/farm.pal", ".gbapal"); // the shop's, then the goods on the shelf
+static const u8 sFarmArrows_Gfx[] = INCGFX_U8("graphics/shop/orchid/farm_arrows.png", ".4bpp");
+static const u16 sFarmArrows_Pal[] = INCGFX_U16("graphics/shop/orchid/farm_arrows.png", ".gbapal");
+
+#define OSHOP_PAL_SHOP  2
+#define OSHOP_PAL_GOODS 4
+
+static const struct WindowTemplate sPlateWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = SHOP_PLATE_X,
+    .tilemapTop = SHOP_PLATE_Y,
+    .width = SHOP_PLATE_W,
+    .height = SHOP_PLATE_H,
+    .paletteNum = OSHOP_PAL_KIT,
+    .baseBlock = 0x027A, // after the YES/NO
+};
+
 static const struct SpritePalette sOrchidShopObjPalette = {gOrchidShopObj_Pal, TAG_OSHOP_OBJ_PAL};
 
 static const struct SpriteTemplate sSpriteTemplate_OrchidShopThumb =
@@ -419,6 +458,18 @@ static const struct SpriteTemplate sSpriteTemplate_OrchidShopDisc =
     .paletteTag = TAG_OSHOP_TM_DISCS,
     .oam = &sOamData_OrchidShopDisc,
     .anims = sAnims_OrchidShopDiscs,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+// Up, then down, like the chevrons
+static const struct SpriteTemplate sSpriteTemplate_ShopArrow =
+{
+    .tileTag = TAG_OSHOP_ARROWS,
+    .paletteTag = TAG_OSHOP_ARROWS,
+    .oam = &sOamData_OrchidShop16x8,
+    .anims = sAnims_OrchidShopChevrons,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
@@ -659,6 +710,17 @@ static void BuyMenuFreeMemory(void)
     FreeAllWindowBuffers();
 }
 
+static bool32 IsGoodsShop(void)
+{
+    return sMartInfo.martType == MART_TYPE_GOODS;
+}
+
+// The row that stands for everything on the list
+static bool32 IsWholeLot(u32 id)
+{
+    return IsGoodsShop() && sMartInfo.goods->wholeLot != 0 && id == sMartInfo.goods->wholeLot;
+}
+
 static bool32 OrchidShop_IsTM(u32 itemId)
 {
     return sMartInfo.martType == MART_TYPE_NORMAL && itemId != LIST_CANCEL && GetItemPocket(itemId) == POCKET_TM_HM;
@@ -675,6 +737,13 @@ static bool32 IsShopItemSoldOut(u32 itemId)
 // The text in an item row's price tag: the price, or SOLD OUT (as vanilla).
 static void OrchidShop_GetPriceString(u32 itemId, u8 *dst)
 {
+    if (IsGoodsShop())
+    {
+        ConvertIntToDecimalStringN(gStringVar1, sMartInfo.goods->getPrice(itemId, 1), STR_CONV_MODE_LEFT_ALIGN, 6);
+        StringExpandPlaceholders(dst, sMartInfo.goods->isFull != NULL && sMartInfo.goods->isFull(itemId) ? COMPOUND_STRING("FULL") : gText_PokedollarVar1);
+        return;
+    }
+
     if (sMartInfo.martType == MART_TYPE_NORMAL)
         ConvertIntToDecimalStringN(gStringVar1, SeviiShopPrice(itemId), STR_CONV_MODE_LEFT_ALIGN, 6);
     else
@@ -693,14 +762,21 @@ static void BuyMenuBuildListMenuTemplate(void)
     bool32 hasTM = FALSE;
     u8 price[16];
 
-    sListMenuItems = Alloc((sMartInfo.itemCount + 1) * sizeof(*sListMenuItems));
-    sItemNames = Alloc((sMartInfo.itemCount + 1) * sizeof(*sItemNames));
-    for (i = 0; i < sMartInfo.itemCount; i++)
-        BuyMenuSetListEntry(&sListMenuItems[i], sMartInfo.itemList[i], sItemNames[i]);
+    if (IsGoodsShop())
+    {
+        GoodsShop_FillList();
+    }
+    else
+    {
+        sListMenuItems = Alloc((sMartInfo.itemCount + 1) * sizeof(*sListMenuItems));
+        sItemNames = Alloc((sMartInfo.itemCount + 1) * sizeof(*sItemNames));
+        for (i = 0; i < sMartInfo.itemCount; i++)
+            BuyMenuSetListEntry(&sListMenuItems[i], sMartInfo.itemList[i], sItemNames[i]);
 
-    StringCopy(sItemNames[i], gText_Cancel2);
-    sListMenuItems[i].name = sItemNames[i];
-    sListMenuItems[i].id = LIST_CANCEL;
+        StringCopy(sItemNames[i], gText_Cancel2);
+        sListMenuItems[i].name = sItemNames[i];
+        sListMenuItems[i].id = LIST_CANCEL;
+    }
 
     gMultiuseListMenuTemplate = sShopBuyMenuListTemplate;
     gMultiuseListMenuTemplate.items = sListMenuItems;
@@ -709,6 +785,8 @@ static void BuyMenuBuildListMenuTemplate(void)
     // Price tags: one width for the whole list, widest price + 18 px (mock_mart.a_tag_w)
     for (i = 0; i < sMartInfo.itemCount; i++)
     {
+        if (IsWholeLot(sMartInfo.itemList[i])) // it has a wider one to itself (OrchidShop_DrawRows)
+            continue;
         OrchidShop_GetPriceString(sMartInfo.itemList[i], price);
         width = GetStringWidth(FONT_NARROW, price, 0) + OSHOP_TAG_PAD;
         if (width > tagWidth)
@@ -755,16 +833,24 @@ static void BuyMenuSetListEntry(struct ListMenuItem *menuItem, enum Item item, u
 static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct ListMenu *list)
 {
     const u8 *description;
+    u8 goodsDescription[SHOP_CARD_LENGTH];
     if (onInit != TRUE)
         PlaySE(SE_SELECT);
 
     // the selected item sits on the counter (none for CANCEL, mock_mart)
-    if (item != LIST_CANCEL)
+    if (item != LIST_CANCEL && !IsWholeLot(item))
         BuyMenuAddItemIcon(item, sShopData->iconSlot);
 
     BuyMenuRemoveItemIcon(item, sShopData->iconSlot ^ 1);
     sShopData->iconSlot ^= 1;
-    if (item != LIST_CANCEL)
+    if (IsGoodsShop())
+    {
+        GoodsShop_ShowPlate(item);
+        if (item != LIST_CANCEL)
+            sMartInfo.goods->describe(goodsDescription, item);
+        description = (item != LIST_CANCEL) ? goodsDescription : sMartInfo.goods->quit;
+    }
+    else if (item != LIST_CANCEL)
     {
         if (sMartInfo.martType == MART_TYPE_NORMAL)
             description = GetItemDescription(item);
@@ -811,6 +897,8 @@ static void OrchidShop_DrawRows(u16 scroll, u16 selectedRow)
         index = scroll + r;
         palBits = ((r == selectedRow) ? OSHOP_PAL_SELECTED : OSHOP_PAL_KIT) << 12;
         variant = (index == sMartInfo.itemCount) ? 0 : sShopData->pillVariant; // CANCEL: plain pill
+        if (index < sMartInfo.itemCount && IsWholeLot(sMartInfo.itemList[index]))
+            variant = GoodsShop_GetWholeLotVariant();
         for (k = 0; k < 2; k++)
         {
             u16 *dst = &map[(OSHOP_LIST_ROW_TILE + 2 * r + k) * 32 + OSHOP_PILL_COL];
@@ -837,12 +925,16 @@ static void OrchidShop_DrawRows(u16 scroll, u16 selectedRow)
                 disc->invisible = TRUE;
             }
         }
+        if (IsGoodsShop())
+            GoodsShop_DrawArrow(r, index < sMartInfo.itemCount ? sMartInfo.itemList[index] : LIST_CANCEL);
     }
     if (anyDisc)
         LoadPalette(discPal, OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_OSHOP_TM_DISCS)), PLTT_SIZE_4BPP);
     ScheduleBgCopyTilemapToVram(2);
 
-    if (sShopData->thumbSpriteId != SPRITE_NONE)
+    if (sShopData->thumbSpriteId != SPRITE_NONE && total <= OSHOP_LIST_ROWS) // enough has been sold that it doesn't scroll any more
+        gSprites[sShopData->thumbSpriteId].invisible = TRUE;
+    else if (sShopData->thumbSpriteId != SPRITE_NONE)
         gSprites[sShopData->thumbSpriteId].y = OSHOP_TRACK_Y0 + 2 + OSHOP_THUMB_SPAN * scroll / (total - OSHOP_LIST_ROWS) + 8;
 }
 
@@ -904,6 +996,8 @@ static void OrchidShop_CreateSprites(void)
     // TM type discs, one per list row; palette rebuilt per page in OrchidShop_DrawRows
     for (i = 0; i < OSHOP_LIST_ROWS; i++)
         sShopData->discSpriteIds[i] = SPRITE_NONE;
+    if (IsGoodsShop())
+        GoodsShop_CreateArrows();
     if (sMartInfo.martType == MART_TYPE_NORMAL)
     {
         bool32 hasTM = FALSE;
@@ -992,6 +1086,16 @@ static void BuyMenuAddItemIcon(enum Item item, u8 iconSlot)
     if (*spriteIdPtr != SPRITE_NONE)
         return;
 
+    if (IsGoodsShop())
+    {
+        *spriteIdPtr = sMartInfo.goods->createIcon(item, iconSlot + TAG_ITEM_ICON_BASE, OSHOP_ICON_X, OSHOP_ICON_Y);
+        if (*spriteIdPtr == MAX_SPRITES)
+            *spriteIdPtr = SPRITE_NONE;
+        else
+            gSprites[*spriteIdPtr].oam.priority = 2;
+        return;
+    }
+
     // on the counter in front of the clerk; item icons are 24x24 art in the top-left of a 32x32 sprite
     if (sMartInfo.martType == MART_TYPE_NORMAL || item == ITEM_LIST_END)
     {
@@ -1068,6 +1172,8 @@ static void BuyMenuDecompressBgGraphics(void)
     LoadPalette(GetFrameTintedWindowPalette(gOrchidYesNoFrame_Pal), BG_PLTT_ID(OSHOP_WINDOW_PAL), PLTT_SIZE_4BPP);
     LoadBgTiles(0, gOrchidShopMsgFrame_Gfx, OSHOP_MSG_FRAME_TILES * TILE_SIZE_4BPP, OSHOP_MSG_FRAME_BASE);
     LoadOrchidYesNoFrame(0, ORCHID_SHOP_YESNO_FRAME_TILE);
+    if (IsGoodsShop())
+        GoodsShop_LoadLook();
 }
 
 static void BuyMenuInitWindows(void)
@@ -1077,6 +1183,8 @@ static void BuyMenuInitWindows(void)
     PutWindowTilemap(WIN_MONEY);
     PutWindowTilemap(WIN_ITEM_LIST);
     PutWindowTilemap(WIN_ITEM_DESCRIPTION);
+    if (IsGoodsShop())
+        sShopData->plateWindowId = AddWindow(&sPlateWindowTemplate);
 }
 
 static void BuyMenuPrint(u8 windowId, const u8 *text, u8 x, u8 y, s8 speed, u8 colorSet)
@@ -1157,6 +1265,11 @@ static void Task_BuyMenu(u8 taskId)
             PlaySE(SE_SELECT);
             tItemId = itemId;
             ClearWindowTilemap(WIN_ITEM_DESCRIPTION); // the message box covers the card; the row stays gold
+            if (IsGoodsShop())
+            {
+                GoodsShop_Choose(taskId);
+                break;
+            }
 
             if (sMartInfo.martType == MART_TYPE_NORMAL)
                 sShopData->totalCost = (SeviiShopPrice(itemId));
@@ -1220,6 +1333,9 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     tItemCount = 1;
     BuyMenuPrintItemQuantityAndPrice(taskId);
     OrchidShop_ShowQuantityTag(TRUE);
+    gTasks[taskId].func = Task_BuyHowManyDialogueHandleInput;
+    if (IsGoodsShop()) // GoodsShop_Choose has worked out the most there can be
+        return;
 
     // Avoid division by zero in-case something costs 0 pokedollars.
     if (sShopData->totalCost == 0)
@@ -1233,8 +1349,6 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
         sShopData->maxQuantity = maxQuantity;
     if (OrchardAvenue_IsSelling())
         sShopData->maxQuantity = min(sShopData->maxQuantity, OrchardAvenue_GetItemLimit(tItemId));
-
-    gTasks[taskId].func = Task_BuyHowManyDialogueHandleInput;
 }
 
 static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
@@ -1243,7 +1357,10 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 
     if (AdjustQuantityAccordingToDPadInput(&tItemCount, sShopData->maxQuantity) == TRUE)
     {
-        sShopData->totalCost = (SeviiShopPrice(tItemId)) * tItemCount;
+        if (IsGoodsShop())
+            sShopData->totalCost = sMartInfo.goods->getPrice(tItemId, tItemCount);
+        else
+            sShopData->totalCost = (SeviiShopPrice(tItemId)) * tItemCount;
         BuyMenuPrintItemQuantityAndPrice(taskId);
     }
     else
@@ -1253,6 +1370,11 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
             PlaySE(SE_SELECT);
             OrchidShop_ShowQuantityTag(FALSE);
             PutWindowTilemap(WIN_ITEM_LIST);
+            if (IsGoodsShop())
+            {
+                GoodsShop_Say(taskId, SHOP_SAYS_SURE, BuyMenuConfirmPurchase);
+                return;
+            }
             CopyItemName(tItemId, gStringVar1);
             ConvertIntToDecimalStringN(gStringVar2, tItemCount, STR_CONV_MODE_LEFT_ALIGN, MAX_ITEM_DIGITS);
             ConvertIntToDecimalStringN(gStringVar3, sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
@@ -1270,7 +1392,10 @@ static void Task_BuyHowManyDialogueHandleInput(u8 taskId)
 static void BuyMenuConfirmPurchase(u8 taskId)
 {
     // Orchid YES/NO: frame tiles and the Orchid window palette were loaded with the screen
-    CreateOrchidYesNoMenuWithCallbacks(taskId, &sShopBuyMenuYesNoWindowTemplates, ORCHID_SHOP_YESNO_FRAME_TILE, OSHOP_WINDOW_PAL, &sShopPurchaseYesNoFuncs);
+    if (IsGoodsShop()) // on NO, so that tapping A never gets as far as buying or selling anything
+        CreateOrchidYesNoMenuWithCallbacksOnNo(taskId, &sShopBuyMenuYesNoWindowTemplates, ORCHID_SHOP_YESNO_FRAME_TILE, OSHOP_WINDOW_PAL, &sShopPurchaseYesNoFuncs);
+    else
+        CreateOrchidYesNoMenuWithCallbacks(taskId, &sShopBuyMenuYesNoWindowTemplates, ORCHID_SHOP_YESNO_FRAME_TILE, OSHOP_WINDOW_PAL, &sShopPurchaseYesNoFuncs);
 }
 
 static void BuyMenuTryMakePurchase(u8 taskId)
@@ -1278,6 +1403,11 @@ static void BuyMenuTryMakePurchase(u8 taskId)
     s16 *data = gTasks[taskId].data;
 
     PutWindowTilemap(WIN_ITEM_LIST);
+    if (IsGoodsShop())
+    {
+        GoodsShop_Trade(taskId);
+        return;
+    }
 
     if (sMartInfo.martType == MART_TYPE_NORMAL)
     {
@@ -1373,6 +1503,11 @@ static void BuyMenuReturnToItemList(u8 taskId)
 
     ClearDialogWindowAndFrameToTransparent(WIN_MESSAGE, FALSE);
     OrchidShop_ShowBonusBall(FALSE);
+    if (IsGoodsShop())
+    {
+        GoodsShop_ReturnToList(taskId);
+        return;
+    }
     RedrawListMenu(tListTaskId);
     PutWindowTilemap(WIN_ITEM_LIST);
     PutWindowTilemap(WIN_ITEM_DESCRIPTION);
@@ -1385,6 +1520,7 @@ static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u8 str[24];
+    u32 after;
 
     CopyToWindowPixelBuffer(WIN_QUANTITY, gOrchidShopQtyTag_Gfx, OSHOP_QTY_WIN_W * OSHOP_QTY_WIN_H * TILE_SIZE_4BPP, 0);
 
@@ -1396,9 +1532,16 @@ static void BuyMenuPrintItemQuantityAndPrice(u8 taskId)
     StringExpandPlaceholders(str, gText_PokedollarVar1);
     BuyMenuPrint(WIN_QUANTITY, str, GetStringRightAlignXOffset(FONT_NORMAL, str, OSHOP_QTY_RIGHT), OSHOP_TOTAL_Y, TEXT_SKIP_DRAW, COLORID_PRICE);
 
-    ConvertIntToDecimalStringN(gStringVar1, GetMoney(&gSaveBlock1Ptr->money) - sShopData->totalCost, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
+    if (IsGoodsShop() && sMartInfo.goods->selling)
+        after = min(GetMoney(&gSaveBlock1Ptr->money) + sShopData->totalCost, MAX_MONEY);
+    else
+        after = GetMoney(&gSaveBlock1Ptr->money) - sShopData->totalCost;
+    ConvertIntToDecimalStringN(gStringVar1, after, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
     StringExpandPlaceholders(str, gText_PokedollarVar1);
     BuyMenuPrint(WIN_QUANTITY, str, GetStringRightAlignXOffset(FONT_NORMAL, str, OSHOP_QTY_RIGHT), OSHOP_LEFT_Y, TEXT_SKIP_DRAW, COLORID_NORMAL);
+
+    if (IsGoodsShop() && sShopData->coinSpriteId != MAX_SPRITES) // it would cover the yen sign on five digits
+        gSprites[sShopData->coinSpriteId].x2 = (after > 9999) ? DISPLAY_WIDTH : 0;
 
     CopyWindowToVram(WIN_QUANTITY, COPYWIN_GFX);
 }
@@ -1415,7 +1558,10 @@ static void Task_ExitBuyMenu(u8 taskId)
     if (!gPaletteFade.active)
     {
         BuyMenuFreeMemory();
-        SetMainCallback2(CB2_ReturnToField);
+        if (IsGoodsShop()) // back to the script that opened it
+            SetMainCallback2(CB2_ReturnToFieldContinueScript);
+        else
+            SetMainCallback2(CB2_ReturnToField);
         DestroyTask(taskId);
     }
 }
@@ -1450,6 +1596,219 @@ static void RecordItemPurchase(u8 taskId)
         gMartPurchaseHistory[sPurchaseHistoryId].quantity = tItemCount;
         sPurchaseHistoryId++;
     }
+}
+
+// ---------------------------------------------------------------- goods that aren't items
+// The screen's, for anything a struct ShopGoods describes. The farm's and the ranch's are in src/farm_shop.c.
+// Every sum comes from the hooks, so the rules stay where they are
+
+static void GoodsShop_FillList(void)
+{
+    const struct ShopGoods *goods = sMartInfo.goods;
+    u32 i;
+
+    if (sListMenuItems == NULL) // there's room for all there could be, as it's filled again after everything that's bought or sold
+        sListMenuItems = Alloc((SHOP_GOODS_MAX + 1) * sizeof(*sListMenuItems));
+    sMartInfo.itemList = sShopData->goodsIds;
+    sMartInfo.itemCount = goods->getList(sShopData->goodsIds);
+    for (i = 0; i < sMartInfo.itemCount; i++)
+    {
+        sListMenuItems[i].name = goods->getName(sShopData->goodsIds[i]);
+        sListMenuItems[i].id = sShopData->goodsIds[i];
+    }
+    sListMenuItems[i].name = gText_Cancel2;
+    sListMenuItems[i].id = LIST_CANCEL;
+}
+
+static u32 GoodsShop_GetWholeLotVariant(void)
+{
+    u8 price[16];
+    u32 width;
+
+    OrchidShop_GetPriceString(sMartInfo.goods->wholeLot, price);
+    width = GetStringWidth(FONT_NARROW, price, 0) + OSHOP_TAG_PAD;
+    return 1 + min(max(width, OSHOP_TAG_W_MIN), OSHOP_TAG_W_MAX) - OSHOP_TAG_W_MIN;
+}
+
+static bool32 GoodsShop_IsOneOnly(u32 id)
+{
+    return sMartInfo.goods->oneOnly || IsWholeLot(id);
+}
+
+// Prices and the list itself can change with every sale, so it's all worked out again. The cursor goes back to what it was on,
+// or what's taken its place. Nothing left: that's the end of it
+static void GoodsShop_ReturnToList(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 cursor, total, was = sShopData->scrollOffset + sShopData->selectedRow, scroll = sShopData->scrollOffset;
+
+    DestroyListMenuTask(tListTaskId, NULL, NULL);
+    BuyMenuBuildListMenuTemplate();
+    if (sMartInfo.itemCount == 0)
+    {
+        ScheduleBgCopyTilemapToVram(0);
+        ExitBuyMenu(taskId);
+        return;
+    }
+    for (cursor = 0; cursor < sMartInfo.itemCount && sMartInfo.itemList[cursor] != (u16)tItemId; cursor++)
+        ;
+    if (cursor == sMartInfo.itemCount)
+    {
+        cursor = min(was, sMartInfo.itemCount - 1);
+        if (cursor != 0 && IsWholeLot(sMartInfo.itemList[cursor]))
+            cursor--;
+    }
+    total = sMartInfo.itemCount + 1;
+    scroll = min(scroll, total - sShopData->itemsShowed);
+    if (cursor < scroll)
+        scroll = cursor;
+    else if (cursor >= scroll + sShopData->itemsShowed)
+        scroll = cursor - sShopData->itemsShowed + 1;
+    tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, scroll, cursor - scroll);
+    ListMenuGetScrollAndRow(tListTaskId, &sShopData->scrollOffset, &sShopData->selectedRow);
+    PutWindowTilemap(WIN_ITEM_DESCRIPTION);
+    ScheduleBgCopyTilemapToVram(0);
+    gTasks[taskId].func = Task_BuyMenu;
+}
+
+// Whatever sums it says are the ones the player's agreed to, even if the price has gone down since
+static void GoodsShop_Say(u8 taskId, u32 line, TaskFunc callback)
+{
+    s16 *data = gTasks[taskId].data;
+
+    sMartInfo.goods->say(gStringVar4, line, tItemId, tItemCount, sShopData->totalCost);
+    BuyMenuDisplayMessage(taskId, gStringVar4, callback);
+}
+
+static void Task_GoodsShop_WaitForPress(u8 taskId)
+{
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        BuyMenuReturnToItemList(taskId);
+    }
+}
+
+static void GoodsShop_Choose(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    const struct ShopGoods *goods = sMartInfo.goods;
+
+    tItemCount = 1;
+    sShopData->totalCost = goods->getPrice(tItemId, 1);
+    sShopData->maxQuantity = goods->getMost(tItemId);
+    if (goods->isFull != NULL && goods->isFull(tItemId))
+        GoodsShop_Say(taskId, SHOP_SAYS_FULL, Task_GoodsShop_WaitForPress);
+    else if (sShopData->maxQuantity == 0)
+        GoodsShop_Say(taskId, SHOP_SAYS_SHORT, Task_GoodsShop_WaitForPress);
+    else if (GoodsShop_IsOneOnly(tItemId))
+        GoodsShop_Say(taskId, SHOP_SAYS_SURE, BuyMenuConfirmPurchase);
+    else
+        GoodsShop_Say(taskId, SHOP_SAYS_HOW_MANY, Task_BuyHowManyDialogueInit);
+}
+
+static void GoodsShop_FinishTrade(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    PlaySE(SE_SHOP);
+    OrchidShop_PrintMoney();
+    GoodsShop_ShowPlate(tItemId);
+    gTasks[taskId].func = Task_GoodsShop_WaitForPress;
+}
+
+static void GoodsShop_Trade(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (sMartInfo.goods->trade(tItemId, tItemCount))
+        GoodsShop_Say(taskId, SHOP_SAYS_DONE, GoodsShop_FinishTrade);
+    else // it was checked when they picked it, so this never happens
+        GoodsShop_Say(taskId, SHOP_SAYS_SHORT, Task_GoodsShop_WaitForPress);
+}
+
+static void GoodsShop_CopyToCounter(const u16 *cells, u32 left, u32 top, u32 width, u32 height)
+{
+    u32 x, y;
+
+    for (y = 0; y < height; y++)
+    {
+        for (x = 0; x < width; x++)
+            sShopData->tilemapBuffers[2][(top + y) * 32 + left + x] = cells[y * width + x];
+    }
+}
+
+static void GoodsShop_LoadLook(void)
+{
+    u32 x, y;
+
+    LoadBgTiles(2, sFarm_Gfx, sizeof(sFarm_Gfx), SHOP_FARM_TILE);
+    LoadPalette(sFarm_Pal, BG_PLTT_ID(OSHOP_PAL_SHOP), PLTT_SIZE_4BPP);
+    LoadPalette(sFarm_Pal + 16, BG_PLTT_ID(OSHOP_PAL_GOODS), PLTT_SIZE_4BPP);
+    for (y = 0; y < SHOP_PLATE_H; y++)
+    {
+        for (x = 0; x < SHOP_PLATE_W; x++)
+            sShopData->behindPlate[y][x] = sShopData->tilemapBuffers[2][(SHOP_PLATE_Y + y) * 32 + SHOP_PLATE_X + x];
+    }
+    GoodsShop_CopyToCounter(sMartInfo.goods->furnitureShelf ? sFurnitureShelf[0] : sFarmShelf[0], SHOP_SHELF_X, SHOP_SHELF_Y, SHOP_SHELF_W, SHOP_SHELF_H);
+}
+
+// How many the player has, on the counter's front
+static void GoodsShop_ShowPlate(u32 id)
+{
+    u8 str[16];
+    bool32 show = (sMartInfo.goods->getHave != NULL && id != LIST_CANCEL && !IsWholeLot(id));
+
+    GoodsShop_CopyToCounter(show ? sFarmPlate[0] : sShopData->behindPlate[0], SHOP_PLATE_X, SHOP_PLATE_Y, SHOP_PLATE_W, SHOP_PLATE_H);
+    FillWindowPixelBuffer(sShopData->plateWindowId, PIXEL_FILL(0));
+    if (show)
+    {
+        ConvertIntToDecimalStringN(gStringVar1, sMartInfo.goods->getHave(id), STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringExpandPlaceholders(str, COMPOUND_STRING("Have {STR_VAR_1}"));
+        AddTextPrinterParameterized4(sShopData->plateWindowId, FONT_NARROW, SHOP_PLATE_TEXT_X - SHOP_PLATE_X * 8 - GetStringWidth(FONT_NARROW, str, 0) / 2, 0, 0, 0,
+                                     sShopBuyMenuTextColors[COLORID_NORMAL], TEXT_SKIP_DRAW, str);
+    }
+    PutWindowTilemap(sShopData->plateWindowId);
+    CopyWindowToVram(sShopData->plateWindowId, COPYWIN_GFX);
+    ScheduleBgCopyTilemapToVram(0);
+}
+
+static void GoodsShop_CreateArrows(void)
+{
+    u32 i;
+    struct SpriteSheet sheet = {sFarmArrows_Gfx, sizeof(sFarmArrows_Gfx), TAG_OSHOP_ARROWS};
+    struct SpritePalette palette = {sFarmArrows_Pal, TAG_OSHOP_ARROWS};
+
+    if (sMartInfo.goods->getArrow != NULL)
+    {
+        LoadSpriteSheet(&sheet);
+        LoadSpritePalette(&palette);
+    }
+    for (i = 0; i < OSHOP_LIST_ROWS; i++)
+    {
+        sShopData->arrowSpriteIds[i] = MAX_SPRITES;
+        if (sMartInfo.goods->getArrow == NULL)
+            continue;
+        sShopData->arrowSpriteIds[i] = CreateSprite(&sSpriteTemplate_ShopArrow, SHOP_ARROW_X + 8, OSHOP_LIST_Y + 16 * i + 4 + 4, 0);
+        if (sShopData->arrowSpriteIds[i] != MAX_SPRITES)
+        {
+            gSprites[sShopData->arrowSpriteIds[i]].oam.priority = 1; // under the quantity tag
+            gSprites[sShopData->arrowSpriteIds[i]].invisible = TRUE;
+        }
+    }
+}
+
+static void GoodsShop_DrawArrow(u32 row, u32 id)
+{
+    u32 arrow = SHOP_ARROW_NONE;
+
+    if (sShopData->arrowSpriteIds[row] == MAX_SPRITES)
+        return;
+    if (id != LIST_CANCEL && !IsWholeLot(id))
+        arrow = sMartInfo.goods->getArrow(id);
+    gSprites[sShopData->arrowSpriteIds[row]].invisible = (arrow == SHOP_ARROW_NONE);
+    if (arrow != SHOP_ARROW_NONE)
+        StartSpriteAnim(&gSprites[sShopData->arrowSpriteIds[row]], arrow == SHOP_ARROW_UP ? 0 : 1);
 }
 
 #undef tItemCount
@@ -1490,4 +1849,15 @@ static u32 SeviiShopPrice(u32 itemId)
     if (OrchardAvenue_IsSelling()) // it has its own discounts, so the news sale doesn't add to them
         return OrchardAvenue_GetItemPrice(itemId, GetItemPrice(itemId));
     return mult > 1 ? price * mult : price;
+}
+
+// Straight to the screen, from a script that's faded to black. `waitstate` waits until the player's done
+void OpenGoodsShop(const struct ShopGoods *goods)
+{
+    sMartInfo.martType = MART_TYPE_GOODS;
+    sMartInfo.goods = goods;
+    sMartInfo.callback = NULL;
+    sListMenuItems = NULL;
+    sItemNames = NULL;
+    SetMainCallback2(CB2_InitBuyMenu);
 }
