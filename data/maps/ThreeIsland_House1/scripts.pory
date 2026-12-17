@@ -1,7 +1,7 @@
 mapscripts ThreeIsland_House1_MapScripts {}
 
 script ThreeIsland_House1_EventScript_Lostelle {
-    msgbox(format("Daddy says I'm not allowed in Berry Forest on my own anymore."), MSGBOX_NPC)
+    msgbox(format("Dad says I can't go into Berry Forest on my own. Lostelle from Two Island got lost in there when she was little, and now she's a Gym Leader! So it can't be that bad."), MSGBOX_NPC)
 }
 
 script ThreeIsland_House1_EventScript_DisplayCase {

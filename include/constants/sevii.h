@@ -47,6 +47,7 @@
 #define FLAG_SEVII_MIRROR_DOOR1     (SEVII_FLAGS_TWO + 0x00)
 #define FLAG_SEVII_MIRROR_DOOR2     (SEVII_FLAGS_TWO + 0x01)
 #define SEVII_FLAGS_THREE           (SEVII_FLAGS_START + 0x40) // S3: Three Island, 24
+#define FLAG_SEVII_THREE_THANKS     (SEVII_FLAGS_THREE + 0x00) // the street's present, for a good night's sleep
 #define SEVII_FLAGS_FOUR            (SEVII_FLAGS_START + 0x58) // S3: Four Island, 24
 #define SEVII_FLAGS_FIVE            (SEVII_FLAGS_START + 0x70) // S4: Five Island, 40
 #define SEVII_FLAGS_SIX             (SEVII_FLAGS_START + 0x98) // S5: Six Island, 32
@@ -81,9 +82,16 @@
 #define SEVII_ONE_SPA_DONE          5
 #define SEVII_TWO_ASKED             1 // Lostelle's father: she's gone after Toby, to Berry Forest
 #define SEVII_TWO_GYM_OPEN          2 // Toby's home, and so is she
+#define SEVII_THREE_ASKED           1 // Janine's note, or the men in the road: she's one of the bikers
+#define SEVII_THREE_GYM_OPEN        2 // found, and the night drivers have been told off
+#define SEVII_FOUR_ASKED            1 // Lorelei's note: she's in Icefall Cave
+#define SEVII_FOUR_CAVE_CLEAR       2 // Lee's ice cutters have gone
+#define SEVII_FOUR_LAPRAS_OUT       3 // the chamber's under water; Lorelei and the Lapras are by the pond
+#define SEVII_FOUR_GYM_OPEN         4
 
 // each Gym's puzzle: which way it's set. 0x10 to 0x17, in the Badges' order
 #define VAR_SEVII_GYM_PUZZLES       (SEVII_VARS_START + 0x10)
+#define VAR_SEVII_GYM_PUZZLE_STOVES (VAR_SEVII_GYM_PUZZLES + 3) // the Cold Count: the stoves that burn the player's coal
 
 #define SEVII_STORY_NONE            0
 #define SEVII_STORY_SIGNED          1 // Celio's League has a challenger

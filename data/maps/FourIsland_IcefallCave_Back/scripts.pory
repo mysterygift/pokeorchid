@@ -1,1 +1,87 @@
-mapscripts FourIsland_IcefallCave_Back_MapScripts {}
+mapscripts FourIsland_IcefallCave_Back_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_SEVII_FOUR) != SEVII_FOUR_CAVE_CLEAR) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+// Four Island's quest (S3): Lorelei and a young Lapras that won't move, and then the water
+script FourIsland_IcefallCave_Back_EventScript_Scene {
+    lockall
+    applymovement(LOCALID_ICEFALL_LORELEI, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("Stop there, please. No nearer. And keep your voice down.\pI'm Lorelei. You're not one of the ice cutters. Your boots are clean. Have they gone? Good."))
+    closemessage
+    applymovement(LOCALID_ICEFALL_LORELEI, Common_Movement_WalkInPlaceFasterRight)
+    waitmovement(0)
+    playmoncry(SPECIES_LAPRAS, CRY_MODE_WEAK)
+    waitmoncry
+    msgbox(format("This one is very young. The rest of her family went out to sea when the sawing started, and she hid.\pShe won't go into that water, and she's right not to. It's too warm. But she won't come with me either. She's heard nothing but men shouting for three days."))
+    msgbox(format("The roof is going. I should say we have five minutes. I have tried everything that I know.\pWhat would you do?"))
+    closemessage
+    setvar(VAR_RESULT, 0)
+    while (var(VAR_RESULT) != 2) {
+        dynmultichoice(0, 0, TRUE, 4, 0, DYN_MULTICHOICE_CB_NONE, "Call to her", "Give her a push", "Sit down and wait")
+        switch (var(VAR_RESULT)) {
+            case 0:
+                playmoncry(SPECIES_LAPRAS, CRY_MODE_WEAK)
+                waitmoncry
+                applymovement(LOCALID_ICEFALL_LAPRAS, FourIsland_IcefallCave_Back_Movement_Flinch)
+                waitmovement(0)
+                msgbox(format("She's had enough of voices. Look, she's shaking. Something quieter."))
+            case 1:
+                playmoncry(SPECIES_LAPRAS, CRY_MODE_WEAK)
+                waitmoncry
+                applymovement(LOCALID_ICEFALL_LAPRAS, FourIsland_IcefallCave_Back_Movement_Flinch)
+                waitmovement(0)
+                msgbox(format("She weighs more than both of us, young as she is. And I wouldn't care to be pushed, would you?"))
+            case 2:
+                setvar(VAR_RESULT, 2)
+        }
+        closemessage
+    }
+    delay(60)
+    msgbox(format("{PLAYER} sat down on the ice, and didn't say anything at all."))
+    closemessage
+    delay(90)
+    applymovement(LOCALID_ICEFALL_LAPRAS, Common_Movement_FacePlayer)
+    waitmovement(0)
+    delay(40)
+    playmoncry(SPECIES_LAPRAS, CRY_MODE_NORMAL)
+    waitmoncry
+    applymovement(LOCALID_ICEFALL_LAPRAS, FourIsland_IcefallCave_Back_Movement_Nearer)
+    waitmovement(0)
+    msgbox(format("Lapras: Kyuu?"))
+    msgbox(format("Well. I talked to her for a day and a half, and you've managed it by shutting up.\pI shall have to think about that."))
+    closemessage
+    playse(SE_M_EARTHQUAKE)
+    setvar(VAR_0x8004, 2)
+    setvar(VAR_0x8005, 3)
+    setvar(VAR_0x8006, 16)
+    setvar(VAR_0x8007, 4)
+    special(ShakeCamera)
+    waitstate
+    applymovement(LOCALID_ICEFALL_LORELEI, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("That's our five minutes. Take her other side. Don't run, and don't let her see that you want to!"))
+    closemessage
+    playse(SE_M_WATERFALL)
+    fadescreen(FADE_TO_BLACK)
+    msgbox(format("Behind them the ice came down, and the sea came up after it.\pThey went up the ladders with the water at their heels: Lorelei in front, the Lapras in the middle, and {PLAYER} last of all."))
+    closemessage
+    setvar(VAR_SEVII_FOUR, SEVII_FOUR_LAPRAS_OUT)
+    warpsilent(MAP_FOUR_ISLAND, 38, 13)
+    waitstate
+    releaseall
+    end
+}
+
+movement FourIsland_IcefallCave_Back_Movement_Flinch {
+    walk_in_place_fast_up
+    walk_in_place_fast_up
+}
+
+movement FourIsland_IcefallCave_Back_Movement_Nearer {
+    walk_slow_down
+}

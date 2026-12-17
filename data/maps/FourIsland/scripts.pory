@@ -1,11 +1,56 @@
 mapscripts FourIsland_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_FOUR_ISLAND)
+        if (var(VAR_SEVII_FOUR) != SEVII_FOUR_LAPRAS_OUT) {
+            setflag(FLAG_TEMP_11)
+        }
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_SEVII_FOUR, SEVII_FOUR_LAPRAS_OUT: FourIsland_EventScript_LoreleiByPond
+    ]
+}
+
+// Four Island's quest (S3), the end of it: the three of them are out of the cave, beside the pond
+script FourIsland_EventScript_LoreleiByPond {
+    lockall
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown)
+    waitmovement(0)
+    delay(20)
+    playse(SE_M_DIVE)
+    playmoncry(SPECIES_LAPRAS, CRY_MODE_NORMAL)
+    waitmoncry
+    msgbox(format("Lapras: Kyuuu!"))
+    msgbox(format("There. She's swimming. Let her be for a moment.\pThat chamber has stood for longer than there have been people on this island, and it went in a minute and a half."))
+    closemessage
+    applymovement(LOCALID_FOUR_ISLAND_LORELEI, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("I put my hand in the water as it came up. It was warm. Not cool. Warm, like a bath.\pIce cutters don't do that. They only made the holes for it to come in by. The heat is in the sea, and the current that carries it comes from the direction of Mt. Ember.\pI've written to people about it for a year. They tell me it's a lovely summer."))
+    msgbox(format("You were quiet when it mattered. Most people aren't.\pI came home to a notice about a League, and I put it in a drawer. I'll take it out again. Come and see me at the Gym. Bring a coat."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_FOUR_ISLAND_LORELEI)
+    removeobject(LOCALID_FOUR_ISLAND_LAPRAS)
+    setflag(FLAG_TEMP_11)
+    setvar(VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+// The Gym's door, until Lorelei's back (src/sevii_gyms.c)
+script FourIsland_EventScript_GymNotice {
+    lockall
+    msgbox(format("There's a note on the door, pinned exactly straight.\p“I am in Icefall Cave. If it can wait, let it wait. If it can't, bring a Pokémon that can climb a waterfall. Lorelei”"))
+    if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_FOUR) == 0) {
+        setvar(VAR_SEVII_FOUR, SEVII_FOUR_ASKED)
+    }
+    releaseall
+    end
 }
 
 script FourIsland_EventScript_DaycareMan {
-    msgbox(format("We look after POKéMON while their trainers explore the islands."), MSGBOX_NPC)
+    msgbox(format("We look after Pokémon while their Trainers explore the islands."), MSGBOX_NPC)
 }
 
 script FourIsland_EventScript_Doduo {
@@ -13,7 +58,7 @@ script FourIsland_EventScript_Doduo {
     faceplayer
     waitse
     playmoncry(SPECIES_DODUO, CRY_MODE_NORMAL)
-    msgbox(format("DODUO: Mrrrr!"))
+    msgbox(format("Doduo: Mrrrr!"))
     waitmoncry
     release
 }
@@ -23,7 +68,7 @@ script FourIsland_EventScript_NidoranF {
     faceplayer
     waitse
     playmoncry(SPECIES_NIDORAN_F, CRY_MODE_NORMAL)
-    msgbox(format("NIDORAN: Gyaoo!"))
+    msgbox(format("Nidoran: Gyaoo!"))
     waitmoncry
     release
 }
@@ -33,7 +78,7 @@ script FourIsland_EventScript_NidoranM {
     faceplayer
     waitse
     playmoncry(SPECIES_NIDORAN_M, CRY_MODE_NORMAL)
-    msgbox(format("NIDORAN: Grrr!"))
+    msgbox(format("Nidoran: Grrr!"))
     waitmoncry
     release
 }
@@ -43,28 +88,42 @@ script FourIsland_EventScript_Psyduck {
     faceplayer
     waitse
     playmoncry(SPECIES_PSYDUCK, CRY_MODE_NORMAL)
-    msgbox(format("PSYDUCK: Pii-pii!"))
+    msgbox(format("Psyduck: Pii-pii!"))
     waitmoncry
     release
 }
 
 script FourIsland_EventScript_OldWoman {
-    msgbox(format("The ice cave across the water stays frozen all year round. Strange, isn't it?"), MSGBOX_NPC)
+    if (var(VAR_SEVII_FOUR) >= SEVII_FOUR_GYM_OPEN) {
+        msgbox(format("They say part of the ice cave fell in, and Lorelei brought a Lapras out of it. She'll tell you it was nothing. It wasn't nothing!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("The ice cave across the water has always stayed frozen, all year round. This is the first summer I've heard it drip."), MSGBOX_NPC)
+    }
 }
 
 script FourIsland_EventScript_FatMan {
-    msgbox(format("Lorelei lives on this island. She's terribly strong, but kind to the children."), MSGBOX_NPC)
+    if (var(VAR_SEVII_FOUR) >= SEVII_FOUR_GYM_OPEN) {
+        msgbox(format("Lorelei's back at the Gym. She walked past me soaked to the skin and said “good afternoon”, as if nothing had happened!"), MSGBOX_NPC)
+    } elif (flag(FLAG_SEVII_LEAGUE_SIGNED)) {
+        msgbox(format("Lorelei's been in that cave since yesterday. Some men went in with saws, to cut ice for the hotels, and she wasn't pleased.\pI'd go in and help, but you have to Surf, and then there's a waterfall. I've only just had my lunch."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Lorelei lives on this island. She picks up litter off the beach every morning, and she doesn't like it if you notice."), MSGBOX_NPC)
+    }
 }
 
 script FourIsland_EventScript_LittleGirl {
-    msgbox(format("I'm building a snow POKéMON from the cave ice! It keeps melting..."), MSGBOX_NPC)
+    if (var(VAR_SEVII_FOUR) >= SEVII_FOUR_GYM_OPEN) {
+        msgbox(format("I gave the Lapras a Berry, and she ate it out of my hand! Lorelei said not to. Then she gave me another Berry."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I'm building a snow Pokémon out of ice from the cave! It keeps melting…"), MSGBOX_NPC)
+    }
 }
 
 script FourIsland_EventScript_IslandSign {
-    msgbox(format("FOUR ISLAND\n"
+    msgbox(format("Four Island\n"
         "Floe Island. The ice cave lies across the water."), MSGBOX_SIGN)
 }
 
 script FourIsland_EventScript_LoreleisHouseSign {
-    msgbox(format("LORELEI'S HOUSE"), MSGBOX_SIGN)
+    msgbox(format("Lorelei's house"), MSGBOX_SIGN)
 }

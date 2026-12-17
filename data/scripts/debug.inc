@@ -1437,6 +1437,8 @@ Debug_EventScript_SeviiOpenGyms::
 	setflag FLAG_SEVII_HIDE_CELIO_CENTER
 	call_if_lt VAR_SEVII_ONE, SEVII_ONE_GYM_OPEN, Debug_EventScript_SeviiOpenOne
 	call_if_lt VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN, Debug_EventScript_SeviiOpenTwo
+	call_if_lt VAR_SEVII_THREE, SEVII_THREE_GYM_OPEN, Debug_EventScript_SeviiOpenThree
+	call_if_lt VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN, Debug_EventScript_SeviiOpenFour
 	msgbox Debug_Text_SeviiOpenGyms, MSGBOX_DEFAULT
 	closemessage
 	releaseall
@@ -1448,6 +1450,14 @@ Debug_EventScript_SeviiOpenOne:
 
 Debug_EventScript_SeviiOpenTwo:
 	setvar VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN
+	return
+
+Debug_EventScript_SeviiOpenThree:
+	setvar VAR_SEVII_THREE, SEVII_THREE_GYM_OPEN
+	return
+
+Debug_EventScript_SeviiOpenFour:
+	setvar VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN
 	return
 
 Debug_Text_SeviiOpenGyms:

@@ -164,7 +164,7 @@ class Set:
         self.pair = tsio.Pair('primary/' + primary, 'secondary/' + name); s = self.s = self.pair.s
         self.tiles, self.pals, self.metas, self.attrs = s.tiles, s.pals, s.metatiles, s.attrs
         while len(self.tiles) > 1 and not any(map(any, self.tiles[-1])): self.tiles.pop()
-        self.look = {}
+        self.look, self.free = {}, []
         for base_n, ts in ((0, self.pair.p.tiles), (512, self.tiles)):
             for i, t in enumerate(ts): self._know(t, base_n + i)
 
@@ -174,8 +174,17 @@ class Set:
     def tile(self, t):
         k = tuple(map(tuple, t))
         if not any(map(any, t)): return 0
+        if k not in self.look and self.free: n = self.free.pop(0); self.tiles[n - 512] = [list(r) for r in t]; self._know(t, n)
         if k not in self.look: self.tiles.append([list(r) for r in t]); self._know(t, 511 + len(self.tiles)); assert len(self.tiles) <= 512, 'full'
         return self.look[k]
+
+    def keep(self, ids):
+        """blanks every metatile but these and frees their tiles. Not for a tileset with animated tiles"""
+        for i in range(len(self.metas)):
+            if 512 + i not in ids: self.metas[i] = (0,) * 8; self.attrs[i] = 0
+        used = {e & 1023 for m in self.metas for e in m}; self.free = [n for n in range(513, 512 + len(self.tiles)) if n not in used]; gone = set(self.free)
+        for n in self.free: self.tiles[n - 512] = [[0] * 8 for _ in range(8)]
+        self.look = {k: v for k, v in self.look.items() if v & 1023 not in gone}
 
     def cut(self, im, pal):
         """a 16x16 picture as four entries in palette pal"""

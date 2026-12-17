@@ -16,8 +16,11 @@ ThreeIsland_House1_EventScript_DisplayCase::
 
 ThreeIsland_House1_EventScript_Lostelle_Text_0:
 # 4 "data/maps/ThreeIsland_House1/scripts.pory"
-	.string "Daddy says I'm not allowed in Berry\n"
-	.string "Forest on my own anymore.$"
+	.string "Dad says I can't go into Berry Forest on\n"
+	.string "my own. Lostelle from Two Island got\l"
+	.string "lost in there when she was little, and\l"
+	.string "now she's a Gym Leader! So it can't be\l"
+	.string "that bad.$"
 
 ThreeIsland_House1_EventScript_DisplayCase_Text_0:
 # 8 "data/maps/ThreeIsland_House1/scripts.pory"

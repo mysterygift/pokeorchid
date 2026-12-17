@@ -636,3 +636,11 @@ const u16 gMetatileAttributes_SwitchboardGym[] = INCBIN_U16("data/tilesets/secon
 // Sevii: Lostelle's Gym (dev_scripts/sevii/mirror_hall.py)
 const u16 gMetatiles_MirrorHall[] = INCBIN_U16("data/tilesets/secondary/mirror_hall/metatiles.bin");
 const u16 gMetatileAttributes_MirrorHall[] = INCBIN_U16("data/tilesets/secondary/mirror_hall/metatile_attributes.bin");
+
+// Sevii: Janine's Gym (dev_scripts/sevii/bramble_garden.py)
+const u16 gMetatiles_BrambleGarden[] = INCBIN_U16("data/tilesets/secondary/bramble_garden/metatiles.bin");
+const u16 gMetatileAttributes_BrambleGarden[] = INCBIN_U16("data/tilesets/secondary/bramble_garden/metatile_attributes.bin");
+
+// Sevii: Lorelei's Gym (dev_scripts/sevii/cold_count.py)
+const u16 gMetatiles_ColdCount[] = INCBIN_U16("data/tilesets/secondary/cold_count/metatiles.bin");
+const u16 gMetatileAttributes_ColdCount[] = INCBIN_U16("data/tilesets/secondary/cold_count/metatile_attributes.bin");

@@ -698,9 +698,11 @@
     "DesalinationPlant_FilterHall",
     "DesalinationPlant_ValveHall",
     "DesalinationPlant_BoilerHall"
-    ],
+  ],
   "gMapGroup_SeviiLeague": [
     "OneIsland_Gym",
-    "TwoIsland_Gym"
+    "TwoIsland_Gym",
+    "ThreeIsland_Gym",
+    "FourIsland_Gym"
   ]
 }
