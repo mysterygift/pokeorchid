@@ -302,7 +302,7 @@ script ChanguCity_Gym_EventScript_Defeated {
     settrainerflag(TRAINER_WEE_KIAT)
     settrainerflag(TRAINER_BOON_HUAT)
     playfanfare(MUS_OBTAIN_BADGE)
-    message(format("{PLAYER} received the Larry Gym Badge!"))
+    message(format("{PLAYER} received the Plain Badge!"))
     waitfanfare
     waitmessage
     msgbox(format("Larry: I'll have the doors left open and the lift unlocked. It's less work for everybody."))

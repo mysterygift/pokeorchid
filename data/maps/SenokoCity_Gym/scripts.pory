@@ -122,7 +122,7 @@ script SenokoCity_Gym_EventScript_Defeated {
     settrainerflag(TRAINER_DANIAL)
     settrainerflag(TRAINER_KOK_WAI)
     playfanfare(MUS_OBTAIN_BADGE)
-    message(format("{PLAYER} received the Mo Gym Badge!"))
+    message(format("{PLAYER} received the Lamp Badge!"))
     waitfanfare
     waitmessage
     msgbox(format("With that Badge, your Pokémon can use Surf outside of battle.\pAnd nobody walks home in the dark from my Gym. All generators online!"))

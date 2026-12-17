@@ -626,6 +626,7 @@ void ApplyCurrentWarp(void)
     gSaveBlock1Ptr->location = sWarpDestination;
     sFixedDiveWarp = sDummyWarpData;
     sFixedHoleWarp = sDummyWarpData;
+    MapPreview_OnChangeMap();
 }
 
 static void ClearDiveAndHoleWarps(void)
@@ -683,6 +684,7 @@ static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
+    MapPreview_OnContinue();
 }
 
 static void SetPlayerCoordsFromWarp(void)
@@ -918,7 +920,11 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ResetFieldTasksArgs();
     RunOnResumeMapScript();
 
-    if (OW_HIDE_REPEAT_MAP_POPUP)
+    if (MapPreview_ReplacesNamePopup())
+    {
+        // TryStartWalkInMapPreview shows it after this step
+    }
+    else if (OW_HIDE_REPEAT_MAP_POPUP)
     {
         if (gMapHeader.regionMapSectionId != sLastMapSectionId)
             ShowMapNamePopup();
@@ -2380,7 +2386,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
             MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
             RunMapPreviewScreenFadeIn(gMapHeader.regionMapSectionId);
         }
-        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE)
+        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE && !MapPreview_ReplacesNamePopup())
             ShowMapNamePopup();
         (*state)++;
         break;

@@ -32,6 +32,8 @@ void InitTilesetAnim_Underwater(void);
 void InitTilesetAnim_SootopolisGym(void);
 void InitTilesetAnim_SenokoGym(void);
 void InitTilesetAnim_WindPowerPlant(void);
+void InitTilesetAnim_PowerPlantOutside(void);
+void InitTilesetAnim_PowerPlantTurbines(void);
 void InitTilesetAnim_TimahGym(void);
 void InitTilesetAnim_CorralGym(void);
 void InitTilesetAnim_BattlePark(void);

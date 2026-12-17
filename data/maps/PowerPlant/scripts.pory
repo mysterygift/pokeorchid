@@ -6,7 +6,15 @@ script PowerPlant_EventScript_TownSign {
 }
 
 script PowerPlant_EventScript_Sign0 {
-    msgbox(format("SENOKO WIND POWER PLANT\nControl building. Staff only."), MSGBOX_SIGN)
+    msgbox(format("SWITCHING STATION\nStaff only. The door is locked."), MSGBOX_SIGN)
+}
+
+script PowerPlant_EventScript_HallDoor {
+    msgbox(format("GENERATING HALL\nStaff only. The door is locked."), MSGBOX_SIGN)
+}
+
+script PowerPlant_EventScript_Board {
+    msgbox(format("It's a power board. Its light is a steady blue."), MSGBOX_SIGN)
 }
 
 script PowerPlant_EventScript_Npc1 {
@@ -15,4 +23,16 @@ script PowerPlant_EventScript_Npc1 {
 
 script PowerPlant_EventScript_Npc2 {
     msgbox(format("Voltorb keep rolling in from the hills. We think the hum of the generators attracts them."), MSGBOX_NPC)
+}
+
+script PowerPlant_EventScript_QuayWorker {
+    msgbox(format("Blades, bolts, cable drums. It all comes in by sea and leaves from this quay."), MSGBOX_NPC)
+}
+
+script PowerPlant_EventScript_SwitchyardWorker {
+    msgbox(format("Every light in Tosa goes through this yard. Please don't lean on anything that buzzes."), MSGBOX_NPC)
+}
+
+script PowerPlant_EventScript_BeachMan {
+    msgbox(format("It's the only bit of beach here. I come to watch the turbines go round."), MSGBOX_NPC)
 }

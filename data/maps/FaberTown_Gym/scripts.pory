@@ -107,7 +107,7 @@ script FaberTown_Gym_EventScript_Defeated {
     setflag(FLAG_BADGE02_GET)
     setvar(VAR_0x8008, 2)
     call(Common_EventScript_SetGymTrainers)                 // Ah Seng, Nurul and Kittisak stand down (Dewford's slots)
-    msgbox(format("{PLAYER} received the Meru Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
+    msgbox(format("{PLAYER} received the Triumph Badge!"))
     return
 }
 

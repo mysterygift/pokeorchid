@@ -83,6 +83,8 @@ extern const struct Tileset gTileset_DesalinationBoiler;
 extern const struct Tileset gTileset_DesalinationInside;
 extern const struct Tileset gTileset_DesalinationRuin;
 extern const struct Tileset gTileset_WindPowerPlant;
+extern const struct Tileset gTileset_PowerPlantOutside;
+extern const struct Tileset gTileset_PowerPlantTurbines;
 extern const struct Tileset gTileset_TimahGym;
 extern const struct Tileset gTileset_FaberGym;
 extern const struct Tileset gTileset_CorralGym;

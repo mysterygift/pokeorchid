@@ -120,10 +120,8 @@ MoongroveCity_Gym_EventScript_Boat_Text_0:
 
 MoongroveCity_Gym_EventScript_Defeated_Text_0:
 # 29 "data/maps/MoongroveCity_Gym/scripts.pory"
-	.string "{PLAYER} received the Tork Gym\n"
-	.string "Badge!\p"
-	.string "(Placeholder Gym: the badge flag is\n"
-	.string "set.)$"
+	.string "{PLAYER} received the Tectonic\n"
+	.string "Badge!$"
 
 MoongroveCity_Gym_EventScript_Guide_Text_0:
 # 37 "data/maps/MoongroveCity_Gym/scripts.pory"

@@ -924,6 +924,26 @@ static const struct SpriteFrameImage sPicTable_ContestJudge[] = {
     overworld_ascending_frames(gObjectEventPic_ContestJudge, 2, 4),
 };
 
+// Orchid: still S N W, steps S S N N W W, leaning S S N N W W (left or away first), falling. sAnimTable_Balancing
+static const struct SpriteFrameImage sPicTable_BrendanBalancing[] = {
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 5),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 10),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 6),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 7),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 11),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 12),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 8),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 9),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 13),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 14),
+    overworld_frame(gObjectEventPic_BrendanBalancing, 4, 4, 15),
+};
+
 static const struct SpriteFrameImage sPicTable_BrendanWatering[] = {
     overworld_frame(gObjectEventPic_BrendanWatering, 4, 4, 0),
     overworld_frame(gObjectEventPic_BrendanWatering, 4, 4, 2),
@@ -934,6 +954,25 @@ static const struct SpriteFrameImage sPicTable_BrendanWatering[] = {
     overworld_frame(gObjectEventPic_BrendanWatering, 4, 4, 3),
     overworld_frame(gObjectEventPic_BrendanWatering, 4, 4, 5),
     overworld_frame(gObjectEventPic_BrendanWatering, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_MayBalancing[] = {
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 5),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 10),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 6),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 7),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 11),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 12),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 8),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 9),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 13),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 14),
+    overworld_frame(gObjectEventPic_MayBalancing, 4, 4, 15),
 };
 
 static const struct SpriteFrameImage sPicTable_MayWatering[] = {
@@ -1666,6 +1705,14 @@ static const struct SpriteFrameImage sPicTable_Captain[] = {
     overworld_ascending_frames(gObjectEventPic_Captain, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_WorkerM[] = {
+    overworld_ascending_frames(gObjectEventPic_WorkerM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_WorkerF[] = {
+    overworld_ascending_frames(gObjectEventPic_WorkerF, 2, 4),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {
@@ -1834,14 +1881,6 @@ static const struct SpriteFrameImage sPicTable_Woman2Frlg[] = {
 
 static const struct SpriteFrameImage sPicTable_OldMan1[] = {
     overworld_ascending_frames(gObjectEventPic_OldMan1, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_WorkerM[] = {
-    overworld_ascending_frames(gObjectEventPic_WorkerM, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_WorkerF[] = {
-    overworld_ascending_frames(gObjectEventPic_WorkerF, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_BeautyFrlg[] = {

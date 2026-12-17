@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "event_scripts.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
 #include "fldeff.h"
@@ -19,298 +20,426 @@
 
 static EWRAM_DATA bool8 sHasVisitedMapBefore = FALSE;
 static EWRAM_DATA bool8 sAllocedBg0TilemapBuffer = FALSE;
+static EWRAM_INIT u8 sPreviewArea = MPS_COUNT;       // the place the player is in, MPS_COUNT if it has no preview
+static EWRAM_DATA bool8 sPreviewPending = FALSE;
+static EWRAM_DATA bool8 sPreviewJustShown = FALSE;
 
 static void Task_MapPreviewScreen_FadeIn(u8 taskId);
 
-static const u8 sViridianForestMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/viridian_forest/tiles.png", ".gbapal");
-static const u8 sViridianForestMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/viridian_forest/tiles.png", ".4bpp.smol");
-static const u8 sViridianForestMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/viridian_forest/tilemap.bin.smolTM");
-static const u8 sRockTunnelMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/rock_tunnel/tiles.png", ".gbapal");
-static const u8 sRockTunnelMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/rock_tunnel/tiles.png", ".4bpp.smol");
-static const u8 sRockTunnelMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/rock_tunnel/tilemap.bin.smolTM");
-static const u8 sRocketHideoutMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/rocket_hideout/tiles.png", ".gbapal");
-static const u8 sRocketHideoutMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/rocket_hideout/tiles.png", ".4bpp.smol");
-static const u8 sRocketHideoutMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/rocket_hideout/tilemap.bin.smolTM");
+static const u8 sKantuFallsMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/kantu_falls/tiles.png", ".gbapal");
+static const u8 sKantuFallsMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/kantu_falls/tiles.png", ".4bpp.smol");
+static const u8 sKantuFallsMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/kantu_falls/tilemap.bin.smolTM");
+static const u8 sMtBatokMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/mt_batok/tiles.png", ".gbapal");
+static const u8 sMtBatokMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/mt_batok/tiles.png", ".4bpp.smol");
+static const u8 sMtBatokMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/mt_batok/tilemap.bin.smolTM");
+static const u8 sAbandonedHouseMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/abandoned_house/tiles.png", ".gbapal");
+static const u8 sAbandonedHouseMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/abandoned_house/tiles.png", ".4bpp.smol");
+static const u8 sAbandonedHouseMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/abandoned_house/tilemap.bin.smolTM");
+static const u8 sRailwayTunnelsMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/railway_tunnels/tiles.png", ".gbapal");
+static const u8 sRailwayTunnelsMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/railway_tunnels/tiles.png", ".4bpp.smol");
+static const u8 sRailwayTunnelsMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/railway_tunnels/tilemap.bin.smolTM");
 static const u8 sPowerPlantMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/power_plant/tiles.png", ".gbapal");
 static const u8 sPowerPlantMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/power_plant/tiles.png", ".4bpp.smol");
 static const u8 sPowerPlantMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/power_plant/tilemap.bin.smolTM");
-static const u8 sPokemonMansionMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/pokemon_mansion/tiles.png", ".gbapal");
-static const u8 sPokemonMansionMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/pokemon_mansion/tiles.png", ".4bpp.smol");
-static const u8 sPokemonMansionMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/pokemon_mansion/tilemap.bin.smolTM");
-static const u8 sPokemonTowerMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/pokemon_tower/tiles.png", ".gbapal");
-static const u8 sPokemonTowerMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/pokemon_tower/tiles.png", ".4bpp.smol");
-static const u8 sPokemonTowerMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/pokemon_tower/tilemap.bin.smolTM");
-static const u8 sSilphCoMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/silph_co/tiles.png", ".gbapal");
-static const u8 sSilphCoMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/silph_co/tiles.png", ".4bpp.smol");
-static const u8 sSilphCoMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/silph_co/tilemap.bin.smolTM");
-static const u8 sMtMoonMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/mt_moon/tiles.png", ".gbapal");
-static const u8 sMtMoonMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/mt_moon/tiles.png", ".4bpp.smol");
-static const u8 sMtMoonMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/mt_moon/tilemap.bin.smolTM");
-static const u8 sSeafoamIslandsMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/seafoam_islands/tiles.png", ".gbapal");
-static const u8 sSeafoamIslandsMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/seafoam_islands/tiles.png", ".4bpp.smol");
-static const u8 sSeafoamIslandsMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/seafoam_islands/tilemap.bin.smolTM");
-static const u8 sRocketWarehouseMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/rocket_warehouse/tiles.png", ".gbapal");
-static const u8 sRocketWarehouseMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/rocket_warehouse/tiles.png", ".4bpp.smol");
-static const u8 sRocketWarehouseMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/rocket_warehouse/tilemap.bin.smolTM");
-static const u8 sVictoryRoadMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/victory_road/tiles.png", ".gbapal");
-static const u8 sVictoryRoadMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/victory_road/tiles.png", ".4bpp.smol");
-static const u8 sVictoryRoadMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/victory_road/tilemap.bin.smolTM");
+static const u8 sMoongroveMarshMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/moongrove_marsh/tiles.png", ".gbapal");
+static const u8 sMoongroveMarshMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/moongrove_marsh/tiles.png", ".4bpp.smol");
+static const u8 sMoongroveMarshMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/moongrove_marsh/tilemap.bin.smolTM");
+static const u8 sHiddenBaseMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/hidden_base/tiles.png", ".gbapal");
+static const u8 sHiddenBaseMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/hidden_base/tiles.png", ".4bpp.smol");
+static const u8 sHiddenBaseMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/hidden_base/tilemap.bin.smolTM");
+static const u8 sControlTowerMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/control_tower/tiles.png", ".gbapal");
+static const u8 sControlTowerMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/control_tower/tiles.png", ".4bpp.smol");
+static const u8 sControlTowerMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/control_tower/tilemap.bin.smolTM");
+static const u8 sColdStorageMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/cold_storage/tiles.png", ".gbapal");
+static const u8 sColdStorageMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/cold_storage/tiles.png", ".4bpp.smol");
+static const u8 sColdStorageMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/cold_storage/tilemap.bin.smolTM");
+static const u8 sRoute401MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route401/tiles.png", ".gbapal");
+static const u8 sRoute401MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route401/tiles.png", ".4bpp.smol");
+static const u8 sRoute401MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route401/tilemap.bin.smolTM");
+static const u8 sRoute402MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route402/tiles.png", ".gbapal");
+static const u8 sRoute402MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route402/tiles.png", ".4bpp.smol");
+static const u8 sRoute402MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route402/tilemap.bin.smolTM");
+static const u8 sRoute403MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route403/tiles.png", ".gbapal");
+static const u8 sRoute403MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route403/tiles.png", ".4bpp.smol");
+static const u8 sRoute403MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route403/tilemap.bin.smolTM");
+static const u8 sRoute404MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route404/tiles.png", ".gbapal");
+static const u8 sRoute404MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route404/tiles.png", ".4bpp.smol");
+static const u8 sRoute404MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route404/tilemap.bin.smolTM");
+static const u8 sRoute405MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route405/tiles.png", ".gbapal");
+static const u8 sRoute405MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route405/tiles.png", ".4bpp.smol");
+static const u8 sRoute405MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route405/tilemap.bin.smolTM");
+static const u8 sRoute406MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route406/tiles.png", ".gbapal");
+static const u8 sRoute406MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route406/tiles.png", ".4bpp.smol");
+static const u8 sRoute406MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route406/tilemap.bin.smolTM");
+static const u8 sRoute407MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route407/tiles.png", ".gbapal");
+static const u8 sRoute407MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route407/tiles.png", ".4bpp.smol");
+static const u8 sRoute407MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route407/tilemap.bin.smolTM");
+static const u8 sRoute408MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route408/tiles.png", ".gbapal");
+static const u8 sRoute408MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route408/tiles.png", ".4bpp.smol");
+static const u8 sRoute408MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route408/tilemap.bin.smolTM");
+static const u8 sRoute409MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route409/tiles.png", ".gbapal");
+static const u8 sRoute409MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route409/tiles.png", ".4bpp.smol");
+static const u8 sRoute409MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route409/tilemap.bin.smolTM");
+static const u8 sRoute410MapPreviewPalette[] = INCGFX_U8("graphics/map_preview/route410/tiles.png", ".gbapal");
+static const u8 sRoute410MapPreviewTiles[] = INCGFX_U8("graphics/map_preview/route410/tiles.png", ".4bpp.smol");
+static const u8 sRoute410MapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/route410/tilemap.bin.smolTM");
+static const u8 sMtDrakeMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/mt_drake/tiles.png", ".gbapal");
+static const u8 sMtDrakeMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/mt_drake/tiles.png", ".4bpp.smol");
+static const u8 sMtDrakeMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/mt_drake/tilemap.bin.smolTM");
+static const u8 sFrigoCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/frigo_cave/tiles.png", ".gbapal");
+static const u8 sFrigoCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/frigo_cave/tiles.png", ".4bpp.smol");
+static const u8 sFrigoCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/frigo_cave/tilemap.bin.smolTM");
+static const u8 sTiksiTempleMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/tiksi_temple/tiles.png", ".gbapal");
+static const u8 sTiksiTempleMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/tiksi_temple/tiles.png", ".4bpp.smol");
+static const u8 sTiksiTempleMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/tiksi_temple/tilemap.bin.smolTM");
+static const u8 sGavaniPathMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/gavani_path/tiles.png", ".gbapal");
+static const u8 sGavaniPathMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/gavani_path/tiles.png", ".4bpp.smol");
+static const u8 sGavaniPathMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/gavani_path/tilemap.bin.smolTM");
+static const u8 sFerrumShrineMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/ferrum_shrine/tiles.png", ".gbapal");
+static const u8 sFerrumShrineMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/ferrum_shrine/tiles.png", ".4bpp.smol");
+static const u8 sFerrumShrineMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/ferrum_shrine/tilemap.bin.smolTM");
+static const u8 sRegolisShrineMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/regolis_shrine/tiles.png", ".gbapal");
+static const u8 sRegolisShrineMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/regolis_shrine/tiles.png", ".4bpp.smol");
+static const u8 sRegolisShrineMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/regolis_shrine/tilemap.bin.smolTM");
+static const u8 sRimbaWoodMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/rimba_wood/tiles.png", ".gbapal");
+static const u8 sRimbaWoodMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/rimba_wood/tiles.png", ".4bpp.smol");
+static const u8 sRimbaWoodMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/rimba_wood/tilemap.bin.smolTM");
+static const u8 sTanobyDeltaMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/tanoby_delta/tiles.png", ".gbapal");
+static const u8 sTanobyDeltaMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/tanoby_delta/tiles.png", ".4bpp.smol");
+static const u8 sTanobyDeltaMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/tanoby_delta/tilemap.bin.smolTM");
+static const u8 sOldTunnelsMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/old_tunnels/tiles.png", ".gbapal");
+static const u8 sOldTunnelsMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/old_tunnels/tiles.png", ".4bpp.smol");
+static const u8 sOldTunnelsMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/old_tunnels/tilemap.bin.smolTM");
+static const u8 sLakeRasaMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/lake_rasa/tiles.png", ".gbapal");
+static const u8 sLakeRasaMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/lake_rasa/tiles.png", ".4bpp.smol");
+static const u8 sLakeRasaMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/lake_rasa/tilemap.bin.smolTM");
+static const u8 sLakeIngatMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/lake_ingat/tiles.png", ".gbapal");
+static const u8 sLakeIngatMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/lake_ingat/tiles.png", ".4bpp.smol");
+static const u8 sLakeIngatMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/lake_ingat/tilemap.bin.smolTM");
+static const u8 sLakeTekadMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/lake_tekad/tiles.png", ".gbapal");
+static const u8 sLakeTekadMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/lake_tekad/tiles.png", ".4bpp.smol");
+static const u8 sLakeTekadMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/lake_tekad/tilemap.bin.smolTM");
+static const u8 sChallengersTrailMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/challengers_trail/tiles.png", ".gbapal");
+static const u8 sChallengersTrailMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/challengers_trail/tiles.png", ".4bpp.smol");
+static const u8 sChallengersTrailMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/challengers_trail/tilemap.bin.smolTM");
+static const u8 sPokemonLeagueMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/pokemon_league/tiles.png", ".gbapal");
+static const u8 sPokemonLeagueMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/pokemon_league/tiles.png", ".4bpp.smol");
+static const u8 sPokemonLeagueMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/pokemon_league/tilemap.bin.smolTM");
+static const u8 sAllotmentsMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/allotments/tiles.png", ".gbapal");
+static const u8 sAllotmentsMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/allotments/tiles.png", ".4bpp.smol");
+static const u8 sAllotmentsMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/allotments/tilemap.bin.smolTM");
 static const u8 sMtEmberMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/mt_ember/tiles.png", ".gbapal");
 static const u8 sMtEmberMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/mt_ember/tiles.png", ".4bpp.smol");
 static const u8 sMtEmberMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/mt_ember/tilemap.bin.smolTM");
-static const u8 sSafariZoneMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/safari_zone/tiles.png", ".gbapal");
-static const u8 sSafariZoneMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/safari_zone/tiles.png", ".4bpp.smol");
-static const u8 sSafariZoneMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/safari_zone/tilemap.bin.smolTM");
-static const u8 sMoneanChamberMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/monean_chamber/tiles.png", ".gbapal");
-static const u8 sMoneanChamberMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/monean_chamber/tiles.png", ".4bpp.smol");
-static const u8 sMoneanChamberMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/monean_chamber/tilemap.bin.smolTM");
-static const u8 sDottedHoleMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/dotted_hole/tiles.png", ".gbapal");
-static const u8 sDottedHoleMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/dotted_hole/tiles.png", ".4bpp.smol");
-static const u8 sDottedHoleMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/dotted_hole/tilemap.bin.smolTM");
-static const u8 sCeruleanCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/cerulean_cave/tiles.png", ".gbapal");
-static const u8 sCeruleanCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/cerulean_cave/tiles.png", ".4bpp.smol");
-static const u8 sCeruleanCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/cerulean_cave/tilemap.bin.smolTM");
-static const u8 sDiglettsCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/digletts_cave/tiles.png", ".gbapal");
-static const u8 sDiglettsCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/digletts_cave/tiles.png", ".4bpp.smol");
-static const u8 sDiglettsCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/digletts_cave/tilemap.bin.smolTM");
-static const u8 sLostCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/lost_cave/tiles.png", ".gbapal");
-static const u8 sLostCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/lost_cave/tiles.png", ".4bpp.smol");
-static const u8 sLostCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/lost_cave/tilemap.bin.smolTM");
 static const u8 sBerryForestMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/berry_forest/tiles.png", ".gbapal");
 static const u8 sBerryForestMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/berry_forest/tiles.png", ".4bpp.smol");
 static const u8 sBerryForestMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/berry_forest/tilemap.bin.smolTM");
 static const u8 sIcefallCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/icefall_cave/tiles.png", ".gbapal");
 static const u8 sIcefallCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/icefall_cave/tiles.png", ".4bpp.smol");
 static const u8 sIcefallCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/icefall_cave/tilemap.bin.smolTM");
-static const u8 sAlteringCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/altering_cave/tiles.png", ".gbapal");
-static const u8 sAlteringCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/altering_cave/tiles.png", ".4bpp.smol");
-static const u8 sAlteringCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/altering_cave/tilemap.bin.smolTM");
+static const u8 sDottedHoleMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/dotted_hole/tiles.png", ".gbapal");
+static const u8 sDottedHoleMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/dotted_hole/tiles.png", ".4bpp.smol");
+static const u8 sDottedHoleMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/dotted_hole/tilemap.bin.smolTM");
+static const u8 sTanobyChambersMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/tanoby_chambers/tiles.png", ".gbapal");
+static const u8 sTanobyChambersMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/tanoby_chambers/tiles.png", ".4bpp.smol");
+static const u8 sTanobyChambersMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/tanoby_chambers/tilemap.bin.smolTM");
+static const u8 sRocketWarehouseMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/rocket_warehouse/tiles.png", ".gbapal");
+static const u8 sRocketWarehouseMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/rocket_warehouse/tiles.png", ".4bpp.smol");
+static const u8 sRocketWarehouseMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/rocket_warehouse/tilemap.bin.smolTM");
 
+// Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
+// the ROM, in graphics/map_preview/frlg_originals.
 static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
-    [MPS_VIRIDIAN_FOREST] = {
-        .mapsec = MAPSEC_VIRIDIAN_FOREST,
-        .type = MPS_TYPE_FADE_IN,
-        .flagId = FLAG_WORLD_MAP_VIRIDIAN_FOREST,
-        .tilesptr = sViridianForestMapPreviewTiles,
-        .tilemapptr = sViridianForestMapPreviewTilemap,
-        .palptr = sViridianForestMapPreviewPalette
+    [MPS_KANTU_FALLS] = {
+        .mapsec = MAPSEC_KANTU_FALLS,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sKantuFallsMapPreviewTiles,
+        .tilemapptr = sKantuFallsMapPreviewTilemap,
+        .palptr = sKantuFallsMapPreviewPalette
     },
-    [MPS_MT_MOON] = {
-        .mapsec = MAPSEC_MT_MOON,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_MT_MOON_1F,
-        .tilesptr = sMtMoonMapPreviewTiles,
-        .tilemapptr = sMtMoonMapPreviewTilemap,
-        .palptr = sMtMoonMapPreviewPalette
+    [MPS_MT_BATOK] = {
+        .mapsec = MAPSEC_MT_BATOK,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sMtBatokMapPreviewTiles,
+        .tilemapptr = sMtBatokMapPreviewTilemap,
+        .palptr = sMtBatokMapPreviewPalette
     },
-    [MPS_DIGLETTS_CAVE] = {
-        .mapsec = MAPSEC_DIGLETTS_CAVE,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_DIGLETTS_CAVE_B1F,
-        .tilesptr = sDiglettsCaveMapPreviewTiles,
-        .tilemapptr = sDiglettsCaveMapPreviewTilemap,
-        .palptr = sDiglettsCaveMapPreviewPalette
+    [MPS_ABANDONED_HOUSE] = {
+        .mapsec = MAPSEC_ABANDONED_HOUSE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sAbandonedHouseMapPreviewTiles,
+        .tilemapptr = sAbandonedHouseMapPreviewTilemap,
+        .palptr = sAbandonedHouseMapPreviewPalette
     },
-    [MPS_ROCK_TUNNEL] = {
-        .mapsec = MAPSEC_ROCK_TUNNEL,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_ROCK_TUNNEL_1F,
-        .tilesptr = sRockTunnelMapPreviewTiles,
-        .tilemapptr = sRockTunnelMapPreviewTilemap,
-        .palptr = sRockTunnelMapPreviewPalette
-    },
-    [MPS_POKEMON_TOWER] = {
-        .mapsec = MAPSEC_POKEMON_TOWER,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_POKEMON_TOWER_1F,
-        .tilesptr = sPokemonTowerMapPreviewTiles,
-        .tilemapptr = sPokemonTowerMapPreviewTilemap,
-        .palptr = sPokemonTowerMapPreviewPalette
-    },
-    [MPS_SAFARI_ZONE] = {
-        .mapsec = MAPSEC_KANTO_SAFARI_ZONE,
-        .type = MPS_TYPE_FADE_IN,
-        .flagId = FLAG_WORLD_MAP_SAFARI_ZONE_CENTER,
-        .tilesptr = sSafariZoneMapPreviewTiles,
-        .tilemapptr = sSafariZoneMapPreviewTilemap,
-        .palptr = sSafariZoneMapPreviewPalette
-    },
-    [MPS_SEAFOAM_ISLANDS] = {
-        .mapsec = MAPSEC_SEAFOAM_ISLANDS,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SEAFOAM_ISLANDS_1F,
-        .tilesptr = sSeafoamIslandsMapPreviewTiles,
-        .tilemapptr = sSeafoamIslandsMapPreviewTilemap,
-        .palptr = sSeafoamIslandsMapPreviewPalette
-    },
-    [MPS_POKEMON_MANSION] = {
-        .mapsec = MAPSEC_POKEMON_MANSION,
-        .type = MPS_TYPE_FADE_IN,
-        .flagId = FLAG_WORLD_MAP_POKEMON_MANSION_1F,
-        .tilesptr = sPokemonMansionMapPreviewTiles,
-        .tilemapptr = sPokemonMansionMapPreviewTilemap,
-        .palptr = sPokemonMansionMapPreviewPalette
-    },
-    [MPS_ROCKET_HIDEOUT] = {
-        .mapsec = MAPSEC_ROCKET_HIDEOUT,
-        .type = MPS_TYPE_FADE_IN,
-        .flagId = FLAG_WORLD_MAP_ROCKET_HIDEOUT_B1F,
-        .tilesptr = sRocketHideoutMapPreviewTiles,
-        .tilemapptr = sRocketHideoutMapPreviewTilemap,
-        .palptr = sRocketHideoutMapPreviewPalette
-    },
-    [MPS_SILPH_CO] = {
-        .mapsec = MAPSEC_SILPH_CO,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SILPH_CO_1F,
-        .tilesptr = sSilphCoMapPreviewTiles,
-        .tilemapptr = sSilphCoMapPreviewTilemap,
-        .palptr = sSilphCoMapPreviewPalette
-    },
-    [MPS_VICTORY_ROAD] = {
-        .mapsec = MAPSEC_KANTO_VICTORY_ROAD,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_VICTORY_ROAD_1F,
-        .tilesptr = sVictoryRoadMapPreviewTiles,
-        .tilemapptr = sVictoryRoadMapPreviewTilemap,
-        .palptr = sVictoryRoadMapPreviewPalette
-    },
-    [MPS_CERULEAN_CAVE] = {
-        .mapsec = MAPSEC_CERULEAN_CAVE,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_CERULEAN_CAVE_1F,
-        .tilesptr = sCeruleanCaveMapPreviewTiles,
-        .tilemapptr = sCeruleanCaveMapPreviewTilemap,
-        .palptr = sCeruleanCaveMapPreviewPalette
+    [MPS_RAILWAY_TUNNELS] = {
+        .mapsec = MAPSEC_RAILWAY_TUNNELS,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRailwayTunnelsMapPreviewTiles,
+        .tilemapptr = sRailwayTunnelsMapPreviewTilemap,
+        .palptr = sRailwayTunnelsMapPreviewPalette
     },
     [MPS_POWER_PLANT] = {
-        .mapsec = MAPSEC_POWER_PLANT,
-        .type = MPS_TYPE_FADE_IN,
-        .flagId = FLAG_WORLD_MAP_POWER_PLANT,
+        .mapsec = MAPSEC_TOSA_POWER_PLANT,
+        .type = MPS_TYPE_BASIC,
         .tilesptr = sPowerPlantMapPreviewTiles,
         .tilemapptr = sPowerPlantMapPreviewTilemap,
         .palptr = sPowerPlantMapPreviewPalette
     },
+    [MPS_MOONGROVE_MARSH] = {
+        .mapsec = MAPSEC_MOONGROVE_MARSH,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sMoongroveMarshMapPreviewTiles,
+        .tilemapptr = sMoongroveMarshMapPreviewTilemap,
+        .palptr = sMoongroveMarshMapPreviewPalette
+    },
+    [MPS_HIDDEN_BASE] = {
+        .mapsec = MAPSEC_CHANGU_AIRPORT,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Hidden Base"),
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sHiddenBaseMapPreviewTiles,
+        .tilemapptr = sHiddenBaseMapPreviewTilemap,
+        .palptr = sHiddenBaseMapPreviewPalette
+    },
+    [MPS_CONTROL_TOWER] = {
+        .mapsec = MAPSEC_CHANGU_AIRPORT,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Control Tower"),
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sControlTowerMapPreviewTiles,
+        .tilemapptr = sControlTowerMapPreviewTilemap,
+        .palptr = sControlTowerMapPreviewPalette
+    },
+    [MPS_COLD_STORAGE] = {
+        .mapsec = MAPSEC_TOSA_PORT,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Cold Storage"),
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sColdStorageMapPreviewTiles,
+        .tilemapptr = sColdStorageMapPreviewTilemap,
+        .palptr = sColdStorageMapPreviewPalette
+    },
+    [MPS_ROUTE_401] = {
+        .mapsec = MAPSEC_ROUTE_401,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute401MapPreviewTiles,
+        .tilemapptr = sRoute401MapPreviewTilemap,
+        .palptr = sRoute401MapPreviewPalette
+    },
+    [MPS_ROUTE_402] = {
+        .mapsec = MAPSEC_ROUTE_402,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute402MapPreviewTiles,
+        .tilemapptr = sRoute402MapPreviewTilemap,
+        .palptr = sRoute402MapPreviewPalette
+    },
+    [MPS_ROUTE_403] = {
+        .mapsec = MAPSEC_ROUTE_403,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute403MapPreviewTiles,
+        .tilemapptr = sRoute403MapPreviewTilemap,
+        .palptr = sRoute403MapPreviewPalette
+    },
+    [MPS_ROUTE_404] = {
+        .mapsec = MAPSEC_ROUTE_404,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute404MapPreviewTiles,
+        .tilemapptr = sRoute404MapPreviewTilemap,
+        .palptr = sRoute404MapPreviewPalette
+    },
+    [MPS_ROUTE_405] = {
+        .mapsec = MAPSEC_ROUTE_405,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute405MapPreviewTiles,
+        .tilemapptr = sRoute405MapPreviewTilemap,
+        .palptr = sRoute405MapPreviewPalette
+    },
+    [MPS_ROUTE_406] = {
+        .mapsec = MAPSEC_ROUTE_406,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute406MapPreviewTiles,
+        .tilemapptr = sRoute406MapPreviewTilemap,
+        .palptr = sRoute406MapPreviewPalette
+    },
+    [MPS_ROUTE_407] = {
+        .mapsec = MAPSEC_ROUTE_407,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute407MapPreviewTiles,
+        .tilemapptr = sRoute407MapPreviewTilemap,
+        .palptr = sRoute407MapPreviewPalette
+    },
+    [MPS_ROUTE_408] = {
+        .mapsec = MAPSEC_ROUTE_408,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute408MapPreviewTiles,
+        .tilemapptr = sRoute408MapPreviewTilemap,
+        .palptr = sRoute408MapPreviewPalette
+    },
+    [MPS_ROUTE_409] = {
+        .mapsec = MAPSEC_ROUTE_409,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute409MapPreviewTiles,
+        .tilemapptr = sRoute409MapPreviewTilemap,
+        .palptr = sRoute409MapPreviewPalette
+    },
+    [MPS_ROUTE_410] = {
+        .mapsec = MAPSEC_ROUTE_410,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRoute410MapPreviewTiles,
+        .tilemapptr = sRoute410MapPreviewTilemap,
+        .palptr = sRoute410MapPreviewPalette
+    },
+    [MPS_MT_DRAKE] = {
+        .mapsec = MAPSEC_MT_DRAKE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sMtDrakeMapPreviewTiles,
+        .tilemapptr = sMtDrakeMapPreviewTilemap,
+        .palptr = sMtDrakeMapPreviewPalette
+    },
+    [MPS_FRIGO_CAVE] = {
+        .mapsec = MAPSEC_FRIGO_CAVE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sFrigoCaveMapPreviewTiles,
+        .tilemapptr = sFrigoCaveMapPreviewTilemap,
+        .palptr = sFrigoCaveMapPreviewPalette
+    },
+    [MPS_TIKSI_TEMPLE] = {
+        .mapsec = MAPSEC_TIKSI_TEMPLE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sTiksiTempleMapPreviewTiles,
+        .tilemapptr = sTiksiTempleMapPreviewTilemap,
+        .palptr = sTiksiTempleMapPreviewPalette
+    },
+    [MPS_GAVANI_PATH] = {
+        .mapsec = MAPSEC_GAVANI_PATH,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sGavaniPathMapPreviewTiles,
+        .tilemapptr = sGavaniPathMapPreviewTilemap,
+        .palptr = sGavaniPathMapPreviewPalette
+    },
+    [MPS_FERRUM_SHRINE] = {
+        .mapsec = MAPSEC_FERRUM_SHRINE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sFerrumShrineMapPreviewTiles,
+        .tilemapptr = sFerrumShrineMapPreviewTilemap,
+        .palptr = sFerrumShrineMapPreviewPalette
+    },
+    [MPS_REGOLIS_SHRINE] = {
+        .mapsec = MAPSEC_REGOLIS_SHRINE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRegolisShrineMapPreviewTiles,
+        .tilemapptr = sRegolisShrineMapPreviewTilemap,
+        .palptr = sRegolisShrineMapPreviewPalette
+    },
+    [MPS_RIMBA_WOOD] = {
+        .mapsec = MAPSEC_RIMBA_WOOD,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRimbaWoodMapPreviewTiles,
+        .tilemapptr = sRimbaWoodMapPreviewTilemap,
+        .palptr = sRimbaWoodMapPreviewPalette
+    },
+    [MPS_TANOBY_DELTA] = {
+        .mapsec = MAPSEC_TANOBY_DELTA,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sTanobyDeltaMapPreviewTiles,
+        .tilemapptr = sTanobyDeltaMapPreviewTilemap,
+        .palptr = sTanobyDeltaMapPreviewPalette
+    },
+    [MPS_OLD_TUNNELS] = {
+        .mapsec = MAPSEC_OLD_TUNNELS,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sOldTunnelsMapPreviewTiles,
+        .tilemapptr = sOldTunnelsMapPreviewTilemap,
+        .palptr = sOldTunnelsMapPreviewPalette
+    },
+    [MPS_LAKE_RASA] = {
+        .mapsec = MAPSEC_LAKE_RASA,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sLakeRasaMapPreviewTiles,
+        .tilemapptr = sLakeRasaMapPreviewTilemap,
+        .palptr = sLakeRasaMapPreviewPalette
+    },
+    [MPS_LAKE_INGAT] = {
+        .mapsec = MAPSEC_LAKE_INGAT,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sLakeIngatMapPreviewTiles,
+        .tilemapptr = sLakeIngatMapPreviewTilemap,
+        .palptr = sLakeIngatMapPreviewPalette
+    },
+    [MPS_LAKE_TEKAD] = {
+        .mapsec = MAPSEC_LAKE_TEKAD,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sLakeTekadMapPreviewTiles,
+        .tilemapptr = sLakeTekadMapPreviewTilemap,
+        .palptr = sLakeTekadMapPreviewPalette
+    },
+    [MPS_CHALLENGERS_TRAIL] = {
+        .mapsec = MAPSEC_CHALLENGERS_TRAIL,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sChallengersTrailMapPreviewTiles,
+        .tilemapptr = sChallengersTrailMapPreviewTilemap,
+        .palptr = sChallengersTrailMapPreviewPalette
+    },
+    [MPS_POKEMON_LEAGUE] = {
+        .mapsec = MAPSEC_LEAGUE_SUMMIT,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sPokemonLeagueMapPreviewTiles,
+        .tilemapptr = sPokemonLeagueMapPreviewTilemap,
+        .palptr = sPokemonLeagueMapPreviewPalette
+    },
+    [MPS_ALLOTMENTS] = {
+        .mapsec = MAPSEC_PINESTAMP_TOWN,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Allotments"),
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sAllotmentsMapPreviewTiles,
+        .tilemapptr = sAllotmentsMapPreviewTilemap,
+        .palptr = sAllotmentsMapPreviewPalette
+    },
     [MPS_MT_EMBER] = {
         .mapsec = MAPSEC_MT_EMBER,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_MT_EMBER_EXTERIOR,
+        .type = MPS_TYPE_BASIC,
         .tilesptr = sMtEmberMapPreviewTiles,
         .tilemapptr = sMtEmberMapPreviewTilemap,
         .palptr = sMtEmberMapPreviewPalette
     },
-    [MPS_ROCKET_WAREHOUSE] = {
-        .mapsec = MAPSEC_ROCKET_WAREHOUSE,
-        .type = MPS_TYPE_FADE_IN,
-        .flagId = FLAG_WORLD_MAP_THREE_ISLAND_BERRY_FOREST,
-        .tilesptr = sRocketWarehouseMapPreviewTiles,
-        .tilemapptr = sRocketWarehouseMapPreviewTilemap,
-        .palptr = sRocketWarehouseMapPreviewPalette
-    },
-    [MPS_MONEAN_CHAMBER] = {
-        .mapsec = MAPSEC_MONEAN_CHAMBER,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,
-        .tilesptr = sMoneanChamberMapPreviewTiles,
-        .tilemapptr = sMoneanChamberMapPreviewTilemap,
-        .palptr = sMoneanChamberMapPreviewPalette
-    },
-    [MPS_DOTTED_HOLE] = {
-        .mapsec = MAPSEC_DOTTED_HOLE,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SIX_ISLAND_DOTTED_HOLE_1F,
-        .tilesptr = sDottedHoleMapPreviewTiles,
-        .tilemapptr = sDottedHoleMapPreviewTilemap,
-        .palptr = sDottedHoleMapPreviewPalette
-    },
     [MPS_BERRY_FOREST] = {
         .mapsec = MAPSEC_BERRY_FOREST,
-        .type = MPS_TYPE_FADE_IN,
-        .flagId = FLAG_WORLD_MAP_THREE_ISLAND_BERRY_FOREST,
+        .type = MPS_TYPE_BASIC,
         .tilesptr = sBerryForestMapPreviewTiles,
         .tilemapptr = sBerryForestMapPreviewTilemap,
         .palptr = sBerryForestMapPreviewPalette
     },
     [MPS_ICEFALL_CAVE] = {
         .mapsec = MAPSEC_ICEFALL_CAVE,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE,
+        .type = MPS_TYPE_BASIC,
         .tilesptr = sIcefallCaveMapPreviewTiles,
         .tilemapptr = sIcefallCaveMapPreviewTilemap,
         .palptr = sIcefallCaveMapPreviewPalette
     },
-    [MPS_LOST_CAVE] = {
-        .mapsec = MAPSEC_LOST_CAVE,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_FIVE_ISLAND_LOST_CAVE_ENTRANCE,
-        .tilesptr = sLostCaveMapPreviewTiles,
-        .tilemapptr = sLostCaveMapPreviewTilemap,
-        .palptr = sLostCaveMapPreviewPalette
+    [MPS_DOTTED_HOLE] = {
+        .mapsec = MAPSEC_DOTTED_HOLE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sDottedHoleMapPreviewTiles,
+        .tilemapptr = sDottedHoleMapPreviewTilemap,
+        .palptr = sDottedHoleMapPreviewPalette
     },
-    [MPS_ALTERING_CAVE] = {
-        .mapsec = MAPSEC_ALTERING_CAVE_FRLG,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SIX_ISLAND_ALTERING_CAVE,
-        .tilesptr = sAlteringCaveMapPreviewTiles,
-        .tilemapptr = sAlteringCaveMapPreviewTilemap,
-        .palptr = sAlteringCaveMapPreviewPalette
+    [MPS_TANOBY_CHAMBERS] = {
+        .mapsec = MAPSEC_TANOBY_CHAMBERS,
+        .byMap = TRUE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sTanobyChambersMapPreviewTiles,
+        .tilemapptr = sTanobyChambersMapPreviewTilemap,
+        .palptr = sTanobyChambersMapPreviewPalette
     },
-    [MPS_PATTERN_BUSH] = {
-        .mapsec = MAPSEC_PATTERN_BUSH,
-        .type = MPS_TYPE_FADE_IN,
-        .flagId = FLAG_WORLD_MAP_SIX_ISLAND_PATTERN_BUSH,
-        .tilesptr = sViridianForestMapPreviewTiles,
-        .tilemapptr = sViridianForestMapPreviewTilemap,
-        .palptr = sViridianForestMapPreviewPalette
+    [MPS_ROCKET_WAREHOUSE] = {
+        .mapsec = MAPSEC_ROCKET_WAREHOUSE,
+        .byMap = TRUE,
+        .type = MPS_TYPE_BASIC,
+        .tilesptr = sRocketWarehouseMapPreviewTiles,
+        .tilemapptr = sRocketWarehouseMapPreviewTilemap,
+        .palptr = sRocketWarehouseMapPreviewPalette
     },
-    [MPS_LIPTOO_CHAMBER] = {
-        .mapsec = MAPSEC_LIPTOO_CHAMBER,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,
-        .tilesptr = sMoneanChamberMapPreviewTiles,
-        .tilemapptr = sMoneanChamberMapPreviewTilemap,
-        .palptr = sMoneanChamberMapPreviewPalette
-    },
-    [MPS_WEEPTH_CHAMBER] = {
-        .mapsec = MAPSEC_WEEPTH_CHAMBER,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,
-        .tilesptr = sMoneanChamberMapPreviewTiles,
-        .tilemapptr = sMoneanChamberMapPreviewTilemap,
-        .palptr = sMoneanChamberMapPreviewPalette
-    },
-    [MPS_TDILFORD_CHAMBER] = {
-        .mapsec = MAPSEC_DILFORD_CHAMBER,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,
-        .tilesptr = sMoneanChamberMapPreviewTiles,
-        .tilemapptr = sMoneanChamberMapPreviewTilemap,
-        .palptr = sMoneanChamberMapPreviewPalette
-    },
-    [MPS_SCUFIB_CHAMBER] = {
-        .mapsec = MAPSEC_SCUFIB_CHAMBER,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,
-        .tilesptr = sMoneanChamberMapPreviewTiles,
-        .tilemapptr = sMoneanChamberMapPreviewTilemap,
-        .palptr = sMoneanChamberMapPreviewPalette
-    },
-    [MPS_RIXY_CHAMBER] = {
-        .mapsec = MAPSEC_RIXY_CHAMBER,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,
-        .tilesptr = sMoneanChamberMapPreviewTiles,
-        .tilemapptr = sMoneanChamberMapPreviewTilemap,
-        .palptr = sMoneanChamberMapPreviewPalette
-    },
-    [MPS_VIAPOIS_CHAMBER] = {
-        .mapsec = MAPSEC_VIAPOIS_CHAMBER,
-        .type = MPS_TYPE_CAVE,
-        .flagId = FLAG_WORLD_MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER,
-        .tilesptr = sMoneanChamberMapPreviewTiles,
-        .tilemapptr = sMoneanChamberMapPreviewTilemap,
-        .palptr = sMoneanChamberMapPreviewPalette
-    }
 };
 
 static const struct WindowTemplate sMapNameWindow = {
@@ -339,44 +468,123 @@ static const struct BgTemplate sMapPreviewBgTemplate[1] = {
     }
 };
 
-bool32 ShouldRunMapPreview(void)
-{
-    if (MPS_ENABLE_MAP_PREVIEWS && FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE && GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId)
-        return TRUE;
+STATIC_ASSERT(MPS_COUNT <= 8 * sizeof(((struct SaveBlock3 *)0)->mapPreviewsSeen), MapPreviewsSeenIsBigEnough);
 
-    return FALSE;
-}
-
-static u8 GetMapPreviewScreenIdx(mapsec_u8_t mapsec)
+// The preview of any map, or MPS_COUNT. Places that share their city's map section go by the map instead.
+static u32 GetMapPreviewId(u32 mapGroup, u32 mapNum)
 {
-    s32 i;
+    const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum);
+    u32 i;
+
+    switch ((mapGroup << 8) | mapNum)
+    {
+    case MAP_CHANGU_AIRPORT_HIDDEN_BASE:
+    case MAP_CHANGU_AIRPORT_HIDDEN_BASE_B1F:
+    case MAP_CHANGU_AIRPORT_HIDDEN_BASE_B2F:
+        return MPS_HIDDEN_BASE;
+    case MAP_CHANGU_AIRPORT_TOWER:
+    case MAP_CHANGU_AIRPORT_TOWER_FLOORS:
+    case MAP_CHANGU_AIRPORT_TOWER_LIFT:
+        return MPS_CONTROL_TOWER;
+    case MAP_COLD_STORAGE_TEST:
+        return MPS_COLD_STORAGE;
+    case MAP_PINESTAMP_ALLOTMENTS:
+        return MPS_ALLOTMENTS;
+    case MAP_FIVE_ISLAND_ROCKET_WAREHOUSE: // indoors, but a place of its own
+        return MPS_ROCKET_WAREHOUSE;
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER: // one picture for the seven, each with its own name on it
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER:
+    case MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER:
+        return MPS_TANOBY_CHAMBERS;
+    case MAP_FRIGO_CAVE_EXTERIOR: // its preview waits for the cave
+        return MPS_COUNT;
+    }
+
+    if (header->mapType == MAP_TYPE_INDOOR) // houses, and gatehouses on the way in
+        return MPS_COUNT;
 
     for (i = 0; i < MPS_COUNT; i++)
     {
-        if (sMapPreviewScreenData[i].mapsec == mapsec)
-        {
+        if (!sMapPreviewScreenData[i].byMap && sMapPreviewScreenData[i].mapsec == header->regionMapSectionId)
             return i;
-        }
     }
     return MPS_COUNT;
 }
 
+static u32 GetCurrentMapPreviewId(void)
+{
+    return GetMapPreviewId((u8)gSaveBlock1Ptr->location.mapGroup, (u8)gSaveBlock1Ptr->location.mapNum);
+}
+
+static bool32 HasSeenMapPreview(u32 id)
+{
+    return (gSaveBlock3Ptr->mapPreviewsSeen[id / 8] >> (id % 8)) & 1;
+}
+
+// Called once for each change of map, by a warp or on foot, as soon as the new location is set.
+// Caves and buildings show their preview whenever they're entered from somewhere else, and open-air places only the first time.
+void MapPreview_OnChangeMap(void)
+{
+    u32 group = (u8)gSaveBlock1Ptr->location.mapGroup, num = (u8)gSaveBlock1Ptr->location.mapNum;
+    u32 id = GetMapPreviewId(group, num);
+    enum MapType mapType = Overworld_GetMapHeaderByGroupAndId(group, num)->mapType;
+
+    sPreviewJustShown = FALSE;
+    if (id == MPS_COUNT && mapType == MAP_TYPE_INDOOR) // in a house or a gatehouse the player hasn't left the area yet
+        return;
+    if (id == sPreviewArea)
+        return;
+    sPreviewArea = id;
+    sPreviewPending = id != MPS_COUNT && !(IsMapTypeOutdoors(mapType) && HasSeenMapPreview(id));
+}
+
+// A loaded save starts where it left off, with no preview.
+void MapPreview_OnContinue(void)
+{
+    sPreviewArea = GetCurrentMapPreviewId();
+    sPreviewPending = FALSE;
+    sPreviewJustShown = FALSE;
+}
+
+bool32 ShouldRunMapPreview(void)
+{
+    return MPS_ENABLE_MAP_PREVIEWS && sPreviewPending && !FlagGet(FLAG_HIDE_MAP_NAME_POPUP) && GetCurrentMapPreviewId() != MPS_COUNT;
+}
+
+// The preview has the name on it already
+bool32 MapPreview_ReplacesNamePopup(void)
+{
+    return sPreviewJustShown || ShouldRunMapPreview();
+}
+
+// Walking over the edge of a map loads nothing, so there the preview comes up after the first step.
+bool32 TryStartWalkInMapPreview(void)
+{
+    if (!ShouldRunMapPreview())
+        return FALSE;
+    ScriptContext_SetupScript(EventScript_WalkInMapPreview);
+    return TRUE;
+}
+
+// For EventScript_WalkInMapPreview, once the screen is black. Like a warp it leaves the field's windows alone: without them
+// the name's window would bring a tilemap of its own and hide the picture. The heap is reset on the way back.
+void ShowWalkInMapPreview(void)
+{
+    SetMainCallback2(CB2_DoChangeMap);
+    gMain.savedCallback = CB2_ReturnToFieldContinueScript;
+}
+
 bool32 CurrentMapHasPreviewScreen(enum MapPreviewScreenType type)
 {
-    u8 idx;
+    u32 id = GetCurrentMapPreviewId();
 
-    idx = GetMapPreviewScreenIdx(gMapHeader.regionMapSectionId);
-    if (idx != MPS_COUNT)
-    {
-        if (type == MPS_TYPE_ANY)
-            return TRUE;
-        else
-            return sMapPreviewScreenData[idx].type == type ? TRUE : FALSE;
-    }
-    else
-    {
+    if (id == MPS_COUNT)
         return FALSE;
-    }
+    return type == MPS_TYPE_ANY || sMapPreviewScreenData[id].type == type;
 }
 
 void MapPreview_InitBgs(void)
@@ -387,9 +595,8 @@ void MapPreview_InitBgs(void)
 
 void MapPreview_LoadGfx(mapsec_u8_t mapsec)
 {
-    u8 idx;
+    u32 idx = GetCurrentMapPreviewId();
 
-    idx = GetMapPreviewScreenIdx(mapsec);
     if (idx != MPS_COUNT)
     {
         ResetTempTileDataBuffers();
@@ -440,7 +647,12 @@ u16 MapPreview_CreateMapNameWindow(mapsec_u8_t mapsec)
     u8 color[0];
     #endif
 
-    GetMapName(gStringVar4, mapsec, 0);
+    u32 idx = GetCurrentMapPreviewId();
+
+    if (idx != MPS_COUNT && sMapPreviewScreenData[idx].name != NULL)
+        StringCopy(gStringVar4, sMapPreviewScreenData[idx].name);
+    else
+        GetMapName(gStringVar4, mapsec, 0);
     // Use a longer window size if the map name is too long to fit.
     fontId = GetFontIdToFit(gStringVar4, FONT_NORMAL, 0, 104);
     stringWidth = GetStringWidth(fontId, gStringVar4, 0);
@@ -469,9 +681,22 @@ u16 MapPreview_CreateMapNameWindow(mapsec_u8_t mapsec)
 #define tMapSecId   data[3]
 #define tWindowId   data[4]
 
+static bool32 IsEnteringCave(void)
+{
+    return GetMapPairFadeToType(GetLastUsedWarpMapType(), GetCurrentMapType());
+}
+
+static bool32 IsLeavingCave(void)
+{
+    return GetMapPairFadeFromType(GetLastUsedWarpMapType(), GetCurrentMapType());
+}
+
 void RunMapPreviewScreenNonFade(u8 mapSecId)
 {
     u8 taskId = CreateTask(Task_MapPreviewScreen_NonFade, 0);
+
+    sPreviewPending = FALSE;
+    sPreviewJustShown = TRUE;
     gTasks[taskId].tMapSecId = mapSecId;
 }
 
@@ -491,7 +716,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
     case 1:
         if (!MapPreview_IsGfxLoadFinished())
         {
-            u8 idx = GetMapPreviewScreenIdx(tMapSecId);
+            u32 idx = GetCurrentMapPreviewId();
 
             if (!sMapPreviewScreenData[idx].nameDisabled)
             {
@@ -504,7 +729,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
     case 2:
         if (!IsDma3ManagerBusyWithBgCopy())
         {
-            if (CurrentMapHasPreviewScreen(MPS_TYPE_CAVE))
+            if (IsEnteringCave()) // the way in has faded to white
                 BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_WHITE);
             else
                 BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
@@ -516,7 +741,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
     case 3:
         if (!UpdatePaletteFade())
         {
-            tDuration = MapPreview_GetDuration(tMapSecId);
+            tDuration = MapPreview_GetDuration();
             tState++;
         }
         break;
@@ -524,7 +749,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
         tCounter++;
         if (tCounter > tDuration || JOY_NEW(B_BUTTON))
         {
-            if (CurrentMapHasPreviewScreen(MPS_TYPE_CAVE))
+            if (IsEnteringCave() || IsLeavingCave())
                 BeginNormalPaletteFade(PALETTES_ALL, -2, 0, 16, RGB_WHITE);
             else
                 BeginNormalPaletteFade(PALETTES_ALL, MPS_BASIC_FADE_SPEED, 0, 16, RGB_BLACK);
@@ -540,7 +765,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
                 data[i] = 0;
             }
             MapPreview_Unload(tWindowId);
-            if (CurrentMapHasPreviewScreen(MPS_TYPE_CAVE))
+            if (IsEnteringCave())
                 gTasks[taskId].func = Task_EnterCaveTransition2;
             else
                 SetMainCallback2(gMain.savedCallback);
@@ -567,7 +792,7 @@ void Task_MapPreviewScreen_NonFade(u8 taskId)
 void RunMapPreviewScreenFadeIn(mapsec_u8_t mapsec)
 {
     u8 taskId;
-    u8 idx = GetMapPreviewScreenIdx(mapsec);
+    u32 idx = GetCurrentMapPreviewId();
 
     taskId = CreateTask(Task_MapPreviewScreen_FadeIn, 0);
     gTasks[taskId].tBGPriority = GetBgAttribute(0, BG_ATTR_PRIORITY);
@@ -576,7 +801,7 @@ void RunMapPreviewScreenFadeIn(mapsec_u8_t mapsec)
     gTasks[taskId].tDISPCNT = GetGpuReg(REG_OFFSET_DISPCNT);
     gTasks[taskId].tWININ = GetGpuReg(REG_OFFSET_WININ);
     gTasks[taskId].tWINOUT = GetGpuReg(REG_OFFSET_WINOUT);
-    gTasks[taskId].tDuration = MapPreview_GetDuration(mapsec);
+    gTasks[taskId].tDuration = MapPreview_GetDuration();
     gTasks[taskId].tBlendTgt1 = 16;
     gTasks[taskId].tBlendTgt2 = 0;
     SetBgAttribute(0, BG_ATTR_PRIORITY, 0);
@@ -686,34 +911,17 @@ static void Task_MapPreviewScreen_FadeIn(u8 taskId)
 #undef tDuration
 #undef tWindowId
 
-u16 MapPreview_GetDuration(mapsec_u8_t mapsec)
+u16 MapPreview_GetDuration(void)
 {
-    u8 idx;
-    u16 flagId;
+    u32 id = GetCurrentMapPreviewId();
 
-    idx = GetMapPreviewScreenIdx(mapsec);
-
-    if (idx == MPS_COUNT)
+    if (id == MPS_COUNT)
         return 0;
+    if (HasSeenMapPreview(id))
+        return MPS_DURATION_SHORT;
 
-    flagId = sMapPreviewScreenData[idx].flagId;
-
-    if (flagId == MPS_FLAG_NULL)
-    {
-        return MPS_DURATION_NO_FLAG;
-    }
-    else
-    {
-        if (!FlagGet(flagId))
-        {
-            FlagSet(flagId);
-            return MPS_DURATION_LONG;
-        }
-        else
-        {
-            return MPS_DURATION_SHORT;
-        }
-    }
+    gSaveBlock3Ptr->mapPreviewsSeen[id / 8] |= 1 << (id % 8);
+    return MPS_DURATION_LONG;
 }
 
 void MapPreview_SetFlag(u16 flagId)
@@ -767,7 +975,7 @@ static void Task_MapPreviewScreen_Script(u8 taskId)
     case 1:
         if (!MapPreview_IsGfxLoadFinished() && !IsDma3ManagerBusyWithBgCopy())
         {
-            u8 idx = GetMapPreviewScreenIdx(gMapHeader.regionMapSectionId);
+            u32 idx = GetCurrentMapPreviewId();
 
             if (!sMapPreviewScreenData[idx].nameDisabled)
             {

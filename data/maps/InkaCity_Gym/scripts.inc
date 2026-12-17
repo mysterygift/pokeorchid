@@ -512,8 +512,7 @@ InkaCity_Gym_EventScript_TerminalMenu_Text_4:
 
 InkaCity_Gym_EventScript_Defeated_Text_0:
 # 218 "data/maps/InkaCity_Gym/scripts.pory"
-	.string "{PLAYER} received the Frea Gym\n"
-	.string "Badge!$"
+	.string "{PLAYER} received the Frost Badge!$"
 
 InkaCity_Gym_EventScript_WayDown_Text_0:
 # 226 "data/maps/InkaCity_Gym/scripts.pory"

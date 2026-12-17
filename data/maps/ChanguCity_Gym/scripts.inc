@@ -903,8 +903,7 @@ ChanguCity_Gym_EventScript_Lift_Text_10:
 
 ChanguCity_Gym_EventScript_Defeated_Text_0:
 # 305 "data/maps/ChanguCity_Gym/scripts.pory"
-	.string "{PLAYER} received the Larry Gym\n"
-	.string "Badge!$"
+	.string "{PLAYER} received the Plain Badge!$"
 
 ChanguCity_Gym_EventScript_Defeated_Text_1:
 # 308 "data/maps/ChanguCity_Gym/scripts.pory"
