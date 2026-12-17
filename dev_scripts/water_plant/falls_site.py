@@ -76,7 +76,7 @@ DEEPS.update({c: W.E2 for c in set(kit.meta(SH, 0x170).convert("RGB").get_flatte
 DEEPS.update({c: W.E3 for c in set(kit.meta(SH, 0x171).convert("RGB").get_flattened_data()) if c not in DEEPS})
 
 
-ROUTE304 = False                                                # whether Route 304's road carries on to the stairs. Sheet 13 has it; the owner hasn't said yet
+ROUTE304 = True                                                 # Route 304's road carries on to the stairs, at every stage (the owner: "Yes to all")
 
 
 def road(m, to_yard=True):

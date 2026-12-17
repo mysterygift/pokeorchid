@@ -83,7 +83,7 @@ Each is one message box. "Plan" lines are the plan's own, word for word except w
 - The first person in each of the fourteen towns has a line of their own at stage 6, about the rally and looking after the Reserve. They're in `water_plant.md`, "The water limits, town by town". The second person keeps the line from stages 3 to 6.
 - Faber Town's worker and Senoko City's boy have new stage 7 lines, because theirs were about Kantu Falls.
 - The names of the stages stay. The debug menu calls 6 "Rebuilding" and 7 "Reopened".
-- Inka City has no stage 6 lines of its own yet. Those go with the rebuilt plant.
+- Inka City's stage 6 lines came with the rebuilt plant (W6b).
 
 **Why one plan line changed:** the fisherman in Moongrove City stands on a path, so "I've got water up to my knees" looked wrong.
 
@@ -185,6 +185,8 @@ In the emulator, on a test build of the same code: the launch from all four side
 
 Kantu Falls is look C, as the owner picked it: "Yes, use it". **Nobody asked the owner about the Reserve's wells by name.** They're in a commit of their own, so they can be left out.
 
+**Stage 7 at the falls still has the first outside.** The owner wants a nicer one: sheet 17 has three to pick from.
+
 | Stage | Kantu Falls | North Tosa Reserve |
 |---|---|---|
 | 1 | A board, and an official beside it | Two officials by the sign |
@@ -215,9 +217,9 @@ Every line from the workers, officials, visitors and planting children, and the 
 
 Every block the two maps had keeps its number and its tiles in the new sets, so the rest of each map is untouched. The squares that the maps next door show are the same at every stage.
 
-### Adding Route 304's road
+### Route 304's road
 
-Set `ROUTE304 = True` in `falls_site.py` and run `install_site.py falls`. That does stages 2 to 7. Stages 0 and 1 use the map's own layout, so the same road has to be drawn there too: sand along y 40 and 41 from x 53 to the border. It only uses General's tiles, so Route 304 shows it correctly.
+It runs along y 40 and 41 from the border to the stairs at every stage. `install_site.py road` laid it on the map's own layout, for stages 0 and 1, and `install_site.py falls` has it in the other six. It only uses General's tiles, so Route 304 shows it correctly.
 
 ### Tested
 

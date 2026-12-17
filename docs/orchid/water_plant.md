@@ -284,7 +284,7 @@ The map is `KantuFalls`, 65 x 84. The site goes on **the east lawn**, the big em
 - the way up from the footbridge at (37, 58), which goes round the south of the site and up its east side;
 - the last seven columns, x 58 to 64. Route 304 shows those before the map changes, so they can only use General's tiles and have to look the same at every stage.
 
-**Whether Route 304's road carries on to the stairs is still open.** It stops dead at the border today. With it, the road would run along y 40 and 41 to the foot of the stairs at (53, 39), at every stage. W3 is built without it: from stage 3 a track goes from the yard up to the stairs and stops there.
+**Route 304's road runs on to the stairs,** at every stage. It used to stop dead at the border. It follows y 40 and 41 to the foot of the stairs at (53, 39). From stage 3 a track branches off it down to the yard.
 
 **The site is about 13 x 17 squares,** x 41 to 53 and y 43 to 60, in the corner between the cliff and the pool. The pump house is x 41 to 47 and y 43 to 50. The beds are x 49 to 52, and the yard is y 52 and 53. Both benches go. `dev_scripts/water_plant/falls_site.py` checks at every stage that you can still walk from the footbridge to the stairs, the door, the pool and Route 304.
 
@@ -550,6 +550,8 @@ The second line still works: it's only heard between the arrest and the centre o
 The owner's decision, 17 December 2026: the half-built site at Kantu Falls is turned into a visitor centre for the Reserve, full of children, parents and Trainers, with Rangers explaining small displays of places in Tosa. How it's done is a suggestion. It's phase W6c, and it opens at stage 7.
 
 ### Outside
+
+**Being redrawn.** Sheet 17 has three versions on the pump house's own footprint, made by `centre_out.py`: A, one big thatched roof with a gable over the doors; B, a garden on the roof and glass below; C, a thatched hall between two garden wings. All three have a veranda, two ponds with a boardwalk between them, and a plank bridge over the stream. Until one's picked, the game has the older outside described here.
 
 The pump house gets its roof, a thatched timber front and green doors. **The two filter beds become ponds,** with reeds, lilies and wild Lotad and Marill in them. The pipe from the pool has gone, and the stream runs there instead.
 
@@ -880,8 +882,9 @@ Still to come, with their phases: the Industrial Park with Marlin Co.'s door and
 
 ## Questions for the owner
 
-- Should Route 304's road carry on to the stairs at Kantu Falls? (Sheet 13 shows it.)
-- The mockups on sheets 3 to 9, 14 and 15 are waiting for an answer.
+- Which outside should the visitor centre have: A, B or C on sheet 17?
+
+The owner's answer on the second round, 17 December 2026: "Yes to all but let's give the outdoor visitor centre a nicer look it needs more finesse." That covers the centre's room (sheet 14), the melting Peak (15), Courtney's room (9), the heater puzzle (6) and Route 304's road. Sheets 4, 7 and 8 weren't asked about, so show anything in them that differs from 5, 6 and 9 first.
 
 What I've taken for granted is below, so say if any of it is wrong.
 
