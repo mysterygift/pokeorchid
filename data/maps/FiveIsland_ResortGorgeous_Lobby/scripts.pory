@@ -7,6 +7,10 @@ mapscripts FiveIsland_ResortGorgeous_Lobby_MapScripts {
         if (var(VAR_SEVII_FIVE) != SEVII_FIVE_CAVE) {
             setflag(FLAG_TEMP_11)
         }
+        // chapter 7: the guests have all gone home
+        if (var(VAR_SEVII_STORY) >= SEVII_STORY_WEATHER && var(VAR_SEVII_LAB) < SEVII_LAB_OFF) {
+            setflag(FLAG_TEMP_12)
+        }
     }
     MAP_SCRIPT_ON_LOAD {
         if (var(VAR_SEVII_FIVE) < SEVII_FIVE_CAVE) {
@@ -20,6 +24,11 @@ mapscripts FiveIsland_ResortGorgeous_Lobby_MapScripts {
 
 script FiveIsland_ResortGorgeous_Lobby_EventScript_Desk {
     lockall
+    if (var(VAR_SEVII_STORY) >= SEVII_STORY_WEATHER && var(VAR_SEVII_LAB) < SEVII_LAB_OFF) {
+        msgbox(format("Good evening! You can have any room you like. You can have all of them.\pThe guests went home on the last boat. The owner's upstairs. He says he's expecting you."))
+        releaseall
+        end
+    }
     if (var(VAR_SEVII_FIVE) == SEVII_FIVE_CAVE) {
         msgbox(format("Good evening! The gentleman by the cellar stairs isn't one of our guests, I'm afraid. He came in through the garden.\pHe asked if I could hear crying. I told him it was the boiler. It's only towels down there!\p…\pThat's what I was told to say. I've never been down."))
     } elif (var(VAR_SEVII_FIVE) >= SEVII_FIVE_GYM_OPEN) {

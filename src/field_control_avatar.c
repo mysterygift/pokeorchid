@@ -189,6 +189,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (WaterPlant_TryCall()) // Orchid: Meru rings about the river, in whichever town the player reaches
         return TRUE;
 
+    if (SeviiStory_TryCall()) // Orchid: Celio rings once Holon's done, and the weather turns
+        return TRUE;
+
     if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
         return TRUE;
     if (input->tookStep && InkaGym_TryRide()) // Orchid: Inka City Gym, onto a platform

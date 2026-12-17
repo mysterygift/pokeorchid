@@ -1,4 +1,11 @@
 mapscripts SevenIsland_SevaultCanyon_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        // S10: the Excadrill dug further than anybody told Crag. Lee's key opens it
+        if (var(VAR_SEVII_STORY) >= SEVII_STORY_KEY) {
+            setmetatile(11, 2, 0x09F, TRUE)
+            setmetatile(11, 3, 0x0A7, FALSE)
+        }
+    }
     MAP_SCRIPT_ON_TRANSITION {
         // the League is on: Grand Table is here, and so is Crag
         if (flag(FLAG_SEVII_LEAGUE_SIGNED) && var(VAR_SEVII_SEVEN) == 0) {

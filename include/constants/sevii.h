@@ -107,6 +107,8 @@
 #define FLAG_ITEM_SEVII_NAVEL_ROCK_SACRED_ASH (SEVII_FLAGS_NINE + 0x0A)
 #define FLAG_ITEM_SEVII_NAVEL_ROCK_BIG_NUGGET (SEVII_FLAGS_NINE + 0x0B)
 #define SEVII_FLAGS_LAB             (SEVII_FLAGS_START + 0x110) // S10: the laboratory, 32
+#define FLAG_SEVII_LAB_FABA_GONE    (SEVII_FLAGS_LAB + 0x00) // Faba's been taken away, and Lee with him
+#define FLAG_ITEM_SEVII_LAB_MAX_REVIVE (SEVII_FLAGS_LAB + 0x01)
 #define SEVII_FLAGS_SHRINES         (SEVII_FLAGS_START + 0x130) // S11: the shrines and the caves, 32
 #define SEVII_FLAGS_CUP             (SEVII_FLAGS_START + 0x150) // S12: the Navel Cup, 16
 #define SEVII_FLAGS_DAILY           (SEVII_FLAGS_START + 0x160) // cleared every day, 32
@@ -153,6 +155,8 @@
 #define SEVII_SEVEN_DONE            5 // the walls have been read
 #define SEVII_NINE_TICKET           1 // the Rock is open: a ticket, or the keeper's word
 #define SEVII_NINE_GYM_OPEN         2 // the measurers have gone from the top, and Lance is in his Gym
+#define SEVII_LAB_OFF               1 // Faba's beaten and the machine's off: the weather clears
+#define SEVII_LAB_DONE              2 // Looker and Anabel have been, and the player has the gems for Celio
 
 // each Gym's puzzle: which way it's set. 0x10 to 0x17, in the Badges' order
 #define VAR_SEVII_GYM_PUZZLES       (SEVII_VARS_START + 0x10)

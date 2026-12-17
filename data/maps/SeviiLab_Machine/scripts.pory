@@ -1,0 +1,96 @@
+// The machine room under the strait (S10): Faba, the machine and the two gems, then Looker and Anabel. Chapters 8 and 9 meet here
+mapscripts SeviiLab_Machine_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_11)
+        setflag(FLAG_TEMP_12)
+        setflag(FLAG_TEMP_13)
+        setflag(FLAG_TEMP_14)
+    }
+}
+
+script SeviiLab_Machine_EventScript_Scene {
+    lockall
+    applymovement(LOCALID_LAB_FABA, Common_Movement_FaceDown)
+    waitmovement(0)
+    playse(SE_PIN)
+    applymovement(LOCALID_LAB_FABA, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    msgbox(format("Faba: You! The Champion of Tosa, the nuisance of Holon, and now the islands' favourite pet as well.\pFaba: Have you any idea what you've done? Eight Badges. Eight magnificent battles, each one siphoned, condensed and stored. You powered all of this. You're welcome.\pFaba: With the Ruby and the Sapphire at the focus, the stored energy reaches down. Under Mt. Ember, and under the sea. Groudon and Kyogre, roused at my command, and the world obliged at last to recognise genius.\pFaba: Nobody in Holon thanked me. Nobody here will, either. I have entirely stopped expecting it!"))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LAB_FABA, format("Unacceptable! Utterly, scientifically unacceptable!"))
+    msgbox(format("Faba: Don't touch that lever. That lever represents nine years of… Don't!"))
+    closemessage
+    playse(SE_M_SWAGGER)
+    msgbox(format("{PLAYER} pulled the big lever on the console."))
+    closemessage
+    setvar(VAR_0x8004, 2)
+    setvar(VAR_0x8005, 2)
+    setvar(VAR_0x8006, 12)
+    setvar(VAR_0x8007, 5)
+    special(ShakeCamera)
+    waitstate
+    msgbox(format("The domes went dark, one after another. Far below, something enormous turned over, and settled back to sleep."))
+    setvar(VAR_SEVII_LAB, SEVII_LAB_OFF)
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    clearflag(FLAG_TEMP_11)
+    clearflag(FLAG_TEMP_12)
+    clearflag(FLAG_TEMP_13)
+    clearflag(FLAG_TEMP_14)
+    addobject(LOCALID_LAB_LOOKER)
+    addobject(LOCALID_LAB_ANABEL)
+    addobject(LOCALID_LAB_LEE)
+    addobject(LOCALID_LAB_POLICEMAN)
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown)
+    waitmovement(0)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("Looker: Aha! Nobody is moving! Except you, {PLAYER}. You may move a little.\pAnabel: Dr. Faba, you'll come with us now. Mr. Lee has told us everything, and he asked to come along.\pLee: I rang them myself, partner. Turns out I do have a conscience. It was very expensive.\pLooker: The international police thanks you for your cooperating! You are very thanked."))
+    applymovement(LOCALID_LAB_FABA, Common_Movement_FaceDown)
+    waitmovement(0)
+    msgbox(format("Faba: Finally, somebody thanks somebody. And it isn't me."))
+    msgbox(format("Anabel: The Ruby and the Sapphire belong to the islands. Would you take them back to Celio, {PLAYER}? He'll know where they go."))
+    giveitem(ITEM_RUBY)
+    giveitem(ITEM_SAPPHIRE)
+    msgbox(format("Anabel: We'll take it from here. Thank you. That's from all of us."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_LAB_FABA)
+    removeobject(LOCALID_LAB_LOOKER)
+    removeobject(LOCALID_LAB_ANABEL)
+    removeobject(LOCALID_LAB_LEE)
+    removeobject(LOCALID_LAB_POLICEMAN)
+    setflag(FLAG_SEVII_LAB_FABA_GONE)
+    setvar(VAR_SEVII_LAB, SEVII_LAB_DONE)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+script SeviiLab_Machine_EventScript_Faba {
+    msgbox(format("Faba: Not now. I'm concentrating."), MSGBOX_NPC)
+}
+
+script SeviiLab_Machine_EventScript_Police {
+    end
+}
+
+script SeviiLab_Machine_EventScript_Machine {
+    if (var(VAR_SEVII_LAB) >= SEVII_LAB_OFF) {
+        msgbox(format("The console is dark. The big lever is down, and somebody has taped it there."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A console of dials, and one big lever. Behind it, in the middle dome, a Ruby and a Sapphire turn slowly round each other."), MSGBOX_SIGN)
+    }
+}
+
+script SeviiLab_Machine_EventScript_Dome {
+    if (var(VAR_SEVII_LAB) >= SEVII_LAB_OFF) {
+        msgbox(format("The dome is cold to the touch."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The dome is warm, and it hums. The sound seems to come from a long way down."), MSGBOX_SIGN)
+    }
+}
+
+script SeviiLab_Machine_EventScript_Shelves {
+    msgbox(format("Notebooks in very small handwriting. Every page ends the same way: “and nobody said thank you.”"), MSGBOX_SIGN)
+}

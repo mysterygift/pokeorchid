@@ -12303,22 +12303,30 @@ Zubat
 Level: 30
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_GRUNT_JAGGED_PASS ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt M
+=== TRAINER_MIREL ===
+Name: Mirel
+Class: Holon Researcher
+Pic: Holon Researcher
 Gender: Male
-Music: Magma
+Music: Holon
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Poochyena
-Level: 22
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Electivire
+Level: 69
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Earthquake
 
-Numel
-Level: 22
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Magmortar
+Level: 69
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flamethrower
+- Thunderbolt
+- Focus Blast
+- Psychic
 
 === TRAINER_KAMALA ===
 Name: Kamala
@@ -12500,31 +12508,63 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Extreme Speed
 - Close Combat
 
-=== TRAINER_GRUNT_MT_CHIMNEY_2 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
+=== TRAINER_TOVE ===
+Name: Tove
+Class: Holon Researcher
+Pic: Holon Researcher
+Gender: Female
+Music: Holon
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Zubat
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bronzong
+Level: 68
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gyro Ball
+- Earthquake
+- Psychic
+- Trick Room
 
-=== TRAINER_CLARENCE ===
-Name: Clarence
-Class: Swimmer M
-Pic: Swimmer M
+Klefki
+Level: 68
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flash Cannon
+- Dazzling Gleam
+- Spikes
+- Thunder Wave
+
+Metang
+Level: 69
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Agility
+
+=== TRAINER_ARKEN ===
+Name: Arken
+Class: Holon Researcher
+Pic: Holon Researcher
 Gender: Male
-Music: Swimmer
+Music: Holon
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Sharpedo
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Magnezone
+Level: 68
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
+
+Porygon-Z
+Level: 69
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Tri Attack
+- Ice Beam
+- Thunderbolt
+- Nasty Plot
 
 === TRAINER_RADEK ===
 Name: Radek
@@ -12619,35 +12659,124 @@ Wobbuffet
 Level: 36
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_GRUNT_SPACE_CENTER_3 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt F
-Gender: Female
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Poochyena
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GRUNT_SPACE_CENTER_4 ===
-Name: Grunt
-Class: Team Magma
-Pic: Magma Grunt M
+=== TRAINER_LAB_FABA ===
+Name: Faba
+Class: Holon Leader
+Pic: Holon Leader Faba
 Gender: Male
-Music: Magma
+Music: Holon
+Items: Full Restore / Full Restore / Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Baltoy
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Hypno @ Leftovers
+Level: 73
+Ability: Insomnia
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Focus Blast
+- Nasty Plot
+- Hypnosis
+
+Claydol @ Light Clay
+Level: 73
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Reflect
+- Light Screen
+- Earth Power
+- Psychic
+
+Bruxish @ Life Orb
+Level: 74
+Ability: Dazzling
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic Fangs
+- Aqua Jet
+- Crunch
+- Ice Fang
+
+SPECIES_LEAFEON_DELTA @ Sitrus Berry
+Level: 74
+Ability: Leaf Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- Iron Head
+- X-Scissor
+- Swords Dance
+
+SPECIES_JOLTEON_DELTA @ Expert Belt
+Level: 74
+Ability: Volt Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Shadow Ball
+- Volt Switch
+
+SPECIES_METAGROSS_DELTA @ Weakness Policy
+Level: 75
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+
+=== TRAINER_TYCOON_LEE ===
+Name: Lee
+Class: Tycoon
+Pic: Hotelier
+Gender: Male
+Music: Suspicious
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
+
+Greedent @ Sitrus Berry
+Level: 70
+Ability: Cheek Pouch
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- Crunch
+- Earthquake
+- Swords Dance
+
+Swalot @ Black Sludge
+Level: 70
+Ability: Liquid Ooze
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Giga Drain
+- Yawn
+- Earthquake
+
+Honchkrow @ Scope Lens
+Level: 71
+Ability: Moxie
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sucker Punch
+- Brave Bird
+- Heat Wave
+- Superpower
+
+Persian @ Silk Scarf
+Level: 71
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Play Rough
+- U-turn
+- Knock Off
+
+Gholdengo @ Leftovers
+Level: 72
+Ability: Good as Gold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Make It Rain
+- Shadow Ball
+- Nasty Plot
+- Recover
 
 === TRAINER_QUIST ===
 Name: Quist

@@ -593,7 +593,7 @@
 #define TRAINER_GRUNT_SEAFLOOR_CAVERN_5     567  // FREE (Sevii)
 #define TRAINER_GRUNT_UNUSED                568  // FREE (Sevii)
 #define TRAINER_GRUNT_MT_PYRE_4             569  // FREE (Sevii)
-#define TRAINER_GRUNT_JAGGED_PASS           570  // FREE (Sevii)
+#define TRAINER_MIREL                       570  // Sevii: the laboratory under the strait (was TRAINER_GRUNT_JAGGED_PASS)
 #define TRAINER_KAMALA                      571
 #define TRAINER_BRENDEN                     572
 #define TRAINER_LILITH                      573
@@ -602,15 +602,15 @@
 #define TRAINER_ELKE                        576  // Route 407 (was TRAINER_LEONARDO)
 #define TRAINER_OSRIC                       577  // Route 407 (was TRAINER_ATHENA)
 #define TRAINER_CASIMIR                     578  // Route 407 (was TRAINER_HARRISON)
-#define TRAINER_GRUNT_MT_CHIMNEY_2          579  // FREE (Sevii)
-#define TRAINER_CLARENCE                    580  // FREE (Sevii)
+#define TRAINER_TOVE                        579  // Sevii: the laboratory under the strait (was TRAINER_GRUNT_MT_CHIMNEY_2)
+#define TRAINER_ARKEN                       580  // Sevii: the laboratory under the strait (was TRAINER_CLARENCE)
 #define TRAINER_RADEK                       581  // Route 407 (was TRAINER_TERRY)
 #define TRAINER_NATE                        582
 #define TRAINER_KATHLEEN                    583
 #define TRAINER_CLIFFORD                    584
 #define TRAINER_NICHOLAS                    585
-#define TRAINER_GRUNT_SPACE_CENTER_3        586  // FREE (Sevii)
-#define TRAINER_GRUNT_SPACE_CENTER_4        587  // FREE (Sevii)
+#define TRAINER_LAB_FABA                    586  // Sevii: the laboratory under the strait (was TRAINER_GRUNT_SPACE_CENTER_3)
+#define TRAINER_TYCOON_LEE                  587  // Sevii: Resort Gorgeous, his last battle (was TRAINER_GRUNT_SPACE_CENTER_4)
 #define TRAINER_QUIST                       588  // Sevii: Navel Rock, the top (was TRAINER_GRUNT_SPACE_CENTER_5)
 #define TRAINER_PELL                        589  // Sevii: Navel Rock, the top (was TRAINER_GRUNT_SPACE_CENTER_6)
 #define TRAINER_VARGA                       590  // Sevii: Navel Rock (was TRAINER_GRUNT_SPACE_CENTER_7)

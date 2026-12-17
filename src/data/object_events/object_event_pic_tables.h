@@ -1596,6 +1596,10 @@ static const struct SpriteFrameImage sPicTable_BigCounter[] = {
     overworld_frame(gObjectEventPic_BigCounter, 8, 8, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_Looker[] = {
+    overworld_ascending_frames(gObjectEventPic_Looker, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_PurpleMochi[] = {
     obj_frame_tiles(gObjectEventPic_PurpleMochi),
 };

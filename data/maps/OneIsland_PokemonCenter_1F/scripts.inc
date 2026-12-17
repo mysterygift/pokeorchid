@@ -95,270 +95,368 @@ OneIsland_PokemonCenter_1F_EventScript_Celio::
 # 50 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	faceplayer
 # 51 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	compare VAR_SEVII_LAB, SEVII_LAB_DONE
+	goto_if_eq OneIsland_PokemonCenter_1F_EventScript_Celio_3
+OneIsland_PokemonCenter_1F_EventScript_Celio_1:
+# 54 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	compare VAR_SEVII_STORY, SEVII_STORY_WEATHER
+	goto_if_eq OneIsland_PokemonCenter_1F_EventScript_Celio_7
+# 59 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	compare VAR_SEVII_STORY, SEVII_STORY_KEY
+	goto_if_eq OneIsland_PokemonCenter_1F_EventScript_Celio_10
+# 64 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	compare VAR_SEVII_STORY, SEVII_STORY_QUAKE
-	goto_if_ge OneIsland_PokemonCenter_1F_EventScript_Celio_2
-# 60 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	goto_if_set FLAG_SEVII_LEAGUE_SIGNED, OneIsland_PokemonCenter_1F_EventScript_Celio_5
-# 62 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	goto_if_set FLAG_SEVII_MET_CELIO, OneIsland_PokemonCenter_1F_EventScript_Celio_6
-# 65 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	setflag FLAG_SEVII_MET_CELIO
-# 66 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	msgbox OneIsland_PokemonCenter_1F_EventScript_Celio_Text_2, MSGBOX_DEFAULT
-# 67 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	playse SE_PIN
-# 68 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	applymovement LOCALID_ONE_ISLAND_CELIO, Common_Movement_ExclamationMark
-# 69 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	waitmovement 0
-# 70 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	msgbox OneIsland_PokemonCenter_1F_EventScript_Celio_Text_3, MSGBOX_DEFAULT
-OneIsland_PokemonCenter_1F_EventScript_Celio_4:
-# 72 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	applymovement LOCALID_ONE_ISLAND_CELIO, Common_Movement_FaceUp
+	goto_if_ge OneIsland_PokemonCenter_1F_EventScript_Celio_14
+OneIsland_PokemonCenter_1F_EventScript_Celio_12:
 # 73 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	goto_if_set FLAG_SEVII_LEAGUE_SIGNED, OneIsland_PokemonCenter_1F_EventScript_Celio_18
+# 75 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	goto_if_set FLAG_SEVII_MET_CELIO, OneIsland_PokemonCenter_1F_EventScript_Celio_19
+# 78 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	setflag FLAG_SEVII_MET_CELIO
+# 79 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_Celio_Text_4, MSGBOX_DEFAULT
+# 80 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	playse SE_PIN
+# 81 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	applymovement LOCALID_ONE_ISLAND_CELIO, Common_Movement_ExclamationMark
+# 82 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	waitmovement 0
-# 74 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 83 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_Celio_Text_5, MSGBOX_DEFAULT
+OneIsland_PokemonCenter_1F_EventScript_Celio_17:
+# 85 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	applymovement LOCALID_ONE_ISLAND_CELIO, Common_Movement_FaceUp
+# 86 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	waitmovement 0
+# 87 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	release
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_Celio_2:
 # 52 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	goto_if_unset FLAG_SEVII_CELIO_QUAKE, OneIsland_PokemonCenter_1F_EventScript_Celio_11
+	goto OneIsland_PokemonCenter_1F_EventScript_CelioEnd
+	goto OneIsland_PokemonCenter_1F_EventScript_Celio_1
+
+OneIsland_PokemonCenter_1F_EventScript_Celio_3:
+# 51 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	goto_if_unset FLAG_SEVII_ARC_FINISHED, OneIsland_PokemonCenter_1F_EventScript_Celio_2
+	goto OneIsland_PokemonCenter_1F_EventScript_Celio_1
+
+OneIsland_PokemonCenter_1F_EventScript_Celio_7:
 # 55 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	msgbox OneIsland_PokemonCenter_1F_EventScript_Celio_Text_0
-OneIsland_PokemonCenter_1F_EventScript_Celio_10:
-# 57 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 56 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	release
 	end
 
-OneIsland_PokemonCenter_1F_EventScript_Celio_5:
+OneIsland_PokemonCenter_1F_EventScript_Celio_10:
+# 60 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_Celio_Text_1
 # 61 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	release
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_Celio_13:
+# 65 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	goto_if_unset FLAG_SEVII_CELIO_QUAKE, OneIsland_PokemonCenter_1F_EventScript_Celio_24
+# 68 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_Celio_Text_2
+OneIsland_PokemonCenter_1F_EventScript_Celio_23:
+# 70 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	release
+	end
+
+OneIsland_PokemonCenter_1F_EventScript_Celio_14:
+# 64 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	compare VAR_SEVII_STORY, SEVII_STORY_FINISHED
+	goto_if_lt OneIsland_PokemonCenter_1F_EventScript_Celio_13
+	goto OneIsland_PokemonCenter_1F_EventScript_Celio_12
+
+OneIsland_PokemonCenter_1F_EventScript_Celio_18:
+# 74 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto OneIsland_PokemonCenter_1F_EventScript_CelioSigned
-	goto OneIsland_PokemonCenter_1F_EventScript_Celio_4
+	goto OneIsland_PokemonCenter_1F_EventScript_Celio_17
 
-OneIsland_PokemonCenter_1F_EventScript_Celio_6:
-# 63 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	msgbox OneIsland_PokemonCenter_1F_EventScript_Celio_Text_1, MSGBOX_DEFAULT
-	goto OneIsland_PokemonCenter_1F_EventScript_Celio_4
+OneIsland_PokemonCenter_1F_EventScript_Celio_19:
+# 76 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_Celio_Text_3, MSGBOX_DEFAULT
+	goto OneIsland_PokemonCenter_1F_EventScript_Celio_17
 
-OneIsland_PokemonCenter_1F_EventScript_Celio_11:
-# 53 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+OneIsland_PokemonCenter_1F_EventScript_Celio_24:
+# 66 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	call OneIsland_PokemonCenter_1F_EventScript_CelioQuake
-	goto OneIsland_PokemonCenter_1F_EventScript_Celio_10
+	goto OneIsland_PokemonCenter_1F_EventScript_Celio_23
 
 
 OneIsland_PokemonCenter_1F_EventScript_CelioSigned::
-# 80 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 93 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	msgbox OneIsland_PokemonCenter_1F_EventScript_CelioSigned_Text_0, MSGBOX_DEFAULT
-# 81 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 94 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	closemessage
-# 82 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 95 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	fadescreenswapbuffers FADE_TO_BLACK
-# 83 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 96 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	playse SE_EXIT
-# 84 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 97 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	removeobject LOCALID_ONE_ISLAND_CELIO
-# 85 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 98 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	setflag FLAG_SEVII_HIDE_CELIO_CENTER
-# 86 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 99 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	setvar VAR_SEVII_ONE, SEVII_ONE_GYM_OPEN
-# 87 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 100 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	delay 30
-# 88 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 101 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	fadescreenswapbuffers FADE_FROM_BLACK
-# 89 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 102 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	releaseall
 	end
 
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook::
-# 95 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 108 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	lockall
-# 96 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 109 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_LEAGUE_SIGNED, OneIsland_PokemonCenter_1F_EventScript_LeagueBook_2
-# 106 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 119 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_MET_CELIO, OneIsland_PokemonCenter_1F_EventScript_LeagueBook_3
-# 126 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 139 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	msgbox OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_6, MSGBOX_DEFAULT
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_1:
-# 128 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 141 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	releaseall
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_2:
-# 97 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 110 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	call OneIsland_PokemonCenter_1F_EventScript_CountBadges
-# 98 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 111 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	compare VAR_0x8004, 0
 	goto_if_eq OneIsland_PokemonCenter_1F_EventScript_LeagueBook_7
-# 100 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 113 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	compare VAR_0x8004, 8
 	goto_if_eq OneIsland_PokemonCenter_1F_EventScript_LeagueBook_8
-# 103 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 116 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	buffernumberstring STR_VAR_1, VAR_0x8004
-# 104 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 117 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	msgbox OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_2, MSGBOX_DEFAULT
 	goto OneIsland_PokemonCenter_1F_EventScript_LeagueBook_1
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_3:
-# 107 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 120 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	msgbox OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_3, MSGBOX_YESNO
-# 108 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 121 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq OneIsland_PokemonCenter_1F_EventScript_LeagueBook_12
 	goto OneIsland_PokemonCenter_1F_EventScript_LeagueBook_1
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_7:
-# 99 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 112 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	msgbox OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_0, MSGBOX_DEFAULT
 	goto OneIsland_PokemonCenter_1F_EventScript_LeagueBook_1
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_8:
-# 101 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 114 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	msgbox OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_1, MSGBOX_DEFAULT
 	goto OneIsland_PokemonCenter_1F_EventScript_LeagueBook_1
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_12:
-# 109 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	closemessage
-# 110 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	delay 20
-# 111 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	playse SE_PIN
-# 112 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	setflag FLAG_SEVII_LEAGUE_SIGNED
-# 113 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	setvar VAR_SEVII_STORY, SEVII_STORY_SIGNED
-# 114 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
-# 115 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	message OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_4
-# 116 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	waitfanfare
-# 117 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	waitmessage
-# 118 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	waitbuttonpress
-# 119 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	closemessage
-# 120 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	applymovement LOCALID_ONE_ISLAND_CELIO, Common_Movement_FaceLeft
-# 121 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	waitmovement 0
 # 122 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	msgbox OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_5, MSGBOX_DEFAULT
+	closemessage
 # 123 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	delay 20
+# 124 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	playse SE_PIN
+# 125 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	setflag FLAG_SEVII_LEAGUE_SIGNED
+# 126 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	setvar VAR_SEVII_STORY, SEVII_STORY_SIGNED
+# 127 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	playfanfare MUS_OBTAIN_ITEM
+# 128 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	message OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_4
+# 129 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	waitfanfare
+# 130 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	waitmessage
+# 131 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	waitbuttonpress
+# 132 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	closemessage
+# 133 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	applymovement LOCALID_ONE_ISLAND_CELIO, Common_Movement_FaceLeft
+# 134 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	waitmovement 0
+# 135 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_5, MSGBOX_DEFAULT
+# 136 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto OneIsland_PokemonCenter_1F_EventScript_CelioSigned
 	goto OneIsland_PokemonCenter_1F_EventScript_LeagueBook_1
 
 
 OneIsland_PokemonCenter_1F_EventScript_CountBadges::
-# 133 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 146 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	setvar VAR_0x8004, 0
-# 134 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 147 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE01_GET, OneIsland_PokemonCenter_1F_EventScript_CountBadges_2
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_1:
-# 135 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 148 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE02_GET, OneIsland_PokemonCenter_1F_EventScript_CountBadges_5
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_4:
-# 136 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 149 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE03_GET, OneIsland_PokemonCenter_1F_EventScript_CountBadges_8
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_7:
-# 137 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 150 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE04_GET, OneIsland_PokemonCenter_1F_EventScript_CountBadges_11
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_10:
-# 138 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 151 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE05_GET, OneIsland_PokemonCenter_1F_EventScript_CountBadges_14
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_13:
-# 139 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 152 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE06_GET, OneIsland_PokemonCenter_1F_EventScript_CountBadges_17
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_16:
-# 140 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 153 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE07_GET, OneIsland_PokemonCenter_1F_EventScript_CountBadges_20
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_19:
-# 141 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 154 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SEVII_BADGE08_GET, OneIsland_PokemonCenter_1F_EventScript_CountBadges_23
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_22:
 	return
 
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_2:
-# 134 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 147 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	addvar VAR_0x8004, 1
 	goto OneIsland_PokemonCenter_1F_EventScript_CountBadges_1
 
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_5:
-# 135 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 148 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	addvar VAR_0x8004, 1
 	goto OneIsland_PokemonCenter_1F_EventScript_CountBadges_4
 
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_8:
-# 136 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 149 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	addvar VAR_0x8004, 1
 	goto OneIsland_PokemonCenter_1F_EventScript_CountBadges_7
 
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_11:
-# 137 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 150 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	addvar VAR_0x8004, 1
 	goto OneIsland_PokemonCenter_1F_EventScript_CountBadges_10
 
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_14:
-# 138 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 151 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	addvar VAR_0x8004, 1
 	goto OneIsland_PokemonCenter_1F_EventScript_CountBadges_13
 
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_17:
-# 139 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 152 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	addvar VAR_0x8004, 1
 	goto OneIsland_PokemonCenter_1F_EventScript_CountBadges_16
 
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_20:
-# 140 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 153 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	addvar VAR_0x8004, 1
 	goto OneIsland_PokemonCenter_1F_EventScript_CountBadges_19
 
 OneIsland_PokemonCenter_1F_EventScript_CountBadges_23:
-# 141 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 154 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	addvar VAR_0x8004, 1
 	goto OneIsland_PokemonCenter_1F_EventScript_CountBadges_22
 
 
 OneIsland_PokemonCenter_1F_EventScript_NetworkMachine::
-# 147 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 160 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	compare VAR_SEVII_STORY, SEVII_STORY_QUAKE
-	goto_if_ge OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_3
-OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_2:
-# 150 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	msgbox OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_Text_1, MSGBOX_SIGN
+	goto_if_ge OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_5
+OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_4:
+# 162 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	goto_if_set FLAG_SEVII_ARC_FINISHED, OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_2
+# 165 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_Text_2, MSGBOX_SIGN
 	return
 
 OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_1:
-# 148 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 161 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	msgbox OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_Text_0, MSGBOX_SIGN
 	return
 
-OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_3:
-# 147 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	goto_if_unset FLAG_SEVII_ARC_FINISHED, OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_1
-	goto OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_2
+OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_2:
+# 163 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_Text_1, MSGBOX_SIGN
+	return
 
-
-# 154 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-
-# 155 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-OneIsland_PokemonCenter_1F_EventScript_Nurse::
-# 156 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	setvar VAR_0x800B, LOCALID_ONE_ISLAND_NURSE
-# 157 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	call Common_EventScript_PkmnCenterNurse
-# 158 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	waitmessage
-# 159 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
-	waitbuttonpress
+OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_5:
 # 160 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	goto_if_unset FLAG_SEVII_ARC_FINISHED, OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_1
+	goto OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_4
+
+
+# 169 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+
+# 170 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+OneIsland_PokemonCenter_1F_EventScript_Nurse::
+# 171 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	setvar VAR_0x800B, LOCALID_ONE_ISLAND_NURSE
+# 172 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	call Common_EventScript_PkmnCenterNurse
+# 173 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	waitmessage
+# 174 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	waitbuttonpress
+# 175 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	release
-# 161 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 176 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	end
+
+OneIsland_PokemonCenter_1F_EventScript_CelioCall::
+# 181 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	lockall
+# 182 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	playse SE_POKENAV_CALL
+# 183 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	waitse
+# 184 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	pokenavcall OneIsland_PokemonCenter_1F_EventScript_CelioCall_Text_0
+# 185 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	waitmessage
+# 186 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	closemessage
+# 187 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	setvar VAR_SEVII_STORY, SEVII_STORY_WEATHER
+# 188 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	callnative SeviiStory_StartWeather
+# 189 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	doweather
+# 190 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	releaseall
+	end
+
+
+OneIsland_PokemonCenter_1F_EventScript_CelioEnd::
+# 196 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_CelioEnd_Text_0
+# 197 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_CelioEnd_Text_1
+# 198 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	removeitem ITEM_RUBY
+# 199 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	removeitem ITEM_SAPPHIRE
+# 200 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	playse SE_SUCCESS
+# 201 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_CelioEnd_Text_2
+# 202 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	msgbox OneIsland_PokemonCenter_1F_EventScript_CelioEnd_Text_3
+# 203 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	giveitem ITEM_ABILITY_PATCH
+# 204 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	setflag FLAG_SEVII_ARC_FINISHED
+# 205 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	setvar VAR_SEVII_STORY, SEVII_STORY_FINISHED
+# 206 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	release
+	end
+
 
 OneIsland_PokemonCenter_1F_EventScript_Quake_Text_0:
 # 27 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
@@ -413,19 +511,34 @@ OneIsland_PokemonCenter_1F_EventScript_NetTech_Text_0:
 
 OneIsland_PokemonCenter_1F_EventScript_Celio_Text_0:
 # 55 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	.string "Mr. Lee's at Resort Gorgeous, on Five\n"
+	.string "Island. Sorry, I know I keep saying\l"
+	.string "that. I've been saying it to the machine\l"
+	.string "as well.$"
+
+OneIsland_PokemonCenter_1F_EventScript_Celio_Text_1:
+# 60 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	.string "Under the strait, between Six and Seven\n"
+	.string "Island. Through the Dotted Hole, or the\l"
+	.string "quarry.\p"
+	.string "Please be careful. Sorry. You always\n"
+	.string "are.$"
+
+OneIsland_PokemonCenter_1F_EventScript_Celio_Text_2:
+# 68 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "I'm tracing every wire in the islands.\n"
 	.string "Sorry, it's a lot of wires. I'll ring you, I\l"
 	.string "promise.$"
 
-OneIsland_PokemonCenter_1F_EventScript_Celio_Text_1:
-# 63 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+OneIsland_PokemonCenter_1F_EventScript_Celio_Text_3:
+# 76 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "The book's on the stool, just left of\n"
 	.string "the machine.\p"
 	.string "Take your time. Sorry, I'm not hurrying\n"
 	.string "you!$"
 
-OneIsland_PokemonCenter_1F_EventScript_Celio_Text_2:
-# 66 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+OneIsland_PokemonCenter_1F_EventScript_Celio_Text_4:
+# 79 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "Hello! Sorry, one moment, I'm just…\n"
 	.string "There. Sorry about that.\p"
 	.string "I'm Celio. I look after the Net Center,\n"
@@ -433,8 +546,8 @@ OneIsland_PokemonCenter_1F_EventScript_Celio_Text_2:
 	.string "Wait. I know your face. You're\n"
 	.string "{PLAYER}!$"
 
-OneIsland_PokemonCenter_1F_EventScript_Celio_Text_3:
-# 70 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+OneIsland_PokemonCenter_1F_EventScript_Celio_Text_5:
+# 83 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "You're the Champion of Tosa! Your Hall\n"
 	.string "of Fame record came through this very\l"
 	.string "machine. I watched it arrive.\p"
@@ -452,7 +565,7 @@ OneIsland_PokemonCenter_1F_EventScript_Celio_Text_3:
 	.string "the book on that stool.$"
 
 OneIsland_PokemonCenter_1F_EventScript_CelioSigned_Text_0:
-# 80 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 93 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "Your name's in the book, {PLAYER}, so\n"
 	.string "it's official!\p"
 	.string "Mine's the first Gym. It's the big\n"
@@ -462,42 +575,42 @@ OneIsland_PokemonCenter_1F_EventScript_CelioSigned_Text_0:
 	.string "I'll only be a minute ahead of you!$"
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_0:
-# 99 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 112 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "It's the Sevii League's book.\p"
 	.string "{PLAYER}'s name is there, with eight\n"
 	.string "empty boxes beside it.$"
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_1:
-# 101 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 114 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "It's the Sevii League's book.\p"
 	.string "All eight boxes beside {PLAYER}'s\n"
 	.string "name have been stamped!$"
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_2:
-# 104 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 117 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "It's the Sevii League's book.\p"
 	.string "Boxes stamped beside {PLAYER}'s\n"
 	.string "name: {STR_VAR_1} of 8.$"
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_3:
-# 107 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 120 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "It's the Sevii League's book. The first\n"
 	.string "page is still blank.\p"
 	.string "Write your name in it?$"
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_4:
-# 115 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 128 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "{PLAYER} signed the Sevii League's\n"
 	.string "book!$"
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_5:
-# 122 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 135 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "The very first name! And such neat\n"
 	.string "handwriting.\p"
 	.string "Sorry, I couldn't help looking.$"
 
 OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_6:
-# 126 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 139 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "A new book lies open on the stool.\n"
 	.string "“Sevii League” is written at the top,\l"
 	.string "and there's nothing below it.\p"
@@ -505,13 +618,70 @@ OneIsland_PokemonCenter_1F_EventScript_LeagueBook_Text_6:
 	.string "more.$"
 
 OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_Text_0:
-# 148 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 161 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "The network machine hums. Behind the\n"
 	.string "glass are two empty hollows, one round\l"
 	.string "and one long.$"
 
 OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_Text_1:
-# 150 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+# 163 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	.string "The network machine hums along on its\n"
+	.string "own. The two hollows behind the glass\l"
+	.string "have been dusted.$"
+
+OneIsland_PokemonCenter_1F_EventScript_NetworkMachine_Text_2:
+# 165 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
 	.string "The network machine hums. Behind the\n"
 	.string "glass, a Ruby and a Sapphire take turns\l"
 	.string "to glow.$"
+
+OneIsland_PokemonCenter_1F_EventScript_CelioCall_Text_0:
+# 184 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	.string "Celio: {PLAYER}? It's Celio. Sorry, is\n"
+	.string "this a bad time? I'll be quick.\p"
+	.string "Celio: I've traced the power. Every\n"
+	.string "counter feeds a cable, and every cable\l"
+	.string "runs down. Under the sea, between Six\l"
+	.string "and Seven Island.\p"
+	.string "Celio: And the weather's gone wrong.\n"
+	.string "It's been sunny on One for nine days,\l"
+	.string "and on Four it hasn't stopped raining\l"
+	.string "since Tuesday. The ferries have\l"
+	.string "stopped bringing guests.\p"
+	.string "Celio: Mr. Lee paid for the counters. If\n"
+	.string "anybody has a key to wherever that is,\l"
+	.string "it's him. He's at Resort Gorgeous.\p"
+	.string "Celio: Sorry. I'd go myself, but I can't\n"
+	.string "leave the machine.$"
+
+OneIsland_PokemonCenter_1F_EventScript_CelioEnd_Text_0:
+# 196 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	.string "{PLAYER}! The lights came on, all of\n"
+	.string "them, and every needle dropped to\l"
+	.string "nothing at once. Was that you?\p"
+	.string "Of course it was. Sorry. Of course it\n"
+	.string "was.$"
+
+OneIsland_PokemonCenter_1F_EventScript_CelioEnd_Text_1:
+# 197 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	.string "Are those… May I?$"
+
+OneIsland_PokemonCenter_1F_EventScript_CelioEnd_Text_2:
+# 201 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	.string "{PLAYER} handed the Ruby and the\n"
+	.string "Sapphire to Celio.$"
+
+OneIsland_PokemonCenter_1F_EventScript_CelioEnd_Text_3:
+# 202 "data/maps/OneIsland_PokemonCenter_1F/scripts.pory"
+	.string "The machine ran on these for years.\n"
+	.string "It'll have to learn to run without them.\l"
+	.string "Sorry, I've decided.\p"
+	.string "The Ruby goes back to Mt. Ember, and\n"
+	.string "the Sapphire to the Dotted Hole. I'll\l"
+	.string "take them myself, on the first boat.\p"
+	.string "The counters are coming out of every\n"
+	.string "Gym, too. The Leaders want to keep the\l"
+	.string "League, though. So do I.\p"
+	.string "Thank you, {PLAYER}. Somebody ought\n"
+	.string "to say it, so I'm saying it twice. Thank\l"
+	.string "you.$"
