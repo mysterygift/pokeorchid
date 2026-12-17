@@ -1,0 +1,58 @@
+mapscripts RegolisShrine_Room1_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(RegolisShrine_EventScript_OnTransition)
+        end
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(RegolisShrine_EventScript_OnLoad)
+        end
+    }
+}
+
+// For all three rooms. The sand itself is in src/field_tiksi.c, and dev_scripts/tiksi/regolis.py proves that the rooms can be solved and that
+// nobody can be trapped. Run it with --check after moving anything.
+// The boulders are round enough to push without Strength.
+script RegolisShrine_EventScript_OnTransition {
+    setflag(FLAG_SYS_USE_STRENGTH)
+    specialvar(VAR_RESULT, RegolisShrine_HasSandRunOut)
+    if (var(VAR_RESULT) != 0) {
+        setvar(VAR_TEMP_4, 1)
+    }
+    return
+}
+
+script RegolisShrine_EventScript_OnLoad {
+    special(RegolisShrine_SetSand)
+    return
+}
+
+script RegolisShrine_EventScript_Boulder {
+    msgbox(format("The wind has worn this boulder round. It would roll if you walked into it."), MSGBOX_SIGN)
+}
+
+// The last square before the far door. From here on the room's sand is gone for good, so nothing can bury the way back.
+script RegolisShrine_EventScript_FarDoor {
+    lockall
+    setvar(VAR_TEMP_4, 1)
+    special(RegolisShrine_LetSandRunOut)
+    waitstate
+    msgbox(format("Behind you, the last of the sand runs out."))
+    releaseall
+}
+
+script RegolisShrine_Room1_EventScript_Bodil {
+    trainerbattle_single(TRAINER_BODIL, RegolisShrine_Room1_Text_BodilIntro, RegolisShrine_Room1_Text_BodilDefeat)
+    msgbox(RegolisShrine_Room1_Text_BodilPost, MSGBOX_AUTOCLOSE)
+}
+
+text RegolisShrine_Room1_Text_BodilIntro {
+    format("Hear that hiss, Outsider? That's the desert coming down on our heads. Let's not waste what's left!")
+}
+
+text RegolisShrine_Room1_Text_BodilDefeat {
+    format("Buried!")
+}
+
+text RegolisShrine_Room1_Text_BodilPost {
+    format("The sand has to go somewhere. Shut one crack, and it comes up in another place. I've been round this room six times working that out.")
+}

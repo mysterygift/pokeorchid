@@ -12,7 +12,9 @@
 #include "task.h"
 #include "tilesets.h"
 #include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 #include "constants/field_effects.h"
+#include "constants/layouts.h"
 #include "constants/maps.h"
 #include "constants/metatile_labels.h"
 #include "constants/songs.h"
@@ -37,7 +39,8 @@ const struct SpritePalette *Tiksi_GetFieldEffectPalette(const struct SpritePalet
     if (palette->tag != FLDEFF_PAL_TAG_GENERAL_1 || !IsTiksiOverworld())
         return palette;
     PlayerGetDestCoords(&x, &y);
-    if (gMapHeader.mapLayout->secondaryTileset == &gTileset_Tiksi && MapGridGetMetatileIdAt(x, y) >= NUM_METATILES_IN_PRIMARY)
+    if ((gMapHeader.mapLayout->secondaryTileset == &gTileset_Tiksi || gMapHeader.mapLayout->secondaryTileset == &gTileset_TiksiDesert)
+     && MapGridGetMetatileIdAt(x, y) >= NUM_METATILES_IN_PRIMARY)
         return &sSpritePalette_TiksiSandFieldEffect1;
     return &sSpritePalette_TiksiFieldEffect1;
 }
@@ -289,4 +292,198 @@ void FerrumShrine_KeepBridge(void)
             return;
         }
     }
+}
+
+// Regolis Shrine's sand. Each sandfall drains into a crack at the foot of its wall and wells up as dunes that bury some of the ways through the
+// room. A boulder on the crack shuts it: that fall dries up, its dunes sink, and the ways marked the other way round fill with sand instead.
+// Boulders are pushed as with Strength, which the rooms switch on. They don't roll through soft sand. The map's own metatiles say which sand
+// belongs to which fall, and leaving a room puts it all back. Once somebody has reached the door at the far end, that room's sand has run out
+// for good (VAR_REGOLIS_SAND, a bit for each room). dev_scripts/tiksi/regolis.py checks that the rooms can be solved and that nobody can be
+// trapped. Its rules must match these.
+#define REGOLIS_DUNE_CELLS 6  // 3 x 2
+#define REGOLIS_SAND_FRAMES 28
+#define REGOLIS_NO_SAND    (u32)-1
+
+#define tTimer      data[0]
+#define tFromScript data[1]
+
+static bool32 IsRegolisRoom(void)
+{
+    return gMapHeader.mapLayout->secondaryTileset == &gTileset_RegolisShrine && gMapHeader.mapLayoutId != LAYOUT_REGOLIS_SHRINE;
+}
+
+static u32 GetRegolisRoomBit(void)
+{
+    return 1 << (gSaveBlock1Ptr->location.mapNum - MAP_NUM(MAP_REGOLIS_SHRINE_ROOM1));
+}
+
+bool8 RegolisShrine_HasSandRunOut(void)
+{
+    return (VarGet(VAR_REGOLIS_SAND) & GetRegolisRoomBit()) != 0;
+}
+
+static bool32 IsBoulderAt(s32 x, s32 y)
+{
+    for (u32 i = 0; i < gMapHeader.events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *template = &gSaveBlock1Ptr->objectEventTemplates[i];
+
+        if (template->graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER && template->x == x && template->y == y)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// The falls that have dried up, a bit for each
+static u32 GetShutCracks(void)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    u32 shut = 0;
+
+    if (RegolisShrine_HasSandRunOut())
+        return REGOLIS_NO_SAND;
+    for (s32 y = 0; y < layout->height; y++)
+    {
+        for (s32 x = 0; x < layout->width; x++)
+        {
+            u32 crack = (layout->map[y * layout->width + x] & MAPGRID_METATILE_ID_MASK) - METATILE_RegolisShrine_Cracks;
+
+            if (crack < METATILE_RegolisShrine_Falls - METATILE_RegolisShrine_Cracks && IsBoulderAt(x, y))
+                shut |= 1 << crack;
+        }
+    }
+    return shut;
+}
+
+static bool32 IsBuried(u32 dune, u32 shut)
+{
+    u32 channel = dune / (REGOLIS_DUNE_CELLS * 2);
+    bool32 whileShut = (dune / REGOLIS_DUNE_CELLS) & 1;
+
+    return shut != REGOLIS_NO_SAND && ((shut >> channel) & 1) == whileShut;
+}
+
+// before: the cracks that were shut until now. The same as `shut` draws everything where it belongs
+static void PaintSand(u32 before, u32 shut)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+
+    for (s32 y = 0; y < layout->height; y++)
+    {
+        for (s32 x = 0; x < layout->width; x++)
+        {
+            u32 metatile = layout->map[y * layout->width + x] & MAPGRID_METATILE_ID_MASK;
+            u32 collision = 0;
+
+            if (metatile < METATILE_RegolisShrine_Dunes || metatile >= METATILE_RegolisShrine_Settled)
+                continue;
+            if (metatile < METATILE_RegolisShrine_Cracks)
+            {
+                u32 dune = metatile - METATILE_RegolisShrine_Dunes;
+                bool32 buried = IsBuried(dune, shut);
+
+                if (IsBuried(dune, before) != buried)
+                    metatile = METATILE_RegolisShrine_HalfSunk + dune % REGOLIS_DUNE_CELLS;
+                else if (!buried)
+                    metatile = METATILE_RegolisShrine_Settled + dune % REGOLIS_DUNE_CELLS;
+                collision = buried ? MAPGRID_IMPASSABLE : 0;
+            }
+            else if (metatile < METATILE_RegolisShrine_Falls)
+            {
+                if ((shut >> (metatile - METATILE_RegolisShrine_Cracks)) & 1)
+                    metatile = METATILE_RegolisShrine_DryCrack;
+            }
+            else
+            {
+                collision = MAPGRID_IMPASSABLE;
+                if ((shut >> ((metatile - METATILE_RegolisShrine_Falls) / 2)) & 1)
+                    metatile = METATILE_RegolisShrine_Wall;
+            }
+            MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, metatile | collision);
+        }
+    }
+}
+
+static void Task_MoveSand(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    if (++task->tTimer < REGOLIS_SAND_FRAMES)
+    {
+        SetCameraPanning(0, (task->tTimer & 4) ? 1 : 0);
+        return;
+    }
+    RegolisShrine_SetSand();
+    DrawWholeMapView();
+    SetCameraPanning(0, 0);
+    InstallCameraPanAheadCallback();
+    if (task->tFromScript)
+    {
+        ScriptContext_Enable();
+    }
+    else
+    {
+        gPlayerAvatar.preventStep = FALSE;
+        UnlockPlayerFieldControls();
+    }
+    DestroyTask(taskId);
+}
+
+static void MoveSand(u32 before, u32 shut, bool32 fromScript)
+{
+    PaintSand(before, shut);
+    DrawWholeMapView();
+    PlaySE(SE_M_SAND_TOMB);
+    SetCameraPanningCallback(NULL);
+    gTasks[CreateTask(Task_MoveSand, 9)].tFromScript = fromScript;
+}
+
+#undef tTimer
+#undef tFromScript
+
+// When a room loads
+void RegolisShrine_SetSand(void)
+{
+    u32 shut = GetShutCracks();
+
+    PaintSand(shut, shut);
+}
+
+// Somebody has reached the far door. Needs a waitstate
+void RegolisShrine_LetSandRunOut(void)
+{
+    u32 before = GetShutCracks();
+
+    VarSet(VAR_REGOLIS_SAND, VarGet(VAR_REGOLIS_SAND) | GetRegolisRoomBit());
+    MoveSand(before, REGOLIS_NO_SAND, TRUE);
+}
+
+// Boulders don't roll through soft sand, which lies wherever a dune can be and on both sides of a crack
+bool32 RegolisShrine_StopsBoulder(s32 x, s32 y)
+{
+    u32 metatile;
+
+    if (!IsRegolisRoom())
+        return FALSE;
+    metatile = MapGridGetMetatileIdAt(x, y);
+    return (metatile >= METATILE_RegolisShrine_Dunes && metatile < METATILE_RegolisShrine_Cracks)
+        || (metatile >= METATILE_RegolisShrine_Settled && metatile < METATILE_RegolisShrine_DryCrack)
+        || metatile == METATILE_RegolisShrine_SoftSand;
+}
+
+// After every push. The boulder's template keeps its place, so it stays there when it's off the screen
+void RegolisShrine_BoulderPushed(struct ObjectEvent *boulder)
+{
+    u32 before, shut;
+
+    if (!IsRegolisRoom())
+        return;
+    before = GetShutCracks();
+    SetObjEventTemplateCoords(boulder->localId, boulder->currentCoords.x - MAP_OFFSET, boulder->currentCoords.y - MAP_OFFSET);
+    shut = GetShutCracks();
+    if (before == shut)
+        return;
+    gPlayerAvatar.preventStep = TRUE;
+    LockPlayerFieldControls();
+    MoveSand(before, shut, FALSE);
 }

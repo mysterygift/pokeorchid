@@ -108,6 +108,8 @@ extern const struct Tileset gTileset_TanobyDelta;
 extern const struct Tileset gTileset_UbeCity;
 extern const struct Tileset gTileset_General_Tiksi;
 extern const struct Tileset gTileset_Tiksi;
+extern const struct Tileset gTileset_TiksiDesert;
+extern const struct Tileset gTileset_RegolisShrine;
 extern const struct Tileset gTileset_Dewford_Tiksi;
 extern const struct Tileset gTileset_Lavaridge_Tiksi;
 extern const struct Tileset gTileset_Lilycove_Tiksi;

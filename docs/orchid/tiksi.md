@@ -3,7 +3,7 @@
 Tiksi is the post-game region to the west of Tosa. The owner wants much more depth in its routes and dungeons, and a heavy Sinnoh influence. This is
 the audit of what's there and the plan for the rest.
 
-Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 4 (Gavani Path) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 5 (the mountain's foot) is built, tested in the emulator and on `dev`** (17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
+Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 4 (Gavani Path) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 5 (the mountain's foot) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 6 (the desert) is built, tested in the emulator and on `dev`** (17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
 questions are at the end.
 
 The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the game:
@@ -557,6 +557,25 @@ tileset touches a route, keep the sand pieces (0x210 and up) out of the last 8 c
 
 **For the next maps:** `north.py` draws the harsher land, `cavern.py` makes cave rooms and recoloured cave tilesets, and `holds.py` has the handholds. From Base Camp, the top seven rows of the North Face are drawn with the camp's own tiles, so keep
 handholds and dark sand out of them. Use `cavern.py`'s doorways rather than the cave tileset's own, which lead nowhere.
+
+### What phase 6 did
+
+17 December 2026. Route 403 is a desert at last, and Regolis Shrine has three rooms in front of Regirock.
+
+- **Route 403** keeps its 30 x 90. It climbs four shelves and comes down off one of them, and every stair is on the only way through. A sandstorm blows all the time. Deep sand, broken walls, columns and a round tower lie half buried.
+  A long ledge down the east side is a dead end with an item. Its tileset, `gTileset_TiksiDesert`, keeps `gTileset_Tiksi`'s own pieces under the same numbers, so the maps either side match.
+- **Regolis Shrine** (`RegolisShrine_Room1` to `_Room3`). Sand pours out of the walls into cracks, and wells up as dunes that bury some of the ways. Push a boulder on to a crack and that fall dries up: its dunes sink and others rise. The rooms
+  need 11, 13 and 16 pushes, and the sand turns 1, 4 and 5 times. `dev_scripts/tiksi/regolis.py --check` tries every position that can be reached, with everybody standing in the rooms: **the way back out is always open.**
+- **Leaving a room puts its sand back.** Reaching the far door lets that room's sand run out for good (`VAR_REGOLIS_SAND`), so nothing can shut the player in on the way back.
+- **8 trainers,** Lv. 63 to 66, 9 items and 7 hidden ones. Hippowdon is now the commonest Pokémon on 403, and Rhyperior and Drapion live there.
+
+**Assumptions to check:**
+
+1. The look of the desert, the ruins and the dunes. None was shown as a mockup first.
+2. Nobody in Tiksi knows who built the ruins on Route 403. They're outdoors only: nothing in the shrine is made by hand.
+3. The boulders in the shrine move without Strength, as a puzzle that needs a hidden move could stop somebody at the door.
+4. Tomas now hints at the puzzle once beaten: the sand pours where it likes, unless something sits on the crack.
+5. Golurk and Torkoal left Route 403 to make room. Both are still found elsewhere in Tiksi.
 
 ## Smaller questions
 

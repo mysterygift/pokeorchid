@@ -8,6 +8,7 @@
 #include "field_effect.h"
 #include "field_effect_helpers.h"
 #include "field_screen_effect.h"
+#include "field_tiksi.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
@@ -1042,7 +1043,8 @@ static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
             y = gObjectEvents[objectEventId].currentCoords.y;
             MoveCoords(direction, &x, &y);
             if (GetCollisionAtCoords(&gObjectEvents[objectEventId], x, y, direction) == COLLISION_NONE
-             && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE)
+             && MetatileBehavior_IsNonAnimDoor(MapGridGetMetatileBehaviorAt(x, y)) == FALSE
+             && !RegolisShrine_StopsBoulder(x, y))
             {
                 StartStrengthAnim(objectEventId, direction);
                 return TRUE;
@@ -1910,6 +1912,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));
+        RegolisShrine_BoulderPushed(boulder);
     }
     return FALSE;
 }
