@@ -1,10 +1,21 @@
 #include "global.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "field_camera.h"
 #include "field_player_avatar.h"
 #include "field_tiksi.h"
 #include "fieldmap.h"
+#include "overworld.h"
+#include "script.h"
+#include "sound.h"
 #include "sprite.h"
+#include "task.h"
 #include "tilesets.h"
+#include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
+#include "constants/maps.h"
+#include "constants/metatile_labels.h"
+#include "constants/songs.h"
 
 // Tiksi's grass is dry (gTileset_General_Tiksi), so on its maps the grass rustle, long grass, etc. load a dry copy of the second general
 // field-effect OBJ palette: gold, or brown when the player stands on gTileset_Tiksi's northern sand. The first palette holds no greens. Same
@@ -29,4 +40,253 @@ const struct SpritePalette *Tiksi_GetFieldEffectPalette(const struct SpritePalet
     if (gMapHeader.mapLayout->secondaryTileset == &gTileset_Tiksi && MapGridGetMetatileIdAt(x, y) >= NUM_METATILES_IN_PRIMARY)
         return &sSpritePalette_TiksiSandFieldEffect1;
     return &sSpritePalette_TiksiFieldEffect1;
+}
+
+// Gavani Path's crystals. Red and blue walls take turns: while one colour is down, the other stands. VAR_GAVANI_CRYSTALS says which, and it
+// carries on from room to room. dev_scripts/tiksi/gavani.py checks that nobody can be trapped, so run it after changing a room.
+enum
+{
+    CRYSTALS_RED_DOWN,
+    CRYSTALS_MOVING,
+    CRYSTALS_BLUE_DOWN,
+};
+
+#define CRYSTAL_MOVE_FRAMES 14
+
+#define tTimer data[0]
+
+static void PaintCrystals(u32 state)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+
+    for (s32 y = 0; y < layout->height; y++)
+    {
+        for (s32 x = 0; x < layout->width; x++)
+        {
+            u32 entry = layout->map[y * layout->width + x];
+            u32 metatile = entry & MAPGRID_METATILE_ID_MASK;
+            u32 collision = entry & MAPGRID_COLLISION_MASK;
+
+            if (metatile < METATILE_GavaniPath_RedWalls || metatile >= METATILE_GavaniPath_CrystalsEnd)
+                continue;
+            if (metatile < METATILE_GavaniPath_BlueWalls)
+                collision = (state == CRYSTALS_RED_DOWN) ? 0 : MAPGRID_IMPASSABLE;
+            else if (metatile < METATILE_GavaniPath_OnlySeen)
+                collision = (state == CRYSTALS_BLUE_DOWN) ? 0 : MAPGRID_IMPASSABLE;
+            metatile -= (metatile - METATILE_GavaniPath_RedWalls) % 3;
+            MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, (metatile + state) | collision);
+        }
+    }
+}
+
+static void Task_MoveCrystals(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    if (++task->tTimer < CRYSTAL_MOVE_FRAMES)
+    {
+        SetCameraPanning(0, (task->tTimer & 2) ? 1 : -1);
+        return;
+    }
+    PaintCrystals(VarGet(VAR_GAVANI_CRYSTALS) ? CRYSTALS_BLUE_DOWN : CRYSTALS_RED_DOWN);
+    DrawWholeMapView();
+    SetCameraPanning(0, 0);
+    InstallCameraPanAheadCallback();
+    DestroyTask(taskId);
+    ScriptContext_Enable();
+}
+
+#undef tTimer
+
+// When a room loads
+void GavaniPath_SetCrystals(void)
+{
+    PaintCrystals(VarGet(VAR_GAVANI_CRYSTALS) ? CRYSTALS_BLUE_DOWN : CRYSTALS_RED_DOWN);
+}
+
+// After VAR_GAVANI_CRYSTALS has changed. Needs a waitstate
+void GavaniPath_TouchCrystal(void)
+{
+    PaintCrystals(CRYSTALS_MOVING);
+    DrawWholeMapView();
+    PlaySE(SE_M_STRENGTH);
+    SetCameraPanningCallback(NULL);
+    CreateTask(Task_MoveCrystals, 9);
+}
+
+// Ferrum Shrine's iron boulders. A push sends one sliding until rock or another boulder stops it, a seam of lodestone catches it, or it drops
+// into a chasm and fills that square. Dropped boulders are remembered in VAR_TEMP_1 up (one for each boulder, by local id), so leaving a room
+// puts them back. Once somebody has walked across, VAR_FERRUM_BRIDGES keeps the column they crossed by, five bits for each room.
+// dev_scripts/tiksi/ferrum.py checks that the rooms can be solved and that nobody can be trapped. Its rules must match GetBoulderStep.
+#define FERRUM_ROOMS     3
+#define FERRUM_BOULDERS  3
+#define FERRUM_FILLED    3 // a filled square's metatile comes this many after the empty one's
+
+enum
+{
+    BOULDER_STUCK,
+    BOULDER_MOVED,
+    BOULDER_DROPPED,
+};
+
+enum
+{
+    STEP_BLOCKED,
+    STEP_FREE,
+    STEP_SEAM,
+    STEP_CHASM,
+};
+
+#define tObjectEventId data[0]
+#define tDirection     data[1]
+#define tSteps         data[2]
+#define tStep          data[3]
+
+static bool32 IsChasm(u32 metatile)
+{
+    return metatile >= METATILE_FerrumShrine_Chasm && metatile < METATILE_FerrumShrine_Chasm + FERRUM_FILLED;
+}
+
+static void FillChasm(s32 x, s32 y)
+{
+    u32 metatile = MapGridGetMetatileIdAt(x, y);
+
+    if (IsChasm(metatile))
+        MapGridSetMetatileIdAt(x, y, metatile + FERRUM_FILLED);
+}
+
+static u32 GetBoulderStep(s32 x, s32 y)
+{
+    u32 metatile = MapGridGetMetatileIdAt(x, y);
+
+    if (GetObjectEventIdByXY(x, y) != OBJECT_EVENTS_COUNT || metatile == METATILE_FerrumShrine_BouldersStop)
+        return STEP_BLOCKED;
+    if (IsChasm(metatile))
+        return STEP_CHASM;
+    if (MapGridGetCollisionAt(x, y) != 0)
+        return STEP_BLOCKED;
+    return (metatile == METATILE_FerrumShrine_Seam) ? STEP_SEAM : STEP_FREE;
+}
+
+static void EndPush(u8 taskId, u32 result)
+{
+    gSpecialVar_Result = result;
+    DestroyTask(taskId);
+    ScriptContext_Enable();
+}
+
+static void Task_PushBoulder(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    struct ObjectEvent *boulder = &gObjectEvents[task->tObjectEventId];
+    s16 x, y;
+
+    if (task->tSteps != 0 && !ObjectEventClearHeldMovementIfFinished(boulder))
+        return;
+
+    x = boulder->currentCoords.x;
+    y = boulder->currentCoords.y;
+    if (task->tStep == STEP_CHASM)
+    {
+        FillChasm(x, y);
+        CurrentMapDrawMetatileAt(x, y);
+        VarSet(VAR_TEMP_1 + boulder->localId - 1, (x - MAP_OFFSET) | (y - MAP_OFFSET) << 8);
+        EndPush(taskId, BOULDER_DROPPED);
+        return;
+    }
+
+    if (task->tStep != STEP_SEAM)
+    {
+        MoveCoords(task->tDirection, &x, &y);
+        task->tStep = GetBoulderStep(x, y);
+        if (task->tStep != STEP_BLOCKED)
+        {
+            ObjectEventSetHeldMovement(boulder, task->tSteps == 0 ? GetWalkNormalMovementAction(task->tDirection) : GetWalkFastMovementAction(task->tDirection));
+            if (task->tSteps++ == 0)
+                PlaySE(SE_M_STRENGTH);
+            return;
+        }
+        x = boulder->currentCoords.x;
+        y = boulder->currentCoords.y;
+    }
+
+    if (task->tSteps != 0)
+    {
+        PlaySE(SE_M_ROCK_THROW);
+        SetObjEventTemplateCoords(boulder->localId, x - MAP_OFFSET, y - MAP_OFFSET);
+    }
+    EndPush(taskId, task->tSteps != 0 ? BOULDER_MOVED : BOULDER_STUCK);
+}
+
+// The boulder just spoken to rolls away from the player. Needs a waitstate. VAR_RESULT: 0 it wouldn't move, 1 it moved, 2 it fell in and the
+// script has to remove it
+void FerrumShrine_PushBoulder(void)
+{
+    u8 taskId = CreateTask(Task_PushBoulder, 9);
+
+    gTasks[taskId].tObjectEventId = gSelectedObjectEvent;
+    gTasks[taskId].tDirection = gObjectEvents[gPlayerAvatar.objectEventId].facingDirection;
+    gTasks[taskId].tSteps = 0;
+    gTasks[taskId].tStep = STEP_FREE;
+}
+
+#undef tObjectEventId
+#undef tDirection
+#undef tSteps
+#undef tStep
+
+static u32 GetFerrumRoomShift(void)
+{
+    return (gSaveBlock1Ptr->location.mapNum - MAP_NUM(MAP_FERRUM_SHRINE_ROOM1)) * 5;
+}
+
+// The column that was filled when this room was solved, or 0
+u16 FerrumShrine_GetBridge(void)
+{
+    return (VarGet(VAR_FERRUM_BRIDGES) >> GetFerrumRoomShift()) & 31;
+}
+
+// When a room loads
+void FerrumShrine_FillChasms(void)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    u32 column = FerrumShrine_GetBridge();
+
+    for (s32 i = 0; i < FERRUM_BOULDERS; i++)
+    {
+        u32 dropped = VarGet(VAR_TEMP_1 + i);
+
+        if (dropped != 0)
+            FillChasm((dropped & 0xFF) + MAP_OFFSET, (dropped >> 8) + MAP_OFFSET);
+    }
+    for (s32 y = 0; column != 0 && y < layout->height; y++)
+        FillChasm(column + MAP_OFFSET, y + MAP_OFFSET);
+}
+
+// The player is across. Keeps the column that is filled from edge to edge
+void FerrumShrine_KeepBridge(void)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+
+    if (FerrumShrine_GetBridge() != 0)
+        return;
+    for (s32 x = 0; x < layout->width; x++)
+    {
+        u32 empty = 0, filled = 0;
+
+        for (s32 y = 0; y < layout->height; y++)
+        {
+            u32 metatile = MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET);
+
+            if (IsChasm(metatile))
+                empty++;
+            else if (IsChasm(metatile - FERRUM_FILLED))
+                filled++;
+        }
+        if (filled != 0 && empty == 0)
+        {
+            VarSet(VAR_FERRUM_BRIDGES, VarGet(VAR_FERRUM_BRIDGES) | x << GetFerrumRoomShift());
+            return;
+        }
+    }
 }

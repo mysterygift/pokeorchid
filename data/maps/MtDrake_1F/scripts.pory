@@ -1,4 +1,17 @@
-mapscripts MtDrake_1F_MapScripts {}
+// Team Torrent has pulled up the ladder on the island. It comes back, and they go, once four of Tiksi's Regis have been faced.
+mapscripts MtDrake_1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_DEFEATED_REGIELEKI) && flag(FLAG_DEFEATED_REGISTEEL) && flag(FLAG_DEFEATED_REGIROCK) && flag(FLAG_DEFEATED_REGICE)) {
+            setflag(FLAG_HIDE_MT_DRAKE_1F_GRUNTS)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_HIDE_MT_DRAKE_1F_GRUNTS)) {
+            setmetatile(20, 15, METATILE_MtDrake_Floor, FALSE)
+        }
+        end
+    }
+}
 
 
 script MtDrake_1F_EventScript_Npc1 {
@@ -7,4 +20,55 @@ script MtDrake_1F_EventScript_Npc1 {
 
 script MtDrake_1F_EventScript_Npc2 {
     msgbox(format("The way up is steep. Don't push your Pokémon too hard."), MSGBOX_NPC)
+}
+
+script MtDrake_1F_EventScript_Morwen {
+    trainerbattle_single(TRAINER_MORWEN, MtDrake_1F_Text_MorwenIntro, MtDrake_1F_Text_MorwenDefeat)
+    msgbox(MtDrake_1F_Text_MorwenPost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_1F_Text_MorwenIntro {
+    format("The stones are older than the lake, Outsider. The lake is older than the mist. How old are you?")
+}
+
+text MtDrake_1F_Text_MorwenDefeat {
+    format("Old enough, then.")
+}
+
+text MtDrake_1F_Text_MorwenPost {
+    format("Someone's been shouting across the water. Two of them, dressed like the sea. The lake doesn't like it.")
+}
+
+script MtDrake_1F_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_1, MtDrake_1F_Text_Grunt1Intro, MtDrake_1F_Text_Grunt1Defeat)
+    msgbox(MtDrake_1F_Text_Grunt1Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_1F_Text_Grunt1Intro {
+    format("Oi! You swam here? The boss said nobody swims here!")
+}
+
+text MtDrake_1F_Text_Grunt1Defeat {
+    format("Should've stayed on the boat.")
+}
+
+text MtDrake_1F_Text_Grunt1Post {
+    format("Beat us all you like. The ladder's up, and it stays up until the giants are all awake. Boss's orders.")
+}
+
+script MtDrake_1F_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_2, MtDrake_1F_Text_Grunt2Intro, MtDrake_1F_Text_Grunt2Defeat)
+    msgbox(MtDrake_1F_Text_Grunt2Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_1F_Text_Grunt2Intro {
+    format("The ladder? What ladder? There's never been a ladder!")
+}
+
+text MtDrake_1F_Text_Grunt2Defeat {
+    format("Fine. There was a ladder.")
+}
+
+text MtDrake_1F_Text_Grunt2Post {
+    format("It's a big mountain. Go and bother somebody else's island.")
 }

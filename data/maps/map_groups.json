@@ -397,7 +397,13 @@
     "MtDrake_WestFace",
     "FrigoCave_Exterior",
     "UbeCity_SilphCo_1F",
-    "UbeCity_SilphCo_2F"
+    "UbeCity_SilphCo_2F",
+    "GavaniPath_Room1",
+    "GavaniPath_Room2",
+    "GavaniPath_Room3",
+    "FerrumShrine_Room1",
+    "FerrumShrine_Room2",
+    "FerrumShrine_Room3"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",
@@ -642,6 +648,13 @@
     "BattleResort_Cafe",
     "BattleResort_Inn",
     "BattleResort_House1",
-    "BattleResort_House2"
+    "BattleResort_House2",
+    "BattleResort_VillaHall",
+    "BattleResort_VillaLounge",
+    "BattleResort_VillaBedroom",
+    "BattleResort_VillaTrophyRoom",
+    "BattleResort_FurnitureDealer",
+    "BattleResort_Syndicate",
+    "BattleResort_SyndicateSpa"
   ]
 }

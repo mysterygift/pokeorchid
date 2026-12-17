@@ -117,6 +117,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PinestampRanch_EventScript_Animal",
       "flag": "FLAG_TEMP_16"
+    },
+    {
+      "local_id": "LOCALID_RANCH_HAND_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_6",
+      "x": 38,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PinestampRanch_EventScript_Hand",
+      "flag": "FLAG_TEMP_17"
+    },
+    {
+      "local_id": "LOCALID_RANCH_HAND_2",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_7",
+      "x": 40,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PinestampRanch_EventScript_Hand",
+      "flag": "FLAG_TEMP_18"
+    },
+    {
+      "local_id": "LOCALID_RANCH_HAND_3",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_8",
+      "x": 32,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PinestampRanch_EventScript_Hand",
+      "flag": "FLAG_TEMP_19"
     }
   ],
   "warp_events": [],

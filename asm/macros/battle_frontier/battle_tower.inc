@@ -98,7 +98,8 @@
 	.endm
 
 	.macro multi_do type:req
-	callnative AreMultiPartiesFullTeams
+	setvar VAR_0x8005, \type
+	callnative BattleSetup_CheckMultiTeamSize
 	goto_if_eq VAR_RESULT, TRUE, 1f
 	special ReducePlayerPartyToSelectedMons
 	1:

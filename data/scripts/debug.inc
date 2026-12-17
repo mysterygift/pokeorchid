@@ -333,7 +333,6 @@ Debug_EventScript_RanchOrder::
 	release
 	end
 
-@ Rice cut, met, then forgotten. Leave the map and come back
 @ Through PAK_STORY_*, then none of it. At the third step the receipts are in the Bag; before it, they aren't
 Debug_EventScript_PakNextStep::
 	addvar VAR_PAK_STORY, 1
@@ -358,6 +357,7 @@ Debug_EventScript_PakSay:
 Debug_Text_PakNextStep:
 	.string "Pak's story is at step {STR_VAR_1}.$"
 
+@ Rice cut, met, then forgotten. Leave the map and come back
 Debug_EventScript_CarmineNextStep::
 	callnative Kitakami_DebugNextStep
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -401,6 +401,18 @@ Debug_Text_CarmineBringRoamer:
 
 Debug_Text_CarmineNoRoamer:
 	.string "None of the three is on the run.$"
+
+@ The bunkhouse, the hatchery and both paddocks, ¥20,000 in the account and somebody in each job
+Debug_EventScript_RanchHands::
+	callnative Ranch_DebugHands
+	release
+	end
+
+@ What the hands sell, their wages, the costs and the loan, as if yesterday had been a market day
+Debug_EventScript_RanchMarket::
+	callnative Ranch_DebugMarket
+	release
+	end
 
 @ The allotments before Uncle Seng's offer. Leave and come back for his scene
 Debug_EventScript_AllotmentReset::
@@ -542,6 +554,18 @@ Debug_EventScript_AllotmentCottage::
 @ A bit of everything for the cottage
 Debug_EventScript_AllotmentFurniture::
 	callnative Cottage_DebugFurniture
+	release
+	end
+
+@ Villa de Pula (docs/orchid/battle_resort.md): the keys, and then the same again takes them back and empties it
+Debug_EventScript_VillaKeys::
+	callnative Villa_DebugKeys
+	release
+	end
+
+@ The next time the player comes to the town it has visitors, and then the same again for the Ribbon Syndicate
+Debug_EventScript_VillaNextStep::
+	callnative Villa_DebugNextStep
 	release
 	end
 

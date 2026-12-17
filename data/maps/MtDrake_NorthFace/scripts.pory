@@ -8,3 +8,20 @@ script MtDrake_NorthFace_EventScript_Sign {
 script MtDrake_NorthFace_EventScript_Npc1 {
     msgbox(format("Climbers rest at Drake Base Camp before trying for the peak. Smart ones, anyway. Are you a smart one, Outsider?"), MSGBOX_NPC)
 }
+
+script MtDrake_NorthFace_EventScript_Grigor {
+    trainerbattle_single(TRAINER_GRIGOR, MtDrake_NorthFace_Text_GrigorIntro, MtDrake_NorthFace_Text_GrigorDefeat)
+    msgbox(MtDrake_NorthFace_Text_GrigorPost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_NorthFace_Text_GrigorIntro {
+    format("The wind gets up this side and it never sits down, Outsider. Neither do I!")
+}
+
+text MtDrake_NorthFace_Text_GrigorDefeat {
+    format("I'm sitting.")
+}
+
+text MtDrake_NorthFace_Text_GrigorPost {
+    format("That ridge to the west? Folk used to climb over it to the shrine. The handholds are still there.")
+}

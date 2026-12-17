@@ -753,6 +753,18 @@ const struct Tileset gTileset_PinestampCottage =
     .callback = NULL,
 };
 
+// Inside Villa de Pula and the furniture dealer's: the secret base's blocks, for the furniture, and the villa's own walls
+const struct Tileset gTileset_VillaDePula =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VillaDePula,
+    .palettes = gTilesetPalettes_VillaDePula,
+    .metatiles = gMetatiles_VillaDePula,
+    .metatileAttributes = gMetatileAttributes_VillaDePula,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PinestampAllotments =
 {
     .isCompressed = TRUE,
@@ -1149,6 +1161,42 @@ const struct Tileset gTileset_SilphCoTiksi =
     .palettes = gTilesetPalettes_Lab,
     .metatiles = gMetatiles_SilphCoTiksi,
     .metatileAttributes = gMetatileAttributes_SilphCoTiksi,
+    .callback = NULL,
+};
+
+// Gavani Path's three puzzle rooms: gTileset_Cave's pale rock, with red and blue crystal walls. Written by dev_scripts/tiksi/gavani.py
+const struct Tileset gTileset_GavaniPath =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GavaniPath,
+    .palettes = gTilesetPalettes_GavaniPath,
+    .metatiles = gMetatiles_GavaniPath,
+    .metatileAttributes = gMetatileAttributes_GavaniPath,
+    .callback = NULL,
+};
+
+// Inside Mt. Drake: gTileset_Cave's brown rock in purple, with Holon's pillars and stones, and handholds. Written by dev_scripts/tiksi/drake.py
+const struct Tileset gTileset_MtDrake =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MtDrake,
+    .palettes = gTilesetPalettes_MtDrake,
+    .metatiles = gMetatiles_MtDrake,
+    .metatileAttributes = gMetatileAttributes_MtDrake,
+    .callback = NULL,
+};
+
+// Ferrum Shrine's three puzzle rooms: gTileset_Cave's dark rock, with chasms and lodestone. Written by dev_scripts/tiksi/ferrum.py
+const struct Tileset gTileset_FerrumShrine =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FerrumShrine,
+    .palettes = gTilesetPalettes_FerrumShrine,
+    .metatiles = gMetatiles_FerrumShrine,
+    .metatileAttributes = gMetatileAttributes_FerrumShrine,
     .callback = NULL,
 };
 

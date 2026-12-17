@@ -1,8 +1,8 @@
 #ifndef GUARD_COTTAGE_H
 #define GUARD_COTTAGE_H
 
-// The farm cottage's room. Positions are in the room unless they say otherwise, and it's never wider or taller than
-// a decoration's position can say
+// The rooms the player furnishes: the farm cottage's, and Villa de Pula's four. Positions are in the room unless they say
+// otherwise. This is the most any of them covers, and never more than a decoration's position can say
 #define COTTAGE_WIDTH  16
 #define COTTAGE_HEIGHT 12
 #define COTTAGE_CELLS  (COTTAGE_WIDTH * COTTAGE_HEIGHT)
@@ -23,8 +23,16 @@ enum CottageFixture
     COTTAGE_FIXTURE_BED,
     COTTAGE_FIXTURE_TABLE,
     COTTAGE_FIXTURE_KITCHEN,
-    COTTAGE_FIXTURE_COUNT, // the last one's only in the way
+    COTTAGE_FIXTURE_DOOR_LEFT,   // from the villa's hall to its other rooms
+    COTTAGE_FIXTURE_DOOR_MIDDLE,
+    COTTAGE_FIXTURE_DOOR_RIGHT,
+    COTTAGE_FIXTURE_COUNT, // the rest are only in the way
     COTTAGE_FIXTURE_FIREWOOD = COTTAGE_FIXTURE_COUNT,
+    COTTAGE_FIXTURE_SHEETS,
+    COTTAGE_FIXTURE_WINDOW,
+    COTTAGE_FIXTURE_BOOKS,
+    COTTAGE_FIXTURE_RIBBONS,
+    COTTAGE_FIXTURE_PRIZES,
     COTTAGE_FIXTURE_NONE,
 };
 
@@ -36,7 +44,9 @@ enum CottagePlacement
     COTTAGE_PLACE_IN_WAY,   // it does, but there'd be no getting past it
 };
 
-bool32 CurMapIsCottage(void);
+bool32 CurMapIsFurnished(void);
+struct SecretBase *Cottage_GetBase(void);
+bool32 Cottage_IsPlacedElsewhere(u32 i, u32 *decor);
 void Cottage_SetUpRoom(void);
 bool32 Cottage_IsWayClear(const u8 *cells, s32 playerX, s32 playerY);
 u32 Cottage_CheckPlacement(u32 decor, s32 x, s32 y, s32 playerX, s32 playerY);

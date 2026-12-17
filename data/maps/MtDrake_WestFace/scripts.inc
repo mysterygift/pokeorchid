@@ -11,7 +11,7 @@ MtDrake_WestFace_MapScripts_MAP_SCRIPT_ON_TRANSITION:
 
 MtDrake_WestFace_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 5 "data/maps/MtDrake_WestFace/scripts.pory"
-	setobjectxyperm LOCALID_FERRUM_GUARDIAN, 22, 28
+	setflag FLAG_HIDE_WEST_FACE_BRAM
 	return
 
 
@@ -27,73 +27,56 @@ MtDrake_WestFace_EventScript_Guardian::
 # 17 "data/maps/MtDrake_WestFace/scripts.pory"
 	faceplayer
 # 18 "data/maps/MtDrake_WestFace/scripts.pory"
-	checktrainerflag TRAINER_GUARDIAN_FERRUM
-	goto_if 1, MtDrake_WestFace_EventScript_Guardian_2
-# 23 "data/maps/MtDrake_WestFace/scripts.pory"
-	msgbox MtDrake_WestFace_EventScript_Guardian_Text_1, MSGBOX_YESNO
-# 24 "data/maps/MtDrake_WestFace/scripts.pory"
+	msgbox MtDrake_WestFace_EventScript_Guardian_Text_0, MSGBOX_YESNO
+# 19 "data/maps/MtDrake_WestFace/scripts.pory"
 	compare VAR_RESULT, NO
-	goto_if_eq MtDrake_WestFace_EventScript_Guardian_5
-# 29 "data/maps/MtDrake_WestFace/scripts.pory"
+	goto_if_eq MtDrake_WestFace_EventScript_Guardian_2
+# 24 "data/maps/MtDrake_WestFace/scripts.pory"
 	trainerbattle_no_intro TRAINER_GUARDIAN_FERRUM, MtDrake_WestFace_Text_GuardianDefeat
-# 30 "data/maps/MtDrake_WestFace/scripts.pory"
-	msgbox MtDrake_WestFace_EventScript_Guardian_Text_3
-# 31 "data/maps/MtDrake_WestFace/scripts.pory"
+# 25 "data/maps/MtDrake_WestFace/scripts.pory"
+	msgbox MtDrake_WestFace_EventScript_Guardian_Text_2
+# 26 "data/maps/MtDrake_WestFace/scripts.pory"
 	closemessage
-# 32 "data/maps/MtDrake_WestFace/scripts.pory"
-	getplayerxy VAR_0x8004, VAR_0x8005
-# 33 "data/maps/MtDrake_WestFace/scripts.pory"
-	compare VAR_0x8004, 20
-	goto_if_gt MtDrake_WestFace_EventScript_Guardian_8
-# 36 "data/maps/MtDrake_WestFace/scripts.pory"
-	applymovement LOCALID_FERRUM_GUARDIAN, MtDrake_WestFace_EventScript_Guardian_Movement_1
-MtDrake_WestFace_EventScript_Guardian_7:
-# 38 "data/maps/MtDrake_WestFace/scripts.pory"
+# 27 "data/maps/MtDrake_WestFace/scripts.pory"
+	applymovement LOCALID_FERRUM_GUARDIAN, MtDrake_WestFace_EventScript_Guardian_Movement_0
+# 28 "data/maps/MtDrake_WestFace/scripts.pory"
 	waitmovement 0
-# 39 "data/maps/MtDrake_WestFace/scripts.pory"
-	copyobjectxytoperm LOCALID_FERRUM_GUARDIAN
-# 40 "data/maps/MtDrake_WestFace/scripts.pory"
+# 29 "data/maps/MtDrake_WestFace/scripts.pory"
+	playse SE_EXIT
+# 30 "data/maps/MtDrake_WestFace/scripts.pory"
+	removeobject LOCALID_FERRUM_GUARDIAN
+# 31 "data/maps/MtDrake_WestFace/scripts.pory"
 	release
 	return
 
 MtDrake_WestFace_EventScript_Guardian_2:
-# 19 "data/maps/MtDrake_WestFace/scripts.pory"
-	msgbox MtDrake_WestFace_EventScript_Guardian_Text_0
 # 20 "data/maps/MtDrake_WestFace/scripts.pory"
+	msgbox MtDrake_WestFace_EventScript_Guardian_Text_1
+# 21 "data/maps/MtDrake_WestFace/scripts.pory"
 	release
 	end
 
-MtDrake_WestFace_EventScript_Guardian_5:
-# 25 "data/maps/MtDrake_WestFace/scripts.pory"
-	msgbox MtDrake_WestFace_EventScript_Guardian_Text_2
-# 26 "data/maps/MtDrake_WestFace/scripts.pory"
-	release
-	end
 
-MtDrake_WestFace_EventScript_Guardian_8:
-# 34 "data/maps/MtDrake_WestFace/scripts.pory"
-	applymovement LOCALID_FERRUM_GUARDIAN, MtDrake_WestFace_EventScript_Guardian_Movement_0
-	goto MtDrake_WestFace_EventScript_Guardian_7
+MtDrake_WestFace_EventScript_Halvard::
+# 39 "data/maps/MtDrake_WestFace/scripts.pory"
+	trainerbattle_single TRAINER_HALVARD, MtDrake_WestFace_Text_HalvardIntro, MtDrake_WestFace_Text_HalvardDefeat
+# 40 "data/maps/MtDrake_WestFace/scripts.pory"
+	msgbox MtDrake_WestFace_Text_HalvardPost, MSGBOX_AUTOCLOSE
+	return
 
 
-# 34 "data/maps/MtDrake_WestFace/scripts.pory"
+MtDrake_WestFace_EventScript_Ilse::
+# 56 "data/maps/MtDrake_WestFace/scripts.pory"
+	trainerbattle_single TRAINER_ILSE, MtDrake_WestFace_Text_IlseIntro, MtDrake_WestFace_Text_IlseDefeat
+# 57 "data/maps/MtDrake_WestFace/scripts.pory"
+	msgbox MtDrake_WestFace_Text_IlsePost, MSGBOX_AUTOCLOSE
+	return
+
+
+# 27 "data/maps/MtDrake_WestFace/scripts.pory"
 MtDrake_WestFace_EventScript_Guardian_Movement_0:
-# 34 "data/maps/MtDrake_WestFace/scripts.pory"
-	walk_left
-# 34 "data/maps/MtDrake_WestFace/scripts.pory"
-	walk_left
-# 34 "data/maps/MtDrake_WestFace/scripts.pory"
-	face_down
-	step_end
-
-# 36 "data/maps/MtDrake_WestFace/scripts.pory"
-MtDrake_WestFace_EventScript_Guardian_Movement_1:
-# 36 "data/maps/MtDrake_WestFace/scripts.pory"
-	walk_right
-# 36 "data/maps/MtDrake_WestFace/scripts.pory"
-	walk_right
-# 36 "data/maps/MtDrake_WestFace/scripts.pory"
-	face_down
+# 27 "data/maps/MtDrake_WestFace/scripts.pory"
+	walk_up
 	step_end
 
 MtDrake_WestFace_EventScript_Sign_Text_0:
@@ -103,12 +86,7 @@ MtDrake_WestFace_EventScript_Sign_Text_0:
 	.string "rock.$"
 
 MtDrake_WestFace_EventScript_Guardian_Text_0:
-# 19 "data/maps/MtDrake_WestFace/scripts.pory"
-	.string "Can you hear it humming in the rock,\n"
-	.string "Outsider? That's the steel giant.$"
-
-MtDrake_WestFace_EventScript_Guardian_Text_1:
-# 23 "data/maps/MtDrake_WestFace/scripts.pory"
+# 18 "data/maps/MtDrake_WestFace/scripts.pory"
 	.string "Hold, Outsider. I am Bram, and I'm sworn\n"
 	.string "to guard this door.\p"
 	.string "Ferrum Shrine lies at the core of Mt.\n"
@@ -117,15 +95,51 @@ MtDrake_WestFace_EventScript_Guardian_Text_1:
 	.string "Steel is tested by striking it. Shall I\n"
 	.string "test you?$"
 
-MtDrake_WestFace_EventScript_Guardian_Text_2:
-# 25 "data/maps/MtDrake_WestFace/scripts.pory"
+MtDrake_WestFace_EventScript_Guardian_Text_1:
+# 20 "data/maps/MtDrake_WestFace/scripts.pory"
 	.string "Then climb on by, Outsider. The door\n"
 	.string "stays shut.$"
 
-MtDrake_WestFace_EventScript_Guardian_Text_3:
-# 30 "data/maps/MtDrake_WestFace/scripts.pory"
-	.string "You ring true, Outsider. The way is open.$"
+MtDrake_WestFace_EventScript_Guardian_Text_2:
+# 25 "data/maps/MtDrake_WestFace/scripts.pory"
+	.string "You ring true, Outsider. The way is open.\p"
+	.string "Iron boulders lie about in there. Push\n"
+	.string "one and it won't stop until rock stops\l"
+	.string "it, or lodestone catches it.\p"
+	.string "If you roll them wrong, walk out. They're\n"
+	.string "back in their places before you are.\l"
+	.string "Come. I'll go ahead.$"
 
 MtDrake_WestFace_Text_GuardianDefeat::
-# 43 "data/maps/MtDrake_WestFace/scripts.pory"
+# 34 "data/maps/MtDrake_WestFace/scripts.pory"
 	.string "Ha! Not a crack in you.$"
+
+MtDrake_WestFace_Text_HalvardIntro::
+# 43 "data/maps/MtDrake_WestFace/scripts.pory"
+	.string "People walk past this face and never\n"
+	.string "look at it, Outsider. Look at it. Then\l"
+	.string "look at me.$"
+
+MtDrake_WestFace_Text_HalvardDefeat::
+# 47 "data/maps/MtDrake_WestFace/scripts.pory"
+	.string "I blinked.$"
+
+MtDrake_WestFace_Text_HalvardPost::
+# 51 "data/maps/MtDrake_WestFace/scripts.pory"
+	.string "Two ways down from this shelf, if you\n"
+	.string "had claws. One, if you haven't.$"
+
+MtDrake_WestFace_Text_IlseIntro::
+# 60 "data/maps/MtDrake_WestFace/scripts.pory"
+	.string "I patrol this face, Outsider. Anyone who\n"
+	.string "means harm to the shrine goes through\l"
+	.string "me!$"
+
+MtDrake_WestFace_Text_IlseDefeat::
+# 64 "data/maps/MtDrake_WestFace/scripts.pory"
+	.string "Through me you went.$"
+
+MtDrake_WestFace_Text_IlsePost::
+# 68 "data/maps/MtDrake_WestFace/scripts.pory"
+	.string "Bram's the one you want. He's slow to\n"
+	.string "talk and quick to hit.$"

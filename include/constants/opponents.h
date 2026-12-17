@@ -239,14 +239,14 @@
 #define TRAINER_MEI_QI                      215  // Pokétopia coast road (was TRAINER_JUSTIN)
 #define TRAINER_ETHAN_1                     216
 #define TRAINER_BEE_LIAN                    217  // Pinestamp Terraces (was TRAINER_AUTUMN)
-#define TRAINER_TRAVIS                      218  // FREE
+#define TRAINER_BOGDAN                      218
 #define TRAINER_ETHAN_2                     219
 #define TRAINER_ETHAN_3                     220
 #define TRAINER_ETHAN_4                     221
 #define TRAINER_ETHAN_5                     222
-#define TRAINER_BRENT                       223  // FREE
-#define TRAINER_DONALD                      224  // FREE
-#define TRAINER_TAYLOR                      225  // FREE
+#define TRAINER_TAREK                       223
+#define TRAINER_LEONID                      224
+#define TRAINER_EVANDER                     225
 #define TRAINER_JEFFREY_1                   226
 #define TRAINER_ADELINE                     227  // Resort boardwalk (was TRAINER_DEREK)
 #define TRAINER_JEFFREY_2                   228
@@ -778,19 +778,19 @@
 #define TRAINER_JOHNSON                     754  // FREE
 #define TRAINER_MELINA                      755  // FREE
 #define TRAINER_BRANDI                      756  // FREE
-#define TRAINER_AISHA                       757  // FREE
-#define TRAINER_MAKAYLA                     758  // FREE
-#define TRAINER_FABIAN                      759  // FREE
-#define TRAINER_DAYTON                      760  // FREE
-#define TRAINER_RACHEL                      761  // FREE
-#define TRAINER_LEONEL                      762  // FREE
-#define TRAINER_CALLIE                      763  // FREE
-#define TRAINER_CALE                        764  // FREE
-#define TRAINER_MYLES                       765  // FREE
-#define TRAINER_PAT                         766  // FREE
+#define TRAINER_LENKA                       757  // Tiksi phase 5 (was TRAINER_AISHA)
+#define TRAINER_ODRAN                       758  // Tiksi phase 5 (was TRAINER_MAKAYLA)
+#define TRAINER_SORIN                       759  // Tiksi phase 5 (was TRAINER_FABIAN)
+#define TRAINER_VESNA                       760  // Tiksi phase 5 (was TRAINER_DAYTON)
+#define TRAINER_GORRAN                      761  // Tiksi phase 5 (was TRAINER_RACHEL)
+#define TRAINER_YORICK                      762  // Tiksi phase 5 (was TRAINER_LEONEL)
+#define TRAINER_ANTON                       763  // Tiksi phase 5 (was TRAINER_CALLIE)
+#define TRAINER_MORWEN                      764  // Tiksi phase 5 (was TRAINER_CALE)
+#define TRAINER_TORRENT_DRAKE_1             765  // Tiksi phase 5 (was TRAINER_MYLES)
+#define TRAINER_TORRENT_DRAKE_2             766  // Tiksi phase 5 (was TRAINER_PAT)
 #define TRAINER_CRISTIN_1                   767
-#define TRAINER_MAY_RUSTBORO_TREECKO        768  // FREE
-#define TRAINER_MAY_RUSTBORO_TORCHIC        769  // FREE
+#define TRAINER_ILSE                        768  // Tiksi phase 5 (was TRAINER_MAY_RUSTBORO_TREECKO)
+#define TRAINER_HALVARD                     769  // Tiksi phase 5 (was TRAINER_MAY_RUSTBORO_TORCHIC)
 #define TRAINER_ROXANNE_2                   770
 #define TRAINER_ROXANNE_3                   771
 #define TRAINER_ROXANNE_4                   772
@@ -825,7 +825,7 @@
 #define TRAINER_JUAN_5                      801
 #define TRAINER_ANGELO                      802
 #define TRAINER_DARIUS                      803
-#define TRAINER_STEVEN                      804  // FREE
+#define TRAINER_GRIGOR                      804  // Tiksi phase 5 (was TRAINER_STEVEN)
 #define TRAINER_ANABEL                      805
 #define TRAINER_TUCKER                      806
 #define TRAINER_SPENSER                     807
@@ -872,10 +872,10 @@
 #define TRAINER_VICTORY_ACE_WEI             848
 #define TRAINER_VICTORY_ACE_PRIYA           849
 #define TRAINER_VICTORY_ACE_IDRIS           850
-#define TRAINER_RED                         851  // FREE
-#define TRAINER_LEAF                        852  // FREE
-#define TRAINER_BRENDAN_PLACEHOLDER         853  // FREE
-#define TRAINER_MAY_PLACEHOLDER             854  // FREE
+#define TRAINER_TORVALD                     851  // Tiksi phase 5 (was TRAINER_RED)
+#define TRAINER_AMBRUS                      852  // Tiksi phase 5 (was TRAINER_LEAF)
+#define TRAINER_ODA                         853  // Tiksi phase 5 (was TRAINER_BRENDAN_PLACEHOLDER)
+#define TRAINER_VARG                        854  // Tiksi phase 5 (was TRAINER_MAY_PLACEHOLDER)
 #define TRAINER_HARU_GATEWAY                855
 #define TRAINER_COLD_STORAGE_GRUNT_1        856
 #define TRAINER_COLD_STORAGE_GRUNT_2        857

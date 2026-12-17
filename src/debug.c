@@ -424,6 +424,8 @@ extern const u8 Debug_EventScript_AllotmentStakes[];
 extern const u8 Debug_EventScript_AllotmentRecipes[];
 extern const u8 Debug_EventScript_AllotmentFinishJobs[];
 extern const u8 Debug_EventScript_AllotmentCottage[];
+extern const u8 Debug_EventScript_VillaKeys[];
+extern const u8 Debug_EventScript_VillaNextStep[];
 extern const u8 Debug_EventScript_AllotmentFurniture[];
 extern const u8 Debug_EventScript_TycoonAct[];
 extern const u8 Debug_EventScript_TycoonContract[];
@@ -442,6 +444,8 @@ extern const u8 Debug_EventScript_CarmineNextBatch[];
 extern const u8 Debug_EventScript_CarmineBringRoamer[];
 extern const u8 Debug_EventScript_CarminePecharunt[];
 extern const u8 Debug_EventScript_PakNextStep[];
+extern const u8 Debug_EventScript_RanchHands[];
+extern const u8 Debug_EventScript_RanchMarket[];
 extern const u8 Debug_EventScript_GiveCut[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -828,6 +832,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Allotment: finish jobs"),   DebugAction_ExecuteScript, Debug_EventScript_AllotmentFinishJobs },
     { COMPOUND_STRING("Cottage: next size"),       DebugAction_ExecuteScript, Debug_EventScript_AllotmentCottage },
     { COMPOUND_STRING("Cottage: furniture"),       DebugAction_ExecuteScript, Debug_EventScript_AllotmentFurniture },
+    { COMPOUND_STRING("Villa: keys, or start over"), DebugAction_ExecuteScript, Debug_EventScript_VillaKeys },
+    { COMPOUND_STRING("Villa: the town's next step"), DebugAction_ExecuteScript, Debug_EventScript_VillaNextStep },
     { COMPOUND_STRING("Tycoon: next act"),         DebugAction_ExecuteScript, Debug_EventScript_TycoonAct },
     { COMPOUND_STRING("Tycoon: next contract"),    DebugAction_ExecuteScript, Debug_EventScript_TycoonContract },
     { COMPOUND_STRING("Tycoon: more grip"),        DebugAction_ExecuteScript, Debug_EventScript_TycoonGrip },
@@ -848,6 +854,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Carmine: bring a roamer"),     DebugAction_ExecuteScript, Debug_EventScript_CarmineBringRoamer },
     { COMPOUND_STRING("Carmine: Pecharunt back"),     DebugAction_ExecuteScript, Debug_EventScript_CarminePecharunt },
     { COMPOUND_STRING("Pak: next step"),              DebugAction_ExecuteScript, Debug_EventScript_PakNextStep },
+    { COMPOUND_STRING("Ranch: 3 hands, all built"),   DebugAction_ExecuteScript, Debug_EventScript_RanchHands },
+    { COMPOUND_STRING("Ranch: a market on"),          DebugAction_ExecuteScript, Debug_EventScript_RanchMarket },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };

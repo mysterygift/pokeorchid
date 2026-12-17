@@ -1,0 +1,14 @@
+// One of Villa de Pula's rooms. What's in it answers from BattleResort_VillaHall's scripts, and its 14 objects are the dolls
+mapscripts BattleResort_VillaLounge_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(SecretBase_EventScript_SetDecorationFlags)
+        callnative(Cottage_EnterRoom)
+        setvar(VAR_SECRET_BASE_INITIALIZED, 0)
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_SECRET_BASE_INITIALIZED, 0: SecretBase_EventScript_InitDecorations
+    ]
+    MAP_SCRIPT_ON_RESUME {
+        setstepcallback(STEP_CB_SECRET_BASE)
+    }
+}

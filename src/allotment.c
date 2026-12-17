@@ -149,6 +149,7 @@ static const struct { u8 upgrade; struct AllotmentRect rect; } sUpgradeRects[] =
     {ALLOTMENT_UPGRADE_TRACTOR,    { 5, 11,  7, 11}},
 };
 
+static u32 GetToday(void);
 static u32 GetPlotState(u32 plot);
 static void GetPlotPosition(u32 plot, s32 *x, s32 *y);
 static void AddSeeds(u32 crop, u32 count);
@@ -163,6 +164,7 @@ static EWRAM_DATA u8 sPlot = 0;             // the plot being talked to
 static EWRAM_DATA struct AllotmentExtras sExtras = {0}; // what the mulch added to this harvest
 static EWRAM_DATA u16 sSown = 0;            // what was just sown in its bed, a bit per plot
 static EWRAM_DATA bool8 sGathered = FALSE;  // everybody's at the rockfall the next time the farm loads
+static EWRAM_DATA u32 sGrownAhead = 0;      // minutes the beds have had already, out of the next Allotment_TimeUpdate
 static EWRAM_DATA bool8 sChanged = FALSE;   // something has grown since the plots were last drawn
 static EWRAM_DATA u8 sResident = 0;         // the person being talked to
 static EWRAM_DATA u16 sBerry = ITEM_NONE;   // what's going in the jam. ITEM_NONE = not chosen yet
@@ -202,6 +204,11 @@ bool32 Allotment_HasUpgrade(u32 upgrade)
 bool32 Allotment_IsLandClear(u32 land)
 {
     return land == ALLOTMENT_LAND_NONE || (gSaveBlock3Ptr->allotment.land >> land) & 1;
+}
+
+bool32 Allotment_IsBedClear(u32 bed)
+{
+    return Allotment_IsLandClear(sBedLand[bed]);
 }
 
 u32 Allotment_GetStoreLimit(void)
@@ -416,15 +423,9 @@ static void GrowStage(struct AllotmentPlot *plot)
     sChanged = TRUE;
 }
 
-// From UpdatePerMinute, with however long has passed: a minute, or a week with the game switched off
-void Allotment_TimeUpdate(u32 minutes)
+static void GrowBeds(u32 minutes)
 {
     u32 i, left;
-    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
-
-    farm->awakeMinutes = min(farm->awakeMinutes + min(minutes, AWAKE_MINUTES), AWAKE_MINUTES);
-    for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
-        farm->jobs[i].minutesLeft -= min(minutes, farm->jobs[i].minutesLeft);
 
     for (i = 0; i < ALLOTMENT_PLOT_COUNT; i++)
     {
@@ -441,6 +442,72 @@ void Allotment_TimeUpdate(u32 minutes)
             GrowStage(plot);
         }
     }
+}
+
+// For the ranch's field hands (src/ranch_hands.c), who come round every night: the beds as they were at the midnight that many nights
+// ago, 1 being last night's. UpdatePerMinute's still to come, with all of the time that's passed, so this much is taken off it
+void Allotment_GrowBedsUntil(u32 nights)
+{
+    const struct Time *last = &gSaveBlock2Ptr->lastBerryTreeUpdate;
+    s32 grown = (last->days * 24 + last->hours) * 60 + last->minutes + sGrownAhead;
+    s32 minutes = (s32)(GetToday() - nights + 1) * 24 * 60 - grown;
+
+    if (minutes <= 0)
+        return;
+    GrowBeds(minutes);
+    sGrownAhead += minutes;
+}
+
+// Sows again whatever's been picked, as long as there are seeds, and picks nothing that won't fit in the store. `beds` is a bit per bed,
+// `most` how many plots they've time for, and `percent` how much of what was picked they leave in the store
+void Allotment_HandTends(u32 beds, u32 most, u32 percent)
+{
+    u32 i, stage, crop, count;
+    u16 picked[ALLOTMENT_CROP_COUNT] = {0};
+
+    for (i = 0; i < ALLOTMENT_PLOT_COUNT && most != 0; i++)
+    {
+        struct AllotmentPlot *plot = GetPlot(i);
+        bool32 busy = FALSE;
+
+        if (!((beds >> (i / ALLOTMENT_PLOTS_PER_BED)) & 1) || !Allotment_IsLandClear(sBedLand[i / ALLOTMENT_PLOTS_PER_BED]))
+            continue;
+        crop = plot->crop;
+        count = Allotment_Harvest(i);
+        if (count != 0)
+        {
+            picked[crop] += count;
+            Allotment_Plant(i, crop);
+            busy = TRUE;
+        }
+        for (stage = plot->stage; IsGrowing(plot) && stage < STAGES_TO_WATER; stage++) // they'll be back with the can before it needs it again
+        {
+            busy |= !((plot->watered >> stage) & 1);
+            plot->watered |= 1 << stage;
+        }
+        if (busy)
+            most--, sChanged = TRUE;
+    }
+    for (crop = 1; crop < ALLOTMENT_CROP_COUNT; crop++)
+    {
+        if (picked[crop] > 1)
+            gSaveBlock3Ptr->allotment.goods[crop] -= picked[crop] - picked[crop] * percent / 100;
+    }
+    memset(&sExtras, 0, sizeof(sExtras)); // nobody's there to be told
+}
+
+// From UpdatePerMinute, with however long has passed: a minute, or a week with the game switched off
+void Allotment_TimeUpdate(u32 minutes)
+{
+    u32 i;
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+
+    farm->awakeMinutes = min(farm->awakeMinutes + min(minutes, AWAKE_MINUTES), AWAKE_MINUTES);
+    for (i = 0; i < ALLOTMENT_JOB_COUNT; i++)
+        farm->jobs[i].minutesLeft -= min(minutes, farm->jobs[i].minutesLeft);
+
+    GrowBeds(minutes - min(sGrownAhead, minutes));
+    sGrownAhead = 0;
 
     for (i = 0; i < ALLOTMENT_PADDY_COUNT; i++)
     {
@@ -802,6 +869,28 @@ u32 Allotment_Sell(u32 good, u32 buyer, u32 count)
         Ranch_DidQuest(RANCH_QUEST_WOOL);
     AddMoney(&gSaveBlock1Ptr->money, price);
     return price;
+}
+
+// For the ranch's stall keepers, at the end of a market the player may have been to as well. Up to `most` of a good, leaving `keep` in the
+// store, and only while the stall's still paying in full. Nobody buys what there's too much of. Returns how many. The money's the ranch's
+u32 Allotment_HandSells(u32 good, u32 day, u32 most, u32 keep)
+{
+    struct Allotment *farm = &gSaveBlock3Ptr->allotment;
+    u32 buyer = Allotment_GetBestStall(good, day), full = Allotment_GetFullPriceCount(buyer), wanted, glut, count;
+
+    Allotment_GetDemand(day, &wanted, &glut);
+    if (good == glut || buyer == ALLOTMENT_BUYER_MERCHANT || farm->goods[good] <= keep)
+        return 0;
+    if (farm->soldDay != day)
+    {
+        memset(farm->sold, 0, sizeof(farm->sold));
+        farm->soldDay = day;
+        farm->gripSoldOff = 0;
+    }
+    count = min(min(most, farm->goods[good] - keep), full - min(*CountSold(good, buyer), full));
+    farm->goods[good] -= count;
+    *CountSold(good, buyer) += count;
+    return count;
 }
 
 // ---------------------------------------------------------------- stakes

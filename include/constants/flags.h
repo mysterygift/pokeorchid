@@ -562,17 +562,17 @@
 #define FLAG_HIDDEN_ITEM_SEVII_FIVE_ISLAND_MEMORIAL_PILLAR_SITRUS_BERRY (FLAG_HIDDEN_ITEMS_START + 0x02) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_111_STARDUST)
 #define FLAG_HIDDEN_ITEM_SEVII_FIVE_ISLAND_MEMORIAL_PILLAR_BLUK_BERRY (FLAG_HIDDEN_ITEMS_START + 0x03) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_113_ETHER)
 #define FLAG_HIDDEN_ITEM_SEVII_FIVE_ISLAND_ROCKET_WAREHOUSE_NEST_BALL (FLAG_HIDDEN_ITEMS_START + 0x04) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_114_CARBOS)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM                   (FLAG_HIDDEN_ITEMS_START + 0x05)
-#define FLAG_HIDDEN_ITEM_ROUTE_119_ULTRA_BALL                (FLAG_HIDDEN_ITEMS_START + 0x06)
-#define FLAG_HIDDEN_ITEM_ROUTE_123_SUPER_REPEL               (FLAG_HIDDEN_ITEMS_START + 0x07)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_CARBOS               (FLAG_HIDDEN_ITEMS_START + 0x08)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_GREEN_SHARD          (FLAG_HIDDEN_ITEMS_START + 0x09)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x0A)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_BIG_PEARL            (FLAG_HIDDEN_ITEMS_START + 0x0B)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_BLUE_SHARD           (FLAG_HIDDEN_ITEMS_START + 0x0C)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_1        (FLAG_HIDDEN_ITEMS_START + 0x0D)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_HEART_SCALE          (FLAG_HIDDEN_ITEMS_START + 0x0E)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_ULTRA_BALL           (FLAG_HIDDEN_ITEMS_START + 0x0F)
+#define FLAG_HIDDEN_ITEM_GAVANI_PATH_BLUE_SHARD              (FLAG_HIDDEN_ITEMS_START + 0x05) // Gavani Path (was FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM)
+#define FLAG_HIDDEN_ITEM_GAVANI_PATH_RED_SHARD               (FLAG_HIDDEN_ITEMS_START + 0x06) // Gavani Path (was FLAG_HIDDEN_ITEM_ROUTE_119_ULTRA_BALL)
+#define FLAG_HIDDEN_ITEM_ROUTE402_HARD_STONE         (FLAG_HIDDEN_ITEMS_START + 0x07) // Route402 (was FLAG_HIDDEN_ITEM_ROUTE_123_SUPER_REPEL)
+#define FLAG_HIDDEN_ITEM_ROUTE402_FULL_HEAL          (FLAG_HIDDEN_ITEMS_START + 0x08) // Route402 (was FLAG_HIDDEN_ITEM_UNDERWATER_124_CARBOS)
+#define FLAG_HIDDEN_ITEM_MT_DRAKE_SOUTH_FACE_STAR_PIECE (FLAG_HIDDEN_ITEMS_START + 0x09) // MtDrake_SouthFace (was FLAG_HIDDEN_ITEM_UNDERWATER_124_GREEN_SHARD)
+#define FLAG_HIDDEN_ITEM_MT_DRAKE_WEST_FACE_RARE_CANDY (FLAG_HIDDEN_ITEMS_START + 0x0A) // MtDrake_WestFace (was FLAG_HIDDEN_ITEM_UNDERWATER_124_PEARL)
+#define FLAG_HIDDEN_ITEM_MT_DRAKE_NORTH_FACE_BIG_NUGGET (FLAG_HIDDEN_ITEMS_START + 0x0B) // MtDrake_NorthFace (was FLAG_HIDDEN_ITEM_UNDERWATER_124_BIG_PEARL)
+#define FLAG_HIDDEN_ITEM_MT_DRAKE_1F_RARE_CANDY     (FLAG_HIDDEN_ITEMS_START + 0x0C) // MtDrake_1F (was FLAG_HIDDEN_ITEM_UNDERWATER_126_BLUE_SHARD)
+#define FLAG_HIDDEN_ITEM_FERRUM_SHRINE_ROOM1_NUGGET  (FLAG_HIDDEN_ITEMS_START + 0x0D) // FerrumShrine_Room1 (was FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_1)
+#define FLAG_HIDDEN_ITEM_FERRUM_SHRINE_ROOM2_PP_UP   (FLAG_HIDDEN_ITEMS_START + 0x0E) // FerrumShrine_Room2 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_HEART_SCALE)
+#define FLAG_HIDDEN_ITEM_FERRUM_SHRINE_ROOM3_RARE_CANDY (FLAG_HIDDEN_ITEMS_START + 0x0F) // FerrumShrine_Room3 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_ULTRA_BALL)
 #define FLAG_HIDDEN_ITEM_UNDERWATER_126_STARDUST             (FLAG_HIDDEN_ITEMS_START + 0x10)
 #define FLAG_HIDDEN_ITEM_UNDERWATER_126_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x11)
 #define FLAG_HIDDEN_ITEM_UNDERWATER_126_YELLOW_SHARD         (FLAG_HIDDEN_ITEMS_START + 0x12)
@@ -693,10 +693,10 @@
 #define FLAG_JURAN_CASINO_FREED_SINISTEA  0x278 // The same (was FLAG_UNUSED_0x278)
 #define FLAG_JURAN_CASINO_FREED_TADBULB  0x279 // The same (was FLAG_UNUSED_0x279)
 #define FLAG_PINESTAMP_DENG_PHONE  0x27A // Pinestamp ranch: Deng is in the Rotom Phone's contacts (was FLAG_UNUSED_0x27A)
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
+#define FLAG_TIKSI_LENT_SNEASLER                                    0x27B // Orchid: Bram has lent the player a Sneasler, so handholds can be climbed (was FLAG_UNUSED_0x27B)
+#define FLAG_HIDE_MT_DRAKE_1F_GRUNTS                                0x27C // Orchid: Torrent has left Mt. Drake 1F and the ladder is back (was FLAG_UNUSED_0x27C)
+#define FLAG_HIDE_FERRUM_SHRINE_PAIR                                0x27D // Orchid: Oda and Varg have left Ferrum Shrine (was FLAG_UNUSED_0x27D)
+#define FLAG_HIDE_WEST_FACE_BRAM                                    0x27E // Orchid: Bram has gone into Ferrum Shrine (was FLAG_UNUSED_0x27E)
 #define FLAG_UNUSED_0x27F  0x27F // Unused Flag
 #define FLAG_VISITED_HOLON_VILLAGE 0x280 // Orchid Holon: set on entering Holon Village
 #define FLAG_VISITED_HOLON_LAKE    0x281 // Orchid Holon: set on entering Holon Lake
@@ -717,16 +717,16 @@
 #define FLAG_VISITED_BATTLE_RESORT  0x290 // Battle Resort: fly point, set by the map script (was FLAG_UNUSED_0x290)
 #define FLAG_ITEM_RESORT_BOARDWALK_STAR_PIECE  0x291 // Resort boardwalk item ball: on the sandbar (was FLAG_UNUSED_0x291)
 #define FLAG_ITEM_RESORT_BOARDWALK_PP_MAX  0x292 // Resort boardwalk item ball: at the north moorings (was FLAG_UNUSED_0x292)
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
-#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
+#define FLAG_VILLA_KEYS  0x293 // Villa de Pula's keys. Hides the two guards too (was FLAG_UNUSED_0x293)
+#define FLAG_VILLA_SHEETS_OFF_HALL  0x294 // Villa de Pula: the hall's dust sheets are off (was FLAG_UNUSED_0x294)
+#define FLAG_VILLA_SHEETS_OFF_LOUNGE  0x295 // Villa de Pula: the lounge's (was FLAG_UNUSED_0x295)
+#define FLAG_VILLA_SHEETS_OFF_BEDROOM  0x296 // Villa de Pula: the bedroom's (was FLAG_UNUSED_0x296)
+#define FLAG_VILLA_SHEETS_OFF_TROPHY_ROOM  0x297 // Villa de Pula: the trophy room's (was FLAG_UNUSED_0x297)
+#define FLAG_VILLA_HAS_VISITORS  0x298 // Battle Resort: one room's furnished, so people come to see it and the furniture dealer opens (was FLAG_UNUSED_0x298)
+#define FLAG_HIDE_VILLA_VISITORS  0x299 // Battle Resort: set by the map script until they come (was FLAG_UNUSED_0x299)
+#define FLAG_VILLA_PARTY  0x29A // Villa de Pula: the housewarming's on, until the player leaves Battle Resort (was FLAG_UNUSED_0x29A)
+#define FLAG_RESORT_HAS_SYNDICATE  0x29B // Battle Resort: the party's been, so the Ribbon Syndicate has the old palace (was FLAG_UNUSED_0x29B)
+#define FLAG_SYNDICATE_MEMBER  0x29C // Battle Resort: the player's shown the Ribbon Syndicate a ribbon (was FLAG_UNUSED_0x29C)
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
 #define FLAG_UNUSED_0x29F  0x29F // Unused Flag
@@ -1353,26 +1353,26 @@
 #define FLAG_ITEM_ROUTE_123_ULTRA_BALL           FLAG_ITEM_EON_ISLAND_LATIASITE
 #define FLAG_ITEM_ROUTE_126_GREEN_SHARD          FLAG_ITEM_EON_ISLAND_LATIOSITE
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
+#define FLAG_ITEM_ROUTE402_FIRE_STONE                               0x493 // Route402 item ball (was FLAG_UNUSED_0x493)
+#define FLAG_ITEM_ROUTE402_PP_UP                                    0x494 // Route402 item ball (was FLAG_UNUSED_0x494)
+#define FLAG_ITEM_ROUTE402_STAR_PIECE                               0x495 // Route402 item ball (was FLAG_UNUSED_0x495)
+#define FLAG_ITEM_ROUTE402_HEAT_ROCK                                0x496 // Route402 item ball (was FLAG_UNUSED_0x496)
+#define FLAG_ITEM_ROUTE402_MAX_ELIXIR                               0x497 // Route402 item ball (was FLAG_UNUSED_0x497)
+#define FLAG_ITEM_MT_DRAKE_SOUTH_FACE_FLOAT_STONE                   0x498 // MtDrake_SouthFace item ball (was FLAG_UNUSED_0x498)
+#define FLAG_ITEM_MT_DRAKE_SOUTH_FACE_MAX_REVIVE                    0x499 // MtDrake_SouthFace item ball (was FLAG_UNUSED_0x499)
+#define FLAG_ITEM_MT_DRAKE_WEST_FACE_SMOOTH_ROCK                    0x49A // MtDrake_WestFace item ball (was FLAG_UNUSED_0x49A)
+#define FLAG_ITEM_MT_DRAKE_WEST_FACE_ABILITY_CAPSULE                0x49B // MtDrake_WestFace item ball (was FLAG_UNUSED_0x49B)
+#define FLAG_ITEM_MT_DRAKE_NORTH_FACE_RARE_CANDY                    0x49C // MtDrake_NorthFace item ball (was FLAG_UNUSED_0x49C)
+#define FLAG_ITEM_MT_DRAKE_NORTH_FACE_FULL_RESTORE                  0x49D // MtDrake_NorthFace item ball (was FLAG_UNUSED_0x49D)
+#define FLAG_ITEM_MT_DRAKE_1F_PROTECTOR                            0x49E // MtDrake_1F item ball (was FLAG_UNUSED_0x49E)
+#define FLAG_ITEM_MT_DRAKE_1F_MAX_REPEL                            0x49F // MtDrake_1F item ball (was FLAG_UNUSED_0x49F)
+#define FLAG_ITEM_MT_DRAKE_1F_DUSK_STONE                           0x4A0 // MtDrake_1F item ball (was FLAG_UNUSED_0x4A0)
+#define FLAG_ITEM_FERRUM_SHRINE_ROOM1_IRON_BALL                     0x4A1 // FerrumShrine_Room1 item ball (was FLAG_UNUSED_0x4A1)
+#define FLAG_ITEM_FERRUM_SHRINE_ROOM1_METAL_COAT                    0x4A2 // FerrumShrine_Room1 item ball (was FLAG_UNUSED_0x4A2)
+#define FLAG_ITEM_FERRUM_SHRINE_ROOM2_HARD_STONE                    0x4A3 // FerrumShrine_Room2 item ball (was FLAG_UNUSED_0x4A3)
+#define FLAG_ITEM_FERRUM_SHRINE_ROOM2_MAX_ELIXIR                    0x4A4 // FerrumShrine_Room2 item ball (was FLAG_UNUSED_0x4A4)
+#define FLAG_ITEM_FERRUM_SHRINE_ROOM3_IRON_PLATE                    0x4A5 // FerrumShrine_Room3 item ball (was FLAG_UNUSED_0x4A5)
+#define FLAG_ITEM_FERRUM_SHRINE_ROOM3_PP_MAX                        0x4A6 // FerrumShrine_Room3 item ball (was FLAG_UNUSED_0x4A6)
 #define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
 #define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
 #define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
@@ -1410,13 +1410,13 @@
 #define FLAG_ITEM_ROUTE_401_THUNDER_STONE                           0x4C9 // Route 401 item ball (was FLAG_UNUSED_0x4C9)
 #define FLAG_ITEM_ROUTE_401_BIG_NUGGET                              0x4CA // Route 401 item ball (was FLAG_UNUSED_0x4CA)
 #define FLAG_RECEIVED_SILPH_CO_UP_GRADE                             0x4CB // Silph Co., Ube City (was FLAG_UNUSED_0x4CB)
-#define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
-#define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
-#define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
-#define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
-#define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag
-#define FLAG_UNUSED_0x4D1                                           0x4D1 // Unused Flag
-#define FLAG_UNUSED_0x4D2                                           0x4D2 // Unused Flag
+#define FLAG_ITEM_GAVANI_PATH_ROOM1_MAGNET                          0x4CC // Gavani Path item ball (was FLAG_UNUSED_0x4CC)
+#define FLAG_ITEM_GAVANI_PATH_ROOM2_MAX_ELIXIR                      0x4CD // Gavani Path item ball (was FLAG_UNUSED_0x4CD)
+#define FLAG_ITEM_GAVANI_PATH_ROOM2_LIFE_ORB                        0x4CE // Gavani Path item ball (was FLAG_UNUSED_0x4CE)
+#define FLAG_ITEM_GAVANI_PATH_ROOM3_RARE_CANDY                      0x4CF // Gavani Path item ball (was FLAG_UNUSED_0x4CF)
+#define FLAG_ITEM_GAVANI_PATH_ROOM3_ZAP_PLATE                       0x4D0 // Gavani Path item ball (was FLAG_UNUSED_0x4D0)
+#define FLAG_ITEM_GAVANI_PATH_ROOM3_FULL_RESTORE                    0x4D1 // Gavani Path item ball (was FLAG_UNUSED_0x4D1)
+#define FLAG_TOUCHED_GAVANI_CRYSTAL                                 0x4D2 // Has touched a crystal in Gavani Path once (was FLAG_UNUSED_0x4D2)
 #define FLAG_UNUSED_0x4D3                                           0x4D3 // Unused Flag
 #define FLAG_UNUSED_0x4D4                                           0x4D4 // Unused Flag
 #define FLAG_UNUSED_0x4D5                                           0x4D5 // Unused Flag
@@ -1731,7 +1731,7 @@
 #define FLAG_DAILY_BATTLE_RESORT_CAFE               (DAILY_FLAGS_START + 0x13) // Battle Resort café: today's guest has been beaten (was FLAG_UNUSED_0x933)
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
 
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
+#define FLAG_DAILY_SYNDICATE_SPA                    (DAILY_FLAGS_START + 0x15) // Ribbon Syndicate: today's treatment (was FLAG_UNUSED_0x935)
 #define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
 #define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
 #define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
@@ -1799,6 +1799,12 @@
 #define FLAG_TEMP_HIDE_FOLLOWER                 FLAG_TEMP_E
 #define FLAG_MOONGROVE_GYM_IN_BOAT              FLAG_TEMP_5 // Orchid: hides the moored rowboat while the player is in it
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
+#define FLAG_TEMP_RESORT_HIDE_PARTY             FLAG_TEMP_1 // Orchid: hides the guests at Villa de Pula's housewarming, set by src/villa.c
+#define FLAG_TEMP_RESORT_HIDE_SENG              FLAG_TEMP_2 // Orchid: the same, and for anybody the player hasn't met
+#define FLAG_TEMP_RESORT_HIDE_DENG              FLAG_TEMP_3
+#define FLAG_TEMP_RESORT_HIDE_HARU              FLAG_TEMP_4
+#define FLAG_TEMP_RESORT_HIDE_SHELLY            FLAG_TEMP_5
+#define FLAG_TEMP_RESORT_HIDE_SYNDICATE         FLAG_TEMP_6 // Orchid: hides the people the Ribbon Syndicate brings to the terraces
 #define FLAG_TEMP_PINESTAMP_HIDE_MARKET         FLAG_TEMP_6 // Orchid: hides the market's sellers and shoppers while it is shut
 #define FLAG_TEMP_PINESTAMP_HIDE_GARDENER      FLAG_TEMP_8 // Orchid: hides the flower lover until the player has a bed at the allotments
 #define FLAG_TEMP_PINESTAMP_MARKET_OPEN         FLAG_TEMP_7 // Orchid: the market is set up; also hides the resident who sells there

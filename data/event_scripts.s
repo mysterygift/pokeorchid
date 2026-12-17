@@ -2,6 +2,8 @@
 #include "config/battle.h"
 #include "config/item.h"
 #include "constants/allotment.h"
+#include "constants/ribbon_syndicate.h"
+#include "constants/villa.h"
 #include "constants/ranch.h"
 #include "constants/kitakami.h"
 #include "constants/tycoon_pak.h"
@@ -360,6 +362,12 @@ gStdScripts_End::
 	.include "data/maps/UbeCity_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/UbeCity_SilphCo_1F/scripts.inc"
 	.include "data/maps/UbeCity_SilphCo_2F/scripts.inc"
+	.include "data/maps/GavaniPath_Room1/scripts.inc"
+	.include "data/maps/GavaniPath_Room2/scripts.inc"
+	.include "data/maps/GavaniPath_Room3/scripts.inc"
+	.include "data/maps/FerrumShrine_Room1/scripts.inc"
+	.include "data/maps/FerrumShrine_Room2/scripts.inc"
+	.include "data/maps/FerrumShrine_Room3/scripts.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes
@@ -425,6 +433,13 @@ gStdScripts_End::
 	.include "data/maps/BattleResort_Inn/scripts.inc"
 	.include "data/maps/BattleResort_House1/scripts.inc"
 	.include "data/maps/BattleResort_House2/scripts.inc"
+	.include "data/maps/BattleResort_VillaHall/scripts.inc"
+	.include "data/maps/BattleResort_VillaLounge/scripts.inc"
+	.include "data/maps/BattleResort_VillaBedroom/scripts.inc"
+	.include "data/maps/BattleResort_VillaTrophyRoom/scripts.inc"
+	.include "data/maps/BattleResort_FurnitureDealer/scripts.inc"
+	.include "data/maps/BattleResort_Syndicate/scripts.inc"
+	.include "data/maps/BattleResort_SyndicateSpa/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiPartnerRoom/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiCorridor/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiBattleRoom/scripts.inc"
@@ -1325,6 +1340,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_market.inc"
 	.include "data/maps/BattleMarket_Floor/scripts.inc"
 	.include "data/scripts/gateways.inc"
+	.include "data/scripts/tiksi.inc"
 	.include "data/maps/TosaPort_SouthTosaReserve_Gateway/scripts.inc"
 	.include "data/maps/TelokTown_SouthTosaReserve_Gateway/scripts.inc"
 	.include "data/maps/TelokTown_Route311_East_Gateway/scripts.inc"

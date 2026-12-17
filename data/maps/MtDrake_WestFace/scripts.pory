@@ -1,8 +1,8 @@
 mapscripts MtDrake_WestFace_MapScripts {
-    // A beaten guardian stays to one side of the door.
+    // Once beaten, Bram goes into the shrine and waits in its third room.
     MAP_SCRIPT_ON_TRANSITION {
         if (defeated(TRAINER_GUARDIAN_FERRUM)) {
-            setobjectxyperm(LOCALID_FERRUM_GUARDIAN, 22, 28)
+            setflag(FLAG_HIDE_WEST_FACE_BRAM)
         }
     }
 }
@@ -11,15 +11,10 @@ script MtDrake_WestFace_EventScript_Sign {
     msgbox(format("Mt. Drake\nWest Face. Ferrum Shrine lies within the rock."), MSGBOX_SIGN)
 }
 
-// The guardian stands in the doorway and steps aside for good once beaten.
+// The guardian stands in the doorway until beaten, then goes in ahead of the player.
 script MtDrake_WestFace_EventScript_Guardian {
     lock
     faceplayer
-    if (defeated(TRAINER_GUARDIAN_FERRUM)) {
-        msgbox(format("Can you hear it humming in the rock, Outsider? That's the steel giant."))
-        release
-        end
-    }
     msgbox(format("Hold, Outsider. I am Bram, and I'm sworn to guard this door.\pFerrum Shrine lies at the core of Mt. Drake. The steel giant has returned to it.\pSteel is tested by striking it. Shall I test you?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {
         msgbox(format("Then climb on by, Outsider. The door stays shut."))
@@ -27,19 +22,49 @@ script MtDrake_WestFace_EventScript_Guardian {
         end
     }
     trainerbattle_no_intro(TRAINER_GUARDIAN_FERRUM, MtDrake_WestFace_Text_GuardianDefeat)
-    msgbox(format("You ring true, Outsider. The way is open."))
+    msgbox(format("You ring true, Outsider. The way is open.\pIron boulders lie about in there. Push one and it won't stop until rock stops it, or lodestone catches it.\pIf you roll them wrong, walk out. They're back in their places before you are. Come. I'll go ahead."))
     closemessage
-    getplayerxy(VAR_0x8004, VAR_0x8005)
-    if (var(VAR_0x8004) > 20) {
-        applymovement(LOCALID_FERRUM_GUARDIAN, moves(walk_left * 2, face_down))
-    } else {
-        applymovement(LOCALID_FERRUM_GUARDIAN, moves(walk_right * 2, face_down))
-    }
+    applymovement(LOCALID_FERRUM_GUARDIAN, moves(walk_up))
     waitmovement(0)
-    copyobjectxytoperm(LOCALID_FERRUM_GUARDIAN)
+    playse(SE_EXIT)
+    removeobject(LOCALID_FERRUM_GUARDIAN)
     release
 }
 
 text MtDrake_WestFace_Text_GuardianDefeat {
     format("Ha! Not a crack in you.")
+}
+
+script MtDrake_WestFace_EventScript_Halvard {
+    trainerbattle_single(TRAINER_HALVARD, MtDrake_WestFace_Text_HalvardIntro, MtDrake_WestFace_Text_HalvardDefeat)
+    msgbox(MtDrake_WestFace_Text_HalvardPost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_WestFace_Text_HalvardIntro {
+    format("People walk past this face and never look at it, Outsider. Look at it. Then look at me.")
+}
+
+text MtDrake_WestFace_Text_HalvardDefeat {
+    format("I blinked.")
+}
+
+text MtDrake_WestFace_Text_HalvardPost {
+    format("Two ways down from this shelf, if you had claws. One, if you haven't.")
+}
+
+script MtDrake_WestFace_EventScript_Ilse {
+    trainerbattle_single(TRAINER_ILSE, MtDrake_WestFace_Text_IlseIntro, MtDrake_WestFace_Text_IlseDefeat)
+    msgbox(MtDrake_WestFace_Text_IlsePost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_WestFace_Text_IlseIntro {
+    format("I patrol this face, Outsider. Anyone who means harm to the shrine goes through me!")
+}
+
+text MtDrake_WestFace_Text_IlseDefeat {
+    format("Through me you went.")
+}
+
+text MtDrake_WestFace_Text_IlsePost {
+    format("Bram's the one you want. He's slow to talk and quick to hit.")
 }

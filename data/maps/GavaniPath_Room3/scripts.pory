@@ -1,0 +1,40 @@
+mapscripts GavaniPath_Room3_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        special(GavaniPath_SetCrystals)
+        end
+    }
+}
+
+script GavaniPath_Room3_EventScript_Leonid {
+    trainerbattle_single(TRAINER_LEONID, GavaniPath_Room3_Text_LeonidIntro, GavaniPath_Room3_Text_LeonidDefeat)
+    msgbox(GavaniPath_Room3_Text_LeonidPost, MSGBOX_AUTOCLOSE)
+}
+
+text GavaniPath_Room3_Text_LeonidIntro {
+    format("Shh, Outsider. Something past the last wall is running in circles, very fast. I can feel it in my teeth.")
+}
+
+text GavaniPath_Room3_Text_LeonidDefeat {
+    format("It stopped to listen to us!")
+}
+
+text GavaniPath_Room3_Text_LeonidPost {
+    format("It's running again. I don't think it ever sleeps. I haven't, either.")
+}
+
+script GavaniPath_Room3_EventScript_Evander {
+    trainerbattle_single(TRAINER_EVANDER, GavaniPath_Room3_Text_EvanderIntro, GavaniPath_Room3_Text_EvanderDefeat)
+    msgbox(GavaniPath_Room3_Text_EvanderPost, MSGBOX_AUTOCLOSE)
+}
+
+text GavaniPath_Room3_Text_EvanderIntro {
+    format("Nobody built this place, Outsider. Lightning came down for a thousand years, and the rock kept some of it.")
+}
+
+text GavaniPath_Room3_Text_EvanderDefeat {
+    format("And you kept some of it, too.")
+}
+
+text GavaniPath_Room3_Text_EvanderPost {
+    format("The way on is in the north. Red, blue, red, blue. I'm old, so I stopped counting. You shouldn't.")
+}

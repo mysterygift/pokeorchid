@@ -1801,6 +1801,27 @@
 #define METATILE_PinestampCottage_WoolRug_BottomMid          0x37b
 #define METATILE_PinestampCottage_WoolRug_BottomRight        0x37c
 // end of gTileset_Pinestamp*
+// gTileset_VillaDePula
+#define METATILE_VillaDePula_Catalogue_First         0x392
+#define METATILE_VillaDePula_Catalogue_Last          0x396
+#define METATILE_VillaDePula_Bed_First               0x397
+#define METATILE_VillaDePula_Bed_Last                0x3a2
+#define METATILE_VillaDePula_DoorLeft_First          0x3a3
+#define METATILE_VillaDePula_DoorLeft_Last           0x3a3
+#define METATILE_VillaDePula_DoorMiddle_First        0x3a4
+#define METATILE_VillaDePula_DoorMiddle_Last         0x3a4
+#define METATILE_VillaDePula_DoorRight_First         0x3a5
+#define METATILE_VillaDePula_DoorRight_Last          0x3a5
+#define METATILE_VillaDePula_Sheets_First            0x3a6
+#define METATILE_VillaDePula_Sheets_Last             0x3af
+#define METATILE_VillaDePula_Window_First            0x3b0
+#define METATILE_VillaDePula_Window_Last             0x3bd
+#define METATILE_VillaDePula_Books_First             0x3be
+#define METATILE_VillaDePula_Books_Last              0x3c3
+#define METATILE_VillaDePula_Ribbons_First           0x3c4
+#define METATILE_VillaDePula_Ribbons_Last            0x3cd
+#define METATILE_VillaDePula_Prizes_First            0x3ce
+#define METATILE_VillaDePula_Prizes_Last             0x3dd
 // gTileset_JuranCasino
 #define METATILE_JuranCasino_MachinesDoor_Left    0x2a6
 #define METATILE_JuranCasino_MachinesDoor_Right   0x2a8
@@ -1812,5 +1833,22 @@
 #define METATILE_PinestampTerraces_Paddies     0x208 // each rice block four times over: bare, seedlings, young, ripe
 #define METATILE_PinestampTerraces_PaddiesEnd  0x220
 // end of gTileset_PinestampTerraces
+// gTileset_GavaniPath: written by dev_scripts/tiksi/gavani.py, which prints these numbers. Every square the crystals change has three
+// metatiles in a row: red walls down, walls moving, blue walls down. map.bin holds the first.
+#define METATILE_GavaniPath_RedWalls      0x21A // the feet of red walls
+#define METATILE_GavaniPath_BlueWalls     0x250 // the feet of blue walls
+#define METATILE_GavaniPath_OnlySeen      0x27A // tops of walls, and the big crystals: no change to where you can walk
+#define METATILE_GavaniPath_CrystalsEnd   0x3C7
+// end of gTileset_GavaniPath
+// gTileset_MtDrake: written by dev_scripts/tiksi/drake.py
+#define METATILE_MtDrake_Floor            0x211
+#define METATILE_MtDrake_Handholds        0x3A3
+// end of gTileset_MtDrake
+// gTileset_FerrumShrine: written by dev_scripts/tiksi/ferrum.py, which prints these numbers. A chasm is one, the top or the foot of a deep
+// one, then the same three filled in by a boulder.
+#define METATILE_FerrumShrine_Chasm        0x39E
+#define METATILE_FerrumShrine_Seam         0x3A4
+#define METATILE_FerrumShrine_BouldersStop 0x3A6 // floor, but no boulder rolls past it
+// end of gTileset_FerrumShrine
 
 #endif // GUARD_METATILE_LABELS_H
