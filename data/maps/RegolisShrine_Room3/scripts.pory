@@ -1,0 +1,27 @@
+mapscripts RegolisShrine_Room3_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(RegolisShrine_EventScript_OnTransition)
+        end
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(RegolisShrine_EventScript_OnLoad)
+        end
+    }
+}
+
+script RegolisShrine_Room3_EventScript_Hedda {
+    trainerbattle_single(TRAINER_HEDDA, RegolisShrine_Room3_Text_HeddaIntro, RegolisShrine_Room3_Text_HeddaDefeat)
+    msgbox(RegolisShrine_Room3_Text_HeddaPost, MSGBOX_AUTOCLOSE)
+}
+
+text RegolisShrine_Room3_Text_HeddaIntro {
+    format("My grandmother fought her way to this door, Outsider, and so did hers. The giant is behind it. I'm in front!")
+}
+
+text RegolisShrine_Room3_Text_HeddaDefeat {
+    format("Grandmother would have liked you.")
+}
+
+text RegolisShrine_Room3_Text_HeddaPost {
+    format("Nobody built this. Nobody could. Go on in, Outsider, and be polite to it.")
+}

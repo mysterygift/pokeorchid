@@ -770,14 +770,14 @@
 #define TRAINER_BRYANT                      746  // FREE
 #define TRAINER_SHAYLA                      747  // FREE
 #define TRAINER_KYRA                        748  // FREE
-#define TRAINER_JAIDEN                      749  // FREE
-#define TRAINER_ALIX                        750  // FREE
-#define TRAINER_HELENE                      751  // FREE
-#define TRAINER_MARLENE                     752  // FREE
-#define TRAINER_DEVAN                       753  // FREE
-#define TRAINER_JOHNSON                     754  // FREE
-#define TRAINER_MELINA                      755  // FREE
-#define TRAINER_BRANDI                      756  // FREE
+#define TRAINER_HEDDA                       749
+#define TRAINER_VADIM                       750
+#define TRAINER_BODIL                       751
+#define TRAINER_ISIDOR                      752
+#define TRAINER_TORSTEN                     753
+#define TRAINER_DOV                         754
+#define TRAINER_PETRA                       755
+#define TRAINER_BARNABAS                    756
 #define TRAINER_LENKA                       757  // Tiksi phase 5 (was TRAINER_AISHA)
 #define TRAINER_ODRAN                       758  // Tiksi phase 5 (was TRAINER_MAKAYLA)
 #define TRAINER_SORIN                       759  // Tiksi phase 5 (was TRAINER_FABIAN)

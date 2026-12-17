@@ -82,6 +82,46 @@ Route403_EventScript_Guardian_8:
 	goto Route403_EventScript_Guardian_7
 
 
+Route403_EventScript_Barnabas::
+# 52 "data/maps/Route403/scripts.pory"
+	trainerbattle_single TRAINER_BARNABAS, Route403_Text_BarnabasIntro, Route403_Text_BarnabasDefeat
+# 53 "data/maps/Route403/scripts.pory"
+	msgbox Route403_Text_BarnabasPost, MSGBOX_AUTOCLOSE
+	return
+
+
+Route403_EventScript_Petra::
+# 69 "data/maps/Route403/scripts.pory"
+	trainerbattle_single TRAINER_PETRA, Route403_Text_PetraIntro, Route403_Text_PetraDefeat
+# 70 "data/maps/Route403/scripts.pory"
+	msgbox Route403_Text_PetraPost, MSGBOX_AUTOCLOSE
+	return
+
+
+Route403_EventScript_Dov::
+# 86 "data/maps/Route403/scripts.pory"
+	trainerbattle_single TRAINER_DOV, Route403_Text_DovIntro, Route403_Text_DovDefeat
+# 87 "data/maps/Route403/scripts.pory"
+	msgbox Route403_Text_DovPost, MSGBOX_AUTOCLOSE
+	return
+
+
+Route403_EventScript_Torsten::
+# 103 "data/maps/Route403/scripts.pory"
+	trainerbattle_single TRAINER_TORSTEN, Route403_Text_TorstenIntro, Route403_Text_TorstenDefeat
+# 104 "data/maps/Route403/scripts.pory"
+	msgbox Route403_Text_TorstenPost, MSGBOX_AUTOCLOSE
+	return
+
+
+Route403_EventScript_Isidor::
+# 120 "data/maps/Route403/scripts.pory"
+	trainerbattle_single TRAINER_ISIDOR, Route403_Text_IsidorIntro, Route403_Text_IsidorDefeat
+# 121 "data/maps/Route403/scripts.pory"
+	msgbox Route403_Text_IsidorPost, MSGBOX_AUTOCLOSE
+	return
+
+
 # 38 "data/maps/Route403/scripts.pory"
 Route403_EventScript_Guardian_Movement_0:
 # 38 "data/maps/Route403/scripts.pory"
@@ -108,15 +148,18 @@ Route403_EventScript_Sign_Text_0:
 
 Route403_EventScript_Npc1_Text_0:
 # 15 "data/maps/Route403/scripts.pory"
-	.string "The shrine up north sits in the middle\n"
-	.string "of a desert. We don't go near it,\l"
-	.string "Outsider.$"
+	.string "The wind never drops past here,\n"
+	.string "Outsider. The shrine is at the far end\l"
+	.string "of the sand. We don't go near it.$"
 
 Route403_EventScript_Guardian_Text_0:
 # 23 "data/maps/Route403/scripts.pory"
-	.string "Touch nothing in there but the giant,\n"
-	.string "Outsider. The shrine is as our\l"
-	.string "ancestors found it.$"
+	.string "No hand made the shrine, Outsider. The\n"
+	.string "sand pours where it likes, unless\l"
+	.string "something sits on the crack it drains\l"
+	.string "into.\p"
+	.string "Touch nothing in there but the boulders\n"
+	.string "and the giant.$"
 
 Route403_EventScript_Guardian_Text_1:
 # 27 "data/maps/Route403/scripts.pory"
@@ -141,3 +184,79 @@ Route403_EventScript_Guardian_Text_3:
 Route403_Text_GuardianDefeat::
 # 47 "data/maps/Route403/scripts.pory"
 	.string "Like wind on stone… You've worn me down.$"
+
+Route403_Text_BarnabasIntro::
+# 56 "data/maps/Route403/scripts.pory"
+	.string "Half a wall, Outsider! Half! The other\n"
+	.string "half is under your feet. Off it!$"
+
+Route403_Text_BarnabasDefeat::
+# 60 "data/maps/Route403/scripts.pory"
+	.string "I'm a ruin myself.$"
+
+Route403_Text_BarnabasPost::
+# 64 "data/maps/Route403/scripts.pory"
+	.string "Nobody in Tiksi knows who built these.\n"
+	.string "Nobody lived through it to say. I only\l"
+	.string "draw them. Digging is how you get buried\l"
+	.string "too.$"
+
+Route403_Text_PetraIntro::
+# 73 "data/maps/Route403/scripts.pory"
+	.string "Keep your mouth shut out here,\n"
+	.string "Outsider. No, really. Sand.$"
+
+Route403_Text_PetraDefeat::
+# 77 "data/maps/Route403/scripts.pory"
+	.string "Pfah! Told you.$"
+
+Route403_Text_PetraPost::
+# 81 "data/maps/Route403/scripts.pory"
+	.string "My team runs faster in a sandstorm. Put\n"
+	.string "goggles on yours, or the wind will wear\l"
+	.string "them down before I do.$"
+
+Route403_Text_DovIntro::
+# 90 "data/maps/Route403/scripts.pory"
+	.string "People walk in here and don't walk out,\n"
+	.string "Outsider. Show me I needn't follow you.$"
+
+Route403_Text_DovDefeat::
+# 94 "data/maps/Route403/scripts.pory"
+	.string "You'll walk out.$"
+
+Route403_Text_DovPost::
+# 98 "data/maps/Route403/scripts.pory"
+	.string "That tower's twice as deep as it's tall.\n"
+	.string "I keep watch from it. The way north\l"
+	.string "goes down again before it goes up.$"
+
+Route403_Text_TorstenIntro::
+# 107 "data/maps/Route403/scripts.pory"
+	.string "I punch the cliff till one of us gives.\n"
+	.string "Today you're the cliff, Outsider!$"
+
+Route403_Text_TorstenDefeat::
+# 111 "data/maps/Route403/scripts.pory"
+	.string "The cliff won.$"
+
+Route403_Text_TorstenPost::
+# 115 "data/maps/Route403/scripts.pory"
+	.string "Try the long ledge down the east side if\n"
+	.string "you've the water for it. Somebody left a\l"
+	.string "thing or two at the end.$"
+
+Route403_Text_IsidorIntro::
+# 124 "data/maps/Route403/scripts.pory"
+	.string "Dragons sleep under this sand,\n"
+	.string "Outsider. Mine are awake!$"
+
+Route403_Text_IsidorDefeat::
+# 128 "data/maps/Route403/scripts.pory"
+	.string "Back to sleep, then.$"
+
+Route403_Text_IsidorPost::
+# 132 "data/maps/Route403/scripts.pory"
+	.string "East is the way out, over Route 404.\n"
+	.string "North is the shrine. Tomas won't let you\l"
+	.string "by for asking nicely.$"

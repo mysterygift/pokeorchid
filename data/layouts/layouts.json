@@ -7200,7 +7200,7 @@
       "width": 30,
       "height": 90,
       "primary_tileset": "gTileset_General_Tiksi",
-      "secondary_tileset": "gTileset_Tiksi",
+      "secondary_tileset": "gTileset_TiksiDesert",
       "border_filepath": "data/layouts/Route403/border.bin",
       "blockdata_filepath": "data/layouts/Route403/map.bin",
       "layout_version": "emerald"
@@ -8317,6 +8317,39 @@
       "secondary_tileset": "gTileset_PinestampRanch",
       "border_filepath": "data/layouts/PinestampRanch_Hands/border.bin",
       "blockdata_filepath": "data/layouts/PinestampRanch_Hands/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_REGOLIS_SHRINE_ROOM1",
+      "name": "RegolisShrine_Room1_Layout",
+      "width": 28,
+      "height": 27,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_RegolisShrine",
+      "border_filepath": "data/layouts/RegolisShrine_Room1/border.bin",
+      "blockdata_filepath": "data/layouts/RegolisShrine_Room1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_REGOLIS_SHRINE_ROOM2",
+      "name": "RegolisShrine_Room2_Layout",
+      "width": 39,
+      "height": 27,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_RegolisShrine",
+      "border_filepath": "data/layouts/RegolisShrine_Room2/border.bin",
+      "blockdata_filepath": "data/layouts/RegolisShrine_Room2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_REGOLIS_SHRINE_ROOM3",
+      "name": "RegolisShrine_Room3_Layout",
+      "width": 39,
+      "height": 37,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_RegolisShrine",
+      "border_filepath": "data/layouts/RegolisShrine_Room3/border.bin",
+      "blockdata_filepath": "data/layouts/RegolisShrine_Room3/map.bin",
       "layout_version": "emerald"
     },
     {
