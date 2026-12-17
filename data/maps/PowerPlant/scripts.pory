@@ -123,8 +123,8 @@ script PowerPlant_EventScript_MoExplains {
         default: applymovement(LOCALID_POWER_PLANT_MO, PowerPlant_Movement_MoToNearSide)
     }
     waitmovement(0)
-    msgbox(format("Mo: You came! Good. That transformer didn't fail. Somebody made it.\pEvery turbine has stopped, and every gate has shut. You beat my Gym, so you know how this goes."))
-    msgbox(format("Mo: Let the brake off a turbine and it feeds the grid. Then share that out at the boards. A thing works while it has power, and no longer.\pThe Generating Hall needs 4 MW."))
+    msgbox(format("Mo: You came! Good. That transformer didn't fail. Somebody made it.\pEvery turbine has stopped, and every gate has shut."))
+    msgbox(format("Mo: You beat my Gym, so you know how this goes. See if you can get the turbines turning, and send some power to the gates."))
     msgbox(format("Mo: I'm going over the fence. My knees can do that once, so you'll have to do it the proper way. See you at the Hall!"))
     closemessage
     applymovement(LOCALID_POWER_PLANT_MO, PowerPlant_Movement_MoGoes)
@@ -171,7 +171,7 @@ script PowerPlant_EventScript_BeachMan {
 
 script PowerPlant_EventScript_Raju {
     trainerbattle_single(TRAINER_RAJU, PowerPlant_Text_RajuIntro, PowerPlant_Text_RajuDefeat)
-    msgbox(format("See the turbine by the road? Let its brake off and you'll have 1 MW.\pThat's enough for one gate, and only one."), MSGBOX_AUTOCLOSE)
+    msgbox(format("See the turbine by the road? Try letting its brake off."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Text_RajuIntro { format("Stop there! Somebody walked in here dressed as a contractor, and now half the plant's on fire!") }
@@ -187,7 +187,7 @@ text PowerPlant_Text_MervynDefeat { format("You're with Mo? You could have opene
 
 script PowerPlant_EventScript_Bala {
     trainerbattle_single(TRAINER_BALA, PowerPlant_Text_BalaIntro, PowerPlant_Text_BalaDefeat)
-    msgbox(format("The boards are Mo's design. A gate stays open while its board has power, and shuts when you cut it.\pYou get every megawatt back."), MSGBOX_AUTOCLOSE)
+    msgbox(format("Short of power? Take some back from a gate you've finished with."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Text_BalaIntro { format("Contractor? Show me your pass!") }
@@ -195,7 +195,7 @@ text PowerPlant_Text_BalaDefeat { format("No pass, but good manners.") }
 
 script PowerPlant_EventScript_Zack {
     trainerbattle_single(TRAINER_ZACK, PowerPlant_Text_ZackIntro, PowerPlant_Text_ZackDefeat)
-    msgbox(format("That big one's worth 2 MW. Start it up, would you? My album needs the hum."), MSGBOX_AUTOCLOSE)
+    msgbox(format("Start that big one up, would you? My album needs the hum."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Text_ZackIntro { format("I was recording the turbines. Then the bang! Then nothing! Now there's you!") }
@@ -211,7 +211,7 @@ text PowerPlant_Text_AloysiusDefeat { format("Oh, a change in the wind.") }
 
 script PowerPlant_EventScript_Sabri {
     trainerbattle_single(TRAINER_SABRI, PowerPlant_Text_SabriIntro, PowerPlant_Text_SabriDefeat)
-    msgbox(format("There's a turbine at the end of the mole, out along a beam. 1 MW.\pThe wind's strong out there. Lean into it."), MSGBOX_AUTOCLOSE)
+    msgbox(format("There's a turbine at the end of the mole, out along a beam.\pThe wind's strong out there. Lean into it."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Text_SabriIntro { format("Nobody goes near that mole. The last people who did had wire cutters!") }
@@ -219,7 +219,7 @@ text PowerPlant_Text_SabriDefeat { format("You've got no wire cutters. Sorry.") 
 
 script PowerPlant_EventScript_Goh {
     trainerbattle_single(TRAINER_GOH, PowerPlant_Text_GohIntro, PowerPlant_Text_GohDefeat)
-    msgbox(format("Something in the Generating Hall is drawing power it shouldn't.\pThe Switching Station door needs 2 MW. Cut a gate behind you if you're short."), MSGBOX_AUTOCLOSE)
+    msgbox(format("Something in the Generating Hall is drawing power it shouldn't.\pThe way there is through the Switching Station."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Text_GohIntro { format("My instruments say the load is climbing. With everything switched off! Explain that!") }
@@ -227,7 +227,7 @@ text PowerPlant_Text_GohDefeat { format("You can't explain it either. Right.") }
 
 script PowerPlant_EventScript_Murali {
     trainerbattle_single(TRAINER_MURALI, PowerPlant_Text_MuraliIntro, PowerPlant_Text_MuraliDefeat)
-    msgbox(format("The Yard gate is north of here. It needs 2 MW, and the Hall door needs 4.\pThe big turbine on the headland will help."), MSGBOX_AUTOCLOSE)
+    msgbox(format("The Hall's past the Yard gate, north of here. You'll want all the turbines you can get."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Text_MuraliIntro { format("This yard's live! Who let you through?") }
@@ -235,7 +235,7 @@ text PowerPlant_Text_MuraliDefeat { format("The Station let you through? Then it
 
 script PowerPlant_EventScript_Hakim {
     trainerbattle_single(TRAINER_HAKIM, PowerPlant_Text_HakimIntro, PowerPlant_Text_HakimDefeat)
-    msgbox(format("Get this one turning and I can plug in again. It's 2 MW. I only need a bit."), MSGBOX_AUTOCLOSE)
+    msgbox(format("Get this one turning and I can plug in again. I only need a bit."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Text_HakimIntro { format("No power, no amp. No amp, no gig. So I'm battling!") }

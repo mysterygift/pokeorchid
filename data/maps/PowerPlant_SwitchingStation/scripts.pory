@@ -7,7 +7,7 @@ mapscripts PowerPlant_SwitchingStation_MapScripts {
 }
 
 script PowerPlant_SwitchingStation_EventScript_Worker {
-    msgbox(format("The lines are down, so the Station's on its battery. 2 MW, and that's your lot.\pA board only feeds what it says on the label. That might be in another room."), MSGBOX_NPC)
+    msgbox(format("The lines are down, so the Station's on its battery.\pThere isn't enough for everything at once. See what you can do without."), MSGBOX_NPC)
 }
 
 script PowerPlant_SwitchingStation_EventScript_WorkerAfter {
@@ -16,7 +16,7 @@ script PowerPlant_SwitchingStation_EventScript_WorkerAfter {
 
 script PowerPlant_SwitchingStation_EventScript_Prakash {
     trainerbattle_single(TRAINER_PRAKASH, PowerPlant_SwitchingStation_Text_PrakashIntro, PowerPlant_SwitchingStation_Text_PrakashDefeat)
-    msgbox(format("The fans use 1 MW all by themselves. Nobody's too warm today.\pSwitch them off if you need it."), MSGBOX_AUTOCLOSE)
+    msgbox(format("Who left the fans on? Nobody's too warm today."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_SwitchingStation_Text_PrakashIntro { format("Somebody's been in my tool cupboard. Was it you?") }
@@ -24,7 +24,7 @@ text PowerPlant_SwitchingStation_Text_PrakashDefeat { format("Not even a screwdr
 
 script PowerPlant_SwitchingStation_EventScript_Johari {
     trainerbattle_single(TRAINER_JOHARI, PowerPlant_SwitchingStation_Text_JohariIntro, PowerPlant_SwitchingStation_Text_JohariDefeat)
-    msgbox(format("The blue barrier needs both megawatts. You can cut the green one from here.\pStill short? Then something else in this building is running."), MSGBOX_AUTOCLOSE)
+    msgbox(format("The way out is past the blue barrier. It takes a lot of power, that one."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_SwitchingStation_Text_JohariIntro { format("Three contractors came over that beam this morning. Now the whole yard's dead. So who are you?") }

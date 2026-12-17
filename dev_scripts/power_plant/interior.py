@@ -86,6 +86,7 @@ class Floor:
     def barrier(self, x, y, blue, shut, name):
         if shut:
             for dy, m in ((-2, 694), (-1, 702), (0, 710), (1, 718)): self.put(x, y + dy, m + blue)
+            self.walk.discard((x, y))
         self.gatecells[name] = (x, y)
 
     def stamp(self, x, y, rows, solid=True):
