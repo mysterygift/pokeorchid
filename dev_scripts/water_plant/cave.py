@@ -9,13 +9,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for d in (HERE, os.path.join(HERE, "..", "desalination_plant"), os.path.join(HERE, "..", "tiksi")):
     sys.path.append(d) if d != HERE else sys.path.insert(0, d)
 import kit  # noqa: E402
-import ice_art as A  # noqa: E402
+import ice_gen3 as A  # noqa: E402
+import ice_art as two  # noqa: E402
 import melt_hall as M  # noqa: E402
 import cavern  # noqa: E402
 import frigo  # noqa: E402
 from PIL import Image  # noqa: E402
 
 kit.OUT = os.path.join(HERE, "mockups")
+kit.PALS["courtney"] = "courtney"
 CAVE, GLIDE = "cave", 0x38D
 SKIN = dict(cavern.SKIN["ice"], door=(0x378, 0x378, 0x378), mat=(0x381,) * 3)
 
@@ -24,7 +26,7 @@ def ball():
     im = Image.open("graphics/object_events/pics/misc/ball_poke.png").convert("RGBA")
     im = im.crop((0, 0, 16, im.height))
     back = im.getpixel((0, 0))
-    im.putdata([(0, 0, 0, 0) if c == back else c for c in im.getdata()])
+    im.putdata([(0, 0, 0, 0) if c == back else c for c in im.get_flattened_data()])
     return im
 
 
@@ -40,7 +42,7 @@ def slots(rows):
     return im
 
 
-CURTAIN = slots(frigo.curtain())
+CURTAIN = A.curtain()
 SPANS = (((7, 9), (6, 10), (5, 11), (4, 12), (3, 12), (2, 12), (1, 12), (1, 13), (1, 14), (2, 14), (2, 15), (1, 15), (0, 15), (0, 14), (1, 13), (2, 12)),
          ((11, 12), (5, 13), (4, 14), (3, 14), (2, 14), (2, 15), (2, 14), (2, 15), (1, 15), (0, 15), (0, 15), (0, 15), (1, 13), (3, 13), (5, 12), (7, 10)))
 
@@ -87,7 +89,7 @@ def pool(m, cells, rocks, on, seed=1):
             k = (x * 3 + y) % 2
             m.art(ROCKS[k], x * 16, y * 16, ("stone", k, on))
             m.solid[y][x] = True
-        elif on and R.random() < .2:
+        elif on and R.random() < .1:
             k = R.randrange(3)
             m.art(A.steam(k), x * 16, y * 16, ("steam", k), top=True)
 
@@ -150,8 +152,10 @@ class Spring(M.Hall):
     def __init__(s):
         s.w, s.h, s.all = 23, 26, 1
         s.floor, s.pools, s.rocks, s.curtains, s.heaters, s.stream, s.ice = set(), {}, set(), {}, {}, set(), set()
-        shelf = {(x, y) for x in range(8, 15) for y in range(9, 14)} | {(x, y) for x in range(10, 13) for y in range(14, 20)} | {(x, y) for x in range(7, 16) for y in range(20, 23)}
-        lake = {(x, y) for x in range(4, 19) for y in range(6, 20)} - {(4, 6), (18, 6), (4, 19), (18, 19), (5, 19), (17, 19), (4, 18), (18, 18)}
+        whole = {(x, y) for x in range(8, 15) for y in range(9, 14)} | {(x, y) for x in range(10, 13) for y in range(14, 20)} | {(x, y) for x in range(7, 16) for y in range(20, 23)}
+        # the flood: the lake has taken the shelf's corners, half the way across, and the edge of the way in
+        shelf = whole - {(8, 9), (8, 12), (8, 13), (9, 13), (13, 13), (14, 13), (14, 12), (12, 14), (12, 15), (12, 16), (10, 18), (10, 19), (7, 20), (8, 20), (9, 20), (14, 20), (15, 20), (7, 21), (15, 21)}
+        lake = {(x, y) for x in range(4, 19) for y in range(6, 20)} - {(4, 6), (18, 6), (4, 19), (18, 19), (5, 19), (17, 19), (4, 18), (18, 18)} | whole
         s.heaters = {0: (13, 9)}
         s.floor, s.pools = shelf - {(13, 9), (14, 9)}, {0: lake - shelf}
         s.rocks = {(5, 9), (17, 14), (6, 16)}
@@ -174,7 +178,7 @@ def red(c, k=1.0):
 
 def tint(im, k=1.0):
     im = im.copy()
-    im.putdata([red(c[:3], k) + (c[3],) if c[3] else c for c in im.getdata()])
+    im.putdata([red(c[:3], k) + (c[3],) if c[3] else c for c in im.get_flattened_data()])
     return im
 
 
@@ -183,8 +187,12 @@ def spring(on, scene=True):
     m, _ = ground(h, 8, rough=False)
     pool(m, h.pools[0], h.rocks, on, 12)
     m.art(A.fall(on), 10 * 16, 4 * 16 - 8, ("fall", on))
+    for x in (6, 15):
+        m.art(A.fall(on, 2), x * 16, 4 * 16 - 8, ("fall", on, 2))
+    for x, k in ((8, 0), (13, 1)):
+        m.art(A.crack(k), x * 16 + 8, 4 * 16, ("crack", k)) if on else None
     if on:
-        for x, y, k in ((9, 12, 1), (11, 17, 0), (8, 21, 1)):
+        for x, y, k in ((9, 11, 1), (11, 17, 0), (9, 22, 1)):
             m.art(A.puddle(k), x * 16, y * 16, ("puddle", k))
         m.art(A.puddle(1), 13 * 16, 10 * 16 - 3, ("puddle", 1))
         m.im, m.topim = tint(m.im), tint(m.topim)
@@ -213,9 +221,9 @@ if __name__ == "__main__":
         assert r["win"] and r["out"] and not r["early"] and r["item"]
     if "heater" in which:
         cells = []
-        for t, f in (("V1, on", A.heater_one(True)), ("V1, off", A.heater_one(False)), ("V2, on", A.heater(True)), ("V2, off", A.heater(False))):
+        for t, f in (("V1, on", two.heater_one(True)), ("V2, on", two.heater(True)), ("V3, on", A.heater(True)), ("V3, off", A.heater(False))):
             m = kit.Room(5, 4, CAVE, 0x381)
-            if "V2" in t and "on" in t:
+            if "V3" in t and "on" in t:
                 m.art(A.puddle(1), 32, 45, ("p",))
             m.art(f, 32, 48 - f.height, ("h",))
             m.who(kit.person("brendan/walking", "right"), 1, 3)
