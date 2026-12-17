@@ -4,7 +4,7 @@ Suggestions to choose from. Nothing here is built unless it says so. It replaces
 owner's notes of 17 December 2026. The facts come from reading the scripts and maps on dev that day. Nobody has played
 it through.
 
-**Built already:** the train to Corral City, Tiksi's region map, and one catch counting as a full Pokédex entry.
+**Built already:** the train to Corral City (Palm rings after the Desalination Plant and rides there with you), Tiksi's region map, and one catch counting as a full Pokédex entry.
 
 ## Choices to make
 

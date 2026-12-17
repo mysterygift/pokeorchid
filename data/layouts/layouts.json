@@ -9077,6 +9077,17 @@
       "border_filepath": "data/layouts/NineIsland_GuestHouse/border.bin",
       "blockdata_filepath": "data/layouts/NineIsland_GuestHouse/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TRAIN_CARRIAGE",
+      "name": "TrainCarriage_Layout",
+      "width": 11,
+      "height": 5,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TrainCarriage",
+      "border_filepath": "data/layouts/TrainCarriage/border.bin",
+      "blockdata_filepath": "data/layouts/TrainCarriage/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

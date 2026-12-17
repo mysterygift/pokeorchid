@@ -2790,3 +2790,15 @@ const struct Tileset gTileset_TosaReserveWells =
     .metatileAttributes = gMetatileAttributes_TosaReserveWells,
     .callback = NULL,
 };
+
+// The inside of a Tosa Rail train, with the sea going by; see dev_scripts/train_carriage/install.py.
+const struct Tileset gTileset_TrainCarriage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TrainCarriage,
+    .palettes = gTilesetPalettes_TrainCarriage,
+    .metatiles = gMetatiles_TrainCarriage,
+    .metatileAttributes = gMetatileAttributes_TrainCarriage,
+    .callback = InitTilesetAnim_TrainCarriage,
+};
