@@ -1801,6 +1801,27 @@
 #define METATILE_PinestampCottage_WoolRug_BottomMid          0x37b
 #define METATILE_PinestampCottage_WoolRug_BottomRight        0x37c
 // end of gTileset_Pinestamp*
+// gTileset_VillaDePula
+#define METATILE_VillaDePula_Catalogue_First         0x392
+#define METATILE_VillaDePula_Catalogue_Last          0x396
+#define METATILE_VillaDePula_Bed_First               0x397
+#define METATILE_VillaDePula_Bed_Last                0x3a2
+#define METATILE_VillaDePula_DoorLeft_First          0x3a3
+#define METATILE_VillaDePula_DoorLeft_Last           0x3a3
+#define METATILE_VillaDePula_DoorMiddle_First        0x3a4
+#define METATILE_VillaDePula_DoorMiddle_Last         0x3a4
+#define METATILE_VillaDePula_DoorRight_First         0x3a5
+#define METATILE_VillaDePula_DoorRight_Last          0x3a5
+#define METATILE_VillaDePula_Sheets_First            0x3a6
+#define METATILE_VillaDePula_Sheets_Last             0x3af
+#define METATILE_VillaDePula_Window_First            0x3b0
+#define METATILE_VillaDePula_Window_Last             0x3bd
+#define METATILE_VillaDePula_Books_First             0x3be
+#define METATILE_VillaDePula_Books_Last              0x3c3
+#define METATILE_VillaDePula_Ribbons_First           0x3c4
+#define METATILE_VillaDePula_Ribbons_Last            0x3cd
+#define METATILE_VillaDePula_Prizes_First            0x3ce
+#define METATILE_VillaDePula_Prizes_Last             0x3dd
 // gTileset_JuranCasino
 #define METATILE_JuranCasino_MachinesDoor_Left    0x2a6
 #define METATILE_JuranCasino_MachinesDoor_Right   0x2a8

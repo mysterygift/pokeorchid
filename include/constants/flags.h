@@ -717,16 +717,16 @@
 #define FLAG_VISITED_BATTLE_RESORT  0x290 // Battle Resort: fly point, set by the map script (was FLAG_UNUSED_0x290)
 #define FLAG_ITEM_RESORT_BOARDWALK_STAR_PIECE  0x291 // Resort boardwalk item ball: on the sandbar (was FLAG_UNUSED_0x291)
 #define FLAG_ITEM_RESORT_BOARDWALK_PP_MAX  0x292 // Resort boardwalk item ball: at the north moorings (was FLAG_UNUSED_0x292)
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
-#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
+#define FLAG_VILLA_KEYS  0x293 // Villa de Pula's keys. Hides the two guards too (was FLAG_UNUSED_0x293)
+#define FLAG_VILLA_SHEETS_OFF_HALL  0x294 // Villa de Pula: the hall's dust sheets are off (was FLAG_UNUSED_0x294)
+#define FLAG_VILLA_SHEETS_OFF_LOUNGE  0x295 // Villa de Pula: the lounge's (was FLAG_UNUSED_0x295)
+#define FLAG_VILLA_SHEETS_OFF_BEDROOM  0x296 // Villa de Pula: the bedroom's (was FLAG_UNUSED_0x296)
+#define FLAG_VILLA_SHEETS_OFF_TROPHY_ROOM  0x297 // Villa de Pula: the trophy room's (was FLAG_UNUSED_0x297)
+#define FLAG_VILLA_HAS_VISITORS  0x298 // Battle Resort: one room's furnished, so people come to see it and the furniture dealer opens (was FLAG_UNUSED_0x298)
+#define FLAG_HIDE_VILLA_VISITORS  0x299 // Battle Resort: set by the map script until they come (was FLAG_UNUSED_0x299)
+#define FLAG_VILLA_PARTY  0x29A // Villa de Pula: the housewarming's on, until the player leaves Battle Resort (was FLAG_UNUSED_0x29A)
+#define FLAG_RESORT_HAS_SYNDICATE  0x29B // Battle Resort: the party's been, so the Ribbon Syndicate has the old palace (was FLAG_UNUSED_0x29B)
+#define FLAG_SYNDICATE_MEMBER  0x29C // Battle Resort: the player's shown the Ribbon Syndicate a ribbon (was FLAG_UNUSED_0x29C)
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
 #define FLAG_UNUSED_0x29F  0x29F // Unused Flag
@@ -1731,7 +1731,7 @@
 #define FLAG_DAILY_BATTLE_RESORT_CAFE               (DAILY_FLAGS_START + 0x13) // Battle Resort café: today's guest has been beaten (was FLAG_UNUSED_0x933)
 #define FLAG_DAILY_APPRENTICE_LEAVES                (DAILY_FLAGS_START + 0x14)
 
-#define FLAG_UNUSED_0x935                           (DAILY_FLAGS_START + 0x15) // Unused Flag
+#define FLAG_DAILY_SYNDICATE_SPA                    (DAILY_FLAGS_START + 0x15) // Ribbon Syndicate: today's treatment (was FLAG_UNUSED_0x935)
 #define FLAG_UNUSED_0x936                           (DAILY_FLAGS_START + 0x16) // Unused Flag
 #define FLAG_UNUSED_0x937                           (DAILY_FLAGS_START + 0x17) // Unused Flag
 #define FLAG_UNUSED_0x938                           (DAILY_FLAGS_START + 0x18) // Unused Flag
@@ -1799,6 +1799,12 @@
 #define FLAG_TEMP_HIDE_FOLLOWER                 FLAG_TEMP_E
 #define FLAG_MOONGROVE_GYM_IN_BOAT              FLAG_TEMP_5 // Orchid: hides the moored rowboat while the player is in it
 #define FLAG_TEMP_HIDE_MIRAGE_ISLAND_BERRY_TREE FLAG_TEMP_11
+#define FLAG_TEMP_RESORT_HIDE_PARTY             FLAG_TEMP_1 // Orchid: hides the guests at Villa de Pula's housewarming, set by src/villa.c
+#define FLAG_TEMP_RESORT_HIDE_SENG              FLAG_TEMP_2 // Orchid: the same, and for anybody the player hasn't met
+#define FLAG_TEMP_RESORT_HIDE_DENG              FLAG_TEMP_3
+#define FLAG_TEMP_RESORT_HIDE_HARU              FLAG_TEMP_4
+#define FLAG_TEMP_RESORT_HIDE_SHELLY            FLAG_TEMP_5
+#define FLAG_TEMP_RESORT_HIDE_SYNDICATE         FLAG_TEMP_6 // Orchid: hides the people the Ribbon Syndicate brings to the terraces
 #define FLAG_TEMP_PINESTAMP_HIDE_MARKET         FLAG_TEMP_6 // Orchid: hides the market's sellers and shoppers while it is shut
 #define FLAG_TEMP_PINESTAMP_HIDE_GARDENER      FLAG_TEMP_8 // Orchid: hides the flower lover until the player has a bed at the allotments
 #define FLAG_TEMP_PINESTAMP_MARKET_OPEN         FLAG_TEMP_7 // Orchid: the market is set up; also hides the resident who sells there

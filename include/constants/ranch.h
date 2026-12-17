@@ -20,7 +20,7 @@
 #define RANCH_ROAD_READY            2 // he only has to be asked. Then his cousin Deng comes to run the ranch
 #define RANCH_ROAD_OPEN             3
 
-// What's been built, a bit each in gSaveBlock3Ptr->ranch.buildings. These are saved. The paddock and the hatchery are for sale so far
+// What's been built, a bit each in gSaveBlock3Ptr->ranch.buildings. These are saved. The paddocks, the bunkhouse and the hatchery are for sale so far
 #define RANCH_BUILDING_PADDOCK      0
 #define RANCH_BUILDING_MILKING_SHED 1
 #define RANCH_BUILDING_BUNKHOUSE    2
@@ -76,7 +76,13 @@
 #define RANCH_PLACE_HATCHERY        9
 #define RANCH_PLACE_NEST            10 // beside the hatchery. What's in it shows
 #define RANCH_PLACE_HATCHERY_SIGN   11
-#define RANCH_PLACE_NONE            12
+#define RANCH_PLACE_BUNKHOUSE       12
+#define RANCH_PLACE_BUNKHOUSE_SIGN  13
+#define RANCH_PLACE_TROUGH2         14 // the second paddock's
+#define RANCH_PLACE_HAY2            15
+#define RANCH_PLACE_SIGN2           16
+#define RANCH_PLACE_POND            17
+#define RANCH_PLACE_NONE            18
 
 // Looking after one animal: Ranch_PushCareMenu
 #define RANCH_CARE_FEED             0
@@ -92,9 +98,8 @@
 #define RANCH_CARE_STORE_FULL       4
 #define RANCH_CARE_BAG_FULL         5
 
-// Deng's lessons, the eight ranch quests. gSaveBlock3Ptr->ranch.quest is the one that's set: 0 before the first. The first
-// six are in the game. After those it waits at RANCH_QUEST_HANDS, which phase 10 begins. questsDone has a bit for each thing
-// that's ever been done
+// Deng's lessons, the eight ranch quests. gSaveBlock3Ptr->ranch.quest is the one that's set: 0 before the first, and
+// RANCH_QUEST_COUNT once they're all behind the player. questsDone has a bit for each thing that's ever been done
 #define RANCH_QUEST_PADDOCK         1
 #define RANCH_QUEST_CARE            2
 #define RANCH_QUEST_PHONE           3
@@ -104,7 +109,7 @@
 #define RANCH_QUEST_HANDS           7
 #define RANCH_QUEST_BOOKS           8
 #define RANCH_QUEST_COUNT           9
-#define RANCH_QUESTS_READY          RANCH_QUEST_HANDS // the first one that isn't in the game yet
+#define RANCH_QUESTS_READY          RANCH_QUEST_COUNT // the first one that isn't in the game yet
 
 // Ranch_GetQuest
 #define RANCH_QUEST_NOT_SET         0
@@ -118,7 +123,8 @@
 #define RANCH_NEWS_NO_FEED          2
 #define RANCH_NEWS_STORE_FULL       3
 #define RANCH_NEWS_PAIR_EGG         4 // laid by a pair, with somebody in it. The first egg above is one of Chansey's
-#define RANCH_NEWS_COUNT            5
+#define RANCH_NEWS_SHORT            5 // the account can't pay a hand, or the loan
+#define RANCH_NEWS_COUNT            6
 #define RANCH_TOLD_SPARE_FEED       7 // in the same byte: Deng's had to lend the player some feed today
 
 // Ranch_GetRemark: how an animal's doing, for whoever's looking at it
@@ -141,8 +147,10 @@
 #define RANCH_TIP_ALL_WELL          7
 #define RANCH_TIP_EGG_READY         8
 #define RANCH_TIP_EGG               9
+#define RANCH_TIP_AWAY              10 // a hand, until they can be paid
 
-// The account's headings, from phase 10: gSaveBlock3Ptr->ranch.books
+// The account's headings: gSaveBlock3Ptr->ranch.books. Only what the hands, the orders and the ranch itself do goes through the
+// account. What the player sells or buys in person is their purse's
 #define RANCH_BOOK_GOODS            0
 #define RANCH_BOOK_PRODUCE          1
 #define RANCH_BOOK_ORDERS           2
@@ -150,6 +158,7 @@
 #define RANCH_BOOK_UPKEEP           4
 #define RANCH_BOOK_LOAN             5
 #define RANCH_BOOK_COUNT            6
+#define RANCH_ACCOUNT_LIMIT         9999999
 
 #define RANCH_PAIR_COUNT            2
 
@@ -157,6 +166,8 @@
 #define RANCH_SCREEN_CLOSED         0
 #define RANCH_SCREEN_HATCH          1 // VAR_0x8004 = the egg
 #define RANCH_SCREEN_CHOSE          2 // VAR_0x8004 = who's going to the breeding order
+#define RANCH_SCREEN_HIRE           3 // VAR_0x8004 = RANCH_PERSON_*, as it is for the next
+#define RANCH_SCREEN_LET_GO         4
 
 // Ranch_CheckMate: whether one of the herd can be in a pair at all
 #define RANCH_MATE_READY            0
@@ -183,7 +194,49 @@
 #define RANCH_ORDER_ITEM            7 // it's holding something
 #define RANCH_ORDER_PRODUCE         8 // there's something to collect first
 
-#define RANCH_HAND_COUNT            3
+#define RANCH_HAND_COUNT            3 // at once, with the bunkhouse
+
+// Who's for hire. These are saved
+#define RANCH_PERSON_NONE           0
+#define RANCH_PERSON_HANA           1
+#define RANCH_PERSON_IKHWAN         2
+#define RANCH_PERSON_BOON           3
+#define RANCH_PERSON_WEI_JIE        4
+#define RANCH_PERSON_SU_LING        5
+#define RANCH_PERSON_TAN            6
+#define RANCH_PERSON_COUNT          6 // without RANCH_PERSON_NONE
+
+// What a hand does. These are saved. There's room for three more: a driver, once anybody far away is buying (phase 11)
+#define RANCH_JOB_NONE              0
+#define RANCH_JOB_FIELD             1 // a tick per bed
+#define RANCH_JOB_STOCK             2
+#define RANCH_JOB_STALL             3
+#define RANCH_JOB_COUNT             4
+
+#define RANCH_TICK_COUNT            4
+
+// What a stock hand sees to
+#define RANCH_STOCK_FEED            0
+#define RANCH_STOCK_BRUSH           1
+#define RANCH_STOCK_COLLECT         2
+
+// What a stall keeper sells
+#define RANCH_STALL_CROPS           0
+#define RANCH_STALL_MADE            1
+#define RANCH_STALL_PRODUCE         2
+#define RANCH_STALL_KEEP_TEN        3 // or rather doesn't
+
+// These are saved
+#define RANCH_WAGE_LOW              0
+#define RANCH_WAGE_FAIR             1
+#define RANCH_WAGE_GENEROUS         2
+#define RANCH_WAGE_COUNT            3
+
+// Ranch_Hire
+#define RANCH_HIRE_DONE             0
+#define RANCH_HIRE_NO_MONEY         1 // in the account, for the first wage
+#define RANCH_HIRE_NO_ROOM          2 // there are as many as there can be
+#define RANCH_HIRE_ALREADY          3
 #define RANCH_CONTRACT_COUNT        2
 
 #endif // GUARD_CONSTANTS_RANCH_H

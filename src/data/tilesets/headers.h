@@ -753,6 +753,18 @@ const struct Tileset gTileset_PinestampCottage =
     .callback = NULL,
 };
 
+// Inside Villa de Pula and the furniture dealer's: the secret base's blocks, for the furniture, and the villa's own walls
+const struct Tileset gTileset_VillaDePula =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VillaDePula,
+    .palettes = gTilesetPalettes_VillaDePula,
+    .metatiles = gMetatiles_VillaDePula,
+    .metatileAttributes = gMetatileAttributes_VillaDePula,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PinestampAllotments =
 {
     .isCompressed = TRUE,

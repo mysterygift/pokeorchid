@@ -1,0 +1,224 @@
+// The Ribbon Syndicate, in the old palace once Villa de Pula's had its housewarming (docs/orchid/battle_resort.md, step 3). Anybody can come
+// into the hall. Showing a ribbon makes the player a member, who can buy ribbons and use the spa through the inner door. src/ribbon_syndicate.c
+mapscripts BattleResort_Syndicate_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_SYNDICATE_MEMBER)) {
+            setobjectxyperm(LOCALID_SYNDICATE_DOORKEEPER, 4, 5)
+            setobjectmovementtype(LOCALID_SYNDICATE_DOORKEEPER, MOVEMENT_TYPE_FACE_RIGHT)
+        }
+    }
+}
+
+// Leaves the Pokémon in VAR_0x8004, or VAR_RESULT = FALSE if there isn't one to talk about
+script BattleResort_Syndicate_EventScript_ChooseMon {
+    closemessage
+    special(ChoosePartyMon)
+    waitstate
+    if (var(VAR_0x8004) >= PARTY_SIZE) {
+        setvar(VAR_RESULT, FALSE)
+        return
+    }
+    callnative(Syndicate_LookAtMon)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("An Egg? How charming. Do come back when it's somebody."))
+        setvar(VAR_RESULT, FALSE)
+    }
+    return
+}
+
+script BattleResort_Syndicate_EventScript_Doorkeeper {
+    lock
+    faceplayer
+    if (flag(FLAG_SYNDICATE_MEMBER)) {
+        msgbox(format("Good day to you. The water garden is straight through."))
+        release
+        end
+    }
+    msgbox(format("Welcome to the Ribbon Syndicate, where every Pokémon is somebody.\pThe garden's for members. To join, show me a Pokémon with a ribbon. Have you got one?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Another time, then. The carpet's free to stand on."))
+        release
+        end
+    }
+    call(BattleResort_Syndicate_EventScript_ChooseMon)
+    if (var(VAR_RESULT) == FALSE) {
+        release
+        end
+    }
+    if (var(VAR_0x8006) < SYNDICATE_RIBBONS_TO_JOIN) {
+        msgbox(format("{STR_VAR_1} hasn't a ribbon on it. Not one!\pThe Champion's friends wear a fine one, and the lady in the corner rewards a hard worker."))
+        release
+        end
+    }
+    setflag(FLAG_SYNDICATE_MEMBER)
+    playfanfare(MUS_LEVEL_UP)
+    message(format("Oh, splendid! Congratulations, {STR_VAR_1}. And you're welcome too, {PLAYER}."))
+    waitmessage
+    waitfanfare
+    msgbox(format("Do go through. The water garden's lovely at any hour."))
+    closemessage
+    applymovement(LOCALID_SYNDICATE_DOORKEEPER, BattleResort_Syndicate_Movement_StepAside)
+    waitmovement(0)
+    setobjectxyperm(LOCALID_SYNDICATE_DOORKEEPER, 4, 5)
+    release
+    end
+}
+
+movement BattleResort_Syndicate_Movement_StepAside { walk_up walk_left face_right }
+
+// ---- Ribbons for sale ----
+
+script BattleResort_Syndicate_EventScript_Seller {
+    lock
+    faceplayer
+    if (flag(FLAG_SYNDICATE_MEMBER) == FALSE) {
+        msgbox(format("Our ribbons are for members, dear. The gentleman by the other door will see to you."))
+        release
+        end
+    }
+    showmoneybox(0, 0)
+    msgbox(format("Some ribbons are earned. Ours are bought, which is much quicker. What would you like?"))
+    dynmultichoice(0, 4, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, "Gorgeous  ¥10,000", "Royal  ¥100,000", "Gorgeous Royal  ¥999,999", "Nothing today")
+    switch (var(VAR_RESULT)) {
+        case 0: setvar(VAR_0x8005, SYNDICATE_RIBBON_GORGEOUS)
+        case 1: setvar(VAR_0x8005, SYNDICATE_RIBBON_ROYAL)
+        case 2: setvar(VAR_0x8005, SYNDICATE_RIBBON_GORGEOUS_ROYAL)
+        default: goto(BattleResort_Syndicate_EventScript_SellerBye)
+    }
+    copyvar(VAR_TEMP_2, VAR_0x8005)
+    call(BattleResort_Syndicate_EventScript_CheckPrice)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Ah. I'm afraid that one's a little beyond you today."))
+        goto(BattleResort_Syndicate_EventScript_SellerBye)
+    }
+    msgbox(format("Excellent taste! And who's the lucky one?"))
+    hidemoneybox
+    call(BattleResort_Syndicate_EventScript_ChooseMon)
+    if (var(VAR_RESULT) == FALSE) {
+        goto(BattleResort_Syndicate_EventScript_SellerBye)
+    }
+    copyvar(VAR_0x8005, VAR_TEMP_2)
+    callnative(Syndicate_HasRibbon)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("{STR_VAR_1} is wearing its {STR_VAR_2} already, dear."))
+        goto(BattleResort_Syndicate_EventScript_SellerBye)
+    }
+    msgbox(format("The {STR_VAR_2}, for {STR_VAR_1}? There are no refunds."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        goto(BattleResort_Syndicate_EventScript_SellerBye)
+    }
+    switch (var(VAR_0x8005)) {
+        case SYNDICATE_RIBBON_GORGEOUS: removemoney(SYNDICATE_PRICE_GORGEOUS)
+        case SYNDICATE_RIBBON_ROYAL: removemoney(SYNDICATE_PRICE_ROYAL)
+        default: removemoney(SYNDICATE_PRICE_GORGEOUS_ROYAL)
+    }
+    playse(SE_SHOP)
+    waitse
+    call(BattleResort_Syndicate_EventScript_PinOn)
+    goto(BattleResort_Syndicate_EventScript_SellerBye)
+}
+
+script BattleResort_Syndicate_EventScript_CheckPrice {
+    switch (var(VAR_0x8005)) {
+        case SYNDICATE_RIBBON_GORGEOUS: checkmoney(SYNDICATE_PRICE_GORGEOUS)
+        case SYNDICATE_RIBBON_ROYAL: checkmoney(SYNDICATE_PRICE_ROYAL)
+        default: checkmoney(SYNDICATE_PRICE_GORGEOUS_ROYAL)
+    }
+    return
+}
+
+script BattleResort_Syndicate_EventScript_SellerBye {
+    hidemoneybox
+    msgbox(format("Do stay beautiful."))
+    release
+    end
+}
+
+// VAR_0x8005 = which, VAR_0x8004 = whose. The spa's people use it too
+script BattleResort_Syndicate_EventScript_PinOn {
+    callnative(Syndicate_HasRibbon)
+    callnative(Syndicate_GiveRibbon)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{STR_VAR_1} was given the {STR_VAR_2}!"))
+    waitmessage
+    waitfanfare
+    return
+}
+
+// ---- The Effort Ribbon, which nobody else in the region gives ----
+
+script BattleResort_Syndicate_EventScript_Trainer {
+    lock
+    faceplayer
+    specialvar(VAR_RESULT, LeadMonHasEffortRibbon)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Look at that Effort Ribbon! Earned, not bought. I like your one in front best of all of them."))
+        release
+        end
+    }
+    specialvar(VAR_RESULT, Special_AreLeadMonEVsMaxedOut)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Anyone can buy a ribbon. I give mine to Pokémon who can't possibly train any harder. Put yours at the front of your team when it's there."))
+        release
+        end
+    }
+    msgbox(format("Oh, your one in front has worked itself to the bone! That deserves a ribbon."))
+    special(GiveLeadMonEffortRibbon)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("Your first Pokémon was given the Effort Ribbon!"))
+    waitmessage
+    waitfanfare
+    release
+    end
+}
+
+// ---- The registrar reads out a Pokémon's ribbons ----
+
+script BattleResort_Syndicate_EventScript_Registrar {
+    lock
+    faceplayer
+    msgbox(format("I keep the register. Show me a Pokémon, and I'll tell you every ribbon it's ever had. Shall we?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("I'll be here. The register doesn't keep itself."))
+        release
+        end
+    }
+    call(BattleResort_Syndicate_EventScript_ChooseMon)
+    if (var(VAR_RESULT) == FALSE) {
+        release
+        end
+    }
+    if (var(VAR_0x8006) == 0) {
+        msgbox(format("{STR_VAR_1}… {STR_VAR_1}… No. There's a whole clean page waiting."))
+        release
+        end
+    }
+    msgbox(format("{STR_VAR_1}! Ribbons in the register: {STR_VAR_3}"))
+    callnative(Syndicate_ReadRibbons)
+    msgbox(gStringVar4)
+    release
+    end
+}
+
+script BattleResort_Syndicate_EventScript_Board {
+    msgbox(format("Ribbon Syndicate notices\p“Will whoever combed the Persian please own up.”\p“The Syndicate Ribbon is for Pokémon with ten ribbons. See Madam Goh in the garden.”"), MSGBOX_SIGN)
+}
+
+script BattleResort_Syndicate_EventScript_RichBoy {
+    msgbox(format("Milotic won't come down from here. She's decided she lives in a palace now."), MSGBOX_NPC)
+}
+
+script BattleResort_Syndicate_EventScript_Milotic {
+    lock
+    faceplayer
+    waitse
+    playmoncry(SPECIES_MILOTIC, CRY_MODE_NORMAL)
+    msgbox(format("Milotic is looking at you as if you were the help."))
+    waitmoncry
+    release
+    end
+}
+
+script BattleResort_Syndicate_EventScript_Collector {
+    msgbox(format("A ribbon for being Champion, a ribbon for hard work, and a ribbon for being loved. I know them all. I only need a Pokémon."), MSGBOX_NPC)
+}
