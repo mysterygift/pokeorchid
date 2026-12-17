@@ -17,7 +17,6 @@
 #define MAPSEC_MT_CHIMNEY                    MAPSEC_MT_BATOK
 #define MAPSEC_NAVEL_ROCK_FRLG               MAPSEC_NEWMOON_ISLAND
 #define MAPSEC_NEW_MAUVILLE                  MAPSEC_TOSA_POWER_PLANT
-#define MAPSEC_SAFARI_ZONE                   MAPSEC_NIGHT_SAFARI
 #define MAPSEC_OUTCAST_ISLAND                MAPSEC_RESEARCH_TOWER
 #define MAPSEC_PALLET_TOWN                   MAPSEC_REGOLIS_SHRINE
 #define MAPSEC_PETALBURG_CITY                MAPSEC_TIMAH_CITY
@@ -40,12 +39,13 @@
 #define MAPSEC_ROUTE_112                     MAPSEC_ROUTE_312
 #define MAPSEC_ROUTE_113                     MAPSEC_ROUTE_313
 #define MAPSEC_ROUTE_114                     MAPSEC_ROUTE_314
+#define MAPSEC_ROUTE_12                      MAPSEC_QUIET_COVE
 #define MAPSEC_ROUTE_2                       MAPSEC_ROUTE_402
-#define MAPSEC_ROUTE_24                      MAPSEC_TIKSI_TEMPLE
 #define MAPSEC_ROUTE_20                      MAPSEC_LAKE_RASA
 #define MAPSEC_ROUTE_21                      MAPSEC_LAKE_INGAT
 #define MAPSEC_ROUTE_22                      MAPSEC_LAKE_TEKAD
 #define MAPSEC_ROUTE_23                      MAPSEC_OLD_TUNNELS
+#define MAPSEC_ROUTE_24                      MAPSEC_TIKSI_TEMPLE
 #define MAPSEC_ROUTE_25                      MAPSEC_RIMBA_WOOD
 #define MAPSEC_ROUTE_3                       MAPSEC_ROUTE_403
 #define MAPSEC_ROUTE_4                       MAPSEC_MT_DRAKE
@@ -55,6 +55,7 @@
 #define MAPSEC_ROUTE_8                       MAPSEC_ROUTE_407
 #define MAPSEC_ROUTE_9                       MAPSEC_ROUTE_408
 #define MAPSEC_RUSTBORO_CITY                 MAPSEC_INKA_CITY
+#define MAPSEC_SAFARI_ZONE                   MAPSEC_NIGHT_SAFARI
 #define MAPSEC_SEVII_ISLE_22                 MAPSEC_ONE_TWO_STRAIT
 #define MAPSEC_SEVII_ISLE_23                 MAPSEC_TWO_THREE_STRAIT
 #define MAPSEC_SEVII_ISLE_24                 MAPSEC_FOUR_FIVE_STRAIT

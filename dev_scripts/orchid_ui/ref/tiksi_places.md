@@ -19,7 +19,7 @@ Tiksi reuses the vanilla Kanto/Sevii map sections; old ids are aliases in
 | `MAPSEC_ROUTE_401` | Route 401 | route | - | 11 at (0,11) 10x2 |  |
 | `MAPSEC_ROUTE_402` | Route 402 | route | - | 2 at (2,9) 1x2 |  |
 | `MAPSEC_ROUTE_403` | Route 403 | route | - | 3 at (0,2) 1x3 |  |
-| `MAPSEC_MT_DRAKE` | Mt. Drake | dungeon | - | 6 at (1,4) 2x5 | A fierce mountain range that dominates the landscape of Tiksi. At the peak of Mt. Drake Regidrago is said to reside. It is said the mount was carved by beams of light from the maw of an ancient Pokémon. |
+| `MAPSEC_MT_DRAKE` | Mt. Drake | dungeon | yes | 6 at (1,4) 2x5 | A fierce mountain range that dominates the landscape of Tiksi. At the peak of Mt. Drake Regidrago is said to reside. It is said the mount was carved by beams of light from the maw of an ancient Pokémon. |
 | `MAPSEC_ROUTE_404` | Route 404 | route | - | 7 at (1,1) 6x2 |  |
 | `MAPSEC_ROUTE_405` | Route 405 | route | - | 5 at (6,2) 1x5 |  |
 | `MAPSEC_ROUTE_406` | Route 406 | route | - | 7 at (7,1) 7x1 |  |
@@ -27,3 +27,10 @@ Tiksi reuses the vanilla Kanto/Sevii map sections; old ids are aliases in
 | `MAPSEC_ROUTE_408` | Route 408 | route | - | 6 at (14,2) 5x2 |  |
 | `MAPSEC_ROUTE_409` | Route 409 | route | - | 3 at (19,3) 3x1 | A strangely frozen route, despite Tiksi's generally warm arid climate. |
 | `MAPSEC_ROUTE_410` | Route 410 | route | - | 1 at (8,12) 1x1 | A well-concealed route only known by locals of Tiksi. |
+| `MAPSEC_QUIET_COVE` | Quiet Cove | landmark | yes | 1 at (10,12) 1x1 | A beach south of Furong Village, with a sea cave. |
+| `MAPSEC_LAKE_RASA` | Lake Rasa | dungeon | yes | 1 at (5,7) 1x1 | West of Ube City. It has no dot of its own on the map. |
+| `MAPSEC_LAKE_INGAT` | Lake Ingat | dungeon | yes | 1 at (10,2) 1x1 | Under the cliffs of Route 406. |
+| `MAPSEC_LAKE_TEKAD` | Lake Tekad | dungeon | yes | 1 at (17,4) 1x1 | On Route 408's point. |
+| `MAPSEC_OLD_TUNNELS` | Old Tunnels | dungeon | yes | 1 at (4,5) 1x1 | Under the whole region, so it has no square on the map. |
+| `MAPSEC_TIKSI_TEMPLE` | Tiksi Temple | dungeon | yes | 1 at (1,4) 1x1 | On top of Mt. Drake, so it has no dot of its own on the map. |
+| `MAPSEC_RIMBA_WOOD` | Rimba Wood | dungeon | yes | 1 at (7,5) 1x1 | Thorn trees between Route 405 and the sea. |
