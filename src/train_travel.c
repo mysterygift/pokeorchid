@@ -14,6 +14,12 @@
 //     fade in on an empty platform with the player hidden on the track tile -> train pulls in from
 //     the left -> door opens -> player steps south onto the platform -> door closes -> train leaves.
 //
+// With somebody else (data/scripts/palm_train.pory):
+//   special TrainTravel_DepartWithCompanion   VAR_0x8006 = their local id. They stand north of the player, in the door's column, and
+//                                             board first. The train is then seen from the inside, in MAP_TRAIN_CARRIAGE
+//   special TrainTravel_LeaveCarriage         VAR_0x8004 = station, VAR_0x8006 = their local id there. Their place on that map is the
+//                                             track tile. They get off first, and step aside to the right
+//
 // The train is one sprite built from 64x64 subsprites so it can be wider than a single OBJ.
 // Its position is anchored to the map (coordOffsetEnabled), and movement is done with x2.
 
@@ -61,6 +67,10 @@
 #define TRAIN_DOOR_TILES        4
 #define TRAIN_NUM_DOOR_GFX      4       // 3 frames + padding to a whole row of tiles
 #define TRAIN_LENGTH            (TRAIN_PIECE_SIZE * TRAIN_NUM_PIECES)
+
+// Where the player sits in MAP_TRAIN_CARRIAGE
+#define TRAIN_CARRIAGE_SEAT_X   5
+#define TRAIN_CARRIAGE_SEAT_Y   2
 
 // Boarding door: left edge in pixels from the train's left edge, and its width.
 #define TRAIN_DOOR_X            (TRAIN_PIECE_SIZE + 24)
@@ -397,11 +407,13 @@ static s16 EaseIn(s32 from, s32 to, s32 t, s32 n)
 #define tStation    data[4]
 #define tFrom       data[5]
 #define tTo         data[6]
+#define tCompanion  data[7] // object event id + 1, or 0
 
 enum
 {
     DEPART_TRAIN_ARRIVES,
     DEPART_DOOR_OPENS,
+    DEPART_COMPANION_BOARDS,
     DEPART_START_STEP,
     DEPART_WAIT_STEP,
     DEPART_DOOR_CLOSES,
@@ -495,6 +507,51 @@ void TrainTravel_Depart(void)
     }
 }
 
+static u8 GetCompanion(u32 localId)
+{
+    u8 objectEventId;
+
+    if (localId == 0 || TryGetObjectEventIdByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId))
+        return 0;
+    return objectEventId + 1;
+}
+
+// Returns TRUE once the step is over. tTimer is 0 before the first call
+static bool32 StepCompanion(struct Task *task, u32 movementAction)
+{
+    struct ObjectEvent *companion = &gObjectEvents[task->tCompanion - 1];
+
+    if (task->tTimer++ == 0)
+    {
+        UnfreezeObjectEvent(companion);
+        ObjectEventClearHeldMovementIfActive(companion);
+        ObjectEventSetHeldMovement(companion, movementAction);
+        return FALSE;
+    }
+    return ObjectEventClearHeldMovementIfFinished(companion);
+}
+
+void TrainTravel_DepartWithCompanion(void)
+{
+    u32 localId = gSpecialVar_0x8006;
+
+    TrainTravel_Depart();
+    gTasks[FindTaskIdByFunc(Task_TrainDepart)].tCompanion = GetCompanion(localId);
+}
+
+// Who gets off with the player at the next station. A local id on that map
+static EWRAM_DATA u8 sArrivingCompanion = 0;
+
+void TrainTravel_LeaveCarriage(void)
+{
+    struct Task *task = &gTasks[CreateTask(Task_TrainDepart, 10)];
+
+    sArrivingCompanion = gSpecialVar_0x8006;
+    task->tStation = gSpecialVar_0x8004;
+    task->tSpriteId = MAX_SPRITES;
+    task->tState = DEPART_FADE;
+}
+
 static void Task_TrainDepart(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
@@ -525,6 +582,14 @@ static void Task_TrainDepart(u8 taskId)
             SlideTrainDoor(train, task->tTimer - TRAIN_SETTLE_FRAMES, TRUE);
         if (task->tTimer >= TRAIN_SETTLE_FRAMES + TRAIN_DOOR_FRAMES)
         {
+            task->tTimer = 0;
+            task->tState = task->tCompanion ? DEPART_COMPANION_BOARDS : DEPART_START_STEP;
+        }
+        break;
+    case DEPART_COMPANION_BOARDS:
+        if (StepCompanion(task, MOVEMENT_ACTION_WALK_NORMAL_UP))
+        {
+            gObjectEvents[task->tCompanion - 1].invisible = TRUE;
             task->tTimer = 0;
             task->tState = DEPART_START_STEP;
         }
@@ -596,8 +661,15 @@ static void Task_TrainDepart(u8 taskId)
             DestroyTask(taskId);
             break;
         }
-        MarkTrainStationVisited(task->tStation);
-        SetWarpDestination(dest->mapGroup, dest->mapNum, WARP_ID_NONE, dest->trackX, dest->trackY);
+        if (task->tCompanion)
+        {
+            SetWarpDestination(MAP_GROUP(MAP_TRAIN_CARRIAGE), MAP_NUM(MAP_TRAIN_CARRIAGE), WARP_ID_NONE, TRAIN_CARRIAGE_SEAT_X, TRAIN_CARRIAGE_SEAT_Y);
+        }
+        else
+        {
+            MarkTrainStationVisited(task->tStation);
+            SetWarpDestination(dest->mapGroup, dest->mapNum, WARP_ID_NONE, dest->trackX, dest->trackY);
+        }
         TryFadeOutOldMapMusic();
         WarpFadeOutScreen();
         task->tState = DEPART_WARP;
@@ -607,7 +679,8 @@ static void Task_TrainDepart(u8 taskId)
         {
             StopTrainRumble();
             WarpIntoMap();
-            gFieldCallback = FieldCB_TrainArrive;
+            if (!task->tCompanion)
+                gFieldCallback = FieldCB_TrainArrive;
             SetMainCallback2(CB2_LoadMap);
             DestroyTask(taskId);
         }
@@ -624,6 +697,8 @@ enum
     ARRIVE_WAIT_FADE,
     ARRIVE_TRAIN_ARRIVES,
     ARRIVE_DOOR_OPENS,
+    ARRIVE_COMPANION_STEPS_OUT,
+    ARRIVE_COMPANION_STEPS_ASIDE,
     ARRIVE_PLAYER_STEPS_OUT,
     ARRIVE_WAIT_STEP,
     ARRIVE_DOOR_CLOSES,
@@ -654,6 +729,10 @@ static void FieldCB_TrainArrive(void)
         gTasks[taskId].tTo = 0;
         train->x2 = gTasks[taskId].tFrom;
     }
+    gTasks[taskId].tCompanion = GetCompanion(sArrivingCompanion);
+    sArrivingCompanion = 0;
+    if (gTasks[taskId].tCompanion)
+        gObjectEvents[gTasks[taskId].tCompanion - 1].invisible = TRUE;
     gFieldCallback = NULL;
 }
 
@@ -690,6 +769,22 @@ static void Task_TrainArrive(u8 taskId)
             SlideTrainDoor(train, task->tTimer - TRAIN_SETTLE_FRAMES, TRUE);
         if (task->tTimer >= TRAIN_SETTLE_FRAMES + TRAIN_DOOR_FRAMES)
         {
+            task->tTimer = 0;
+            task->tState = task->tCompanion ? ARRIVE_COMPANION_STEPS_OUT : ARRIVE_PLAYER_STEPS_OUT;
+        }
+        break;
+    case ARRIVE_COMPANION_STEPS_OUT:
+        gObjectEvents[task->tCompanion - 1].invisible = FALSE;
+        if (StepCompanion(task, MOVEMENT_ACTION_WALK_NORMAL_DOWN))
+        {
+            task->tTimer = 0;
+            task->tState = ARRIVE_COMPANION_STEPS_ASIDE;
+        }
+        break;
+    case ARRIVE_COMPANION_STEPS_ASIDE:
+        if (StepCompanion(task, MOVEMENT_ACTION_WALK_NORMAL_RIGHT))
+        {
+            ObjectEventTurn(&gObjectEvents[task->tCompanion - 1], DIR_WEST);
             task->tTimer = 0;
             task->tState = ARRIVE_PLAYER_STEPS_OUT;
         }

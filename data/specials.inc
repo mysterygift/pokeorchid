@@ -647,6 +647,8 @@ gSpecials::
 	def_special TrainStation_CountDestinations
 	def_special TrainStation_BufferName
 	def_special TrainTravel_Depart
+	def_special TrainTravel_DepartWithCompanion
+	def_special TrainTravel_LeaveCarriage
 	def_special TrainStation_OpenMap
 	def_special IsCynthiaCafeRematchAvailable
 	def_special SetCynthiaCafeRematchDay

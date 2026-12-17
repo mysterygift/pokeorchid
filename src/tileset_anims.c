@@ -7,6 +7,8 @@
 #include "battle_transition.h"
 #include "fieldmap.h"
 #include "power_plant.h"
+#include "rtc.h"
+#include "tilesets.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -1126,6 +1128,61 @@ void InitTilesetAnim_PowerPlantTurbines(void)
 }
 
 // Power Plant, outdoors: end
+
+// Orchid: the sea and the bridge's rail go past the train's windows (dev_scripts/train_carriage/install.py). The view has a palette of its own,
+// with one for the day, one for the evening and one for the night next to each other
+#define TRAIN_CARRIAGE_VIEW_PALETTE 9
+static const u16 sTrainCarriageView0[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/0.png", ".4bpp");
+static const u16 sTrainCarriageView1[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/1.png", ".4bpp");
+static const u16 sTrainCarriageView2[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/2.png", ".4bpp");
+static const u16 sTrainCarriageView3[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/3.png", ".4bpp");
+static const u16 sTrainCarriageView4[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/4.png", ".4bpp");
+static const u16 sTrainCarriageView5[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/5.png", ".4bpp");
+static const u16 sTrainCarriageView6[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/6.png", ".4bpp");
+static const u16 sTrainCarriageView7[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/7.png", ".4bpp");
+static const u16 sTrainCarriageView8[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/8.png", ".4bpp");
+static const u16 sTrainCarriageView9[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/9.png", ".4bpp");
+static const u16 sTrainCarriageView10[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/10.png", ".4bpp");
+static const u16 sTrainCarriageView11[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/11.png", ".4bpp");
+static const u16 sTrainCarriageView12[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/12.png", ".4bpp");
+static const u16 sTrainCarriageView13[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/13.png", ".4bpp");
+static const u16 sTrainCarriageView14[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/14.png", ".4bpp");
+static const u16 sTrainCarriageView15[] = INCGFX_U16("data/tilesets/secondary/train_carriage/anim/15.png", ".4bpp");
+static const u16 *const sTrainCarriageView[] =
+{
+    sTrainCarriageView0, sTrainCarriageView1, sTrainCarriageView2, sTrainCarriageView3,
+    sTrainCarriageView4, sTrainCarriageView5, sTrainCarriageView6, sTrainCarriageView7,
+    sTrainCarriageView8, sTrainCarriageView9, sTrainCarriageView10, sTrainCarriageView11,
+    sTrainCarriageView12, sTrainCarriageView13, sTrainCarriageView14, sTrainCarriageView15,
+};
+
+static void TilesetAnim_TrainCarriage(u16 timer)
+{
+    if (timer % 3 == 0)
+        AppendTilesetAnimToBuffer(sTrainCarriageView[timer / 3], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), sizeof(sTrainCarriageView0));
+}
+
+void InitTilesetAnim_TrainCarriage(void)
+{
+    u32 sky;
+
+    switch (GetTimeOfDay())
+    {
+    case TIME_EVENING:
+        sky = 1;
+        break;
+    case TIME_NIGHT:
+        sky = 2;
+        break;
+    default:
+        sky = 0;
+        break;
+    }
+    LoadPalette(gTileset_TrainCarriage.palettes[TRAIN_CARRIAGE_VIEW_PALETTE + sky], BG_PLTT_ID(TRAIN_CARRIAGE_VIEW_PALETTE), PLTT_SIZE_4BPP);
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 3 * ARRAY_COUNT(sTrainCarriageView);
+    sSecondaryTilesetAnimCallback = TilesetAnim_TrainCarriage;
+}
 
 void InitTilesetAnim_TimahGym(void)
 {

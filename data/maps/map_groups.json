@@ -224,7 +224,8 @@
     "PoketopiaGate_StationPlatform",
     "CorralCity",
     "CorralCity_Station",
-    "CorralCity_StationPlatform"
+    "CorralCity_StationPlatform",
+    "TrainCarriage"
   ],
   "gMapGroup_TosaRoutesAndInteriors": [
     "MoongroveCity_PokemonCenter_1F",

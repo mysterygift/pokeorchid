@@ -9,10 +9,12 @@ mapscripts InkaCity_MapScripts {
             }
         } else {
             setflag(FLAG_TEMP_INKA_HIDE_DARK)
+            call(PalmTrain_EventScript_ReadyCall) // not on the same visit as Mo's
         }
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_TEMP_1, 1: InkaCity_EventScript_LightsBack
+        VAR_TEMP_2, 1: PalmTrain_EventScript_Call
     ]
     // The map is stored with the road works knocked aside, as the coast road sees it. Until the Power Plant is saved, they stand across the street
     MAP_SCRIPT_ON_LOAD {

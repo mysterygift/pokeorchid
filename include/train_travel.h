@@ -27,6 +27,8 @@ void TrainStation_SetAccess(void);
 void TrainStation_CountDestinations(void);
 void TrainStation_BufferName(void);
 void TrainTravel_Depart(void);
+void TrainTravel_DepartWithCompanion(void);
+void TrainTravel_LeaveCarriage(void);
 void TrainTravel_SpawnParkedTrain(void);
 void TrainStation_OpenMap(void);
 

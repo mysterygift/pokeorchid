@@ -2,7 +2,11 @@ mapscripts ChanguCity_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_SLATEPORT_CITY)
         call(PakStory_EventScript_PlaceOwner)
+        call(PalmTrain_EventScript_ReadyCall)
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_2, 1: PalmTrain_EventScript_Call
+    ]
 }
 
 script ChanguCity_EventScript_TownSign {
