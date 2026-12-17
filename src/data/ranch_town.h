@@ -22,14 +22,14 @@
 #define GARDEN_CROPS       4    // a day
 #define CARGO_ROOM         40   // goods of all kinds, from one market to the next. struct Ranch's cargoSold has to hold it
 
-// What each takes. The level names are on Deng's page
-static const struct { u16 points; const u8 *name, *line; } sLevels[RANCH_TOWN_LEVELS + 1] =
+// What each takes. The names are on Deng's page
+static const struct { u16 points; const u8 *name; } sLevels[RANCH_TOWN_LEVELS + 1] =
 {
-    [1] = {0,    COMPOUND_STRING("A quiet town"),  COMPOUND_STRING("Eight stalls, and a lot of trees.")},
-    [2] = {500,  COMPOUND_STRING("A tidy town"),   COMPOUND_STRING("There are flowers round the green.")},
-    [3] = {1500, COMPOUND_STRING("A busy town"),   COMPOUND_STRING("The stalls want 20 of everything now.")},
-    [4] = {3500, COMPOUND_STRING("A day out"),     COMPOUND_STRING("People come from all over Tosa.")},
-    [5] = {7000, COMPOUND_STRING("Harvest Town"),  COMPOUND_STRING("The stalls want 30 of everything now.")},
+    [1] = {0,    COMPOUND_STRING("A quiet town")},
+    [2] = {500,  COMPOUND_STRING("A tidy town")},
+    [3] = {1500, COMPOUND_STRING("A busy town")},
+    [4] = {3500, COMPOUND_STRING("A day out")},
+    [5] = {7000, COMPOUND_STRING("Harvest Town")},
 };
 
 static const struct { const u8 *name; u16 price; } sProjects[RANCH_PROJECT_COUNT] =

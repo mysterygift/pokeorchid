@@ -13,7 +13,6 @@ u32 RanchTown_GetProgress(void);
 bool32 RanchTown_IsLevelNews(void);
 void RanchTown_HeardLevel(void);
 const u8 *RanchTown_GetLevelName(u32 level);
-const u8 *RanchTown_GetLevelLine(u32 level);
 
 // What that changes
 u32 RanchTown_GetFullPriceCount(void);

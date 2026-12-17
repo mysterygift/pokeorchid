@@ -122,11 +122,6 @@ const u8 *RanchTown_GetLevelName(u32 level)
     return sLevels[level].name;
 }
 
-const u8 *RanchTown_GetLevelLine(u32 level)
-{
-    return sLevels[level].line;
-}
-
 // ---------------------------------------------------------------- what that changes
 
 u32 RanchTown_GetFullPriceCount(void)
