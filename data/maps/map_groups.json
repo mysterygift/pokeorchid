@@ -748,6 +748,17 @@
     "Underwater_SeviiSeaRouteA",
     "Underwater_SeviiSeaRouteB",
     "Underwater_SeviiSeaRouteC",
-    "Underwater_SeviiSeaRouteD"
+    "Underwater_SeviiSeaRouteD",
+    "NineIsland",
+    "NineIsland_Harbor",
+    "NineIsland_PokemonCenter_1F",
+    "NineIsland_Mart",
+    "NineIsland_House1",
+    "NineIsland_House2",
+    "NineIsland_House3",
+    "NineIsland_House4",
+    "NineIsland_House5",
+    "NineIsland_GuestHouse1",
+    "NineIsland_GuestHouse2"
   ]
 }

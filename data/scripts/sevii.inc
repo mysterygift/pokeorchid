@@ -14,6 +14,26 @@ SeviiFerry_EventScript_Board::
 	call Common_EventScript_FerryDepartIsland
 	return
 
+@ VAR_RESULT: whether the sailor goes to Nine Island, which takes the other seven Badges. He says so once
+SeviiFerry_EventScript_CheckNine::
+	goto_if_unset FLAG_SEVII_BADGE01_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE02_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE03_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE04_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE05_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE06_GET, SeviiFerry_EventScript_NotNine
+	goto_if_unset FLAG_SEVII_BADGE07_GET, SeviiFerry_EventScript_NotNine
+	goto_if_set FLAG_SEVII_NINE_FERRY, SeviiFerry_EventScript_Nine
+	msgbox SeviiFerry_Text_NineOffer, MSGBOX_DEFAULT
+	setflag FLAG_SEVII_NINE_FERRY
+SeviiFerry_EventScript_Nine::
+	setvar VAR_RESULT, TRUE
+	return
+
+SeviiFerry_EventScript_NotNine::
+	setvar VAR_RESULT, FALSE
+	return
+
 @ The old sailor from Wavebreak Town, who brought you here (Voyage_EventScript_Sailor in voyages.inc). He and his boat are at every harbour.
 SeviiFerry_Text_WhereTo:
 	.string "The old boat's ready when you are.\n"
@@ -46,6 +66,17 @@ SeviiFerry_Text_SixIsland:
 
 SeviiFerry_Text_SevenIsland:
 	.string "SEVEN ISLAND$"
+
+SeviiFerry_Text_NineIsland:
+	.string "NINE ISLAND$"
+
+SeviiFerry_Text_NineOffer:
+	.string "Seven Badges, is it? Well, now.\n"
+	.string "Then there's one more island for you.\p"
+	.string "It's a longer crossing, so I don't\n"
+	.string "offer it to everyone. Nine Island.\p"
+	.string "And before you ask, there's no Eight.\n"
+	.string "I've looked.$"
 
 SeviiFerry_Text_Stay_Option:
 	.string "STAY HERE$"

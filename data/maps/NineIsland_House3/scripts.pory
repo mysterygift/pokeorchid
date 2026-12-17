@@ -1,0 +1,5 @@
+mapscripts NineIsland_House3_MapScripts {}
+
+script NineIsland_House3_EventScript_Scientist {
+    msgbox(format("I've collected every sighting of Ho-Oh and Lugia since the Rock was abandoned. There are three hundred and twelve.\pThree hundred and nine were Pidgeot. One was a kite.\pI'm very excited about the other two."), MSGBOX_NPC)
+}

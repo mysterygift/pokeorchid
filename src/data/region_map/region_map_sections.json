@@ -1431,7 +1431,11 @@
     },
     {
       "id": "MAPSEC_NAVEL_ROCK",
-      "name": "NAVEL ROCK"
+      "name": "Navel Rock",
+      "x": 18,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_TRAINER_HILL",
@@ -1676,6 +1680,14 @@
       "name": "Soval Trench",
       "height": 0,
       "width": 0
+    },
+    {
+      "id": "MAPSEC_NINE_ISLAND",
+      "name": "Nine Island",
+      "x": 18,
+      "y": 13,
+      "width": 1,
+      "height": 1
     }
   ]
 }

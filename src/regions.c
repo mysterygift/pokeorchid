@@ -2,7 +2,7 @@
 #include "regions.h"
 
 
-static const u16 sKantoSubregionMapsecs[KANTO_SUBREGION_COUNT][30] = {
+static const u16 sKantoSubregionMapsecs[KANTO_SUBREGION_COUNT][40] = {
     [KANTO_SUBREGION_KANTO] =
     {
         MAPSEC_NONE
@@ -29,7 +29,6 @@ static const u16 sKantoSubregionMapsecs[KANTO_SUBREGION_COUNT][30] = {
         MAPSEC_FIVE_ISLAND,
         MAPSEC_FIVE_RESORT_GORGEOUS,
         MAPSEC_FIVE_WATER_LABYRINTH,
-        MAPSEC_SOVAL_TRENCH,
         MAPSEC_RESORT_GORGEOUS,
         MAPSEC_WATER_LABYRINTH,
         MAPSEC_FIVE_ISLE_MEADOW,
@@ -44,6 +43,9 @@ static const u16 sKantoSubregionMapsecs[KANTO_SUBREGION_COUNT][30] = {
     {
         MAPSEC_SEVEN_ISLAND,
         MAPSEC_SIX_ISLAND,
+        MAPSEC_NINE_ISLAND,
+        MAPSEC_NAVEL_ROCK,
+        MAPSEC_SOVAL_TRENCH,
         MAPSEC_OUTCAST_ISLAND,
         MAPSEC_GREEN_PATH,
         MAPSEC_WATER_PATH,

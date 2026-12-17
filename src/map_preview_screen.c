@@ -157,6 +157,9 @@ static const u8 sPatternBushMapPreviewTilemap[] = INCBIN_U8("graphics/map_previe
 static const u8 sLostCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/lost_cave/tiles.png", ".gbapal");
 static const u8 sLostCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/lost_cave/tiles.png", ".4bpp.smol");
 static const u8 sLostCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/lost_cave/tilemap.bin.smolTM");
+static const u8 sNineIslandMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/nine_island/tiles.png", ".gbapal");
+static const u8 sNineIslandMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/nine_island/tiles.png", ".4bpp.smol");
+static const u8 sNineIslandMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/nine_island/tilemap.bin.smolTM");
 static const u8 sSovalTrenchMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/soval_trench/tiles.png", ".gbapal");
 static const u8 sSovalTrenchMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/soval_trench/tiles.png", ".4bpp.smol");
 static const u8 sSovalTrenchMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/soval_trench/tilemap.bin.smolTM");
@@ -434,6 +437,12 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilesptr = sLostCaveMapPreviewTiles,
         .tilemapptr = sLostCaveMapPreviewTilemap,
         .palptr = sLostCaveMapPreviewPalette
+    },
+    [MPS_NINE_ISLAND] = {
+        .mapsec = MAPSEC_NINE_ISLAND,
+        .tilesptr = sNineIslandMapPreviewTiles,
+        .tilemapptr = sNineIslandMapPreviewTilemap,
+        .palptr = sNineIslandMapPreviewPalette
     },
     [MPS_SOVAL_TRENCH] = {
         .mapsec = MAPSEC_SOVAL_TRENCH,

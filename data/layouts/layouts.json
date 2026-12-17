@@ -9055,6 +9055,28 @@
       "border_filepath": "data/layouts/Underwater_SeviiSeaRouteD/border.bin",
       "blockdata_filepath": "data/layouts/Underwater_SeviiSeaRouteD/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NINE_ISLAND",
+      "name": "NineIsland_Layout",
+      "width": 52,
+      "height": 52,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiIslands",
+      "border_filepath": "data/layouts/NineIsland/border.bin",
+      "blockdata_filepath": "data/layouts/NineIsland/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NINE_ISLAND_GUEST_HOUSE",
+      "name": "NineIsland_GuestHouse_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/NineIsland_GuestHouse/border.bin",
+      "blockdata_filepath": "data/layouts/NineIsland_GuestHouse/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

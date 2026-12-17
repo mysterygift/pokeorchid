@@ -80,6 +80,8 @@ static const struct OrchidMapNode sOrchidMapNodes_Sevii67[] =
     { 17,  5, FALSE, MAPSEC_SIX_ISLAND,           0x000 },
     {  5,  8, FALSE, MAPSEC_SEVEN_ISLAND,         0x000 },
     {  5,  9, TRUE,  MAPSEC_CANYON_ENTRANCE,      0x000 },
+    { 18, 13, FALSE, MAPSEC_NINE_ISLAND,          0x000 },
+    { 18, 12, TRUE,  MAPSEC_NAVEL_ROCK,           0x000 },
 };
 
 static const u32 sOrchidMapComponents_Sevii67[] =
@@ -102,7 +104,7 @@ static const struct OrchidMapTube sOrchidMapTubes_Sevii67[] =
     {  6,  6, TRUE,  0, 0x017 },
     {  6,  7, TRUE,  0, 0x031 },
 };
-#define ORCHID_V2_NODES_Sevii67 3
+#define ORCHID_V2_NODES_Sevii67 5
 #define ORCHID_V2_TUBES_Sevii67 12
 
 static const struct OrchidMapNode sOrchidMapNodes_Eon[] =

@@ -2,7 +2,7 @@
 
 The Sevii Islands are an archipelago off the coast of Kanto. All of them are in the game, with Trainers, wild Pokémon and people to talk to, but there's no story. This is the plan for one: a League of eight Gyms, Tycoon Lee's hotels, what sleeps under the islands, and the last of Faba.
 
-Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: S0 to S7, which is the ferry, the groundwork, the first seven islands with their Gyms, and the sea routes. **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
+Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: S0 to S8, which is the ferry, the groundwork, the first seven islands with their Gyms, the sea routes, and the village on Nine Island. **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
 
 The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside them:
 
@@ -269,7 +269,9 @@ Each island has a short quest, and each gives the main story one thing.
 
 **The layout is the terraces (owner),** in `nine_island.png`. The Rock fills the north, and the village climbs to it from the harbour in three steps. You see where you're going as soon as you land. The Gym is on the top square.
 
-**The ferry** adds Nine Island once the player has seven Badges. If anyone asks about Eight Island, nobody agrees on why there isn't one.
+**The ferry** adds Nine Island once the player has the other seven Badges (`SeviiFerry_EventScript_CheckNine` in `data/scripts/sevii.inc`), and the old sailor says so the first time. If anyone asks about Eight Island, nobody agrees on why there isn't one.
+
+**Built in S8:** the village, a Center, a Mart, a stall, five homes and two guest houses where you can rest for nothing. A Grand Table man stands at the foot of the Rock, whose tickets are still at the printer's, and the Gym's door has Lance's notice on it. S9 takes over both. **On the region map,** the island is the peaked islet that FireRed always had south of Six Island, with Navel Rock as its upper half.
 
 **Both nests are empty,** before and after the arc. The birds *had* nested there, many years ago. They don't come back to Navel Rock.
 
@@ -391,7 +393,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S5** | Six Island (built) | L | Lucy, her three games and the Silk Curtains. Green Path, Outcast Island, Pattern Bush and Altering Cave return | Done: played from the locked door to the Badge, at any hour of the day. You can walk there from the Water Path. Every curtain leads on, leaving shuffles them all, and a save made behind a curtain or in Pattern Bush carries on from there. All the route Trainers, items, doorways and crossings work. Not judged: how hard the battles are |
 | **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
 | **S7** | The sea routes (built) | M | The four routes redrawn, a sea floor under each, and Soval Trench with its cave shut | Done: every route crossed both ways, with a dive and a return on each. All the items and Trainers work, and a save made at the bottom of the trench carries on there. Not judged: how hard the battles are |
-| **S8** | Nine Island | M | The village, its rooms, the ferry and the region map | You can sail there with seven Badges and not with six |
+| **S8** | Nine Island (built) | M | The village, its rooms, the ferry, flying there and the region map | Done: with seven Badges you can sail there from every island and back, and with six it isn't offered. Every door, shop, guest house, person and item works, and you can fly there and save |
 | **S9** | Navel Rock | L | The Rock, Lance, the Quiet Walk, the quake and the theft | The eighth Badge sets off chapter 6, with Holon done and without |
 | **S10** | The laboratory | L | The weather, Lee's last battle, the Dotted Hole, the lab, Faba, Looker and Anabel | It plays from the quake to the arrests, and Palkia appears |
 | **S11** | Shrines and caves | M | Whirl Sea, Ember Vents, the two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | All four can be caught, and one that faints comes back |
@@ -425,6 +427,7 @@ Everything is in `dev_scripts/sevii/`:
 | `phase5.py` | S5's maps, Trainers, people and wild Pokémon. It can be run again |
 | `phase6.py` | S6's maps, Trainers, people, carved slabs and wild Unown. It can be run again |
 | `sea_routes.py`, `sea_maps.py`, `phase7.py` | The sea routes and their floors, the proofs, and S7's maps, Trainers, items and wild Pokémon. It can be run again |
+| `nine_island.py`, `phase8.py` | The village, and S8's rooms, ferry, region map and people. It can be run again |
 
 A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shut until its Leader comes home, and a line in `Debug_EventScript_SeviiOpenGyms` (`data/scripts/debug.inc`).
 
