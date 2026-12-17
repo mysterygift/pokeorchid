@@ -5028,3 +5028,26 @@ const u16 gTilesetPalettes_BoulderFloors[][16] =
     INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/boulder_floors/palettes/15.pal", ".gbapal"),
 };
+
+// Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
+const u32 gTilesetTiles_Vault[] = INCGFX_U32("data/tilesets/secondary/vault/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_Vault[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/vault/palettes/15.pal", ".gbapal"),
+};

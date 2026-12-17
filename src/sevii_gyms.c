@@ -5,15 +5,18 @@
 // Two Island, the Mirror Hall: a reflection copies the player left for right; both have to stand on their pads at once.
 // Three Island, the Bramble Garden: five look-alikes (all in the map's scripts), and thorns that poison the team.
 // Four Island, the Cold Count: so many steps away from a lit stove, and then the cold sends the player back to the last one.
+// Five Island, the Vault: wisps follow the player about in the dark, but not while they're being looked at, and light the lanterns they float into.
 // Seven Island, the Boulder Floors: boulders go down holes and have to rest on two switches on the floor below.
-// The rooms are drawn and laid by dev_scripts/sevii (switchboard.py, mirror_hall.py, bramble_garden.py, cold_count.py, boulder_floors.py), and the numbers below come from them.
+// The rooms are drawn and laid by dev_scripts/sevii (switchboard.py, mirror_hall.py, bramble_garden.py, cold_count.py, vault.py, boulder_floors.py), and the numbers below come from them.
 #include "global.h"
 #include "battle_setup.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_player_avatar.h"
+#include "field_screen_effect.h"
 #include "fieldmap.h"
+#include "gpu_regs.h"
 #include "pokemon.h"
 #include "overworld.h"
 #include "script.h"
@@ -42,6 +45,8 @@ extern const u8 TwoIsland_EventScript_GymNotice[];
 extern const u8 ThreeIsland_EventScript_GymNotice[];
 extern const u8 FourIsland_EventScript_GymNotice[];
 extern const u8 FourIsland_Gym_EventScript_TooCold[];
+extern const u8 FiveIsland_EventScript_GymNotice[];
+extern const u8 FiveIsland_Gym_B1F_EventScript_Lit[];
 extern const u8 SevenIsland_EventScript_GymNotice[];
 
 static const struct LockedDoor sLockedDoors[] =
@@ -50,6 +55,7 @@ static const struct LockedDoor sLockedDoors[] =
     {MAP_TWO_ISLAND_GYM, VAR_SEVII_TWO, SEVII_TWO_GYM_OPEN, TwoIsland_EventScript_GymNotice},
     {MAP_THREE_ISLAND_GYM, VAR_SEVII_THREE, SEVII_THREE_GYM_OPEN, ThreeIsland_EventScript_GymNotice},
     {MAP_FOUR_ISLAND_GYM, VAR_SEVII_FOUR, SEVII_FOUR_GYM_OPEN, FourIsland_EventScript_GymNotice},
+    {MAP_FIVE_ISLAND_GYM_1F, VAR_SEVII_FIVE, SEVII_FIVE_GYM_OPEN, FiveIsland_EventScript_GymNotice},
     {MAP_SEVEN_ISLAND_GYM_1F, VAR_SEVII_SEVEN, SEVII_SEVEN_GYM_OPEN, SevenIsland_EventScript_GymNotice},
 };
 
@@ -66,6 +72,11 @@ bool32 TrySeviiLockedDoor(u32 mapGroup, u32 mapNum)
         }
     }
     return FALSE;
+}
+
+static bool32 IsMap(u32 map)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) == map;
 }
 
 // A step on a trigger counts for as long as the player stands there, unless the script locks them: without this, a pad that does nothing
@@ -593,6 +604,326 @@ void SeviiColdCount_TakeCoal(void)
     SeviiColdCount_Redraw();
 }
 
+// ---------------------------------------------------------------- Five Island: the Vault
+// Three rooms in the dark. After each of the player's steps every wisp in the room comes one square nearer, unless it's on the side the player
+// is facing: then it stops still. One that floats into a lantern lights it, and a room's door opens once its lanterns are all lit.
+// dev_scripts/sevii/wisps.py proves that each room can be done and that nobody can be stuck for good. Its rules must match these.
+#define VAR_LANTERNS        VAR_SEVII_GYM_PUZZLE_LANTERNS   // a bit for each lantern that's lit, then one for each wisp that's in a lantern
+#define WISPS               4
+#define WISP_HIDDEN(i)      (FLAG_TEMP_11 + (i))
+#define ROOM_LEFT           1
+#define ROOM_WIDTH          9
+#define ROOM_HEIGHT         7
+#define DOOR_X              5
+#define TAG_WISP_GLOW       0x5E72
+
+struct VaultRoom
+{
+    u8 top;     // its first row. The door is in the two above
+    u8 first;   // its first wisp and lantern. It has as many of one as of the other
+    u8 count;
+};
+
+static const struct VaultRoom sVaultRooms[] = {{31, 0, 1}, {20, 1, 1}, {9, 2, 2}};
+
+// Both in the order of wisps.py's parse(): down the room, then across
+static const struct Coords8 sLanterns[WISPS] = {{1, 32}, {1, 21}, {9, 12}, {1, 13}};
+static const struct Coords8 sWispHomes[WISPS] = {{1, 34}, {8, 25}, {8, 11}, {6, 14}};
+
+static const u32 sWispGlow_Gfx[] = INCGFX_U32("graphics/misc/sevii_wisp_glow.png", ".4bpp");
+static const struct OamData sWispGlow_Oam = {.objMode = ST_OAM_OBJ_WINDOW, .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
+static const struct SpriteSheet sWispGlow_Sheet = {sWispGlow_Gfx, sizeof(sWispGlow_Gfx), TAG_WISP_GLOW};
+
+static bool32 IsLanternLit(u32 i)
+{
+    return VarGet(VAR_LANTERNS) >> i & 1;
+}
+
+static bool32 IsWispInLantern(u32 i)
+{
+    return VarGet(VAR_LANTERNS) >> (WISPS + i) & 1;
+}
+
+static struct ObjectEvent *GetWisp(u32 i)
+{
+    u32 id = GetObjectEventIdByLocalIdAndMap(LOCALID_VAULT_WISP_1 + i, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    return id == OBJECT_EVENTS_COUNT ? NULL : &gObjectEvents[id];
+}
+
+static bool32 IsRoomDone(const struct VaultRoom *room)
+{
+    u32 i;
+
+    for (i = room->first; i < room->first + room->count; i++)
+    {
+        if (!IsLanternLit(i))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// The dark, which is a little thinner for each room that's done
+static u32 GetVaultDarkness(void)
+{
+    u32 i, level = ARRAY_COUNT(sVaultRooms);
+
+    for (i = 0; i < ARRAY_COUNT(sVaultRooms); i++)
+        level -= IsRoomDone(&sVaultRooms[i]);
+    return level;
+}
+
+// Lanterns and doors are two squares high, each one of a pair of metatiles: even when it's dark or shut, and the next one when it's lit or open
+static void SetVaultPair(s32 x, s32 y, bool32 on, u32 collision)
+{
+    s32 i;
+
+    for (i = y + MAP_OFFSET - 1; i <= y + MAP_OFFSET; i++)
+    {
+        u32 metatile = MapGridGetMetatileIdAt(x + MAP_OFFSET, i);
+
+        MapGridSetMetatileIdAt(x + MAP_OFFSET, i, (metatile & ~1) | on | collision);
+    }
+}
+
+void SeviiVault_Draw(void)
+{
+    u32 i;
+
+    for (i = 0; i < WISPS; i++)
+        SetVaultPair(sLanterns[i].x, sLanterns[i].y, IsLanternLit(i), MAPGRID_COLLISION_MASK);
+    for (i = 0; i < ARRAY_COUNT(sVaultRooms); i++)
+    {
+        if (IsRoomDone(&sVaultRooms[i]))
+            SetVaultPair(DOOR_X, sVaultRooms[i].top - 1, TRUE, 0);
+    }
+}
+
+// As the map loads. VAR_RESULT: how dark it is
+void SeviiVault_Enter(void)
+{
+    u32 i;
+
+    for (i = 0; i < WISPS; i++)
+    {
+        if (IsWispInLantern(i))
+            FlagSet(WISP_HIDDEN(i));
+    }
+    gSpecialVar_Result = GetVaultDarkness();
+}
+
+// A hole in the dark round each wisp, and round each lantern that's lit
+static void SpriteCB_WispGlow(struct Sprite *sprite)
+{
+    u32 i = sprite->data[0];
+    s32 x, y;
+
+    if (i < WISPS)
+    {
+        struct ObjectEvent *wisp = GetWisp(i);
+
+        sprite->invisible = wisp == NULL || wisp->invisible;
+        if (wisp == NULL)
+            return;
+        gSprites[wisp->spriteId].animPaused = FALSE;
+        sprite->x = gSprites[wisp->spriteId].x + gSprites[wisp->spriteId].x2;
+        sprite->y = gSprites[wisp->spriteId].y + gSprites[wisp->spriteId].y2;
+        if (gSprites[wisp->spriteId].invisible)
+            sprite->invisible = TRUE;
+    }
+    else
+    {
+        sprite->invisible = !IsLanternLit(i - WISPS);
+    }
+    x = sprite->x + gSpriteCoordOffsetX;
+    y = sprite->y + gSpriteCoordOffsetY;
+    if (x < -16 || x > DISPLAY_WIDTH + 16 || y < -16 || y > DISPLAY_HEIGHT + 16)
+        sprite->invisible = TRUE;
+    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON);
+    SetGpuRegBits(REG_OFFSET_WINOUT, WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ);
+}
+
+void SeviiVault_ShowGlows(void)
+{
+    static const struct SpriteTemplate template =
+    {
+        .tileTag = TAG_WISP_GLOW,
+        .paletteTag = TAG_NONE,
+        .oam = &sWispGlow_Oam,
+        .anims = gDummySpriteAnimTable,
+        .callback = SpriteCB_WispGlow,
+    };
+    u32 i, id;
+    s16 x, y;
+
+    LoadSpriteSheet(&sWispGlow_Sheet);
+    for (i = 0; i < 2 * WISPS; i++)
+    {
+        const struct Coords8 *at = i < WISPS ? &sWispHomes[i] : &sLanterns[i - WISPS];
+
+        x = at->x + MAP_OFFSET;
+        y = at->y + MAP_OFFSET;
+        SetSpritePosToOffsetMapCoords(&x, &y, 8, 0);
+        id = CreateSprite(&template, x, y, 0);
+        if (id != MAX_SPRITES)
+        {
+            gSprites[id].coordOffsetEnabled = TRUE;
+            gSprites[id].data[0] = i;
+            gSprites[id].invisible = TRUE;
+        }
+    }
+}
+
+static const struct VaultRoom *GetVaultRoom(void)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sVaultRooms); i++)
+    {
+        if (gSaveBlock1Ptr->pos.y >= sVaultRooms[i].top && gSaveBlock1Ptr->pos.y < sVaultRooms[i].top + ROOM_HEIGHT)
+            return &sVaultRooms[i];
+    }
+    return NULL;
+}
+
+// The lantern on a square, or WISPS
+static u32 GetLanternAt(s32 x, s32 y)
+{
+    u32 i;
+
+    for (i = 0; i < WISPS; i++)
+    {
+        if (sLanterns[i].x == x && sLanterns[i].y == y)
+            break;
+    }
+    return i;
+}
+
+static bool32 CanWispEnter(const struct VaultRoom *room, s32 x, s32 y)
+{
+    u32 i, lantern = GetLanternAt(x, y);
+
+    if (x < ROOM_LEFT || x >= ROOM_LEFT + ROOM_WIDTH || y < room->top || y >= room->top + ROOM_HEIGHT)
+        return FALSE;
+    if (x == gSaveBlock1Ptr->pos.x && y == gSaveBlock1Ptr->pos.y)
+        return FALSE;
+    if (lantern != WISPS)
+    {
+        if (IsLanternLit(lantern))
+            return FALSE;
+    }
+    else if (MapGridGetCollisionAt(x + MAP_OFFSET, y + MAP_OFFSET))
+    {
+        return FALSE;
+    }
+    for (i = room->first; i < room->first + room->count; i++)
+    {
+        struct ObjectEvent *wisp = GetWisp(i);
+
+        if (wisp != NULL && !IsWispInLantern(i) && wisp->currentCoords.x == x + MAP_OFFSET && wisp->currentCoords.y == y + MAP_OFFSET)
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// Which way a wisp goes: along the longer way first, up or down if they're the same, and the other way if that's blocked
+static enum Direction GetWispStep(const struct VaultRoom *room, struct ObjectEvent *wisp)
+{
+    s32 x = wisp->currentCoords.x - MAP_OFFSET, y = wisp->currentCoords.y - MAP_OFFSET;
+    s32 dx = gSaveBlock1Ptr->pos.x - x, dy = gSaveBlock1Ptr->pos.y - y;
+    enum Direction across = dx > 0 ? DIR_EAST : dx < 0 ? DIR_WEST : DIR_NONE;
+    enum Direction along = dy > 0 ? DIR_SOUTH : dy < 0 ? DIR_NORTH : DIR_NONE;
+    enum Direction facing = gObjectEvents[gPlayerAvatar.objectEventId].facingDirection;
+    u32 i;
+
+    if (abs(dx) + abs(dy) <= 1 || facing == GetOppositeDirection(across) || facing == GetOppositeDirection(along))
+        return DIR_NONE;
+    for (i = 0; i < 2; i++)
+    {
+        enum Direction direction = (i == 0) == (abs(dy) >= abs(dx)) ? along : across;
+
+        if (direction != DIR_NONE && CanWispEnter(room, x + gDirectionToVectors[direction].x, y + gDirectionToVectors[direction].y))
+            return direction;
+    }
+    return DIR_NONE;
+}
+
+// After each of the player's steps. TRUE if that has lit a lantern
+bool32 SeviiVault_Step(void)
+{
+    const struct VaultRoom *room;
+    bool32 lit = FALSE;
+    u32 i;
+
+    if (!IsMap(MAP_FIVE_ISLAND_GYM_B1F) || (room = GetVaultRoom()) == NULL)
+        return FALSE;
+    for (i = room->first; i < room->first + room->count; i++)
+    {
+        struct ObjectEvent *wisp = GetWisp(i);
+        enum Direction direction;
+        u32 lantern;
+
+        if (wisp == NULL || IsWispInLantern(i) || (direction = GetWispStep(room, wisp)) == DIR_NONE)
+            continue;
+        if (wisp->heldMovementActive && !wisp->heldMovementFinished)
+            MoveObjectEventToMapCoords(wisp, wisp->currentCoords.x, wisp->currentCoords.y);
+        ObjectEventClearHeldMovementIfActive(wisp);
+        ObjectEventSetHeldMovement(wisp, GetWalkFastMovementAction(direction));
+        lantern = GetLanternAt(wisp->currentCoords.x - MAP_OFFSET + gDirectionToVectors[direction].x, wisp->currentCoords.y - MAP_OFFSET + gDirectionToVectors[direction].y);
+        if (lantern != WISPS)
+        {
+            VarSet(VAR_LANTERNS, VarGet(VAR_LANTERNS) | 1 << lantern | 1 << (WISPS + i));
+            lit = TRUE;
+        }
+    }
+    if (lit)
+        ScriptContext_SetupScript(FiveIsland_Gym_B1F_EventScript_Lit);
+    return lit;
+}
+
+// The wisps that have reached a lantern go into it. VAR_RESULT: how dark it is now; VAR_0x8004: whether that has opened a door
+void SeviiVault_Light(void)
+{
+    const struct VaultRoom *room = GetVaultRoom();
+    u32 i;
+
+    for (i = 0; i < WISPS; i++)
+    {
+        if (IsWispInLantern(i) && !FlagGet(WISP_HIDDEN(i)))
+        {
+            FlagSet(WISP_HIDDEN(i));
+            RemoveObjectEventByLocalIdAndMap(LOCALID_VAULT_WISP_1 + i, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+        }
+    }
+    SeviiVault_Draw();
+    DrawWholeMapView();
+    gSpecialVar_0x8004 = room != NULL && IsRoomDone(room);
+    gSpecialVar_Result = GetVaultDarkness();
+}
+
+// The player has touched a wisp: all the room's wisps go home
+void SeviiVault_Touch(void)
+{
+    const struct VaultRoom *room = GetVaultRoom();
+    u32 i;
+
+    if (room == NULL)
+        return;
+    for (i = room->first; i < room->first + room->count; i++)
+    {
+        struct ObjectEvent *wisp = GetWisp(i);
+
+        if (wisp != NULL && (sWispHomes[i].x != gSaveBlock1Ptr->pos.x || sWispHomes[i].y != gSaveBlock1Ptr->pos.y))
+            MoveObjectEventToMapCoords(wisp, sWispHomes[i].x + MAP_OFFSET, sWispHomes[i].y + MAP_OFFSET);
+    }
+}
+
+// Puts every wisp back for another go, once Morty has been beaten
+void SeviiVault_Reset(void)
+{
+    VarSet(VAR_LANTERNS, 0);
+}
+
 // ---------------------------------------------------------------- Seven Island: the Boulder Floors, and Tanoby Key
 // Upstairs a boulder goes down a hole as in any cave (HandleBoulderFallThroughHole), and downstairs one lies under each hole that has had one.
 // A hole with a boulder in it is shut to everybody, so nothing can land on top of it. dev_scripts/sevii/boulder_floors.py proves that the way
@@ -609,11 +940,6 @@ static const struct Coords8 sHoles[] = {{9, 11}, {8, 12}, {4, 13}};
 static const struct Coords8 sSwitches[] = {{4, 10}, {5, 11}};
 static const struct Coords8 sStoneDoor = {6, 8};
 static const struct Coords8 sKeyHollows[] = {{7, 2}, {4, 4}, {10, 4}, {5, 6}, {9, 6}, {5, 8}, {9, 8}};
-
-static bool32 IsMap(u32 map)
-{
-    return (gSaveBlock1Ptr->location.mapGroup << 8 | gSaveBlock1Ptr->location.mapNum) == map;
-}
 
 static bool32 IsBoulderOn(const struct Coords8 *at)
 {

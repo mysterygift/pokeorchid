@@ -660,3 +660,7 @@ const u16 gMetatileAttributes_ColdCount[] = INCBIN_U16("data/tilesets/secondary/
 // Sevii: Crag's Gym (dev_scripts/sevii/boulder_floors.py)
 const u16 gMetatiles_BoulderFloors[] = INCBIN_U16("data/tilesets/secondary/boulder_floors/metatiles.bin");
 const u16 gMetatileAttributes_BoulderFloors[] = INCBIN_U16("data/tilesets/secondary/boulder_floors/metatile_attributes.bin");
+
+// Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
+const u16 gMetatiles_Vault[] = INCBIN_U16("data/tilesets/secondary/vault/metatiles.bin");
+const u16 gMetatileAttributes_Vault[] = INCBIN_U16("data/tilesets/secondary/vault/metatile_attributes.bin");

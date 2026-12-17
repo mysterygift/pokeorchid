@@ -2658,3 +2658,15 @@ const struct Tileset gTileset_BoulderFloors =
     .metatileAttributes = gMetatileAttributes_BoulderFloors,
     .callback = NULL,
 };
+
+// Sevii: Morty's Gym (dev_scripts/sevii/vault.py)
+const struct Tileset gTileset_Vault =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Vault,
+    .palettes = gTilesetPalettes_Vault,
+    .metatiles = gMetatiles_Vault,
+    .metatileAttributes = gMetatileAttributes_Vault,
+    .callback = NULL,
+};

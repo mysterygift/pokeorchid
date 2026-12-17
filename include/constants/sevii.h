@@ -97,6 +97,9 @@
 #define SEVII_FOUR_CAVE_CLEAR       2 // Lee's ice cutters have gone
 #define SEVII_FOUR_LAPRAS_OUT       3 // the chamber's under water; Lorelei and the Lapras are by the pond
 #define SEVII_FOUR_GYM_OPEN         4
+#define SEVII_FIVE_ASKED            1 // the spirits have left the pillar, and Morty's followed them into Lost Cave
+#define SEVII_FIVE_CAVE             2 // Morty's been found in the last chamber, and the spirits have gone under the resort
+#define SEVII_FIVE_GYM_OPEN         3 // the counter in the cellar's off, and he's home
 #define SEVII_SEVEN_QUARRY          1 // Grand Table is cutting Sevault Canyon, and Crag's in the way
 #define SEVII_SEVEN_GYM_OPEN        2 // they've gone, and Crag's home
 #define SEVII_SEVEN_KEY             3 // the Badge is won: Crag's at Tanoby Key
@@ -106,6 +109,7 @@
 // each Gym's puzzle: which way it's set. 0x10 to 0x17, in the Badges' order
 #define VAR_SEVII_GYM_PUZZLES       (SEVII_VARS_START + 0x10)
 #define VAR_SEVII_GYM_PUZZLE_STOVES (VAR_SEVII_GYM_PUZZLES + 3) // the Cold Count: the stoves that burn the player's coal
+#define VAR_SEVII_GYM_PUZZLE_LANTERNS (VAR_SEVII_GYM_PUZZLES + 4) // the Vault: lanterns lit, and wisps that are in them
 
 #define SEVII_STORY_NONE            0
 #define SEVII_STORY_SIGNED          1 // Celio's League has a challenger
