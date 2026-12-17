@@ -15,7 +15,7 @@ The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside the
 | `sea_routes.png` | The four plain sea routes, today and redrawn, with the places to dive |
 | `shrines.png` | The Bronze Shrine and the Tin Shrine |
 | `two_caves.png` | Soval Trench and Magma Pass |
-| `permit_badges.png` | Sevii's Badges on the Trainer's Permit. Option A was picked |
+| `permit_badges.png` | The first drawing of Sevii's Badges on the Trainer's Permit. Option A was picked, and the finished one is in `dev_scripts/gym_badges/` |
 | `terminals_in_game.png` | The ferry terminals, photographed in the game |
 
 The pictures shown when the player enters a place are listed in `sevii_map_previews.md`.
@@ -53,7 +53,7 @@ Decided on 17 December 2026:
 | **Lorelei** | On Four Island |
 | **Lucy** | No longer runs the Battle Pike. A new Frontier Brain does |
 | **Nine Island** | The terraces |
-| **The Permit** | Sevii's Badges go on the front |
+| **The Permit** | Sevii's Badges go on the front, and Left and Right swap the two rows. The Pokétopia Pass gets a Badges page as well |
 | **The laboratory** | Under the strait, with a way in from Six Island and from Seven |
 | **Ho-Oh and Lugia** | Caught afterwards at the Tin and Bronze Shrines, hidden on the islands. A sage speaks first |
 | **Kyogre** | In **Soval Trench**, an undersea cave that opens once the arc is finished and both birds are caught. Not Primal |
@@ -328,9 +328,19 @@ The eight Gyms count up by island. The first seven can be done in any order, as 
 
 **They're kept apart from Tosa's.** The game counts on there being eight Badges in many places: obedience, field moves, the Permit, Orchard Avenue and the farm. `NUM_BADGES` stays 8, and Sevii's eight are a byte of their own in the save. They don't change obedience or field moves. Tiksi has no Badges, so there was nothing to copy there: it counts with story flags.
 
-**On the Permit's front (owner),** as A in `permit_badges.png`: left and right swap Tosa's row for Sevii's. Sevii's only appears once the first Sevii Badge is won.
+**On the Permit's front (owner).** Left and Right swap Tosa's row for Sevii's. One row shows at a time, at today's size and place, and the other slides in. A small caption underneath says TOSA or SEVII ISLANDS, with an arrow on each side. Until the first Sevii Badge is won, the front looks exactly as it does today. Nothing goes on the back.
 
-The icons are being drawn by another session, in `dev_scripts/gym_badges/`.
+**On a Badges page in the Pokétopia Pass (owner),** as an extra for players who have the Pass. It's a fourth tab: Tosa's eight above Sevii's eight, and the chosen Badge large on the right with its Leader and place. Sevii's half stays hidden until the first Sevii Badge is won, as on the Permit. The Permit is still the main place, because a player can reach Sevii without the Pass. Both halves of the page are built in S1.
+
+**The icons are finished,** in `dev_scripts/gym_badges/`, by another session. That folder isn't on `dev` yet.
+
+| File | What it is |
+|---|---|
+| `mockups/badges_sevii.png` | Sevii's eight final icons, 128 by 16 with a 16-colour palette of their own. The order is One to Seven, then Navel Rock. Monolith is an obelisk |
+| `mockups/scroll_row.png` and `.gif` | The Permit's row. They replace `permit_badges.png`, which has blanks for icons |
+| `mockups/sixteen.png` | The Pass's Badges page is option C |
+
+**S1 starts from a `dev` that has Tosa's new icons and names.** They change `graphics/trainer_card/`, `src/data/trainer_card_orchid.h` and the eight Gym scripts, and S1 changes the same Permit files.
 
 ## What's reused and what's new
 
@@ -357,7 +367,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | | Phase | Size | What it adds | Done when |
 |---|---|---|---|---|
 | **S0** | The ferry (built) | S | The red-roofed terminals on all seven islands, and the old sailor's own words | Done: every door, every harbour room and the whole ferry loop work in the game |
-| **S1** | The groundwork | M | `struct Sevii`, the Badges and their place on the Permit, the map group, reserved Trainer slots and flags, a debug menu page, the League's book and Celio at the Net Center | A Badge given from the debug menu shows on the Permit, and Tosa's eight haven't moved |
+| **S1** | The groundwork | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, the map group, reserved Trainer slots and flags, a debug menu page, the League's book and Celio at the Net Center | A Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
 | **S2** | One and Two Island | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Both Gyms can be finished, and neither can trap you |
 | **S3** | Three and Four Island | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei goes | The same |
 | **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, and the warehouse redone as Faba's | The same, and Lee is only there once Tosa has thrown him out |
@@ -371,7 +381,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S12** | The Navel Cup | M | The Cup and the rematches | The Cup can be run twice |
 | **S13** | The new Pike Brain | S | Their name, picture, sprite and lines, in Lucy's place | The Pike's silver and gold battles both work, and nothing there says Lucy |
 
-**What waits for what:** S1 comes first. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.
+**What waits for what:** S1 comes first, once Tosa's new Badge icons are on `dev`. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.
 
 **New tiles and sprites get two passes,** and the owner sees them before they go in.
 
