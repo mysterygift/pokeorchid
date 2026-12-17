@@ -314,7 +314,7 @@ Tested: both ways in from Senoko, every yard and headland, behind the turbines, 
 
 `src/beams.c`, with `in_game_beams.gif` recorded from the game. It works on any square with one of three new behaviours, so later maps only need to use them: `MB_BEAM_ACROSS`, `MB_BEAM_ACROSS_WINDY` (gusts) and `MB_BEAM_UP_DOWN`.
 
-- **Timing,** in frames (60 a second), all at the top of the file: steady for 60, then leaning for about 120 until you fall. A gust gives 30 of warning, then pushes for 60. The first one always comes before you're across; later ones come every 3 to 4.5 seconds.
+- **Timing,** in frames (60 a second), all at the top of the file: steady for 60, then leaning for about 120 until you fall. A gust gives 30 of warning, then pushes for 60. Its sound (`SE_M_GUST`, which loops) plays through both and then fades, by `PlayGustSE` in `src/sound.c`; a turbine you start gets the same, for about a second and a half. The first one always comes before you're across; later ones come every 3 to 4.5 seconds.
 - **On a beam across the screen** you lean away and towards the camera, so you press Up or Down. The last lean is always towards the camera, where the fall can be seen.
 - **Falling** fades with the hardware fade, so night stays as bright as it was. In the dark the player is moved back along the beam: the map isn't reloaded, so whatever phase 3 keeps in temporary variables survives.
 - **Height:** the walkway is drawn low in its square, under the player's feet, and hangs 3 px into the square below (the owner's pick, B in `beam_height.png`). So keep the square below a beam free of props. The sea turbine's beam ends on a small landing at its ladder.
