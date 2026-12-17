@@ -103,6 +103,10 @@ const u16 gMetatiles_TosaPort[] = INCBIN_U16("data/tilesets/secondary/tosa_port/
 const u16 gMetatileAttributes_TosaPort[] = INCBIN_U16("data/tilesets/secondary/tosa_port/metatile_attributes.bin");
 const u16 gMetatiles_PoketopiaCoast[] = INCBIN_U16("data/tilesets/secondary/poketopia_coast/metatiles.bin");
 const u16 gMetatileAttributes_PoketopiaCoast[] = INCBIN_U16("data/tilesets/secondary/poketopia_coast/metatile_attributes.bin");
+const u16 gMetatiles_BattleParkPrimary[] = INCBIN_U16("data/tilesets/primary/battle_park/metatiles.bin");
+const u16 gMetatileAttributes_BattleParkPrimary[] = INCBIN_U16("data/tilesets/primary/battle_park/metatile_attributes.bin");
+const u16 gMetatiles_BattlePark[] = INCBIN_U16("data/tilesets/secondary/battle_park/metatiles.bin");
+const u16 gMetatileAttributes_BattlePark[] = INCBIN_U16("data/tilesets/secondary/battle_park/metatile_attributes.bin");
 
 const u16 gMetatiles_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatiles.bin");
 const u16 gMetatileAttributes_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatile_attributes.bin");

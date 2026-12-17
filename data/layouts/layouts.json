@@ -7615,10 +7615,10 @@
     {
       "id": "LAYOUT_POKETOPIA_PARK",
       "name": "PoketopiaPark_Layout",
-      "width": 56,
-      "height": 44,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_BattleFrontierOutsideEast",
+      "width": 64,
+      "height": 76,
+      "primary_tileset": "gTileset_BattleParkPrimary",
+      "secondary_tileset": "gTileset_BattlePark",
       "border_filepath": "data/layouts/PoketopiaPark/border.bin",
       "blockdata_filepath": "data/layouts/PoketopiaPark/map.bin",
       "layout_version": "emerald"

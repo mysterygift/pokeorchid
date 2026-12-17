@@ -493,6 +493,30 @@ const struct Tileset gTileset_PoketopiaCoast =
     .callback = NULL,
 };
 
+// The Battle Park, a pair of its own: it only meets other maps through doors. The primary is gTileset_General (same numbers and animations)
+// with what the park doesn't use taken out to make room; field_door.c treats it as General. See dev_scripts/battle_resort/install_park.py.
+const struct Tileset gTileset_BattleParkPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BattleParkPrimary,
+    .palettes = gTilesetPalettes_BattleParkPrimary,
+    .metatiles = gMetatiles_BattleParkPrimary,
+    .metatileAttributes = gMetatileAttributes_BattleParkPrimary,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_BattlePark =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattlePark,
+    .palettes = gTilesetPalettes_BattlePark,
+    .metatiles = gMetatiles_BattlePark,
+    .metatileAttributes = gMetatileAttributes_BattlePark,
+    .callback = InitTilesetAnim_BattlePark,
+};
+
 // Juran City: gTileset_TosaPort's pieces that the town uses, at the same ids and tile slots, with the towers, the flats and the casino
 // in place of the rest; see dev_scripts/juran_city/install.py. None of it is animated
 const struct Tileset gTileset_JuranCity =
