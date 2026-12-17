@@ -74,3 +74,38 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Crunch
 - Slash
 - Dragon Dance
+
+=== PARTNER_BRAM ===
+Name: Bram
+Class: Guardian
+Pic: Old Man
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Metagross @ Iron Plate
+Level: 65
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Protect
+
+Mawile @ Leftovers
+Level: 63
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Iron Head
+- Sucker Punch
+- Protect
+
+Aggron @ Hard Stone
+Level: 64
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Head Smash
+- Heavy Slam
+- Ice Punch
+- Protect

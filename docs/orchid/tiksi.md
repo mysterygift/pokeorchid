@@ -3,7 +3,7 @@
 Tiksi is the post-game region to the west of Tosa. The owner wants much more depth in its routes and dungeons, and a heavy Sinnoh influence. This is
 the audit of what's there and the plan for the rest.
 
-Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 4 (Gavani Path) is built, tested in the emulator and on `dev`** (17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
+Status: **phases 1 (the repairs) and 2 (the look) are built, tested in the emulator and on `dev`** (16 December 2026). **Phase 3 (the south) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 4 (Gavani Path) is built, tested in the emulator and on `dev`** (17 December 2026). **Phase 5 (the mountain's foot) is built, tested in the emulator and on `dev`** (17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
 questions are at the end.
 
 The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the game:
@@ -529,6 +529,34 @@ tileset touches a route, keep the sand pieces (0x210 and up) out of the last 8 c
 - **Four trainers,** Lv. 59 to 62: Bogdan, Tarek, Leonid and Evander. They've left their things outside.
 - **Six items and two hidden ones:** Magnet, Max Elixir, Life Orb, Rare Candy, Zap Plate and Full Restore, with a Blue Shard and a Red Shard.
 - **Wild Pokémon** are the ones Regieleki's room had, but only on the rough ground, so they don't interrupt every step of the puzzle.
+
+### What phase 5 did
+
+17 December 2026. Route 402 and Mt. Drake's South Face got their trainers and items. The West and North Faces, Mt. Drake 1F and Ferrum Shrine are new.
+
+- **The two faces** are bare sand shelves under jagged cliffs. They only join over the top shelf, and only by climbing, so a first-time player still goes round by Route 403. Nothing else in the region depends on that climb.
+- **Mt. Drake 1F** is violet, with a lake and an island. Two Torrent grunts hold the island, where a ladder goes up. Surf there and land on the north shore.
+- **Ferrum Shrine** (`FerrumShrine_Room1` to `_Room3`) stands in front of Registeel. Push iron boulders into the chasms to cross. The rooms need 4, 7 and 10 pushes. Dropped boulders stay dropped (`VAR_FERRUM_BRIDGES`), and the
+  rest go back when you leave the room. `dev_scripts/tiksi/ferrum.py` checked every position that can be reached: **the way back out is always open,** so nobody can be trapped.
+- **Bram** goes inside once he's beaten. In room 3 he fights beside the player against Oda and Varg, then lends his Sneasler.
+- **Climbing.** Handholds are squares with Rock Climb's behaviour. With `FLAG_TIKSI_LENT_SNEASLER` set, pressing A climbs up or down. Handholds work on any map that has them.
+- **17 trainers,** Lv. 58 to 65, and 20 items and 9 hidden ones.
+- **A fault in battles with a partner is mended.** If the battle before was against a wild Pokémon, the game didn't cut the team to the three chosen, and afterwards it **wrote copies of the first three over the chosen three**. The Cold Storage
+  battle beside Haru could do it too. Both are safe now (`BattleSetup_CheckMultiTeamSize`). Any new battle with a partner needs `Multi Party: Half` on both opponents.
+
+**Assumptions to check,** made while the owner was away:
+
+1. The look of both faces, 1F and the Ferrum rooms. None was shown as a mockup first.
+2. The mist on 1F is drawn as nothing: the game's fog turned the violet cave white, and lowers accuracy in battle.
+3. The grunts on 1F stay after they're beaten. There's no ladder to be seen until Regieleki, Registeel, Regirock and Regice have all been faced.
+4. Mt. Drake 2F can still be entered from the North Face, as before. Phase 7 rebuilds it and closes that way in.
+5. The battle beside Bram can be put off, and lost like any other. From behind, he's drawn as the old man from the catching lesson.
+6. Sneasler is a loan kept as a flag, because there's no room for another item.
+7. The boulders use the game's own boulder, and a dropped one shows as its top in the chasm.
+8. The North Face has one trainer, as it's so close to Base Camp.
+
+**For the next maps:** `north.py` draws the harsher land, `cavern.py` makes cave rooms and recoloured cave tilesets, and `holds.py` has the handholds. From Base Camp, the top seven rows of the North Face are drawn with the camp's own tiles, so keep
+handholds and dark sand out of them. Use `cavern.py`'s doorways rather than the cave tileset's own, which lead nowhere.
 
 ## Smaller questions
 

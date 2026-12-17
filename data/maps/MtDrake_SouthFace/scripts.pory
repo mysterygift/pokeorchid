@@ -8,3 +8,37 @@ script MtDrake_SouthFace_EventScript_Sign {
 script MtDrake_SouthFace_EventScript_Npc1 {
     msgbox(format("Mt. Drake's peaks were carved by beams of light from an ancient Pokémon's maw.\pThat's what my grandmother said, anyway."), MSGBOX_NPC)
 }
+
+script MtDrake_SouthFace_EventScript_Yorick {
+    trainerbattle_single(TRAINER_YORICK, MtDrake_SouthFace_Text_YorickIntro, MtDrake_SouthFace_Text_YorickDefeat)
+    msgbox(MtDrake_SouthFace_Text_YorickPost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_SouthFace_Text_YorickIntro {
+    format("I dig, Outsider. The mountain keeps what it likes and throws the rest at me!")
+}
+
+text MtDrake_SouthFace_Text_YorickDefeat {
+    format("Buried again.")
+}
+
+text MtDrake_SouthFace_Text_YorickPost {
+    format("There's a gully in the middle of this face. It's where everything that falls ends up.")
+}
+
+script MtDrake_SouthFace_EventScript_Anton {
+    trainerbattle_single(TRAINER_ANTON, MtDrake_SouthFace_Text_AntonIntro, MtDrake_SouthFace_Text_AntonDefeat)
+    msgbox(MtDrake_SouthFace_Text_AntonPost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_SouthFace_Text_AntonIntro {
+    format("Feel that, Outsider? Hot air going straight up. My birds never have to land!")
+}
+
+text MtDrake_SouthFace_Text_AntonDefeat {
+    format("They landed.")
+}
+
+text MtDrake_SouthFace_Text_AntonPost {
+    format("Keep to the west stair for the cave. East just looks nicer.")
+}

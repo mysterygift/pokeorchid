@@ -34,6 +34,7 @@
 #include "malloc.h"
 #include "metatile_behavior.h"
 #include "mirage_tower.h"
+#include "party_menu.h"
 #include "palette.h"
 #include "random.h"
 #include "safari_zone.h"
@@ -352,6 +353,22 @@ void BattleSetup_StartWildBattle(void)
 void BattleSetup_StartDoubleWildBattle(void)
 {
     DoStandardWildBattle(TRUE);
+}
+
+// Orchid: multi_do asks AreMultiPartiesFullTeams before the battle starts, when gBattleTypeFlags is still the last battle's.
+// After a wild battle that said "full teams" for trainers marked "Multi Party: Half": the party wasn't cut to the three chosen, and
+// saving those three afterwards put copies of the first three over them. So set the flags first. With full teams nothing is chosen,
+// so each Pokémon goes back to its own place.
+void BattleSetup_CheckMultiTeamSize(void)
+{
+    gBattleTypeFlags = (gSpecialVar_0x8005 & MULTI_BATTLE_2_VS_WILD) ? 0 : BATTLE_TYPE_TRAINER;
+    if (gSpecialVar_0x8005 & MULTI_BATTLE_2_VS_1)
+        TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
+    if (AreMultiPartiesFullTeams())
+    {
+        for (u32 i = 0; i < MAX_FRONTIER_PARTY_SIZE; i++)
+            gSelectedOrderFromParty[i] = (i < gPartiesCount[B_TRAINER_PLAYER]) ? i + 1 : 0;
+    }
 }
 
 void BattleSetup_StartMultiBattle(void)

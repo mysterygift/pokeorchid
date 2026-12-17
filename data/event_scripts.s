@@ -362,6 +362,9 @@ gStdScripts_End::
 	.include "data/maps/GavaniPath_Room1/scripts.inc"
 	.include "data/maps/GavaniPath_Room2/scripts.inc"
 	.include "data/maps/GavaniPath_Room3/scripts.inc"
+	.include "data/maps/FerrumShrine_Room1/scripts.inc"
+	.include "data/maps/FerrumShrine_Room2/scripts.inc"
+	.include "data/maps/FerrumShrine_Room3/scripts.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes
@@ -1332,6 +1335,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_market.inc"
 	.include "data/maps/BattleMarket_Floor/scripts.inc"
 	.include "data/scripts/gateways.inc"
+	.include "data/scripts/tiksi.inc"
 	.include "data/maps/TosaPort_SouthTosaReserve_Gateway/scripts.inc"
 	.include "data/maps/TelokTown_SouthTosaReserve_Gateway/scripts.inc"
 	.include "data/maps/TelokTown_Route311_East_Gateway/scripts.inc"

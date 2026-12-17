@@ -4,6 +4,7 @@ gTileset_General_Tiksi   General's own tiles, metatiles and animations with dry 
                          to the next never reloads the main tileset, so every outdoor map in Tiksi uses it.
 gTileset_Tiksi           the routes' second tileset:
                            0x200-0x205  Holon's carved standing stone, top and foot, on gold grass, bare rock and northern sand
+                           0x206        handholds in a cliff, for climbing (phase 5). Put one on every row of the cliff
                            0x208-0x20A  Kantu Falls' plank bridge, west end, middle and east end (the owner, 16 December 2026)
                            0x210-       "north" twins: General's ground, scrub, trees, cliffs and banks with pale sand where the grass was. They keep
                                         General's own order, eight to a row, so multi-tile pieces can be picked as a block in Porymap.
@@ -129,6 +130,15 @@ def tiksi():
     pals[WOOD] = [tuple(c) for c in SHR.pals[9]]
     for k, m in enumerate((0x118, 0x119, 0x11A)):                # the bridge, after the stones so their tiles keep their places
         mt[BRIDGE[k] - 512] = tuple(e if e & 1023 < 512 else tile([list(r) for r in SHR.tiles[(e & 1023) - 512]]) | e & 0xc00 | WOOD << 12 for e in SHR.metatiles[m]); at[BRIDGE[k] - 512] = SHR.attrs[m]
+    # handholds worn into a cliff (phase 5), over General's plain rock face
+    ramp = {2: 10, 3: 11, 4: 12, 5: 12, 6: 13, 7: 8}; face = [[0] * 16 for _ in range(16)]
+    for i, e in enumerate(GEN.metatiles[0x0A9][:4]):
+        for y in range(8):
+            for x in range(8): face[(i >> 1) * 8 + y][(i & 1) * 8 + x] = GEN.tiles[e & 1023][7 - y if e & 2048 else y][7 - x if e & 1024 else x]
+    for y, r in enumerate(HOLDS):
+        for x, c in enumerate(r):
+            if c != '.': face[y][x] = ramp[int(c)]
+    mt[HOLD - 512] = tuple(tile([face[(i >> 1) * 8 + y][(i & 1) * 8:(i & 1) * 8 + 8] for y in range(8)]) | CLIFF << 12 for i in range(4)) + (0,) * 4; at[HOLD - 512] = MB_ROCK_CLIMB
     dry = {2: set(DRY), 3: set(ROCKISH)}
     def entry(e):
         p = e >> 12
@@ -174,6 +184,8 @@ def guests(own, pals, mt, at):
 
 FIRST_TWIN_N = FIRST_TWIN - 512
 MB_SAND = 0x21
+HOLD = 0x206                                                     # handholds, for climbing
+from holds import HOLDS, MB_ROCK_CLIMB  # noqa: E402
 BRIDGE = (0x208, 0x209, 0x20A)
 TILES, PALS, META, ATTR, NORTH = tiksi()
 STONES = {'g': (0x200, 0x201), 'r': (0x202, 0x203), 's': (0x204, 0x205)}

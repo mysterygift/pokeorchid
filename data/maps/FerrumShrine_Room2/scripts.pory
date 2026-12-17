@@ -1,0 +1,27 @@
+mapscripts FerrumShrine_Room2_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(FerrumShrine_EventScript_OnTransition)
+        end
+    }
+    MAP_SCRIPT_ON_LOAD {
+        call(FerrumShrine_EventScript_OnLoad)
+        end
+    }
+}
+
+script FerrumShrine_Room2_EventScript_Ambrus {
+    trainerbattle_single(TRAINER_AMBRUS, FerrumShrine_Room2_Text_AmbrusIntro, FerrumShrine_Room2_Text_AmbrusDefeat)
+    msgbox(FerrumShrine_Room2_Text_AmbrusPost, MSGBOX_AUTOCLOSE)
+}
+
+text FerrumShrine_Room2_Text_AmbrusIntro {
+    format("Iron on the floor, iron in the walls, iron in my Pokémon. You're outnumbered, Outsider!")
+}
+
+text FerrumShrine_Room2_Text_AmbrusDefeat {
+    format("The iron's with you.")
+}
+
+text FerrumShrine_Room2_Text_AmbrusPost {
+    format("See the blue veins? That's lodestone. It caught my belt buckle once. I leave the belt at home now.")
+}

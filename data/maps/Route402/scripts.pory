@@ -8,3 +8,88 @@ script Route402_EventScript_Sign {
 script Route402_EventScript_Npc1 {
     msgbox(format("Mt. Drake starts just north of here, Outsider. Its peaks are higher than anything in Tosa."), MSGBOX_NPC)
 }
+
+script Route402_EventScript_Lenka {
+    trainerbattle_single(TRAINER_LENKA, Route402_Text_LenkaIntro, Route402_Text_LenkaDefeat)
+    msgbox(Route402_Text_LenkaPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route402_Text_LenkaIntro {
+    format("You're dressed for the sea, Outsider. This sun will eat you. My team eats the sun!")
+}
+
+text Route402_Text_LenkaDefeat {
+    format("Wilted already?")
+}
+
+text Route402_Text_LenkaPost {
+    format("My Pokémon only get faster in this heat. Yours must be tougher than they look.")
+}
+
+script Route402_EventScript_Odran {
+    trainerbattle_single(TRAINER_ODRAN, Route402_Text_OdranIntro, Route402_Text_OdranDefeat)
+    msgbox(Route402_Text_OdranPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route402_Text_OdranIntro {
+    format("Every step from here goes up, Outsider. Show me your legs!")
+}
+
+text Route402_Text_OdranDefeat {
+    format("My legs went first.")
+}
+
+text Route402_Text_OdranPost {
+    format("I run these stairs with a Pokémon on each shoulder. It's good for the knees. So I'm told.")
+}
+
+script Route402_EventScript_Sorin {
+    trainerbattle_single(TRAINER_SORIN, Route402_Text_SorinIntro, Route402_Text_SorinDefeat)
+    msgbox(Route402_Text_SorinPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route402_Text_SorinIntro {
+    format("No shade, no shop, no shelter. Isn't it perfect? Battle me, Outsider!")
+}
+
+text Route402_Text_SorinDefeat {
+    format("Perfectly beaten!")
+}
+
+text Route402_Text_SorinPost {
+    format("Torrent's lot went by with crates last week. They didn't stop to camp. Who comes all this way and doesn't camp?")
+}
+
+script Route402_EventScript_Vesna {
+    trainerbattle_single(TRAINER_VESNA, Route402_Text_VesnaIntro, Route402_Text_VesnaDefeat)
+    msgbox(Route402_Text_VesnaPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route402_Text_VesnaIntro {
+    format("Outsider. I crossed from Ube to fight at the foot of the mountain. You'll do.")
+}
+
+text Route402_Text_VesnaDefeat {
+    format("You did more than do.")
+}
+
+text Route402_Text_VesnaPost {
+    format("The falls hide a ledge or two. Look up when you're on the water, Outsider.")
+}
+
+script Route402_EventScript_Gorran {
+    trainerbattle_single(TRAINER_GORRAN, Route402_Text_GorranIntro, Route402_Text_GorranDefeat)
+    msgbox(Route402_Text_GorranPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route402_Text_GorranIntro {
+    format("Those stones were standing before anyone here could count, Outsider. I'm only standing until I lose!")
+}
+
+text Route402_Text_GorranDefeat {
+    format("Down I go.")
+}
+
+text Route402_Text_GorranPost {
+    format("Nobody knows who raised them. Everybody knows not to lean on them.")
+}
