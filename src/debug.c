@@ -61,6 +61,7 @@
 #include "constants/battle_frontier.h"
 #include "constants/coins.h"
 #include "constants/decorations.h"
+#include "constants/desalination_plant.h"
 #include "constants/event_objects.h"
 #include "constants/expansion.h"
 #include "constants/flags.h"
@@ -3273,11 +3274,14 @@ static void DebugAction_FlagsVars_TogglePowerPlant(u8 taskId)
     FlagToggle(FLAG_POWER_PLANT_SAVED);
 }
 
-// Orchid: the Desalination Plant as a crater, or standing again
+// Orchid: the Desalination Plant as a crater with its story over, or standing again with all of it still to do
 static void DebugAction_FlagsVars_ToggleDesalination(u8 taskId)
 {
     PlaySE(FlagGet(FLAG_DESALINATION_PLANT_DESTROYED) ? SE_PC_OFF : SE_PC_LOGIN);
     FlagToggle(FLAG_DESALINATION_PLANT_DESTROYED);
+    VarSet(VAR_DESALINATION_STORY, FlagGet(FLAG_DESALINATION_PLANT_DESTROYED) ? DESALINATION_OVER : DESALINATION_NOT_THERE);
+    VarSet(VAR_DESALINATION_VALVES, 0);
+    FlagClear(FLAG_INKA_CITY_LIGHTS_BACK);
 }
 
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId)

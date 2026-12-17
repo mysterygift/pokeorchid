@@ -1,6 +1,6 @@
 # The Desalination Plant
 
-A plan (started 17 December 2026). Nothing here is in the game yet. It covers the second half of Team Torrent's double attack after the fifth Badge: the road east of Inka City, the plant, the water puzzle, the battle beside Haru against Matt and Courtney, and the explosion.
+**Built 17 December 2026**, all but the joining to the Power Plant half (phase 8); see "Build status" at the end. It covers the second half of Team Torrent's double attack after the fifth Badge: the road east of Inka City, the plant, the water puzzle, the battle beside Haru against Matt and Courtney, and the explosion.
 The first half (Senoko City, the Power Plant and Shelly) has a plan of its own. This half starts when that one sets `FLAG_POWER_PLANT_SAVED` and every town but Inka City has its lights back. **Everything inside Inka City belongs to this half.**
 
 Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. They are painted from the real tilesets by the scripts beside them and change nothing in the game.
@@ -337,16 +337,16 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 
 ## Phases
 
-1. **Tilesets.** (The two outdoor sets are built, 17 December.) Pack the three sets, and render them back to check them against the mockups.
-2. **The way there.** (Built, 17 December.) Inka City's street, the road works, the coast road and its Trainers, the region map.
-3. **Inka City in the dark.** The windows, the shut Gym, the cold store and Frea, what people say, and the lights coming back.
-4. **The plant before.** Forecourt, the camera pan, filter hall, grunts and staff.
-5. **The valve hall.** The puzzle in C, checked against the solver.
-6. **The battle.** Courtney, Haru's new team, Matt, losing and coming back.
-7. **The end.** The shake, the white, Teleport, the ruined layout, and what people say afterwards.
-8. **Joining the halves.** Mo's call, the train, and a play-through from Badge 5.
+1. **Tilesets.** Built, 17 December: `gTileset_DesalinationPlant` and `_DesalinationRuin` outside, `_DesalinationInside` (filter and valve halls) and `_DesalinationBoiler`. Three rooms were too many tiles for one set.
+2. **The way there.** Built: Inka City's street, the road works with a road barrier that runs north to south (the first pass's board on the second pass's feet), Route 315 and its Trainers, the region map.
+3. **Inka City in the dark.** Built.
+4. **The plant before.** Built.
+5. **The valve hall.** Built: the puzzle in C, checked against the solver.
+6. **The battle.** Built.
+7. **The end.** Built.
+8. **Joining the halves.** Waits for the Power Plant's own scripts: the bang, Mo's call, the train, and a play-through from Badge 5.
 
-Phases 2 to 7 can be tested with a debug switch, before the Power Plant half is ready.
+To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, then go to Inka City. "Desal. Plant gone" sets the story to its end, or back to the start.
 
 ## Assumed
 
@@ -364,10 +364,19 @@ None left. Both were answered on 17 December.
 
 ## Build status (2026-12-17)
 
-Phases 1 to 7 are built on `claude/desalination-plant-fdd4ee`, not pushed or merged. Phase 8 (joining to the Power Plant half) waits for that session.
+Phases 1 to 7 are on `dev`.
 
-- It hands over with `VAR_POWER_PLANT_STORY` (2 or more: the lights are out) and `FLAG_POWER_PLANT_SAVED` (opens the way east of Inka City). Both are still to be set by the Power Plant's scripts.
-- `VAR_DESALINATION_STORY` goes through the `DESALINATION_*` steps in `include/constants/desalination_plant.h`; `FLAG_DESALINATION_PLANT_DESTROYED` is set in the boiler hall, before the warp outside.
-- The boiler hall's light, Boiler 2's fire, the steam and the rubble are in `src/desalination_plant.c`. Courtney's sprites come from `courtney.py --install`.
-- Played in the emulator: the gate, the valves, Haru's arrival, the battle (won, with the enemies' HP lowered by the test), the explosion and the crater scene.
-- Not played yet: losing the battle and coming back, the Trainer battles with the grunts, the salt trap, the item balls, wild Pokémon, and the scientist's Mystic Water at Inka City's Pokémon Centre. Difficulty is untested.
+**What the Power Plant half still has to set**
+- `VAR_POWER_PLANT_STORY` at 2 or more from the bang: Inka City goes dark.
+- `FLAG_POWER_PLANT_SAVED` once Shelly is beaten: the way east of Inka City opens.
+- `settrainstation` for Inka City, in the same scene.
+
+**How it keeps count.** `VAR_DESALINATION_STORY` goes through the `DESALINATION_*` steps in `include/constants/desalination_plant.h`. `VAR_DESALINATION_VALVES` holds the six valves. `FLAG_DESALINATION_PLANT_DESTROYED` is set in the boiler hall, before the warp outside. Flags 0x2A1 to 0x2AA are this story's.
+
+**Where things are.** The blackout, the valves, the boiler hall's light, Boiler 2's fire, the steam and the rubble are in `src/desalination_plant.c`. Courtney's sprites come from `courtney.py --install`. Don't rerun the install scripts after editing a map in Porymap.
+
+**Played in the emulator:** the barrier; Inka City dark, the cold store and the lights coming back; the gate and its camera; the two grunts at the door, and the three in the filter hall; every wheel, the salt trap and the shutter; the items; Haru's arrival; the battle, won and lost, and coming back after losing; the explosion and the crater; the Mystic Water; a wild Pokémon on Route 315; the region map and the map preview. The tests lowered Pokémon's HP, so **the difficulty is untested**.
+
+All the grunts and Route 315's Trainers on land have been fought too.
+
+**Not played:** the two swimmers on Route 315, and surfing past the pipes.
