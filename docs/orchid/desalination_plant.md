@@ -430,7 +430,11 @@ The new pieces are in `art_game.py`: the second pass, with only the picked piece
 
 - Before installing, both scripts were run unchanged, and they gave the game's files back exactly. So nobody had edited those tiles by hand.
 - Only the four tilesets changed. Squares, collision, elevation and behaviours are the same, and so is the valve puzzle's data.
-- In the emulator: Route 315, the plant, the filter hall, the valve hall with all six wheels turned, the boiler hall as you walk in, and the crater. The boulders that fall at the end of the boiler hall were only checked as a drawing.
+- In the emulator: Route 315, the plant, the filter hall, the valve hall with all six wheels turned, the boiler hall as you walk in, and the crater. The end of the boiler hall was played from the battle to the crater, and the boulders fall where they should.
+
+**A sheet never changes once the owner has seen it.** A redrawn piece gets a sheet with a new number, so that a pick always points at the picture it was made from. `33` to `35` are the ones these picks came from.
+
+**Don't rerun the install scripts once the Changu restyle is in.** It changes palette 8 of `gTileset_ChanguCargo`, which these tilesets copy, and its session restyles the copies here.
 
 ### When it happens
 
