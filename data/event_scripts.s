@@ -367,6 +367,9 @@ gStdScripts_End::
 	.include "data/maps/FerrumShrine_Room1/scripts.inc"
 	.include "data/maps/FerrumShrine_Room2/scripts.inc"
 	.include "data/maps/FerrumShrine_Room3/scripts.inc"
+	.include "data/maps/RegolisShrine_Room1/scripts.inc"
+	.include "data/maps/RegolisShrine_Room2/scripts.inc"
+	.include "data/maps/RegolisShrine_Room3/scripts.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes

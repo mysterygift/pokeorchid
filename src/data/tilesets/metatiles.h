@@ -581,3 +581,9 @@ const u16 gMetatileAttributes_MtDrake[] = INCBIN_U16("data/tilesets/secondary/mt
 
 const u16 gMetatiles_FerrumShrine[] = INCBIN_U16("data/tilesets/secondary/ferrum_shrine/metatiles.bin");
 const u16 gMetatileAttributes_FerrumShrine[] = INCBIN_U16("data/tilesets/secondary/ferrum_shrine/metatile_attributes.bin");
+
+const u16 gMetatiles_TiksiDesert[] = INCBIN_U16("data/tilesets/secondary/tiksi_desert/metatiles.bin");
+const u16 gMetatileAttributes_TiksiDesert[] = INCBIN_U16("data/tilesets/secondary/tiksi_desert/metatile_attributes.bin");
+
+const u16 gMetatiles_RegolisShrine[] = INCBIN_U16("data/tilesets/secondary/regolis_shrine/metatiles.bin");
+const u16 gMetatileAttributes_RegolisShrine[] = INCBIN_U16("data/tilesets/secondary/regolis_shrine/metatile_attributes.bin");

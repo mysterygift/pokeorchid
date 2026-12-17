@@ -12159,7 +12159,7 @@
               {
                 "min_level": 63,
                 "max_level": 66,
-                "species": "SPECIES_SANDSLASH"
+                "species": "SPECIES_HIPPOWDON"
               },
               {
                 "min_level": 63,
@@ -12174,7 +12174,7 @@
               {
                 "min_level": 63,
                 "max_level": 66,
-                "species": "SPECIES_HIPPOWDON"
+                "species": "SPECIES_SANDSLASH"
               },
               {
                 "min_level": 63,
@@ -12199,12 +12199,12 @@
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_GOLURK"
+                "species": "SPECIES_RHYPERIOR"
               },
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_TORKOAL"
+                "species": "SPECIES_DRAPION"
               },
               {
                 "min_level": 64,
@@ -12228,7 +12228,7 @@
               {
                 "min_level": 63,
                 "max_level": 66,
-                "species": "SPECIES_SANDSLASH"
+                "species": "SPECIES_HIPPOWDON"
               },
               {
                 "min_level": 63,
@@ -12243,7 +12243,7 @@
               {
                 "min_level": 63,
                 "max_level": 66,
-                "species": "SPECIES_HIPPOWDON"
+                "species": "SPECIES_SANDSLASH"
               },
               {
                 "min_level": 63,
@@ -12268,12 +12268,12 @@
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_GOLURK"
+                "species": "SPECIES_RHYPERIOR"
               },
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_COFAGRIGUS"
+                "species": "SPECIES_DRAPION"
               },
               {
                 "min_level": 64,
@@ -13048,8 +13048,422 @@
           }
         },
         {
+          "map": "MAP_REGOLIS_SHRINE_ROOM1",
+          "base_label": "gRegolisShrine_Room1",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GIGALITH"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_STONJOURNER"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SUDOWOODO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_REGOLIS_SHRINE_ROOM2",
+          "base_label": "gRegolisShrine_Room2",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GIGALITH"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_STONJOURNER"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SUDOWOODO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_REGOLIS_SHRINE_ROOM3",
+          "base_label": "gRegolisShrine_Room3",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GIGALITH"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_STONJOURNER"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SUDOWOODO"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_REGOLIS_SHRINE",
           "base_label": "gRegolisShrine_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_COFAGRIGUS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_STONJOURNER"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_RUNERIGUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_REGOLIS_SHRINE_ROOM1",
+          "base_label": "gRegolisShrine_Room1_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_COFAGRIGUS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_STONJOURNER"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_RUNERIGUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_REGOLIS_SHRINE_ROOM2",
+          "base_label": "gRegolisShrine_Room2_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_COFAGRIGUS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_STONJOURNER"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_RUNERIGUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_REGOLIS_SHRINE_ROOM3",
+          "base_label": "gRegolisShrine_Room3_Night",
           "land_mons": {
             "encounter_rate": 10,
             "mons": [
