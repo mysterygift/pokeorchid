@@ -12,7 +12,7 @@ script Route403_EventScript_Sign {
 }
 
 script Route403_EventScript_Npc1 {
-    msgbox(format("The shrine up north sits in the middle of a desert. We don't go near it, Outsider."), MSGBOX_NPC)
+    msgbox(format("The wind never drops past here, Outsider. The shrine is at the far end of the sand. We don't go near it."), MSGBOX_NPC)
 }
 
 // The guardian stands in the doorway and steps aside for good once beaten.
@@ -20,7 +20,7 @@ script Route403_EventScript_Guardian {
     lock
     faceplayer
     if (defeated(TRAINER_GUARDIAN_REGOLIS)) {
-        msgbox(format("Touch nothing in there but the giant, Outsider. The shrine is as our ancestors found it."))
+        msgbox(format("No hand made the shrine, Outsider. The sand pours where it likes, unless something sits on the crack it drains into.\pTouch nothing in there but the boulders and the giant."))
         release
         end
     }
@@ -46,4 +46,89 @@ script Route403_EventScript_Guardian {
 
 text Route403_Text_GuardianDefeat {
     format("Like wind on stone… You've worn me down.")
+}
+
+script Route403_EventScript_Barnabas {
+    trainerbattle_single(TRAINER_BARNABAS, Route403_Text_BarnabasIntro, Route403_Text_BarnabasDefeat)
+    msgbox(Route403_Text_BarnabasPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route403_Text_BarnabasIntro {
+    format("Half a wall, Outsider! Half! The other half is under your feet. Off it!")
+}
+
+text Route403_Text_BarnabasDefeat {
+    format("I'm a ruin myself.")
+}
+
+text Route403_Text_BarnabasPost {
+    format("Nobody in Tiksi knows who built these. Nobody lived through it to say. I only draw them. Digging is how you get buried too.")
+}
+
+script Route403_EventScript_Petra {
+    trainerbattle_single(TRAINER_PETRA, Route403_Text_PetraIntro, Route403_Text_PetraDefeat)
+    msgbox(Route403_Text_PetraPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route403_Text_PetraIntro {
+    format("Keep your mouth shut out here, Outsider. No, really. Sand.")
+}
+
+text Route403_Text_PetraDefeat {
+    format("Pfah! Told you.")
+}
+
+text Route403_Text_PetraPost {
+    format("My team runs faster in a sandstorm. Put goggles on yours, or the wind will wear them down before I do.")
+}
+
+script Route403_EventScript_Dov {
+    trainerbattle_single(TRAINER_DOV, Route403_Text_DovIntro, Route403_Text_DovDefeat)
+    msgbox(Route403_Text_DovPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route403_Text_DovIntro {
+    format("People walk in here and don't walk out, Outsider. Show me I needn't follow you.")
+}
+
+text Route403_Text_DovDefeat {
+    format("You'll walk out.")
+}
+
+text Route403_Text_DovPost {
+    format("That tower's twice as deep as it's tall. I keep watch from it. The way north goes down again before it goes up.")
+}
+
+script Route403_EventScript_Torsten {
+    trainerbattle_single(TRAINER_TORSTEN, Route403_Text_TorstenIntro, Route403_Text_TorstenDefeat)
+    msgbox(Route403_Text_TorstenPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route403_Text_TorstenIntro {
+    format("I punch the cliff till one of us gives. Today you're the cliff, Outsider!")
+}
+
+text Route403_Text_TorstenDefeat {
+    format("The cliff won.")
+}
+
+text Route403_Text_TorstenPost {
+    format("Try the long ledge down the east side if you've the water for it. Somebody left a thing or two at the end.")
+}
+
+script Route403_EventScript_Isidor {
+    trainerbattle_single(TRAINER_ISIDOR, Route403_Text_IsidorIntro, Route403_Text_IsidorDefeat)
+    msgbox(Route403_Text_IsidorPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route403_Text_IsidorIntro {
+    format("Dragons sleep under this sand, Outsider. Mine are awake!")
+}
+
+text Route403_Text_IsidorDefeat {
+    format("Back to sleep, then.")
+}
+
+text Route403_Text_IsidorPost {
+    format("East is the way out, over Route 404. North is the shrine. Tomas won't let you by for asking nicely.")
 }

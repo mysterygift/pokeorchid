@@ -666,3 +666,6 @@ gSpecials::
 	def_special FerrumShrine_FillChasms
 	def_special FerrumShrine_KeepBridge
 	def_special FerrumShrine_GetBridge
+	def_special RegolisShrine_SetSand
+	def_special RegolisShrine_LetSandRunOut
+	def_special RegolisShrine_HasSandRunOut

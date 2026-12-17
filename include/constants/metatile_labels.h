@@ -1829,5 +1829,16 @@
 #define METATILE_FerrumShrine_Seam         0x3A4
 #define METATILE_FerrumShrine_BouldersStop 0x3A6 // floor, but no boulder rolls past it
 // end of gTileset_FerrumShrine
+// gTileset_RegolisShrine: written by dev_scripts/tiksi/regolis.py, which prints these numbers. Dunes come 3 x 2, once for each sandfall and
+// then for whether they bury the way while its crack is open or shut. A fall is its top and its foot.
+#define METATILE_RegolisShrine_Dunes      0x39E
+#define METATILE_RegolisShrine_Cracks     0x3C2
+#define METATILE_RegolisShrine_Falls      0x3C5
+#define METATILE_RegolisShrine_Settled    0x3CB // where a dune has sunk
+#define METATILE_RegolisShrine_HalfSunk   0x3D1
+#define METATILE_RegolisShrine_DryCrack   0x3D7
+#define METATILE_RegolisShrine_SoftSand   0x3D8 // no boulder rolls through it
+#define METATILE_RegolisShrine_Wall       0x3D9
+// end of gTileset_RegolisShrine
 
 #endif // GUARD_METATILE_LABELS_H

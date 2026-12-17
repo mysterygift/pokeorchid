@@ -403,7 +403,10 @@
     "GavaniPath_Room3",
     "FerrumShrine_Room1",
     "FerrumShrine_Room2",
-    "FerrumShrine_Room3"
+    "FerrumShrine_Room3",
+    "RegolisShrine_Room1",
+    "RegolisShrine_Room2",
+    "RegolisShrine_Room3"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",

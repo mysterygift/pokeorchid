@@ -573,13 +573,13 @@
 #define FLAG_HIDDEN_ITEM_FERRUM_SHRINE_ROOM1_NUGGET  (FLAG_HIDDEN_ITEMS_START + 0x0D) // FerrumShrine_Room1 (was FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_1)
 #define FLAG_HIDDEN_ITEM_FERRUM_SHRINE_ROOM2_PP_UP   (FLAG_HIDDEN_ITEMS_START + 0x0E) // FerrumShrine_Room2 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_HEART_SCALE)
 #define FLAG_HIDDEN_ITEM_FERRUM_SHRINE_ROOM3_RARE_CANDY (FLAG_HIDDEN_ITEMS_START + 0x0F) // FerrumShrine_Room3 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_ULTRA_BALL)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_STARDUST             (FLAG_HIDDEN_ITEMS_START + 0x10)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_PEARL                (FLAG_HIDDEN_ITEMS_START + 0x11)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_YELLOW_SHARD         (FLAG_HIDDEN_ITEMS_START + 0x12)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_IRON                 (FLAG_HIDDEN_ITEMS_START + 0x13)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_126_BIG_PEARL            (FLAG_HIDDEN_ITEMS_START + 0x14)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_127_STAR_PIECE           (FLAG_HIDDEN_ITEMS_START + 0x15)
-#define FLAG_HIDDEN_ITEM_UNDERWATER_127_HP_UP                (FLAG_HIDDEN_ITEMS_START + 0x16)
+#define FLAG_HIDDEN_ITEM_ROUTE403_RELIC_SILVER       (FLAG_HIDDEN_ITEMS_START + 0x10) // Route403 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_STARDUST)
+#define FLAG_HIDDEN_ITEM_ROUTE403_RELIC_GOLD         (FLAG_HIDDEN_ITEMS_START + 0x11) // Route403 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_PEARL)
+#define FLAG_HIDDEN_ITEM_ROUTE403_RELIC_COPPER       (FLAG_HIDDEN_ITEMS_START + 0x12) // Route403 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_YELLOW_SHARD)
+#define FLAG_HIDDEN_ITEM_ROUTE403_RARE_CANDY         (FLAG_HIDDEN_ITEMS_START + 0x13) // Route403 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_IRON)
+#define FLAG_HIDDEN_ITEM_REGOLIS_SHRINE_ROOM1_STAR_PIECE (FLAG_HIDDEN_ITEMS_START + 0x14) // RegolisShrine_Room1 (was FLAG_HIDDEN_ITEM_UNDERWATER_126_BIG_PEARL)
+#define FLAG_HIDDEN_ITEM_REGOLIS_SHRINE_ROOM2_RARE_CANDY (FLAG_HIDDEN_ITEMS_START + 0x15) // RegolisShrine_Room2 (was FLAG_HIDDEN_ITEM_UNDERWATER_127_STAR_PIECE)
+#define FLAG_HIDDEN_ITEM_REGOLIS_SHRINE_ROOM3_BIG_NUGGET (FLAG_HIDDEN_ITEMS_START + 0x16) // RegolisShrine_Room3 (was FLAG_HIDDEN_ITEM_UNDERWATER_127_HP_UP)
 #define FLAG_HIDDEN_ITEM_UNDERWATER_127_HEART_SCALE          (FLAG_HIDDEN_ITEMS_START + 0x17)
 #define FLAG_HIDDEN_ITEM_UNDERWATER_127_RED_SHARD            (FLAG_HIDDEN_ITEMS_START + 0x18)
 #define FLAG_HIDDEN_ITEM_UNDERWATER_128_PROTEIN              (FLAG_HIDDEN_ITEMS_START + 0x19)
@@ -1373,15 +1373,15 @@
 #define FLAG_ITEM_FERRUM_SHRINE_ROOM2_MAX_ELIXIR                    0x4A4 // FerrumShrine_Room2 item ball (was FLAG_UNUSED_0x4A4)
 #define FLAG_ITEM_FERRUM_SHRINE_ROOM3_IRON_PLATE                    0x4A5 // FerrumShrine_Room3 item ball (was FLAG_UNUSED_0x4A5)
 #define FLAG_ITEM_FERRUM_SHRINE_ROOM3_PP_MAX                        0x4A6 // FerrumShrine_Room3 item ball (was FLAG_UNUSED_0x4A6)
-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
-#define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
+#define FLAG_ITEM_ROUTE403_SAFETY_GOGGLES                           0x4A7 // Route403 item ball (was FLAG_UNUSED_0x4A7)
+#define FLAG_ITEM_ROUTE403_SOFT_SAND                                0x4A8 // Route403 item ball (was FLAG_UNUSED_0x4A8)
+#define FLAG_ITEM_ROUTE403_FULL_RESTORE                             0x4A9 // Route403 item ball (was FLAG_UNUSED_0x4A9)
+#define FLAG_ITEM_ROUTE403_MAX_ELIXIR                               0x4AA // Route403 item ball (was FLAG_UNUSED_0x4AA)
+#define FLAG_ITEM_REGOLIS_SHRINE_ROOM1_STONE_PLATE                  0x4AB // RegolisShrine_Room1 item ball (was FLAG_UNUSED_0x4AB)
+#define FLAG_ITEM_REGOLIS_SHRINE_ROOM2_EARTH_PLATE                  0x4AC // RegolisShrine_Room2 item ball (was FLAG_UNUSED_0x4AC)
+#define FLAG_ITEM_REGOLIS_SHRINE_ROOM2_MAX_ELIXIR                   0x4AD // RegolisShrine_Room2 item ball (was FLAG_UNUSED_0x4AD)
+#define FLAG_ITEM_REGOLIS_SHRINE_ROOM3_ROCKY_HELMET                 0x4AE // RegolisShrine_Room3 item ball (was FLAG_UNUSED_0x4AE)
+#define FLAG_ITEM_REGOLIS_SHRINE_ROOM3_PP_MAX                       0x4AF // RegolisShrine_Room3 item ball (was FLAG_UNUSED_0x4AF)
 #define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
 #define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
 #define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
