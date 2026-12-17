@@ -2,6 +2,7 @@
 #include "graphics.h"
 #include "main.h"
 #include "text.h"
+#include "map_preview_screen.h"
 #include "menu.h"
 #include "malloc.h"
 #include "gpu_regs.h"
@@ -356,7 +357,7 @@ static const u32 sRegionMapSevii67_Tilemap[] = INCGFX_U32("graphics/pokenav/regi
 // Orchid: Tiksi (export_region_map_tiksi.py). -num_tiles must match the exporter's "terrain tiles" /
 // "dex tiles" counts (the sheets are padded to 16 tiles per row).
 static const u16 ALIGNED(4) sPokedexAreaMapTiksi_Pal[] = INCGFX_U16("graphics/pokedex/region_map_tiksi.pal", ".gbapal");
-static const u32 sPokedexAreaMapTiksi_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_tiksi.png", ".8bpp.smol", "-num_tiles 217 -Wnum_tiles");
+static const u32 sPokedexAreaMapTiksi_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_tiksi.png", ".8bpp.smol", "-num_tiles 212 -Wnum_tiles");
 static const u32 sPokedexAreaMapTiksi_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_tiksi.bin", ".smolTM");
 static const u16 ALIGNED(4) sRegionMapTiksi_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_tiksi.pal", ".gbapal");
 static const u32 sRegionMapTiksi_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_tiksi.png", ".8bpp.smol", "-num_tiles 219 -Wnum_tiles");
@@ -2889,8 +2890,9 @@ static const struct OrchidRegionMapV2 *GetOrchidRegionMapV2(void)
 
 static bool32 OrchidMapPlaceVisited(mapsec_u16_t mapSecId)
 {
-    // TODO: Tosa places added by the region map tagger (Bura City, Faber Town, ...) have no visited flags yet, so they stay grey
     if (mapSecId == MAPSEC_HOLON_LAKE && FlagGet(FLAG_VISITED_HOLON_LAKE))   // Holon landmark with its own flag
+        return TRUE;
+    if (MapPreview_HasSeenMapSec(mapSecId))   // most landmarks: the preview screen remembers the first visit
         return TRUE;
     return GetMapsecType(mapSecId) == MAPSECTYPE_CITY_CANFLY || mapSecId == gMapHeader.regionMapSectionId;
 }

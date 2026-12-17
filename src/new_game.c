@@ -254,7 +254,7 @@ static void ResetDexNav(void)
     memset(gSaveBlock3Ptr->dexNavSearchLevels, 0, sizeof(gSaveBlock3Ptr->dexNavSearchLevels));
 #endif
     gSaveBlock3Ptr->dexNavChain = 0;
-    memset(gSaveBlock3Ptr->dexCatalogued, 0, sizeof(gSaveBlock3Ptr->dexCatalogued));
+    memset(gSaveBlock3Ptr->unusedDexCatalogued, 0, sizeof(gSaveBlock3Ptr->unusedDexCatalogued));
     gSaveBlock3Ptr->researchClaimed = 0;
     gSaveBlock3Ptr->researchNotified = 0;
 }

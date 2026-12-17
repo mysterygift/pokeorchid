@@ -30,7 +30,7 @@ struct ResearchTask
     u8 rp;
 };
 
-#define RESEARCH_MAX_STEPS 16
+#define RESEARCH_MAX_STEPS 32
 
 bool32 Research_IsUnlocked(void);
 u32 Research_Count(void);

@@ -766,10 +766,12 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_12",
-      "name": "ROUTE 12",
-      "height": 0,
-      "width": 0
+      "id": "MAPSEC_QUIET_COVE",
+      "name": "Quiet Cove",
+      "x": 10,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_13",
@@ -840,7 +842,7 @@
     {
       "id": "MAPSEC_OLD_TUNNELS",
       "name": "Old Tunnels",
-      "x": 8,
+      "x": 4,
       "y": 5,
       "width": 1,
       "height": 1

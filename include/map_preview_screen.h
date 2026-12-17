@@ -92,5 +92,6 @@ void RunMapPreviewScreenNonFade(u8 mapSecId);
 void RunMapPreviewScreenFadeIn(mapsec_u8_t mapsec);
 void Task_MapPreviewScreen_NonFade(u8 taskId);
 void MapPreview_SetFlag(u16 flagId);
+bool32 MapPreview_HasSeenMapSec(u32 mapsec);
 
 #endif //GUARD_MAP_PREVIEW_SCREEN_H

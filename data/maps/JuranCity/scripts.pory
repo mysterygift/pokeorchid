@@ -1,6 +1,7 @@
 mapscripts JuranCity_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_LILYCOVE_CITY)
+        call(JuranCity_EventScript_OpenPoketopiaLine)
         // Team Torrent's guards at the casino's side door, until there's nothing left for them to guard
         callnative(JuranCasino_GetState)
         if (var(VAR_0x8006) == FALSE) {
@@ -19,6 +20,14 @@ mapscripts JuranCity_MapScripts {
     MAP_SCRIPT_ON_LOAD {
         callnative(JuranCasino_SetCityDoors)
     }
+}
+
+// The line from Juran City is the only way to Pokétopia Gate and Corral City, so both stations open on reaching Juran, even
+// if they've never been visited. The platform calls this too, for a save that got here before the line opened
+script JuranCity_EventScript_OpenPoketopiaLine {
+    settrainstation(TRAIN_STATION_POKETOPIA_GATE, TRAIN_ACCESS_OPEN)
+    settrainstation(TRAIN_STATION_CORRAL_CITY, TRAIN_ACCESS_OPEN)
+    return
 }
 
 script JuranCity_EventScript_TownSign {
