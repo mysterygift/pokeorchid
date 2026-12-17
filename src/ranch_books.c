@@ -513,6 +513,11 @@ static void DrawBooksTray(void)
 {
     u8 *end;
 
+    if (sBooks->mode == MODE_MOVE && sBooks->amount == 0)
+    {
+        DrawTray(COMPOUND_STRING("The account"), COMPOUND_STRING("Left and right for ¥1,000, and up and\ndown for ¥10,000."), NULL, COMPOUND_STRING("Back"));
+        return;
+    }
     if (sBooks->mode == MODE_MOVE)
     {
         DrawTray(COMPOUND_STRING("The account"), sBooks->amount < 0 ? COMPOUND_STRING("Back into your purse. Mind you leave\nenough for the wages.")

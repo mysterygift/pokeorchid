@@ -508,7 +508,7 @@ script(local) PinestampRanch_EventScript_Hands {
         copyvar(VAR_0x8009, VAR_0x8004)
         callnative(Ranch_GetPersonHere)
         if (var(VAR_RESULT) == RANCH_SCREEN_HIRE) {
-            message(format("Hire {STR_VAR_1}? It's ¥{STR_VAR_2} now and every market day, out of the account."))
+            message("Hire {STR_VAR_1}? It's ¥{STR_VAR_2} now and every\nmarket day, out of the account.") // not format(), which takes the name and the number to be wide
             waitmessage
             call(PinestampRanch_EventScript_AskSend)
             if (var(VAR_RESULT) == 0) {
