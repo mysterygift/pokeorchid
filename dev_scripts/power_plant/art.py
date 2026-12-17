@@ -172,7 +172,7 @@ def pipe_v1(kind, cols=PIPE):
     return a
 
 
-def pipe_v2(kind, cols=PIPE, foot=False, valve=False, collar=False):
+def pipe_v2(kind, cols=PIPE, foot=False, valve=False, collar=False, third=False):
     """h, v, and elbows named by the two sides they join (es, ws, en, wn). The pipe lies on saddles 3 px off the ground"""
     a = Art(16, 16)
     dk = DEEP[cols[3]] if cols is PIPE else (131, 40, 60)
@@ -222,6 +222,7 @@ def pipe_v2(kind, cols=PIPE, foot=False, valve=False, collar=False):
             for x in (3, 12): a.put(x, 8, SLATE); a.put(x, 9, NAVY)
     if valve:
         a.rows(3, 0, "..rrrrr.. .rppppcr. rp.www.cr rp.wgw.cr rc.ggg.br .rccccbr. ..rrrrr..".replace(" ", " "), {"r": RED, "p": PEACH, "c": CORAL, "b": BRICK, "w": PALE, "g": GREY})
+    if third: ink_out(a, {"h": "ew", "v": "ns"}.get(kind, kind))
     return a
 
 
@@ -321,7 +322,7 @@ def beam_v2(kind, post=False, end=None):
 
 
 # ------------------------------------------------------------------ the power gate: two posts with lamps, a sliding mesh. across = opening runs left to right (2 cells) or away from you (2 cells)
-def gate_v2(across=True, is_open=False):
+def gate_v2(across=True, is_open=False, third=False):
     lamp = ((168, 240, 120), (64, 168, 72)) if is_open else (BRICK, RED)
     lamp = (SKY, SKY_D) if is_open else (BRICK, RED)
     if across:
@@ -350,6 +351,7 @@ def gate_v2(across=True, is_open=False):
                 if y % 12 == 3:
                     for z in range(9): st.dot(7, y, z, SLATE); st.dot(8, y, z, STEEL)
     outline(a)
+    if third: ink_out(a)
     return a
 
 
@@ -366,7 +368,7 @@ def panel_v2(state=0, third=False):
     for x in (5, 6): st.dot(x, 29, 5, YEL if state else SLATE)
     for x in (9, 10): st.dot(x, 29, 5, SLATE if state else BRICK)
     outline(a)
-    if third: ink_out(a, skip=lamp(a))                                    # the Station and the Hall have it; the yard and B1F are still to come
+    if third: ink_out(a, skip=lamp(a))                                    # the Station, the Hall and the yard have it; B1F is still to come
     a.shadow = {(x + 3, y + 2) for x, y in depth.chamfer(2, 13, 21, 28, 2)}
     return a
 
