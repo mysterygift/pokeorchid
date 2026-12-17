@@ -1,6 +1,6 @@
 # The Desalination Plant
 
-**Built 17 December 2026**, all but the joining to the Power Plant half (phase 8); see "Build status" at the end. It covers the second half of Team Torrent's double attack after the fifth Badge: the road east of Inka City, the plant, the water puzzle, the battle beside Haru against Matt and Courtney, and the explosion.
+**Built 17 December 2026**, and joined to the Power Plant half; see "Build status" at the end. It covers the second half of Team Torrent's double attack after the fifth Badge: the road east of Inka City, the plant, the water puzzle, the battle beside Haru against Matt and Courtney, and the explosion.
 The first half (Senoko City, the Power Plant and Shelly) has a plan of its own. This half starts when that one sets `FLAG_POWER_PLANT_SAVED` and every town but Inka City has its lights back. **Everything inside Inka City belongs to this half.**
 
 Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. They are painted from the real tilesets by the scripts beside them and change nothing in the game.
@@ -347,7 +347,7 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 5. **The valve hall.** Built: the puzzle in C, checked against the solver.
 6. **The battle.** Built.
 7. **The end.** Built.
-8. **Joining the halves.** Waits for the Power Plant's own scripts: the bang, Mo's call, the train, and a play-through from Badge 5.
+8. **Joining the halves.** Done 17 December 2026: see "Phase 8 as built" in `power_plant.md`.
 
 To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, then go to Inka City. "Desal. Plant gone" sets the story to its end, or back to the start.
 
@@ -426,9 +426,9 @@ Both of the first ones were answered on 17 December. Two new ones are under "The
 
 ## Build status (2026-12-17)
 
-Phases 1 to 7 are on `dev`.
+All eight phases are on `dev`.
 
-**What the Power Plant half still has to set**
+**What the Power Plant half sets**
 - `VAR_POWER_PLANT_STORY` at 2 or more from the bang: Inka City goes dark.
 - `FLAG_POWER_PLANT_SAVED` once Shelly is beaten: the way east of Inka City opens.
 - `settrainstation` for Inka City, in the same scene.

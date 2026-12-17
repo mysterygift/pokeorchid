@@ -12,7 +12,9 @@ script SenokoCity_OnTransition {
     setflag(FLAG_VISITED_MAUVILLE_CITY)
     setflag(FLAG_TEMP_11)
     setvar(VAR_TEMP_1, 0)
-    if (flag(FLAG_BADGE05_GET) && var(VAR_POWER_PLANT_STORY) == POWER_PLANT_CALM) {
+    if (flag(FLAG_POWER_PLANT_SAVED)) {
+        setvar(VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED)
+    } elif (flag(FLAG_BADGE05_GET) && var(VAR_POWER_PLANT_STORY) == POWER_PLANT_CALM) {
         setvar(VAR_POWER_PLANT_STORY, POWER_PLANT_MO_BEATEN)
     }
     if (var(VAR_POWER_PLANT_STORY) == POWER_PLANT_MO_BEATEN) {

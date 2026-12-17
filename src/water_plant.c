@@ -2,6 +2,7 @@
 #include "event_data.h"
 #include "overworld.h"
 #include "water_plant.h"
+#include "constants/power_plant.h"
 #include "constants/desalination_plant.h"
 #include "constants/flags.h"
 #include "constants/map_types.h"
@@ -112,6 +113,7 @@ void WaterPlant_DebugSetStage(u32 stage)
         if (destroyed)
         {
             FlagSet(FLAG_POWER_PLANT_SAVED);
+            VarSet(VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED);
             FlagSet(FLAG_DESALINATION_PLANT_DESTROYED);
         }
         else
