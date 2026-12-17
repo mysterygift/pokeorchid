@@ -467,6 +467,7 @@ enum
     OBJ_EVENT_GFX_PRIVATE_JET,    // Orchid: Tycoon Lee's, 128 x 64. Facing down it's parked, up rolling and right flying (dev_scripts/juran_casino/jet.py)
     OBJ_EVENT_GFX_FARMER_M,       // Orchid: Farmer trainer class, one palette between them (dev_scripts/trainer_classes/farmers)
     OBJ_EVENT_GFX_FARMER_F,
+    OBJ_EVENT_GFX_CUTTABLE_TREE_TIKSI, // Orchid: the Cut tree dried out, for Tiksi
     NUM_OBJ_EVENT_GFX,
 };
 

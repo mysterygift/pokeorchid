@@ -8,7 +8,7 @@ mapscripts Route401_MapScripts {
 }
 
 script Route401_EventScript_Sign {
-    msgbox(format("Route 401"), MSGBOX_SIGN)
+    msgbox(format("Route 401\nEast: Furong Village"), MSGBOX_SIGN)
 }
 
 script Route401_EventScript_Npc1 {
@@ -52,4 +52,119 @@ script Route401_EventScript_Guardian {
 
 text Route401_Text_GuardianDefeat {
     format("The storm breaks on you, and you're still standing…")
+}
+
+script Route401_EventScript_SignFork {
+    msgbox(format("Route 401\nNorth: Route 407 and Ube City\pWest: Gavani Path"), MSGBOX_SIGN)
+}
+
+script Route401_EventScript_SignNorth {
+    msgbox(format("Route 401\nNorth: Route 402 and Mt. Drake\pWest: Gavani Path"), MSGBOX_SIGN)
+}
+
+// Team Torrent's crates, landed on the beach by boat. The Silph Co. office in Ube City knows more.
+script Route401_EventScript_Crates {
+    msgbox(format("A wooden crate, with rope marks and dried salt up the sides. It came in by boat.\pThe stamp on the lid has been scratched out. There's straw inside, and a few stray feathers."), MSGBOX_SIGN)
+}
+
+script Route401_EventScript_Dmitri {
+    trainerbattle_single(TRAINER_DMITRI, Route401_Text_DmitriIntro, Route401_Text_DmitriDefeat)
+    msgbox(Route401_Text_DmitriPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route401_Text_DmitriIntro {
+    format("You walk loud for somebody alone, Outsider. Let's see if you hit as hard.")
+}
+
+text Route401_Text_DmitriDefeat {
+    format("Harder.")
+}
+
+text Route401_Text_DmitriPost {
+    format("The road forks past here. North for the city, west for the thunder cave. West is longer.")
+}
+
+script Route401_EventScript_Perrin {
+    trainerbattle_single(TRAINER_PERRIN, Route401_Text_PerrinIntro, Route401_Text_PerrinDefeat)
+    msgbox(Route401_Text_PerrinPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route401_Text_PerrinIntro {
+    format("Boats come in after dark and leave before light. They don't fish. Are you with them, Outsider?")
+}
+
+text Route401_Text_PerrinDefeat {
+    format("No. They'd have sent somebody worse.")
+}
+
+text Route401_Text_PerrinPost {
+    format("Those crates turned up in the night. I don't touch them, and I sleep with the door shut.")
+}
+
+script Route401_EventScript_Timo {
+    trainerbattle_single(TRAINER_TIMO, Route401_Text_TimoIntro, Route401_Text_TimoDefeat)
+    msgbox(Route401_Text_TimoPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route401_Text_TimoIntro {
+    format("This is my beach! You can stay if you beat me, Outsider.")
+}
+
+text Route401_Text_TimoDefeat {
+    format("All right. You can stay.")
+}
+
+text Route401_Text_TimoPost {
+    format("My sister says the water's too cold to swim in. She's wrong. You just have to shout first.")
+}
+
+script Route401_EventScript_Ansel {
+    trainerbattle_single(TRAINER_ANSEL, Route401_Text_AnselIntro, Route401_Text_AnselDefeat)
+    msgbox(Route401_Text_AnselPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route401_Text_AnselIntro {
+    format("Up the cliff, down the cliff, up the cliff. That's the road, Outsider. Stop and catch your breath.")
+}
+
+text Route401_Text_AnselDefeat {
+    format("I meant sitting down.")
+}
+
+text Route401_Text_AnselPost {
+    format("They say the road used to run flat along the shore. Then the sea took the shore.")
+}
+
+script Route401_EventScript_Marit {
+    trainerbattle_single(TRAINER_MARIT, Route401_Text_MaritIntro, Route401_Text_MaritDefeat)
+    msgbox(Route401_Text_MaritPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route401_Text_MaritIntro {
+    format("The bridge is the last easy thing on this road, Outsider. I'm the first hard one.")
+}
+
+text Route401_Text_MaritDefeat {
+    format("I'll tell the mountain you're coming.")
+}
+
+text Route401_Text_MaritPost {
+    format("North of here the sun gets worse and the ground gets steeper. Fill your bottle in the river first.")
+}
+
+script Route401_EventScript_Aldous {
+    trainerbattle_single(TRAINER_ALDOUS, Route401_Text_AldousIntro, Route401_Text_AldousDefeat)
+    msgbox(Route401_Text_AldousPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route401_Text_AldousIntro {
+    format("My grandmother walked here to listen to the thunder, Outsider. Show me you can stand in front of a storm.")
+}
+
+text Route401_Text_AldousDefeat {
+    format("You can.")
+}
+
+text Route401_Text_AldousPost {
+    format("Ines stands at the cave door, as Ines's mother did. Be polite. It won't help, but be polite.")
 }
