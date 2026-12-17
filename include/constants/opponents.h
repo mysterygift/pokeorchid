@@ -248,28 +248,28 @@
 #define TRAINER_LEONID                      224
 #define TRAINER_EVANDER                     225
 #define TRAINER_JEFFREY_1                   226
-#define TRAINER_DEREK                       227  // FREE
+#define TRAINER_LENKA                       227
 #define TRAINER_JEFFREY_2                   228
 #define TRAINER_JEFFREY_3                   229
 #define TRAINER_JEFFREY_4                   230
 #define TRAINER_JEFFREY_5                   231
-#define TRAINER_EDWARD                      232  // FREE
+#define TRAINER_ODRAN                       232
 #define TRAINER_PRESTON                     233
 #define TRAINER_VIRGIL                      234
 #define TRAINER_BLAKE                       235
-#define TRAINER_WILLIAM                     236  // FREE
-#define TRAINER_JOSHUA                      237  // FREE
+#define TRAINER_SORIN                       236
+#define TRAINER_VESNA                       237
 #define TRAINER_CAMERON_1                   238
 #define TRAINER_CAMERON_2                   239
 #define TRAINER_CAMERON_3                   240
 #define TRAINER_CAMERON_4                   241
 #define TRAINER_CAMERON_5                   242
-#define TRAINER_JACLYN                      243  // FREE
+#define TRAINER_GORRAN                      243
 #define TRAINER_HANNAH                      244
 #define TRAINER_SAMANTHA                    245
 #define TRAINER_MAURA                       246
-#define TRAINER_KAYLA                       247  // FREE
-#define TRAINER_ALEXIS                      248  // FREE
+#define TRAINER_YORICK                      247
+#define TRAINER_ANTON                       248
 #define TRAINER_JACKI_1                     249
 #define TRAINER_JACKI_2                     250
 #define TRAINER_JACKI_3                     251
@@ -307,7 +307,7 @@
 #define TRAINER_KAREN_3                     283
 #define TRAINER_KAREN_4                     284
 #define TRAINER_KAREN_5                     285
-#define TRAINER_KATE_AND_JOY                286  // FREE
+#define TRAINER_MORWEN                      286
 #define TRAINER_ANNA_AND_MEG_1              287
 #define TRAINER_ANNA_AND_MEG_2              288
 #define TRAINER_ANNA_AND_MEG_3              289
@@ -355,15 +355,15 @@
 #define TRAINER_CALVIN_5                    331
 #define TRAINER_WEE_KIAT                    332  // Changu Gym (was TRAINER_EDDIE)
 #define TRAINER_BOON_HUAT                   333  // Changu Gym (was TRAINER_ALLEN)
-#define TRAINER_TIMMY                       334  // FREE
+#define TRAINER_TORRENT_DRAKE_1             334
 #define TRAINER_HARU_CHAMPION               335
-#define TRAINER_ANDREW                      336  // FREE
-#define TRAINER_IVAN                        337  // FREE
-#define TRAINER_CLAUDE                      338  // FREE
+#define TRAINER_TORRENT_DRAKE_2             336
+#define TRAINER_ILSE                        337
+#define TRAINER_HALVARD                     338
 #define TRAINER_ELLIOT_1                    339
 #define TRAINER_PERRIN                      340  // Route 401 (was TRAINER_NED)
 #define TRAINER_DMITRI                      341  // Route 401 (was TRAINER_DALE)
-#define TRAINER_NOLAN                       342  // FREE
+#define TRAINER_GRIGOR                      342
 #define TRAINER_TIMO                        343  // Route 401 (was TRAINER_BARNY)
 #define TRAINER_ANSEL                       344  // Route 401 (was TRAINER_WADE)
 #define TRAINER_MARIT                       345  // Route 401 (was TRAINER_CARTER)
@@ -372,8 +372,8 @@
 #define TRAINER_ELLIOT_4                    348
 #define TRAINER_ELLIOT_5                    349
 #define TRAINER_ALDOUS                      350  // Route 401 (was TRAINER_RONALD)
-#define TRAINER_JACOB                       351  // FREE
-#define TRAINER_ANTHONY                     352  // FREE
+#define TRAINER_TORVALD                     351
+#define TRAINER_AMBRUS                      352
 #define TRAINER_BENJAMIN_1                  353
 #define TRAINER_BENJAMIN_2                  354
 #define TRAINER_BENJAMIN_3                  355
@@ -395,11 +395,11 @@
 #define TRAINER_MARIA_3                     371
 #define TRAINER_MARIA_4                     372
 #define TRAINER_MARIA_5                     373
-#define TRAINER_CAMDEN                      374  // FREE
+#define TRAINER_ODA                         374
 #define TRAINER_INGRID                      375  // Silph Co., Ube City (was TRAINER_DEMETRIUS)
 #define TRAINER_ISAIAH_1                    376
 #define TRAINER_PABLO_1                     377
-#define TRAINER_CHASE                       378  // FREE
+#define TRAINER_VARG                        378
 #define TRAINER_ISAIAH_2                    379
 #define TRAINER_ISAIAH_3                    380
 #define TRAINER_ISAIAH_4                    381

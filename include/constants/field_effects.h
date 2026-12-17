@@ -79,6 +79,7 @@
 #define FLDEFF_DEFOG                     74
 #define FLDEFF_USE_ROCK_CLIMB            75
 #define FLDEFF_ROCK_CLIMB_DUST           76
+#define ROCK_CLIMB_LENT_SNEASLER         6 // Orchid: instead of a party slot, the Sneasler lent to the player in Tiksi
 #define FLDEFF_ORAS_DOWSE                77
 #define FLDEFF_SMILEY_FACE_ICON          78
 #define FLDEFF_HALL_OF_FAME_RECORD_FRLG  79

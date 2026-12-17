@@ -612,6 +612,9 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
     }
     if (IsFieldMoveUnlocked(FIELD_MOVE_ROCK_CLIMB) && MetatileBehavior_IsRockClimbable(metatileBehavior) == TRUE && !IsRockClimbActive())
         return EventScript_UseRockClimb;
+    // Orchid: handholds in Tiksi. A Guardian lends the player a Sneasler to climb them with
+    if (MetatileBehavior_IsRockClimbable(metatileBehavior) == TRUE && (direction == DIR_NORTH || direction == DIR_SOUTH) && !IsRockClimbActive())
+        return Tiksi_EventScript_Handholds;
 
     elevation = position->elevation;
     if (elevation == MapGridGetElevationAt(position->x, position->y))

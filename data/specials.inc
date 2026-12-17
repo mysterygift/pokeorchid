@@ -662,3 +662,7 @@ gSpecials::
 	def_special Script_GetDayOfWeek
 	def_special GavaniPath_SetCrystals
 	def_special GavaniPath_TouchCrystal
+	def_special FerrumShrine_PushBoulder
+	def_special FerrumShrine_FillChasms
+	def_special FerrumShrine_KeepBridge
+	def_special FerrumShrine_GetBridge

@@ -7222,7 +7222,7 @@
       "width": 44,
       "height": 34,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_MtDrake",
       "border_filepath": "data/layouts/MtDrake_1F/border.bin",
       "blockdata_filepath": "data/layouts/MtDrake_1F/map.bin",
       "layout_version": "emerald"
@@ -8119,6 +8119,39 @@
       "secondary_tileset": "gTileset_GavaniPath",
       "border_filepath": "data/layouts/GavaniPath_Room3/border.bin",
       "blockdata_filepath": "data/layouts/GavaniPath_Room3/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FERRUM_SHRINE_ROOM1",
+      "name": "FerrumShrine_Room1_Layout",
+      "width": 25,
+      "height": 34,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FerrumShrine",
+      "border_filepath": "data/layouts/FerrumShrine_Room1/border.bin",
+      "blockdata_filepath": "data/layouts/FerrumShrine_Room1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FERRUM_SHRINE_ROOM2",
+      "name": "FerrumShrine_Room2_Layout",
+      "width": 29,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FerrumShrine",
+      "border_filepath": "data/layouts/FerrumShrine_Room2/border.bin",
+      "blockdata_filepath": "data/layouts/FerrumShrine_Room2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FERRUM_SHRINE_ROOM3",
+      "name": "FerrumShrine_Room3_Layout",
+      "width": 29,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FerrumShrine",
+      "border_filepath": "data/layouts/FerrumShrine_Room3/border.bin",
+      "blockdata_filepath": "data/layouts/FerrumShrine_Room3/map.bin",
       "layout_version": "emerald"
     }
   ]
