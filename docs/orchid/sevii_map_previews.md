@@ -23,6 +23,6 @@ The mockups are in `dev_scripts/sevii/mockups/`. "Cave" shows every time you go 
 
 **Keep out of the pictures:** Lugia, Ho-Oh, Kyogre, Groudon and Maxie. They're surprises.
 
-**Already there from FireRed and LeafGreen:** Mt. Ember, Berry Forest, Icefall Cave, Lost Cave, Pattern Bush, the Dotted Hole, the Tanoby chambers and the Rocket Warehouse. The warehouse's picture needs replacing once Faba has the building.
+**Already there from FireRed and LeafGreen:** Mt. Ember, Berry Forest, Icefall Cave, Lost Cave, Pattern Bush, the Dotted Hole, the Tanoby chambers and the Rocket Warehouse. **The Rocket Warehouse's picture needs replacing (owner, 17 December 2026):** it's now a den for local thugs, full of punks and covered in graffiti. Show the old warehouse at night with tags over every wall and crate, litter on the floor and a light on inside.
 
 **The shrines are small.** Each is two squares wide. They're the waterfall spirit house and the volcano shrine in new colours, so the preview should look like those and not like a temple.

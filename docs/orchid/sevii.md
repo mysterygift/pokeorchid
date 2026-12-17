@@ -17,7 +17,7 @@ The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside the
 | `ember_vents.png` | Ember Vents, the Tin Shrine and the way in from Mt. Ember |
 | `two_caves.png` | Soval Trench and Magma Pass |
 | `permit_badges.png` | The first drawing of Sevii's Badges on the Trainer's Permit. Option A was picked, and the finished one is in `dev_scripts/gym_badges/` |
-| `terminals_in_game.png` | The ferry terminals, photographed in the game |
+| `terminals_in_game.png` | The ferry piers and the two wooden bridges, photographed in the game |
 
 The pictures shown when the player enters a place are listed in `sevii_map_previews.md`.
 
@@ -62,7 +62,8 @@ Decided on 17 December 2026:
 | **Steam** | Mt. Ember is full of it, with Fiery Path's tiles. Magma Pass is the same, with Mt. Chimney's lava |
 | **Sea routes** | Redrawn, with places to dive |
 | **Tiles** | Only ones that exist for Magma Pass. The shrines are small, and recoloured from shrines the game has |
-| **The ferry** | The original red-roofed terminals, and the old sailor from Wavebreak Town at every one |
+| **The ferry** | Navel Rock's piers from Emerald, with its orange roof and yellow planks, and the old sailor from Wavebreak Town at every one |
+| **The Rocket Warehouse** | On Five Island Meadow. "Just full of punks", covered in graffiti from end to end, and a den for local thugs |
 
 And the rules for building it:
 
@@ -76,7 +77,7 @@ And the rules for building it:
 - **98 maps,** all joined up and walkable: seven islands, their caves and the sea routes. 33 Trainers (Lv. 58 to 68) and wild Pokémon (Lv. 55 to 68).
 - **The ferry goes to all seven islands from the start.** The islands can't be kept shut without taking that away, so this plan doesn't try.
 - **Two sealed places that nothing opens:** the Dotted Hole and the seven chambers of Tanoby Ruins.
-- **Two placeholders to replace:** the lab in Five Island's old warehouse, which has people in Aqua clothes, and Lorelei, who's drawn as Glacia.
+- **Two placeholders to replace:** the lab in Five Island's old warehouse, which has people in Aqua clothes and becomes a den of punks, and Lorelei, who's drawn as Glacia.
 - **Missing from FireRed and LeafGreen:** Navel Rock, Green Path, Pattern Bush, Lost Cave, Resort Gorgeous, Trainer Tower and a few more. Their layouts can be taken back out of git.
 - **No legendary Pokémon.** Lugia, Ho-Oh, Groudon, Kyogre and Moltres can't be met anywhere in the game yet.
 
@@ -143,7 +144,7 @@ It's set about ten years after FireRed and LeafGreen.
 
 **What nobody knows.** Celio linked the eight Gyms with the Net Center's old machine, which runs on the **Ruby** and the **Sapphire**. The Ruby came from Mt. Ember and the Sapphire from the Dotted Hole. The counters Lee supplied are Faba's. Holon's Power Spots taught Faba that a strong battle leaves energy behind. The counters collect it, and with the two gems it can reach Groudon and Kyogre.
 
-**What Lee thinks he bought** is free heat for every spa on the islands. He rents Faba the old warehouse on Five Island and asks no questions. He's greedy, but he'd never have agreed to the rest.
+**What Lee thinks he bought** is free heat for every spa on the islands. He lends Faba the cellars under Resort Gorgeous and asks no questions. He's greedy, but he'd never have agreed to the rest.
 
 **The twist is that the player has been doing Faba's work.** Every Badge fills the machine a little more.
 
@@ -151,7 +152,7 @@ It's set about ten years after FireRed and LeafGreen.
 |---|---|---|
 | 1. Sign up | One Island | Celio recognises Tosa's Champion and is delighted. The player signs the League's book. Most of the other Gyms are locked, because their Leaders have gone out |
 | 2. Small things | One to Three | Ember Spa runs too hot, then cold. People on Two Island have the same dream. The Grand Table sign is everywhere |
-| 3. Not so small | Four and Five | Icefall Cave is melting, and Lee's people are cutting what's left of the ice. Boxes in the old warehouse have a Holon label |
+| 3. Not so small | Four and Five | Icefall Cave is melting, and Lee's people are cutting what's left of the ice. One crate in the punks' warehouse has a Holon label, and they were paid to lose the rest at Resort Gorgeous |
 | 4. The man upstairs | Resort Gorgeous | The player finds Lee in the best suite. He's charming about it. He offers a free room, and nothing can be proved |
 | 5. Who sold them | Six and Seven | Lucy has watched lights go into the Dotted Hole. Crag hears a hum in the rock. Celio opens a counter and finds parts he can't explain |
 | 6. The eighth Badge | Nine Island | The player beats Lance. The ground shakes, the lights go out, and the Ruby and Sapphire are gone from the Net Center |
@@ -163,7 +164,7 @@ It's set about ten years after FireRed and LeafGreen.
 
 **Lee in person waits for the casino.** The password `SEAGALLOP` can be typed by any Champion, so a player could arrive while Lee is still in Juran City. Until `TRAINER_JURAN_CASINO_LEE` is beaten and he's been put on the plane, his manager is in the suite and Lee is "expected any day". Chapter 7 needs him gone from Tosa as well.
 
-**Faba has nobody left but Lee.** Pak paid for the tower in Holon and has stopped. Faba has a handful of people, a rented warehouse and old equipment. This is Faba's last appearance, and Lee's.
+**Faba has nobody left but Lee.** Pak paid for the tower in Holon and has stopped. Faba has a handful of people, a borrowed cellar and old equipment. This is Faba's last appearance, and Lee's.
 
 **Nobody catches Groudon or Kyogre in the story.** Waking them by force is what Faba wants. They wake by themselves later, and calmly.
 
@@ -219,10 +220,17 @@ Each island has a short quest, and each gives the main story one thing.
 ### 5. Morty, Five Island (Ghost, Wisp Badge)
 
 - **Now:** Ecruteak's old Leader. He spent his life waiting for Ho-Oh, heard that one had nested at Navel Rock, and got here years too late. He stayed for the Memorial Pillar, where people come to remember their Pokémon.
-- **Quest:** the spirits have left the pillar, and Morty followed them into Lost Cave, off Resort Gorgeous. The player brings him back out. Together they follow the spirits to the old warehouse, where a counter bigger than any Gym's is running.
-- **For the story:** the warehouse, and the Holon label. The crew is gone by morning.
+- **Quest:** the spirits have left the pillar, and Morty followed them into Lost Cave, off Resort Gorgeous. The player brings him back out. Together they follow the spirits to the cellars under Resort Gorgeous, where a counter bigger than any Gym's is running.
+- **For the story:** the cellar, and the Holon label that matches the punks' crate. The crew is gone by morning.
 - **Gym: the Vault.** Down a staircase in the Gym, and dark. Wisps follow you while your back is turned and stop when you look at them. You lead each one to a lantern by walking away from it.
 - **Team:** Sableye, Drifblim, Mismagius, Dusknoir, **Gengar**.
+
+**The Rocket Warehouse (owner).** Team Rocket left it empty years ago, and now it's "just full of punks". It's "grafiti'd to hell and back" and "a den for local thugs". They aren't part of anybody's plan.
+
+- **Who's there:** Punks, with a few Bikers and Roughnecks from the island. The Punk class and its walking sprite are already in the game. About six battles, optional, as hard as the routes around it. The Aqua clothes and the scientist go.
+- **The look:** the same layout, with tags over the walls, the crates and the old Rocket sign, and a sofa, a stereo, litter and a bike or two on the floor. The abandoned house already has graffiti that can be reused.
+- **How they talk (suggestion):** like bored local kids with nowhere else to go. Loud, rude and not really dangerous. One is proud of their tag and wants an opinion on it.
+- **A thread for the story (suggestion):** a man from the resort paid them to carry crates over to Resort Gorgeous and forget about it. They kept one because it was heavy. It has a Holon label.
 
 ### 6. Lucy, Six Island (Bug, Chitin Badge)
 
@@ -372,11 +380,11 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 
 | | Phase | Size | What it adds | Done when |
 |---|---|---|---|---|
-| **S0** | The ferry (built) | S | The red-roofed terminals on all seven islands, and the old sailor's own words | Done: every door, every harbour room and the whole ferry loop work in the game |
+| **S0** | The ferry (built) | S | Navel Rock's piers and planks on all seven islands, and the old sailor's own words | Done: every door, every harbour room and the whole ferry loop work in the game |
 | **S1** | The groundwork | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, the map group, reserved Trainer slots and flags, a debug menu page, the League's book and Celio at the Net Center | A Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
 | **S2** | One and Two Island | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Both Gyms can be finished, and neither can trap you |
 | **S3** | Three and Four Island | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei goes | The same |
-| **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, and the warehouse redone as Faba's | The same, and Lee is only there once Tosa has thrown him out |
+| **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
 | **S5** | Six Island | L | Green Path, Outcast Island and Pattern Bush return, with Lucy | The same, and you can walk there from the Water Path |
 | **S6** | Seven Island | M | Crag, the Boulder Floors and the seven chambers of Tanoby Ruins | The same, and leaving puts every boulder back |
 | **S7** | The sea routes | M | The four routes redrawn, the places to dive, and Soval Trench with its cave shut | Every route can be crossed both ways, and every dive comes back up |
