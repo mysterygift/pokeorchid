@@ -8847,6 +8847,39 @@
       "border_filepath": "data/layouts/SixIsland_Gym_Stage/border.bin",
       "blockdata_filepath": "data/layouts/SixIsland_Gym_Stage/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_SITE",
+      "name": "DesalinationPlant_Site_Layout",
+      "width": 46,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationSite",
+      "border_filepath": "data/layouts/DesalinationPlant_Site/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_Site/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_REBUILT",
+      "name": "DesalinationPlant_Rebuilt_Layout",
+      "width": 46,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationRebuilt",
+      "border_filepath": "data/layouts/DesalinationPlant_Rebuilt/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_Rebuilt/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_MEMBRANE_HALL",
+      "name": "DesalinationPlant_MembraneHall_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationMembranes",
+      "border_filepath": "data/layouts/DesalinationPlant_MembraneHall/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_MembraneHall/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

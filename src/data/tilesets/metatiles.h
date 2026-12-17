@@ -623,6 +623,15 @@ const u16 gMetatileAttributes_DesalinationPlant[] = INCBIN_U16("data/tilesets/se
 const u16 gMetatiles_DesalinationRuin[] = INCBIN_U16("data/tilesets/secondary/desalination_ruin/metatiles.bin");
 const u16 gMetatileAttributes_DesalinationRuin[] = INCBIN_U16("data/tilesets/secondary/desalination_ruin/metatile_attributes.bin");
 
+const u16 gMetatiles_DesalinationSite[] = INCBIN_U16("data/tilesets/secondary/desalination_site/metatiles.bin");
+const u16 gMetatileAttributes_DesalinationSite[] = INCBIN_U16("data/tilesets/secondary/desalination_site/metatile_attributes.bin");
+
+const u16 gMetatiles_DesalinationRebuilt[] = INCBIN_U16("data/tilesets/secondary/desalination_rebuilt/metatiles.bin");
+const u16 gMetatileAttributes_DesalinationRebuilt[] = INCBIN_U16("data/tilesets/secondary/desalination_rebuilt/metatile_attributes.bin");
+
+const u16 gMetatiles_DesalinationMembranes[] = INCBIN_U16("data/tilesets/secondary/desalination_membranes/metatiles.bin");
+const u16 gMetatileAttributes_DesalinationMembranes[] = INCBIN_U16("data/tilesets/secondary/desalination_membranes/metatile_attributes.bin");
+
 const u16 gMetatiles_PowerPlantOutside[] = INCBIN_U16("data/tilesets/primary/power_plant_outside/metatiles.bin");
 const u16 gMetatileAttributes_PowerPlantOutside[] = INCBIN_U16("data/tilesets/primary/power_plant_outside/metatile_attributes.bin");
 

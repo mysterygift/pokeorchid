@@ -1,8 +1,19 @@
-// The Desalination Plant from outside. Afterwards it's a crater for good: the same map with its other layout (docs/orchid/desalination_plant.md)
+// The Desalination Plant from outside (docs/orchid/desalination_plant.md). The map has four layouts: the plant as the player finds it, the crater, and then, by
+// VAR_WATER_PLANT_STATE, the building work and the new plant. That only moves as the player walks into a town, so never while they're here
 mapscripts DesalinationPlant_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_DESALINATION_HIDE_BUILDERS)
+        setflag(FLAG_TEMP_DESALINATION_HIDE_VISITORS)
         if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
-            setmaplayoutindex(LAYOUT_DESALINATION_PLANT_RUIN)
+            if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN) {
+                setmaplayoutindex(LAYOUT_DESALINATION_PLANT_REBUILT)
+                clearflag(FLAG_TEMP_DESALINATION_HIDE_VISITORS)
+            } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+                setmaplayoutindex(LAYOUT_DESALINATION_PLANT_SITE)
+                clearflag(FLAG_TEMP_DESALINATION_HIDE_BUILDERS)
+            } else {
+                setmaplayoutindex(LAYOUT_DESALINATION_PLANT_RUIN)
+            }
             if (var(VAR_DESALINATION_STORY) != DESALINATION_GONE) {
                 setflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
                 setflag(FLAG_TEMP_DESALINATION_HIDE_CROWD)
@@ -17,13 +28,25 @@ mapscripts DesalinationPlant_MapScripts {
             setflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
         }
     }
+    // The front door. Here and not above, so that it's also right when a saved game starts on this map
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+            setdynamicwarp(MAP_DESALINATION_PLANT_MEMBRANE_HALL, 0)
+        } else {
+            setdynamicwarp(MAP_DESALINATION_PLANT_FILTER_HALL, 0)
+        }
+    }
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_DESALINATION_STORY, DESALINATION_GONE: DesalinationPlant_EventScript_Afterwards
     ]
 }
 
 script DesalinationPlant_EventScript_Sign {
-    if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN) {
+        msgbox(format("Tosa Desalination Plant\n“Every drop, every day.”\pVisitors welcome. Please don't lick the tubes."), MSGBOX_SIGN)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("Tosa Desalination Plant\n“Every drop, every day.”\pSomebody has taped a note to it: “Back soon. Sorry about the noise.”"), MSGBOX_SIGN)
+    } elif (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
         msgbox(format("Tosa Desalination Plant\n“Every drop, every day.”\pThe paint has blistered, but the sign's still standing."), MSGBOX_SIGN)
     } else {
         msgbox(format("Tosa Desalination Plant\n“Every drop, every day.”"), MSGBOX_SIGN)
@@ -31,6 +54,9 @@ script DesalinationPlant_EventScript_Sign {
 }
 
 script DesalinationPlant_EventScript_BoilerDoor {
+    if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
+        end
+    }
     msgbox(format("The boiler house door. It's too hot to touch."), MSGBOX_SIGN)
 }
 
@@ -137,4 +163,52 @@ script DesalinationPlant_EventScript_Survivor {
 
 script DesalinationPlant_EventScript_Xatu {
     end
+}
+
+// ---- The building work, at WATER_PLANT_COURTNEY_BEATEN ----
+
+script DesalinationPlant_EventScript_SiteBarrier {
+    if (flag(FLAG_TEMP_DESALINATION_HIDE_BUILDERS)) {
+        end
+    }
+    msgbox(format("NEW PLANT, COMING SOON.\nNo chimneys. Hard hats only."), MSGBOX_SIGN)
+}
+
+script DesalinationPlant_EventScript_Builder1 {
+    msgbox(format("Mind the barrier! It's the only thing here that's finished."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_EventScript_Builder2 {
+    msgbox(format("People keep sending us lunch. I haven't bought a sandwich since we started."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_EventScript_Builder3 {
+    msgbox(format("We filled the whole crater with sand. I've still got most of it in my boots."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_EventScript_Planner {
+    msgbox(format("No boilers this time! We'll push the sea through a skin so fine that the salt can't follow.\pIt costs more, but people marched for it. So we're building it."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_EventScript_Machoke {
+    lock
+    faceplayer
+    playmoncry(SPECIES_MACHOKE, CRY_MODE_NORMAL)
+    msgbox(format("Machoke looks up at the crane, and flexes."))
+    waitmoncry
+    release
+}
+
+// ---- The new plant, from WATER_PLANT_OPEN on ----
+
+script DesalinationPlant_EventScript_Welcomer {
+    msgbox(format("Go in and have a look! There's nothing to hide in there, and nothing to blow up."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_EventScript_OldHand {
+    msgbox(format("Same gate, same shift. No more chimneys to sweep, though, so I'm learning about pumps."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_EventScript_NewHand {
+    msgbox(format("I carried a banner at the rally, and now I've got a job here. I still have the banner."), MSGBOX_NPC)
 }

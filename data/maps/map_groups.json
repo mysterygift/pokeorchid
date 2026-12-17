@@ -698,7 +698,8 @@
     "InkaCity_ColdStore",
     "DesalinationPlant_FilterHall",
     "DesalinationPlant_ValveHall",
-    "DesalinationPlant_BoilerHall"
+    "DesalinationPlant_BoilerHall",
+    "DesalinationPlant_MembraneHall"
   ],
   "gMapGroup_PowerPlant": [
     "PowerPlant_SwitchingStation",
