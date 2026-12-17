@@ -9,7 +9,7 @@ mapscripts PowerPlant_Hall_1F_MapScripts {
 // ------------------------------------------------------------------ the lobby
 
 script PowerPlant_Hall_EventScript_Mo {
-    msgbox(format("Mo: There you are. The batteries give us 5 MW in here. Everything else is going down to the basement, and I can't see what for.\pThe lift's in the gallery at the back, and the only way there is along the gantries upstairs.\pGo on. I'll keep this door open."), MSGBOX_NPC)
+    msgbox(format("Mo: There you are. We're on batteries in here. Everything else is going down to the basement, and I can't see what for.\pThe lift's at the back, along the gantries upstairs. See if you can redirect some power to the doors and make your way through.\pI'll keep this one open."), MSGBOX_NPC)
 }
 
 script PowerPlant_Hall_EventScript_SweeperAfter {
@@ -63,12 +63,12 @@ script PowerPlant_Hall_EventScript_LiftDoor {
 // ------------------------------------------------------------------ 1F
 
 script PowerPlant_Hall_EventScript_WorkshopWorker {
-    msgbox(format("Those stairs go up to the west gantry. There's a beam from it to the first island.\pIf you fall, you'll land on the hall floor. Some of us do it to save the stairs."), MSGBOX_NPC)
+    msgbox(format("Those stairs go up to the gantries. If you fall off a beam, you'll land back down here. Some of us do it to save the stairs."), MSGBOX_NPC)
 }
 
 script PowerPlant_Hall_EventScript_Osman {
     trainerbattle_single(TRAINER_OSMAN, PowerPlant_Hall_Text_OsmanIntro, PowerPlant_Hall_Text_OsmanDefeat)
-    msgbox(format("There are two standby sets in here, one in the Store and one in the Cooling room.\pThey're worth 1 MW each. Start them when you can."), MSGBOX_AUTOCLOSE)
+    msgbox(format("If you find a standby set, start it up. We need all the power we can get."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Hall_Text_OsmanIntro { format("The generators have stopped, and the meters say they're running. One of us is lying!") }
@@ -76,7 +76,7 @@ text PowerPlant_Hall_Text_OsmanDefeat { format("It isn't you.") }
 
 script PowerPlant_Hall_EventScript_Lim {
     trainerbattle_single(TRAINER_LIM, PowerPlant_Hall_Text_LimIntro, PowerPlant_Hall_Text_LimDefeat)
-    msgbox(format("The Control room is through there. Its board's on the wall between the generators.\pIt only wants 1 MW."), MSGBOX_AUTOCLOSE)
+    msgbox(format("The Control room's through there, if you can get it open."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Hall_Text_LimIntro { format("They had passes. They had helmets and everything. What have you got?") }
@@ -84,7 +84,7 @@ text PowerPlant_Hall_Text_LimDefeat { format("Better Pokémon than they had.") }
 
 script PowerPlant_Hall_EventScript_Percy {
     trainerbattle_single(TRAINER_PERCY, PowerPlant_Hall_Text_PercyIntro, PowerPlant_Hall_Text_PercyDefeat)
-    msgbox(format("One of these boards moves a bridge upstairs. I've been sending it in and out all morning."), MSGBOX_AUTOCLOSE)
+    msgbox(format("One of these boards moves a platform upstairs. I've been sending it in and out all morning."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Hall_Text_PercyIntro { format("I came on the visitors' tour, and I'm not leaving until somebody's looked at my Rotom!") }
@@ -92,7 +92,7 @@ text PowerPlant_Hall_Text_PercyDefeat { format("Thank you for looking.") }
 
 script PowerPlant_Hall_EventScript_Chua {
     trainerbattle_single(TRAINER_CHUA, PowerPlant_Hall_Text_ChuaIntro, PowerPlant_Hall_Text_ChuaDefeat)
-    msgbox(format("Take the stairs. The Crane bridge joins the two islands, and its board is up there on the wall."), MSGBOX_AUTOCLOSE)
+    msgbox(format("Take the stairs. There's a platform up there that extends out from the gantry, if you can get power to it."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Hall_Text_ChuaIntro { format("The Control room is closed to visitors. Today that means everybody!") }
@@ -128,7 +128,7 @@ text PowerPlant_Hall_Text_GalleryGruntsOneMon { format("There are two of us. Com
 
 script PowerPlant_Hall_EventScript_Nadir {
     trainerbattle_single(TRAINER_NADIR, PowerPlant_Hall_Text_NadirIntro, PowerPlant_Hall_Text_NadirDefeat)
-    msgbox(format("They went along to the gallery. The North bridge is the only way, and its board's down in the Store."), MSGBOX_AUTOCLOSE)
+    msgbox(format("They went along to the gallery, and pulled the platform in after them. There must be a board for it downstairs."), MSGBOX_AUTOCLOSE)
     end
 }
 text PowerPlant_Hall_Text_NadirIntro { format("Nobody's meant to be up here. Not me, not you, and not them!") }

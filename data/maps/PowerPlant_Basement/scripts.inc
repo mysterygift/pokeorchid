@@ -678,21 +678,16 @@ PowerPlant_Basement_EventScript_Scientist_Text_2:
 	.string "Scientist: They locked me in here with\n"
 	.string "the lockers and the kettle! And then\l"
 	.string "they forgot to lock it.\p"
-	.string "The generator's making 15 MW, and it's\n"
-	.string "got nowhere to go. They cut off every\l"
-	.string "town on purpose. If it keeps building\l"
-	.string "up, this whole place goes.\p"
-	.string "There's a breaker for each line. Put the\n"
-	.string "towns back on, and it'll have somewhere\l"
-	.string "to go.$"
+	.string "They've cut off every town on purpose,\n"
+	.string "so the generator's power has nowhere\l"
+	.string "to go. If it keeps building up, this\l"
+	.string "whole place goes.$"
 
 PowerPlant_Basement_EventScript_Scientist_Text_3:
 # 119 "data/maps/PowerPlant_Basement/scripts.pory"
-	.string "Scientist: An arc only jumps when\n"
-	.string "there's power to spare, so send some\l"
-	.string "away and it dies. The blast doors are\l"
-	.string "the other way round. They need it to\l"
-	.string "stay up.\p"
+	.string "Scientist: There's a breaker for each\n"
+	.string "line. See if you can put the towns back\l"
+	.string "on.\p"
 	.string "Let me patch up your Pokémon.$"
 
 PowerPlant_Basement_EventScript_Scientist_Text_4:

@@ -231,7 +231,7 @@ def piece(a, x, y, base=None, dy=0, name=None):
     """a new piece with its top left at cell (x, y); base = (x, y, w, h) of the cells that block"""
     new_art.append((name, a))
     def go(im):
-        q = {"gate across": art.gate_v2(True, True), "gate along": art.gate_v2(False, True), "panel": art.panel_v2(1), "flame": None}.get(name, a) if AFTER[0] else a
+        q = {"gate across": art.gate_v2(True, True, True), "gate along": art.gate_v2(False, True, True), "panel": art.panel_v2(1, True), "flame": None}.get(name, a) if AFTER[0] else a
         if q: art.lay(im, q, int(x * T), int(y * T) + dy)
     go.rec = ("art", name, a, int(x * T), int(y * T) + dy); things.append((y + a.h / T, go))
     if base: block(x + base[0], y + base[1], base[2], base[3])
@@ -313,11 +313,11 @@ def pipe(path, cols=art.PIPE, valves=(), ends=""):
     for i, (x, y) in enumerate(run):
         pr = run[i - 1] if i else None; nx = run[i + 1] if i + 1 < len(run) else None
         sides = {"n" if b < y else "s" if b > y else "w" if a < x else "e" for a, b in [q for q in (pr, nx) if q]}
-        if "a" in ends and not i or "z" in ends and i == len(run) - 1: piece(Y.pipe_end_v2(*sides), x, y, (0, 0, 1, 1), name="pipe end"); continue
+        if "a" in ends and not i or "z" in ends and i == len(run) - 1: piece(Y.pipe_end_v2(*sides, third=True), x, y, (0, 0, 1, 1), name="pipe end"); continue
         if sides <= {"e", "w"}: k = "h"
         elif sides <= {"n", "s"}: k = "v"
         else: k = "".join(sorted(sides, key="ensw".index)); k = {"es": "es", "sw": "ws", "en": "en", "nw": "wn"}[k]
-        piece(art.pipe_v2(k, cols, foot=i % 4 == 2 and k in "hv", collar=i % 4 == 0 and k in "hv", valve=(x, y) in valves and k == "v"), x, y, (0, 0, 1, 1), name="pipe " + k)
+        piece(art.pipe_v2(k, cols, foot=i % 4 == 2 and k in "hv", collar=i % 4 == 0 and k in "hv", valve=(x, y) in valves and k == "v", third=True), x, y, (0, 0, 1, 1), name="pipe " + k)
 
 
 pipe([(7, 13), (9, 13)]); pipe([(12, 13), (14, 13)]); pipe([(17, 13), (19, 13), (19, 20), (15, 20)], valves={(19, 16)}, ends="z"); pipe([(12, 20), (7, 20)], ends="a")
@@ -476,17 +476,17 @@ gates = {}
 def gate(name, mw, x, y, across, panels, is_open=False):
     gates[name] = dict(mw=mw, cells=[(x + 1, y), (x + 2, y)] if across else [(x, y + 1), (x, y + 2)], panels=panels)
     if across:
-        piece(art.gate_v2(True, is_open), x, y - 1, name="gate across"); block(x, y - 1, 1, 2); block(x + 3, y - 1, 1, 2)
+        piece(art.gate_v2(True, is_open, True), x, y - 1, name="gate across"); block(x, y - 1, 1, 2); block(x + 3, y - 1, 1, 2)
         if name == "Headland gate": solid[y - 1][x] = False  # the only way up to its board from the north
     else:
-        piece(art.gate_v2(False, is_open), x, y, name="gate along"); block(x, y); block(x, y + 3)
+        piece(art.gate_v2(False, is_open, True), x, y, name="gate along"); block(x, y); block(x, y + 3)
     for (px_, py_) in panels:
-        piece(art.panel_v2(1 if is_open else 0), px_, py_ - 1, (0, 0, 1, 2), name="panel")
+        piece(art.panel_v2(1 if is_open else 0, True), px_, py_ - 1, (0, 0, 1, 2), name="panel")
 
 
 gate("South gate", 1, 33, 20, True, [(32, 19), (37, 22)])
 gate("Headland gate", 1, 5, 34, True, [(9 - 5, 33), (9, 35)])
-piece(art.panel_v2(0), 47, 30, (0, 0, 1, 2), name="panel"); piece(art.panel_v2(0), 63, 14, (0, 0, 1, 2), name="panel")
+piece(art.panel_v2(0, True), 47, 30, (0, 0, 1, 2), name="panel"); piece(art.panel_v2(0, True), 63, 14, (0, 0, 1, 2), name="panel")
 gate("Hall road", 2, 47, 15, False, [(48, 14)])
 gate("Yard gate", 2, 59, 23, True, [(58, 21), (63, 25)]) if 0 else gate("Yard gate", 2, 59, 22, True, [(58, 20), (63, 24)])
 fence_h(1, 4, 34, 648, 650) if 0 else None

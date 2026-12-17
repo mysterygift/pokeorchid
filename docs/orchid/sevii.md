@@ -222,7 +222,7 @@ Each island has a short quest, and each gives the main story one thing.
 - **Now:** Ecruteak's old Leader. He spent his life waiting for Ho-Oh, heard that one had nested at Navel Rock, and got here years too late. He stayed for the Memorial Pillar, where people come to remember their Pokémon.
 - **Quest:** the spirits have left the pillar, and Morty followed them into Lost Cave, off Resort Gorgeous. The player brings him back out. Together they follow the spirits to the cellars under Resort Gorgeous, where a counter bigger than any Gym's is running.
 - **For the story:** the cellar, and the Holon label that matches the punks' crate. The crew is gone by morning.
-- **Gym: the Vault.** Down a staircase in the Gym, and dark. Wisps follow you while your back is turned and stop when you look at them. You lead each one to a lantern by walking away from it.
+- **Gym: the Vault.** Down a staircase in the Gym, and dark. Wisps follow you while your back is turned and stop when you look at them. You lead each one to a lantern by walking away from it. *Built:* three dark rooms and four wisps. A wisp steps after you only as you walk away from it, and it goes home if you touch it. Every lantern lit pushes the dark back, and a room's door opens once its lanterns are lit. `wisps.py` proves every room can be done from anywhere you can get to.
 - **Team:** Sableye, Drifblim, Mismagius, Dusknoir, **Gengar**.
 
 **The Rocket Warehouse (owner).** Team Rocket left it empty years ago, and now it's "just full of punks". It's "grafiti'd to hell and back" and "a den for local thugs". They aren't part of anybody's plan.
@@ -384,7 +384,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S1** | The groundwork (built) | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, reserved Trainer slots and flags, a debug menu page, the League's book, the network machine and Celio at the Net Center | Done: a Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
 | **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you |
 | **S3** | Three and Four Island (built) | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei is gone | Done: both quests and both Gyms played from the locked door to the Badge. The ice hall was walked from stove to stove with the coal the solver says |
-| **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
+| **S4** | Five Island (built) | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | Done: the punks' den, Lost Cave, the cellars, the Gym and the Badge all played in the game. Lee is in his suite only after his defeat in Tosa; before it, his manager answers the door. Saving in the dark carries on in the dark. Not judged: how hard the battles are |
 | **S5** | Six Island (built) | L | Lucy, her three games and the Silk Curtains. Green Path, Outcast Island, Pattern Bush and Altering Cave return | Done: played from the locked door to the Badge, at any hour of the day. You can walk there from the Water Path. Every curtain leads on, leaving shuffles them all, and a save made behind a curtain or in Pattern Bush carries on from there. All the route Trainers, items, doorways and crossings work. Not judged: how hard the battles are |
 | **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
 | **S7** | The sea routes | M | The four routes redrawn, the places to dive, and Soval Trench with its cave shut | Every route can be crossed both ways, and every dive comes back up |
@@ -415,6 +415,10 @@ Everything is in `dev_scripts/sevii/`:
 | `boulder_floors.py`, `crag_depth.py` | Seven Island's Gym: its two floors with the proof that nobody can be trapped, and its stone pieces with their perspective pass |
 | `six_routes.py` | Six Island's three lost maps, drawn again in Sevii's tiles from FireRed's, and Emerald's own Altering Cave. Run once |
 | `silk_curtains.py` | Six Island's Gym: the Battle Pike's tiles in undyed silk and green, and its four rooms |
+| `punks.py` | The Rocket Warehouse as the punks' den: its own copy of the tiles, with graffiti, a sofa, a stereo, litter and bikes |
+| `vault.py`, `wisps.py` | Five Island's Gym: the room, and the proof that nobody can be trapped |
+| `lost_cave.py`, `resort.py`, `resort_rooms.py` | Lost Cave and Resort Gorgeous, outside and in |
+| `phase4.py` | S4's maps, Trainers, people and wild Pokémon. It can be run again |
 | `phase5.py` | S5's maps, Trainers, people and wild Pokémon. It can be run again |
 | `phase6.py` | S6's maps, Trainers, people, carved slabs and wild Unown. It can be run again |
 
@@ -429,6 +433,12 @@ A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shu
 **A `callnative` that waits** has to set `ctx->waitAfterCallNative` as well as calling `SetupNativeScript`, or the script runs straight on.
 
 **Holes** (`MB_MT_PYRE_HOLE`) need a warp event on the hole and another where the player lands.
+
+**Sprites drawn from C** (Lorelei's thermometer, the wisps' glow) need `CreateSpriteAtEnd`. As a saved game is continued, the player's picture is put into the first sprite before the player has one, and whatever is there loses its own.
+
+**An object with two pictures** changes with `walk_in_place_up`, not `face_up`. Turning only refreshes a person's picture.
+
+**After a map is deleted** (`FiveIsland_House1` in S4), an old build folder stops with "no such file". Delete `build/emerald/data/maps.d`, `map_events.d` and `event_scripts.d` and build again.
 
 ## How the build is run
 

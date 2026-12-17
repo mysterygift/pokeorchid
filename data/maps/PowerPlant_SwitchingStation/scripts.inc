@@ -45,9 +45,9 @@ PowerPlant_SwitchingStation_EventScript_Dex::
 PowerPlant_SwitchingStation_EventScript_Worker_Text_0:
 # 10 "data/maps/PowerPlant_SwitchingStation/scripts.pory"
 	.string "The lines are down, so the Station's on\n"
-	.string "its battery. 2 MW, and that's your lot.\p"
-	.string "A board only feeds what it says on the\n"
-	.string "label. That might be in another room.$"
+	.string "its battery.\p"
+	.string "There isn't enough for everything at\n"
+	.string "once. See what you can do without.$"
 
 PowerPlant_SwitchingStation_EventScript_WorkerAfter_Text_0:
 # 14 "data/maps/PowerPlant_SwitchingStation/scripts.pory"
@@ -57,16 +57,13 @@ PowerPlant_SwitchingStation_EventScript_WorkerAfter_Text_0:
 
 PowerPlant_SwitchingStation_EventScript_Prakash_Text_0:
 # 19 "data/maps/PowerPlant_SwitchingStation/scripts.pory"
-	.string "The fans use 1 MW all by themselves.\n"
-	.string "Nobody's too warm today.\p"
-	.string "Switch them off if you need it.$"
+	.string "Who left the fans on? Nobody's too warm\n"
+	.string "today.$"
 
 PowerPlant_SwitchingStation_EventScript_Johari_Text_0:
 # 27 "data/maps/PowerPlant_SwitchingStation/scripts.pory"
-	.string "The blue barrier needs both megawatts.\n"
-	.string "You can cut the green one from here.\p"
-	.string "Still short? Then something else in this\n"
-	.string "building is running.$"
+	.string "The way out is past the blue barrier. It\n"
+	.string "takes a lot of power, that one.$"
 
 PowerPlant_SwitchingStation_EventScript_Dex_Text_0:
 # 35 "data/maps/PowerPlant_SwitchingStation/scripts.pory"

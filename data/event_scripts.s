@@ -486,6 +486,7 @@ gStdScripts_End::
 	.include "data/maps/DesalinationPlant_FilterHall/scripts.inc"
 	.include "data/maps/DesalinationPlant_ValveHall/scripts.inc"
 	.include "data/maps/DesalinationPlant_BoilerHall/scripts.inc"
+	.include "data/maps/DesalinationPlant_MembraneHall/scripts.inc"
 	.include "data/maps/PowerPlant_SwitchingStation/scripts.inc"
 	.include "data/maps/PowerPlant_StationCellar/scripts.inc"
 	.include "data/maps/PowerPlant_Hall_1F/scripts.inc"

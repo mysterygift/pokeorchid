@@ -171,7 +171,14 @@
       "origName": "Mt. Drake",
       "kind": "dungeon",
       "notes": "A fierce mountain range that dominates the landscape of Tiksi. At the peak of Mt. Drake Regidrago is said to reside. It is said the mount was carved by beams of light from the maw of an ancient Pokémon.",
-      "kanto": true
+      "kanto": true,
+      "aside": true,
+      "stationCell": [
+        2,
+        6
+      ],
+      "station": false,
+      "node": true
     },
     {
       "key": "MAPSEC_ROUTE_404",
@@ -244,14 +251,15 @@
       "kanto": true
     },
     {
-      "key": "MAPSEC_ROUTE_12",
-      "id": "MAPSEC_ROUTE_12",
-      "originalId": "MAPSEC_ROUTE_12",
-      "name": "ROUTE 12",
-      "origName": "ROUTE 12",
-      "kind": "route",
-      "notes": "",
-      "kanto": true
+      "key": "MAPSEC_QUIET_COVE",
+      "id": "MAPSEC_QUIET_COVE",
+      "originalId": "MAPSEC_QUIET_COVE",
+      "name": "Quiet Cove",
+      "origName": "Quiet Cove",
+      "kind": "landmark",
+      "notes": "A beach south of Furong Village, with a sea cave.",
+      "kanto": true,
+      "aside": true
     },
     {
       "key": "MAPSEC_ROUTE_13",
@@ -331,7 +339,8 @@
       "origName": "Lake Rasa",
       "kind": "dungeon",
       "notes": "West of Ube City. It has no dot of its own on the map.",
-      "kanto": true
+      "kanto": true,
+      "aside": true
     },
     {
       "key": "MAPSEC_LAKE_INGAT",
@@ -341,7 +350,8 @@
       "origName": "Lake Ingat",
       "kind": "dungeon",
       "notes": "Under the cliffs of Route 406.",
-      "kanto": true
+      "kanto": true,
+      "aside": true
     },
     {
       "key": "MAPSEC_LAKE_TEKAD",
@@ -351,7 +361,8 @@
       "origName": "Lake Tekad",
       "kind": "dungeon",
       "notes": "On Route 408's point.",
-      "kanto": true
+      "kanto": true,
+      "aside": true
     },
     {
       "key": "MAPSEC_OLD_TUNNELS",
@@ -361,7 +372,8 @@
       "origName": "Old Tunnels",
       "kind": "dungeon",
       "notes": "Under the whole region, so it has no square on the map.",
-      "kanto": true
+      "kanto": true,
+      "aside": true
     },
     {
       "key": "MAPSEC_TIKSI_TEMPLE",
@@ -371,7 +383,8 @@
       "origName": "Tiksi Temple",
       "kind": "dungeon",
       "notes": "On top of Mt. Drake, so it has no dot of its own on the map.",
-      "kanto": true
+      "kanto": true,
+      "aside": true
     },
     {
       "key": "MAPSEC_RIMBA_WOOD",
@@ -380,8 +393,9 @@
       "name": "Rimba Wood",
       "origName": "Rimba Wood",
       "kind": "dungeon",
-      "notes": "Thorn trees between Route 405 and the sea. It has no dot of its own on the map.",
-      "kanto": true
+      "notes": "Thorn trees between Route 405 and the sea.",
+      "kanto": true,
+      "aside": true
     },
     {
       "key": "MAPSEC_VIRIDIAN_FOREST",
@@ -674,26 +688,6 @@
       "kanto": true
     },
     {
-      "key": "MAPSEC_RESORT_GORGEOUS",
-      "id": "MAPSEC_RESORT_GORGEOUS",
-      "originalId": "MAPSEC_RESORT_GORGEOUS",
-      "name": "RESORT GORGEOUS",
-      "origName": "RESORT GORGEOUS",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_WATER_LABYRINTH",
-      "id": "MAPSEC_WATER_LABYRINTH",
-      "originalId": "MAPSEC_WATER_LABYRINTH",
-      "name": "WATER LABYRINTH",
-      "origName": "WATER LABYRINTH",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
       "key": "MAPSEC_FIVE_ISLE_MEADOW",
       "id": "MAPSEC_FIVE_ISLE_MEADOW",
       "originalId": "MAPSEC_FIVE_ISLE_MEADOW",
@@ -710,26 +704,6 @@
       "name": "MEMORIAL PILLAR",
       "origName": "MEMORIAL PILLAR",
       "kind": "dungeon",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_OUTCAST_ISLAND",
-      "id": "MAPSEC_OUTCAST_ISLAND",
-      "originalId": "MAPSEC_OUTCAST_ISLAND",
-      "name": "OUTCAST ISLAND",
-      "origName": "OUTCAST ISLAND",
-      "kind": "water",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_GREEN_PATH",
-      "id": "MAPSEC_GREEN_PATH",
-      "originalId": "MAPSEC_GREEN_PATH",
-      "name": "GREEN PATH",
-      "origName": "GREEN PATH",
-      "kind": "landmark",
       "notes": "",
       "kanto": true
     },
@@ -790,46 +764,6 @@
       "name": "TANOBY RUINS",
       "origName": "TANOBY RUINS",
       "kind": "dungeon",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_SEVII_ISLE_22",
-      "id": "MAPSEC_SEVII_ISLE_22",
-      "originalId": "MAPSEC_SEVII_ISLE_22",
-      "name": "SEVII ISLE 22",
-      "origName": "SEVII ISLE 22",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_SEVII_ISLE_23",
-      "id": "MAPSEC_SEVII_ISLE_23",
-      "originalId": "MAPSEC_SEVII_ISLE_23",
-      "name": "SEVII ISLE 23",
-      "origName": "SEVII ISLE 23",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_SEVII_ISLE_24",
-      "id": "MAPSEC_SEVII_ISLE_24",
-      "originalId": "MAPSEC_SEVII_ISLE_24",
-      "name": "SEVII ISLE 24",
-      "origName": "SEVII ISLE 24",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_NAVEL_ROCK_FRLG",
-      "id": "MAPSEC_NAVEL_ROCK_FRLG",
-      "originalId": "MAPSEC_NAVEL_ROCK_FRLG",
-      "name": "NAVEL ROCK",
-      "origName": "NAVEL ROCK",
-      "kind": "landmark",
       "notes": "",
       "kanto": true
     },
@@ -934,32 +868,12 @@
       "kanto": true
     },
     {
-      "key": "MAPSEC_THREE_ISLE_PATH",
-      "id": "MAPSEC_THREE_ISLE_PATH",
-      "originalId": "MAPSEC_THREE_ISLE_PATH",
-      "name": "THREE ISLE PATH",
-      "origName": "THREE ISLE PATH",
-      "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
       "key": "MAPSEC_TANOBY_KEY",
       "id": "MAPSEC_TANOBY_KEY",
       "originalId": "MAPSEC_TANOBY_KEY",
       "name": "TANOBY KEY",
       "origName": "TANOBY KEY",
       "kind": "landmark",
-      "notes": "",
-      "kanto": true
-    },
-    {
-      "key": "MAPSEC_BIRTH_ISLAND_FRLG",
-      "id": "MAPSEC_BIRTH_ISLAND_FRLG",
-      "originalId": "MAPSEC_BIRTH_ISLAND_FRLG",
-      "name": "BIRTH ISLAND",
-      "origName": "BIRTH ISLAND",
-      "kind": "water",
       "notes": "",
       "kanto": true
     },
@@ -1126,7 +1040,7 @@
       null,
       null,
       null,
-      null,
+      "MAPSEC_LAKE_INGAT",
       null,
       null,
       null,
@@ -1177,7 +1091,7 @@
     ],
     [
       "MAPSEC_ROUTE_403",
-      null,
+      "MAPSEC_TIKSI_TEMPLE",
       "MAPSEC_MT_DRAKE",
       null,
       null,
@@ -1193,7 +1107,7 @@
       null,
       null,
       null,
-      null,
+      "MAPSEC_LAKE_TEKAD",
       null,
       null,
       null,
@@ -1210,7 +1124,7 @@
       "MAPSEC_MT_DRAKE",
       "MAPSEC_MT_DRAKE",
       null,
-      null,
+      "MAPSEC_OLD_TUNNELS",
       null,
       "MAPSEC_ROUTE_405",
       "MAPSEC_RIMBA_WOOD",
@@ -1271,7 +1185,7 @@
       "MAPSEC_MT_DRAKE",
       null,
       null,
-      null,
+      "MAPSEC_LAKE_RASA",
       "MAPSEC_UBE_CITY",
       "MAPSEC_ROUTE_407",
       "MAPSEC_ROUTE_407",
@@ -1426,7 +1340,7 @@
       null,
       "MAPSEC_ROUTE_410",
       null,
-      null,
+      "MAPSEC_QUIET_COVE",
       null,
       null,
       null,
