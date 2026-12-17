@@ -14,7 +14,7 @@ def trunk_v1(kind, state="hot"):
     return a
 
 
-def trunk_v2(kind, state="hot", cut=None, clamp=False):
+def trunk_v2(kind, state="hot", cut=None, clamp=False, third=False):
     """kind: the two sides it joins, "ns", "ew", "se" ... The cable is round: a lit line a third of the way across, dark on the side away from the light"""
     a = Art(16, 16); hi, md, lo, dk = CABLES[state]
     prof = [dk, md, hi, md, md, lo, lo, dk]                          # across the cable, light side first
@@ -43,6 +43,7 @@ def trunk_v2(kind, state="hot", cut=None, clamp=False):
                     # which rim faces the light: the outer one for a bend that opens down or right
                     a.put(x, y, prof[7 - k] if oy == 16 else prof[k])
                 elif int(d) == 2 or int(d) == 13: rail(x, y, (int(d) == 13) == (oy == 16))
+    if third: art.ink_out(a, kind, True)
     return a
 
 
@@ -81,7 +82,7 @@ def arc_v1(across=True, live=True):
     return a
 
 
-def arc_v2(across=True, live=True, f=0):
+def arc_v2(across=True, live=True, f=0, third=False):
     if across:
         a = Art(48, 32); s = (f * 3) % 4
         if live:
@@ -93,6 +94,7 @@ def arc_v2(across=True, live=True, f=0):
         post(a, 4, 2, 19, live); 
         if live: bolt(a, [(7, 17), (5 + s, 22), (11, 27), (6, 32), (9, 37)]); 
         post(a, 4, 33, 19, live)
+    if third: posts = arc_v2(across, False); art.ink_out(a, low=True, skip=lambda x, y: not posts.px[y][x])     # not the arc itself
     return a
 
 
@@ -108,7 +110,7 @@ def housing_v1():
     return a
 
 
-def housing_v2(hot=True, sockets=("hot",) * 7):
+def housing_v2(hot=True, sockets=("hot",) * 7, third=False):
     """an eight-sided steel drum in two steps. Its top is seen whole; seven cable sockets sit in the lower step's front"""
     a = Art(W, H); st = depth.Stage(a, 0); cx = 72
     def oct_(x0, y0, x1, y1, c): return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if min(x - x0, x1 - x) + min(y - y0, y1 - y) >= c}
@@ -147,4 +149,5 @@ def housing_v2(hot=True, sockets=("hot",) * 7):
         for x in range(W):
             if y < 90 or not any(18 + i * 16 <= x <= 29 + i * 16 for i in range(7)): a.px[y][x] = DIM.get(a.px[y][x], a.px[y][x])
     a.shadow = {(x + 8, y + 6) for x, y in low}
+    if third: art.ink_out(a, low=True)
     return a
