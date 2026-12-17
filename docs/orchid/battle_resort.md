@@ -1,6 +1,6 @@
 # Battle Resort and joining up Pokétopia
 
-A plan (started 16 December 2026). Phases B1, B1b, B2, V1, V2 and V3 are built: the coast road, the avenue and its gateway, the Night Safari's entrance, the Battle Park as a theme park, the boardwalk, the resort as a sleepy town, the villa's four rooms to furnish, the housewarming party that brings the Ribbon Syndicate, and the contest hall. Pak isn't. Until Pak is there to be beaten, the villa's keys come from the debug menu ("Villa: keys, or start over"). It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
+A plan (started 16 December 2026). Phases B1, B1b, B2, V1, V2 and V3 are built: the coast road, the avenue and its gateway, the Night Safari's entrance, the Battle Park as a theme park, the boardwalk, the resort as a sleepy town, the villa's four rooms to furnish, the housewarming party that brings the Ribbon Syndicate, and the contest hall. Pak and the guards (P2) are built too, but wait on a branch until the two earlier parts of the story are in the game. Until then the villa's keys come from the debug menu ("Villa: keys, or start over"). It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
 The story behind it is in `pinestamp_tycoon.md`, under "For later: Tycoon Pak and Tycoon Choi".
 
 Mockups: `dev_scripts/battle_resort/mockups/`. The resort and the boardwalk are the `r2_` files, drawn by `layouts.py` and `houses.py`. The island and the avenue are the `r3_` files, drawn by `bigisland.py`. They change nothing in the game.
@@ -332,7 +332,7 @@ Assumptions, made without asking the owner:
 | **B1** | Coast road, the avenue and its gateway, the Safari Zone building at the Gate, the Teleport fault, the signs, the Pass | Built 16 December 2026 |
 | **B1b** | The Battle Park as a theme park | Built 17 December 2026 |
 | **B2** | The resort's tileset, the boardwalk and the sleepy town: café, inn, Exchange Corner | Built 17 December 2026 |
-| **P2** | The guards and Pak's last battle, in the villa's four rooms. Planned in `tycoon_pak_last_battle.md` | B2, V1, Choi's and Pak's earlier parts, Tiksi |
+| **P2** | The guards and Pak's last battle, in the villa's four rooms. **Built 17 December 2026 on `claude/battle-resort-villa`, not on `dev`.** See `tycoon_pak_last_battle.md` | B2, V1, Choi's and Pak's earlier parts, Tiksi |
 | **V1** | Villa de Pula and steps 1 and 2 | Built 17 December 2026, before P2. The keys come from the debug menu until Pak is there |
 | **V2** | Ribbon syndicate, step 3 | Built 17 December 2026 |
 | **V3** | Contests, step 4 | Built 17 December 2026 |

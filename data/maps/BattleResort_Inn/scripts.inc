@@ -40,7 +40,7 @@ BattleResort_Inn_EventScript_Keeper_2:
 
 BattleResort_Inn_EventScript_Businessman::
 # 24 "data/maps/BattleResort_Inn/scripts.pory"
-	msgbox BattleResort_Inn_EventScript_Businessman_Text_0, MSGBOX_NPC
+	goto PakLast_EventScript_InnBusinessman
 	return
 
 
@@ -72,13 +72,6 @@ BattleResort_Inn_EventScript_Keeper_Text_2:
 # 19 "data/maps/BattleResort_Inn/scripts.pory"
 	.string "There! You all look much better. Do tell\n"
 	.string "your friends about us. Please.$"
-
-BattleResort_Inn_EventScript_Businessman_Text_0:
-# 24 "data/maps/BattleResort_Inn/scripts.pory"
-	.string "My letters keep going to the villa by\n"
-	.string "mistake. And I keep getting theirs.\p"
-	.string "All bills, and every one of them\n"
-	.string "enormous.$"
 
 BattleResort_Inn_EventScript_Woman_Text_0:
 # 28 "data/maps/BattleResort_Inn/scripts.pory"

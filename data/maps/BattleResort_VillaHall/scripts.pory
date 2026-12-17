@@ -5,6 +5,7 @@ mapscripts BattleResort_VillaHall_MapScripts {
         call(SecretBase_EventScript_SetDecorationFlags)
         callnative(Cottage_EnterRoom)
         setvar(VAR_SECRET_BASE_INITIALIZED, 0)
+        call(PakLast_EventScript_PlaceHall)
     }
     MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
         VAR_SECRET_BASE_INITIALIZED, 0: SecretBase_EventScript_InitDecorations
@@ -18,6 +19,20 @@ mapscripts BattleResort_VillaHall_MapScripts {
 
 script Villa_EventScript_Sheets {
     lockall
+    if (!flag(FLAG_VILLA_KEYS)) {
+        callnative(Villa_GetRoomState)
+        if (var(VAR_0x8004) == VILLA_LOUNGE && !defeated(TRAINER_PAK_GUARD_LOUNGE)) {
+            getplayerxy(VAR_0x8006, VAR_0x8007)
+            if (var(VAR_0x8007) == 10 && var(VAR_0x8006) >= 6 && var(VAR_0x8006) <= 7) {
+                goto(PakLast_EventScript_LoungeTrigger)
+            }
+            msgbox(format("It's a chair under a dust sheet. Behind you, something sniffs."))
+        } else {
+            msgbox(format("There's furniture under the dust sheets. It looks as if nobody's ever sat on it."))
+        }
+        releaseall
+        end
+    }
     callnative(Villa_GetRoomState)
     msgbox(format("There's furniture under the dust sheets. Take them all off?"), MSGBOX_YESNO)
     closemessage
@@ -46,6 +61,11 @@ script Villa_EventScript_Sheets {
 
 script Villa_EventScript_Catalogue {
     lockall
+    if (!flag(FLAG_VILLA_KEYS)) {
+        msgbox(format("A furniture catalogue. Somebody's added up every price in the margins, and not ordered anything."))
+        releaseall
+        end
+    }
     callnative(Villa_GetRoomState)
     if (var(VAR_RESULT) == FALSE) {
         msgbox(format("A furniture catalogue, open at a page of sofas. The dust sheets would have to come off first."))
@@ -65,6 +85,11 @@ script Villa_EventScript_Catalogue {
 
 script Villa_EventScript_Bed {
     lockall
+    if (!flag(FLAG_VILLA_KEYS) && !defeated(TRAINER_PAK_GUARD_BEDROOM)) {
+        msgbox(format("A wide bed, with the sea outside the window. You can't very well lie down with somebody guarding it."))
+        releaseall
+        end
+    }
     msgbox(format("A wide bed, with the sea outside the window. Have a lie-down?"), MSGBOX_YESNO)
     closemessage
     if (var(VAR_RESULT) == YES) {

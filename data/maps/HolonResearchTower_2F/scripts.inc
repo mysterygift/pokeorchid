@@ -336,7 +336,12 @@ HolonResearchTower_2F_Text_HeadAfter::
 # 166 "data/maps/HolonResearchTower_2F/scripts.pory"
 	.string "Delta Species are proof of how much\n"
 	.string "power sleeps under Holon. Raise that\l"
-	.string "Eevee well.$"
+	.string "Eevee well.\p"
+	.string "I'm going through Faba's papers.\n"
+	.string "Somebody was paying for all of this.\l"
+	.string "I've an old friend across the sea who\l"
+	.string "might know whose stamp it is, so I'll\l"
+	.string "send them on.$"
 
 HolonResearchTower_2F_Text_ReceivedEevee::
 # 170 "data/maps/HolonResearchTower_2F/scripts.pory"

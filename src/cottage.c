@@ -425,6 +425,8 @@ void Cottage_SetUpRoom(void)
 
     Cottage_ClaimBase();
     BuildRoom();
+    if (Villa_GetRoom() == VILLA_LOUNGE)
+        Villa_HideGuard();
 
     memcpy(decorations, base->decorations, sizeof(decorations));
     memcpy(positions, base->decorationPositions, sizeof(positions));

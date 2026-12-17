@@ -3,9 +3,7 @@ mapscripts BattleResort_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_BATTLE_RESORT)
         callnative(Villa_EnterTown)
-        if (flag(FLAG_VILLA_KEYS)) {
-            setvar(VAR_TEMP_0, 1) // the guards' triggers wait for 0
-        }
+        call(PakLast_EventScript_PlaceGuards)
         if (flag(FLAG_VILLA_PARTY)) {
             setvar(VAR_TEMP_1, 1)
         }
@@ -222,12 +220,14 @@ script BattleResort_EventScript_Visitor4 {
     msgbox(format("If I stand here I can get the villa, the sea and the sunset all in one picture."), MSGBOX_NPC)
 }
 
-// Two guards keep everybody off the headland until the player comes for the owner (docs/orchid/battle_resort.md, "Getting to Pak").
+// Two guards keep everybody off the headland until the player comes for the owner (data/scripts/tycoon_pak_last.pory).
 // The one at the bridge can be got round by surfing to the beach beyond it, so the one at the villa's steps is the one that counts.
 script BattleResort_EventScript_BridgeGuard {
     lock
     faceplayer
-    msgbox(BattleResort_Text_NoVisitors)
+    setvar(VAR_0x8004, FALSE)
+    call(PakLast_EventScript_Bridge)
+    closemessage
     applymovement(LOCALID_BATTLE_RESORT_BRIDGE_GUARD, BattleResort_Movement_FaceRight)
     waitmovement(0)
     release
@@ -238,8 +238,9 @@ script BattleResort_EventScript_BridgeTrigger {
     applymovement(LOCALID_BATTLE_RESORT_BRIDGE_GUARD, BattleResort_Movement_FaceDown)
     applymovement(OBJ_EVENT_ID_PLAYER, BattleResort_Movement_FaceUp)
     waitmovement(0)
-    msgbox(BattleResort_Text_NoVisitors)
-    applymovement(OBJ_EVENT_ID_PLAYER, BattleResort_Movement_WalkRight)
+    setvar(VAR_0x8004, TRUE)
+    call(PakLast_EventScript_Bridge)
+    closemessage
     applymovement(LOCALID_BATTLE_RESORT_BRIDGE_GUARD, BattleResort_Movement_FaceRight)
     waitmovement(0)
     releaseall
@@ -248,7 +249,9 @@ script BattleResort_EventScript_BridgeTrigger {
 script BattleResort_EventScript_StepsGuard {
     lock
     faceplayer
-    msgbox(BattleResort_Text_NotUpHere)
+    setvar(VAR_0x8004, FALSE)
+    call(PakLast_EventScript_Steps)
+    closemessage
     applymovement(LOCALID_BATTLE_RESORT_STEPS_GUARD, BattleResort_Movement_FaceDown)
     waitmovement(0)
     release
@@ -259,27 +262,18 @@ script BattleResort_EventScript_StepsTrigger {
     applymovement(LOCALID_BATTLE_RESORT_STEPS_GUARD, BattleResort_Movement_FaceRight)
     applymovement(OBJ_EVENT_ID_PLAYER, BattleResort_Movement_FaceLeft)
     waitmovement(0)
-    msgbox(BattleResort_Text_NotUpHere)
-    applymovement(OBJ_EVENT_ID_PLAYER, BattleResort_Movement_WalkDown)
+    setvar(VAR_0x8004, TRUE)
+    call(PakLast_EventScript_Steps)
+    closemessage
     applymovement(LOCALID_BATTLE_RESORT_STEPS_GUARD, BattleResort_Movement_FaceDown)
     waitmovement(0)
     releaseall
-}
-
-text BattleResort_Text_NoVisitors {
-    format("The owner isn't receiving visitors.")
-}
-
-text BattleResort_Text_NotUpHere {
-    format("How did you get past the bridge?\pNever mind. The owner isn't receiving visitors, wet or dry.")
 }
 
 movement BattleResort_Movement_FaceRight { walk_in_place_faster_right }
 movement BattleResort_Movement_FaceLeft { walk_in_place_faster_left }
 movement BattleResort_Movement_FaceUp { walk_in_place_faster_up }
 movement BattleResort_Movement_FaceDown { walk_in_place_faster_down }
-movement BattleResort_Movement_WalkRight { walk_right }
-movement BattleResort_Movement_WalkDown { walk_down }
 
 // ---- Once every room of the villa is furnished: the contest hall, the yachts and a full beach ----
 

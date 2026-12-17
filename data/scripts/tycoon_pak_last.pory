@@ -1,0 +1,493 @@
+// Tycoon Pak, part two: the bills, his guards and the last battle of the story (docs/orchid/tycoon_pak_last_battle.md). FLAG_PAK_LAST_* is
+// how far the trail's got, the trainers' own flags say who's beaten, and FLAG_VILLA_KEYS ends it.
+// The maps call in here: Wavebreak Town (Captain Stern), the Battle Park, the Spire's lobby, the Cove Inn, Battle Resort and Villa de Pula
+
+// ---- What has to come first ----
+
+// VAR_RESULT = whether Pak's part one is finished.
+// TODO(merge): when VAR_PAK_STORY is on this branch, TRUE if it's PAK_STORY_HOLON. Until then nobody can start this
+script(local) PakLast_EventScript_PartOneIsFinished {
+    setvar(VAR_RESULT, FALSE)
+    return
+}
+
+// VAR_RESULT = whether Choi's been beaten for good, in Tiksi. That covers Matt, who comes before it.
+// TODO(merge): point this at what Choi's part two sets
+script(local) PakLast_EventScript_ChoiIsFinished {
+    setvar(VAR_RESULT, FALSE)
+    return
+}
+
+// The only place that decides whether the trail can start. VAR_RESULT = whether it can
+script(local) PakLast_EventScript_CheckReady {
+    if (flag(FLAG_PAK_LAST_PAPERS) || flag(FLAG_VILLA_KEYS) || !flag(FLAG_HOLON_FABA_DEFEATED)) {
+        setvar(VAR_RESULT, FALSE)
+        return
+    }
+    call(PakLast_EventScript_PartOneIsFinished)
+    if (var(VAR_RESULT) == TRUE) {
+        call(PakLast_EventScript_ChoiIsFinished)
+    }
+    return
+}
+
+// ---- 1. Captain Stern, on the dock ----
+
+// What he says before offering to sail. Nothing, if it can't start yet
+script PakLast_EventScript_Stern {
+    call(PakLast_EventScript_CheckReady)
+    if (var(VAR_RESULT) == TRUE) {
+        goto(PakLast_EventScript_SternPapers)
+    }
+    if (defeated(TRAINER_PAK_LAST)) {
+        msgbox(format("So the banker had a house by the sea, and never once looked at it. I've met sailors like that.\pIt's yours now? Then put a chair out for me. I won't need the pool."))
+    } elif (flag(FLAG_PAK_LAST_BILLS)) {
+        msgbox(format("In the villa at Battle Resort? A whole headland, and he's indoors counting.\pGo carefully. Nobody hires that many guards to look after an abacus."))
+    } elif (flag(FLAG_PAK_LAST_PARK)) {
+        msgbox(format("All those bills go to Battle Resort? It's a small place. Try the inn. An innkeeper knows about everybody's post."))
+    } elif (flag(FLAG_PAK_LAST_PAPERS)) {
+        msgbox(format("It's the Battle Park on Pokétopia you want. Find out who pays for it."))
+    }
+    return
+}
+
+script(local) PakLast_EventScript_SternPapers {
+    msgbox(format("{PLAYER}, I've had a parcel. Faba left in a hurry, and Holon's head of research has been through the desks in that tower.\pMachines, glass, three years of wages. One person paid for all of it, and stamped every page. Look at the corner."))
+    msgbox(format("It's that little abacus again. The banker."))
+    msgbox(format("Now, here's the odd thing. Some of another lot of bills got in with these by mistake. They're for balloons, wooden hoops and eleven hundred sticks of candyfloss.\pI've sailed a long way, and I only know one place that gets through that much candyfloss. It's the Battle Park, on Pokétopia."))
+    msgbox(format("Go and ask who pays for it all."))
+    setflag(FLAG_PAK_LAST_PAPERS)
+    return
+}
+
+// ---- 2. The Battle Park: everybody points up ----
+
+script PakLast_EventScript_ParkGuide {
+    if (flag(FLAG_PAK_LAST_PAPERS) && !flag(FLAG_PAK_LAST_PARK)) {
+        msgbox(format("Who pays for all this? The Tycoon, I suppose!\pGo up the main street to the big plaza. Then look straight up."), MSGBOX_NPC)
+        end
+    }
+    msgbox(format("Welcome to the Battle Park! There are six attractions, and every one of them is a battle.\pGo up the main street to the big plaza. You can see the Spire from anywhere, so nobody stays lost for long."), MSGBOX_NPC)
+}
+
+script PakLast_EventScript_ParkRichBoy {
+    if (defeated(TRAINER_PAK_LAST)) {
+        msgbox(format("Papa says every bill in this park has been paid, right up to the end of next year. He says whoever did it must be mad. He sounded quite jealous."), MSGBOX_NPC)
+        end
+    }
+    if (flag(FLAG_PAK_LAST_PAPERS) && !flag(FLAG_PAK_LAST_PARK)) {
+        msgbox(format("I got it out of Papa! The person who paid for the park is a Tycoon!\pAnd there's only one of those here, isn't there? Right at the top of the Spire!"), MSGBOX_NPC)
+        end
+    }
+    msgbox(format("Papa says one person paid for all of this. The park, the Spire, the lot. He won't tell me who."), MSGBOX_NPC)
+}
+
+script PakLast_EventScript_ParkExpert {
+    if (flag(FLAG_PAK_LAST_PAPERS) && !flag(FLAG_PAK_LAST_PARK)) {
+        msgbox(format("The Tycoon? At the top of the Spire, dear. A hundred floors up.\pI should ask at the desk first, if I were you. I always do, and it's saved me a great many stairs."), MSGBOX_NPC)
+        end
+    }
+    msgbox(format("I come for the flowers. My grandson comes for the Spire. He comes back down much faster than he goes up."), MSGBOX_NPC)
+}
+
+// ---- 3. The Spire's lobby: it isn't the Spire Tycoon ----
+
+// The guide, before anything about climbing. She's locked and facing the player
+script PakLast_EventScript_SpireGuide {
+    if (!flag(FLAG_PAK_LAST_PAPERS) || flag(FLAG_PAK_LAST_PARK) || flag(FLAG_VILLA_KEYS)) {
+        return
+    }
+    msgbox(format("You want to see the Spire Tycoon? About money?"))
+    msgbox(format("Oh, that's a good one! The Spire Tycoon hasn't got any money. It's only a title. It comes with a nice view and a packed lunch."))
+    msgbox(format("No, somebody else pays for everything here. I don't know who. We put the bills in a sack on Mondays, and the sack goes to Battle Resort.\pThat's the little island at the end of the boardwalk, from Corral City."))
+    msgbox(format("If you find out who it is, would you mention that we'd like a lift?"))
+    setflag(FLAG_PAK_LAST_PARK)
+    release
+    end
+}
+
+// ---- 4. The Cove Inn: the man who gets the wrong letters ----
+
+script PakLast_EventScript_InnBusinessman {
+    lock
+    faceplayer
+    if (defeated(TRAINER_PAK_LAST)) {
+        msgbox(format("My own letters have started coming! They're all from my bank. I think I liked it better before."))
+    } elif (flag(FLAG_PAK_LAST_BILLS)) {
+        msgbox(format("It all goes up to the villa on the headland, over the little bridge. To somebody called Pak.\pI'd take it back myself, but there are guards all the way up."))
+    } elif (flag(FLAG_PAK_LAST_PARK)) {
+        msgbox(format("Excuse me, would you read something for me? It came this morning, and my glasses are in my other suit."))
+        playse(SE_PIN)
+        msgbox(format("“Battle Park. Balloons, ¥4,000. Hoops, ¥600. One new Drifloon, ours has gone.”\pThere's a tiny abacus stamped in the corner!"))
+        msgbox(format("Oh, for goodness' sake. That's the villa's again. Everything with that little stamp on it goes up to the headland, to somebody called Pak.\pI'd take it back myself, but there are guards all the way up."))
+        setflag(FLAG_PAK_LAST_BILLS)
+    } else {
+        msgbox(format("My letters keep going to the villa by mistake. And I keep getting theirs.\pAll bills, and every one of them enormous."))
+    }
+    release
+    end
+}
+
+// ---- 5. The guards outside ----
+
+// ON_TRANSITION. The triggers by the bridge and the steps wait for 0
+script PakLast_EventScript_PlaceGuards {
+    if (flag(FLAG_VILLA_KEYS) || defeated(TRAINER_PAK_GUARD_BRIDGE)) {
+        setvar(VAR_TEMP_0, 1)
+    }
+    if (flag(FLAG_VILLA_KEYS) || defeated(TRAINER_PAK_GUARD_STEPS)) {
+        setvar(VAR_TEMP_2, 1)
+    }
+    if (!flag(FLAG_VILLA_KEYS) || !defeated(TRAINER_PAK_LAST)) {
+        setflag(FLAG_TEMP_RESORT_HIDE_GUARDS)
+    }
+    return
+}
+
+// VAR_0x8004 = TRUE if the player walked into the trigger beside the guard, and has to be walked back out of it
+script PakLast_EventScript_Bridge {
+    if (defeated(TRAINER_PAK_GUARD_BRIDGE)) {
+        msgbox(format("That's me finished for the day. There are seven more of us, all the way up to the inside of the house.\pI probably shouldn't have told you that."))
+        return
+    }
+    if (!flag(FLAG_PAK_LAST_BILLS)) {
+        msgbox(PakLast_Text_NoVisitors)
+        if (var(VAR_0x8004) == TRUE) {
+            applymovement(OBJ_EVENT_ID_PLAYER, PakLast_Movement_WalkRight)
+            waitmovement(0)
+        }
+        return
+    }
+    msgbox(format("The owner isn't receiving visitors.\pYou've brought a bill? He isn't receiving those either. Not from you. They've sent me a picture of you, and it's quite a good likeness."))
+    trainerbattle_no_intro(TRAINER_PAK_GUARD_BRIDGE, PakLast_Text_BridgeDefeat)
+    setvar(VAR_TEMP_0, 1)
+    msgbox(format("All right, all right. Cross the bridge. I'll say I was looking at a boat."))
+    return
+}
+
+// The one that can't be got round
+script PakLast_EventScript_Steps {
+    if (defeated(TRAINER_PAK_GUARD_STEPS)) {
+        msgbox(format("The front door's open. Don't slam it. He'll charge you for it."))
+        return
+    }
+    if (!flag(FLAG_PAK_LAST_BILLS)) {
+        msgbox(format("How did you get past the bridge?\pNever mind. The owner isn't receiving visitors, wet or dry."))
+        if (var(VAR_0x8004) == TRUE) {
+            applymovement(OBJ_EVENT_ID_PLAYER, PakLast_Movement_WalkDown)
+            waitmovement(0)
+        }
+        return
+    }
+    msgbox(format("Nobody gets up these steps. It's in my contract, in capitals.\pIf you want to see him, you'll have to see me first."))
+    trainerbattle_no_intro(TRAINER_PAK_GUARD_STEPS, PakLast_Text_StepsDefeat)
+    setvar(VAR_TEMP_2, 1)
+    callnative(Villa_OpenDoors)
+    msgbox(format("He did say that if anybody ever got past me, I might as well let them in. I didn't think he meant it.\pHere. I'll tell them to unlock the front door."))
+    return
+}
+
+// Walks up and down, and can be slipped past
+script PakLast_EventScript_Garden {
+    trainerbattle_single(TRAINER_PAK_GUARD_GARDEN, PakLast_Text_GardenIntro, PakLast_Text_GardenDefeat)
+    msgbox(format("There are stepping stones. They're there for stepping on. That's all I ask."), MSGBOX_AUTOCLOSE)
+}
+
+// Off duty, and only battles if the player says yes
+script PakLast_EventScript_Pool {
+    lock
+    faceplayer
+    if (defeated(TRAINER_PAK_GUARD_POOL)) {
+        msgbox(format("Three years I've worked here, and I'm the only one who's ever been in this pool."))
+        release
+        end
+    }
+    msgbox(format("I'm off duty. I haven't seen you, and you haven't seen me with my feet in the pool.\pI'd only get up for a really good battle. Is it going to be a really good battle?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then you're in my sun."))
+        release
+        end
+    }
+    msgbox(format("Go on, then. One. And then I'm off duty again."))
+    trainerbattle_no_intro(TRAINER_PAK_GUARD_POOL, PakLast_Text_PoolDefeat)
+    msgbox(format("That was worth getting up for. I'm going to lie down for a week."))
+    release
+    end
+}
+
+text PakLast_Text_NoVisitors { format("The owner isn't receiving visitors.") }
+text PakLast_Text_BridgeDefeat { format("The picture doesn't do you justice!") }
+text PakLast_Text_StepsDefeat { format("There's nothing in my contract about this.") }
+text PakLast_Text_GardenIntro { format("Stop! You're on the gravel! Do you know how long it takes to rake that?") }
+text PakLast_Text_GardenDefeat { format("Now look at it.") }
+text PakLast_Text_PoolDefeat { format("Oh, that was a good one!") }
+
+movement PakLast_Movement_WalkRight { walk_right }
+movement PakLast_Movement_WalkDown { walk_down }
+movement PakLast_Movement_FaceUp { walk_in_place_faster_up }
+movement PakLast_Movement_FaceDown { walk_in_place_faster_down }
+movement PakLast_Movement_FaceLeft { walk_in_place_faster_left }
+movement PakLast_Movement_FaceRight { walk_in_place_faster_right }
+
+// ---- The hall: two guards, and inner doors with two locks ----
+
+// ON_TRANSITION. The trigger between the two guards waits for 0
+script PakLast_EventScript_PlaceHall {
+    if (flag(FLAG_VILLA_KEYS)) {
+        setvar(VAR_TEMP_1, 1)
+    }
+    return
+}
+
+script PakLast_EventScript_HallTrigger {
+    lockall
+    if (!defeated(TRAINER_PAK_GUARD_HALL_1) || !defeated(TRAINER_PAK_GUARD_HALL_2)) {
+        applymovement(LOCALID_VILLA_HALL_GUARD_1, PakLast_Movement_FaceRight)
+        applymovement(LOCALID_VILLA_HALL_GUARD_2, PakLast_Movement_FaceLeft)
+        waitmovement(0)
+        call(PakLast_EventScript_HallBattle)
+    }
+    if (defeated(TRAINER_PAK_GUARD_LOUNGE) && defeated(TRAINER_PAK_GUARD_BEDROOM)) {
+        playse(SE_UNLOCK)
+        msgbox(format("Both keys turn. The inner doors are open!"))
+        setvar(VAR_TEMP_1, 1)
+        releaseall
+        end
+    }
+    if (defeated(TRAINER_PAK_GUARD_LOUNGE) || defeated(TRAINER_PAK_GUARD_BEDROOM)) {
+        msgbox(format("One key turns, but the inner doors have a second lock. There's another key somewhere in the house."))
+    } else {
+        msgbox(format("The inner doors have two locks, and you haven't got a key for either of them."))
+    }
+    closemessage
+    applymovement(OBJ_EVENT_ID_PLAYER, PakLast_Movement_WalkDown)
+    waitmovement(0)
+    releaseall
+    end
+}
+
+script PakLast_EventScript_HallGuard {
+    lockall
+    faceplayer
+    if (!defeated(TRAINER_PAK_GUARD_HALL_1) || !defeated(TRAINER_PAK_GUARD_HALL_2)) {
+        call(PakLast_EventScript_HallBattle)
+    } elif (defeated(TRAINER_PAK_GUARD_LOUNGE) && defeated(TRAINER_PAK_GUARD_BEDROOM)) {
+        msgbox(format("You've got both of them? Then he's all yours. Wipe your feet."))
+    } else {
+        msgbox(format("We haven't got the keys. He doesn't trust us with them. One's in the lounge, and the other's in the bedroom."))
+    }
+    releaseall
+    end
+}
+
+// Together, or one after the other if the player's only got one Pokémon to send out
+script(local) PakLast_EventScript_HallBattle {
+    special(HasEnoughMonsForDoubleBattle)
+    copyvar(VAR_0x8005, VAR_RESULT)
+    msgbox(format("Marcus: That's far enough. He's through here, and these doors have two locks.\pNadia: And two guards.\pMarcus: I was getting to that."))
+    if (var(VAR_0x8005) == PLAYER_HAS_TWO_USABLE_MONS && !defeated(TRAINER_PAK_GUARD_HALL_1) && !defeated(TRAINER_PAK_GUARD_HALL_2)) {
+        trainerbattle_two_trainers(TRAINER_PAK_GUARD_HALL_1, PakLast_Text_Hall1Defeat, TRAINER_PAK_GUARD_HALL_2, PakLast_Text_Hall2Defeat)
+    } else {
+        if (!defeated(TRAINER_PAK_GUARD_HALL_1)) {
+            trainerbattle_no_intro(TRAINER_PAK_GUARD_HALL_1, PakLast_Text_Hall1Defeat)
+        }
+        if (!defeated(TRAINER_PAK_GUARD_HALL_2)) {
+            trainerbattle_no_intro(TRAINER_PAK_GUARD_HALL_2, PakLast_Text_Hall2Defeat)
+        }
+    }
+    msgbox(format("Nadia: You still can't get in. We haven't got the keys.\pMarcus: He doesn't trust us with them. One's in the lounge, and the other's in the bedroom.\pNadia: Marcus!"))
+    return
+}
+
+text PakLast_Text_Hall1Defeat { format("Marcus: That's one of us.") }
+text PakLast_Text_Hall2Defeat { format("Nadia: And that's the other one.") }
+
+// ---- The lounge: one of the dust sheets isn't furniture ----
+
+// ON_TRANSITION. FLAG_TEMP_2 hides the guard, and the triggers round the sheet wait for VAR_TEMP_1 to be 1
+script PakLast_EventScript_PlaceLounge {
+    if (flag(FLAG_VILLA_KEYS)) {
+        setflag(FLAG_TEMP_2)
+    } elif (!defeated(TRAINER_PAK_GUARD_LOUNGE)) {
+        setflag(FLAG_TEMP_2)
+        setvar(VAR_TEMP_1, 1)
+    }
+    return
+}
+
+script PakLast_EventScript_LoungeTrigger {
+    lockall
+    setvar(VAR_TEMP_1, 0)
+    msgbox(format("The dust sheet sneezed."))
+    closemessage
+    delay(30)
+    playse(SE_M_VITAL_THROW2)
+    callnative(Villa_UncoverGuard)
+    addobject(LOCALID_VILLA_LOUNGE_GUARD)
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8005) == 10) {
+        turnobject(LOCALID_VILLA_LOUNGE_GUARD, DIR_SOUTH)
+        applymovement(OBJ_EVENT_ID_PLAYER, PakLast_Movement_FaceUp)
+    } elif (var(VAR_0x8005) == 7) {
+        turnobject(LOCALID_VILLA_LOUNGE_GUARD, DIR_NORTH)
+        applymovement(OBJ_EVENT_ID_PLAYER, PakLast_Movement_FaceDown)
+    } elif (var(VAR_0x8004) == 5) {
+        turnobject(LOCALID_VILLA_LOUNGE_GUARD, DIR_WEST)
+        applymovement(OBJ_EVENT_ID_PLAYER, PakLast_Movement_FaceRight)
+    } else {
+        turnobject(LOCALID_VILLA_LOUNGE_GUARD, DIR_EAST)
+        applymovement(OBJ_EVENT_ID_PLAYER, PakLast_Movement_FaceLeft)
+    }
+    waitmovement(0)
+    call(PakLast_EventScript_LoungeBattle)
+    releaseall
+    end
+}
+
+script(local) PakLast_EventScript_LoungeBattle {
+    msgbox(format("Two days I've been under that sheet! Two days, pretending to be a chair, and I sneeze the minute you walk in!"))
+    trainerbattle_no_intro(TRAINER_PAK_GUARD_LOUNGE, PakLast_Text_LoungeDefeat)
+    msgbox(format("Take the key. I'm going to go and stand by a window."))
+    goto(PakLast_EventScript_GotKey)
+}
+
+script PakLast_EventScript_LoungeGuard {
+    lock
+    faceplayer
+    if (!defeated(TRAINER_PAK_GUARD_LOUNGE)) {
+        call(PakLast_EventScript_LoungeBattle)
+    } else {
+        msgbox(format("It's very dusty under there. You'd think a dust sheet would keep it off."))
+    }
+    release
+    end
+}
+
+script(local) PakLast_EventScript_GotKey {
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} got one of the two keys to the inner doors!"))
+    waitmessage
+    waitfanfare
+    closemessage
+    return
+}
+
+text PakLast_Text_LoungeDefeat { format("And now my legs have gone to sleep.") }
+
+// ---- The bedroom ----
+
+script PakLast_EventScript_BedroomGuard {
+    trainerbattle_single(TRAINER_PAK_GUARD_BEDROOM, PakLast_Text_BedroomIntro, PakLast_Text_BedroomDefeat, PakLast_EventScript_BedroomDefeated)
+    msgbox(format("Have a lie-down, if you like. It's a very good bed. He's never slept in it, not once."), MSGBOX_AUTOCLOSE)
+}
+
+script(local) PakLast_EventScript_BedroomDefeated {
+    msgbox(format("Here, take the key. And have a lie-down first, if you like. It's a very good bed. He's never slept in it, not once."))
+    call(PakLast_EventScript_GotKey)
+    release
+    end
+}
+
+text PakLast_Text_BedroomIntro { format("Ssh! I'm guarding the bed.\pI do my best guarding lying down. For you, I suppose I'll have to stand up.") }
+text PakLast_Text_BedroomDefeat { format("I'll feel that in the morning.") }
+
+// ---- 6. Pak ----
+
+script PakLast_EventScript_Pak {
+    lock
+    msgbox(format("Four hundred and five. Four hundred and six…"))
+    faceplayer
+    msgbox(format("You've made me lose count again. I heard you coming, one guard at a time. I count those as well. I can't seem to help it.\pSo you've found out who pays the bills."))
+    msgbox(format("People come to me with ideas, and I lend them the money. A hotelier wanted a casino. A scientist wanted a tower. A very nice young Champion wanted a park, and still thinks the money came from a charity.\pTwo of those went rather badly. I never hurt anybody, you understand. I only paid for it."))
+    msgbox(format("And then there's you. You've never asked me for anything, and you've cost me more than all of them.\pShall we settle the account?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Take as long as you like. I'll only charge you interest."))
+        closemessage
+        turnobject(VAR_LAST_TALKED, DIR_NORTH)
+        release
+        end
+    }
+    msgbox(format("Good. I do like a thing to be finished."))
+    trainerbattle_no_intro(TRAINER_PAK_LAST, PakLast_Text_PakDefeat)
+    msgbox(format("Do you know, that park has never made any money? Not one coin. People go in, they enjoy themselves, and they go home. It's a terrible investment.\pIt's the only thing I ever paid for that I was glad about. And I've never once been through the gate."))
+    msgbox(format("I bought this house for the view. I've never sat by the pool. I never even took the sheets off.\pIt ought to belong to somebody who'll have people round. Hold out your hand."))
+    closemessage
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} got the keys to Villa de Pula!"))
+    waitmessage
+    waitfanfare
+    setflag(FLAG_VILLA_KEYS)
+    setvar(VAR_TEMP_1, 1)
+    msgbox(format("Don't thank me. It's on loan, until I'm back with a better offer. And I will be back.\pKeep the park open. And somebody there wants a lift, I believe. Let them have it."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    removeobject(VAR_LAST_TALKED)
+    playse(SE_DOOR)
+    waitse
+    delay(40)
+    fadescreen(FADE_FROM_BLACK)
+    release
+    end
+}
+
+text PakLast_Text_PakDefeat { format("The account is closed.") }
+
+// ---- Afterwards: three of the guards have found other work ----
+
+script PakLast_EventScript_Doorkeeper {
+    msgbox(format("I've got a new contract. It says the owner is receiving visitors. I've read it twice, to make sure."), MSGBOX_NPC)
+}
+
+script PakLast_EventScript_BeachGuard {
+    msgbox(format("Fresh air! Sunshine! Nothing on top of my head! I'm never going indoors again."), MSGBOX_NPC)
+}
+
+script PakLast_EventScript_CafeGuard {
+    msgbox(format("I work here now. I'm meant to turn people away when it's full.\pIt hasn't been full yet. I'm ready, though."), MSGBOX_NPC)
+}
+
+// ---- The debug menu ----
+
+// The papers, the park, the bills, then everybody but Pak beaten, then none of it and the keys taken back.
+// Leave the map and come back to see it
+script PakLast_EventScript_DebugNextStep {
+    if (!flag(FLAG_PAK_LAST_PAPERS)) {
+        setflag(FLAG_PAK_LAST_PAPERS)
+        msgbox(format("Pak's end: Stern has shown you the papers. Ask at the Battle Park."))
+    } elif (!flag(FLAG_PAK_LAST_PARK)) {
+        setflag(FLAG_PAK_LAST_PARK)
+        msgbox(format("Pak's end: the Spire's guide has sent you to Battle Resort. Try the inn."))
+    } elif (!flag(FLAG_PAK_LAST_BILLS)) {
+        setflag(FLAG_PAK_LAST_BILLS)
+        msgbox(format("Pak's end: the guards will battle you."))
+    } elif (!defeated(TRAINER_PAK_GUARD_BEDROOM) && !flag(FLAG_VILLA_KEYS)) {
+        settrainerflag(TRAINER_PAK_GUARD_BRIDGE)
+        settrainerflag(TRAINER_PAK_GUARD_STEPS)
+        settrainerflag(TRAINER_PAK_GUARD_GARDEN)
+        settrainerflag(TRAINER_PAK_GUARD_POOL)
+        settrainerflag(TRAINER_PAK_GUARD_HALL_1)
+        settrainerflag(TRAINER_PAK_GUARD_HALL_2)
+        settrainerflag(TRAINER_PAK_GUARD_LOUNGE)
+        settrainerflag(TRAINER_PAK_GUARD_BEDROOM)
+        msgbox(format("Pak's end: every guard's beaten. Pak's in the trophy room."))
+    } else {
+        clearflag(FLAG_PAK_LAST_PAPERS)
+        clearflag(FLAG_PAK_LAST_PARK)
+        clearflag(FLAG_PAK_LAST_BILLS)
+        cleartrainerflag(TRAINER_PAK_GUARD_BRIDGE)
+        cleartrainerflag(TRAINER_PAK_GUARD_STEPS)
+        cleartrainerflag(TRAINER_PAK_GUARD_GARDEN)
+        cleartrainerflag(TRAINER_PAK_GUARD_POOL)
+        cleartrainerflag(TRAINER_PAK_GUARD_HALL_1)
+        cleartrainerflag(TRAINER_PAK_GUARD_HALL_2)
+        cleartrainerflag(TRAINER_PAK_GUARD_LOUNGE)
+        cleartrainerflag(TRAINER_PAK_GUARD_BEDROOM)
+        cleartrainerflag(TRAINER_PAK_LAST)
+        if (flag(FLAG_VILLA_KEYS)) {
+            callnative(Villa_DebugKeys)
+        }
+        msgbox(format("Pak's end: back to the start. Any villa keys have been taken away, with the furniture in it."))
+    }
+    release
+    end
+}

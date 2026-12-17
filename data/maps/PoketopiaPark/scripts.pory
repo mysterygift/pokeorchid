@@ -33,7 +33,7 @@ script PoketopiaPark_EventScript_Sign_Gateway {
 }
 
 script PoketopiaPark_EventScript_Guide {
-    msgbox(format("Welcome to the Battle Park! There are six attractions, and every one of them is a battle.\pGo up the main street to the big plaza. You can see the Spire from anywhere, so nobody stays lost for long."), MSGBOX_NPC)
+    goto(PakLast_EventScript_ParkGuide)
 }
 
 script PoketopiaPark_EventScript_BalloonSeller {
@@ -61,7 +61,7 @@ script PoketopiaPark_EventScript_Prize {
 }
 
 script PoketopiaPark_EventScript_RichBoy {
-    msgbox(format("Papa says one person paid for all of this. The park, the Spire, the lot. He won't tell me who."), MSGBOX_NPC)
+    goto(PakLast_EventScript_ParkRichBoy)
 }
 
 script PoketopiaPark_EventScript_Photo {
@@ -81,7 +81,7 @@ script PoketopiaPark_EventScript_Lass {
 }
 
 script PoketopiaPark_EventScript_Expert {
-    msgbox(format("I come for the flowers. My grandson comes for the Spire. He comes back down much faster than he goes up."), MSGBOX_NPC)
+    goto(PakLast_EventScript_ParkExpert)
 }
 
 script PoketopiaPark_EventScript_Queue {

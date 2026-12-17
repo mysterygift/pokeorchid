@@ -5163,6 +5163,10 @@ u16 GetBattleBGM(void)
          && (TRAINER_BATTLE_PARAM.opponentA == TRAINER_CYNTHIA_LAKE || TRAINER_BATTLE_PARAM.opponentA == TRAINER_CYNTHIA_CAFE))
             return MUS_ORCHID_VS_CYNTHIA;
 
+        // Tycoon Pak's last battle ends the story. His first, in the casino, has the usual music
+        if (!(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL)) && TRAINER_BATTLE_PARAM.opponentA == TRAINER_PAK_LAST)
+            return MUS_RG_VS_CHAMPION;
+
         switch (trainerClass)
         {
         case TRAINER_CLASS_AQUA_LEADER:

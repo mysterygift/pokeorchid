@@ -613,15 +613,15 @@
 #define TRAINER_GRUNT_SPACE_CENTER_6        589  // FREE
 #define TRAINER_GRUNT_SPACE_CENTER_7        590  // FREE
 #define TRAINER_MACEY                       591
-#define TRAINER_BRENDAN_RUSTBORO_TREECKO    592  // FREE
-#define TRAINER_BRENDAN_RUSTBORO_MUDKIP     593  // FREE
-#define TRAINER_PAXTON                      594  // FREE
-#define TRAINER_ISABELLA                    595  // FREE
-#define TRAINER_GRUNT_WEATHER_INST_5        596  // FREE
-#define TRAINER_TABITHA_MT_CHIMNEY          597  // FREE
-#define TRAINER_JONATHAN                    598  // FREE
-#define TRAINER_BRENDAN_RUSTBORO_TORCHIC    599  // FREE
-#define TRAINER_MAY_RUSTBORO_MUDKIP         600  // FREE
+#define TRAINER_PAK_GUARD_BRIDGE            592  // Orchid: Tycoon Pak, part two. The little bridge (was TRAINER_BRENDAN_RUSTBORO_TREECKO)
+#define TRAINER_PAK_GUARD_STEPS             593  // Orchid: Tycoon Pak, part two. The villa's steps (was TRAINER_BRENDAN_RUSTBORO_MUDKIP)
+#define TRAINER_PAK_GUARD_GARDEN            594  // Orchid: Tycoon Pak, part two. The gravel garden (was TRAINER_PAXTON)
+#define TRAINER_PAK_GUARD_POOL              595  // Orchid: Tycoon Pak, part two. The poolside (was TRAINER_ISABELLA)
+#define TRAINER_PAK_GUARD_HALL_1            596  // Orchid: Tycoon Pak, part two. The hall, with the next one (was TRAINER_GRUNT_WEATHER_INST_5)
+#define TRAINER_PAK_GUARD_HALL_2            597  // Orchid: Tycoon Pak, part two. The hall (was TRAINER_TABITHA_MT_CHIMNEY)
+#define TRAINER_PAK_GUARD_LOUNGE            598  // Orchid: Tycoon Pak, part two. The lounge, under a dust sheet (was TRAINER_JONATHAN)
+#define TRAINER_PAK_GUARD_BEDROOM           599  // Orchid: Tycoon Pak, part two. The bedroom (was TRAINER_BRENDAN_RUSTBORO_TORCHIC)
+#define TRAINER_PAK_LAST                    600  // Orchid: Tycoon Pak, part two. Pak himself, the last battle of the story (was TRAINER_MAY_RUSTBORO_MUDKIP)
 #define TRAINER_MAXIE_MAGMA_HIDEOUT         601  // FREE
 #define TRAINER_MAXIE_MT_CHIMNEY            602  // FREE
 #define TRAINER_ROHANI                      603

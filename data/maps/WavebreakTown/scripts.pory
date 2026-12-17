@@ -44,6 +44,7 @@ script WavebreakTown_EventScript_Npc7 {
 script WavebreakTown_EventScript_Stern {
     lock
     faceplayer
+    call(PakLast_EventScript_Stern)
     if (var(VAR_TIKSI_STORY) < 3) {
         msgbox(format("There you are, {PLAYER}. Look at this old tub. Not much, is she?\pShe's a smuggling ship. Team Torrent ran her out of this dock at night, when nobody was left in Wavebreak to ask questions."))
         msgbox(format("I've read her log. It's the same course every time: Tiksi, the land across the water. Tosa and Tiksi have hardly spoken in a hundred years.\pHer last crossing took a full crew over. She came back with barely enough hands to steer."))

@@ -70,47 +70,49 @@ WavebreakTown_EventScript_Stern::
 # 46 "data/maps/WavebreakTown/scripts.pory"
 	faceplayer
 # 47 "data/maps/WavebreakTown/scripts.pory"
+	call PakLast_EventScript_Stern
+# 48 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_TIKSI_STORY, 3
 	goto_if_lt WavebreakTown_EventScript_Stern_2
 WavebreakTown_EventScript_Stern_1:
-# 53 "data/maps/WavebreakTown/scripts.pory"
-	msgbox WavebreakTown_EventScript_Stern_Text_3, MSGBOX_YESNO
 # 54 "data/maps/WavebreakTown/scripts.pory"
+	msgbox WavebreakTown_EventScript_Stern_Text_3, MSGBOX_YESNO
+# 55 "data/maps/WavebreakTown/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq WavebreakTown_EventScript_Stern_5
-# 59 "data/maps/WavebreakTown/scripts.pory"
-	msgbox WavebreakTown_EventScript_Stern_Text_5
 # 60 "data/maps/WavebreakTown/scripts.pory"
-	closemessage
+	msgbox WavebreakTown_EventScript_Stern_Text_5
 # 61 "data/maps/WavebreakTown/scripts.pory"
-	playse SE_SHIP
+	closemessage
 # 62 "data/maps/WavebreakTown/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	playse SE_SHIP
 # 63 "data/maps/WavebreakTown/scripts.pory"
-	delay 60
+	fadescreen FADE_TO_BLACK
 # 64 "data/maps/WavebreakTown/scripts.pory"
-	warpsilent MAP_FURONG_VILLAGE, 22, 11
+	delay 60
 # 65 "data/maps/WavebreakTown/scripts.pory"
-	waitstate
+	warpsilent MAP_FURONG_VILLAGE, 22, 11
 # 66 "data/maps/WavebreakTown/scripts.pory"
+	waitstate
+# 67 "data/maps/WavebreakTown/scripts.pory"
 	release
 	return
 
 WavebreakTown_EventScript_Stern_2:
-# 48 "data/maps/WavebreakTown/scripts.pory"
-	msgbox WavebreakTown_EventScript_Stern_Text_0
 # 49 "data/maps/WavebreakTown/scripts.pory"
-	msgbox WavebreakTown_EventScript_Stern_Text_1
+	msgbox WavebreakTown_EventScript_Stern_Text_0
 # 50 "data/maps/WavebreakTown/scripts.pory"
-	msgbox WavebreakTown_EventScript_Stern_Text_2
+	msgbox WavebreakTown_EventScript_Stern_Text_1
 # 51 "data/maps/WavebreakTown/scripts.pory"
+	msgbox WavebreakTown_EventScript_Stern_Text_2
+# 52 "data/maps/WavebreakTown/scripts.pory"
 	setvar VAR_TIKSI_STORY, 3
 	goto WavebreakTown_EventScript_Stern_1
 
 WavebreakTown_EventScript_Stern_5:
-# 55 "data/maps/WavebreakTown/scripts.pory"
-	msgbox WavebreakTown_EventScript_Stern_Text_4
 # 56 "data/maps/WavebreakTown/scripts.pory"
+	msgbox WavebreakTown_EventScript_Stern_Text_4
+# 57 "data/maps/WavebreakTown/scripts.pory"
 	release
 	end
 
@@ -159,7 +161,7 @@ WavebreakTown_EventScript_Npc7_Text_0:
 	.string "out there.$"
 
 WavebreakTown_EventScript_Stern_Text_0:
-# 48 "data/maps/WavebreakTown/scripts.pory"
+# 49 "data/maps/WavebreakTown/scripts.pory"
 	.string "There you are, {PLAYER}. Look at this\n"
 	.string "old tub. Not much, is she?\p"
 	.string "She's a smuggling ship. Team Torrent ran\n"
@@ -168,7 +170,7 @@ WavebreakTown_EventScript_Stern_Text_0:
 	.string "questions.$"
 
 WavebreakTown_EventScript_Stern_Text_1:
-# 49 "data/maps/WavebreakTown/scripts.pory"
+# 50 "data/maps/WavebreakTown/scripts.pory"
 	.string "I've read her log. It's the same course\n"
 	.string "every time: Tiksi, the land across the\l"
 	.string "water. Tosa and Tiksi have hardly\l"
@@ -178,7 +180,7 @@ WavebreakTown_EventScript_Stern_Text_1:
 	.string "to steer.$"
 
 WavebreakTown_EventScript_Stern_Text_2:
-# 50 "data/maps/WavebreakTown/scripts.pory"
+# 51 "data/maps/WavebreakTown/scripts.pory"
 	.string "So most of them are still there, and I\n"
 	.string "want to know why. The League has no say\l"
 	.string "in Tiksi, but a Champion can go where\l"
@@ -190,14 +192,14 @@ WavebreakTown_EventScript_Stern_Text_2:
 	.string "over there.$"
 
 WavebreakTown_EventScript_Stern_Text_3:
-# 53 "data/maps/WavebreakTown/scripts.pory"
+# 54 "data/maps/WavebreakTown/scripts.pory"
 	.string "She still floats, and I know the course.\n"
 	.string "Shall we sail for Tiksi?$"
 
 WavebreakTown_EventScript_Stern_Text_4:
-# 55 "data/maps/WavebreakTown/scripts.pory"
+# 56 "data/maps/WavebreakTown/scripts.pory"
 	.string "Take your time. I'll see to her engine.$"
 
 WavebreakTown_EventScript_Stern_Text_5:
-# 59 "data/maps/WavebreakTown/scripts.pory"
+# 60 "data/maps/WavebreakTown/scripts.pory"
 	.string "Then come aboard. Mind the third plank.$"

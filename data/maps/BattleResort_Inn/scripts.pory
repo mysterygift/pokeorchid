@@ -21,7 +21,7 @@ script BattleResort_Inn_EventScript_Keeper {
 }
 
 script BattleResort_Inn_EventScript_Businessman {
-    msgbox(format("My letters keep going to the villa by mistake. And I keep getting theirs.\pAll bills, and every one of them enormous."), MSGBOX_NPC)
+    goto(PakLast_EventScript_InnBusinessman)
 }
 
 script BattleResort_Inn_EventScript_Woman {

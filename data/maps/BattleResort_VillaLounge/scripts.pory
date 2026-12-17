@@ -4,6 +4,7 @@ mapscripts BattleResort_VillaLounge_MapScripts {
         call(SecretBase_EventScript_SetDecorationFlags)
         callnative(Cottage_EnterRoom)
         setvar(VAR_SECRET_BASE_INITIALIZED, 0)
+        call(PakLast_EventScript_PlaceLounge)
     }
     MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
         VAR_SECRET_BASE_INITIALIZED, 0: SecretBase_EventScript_InitDecorations

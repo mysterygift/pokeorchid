@@ -443,6 +443,7 @@ gStdScripts_End::
 	.include "data/maps/BattleResort_Syndicate/scripts.inc"
 	.include "data/maps/BattleResort_SyndicateSpa/scripts.inc"
 	.include "data/maps/BattleResort_ContestHall/scripts.inc"
+	.include "data/scripts/tycoon_pak_last.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiPartnerRoom/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiCorridor/scripts.inc"
 	.include "data/maps/BattleFrontier_BattleTowerMultiBattleRoom/scripts.inc"

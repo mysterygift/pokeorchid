@@ -1,6 +1,9 @@
 // Battle Resort's café: one battle a day with a guest, who depends on the day of the week
 mapscripts BattleResort_Cafe_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        if (!defeated(TRAINER_PAK_LAST)) {
+            setflag(FLAG_TEMP_2) // hides the villa's old guard
+        }
         specialvar(VAR_TEMP_1, Script_GetDayOfWeek)
         switch (var(VAR_TEMP_1)) {
             case WEEKDAY_MON:

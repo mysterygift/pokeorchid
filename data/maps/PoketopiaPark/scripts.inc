@@ -52,7 +52,7 @@ PoketopiaPark_EventScript_Sign_Gateway::
 
 PoketopiaPark_EventScript_Guide::
 # 36 "data/maps/PoketopiaPark/scripts.pory"
-	msgbox PoketopiaPark_EventScript_Guide_Text_0, MSGBOX_NPC
+	goto PakLast_EventScript_ParkGuide
 	return
 
 
@@ -94,7 +94,7 @@ PoketopiaPark_EventScript_Prize::
 
 PoketopiaPark_EventScript_RichBoy::
 # 64 "data/maps/PoketopiaPark/scripts.pory"
-	msgbox PoketopiaPark_EventScript_RichBoy_Text_0, MSGBOX_NPC
+	goto PakLast_EventScript_ParkRichBoy
 	return
 
 
@@ -124,7 +124,7 @@ PoketopiaPark_EventScript_Lass::
 
 PoketopiaPark_EventScript_Expert::
 # 84 "data/maps/PoketopiaPark/scripts.pory"
-	msgbox PoketopiaPark_EventScript_Expert_Text_0, MSGBOX_NPC
+	goto PakLast_EventScript_ParkExpert
 	return
 
 
@@ -292,15 +292,6 @@ PoketopiaPark_EventScript_Sign_Gateway_Text_0:
 # 32 "data/maps/PoketopiaPark/scripts.pory"
 	.string "BATTLE PARK\nUp the main street: all attractions.\pWay out: the avenue, the coast road\nand trains.$"
 
-PoketopiaPark_EventScript_Guide_Text_0:
-# 36 "data/maps/PoketopiaPark/scripts.pory"
-	.string "Welcome to the Battle Park! There are\n"
-	.string "six attractions, and every one of them\l"
-	.string "is a battle.\p"
-	.string "Go up the main street to the big plaza.\n"
-	.string "You can see the Spire from anywhere, so\l"
-	.string "nobody stays lost for long.$"
-
 PoketopiaPark_EventScript_BalloonSeller_Text_0:
 # 40 "data/maps/PoketopiaPark/scripts.pory"
 	.string "Balloons! Get your balloons! They don't\n"
@@ -332,12 +323,6 @@ PoketopiaPark_EventScript_Prize_Text_0:
 	.string "It's three hoops a go. I've spent more\n"
 	.string "than that toy costs. It's the principle.$"
 
-PoketopiaPark_EventScript_RichBoy_Text_0:
-# 64 "data/maps/PoketopiaPark/scripts.pory"
-	.string "Papa says one person paid for all of\n"
-	.string "this. The park, the Spire, the lot. He\l"
-	.string "won't tell me who.$"
-
 PoketopiaPark_EventScript_Photo_Text_0:
 # 68 "data/maps/PoketopiaPark/scripts.pory"
 	.string "Hold it there. Ears up. Lovely! That's\n"
@@ -359,12 +344,6 @@ PoketopiaPark_EventScript_Lass_Text_0:
 	.string "We're off to the Night Safari after\n"
 	.string "this. It's down at Pokétopia Gate, and\l"
 	.string "it only starts after dark.$"
-
-PoketopiaPark_EventScript_Expert_Text_0:
-# 84 "data/maps/PoketopiaPark/scripts.pory"
-	.string "I come for the flowers. My grandson\n"
-	.string "comes for the Spire. He comes back down\l"
-	.string "much faster than he goes up.$"
 
 PoketopiaPark_EventScript_Queue_Text_0:
 # 88 "data/maps/PoketopiaPark/scripts.pory"

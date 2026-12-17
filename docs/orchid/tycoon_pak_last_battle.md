@@ -1,6 +1,6 @@
 # Tycoon Pak, part two: his guards and the last battle
 
-Status: a plan (17 December 2026), nothing built. This is phase **P2** on the tracker. It picks up where `tycoon_pak.md` (part one, **P1**) leaves off, and ends the game's story.
+Status: **built and tested on `claude/battle-resort-villa` (17 December 2026), not on `dev`.** This is phase **P2** on the tracker. It picks up where `tycoon_pak.md` (part one, **P1**) leaves off, and ends the game's story. It waits for P1 and for Choi's part two (**C2**): see "Before it goes on dev".
 
 The rooms, the town and what the villa brings to it are built already: see `battle_resort.md`.
 
@@ -13,46 +13,53 @@ The rooms, the town and what the villa brings to it are built already: see `batt
 
 ## How it plays out
 
-`VAR_PAK_STORY` carries on from P1's 5 (`PAK_STORY_HOLON`).
+Three flags have the trail, and the trainers' own flags say who's beaten. `FLAG_VILLA_KEYS` ends it.
 
-| Step | Where | What happens | `VAR_PAK_STORY` |
+| Step | Where | What happens | Sets |
 |---|---|---|---|
-| 1 | Wavebreak's old dock | **Captain Stern has Faba's papers.** Holon's head of research sent them. Somebody paid for that whole tower, and every page has the abacus on it. Pak said he had "a park to look at" | 6, `PAK_STORY_PAPERS` |
-| 2 | Battle Park | **Everybody points up.** Ask who owns the park and people say "the Tycoon", and look at the Spire | 6 |
-| 3 | The Spire's lobby | **The guide laughs.** The Spire Tycoon has never had any money, only a title. The bills go to the resort, every week | 7, `PAK_STORY_PARK` |
-| 4 | The Cove Inn | **The man with the wrong letters.** He's been given one of the villa's again. It's a bill for the Battle Park, with an abacus on it | 8, `PAK_STORY_BILLS` |
-| 5 | The headland | **The guards,** from the little bridge to the villa's own rooms | 8 |
-| 6 | The trophy room | **Pak,** and the keys | 9, `PAK_STORY_KEYS` |
+| 1 | Wavebreak's old dock | **Captain Stern has Faba's papers.** Holon's head of research sent them. Somebody paid for that whole tower, and every page has the abacus on it. Some of the Battle Park's bills got in with them | `FLAG_PAK_LAST_PAPERS` |
+| 2 | Battle Park | **Everybody points up.** Ask who owns the park and people say "the Tycoon", and look at the Spire | |
+| 3 | The Spire's lobby | **The guide laughs.** The Spire Tycoon has never had any money, only a title. The bills go to the resort, every week | `FLAG_PAK_LAST_PARK` |
+| 4 | The Cove Inn | **The man with the wrong letters.** He's been given one of the villa's again. It's a bill for the Battle Park, with an abacus on it | `FLAG_PAK_LAST_BILLS` |
+| 5 | The headland | **The guards,** from the little bridge to the villa's own rooms | |
+| 6 | The trophy room | **Pak,** and the keys | `FLAG_VILLA_KEYS` |
 
 - **Stern says where to go next** whenever he's asked, so nobody gets stuck.
 - **Steps 2 to 4 are talk, with no battles.** A player who knows the island can do them in a few minutes.
 - **Before step 4 nothing changes at the resort.** The guards turn people away, as they do now, and a player who goes there early learns only that the owner isn't receiving visitors.
 
-## What has to come first: one check
+## Before it goes on dev
 
-`PakStory_EventScript_CheckLastPart`, in `data/scripts/tycoon_pak.pory`, is the only place that decides whether step 1 can start. It needs all three:
+`PakLast_EventScript_CheckReady`, in `data/scripts/tycoon_pak_last.pory`, is the only place that decides whether step 1 can start. It needs all three:
 
-| | How it's told |
-|---|---|
-| Part one is finished | `VAR_PAK_STORY` is 5 |
-| Faba is beaten | `FLAG_HOLON_FABA_DEFEATED` |
-| **Choi is beaten for good (C2)** | **Not built.** Until it is, the check always says no |
+| | How it's told | Now |
+|---|---|---|
+| Part one is finished | `PakLast_EventScript_PartOneIsFinished` | **Always no** |
+| Faba is beaten | `FLAG_HOLON_FABA_DEFEATED` | Real |
+| Choi is beaten for good (C2) | `PakLast_EventScript_ChoiIsFinished` | **Always no** |
 
-Choi's line gets a name of its own, `PakStory_EventScript_ChoiIsFinished`, so C2 only has to change that one script to look at its own flag. It covers Matt too, as Choi's part two only opens once Matt is beaten.
+Choi's check covers Matt too, as Choi's part two only opens once Matt is beaten. Until both are real nobody can start this without the debug menu, but the villa's bridge guard and the rest are there to see.
 
-**P2 stays off `dev` until that line is real.** The debug menu can start any step without it.
+**When P1 and C2 are both on `dev`:**
+
+1. Merge `dev` into the branch.
+2. `PartOneIsFinished`: yes if `VAR_PAK_STORY` is `PAK_STORY_HOLON`. `ChoiIsFinished`: yes if C2's own flag is set. Both are marked `TODO(merge)`.
+3. Stern's talk is in two scripts. Mine is called first, then part one's. Once the papers have been shown, part one's `PakStory_EventScript_SternAfter` shouldn't go on to say "keep an eye open for that little abacus". The Krabby he offers there must stay.
+4. Give the counting room's teller in Juran a new line for afterwards. It was left out, because part one changes the same script.
+5. Build, so the `.inc` files are made again, and play steps 1 to 4 without the debug menu.
+6. If Choi's last battle ends up above Lv 74, put Pak two levels ahead of it.
 
 ## The guards
 
 | | Where | Who | What happens |
 |---|---|---|---|
-| 1 | The little bridge | Black Belt | Turns everyone away until step 4. Then it's the first battle |
-| 2 | The villa's steps | Ace Trainer | Can't be avoided, even by surfing. **Beating them opens the villa's front door** |
-| 3 | The gravel garden | Ace Trainer | Walks up and down, and sees a few squares ahead. Can be slipped past |
-| 4 | The poolside | Black Belt | Off duty by the loungers. Only battles if you talk to them, and say yes |
-| 5, 6 | The hall | Two Ace Trainers | A double battle in front of the inner doors. They're standing there because the doors have **two locks** |
-| 7 | The lounge | Black Belt | Has one key. Under a dust sheet, and looks like furniture until you walk past |
-| 8 | The bedroom | Expert | Has the other key. Beaten, they let you lie down, and the bed heals the team |
+| 1 | The little bridge | Black Belt Boon Leng | Turns everyone away until step 4. Then it's the first battle |
+| 2 | The villa's steps | Ace Trainer Farah | Can't be avoided, even by surfing. **Beating them opens the villa's front door** |
+| 3 | The gravel garden | Ace Trainer Kelvin | Walks up and down, and sees a few squares ahead. Can be slipped past |
+| 4 | The poolside | Black Belt Siva | Off duty, with feet in the pool. The way there is round the back of the house. Only battles if you talk to them, and say yes |
+| 5, 6 | The hall | Ace Trainers Marcus and Nadia | A double battle in front of the inner doors. They're standing there because the doors have **two locks**. A player with one Pokémon to send out battles them one after the other |
+| 7 | The lounge | Black Belt Zul | Has one key. Under a dust sheet, and looks like furniture until you walk past or press A |
+| 8 | The bedroom | Expert Mr Koh | Has the other key. Beaten, they let you lie down, and the bed heals the team |
 
 - **Five battles have to be fought:** 1, 2, 5 and 6 together, 7 and 8. The two keys are why the lounge and the bedroom can't be skipped.
 - **Beaten guards stay beaten.** Walk back to the Inn, heal, and carry on. If Pak wins, only his battle has to be fought again.
@@ -100,7 +107,7 @@ Plain, short and a little sad. He isn't Matt: he never hurt anybody himself, he 
 
 - The keys set `FLAG_VILLA_KEYS`, which takes the guards away, and the town starts to grow as it does now with the debug menu's keys.
 - **One guard stays on as the villa's doorkeeper.** Another turns up at the café, and a third on the beach.
-- The man at the inn finally gets his own letters. The guide at the Spire, Stern, the counting room's teller and the rich boy in the park each get a new line.
+- The man at the inn finally gets his own letters. The guide at the Spire, Stern and the rich boy in the park each get a new line. The counting room's teller still needs one.
 - **The Spire Tycoon,** if the player ever gets to the top, mentions being mistaken for a banker.
 
 ## What it needs
@@ -108,25 +115,34 @@ Plain, short and a little sad. He isn't Matt: he never hurt anybody himself, he 
 | | |
 |---|---|
 | **Maps** | None. The resort and the villa's four rooms, with people added |
-| **New art** | One small sprite: a guard-sized thing under a dust sheet, in the colours of the sheets already in the rooms. Two passes, like everything else |
-| **Trainers** | Nine slots from the 209 marked free: eight guards and Pak |
-| **Save** | Nothing new. `VAR_PAK_STORY` has the story, the trainers' own flags say who's beaten, and `FLAG_VILLA_KEYS` is there already |
-| **Scripts** | `data/scripts/tycoon_pak.pory`, beside part one's |
+| **New art** | None. The guard under the dust sheet is a fifth sheeted chair, from the four already in the lounge |
+| **Trainers** | Nine slots that were marked free: 592 to 600 |
+| **Save** | Three flags nothing used: 0x29E to 0x2A0. No new variable |
+| **Scripts** | `data/scripts/tycoon_pak_last.pory`, a file of its own. The hidden guard is in `src/villa.c` |
 | **Music** | The last battle uses the FireRed Champion's theme, which no battle in the game uses now |
-| **Debug menu** | "Pak: next step" goes on through the new steps. "Villa: keys, or start over" stays |
+| **Debug menu** | "Pak's end: next step": the papers, the park, the bills, every guard beaten, back to the start. "Villa: keys, or start over" stays |
 
-**Maps it touches:** Wavebreak Town's dock (through part one's script), Pokétopia Park, the Battle Spire's lobby, the Cove Inn, Battle Resort, the villa's four rooms and Holon's research tower (one line).
+**Maps it touches:** Wavebreak Town's dock, Pokétopia Park, the Battle Spire's lobby, the Cove Inn, Battle Resort, the villa's four rooms and Holon's research tower (one line).
 
-## To test
+## Tested in the emulator
 
-- Every step in order, and each place visited too early.
-- The check says no for each of its three reasons, one at a time.
-- Surfing round the bridge, to the beach below the steps and to the spring. None should reach the villa without beating guard 2.
-- The hall's double battle with a team of one, and with only one Pokémon still standing.
-- Losing to each guard and to Pak, then coming back.
-- The rooms' furniture code with people in the rooms: battles in a secret base room are new. Then the keys, the sheets off, and a room furnished as usual.
-- The keys from the debug menu with no story played, and the other way round.
-- A save where the player had the debug keys before P2.
+- Stern's scene with both checks forced to yes in a test copy, and what he says at each step. With them as they are, he says nothing new.
+- Every step of the trail, and the bridge, the steps and the villa's rooms visited too early.
+- All eight guards and Pak beaten. The hall as a double battle, and one after the other with one Pokémon.
+- The garden guard seeing the player. The poolside guard told no, then yes.
+- The inner doors with no keys, one and two. The dust sheet from all four sides.
+- Losing to Pak: the guards stay beaten, and only Pak has to be battled again.
+- Saving in the lounge with the guard still hidden, and loading it.
+- The sheets, the catalogue and the bed refuse the player before it's their turn, and the sheets come off once the keys are theirs.
+- The debug menu's steps, its keys, and going back to the start.
+- The unit tests for the villa, the contest hall and the ribbons.
+
+**Not tested:**
+
+- Surfing round the bridge. The steps' guard was checked by coming down from the villa instead, with the story not started.
+- Losing to each guard in turn. They use the same battle command as Pak, or the game's ordinary one.
+- How hard the battles are. The test beat them by setting the other side's HP to 1.
+- A save from before this phase where the debug menu had already given the keys.
 
 ## Assumptions
 
@@ -137,5 +153,5 @@ Made without asking the owner. **Each is easy to change.**
 - **The villa's door opens when guard 2 is beaten,** because the guard has been told to let in anybody who can manage it.
 - **No credits afterwards.** They've been shown at the League, and the villa is the reward.
 - **Pak can't be battled again.** He's gone, vowing to return.
-- **Each guard gets a short first name,** chosen when they're built.
+- **The guards' names.**
 - The guards' classes, the teams, the levels, the music and all the words.

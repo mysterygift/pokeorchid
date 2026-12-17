@@ -115,7 +115,7 @@
     },
     {
       "local_id": "LOCALID_BATTLE_RESORT_STEPS_GUARD",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
       "x": 24,
       "y": 26,
       "elevation": 3,
@@ -490,6 +490,58 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "BattleResort_EventScript_BeachWingull",
       "flag": "FLAG_TEMP_RESORT_HIDE_CONTESTS"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "x": 19,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "PakLast_EventScript_Garden",
+      "flag": "FLAG_VILLA_KEYS"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 27,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PakLast_EventScript_Pool",
+      "flag": "FLAG_VILLA_KEYS"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 12,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PakLast_EventScript_Doorkeeper",
+      "flag": "FLAG_TEMP_RESORT_HIDE_GUARDS"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+      "x": 12,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PakLast_EventScript_BeachGuard",
+      "flag": "FLAG_TEMP_RESORT_HIDE_GUARDS"
     }
   ],
   "warp_events": [
@@ -572,7 +624,7 @@
       "x": 25,
       "y": 26,
       "elevation": 3,
-      "var": "VAR_TEMP_0",
+      "var": "VAR_TEMP_2",
       "var_value": "0",
       "script": "BattleResort_EventScript_StepsTrigger"
     }

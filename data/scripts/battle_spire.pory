@@ -6,6 +6,7 @@
 script BattleSpire_EventScript_Guide {
     lock
     faceplayer
+    call(PakLast_EventScript_SpireGuide)
     setvar(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_TOWER)
     setvar(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES)
     msgbox(format("Welcome to the Battle Spire! Climb 100 floors with three Pokémon. Beat the guard on each floor to open the stairs."))
@@ -164,7 +165,11 @@ script BattleSpire_EventScript_TopOnTransition {
 script BattleSpire_EventScript_Tycoon {
     lock
     faceplayer
-    msgbox(format("So you made it to the top. I am the Spire Tycoon, and this is as far as you go!"))
+    if (defeated(TRAINER_PAK_LAST)) {
+        msgbox(format("So you made it to the top. If you're looking for a banker, you've come to the wrong Tycoon. I get that a lot.\pI am the Spire Tycoon, and this is as far as you go!"))
+    } else {
+        msgbox(format("So you made it to the top. I am the Spire Tycoon, and this is as far as you go!"))
+    }
     callnative(OrchidSpire_PrepareFloorBattle)
     closemessage
     dofacilitytrainerbattle(FACILITY_BATTLE_TOWER)

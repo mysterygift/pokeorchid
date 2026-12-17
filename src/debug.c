@@ -426,6 +426,7 @@ extern const u8 Debug_EventScript_AllotmentFinishJobs[];
 extern const u8 Debug_EventScript_AllotmentCottage[];
 extern const u8 Debug_EventScript_VillaKeys[];
 extern const u8 Debug_EventScript_VillaNextStep[];
+extern const u8 PakLast_EventScript_DebugNextStep[];
 extern const u8 Debug_EventScript_AllotmentFurniture[];
 extern const u8 Debug_EventScript_TycoonAct[];
 extern const u8 Debug_EventScript_TycoonContract[];
@@ -831,6 +832,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Cottage: furniture"),       DebugAction_ExecuteScript, Debug_EventScript_AllotmentFurniture },
     { COMPOUND_STRING("Villa: keys, or start over"), DebugAction_ExecuteScript, Debug_EventScript_VillaKeys },
     { COMPOUND_STRING("Villa: the town's next step"), DebugAction_ExecuteScript, Debug_EventScript_VillaNextStep },
+    { COMPOUND_STRING("Pak's end: next step"),        DebugAction_ExecuteScript, PakLast_EventScript_DebugNextStep },
     { COMPOUND_STRING("Tycoon: next act"),         DebugAction_ExecuteScript, Debug_EventScript_TycoonAct },
     { COMPOUND_STRING("Tycoon: next contract"),    DebugAction_ExecuteScript, Debug_EventScript_TycoonContract },
     { COMPOUND_STRING("Tycoon: more grip"),        DebugAction_ExecuteScript, Debug_EventScript_TycoonGrip },

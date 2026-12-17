@@ -164,7 +164,7 @@ text HolonResearchTower_2F_Text_HeadDeclined {
 }
 
 text HolonResearchTower_2F_Text_HeadAfter {
-    format("Delta Species are proof of how much power sleeps under Holon. Raise that Eevee well.")
+    format("Delta Species are proof of how much power sleeps under Holon. Raise that Eevee well.\pI'm going through Faba's papers. Somebody was paying for all of this. I've an old friend across the sea who might know whose stamp it is, so I'll send them on.")
 }
 
 text HolonResearchTower_2F_Text_ReceivedEevee {

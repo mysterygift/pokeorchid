@@ -728,9 +728,9 @@
 #define FLAG_RESORT_HAS_SYNDICATE  0x29B // Battle Resort: the party's been, so the Ribbon Syndicate has the old palace (was FLAG_UNUSED_0x29B)
 #define FLAG_SYNDICATE_MEMBER  0x29C // Battle Resort: the player's shown the Ribbon Syndicate a ribbon (was FLAG_UNUSED_0x29C)
 #define FLAG_RESORT_HAS_CONTESTS  0x29D // Battle Resort: the whole villa's furnished, so the contest hall's open (was FLAG_UNUSED_0x29D)
-#define FLAG_UNUSED_0x29E  0x29E // Unused Flag
-#define FLAG_UNUSED_0x29F  0x29F // Unused Flag
-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
+#define FLAG_PAK_LAST_PAPERS             0x29E // Orchid: Tycoon Pak, part two (docs/orchid/tycoon_pak_last_battle.md): Stern has shown the player Faba's papers (was FLAG_UNUSED_0x29E)
+#define FLAG_PAK_LAST_PARK               0x29F // Orchid: the Spire's guide has said where the Battle Park's bills go (was FLAG_UNUSED_0x29F)
+#define FLAG_PAK_LAST_BILLS              0x2A0 // Orchid: the man at the Cove Inn has given Pak away, so the villa's guards will battle (was FLAG_UNUSED_0x2A0)
 #define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
 #define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
 #define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
@@ -1806,6 +1806,7 @@
 #define FLAG_TEMP_RESORT_HIDE_SHELLY            FLAG_TEMP_5
 #define FLAG_TEMP_RESORT_HIDE_SYNDICATE         FLAG_TEMP_6 // Orchid: hides the people the Ribbon Syndicate brings to the terraces
 #define FLAG_TEMP_RESORT_HIDE_CONTESTS          FLAG_TEMP_7 // Orchid: hides the people the contests bring, up there and on the beach
+#define FLAG_TEMP_RESORT_HIDE_GUARDS            FLAG_TEMP_8 // Orchid: hides the villa's old guards in their new jobs, until Pak's gone
 #define FLAG_TEMP_PINESTAMP_HIDE_MARKET         FLAG_TEMP_6 // Orchid: hides the market's sellers and shoppers while it is shut
 #define FLAG_TEMP_PINESTAMP_HIDE_GARDENER      FLAG_TEMP_8 // Orchid: hides the flower lover until the player has a bed at the allotments
 #define FLAG_TEMP_PINESTAMP_MARKET_OPEN         FLAG_TEMP_7 // Orchid: the market is set up; also hides the resident who sells there

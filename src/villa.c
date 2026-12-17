@@ -5,6 +5,7 @@
 #include "cottage.h"
 #include "decoration_inventory.h"
 #include "event_data.h"
+#include "field_camera.h"
 #include "fieldmap.h"
 #include "overworld.h"
 #include "string_util.h"
@@ -34,6 +35,7 @@ static const struct
 static const struct { u16 flag; u8 x, y; } sDoors[] =
 {
     {FLAG_VILLA_KEYS,          13, 11},
+    {TRAINER_FLAGS_START + TRAINER_PAK_GUARD_STEPS, 13, 11}, // the guard there has it opened
     {FLAG_VILLA_HAS_VISITORS,  37, 33},     // the furniture dealer's
     {FLAG_RESORT_HAS_SYNDICATE, 55, 24},    // the old palace
     {FLAG_RESORT_HAS_CONTESTS, 54, 9},      // the contest hall
@@ -178,6 +180,43 @@ void Villa_TakeOffSheets(void)
             gSpecialVar_0x8006++;
     }
     Cottage_PackEverything(); // nothing's out yet, so this only draws the room again
+}
+
+// Before the player has the keys, one of the lounge's dust sheets has a guard under it (data/scripts/tycoon_pak_last.pory)
+#define GUARD_SHEET_X 6
+#define GUARD_SHEET_Y 8
+static const u16 sGuardSheet[3][3] = // a sheeted chair's blocks, with its shadow. The first two rows and columns are solid
+{
+    {0x3AE, 0x3A8, 0x34F},
+    {0x3A9, 0x3AD, 0x350},
+    {0x351, 0x352, 0x353},
+};
+
+// Whenever src/cottage.c draws the room
+void Villa_HideGuard(void)
+{
+    u32 x, y;
+
+    if (FlagGet(FLAG_VILLA_KEYS) || FlagGet(FLAG_VILLA_SHEETS_OFF_LOUNGE) || HasTrainerBeenFought(TRAINER_PAK_GUARD_LOUNGE))
+        return;
+    for (y = 0; y < ARRAY_COUNT(sGuardSheet); y++)
+    {
+        for (x = 0; x < ARRAY_COUNT(sGuardSheet[y]); x++)
+            MapGridSetMetatileIdAt(GUARD_SHEET_X + x + MAP_OFFSET, GUARD_SHEET_Y + y + MAP_OFFSET, sGuardSheet[y][x] | (x < 2 && y < 2 ? MAPGRID_IMPASSABLE : 0));
+    }
+}
+
+void Villa_UncoverGuard(void)
+{
+    u32 x, y;
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+
+    for (y = GUARD_SHEET_Y; y < GUARD_SHEET_Y + ARRAY_COUNT(sGuardSheet); y++)
+    {
+        for (x = GUARD_SHEET_X; x < GUARD_SHEET_X + ARRAY_COUNT(sGuardSheet[0]); x++)
+            MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, layout->map[x + y * layout->width]);
+    }
+    DrawWholeMapView();
 }
 
 // ---------------------------------------------------------------- debug
