@@ -1,0 +1,10 @@
+// A holiday house on the second terrace
+mapscripts BattleResort_House1_MapScripts {}
+
+script BattleResort_House1_EventScript_Teacher {
+    msgbox(format("Thirty years of teaching, and now I get to sit on the floor and listen to the waterfall."), MSGBOX_NPC)
+}
+
+script BattleResort_House1_EventScript_Husband {
+    msgbox(format("She marks the crossword. In red pen."), MSGBOX_NPC)
+}

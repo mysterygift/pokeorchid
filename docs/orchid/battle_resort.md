@@ -1,6 +1,6 @@
 # Battle Resort and joining up Pokétopia
 
-A plan (started 16 December 2026). Phases B1 and B1b are built: the coast road, the avenue and its gateway, the Night Safari's entrance, and the Battle Park as a theme park. The rest isn't. It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
+A plan (started 16 December 2026). Phases B1, B1b and B2 are built: the coast road, the avenue and its gateway, the Night Safari's entrance, the Battle Park as a theme park, the boardwalk, and the resort as a sleepy town. Pak, the villa's inside and everything that follows aren't. It covers two things: how the places on Pokétopia island connect, and Battle Resort, the new town where Tycoon Pak hides and Villa de Pula stands.
 The story behind it is in `pinestamp_tycoon.md`, under "For later: Tycoon Pak and Tycoon Choi".
 
 Mockups: `dev_scripts/battle_resort/mockups/`. The resort and the boardwalk are the `r2_` files, drawn by `layouts.py` and `houses.py`. The island and the avenue are the `r3_` files, drawn by `bigisland.py`. They change nothing in the game.
@@ -43,7 +43,7 @@ The two loose ends of road look as if they were meant to meet.
 
 ### Faults found on the way
 
-Found by reading the maps and scripts. Phase B1 fixed 2 to 5; 1 waits for the resort's Exchange Corner.
+Found by reading the maps and scripts. Phase B1 fixed 2 to 5, and the resort's Exchange Corner fixed 1.
 
 1. **Battle Points can't be spent.** The facilities hand them out, but the prize counters and the move tutors who take them are in the old Battle Frontier, which nothing leads to any more.
 2. **Teleport can land you in the old Battle Frontier.** The Battle Park's Pokémon Centre still sets its return point on the old map outside. Blacking out is fine, because that puts you inside the Centre.
@@ -108,17 +108,20 @@ Built. The Safari Zone building stands in Pokétopia Gate where the Battle Park'
 
 ### The boardwalk
 
-See `r2_4_boardwalk.png`. 58 x 58 tiles, over open sea.
+Built: `ResortBoardwalk`, 58 x 58 tiles, over open sea. `installed_ResortBoardwalk.png` is the map as it stands; `r2_4_boardwalk.png` was the mockup.
 
 - **Two ways round.** From the snack stalls you can take the short way north, or the long way round a lagoon. They meet at the big deck.
-- **Trainers and holidaymakers are mixed.** The mockup has 18 trainers, 6 of them in the water, and 14 people who only talk.
-- **Off to the side:** a sandbar, a fishing pier and boat moorings, for items and a fishing spot.
-- **Corral City grows a little:** its beach carries on for 8 tiles into the route, then the decking starts.
-- **When it opens:** with the resort, after Tiksi. Until then the decking is "being mended" where it leaves the beach.
+- **18 trainers, Lv 64 to 67,** because it opens after Tiksi (trainers there reach 69, and Matt 72). Four are swimming and two are in rowing boats. Another 14 people only talk.
+- **Two stallholders** sell cold drinks and sweets that heal.
+- **Off to the side:** a sandbar (a Star Piece), moorings to the north (a PP Max), and a fishing pier.
+- **Surfing and fishing:** Lv 60 to 66 with Surf or the Super Rod, with Lapras, Palafin and Milotic.
+- **Corral City's wood carries on** down the route's west side, so the town doesn't end at a straight edge of water. The beach runs on for 8 tiles, then the decking starts.
+- **Corral City's sailor** now tells people about the boardwalk instead of a marina that isn't drawn.
+- **When it opens:** with the resort, after Tiksi. For now it's open for testing. Shutting only the decking won't do: a player can surf round it. The check belongs at the top of the boardwalk as well, or on the whole town.
 
 ## Battle Resort
 
-See `r2_2_layout_b.png`, and `r2_3_quiet_to_full.png` for the day the player gets the keys beside the finished town. 66 x 64 tiles. The boardwalk arrives at the bottom.
+Built as the sleepy town: `BattleResort`, 66 x 64 tiles. `installed_BattleResort.png` is the map as it stands. `r2_2_layout_b.png` was the mockup, and `r2_3_quiet_to_full.png` shows the day the player gets the keys beside the finished town. The boardwalk arrives at the bottom.
 
 | Level | Building | Before Pak is beaten | Afterwards |
 |---|---|---|---|
@@ -131,6 +134,19 @@ See `r2_2_layout_b.png`, and `r2_3_quiet_to_full.png` for the day the player get
 | | The old palace | Shut up | Ribbon syndicate |
 | **Top terrace** | House | Shut up | Contest hall |
 | **The headland** | Villa de Pula and its pool | Guarded: "The owner isn't receiving visitors" | The player's |
+
+What's in the game:
+
+- **Café Kopi Kosong** (`BattleResort_Cafe`): one battle a day. The guest depends on the weekday: Madam Ong (Mon, Fri), Lester (Tue, Sun), Rukmini (Wed, Sat) or Amir (Thu), Lv 68 to 70, four Pokémon each. Same room as the Changu café.
+- **The Cove Inn** (`BattleResort_Inn`): a free rest for the team. Blacking out still goes to the last Pokémon Centre, because the resort has none. Fly lands at its door.
+- **Exchange Corner:** the old Battle Frontier's room and its four counters, moved here, with the two move tutors who also take Battle Points.
+- **Two holiday houses** (`BattleResort_House1`, `_House2`), with people who want a chair to sit on and a Contest to watch.
+- **Four shut buildings:** the furniture dealer's, the palace, the contest hall and the villa. The first three have a line each when you try the door.
+- **Two guards:** one on the little bridge and one at the villa's steps. They say the owner isn't receiving visitors. You can surf round the bridge, so the one at the steps is the one that counts. A hedge by the spring stops anyone climbing the waterfall and walking on to the villa's lawn.
+- **The north shore is a belt of trees,** and the waterfall is fed by a spring. The mockup had grass cut off at the sea and a fall from nowhere.
+- **Region map:** Battle Resort is the square two above Corral City, with the boardwalk between them.
+
+Files: `resort.py` draws the two maps, `pack.py` turns a drawing into a tileset and a map, `install_resort.py` writes them. Don't run the last one again once the maps have been edited in Porymap.
 
 - **The villa is in sight from the start.** You reach it last, over a small bridge and up its own steps, past a raked gravel garden.
 - **When it opens:** with the Battle Park, after Tiksi.
@@ -173,6 +189,24 @@ Each step waits for the player to leave and come back, so the change is seen on 
 
 **The villa has four rooms:** a hall, a lounge, a bedroom, and a trophy room for ribbons and Battle Park symbols. Who comes to the party depends on who the player has helped: Pinestamp's farmers, the League, Shelly.
 
+### The villa's rooms
+
+Mockups only, from `villa_rooms.py`: `v1_1_rooms_pass1.png` (plain drawing), `v1_2_rooms_pass2.png` (perspective, shading and colour) and `v1_3_rooms_dust_sheets.png`. **Not approved yet.**
+
+| Room | Squares | What's fixed |
+|---|---|---|
+| Hall | 15 x 11 | Front step, a door to each of the other rooms |
+| Lounge | 16 x 12 | Sliding glass on to the pool and the sea, the furniture catalogue on its shelf |
+| Bedroom | 12 x 10 | The bed |
+| Trophy room | 13 x 11 | A case for ribbons, two shelves for Battle Park symbols, a red carpet for Pak's battle |
+
+Assumptions, made without asking the owner:
+
+- **The colours are the outside's:** white plaster, cedar slats and dark metal. No room in the game looked like that, so the walls, glass, doors and floor are new.
+- **The inner doors lead to the trophy room.** The lounge is on the left of the hall and the bedroom on the right.
+- **Dust sheets** are part of the room until the player takes the keys, then go. The player's own furniture never starts under one.
+- **One tileset for all four rooms.** The secret base's furniture needs blocks 0x200 to 0x343 and palettes 6 and 11, so the rooms have 188 blocks, 414 tiles and five palettes (7 to 10, and 12).
+
 ## What it needs
 
 | | |
@@ -181,7 +215,7 @@ Each step waits for the player to leave and come back, so the change is seen on 
 | **Tileset** | A new one for the resort, `gTileset_BattleResort`. The count is below |
 | **At the edges** | Each map draws its neighbour with its own tiles, so only sea, sand and decking go near a join, and the decking keeps Tosa Port's tile numbers |
 | **Save** | Four of the 20 secret base slots, and a few flags. The save gets no bigger |
-| **Region map** | The square north-east of Corral City, if it's free when we build |
+| **Region map** | Done: the two squares above Corral City |
 | **New art still to draw** | The villa's rooms. Mockups first |
 
 ### The Battle Park's tileset
@@ -199,21 +233,24 @@ Each step waits for the player to leave and come back, so the change is seen on 
 
 ### The resort's tileset
 
-There is room for 512 tiles and 7 palettes.
+`gTileset_BattleResort` uses 485 of 496 tiles, 354 of 512 blocks and all 7 palettes. (The last 16 of a town's 512 tiles are kept for opening doors.)
 
-| | Tiles | Palettes |
-|---|---|---|
-| Two houses, the villa and the pool (new) | 294 | 3 |
-| Battle Palace | 37 | 1 |
-| Raked gravel, rocks and stepping stones (Victory Village) | 49 | 1 |
-| Lanterns (Tosa Reserve) | 8 | 1 |
-| Decking (Tosa Port) | 35 | Shared with every town |
-| Beach parasols, yacht and café tables (Slateport, Pinestamp) | 49 | 1, if the café tables and red trees are matched to the parasols' colours |
-| **Total** | **472** | **7** |
+| Palette | What uses it |
+|---|---|
+| 6 | Parasols, café tables, the yacht |
+| 7 | White houses, the villa, and the cobbles |
+| 8 | Lanterns |
+| 9 | Grey houses |
+| 10 | The pool |
+| 11 | The palace, and the red trees |
+| 12 | Raked gravel, rocks, stepping stones |
 
-- **It fits, with 40 tiles spare and no palette spare.** Nothing with new colours can be added later.
-- **The boardwalk needs a small set of its own**, with the decking, parasols and lanterns in the same places. Its two snack stalls are another 66 tiles, which would not fit in the resort's.
-- The red trees are the ordinary tree recoloured. They share its shape but may need up to about 12 tiles of their own.
+- **It fits, with 11 tiles spare and no palette spare.** Nothing with new colours can be added later. If V2 or V3 need room, the yacht is 11 tiles and the café table 16.
+- The plan had forgotten that the cobbles need a palette. They share the white houses'.
+- The palace's flowers are General's own, so they're laid on the ground beside it rather than packed again.
+- The windows of both house designs light up at night.
+
+`gTileset_ResortBoardwalk` has the decking, lanterns and gravel, plus the snack stalls, yachts and parasols. It uses 166 tiles. The decking has the same numbers as Tosa Port's in both, so the two maps match where they meet.
 
 ## Phases
 
@@ -221,7 +258,7 @@ There is room for 512 tiles and 7 palettes.
 |---|---|---|
 | **B1** | Coast road, the avenue and its gateway, the Safari Zone building at the Gate, the Teleport fault, the signs, the Pass | Built 16 December 2026 |
 | **B1b** | The Battle Park as a theme park | Built 17 December 2026 |
-| **B2** | The resort's tileset, the boardwalk and the sleepy town: café, inn, Exchange Corner | B1 |
+| **B2** | The resort's tileset, the boardwalk and the sleepy town: café, inn, Exchange Corner | Built 17 December 2026 |
 | **P2** | The guards and Pak's last battle, in the villa. Needs its four rooms, under dust sheets (story in the tycoon plan) | B2, Choi's and Pak's earlier parts, Tiksi |
 | **V1** | Villa de Pula and steps 1 and 2 | P2 |
 | **V2** | Ribbon syndicate, step 3 | V1 |

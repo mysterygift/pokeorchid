@@ -108,6 +108,12 @@ const u16 gMetatileAttributes_BattleParkPrimary[] = INCBIN_U16("data/tilesets/pr
 const u16 gMetatiles_BattlePark[] = INCBIN_U16("data/tilesets/secondary/battle_park/metatiles.bin");
 const u16 gMetatileAttributes_BattlePark[] = INCBIN_U16("data/tilesets/secondary/battle_park/metatile_attributes.bin");
 
+const u16 gMetatiles_BattleResort[] = INCBIN_U16("data/tilesets/secondary/battle_resort/metatiles.bin");
+const u16 gMetatileAttributes_BattleResort[] = INCBIN_U16("data/tilesets/secondary/battle_resort/metatile_attributes.bin");
+
+const u16 gMetatiles_ResortBoardwalk[] = INCBIN_U16("data/tilesets/secondary/resort_boardwalk/metatiles.bin");
+const u16 gMetatileAttributes_ResortBoardwalk[] = INCBIN_U16("data/tilesets/secondary/resort_boardwalk/metatile_attributes.bin");
+
 const u16 gMetatiles_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatiles.bin");
 const u16 gMetatileAttributes_JuranCity[] = INCBIN_U16("data/tilesets/secondary/juran_city/metatile_attributes.bin");
 const u16 gMetatiles_LeagueSummit[] = INCBIN_U16("data/tilesets/secondary/league_summit/metatiles.bin");
