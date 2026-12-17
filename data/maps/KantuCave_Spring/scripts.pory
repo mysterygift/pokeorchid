@@ -1,0 +1,10 @@
+mapscripts KantuCave_Spring_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(KantuCave_DrawHeaters)
+    }
+}
+
+// Courtney's heater: what happens here is W6's
+script KantuCave_Spring_EventScript_Heater5 {
+    msgbox(format("The heater is roaring, and the ice above it drips without a pause."), MSGBOX_SIGN)
+}

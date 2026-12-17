@@ -102,7 +102,7 @@
 #define VAR_LOTAD_SIZE_RECORD                            0x404F
 #define VAR_TOSA_PORT_STATE                              0x4050
 #define VAR_TELOK_TOWN_STATE                             0x4051 // 0: aide waiting outside, 1: walking into Palm Labs, 2: flashback, 3: briefing, 4: intro done
-#define VAR_DEWFORD_TOWN_STATE                           0x4052 // Unused Var
+#define VAR_KANTU_CAVE_HEATERS                           0x4052 // Orchid: Kantu Cave's heaters, a bit for each, 1 when it's off (src/kantu_cave.c) (was VAR_DEWFORD_TOWN_STATE)
 #define VAR_LAVARIDGE_TOWN_STATE                         0x4053
 #define VAR_CURRENT_SECRET_BASE                          0x4054 // was probably allocated for VAR_FALLARBOR_TOWN_STATE at one point
 #define VAR_VERDANTURF_TOWN_STATE                        0x4055 // Unused Var

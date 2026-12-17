@@ -632,8 +632,8 @@
 #define TRAINER_LEADER_LANCE                606  // Sevii: Nine Island Gym (was TRAINER_VIVI)
 #define TRAINER_GRUNT_KANTU_PEAK_1          607  // Kantu Peak, by the cave (was TRAINER_HALEY_2)
 #define TRAINER_GRUNT_KANTU_PEAK_2          608  // Kantu Peak, by the cave (was TRAINER_HALEY_3)
-#define TRAINER_HALEY_4                     609 // FREE
-#define TRAINER_HALEY_5                     610 // FREE
+#define TRAINER_GRUNT_KANTU_CAVE_1          609 // Orchid: Kantu Cave, W5 (was TRAINER_HALEY_4)
+#define TRAINER_GRUNT_KANTU_CAVE_2          610 // Orchid: Kantu Cave, W5 (was TRAINER_HALEY_5)
 #define TRAINER_GEOK_LAN                    611
 #define TRAINER_FARAH                       612
 #define TRAINER_ANDREA                      613
@@ -645,8 +645,8 @@
 #define TRAINER_POSY                        619  // Sevii: the sea between One and Two Island (was TRAINER_GREG)
 #define TRAINER_OSWIN                       620  // Sevii: the Green Path (was TRAINER_KENT)
 #define TRAINER_JAMES_1                     621
-#define TRAINER_JAMES_2                     622 // FREE
-#define TRAINER_JAMES_3                     623 // FREE
+#define TRAINER_GRUNT_KANTU_CAVE_3          622 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_2)
+#define TRAINER_GRUNT_KANTU_CAVE_4          623 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_3)
 #define TRAINER_JAMES_4                     624 // FREE
 #define TRAINER_JAMES_5                     625 // FREE
 #define TRAINER_NERYS                       626  // Sevii: Outcast Island (was TRAINER_BRICE)
