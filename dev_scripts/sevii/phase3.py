@@ -57,7 +57,7 @@ if __name__ == '__main__':
         warps=[warp(11, 30, 'MAP_FOUR_ISLAND', 8), warp(12, 30, 'MAP_FOUR_ISLAND', 8)],
         signs=[sign(x + 1, y + 8, G + 'Stove') for x, y in st] + [sign(5, 5, G + 'Stove'), sign(15, 5, G + 'Stove'), sign(14, 27, G + 'Bucket'), sign(9, 29, G + 'Statue'), sign(13, 29, G + 'Statue')])
     E = 'FourIsland_EventScript_'; swap('FourIsland', '"x": 13,\n      "y": 19,', '"x": 15,\n      "y": 21,')
-    put('FourIsland', warps=[warp(12, 20, 'MAP_FOUR_ISLAND_GYM', 0)], objects=[obj('LORELEI', 37, 14, E + 'LoreleiByPond', 'FACE_RIGHT', 'FLAG_TEMP_11', 'LOCALID_FOUR_ISLAND_LORELEI'), obj('SPECIES(LAPRAS)', 38, 16, E + 'LoreleiByPond', 'FACE_UP', 'FLAG_TEMP_11', 'LOCALID_FOUR_ISLAND_LAPRAS', z=1)])
+    put('FourIsland', warps=[warp(12, 20, 'MAP_FOUR_ISLAND_GYM', 0)], objects=[obj('LORELEI', 37, 14, E + 'LoreleiByPond', 'FACE_LEFT', 'FLAG_TEMP_11', 'LOCALID_FOUR_ISLAND_LORELEI'), obj('SPECIES(LAPRAS)', 34, 14, E + 'LoreleiByPond', 'FACE_RIGHT', 'FLAG_TEMP_11', 'LOCALID_FOUR_ISLAND_LAPRAS', z=1)])
     E = 'FourIsland_IcefallCave_1F_EventScript_'
     put('FourIsland_IcefallCave_1F', objects=[obj('PORT_WORKER', 3, 7, E + 'Cutters', 'FACE_DOWN', 'FLAG_TEMP_11', 'LOCALID_ICEFALL_BARLOW'), obj('PORT_WORKER', 4, 8, E + 'Cutters', 'FACE_LEFT', 'FLAG_TEMP_11', 'LOCALID_ICEFALL_STIG')])
     E = 'FourIsland_IcefallCave_Back_EventScript_'

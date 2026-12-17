@@ -206,7 +206,7 @@ Each island has a short quest, and each gives the main story one thing.
 - **Now:** Koga's daughter, grown up. She left Fuchsia's Gym to make one that was never her father's. Three Island asked her to do something about the bikers, so she gave them jobs.
 - **Quest:** some of the bikers have gone back to bad habits, driving at night for somebody who pays in cash. Janine has joined them in disguise. The player has to work out which biker she is. The cargo goes to Five Island.
 - **For the story:** the first sight of Faba's deliveries.
-- **Gym: the Bramble Garden.** A walled garden inside the Gym. Several people look just like Janine, and each says something true or false about the others. You work out who's who. Pushing through the thorns is quicker, but it poisons your team.
+- **Gym: the Bramble Garden.** A walled garden inside the Gym. Several people look just like Janine, and each says something true or false about the others. You work out who's who. Pushing through the thorns is quicker, but it poisons your team. *Built:* five of them, one to a bed of flowers, and exactly two tell the truth. `bramble_garden.py` proves there's one answer.
 - **Team:** Ariados, Weezing, Venomoth, Muk, **Crobat**.
 
 ### 4. Lorelei, Four Island (Ice, Tundra Badge)
@@ -214,7 +214,7 @@ Each island has a short quest, and each gives the main story one thing.
 - **Now:** Four Island is her home. Her house and her dolls are in the game already. She left the Elite Four to look after Icefall Cave, and thinks tourists leave too much litter.
 - **Quest:** the cave is melting from below, and Lee's people are still cutting ice. The player sees them off, then helps her bring the young Lapras out before a chamber floods.
 - **For the story:** the first proof that the heat is real, and that it comes from the direction of Mt. Ember.
-- **Gym: the Cold Count.** You can only take so many steps before the cold sends you back to the last stove. Trainers stand beside unlit stoves, and beating one lights theirs. The question is always which stove to light next. There's no sliding: Icefall Cave and Tiksi's Frigo Cave both have that.
+- **Gym: the Cold Count.** You can only take so many steps before the cold sends you back to the last stove. Trainers stand beside unlit stoves, and beating one lights theirs. The question is always which stove to light next. There's no sliding: Icefall Cave and Tiksi's Frigo Cave both have that. *Built:* 12 steps from a lit stove, three Trainers' stoves, and three lumps of coal for seven empty ones. `stoves.py` proves there's one set of three that gets you out, and the bucket by the door always has more.
 - **Team:** Dewgong, Cloyster, Jynx, Weavile, **Lapras**.
 
 ### 5. Morty, Five Island (Ghost, Wisp Badge)
@@ -382,7 +382,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S0** | The ferry (built) | S | Navel Rock's piers and planks on all seven islands, and the old sailor's own words | Done: every door, every harbour room and the whole ferry loop work in the game |
 | **S1** | The groundwork (built) | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, reserved Trainer slots and flags, a debug menu page, the League's book, the network machine and Celio at the Net Center | Done: a Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
 | **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you |
-| **S3** | Three and Four Island | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei goes | The same |
+| **S3** | Three and Four Island (built) | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei is gone | Done: both quests and both Gyms played from the locked door to the Badge. The ice hall was walked from stove to stove with the coal the solver says |
 | **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
 | **S5** | Six Island | L | Green Path, Outcast Island and Pattern Bush return, with Lucy | The same, and you can walk there from the Water Path |
 | **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
