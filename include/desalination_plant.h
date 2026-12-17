@@ -6,4 +6,7 @@
 bool32 InkaCity_IsDark(void);
 void InkaCity_LoadWindowPalettes(const struct MapLayout *mapLayout, bool8 skipFaded);
 
+extern u8 gValveHall_CameraThere[];
+extern u8 gValveHall_CameraBack[];
+
 #endif // GUARD_DESALINATION_PLANT_H

@@ -158,8 +158,45 @@ def pack(pk, m, name="", special={}):
     return grid
 
 
+def afloat(pk, want):
+    """a square with water in it: General's own moving tiles underneath, and whatever isn't water on top. pk.waters: [(tile entry, its 64 colours)]"""
+    out, wet = [0] * 8, False
+    for i in range(4):
+        best = None
+        for e, t, where in pk.waters:
+            if where != i:
+                continue
+            hit = sum(a == b for a, b in zip(want[i], t))
+            if hit < 6 or not sum(a == b and b in pk.ripple for a, b in zip(want[i], t)):
+                continue
+            top = tuple(None if a == b else a for a, b in zip(want[i], t))
+            q = pk.quad(top, True)
+            if q and (best is None or (q[1], -hit) < best[0]):
+                best = (q[1], -hit), e, top
+        if best:
+            out[i], out[i + 4], wet = best[1], pk.quad(best[2])[0], True
+            continue
+        q = pk.quad(want[i], True)
+        if q:
+            out[i] = pk.quad(want[i])[0]
+            continue
+        for p in pk.index.values():
+            a = tuple(k if k in p else next(iter(p)) for k in want[i])
+            b = tuple(None if k in p else k for k in want[i])
+            if pk.quad(a, True) and pk.quad(b, True):
+                out[i], out[i + 4] = pk.quad(a)[0], pk.quad(b)[0]
+                break
+        else:
+            return None
+    return tuple(out) if wet else None
+
+
 def square(pk, c, sec, n, beh=None):
     want, same = quads(c), c.tobytes() == kit.meta(sec, n).tobytes()
+    if getattr(pk, "waters", None) and n not in (0x14F,):
+        got = afloat(pk, want)
+        if got:
+            return pk.add(got, COVERED | (beh or 0)), "on water"
     attr = kit.pair(sec).attr(n)
     if beh is not None:
         attr = attr & ~0xFF | beh
@@ -175,7 +212,7 @@ def square(pk, c, sec, n, beh=None):
         if got:
             return pk.add(got, attr), "another set's"
     none, best = tuple([None] * 64), None
-    ground = layers(sec, n) if n < 512 else None
+    ground = layers(sec, n) if n < 512 or getattr(pk, "waters", None) else None
     ways = [[], [], [], []]
     for i in range(4):
         ways[i].append((want[i], none))

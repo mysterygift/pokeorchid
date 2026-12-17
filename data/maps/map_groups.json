@@ -693,6 +693,9 @@
   "gMapGroup_DesalinationPlant": [
     "Route315",
     "DesalinationPlant",
-    "InkaCity_ColdStore"
+    "InkaCity_ColdStore",
+    "DesalinationPlant_FilterHall",
+    "DesalinationPlant_ValveHall",
+    "DesalinationPlant_BoilerHall"
   ]
 }

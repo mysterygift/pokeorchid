@@ -8659,6 +8659,39 @@
       "border_filepath": "data/layouts/InkaCity_ColdStore/border.bin",
       "blockdata_filepath": "data/layouts/InkaCity_ColdStore/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_FILTER_HALL",
+      "name": "DesalinationPlant_FilterHall_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationInside",
+      "border_filepath": "data/layouts/DesalinationPlant_FilterHall/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_FilterHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_VALVE_HALL",
+      "name": "DesalinationPlant_ValveHall_Layout",
+      "width": 37,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationInside",
+      "border_filepath": "data/layouts/DesalinationPlant_ValveHall/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_ValveHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DESALINATION_PLANT_BOILER_HALL",
+      "name": "DesalinationPlant_BoilerHall_Layout",
+      "width": 22,
+      "height": 27,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DesalinationBoiler",
+      "border_filepath": "data/layouts/DesalinationPlant_BoilerHall/border.bin",
+      "blockdata_filepath": "data/layouts/DesalinationPlant_BoilerHall/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

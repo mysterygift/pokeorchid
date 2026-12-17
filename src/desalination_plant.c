@@ -1,17 +1,31 @@
 #include "global.h"
 #include "desalination_plant.h"
 #include "event_data.h"
+#include "event_object_movement.h"
+#include "field_camera.h"
+#include "field_player_avatar.h"
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "overworld.h"
 #include "palette.h"
 #include "script.h"
 #include "tilesets.h"
+#include "constants/desalination_plant.h"
+#include "constants/event_object_movement.h"
 #include "constants/flags.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
 #include "constants/vars.h"
 #include "constants/weather.h"
+
+struct BoilerHallSquare
+{
+    u8 x;
+    u8 y;
+    u16 block;
+};
+
+#include "data/desalination_plant.h"
 
 // The Desalination Plant and Inka City's blackout: docs/orchid/desalination_plant.md. The scenes are in the maps' scripts
 
@@ -84,4 +98,95 @@ void InkaCity_SetWindows(struct ScriptContext *ctx)
     if (gSpecialVar_0x8004 == FALSE)
         PutOutWindows(&gPlttBufferUnfaded[BG_PLTT_ID(first)], PLTT_ID(NUM_PALS_TOTAL - first));
     UpdatePalettesWithTime(PALETTES_BG);
+}
+
+// ---- The valve hall ----
+
+// the camera's way to the grille and the shutter and back, for applymovement
+EWRAM_DATA u8 gValveHall_CameraThere[VALVE_HALL_WIDTH + VALVE_HALL_HEIGHT + 1] = {0};
+EWRAM_DATA u8 gValveHall_CameraBack[VALVE_HALL_WIDTH + VALVE_HALL_HEIGHT + 1] = {0};
+
+#define SHUTTER_X 12
+#define SHUTTER_Y 1
+
+static u32 GetValves(void)
+{
+    return (VALVES_AT_START ^ VarGet(VAR_DESALINATION_VALVES)) % ARRAY_COUNT(sWaterEnds);
+}
+
+static void PaintValveHall(bool32 keepShutter)
+{
+    u32 valves = GetValves();
+
+    for (u32 i = 0; i < ARRAY_COUNT(sValveHallSquares); i++)
+    {
+        u32 x = sValveHallSquares[i].x, y = sValveHallSquares[i].y;
+
+        if (!keepShutter || y > SHUTTER_Y + 1 || x < SHUTTER_X - 1)
+            MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, sValveHallSquares[i].blocks[valves]);
+    }
+}
+
+void ValveHall_Paint(struct ScriptContext *ctx)
+{
+    PaintValveHall(FALSE);
+}
+
+void ValveHall_IsBoilerFed(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = sWaterEnds[GetValves()].kind == WATER_TO_BOILER;
+}
+
+static void PlanCamera(s32 x, s32 y)
+{
+    const struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 dx = x + MAP_OFFSET - player->currentCoords.x;
+    s32 dy = y + MAP_OFFSET - player->currentCoords.y;
+    u32 n = 0;
+
+    for (u32 i = 0; i < abs(dx); i++, n++)
+    {
+        gValveHall_CameraThere[n] = dx > 0 ? MOVEMENT_ACTION_WALK_FASTER_RIGHT : MOVEMENT_ACTION_WALK_FASTER_LEFT;
+        gValveHall_CameraBack[n] = dx > 0 ? MOVEMENT_ACTION_WALK_FASTER_LEFT : MOVEMENT_ACTION_WALK_FASTER_RIGHT;
+    }
+    for (u32 i = 0; i < abs(dy); i++, n++)
+    {
+        gValveHall_CameraThere[n] = dy > 0 ? MOVEMENT_ACTION_WALK_FASTER_DOWN : MOVEMENT_ACTION_WALK_FASTER_UP;
+        gValveHall_CameraBack[n] = dy > 0 ? MOVEMENT_ACTION_WALK_FASTER_UP : MOVEMENT_ACTION_WALK_FASTER_DOWN;
+    }
+    gValveHall_CameraThere[n] = gValveHall_CameraBack[n] = MOVEMENT_ACTION_STEP_END;
+}
+
+// The handwheel in front of you. VAR_RESULT: VALVE_HALL_*. The shutter is left to ValveHall_OpenShutter, once the camera is on it
+void ValveHall_Turn(struct ScriptContext *ctx)
+{
+    s16 x, y;
+
+    gSpecialVar_Result = VALVE_HALL_NOTHING;
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    for (u32 i = 0; i < ARRAY_COUNT(sWheels); i++)
+    {
+        if (sWheels[i].x + MAP_OFFSET != x || sWheels[i].y + MAP_OFFSET != y)
+            continue;
+        VarSet(VAR_DESALINATION_VALVES, VarGet(VAR_DESALINATION_VALVES) ^ (1 << i));
+        PaintValveHall(TRUE);
+        DrawWholeMapView();
+        switch (sWaterEnds[GetValves()].kind)
+        {
+        case WATER_TO_SALT:
+            gSpecialVar_Result = VALVE_HALL_SALT_TRAP;
+            break;
+        case WATER_TO_BOILER:
+            gSpecialVar_Result = VALVE_HALL_BOILER_FED;
+            break;
+        }
+        PlanCamera(SHUTTER_X - 1, SHUTTER_Y + 3);
+        return;
+    }
+}
+
+void ValveHall_OpenShutter(struct ScriptContext *ctx)
+{
+    PaintValveHall(FALSE);
+    DrawWholeMapView();
 }

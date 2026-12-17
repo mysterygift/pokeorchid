@@ -3,6 +3,12 @@ mapscripts DesalinationPlant_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         if (flag(FLAG_DESALINATION_PLANT_DESTROYED)) {
             setmaplayoutindex(LAYOUT_DESALINATION_PLANT_RUIN)
+            setflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
+        } elif (var(VAR_DESALINATION_STORY) == DESALINATION_AT_GATE) {
+            setobjectxyperm(LOCALID_DESALINATION_HARU, 19, 33)
+            setobjectmovementtype(LOCALID_DESALINATION_HARU, MOVEMENT_TYPE_FACE_LEFT)
+        } elif (var(VAR_DESALINATION_STORY) >= DESALINATION_IN_HALL) {
+            setflag(FLAG_TEMP_DESALINATION_HIDE_HARU)
         }
     }
 }
@@ -13,4 +19,65 @@ script DesalinationPlant_EventScript_Sign {
     } else {
         msgbox(format("Tosa Desalination Plant\n“Every drop, every day.”"), MSGBOX_SIGN)
     }
+}
+
+script DesalinationPlant_EventScript_BoilerDoor {
+    msgbox(format("The boiler house door. It's too hot to touch."), MSGBOX_SIGN)
+}
+
+// In through the gate. Haru is watching the door, and the camera goes up the front of the building to show what's at stake
+script DesalinationPlant_EventScript_AtTheGate {
+    lockall
+    playse(SE_PIN)
+    applymovement(LOCALID_DESALINATION_HARU, moves(face_down, emote_exclamation_mark, delay_16 * 3))
+    waitmovement(0)
+    applymovement(OBJ_EVENT_ID_PLAYER, moves(face_up))
+    waitmovement(0)
+    msgbox(format("Haru: {PLAYER}! Torrent have shut everyone in. One of them says the boiler's been running dry since this morning."))
+    closemessage
+    applymovement(LOCALID_DESALINATION_HARU, moves(face_up))
+    special(SpawnCameraObject)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_up * 14))
+    waitmovement(0)
+    delay(50)
+    applymovement(LOCALID_CAMERA, moves(walk_fast_down * 14))
+    waitmovement(0)
+    special(RemoveCameraObject)
+    applymovement(LOCALID_DESALINATION_HARU, moves(face_down))
+    waitmovement(0)
+    msgbox(format("Haru: If it goes up, it won't stop at the fence. Inka City is over that hill."))
+    msgbox(format("Haru: I'll get the people out. You find out where the water's going. I'll be right behind you."))
+    closemessage
+    applymovement(LOCALID_DESALINATION_HARU, moves(walk_fast_up, walk_fast_left * 4))
+    waitmovement(0)
+    copyobjectxytoperm(LOCALID_DESALINATION_HARU)
+    setvar(VAR_DESALINATION_STORY, DESALINATION_AT_GATE)
+    releaseall
+}
+
+script DesalinationPlant_EventScript_Haru {
+    msgbox(format("Haru: Go on! I've got this end. I'll be right behind you."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_EventScript_Scientist {
+    msgbox(format("They marched us out of the control room. There was still tea in my mug!\pThe boiler has to have water in it. If it boils dry, it'll take the whole plant with it."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_EventScript_Worker {
+    msgbox(format("There are more of us inside. They won't let anybody near the valves."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_GRUNT_DESALINATION_1, format("Nobody goes in. Nobody comes out either. It's very simple."), format("It's got less simple."))
+    msgbox(format("If anybody asks, I was looking the other way."), MSGBOX_AUTOCLOSE)
+}
+
+script DesalinationPlant_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_GRUNT_DESALINATION_2, format("We're doing the plant a favour. It works far too hard."), format("So do you, I see."))
+    msgbox(format("The Admins are at the back, where it's warm. I'd leave them to it."), MSGBOX_AUTOCLOSE)
+}
+
+script DesalinationPlant_EventScript_Grunt3 {
+    trainerbattle_single(TRAINER_GRUNT_DESALINATION_3, format("Oi! That's our getaway van!"), format("It isn't even ours. And I don't have the keys."))
+    msgbox(format("They told me to stand by the van. They didn't tell me what happens after that."), MSGBOX_AUTOCLOSE)
 }

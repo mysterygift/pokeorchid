@@ -1,0 +1,32 @@
+mapscripts DesalinationPlant_FilterHall_MapScripts {}
+
+script DesalinationPlant_FilterHall_EventScript_Worker1 {
+    msgbox(format("The sea comes in at this end. It goes through the filters, comes out fit to drink, and goes on to the boiler."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_FilterHall_EventScript_Worker2 {
+    msgbox(format("They told us to sit down and be quiet. So we're standing up and being quiet. It's the best I could do."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_FilterHall_EventScript_Scientist {
+    msgbox(format("Never let sea water near a boiler! The salt wrecks it.\pThere's a trap on the pipe, through there. If any gets that far, it snaps shut. So it has to go through the filters first."), MSGBOX_NPC)
+}
+
+script DesalinationPlant_FilterHall_EventScript_Console {
+    msgbox(format("SEA IN: PLENTY.\nFILTERS: READY.\pTO BOILER 1: NOTHING.\nOUT TO SEA: PLENTY."), MSGBOX_SIGN)
+}
+
+script DesalinationPlant_FilterHall_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_GRUNT_DESALINATION_4, format("You can't come in here! You're not wearing a hard hat!"), format("I'm not wearing one either…"))
+    msgbox(format("Nobody gave us hats. Now I think about it, nobody told us why we'd need them."), MSGBOX_AUTOCLOSE)
+}
+
+script DesalinationPlant_FilterHall_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_GRUNT_DESALINATION_5, format("It's only water. Why does everybody get so excited about water?"), format("All right. I'm a bit excited now."))
+    msgbox(format("My gran queued for water, back when Tosa had to ship it all in. She still fills every pan in the house."), MSGBOX_AUTOCLOSE)
+}
+
+script DesalinationPlant_FilterHall_EventScript_Grunt3 {
+    trainerbattle_single(TRAINER_GRUNT_DESALINATION_6, format("Through there? That's valves. You won't like it. There are LOTS of valves."), format("I hope you like valves, then."))
+    msgbox(format("We turned every one of them. It took us an hour. We had to draw a picture."), MSGBOX_AUTOCLOSE)
+}

@@ -79,6 +79,8 @@ extern const struct Tileset gTileset_TosaReserve;
 extern const struct Tileset gTileset_TosaReserveShrines;
 extern const struct Tileset gTileset_SenokoGym;
 extern const struct Tileset gTileset_DesalinationPlant;
+extern const struct Tileset gTileset_DesalinationBoiler;
+extern const struct Tileset gTileset_DesalinationInside;
 extern const struct Tileset gTileset_DesalinationRuin;
 extern const struct Tileset gTileset_WindPowerPlant;
 extern const struct Tileset gTileset_TimahGym;

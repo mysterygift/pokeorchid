@@ -438,10 +438,10 @@
 #define TRAINER_ZI_YANG                     414  // Route 315 (was TRAINER_BECK)
 #define TRAINER_GRUNT_ROUTE_315_1          415  // Route 315 (was TRAINER_YASU)
 #define TRAINER_GRUNT_ROUTE_315_2          416  // Route 315 (was TRAINER_TAKASHI)
-#define TRAINER_DIANNE                      417  // FREE
-#define TRAINER_JANI                        418  // FREE
+#define TRAINER_GRUNT_DESALINATION_1       417  // Desalination Plant (was TRAINER_DIANNE)
+#define TRAINER_GRUNT_DESALINATION_2       418  // Desalination Plant (was TRAINER_JANI)
 #define TRAINER_LAO_1                       419
-#define TRAINER_LUNG                        420  // FREE
+#define TRAINER_GRUNT_DESALINATION_3       420  // Desalination Plant (was TRAINER_LUNG)
 #define TRAINER_LAO_2                       421
 #define TRAINER_LAO_3                       422
 #define TRAINER_LAO_4                       423
@@ -449,21 +449,21 @@
 #define TRAINER_NURUL                       425
 #define TRAINER_KITTISAK                    426
 #define TRAINER_CYNDY_1                     427
-#define TRAINER_CORA                        428  // FREE
-#define TRAINER_PAULA                       429  // FREE
+#define TRAINER_GRUNT_DESALINATION_4       428  // Desalination Plant (was TRAINER_CORA)
+#define TRAINER_GRUNT_DESALINATION_5       429  // Desalination Plant (was TRAINER_PAULA)
 #define TRAINER_CYNDY_2                     430
 #define TRAINER_CYNDY_3                     431
 #define TRAINER_CYNDY_4                     432
 #define TRAINER_CYNDY_5                     433
 #define TRAINER_MADELINE_1                  434
-#define TRAINER_CLARISSA                    435  // FREE
-#define TRAINER_ANGELICA                    436  // FREE
+#define TRAINER_GRUNT_DESALINATION_6       435  // Desalination Plant (was TRAINER_CLARISSA)
+#define TRAINER_GRUNT_DESALINATION_7       436  // Desalination Plant (was TRAINER_ANGELICA)
 #define TRAINER_MADELINE_2                  437
 #define TRAINER_MADELINE_3                  438
 #define TRAINER_MADELINE_4                  439
 #define TRAINER_MADELINE_5                  440
-#define TRAINER_BEVERLY                     441  // FREE
-#define TRAINER_IMANI                       442  // FREE
+#define TRAINER_GRUNT_DESALINATION_8       441  // Desalination Plant (was TRAINER_BEVERLY)
+#define TRAINER_GRUNT_DESALINATION_9       442  // Desalination Plant (was TRAINER_IMANI)
 #define TRAINER_KYLA                        443  // FREE
 #define TRAINER_DENISE                      444  // FREE
 #define TRAINER_BETH                        445  // FREE

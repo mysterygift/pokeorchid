@@ -611,6 +611,12 @@ const u16 gMetatileAttributes_TanobyChamber[] = INCBIN_U16("data/tilesets/second
 const u16 gMetatiles_DrakeVents[] = INCBIN_U16("data/tilesets/secondary/drake_vents/metatiles.bin");
 const u16 gMetatileAttributes_DrakeVents[] = INCBIN_U16("data/tilesets/secondary/drake_vents/metatile_attributes.bin");
 
+const u16 gMetatiles_DesalinationInside[] = INCBIN_U16("data/tilesets/secondary/desalination_inside/metatiles.bin");
+const u16 gMetatileAttributes_DesalinationInside[] = INCBIN_U16("data/tilesets/secondary/desalination_inside/metatile_attributes.bin");
+
+const u16 gMetatiles_DesalinationBoiler[] = INCBIN_U16("data/tilesets/secondary/desalination_boiler/metatiles.bin");
+const u16 gMetatileAttributes_DesalinationBoiler[] = INCBIN_U16("data/tilesets/secondary/desalination_boiler/metatile_attributes.bin");
+
 const u16 gMetatiles_DesalinationPlant[] = INCBIN_U16("data/tilesets/secondary/desalination_plant/metatiles.bin");
 const u16 gMetatileAttributes_DesalinationPlant[] = INCBIN_U16("data/tilesets/secondary/desalination_plant/metatile_attributes.bin");
 
