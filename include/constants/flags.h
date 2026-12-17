@@ -742,9 +742,9 @@
 #define FLAG_ITEM_DESALINATION_VALVE_HALL_WATER_STONE  0x2A8 // Desalination Plant, valve hall item ball: top left (was FLAG_UNUSED_0x2A8)
 #define FLAG_ITEM_DESALINATION_VALVE_HALL_RARE_CANDY  0x2A9 // Desalination Plant, valve hall item ball: bottom left (was FLAG_UNUSED_0x2A9)
 #define FLAG_INKA_CITY_RECEIVED_MYSTIC_WATER  0x2AA // Orchid: the Desalination Plant's scientist, staying at Inka City's Pokémon Centre, has said thank you (was FLAG_UNUSED_0x2AA)
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
+#define FLAG_WATER_PETITION_LAUNCHED  0x2AB // Changu City: the petition's launch has been seen (was FLAG_UNUSED_0x2AB)
+#define FLAG_WATER_PETITION_RESULT    0x2AC // Changu City: Quek has told the player the result (was FLAG_UNUSED_0x2AC)
+#define FLAG_WATER_PETITION_PRESENT   0x2AD // The present from Quek or from the Rangers, whichever side was signed (was FLAG_UNUSED_0x2AD)
 #define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
 #define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
 #define FLAG_TYCOON_CHOI_FINISHED                                   0x2B0 // Orchid: Tycoon Choi has been beaten for good, in the sea cave by Furong Village. Pak's last battle waits for this (docs/orchid/tycoon_choi_part_two.md) (was FLAG_UNUSED_0x2B0)
@@ -1829,6 +1829,12 @@
 #define FLAG_TEMP_PINESTAMP_HIDE_CARMINE        FLAG_TEMP_13 // Orchid: hides Carmine in town when the mochi stall's packed up, and on the terraces when it isn't
 #define FLAG_TEMP_KITAKAMI_HIDE_MOCHI           FLAG_TEMP_18 // Orchid: hides the purple mochi beside Carmine, unless she's about to say what it is
 #define FLAG_TEMP_KITAKAMI_HIDE_FOUR            FLAG_TEMP_19 // Orchid: hides Pecharunt, Okidogi, Munkidori and Fezandipiti at the Aquifer, unless one of their scenes is on
+
+// Orchid: who comes with the water petition (src/water_plant.c sets these in the maps it names, and nowhere else)
+#define FLAG_TEMP_PETITION_HIDE_THANKS          FLAG_TEMP_1C // hides Quek and the Ranger in Timah City, who stay up to WATER_PLANT_BUILDING
+#define FLAG_TEMP_PETITION_HIDE_CROWD           FLAG_TEMP_1D // hides everybody who's only there while people are signing
+#define FLAG_TEMP_PETITION_HIDE_CLERK           FLAG_TEMP_1E // hides the clerk, who stays until the result has been read out
+#define FLAG_TEMP_PETITION_HIDE_NOTABLE         FLAG_TEMP_1F // hides Meru, Palm or Hana: in town, or indoors while they're out
 
 // FRLG flags
 

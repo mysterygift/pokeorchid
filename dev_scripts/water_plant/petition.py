@@ -16,7 +16,7 @@ PINE = json.load(open("dev_scripts/pinestamp_tileset/kit.json"))["pinestamp"]["p
 # where the table's middle square is, and everybody who comes with it: sprite, x, y, facing. The same numbers are used in the towns' map.json
 TOWNS = {
     "ChanguCity": ("Changu City, outside the station", (21, 13), (13, 6, 33, 20), [
-        ("balding_man", 20, 12, "down"), ("clerk", 22, 12, "down"), ("woman_2", 19, 15, "right"), ("old_man", 18, 14, "right"), ("pokemon_ranger_m", 24, 14, "left"), ("gentleman", 25, 12, "left")]),
+        ("man_1", 20, 12, "down"), ("clerk", 22, 12, "down"), ("woman_2", 19, 15, "right"), ("old_man", 18, 14, "right"), ("pokemon_ranger_m", 24, 14, "left"), ("gentleman", 25, 12, "left")]),
     "FaberTown": ("Faber Town, by the road up to the falls", (24, 9), (13, 3, 33, 17), [
         ("clerk", 24, 8, "down"), ("meru", 22, 10, "right"), ("old_woman", 25, 11, "up")]),
     "PinestampTown": ("Pinestamp Town, by the road south", (13, 30), (5, 23, 25, 36), [

@@ -757,7 +757,7 @@ Each can be tested on its own with a debug switch that sets the stage.
 
 ### Mockups I'd make
 
-Numbers 1 to 5 and 7 are drawn, in `dev_scripts/water_plant/mockups/`, and wait for the owner's pick. The rest come with their phases. In this order:
+Numbers 1 to 7 are drawn, in `dev_scripts/water_plant/mockups/`, and wait for the owner's pick. The rest come with their phases. In this order:
 
 1. Kantu Falls at stages 2 to 7, side by side.
 2. The building's front, in two or three looks.

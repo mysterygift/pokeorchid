@@ -105,3 +105,53 @@ In the emulator, on a test build of the same code:
 - The explosion itself leading into stage 1: the test set its flag instead. The trains, Fly and blacking out were stood in for by warping to the same places.
 - A real old save. Its flags were set by hand.
 - Play at an ordinary pace, by anybody.
+
+## W2: the petition (17 December 2026)
+
+### What's built
+
+Everything except the table, which waits for the owner's pick (`dev_scripts/water_plant/mockups/10` to `12`). Until it's in, the clerks stand on open ground with nothing in front of them.
+
+- **The launch,** once, outside Changu City's station. Walking onto the square from any side starts it.
+- **A clerk in five towns.** Sign for, sign against, or not yet. The cursor starts on "Not yet", so pressing A too often signs nothing. Anybody who has signed can cross it out and sign the other way until stage 2.
+- **The people round each table,** with the plan's lines, and a few more for after the player signs.
+- **Meru, Hana and Palm come out** to their tables at stage 1, and aren't in their Gyms or the lab meanwhile. Meru and Hana only come out once the player has their Badge, so a Gym is never without its Leader when it matters.
+- **The result.** Quek gives it in Changu City, and each of the other four clerks can be asked at stage 2. Mystic Water from Quek for signing for, Miracle Seed from the Ranger in Timah City for signing against, nothing for neither. Both wait until the end of stage 4.
+- **The Industrial Park.** Unit 2 is Marlin Co. Shipping, with the plan's lines and a new boy outside it.
+
+| What | Where |
+|---|---|
+| The lines, the signing and the result | `data/scripts/water_petition.pory` |
+| Who is out at which stage | `PlacePetition` in `src/water_plant.c` |
+| What the player signed | `VAR_WATER_PETITION` (0x4077): `WATER_PETITION_NOT_SIGNED`, `_FOR`, `_AGAINST` |
+| The launch seen, the result heard, the present given | `FLAG_WATER_PETITION_LAUNCHED`, `_RESULT`, `_PRESENT` (0x2AB to 0x2AD) |
+| Temporary flags that hide people | `FLAG_TEMP_1C` to `1F`, in those five towns, the two Gyms and the lab only |
+
+### Can signing against stop the plant?
+
+The owner hasn't decided. As it stands, no. `WATER_PETITION_CAN_STOP_PLANT` in `include/constants/water_plant.h` is the switch, and the lines for both answers are written. With it on, a player who signed against hears that the vote didn't pass.
+
+**The switch only changes the result.** The stages still go up and the story after it would still have wells and a plant, so if the answer is yes, W3 onwards need a version without them. They should ask `WaterPetition_GetResult`.
+
+### Changed from W1
+
+**Stage 2 now waits until the player has seen the launch or signed at a table.** Before, somebody who already had the sixth Badge would have had the petition begin in one town and end in the next. Somebody who does neither stays at stage 1.
+
+### Changed from the plan
+
+- Quek says "Hello" and not "Good morning", because it can be any time of day.
+- Palm says "a few wells" and not "three", because three is only settled by the vote.
+- The clerk says "We're here until", not "The table's here until".
+- The farmer says "It's easy for some to say no", because there's nobody to answer.
+- The result isn't posted on a notice. The clerks say it.
+- Two people who wander where the tables go stand elsewhere during stage 1: the businessman in Changu City and the girl by Timah City's gatehouse.
+
+### For the table
+
+Its middle squares are Changu City (21, 13), Faber Town (24, 9), Pinestamp Town (13, 30), Telok Town (29, 8) and Timah City (16, 32). It's three squares wide. A sprite only blocks its own square, so the other two need blocking while it's there, and all three should run the town's clerk script, since the clerk stands behind it.
+
+### Tested
+
+In the emulator, on a test build of the same code: the launch from all four sides; all three answers, changing one and keeping one; everybody's lines in the five towns and the Industrial Park; the result, the presents and what is said afterwards for all three answers; the vote failing, with the switch on; who is there at stages 1 to 5; and the vote waiting for somebody with a Badge behind them. No box has more than two lines.
+
+**Not tested:** a full Bag when the present is given, a market day in Pinestamp Town, the Industrial Park at stage 7, walking in over a map's edge, and play at an ordinary pace.

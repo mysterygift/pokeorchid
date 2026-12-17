@@ -4,7 +4,9 @@
 #include "water_plant.h"
 #include "constants/desalination_plant.h"
 #include "constants/flags.h"
+#include "constants/map_event_ids.h"
 #include "constants/map_types.h"
+#include "constants/maps.h"
 #include "constants/region_map_sections.h"
 #include "constants/vars.h"
 #include "constants/water_plant.h"
@@ -43,6 +45,21 @@ static const mapsec_u16_t sTowns[] =
     MAPSEC_INKA_CITY,
 };
 
+// Where the petition's tables are, and who comes out to theirs. `indoors` is where that person is the rest of the time
+static const struct
+{
+    u16 town;
+    u16 indoors;
+    u16 badge; // they only come out once this is set
+} sPetitionTowns[] =
+{
+    {MAP_CHANGU_CITY, MAP_UNDEFINED, 0},
+    {MAP_FABER_TOWN, MAP_FABER_TOWN_GYM, FLAG_BADGE02_GET},                   // Meru
+    {MAP_PINESTAMP_TOWN, MAP_UNDEFINED, 0},
+    {MAP_OLDALE_TOWN, MAP_TELOK_TOWN_PALM_LABS, FLAG_DESALINATION_PLANT_DESTROYED}, // Telok Town, and Palm
+    {MAP_TIMAH_CITY, MAP_TIMAH_CITY_GYM, FLAG_BADGE01_GET},                   // Hana
+};
+
 static bool32 IsTown(void)
 {
     if (gMapHeader.mapType != MAP_TYPE_TOWN && gMapHeader.mapType != MAP_TYPE_CITY)
@@ -65,6 +82,10 @@ static bool32 CanStageBegin(u32 stage)
     case WATER_PLANT_WARM_RIVER: // just the next town
         return TRUE;
     case WATER_PLANT_APPROVED:
+        // Somebody with a milestone behind them already would miss the petition, as the next town would count the vote
+        if (!FlagGet(FLAG_WATER_PETITION_LAUNCHED) && VarGet(VAR_WATER_PETITION) == WATER_PETITION_NOT_SIGNED)
+            return FALSE;
+        // fallthrough
     case WATER_PLANT_DIGGING:
     case WATER_PLANT_BUILDING:
         for (i = 0; i < ARRAY_COUNT(sMilestones); i++)
@@ -81,7 +102,7 @@ static bool32 CanStageBegin(u32 stage)
 
 // Before every map's ON_TRANSITION, so the town's own scripts already see the new stage. One stage at most each time the player enters a town,
 // so a save that has everything behind it still sees them all. Houses, Gyms and gatehouses don't count as leaving: only another place outdoors
-void WaterPlant_OnEnterMap(void)
+static void MoveStage(void)
 {
     u32 place = gMapHeader.regionMapSectionId + 1, stage;
 
@@ -99,6 +120,62 @@ void WaterPlant_OnEnterMap(void)
     stage = VarGet(VAR_WATER_PLANT_STATE) + 1;
     if (CanStageBegin(stage))
         VarSet(VAR_WATER_PLANT_STATE, stage);
+}
+
+// VAR_RESULT = WATER_PETITION_PASSED or _REFUSED. Only means anything from WATER_PLANT_APPROVED on
+void WaterPetition_GetResult(void)
+{
+    if (WATER_PETITION_CAN_STOP_PLANT && VarGet(VAR_WATER_PETITION) == WATER_PETITION_AGAINST)
+        gSpecialVar_Result = WATER_PETITION_REFUSED;
+    else
+        gSpecialVar_Result = WATER_PETITION_PASSED;
+}
+
+static void SetHidden(u32 flag, bool32 hidden)
+{
+    if (hidden)
+        FlagSet(flag);
+    else
+        FlagClear(flag);
+}
+
+// The petition's people are on their maps all the time, behind temporary flags
+static void PlacePetition(void)
+{
+    u32 i, map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8), stage = VarGet(VAR_WATER_PLANT_STATE);
+
+    for (i = 0; i < ARRAY_COUNT(sPetitionTowns); i++)
+    {
+        bool32 isOut = stage == WATER_PLANT_PETITION && FlagGet(sPetitionTowns[i].badge);
+
+        if (map == sPetitionTowns[i].indoors)
+        {
+            SetHidden(FLAG_TEMP_PETITION_HIDE_NOTABLE, isOut);
+            return;
+        }
+        if (map == sPetitionTowns[i].town)
+        {
+            SetHidden(FLAG_TEMP_PETITION_HIDE_NOTABLE, !isOut);
+            SetHidden(FLAG_TEMP_PETITION_HIDE_CROWD, stage != WATER_PLANT_PETITION);
+            SetHidden(FLAG_TEMP_PETITION_HIDE_CLERK, stage != WATER_PLANT_PETITION && stage != WATER_PLANT_APPROVED);
+            SetHidden(FLAG_TEMP_PETITION_HIDE_THANKS, stage < WATER_PLANT_PETITION || stage > WATER_PLANT_BUILDING);
+            if (map == MAP_CHANGU_CITY) // the launch's triggers
+                VarSet(VAR_TEMP_E, stage == WATER_PLANT_PETITION && !FlagGet(FLAG_WATER_PETITION_LAUNCHED));
+            // These two usually wander about where the table goes
+            if (map == MAP_CHANGU_CITY && stage == WATER_PLANT_PETITION)
+                SetObjEventTemplateCoords(LOCALID_CHANGU_COMMUTER, 22, 18);
+            if (map == MAP_TIMAH_CITY && stage == WATER_PLANT_PETITION)
+                SetObjEventTemplateCoords(LOCALID_TIMAH_PICNICKER, 10, 32);
+            return;
+        }
+    }
+}
+
+// From RunOnTransitionMapScript, on every map
+void WaterPlant_OnEnterMap(void)
+{
+    MoveStage();
+    PlacePetition();
 }
 
 // The debug menu. The two plants go along with it, or Inka City would be out of step: standing for WATER_PLANT_NONE, over and done with for the rest.

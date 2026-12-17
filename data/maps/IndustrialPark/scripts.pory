@@ -10,7 +10,11 @@ script IndustrialPark_EventScript_Sign0 {
 }
 
 script IndustrialPark_EventScript_Sign1 {
-    msgbox(format("UNIT 2\nNo entry."), MSGBOX_SIGN)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("UNIT 2\nClosed by order of the police."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("UNIT 2: MARLIN CO. SHIPPING\nAuthorised personnel only."), MSGBOX_SIGN)
+    }
 }
 
 script IndustrialPark_EventScript_Sign2 {
@@ -22,13 +26,35 @@ script IndustrialPark_EventScript_Sign3 {
 }
 
 script IndustrialPark_EventScript_Npc1 {
-    msgbox(format("Hard hats on past this point. Pokémon included."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The police are all over Unit 2, and I'd only just learned their names."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("Marlin Co.'s never been busier. The water goes out and the money comes in."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Marlin Co. keeps odd hours. Its trucks come at night with the lights off."), MSGBOX_NPC)
+    }
 }
 
 script IndustrialPark_EventScript_Npc2 {
-    msgbox(format("Half these units belong to companies nobody's ever heard of. Funny that."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("I said it was funny, didn't I? Nobody ever listens."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("Everyone's heard of Marlin Co. now. I liked it better before."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Half these units belong to companies nobody's ever heard of. Funny that."), MSGBOX_NPC)
+    }
 }
 
 script IndustrialPark_EventScript_Npc3 {
-    msgbox(format("Careful round here. The forklifts don't stop for anyone."), MSGBOX_NPC)
+    msgbox(format("Hard hats on past this point. Pokémon included."), MSGBOX_NPC)
+}
+
+script IndustrialPark_EventScript_NosyBoy {
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The police carried out every single crate! I counted them ALL!"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("They've got a hundred crates in there, and they're ALL water!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("I peeked inside Unit 2! A man in a blue bandana told me to scram!"), MSGBOX_NPC)
+    }
 }
