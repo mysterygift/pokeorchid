@@ -16,6 +16,9 @@
 #define UNITS_WAITING      6    // days' worth that one animal carries before it's collected
 #define PAIR_LEVEL         10   // Deng's Wooloo
 #define HATCHERY_PRICE     12000
+#define BUNKHOUSE_PRICE    8000
+#define PADDOCK2_PRICE     12000
+#define PADDOCK2_REWARD    6000 // for a player who's done Deng's last lesson
 #define DAYS_TO_HATCH      1    // the chance of an egg is the day care's own (src/daycare.c)
 #define DAYS_TO_WORK       2    // after hatching
 #define ORDER_DAYS         14   // before they ask somebody else

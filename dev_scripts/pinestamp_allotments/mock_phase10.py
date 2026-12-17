@@ -5,7 +5,7 @@ from mock_phase9 import *                                                   # no
 
 BUNKHOUSE, PADDOCK2 = (35, 8), (4, 19, 19, 31)
 # who, their sprite, what they like doing, how good they are at it
-PEOPLE = (("Hana", "woman_1", "Field hand"), ("Ikhwan", "camper", "Stock hand"), ("Boon", "hiker", "Stall keeper"), ("Wei Jie", "boy_1", "Field hand"), ("Amelia", "beauty", "Stall keeper"), ("Mr Tan", "gentleman", "Stock hand"))
+PEOPLE = (("Hana", "woman_1", "Field hand"), ("Ikhwan", "camper", "Stock hand"), ("Boon", "hiker", "Stall keeper"), ("Wei Jie", "boy_1", "Stock hand"), ("Su Ling", "woman_2", "Field hand"), ("Mr Tan", "gentleman", "Stall keeper"))
 
 
 class Built(RM.RanchWorld):
