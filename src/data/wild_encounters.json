@@ -17874,6 +17874,322 @@
           }
         },
         {
+          "map": "MAP_QUIET_COVE",
+          "base_label": "gQuietCove",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_WAILMER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_FLOATZEL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 54,
+                "max_level": 62,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 54,
+                "max_level": 62,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 54,
+                "max_level": 62,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_DRAGONAIR"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_QUIET_COVE",
+          "base_label": "gQuietCove_Night",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_JELLICENT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_FLOATZEL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 54,
+                "max_level": 62,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 54,
+                "max_level": 62,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 54,
+                "max_level": 62,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 64,
+                "max_level": 70,
+                "species": "SPECIES_MILOTIC"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_QUIET_COVE_SEA_CAVE",
+          "base_label": "gQuietCove_SeaCave",
+          "land_mons": {
+            "encounter_rate": 6,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_DROWZEE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_HYPNO"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GRUMPIG"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_MUSHARNA"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GENGAR"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_MISMAGIUS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_QUIET_COVE_SEA_CAVE",
+          "base_label": "gQuietCove_SeaCave_Night",
+          "land_mons": {
+            "encounter_rate": 6,
+            "mons": [
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_DROWZEE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_HAUNTER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_HYPNO"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 64,
+                "max_level": 67,
+                "species": "SPECIES_MISDREAVUS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GRUMPIG"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_MUSHARNA"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GENGAR"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_MISMAGIUS"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsMoneanChamber_FireRed",
           "land_mons": {

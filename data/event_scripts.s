@@ -87,6 +87,7 @@
 #include "constants/weather.h"
 #include "constants/speaker_names.h"
 #include "constants/holon.h"
+#include "constants/tycoon_choi_tiksi.h"
 	.include "asm/macros.inc"
 	.include "asm/macros/event.inc"
 	.include "constants/constants.inc"
@@ -396,6 +397,9 @@ gStdScripts_End::
 	.include "data/maps/LakeTekad/scripts.inc"
 	.include "data/maps/LakeTekad_Cave/scripts.inc"
 	.include "data/maps/TiksiTunnels/scripts.inc"
+	.include "data/maps/QuietCove/scripts.inc"
+	.include "data/maps/QuietCove_SeaCave/scripts.inc"
+	.include "data/scripts/tycoon_choi_tiksi.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes

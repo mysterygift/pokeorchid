@@ -17,6 +17,11 @@
       "map": "MAP_ROUTE401",
       "offset": 2,
       "direction": "left"
+    },
+    {
+      "map": "MAP_QUIET_COVE",
+      "offset": -16,
+      "direction": "down"
     }
   ],
   "object_events": [
@@ -70,7 +75,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FurongVillage_EventScript_TiksiNpc3",
-      "flag": "0"
+      "flag": "FLAG_TEMP_12"
     },
     {
       "local_id": "LOCALID_FURONG_STERN",

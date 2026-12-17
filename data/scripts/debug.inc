@@ -620,6 +620,34 @@ Debug_Text_TycoonGrip:
 
 @ The casino's back rooms: shut, opened, machines, ledger, Shelly, gone, reopened. Then shut again, with the goons back in it. The
 @ maps change the next time the player comes to them
+@ Ready to start, then through CHOI_TIKSI_*, then back to ready with everybody up for another battle. Sets what has to come first, too
+Debug_EventScript_ChoiTiksiNextStep::
+	setflag FLAG_TEAM_TORRENT_FINISHED
+	goto_if_lt VAR_CHOI_STORY, CHOI_STORY_EON, Debug_EventScript_ChoiTiksiReady
+	addvar VAR_CHOI_TIKSI, 1
+	goto_if_lt VAR_CHOI_TIKSI, CHOI_TIKSI_LOG, Debug_EventScript_ChoiTiksiSay
+	setflag FLAG_TYCOON_CHOI_FINISHED
+	goto_if_le VAR_CHOI_TIKSI, CHOI_TIKSI_AWAKE, Debug_EventScript_ChoiTiksiSay
+Debug_EventScript_ChoiTiksiReady:
+	setvar VAR_CHOI_STORY, CHOI_STORY_EON
+	setvar VAR_CHOI_TIKSI, CHOI_TIKSI_NONE
+	clearflag FLAG_TYCOON_CHOI_FINISHED
+	cleartrainerflag TRAINER_TYCOON_CHOI_TIKSI
+	cleartrainerflag TRAINER_CORWIN
+	cleartrainerflag TRAINER_TULLY
+	cleartrainerflag TRAINER_AMBROSE
+	cleartrainerflag TRAINER_TORRENT_COVE_1
+	cleartrainerflag TRAINER_TORRENT_COVE_2
+	cleartrainerflag TRAINER_TORRENT_COVE_3
+Debug_EventScript_ChoiTiksiSay:
+	buffernumberstring STR_VAR_1, VAR_CHOI_TIKSI
+	msgbox Debug_Text_ChoiTiksi, MSGBOX_DEFAULT
+	release
+	end
+
+Debug_Text_ChoiTiksi:
+	.string "Choi in Tiksi: step {STR_VAR_1} of 3.$"
+
 Debug_EventScript_JuranCasino::
 	callnative JuranCasino_DebugState
 	buffernumberstring STR_VAR_1, VAR_RESULT
