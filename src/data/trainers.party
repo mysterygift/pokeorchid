@@ -13299,18 +13299,31 @@ Illumise
 Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_KENT ===
-Name: Kent
-Class: Bug Catcher
-Pic: Bug Catcher
+=== TRAINER_OSWIN ===
+Name: Oswin
+Class: Psychic
+Pic: Psychic M
 Gender: Male
-Music: Male
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Ninjask
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Slowking
+Level: 62
+Ability: Regenerator
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Psychic
+- Slack Off
+- Ice Beam
+
+Claydol
+Level: 62
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earth Power
+- Psychic
+- Ice Beam
+- Rapid Spin
 
 === TRAINER_JAMES_1 ===
 Name: James
@@ -13405,22 +13418,32 @@ Ninjask
 Level: 33
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_BRICE ===
-Name: Brice
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
+=== TRAINER_NERYS ===
+Name: Nerys
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Numel
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lanturn
+Level: 60
+Ability: Volt Absorb
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Thunderbolt
+- Ice Beam
+- Confuse Ray
 
-Machop
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Starmie
+Level: 61
+Ability: Natural Cure
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Psychic
+- Thunderbolt
+- Recover
 
 === TRAINER_TRENT_1 ===
 Name: Trent
@@ -13443,147 +13466,220 @@ Geodude
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_LENNY ===
-Name: Lenny
-Class: Hiker
-Pic: Hiker
+=== TRAINER_CASPIAN ===
+Name: Caspian
+Class: Swimmer M
+Pic: Swimmer M
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+Qwilfish
+Level: 60
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Poison Jab
+- Waterfall
+- Destiny Bond
+- Crunch
+
+Tentacruel
+Level: 61
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Sludge Bomb
+- Ice Beam
+- Giga Drain
+
+=== TRAINER_SELWYN ===
+Name: Selwyn
+Class: Fisherman
+Pic: Fisherman
 Gender: Male
 Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Geodude
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Kingdra
+Level: 62
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Ice Beam
+- Dragon Pulse
+- Dragon Dance
 
-Machop
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Gyarados
+Level: 63
+Ability: Intimidate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Dragon Dance
 
-=== TRAINER_LUCAS_1 ===
-Name: Lucas
-Class: Hiker
-Pic: Hiker
+=== TRAINER_CORIN ===
+Name: Corin
+Class: Psychic
+Pic: Psychic M
 Gender: Male
-Music: Hiker
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Geodude
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Orbeetle
+Level: 61
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Bug Buzz
+- Shadow Ball
+- Calm Mind
 
-Numel
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Beheeyem
+Level: 61
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Thunderbolt
+- Energy Ball
+- Recover
 
-=== TRAINER_ALAN ===
-Name: Alan
-Class: Hiker
-Pic: Hiker
+=== TRAINER_DEWEY ===
+Name: Dewey
+Class: Camper
+Pic: Camper
 Gender: Male
-Music: Hiker
+Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Geodude
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Yanmega
+Level: 61
+Ability: Speed Boost
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Air Slash
+- Bug Buzz
+- Ancient Power
+- Protect
 
-Nosepass
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sudowoodo
+Level: 60
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Slide
+- Wood Hammer
+- Sucker Punch
+- Low Kick
 
-Graveler
-Level: 22
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_CLARK ===
-Name: Clark
-Class: Hiker
-Pic: Hiker
+=== TRAINER_OSBERT ===
+Name: Osbert
+Class: Bug Maniac
+Pic: Bug Maniac
 Gender: Male
-Music: Hiker
+Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Geodude
-Level: 8
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pinsir
+Level: 62
+Ability: Mold Breaker
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- X-Scissor
+- Superpower
+- Stone Edge
+- Vital Throw
 
-=== TRAINER_ERIC ===
-Name: Eric
-Class: Hiker
-Pic: Hiker
+Scizor
+Level: 62
+Ability: Technician
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bullet Punch
+- X-Scissor
+- Night Slash
+- Swords Dance
+
+=== TRAINER_TANSY ===
+Name: Tansy
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+Vivillon
+Level: 61
+Ability: Compound Eyes
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Hurricane
+- Bug Buzz
+- Sleep Powder
+- Energy Ball
+
+Parasect
+Level: 61
+Ability: Dry Skin
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Seed Bomb
+- X-Scissor
+- Spore
+- Leech Life
+
+=== TRAINER_WILF ===
+Name: Wilf
+Class: Bug Catcher
+Pic: Bug Catcher
 Gender: Male
-Music: Hiker
+Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Geodude
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Dustox
+Level: 59
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bug Buzz
+- Sludge Bomb
+- Psychic
+- Moonlight
 
-Baltoy
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Kricketune
+Level: 60
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- X-Scissor
+- Night Slash
+- Sing
+- Aerial Ace
 
-=== TRAINER_LUCAS_2 ===
-Name: Lucas
-Class: Hiker
-Pic: Hiker
+Ledian
+Level: 60
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bug Buzz
+- Mach Punch
+- Roost
+- Air Slash
+
+=== TRAINER_MERLE ===
+Name: Merle
+Class: Bug Catcher
+Pic: Bug Catcher
 Gender: Male
-Music: Hiker
+Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Wailmer
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Splash
-- Water Gun
+Butterfree
+Level: 60
+Ability: Compound Eyes
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bug Buzz
+- Psychic
+- Sleep Powder
+- Air Slash
 
-=== TRAINER_MIKE_1 ===
-Name: Mike
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Check Bad Move
-
-Pelipper
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Gust
-- Growl
-
-Poochyena
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Bite
-- Scary Face
-
-=== TRAINER_MIKE_2 ===
-Name: Mike
-Class: Hiker
-Pic: Hiker
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Check Bad Move
-
-Geodude
-Level: 16
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Geodude
-Level: 16
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Machop
-Level: 16
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Beedrill
+Level: 60
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Poison Jab
+- X-Scissor
+- Drill Run
+- Protect
 
 === TRAINER_TRENT_2 ===
 Name: Trent
@@ -13685,22 +13781,32 @@ Golem
 Level: 33
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_DEZ_AND_LUKE ===
-Name: Dez & Luke
+=== TRAINER_UNA_AND_KIT ===
+Name: Una & Kit
 Class: Young Couple
 Pic: Young Couple
 Gender: Male
 Music: Girl
 Double Battle: Yes
-AI: Check Bad Move
+AI: Basic Trainer
 
-Delcatty
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Volbeat
+Level: 65
+Ability: Prankster
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Tail Glow
+- Bug Buzz
+- Thunderbolt
+- Helping Hand
 
-Manectric
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Illumise
+Level: 65
+Ability: Prankster
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Encore
+- Bug Buzz
+- Wish
+- Dazzling Gleam
 
 === TRAINER_LEA_AND_JED ===
 Name: Lea & Jed
@@ -13804,18 +13910,41 @@ Illumise
 Level: 39
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
-=== TRAINER_JOHANNA ===
-Name: Johanna
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
+=== TRAINER_THADDEUS ===
+Name: Thaddeus
+Class: Gentleman
+Pic: Gentleman
+Gender: Male
+Music: Rich
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Goldeen
-Level: 13
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Escavalier
+Level: 66
+Ability: Shell Armor
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Iron Head
+- Megahorn
+- Drill Run
+- Swords Dance
+
+Accelgor
+Level: 66
+Ability: Sticky Hold
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bug Buzz
+- Focus Blast
+- Sludge Bomb
+- Giga Drain
+
+Vespiquen
+Level: 67
+Ability: Pressure
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Attack Order
+- Defend Order
+- Power Gem
+- Acrobatics
 
 === TRAINER_JUN_HAO ===
 Name: Jun Hao
@@ -13886,80 +14015,112 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Confusion
 - Fire Punch
 
-=== TRAINER_HIDEO ===
-Name: Hideo
-Class: Ninja Boy
-Pic: Ninja Boy
+=== TRAINER_CICELY ===
+Name: Cicely
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Masquerain
+Level: 65
+Ability: Intimidate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bug Buzz
+- Air Slash
+- Hydro Pump
+- Stun Spore
+
+Frosmoth
+Level: 66
+Ability: Shield Dust
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Ice Beam
+- Bug Buzz
+- Giga Drain
+- Quiver Dance
+
+=== TRAINER_HOLLIS ===
+Name: Hollis
+Class: Bug Maniac
+Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Basic Trainer
 
-Koffing
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Self Destruct
-- Sludge
-- Smokescreen
+Ariados
+Level: 64
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Megahorn
+- Poison Jab
+- Sucker Punch
+- Sticky Web
 
-Koffing
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Poison Gas
-- Sludge
-- Smokescreen
-
-=== TRAINER_KEIGO ===
-Name: Keigo
-Class: Ninja Boy
-Pic: Ninja Boy
-Gender: Male
-Music: Suspicious
-Double Battle: No
-AI: Check Bad Move / Try To Faint
-
-Koffing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Poison Gas
-- Self Destruct
-- Sludge
-- Smokescreen
-
-Ninjask
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sand Attack
-- Double Team
-- Fury Cutter
+Leavanny
+Level: 65
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Leaf Blade
+- X-Scissor
 - Swords Dance
+- Protect
 
-=== TRAINER_RILEY ===
-Name: Riley
-Class: Ninja Boy
-Pic: Ninja Boy
-Gender: Male
-Music: Suspicious
+=== TRAINER_LEADER_LUCY ===
+Name: Lucy
+Class: Leader
+Pic: Pike Queen Lucy
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Nincada
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Shuckle @ Leftovers
+Level: 67
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Toxic
+- Wrap
+- Rock Slide
+- Sticky Web
+
+Heracross @ Flame Orb
+Level: 68
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Megahorn
+- Close Combat
+- Stone Edge
+- Night Slash
+
+Galvantula @ Focus Sash
+Level: 68
+Ability: Compound Eyes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunder
+- Bug Buzz
+- Energy Ball
+- Volt Switch
+
+Scolipede
+Level: 69
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Megahorn
+- Poison Jab
+- Earthquake
+- Protect
+
+Centiskorch @ Sitrus Berry
+Level: 70
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fire Lash
 - Leech Life
-- Fury Swipes
-- Mind Reader
-- Dig
-
-Koffing
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Self Destruct
-- Sludge
-- Smokescreen
+- Power Whip
+- Coil
 
 === TRAINER_FLINT ===
 Name: Flint

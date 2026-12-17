@@ -278,7 +278,10 @@ def site(deep=True, people=True, build=None, flat=False):
     return m
 
 
-def membrane_hall(deep=True, people=True, flat=False):
+TUBE = 20, 13                                                        # the cut-open tube on its stand, 3 x 2 squares
+
+
+def membrane_hall(deep=True, people=True, tube=3):
     """where the filter hall was. Sea water on the left, racks in the middle, drinking water on the right: one look and you know what the place does"""
     a = passes(deep)
     m = inside.shell(30, 20, 14)
@@ -297,12 +300,11 @@ def membrane_hall(deep=True, people=True, flat=False):
         ex.put(m, inside.pipes(a, "h"), 11 * 16, (y + 1) * 16 + 8, ("pipe", "h"), dark=dark), ex.put(m, inside.pipes(a, "h"), 22 * 16, (y + 1) * 16 + 8, ("pipe", "h"), dark=dark)
         for x in (11, 22):
             m.solid[y + 1][x] = m.solid[y + 2][x] = True
-    if deep is True:
-        if flat:
-            ex.put(m, art_gen3.cutaway_flat(), 20 * 16, 13 * 16, ("cutaway",), solid=["###", "###"], dark=dark)
-        else:
-            ex.put(m, art_gen3.cutaway(), 20 * 16, 12 * 16, ("cutaway",), solid=["####"] * 3, dark=dark)
-            m.solid[11][22] = True                                    # the corner behind it
+    if deep is True and tube == 2:
+        ex.put(m, art_gen3.cutaway_turned(), 20 * 16, 12 * 16, ("cutaway",), solid=["####"] * 3, dark=dark)
+        m.solid[11][22] = True                                        # the corner behind it
+    elif deep is True:
+        ex.put(m, (art_gen3.cutaway_flat if tube == 1 else art_gen3.cutaway)(), *(16 * i for i in TUBE), ("cutaway",), solid=["###", "###"], dark=dark)
     for y in (7, 8):
         for x in (8, 9, 10, 11, 22):
             m.solid[y][x] = True

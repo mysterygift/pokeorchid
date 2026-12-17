@@ -60,6 +60,17 @@ def cells(m, grid, doors=()):
     return out
 
 
+def goods():
+    """one palette for the warehouse's drums and sacks, which use two there: the same one, in the same order, as airport_ops_tileset/copies.py makes"""
+    c, out = kit.pair("changu_cargo"), [(0, 0, 0)]
+    for n in (0x285, 0x286, 0x25A):
+        for e in c.meta(n)[4:]:
+            t = pack.flip(tuple(map(tuple, c.tile(e & 1023))), e >> 10 & 1, e >> 11 & 1)
+            out += [q for q in dict.fromkeys(tuple(c.pal(e >> 12)[v]) for r in t for v in r if v) if q not in out]
+    assert len(out) <= 16, len(out)
+    return out
+
+
 def town(tp):
     """the road works' four blocks, in Tosa Port's free slots"""
     A = kit.pair(AP)
@@ -91,7 +102,7 @@ def main():
         pack.pack(base, part(m, y0, y1), n)
     assert not base.why, base.why
     brick = sorted({*art.BRICK.values(), *art.BK, *art.FIRE, (41, 49, 90), (255, 255, 255)})
-    plant = more(base, {7: pal(AP, 7), 8: [(0, 0, 0)] + brick, 9: pal("changu_cargo", 7), 10: pal("changu_cargo", 8)})
+    plant = more(base, {7: pal(AP, 7), 8: [(0, 0, 0)] + brick, 9: pal("changu_cargo", 7), 10: goods()})
     ruin = more(base, {7: swap(pal(AP, 6), ex.TAR), 8: swap(pal(AP, 2), ex.CHAR), 9: pal("facility", 6), 10: swap(pal(AP, 2), crater.TURF), 11: swap(pal(AP, 2), crater.TAR)})
     plant.held = base.held
     plant.keep(kit.pair("tosa_port"), INKA_IDS)                      # Inka City's end of the street
@@ -106,7 +117,10 @@ def main():
     plant.kept = set(INKA_IDS)                                       # the airport has the same blocks at the same numbers
     done = {}
     for name, pk, m, doors in (("Route315", plant, road, ()), ("DesalinationPlant", plant, before, (ex.DOORS["front"],)), ("DesalinationPlant_Ruin", ruin, after, ())):
+        own = (pk.pals.pop(10), pk.index.pop(10)) if name == "Route315" else None        # palette 10 is the goods' alone: copies.py counts on it
         g = pack.pack(pk, m, name, {d: MB_NON_ANIMATED_DOOR for d in doors})
+        if own:
+            pk.pals[10], pk.index[10] = own
         done[name] = m, g, cells(m, g, doors)
     for n, pk in (("plant", plant), ("ruin", ruin)):
         print(n, "tiles", sum(t is not None for t in pk.tiles), "of 496, blocks", len(pk.meta), "of 512, squares that don't fit", pk.why[:6])

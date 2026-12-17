@@ -7,22 +7,31 @@ static const struct OrchidMapNode sOrchidMapNodes_Tiksi[] =
 {
     {  0,  1, TRUE,  MAPSEC_REGOLIS_SHRINE,      0x010 }, // Regolis Shrine
     { 14,  1, FALSE, MAPSEC_TANGLYN_TOWN,        0x410 }, // Tanglyn Town
-    {  2,  3, FALSE, MAPSEC_DRAKE_BASE_CAMP,     0x014 }, // Drake Base Camp
-    { 22,  3, TRUE,  MAPSEC_FRIGO_CAVE,          0x016 }, // Frigo Cave
+    { 10,  2, TRUE,  MAPSEC_LAKE_INGAT,          0x014 }, // Lake Ingat
+    {  2,  3, FALSE, MAPSEC_DRAKE_BASE_CAMP,     0x015 }, // Drake Base Camp
+    { 22,  3, TRUE,  MAPSEC_FRIGO_CAVE,          0x017 }, // Frigo Cave
+    {  1,  4, TRUE,  MAPSEC_TIKSI_TEMPLE,        0x019 }, // Tiksi Temple
+    { 17,  4, TRUE,  MAPSEC_LAKE_TEKAD,          0x014 }, // Lake Tekad
     {  0,  5, TRUE,  MAPSEC_FERRUM_SHRINE,       0x810 }, // Ferrum Shrine
+    {  4,  5, TRUE,  MAPSEC_OLD_TUNNELS,         0x000 }, // Old Tunnels
+    {  7,  5, TRUE,  MAPSEC_RIMBA_WOOD,          0x017 }, // Rimba Wood
+    {  2,  6, TRUE,  MAPSEC_MT_DRAKE,            0x015 }, // Mt. Drake
+    {  5,  7, TRUE,  MAPSEC_LAKE_RASA,           0x000 }, // Lake Rasa
     {  6,  7, FALSE, MAPSEC_UBE_CITY,            0x810 }, // Ube City
-    { 10, 11, FALSE, MAPSEC_FURONG_VILLAGE,      0x016 }, // Furong Village
-    {  0, 13, TRUE,  MAPSEC_GAVANI_PATH,         0x01B }, // Gavani Path
-    {  8, 13, TRUE,  MAPSEC_TANOBY_DELTA,        0x01B }, // Tanoby Delta
+    { 10, 11, FALSE, MAPSEC_FURONG_VILLAGE,      0x017 }, // Furong Village
+    { 10, 12, TRUE,  MAPSEC_QUIET_COVE,          0x000 }, // Quiet Cove
+    {  0, 13, TRUE,  MAPSEC_GAVANI_PATH,         0x014 }, // Gavani Path
+    {  8, 13, TRUE,  MAPSEC_TANOBY_DELTA,        0x014 }, // Tanoby Delta
 };
 
 // bit i = sOrchidMapNodes_Tiksi[i]; a route is gold once every node it touches is visited
 static const u32 sOrchidMapComponents_Tiksi[] =
 {
-    0x00027, // Regolis Shrine, Tanglyn Town, Drake Base Camp, Ube City
-    0x00011, // Regolis Shrine, Ferrum Shrine
-    0x0000A, // Tanglyn Town, Frigo Cave
-    0x001F4, // Drake Base Camp, Ferrum Shrine, Ube City, Furong Village, Gavani Path, Tanoby Delta
+    0x0100B, // Regolis Shrine, Tanglyn Town, Drake Base Camp, Ube City
+    0x00081, // Regolis Shrine, Ferrum Shrine
+    0x00012, // Tanglyn Town, Frigo Cave
+    0x00088, // Drake Base Camp, Ferrum Shrine
+    0x1B000, // Ube City, Furong Village, Gavani Path, Tanoby Delta
 };
 
 static const struct OrchidMapTube sOrchidMapTubes_Tiksi[] =
@@ -36,7 +45,7 @@ static const struct OrchidMapTube sOrchidMapTubes_Tiksi[] =
     {  7,  1, FALSE,  0, 0x011 },
     {  8,  1, FALSE,  0, 0x011 },
     {  9,  1, FALSE,  0, 0x011 },
-    { 10,  1, FALSE,  0, 0x011 },
+    { 10,  1, FALSE,  0, 0x012 },
     { 11,  1, FALSE,  0, 0x011 },
     { 12,  1, FALSE,  0, 0x011 },
     { 13,  1, FALSE,  0, 0x011 },
@@ -46,41 +55,40 @@ static const struct OrchidMapTube sOrchidMapTubes_Tiksi[] =
     { 14,  2, FALSE,  2, 0x013 },
     {  0,  3, FALSE,  1, 0x013 },
     {  6,  3, FALSE,  0, 0x013 },
-    { 14,  3, FALSE,  2, 0x015 },
+    { 14,  3, FALSE,  2, 0x016 },
     { 15,  3, FALSE,  2, 0x011 },
     { 16,  3, FALSE,  2, 0x011 },
-    { 17,  3, FALSE,  2, 0x011 },
+    { 17,  3, FALSE,  2, 0x012 },
     { 18,  3, FALSE,  2, 0x011 },
     { 19,  3, FALSE,  2, 0x011 },
     { 20,  3, FALSE,  2, 0x011 },
     { 21,  3, FALSE,  2, 0x011 },
-    {  0,  4, FALSE,  1, 0x013 },
-    {  2,  4, FALSE,  3, 0x013 },
+    {  0,  4, FALSE,  1, 0x018 },
+    {  2,  4, FALSE,  3, 0x01A },
     {  6,  4, FALSE,  0, 0x013 },
-    {  1,  5, FALSE,  3, 0x011 },
-    {  2,  5, FALSE,  3, 0x017 },
-    {  6,  5, FALSE,  0, 0x013 },
-    {  2,  6, FALSE,  3, 0x013 },
+    {  1,  5, FALSE,  3, 0x01B },
+    {  2,  5, FALSE,  3, 0x01A },
+    {  6,  5, FALSE,  0, 0x018 },
     {  6,  6, FALSE,  0, 0x013 },
-    {  2,  7, FALSE,  3, 0x013 },
-    {  7,  7, FALSE,  3, 0x011 },
-    {  8,  7, FALSE,  3, 0xC15 },
-    {  2,  8, FALSE,  3, 0x013 },
-    {  8,  8, FALSE,  3, 0x013 },
-    {  2,  9, FALSE,  3, 0x013 },
-    {  8,  9, FALSE,  3, 0x013 },
-    {  2, 10, FALSE,  3, 0x013 },
-    {  8, 10, FALSE,  3, 0x013 },
-    {  0, 11, FALSE,  3, 0x018 },
-    {  1, 11, FALSE,  3, 0x011 },
-    {  2, 11, FALSE,  3, 0x019 },
-    {  3, 11, FALSE,  3, 0x011 },
-    {  4, 11, FALSE,  3, 0x011 },
-    {  5, 11, FALSE,  3, 0x011 },
-    {  6, 11, FALSE,  3, 0x011 },
-    {  7, 11, FALSE,  3, 0x011 },
-    {  8, 11, FALSE,  3, 0x01A },
-    {  9, 11, FALSE,  3, 0x011 },
-    {  0, 12, FALSE,  3, 0x013 },
-    {  8, 12, FALSE,  3, 0x013 },
+    {  2,  7, FALSE,  4, 0x013 },
+    {  7,  7, FALSE,  4, 0x011 },
+    {  8,  7, FALSE,  4, 0xC16 },
+    {  2,  8, FALSE,  4, 0x013 },
+    {  8,  8, FALSE,  4, 0x013 },
+    {  2,  9, FALSE,  4, 0x013 },
+    {  8,  9, FALSE,  4, 0x013 },
+    {  2, 10, FALSE,  4, 0x013 },
+    {  8, 10, FALSE,  4, 0x013 },
+    {  0, 11, FALSE,  4, 0x01C },
+    {  1, 11, FALSE,  4, 0x011 },
+    {  2, 11, FALSE,  4, 0x01B },
+    {  3, 11, FALSE,  4, 0x011 },
+    {  4, 11, FALSE,  4, 0x011 },
+    {  5, 11, FALSE,  4, 0x011 },
+    {  6, 11, FALSE,  4, 0x011 },
+    {  7, 11, FALSE,  4, 0x011 },
+    {  8, 11, FALSE,  4, 0x01D },
+    {  9, 11, FALSE,  4, 0x011 },
+    {  0, 12, FALSE,  4, 0x013 },
+    {  8, 12, FALSE,  4, 0x013 },
 };

@@ -17,7 +17,10 @@ SixIsland_WaterPath_House1_EventScript_SizeRecord::
 SixIsland_WaterPath_House1_EventScript_Beauty_Text_0:
 # 4 "data/maps/SixIsland_WaterPath_House1/scripts.pory"
 	.string "My brother is obsessed with Heracross\n"
-	.string "horns. Don't get him started.$"
+	.string "horns. Don't get him started.\p"
+	.string "He's in Pattern Bush with a ruler. He's\n"
+	.string "been in Pattern Bush with a ruler since\l"
+	.string "Sunday.$"
 
 SixIsland_WaterPath_House1_EventScript_SizeRecord_Text_0:
 # 8 "data/maps/SixIsland_WaterPath_House1/scripts.pory"

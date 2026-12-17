@@ -86,6 +86,7 @@ class Floor:
     def barrier(self, x, y, blue, shut, name):
         if shut:
             for dy, m in ((-2, 694), (-1, 702), (0, 710), (1, 718)): self.put(x, y + dy, m + blue)
+            self.walk.discard((x, y))
         self.gatecells[name] = (x, y)
 
     def stamp(self, x, y, rows, solid=True):
@@ -160,7 +161,7 @@ CAB, TERM = [[726], [734]], [[727], [735]]
 
 def board(f, x, y, on=False, load=None):
     """the same power board as outside: red without power, blue with it"""
-    f.piece(art.panel_v2(1 if on else 0), x, y - 1, solid=[(x, y)]); f.walk.discard((x, y)); f.boards = getattr(f, "boards", []) + [(x, y, load)]
+    f.piece(art.panel_v2(1 if on else 0, third=True), x, y - 1, solid=[(x, y)]); f.walk.discard((x, y)); f.boards = getattr(f, "boards", []) + [(x, y, load)]
 
 
 def stairs(f, x, y, up):

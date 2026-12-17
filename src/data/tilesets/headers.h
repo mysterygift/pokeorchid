@@ -2531,6 +2531,42 @@ const struct Tileset gTileset_DesalinationRuin =
     .callback = NULL,
 };
 
+// The plant's building work and the plant rebuilt, two more layouts of the same map. The bottom rows, which Route 315 can see, are at gTileset_DesalinationPlant's ids and
+// tile slots. Packed by dev_scripts/desalination_plant/install_rebuilt.py, like the hall inside
+const struct Tileset gTileset_DesalinationSite =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DesalinationSite,
+    .palettes = gTilesetPalettes_DesalinationSite,
+    .metatiles = gMetatiles_DesalinationSite,
+    .metatileAttributes = gMetatileAttributes_DesalinationSite,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DesalinationRebuilt =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DesalinationRebuilt,
+    .palettes = gTilesetPalettes_DesalinationRebuilt,
+    .metatiles = gMetatiles_DesalinationRebuilt,
+    .metatileAttributes = gMetatileAttributes_DesalinationRebuilt,
+    .callback = NULL,
+};
+
+// The rebuilt plant's membrane hall. The water is gTileset_General's, as in gTileset_DesalinationInside
+const struct Tileset gTileset_DesalinationMembranes =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DesalinationMembranes,
+    .palettes = gTilesetPalettes_DesalinationMembranes,
+    .metatiles = gMetatiles_DesalinationMembranes,
+    .metatileAttributes = gMetatileAttributes_DesalinationMembranes,
+    .callback = NULL,
+};
+
 // The Power Plant outdoors: dev_scripts/power_plant/install_outside.py
 const struct Tileset gTileset_PowerPlantOutside =
 {
@@ -2656,6 +2692,18 @@ const struct Tileset gTileset_BoulderFloors =
     .palettes = gTilesetPalettes_BoulderFloors,
     .metatiles = gMetatiles_BoulderFloors,
     .metatileAttributes = gMetatileAttributes_BoulderFloors,
+    .callback = NULL,
+};
+
+// Sevii: Lucy's Gym on Six Island: the Battle Pike's tiles in other colours (dev_scripts/sevii/silk_curtains.py)
+const struct Tileset gTileset_SilkCurtains =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SilkCurtains,
+    .palettes = gTilesetPalettes_SilkCurtains,
+    .metatiles = gMetatiles_SilkCurtains,
+    .metatileAttributes = gMetatileAttributes_SilkCurtains,
     .callback = NULL,
 };
 

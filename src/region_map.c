@@ -2,6 +2,7 @@
 #include "graphics.h"
 #include "main.h"
 #include "text.h"
+#include "map_preview_screen.h"
 #include "menu.h"
 #include "malloc.h"
 #include "gpu_regs.h"
@@ -356,7 +357,7 @@ static const u32 sRegionMapSevii67_Tilemap[] = INCGFX_U32("graphics/pokenav/regi
 // Orchid: Tiksi (export_region_map_tiksi.py). -num_tiles must match the exporter's "terrain tiles" /
 // "dex tiles" counts (the sheets are padded to 16 tiles per row).
 static const u16 ALIGNED(4) sPokedexAreaMapTiksi_Pal[] = INCGFX_U16("graphics/pokedex/region_map_tiksi.pal", ".gbapal");
-static const u32 sPokedexAreaMapTiksi_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_tiksi.png", ".8bpp.smol", "-num_tiles 217 -Wnum_tiles");
+static const u32 sPokedexAreaMapTiksi_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_tiksi.png", ".8bpp.smol", "-num_tiles 212 -Wnum_tiles");
 static const u32 sPokedexAreaMapTiksi_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_tiksi.bin", ".smolTM");
 static const u16 ALIGNED(4) sRegionMapTiksi_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_tiksi.pal", ".gbapal");
 static const u32 sRegionMapTiksi_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_tiksi.png", ".8bpp.smol", "-num_tiles 219 -Wnum_tiles");
@@ -594,6 +595,8 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_HOLON_LAKE] = {MAP_GROUP(MAP_HOLON_LAKE), MAP_NUM(MAP_HOLON_LAKE), HEAL_LOCATION_NONE},
     [MAPSEC_WATER_PATH] = {MAP_GROUP(MAP_SIX_ISLAND_WATER_PATH), MAP_NUM(MAP_SIX_ISLAND_WATER_PATH), HEAL_LOCATION_NONE},
     [MAPSEC_RUIN_VALLEY] = {MAP_GROUP(MAP_SIX_ISLAND_RUIN_VALLEY), MAP_NUM(MAP_SIX_ISLAND_RUIN_VALLEY), HEAL_LOCATION_NONE},
+    [MAPSEC_SIX_GREEN_PATH] = {MAP_GROUP(MAP_SIX_ISLAND_GREEN_PATH), MAP_NUM(MAP_SIX_ISLAND_GREEN_PATH), HEAL_LOCATION_NONE},
+    [MAPSEC_SIX_OUTCAST_ISLAND] = {MAP_GROUP(MAP_SIX_ISLAND_OUTCAST_ISLAND), MAP_NUM(MAP_SIX_ISLAND_OUTCAST_ISLAND), HEAL_LOCATION_NONE},
     [MAPSEC_TRAINER_TOWER] = {MAP_GROUP(MAP_SEVEN_ISLAND_TRAINER_TOWER), MAP_NUM(MAP_SEVEN_ISLAND_TRAINER_TOWER), HEAL_LOCATION_NONE},
     [MAPSEC_CANYON_ENTRANCE] = {MAP_GROUP(MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE), MAP_NUM(MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE), HEAL_LOCATION_NONE},
     [MAPSEC_SEVAULT_CANYON] = {MAP_GROUP(MAP_SEVEN_ISLAND_SEVAULT_CANYON), MAP_NUM(MAP_SEVEN_ISLAND_SEVAULT_CANYON), HEAL_LOCATION_NONE},
@@ -609,8 +612,8 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_TRAINER_TOWER_2] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_DOTTED_HOLE] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_LOST_CAVE] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
-    [MAPSEC_PATTERN_BUSH] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
-    [MAPSEC_ALTERING_CAVE_FRLG] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
+    [MAPSEC_PATTERN_BUSH] = {MAP_GROUP(MAP_SIX_ISLAND_PATTERN_BUSH), MAP_NUM(MAP_SIX_ISLAND_PATTERN_BUSH), HEAL_LOCATION_NONE},
+    [MAPSEC_ALTERING_CAVE_FRLG] = {MAP_GROUP(MAP_SIX_ISLAND_ALTERING_CAVE), MAP_NUM(MAP_SIX_ISLAND_ALTERING_CAVE), HEAL_LOCATION_NONE},
     [MAPSEC_TANOBY_CHAMBERS] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_THREE_ISLE_PATH] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
     [MAPSEC_TANOBY_KEY] = {MAP_GROUP(MAP_PALLET_TOWN), MAP_NUM(MAP_PALLET_TOWN), HEAL_LOCATION_NONE},
@@ -1294,6 +1297,8 @@ static enum RegionMapType GetVoyageRegionMapType(u32 mapSecId)
     case MAPSEC_SEVEN_ISLAND:
     case MAPSEC_WATER_PATH:
     case MAPSEC_RUIN_VALLEY:
+    case MAPSEC_SIX_GREEN_PATH:
+    case MAPSEC_SIX_OUTCAST_ISLAND:
     case MAPSEC_TRAINER_TOWER:
     case MAPSEC_TRAINER_TOWER_2:
     case MAPSEC_CANYON_ENTRANCE:
@@ -2885,8 +2890,9 @@ static const struct OrchidRegionMapV2 *GetOrchidRegionMapV2(void)
 
 static bool32 OrchidMapPlaceVisited(mapsec_u16_t mapSecId)
 {
-    // TODO: Tosa places added by the region map tagger (Bura City, Faber Town, ...) have no visited flags yet, so they stay grey
     if (mapSecId == MAPSEC_HOLON_LAKE && FlagGet(FLAG_VISITED_HOLON_LAKE))   // Holon landmark with its own flag
+        return TRUE;
+    if (MapPreview_HasSeenMapSec(mapSecId))   // most landmarks: the preview screen remembers the first visit
         return TRUE;
     return GetMapsecType(mapSecId) == MAPSECTYPE_CITY_CANFLY || mapSecId == gMapHeader.regionMapSectionId;
 }

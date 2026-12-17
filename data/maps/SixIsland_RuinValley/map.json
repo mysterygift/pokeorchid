@@ -33,7 +33,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_RuinValley_EventScript_Scientist",
-      "flag": "0"
+      "flag": "FLAG_TEMP_11"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
@@ -72,7 +72,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SixIsland_RuinValley_EventScript_Larry",
-      "flag": "0"
+      "flag": "FLAG_TEMP_11"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
@@ -98,7 +98,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
       "script": "SixIsland_RuinValley_EventScript_Hector",
-      "flag": "0"
+      "flag": "FLAG_TEMP_11"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
@@ -242,6 +242,48 @@
       "trainer_sight_or_berry_tree_id": "ITEM_SUN_STONE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SEVII_SIX_ISLAND_RUIN_VALLEY_SUN_STONE"
+    },
+    {
+      "local_id": "LOCALID_RUIN_VALLEY_LUCY",
+      "graphics_id": "OBJ_EVENT_GFX_LUCY",
+      "x": 20,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixIsland_RuinValley_EventScript_Watch",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_RUIN_VALLEY_COAT",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_2",
+      "x": 24,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0",
+      "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_RUIN_VALLEY_KEY",
+      "graphics_id": "OBJ_EVENT_GFX_PORT_WORKER",
+      "x": 24,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0",
+      "flag": "FLAG_TEMP_14"
     }
   ],
   "warp_events": [

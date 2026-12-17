@@ -1,0 +1,48 @@
+// Behind the last curtain of Six Island Gym: Lucy. See SixIsland_Gym.
+mapscripts SixIsland_Gym_Stage_MapScripts {
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_8, 0: SixIsland_Gym_EventScript_TurnNorth
+    ]
+}
+
+script SixIsland_Gym_Stage_EventScript_Lucy {
+    trainerbattle_single(TRAINER_LEADER_LUCY, SixIsland_Gym_Stage_Text_Intro, SixIsland_Gym_Stage_Text_Defeat, SixIsland_Gym_Stage_EventScript_Defeated, NO_MUSIC)
+    msgbox(format("They were back last night. At the ruin. Two lights went in.\pOne came out.\p…\pI'm not bored any more. It's worse."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+script SixIsland_Gym_Stage_EventScript_Defeated {
+    setflag(FLAG_SEVII_BADGE06_GET)
+    settrainerflag(TRAINER_HOLLIS)
+    settrainerflag(TRAINER_CICELY)
+    settrainerflag(TRAINER_THADDEUS)
+    settrainerflag(TRAINER_UNA_AND_KIT)
+    message(format("{PLAYER} received the Chitin Badge from Lucy!"))
+    waitmessage
+    playfanfare(MUS_OBTAIN_BADGE)
+    waitfanfare
+    msgbox(format("Here. It's shed, not plucked. I asked the Heracross.\pThis too. The Butterfree makes it."))
+    giveitem(ITEM_BRIGHT_POWDER)
+    msgbox(format("That's four things you've beaten me at.\p…\pI ran the Battle Pike, before. Nobody beat me, so I stopped. Then nobody even tried.\pThis was better.\pAbout the ruin. I haven't told anybody else. If you find out who has that key, come and tell me.\pI'll have a battle ready."))
+    release
+    end
+}
+
+text SixIsland_Gym_Stage_Text_Intro {
+    format("You chose well. Or badly. It's the same curtain, in the end.\p…\pI was going to say more. Never mind.\pBegin.")
+}
+
+text SixIsland_Gym_Stage_Text_Defeat {
+    format("…Oh.\pGood.")
+}
+
+script SixIsland_Gym_Stage_EventScript_Counter {
+    lockall
+    if (flag(FLAG_SEVII_BADGE06_GET)) {
+        msgbox(format("It's a Grand Table counter. The needle's hard over in the red.\pSomebody has hung a square of silk over the dial. The glow comes straight through it."))
+    } else {
+        msgbox(format("It's a Grand Table counter. The needle's in the green. A small Shuckle-shaped dent in the top suggests that it's warm."))
+    }
+    releaseall
+    end
+}

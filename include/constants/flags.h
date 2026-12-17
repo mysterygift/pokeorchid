@@ -746,7 +746,7 @@
 #define FLAG_ITEM_POWER_PLANT_HALL_MAGNET  0x2AC // Orchid: Power Plant item ball, the Generating Hall, 2F (was FLAG_UNUSED_0x2AC)
 #define FLAG_ITEM_POWER_PLANT_STASH_ELECTIRIZER  0x2AD // Orchid: Power Plant item ball, the basement, Torrent's stash (was FLAG_UNUSED_0x2AD)
 #define FLAG_ITEM_POWER_PLANT_STORES_MAX_REVIVE  0x2AE // Orchid: Power Plant item ball, the basement's stores (was FLAG_UNUSED_0x2AE)
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
+#define FLAG_DESALINATION_RECEIVED_BIG_PEARL  0x2AF // Orchid: the membrane hall's engineer has given away what was stuck in the intake (was FLAG_UNUSED_0x2AF)
 #define FLAG_TYCOON_CHOI_FINISHED                                   0x2B0 // Orchid: Tycoon Choi has been beaten for good, in the sea cave by Furong Village. Pak's last battle waits for this (docs/orchid/tycoon_choi_part_two.md) (was FLAG_UNUSED_0x2B0)
 #define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
 #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
@@ -1805,6 +1805,8 @@
 #define FLAG_TEMP_DESALINATION_HIDE_CROWD        FLAG_TEMP_6 // Orchid: hides everybody who got out, until it's all over, and Haru's Xatu
 #define FLAG_TEMP_DESALINATION_HIDE_MATT         FLAG_TEMP_7 // Orchid: the two of them have walked out of the boiler hall
 #define FLAG_TEMP_DESALINATION_HIDE_COURTNEY     FLAG_TEMP_8
+#define FLAG_TEMP_DESALINATION_HIDE_BUILDERS     FLAG_TEMP_9 // Orchid: hides the builders, who are only there while the plant is being rebuilt
+#define FLAG_TEMP_DESALINATION_HIDE_VISITORS     FLAG_TEMP_A // Orchid: hides the people outside the rebuilt plant until it opens
 #define FLAG_TEMP_RESORT_HIDE_PARTY             FLAG_TEMP_1 // Orchid: hides the guests at Villa de Pula's housewarming, set by src/villa.c
 #define FLAG_TEMP_RESORT_HIDE_SENG              FLAG_TEMP_2 // Orchid: the same, and for anybody the player hasn't met
 #define FLAG_TEMP_RESORT_HIDE_DENG              FLAG_TEMP_3

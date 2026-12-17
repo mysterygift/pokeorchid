@@ -589,16 +589,14 @@ PowerPlant_EventScript_MoExplains_Text_0:
 	.string "Mo: You came! Good. That transformer\n"
 	.string "didn't fail. Somebody made it.\p"
 	.string "Every turbine has stopped, and every\n"
-	.string "gate has shut. You beat my Gym, so you\l"
-	.string "know how this goes.$"
+	.string "gate has shut.$"
 
 PowerPlant_EventScript_MoExplains_Text_1:
 # 127 "data/maps/PowerPlant/scripts.pory"
-	.string "Mo: Let the brake off a turbine and it\n"
-	.string "feeds the grid. Then share that out at\l"
-	.string "the boards. A thing works while it has\l"
-	.string "power, and no longer.\p"
-	.string "The Generating Hall needs 4 MW.$"
+	.string "Mo: You beat my Gym, so you know how\n"
+	.string "this goes. See if you can get the\l"
+	.string "turbines turning, and send some power\l"
+	.string "to the gates.$"
 
 PowerPlant_EventScript_MoExplains_Text_2:
 # 128 "data/maps/PowerPlant/scripts.pory"
@@ -641,10 +639,8 @@ PowerPlant_EventScript_BeachMan_Text_0:
 
 PowerPlant_EventScript_Raju_Text_0:
 # 174 "data/maps/PowerPlant/scripts.pory"
-	.string "See the turbine by the road? Let its\n"
-	.string "brake off and you'll have 1 MW.\p"
-	.string "That's enough for one gate, and only\n"
-	.string "one.$"
+	.string "See the turbine by the road? Try\n"
+	.string "letting its brake off.$"
 
 PowerPlant_EventScript_Mervyn_Text_0:
 # 182 "data/maps/PowerPlant/scripts.pory"
@@ -655,15 +651,13 @@ PowerPlant_EventScript_Mervyn_Text_0:
 
 PowerPlant_EventScript_Bala_Text_0:
 # 190 "data/maps/PowerPlant/scripts.pory"
-	.string "The boards are Mo's design. A gate\n"
-	.string "stays open while its board has power,\l"
-	.string "and shuts when you cut it.\p"
-	.string "You get every megawatt back.$"
+	.string "Short of power? Take some back from a\n"
+	.string "gate you've finished with.$"
 
 PowerPlant_EventScript_Zack_Text_0:
 # 198 "data/maps/PowerPlant/scripts.pory"
-	.string "That big one's worth 2 MW. Start it up,\n"
-	.string "would you? My album needs the hum.$"
+	.string "Start that big one up, would you? My\n"
+	.string "album needs the hum.$"
 
 PowerPlant_EventScript_Aloysius_Text_0:
 # 206 "data/maps/PowerPlant/scripts.pory"
@@ -674,7 +668,7 @@ PowerPlant_EventScript_Aloysius_Text_0:
 PowerPlant_EventScript_Sabri_Text_0:
 # 214 "data/maps/PowerPlant/scripts.pory"
 	.string "There's a turbine at the end of the\n"
-	.string "mole, out along a beam. 1 MW.\p"
+	.string "mole, out along a beam.\p"
 	.string "The wind's strong out there. Lean into\n"
 	.string "it.$"
 
@@ -682,20 +676,19 @@ PowerPlant_EventScript_Goh_Text_0:
 # 222 "data/maps/PowerPlant/scripts.pory"
 	.string "Something in the Generating Hall is\n"
 	.string "drawing power it shouldn't.\p"
-	.string "The Switching Station door needs 2 MW.\n"
-	.string "Cut a gate behind you if you're short.$"
+	.string "The way there is through the Switching\n"
+	.string "Station.$"
 
 PowerPlant_EventScript_Murali_Text_0:
 # 230 "data/maps/PowerPlant/scripts.pory"
-	.string "The Yard gate is north of here. It needs\n"
-	.string "2 MW, and the Hall door needs 4.\p"
-	.string "The big turbine on the headland will\n"
-	.string "help.$"
+	.string "The Hall's past the Yard gate, north of\n"
+	.string "here. You'll want all the turbines you\l"
+	.string "can get.$"
 
 PowerPlant_EventScript_Hakim_Text_0:
 # 238 "data/maps/PowerPlant/scripts.pory"
 	.string "Get this one turning and I can plug in\n"
-	.string "again. It's 2 MW. I only need a bit.$"
+	.string "again. I only need a bit.$"
 
 PowerPlant_EventScript_Cuthbert_Text_0:
 # 246 "data/maps/PowerPlant/scripts.pory"

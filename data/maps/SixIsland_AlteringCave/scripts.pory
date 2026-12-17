@@ -1,0 +1,6 @@
+// Altering Cave, on Outcast Island (S5, docs/orchid/sevii.md). Everything that was ever rumoured to live in it does (src/data/wild_encounters.json)
+mapscripts SixIsland_AlteringCave_MapScripts {}
+
+script SixIsland_AlteringCave_EventScript_Hiker {
+    msgbox(format("My uncle came here and saw nothing but Zubat. My cousin came here and saw nothing but Mareep. They haven't spoken since.\pI've been here a week, and they were both right! There's some of everything. You only have to stay for longer than a sandwich."), MSGBOX_NPC)
+}

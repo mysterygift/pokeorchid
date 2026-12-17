@@ -177,7 +177,7 @@ script SenokoCity_Gym_EventScript_Guide {
             if (flag(FLAG_BADGE05_GET)) {
                 msgbox(format("Same board, same 6 MW. Mo's waiting at the far end!"))
             } else {
-                msgbox(format("Hey, Challenger! Mo, who uses Electric-type Pokémon, runs the National Grid. This floor is a model of Tosa, and it's short of power.\pYou can only walk where the lights are on. Each switch feeds another town, and the gate on a road opens when the towns at both ends have power.\pThe turbines at sea make 6 MW. Every town you light uses some of it, so you'll have to cut one to light another. A switch always tells you how much is spare.\pThere's a turbine in Timah and one in Telok. Start them, and that's 1 MW more from each.\pIn a muddle? Come back and I'll reset the board. Ground moves hit Electric types hard, but mind Mo's Rotom!"))
+                msgbox(format("Hey, Challenger! Mo, who uses Electric-type Pokémon, runs the National Grid. This floor is a model of Tosa, and it's short of power.\pYou can only walk where the lights are on. See if you can light a way through to Mo.\pIn a muddle? Come back and I'll reset the board. Ground moves hit Electric types hard, but mind Mo's Rotom!"))
             }
         case BOARD_CHANGED:
             msgbox(format("In a muddle? I can put the board back as it was when you came in. Shall I?"), MSGBOX_YESNO)

@@ -1,0 +1,11 @@
+// The second and third sets of curtains in Lucy's Gym. See SixIsland_Gym.
+mapscripts SixIsland_Gym_Hall_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(SeviiSilkCurtains_GetHint)
+        call(SixIsland_Gym_EventScript_YanmaSquare)
+        setobjectxyperm(LOCALID_SILK_YANMA_HALL, VAR_TEMP_4, 4)
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_8, 0: SixIsland_Gym_EventScript_TurnNorth
+    ]
+}

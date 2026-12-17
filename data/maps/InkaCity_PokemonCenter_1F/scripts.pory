@@ -34,7 +34,13 @@ script InkaCity_PokemonCenter_1F_EventScript_Scientist {
     lock
     faceplayer
     if (flag(FLAG_INKA_CITY_RECEIVED_MYSTIC_WATER)) {
-        msgbox(format("I keep drawing the plant on napkins, so I don't forget where everything went."))
+        if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN) {
+            msgbox(format("I've got a desk again, and a new mug! I still come back here for breakfast, though."))
+        } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+            msgbox(format("They're using my napkins! They're the only drawings of the plant that weren't inside it."))
+        } else {
+            msgbox(format("I keep drawing the plant on napkins, so I don't forget where everything went."))
+        }
         release
         end
     }
@@ -51,5 +57,12 @@ script InkaCity_PokemonCenter_1F_EventScript_Scientist {
 }
 
 script InkaCity_PokemonCenter_1F_EventScript_PlantWorker {
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN) {
+        msgbox(format("There are even more stairs than before! I've moaned about them twice already."), MSGBOX_NPC)
+        end
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("They asked me what the new plant needs. I said stairs."), MSGBOX_NPC)
+        end
+    }
     msgbox(format("Eighteen years I've worked there. This morning I moaned about the stairs.\pI'd give anything for those stairs."), MSGBOX_NPC)
 }

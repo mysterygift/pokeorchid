@@ -7,7 +7,9 @@ from its `grid` (area keys per cell) and `areas`, never from the per-area summar
 also writes (cells / bbox / maps), which go stale when areas are edited by hand.
 
 Area kinds: town / city -> map node drawn as a disc; landmark / dungeon / other with a single cell
--> node drawn as a diamond; route / water and multi-cell landmarks -> no node (cursor name only).
+-> node drawn as a diamond; route / water and multi-cell landmarks -> no node (cursor name only), unless the
+area says "node": true (Mt. Drake), which puts a diamond on its stationCell.
+"aside": true = a place beside a route rather than on it: it has a node, but the route goes gold without it.
 """
 import json
 import os
@@ -32,6 +34,8 @@ class Area:
         self.kanto = bool(a.get("kanto"))
         self.cells = cells
         self._station_cell = a.get("stationCell")
+        self.force_node = bool(a.get("node"))
+        self.aside = bool(a.get("aside"))
 
     @property
     def bbox(self):
@@ -46,7 +50,7 @@ class Area:
             return None
         if self.kind in TOWN_KINDS:
             return "town"
-        return "landmark" if len(self.cells) == 1 else None
+        return "landmark" if len(self.cells) == 1 or self.force_node else None
 
     @property
     def node_cell(self):

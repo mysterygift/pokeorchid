@@ -147,7 +147,7 @@ def build(state):
                 if name == "transformer, blown": a = art.transformer_v2()
                 if name == "wires, snapped": a = Y.wires_v2()
             if state == "saved" and name == "flame": continue
-            if state != "bang": a = {"gate across": art.gate_v2(True, True), "gate along": art.gate_v2(False, True), "panel": art.panel_v2(1)}.get(name, a)
+            if state != "bang": a = {"gate across": art.gate_v2(True, True, True), "gate along": art.gate_v2(False, True, True), "panel": art.panel_v2(1, True)}.get(name, a)
             lay(name, a, X, Y_)
         elif rec[0] == "turbine":
             _, size, sea, X, Y_ = rec

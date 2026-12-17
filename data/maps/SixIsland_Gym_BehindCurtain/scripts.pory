@@ -1,0 +1,207 @@
+// Behind one of the curtains in Lucy's Gym: a battle, two at once, powder, a rest, or nothing. See SixIsland_Gym.
+// Whatever it is plays out as the player walks in, and then the curtain at the back is drawn. The mat leads out to the front hall.
+mapscripts SixIsland_Gym_BehindCurtain_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(SixIsland_Gym_BehindCurtain_EventScript_WhoIsHere)
+    }
+    MAP_SCRIPT_ON_LOAD {
+        callnative(SeviiSilkCurtains_GetRoom)
+        if (var(VAR_0x8005) == TRUE) {
+            setvar(VAR_0x8005, 4)
+            setvar(VAR_0x8006, 0)
+            callnative(SeviiSilkCurtains_Draw)
+        }
+    }
+    MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
+        VAR_TEMP_8, 0: SixIsland_Gym_EventScript_TurnNorth
+    ]
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_1, 1: SixIsland_Gym_BehindCurtain_EventScript_Scene
+    ]
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_WhoIsHere {
+    setflag(FLAG_TEMP_11)
+    setflag(FLAG_TEMP_12)
+    setflag(FLAG_TEMP_13)
+    setflag(FLAG_TEMP_14)
+    setflag(FLAG_TEMP_15)
+    setflag(FLAG_TEMP_16)
+    callnative(SeviiSilkCurtains_GetRoom)
+    if (var(VAR_0x8005) == FALSE) {
+        setvar(VAR_TEMP_1, 1)
+    }
+    switch (var(VAR_RESULT)) {
+        case SILK_CURTAIN_BATTLE:
+            if (var(VAR_0x8004) == 0) {
+                clearflag(FLAG_TEMP_11)
+            } elif (var(VAR_0x8004) == 1) {
+                clearflag(FLAG_TEMP_12)
+            } else {
+                clearflag(FLAG_TEMP_13)
+            }
+        case SILK_CURTAIN_PAIR:
+            clearflag(FLAG_TEMP_14)
+        case SILK_CURTAIN_POWDER:
+            clearflag(FLAG_TEMP_15)
+        case SILK_CURTAIN_REST:
+            clearflag(FLAG_TEMP_16)
+    }
+    return
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Scene {
+    lockall
+    setvar(VAR_TEMP_1, 2)
+    applymovement(LOCALID_PLAYER, moves(walk_up * 2))
+    waitmovement(0)
+    callnative(SeviiSilkCurtains_GetRoom)
+    switch (var(VAR_RESULT)) {
+        case SILK_CURTAIN_BATTLE:
+            if (var(VAR_0x8004) == 0) {
+                msgbox(format("Ah! I've been stood here since breakfast, waiting for somebody to pick this one. I know the weave of that curtain by heart.\pI'm Hollis. I'm a battle!"))
+                closemessage
+                trainerbattle_no_intro(TRAINER_HOLLIS, format("Unravelled!"))
+            } elif (var(VAR_0x8004) == 1) {
+                msgbox(format("I spun half of these curtains myself. Well, my Pokémon did. I held the bobbin.\pI'm Cicely, and I'm afraid it's a battle in here."))
+                closemessage
+                trainerbattle_no_intro(TRAINER_CICELY, format("I've dropped a stitch."))
+            } else {
+                msgbox(format("Good day. You find me behind the last set of curtains, which Lucy tells me is an honour.\pThaddeus. You've come a long way through a great deal of silk. One more battle, I think."))
+                closemessage
+                trainerbattle_no_intro(TRAINER_THADDEUS, format("Splendid. Quite splendid."))
+            }
+        case SILK_CURTAIN_PAIR:
+            msgbox(format("Surprise! We're two at once. Kit wanted to jump out, but there's nothing to jump out from."))
+            special(HasEnoughMonsForDoubleBattle)
+            if (var(VAR_RESULT) == PLAYER_HAS_TWO_USABLE_MONS) {
+                msgbox(format("Una's the fast one. I'm the one who holds the light."))
+                closemessage
+                trainerbattle_no_intro(TRAINER_UNA_AND_KIT, format("Una: Lights out!\nKit: We went out together, though."))
+            } else {
+                msgbox(format("Oh, have you only the one Pokémon up and about? Then it wouldn't be two at once. It'd be two against one, and that's just rude. Through you go."))
+            }
+        case SILK_CURTAIN_POWDER:
+            call(SixIsland_Gym_BehindCurtain_EventScript_Powder)
+        case SILK_CURTAIN_REST:
+            msgbox(format("There you are, dear. Sit. There's tea, and it's just the right side of too hot."))
+            call(SixIsland_Gym_BehindCurtain_EventScript_Pour)
+            msgbox(format("Lucy says I'm the cruellest thing in the whole Gym. People sit down, and then they don't want to get up."))
+        default:
+            if (var(VAR_0x8004) == 0) {
+                msgbox(format("There's nothing here. There's a card on the floor, in very small handwriting.\p“Nothing.”"))
+            } elif (var(VAR_0x8004) == 1) {
+                msgbox(format("There's nothing here. There's a card on the floor, in very small handwriting.\p“Still nothing. Lucy”"))
+            } else {
+                msgbox(format("There's nothing here. There's a card on the floor, in very small handwriting.\p“You looked under the card. Everybody does.”\pThere's nothing under the card."))
+            }
+    }
+    closemessage
+    callnative(SeviiSilkCurtains_Done)
+    setvar(VAR_0x8005, 4)
+    call(SixIsland_Gym_EventScript_DrawBack)
+    releaseall
+    end
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Powder {
+    playmoncry(SPECIES_BUTTERFREE, CRY_MODE_NORMAL)
+    msgbox(format("A Butterfree is hovering over the rug. It looks at {PLAYER}, apologises with its whole face, and beats its wings."))
+    waitmoncry
+    closemessage
+    playse(SE_M_POISON_POWDER)
+    fadescreen(FADE_TO_WHITE)
+    delay(20)
+    fadescreen(FADE_FROM_WHITE)
+    callnative(SeviiSilkCurtains_Powder)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("The powder settles on everything, and none of your Pokémon minds in the slightest. The Butterfree looks relieved."))
+        return
+    }
+    switch (var(VAR_0x8004)) {
+        case 0:
+            msgbox(format("It's Stun Spore! {STR_VAR_1} was paralysed!"))
+        case 1:
+            msgbox(format("It's Poison Powder! {STR_VAR_1} was poisoned!"))
+        default:
+            msgbox(format("It's Sleep Powder! {STR_VAR_1} fell asleep!"))
+    }
+    if (var(VAR_RESULT) == 2) {
+        msgbox(format("It drifted on, and got one more of your Pokémon."))
+    } elif (var(VAR_RESULT) == 3) {
+        msgbox(format("It drifted on, and got two more of your Pokémon."))
+    }
+    return
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Pour {
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playfanfare(MUS_HEAL)
+    waitfanfare
+    special(HealPlayerParty)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("Everyone had a cup of tea. Your Pokémon are in perfect health!"))
+    return
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Curtain {
+    callnative(SeviiSilkCurtains_GetRoom)
+    if (var(VAR_0x8005) == FALSE) {
+        msgbox(format("It's a silk curtain. It won't be drawn back just yet."), MSGBOX_SIGN)
+    }
+    end
+}
+
+// Walking out at the back
+script SixIsland_Gym_BehindCurtain_EventScript_Through {
+    lockall
+    callnative(SeviiSilkCurtains_Next)
+    if (var(VAR_RESULT) == TRUE) {
+        warp(MAP_SIX_ISLAND_GYM_STAGE, 5, 11)
+    } else {
+        warp(MAP_SIX_ISLAND_GYM_HALL, 6, 9)
+    }
+    waitstate
+    releaseall
+    end
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Hollis {
+    msgbox(format("Go on through. I'll stay here. Somebody else might pick this one! It's been known. Once."), MSGBOX_NPC)
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Cicely {
+    msgbox(format("Lucy never says which curtain she'd have picked. I've asked. She said, “Yes.”"), MSGBOX_NPC)
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Thaddeus {
+    msgbox(format("The next one's hers. Do bow. She won't, but she'll notice."), MSGBOX_NPC)
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Pair {
+    msgbox(format("We met behind this curtain. Not romantic, you'd think. But there were a Volbeat and an Illumise in here, and it was very well lit."), MSGBOX_NPC)
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Butterfree {
+    lock
+    faceplayer
+    playmoncry(SPECIES_BUTTERFREE, CRY_MODE_NORMAL)
+    msgbox(format("The Butterfree folds its wings very carefully, so as not to spill any more."))
+    waitmoncry
+    release
+    end
+}
+
+script SixIsland_Gym_BehindCurtain_EventScript_Tea {
+    lock
+    faceplayer
+    msgbox(format("Another cup, dear?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        call(SixIsland_Gym_BehindCurtain_EventScript_Pour)
+    } else {
+        msgbox(format("Very wise. You'd never leave."))
+    }
+    release
+    end
+}

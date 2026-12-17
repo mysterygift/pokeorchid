@@ -30,13 +30,14 @@ def fig(n, alt, cap):
 
 
 SECTIONS = [
-    ("rebuilt", "The rebuilt plant", """<p><b>You picked A2,</b> with the shared front and the blue roofs. Two pieces are waiting for you: <b>the crane and the cut-open tube.</b> Nothing here goes into the game until you've seen them.</p>
-<p>The timing is settled: a crater until Courtney is beaten, building work after that, and open once Matt is beaten.</p>""",
-     [("43", "The crane before and after", "The crane. You now see the top of its arm, the roof of its cab and the top of its weight. The mast and the foot haven't changed."),
-      ("44", "The cut-open tube before and after, close up", "The cut-open tube: the white casing, the membrane rolled up inside it, and the pipe that carries the clean water out."),
-      ("45", "The cut-open tube before and after, in the hall", "The same two in the membrane hall."),
+    ("rebuilt", "The rebuilt plant", """<p><b>It's in the game, and on dev.</b> The crater stays until Courtney is beaten on Kantu Peak. Then it's a building site, and once Matt is beaten the new plant opens, with the membrane hall inside.</p>
+<p>Courtney's and Matt's battles for this part aren't built yet. Until they are, open the debug menu's Flags &amp; Vars, choose "Water plant stage", and pick 6 (Rebuilding) or 7 (Reopened). Then walk in from Route 315.</p>
+<p>In the hall, somebody pours your team a glass of the new water, which heals them. The engineer by the pumps has something for you too.</p>""",
+     [("49", "Eight screens from the emulator", "Screens from the emulator: the building work, the new front, and the membrane hall."),
+      ("50", "The two camera views", "The first time you come up the drive, the camera goes up to the crane. Once the plant is open, it goes along the new roof. Each plays once."),
       ("46", "The building work and the finished plant", "A2 with all your picks: the building work, then the finished plant."),
-      ("47", "The membrane hall", "The whole membrane hall. The blue pumps are back.")]),
+      ("48", "The cut-open tube, the first version and the one in the game", "The cut-open tube, side on as it was, with better shading."),
+      ("43", "The crane before and after", "The crane with its new top, which you approved.")]),
     ("redraw", "Tiles redrawn in the game", """<p><b>The ones you picked are on dev:</b> the new pipes, valve basins, grille and boulders. The pipes changed on Route 315 too.</p>
 <p>The chimneys, hand wheels, channels, broken walls and giant boiler are as they were.</p>""",
      [("34", "Each tile in its old and new version, beside vanilla's", "Each piece: the second pass, the third, and the nearest one in vanilla Emerald. This is the sheet you picked from, so its heading is from before they went in.")]),

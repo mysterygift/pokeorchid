@@ -1,0 +1,31 @@
+// Six Island's Green Path, as FireRed had it: from the Water Path to Pattern Bush, and from the Bush's other side out to sea (S5, docs/orchid/sevii.md).
+mapscripts SixIsland_GreenPath_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        // out of the Bush: Lucy's night is over, and she'll ask again
+        clearflag(FLAG_SEVII_PATTERN_NIGHT)
+    }
+}
+
+script SixIsland_GreenPath_EventScript_WestSign {
+    msgbox(format("GREEN PATH\n"
+        "Pattern Bush ahead. Outcast Island by sea, to the north."), MSGBOX_SIGN)
+}
+
+script SixIsland_GreenPath_EventScript_EastSign {
+    msgbox(format("GREEN PATH\n"
+        "Pattern Bush ahead."), MSGBOX_SIGN)
+}
+
+script SixIsland_GreenPath_EventScript_Oswin {
+    trainerbattle_single(TRAINER_OSWIN, SixIsland_GreenPath_Text_OswinIntro, SixIsland_GreenPath_Text_OswinDefeat)
+    msgbox(format("People ask how I got out here. My Slowking swam, and I sat. It took most of a week. We had a lovely time."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text SixIsland_GreenPath_Text_OswinIntro {
+    format("I foresaw a visitor. I've foreseen one every day since May, to be fair, and this is the first time I've been right!")
+}
+
+text SixIsland_GreenPath_Text_OswinDefeat {
+    format("I didn't foresee that bit.")
+}
