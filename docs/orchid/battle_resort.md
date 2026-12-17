@@ -7,7 +7,7 @@ Mockups: `dev_scripts/battle_resort/mockups/`. The resort and the boardwalk are 
 
 ## Decided already (the owner)
 
-- The **Battle Park opens after Tiksi**. Its entrance stays open for testing until the Mt. Drake scene is built.
+- The **Battle Park opens after Tiksi**. Both the park and the resort are shut until Matt is beaten on Mt. Drake (`FLAG_TEAM_TORRENT_FINISHED`). To open both for testing: debug menu, Flags & Vars, "Toggle Battle Park".
 - **Battle Resort** is a small resort near the Battle Park, with **Villa de Pula** in it.
 - The player gets the villa's keys by beating **Pak**, which ends the game's story. He hides in the villa itself, and the player has to **fight through his guards** to reach him.
 - Moving in attracts people, who set up a **ribbon syndicate** and **Pokémon contests**.
@@ -117,7 +117,10 @@ Built: `ResortBoardwalk`, 58 x 58 tiles, over open sea. `installed_ResortBoardwa
 - **Surfing and fishing:** Lv 60 to 66 with Surf or the Super Rod, with Lapras, Palafin and Milotic.
 - **Corral City's wood carries on** down the route's west side, so the town doesn't end at a straight edge of water. The beach runs on for 8 tiles, then the decking starts.
 - **Corral City's sailor** now tells people about the boardwalk instead of a marina that isn't drawn.
-- **When it opens:** with the resort, after Tiksi. For now it's open for testing. Shutting only the decking won't do: a player can surf round it. The check belongs at the top of the boardwalk as well, or on the whole town.
+- **When it opens:** with the resort and the Battle Park, after Tiksi. Until then it's shut at the east end of Corral City's beach:
+  - **An attendant** there says the resort opens on the same day as the Battle Park. A column of triggers, down the beach and across the water, turns back anybody walking or surfing east. It's the only way in.
+  - **Heading west is always allowed,** so a save that's already out there can walk or surf home. The villa's furniture isn't touched.
+  - **Nobody can fly to the resort** until it opens, even on a save that has been there (`CanFlyToLocation` in `src/region_map.c`).
 
 ## Battle Resort
 

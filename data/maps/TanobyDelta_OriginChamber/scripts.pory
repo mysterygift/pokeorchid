@@ -1,0 +1,21 @@
+mapscripts TanobyDelta_OriginChamber_MapScripts {}
+
+script TanobyDelta_OriginChamber_EventScript_Arceus {
+    lock
+    faceplayer
+    playmoncry(SPECIES_ARCEUS, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_ARCEUS, 80)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        removeobject(LOCALID_TANOBY_ARCEUS)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+    } else {
+        msgbox(format("It hasn't gone anywhere. It looks as if it never has."))
+    }
+    release
+}

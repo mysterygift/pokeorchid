@@ -1,4 +1,11 @@
 mapscripts Route406_MapScripts {
+    // The old tunnel's mouth is a plain cliff until Team Torrent is finished.
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setmetatile(187, 9, 0x0A9, TRUE)
+            setmetatile(187, 10, 0x091, TRUE)
+        }
+    }
     // Once all of Tanglyn's murals have been looked at, the dust settles for good.
     MAP_SCRIPT_ON_TRANSITION {
         if (flag(FLAG_TIKSI_SAW_MURALS)) {

@@ -41,6 +41,11 @@
 #define MAPSEC_ROUTE_113                     MAPSEC_ROUTE_313
 #define MAPSEC_ROUTE_114                     MAPSEC_ROUTE_314
 #define MAPSEC_ROUTE_2                       MAPSEC_ROUTE_402
+#define MAPSEC_ROUTE_24                      MAPSEC_TIKSI_TEMPLE
+#define MAPSEC_ROUTE_20                      MAPSEC_LAKE_RASA
+#define MAPSEC_ROUTE_21                      MAPSEC_LAKE_INGAT
+#define MAPSEC_ROUTE_22                      MAPSEC_LAKE_TEKAD
+#define MAPSEC_ROUTE_23                      MAPSEC_OLD_TUNNELS
 #define MAPSEC_ROUTE_25                      MAPSEC_RIMBA_WOOD
 #define MAPSEC_ROUTE_3                       MAPSEC_ROUTE_403
 #define MAPSEC_ROUTE_4                       MAPSEC_MT_DRAKE

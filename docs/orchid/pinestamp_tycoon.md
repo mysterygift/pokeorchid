@@ -186,10 +186,10 @@ The owner wants all three of the men drawn for him in the game (16 December 2026
 |---|---|---|---|
 | The hotelier: linen suit, Panama hat, jade cane | `TRAINER_PIC_HOTELIER` | `OBJ_EVENT_GFX_HOTELIER` | Tycoon Lee |
 | The banker: bottle-green suit, gold tie, silver hair | `TRAINER_PIC_BANKER` | `OBJ_EVENT_GFX_BANKER` | Tycoon Pak, `TRAINER_TYCOON_PAK`. Battle 9, in the counting room |
-| The big boss: cream suit, batik shirt, sunglasses, a carrot | `TRAINER_PIC_BIG_BOSS` | `OBJ_EVENT_GFX_BIG_BOSS` | Tycoon Choi, `TRAINER_TYCOON_CHOI`. Seen leaving Lee's office, with no battle yet |
+| The big boss: cream suit, batik shirt, sunglasses, a carrot | `TRAINER_PIC_BIG_BOSS` | `OBJ_EVENT_GFX_BIG_BOSS` | Tycoon Choi, `TRAINER_TYCOON_CHOI`. Seen leaving Lee's office, then battled aboard a ship at Tosa Port (`tycoon_choi.md`) |
 
 They're drawn by `dev_scripts/pinestamp_allotments/tycoon.py` and put in by `install_tycoons.py`. `TRAINER_CLASS_TYCOON` ("Tycoon") is new, and all three use it.
-Pak has a real team since T2 (Sableye, Klefki, Carbink and Grimmsnarl, Lv 44 to 46). Choi's three, Lv 40 to 42, are a stand-in until there's a scene to fight in.
+Pak has a real team since T2 (Sableye, Klefki, Carbink and Grimmsnarl, Lv 44 to 46). Choi has had a real team since C1: five, Lv 62 to 65.
 
 ## What phase T2 settled
 
@@ -257,7 +257,7 @@ ranch with the Sevii Arc, finishing one unlocks bonus content. The Sevii Arc its
 **Choi is a shipping magnate** (the owner liked this outline; the details are still a draft). Choi's boats carried Team Torrent's smuggled Pokémon, which is where the money came from and why Choi was seeing Lee.
 
 1. **Part one, Tosa.** Choi is after rarer cargo: a pair of Pokémon from an island on no chart, Latias and Latios. The player stops the ship at Tosa Port and battles Choi, who gets away. The
-   captain's chart is left behind, with the password on it.
+   captain's chart is left behind, with the password on it. **Built and tested (17 December 2026), as phase C1: see `tycoon_choi.md`.**
 2. **Part two, Tiksi.** With Matt beaten, Choi takes over what's left of the smuggling from Furong Village, where nobody has slept properly since the last shipment came in. The player finishes Choi
    there, and the nightmares lead to Newmoon and Fullmoon Islands, Darkrai and Cresselia.
 3. **The carrots** are the running joke, and how the player tracks Choi down: Choi can't resist buying theirs.
@@ -291,9 +291,11 @@ before that.
 What's already in the game to build on:
 
 - **Pak,** the banker, has a battle and a real team. He left the counting room with some of the money.
-- **Choi,** the big boss, has sprites and a stand-in team, and has never been fought. He has only been seen leaving Lee's office, with a carrot, claiming to have been in Telok.
+- **Choi,** the big boss, has been battled once, aboard a ship at Tosa Port, and got away (`tycoon_choi.md`). Before that Choi was only seen leaving Lee's office, with a carrot, claiming to have been in Telok.
 - **All four passwords work now,** for a player who is Champion (`src/voyages.c`). Phase 13's full-screen window can be reused to give them out.
 - **`FLAG_TEAM_TORRENT_FINISHED`** can open the Tiksi side quest, once the scene on Mt. Drake sets it.
+
+**Pak's part one is built** (17 December 2026): the story with Captain Stern, up to the password for Holon. See `tycoon_pak.md`, which also says what it leaves for the last battle.
 
 Suggestions, not decided:
 
@@ -358,7 +360,7 @@ farm story to be finished.
 
 ## To decide
 
-1. What Tycoon Pak and Tycoon Choi do next, and a real team for Choi: see the note above.
+1. What Tycoon Pak and Tycoon Choi do next: see the note above.
 2. The scene that finishes Team Torrent isn't written yet. It's on top of Mt. Drake in Tiksi, and it has to set `FLAG_TEAM_TORRENT_FINISHED`.
 
 **Decided** (the owner, 16 December 2026): Lee's name; he's the hotelier; the banker is Tycoon Pak and the big boss is Tycoon Choi; he keeps the spare orange stall, so the ones in `mockups/tycoon_2_stalls.png` aren't used; signing

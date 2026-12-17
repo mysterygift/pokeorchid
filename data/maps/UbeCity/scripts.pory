@@ -74,3 +74,11 @@ script UbeCity_EventScript_Tea {
     msgbox(format("Sit in the shade and drink it slowly."))
     release
 }
+
+// The gap in the trees at the west edge of town leads to Lake Rasa.
+script UbeCity_EventScript_ToLakeRasa {
+    lockall
+    warp(MAP_LAKE_RASA, 38, 19)
+    waitstate
+    releaseall
+}

@@ -1,0 +1,89 @@
+// What Carmine says wherever the player finds her, at her stall or on the terraces (docs/orchid/kitakami_mochi.md).
+// The rules are in src/kitakami.c.
+
+// What comes before anything else she has to say. VAR_0x8007 = the purple mochi's local id on this map.
+// VAR_RESULT = whether there was anything
+script Kitakami_EventScript_Talk {
+    callnative(Kitakami_CheckTalk)
+    switch (var(VAR_RESULT)) {
+        case KITAKAMI_TALK_TRUTH:
+            call(Kitakami_EventScript_Truth)
+        case KITAKAMI_TALK_GO_UP:
+            call(Kitakami_EventScript_GoUp)
+        case KITAKAMI_TALK_HUNT_BEGUN:
+            msgbox(format("You found them? All of them? And they ran off in three directions. Typical. They only ever work together when there's food."))
+            msgbox(format("It's behind the water, isn't it? It won't come out for me, and it won't come out for you. But it's never once managed without those three."))
+            msgbox(format("So catch them! Then take them all up there with you, and let it see who they're with now.\pI'll keep my ears open. People tell you all sorts over a tray of mochi."))
+        case KITAKAMI_TALK_HUNT:
+            call(Kitakami_EventScript_Hunt)
+        case KITAKAMI_TALK_THANKS:
+            msgbox(format("You've got it. You've really got it. In there? With the lid shut?\p…Good. That's that, then."))
+            msgbox(format("I've been chasing that thing since before I could cook. I had a whole speech ready for it.\p…Thank you. There. I've said it, and I'm not saying it again."))
+            msgbox(format("Kieran's going to want to hear about this. He'll want to hear about you, which is worse."))
+            msgbox(format("I could go home now, I suppose. I've got an order for Saturday, though. And somebody has to hit all this rice."))
+        default:
+            setvar(VAR_RESULT, FALSE)
+            return
+    }
+    setvar(VAR_RESULT, TRUE)
+    return
+}
+
+script(local) Kitakami_EventScript_Truth {
+    msgbox(format("Don't touch that! The purple one. I found it here this morning.\pI didn't make it."))
+    msgbox(format("…All right. I'm not on holiday. I never was."))
+    msgbox(format("Back home, something had the whole town eating out of its hand. It gives you a mochi, and once you've eaten it, you do whatever it likes.\pI ate one. Everybody did. We danced. If you laugh, I'll hit you with the mortar."))
+    msgbox(format("It's called Pecharunt. It got away, and the Loyal Three went with it. Some heroes they turned out to be.\pI've been one port behind them ever since."))
+    msgbox(format("The water from the top of that hill goes into every bowl of rice in Pinestamp. I think it's noticed."))
+    msgbox(format("I can't ask just anybody. But you're the Champion, so you'll have to do.\pGive me your Pokédex a minute. It's only ever heard of Tosa."))
+    callnative(Kitakami_Tell)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER}'s Pokédex now has the National Mode!"))
+    waitfanfare
+    waitbuttonpress
+    closemessage
+    playse(SE_SELECT)
+    removeobject(VAR_0x8007)
+    msgbox(format("Carmine wrapped up the purple mochi, and put it where nobody can eat it."))
+    callnative(Kitakami_CheckTalk)
+    call(Kitakami_EventScript_GoUp)
+    return
+}
+
+// VAR_0x8004 = the terraces still in ruins
+script(local) Kitakami_EventScript_GoUp {
+    if (var(VAR_0x8004) == 0) {
+        msgbox(format("It'll be right at the top of the terraces, where the water comes out of the rock. Go up and have a look.\pAnd don't eat anything!"))
+    } elif (var(VAR_0x8004) == 1) {
+        msgbox(format("It'll be right at the top, where the water comes out of the rock. But there's still a terrace in ruins, and nobody can climb over that.\pGet it rebuilt, and then go up and have a look."))
+    } elif (var(VAR_0x8004) == 2) {
+        msgbox(format("It'll be right at the top, where the water comes out of the rock. But two of the terraces are still in ruins, and nobody can climb over those.\pGet them rebuilt, and then go up and have a look."))
+    } else {
+        msgbox(format("It'll be right at the top, where the water comes out of the rock. But most of the terraces are still in ruins, and nobody can climb over those.\pGet them rebuilt, and then go up and have a look."))
+    }
+    return
+}
+
+// While the three are on the run. What she's heard is always true: it's where one is right now. The place has a line to itself,
+// as format() can't tell how long its name is
+script Kitakami_EventScript_Hunt {
+    callnative(Kitakami_GetHunt)
+    switch (var(VAR_RESULT)) {
+        case KITAKAMI_HUNT_LET_GO:
+            msgbox(format("{STR_VAR_1}'s loose again?\nBut you had it!\pWhat do you mean, you let it go?\pSomebody's already seen it around\n{STR_VAR_2}.\pGo on, then! Go and get it back!"))
+        case KITAKAMI_HUNT_RUMOUR:
+            switch (var(VAR_0x8004)) {
+                case 0:
+                    msgbox(format("There've been boulders flying about at\n{STR_VAR_2} today.\pSomebody big and green, in a very bad mood. That's Okidogi. It's never been subtle."))
+                case 1:
+                    msgbox(format("A whole picnic's gone missing today at\n{STR_VAR_2}.\pEverybody there thinks that somebody else ate it. That'll be Munkidori. It gets into your head."))
+                default:
+                    msgbox(format("Something pink flew over today, at\n{STR_VAR_2}.\pEverybody stopped to look at it, and now they're all in love. That's Fezandipiti. Hold your nose."))
+            }
+        case KITAKAMI_HUNT_RESTING:
+            msgbox(format("You knocked {STR_VAR_1} out cold? Good. It had it coming.\pBut it's no use to us flat on its back. Give it a day, and it'll be about again."))
+        default:
+            msgbox(format("You've got all three of them? …All right. I'm impressed. Don't let it go to your head.\pTake them up to the water, then. All three, and all at once."))
+    }
+    return
+}

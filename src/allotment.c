@@ -20,6 +20,7 @@
 #include "item.h"
 #include "item_menu.h"
 #include "juran_casino.h"
+#include "kitakami.h"
 #include "line_break.h"
 #include "malloc.h"
 #include "menu.h"
@@ -561,6 +562,7 @@ u32 Allotment_CutPaddy(u32 paddy)
     farm->paddies[paddy] = (struct AllotmentPaddy){0};
     Allotment_AddGoods(ALLOTMENT_GOOD_RICE, RICE_YIELD);
     LearnLesson(ALLOTMENT_LESSON_HARVEST);
+    Kitakami_CutRice();
     return RICE_YIELD;
 }
 
@@ -1413,6 +1415,7 @@ void Allotment_NewDay(u32 days)
     if (Allotment_GetNextMarketDay(0, (GetDayOfWeek() + WEEKDAY_COUNT - (days - 1) % WEEKDAY_COUNT) % WEEKDAY_COUNT) < days)
         farm->kitchenSold = 0; // there's been a market day, or it's one today
     JuranCasino_NewDay(days);
+    Kitakami_NewDay();
     for (i = 0; i < ALLOTMENT_ORDER_COUNT; i++)
     {
         if (farm->orders[i].daysLeft < days)

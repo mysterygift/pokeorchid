@@ -1284,6 +1284,42 @@ const struct Tileset gTileset_FrigoCave =
     .callback = NULL,
 };
 
+// The Tiksi Temple on Mt. Drake's summit: broken stone above a sea of cloud. Written by dev_scripts/tiksi/temple.py
+const struct Tileset gTileset_TiksiTemple =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TiksiTemple,
+    .palettes = gTilesetPalettes_TiksiTemple,
+    .metatiles = gMetatiles_TiksiTemple,
+    .metatileAttributes = gMetatileAttributes_TiksiTemple,
+    .callback = NULL,
+};
+
+// Inside Tanoby Delta: the cave's pale rock in the delta's sandstone. Written by dev_scripts/tiksi/chamber.py
+const struct Tileset gTileset_TanobyChamber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TanobyChamber,
+    .palettes = gTilesetPalettes_TanobyChamber,
+    .metatiles = gMetatiles_TanobyChamber,
+    .metatileAttributes = gMetatileAttributes_TanobyChamber,
+    .callback = NULL,
+};
+
+// The vents under Mt. Drake: the cave's rock turned red, with lava and steam vents. Written by dev_scripts/tiksi/vents.py
+const struct Tileset gTileset_DrakeVents =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DrakeVents,
+    .palettes = gTilesetPalettes_DrakeVents,
+    .metatiles = gMetatiles_DrakeVents,
+    .metatileAttributes = gMetatileAttributes_DrakeVents,
+    .callback = InitTilesetAnim_Cave,
+};
+
 const struct Tileset gTileset_Underwater =
 {
     .isCompressed = TRUE,

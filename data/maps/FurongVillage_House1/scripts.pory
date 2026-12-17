@@ -1,5 +1,19 @@
 mapscripts FurongVillage_House1_MapScripts {}
 
 script FurongVillage_House1_EventScript_Npc1 {
-    msgbox(format("That ship you came in on, Outsider, has been running between here and Tosa for months. Always at night."), MSGBOX_NPC)
+    lock
+    faceplayer
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) == 1) {
+        goto(ChoiTiksi_EventScript_House1Awake)
+    }
+    if (var(VAR_RESULT) == 2) {
+        goto(ChoiTiksi_EventScript_House1Slept)
+    }
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("So it's finished. They took the man in blue down to the pier in the rain, and your captain gave him a blanket. I'd not have done that, Outsider. I've been thinking about it ever since."))
+    } else {
+        msgbox(format("That ship you came in on, Outsider, has been running between here and Tosa for months. Always at night."))
+    }
+    release
 }

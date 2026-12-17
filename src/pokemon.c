@@ -5143,6 +5143,10 @@ u16 GetBattleBGM(void)
             return MUS_RG_VS_LEGEND;
         }
     }
+    else if (gBattleTypeFlags & BATTLE_TYPE_ROAMER) // Orchid: Okidogi, Munkidori and Fezandipiti
+    {
+        return MUS_RG_VS_LEGEND;
+    }
     else if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {
         return MUS_VS_TRAINER;

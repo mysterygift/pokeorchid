@@ -4,7 +4,7 @@
   "layout": "LAYOUT_SS_TIDAL_CORRIDOR",
   "music": "MUS_SAILING",
   "region": "REGION_HOENN",
-  "region_map_section": "MAPSEC_DYNAMIC",
+  "region_map_section": "MAPSEC_TOSA_PORT",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -16,71 +16,31 @@
   "connections": null,
   "object_events": [
     {
-      "local_id": "LOCALID_SS_TIDAL_EXIT_SAILOR",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 1,
+      "x": 9,
       "y": 11,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "SSTidalCorridor_EventScript_ExitSailor",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 16,
-      "y": 7,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 2,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "SSTidalCorridor_EventScript_Sailor",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 9,
-      "y": 2,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "SSTidalCorridor_EventScript_Briney",
-      "flag": "FLAG_HIDE_SS_TIDAL_CORRIDOR_MR_BRINEY"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_WINGULL",
-      "x": 7,
-      "y": 2,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "SSTidalCorridor_EventScript_Peeko",
-      "flag": "FLAG_HIDE_SS_TIDAL_CORRIDOR_MR_BRINEY"
-    },
-    {
-      "local_id": "LOCALID_SS_TIDAL_SCOTT",
-      "graphics_id": "OBJ_EVENT_GFX_SCOTT",
-      "x": 9,
-      "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_HIDE_SS_TIDAL_CORRIDOR_SCOTT"
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "6",
+      "script": "ChoiStory_EventScript_Dinesh",
+      "flag": "FLAG_TEMP_3"
+    },
+    {
+      "local_id": "LOCALID_CHOI_SHIP_MATE",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 16,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "ChoiStory_EventScript_Osman",
+      "flag": "FLAG_TEMP_2"
     }
   ],
   "warp_events": [
@@ -148,7 +108,17 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 1,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "ChoiStory_EventScript_GoAshore"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
@@ -156,7 +126,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SSTidalCorridor_EventScript_Porthole"
+      "script": "ChoiStory_EventScript_ShipPorthole"
     },
     {
       "type": "sign",
@@ -164,7 +134,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SSTidalCorridor_EventScript_Porthole"
+      "script": "ChoiStory_EventScript_ShipPorthole"
     },
     {
       "type": "sign",
@@ -172,7 +142,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SSTidalCorridor_EventScript_Porthole"
+      "script": "ChoiStory_EventScript_ShipPorthole"
     },
     {
       "type": "sign",
@@ -180,7 +150,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SSTidalCorridor_EventScript_Porthole"
+      "script": "ChoiStory_EventScript_ShipPorthole"
     },
     {
       "type": "sign",
@@ -188,7 +158,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SSTidalCorridor_EventScript_Porthole"
+      "script": "ChoiStory_EventScript_ShipPorthole"
     },
     {
       "type": "sign",
@@ -196,7 +166,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SSTidalCorridor_EventScript_Porthole"
+      "script": "ChoiStory_EventScript_ShipPorthole"
     },
     {
       "type": "sign",
@@ -204,7 +174,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SSTidalCorridor_EventScript_Porthole"
+      "script": "ChoiStory_EventScript_ShipPorthole"
     },
     {
       "type": "sign",
@@ -212,7 +182,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "SSTidalCorridor_EventScript_Porthole"
+      "script": "ChoiStory_EventScript_ShipPorthole"
     },
     {
       "type": "sign",
@@ -220,7 +190,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "SSTidalCorridor_EventScript_Cabin1Sign"
+      "script": "ChoiStory_EventScript_Cabin1"
     },
     {
       "type": "sign",
@@ -228,7 +198,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "SSTidalCorridor_EventScript_Cabin2Sign"
+      "script": "ChoiStory_EventScript_Cabin2"
     },
     {
       "type": "sign",
@@ -236,7 +206,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "SSTidalCorridor_EventScript_Cabin3Sign"
+      "script": "ChoiStory_EventScript_Cabin3"
     },
     {
       "type": "sign",
@@ -244,7 +214,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "SSTidalCorridor_EventScript_Cabin4Sign"
+      "script": "ChoiStory_EventScript_Cabin4"
     }
   ]
 }

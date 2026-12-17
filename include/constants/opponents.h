@@ -276,8 +276,8 @@
 #define TRAINER_JACKI_4                     252
 #define TRAINER_JACKI_5                     253
 #define TRAINER_WALTER_1                    254
-#define TRAINER_MICAH                       255
-#define TRAINER_THOMAS                      256
+#define TRAINER_CHOI_STORY_DINESH           255  // Orchid: Tycoon Choi, part one. the ship (was TRAINER_MICAH)
+#define TRAINER_CHOI_STORY_OSMAN            256  // Orchid: Tycoon Choi, part one. the ship, on the stairs to the hold (was TRAINER_THOMAS)
 #define TRAINER_WALTER_2                    257
 #define TRAINER_WALTER_3                    258
 #define TRAINER_WALTER_4                    259
@@ -315,7 +315,7 @@
 #define TRAINER_ANNA_AND_MEG_5              291
 #define TRAINER_ZHI_HAO                     292  // Corral Gym (was TRAINER_VICTOR)
 #define TRAINER_MIGUEL_1                    293
-#define TRAINER_COLTON                      294
+#define TRAINER_CHOI_STORY_BAKRI            294  // Orchid: Tycoon Choi, part one. Telok Town (was TRAINER_COLTON)
 #define TRAINER_MIGUEL_2                    295
 #define TRAINER_MIGUEL_3                    296
 #define TRAINER_MIGUEL_4                    297
@@ -687,52 +687,52 @@
 #define TRAINER_BRENDAN_LILYCOVE_TORCHIC    663  // FREE
 #define TRAINER_MAY_LILYCOVE_MUDKIP         664  // FREE
 #define TRAINER_MAY_LILYCOVE_TREECKO        665  // FREE
-#define TRAINER_MAY_LILYCOVE_TORCHIC        666  // FREE
-#define TRAINER_JONAH                       667  // FREE
-#define TRAINER_HENRY                       668  // FREE
-#define TRAINER_ROGER                       669  // FREE
-#define TRAINER_ALEXA                       670  // FREE
-#define TRAINER_RUBEN                       671  // FREE
+#define TRAINER_PAK_STORY_DESMOND           666  // Orchid: Tycoon Pak, part one. Juran City (was TRAINER_MAY_LILYCOVE_TORCHIC)
+#define TRAINER_PAK_STORY_PRISCILLA         667  // Orchid: Tycoon Pak, part one. Tosa Port (was TRAINER_JONAH)
+#define TRAINER_PAK_STORY_LIM               668  // Orchid: Tycoon Pak, part one. Changu City (was TRAINER_HENRY)
+#define TRAINER_PAK_STORY_SOREN             669  // Orchid: Tycoon Pak, part one. Changu Airport, the cargo hall (was TRAINER_ROGER)
+#define TRAINER_TYCOON_CHOI_TIKSI           670
+#define TRAINER_TORRENT_COVE_3              671
 #define TRAINER_KOJI_1                      672
-#define TRAINER_WAYNE                       673  // FREE
-#define TRAINER_AIDAN                       674  // FREE
-#define TRAINER_REED                        675  // FREE
-#define TRAINER_TISHA                       676  // FREE
-#define TRAINER_TORI_AND_TIA                677  // FREE
-#define TRAINER_KIM_AND_IRIS                678  // FREE
-#define TRAINER_TYRA_AND_IVY                679  // FREE
-#define TRAINER_MEL_AND_PAUL                680  // FREE
+#define TRAINER_TORRENT_COVE_2              673
+#define TRAINER_TORRENT_COVE_1              674
+#define TRAINER_AMBROSE                     675
+#define TRAINER_TULLY                       676
+#define TRAINER_CORWIN                      677
+#define TRAINER_GUARDIAN_DRAKE_AGAIN        678
+#define TRAINER_GUARDIAN_FRIGO_AGAIN        679
+#define TRAINER_GUARDIAN_REGOLIS_AGAIN      680
 #define TRAINER_JOHN_AND_JAY_1              681
 #define TRAINER_JOHN_AND_JAY_2              682
 #define TRAINER_JOHN_AND_JAY_3              683
 #define TRAINER_JOHN_AND_JAY_4              684
 #define TRAINER_JOHN_AND_JAY_5              685
-#define TRAINER_RELI_AND_IAN                686  // FREE
+#define TRAINER_GUARDIAN_FERRUM_AGAIN       686
 #define TRAINER_LILA_AND_ROY_1              687
 #define TRAINER_LILA_AND_ROY_2              688
 #define TRAINER_LILA_AND_ROY_3              689
 #define TRAINER_LILA_AND_ROY_4              690
 #define TRAINER_LILA_AND_ROY_5              691
-#define TRAINER_LISA_AND_RAY                692  // FREE
-#define TRAINER_CHRIS                       693  // FREE
-#define TRAINER_DAWSON                      694  // FREE
+#define TRAINER_GUARDIAN_GAVANI_AGAIN       692
+#define TRAINER_ODDNY                       693
+#define TRAINER_YRSA                        694
 #define TRAINER_MEENA                       695
-#define TRAINER_DARIAN                      696  // FREE
-#define TRAINER_HAILEY                      697  // FREE
-#define TRAINER_CHANDLER                    698  // FREE
-#define TRAINER_KALEB                       699  // FREE
-#define TRAINER_JOSEPH                      700  // FREE
-#define TRAINER_ALYSSA                      701  // FREE
-#define TRAINER_MARCOS                      702  // FREE
-#define TRAINER_RHETT                       703  // FREE
-#define TRAINER_TYRON                       704  // FREE
-#define TRAINER_CELINA                      705  // FREE
-#define TRAINER_BIANCA                      706  // FREE
-#define TRAINER_HAYDEN                      707  // FREE
-#define TRAINER_SOPHIE                      708  // FREE
-#define TRAINER_COBY                        709  // FREE
-#define TRAINER_LAWRENCE                    710  // FREE
-#define TRAINER_WYATT                       711  // FREE
+#define TRAINER_HALVAR                      696
+#define TRAINER_GORM                        697
+#define TRAINER_SIGRUN                      698
+#define TRAINER_HROAR                       699
+#define TRAINER_EMBLA                       700
+#define TRAINER_IDUNN                       701
+#define TRAINER_MATT_TEMPLE                 702
+#define TRAINER_BRINE                       703
+#define TRAINER_TORRENT_DRAKE_10            704
+#define TRAINER_TORRENT_DRAKE_9             705
+#define TRAINER_TORRENT_DRAKE_8             706
+#define TRAINER_TORRENT_DRAKE_7             707
+#define TRAINER_TORRENT_DRAKE_6             708
+#define TRAINER_TORRENT_DRAKE_5             709
+#define TRAINER_TORRENT_DRAKE_4             710
+#define TRAINER_TORRENT_DRAKE_3             711
 #define TRAINER_INGVAR                      712
 #define TRAINER_ROLF                        713
 #define TRAINER_SIV                         714

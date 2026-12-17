@@ -7233,7 +7233,7 @@
       "width": 40,
       "height": 32,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_MtDrake",
       "border_filepath": "data/layouts/MtDrake_2F/border.bin",
       "blockdata_filepath": "data/layouts/MtDrake_2F/map.bin",
       "layout_version": "emerald"
@@ -7255,7 +7255,7 @@
       "width": 36,
       "height": 30,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_MtDrake",
       "border_filepath": "data/layouts/MtDrake_3F/border.bin",
       "blockdata_filepath": "data/layouts/MtDrake_3F/map.bin",
       "layout_version": "emerald"
@@ -8460,6 +8460,160 @@
       "secondary_tileset": "gTileset_PinestampCottage",
       "border_filepath": "data/layouts/SnowboundLodge/border.bin",
       "blockdata_filepath": "data/layouts/SnowboundLodge/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_DRAKE_4F",
+      "name": "MtDrake_4F_Layout",
+      "width": 34,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MtDrake",
+      "border_filepath": "data/layouts/MtDrake_4F/border.bin",
+      "blockdata_filepath": "data/layouts/MtDrake_4F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TIKSI_TEMPLE_STAIR",
+      "name": "TiksiTemple_Stair_Layout",
+      "width": 24,
+      "height": 39,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TiksiTemple",
+      "border_filepath": "data/layouts/TiksiTemple_Stair/border.bin",
+      "blockdata_filepath": "data/layouts/TiksiTemple_Stair/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TIKSI_TEMPLE_HALL",
+      "name": "TiksiTemple_Hall_Layout",
+      "width": 26,
+      "height": 35,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TiksiTemple",
+      "border_filepath": "data/layouts/TiksiTemple_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/TiksiTemple_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TANOBY_DELTA_CHAMBER",
+      "name": "TanobyDelta_Chamber_Layout",
+      "width": 19,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TanobyChamber",
+      "border_filepath": "data/layouts/TanobyDelta_Chamber/border.bin",
+      "blockdata_filepath": "data/layouts/TanobyDelta_Chamber/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TANOBY_DELTA_MIDDLE",
+      "name": "TanobyDelta_Middle_Layout",
+      "width": 23,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TanobyChamber",
+      "border_filepath": "data/layouts/TanobyDelta_Middle/border.bin",
+      "blockdata_filepath": "data/layouts/TanobyDelta_Middle/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TANOBY_DELTA_ORIGIN",
+      "name": "TanobyDelta_Origin_Layout",
+      "width": 25,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TanobyChamber",
+      "border_filepath": "data/layouts/TanobyDelta_Origin/border.bin",
+      "blockdata_filepath": "data/layouts/TanobyDelta_Origin/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_DRAKE_B1F",
+      "name": "MtDrake_B1F_Layout",
+      "width": 38,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_DrakeVents",
+      "border_filepath": "data/layouts/MtDrake_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/MtDrake_B1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAKE_CAVE",
+      "name": "LakeCave_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/LakeCave/border.bin",
+      "blockdata_filepath": "data/layouts/LakeCave/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TIKSI_TUNNELS",
+      "name": "TiksiTunnels_Layout",
+      "width": 104,
+      "height": 70,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/TiksiTunnels/border.bin",
+      "blockdata_filepath": "data/layouts/TiksiTunnels/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAKE_RASA",
+      "name": "LakeRasa_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/LakeRasa/border.bin",
+      "blockdata_filepath": "data/layouts/LakeRasa/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAKE_INGAT",
+      "name": "LakeIngat_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/LakeIngat/border.bin",
+      "blockdata_filepath": "data/layouts/LakeIngat/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAKE_TEKAD",
+      "name": "LakeTekad_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/LakeTekad/border.bin",
+      "blockdata_filepath": "data/layouts/LakeTekad/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_QUIET_COVE",
+      "name": "QuietCove_Layout",
+      "width": 36,
+      "height": 30,
+      "primary_tileset": "gTileset_General_Tiksi",
+      "secondary_tileset": "gTileset_Dewford_Tiksi",
+      "border_filepath": "data/layouts/QuietCove/border.bin",
+      "blockdata_filepath": "data/layouts/QuietCove/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_QUIET_COVE_SEA_CAVE",
+      "name": "QuietCove_SeaCave_Layout",
+      "width": 40,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/QuietCove_SeaCave/border.bin",
+      "blockdata_filepath": "data/layouts/QuietCove_SeaCave/map.bin",
       "layout_version": "emerald"
     }
   ]

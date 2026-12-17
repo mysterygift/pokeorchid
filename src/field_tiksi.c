@@ -471,11 +471,14 @@ bool32 RegolisShrine_StopsBoulder(s32 x, s32 y)
         || metatile == METATILE_RegolisShrine_SoftSand;
 }
 
-// After every push. The boulder's template keeps its place, so it stays there when it's off the screen
-void RegolisShrine_BoulderPushed(struct ObjectEvent *boulder)
+// After every push, in the rooms whose puzzles count on it: Regolis Shrine's, and Mt. Drake 3F's two chambers. The boulder's template keeps its
+// place, so it stays there when it's off the screen. Otherwise it would go home behind the player's back and could shut them in.
+void Tiksi_BoulderPushed(struct ObjectEvent *boulder)
 {
     u32 before, shut;
 
+    if (gMapHeader.mapLayoutId == LAYOUT_MT_DRAKE_3F)
+        SetObjEventTemplateCoords(boulder->localId, boulder->currentCoords.x - MAP_OFFSET, boulder->currentCoords.y - MAP_OFFSET);
     if (!IsRegolisRoom())
         return;
     before = GetShutCracks();

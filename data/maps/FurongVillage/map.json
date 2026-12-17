@@ -17,6 +17,11 @@
       "map": "MAP_ROUTE401",
       "offset": 2,
       "direction": "left"
+    },
+    {
+      "map": "MAP_QUIET_COVE",
+      "offset": -16,
+      "direction": "down"
     }
   ],
   "object_events": [
@@ -70,7 +75,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FurongVillage_EventScript_TiksiNpc3",
-      "flag": "0"
+      "flag": "FLAG_TEMP_12"
     },
     {
       "local_id": "LOCALID_FURONG_STERN",
@@ -111,6 +116,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "FurongVillage_EventScript_Lookout",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FURONG_TIDE_SELLER",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 16,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FurongVillage_EventScript_TideSeller",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [

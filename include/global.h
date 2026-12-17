@@ -260,6 +260,7 @@ struct NPCFollower
 #include "constants/orchard_avenue.h"
 #include "constants/allotment.h"
 #include "constants/ranch.h"
+#include "constants/kitakami.h"
 #include "constants/juran_casino.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
@@ -477,6 +478,41 @@ struct Ranch
     u8 unused[14];
 };
 
+struct Roamer
+{
+    /*0x00*/ u32 ivs;
+    /*0x04*/ u32 personality;
+    /*0x08*/ enum Species species;
+    /*0x0A*/ u16 hp;
+    /*0x0C*/ u8 level;
+    /*0x0D*/ u8 statusA;
+    /*0x0E*/ u8 cool;
+    /*0x0F*/ u8 beauty;
+    /*0x10*/ u8 cute;
+    /*0x11*/ u8 smart;
+    /*0x12*/ u8 tough;
+    /*0x13*/ bool8 active;
+    /*0x14*/ u8 statusB; // Stores frostbite
+    /*0x15*/ bool8 shiny;
+    /*0x16*/ u8 filler[0x6];
+};
+
+// Carmine's mochi, and Pecharunt (src/kitakami.c)
+struct Kitakami
+{
+    struct Roamer roamers[KITAKAMI_ROAMER_COUNT]; // Okidogi, Munkidori and Fezandipiti
+    u8 story;           // KITAKAMI_STORY_*
+    u8 mochiMade;       // at this market
+    u8 talesTold;       // which comes next, from 0 to KITAKAMI_TALE_COUNT
+    u8 beatenToday:1;   // Pecharunt's been fought, and it's back tomorrow
+    u8 freeMochi:1;     // the player's had it
+    u8 taleToday:1;     // and the next: cleared every day
+    u8 metToday:1;
+    u8 heardHunt:1;     // what Carmine says when the hunt's just begun
+    u8 heardThanks:1;   // and when it's over
+    u8 unused:2;
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -503,6 +539,7 @@ struct SaveBlock3
     struct OrchardAvenue orchard;         // Orchid: Orchard Avenue
     struct Allotment allotment;           // Orchid: the Pinestamp allotments. The ranch is after it now, so it can't grow
     struct Ranch ranch;                   // Orchid: the Pinestamp ranch. It's fixed as well: phases 9 to 12 have the fields marked for them and the spare bytes
+    struct Kitakami kitakami;             // Orchid: Carmine's mochi. Phases K3 and K4 have their fields in it already
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -927,25 +964,6 @@ struct Pokeblock
     u8 bitter;
     u8 sour;
     u8 feel;
-};
-
-struct Roamer
-{
-    /*0x00*/ u32 ivs;
-    /*0x04*/ u32 personality;
-    /*0x08*/ enum Species species;
-    /*0x0A*/ u16 hp;
-    /*0x0C*/ u8 level;
-    /*0x0D*/ u8 statusA;
-    /*0x0E*/ u8 cool;
-    /*0x0F*/ u8 beauty;
-    /*0x10*/ u8 cute;
-    /*0x11*/ u8 smart;
-    /*0x12*/ u8 tough;
-    /*0x13*/ bool8 active;
-    /*0x14*/ u8 statusB; // Stores frostbite
-    /*0x15*/ bool8 shiny;
-    /*0x16*/ u8 filler[0x6];
 };
 
 struct RamScriptData

@@ -1,10 +1,22 @@
 mapscripts Route410_MapScripts {}
 
-
-script Route410_EventScript_Sign {
-    msgbox(format("Route 410\nA well-concealed route only known by locals of Tiksi."), MSGBOX_SIGN)
+script Route410_EventScript_Npc1 {
+    msgbox(format("Hm? There's no path here, Outsider. You're standing in a wood.\pIf there were a path, it'd go down to the delta, and I'd be very surprised that you'd found it."), MSGBOX_NPC)
 }
 
-script Route410_EventScript_Npc1 {
-    msgbox(format("Hm? You found this path, Outsider? Only us locals know about it. It leads down to the delta."), MSGBOX_NPC)
+script Route410_EventScript_Idunn {
+    trainerbattle_single(TRAINER_IDUNN, Route410_Text_IdunnIntro, Route410_Text_IdunnDefeat)
+    msgbox(Route410_Text_IdunnPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route410_Text_IdunnIntro {
+    format("You didn't see me, did you, Outsider? I've been standing here the whole time!")
+}
+
+text Route410_Text_IdunnDefeat {
+    format("You saw THAT, though.")
+}
+
+text Route410_Text_IdunnPost {
+    format("Nothing in this wood is what it looks like. The trees are trees. Mostly.")
 }

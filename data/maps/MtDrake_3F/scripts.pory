@@ -1,6 +1,58 @@
+// Two rooms of boulders. dev_scripts/tiksi/upper.py proves that both can be solved and that the way back always stays open. Run it after moving
+// anything. The boulders go back to their places whenever the player leaves, and stay out of the way for good once 4F has been reached.
 mapscripts MtDrake_3F_MapScripts {}
 
-
 script MtDrake_3F_EventScript_Npc1 {
-    msgbox(format("Fresh air ahead… the peak is close."), MSGBOX_NPC)
+    msgbox(format("I've climbed this mountain thirty times, Outsider. The rocks are never where I left them.\pIf you make a mess of it, go down the ladder and come back up. They roll home again. Don't ask me how."), MSGBOX_NPC)
+}
+
+script MtDrake_3F_EventScript_Grunt6 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_6, MtDrake_3F_Text_Grunt6Intro, MtDrake_3F_Text_Grunt6Defeat)
+    msgbox(MtDrake_3F_Text_Grunt6Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_3F_Text_Grunt6Intro {
+    format("It took four of us a whole day to push those rocks about. And you just MOVED them?")
+}
+
+text MtDrake_3F_Text_Grunt6Defeat {
+    format("That was a whole day.")
+}
+
+text MtDrake_3F_Text_Grunt6Post {
+    format("My back still hurts. Don't tell me you enjoyed it.")
+}
+
+script MtDrake_3F_EventScript_Grunt7 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_7, MtDrake_3F_Text_Grunt7Intro, MtDrake_3F_Text_Grunt7Defeat)
+    msgbox(MtDrake_3F_Text_Grunt7Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_3F_Text_Grunt7Intro {
+    format("You're on our list, you know. Right at the top. Underlined twice!")
+}
+
+text MtDrake_3F_Text_Grunt7Defeat {
+    format("Underline it again.")
+}
+
+text MtDrake_3F_Text_Grunt7Post {
+    format("The boss talks about you. Not angry. Pleased. That's what worries me.")
+}
+
+script MtDrake_3F_EventScript_Grunt8 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_8, MtDrake_3F_Text_Grunt8Intro, MtDrake_3F_Text_Grunt8Defeat)
+    msgbox(MtDrake_3F_Text_Grunt8Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_3F_Text_Grunt8Intro {
+    format("This ladder goes up to the fourth floor. I'm what's between you and it.")
+}
+
+text MtDrake_3F_Text_Grunt8Defeat {
+    format("All right. It's only a ladder.")
+}
+
+text MtDrake_3F_Text_Grunt8Post {
+    format("Hop off that ledge if you want to run for it. I've thought about it myself.")
 }

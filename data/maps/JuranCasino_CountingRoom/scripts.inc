@@ -239,18 +239,33 @@ JuranCasino_CountingRoom_EventScript_Money_2:
 
 JuranCasino_CountingRoom_EventScript_Teller1::
 # 138 "data/maps/JuranCasino_CountingRoom/scripts.pory"
-	msgbox JuranCasino_CountingRoom_EventScript_Teller1_Text_0, MSGBOX_NPC
+	lock
+# 139 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	faceplayer
+# 140 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	call PakStory_EventScript_Teller
+# 141 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq JuranCasino_CountingRoom_EventScript_Teller1_2
+JuranCasino_CountingRoom_EventScript_Teller1_1:
+# 144 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	release
 	return
+
+JuranCasino_CountingRoom_EventScript_Teller1_2:
+# 142 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+	msgbox JuranCasino_CountingRoom_EventScript_Teller1_Text_0
+	goto JuranCasino_CountingRoom_EventScript_Teller1_1
 
 
 JuranCasino_CountingRoom_EventScript_Teller2::
-# 142 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 148 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Teller2_Text_0, MSGBOX_NPC
 	return
 
 
 JuranCasino_CountingRoom_EventScript_Monitors::
-# 146 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 152 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	msgbox JuranCasino_CountingRoom_EventScript_Monitors_Text_0, MSGBOX_SIGN
 	return
 
@@ -433,19 +448,19 @@ JuranCasino_CountingRoom_EventScript_Money_Text_1:
 	.string "marked with three green waves.$"
 
 JuranCasino_CountingRoom_EventScript_Teller1_Text_0:
-# 138 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 142 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "We pay the stalls back today. Every one\n"
 	.string "in the ledger, with interest. The flower\l"
 	.string "stall says no. She wants an apology\l"
 	.string "first.$"
 
 JuranCasino_CountingRoom_EventScript_Teller2_Text_0:
-# 142 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 148 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "It doesn't take long to count, now that\n"
 	.string "people win sometimes.$"
 
 JuranCasino_CountingRoom_EventScript_Monitors_Text_0:
-# 146 "data/maps/JuranCasino_CountingRoom/scripts.pory"
+# 152 "data/maps/JuranCasino_CountingRoom/scripts.pory"
 	.string "All six screens show this room.\n"
 	.string "Somebody doesn't trust the people who\l"
 	.string "do the counting.$"

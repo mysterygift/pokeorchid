@@ -1,0 +1,122 @@
+{
+  "id": "MAP_TANOBY_DELTA_VOID_CHAMBER",
+  "name": "TanobyDelta_VoidChamber",
+  "layout": "LAYOUT_TANOBY_DELTA_CHAMBER",
+  "music": "MUS_SINJOH_RUINS_TEST",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_TANOBY_DELTA",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_RUINS",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_TANOBY_VOID_1",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(UNOWN_D)",
+      "x": 6,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TanobyDelta_EventScript_UnownD",
+      "flag": "FLAG_TANOBY_VOID"
+    },
+    {
+      "local_id": "LOCALID_TANOBY_VOID_2",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(UNOWN_I)",
+      "x": 12,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TanobyDelta_EventScript_UnownI",
+      "flag": "FLAG_TANOBY_VOID"
+    },
+    {
+      "local_id": "LOCALID_TANOBY_VOID_3",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(UNOWN_V)",
+      "x": 8,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TanobyDelta_EventScript_UnownV",
+      "flag": "FLAG_TANOBY_VOID"
+    },
+    {
+      "local_id": "LOCALID_TANOBY_VOID_4",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(UNOWN_O)",
+      "x": 11,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TanobyDelta_EventScript_UnownO",
+      "flag": "FLAG_TANOBY_VOID"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_GRISEOUS_ORB",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_TANOBY_DELTA_GRISEOUS_ORB"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 9,
+      "y": 23,
+      "elevation": 3,
+      "dest_map": "MAP_TANOBY_DELTA",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 9,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_TANOBY_DELTA_VOID_CHAMBER",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 9,
+      "y": 10,
+      "elevation": 3,
+      "dest_map": "MAP_TANOBY_DELTA_VOID_CHAMBER",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "TanobyDelta_VoidChamber_EventScript_Door"
+    }
+  ]
+}

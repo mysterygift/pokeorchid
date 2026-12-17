@@ -121,6 +121,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "TelokTown_EventScript_ExistentialMan",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TELOK_CHOI_SAILOR",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 21,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChoiStory_EventScript_Crate",
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_TELOK_CHOI_GIRL",
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_2",
+      "x": 20,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ChoiStory_EventScript_Crate",
+      "flag": "FLAG_TEMP_2"
     }
   ],
   "warp_events": [
@@ -171,6 +199,24 @@
       "var": "VAR_TELOK_TOWN_STATE",
       "var_value": "0",
       "script": "TelokTown_EventScript_AideTrigger_StepUp"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_3",
+      "var_value": "1",
+      "script": "ChoiStory_EventScript_Crate"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_TEMP_3",
+      "var_value": "1",
+      "script": "ChoiStory_EventScript_Crate"
     }
   ],
   "bg_events": [

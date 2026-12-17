@@ -25,3 +25,8 @@ text MtDrake_NorthFace_Text_GrigorDefeat {
 text MtDrake_NorthFace_Text_GrigorPost {
     format("That ridge to the west? Folk used to climb over it to the shrine. The handholds are still there.")
 }
+
+// In the cave's mouth until the player has come up through the mountain (MtDrake_2F sets the flag).
+script MtDrake_NorthFace_EventScript_Guard {
+    msgbox(format("Cave's shut! Nobody goes in this way and nobody comes out.\pThere's a lake on the ground floor, if you want to get wet. Not that it'll help you, {PLAYER}. We've got the ladder."), MSGBOX_NPC)
+}

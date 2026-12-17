@@ -2,6 +2,7 @@ raw `
 MtDrakeSummit_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, MtDrakeSummit_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, MtDrakeSummit_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, MtDrakeSummit_OnLoad
 	.byte 0
 
 MtDrakeSummit_OnResume:
@@ -16,6 +17,38 @@ MtDrakeSummit_EventScript_TryRemoveRegi::
 
 MtDrakeSummit_OnTransition:
 	call_if_unset FLAG_DEFEATED_REGIDRAGO, MtDrakeSummit_EventScript_ShowRegi
+	end
+
+@ Once the last giant has been faced, the back wall opens on the stair to the Tiksi Temple.
+MtDrakeSummit_OnLoad:
+	call_if_set FLAG_DEFEATED_REGIDRAGO, MtDrakeSummit_EventScript_SetWay
+	end
+
+MtDrakeSummit_EventScript_SetWay::
+	setmetatile 7, 3, 0x245, TRUE
+	setmetatile 8, 3, 0x246, TRUE
+	setmetatile 9, 3, 0x247, TRUE
+	setmetatile 7, 4, 0x24D, TRUE
+	setmetatile 8, 4, 0x24E, FALSE
+	setmetatile 9, 4, 0x24F, TRUE
+	return
+
+MtDrakeSummit_EventScript_OpenWay::
+	setflag FLAG_DEFEATED_REGIDRAGO
+	playse SE_M_ROCK_THROW
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 5
+	special ShakeCamera
+	waitstate
+	call MtDrakeSummit_EventScript_SetWay
+	special DrawWholeMapView
+	playse SE_DOOR
+	delay 30
+	msgbox MtDrakeSummit_Text_WayOpens, MSGBOX_DEFAULT
+	closemessage
+	release
 	end
 
 MtDrakeSummit_EventScript_ShowRegi::
@@ -37,13 +70,14 @@ MtDrakeSummit_EventScript_Regi::
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, MtDrakeSummit_EventScript_DefeatedRegi
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MtDrakeSummit_EventScript_RanFromRegi
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MtDrakeSummit_EventScript_RanFromRegi
-	setflag FLAG_DEFEATED_REGIDRAGO
-	release
+	goto MtDrakeSummit_EventScript_OpenWay
 	end
 
 MtDrakeSummit_EventScript_DefeatedRegi::
-	setflag FLAG_DEFEATED_REGIDRAGO
-	goto Common_EventScript_RemoveStaticPokemon
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	goto MtDrakeSummit_EventScript_OpenWay
 	end
 
 MtDrakeSummit_EventScript_RanFromRegi::
@@ -51,3 +85,7 @@ MtDrakeSummit_EventScript_RanFromRegi::
 	goto Common_EventScript_LegendaryFlewAway
 	end
 `
+
+text MtDrakeSummit_Text_WayOpens {
+    format("The back of the cave slid open. Cold air came down, and the sound of the sea with it.\pHow can there be a sea up here?")
+}

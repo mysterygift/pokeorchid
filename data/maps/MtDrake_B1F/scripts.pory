@@ -1,0 +1,84 @@
+// The red floor under Mt. Drake. The vents are warps with Lavaridge Gym's behaviour (dev_scripts/tiksi/vents.py): each one throws the player to its twin, and back.
+mapscripts MtDrake_B1F_MapScripts {
+    // Asleep until Team Torrent is finished, and gone for good once caught. Beaten or run from, it's back the next time the player comes in.
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_TEAM_TORRENT_FINISHED) || flag(FLAG_CAUGHT_HEATRAN)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script MtDrake_B1F_EventScript_Heatran {
+    lock
+    faceplayer
+    msgbox(format("It's standing on the hottest rock in the mountain, with its feet sunk into it.\pIt lifts them out, one at a time."))
+    closemessage
+    playmoncry(SPECIES_HEATRAN, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_HEATRAN, 72)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_HEATRAN)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_MT_DRAKE_HEATRAN)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_CAUGHT_HEATRAN)) {
+        msgbox(format("It sank back into the rock. The floor is still glowing where it stood."))
+    }
+    release
+}
+
+script MtDrake_B1F_EventScript_Embla {
+    trainerbattle_single(TRAINER_EMBLA, MtDrake_B1F_Text_EmblaIntro, MtDrake_B1F_Text_EmblaDefeat)
+    msgbox(MtDrake_B1F_Text_EmblaPost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_B1F_Text_EmblaIntro {
+    format("Careful, Outsider! Stand on one of those and you'll go up like a cork. I've been doing it all morning.")
+}
+
+text MtDrake_B1F_Text_EmblaDefeat {
+    format("And I come down again.")
+}
+
+text MtDrake_B1F_Text_EmblaPost {
+    format("They come in pairs, the vents. The one that throws you always has a friend to catch you. That's more than you can say for most people.")
+}
+
+script MtDrake_B1F_EventScript_Hroar {
+    trainerbattle_single(TRAINER_HROAR, MtDrake_B1F_Text_HroarIntro, MtDrake_B1F_Text_HroarDefeat)
+    msgbox(MtDrake_B1F_Text_HroarPost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_B1F_Text_HroarIntro {
+    format("I punch the wall. The wall is hot. My hands got used to it. Yours won't have!")
+}
+
+text MtDrake_B1F_Text_HroarDefeat {
+    format("Still hot. Still standing. Both of us!")
+}
+
+text MtDrake_B1F_Text_HroarPost {
+    format("There's something in the middle that the fire walks round, Outsider. I've seen its feet. I didn't stay for the rest.")
+}
+
+script MtDrake_B1F_EventScript_Sigrun {
+    trainerbattle_single(TRAINER_SIGRUN, MtDrake_B1F_Text_SigrunIntro, MtDrake_B1F_Text_SigrunDefeat)
+    msgbox(MtDrake_B1F_Text_SigrunPost, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_B1F_Text_SigrunIntro {
+    format("I was born in the camp, and I never once saw this floor. The mountain kept it shut while that man was up there. What does it want with us now?")
+}
+
+text MtDrake_B1F_Text_SigrunDefeat {
+    format("It wants to see who's left.")
+}
+
+text MtDrake_B1F_Text_SigrunPost {
+    format("Seventy winters with cold feet, Outsider, and all this was underneath me.")
+}
