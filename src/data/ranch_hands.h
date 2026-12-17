@@ -1,6 +1,5 @@
 // The hired hands' and the books' numbers: everything worth tuning is here (Part 2 of docs/orchid/pinestamp_allotments.md).
 
-#define ACCOUNT_LIMIT      9999999
 #define RUNNING_COSTS      500  // each market, once Deng's lessons are over
 #define HANDS_AT_FIRST     1    // before there's a bunkhouse
 #define SKILL_STEP         6    // points to a star

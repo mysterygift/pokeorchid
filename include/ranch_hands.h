@@ -29,9 +29,14 @@ const u8 *RanchHands_GetSaying(u32 who);
 const u8 *RanchHands_GetJobName(u32 job);
 u32 RanchHands_GetFavourite(u32 who);
 u32 RanchHands_GetGraphics(u32 who);
+u32 RanchHands_GetTownId(u32 who);
 
 // From Ranch_NewDay, for each day that's gone by
 void RanchHands_FeedAndBrush(u32 day);
 void RanchHands_EndDay(u32 day, u32 weekday);
+
+// src/ranch_books.c
+void Ranch_OpenBooksScreen(void);
+void Ranch_OpenHandsScreen(void);
 
 #endif // GUARD_RANCH_HANDS_H

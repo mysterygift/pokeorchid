@@ -80,6 +80,7 @@ bool32 Allotment_HasUpgrade(u32 upgrade);
 bool32 Allotment_CanBuild(u32 upgrade);
 void Allotment_Build(u32 upgrade);
 bool32 Allotment_IsLandClear(u32 land);
+bool32 Allotment_IsBedClear(u32 bed);
 void Allotment_ClearLand(u32 land);
 bool32 Allotment_HasPaddy(u32 paddy);
 u32 Allotment_GetPaddyStage(u32 paddy);

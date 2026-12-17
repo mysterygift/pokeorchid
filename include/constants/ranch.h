@@ -158,6 +158,7 @@
 #define RANCH_BOOK_UPKEEP           4
 #define RANCH_BOOK_LOAN             5
 #define RANCH_BOOK_COUNT            6
+#define RANCH_ACCOUNT_LIMIT         9999999
 
 #define RANCH_PAIR_COUNT            2
 
@@ -165,6 +166,8 @@
 #define RANCH_SCREEN_CLOSED         0
 #define RANCH_SCREEN_HATCH          1 // VAR_0x8004 = the egg
 #define RANCH_SCREEN_CHOSE          2 // VAR_0x8004 = who's going to the breeding order
+#define RANCH_SCREEN_HIRE           3 // VAR_0x8004 = RANCH_PERSON_*, as it is for the next
+#define RANCH_SCREEN_LET_GO         4
 
 // Ranch_CheckMate: whether one of the herd can be in a pair at all
 #define RANCH_MATE_READY            0

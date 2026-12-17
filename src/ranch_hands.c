@@ -36,7 +36,7 @@ void RanchBooks_Add(u32 heading, s32 amount)
 {
     s32 was = RANCH->account;
 
-    RANCH->account = min(max(was + amount, 0), ACCOUNT_LIMIT);
+    RANCH->account = min(max(was + amount, 0), RANCH_ACCOUNT_LIMIT);
     RANCH->books[THIS_MARKET][heading] += RANCH->account - was;
     Ranch_Changed();
 }
@@ -103,7 +103,7 @@ bool32 RanchBooks_Move(s32 amount)
 
     if (amount >= 0)
     {
-        if (!IsEnoughMoney(purse, amount) || RANCH->account + amount > ACCOUNT_LIMIT)
+        if (!IsEnoughMoney(purse, amount) || RANCH->account + amount > RANCH_ACCOUNT_LIMIT)
             return FALSE;
         RemoveMoney(purse, amount);
     }

@@ -205,6 +205,11 @@ bool32 Allotment_IsLandClear(u32 land)
     return land == ALLOTMENT_LAND_NONE || (gSaveBlock3Ptr->allotment.land >> land) & 1;
 }
 
+bool32 Allotment_IsBedClear(u32 bed)
+{
+    return Allotment_IsLandClear(sBedLand[bed]);
+}
+
 u32 Allotment_GetStoreLimit(void)
 {
     return Allotment_HasUpgrade(ALLOTMENT_UPGRADE_BARN) ? BARN_LIMIT : STORE_LIMIT;
