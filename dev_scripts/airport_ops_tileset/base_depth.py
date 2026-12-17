@@ -20,6 +20,7 @@ O1, O3, D1, D2 = (230, 156, 98), (197, 90, 65), (131, 90, 49), (90, 65, 49)     
 T1, T2, T3 = (213, 189, 131), (189, 139, 57), (148, 106, 57)                                                    # Facility 11
 R0, R1, R2, R3, R4 = (222, 180, 164), (189, 148, 139), (156, 115, 115), (131, 90, 90), (98, 65, 82)                                  # General 3
 DK = (49, 49, 74)                                                                                               # Facility 9
+IN = (32, 32, 48)                                                                                                  # the dark inside an open doorway
 GN = (65, 180, 131)                                                                                              # General 3
 OM = (230, 106, 57)                                                                                             # Facility 8
 K1, K2, K3, K4, K5 = (189, 148, 139), (156, 123, 123), (131, 106, 106), (90, 74, 82), (65, 41, 65)               # Cave 10, 7
@@ -39,7 +40,7 @@ def palettes(look="grey"):
     return {6: [W, L1, L2, S1, NV, P1, P2, P3, P4, G1, G2, G3, G4, OR, YE],                                     # Facility 6, exact
             7: [NV, W, L1, OM, Y1, Y2, Y3, Y4, O1, O3, D1, D2, T1, T2, T3],
             8: [W, L1, L2, S1, NV, G1, G2, G3, G4, C1, C2, C3, YE, OR, GN],
-            9: f + [NV, W, YE, G1, G4, DK],
+            9: f + [NV, W, YE, G1, G4, DK, IN],
             10: [W, L1, G1, G2, G3, G4, NV, S1, Y2, O3, K1, K2, K3, K4, K5],
             11: [NV, W, B1, B2, B3, B4, K1, K2, K3, K4, K5, VOID, V1, V2, V3]}
 
@@ -275,8 +276,8 @@ def blast_door(open_=False):
     a.rect(0, 0, 47, 4, W).rect(0, 5, 47, 5, G1).rect(0, 31, 47, 31, NV)                     # the wall's top and base lines run through
     a.rect(1, 6, 2, 11, G1).rect(45, 6, 46, 11, G4)                                        # and its outline stops at the frame
     a.rect(20, 5, 27, 8, NV).rect(21, 6, 26, 7, C1).rect(21, 7, 26, 7, C2).put(21, 6, W)
-    if open_:
-        return a
+    if open_:                                                                           # dark at the back, the floor running in: a sill reads as a shutter
+        return a.rect(8, 8, 39, 31, NV).rect(9, 9, 38, 23, IN).rect(9, 24, 38, 27, F2).rect(9, 28, 38, 31, F1)
     a.rect(8, 8, 39, 31, NV)
     for x0, x1 in ((9, 23), (24, 38)):
         a.rect(x0, 9, x1, 29, G2).rect(x0, 9, x1, 10, G4).rect(x0, 11, x0, 29, G1).rect(x1, 11, x1, 29, G3)
