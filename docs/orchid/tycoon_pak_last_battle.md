@@ -1,6 +1,6 @@
 # Tycoon Pak, part two: his guards and the last battle
 
-Status: **built and tested on `claude/battle-resort-villa` (17 December 2026), not on `dev`.** This is phase **P2** on the tracker. It picks up where `tycoon_pak.md` (part one, **P1**) leaves off, and ends the game's story. It waits for P1 and for Choi's part two (**C2**): see "Before it goes on dev".
+Status: **built and tested on `claude/battle-resort-villa` (17 December 2026), not on `dev`.** This is phase **P2** on the tracker. It picks up where `tycoon_pak.md` (part one, **P1**) leaves off, and ends the game's story. It waits for P1. Choi's part two (**C2**) is there already: see "Before it goes on dev".
 
 The rooms, the town and what the villa brings to it are built already: see `battle_resort.md`.
 
@@ -36,18 +36,18 @@ Three flags have the trail, and the trainers' own flags say who's beaten. `FLAG_
 |---|---|---|
 | Part one is finished | `PakLast_EventScript_PartOneIsFinished` | **Always no** |
 | Faba is beaten | `FLAG_HOLON_FABA_DEFEATED` | Real |
-| Choi is beaten for good (C2) | `PakLast_EventScript_ChoiIsFinished` | **Always no** |
+| Choi is beaten for good (C2) | `FLAG_TYCOON_CHOI_FINISHED`, in `PakLast_EventScript_ChoiIsFinished` | Real |
 
-Choi's check covers Matt too, as Choi's part two only opens once Matt is beaten. Until both are real nobody can start this without the debug menu, but the villa's bridge guard and the rest are there to see.
+Choi's check covers Matt too, as Choi's part two only opens once Matt is beaten. Until part one's check is real, nobody can start this without the debug menu.
 
-**When P1 and C2 are both on `dev`:**
+**When P1 is on `dev`:**
 
 1. Merge `dev` into the branch.
-2. `PartOneIsFinished`: yes if `VAR_PAK_STORY` is `PAK_STORY_HOLON`. `ChoiIsFinished`: yes if C2's own flag is set. Both are marked `TODO(merge)`.
+2. `PartOneIsFinished`: yes if `VAR_PAK_STORY` is `PAK_STORY_HOLON`. It's marked `TODO(merge)`.
 3. Stern's talk is in two scripts. Mine is called first, then part one's. Once the papers have been shown, part one's `PakStory_EventScript_SternAfter` shouldn't go on to say "keep an eye open for that little abacus". The Krabby he offers there must stay.
 4. Give the counting room's teller in Juran a new line for afterwards. It was left out, because part one changes the same script.
 5. Build, so the `.inc` files are made again, and play steps 1 to 4 without the debug menu.
-6. If Choi's last battle ends up above Lv 74, put Pak two levels ahead of it.
+6. Pak is two levels ahead of Choi's last battle (Lv 72 to 74) now. Keep it that way if Choi's team changes.
 
 ## The guards
 
@@ -68,7 +68,7 @@ Choi's check covers Matt too, as Choi's part two only opens once Matt is beaten.
 
 ## The battles
 
-Matt and Faba are Lv 70 to 72, the café's four guests 68 to 70, and Choi is still to come. Only Cynthia goes higher today, at 74.
+Matt and Faba are Lv 70 to 72, the café's four guests 68 to 70, and Choi 72 to 74. Cynthia goes up to 74 as well.
 
 | Who | Pokémon | Levels |
 |---|---|---|
@@ -126,7 +126,7 @@ Plain, short and a little sad. He isn't Matt: he never hurt anybody himself, he 
 
 ## Tested in the emulator
 
-- Stern's scene with both checks forced to yes in a test copy, and what he says at each step. With them as they are, he says nothing new.
+- Stern's scene with the checks forced to yes in a test copy, and what he says at each step. With part one's check forced, he starts only once Choi's flag is set. As it is, he says nothing new.
 - Every step of the trail, and the bridge, the steps and the villa's rooms visited too early.
 - All eight guards and Pak beaten. The hall as a double battle, and one after the other with one Pokémon.
 - The garden guard seeing the player. The poolside guard told no, then yes.

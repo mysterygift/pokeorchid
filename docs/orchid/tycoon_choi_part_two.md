@@ -45,8 +45,7 @@ Choi stops at 74, so Pak's last battle doesn't have to go up.
 For Pak's last battle, or anything else that comes after:
 
 - **`FLAG_TYCOON_CHOI_FINISHED` (0x2B0) is set the moment Choi is beaten.** It's the flag to look at. Step 4 doesn't have to be done first.
-- **`PakLast_EventScript_ChoiIsFinished`** in `data/scripts/tycoon_pak_last.pory` is only on `claude/battle-resort-villa`, so it still always says no. Whoever brings that branch to `dev` should make it
-  `if (flag(FLAG_TYCOON_CHOI_FINISHED))`, and nothing else. It covers Matt as well.
+- **`PakLast_EventScript_ChoiIsFinished`** in `data/scripts/tycoon_pak_last.pory` looks at it, and at nothing else. It covers Matt as well.
 - **`VAR_CHOI_TIKSI`** (0x40BB) is 2 after the battle and 3 once Lian's awake. Nothing uses 4.
 - **Choi is under arrest,** on Captain Stern's ship and then in Tosa. Choi had no way out, didn't try one, and said the player's carrots were very good. Choi never mentions Pak. The officer does mention the casino.
 - **Torrent's boats** are tied up in the cove and Stern has the keys, so nobody else can buy them.

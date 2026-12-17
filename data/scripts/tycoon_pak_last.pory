@@ -12,9 +12,11 @@ script(local) PakLast_EventScript_PartOneIsFinished {
 }
 
 // VAR_RESULT = whether Choi's been beaten for good, in Tiksi. That covers Matt, who comes before it.
-// TODO(merge): point this at what Choi's part two sets
 script(local) PakLast_EventScript_ChoiIsFinished {
     setvar(VAR_RESULT, FALSE)
+    if (flag(FLAG_TYCOON_CHOI_FINISHED)) {
+        setvar(VAR_RESULT, TRUE)
+    }
     return
 }
 
