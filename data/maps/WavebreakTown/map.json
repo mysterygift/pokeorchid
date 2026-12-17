@@ -141,7 +141,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Voyage_EventScript_Sailor",
-      "flag": "FLAG_TEMP_1"
+      "flag": "FLAG_TEMP_2"
     },
     {
       "local_id": "LOCALID_WAVEBREAK_BOAT",
@@ -155,7 +155,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_TEMP_1"
+      "flag": "FLAG_TEMP_2"
     },
     {
       "local_id": "LOCALID_WAVEBREAK_STERN",

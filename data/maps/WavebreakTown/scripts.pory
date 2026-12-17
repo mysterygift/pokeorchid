@@ -1,11 +1,30 @@
 mapscripts WavebreakTown_MapScripts {
-    // Orchid: Captain Stern with the smuggling ship (to Tiksi), and the voyages' Sailor with his boat, wait at the dock only after the Champion.
+    // Orchid: Captain Stern and the smuggling ship (to Tiksi) wait at the dock after the Champion (FLAG_TEMP_1 hides them).
+    // The voyages' old sailor and his little boat only come down to the dock once he's needed (FLAG_TEMP_2 hides them):
+    // until then he's at home in the Sailors' Hut, so Stern's ship is the only boat at the dock.
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_WAVEBREAK_TOWN) // Fly
         if (!flag(FLAG_SYS_GAME_CLEAR)) {
             setflag(FLAG_TEMP_1)
         }
+        call(WavebreakTown_EventScript_IsSailorAtDock)
+        if (var(VAR_RESULT) == FALSE) {
+            setflag(FLAG_TEMP_2)
+        }
     }
+}
+
+// VAR_RESULT = TRUE once the old sailor waits on the dock with his boat, FALSE while he stays at home in the Sailors' Hut
+// (WavebreakTown_SailorsHut). He takes passwords in either place. He comes down once the player has unlocked the Sevii Arc,
+// the bonus content the old seafarer at Pinestamp Ranch gives away when he's beaten, or has typed its word in anyway.
+// To tie him to something else, change the one condition below.
+script WavebreakTown_EventScript_IsSailorAtDock {
+    if (defeated(TRAINER_OLD_SAILOR) || flag(FLAG_VOYAGE_SEVII)) {
+        setvar(VAR_RESULT, TRUE)
+    } else {
+        setvar(VAR_RESULT, FALSE)
+    }
+    return
 }
 
 script WavebreakTown_EventScript_TownSign {
