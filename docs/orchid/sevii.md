@@ -26,7 +26,7 @@ The pictures shown when the player enters a place are listed in `sevii_map_previ
 - **The islands have started a League of their own.** Eight full Gyms, one in each town. Lance is last.
 - **Tycoon Lee paid for the tourist boom.** He was banned from Tosa, so he came here. Most of the Leaders are away from their Gyms, busy with trouble that his hotels have caused.
 - **Winning Badges is what powers Faba's machine.** Lee sold the islands cheap equipment for their Gyms. It's Faba's, and it collects the energy of every big battle.
-- **Faba wants Groudon and Kyogre,** asleep under Mt. Ember and the sea. It ends in a laboratory under the strait between Six and Seven Island, where Lee and Faba are both arrested.
+- **Faba wants Groudon and Kyogre,** asleep under Mt. Ember and the sea. It ends in a laboratory under the strait between Six and Seven Island, where Lee and Faba are both arrested (the owner's decision, 17 December 2026).
 - **Afterwards, four legendary Pokémon can be caught.** Ho-Oh and Lugia come first, at two hidden shrines. Then Groudon and Kyogre, in two new caves.
 - **The original islands keep their layouts,** apart from room for the Gyms.
 
@@ -385,7 +385,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you |
 | **S3** | Three and Four Island (built) | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei is gone | Done: both quests and both Gyms played from the locked door to the Badge. The ice hall was walked from stove to stove with the coal the solver says |
 | **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
-| **S5** | Six Island (built) | L | Lucy, her three games and the Silk Curtains. Green Path, Outcast Island, Pattern Bush and Altering Cave return | Done: played from the locked door to the Badge, at any hour of the day. You can walk there from the Water Path. Every curtain leads on, and leaving shuffles them all |
+| **S5** | Six Island (built) | L | Lucy, her three games and the Silk Curtains. Green Path, Outcast Island, Pattern Bush and Altering Cave return | Done: played from the locked door to the Badge, at any hour of the day. You can walk there from the Water Path. Every curtain leads on, leaving shuffles them all, and a save made behind a curtain or in Pattern Bush carries on from there. All the route Trainers, items, doorways and crossings work. Not judged: how hard the battles are |
 | **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
 | **S7** | The sea routes | M | The four routes redrawn, the places to dive, and Soval Trench with its cave shut | Every route can be crossed both ways, and every dive comes back up |
 | **S8** | Nine Island | M | The village, its rooms, the ferry and the region map | You can sail there with seven Badges and not with six |
@@ -440,7 +440,6 @@ A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shu
 
 ## Still open
 
-Neither of these holds anything up.
+This doesn't hold anything up.
 
-1. **Is Lee arrested at the end, with Faba?** Choi was arrested and Pak wasn't. *Recommended: yes. It finishes the last of the three tycoons.*
-2. **Who is the new Pike Brain?** *Recommended: a few designs to choose from, when S13 comes up.*
+1. **Who is the new Pike Brain?** *Recommended: a few designs to choose from, when S13 comes up.*
