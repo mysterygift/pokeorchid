@@ -353,36 +353,71 @@ To play it now: Debug menu, Flags & Vars, switch on the Power Plant's toggle, th
 
 ## The rebuilt plant
 
-**Mockups only. Nothing here is in the game, and nothing goes in until the owner picks a look.** The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
+**The owner picked look A (17 December).** They also want its sides to look like a continuous part of the central building: two versions, A1 and A2, are waiting for them. **Still mockups only. Nothing goes in until they've seen those and the new tubes.** The code is `dev_scripts/desalination_plant/rebuild.py` and `rebuild_art.py`. `rebuild.py --check` tests that the door can be reached, that nobody can walk behind the front, and that every tile keeps to its palettes.
 
 All three looks keep the same gate, road, pipes, lawns, middle block and front door. None has a chimney, a boiler or fuel. Sea water comes in through the two pipes, pumps push it through racks of membranes, and Senoko's turbines supply the power, through the transformer on the left-hand lawn.
 
 | Look | Sheet | What it is | Tiles reused | Tiles new or from the Power Plant |
 |---|---|---|---|---|
-| A. The same building | `25` | The boiler house comes back as a second blue hall, with the membranes behind glass. Two fresh-water tanks on its roof | 99 | 152 |
-| B. All glass | `26` | Glass from end to end, so the racks are the front of the building. Tanks, roof lights and two turbines on top | 65 | 228 |
-| **C. A garden on the roof** (suggested) | `27` | Lower glass, and the whole roof planted with trees and flowers, with two turbines in the beds | 65 | 146 |
+| **A. The same building (the owner's pick)** | `25` | The boiler house comes back as a second blue hall, with the membranes behind glass. Two fresh-water tanks on its roof | 99 | 146 |
+| **A1. One building** (suggested) | `38` | A, with the middle's ground floor, windows, piers, white bands and parapet carried right across, and one flat grey roof | 75 | 186 |
+| **A2. Blue roofs kept** | `38` | The same front as A1, with the two blue roofs left as they are in A | 86 | 165 |
 
-**Why C:** the plant was rebuilt to protect the Reserve, and this is the only look that shows it.
+B (glass from end to end, `26`) and C (a garden on the roof, `27`) weren't picked.
 
-**What the player can see.** From the door, all three look the same, because only the middle block fits on the screen. The membranes come into view a few steps to either side. The roof is only ever seen if the camera moves up over it, as it does at the gate today. So the rebuilt plant needs a camera move like that the first time, above all for C. Sheet `28` has game-size screens.
+### The sides, joined to the middle
 
-**The building work** (`29`) is a layout of its own between the two. The crater is filled with sand. The intake is nearly finished, the middle has its ground floor, and the left wing is steel. Barriers stop the player in the forecourt. It uses 119 tiles again and 155 that are new or from the Power Plant.
+The owner, 17 December: "Maybe change the sides of the building though to look more like a continuous part of the central building?" The code is `joined.py`, and `joined.py --check` tests it.
 
-**Inside** (`30`): one room, where the filter hall was. Sea water on the left, pumps, racks, drinking water on the right. 61 tiles again, 29 new. It would add:
+- Nearly everything is the middle block's own tiles. The old plant's blue stays as a line along the parapet.
+- The membranes sit in two wide bays between the middle's own piers. The loading doors are set into the ground floor on the right.
+- The middle still stands one square forward, with the sign and the way in.
+- **At the game's screen size A1 and A2 look almost the same** (`39`), because the roof is off the top of the screen. They only differ when the camera moves up.
+- From the path, A shows two rows of tubes and A1 and A2 show one, as their windows sit one square higher.
+- The building work is drawn to match each (`40`). It takes 202 new tiles for A1 and 200 for A2.
+
+### The membrane tubes
+
+The owner, 17 December: "It's because the ends of the tubes in V2 don't seem to connect to the faces". So each body is now its own round end swept backwards (`36`, `37`): one width, one outline, one set of shading. The blue band goes round the tube. There are a quarter as many, twice as wide. Only the top row shows its full length, and the row below tucks in under it. The tubes behind the glass outside are the same ones. A tube cut open on a stand shows visitors the rolled-up membrane inside.
+
+**What the player can see.** From the door, all the looks are the same, because only the middle block fits on the screen. The membranes come into view a few steps to either side. The roof is only ever seen if the camera moves up over it, as it does at the gate today. So the rebuilt plant needs a camera move like that the first time. Sheet `39` has game-size screens.
+
+**The building work** (`29`) is a layout of its own between the two. The crater is filled with sand. The intake is nearly finished, the middle has its ground floor, and the left wing is steel. Barriers stop the player in the forecourt. For A as it was, it uses 119 tiles again and 167 that are new or from the Power Plant.
+
+**Inside** (`30`): one room, where the filter hall was. Sea water on the left, pumps, racks, drinking water on the right. 82 tiles again, 45 new. The owner asked for work on this room, so it's taken to be going in. It would add:
 
 - a place to see what the player's fight was for, with the workers they freed in the filter hall
 - someone to explain the membranes in a line or two
 - a first glass of the new water, which could heal the party
 - one item
 
-Without it, the door stays shut with a line about visiting hours. It doesn't change the story either way.
+The new tiles' three passes are side by side in `31` and `32`.
 
-The new tiles' first and second passes are side by side in `31` and `32`.
+### The third pass: closer to vanilla Emerald
+
+The owner, 17 December: "Do a perspective pass on all new Tiles. And make sure it aligns with the look of Gen 3 base pokeemerald tile set". The code is `art_gen3.py`, and `compare.py` draws each piece beside the nearest vanilla one (`33`).
+
+What the second pass got wrong, measured against vanilla:
+
+- **Outlines were too pale.** Vanilla's machines, rails and boulders have dark slate round 90 to 99% of their edge. Most of ours had between 16 and 72%.
+- **Too much fine detail:** thin ladders, ragged edges, glints one pixel wide.
+- **Some pieces weren't needed.** The crane's mast and cab are now Mossdeep's rocket gantry, the pump is the hideout's domed machine, and the roof trough holds General's bush.
+
+The tank and the transformer belong to the Power Plant, and the ones in the game still have the paler outline. If the owner likes this pass, they should match.
+
+### The tiles already on dev
+
+Every new tile from phases 1 to 7 had its perspective and shading pass. Beside vanilla, though, these stand out, mostly for their pale outlines: the **chimneys, pipes and pipe bends, rubble, fallen chimney, broken wall ends, hand wheels, valve basins, channels, grille, and the pipe pieces by the filters**. Sheet `34` has them before and after, next to vanilla. `35` shows the plant, the crater (with the broken walls) and the valve hall.
+
+**The rubble is now broken blocks and loose bricks** (`41`, and where it lies in `42`). An earlier try with Pacifidlog's boulders matched vanilla but looked like natural rocks. It uses the hideout's steel palette, which the crater and the boiler hall already load, so it needs no new colours.
+
+These hold up and need no change: the giant boiler, the sign over the door, the furnace windows, and the recoloured pieces. The north-south road barrier is the version the owner picked, so it's left alone.
+
+**Nothing in the game has changed.** Squares, collision and palettes would stay the same. It takes slightly fewer tiles: 57 new at the plant (59 now), 135 at the crater (137) and 134 in the valve hall (139). The pipes are on Route 315 too, so they'd change there at the same time. Look for hand edits in `data/tilesets/secondary/desalination_*` before installing, as the owner edits art in place.
 
 ### When it happens
 
-Suggested to the water plant plan's session, which keeps the stages:
+**Decided.** The owner, 17 December: "Timing sounds good". The water plant plan's session keeps the stages:
 
 | Stage | The plant |
 |---|---|
@@ -407,8 +442,9 @@ Inka City's three stage 7 lines, about the ships leaving, the taps and the well,
 
 ### Questions for the owner
 
-1. **Which look: A, B or C?**
-2. **Can the player go inside?**
+1. **A1 or A2 for the sides, or A as it was?**
+2. **Are the new tubes clear now?**
+3. **Should the tiles already in the game be redrawn as in `34` and `35`?**
 
 ## Assumed
 
@@ -422,7 +458,7 @@ Inka City's three stage 7 lines, about the ships leaving, the taps and the well,
 
 ## Questions for the owner
 
-Both of the first ones were answered on 17 December. Two new ones are under "The rebuilt plant".
+Both of the first ones were answered on 17 December. The new ones are under "The rebuilt plant".
 
 ## Build status (2026-12-17)
 

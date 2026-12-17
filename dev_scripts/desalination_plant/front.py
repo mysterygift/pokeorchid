@@ -148,7 +148,7 @@ def building(m, a):
 CHARRED = [(222, 180, 164), (189, 148, 139), (156, 115, 115), (131, 90, 90), (98, 65, 82), (65, 49, 65)]
 
 
-def stump(m, side, deep=True):
+def stump(m, side, deep=True, wall_=None):
     """what is left of the front wall at one end of it, 2 x 3: the standing wall's own tiles, torn down to a slope.
     deep (second pass): the break shows the wall's thickness, and the foot is sooty"""
     x0, y0 = (L0, FOOT - 3) if side == "l" else (END - 2, FOOT - 3)
@@ -173,5 +173,11 @@ def stump(m, side, deep=True):
                 lit, dark = (CHARRED[0], CHARRED[5]) if side == "l" else ((248, 248, 248), (64, 72, 104))
                 c = lit if y < top + 2 else dark if y == top + 2 else c
             p[x, y] = tuple(c) + (255,)
+    if wall_:                                                        # third pass: the same end of the wall, whole, for art_gen3.wall() to break off
+        whole = wall.im.crop((x0 * 16, y0 * 16, (x0 + 2) * 16, (y0 + 3) * 16))
+        if side == "l":
+            near = lambda c: min(CHARRED, key=lambda q: sum((i - j) ** 2 for i, j in zip(c, q)))
+            whole = kit.recolour(whole, {c[:3]: near(c) for c in whole.get_flattened_data()})
+        im = wall_(whole, side)
     import exterior as ex
     ex.put(m, im, x0 * 16, y0 * 16, ("stump", side), solid=["  ", "  ", "##"])
