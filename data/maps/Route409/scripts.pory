@@ -1,10 +1,93 @@
 mapscripts Route409_MapScripts {}
 
-
 script Route409_EventScript_Sign {
     msgbox(format("Route 409\nA strangely frozen route, despite Tiksi's generally warm arid climate."), MSGBOX_SIGN)
 }
 
+script Route409_EventScript_SignLodge {
+    msgbox(format("The Snowbound Lodge\pCome in. Shut the door. Shut it properly."), MSGBOX_SIGN)
+}
+
 script Route409_EventScript_Npc1 {
     msgbox(format("Feel that chill, Outsider? Tiksi is warm everywhere else. The cold comes from the cave at the end of this route…"), MSGBOX_NPC)
+}
+
+// Eevee evolves into Glaceon anywhere on this route (gen_1_families.h). The rock is what tells the player so.
+
+script Route409_EventScript_IceRock {
+    msgbox(format("A rock of solid ice. It's far colder than the snow round it.\pAn Eevee would feel something stir, if it grew stronger near here."), MSGBOX_SIGN)
+}
+
+// Team Torrent has been to Frigo Cave and left in a hurry. Matt's people are after the giants, which Mt. Drake explains.
+
+script Route409_EventScript_Tracks {
+    msgbox(format("Boot prints. Six or seven people went east, all in step.\pFurther on, the same boots come back the other way. The strides are much longer."), MSGBOX_SIGN)
+}
+
+script Route409_EventScript_Arvid {
+    trainerbattle_single(TRAINER_ARVID, Route409_Text_ArvidIntro, Route409_Text_ArvidDefeat)
+    msgbox(Route409_Text_ArvidPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route409_Text_ArvidIntro {
+    format("If you stop moving here you don't start again, Outsider. So MOVE!")
+}
+
+text Route409_Text_ArvidDefeat {
+    format("Good. I'm warm.")
+}
+
+text Route409_Text_ArvidPost {
+    format("The deep snow takes your legs. Go round it if you can see it, and if you can't, go slowly.")
+}
+
+script Route409_EventScript_Frida {
+    trainerbattle_single(TRAINER_FRIDA, Route409_Text_FridaIntro, Route409_Text_FridaDefeat)
+    msgbox(Route409_Text_FridaPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route409_Text_FridaIntro {
+    format("People come here to train in the snow, Outsider. There isn't any other snow. Not in all of Tiksi.")
+}
+
+text Route409_Text_FridaDefeat {
+    format("Cold comfort.")
+}
+
+text Route409_Text_FridaPost {
+    format("Ask yourself where it comes from. It doesn't fall from the sky. It blows out of that cave.")
+}
+
+script Route409_EventScript_Linnea {
+    trainerbattle_single(TRAINER_LINNEA, Route409_Text_LinneaIntro, Route409_Text_LinneaDefeat)
+    msgbox(Route409_Text_LinneaPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route409_Text_LinneaIntro {
+    format("Shh! Outsider. There's somebody singing under the wind. Can't you hear?")
+}
+
+text Route409_Text_LinneaDefeat {
+    format("It's stopped. You frightened them.")
+}
+
+text Route409_Text_LinneaPost {
+    format("I followed the singing here from Tanglyn. I don't think I chose to.")
+}
+
+script Route409_EventScript_Gerd {
+    trainerbattle_single(TRAINER_GERD, Route409_Text_GerdIntro, Route409_Text_GerdDefeat)
+    msgbox(Route409_Text_GerdPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route409_Text_GerdIntro {
+    format("Was that your boots I followed here, Outsider? No? Yours are smaller. Then whose were they?")
+}
+
+text Route409_Text_GerdDefeat {
+    format("Not you, then.")
+}
+
+text Route409_Text_GerdPost {
+    format("Six or seven people, all in step. They went to the cave, and they came back running.")
 }

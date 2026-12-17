@@ -1260,6 +1260,30 @@ const struct Tileset gTileset_DrakeCamp =
     .callback = NULL,
 };
 
+// Route 409 and Frigo Cave's outside: gTileset_Tiksi's numbers below 0x2C0, then Kantu Peak's snow, pack ice and the lodge. Written by dev_scripts/tiksi/snow.py
+const struct Tileset gTileset_TiksiSnow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TiksiSnow,
+    .palettes = gTilesetPalettes_TiksiSnow,
+    .metatiles = gMetatiles_TiksiSnow,
+    .metatileAttributes = gMetatileAttributes_TiksiSnow,
+    .callback = NULL,
+};
+
+// Frigo Cave: gTileset_Cave's blue ice, with thin ice, icicles and a natural mouth. Written by dev_scripts/tiksi/frigo.py
+const struct Tileset gTileset_FrigoCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FrigoCave,
+    .palettes = gTilesetPalettes_FrigoCave,
+    .metatiles = gMetatiles_FrigoCave,
+    .metatileAttributes = gMetatileAttributes_FrigoCave,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Underwater =
 {
     .isCompressed = TRUE,

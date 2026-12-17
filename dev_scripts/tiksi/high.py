@@ -202,12 +202,12 @@ def result(name):
     m, f, d, start = ROUTES[name]; L = f(); d(L); g = L.build(); return L, g, L.cells(g, start)
 
 
-def main(name):
+def main(name, border=None):
     m, _, _, start = ROUTES[name]; L, g, c = result(name); w = sorted(set(map(str, L.warn)))
     if '--install' in sys.argv:
         from cavern import write_map, REPLACE
         if w: sys.exit('\n'.join(w))
-        REPLACE.add(m); write_map(m, g, c, [T.NORTH.get(0x071, 0x071) | 1 << 10] * 4 if name != 'route405' else [v | 1 << 10 for v in (0x1D4, 0x1D5, 0x1DC, 0x1DD)]); return
+        REPLACE.add(m); write_map(m, g, c, [(border or T.NORTH.get(0x071, 0x071)) | 1 << 10] * 4 if name != 'route405' else [v | 1 << 10 for v in (0x1D4, 0x1D5, 0x1DC, 0x1DD)]); return
     print(m, '\n'.join(w)); foot = L.flood(c, [start[0]]); up = L.flood(c, [start[0]], climb=True); print('reached on foot', len(foot), [s in foot for s in start], 'climbing', len(up), 'all', sum(k[0] == 0 for r in c for k in r))
     import south; south.Set = (lambda: L.sees) if hasattr(L, 'sees') else T.Set; im = draw(g).convert('RGB'); q = ImageDraw.Draw(im, 'RGBA')
     if '--walk' in sys.argv:

@@ -7002,7 +7002,7 @@
       "width": 15,
       "height": 15,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_FrigoCave",
       "border_filepath": "data/layouts/FrigoCave/border.bin",
       "blockdata_filepath": "data/layouts/FrigoCave/map.bin",
       "layout_version": "emerald"
@@ -7167,7 +7167,7 @@
       "width": 90,
       "height": 30,
       "primary_tileset": "gTileset_General_Tiksi",
-      "secondary_tileset": "gTileset_Tiksi",
+      "secondary_tileset": "gTileset_TiksiSnow",
       "border_filepath": "data/layouts/Route409/border.bin",
       "blockdata_filepath": "data/layouts/Route409/map.bin",
       "layout_version": "emerald"
@@ -7288,7 +7288,7 @@
       "width": 30,
       "height": 30,
       "primary_tileset": "gTileset_General_Tiksi",
-      "secondary_tileset": "gTileset_Tiksi",
+      "secondary_tileset": "gTileset_TiksiSnow",
       "border_filepath": "data/layouts/FrigoCave_Exterior/border.bin",
       "blockdata_filepath": "data/layouts/FrigoCave_Exterior/map.bin",
       "layout_version": "emerald"
@@ -8394,6 +8394,72 @@
       "secondary_tileset": "gTileset_PinestampRanch",
       "border_filepath": "data/layouts/PinestampRanch_Shows/border.bin",
       "blockdata_filepath": "data/layouts/PinestampRanch_Shows/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FRIGO_CAVE_ROOM1",
+      "name": "FrigoCave_Room1_Layout",
+      "width": 21,
+      "height": 25,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FrigoCave",
+      "border_filepath": "data/layouts/FrigoCave_Room1/border.bin",
+      "blockdata_filepath": "data/layouts/FrigoCave_Room1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FRIGO_CAVE_ROOM2",
+      "name": "FrigoCave_Room2_Layout",
+      "width": 17,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FrigoCave",
+      "border_filepath": "data/layouts/FrigoCave_Room2/border.bin",
+      "blockdata_filepath": "data/layouts/FrigoCave_Room2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FRIGO_CAVE_ROOM3",
+      "name": "FrigoCave_Room3_Layout",
+      "width": 21,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FrigoCave",
+      "border_filepath": "data/layouts/FrigoCave_Room3/border.bin",
+      "blockdata_filepath": "data/layouts/FrigoCave_Room3/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FRIGO_CAVE_BELOW2",
+      "name": "FrigoCave_Below2_Layout",
+      "width": 17,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FrigoCave",
+      "border_filepath": "data/layouts/FrigoCave_Below2/border.bin",
+      "blockdata_filepath": "data/layouts/FrigoCave_Below2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FRIGO_CAVE_BELOW3",
+      "name": "FrigoCave_Below3_Layout",
+      "width": 21,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_FrigoCave",
+      "border_filepath": "data/layouts/FrigoCave_Below3/border.bin",
+      "blockdata_filepath": "data/layouts/FrigoCave_Below3/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SNOWBOUND_LODGE",
+      "name": "SnowboundLodge_Layout",
+      "width": 12,
+      "height": 9,
+      "primary_tileset": "gTileset_SecretBase",
+      "secondary_tileset": "gTileset_PinestampCottage",
+      "border_filepath": "data/layouts/SnowboundLodge/border.bin",
+      "blockdata_filepath": "data/layouts/SnowboundLodge/map.bin",
       "layout_version": "emerald"
     }
   ]

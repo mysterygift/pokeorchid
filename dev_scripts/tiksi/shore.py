@@ -21,9 +21,33 @@ TOWNPALS, STONEPAL = (8, 10, 12), 6
 PLANS = {'north': ('#', '#', 'O'), 'south': ('O', '#', '#', '#', '#', '.', '#', '#', '#', '#', '#'), 'stub': ('#.', '##'), 'bit': ('##.#',), 'pair': ('O..O',)}
 
 
+HOUSE = ((0x22D, 0x22E, 0x22E, 0x25F), (0x235, 0x236, 0x236, 0x237), (0x23D, 0x23E, 0x23F, 0x24D), (0x245, 0x246, 0x247, 0x255))     # Tanglyn's house, for the last one on Route 408
+
+
+def driftwood(second=True):
+    """a bleached trunk lying on the sand, 32 x 16, in the scrub's palette. Second pass: lit along the top, dark under it, the sawn look gone from its ends, and a shadow on the sand"""
+    o = [[0] * 32 for _ in range(16)]; mid = lambda x: 8 - (x - 4) * .09; rad = lambda x: 3.2 - x * .045 + (.5 if x % 11 < 3 else 0)
+    for x in range(3, 29):
+        m, r = mid(x), rad(x) if second else 2.6
+        for y in range(16):
+            t = (y - m) / r
+            if abs(t) <= 1: o[y][x] = (12 if t < -.45 else 13 if t < .1 else 15 if t < .6 else 2) if second else 13
+        if second:
+            b = int(m + r) + 1
+            for y in range(b, b + 2):
+                if y < 16 and not o[y][x]: o[y][x] = 3 if y == b else 0
+    for i in range(6):                                                                     # a stub of a branch, up and to the right
+        x, y = 13 + i, int(mid(13) - 2 - i * .8)
+        for q in (0, 1): o[y][x + q] = (12 if q == 0 else 15) if second else 13
+    if second:
+        for x, y in ((7, 8), (8, 8), (9, 8), (16, 7), (17, 7), (18, 7), (22, 7), (23, 7)): o[y][x] = 15                       # the grain
+        for y in range(6, 11): o[y][3] = 2 if y in (6, 10) else 15; o[y][4] = 15 if y in (6, 10) else 14                       # the broken end, in shade
+    return o
+
+
 class Shore(Desert):
     folder = 'tiksi_north'
-    def __init__(s):
+    def __init__(s, second=True):
         g = json.load(open(GUESTS)); L = tsio.Tileset('secondary/lilycove'); pal = T.town('lilycove'); shown = [i for i in g['shown']]
         keep = {k: tuple(m) for k, m in enumerate(T.META[:0xC0]) if not 8 <= k <= 0xA}
         s.metas = [keep.get(k, (0,) * 8) for k in range(512)]; s.at = [T.ATTR[k] if k in keep else 0 for k in range(512)]; s.tiles, s.index = [[[0] * 8 for _ in range(8)]], {}
@@ -50,6 +74,12 @@ class Shore(Desert):
                     a = [[o.get((i * 16 + x, j * 16 + y)) or 0 for x in range(16)] for y in range(16)]
                     if any(map(any, a)): cells[i, j] = (s.add(a, STONEPAL, 0x1000 if (i, j) in stand else s.at[sand - 512] & 255, sand), (i, j) in stand)
             s.ruins[name] = cells
+        a = driftwood(second); s.drift = [s.add([r[i:i + 16] for r in a], T.SCRUB, 0x1000, 0x121) for i in (0, 16)]          # phase 8, for Route 408
+        s.house = {}
+        for j, r in enumerate(HOUSE):
+            for i, m in enumerate(r):
+                move = lambda e: e if e & 1023 < 512 else s.tile(L.tiles[(e & 1023) - 512]) ^ e & 0xc00 | e & 0xf000
+                k = next(s.next); s.metas[k] = tuple(map(move, L.metatiles[m - 512])); s.at[k] = 0x1060 if (i, j) == (1, 3) else L.attrs[m - 512]; s.house[i, j] = 512 + k
         if len(s.tiles) > 496: sys.exit('gTileset_TiksiNorth is full')
         while not any(s.metas[-1]): s.metas.pop(); s.at.pop()
 

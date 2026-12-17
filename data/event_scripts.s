@@ -372,6 +372,13 @@ gStdScripts_End::
 	.include "data/maps/RegolisShrine_Room3/scripts.inc"
 	.include "data/maps/RimbaWood/scripts.inc"
 	.include "data/maps/TanglynTown_MuralHall/scripts.inc"
+	.include "data/maps/FrigoCave_Room1/scripts.inc"
+	.include "data/maps/FrigoCave_Room2/scripts.inc"
+	.include "data/maps/FrigoCave_Room3/scripts.inc"
+	.include "data/maps/FrigoCave_Below2/scripts.inc"
+	.include "data/maps/FrigoCave_Below3/scripts.inc"
+	.include "data/maps/Route408_House/scripts.inc"
+	.include "data/maps/SnowboundLodge/scripts.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes

@@ -595,3 +595,9 @@ const u16 gMetatileAttributes_MuralHall[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_DrakeCamp[] = INCBIN_U16("data/tilesets/secondary/drake_camp/metatiles.bin");
 const u16 gMetatileAttributes_DrakeCamp[] = INCBIN_U16("data/tilesets/secondary/drake_camp/metatile_attributes.bin");
+
+const u16 gMetatiles_TiksiSnow[] = INCBIN_U16("data/tilesets/secondary/tiksi_snow/metatiles.bin");
+const u16 gMetatileAttributes_TiksiSnow[] = INCBIN_U16("data/tilesets/secondary/tiksi_snow/metatile_attributes.bin");
+
+const u16 gMetatiles_FrigoCave[] = INCBIN_U16("data/tilesets/secondary/frigo_cave/metatiles.bin");
+const u16 gMetatileAttributes_FrigoCave[] = INCBIN_U16("data/tilesets/secondary/frigo_cave/metatile_attributes.bin");

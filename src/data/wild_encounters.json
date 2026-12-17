@@ -11994,7 +11994,7 @@
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_ABOMASNOW"
+                "species": "SPECIES_GASTRODON"
               },
               {
                 "min_level": 64,
@@ -12004,7 +12004,7 @@
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_DELIBIRD"
+                "species": "SPECIES_FLOATZEL"
               },
               {
                 "min_level": 64,
@@ -12019,17 +12019,17 @@
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_PILOSWINE"
+                "species": "SPECIES_DRAPION"
               },
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_VANILLISH"
+                "species": "SPECIES_PALOSSAND"
               },
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_CETITAN"
+                "species": "SPECIES_CACTURNE"
               },
               {
                 "min_level": 65,
@@ -12044,7 +12044,7 @@
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_FROSMOTH"
+                "species": "SPECIES_MANDIBUZZ"
               }
             ]
           },
@@ -12148,7 +12148,7 @@
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_ABOMASNOW"
+                "species": "SPECIES_GASTRODON"
               },
               {
                 "min_level": 64,
@@ -12158,12 +12158,12 @@
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_DELIBIRD"
+                "species": "SPECIES_FLOATZEL"
               },
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_DRAPION"
               },
               {
                 "min_level": 64,
@@ -12173,22 +12173,22 @@
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_PILOSWINE"
+                "species": "SPECIES_SANDACONDA"
               },
               {
                 "min_level": 64,
                 "max_level": 67,
-                "species": "SPECIES_VANILLISH"
+                "species": "SPECIES_PALOSSAND"
               },
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_CETITAN"
+                "species": "SPECIES_CACTURNE"
               },
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_FROSLASS"
+                "species": "SPECIES_MANDIBUZZ"
               },
               {
                 "min_level": 65,
@@ -12198,7 +12198,7 @@
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_WEAVILE"
+                "species": "SPECIES_HONCHKROW"
               }
             ]
           },
@@ -13692,7 +13692,7 @@
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_VANILLISH"
+                "species": "SPECIES_DELIBIRD"
               },
               {
                 "min_level": 65,
@@ -13702,7 +13702,7 @@
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_GLALIE"
+                "species": "SPECIES_FROSLASS"
               },
               {
                 "min_level": 65,
@@ -13722,7 +13722,7 @@
               {
                 "min_level": 66,
                 "max_level": 69,
-                "species": "SPECIES_AVALUGG"
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
                 "min_level": 66,
@@ -13846,7 +13846,7 @@
               {
                 "min_level": 66,
                 "max_level": 68,
-                "species": "SPECIES_VANILLISH"
+                "species": "SPECIES_FROSLASS"
               },
               {
                 "min_level": 66,
@@ -13876,7 +13876,7 @@
               {
                 "min_level": 67,
                 "max_level": 69,
-                "species": "SPECIES_AVALUGG"
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
                 "min_level": 67,
@@ -14323,7 +14323,352 @@
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_AVALUGG"
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WALREIN"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ABOMASNOW"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_ROOM1",
+          "base_label": "gFrigoCave_Room1",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_BEARTIC"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WALREIN"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ABOMASNOW"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_ROOM2",
+          "base_label": "gFrigoCave_Room2",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_BEARTIC"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WALREIN"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ABOMASNOW"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_ROOM3",
+          "base_label": "gFrigoCave_Room3",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_BEARTIC"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WALREIN"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ABOMASNOW"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_BELOW2",
+          "base_label": "gFrigoCave_Below2",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_BEARTIC"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WALREIN"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ABOMASNOW"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_BELOW3",
+          "base_label": "gFrigoCave_Below3",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_BEARTIC"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
                 "min_level": 65,
@@ -14392,12 +14737,357 @@
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_AVALUGG"
+                "species": "SPECIES_AVALUGG_HISUI"
               },
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_PILOSWINE"
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WEAVILE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_SABLEYE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_ROOM1",
+          "base_label": "gFrigoCave_Room1_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WEAVILE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_SABLEYE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_ROOM2",
+          "base_label": "gFrigoCave_Room2_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WEAVILE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_SABLEYE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_ROOM3",
+          "base_label": "gFrigoCave_Room3_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WEAVILE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_SABLEYE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_BELOW2",
+          "base_label": "gFrigoCave_Below2_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_WEAVILE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_MAMOSWINE"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_ARCTIBAX"
+              },
+              {
+                "min_level": 66,
+                "max_level": 69,
+                "species": "SPECIES_SABLEYE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FRIGO_CAVE_BELOW3",
+          "base_label": "gFrigoCave_Below3_Night",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_GLALIE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_VANILLUXE"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_CRYOGONAL"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_AVALUGG_HISUI"
+              },
+              {
+                "min_level": 65,
+                "max_level": 68,
+                "species": "SPECIES_FROSLASS"
               },
               {
                 "min_level": 66,

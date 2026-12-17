@@ -733,22 +733,22 @@
 #define TRAINER_COBY                        709  // FREE
 #define TRAINER_LAWRENCE                    710  // FREE
 #define TRAINER_WYATT                       711  // FREE
-#define TRAINER_ANGELINA                    712  // FREE
-#define TRAINER_KAI                         713  // FREE
-#define TRAINER_CHARLOTTE                   714  // FREE
-#define TRAINER_DEANDRE                     715  // FREE
+#define TRAINER_INGVAR                      712
+#define TRAINER_ROLF                        713
+#define TRAINER_SIV                         714
+#define TRAINER_VIDAR                       715
 #define TRAINER_CHANGU_TOWER_ARCHIE        716  // Changu Airport control room (was TRAINER_GRUNT_MAGMA_HIDEOUT_1)
 #define TRAINER_CHANGU_CARGO_GRUNT         717  // Changu Airport cargo terminal (was TRAINER_GRUNT_MAGMA_HIDEOUT_2)
 #define TRAINER_CHANGU_BASE_GRUNT          718  // Changu Airport hidden base (was TRAINER_GRUNT_MAGMA_HIDEOUT_3)
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_4       719  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_5       720  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_6       721  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_7       722  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_8       723  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_9       724  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_10      725  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_11      726  // FREE
-#define TRAINER_GRUNT_MAGMA_HIDEOUT_12      727  // FREE
+#define TRAINER_GERD                        719
+#define TRAINER_LINNEA                      720
+#define TRAINER_FRIDA                       721
+#define TRAINER_ARVID                       722
+#define TRAINER_JORUN                       723
+#define TRAINER_ASTRID                      724
+#define TRAINER_STEN                        725
+#define TRAINER_BRITTA                      726
+#define TRAINER_NILS                        727
 #define TRAINER_JOREN                       728
 #define TRAINER_ELKA                        729
 #define TRAINER_THORA                       730

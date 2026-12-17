@@ -3,7 +3,7 @@
 Tiksi is the post-game region to the west of Tosa. The owner wants much more depth in its routes and dungeons, and a heavy Sinnoh influence. This is
 the audit of what's there and the plan for the rest.
 
-Status: **phases 1 to 7 are built, tested in the emulator and on `dev`** (16 and 17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
+Status: **phases 1 to 8 are built, tested in the emulator and on `dev`** (16 and 17 December 2026). From phase 5 on, the owner asked for each phase to be built without waiting for picks: every guess is listed under that phase as an assumption, to change later. Everything after it is plan and mockups. The owner's choices are under "Choices for the owner", and smaller
 questions are at the end.
 
 The mockups are in `dev_scripts/tiksi/mockups/`, drawn from tiles already in the game:
@@ -601,6 +601,35 @@ Both passes of the new tiles are in `dev_scripts/tiksi/mockups/high_road_tiles.p
 4. The hall opens after two giants, not all five. Seeing the murals is what settles the dust.
 5. Rimba Wood has no dot of its own on the region map. The cursor shows its name beside Route 405.
 6. Base Camp sells food and herbs only. The Mart has everything else.
+
+### What phase 8 did
+
+17 December 2026. The coast and the cold: Routes 408 and 409 are laid again, the lodge and the last house are open, and Frigo Cave has three rooms before Regice.
+
+- **Route 408** (130 x 52) goes over three headlands and down to the beach after each, in plain sun. Tanglyn is at the top, and the last house stands on the last beach. The people there warn the player, can't explain the cold, and give them
+  Charcoal. A climb in the middle leads to a terrace with two items. The long point at x 78 to 98, y 26 to 42 is left open for Lake Tekad.
+- **Route 409** (90 x 30) turns from dry grass to snow within a few steps, in a blizzard. Deep snow slows the player down and hides wild Pokémon. The road climbs and drops over two shelves. The sea has frozen over in plates, so nobody
+  can swim to where the map ends.
+- **The Snowbound Lodge** (new) heals for free. A guest there saw seven people in blue coats, and boot prints on the top shelf go to the cave and come back running. That's the hint of Team Torrent.
+- **The ice rock** is on the same shelf. Eevee becomes Glaceon by levelling up anywhere on Route 409.
+- **Frigo Cave.** Room 1 is sliding ice. Room 2 has two pools of thin ice that hold the player once: tread on every square and the pool sets hard, for good, and the icicles beyond it come down. Room 3 is both at once, with six thin patches.
+  Anybody who falls through lands in the cave below, and its way out leads to the start of that room with the ice whole again.
+- **Regice's room** has lost its ladder and its steps: the player walks in at the south and up a slope of worn ice.
+- **13 Trainers,** Lv. 65 to 69, 11 items and 5 hidden ones.
+
+`gTileset_TiksiSnow` (`dev_scripts/tiksi/snow.py`) is Kantu Peak's snow with the lodge, pack ice, the ice rock and the boot prints. `gTileset_FrigoCave` (`frigo.py`) is the cave's blue ice with thin ice and icicles. The ice is in
+`src/field_tiksi.c`, and `VAR_FRIGO_ICE` keeps which pools have set. **After moving anybody or anything in the cave, run `frigo.py --check`:** it proves that every room can be solved and that nobody can be trapped.
+
+Both passes of the new tiles are in `dev_scripts/tiksi/mockups/`: `frozen_road_tiles.png`, `frigo_cave_tiles.png` and `driftwood.png`. `route408.png` shows the coast.
+
+**Assumptions to check:**
+
+1. The look of all of it: the lodge is Pinestamp's cabin under snow, the last house is one of Tanglyn's, and the cave keeps its blue ice. None was shown as a mockup first.
+2. The snow starts on Route 409's side of the join. The last house is on 408, about twenty paces from it.
+3. Catching or beating Regice doesn't thaw the road. The people in the last house only say that the snow has stopped creeping closer.
+4. The names: the Snowbound Lodge, and Alva and Einar in the last house, are drafts.
+5. Route 408's land Pokémon are now Gastrodon, Floatzel, Drapion, Palossand, Cacturne, Mandibuzz and, at night, Sandaconda and Honchkrow, in place of the cold ones. The plan only named the first three.
+6. One item lies on the shore below Frigo Cave and needs Surf.
 
 ## Smaller questions
 

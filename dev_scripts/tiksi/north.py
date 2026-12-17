@@ -33,11 +33,14 @@ class Harsh(Land):
         for j in (0, 1): s.over[x, y - 1 + j] = STONES[k][j]
         s.solid.add((x, y))
 
-    def rim(s, left=True, right=True, bottom=True):
+    def rim(s, left=True, right=True, bottom=True, top=False):
         """low bare rock along the outer edges wherever the ground would run off the map"""
         for y in range(s.h):
             for x, v in ((0, 0x72),) * left + ((s.w - 1, 0x70),) * right:
                 if s.kind(x, y) == 'g' and s.inside(x, y) and (x, y) not in s.over: s.over[x, y] = v if y < s.h - 2 or not bottom else 0x71; s.solid.add((x, y))
+        if top:                                                                              # the foot of a cliff that goes on up past the map
+            for x in range(s.w):
+                if s.kind(x, 0) == 'g' and (x, 0) not in s.over: s.over[x, 0] = 0x79; s.solid.add((x, 0))
         if bottom:
             for x in range(s.w):
                 for y in (s.h - 2, s.h - 1):
@@ -55,9 +58,10 @@ class Harsh(Land):
         return g
 
     def cells(s, g, starts, extra_solid=()):
-        at = Set().at; s.solid |= set(extra_solid); ends = {(x + d, y) for (x, y), v in s.over.items() if v in (BRIDGE[0], BRIDGE[2]) for d in [-1 if v == BRIDGE[0] else 1]}
+        at = (getattr(s, "sees", None) or Set()).at; s.solid |= set(extra_solid); ends = {(x + d, y) for (x, y), v in s.over.items() if v in (BRIDGE[0], BRIDGE[2]) for d in [-1 if v == BRIDGE[0] else 1]}
         def cell(x, y):
             v = g[y][x]
+            if at[v] & 255 == 0x60: return (0, 0)                                            # a door, or a cave
             if (x, y) in s.solid or (x, y) in s.holds: return (1, 0)
             if v in BRIDGE: return (0, 15 if v == BRIDGE[1] else 4)
             if v == 0xA7 or (x, y) in ends: return (0, 0)

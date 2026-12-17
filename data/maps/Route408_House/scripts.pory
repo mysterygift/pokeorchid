@@ -1,0 +1,38 @@
+mapscripts Route408_House_MapScripts {}
+
+// The last house before the snow. They warn the player, and they can't explain it.
+script Route408_House_EventScript_Alva {
+    lock
+    faceplayer
+    if (flag(FLAG_RECEIVED_CHARCOAL_ROUTE408)) {
+        msgbox(format("Keep that charcoal dry, Outsider. And keep moving.\pThere's a lodge halfway along. They'll let you in, if you knock like you mean it."))
+        release
+        end
+    }
+    msgbox(format("You're going on, aren't you? You have the look. Sit a moment, Outsider.\pThis is the last house. Past my garden wall there's no sand, no grass and no sun. One step. It isn't weather. Weather doesn't have an edge.\pI can't tell you why. Nobody can. I can only tell you to turn round, and give you this when you don't."))
+    giveitem(ITEM_CHARCOAL)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("You've no room for it? Then make some. I'm not having you go without."))
+        release
+        end
+    }
+    setflag(FLAG_RECEIVED_CHARCOAL_ROUTE408)
+    msgbox(format("I burned it from driftwood. There won't be any more. The driftwood comes in frozen."))
+    release
+}
+
+script Route408_House_EventScript_Einar {
+    lock
+    faceplayer
+    if (flag(FLAG_DEFEATED_REGICE)) {
+        msgbox(format("It's eased off, Outsider. I had the window open last night! First time in years.\pThe snow's still there, mind. It only stopped creeping. Was that you?"))
+        release
+        end
+    }
+    msgbox(format("When I built this house the snow was a morning's walk away. Now it's twenty paces.\pIt doesn't melt and it doesn't drift. It just comes a little closer, every night."))
+    release
+}
+
+script Route408_House_EventScript_Boy {
+    msgbox(format("Grandpa says you can't go and play in the snow. I only wanted to see if it's real.\pIt IS real, Outsider. I've got some in a jar. It hasn't melted."), MSGBOX_NPC)
+}

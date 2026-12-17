@@ -47,7 +47,7 @@ NAMES = {d['id']: d['name'] for m in json.load(open(ROOT + '/data/maps/map_group
 def load(name):
     """what the game has in memory for one second tileset: entries, tiles and palettes as numbers"""
     import tsio
-    folder = {'gTileset_Tiksi': ('tiksi', 'tiksi'), 'gTileset_TiksiDesert': ('tiksi_desert', 'tiksi_desert'), 'gTileset_TiksiNorth': ('tiksi_north', 'tiksi_north'), 'gTileset_DrakeCamp': ('drake_camp', 'drake_camp'), 'gTileset_Dewford_Tiksi': ('dewford', 'dewford_tiksi'), 'gTileset_UbeCity_Tiksi': ('ube_city', 'ube_city_tiksi'),
+    folder = {'gTileset_Tiksi': ('tiksi', 'tiksi'), 'gTileset_TiksiDesert': ('tiksi_desert', 'tiksi_desert'), 'gTileset_TiksiNorth': ('tiksi_north', 'tiksi_north'), 'gTileset_DrakeCamp': ('drake_camp', 'drake_camp'), 'gTileset_TiksiSnow': ('tiksi_snow', 'tiksi_snow'), 'gTileset_Dewford_Tiksi': ('dewford', 'dewford_tiksi'), 'gTileset_UbeCity_Tiksi': ('ube_city', 'ube_city_tiksi'),
               'gTileset_Lavaridge_Tiksi': ('lavaridge', 'lavaridge_tiksi'), 'gTileset_Lilycove_Tiksi': ('lilycove', 'lilycove_tiksi'), 'gTileset_TanobyDelta_Tiksi': ('tanoby_delta', 'tanoby_delta_tiksi')}.get(name)
     if not folder: return None
     t = tsio.Tileset('secondary/' + folder[0]); return t, [tsio.load_pal(f'{ROOT}/data/tilesets/secondary/{folder[1]}/palettes/{n:02d}.pal') for n in range(16)]
