@@ -1353,10 +1353,11 @@ mart PinestampTown_Mart_Carmine {
 script(local) PinestampTown_EventScript_FirstMochi {
     msgbox(format("Don't say anything. This is my second mortar."))
     msgbox(format("You bring the rice, and I do the hitting. It's four bundles to a mochi, and you pick what it's good for.\pGive one to a Pokémon and it'll get a bit stronger, like it does from battling."))
-    message(format("The first one's free. I need somebody to tell me they aren't awful. Which sort do you want?"))
+    msgbox(format("The first one's free. I need somebody to tell me they aren't awful."))
+    message(format("Which sort do you want?"))
     waitmessage
     callnative(Kitakami_PushMochi)
-    dynmultistack(14, 0, FALSE, 7, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    dynmultistack(14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
     if (var(VAR_RESULT) == MULTI_B_PRESSED) {
         msgbox(format("You don't want it? Fine. It'll be here when you change your mind."))
         return
@@ -1415,10 +1416,10 @@ script(local) PinestampTown_EventScript_CarminesTale {
 script(local) PinestampTown_EventScript_SwapRice {
     callnative(Kitakami_CheckMochi)
     while (var(VAR_RESULT) == KITAKAMI_MOCHI_READY) {
-        message(format("Rice in your store: {STR_VAR_2}\nMochi I can still make today: {STR_VAR_1}"))
+        message(format("Rice in store: {STR_VAR_2}\nMochi left today: {STR_VAR_1}"))
         waitmessage
         callnative(Kitakami_PushMochi)
-        dynmultistack(14, 0, FALSE, 7, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+        dynmultistack(14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
         if (var(VAR_RESULT) == MULTI_B_PRESSED) {
             return
         }
@@ -1426,7 +1427,8 @@ script(local) PinestampTown_EventScript_SwapRice {
         message(format("How many do you want?"))
         waitmessage
         callnative(Kitakami_PushAmounts)
-        dynmultistack(12, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+        // Starts on CANCEL, so pressing A over and over never swaps anything
+        dynmultistack(12, 0, FALSE, 6, FALSE, MULTI_B_PRESSED, DYN_MULTICHOICE_CB_NONE)
         if (var(VAR_RESULT) != MULTI_B_PRESSED) {
             copyvar(VAR_0x8006, VAR_RESULT)
             callnative(Kitakami_SwapRice)
