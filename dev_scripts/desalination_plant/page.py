@@ -35,6 +35,11 @@ SECTIONS = [
      [("01", "Inka City's east side, three states", "Inka's top street today, shut, and open. 30 squares change."),
       ("02", "The coast road", "The coast road, 72 x 40. Down to the beach, along it, then inland. Past the pipes is beach that only Surf reaches."),
       ("03", "The coast road and the plant joined", "How the road and the plant join.")]),
+    ("dark", "Inka City in the dark", """<p>Every other town gets its lights back after the Power Plant. <b>Inka doesn't, until this event is over.</b> Torrent is using all its power to heat the boilers.</p>
+<p>The Gym is shut. Frea is in the cold store next to the Pokémon Centre, with her whole team keeping Tosa's food cold. She's also noticed that the road works had no permit. The lights flicker back on the first time you return from the plant.</p>""",
+     [("18", "Inka City at night, lit and dark, and by day", "The same map with no new tiles. Only the window colours change."),
+      ("19", "The cold store", "The cold store behind the door that has never opened. Every tile is already in the game."),
+      ("20", "Inka City in four screens", "The shut Gym, Frea, and the lights coming back.")]),
     ("plant", "The plant, before and after", """<p>The two maps share a footprint. The gate, road, pipes, fence and lower basins stay where they were. The crater takes everything else.</p>
 <p><b>The crater is now 30 x 19 squares and uses no new tiles.</b> It's the game's own mountain cliffs, two terraces down to the sea. Only two palettes are new, for the burnt rim.</p>""",
      [("04", "The plant before", "Before. Two sea pipes feed the basins on the right; filtered water is pale."),
@@ -43,7 +48,7 @@ SECTIONS = [
     ("inside", "Filter hall and valve hall", """<p>The puzzle is six valves. Turning one bends the water the other way. Torrent has sent the sea straight out of the outfall. It has to go <b>through the filters first, then to Boiler 1</b>, because salt water would wreck the boiler.</p>
 <p>Channels with water in them can't be crossed. Dry ones can, at the yellow and black steps. So every turn opens one way and shuts another.</p>
 <dl><div><dt>8</dt><dd>turns at the fewest</dd></div><div><dt>562</dt><dd>states a player can reach, all checked</dd></div><div><dt>0</dt><dd>states with no way to finish or leave</dd></div></dl>""",
-     [("07", "Filter hall", "The filter hall, where you come in."),
+     [("07", "Filter hall", "The filter hall, where you come in. The holding tanks are gone. The filters are now the old Aqua Hideout's pressure vessels."),
       ("08", "Valve hall at the start", "The valve hall as you find it."),
       ("09", "Valve hall solved", "Solved. Boiler 1 has clean water and the door is open."),
       ("10", "The path of the water", "The water's path, drawn over for this sheet only."),
@@ -51,6 +56,7 @@ SECTIONS = [
       ("12", "Valve hall in two passes", "The room with the first-pass tiles, then the second."),
       ("13", "New indoor tiles close up", "The new pieces close up.")]),
     ("end", "The battle and the explosion", """<p>You and Haru fight Matt and Courtney. You solved the puzzle, and it did work: Boiler 1 is cold. But the board in the valve hall said <b>"Boiler 2: out of service"</b>, and Torrent lit that one too.</p>
+<p>There's one more clue: Boiler 1 is cold, and Inka's lights are still off.</p>
 <p>So the player's work still counts. One boiler goes up instead of two, everybody gets out, and Inka City is still standing. Matt leaves through the outfall the player has just drained for him.</p>""",
      [("14", "Boiler hall", "The boiler hall. Boiler 2, on the right, is the same boiler in a second palette."),
       ("17", "The ending in nine screens", "The ending, screen by screen.")]),
@@ -97,7 +103,7 @@ ul{max-width:66ch;padding-left:20px}ul li{margin:8px 0}
 @media(max-width:820px){header>div,ol{grid-template-columns:minmax(0,1fr)}}"""
 
 out = ['<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desalination Plant mockups</title>',
-       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. The reader drags a before and after slider, enlarges the pictures and answers six questions. Pixel maps on white with a deep sea-blue header.">',
+       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. The reader drags a before and after slider, enlarges the pictures and answers six questions. Pixel maps on white with a deep sea-blue header.">',
        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Pixelify+Sans:wght@600&display=swap"><style>', CSS, '</style></head><body>',
        '<header class="band"><div><div><h1>The Desalination Plant</h1><p>Torrent\'s second attack after Badge 5. The player and Haru get the water back to the boiler, beat Matt and Courtney, and still lose the plant.</p>'
        '<p>This is a plan with mockups, painted from the game\'s real tiles. Nothing is in the game yet. There are <a style="color:#fff" href="#questions">six questions for you</a> at the end.</p></div>'
@@ -107,12 +113,12 @@ out = ['<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="v
 for i, (k, t, text, pics) in enumerate(SECTIONS):
     out.append('<section class="band%s" id="%s"><div><h2>%s</h2>%s<div class="pics">%s</div></div></section>' % (" sand" if i % 2 else "", k, t, text, "".join(fig(*p) for p in pics)))
 out.append('''<section class="band sand" id="build"><div><h2>Building it</h2><ul>
-<li><b>Tiles:</b> three new tilesets. Plant and road: 141 reused, 57 new. Ruin: 41 reused, 113 new. Interiors: 149 reused, about 142 new. Each has room for 512.</li>
+<li><b>Tiles:</b> three new tilesets. Plant and road: 146 reused, 57 new. Ruin: 41 reused, 113 new. Interiors: 132 reused, about 142 new. Each has room for 512. The cold store and the blackout need none.</li>
 <li><b>Levels:</b> Torrent grunts 34 to 37, Courtney 37 to 38, Matt 37 to 39, Haru 37 to 38. Mo has 33 to 35 and Marina 38 to 40.</li>
 <li><b>Teams:</b> Matt has Golbat, Alolan Muk and Swampert. Courtney has Houndoom, Weezing and Camerupt. Haru has Xatu, Torpesquid and Fraxure.</li>
-<li><b>It needs</b> 21 free Trainer slots, about 16 flags, one new map group and a new partner entry for Haru.</li>
-<li><b>Seven phases:</b> tilesets, the way there, the plant, the valve hall, the battle, the ending, then joining it to the Power Plant half.</li></ul>
-<p>I assumed nobody dies, there's no real timer, and the player can come back to the ruin. The dialogue and the full plan are in <code>docs/orchid/desalination_plant.md</code>.</p></div></section>''')
+<li><b>It needs</b> 21 free Trainer slots, about 14 flags, one variable, one new map group and a new partner entry for Haru.</li>
+<li><b>Eight phases:</b> tilesets, the way there, Inka in the dark, the plant, the valve hall, the battle, the ending, then joining it to the Power Plant half.</li></ul>
+<p>I assumed nobody dies, there's no real timer, and the player can come back to the ruin. Inka's Gym shuts at the Power Plant's bang, so Frea's Badge waits for this story. The dialogue and the full plan are in <code>docs/orchid/desalination_plant.md</code>.</p></div></section>''')
 out.append('<section class="band" id="questions"><div><h2>Questions for you</h2><ol>%s</ol></div></section>' % "".join("<li><b>%s</b>%s</li>" % q for q in QUESTIONS))
 out.append('''<script>{const c=document.getElementById('cut'),b=document.getElementById('ba'),s=()=>b.style.setProperty('--x',100-c.value+'%');c.addEventListener('input',s);s();
 for(const p of document.querySelectorAll('.pic'))p.addEventListener('click',()=>p.classList.toggle('big'))}</script></body></html>''')

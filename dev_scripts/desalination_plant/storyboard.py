@@ -92,14 +92,14 @@ def frames():
     for n, x, y, f in (("worker_m", 19, 32, "right"), ("worker_f", 18, 32, "right"), ("scientist_1", 27, 32, "left")):
         ruin.who(P(n, f), x, y)
     return [
-        ("1. Boiler 1 is cooling. Matt and Courtney are waiting", screen(hall(*four), 11, 9, "MATT: Thank you for draining the\noutfall. Now we can walk out dry.")),
+        ("1. Boiler 1 is cooling. Matt and Courtney are waiting", screen(hall(*four), 11, 9, "Matt: Thank you for draining the\noutfall. Now we can walk out dry.")),
         ("2. Double battle, with Haru as your partner", battle()),
-        ("3. Beaten. Matt has left by the outfall already", screen(hall(*late), 11, 9, "COURTNEY: You cooled Number 1.\nDid nobody read you the board?")),
+        ("3. Beaten. Matt has left by the outfall already", screen(hall(*late), 11, 9, "Courtney: You cooled Number 1.\nDid nobody read you the board?")),
         ("4. The camera goes to the board, then Boiler 2", screen(hall(*late), 16, 6, "BOILER 2: OUT OF SERVICE")),
-        ("5. The floor shakes. She goes after Matt", screen(hall(*late), 11, 9, "COURTNEY: It's been lit since noon.\nWe're too late. All of us.", shake=3)),
-        ("6. Shaking, and the screen going white", screen(hall(*xatu), 11, 9, "HARU: {PLAYER}, hold on to me!\nXatu, Teleport!".replace("{PLAYER}", "ORCHID"), shake=-3, white=.45)),
+        ("5. The floor shakes. She goes after Matt", screen(hall(*late), 11, 9, "Courtney: It's been lit since noon.\nWe're too late. All of us.", shake=3)),
+        ("6. Shaking, and the screen going white", screen(hall(*xatu), 11, 9, "Haru: {PLAYER}, hold on to me!\nXatu, Teleport!".replace("{PLAYER}", "ORCHID"), shake=-3, white=.45)),
         ("7. White. One long rumble, then nothing", Image.new("RGBA", (240, 160), (255, 255, 255, 255))),
-        ("8. Back from white, in the yard", screen(ruin, 22, 30, "HARU: Everyone got out. We counted\ntwice. But the plant...")),
+        ("8. Back from white, in the yard", screen(ruin, 22, 30, "Haru: Everyone got out. We counted\ntwice. But the plant...")),
         ("9. The camera goes up to what is left", screen(ruin, 22, 10)),
     ]
 

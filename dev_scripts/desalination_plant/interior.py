@@ -40,13 +40,10 @@ def door(m, x):
         m.solid[2][x + i] = False
 
 
-def tanks(m, x, y, n):
-    """a bank of n filter tanks out of the hidden base"""
-    floor = [kit.meta("changu_base", 0x200)]
+def filters(m, x, y, n):
+    """a bank of n pressure filters: the hideout's domed vessel, standing free. (Not the hidden base's glass holding tank: the owner doesn't want it.)"""
     for k in range(n):
-        for i in range(2):
-            for j, b in enumerate((0x228, 0x238)):
-                m.over(x + k * 3 + i, y + j, b + i, "changu_base", floor, True)
+        m.rows(x + k * 3, y, "282 283\n288 289\n290 291", True)
 
 
 def pool(m, x, y, w, h, state):
@@ -63,11 +60,10 @@ def filter_hall(a=art_depth, people=True):
     m.rows(3, 1, "230 231 230 232", True), m.rows(3, 2, "238 239 238 23A", True)
     m.rows(17, 1, "224 223", True), m.rows(9, 1, "222", True)
     pool(m, 3, 5, 8, 5, "sea"), pool(m, 3, 12, 8, 4, "sea")
-    for y in (5, 8, 11):                                             # three banks of filters, joined by the overhead pipe
-        tanks(m, 14, y, 3)
+    for y in (5, 10):                                                # two banks of filters, joined by the overhead pipe
+        filters(m, 14, y, 3)
         for x in (16, 19):
             ex.put(m, indoors(a.pipe("h")), x * 16, (y + 1) * 16, ("pipe", "h"), solid=["#"])
-    m.rows(25, 7, "282 283\n288 289\n290 291", True)
     m.rows(26, 12, "21F 227\n22F 237", True)
     m.rows(26, 14, "23F", True)
     if people:
@@ -146,7 +142,7 @@ if __name__ == "__main__":
     p, q = m.budget(), b.budget()
     print(p, q)
     kit.sheet("07_filter_hall.png", "Filter hall: the way in (30 x 20)", [("", m.render())], 2, notes=(
-        "The sheet-metal building on the left of the yard. The doorway at the top right leads to the valve hall.", "%d tiles reused. Nothing new but the pipe between the tanks." % p[0]))
+        "The sheet-metal building on the left of the yard. The doorway at the top right leads to the valve hall.", "%d tiles reused. Nothing new but the pipe between the filters, which are the old hideout's domed vessels." % p[0]))
     kit.sheet("14_boiler_hall.png", "Boiler hall (24 x 18): the battle", [("", b.render())], 2, notes=(
         "Boiler 1 (left) has its water back. Boiler 2 (right) is marked out of service, its channel is dry, and it is red hot.",
         "%d tiles reused. Boiler 2 is the same boiler in a second palette. The doorway behind Matt and Courtney is the outfall." % q[0]))

@@ -139,11 +139,12 @@ def _basin(m, x, y, w, h, state):
             m.solid[y + j][x + i] = True
 
 
-def silo(m, x, y):
-    floor = [kit.meta("changu_base", 0x200)]
-    for i in range(2):
-        for j, n in enumerate((0x228, 0x238)):
-            m.over(x + i, y + j, n + i, "changu_base", floor, True)
+def vessel(m, x, y):
+    """a pressure vessel out of the old hideout, standing in the yard"""
+    floor = [kit.meta("facility", n) for n in (0x228, 0x229)]
+    for j, r in enumerate(((0x282, 0x283), (0x288, 0x289), (0x290, 0x291))):
+        for i, n in enumerate(r):
+            m.over(x + i, y + j, n, "facility", floor, True)
 
 
 def fence(m, x0, x1, y, gap=()):
@@ -208,13 +209,12 @@ def intact(a=art_depth, people=True):
     # control block: the airport tower's own base, without the tower
     control(m)
     m.solid[13][35] = False
-    # pipes: in from the sea to the first basin, basin to basin, the filters, the silos, the boilers
+    # pipes: in from the sea to the first basin, basin to basin, the filters, the boilers
     pipeline(m, a, [(37, H - 1), (37, 28), (34, 28)])
     pipeline(m, a, [(39, H - 1), (39, 19), (34, 19)])
     basin(m, 27, 17, 8, 5, "sea"), basin(m, 27, 25, 8, 6, "sea")
     basin(m, 6, 17, 10, 5, "fresh"), basin(m, 6, 25, 10, 6, "fresh")
-    for x, y in ((29, 12), (29, 9)):
-        silo(m, x, y)
+    vessel(m, 29, 11)
     pipeline(m, a, [(15, 11), (17, 11)])
     pipeline(m, a, [(16, 19), (17, 19), (17, 14), (16, 14), (16, 12)], foot=9)
     for x in range(18, 28):
@@ -294,7 +294,7 @@ def ruin(a=art_depth, people=True):
 
 
 # the palettes each layout needs on top of General's six. A secondary has room for seven
-PALETTES = {"intact": ["concrete and shed (airport 6)", "truck and crates (airport 7)", "steel, fence, control block (airport 12)", "rails (Facility 6)", "filter tanks (hidden base 10)",
+PALETTES = {"intact": ["concrete and shed (airport 6)", "truck and crates (airport 7)", "steel, fence, control block (airport 12)", "rails and pressure vessel (Facility 6)",
                        "brick (new: the shed's slots)", "filtered water (new: General 4's slots)"],
             "ruin": ["concrete and shed (airport 6)", "steel, fence (airport 12)", "rails (Facility 6)", "soot (new: the concrete's slots)",
                      "burnt trees (new: General 2's slots)", "burnt rim (new: General 3's slots)", "burnt edge on the yard (new: General 3's slots)"]}

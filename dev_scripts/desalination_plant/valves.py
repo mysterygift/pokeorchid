@@ -77,7 +77,7 @@ def room(bits, a=art_depth, people=True, arrows=False, player=(28, 17), facing="
     for y in range(3, H - 3):
         m.block(1, y, SH)
     wet, sides, end = flow(bits)
-    for y in range(2, 19):                                         # the filter bay: shut off by the rail, the tanks from the hidden base
+    for y in range(2, 19):                                         # the filter bay: shut off by the rail, the filters behind it
         m.block(32, y, 0x2A4, True)
     for x in range(32, W - 1):
         m.solid[H - 3][x] = True
@@ -125,19 +125,15 @@ def room(bits, a=art_depth, people=True, arrows=False, player=(28, 17), facing="
         m.art(a.glass(wet.get(TERM.index(BOILER))), x * 16, 14, ("glass", wet.get(TERM.index(BOILER))))
     m.rows(16, 1, "224 223 224", True)
     m.rows(29, H - 3, "206 207", False)
-    # filter tanks, out of the hidden base
-    floor = [kit.meta("changu_base", 0x200)]
+    # the filters: four of the hideout's domed vessels in a line
     for x in range(33, 36):
         for y in range(2, 19):
             m.block(x, y, SH if y == 2 else F, True)
-    for y in (8, 11):
+    for y in (7, 11, 15):
         m.art(a.pipe_v(), 33 * 16, y * 16, ("pipe_v",))
-    for y in (6, 9, 12):
-        for i in range(2):
-            for j, n in enumerate((0x228, 0x238)):
-                m.over(33 + i, y + j, n + i, "changu_base", floor)
+    for y in (4, 8, 12, 16):
+        m.rows(33, y, "282 283\n288 289\n290 291", True)
     m.rows(33, 1, "230 231 232", True), m.rows(33, 2, "238 239 23A", True)
-    m.rows(33, 16, "282 283\n288 289\n290 291", True)              # the hideout's machine, standing free
     for r in range(R):
         e = hid(r, C)
         m.art(a.channel_h(wet.get(e)), 32 * 16, CY[r] * 16, ("ch_h", wet.get(e)), solid=["#"])

@@ -1,7 +1,7 @@
 # The Desalination Plant
 
 A plan (started 17 December 2026). Nothing here is in the game yet. It covers the second half of Team Torrent's double attack after the fifth Badge: the road east of Inka City, the plant, the water puzzle, the battle beside Haru against Matt and Courtney, and the explosion.
-The first half (Senoko City, the Power Plant and Shelly) has a plan of its own. This half starts when that one sets `FLAG_POWER_PLANT_SAVED`.
+The first half (Senoko City, the Power Plant and Shelly) has a plan of its own. This half starts when that one sets `FLAG_POWER_PLANT_SAVED` and every town but Inka City has its lights back. **Everything inside Inka City belongs to this half.**
 
 Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. They are painted from the real tilesets by the scripts beside them and change nothing in the game.
 
@@ -15,6 +15,9 @@ Mockups: `dev_scripts/desalination_plant/mockups/`, numbered in story order. The
 - Afterwards the plant is **rubble and scorch marks**.
 - **Existing tiles wherever possible.** Anything new gets a first pass, then a perspective, colour and shading pass.
 - **The crater is very big, and made of existing tiles** (17 December).
+- **Inka City stays dark.** "All towns come back except for Inka City where the boiler is. Power comes back after the event there is complete." (17 December)
+- **Frea is busy.** "Inka's gym leader will be occupied in cold storage with her pokémon keeping all of the food cold to prevent any food shortages across the region." So her Gym can't be challenged until this event is over. (17 December)
+- **No holding tanks** from `gTileset_ChanguBase` (17 December). They were in the first mockups of the yard, filter hall and valve hall, and have been taken out.
 
 Everything else below is a suggestion.
 
@@ -28,53 +31,107 @@ Everything else below is a suggestion.
 | Badge 5 | The Senoko half: the explosion, the Power Plant, Shelly beaten. She says the plant was only half of it |
 | The call | Mo's phone rings: the Desalination Plant by Inka City has stopped answering. Mo sends the player on |
 | Senoko to Inka | **By train.** The script opens Inka City's station (`settrainstation`), so it works even if the player has never been there. Going overland is possible too, but it's most of the way round Tosa: the only way in on foot is Route 314 and the seawall, from the west |
-| Inka City | The workmen have gone and their barriers are knocked aside. They were Torrent's, and the road was shut so that nobody would see the plant being taken |
+| Inka City, in the dark | The only town without power. The Gym is shut. Frea is in the cold store, and points the player east (next section) |
+| The east road | The workmen have gone and their barriers are knocked aside. They were Torrent's, and the road was shut so that nobody would see the plant being taken |
 
 Marlin Co. is already in the game as a front for Torrent: trucks with their lights off, and a man in a blue bandana who tells people to scram. This makes use of it.
+
+### Inka City in the dark
+
+**When:** from the bang in Senoko (`VAR_POWER_PLANT_STORY` at 2 or more) until `FLAG_DESALINATION_PLANT_DESTROYED`. Before the bang, Inka City and its Gym are as they are today. `FLAG_POWER_PLANT_SAVED` changes nothing here: the rest of Tosa lights up, and Inka doesn't.
+
+**Why only Inka:** its line runs through the Desalination Plant, and Torrent is using all of it to heat the boilers. Mo can send as much as he likes and none of it gets past. That also explains the dead Inka breaker in the Power Plant's basement.
+
+**What it looks like** (`18`): the same map. At night no window lights up, and by day the glass is dull. Indoors, the houses, Mart and Pokémon Centre are dim. The station is lit, because the railway has a supply of its own, so the trains still run.
+
+**The Gym is shut.** The Gym Guide stands outside, on the square in front of the door, so nobody can get in:
+
+> Gym Guide: Frea's not in! She's at the cold store, with every Ice type she has.
+> Gym Guide: It's the big blue roof, past the Pokémon Centre. Wrap up warm!
+
+**Frea's scene** (`19`, `20`). The Cold Distribution Centre's door, which has never opened, does now. Frea and her six Pokémon have a bay each, and two workers carry boxes.
+
+> Frea: Door, please. You're letting the warm in.
+> Frea: Tosa got its lights back. We didn't. No power, no fridges. So we are the fridges.
+> Frea: Every crate of imported food comes through here. If this lot spoils, the whole region goes short by the weekend. The Gym can wait.
+> Frea: That road east had no permit. I checked. Go and see why.
+
+- Before Shelly is beaten, "Tosa got its lights back. We didn't." becomes "The lights went, all over Tosa.", and the last line is left out.
+- If the player already has her Badge, "The Gym can wait" becomes "You've got my Badge, so you know how I like things done. Carry on."
+- Her Pokémon can all be talked to. Avalugg: "Avalugg is lying very still, on purpose."
+- The scene isn't compulsory. Once the Power Plant is saved, the road east is open whether or not the player has seen Frea.
+
+**What people say**
+
+| Who | In the dark | Afterwards |
+|---|---|---|
+| Port worker by the cold store | In and out, quick as you can. Every time that door opens, Frea looks at her watch. | Not one crate lost! Frea had us count them twice. |
+| Second port worker (moves here from Marlin Co.) | Forty pallets of fish, and a Weavile telling me where to put them. | Marlin Co.'s bringing the water now. Funny how quickly they had the ships ready. |
+| Man in the square | I've never seen Frea run before. She didn't drop the clipboard, though. | The taps are on for two hours a day. I've filled every pan I own. |
+| Woman by the Centre | The warehouses have gone quiet. I never thought I'd miss the forklifts! | Forklifts at three in the morning again. Lovely. |
+| Schoolkid | It's SO dark at night. You can see every star! | I saw the flash from my window. The whole sky went white. |
+| House, Snorunt's owner | My Snorunt's been at the cold store since the lights went. It's never had so much overtime. | My Snorunt got a whole tray of ice cubes. And a certificate. |
+| House, old farming family | No lorries all day. It sounds like it did when this was all fields. | The well still works. We've had half the street round with buckets. |
+| House, Marlin Co. job | Marlin Co. has a generator running in there. Who keeps one of those ready? | They've asked me again about that job. The answer's still no. |
+| House, Spheal fan | Frea came for all her Ice types, even Spheal. It looked very proud. | Spheal's back! It slept for a whole day. |
+| Nurse | The healing machine runs on its own battery, so your Pokémon are in good hands. (heals as normal) | (as normal) |
+| Mart clerk | The fridges are empty. Frea's people took the lot. Everything else is on the shelf. (sells as normal) | (as normal) |
+| Station receptionist | The railway has its own supply. Ours is the only light in town! (trains run) | (as normal) |
+
+### The lights come back
+
+Power returns with `FLAG_DESALINATION_PLANT_DESTROYED`. The player sees it happen once, the first time they walk into Inka City afterwards: the windows flicker twice and stay on, and the phone rings.
+
+> Mo: Something was eating Inka's power. It's stopped. Look up!
+> Mo: I heard about the plant. ...You got everybody out. Hold on to that.
+
+Then the Gym Guide is back inside, Frea is at the top of her fourth hall, and the cold store's door says "Staff only" again. Her line in the Gym before the battle stays as it is.
 
 ### At the plant
 
 Haru is at the gate. He was passing and saw the staff being marched into the control block.
 
-> HARU: {PLAYER}! Torrent have shut everyone in. One of them says the boiler's been running dry since this morning.
-> HARU: If it goes up, it won't stop at the fence. Inka City is over that hill.
-> HARU: I'll get the people out. You find out where the water's going. I'll be right behind you.
+> Haru: {PLAYER}! Torrent have shut everyone in. One of them says the boiler's been running dry since this morning.
+> Haru: If it goes up, it won't stop at the fence. Inka City is over that hill.
+> Haru: I'll get the people out. You find out where the water's going. I'll be right behind you.
 
 1. **The yard.** Three grunts. The boiler house's front door is too hot to touch.
 2. **The filter hall.** Three grunts. Frightened staff explain the plant: the sea comes in, goes through the filters, and the clean water goes on to the boiler. Salt water would wreck the boiler, so a trap shuts if any reaches it.
 3. **The valve hall.** Three grunts, and the puzzle. Torrent has turned every valve so the sea runs straight back out of the outfall.
 4. **A clue nobody has to read.** The board in the valve hall says: "BOILER 1: NO WATER. BOILER 2: OUT OF SERVICE." A scientist beside it says: "Number 2? Shut since spring. Funny, the wall's warm."
-5. **The boiler hall.** Haru catches up, says that everybody is out, and heals the player's party. Boiler 1 is cooling.
+5. **The boiler hall.** Haru catches up, says that everybody is out, and heals the player's party. Boiler 1 is cooling. Then one more clue:
+
+> Haru: Number 1's stone cold. So why are Inka's lights still off?
 
 ### The battle and the end
 
-> MATT: So you're the one Shelly lost to.
-> MATT: Thank you for draining the outfall. I was wondering how we'd get out dry.
-> COURTNEY: They have done everything we needed. How thorough.
+> Matt: So you're the one Shelly lost to.
+> Matt: Thank you for draining the outfall. I was wondering how we'd get out dry.
+> Courtney: They have done everything we needed. How thorough.
 
 The player and Haru fight Matt and Courtney. After it:
 
-> MATT: Hm. Good. Archie will want to hear about you. I'll tell him some of it.
+> Matt: Hm. Good. Archie will want to hear about you. I'll tell him some of it.
 
 Matt walks out through the outfall.
 
-> COURTNEY: You cooled Number 1. Very good.
-> COURTNEY: Did nobody read you the board?
+> Courtney: You cooled Number 1. Very good.
+> Courtney: Did nobody read you the board?
 
 The camera goes to the board, then to Boiler 2, glowing. The floor starts to shake.
 
-> COURTNEY: Number 2 has been lit since noon. The valve is welded. The gauge is in my pocket.
-> COURTNEY: We're too late. All of us.
+> Courtney: Number 2 has been lit since noon. The valve is welded. The gauge is in my pocket.
+> Courtney: We're too late. All of us.
 
 She goes after Matt. The shaking grows, and the screen starts going white.
 
-> HARU: {PLAYER}, hold on to me! Xatu, Teleport!
+> Haru: {PLAYER}, hold on to me! Xatu, Teleport!
 
 White. One long rumble. Then the yard fades back in, with the plant gone.
 
-> HARU: Everyone got out. We counted twice. But the plant...
-> SCIENTIST: With both boilers it would have taken the coast. The hill, Inka City, all of it. You stopped one.
-> HARU: They let us win that. I'm not letting them do it again.
+> Haru: Everyone got out. We counted twice. But the plant...
+> Scientist: With both boilers it would have taken the coast. The hill, Inka City, all of it. You stopped one.
+> Haru: They let us win that. I'm not letting them do it again.
 
 `FLAG_DESALINATION_PLANT_DESTROYED` is set here.
 
@@ -84,7 +141,8 @@ The player solves the puzzle, and it works. Three things keep it honest:
 
 - **It changes the result.** One boiler went up instead of two. That is why there is a crater inside the fence, and not where Inka City was. People say so afterwards.
 - **It bought the time.** Everybody got out while Boiler 1 was cooling.
-- **The twist is in plain sight.** The board, the warm wall, and the dry channel to Boiler 2 can all be seen before the battle.
+- **The twist is in plain sight.** The board, the warm wall, the dry channel to Boiler 2, and Inka City's lights still being off can all be noticed before the battle.
+- **Something good comes of it.** Inka's lights come back on, and no food is lost.
 
 ### How it fits what's already there
 
@@ -98,13 +156,14 @@ The player solves the puzzle, and it works. Three things keep it honest:
 
 ### Afterwards in Inka City
 
-A few lines change: the taps are on for two hours a day, water comes in on Marlin Co.'s ships and costs more each week, and the plant's staff are staying at the Pokémon Centre. The same scientist from the yard thanks the player and hands over a Mystic Water.
+The lines are in the table above: the lights are on, but the taps only run for two hours a day, and water comes in on Marlin Co.'s ships. The plant's staff are staying at the Pokémon Centre. The scientist from the yard thanks the player there and hands over a Mystic Water.
 
 ## The maps
 
 | Map | Size | Tileset | Mockup |
 |---|---|---|---|
-| `InkaCity` (changed) | 46 x 38, as now | Tosa Port, as now | `01` |
+| `InkaCity` (changed) | 46 x 38, as now | Tosa Port, as now | `01`, `18` |
+| `InkaCity_ColdStore` | 22 x 17 | Cold storage, as it is | `19` |
 | `InkaCoastRoad` | 72 x 40 | New: plant set | `02`, `03` |
 | `DesalinationPlant` | 46 x 42 | New: plant set | `04` |
 | `DesalinationPlant`, ruined layout | 46 x 42 | New: ruin set | `05` |
@@ -113,7 +172,8 @@ A few lines change: the taps are on for two hours a day, water comes in on Marli
 | `DesalinationPlant_BoilerHall` | 24 x 18 | New: plant interior set | `14` |
 
 - **The biggest is 4,698 squares** counting the border, against a limit of 10,240.
-- **Inka City:** 30 squares change. The top street runs on to the east edge, and one tree moves down two squares. No door or person moves.
+- **Inka City:** 30 squares change. The top street runs on to the east edge, and one tree moves down two squares. The cold store's door, at 10,13, becomes a real one. In the dark, one port worker moves and the Gym Guide comes outside.
+- **The dark needs no second map and no new tiles.** The game marks the window colours that glow at night. A small function leaves them unlit and dulls them while Inka is dark.
 - **The coast road** joins Inka City with no offset. The plant joins on top of it, 24 squares in.
 - **The ruin is a second layout of the same map**, switched by `setmaplayoutindex`, as Juran Casino and Pinestamp's festival do. The old doors are under the crater, where nobody can walk.
 - **Region map:** the road at 16,14 and the plant at 17,13. No Orchid place uses either square.
@@ -187,9 +247,10 @@ I'd take **B**. It reads as an Admin, and the M is gone.
 
 | Set | Reused | New | Palettes (room for 7) |
 |---|---|---|---|
-| Plant and coast road | 141 | 57 | 7 |
+| Plant and coast road | 146 | 57 | 6 |
 | Ruin | 41 | 113 | 7 |
-| Plant interior (three rooms) | 149 | about 142 | 7 |
+| Plant interior (three rooms) | 132 | about 142 | 7 at most |
+| Cold store (the tileset as it is) | 114 | 0 | 6 |
 
 There is room for 512 in each. The counts are from the drawings, with mirrored tiles merged. Packing may move them a little. General's own tiles aren't counted, because every outdoor map has them.
 
@@ -199,8 +260,11 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 |---|---|
 | Yard, sheds, control block, fence, truck, crates, barriers | Changu Airport |
 | Basin rails, interior walls and floor, boilers, consoles, machines | Facility (the old Aqua Hideout) |
-| Filter tanks | The base under Changu Cargo |
+| Filters, and the vessel in the yard | Facility: the old hideout's domed pressure vessel |
+| Cold store | Cold storage |
 | Crater, beach, sea, trees, scorched ground | General |
+
+**Not to be used:** the holding tanks from the base under Changu Cargo (the owner, 17 December).
 
 **Looked at and not used:** Wind Power Plant (kept for the Power Plant half), New Mauville's generator (orange, and it reads as electricity), Abandoned Ship, the Senoko and Inka Gyms, and Fallarbor's craters (two squares wide).
 
@@ -212,8 +276,9 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 
 | | |
 |---|---|
-| Flags | About 16: the plant destroyed, Haru met, Boiler 1 fed, six for the valves, three to hide people, four items. `FLAG_UNUSED_0x2A1` onwards are free |
-| Variables | None. Every one in `vars.h` is taken, which is why the valves use flags |
+| Flags | About 14: the plant destroyed, Haru met, Frea met, Boiler 1 fed, the lights seen coming back, five to hide people, four items. `FLAG_UNUSED_0x2A1` onwards are free |
+| Variables | One, for the six valves. 32 marked `// Unused Var` in `vars.h` aren't used anywhere, such as `VAR_ROUTE102_STATE` |
+| Code | The valve board, and a small function that darkens Inka City and its rooms |
 | Trainer slots | 21. I'd take the first 21 marked `// FREE`, `TRAINER_HUGH` to `TRAINER_DENISE`. None is reserved, and the Power Plant half may want the same ones |
 | Partner | One new entry for Haru |
 | Map group | One new |
@@ -223,13 +288,14 @@ There is room for 512 in each. The counts are from the drawings, with mirrored t
 
 1. **Tilesets.** Pack the three sets, and render them back to check them against the mockups.
 2. **The way there.** Inka City's street, the road works, the coast road and its Trainers, the region map.
-3. **The plant before.** Yard, filter hall, grunts and staff.
-4. **The valve hall.** The puzzle in C, checked against the solver.
-5. **The battle.** Courtney, Haru's new team, Matt, losing and coming back.
-6. **The end.** The shake, the white, Teleport, the ruined layout, and what people say afterwards.
-7. **Joining the halves.** Mo's call, the train, and a play-through from Badge 5.
+3. **Inka City in the dark.** The windows, the shut Gym, the cold store and Frea, what people say, and the lights coming back.
+4. **The plant before.** Yard, filter hall, grunts and staff.
+5. **The valve hall.** The puzzle in C, checked against the solver.
+6. **The battle.** Courtney, Haru's new team, Matt, losing and coming back.
+7. **The end.** The shake, the white, Teleport, the ruined layout, and what people say afterwards.
+8. **Joining the halves.** Mo's call, the train, and a play-through from Badge 5.
 
-Phases 2 to 6 can be tested with a debug switch, before the Power Plant half is ready.
+Phases 2 to 7 can be tested with a debug switch, before the Power Plant half is ready.
 
 ## Assumed
 
@@ -237,6 +303,8 @@ Phases 2 to 6 can be tested with a debug switch, before the Power Plant half is 
 - Nobody dies. Every worker gets out.
 - The ruin stays a ruin, and the player can come back to it.
 - Haru has an Xatu only here.
+- Inka City goes dark at the bang, with everywhere else, and the Gym shuts then. Anybody who puts the story off can't get Frea's Badge until it's done.
+- Torrent's boilers are what is using Inka's power, so it comes back even though the plant is gone.
 - There is no real timer. "Hurry" is only in what people say.
 
 ## Questions for the owner
