@@ -2,9 +2,94 @@ mapscripts Route407_MapScripts {}
 
 
 script Route407_EventScript_Sign {
-    msgbox(format("Route 407"), MSGBOX_SIGN)
+    msgbox(format("Route 407\nWest: Ube City\pSouth: Route 401"), MSGBOX_SIGN)
 }
 
 script Route407_EventScript_Npc1 {
     msgbox(format("Ube City's to the west, Outsider, and Furong Village is south. This road joins the two."), MSGBOX_NPC)
+}
+
+script Route407_EventScript_Jory {
+    trainerbattle_single(TRAINER_JORY, Route407_Text_JoryIntro, Route407_Text_JoryDefeat)
+    msgbox(Route407_Text_JoryPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route407_Text_JoryIntro {
+    format("Three nights I've camped here, Outsider. You're the first to come up the road.")
+}
+
+text Route407_Text_JoryDefeat {
+    format("You came a long way to do that.")
+}
+
+text Route407_Text_JoryPost {
+    format("That stair over the rise looks like the quick way. Thorns have grown right across the foot of it. You'd have to cut them.")
+}
+
+script Route407_EventScript_Elke {
+    trainerbattle_single(TRAINER_ELKE, Route407_Text_ElkeIntro, Route407_Text_ElkeDefeat)
+    msgbox(Route407_Text_ElkePost, MSGBOX_AUTOCLOSE)
+}
+
+text Route407_Text_ElkeIntro {
+    format("Sit down, Outsider. No? A battle, then.")
+}
+
+text Route407_Text_ElkeDefeat {
+    format("You should have sat down.")
+}
+
+text Route407_Text_ElkePost {
+    format("The river comes down from a tarn up on the shelf. It's the only water I know of between here and Ube.")
+}
+
+script Route407_EventScript_Osric {
+    trainerbattle_single(TRAINER_OSRIC, Route407_Text_OsricIntro, Route407_Text_OsricDefeat)
+    msgbox(Route407_Text_OsricPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route407_Text_OsricIntro {
+    format("Mind the edge, Outsider. My Golem didn't, and it's still telling people about it.")
+}
+
+text Route407_Text_OsricDefeat {
+    format("Over the edge again.")
+}
+
+text Route407_Text_OsricPost {
+    format("This rock's older than any road on it. The road goes where the rock lets it.")
+}
+
+script Route407_EventScript_Casimir {
+    trainerbattle_single(TRAINER_CASIMIR, Route407_Text_CasimirIntro, Route407_Text_CasimirDefeat)
+    msgbox(Route407_Text_CasimirPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route407_Text_CasimirIntro {
+    format("I trained by this tarn all through the dry months. Show me what Tosa teaches, Outsider.")
+}
+
+text Route407_Text_CasimirDefeat {
+    format("So that's what Tosa teaches.")
+}
+
+text Route407_Text_CasimirPost {
+    format("The dog by my side is the old kind, with stone in its coat. There are still a few wild ones in the grass here.")
+}
+
+script Route407_EventScript_Radek {
+    trainerbattle_single(TRAINER_RADEK, Route407_Text_RadekIntro, Route407_Text_RadekDefeat)
+    msgbox(Route407_Text_RadekPost, MSGBOX_AUTOCLOSE)
+}
+
+text Route407_Text_RadekIntro {
+    format("I climb this road every morning, down and up again. Are you fit enough to stop me, Outsider?")
+}
+
+text Route407_Text_RadekDefeat {
+    format("Hah! I'll climb it twice tomorrow.")
+}
+
+text Route407_Text_RadekPost {
+    format("Legs first, then lungs, then fists. Mt. Drake will ask you for all three.")
 }

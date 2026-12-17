@@ -841,6 +841,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };
+
 STATIC_ASSERT(ARRAY_COUNT(sDebugMenu_Actions_Scripts) - 1 <= DEBUG_MAX_MENU_ITEMS, DebugScriptsFitTheMenu);
 
 static const struct DebugMenuOption sDebugMenu_Actions_Trainers[] =

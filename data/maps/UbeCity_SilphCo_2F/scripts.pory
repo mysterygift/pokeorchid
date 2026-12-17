@@ -1,0 +1,51 @@
+mapscripts UbeCity_SilphCo_2F_MapScripts {}
+
+// The manager knows how the Pokémon came in: by boat, not by plane.
+script UbeCity_SilphCo_2F_EventScript_Manager {
+    lock
+    msgbox(format("Four years I've run this office, Outsider, and I know every crate that lands in Tiksi. I have to. Most of them should be ours.\pSo believe me when I say the Pokémon never came through an airport. They came by boat, at night, and up the beach on Route 401.\pSomebody here buys them. It's always cash, and never a name. The carts go north, to Mt. Drake."))
+    if (!flag(FLAG_RECEIVED_SILPH_CO_UP_GRADE)) {
+        msgbox(format("You're the first person to ask. Take this. It's better in your bag than on my shelf."))
+        giveitem(ITEM_UP_GRADE)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Your bag's full. I'll keep it for you, Outsider. Nobody else wants it."))
+            release
+            end
+        }
+        setflag(FLAG_RECEIVED_SILPH_CO_UP_GRADE)
+    }
+    release
+}
+
+script UbeCity_SilphCo_2F_EventScript_Ledger {
+    msgbox(format("The delivery log is open on the screen.\p“Two crates, marked LIVE. Not ours. Landed at night, Route 401. Paid for already. Taken to the foot of Mt. Drake.”\pThere are nine more just like it."), MSGBOX_SIGN)
+}
+
+script UbeCity_SilphCo_2F_EventScript_Employee {
+    msgbox(format("Head office in Saffron City rings every Monday, Outsider. We let it ring."), MSGBOX_NPC)
+}
+
+script UbeCity_SilphCo_2F_EventScript_Customer {
+    msgbox(format("I only came in for the shade. Don't tell them."), MSGBOX_NPC)
+}
+
+script UbeCity_SilphCo_2F_EventScript_Shelf {
+    msgbox(format("“How to Sell Anything to Anyone”, volumes one to nine. Volume two is worn out."), MSGBOX_SIGN)
+}
+
+script UbeCity_SilphCo_2F_EventScript_Ingrid {
+    trainerbattle_single(TRAINER_INGRID, UbeCity_SilphCo_2F_Text_IngridIntro, UbeCity_SilphCo_2F_Text_IngridDefeat)
+    msgbox(UbeCity_SilphCo_2F_Text_IngridPost, MSGBOX_AUTOCLOSE)
+}
+
+text UbeCity_SilphCo_2F_Text_IngridIntro {
+    format("Visitors sign in downstairs, Outsider. Nobody told you? Then this counts as an inspection.")
+}
+
+text UbeCity_SilphCo_2F_Text_IngridDefeat {
+    format("The inspection is over. You passed.")
+}
+
+text UbeCity_SilphCo_2F_Text_IngridPost {
+    format("We test everything we sell. Out here that means dropping it off a cliff.")
+}

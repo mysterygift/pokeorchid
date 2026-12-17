@@ -1114,6 +1114,18 @@ const struct Tileset gTileset_HolonLab =
     .callback = NULL,
 };
 
+// Ube City's Silph Co. office: gTileset_Lab's tiles and palettes again, with its furniture standing on the office's floor. dev_scripts/tiksi/ube.py
+const struct Tileset gTileset_SilphCoTiksi =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Lab,
+    .palettes = gTilesetPalettes_Lab,
+    .metatiles = gMetatiles_SilphCoTiksi,
+    .metatileAttributes = gMetatileAttributes_SilphCoTiksi,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Underwater =
 {
     .isCompressed = TRUE,

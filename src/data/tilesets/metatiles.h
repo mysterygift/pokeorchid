@@ -237,6 +237,9 @@ const u16 gMetatileAttributes_Lab[] = INCBIN_U16("data/tilesets/secondary/lab/me
 const u16 gMetatiles_HolonLab[] = INCBIN_U16("data/tilesets/secondary/holon_lab/metatiles.bin");
 const u16 gMetatileAttributes_HolonLab[] = INCBIN_U16("data/tilesets/secondary/holon_lab/metatile_attributes.bin");
 
+const u16 gMetatiles_SilphCoTiksi[] = INCBIN_U16("data/tilesets/secondary/silph_co_tiksi/metatiles.bin");
+const u16 gMetatileAttributes_SilphCoTiksi[] = INCBIN_U16("data/tilesets/secondary/silph_co_tiksi/metatile_attributes.bin");
+
 const u16 gMetatiles_Underwater[] = INCBIN_U16("data/tilesets/secondary/underwater/metatiles.bin");
 const u16 gMetatileAttributes_Underwater[] = INCBIN_U16("data/tilesets/secondary/underwater/metatile_attributes.bin");
 

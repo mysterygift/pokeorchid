@@ -85,69 +85,81 @@ FurongVillage_EventScript_Stern_2:
 	end
 
 
-# 59 "data/maps/FurongVillage/scripts.pory"
-
-# 60 "data/maps/FurongVillage/scripts.pory"
-@ Called like Common_EventScript_PkmnCenterNurse (VAR_0x800B holds the nurse); only the greeting is Tiksi's own.
-# 61 "data/maps/FurongVillage/scripts.pory"
-Tiksi_EventScript_PkmnCenterNurse::
-# 62 "data/maps/FurongVillage/scripts.pory"
-	lock
-# 63 "data/maps/FurongVillage/scripts.pory"
-	faceplayer
-# 64 "data/maps/FurongVillage/scripts.pory"
-	setvar VAR_0x8004, 0
-# 65 "data/maps/FurongVillage/scripts.pory"
-	msgbox Tiksi_Text_NurseWelcome, MSGBOX_YESNO
-# 66 "data/maps/FurongVillage/scripts.pory"
-	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_HealPkmn
-# 67 "data/maps/FurongVillage/scripts.pory"
-	message Tiksi_Text_NurseGoodbye
-# 68 "data/maps/FurongVillage/scripts.pory"
+FurongVillage_EventScript_Nets::
+# 57 "data/maps/FurongVillage/scripts.pory"
+	msgbox FurongVillage_EventScript_Nets_Text_0, MSGBOX_NPC
 	return
+
+
+FurongVillage_EventScript_Lookout::
+# 61 "data/maps/FurongVillage/scripts.pory"
+	msgbox FurongVillage_EventScript_Lookout_Text_0, MSGBOX_NPC
+	return
+
+
+# 67 "data/maps/FurongVillage/scripts.pory"
+
+# 68 "data/maps/FurongVillage/scripts.pory"
+@ Called like Common_EventScript_PkmnCenterNurse (VAR_0x800B holds the nurse); only the greeting is Tiksi's own.
 # 69 "data/maps/FurongVillage/scripts.pory"
-
+Tiksi_EventScript_PkmnCenterNurse::
 # 70 "data/maps/FurongVillage/scripts.pory"
-Tiksi_EventScript_MartClerk::
+	lock
 # 71 "data/maps/FurongVillage/scripts.pory"
-	lock
+	faceplayer
 # 72 "data/maps/FurongVillage/scripts.pory"
-	faceplayer
+	setvar VAR_0x8004, 0
 # 73 "data/maps/FurongVillage/scripts.pory"
-	message Tiksi_Text_ClerkWelcome
+	msgbox Tiksi_Text_NurseWelcome, MSGBOX_YESNO
 # 74 "data/maps/FurongVillage/scripts.pory"
-	waitmessage
+	goto_if_eq VAR_RESULT, YES, EventScript_PkmnCenterNurse_HealPkmn
 # 75 "data/maps/FurongVillage/scripts.pory"
-	pokemart Pokemart_DefaultItemList
+	message Tiksi_Text_NurseGoodbye
 # 76 "data/maps/FurongVillage/scripts.pory"
-	msgbox Tiksi_Text_ClerkGoodbye, MSGBOX_DEFAULT
+	return
 # 77 "data/maps/FurongVillage/scripts.pory"
-	release
-# 78 "data/maps/FurongVillage/scripts.pory"
-	end
-# 79 "data/maps/FurongVillage/scripts.pory"
 
-# 80 "data/maps/FurongVillage/scripts.pory"
-Tiksi_EventScript_Cafe::
-# 81 "data/maps/FurongVillage/scripts.pory"
+# 78 "data/maps/FurongVillage/scripts.pory"
+Tiksi_EventScript_MartClerk::
+# 79 "data/maps/FurongVillage/scripts.pory"
 	lock
-# 82 "data/maps/FurongVillage/scripts.pory"
+# 80 "data/maps/FurongVillage/scripts.pory"
 	faceplayer
-# 83 "data/maps/FurongVillage/scripts.pory"
-	message Tiksi_Text_CafeWelcome
-# 84 "data/maps/FurongVillage/scripts.pory"
+# 81 "data/maps/FurongVillage/scripts.pory"
+	message Tiksi_Text_ClerkWelcome
+# 82 "data/maps/FurongVillage/scripts.pory"
 	waitmessage
+# 83 "data/maps/FurongVillage/scripts.pory"
+	pokemart Pokemart_DefaultItemList
+# 84 "data/maps/FurongVillage/scripts.pory"
+	msgbox Tiksi_Text_ClerkGoodbye, MSGBOX_DEFAULT
 # 85 "data/maps/FurongVillage/scripts.pory"
-	pokemart Common_Pokemart_OrchidCafe
-# 86 "data/maps/FurongVillage/scripts.pory"
-	msgbox Tiksi_Text_CafeGoodbye, MSGBOX_DEFAULT
-# 87 "data/maps/FurongVillage/scripts.pory"
 	release
+# 86 "data/maps/FurongVillage/scripts.pory"
+	end
+# 87 "data/maps/FurongVillage/scripts.pory"
+
 # 88 "data/maps/FurongVillage/scripts.pory"
+Tiksi_EventScript_Cafe::
+# 89 "data/maps/FurongVillage/scripts.pory"
+	lock
+# 90 "data/maps/FurongVillage/scripts.pory"
+	faceplayer
+# 91 "data/maps/FurongVillage/scripts.pory"
+	message Tiksi_Text_CafeWelcome
+# 92 "data/maps/FurongVillage/scripts.pory"
+	waitmessage
+# 93 "data/maps/FurongVillage/scripts.pory"
+	pokemart Common_Pokemart_OrchidCafe
+# 94 "data/maps/FurongVillage/scripts.pory"
+	msgbox Tiksi_Text_CafeGoodbye, MSGBOX_DEFAULT
+# 95 "data/maps/FurongVillage/scripts.pory"
+	release
+# 96 "data/maps/FurongVillage/scripts.pory"
 	end
 
 Tiksi_EventScript_GatewayAttendant::
-# 92 "data/maps/FurongVillage/scripts.pory"
+# 100 "data/maps/FurongVillage/scripts.pory"
 	msgbox Tiksi_EventScript_GatewayAttendant_Text_0, MSGBOX_NPC
 	return
 
@@ -185,35 +197,47 @@ FurongVillage_EventScript_Stern_Text_2:
 # 46 "data/maps/FurongVillage/scripts.pory"
 	.string "Back to Tosa it is.$"
 
+FurongVillage_EventScript_Nets_Text_0:
+# 57 "data/maps/FurongVillage/scripts.pory"
+	.string "I mend the nets, the rocks tear them,\n"
+	.string "and I mend them again. That's Tiksi,\l"
+	.string "Outsider.$"
+
+FurongVillage_EventScript_Lookout_Text_0:
+# 61 "data/maps/FurongVillage/scripts.pory"
+	.string "I count the boats, Outsider. Nine went\n"
+	.string "out this morning. Last night I counted\l"
+	.string "ten come in.$"
+
 Tiksi_EventScript_GatewayAttendant_Text_0:
-# 92 "data/maps/FurongVillage/scripts.pory"
+# 100 "data/maps/FurongVillage/scripts.pory"
 	.string "The gate's open to everyone, Outsider.\n"
 	.string "Watch your footing out there.$"
 
 Tiksi_Text_NurseWelcome::
-# 95 "data/maps/FurongVillage/scripts.pory"
+# 103 "data/maps/FurongVillage/scripts.pory"
 	.string "Welcome to the Pokémon Center,\n"
 	.string "Outsider. It's a hard road to get here.\p"
 	.string "Shall we rest your Pokémon?$"
 
 Tiksi_Text_NurseGoodbye::
-# 96 "data/maps/FurongVillage/scripts.pory"
+# 104 "data/maps/FurongVillage/scripts.pory"
 	.string "Go safely, Outsider.$"
 
 Tiksi_Text_ClerkWelcome::
-# 97 "data/maps/FurongVillage/scripts.pory"
+# 105 "data/maps/FurongVillage/scripts.pory"
 	.string "Come in out of the sand, Outsider. What\n"
 	.string "do you need?$"
 
 Tiksi_Text_ClerkGoodbye::
-# 98 "data/maps/FurongVillage/scripts.pory"
+# 106 "data/maps/FurongVillage/scripts.pory"
 	.string "Safe roads, Outsider.$"
 
 Tiksi_Text_CafeWelcome::
-# 99 "data/maps/FurongVillage/scripts.pory"
+# 107 "data/maps/FurongVillage/scripts.pory"
 	.string "Kopi, bao, kaya toast! It'll get the dust\n"
 	.string "out of your throat, Outsider.$"
 
 Tiksi_Text_CafeGoodbye::
-# 100 "data/maps/FurongVillage/scripts.pory"
+# 108 "data/maps/FurongVillage/scripts.pory"
 	.string "Come back while it's hot!$"

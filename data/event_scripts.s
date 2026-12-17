@@ -356,6 +356,8 @@ gStdScripts_End::
 	.include "data/maps/UbeCity_Mart/scripts.inc" @ tiksi-people
 	.include "data/maps/UbeCity_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/UbeCity_House2/scripts.inc" @ tiksi-people
+	.include "data/maps/UbeCity_SilphCo_1F/scripts.inc"
+	.include "data/maps/UbeCity_SilphCo_2F/scripts.inc"
 	.include "data/maps/TanglynTown_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/TanglynTown_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/Route401/scripts.inc" @ tiksi-routes

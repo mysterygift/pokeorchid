@@ -8056,6 +8056,28 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_UBE_CITY_SILPH_CO_1F",
+      "name": "UbeCity_SilphCo_1F_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SilphCoTiksi",
+      "border_filepath": "data/layouts/UbeCity_SilphCo_1F/border.bin",
+      "blockdata_filepath": "data/layouts/UbeCity_SilphCo_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UBE_CITY_SILPH_CO_2F",
+      "name": "UbeCity_SilphCo_2F_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SilphCoTiksi",
+      "border_filepath": "data/layouts/UbeCity_SilphCo_2F/border.bin",
+      "blockdata_filepath": "data/layouts/UbeCity_SilphCo_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_PINESTAMP_RANCH_HATCHERY",
       "name": "PinestampRanch_Hatchery_Layout",
       "width": 48,

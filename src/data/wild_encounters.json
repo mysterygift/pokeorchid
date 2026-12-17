@@ -9835,7 +9835,7 @@
               {
                 "min_level": 57,
                 "max_level": 60,
-                "species": "SPECIES_TAUROS"
+                "species": "SPECIES_LUXRAY"
               },
               {
                 "min_level": 57,
@@ -9870,7 +9870,92 @@
               {
                 "min_level": 58,
                 "max_level": 61,
-                "species": "SPECIES_FARIGIRAF"
+                "species": "SPECIES_GROWLITHE_HISUI"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_GASTRODON"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_QUAGSIRE"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_FLOATZEL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_SWANNA"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 26,
+                "max_level": 31,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 26,
+                "max_level": 31,
+                "species": "SPECIES_BARBOACH"
+              },
+              {
+                "min_level": 47,
+                "max_level": 55,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 47,
+                "max_level": 55,
+                "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 47,
+                "max_level": 55,
+                "species": "SPECIES_GASTRODON"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_GASTRODON"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_DRAGONAIR"
               }
             ]
           }
@@ -9904,7 +9989,7 @@
               {
                 "min_level": 57,
                 "max_level": 60,
-                "species": "SPECIES_MIGHTYENA"
+                "species": "SPECIES_LUXRAY"
               },
               {
                 "min_level": 57,
@@ -9929,17 +10014,102 @@
               {
                 "min_level": 58,
                 "max_level": 61,
-                "species": "SPECIES_HEATMOR"
+                "species": "SPECIES_MIGHTYENA"
               },
               {
                 "min_level": 58,
                 "max_level": 61,
-                "species": "SPECIES_DURANT"
+                "species": "SPECIES_GROWLITHE_HISUI"
               },
               {
                 "min_level": 58,
                 "max_level": 61,
                 "species": "SPECIES_ZOROARK"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_GASTRODON"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_QUAGSIRE"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_FLOATZEL"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_MASQUERAIN"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 26,
+                "max_level": 31,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 26,
+                "max_level": 31,
+                "species": "SPECIES_BARBOACH"
+              },
+              {
+                "min_level": 47,
+                "max_level": 55,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 47,
+                "max_level": 55,
+                "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 47,
+                "max_level": 55,
+                "species": "SPECIES_GASTRODON"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_GASTRODON"
+              },
+              {
+                "min_level": 57,
+                "max_level": 63,
+                "species": "SPECIES_DRAGONAIR"
               }
             ]
           }

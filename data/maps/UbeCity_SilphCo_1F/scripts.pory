@@ -1,0 +1,57 @@
+mapscripts UbeCity_SilphCo_1F_MapScripts {}
+
+// Silph Co. sells what nobody else in Tiksi does.
+script UbeCity_SilphCo_1F_EventScript_Sales {
+    lock
+    message(format("Silph Co., Tiksi Sales Office! You're our first customer since… well, welcome, Outsider! Please look. Please buy something."))
+    waitmessage
+    pokemart(UbeCity_SilphCo_1F_Mart)
+    msgbox(format("Thank you! Tell everyone. Tell anyone."))
+    release
+}
+
+mart UbeCity_SilphCo_1F_Mart {
+    ITEM_QUICK_BALL
+    ITEM_DUSK_BALL
+    ITEM_TIMER_BALL
+    ITEM_REPEAT_BALL
+    ITEM_METAL_COAT
+    ITEM_PROTECTOR
+    ITEM_ELECTIRIZER
+    ITEM_MAGMARIZER
+    ITEM_DUBIOUS_DISC
+    ITEM_REAPER_CLOTH
+}
+
+script UbeCity_SilphCo_1F_EventScript_Samples {
+    msgbox(format("These are only samples, so please don't open them. We had thirty once, Outsider. The sand gets into the hinges."), MSGBOX_NPC)
+}
+
+script UbeCity_SilphCo_1F_EventScript_Worker {
+    msgbox(format("I carry the boxes in, and then I carry them out again. Business, they call it."), MSGBOX_NPC)
+}
+
+script UbeCity_SilphCo_1F_EventScript_Ball {
+    msgbox(format("A sample Poké Ball. It's glued to the table."), MSGBOX_SIGN)
+}
+
+script UbeCity_SilphCo_1F_EventScript_Shelf {
+    msgbox(format("Folders and folders of orders that were never placed."), MSGBOX_SIGN)
+}
+
+script UbeCity_SilphCo_1F_EventScript_Florian {
+    trainerbattle_single(TRAINER_FLORIAN, UbeCity_SilphCo_1F_Text_FlorianIntro, UbeCity_SilphCo_1F_Text_FlorianDefeat)
+    msgbox(UbeCity_SilphCo_1F_Text_FlorianPost, MSGBOX_AUTOCLOSE)
+}
+
+text UbeCity_SilphCo_1F_Text_FlorianIntro {
+    format("Are you buying, Outsider? No? Then you've time to amuse me.")
+}
+
+text UbeCity_SilphCo_1F_Text_FlorianDefeat {
+    format("Worth every coin.")
+}
+
+text UbeCity_SilphCo_1F_Text_FlorianPost {
+    format("I collect things that nobody else in Tiksi has. The manager upstairs sends me a list. Lately it's been a very odd list.")
+}
