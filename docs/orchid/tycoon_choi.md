@@ -70,6 +70,7 @@ Everybody on Choi's team either eats too much or looks like they'd like a carrot
 - `SOULDEW` typed on the keyboard screen at the old sailor, and the boat taken to Eon Island.
 - Saving aboard and loading again, and the region map aboard.
 - Again after merging Tiksi phases 7 and 8 and ranch phases 11 to 13: Telok, the end aboard and on the jetty, and all three of the old sailor's words (`SEAGALLOP`, `DELTA`, `SOULDEW`) in one save. No slot, variable or sprite of this story had to move.
+- Straight on into part two, in one unbroken run: see "Tested" in `tycoon_choi_part_two.md`.
 
 Still to come: the owner's play-test, how hard the battles are with a real team, and the music by ear.
 

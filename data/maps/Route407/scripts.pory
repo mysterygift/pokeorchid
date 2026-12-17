@@ -1,4 +1,12 @@
-mapscripts Route407_MapScripts {}
+mapscripts Route407_MapScripts {
+    // The old tunnel's mouth is a plain cliff until Team Torrent is finished.
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setmetatile(10, 41, 0x0A9, TRUE)
+            setmetatile(10, 42, 0x091, TRUE)
+        }
+    }
+}
 
 
 script Route407_EventScript_Sign {

@@ -107,6 +107,7 @@ enum FlagsVarsDebugMenu
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BADGES_ALL,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_GAME_CLEAR,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS,
+    DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER,
     DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE,
@@ -341,6 +342,7 @@ static void DebugAction_FlagsVars_SwitchRotomPhone(u8 taskId);
 static void DebugAction_FlagsVars_ToggleBadgeFlags(u8 taskId);
 static void DebugAction_FlagsVars_ToggleGameClear(u8 taskId);
 static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId);
+static void DebugAction_FlagsVars_ToggleBattlePark(u8 taskId);
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId);
 static void DebugAction_FlagsVars_EncounterOnOff(u8 taskId);
 static void DebugAction_FlagsVars_TrainerSeeOnOff(u8 taskId);
@@ -431,6 +433,7 @@ extern const u8 Debug_EventScript_TycoonAct[];
 extern const u8 Debug_EventScript_TycoonContract[];
 extern const u8 Debug_EventScript_TycoonGrip[];
 extern const u8 Debug_EventScript_JuranCasino[];
+extern const u8 Debug_EventScript_ChoiTiksiNextStep[];
 extern const u8 Debug_EventScript_RanchReset[];
 extern const u8 Debug_EventScript_RanchOpen[];
 extern const u8 Debug_EventScript_RanchFill[];
@@ -846,6 +849,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Casino: liar's dice"),      DebugAction_ExecuteScript, Debug_EventScript_CasinoLiarsDice },
     { COMPOUND_STRING("Casino: lucky wheel"),      DebugAction_ExecuteScript, Debug_EventScript_CasinoLuckyWheel },
     { COMPOUND_STRING("Juran casino: next step"),  DebugAction_ExecuteScript, Debug_EventScript_JuranCasino },
+    { COMPOUND_STRING("Choi in Tiksi: next"),    DebugAction_ExecuteScript, Debug_EventScript_ChoiTiksiNextStep },
     { COMPOUND_STRING("Ranch: new"),                  DebugAction_ExecuteScript, Debug_EventScript_RanchReset },
     { COMPOUND_STRING("Ranch: open, road and all"),   DebugAction_ExecuteScript, Debug_EventScript_RanchOpen },
     { COMPOUND_STRING("Ranch: fill the paddock"),     DebugAction_ExecuteScript, Debug_EventScript_RanchFill },
@@ -937,6 +941,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Flags[] =
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BADGES_ALL]    = { COMPOUND_STRING("Toggle {STR_VAR_1}All badges"),      DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleBadgeFlags },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_GAME_CLEAR]    = { COMPOUND_STRING("Toggle {STR_VAR_1}Game clear"),      DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleGameClear },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS] = { COMPOUND_STRING("Toggle {STR_VAR_1}Frontier Pass"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleFrontierPass },
+    [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Battle Park"),     DebugAction_ToggleFlag, DebugAction_FlagsVars_ToggleBattlePark },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Collision OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_CollisionOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_ENCOUNTER]     = { COMPOUND_STRING("Toggle {STR_VAR_1}Encounter OFF"),   DebugAction_ToggleFlag, DebugAction_FlagsVars_EncounterOnOff },
     [DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_TRAINER_SEE]   = { COMPOUND_STRING("Toggle {STR_VAR_1}Trainer See OFF"), DebugAction_ToggleFlag, DebugAction_FlagsVars_TrainerSeeOnOff },
@@ -1716,6 +1721,9 @@ static u32 Debug_CheckToggleFlags(u8 id)
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_FRONTIER_PASS:
         result = FlagGet(FLAG_SYS_FRONTIER_PASS);
+        break;
+    case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BATTLE_PARK:
+        result = FlagGet(FLAG_TEAM_TORRENT_FINISHED);
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_COLLISION:
         result = OW_FLAG_NO_COLLISION ? FlagGet(OW_FLAG_NO_COLLISION) : DEBUG_OPTION_CANT_BE_TOGGLED;
@@ -3219,6 +3227,16 @@ static void DebugAction_FlagsVars_ToggleFrontierPass(u8 taskId)
     else
         PlaySE(SE_PC_LOGIN);
     FlagToggle(FLAG_SYS_FRONTIER_PASS);
+}
+
+// Orchid: the Battle Park is shut until Matt is beaten in Tiksi. This is the same flag, so Team Torrent counts as finished everywhere.
+static void DebugAction_FlagsVars_ToggleBattlePark(u8 taskId)
+{
+    if (FlagGet(FLAG_TEAM_TORRENT_FINISHED))
+        PlaySE(SE_PC_OFF);
+    else
+        PlaySE(SE_PC_LOGIN);
+    FlagToggle(FLAG_TEAM_TORRENT_FINISHED);
 }
 
 static void DebugAction_FlagsVars_CollisionOnOff(u8 taskId)

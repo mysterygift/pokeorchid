@@ -1,0 +1,199 @@
+// The top of the Tiksi Temple, and the end of Team Torrent. Matt has something in a net in the pool. Beating Matt sets FLAG_TEAM_TORRENT_FINISHED
+// (the Juran casino, the League's scouts and the Battle Park's gatehouse read it) and FLAG_SYS_TIKSI_STORY_CLEAR (the Trainer Card's star).
+// What's in the pool is only drawn, as a shape under the net. There's no such species in the game.
+mapscripts TiksiTemple_Hall_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_TEMP_11) // Haru
+        setflag(FLAG_TEMP_12) // the two officers
+        if (flag(FLAG_SYS_TIKSI_STORY_CLEAR)) {
+            setvar(VAR_TEMP_1, 1) // no more scene on the steps
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_SYS_TIKSI_STORY_CLEAR)) {
+            call(TiksiTemple_Hall_EventScript_EmptyPool)
+        }
+    }
+}
+
+script TiksiTemple_Hall_EventScript_Trigger11 {
+    lockall
+    applymovement(LOCALID_PLAYER, moves(walk_right))
+    waitmovement(0)
+    goto(TiksiTemple_Hall_EventScript_MattScene)
+}
+
+script TiksiTemple_Hall_EventScript_Trigger12 {
+    lockall
+    goto(TiksiTemple_Hall_EventScript_MattScene)
+}
+
+script TiksiTemple_Hall_EventScript_Trigger13 {
+    lockall
+    applymovement(LOCALID_PLAYER, moves(walk_left))
+    waitmovement(0)
+    goto(TiksiTemple_Hall_EventScript_MattScene)
+}
+
+script TiksiTemple_Hall_EventScript_Trigger14 {
+    lockall
+    applymovement(LOCALID_PLAYER, moves(walk_left * 2))
+    waitmovement(0)
+    goto(TiksiTemple_Hall_EventScript_MattScene)
+}
+
+script TiksiTemple_Hall_EventScript_Matt {
+    lockall
+    goto(TiksiTemple_Hall_EventScript_MattScene)
+}
+
+// The player is on the top step, below Matt.
+script TiksiTemple_Hall_EventScript_MattScene {
+    setvar(VAR_TEMP_1, 1)
+    applymovement(LOCALID_PLAYER, moves(walk_up))
+    waitmovement(0)
+    msgbox(format("Matt: Look at it. It doesn't fight. It just waits."))
+    closemessage
+    delay(20)
+    applymovement(LOCALID_TEMPLE_MATT, moves(face_down, delay_16))
+    waitmovement(0)
+    playbgm(MUS_ENCOUNTER_AQUA, FALSE)
+    msgbox(format("Matt: So. {PLAYER}. All the way from Tosa to the top of the world.\pFive giants, and a Guardian at every door. They'd never have opened for me. For you, they did.\pSo I let you get on with it. Every giant you woke shook the sea. And every time it shook, THIS came a little closer, to see why."))
+    msgbox(format("Matt: It was lying in the mouth of Tosa's harbour before there was a harbour. The lion of the sea. And now it's in my net.\pWhoever keeps it keeps the harbour. Every ship, every crate, every cage. I'll never have to smuggle anything again. They'll ask ME.\pArchie wanted to save the sea. I only want to own it. Out of my way, {PLAYER}."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_MATT_TEMPLE, TiksiTemple_Hall_Text_MattDefeat)
+    setflag(FLAG_TEAM_TORRENT_FINISHED)
+    setflag(FLAG_SYS_TIKSI_STORY_CLEAR)
+    msgbox(format("Matt: It makes no difference! That net is steel. Nobody can cut it. Nobody can even lift…"))
+    closemessage
+    playse(SE_M_ROCK_THROW)
+    call(TiksiTemple_Hall_EventScript_Shake)
+    applymovement(LOCALID_TEMPLE_MATT, moves(face_up, delay_16 * 2))
+    waitmovement(0)
+    playse(SE_M_DIVE)
+    call(TiksiTemple_Hall_EventScript_Shake)
+    call(TiksiTemple_Hall_EventScript_EmptyPool)
+    special(DrawWholeMapView)
+    delay(40)
+    msgbox(format("The net tore from one end to the other.\pSomething huge turned over, once, and went down through the mountain to the sea."))
+    msgbox(format("Matt: …No. No, no, no. Come BACK!"))
+    closemessage
+    call(TiksiTemple_Hall_EventScript_Arrest)
+    call(TiksiTemple_Hall_EventScript_Haru2)
+    releaseall
+}
+
+text TiksiTemple_Hall_Text_MattDefeat {
+    format("Matt: Tosa. It's always somebody from Tosa.")
+}
+
+script TiksiTemple_Hall_EventScript_Shake {
+    setvar(VAR_0x8004, 2)
+    setvar(VAR_0x8005, 1)
+    setvar(VAR_0x8006, 10)
+    setvar(VAR_0x8007, 5)
+    special(ShakeCamera)
+    waitstate
+}
+
+// Haru and two officers come up the steps and take Matt away.
+script TiksiTemple_Hall_EventScript_Arrest {
+    clearflag(FLAG_TEMP_11)
+    clearflag(FLAG_TEMP_12)
+    addobject(LOCALID_TEMPLE_HARU)
+    addobject(LOCALID_TEMPLE_OFFICER_1)
+    addobject(LOCALID_TEMPLE_OFFICER_2)
+    playse(SE_PIN)
+    applymovement(LOCALID_PLAYER, moves(emote_exclamation_mark, face_down, delay_16 * 2, walk_left, face_down))
+    waitmovement(0)
+    applymovement(LOCALID_TEMPLE_HARU, moves(walk_up * 6, walk_right, walk_up, face_left))
+    applymovement(LOCALID_TEMPLE_OFFICER_1, moves(walk_up * 7, walk_right, walk_up))
+    applymovement(LOCALID_TEMPLE_OFFICER_2, moves(delay_16 * 2, walk_up * 7, walk_left, face_up))
+    applymovement(LOCALID_TEMPLE_MATT, moves(delay_16 * 6, face_down))
+    waitmovement(LOCALID_TEMPLE_OFFICER_2)
+    msgbox(format("Haru: {PLAYER}! That stair! Half of it isn't even THERE!\pIt's all right. I brought some people."))
+    msgbox(format("Officer: Matt, of Team Torrent? Tosa and Tiksi have both signed this one. We don't believe that's ever happened before.\pYou're under arrest. Mind the step."))
+    msgbox(format("Matt: Take me, then. It won't stop. The ships are paid for, and there's a man who pays for them.\pSomebody always takes over the books."))
+    closemessage
+    applymovement(LOCALID_TEMPLE_OFFICER_2, moves(walk_down * 8))
+    applymovement(LOCALID_TEMPLE_OFFICER_1, moves(walk_down * 8))
+    applymovement(LOCALID_TEMPLE_MATT, moves(walk_down * 8))
+    waitmovement(LOCALID_TEMPLE_MATT)
+    removeobject(LOCALID_TEMPLE_OFFICER_1)
+    removeobject(LOCALID_TEMPLE_OFFICER_2)
+    removeobject(LOCALID_TEMPLE_MATT)
+}
+
+script TiksiTemple_Hall_EventScript_Haru2 {
+    fadedefaultbgm
+    applymovement(LOCALID_TEMPLE_HARU, moves(walk_up, delay_16 * 3))
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, moves(face_right))
+    waitmovement(0)
+    msgbox(format("Haru: …Was that it, just now? The lion of the sea?\pI ran all the way up here to see it. I thought I'd want to catch it. And I don't. It's gone home. That's better."))
+    closemessage
+    applymovement(LOCALID_TEMPLE_HARU, moves(walk_down, face_left))
+    waitmovement(0)
+    msgbox(format("Haru: I've caught so many Pokémon, {PLAYER}. Do you know what I want now? Somebody to battle. Somebody really good. The best there is!\pAnd I can't be the only one. So I'm going to open the Battle Park, on Pokétopia. It's built. It's been sitting there with its doors shut, because nobody could say who it was for.\pWell, it's for US. The strongest Trainers anywhere, every single day. You'd better come!"))
+    msgbox(format("Haru: You needn't rush home, though. Stern's keeping the ship at Furong Village, and it can sail in daylight now. There must be plenty of Tiksi you haven't seen.\pI'm going back down to the boat. Do you want to walk with me?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        msgbox(format("Haru: Race you to the clouds!"))
+        closemessage
+        fadescreen(FADE_TO_BLACK)
+        delay(60)
+        warpsilent(MAP_FURONG_VILLAGE, 22, 11)
+        waitstate
+        end
+    }
+    msgbox(format("Haru: Then I'll see you at the Battle Park, {PLAYER}. Bring your best!"))
+    closemessage
+    applymovement(LOCALID_TEMPLE_HARU, moves(walk_down, walk_left, walk_down * 7))
+    waitmovement(0)
+    removeobject(LOCALID_TEMPLE_HARU)
+}
+
+// The pool with the net torn and nothing in it (dev_scripts/tiksi/temple.py, pool_without). The water can't be surfed on.
+raw `
+TiksiTemple_Hall_EventScript_EmptyPool::
+	setmetatile 9, 7, 0x3C6, TRUE
+	setmetatile 10, 7, 0x3C7, TRUE
+	setmetatile 11, 7, 0x3C7, TRUE
+	setmetatile 12, 7, 0x3C7, TRUE
+	setmetatile 13, 7, 0x3C7, TRUE
+	setmetatile 14, 7, 0x3C7, TRUE
+	setmetatile 15, 7, 0x3C7, TRUE
+	setmetatile 16, 7, 0x3C8, TRUE
+	setmetatile 9, 8, 0x3C9, TRUE
+	setmetatile 10, 8, 0x3CA, TRUE
+	setmetatile 11, 8, 0x3CA, TRUE
+	setmetatile 12, 8, 0x3CA, TRUE
+	setmetatile 13, 8, 0x3CA, TRUE
+	setmetatile 14, 8, 0x3CA, TRUE
+	setmetatile 15, 8, 0x3CA, TRUE
+	setmetatile 16, 8, 0x3CB, TRUE
+	setmetatile 9, 9, 0x3C9, TRUE
+	setmetatile 10, 9, 0x3CA, TRUE
+	setmetatile 11, 9, 0x3CA, TRUE
+	setmetatile 12, 9, 0x3CA, TRUE
+	setmetatile 13, 9, 0x3CA, TRUE
+	setmetatile 14, 9, 0x3CA, TRUE
+	setmetatile 15, 9, 0x3CA, TRUE
+	setmetatile 16, 9, 0x3CB, TRUE
+	setmetatile 9, 10, 0x3C9, TRUE
+	setmetatile 10, 10, 0x3CA, TRUE
+	setmetatile 11, 10, 0x3CA, TRUE
+	setmetatile 12, 10, 0x3CA, TRUE
+	setmetatile 13, 10, 0x3CA, TRUE
+	setmetatile 14, 10, 0x3CA, TRUE
+	setmetatile 15, 10, 0x3CA, TRUE
+	setmetatile 16, 10, 0x3CB, TRUE
+	setmetatile 9, 11, 0x3CC, TRUE
+	setmetatile 10, 11, 0x3CD, TRUE
+	setmetatile 11, 11, 0x3CD, TRUE
+	setmetatile 12, 11, 0x3CD, TRUE
+	setmetatile 13, 11, 0x3CD, TRUE
+	setmetatile 14, 11, 0x3CD, TRUE
+	setmetatile 15, 11, 0x3CD, TRUE
+	setmetatile 16, 11, 0x3CE, TRUE
+	return
+`

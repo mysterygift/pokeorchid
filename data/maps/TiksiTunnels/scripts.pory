@@ -1,0 +1,136 @@
+mapscripts TiksiTunnels_MapScripts {}
+
+// Twelve soft rocks, each with a daily flag of its own. One in ten has a fossil in it, and Silph Co. in Ube City can wake those up.
+script TiksiTunnels_EventScript_Dig {
+    lock
+    msgbox(format("The rock's soft here, and there's something shining in the crack. Dig it out?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        closemessage
+        release
+        end
+    }
+    closemessage
+    random(100)
+    if (var(VAR_RESULT) < 14) {
+        setvar(VAR_0x8006, ITEM_HARD_STONE)
+    } elif (var(VAR_RESULT) < 24) {
+        setvar(VAR_0x8006, ITEM_EVERSTONE)
+    } elif (var(VAR_RESULT) < 32) {
+        setvar(VAR_0x8006, ITEM_FIRE_STONE)
+    } elif (var(VAR_RESULT) < 40) {
+        setvar(VAR_0x8006, ITEM_WATER_STONE)
+    } elif (var(VAR_RESULT) < 48) {
+        setvar(VAR_0x8006, ITEM_THUNDER_STONE)
+    } elif (var(VAR_RESULT) < 55) {
+        setvar(VAR_0x8006, ITEM_MOON_STONE)
+    } elif (var(VAR_RESULT) < 62) {
+        setvar(VAR_0x8006, ITEM_SUN_STONE)
+    } elif (var(VAR_RESULT) < 68) {
+        setvar(VAR_0x8006, ITEM_DUSK_STONE)
+    } elif (var(VAR_RESULT) < 74) {
+        setvar(VAR_0x8006, ITEM_DAWN_STONE)
+    } elif (var(VAR_RESULT) < 80) {
+        setvar(VAR_0x8006, ITEM_SHINY_STONE)
+    } elif (var(VAR_RESULT) < 85) {
+        setvar(VAR_0x8006, ITEM_NUGGET)
+    } elif (var(VAR_RESULT) < 89) {
+        setvar(VAR_0x8006, ITEM_STAR_PIECE)
+    } else {
+        random(11)
+        switch (var(VAR_RESULT)) {
+            case 0: setvar(VAR_0x8006, ITEM_HELIX_FOSSIL)
+            case 1: setvar(VAR_0x8006, ITEM_DOME_FOSSIL)
+            case 2: setvar(VAR_0x8006, ITEM_OLD_AMBER)
+            case 3: setvar(VAR_0x8006, ITEM_ROOT_FOSSIL)
+            case 4: setvar(VAR_0x8006, ITEM_CLAW_FOSSIL)
+            case 5: setvar(VAR_0x8006, ITEM_SKULL_FOSSIL)
+            case 6: setvar(VAR_0x8006, ITEM_ARMOR_FOSSIL)
+            case 7: setvar(VAR_0x8006, ITEM_COVER_FOSSIL)
+            case 8: setvar(VAR_0x8006, ITEM_PLUME_FOSSIL)
+            case 9: setvar(VAR_0x8006, ITEM_JAW_FOSSIL)
+            case 10: setvar(VAR_0x8006, ITEM_SAIL_FOSSIL)
+        }
+    }
+    playse(SE_M_ROCK_THROW)
+    applymovement(VAR_LAST_TALKED, moves(rock_smash_break))
+    waitmovement(0)
+    removeobject(VAR_LAST_TALKED)
+    giveitem(VAR_0x8006)
+    release
+}
+
+script TiksiTunnels_EventScript_Digger {
+    lock
+    faceplayer
+    msgbox(format("Lost, Outsider? Good. That's how you find things.\pMy people dug these in the war, so that Tiksi could walk from end to end without showing its head. Then the mountain shut them. When the storm stopped, it let go."))
+    msgbox(format("North and west, you come up by Drake Base Camp. North and east is Tanglyn. Ube City is close, down to the south-west, and Furong's the long one, right down in the south-east.\pSoft rocks grow back overnight. If you dig out something with a face on it, they say Silph Co. in Ube can wake it up."))
+    release
+}
+
+script TiksiTunnels_EventScript_Gorm {
+    trainerbattle_single(TRAINER_GORM, TiksiTunnels_Text_GormIntro, TiksiTunnels_Text_GormDefeat)
+    msgbox(TiksiTunnels_Text_GormPost, MSGBOX_AUTOCLOSE)
+}
+
+text TiksiTunnels_Text_GormIntro {
+    format("Shh! Hear that? No? That's forty fathoms of rock not falling on us, Outsider. Lovely. Let's shake it!")
+}
+
+text TiksiTunnels_Text_GormDefeat {
+    format("It held! I told you it would hold!")
+}
+
+text TiksiTunnels_Text_GormPost {
+    format("I've eaten my dinner down here every day since the doors opened. My wife says she's noticed.")
+}
+
+script TiksiTunnels_EventScript_Halvar {
+    trainerbattle_single(TRAINER_HALVAR, TiksiTunnels_Text_HalvarIntro, TiksiTunnels_Text_HalvarDefeat)
+    msgbox(TiksiTunnels_Text_HalvarPost, MSGBOX_AUTOCLOSE)
+}
+
+text TiksiTunnels_Text_HalvarIntro {
+    format("Bones! Old bones! Everything in my bag was dead for a hundred million years, Outsider, and it's cross about it.")
+}
+
+text TiksiTunnels_Text_HalvarDefeat {
+    format("Back to sleep, all of you.")
+}
+
+text TiksiTunnels_Text_HalvarPost {
+    format("I never dig where somebody else is digging. It's manners. Also, they throw things.")
+}
+
+script TiksiTunnels_EventScript_Yrsa {
+    trainerbattle_single(TRAINER_YRSA, TiksiTunnels_Text_YrsaIntro, TiksiTunnels_Text_YrsaDefeat)
+    msgbox(TiksiTunnels_Text_YrsaPost, MSGBOX_AUTOCLOSE)
+}
+
+text TiksiTunnels_Text_YrsaIntro {
+    format("The soldiers who dug this never all came up, you know. I've been counting them. Are you one?")
+}
+
+text TiksiTunnels_Text_YrsaDefeat {
+    format("No. You're much too warm.")
+}
+
+text TiksiTunnels_Text_YrsaPost {
+    format("Two hundred and six went down. Two hundred and five came out. I talk to the other one. He says you battle well, Outsider.")
+}
+
+script TiksiTunnels_EventScript_Oddny {
+    trainerbattle_single(TRAINER_ODDNY, TiksiTunnels_Text_OddnyIntro, TiksiTunnels_Text_OddnyDefeat)
+    msgbox(TiksiTunnels_Text_OddnyPost, MSGBOX_AUTOCLOSE)
+}
+
+text TiksiTunnels_Text_OddnyIntro {
+    format("I can feel the sea through this wall, and the mountain through that one. Between the two of them they've taught me patience. Come on, then.")
+}
+
+text TiksiTunnels_Text_OddnyDefeat {
+    format("Not enough of it.")
+}
+
+text TiksiTunnels_Text_OddnyPost {
+    format("Salt keeps, Outsider. Anger doesn't. My mother said that, and then she hit me with a ladle.")
+}

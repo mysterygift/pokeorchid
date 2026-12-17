@@ -1,6 +1,61 @@
-mapscripts MtDrake_2F_MapScripts {}
-
+// The lake, the falls and the way out to the north face. Handholds and water need the mountain Pokémon's climbing and Surf.
+mapscripts MtDrake_2F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_HIDE_DRAKE_NORTH_GUARD) // once the player has come up this way, the north face opens too
+    }
+}
 
 script MtDrake_2F_EventScript_Npc1 {
-    msgbox(format("That opening leads out onto the north face. Drake Base Camp is just down the slope."), MSGBOX_NPC)
+    msgbox(format("That opening leads out onto the north face, Outsider. Drake Base Camp is just down the slope.\pGo out, sleep, come back. The mountain doesn't mind. It's the people in here who are in a hurry."), MSGBOX_NPC)
+}
+
+script MtDrake_2F_EventScript_Grunt3 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_3, MtDrake_2F_Text_Grunt3Intro, MtDrake_2F_Text_Grunt3Defeat)
+    msgbox(MtDrake_2F_Text_Grunt3Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_2F_Text_Grunt3Intro {
+    format("You got the ladder down? That ladder weighs more than I do!")
+}
+
+text MtDrake_2F_Text_Grunt3Defeat {
+    format("I should have sat on it.")
+}
+
+text MtDrake_2F_Text_Grunt3Post {
+    format("We were told nobody would get past the lake. We were told a lot of things.")
+}
+
+script MtDrake_2F_EventScript_Grunt4 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_4, MtDrake_2F_Text_Grunt4Intro, MtDrake_2F_Text_Grunt4Defeat)
+    msgbox(MtDrake_2F_Text_Grunt4Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_2F_Text_Grunt4Intro {
+    format("This side of the lake is closed. That side's closed too. Try the middle!")
+}
+
+text MtDrake_2F_Text_Grunt4Defeat {
+    format("You were meant to sink.")
+}
+
+text MtDrake_2F_Text_Grunt4Post {
+    format("There's a way out to Base Camp past the handholds. That's a hint. Take it.")
+}
+
+script MtDrake_2F_EventScript_Grunt5 {
+    trainerbattle_single(TRAINER_TORRENT_DRAKE_5, MtDrake_2F_Text_Grunt5Intro, MtDrake_2F_Text_Grunt5Defeat)
+    msgbox(MtDrake_2F_Text_Grunt5Post, MSGBOX_AUTOCLOSE)
+}
+
+text MtDrake_2F_Text_Grunt5Intro {
+    format("I said it would come up here by itself sooner or later, {PLAYER}. They all laughed.")
+}
+
+text MtDrake_2F_Text_Grunt5Defeat {
+    format("Nobody's laughing now.")
+}
+
+text MtDrake_2F_Text_Grunt5Post {
+    format("Go up the falls. Everyone does. Nobody's come back down to say what's up there.")
 }

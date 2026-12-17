@@ -1,17 +1,41 @@
-// The gateway between the avenue (PoketopiaCoastRoad) and the Battle Park: one attendant at the entrance hands over the Pokétopia
-// Pass. The first time through, they stop the player at the door.
+// The gateway between the avenue (PoketopiaCoastRoad) and the Battle Park, and the only way in on foot: one attendant at the entrance hands
+// over the Pokétopia Pass. The first time through, they stop the player at the door.
+// The park is shut until Team Torrent is finished (FLAG_TEAM_TORRENT_FINISHED, set on top of Mt. Drake in Tiksi). Until then the attendant turns
+// back anybody walking north; walking south is always allowed, so nobody can be shut in. To open it for testing: debug menu, Flags & Vars,
+// "Toggle Battle Park".
 
 mapscripts BattleFrontier_ReceptionGate_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-        setflag(FLAG_LANDMARK_BATTLE_FRONTIER)
+        if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setflag(FLAG_LANDMARK_BATTLE_FRONTIER)
+            setvar(VAR_TEMP_1, 1) // nobody is turned back
+            if (var(VAR_HAS_ENTERED_BATTLE_FRONTIER) == 0) {
+                setvar(VAR_TEMP_2, 1)
+            }
+        }
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
-        VAR_HAS_ENTERED_BATTLE_FRONTIER, 0: BattleFrontier_ReceptionGate_EventScript_FirstVisit
+        VAR_TEMP_2, 1: BattleFrontier_ReceptionGate_EventScript_FirstVisit
     ]
+}
+
+script BattleFrontier_ReceptionGate_EventScript_Shut {
+    lockall
+    specialvar(VAR_RESULT, GetPlayerFacingDirection)
+    if (var(VAR_RESULT) == DIR_NORTH) {
+        applymovement(LOCALID_FRONTIER_RECEPTION_ATTENDANT, Common_Movement_ExclamationMark)
+        waitmovement(0)
+        msgbox(format("I'm so sorry, the Battle Park isn't open yet! It's finished, but we're still waiting for somebody to open it.\pThey do say it'll be worth the wait."))
+        closemessage
+        applymovement(LOCALID_PLAYER, moves(walk_down))
+        waitmovement(0)
+    }
+    releaseall
 }
 
 script BattleFrontier_ReceptionGate_EventScript_FirstVisit {
     lockall
+    setvar(VAR_TEMP_2, 0)
     applymovement(LOCALID_FRONTIER_RECEPTION_ATTENDANT, Common_Movement_ExclamationMark)
     waitmovement(0)
     msgbox(format("Welcome to the Battle Park! Is this your first visit?"))
@@ -22,7 +46,9 @@ script BattleFrontier_ReceptionGate_EventScript_FirstVisit {
 script BattleFrontier_ReceptionGate_EventScript_Attendant {
     lock
     faceplayer
-    if (!flag(FLAG_SYS_FRONTIER_PASS)) {
+    if (!flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("The Battle Park isn't open yet. The attractions are ready and so are we, but nobody has cut the ribbon!"))
+    } elif (!flag(FLAG_SYS_FRONTIER_PASS)) {
         call(BattleFrontier_ReceptionGate_EventScript_GivePass)
     } else {
         msgbox(format("All six attractions are through that door. Show your Pokétopia Pass at any counter."))

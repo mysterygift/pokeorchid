@@ -119,6 +119,18 @@ UbeCity_EventScript_Tea::
 	return
 
 
+UbeCity_EventScript_ToLakeRasa::
+# 80 "data/maps/UbeCity/scripts.pory"
+	lockall
+# 81 "data/maps/UbeCity/scripts.pory"
+	warp MAP_LAKE_RASA, 38, 19
+# 82 "data/maps/UbeCity/scripts.pory"
+	waitstate
+# 83 "data/maps/UbeCity/scripts.pory"
+	releaseall
+	return
+
+
 UbeCity_EventScript_TiksiNpc1_Text_0:
 # 31 "data/maps/UbeCity/scripts.pory"
 	.string "Silph Co.'s Tiksi office! Two whole\n"

@@ -1,0 +1,6 @@
+// Where Tycoon Choi is hiding. Everybody here belongs to data/scripts/tycoon_choi_tiksi.pory
+mapscripts QuietCove_SeaCave_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(ChoiTiksi_EventScript_PlaceCave)
+    }
+}

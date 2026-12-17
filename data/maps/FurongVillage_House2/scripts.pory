@@ -1,5 +1,24 @@
-mapscripts FurongVillage_House2_MapScripts {}
+mapscripts FurongVillage_House2_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(ChoiTiksi_EventScript_PlaceFenHouse)
+    }
+}
 
 script FurongVillage_House2_EventScript_Npc1 {
-    msgbox(format("Tosa and Tiksi haven't got along for a hundred years. Don't take it personally, Outsider. Sit down, have some tea."), MSGBOX_NPC)
+    lock
+    faceplayer
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) == 1) {
+        goto(ChoiTiksi_EventScript_Fen)
+    } elif (var(VAR_RESULT) == 2) {
+        msgbox(format("Fen: I've put a sign on my pier, Outsider, with my whole name on it. And a price. And the hours.\pShe's outside. She's loud. It's wonderful."))
+        release
+        end
+    }
+    if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
+        msgbox(format("A hundred years, and then one Outsider walks up our mountain and puts it right. Sit down. This is the good tea. It was for my funeral."))
+    } else {
+        msgbox(format("Tosa and Tiksi haven't got along for a hundred years. Don't take it personally, Outsider. Sit down, have some tea."))
+    }
+    release
 }

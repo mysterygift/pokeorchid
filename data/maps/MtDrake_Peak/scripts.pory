@@ -1,5 +1,5 @@
 mapscripts MtDrake_Peak_MapScripts {
-    // A beaten guardian stays to one side of the door.
+    // A beaten guardian stays to one side of the door, until the last giant is faced. Then Alric goes on up to the Temple's stair.
     MAP_SCRIPT_ON_TRANSITION {
         if (defeated(TRAINER_GUARDIAN_DRAKE)) {
             setobjectxyperm(LOCALID_DRAKE_GUARDIAN, 20, 6)

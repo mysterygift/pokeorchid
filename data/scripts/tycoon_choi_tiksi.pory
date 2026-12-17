@@ -1,0 +1,365 @@
+// Tycoon Choi, part two, in Tiksi (docs/orchid/tycoon_choi_part_two.md). The maps only call in here: FurongVillage, its House2, QuietCove and
+// QuietCove_SeaCave. VAR_CHOI_TIKSI keeps track, with CHOI_TIKSI_* from constants/tycoon_choi_tiksi.h.
+
+// VAR_RESULT: 0 for Furong as it usually is, 1 while nobody's sleeping, 2 once everybody is again
+script ChoiTiksi_EventScript_GetMood {
+    if (var(VAR_CHOI_TIKSI) == CHOI_TIKSI_AWAKE) {
+        setvar(VAR_RESULT, 2)
+    } elif (flag(FLAG_TEAM_TORRENT_FINISHED) && var(VAR_CHOI_STORY) >= CHOI_STORY_EON) {
+        setvar(VAR_RESULT, 1)
+    } else {
+        setvar(VAR_RESULT, 0)
+    }
+    return
+}
+
+// ---- 1. Furong Village ----
+
+// ON_TRANSITION. FLAG_TEMP_12 hides Lian outside while she's asleep indoors
+script ChoiTiksi_EventScript_PlaceVillage {
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) == 1) {
+        setflag(FLAG_TEMP_12)
+    }
+    return
+}
+
+// ON_LOAD. The way south is open in the map file, so the cove can always be left. Thorns stand in it until Old Fen has cut them back
+script ChoiTiksi_EventScript_PlaceThorns {
+    if (var(VAR_CHOI_TIKSI) < CHOI_TIKSI_COVE) {
+        setmetatile(14, 18, 0x243, TRUE)
+        setmetatile(15, 18, 0x239, TRUE)
+        setmetatile(14, 19, 0x243, TRUE)
+        setmetatile(15, 19, 0x243, TRUE)
+    }
+    return
+}
+
+// ON_TRANSITION, in the old man's house. FLAG_TEMP_11 hides Lian, and FLAG_TEMP_12 hides Cresselia
+script ChoiTiksi_EventScript_PlaceFenHouse {
+    setflag(FLAG_TEMP_12)
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) != 1) {
+        setflag(FLAG_TEMP_11)
+    }
+    return
+}
+
+script ChoiTiksi_EventScript_FenOwnsUp {
+    msgbox(format("Come in, Outsider. Keep your voice down. Not that it makes a difference.\pThat's Lian, my granddaughter. She put her head on the table four days ago, and she hasn't lifted it since."))
+    msgbox(format("The rest of us have the opposite trouble. We drop off, and there's the same dream waiting. Black water, and an island with no lights, and something standing on it.\pIt doesn't chase you. It just wants you to go away. So you wake up."))
+    msgbox(format("…It's my pier. I let it out. I told myself it was only boats, and I never asked what was in them. Team Torrent paid well.\pI signed the letters “F.”, for Fen. I hadn't the nerve to write the rest."))
+    msgbox(format("When they took the man in blue away, somebody else wrote. Wanted the same pier, the same boats, and every carrot in Tiksi.\pCarrots, Outsider! And the night that shipment came in, Lian fell asleep."))
+    msgbox(format("They moved round to the cove when your captain started tying up in daylight. There was a path, south of here. I grew thorns over it, so that nobody would see.\pI'm going to go and cut them down."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_M_CUT)
+    waitse
+    delay(20)
+    playse(SE_M_CUT)
+    waitse
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    setvar(VAR_CHOI_TIKSI, CHOI_TIKSI_COVE)
+    msgbox(format("Fen: There. It's open. Straight down past my wall, and follow the water round.\pI'd come with you. But if she wakes up, somebody ought to be here."))
+    release
+    end
+}
+
+script ChoiTiksi_EventScript_Fen {
+    if (var(VAR_CHOI_TIKSI) == CHOI_TIKSI_NONE) {
+        goto(ChoiTiksi_EventScript_FenOwnsUp)
+    } elif (var(VAR_CHOI_TIKSI) == CHOI_TIKSI_COVE) {
+        msgbox(format("Fen: The path's south of here, Outsider, past my wall. Whatever they brought in on that boat, I want to know what it was."))
+        release
+        end
+    }
+    goto(ChoiTiksi_EventScript_LongNight)
+}
+
+script ChoiTiksi_EventScript_Lian {
+    lockall
+    if (var(VAR_CHOI_TIKSI) == CHOI_TIKSI_LOG) {
+        goto(ChoiTiksi_EventScript_LongNight)
+    } elif (var(VAR_CHOI_TIKSI) == CHOI_TIKSI_AWAKE) {
+        msgbox(format("Lian: Three eggs, Grandpa! I haven't had anything for five days!"))
+        releaseall
+        end
+    }
+    msgbox(format("She's fast asleep, with her head on her arms. She's frowning."))
+    if (var(VAR_CHOI_TIKSI) == CHOI_TIKSI_NONE) {
+        msgbox(format("The old man is watching you. He looks as if he has something to say."))
+    }
+    releaseall
+    end
+}
+
+// ---- 2. The cove ----
+
+script ChoiTiksi_EventScript_Boat {
+    lockall
+    msgbox(format("The name's been painted out, and a new one painted over it.\p“The Twenty-Five Carrot.”"))
+    if (var(VAR_CHOI_TIKSI) >= CHOI_TIKSI_LOG) {
+        msgbox(format("Somebody has nailed a notice to it. “This boat is held by Captain Stern, on behalf of everybody.”"))
+    }
+    releaseall
+    end
+}
+
+script ChoiTiksi_EventScript_Crate {
+    lockall
+    msgbox(format("It's one of Team Torrent's crates. There are scratches on the inside, and some straw. Whatever was in it has been let go, or sold."))
+    releaseall
+    end
+}
+
+script ChoiTiksi_EventScript_CrateCarrots {
+    lockall
+    msgbox(format("It's full of carrot tops. Only the tops."))
+    releaseall
+    end
+}
+
+script ChoiTiksi_EventScript_Corwin {
+    trainerbattle_single(TRAINER_CORWIN, ChoiTiksi_Text_CorwinIntro, ChoiTiksi_Text_CorwinDefeat)
+    msgbox(format("I've been on watch four nights running. I'm not brave, I just can't sleep. None of us can.\pThe boss is the worst of the lot. The boss has stopped finishing them, Outsider. The carrots! There are half ones everywhere."), MSGBOX_AUTOCLOSE)
+}
+text ChoiTiksi_Text_CorwinIntro { format("Who's that? It's not another dream, is it? You look too solid for a dream!") }
+text ChoiTiksi_Text_CorwinDefeat { format("Ow! Not a dream.") }
+
+script ChoiTiksi_EventScript_CoveGrunt1 {
+    trainerbattle_single(TRAINER_TORRENT_COVE_1, ChoiTiksi_Text_CoveGrunt1Intro, ChoiTiksi_Text_CoveGrunt1Defeat)
+    msgbox(format("Matt's locked up, Shelly's gone straight, and I had rent to pay. What was I supposed to do?\pThe new boss pays in carrots. I thought that was a figure of speech."), MSGBOX_AUTOCLOSE)
+}
+text ChoiTiksi_Text_CoveGrunt1Intro { format("You! You were on the mountain! There isn't even a Team Torrent any more, {PLAYER}. Can't you leave us alone?") }
+text ChoiTiksi_Text_CoveGrunt1Defeat { format("I only kept the uniform because it's warm.") }
+
+script ChoiTiksi_EventScript_CoveGrunt2 {
+    trainerbattle_single(TRAINER_TORRENT_COVE_2, ChoiTiksi_Text_CoveGrunt2Intro, ChoiTiksi_Text_CoveGrunt2Defeat)
+    msgbox(format("We carried the cold box up from the boat, the two of us. It didn't weigh anything. I've never wanted to put something down so much."), MSGBOX_AUTOCLOSE)
+}
+text ChoiTiksi_Text_CoveGrunt2Intro { format("I'm counting the waves. It's that or close my eyes. No, it's that or this!") }
+text ChoiTiksi_Text_CoveGrunt2Defeat { format("I've lost count.") }
+
+// ---- 3. The sea cave ----
+
+// ON_TRANSITION. FLAG_TEMP_11 hides Choi, and FLAG_TEMP_12 hides Captain Stern and the officer
+script ChoiTiksi_EventScript_PlaceCave {
+    setflag(FLAG_TEMP_12)
+    if (var(VAR_CHOI_TIKSI) != CHOI_TIKSI_COVE) {
+        setflag(FLAG_TEMP_11)
+    }
+    return
+}
+
+script ChoiTiksi_EventScript_Tully {
+    trainerbattle_single(TRAINER_TULLY, ChoiTiksi_Text_TullyIntro, ChoiTiksi_Text_TullyDefeat)
+    msgbox(format("I was on the other ship, the one you threw us off. The captain said I could come back if I said sorry.\pI think I'm going to go and say sorry."), MSGBOX_AUTOCLOSE)
+}
+text ChoiTiksi_Text_TullyIntro { format("It's the farmer! Tosa Port, the Twenty-Four Carrot! You cost me my bunk!") }
+text ChoiTiksi_Text_TullyDefeat { format("And you've done it again.") }
+
+script ChoiTiksi_EventScript_CaveGrunt {
+    trainerbattle_single(TRAINER_TORRENT_COVE_3, ChoiTiksi_Text_CaveGruntIntro, ChoiTiksi_Text_CaveGruntDefeat)
+    msgbox(format("Matt had that box for a month, and never opened it. It said not to, on the lid. He was horrible, but he could read."), MSGBOX_AUTOCLOSE)
+}
+text ChoiTiksi_Text_CaveGruntIntro { format("Oh, good, a battle. If I sit still I nod off, and if I nod off I'm back on that island.") }
+text ChoiTiksi_Text_CaveGruntDefeat { format("Nobody's asleep now.") }
+
+script ChoiTiksi_EventScript_Ambrose {
+    trainerbattle_single(TRAINER_AMBROSE, ChoiTiksi_Text_AmbroseIntro, ChoiTiksi_Text_AmbroseDefeat)
+    msgbox(format("I keep the books. In: eleven boats, at almost nothing. Out: everything else.\pI did say that the cheapest crate in the sale was cheap for a reason. It's in the minutes."), MSGBOX_AUTOCLOSE)
+}
+text ChoiTiksi_Text_AmbroseIntro { format("The Tycoon isn't receiving visitors. The Tycoon is having a lie-down with both eyes open.") }
+text ChoiTiksi_Text_AmbroseDefeat { format("I shall write that off.") }
+
+script ChoiTiksi_EventScript_ColdBox {
+    lockall
+    msgbox(format("The lid's off, and there's nothing inside. It's so cold that your fingers stick to it."))
+    msgbox(format("There's a label. “Do not open after dark.” Somebody has underlined it, twice."))
+    releaseall
+    end
+}
+
+script ChoiTiksi_EventScript_Choi {
+    lock
+    hidefollower
+    buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI_TIKSI)
+    msgbox(format("TYCOON {STR_VAR_1}: …Thirteen thousand and six. Thirteen thousand and seven. They keep jumping over the fence, and they're all carrots."))
+    closemessage
+    applymovement(LOCALID_QUIET_COVE_CHOI, moves(face_player, emote_exclamation_mark, delay_16 * 2))
+    waitmovement(0)
+    msgbox(format("TYCOON {STR_VAR_1}: Ah. The farmer. (…Crunch.) You'll forgive me if I don't get up. I am up. I've been up for four days."))
+    msgbox(format("TYCOON {STR_VAR_1}: I told you the boats would be going cheap. Eleven of them, with everything that was left in the holds! Matt's whole business, for the price of a decent lunch."))
+    msgbox(format("TYCOON {STR_VAR_1}: And one box was cold. “Do not open after dark.” Well, I'd paid for it. I opened it after dark.\pThere was nothing in it, farmer. Just a bit of shadow in the bottom. And then it got up."))
+    msgbox(format("TYCOON {STR_VAR_1}: It went past me, and out over the water. It only looked at me once. I've had the same dream ever since, and so has everybody between here and the village.\pI can't even taste them any more. (Crunch.) See? Nothing."))
+    msgbox(format("TYCOON {STR_VAR_1}: I can't sell a bad night's sleep. But I can still beat a farmer. Let me have that, at least. It might be what does it."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_TYCOON_CHOI_TIKSI, ChoiTiksi_Text_ChoiDefeat)
+    setflag(FLAG_TYCOON_CHOI_FINISHED)
+    setvar(VAR_CHOI_TIKSI, CHOI_TIKSI_LOG)
+    buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI_TIKSI)
+    msgbox(format("TYCOON {STR_VAR_1}: No. Wide awake. (Crunch.)\pThere's usually another boat, about now. I usually say so, and then I leave."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    clearflag(FLAG_TEMP_12)
+    addobject(LOCALID_QUIET_COVE_STERN)
+    addobject(LOCALID_QUIET_COVE_OFFICER)
+    playse(SE_EXIT)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("STERN: There isn't another boat. I've tied them all together, and I've got the keys.\pI followed the carrot tops, {PLAYER}. There's one every ten paces, all the way from my ship."))
+    buffertrainername(STR_VAR_1, TRAINER_TYCOON_CHOI_TIKSI)
+    msgbox(format("OFFICER: Tycoon {STR_VAR_1}? We've a list here from the casino at Juran City, a ship at Tosa Port, and now this. It's quite a long list."))
+    msgbox(format("TYCOON {STR_VAR_1}: Is there a bed, where we're going? A quiet one?"))
+    msgbox(format("OFFICER: They're all quiet."))
+    msgbox(format("TYCOON {STR_VAR_1}: Then I'm ready. You win, farmer. Take this, it came with the boats. I never got past the first page.\p…They were very good carrots, you know. Yours. I ought to have just bought those."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_QUIET_COVE_CHOI)
+    removeobject(LOCALID_QUIET_COVE_OFFICER)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    setvar(VAR_0x8006, VOYAGE_DEST_NEWMOON)
+    callnative(Voyage_BufferCode)
+    msgbox(format("It's Team Torrent's log. Most of it's about fuel. One page is about an island, and there's nothing on it but a date, the words “one box, cold”, and the password for the boat."))
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("Somebody's handwriting gets very small:\n“{STR_VAR_1}”."))
+    waitmessage
+    waitfanfare
+    waitbuttonpress
+    msgbox(format("STERN: So that's where they took it from. And that's where it's gone back to, I should think. I would.\pThat old sailor in Wavebreak Town will know the way, if you give him the word. I wouldn't go there tired."))
+    msgbox(format("STERN: But it's gone home, and that little girl still hasn't woken up. Go and see Fen, {PLAYER}. I'll see to this lot."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    removeobject(LOCALID_QUIET_COVE_STERN)
+    playse(SE_EXIT)
+    delay(20)
+    fadescreen(FADE_FROM_BLACK)
+    release
+    end
+}
+text ChoiTiksi_Text_ChoiDefeat { format("(…Crunch.) I did think that might do it.") }
+
+// ---- 4. Fen's house again ----
+
+// From Fen or from Lian
+script ChoiTiksi_EventScript_LongNight {
+    lockall
+    hidefollower
+    msgbox(format("Fen: They've got the boats? All of them?\pThen it's finished. Only, it isn't. Look at her. It's been five days, Outsider."))
+    msgbox(format("Fen: Would you sit with her? Just while I shut my eyes. I'll only have the one dream. I know how it goes."))
+    closemessage
+    fadeoutbgm(0)
+    fadescreen(FADE_TO_BLACK)
+    delay(60)
+    msgbox(format("You sit down at the table. It gets dark. At some point you stop being able to tell whether your eyes are open."))
+    msgbox(format("Black water. An island, with no lights.\pSomething's standing on it, and it's looking at you. You don't think it's angry. You think somebody shut it in a box, and it would like to be left alone now."))
+    closemessage
+    playmoncry(SPECIES_DARKRAI, CRY_MODE_NORMAL)
+    waitmoncry
+    delay(40)
+    playse(SE_M_MORNING_SUN)
+    clearflag(FLAG_TEMP_12)
+    addobject(LOCALID_FURONG_CRESSELIA)
+    waitse
+    fadescreen(FADE_FROM_BLACK)                             // not from white: the screen's black already, and it'd stay black
+    playmoncry(SPECIES_CRESSELIA, CRY_MODE_NORMAL)
+    waitmoncry
+    msgbox(format("The moon has come in. It's the only way you can think of to put it."))
+    closemessage
+    applymovement(LOCALID_FURONG_CRESSELIA, moves(walk_slow_up, delay_16 * 3, emote_heart, delay_16 * 3))
+    waitmovement(0)
+    msgbox(format("It leans over the little girl, and something as light as a feather touches her hair."))
+    closemessage
+    playse(SE_M_MORNING_SUN)
+    fadescreen(FADE_TO_WHITE)
+    removeobject(LOCALID_FURONG_CRESSELIA)
+    waitse
+    delay(40)
+    fadeinbgm(0)
+    fadescreen(FADE_FROM_WHITE)
+    playse(SE_PIN)
+    applymovement(LOCALID_FURONG_LIAN, moves(face_right, emote_exclamation_mark, delay_16 * 2))
+    waitmovement(0)
+    msgbox(format("Lian: …I'm hungry.\pGrandpa, there's an Outsider in our house! Is it the soft one?"))
+    msgbox(format("Fen: Lian! …Yes. Yes, it's the soft one. I'm putting some eggs on. Don't move. Don't either of you move."))
+    msgbox(format("Lian: I was on an island, and it was dark, and there was somebody there. He wasn't horrid. He was only frightened. People kept falling asleep whenever he came near, and then they screamed.\pI told him it didn't matter. But I couldn't find the way back."))
+    msgbox(format("Lian: Then the moon lady came. She lives on the island next to his, so that she can put people right again. She showed me the way home."))
+    setvar(VAR_0x8006, VOYAGE_DEST_FULLMOON)
+    callnative(Voyage_BufferCode)
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("Lian: And she told me a secret word:\n“{STR_VAR_1}”."))
+    waitmessage
+    waitfanfare
+    waitbuttonpress
+    setvar(VAR_CHOI_TIKSI, CHOI_TIKSI_AWAKE)
+    msgbox(format("Lian: You can have it. It's for the boatman, and I'm not allowed on boats.\pIf you go and see him, will you be nice? And don't stay too late."))
+    msgbox(format("Fen: Two eggs, or three? And the good tea. I've stopped saving it."))
+    closemessage
+    call(Common_EventScript_OutOfCenterPartyHeal)
+    msgbox(format("Your Pokémon had some as well."))
+    releaseall
+    end
+}
+
+// ---- Furong's people, while it lasts and afterwards. VAR_RESULT is the mood ----
+
+script ChoiTiksi_EventScript_Npc1Awake {
+    msgbox(format("I put the boat out, Outsider, and then I couldn't remember which way was home. Four nights. My eyes feel like two stones."))
+    release
+    end
+}
+script ChoiTiksi_EventScript_Npc1Slept {
+    msgbox(format("Ten hours! I slept through the tide! My wife thought I'd died, Outsider. Best day's fishing I never did."))
+    release
+    end
+}
+script ChoiTiksi_EventScript_Npc2Awake {
+    msgbox(format("I've buried two husbands and I slept like a stone both times. Now I shut my eyes and there's that black water.\pIt's the old man's house you want, Outsider, the one by the thorns. His little girl's got the other half of it."))
+    release
+    end
+}
+script ChoiTiksi_EventScript_Npc2Slept {
+    msgbox(format("I dreamt about my second husband. He was no better than I remember. Lovely, it was, to have an ordinary one."))
+    release
+    end
+}
+script ChoiTiksi_EventScript_Npc3Slept {
+    msgbox(format("Lian: I'm not tired. I'm never going to be tired again. I told everyone about the moon lady, and Grandpa says I'm not to charge for it."))
+    release
+    end
+}
+script ChoiTiksi_EventScript_NetsAwake {
+    msgbox(format("I've mended this one eleven times, Outsider. I think it's the same hole. I think I might be making it."))
+    release
+    end
+}
+script ChoiTiksi_EventScript_LookoutAwake {
+    msgbox(format("No lights on it, Outsider! Four nights ago, right past the pier and round to the south. And then everybody started shouting in their sleep.\pThere's no path that way. Not that I know of. Ask the old man, he planted those thorns."))
+    release
+    end
+}
+script ChoiTiksi_EventScript_House1Awake {
+    msgbox(format("It isn't a bad dream, exactly. Something looks at you, and it's unhappy. I've been sat here trying to think what it could want."))
+    release
+    end
+}
+script ChoiTiksi_EventScript_House1Slept {
+    msgbox(format("It stopped. I almost miss it, Outsider. I never did find out what was the matter."))
+    release
+    end
+}
+
+// Before Captain Stern asks about the ship
+script ChoiTiksi_EventScript_SternHint {
+    if (var(VAR_CHOI_TIKSI) == CHOI_TIKSI_NONE) {
+        msgbox(format("Nobody's slept in this village for four days, {PLAYER}. I've stopped trying. And look what's been floating past my ship.\pCarrot tops. It can't be, can it? I'd ask the old man in the south house. It's his pier."))
+    } elif (var(VAR_CHOI_TIKSI) == CHOI_TIKSI_COVE) {
+        msgbox(format("Round to the south, is it? You go by land, {PLAYER}. I'll have a word with the officers, and then I'm going to see about those boats."))
+    } else {
+        msgbox(format("Choi's down in my hold, {PLAYER}, waiting for the tide with two officers and a blanket. Snoring! How's that little girl?"))
+    }
+    return
+}

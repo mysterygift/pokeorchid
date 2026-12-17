@@ -1,4 +1,12 @@
-mapscripts Route404_MapScripts {}
+mapscripts Route404_MapScripts {
+    // The old tunnel's mouth is a plain cliff until Team Torrent is finished.
+    MAP_SCRIPT_ON_LOAD {
+        if (!flag(FLAG_TEAM_TORRENT_FINISHED)) {
+            setmetatile(36, 38, 0x0A9, TRUE)
+            setmetatile(36, 39, 0x091, TRUE)
+        }
+    }
+}
 
 script Route404_EventScript_Sign {
     msgbox(format("Route 404\pSouth: Drake Base Camp. Beds, stew and bandages."), MSGBOX_SIGN)

@@ -670,3 +670,5 @@ gSpecials::
 	def_special RegolisShrine_LetSandRunOut
 	def_special RegolisShrine_HasSandRunOut
 	def_special FrigoCave_SetIce
+	def_special Tanoby_CheckWord
+	def_special Tanoby_CountLetters
