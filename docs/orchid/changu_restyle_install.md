@@ -8,11 +8,11 @@ It skips the secret bases and any map paired with the snow copy of General.
 
 ## The copies in the two plants
 
-**Power Plant: `dev_scripts/power_plant/changu_copies.py yard|basement|stripes [--write]`.** Every metatile keeps its id, behaviour and collision. Don't run `install_outside.py` or `install_basement.py`: they'd put the old art back.
+**Power Plant: `dev_scripts/power_plant/changu_copies.py yard|basement|stripes|outlines|doorways [--write]`.** Every metatile keeps its id, behaviour and collision. Don't run `install_outside.py` or `install_basement.py`: they'd put the old art back.
 
 - **Yard: installed.** The big crate, loaded pallet, air containers and two blue drums: 15 metatiles, 38 cells, nothing else changes. They go in the tile slots the old ones leave and take colours that no tile of the yard used, in any frame. 14 slots are free now (there were 10). Pictures: `dev_scripts/power_plant/mockups/changu_yard_before_after.png`.
-- **Basement (B1F): waits for the owner to see it.** The whole room is the hideout's walls, floor and props, so its look changes. It was made with `basement --write`, then `stripes --write`, which gives the arcs' floor stripes their dark half back. 19 tile slots and 3 colours (palette 12) are free. Pictures: `dev_scripts/power_plant/mockups/changu_basement_before_after.png`.
-- **Stairs: nothing to do.** They're the museum's, not the tower's. The Generating Hall's lift differs by one row of pixels at the top.
+- **Basement (B1F): installed**, after the owner saw it and said yes, with dark doorways. The whole room is the hideout's walls, floor and props, so its look changes. It was made with `basement --write`, then `stripes --write`, which gives the arcs' floor stripes their dark half back, then `outlines --write`, which gives the burnt-out transformer its navy edge back, then `doorways --write`, for the dark inside of the open doorways and the lift. 16 tile slots are free and every palette is full; palette 12 ends with both outline colours, (41, 49, 90) and (32, 32, 48), and the floor's. Pictures: `dev_scripts/power_plant/mockups/changu_basement_before_after.png`.
+- **Stairs: nothing to do.** They're the museum's, not the tower's. The Generating Hall's lift has the new tower's one changed row of pixels (086fd0157b).
 
 Each part is for running once, on the old art. Running it again changes nothing you can see, but can move tiles about.
 
@@ -23,6 +23,10 @@ Each part is for running once, on the old art. Running it again changes nothing 
 - `airport_ops_tileset/install.py` and `changu_gym/install.py` (no `--maps`) can be run again.
 - **`senoko_gym/install.py` can't, for now.** It borrows the tower's walls and screens, which have changed, and its own are meant to stay as they were. It stops with "a tile on no palette" and writes nothing. To run it, first point its `tower` pair at a copy of `data/tilesets/secondary/changu_tower` from before this change (commit 065f5c0a1d).
 - `airport_ops_tileset/shade.py` adds the 28 shaded floor cells (0x2B0 to 0x2CB) to the hideout. Run on its own, it shades ChanguAirport_HiddenBase. The install only adds the cells, never touches the map.
+
+## Open doorways
+
+The open blast door is dark inside, with the floor running in (`base_depth.blast_door(True)`, the owner's pick, 17 December): the flat slate one could pass for a shut door. It's in the Torrent hideout (main floor, B1F and B2F, no map edits) and the Power Plant's basement. Picture: `dev_scripts/airport_ops_tileset/mockups/open_doorway_before_after.png`.
 
 ## What was tested
 
