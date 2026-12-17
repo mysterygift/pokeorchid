@@ -70,7 +70,6 @@ SECTIONS = [
 ]
 
 QUESTIONS = [
-    ("Does Courtney come back later?", "Both of them get away. Matt has to, for Tiksi."),
     ("Should battles say Team Torrent?", 'They still say "Team Aqua" and "Aqua Admin" everywhere in the game.'),
     ("What is the route called?", 'I\'ve used "Inka Coast Road". It could have a number.'),
 ]
@@ -104,13 +103,13 @@ ul{max-width:66ch;padding-left:20px}ul li{margin:8px 0}
 @media(max-width:820px){header>div,ol{grid-template-columns:minmax(0,1fr)}}"""
 
 out = ['<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desalination Plant mockups</title>',
-       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. The reader drags a before and after slider, enlarges the pictures and answers three questions. Pixel maps on white with a deep sea-blue header.">',
+       '<meta name="claude:search" content="Mockups and plan for a story event in a pixel-art monster-catching game: a blacked-out city, a coast road, a water plant before and after it explodes, a six-valve water puzzle, a double battle and a nine-screen ending. The reader drags a before and after slider, enlarges the pictures and answers two questions. Pixel maps on white with a deep sea-blue header.">',
        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Pixelify+Sans:wght@600&display=swap"><style>', CSS, '</style></head><body>',
        '<header class="band"><div><div><h1>The Desalination Plant</h1><p>Torrent\'s second attack after Badge 5. The player and Haru get the water back to the boiler, beat Matt and Courtney, and still lose the plant.</p>'
-       '<p>This is a plan with mockups, painted from the game\'s real tiles. Nothing is in the game yet. There are <a style="color:#fff" href="#questions">three questions for you</a> at the end.</p></div>'
+       '<p>This is the plan and its mockups, painted from the game\'s real tiles. Building has started. There are <a style="color:#fff" href="#questions">two questions for you</a> at the end.</p></div>'
        '<div><div class="ba" id="ba"><img src="%s" alt="The plant before the explosion"><img src="%s" alt="The same place afterwards: a crater with the sea in it"><i></i></div>'
        '<label class="slide" for="cut">Before<input id="cut" type="range" min="0" max="100" value="50" aria-label="Slide between before and after">After</label></div></div></header>' % (plain("04"), plain("05")),
-       "<nav>" + "".join('<a href="#%s">%s</a>' % s[:2] for s in SECTIONS) + '<a href="#build">Building it</a><a href="#questions">Questions</a></nav>']
+       "<nav>" + "".join('<a href="#%s">%s</a>' % s[:2] for s in SECTIONS) + '<a href="#build">Building it</a><a href="#next">What\'s next</a><a href="#questions">Questions</a></nav>']
 for i, (k, t, text, pics) in enumerate(SECTIONS):
     out.append('<section class="band%s" id="%s"><div><h2>%s</h2>%s<div class="pics">%s</div></div></section>' % (" sand" if i % 2 else "", k, t, text, "".join(fig(*p) for p in pics)))
 out.append('''<section class="band sand" id="build"><div><h2>Building it</h2><ul>
@@ -120,7 +119,10 @@ out.append('''<section class="band sand" id="build"><div><h2>Building it</h2><ul
 <li><b>It needs</b> 21 free Trainer slots, about 14 flags, one variable, one new map group and a new partner entry for Haru.</li>
 <li><b>Eight phases:</b> tilesets, the way there, Inka in the dark, the plant, the valve hall, the battle, the ending, then joining it to the Power Plant half.</li></ul>
 <p>I assumed nobody dies, there's no real timer, and the player can come back to the ruin. Inka's Gym shuts at the Power Plant's bang, so Frea's Badge waits for this story. The dialogue and the full plan are in <code>docs/orchid/desalination_plant.md</code>.</p></div></section>''')
-out.append('<section class="band" id="questions"><div><h2>Questions for you</h2><ol>%s</ol></div></section>' % "".join("<li><b>%s</b>%s</li>" % q for q in QUESTIONS))
+out.append('''<section class="band" id="next"><div><h2>What it leads to</h2>
+<p>The plant is never rebuilt, and the whole region goes onto tight water limits. Officials go round Changu and the small towns, asking people to approve digging for aquifers in the North Tosa Reserve and a new water plant near Kantu Falls. <b>The locals are split over it.</b></p>
+<p>The site is under construction until just before the player beats the Elite Four. Courtney comes back there, and has to be fought off in the cave at the top of Kantu Peak before the last encounter with Matt in Tosa. This gets a plan of its own.</p></div></section>''')
+out.append('<section class="band sand" id="questions"><div><h2>Questions for you</h2><ol>%s</ol></div></section>' % "".join("<li><b>%s</b>%s</li>" % q for q in QUESTIONS))
 out.append('''<script>{const c=document.getElementById('cut'),b=document.getElementById('ba'),s=()=>b.style.setProperty('--x',100-c.value+'%');c.addEventListener('input',s);s();
 for(const p of document.querySelectorAll('.pic'))p.addEventListener('click',()=>p.classList.toggle('big'))}</script></body></html>''')
 open(sys.argv[1], "w").write("".join(out))
