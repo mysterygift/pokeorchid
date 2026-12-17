@@ -133,6 +133,19 @@ void WaterPetition_GetResult(void)
         gSpecialVar_Result = WATER_PETITION_PASSED;
 }
 
+// VAR_RESULT = which of sPetitionTowns this is
+void WaterPetition_GetTown(void)
+{
+    u32 i, map = gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8);
+
+    for (i = 0; i < ARRAY_COUNT(sPetitionTowns); i++)
+    {
+        if (map == sPetitionTowns[i].town)
+            break;
+    }
+    gSpecialVar_Result = i;
+}
+
 static void SetHidden(u32 flag, bool32 hidden)
 {
     if (hidden)

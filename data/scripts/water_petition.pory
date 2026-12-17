@@ -104,7 +104,26 @@ script(local) WaterPetition_EventScript_Sign {
         }
         call(WaterPetition_EventScript_Ask)
     } else {
+        call(WaterPetition_EventScript_ClerkChat)
         call(WaterPetition_EventScript_AskAgain)
+    }
+    return
+}
+
+// It's the same clerk in every town, and they've been sitting there all day
+script(local) WaterPetition_EventScript_ClerkChat {
+    callnative(WaterPetition_GetTown)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            msgbox(format("Clerk: I sharpened forty pencils for today.\pClerk: Then they told me it had to be ink."), MSGBOX_DEFAULT)
+        case 1:
+            msgbox(format("Clerk: I carried this table up the hill by myself. The table folds, but I don't."), MSGBOX_DEFAULT)
+        case 2:
+            msgbox(format("Clerk: Somebody signed with a carrot. I've put it down as “not yet”."), MSGBOX_DEFAULT)
+        case 3:
+            msgbox(format("Clerk: The Professor corrected our leaflet twice. Both times were fair."), MSGBOX_DEFAULT)
+        case 4:
+            msgbox(format("Clerk: A Roselia has fallen asleep on the spare pens. We're managing."), MSGBOX_DEFAULT)
     }
     return
 }

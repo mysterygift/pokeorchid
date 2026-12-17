@@ -33,6 +33,8 @@ script BuraCity_EventScript_Npc3 {
 script BuraCity_EventScript_Npc4 {
     if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
         msgbox(format("We've got real plates again, and the extra soup is free!"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("One coin from every bowl goes to the new plant. Nobody's complained, lah!"), MSGBOX_NPC)
     } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
         msgbox(format("You'll get a paper plate. There's no water for the washing-up, lah."), MSGBOX_NPC)
     } else {

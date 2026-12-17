@@ -9,8 +9,8 @@
 #define WATER_PLANT_DIGGING          3
 #define WATER_PLANT_BUILDING         4
 #define WATER_PLANT_WARM_RIVER       5 // the river at Kantu Falls is warm
-#define WATER_PLANT_COURTNEY_BEATEN  6
-#define WATER_PLANT_OPEN             7 // the limits are over
+#define WATER_PLANT_COURTNEY_BEATEN  6 // the work at Kantu Falls stops for good, and the Desalination Plant is being rebuilt by Inka City
+#define WATER_PLANT_OPEN             7 // the rebuilt plant at Inka City is running, the limits are over and the Reserve's wells are filled in
 #define WATER_PLANT_STAGE_COUNT      8
 
 // VAR_WATER_PETITION: what the player signed. They can change it until WATER_PLANT_APPROVED, and it's kept for good

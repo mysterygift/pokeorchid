@@ -158,7 +158,9 @@ script SenokoCity_EventScript_Npc4 {
     if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
         msgbox(format("I was counting the turbines again and they all STOPPED. I didn't do it!"), MSGBOX_NPC)
     } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
-        msgbox(format("We've got forty-one turbines, and one's just for the pumps at Kantu."), MSGBOX_NPC)
+        msgbox(format("We've got forty-one turbines, and one's just for the new plant at Inka."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("The new plant won't burn a thing! It'll run on our turbines. I told them all."), MSGBOX_NPC)
     } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
         msgbox(format("We've all the power you like, and there's not a drop to pump with it."), MSGBOX_NPC)
     } elif (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_SAVED) {

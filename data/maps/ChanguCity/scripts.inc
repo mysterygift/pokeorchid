@@ -34,10 +34,13 @@ ChanguCity_EventScript_Npc1::
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq ChanguCity_EventScript_Npc1_1
 # 23 "data/maps/ChanguCity/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
+	goto_if_eq ChanguCity_EventScript_Npc1_2
+# 25 "data/maps/ChanguCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
-	goto_if_ge ChanguCity_EventScript_Npc1_2
-# 26 "data/maps/ChanguCity/scripts.pory"
-	msgbox ChanguCity_EventScript_Npc1_Text_2, MSGBOX_NPC
+	goto_if_ge ChanguCity_EventScript_Npc1_3
+# 28 "data/maps/ChanguCity/scripts.pory"
+	msgbox ChanguCity_EventScript_Npc1_Text_3, MSGBOX_NPC
 	return
 
 ChanguCity_EventScript_Npc1_1:
@@ -50,58 +53,63 @@ ChanguCity_EventScript_Npc1_2:
 	msgbox ChanguCity_EventScript_Npc1_Text_1, MSGBOX_NPC
 	return
 
+ChanguCity_EventScript_Npc1_3:
+# 26 "data/maps/ChanguCity/scripts.pory"
+	msgbox ChanguCity_EventScript_Npc1_Text_2, MSGBOX_NPC
+	return
+
 
 ChanguCity_EventScript_Npc2::
-# 31 "data/maps/ChanguCity/scripts.pory"
+# 33 "data/maps/ChanguCity/scripts.pory"
 	msgbox ChanguCity_EventScript_Npc2_Text_0, MSGBOX_NPC
 	return
 
 
 ChanguCity_EventScript_Npc3::
-# 35 "data/maps/ChanguCity/scripts.pory"
+# 37 "data/maps/ChanguCity/scripts.pory"
 	msgbox ChanguCity_EventScript_Npc3_Text_0, MSGBOX_NPC
 	return
 
 
 ChanguCity_EventScript_Npc4::
-# 39 "data/maps/ChanguCity/scripts.pory"
+# 41 "data/maps/ChanguCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_NONE
 	goto_if_eq ChanguCity_EventScript_Npc4_1
-# 39 "data/maps/ChanguCity/scripts.pory"
+# 41 "data/maps/ChanguCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq ChanguCity_EventScript_Npc4_1
-# 41 "data/maps/ChanguCity/scripts.pory"
+# 43 "data/maps/ChanguCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
 	goto_if_ge ChanguCity_EventScript_Npc4_2
-# 44 "data/maps/ChanguCity/scripts.pory"
+# 46 "data/maps/ChanguCity/scripts.pory"
 	msgbox ChanguCity_EventScript_Npc4_Text_2, MSGBOX_NPC
 	return
 
 ChanguCity_EventScript_Npc4_1:
-# 40 "data/maps/ChanguCity/scripts.pory"
+# 42 "data/maps/ChanguCity/scripts.pory"
 	msgbox ChanguCity_EventScript_Npc4_Text_0, MSGBOX_NPC
 	return
 
 ChanguCity_EventScript_Npc4_2:
-# 42 "data/maps/ChanguCity/scripts.pory"
+# 44 "data/maps/ChanguCity/scripts.pory"
 	msgbox ChanguCity_EventScript_Npc4_Text_1, MSGBOX_NPC
 	return
 
 
 ChanguCity_EventScript_Npc5::
-# 49 "data/maps/ChanguCity/scripts.pory"
+# 51 "data/maps/ChanguCity/scripts.pory"
 	msgbox ChanguCity_EventScript_Npc5_Text_0, MSGBOX_NPC
 	return
 
 
 ChanguCity_EventScript_CafeSign::
-# 53 "data/maps/ChanguCity/scripts.pory"
+# 55 "data/maps/ChanguCity/scripts.pory"
 	msgbox ChanguCity_EventScript_CafeSign_Text_0, MSGBOX_SIGN
 	return
 
 
 ChanguCity_EventScript_CafeTerracePatron::
-# 57 "data/maps/ChanguCity/scripts.pory"
+# 59 "data/maps/ChanguCity/scripts.pory"
 	msgbox ChanguCity_EventScript_CafeTerracePatron_Text_0, MSGBOX_NPC
 	return
 
@@ -128,56 +136,61 @@ ChanguCity_EventScript_Npc1_Text_0:
 
 ChanguCity_EventScript_Npc1_Text_1:
 # 24 "data/maps/ChanguCity/scripts.pory"
-	.string "We must synergise, innovate, and flush\n"
-	.string "only when necessary!$"
+	.string "My firm's sponsoring a swamp! It looks\n"
+	.string "wonderful in the annual report.$"
 
 ChanguCity_EventScript_Npc1_Text_2:
 # 26 "data/maps/ChanguCity/scripts.pory"
+	.string "We must synergise, innovate, and flush\n"
+	.string "only when necessary!$"
+
+ChanguCity_EventScript_Npc1_Text_3:
+# 28 "data/maps/ChanguCity/scripts.pory"
 	.string "Synergise! Innovate! Profit!\p"
 	.string "Sorry, force of habit. I fly in every\n"
 	.string "Monday for meetings.$"
 
 ChanguCity_EventScript_Npc2_Text_0:
-# 31 "data/maps/ChanguCity/scripts.pory"
+# 33 "data/maps/ChanguCity/scripts.pory"
 	.string "The airport's just up Route 306. They\n"
 	.string "call Changu the gateway to Tosa. So far\l"
 	.string "it's mostly office blocks.$"
 
 ChanguCity_EventScript_Npc3_Text_0:
-# 35 "data/maps/ChanguCity/scripts.pory"
+# 37 "data/maps/ChanguCity/scripts.pory"
 	.string "Our Gym Leader Larry was sent over from\n"
 	.string "Paldea by their Champion. He seems…\l"
 	.string "tired. Very, very tired.$"
 
 ChanguCity_EventScript_Npc4_Text_0:
-# 40 "data/maps/ChanguCity/scripts.pory"
+# 42 "data/maps/ChanguCity/scripts.pory"
 	.string "I saw Larry at the hawker stall eating\n"
 	.string "the same set lunch as yesterday. And\l"
 	.string "the day before.$"
 
 ChanguCity_EventScript_Npc4_Text_1:
-# 42 "data/maps/ChanguCity/scripts.pory"
+# 44 "data/maps/ChanguCity/scripts.pory"
 	.string "Larry's saving ten minutes a day by\n"
 	.string "washing less. He spends them asleep.$"
 
 ChanguCity_EventScript_Npc4_Text_2:
-# 44 "data/maps/ChanguCity/scripts.pory"
+# 46 "data/maps/ChanguCity/scripts.pory"
 	.string "Larry's set lunch comes without the\n"
 	.string "soup now. He ate it just the same.$"
 
 ChanguCity_EventScript_Npc5_Text_0:
-# 49 "data/maps/ChanguCity/scripts.pory"
+# 51 "data/maps/ChanguCity/scripts.pory"
 	.string "Customs has tightened up. Too many\n"
 	.string "Pokémon have been coming in without\l"
 	.string "import permits lately.$"
 
 ChanguCity_EventScript_CafeSign_Text_0:
-# 53 "data/maps/ChanguCity/scripts.pory"
+# 55 "data/maps/ChanguCity/scripts.pory"
 	.string "BATTLE CAFÉ\n"
 	.string "Kopi, kaya toast and a seat between\l"
 	.string "flights.$"
 
 ChanguCity_EventScript_CafeTerracePatron_Text_0:
-# 57 "data/maps/ChanguCity/scripts.pory"
+# 59 "data/maps/ChanguCity/scripts.pory"
 	.string "Best seat in Changu. You can watch the\n"
 	.string "planes come in over the rooftops.$"

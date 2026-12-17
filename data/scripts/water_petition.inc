@@ -158,6 +158,8 @@ WaterPetition_EventScript_Sign:
 	compare VAR_WATER_PETITION, WATER_PETITION_NOT_SIGNED
 	goto_if_eq WaterPetition_EventScript_Sign_3
 # 107 "data/scripts/water_petition.pory"
+	call WaterPetition_EventScript_ClerkChat
+# 108 "data/scripts/water_petition.pory"
 	call WaterPetition_EventScript_AskAgain
 WaterPetition_EventScript_Sign_1:
 	return
@@ -181,530 +183,574 @@ WaterPetition_EventScript_Sign_8:
 	goto WaterPetition_EventScript_Sign_7
 
 
+WaterPetition_EventScript_ClerkChat:
+# 115 "data/scripts/water_petition.pory"
+	callnative WaterPetition_GetTown
+# 116 "data/scripts/water_petition.pory"
+	switch VAR_RESULT
+# 117 "data/scripts/water_petition.pory"
+	case 0, WaterPetition_EventScript_ClerkChat_3
+# 119 "data/scripts/water_petition.pory"
+	case 1, WaterPetition_EventScript_ClerkChat_4
+# 121 "data/scripts/water_petition.pory"
+	case 2, WaterPetition_EventScript_ClerkChat_5
+# 123 "data/scripts/water_petition.pory"
+	case 3, WaterPetition_EventScript_ClerkChat_6
+# 125 "data/scripts/water_petition.pory"
+	case 4, WaterPetition_EventScript_ClerkChat_7
+WaterPetition_EventScript_ClerkChat_1:
+	return
+
+WaterPetition_EventScript_ClerkChat_3:
+# 118 "data/scripts/water_petition.pory"
+	msgbox WaterPetition_EventScript_ClerkChat_Text_0, MSGBOX_DEFAULT
+	goto WaterPetition_EventScript_ClerkChat_1
+
+WaterPetition_EventScript_ClerkChat_4:
+# 120 "data/scripts/water_petition.pory"
+	msgbox WaterPetition_EventScript_ClerkChat_Text_1, MSGBOX_DEFAULT
+	goto WaterPetition_EventScript_ClerkChat_1
+
+WaterPetition_EventScript_ClerkChat_5:
+# 122 "data/scripts/water_petition.pory"
+	msgbox WaterPetition_EventScript_ClerkChat_Text_2, MSGBOX_DEFAULT
+	goto WaterPetition_EventScript_ClerkChat_1
+
+WaterPetition_EventScript_ClerkChat_6:
+# 124 "data/scripts/water_petition.pory"
+	msgbox WaterPetition_EventScript_ClerkChat_Text_3, MSGBOX_DEFAULT
+	goto WaterPetition_EventScript_ClerkChat_1
+
+WaterPetition_EventScript_ClerkChat_7:
+# 126 "data/scripts/water_petition.pory"
+	msgbox WaterPetition_EventScript_ClerkChat_Text_4, MSGBOX_DEFAULT
+	goto WaterPetition_EventScript_ClerkChat_1
+
+
 ChanguCity_EventScript_PetitionClerk::
-# 114 "data/scripts/water_petition.pory"
+# 133 "data/scripts/water_petition.pory"
 	goto_if_set FLAG_WATER_PETITION_LAUNCHED, ChanguCity_EventScript_PetitionClerk_2
 ChanguCity_EventScript_PetitionClerk_1:
-# 117 "data/scripts/water_petition.pory"
+# 136 "data/scripts/water_petition.pory"
 	goto WaterPetition_EventScript_LaunchFromSouth
 	return
 
 ChanguCity_EventScript_PetitionClerk_2:
-# 115 "data/scripts/water_petition.pory"
+# 134 "data/scripts/water_petition.pory"
 	goto WaterPetition_EventScript_Clerk
 	goto ChanguCity_EventScript_PetitionClerk_1
 
 
 WaterPetition_EventScript_Ask:
-# 121 "data/scripts/water_petition.pory"
+# 140 "data/scripts/water_petition.pory"
 	message WaterPetition_EventScript_Ask_Text_0
-# 122 "data/scripts/water_petition.pory"
+# 141 "data/scripts/water_petition.pory"
 	waitmessage
-# 123 "data/scripts/water_petition.pory"
+# 142 "data/scripts/water_petition.pory"
 	dynmultichoice 19, 5, FALSE, 3, 2, DYN_MULTICHOICE_CB_NONE, WaterPetition_EventScript_Ask_Text_1, WaterPetition_EventScript_Ask_Text_2, WaterPetition_EventScript_Ask_Text_3
-# 124 "data/scripts/water_petition.pory"
+# 143 "data/scripts/water_petition.pory"
 	switch VAR_RESULT
-# 125 "data/scripts/water_petition.pory"
+# 144 "data/scripts/water_petition.pory"
 	case 0, WaterPetition_EventScript_Ask_3
-# 130 "data/scripts/water_petition.pory"
+# 149 "data/scripts/water_petition.pory"
 	case 1, WaterPetition_EventScript_Ask_4
-# 136 "data/scripts/water_petition.pory"
+# 155 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_Ask_Text_6, MSGBOX_DEFAULT
 WaterPetition_EventScript_Ask_1:
 	return
 
 WaterPetition_EventScript_Ask_3:
-# 126 "data/scripts/water_petition.pory"
+# 145 "data/scripts/water_petition.pory"
 	setvar VAR_WATER_PETITION, WATER_PETITION_FOR
-# 127 "data/scripts/water_petition.pory"
+# 146 "data/scripts/water_petition.pory"
 	playse SE_PIN
-# 128 "data/scripts/water_petition.pory"
+# 147 "data/scripts/water_petition.pory"
 	waitse
-# 129 "data/scripts/water_petition.pory"
+# 148 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_Ask_Text_4, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_Ask_1
 
 WaterPetition_EventScript_Ask_4:
-# 131 "data/scripts/water_petition.pory"
+# 150 "data/scripts/water_petition.pory"
 	setvar VAR_WATER_PETITION, WATER_PETITION_AGAINST
-# 132 "data/scripts/water_petition.pory"
+# 151 "data/scripts/water_petition.pory"
 	playse SE_PIN
-# 133 "data/scripts/water_petition.pory"
+# 152 "data/scripts/water_petition.pory"
 	waitse
-# 134 "data/scripts/water_petition.pory"
+# 153 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_Ask_Text_5, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_Ask_1
 
 
 WaterPetition_EventScript_AskAgain:
-# 142 "data/scripts/water_petition.pory"
+# 161 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq WaterPetition_EventScript_AskAgain_2
-# 145 "data/scripts/water_petition.pory"
+# 164 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_AskAgain_Text_1, MSGBOX_YESNO
 WaterPetition_EventScript_AskAgain_1:
-# 147 "data/scripts/water_petition.pory"
+# 166 "data/scripts/water_petition.pory"
 	compare VAR_RESULT, YES
 	goto_if_ne WaterPetition_EventScript_AskAgain_6
-# 151 "data/scripts/water_petition.pory"
+# 170 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq WaterPetition_EventScript_AskAgain_9
-# 154 "data/scripts/water_petition.pory"
+# 173 "data/scripts/water_petition.pory"
 	setvar VAR_WATER_PETITION, WATER_PETITION_FOR
 WaterPetition_EventScript_AskAgain_8:
-# 156 "data/scripts/water_petition.pory"
+# 175 "data/scripts/water_petition.pory"
 	playse SE_PIN
-# 157 "data/scripts/water_petition.pory"
+# 176 "data/scripts/water_petition.pory"
 	waitse
-# 158 "data/scripts/water_petition.pory"
+# 177 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_AskAgain_Text_3, MSGBOX_DEFAULT
 	return
 
 WaterPetition_EventScript_AskAgain_2:
-# 143 "data/scripts/water_petition.pory"
+# 162 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_AskAgain_Text_0, MSGBOX_YESNO
 	goto WaterPetition_EventScript_AskAgain_1
 
 WaterPetition_EventScript_AskAgain_6:
-# 148 "data/scripts/water_petition.pory"
+# 167 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_AskAgain_Text_2, MSGBOX_DEFAULT
 	return
 
 WaterPetition_EventScript_AskAgain_9:
-# 152 "data/scripts/water_petition.pory"
+# 171 "data/scripts/water_petition.pory"
 	setvar VAR_WATER_PETITION, WATER_PETITION_AGAINST
 	goto WaterPetition_EventScript_AskAgain_8
 
 
 WaterPetition_EventScript_ClerkResult:
-# 165 "data/scripts/water_petition.pory"
+# 184 "data/scripts/water_petition.pory"
 	callnative WaterPetition_GetResult
-# 166 "data/scripts/water_petition.pory"
+# 185 "data/scripts/water_petition.pory"
 	compare VAR_RESULT, WATER_PETITION_REFUSED
 	goto_if_eq WaterPetition_EventScript_ClerkResult_2
-# 169 "data/scripts/water_petition.pory"
+# 188 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_ClerkResult_Text_1, MSGBOX_DEFAULT
 WaterPetition_EventScript_ClerkResult_1:
-# 171 "data/scripts/water_petition.pory"
+# 190 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq WaterPetition_EventScript_ClerkResult_6
-# 173 "data/scripts/water_petition.pory"
+# 192 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_AGAINST
 	goto_if_eq WaterPetition_EventScript_ClerkResult_7
-# 176 "data/scripts/water_petition.pory"
+# 195 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_ClerkResult_Text_4, MSGBOX_DEFAULT
 WaterPetition_EventScript_ClerkResult_5:
 	return
 
 WaterPetition_EventScript_ClerkResult_2:
-# 167 "data/scripts/water_petition.pory"
+# 186 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_ClerkResult_Text_0, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_ClerkResult_1
 
 WaterPetition_EventScript_ClerkResult_6:
-# 172 "data/scripts/water_petition.pory"
+# 191 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_ClerkResult_Text_2, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_ClerkResult_5
 
 WaterPetition_EventScript_ClerkResult_7:
-# 174 "data/scripts/water_petition.pory"
+# 193 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_ClerkResult_Text_3, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_ClerkResult_5
 
 
 ChanguCity_EventScript_Quek::
-# 182 "data/scripts/water_petition.pory"
+# 201 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
 	goto_if_eq ChanguCity_EventScript_Quek_3
 ChanguCity_EventScript_Quek_1:
-# 185 "data/scripts/water_petition.pory"
+# 204 "data/scripts/water_petition.pory"
 	lock
-# 186 "data/scripts/water_petition.pory"
+# 205 "data/scripts/water_petition.pory"
 	faceplayer
-# 187 "data/scripts/water_petition.pory"
+# 206 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
 	goto_if_eq ChanguCity_EventScript_Quek_7
-# 189 "data/scripts/water_petition.pory"
+# 208 "data/scripts/water_petition.pory"
 	goto_if_set FLAG_WATER_PETITION_RESULT, ChanguCity_EventScript_Quek_8
-# 192 "data/scripts/water_petition.pory"
+# 211 "data/scripts/water_petition.pory"
 	call WaterPetition_EventScript_QuekResult
 ChanguCity_EventScript_Quek_6:
-# 194 "data/scripts/water_petition.pory"
+# 213 "data/scripts/water_petition.pory"
 	release
 	return
 
 ChanguCity_EventScript_Quek_2:
-# 183 "data/scripts/water_petition.pory"
+# 202 "data/scripts/water_petition.pory"
 	goto WaterPetition_EventScript_LaunchFromSouth
 	goto ChanguCity_EventScript_Quek_1
 
 ChanguCity_EventScript_Quek_3:
-# 182 "data/scripts/water_petition.pory"
+# 201 "data/scripts/water_petition.pory"
 	goto_if_unset FLAG_WATER_PETITION_LAUNCHED, ChanguCity_EventScript_Quek_2
 	goto ChanguCity_EventScript_Quek_1
 
 ChanguCity_EventScript_Quek_7:
-# 188 "data/scripts/water_petition.pory"
+# 207 "data/scripts/water_petition.pory"
 	msgbox ChanguCity_EventScript_Quek_Text_0, MSGBOX_DEFAULT
 	goto ChanguCity_EventScript_Quek_6
 
 ChanguCity_EventScript_Quek_8:
-# 190 "data/scripts/water_petition.pory"
+# 209 "data/scripts/water_petition.pory"
 	call WaterPetition_EventScript_QuekAfterwards
 	goto ChanguCity_EventScript_Quek_6
 
 
 WaterPetition_EventScript_QuekResult:
-# 198 "data/scripts/water_petition.pory"
+# 217 "data/scripts/water_petition.pory"
 	callnative WaterPetition_GetResult
-# 199 "data/scripts/water_petition.pory"
+# 218 "data/scripts/water_petition.pory"
 	compare VAR_RESULT, WATER_PETITION_REFUSED
 	goto_if_eq WaterPetition_EventScript_QuekResult_2
-# 203 "data/scripts/water_petition.pory"
+# 222 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekResult_Text_2, MSGBOX_DEFAULT
-# 204 "data/scripts/water_petition.pory"
+# 223 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekResult_Text_3, MSGBOX_DEFAULT
 WaterPetition_EventScript_QuekResult_1:
-# 206 "data/scripts/water_petition.pory"
+# 225 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_AGAINST
 	goto_if_eq WaterPetition_EventScript_QuekResult_6
-# 213 "data/scripts/water_petition.pory"
+# 232 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_NOT_SIGNED
 	goto_if_eq WaterPetition_EventScript_QuekResult_7
 WaterPetition_EventScript_QuekResult_5:
-# 216 "data/scripts/water_petition.pory"
+# 235 "data/scripts/water_petition.pory"
 	setflag FLAG_WATER_PETITION_RESULT
-# 217 "data/scripts/water_petition.pory"
+# 236 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq WaterPetition_EventScript_QuekResult_11
 WaterPetition_EventScript_QuekResult_10:
 	return
 
 WaterPetition_EventScript_QuekResult_2:
-# 200 "data/scripts/water_petition.pory"
+# 219 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekResult_Text_0, MSGBOX_DEFAULT
-# 201 "data/scripts/water_petition.pory"
+# 220 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekResult_Text_1, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_QuekResult_1
 
 WaterPetition_EventScript_QuekResult_6:
-# 207 "data/scripts/water_petition.pory"
+# 226 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekResult_Text_4, MSGBOX_DEFAULT
-# 208 "data/scripts/water_petition.pory"
+# 227 "data/scripts/water_petition.pory"
 	callnative WaterPetition_GetResult
-# 209 "data/scripts/water_petition.pory"
+# 228 "data/scripts/water_petition.pory"
 	compare VAR_RESULT, WATER_PETITION_PASSED
 	goto_if_eq WaterPetition_EventScript_QuekResult_14
 WaterPetition_EventScript_QuekResult_13:
-# 212 "data/scripts/water_petition.pory"
+# 231 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekResult_Text_6, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_QuekResult_5
 
 WaterPetition_EventScript_QuekResult_7:
-# 214 "data/scripts/water_petition.pory"
+# 233 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekResult_Text_7, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_QuekResult_5
 
 WaterPetition_EventScript_QuekResult_11:
-# 218 "data/scripts/water_petition.pory"
+# 237 "data/scripts/water_petition.pory"
 	call WaterPetition_EventScript_QuekPresent
 	goto WaterPetition_EventScript_QuekResult_10
 
 WaterPetition_EventScript_QuekResult_14:
-# 210 "data/scripts/water_petition.pory"
+# 229 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekResult_Text_5, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_QuekResult_13
 
 
 WaterPetition_EventScript_QuekPresent:
-# 224 "data/scripts/water_petition.pory"
+# 243 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekPresent_Text_0, MSGBOX_DEFAULT
-# 225 "data/scripts/water_petition.pory"
+# 244 "data/scripts/water_petition.pory"
 	giveitem ITEM_SOFT_SAND
-# 226 "data/scripts/water_petition.pory"
+# 245 "data/scripts/water_petition.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq WaterPetition_EventScript_QuekPresent_2
-# 230 "data/scripts/water_petition.pory"
+# 249 "data/scripts/water_petition.pory"
 	setflag FLAG_WATER_PETITION_PRESENT
 	return
 
 WaterPetition_EventScript_QuekPresent_2:
-# 227 "data/scripts/water_petition.pory"
+# 246 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekPresent_Text_1, MSGBOX_DEFAULT
 	return
 
 
 WaterPetition_EventScript_QuekAfterwards:
-# 235 "data/scripts/water_petition.pory"
+# 254 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq WaterPetition_EventScript_QuekAfterwards_3
 WaterPetition_EventScript_QuekAfterwards_1:
-# 238 "data/scripts/water_petition.pory"
+# 257 "data/scripts/water_petition.pory"
 	callnative WaterPetition_GetResult
-# 239 "data/scripts/water_petition.pory"
+# 258 "data/scripts/water_petition.pory"
 	compare VAR_RESULT, WATER_PETITION_REFUSED
 	goto_if_eq WaterPetition_EventScript_QuekAfterwards_7
-# 241 "data/scripts/water_petition.pory"
+# 260 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_APPROVED
 	goto_if_eq WaterPetition_EventScript_QuekAfterwards_8
-# 244 "data/scripts/water_petition.pory"
+# 263 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekAfterwards_Text_2, MSGBOX_DEFAULT
 WaterPetition_EventScript_QuekAfterwards_6:
 	return
 
 WaterPetition_EventScript_QuekAfterwards_2:
-# 236 "data/scripts/water_petition.pory"
+# 255 "data/scripts/water_petition.pory"
 	goto WaterPetition_EventScript_QuekPresent
 	goto WaterPetition_EventScript_QuekAfterwards_1
 
 WaterPetition_EventScript_QuekAfterwards_3:
-# 235 "data/scripts/water_petition.pory"
+# 254 "data/scripts/water_petition.pory"
 	goto_if_unset FLAG_WATER_PETITION_PRESENT, WaterPetition_EventScript_QuekAfterwards_2
 	goto WaterPetition_EventScript_QuekAfterwards_1
 
 WaterPetition_EventScript_QuekAfterwards_7:
-# 240 "data/scripts/water_petition.pory"
+# 259 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekAfterwards_Text_0, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_QuekAfterwards_6
 
 WaterPetition_EventScript_QuekAfterwards_8:
-# 242 "data/scripts/water_petition.pory"
+# 261 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_QuekAfterwards_Text_1, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_QuekAfterwards_6
 
 
 ChanguCity_EventScript_PetitionWoman::
-# 252 "data/scripts/water_petition.pory"
+# 271 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq ChanguCity_EventScript_PetitionWoman_1
-# 254 "data/scripts/water_petition.pory"
+# 273 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_AGAINST
 	goto_if_eq ChanguCity_EventScript_PetitionWoman_2
-# 257 "data/scripts/water_petition.pory"
+# 276 "data/scripts/water_petition.pory"
 	msgbox ChanguCity_EventScript_PetitionWoman_Text_2, MSGBOX_NPC
 	return
 
 ChanguCity_EventScript_PetitionWoman_1:
-# 253 "data/scripts/water_petition.pory"
+# 272 "data/scripts/water_petition.pory"
 	msgbox ChanguCity_EventScript_PetitionWoman_Text_0, MSGBOX_NPC
 	return
 
 ChanguCity_EventScript_PetitionWoman_2:
-# 255 "data/scripts/water_petition.pory"
+# 274 "data/scripts/water_petition.pory"
 	msgbox ChanguCity_EventScript_PetitionWoman_Text_1, MSGBOX_NPC
 	return
 
 
 ChanguCity_EventScript_PetitionRanger::
-# 262 "data/scripts/water_petition.pory"
+# 281 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_AGAINST
 	goto_if_eq ChanguCity_EventScript_PetitionRanger_1
-# 264 "data/scripts/water_petition.pory"
+# 283 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq ChanguCity_EventScript_PetitionRanger_2
-# 267 "data/scripts/water_petition.pory"
+# 286 "data/scripts/water_petition.pory"
 	msgbox ChanguCity_EventScript_PetitionRanger_Text_2, MSGBOX_NPC
 	return
 
 ChanguCity_EventScript_PetitionRanger_1:
-# 263 "data/scripts/water_petition.pory"
+# 282 "data/scripts/water_petition.pory"
 	msgbox ChanguCity_EventScript_PetitionRanger_Text_0, MSGBOX_NPC
 	return
 
 ChanguCity_EventScript_PetitionRanger_2:
-# 265 "data/scripts/water_petition.pory"
+# 284 "data/scripts/water_petition.pory"
 	msgbox ChanguCity_EventScript_PetitionRanger_Text_1, MSGBOX_NPC
 	return
 
 
 ChanguCity_EventScript_PetitionRep::
-# 272 "data/scripts/water_petition.pory"
+# 291 "data/scripts/water_petition.pory"
 	msgbox ChanguCity_EventScript_PetitionRep_Text_0, MSGBOX_NPC
 	return
 
 
 ChanguCity_EventScript_PetitionOldMan::
-# 276 "data/scripts/water_petition.pory"
+# 295 "data/scripts/water_petition.pory"
 	msgbox ChanguCity_EventScript_PetitionOldMan_Text_0, MSGBOX_NPC
 	return
 
 
 FaberTown_EventScript_PetitionMeru::
-# 282 "data/scripts/water_petition.pory"
+# 301 "data/scripts/water_petition.pory"
 	lock
-# 283 "data/scripts/water_petition.pory"
+# 302 "data/scripts/water_petition.pory"
 	faceplayer
-# 284 "data/scripts/water_petition.pory"
+# 303 "data/scripts/water_petition.pory"
 	msgbox FaberTown_EventScript_PetitionMeru_Text_0, MSGBOX_DEFAULT
-# 285 "data/scripts/water_petition.pory"
+# 304 "data/scripts/water_petition.pory"
 	msgbox FaberTown_EventScript_PetitionMeru_Text_1, MSGBOX_DEFAULT
-# 286 "data/scripts/water_petition.pory"
+# 305 "data/scripts/water_petition.pory"
 	release
 	return
 
 
 FaberTown_EventScript_PetitionOldWoman::
-# 290 "data/scripts/water_petition.pory"
+# 309 "data/scripts/water_petition.pory"
 	lock
-# 291 "data/scripts/water_petition.pory"
+# 310 "data/scripts/water_petition.pory"
 	faceplayer
-# 292 "data/scripts/water_petition.pory"
+# 311 "data/scripts/water_petition.pory"
 	msgbox FaberTown_EventScript_PetitionOldWoman_Text_0, MSGBOX_DEFAULT
-# 293 "data/scripts/water_petition.pory"
+# 312 "data/scripts/water_petition.pory"
 	msgbox FaberTown_EventScript_PetitionOldWoman_Text_1, MSGBOX_DEFAULT
-# 294 "data/scripts/water_petition.pory"
+# 313 "data/scripts/water_petition.pory"
 	release
 	return
 
 
 PinestampTown_EventScript_PetitionFarmerAgainst::
-# 300 "data/scripts/water_petition.pory"
+# 319 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_AGAINST
 	goto_if_eq PinestampTown_EventScript_PetitionFarmerAgainst_1
-# 302 "data/scripts/water_petition.pory"
+# 321 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq PinestampTown_EventScript_PetitionFarmerAgainst_2
-# 305 "data/scripts/water_petition.pory"
+# 324 "data/scripts/water_petition.pory"
 	msgbox PinestampTown_EventScript_PetitionFarmerAgainst_Text_2, MSGBOX_NPC
 	return
 
 PinestampTown_EventScript_PetitionFarmerAgainst_1:
-# 301 "data/scripts/water_petition.pory"
+# 320 "data/scripts/water_petition.pory"
 	msgbox PinestampTown_EventScript_PetitionFarmerAgainst_Text_0, MSGBOX_NPC
 	return
 
 PinestampTown_EventScript_PetitionFarmerAgainst_2:
-# 303 "data/scripts/water_petition.pory"
+# 322 "data/scripts/water_petition.pory"
 	msgbox PinestampTown_EventScript_PetitionFarmerAgainst_Text_1, MSGBOX_NPC
 	return
 
 
 PinestampTown_EventScript_PetitionFarmerFor::
-# 310 "data/scripts/water_petition.pory"
+# 329 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq PinestampTown_EventScript_PetitionFarmerFor_1
-# 312 "data/scripts/water_petition.pory"
+# 331 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_AGAINST
 	goto_if_eq PinestampTown_EventScript_PetitionFarmerFor_2
-# 315 "data/scripts/water_petition.pory"
+# 334 "data/scripts/water_petition.pory"
 	msgbox PinestampTown_EventScript_PetitionFarmerFor_Text_2, MSGBOX_NPC
 	return
 
 PinestampTown_EventScript_PetitionFarmerFor_1:
-# 311 "data/scripts/water_petition.pory"
+# 330 "data/scripts/water_petition.pory"
 	msgbox PinestampTown_EventScript_PetitionFarmerFor_Text_0, MSGBOX_NPC
 	return
 
 PinestampTown_EventScript_PetitionFarmerFor_2:
-# 313 "data/scripts/water_petition.pory"
+# 332 "data/scripts/water_petition.pory"
 	msgbox PinestampTown_EventScript_PetitionFarmerFor_Text_1, MSGBOX_NPC
 	return
 
 
 TelokTown_EventScript_PetitionPalm::
-# 322 "data/scripts/water_petition.pory"
-	lock
-# 323 "data/scripts/water_petition.pory"
-	faceplayer
-# 324 "data/scripts/water_petition.pory"
-	msgbox TelokTown_EventScript_PetitionPalm_Text_0, MSGBOX_DEFAULT
-# 325 "data/scripts/water_petition.pory"
-	msgbox TelokTown_EventScript_PetitionPalm_Text_1, MSGBOX_DEFAULT
-# 326 "data/scripts/water_petition.pory"
-	release
-	return
-
-
-TimahCity_EventScript_PetitionHana::
-# 332 "data/scripts/water_petition.pory"
-	lock
-# 333 "data/scripts/water_petition.pory"
-	faceplayer
-# 334 "data/scripts/water_petition.pory"
-	msgbox TimahCity_EventScript_PetitionHana_Text_0, MSGBOX_DEFAULT
-# 335 "data/scripts/water_petition.pory"
-	msgbox TimahCity_EventScript_PetitionHana_Text_1, MSGBOX_DEFAULT
-# 336 "data/scripts/water_petition.pory"
-	release
-	return
-
-
-TimahCity_EventScript_PetitionRanger::
 # 341 "data/scripts/water_petition.pory"
 	lock
 # 342 "data/scripts/water_petition.pory"
 	faceplayer
 # 343 "data/scripts/water_petition.pory"
+	msgbox TelokTown_EventScript_PetitionPalm_Text_0, MSGBOX_DEFAULT
+# 344 "data/scripts/water_petition.pory"
+	msgbox TelokTown_EventScript_PetitionPalm_Text_1, MSGBOX_DEFAULT
+# 345 "data/scripts/water_petition.pory"
+	release
+	return
+
+
+TimahCity_EventScript_PetitionHana::
+# 351 "data/scripts/water_petition.pory"
+	lock
+# 352 "data/scripts/water_petition.pory"
+	faceplayer
+# 353 "data/scripts/water_petition.pory"
+	msgbox TimahCity_EventScript_PetitionHana_Text_0, MSGBOX_DEFAULT
+# 354 "data/scripts/water_petition.pory"
+	msgbox TimahCity_EventScript_PetitionHana_Text_1, MSGBOX_DEFAULT
+# 355 "data/scripts/water_petition.pory"
+	release
+	return
+
+
+TimahCity_EventScript_PetitionRanger::
+# 360 "data/scripts/water_petition.pory"
+	lock
+# 361 "data/scripts/water_petition.pory"
+	faceplayer
+# 362 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
 	goto_if_eq TimahCity_EventScript_PetitionRanger_2
-# 345 "data/scripts/water_petition.pory"
+# 364 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_AGAINST
 	goto_if_eq TimahCity_EventScript_PetitionRanger_5
 TimahCity_EventScript_PetitionRanger_4:
-# 348 "data/scripts/water_petition.pory"
+# 367 "data/scripts/water_petition.pory"
 	call WaterPetition_EventScript_RangerAfterwards
 TimahCity_EventScript_PetitionRanger_1:
-# 350 "data/scripts/water_petition.pory"
+# 369 "data/scripts/water_petition.pory"
 	release
 	return
 
 TimahCity_EventScript_PetitionRanger_2:
-# 344 "data/scripts/water_petition.pory"
+# 363 "data/scripts/water_petition.pory"
 	msgbox TimahCity_EventScript_PetitionRanger_Text_0, MSGBOX_DEFAULT
 	goto TimahCity_EventScript_PetitionRanger_1
 
 TimahCity_EventScript_PetitionRanger_3:
-# 346 "data/scripts/water_petition.pory"
+# 365 "data/scripts/water_petition.pory"
 	call WaterPetition_EventScript_RangerPresent
 	goto TimahCity_EventScript_PetitionRanger_1
 
 TimahCity_EventScript_PetitionRanger_5:
-# 345 "data/scripts/water_petition.pory"
+# 364 "data/scripts/water_petition.pory"
 	goto_if_unset FLAG_WATER_PETITION_PRESENT, TimahCity_EventScript_PetitionRanger_3
 	goto TimahCity_EventScript_PetitionRanger_4
 
 
 WaterPetition_EventScript_RangerPresent:
-# 354 "data/scripts/water_petition.pory"
+# 373 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_RangerPresent_Text_0, MSGBOX_DEFAULT
-# 355 "data/scripts/water_petition.pory"
+# 374 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_RangerPresent_Text_1, MSGBOX_DEFAULT
-# 356 "data/scripts/water_petition.pory"
+# 375 "data/scripts/water_petition.pory"
 	giveitem ITEM_MIRACLE_SEED
-# 357 "data/scripts/water_petition.pory"
+# 376 "data/scripts/water_petition.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq WaterPetition_EventScript_RangerPresent_2
-# 361 "data/scripts/water_petition.pory"
+# 380 "data/scripts/water_petition.pory"
 	setflag FLAG_WATER_PETITION_PRESENT
 	return
 
 WaterPetition_EventScript_RangerPresent_2:
-# 358 "data/scripts/water_petition.pory"
+# 377 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_RangerPresent_Text_2, MSGBOX_DEFAULT
 	return
 
 
 WaterPetition_EventScript_RangerAfterwards:
-# 366 "data/scripts/water_petition.pory"
+# 385 "data/scripts/water_petition.pory"
 	callnative WaterPetition_GetResult
-# 367 "data/scripts/water_petition.pory"
+# 386 "data/scripts/water_petition.pory"
 	compare VAR_RESULT, WATER_PETITION_REFUSED
 	goto_if_eq WaterPetition_EventScript_RangerAfterwards_2
-# 369 "data/scripts/water_petition.pory"
+# 388 "data/scripts/water_petition.pory"
 	compare VAR_WATER_PETITION, WATER_PETITION_FOR
 	goto_if_eq WaterPetition_EventScript_RangerAfterwards_3
-# 372 "data/scripts/water_petition.pory"
+# 391 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_RangerAfterwards_Text_2, MSGBOX_DEFAULT
 WaterPetition_EventScript_RangerAfterwards_1:
 	return
 
 WaterPetition_EventScript_RangerAfterwards_2:
-# 368 "data/scripts/water_petition.pory"
+# 387 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_RangerAfterwards_Text_0, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_RangerAfterwards_1
 
 WaterPetition_EventScript_RangerAfterwards_3:
-# 370 "data/scripts/water_petition.pory"
+# 389 "data/scripts/water_petition.pory"
 	msgbox WaterPetition_EventScript_RangerAfterwards_Text_1, MSGBOX_DEFAULT
 	goto WaterPetition_EventScript_RangerAfterwards_1
 
@@ -754,189 +800,216 @@ WaterPetition_EventScript_Sign_Text_0:
 	.string "Clerk: We're from the Tosa Water Board.\n"
 	.string "There's water under the North Reserve.$"
 
+WaterPetition_EventScript_ClerkChat_Text_0:
+# 118 "data/scripts/water_petition.pory"
+	.string "Clerk: I sharpened forty pencils for\n"
+	.string "today.\p"
+	.string "Clerk: Then they told me it had to be\n"
+	.string "ink.$"
+
+WaterPetition_EventScript_ClerkChat_Text_1:
+# 120 "data/scripts/water_petition.pory"
+	.string "Clerk: I carried this table up the hill\n"
+	.string "by myself. The table folds, but I don't.$"
+
+WaterPetition_EventScript_ClerkChat_Text_2:
+# 122 "data/scripts/water_petition.pory"
+	.string "Clerk: Somebody signed with a carrot.\n"
+	.string "I've put it down as “not yet”.$"
+
+WaterPetition_EventScript_ClerkChat_Text_3:
+# 124 "data/scripts/water_petition.pory"
+	.string "Clerk: The Professor corrected our\n"
+	.string "leaflet twice. Both times were fair.$"
+
+WaterPetition_EventScript_ClerkChat_Text_4:
+# 126 "data/scripts/water_petition.pory"
+	.string "Clerk: A Roselia has fallen asleep on\n"
+	.string "the spare pens. We're managing.$"
+
 WaterPetition_EventScript_Ask_Text_0:
-# 121 "data/scripts/water_petition.pory"
+# 140 "data/scripts/water_petition.pory"
 	.string "Clerk: Should Tosa dig in the Reserve,\n"
 	.string "and build at the falls?$"
 
 WaterPetition_EventScript_Ask_Text_1:
-# 123 "data/scripts/water_petition.pory"
+# 142 "data/scripts/water_petition.pory"
 	.string "Sign for$"
 
 WaterPetition_EventScript_Ask_Text_2:
-# 123 "data/scripts/water_petition.pory"
+# 142 "data/scripts/water_petition.pory"
 	.string "Sign against$"
 
 WaterPetition_EventScript_Ask_Text_3:
-# 123 "data/scripts/water_petition.pory"
+# 142 "data/scripts/water_petition.pory"
 	.string "Not yet$"
 
 WaterPetition_EventScript_Ask_Text_4:
-# 129 "data/scripts/water_petition.pory"
+# 148 "data/scripts/water_petition.pory"
 	.string "Clerk: Thank you. That's one more.\p"
 	.string "Clerk: Please mind the ink, because it's\n"
 	.string "still wet.$"
 
 WaterPetition_EventScript_Ask_Text_5:
-# 134 "data/scripts/water_petition.pory"
+# 153 "data/scripts/water_petition.pory"
 	.string "Clerk: Thank you. We count those too. I\n"
 	.string "do mean that.$"
 
 WaterPetition_EventScript_Ask_Text_6:
-# 136 "data/scripts/water_petition.pory"
+# 155 "data/scripts/water_petition.pory"
 	.string "Clerk: Please take your time. We're here\n"
 	.string "until they've all been counted.$"
 
 WaterPetition_EventScript_AskAgain_Text_0:
-# 143 "data/scripts/water_petition.pory"
+# 162 "data/scripts/water_petition.pory"
 	.string "Clerk: You've signed for it already.\p"
 	.string "Clerk: Would you like to cross that out\n"
 	.string "and sign against?$"
 
 WaterPetition_EventScript_AskAgain_Text_1:
-# 145 "data/scripts/water_petition.pory"
+# 164 "data/scripts/water_petition.pory"
 	.string "Clerk: You've signed against it already.\p"
 	.string "Clerk: Would you like to cross that out\n"
 	.string "and sign for it?$"
 
 WaterPetition_EventScript_AskAgain_Text_2:
-# 148 "data/scripts/water_petition.pory"
+# 167 "data/scripts/water_petition.pory"
 	.string "Clerk: Then it stays just as it is. Thank\n"
 	.string "you.$"
 
 WaterPetition_EventScript_AskAgain_Text_3:
-# 158 "data/scripts/water_petition.pory"
+# 177 "data/scripts/water_petition.pory"
 	.string "Clerk: That's done. You wouldn't be the\n"
 	.string "first today, or the last.$"
 
 WaterPetition_EventScript_ClerkResult_Text_0:
-# 167 "data/scripts/water_petition.pory"
+# 186 "data/scripts/water_petition.pory"
 	.string "Clerk: The vote didn't pass. There'll be\n"
 	.string "no digging, and no building.$"
 
 WaterPetition_EventScript_ClerkResult_Text_1:
-# 169 "data/scripts/water_petition.pory"
+# 188 "data/scripts/water_petition.pory"
 	.string "Clerk: The vote has passed. It's three\n"
 	.string "wells, though, and not five.$"
 
 WaterPetition_EventScript_ClerkResult_Text_2:
-# 172 "data/scripts/water_petition.pory"
+# 191 "data/scripts/water_petition.pory"
 	.string "Clerk: I have your name on page nine,\n"
 	.string "under “for”. We keep every page.$"
 
 WaterPetition_EventScript_ClerkResult_Text_3:
-# 174 "data/scripts/water_petition.pory"
+# 193 "data/scripts/water_petition.pory"
 	.string "Clerk: I have your name on page nine,\n"
 	.string "under “against”. We keep every page.$"
 
 WaterPetition_EventScript_ClerkResult_Text_4:
-# 176 "data/scripts/water_petition.pory"
+# 195 "data/scripts/water_petition.pory"
 	.string "Clerk: I don't think we ever got your\n"
 	.string "name. There was a line for it.$"
 
 ChanguCity_EventScript_Quek_Text_0:
-# 188 "data/scripts/water_petition.pory"
+# 207 "data/scripts/water_petition.pory"
 	.string "Quek: I have five towns and a very long\n"
 	.string "list. Thank you for stopping.$"
 
 WaterPetition_EventScript_QuekResult_Text_0:
-# 200 "data/scripts/water_petition.pory"
+# 219 "data/scripts/water_petition.pory"
 	.string "Quek: The vote didn't pass. I counted it\n"
 	.string "three times to be sure.$"
 
 WaterPetition_EventScript_QuekResult_Text_1:
-# 201 "data/scripts/water_petition.pory"
+# 220 "data/scripts/water_petition.pory"
 	.string "Quek: So there'll be no wells and no\n"
 	.string "plant. I'll have to think again.$"
 
 WaterPetition_EventScript_QuekResult_Text_2:
-# 203 "data/scripts/water_petition.pory"
+# 222 "data/scripts/water_petition.pory"
 	.string "Quek: The vote has passed, and it was\n"
 	.string "closer than I'd like.$"
 
 WaterPetition_EventScript_QuekResult_Text_3:
-# 204 "data/scripts/water_petition.pory"
+# 223 "data/scripts/water_petition.pory"
 	.string "Quek: We'll dig three wells, not five. The\n"
 	.string "temple and the pools are safe.$"
 
 WaterPetition_EventScript_QuekResult_Text_4:
-# 207 "data/scripts/water_petition.pory"
+# 226 "data/scripts/water_petition.pory"
 	.string "Quek: You signed against it, and I read\n"
 	.string "every one of those.$"
 
 WaterPetition_EventScript_QuekResult_Text_5:
-# 210 "data/scripts/water_petition.pory"
+# 229 "data/scripts/water_petition.pory"
 	.string "Quek: They're the reason it isn't five.$"
 
 WaterPetition_EventScript_QuekResult_Text_6:
-# 212 "data/scripts/water_petition.pory"
+# 231 "data/scripts/water_petition.pory"
 	.string "Quek: A Ranger in Timah City would like\n"
 	.string "to thank you. Please do go.$"
 
 WaterPetition_EventScript_QuekResult_Text_7:
-# 214 "data/scripts/water_petition.pory"
+# 233 "data/scripts/water_petition.pory"
 	.string "Quek: I never did get your name. There's\n"
 	.string "always another list, though.$"
 
 WaterPetition_EventScript_QuekPresent_Text_0:
-# 224 "data/scripts/water_petition.pory"
+# 243 "data/scripts/water_petition.pory"
 	.string "Quek: You signed for it, so please take\n"
 	.string "this. It isn't a bribe, because I asked.$"
 
 WaterPetition_EventScript_QuekPresent_Text_1:
-# 227 "data/scripts/water_petition.pory"
+# 246 "data/scripts/water_petition.pory"
 	.string "Quek: Your Bag's full. I'll look after it\n"
 	.string "for you, then.$"
 
 WaterPetition_EventScript_QuekAfterwards_Text_0:
-# 240 "data/scripts/water_petition.pory"
+# 259 "data/scripts/water_petition.pory"
 	.string "Quek: I asked a question and I got an\n"
 	.string "answer. That's how it's meant to work.$"
 
 WaterPetition_EventScript_QuekAfterwards_Text_1:
-# 242 "data/scripts/water_petition.pory"
+# 261 "data/scripts/water_petition.pory"
 	.string "Quek: They start digging soon. I'm told\n"
 	.string "I have to sign for the shovels.$"
 
 WaterPetition_EventScript_QuekAfterwards_Text_2:
-# 244 "data/scripts/water_petition.pory"
+# 263 "data/scripts/water_petition.pory"
 	.string "Quek: Three wells, all on time. I haven't\n"
 	.string "slept since the vote.$"
 
 ChanguCity_EventScript_PetitionWoman_Text_0:
-# 253 "data/scripts/water_petition.pory"
+# 272 "data/scripts/water_petition.pory"
 	.string "You signed for it too? Then I'm not the\n"
 	.string "only one washing up in a puddle.$"
 
 ChanguCity_EventScript_PetitionWoman_Text_1:
-# 255 "data/scripts/water_petition.pory"
+# 274 "data/scripts/water_petition.pory"
 	.string "You signed against it? I'm sure you had\n"
 	.string "your reasons.\p"
 	.string "I'd love to hear them after a bath.$"
 
 ChanguCity_EventScript_PetitionWoman_Text_2:
-# 257 "data/scripts/water_petition.pory"
+# 276 "data/scripts/water_petition.pory"
 	.string "She's six months old, and she's never\n"
 	.string "had a bath she could splash in.$"
 
 ChanguCity_EventScript_PetitionRanger_Text_0:
-# 263 "data/scripts/water_petition.pory"
+# 282 "data/scripts/water_petition.pory"
 	.string "You spoke up for the Reserve! It can't\n"
 	.string "thank you itself, so I will.$"
 
 ChanguCity_EventScript_PetitionRanger_Text_1:
-# 265 "data/scripts/water_petition.pory"
+# 284 "data/scripts/water_petition.pory"
 	.string "You signed for it? Well, people do need\n"
 	.string "water. I only wish they'd ask the Lotad.$"
 
 ChanguCity_EventScript_PetitionRanger_Text_2:
-# 267 "data/scripts/water_petition.pory"
+# 286 "data/scripts/water_petition.pory"
 	.string "Mend the leaks first, I say. Then fine\n"
 	.string "the hotels.\p"
 	.string "Then come and talk to us about wells.$"
 
 ChanguCity_EventScript_PetitionRep_Text_0:
-# 272 "data/scripts/water_petition.pory"
+# 291 "data/scripts/water_petition.pory"
 	.string "Why dig, when the ships are already\n"
 	.string "here? Do take a leaflet.\p"
 	.string "Marlin Co., Unit 2, the Industrial Park.\p"
@@ -944,119 +1017,119 @@ ChanguCity_EventScript_PetitionRep_Text_0:
 	.string "either.$"
 
 ChanguCity_EventScript_PetitionOldMan_Text_0:
-# 276 "data/scripts/water_petition.pory"
+# 295 "data/scripts/water_petition.pory"
 	.string "I signed for it, and then I signed\n"
 	.string "against it.\p"
 	.string "They made me choose, so I'm still\n"
 	.string "choosing.$"
 
 FaberTown_EventScript_PetitionMeru_Text_0:
-# 284 "data/scripts/water_petition.pory"
+# 303 "data/scripts/water_petition.pory"
 	.string "Meru: I carried forty buckets up here\n"
 	.string "today. That's no way to live.$"
 
 FaberTown_EventScript_PetitionMeru_Text_1:
-# 285 "data/scripts/water_petition.pory"
+# 304 "data/scripts/water_petition.pory"
 	.string "Meru: They should build it, but if one\n"
 	.string "pool goes dry, they'll answer to me.$"
 
 FaberTown_EventScript_PetitionOldWoman_Text_0:
-# 292 "data/scripts/water_petition.pory"
+# 311 "data/scripts/water_petition.pory"
 	.string "I was washed in those falls the day I\n"
 	.string "was born.$"
 
 FaberTown_EventScript_PetitionOldWoman_Text_1:
-# 293 "data/scripts/water_petition.pory"
+# 312 "data/scripts/water_petition.pory"
 	.string "Last night I washed in a cup, so don't\n"
 	.string "ask me. I don't know!$"
 
 PinestampTown_EventScript_PetitionFarmerAgainst_Text_0:
-# 301 "data/scripts/water_petition.pory"
+# 320 "data/scripts/water_petition.pory"
 	.string "You signed the same way I did.\p"
 	.string "If our spring's still running next year,\n"
 	.string "we'll know why.$"
 
 PinestampTown_EventScript_PetitionFarmerAgainst_Text_1:
-# 303 "data/scripts/water_petition.pory"
+# 322 "data/scripts/water_petition.pory"
 	.string "You signed for it, then. I won't hold it\n"
 	.string "against you.\p"
 	.string "I'll just keep an eye on my spring.$"
 
 PinestampTown_EventScript_PetitionFarmerAgainst_Text_2:
-# 305 "data/scripts/water_petition.pory"
+# 324 "data/scripts/water_petition.pory"
 	.string "Our spring's never stopped. I don't want\n"
 	.string "to find out what stops it.$"
 
 PinestampTown_EventScript_PetitionFarmerFor_Text_0:
-# 311 "data/scripts/water_petition.pory"
+# 330 "data/scripts/water_petition.pory"
 	.string "You signed for it? My pak choi would\n"
 	.string "thank you.\p"
 	.string "It can't lift its head, or it would.$"
 
 PinestampTown_EventScript_PetitionFarmerFor_Text_1:
-# 313 "data/scripts/water_petition.pory"
+# 332 "data/scripts/water_petition.pory"
 	.string "You signed against it? Then you can\n"
 	.string "come and tell my pak choi yourself.$"
 
 PinestampTown_EventScript_PetitionFarmerFor_Text_2:
-# 315 "data/scripts/water_petition.pory"
+# 334 "data/scripts/water_petition.pory"
 	.string "It's easy for some to say no. My pak\n"
 	.string "choi's had nothing since Tuesday.$"
 
 TelokTown_EventScript_PetitionPalm_Text_0:
-# 324 "data/scripts/water_petition.pory"
+# 343 "data/scripts/water_petition.pory"
 	.string "Palm: They say a few wells are nothing.\p"
 	.string "Palm: They always say it's nothing,\n"
 	.string "{PLAYER}.$"
 
 TelokTown_EventScript_PetitionPalm_Text_1:
-# 325 "data/scripts/water_petition.pory"
+# 344 "data/scripts/water_petition.pory"
 	.string "Palm: People need to drink, though.\n"
 	.string "Let's measure it, and be honest.$"
 
 TimahCity_EventScript_PetitionHana_Text_0:
-# 334 "data/scripts/water_petition.pory"
+# 353 "data/scripts/water_petition.pory"
 	.string "Hana: Orchids drink more than you'd\n"
 	.string "think. I've let half the garden go.$"
 
 TimahCity_EventScript_PetitionHana_Text_1:
-# 335 "data/scripts/water_petition.pory"
+# 354 "data/scripts/water_petition.pory"
 	.string "Hana: I'd still rather lose the garden\n"
 	.string "than the wood.$"
 
 TimahCity_EventScript_PetitionRanger_Text_0:
-# 344 "data/scripts/water_petition.pory"
+# 363 "data/scripts/water_petition.pory"
 	.string "The Reserve starts right behind that\n"
 	.string "gatehouse.\p"
 	.string "Nobody's asked anybody who lives in it.$"
 
 WaterPetition_EventScript_RangerPresent_Text_0:
-# 354 "data/scripts/water_petition.pory"
+# 373 "data/scripts/water_petition.pory"
 	.string "You're {PLAYER}! You signed against\n"
 	.string "the digging, and we don't forget that.$"
 
 WaterPetition_EventScript_RangerPresent_Text_1:
-# 355 "data/scripts/water_petition.pory"
+# 374 "data/scripts/water_petition.pory"
 	.string "The Rangers wanted you to have this. It\n"
 	.string "grew in the Reserve.$"
 
 WaterPetition_EventScript_RangerPresent_Text_2:
-# 358 "data/scripts/water_petition.pory"
+# 377 "data/scripts/water_petition.pory"
 	.string "Your Bag's full! It'll keep. It's very\n"
 	.string "patient, for a seed.$"
 
 WaterPetition_EventScript_RangerAfterwards_Text_0:
-# 368 "data/scripts/water_petition.pory"
+# 387 "data/scripts/water_petition.pory"
 	.string "No wells at all! I told the Lotad, and I\n"
 	.string "think they took it well.$"
 
 WaterPetition_EventScript_RangerAfterwards_Text_1:
-# 370 "data/scripts/water_petition.pory"
+# 389 "data/scripts/water_petition.pory"
 	.string "You signed for it, didn't you?\p"
 	.string "They promised us three wells, and I'm\n"
 	.string "going to count them.$"
 
 WaterPetition_EventScript_RangerAfterwards_Text_2:
-# 372 "data/scripts/water_petition.pory"
+# 391 "data/scripts/water_petition.pory"
 	.string "They wanted five wells, and they're\n"
 	.string "getting three. I'll be counting them.$"

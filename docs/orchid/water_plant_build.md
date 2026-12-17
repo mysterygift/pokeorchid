@@ -14,8 +14,8 @@ The plan is `docs/orchid/water_plant.md`. This file says what is in the game.
 | 1 | `WATER_PLANT_PETITION` | `FLAG_DESALINATION_PLANT_DESTROYED` is set |
 | 2, 3, 4 | `_APPROVED`, `_DIGGING`, `_BUILDING` | one, two and three of these are set, in any order: the sixth Badge, the control tower, the seventh Badge |
 | 5 | `WATER_PLANT_WARM_RIVER` | stage 4 has been seen |
-| 6 | `WATER_PLANT_COURTNEY_BEATEN` | W6's flag is set. **It doesn't exist yet** |
-| 7 | `WATER_PLANT_OPEN` | W7's flag is set. **It doesn't exist yet** |
+| 6, the rally | `WATER_PLANT_COURTNEY_BEATEN` | W6's flag is set. **It doesn't exist yet** |
+| 7, the plant by Inka City reopens | `WATER_PLANT_OPEN` | W7's flag is set. **It doesn't exist yet** |
 
 It goes up by one at most on each visit to a town. Houses, Gyms, stations and gatehouses don't count as leaving. Any other place outdoors does. `VAR_WATER_PLANT_TOWN` remembers which town the player is in, so that a visit is only counted once.
 
@@ -78,6 +78,13 @@ Each is one message box. "Plan" lines are the plan's own, word for word except w
 | | Man in the square | As built | As built | The taps run all day now. I can finally use my pans for cooking. |
 | | Old woman, second house | As built | As built | Nobody needs our well any more. I rather miss the queue. |
 
+**Changed later the same day,** when the owner decided that the plant at Kantu Falls never opens and the one by Inka City is rebuilt:
+
+- The first person in each of the fourteen towns has a line of their own at stage 6, about the rally and looking after the Reserve. They're in `water_plant.md`, "The water limits, town by town". The second person keeps the line from stages 3 to 6.
+- Faber Town's worker and Senoko City's boy have new stage 7 lines, because theirs were about Kantu Falls.
+- The names of the stages stay. The debug menu calls 6 "Rebuilding" and 7 "Reopened".
+- Inka City has no stage 6 lines of its own yet. Those go with the rebuilt plant.
+
 **Why one plan line changed:** the fisherman in Moongrove City stands on a path, so "I've got water up to my knees" looked wrong.
 
 **Two lines run ahead of what's in the game.** Wavebreak Town mentions a petition that comes with W2, and Juran City mentions Marlin Co., whose sign goes up with W2.
@@ -129,9 +136,9 @@ All of it, with the table the owner picked: look C, the folding table with a boa
 
 ### Can signing against stop the plant?
 
-The owner hasn't decided. As it stands, no. `WATER_PETITION_CAN_STOP_PLANT` in `include/constants/water_plant.h` is the switch, and the lines for both answers are written. With it on, a player who signed against hears that the vote didn't pass.
+As it stands, no, and the plan now assumes that. `WATER_PETITION_CAN_STOP_PLANT` in `include/constants/water_plant.h` is the switch, and the lines for both answers are written. With it on, a player who signed against hears that the vote didn't pass.
 
-**The switch only changes the result.** The stages still go up and the story after it would still have wells and a plant, so if the answer is yes, W3 onwards need a version without them. They should ask `WaterPetition_GetResult`.
+**The switch only changes the result.** The stages still go up and the story after it would still have wells and a plant, so if the owner wants a yes after all, W3 onwards need a version without them. They should ask `WaterPetition_GetResult`.
 
 ### Changed from W1
 
@@ -161,6 +168,10 @@ The owner hasn't decided. As it stands, no. `WATER_PETITION_CAN_STOP_PLANT` in `
 - It's there at stage 1 only. A sprite blocks just its own square, so `WaterPlant_OnLoadMap` blocks the ones either side. **To move a table, change the town's `map.json` (the sprite and two signs) and `sPetitionTowns` in `src/water_plant.c`.**
 - All three squares can be signed at.
 - The clerk is the usual clerk's picture in another palette (`OBJ_EVENT_GFX_PETITION_CLERK`), which is what makes the hair pink. Other clerks in the game are as they were.
+
+### The clerk
+
+It's the same clerk in every town. Once the player has signed, they have something different to say at each table. The plan brings them back at the visitor centre's front desk.
 
 ### Tested
 

@@ -3317,8 +3317,8 @@ static void DebugSelectionStep_UpdateWaterPlant(u8 taskId, u8 digits, u32 min, u
         [WATER_PLANT_DIGGING]         = COMPOUND_STRING("Digging"),
         [WATER_PLANT_BUILDING]        = COMPOUND_STRING("Building"),
         [WATER_PLANT_WARM_RIVER]      = COMPOUND_STRING("Warm river"),
-        [WATER_PLANT_COURTNEY_BEATEN] = COMPOUND_STRING("Courtney"),
-        [WATER_PLANT_OPEN]            = COMPOUND_STRING("Open"),
+        [WATER_PLANT_COURTNEY_BEATEN] = COMPOUND_STRING("Rebuilding"),
+        [WATER_PLANT_OPEN]            = COMPOUND_STRING("Reopened"),
     };
 
     ConvertIntToDecimalStringN(gStringVar3, gTasks[taskId].tInput, STR_CONV_MODE_LEADING_ZEROS, digits);
