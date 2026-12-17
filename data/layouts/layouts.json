@@ -9088,6 +9088,39 @@
       "border_filepath": "data/layouts/KantuPeak_Melting/border.bin",
       "blockdata_filepath": "data/layouts/KantuPeak_Melting/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_CAVE_GALLERIES",
+      "name": "KantuCave_Galleries_Layout",
+      "width": 27,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuCaveIce",
+      "border_filepath": "data/layouts/KantuCave_Galleries/border.bin",
+      "blockdata_filepath": "data/layouts/KantuCave_Galleries/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_CAVE_MELT_HALL",
+      "name": "KantuCave_MeltHall_Layout",
+      "width": 35,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuCaveIce",
+      "border_filepath": "data/layouts/KantuCave_MeltHall/border.bin",
+      "blockdata_filepath": "data/layouts/KantuCave_MeltHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_CAVE_SPRING",
+      "name": "KantuCave_Spring_Layout",
+      "width": 23,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuCaveIce",
+      "border_filepath": "data/layouts/KantuCave_Spring/border.bin",
+      "blockdata_filepath": "data/layouts/KantuCave_Spring/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

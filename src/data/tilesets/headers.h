@@ -2802,3 +2802,15 @@ const struct Tileset gTileset_KantuPeakMelting =
     .metatileAttributes = gMetatileAttributes_KantuPeakMelting,
     .callback = NULL,
 };
+
+// Kantu Cave's three new rooms (dev_scripts/water_plant/install_cave.py): the blocks of gTileset_Cave they use, with heaters, warm pools, icicles and the Spring
+const struct Tileset gTileset_KantuCaveIce =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuCaveIce,
+    .palettes = gTilesetPalettes_KantuCaveIce,
+    .metatiles = gMetatiles_KantuCaveIce,
+    .metatileAttributes = gMetatileAttributes_KantuCaveIce,
+    .callback = NULL,
+};

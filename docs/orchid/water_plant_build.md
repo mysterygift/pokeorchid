@@ -264,3 +264,31 @@ In the emulator, with `play_up.py`, on a test build whose debug party knows Wate
 - **W3's walk at stages 4 to 7 again,** with the save and load at stage 5.
 
 **Not tested:** the cave past its first room, which is W5; a save on Kantu Peak; somebody who already has Waterfall before stage 5; and play at an ordinary pace.
+
+## W5: the cave's three new rooms (17 December 2026)
+
+### What's built
+
+- **Three maps in `gMapGroup_KantuPeak`:** `KantuCave_Galleries` (27 x 33), `KantuCave_MeltHall` (35 x 33) and `KantuCave_Spring` (23 x 26), one after the other. Each room's way out at the bottom is a south arrow mat and its way on is an icicle door at the top.
+- **Put in from the drawings of sheets 5, 6 and 9** (`cave.py`, `melt_hall.py`) by `install_cave.py`. Every room is drawn with every heater on and off (20 drawings), and all of it fits in one new tileset, `gTileset_KantuCaveIce`: 413 of 496 tiles, 129 blocks, with the heaters in a palette of their own (12) for W6's red light. Frozen pools are the cave's own sliding ice.
+- **The heaters.** `VAR_KANTU_CAVE_HEATERS` (0x4052, was `VAR_DEWFORD_TOWN_STATE`) has a bit for each, 1 when it's off: 0 to 3 in the Melt Hall, 4 in the Galleries, 5 in the Spring. Every heater is on to begin with. You work one from the square in front of it, with a yes or no. `src/kantu_cave.c` redraws the squares it changes, from the tables `install_cave.py` writes to `src/data/kantu_cave.h`, and sets them again whenever a room is loaded, so the rooms stay as the player left them. The Melt Hall's warm stream only freezes once all four are off.
+- **Four Torrent grunts,** two to a room, each seeing one square, so that they stay where the proof counts them as walls: `TRAINER_GRUNT_KANTU_CAVE_1` to `_4`, slots 609, 610, 622 and 623 (were `TRAINER_HALEY_4`, `_5`, `TRAINER_JAMES_2` and `_3`, marked FREE), levels 43 to 45. One of the Melt Hall's says that Courtney told them Shelly would be proud of her.
+- **Three items:** a Never-Melt Ice and a Max Repel in the Galleries, a Full Restore in the Melt Hall. Flags 0x2B3 to 0x2B5.
+
+### Not built yet
+
+- **The way in from the first room** waits for the owner's answer on sheet 4 (the gap melted in its back wall). Until then nothing leads to the Galleries, and the Galleries' mat leads back to the first room's door.
+- **The Spring's heater** only has a line to read. What happens there, Courtney and the red light, is W6.
+
+### Checks
+
+- `install_cave.py` reads its squares back: every square the player can or can't walk on agrees with the puzzle's own model in all 18 heater settings of the Galleries and the Melt Hall, no heater changes the ground under a square somebody stands on, and every setting can be rebuilt from the header's table.
+
+### Tested
+
+In the emulator, with `play_cave.py`, which plays the rooms by the proof's own shortest way:
+
+- **The Galleries** in 22 moves, and **the Melt Hall** in 166, with eight heater switches (3, 0, 3, 2, 0, 3, 1, 0). Every walk and slide ended on the square the proof says, and after each switch the whole map matched that setting's table.
+- The grunt who sees that way was fought. Through both doors, into the Spring and back down to the Melt Hall, and the heaters as the save has them when a room is entered again.
+
+**Not tested:** the grunts the shortest way doesn't pass; play at an ordinary pace; a save in the cave.

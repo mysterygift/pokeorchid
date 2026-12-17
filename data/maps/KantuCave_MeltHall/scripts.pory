@@ -1,0 +1,35 @@
+mapscripts KantuCave_MeltHall_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(KantuCave_DrawHeaters)
+    }
+}
+
+script KantuCave_MeltHall_EventScript_Heater0 {
+    setvar(VAR_0x8004, 0)
+    goto(KantuCave_EventScript_Heater)
+}
+
+script KantuCave_MeltHall_EventScript_Heater1 {
+    setvar(VAR_0x8004, 1)
+    goto(KantuCave_EventScript_Heater)
+}
+
+script KantuCave_MeltHall_EventScript_Heater2 {
+    setvar(VAR_0x8004, 2)
+    goto(KantuCave_EventScript_Heater)
+}
+
+script KantuCave_MeltHall_EventScript_Heater3 {
+    setvar(VAR_0x8004, 3)
+    goto(KantuCave_EventScript_Heater)
+}
+
+script KantuCave_MeltHall_EventScript_Grunt3 {
+    trainerbattle_single(TRAINER_GRUNT_KANTU_CAVE_3, format("Leave those heaters alone! It took us all week to get them going."), format("All week, and now this."))
+    msgbox(format("Go on, then. Whatever you do in here, you can always undo it."), MSGBOX_AUTOCLOSE)
+}
+
+script KantuCave_MeltHall_EventScript_Grunt4 {
+    trainerbattle_single(TRAINER_GRUNT_KANTU_CAVE_4, format("Courtney is just through there, and she doesn't want company."), format("She isn't going to like this."))
+    msgbox(format("She told me that Shelly would be proud of her. I hope she's right."), MSGBOX_AUTOCLOSE)
+}

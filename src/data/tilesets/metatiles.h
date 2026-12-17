@@ -699,3 +699,6 @@ const u16 gMetatileAttributes_TosaReserveWells[] = INCBIN_U16("data/tilesets/sec
 
 const u16 gMetatiles_KantuPeakMelting[] = INCBIN_U16("data/tilesets/secondary/kantu_peak_melting/metatiles.bin");
 const u16 gMetatileAttributes_KantuPeakMelting[] = INCBIN_U16("data/tilesets/secondary/kantu_peak_melting/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuCaveIce[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_ice/metatiles.bin");
+const u16 gMetatileAttributes_KantuCaveIce[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_ice/metatile_attributes.bin");

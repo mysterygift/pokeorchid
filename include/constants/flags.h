@@ -750,9 +750,9 @@
 #define FLAG_TYCOON_CHOI_FINISHED                                   0x2B0 // Orchid: Tycoon Choi has been beaten for good, in the sea cave by Furong Village. Pak's last battle waits for this (docs/orchid/tycoon_choi_part_two.md) (was FLAG_UNUSED_0x2B0)
 #define FLAG_KANTU_FALLS_MERU_CALLED  0x2B1 // Meru has rung about the warm river (was FLAG_UNUSED_0x2B1)
 #define FLAG_KANTU_FALLS_HARU_SEEN    0x2B2 // Kantu Falls: Haru has asked the player to go up the Peak (was FLAG_UNUSED_0x2B2)
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
+#define FLAG_ITEM_KANTU_CAVE_NEVER_MELT_ICE  0x2B3 // Orchid: Kantu Cave item ball, W5 (was FLAG_UNUSED_0x2B3)
+#define FLAG_ITEM_KANTU_CAVE_MAX_REPEL  0x2B4 // Orchid: Kantu Cave item ball, W5 (was FLAG_UNUSED_0x2B4)
+#define FLAG_ITEM_KANTU_CAVE_FULL_RESTORE  0x2B5 // Orchid: Kantu Cave item ball, W5 (was FLAG_UNUSED_0x2B5)
 #define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
 #define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
 #define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag

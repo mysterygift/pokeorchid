@@ -648,7 +648,10 @@
   ],
   "gMapGroup_KantuPeak": [
     "KantuPeak",
-    "KantuCave"
+    "KantuCave",
+    "KantuCave_Galleries",
+    "KantuCave_MeltHall",
+    "KantuCave_Spring"
   ],
   "gMapGroup_Underwater": [
     "Underwater_CorralCity_Gym"

@@ -7,11 +7,14 @@ SETS = {
     "kantu_falls_digging": "The water plant at Kantu Falls (dev_scripts/water_plant/install_site.py): gTileset_TosaReserveShrines as that map uses it, with the site at stages 2 and 3",
     "kantu_falls_building": "The same at stage 4", "kantu_falls_river": "The same at stages 5 and 6", "kantu_falls_centre": "The same at stage 7, the visitor centre",
     "tosa_reserve_wells": "The Reserve's wells (dev_scripts/water_plant/install_site.py): gTileset_TosaReserve as North Tosa Reserve uses it, with the wells at every stage",
+    "kantu_cave_ice": "Kantu Cave's three new rooms (dev_scripts/water_plant/install_cave.py): the blocks of gTileset_Cave they use, with heaters, warm pools, icicles and the Spring",
     "kantu_peak_melting": "Kantu Peak at stage 5 (dev_scripts/water_plant/install_site.py): gTileset_KantuPeak, with the ice caps melting",
 }
 MAPS = {"KantuFalls": (65, 84, {"Pegs": "kantu_falls_digging", "Digging": "kantu_falls_digging", "Building": "kantu_falls_building", "WarmRiver": "kantu_falls_river", "Stopped": "kantu_falls_river", "Centre": "kantu_falls_centre"}),
         "NorthTosaReserve": (40, 100, {k: "tosa_reserve_wells" for k in ("Pegs", "Digging", "Wells", "WarmPonds", "FilledIn")}),
-        "KantuPeak": (58, 60, {"Melting": "kantu_peak_melting"})}
+        "KantuPeak": (58, 60, {"Melting": "kantu_peak_melting"}),
+        "KantuCave": (None, None, {"Galleries": "kantu_cave_ice", "MeltHall": "kantu_cave_ice", "Spring": "kantu_cave_ice"})}
+ROOM_SIZES = {"Galleries": (27, 33), "MeltHall": (35, 33), "Spring": (23, 26)}         # the cave's rooms, as melt_hall.py and cave.py draw them
 camel = lambda s: "".join(w.title() for w in s.split("_"))
 snake = lambda s: re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", s).upper()
 
@@ -46,7 +49,8 @@ def main():
             i, f = "LAYOUT_%s_%s" % (snake(m), snake(k)), "data/layouts/%s_%s" % (m, k)
             if i in have or not os.path.isdir(f):
                 continue
-            e = {"id": i, "name": "%s_%s_Layout" % (m, k), "width": w, "height": h, "primary_tileset": "gTileset_General", "secondary_tileset": "gTileset_" + camel(s), "border_filepath": f + "/border.bin", "blockdata_filepath": f + "/map.bin", "layout_version": "emerald"}
+            ww, hh = (w, h) if w else ROOM_SIZES[k]
+            e = {"id": i, "name": "%s_%s_Layout" % (m, k), "width": ww, "height": hh, "primary_tileset": "gTileset_General", "secondary_tileset": "gTileset_" + camel(s), "border_filepath": f + "/border.bin", "blockdata_filepath": f + "/map.bin", "layout_version": "emerald"}
             t = t.rstrip()
             assert t.endswith("}\n  ]\n}")
             t = t[:-len("\n  ]\n}")] + ",\n" + "\n".join("    " + q for q in json.dumps(e, indent=2).split("\n")) + "\n  ]\n}\n"
