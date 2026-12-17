@@ -8811,6 +8811,72 @@
       "border_filepath": "data/layouts/SevenIsland_Gym_B1F/border.bin",
       "blockdata_filepath": "data/layouts/SevenIsland_Gym_B1F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_PEGS",
+      "name": "KantuFalls_Pegs_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsDigging",
+      "border_filepath": "data/layouts/KantuFalls_Pegs/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Pegs/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_DIGGING",
+      "name": "KantuFalls_Digging_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsDigging",
+      "border_filepath": "data/layouts/KantuFalls_Digging/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Digging/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_BUILDING",
+      "name": "KantuFalls_Building_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsBuilding",
+      "border_filepath": "data/layouts/KantuFalls_Building/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Building/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_WARM_RIVER",
+      "name": "KantuFalls_WarmRiver_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsRiver",
+      "border_filepath": "data/layouts/KantuFalls_WarmRiver/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_WarmRiver/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_STOPPED",
+      "name": "KantuFalls_Stopped_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsRiver",
+      "border_filepath": "data/layouts/KantuFalls_Stopped/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Stopped/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_CENTRE",
+      "name": "KantuFalls_Centre_Layout",
+      "width": 65,
+      "height": 84,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsCentre",
+      "border_filepath": "data/layouts/KantuFalls_Centre/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_Centre/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

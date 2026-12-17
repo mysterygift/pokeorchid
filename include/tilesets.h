@@ -152,5 +152,9 @@ extern const struct Tileset gTileset_PowerPlantInside;
 extern const struct Tileset gTileset_PowerPlantGantry;
 extern const struct Tileset gTileset_PowerPlantBasement;
 extern const struct Tileset gTileset_PowerPlantBasement2;
+extern const struct Tileset gTileset_KantuFallsDigging;
+extern const struct Tileset gTileset_KantuFallsBuilding;
+extern const struct Tileset gTileset_KantuFallsRiver;
+extern const struct Tileset gTileset_KantuFallsCentre;
 
 #endif //GUARD_tilesets_H

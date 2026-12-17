@@ -1,16 +1,283 @@
-mapscripts KantuFalls_MapScripts {}
+// Kantu Falls. The water plant's site on the east lawn goes by VAR_WATER_PLANT_STATE: a layout for each stage (dev_scripts/water_plant/install_site.py),
+// and the people of each stage behind FLAG_TEMP_WATER_SITE_HIDE_1 to _7, which src/water_plant.c sets. See docs/orchid/water_plant_build.md
+mapscripts KantuFalls_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        switch (var(VAR_WATER_PLANT_STATE)) {
+            case WATER_PLANT_APPROVED:
+                setmaplayoutindex(LAYOUT_KANTU_FALLS_PEGS)
+            case WATER_PLANT_DIGGING:
+                setmaplayoutindex(LAYOUT_KANTU_FALLS_DIGGING)
+            case WATER_PLANT_BUILDING:
+                setmaplayoutindex(LAYOUT_KANTU_FALLS_BUILDING)
+            case WATER_PLANT_WARM_RIVER:
+                setmaplayoutindex(LAYOUT_KANTU_FALLS_WARM_RIVER)
+            case WATER_PLANT_COURTNEY_BEATEN:
+                setmaplayoutindex(LAYOUT_KANTU_FALLS_STOPPED)
+            case WATER_PLANT_OPEN:
+                setmaplayoutindex(LAYOUT_KANTU_FALLS_CENTRE)
+        }
+    }
+}
 
 script KantuFalls_EventScript_PlaceholderSign {
     msgbox(format("Kantu Falls: a beautiful series of waterfalls near Faber Town. Locals come once or twice a year to bathe in the mineral-rich waters. Placeholder map."), MSGBOX_SIGN)
 }
 
-// --- route_people.py (generated) ---
-
-script KantuFalls_EventScript_Route1 {
-    msgbox(format("Once or twice a year, the people of Faber Town come to bathe in the falls. The water's full of minerals."), MSGBOX_NPC)
+// --- the bathers and the temple ---
+script KantuFalls_EventScript_OldWoman {
+    lock
+    faceplayer
+    switch (var(VAR_WATER_PLANT_STATE)) {
+        case WATER_PLANT_DIGGING:
+        case WATER_PLANT_BUILDING:
+            msgbox(format("They promised not to touch the pools. I come and count them."))
+        case WATER_PLANT_WARM_RIVER:
+            msgbox(format("The water's warm, and nobody has lit a fire. I don't like it at all."))
+        case WATER_PLANT_COURTNEY_BEATEN:
+        case WATER_PLANT_OPEN:
+            msgbox(format("It's cold again! That's how you know it's the right water."))
+        default:
+            msgbox(format("Once or twice a year, the people of Faber Town come to bathe in the falls. The water's full of minerals."))
+    }
+    release
 }
 
-script KantuFalls_EventScript_Route2 {
-    msgbox(format("Brrr! The water's freezing… but I feel ten years younger!"), MSGBOX_NPC)
+script KantuFalls_EventScript_Boy {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
+        msgbox(format("It's WARM! It's never been warm! This is the best day ever!"))
+    } else {
+        msgbox(format("Brrr! The water's freezing… but I feel ten years younger!"))
+    }
+    release
 }
-// --- end route_people.py ---
+
+script KantuFalls_EventScript_Walker {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION && var(VAR_WATER_PLANT_STATE) <= WATER_PLANT_BUILDING) {
+        msgbox(format("There's enough water here for all of us. I signed for the plant."))
+    } else {
+        msgbox(format("I always count the steps to the Peak. I've never got the same answer twice."))
+    }
+    release
+}
+
+script KantuFalls_EventScript_Expert {
+    lock
+    faceplayer
+    switch (var(VAR_WATER_PLANT_STATE)) {
+        case WATER_PLANT_APPROVED:
+        case WATER_PLANT_DIGGING:
+        case WATER_PLANT_BUILDING:
+        case WATER_PLANT_WARM_RIVER:
+            msgbox(format("The temple was here first. So was the water. We'll all have to share."))
+        case WATER_PLANT_COURTNEY_BEATEN:
+        case WATER_PLANT_OPEN:
+            msgbox(format("The temple was here first, and it looks as if it'll be here last, too."))
+        default:
+            msgbox(format("I come to the temple for the quiet. I stay for the sound of the water."))
+    }
+    release
+}
+
+script KantuFalls_EventScript_Learner {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
+        msgbox(format("It's like a bath! And nobody's made me wash my ears!"))
+    } else {
+        msgbox(format("I'm learning to float! I'm already good at the sinking part."))
+    }
+    release
+}
+
+script KantuFalls_EventScript_SwimmerF {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION && var(VAR_WATER_PLANT_STATE) <= WATER_PLANT_BUILDING) {
+        msgbox(format("I swim here because nobody has built anything here. I signed against it."))
+    } else {
+        msgbox(format("The falls do all the work. I just lie back and listen."))
+    }
+    release
+}
+
+script KantuFalls_EventScript_SwimmerM {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
+        msgbox(format("The current's much stronger this week. I'm swimming up, and I'm going down."))
+    } else {
+        msgbox(format("I've been up and down this pool all morning. I'm no closer to the sea."))
+    }
+    release
+}
+
+script KantuFalls_EventScript_SageBelow {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION && var(VAR_WATER_PLANT_STATE) <= WATER_PLANT_BUILDING) {
+        msgbox(format("People ask me which side the falls are on. The falls are on their way down."))
+    } else {
+        msgbox(format("The falls have never hurried, and they've never been late."))
+    }
+    release
+}
+
+// W4: at WATER_PLANT_WARM_RIVER this sage gives the player Waterfall
+script KantuFalls_EventScript_Sage {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
+        msgbox(format("This pool has been cold for as long as anybody can remember.\pSomething has changed on the Peak."))
+    } else {
+        msgbox(format("This is the quietest of the pools. Even the water seems to whisper."))
+    }
+    release
+}
+
+// --- the site ---
+script KantuFalls_EventScript_Board {
+    msgbox(format("Tosa Water Board\nA new water plant is proposed here.\pHave your say! You can sign the petition in five towns."), MSGBOX_SIGN)
+}
+
+script KantuFalls_EventScript_Official {
+    msgbox(format("It's only a field today. I'm asking people to imagine a small pump house."), MSGBOX_NPC)
+}
+
+script KantuFalls_EventScript_Surveyor {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_APPROVED) {
+        msgbox(format("I've measured this field four times. The field never changes. The budget does."))
+    } else {
+        msgbox(format("The river's four degrees warmer than last week.\pRivers don't do that by themselves."))
+    }
+    release
+}
+
+// The same person at every stage, counting whatever there is to count
+script KantuFalls_EventScript_Counter {
+    lock
+    faceplayer
+    switch (var(VAR_WATER_PLANT_STATE)) {
+        case WATER_PLANT_APPROVED:
+            msgbox(format("Ten pegs yesterday, and ten today. I'll be back tomorrow to count them again."))
+        case WATER_PLANT_BUILDING:
+            msgbox(format("They said it would be small. I've counted an awful lot of beams."))
+        case WATER_PLANT_WARM_RIVER:
+            msgbox(format("The pool's over its edge, and nobody has turned a tap."))
+        default:
+            msgbox(format("I came to count the pegs, and there are none! It's my favourite number."))
+    }
+    release
+}
+
+script KantuFalls_EventScript_Hiker {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_DIGGING) {
+        msgbox(format("I used to eat my lunch right there. Now there's a hole where my lunch goes."))
+    } else {
+        msgbox(format("That box in the pool takes the water in. They say it only sips."))
+    }
+    release
+}
+
+script KantuFalls_EventScript_Worker1 {
+    lock
+    faceplayer
+    switch (var(VAR_WATER_PLANT_STATE)) {
+        case WATER_PLANT_APPROVED:
+            msgbox(format("Mind the tape! It's a field now, but it'll be a pump house by the time you're back."))
+        case WATER_PLANT_DIGGING:
+            msgbox(format("We hit rock at two metres. The building likes it, but my back doesn't."))
+        case WATER_PLANT_BUILDING:
+            msgbox(format("The walls are up! The roof's going to be blue, to match the water."))
+        default:
+            msgbox(format("The beds filled up overnight, and we haven't even joined up the pipe!"))
+    }
+    release
+}
+
+script KantuFalls_EventScript_Worker2 {
+    lock
+    faceplayer
+    switch (var(VAR_WATER_PLANT_STATE)) {
+        case WATER_PLANT_DIGGING:
+            msgbox(format("This hole's for a filter bed. The water gets cleaned by running through sand."))
+        case WATER_PLANT_BUILDING:
+            msgbox(format("Don't lean on the scaffolding. I put it up, so I should know."))
+        default:
+            msgbox(format("I'm not going back on that roof until we know where the water's coming from."))
+    }
+    release
+}
+
+script KantuFalls_EventScript_Worker3 {
+    lock
+    faceplayer
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_DIGGING) {
+        msgbox(format("That lorry came all the way from Changu City. It's had a longer day than I have."))
+    } else {
+        msgbox(format("The water will run from the top bed to the bottom one, then under the road."))
+    }
+    release
+}
+
+script KantuFalls_EventScript_Ranger {
+    msgbox(format("The work here has stopped for good. They're rebuilding by Inka City instead.\pThe falls are staying just as they are."), MSGBOX_NPC)
+}
+
+// The little sign in front of the site at stage 6, and the Reserve's map board in the same place at stage 7
+script KantuFalls_EventScript_SiteSign {
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("Tosa Water Board\nAll work on this site has stopped."), MSGBOX_SIGN)
+    }
+}
+
+script KantuFalls_EventScript_MapBoard {
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("It's a map of the Tosa Reserve. There's a little Lotad on every pond."), MSGBOX_SIGN)
+    }
+}
+
+// The building's door. W6c puts the visitor centre's inside behind it
+script KantuFalls_EventScript_Door {
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The doors are shut. Somebody's moving something heavy inside."), MSGBOX_SIGN)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_BUILDING) {
+        msgbox(format("The doorway's boarded up."), MSGBOX_SIGN)
+    }
+}
+
+// --- stage 7 ---
+script KantuFalls_EventScript_CentreRanger {
+    msgbox(format("This was going to be a pump house. Now it's a visitor centre!\pIt'll show people what lives in the Reserve, and why it needs looking after."), MSGBOX_NPC)
+}
+
+script KantuFalls_EventScript_CentreBoy {
+    msgbox(format("That Lotad hasn't moved for an hour. I haven't, either. I think I'm winning."), MSGBOX_NPC)
+}
+
+script KantuFalls_EventScript_CentreGirl {
+    msgbox(format("The Marill keeps going under the little waterfall and coming back out again!"), MSGBOX_NPC)
+}
+
+script KantuFalls_EventScript_CentreParent {
+    msgbox(format("We only came to look at the ponds. I've been told we live here now."), MSGBOX_NPC)
+}
+
+script KantuFalls_EventScript_CentreLittleBoy {
+    msgbox(format("When I grow up, I'm going to be a Ranger! Or a Lotad."), MSGBOX_NPC)
+}
+
+script KantuFalls_EventScript_CentrePicnicker {
+    msgbox(format("I signed for the plant, and I was wrong. It's a much better place for a picnic."), MSGBOX_NPC)
+}
+
+script KantuFalls_EventScript_CentreCamper {
+    msgbox(format("They dug those ponds for us, but the Pokémon got here first!"), MSGBOX_NPC)
+}

@@ -1835,6 +1835,14 @@
 #define FLAG_TEMP_PETITION_HIDE_CROWD           FLAG_TEMP_1D // hides everybody who's only there while people are signing
 #define FLAG_TEMP_PETITION_HIDE_CLERK           FLAG_TEMP_1E // hides the clerk, who stays until the result has been read out
 #define FLAG_TEMP_PETITION_HIDE_NOTABLE         FLAG_TEMP_1F // hides Meru, Palm or Hana: in town, or indoors while they're out
+// Orchid: who's at Kantu Falls and in the North Tosa Reserve at each stage of the water plant. src/water_plant.c clears one and sets the rest
+#define FLAG_TEMP_WATER_SITE_HIDE_1             FLAG_TEMP_11 // WATER_PLANT_PETITION
+#define FLAG_TEMP_WATER_SITE_HIDE_2             FLAG_TEMP_12
+#define FLAG_TEMP_WATER_SITE_HIDE_3             FLAG_TEMP_13
+#define FLAG_TEMP_WATER_SITE_HIDE_4             FLAG_TEMP_14
+#define FLAG_TEMP_WATER_SITE_HIDE_5             FLAG_TEMP_15
+#define FLAG_TEMP_WATER_SITE_HIDE_6             FLAG_TEMP_16
+#define FLAG_TEMP_WATER_SITE_HIDE_7             FLAG_TEMP_17 // WATER_PLANT_OPEN
 
 // FRLG flags
 

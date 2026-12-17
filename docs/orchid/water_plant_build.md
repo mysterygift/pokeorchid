@@ -178,3 +178,57 @@ It's the same clerk in every town. Once the player has signed, they have somethi
 In the emulator, on a test build of the same code: the launch from all four sides; signing from all three squares of each table; nobody walking through a table, and open ground once it's gone; all three answers, changing one and keeping one; everybody's lines in the five towns and the Industrial Park; the result, the presents and what is said afterwards for all three answers; the vote failing, with the switch on; who is there at stages 1 to 5; and the vote waiting for somebody with a Badge behind them. No box has more than two lines. A check of the maps found no door or path that the petition cuts off.
 
 **Not tested:** a full Bag when the present is given, a market day in Pinestamp Town, the Industrial Park at stage 7, walking in over a map's edge, and play at an ordinary pace.
+
+## W3: the site at Kantu Falls, and the Reserve's wells (17 December 2026)
+
+### What's built
+
+Kantu Falls is look C, as the owner picked it: "Yes, use it". **Nobody asked the owner about the Reserve's wells by name.** They're in a commit of their own, so they can be left out.
+
+| Stage | Kantu Falls | North Tosa Reserve |
+|---|---|---|
+| 1 | A board, and an official beside it | Two officials by the sign |
+| 2 | Pegs, tape, cones and barriers | The same at three spots, one for each pond |
+| 3 | Footings, the first bed, heaps of earth, a lorry, and a track down from the stairs | Three wells being dug. The south pond is a ring smaller |
+| 4 | Walls up, beds dug and dry, the intake in the pool | Three sheds with hand pumps |
+| 5 | Half a roof. The pool and the river are over their banks, and the beds have filled | The ponds are over their near edges, in puddles you can wade through |
+| 6 | Nobody's building. A Ranger and a sign | As at stage 4, with the pumps tied down |
+| 7 | The visitor centre from outside, with two ponds, trees and visitors | Young trees where the wells were. The south pond stays lower |
+
+- **Each stage is a layout of the same map,** picked by the map's own `ON_TRANSITION` with `setmaplayoutindex`. Stages 0 and 1 use the map's ordinary layout, which hasn't changed.
+- **The people of every stage are on the maps all the time.** `PlaceSite` in `src/water_plant.c` shows only this stage's, with `FLAG_TEMP_WATER_SITE_HIDE_1` to `_7` (`FLAG_TEMP_11` to `17`), on these two maps only. No new saved flags, variables or Trainers.
+- **The seven people at the falls who had nothing to say** have a line or two each now.
+- **The centre's doors are shut,** with a line about somebody moving something heavy inside. W6c puts the room behind them.
+
+### Made up, not from the plan
+
+Every line from the workers, officials, visitors and planting children, and the lines for the seven people above. The person who counts the pegs, then the beams, is the same one at stages 2, 4, 5 and 6.
+
+### Where things are
+
+| What | Where |
+|---|---|
+| The drawing, the same code as the mockups | `dev_scripts/water_plant/falls_site.py`, `reserve.py`, `wart_gen3.py` |
+| Packing it into tilesets and layouts | `install_site.py falls` and `install_site.py reserve`. **Not again after editing these layouts in Porymap** |
+| People and signs | `install_people.py`. Lines are in the two maps' `scripts.pory` |
+| Tilesets | `gTileset_KantuFallsDigging` (stages 2 and 3), `KantuFallsBuilding` (4), `KantuFallsRiver` (5 and 6), `KantuFallsCentre` (7), `gTileset_TosaReserveWells` |
+
+Every block the two maps had keeps its number and its tiles in the new sets, so the rest of each map is untouched. The squares that the maps next door show are the same at every stage.
+
+### Adding Route 304's road
+
+Set `ROUTE304 = True` in `falls_site.py` and run `install_site.py falls`. That does stages 2 to 7. Stages 0 and 1 use the map's own layout, so the same road has to be drawn there too: sand along y 40 and 41 from x 53 to the border. It only uses General's tiles, so Route 304 shows it correctly.
+
+### Tested
+
+In the emulator, on a test build of the same code, with `play_site.py` beside the installer:
+
+- **Both maps at all eight stages.** The right layout loads, only that stage's people are there, and every person and sign with something to say says it. At Kantu Falls that's from Route 304 on foot to the footbridge, the stairs, the pool's edge, the yard and the far side.
+- **Over the edges on foot** at stages 3, 5 and 7: Route 304 and Route 303 at the falls, and South Tosa Reserve at the wells.
+- **Saving at stage 5 and loading it again.**
+- **Surfing on the flooded pool.** This found a fault, now put right: you could climb out of the water onto the intake.
+- **Tosa Port's sailor,** both lines, which W1 hadn't managed to check.
+
+On paper, with `check_site.py`: everybody can be reached, and nobody shuts off a way through, at any stage. The new tiles match the approved drawing exactly.
+
+**Not tested:** the edge between the falls and Kantu Peak, which needs Waterfall (W4); surfing on the Reserve's ponds and in the flooded river; wading in the Reserve's puddles; a wild battle or an old save on either map; and play at an ordinary pace.

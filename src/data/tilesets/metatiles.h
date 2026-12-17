@@ -660,3 +660,15 @@ const u16 gMetatileAttributes_ColdCount[] = INCBIN_U16("data/tilesets/secondary/
 // Sevii: Crag's Gym (dev_scripts/sevii/boulder_floors.py)
 const u16 gMetatiles_BoulderFloors[] = INCBIN_U16("data/tilesets/secondary/boulder_floors/metatiles.bin");
 const u16 gMetatileAttributes_BoulderFloors[] = INCBIN_U16("data/tilesets/secondary/boulder_floors/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsDigging[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_digging/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsDigging[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_digging/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsBuilding[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_building/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsBuilding[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_building/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsRiver[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_river/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsRiver[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_river/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_centre/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_centre/metatile_attributes.bin");
