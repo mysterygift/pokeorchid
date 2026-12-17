@@ -8,6 +8,7 @@
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "main.h"
+#include "map_preview_screen.h"
 #include "menu.h"
 #include "palette.h"
 #include "random.h"
@@ -853,9 +854,10 @@ void FadeScreenHardware(u32 mode, s32 delay)
     }
 }
 
+// Also FALSE while a map preview is up: whatever waits for the map to fade in has to wait until it can be seen.
 bool8 IsWeatherNotFadingIn(void)
 {
-    return (gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_IN);
+    return !FadeInMapPreviewScreenIsRunning() && (gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_IN);
 }
 
 void UpdateSpritePaletteWithWeather(u8 spritePaletteIndex, bool8 allowFog)

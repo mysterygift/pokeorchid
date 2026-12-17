@@ -670,6 +670,11 @@ struct MapHeader const *const GetDestinationWarpMapHeader(void)
     return Overworld_GetMapHeaderByGroupAndId(sWarpDestination.mapGroup, sWarpDestination.mapNum);
 }
 
+bool32 DoesDestinationWarpHaveMapPreview(void)
+{
+    return MapPreview_WillShowFor((u8)sWarpDestination.mapGroup, (u8)sWarpDestination.mapNum);
+}
+
 static void LoadCurrentMapData(void)
 {
     sLastMapSectionId = gMapHeader.regionMapSectionId;
@@ -1682,7 +1687,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
     FieldClearPlayerInput(&inputStruct);
     FieldGetPlayerInput(&inputStruct, newKeys, heldKeys);
     CancelSignPostMessageBox(&inputStruct);
-    if (!ArePlayerFieldControlsLocked())
+    if (!ArePlayerFieldControlsLocked() && !FadeInMapPreviewScreenIsRunning())
     {
         if (ProcessPlayerFieldInput(&inputStruct) == 1)
         {
@@ -1881,6 +1886,7 @@ static void OverworldBasic(void)
     CameraUpdate();
     UpdateCameraPanning();
     BuildOamBuffer();
+    MapPreview_UpdateOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();
     DoScheduledBgTilemapCopiesToVram();
@@ -2383,7 +2389,6 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
     case 11:
         if (ShouldRunMapPreview() && CurrentMapHasPreviewScreen(MPS_TYPE_FADE_IN) == TRUE)
         {
-            MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
             RunMapPreviewScreenFadeIn(gMapHeader.regionMapSectionId);
         }
         else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE && !MapPreview_ReplacesNamePopup())
@@ -2391,6 +2396,8 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
         (*state)++;
         break;
     case 12:
+        if (FadeInMapPreviewScreenIsLoading())
+            break;
         if (RunFieldCallback())
             (*state)++;
         break;
@@ -2422,9 +2429,13 @@ static bool32 ReturnToFieldLocal(u8 *state)
         TryLoadTrainerHillEReaderPalette();
         FollowerNPC_BindToSurfBlobOnReloadScreen();
         ResumeORASDowseFieldEffect();
+        if (TakeWalkInMapPreview())
+            RunMapPreviewScreenFadeIn(gMapHeader.regionMapSectionId);
         (*state)++;
         break;
     case 2:
+        if (FadeInMapPreviewScreenIsLoading())
+            break;
         if (RunFieldCallback())
             (*state)++;
         break;
