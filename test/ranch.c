@@ -18,6 +18,7 @@
 #include "random.h"
 #include "ranch.h"
 #include "ranch_hands.h"
+#include "ranch_shows.h"
 #include "regions.h"
 #include "rtc.h"
 #include "save.h"
@@ -838,8 +839,12 @@ TEST("Ranch: even the longest report fits the phone's box and its buffer")
     for (i = 0; i < RANCH_HAND_COUNT; i++)
         RANCH->hands[i] = (struct RanchHand){.who = RANCH_PERSON_WEI_JIE, .away = TRUE};
     RANCH->books[0][RANCH_BOOK_WAGES] = -9999999;
+    RANCH->loanPaymentsLeft = 18; // with nothing in the account
+    RANCH->buildings |= 1 << RANCH_BUILDING_SHOW_RING;
+    FakeRtc_AdvanceTimeBy(RanchShow_GetDaysLeft(), 0, 0, 0);
     Ranch_GetPhoneReport(gStringVar4);
-    EXPECT_LT(StringLength(gStringVar4), 900);
+    EXPECT(Contains(gStringVar4, COMPOUND_STRING("the show today")));
+    EXPECT_LT(StringLength(gStringVar4), 1000);
     text[1] = EOS;
     for (line = gStringVar4; *line != EOS; line++)
     {

@@ -8,9 +8,7 @@
 #define STAGES_TO_WATER    2    // a ripe crop doesn't need any
 #define WANTED_PERCENT     150  // what one crop fetches at each market
 #define GLUT_PERCENT       60   // and another
-#define FULL_PRICE_COUNT   15   // of each good at each market. After that:
-#define ENOUGH_PERCENT     60
-#define MARKET_CLOSES      20   // o'clock. PinestampTown_EventScript_CheckMarket has the opening hours
+#define ENOUGH_PERCENT     60   // once a stall's had enough of a good. How many that takes is in src/data/ranch_town.h, with the market's closing time
 #define WAKE_HOUR          6
 #define NIBBLE_CHANCE      6    // one crop in this many loses one to wild Pokémon, without a scarecrow
 #define SURPRISE_CHANCE    2    // one crop in this many has something else come up with it, with the right mulch
@@ -155,6 +153,7 @@ static const u8 sBuyerPercents[ALLOTMENT_BUYER_COUNT] =
     [ALLOTMENT_BUYER_TYCOON]      = 125, // to begin with
     [ALLOTMENT_BUYER_KITCHEN]     = 125,
     [ALLOTMENT_BUYER_PITCH]       = 100, // of the best of the stalls' (Allotment_GetStallPrice)
+    [ALLOTMENT_BUYER_CARGO]       = 125, // and of those
 };
 
 // The seed merchant always has these, and more for a friend. The greengrocer has them all
@@ -348,8 +347,9 @@ static const struct { u8 forOrder, forFriend, hearts; } sFurnitureGifts[ALLOTMEN
 #define GRIP_PER_ORDER     5
 #define GRIP_PER_STAKE     10   // for a co-owner
 
-#define TIGHT_PRICE_COUNT  10   // instead of FULL_PRICE_COUNT
+#define TIGHT_PRICE_COUNT  10   // instead of what's in src/data/ranch_town.h
 #define SQUEEZED_CUT       50   // percent of a co-owner's usual share
+#define KITCHEN_WORTH      50   // percent of what it pays that counts for the town
 #define KITCHEN_BUYS       6    // goods in all, between one market day and the next. struct Allotment's kitchenSold has to hold it
 #define CO_OP_GOODS        20   // sold to any of the stalls in a day, to outsell him
 
@@ -385,7 +385,6 @@ static const struct { u8 count, levelsDown; } sTycoonTeams[ALLOTMENT_GRIP_COUNT]
 
 // ---------------------------------------------------------------- the pitch and the harvest festival
 
-#define PITCH_SHOPPERS     10   // on a market day
 #define FESTIVAL_SHOPPERS  15   // struct Allotment's shoppersServed has to hold it
 #define WANTED_CHANCE      15   // more likely to buy the crop everybody wants, and less likely for the one there's too much of
 #define HAGGLE_CHANCE      50   // of those who won't pay it. They'll take the next price down

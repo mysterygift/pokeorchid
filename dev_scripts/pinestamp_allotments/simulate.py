@@ -8,7 +8,8 @@ The last part is phase T1: what Grand Table does to a player who signs and one w
 """
 import itertools, os, re
 
-SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../src/data/allotment.h")).read()
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../src/data/")
+SRC = "".join(open(DATA + f).read() for f in ("allotment.h", "ranch_town.h"))              # phase 11 moved what the town changes to the second
 num = lambda n: int(re.search(r"#define %s\s+(\d+)" % n, SRC).group(1))                 # noqa: E731
 FULL, ENOUGH, STORE, BARN = num("FULL_PRICE_COUNT"), num("ENOUGH_PERCENT") / 100, num("STORE_LIMIT"), num("BARN_LIMIT")
 CROPS = {m[0]: dict(hours=int(m[1]), seed=int(m[2]), dry=int(m[3]), wet=int(m[4])) for m in re.findall(r'\[ALLOTMENT_GOOD_(\w+)\]\s+= \{COMPOUND_STRING\("[^"]+"\),\s+(\d+) \* 60,\s+(\d+), (\d+), (\d+)', SRC)}
@@ -16,9 +17,9 @@ GOODS, PRICES = {}, {}
 for n, price, who in re.findall(r'\[ALLOTMENT_GOOD_(\w+)\]\s+= \{COMPOUND_STRING\("[^"]+"\),\s+COMPOUND_STRING\("[^"]+"\),\s+(\d+), ([^}]+)\}', SRC):
     PRICES[n] = int(price); GOODS[n] = int(price) * (1.1 if re.search("BAKER|HONEY|KUEH", who) else 1)
 TABLE, MILL, KITCHEN, RECIPES = {}, {}, {}, {}
-for n, needs, rest in re.findall(r"\{ALLOTMENT_GOOD_(\w+), +\d+, \{(.*?)\}\}, ?(.*?)\},(?: *//[^\n]*)?\n", SRC):
+for n, needs, rest in re.findall(r"\{ALLOTMENT_GOOD_(\w+), +\d+, \{([^\n]*?)\}\}(?:, ?([^\n]*?))?\},(?: *//[^\n]*)?\n", SRC):
     needs = [(a, int(b)) for a, b in re.findall(r"\{ALLOTMENT_GOOD_(\w+), (\d+)", needs)]
-    if needs and n != "NONE":                                                           # not Blukberry jam, or anything for the Bag
+    if needs and n not in ("NONE", "FEED"):                                                      # not Blukberry jam, or anything for the Bag or the animals
         (KITCHEN if "KITCHEN" in rest else MILL if "MILL" in rest else TABLE)[n] = RECIPES[n] = needs
 STAKES = [int(re.search(r"\[ALLOTMENT_STAKE_%s\]\s+= (\d+)" % k, SRC).group(1)) for k in ("PARTNER", "CO_OWNER")]
 CUTS = sum(int(t) for t in re.findall(r"\[ALLOTMENT_STALL_\w+\]\s+= \{ALLOTMENT_BUYER_\w+, (\d+)", SRC)) * num("CUT_PERCENT") // 100
@@ -51,7 +52,7 @@ def sale(good, n, better=1, full=FULL, pays=0):
 
 def pitch(store, better, full, shoppers=None):
     """(what a day at the pitch adds over taking everything to the stalls, the three goods, which price), at the best of them all"""
-    best, shoppers = (0, (), 0), shoppers or num("PITCH_SHOPPERS")
+    best, shoppers = (0, (), 0), shoppers or num("SHOPPERS")
     stock = sorted((g for g, n in store.items() if n and GOODS[g]), key=lambda g: -GOODS[g])[:12]
     for goods in itertools.combinations(stock, min(3, len(stock))):
         for at, (percent, chance) in enumerate(PITCH):
@@ -78,13 +79,15 @@ def hotel(store, better, full):
     return gain, store
 
 
-def market(plots, rounds, wet=True, table=True, barn=False, only=None, kitchens=False, partners=0, full=FULL, pays=0, thanks=1, stores=False, strips=0, after=False):
+def market(plots, rounds, wet=True, table=True, barn=False, only=None, kitchens=False, partners=0, full=FULL, pays=0, thanks=1, stores=False, strips=0, after=False, herd=None):
     """the best takings from plots x rounds harvests, seeds paid for. `pays` is what the tycoon does, of the full price.
-    `strips`: paddies, each cut once a harvest. `after` he's gone, so there's the hotel and the pitch"""
+    `strips`: paddies, each cut once a harvest. `after` he's gone, so there's the hotel and the pitch. `herd`: the ranch's wool, milk and eggs (simulate_ranch.py)"""
     cap, store, cost = BARN if barn else STORE, {g: 0 for g in GOODS}, 0
     better, recipes = thanks * (num("PARTNER_PERCENT") / 100) ** (partners / 4), dict(TABLE, **(MILL if barn else {}), **(KITCHEN if kitchens else {}))
     worth = lambda s: sum(sale(g, n, better, full, pays) for g, n in s.items())                     # noqa: E731
     store["RICE"] = min(strips * num("RICE_YIELD") * rounds, cap)
+    for g, n in (herd or {}).items():
+        store[g] = min(n, cap)
     for _ in range(plots * rounds):
         best = None
         for c, d in CROPS.items():
@@ -138,7 +141,7 @@ def route(contract, markets, orders=0, **kw):
 
 
 if __name__ == "__main__":
-    assert len(CROPS) == 9 and (len(TABLE), len(MILL), len(KITCHEN)) == (3, 2, 7) and len(STAKES) == 2 and CUTS, (CROPS, RECIPES, STAKES, CUTS)
+    assert len(CROPS) == 9 and (len(TABLE), len(MILL), len(KITCHEN)) == (4, 2, 9) and len(STAKES) == 2 and CUTS, (CROPS, RECIPES, STAKES, CUTS)
     print("takings a market, seeds paid for")
     for name, kw in (("12 plots, only the seeds Uncle Seng sells", dict(plots=12, rounds=2, only=("PAK_CHOI", "CARROTS", "WHEAT"))),
                      ("12 plots, never watered, no work table", dict(plots=12, rounds=2, wet=False, table=False)), ("12 plots, no work table", dict(plots=12, rounds=2, table=False)),

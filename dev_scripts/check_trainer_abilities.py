@@ -13,6 +13,7 @@ for f in sorted(glob.glob('src/data/pokemon/species_info/*.h')) + ['src/data/pok
     parts = re.split(r'\n    \[(SPECIES_\w+)\] *=', t)
     for name, body in zip(parts[1::2], parts[2::2]):
         a = re.search(r'\.abilities = \{([^}]*)\}', body)
+        if not a and (d := re.search(r'\.abilities = (\w+_ABILITIES)', body)): a = (None, ','.join(re.findall(r'#define %s +\{([^}]*)\}' % d[1], t)))
         if not a: a = next(((None, macro[w]) for w in re.findall(r'\b(\w+)\b', body[:200]) if w in macro), None)
         if a: ab[norm(name[8:])] = {norm(x.strip()[8:]) for x in a[1].split(',') if 'ABILITY_' in x} - {'NONE'}
 bad = unknown = n = 0

@@ -1,4 +1,8 @@
-mapscripts Route308_MapScripts {}
+mapscripts Route308_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        callnative(RanchTown_DrawEdge) // what can be seen of Pinestamp from here
+    }
+}
 
 script Route308_EventScript_PlaceholderSign {
     msgbox(format("Route 308 Placeholder map."), MSGBOX_SIGN)

@@ -23,6 +23,7 @@
 #include "phone_ui.h"
 #include "pokemon.h"
 #include "ranch.h"
+#include "ranch_shows.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
@@ -81,7 +82,7 @@ static const u8 sRanchGlyphs_Gfx[] = INCGFX_U8("graphics/pinestamp_farm/ranch_gl
 
 enum { WIN_TITLE, WIN_BODY, WIN_TRAY };
 enum { TAB_HERD, TAB_PARTY, TAB_PAIRS, TAB_COUNT };
-enum { MODE_LIST, MODE_ANIMAL, MODE_MESSAGE, MODE_ACTIONS, MODE_FIRST, MODE_MATE, MODE_ORDER };
+enum { MODE_LIST, MODE_ANIMAL, MODE_MESSAGE, MODE_ACTIONS, MODE_FIRST, MODE_MATE, MODE_ORDER, MODE_SHOW };
 enum { ACTION_HATCH, ACTION_TAKE, ACTION_SPLIT, ACTION_BACK, ACTION_COUNT }; // for a pair or an egg
 enum { BUTTON_FEED, BUTTON_BRUSH, BUTTON_COLLECT, BUTTON_TAKE, BUTTON_COUNT };
 
@@ -193,6 +194,16 @@ static const struct { const u8 *tag, *line1, *line2; } sOrderReasons[] =
     [RANCH_ORDER_PRODUCE]    = {COMPOUND_STRING("Collect first"),  COMPOUND_STRING("It's got something for you. Collect"), COMPOUND_STRING("that first.")},
 };
 
+// And how they'd do at a show
+static const struct { const u8 *tag, *line1, *line2; } sShowReasons[] =
+{
+    [RANCH_SHOW_READY]       = {COMPOUND_STRING("Ready"),       COMPOUND_STRING("Fed, brushed and ready. It looks"), COMPOUND_STRING("very pleased with itself.")},
+    [RANCH_SHOW_NOT_BRUSHED] = {COMPOUND_STRING("Not brushed"), COMPOUND_STRING("It can go in, but the judge likes"), COMPOUND_STRING("them brushed on the day.")},
+    [RANCH_SHOW_HUNGRY]      = {COMPOUND_STRING("Hungry"),      COMPOUND_STRING("It isn't in the mood. Give it"), COMPOUND_STRING("something to eat first.")},
+    [RANCH_SHOW_YOUNG]       = {COMPOUND_STRING("Too young"),   COMPOUND_STRING("It'd only fall asleep. Give it a"), COMPOUND_STRING("day or two.")},
+    [RANCH_SHOW_DENGS]       = {COMPOUND_STRING("Deng's"),      COMPOUND_STRING("It's still Deng's."), NULL},
+};
+
 // What an animal does, when it isn't something to collect
 static const u8 *const sJobs[RANCH_WORK_COUNT] =
 {
@@ -235,7 +246,7 @@ static void SetList(void)
     u32 i;
 
     sHerd->count = 0;
-    if (sHerd->mode == MODE_FIRST || sHerd->mode == MODE_MATE || sHerd->mode == MODE_ORDER)
+    if (sHerd->mode == MODE_FIRST || sHerd->mode == MODE_MATE || sHerd->mode == MODE_ORDER || sHerd->mode == MODE_SHOW)
     {
         for (i = 0; i < RANCH_HERD_COUNT; i++)
         {
@@ -302,6 +313,13 @@ void Ranch_OpenPairsScreen(void)
 {
     if (Open())
         sHerd->tab = TAB_PAIRS;
+}
+
+// Who to put in the show
+void Ranch_OpenShowScreen(void)
+{
+    if (Open())
+        sHerd->mode = MODE_SHOW;
 }
 
 // Who to send to the breeding order
@@ -1045,6 +1063,15 @@ static void DrawChooseTray(u32 animal)
         DrawTray(RANCH_WORK_NONE, title, sOrderReasons[state].line1, sOrderReasons[state].line2, state == RANCH_ORDER_FITS ? sNext : &sNext[1], 1 + (state == RANCH_ORDER_FITS));
         return;
     }
+    if (sHerd->mode == MODE_SHOW)
+    {
+        bool32 can;
+
+        state = RanchShow_Check(animal);
+        can = state <= RANCH_SHOW_NOT_BRUSHED;
+        DrawTray(RANCH_WORK_NONE, title, sShowReasons[state].line1, sShowReasons[state].line2, can ? sNext : &sNext[1], 1 + can);
+        return;
+    }
     state = Ranch_CheckMate(animal);
     if (state != RANCH_MATE_READY)
     {
@@ -1075,11 +1102,17 @@ static void DrawChooseRow(u32 row, u32 animal, s32 y, bool32 selected)
     ShowAnimal(row, animal, 22, y, MON_ROWS);
     Ranch_GetName(animal, name);
     Text(40, y + 2, sInk[selected], name);
-    Stars(sHerd->mode == MODE_ORDER ? 96 : 112, y + 6, Ranch_GetStars(animal));
+    Stars(sHerd->mode == MODE_ORDER || sHerd->mode == MODE_SHOW ? 96 : 112, y + 6, Ranch_GetStars(animal));
     if (sHerd->mode == MODE_ORDER)
     {
         state = Ranch_CheckOrder(animal);
         TextRight(220, y + 2, state == RANCH_ORDER_FITS ? sGreen[selected] : state == RANCH_ORDER_NOT_BRED ? sSoft[selected] : sRed[selected], sOrderReasons[state].tag);
+        return;
+    }
+    if (sHerd->mode == MODE_SHOW)
+    {
+        state = RanchShow_Check(animal);
+        TextRight(220, y + 2, state == RANCH_SHOW_READY ? sGreen[selected] : state == RANCH_SHOW_NOT_BRUSHED ? sSoft[selected] : sRed[selected], sShowReasons[state].tag);
         return;
     }
     state = Ranch_CheckMate(animal);
@@ -1115,7 +1148,7 @@ static void DrawChoose(void)
     }
     else
     {
-        StringCopy(title, sHerd->mode == MODE_ORDER ? COMPOUND_STRING("FOR THE ORDER") : COMPOUND_STRING("WHO'S FIRST?"));
+        StringCopy(title, sHerd->mode == MODE_ORDER ? COMPOUND_STRING("FOR THE ORDER") : sHerd->mode == MODE_SHOW ? COMPOUND_STRING("FOR THE SHOW") : COMPOUND_STRING("WHO'S FIRST?"));
     }
     DrawHeader(title, gText_EmptyString2);
     for (i = 0; i < ROWS && sHerd->top + i < sHerd->count; i++)
@@ -1340,7 +1373,7 @@ static void Redraw(void)
     FillWindowPixelBuffer(WIN_BODY, PIXEL_FILL(0));
     if (sHerd->mode == MODE_ANIMAL)
         DrawAnimal();
-    else if (sHerd->mode == MODE_FIRST || sHerd->mode == MODE_MATE || sHerd->mode == MODE_ORDER)
+    else if (sHerd->mode == MODE_FIRST || sHerd->mode == MODE_MATE || sHerd->mode == MODE_ORDER || sHerd->mode == MODE_SHOW)
         DrawChoose();
     else
         DrawList();
@@ -1596,7 +1629,7 @@ static void HandleChoose(void)
         {
             ChooseMate();
         }
-        else if (Ranch_CheckOrder(GetSelected()) == RANCH_ORDER_FITS)
+        else if (sHerd->mode == MODE_SHOW ? RanchShow_Check(GetSelected()) <= RANCH_SHOW_NOT_BRUSHED : Ranch_CheckOrder(GetSelected()) == RANCH_ORDER_FITS)
         {
             PlaySE(SE_SELECT);
             Leave(RANCH_SCREEN_CHOSE, GetSelected());
@@ -1609,7 +1642,7 @@ static void HandleChoose(void)
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        if (sHerd->mode == MODE_ORDER)
+        if (sHerd->mode == MODE_ORDER || sHerd->mode == MODE_SHOW)
             Leave(RANCH_SCREEN_CLOSED, 0);
         else
             GoTo(sHerd->mode == MODE_MATE ? MODE_FIRST : MODE_LIST);
@@ -1760,6 +1793,7 @@ static void Task_Herd(u8 taskId)
     case MODE_FIRST:
     case MODE_MATE:
     case MODE_ORDER:
+    case MODE_SHOW:
         HandleChoose();
         break;
     case MODE_MESSAGE:

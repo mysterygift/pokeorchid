@@ -67,7 +67,8 @@
 #define ALLOTMENT_BUYER_TYCOON        6 // Grand Table, from a player who's signed its contract: crops only, and so many of each
 #define ALLOTMENT_BUYER_KITCHEN       7 // the Grand Juran Hotel's, once the tycoon's gone: anything you can eat, and a few goods in all each market
 #define ALLOTMENT_BUYER_PITCH         8 // the shoppers at the player's own stall, once the tycoon's gone: anything, for the best price any of the stalls pays
-#define ALLOTMENT_BUYER_COUNT        9
+#define ALLOTMENT_BUYER_CARGO         9 // Changu Airport's cargo hall, once the ranch is open: a quarter more than that, and so many goods in all each market
+#define ALLOTMENT_BUYER_COUNT        10
 
 #define ALLOTMENT_SELL_EVERYTHING   64 // in the list of goods to sell
 

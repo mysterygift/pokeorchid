@@ -1838,6 +1838,7 @@ script PinestampAllotments_EventScript_Board {
     switch (var(VAR_RESULT)) {
         case 0:
             call(PinestampAllotments_EventScript_BoardMarket)
+            call(RanchShow_EventScript_Board)
         case 1:
             call(PinestampAllotments_EventScript_BoardOrders)
         case 2:
@@ -1855,16 +1856,26 @@ script PinestampAllotments_EventScript_Board {
 script(local) PinestampAllotments_EventScript_BoardMarket {
     callnative(Allotment_CheckFestival)
     copyvar(VAR_0x8006, VAR_RESULT)
+    callnative(RanchTown_CheckClosing)
+    copyvar(VAR_0x8007, VAR_0x8004) // the hour it shuts
     callnative(Allotment_GetMarketNews)
     switch (var(VAR_RESULT)) {
         case ALLOTMENT_MARKET_TODAY:
             if (var(VAR_0x8006) != ALLOTMENT_FESTIVAL_TODAY) { // that goes on until midnight
-                msgbox(format("“Market day today, until 8 PM!”"))
+                if (var(VAR_0x8007) == 24) {
+                    msgbox(format("“Market day today, until midnight!”"))
+                } else {
+                    msgbox(format("“Market day today, until 8 PM!”"))
+                }
             }
         case ALLOTMENT_MARKET_TOMORROW:
             msgbox(format("“Market day tomorrow, from 6 AM!”"))
         default:
-            msgbox(format("“Next market: {STR_VAR_3},\n6 AM to 8 PM.”"))
+            if (var(VAR_0x8007) == 24) {
+                msgbox(format("“Next market: {STR_VAR_3},\n6 AM to midnight.”"))
+            } else {
+                msgbox(format("“Next market: {STR_VAR_3},\n6 AM to 8 PM.”"))
+            }
     }
     callnative(Allotment_GetMarketNews)
     msgbox(format("“Wanted: {STR_VAR_1}\nToo many: {STR_VAR_2}”"))

@@ -1,0 +1,366 @@
+// How Pinestamp grows (Part 2 of docs/orchid/pinestamp_allotments.md): Deng's page about it, the contracts, the projects and the people they
+// bring, and the cargo hall at Changu Airport. The rules are in src/ranch_town.c. Called from data/maps/PinestampRanch, PinestampTown,
+// PinestampAllotments and ChanguAirport_Cargo.
+
+// ---- Deng's page ----
+
+// Anything that has to be decided is asked about here, starting on "No"
+script RanchTown_EventScript_OpenPage {
+    setvar(VAR_0x8004, 0)
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    callnative(Ranch_OpenTownScreen)
+    waitstate
+    while (var(VAR_RESULT) != RANCH_SCREEN_CLOSED) {
+        lock // coming back from the screen lets Deng go
+        faceplayer
+        copyvar(VAR_0x8009, VAR_0x8004)
+        if (var(VAR_RESULT) == RANCH_SCREEN_CONTRACT) {
+            call(RanchTown_EventScript_Contract)
+        } else {
+            call(RanchTown_EventScript_Project)
+            subvar(VAR_0x8009, RANCH_PROJECT_FIRST - RANCH_CONTRACT_COUNT) // the row it was on
+        }
+        closemessage
+        copyvar(VAR_0x8004, VAR_0x8009)
+        fadescreen(FADE_TO_BLACK)
+        callnative(Ranch_OpenTownScreen)
+        waitstate
+    }
+    return
+}
+
+// VAR_0x8009 = which place
+script(local) RanchTown_EventScript_Contract {
+    copyvar(VAR_0x8004, VAR_0x8009)
+    callnative(RanchTown_GetOfferHere)
+    message("{STR_VAR_1} for {STR_VAR_2}, at\neach of the next four markets.\pThey'd pay ¥{STR_VAR_3} a time, into the\naccount. Shall I tell them yes?") // not format(), which takes the names to be wide
+    waitmessage
+    call(RanchTown_EventScript_Ask)
+    if (var(VAR_RESULT) != 0) {
+        msgbox(format("Fair enough. It's on offer until the next market's over."))
+        return
+    }
+    copyvar(VAR_0x8004, VAR_0x8009)
+    callnative(RanchTown_SignHere)
+    playse(SE_SUCCESS)
+    waitse
+    msgbox(format("Done! I'll take them out of the farm's store myself, when the market shuts.\pIf there aren't enough, they'll go without that day. Nobody will hold it against you."))
+    return
+}
+
+// VAR_0x8009 = RANCH_PROJECT_*. Paid for out of the player's purse
+script(local) RanchTown_EventScript_Project {
+    showmoneybox(17, 0) // before the price, as it uses STR_VAR_1
+    copyvar(VAR_0x8004, VAR_0x8009)
+    callnative(RanchTown_GetProjectHere)
+    switch (var(VAR_0x8009)) {
+        case RANCH_PROJECT_LAMPS:
+            message(format("Lanterns, all round the green? The market could stay open until midnight, then.\pThe town would need ¥{STR_VAR_2}. Will you pay for them?"))
+        case RANCH_PROJECT_GARDEN:
+            message(format("A garden for the school? The children keep asking if they can have a patch of their own.\pThe school would need ¥{STR_VAR_2}. Will you pay for it?"))
+        default:
+            message(format("A day care, for anybody who's passing? My niece has wanted to run one since she was four.\pShe'd need ¥{STR_VAR_2} to start it off. Will you pay for it?"))
+    }
+    waitmessage
+    call(RanchTown_EventScript_Ask)
+    if (var(VAR_RESULT) != 0) {
+        hidemoneybox
+        msgbox(format("It's a lot of money. They'll manage until you've made up your mind."))
+        return
+    }
+    copyvar(VAR_0x8004, VAR_0x8009)
+    callnative(RanchTown_PayHere)
+    if (var(VAR_RESULT) != RANCH_BUY_DONE) {
+        hidemoneybox
+        msgbox(format("Ah. You're a bit short. It'll keep!"))
+        return
+    }
+    playse(SE_SHOP)
+    updatemoneybox
+    waitse
+    hidemoneybox
+    playfanfare(MUS_OBTAIN_ITEM)
+    switch (var(VAR_0x8009)) {
+        case RANCH_PROJECT_LAMPS: message(format("{PLAYER} paid for Pinestamp's street lamps!"))
+        case RANCH_PROJECT_GARDEN: message(format("{PLAYER} paid for the school's garden!"))
+        default: message(format("{PLAYER} paid for Pinestamp's public day care!"))
+    }
+    waitfanfare
+    waitmessage
+    switch (var(VAR_0x8009)) {
+        case RANCH_PROJECT_LAMPS: msgbox(format("Half the town's been up a ladder by now, I should think. They'll want to thank you. Go and see it after dark!"))
+        case RANCH_PROJECT_GARDEN: msgbox(format("The whole class will have a spade in its hands by now. Go by the Pokémon Centre and have a look. They'll want to thank you!"))
+        default: msgbox(format("She's up by the north road already, with a fence and everything. She'll want to thank you!"))
+    }
+    return
+}
+
+// VAR_RESULT = 0 for yes
+script(local) RanchTown_EventScript_Ask {
+    dynmultichoice(20, 8, FALSE, 2, 1, DYN_MULTICHOICE_CB_NONE, "Yes", "No")
+    return
+}
+
+// ---- The town's gone up a level ----
+
+// When the player comes to see Deng first
+script RanchTown_EventScript_TellLevel {
+    callnative(RanchTown_TellLevelHere)
+    if (var(VAR_RESULT) == FALSE) {
+        return
+    }
+    switch (var(VAR_0x8005)) {
+        case 2: msgbox(format("Have you been through town? There are flowers round the green! People have got a bit of money in their pockets, and that's you, mostly."))
+        case 3: msgbox(format("Have you seen the green? There are vegetables growing in the middle of it! The stalls can't get enough. They'll pay the full price for 20 of everything now."))
+        case 4: msgbox(format("There are day trippers in town! They've come from all over Tosa for the market. They'll be at your pitch, and they'll want things made for them, too. Big orders!"))
+        default: msgbox(format("They've changed the sign! It says “Harvest Town” now. They had a vote, and everybody put their hand up.\pThe stalls will pay the full price for 30 of everything. And it was you that did it."))
+    }
+    return
+}
+
+text RanchTown_Text_Level2 {
+    format("DENG: {PLAYER}, it's Deng! Have you been through town lately? There are flowers round the green!\pPeople have got a bit of money in their pockets, and that's you, mostly.", 168)
+}
+
+text RanchTown_Text_Level3 {
+    format("DENG: {PLAYER}, it's Deng! There are vegetables growing in the middle of the green!\pThe stalls can't get enough. They'll pay the full price for 20 of everything now.", 168)
+}
+
+text RanchTown_Text_Level4 {
+    format("DENG: {PLAYER}, it's Deng! There are day trippers in town, from all over Tosa!\pThey'll be at your pitch on market days. And look at the notice board. They want big orders!", 168)
+}
+
+text RanchTown_Text_Level5 {
+    format("DENG: {PLAYER}! They've changed the sign! It says “Harvest Town” now. Everybody put their hand up for it.\pThe stalls will pay the full price for 30 of everything. Come and see!", 168)
+}
+
+// ---- In town ----
+
+script RanchTown_EventScript_GardenChild {
+    lock
+    faceplayer
+    callnative(RanchTown_TakeCropsHere)
+    switch (var(VAR_RESULT)) {
+        case RANCH_GARDEN_CROPS:
+            msgbox(format("{PLAYER}! This is our garden. You paid for it, so some of it's yours. Teacher says that's fair."))
+            playfanfare(MUS_OBTAIN_ITEM)
+            message("{PLAYER} received {STR_VAR_2} {STR_VAR_1}!\nThey went into the farm's store.")
+            waitfanfare
+            waitmessage
+            msgbox(format("I grew the biggest one. You can tell which one it is, because it's the biggest."))
+        case RANCH_GARDEN_STORE_FULL:
+            msgbox(format("We've picked some {STR_VAR_1} for you, but Uncle Seng says your store's full of them! I'll keep them here. I won't eat them. Probably."))
+        default:
+            msgbox(format("There'll be more tomorrow. You can't hurry them. I've tried shouting."))
+    }
+    release
+    end
+}
+
+script RanchTown_EventScript_GardenSign {
+    callnative(RanchTown_GetState)
+    if (var(VAR_0x8005) == TRUE) {
+        msgbox(format("“PINESTAMP SCHOOL GARDEN\nWith thanks to {PLAYER}. Please don't eat the carrots. We're counting them.”"), MSGBOX_SIGN)
+    }
+    end
+}
+
+script RanchTown_EventScript_Tripper1 {
+    msgbox(format("We came on the first train this morning. Everybody in Tosa Port's talking about this market."), MSGBOX_NPC)
+}
+
+script RanchTown_EventScript_Tripper2 {
+    msgbox(format("I've taken forty photos, and thirty of them are of cabbages. They're just so round!"), MSGBOX_NPC)
+}
+
+script RanchTown_EventScript_Tripper3 {
+    msgbox(format("I only came for a loaf of bread. That was three market days ago. I've been back every time since."), MSGBOX_NPC)
+}
+
+// ---- The public day care ----
+// Deng's niece looks after two, in the same place the game's own day care keeps them: nobody else in Tosa uses it. Any egg of theirs waits
+// until the player wants it
+
+script RanchTown_EventScript_Niece {
+    lock
+    faceplayer
+    specialvar(VAR_RESULT, GetDaycareState)
+    switch (var(VAR_RESULT)) {
+        case DAYCARE_EGG_WAITING:
+            call(RanchTown_EventScript_NiecesEgg)
+        case DAYCARE_NO_MONS:
+            msgbox(format("Hello! I'm Deng's niece. I've always wanted to do this, and now I can. Thank you, {PLAYER}!\pI can look after two Pokémon, and they grow a bit with every step you take. Would you like to leave somebody with me?"), MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES) {
+                call(RanchTown_EventScript_LeaveMon)
+            } else {
+                msgbox(format("All right! I'm here every day."))
+            }
+        default:
+            call(RanchTown_EventScript_HowTheyAre)
+            dynmultipush("Leave another", 0)
+            dynmultipush("Take one home", 1)
+            dynmultipush("Not today", MULTI_B_PRESSED)
+            dynmultistack(0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+            if (var(VAR_RESULT) == 0) {
+                specialvar(VAR_RESULT, GetDaycareState)
+                if (var(VAR_RESULT) == DAYCARE_TWO_MONS) {
+                    msgbox(format("I'd love to, but two's as many as I can watch at once!"))
+                } else {
+                    call(RanchTown_EventScript_LeaveMon)
+                }
+            } elif (var(VAR_RESULT) == 1) {
+                call(RanchTown_EventScript_TakeMon)
+            } else {
+                msgbox(format("They're fine where they are! See you soon."))
+            }
+    }
+    release
+    end
+}
+
+script(local) RanchTown_EventScript_HowTheyAre {
+    special(GetDaycareMonNicknames)
+    specialvar(VAR_RESULT, GetDaycareState)
+    if (var(VAR_RESULT) == DAYCARE_TWO_MONS) {
+        msgbox(format("{STR_VAR_1} and {STR_VAR_2} are both doing fine!"))
+        special(SetDaycareCompatibilityString)
+        special(ShowFieldMessageStringVar4)
+        waitmessage
+        waitbuttonpress
+    } else {
+        msgbox(format("{STR_VAR_1}'s doing fine!"))
+    }
+    message(format("What would you like to do?"))
+    waitmessage
+    return
+}
+
+script(local) RanchTown_EventScript_NiecesEgg {
+    msgbox(format("There you are! You'll never guess. Your two have had an egg! I didn't see a thing.\pWould you like it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("I'll keep it warm, then. It's yours whenever you want it."))
+        return
+    }
+    specialvar(VAR_RESULT, CalculatePlayerPartyCount)
+    if (var(VAR_RESULT) == PARTY_SIZE) {
+        msgbox(format("You've six with you already! Make a bit of room, and come back for it."))
+        return
+    }
+    playfanfare(MUS_LEVEL_UP)
+    message(format("{PLAYER} received the egg from Deng's niece!"))
+    waitfanfare
+    waitbuttonpress
+    special(GiveEggFromDaycare)
+    msgbox(format("Look after it! And tell me what it is, when you know."))
+    return
+}
+
+script(local) RanchTown_EventScript_LeaveMon {
+    specialvar(VAR_RESULT, CountPartyNonEggMons)
+    if (var(VAR_RESULT) == 1) {
+        msgbox(format("But that's the only one you've got with you! I couldn't."))
+        return
+    }
+    msgbox(format("Who's staying with me?"))
+    chooseboxmon(SELECT_PC_MON_DAYCARE)
+    waitstate
+    if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+        msgbox(format("Changed your mind? That's all right!"))
+        return
+    }
+    specialvar(VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("Then who'd look after you, on the way home? Keep that one with you."))
+        return
+    }
+    specialvar(VAR_0x8005, GetSelectedMonNicknameAndSpecies)
+    waitse
+    playmoncry(VAR_0x8005, CRY_MODE_NORMAL)
+    msgbox(format("Hello, {STR_VAR_1}! We'll have a lovely time."))
+    waitmoncry
+    special(StoreSelectedPokemonInDaycare)
+    callnative(UpdateFollowingPokemon)
+    incrementgamestat(GAME_STAT_USED_DAYCARE)
+    return
+}
+
+script(local) RanchTown_EventScript_TakeMon {
+    specialvar(VAR_RESULT, CalculatePlayerPartyCount)
+    if (var(VAR_RESULT) == PARTY_SIZE) {
+        msgbox(format("You've six with you already! Make a bit of room, and come back."))
+        return
+    }
+    specialvar(VAR_RESULT, GetDaycareState)
+    setvar(VAR_0x8004, 0)
+    if (var(VAR_RESULT) == DAYCARE_TWO_MONS) {
+        special(ShowDaycareLevelMenu)
+        copyvar(VAR_0x8004, VAR_RESULT)
+        if (var(VAR_RESULT) == DAYCARE_EXITED_LEVEL_MENU) {
+            msgbox(format("They're fine where they are! See you soon."))
+            return
+        }
+    }
+    special(GetDaycareCostAndPrepareString)
+    msgbox("{STR_VAR_1}'s breakfasts come to\n¥{STR_VAR_2}. Is that all right?", MSGBOX_YESNO) // not format(), which takes the name to be wide
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("They're fine where they are! See you soon."))
+        return
+    }
+    specialvar(VAR_RESULT, IsEnoughForCostInVar0x8005)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("You haven't quite got enough. It's all right, we'll be here."))
+        return
+    }
+    closemessage
+    specialvar(VAR_RESULT, TakePokemonFromDaycare)
+    special(SubtractMoneyFromVar0x8005)
+    playse(SE_SHOP)
+    waitse
+    playmoncry(VAR_RESULT, CRY_MODE_NORMAL)
+    msgbox(format("{PLAYER} took {STR_VAR_1} back."))
+    waitmoncry
+    callnative(UpdateFollowingPokemon)
+    msgbox(format("Bye-bye! Come and see me again!"))
+    return
+}
+
+// ---- The cargo hall at Changu Airport ----
+
+script RanchTown_EventScript_CargoAgent {
+    lock
+    faceplayer
+    call(RanchTown_EventScript_Cargo)
+    release
+    end
+}
+
+// Across the desk, which is too deep to talk over otherwise
+script RanchTown_EventScript_CargoDesk {
+    lockall
+    call(RanchTown_EventScript_Cargo)
+    releaseall
+    end
+}
+
+script(local) RanchTown_EventScript_Cargo {
+    callnative(RanchTown_GetCargoHere)
+    switch (var(VAR_RESULT)) {
+        case RANCH_CARGO_CLOSED:
+            msgbox(format("Freight only, I'm afraid. If you ever have forty crates of something, I'm the one to see."))
+        case RANCH_CARGO_FULL:
+            msgbox(format("That's the plane full! There's another after the next market day in Pinestamp. Bring me something then."))
+        default:
+            setvar(VAR_0x8004, ALLOTMENT_BUYER_CARGO)
+            callnative(Allotment_CountGoodsToSell)
+            if (var(VAR_RESULT) == 0) {
+                msgbox(format("Pinestamp's grower? There are people overseas who'd pay a quarter more than your market does.\pI've room for forty crates from one market day to the next. Anything that isn't hay. Come back when there's something in your store!"))
+            } else {
+                message(format("Pinestamp's grower! We pay a quarter over the market, and there's still room for {STR_VAR_1}. What have you got?"))
+                waitmessage
+                call(PinestampAllotments_EventScript_SellGoods)
+                msgbox(format("It'll be on the other side of the sea by breakfast."))
+            }
+    }
+    return
+}

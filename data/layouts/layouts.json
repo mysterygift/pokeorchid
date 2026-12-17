@@ -8384,6 +8384,17 @@
       "border_filepath": "data/layouts/TanglynTown_MuralHall/border.bin",
       "blockdata_filepath": "data/layouts/TanglynTown_MuralHall/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_RANCH_SHOWS",
+      "name": "PinestampRanch_Shows_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampRanch",
+      "border_filepath": "data/layouts/PinestampRanch_Shows/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampRanch_Shows/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

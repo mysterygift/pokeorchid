@@ -858,8 +858,8 @@ Prosperity also rises from buying into stalls, hiring locals, filling orders and
 | Level | What changes in town |
 |---|---|
 | 1 | The eight stalls and carts of the built market |
-| 2 | **To decide:** was the satay grill, flower stall and lanterns, but the built market has them from the start |
-| 3 | Shops buy 20 of each good at full price, up from 15 |
+| 2 | Flowers round the green, and another bench |
+| 3 | Vegetables grow on the green, and shops buy 20 of each good at full price, up from 15 |
 | 4 | Day trippers come: more shoppers and new orders (the coconut and shaved ice stalls are already open) |
 | 5 | Shops buy 30 at full price, and Pinestamp becomes "Harvest Town", with a sign to match |
 
@@ -913,12 +913,13 @@ can't disagree.
 | File | Contents |
 |---|---|
 | `src/ranch.c`, `include/ranch.h`, `include/constants/ranch.h` | Herd, products, breeding, hands, books, prosperity |
-| `src/data/ranch.h` | **Every number worth tuning** |
+| `src/ranch_hands.c`, `src/ranch_books.c`, `src/ranch_town.c` | Hired hands and the account, their screens, and the town |
+| `src/data/ranch.h`, `ranch_hands.h`, `ranch_town.h` | **Every number worth tuning** |
 | `data/maps/PinestampRanch/scripts.pory` | Dialogue, quests, menus |
 | `test/ranch.c` | Unit tests |
 
 The save is fixed now: `struct Ranch` in `include/global.h`, 216 bytes, and `herd[18]` at the end of `struct PokemonStorage`, 1,440 bytes. Both already have
-the fields that phases 9 to 12 need, each marked with its phase, and 32 spare bytes.
+the fields that phases 9 to 12 need, each marked with its phase, and spare bytes (15 left after phase 11).
 
 Changes to existing code:
 
@@ -939,8 +940,8 @@ Changes to existing code:
 | 8 | **The ranch opens** (built): map, first paddock, herd storage, Wooloo, feeding, products, quests 1 to 5, ranch news on the phone | L | Pokémon go in and come out unchanged after saving, old saves load, and every phone report matches the farm |
 | 9 | **Breeding** (built): pairs, hatchery, stars, quest 6, breeding orders | L | Offspring inherit exactly as they do on Four Island |
 | 10 | **Hands and books** (built): hiring, jobs, wages, account, loan, quests 7 and 8 | L | The books always add up to the account, including after ten days away |
-| 11 | **The town grows:** prosperity, contracts, cargo sales, projects, new stalls | L | Each level shows on the map, and local and distant selling are both worth doing |
-| 12 | **Shows and balance:** ring, judging, final tuning | M | It plays from quest 1 to Harvest Town without the debug menu |
+| 11 | **The town grows** (built): prosperity, contracts, cargo sales, projects, new stalls | L | Each level shows on the map, and local and distant selling are both worth doing |
+| 12 | **Shows and balance** (built): ring, judging, final tuning | M | It plays from quest 1 to Harvest Town without the debug menu |
 | 13 | **The old seafarer:** his battle, aged-up Sailor sprites, and the full-screen window that gives the Sevii password | S | Beating him shows the password, and that password opens the Sevii Islands at Wavebreak Town |
 
 ### What phase 8 settled
@@ -1085,6 +1086,73 @@ The owner was away and had asked for sensible assumptions instead of questions, 
 - **Not tried:** the numbers haven't been balanced by playing.
 
 # Both parts
+
+### What phase 11 settled
+
+Built while the owner was away, so **all of this is assumed** unless the plan above already said it. The mockups are `dev_scripts/pinestamp_allotments/mockups/phase11_*.png`.
+
+**How the town does**
+
+- **Points:** ¥100 sold in Pinestamp is one point, whether the player or a stall keeper sells it. The hotel's kitchen counts for half. Wages, contracts and projects count for double, and any order is 25.
+  The seed merchant, the tycoon and the cargo hall count for nothing.
+- **Levels** come at 500, 1,500, 3,000 and 5,500 points (3,500 and 7,000 until phase 12's balance pass): a tidy town, a busy town, a day out, Harvest Town. It never goes down.
+- **It's counted from when the ranch opens.** A save that's already sold a lot starts at level 2 and no higher, so there's still something to see.
+- **Deng says so** when it goes up, by phone or in person, once the eight lessons are over. Deng's "The town" page has the level, the contracts and the projects.
+- **No new tiles.** Every piece is in both of the town's tilesets, so the festival looks right too. The neighbouring maps draw what can be seen of it from there. To change where things are, edit and rerun
+  `mock_phase11.py --export`. It needs no layout changes, so it can't undo anything the owner does in Porymap.
+- **Day trippers** come on market days from level 4: three in town, 14 shoppers at the pitch instead of 10, twice as many orders, and half as big again.
+
+**Contracts:** two at a time, for four markets, from a stall or the school. The goods are always something the player could make. Deng takes them out of the store when the market shuts, before any stall
+keeper sells, and the money goes in the account. If there aren't enough, nobody's paid and nothing else happens. One can't be called off.
+
+**Projects** are paid for out of the purse, and the question starts on No. With the street lamps the market's open until midnight. The child at the school garden gives four of one crop a day. Deng's niece uses
+the game's own day care, which no other map does, so it holds two, and any egg waits with her.
+
+**The cargo hall** is the desk at Changu Airport's cargo terminal. It pays a quarter more than the best stall, for 40 goods from one market to the next, anything but feed and straw. **A driver** is a hand's
+fourth job: the same ticks as a stall keeper, nine tenths of the cargo price, and it takes a grown Ponyta or Mudbray at the ranch. The 40 are shared with what the player brings.
+
+**Still free** for later phases: 15 bytes of `struct Ranch`, bits 11 to 15 of its `buildings`, and jobs 5 to 7.
+
+### What phase 12 settled
+
+Built while the owner was away, so **all of this is assumed** unless the plan above already said it. The mockups are `dev_scripts/pinestamp_allotments/mockups/phase12_*.png`.
+
+**The three buildings**
+
+- **The milking shed** (¥8,000) collects everything in one go, with or without a Lillipup or Growlithe. It lists what's ready and asks first. A Mareep at the ranch keeps its lights on, which is only for show.
+- **The big barn** (¥15,000) makes room for 18. **The show ring** costs ¥15,000. Deng offers the shed and the barn from quest 7, and the ring once the lessons are over. The barn and the ring need the second paddock, as they're
+  off its road.
+- **No new tiles.** They're made of what `gTileset_PinestampRanch` already has, in their own layout, `LAYOUT_PINESTAMP_RANCH_SHOWS`. `install_shows.py` checks every combination of buildings. **Don't run it with `--install`
+  after editing that layout in Porymap.** The seam with the farm hasn't changed.
+
+**The Pinestamp Show**
+
+- **Every fourth market day,** 6 AM to 8 PM, and always a week away from the harvest festival. The sign by the ring and the farm's notice board say when. Deng mentions it on the day and the day before, in person and by phone.
+- **One entry each time,** and anybody can be entered but an egg, a young one, a hungry one or one of Deng's own. The list says why not.
+- **Marks out of 100:** 14 a star, up to 20 for friendship, 5 for a brush that day and 5 for being a Tauros, which does nothing else for its keep. Nobody's told the numbers: the judge talks about each of them instead.
+- **Three others** come from towns around Tosa. They get better with each of the player's first five wins. Three stars can win the first few, and it takes five to win them all. A tie goes to the player. Who's there depends on the day, so
+  loading and trying again changes nothing.
+- **Prizes** are ¥8,000, ¥4,000, ¥2,000 or ¥500 into the purse, with 200, 100, 50 or 25 points for the town, and whoever was in the ring likes the player a bit more. **The first win is a Silver Shield** for the cottage. The judge looks
+  after it if there's no room.
+- **With the ring, breeding orders pay a quarter more.**
+
+**The balance pass**
+
+- **No price changed.** `simulate_ranch.py` adds the ranch to the farm, sharing one work table and kitchen. At most they make ¥78,000 a market together with two harvests and ¥99,000 with three in Harvest Town. Orchard Avenue still leads, at ¥126,000.
+  On its own, sold as it is, a ranch of 18 at five stars clears ¥17,500, or ¥26,000 if it's made into cheese, cushions and nasi lemak. The first two Wooloo make less than a loan payment, as planned.
+- **The town's last two levels come sooner.** All seven buildings were up by the eighth market with ¥8,000 a market from the farm, and then there was nothing to spend on for 20 more. Now Harvest Town takes 22 markets for that player, and about
+  10 at best.
+- **A show is worth ¥2,000 a market** at best, so the ring is for the town and the orders as much as the prizes.
+- **Carmine's mochi cost rice, not money,** so they don't change any of it. They'd use up to ¥1,920 of rice a market.
+- **A test plays all of it** in order, from the loan to Harvest Town and a win, with nothing but an ordinary farm's takings (`test/ranch_shows.c`). `simulate.py` works again too: phase 11 had moved some of what it reads.
+
+**Fading out and back on the same map** has to be `fadescreenswapbuffers`. With `fadescreen` the colours got darker each time in the morning or at night. The ranch is fixed. The farm, the town, the terraces and the cottage still use the old one in places.
+
+**Debug menu:** the next show, and "three hands" builds all seven buildings.
+
+**Still free** for later phases: 14 bytes and 5 bits of `struct Ranch`, bits 11 to 15 of its `buildings`, and jobs 5 to 7.
+
+**Left out:** the tractor and wagon from the old mockup, as there was nowhere to put them that wasn't in somebody's way.
 
 ## Risks
 
