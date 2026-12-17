@@ -4,7 +4,7 @@ A smallholding west of Pinestamp Town. The player grows crops and berries, sells
 the locals, buys into their stalls, improves the farm and furnishes a cottage. Once the farm is earning, it grows into a
 ranch, with real Pokémon to raise and breed, hired hands, books to balance and a town that grows with it.
 
-Status: **Part 1 is built** (16 December 2026). Phases 1 to 7, 5b, T1 to T3 and mulch are all on `dev`. **Phase 8, the first of the ranch, is built** and on `dev`. **Phase 9, breeding, is built** but not on `dev` yet (17 December 2026); 10 to 13 are still plans. Names, prices and times are first drafts to tune.
+Status: **Part 1 is built** (16 December 2026). Phases 1 to 7, 5b, T1 to T3 and mulch are all on `dev`. **Phase 8, the first of the ranch, is built** and on `dev`. **Phase 9, breeding, is built** and on `dev` (17 December 2026); 10 to 13 are still plans. Names, prices and times are first drafts to tune.
 The tilesets are installed, and the town has been rebuilt as layout B, the village green. Mockups of every state are in
 `dev_scripts/pinestamp_allotments/mockups/`, drawn by `mock_screens.py` from the installed tiles.
 
