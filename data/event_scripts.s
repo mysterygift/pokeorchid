@@ -1338,6 +1338,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/BattleClub_Floor/scripts.inc"
 	.include "data/scripts/battle_garden.inc"
 	.include "data/scripts/ranch_town.inc"
+	.include "data/scripts/ranch_shows.inc"
 	.include "data/maps/BattleGarden_Field/scripts.inc"
 	.include "data/maps/BattleGarden_Court/scripts.inc"
 	.include "data/scripts/battle_dungeon.inc"

@@ -84,6 +84,8 @@ u32 Ranch_GetWorkItem(u32 work);
 bool32 Ranch_IsOutside(u32 animal);
 void Ranch_ShowAnimals(void);
 void Ranch_HerdChanged(void);
+void Ranch_LineUp(const u16 *graphics);
+void Ranch_PutOutAgain(void);
 u32 Ranch_CountReady(u32 work);
 
 // The map. Positions are the map grid's, MAP_OFFSET included
@@ -125,6 +127,7 @@ void Ranch_LearnCushions(void);
 void Ranch_OpenHerdScreen(void);
 void Ranch_OpenPairsScreen(void);
 void Ranch_OpenOrderScreen(void);
+void Ranch_OpenShowScreen(void);
 void Ranch_CheckLesson(void);
 void Ranch_HandsLeaveTown(void);
 void Ranch_NoteLastLesson(void);
@@ -133,6 +136,8 @@ void Ranch_LetGoHere(void);
 void Ranch_GetPersonHere(void);
 void Ranch_GetHandHere(void);
 void Ranch_CountHandsHere(void);
+void Ranch_GetShedHere(void);
+void Ranch_CollectAllHere(void);
 void Ranch_CheckBuilding(void);
 void Ranch_BuildHere(void);
 void Ranch_GetEggHere(void);

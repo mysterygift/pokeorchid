@@ -470,8 +470,11 @@ struct Ranch
     u8 cargoSold;       // phase 11: goods the cargo hall's taken since the last market
     u8 townChange;      // yen that haven't made up a point yet
     u8 gardenToday:1;   // the school's crops have been handed over
-    u8 unusedBits:7;
-    u8 unused[15];
+    u8 showToday:1;     // phase 12 (src/ranch_shows.c): somebody's been entered in today's show
+    u8 showShield:1;    // the first win's
+    u8 unusedBits:5;
+    u8 showWins;
+    u8 unused[14];
 };
 
 struct SaveBlock3

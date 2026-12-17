@@ -2,7 +2,7 @@
 // The rules are in src/ranch.c, the numbers in src/data/ranch.h, the herd's screens in src/ranch_screens.c and the map in
 // dev_scripts/pinestamp_allotments/install_ranch.py.
 // FLAG_TEMP_11 to FLAG_TEMP_16 hide the six Pokémon in the paddock, and VAR_OBJ_GFX_ID_0 to 5 are what they look like. FLAG_TEMP_17 to 19
-// and VAR_OBJ_GFX_ID_6 to 8 are the hired hands'.
+// and VAR_OBJ_GFX_ID_6 to 8 are the hired hands'. FLAG_TEMP_1A hides the show's judge and visitors (data/scripts/ranch_shows.pory).
 
 mapscripts PinestampRanch_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
@@ -127,6 +127,21 @@ script PinestampRanch_EventScript_Deng {
     if (var(VAR_RESULT) == TRUE) {
         dynmultipush("Another paddock", 9)
     }
+    setvar(VAR_0x8004, RANCH_BUILDING_MILKING_SHED)
+    callnative(Ranch_CheckBuilding)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("A milking shed", 11)
+    }
+    setvar(VAR_0x8004, RANCH_BUILDING_BIG_BARN)
+    callnative(Ranch_CheckBuilding)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("A bigger barn", 12)
+    }
+    setvar(VAR_0x8004, RANCH_BUILDING_SHOW_RING)
+    callnative(Ranch_CheckBuilding)
+    if (var(VAR_RESULT) == TRUE) {
+        dynmultipush("A show ring", 13)
+    }
     callnative(Ranch_GetLoan)
     if (var(VAR_RESULT) != 0) {
         dynmultipush("The loan", 2)
@@ -167,6 +182,15 @@ script PinestampRanch_EventScript_Deng {
             call(PinestampRanch_EventScript_Build)
         case 10:
             call(RanchTown_EventScript_OpenPage)
+        case 11:
+            setvar(VAR_0x8009, RANCH_BUILDING_MILKING_SHED)
+            call(PinestampRanch_EventScript_Build)
+        case 12:
+            setvar(VAR_0x8009, RANCH_BUILDING_BIG_BARN)
+            call(PinestampRanch_EventScript_Build)
+        case 13:
+            setvar(VAR_0x8009, RANCH_BUILDING_SHOW_RING)
+            call(PinestampRanch_EventScript_Build)
         default:
             msgbox(format("Right, then. Back to work!"))
     }
@@ -424,6 +448,10 @@ script(local) PinestampRanch_EventScript_Tip {
             message(format("{STR_VAR_1} can't carry any more! Go and collect it, or it'll go to waste."))
         case RANCH_TIP_LOW_FEED:
             message(format("We're nearly out of feed. I'd top the bin up if I were you."))
+        case RANCH_TIP_SHOW:
+            message(format("It's show day! The judge is down at the ring until eight. Have you given somebody a good brush?"))
+        case RANCH_TIP_SHOW_SOON:
+            message(format("The show's tomorrow! Whoever's going in, see that they get something to eat today."))
         case RANCH_TIP_READY:
             message(format("Ready for you to collect: {STR_VAR_1}."))
         case RANCH_TIP_EGG_READY:
@@ -455,19 +483,27 @@ script(local) PinestampRanch_EventScript_HowItWorks {
     }
     if (var(VAR_0x8004) >= RANCH_QUEST_COUNT) {
         msgbox(format("The town grows when you sell to it, hire from it, or help with something on its list. It never shrinks, so take your time.\pAnd if you sign a contract, put that much by. I'll hand it over when the market shuts, before anybody else can sell it."))
+        msgbox(format("With a ring, there'd be a show every other week. Good stars and a good brush go a long way, and so does knowing you. Tauros were born for it, if you ask me."))
     }
     return
 }
 
-// VAR_0x8009 = RANCH_BUILDING_BUNKHOUSE or _PADDOCK2. It says what it costs, and starts on "No"
+// VAR_0x8009 = RANCH_BUILDING_*, any but the first paddock and the hatchery. It says what it costs, and starts on "No"
 script(local) PinestampRanch_EventScript_Build {
     showmoneybox(17, 0) // before the price, as it uses STR_VAR_1 too
     copyvar(VAR_0x8004, VAR_0x8009)
     callnative(Ranch_CheckBuilding)
-    if (var(VAR_0x8009) == RANCH_BUILDING_BUNKHOUSE) {
-        message(format("A bunkhouse, next to the barn? Three beds, a stove, and a door that shuts. You could have three people here at once.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
-    } else {
-        message(format("Another paddock? There's room to the west. Six more places, and a pond this time!\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+    switch (var(VAR_0x8009)) {
+        case RANCH_BUILDING_BUNKHOUSE:
+            message(format("A bunkhouse, next to the barn? Three beds, a stove, and a door that shuts. You could have three people here at once.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+        case RANCH_BUILDING_MILKING_SHED:
+            message(format("A milking shed? We'd shear in there, as well. Everything would be in one place, so you could collect the lot in one go.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+        case RANCH_BUILDING_BIG_BARN:
+            message(format("A bigger barn, past the hatchery? That'd make room for eighteen. And that really is as many as I can count.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+        case RANCH_BUILDING_SHOW_RING:
+            message(format("A show ring! Pinestamp used to have a show every other week. We'd get a judge from Juran City, prizes, and people who'd pay more for our young ones.\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
+        default:
+            message(format("Another paddock? There's room to the west. Six more places, and a pond this time!\pIt comes to ¥{STR_VAR_1}. Shall I start?"))
     }
     waitmessage
     call(PinestampRanch_EventScript_AskSend)
@@ -498,10 +534,17 @@ script(local) PinestampRanch_EventScript_Build {
     delay(30)
     fadescreen(FADE_FROM_BLACK)
     playfanfare(MUS_OBTAIN_ITEM)
-    if (var(VAR_0x8009) == RANCH_BUILDING_BUNKHOUSE) {
-        message(format("The bunkhouse is built! There's room for three hands now."))
-    } else {
-        message(format("The second paddock's ready! There's room for six more now."))
+    switch (var(VAR_0x8009)) {
+        case RANCH_BUILDING_BUNKHOUSE:
+            message(format("The bunkhouse is built! There's room for three hands now."))
+        case RANCH_BUILDING_MILKING_SHED:
+            message(format("The milking shed's ready! Everything can be collected there in one go."))
+        case RANCH_BUILDING_BIG_BARN:
+            message(format("The big barn is built! There's room for eighteen Pokémon now."))
+        case RANCH_BUILDING_SHOW_RING:
+            message(format("The show ring's ready! The sign beside it says when the next show is."))
+        default:
+            message(format("The second paddock's ready! There's room for six more now."))
     }
     waitfanfare
     waitmessage
@@ -1003,7 +1046,7 @@ script PinestampRanch_EventScript_Place {
     lockall
     callnative(Ranch_GetPlace)
     switch (var(VAR_RESULT)) {
-        case RANCH_PLACE_BARN:
+        case RANCH_PLACE_BARN: case RANCH_PLACE_BIG_BARN:
             call(PinestampRanch_EventScript_OpenHerd)
             releaseall
             end
@@ -1035,6 +1078,14 @@ script PinestampRanch_EventScript_Place {
             end
         case RANCH_PLACE_BUNKHOUSE_SIGN:
             msgbox(format("“Bunkhouse. Boots off!”\nThere's a little bed painted on it."))
+        case RANCH_PLACE_BALES:
+            msgbox(format("Bales of hay. Deng's stacked them up like stairs, and swears it was an accident."))
+        case RANCH_PLACE_MILKING_SHED:
+            call(PinestampRanch_EventScript_Shed)
+        case RANCH_PLACE_CHURN: case RANCH_PLACE_CHURN2:
+            msgbox(format("A milk churn. It's cold to the touch, and shinier than anything else here."))
+        case RANCH_PLACE_RING_SIGN:
+            call(RanchShow_EventScript_Sign)
         case RANCH_PLACE_TROUGH2:
             msgbox(format("Fresh water, and somebody's hoofprint on the rim."))
         case RANCH_PLACE_HAY2:
@@ -1051,6 +1102,35 @@ script PinestampRanch_EventScript_Place {
     closemessage
     releaseall
     end
+}
+
+// Everything at once, with or without somebody to round them up
+script(local) PinestampRanch_EventScript_Shed {
+    callnative(Ranch_GetShedHere)
+    if (var(VAR_0x8005) == TRUE) {
+        msgbox(format("The milking shed. The lights hum, and dim a bit whenever {STR_VAR_3} yawns."))
+    } else {
+        msgbox(format("The milking shed. There's a hand crank for the lights. A Mareep would be less trouble."))
+    }
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("There's nothing to collect just now."))
+        return
+    }
+    msgbox(format("Ready to collect: {STR_VAR_2}. Bring it all in?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    callnative(Ranch_CollectAllHere)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("There's no room for any of it! It can wait here until there is."))
+        return
+    }
+    playse(SE_M_SAND_ATTACK)
+    msgbox(format("{PLAYER} collected everything that was ready, all {STR_VAR_1} of it."))
+    if (var(VAR_0x8005) == FALSE) {
+        msgbox(format("Well, nearly everything. There wasn't room for the rest, so it can wait here."))
+    }
+    return
 }
 
 script(local) PinestampRanch_EventScript_FillBin {

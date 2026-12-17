@@ -333,7 +333,7 @@ Debug_EventScript_RanchOrder::
 	release
 	end
 
-@ The bunkhouse, the hatchery and both paddocks, ¥20,000 in the account and somebody in each job
+@ Everything Deng builds, ¥20,000 in the account and somebody in each job
 Debug_EventScript_RanchHands::
 	callnative Ranch_DebugHands
 	release
@@ -342,6 +342,12 @@ Debug_EventScript_RanchHands::
 @ What the hands sell, their wages, the costs and the loan, as if yesterday had been a market day
 Debug_EventScript_RanchMarket::
 	callnative Ranch_DebugMarket
+	release
+	end
+
+@ 9 AM on the day of the next show, with a ring to hold it in. Leave the ranch and come back to see it
+Debug_EventScript_RanchShow::
+	callnative RanchShow_DebugNext
 	release
 	end
 
