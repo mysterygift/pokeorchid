@@ -8087,6 +8087,17 @@
       "border_filepath": "data/layouts/PinestampRanch_Hatchery/border.bin",
       "blockdata_filepath": "data/layouts/PinestampRanch_Hatchery/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PINESTAMP_RANCH_HANDS",
+      "name": "PinestampRanch_Hands_Layout",
+      "width": 48,
+      "height": 42,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PinestampRanch",
+      "border_filepath": "data/layouts/PinestampRanch_Hands/border.bin",
+      "blockdata_filepath": "data/layouts/PinestampRanch_Hands/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

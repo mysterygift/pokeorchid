@@ -437,6 +437,8 @@ extern const u8 Debug_EventScript_RanchNextQuest[];
 extern const u8 Debug_EventScript_RanchRing[];
 extern const u8 Debug_EventScript_RanchBreed[];
 extern const u8 Debug_EventScript_RanchOrder[];
+extern const u8 Debug_EventScript_RanchHands[];
+extern const u8 Debug_EventScript_RanchMarket[];
 extern const u8 Debug_EventScript_GiveCut[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -838,6 +840,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Ranch: Deng can ring"),        DebugAction_ExecuteScript, Debug_EventScript_RanchRing },
     { COMPOUND_STRING("Ranch: 2 pairs and eggs"),     DebugAction_ExecuteScript, Debug_EventScript_RanchBreed },
     { COMPOUND_STRING("Ranch: breeding order"),       DebugAction_ExecuteScript, Debug_EventScript_RanchOrder },
+    { COMPOUND_STRING("Ranch: 3 hands, all built"),   DebugAction_ExecuteScript, Debug_EventScript_RanchHands },
+    { COMPOUND_STRING("Ranch: a market on"),          DebugAction_ExecuteScript, Debug_EventScript_RanchMarket },
     { COMPOUND_STRING("Give HM01 Cut"),            DebugAction_ExecuteScript, Debug_EventScript_GiveCut },
     { NULL }
 };

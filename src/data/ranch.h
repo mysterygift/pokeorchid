@@ -120,6 +120,35 @@ static const struct { u16 species; u8 work; } sLines[] =
 #define NEST_ONE_EGG       0x2b3
 #define NEST_TWO_EGGS      0x295
 
+// The parts of LAYOUT_PINESTAMP_RANCH_HANDS that are copied over whatever's there once each of them is built (install_hands.py: HANDS_PARTS)
+static const struct { u8 building, x0, y0, x1, y1; } sHandsParts[] =
+{
+    {RANCH_BUILDING_BUNKHOUSE, 34,  7, 39, 15},
+    {RANCH_BUILDING_PADDOCK2,   4, 17, 19, 33}, // the field
+    {RANCH_BUILDING_PADDOCK2,  12, 13, 13, 18}, // the way in
+    {RANCH_BUILDING_PADDOCK2,  14, 15, 25, 18}, // and the road to it
+};
+#define JOIN_X             14 // where the hatchery's path meets that road, two blocks wide
+#define JOIN_Y             15
+#define PLAIN_X            16 // and the road without it
+
+// Where the six who are out start the day, with a paddock and with two. Half of them have the new one
+static const struct { u8 x, y; } sAnimalSpots[2][RANCH_OUTSIDE_COUNT] =
+{
+    {{32, 23}, {34, 26}, {38, 24}, {31, 28}, {37, 28}, {29, 24}},
+    {{32, 23}, {34, 26}, {38, 24}, {10, 23}, {16, 24}, {14, 28}},
+};
+
+// And where the hands are: by job, and then by how many are there already. Off the road, and out of the doorways. A field hand's
+// done in the beds before anybody else is up
+static const struct { u8 x, y; } sHandSpots[RANCH_JOB_COUNT][RANCH_HAND_COUNT] =
+{
+    [RANCH_JOB_NONE]  = {{38, 17}, {40, 14}, {32, 13}},
+    [RANCH_JOB_FIELD] = {{38, 17}, {40, 14}, {32, 13}},
+    [RANCH_JOB_STOCK] = {{33, 20}, {36, 20}, {28, 21}},
+    [RANCH_JOB_STALL] = {{31, 11}, {28, 11}, {30, 13}},
+};
+
 struct RanchPlace { u8 x0, y0, x1, y1; u8 building, built; };
 
 static const struct RanchPlace sPlaces[RANCH_PLACE_NONE] =
@@ -136,4 +165,10 @@ static const struct RanchPlace sPlaces[RANCH_PLACE_NONE] =
     [RANCH_PLACE_HATCHERY]  = {13,  7, 15, 10, RANCH_BUILDING_HATCHERY, TRUE},
     [RANCH_PLACE_NEST]      = {NEST_X, NEST_Y, NEST_X, NEST_Y, RANCH_BUILDING_HATCHERY, TRUE},
     [RANCH_PLACE_HATCHERY_SIGN] = {12, 10, 12, 10, RANCH_BUILDING_HATCHERY, TRUE},
+    [RANCH_PLACE_BUNKHOUSE] = {35,  8, 39, 11, RANCH_BUILDING_BUNKHOUSE, TRUE},
+    [RANCH_PLACE_BUNKHOUSE_SIGN] = {34, 11, 34, 11, RANCH_BUILDING_BUNKHOUSE, TRUE},
+    [RANCH_PLACE_TROUGH2]   = {15, 21, 16, 22, RANCH_BUILDING_PADDOCK2, TRUE},
+    [RANCH_PLACE_HAY2]      = { 5, 20,  6, 21, RANCH_BUILDING_PADDOCK2, TRUE},
+    [RANCH_PLACE_SIGN2]     = {15, 18, 15, 18, RANCH_BUILDING_PADDOCK2, TRUE},
+    [RANCH_PLACE_POND]      = { 5, 27,  9, 29, RANCH_BUILDING_PADDOCK2, TRUE},
 };

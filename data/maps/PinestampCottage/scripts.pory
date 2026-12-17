@@ -107,6 +107,24 @@ script PinestampCottage_EventScript_Catalogue {
         releaseall
         end
     }
+    callnative(Ranch_GetState)
+    if (var(VAR_RESULT) == TRUE) { // the ranch's account and its books (src/ranch_books.c)
+        message(format("A furniture catalogue, next to the ranch's books."))
+        waitmessage
+        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "The catalogue", "The books", "Leave them")
+        if (var(VAR_RESULT) == 1) {
+            closemessage
+            fadescreen(FADE_TO_BLACK)
+            callnative(Ranch_OpenBooksScreen)
+            waitstate
+            releaseall
+            end
+        } elif (var(VAR_RESULT) != 0) {
+            closemessage
+            releaseall
+            end
+        }
+    }
     callnative(Cottage_CountFurniture)
     if (var(VAR_0x8004) == 0) {
         msgbox(format("The furniture catalogue. It lists everything you've got for the cottage, which is nothing yet.\pThe pine carver in town makes furniture."))

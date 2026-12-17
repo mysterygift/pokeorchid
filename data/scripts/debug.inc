@@ -333,6 +333,18 @@ Debug_EventScript_RanchOrder::
 	release
 	end
 
+@ The bunkhouse, the hatchery and both paddocks, ¥20,000 in the account and somebody in each job
+Debug_EventScript_RanchHands::
+	callnative Ranch_DebugHands
+	release
+	end
+
+@ What the hands sell, their wages, the costs and the loan, as if yesterday had been a market day
+Debug_EventScript_RanchMarket::
+	callnative Ranch_DebugMarket
+	release
+	end
+
 @ The allotments before Uncle Seng's offer. Leave and come back for his scene
 Debug_EventScript_AllotmentReset::
 	callnative Allotment_DebugReset
