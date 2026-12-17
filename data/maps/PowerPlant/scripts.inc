@@ -207,7 +207,7 @@ PowerPlant_EventScript_Turbine_5:
 # 95 "data/maps/PowerPlant/scripts.pory"
 	delay 16
 # 96 "data/maps/PowerPlant/scripts.pory"
-	playse SE_M_GUST
+	callnative PowerPlant_PlayTurbineWind
 # 97 "data/maps/PowerPlant/scripts.pory"
 	msgbox PowerPlant_EventScript_Turbine_Text_2
 	goto PowerPlant_EventScript_Turbine_1

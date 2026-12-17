@@ -17,6 +17,7 @@
 #include "main.h"
 #include "overworld.h"
 #include "power_plant.h"
+#include "sound.h"
 #include "string_util.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
@@ -455,6 +456,12 @@ void PowerPlant_StartTurbine(void)
         sStartedAt = gMain.vblankCounter1;
         gSpecialVar_Result = PLANT_TURBINE_STARTED;
     }
+}
+
+// the wind in the blades, while they get up to speed
+void PowerPlant_PlayTurbineWind(void)
+{
+    PlayGustSE(SPIN_UP_FRAMES / 2, 6);
 }
 
 // The Hall's standby set in VAR_0x8004, 0 or 1: it adds its megawatt and stays on

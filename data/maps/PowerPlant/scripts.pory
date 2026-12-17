@@ -93,7 +93,7 @@ script PowerPlant_EventScript_Turbine {
         case PLANT_TURBINE_STARTED:
             playse(SE_SWITCH)
             delay(16)
-            playse(SE_M_GUST)
+            callnative(PowerPlant_PlayTurbineWind)
             msgbox("The brake is off.\nThe turbine adds {STR_VAR_1} MW to the grid!")
     }
     releaseall
