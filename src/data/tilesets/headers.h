@@ -2578,3 +2578,15 @@ const struct Tileset gTileset_MirrorHall =
     .metatileAttributes = gMetatileAttributes_MirrorHall,
     .callback = NULL,
 };
+
+// Sevii: Crag's Gym (dev_scripts/sevii/boulder_floors.py)
+const struct Tileset gTileset_BoulderFloors =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BoulderFloors,
+    .palettes = gTilesetPalettes_BoulderFloors,
+    .metatiles = gMetatiles_BoulderFloors,
+    .metatileAttributes = gMetatileAttributes_BoulderFloors,
+    .callback = NULL,
+};

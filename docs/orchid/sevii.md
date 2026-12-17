@@ -2,7 +2,7 @@
 
 The Sevii Islands are an archipelago off the coast of Kanto. All of them are in the game, with Trainers, wild Pokémon and people to talk to, but there's no story. This is the plan for one: a League of eight Gyms, Tycoon Lee's hotels, what sleeps under the islands, and the last of Faba.
 
-Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: the ferry (S0), the groundwork (S1), and One and Two Island with their Gyms (S2). **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
+Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: the ferry (S0), the groundwork (S1), One and Two Island with their Gyms (S2), and Seven Island with its Gym and the Tanoby chambers (S6). **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
 
 The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside them:
 
@@ -97,7 +97,7 @@ Each Gym is the game's own Gym building, 6 squares by 5, with its door in the fo
 | Four | 9, 16. Left of the Pokémon Center | One tree and some flowers. The sign moves |
 | Five | 10, 3. Left of the Pokémon Center | One red house, and a column of sand |
 | Six | 18, 14. Right of the traditional house | Nothing |
-| Seven | 14, 6. Right of the traditional house | A bite out of the rock. The sign moves |
+| Seven | 15, 6. Right of the traditional house | A bite out of the rock. The sign moves. One column further right than first agreed, because the lane beside the house is the only way up to the Pokémon Center |
 | Nine | 34, 15. On the top square | New |
 
 **The red house on Five Island** has people in it. They move into another house there, so nobody is lost.
@@ -385,7 +385,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S3** | Three and Four Island | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei goes | The same |
 | **S4** | Five Island | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | The same, and Lee is only there once Tosa has thrown him out |
 | **S5** | Six Island | L | Green Path, Outcast Island and Pattern Bush return, with Lucy | The same, and you can walk there from the Water Path |
-| **S6** | Seven Island | M | Crag, the Boulder Floors and the seven chambers of Tanoby Ruins | The same, and leaving puts every boulder back |
+| **S6** | Seven Island (built) | M | Crag, the quarry in Sevault Canyon, the Boulder Floors, Tanoby Key and the seven chambers of Tanoby Ruins | Done: played from the locked door to the last chamber. Both floors are proved by `boulder_floors.py`, and leaving puts every boulder back until the stone door is open |
 | **S7** | The sea routes | M | The four routes redrawn, the places to dive, and Soval Trench with its cave shut | Every route can be crossed both ways, and every dive comes back up |
 | **S8** | Nine Island | M | The village, its rooms, the ferry and the region map | You can sail there with seven Badges and not with six |
 | **S9** | Navel Rock | L | The Rock, Lance, the Quiet Walk, the quake and the theft | The eighth Badge sets off chapter 6, with Holon done and without |
@@ -411,10 +411,16 @@ Everything is in `dev_scripts/sevii/`:
 | `depth_kit.py`, `gyms_depth.py` | The perspective pass |
 | `switchboard.py`, `mirror_hall.py` | The first two Gyms' rooms |
 | `phase2.py` | S2's maps, Trainers and people. It can be run again |
+| `boulder_floors.py`, `crag_depth.py` | Seven Island's Gym: its two floors with the proof that nobody can be trapped, and its stone pieces with their perspective pass |
+| `phase6.py` | S6's maps, Trainers, people, carved slabs and wild Unown. It can be run again |
 
 A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shut until its Leader comes home, and a line in `Debug_EventScript_SeviiOpenGyms` (`data/scripts/debug.inc`).
 
 **A trap with step triggers:** a trigger whose script neither locks the player nor changes its own variable starts again every frame, and the player can't move. Use `TRIGGER_RUN_IMMEDIATELY` for one that shows no text, or end the step in C as `EndPlayerStep()` does.
+
+**Hidden items can't use the Sevii flags:** their number is too big for a hidden item's record, and it spills into the quantity. Use an item ball, or a flag from the vanilla hidden item range.
+
+**Holes** (`MB_MT_PYRE_HOLE`) need a warp event on the hole and another where the player lands.
 
 ## How the build is run
 

@@ -1,1 +1,63 @@
-mapscripts SevenIsland_SevaultCanyon_TanobyKey_MapScripts {}
+// Seven boulders and seven hollows. Once Crag's Badge is won (S6), filling them all opens the seven chambers in Tanoby Ruins.
+// src/sevii_gyms.c counts them after every push. Nobody can be shut in: the ledge in the middle can always be jumped down. Leaving puts them back.
+mapscripts SevenIsland_SevaultCanyon_TanobyKey_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_SEVII_SEVEN) != SEVII_SEVEN_KEY) {
+            setflag(FLAG_TEMP_11)
+        } else {
+            // with Crag here, the stones are ready to be pushed by anybody
+            setflag(FLAG_SYS_USE_STRENGTH)
+        }
+    }
+    MAP_SCRIPT_ON_RESUME {
+        if (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_KEY) {
+            setflag(FLAG_SYS_USE_STRENGTH)
+        }
+    }
+}
+
+script SevenIsland_SevaultCanyon_TanobyKey_EventScript_Crag {
+    lock
+    faceplayer
+    msgbox(format("This is the Key. Seven stones, and seven hollows in the floor to put them in. You don't turn it. You fill it.\pI've been round and loosened them all, so you won't need Strength. They're heavy, but they're willing.\pIf you shut yourself in, hop down off the ledge. Whoever cut this floor thought of that. I like them for it.\pIf you get in a muddle, go outside and come back. I'll have put them where they were."))
+    release
+    end
+}
+
+// All seven are in (SeviiGyms_BoulderPushed)
+script SevenIsland_SevaultCanyon_TanobyKey_EventScript_Filled {
+    lockall
+    playse(SE_M_EARTHQUAKE)
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 1)
+    setvar(VAR_0x8006, 16)
+    setvar(VAR_0x8007, 4)
+    special(ShakeCamera)
+    waitstate
+    if (var(VAR_SEVII_SEVEN) < SEVII_SEVEN_KEY) {
+        msgbox(format("Every hollow has a stone in it. Something hummed, deep under the floor, and then it stopped.\pIt felt as if it was waiting for somebody who knows the stone."))
+        releaseall
+        end
+    }
+    if (var(VAR_SEVII_SEVEN) > SEVII_SEVEN_KEY) {
+        msgbox(format("Every hollow has a stone in it. The floor hummed, as if it were pleased."))
+        releaseall
+        end
+    }
+    setvar(VAR_SEVII_SEVEN, SEVII_SEVEN_RUINS)
+    setflag(FLAG_SEVII_TANOBY_OPEN)
+    msgbox(format("Every hollow has a stone in it. A long way off, something heavy slid open. Then another, and another…"))
+    closemessage
+    delay(20)
+    applymovement(LOCALID_TANOBY_KEY_CRAG, Common_Movement_FacePlayer)
+    waitmovement(0)
+    msgbox(format("Shh. Count them.\p…\pSeven. That's the lot. Well, now. I'd have put a clean shirt on.\pThe doors are down in Tanoby Ruins, at the bottom of the canyon. Monean's the furthest east, and Viapois is the furthest west.\pRead them in that order, if you can. I'll go on ahead to Viapois and see how it ends. I always read the last page first."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_TANOBY_KEY_CRAG)
+    playse(SE_EXIT)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}

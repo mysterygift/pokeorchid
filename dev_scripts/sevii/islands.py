@@ -31,7 +31,7 @@ def site(m):
         g[2][9], g[2][10], g[9][9], g[9][10] = 0x73, 0xC6, 0x7B, 0x79; at = 10, 3
     if m == 'SixIsland': at = 18, 14                                  # open lawn
     if m == 'SevenIsland':                                            # a bite out of the rock; the sign moves
-        fill(g, 17, 6, 19, 11); stamp(g, 17, 5, [[0x7B, 0x7C, 0x7C, 0x89]]); g[11][13] = 3; at = 14, 6
+        fill(g, 17, 6, 20, 11); stamp(g, 17, 5, [[0x7B, 0x7C, 0x7C, 0x7C, 0x75]]); g[11][13] = 3; at = 15, 6                                # a lane stays open beside the house: it's the only way up to the Center
     stamp(g, *at, GYM); return g, at
 
 

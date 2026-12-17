@@ -636,3 +636,7 @@ const u16 gMetatileAttributes_SwitchboardGym[] = INCBIN_U16("data/tilesets/secon
 // Sevii: Lostelle's Gym (dev_scripts/sevii/mirror_hall.py)
 const u16 gMetatiles_MirrorHall[] = INCBIN_U16("data/tilesets/secondary/mirror_hall/metatiles.bin");
 const u16 gMetatileAttributes_MirrorHall[] = INCBIN_U16("data/tilesets/secondary/mirror_hall/metatile_attributes.bin");
+
+// Sevii: Crag's Gym (dev_scripts/sevii/boulder_floors.py)
+const u16 gMetatiles_BoulderFloors[] = INCBIN_U16("data/tilesets/secondary/boulder_floors/metatiles.bin");
+const u16 gMetatileAttributes_BoulderFloors[] = INCBIN_U16("data/tilesets/secondary/boulder_floors/metatile_attributes.bin");

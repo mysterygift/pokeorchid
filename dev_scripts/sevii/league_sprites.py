@@ -16,6 +16,7 @@ PAL = {
     'celio': {**SKIN, **WX, 'Y': 'e6c573', 'Z': 'bd944a', 'z': '73572c', 'g': 'd5dee6', 'G': 'a4b4c5', 'H': '73839c', 'N': '41504a', 'y': 'c5d56a', 'P': 'de5a4a'},
     'lostelle': {**SKIN, **WX, 'h': 'b47b4a', 'H': '8b5a39', 'k': '5a3929', 'l': 'dec5f6', 'L': 'b494de', 'M': '8b6ab4', 'm': '5a4183', 'p': 'f68bb4', 'P': 'c55a83'},
     'janine': {**SKIN, **WX, 'h': '9c73cd', 'H': '6a4a9c', 'k': '3d2a62', 's': '6a6a94', 'S': '4a4a73', 'D': '2c2c4a', 'r': 'ff83a4', 'R': 'd54a73', 'q': '9c2c52'},
+    'crag': {'a': 'f6cd9c', 'b': 'd59c73', 'c': 'a46a4a', 'd': '523929', 'x': '000000', 'h': 'e6ded5', 'H': 'aca49c', 'n': '39312f', 'A': 'bd8b5a', 'B': '8b5f3d', 's': '94acbd', 'S': '627b94', 'm': '7b7b83', 'M': '4a4a5a', 'r': 'c55a3d'},
 }
 
 
@@ -101,6 +102,49 @@ def janine():
     return c
 
 
+# ---------------------------------------------------------------- Crag: the Hiker's broad build, without hat or pack. A leather apron, rolled sleeves, grey hair tied back, and a sledgehammer to lean on
+def crag():
+    c = load(F + 'hiker.png')
+    stamp(c, 22, 0, ['_' * 26] * 9)                                    # the hat and its feather
+    for y in range(14, 22):
+        for x in range(10, 27 - max(0, y - 19)):
+            if c[y][x] in '478bd' and x < 25 + (y > 16): c[y][x] = '.'  # the pack
+    for y in range(22, 64):
+        edge = next((x for x in range(10, 30) if c[y][x] in '9a123' and not (y > 37)), 19)
+        for x in range(8, edge): c[y][x] = '.'
+        if y < 38: c[y][edge - 1] = '4'
+
+    def f(x, y, v):
+        if v in 'cd' and 19 <= y <= 28 and x <= 42: return {'c': 'r', 'd': 'c'}[v]       # the kerchief
+        if v in '123': return FLESH[v]
+        if v == 'd': return 'c'
+        if v in '9a': return {'9': 's', 'a': 'S'}[v]
+        if v in '56' and y <= 43: return ({'5': 's', '6': 'S'} if x >= 42 else {'5': 'A', '6': 'B'})[v]
+        if v in '56': return 'B' if y >= 54 else {'5': 'A', '6': 'B'}[v]
+        if v in '78b' and y >= 43: return {'7': 'm', '8': 'm', 'b': 'M'}[v] if y < 54 else {'7': 'A', '8': 'B', 'b': 'n'}[v]
+        if v in '78b': return {'7': 'A', '8': 'B', 'b': 'B'}[v]
+        return {'4': 'n', 'e': 'h', 'f': 'x'}[v]
+    remap(c, f)
+    stamp(c, 23, 1, [
+        '.......nnnnnnn.......',
+        '....nnnhhhhhhhnn.....',
+        '...nhhhhhHhhhhhHnn...',
+        '..nhhhhhHhhhhhhhHHn..',
+        '..nhhhhHhhhhhHhhhHHn.',
+        '..nhhhHhhhhhHhhhhHHn.',
+        '..nrrrrrrrrrrrrrrrHHn',
+        '..ncccccrrrrrrrrrcHHn',
+        '..nbaaaaacccbbccnHHHn',
+        '..nHHHaaaHHHHbbcnHHHn',
+        '..nccHaaaHcccbbbcHHHn'])
+    stamp(c, 25, 12, ['cdnnaaaannnbbbcaHHHnn', 'nbcaaaabaabbbccbHHnhhn', 'cbaaaaabbbbcbbbbnnHHhn', 'ncaaabccbcccbbcbn.nHHn', '.nabahhhhhbccbcn...nn.'])
+    stamp(c, 25, 43, ['nAAAAAAAAAAAAn', 'nAAAAAAAAABABn', 'nAAAAAAAAAABBn', 'nAAAAAAAAABABn', 'nABAAAAAAAABBn', 'nABAAAAAAABABn', 'nAABAAAAAABBBn', '.nAAAAAAAABBn.', '..nnnnnnnnnn..'])        # the apron, down to the knee
+    stamp(c, 44, 9, ['___'] * 3)
+    for y in range(38, 55): stamp(c, 15, y, ['nAABn' if y % 4 else 'nABBn'])   # the sledgehammer
+    stamp(c, 10, 53, ['.nnnnnnnnnnnnn.', 'nHhhhhhhhhhhHmn', 'nHHHnAABnHHHHmn', 'nHHHHnnnHHHHHmn', 'nmmmmmmmmmmmMMn', 'nmmmmmmmmmmmMMn', 'nmmmmmmmmmmMMMn', 'nmmmmmmmmmmMMMn', 'nMMMMMMMMMMMMMn', '.xxxxxxxxxxxxx.'])
+    return c
+
+
 def lostelle_ow(f, face, dy):
     def m(x, y, v):
         y -= dy
@@ -125,7 +169,32 @@ def janine_ow(f, face, dy):
     remap(f, m)
 
 
-SHEETS = (('celio', celio, None), ('lostelle', lostelle, lambda: TOSA.ow_sheet('lass', lostelle_ow)), ('janine', janine, lambda: TOSA.ow_sheet('crush_girl', janine_ow)))
+def crag_ow(f, face, dy):
+    """the Hiker's walk: grey hair and a headband for his hat and beard, and an apron"""
+    stamp(f, 0, 10 + dy, ['_' * 16] * 7)
+
+    def m(x, y, v):
+        y -= dy
+        if v in FLESH: return FLESH[v]
+        if y <= 21 and face != 'up' and v in 'bcd' and 5 <= x <= 10: return 'b' if y < 21 else 'c'                                        # no beard
+        if y <= 23: return {'7': 'a' if face != 'up' else 'h', '8': 's', '9': 'S', 'a': 'n', 'b': 'H', 'c': 'H', 'd': 'n', 'e': 'h', 'f': 'x'}[v]
+        return {'8': 's', '9': 'S', 'a': 'n', 'b': 'm', 'c': 'm', 'd': 'M', 'f': 'x'}[v]
+    remap(f, m)
+    if face == 'down':
+        stamp(f, 1, 9 + dy, ['..............', '...nnnnnnnn...', '..nHhhhhhhHn..', '.nHhhHhhHhhHn.', '.nhhHhhhhHhHn.', 'nHhhhhhhhhhHHn', 'nrrrrrrrrrrccn', 'nHcccccccccHHn', '.HaaaaaaaabbH.', '..HHHaaHHHbc..'])
+        stamp(f, 5, 19 + dy, ['axbbxb'[0:6], 'bbbbbc', 'cbnnbc'])
+        stamp(f, 5, 19 + dy, ['x.bb.x'])
+        stamp(f, 4, 22 + dy, ['BrrrrrrB', 'nArrrrBn', '.AAAAAB.', '.AAAAAB.', '.AAAABB.', '.nAAABn.'])
+    elif face == 'up':
+        stamp(f, 1, 9 + dy, ['..............', '...nnnnnnnn...', '..nHhhhhhhHn..', '.nHhhHhhHhhHn.', '.nhhHhhhhHhHn.', 'nHhhHhhhhHhHHn', 'nrrrrrrrrrrccn', 'nHHhhHHhHHhHHn', 'nhhhhHhhhhhHHn', 'nhhhHhhhhHhHHn', 'nhhhHhhhhHhHHn', '.nHhHHHHHhHHn.', '..nnHhhhHnnn..', '...nHhhHHn....', '....nHHHn.....'])
+        stamp(f, 4, 23 + dy, ['B.nHn..B', '.B.n..B.', '..BBBB..'])
+    else:
+        stamp(f, 1, 9 + dy, ['..............', '...nnnnnnnn...', '..nhhhhhhhHn..', '.nhhhHhhHhhHn.', '.nhhHhhhHhhHHn', 'nhhHhhhHhhHHHn', 'nrrrrrrrrrrccn', '.ccccccHHhHHHn', '.baaaabHhhhHHn', '.aaaabHHhhhHHn', '.HHaabbcHhhHHnnn', '.axaabcbcHHHnHHn', '.bbbbbbcbHHnnHn.', '..cbbbbcnnn..n..'])
+        stamp(f, 5, 22 + dy, ['rrr'])
+        for y in range(23 + dy, 27 + dy): stamp(f, 4, y, ['A'])
+
+
+SHEETS = (('celio', celio, None), ('lostelle', lostelle, lambda: TOSA.ow_sheet('lass', lostelle_ow)), ('janine', janine, lambda: TOSA.ow_sheet('crush_girl', janine_ow)), ('crag', crag, lambda: TOSA.ow_sheet('hiker', crag_ow)))
 
 
 def save(c, pal, name):

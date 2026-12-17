@@ -1,1 +1,31 @@
-mapscripts SevenIsland_TanobyRuins_ViapoisChamber_MapScripts {}
+mapscripts SevenIsland_TanobyRuins_ViapoisChamber_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_SEVII_SEVEN) != SEVII_SEVEN_RUINS) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script SevenIsland_TanobyRuins_ViapoisChamber_EventScript_Wall {
+    msgbox(format("There's a picture carved in the stone. The two are awake again, side by side, and nobody's standing between them.\pThere are no islands in this one."), MSGBOX_SIGN)
+}
+
+// The end of Seven Island's part of the story: two sleepers, and somebody who kept them apart
+script SevenIsland_TanobyRuins_ViapoisChamber_EventScript_Crag {
+    lock
+    faceplayer
+    msgbox(format("You read them all? Good. So did I, in the wrong order. It doesn't cheer up either way round.\pTwo sleepers. One under the fire, one under the sea. They woke up once, and there was no room left for anybody.\pThen somebody stood between them. My grandmother said it was a person. My grandfather said it was a Pokémon. They were married for fifty years and they never settled it.\pThe stone doesn't say, either. It only says that somebody did."))
+    msgbox(format("I took this last one for a warning. Now I'm not sure. Put your hand on it.\p…\pThat's the same hum as the canyon. The same as my Gym, when a battle ends.\pI don't think it's the stone that's humming. I think the stone's listening. Somebody's turning over in their sleep."))
+    msgbox(format("Tell Celio what's on these walls, would you? I'd write, but by the time I've cut a letter, he'll be old.\pAnd have this. It turned up in the dust by the door. Somebody left it for whoever came next, and that's you."))
+    giveitem(ITEM_EVIOLITE)
+    setvar(VAR_SEVII_SEVEN, SEVII_SEVEN_DONE)
+    msgbox(format("I'll stop here a minute, then go home. The Gym's always open to you. Mind the step. It's older than it looks."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_VIAPOIS_CRAG)
+    playse(SE_EXIT)
+    delay(30)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    release
+    end
+}

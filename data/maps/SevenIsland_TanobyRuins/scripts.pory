@@ -8,6 +8,15 @@ mapscripts SevenIsland_TanobyRuins_MapScripts {
             setmetatile(32, 9, 0x20A, FALSE)
             setmetatile(12, 15, 0x20A, FALSE)
             setmetatile(11, 6, 0x20A, FALSE)
+        } else {
+            // a carved slab stands in every doorway until Tanoby Key is filled
+            setmetatile(120, 10, 0x20C, TRUE)
+            setmetatile(103, 10, 0x20C, TRUE)
+            setmetatile(88, 8, 0x20C, TRUE)
+            setmetatile(44, 11, 0x20C, TRUE)
+            setmetatile(32, 9, 0x20C, TRUE)
+            setmetatile(12, 15, 0x20C, TRUE)
+            setmetatile(11, 6, 0x20C, TRUE)
         }
     }
 }
@@ -30,15 +39,27 @@ text SevenIsland_TanobyRuins_Text_BrandonPost {
 }
 
 script SevenIsland_TanobyRuins_EventScript_Benjamin {
-    msgbox(format("I've climbed every hill in the Sevii Islands. Some twice!"), MSGBOX_NPC)
+    if (flag(FLAG_SEVII_TANOBY_OPEN)) {
+        msgbox(format("Monean Chamber's right behind me. It's the first of the seven. They run from here to the far west, and the story runs with them."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I've climbed every hill in the Sevii Islands. Some twice!"), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_TanobyRuins_EventScript_Edna {
-    msgbox(format("I heard strange cries from inside the ruins once."), MSGBOX_NPC)
+    if (flag(FLAG_SEVII_TANOBY_OPEN)) {
+        msgbox(format("Seven doors, and they all opened at once! I dropped my lunch.\pIt's the same story on every wall, a bit further along each time. Start at the east end."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I heard strange cries from inside the ruins once."), MSGBOX_NPC)
+    }
 }
 
 script SevenIsland_TanobyRuins_EventScript_Clifford {
     trainerbattle_single(TRAINER_SEVII_CLIFFORD, SevenIsland_TanobyRuins_Text_CliffordIntro, SevenIsland_TanobyRuins_Text_CliffordDefeat)
+    if (flag(FLAG_SEVII_TANOBY_OPEN)) {
+        msgbox(format("Forty years I've walked round the outside of these chambers. This morning I walked in. I had to sit down."), MSGBOX_AUTOCLOSE)
+        end
+    }
     msgbox(SevenIsland_TanobyRuins_Text_CliffordPost, MSGBOX_AUTOCLOSE)
 }
 
@@ -51,15 +72,14 @@ text SevenIsland_TanobyRuins_Text_CliffordDefeat {
 }
 
 text SevenIsland_TanobyRuins_Text_CliffordPost {
-    format("I've spent my life exploring these ruins. The chambers have been closed off by rockfalls lately.")
+    format("I've spent my life exploring these ruins, and I've never once got past a door. One keeps hoping.")
 }
 
 script SevenIsland_TanobyRuins_EventScript_Sealed {
     if (flag(FLAG_SEVII_TANOBY_OPEN)) {
         end
     }
-    msgbox(format("The chamber's entrance is sealed by a fall of rock.\n"
-        "Nothing gets through for now."), MSGBOX_SIGN)
+    msgbox(format("A slab of carved stone stands in the doorway. It won't move, not even a little."), MSGBOX_SIGN)
 }
 
 // polish: chamber doors (coord triggers; the door metatile is TanobyDelta's, shared with Tiksi)
