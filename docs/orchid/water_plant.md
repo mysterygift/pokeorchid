@@ -1,6 +1,6 @@
 # The water plant at Kantu Falls
 
-A plan (written 17 December 2026). Nothing here is in the game, and no mockups are drawn yet. It picks up where `desalination_plant.md` ends, with the plant by Inka City a crater for good. It covers the water limits, the petition, the new plant, and Courtney's return on Kantu Peak. It ends at the door of the last Tosa encounter with Matt.
+A plan (written 17 December 2026). Nothing here is in the game, and no mockups are drawn yet. It picks up where `desalination_plant.md` ends, with the plant by Inka City a crater for good. It covers the water limits, the petition, the new plant, and Courtney's return on Kantu Peak. It ends with an outline of the last Tosa encounter with Matt, on a ship off Wavebreak Town.
 
 ## In short
 
@@ -8,7 +8,7 @@ A plan (written 17 December 2026). Nothing here is in the game, and no mockups a
 2. Officials set up tables in Changu City and the small towns. They want to dig for water in the North Tosa Reserve and build a new plant at Kantu Falls. People disagree, for good reasons. The player can sign for or against.
 3. It's approved. The site grows each time the player passes, and the Reserve gets its wells.
 4. After the last Badge, the river at Kantu Falls runs warm. Courtney is in the cave on Kantu Peak, melting the ice above the plant. The player climbs up and stops her.
-5. The plant is finished. The player goes on to Matt, and then to the League.
+5. The plant is finished. The player follows Marlin Co.'s papers to a big ship off Wavebreak Town, and beats Matt there. Matt gets away to Tiksi. The League is next.
 
 ## The owner's decisions
 
@@ -22,6 +22,7 @@ All from 17 December 2026.
 - The site is **under construction until just before the player beats the Elite Four**.
 - **Courtney returns.** The player has to fight her off in **the cave at the top of Kantu Peak**, before the final Tosa encounter with Matt.
 - **Marlin Co. moves to the Industrial Park by Changu,** and nothing of it stays in Inka City, which already has the Desalination Plant. See "Marlin Co. moves to the Industrial Park".
+- **The final Tosa encounter with Matt is on a big ship anchored off the coast of Wavebreak Town.** It isn't under Changu Airport.
 
 Already decided elsewhere, and kept to here:
 
@@ -39,10 +40,10 @@ Already decided elsewhere, and kept to here:
 |---|---|
 | **Nobody gives the player Waterfall.** No Tosa script hands out HM07 (Surf is in Senoko City, Dive in Corral City) | Without it there's no way up to Kantu Peak, so this story has to hand it over. It already needs `FLAG_BADGE08_GET`, so nobody can be early |
 | **Surf and Waterfall are enough.** I walked both maps with a script. Either river reaches the Peak, and from there it's stairs, one short swim and the cave door at (34, 18) | The Peak's map can stay as it is |
-| **There are two empty floors under Changu Airport.** `ChanguAirport_HiddenBase` leads to `_B1F` (48 x 44, five bare rooms, warp pads), and `_B2F` is a copy of it that no warp reaches | Somebody has already made room for a big Torrent scene. See "The final Tosa encounter" |
+| **There are two empty floors under Changu Airport.** `ChanguAirport_HiddenBase` leads to `_B1F` (48 x 44, five bare rooms, warp pads), and `_B2F` is a copy of it that no warp reaches | They aren't part of this story any more, now that Matt is on the ship. See question 1 |
 | **Nothing stops a player with eight Badges walking into the League.** The guards check the Badges and nothing else | They could become Champion with Courtney and Matt still waiting. See question 2 |
 | **The word "Aquifer" is never said in the game.** It's only in script names and plans | The officials can use it without confusion, as long as nobody in Pinestamp does |
-| **67 flags are free, not the 299 in the Power Plant plan.** That figure counts every line with `FLAG_UNUSED` in it, used ones too. Another 37 are cleared every day, so they're no good for a story | The three plans together need about 45. It fits, but it's worth counting before each phase |
+| **67 flags are free, not the 299 in the Power Plant plan.** That figure counts every line with `FLAG_UNUSED` in it, used ones too. Another 37 are cleared every day, so they're no good for a story | The three plans together need about 55. It fits, but it's worth counting before each phase |
 
 ## The timeline
 
@@ -63,7 +64,7 @@ Counting them, rather than naming one for each stage, means it doesn't matter wh
 | **4. Building** | Three of the four | Walls up, no roof. The pipe from the pool is in | Wells finished and fenced | Both sides start to soften, or don't |
 | **5. The warm river** | All four | Finished outside, with the cones still there. **The water is warm** | Pumps tested. The scientist is worried | A phone call: go to the falls |
 | **6. Courtney beaten** | `FLAG_KANTU_COURTNEY_DEFEATED` (new) | Cones gone. "Opening soon" | Quiet | "Did you hear about the Peak?" |
-| **7. Open** | Matt beaten in Tosa (question 1) | Doors open, windows lit | As in 6 | The limits end |
+| **7. Open** | Matt beaten on the ship | Doors open, windows lit | As in 6 | The limits end |
 | The League | `FLAG_SYS_GAME_CLEAR` | As in 7 | As in 7 | Stern's call about Tiksi, as already built |
 
 The plant is under construction up to stage 6 and opens at 7, right before the League, as the owner asked.
@@ -390,8 +391,7 @@ The owner's decision, 17 December 2026. Everything below about how it's done is 
 
 - **The map is already in the game** (`IndustrialPark`, 34 x 28), south of Route 308. It has four warehouses, with no doors and nothing inside.
 - **The hint is there too.** A woman says: "Half these units belong to companies nobody's ever heard of. Funny that." She stands right below Unit 2.
-- **It's next to Torrent's base.** On the region map there's one empty square between it and Changu Airport.
-- **The base is waiting for it.** The bottom room of `ChanguAirport_HiddenBase_B2F` has two doorways in its back wall that lead nowhere, and no warp reaches that floor.
+- **It's close to Torrent's other base.** On the region map there's one empty square between it and Changu Airport.
 
 ### Unit 2
 
@@ -399,11 +399,11 @@ Marlin Co. is **Unit 2**, the south-west one, on the airport's side. Its sign sa
 
 1. **From the start of the game** the name is on the sign and the door is shut. Anybody who walks down from Route 308 can read it.
 2. **At stage 1** the rep in Changu hands out the address.
-3. **When Courtney is arrested** she says where Matt is, and Unit 2 is open.
-4. **Inside** is an ordinary shipping warehouse, stacked with water for sale, and a floor hatch.
-5. **Under the hatch** a tunnel runs west to B2F, and to Matt.
+3. **When Courtney is arrested** she sends the player there, and Unit 2 is open.
+4. **Inside** is one room: an ordinary shipping warehouse, stacked with water for sale. Two grunts are packing up in a hurry.
+5. **On the desk** are the papers for a ship, anchored off Wavebreak Town. That's where Matt is.
 
-The door that Archie's defeat opens, in the airport's cargo shed, still leads to B1F. The two floors should stay apart until Matt is beaten, so nobody meets Matt early.
+It's a short stop, not a dungeon. There's no hatch and no tunnel.
 
 ### What people say there
 
@@ -412,13 +412,13 @@ The door that Archie's defeat opens, in the airport's cargo shed, still leads to
 | Unit 2's sign | UNIT 2: MARLIN CO. SHIPPING / Authorised personnel only. | The same | UNIT 2 / Closed by order of the police. |
 | Port worker by Unit 1 | Marlin Co.? Keeps odd hours. Trucks at night, with the lights off. | Marlin Co.'s never been busier. Water goes out, money comes in. | Police all over Unit 2. And I'd only just learned their names. |
 | Woman by Unit 2 | Her line about companies nobody's heard of, as now | Everyone's heard of Marlin Co. now. I liked it better before. | I said it was funny, didn't I? Nobody ever listens. |
-| A boy (new) | I peeked inside Unit 2! A man in a blue bandana told me to scram! | They've got a hundred crates in there, and they're ALL water! | There was a tunnel! A real one! I KNEW it! |
+| A boy (new) | I peeked inside Unit 2! A man in a blue bandana told me to scram! | They've got a hundred crates in there, and they're ALL water! | The police carried out every single crate! I counted them ALL! |
 
 "Hard hats on past this point" goes to the third worker, by the square. The line about forklifts goes.
 
 Courtney, as she's led away:
 
-> Courtney: Unit 2, in the Industrial Park. Matt will be under it.
+> Courtney: Matt's on the ship. Unit 2 has the papers. The Industrial Park.
 > Courtney: I'm still owed for the sea plant. Do mention it.
 
 ### What changes in Inka City
@@ -453,7 +453,7 @@ These need the same change: `desalination_plant.md`, and the Inka lines in `dev_
 | Where | What it says |
 |---|---|
 | The game's scripts | **Nothing.** Matt's only battle is in Tiksi (`TRAINER_MATT_TEMPLE`, Lv. 70 to 72). No map in Tosa has Matt in it |
-| `TODO.md`, the broad plot | "At the peak", Matt reveals the five Regis. Matt is beaten, escapes, and flees to Tiksi |
+| `TODO.md`, the broad plot | Matt is beaten in Tosa, escapes, and flees to Tiksi with the team. The five Regis and the last battle, on Mt. Drake, belong to Tiksi |
 | `TODO.md`, Inka City | Team Torrent's hidden base was there, behind Marlin Co. The owner has moved Marlin Co. to the Industrial Park |
 | Under Changu Airport | Torrent's base is built, opens after Archie, and leads to the two empty floors |
 | Archie, beaten | "This tower was never the prize." / "You'll be seeing me again. Sooner than you think." Nothing in the game brings Archie back |
@@ -462,22 +462,83 @@ These need the same change: `desalination_plant.md`, and the Inka lines in `dev_
 
 **So the scene itself is new.** What's fixed is how it has to end: **Matt gets away, to Tiksi, with a full crew.**
 
-### Where it goes
+### The ship
 
-**In through Marlin Co., under Changu Airport, and out by Wavebreak Town.**
+**The owner's decision, 17 December 2026: a big ship, anchored off the coast of Wavebreak Town.** Everything below is a suggestion, including its name, the *Blue Marlin*.
 
-1. The player goes into Unit 2 and down the hatch, and follows the tunnel to B2F.
-2. They fight through the floor to Matt. It lies under the town where the petition began, and Archie's line points down at it.
-3. Matt loses, and leaves by a way the player can't follow.
-4. That night a ship goes out of Wavebreak with no lights on, and an old fisherman mentions it. Stern's call after the League then needs no change.
+**Where:** the north end of **Route 312**, the sea that joins the bottom of Wavebreak Town. All of it from x 0 to 25 and y 9 to 26 is open water, so a ship about 24 squares long fits. Nothing has to move, and no new outdoor map is needed. Anybody who surfs south from the town passes it.
 
-Marlin Co.'s new home is the owner's decision. Putting Matt at the end of its tunnel is my suggestion (question 1).
+**What it looks like:** a rusty water freighter, side on, very low in the water because it's full. It should be nothing like the neat ship Tycoon Choi is on at Tosa Port after the League.
 
-**When:** after Courtney, before the League. I'd put Matt at about Lv. 50 to 52, with five or six Pokémon.
+| Stage | The ship |
+|---|---|
+| 0 | Not there |
+| 1 to 5 | Anchored. The ladder is up, and somebody on deck shouts at the player to keep away |
+| 6, before Unit 2 | The same |
+| 6, after Unit 2 | The ladder is down. Surf to it and climb |
+| 7, and after the League | Still there, held by the police. An officer lets the player aboard, so no item can be missed |
 
-**One thing to check with the owner.** `TODO.md` has Matt reveal the five Regis here, and then they vanish to Tiksi. Tiksi as built says they were always there, with Guardians who would never have opened the door to Matt. I'd leave the Regis out, and have the player find maps of five shrines on the wall.
+It has been filling up all through the shortage, and the towns have been paying for what's in it.
 
-This scene is big enough to need a plan of its own once question 1 is answered.
+### On board
+
+| | Room | What happens |
+|---|---|---|
+| 1 | **The passage and cabins** | Grunts throwing things into bags. One cabin has a chart of a coast that isn't Tosa's, with five places ringed in red. That's all anybody says about the Regis here |
+| 2 | **The hold** | Water tanks, crates and empty cages. **Archie** is here, and has just worked out what the cages were for (question 8) |
+| 3 | **The bridge** | The first mate, the last Trainer before Matt. The chance to heal |
+| 4 | **The foredeck** | Matt, in heavy rain |
+
+**No puzzle.** The Desalination Plant and the cave both have a water puzzle, and this comes straight after the second. It should be quick, loud and nearly over.
+
+**The tanks hold water and nothing else.** No Pokémon is in a tank, here or anywhere.
+
+**The rain** makes the deck dark at any hour, so the scene works whatever the clock says. It also suits Matt's Pelipper, whose Drizzle is already part of the Tiksi team.
+
+### Matt
+
+About Lv. 50 to 52, with five Pokémon: the Tiksi team, twenty levels lower (Pelipper, Crobat, Alolan Muk, Ferrothorn, Basculegion). Swampert, the sixth, waits for Tiksi. It comes after Courtney at 48 to 50.
+
+In the hold:
+
+> Archie: Cages. Matt told me we were setting them free.
+> Archie: I'll see to the locks down here. You go on up.
+
+On the foredeck:
+
+> Matt: Shelly. Archie. Courtney. I'm running out of people to send you.
+> Matt: Look at it. A whole ship, and it's only water. Everybody needs it.
+> Matt: And nobody asks who they're buying from. Not when they're thirsty.
+
+Beaten:
+
+> Matt: Keep the ship, then. Keep the water. It was only ever money.
+> Matt: There's a coast out there where nobody asks any questions at all.
+
+**The escape.** A small boat has been tied up on the far side all along, with the crew already in it. Matt goes over the rail, and it's gone into the rain before the player reaches the side.
+
+### How it leads to Tiksi
+
+**That small boat is the one Captain Stern finds.** After the League, Stern waits on Wavebreak's dock with "this old tub", which Torrent ran "out of this dock at night". Her log shows the same course every time, and "her last crossing took a full crew over". All of that still holds, so the scene can stay as it is.
+
+One line would help, because the player has now seen her before. Stern's "Not much, is she?" could become:
+
+> Stern: You've met, I think. Matt left your ship in this one.
+
+### Afterwards
+
+- **The water goes to the towns,** for nothing, and lasts until the plant is running. That's how the limits can end on the same day.
+- **Archie** is sitting on the dock when the player comes ashore, with a Ranger, and the cages are empty for the right reason. Archie goes quietly.
+- **Wavebreak Town** finally gets some attention:
+
+> Fisherman: Three weeks that ship sat there. I thought it was the view.
+> Old man: A ship, the police and the news, all in one day! Like old times.
+
+### When, and getting there
+
+After Courtney, before the League. **Wavebreak Town is easy to miss,** because it has no station and nothing in the story sends the player there. The way in on foot is from Telok Town, by Route 311 and the Damp Path. The ship's papers have to name the town, and Haru should offer the way there by phone.
+
+This is big enough to need a plan of its own before it's built.
 
 ## What it needs
 
@@ -494,10 +555,12 @@ This scene is big enough to need a plan of its own once question 1 is answered.
 | Changu, Faber, Pinestamp, Telok, Timah | A table, three or four people, and lines |
 | Nine other towns | Lines only |
 | `IndustrialPark` | A door on Unit 2, and something more like an industrial park: it has lawns and flower beds today. Tarmac, crates and lorries |
-| Marlin Co.'s warehouse, and the tunnel | New, in `gMapGroup_ChanguAirport`, which has four maps in it. The warehouse starts from `ChanguAirport_Cargo` (20 x 14), and that tileset has a floor hatch |
-| `ChanguAirport_HiddenBase_B2F` | Filled in, with the tunnel coming in by one of the two doorways. Its five warp pads are copies of B1F's and need new targets |
+| Marlin Co.'s warehouse | New, one room, in `gMapGroup_ChanguAirport`, which has four maps in it. It starts from `ChanguAirport_Cargo` (20 x 14) |
+| `Route312` | One more layout, with the ship on it, for stage 1 onwards |
+| `WavebreakTown` | Lines, and Archie on the dock |
+| The ship: passage and cabins, hold, bridge, foredeck | Four new maps, in `gMapGroup_Voyages`, which has five. The S.S. Tidal's three maps are Tycoon Choi's ship, so copy from them and don't change them |
 
-With their borders, the biggest is Kantu Falls at 7,840 squares of the 10,240 allowed.
+With their borders, the biggest are Route 312 at 8,470 squares and Kantu Falls at 7,840. The limit is 10,240.
 
 ### Tiles
 
@@ -506,7 +569,9 @@ With their borders, the biggest is Kantu Falls at 7,840 squares of the 10,240 al
 | A copy of the Shrines set for Kantu Falls | The site and the building | Unfinished walls, the sign, perhaps the roof |
 | A small set for the North Reserve | Wells | Little or none |
 | A cave set: Frigo Cave's ice with drips and heaters | The four cave rooms | The heater, puddles, the gap in the ice |
-| `gTileset_ChanguCargo` and `gTileset_ChanguBase`, as they are | Marlin Co.'s warehouse, the tunnel, B2F | Little or none. Both are being redrawn in another session, so use them once that's in |
+| `gTileset_ChanguCargo`, as it is | Marlin Co.'s warehouse | Little or none. It's being redrawn in another session, so use it once that's in |
+| `gTileset_InsideShip` (169 tiles drawn of 512) | Inside the ship | Water tanks, the bridge's wheel and window. The hold, crates, passage and cabins are there already |
+| A set for Route 312 and the foredeck | The ship from outside, and its deck | **The biggest new piece in this plan.** Nothing in the game is a ship this size. Two passes, as usual |
 | `gTileset_TosaPort`, as it is | The Industrial Park | Perhaps a door for the shed |
 | `gTileset_KantuPeak` (103 tiles used of 512) | Crates and boot prints | None. The boot prints are in Tiksi's snow set |
 | The petition table | The five towns | Perhaps none: I'd try Pinestamp's packed-up stall and the airport's counter first |
@@ -517,13 +582,14 @@ Each town has its own tileset, and several are nearly full. **If the table won't
 
 | | Needs | Available |
 |---|---|---|
-| Flags | About 18: how the player signed (2), the launch seen, Waterfall given, Courtney beaten, the two presents, people to hide (5), items (6) | 67 on this branch, before the two plants take about 26 |
+| Flags | About 28. Up to Courtney, 18: how the player signed (2), the launch seen, Waterfall given, Courtney beaten, the two presents, people to hide (5), items (6). Unit 2 and the ship, about 10: the papers, Archie, Matt, people to hide (3), items (4) | 67 on this branch, before the two plants take about 26 |
 | Variables | 2: the stage, and the heaters | 33 marked `// Unused Var` in `vars.h`, and none is used anywhere. The two plants want 3 |
-| Trainer slots | 7: Courtney and six grunts. Matt's scene is extra, perhaps 10 | 133 marked `// FREE`. The two plants want 53, which leaves 80 |
+| Trainer slots | About 17: Courtney and six grunts, then two grunts in Unit 2, six on the ship, the first mate and Matt | 133 marked `// FREE`. The two plants want 53, which leaves 80 |
 | Sprites | None. Courtney's are part of the Desalination Plant. Meru, Hana, the Rangers, sages and workers are in the game | |
 | HM | HM07 exists already. Only the sage's script is missing | |
 
 - **Pick Trainer slots from the middle of the list,** because the Desalination Plant takes the first 21.
+- **Don't use the S.S. Anne sprite for the ship.** It's FireRed-only, so it would crash the map, and at 8 squares long it isn't big.
 - **Don't use `WORKER_M` or `WORKER_F`** until the Power Plant's changes are merged. On this branch they're FireRed-only and crash the map. `CONSTRUCTION_WORKER` is fine.
 
 ### Phases
@@ -538,7 +604,7 @@ Each can be tested on its own with a debug switch that sets the stage.
 | W4 | **The way up:** Meru's call, Haru, the sage, Waterfall, the Peak's grunts | W3 |
 | W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts | Mockups picked |
 | W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards | W4, W5, and her sprites |
-| W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, the tunnel, B2F. It also opens the plant. The sign and the Park's first lines can go in with W2 | Question 1, and the airport base's new art |
+| W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, then the ship. It also opens the plant. The sign and the Park's first lines can go in with W2, and the ship at anchor with W3 | W6, and the ship's mockups picked |
 | W8 | **The League's door** (question 2), and a play-through from Badge 5 to the Hall of Fame | W7 |
 
 ### Mockups I'd make
@@ -553,25 +619,27 @@ None is drawn yet. In this order:
 6. The petition in Changu, and the table in each of the other four towns.
 7. The heater and anything else new, as first and second passes.
 8. The Peak's top shelf with the grunts and crates.
-9. The Industrial Park with Marlin Co.'s door, its warehouse, and the tunnel into B2F.
+9. The Industrial Park with Marlin Co.'s door, and its warehouse.
+10. The ship on Route 312, in two or three looks, and as seen from the town's beach.
+11. The ship's four rooms, with the foredeck in the rain.
 
 ## Questions for the owner
 
-1. **Is Matt at the end of Marlin Co.'s tunnel?** The owner has picked the Industrial Park for Marlin Co. I'd have its tunnel lead to the empty floor under Changu Airport, with Matt there. Matt then escapes by ship from Wavebreak.
+1. **What goes in the two empty floors under Changu Airport?** Matt isn't there any more, but B1F can still be reached after Archie, and it's bare. I'd lock its door until there's a story for it.
 2. **Should the League wait for it?** I'd say yes. Captain Stern is out looking for Torrent's ships, and there's no League with only three of the Elite Four. The guards say so until Matt is beaten.
 3. **Is Marlin Co.'s water money the reason Courtney attacks?** I'd say yes. It ties the company, the shortage and the new plant together.
 4. **Is Courtney arrested at the end, or does she escape again?** I'd have her arrested, so this one is a real win.
 5. **Does digging leave a mark?** I'd leave one pond in the Reserve a little lower for good.
 6. **Should the player's signature change the result?** I'd say no. It changes what people say, the present and the plaque, but the plant is always built.
 7. **Who gives Waterfall?** I'd use the sage at the foot of the second fall, when the river turns warm.
-8. **Does Archie come back?** Archie promises to, and nothing does it yet. I'd put Archie in Matt's scene, finding out what Matt has been selling.
+8. **Does Archie come back?** Archie promises to, and nothing does it yet. I'd put Archie in the ship's hold, finding out what Matt has been selling.
 
 ## Assumed
 
 - "Small towns" means Faber, Pinestamp and Telok. I added Timah City and left out Wavebreak.
 - Nobody is hurt, and the plant isn't damaged.
 - The player can always reach every other part of the game while the site is being built.
-- Names such as Secretary Quek, the Galleries, the Melt Hall and the Spring are drafts.
+- Names such as Secretary Quek, the Galleries, the Melt Hall, the Spring and the *Blue Marlin* are drafts.
 
 ## Not confirmed
 
@@ -580,4 +648,5 @@ None is drawn yet. In this order:
 - **The way up** was checked by a script that follows walls, heights, water and waterfalls. Nobody has swum it in the emulator.
 - **Tile counts** for the new art are guesses until there are mockups. Only the free space was measured.
 - **The 14 x 11 squares** for the building come from the map as it is. Whether a building that size looks right there needs a mockup.
-- **How hard Courtney is** hasn't been tested.
+- **How hard Courtney and Matt are** hasn't been tested.
+- **The ship's size** on Route 312 was measured from the map. How it looks there needs a mockup.
