@@ -492,6 +492,76 @@
       "flag": "FLAG_TEMP_PINESTAMP_HIDE_THANKS"
     },
     {
+      "local_id": "LOCALID_PINESTAMP_GARDEN_CHILD",
+      "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
+      "x": 6,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RanchTown_EventScript_GardenChild",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PINESTAMP_NIECE",
+      "graphics_id": "OBJ_EVENT_GFX_POKEMON_BREEDER_F",
+      "x": 13,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RanchTown_EventScript_Niece",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PINESTAMP_TRIPPER_1",
+      "graphics_id": "OBJ_EVENT_GFX_TOURIST_M",
+      "x": 19,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RanchTown_EventScript_Tripper1",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PINESTAMP_TRIPPER_2",
+      "graphics_id": "OBJ_EVENT_GFX_TOURIST_F",
+      "x": 18,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RanchTown_EventScript_Tripper2",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PINESTAMP_TRIPPER_3",
+      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+      "x": 14,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RanchTown_EventScript_Tripper3",
+      "flag": "0"
+    },
+    {
       "local_id": "LOCALID_PINESTAMP_CARMINE",
       "graphics_id": "OBJ_EVENT_GFX_CARMINE",
       "x": 35,
@@ -853,6 +923,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "PinestampTown_EventScript_KuehCart"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "RanchTown_EventScript_GardenSign"
     }
   ],
   "region": "REGION_HOENN"

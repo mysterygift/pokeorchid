@@ -13,6 +13,7 @@
 #include "money.h"
 #include "ranch.h"
 #include "ranch_hands.h"
+#include "ranch_town.h"
 #include "rtc.h"
 #include "constants/allotment.h"
 #include "constants/event_objects.h"
@@ -239,6 +240,7 @@ const u8 *RanchHands_GetJobName(u32 job)
         [RANCH_JOB_FIELD] = COMPOUND_STRING("Field hand"),
         [RANCH_JOB_STOCK] = COMPOUND_STRING("Stock hand"),
         [RANCH_JOB_STALL] = COMPOUND_STRING("Stall keeper"),
+        [RANCH_JOB_DRIVER] = COMPOUND_STRING("Driver"),
     };
 
     return sNames[job];
@@ -363,10 +365,12 @@ static u32 GetTickFor(u32 good)
     }
 }
 
-// The dearest first, at the best price there was that day, and never once the stalls have had enough
-static void KeepStall(const struct RanchHand *hand, u32 day)
+// For a stall keeper or a driver: the dearest first, at the best price there was that day. The stalls have had enough sooner or later,
+// and there's only so much room on the plane. What's promised to somebody stays in the store
+static void Sell(const struct RanchHand *hand, u32 day)
 {
-    u32 good, best, count, keep, left = GetShare(hand, ALL_SALES);
+    bool32 driver = hand->job == RANCH_JOB_DRIVER;
+    u32 good, best, count, yen, keep, left = GetShare(hand, driver ? ALL_CARGO : ALL_SALES);
     u16 prices[ALLOTMENT_GOOD_COUNT] = {0};
 
     for (good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
@@ -374,9 +378,8 @@ static void KeepStall(const struct RanchHand *hand, u32 day)
         u32 tick = GetTickFor(good);
 
         if (tick != RANCH_TICK_COUNT && (hand->ticks >> tick) & 1)
-            prices[good] = Allotment_GetStallPrice(good, Allotment_GetBestStall(good, day), day);
+            prices[good] = Allotment_GetStallPrice(good, driver ? ALLOTMENT_BUYER_CARGO : Allotment_GetBestStall(good, day), day);
     }
-    keep = (hand->ticks >> RANCH_STALL_KEEP_TEN) & 1 ? KEEP_BACK : 0;
     while (left != 0)
     {
         for (best = 0, good = 1; good < ALLOTMENT_GOOD_COUNT; good++)
@@ -386,12 +389,24 @@ static void KeepStall(const struct RanchHand *hand, u32 day)
         }
         if (prices[best] == 0)
             return;
-        count = Allotment_HandSells(best, day, left, keep);
+        keep = RanchTown_GetPromised(best) + ((hand->ticks >> RANCH_STALL_KEEP_TEN) & 1 ? KEEP_BACK : 0);
+        count = driver ? Allotment_HandLoads(best, left, keep) : Allotment_HandSells(best, day, left, keep);
         if (count != 0)
-            RanchBooks_Add(GetTickFor(best) == RANCH_STALL_PRODUCE ? RANCH_BOOK_PRODUCE : RANCH_BOOK_GOODS, count * prices[best] * HANDS_PERCENT / 100);
+        {
+            yen = count * prices[best] * HANDS_PERCENT / 100;
+            RanchBooks_Add(GetTickFor(best) == RANCH_STALL_PRODUCE ? RANCH_BOOK_PRODUCE : RANCH_BOOK_GOODS, yen);
+            if (!driver)
+                RanchTown_AddSale(yen, 100);
+        }
         left -= count;
         prices[best] = 0;
     }
+}
+
+// A driver's no use without something to pull the cart
+bool32 RanchHands_CanDrive(void)
+{
+    return Ranch_HasWorker(RANCH_WORK_HAULAGE);
 }
 
 // Deng's last lesson is to make a profit with somebody to pay
@@ -401,18 +416,20 @@ static void CheckProfit(void)
         Ranch_DidQuest(RANCH_QUEST_BOOKS);
 }
 
-// What the hands sold, then the wages, what it costs to keep the place up, and the loan. Whatever can't be paid waits
+// What was promised to somebody, what the hands sold, then the wages, what it costs to keep the place up, and the loan. Whatever can't be paid waits
 static void SettleMarket(u32 day)
 {
     u32 i;
 
     CheckProfit(); // with whatever orders there've been since the last one
     TurnPage();
+    RanchTown_DeliverContracts();
     for (i = 0; i < RANCH_HAND_COUNT; i++)
     {
-        if (RanchHands_IsWorking(i, RANCH_JOB_STALL))
-            KeepStall(&RANCH->hands[i], day);
+        if (RanchHands_IsWorking(i, RANCH_JOB_STALL) || (RanchHands_IsWorking(i, RANCH_JOB_DRIVER) && RanchHands_CanDrive()))
+            Sell(&RANCH->hands[i], day);
     }
+    RanchTown_EndMarket();
     for (i = 0; i < RANCH_HAND_COUNT; i++)
     {
         struct RanchHand *hand = &RANCH->hands[i];
@@ -428,6 +445,8 @@ static void SettleMarket(u32 day)
         if (!hand->away)
             hand->skill = min(hand->skill + sWages[hand->wage].points, SKILL_MOST);
         hand->away = !Pay(RANCH_BOOK_WAGES, sWages[hand->wage].pay);
+        if (!hand->away) // it's spent in Pinestamp
+            RanchTown_AddSale(sWages[hand->wage].pay, WAGES_WORTH);
     }
     if (RANCH->quest == RANCH_QUEST_COUNT) // not while they're still learning
         Pay(RANCH_BOOK_UPKEEP, RUNNING_COSTS);

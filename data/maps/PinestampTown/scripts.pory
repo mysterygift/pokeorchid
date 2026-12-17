@@ -11,6 +11,7 @@ mapscripts PinestampTown_MapScripts {
         callnative(Kitakami_PlaceInTown)
         call(PinestampTown_EventScript_DressUp)
         callnative(Ranch_HandsLeaveTown)
+        callnative(RanchTown_PlacePeople)
     }
     MAP_SCRIPT_ON_LOAD {
         if (flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN) && !flag(FLAG_TEMP_PINESTAMP_FESTIVAL)) {
@@ -18,6 +19,7 @@ mapscripts PinestampTown_MapScripts {
         }
         call(PinestampTown_EventScript_SetUpGrandTable)
         call(PinestampTown_EventScript_SetUpMochiStall)
+        callnative(RanchTown_DrawTown)
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
         VAR_TEMP_2, 1: PinestampTown_EventScript_CalledToTheGate
@@ -25,7 +27,7 @@ mapscripts PinestampTown_MapScripts {
     ]
 }
 
-// The market is on Wednesdays and Saturdays, 6:00 to 20:00, and the harvest festival is always on one of those days and lasts until
+// The market is on Wednesdays and Saturdays, 6:00 to 20:00 (or midnight, once there are street lamps), and the harvest festival is always on one of those days and lasts until
 // midnight. Checked on arrival only, so it never changes in front of the player. The houses and the bakery ask as well
 script PinestampTown_EventScript_CheckMarket {
     setflag(FLAG_TEMP_PINESTAMP_HIDE_MARKET)
@@ -44,9 +46,12 @@ script PinestampTown_EventScript_CheckMarket {
     specialvar(VAR_RESULT, Script_GetDayOfWeek)
     if (var(VAR_RESULT) == WEEKDAY_WED || var(VAR_RESULT) == WEEKDAY_SAT) {
         gettime
-        if (var(VAR_0x8000) >= 6 && var(VAR_0x8000) < 20) {
-            clearflag(FLAG_TEMP_PINESTAMP_HIDE_MARKET)
-            setflag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)
+        if (var(VAR_0x8000) >= 6) {
+            callnative(RanchTown_CheckClosing)
+            if (var(VAR_RESULT) == FALSE) {
+                clearflag(FLAG_TEMP_PINESTAMP_HIDE_MARKET)
+                setflag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)
+            }
         }
     }
     return
@@ -83,6 +88,11 @@ script(local) PinestampTown_EventScript_DressUp {
 }
 
 script PinestampTown_EventScript_TownSign {
+    callnative(RanchTown_GetState)
+    if (var(VAR_RESULT) >= RANCH_TOWN_HARVEST) {
+        msgbox(format("Pinestamp Town\n“The Harvest Town.”"), MSGBOX_SIGN)
+        end
+    }
     msgbox(format("Pinestamp Town\n“A quiet town among the pines.”"), MSGBOX_SIGN)
 }
 
@@ -436,6 +446,11 @@ script PinestampTown_EventScript_Shopper3 {
         msgbox(format("Open until midnight, and lanterns all round the green! I'm staying until somebody sweeps me up."), MSGBOX_NPC)
         end
     }
+    callnative(RanchTown_GetState)
+    if (var(VAR_0x8004) == TRUE) {
+        msgbox(format("Wednesdays and Saturdays, six in the morning until midnight, now that there are lanterns. I haven't been to bed early since."), MSGBOX_NPC)
+        end
+    }
     msgbox(format("Wednesdays and Saturdays, six in the morning until eight at night. I haven't missed a market in years."), MSGBOX_NPC)
 }
 
@@ -450,7 +465,12 @@ script PinestampTown_EventScript_SurplusMat {
 // Any other time. On market day the stall's own seller answers instead
 script PinestampTown_EventScript_PackedStall {
     if (!flag(FLAG_TEMP_PINESTAMP_MARKET_OPEN)) {
-        msgbox(format("The stall is packed up.\p“Market days: Wednesday and Saturday, 6 AM to 8 PM”"), MSGBOX_SIGN)
+        callnative(RanchTown_GetState)
+        if (var(VAR_0x8004) == TRUE) {
+            msgbox(format("The stall is packed up.\p“Market days: Wednesday and Saturday, 6 AM to midnight”"), MSGBOX_SIGN)
+        } else {
+            msgbox(format("The stall is packed up.\p“Market days: Wednesday and Saturday, 6 AM to 8 PM”"), MSGBOX_SIGN)
+        }
     }
     end
 }

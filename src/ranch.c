@@ -34,6 +34,7 @@
 #include "random.h"
 #include "ranch.h"
 #include "ranch_hands.h"
+#include "ranch_town.h"
 #include "regions.h"
 #include "rtc.h"
 #include "script.h"
@@ -186,6 +187,12 @@ bool32 Ranch_HasWorker(u32 work)
             return TRUE;
     }
     return FALSE;
+}
+
+// Deng only talks about the town once they are (src/ranch_town.c)
+bool32 Ranch_AreLessonsOver(void)
+{
+    return RANCH->quest >= RANCH_QUEST_COUNT;
 }
 
 bool32 Ranch_HasBuilding(u32 building)
@@ -860,6 +867,7 @@ bool32 Ranch_SellToOrder(u32 animal)
     if (Ranch_CheckOrder(animal) != RANCH_ORDER_FITS)
         return FALSE;
     RanchBooks_Add(RANCH_BOOK_ORDERS, Ranch_GetOrderPays());
+    RanchTown_FilledOrder();
     RANCH->order = (struct RanchOrder){0};
     ClearPlace(animal);
     return TRUE;
@@ -941,6 +949,7 @@ void Ranch_NewDay(u32 days)
         return;
     weekday = GetDayOfWeek(); // and it sets gLocalTime
     today = gLocalTime.days;
+    RanchTown_NewDay();
     for (i = min(days, DAYS_SETTLED); i != 0; i--)
     {
         if (RanchHands_Count() != 0)
@@ -979,6 +988,7 @@ static void Open(void)
     RANCH->state = RANCH_STATE_OPEN;
     RANCH->seed = Random32();
     RANCH->quest = RANCH_QUEST_PADDOCK;
+    RanchTown_Begin();
     sUnsaved = TRUE;
 }
 
@@ -1256,17 +1266,19 @@ static u32 LookForNews(void)
         news |= 1 << RANCH_NEWS_STORE_FULL;
     if (RanchHands_CountAway() != 0 || IsLoanShort())
         news |= 1 << RANCH_NEWS_SHORT;
+    if (Ranch_AreLessonsOver() && RanchTown_IsLevelNews())
+        news |= 1 << RANCH_NEWS_TOWN;
     return news;
 }
 
-// The most pressing thing Deng hasn't rung about yet, RANCH_NEWS_NONE if there isn't one. An empty bin, a full store
-// and an account that's short can happen again
+// The most pressing thing Deng hasn't rung about yet, RANCH_NEWS_NONE if there isn't one. An empty bin, a full store,
+// an account that's short and another level for the town can happen again
 u32 Ranch_GetNews(void)
 {
-    static const u8 sOrder[] = {RANCH_NEWS_NO_FEED, RANCH_NEWS_SHORT, RANCH_NEWS_PAIR_EGG, RANCH_NEWS_FIRST_EGG, RANCH_NEWS_STORE_FULL};
+    static const u8 sOrder[] = {RANCH_NEWS_NO_FEED, RANCH_NEWS_SHORT, RANCH_NEWS_PAIR_EGG, RANCH_NEWS_FIRST_EGG, RANCH_NEWS_TOWN, RANCH_NEWS_STORE_FULL};
     u32 i, news = LookForNews();
 
-    RANCH->told &= news | ~(1 << RANCH_NEWS_NO_FEED | 1 << RANCH_NEWS_STORE_FULL | 1 << RANCH_NEWS_SHORT);
+    RANCH->told &= news | ~(1 << RANCH_NEWS_NO_FEED | 1 << RANCH_NEWS_STORE_FULL | 1 << RANCH_NEWS_SHORT | 1 << RANCH_NEWS_TOWN);
     for (i = 0; i < ARRAY_COUNT(sOrder); i++)
     {
         if ((news & ~RANCH->told) >> sOrder[i] & 1)
@@ -1302,6 +1314,11 @@ bool32 Ranch_TryRing(void)
     StringCopy(gStringVar1, Allotment_GetGoodName(Allotment_FindFullGood()));
     if (news == RANCH_NEWS_SHORT)
         ListAway(gStringVar1);
+    if (news == RANCH_NEWS_TOWN)
+    {
+        gSpecialVar_0x8005 = RanchTown_GetLevel();
+        RanchTown_HeardLevel();
+    }
     ScriptContext_SetupScript(PinestampRanch_EventScript_DengRings);
     return TRUE;
 }

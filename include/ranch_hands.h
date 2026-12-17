@@ -15,6 +15,7 @@ u32 RanchHands_Count(void);
 u32 RanchHands_Find(u32 who);
 bool32 RanchHands_IsWorking(u32 hand, u32 job);
 bool32 RanchHands_Do(u32 job, u32 tick);
+bool32 RanchHands_CanDrive(void);
 u32 RanchHands_GetStars(u32 who, u32 job);
 u32 RanchHands_GetProgress(u32 who);
 u32 RanchHands_GetWage(u32 wage);
@@ -38,5 +39,6 @@ void RanchHands_EndDay(u32 day, u32 weekday);
 // src/ranch_books.c
 void Ranch_OpenBooksScreen(void);
 void Ranch_OpenHandsScreen(void);
+void Ranch_OpenTownScreen(void);
 
 #endif // GUARD_RANCH_HANDS_H

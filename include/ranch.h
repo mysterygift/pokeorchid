@@ -14,6 +14,7 @@ u32 Ranch_CountAnimals(void);
 u32 Ranch_GetCapacity(void);
 bool32 Ranch_HasWorker(u32 work);
 bool32 Ranch_HasBuilding(u32 building);
+bool32 Ranch_AreLessonsOver(void);
 u32 Ranch_GetStars(u32 animal);
 u32 Ranch_CheckMon(u32 slot);
 u32 Ranch_LeaveMon(u32 slot);
