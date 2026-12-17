@@ -1,11 +1,17 @@
 raw `
 FurongVillage_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, FurongVillage_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, FurongVillage_OnTransition
 	.byte 0
+
+FurongVillage_OnLoad:
+	call ChoiTiksi_EventScript_PlaceThorns
+	end
 
 FurongVillage_OnTransition:
 	setflag FLAG_VISITED_FURONG_VILLAGE
 	call FurongVillage_EventScript_SetTideSeller
+	call ChoiTiksi_EventScript_PlaceVillage
 	end
 
 FurongVillage_EventScript_Sign0::
@@ -21,15 +27,42 @@ FurongVillage_Text_Sign0:
 // --- tiksi_people.py (generated) ---
 
 script FurongVillage_EventScript_TiksiNpc1 {
-    msgbox(format("A boat from Tosa? We don't get many of those, Outsider. Not legal ones, anyhow."), MSGBOX_NPC)
+    lock
+    faceplayer
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) == 1) {
+        goto(ChoiTiksi_EventScript_Npc1Awake)
+    }
+    if (var(VAR_RESULT) == 2) {
+        goto(ChoiTiksi_EventScript_Npc1Slept)
+    }
+    msgbox(format("A boat from Tosa? We don't get many of those, Outsider. Not legal ones, anyhow."))
+    release
 }
 
 script FurongVillage_EventScript_TiksiNpc2 {
-    msgbox(format("Tiksi is a hard land. The sea feeds us and the mountain watches over us. You'll learn that, Outsider."), MSGBOX_NPC)
+    lock
+    faceplayer
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) == 1) {
+        goto(ChoiTiksi_EventScript_Npc2Awake)
+    }
+    if (var(VAR_RESULT) == 2) {
+        goto(ChoiTiksi_EventScript_Npc2Slept)
+    }
+    msgbox(format("Tiksi is a hard land. The sea feeds us and the mountain watches over us. You'll learn that, Outsider."))
+    release
 }
 
 script FurongVillage_EventScript_TiksiNpc3 {
-    msgbox(format("Are you the Outsider? Grandpa says Tosa people are soft. You look all right to me."), MSGBOX_NPC)
+    lock
+    faceplayer
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) == 2) {
+        goto(ChoiTiksi_EventScript_Npc3Slept)
+    }
+    msgbox(format("Are you the Outsider? Grandpa says Tosa people are soft. You look all right to me."))
+    release
 }
 
 // --- end tiksi_people.py ---
@@ -38,6 +71,10 @@ script FurongVillage_EventScript_TiksiNpc3 {
 script FurongVillage_EventScript_Stern {
     lock
     faceplayer
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) == 1) {
+        call(ChoiTiksi_EventScript_SternHint)
+    }
     if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
         msgbox(format("They brought Matt down in the rain. The officers borrowed my second-best tarpaulin.\pYou did that, {PLAYER}. Sail back to Wavebreak Town?"), MSGBOX_YESNO)
     } else {
@@ -63,12 +100,23 @@ script FurongVillage_EventScript_Stern {
 }
 
 script FurongVillage_EventScript_Nets {
-    msgbox(format("I mend the nets, the rocks tear them, and I mend them again. That's Tiksi, Outsider."), MSGBOX_NPC)
+    lock
+    faceplayer
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) == 1) {
+        goto(ChoiTiksi_EventScript_NetsAwake)
+    }
+    msgbox(format("I mend the nets, the rocks tear them, and I mend them again. That's Tiksi, Outsider."))
+    release
 }
 
 script FurongVillage_EventScript_Lookout {
     lock
     faceplayer
+    call(ChoiTiksi_EventScript_GetMood)
+    if (var(VAR_RESULT) == 1) {
+        goto(ChoiTiksi_EventScript_LookoutAwake)
+    }
     if (flag(FLAG_TEAM_TORRENT_FINISHED)) {
         msgbox(format("And a door's come open in the hill, Outsider, just west of here. The old tunnels. They go to Ube, and the Base Camp, and all the way to Tanglyn. My father used to say so. We used to laugh at him."))
     } else {

@@ -8593,6 +8593,28 @@
       "border_filepath": "data/layouts/LakeTekad/border.bin",
       "blockdata_filepath": "data/layouts/LakeTekad/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_QUIET_COVE",
+      "name": "QuietCove_Layout",
+      "width": 36,
+      "height": 30,
+      "primary_tileset": "gTileset_General_Tiksi",
+      "secondary_tileset": "gTileset_Dewford_Tiksi",
+      "border_filepath": "data/layouts/QuietCove/border.bin",
+      "blockdata_filepath": "data/layouts/QuietCove/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_QUIET_COVE_SEA_CAVE",
+      "name": "QuietCove_SeaCave_Layout",
+      "width": 40,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/QuietCove_SeaCave/border.bin",
+      "blockdata_filepath": "data/layouts/QuietCove_SeaCave/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

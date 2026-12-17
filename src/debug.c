@@ -433,6 +433,7 @@ extern const u8 Debug_EventScript_TycoonAct[];
 extern const u8 Debug_EventScript_TycoonContract[];
 extern const u8 Debug_EventScript_TycoonGrip[];
 extern const u8 Debug_EventScript_JuranCasino[];
+extern const u8 Debug_EventScript_ChoiTiksiNextStep[];
 extern const u8 Debug_EventScript_RanchReset[];
 extern const u8 Debug_EventScript_RanchOpen[];
 extern const u8 Debug_EventScript_RanchFill[];
@@ -842,6 +843,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Casino: liar's dice"),      DebugAction_ExecuteScript, Debug_EventScript_CasinoLiarsDice },
     { COMPOUND_STRING("Casino: lucky wheel"),      DebugAction_ExecuteScript, Debug_EventScript_CasinoLuckyWheel },
     { COMPOUND_STRING("Juran casino: next step"),  DebugAction_ExecuteScript, Debug_EventScript_JuranCasino },
+    { COMPOUND_STRING("Choi in Tiksi: next"),    DebugAction_ExecuteScript, Debug_EventScript_ChoiTiksiNextStep },
     { COMPOUND_STRING("Ranch: new"),                  DebugAction_ExecuteScript, Debug_EventScript_RanchReset },
     { COMPOUND_STRING("Ranch: open, road and all"),   DebugAction_ExecuteScript, Debug_EventScript_RanchOpen },
     { COMPOUND_STRING("Ranch: fill the paddock"),     DebugAction_ExecuteScript, Debug_EventScript_RanchFill },

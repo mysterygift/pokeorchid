@@ -691,14 +691,14 @@
 #define TRAINER_JONAH                       667  // FREE
 #define TRAINER_HENRY                       668  // FREE
 #define TRAINER_ROGER                       669  // FREE
-#define TRAINER_ALEXA                       670  // FREE
-#define TRAINER_RUBEN                       671  // FREE
+#define TRAINER_TYCOON_CHOI_TIKSI           670
+#define TRAINER_TORRENT_COVE_3              671
 #define TRAINER_KOJI_1                      672
-#define TRAINER_WAYNE                       673  // FREE
-#define TRAINER_AIDAN                       674  // FREE
-#define TRAINER_REED                        675  // FREE
-#define TRAINER_TISHA                       676  // FREE
-#define TRAINER_TORI_AND_TIA                677  // FREE
+#define TRAINER_TORRENT_COVE_2              673
+#define TRAINER_TORRENT_COVE_1              674
+#define TRAINER_AMBROSE                     675
+#define TRAINER_TULLY                       676
+#define TRAINER_CORWIN                      677
 #define TRAINER_GUARDIAN_DRAKE_AGAIN        678
 #define TRAINER_GUARDIAN_FRIGO_AGAIN        679
 #define TRAINER_GUARDIAN_REGOLIS_AGAIN      680

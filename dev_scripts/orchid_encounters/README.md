@@ -91,6 +91,8 @@ that appear in one table and not the other.
 | LakeRasa | Lake Rasa (Mesprit) | 62-65 / surf 62 | land, surf, fish | Green lake west of Ube, all flowers: Roserade, Vespiquen, Gardevoir. No Mesprit (static). | Staraptor, Combee, Beautifly, Vespiquen, Swanna | Noctowl, Dustox, Illumise, Quagsire |
 | LakeIngat | Lake Ingat (Uxie) | 64-67 / surf 64 | land, surf, fish | Long lake under Route 406's cliffs, where nothing is forgotten: Xatu, Noctowl, Slowking. No Uxie (static). | Staraptor, Togetic, Medicham, Swanna | Noctowl, Clefairy, Dusclops, Lanturn |
 | LakeTekad | Lake Tekad (Azelf) | 65-68 / surf 65 | land, surf, fish | Round lake in a ring of rock on Route 408's point: Luxray, Lucario, Infernape of the willful sort. No Azelf (static). | Staraptor, Wyrdeer, Swanna | Noctowl, Weavile, Quagsire, Lanturn |
+| QuietCove | The cove by Furong Village | surf 64 | surf, fish | Where Choi is hiding. Sea only: what Route 401 has, with a few that come up at night. | Pelipper, Wailmer, Dragonair | Lanturn, Jellicent |
+| QuietCove_SeaCave | The sea cave in the cove | 64-67 | land | Pokémon that feed on dreams, drawn by what got out of the box. | - | - |
 | TiksiTunnels | The old tunnels | 65-68 | land | One long dig under the region, open after Matt: Onix, Steelix, Excadrill, and things that had been extinct. | Sandslash, Steelix | Sableye, Dusclops |
 
 ## Specs waiting for terrain
@@ -120,6 +122,7 @@ Left empty on purpose (towns get water/fishing only). Add a spec if they should 
 - LakeIngat_Cave (MAP_TYPE_UNDERGROUND): no land_mons table; terrain {'MB_CAVE': 210, 'rocks': 0}
 - LakeTekad_Cave (MAP_TYPE_UNDERGROUND): no land_mons table; terrain {'MB_CAVE': 210, 'rocks': 0}
 - TiksiTunnels (MAP_TYPE_UNDERGROUND): no water_mons/rock_smash_mons table; terrain {'MB_CAVE': 5993, 'MB_OCEAN_WATER': 77, 'rocks': 12}
+- QuietCove_SeaCave (MAP_TYPE_UNDERGROUND): no water_mons table; terrain {'MB_CAVE': 904, 'MB_OCEAN_WATER': 71, 'rocks': 0}
 - PinestampTerraces (MAP_TYPE_TOWN): no land_mons/water_mons table; terrain {'MB_TALL_GRASS': 167, 'MB_LONG_GRASS': 70, 'MB_POND_WATER': 28, 'rocks': 0}
 
 ## Slot rates

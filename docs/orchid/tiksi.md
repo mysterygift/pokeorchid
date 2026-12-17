@@ -239,7 +239,7 @@ Trainer numbers are new battles, not counting Guardians. Items are balls plus hi
 ### Towns
 
 - **Furong Village.** Keeps its map. Adds people who change through the story: wary of the boat, then friendly, then, after Matt, tired. Nobody should say why yet, because that's Choi's quest.
-  The player has to come back here, so see "Reasons to come back". Leave the land south of the village empty for sea caves. The door to Gavani Path is gone (phase 1).
+  The player has to come back here, so see "Reasons to come back". The land south of the village is Choi's cove (`tycoon_choi_part_two.md`). The door to Gavani Path is gone (phase 1).
 - **Ube City.** Joined to 405 and 407, and given more to fill it: the Silph Co. office (two floors, two trainers, a salesperson with rare stock), a flat or two, and awnings against the sun. The office is where the player
   learns that boats, not planes, brought the Pokémon in. Song: Hearthome City.
 - **Drake Base Camp.** Keeps its map. Tents, a supply stall selling Sinnoh's climbing food, and a board listing which Guardians you've beaten.
@@ -384,8 +384,7 @@ The Guardians, the Regis and the wild Pokémon are in the game since phase 1.
 
 - **Torrent** shows up four times before the end: crates on 401, the buyer's list at Silph Co., grunts across the lake on 1F, and footprints in the snow on 409.
 - **Matt falls on the summit,** and that scene has a list of its own, below.
-- **Choi's quest starts after that.** Space kept for it: the land south of Furong for sea caves, the pier, and the old tunnels if they're built. Nothing in this plan explains the bad dreams, or uses Darkrai, Cresselia,
-  carrots or Choi.
+- **Choi's quest starts after that,** in Furong Village, and goes on to a cove and a sea cave south of it. It's in `tycoon_choi_part_two.md`.
 - **The lakes, the vents and Tanoby** are what's left to explore while that goes on.
 
 ### What the Mt. Drake ending has to do

@@ -432,7 +432,9 @@
     "LakeIngat_Cave",
     "LakeTekad",
     "LakeTekad_Cave",
-    "TiksiTunnels"
+    "TiksiTunnels",
+    "QuietCove",
+    "QuietCove_SeaCave"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",

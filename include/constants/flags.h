@@ -656,9 +656,9 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES             (FLAG_HIDDEN_ITEMS_START + 0x60)
 #define FLAG_HIDDEN_ITEM_SEVII_SEVEN_ISLAND_TANOBY_RUINS_HEART_SCALE_3 (FLAG_HIDDEN_ITEMS_START + 0x61) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_115_HEART_SCALE)
 #define FLAG_HIDDEN_ITEM_SEVII_THREE_ISLAND_DUNSPARCE_TUNNEL_NUGGET (FLAG_HIDDEN_ITEMS_START + 0x62) // Sevii (was FLAG_HIDDEN_ITEM_ROUTE_113_NUGGET)
-#define FLAG_HIDDEN_ITEM_ROUTE_123_PP_UP                     (FLAG_HIDDEN_ITEMS_START + 0x63)
-#define FLAG_HIDDEN_ITEM_ROUTE_121_MAX_REVIVE                (FLAG_HIDDEN_ITEMS_START + 0x64)
-#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM            (FLAG_HIDDEN_ITEMS_START + 0x65)
+#define FLAG_HIDDEN_ITEM_QUIET_COVE_PEARL_STRING     (FLAG_HIDDEN_ITEMS_START + 0x63) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_123_PP_UP)
+#define FLAG_HIDDEN_ITEM_QUIET_COVE_DUSK_STONE       (FLAG_HIDDEN_ITEMS_START + 0x64) // Tiksi (was FLAG_HIDDEN_ITEM_ROUTE_121_MAX_REVIVE)
+#define FLAG_HIDDEN_ITEM_QUIET_COVE_COMET_SHARD      (FLAG_HIDDEN_ITEMS_START + 0x65) // Tiksi (was FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM)
 #define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_ZINC               (FLAG_HIDDEN_ITEMS_START + 0x66)
 #define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_PROTEIN            (FLAG_HIDDEN_ITEMS_START + 0x67)
 #define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON               (FLAG_HIDDEN_ITEMS_START + 0x68)
@@ -746,7 +746,7 @@
 #define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
 #define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
 #define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
+#define FLAG_TYCOON_CHOI_FINISHED                                   0x2B0 // Orchid: Tycoon Choi has been beaten for good, in the sea cave by Furong Village. Pak's last battle waits for this (docs/orchid/tycoon_choi_part_two.md) (was FLAG_UNUSED_0x2B0)
 #define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
 #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
 #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
@@ -1679,9 +1679,9 @@
 #define FLAG_ITEM_TUNNELS_PP_MAX                    (SYSTEM_FLAGS + 0xA4) // Tiksi item ball (was FLAG_UNUSED_0x904)
 #define FLAG_ITEM_TUNNELS_RARE_CANDY                (SYSTEM_FLAGS + 0xA5) // Tiksi item ball (was FLAG_UNUSED_0x905)
 #define FLAG_ITEM_TUNNELS_OVAL_STONE                (SYSTEM_FLAGS + 0xA6) // Tiksi item ball (was FLAG_UNUSED_0x906)
-#define FLAG_UNUSED_0x907                           (SYSTEM_FLAGS + 0xA7) // Unused Flag
-#define FLAG_UNUSED_0x908                           (SYSTEM_FLAGS + 0xA8) // Unused Flag
-#define FLAG_UNUSED_0x909                           (SYSTEM_FLAGS + 0xA9) // Unused Flag
+#define FLAG_ITEM_QUIET_COVE_SHINY_STONE            (SYSTEM_FLAGS + 0xA7) // Tiksi item ball (was FLAG_UNUSED_0x907)
+#define FLAG_ITEM_QUIET_COVE_DREAD_PLATE            (SYSTEM_FLAGS + 0xA8) // Tiksi item ball (was FLAG_UNUSED_0x908)
+#define FLAG_ITEM_QUIET_COVE_PP_MAX                 (SYSTEM_FLAGS + 0xA9) // Tiksi item ball (was FLAG_UNUSED_0x909)
 #define FLAG_UNUSED_0x90A                           (SYSTEM_FLAGS + 0xAA) // Unused Flag
 #define FLAG_UNUSED_0x90B                           (SYSTEM_FLAGS + 0xAB) // Unused Flag
 #define FLAG_UNUSED_0x90C                           (SYSTEM_FLAGS + 0xAC) // Unused Flag

@@ -206,7 +206,7 @@
 #define VAR_FABER_GYM_RING                               0x40B8 // Orchid: 1 while the Faber Gym Guide warps you into the ring (cleared as the gauntlet starts)
 #define VAR_MT_PYRE_STATE                                0x40B9
 #define VAR_NEW_MAUVILLE_STATE                           0x40BA
-#define VAR_UNUSED_0x40BB                                0x40BB // Unused Var
+#define VAR_CHOI_TIKSI                                   0x40BB // Orchid: Tycoon Choi, part two. CHOI_TIKSI_* in constants/tycoon_choi_tiksi.h (was VAR_UNUSED_0x40BB)
 #define VAR_BRAVO_TRAINER_BATTLE_TOWER_ON                0x40BC
 #define VAR_JAGGED_PASS_ASH_WEATHER                      0x40BD
 #define VAR_GLASS_WORKSHOP_STATE                         0x40BE
@@ -248,7 +248,7 @@
 #define VAR_GIFT_UNUSED_5                                0x40E2 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_6                                0x40E3 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_7                                0x40E4 // var is written to, but never read
-#define VAR_UNUSED_0x40E5                                0x40E5 // Unused Var
+#define VAR_CHOI_STORY                                   0x40E5 // Orchid: Tycoon Choi, part one. CHOI_STORY_* in constants/tycoon_choi.h (was VAR_UNUSED_0x40E5)
 #define VAR_DAILY_SLOTS                                  0x40E6
 #define VAR_DAILY_WILDS                                  0x40E7
 #define VAR_DAILY_BLENDER                                0x40E8
