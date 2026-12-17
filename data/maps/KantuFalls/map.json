@@ -135,6 +135,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_KANTU_FALLS_SAGE",
       "graphics_id": "OBJ_EVENT_GFX_SAGE",
       "x": 49,
       "y": 39,
@@ -382,6 +383,20 @@
       "flag": "FLAG_TEMP_WATER_SITE_HIDE_5"
     },
     {
+      "local_id": "LOCALID_KANTU_FALLS_HARU",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "x": 55,
+      "y": 41,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "KantuFalls_EventScript_Haru",
+      "flag": "FLAG_TEMP_WATER_SITE_HIDE_5"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_M",
       "x": 48,
       "y": 54,
@@ -526,7 +541,44 @@
     }
   ],
   "warp_events": [],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 58,
+      "y": 40,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "KantuFalls_EventScript_HaruRoadNorth"
+    },
+    {
+      "type": "trigger",
+      "x": 58,
+      "y": 41,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "KantuFalls_EventScript_HaruRoadSouth"
+    },
+    {
+      "type": "trigger",
+      "x": 50,
+      "y": 42,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "KantuFalls_EventScript_HaruPoolside"
+    },
+    {
+      "type": "trigger",
+      "x": 49,
+      "y": 43,
+      "elevation": 3,
+      "var": "VAR_TEMP_E",
+      "var_value": "1",
+      "script": "KantuFalls_EventScript_HaruPoolside"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

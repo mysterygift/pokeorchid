@@ -306,6 +306,7 @@ script ChanguCity_Gym_EventScript_Defeated {
     waitfanfare
     waitmessage
     msgbox(format("Larry: I'll have the doors left open and the lift unlocked. It's less work for everybody."))
+    msgbox(format("Larry: That Badge lets your Pokémon use Waterfall outside of battle, too.\pI've never needed to."))
     msgbox(ChanguCity_Gym_Text_Post)
     release
     end

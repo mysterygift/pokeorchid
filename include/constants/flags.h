@@ -751,8 +751,8 @@
 #define FLAG_PALM_CORRAL_CALL  0x2B1 // Orchid: Professor Palm has rung about the train to Corral City (data/scripts/palm_train.pory) (was FLAG_UNUSED_0x2B1)
 #define FLAG_PALM_CORRAL_BOARDED  0x2B2 // Orchid: the player and Palm are on that train, or have been (was FLAG_UNUSED_0x2B2)
 #define FLAG_PALM_CORRAL_DONE  0x2B3 // Orchid: Palm has said goodbye at Corral City, and its station and Pokétopia Gate's are open (was FLAG_UNUSED_0x2B3)
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
+#define FLAG_KANTU_FALLS_MERU_CALLED  0x2B4 // Meru has rung about the warm river (was FLAG_UNUSED_0x2B4)
+#define FLAG_KANTU_FALLS_HARU_SEEN    0x2B5 // Kantu Falls: Haru has asked the player to go up the Peak (was FLAG_UNUSED_0x2B5)
 #define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
 #define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
 #define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag

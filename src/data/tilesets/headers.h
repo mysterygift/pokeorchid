@@ -2802,3 +2802,15 @@ const struct Tileset gTileset_TrainCarriage =
     .metatileAttributes = gMetatileAttributes_TrainCarriage,
     .callback = InitTilesetAnim_TrainCarriage,
 };
+
+// Kantu Peak at stage 5 (dev_scripts/water_plant/install_site.py): gTileset_KantuPeak, with the ice caps melting
+const struct Tileset gTileset_KantuPeakMelting =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuPeakMelting,
+    .palettes = gTilesetPalettes_KantuPeakMelting,
+    .metatiles = gMetatiles_KantuPeakMelting,
+    .metatileAttributes = gMetatileAttributes_KantuPeakMelting,
+    .callback = NULL,
+};

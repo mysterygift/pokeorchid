@@ -7,9 +7,11 @@ SETS = {
     "kantu_falls_digging": "The water plant at Kantu Falls (dev_scripts/water_plant/install_site.py): gTileset_TosaReserveShrines as that map uses it, with the site at stages 2 and 3",
     "kantu_falls_building": "The same at stage 4", "kantu_falls_river": "The same at stages 5 and 6", "kantu_falls_centre": "The same at stage 7, the visitor centre",
     "tosa_reserve_wells": "The Reserve's wells (dev_scripts/water_plant/install_site.py): gTileset_TosaReserve as North Tosa Reserve uses it, with the wells at every stage",
+    "kantu_peak_melting": "Kantu Peak at stage 5 (dev_scripts/water_plant/install_site.py): gTileset_KantuPeak, with the ice caps melting",
 }
 MAPS = {"KantuFalls": (65, 84, {"Pegs": "kantu_falls_digging", "Digging": "kantu_falls_digging", "Building": "kantu_falls_building", "WarmRiver": "kantu_falls_river", "Stopped": "kantu_falls_river", "Centre": "kantu_falls_centre"}),
-        "NorthTosaReserve": (40, 100, {k: "tosa_reserve_wells" for k in ("Pegs", "Digging", "Wells", "WarmPonds", "FilledIn")})}
+        "NorthTosaReserve": (40, 100, {k: "tosa_reserve_wells" for k in ("Pegs", "Digging", "Wells", "WarmPonds", "FilledIn")}),
+        "KantuPeak": (58, 60, {"Melting": "kantu_peak_melting"})}
 camel = lambda s: "".join(w.title() for w in s.split("_"))
 snake = lambda s: re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", s).upper()
 
