@@ -1,5 +1,11 @@
 mapscripts MoongroveCity_House4_MapScripts {}
 
 script MoongroveCity_House4_EventScript_Npc1 {
-    msgbox(format("I hung my washing out and a Wingull stole a sock. Wingull aren't even from around here!"), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("I hung my washing out and a Wingull stole a sock. Wingull aren't even from around here!"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("The Wingull came back today, and it brought me a sock. I think it's pity."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I can't wash my socks any more. The Wingull has stopped taking them."), MSGBOX_NPC)
+    }
 }

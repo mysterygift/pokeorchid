@@ -14,14 +14,43 @@ NM = lambda m: K.tile_img("BikeShop", m, "gTileset_Building")
 BASE = lambda m: K.tile_img("ChanguBase", m)
 
 
+_two = {}
+
+
+def two_layers(sec, m, prim):
+    if (sec, m, prim) not in _two:
+        pr = K.P("gTileset_" + sec, prim); at = pr.attr(m) >> 12; b, t = Image.new("RGB", (T, T)), Image.new("RGBA", (T, T)); pr.render_meta(b, m, 0, 0, (0,) if at == 0 else (0, 1))
+        if at == 0:
+            q = [Image.new("RGB", (T, T), c) for c in ((255, 0, 255), (0, 255, 0))]          # two keys, so that no colour is taken for a gap
+            for z in q:
+                for i in range(4): pr.render_entry(z, pr.meta(m)[4 + i], i % 2 * 8, i // 2 * 8, True)
+            for j in range(T):
+                for i in range(T):
+                    if q[0].getpixel((i, j)) == q[1].getpixel((i, j)): t.putpixel((i, j), q[0].getpixel((i, j)) + (255,))
+        _two[sec, m, prim] = b, t, pr.attr(m) & 255
+    return _two[sec, m, prim]
+
+
 class Floor:
     def __init__(self, w, h, void=(0, 0, 0)):
         self.w, self.h = w, h
-        self.im = Image.new("RGB", (w * T, h * T), void)
+        self.low = Image.new("RGB", (w * T, h * T), void)      # what people walk on, and in front of
+        self.top = Image.new("RGBA", (w * T, h * T))           # what they walk behind
+        self.beh = {}                                          # cell -> metatile behaviour, if it has one
         self.walk = set(); self.gatecells = {}; self.tops = []; self.used = set()
 
+    @property
+    def im(self):
+        q = self.low.copy(); q.paste(self.top, (0, 0), self.top); return q
+
+    def meta(self, x, y, sec, m, prim="gTileset_Building"):
+        """a metatile from a tileset of the game, its upper layer over people if that's how the game has it"""
+        b, t, beh = two_layers(sec, m, prim); self.low.paste(b, (x * T, y * T)); self.top.paste(t, (x * T, y * T))
+        if beh == 0x60: self.beh[x, y] = "MB_NON_ANIMATED_DOOR"
+        else: self.beh.pop((x, y), None)
+
     def put(self, x, y, m, walk=None, base=False):
-        self.used.add((base, m)); self.im.paste((BASE if base else NM)(m), (x * T, y * T))
+        self.used.add((base, m)); self.meta(x, y, "ChanguBase" if base else "BikeShop", m, "gTileset_General" if base else "gTileset_Building")
         if walk is True: self.walk.add((x, y))
         if walk is False: self.walk.discard((x, y))
 
@@ -52,6 +81,7 @@ class Floor:
     def door_s(self, x, y1):
         """the way out: an opening in the bottom wall, with a mat"""
         self.put(x - 1, y1 + 1, 653); self.put(x - 1, y1 + 2, 661); self.put(x, y1 + 1, 645, True); self.put(x, y1 + 2, 637, True); self.put(x + 1, y1 + 1, 654); self.put(x + 1, y1 + 2, 662)
+        self.beh[x, y1 + 2] = "MB_SOUTH_ARROW_WARP"
 
     def barrier(self, x, y, blue, shut, name):
         if shut:
@@ -63,18 +93,24 @@ class Floor:
             for i, m in enumerate(r):
                 if m: self.put(x + i, y + j, m, False if solid else None)
 
-    def piece(self, a, x, y, solid=(), dy=0): art.lay(self.im, a, int(x * T), int(y * T) + dy); self.walk -= set(solid)
+    def piece(self, a, x, y, solid=(), dy=0):
+        X, Y = int(x * T), int(y * T) + dy; low, top = self.low.load(), self.top.load()
+        for i, j in [*a.shadow, *((i, j) for j in range(a.h) for i in range(a.w) if a.px[j][i])]:      # it's drawn on what was seen there
+            i += X; j += Y
+            if 0 <= i < self.top.width and 0 <= j < self.top.height and top[i, j][3]: low[i, j] = top[i, j][:3]; top[i, j] = (0, 0, 0, 0)
+        art.lay(self.low, a, X, Y); self.walk -= set(solid)
 
     def plate(self, x0, y0, x1, y1, drop=True, tone=None):
         """steel gantry. Second pass: the front shows a girder (flange, posts, dark web, flange), the tread darkens towards the far-from-light
         corner, and the shade falls a storey down, so it lands well clear of the plate. tone="dark" is the low plinth in B1F, which keeps the thin edge"""
         girder = [art.PALE, art.HAZE, art.SLATE, "web", "web", "web", "web", art.GREY, art.NAVY] if tone != "dark" else [art.PALE, art.HAZE, art.GREY, art.SLATE, art.NAVY]
         sx, sy = (12, 22) if tone != "dark" else (6, 14)
-        px = self.im.load()
+        x9, y9 = min(self.low.width, (x1 + 1) * T + sx), min(self.low.height, (y1 + 1) * T + max(sy, len(girder))); box = (x0 * T, y0 * T, x9, y9); up = self.top.crop(box); self.low.paste(up, box[:2], up); self.top.paste((0, 0, 0, 0), box)
+        px = self.low.load()
         if drop:
             for y in range(y0 * T + sy, (y1 + 1) * T + sy):
                 for x in range(x0 * T + sx, (x1 + 1) * T + sx):
-                    if x < self.im.width and y < self.im.height: px[x, y] = tuple(int(v * .72) for v in px[x, y])
+                    if x < self.low.width and y < self.low.height: px[x, y] = tuple(int(v * .72) for v in px[x, y])
         for y in range(y0 * T, (y1 + 1) * T + len(girder)):
             for x in range(x0 * T, (x1 + 1) * T):
                 X, Y = x - x0 * T, y - y0 * T; R, B = (x1 + 1 - x0) * T - 1, (y1 + 1 - y0) * T - 1
@@ -97,11 +133,11 @@ class Floor:
     def beam(self, x0, y0, x1, y1):
         for x in range(x0, x1 + 1):
             for y in range(y0, y1 + 1):
-                art.lay(self.im, art.beam_v2("h" if y0 == y1 else "v"), x * T, y * T); self.walk.add((x, y))
+                self.piece(art.beam_v2("h" if y0 == y1 else "v"), x, y); self.walk.add((x, y)); self.beh[x, y] = "MB_BEAM_ACROSS" if y0 == y1 else "MB_BEAM_UP_DOWN"
 
     def pit(self, x0, y0, x1, y1):
         """a hole in the floor: the far side's face is seen (two steps of wall colour), then the dark"""
-        px = self.im.load()
+        px = self.low.load(); self.top.paste((0, 0, 0, 0), (x0 * T, y0 * T, (x1 + 1) * T, (y1 + 1) * T))
         for y in range(y0 * T, (y1 + 1) * T):
             for x in range(x0 * T, (x1 + 1) * T):
                 X, Y = x - x0 * T, y - y0 * T
@@ -113,7 +149,7 @@ class Floor:
             for x in range(x0, x1 + 1): self.walk.discard((x, y))
 
     def person(self, name, facing, x, y):
-        im = gym.person(name, facing); self.im.paste(im.convert("RGB"), (x * T, (y + 1) * T - im.height), im.getchannel("A"))
+        im = gym.person(name, facing); q = Image.new("RGBA", self.top.size); q.paste(self.top); self.low.paste(im.convert("RGB"), (x * T, (y + 1) * T - im.height), im.getchannel("A"))
 
 
 GEN = [[720, 721, 722, 723], [728, 729, 730, 731], [736, 737, 738, 739], [744, 745, 746, 747]]
@@ -122,9 +158,9 @@ SHELF = [[681 + 7, 689], [696, 697]]
 CAB, TERM = [[726], [734]], [[727], [735]]
 
 
-def board(f, x, y):
-    """a wall switchboard: New Mauville's orange terminal"""
-    f.stamp(x, y - 1, TERM)
+def board(f, x, y, on=False, load=None):
+    """the same power board as outside: red without power, blue with it"""
+    f.piece(art.panel_v2(1 if on else 0), x, y - 1, solid=[(x, y)]); f.walk.discard((x, y)); f.boards = getattr(f, "boards", []) + [(x, y, load)]
 
 
 def stairs(f, x, y, up):
@@ -132,86 +168,97 @@ def stairs(f, x, y, up):
     ids = ((605, 518, 599), (606, 526, 607)) if up else ((609, 519, 611), (610, 527, 612))
     for j, r in enumerate(ids):
         for i, m in enumerate(r):
-            t = K.tile_img("OceanicMuseum", m, "gTileset_Building"); f.im.paste(t, ((x - 1 + i) * T, (y - 2 + j) * T))
-    f.walk.add((x, y - 1))
+            f.meta(x - 1 + i, y - 2 + j, "OceanicMuseum", m); f.walk.discard((x - 1 + i, y - 2 + j))
+    f.walk.add((x, y - 1)); f.beh[x, y - 1] = "MB_NON_ANIMATED_DOOR"
 
 
 def crates(f, cells):
     for x, y, m in cells: f.put(x, y, m, False)
 
 
-def station(shut=("green", "blue"), fans=True, people=True):
+STATION_LOADS = ("fans", "green", "blue")
+
+
+def station(on=("fans",), people=True):
+    """on: what has power. The fans do when you come in, the two barriers don't"""
     f = Floor(39, 23)
     f.room(3, 4, 12, 8); f.room(3, 14, 9, 18); f.room(14, 12, 25, 18); f.room(30, 14, 36, 18)
     f.hall_v(5, 8, 14); f.hall_h(10, 13, 16); f.hall_h(26, 29, 16)
-    f.barrier(12, 16, 0, "green" in shut, "green"); f.barrier(28, 16, 1, "blue" in shut, "blue")
+    f.barrier(12, 16, 0, "green" not in on, "green"); f.barrier(28, 16, 1, "blue" not in on, "blue")
     f.door_s(6, 18); f.door_s(33, 18)
     f.pit(18, 13, 21, 18); f.beam(18, 16, 21, 16)
     for x in (18, 19, 20, 21): f.walk.discard((x, 12))
     f.stamp(19, 11, TERM); f.stamp(18, 11, CAB); f.stamp(20, 11, CAB); f.stamp(21, 11, TERM)
-    board(f, 8, 14); board(f, 9, 4); board(f, 23, 12); board(f, 24, 12)
+    stairs(f, 15, 12, False)                                                                  # down to the cellar, and back up this side of the pit
+    board(f, 8, 14, "green" in on, "green"); board(f, 9, 4, "fans" in on, "fans"); board(f, 23, 12, "green" in on, "green"); board(f, 25, 12, "blue" in on, "blue")
     f.stamp(3, 3, MACHINE); f.stamp(11, 3, MACHINE); f.stamp(6, 3, [[688, 689], [696, 697]])
-    f.stamp(15, 11, [[688, 689], [696, 697]]); f.stamp(31, 13, MACHINE); f.stamp(35, 13, [[688, 689], [696, 697]])
+    f.stamp(31, 13, MACHINE); f.stamp(35, 13, [[688, 689], [696, 697]])
     crates(f, [(3, 18, 704), (4, 18, 705), (14, 18, 704), (15, 18, 704), (14, 17, 705), (36, 18, 704), (3, 8, 705), (25, 18, 704)])
     if people:
-        f.person("worker_m", "down", 4, 15); f.person("scientist_1", "left", 10, 6); f.person("worker_f", "left", 24, 15); f.person("man_5", "up", 34, 17)
+        f.person("worker_m", "down", 4, 15); f.person("scientist_1", "left", 10, 6); f.person("worker_m", "left", 24, 15); f.person("man_5", "up", 34, 17)
     return f
 
 
-def main1(shut=(), people=True, dark=False):
+def cellar(people=True):
+    """under the pit. You land on the mats, and the stairs come up on the near side"""
+    f = Floor(20, 14); f.room(4, 5, 15, 9); stairs(f, 5, 5, True)
+    f.stamp(8, 4, [[688, 689], [696, 697]]); f.stamp(14, 4, MACHINE)
+    crates(f, [(15, 9, 704), (14, 9, 704), (15, 8, 705), (4, 9, 705), (9, 9, 704)])
+    return f
+
+
+HALL_LOADS = ("Store barrier", "Cooling barrier", "Workshop barrier", "Control barrier", "Crane bridge", "North bridge", "Lift")
+
+
+def main1(on=(), people=True):
     f = Floor(48, 35)
     f.room(16, 3, 31, 6); f.room(14, 12, 33, 21); f.room(3, 12, 9, 21); f.room(38, 12, 44, 21); f.room(19, 27, 28, 31); f.room(3, 27, 13, 31); f.room(34, 27, 44, 31)
     f.hall_h(10, 13, 18); f.hall_h(34, 37, 18); f.hall_h(14, 18, 29); f.hall_h(29, 33, 29); f.hall_v(23, 21, 27)
-    for n, x, y, b in (("Workshop barrier", 12, 18, 1), ("Control barrier", 36, 18, 0), ("Store barrier", 16, 29, 0), ("Cooling barrier", 31, 29, 1)): f.barrier(x, y, b, n in shut, n)
+    for n, x, y, b in (("Workshop barrier", 12, 18, 1), ("Control barrier", 36, 18, 0), ("Store barrier", 16, 29, 0), ("Cooling barrier", 31, 29, 1)): f.barrier(x, y, b, n not in on, n)
     f.door_s(24, 31)
     for x in (16, 22, 28): f.stamp(x, 11, GEN)
-    # stairs (New Mauville's), one in each wing, up to the gantries, and one down from the north gantry
+    # stairs, one in each wing, up to the gantries, and one down from the north gantry
     for x, y in ((4, 12), (43 - 3, 12), (20, 3)): stairs(f, x, y, True)
-    # the lift down
-    lift = [K.tile_img("ChanguTower", c[2]) for c in K.prefab("ChanguTower", "Tower: lift, shut")[0]]
-    for c in K.prefab("ChanguTower", "Tower: lift, shut")[0]: f.im.paste(K.tile_img("ChanguTower", c[2]), ((23 + c[0]) * T, (1 + c[1]) * T))
-    f.stamp(7, 11, MACHINE); f.stamp(43, 11, MACHINE) if 0 else None; f.stamp(41, 11, [[688, 689], [696, 697]]) if 0 else None
-    f.stamp(5, 26, [[688, 689], [696, 697]]); f.stamp(8, 26, [[688, 689], [696, 697]]); f.stamp(12, 26, CAB)
+    for c in K.prefab("ChanguTower", "Tower: lift, " + ("open" if "Lift" in on else "shut"))[0]: f.meta(23 + c[0], 1 + c[1], "ChanguTower", c[2], "gTileset_General"); f.walk.discard((23 + c[0], 1 + c[1]))
+    if "Lift" in on: f.walk.add((24, 2)); f.beh[24, 2] = "MB_NON_ANIMATED_DOOR"
+    f.stamp(7, 11, MACHINE)
+    f.stamp(5, 26, [[688, 689], [696, 697]]); f.stamp(7, 26, [[688, 689], [696, 697]]); f.stamp(12, 26, MACHINE)
     f.stamp(35, 26, MACHINE); f.stamp(38, 26, MACHINE); f.stamp(41, 26, MACHINE); f.stamp(20, 26, CAB); f.stamp(28, 26, CAB); f.stamp(30, 2, MACHINE); f.stamp(28, 2, [[688, 689], [696, 697]])
     crates(f, [(3, 31, 704), (4, 31, 704), (3, 30, 705), (6, 30, 704), (7, 30, 705), (10, 29, 704), (13, 31, 705), (9, 21, 704), (8, 21, 705), (14, 21, 704), (33, 21, 705), (44, 21, 704), (38, 21, 704)])
     if people:
-        for p in (("worker_m", "down", 26, 28), ("scientist_1", "right", 15, 19), ("worker_f", "left", 31, 19), ("maniac", "down", 11 - 1 - 2, 29), ("worker_m", "right", 5, 17), ("scientist_2", "left", 41, 16), ("man_5", "up", 39, 29), ("team_aqua/aqua_member_m", "down", 23, 5), ("team_aqua/aqua_member_f", "down", 25, 5)): f.person(*p)
-    for pl, (x, y) in BOARDS.items():
-        if y is not None and pl in ("Lobby", "Generator hall", "Store", "Cooling room", "Workshop", "Control room", "Gallery"): board(f, x, y)
+        for p in (("worker_m", "down", 26, 28), ("scientist_1", "right", 15, 19), ("worker_m", "left", 31, 19), ("maniac", "down", 8, 29), ("worker_m", "right", 5, 17), ("scientist_2", "left", 41, 16), ("man_5", "up", 39, 30), ("team_aqua/aqua_member_m", "down", 23, 5), ("team_aqua/aqua_member_f", "down", 25, 5)): f.person(*p)
+    for x, y, n in BOARDS_1F: board(f, x, y, n in on, n)
     return f
 
 
-BOARDS = {"Lobby": (22, 27), "Generator hall": (21, 12), "Store": (11, 27), "Cooling room": (44, 27), "Workshop": (6, 12), "Control room": (42, 12), "Gallery": (22, 3)}
+BOARDS_1F = ((22, 27, "Workshop barrier"), (21, 12, "Control barrier"), (10, 27, "Cooling barrier"), (11, 27, "North bridge"), (6, 12, "Cooling barrier"), (22, 3, "Lift"))
+BOARDS_2F = ((42, 12, "Crane bridge"), (18, 15, "Store barrier"))
+STANDBY = {"Standby set 1": (12, 28), "Standby set 2": (38, 28)}             # the bottom left of each machine, in the Store and the Cooling room
 
 
-def main2(people=True, bridges=()):
-    below = main1(people=False)
-    f = Floor(48, 35)
-    dim = below.im.crop((13 * T, 10 * T, 35 * T, 24 * T)).point(lambda v: int(v * .46))
-    f.im.paste(dim, (13 * T, 10 * T))
+def main2(on=(), people=True):
+    below = main1(people=False); f = Floor(48, 35)
+    f.low.paste(below.im.crop((13 * T, 10 * T, 35 * T, 24 * T)).point(lambda v: int(v * .46)), (13 * T, 10 * T))
     f.room(3, 12, 9, 21); f.room(38, 12, 44, 21); f.room(19, 4, 28, 7)
-    f.hall_h(10, 13, 17) if 0 else None
     # the rooms open onto the hall: gantries of steel plate
-    for x, a, b, c, d, e in ((10, 652, 660, 639, 654, 662),):
-        for dy, m in zip(range(-2, 3), (a, b, c, d, e)): f.put(x, 17 + dy, m, dy == 0)
+    for dy, m in zip(range(-2, 3), (652, 660, 639, 654, 662)): f.put(10, 17 + dy, m, dy == 0)
     for dy, m in zip(range(-2, 3), (651, 659, 559, 653, 661)): f.put(37, 17 + dy, m, dy == 0)
     f.put(38, 17, 638, True); f.put(38, 18, 645, True)
     f.put(23, 8, 645, True); f.put(24, 8, 528, True); f.put(22, 8, 653); f.put(25, 8, 654); f.put(22, 9, 661); f.put(25, 9, 662); f.put(23, 9, 637, True); f.put(24, 9, 528, True)
     # bridges before the islands they join, so an island covers the bridge's girder and never takes its shade
     f.plate(22, 10, 29, 11)
-    if "North bridge" in bridges: f.plate(28, 12, 28, 14)
+    if "North bridge" in on: f.plate(28, 12, 28, 14)
     else: f.plate(28, 12, 28, 12)
     f.plate(18, 15, 20, 18)
-    if "Crane bridge" in bridges: f.plate(21, 16, 26, 16)
+    if "Crane bridge" in on: f.plate(21, 16, 26, 16)
     else: f.plate(21, 16, 21, 16); f.plate(26, 16, 26, 16)
     f.plate(27, 15, 29, 18); f.plate(11, 14, 13, 19); f.plate(34, 14, 36, 19)
     f.beam(14, 17, 17, 17); f.beam(30, 17, 33, 17)
     for x, y in ((4, 12), (40, 12), (20, 4)): stairs(f, x, y, False)
     f.stamp(6, 11, MACHINE); f.stamp(43, 11, [[688, 689], [696, 697]]); f.stamp(27, 3, MACHINE); f.stamp(23, 3, [[688, 689], [696, 697]])
-    for p_, (x, y) in {"West gantry": (9, 12), "East gantry": (42, 12)}.items(): board(f, x, y)
-    f.piece(art.panel_v2(0), 18, 14, solid=[(18, 15)]); f.piece(art.panel_v2(0), 29, 14, solid=[(29, 15)])
+    for x, y, n in BOARDS_2F: board(f, x, y, n in on, n)
     if people:
-        for p in (("scientist_1", "right", 12, 15), ("worker_m", "left", 35, 15), ("maniac", "down", 41, 18), ("worker_f", "right", 5, 19), ("team_aqua/aqua_member_m", "down", 23, 11)): f.person(*p)
+        for p in (("scientist_1", "right", 12, 15), ("worker_m", "left", 35, 15), ("team_aqua/aqua_member_m", "down", 23, 11)): f.person(*p)
     return f
 
 
@@ -238,9 +285,11 @@ BREAKERS = {"Crew room": (51, 5), "Control room": (18, 5), "Battery room": (14, 
 LINE_ORDER = ["Timah and Faber", "Tosa Port and Moongrove", "Pinestamp", "Inka", "Telok, Juran and Corral", "Changu and Bura", "Senoko"]      # the seven trunks, left to right
 
 
-def basement(people=True, on=(), over=False, lock=True):
-    """on: the lines already reconnected; over: Shelly beaten and the generator cold. lock=False leaves every gate open"""
-    f = Floor(61, 58, (64, 48, 64)); spare = BB.TOTAL - sum(BB.LINES.get(n, 1) for n in on); f.gates = {}
+def basement(people=True, on=(), over=False, lock=True, spare=None, flip=None, frame=0):
+    """on: the lines already reconnected; over: Shelly beaten and the generator cold. lock=False leaves every gate open.
+    For install_basement.py: spare sets the gates whatever is on, flip turns one of them the other way, frame is the arcs' animation"""
+    f = Floor(61, 58, (64, 48, 64)); f.gates = {}
+    if spare is None: spare = BB.TOTAL - sum(BB.LINES.get(n, 1) for n in on)
     def put(x, y, m, walk=None): f.put(x, y, m, walk, True)
     def pre(n, x, y):
         for dx, dy, m, col, _ in K.prefab("ChanguBase", "Base: " + n)[0]: put(x + dx, y + dy, m, False if col else None)
@@ -253,7 +302,7 @@ def basement(people=True, on=(), over=False, lock=True):
             for y in range(y0, y1 + 1): put(x, y, 512, True)
     late = []                                  # drawn last: gates
     for w, (k, *q) in B1_WAYS.items():
-        g = BB.GATES.get(w); shut = lock and g and not over and (spare >= g[1] if g[0] == "arc" else spare < g[1])
+        g = BB.GATES.get(w); shut = bool(lock and g and not over and (spare >= g[1] if g[0] == "arc" else spare < g[1])) ^ (flip == w)
         if k == "v":
             x, a, b = q
             for y in range(a + 1, b):
@@ -264,16 +313,17 @@ def basement(people=True, on=(), over=False, lock=True):
                 pre("blast door, shut" if shut else "blast door, open", x - 1, b - 2)
                 for j in (1, 2): f.walk -= {(x - 1, b - j), (x + 1, b - j)}; f.walk = f.walk - {(x, b - j)} if shut else f.walk | {(x, b - j)}
                 f.gates[w] = (x, b - 2)
+                for j in (1, 2): f.beh.pop((x, b - j), None)                 # it isn't a way to another map here
             elif g:
                 for i in (-1, 0, 1): put(x + i, b - 3, 514, True)
-                late.append((BA.arc_v2(True, shut), x - 1, b - 4, -2)); f.walk -= {(x - 1, b - 3), (x + 1, b - 3)} | ({(x, b - 3)} if shut else set()); f.gates[w] = (x, b - 4)
+                late.append((BA.arc_v2(True, shut, frame), x - 1, b - 4, -2)); f.walk -= {(x - 1, b - 3), (x + 1, b - 3)} | ({(x, b - 3)} if shut else set()); f.gates[w] = (x, b - 4)
         else:
             a, b, y = q
             for x in range(a + 1, b):
                 wall(x, y - 2, x)
                 for j in (0, 1): put(x, y + j, 512, True)
             if g:
-                x = (a + b) // 2; late.append((BA.arc_v2(False, shut), x, y - 1, -2))
+                x = (a + b) // 2; late.append((BA.arc_v2(False, shut, frame), x, y - 1, -2))
                 if shut: f.walk -= {(x, y), (x, y + 1)}
                 f.gates[w] = (x, y - 1)
     def state(n): return "live" if n in on or (over and n != "Inka") else "dead" if n == "Inka" else "hot"
@@ -291,10 +341,10 @@ def basement(people=True, on=(), over=False, lock=True):
     for x in range(19, 42):
         for y in range(24, 44):
             if x in (25, 35) and 34 < y < 44 and False: put(x, y, 514)
-    px = f.im.load(); gx, gy = CX * T + 8, 24 * T + 92
+    px = f.low.load(); gx, gy = CX * T + 8, 24 * T + 92
     for r, t in ((124, (28, 0, -14)), (96, (28, 4, -10))) if not over else ():       # the glow on the floor, in three flat steps
         for x, y in art.ovalmask(gx, gy, r):
-            if 19 * T <= x < 42 * T and 24 * T <= y < 44 * T: c = f.im.getpixel((x, y)); px[x, y] = tuple(max(0, min(255, v + d)) for v, d in zip(c, t))
+            if 19 * T <= x < 42 * T and 24 * T <= y < 44 * T: c = f.low.getpixel((x, y)); px[x, y] = tuple(max(0, min(255, v + d)) for v, d in zip(c, t))
     out = {0: 21, 1: 23, 2: 25, 4: 35, 5: 37, 6: 39}
     for i, n in enumerate(LINE_ORDER):
         x = CX - 3 + i
@@ -326,7 +376,7 @@ def basement(people=True, on=(), over=False, lock=True):
     for j, (n, a, b) in enumerate((("Pinestamp", 21, 27), ("Changu and Bura", 33, 39))): trunk(n, line((a, 49), (b, 49))); put(a if j == 0 else b, 49, 513, False); put(b if j == 0 else a, 49, 513, False)
     pre("drum", 0, 0) if False else None
     # ---- rooms
-    pre("blast door, open", 29, 2); f.walk.add((30, 3)); pre("rack a", 26, 4); pre("filing cabinet", 34, 4)
+    pre("blast door, open", 29, 2); f.walk.add((30, 3)); f.beh[30, 3] = "MB_NON_ANIMATED_DOOR"; pre("rack a", 26, 4); pre("filing cabinet", 34, 4)
     for x, n in ((8, "console l"), (9, "console radar"), (10, "console list"), (11, "console map"), (12, "console radio"), (13, "console r")): pre(n, x, 4)
     pre("planning table", 9, 7); pre("rack a", 15, 4); pre("rack b", 16, 4)
     pre("lockers", 41, 4); pre("lockers", 43, 4); pre("lockers", 45, 4); pre("carton pile", 48, 4); pre("planning table", 43, 7)
@@ -363,5 +413,5 @@ def HOT(c):
 
 if __name__ == "__main__":
     out = sys.argv[1]
-    for n, f in (("station", station()), ("main1", main1(shut=("Workshop barrier", "Control barrier", "Store barrier", "Cooling barrier"))), ("main2", main2(bridges=("North bridge",))), ("basement", basement(on=("Timah and Faber", "Tosa Port and Moongrove")))):
+    for n, f in (("station", station()), ("cellar", cellar()), ("main1", main1()), ("main2", main2(("North bridge",))), ("basement", basement(on=("Timah and Faber", "Tosa Port and Moongrove")))):
         f.im.save(out + "/%s.png" % n); print(n, f.im.size, (f.w + 15) * (f.h + 14))

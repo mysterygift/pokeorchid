@@ -1,0 +1,3 @@
+// Under the pit in the Switching Station. Fall off the beam up there and you land here (PowerPlant_SetFloorBelow in src/power_plant.c).
+
+mapscripts PowerPlant_StationCellar_MapScripts {}

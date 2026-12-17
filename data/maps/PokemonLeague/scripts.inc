@@ -224,54 +224,89 @@ VictoryVillage_EventScript_ScoutUnova::
 
 VictoryVillage_EventScript_TouristGarden::
 # 155 "data/maps/PokemonLeague/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq VictoryVillage_EventScript_TouristGarden_1
+# 157 "data/maps/PokemonLeague/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
+	goto_if_ge VictoryVillage_EventScript_TouristGarden_2
+# 160 "data/maps/PokemonLeague/scripts.pory"
+	msgbox VictoryVillage_EventScript_TouristGarden_Text_2, MSGBOX_NPC
+	return
+
+VictoryVillage_EventScript_TouristGarden_1:
+# 156 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_TouristGarden_Text_0, MSGBOX_NPC
+	return
+
+VictoryVillage_EventScript_TouristGarden_2:
+# 158 "data/maps/PokemonLeague/scripts.pory"
+	msgbox VictoryVillage_EventScript_TouristGarden_Text_1, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_TouristLost::
-# 159 "data/maps/PokemonLeague/scripts.pory"
+# 165 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_TouristLost_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_TouristInn::
-# 163 "data/maps/PokemonLeague/scripts.pory"
+# 169 "data/maps/PokemonLeague/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_NONE
+	goto_if_eq VictoryVillage_EventScript_TouristInn_1
+# 169 "data/maps/PokemonLeague/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq VictoryVillage_EventScript_TouristInn_1
+# 171 "data/maps/PokemonLeague/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
+	goto_if_ge VictoryVillage_EventScript_TouristInn_2
+# 174 "data/maps/PokemonLeague/scripts.pory"
+	msgbox VictoryVillage_EventScript_TouristInn_Text_2, MSGBOX_NPC
+	return
+
+VictoryVillage_EventScript_TouristInn_1:
+# 170 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_TouristInn_Text_0, MSGBOX_NPC
+	return
+
+VictoryVillage_EventScript_TouristInn_2:
+# 172 "data/maps/PokemonLeague/scripts.pory"
+	msgbox VictoryVillage_EventScript_TouristInn_Text_1, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_Cameraman::
-# 167 "data/maps/PokemonLeague/scripts.pory"
+# 179 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_Cameraman_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_PokeFanF::
-# 171 "data/maps/PokemonLeague/scripts.pory"
+# 183 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_PokeFanF_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_PokeFanM::
-# 175 "data/maps/PokemonLeague/scripts.pory"
+# 187 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_PokeFanM_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_PokeFanChild::
-# 179 "data/maps/PokemonLeague/scripts.pory"
+# 191 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_PokeFanChild_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_PokeFanCourt::
-# 183 "data/maps/PokemonLeague/scripts.pory"
+# 195 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_PokeFanCourt_Text_0, MSGBOX_NPC
 	return
 
 
 VictoryVillage_EventScript_SageSpirits::
-# 187 "data/maps/PokemonLeague/scripts.pory"
+# 199 "data/maps/PokemonLeague/scripts.pory"
 	msgbox VictoryVillage_EventScript_SageSpirits_Text_0, MSGBOX_NPC
 	return
 
@@ -484,60 +519,80 @@ VictoryVillage_EventScript_ScoutUnova_Text_0:
 	.string "The breakfast at the inn is remarkable.$"
 
 VictoryVillage_EventScript_TouristGarden_Text_0:
-# 155 "data/maps/PokemonLeague/scripts.pory"
+# 156 "data/maps/PokemonLeague/scripts.pory"
+	.string "The sages have gone back to only\n"
+	.string "raking. They seem relieved.$"
+
+VictoryVillage_EventScript_TouristGarden_Text_1:
+# 158 "data/maps/PokemonLeague/scripts.pory"
+	.string "The jars by the palace have been full\n"
+	.string "all along. The sages share.$"
+
+VictoryVillage_EventScript_TouristGarden_Text_2:
+# 160 "data/maps/PokemonLeague/scripts.pory"
 	.string "The sages rake this garden every\n"
 	.string "morning, and the whole summit as well.\l"
 	.string "I've been watching the stones for so\l"
 	.string "long that my tour left without me.$"
 
 VictoryVillage_EventScript_TouristLost_Text_0:
-# 159 "data/maps/PokemonLeague/scripts.pory"
+# 165 "data/maps/PokemonLeague/scripts.pory"
 	.string "I only wanted to photograph the palace\n"
 	.string "roof. Nobody told me that I would have\l"
 	.string "to climb a mountain to reach it!$"
 
 VictoryVillage_EventScript_TouristInn_Text_0:
-# 163 "data/maps/PokemonLeague/scripts.pory"
+# 170 "data/maps/PokemonLeague/scripts.pory"
 	.string "I'm staying at the inn. You can hear the\n"
 	.string "Trainers practising their victory\l"
 	.string "speeches through the walls.$"
 
+VictoryVillage_EventScript_TouristInn_Text_1:
+# 172 "data/maps/PokemonLeague/scripts.pory"
+	.string "The inn gives you a bucket for your\n"
+	.string "bath, and asks for it back afterwards.$"
+
+VictoryVillage_EventScript_TouristInn_Text_2:
+# 174 "data/maps/PokemonLeague/scripts.pory"
+	.string "A bath at the inn is one bucket. You\n"
+	.string "have to choose which half to wash.$"
+
 VictoryVillage_EventScript_Cameraman_Text_0:
-# 167 "data/maps/PokemonLeague/scripts.pory"
+# 179 "data/maps/PokemonLeague/scripts.pory"
 	.string "I film every challenger who walks\n"
 	.string "through that gate. Most of them wave\l"
 	.string "on the way up, and very few of them\l"
 	.string "wave on the way down.$"
 
 VictoryVillage_EventScript_PokeFanF_Text_0:
-# 171 "data/maps/PokemonLeague/scripts.pory"
+# 183 "data/maps/PokemonLeague/scripts.pory"
 	.string "We took the first train this morning to\n"
 	.string "get a good place by the court. My little\l"
 	.string "one has been shouting for both sides at\l"
 	.string "once.$"
 
 VictoryVillage_EventScript_PokeFanM_Text_0:
-# 175 "data/maps/PokemonLeague/scripts.pory"
+# 187 "data/maps/PokemonLeague/scripts.pory"
 	.string "I've got Fue's autograph on this fan,\n"
 	.string "and I've got Mawray's on this cap. I only\l"
 	.string "need Siya's and the captain's, and then\l"
 	.string "I'll have them all!$"
 
 VictoryVillage_EventScript_PokeFanChild_Text_0:
-# 179 "data/maps/PokemonLeague/scripts.pory"
+# 191 "data/maps/PokemonLeague/scripts.pory"
 	.string "I'm going to be in the Elite Four when\n"
 	.string "I'm bigger. I'm going to use only\l"
 	.string "Pikachu, and nobody can stop me.$"
 
 VictoryVillage_EventScript_PokeFanCourt_Text_0:
-# 183 "data/maps/PokemonLeague/scripts.pory"
+# 195 "data/maps/PokemonLeague/scripts.pory"
 	.string "I come to the practice court every\n"
 	.string "weekend. You can see tomorrow's\l"
 	.string "Champion here today, and you don't even\l"
 	.string "need a ticket.$"
 
 VictoryVillage_EventScript_SageSpirits_Text_0:
-# 187 "data/maps/PokemonLeague/scripts.pory"
+# 199 "data/maps/PokemonLeague/scripts.pory"
 	.string "This little house is for the spirits who\n"
 	.string "lived on the hill before the League was\l"
 	.string "built. We keep the flame burning inside\l"

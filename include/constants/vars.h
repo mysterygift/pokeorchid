@@ -127,8 +127,8 @@
 #define VAR_ROUTE109_STATE                               0x4068 // Unused Var
 #define VAR_ROUTE110_STATE                               0x4069
 #define VAR_POWER_PLANT_BOARD                            0x406A // Orchid: the Power Plant outdoors: turbines turning (bits 0-4), gates with power (5-10), see src/power_plant.c (was VAR_ROUTE111_STATE)
-#define VAR_ROUTE112_STATE                               0x406B // Unused Var
-#define VAR_ROUTE113_STATE                               0x406C // Unused Var
+#define VAR_POWER_PLANT_INSIDE                           0x406B // Orchid: the Power Plant's two buildings: loads with power (bits 0-9), standby sets running (10, 11), see src/power_plant.c (was VAR_ROUTE112_STATE)
+#define VAR_POWER_PLANT_LINES                            0x406C // Orchid: the Power Plant's basement: a bit for each line whose breaker is thrown (was VAR_ROUTE113_STATE)
 #define VAR_ROUTE114_STATE                               0x406D // Unused Var
 #define VAR_ROUTE115_STATE                               0x406E // Unused Var
 #define VAR_ROUTE116_STATE                               0x406F
@@ -141,8 +141,8 @@
 #define VAR_ROUTE123_STATE                               0x4076 // Unused Var
 #define VAR_ROUTE124_STATE                               0x4077 // Unused Var
 #define VAR_ROUTE125_STATE                               0x4078 // Unused Var
-#define VAR_ROUTE126_STATE                               0x4079 // Unused Var
-#define VAR_ROUTE127_STATE                               0x407A // Unused Var
+#define VAR_WATER_PLANT_STATE                            0x4079 // Orchid: the story after the Desalination Plant: WATER_PLANT_* in constants/water_plant.h (was VAR_ROUTE126_STATE)
+#define VAR_WATER_PLANT_TOWN                             0x407A // Orchid: the town the player is in or was last in, its MAPSEC + 1, so that src/water_plant.c counts each visit once (was VAR_ROUTE127_STATE)
 #define VAR_ROUTE128_STATE                               0x407B
 #define VAR_ROUTE129_STATE                               0x407C // Unused Var
 #define VAR_ROUTE130_STATE                               0x407D // Unused Var

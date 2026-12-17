@@ -26,4 +26,22 @@
 #define PLANT_DOOR_NO_POWER     1
 #define PLANT_DOOR_OPEN         2
 
+// its argument, in VAR_0x8004
+#define PLANT_DOOR_OF_STATION   0
+#define PLANT_DOOR_OF_HALL      1
+#define PLANT_DOOR_OF_LIFT      2
+
+// PowerPlant_ReadBreaker, in VAR_RESULT
+#define PLANT_BREAKER_CONNECT   0
+#define PLANT_BREAKER_CUT       1
+#define PLANT_BREAKER_LEAVE     2 // it's all over, and the line is live
+
+// PowerPlant_ReadBlock, in VAR_RESULT
+#define PLANT_BLOCK_ARC         0
+#define PLANT_BLOCK_ARC_OUT     1
+#define PLANT_BLOCK_DOOR_DOWN   2
+#define PLANT_BLOCK_DOOR_UP     3
+#define PLANT_BLOCK_WEDGED      4
+#define PLANT_BLOCK_DEAD        5 // Shelly is beaten
+
 #endif // GUARD_CONSTANTS_POWER_PLANT_H

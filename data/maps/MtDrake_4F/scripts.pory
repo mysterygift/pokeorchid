@@ -46,7 +46,7 @@ script MtDrake_4F_EventScript_Brine {
 }
 
 text MtDrake_4F_Text_BrineIntro {
-    format("Brine: {PLAYER}. Shelly had a page on you. Archie had two. Both of them thought it was about trees.\pI do the accounts, so I know what it's about. I get paid when the net comes up. Not before.")
+    format("Brine: {PLAYER}. Shelly had a page on you. She thought this was all about trees.\pI do the accounts, so I know what it's about. I get paid when the net comes up. Not before.")
 }
 
 text MtDrake_4F_Text_BrineDefeat {

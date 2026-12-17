@@ -52,13 +52,25 @@ TelokTown_Text_TownSign:
 
 `
 script TelokTown_EventScript_HideSeekBoy {
-	msgbox(format("I'm playing hide and seek with a-ma! She's really good at hiding..."), MSGBOX_NPC)
+	if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+		msgbox(format("We're having a water fight, and A-ma started it!"), MSGBOX_NPC)
+	} elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+		msgbox(format("A-ma says hide and seek is fine, but water fights are not."), MSGBOX_NPC)
+	} else {
+		msgbox(format("I'm playing hide and seek with a-ma! She's really good at hiding..."), MSGBOX_NPC)
+	}
 	release
 	end
 }
 
 script TelokTown_EventScript_HideSeekLady {
-	msgbox(format("I'm sure I left my glasses around here somewhere... I can't see a thing without them!"), MSGBOX_NPC)
+	if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+		msgbox(format("I'm sure I left my glasses around here somewhere... I can't see a thing without them!"), MSGBOX_NPC)
+	} elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+		msgbox(format("I found my glasses! They were in the bucket. I'd drunk half of it."), MSGBOX_NPC)
+	} else {
+		msgbox(format("I put a bucket out for the rain, and now I can't find that, either."), MSGBOX_NPC)
+	}
 	release
 	end
 }

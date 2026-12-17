@@ -47,7 +47,7 @@ def interior():
         *(obj(f"OBJ_EVENT_GFX_AQUA_MEMBER_{'MF'[i % 2]}", n[f"grunt{i + 1}"], p + f"Grunt{i + 1}",
               T.TRAINERS[f"grunt{i + 1}"][0], "FLAG_HIDE_COLD_STORAGE_GRUNTS", T.TRAINERS[f"grunt{i + 1}"][1],
               f"LOCALID_COLD_STORAGE_GRUNT_{i + 1}") for i in range(4)),
-        obj("OBJ_EVENT_GFX_ARCHIE", n["leader"], p + "Leader", "DOWN", "FLAG_HIDE_COLD_STORAGE_VILLAINS",
+        obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", n["leader"], p + "Leader", "DOWN", "FLAG_HIDE_COLD_STORAGE_VILLAINS",
             local_id="LOCALID_COLD_STORAGE_LEADER"),
         obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", n["admin"], p + "Admin", "DOWN", "FLAG_HIDE_COLD_STORAGE_VILLAINS",
             local_id="LOCALID_COLD_STORAGE_ADMIN"),

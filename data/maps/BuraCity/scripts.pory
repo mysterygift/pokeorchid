@@ -21,11 +21,23 @@ script BuraCity_EventScript_Npc2 {
 }
 
 script BuraCity_EventScript_Npc3 {
-    msgbox(format("Maria dressed her Skitty up as a Wingull yesterday. It did not look happy."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("Maria dressed her Skitty up as a Wingull yesterday. It did not look happy."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("I tried to wash like a cat. I got as far as my elbows."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Maria says her cats wash without any water, so why can't we?"), MSGBOX_NPC)
+    }
 }
 
 script BuraCity_EventScript_Npc4 {
-    msgbox(format("Chicken rice! Laksa! Char kway teow! The best food between Changu and Juran!"), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("We've got real plates again, and the extra soup is free!"), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("You'll get a paper plate. There's no water for the washing-up, lah."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Chicken rice! Laksa! Char kway teow! The best food between Changu and Juran!"), MSGBOX_NPC)
+    }
 }
 
 script BuraCity_EventScript_Npc5 {

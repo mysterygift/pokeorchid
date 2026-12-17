@@ -18,7 +18,13 @@ script ChanguCity_EventScript_Sign3 {
 }
 
 script ChanguCity_EventScript_Npc1 {
-    msgbox(format("Synergise! Innovate! Profit!\pSorry, force of habit. I fly in every Monday for meetings."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("Our office has its water cooler back. Morale is up nine per cent."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
+        msgbox(format("We must synergise, innovate, and flush only when necessary!"), MSGBOX_NPC)
+    } else {
+        msgbox(format("Synergise! Innovate! Profit!\pSorry, force of habit. I fly in every Monday for meetings."), MSGBOX_NPC)
+    }
 }
 
 script ChanguCity_EventScript_Npc2 {
@@ -30,7 +36,13 @@ script ChanguCity_EventScript_Npc3 {
 }
 
 script ChanguCity_EventScript_Npc4 {
-    msgbox(format("I saw Larry at the hawker stall eating the same set lunch as yesterday. And the day before."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("I saw Larry at the hawker stall eating the same set lunch as yesterday. And the day before."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("Larry's saving ten minutes a day by washing less. He spends them asleep."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Larry's set lunch comes without the soup now. He ate it just the same."), MSGBOX_NPC)
+    }
 }
 
 script ChanguCity_EventScript_Npc5 {

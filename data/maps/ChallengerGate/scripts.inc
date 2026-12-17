@@ -35,7 +35,23 @@ ChallengerGate_EventScript_Npc3::
 
 ChallengerGate_EventScript_Npc4::
 # 24 "data/maps/ChallengerGate/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq ChallengerGate_EventScript_Npc4_1
+# 26 "data/maps/ChallengerGate/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
+	goto_if_ge ChallengerGate_EventScript_Npc4_2
+# 29 "data/maps/ChallengerGate/scripts.pory"
+	msgbox ChallengerGate_EventScript_Npc4_Text_2, MSGBOX_NPC
+	return
+
+ChallengerGate_EventScript_Npc4_1:
+# 25 "data/maps/ChallengerGate/scripts.pory"
 	msgbox ChallengerGate_EventScript_Npc4_Text_0, MSGBOX_NPC
+	return
+
+ChallengerGate_EventScript_Npc4_2:
+# 27 "data/maps/ChallengerGate/scripts.pory"
+	msgbox ChallengerGate_EventScript_Npc4_Text_1, MSGBOX_NPC
 	return
 
 
@@ -62,6 +78,16 @@ ChallengerGate_EventScript_Npc3_Text_0:
 	.string "in that cave. Bring Repels.$"
 
 ChallengerGate_EventScript_Npc4_Text_0:
-# 24 "data/maps/ChallengerGate/scripts.pory"
+# 25 "data/maps/ChallengerGate/scripts.pory"
+	.string "The cups are full again, so I've no\n"
+	.string "excuse not to walk the Trail.$"
+
+ChallengerGate_EventScript_Npc4_Text_1:
+# 27 "data/maps/ChallengerGate/scripts.pory"
+	.string "The café's only doing kopi-o, and you\n"
+	.string "only get half a cup.$"
+
+ChallengerGate_EventScript_Npc4_Text_2:
+# 29 "data/maps/ChallengerGate/scripts.pory"
 	.string "One day I'll walk the Trail. Today I'm\n"
 	.string "just here for the café.$"

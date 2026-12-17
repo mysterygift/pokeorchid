@@ -662,7 +662,7 @@ the game's own rules (one-way edges, ledges, handholds, water) and lists what ca
 1. **The Merlion Pokémon is only a shape under the net,** called "the lion of the sea". There's no such species in the game, so it can't be battled or caught, and `TODO.md`'s "Merlion" isn't said aloud. If it gets a species, the hall is where
    to use it.
 2. Matt's reason, and that Matt wants Tosa's harbour. Matt also says somebody "always takes over the books", which is a hint of Choi.
-3. The lieutenant is new: Brine, who does the accounts. Shelly and Archie are only mentioned.
+3. The lieutenant is new: Brine, who does the accounts. Shelly is only mentioned, and so is Archie, as Team Aqua's old leader.
 4. Haru talks as if the park had been built and waiting. Tycoon Pak's part in it isn't mentioned.
 5. Matt uses Team Aqua's old Matt picture in battle and the plain grunt sprite on the map.
 6. The boulder rooms are harder than Ferrum's but have no timer and no wild Pokémon.
@@ -714,7 +714,7 @@ The maps are drawn by `chamber.py`, `hidden.py`, `vents.py`, `lakes.py` and `tun
 1. **Do worn, carved stones count as man-made inside the shrines?** The plan has none inside, only natural rock, and keeps carvings for outdoors, the Tiksi Temple and Tanoby.
 2. **Is the Merlion Pokémon still part of Matt's last scene?** `TODO.md` has it captured there. If so, it's needed by phase 9.
 3. **Heatran in the vents?** It went in with phase 10.
-4. **Who is Matt's lieutenant?** Shelly and Archie have both been beaten in Tosa, and Shelly has her own ending at the casino.
+4. **Who is Matt's lieutenant?** Shelly has been beaten in Tosa, and has her own ending at the casino.
 5. **The names:** Rimba Wood, Lakes Rasa, Ingat and Tekad, the Snowbound Lodge and the Tiksi Temple are drafts, apart from the last, which is in `TODO.md`.
 6. **Four more Diamond and Pearl songs** are in the owner's `dppt conv` folder. If they're meant for Tiksi, which places are they for?
 7. **When does the player go home?** `TODO.md` has them return to Tosa after Matt, a few months pass, and Haru calls about the Battle Park. Choi's part two is in Tiksi, so is it before that or after?

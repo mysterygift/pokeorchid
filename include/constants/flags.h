@@ -683,7 +683,7 @@
 #define FLAG_ITEM_CHANGU_AIRPORT_TM_AERIAL_ACE  0x26D // Changu Airport item ball: TM Aerial Ace (was FLAG_UNUSED_0x26D)
 #define FLAG_ITEM_CHANGU_AIRPORT_AWAKENING  0x26E // Changu Airport item ball: Awakening (was FLAG_UNUSED_0x26E)
 #define FLAG_CHANGU_AIRPORT_ATC_CLEARED  0x26F // Changu Airport: the control tower guard has checked the player's permit and stands aside for good (was FLAG_UNUSED_0x26F)
-#define FLAG_CHANGU_TOWER_ARCHIE_DEFEATED  0x270 // Changu Airport: Archie beaten in the control room. Hides Team Torrent in the tower and the worker at the cargo door (was FLAG_UNUSED_0x270)
+#define FLAG_CHANGU_TOWER_MATT_DEFEATED  0x270 // Changu Airport: Matt beaten in the control room. Hides Team Torrent in the tower and the worker at the cargo door (was FLAG_UNUSED_0x270)
 #define FLAG_CHANGU_CARGO_DOOR_OPEN  0x271 // Changu Airport: cargo grunt beaten, the secret door to the hidden base stays open and he is gone (was FLAG_UNUSED_0x271)
 #define FLAG_CHANGU_BASE_ENTRANCE_DONE  0x272 // Changu Airport hidden base: entrance scene done, the male grunt is gone and the female grunt stands aside (was FLAG_UNUSED_0x272)
 #define FLAG_NO_WHITEOUT  0x273 // Orchid: B_FLAG_NO_WHITEOUT, losing to a Trainer carries on the script (Maria's borrowed cats); whiting out clears it (was FLAG_UNUSED_0x273)
@@ -742,10 +742,10 @@
 #define FLAG_ITEM_DESALINATION_VALVE_HALL_WATER_STONE  0x2A8 // Desalination Plant, valve hall item ball: top left (was FLAG_UNUSED_0x2A8)
 #define FLAG_ITEM_DESALINATION_VALVE_HALL_RARE_CANDY  0x2A9 // Desalination Plant, valve hall item ball: bottom left (was FLAG_UNUSED_0x2A9)
 #define FLAG_INKA_CITY_RECEIVED_MYSTIC_WATER  0x2AA // Orchid: the Desalination Plant's scientist, staying at Inka City's Pokémon Centre, has said thank you (was FLAG_UNUSED_0x2AA)
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
+#define FLAG_ITEM_POWER_PLANT_CELLAR_THUNDER_STONE  0x2AB // Orchid: Power Plant item ball, the Switching Station's cellar (was FLAG_UNUSED_0x2AB)
+#define FLAG_ITEM_POWER_PLANT_HALL_MAGNET  0x2AC // Orchid: Power Plant item ball, the Generating Hall, 2F (was FLAG_UNUSED_0x2AC)
+#define FLAG_ITEM_POWER_PLANT_STASH_ELECTIRIZER  0x2AD // Orchid: Power Plant item ball, the basement, Torrent's stash (was FLAG_UNUSED_0x2AD)
+#define FLAG_ITEM_POWER_PLANT_STORES_MAX_REVIVE  0x2AE // Orchid: Power Plant item ball, the basement's stores (was FLAG_UNUSED_0x2AE)
 #define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
 #define FLAG_TYCOON_CHOI_FINISHED                                   0x2B0 // Orchid: Tycoon Choi has been beaten for good, in the sea cave by Furong Village. Pak's last battle waits for this (docs/orchid/tycoon_choi_part_two.md) (was FLAG_UNUSED_0x2B0)
 #define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag

@@ -242,15 +242,22 @@
       "x": 53,
       "y": 30,
       "elevation": 0,
-      "dest_map": "MAP_POWER_PLANT",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_POWER_PLANT_SWITCHING_STATION",
+      "dest_warp_id": "0"
     },
     {
       "x": 61,
       "y": 30,
       "elevation": 0,
-      "dest_map": "MAP_POWER_PLANT",
+      "dest_map": "MAP_POWER_PLANT_SWITCHING_STATION",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 69,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_POWER_PLANT_HALL_1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [

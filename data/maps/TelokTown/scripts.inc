@@ -103,350 +103,407 @@ TelokTown_Text_TownSign:
 
 TelokTown_EventScript_HideSeekBoy::
 # 55 "data/maps/TelokTown/scripts.pory"
-	msgbox TelokTown_EventScript_HideSeekBoy_Text_0, MSGBOX_NPC
-# 56 "data/maps/TelokTown/scripts.pory"
-	release
-	end
-
-
-TelokTown_EventScript_HideSeekLady::
-# 61 "data/maps/TelokTown/scripts.pory"
-	msgbox TelokTown_EventScript_HideSeekLady_Text_0, MSGBOX_NPC
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq TelokTown_EventScript_HideSeekBoy_2
+# 57 "data/maps/TelokTown/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
+	goto_if_ge TelokTown_EventScript_HideSeekBoy_3
+# 60 "data/maps/TelokTown/scripts.pory"
+	msgbox TelokTown_EventScript_HideSeekBoy_Text_2, MSGBOX_NPC
+TelokTown_EventScript_HideSeekBoy_1:
 # 62 "data/maps/TelokTown/scripts.pory"
 	release
 	end
 
+TelokTown_EventScript_HideSeekBoy_2:
+# 56 "data/maps/TelokTown/scripts.pory"
+	msgbox TelokTown_EventScript_HideSeekBoy_Text_0, MSGBOX_NPC
+	goto TelokTown_EventScript_HideSeekBoy_1
+
+TelokTown_EventScript_HideSeekBoy_3:
+# 58 "data/maps/TelokTown/scripts.pory"
+	msgbox TelokTown_EventScript_HideSeekBoy_Text_1, MSGBOX_NPC
+	goto TelokTown_EventScript_HideSeekBoy_1
+
+
+TelokTown_EventScript_HideSeekLady::
+# 67 "data/maps/TelokTown/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_NONE
+	goto_if_eq TelokTown_EventScript_HideSeekLady_2
+# 67 "data/maps/TelokTown/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_eq TelokTown_EventScript_HideSeekLady_2
+# 69 "data/maps/TelokTown/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
+	goto_if_ge TelokTown_EventScript_HideSeekLady_3
+# 72 "data/maps/TelokTown/scripts.pory"
+	msgbox TelokTown_EventScript_HideSeekLady_Text_2, MSGBOX_NPC
+TelokTown_EventScript_HideSeekLady_1:
+# 74 "data/maps/TelokTown/scripts.pory"
+	release
+	end
+
+TelokTown_EventScript_HideSeekLady_2:
+# 68 "data/maps/TelokTown/scripts.pory"
+	msgbox TelokTown_EventScript_HideSeekLady_Text_0, MSGBOX_NPC
+	goto TelokTown_EventScript_HideSeekLady_1
+
+TelokTown_EventScript_HideSeekLady_3:
+# 70 "data/maps/TelokTown/scripts.pory"
+	msgbox TelokTown_EventScript_HideSeekLady_Text_1, MSGBOX_NPC
+	goto TelokTown_EventScript_HideSeekLady_1
+
 
 TelokTown_EventScript_ProfessorGuy::
-# 67 "data/maps/TelokTown/scripts.pory"
+# 79 "data/maps/TelokTown/scripts.pory"
 	lock
-# 68 "data/maps/TelokTown/scripts.pory"
+# 80 "data/maps/TelokTown/scripts.pory"
 	faceplayer
-# 69 "data/maps/TelokTown/scripts.pory"
+# 81 "data/maps/TelokTown/scripts.pory"
 	call ChoiStory_EventScript_TelokHint
-# 70 "data/maps/TelokTown/scripts.pory"
+# 82 "data/maps/TelokTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq TelokTown_EventScript_ProfessorGuy_2
-# 74 "data/maps/TelokTown/scripts.pory"
+# 86 "data/maps/TelokTown/scripts.pory"
 	msgbox TelokTown_EventScript_ProfessorGuy_Text_0, MSGBOX_NPC
-# 75 "data/maps/TelokTown/scripts.pory"
+# 87 "data/maps/TelokTown/scripts.pory"
 	release
 	end
 
 TelokTown_EventScript_ProfessorGuy_2:
-# 71 "data/maps/TelokTown/scripts.pory"
+# 83 "data/maps/TelokTown/scripts.pory"
 	release
 	end
 
 
 TelokTown_EventScript_AideTrigger_NoStep::
-# 88 "data/maps/TelokTown/scripts.pory"
+# 100 "data/maps/TelokTown/scripts.pory"
 	lockall
-# 89 "data/maps/TelokTown/scripts.pory"
+# 101 "data/maps/TelokTown/scripts.pory"
 	call TelokTown_EventScript_AideNotices
-# 90 "data/maps/TelokTown/scripts.pory"
+# 102 "data/maps/TelokTown/scripts.pory"
 	goto TelokTown_EventScript_AideLeadsToLab
 	return
 
 
 TelokTown_EventScript_AideTrigger_StepUp::
-# 94 "data/maps/TelokTown/scripts.pory"
+# 106 "data/maps/TelokTown/scripts.pory"
 	lockall
-# 95 "data/maps/TelokTown/scripts.pory"
+# 107 "data/maps/TelokTown/scripts.pory"
 	call TelokTown_EventScript_AideNotices
-# 96 "data/maps/TelokTown/scripts.pory"
+# 108 "data/maps/TelokTown/scripts.pory"
 	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideTrigger_StepUp_Movement_0
-# 97 "data/maps/TelokTown/scripts.pory"
+# 109 "data/maps/TelokTown/scripts.pory"
 	waitmovement 0
-# 98 "data/maps/TelokTown/scripts.pory"
+# 110 "data/maps/TelokTown/scripts.pory"
 	goto TelokTown_EventScript_AideLeadsToLab
 	return
 
 
 TelokTown_EventScript_Aide::
-# 102 "data/maps/TelokTown/scripts.pory"
+# 114 "data/maps/TelokTown/scripts.pory"
 	lockall
-# 103 "data/maps/TelokTown/scripts.pory"
+# 115 "data/maps/TelokTown/scripts.pory"
 	faceplayer
-# 104 "data/maps/TelokTown/scripts.pory"
+# 116 "data/maps/TelokTown/scripts.pory"
 	playse SE_PIN
-# 105 "data/maps/TelokTown/scripts.pory"
+# 117 "data/maps/TelokTown/scripts.pory"
 	applymovement LOCALID_TELOK_AIDE, TelokTown_EventScript_Aide_Movement_0
-# 106 "data/maps/TelokTown/scripts.pory"
+# 118 "data/maps/TelokTown/scripts.pory"
 	waitmovement 0
-# 107 "data/maps/TelokTown/scripts.pory"
+# 119 "data/maps/TelokTown/scripts.pory"
 	delay 24
-# 108 "data/maps/TelokTown/scripts.pory"
+# 120 "data/maps/TelokTown/scripts.pory"
 	goto TelokTown_EventScript_AideLeadsToLab
 	return
 
 
 TelokTown_EventScript_AideNotices::
-# 112 "data/maps/TelokTown/scripts.pory"
+# 124 "data/maps/TelokTown/scripts.pory"
 	playse SE_PIN
-# 113 "data/maps/TelokTown/scripts.pory"
+# 125 "data/maps/TelokTown/scripts.pory"
 	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideNotices_Movement_0
-# 114 "data/maps/TelokTown/scripts.pory"
+# 126 "data/maps/TelokTown/scripts.pory"
 	applymovement LOCALID_TELOK_AIDE, TelokTown_EventScript_AideNotices_Movement_1
-# 115 "data/maps/TelokTown/scripts.pory"
+# 127 "data/maps/TelokTown/scripts.pory"
 	waitmovement 0
-# 116 "data/maps/TelokTown/scripts.pory"
+# 128 "data/maps/TelokTown/scripts.pory"
 	delay 24
 	return
 
 
 TelokTown_EventScript_AideLeadsToLab::
-# 121 "data/maps/TelokTown/scripts.pory"
+# 133 "data/maps/TelokTown/scripts.pory"
 	msgbox TelokTown_EventScript_AideLeadsToLab_Text_0, MSGBOX_DEFAULT
-# 122 "data/maps/TelokTown/scripts.pory"
+# 134 "data/maps/TelokTown/scripts.pory"
 	closemessage
-# 125 "data/maps/TelokTown/scripts.pory"
+# 137 "data/maps/TelokTown/scripts.pory"
 	getplayerxy VAR_TEMP_1, VAR_TEMP_2
-# 126 "data/maps/TelokTown/scripts.pory"
+# 138 "data/maps/TelokTown/scripts.pory"
 	compare VAR_TEMP_2, 8
 	goto_if_eq TelokTown_EventScript_AideLeadsToLab_2
-# 128 "data/maps/TelokTown/scripts.pory"
+# 140 "data/maps/TelokTown/scripts.pory"
 	compare VAR_TEMP_1, 18
 	goto_if_eq TelokTown_EventScript_AideLeadsToLab_3
-# 131 "data/maps/TelokTown/scripts.pory"
+# 143 "data/maps/TelokTown/scripts.pory"
 	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideLeadsToLab_Movement_2
 TelokTown_EventScript_AideLeadsToLab_1:
-# 133 "data/maps/TelokTown/scripts.pory"
-	waitmovement 0
-# 134 "data/maps/TelokTown/scripts.pory"
-	applymovement LOCALID_TELOK_AIDE, TelokTown_EventScript_AideLeadsToLab_Movement_1
-# 135 "data/maps/TelokTown/scripts.pory"
-	waitmovement 0
-# 138 "data/maps/TelokTown/scripts.pory"
-	applymovement LOCALID_TELOK_AIDE, TelokTown_EventScript_AideLeadsToLab_Movement_3
-# 139 "data/maps/TelokTown/scripts.pory"
-	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideLeadsToLab_Movement_4
-# 140 "data/maps/TelokTown/scripts.pory"
-	waitmovement LOCALID_TELOK_AIDE
-# 141 "data/maps/TelokTown/scripts.pory"
-	waitmovement LOCALID_PLAYER
-# 144 "data/maps/TelokTown/scripts.pory"
-	opendoor 31, 6
 # 145 "data/maps/TelokTown/scripts.pory"
-	waitdooranim
+	waitmovement 0
 # 146 "data/maps/TelokTown/scripts.pory"
-	applymovement LOCALID_TELOK_AIDE, TelokTown_EventScript_AideLeadsToLab_Movement_5
+	applymovement LOCALID_TELOK_AIDE, TelokTown_EventScript_AideLeadsToLab_Movement_1
 # 147 "data/maps/TelokTown/scripts.pory"
 	waitmovement 0
-# 148 "data/maps/TelokTown/scripts.pory"
-	removeobject LOCALID_TELOK_AIDE
-# 149 "data/maps/TelokTown/scripts.pory"
-	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideLeadsToLab_Movement_6
 # 150 "data/maps/TelokTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_TELOK_AIDE, TelokTown_EventScript_AideLeadsToLab_Movement_3
 # 151 "data/maps/TelokTown/scripts.pory"
-	closedoor 31, 6
+	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideLeadsToLab_Movement_4
 # 152 "data/maps/TelokTown/scripts.pory"
-	waitdooranim
+	waitmovement LOCALID_TELOK_AIDE
 # 153 "data/maps/TelokTown/scripts.pory"
+	waitmovement LOCALID_PLAYER
+# 156 "data/maps/TelokTown/scripts.pory"
+	opendoor 31, 6
+# 157 "data/maps/TelokTown/scripts.pory"
+	waitdooranim
+# 158 "data/maps/TelokTown/scripts.pory"
+	applymovement LOCALID_TELOK_AIDE, TelokTown_EventScript_AideLeadsToLab_Movement_5
+# 159 "data/maps/TelokTown/scripts.pory"
+	waitmovement 0
+# 160 "data/maps/TelokTown/scripts.pory"
+	removeobject LOCALID_TELOK_AIDE
+# 161 "data/maps/TelokTown/scripts.pory"
+	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideLeadsToLab_Movement_6
+# 162 "data/maps/TelokTown/scripts.pory"
+	waitmovement 0
+# 163 "data/maps/TelokTown/scripts.pory"
+	closedoor 31, 6
+# 164 "data/maps/TelokTown/scripts.pory"
+	waitdooranim
+# 165 "data/maps/TelokTown/scripts.pory"
 	setvar VAR_TELOK_TOWN_STATE, 1
-# 154 "data/maps/TelokTown/scripts.pory"
+# 166 "data/maps/TelokTown/scripts.pory"
 	warp MAP_TELOK_TOWN_PALM_LABS, 6, 12
 	return
 
 TelokTown_EventScript_AideLeadsToLab_2:
-# 127 "data/maps/TelokTown/scripts.pory"
+# 139 "data/maps/TelokTown/scripts.pory"
 	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideLeadsToLab_Movement_0
 	goto TelokTown_EventScript_AideLeadsToLab_1
 
 TelokTown_EventScript_AideLeadsToLab_3:
-# 129 "data/maps/TelokTown/scripts.pory"
+# 141 "data/maps/TelokTown/scripts.pory"
 	applymovement LOCALID_PLAYER, TelokTown_EventScript_AideLeadsToLab_Movement_1
 	goto TelokTown_EventScript_AideLeadsToLab_1
 
 
 TelokTown_EventScript_SternCall::
-# 158 "data/maps/TelokTown/scripts.pory"
+# 170 "data/maps/TelokTown/scripts.pory"
 	lockall
-# 159 "data/maps/TelokTown/scripts.pory"
+# 171 "data/maps/TelokTown/scripts.pory"
 	delay 40
-# 160 "data/maps/TelokTown/scripts.pory"
+# 172 "data/maps/TelokTown/scripts.pory"
 	playse SE_POKENAV_CALL
-# 161 "data/maps/TelokTown/scripts.pory"
+# 173 "data/maps/TelokTown/scripts.pory"
 	waitse
-# 162 "data/maps/TelokTown/scripts.pory"
+# 174 "data/maps/TelokTown/scripts.pory"
 	pokenavcall TelokTown_Text_SternCall
-# 163 "data/maps/TelokTown/scripts.pory"
+# 175 "data/maps/TelokTown/scripts.pory"
 	waitmessage
-# 164 "data/maps/TelokTown/scripts.pory"
+# 176 "data/maps/TelokTown/scripts.pory"
 	closemessage
-# 165 "data/maps/TelokTown/scripts.pory"
+# 177 "data/maps/TelokTown/scripts.pory"
 	setvar VAR_TIKSI_STORY, 2
-# 166 "data/maps/TelokTown/scripts.pory"
+# 178 "data/maps/TelokTown/scripts.pory"
 	releaseall
 	return
 
 
-# 96 "data/maps/TelokTown/scripts.pory"
+# 108 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideTrigger_StepUp_Movement_0:
-# 96 "data/maps/TelokTown/scripts.pory"
+# 108 "data/maps/TelokTown/scripts.pory"
 	walk_up
 	step_end
 
-# 105 "data/maps/TelokTown/scripts.pory"
+# 117 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_Aide_Movement_0:
-# 105 "data/maps/TelokTown/scripts.pory"
+# 117 "data/maps/TelokTown/scripts.pory"
 	emote_exclamation_mark
 	step_end
 
-# 113 "data/maps/TelokTown/scripts.pory"
+# 125 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideNotices_Movement_0:
-# 113 "data/maps/TelokTown/scripts.pory"
+# 125 "data/maps/TelokTown/scripts.pory"
 	face_up
 	step_end
 
-# 114 "data/maps/TelokTown/scripts.pory"
+# 126 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideNotices_Movement_1:
-# 114 "data/maps/TelokTown/scripts.pory"
+# 126 "data/maps/TelokTown/scripts.pory"
 	emote_exclamation_mark
-# 114 "data/maps/TelokTown/scripts.pory"
+# 126 "data/maps/TelokTown/scripts.pory"
 	face_down
 	step_end
 
-# 127 "data/maps/TelokTown/scripts.pory"
+# 139 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideLeadsToLab_Movement_0:
-# 127 "data/maps/TelokTown/scripts.pory"
+# 139 "data/maps/TelokTown/scripts.pory"
 	walk_left
-# 127 "data/maps/TelokTown/scripts.pory"
+# 139 "data/maps/TelokTown/scripts.pory"
 	walk_down
-# 127 "data/maps/TelokTown/scripts.pory"
+# 139 "data/maps/TelokTown/scripts.pory"
 	walk_down
-# 127 "data/maps/TelokTown/scripts.pory"
+# 139 "data/maps/TelokTown/scripts.pory"
 	face_right
 	step_end
 
-# 129 "data/maps/TelokTown/scripts.pory"
+# 141 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideLeadsToLab_Movement_1:
-# 129 "data/maps/TelokTown/scripts.pory"
+# 141 "data/maps/TelokTown/scripts.pory"
 	walk_down
-# 129 "data/maps/TelokTown/scripts.pory"
+# 141 "data/maps/TelokTown/scripts.pory"
 	face_right
 	step_end
 
-# 131 "data/maps/TelokTown/scripts.pory"
+# 143 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideLeadsToLab_Movement_2:
-# 131 "data/maps/TelokTown/scripts.pory"
+# 143 "data/maps/TelokTown/scripts.pory"
 	walk_left
-# 131 "data/maps/TelokTown/scripts.pory"
+# 143 "data/maps/TelokTown/scripts.pory"
 	face_right
 	step_end
 
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideLeadsToLab_Movement_3:
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_up
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_up
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_up
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 138 "data/maps/TelokTown/scripts.pory"
+# 150 "data/maps/TelokTown/scripts.pory"
 	walk_right
 	step_end
 
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideLeadsToLab_Movement_4:
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_up
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_up
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_up
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 139 "data/maps/TelokTown/scripts.pory"
+# 151 "data/maps/TelokTown/scripts.pory"
 	walk_right
 	step_end
 
-# 146 "data/maps/TelokTown/scripts.pory"
+# 158 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideLeadsToLab_Movement_5:
-# 146 "data/maps/TelokTown/scripts.pory"
+# 158 "data/maps/TelokTown/scripts.pory"
 	walk_up
-# 146 "data/maps/TelokTown/scripts.pory"
+# 158 "data/maps/TelokTown/scripts.pory"
 	set_invisible
 	step_end
 
-# 149 "data/maps/TelokTown/scripts.pory"
+# 161 "data/maps/TelokTown/scripts.pory"
 TelokTown_EventScript_AideLeadsToLab_Movement_6:
-# 149 "data/maps/TelokTown/scripts.pory"
+# 161 "data/maps/TelokTown/scripts.pory"
 	walk_right
-# 149 "data/maps/TelokTown/scripts.pory"
+# 161 "data/maps/TelokTown/scripts.pory"
 	walk_up
-# 149 "data/maps/TelokTown/scripts.pory"
+# 161 "data/maps/TelokTown/scripts.pory"
 	set_invisible
 	step_end
 
 TelokTown_EventScript_HideSeekBoy_Text_0:
-# 55 "data/maps/TelokTown/scripts.pory"
+# 56 "data/maps/TelokTown/scripts.pory"
+	.string "We're having a water fight, and A-ma\n"
+	.string "started it!$"
+
+TelokTown_EventScript_HideSeekBoy_Text_1:
+# 58 "data/maps/TelokTown/scripts.pory"
+	.string "A-ma says hide and seek is fine, but\n"
+	.string "water fights are not.$"
+
+TelokTown_EventScript_HideSeekBoy_Text_2:
+# 60 "data/maps/TelokTown/scripts.pory"
 	.string "I'm playing hide and seek with a-ma!\n"
 	.string "She's really good at hiding...$"
 
 TelokTown_EventScript_HideSeekLady_Text_0:
-# 61 "data/maps/TelokTown/scripts.pory"
+# 68 "data/maps/TelokTown/scripts.pory"
 	.string "I'm sure I left my glasses around here\n"
 	.string "somewhere... I can't see a thing without\l"
 	.string "them!$"
 
+TelokTown_EventScript_HideSeekLady_Text_1:
+# 70 "data/maps/TelokTown/scripts.pory"
+	.string "I found my glasses! They were in the\n"
+	.string "bucket. I'd drunk half of it.$"
+
+TelokTown_EventScript_HideSeekLady_Text_2:
+# 72 "data/maps/TelokTown/scripts.pory"
+	.string "I put a bucket out for the rain, and now\n"
+	.string "I can't find that, either.$"
+
 TelokTown_EventScript_ProfessorGuy_Text_0:
-# 74 "data/maps/TelokTown/scripts.pory"
+# 86 "data/maps/TelokTown/scripts.pory"
 	.string "Other than researchers visiting the\n"
 	.string "professor's lab, Telok Town is a\l"
 	.string "peaceful place.$"
 
 TelokTown_EventScript_AideLeadsToLab_Text_0:
-# 121 "data/maps/TelokTown/scripts.pory"
+# 133 "data/maps/TelokTown/scripts.pory"
 	.string "Ah, you must be {PLAYER}. Professor\n"
 	.string "Palm told me you were coming. If you\l"
 	.string "just follow me...$"
 
 TelokTown_Text_SternCall::
-# 169 "data/maps/TelokTown/scripts.pory"
+# 181 "data/maps/TelokTown/scripts.pory"
 	.string "STERN: {PLAYER}? Captain\n"
 	.string "Stern here, of the Elite Four. I\l"
 	.string "hope the new Champion is\l"

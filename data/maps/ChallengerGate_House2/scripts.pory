@@ -1,5 +1,11 @@
 mapscripts ChallengerGate_House2_MapScripts {}
 
 script ChallengerGate_House2_EventScript_Npc1 {
-    msgbox(format("I sell sandwiches to Trainers heading up the mountain. Nobody ever comes back for a second one."), MSGBOX_NPC)
+    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_NONE || var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("I sell sandwiches to Trainers heading up the mountain. Nobody ever comes back for a second one."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_DIGGING) {
+        msgbox(format("Nobody comes back for a second sandwich. They come back for the water."), MSGBOX_NPC)
+    } else {
+        msgbox(format("I used to give a cup of water with every sandwich. Now I give sympathy."), MSGBOX_NPC)
+    }
 }

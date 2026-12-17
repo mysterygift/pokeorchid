@@ -57,6 +57,8 @@ script InkaCity_EventScript_Npc2 {
     callnative(InkaCity_CheckDark)
     if (var(VAR_RESULT) == TRUE) {
         msgbox(format("Forty pallets of fish, and a Weavile telling me where to put them."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The water ships have all gone. Funny how quickly they left, too."), MSGBOX_NPC)
     } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
         msgbox(format("The water comes by ship now. Funny how quickly the ships were ready."), MSGBOX_NPC)
     } else {
@@ -68,6 +70,8 @@ script InkaCity_EventScript_Npc3 {
     callnative(InkaCity_CheckDark)
     if (var(VAR_RESULT) == TRUE) {
         msgbox(format("I've never seen Frea run before. She didn't drop the clipboard, though."), MSGBOX_NPC)
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
+        msgbox(format("The taps run all day now. I can finally use my pans for cooking."), MSGBOX_NPC)
     } elif (flag(FLAG_INKA_CITY_LIGHTS_BACK)) {
         msgbox(format("The taps are on for two hours a day. I've filled every pan I own."), MSGBOX_NPC)
     } else {
