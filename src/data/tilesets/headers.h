@@ -517,6 +517,32 @@ const struct Tileset gTileset_BattlePark =
     .callback = InitTilesetAnim_BattlePark,
 };
 
+// Battle Resort: the white and grey houses, the villa and its pool, and pieces borrowed from other towns. Its decking has Tosa Port's numbers;
+// see dev_scripts/battle_resort/install_resort.py. None of it is animated
+const struct Tileset gTileset_BattleResort =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleResort,
+    .palettes = gTilesetPalettes_BattleResort,
+    .metatiles = gMetatiles_BattleResort,
+    .metatileAttributes = gMetatileAttributes_BattleResort,
+    .callback = NULL,
+};
+
+// The boardwalk to Battle Resort: snack stalls, parasols, yachts. Its decking has Tosa Port's numbers;
+// see dev_scripts/battle_resort/install_resort.py. None of it is animated
+const struct Tileset gTileset_ResortBoardwalk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ResortBoardwalk,
+    .palettes = gTilesetPalettes_ResortBoardwalk,
+    .metatiles = gMetatiles_ResortBoardwalk,
+    .metatileAttributes = gMetatileAttributes_ResortBoardwalk,
+    .callback = NULL,
+};
+
 // Juran City: gTileset_TosaPort's pieces that the town uses, at the same ids and tile slots, with the towers, the flats and the casino
 // in place of the rest; see dev_scripts/juran_city/install.py. None of it is animated
 const struct Tileset gTileset_JuranCity =

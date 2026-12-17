@@ -1,0 +1,34 @@
+// The Cove Inn: a free rest for the team, and gossip. Blacking out still goes to the last Pokémon Centre: there's no nurse here
+mapscripts BattleResort_Inn_MapScripts {}
+
+script BattleResort_Inn_EventScript_Keeper {
+    lock
+    faceplayer
+    msgbox(format("Welcome to the Cove Inn. We've plenty of rooms.\pWould you and your Pokémon like a rest? It's on the house."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("They'll still be empty later. Come back any time."))
+        release
+        end
+    }
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    playfanfare(MUS_HEAL)
+    waitfanfare
+    special(HealPlayerParty)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("There! You all look much better. Do tell your friends about us. Please."))
+    release
+}
+
+script BattleResort_Inn_EventScript_Businessman {
+    msgbox(format("My letters keep going to the villa by mistake. And I keep getting theirs.\pAll bills, and every one of them enormous."), MSGBOX_NPC)
+}
+
+script BattleResort_Inn_EventScript_Woman {
+    msgbox(format("The inn's lovely, but there's nothing to do in the evenings. No shows, no shops. Somebody ought to do something."), MSGBOX_NPC)
+}
+
+script BattleResort_Inn_EventScript_OldMan {
+    msgbox(format("I asked who owns the villa. They gave me a free pudding and told me to enjoy my stay."), MSGBOX_NPC)
+}
+

@@ -1,0 +1,80 @@
+// Battle Resort's café: one battle a day with a guest, who depends on the day of the week
+mapscripts BattleResort_Cafe_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        specialvar(VAR_TEMP_1, Script_GetDayOfWeek)
+        switch (var(VAR_TEMP_1)) {
+            case WEEKDAY_MON:
+            case WEEKDAY_FRI:
+                setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_EXPERT_F)
+                setvar(VAR_TEMP_2, TRAINER_MADAM_ONG)
+            case WEEKDAY_TUE:
+                setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RICH_BOY)
+                setvar(VAR_TEMP_2, TRAINER_LESTER)
+            case WEEKDAY_WED:
+            case WEEKDAY_SAT:
+                setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_WOMAN_5)
+                setvar(VAR_TEMP_2, TRAINER_RUKMINI)
+            case WEEKDAY_THU:
+                setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_MAN_4)
+                setvar(VAR_TEMP_2, TRAINER_AMIR)
+            default:
+                setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RICH_BOY)
+                setvar(VAR_TEMP_2, TRAINER_LESTER)
+        }
+    }
+}
+
+script BattleResort_Cafe_EventScript_Barista {
+    if (flag(FLAG_DAILY_BATTLE_RESORT_CAFE)) {
+        msgbox(format("That was a good one! Somebody new will be in tomorrow."), MSGBOX_NPC)
+    } else {
+        msgbox(format("Welcome to Café Kopi Kosong! One guest battles here each day.\pToday's is at the corner table."), MSGBOX_NPC)
+    }
+}
+
+script BattleResort_Cafe_EventScript_Guest {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_BATTLE_RESORT_CAFE)) {
+        msgbox(format("Once a day is plenty. Try whoever's here tomorrow."))
+        release
+        end
+    }
+    switch (var(VAR_TEMP_2)) {
+        case TRAINER_MADAM_ONG: msgbox(format("I have a pot of tea and nobody to battle. Sit down, or stand up. Your choice."), MSGBOX_YESNO)
+        case TRAINER_LESTER: msgbox(format("They've run out of the good cake. I need cheering up. You'll battle me, won't you?"), MSGBOX_YESNO)
+        case TRAINER_RUKMINI: msgbox(format("I finished my last attraction at the Battle Park this morning. I'm not ready to stop. Are you?"), MSGBOX_YESNO)
+        case TRAINER_AMIR: msgbox(format("One coffee, one battle, one nap. I've had the coffee."), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Another time, then."))
+        release
+        end
+    }
+    switch (var(VAR_TEMP_2)) {
+        case TRAINER_MADAM_ONG:
+            cleartrainerflag(TRAINER_MADAM_ONG)
+            trainerbattle_no_intro(TRAINER_MADAM_ONG, format("And my tea's still warm. Well battled."))
+        case TRAINER_LESTER:
+            cleartrainerflag(TRAINER_LESTER)
+            trainerbattle_no_intro(TRAINER_LESTER, format("That didn't cheer me up at all!"))
+        case TRAINER_RUKMINI:
+            cleartrainerflag(TRAINER_RUKMINI)
+            trainerbattle_no_intro(TRAINER_RUKMINI, format("Now I'm ready to stop."))
+        case TRAINER_AMIR:
+            cleartrainerflag(TRAINER_AMIR)
+            trainerbattle_no_intro(TRAINER_AMIR, format("Straight on to the nap, then."))
+    }
+    setflag(FLAG_DAILY_BATTLE_RESORT_CAFE)
+    msgbox(format("Once a day is plenty. Try whoever's here tomorrow."))
+    release
+}
+
+script BattleResort_Cafe_EventScript_Regular {
+    msgbox(format("I've a house up the hill, but I'm always down here. The house has nobody in it."), MSGBOX_NPC)
+}
+
+script BattleResort_Cafe_EventScript_Newlywed {
+    msgbox(format("We booked two weeks of peace and quiet. It's day three, and I've read every menu."), MSGBOX_NPC)
+}
+

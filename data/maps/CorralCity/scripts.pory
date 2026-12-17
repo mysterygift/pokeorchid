@@ -21,7 +21,7 @@ script CorralCity_EventScript_Npc2 {
 }
 
 script CorralCity_EventScript_Npc3 {
-    msgbox(format("Boats leave the marina for the small islands around Pokétopia. Once they're running again, anyway."), MSGBOX_NPC)
+    msgbox(format("Follow the beach east and you'll come to the boardwalk. It goes all the way out to Battle Resort, over the water."), MSGBOX_NPC)
 }
 
 script CorralCity_EventScript_Npc4 {
