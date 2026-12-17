@@ -49,6 +49,7 @@ enum MapPreviewScreenId
     MPS_LOST_CAVE,
     MPS_SOVAL_TRENCH,
     MPS_DESALINATION_REBUILT,
+    MPS_NINE_ISLAND,
     MPS_COUNT
 };
 

@@ -1,0 +1,25 @@
+mapscripts NineIsland_GuestHouse2_MapScripts {}
+
+script NineIsland_GuestHouse2_EventScript_Host {
+    lock
+    faceplayer
+    msgbox(format("Welcome, welcome! All our beds have a view of the sea, if you lean. Would you like a rest?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("No hurry! The beds aren't going anywhere. I've screwed them down."))
+        release
+        end
+    }
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playfanfare(MUS_HEAL)
+    special(HealPlayerParty)
+    waitfanfare
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("Good sleep? You snored like a Snorlax. Nobody minded. We took it in turns to listen."))
+    release
+    end
+}
+
+script NineIsland_GuestHouse2_EventScript_Guest {
+    msgbox(format("Resort Gorgeous has a pool, a spa and a man who folds your towels. I left after a day. Here they asked me my name."), MSGBOX_NPC)
+}

@@ -50,7 +50,8 @@ def trench():
     f = 'src/data/region_map/region_map_sections.json'; d = json.loads(K.rd(f))
     if not any(s['id'] == 'MAPSEC_SOVAL_TRENCH' for s in d['map_sections']): d['map_sections'].append(dict(id='MAPSEC_SOVAL_TRENCH', name='Soval Trench', height=0, width=0)); K.wr(f, json.dumps(d, indent=2, ensure_ascii=False) + '\n')
     if 'MAPSEC_SOVAL_TRENCH' not in K.rd('src/region_map.c'): K.ins('src/region_map.c', '    {MAPSEC_AQUA_HIDEOUT,               MAPSEC_LILYCOVE_CITY},\n', '    {MAPSEC_SOVAL_TRENCH,               MAPSEC_SIX_SEVEN_STRAIT},\n')
-    if 'MAPSEC_SOVAL_TRENCH' not in K.rd('src/regions.c'): K.ins('src/regions.c', '        MAPSEC_RESORT_GORGEOUS,\n', '        MAPSEC_SOVAL_TRENCH,\n')
+    if 'MAPSEC_SOVAL_TRENCH' not in K.rd('src/regions.c'): K.ins('src/regions.c', '        MAPSEC_OUTCAST_ISLAND,\n', '        MAPSEC_SOVAL_TRENCH,\n')
+    if '    case MAPSEC_SOVAL_TRENCH:\n' not in K.rd('src/region_map.c'): K.ins('src/region_map.c', '    case MAPSEC_SIX_SEVEN_STRAIT:\n        return REGION_MAP_SEVII67;\n', '    case MAPSEC_SOVAL_TRENCH:\n')
     f = 'include/map_preview_screen.h'
     if 'MPS_SOVAL_TRENCH' not in K.rd(f):
         K.ins(f, '    MPS_COUNT', '    MPS_SOVAL_TRENCH,\n'); f = 'src/map_preview_screen.c'; t = K.rd(f); n = lambda s: s.replace('LostCave', 'SovalTrench').replace('lost_cave', 'soval_trench').replace('LOST_CAVE', 'SOVAL_TRENCH')      # noqa: E731

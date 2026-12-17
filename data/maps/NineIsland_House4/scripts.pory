@@ -1,0 +1,21 @@
+mapscripts NineIsland_House4_MapScripts {}
+
+script NineIsland_House4_EventScript_Fisher {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_NINE_DRAGON_SCALE)) {
+        msgbox(format("That Seadra's still out there by the rocks. It waves. Well, I wave, and it looks."))
+        release
+        end
+    }
+    msgbox(format("Come in, sit down! You've crossed the whole archipelago, by the look of you.\pA big old Seadra got in my net last week. I let it go, and it left me this. What am I going to do with it? You have it."))
+    giveitem(ITEM_DRAGON_SCALE)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("No room? I'll keep it on the shelf for you."))
+        release
+        end
+    }
+    setflag(FLAG_SEVII_NINE_DRAGON_SCALE)
+    release
+    end
+}

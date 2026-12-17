@@ -94,6 +94,12 @@
 #define FLAG_ITEM_SEVII_UNDERWATER_COMET_SHARD (SEVII_FLAGS_SEA + 0x0A)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_D_SHELL_BELL (SEVII_FLAGS_SEA + 0x0B)
 #define SEVII_FLAGS_NINE            (SEVII_FLAGS_START + 0xF0) // S8 and S9: Nine Island and Navel Rock, 32
+#define FLAG_VISITED_NINE_ISLAND    (SEVII_FLAGS_NINE + 0x00) // set on entering the island (fly, region map)
+#define FLAG_SEVII_NINE_FERRY       (SEVII_FLAGS_NINE + 0x01) // the old sailor's said that he goes there
+#define FLAG_SEVII_NINE_DRAGON_SCALE (SEVII_FLAGS_NINE + 0x02) // the fisher's present
+#define FLAG_ITEM_SEVII_NINE_ISLAND_DRAGON_FANG (SEVII_FLAGS_NINE + 0x03)
+#define FLAG_ITEM_SEVII_NINE_ISLAND_MAX_REVIVE (SEVII_FLAGS_NINE + 0x04)
+#define FLAG_ITEM_SEVII_NINE_ISLAND_PP_UP (SEVII_FLAGS_NINE + 0x05)
 #define SEVII_FLAGS_LAB             (SEVII_FLAGS_START + 0x110) // S10: the laboratory, 32
 #define SEVII_FLAGS_SHRINES         (SEVII_FLAGS_START + 0x130) // S11: the shrines and the caves, 32
 #define SEVII_FLAGS_CUP             (SEVII_FLAGS_START + 0x150) // S12: the Navel Cup, 16

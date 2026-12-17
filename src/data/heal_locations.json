@@ -365,6 +365,14 @@
       "map": "MAP_BATTLE_RESORT",
       "x": 37,
       "y": 19
+    },
+    {
+      "id": "HEAL_LOCATION_NINE_ISLAND",
+      "map": "MAP_NINE_ISLAND",
+      "x": 18,
+      "y": 20,
+      "respawn_map": "MAP_NINE_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_NINE_ISLAND_NURSE"
     }
   ]
 }

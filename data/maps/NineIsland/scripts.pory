@@ -1,0 +1,82 @@
+mapscripts NineIsland_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_NINE_ISLAND)
+    }
+}
+
+script NineIsland_EventScript_TicketSeller {
+    msgbox(format("Navel Rock, by Grand Table! See the nests of Ho-Oh and Lugia. Guaranteed nests.\pThe Rock isn't open today. The tickets are still at the printer's. Do come back, though. It'll be worth the climb."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_ShrineKeeper {
+    msgbox(format("Welcome to Nine Island. I look after the Rock, as my mother did.\pTwo great birds nested up there once, one at the very top and one at the very bottom. That was in her grandmother's time.\pThey left one evening, together. Nobody here frightened them off. We still sweep the steps, just in case."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Stall {
+    lock
+    faceplayer
+    message(format("Hello! All this came over on the same boat as you."))
+    waitmessage
+    pokemart(NineIsland_Stall)
+    msgbox(format("Thanks! Mind the steps. They're steeper with shopping."))
+    release
+    end
+}
+
+mart NineIsland_Stall {
+    ITEM_DRAGON_FANG
+    ITEM_DRAGON_GEM
+    ITEM_HABAN_BERRY
+}
+
+script NineIsland_EventScript_Hiker {
+    msgbox(format("I've climbed Mt. Ember and walked every yard of Sevault Canyon. This is the last one on my list.\pAfter that I'll need a new list."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Girl {
+    msgbox(format("I'm Ho-Oh! I live at the top. He's Lugia, so he has to stay at the bottom of the stairs."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Boy {
+    msgbox(format("I'm always Lugia. It's fine. Lugia can hold his breath for an hour.\p… … …\pThat was practice."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Woman {
+    msgbox(format("I came for a weekend to see the Rock. That was four years ago.\pPeople kept asking whether I'd like to stay for supper, and I kept saying yes."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Camper {
+    msgbox(format("You're the first person I've seen with seven of those Badges! The sailor won't bring just anybody, you know. I had to promise to wash his boat."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_OldMan {
+    msgbox(format("One to Seven, and then Nine. The fellow who made the map counted a sandbank, and in the morning it had gone. That's all there is to it."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_OldWoman {
+    msgbox(format("Don't you listen to him. There was an Eight Island. My aunt had a lovely little place there.\pIt moved."), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_Pokefan {
+    msgbox(format("I'm over from Vermilion City with my sister. We'd never have done this crossing when we were girls. It was too rough.\pThen there was that accident in Hoenn, years ago, and now look at it. Like a pond!"), MSGBOX_NPC)
+}
+
+script NineIsland_EventScript_IslandSign {
+    msgbox(format("NINE ISLAND\nThe village under the Rock."), MSGBOX_SIGN)
+}
+
+script NineIsland_EventScript_RockSign {
+    msgbox(format("NAVEL ROCK\nMind your head. Mind the birds."), MSGBOX_SIGN)
+}
+
+script NineIsland_EventScript_GuestHouseSign {
+    msgbox(format("Guest houses: one to the right, one up the steps.\nSupper's at seven, or whenever you arrive."), MSGBOX_SIGN)
+}
+
+// The Gym's door, until Lance is back
+script NineIsland_EventScript_GymNotice {
+    lockall
+    msgbox(format("The doors are locked. There's a notice on them in a large, bold hand.\p“I am needed on the Rock. The League will wait, and so will I. Lance”"))
+    releaseall
+    end
+}
