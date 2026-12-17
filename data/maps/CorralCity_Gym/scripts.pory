@@ -18,7 +18,7 @@ script CorralCity_Gym_EventScript_Defeated {
     settrainerflag(TRAINER_ZHI_HAO)
     settrainerflag(TRAINER_NURIN)
     settrainerflag(TRAINER_HAZIQ)
-    msgbox(format("{PLAYER} received the Marina Gym Badge!\p(Placeholder Gym: the badge flag is set.)"))
+    msgbox(format("{PLAYER} received the Pearl Badge!"))
     msgbox(CorralCity_Gym_Text_MarinaPost)
     release
 }

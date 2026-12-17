@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_POWER_PLANT",
-      "offset": 6,
+      "offset": -22,
       "direction": "down"
     },
     {
@@ -179,6 +179,13 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_SENOKO_CITY_STATION",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 37,
+      "elevation": 0,
+      "dest_map": "MAP_SENOKO_CITY_POWER_PLANT_GATEWAY",
       "dest_warp_id": "0"
     }
   ],

@@ -540,6 +540,7 @@ struct SaveBlock3
     struct Allotment allotment;           // Orchid: the Pinestamp allotments. The ranch is after it now, so it can't grow
     struct Ranch ranch;                   // Orchid: the Pinestamp ranch. It's fixed as well: phases 9 to 12 have the fields marked for them and the spare bytes
     struct Kitakami kitakami;             // Orchid: Carmine's mochi. Phases K3 and K4 have their fields in it already
+    u8 mapPreviewsSeen[8];                // Orchid: a bit for each of enum MapPreviewScreenId
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senoko Power Plant plan</title>
+<meta name="claude:search" content="Plan and pixel-art mockups for a Pokémon fan game's wind power plant: the outdoor map, gatehouse, two buildings and a basement, the power puzzles, narrow beams with balancing sprites, story scenes, trainers and tile counts. Switch the map between before and after, and try the breaker puzzle. A game design document.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10152b);--ink:light-dark(#161b36,#eef1ff);--soft:light-dark(#eef0fb,#1a2142);--line:light-dark(#c9cfee,#36406e);--sea:light-dark(#3f55bd,#2b3c92);--hot:light-dark(#c8341f,#ff8a6b);--yel:#f8d030}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:23px;margin-top:1.2em}
+.band{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}.in{max-width:1216px;margin:auto}
+p,li{max-width:68ch}p{margin:0 0 1em}
+img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.sea{background:var(--sea);color:#fff}.soft{background:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px;align-items:end;padding-bottom:22px}
+.scroll{overflow-x:auto}nav{display:flex;gap:22px;padding:12px 0;white-space:nowrap}nav a{color:inherit;flex:none;font-weight:500}
+button{font:700 16px Barlow,sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--yel);color:#161b36;border-color:var(--yel)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.map{position:relative}.map img{width:100%}
+.map span{position:absolute;transform:translate(-50%,-50%);background:#161b36;color:#fff;font:500 13px/1.2 Barlow,sans-serif;padding:3px 7px;border-radius:3px;white-space:nowrap}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 22px}.g img,.two img{width:100%}
+figure{margin:0}figcaption{padding-top:8px;font-size:15.5px}figcaption b{display:block;font-size:17px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:28px 40px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.sum{font:700 34px "Barlow Condensed",sans-serif;margin:16px 0 4px}.brk{display:flex;flex-wrap:wrap;gap:10px}
+ol{padding-left:1.3em}li{margin-bottom:.5em}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.map span{font-size:13px;padding:1px 4px}.map .m{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+</style></head><body>
+<header class="band sea"><div class="in">
+<div class="top"><div><h1>Senoko Power Plant</h1><p>You beat Mo, step outside, and the plant blows. It's a much bigger place now: a wind power station on the sea, two buildings, and Shelly in the basement.</p></div>
+<div><p><strong>This is a plan with mockups. Nothing is in the game yet.</strong> The maps are drawn from the game's own tiles. Your changes are in, and <a href="#decide" style="color:#fff">listed at the end</a>.</p>
+<p><button id="before" aria-pressed="true">When you arrive</button> <button id="after" aria-pressed="false">Once it's saved</button></p></div></div>
+<div class="map"><img id="out" src="map_outside_before.png" width="1216" height="1024" alt="The outdoor map: gatehouse at the top, tank farm, headland, quay, switching station, switchyard and generating hall, with turbines in the sea"><div id="lab"></div></div>
+<nav class="scroll" aria-label="Sections"><a href="#story">Story</a><a href="#power">Power outside</a><a href="#beams">Beams</a><a href="#inside">Inside</a><a href="#base">Basement</a><a href="#people">Trainers</a><a href="#tiles">Tiles</a><a href="#decide">Decided</a></nav>
+</div></header>
+
+<section class="band" id="story"><div class="in"><h2>One bang, and the whole town is frightened</h2>
+<div class="g" id="sc"></div>
+<h3>What the town says</h3><p>Everyone gets a worried line until the plant is saved, indoors too. The Centre still heals, the Mart still sells, and trains still run.</p>
+<table class="stack"><thead><tr><th>Who</th><th>Says</th></tr></thead><tbody id="town"></tbody></table></div></section>
+
+<section class="band soft" id="power"><div class="in"><h2>Outside, you make the power yourself</h2>
+<div class="two"><div><p>Same rule as Mo's Gym: a thing works while it has power, and you can't switch on more than you've got. Here, each turbine you start adds to the supply and stays on.</p>
+<ol><li>Start the two medium turbines by the forecourt and basin. That's 2 MW, enough for the South and Headland gates.</li><li>Start the big one on the west headland: 2 more.</li><li>Go through to the quay, out along the mole, and over a beam to the turbine in the sea.</li><li>Cut the South gate behind you. Now the Switching Station opens.</li><li>It lets you out by the second big turbine and the Yard gate.</li><li>Cut that gate too, and the Hall door gets its 4 MW.</li></ol>
+<p><strong>You can't get stuck.</strong> A program tried all 1,510 positions on this map, and every one can still be finished.</p></div>
+<figure><img src="turbine.gif" width="480" height="320" alt="A turbine starting to turn"><figcaption>The turbines stand still until you start them. The small ones out at sea never stop, which is why the plant is overloading.</figcaption></figure></div></div></section>
+
+<section class="band sea" id="beams"><div class="in"><h2>Narrow beams you can fall off</h2>
+<div class="g"><figure><img src="teeter.gif" width="480" height="320" alt="Crossing a beam over the sea, falling in, and waking on the quay"><figcaption><b>Over water</b>You're washed away. The screen fades to black, and you're back on the shore in front of the beam.</figcaption></figure>
+<figure><img src="teeter_inside.gif" width="480" height="320" alt="Falling off a beam upstairs and landing on the floor below"><figcaption><b>Upstairs</b>You land on the same square, one floor down.</figcaption></figure></div>
+<ul style="margin-top:24px"><li>You walk slowly with your arms out. No running, no bike.</li><li>Stand still and you start to lean, further each time. Take a step or press the other way to recover.</li><li>The beam to the sea turbine also has gusts. The grass bends first, as a warning.</li><li>Falling costs nothing but the walk back, and no one battles you on a beam.</li></ul>
+<h3>The new sprites</h3><p>Still, two steps and two leans in each direction, and one for falling. They're cut from each protagonist's own frames. Going sideways, the near arm now comes towards the camera, and the hands match the walking sprite's.</p>
+<div class="scroll"><img src="teeter_sheet.png" width="1728" height="288" style="max-width:none" alt="Sixteen balancing frames for each protagonist"></div></div></section>
+
+<section class="band" id="inside"><div class="in"><h2>A small building teaches it, a big one tests it</h2>
+<h3>Switching Station</h3><figure><img src="map_station.png" width="1248" height="736" alt="Switching Station floor plan"><figcaption>Green barriers use 1 MW and blue ones 2. The way out needs all the power there is, so you have to cut the gate behind you and go back for the fans.</figcaption></figure>
+<h3>Generating Hall, ground floor</h3><figure><img src="map_main_1f.png" width="1536" height="1120" alt="Generating Hall ground floor plan"><figcaption>Four side rooms off the hall. Two stairs go up. The gallery and its lift, at the top, can't be reached from down here.</figcaption></figure>
+<h3>Generating Hall, upper floor</h3><figure><img src="map_main_2f.png" width="1536" height="1120" alt="Generating Hall upper floor plan"><figcaption>Gantries over the same hall, seen below in the dark. Sliding bridges need power too. Falling off on purpose is part of the route, once: 10 switches, 1,261 positions, no dead ends.</figcaption></figure></div></section>
+
+<section class="band soft" id="base"><div class="in"><h2>In the basement, there's too much power</h2>
+<p>Torrent has cut every line out, so one generator takes it all until it blows. You send the power home, town by town, through twelve areas. The seven cables running up to the generator keep the score: red is backing up, blue is reconnected.</p>
+<p><button id="b1" aria-pressed="true">When you arrive</button> <button id="b2" aria-pressed="false">After Shelly</button></p>
+<figure><img id="bm" src="map_main_b1f.png" width="1952" height="1856" alt="Basement plan: twelve areas around a red-hot generator with seven cables running into it"><figcaption>Drawn with two towns already back on. The scientist in the crew room, top right, heals you.</figcaption></figure>
+<h3>How it works</h3><div class="g"><figure><img src="scene_16_arc.png" width="480" height="320" alt="An arc blocking a passage"><figcaption><b>Arcs</b>They jump the gap while there's a lot of power to spare. Reconnect towns and they die.</figcaption></figure><figure><img src="scene_17_breakers.png" width="480" height="320" alt="A breaker thrown beside a blast door that has dropped"><figcaption><b>Blast doors</b>They need power to stay up. Reconnect too many towns and they drop, so sometimes you cut one off again.</figcaption></figure></div>
+<h3>Try the breakers</h3><div class="brk" id="brk"></div><div class="sum" id="sum" role="status"></div><div class="g" id="gates" style="gap:6px 22px;font-size:15.5px"></div>
+<p style="margin-top:18px">A program checked all 287 positions, and you can't get stuck. The quickest way throws nine breakers and cuts two of them off again.</p></div></section>
+
+<section class="band" id="people"><div class="in"><h2>32 battles, levels 31 to 38</h2><p>Mo is 33 to 34 and Marina's Gym is 38 to 40, so this sits between. Teams are a first go.</p>
+<table class="stack"><thead><tr><th>Where</th><th>Scientists and electricians</th><th>Guitarists and Collectors</th><th>Torrent</th></tr></thead><tbody id="tr"></tbody></table>
+<h3>Shelly's team</h3><p>Mightyena 36, Golbat 36, Lanturn 37, Sharpedo 38. She has a different first line if you met her at the Night Safari.</p></div></section>
+
+<section class="band soft" id="tiles"><div class="in"><h2>Mostly tiles you already have</h2>
+<div class="two"><div><p><strong>Reused:</strong> Tosa Port's quay and gatehouse, the airport's sheds, the cargo terminal's containers, Mo's turbines, New Mauville's rooms and generators, Torrent's base, and the Battle Factory recoloured as the Hall.</p><p><strong>It fits:</strong> 1,003 of 1,008 tiles outside and about 13 of 13 palettes. Both are nearly full, so anything else added outside has to replace something.</p></div>
+<div><p><strong>New:</strong> tanks, transformers, pipes, gates, power boards, beams, gantries and roof fans. Each had a flat first pass, then a second for perspective, colour and shading.</p><p>“Sea Mauville” isn't in this game, so the power tiles come from New Mauville, its older version.</p></div></div>
+<img src="two_passes.png" width="1010" height="1214" alt="First and second passes of the new pieces, side by side" style="margin-top:10px"><h3>The outdoor detailing pass</h3><div class="g"><figure><img src="yard_before.png" width="960" height="820" alt="The tank farm, basin and forecourt before the detailing pass"><figcaption><b>Before</b>Pipes stopped in mid-air, fences doubled up, and the tarmac was bare.</figcaption></figure><figure><img src="yard_after.png" width="960" height="820" alt="The same area after the detailing pass"><figcaption><b>After</b>Every pipe and beam lands somewhere, and the yards have bays, lanes, drains and wear.</figcaption></figure></div>
+<h3>New for that pass</h3><img src="two_passes_yard.png" width="1104" height="432" alt="First and second passes of the pipe ends, beam landings, wires, soot and bolt sign"><h3>New for the basement</h3><img src="two_passes_basement.png" width="1104" height="792" alt="First and second passes of the generator housing, arc gates and cables"><p style="margin-top:14px">The basement needs about 850 of 1,008 tiles. No Pokémon-in-a-tank pieces are used.</p></div></section>
+
+<section class="band sea" id="decide"><div class="in"><h2>What you've decided</h2>
+<ul><li><strong>Every town comes back except Inka City,</strong> where the boiler is. Its power returns when the Desalination Plant's story is over.</li><li><strong>Frea is in the cold store with her Pokémon,</strong> keeping the region's food cold, so Inka Gym waits until then.</li><li><strong>Falling</strong> drops you downstairs, or washes you back to the shore.</li><li><strong>The recoloured Battle Factory</strong> stays as the Hall for now.</li></ul>
+<p><strong>Not tested:</strong> nothing has run in the emulator. The puzzles are proved by program, but how the beams feel and how hard the battles are isn't known yet.</p>
+<h3>Building it, in order</h3><p>Outdoor map and gatehouse. Beams. Power outside. Switching Station. Generating Hall. Basement. The bang and the town. Then joining it to the Desalination Plant, which has its own plan.</p></div></section>
+<script>{
+const $=i=>document.getElementById(i),h=(i,a)=>$(i).innerHTML=a.join('');
+h('lab',[['Gatehouse',45,1.6],['Tank farm',12,26],['Cooling basin',20,51],['Forecourt',52,29],['Generating Hall',81,8],['Quay',50,69.5],['West headland',22,66],['Switching Station',67,36.5],['Switchyard',80,62],['East headland',79,90],['Mole',38,79]].map(([n,x,y],i)=>`<span class="${[1,2,3,5,8,10].includes(i)?'m':''}" style="left:${x}%;top:${y}%">${n}</span>`));
+const show=a=>{$('out').src=a?'map_outside_after.png':'map_outside_before.png';$('after').setAttribute('aria-pressed',a);$('before').setAttribute('aria-pressed',!a)};
+$('after').onclick=()=>show(true);$('before').onclick=()=>show(false);
+h('sc',[['explosion.gif','The bang','Leaving the Gym after Mo: a white flash, a sideways shake and two explosion sounds. Mo pushes you aside and runs for the plant.'],['scene_04_town.png','Senoko City','Everyone has a new line until it\'s over.'],['scene_05_centre.png','Pokémon Centre','The lights dip while you heal.'],['scene_06_gatehouse.png','The gatehouse','Shut until now. It\'s already in the game, unused.'],['scene_07_forecourt.png','The forecourt','Mo is by the burnt transformer, and explains the boards.'],['scene_12_hall.png','The Hall door','Torrent grunts, and dark windows.'],['scene_18_shelly.png','Shelly','She wants people to leave, and turning the lights off is how.'],['scene_19_inka.png','Inka\'s breaker','Every other town is back. This one does nothing.'],['scene_20_after.png','The phone call','It was only half the plan. Mo stays, and you go to Inka.']].map(([f,t,c])=>`<figure><img src="${f}" width="480" height="320" alt="${t}"><figcaption><b>${t}</b>${c}</figcaption></figure>`));
+h('town',[['Port worker','That was a transformer. I\'ve heard one go before. Not that loud.'],['Scientist','The lights went brown, then white, then off. That isn\'t a fault. Somebody did that.'],['Woman','The ground jumped! Was that thunder? Please tell me that was thunder.'],['Boy','I was counting the turbines again and they all STOPPED. I didn\'t do it!'],['Old man','Thirty years of wind, and never a sound like that. I don\'t like it.'],['Captain Hassan','I saw the flash over the water. Go with Mo, if he\'ll have you. I\'ll keep people off the quay.'],['Turbine climber','My crew\'s up on the farm today. Nobody\'s answering the radio.'],['Birthday girl','Is Mo\'s Pikachu all right? It doesn\'t like loud bangs.'],['Nurse','The lights keep dipping. The healing machine has its own battery, so let\'s be quick.'],['Mart clerk','The till\'s died twice. Cash only, please!'],['Station attendant','Trains are running on the spare line. Expect a wait, and hold on to something.']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`));
+h('tr',[['Outside','6','2 Guitarists, 2 Collectors',''],['Switching Station','2','1 Guitarist',''],['Generating Hall','5','1 Guitarist, 1 Collector','2 grunts, as a pair'],['Basement','1 (held captive, heals you)','','10 grunts and Shelly']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`));
+const im=a=>{$('bm').src=a?'map_main_b1f_after.png':'map_main_b1f.png';$('b2').setAttribute('aria-pressed',a);$('b1').setAttribute('aria-pressed',!a)};$('b1').onclick=()=>im(false);$('b2').onclick=()=>im(true);
+const B=[['Timah, Faber',3],['Tosa Port, Moongrove',3],['Pinestamp',3],['Telok, Juran, Corral',3],['Changu, Bura',2]],G=[['Transformer hall',0,13],['Switchgear room',1,12],['Battery room',1,9],['Stores',0,8],['Pump room',0,13],['Torrent\'s stash',1,7],['Cable tunnel',0,14],['Generator chamber',0,2]],on=new Set([0,1]);
+const draw=()=>{const s=15-[...on].reduce((a,i)=>a+B[i][1],0);h('brk',B.map(([n,m],i)=>`<button id="k${i}" aria-pressed="${on.has(i)}">${n}, ${m} MW</button>`));
+$('sum').textContent=s+' MW to spare';h('gates',G.map(([n,d,v])=>{const o=d?s>=v:s<v;return `<div><strong>${n}:</strong> ${o?'open':'<span style="color:var(--hot);font-weight:700">shut</span>'}, ${d?'door needs '+v+' or more':'arc dies under '+v}</div>`}));
+B.forEach((b,i)=>$('k'+i).onclick=()=>{on.has(i)?on.delete(i):on.add(i);draw();$('k'+i).focus()})};draw();
+}</script></body></html>

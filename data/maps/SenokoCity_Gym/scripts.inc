@@ -371,7 +371,7 @@ SenokoCity_Gym_EventScript_Turbine_Text_1:
 
 SenokoCity_Gym_EventScript_Defeated_Text_0:
 # 125 "data/maps/SenokoCity_Gym/scripts.pory"
-	.string "{PLAYER} received the Mo Gym Badge!$"
+	.string "{PLAYER} received the Lamp Badge!$"
 
 SenokoCity_Gym_EventScript_Defeated_Text_1:
 # 128 "data/maps/SenokoCity_Gym/scripts.pory"

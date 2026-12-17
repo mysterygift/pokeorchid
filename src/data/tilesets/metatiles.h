@@ -610,3 +610,9 @@ const u16 gMetatileAttributes_TanobyChamber[] = INCBIN_U16("data/tilesets/second
 
 const u16 gMetatiles_DrakeVents[] = INCBIN_U16("data/tilesets/secondary/drake_vents/metatiles.bin");
 const u16 gMetatileAttributes_DrakeVents[] = INCBIN_U16("data/tilesets/secondary/drake_vents/metatile_attributes.bin");
+
+const u16 gMetatiles_PowerPlantOutside[] = INCBIN_U16("data/tilesets/primary/power_plant_outside/metatiles.bin");
+const u16 gMetatileAttributes_PowerPlantOutside[] = INCBIN_U16("data/tilesets/primary/power_plant_outside/metatile_attributes.bin");
+
+const u16 gMetatiles_PowerPlantTurbines[] = INCBIN_U16("data/tilesets/secondary/power_plant_outside/metatiles.bin");
+const u16 gMetatileAttributes_PowerPlantTurbines[] = INCBIN_U16("data/tilesets/secondary/power_plant_outside/metatile_attributes.bin");

@@ -215,7 +215,7 @@ script InkaCity_Gym_EventScript_Defeated {
     settrainerflag(TRAINER_YONG_SHENG)
     settrainerflag(TRAINER_FARID)
     playfanfare(MUS_OBTAIN_BADGE)
-    message(format("{PLAYER} received the Frea Gym Badge!"))
+    message(format("{PLAYER} received the Frost Badge!"))
     waitfanfare
     waitmessage
     msgbox(InkaCity_Gym_Text_Post)

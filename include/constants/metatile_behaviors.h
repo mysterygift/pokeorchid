@@ -217,9 +217,9 @@ enum {
     MB_ISOLATED_HORIZONTAL_RAIL,
     MB_VERTICAL_RAIL,
     MB_HORIZONTAL_RAIL,
-    MB_UNUSED_D7,
-    MB_UNUSED_D8,
-    MB_UNUSED_D9,
+    MB_BEAM_ACROSS,        // Orchid: narrow beams you can fall off (src/beams.c)
+    MB_BEAM_ACROSS_WINDY,
+    MB_BEAM_UP_DOWN,
     MB_UNUSED_DA,
     MB_UNUSED_DB,
     MB_UNUSED_DC,
