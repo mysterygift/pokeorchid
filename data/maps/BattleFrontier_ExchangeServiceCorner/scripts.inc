@@ -831,7 +831,7 @@ BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord:
 # 416 "data/maps/BattleFrontier_ExchangeServiceCorner/scripts.pory"
 	.string "If you stretch your record at any of\n"
 # 417 "data/maps/BattleFrontier_ExchangeServiceCorner/scripts.pory"
-	.string "the BATTLE facilities, they start\l"
+	.string "the park's attractions, they start\l"
 # 418 "data/maps/BattleFrontier_ExchangeServiceCorner/scripts.pory"
 	.string "giving you more and more Battle Points.$"
 # 419 "data/maps/BattleFrontier_ExchangeServiceCorner/scripts.pory"

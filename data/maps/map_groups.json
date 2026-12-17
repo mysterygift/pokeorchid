@@ -22,7 +22,8 @@
     "gMapGroup_Underwater",
     "gMapGroup_ChanguGym",
     "gMapGroup_InkaGym",
-    "gMapGroup_PinestampFarm"
+    "gMapGroup_PinestampFarm",
+    "gMapGroup_BattleResort"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -634,5 +635,13 @@
     "JuranCasino_Office",
     "PinestampTerraces",
     "PinestampRanch"
+  ],
+  "gMapGroup_BattleResort": [
+    "BattleResort",
+    "ResortBoardwalk",
+    "BattleResort_Cafe",
+    "BattleResort_Inn",
+    "BattleResort_House1",
+    "BattleResort_House2"
   ]
 }

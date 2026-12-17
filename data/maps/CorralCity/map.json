@@ -18,6 +18,11 @@
       "map": "MAP_POKETOPIA_COAST_ROAD",
       "offset": -8,
       "direction": "left"
+    },
+    {
+      "map": "MAP_RESORT_BOARDWALK",
+      "offset": -7,
+      "direction": "right"
     }
   ],
   "object_events": [

@@ -1,0 +1,402 @@
+// The boardwalk from Corral City's beach to Battle Resort: the short way past the snack stalls, or the long way round the lagoon
+mapscripts ResortBoardwalk_MapScripts {}
+
+script ResortBoardwalk_EventScript_Sign {
+    msgbox(format("Resort Boardwalk\nNorth: Battle Resort\pWest: Corral City"), MSGBOX_SIGN)
+}
+
+script ResortBoardwalk_EventScript_Halim {
+    trainerbattle_single(TRAINER_HALIM, ResortBoardwalk_Text_HalimIntro, ResortBoardwalk_Text_HalimDefeat)
+    msgbox(ResortBoardwalk_Text_HalimPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_HalimIntro {
+    format("Planks don't roll. I don't trust a deck that doesn't roll!")
+}
+
+text ResortBoardwalk_Text_HalimDefeat {
+    format("Steady as a rock. That's what went wrong.")
+}
+
+text ResortBoardwalk_Text_HalimPost {
+    format("Twenty years at sea, and I get wobbly on a boardwalk.")
+}
+
+script ResortBoardwalk_EventScript_XiuWen {
+    trainerbattle_single(TRAINER_XIU_WEN, ResortBoardwalk_Text_XiuWenIntro, ResortBoardwalk_Text_XiuWenDefeat)
+    msgbox(ResortBoardwalk_Text_XiuWenPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_XiuWenIntro {
+    format("I was just about to jump in. You've got two minutes!")
+}
+
+text ResortBoardwalk_Text_XiuWenDefeat {
+    format("Well, that was quick.")
+}
+
+text ResortBoardwalk_Text_XiuWenPost {
+    format("It's deep off the end of the pier. Lovely and cool.")
+}
+
+script ResortBoardwalk_EventScript_Junaid {
+    trainerbattle_single(TRAINER_JUNAID, ResortBoardwalk_Text_JunaidIntro, ResortBoardwalk_Text_JunaidDefeat)
+    msgbox(ResortBoardwalk_Text_JunaidPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_JunaidIntro {
+    format("You took the long way too! That makes us a team! Now let's battle!")
+}
+
+text ResortBoardwalk_Text_JunaidDefeat {
+    format("We're not a team any more.")
+}
+
+text ResortBoardwalk_Text_JunaidPost {
+    format("Papa says the long way is for people with time. I've got loads of time.")
+}
+
+script ResortBoardwalk_EventScript_Winston {
+    trainerbattle_single(TRAINER_WINSTON, ResortBoardwalk_Text_WinstonIntro, ResortBoardwalk_Text_WinstonDefeat)
+    msgbox(ResortBoardwalk_Text_WinstonPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_WinstonIntro {
+    format("We're looking at houses. Father says the best one isn't for sale. Absurd!")
+}
+
+text ResortBoardwalk_Text_WinstonDefeat {
+    format("Father will be hearing about this.")
+}
+
+text ResortBoardwalk_Text_WinstonPost {
+    format("Father asked who owns the villa. Nobody would say. They just laughed.")
+}
+
+script ResortBoardwalk_EventScript_Adeline {
+    trainerbattle_single(TRAINER_ADELINE, ResortBoardwalk_Text_AdelineIntro, ResortBoardwalk_Text_AdelineDefeat)
+    msgbox(ResortBoardwalk_Text_AdelinePost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_AdelineIntro {
+    format("Don't stand there, you're in my light. Oh, a battle? That's different.")
+}
+
+text ResortBoardwalk_Text_AdelineDefeat {
+    format("Now I'm hot and cross.")
+}
+
+text ResortBoardwalk_Text_AdelinePost {
+    format("I come for the light. It bounces off the water and everyone looks wonderful.")
+}
+
+script ResortBoardwalk_EventScript_Maarten {
+    trainerbattle_single(TRAINER_MAARTEN, ResortBoardwalk_Text_MaartenIntro, ResortBoardwalk_Text_MaartenDefeat)
+    msgbox(ResortBoardwalk_Text_MaartenPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_MaartenIntro {
+    format("Shh! You'll scare them off. Right, that's done it. Your fault, so battle me.")
+}
+
+text ResortBoardwalk_Text_MaartenDefeat {
+    format("Nothing biting today, then.")
+}
+
+text ResortBoardwalk_Text_MaartenPost {
+    format("I was told there's a Dondozo under this pier. I was told that by my own Dondozo.")
+}
+
+script ResortBoardwalk_EventScript_Cheryl {
+    trainerbattle_single(TRAINER_CHERYL, ResortBoardwalk_Text_CherylIntro, ResortBoardwalk_Text_CherylDefeat)
+    msgbox(ResortBoardwalk_Text_CherylPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_CherylIntro {
+    format("I'm counting the planks! One thousand and… You made me lose count!")
+}
+
+text ResortBoardwalk_Text_CherylDefeat {
+    format("One, two, three…")
+}
+
+text ResortBoardwalk_Text_CherylPost {
+    format("I'm starting again from the beginning. Don't talk to me!")
+}
+
+script ResortBoardwalk_EventScript_HuiXin {
+    trainerbattle_single(TRAINER_HUI_XIN, ResortBoardwalk_Text_HuiXinIntro, ResortBoardwalk_Text_HuiXinDefeat)
+    msgbox(ResortBoardwalk_Text_HuiXinPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_HuiXinIntro {
+    format("My cousin works at the café at the end. She says battlers get the best table.")
+}
+
+text ResortBoardwalk_Text_HuiXinDefeat {
+    format("So much for the best table.")
+}
+
+text ResortBoardwalk_Text_HuiXinPost {
+    format("They have one battle a day at the café. One! I'd do nothing else.")
+}
+
+script ResortBoardwalk_EventScript_Sulaiman {
+    trainerbattle_single(TRAINER_SULAIMAN, ResortBoardwalk_Text_SulaimanIntro, ResortBoardwalk_Text_SulaimanDefeat)
+    msgbox(ResortBoardwalk_Text_SulaimanPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_SulaimanIntro {
+    format("I retired last month. I've been bored for three weeks. Shall we?")
+}
+
+text ResortBoardwalk_Text_SulaimanDefeat {
+    format("Splendid! Same time tomorrow?")
+}
+
+text ResortBoardwalk_Text_SulaimanPost {
+    format("The resort's very quiet. Too quiet, between you and me. Somebody should liven it up.")
+}
+
+script ResortBoardwalk_EventScript_TeckWah {
+    trainerbattle_single(TRAINER_TECK_WAH, ResortBoardwalk_Text_TeckWahIntro, ResortBoardwalk_Text_TeckWahDefeat)
+    msgbox(ResortBoardwalk_Text_TeckWahPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_TeckWahIntro {
+    format("Photo first, then battle. Everybody smile! Not you, Snorlax, you blinked.")
+}
+
+text ResortBoardwalk_Text_TeckWahDefeat {
+    format("That one's not going in the album.")
+}
+
+text ResortBoardwalk_Text_TeckWahPost {
+    format("Four hundred photos today. Three hundred and ninety are of Raichu.")
+}
+
+script ResortBoardwalk_EventScript_SweeKeng {
+    trainerbattle_single(TRAINER_SWEE_KENG, ResortBoardwalk_Text_SweeKengIntro, ResortBoardwalk_Text_SweeKengDefeat)
+    msgbox(ResortBoardwalk_Text_SweeKengPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_SweeKengIntro {
+    format("You've walked all this way. Let's see if you've anything left.")
+}
+
+text ResortBoardwalk_Text_SweeKengDefeat {
+    format("Plenty left, I see.")
+}
+
+text ResortBoardwalk_Text_SweeKengPost {
+    format("Nearly there. The lanterns on the other side mean you've arrived.")
+}
+
+script ResortBoardwalk_EventScript_Geraldine {
+    trainerbattle_single(TRAINER_GERALDINE, ResortBoardwalk_Text_GeraldineIntro, ResortBoardwalk_Text_GeraldineDefeat)
+    msgbox(ResortBoardwalk_Text_GeraldinePost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_GeraldineIntro {
+    format("This is my lagoon! I swim forty lengths of it before breakfast.")
+}
+
+text ResortBoardwalk_Text_GeraldineDefeat {
+    format("Thirty-nine will do for today.")
+}
+
+text ResortBoardwalk_Text_GeraldinePost {
+    format("It's calm in here. Out past the boardwalk, the current's no joke.")
+}
+
+script ResortBoardwalk_EventScript_Faizal {
+    trainerbattle_single(TRAINER_FAIZAL, ResortBoardwalk_Text_FaizalIntro, ResortBoardwalk_Text_FaizalDefeat)
+    msgbox(ResortBoardwalk_Text_FaizalPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_FaizalIntro {
+    format("I'm hiding from Geraldine. She makes everybody race.")
+}
+
+text ResortBoardwalk_Text_FaizalDefeat {
+    format("She heard that, didn't she?")
+}
+
+text ResortBoardwalk_Text_FaizalPost {
+    format("If she asks, you didn't see me.")
+}
+
+script ResortBoardwalk_EventScript_Harpreet {
+    trainerbattle_single(TRAINER_HARPREET, ResortBoardwalk_Text_HarpreetIntro, ResortBoardwalk_Text_HarpreetDefeat)
+    msgbox(ResortBoardwalk_Text_HarpreetPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_HarpreetIntro {
+    format("I've swum round the whole islet. Twice! You're my cool-down.")
+}
+
+text ResortBoardwalk_Text_HarpreetDefeat {
+    format("I should have stopped at once round.")
+}
+
+text ResortBoardwalk_Text_HarpreetPost {
+    format("There's a villa on the far side with its own pool. A pool! In the middle of the sea!")
+}
+
+script ResortBoardwalk_EventScript_Eugene {
+    trainerbattle_single(TRAINER_EUGENE, ResortBoardwalk_Text_EugeneIntro, ResortBoardwalk_Text_EugeneDefeat)
+    msgbox(ResortBoardwalk_Text_EugenePost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_EugeneIntro {
+    format("Is it true what they say about Torpesquid round here? It is. I've got one.")
+}
+
+text ResortBoardwalk_Text_EugeneDefeat {
+    format("It's shy with strangers.")
+}
+
+text ResortBoardwalk_Text_EugenePost {
+    format("Keep your fingers out of the water when it's hungry.")
+}
+
+script ResortBoardwalk_EventScript_AhHock {
+    trainerbattle_single(TRAINER_AH_HOCK, ResortBoardwalk_Text_AhHockIntro, ResortBoardwalk_Text_AhHockDefeat)
+    msgbox(ResortBoardwalk_Text_AhHockPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_AhHockIntro {
+    format("Mind my line, lah! Too late. You're tangled up in a battle now.")
+}
+
+text ResortBoardwalk_Text_AhHockDefeat {
+    format("Cut the line, cut the line!")
+}
+
+text ResortBoardwalk_Text_AhHockPost {
+    format("The kopi in my flask went cold an hour ago. Still better than the café's price.")
+}
+
+script ResortBoardwalk_EventScript_Joost {
+    trainerbattle_single(TRAINER_JOOST, ResortBoardwalk_Text_JoostIntro, ResortBoardwalk_Text_JoostDefeat)
+    msgbox(ResortBoardwalk_Text_JoostPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_JoostIntro {
+    format("I'm told there are no mountains here. So I hired a boat. I regret the boat.")
+}
+
+text ResortBoardwalk_Text_JoostDefeat {
+    format("I regret this, too.")
+}
+
+text ResortBoardwalk_Text_JoostPost {
+    format("Which way is land? Any land will do.")
+}
+
+script ResortBoardwalk_EventScript_Azri {
+    trainerbattle_single(TRAINER_AZRI, ResortBoardwalk_Text_AzriIntro, ResortBoardwalk_Text_AzriDefeat)
+    msgbox(ResortBoardwalk_Text_AzriPost, MSGBOX_AUTOCLOSE)
+}
+
+text ResortBoardwalk_Text_AzriIntro {
+    format("You've found the sandbar! I was hoping nobody would.")
+}
+
+text ResortBoardwalk_Text_AzriDefeat {
+    format("Fine. You can stay.")
+}
+
+text ResortBoardwalk_Text_AzriPost {
+    format("It's the best beach on the island, and it isn't even on the island.")
+}
+
+script ResortBoardwalk_EventScript_Pokefan {
+    msgbox(format("One of everything, please. Oh, you don't work here?"), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Twin {
+    msgbox(format("Mummy says I can have one thing. I'm choosing. Don't rush me."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_TouristM {
+    msgbox(format("Left is quicker, right is prettier. We've been arguing about it since lunch."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_TouristF {
+    msgbox(format("We're going right. He just doesn't know it yet."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Walker {
+    msgbox(format("I walk to the resort and back every day. I've never once gone in. It looks expensive."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Boy {
+    msgbox(format("If you look between the planks, you can see fish! And my sandal."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Influencer {
+    msgbox(format("Hi, everyone! Today I'm at the most exclusive resort in Tosa! Well, nearly. It's just over there."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Cameraman {
+    msgbox(format("That's take nineteen. A Wingull stole the microphone in the first eighteen."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Artist {
+    msgbox(format("Blue, blue, more blue, and one white house. It's a very peaceful thing to paint."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Reporter {
+    msgbox(format("I'm writing about the resort. Every time I ask who built it, somebody changes the subject."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Expert {
+    msgbox(format("I rake this gravel every morning. By noon the children have drawn a Wooper in it."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Tuber {
+    msgbox(format("The planks are hot! Hop, hop, hop!"), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Moorings {
+    msgbox(format("We came on our own yacht. Parking it took longer than the trip."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_Sailor {
+    msgbox(format("Those yachts haven't moved in a month. Their owners are waiting for something to happen at the resort."), MSGBOX_NPC)
+}
+
+script ResortBoardwalk_EventScript_DrinksStall {
+    lock
+    faceplayer
+    message(format("Cold drinks! You'll be glad of one halfway."))
+    waitmessage
+    pokemart(ResortBoardwalk_Mart_Drinks)
+    msgbox(format("Mind the sun!"))
+    release
+}
+
+mart ResortBoardwalk_Mart_Drinks {
+    ITEM_FRESH_WATER
+    ITEM_SODA_POP
+    ITEM_LEMONADE
+    ITEM_MOOMOO_MILK
+}
+
+script ResortBoardwalk_EventScript_SweetsStall {
+    lock
+    faceplayer
+    message(format("Something sweet for the walk? Your Pokémon look peckish, too."))
+    waitmessage
+    pokemart(ResortBoardwalk_Mart_Sweets)
+    msgbox(format("Keep hold of it. The Wingull here have no manners."))
+    release
+}
+
+mart ResortBoardwalk_Mart_Sweets {
+    ITEM_CASTELIACONE
+    ITEM_LUMIOSE_GALETTE
+    ITEM_SHALOUR_SABLE
+    ITEM_BIG_MALASADA
+}

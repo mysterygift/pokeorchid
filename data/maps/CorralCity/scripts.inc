@@ -115,9 +115,9 @@ CorralCity_EventScript_Npc2_Text_0:
 
 CorralCity_EventScript_Npc3_Text_0:
 # 24 "data/maps/CorralCity/scripts.pory"
-	.string "Boats leave the marina for the small\n"
-	.string "islands around Pokétopia. Once they're\l"
-	.string "running again, anyway.$"
+	.string "Follow the beach east and you'll come to\n"
+	.string "the boardwalk. It goes all the way out\l"
+	.string "to Battle Resort, over the water.$"
 
 CorralCity_EventScript_Npc4_Text_0:
 # 28 "data/maps/CorralCity/scripts.pory"
