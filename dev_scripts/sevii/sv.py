@@ -76,5 +76,5 @@ def piece(name):
         g = {m: grid(m) for m in ('OneIsland', 'TwoIsland', 'ThreeIsland', 'FourIsland', 'FiveIsland', 'SixIsland')}
         TOWNS.update(centre=cut(g['OneIsland'], 12, 1, 16, 5), hut=cut(g['OneIsland'], 7, 8, 11, 12), dark=cut(g['OneIsland'], 17, 6, 21, 10),
                      red=cut(g['FiveIsland'], 11, 3, 14, 6), mart=cut(g['SixIsland'], 18, 7, 22, 11), stall=cut(g['TwoIsland'], 27, 1, 30, 5), shop=cut(g['FourIsland'], 30, 20, 35, 23),
-                     harbour=cut(g['FiveIsland'], 9, 15, 15, 19), sill=cut(g['FiveIsland'], 11, 14, 13, 14), gym=GYM)
+                     harbour=cut(g['FiveIsland'], 9, 15, 15, 19), sill=cut(g['OneIsland'], 10, 18, 14, 18), planks=cut(g['OneIsland'], 11, 16, 13, 17), gym=GYM)
     return TOWNS[name]

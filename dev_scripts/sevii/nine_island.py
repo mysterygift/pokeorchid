@@ -7,7 +7,7 @@ C.W = W
 from cliffs import M, prof as P                                       # noqa: E402
 N = -9
 T = Tiles('sevii_islands')
-PLANK, BOARD, FLOWER, SIGN, PLAIN = 0x26E, 0x26D, 4, 3, 1
+FLOWER, SIGN, PLAIN = 4, 3, 1
 PATH = {'nw': 0x118, 'n': 0x119, 'ne': 0x11A, 'w': 0x120, 'c': 0x121, 'e': 0x122, 'sw': 0x128, 's': 0x129, 'se': 0x12A}
 
 
@@ -26,7 +26,7 @@ def lane(*boxes):
 
 def harbour(g, x, y):
     """the ferry terminal, with its sill on the last planks; x is the pier's left plank"""
-    stamp(g, x, y - 1, piece('sill')); stamp(g, x - 2, y, piece('harbour'))
+    stamp(g, x - 1, y - 1, piece('sill')); stamp(g, x - 2, y, piece('harbour'))
 
 
 def rocks(g, *pts):
@@ -72,7 +72,7 @@ def dress_terraces(g):
     put('hut', 12, 23); put('dark', 18, 23); put('dark', 34, 23); put('hut', 25, 23)
     put('mart', 13, 34); put('hut', 29, 34); put('dark', 35, 34); put('dark', 21, 34)
     road(g, lane((24, 15, 26, 20), (18, 20, 36, 21), (30, 20, 32, 21), (30, 23, 32, 28), (14, 28, 36, 29), (18, 28, 20, 31), (18, 33, 20, 40), (14, 39, 38, 40), (24, 39, 26, 42)))
-    for y in (44, 45): stamp(g, 24, y, [[PLANK if y == 44 else BOARD] * 3])
+    stamp(g, 24, 44, piece('planks'))
     harbour(g, 24, 47)
     tree(g, (10, 10), (10, 12), (10, 14), (12, 16), (39, 6), (39, 8), (41, 10), (39, 12), (7, 8), (7, 10), (7, 12), (7, 14), (7, 16), (9, 18), (44, 6), (44, 8), (44, 10), (44, 12), (42, 18), (42, 20), (42, 22), (10, 23), (10, 25), (40, 25), (40, 27),
          (4, 8), (4, 10), (4, 6), (7, 32), (7, 34), (9, 36), (9, 38), (42, 32), (42, 34), (42, 36), (41, 38), (45, 30), (45, 14), (45, 16))
