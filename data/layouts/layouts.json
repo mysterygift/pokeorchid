@@ -8463,6 +8463,39 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_TANOBY_DELTA_HEART_CHAMBER",
+      "name": "TanobyDelta_HeartChamber_Layout",
+      "width": 19,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TanobyChamber",
+      "border_filepath": "data/layouts/TanobyDelta_HeartChamber/border.bin",
+      "blockdata_filepath": "data/layouts/TanobyDelta_HeartChamber/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TANOBY_DELTA_VOID_CHAMBER",
+      "name": "TanobyDelta_VoidChamber_Layout",
+      "width": 19,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TanobyChamber",
+      "border_filepath": "data/layouts/TanobyDelta_VoidChamber/border.bin",
+      "blockdata_filepath": "data/layouts/TanobyDelta_VoidChamber/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TANOBY_DELTA_SPACE_CHAMBER",
+      "name": "TanobyDelta_SpaceChamber_Layout",
+      "width": 19,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_TanobyChamber",
+      "border_filepath": "data/layouts/TanobyDelta_SpaceChamber/border.bin",
+      "blockdata_filepath": "data/layouts/TanobyDelta_SpaceChamber/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_TANOBY_DELTA_MIDDLE",
       "name": "TanobyDelta_Middle_Layout",
       "width": 23,
@@ -9241,6 +9274,17 @@
       "secondary_tileset": "gTileset_Lab",
       "border_filepath": "data/layouts/SeviiLab_Machine/border.bin",
       "blockdata_filepath": "data/layouts/SeviiLab_Machine/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_CAVE_OPENED",
+      "name": "KantuCave_Opened_Layout",
+      "width": 19,
+      "height": 16,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuCaveOpened",
+      "border_filepath": "data/layouts/KantuCave_Opened/border.bin",
+      "blockdata_filepath": "data/layouts/KantuCave_Opened/map.bin",
       "layout_version": "emerald"
     },
     {

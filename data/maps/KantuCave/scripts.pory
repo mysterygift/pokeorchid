@@ -1,4 +1,12 @@
-mapscripts KantuCave_MapScripts {}
+// Kantu Cave's first room. From the time the river runs warm (VAR_WATER_PLANT_STATE) the back wall has melted through to the Galleries, and Team
+// Torrent's machines stand in the room: dev_scripts/water_plant/install_cave.py drew that layout. Before then the opening's warp is inside the wall
+mapscripts KantuCave_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_WARM_RIVER) {
+            setmaplayoutindex(LAYOUT_KANTU_CAVE_OPENED)
+        }
+    }
+}
 
 // Every heater in the cave. VAR_0x8004: which one (src/kantu_cave.c)
 script KantuCave_EventScript_Heater {

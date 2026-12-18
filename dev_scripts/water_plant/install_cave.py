@@ -3,6 +3,10 @@
   KantuCave_Galleries   27 x 33   one heater, which teaches the rule
   KantuCave_MeltHall    35 x 33   four heaters: the puzzle that melt_hall.py proves
   KantuCave_Spring      23 x 26   Courtney's room, under the ice caps, with the heater she's using to melt them
+  KantuCave_Opened      19 x 16   the first room from stage 5 (sheet 4 V2, picked): an opening melted in its back wall, and Torrent's machines
+
+The first room keeps its own map and gTileset_Cave until stage 5; then data/maps/KantuCave/scripts.pory swaps in the Opened layout. That has a set of its
+own, gTileset_KantuCaveOpened, packed the same way: its machines and their shadows need 102 tiles, and the three rooms' set has 83 left.
 
 All three share gTileset_KantuCaveIce, a copy of the blocks of gTileset_Cave they use, with the new art in its spare palettes. Every room is drawn with
 every heater on and off. Each map starts with them all on, and what a heater changes goes into src/data/kantu_cave.h, which src/kantu_cave.c reads.
@@ -27,7 +31,7 @@ import install_site as I  # noqa: E402
 
 SOLID = 1 << 10
 MB_DOOR, MB_SOUTH = 0x60, 0x65                                    # as dev_scripts/desalination_plant/install_inside.py
-SET = "kantu_cave_ice"
+SET, SET_OPENED = "kantu_cave_ice", "kantu_cave_opened"
 ROOMS = {"Galleries": "G", "MeltHall": "H", "Spring": "S"}
 HEATER_BIT = {"G": (4,), "H": (0, 1, 2, 3), "S": (5,)}                  # which bit of VAR_KANTU_CAVE_HEATERS is which heater: 1 is off
 
@@ -69,6 +73,47 @@ def cells(h, m, g):
     return out
 
 
+OPENING = (9, 1)                                                   # the hole in the first room's back wall: a door to the Galleries
+
+
+def first_room():
+    """the first room from stage 5, as sheet 4 V2 draws it, without the player"""
+    m = C.first_room_v2()
+    m.im.alpha_composite(m.topim)
+    m.topim = kit.Image.new("RGBA", m.topim.size)
+    m.people = []
+    return m
+
+
+def opened_set(first):
+    """the first room's set: the blocks of gTileset_Cave it uses, with the opening and the machines in the spare palettes"""
+    P = kit.pair("cave")
+    used = {e >> 12 for y in range(first.h) for x in range(first.w) for e in P.meta(first.base[x, y][1]) if e & 1023 and first.base[x, y][0] == "cave"} - set(range(6))
+    pals = {i: [tuple(c) for c in P.pal(i)] for i in used}
+    free = [i for i in range(6, 13) if i not in used]
+    pk = pack.Pack({**pals, **I.palettes(pack.Pack(pals), [first], free)})
+    ids = sorted({first.base[x, y][1] for y in range(first.h) for x in range(first.w) if first.base[x, y][0] == "cave" and first.base[x, y][1] >= 512})
+    pk.keep(P, ids)
+    pk.kept, pk.home = set(ids), "cave"
+    return pk
+
+
+def first_cells(m, g):
+    """the Opened layout's squares. Everything but the opening and the machines must be as the first room's own map has it"""
+    old = kit.ROOT + "/data/layouts/KantuCave/map.bin"
+    was = struct.unpack("<%dH" % (m.w * m.h), open(old, "rb").read())
+    out = []
+    for y in range(m.h):
+        for x in range(m.w):
+            if (x, y) == OPENING:
+                out.append(g[y][x])                                   # height 0, so that it works as a door
+            elif m.solid[y][x] and not was[y * m.w + x] & SOLID:
+                out.append(g[y][x] | SOLID)                           # a machine
+            else:
+                out.append(g[y][x] | (was[y * m.w + x] & ~1023))     # the old map's wall and height
+    return out
+
+
 def main():
     hs = halls()
     rooms = {}
@@ -77,7 +122,9 @@ def main():
         for off in range(1 << bits):
             rooms[k, off] = draw(k, hs[k] if k == "S" else halls()[k], off)
     P = kit.pair("cave")
-    used = {e >> 12 for m in rooms.values() for y in range(m.h) for x in range(m.w) for e in P.meta(m.base[x, y][1]) if e & 1023 and m.base[x, y][0] == "cave"} - set(range(6))
+    first = first_room()
+    every = list(rooms.values())
+    used = {e >> 12 for m in every for y in range(m.h) for x in range(m.w) for e in P.meta(m.base[x, y][1]) if e & 1023 and m.base[x, y][0] == "cave"} - set(range(6))
     heat = [tuple(c) for c in [(0, 0, 0)] + sorted({p[:3] for on in (True, False) for p in C.A.heater(on).get_flattened_data() if p[3]})]
     assert len(heat) <= 16, len(heat)
     HEAT = max(i for i in range(6, 13) if i not in used)              # the heaters' own palette, which the Spring's light doesn't touch
@@ -85,34 +132,43 @@ def main():
     pals[HEAT] = heat + [(0, 0, 0)] * (16 - len(heat))
     pk0 = pack.Pack(pals)
     free = [i for i in range(6, 13) if i not in used and i != HEAT]
-    pk = pack.Pack({**pals, **I.palettes(pk0, rooms.values(), free)})
-    ids = sorted({m.base[x, y][1] for m in rooms.values() for y in range(m.h) for x in range(m.w) if m.base[x, y][0] == "cave" and m.base[x, y][1] >= 512})
+    pk = pack.Pack({**pals, **I.palettes(pk0, every, free)})
+    ids = sorted({m.base[x, y][1] for m in every for y in range(m.h) for x in range(m.w) if m.base[x, y][0] == "cave" and m.base[x, y][1] >= 512})
     pk.keep(P, ids)
     pk.kept, pk.home = set(ids), "cave"
     grids = {}
     for (k, off), m in rooms.items():
         h = hs[k]
         grids[k, off] = pack.pack(pk, m, "%s %d" % (k, off), special(h))
+    pk1 = opened_set(first)
+    opened = first_cells(first, pack.pack(pk1, first, "Opened", {OPENING: MB_DOOR}))
+    print(SET_OPENED, "tiles", sum(t is not None for t in pk1.tiles), "of 496, blocks", len(pk1.meta), "of 511, palettes", sorted(i for i in pk1.pals if i > 5), "squares that don't fit", pk1.why[:8])
     print(SET, "tiles", sum(t is not None for t in pk.tiles), "of 496, blocks", len(pk.meta), "of 511, palettes", sorted(i for i in pk.pals if i > 5), "heaters' palette", HEAT, "squares that don't fit", pk.why[:8])
-    if pk.why:
+    if pk.why or pk1.why:
         return 1
     out = {(k, off): cells(hs[k], m, grids[k, off]) for (k, off), m in rooms.items()}
     bad = check(hs, rooms, out)
     if bad or "--dry" in sys.argv:
         return 1 if bad else 0
     pack.write(pk, kit.ROOT + "/data/tilesets/secondary/" + SET)
+    pack.write(pk1, kit.ROOT + "/data/tilesets/secondary/" + SET_OPENED)
     for name, k in ROOMS.items():
         d = kit.ROOT + "/data/layouts/KantuCave_" + name
         os.makedirs(d, exist_ok=True)
         v = out[k, 0]
         open(d + "/map.bin", "wb").write(struct.pack("<%dH" % len(v), *v))
         open(d + "/border.bin", "wb").write(struct.pack("<4H", *[v[0] | SOLID] * 4))           # the rock in the corner
+    d = kit.ROOT + "/data/layouts/KantuCave_Opened"
+    os.makedirs(d, exist_ok=True)
+    open(d + "/map.bin", "wb").write(struct.pack("<%dH" % len(opened), *opened))
+    open(d + "/border.bin", "wb").write(struct.pack("<4H", *[opened[0] | SOLID] * 4))
     header(hs, rooms, out, HEAT)
     if "--look" in sys.argv:
         for (k, off), v in out.items():
             if off in (0, (1 << len(HEATER_BIT[k])) - 1):
                 h = hs[k]
                 I.render(v, h.w, h.h, SET).save(sys.argv[sys.argv.index("--look") + 1] + "/%s_%d.png" % (k, off))
+        I.render(opened, first.w, first.h, SET_OPENED).save(sys.argv[sys.argv.index("--look") + 1] + "/Opened.png")
     return 0
 
 
@@ -184,8 +240,8 @@ if __name__ == "__main__" and sys.argv[1:2] != ["events"]:
 
 
 # ------------------------------------------------------------------ the maps' own files: warps, people, items and heaters
-# The Galleries' way in will be the gap melted in the first room's back wall (sheet 4). Until the owner has said yes to it, its warp goes to the first room's door
-WAY_IN = ("MAP_KANTU_CAVE", 0)
+# The Galleries' way in: the opening melted in the first room's back wall (sheet 4 V2), the first room's warp 1
+WAY_IN = ("MAP_KANTU_CAVE", 1)
 TRAINERS = {"G": ("TRAINER_GRUNT_KANTU_CAVE_1", "TRAINER_GRUNT_KANTU_CAVE_2"), "H": ("TRAINER_GRUNT_KANTU_CAVE_3", "TRAINER_GRUNT_KANTU_CAVE_4")}
 ITEMS = {"G": (("ITEM_NEVER_MELT_ICE", "FLAG_ITEM_KANTU_CAVE_NEVER_MELT_ICE"), ("ITEM_MAX_REPEL", "FLAG_ITEM_KANTU_CAVE_MAX_REPEL")), "H": (("ITEM_FULL_RESTORE", "FLAG_ITEM_KANTU_CAVE_FULL_RESTORE"),)}
 

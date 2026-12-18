@@ -306,6 +306,7 @@ The map is `KantuFalls`, 65 x 84. The site goes on **the east lawn**, the big em
 - the beds step down the slope beside it, with General's own pond banks and a ledge between them. Water falls from one to the next, goes under the road, and winds down to the river;
 - a sandy track runs from the stairs down to the yard and the door, and the ground is bare earth where they're digging;
 - bushes, flowers, a mossy log and bamboo close in round it, and it gets the Reserve's own thatch and timber as a visitor centre.
+- **Built as look C** (sheet 18, 18 December 2026): a timber hall between two wings, all roofed in the Day Care's red tiles. The owner turned down the thatch and roof gardens.
 
 **Tiles:** the map uses 215 of the 486 tiles in `gTileset_TosaReserveShrines`, and it's the only map on that set. Dropping the pieces it doesn't use leaves nearly 300 of 512 free. It uses two of the seven palettes a map's second set can have.
 
@@ -859,8 +860,8 @@ Each can be tested on its own with a debug switch that sets the stage.
 | W2 | **The petition:** five tables, the launch, signing, the result | W1 |
 | W3 | **Kantu Falls and the Reserve** at every stage. Built: see `water_plant_build.md` | W1, and mockups picked |
 | W4 | **The way up:** Meru's call, Haru, the sage, Waterfall (and its change to the seventh Badge), the Peak's grunts. Built: see `water_plant_build.md` | W3 |
-| W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts. Built: see `water_plant_build.md`. The way in from the first room waits for sheet 4 | Mockups picked |
-| W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards | W4, W5, and her sprites |
+| W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts. Built: see `water_plant_build.md`, with the way in from the first room (sheet 4 V2) | Mockups picked |
+| W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards. Built: see `water_plant_build.md` | W4, W5, and her sprites |
 | W6c | **The visitor centre,** outside and in, and Courtney's goodbye | W3 and W6, and mockups picked |
 | W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, then the ship. It shuts Frea's Gym until then, with her new levels and line. Beating Matt sets stage 7, which opens the rebuilt plant (the Desalination Plant's plan), ends the limits and opens the centre | W6, and the ship's mockups picked |
 | W8 | **A play-through** from Badge 5 to the Hall of Fame | W7 |

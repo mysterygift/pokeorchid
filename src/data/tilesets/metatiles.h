@@ -710,6 +710,9 @@ const u16 gMetatileAttributes_KantuPeakMelting[] = INCBIN_U16("data/tilesets/sec
 const u16 gMetatiles_KantuCaveIce[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_ice/metatiles.bin");
 const u16 gMetatileAttributes_KantuCaveIce[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_ice/metatile_attributes.bin");
 
+const u16 gMetatiles_KantuCaveOpened[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_opened/metatiles.bin");
+const u16 gMetatileAttributes_KantuCaveOpened[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_opened/metatile_attributes.bin");
+
 // Sevii: the whirlpools round the Bronze Shrine, and the shrine (dev_scripts/sevii/whirlpool.py)
 const u16 gMetatiles_SeviiWhirl[] = INCBIN_U16("data/tilesets/secondary/sevii_whirl/metatiles.bin");
 const u16 gMetatileAttributes_SeviiWhirl[] = INCBIN_U16("data/tilesets/secondary/sevii_whirl/metatile_attributes.bin");

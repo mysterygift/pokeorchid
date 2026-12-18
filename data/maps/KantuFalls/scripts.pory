@@ -47,6 +47,8 @@ script KantuFalls_EventScript_Boy {
     faceplayer
     if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
         msgbox(format("It's WARM! It's never been warm! This is the best day ever!"))
+    } elif (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
+        msgbox(format("It's FREEZING again! Who turned the river back off?\pI want a word with them!"))
     } else {
         msgbox(format("Brrr! The water's freezing… but I feel ten years younger!"))
     }
@@ -150,6 +152,21 @@ script KantuFalls_EventScript_Sage {
         }
         setflag(FLAG_RECEIVED_HM_WATERFALL)
         msgbox(format("Sage: With Waterfall, your Pokémon can climb as the river falls."))
+    }
+    // W6: once Courtney has gone, a present for the player
+    if (flag(FLAG_RECEIVED_HM_WATERFALL) && flag(FLAG_KANTU_COURTNEY_DEFEATED) && !flag(FLAG_KANTU_SAGE_NEVER_MELT_ICE)) {
+        msgbox(format("Sage: The river is cold again. You went up, and you came back down."))
+        msgbox(format("Sage: This came down the falls when my teacher was young.\pSage: It has never melted. Please take it."))
+        giveitem(ITEM_NEVER_MELT_ICE)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Sage: Your bag is full. The ice will keep."))
+            release
+            end
+        }
+        setflag(FLAG_KANTU_SAGE_NEVER_MELT_ICE)
+        msgbox(format("Sage: The mountain is keeping its ice. That is all the river ever wanted."))
+        release
+        end
     }
     if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_WARM_RIVER) {
         msgbox(format("Sage: Follow the water up. It starts in a cave, under the ice."))
@@ -323,7 +340,7 @@ script KantuFalls_EventScript_Ranger {
 // The little sign in front of the site at stage 6, and the Reserve's map board in the same place at stage 7
 script KantuFalls_EventScript_SiteSign {
     if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
-        msgbox(format("Tosa Water Board\nAll work on this site has stopped."), MSGBOX_SIGN)
+        msgbox(format("Tosa Water Board\nWork here has stopped.\pSee you by the sea."), MSGBOX_SIGN)
     }
 }
 

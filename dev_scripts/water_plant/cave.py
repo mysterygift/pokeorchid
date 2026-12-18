@@ -1,6 +1,6 @@
 """Kantu Cave's four rooms, and the Melt Hall's puzzle step by step (docs/orchid/water_plant.md, W5). install_cave.py puts the three new rooms in the game from these drawings.
 
-usage, from the repo root: .venv/bin/python -B dev_scripts/water_plant/cave.py [rooms] [steps] [spring] [heater]"""
+usage, from the repo root: .venv/bin/python -B dev_scripts/water_plant/cave.py [rooms] [first] [steps] [spring] [heater]"""
 import os
 import random
 import sys
@@ -146,6 +146,65 @@ def first_room(changed):
     return m
 
 
+BASE = "changu_base"                                                    # Torrent's hideout under Changu Airport: its machines, already redrawn like vanilla's
+# the owner on sheet 4: "a normal cave opening not that weird arch. no need for the wire either, but some generic machinery and tech in here might be good"
+# every piece whole, as it stands in the hideout (ChanguAirport_HiddenBase): the owner on V2, "cleanup the cut inhalf machines"
+MACHINES = [((12, 2), ((0x228, 0x229), (0x238, 0x239))),                # a water tank with its pump, right of the opening
+            ((5, 2), ((0x26C, 0x279, 0x26B), (0x274, 0x2C8, 0x2C4))),   # a bank of three cabinets, two squares tall, along the back wall
+            ((2, 6), ((0x247, 0x248),)),                                # drums: one square each
+            ((14, 5), ((0x241, 0x242), (0x249, 0x24A)))]                # crates stacked on two pallets
+
+
+def ice_hole(n):
+    """vanilla's own hole in the cave wall (0x2FE over the door, 0x306), in the ice's palette, colour for colour"""
+    P = kit.pair(CAVE)
+    a, b = [tuple(c)[:3] for c in P.pal(10)], [tuple(c)[:3] for c in P.pal(11)]
+    return kit.recolour(kit.meta(CAVE, n), dict(zip(a[:8], b[:8])))
+
+
+def off_the_floor(n):
+    """a hideout machine without the hideout's floor: the floor is its bottom layer, so only the top one is drawn"""
+    im = Image.new("RGBA", (16, 16))
+    P, top = kit.pair(BASE), kit.pair(BASE).meta(n)[4:]
+    for i, entry in enumerate(top):
+        P.render_entry(im, entry, i % 2 * 8, i // 2 * 8, True)
+    return im
+
+
+def shadow(im, layer, reach=2):
+    """the machines shade the ice to their right and below, two steps down the ice's own ramp: one is lost in the ice's speckle"""
+    ice = [tuple(c)[:3] for c in kit.pair(CAVE).pal(11)][1:8]
+    darker = dict(zip(ice, ice[2:] + [ice[-1]] * 2))
+    a, p = layer.load(), im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if not a[x, y][3] and any(0 <= x - d < im.width and 0 <= y - d < im.height and a[x - d, y - d][3] for d in range(1, reach + 1)):
+                p[x, y] = darker.get(p[x, y][:3], p[x, y][:3]) + (255,)
+
+
+def first_room_v2():
+    """from stage 5: an ordinary opening where the back wall has melted, and Torrent's machines in the room"""
+    g, s, sec = kit.grid("KantuCave")
+    m = kit.Room(len(g[0]), len(g), sec, 0x381)
+    for y, r in enumerate(g):
+        for x, n in enumerate(r):
+            m.block(x, y, n, s[y][x])
+    cx = len(g[0]) // 2
+    m.art(ice_hole(0x2FE), cx * 16, 0, ("hole", 0)), m.art(ice_hole(0x306), cx * 16, 16, ("hole", 1))
+    layer = Image.new("RGBA", m.im.size)
+    for (x0, y0), rows in MACHINES:
+        for j, row in enumerate(rows):
+            for i, n in enumerate(row):
+                layer.alpha_composite(off_the_floor(n), ((x0 + i) * 16, (y0 + j) * 16))
+                m.count(BASE, n)
+                m.solid[y0 + j][x0 + i] = True
+    shadow(m.im, layer)
+    m.im.alpha_composite(layer)
+    m.art(A.puddle(1), (cx + 1) * 16, 3 * 16, ("puddle", 1)), m.art(A.puddle(0), (cx + 3) * 16, 11 * 16, ("puddle", 0))   # meltwater by the opening
+    m.who(kit.person("brendan/walking", "up"), cx, 2, False)
+    return m
+
+
 class Spring(M.Hall):
     """where the river starts. One way in, along a shelf of ice over the water"""
 
@@ -246,6 +305,9 @@ if __name__ == "__main__":
             "This room teaches the rule. One heater does two things, and you can always start it again.",))
         kit.sheet("06_cave_melt_hall.png", "The Melt Hall", [("All four heaters on, as you walk in", m2.render()), ("All four off: every pool is ice, every curtain is down, and the warm stream by the way out has frozen", paint(H, 15, H.goal, "up").render())], 2, 2, (
             "Each heater keeps one pool warm and one curtain open. Shut it and the pool freezes, but the curtain closes.",))
+    if "first" in which:
+        kit.sheet("04_cave_first_room_v2.png", "Kantu Cave, the first room: V2", [("As it is now", first_room(False).render()), ("From stage 5: an ordinary opening in the back wall, and Torrent's machines", first_room_v2().render())], 2, 2, (
+            "The opening is vanilla's own hole in the cave wall, in the ice's colours. The machines are the Torrent hideout's, already redrawn like vanilla's.",))
     if "steps" in which:
         r, off, cells, n = H.prove(), 0, [("Start: all four on", paint(H, 0, H.start).render())], 0
         for (at, o), k in r["path"]:
