@@ -19,7 +19,8 @@ Badge (phase W4).
 | 4 | Who hands over Surf when you reach Senoko City | Mo's Gym guide, at the city gate, with the temporary licence for the Gym |
 | 5 | Who gives Whirlpool on Sevii | Somebody on the sea route by Whirl Sea, agreed with the Sevii session |
 | 6 | Whether Waterfall needs a stamp of its own | No stamp. Larry's Badge is enough, as it is now |
-| 7 | Holon's story | See section 9 |
+| 7 | How Stern's trust is earned before he tells you about Holon | A battle at his home in Corral City, once Tiksi and Choi's part two are done |
+| 8 | Whether Deoxys is what fell on Holon long ago | Yes, and kept for after the story |
 
 ## 1. Palm's quests
 
@@ -225,50 +226,81 @@ the tile session, with mockups first. What needs it:
 - The four side chambers share one room.
 - The Unown use tiny walking sprites, and some are nearly a line. They need proper ones (a separate job).
 
-## 8. The Unown and Arceus, on Sevii
+## 8. The Unown, Cynthia and the Alph Key (decided)
 
-It opens once Faba is beaten in Holon.
+It opens once Faba is beaten in Holon. **The owner's story (18 December):**
 
-1. **A call from Seven Island.** A research team has camped at Tanoby Ruins. The Unown have started lining up.
-2. **They're stuck.** The lead researcher has read all of Cynthia's work and is too shy to write to her.
-3. **The Battle Café in Changu City.** Cynthia is reading, and says no thank you. Show her an Unown from Tanoby Delta,
-   or tell her what the stones there asked, and she puts the book down.
-4. **The chambers, with Cynthia.** The Unown you've caught light the walls, one chamber at a time. The library's Unown
-   book can now be read.
-5. **What it says.** The Unown are what's left of a thought, from whoever made time, space and the dark between them.
+1. **A call from Seven Island.** The research team at Tanoby Ruins rings in a hurry. Something is wrong with the Unown, and
+   their energy readings are off the charts. Then the call cuts off.
+2. **Cynthia.** She's reading at the Battle Café in Changu City. You tell her about the strange call, and the moment you
+   mention the Unown she puts her book down and comes with you.
+3. **The chambers, with Cynthia.** Tanoby Ruins' seven chambers change as you catch more Unown: walls light up, carvings
+   appear and new rooms open. Between chambers Cynthia talks about her own journeys and the Unown she has met: the Ruins
+   of Alph in Johto, the Solaceon Ruins in Sinnoh, and the old stories about what the Unown can do, such as shaping what
+   people wish for into something real. She talks like somebody who has spent years in ruins, not like a guidebook.
+4. **The last chamber.** A ring of Unown circles a glowing light in the middle of the room. They vanish all at once, and
+   on the floor they leave the **Alph Key**.
+5. **Tanoby Delta.** The Alph Key opens Tanoby Delta in Tiksi, and the Delta's puzzle begins there. Until then the Delta is
+   sealed. The battle with Arceus stays at the end of the Delta, as now.
 
-**Arceus (decided):** the battle stays in Tanoby Delta and doesn't wait for this story.
+**For the builders:** the item list has no free numbers, so the Alph Key is either a flag that the scenes and the Delta's
+door check, or it takes the place of a key item that nothing gives. The library's Unown book is just flavour now.
 
-## 9. Holon (open)
+## 9. Holon (decided in outline, 18 December)
 
-**The owner's notes (17 December, late):** Holon's story isn't decided yet. It has sealed domes, pillars and glowing
-spheres that don't do anything. Faba is there, and he's part of the Sevii arc, so **his arrest on Sevii mustn't be
-possible until Holon is finished.** Players also need a way to find and unlock Holon.
+**The owner's notes:** Holon's story should lean on the Holon of the Pokémon Trading Card Game. No Delta Pokémon are seen
+in Tosa. Captain Stern introduces them after Matt is beaten in Tiksi, and once you've fully earned his trust he tells you
+about Holon at his home. The domes, pillars and spheres stay, but the maps need more to them, and **the player opens both
+caves by the lake before facing Faba in the laboratory upstairs.** Faba's arrest on Sevii waits for Holon (the Sevii
+session has this).
 
-**What's there today**
+### What the cards give us
 
-- **The way in:** Tycoon Pak's first part (P1). Somebody is selling Delta Pokémon in Tosa. Three receipts lead to Changu
-  Airport's cargo hall, then Captain Stern tells the truth about Holon on Wavebreak's old dock and gives you the word
-  `DELTA` for the old sailor's boat. It needs the Champion's title and the casino reopened. The word works for any
-  Champion who types it, so it can also be whispered.
-- **The places:** Mirage Forest (where the boat lands), Holon Village with seven houses and a house of ruins, Holon Lake,
-  and the two-floor Research Tower.
-- **The story:** Faba has been draining Holon's Power Spot into machines on the tower's second floor. The fields have gone
-  grey, and the lake's grass is washed out round the pillars. You beat him in the tower, the machines go off and the land
-  recovers. That sets `FLAG_HOLON_FABA_DEFEATED`, which Pak's last battle already waits for.
-- **What does nothing:** the sealed domes by the lake ("sealed since before my grandmother's time"), the humming
-  pillars, the stone sphere on its plinth that glows once Faba is gone, and a note in the ruins: "The Power Spots must
-  never be tapped." Cynthia's battle at the lake and the boat home are still placeholders.
+The card sets of 2005 and 2006 (EX Delta Species, Legend Maker, Holon Phantoms, Crystal Guardians and Dragon Frontiers)
+are set in Holon. Worth using, to be checked against the cards themselves:
 
-**Suggestions to choose from**
+- **The Holon Research Tower,** which studies the **Delta Species:** familiar Pokémon whose types have changed. The cards
+  put the change down to something in Holon's land, its strange magnetic field.
+- **Holon's own Pokémon,** such as Holon's Castform and Holon's Magneton, which give their energy to others.
+- **Holon's people,** each a card: the Mentor, the Adventurer, the Farmer, the Lass, the Researcher and the Scientist.
+- **Places and things:** Holon Lake, the Holon Ruins, the Holon Fossil, the Holon Transceiver, Holon Energy and the Holon
+  Circle.
+- **Crystal Guardians:** Pokémon with crystal bodies that take in any kind of energy.
+- **Dragon Frontiers:** Holon's Delta dragons.
+- **Holon Phantoms:** Deoxys, a visitor from space, which could explain where Holon's energy first came from.
 
-- **Finding it.** Keep Pak's receipts and Stern as the main way. Add sightings of Delta Pokémon around Tosa beforehand (a
-  fisherman's odd-coloured catch, a stall selling "rare colours"), so the player has heard of them before Stern names the
-  island.
-- **The domes, pillars and spheres.** Once Faba is gone and the land recovers, the elders open the domes one at a time.
-  Each holds a sphere's socket and a Delta legend, and lighting all the spheres calls one of Holon's own Pokémon.
-- **Faba on Sevii.** The laboratory (Sevii S10) waits for `FLAG_HOLON_FABA_DEFEATED`. Faba escapes Holon after his defeat,
-  which is why he turns up on Sevii.
+### How you find it
+
+1. **After Matt, in Tiksi.** On the voyage home, Stern sees one of your Pokémon and says he once saw one like it with the
+   wrong colours and the wrong type, a long way from anywhere. He won't say more.
+2. **Earning his trust.** Stern has carried you through Tiksi and Choi's part two. Once both are done, he invites you to
+   his home in Corral City (a house there that isn't used yet). He wants a proper battle first, captain to Trainer.
+3. **At his home.** Win, and he shows you an ancient map he found as a young sailor. It led him to Holon, a hidden land
+   kept apart from the troubles of the world and protected by an energy that wells up from its Power Spots. He has kept
+   it secret for thirty years. He sails you there himself from Wavebreak, because the old sailor's boat now waits for the
+   Sevii Arc.
+
+**This changes Tycoon Pak's first part (P1),** which is built: Delta Pokémon are sold in Tosa there, and Holon's word comes
+from Stern at the end of it. P1 needs a new middle with no Delta Pokémon in it. Pak's link to Holon stays, as the money
+behind Faba's tower, found in Faba's papers in Pak's last part (P2).
+
+### The places
+
+| Map | Today | Fleshed out |
+|---|---|---|
+| **Mirage Forest** | Where the boat lands, with twisting paths and a researcher | The trails really do shift. Holon's Castform changes the weather, and each weather opens a different way through. The Adventurer camps here and teaches you to read it |
+| **Holon Village** | Grey fields, seven houses, a house of old ruins | The Farmer's fields are grey nearest the tower. The Mentor, the village's elder, tells the legend of the Power Spots. The Lass trades Delta Pokémon for Tosa's. The house of ruins becomes the Holon Ruins' keeper's house, with the old note "The Power Spots must never be tapped" |
+| **Holon Lake** | Humming pillars, a stone sphere on a plinth, two sealed domes | The pillars carry the Power Spot's energy to the sphere, and the sphere lights the domes. With Faba draining it, they're dim. Surfing between the pillars and tuning them in the right order (the Holon Transceiver picks up their hum) lights the sphere and opens the first dome |
+| **The first cave** (new, under the west dome) | Sealed | **The crystal cave.** Crystal Pokémon live here, among crystals that pass light along. Turn them to carry the sphere's light through the cave. At the end are a carving of the first half of the legend and the Holon Fossil. The cave's own crystal lights, and its beam crosses the lake to the second dome |
+| **The second cave** (new, under the east dome) | Sealed | **The dragons' hollow.** Delta dragons, and a floor of iron and magnetite that pulls the player along, like Holon's magnetic field. At the end, the second half of the legend, and something worse: a cable running out of the rock and up towards the tower. Faba isn't studying the Power Spot, he's draining it |
+| **The Research Tower** | Visitors on 1F, Faba and his machines on 2F | 1F gets displays on the Delta Species. The Researcher on the stairs has turned you away before. Shown what's in the second cave, she lets you up. On 2F, three machines each drink from one pillar. Switch them off one by one past Faba's staff, then battle Faba |
+
+**The legend, told across the two caves:** long ago something fell from the sky onto Holon and stayed in the ground as
+energy. Wherever it welled up, Pokémon changed. The first people built the pillars to share it out, and sealed the records
+in the domes so that nobody would ever take it all. (If Deoxys is used, it's what fell.)
+
+**Afterwards:** the fields green again, both caves stay open with their Pokémon, Cynthia's battle at the lake can happen,
+and Faba gets away, which is how he turns up on Sevii.
 
 ## Order of building
 
@@ -279,17 +311,19 @@ possible until Holon is finished.** Players also need a way to find and unlock H
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |
 | **G7** | Palm's six quests, the League's check and the findings | Questions 1 and 2. W6 and W7 for the findings wall |
-| **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
+| **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
-| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, including the Temple rewritten | G9 |
+| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
 | **G11** | Tiksi's climbing race | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
-| **G13** | The Unown and Cynthia | G4, G12 and the Sevii phases |
-| **G14** | Holon's story | Question 7 |
+| **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then | G12, and Holon (G16) |
+| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 and question 7 |
+| **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
+| **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
 
 ## To check while building
 
 - Whether you can walk round the outside of Mt. Drake from the south to the west, which would pass the guards.
 - Whether one harvest is quick enough for a player who only starts the farm at the seventh Badge.
 - Which southern routes can take water without breaking the maps beside them.
-- Room: the game file is at 91.15% of its limit (17 December, late).
+- Room: the game file is at 91.18% of its limit (18 December). Holon's two caves are new maps and may need a tileset of their own.
