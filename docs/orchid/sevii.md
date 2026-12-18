@@ -294,6 +294,17 @@ Each island has a short quest, and each gives the main story one thing.
 
 **People (built):** five new Trainers with Dylan, Rory and Lana (Lv. 58 to 65), and a quiet angler on route C's sandbar who hands over five Dive Balls.
 
+**Lagoons you dive into (owner, built 18 December 2026).** Each route has one patch of water closed off by a ring of rocks, like the rocks south of Mossdeep. You can only get in by diving under the rocks and coming up through the dark patch inside, and you leave the same way. The way across each route still needs only Surf.
+
+| Route | Lagoon | What's in it |
+|---|---|---|
+| A | West end, by the north reefs | A small sandbar with a Big Nugget |
+| B | The old sandbar in the south-west corner | The Star Piece that was already there, and Nerissa (Swimmer, Lv. 60 to 61) |
+| C | Below the north cliffs | A sandbar with a Bottle Cap, and Bran (Fisherman, Lv. 62) |
+| D | Over the head of the small chasm | Morwenna (Swimmer, Lv. 65). Under the rocks the chasm floor is weed, so nobody comes up inside a rock |
+
+`sea_maps.pocket()` draws them, and `check()` proves, for each, that surfing can't reach it, that it has somewhere to come up and dive again, and that the floor under it joins the rest. All four were also played: dived in, couldn't swim out, dived out, and the items and battles work.
+
 ## After the arc: four legendary Pokémon
 
 **1. Two shrines, hidden away (owner).** Both open when `FLAG_SEVII_ARC_FINISHED` is set. Each is small, two squares wide, on a map of its own at the end of a new area.

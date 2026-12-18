@@ -590,9 +590,9 @@
 #define TRAINER_CATHERINE_4                 564 // FREE
 #define TRAINER_CATHERINE_5                 565 // FREE
 #define TRAINER_JORY                        566  // Route 407 (was TRAINER_JULIO)
-#define TRAINER_GRUNT_SEAFLOOR_CAVERN_5     567  // FREE (Sevii)
-#define TRAINER_GRUNT_UNUSED                568  // FREE (Sevii)
-#define TRAINER_GRUNT_MT_PYRE_4             569  // FREE (Sevii)
+#define TRAINER_MORWENNA                    567  // Sevii: the sea between Six and Seven Island, in the lagoon (was TRAINER_GRUNT_SEAFLOOR_CAVERN_5)
+#define TRAINER_BRAN                        568  // Sevii: the sea between Four and Five Island, in the lagoon (was TRAINER_GRUNT_UNUSED)
+#define TRAINER_NERISSA                     569  // Sevii: the sea between Two and Three Island, in the lagoon (was TRAINER_GRUNT_MT_PYRE_4)
 #define TRAINER_MIREL                       570  // Sevii: the laboratory under the strait (was TRAINER_GRUNT_JAGGED_PASS)
 #define TRAINER_KAMALA                      571
 #define TRAINER_BRENDEN                     572

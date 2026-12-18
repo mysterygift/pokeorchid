@@ -12252,56 +12252,101 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Fang
 - Play Rough
 
-=== TRAINER_GRUNT_SEAFLOOR_CAVERN_5 ===
-Name: Grunt
-Class: Team Aqua
-Pic: Aqua Grunt M
+=== TRAINER_MORWENNA ===
+Name: Morwenna
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+Dhelmise
+Level: 65
+Ability: Steelworker
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Anchor Shot
+- Power Whip
+- Shadow Claw
+- Earthquake
+
+Dragalge
+Level: 65
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Sludge Bomb
+- Draco Meteor
+- Focus Blast
+- Toxic Spikes
+
+Jellicent
+Level: 65
+Ability: Cursed Body
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Scald
+- Shadow Ball
+- Recover
+- Will-O-Wisp
+
+=== TRAINER_BRAN ===
+Name: Bran
+Class: Fisherman
+Pic: Fisherman
 Gender: Male
-Music: Aqua
+Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Mightyena
-Level: 35
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Gyarados
+Level: 62
+Ability: Moxie
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Waterfall
+- Crunch
+- Dragon Dance
+- Earthquake
 
-Golbat
-Level: 35
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Barraskewda
+Level: 62
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Liquidation
+- Close Combat
+- Psychic Fangs
+- Aqua Jet
 
-=== TRAINER_GRUNT_UNUSED ===
-Name: Grunt
-Class: Team Magma
-Pic: Aqua Grunt F
+Whiscash
+Level: 62
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Earthquake
+- Waterfall
+- Stone Edge
+- Rest
+
+=== TRAINER_NERISSA ===
+Name: Nerissa
+Class: Swimmer F
+Pic: Swimmer F
 Gender: Female
-Music: Aqua
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Wailmer
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lapras
+Level: 61
+Ability: Water Absorb
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Sing
 
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GRUNT_MT_PYRE_4 ===
-Name: Grunt
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Wailmer
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Zubat
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Dewgong
+Level: 60
+Ability: Thick Fat
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Surf
+- Ice Beam
+- Encore
+- Protect
 
 === TRAINER_MIREL ===
 Name: Mirel

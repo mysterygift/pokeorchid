@@ -63,22 +63,28 @@ if __name__ == '__main__':
     for k in 'ABCD': sea(k)
     ITEMS = {'A': [('HEART_SCALE', 18, 5), ('PEARL_STRING', 35, 6)], 'B': [('DEEP_SEA_SCALE', 27, 5), ('MAX_ELIXIR', 30, 17)], 'C': [('DEEP_SEA_TOOTH', 34, 7), ('SPLASH_PLATE', 19, 20)], 'D': [('RARE_CANDY', 12, 48), ('PP_MAX', 17, 27), ('COMET_SHARD', 25, 50)]}
     flags([('FLAG_SEVII_TRENCH_OPEN', "the boulder has gone from Soval Trench's cave. Hides it"), ('FLAG_SEVII_SEA_DIVE_BALLS', "the quiet angler's present")]
-          + [(f'FLAG_ITEM_SEVII_UNDERWATER_{i}', '') for k in 'ABCD' for i, *_ in ITEMS[k]] + [('FLAG_ITEM_SEVII_SEA_ROUTE_D_SHELL_BELL', '')])
+          + [(f'FLAG_ITEM_SEVII_UNDERWATER_{i}', '') for k in 'ABCD' for i, *_ in ITEMS[k]] + [('FLAG_ITEM_SEVII_SEA_ROUTE_D_SHELL_BELL', ''), ('FLAG_ITEM_SEVII_SEA_ROUTE_A_BIG_NUGGET', 'in the lagoon you dive into'), ('FLAG_ITEM_SEVII_SEA_ROUTE_C_BOTTLE_CAP', 'in the lagoon you dive into')])
     SEA = 'Sevii: the sea between '
     trainer('POSY', 'Posy', 'Tuber F', 'Tuber F', 'Female', 'Girl', [('Azumarill', 58, 'Waterfall, Play Rough, Aqua Jet, Rain Dance', 'Huge Power'), ('Pelipper', 58, 'Surf, Air Slash, Roost, Protect')], SEA + 'One and Two Island')
     trainer('KIP', 'Kip', 'Tuber M', 'Tuber M', 'Male', 'Male', [('Kingler', 59, 'Crabhammer, X-Scissor, Rock Slide, Swords Dance', 'Hyper Cutter'), ('Crawdaunt', 59, 'Crabhammer, Crunch, Aerial Ace, Protect')], SEA + 'One and Two Island')
     trainer('MIRELA', 'Mirela', 'Swimmer F', 'Swimmer F', 'Female', 'Swimmer', [('Mantine', 60, 'Surf, Air Slash, Confuse Ray, Roost', 'Water Absorb'), ('Lumineon', 61, 'Surf, Ice Beam, U-turn, Safeguard')], SEA + 'Two and Three Island')
     trainer('CADOC', 'Cadoc', 'Swimmer M', 'Swimmer M', 'Male', 'Swimmer', [('Sharpedo', 64, 'Waterfall, Crunch, Ice Fang, Protect', 'Speed Boost'), ('Walrein', 64, 'Surf, Blizzard, Body Slam, Rest', 'Thick Fat')], SEA + 'Six and Seven Island')
     trainer('THALASSA', 'Thalassa', 'Swimmer F', 'Swimmer F', 'Female', 'Swimmer', [('Cloyster', 64, 'Icicle Spear, Razor Shell, Shell Smash, Protect', 'Skill Link'), ('Milotic', 65, 'Surf, Ice Beam, Recover, Dragon Pulse', 'Marvel Scale')], SEA + 'Six and Seven Island')
+    # the lagoons behind the rocks, which you dive into (sea_maps.pocket)
+    trainer('NERISSA', 'Nerissa', 'Swimmer F', 'Swimmer F', 'Female', 'Swimmer', [('Lapras', 61, 'Surf, Ice Beam, Thunderbolt, Sing', 'Water Absorb'), ('Dewgong', 60, 'Surf, Ice Beam, Encore, Protect', 'Thick Fat')], SEA + 'Two and Three Island, in the lagoon')
+    trainer('BRAN', 'Bran', 'Fisherman', 'Fisherman', 'Male', 'Hiker', [('Gyarados', 62, 'Waterfall, Crunch, Dragon Dance, Earthquake', 'Moxie'), ('Barraskewda', 62, 'Liquidation, Close Combat, Psychic Fangs, Aqua Jet'), ('Whiscash', 62, 'Earthquake, Waterfall, Stone Edge, Rest')], SEA + 'Four and Five Island, in the lagoon')
+    trainer('MORWENNA', 'Morwenna', 'Swimmer F', 'Swimmer F', 'Female', 'Swimmer', [('Dhelmise', 65, 'Anchor Shot, Power Whip, Shadow Claw, Earthquake', 'Steelworker'), ('Dragalge', 65, 'Sludge Bomb, Draco Meteor, Focus Blast, Toxic Spikes'), ('Jellicent', 65, 'Scald, Shadow Ball, Recover, Will-O-Wisp', 'Cursed Body')], SEA + 'Six and Seven Island, in the lagoon')
     E = lambda k: f'SeviiSeaRoute{k}_EventScript_'                    # noqa: E731
     find = lambda k, i, x, y: ball(x, y, i, 'SEA_ROUTE_' + k)         # noqa: E731
-    people('SeviiSeaRouteA', [find('A', 'PEARL', 22, 8), obj('SWIMMER_M', 7, 6, E('A') + 'Swimmer1', 'FACE_LEFT_AND_RIGHT', trainer='NORMAL', sight=3, rx=2, ry=1), obj('SWIMMER_F', 25, 11, E('A') + 'Swimmer2', 'WANDER_AROUND', rx=2, ry=1),
+    people('SeviiSeaRouteA', [find('A', 'PEARL', 22, 8), find('A', 'BIG_NUGGET', 8, 7), obj('SWIMMER_M', 14, 13, E('A') + 'Swimmer1', 'FACE_LEFT_AND_RIGHT', trainer='NORMAL', sight=3, rx=2, ry=1), obj('SWIMMER_F', 25, 11, E('A') + 'Swimmer2', 'WANDER_AROUND', rx=2, ry=1),
         obj('TUBER_F', 15, 8, E('A') + 'Posy', 'LOOK_AROUND', trainer='NORMAL', sight=2), obj('TUBER_M', 19, 9, E('A') + 'Kip', 'FACE_UP', trainer='NORMAL', sight=2)])
-    people('SeviiSeaRouteB', [find('B', 'STAR_PIECE', 6, 17), obj('SWIMMER_M', 7, 8, E('B') + 'Swimmer1', 'WANDER_AROUND', rx=2, ry=1), obj('SWIMMER_F', 17, 13, E('B') + 'Mirela', 'FACE_LEFT_AND_RIGHT', trainer='NORMAL', sight=3), obj('SWIMMER_M', 31, 16, E('B') + 'Swimmer3', 'WANDER_AROUND', rx=2, ry=1)])
+    people('SeviiSeaRouteB', [find('B', 'STAR_PIECE', 6, 17), obj('SWIMMER_F', 11, 15, E('B') + 'Nerissa', 'FACE_LEFT', trainer='NORMAL', sight=2), obj('SWIMMER_M', 7, 8, E('B') + 'Swimmer1', 'WANDER_AROUND', rx=2, ry=1), obj('SWIMMER_F', 17, 13, E('B') + 'Mirela', 'FACE_LEFT_AND_RIGHT', trainer='NORMAL', sight=3), obj('SWIMMER_M', 31, 16, E('B') + 'Swimmer3', 'WANDER_AROUND', rx=2, ry=1)])
     people('SeviiSeaRouteC', [find('C', 'BIG_PEARL', 25, 18), obj('SWIMMER_M', 11, 10, E('C') + 'Swimmer1', 'FACE_LEFT_AND_RIGHT', trainer='NORMAL', sight=3, rx=2, ry=1), obj('SWIMMER_F', 29, 9, E('C') + 'Swimmer2', 'FACE_DOWN_AND_UP', trainer='NORMAL', sight=3, rx=2, ry=1),
-        obj('SWIMMER_M', 34, 14, E('C') + 'Swimmer3', 'WANDER_AROUND', rx=2, ry=1), obj('FISHERMAN', 16, 16, E('C') + 'Amos', 'FACE_DOWN')])
+        obj('SWIMMER_M', 34, 14, E('C') + 'Swimmer3', 'WANDER_AROUND', rx=2, ry=1), obj('FISHERMAN', 16, 16, E('C') + 'Amos', 'FACE_DOWN'),
+        find('C', 'BOTTLE_CAP', 24, 5), obj('FISHERMAN', 22, 4, E('C') + 'Bran', 'FACE_LEFT', trainer='NORMAL', sight=3)])
     people('SeviiSeaRouteD', [find('D', 'SHELL_BELL', 34, 46), obj('SWIMMER_M', 20, 11, E('D') + 'Swimmer1', 'WANDER_AROUND', rx=2, ry=1), obj('SWIMMER_F', 22, 18, E('D') + 'Swimmer2', 'WANDER_AROUND', rx=2, ry=1),
-        obj('SWIMMER_M', 24, 8, E('D') + 'Cadoc', 'FACE_LEFT_AND_RIGHT', trainer='NORMAL', sight=3), obj('SWIMMER_F', 22, 44, E('D') + 'Thalassa', 'FACE_LEFT_AND_RIGHT', trainer='NORMAL', sight=3)])
+        obj('SWIMMER_M', 24, 8, E('D') + 'Cadoc', 'FACE_LEFT_AND_RIGHT', trainer='NORMAL', sight=3), obj('SWIMMER_F', 22, 44, E('D') + 'Thalassa', 'FACE_LEFT_AND_RIGHT', trainer='NORMAL', sight=3),
+        obj('SWIMMER_F', 32, 23, E('D') + 'Morwenna', 'FACE_LEFT', trainer='NORMAL', sight=3)])
     SECT = dict(A='ONE_TWO_STRAIT', B='TWO_THREE_STRAIT', C='FOUR_FIVE_STRAIT', D='SOVAL_TRENCH'); trench()
     for k in 'ABCD':
         u = 'Underwater_SeviiSeaRoute' + k; o = [dict(ball(x, y, i, 'UNDERWATER')) for i, x, y in ITEMS[k]]

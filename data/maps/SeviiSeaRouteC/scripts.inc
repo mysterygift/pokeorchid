@@ -59,6 +59,14 @@ SeviiSeaRouteC_EventScript_Amos_5:
 	end
 
 
+SeviiSeaRouteC_EventScript_Bran::
+# 55 "data/maps/SeviiSeaRouteC/scripts.pory"
+	trainerbattle_single TRAINER_BRAN, SeviiSeaRouteC_Text_BranIntro, SeviiSeaRouteC_Text_BranDefeat
+# 56 "data/maps/SeviiSeaRouteC/scripts.pory"
+	msgbox SeviiSeaRouteC_EventScript_Bran_Text_0, MSGBOX_AUTOCLOSE
+	return
+
+
 SeviiSeaRouteC_EventScript_Swimmer1_Text_0:
 # 5 "data/maps/SeviiSeaRouteC/scripts.pory"
 	.string "The currents are gentle today. Perfect\n"
@@ -93,6 +101,12 @@ SeviiSeaRouteC_EventScript_Amos_Text_2:
 	.string "No room? Never mind. They'll keep, and so\n"
 	.string "will I.$"
 
+SeviiSeaRouteC_EventScript_Bran_Text_0:
+# 56 "data/maps/SeviiSeaRouteC/scripts.pory"
+	.string "The fish in here have never seen a hook.\n"
+	.string "Don't tell anybody where it is. Well, you\l"
+	.string "know already.$"
+
 SeviiSeaRouteC_Text_Swimmer1Intro::
 # 8 "data/maps/SeviiSeaRouteC/scripts.pory"
 	.string "These waters are mine. Let's go!$"
@@ -109,3 +123,13 @@ SeviiSeaRouteC_Text_Swimmer2Intro::
 SeviiSeaRouteC_Text_Swimmer2Defeat::
 # 25 "data/maps/SeviiSeaRouteC/scripts.pory"
 	.string "I need a rest…$"
+
+SeviiSeaRouteC_Text_BranIntro::
+# 59 "data/maps/SeviiSeaRouteC/scripts.pory"
+	.string "I swam a rod and a picnic in under those\n"
+	.string "rocks. You're not having my spot\l"
+	.string "without a battle!$"
+
+SeviiSeaRouteC_Text_BranDefeat::
+# 63 "data/maps/SeviiSeaRouteC/scripts.pory"
+	.string "All right, all right. There's room for two.$"

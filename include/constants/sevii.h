@@ -93,6 +93,8 @@
 #define FLAG_ITEM_SEVII_UNDERWATER_PP_MAX (SEVII_FLAGS_SEA + 0x09)
 #define FLAG_ITEM_SEVII_UNDERWATER_COMET_SHARD (SEVII_FLAGS_SEA + 0x0A)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_D_SHELL_BELL (SEVII_FLAGS_SEA + 0x0B)
+#define FLAG_ITEM_SEVII_SEA_ROUTE_A_BIG_NUGGET (SEVII_FLAGS_SEA + 0x0C) // in the lagoon you dive into
+#define FLAG_ITEM_SEVII_SEA_ROUTE_C_BOTTLE_CAP (SEVII_FLAGS_SEA + 0x0D) // in the lagoon you dive into
 #define SEVII_FLAGS_NINE            (SEVII_FLAGS_START + 0xF0) // S8 and S9: Nine Island and Navel Rock, 32
 #define FLAG_VISITED_NINE_ISLAND    (SEVII_FLAGS_NINE + 0x00) // set on entering the island (fly, region map)
 #define FLAG_SEVII_NINE_FERRY       (SEVII_FLAGS_NINE + 0x01) // the old sailor's said that he goes there
