@@ -1,6 +1,6 @@
 // Orchid: HM05 Whirlpool, given by Marina at Resort Gorgeous once the Sevii arc is over. A whirlpool is a patch of
-// MB_WHIRLPOOL squares the player can't swim into. Facing one while surfing (or choosing Whirlpool in the party menu)
-// calms the whole patch: its squares become open sea until the map loads again, as Crystal's did.
+// MB_WHIRLPOOL squares the player can't swim into, after Heart Gold's. Facing one while surfing (or choosing Whirlpool
+// in the party menu) calms it: its squares become open sea until the map loads again, as Crystal's did.
 #include "global.h"
 #include "event_scripts.h"
 #include "field_effect.h"
@@ -15,7 +15,9 @@
 #include "constants/metatile_labels.h"
 
 #define CALM_SEA       0x170 // General's open sea
-#define MAX_PATCH      64
+#define WHIRL_FIRST    (NUM_METATILES_IN_PRIMARY + 0) // gTileset_SeviiWhirl
+#define WHIRL_W        3
+#define WHIRL_H        2
 
 static void FieldCallback_Whirlpool(void)
 {
@@ -35,31 +37,23 @@ bool32 SetUpFieldMove_Whirlpool(void)
     return TRUE;
 }
 
-// every whirlpool square joined to the one in front of the player becomes open sea
+// the whirlpool in front of the player becomes open sea. Its six squares are gTileset_SeviiWhirl's first, three across and
+// two down (dev_scripts/sevii/whirlpool.py), so the square faced says where the whirlpool starts
 void Whirlpool_Calm(void)
 {
-    s16 qx[MAX_PATCH], qy[MAX_PATCH];
     s16 x, y;
-    u32 head = 0, tail = 0, i;
-    static const s8 sSteps[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    u32 i, j, k;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     if (!MetatileBehavior_IsWhirlpool(MapGridGetMetatileBehaviorAt(x, y)))
         return;
-    MapGridSetMetatileEntryAt(x, y, CALM_SEA | PACK_ELEVATION(1));
-    qx[tail] = x; qy[tail++] = y;
-    while (head < tail)
-    {
-        x = qx[head]; y = qy[head++];
-        for (i = 0; i < 4; i++)
-        {
-            s16 nx = x + sSteps[i][0], ny = y + sSteps[i][1];
-            if (tail < MAX_PATCH && MetatileBehavior_IsWhirlpool(MapGridGetMetatileBehaviorAt(nx, ny)))
-            {
-                MapGridSetMetatileEntryAt(nx, ny, CALM_SEA | PACK_ELEVATION(1));
-                qx[tail] = nx; qy[tail++] = ny;
-            }
-        }
-    }
+    k = MapGridGetMetatileIdAt(x, y) - WHIRL_FIRST;
+    if (k >= WHIRL_W * WHIRL_H)
+        return;
+    x -= k % WHIRL_W;
+    y -= k / WHIRL_W;
+    for (j = 0; j < WHIRL_H; j++)
+        for (i = 0; i < WHIRL_W; i++)
+            MapGridSetMetatileEntryAt(x + i, y + j, CALM_SEA | PACK_ELEVATION(1));
     DrawWholeMapView();
 }

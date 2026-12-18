@@ -1,0 +1,27 @@
+mapscripts MtEmber_MagmaPass_MapScripts {}
+
+// Maxie, once Team Magma's leader, alone by the lava. He's said his piece once, and he isn't seen again
+script MtEmber_MagmaPass_EventScript_MaxieScene {
+    if (flag(FLAG_SEVII_MAXIE_GONE)) {
+        end
+    }
+    lockall
+    msgbox(format("Maxie: The land meets the lava here, and neither gives an inch. I used to find that a comfort.\pThat child... Hoenn's Champion now, they tell me. I stood in front of them so sure I knew what the world needed, and they told me I was wrong.\pThey were right, of course. It took me a long while to say so.\pAnd Archie... Where have you got to, old rival? I half expected to find you down here, chasing the same dream from the other side."))
+    closemessage
+    turnobject(LOCALID_MAGMA_PASS_MAXIE, DIR_SOUTH)
+    playse(SE_PIN)
+    applymovement(LOCALID_MAGMA_PASS_MAXIE, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    msgbox(format("Maxie: Ah. Forgive me, I didn't hear you come in. I was talking to the rock, I'm afraid.\pExcuse me."))
+    closemessage
+    applymovement(LOCALID_MAGMA_PASS_MAXIE, MtEmber_MagmaPass_Movement_MaxieLeaves)
+    waitmovement(0)
+    removeobject(LOCALID_MAGMA_PASS_MAXIE)
+    setflag(FLAG_SEVII_MAXIE_GONE)
+    releaseall
+}
+
+movement MtEmber_MagmaPass_Movement_MaxieLeaves {
+    walk_left * 8
+    walk_down * 3
+}

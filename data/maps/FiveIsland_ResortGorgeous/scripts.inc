@@ -149,7 +149,7 @@ FiveIsland_ResortGorgeous_EventScript_Destin_Text_1:
 
 FiveIsland_ResortGorgeous_EventScript_Marina_Text_0:
 # 67 "data/maps/FiveIsland_ResortGorgeous/scripts.pory"
-	.string "Marina: The whirlpools north of Seven\n"
+	.string "Marina: The whirlpools up past Seven\n"
 	.string "Island turn the other way at night. I\l"
 	.string "timed them. It's my holiday, I can do\l"
 	.string "what I like.$"
@@ -159,8 +159,9 @@ FiveIsland_ResortGorgeous_EventScript_Marina_Text_1:
 	.string "Marina: {PLAYER}! Of all the beaches.\n"
 	.string "I came here for a week of doing nothing,\l"
 	.string "and I've been diving every morning.\p"
-	.string "There's a ring of whirlpools in the sea\n"
-	.string "north of Seven Island, round an island\l"
+	.string "There's a ring of whirlpools out in the\n"
+	.string "strait, north of the way between Six\l"
+	.string "and Seven Island, round an island\l"
 	.string "nobody can reach. The fishermen say\l"
 	.string "something big comes and goes there now.\p"
 	.string "You'll want this. It calms a whirlpool\n"

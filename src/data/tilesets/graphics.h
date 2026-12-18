@@ -5362,3 +5362,49 @@ const u16 gTilesetPalettes_KantuCaveIce[][16] =
     INCGFX_U16("data/tilesets/secondary/kantu_cave_ice/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/kantu_cave_ice/palettes/15.pal", ".gbapal"),
 };
+
+// Sevii: the whirlpools round the Bronze Shrine, and the shrine (dev_scripts/sevii/whirlpool.py)
+const u32 gTilesetTiles_SeviiWhirl[] = INCGFX_U32("data/tilesets/secondary/sevii_whirl/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SeviiWhirl[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_whirl/palettes/15.pal", ".gbapal"),
+};
+
+// Sevii: Lavaridge's, for Ember Vents, the Tin Shrine and Magma Pass, with a tin shrine (dev_scripts/sevii/phase11.py)
+const u32 gTilesetTiles_SeviiEmber[] = INCGFX_U32("data/tilesets/secondary/sevii_ember/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SeviiEmber[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_ember/palettes/15.pal", ".gbapal"),
+};

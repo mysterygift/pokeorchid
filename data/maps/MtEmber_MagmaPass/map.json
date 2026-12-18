@@ -1,0 +1,150 @@
+{
+  "id": "MAP_MT_EMBER_MAGMA_PASS",
+  "name": "MtEmber_MagmaPass",
+  "layout": "LAYOUT_MT_EMBER_MAGMA_PASS",
+  "music": "MUS_RG_SEVII_CAVE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MAGMA_PASS",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_MAGMA_PASS_MAXIE",
+      "graphics_id": "OBJ_EVENT_GFX_MAXIE",
+      "x": 18,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtEmber_MagmaPass_EventScript_MaxieScene",
+      "flag": "FLAG_SEVII_MAXIE_GONE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 9,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MAGMARIZER",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SEVII_MAGMA_PASS_MAGMARIZER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 33,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_PP_MAX",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SEVII_MAGMA_PASS_PP_MAX"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 32,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_MT_EMBER_RUBY_PATH_B5F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 19,
+      "y": 33,
+      "elevation": 3,
+      "dest_map": "MAP_MT_EMBER_MAGMA_PASS_DEPTHS",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_MagmaPass_EventScript_MaxieScene"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_MagmaPass_EventScript_MaxieScene"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_MagmaPass_EventScript_MaxieScene"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_MagmaPass_EventScript_MaxieScene"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_MagmaPass_EventScript_MaxieScene"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_MagmaPass_EventScript_MaxieScene"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_MagmaPass_EventScript_MaxieScene"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtEmber_MagmaPass_EventScript_MaxieScene"
+    }
+  ],
+  "bg_events": []
+}

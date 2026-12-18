@@ -113,6 +113,19 @@
 #define FLAG_ITEM_SEVII_LAB_MAX_REVIVE (SEVII_FLAGS_LAB + 0x01)
 #define SEVII_FLAGS_SHRINES         (SEVII_FLAGS_START + 0x130) // S11: the shrines and the caves, 32
 #define FLAG_SEVII_GOT_WHIRLPOOL    (SEVII_FLAGS_SHRINES + 0x00) // Marina's present at Resort Gorgeous: HM05 Whirlpool
+#define FLAG_SEVII_CAUGHT_LUGIA     (SEVII_FLAGS_SHRINES + 0x01) // the Bronze Shrine. Until then it comes back
+#define FLAG_SEVII_CAUGHT_HO_OH     (SEVII_FLAGS_SHRINES + 0x02) // the Tin Shrine
+#define FLAG_SEVII_CAUGHT_KYOGRE    (SEVII_FLAGS_SHRINES + 0x03) // the end of Soval Trench
+#define FLAG_SEVII_CAUGHT_GROUDON   (SEVII_FLAGS_SHRINES + 0x04) // the far end of Magma Pass
+#define FLAG_SEVII_MAXIE_GONE       (SEVII_FLAGS_SHRINES + 0x05) // he's said his piece in Magma Pass and gone
+#define FLAG_SEVII_BRONZE_SAGE      (SEVII_FLAGS_SHRINES + 0x06) // the sage at the Bronze Shrine has spoken
+#define FLAG_SEVII_TIN_SAGE         (SEVII_FLAGS_SHRINES + 0x07) // and at the Tin Shrine
+#define FLAG_ITEM_SEVII_EMBER_VENTS_FIRE_STONE (SEVII_FLAGS_SHRINES + 0x08)
+#define FLAG_ITEM_SEVII_EMBER_VENTS_MAX_REVIVE (SEVII_FLAGS_SHRINES + 0x09)
+#define FLAG_ITEM_SEVII_EMBER_VENTS_HEAT_ROCK (SEVII_FLAGS_SHRINES + 0x0A)
+#define FLAG_ITEM_SEVII_MAGMA_PASS_MAGMARIZER (SEVII_FLAGS_SHRINES + 0x0B)
+#define FLAG_ITEM_SEVII_MAGMA_PASS_PP_MAX (SEVII_FLAGS_SHRINES + 0x0C)
+#define FLAG_ITEM_SEVII_WHIRL_SEA_PEARL_STRING (SEVII_FLAGS_SHRINES + 0x0D)
 #define SEVII_FLAGS_CUP             (SEVII_FLAGS_START + 0x150) // S12: the Navel Cup, 16
 #define SEVII_FLAGS_DAILY           (SEVII_FLAGS_START + 0x160) // cleared every day, 32
 #define SEVII_FLAGS_DAILY_BYTES     4

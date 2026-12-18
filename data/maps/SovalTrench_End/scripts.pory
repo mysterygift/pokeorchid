@@ -1,0 +1,34 @@
+mapscripts SovalTrench_End_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_SEVII_CAUGHT_KYOGRE)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+script SovalTrench_End_EventScript_Kyogre {
+    if (flag(FLAG_TEMP_11)) {
+        end
+    }
+    lockall
+    msgbox(format("Kyogre is lying in the dark water. It breathes out, and the whole cave seems to breathe with it."))
+    closemessage
+    playmoncry(SPECIES_KYOGRE, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_KYOGRE, 80)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_SEVII_CAUGHT_KYOGRE)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_TRENCH_KYOGRE)
+    setflag(FLAG_TEMP_11)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (!flag(FLAG_SEVII_CAUGHT_KYOGRE)) {
+        msgbox(format("Kyogre has slipped away under the water. The sea in here is still rocking."))
+    }
+    releaseall
+}

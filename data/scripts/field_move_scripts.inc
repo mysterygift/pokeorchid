@@ -316,7 +316,7 @@ Text_WantToWaterfall:
 Text_MonUsedWaterfall:
 	.string "{STR_VAR_1} used WATERFALL.$"
 
-@ Orchid: HM05 Whirlpool. A whirlpool is a patch of MB_WHIRLPOOL squares; calming it turns them to sea until the map loads again
+@ Orchid: HM05 Whirlpool. A whirlpool is three by two MB_WHIRLPOOL squares; calming it turns them to sea until the map loads again
 EventScript_UseWhirlpool::
 	lockall
 	checkfieldmove FIELD_MOVE_WHIRLPOOL, TRUE

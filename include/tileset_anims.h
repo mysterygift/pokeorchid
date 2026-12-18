@@ -37,6 +37,7 @@ void InitTilesetAnim_PowerPlantTurbines(void);
 void InitTilesetAnim_PowerPlantInside(void);
 void InitTilesetAnim_PowerPlantBasement(void);
 void InitTilesetAnim_PowerPlantGantry(void);
+void InitTilesetAnim_SeviiWhirl(void);
 void InitTilesetAnim_TimahGym(void);
 void InitTilesetAnim_TrainCarriage(void);
 void InitTilesetAnim_CorralGym(void);

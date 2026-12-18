@@ -318,6 +318,13 @@
       "elevation": 0,
       "dest_map": "MAP_MT_EMBER_RUBY_PATH_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 48,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_MT_EMBER_VENTS",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [

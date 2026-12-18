@@ -1,0 +1,84 @@
+{
+  "id": "MAP_SEVII_BRONZE_SHRINE",
+  "name": "SeviiBronzeShrine",
+  "layout": "LAYOUT_SEVII_BRONZE_SHRINE",
+  "music": "MUS_RG_SEVII_DUNGEON",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_BRONZE_SHRINE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_BRONZE_SAGE",
+      "graphics_id": "OBJ_EVENT_GFX_SAGE",
+      "x": 10,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SeviiBronzeShrine_EventScript_Sage",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_BRONZE_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_LUGIA",
+      "x": 13,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SeviiBronzeShrine_EventScript_Lugia",
+      "flag": "FLAG_TEMP_11"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 12,
+      "y": 17,
+      "elevation": 3,
+      "dest_map": "MAP_SEVII_WHIRL_SEA",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 17,
+      "elevation": 3,
+      "dest_map": "MAP_SEVII_WHIRL_SEA",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "SeviiBronzeShrine_EventScript_SageStops"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "SeviiBronzeShrine_EventScript_SageStops"
+    }
+  ],
+  "bg_events": []
+}

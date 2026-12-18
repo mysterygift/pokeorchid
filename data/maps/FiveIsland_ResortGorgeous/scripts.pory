@@ -64,11 +64,11 @@ script FiveIsland_ResortGorgeous_EventScript_Marina {
     lock
     faceplayer
     if (flag(FLAG_SEVII_GOT_WHIRLPOOL)) {
-        msgbox(format("Marina: The whirlpools north of Seven Island turn the other way at night. I timed them. It's my holiday, I can do what I like."))
+        msgbox(format("Marina: The whirlpools up past Seven Island turn the other way at night. I timed them. It's my holiday, I can do what I like."))
         release
         end
     }
-    msgbox(format("Marina: {PLAYER}! Of all the beaches. I came here for a week of doing nothing, and I've been diving every morning.\pThere's a ring of whirlpools in the sea north of Seven Island, round an island nobody can reach. The fishermen say something big comes and goes there now.\pYou'll want this. It calms a whirlpool long enough to slip through."))
+    msgbox(format("Marina: {PLAYER}! Of all the beaches. I came here for a week of doing nothing, and I've been diving every morning.\pThere's a ring of whirlpools out in the strait, north of the way between Six and Seven Island, round an island nobody can reach. The fishermen say something big comes and goes there now.\pYou'll want this. It calms a whirlpool long enough to slip through."))
     giveitem(ITEM_HM05)
     setflag(FLAG_SEVII_GOT_WHIRLPOOL)
     msgbox(format("Marina: Teach it to a Water type and face the whirlpool. It calms as long as you're on that stretch of sea, then it starts up again.\pThe sea always gives back what you put into it. Go and see what it gives you."))

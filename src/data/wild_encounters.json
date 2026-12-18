@@ -36731,6 +36731,233 @@
           }
         },
         {
+          "map": "MAP_SEVII_WHIRL_SEA",
+          "base_label": "gSevii_SeviiWhirlSea",
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 58,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 63,
+                "species": "SPECIES_TENTACRUEL"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 55,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_KINGLER"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_QWILFISH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 59,
+                "max_level": 62,
+                "species": "SPECIES_SLOWBRO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_MAGMA_PASS",
+          "base_label": "gSevii_MtEmberMagmaPass",
+          "land_mons": {
+            "encounter_rate": 9,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_MAGMAR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_HEATMOR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_MAGMAR"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_COALOSSAL"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_COALOSSAL"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MAGMORTAR"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_VENTS",
+          "base_label": "gSevii_MtEmberVents",
+          "land_mons": {
+            "encounter_rate": 9,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_MAGMAR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_HEATMOR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 63,
+                "max_level": 65,
+                "species": "SPECIES_CENTISKORCH"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_CENTISKORCH"
+              },
+              {
+                "min_level": 65,
+                "max_level": 67,
+                "species": "SPECIES_MAGMORTAR"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_NINE_ISLAND",
           "base_label": "gSevii_NineIsland",
           "water_mons": {

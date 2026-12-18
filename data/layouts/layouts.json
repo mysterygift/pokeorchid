@@ -9242,6 +9242,105 @@
       "border_filepath": "data/layouts/SeviiLab_Machine/border.bin",
       "blockdata_filepath": "data/layouts/SeviiLab_Machine/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEVII_WHIRL_SEA",
+      "name": "SeviiWhirlSea_Layout",
+      "width": 40,
+      "height": 46,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiWhirl",
+      "border_filepath": "data/layouts/SeviiWhirlSea/border.bin",
+      "blockdata_filepath": "data/layouts/SeviiWhirlSea/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEVII_BRONZE_SHRINE",
+      "name": "SeviiBronzeShrine_Layout",
+      "width": 26,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiWhirl",
+      "border_filepath": "data/layouts/SeviiBronzeShrine/border.bin",
+      "blockdata_filepath": "data/layouts/SeviiBronzeShrine/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_EMBER_VENTS",
+      "name": "MtEmber_Vents_Layout",
+      "width": 34,
+      "height": 46,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiEmber",
+      "border_filepath": "data/layouts/MtEmber_Vents/border.bin",
+      "blockdata_filepath": "data/layouts/MtEmber_Vents/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_EMBER_TIN_SHRINE",
+      "name": "MtEmber_TinShrine_Layout",
+      "width": 28,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiEmber",
+      "border_filepath": "data/layouts/MtEmber_TinShrine/border.bin",
+      "blockdata_filepath": "data/layouts/MtEmber_TinShrine/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_EMBER_MAGMA_PASS",
+      "name": "MtEmber_MagmaPass_Layout",
+      "width": 41,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiEmber",
+      "border_filepath": "data/layouts/MtEmber_MagmaPass/border.bin",
+      "blockdata_filepath": "data/layouts/MtEmber_MagmaPass/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_EMBER_MAGMA_PASS_DEPTHS",
+      "name": "MtEmber_MagmaPassDepths_Layout",
+      "width": 59,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiEmber",
+      "border_filepath": "data/layouts/MtEmber_MagmaPassDepths/border.bin",
+      "blockdata_filepath": "data/layouts/MtEmber_MagmaPassDepths/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UNDERWATER_SOVAL_TRENCH",
+      "name": "Underwater_SovalTrench_Layout",
+      "width": 20,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/Underwater_SovalTrench/border.bin",
+      "blockdata_filepath": "data/layouts/Underwater_SovalTrench/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SOVAL_TRENCH_ENTRANCE",
+      "name": "SovalTrench_Entrance_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/SovalTrench_Entrance/border.bin",
+      "blockdata_filepath": "data/layouts/SovalTrench_Entrance/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SOVAL_TRENCH_END",
+      "name": "SovalTrench_End_Layout",
+      "width": 27,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/SovalTrench_End/border.bin",
+      "blockdata_filepath": "data/layouts/SovalTrench_End/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

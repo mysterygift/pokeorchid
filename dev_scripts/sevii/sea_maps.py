@@ -152,6 +152,12 @@ def route_d():
     for x, y in top: s.g[y][x] = WATER
     s.deep -= top; pocket(s, 27, 20, 8, 8, deep={c for c in top if 20 <= c[1] < 28}); plug(s, ways[0], left=(0, 13), right=(0, 7))
     for x, y in was - s.deep: g[y][x] = WEED                          # the chasm floor under the rocks is weed, which you can't come up through
+    gap = {(x, y) for x in range(19, 23) for y in range(0, 3)}           # S11: a way north to Whirl Sea, through the reefs along the top
+    for y in range(3):
+        for x in range(17, 24):
+            o = STAMPS.get(s.g[y][x])
+            if o and {(x - o[0] + i, y - o[1] + j) for i in (0, 1) for j in (0, 1)} & gap: stamp(s.g, x - o[0], y - o[1], [[WATER] * 2] * 2)
+    s.boxes = getattr(s, 'boxes', set()) | {(x, y) for x in range(18, 24) for y in range(0, 4)}; plug(s, ways[0], left=(0, 13), right=(0, 7), up=(17, 24))
     return s, ways, (g, f)
 
 

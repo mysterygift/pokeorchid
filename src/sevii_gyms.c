@@ -1483,3 +1483,16 @@ void SeviiStory_StartWeather(void)
 {
     SetSavedWeather(SeviiStory_Weather(GetSavedWeather()));
 }
+
+// Orchid: Mt. Ember's steam is drawn with the fog weather, but it isn't fog in battle (S11, docs/orchid/sevii.md)
+bool32 SeviiSteam_IsHere(void)
+{
+    switch (gMapHeader.regionMapSectionId)
+    {
+    case MAPSEC_MT_EMBER:
+    case MAPSEC_TIN_SHRINE:
+    case MAPSEC_MAGMA_PASS:
+        return TRUE;
+    }
+    return FALSE;
+}

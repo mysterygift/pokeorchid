@@ -1688,6 +1688,24 @@
       "y": 13,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_BRONZE_SHRINE",
+      "name": "Bronze Shrine",
+      "height": 0,
+      "width": 0
+    },
+    {
+      "id": "MAPSEC_TIN_SHRINE",
+      "name": "Tin Shrine",
+      "height": 0,
+      "width": 0
+    },
+    {
+      "id": "MAPSEC_MAGMA_PASS",
+      "name": "Magma Pass",
+      "height": 0,
+      "width": 0
     }
   ]
 }

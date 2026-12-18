@@ -186,6 +186,9 @@ static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
     {MAPSEC_UNDERWATER_129,             MAPSEC_ROUTE_129},
     {MAPSEC_UNDERWATER_SOOTOPOLIS,      MAPSEC_SOOTOPOLIS_CITY},
     {MAPSEC_UNDERWATER_SEAFLOOR_CAVERN, MAPSEC_ROUTE_128},
+    {MAPSEC_BRONZE_SHRINE,              MAPSEC_SIX_SEVEN_STRAIT},
+    {MAPSEC_TIN_SHRINE,                 MAPSEC_MT_EMBER},
+    {MAPSEC_MAGMA_PASS,                 MAPSEC_MT_EMBER},
     {MAPSEC_SOVAL_TRENCH,               MAPSEC_SIX_SEVEN_STRAIT},
     {MAPSEC_AQUA_HIDEOUT,               MAPSEC_LILYCOVE_CITY},
     {MAPSEC_AQUA_HIDEOUT_OLD,           MAPSEC_LILYCOVE_CITY},
@@ -1281,6 +1284,8 @@ static enum RegionMapType GetVoyageRegionMapType(u32 mapSecId)
     case MAPSEC_CAPE_BRINK:
     case MAPSEC_BOND_BRIDGE:
     case MAPSEC_THREE_ISLE_PORT:
+    case MAPSEC_TIN_SHRINE:
+    case MAPSEC_MAGMA_PASS:
     case MAPSEC_MT_EMBER:
     case MAPSEC_BERRY_FOREST:
     case MAPSEC_EMBER_SPA:
@@ -1324,6 +1329,7 @@ static enum RegionMapType GetVoyageRegionMapType(u32 mapSecId)
     case MAPSEC_SOVAL_TRENCH:
     case MAPSEC_NINE_ISLAND:
     case MAPSEC_NAVEL_ROCK:
+    case MAPSEC_BRONZE_SHRINE:
     case MAPSEC_SIX_SEVEN_STRAIT:
         return REGION_MAP_SEVII67;
     case MAPSEC_EON_ISLAND:

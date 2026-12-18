@@ -583,12 +583,12 @@
 #define TRAINER_JACKSON_4                   557 // FREE
 #define TRAINER_JACKSON_5                   558 // FREE
 #define TRAINER_CATHERINE_1                 559
-#define TRAINER_JENNA                       560  // FREE (Sevii)
-#define TRAINER_SOPHIA                      561  // FREE (Sevii)
+#define TRAINER_BERTRAM                     560  // Sevii: Ember Vents (was TRAINER_JENNA)
+#define TRAINER_SORA                        561  // Sevii: Ember Vents (was TRAINER_SOPHIA)
 #define TRAINER_CATHERINE_2                 562 // FREE
 #define TRAINER_CATHERINE_3                 563 // FREE
 #define TRAINER_CATHERINE_4                 564 // FREE
-#define TRAINER_CATHERINE_5                 565 // FREE
+#define TRAINER_DUNSTAN                     565  // Sevii: Ember Vents (was TRAINER_CATHERINE_5)
 #define TRAINER_JORY                        566  // Route 407 (was TRAINER_JULIO)
 #define TRAINER_MORWENNA                    567  // Sevii: the sea between Six and Seven Island, in the lagoon (was TRAINER_GRUNT_SEAFLOOR_CAVERN_5)
 #define TRAINER_BRAN                        568  // Sevii: the sea between Four and Five Island, in the lagoon (was TRAINER_GRUNT_UNUSED)

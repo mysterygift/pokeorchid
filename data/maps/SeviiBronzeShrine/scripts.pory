@@ -1,0 +1,84 @@
+mapscripts SeviiBronzeShrine_MapScripts {
+    // Lugia rests here once the Sevii arc is over, and comes back until it's caught
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_SEVII_ARC_FINISHED) || flag(FLAG_SEVII_CAUGHT_LUGIA)) {
+            setflag(FLAG_TEMP_11)
+        }
+    }
+}
+
+text Sevii_Text_ShrineSage {
+    format("A great power has awoken in the world, and these two Pokémon have returned to these sacred shrines to rest in wait of the battle to come.")
+}
+
+script SeviiBronzeShrine_EventScript_SageStops {
+    if (flag(FLAG_SEVII_BRONZE_SAGE) || flag(FLAG_TEMP_11)) {
+        end
+    }
+    lockall
+    playse(SE_PIN)
+    applymovement(LOCALID_BRONZE_SAGE, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    msgbox(format("Through the whirlpools, and all the way in here. Then you'd better hear what I've been keeping."))
+    msgbox(Sevii_Text_ShrineSage)
+    setflag(FLAG_SEVII_BRONZE_SAGE)
+    releaseall
+}
+
+script SeviiBronzeShrine_EventScript_Sage {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_CAUGHT_LUGIA)) {
+        msgbox(format("It went with you. Then it saw something in you worth the trouble.\pThe shrine will keep. It's kept this long."))
+    } elif (!flag(FLAG_SEVII_ARC_FINISHED)) {
+        msgbox(format("Nobody's come in through the whirlpools in my lifetime. The bronze bell hasn't rung in longer than that."))
+    } else {
+        msgbox(Sevii_Text_ShrineSage)
+        setflag(FLAG_SEVII_BRONZE_SAGE)
+    }
+    release
+}
+
+script SeviiBronzeShrine_EventScript_Lugia {
+    lock
+    if (!flag(FLAG_SEVII_BRONZE_SAGE)) {
+        msgbox(Sevii_Text_ShrineSage)
+        setflag(FLAG_SEVII_BRONZE_SAGE)
+    }
+    msgbox(format("Lugia is resting with its wings folded. The air round it is very still."))
+    closemessage
+    playmoncry(SPECIES_LUGIA, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_LUGIA, 75)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_SEVII_CAUGHT_LUGIA)
+    }
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_BRONZE_LUGIA)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    if (flag(FLAG_SEVII_CAUGHT_LUGIA)) {
+        call(Sevii_EventScript_BothBirds)
+    } else {
+        msgbox(format("Lugia has gone out over the sea. It'll come back here to rest."))
+    }
+    release
+}
+
+// once Lugia and Ho-Oh are both caught, Soval Trench and Magma Pass open
+script Sevii_EventScript_BothBirds {
+    if (flag(FLAG_SEVII_CAUGHT_LUGIA) && flag(FLAG_SEVII_CAUGHT_HO_OH) && !flag(FLAG_SEVII_TRENCH_OPEN)) {
+        setflag(FLAG_SEVII_TRENCH_OPEN)
+        setvar(VAR_0x8004, 2)
+        setvar(VAR_0x8005, 2)
+        setvar(VAR_0x8006, 16)
+        setvar(VAR_0x8007, 3)
+        special(ShakeCamera)
+        waitstate
+        msgbox(format("The ground shook, far off and deep down. Something under the sea, and under the mountain, has turned over in its sleep."))
+    }
+    return
+}

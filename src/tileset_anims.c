@@ -42,6 +42,7 @@ static void TilesetAnim_BattleFrontierOutsideEast(u16);
 static void TilesetAnim_Underwater(u16);
 static void TilesetAnim_SootopolisGym(u16);
 static void TilesetAnim_TimahGym(u16);
+static void TilesetAnim_SeviiWhirl(u16);
 static void TilesetAnim_CorralGym(u16);
 static void TilesetAnim_BattlePark(u16);
 static void TilesetAnim_MoongroveGym(u16);
@@ -552,6 +553,31 @@ const u16 *const gTilesetAnims_TimahGym_Water[] = {
 };
 
 #define TIMAH_GYM_WATER_SLOT  1   // first animated tile in gTileset_TimahGym
+
+// Orchid: the whirlpools round the Bronze Shrine on Sevii (dev_scripts/sevii/whirlpool.py writes the frames and the slot count)
+const u16 gTilesetAnims_SeviiWhirl_Frame0[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/0.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame1[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/1.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame2[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/2.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame3[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/3.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame4[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/4.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame5[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/5.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame6[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/6.png", ".4bpp");
+const u16 gTilesetAnims_SeviiWhirl_Frame7[] = INCGFX_U16("data/tilesets/secondary/sevii_whirl/anim/whirl/7.png", ".4bpp");
+
+const u16 *const gTilesetAnims_SeviiWhirl[] = {
+    gTilesetAnims_SeviiWhirl_Frame0,
+    gTilesetAnims_SeviiWhirl_Frame1,
+    gTilesetAnims_SeviiWhirl_Frame2,
+    gTilesetAnims_SeviiWhirl_Frame3,
+    gTilesetAnims_SeviiWhirl_Frame4,
+    gTilesetAnims_SeviiWhirl_Frame5,
+    gTilesetAnims_SeviiWhirl_Frame6,
+    gTilesetAnims_SeviiWhirl_Frame7
+};
+
+#define SEVII_WHIRL_SLOT  1
+#define SEVII_WHIRL_TILES 24
+
 #define TIMAH_GYM_WATER_TILES 13
 
 const u16 *const gTilesetAnims_SootopolisGym_SideWaterfall[] = {
@@ -1184,6 +1210,13 @@ void InitTilesetAnim_TrainCarriage(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_TrainCarriage;
 }
 
+void InitTilesetAnim_SeviiWhirl(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_SeviiWhirl;
+}
+
 void InitTilesetAnim_TimahGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -1535,6 +1568,15 @@ static void TilesetAnim_MoongroveGym(u16 timer)
 {
     if (timer % 16 == 1)
         QueueAnimTiles_Pacifidlog_WaterCurrents(timer / 16);
+}
+
+static void TilesetAnim_SeviiWhirl(u16 timer)
+{
+    if (timer % 6 == 0)
+    {
+        u16 i = (timer / 6) % ARRAY_COUNT(gTilesetAnims_SeviiWhirl);
+        AppendTilesetAnimToBuffer(gTilesetAnims_SeviiWhirl[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + SEVII_WHIRL_SLOT)), SEVII_WHIRL_TILES * TILE_SIZE_4BPP);
+    }
 }
 
 static void TilesetAnim_TimahGym(u16 timer)
