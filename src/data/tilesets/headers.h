@@ -2838,3 +2838,15 @@ const struct Tileset gTileset_KantuCaveIce =
     .metatileAttributes = gMetatileAttributes_KantuCaveIce,
     .callback = NULL,
 };
+
+// Kantu Cave's first room from stage 5 (dev_scripts/water_plant/install_cave.py): the blocks of gTileset_Cave it uses, with the opening melted in its back wall and Team Torrent's machines
+const struct Tileset gTileset_KantuCaveOpened =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuCaveOpened,
+    .palettes = gTilesetPalettes_KantuCaveOpened,
+    .metatiles = gMetatiles_KantuCaveOpened,
+    .metatileAttributes = gMetatileAttributes_KantuCaveOpened,
+    .callback = NULL,
+};
