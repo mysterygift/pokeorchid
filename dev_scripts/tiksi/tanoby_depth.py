@@ -327,14 +327,19 @@ def put_meta(im, p, m, x, y):
     im.paste(t, (x * 16, y * 16))
 
 
-def lintel_line(im, cx, cy, flat):
-    """the line cut over the door: six Unown over the lintel's middle"""
-    a = Art(48, 16)
+def lintel_marks(a, flat):
+    """the six Unown of the line, into a 48 x 16 Art: the whole lintel, west to east"""
     marks = [["#.#", "#o#", "#.#"], ["###", ".o.", ".#."], ["#.", "#o", "##"], ["#.#", ".o.", "#.#"], [".#.", "#o#", ".#."], ["##", "o#", "##"]]
     x = 8                                                                     # cut into the plain stone above the band
     for g in marks:
         cut(a, x, 1, g, stroke=B4, lip=None if flat else S1)
         x += len(g[0]) + 3
+
+
+def lintel_line(im, cx, cy, flat):
+    """the line cut over the door: six Unown over the lintel's middle"""
+    a = Art(48, 16)
+    lintel_marks(a, flat)
     t = a.img()
     im.paste(t, ((cx - 1) * 16, cy * 16), t)
 
@@ -643,6 +648,14 @@ def lifted(art, dx=-1, dy=-2):
 def art_shadow(im, cx, cy, art, darker):
     """Emerald's town-building shadow for any piece: two rows under its foot and two columns down its right side, starting a
     little below its top at 45 degrees, one step darker in the ground's own colours, never under the piece itself"""
+    px = im.load()
+    for x, y in shadow_mask(art):
+        X, Y = cx * 16 + x, cy * 16 + y
+        px[X, Y] = darker.get(px[X, Y], px[X, Y])
+
+
+def shadow_mask(art):
+    """where art_shadow() shades, in the piece's own 16 x 48"""
     full = {(x, y) for y in range(art.h) for x in range(art.w) if art.px[y][x]}
     top = min(y for _, y in full)
     sh = set()
@@ -654,11 +667,7 @@ def art_shadow(im, cx, cy, art, darker):
         if row:
             r = max(row)
             sh |= {(r + i, y + i - 1) for i in (1, 2)} | {(r + 1, y), (r + 2, y)}
-    px = im.load()
-    for x, y in sh - full:
-        if 0 <= x < 16 and 0 <= y < 48:
-            X, Y = cx * 16 + x, cy * 16 + y
-            px[X, Y] = darker.get(px[X, Y], px[X, Y])
+    return {(x, y) for x, y in sh - full if 0 <= x < 16 and 0 <= y < 48}
 
 
 def put_piece(im, art, cx, cy_top, under, darker):
