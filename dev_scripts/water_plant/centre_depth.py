@@ -4,8 +4,8 @@ with gen 3"). centre_out.py keeps the first pass, which this is drawn beside.
 What the first pass got wrong, and what this one does instead:
 - The hall and both wings were front elevations: flat walls with a roof pasted on top. Here they are solids (depth.Stage): each plan is pulled up, the
   wings' outer corners are cut so their side faces show, and every line on a cut face climbs at 45 degrees.
-- The roof is a plain Gen 3 tiled roof, as the game's own houses have (Verdanturf's): one front slope with square ends, a lit ridge cap, tiles in columns
-  and courses, in General's roof tans. The owner turned the thatch down ("looks scuffed"). The gable over the doors is a roof of its own that runs back into it.
+- The roof is the Day Care's own (Route 117), lifted as it is from General: its ridge band, its red diamond tiles, its verges and eave, in General's
+  palette 1. The owner turned down the thatch and then tan tiles that still read as straw. The gable over the doors is a roof of its own in the same reds.
 - The garden roofs are flat tops with a timber kerb all round, and the kerb's fascia turns the corners with the walls.
 - The doors are one square, as the game's are: a 16 pixel frame round a 12 pixel pair of doors. The windows are 12 by 10, low on the wall.
 - The posts stand in front of the hall under the eaves, with lit tops. The eaves shade the wall below them.
@@ -92,50 +92,58 @@ def gable_height(x, y):
     return WALL + PITCH * (GABLE[1] - GABLE[0] + 1) / 2 - PITCH * abs(x - CX)
 
 
-# the owner on the thatch: "Visitors centre roof looks scuffed just give me a base gen 3 style roof". So a tiled roof as the game's own houses have
-# (Verdanturf's): tiles in columns down each slope, a course line every few rows, a lit ridge cap and a dark eave. In General's own roof tans
-# (palette 5, the Gym roofs' colours), so it costs no colour
-ROOF = {"front": (H2, H1, H3), "cap": (H0, H0, H1)}                    # base, lit stripe, line
+# the owner on the thatch, "Visitors centre roof looks scuffed just give me a base gen 3 style roof", then on tan tiles, "what about a version
+# without any thatch at all". So the Day Care's own roof (Route 117), lifted as it is: General's metatile 0x009 is its ridge band and 0x011 its
+# diamond tiles, both in General's palette 1, which every map has loaded, so it costs no colour. Its verges and eave are the Day Care's too
+def _vanilla_tile(n):
+    P = kit.pair("tosa_reserve_shrines")
+    im = Image.new("RGBA", (16, 16))
+    for k, entry in enumerate(P.meta(n)):
+        P.render_entry(im, entry, k % 4 % 2 * 8, k % 4 // 2 * 8, k >= 4)
+    return im.load()
 
 
-def tiles(along, across, tone):
-    """one slope's tiles: columns 4 wide across it, a course every 6 rows along it, each course's joints half a tile on"""
-    base, lit, line = ROOF[tone]
-    course = int(along // 6)
-    u = int(across + 2 * (course % 2)) % 4
-    if along % 6 >= 5:
-        return line
-    return line if u == 3 else lit if u == 0 else base
+RIDGE, DIAMONDS = _vanilla_tile(0x009), _vanilla_tile(0x011)
+LIT, RED, SHADE, OUT = (238, 148, 115), (222, 106, 98), (98, 98, 123), (65, 74, 106)   # palette 1's verge orange, lit red, slate and outline
+
+
+def roof_top():
+    """the screen row where the ridge band starts"""
+    y0, y1 = HALL[2] - EAVE, HALL[3] + EAVE
+    return round(G + (y0 + y1) / 2 - hip_height(CX, (y0 + y1) / 2))
 
 
 def roof_hip(x, y, z):
-    """the front slope's tiles in columns, a lit ridge cap along the top, the verges lit on the left and dark on the right"""
-    x0, x1, y0, y1 = HALL[0] - EAVE, HALL[1] + EAVE, HALL[2] - EAVE, HALL[3] + EAVE
+    """the Day Care's roof: its ridge band along the top, then its diamonds, lit verge on the left, slate verge on the right"""
+    x0, x1 = HALL[0] - EAVE, HALL[1] + EAVE
     sy = G + y - z
-    peak = hip_height(CX, (y0 + y1) / 2)
-    h = hip_height(x, y)
-    if x - x0 < 1:
-        return H0
-    if x1 - x < 1:
-        return SLATE
-    if h >= peak - 4:
-        return H1 if h < peak - 3 else ROOF["cap"][0]                 # the ridge cap, lit, with its own lower edge
-    return tiles(sy, x, "front")
+    r = int(sy) - roof_top()
+    if x - x0 < 1 or x1 - x < 1:
+        return OUT
+    if x - x0 < 3:
+        return LIT
+    if x1 - x < 3:
+        return SHADE
+    if r < 16:
+        return RIDGE[int(x) % 16, max(r, 0)][:3]
+    return DIAMONDS[int(x) % 16, int(sy) % 16][:3]
 
 
 def roof_gable(x, y, z):
-    """the gable's two slopes: plain courses, lit on the left and in shade on the right, either side of a clean ridge"""
+    """the gable over the doors in the Day Care's reds, with its verges down the sides and a ridge lit on the left"""
     sy = G + y - z
     if abs(x - CX) < 1:
-        return H0 if x < CX else H2
-    if x < CX:
-        return H2 if sy % 6 == 5 else H1
-    return SLATE if sy % 6 == 5 else H3
+        return LIT if x < CX else SHADE
+    if HALL[3] + EAVE - y < 3:
+        return LIT if x < CX else SHADE
+    if x < CX:                                                         # plain courses, so it stands clear of the diamonds behind it
+        return (205, 65, 82) if sy % 4 == 3 else RED
+    return SHADE if sy % 4 == 3 else (205, 65, 82)
 
 
 def cut_edge(x, n):
-    """the eave's edge, facing you: a lit lip, then the dark line under it"""
-    return (None, H0, H3, SLATE2)[n] if n <= 3 else None
+    """the eave's edge, facing you, as the Day Care's: a lit red line, slate, then the outline"""
+    return (None, RED, SHADE, SHADE, OUT)[n] if n <= 4 else None
 
 
 PLANTS = [(8, 40, C.BUSH), (8, 64, C.BLOOM), (88, 64, C.BUSH), (88, 40, C.BLOOM)]   # two to a garden, as on the first pass, on the 8 pixel grid
@@ -255,7 +263,7 @@ if __name__ == "__main__":
                ("Before, the whole grounds", up(S.crop(before), 2)), ("After, the whole grounds", up(S.crop(after), 2))] +
               [(c, up(C.vanilla(*q), 3)) for c, q in (("Emerald's own: the Weather Institute", ("Route119", 0, 23, 12, 33)), ("Emerald's own: the Day Care on Route 117", ("Route117", 44, 0, 57, 8)))], 1, 2, (
                   "The hall and its wings are now solids seen from above: their plans pulled up, the wings' outer corners cut so their ends show, every line on a cut face climbing at 45 degrees.",
-                  "The roof is a plain Gen 3 tiled roof, as Verdanturf's houses have: one front slope with square ends, a lit ridge cap and a dark eave, in General's own roof tans. No straw.",
+                  "The roof is the Day Care's own, lifted from General as it is: its ridge band, its red diamond tiles, its lit and slate verges and its eave, in General's palette 1, so it costs no colour. No straw anywhere.",
                   "The doors are one square with a 16 pixel frame, the windows 12 by 10 and low, as on the game's own houses. The posts and the decks' posts show their tops; the decks shade what's under their front edge.",
-                  "The gable over the doors is a roof of its own in the same tiles, lit on the left. The roof stays as low as on the last sheet.",
-                  "The banks, plants, trees, benches and notice boards are the Reserve's own and aren't redrawn. The plain roof costs fewer tiles than the thatch, so the gardens have their two plants each again: 488 of 496 tiles."))
+                  "The gable over the doors is a roof of its own in the Day Care's reds, plain courses lit on the left, so it stands clear of the diamonds. The roof stays as low as on the last sheet.",
+                  "The banks, plants, trees, benches and notice boards are the Reserve's own and aren't redrawn. The tiled roof costs fewer tiles than the thatch, so the gardens have their two plants each again: 493 of 496 tiles."))
