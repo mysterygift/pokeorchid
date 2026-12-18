@@ -1,8 +1,8 @@
 """Installs Tanoby Delta's approved perspective pass (18 Dec 2026), drawn by tanoby_depth.py:
 
 - the old pillar with its perspective fixed, and a building-style shadow (along the foot and up the right side, inside its
-  own cells): gTileset_TanobyDelta 0x20C-0x20E (the Delta outside; Sevii's Tanoby Ruins shares the tileset but places none)
-  and gTileset_TanobyChamber 0x39F-0x3A1, both redrawn in place
+  own cells): in gTileset_TanobyDelta, a new top (0x20F) over 0x20D-0x20E redrawn in place; 0x20C keeps its old look, as
+  Sevii's Tanoby Ruins uses it to shut its chamber doors. In gTileset_TanobyChamber, 0x39F-0x3A1 redrawn in place
 - the three stones in the middle chamber (TIME, SPACE, VOID), new metatiles on the old pillars' cells
 - the line cut over the doors (the lintel, shut or open), redrawn in place
 - the six worn squares round the Unown's ring, a new floor metatile
@@ -185,7 +185,10 @@ def main(write):
     # outside: palette 6 over General's sand (palette 5); one step darker in palette 5's sand ramp
     d = Set('tanoby_delta', 'general')
     pal6 = T.tsio.load_pal(os.path.join(TS, 'tanoby_delta_tiksi/palettes/06.pal'))
-    piece(d, (0x20C, 0x20D, 0x20E), pil, 6, pal6, 0x20C, {11: 12, 12: 13, 13: 14})
+    # the top is a new metatile: Sevii's Tanoby Ruins sets 0x20C in its seven chamber doorways as the stone that shuts them,
+    # so 0x20C keeps its old look. The middle and foot, placed only in the Delta, are redrawn where they are
+    TOP = 512 + len(d.metas)
+    piece(d, (TOP, 0x20D, 0x20E), pil, 6, pal6, 0x20C, {11: 12, 12: 13, 13: 14})
 
     # inside: palette 12 over the chamber floor (palette 7, chamber.STONE: 1 lightest .. 7)
     c = Set('tanoby_chamber', 'general')
@@ -227,6 +230,15 @@ def main(write):
     print('gTileset_TanobyChamber: %d tiles added, %d in all, %d metatiles' % (c.added, len(c.tiles), len(c.metas)))
 
     # the maps
+    ld, delta = read_map('TanobyDelta_Layout')
+    tops = 0
+    for y, r in enumerate(delta):
+        for x, v in enumerate(r):
+            if v & 1023 == 0x20C:
+                assert delta[y + 1][x] & 1023 == 0x20D
+                setm(delta, x, y, TOP)
+                tops += 1
+    assert tops == 6, tops
     lm, mid = read_map('TanobyDelta_Middle_Layout')
     for (x, y), k in (((6, 6), 'time'), ((16, 6), 'space'), ((11, 10), 'void')):
         for j in range(3):
@@ -252,6 +264,7 @@ def main(write):
     if not write:
         return d, c, mid, side, looks
     d.save()
+    write_rows(ld, delta)
     c.save()
     write_rows(lm, mid)
     write_rows(lc, side)
