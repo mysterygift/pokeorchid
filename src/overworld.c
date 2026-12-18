@@ -1,5 +1,6 @@
 #include "global.h"
 #include "desalination_plant.h"
+#include "kantu_cave.h"
 #include "overworld.h"
 #include "research.h"
 #include "radio.h"
@@ -1811,7 +1812,8 @@ bool32 MapHasNaturalLight(enum MapType mapType)
           || mapType == MAP_TYPE_CITY
           || mapType == MAP_TYPE_ROUTE
           || mapType == MAP_TYPE_OCEAN_ROUTE
-          || BoilerHall_HasOwnLight()));
+          || BoilerHall_HasOwnLight()
+          || KantuCave_HasOwnLight()));
 }
 
 bool32 CurrentMapHasShadows(void)

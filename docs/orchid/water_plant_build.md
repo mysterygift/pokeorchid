@@ -14,7 +14,7 @@ The plan is `docs/orchid/water_plant.md`. This file says what is in the game.
 | 1 | `WATER_PLANT_PETITION` | `FLAG_DESALINATION_PLANT_DESTROYED` is set |
 | 2, 3, 4 | `_APPROVED`, `_DIGGING`, `_BUILDING` | one, two and three of these are set, in any order: the sixth Badge, the control tower, the seventh Badge |
 | 5 | `WATER_PLANT_WARM_RIVER` | stage 4 has been seen |
-| 6, the rally | `WATER_PLANT_COURTNEY_BEATEN` | W6's flag is set. **It doesn't exist yet** |
+| 6, the rally | `WATER_PLANT_COURTNEY_BEATEN` | `FLAG_KANTU_COURTNEY_DEFEATED` is set (W6). Beating her sets the stage there and then |
 | 7, the plant by Inka City reopens | `WATER_PLANT_OPEN` | W7's flag is set. **It doesn't exist yet** |
 
 It goes up by one at most on each visit to a town. Houses, Gyms, stations and gatehouses don't count as leaving. Any other place outdoors does. `VAR_WATER_PLANT_TOWN` remembers which town the player is in, so that a visit is only counted once.
@@ -30,8 +30,8 @@ It goes up by one at most on each visit to a town. Houses, Gyms, stations and ga
 
 ### For the later phases
 
-- **W6 and W7** each put their flag in one of the two marked lines at the top of `src/water_plant.c`. Nothing else is needed for stages 6 and 7.
-- **Until then the story waits at stage 5,** so the water limits go on for ever, through the League and after it. Stages 6 and 7 can only be seen with the debug switch.
+- **W6 and W7** each put their flag in one of the two marked lines at the top of `src/water_plant.c`. W6's is in (`FLAG_KANTU_COURTNEY_DEFEATED`); W7's isn't yet.
+- **Until then the story waits at stage 6,** so the water limits go on for ever, through the League and after it. Stage 7 can only be seen with the debug switch.
 - **Scripts** read `var(VAR_WATER_PLANT_STATE)`. The new stage is already set when a town's `MAP_SCRIPT_ON_TRANSITION` runs.
 - **Frea's Gym, Waterfall and the Industrial Park** are as they were.
 
@@ -295,3 +295,34 @@ In the emulator, with `play_cave.py`, which plays the rooms by the proof's own s
 With `play_opened.py`: at stage 4 the first room is its old map square for square; at stage 5 it is `KantuCave_Opened` square for square; walking up the middle over the ice and into the opening reaches the Galleries' mat, and stepping off the mat comes back out of the opening at (9, 2), in the opened room.
 
 **Not tested:** the grunts the shortest way doesn't pass; play at an ordinary pace; a save in the cave.
+
+## W6: Courtney in the Spring, and afterwards (18 December 2026)
+
+### What's built
+
+- **The red light.** While the Spring's heater (bit 5) is on, every colour in the room goes by its brightness to a ramp from plum through crimson to orange, the same ramp sheet 9 was drawn with (`cave.py`'s `red()`). People take a little under half of it, as on the sheet, and the heater's own palette (12) stays as it is. It's in `src/kantu_cave.c`: the Spring counts as a map with natural light while the heater's on, and the game's time-of-day mixing (`TimeMixPalettes` in `palette.c`) hands its palettes to `KantuCave_MixLight` instead of tinting them, as the Desalination Plant's boiler hall does. Once the heater's off, the room is its own blue.
+- **Courtney** stands with her back to the player at (11, 10). Three triggers across the passage at y 13 start the scene: her lines as the plan has them, with the line about Shelly chosen by the Juran casino (`JURAN_CASINO_SHELLY` or later: she's left the team). If any of the five heaters before her is still on, she says "You have been turning my heaters off" instead of "five".
+- **The battle:** `TRAINER_COURTNEY_KANTU`, slot 624 (was `TRAINER_JAMES_4`, marked FREE): Torkoal (Drought) 45, Weezing (Levitate) 45, Houndoom (Flash Fire) 46, Coalossal (Steam Engine) 46, Camerupt (Solid Rock, Sitrus Berry) 47. Single, Aqua Admin, Torrent's music.
+- **Afterwards,** in one scene: Meru walks in behind the player, and the column lines. The player walks to the heater and turns it off, and the red light goes out. Courtney's lines about the gauge. Two Rangers come up either side of her; Meru's line, hers about zero, then where Matt is (Unit 2, at the Industrial Park, which W7 builds). The screen fades, and everybody has gone.
+- **It sets** `FLAG_KANTU_COURTNEY_DEFEATED` (0x2D9, was `FLAG_UNUSED_0x2D9`) and moves the story straight to stage 6 (`WATER_PLANT_COURTNEY_BEATEN`), so the Peak and the falls are cold again on the way down. `src/water_plant.c` counts the flag for stage 6 too.
+- **The heater** says it's cold from then on, and can't be lit. The Melt Hall's and the Galleries' heaters still work as before.
+- **Wild Pokémon** on Kantu Peak and in all four cave rooms, day and night, Lv. 42 to 46, only from stage 6 (`WaterPlant_NoWildMonsYet`, called by `GetCurrentMapWildMonHeaderId`). Peak: Swinub, Snover, Sneasel, Golbat, Snorunt, Delibird (Noctowl at night), Piloswine, Abomasnow, Glalie, Bergmite, Absol, Avalugg (Weavile at night). Cave: Golbat, Snorunt, Swinub, Spheal, Sneasel, Bergmite (Sableye at night), Piloswine, Sealeo, Glalie, Cryogonal, Avalugg and Walrein (Froslass and Weavile at night).
+- **Kantu Falls at stage 6:** the boy is furious ("Who turned the river back off?"), and the Water Board's sign says "Work here has stopped. See you by the sea." The sage gives a **Never-Melt Ice** once Courtney has gone (`FLAG_KANTU_SAGE_NEVER_MELT_ICE`, 0x468, was `FLAG_UNUSED_0x468`), after Waterfall if the player hasn't had it yet.
+
+### Not built yet
+
+- **Shelly's lines about Courtney** in the Juran casino (the plan's "Shelly's side of it"). They belong to the casino's scenes, so they're left for whoever looks after them.
+- **Courtney's goodbye** at the visitor centre, and the room itself: W6c.
+- **Unit 2** isn't open yet, though Courtney names it: W7.
+
+### Tested
+
+In the emulator, with `play_courtney.py`, at stage 5 with the five heaters before her off:
+
+- **The red light:** BG palettes 2 to 11 lit, the heater's palette 12 as loaded. 60 steps in the room and no wild Pokémon.
+- **The scene,** from the trigger to the fade: every line in order, the battle won, the heater turned off and the room back to its own colours, the Rangers in place either side of her.
+- **Afterwards:** her flag and her Trainer's flag set, stage 6, all six heaters off, nobody left in the room, the heater "cold", and a wild Pokémon (a Sneasel, Lv. 42) within the next steps. Into the room again: nobody, no red, no scene. Kantu Peak's layout is the frozen one.
+- `play_site.py falls 67`: at stage 6 the sage gives HM07 and then the Never-Melt Ice, and the sign reads "Work here has stopped. See you by the sea."; stage 7 as before. `play_cave.py` still solves both rooms.
+
+**Not tested:** the line for when Shelly has left Torrent; losing to her and coming back; the boy's stage 6 line; play at an ordinary pace.
+
