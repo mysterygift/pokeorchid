@@ -11,11 +11,13 @@ Badge (phase W4).
 
 ## Still open
 
-| | Question | Suggested |
-|---|---|---|
-| 1 | What finishing Palm's quests gives you | Each one changes a place for the better, and all six earn a partner Pokémon |
-| 2 | How many of the six the League asks for | Four |
-| 3 | How many Pokémon you must have caught before Palm's aide gives you Surf | Enough that a player who catches as they go has it by Senoko City |
+Nothing in this plan waits for an answer except section 10 (the Deoxys and Jirachi voyage), which is an idea for the owner
+to react to.
+
+**Decided later on 18 December:** Palm's quests give a mix of A and B below: mostly new lines from people and nudges
+towards side adventures round the region, and sometimes a Ranger opening a new area with different Pokémon. The League
+asks for **four** of the six. Palm's aide gives Surf once **30** species are registered in the Pokédex, and one catch
+registers a species (cataloguing is already gone on dev).
 
 **Decided on 18 December:** Cut is only sold at the casino. Surf comes from one of Palm's aides in a gatehouse once you've
 caught enough Pokémon. Marina gives Whirlpool, on holiday at Resort Gorgeous on Five Island. Waterfall needs a stamp.
@@ -37,7 +39,7 @@ there. **What Palm learns is the owner's (decided late on 17 December).**
 
 - **If you have no farm by the seventh Badge,** Palm rings and suggests you meet Uncle Seng, an old friend who counts
   Pokémon for the research.
-- **The League:** the guard wants Palm's signature as well as eight Badges. Palm signs after enough quests, at an
+- **The League:** the guard wants Palm's signature as well as eight Badges. Palm signs after **four** of the six quests (decided), at an
   evening in the lab where the findings are read out.
 - **Afterwards:** the findings hang on a wall of their own in the visitor centre at Kantu Falls (the water plant session
   is keeping it free), and Palm meets you off the boat from Tiksi.
@@ -45,7 +47,10 @@ there. **What Palm learns is the owner's (decided late on 17 December).**
 - **Hooks for later:** Elm's reply, the Absol and the Stunfisk can each lead somewhere. The Stunfisk fits Team Torrent,
   which dumped the Pokémon it couldn't sell.
 
-**What they give you (open, question 1)**
+**What they give you (decided 18 December: a mix of A and B)**
+
+The owner: A is mostly new dialogue, or people nudging you towards side adventures round the region. B is a new area that
+a Ranger opens for you, with different Pokémon in it. C is not used.
 
 - **A. The place changes.** The tunnels get fans and clean lamps, the frogs sing again, and so on, with one useful item
   each time. Today's tasks are the only way to get a Leaf Stone or a Prism Scale before the League, so those two should be
@@ -61,7 +66,7 @@ something new, so most come from the Gym Leader who checks you. City Hall shows 
 
 | Move | How you get it | Where you may use it before you're certified | Certified by |
 |---|---|---|---|
-| **Surf** | One of Palm's aides, in a gatehouse, once you've caught enough Pokémon (question 3). As in FireRed and LeafGreen, the aides wait in gatehouses and reward your catches | Inside Mo's Gym, on a temporary licence | Mo, when you win his Badge |
+| **Surf** | One of Palm's aides, in a gatehouse, once **30** species are registered in your Pokédex (decided). As in FireRed and LeafGreen, the aides wait in gatehouses and reward your catches | Inside Mo's Gym, on a temporary licence | Mo, when you win his Badge |
 | **Dive** | A diver at home in a house on a route near Corral City that's already open to you. "Do you love the sea?" Yes: "Then you'll love this," and the HM. No: "You'll come to love it," and the HM | Inside Marina's Gym | Marina, when you win her Badge |
 | **Waterfall** | The sage at Kantu Falls, when the river turns warm (built, W4) | | Needs its own stamp (decided). Larry's, as his Badge is what lets you use it |
 | **Cut** | Only bought from the casino in Juran City, once Tycoon Lee's story is over (decided: nobody else gives it) | | |
@@ -324,11 +329,11 @@ The owner is open to a new event among the old sailor's voyages from Wavebreak T
 
 | Phase | What | Waits for |
 |---|---|---|
-| **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, with its east side blocked by rock Pokémon at both ends until the fifth Badge, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is the Sevii session's | Question 3 |
+| **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, with its east side blocked by rock Pokémon at both ends until the fifth Badge, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is on dev from the Sevii session (S11) | Nothing |
 | **G3** | City Hall, mostly for world building, and the evening with the key card | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |
-| **G7** | Palm's six quests, the League's check and the findings | Questions 1 and 2. W6 and W7 for the findings wall |
+| **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings | W7 for the findings wall |
 | **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
 | **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
