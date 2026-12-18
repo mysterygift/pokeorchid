@@ -4,7 +4,7 @@ with gen 3"). centre_out.py keeps the first pass, which this is drawn beside.
 What the first pass got wrong, and what this one does instead:
 - The hall and both wings were front elevations: flat walls with a roof pasted on top. Here they are solids (depth.Stage): each plan is pulled up, the
   wings' outer corners are cut so their side faces show, and every line on a cut face climbs at 45 degrees.
-- The thatch is a hip roof drawn in full over the hall's plan, steep, so its back slope is out of sight, as on the game's own steep roofs. The gable over
+- The thatch is a hip roof drawn in full over the hall's plan, just steep enough that its back slope is out of sight, as on the game's own roofs. The gable over
   the doors is a roof of its own that runs back into it, with the cut edge of the thatch following its slopes.
 - The garden roofs are flat tops with a timber kerb all round, and the kerb's fascia turns the corners with the walls.
 - The doors are one square, as the game's are: a 16 pixel frame round a 12 pixel pair of doors. The windows are 12 by 10, low on the wall.
@@ -30,7 +30,7 @@ H0, H1, H2, H3, SLATE, SLATE2 = C.H0, C.H1, C.H2, C.H3, C.SLATE, C.SLATE2
 G = 39                                                                  # screen row = G + y - z
 FRONT = 88                                                              # every front wall stands on plan row 88, screen row 127
 WALL, WING = 36, 32                                                     # the hall's walls and the wings', in pixels
-PITCH = 2.0                                                             # the thatch: steep, so its back slope can't be seen
+PITCH = 1.25                                                            # the thatch: the owner, "too high still make it shallower" (it was 2). Above 1, so its back slope stays out of sight
 HALL = (24, 87, 44, FRONT)                                              # wider than deep, so the ridge runs across, as on the game's own roofs
 EAVE = 4
 GABLE = (32, 79)                                                        # the gable's eaves, either side of the doors
@@ -153,7 +153,8 @@ def building():
     # the beam across the gable's foot, then what's on the front faces
     rect(a, GABLE[0] + 1, 127 - WALL - 3, GABLE[1] - 1, 127 - WALL, T1), rect(a, GABLE[0] + 1, 127 - WALL - 3, GABLE[1] - 1, 127 - WALL - 3, T0)
     rect(a, GABLE[0] + 1, 127 - WALL, GABLE[1] - 1, 127 - WALL, T4)
-    C.emblem(a, 56, 127 - 49)
+    apex = gable_height(CX, 0)
+    C.emblem(a, 56, 127 - round(WALL + .42 * (apex - WALL)))           # in the gable's widest part, clear of its thatch
 
     for x in (34, 66, 10, 90):                                         # windows: 12 by 10, low on the wall
         window(a, x, 108)
@@ -242,6 +243,7 @@ if __name__ == "__main__":
                ("Before, the whole grounds", up(S.crop(before), 2)), ("After, the whole grounds", up(S.crop(after), 2))] +
               [(c, up(C.vanilla(*q), 3)) for c, q in (("Emerald's own: the Weather Institute", ("Route119", 0, 23, 12, 33)), ("Emerald's own: the Day Care on Route 117", ("Route117", 44, 0, 57, 8)))], 1, 2, (
                   "The hall and its wings are now solids seen from above: their plans pulled up, the wings' outer corners cut so their ends show, every line on a cut face climbing at 45 degrees.",
-                  "The steep thatch is drawn in full and hides its own back slope. The gable over the doors is a roof of its own, and the thatch's cut edge follows its slopes.",
+                  "The thatch is drawn in full and hides its own back slope. The gable over the doors is a roof of its own, and the thatch's cut edge follows its slopes.",
                   "The doors are one square with a 16 pixel frame, the windows 12 by 10 and low, as on the game's own houses. The posts and the decks' posts show their tops; the decks shade what's under their front edge.",
-                  "The thatch, banks, plants, trees, benches and notice boards are the Reserve's own and aren't redrawn. The gardens have one plant each, not two: four would need more tiles than the set has (494 of 496 with two)."))
+                  "The thatch is lower than on the last sheet: it climbs 5 pixels for every 4 in, where it climbed 8, so it stands about 20 pixels lower.",
+                  "The thatch, banks, plants, trees, benches and notice boards are the Reserve's own and aren't redrawn. The gardens have one plant each, not two: four would need more tiles than the set has (493 of 496 with two)."))

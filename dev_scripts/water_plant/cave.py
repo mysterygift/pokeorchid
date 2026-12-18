@@ -148,9 +148,11 @@ def first_room(changed):
 
 BASE = "changu_base"                                                    # Torrent's hideout under Changu Airport: its machines, already redrawn like vanilla's
 # the owner on sheet 4: "a normal cave opening not that weird arch. no need for the wire either, but some generic machinery and tech in here might be good"
+# every piece whole, as it stands in the hideout (ChanguAirport_HiddenBase): the owner on V2, "cleanup the cut inhalf machines"
 MACHINES = [((12, 2), ((0x228, 0x229), (0x238, 0x239))),                # a water tank with its pump, right of the opening
-            ((5, 2), ((0x26B, 0x269, 0x267),)),                         # a server rack, a control panel and a screen, along the back wall
-            ((2, 6), ((0x247, 0x248),)), ((14, 4), ((0x249, 0x24A),))]  # drums, and crates on pallets
+            ((5, 2), ((0x26C, 0x279, 0x26B), (0x274, 0x2C8, 0x2C4))),   # a bank of three cabinets, two squares tall, along the back wall
+            ((2, 6), ((0x247, 0x248),)),                                # drums: one square each
+            ((14, 5), ((0x241, 0x242), (0x249, 0x24A)))]                # crates stacked on two pallets
 
 
 def ice_hole(n):
@@ -198,7 +200,7 @@ def first_room_v2():
                 m.solid[y0 + j][x0 + i] = True
     shadow(m.im, layer)
     m.im.alpha_composite(layer)
-    m.art(A.puddle(1), (cx - 3) * 16, 3 * 16, ("puddle", 1)), m.art(A.puddle(0), (cx + 3) * 16, 11 * 16, ("puddle", 0))
+    m.art(A.puddle(1), (cx + 1) * 16, 3 * 16, ("puddle", 1)), m.art(A.puddle(0), (cx + 3) * 16, 11 * 16, ("puddle", 0))   # meltwater by the opening
     m.who(kit.person("brendan/walking", "up"), cx, 2, False)
     return m
 
