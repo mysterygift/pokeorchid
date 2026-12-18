@@ -508,7 +508,7 @@ def chamber_rooms():
     return stones, room, four
 
 
-if __name__ == '__main__' and '--fix' not in sys.argv:
+if __name__ == '__main__' and not {'--fix', '--final'} & set(sys.argv):
     os.makedirs(OUT, exist_ok=True)
     b, m = outside()
     st, room, four = chamber_rooms()
@@ -627,3 +627,105 @@ def pillar_fix_sheet():
 
 if __name__ == '__main__' and '--fix' in sys.argv:
     pillar_fix_sheet()
+
+
+# ------------------------------------------------------------------ the owner's pick (18 Dec): the fixed old pillar, and the rest kept
+def lifted(art, dx=-1, dy=-2):
+    """moved up and left, so a building-style shadow fits inside the piece's own cells"""
+    b = Art(art.w, art.h)
+    for y in range(art.h):
+        for x in range(art.w):
+            if art.px[y][x] and 0 <= x + dx < art.w and 0 <= y + dy < art.h:
+                b.px[y + dy][x + dx] = art.px[y][x]
+    return b
+
+
+def art_shadow(im, cx, cy, art, darker):
+    """Emerald's town-building shadow for any piece: two rows under its foot and two columns down its right side, starting a
+    little below its top at 45 degrees, one step darker in the ground's own colours, never under the piece itself"""
+    full = {(x, y) for y in range(art.h) for x in range(art.w) if art.px[y][x]}
+    top = min(y for _, y in full)
+    sh = set()
+    for x in {x for x, _ in full}:
+        b = max(y for X, y in full if X == x)
+        sh |= {(x + i, b + j) for i in (0, 1) for j in (1, 2)}
+    for y in range(top + 3, art.h):
+        row = [x for x, Y in full if Y == y]
+        if row:
+            r = max(row)
+            sh |= {(r + i, y + i - 1) for i in (1, 2)} | {(r + 1, y), (r + 2, y)}
+    px = im.load()
+    for x, y in sh - full:
+        if 0 <= x < 16 and 0 <= y < 48:
+            X, Y = cx * 16 + x, cy * 16 + y
+            px[X, Y] = darker.get(px[X, Y], px[X, Y])
+
+
+def put_piece(im, art, cx, cy_top, under, darker):
+    im.paste(under, (cx * 16, cy_top * 16))
+    art_shadow(im, cx, cy_top, art, darker)
+    t = art.img()
+    im.paste(t, (cx * 16, cy_top * 16), t)
+
+
+def combined_sheets():
+    pd = pair('tanoby_delta', True)
+    pil = fixed_pillar(old_pillar(pd))
+    stones = {k: lifted(stone(k)) for k in ('time', 'space', 'void')}
+    p = pair('tanoby_chamber')
+    plain = Image.new('RGB', (16, 48))
+    for k in range(3):
+        put_meta(plain, p, 0x333, 0, k)
+    mids = cells('TanobyDelta_Middle_Layout')
+    before_m = draw(p, mids)
+    base = darker_of(before_m, (5 * 16, 19 * 16, 18 * 16, 27 * 16))
+    m = before_m.copy()
+    for (x, y), k in (((6, 6), 'time'), ((16, 6), 'space'), ((11, 10), 'void')):
+        put_piece(m, stones[k], x, y - 2, plain, base)
+    for x, y in ((4, 20), (18, 20), (4, 25), (18, 25)):
+        put_piece(m, pil, x, y - 2, plain, base)
+    lintel_line(m, 11, 16, False)
+    lintel_line(m, 11, 2, False)
+    for c in ((11, 20), (15, 22), (15, 25), (11, 26), (7, 25), (7, 22)):
+        floor_square(m, *c, base, {}, worn=(2, 5))
+    bg = before_m.getpixel((8 * 16 + 8, 21 * 16 + 8))
+    pieces = [('TIME', on_bg(stones['time'].img(), bg)), ('SPACE', on_bg(stones['space'].img(), bg)), ('VOID', on_bg(stones['void'].img(), bg)),
+              ('pillar', on_bg(pil.img(), bg))]
+    pieces = [(n, i.resize((i.width * 3, i.height * 3), Image.NEAREST)) for n, i in pieces]          # 6x on the sheet
+    mid = board('Tanoby Delta, middle chamber: the fixed pillar, the three stones, the line over the doors, the six squares',
+                'TIME, SPACE and VOID stand where the old pillars were, on the same cells, and are read the same way. Every shadow runs along '
+                'the foot and up the right side, inside the piece\'s own cells.', [
+                    ('The pieces', pieces), ('The room', [('Before', before_m), ('After', m)])], 2)
+    sides = cells('TanobyDelta_Chamber_Layout')
+    before_s = draw(p, sides)
+    GEM_R, GEM_B, PIT, ROUGH = (0x326, 0x327, 0x348, 0x349), (0x31E, 0x31F, 0x34A, 0x34B), 0x2FE, 0x31B
+    looks = {
+        'TIME': [((x, y), ROUGH) for x, y in ((9, 4), (12, 5), (13, 7), (12, 9), (6, 9), (5, 7), (6, 5))],
+        'SPACE': [((x, y), m_) for (x, y), m_ in zip(((5, 5), (13, 5), (6, 8), (12, 8), (11, 4)), GEM_B + (GEM_B[0],))],
+        'VOID': [((x, y), PIT) for x, y in ((6, 5), (12, 5), (5, 7), (13, 7), (7, 9), (11, 9))],
+        'HEART': [((x, y), m_) for (x, y), m_ in zip(((5, 5), (13, 5), (6, 8), (12, 8), (7, 4)), GEM_R + (GEM_R[0],))],
+    }
+    crop = (3 * 16, 2 * 16, 16 * 16, 24 * 16)
+    r = [('Before (all four)', before_s.crop(crop))]
+    for name, marks in looks.items():
+        im = before_s.copy()
+        for y in range(3, 11):
+            for x in range(4, 15):
+                if sides[y][x] == ROUGH:
+                    put_meta(im, p, 0x333, x, y)
+        for (x, y), m_ in marks:
+            put_meta(im, p, m_, x, y)
+        for x, y in ((4, 16), (14, 16), (4, 20), (14, 20)):
+            put_piece(im, pil, x, y - 2, plain, base)
+        lintel_line(im, 9, 12, False)
+        r.append((name, im.crop(crop)))
+    four = board('Tanoby Delta: four side chambers, four rooms', 'Same shape, door, Unown, item and ways out. TIME: worn floor in a ring. '
+                 'SPACE: blue crystals. VOID: pits. HEART: red crystals. All from pieces the tileset already has.\n'
+                 'The fixed pillar and the line over the door in each.', [('', r)], 2)
+    mid.save(os.path.join(OUT, 'tanoby_final_middle.png'))
+    four.save(os.path.join(OUT, 'tanoby_final_side_rooms.png'))
+    print(mid.size, four.size, 'stones tiles', tiles_used(list(stones.values())), 'off', check(list(stones.values()) + [pil]))
+
+
+if __name__ == '__main__' and '--final' in sys.argv:
+    combined_sheets()
