@@ -561,15 +561,20 @@ def fixed_pillar(old):
         for x in range(a.w):
             if a.px[y][x] == B5:
                 a.px[y][x] = S2
-    return outline(a, dark=B5, lit=B3)
+    outline(a, dark=B5, lit=B3)
+    for r in a.px:                                              # 1 px to the left, so the shade on its right fits in the cell
+        r[:] = r[1:] + [None]
+    return a
 
 
 def foot_shadow(im, cx, cy, darker):
-    """a band of shade along the foot, as under Gen 3 buildings: the two rows under the pillar, one step darker in the ground's
-    own colours, its ends clipped; all inside the pillar's bottom cell"""
+    """shade along the foot and up the right side, as Emerald's town buildings cast it: one step darker in the ground's own
+    colours, the right strip starting a little below the top at 45 degrees; all inside the pillar's own three cells"""
     px = im.load()
-    for y, xs in ((46, range(2, 15)), (47, range(3, 14))):
-        for x in xs:
+    cells = {(x, y) for y in (46, 47) for x in range(1, 16)} - {(1, 47)}
+    cells |= {(x, y) for x in (14, 15) for y in range(9 + (x - 14), 46)}
+    for x, y in cells:
+        if True:
             X, Y = cx * 16 + x, cy * 16 + y
             px[X, Y] = darker.get(px[X, Y], px[X, Y])
 
@@ -610,7 +615,7 @@ def pillar_fix_sheet():
         rows.append((name, [('Before', b.crop(c)), ('After', a.crop(c))]))
     pieces = board('Tanoby Delta: the old pillar, perspective fixed', 'Built as a solid with its corners cut: the top face shows, with a lit front edge, and a narrow lit side on the left and a dark one on the right.\n'
                    'The front is the old one, row for row. Outline grey along the top and left, navy on the right and the foot.\n'
-                   'The shadow is a band along the foot, as under buildings, inside the pillar\'s own cell. '
+                   'The shadow runs along the foot and up the right side, as under Emerald\'s town buildings, inside the pillar\'s own cells. '
                    'Same cells, collision and letters. %d tiles (the old one used %d). Colours outside its palette: %d.' % (
                        tiles_used([new]), tiles_used([old]), check([new])), rows[:1], 8)
     maps = board('Tanoby Delta: the old pillar, perspective fixed, in the maps', 'Before and after. The chambers draw the same pillar.',
