@@ -15,12 +15,11 @@ Badge (phase W4).
 |---|---|---|
 | 1 | What finishing Palm's quests gives you | Each one changes a place for the better, and all six earn a partner Pokémon |
 | 2 | How many of the six the League asks for | Four |
-| 3 | Uncle Seng gives you Cut at the end of the farm's first quests today, and the farm's overgrown land needs it. Should Cut be the casino's alone? | Seng keeps lending Scyther for the farm's brush, and Cut itself is only sold at the casino |
-| 4 | Who hands over Surf when you reach Senoko City | Mo's Gym guide, at the city gate, with the temporary licence for the Gym |
-| 5 | Who gives Whirlpool on Sevii | Somebody on the sea route by Whirl Sea, agreed with the Sevii session |
-| 6 | Whether Waterfall needs a stamp of its own | No stamp. Larry's Badge is enough, as it is now |
-| 7 | How Stern's trust is earned before he tells you about Holon | A battle at his home in Corral City, once Tiksi and Choi's part two are done |
-| 8 | Whether Deoxys is what fell on Holon long ago | Yes, and kept for after the story |
+| 3 | How many Pokémon you must have caught before Palm's aide gives you Surf | Enough that a player who catches as they go has it by Senoko City |
+
+**Decided on 18 December:** Cut is only sold at the casino. Surf comes from one of Palm's aides in a gatehouse once you've
+caught enough Pokémon. Marina gives Whirlpool, on holiday at Resort Gorgeous on Five Island. Waterfall needs a stamp.
+Stern's trust is earned by finishing the Tiksi story. Deoxys isn't used in Holon.
 
 ## 1. Palm's quests
 
@@ -62,16 +61,19 @@ something new, so most come from the Gym Leader who checks you. City Hall shows 
 
 | Move | How you get it | Where you may use it before you're certified | Certified by |
 |---|---|---|---|
-| **Surf** | On reaching Senoko City (who gives it is question 4) | Inside Mo's Gym, on a temporary licence | Mo, when you win his Badge |
+| **Surf** | One of Palm's aides, in a gatehouse, once you've caught enough Pokémon (question 3). As in FireRed and LeafGreen, the aides wait in gatehouses and reward your catches | Inside Mo's Gym, on a temporary licence | Mo, when you win his Badge |
 | **Dive** | A diver at home in a house on a route near Corral City that's already open to you. "Do you love the sea?" Yes: "Then you'll love this," and the HM. No: "You'll come to love it," and the HM | Inside Marina's Gym | Marina, when you win her Badge |
-| **Waterfall** | The sage at Kantu Falls, when the river turns warm (built, W4) | Anywhere, with Larry's Badge | Larry (question 6) |
-| **Cut** | Bought from the casino in Juran City once Tycoon Lee's story is over (question 3) | | |
+| **Waterfall** | The sage at Kantu Falls, when the river turns warm (built, W4) | | Needs its own stamp (decided). Larry's, as his Badge is what lets you use it |
+| **Cut** | Only bought from the casino in Juran City, once Tycoon Lee's story is over (decided: nobody else gives it) | | |
 | **Strength** | A hiker partway through the second part of Mt. Batok | | |
-| **Whirlpool** | A new HM, for the whirlpools round the Bronze Shrine on Sevii (question 5) | | |
+| **Whirlpool** | A new HM, for the whirlpools round the Bronze Shrine on Sevii. **Marina,** Corral City's Gym Leader, gives it while she's on holiday at Resort Gorgeous on Five Island | | |
 | **Rock Smash** | Not at this stage. Later, perhaps a boy on a beach who smashes rocks with his Machop to find treasure | | |
 | **Fly** | Never given | | |
 | **Flash** | Never given | | |
 
+- **Uncle Seng stops giving Cut.** Today it's the reward for the farm's last early quest. The farm's light brush can
+  still be cleared by any Pokémon that knows Cut, or by the Scyther and Scizor the farm already uses, and the quest needs
+  another reward.
 - **Southern Tosa needs water.** Surf should open routes that can only be crossed by sea. Today nothing in the south needs
   it, so this phase adds a sea route or two, or water ways off the routes that are there.
 - **Captain Hassan and Uncle Raj,** who hand out Surf and Dive today, were placeholders. Hassan can stay in Senoko as
@@ -267,15 +269,15 @@ are set in Holon. Worth using, to be checked against the cards themselves:
   Circle.
 - **Crystal Guardians:** Pokémon with crystal bodies that take in any kind of energy.
 - **Dragon Frontiers:** Holon's Delta dragons.
-- **Holon Phantoms:** Deoxys, a visitor from space, which could explain where Holon's energy first came from.
+- **Holon Phantoms** featured Deoxys, but **Deoxys isn't used in Holon** (decided). It may get an event of its own (section 10).
 
 ### How you find it
 
 1. **After Matt, in Tiksi.** On the voyage home, Stern sees one of your Pokémon and says he once saw one like it with the
    wrong colours and the wrong type, a long way from anywhere. He won't say more.
-2. **Earning his trust.** Stern has carried you through Tiksi and Choi's part two. Once both are done, he invites you to
-   his home in Corral City (a house there that isn't used yet). He wants a proper battle first, captain to Trainer.
-3. **At his home.** Win, and he shows you an ancient map he found as a young sailor. It led him to Holon, a hidden land
+2. **Earning his trust (decided).** Finishing the Tiksi story earns it. Once Matt is beaten, Stern invites you to his
+   home in Corral City (a house there that isn't used yet).
+3. **At his home,** he shows you an ancient map he found as a young sailor. It led him to Holon, a hidden land
    kept apart from the troubles of the world and protected by an energy that wells up from its Power Spots. He has kept
    it secret for thirty years. He sails you there himself from Wavebreak, because the old sailor's boat now waits for the
    Sevii Arc.
@@ -295,18 +297,29 @@ behind Faba's tower, found in Faba's papers in Pak's last part (P2).
 | **The second cave** (new, under the east dome) | Sealed | **The dragons' hollow.** Delta dragons, and a floor of iron and magnetite that pulls the player along, like Holon's magnetic field. At the end, the second half of the legend, and something worse: a cable running out of the rock and up towards the tower. Faba isn't studying the Power Spot, he's draining it |
 | **The Research Tower** | Visitors on 1F, Faba and his machines on 2F | 1F gets displays on the Delta Species. The Researcher on the stairs has turned you away before. Shown what's in the second cave, she lets you up. On 2F, three machines each drink from one pillar. Switch them off one by one past Faba's staff, then battle Faba |
 
-**The legend, told across the two caves:** long ago something fell from the sky onto Holon and stayed in the ground as
-energy. Wherever it welled up, Pokémon changed. The first people built the pillars to share it out, and sealed the records
-in the domes so that nobody would ever take it all. (If Deoxys is used, it's what fell.)
+**The legend, told across the two caves:** long ago the energy welled up out of Holon's ground. Wherever it rose,
+Pokémon changed. The first people built the pillars to share it out, and sealed the records in the domes so that nobody
+would ever take it all.
 
 **Afterwards:** the fields green again, both caves stay open with their Pokémon, Cynthia's battle at the lake can happen,
 and Faba gets away, which is how he turns up on Sevii.
+
+## 10. A Wavebreak voyage for Deoxys and Jirachi (an idea, 18 December)
+
+The owner is open to a new event among the old sailor's voyages from Wavebreak Town, with **Deoxys, Jirachi, the Wish Tag
+(or a wishing rock) and the moon.** Nothing is planned yet. A starting point to react to:
+
+- An old Wish Tag turns up, and the old sailor knows a rock far out at sea where people used to leave wishes on the night
+  of a full moon.
+- On a full-moon night (the game's clock) the voyage goes there. Jirachi wakes to grant one wish, and something answers
+  from the sky. Deoxys lands, drawn by the same light.
+- Jirachi can be caught that night, and Deoxys is battled or caught on the rock afterwards.
 
 ## Order of building
 
 | Phase | What | Waits for |
 |---|---|---|
-| **G2** | Moves and stamps: Surf at Senoko with a temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, Cut at the casino, Whirlpool as HM05, the Permit's stamp page, the Mt. Drake repairs | Questions 3 to 6 |
+| **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is the Sevii session's | Question 3 |
 | **G3** | City Hall, mostly for world building, and the evening with the key card | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |
@@ -317,9 +330,10 @@ and Faba gets away, which is how he turns up on Sevii.
 | **G11** | Tiksi's climbing race | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
 | **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then | G12, and Holon (G16) |
-| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 and question 7 |
+| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
+| **G17** | The Wavebreak voyage for Deoxys and Jirachi | The owner's go-ahead on section 10 |
 
 ## To check while building
 
