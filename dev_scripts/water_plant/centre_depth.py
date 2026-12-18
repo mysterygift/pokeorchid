@@ -6,7 +6,7 @@ What the first pass got wrong, and what this one does instead:
   wings' outer corners are cut so their side faces show, and every line on a cut face climbs at 45 degrees.
 - The roof is the Day Care's own (Route 117), lifted as it is from General: its ridge band, its red diamond tiles, its verges and eave, in General's
   palette 1. The owner turned down the thatch and then tan tiles that still read as straw. The gable over the doors is a roof of its own in the same reds.
-- The garden roofs are flat tops with a timber kerb all round, and the kerb's fascia turns the corners with the walls.
+- The wings are roofed in the Day Care's tiles too, as its roof lies on its own building, with its eave under them: no gardens (the owner).
 - The doors are one square, as the game's are: a 16 pixel frame round a 12 pixel pair of doors. The windows are 12 by 10, low on the wall.
 - The posts stand in front of the hall under the eaves, with lit tops. The eaves shade the wall below them.
 - The decks' posts have tops you can see, and the boardwalk and bridge drop a shadow on the water and ground under their front edges.
@@ -124,9 +124,20 @@ def roof_hip(x, y, z):
         return LIT
     if x1 - x < 3:
         return SHADE
-    if r < 16:
-        return RIDGE[int(x) % 16, max(r, 0)][:3]
-    return DIAMONDS[int(x) % 16, int(sy) % 16][:3]
+    return MARK                                                       # the tiles go on afterwards, by the screen row each pixel lands on
+
+
+MARK = (1, 2, 3)                                                        # where the hall's slope is: Stage paints one plan point over two or three rows
+
+
+def tile_roof(im):
+    """the Day Care's ridge band and diamonds on the hall's slope, laid by screen row, as its own flat tiles are"""
+    p, top = im.load(), roof_top()
+    for y in range(im.height):
+        for x in range(im.width):
+            if p[x, y][:3] == MARK:
+                p[x, y] = (RIDGE[x % 16, y - top] if 0 <= y - top < 16 else DIAMONDS[x % 16, y % 16])[:3] + (255,)
+    return im
 
 
 def roof_gable(x, y, z):
@@ -146,7 +157,38 @@ def cut_edge(x, n):
     return (None, RED, SHADE, SHADE, OUT)[n] if n <= 4 else None
 
 
-PLANTS = [(8, 40, C.BUSH), (8, 64, C.BLOOM), (88, 64, C.BUSH), (88, 40, C.BLOOM)]   # two to a garden, as on the first pass, on the 8 pixel grid
+PLANTS = []                                                            # the owner: "get rid of the grass on the roof". The wings are roofed like the hall
+
+
+def wing_roof(x0, x1, y0, y1, c):
+    """the wings' tops in the Day Care's roof, as it lies on its own building: its ridge band along the back, its diamonds below, the verge lit on the
+    left and back and in slate on the right, an outline all round"""
+    top = G + y0 - WING                                                # the screen row of the wing's back edge
+
+    def at(x, y):
+        dx, dy = min(x - x0, x1 - x), min(y - y0, y1 - y)
+        d = min(dx, dy, dx + dy - c)
+        sy = G + y - WING
+        if d == 0:
+            return OUT
+        if d < 3:
+            if y1 - y == dy and dy < 3 and dx >= 3:
+                return RED                                            # the front edge: the eave's lit line
+            return SHADE if x1 - x < x - x0 and x1 - x <= y - y0 else LIT
+        if sy - top < 16:
+            return RIDGE[x % 16, sy - top][:3]
+        return DIAMONDS[x % 16, sy % 16][:3]
+    return at
+
+
+def wing_side(x, z, face):
+    """the wings' walls: the Day Care's eave under the roof, a lit red line then slate, and the timber below"""
+    if z < 2:
+        return T3 if face != "r" else T4
+    k = WING - 1 - z
+    if k < 4:
+        return (RED, SHADE, SHADE, OUT)[k]
+    return boards(x, face)
 
 
 def building():
@@ -154,7 +196,7 @@ def building():
     a = Art(112, 128)
     st = depth.Stage(a, G)
     for x0, x1 in ((0, 47), (64, 111)):                                # the wings: their outer corners cut, so you see their ends
-        st.block(depth.chamfer(x0, x1, 24, FRONT, 8), 0, WING, meadow_top(x0, x1, 24, FRONT, 8), wall_side(WING, 6))
+        st.block(depth.chamfer(x0, x1, 24, FRONT, 8), 0, WING, wing_roof(x0, x1, 24, FRONT, 8), wing_side)
     for x, y, n in PLANTS:                                             # the gardens' plants, before the hall, so its eaves come over them
         C.stamp(a, n, x, y)
     st.block({(x, y) for x in range(HALL[0], HALL[1] + 1) for y in range(HALL[2], HALL[3] + 1)}, 0, WALL, None, wall_side(WALL))
@@ -179,7 +221,7 @@ def building():
     for x in (34, 66, 10, 90):                                         # windows: 12 by 10, low on the wall
         window(a, x, 108)
     door(a, 48)
-    return a.image()
+    return tile_roof(a.image())
 
 
 def window(a, x, y):
@@ -247,6 +289,7 @@ def shade(m):
 def centre(folk=True):
     m = F.Falls()
     ground(m), C.planting(m)
+    S.b(m, 50, 41, 0x001, False)                                       # grass for the map's bush by the pool: with the bench below it, it shut the way round to the pool
     F.put(m, building(), C.X0, C.TOP, ("centre", "C2"), solid=["......."] + ["#######"] * 6 + ["###.###"])     # the roof now starts a square lower: grass behind it
     if folk:
         C.people(m)
@@ -266,4 +309,4 @@ if __name__ == "__main__":
                   "The roof is the Day Care's own, lifted from General as it is: its ridge band, its red diamond tiles, its lit and slate verges and its eave, in General's palette 1, so it costs no colour. No straw anywhere.",
                   "The doors are one square with a 16 pixel frame, the windows 12 by 10 and low, as on the game's own houses. The posts and the decks' posts show their tops; the decks shade what's under their front edge.",
                   "The gable over the doors is a roof of its own in the Day Care's reds, plain courses lit on the left, so it stands clear of the diamonds. The roof stays as low as on the last sheet.",
-                  "The banks, plants, trees, benches and notice boards are the Reserve's own and aren't redrawn. The tiled roof costs fewer tiles than the thatch, so the gardens have their two plants each again: 493 of 496 tiles."))
+                  "The banks, plants, trees, benches and notice boards are the Reserve's own and aren't redrawn. The wings are roofed in the same tiles, with the Day Care's eave, and have no grass or plants, as the owner asked. 433 of 496 tiles."))
