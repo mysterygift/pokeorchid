@@ -543,7 +543,7 @@ def fixed_pillar(old):
     and a narrow lit bevel on the left and a dark one on the right. The front is the old pillar's own front, row for row, panels and
     letters unchanged. Outline grey along the top and left, navy on the right and the foot, as before"""
     a = Art()
-    st = depth.Stage(a, 42)
+    st = depth.Stage(a, 40)                                     # stands 2 px higher, so its shadow fits in its own cell
     m = depth.chamfer(1, 14, 0, 5, 2)
 
     def top(x, y):
@@ -554,13 +554,24 @@ def fixed_pillar(old):
             return S1
         if face == 'r':
             return S4
-        return old.px[47 - z][x]
-    st.block(m, 0, 42, top, side)
+        r = 45 - z
+        return old.px[r if r <= 43 else r + 2][x]                   # two of the base's three plain rows go
+    st.block(m, 0, 40, top, side)
     for y in range(a.h):                                        # the old frame's navy on the front edges goes; outline() puts its own
         for x in range(a.w):
             if a.px[y][x] == B5:
                 a.px[y][x] = S2
     return outline(a, dark=B5, lit=B3)
+
+
+def foot_shadow(im, cx, cy, darker):
+    """a band of shade along the foot, as under Gen 3 buildings: the two rows under the pillar, one step darker in the ground's
+    own colours, its ends clipped; all inside the pillar's bottom cell"""
+    px = im.load()
+    for y, xs in ((46, range(2, 15)), (47, range(3, 14))):
+        for x in xs:
+            X, Y = cx * 16 + x, cy * 16 + y
+            px[X, Y] = darker.get(px[X, Y], px[X, Y])
 
 
 def pillar_fix_sheet():
@@ -573,7 +584,8 @@ def pillar_fix_sheet():
     after = before.copy()
     for (x, y), _ in OUTSIDE:
         ux, uy = (21, 8) if y < 12 else (17, 24)
-        place(after, new, x, y, before.crop((ux * 16, uy * 16, ux * 16 + 16, uy * 16 + 48)), base)
+        place(after, new, x, y, before.crop((ux * 16, uy * 16, ux * 16 + 16, uy * 16 + 48)))
+        foot_shadow(after, x, y, base)
     bg = before.getpixel((18 * 16 + 8, 22 * 16 + 8))
     pc = pair('tanoby_chamber')
     plain = Image.new('RGB', (16, 48))
@@ -586,7 +598,8 @@ def pillar_fix_sheet():
         cbase = darker_of(b, (5 * 16, 19 * 16, 13 * 16, 23 * 16))
         a = b.copy()
         for x, y in ps:
-            place(a, new, x, y - 2, plain, cbase)
+            place(a, new, x, y - 2, plain)
+            foot_shadow(a, x, y - 2, cbase)
         rooms.append((name, b, a))
     crop = (15 * 16, 5 * 16, 32 * 16, 28 * 16)
     rows = [('The pillar: the same slab and letters, only the perspective changed', [
@@ -596,7 +609,8 @@ def pillar_fix_sheet():
         c = (2 * 16, 1 * 16, b.width - 2 * 16, b.height - 2 * 16)
         rows.append((name, [('Before', b.crop(c)), ('After', a.crop(c))]))
     pieces = board('Tanoby Delta: the old pillar, perspective fixed', 'Built as a solid with its corners cut: the top face shows, with a lit front edge, and a narrow lit side on the left and a dark one on the right.\n'
-                   'The front is the old one, row for row. Outline grey along the top and left, navy on the right and the foot. '
+                   'The front is the old one, row for row. Outline grey along the top and left, navy on the right and the foot.\n'
+                   'The shadow is a band along the foot, as under buildings, inside the pillar\'s own cell. '
                    'Same cells, collision and letters. %d tiles (the old one used %d). Colours outside its palette: %d.' % (
                        tiles_used([new]), tiles_used([old]), check([new])), rows[:1], 8)
     maps = board('Tanoby Delta: the old pillar, perspective fixed, in the maps', 'Before and after. The chambers draw the same pillar.',
