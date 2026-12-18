@@ -647,7 +647,7 @@
 #define TRAINER_JAMES_1                     621
 #define TRAINER_GRUNT_KANTU_CAVE_3          622 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_2)
 #define TRAINER_GRUNT_KANTU_CAVE_4          623 // Orchid: Kantu Cave, W5 (was TRAINER_JAMES_3)
-#define TRAINER_JAMES_4                     624 // FREE
+#define TRAINER_COURTNEY_KANTU             624 // Orchid: Courtney in Kantu Cave's Spring, W6 (was TRAINER_JAMES_4)
 #define TRAINER_JAMES_5                     625 // FREE
 #define TRAINER_NERYS                       626  // Sevii: Outcast Island (was TRAINER_BRICE)
 #define TRAINER_TRENT_1                     627

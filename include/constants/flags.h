@@ -783,7 +783,7 @@
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
 #define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8
 
-#define FLAG_UNUSED_0x2D9                                           0x2D9 // Unused Flag
+#define FLAG_KANTU_COURTNEY_DEFEATED                                0x2D9 // Orchid: Courtney is beaten in Kantu Cave's Spring and arrested, W6. Moves the water plant to WATER_PLANT_COURTNEY_BEATEN (was FLAG_UNUSED_0x2D9)
 
 #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB
@@ -1185,7 +1185,7 @@
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
+#define FLAG_KANTU_SAGE_NEVER_MELT_ICE                               0x468 // Orchid: the sage at Kantu Falls has given the Never-Melt Ice, W6 (was FLAG_UNUSED_0x468)
 #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
 #define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
 #define FLAG_ITEM_NIGHT_SAFARI_BIG_MUSHROOM                         0x46B
@@ -1845,6 +1845,7 @@
 #define FLAG_TEMP_WATER_SITE_HIDE_5             FLAG_TEMP_15
 #define FLAG_TEMP_WATER_SITE_HIDE_6             FLAG_TEMP_16
 #define FLAG_TEMP_WATER_SITE_HIDE_7             FLAG_TEMP_17 // WATER_PLANT_OPEN
+#define FLAG_TEMP_KANTU_SPRING_HIDE_HELP        FLAG_TEMP_1  // Orchid: hides Meru and the two Rangers in Kantu Cave's Spring until Courtney is beaten (W6)
 
 // FRLG flags
 

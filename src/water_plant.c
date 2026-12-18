@@ -19,8 +19,8 @@ extern const u8 KantuFalls_EventScript_MeruCall[];
 
 // The towns' lines are in their own scripts, and go by VAR_WATER_PLANT_STATE
 
-// Phases W6 and W7 put their flags here. Until then nothing sets them, and the story waits at WATER_PLANT_WARM_RIVER
-#define FLAG_WATER_PLANT_COURTNEY  0 // W6: FLAG_KANTU_COURTNEY_DEFEATED
+// The flags that move the story on. W7 puts its own here. Until then nothing sets it, and the story waits at WATER_PLANT_COURTNEY_BEATEN
+#define FLAG_WATER_PLANT_COURTNEY  FLAG_KANTU_COURTNEY_DEFEATED // W6: Kantu Cave's Spring
 #define FLAG_WATER_PLANT_MATT      0 // W7: FLAG_MATT_SHIP_DEFEATED
 
 // Stages 2 to 4 count these, in any order
@@ -266,4 +266,10 @@ void WaterPlant_DebugSetStage(u32 stage)
     }
     VarSet(VAR_WATER_PLANT_STATE, stage);
     VarSet(VAR_WATER_PLANT_TOWN, destroyed && IsTown() ? gMapHeader.regionMapSectionId + 1 : 0);
+}
+
+// Kantu Peak and its cave have no wild Pokémon until Courtney has gone (W6). Then they come back to the cold
+bool32 WaterPlant_NoWildMonsYet(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTU_PEAK) && VarGet(VAR_WATER_PLANT_STATE) < WATER_PLANT_COURTNEY_BEATEN;
 }

@@ -861,7 +861,7 @@ Each can be tested on its own with a debug switch that sets the stage.
 | W3 | **Kantu Falls and the Reserve** at every stage. Built: see `water_plant_build.md` | W1, and mockups picked |
 | W4 | **The way up:** Meru's call, Haru, the sage, Waterfall (and its change to the seventh Badge), the Peak's grunts. Built: see `water_plant_build.md` | W3 |
 | W5 | **The cave:** the proof, then the rooms, ice, heaters and grunts. Built: see `water_plant_build.md`, with the way in from the first room (sheet 4 V2) | Mockups picked |
-| W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards | W4, W5, and her sprites |
+| W6 | **Courtney:** the scene, the battle, the arrest, and everything afterwards. Built: see `water_plant_build.md` | W4, W5, and her sprites |
 | W6c | **The visitor centre,** outside and in, and Courtney's goodbye | W3 and W6, and mockups picked |
 | W7 | **Marlin Co. and Matt in Tosa,** with a plan of its own: Unit 2, then the ship. It shuts Frea's Gym until then, with her new levels and line. Beating Matt sets stage 7, which opens the rebuilt plant (the Desalination Plant's plan), ends the limits and opens the centre | W6, and the ship's mockups picked |
 | W8 | **A play-through** from Badge 5 to the Hall of Fame | W7 |

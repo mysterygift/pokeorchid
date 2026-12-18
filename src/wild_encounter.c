@@ -23,6 +23,7 @@
 #include "script.h"
 #include "tanoby_delta.h"
 #include "tv.h"
+#include "water_plant.h"
 #include "wild_encounter.h"
 #include "rtc.h"
 #include "battle_debug.h"
@@ -427,6 +428,9 @@ u16 GetCurrentMapWildMonHeaderId(void)
 
     // Orchid: the Night Safari's Pokémon only appear to paying visitors (safari mode, set at the lodge at night)
     if (gMapHeader.regionMapSectionId == MAPSEC_NIGHT_SAFARI && !GetSafariZoneFlag())
+        return HEADER_NONE;
+    // Orchid: Kantu Peak and its cave only have them once Courtney has gone (src/water_plant.c)
+    if (WaterPlant_NoWildMonsYet())
         return HEADER_NONE;
 
     for (i = 0; ; i++)
