@@ -356,8 +356,8 @@ The eight Gyms count up by island. The first seven can be done in any order, as 
 
 **After the eighth Badge** there's no Elite Four. The finale is the arc's ending. Then:
 
-- **The Navel Cup,** on Nine Island. Four Leaders in a row with no healing, and Lance last. It can be repeated, with a different four each time.
-- **Rematches** with each Leader, once a day.
+- **The Navel Cup,** on Nine Island, run by Lance in his Gym. Four of the other seven Leaders in a row with no healing, and Lance last. Each Leader takes Lance's place on the carpet in turn. The four are drawn at random, never the same four as the time before (`SeviiCup_Draw` in `src/sevii_gyms.c`). It can be won once a day. The first win gives a Gold Bottle Cap, and every win after that a Bottle Cap.
+- **Rematches** with each Leader, once a day, once the arc is over: talk to them in their Gym. Their teams are a Pokémon bigger and Lv. 75 to 78, and Lance's Lv. 76 to 80 (`TRAINER_LEADER_<NAME>_2`, which the Cup uses too). Built by `dev_scripts/sevii/phase12.py`.
 
 ## The Badges
 
@@ -412,7 +412,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S9** | Navel Rock (built) | L | The Rock, Lance, the Quiet Walk, the quake and the theft | Done: the ticket both ways, every ladder up and down, the measurers at the Top, the hall walked by the proof four times without being seen, being caught and sent back, both Tamers, Lance, the quake, the lift, and Celio with Holon done and without |
 | **S10** | The laboratory (built) | L | The weather, Lee's last battle, the Dotted Hole, the lab, Faba, Looker and Anabel | Done: played from Celio's call through the weather, Lee, both ways into the lab, the crew, Faba, the arrests and Celio's ending, and saved. Palkia's stone answers to the arc's flag |
 | **S11** | Shrines and caves (built) | M | Whirl Sea, Ember Vents, the two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | Done: route D north to Whirl Sea, a whirlpool calmed, both sages, all four caught, the caves opening on the second bird, Maxie's scene, both cave doors and the dive into Soval Trench, and saved. No Fog in battle in the steam. Not judged: how hard the battles are |
-| **S12** | The Navel Cup | M | The Cup and the rematches | The Cup can be run twice |
+| **S12** | The Navel Cup (built) | M | The Cup and the rematches | Done: the Cup won twice with a different four, every Leader's rematch, and "tomorrow" after each, and saved. Not judged: how hard the battles are |
 | **S13** | The new Pike Brain | S | Their name, picture, sprite and lines, in Lucy's place | The Pike's silver and gold battles both work, and nothing there says Lucy |
 
 **What waits for what:** S1 came first. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.

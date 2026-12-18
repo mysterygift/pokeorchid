@@ -136,63 +136,117 @@ SevenIsland_Gym_B1F_EventScript_Counter_2:
 
 SevenIsland_Gym_B1F_EventScript_Crag::
 # 74 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	goto_if_set FLAG_SEVII_ARC_FINISHED, SevenIsland_Gym_B1F_EventScript_Crag_3
+SevenIsland_Gym_B1F_EventScript_Crag_1:
+# 77 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	trainerbattle_single TRAINER_LEADER_CRAG, SevenIsland_Gym_B1F_Text_Intro, SevenIsland_Gym_B1F_Text_Defeat, SevenIsland_Gym_B1F_EventScript_Defeated, NO_MUSIC
-# 75 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 78 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	compare VAR_SEVII_SEVEN, SEVII_SEVEN_KEY
-	goto_if_eq SevenIsland_Gym_B1F_EventScript_Crag_2
-# 79 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	goto_if_eq SevenIsland_Gym_B1F_EventScript_Crag_7
+# 82 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	msgbox SevenIsland_Gym_B1F_EventScript_Crag_Text_1, MSGBOX_AUTOCLOSE
 	end
 
 SevenIsland_Gym_B1F_EventScript_Crag_2:
-# 76 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 75 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	goto SevenIsland_Gym_B1F_EventScript_Rematch
+	goto SevenIsland_Gym_B1F_EventScript_Crag_1
+
+SevenIsland_Gym_B1F_EventScript_Crag_3:
+# 74 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	goto_if_set FLAG_SEVII_BADGE07_GET, SevenIsland_Gym_B1F_EventScript_Crag_2
+	goto SevenIsland_Gym_B1F_EventScript_Crag_1
+
+SevenIsland_Gym_B1F_EventScript_Crag_7:
+# 79 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	msgbox SevenIsland_Gym_B1F_EventScript_Crag_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 SevenIsland_Gym_B1F_EventScript_Defeated::
-# 84 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	setflag FLAG_SEVII_BADGE07_GET
-# 85 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	settrainerflag TRAINER_BRANNOC
-# 86 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	settrainerflag TRAINER_OSSIAN
 # 87 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	settrainerflag TRAINER_DIGBY
+	setflag FLAG_SEVII_BADGE07_GET
 # 88 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	setvar VAR_SEVII_SEVEN, SEVII_SEVEN_KEY
+	settrainerflag TRAINER_BRANNOC
 # 89 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	message SevenIsland_Gym_B1F_EventScript_Defeated_Text_0
+	settrainerflag TRAINER_OSSIAN
 # 90 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	waitmessage
+	settrainerflag TRAINER_DIGBY
 # 91 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	playfanfare MUS_OBTAIN_BADGE
+	setvar VAR_SEVII_SEVEN, SEVII_SEVEN_KEY
 # 92 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	waitfanfare
+	message SevenIsland_Gym_B1F_EventScript_Defeated_Text_0
 # 93 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	msgbox SevenIsland_Gym_B1F_EventScript_Defeated_Text_1
+	waitmessage
 # 94 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	giveitem ITEM_ROCKY_HELMET
+	playfanfare MUS_OBTAIN_BADGE
 # 95 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
-	msgbox SevenIsland_Gym_B1F_EventScript_Defeated_Text_2
+	waitfanfare
 # 96 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	msgbox SevenIsland_Gym_B1F_EventScript_Defeated_Text_1
+# 97 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	giveitem ITEM_ROCKY_HELMET
+# 98 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	msgbox SevenIsland_Gym_B1F_EventScript_Defeated_Text_2
+# 99 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	release
 	end
 
 
 SevenIsland_Gym_B1F_EventScript_Ossian::
-# 111 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 114 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	trainerbattle_single TRAINER_OSSIAN, SevenIsland_Gym_B1F_Text_OssianIntro, SevenIsland_Gym_B1F_Text_OssianDefeat
-# 112 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 115 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	msgbox SevenIsland_Gym_B1F_EventScript_Ossian_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 SevenIsland_Gym_B1F_EventScript_Digby::
-# 125 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 128 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	trainerbattle_single TRAINER_DIGBY, SevenIsland_Gym_B1F_Text_DigbyIntro, SevenIsland_Gym_B1F_Text_DigbyDefeat
-# 126 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 129 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	msgbox SevenIsland_Gym_B1F_EventScript_Digby_Text_0, MSGBOX_AUTOCLOSE
+	end
+
+
+SevenIsland_Gym_B1F_EventScript_Rematch::
+# 144 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	lock
+# 145 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	faceplayer
+# 146 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	goto_if_set FLAG_SEVII_DAILY_CRAG, SevenIsland_Gym_B1F_EventScript_Rematch_2
+# 151 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	msgbox SevenIsland_Gym_B1F_EventScript_Rematch_Text_1, MSGBOX_YESNO
+# 152 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq SevenIsland_Gym_B1F_EventScript_Rematch_5
+# 157 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	msgbox SevenIsland_Gym_B1F_EventScript_Rematch_Text_3
+# 158 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	closemessage
+# 159 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	trainerbattle_no_intro TRAINER_LEADER_CRAG_2, SevenIsland_Gym_B1F_Text_RematchDefeat
+# 160 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	setflag FLAG_SEVII_DAILY_CRAG
+# 161 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	msgbox SevenIsland_Gym_B1F_EventScript_Rematch_Text_4
+# 162 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	release
+	end
+
+SevenIsland_Gym_B1F_EventScript_Rematch_2:
+# 147 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	msgbox SevenIsland_Gym_B1F_EventScript_Rematch_Text_0
+# 148 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	release
+	end
+
+SevenIsland_Gym_B1F_EventScript_Rematch_5:
+# 153 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	msgbox SevenIsland_Gym_B1F_EventScript_Rematch_Text_2
+# 154 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	release
 	end
 
 
@@ -232,14 +286,14 @@ SevenIsland_Gym_B1F_EventScript_Counter_Text_1:
 	.string "the top of it to sharpen a chisel.$"
 
 SevenIsland_Gym_B1F_EventScript_Crag_Text_0:
-# 76 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 79 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Tanoby Key, then. It's the little cave in\n"
 	.string "Sevault Canyon, just south of where\l"
 	.string "they were digging.\p"
 	.string "I'll be along. I walk at the speed I walk.$"
 
 SevenIsland_Gym_B1F_EventScript_Crag_Text_1:
-# 79 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 82 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Dry in the canyon today. Good day for\n"
 	.string "granite. Sandstone won't thank you for\l"
 	.string "it.\p"
@@ -249,19 +303,19 @@ SevenIsland_Gym_B1F_EventScript_Crag_Text_1:
 	.string "wobble.$"
 
 SevenIsland_Gym_B1F_EventScript_Defeated_Text_0:
-# 89 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 92 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "{PLAYER} received the Monolith Badge\n"
 	.string "from Crag!$"
 
 SevenIsland_Gym_B1F_EventScript_Defeated_Text_1:
-# 93 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 96 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Cut it myself. Took eleven days. It's\n"
 	.string "small, and small things are hard.\p"
 	.string "Here's something else. I was carving a\n"
 	.string "doorstop, and it came out as a hat.$"
 
 SevenIsland_Gym_B1F_EventScript_Defeated_Text_2:
-# 95 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 98 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Did you feel that, at the end? When the\n"
 	.string "last one fell, the floor hummed. Louder\l"
 	.string "than the canyon did.\p"
@@ -280,7 +334,7 @@ SevenIsland_Gym_B1F_EventScript_Defeated_Text_2:
 	.string "cave in Sevault Canyon. Bring both arms.$"
 
 SevenIsland_Gym_B1F_EventScript_Ossian_Text_0:
-# 112 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 115 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Three holes up there, and three places\n"
 	.string "to land down here. From one of them,\l"
 	.string "there's no shifting a boulder anywhere\l"
@@ -288,14 +342,39 @@ SevenIsland_Gym_B1F_EventScript_Ossian_Text_0:
 	.string "below!$"
 
 SevenIsland_Gym_B1F_EventScript_Digby_Text_0:
-# 126 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 129 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Crag's family have looked after Tanoby\n"
 	.string "Ruins for longer than anyone's kept\l"
 	.string "count. They don't dig there. They sweep\l"
 	.string "it.$"
 
+SevenIsland_Gym_B1F_EventScript_Rematch_Text_0:
+# 147 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	.string "One a day. That's how granite likes it.\n"
+	.string "Come back tomorrow.$"
+
+SevenIsland_Gym_B1F_EventScript_Rematch_Text_1:
+# 151 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	.string "Back again. Good. Rock doesn't mind\n"
+	.string "being beaten. It just wants to be\l"
+	.string "asked. Battle?$"
+
+SevenIsland_Gym_B1F_EventScript_Rematch_Text_2:
+# 153 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	.string "Fair enough. I'll be here. I'm not going\n"
+	.string "anywhere quickly.$"
+
+SevenIsland_Gym_B1F_EventScript_Rematch_Text_3:
+# 157 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	.string "Same as last time. Only heavier.$"
+
+SevenIsland_Gym_B1F_EventScript_Rematch_Text_4:
+# 161 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	.string "Tomorrow, if you like. I'll have had a\n"
+	.string "think.$"
+
 SevenIsland_Gym_B1F_Text_Intro::
-# 100 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 103 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "You got here, then. I heard them come\n"
 	.string "down. One. Then the other. Nice, even\l"
 	.string "landings.\p"
@@ -307,25 +386,30 @@ SevenIsland_Gym_B1F_Text_Intro::
 	.string "never seen the need. Shall we?$"
 
 SevenIsland_Gym_B1F_Text_Defeat::
-# 104 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 107 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Hm. Clean break.$"
 
 SevenIsland_Gym_B1F_Text_OssianIntro::
-# 116 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 119 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Mind your head! They come down without\n"
 	.string "any warning. So do I!$"
 
 SevenIsland_Gym_B1F_Text_OssianDefeat::
-# 120 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 123 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Landed badly.$"
 
 SevenIsland_Gym_B1F_Text_DigbyIntro::
-# 130 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 133 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "I came to Seven Island to dig up the\n"
 	.string "ruins. Crag asked me, very politely, not\l"
 	.string "to. Now I dust the monoliths. Wait,\l"
 	.string "where are you going?$"
 
 SevenIsland_Gym_B1F_Text_DigbyDefeat::
-# 134 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+# 137 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
 	.string "Dust to dust.$"
+
+SevenIsland_Gym_B1F_Text_RematchDefeat::
+# 166 "data/maps/SevenIsland_Gym_B1F/scripts.pory"
+	.string "That's granite you've got there. I'll\n"
+	.string "give you that.$"

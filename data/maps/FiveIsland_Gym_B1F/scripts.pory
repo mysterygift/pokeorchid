@@ -103,6 +103,9 @@ text FiveIsland_Gym_B1F_Text_EamonDefeat {
 }
 
 script FiveIsland_Gym_B1F_EventScript_Morty {
+    if (flag(FLAG_SEVII_ARC_FINISHED) && flag(FLAG_SEVII_BADGE05_GET)) {
+        goto(FiveIsland_Gym_B1F_EventScript_Rematch)
+    }
     trainerbattle_single(TRAINER_LEADER_MORTY, FiveIsland_Gym_B1F_Text_MortyIntro, FiveIsland_Gym_B1F_Text_MortyDefeat, FiveIsland_Gym_B1F_EventScript_MortyDefeated, NO_MUSIC)
     msgbox(format("I went up to the pillar last night. They were all there, going round.\p…\pI counted them twice. There's one more than there was. I don't think it's ours.\pIt can stay, of course."), MSGBOX_AUTOCLOSE)
     end
@@ -142,3 +145,34 @@ script FiveIsland_Gym_B1F_EventScript_Counter {
     releaseall
     end
 }
+
+// ------------------------------------------------------------------ S12: rematches
+// After the arc, once a day, with TRAINER_LEADER_MORTY_2 (dev_scripts/sevii/phase12.py)
+script FiveIsland_Gym_B1F_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_DAILY_MORTY)) {
+        msgbox(format("We've had our battle today. Tomorrow. Mind the dark on the way out."))
+        release
+        end
+    }
+    msgbox(format("You're back. They told me you would be. A battle?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Another time, then. They'll wait. They're good at waiting."))
+        release
+        end
+    }
+    msgbox(format("Let's see what you've learned."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_MORTY_2, FiveIsland_Gym_B1F_Text_RematchDefeat)
+    setflag(FLAG_SEVII_DAILY_MORTY)
+    msgbox(format("Tomorrow, if you'd like. The pillar's quiet in the mornings."))
+    release
+    end
+}
+
+text FiveIsland_Gym_B1F_Text_RematchDefeat {
+    format("They're pleased. I think they like you.")
+}
+
+// ------------------------------------------------------------------ end of S12

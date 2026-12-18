@@ -127,8 +127,18 @@
 #define FLAG_ITEM_SEVII_MAGMA_PASS_PP_MAX (SEVII_FLAGS_SHRINES + 0x0C)
 #define FLAG_ITEM_SEVII_WHIRL_SEA_PEARL_STRING (SEVII_FLAGS_SHRINES + 0x0D)
 #define SEVII_FLAGS_CUP             (SEVII_FLAGS_START + 0x150) // S12: the Navel Cup, 16
+#define FLAG_SEVII_CUP_WON          (SEVII_FLAGS_CUP + 0x00) // the Navel Cup won at least once
 #define SEVII_FLAGS_DAILY           (SEVII_FLAGS_START + 0x160) // cleared every day, 32
 #define SEVII_FLAGS_DAILY_BYTES     4
+#define FLAG_SEVII_DAILY_CELIO      (SEVII_FLAGS_DAILY + 0x00) // beaten Celio again today
+#define FLAG_SEVII_DAILY_LOSTELLE   (SEVII_FLAGS_DAILY + 0x01) // beaten Lostelle again today
+#define FLAG_SEVII_DAILY_JANINE     (SEVII_FLAGS_DAILY + 0x02) // beaten Janine again today
+#define FLAG_SEVII_DAILY_LORELEI    (SEVII_FLAGS_DAILY + 0x03) // beaten Lorelei again today
+#define FLAG_SEVII_DAILY_MORTY      (SEVII_FLAGS_DAILY + 0x04) // beaten Morty again today
+#define FLAG_SEVII_DAILY_LUCY       (SEVII_FLAGS_DAILY + 0x05) // beaten Lucy again today
+#define FLAG_SEVII_DAILY_CRAG       (SEVII_FLAGS_DAILY + 0x06) // beaten Crag again today
+#define FLAG_SEVII_DAILY_LANCE      (SEVII_FLAGS_DAILY + 0x07) // beaten Lance again today
+#define FLAG_SEVII_DAILY_CUP        (SEVII_FLAGS_DAILY + 0x08) // won the Navel Cup today
 
 // The chapters of the story, and each island's quest. An island's quest counts up from 0, and its values are named beside its flags
 #define VAR_SEVII_STORY             (SEVII_VARS_START + 0x00) // SEVII_STORY_*

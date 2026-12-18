@@ -71,6 +71,9 @@ script SevenIsland_Gym_B1F_EventScript_Counter {
 // ------------------------------------------------------------------ Crag
 
 script SevenIsland_Gym_B1F_EventScript_Crag {
+    if (flag(FLAG_SEVII_ARC_FINISHED) && flag(FLAG_SEVII_BADGE07_GET)) {
+        goto(SevenIsland_Gym_B1F_EventScript_Rematch)
+    }
     trainerbattle_single(TRAINER_LEADER_CRAG, SevenIsland_Gym_B1F_Text_Intro, SevenIsland_Gym_B1F_Text_Defeat, SevenIsland_Gym_B1F_EventScript_Defeated, NO_MUSIC)
     if (var(VAR_SEVII_SEVEN) == SEVII_SEVEN_KEY) {
         msgbox(format("Tanoby Key, then. It's the little cave in Sevault Canyon, just south of where they were digging.\pI'll be along. I walk at the speed I walk."), MSGBOX_AUTOCLOSE)
@@ -134,3 +137,34 @@ text SevenIsland_Gym_B1F_Text_DigbyIntro {
 text SevenIsland_Gym_B1F_Text_DigbyDefeat {
     format("Dust to dust.")
 }
+
+// ------------------------------------------------------------------ S12: rematches
+// After the arc, once a day, with TRAINER_LEADER_CRAG_2 (dev_scripts/sevii/phase12.py)
+script SevenIsland_Gym_B1F_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_DAILY_CRAG)) {
+        msgbox(format("One a day. That's how granite likes it. Come back tomorrow."))
+        release
+        end
+    }
+    msgbox(format("Back again. Good. Rock doesn't mind being beaten. It just wants to be asked. Battle?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Fair enough. I'll be here. I'm not going anywhere quickly."))
+        release
+        end
+    }
+    msgbox(format("Same as last time. Only heavier."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_CRAG_2, SevenIsland_Gym_B1F_Text_RematchDefeat)
+    setflag(FLAG_SEVII_DAILY_CRAG)
+    msgbox(format("Tomorrow, if you like. I'll have had a think."))
+    release
+    end
+}
+
+text SevenIsland_Gym_B1F_Text_RematchDefeat {
+    format("That's granite you've got there. I'll give you that.")
+}
+
+// ------------------------------------------------------------------ end of S12

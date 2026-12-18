@@ -99,6 +99,9 @@ script OneIsland_Gym_EventScript_Counter {
 // ------------------------------------------------------------------ Celio
 
 script OneIsland_Gym_EventScript_Celio {
+    if (flag(FLAG_SEVII_ARC_FINISHED) && flag(FLAG_SEVII_BADGE01_GET)) {
+        goto(OneIsland_Gym_EventScript_Rematch)
+    }
     lock
     faceplayer
     if (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_ASKED) {
@@ -212,3 +215,34 @@ text OneIsland_Gym_Text_WesIntro {
 text OneIsland_Gym_Text_WesDefeat {
     format("Dropped it.")
 }
+
+// ------------------------------------------------------------------ S12: rematches
+// After the arc, once a day, with TRAINER_LEADER_CELIO_2 (dev_scripts/sevii/phase12.py)
+script OneIsland_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_DAILY_CELIO)) {
+        msgbox(format("Sorry, I'm still mending the team from earlier. Tomorrow, please? I'll be ready by nine. Nine-ish."))
+        release
+        end
+    }
+    msgbox(format("Another battle? Oh, yes please. I've rebuilt the whole team since last time. Well, retrained. Rebuilt sounds like I took them apart.\pShall we?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Oh. Of course. Sorry, I'll stop asking. No, I won't, actually."))
+        release
+        end
+    }
+    msgbox(format("Right! Here's everything I've got, to three decimal places."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_CELIO_2, OneIsland_Gym_Text_RematchDefeat)
+    setflag(FLAG_SEVII_DAILY_CELIO)
+    msgbox(format("Come back tomorrow? I'll have changed something. Probably the wrong thing, but something."))
+    release
+    end
+}
+
+text OneIsland_Gym_Text_RematchDefeat {
+    format("Beaten again, and by more than last time. I measured.")
+}
+
+// ------------------------------------------------------------------ end of S12

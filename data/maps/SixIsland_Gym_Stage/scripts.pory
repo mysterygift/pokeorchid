@@ -6,6 +6,9 @@ mapscripts SixIsland_Gym_Stage_MapScripts {
 }
 
 script SixIsland_Gym_Stage_EventScript_Lucy {
+    if (flag(FLAG_SEVII_ARC_FINISHED) && flag(FLAG_SEVII_BADGE06_GET)) {
+        goto(SixIsland_Gym_Stage_EventScript_Rematch)
+    }
     trainerbattle_single(TRAINER_LEADER_LUCY, SixIsland_Gym_Stage_Text_Intro, SixIsland_Gym_Stage_Text_Defeat, SixIsland_Gym_Stage_EventScript_Defeated, NO_MUSIC)
     msgbox(format("They were back last night. At the ruin. Two lights went in.\pOne came out.\p…\pI'm not bored any more. It's worse."), MSGBOX_AUTOCLOSE)
     end
@@ -46,3 +49,34 @@ script SixIsland_Gym_Stage_EventScript_Counter {
     releaseall
     end
 }
+
+// ------------------------------------------------------------------ S12: rematches
+// After the arc, once a day, with TRAINER_LEADER_LUCY_2 (dev_scripts/sevii/phase12.py)
+script SixIsland_Gym_Stage_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_SEVII_DAILY_LUCY)) {
+        msgbox(format("Tomorrow."))
+        release
+        end
+    }
+    msgbox(format("You. Again.\p…\pYes. Let's."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Fine."))
+        release
+        end
+    }
+    msgbox(format("Don't be boring."))
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_LUCY_2, SixIsland_Gym_Stage_Text_RematchDefeat)
+    setflag(FLAG_SEVII_DAILY_LUCY)
+    msgbox(format("Tomorrow."))
+    release
+    end
+}
+
+text SixIsland_Gym_Stage_Text_RematchDefeat {
+    format("Not boring.")
+}
+
+// ------------------------------------------------------------------ end of S12

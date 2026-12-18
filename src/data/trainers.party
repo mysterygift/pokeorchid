@@ -1123,85 +1123,261 @@ Level: 60
 Bellossom
 Level: 60
 
-=== TRAINER_ROSE_2 ===
-Name: Rose
-Class: Aroma Lady
-Pic: Aroma Lady
+=== TRAINER_LEADER_CELIO_2 ===
+Name: Celio
+Class: Leader
+Pic: Celio
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
+
+Klinklang
+Level: 75
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gear Grind
+- Wild Charge
+- Shift Gear
+- Return
+
+Forretress @ Leftovers
+Level: 76
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Earthquake
+- Stealth Rock
+- Explosion
+
+Skarmory
+Level: 76
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Steel Wing
+- Drill Peck
+- Spikes
+- Roost
+
+Bronzong
+Level: 77
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Flash Cannon
+- Earthquake
+- Hypnosis
+
+Magnezone @ Magnet
+Level: 78
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Signal Beam
+
+Metagross @ Assault Vest
+Level: 77
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Earthquake
+
+=== TRAINER_LEADER_LOSTELLE_2 ===
+Name: Lostelle
+Class: Leader
+Pic: Lostelle
 Gender: Female
 Music: Female
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Shroomish
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Mr. Mime
+Level: 75
+Ability: Filter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Dazzling Gleam
+- Light Screen
+- Reflect
 
-Roselia
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Slowbro @ Leftovers
+Level: 76
+Ability: Own Tempo
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Surf
+- Slack Off
+- Calm Mind
 
-=== TRAINER_ROSE_3 ===
-Name: Rose
-Class: Aroma Lady
-Pic: Aroma Lady
+Espeon
+Level: 76
+Ability: Synchronize
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Dazzling Gleam
+- Morning Sun
+
+Gardevoir
+Level: 77
+Ability: Trace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Moonblast
+- Thunderbolt
+- Will-O-Wisp
+
+Hypno @ Twisted Spoon
+Level: 78
+Ability: Insomnia
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hypnosis
+- Dream Eater
+- Psychic
+- Focus Blast
+
+Alakazam @ Focus Sash
+Level: 77
+Ability: Magic Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Calm Mind
+
+=== TRAINER_LEADER_JANINE_2 ===
+Name: Janine
+Class: Leader
+Pic: Janine
 Gender: Female
 Music: Female
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Shroomish
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Ariados
+Level: 76
+Ability: Insomnia
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poison Jab
+- Megahorn
+- Sucker Punch
+- Sticky Web
 
-Gloom
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Weezing
+Level: 77
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Flamethrower
+- Will-O-Wisp
+- Explosion
 
-Roselia
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Venomoth @ Black Sludge
+Level: 77
+Ability: Tinted Lens
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Quiver Dance
+- Bug Buzz
+- Sludge Bomb
+- Sleep Powder
 
-=== TRAINER_ROSE_4 ===
-Name: Rose
-Class: Aroma Lady
-Pic: Aroma Lady
+Muk
+Level: 77
+Ability: Sticky Hold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Shadow Sneak
+- Ice Punch
+- Minimize
+
+Crobat @ Sharp Beak
+Level: 78
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Poison
+- Brave Bird
+- U-turn
+- Confuse Ray
+
+Toxicroak @ Black Sludge
+Level: 77
+Ability: Dry Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Swords Dance
+
+=== TRAINER_LEADER_LORELEI_2 ===
+Name: Lorelei
+Class: Leader
+Pic: Elite Four Lorelei Frlg
 Gender: Female
 Music: Female
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Shroomish
-Level: 31
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Dewgong @ Chesto Berry
+Level: 76
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Surf
+- Signal Beam
+- Rest
 
-Gloom
-Level: 31
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Cloyster
+Level: 76
+Ability: Skill Link
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Spear
+- Rock Blast
+- Razor Shell
+- Shell Smash
 
-Roselia
-Level: 31
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Jynx
+Level: 77
+Ability: Dry Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Psychic
+- Lovely Kiss
+- Focus Blast
 
-=== TRAINER_ROSE_5 ===
-Name: Rose
-Class: Aroma Lady
-Pic: Aroma Lady
-Gender: Female
-Music: Female
-Double Battle: No
-AI: Check Bad Move
+Weavile
+Level: 77
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Punch
+- Night Slash
+- Low Kick
+- Ice Shard
 
-Breloom
-Level: 34
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Lapras @ Never-Melt Ice
+Level: 78
+Ability: Water Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Surf
+- Thunderbolt
+- Body Press
 
-Gloom
-Level: 34
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Roselia
-Level: 34
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Mamoswine
+Level: 77
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Icicle Crash
+- Earthquake
+- Ice Shard
+- Stone Edge
 
 === TRAINER_DUSTY_1 ===
 Name: Dusty
@@ -1250,73 +1426,261 @@ Level: 60
 Starmie
 Level: 60
 
-=== TRAINER_DUSTY_2 ===
-Name: Dusty
-Class: Ruin Maniac
-Pic: Ruin Maniac
+=== TRAINER_LEADER_MORTY_2 ===
+Name: Morty
+Class: Leader
+Pic: Morty
 Gender: Male
-Music: Hiker
+Music: Male
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Sandslash
-Level: 27
-IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
-- Dig
-- Slash
-- Sand Attack
-- Poison Sting
+Sableye @ Leftovers
+Level: 76
+Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Will-O-Wisp
+- Recover
+- Night Shade
 
-=== TRAINER_DUSTY_3 ===
-Name: Dusty
-Class: Ruin Maniac
-Pic: Ruin Maniac
+Drifblim @ Sitrus Berry
+Level: 76
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Acrobatics
+- Shadow Ball
+- Thunderbolt
+- Destiny Bond
+
+Mismagius
+Level: 77
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Mystical Fire
+- Dazzling Gleam
+- Confuse Ray
+
+Dusknoir
+Level: 77
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Punch
+- Earthquake
+- Ice Punch
+- Will-O-Wisp
+
+Gengar @ Spell Tag
+Level: 78
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Hypnosis
+
+Chandelure
+Level: 77
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Flamethrower
+- Energy Ball
+- Calm Mind
+
+=== TRAINER_LEADER_LUCY_2 ===
+Name: Lucy
+Class: Leader
+Pic: Pike Queen Lucy
+Gender: Female
+Music: Female
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
+
+Shuckle @ Leftovers
+Level: 75
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Toxic
+- Wrap
+- Rock Slide
+- Sticky Web
+
+Heracross @ Flame Orb
+Level: 76
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Megahorn
+- Close Combat
+- Stone Edge
+- Night Slash
+
+Galvantula @ Focus Sash
+Level: 76
+Ability: Compound Eyes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunder
+- Bug Buzz
+- Energy Ball
+- Volt Switch
+
+Scolipede
+Level: 77
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Megahorn
+- Poison Jab
+- Earthquake
+- Protect
+
+Centiskorch @ Sitrus Berry
+Level: 78
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fire Lash
+- Leech Life
+- Power Whip
+- Coil
+
+Scizor @ Life Orb
+Level: 77
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bullet Punch
+- U-turn
+- Superpower
+- Swords Dance
+
+=== TRAINER_LEADER_CRAG_2 ===
+Name: Crag
+Class: Leader
+Pic: Crag
 Gender: Male
-Music: Hiker
+Music: Male
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Sandslash
-Level: 30
-IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
-- Dig
-- Slash
-- Sand Attack
-- Poison Sting
+Golem
+Level: 75
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Earthquake
+- Sucker Punch
+- Explosion
 
-=== TRAINER_DUSTY_4 ===
-Name: Dusty
-Class: Ruin Maniac
-Pic: Ruin Maniac
+Aerodactyl
+Level: 76
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Dual Wingbeat
+- Crunch
+- Fire Fang
+
+Gigalith @ Smooth Rock
+Level: 76
+Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Heavy Slam
+- Superpower
+- Stealth Rock
+
+Stonjourner @ Hard Stone
+Level: 77
+Ability: Power Spot
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Body Press
+- Heavy Slam
+- Earthquake
+
+Rhyperior @ Leftovers
+Level: 78
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Earthquake
+- Megahorn
+- Ice Punch
+
+Tyranitar @ Chople Berry
+Level: 77
+Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Crunch
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_LEADER_LANCE_2 ===
+Name: Lance
+Class: Leader
+Pic: Elite Four Lance Frlg
 Gender: Male
-Music: Hiker
+Music: Male
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Trainer / Ace Pokemon
 
-Sandslash
-Level: 33
-IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
-- Dig
-- Slash
-- Sand Attack
-- Poison Sting
+Gyarados
+Level: 76
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Ice Fang
+- Earthquake
+- Dragon Dance
 
-=== TRAINER_DUSTY_5 ===
-Name: Dusty
-Class: Ruin Maniac
-Pic: Ruin Maniac
-Gender: Male
-Music: Hiker
-Double Battle: No
-AI: Check Bad Move
+Charizard
+Level: 77
+Ability: Blaze
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Air Slash
+- Dragon Pulse
+- Focus Blast
 
-Sandslash
-Level: 36
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
-- Dig
-- Slash
-- Sand Attack
-- Poison Sting
+Kingdra @ Mystic Water
+Level: 78
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Surf
+- Ice Beam
+- Rain Dance
+
+Salamence @ Lum Berry
+Level: 78
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Fire Fang
+- Earthquake
+- Dragon Dance
+
+Haxorus @ Life Orb
+Level: 79
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Outrage
+- Earthquake
+- Poison Jab
+- Swords Dance
+
+Dragonite @ Leftovers
+Level: 80
+Ability: Multiscale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Extreme Speed
+- Dragon Claw
+- Fire Punch
+- Dragon Dance
 
 === TRAINER_GABBY_AND_TY_1 ===
 Name: Gabby & Ty
