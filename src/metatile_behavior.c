@@ -989,6 +989,11 @@ bool8 MetatileBehavior_IsHotSprings(u8 metatileBehavior)
         return FALSE;
 }
 
+bool8 MetatileBehavior_IsWhirlpool(u8 metatileBehavior) // Orchid
+{
+    return metatileBehavior == MB_WHIRLPOOL;
+}
+
 bool8 MetatileBehavior_IsWaterfall(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_WATERFALL)

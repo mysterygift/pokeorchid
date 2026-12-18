@@ -112,6 +112,7 @@
 #define FLAG_SEVII_LAB_FABA_GONE    (SEVII_FLAGS_LAB + 0x00) // Faba's been taken away, and Lee with him
 #define FLAG_ITEM_SEVII_LAB_MAX_REVIVE (SEVII_FLAGS_LAB + 0x01)
 #define SEVII_FLAGS_SHRINES         (SEVII_FLAGS_START + 0x130) // S11: the shrines and the caves, 32
+#define FLAG_SEVII_GOT_WHIRLPOOL    (SEVII_FLAGS_SHRINES + 0x00) // Marina's present at Resort Gorgeous: HM05 Whirlpool
 #define SEVII_FLAGS_CUP             (SEVII_FLAGS_START + 0x150) // S12: the Navel Cup, 16
 #define SEVII_FLAGS_DAILY           (SEVII_FLAGS_START + 0x160) // cleared every day, 32
 #define SEVII_FLAGS_DAILY_BYTES     4

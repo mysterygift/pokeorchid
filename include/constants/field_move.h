@@ -21,6 +21,7 @@ enum FieldMove
     FIELD_MOVE_ROCK_CLIMB,
     FIELD_MOVE_DEFOG,
     FIELD_MOVE_HUMIDIFY, // Orchid
+    FIELD_MOVE_WHIRLPOOL, // Orchid: HM05
     FIELD_MOVES_COUNT
 };
 

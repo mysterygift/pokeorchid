@@ -49,7 +49,7 @@ enum {
     MB_FAST_WATER,
     MB_CYCLING_ROAD_WATER,
     MB_SNOW_VERY_DEEP, // Orchid: waist-deep snow, very slow, no running or cycling, wild encounters
-    MB_UNUSED_2F,
+    MB_WHIRLPOOL,      // Orchid: a whirlpool at sea. Shut, but Whirlpool calms it (src/fldeff_whirlpool.c)
     MB_IMPASSABLE_EAST,
     MB_IMPASSABLE_WEST,
     MB_IMPASSABLE_NORTH,
