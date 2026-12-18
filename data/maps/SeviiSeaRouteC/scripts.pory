@@ -49,3 +49,17 @@ script SeviiSeaRouteC_EventScript_Amos {
     release
     end
 }
+
+// on the sandbar in the lagoon behind the rocks, which you dive into
+script SeviiSeaRouteC_EventScript_Bran {
+    trainerbattle_single(TRAINER_BRAN, SeviiSeaRouteC_Text_BranIntro, SeviiSeaRouteC_Text_BranDefeat)
+    msgbox(format("The fish in here have never seen a hook. Don't tell anybody where it is. Well, you know already."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC_Text_BranIntro {
+    format("I swam a rod and a picnic in under those rocks. You're not having my spot without a battle!")
+}
+
+text SeviiSeaRouteC_Text_BranDefeat {
+    format("All right, all right. There's room for two.")
+}

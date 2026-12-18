@@ -33,3 +33,17 @@ text SeviiSeaRouteD_Text_ThalassaIntro {
 text SeviiSeaRouteD_Text_ThalassaDefeat {
     format("Oh, that was worth mine!")
 }
+
+// in the lagoon over the head of the small chasm, which you dive into
+script SeviiSeaRouteD_EventScript_Morwenna {
+    trainerbattle_single(TRAINER_MORWENNA, SeviiSeaRouteD_Text_MorwennaIntro, SeviiSeaRouteD_Text_MorwennaDefeat)
+    msgbox(format("The water's warm here, straight up from the trench. My Pokémon say it hums. I can't hear it."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD_Text_MorwennaIntro {
+    format("You came up from the deep water? So did I. Let's see what else we've got in common!")
+}
+
+text SeviiSeaRouteD_Text_MorwennaDefeat {
+    format("Not that, then.")
+}

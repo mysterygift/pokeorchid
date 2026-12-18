@@ -1571,3 +1571,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/NavelRock_Bottom/scripts.inc"
 	.include "data/maps/NineIsland_Gym/scripts.inc"
 	.include "data/maps/TrainCarriage/scripts.inc"
+	.include "data/maps/SeviiLab/scripts.inc"
+	.include "data/maps/SeviiLab_Machine/scripts.inc"

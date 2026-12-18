@@ -30,6 +30,14 @@ SeviiSeaRouteD_EventScript_Thalassa::
 	return
 
 
+SeviiSeaRouteD_EventScript_Morwenna::
+# 39 "data/maps/SeviiSeaRouteD/scripts.pory"
+	trainerbattle_single TRAINER_MORWENNA, SeviiSeaRouteD_Text_MorwennaIntro, SeviiSeaRouteD_Text_MorwennaDefeat
+# 40 "data/maps/SeviiSeaRouteD/scripts.pory"
+	msgbox SeviiSeaRouteD_EventScript_Morwenna_Text_0, MSGBOX_AUTOCLOSE
+	return
+
+
 SeviiSeaRouteD_EventScript_Swimmer1_Text_0:
 # 4 "data/maps/SeviiSeaRouteD/scripts.pory"
 	.string "Seven Island's west and Six Island's\n"
@@ -56,6 +64,12 @@ SeviiSeaRouteD_EventScript_Thalassa_Text_0:
 	.string "know? The little one's just east of us,\l"
 	.string "and hardly anybody bothers with it.$"
 
+SeviiSeaRouteD_EventScript_Morwenna_Text_0:
+# 40 "data/maps/SeviiSeaRouteD/scripts.pory"
+	.string "The water's warm here, straight up from\n"
+	.string "the trench. My Pokémon say it hums. I\l"
+	.string "can't hear it.$"
+
 SeviiSeaRouteD_Text_CadocIntro::
 # 16 "data/maps/SeviiSeaRouteD/scripts.pory"
 	.string "There's nothing under us but sea!\n"
@@ -74,3 +88,13 @@ SeviiSeaRouteD_Text_ThalassaIntro::
 SeviiSeaRouteD_Text_ThalassaDefeat::
 # 33 "data/maps/SeviiSeaRouteD/scripts.pory"
 	.string "Oh, that was worth mine!$"
+
+SeviiSeaRouteD_Text_MorwennaIntro::
+# 43 "data/maps/SeviiSeaRouteD/scripts.pory"
+	.string "You came up from the deep water? So did\n"
+	.string "I. Let's see what else we've got in\l"
+	.string "common!$"
+
+SeviiSeaRouteD_Text_MorwennaDefeat::
+# 47 "data/maps/SeviiSeaRouteD/scripts.pory"
+	.string "Not that, then.$"

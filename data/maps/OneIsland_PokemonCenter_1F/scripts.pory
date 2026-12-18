@@ -48,7 +48,20 @@ script OneIsland_PokemonCenter_1F_EventScript_NetTech {
 script OneIsland_PokemonCenter_1F_EventScript_Celio {
     lock
     faceplayer
-    if (var(VAR_SEVII_STORY) >= SEVII_STORY_QUAKE) {
+    if (var(VAR_SEVII_LAB) == SEVII_LAB_DONE && !flag(FLAG_SEVII_ARC_FINISHED)) {
+        goto(OneIsland_PokemonCenter_1F_EventScript_CelioEnd)
+    }
+    if (var(VAR_SEVII_STORY) == SEVII_STORY_WEATHER) {
+        msgbox(format("Mr. Lee's at Resort Gorgeous, on Five Island. Sorry, I know I keep saying that. I've been saying it to the machine as well."))
+        release
+        end
+    }
+    if (var(VAR_SEVII_STORY) == SEVII_STORY_KEY) {
+        msgbox(format("Under the strait, between Six and Seven Island. Through the Dotted Hole, or the quarry.\pPlease be careful. Sorry. You always are."))
+        release
+        end
+    }
+    if (var(VAR_SEVII_STORY) >= SEVII_STORY_QUAKE && var(VAR_SEVII_STORY) < SEVII_STORY_FINISHED) {
         if (!flag(FLAG_SEVII_CELIO_QUAKE)) {
             call(OneIsland_PokemonCenter_1F_EventScript_CelioQuake)
         } else {
@@ -146,6 +159,8 @@ script OneIsland_PokemonCenter_1F_EventScript_CountBadges {
 script OneIsland_PokemonCenter_1F_EventScript_NetworkMachine {
     if (var(VAR_SEVII_STORY) >= SEVII_STORY_QUAKE && !flag(FLAG_SEVII_ARC_FINISHED)) {
         msgbox(format("The network machine hums. Behind the glass are two empty hollows, one round and one long."), MSGBOX_SIGN)
+    } elif (flag(FLAG_SEVII_ARC_FINISHED)) {
+        msgbox(format("The network machine hums along on its own. The two hollows behind the glass have been dusted."), MSGBOX_SIGN)
     } else {
         msgbox(format("The network machine hums. Behind the glass, a Ruby and a Sapphire take turns to glow."), MSGBOX_SIGN)
     }
@@ -160,3 +175,34 @@ OneIsland_PokemonCenter_1F_EventScript_Nurse::
 	release
 	end
 `
+
+// Chapter 7 (S10): once Holon's done and Lee has left Tosa. SeviiStory_TryCall runs it the first time the player is outdoors on the islands
+script OneIsland_PokemonCenter_1F_EventScript_CelioCall {
+    lockall
+    playse(SE_POKENAV_CALL)
+    waitse
+    pokenavcall(format("Celio: {PLAYER}? It's Celio. Sorry, is this a bad time? I'll be quick.\pCelio: I've traced the power. Every counter feeds a cable, and every cable runs down. Under the sea, between Six and Seven Island.\pCelio: And the weather's gone wrong. It's been sunny on One for nine days, and on Four it hasn't stopped raining since Tuesday. The ferries have stopped bringing guests.\pCelio: Mr. Lee paid for the counters. If anybody has a key to wherever that is, it's him. He's at Resort Gorgeous.\pCelio: Sorry. I'd go myself, but I can't leave the machine."))
+    waitmessage
+    closemessage
+    setvar(VAR_SEVII_STORY, SEVII_STORY_WEATHER)
+    callnative(SeviiStory_StartWeather)
+    doweather
+    releaseall
+    end
+}
+
+// Chapter 9 (S10): the gems come back from the laboratory, and the arc is over. Palkia waits at Tanoby Delta
+script OneIsland_PokemonCenter_1F_EventScript_CelioEnd {
+    msgbox(format("{PLAYER}! The lights came on, all of them, and every needle dropped to nothing at once. Was that you?\pOf course it was. Sorry. Of course it was."))
+    msgbox(format("Are those… May I?"))
+    removeitem(ITEM_RUBY)
+    removeitem(ITEM_SAPPHIRE)
+    playse(SE_SUCCESS)
+    msgbox(format("{PLAYER} handed the Ruby and the Sapphire to Celio."))
+    msgbox(format("The machine ran on these for years. It'll have to learn to run without them. Sorry, I've decided.\pThe Ruby goes back to Mt. Ember, and the Sapphire to the Dotted Hole. I'll take them myself, on the first boat.\pThe counters are coming out of every Gym, too. The Leaders want to keep the League, though. So do I.\pThank you, {PLAYER}. Somebody ought to say it, so I'm saying it twice. Thank you."))
+    giveitem(ITEM_ABILITY_PATCH)
+    setflag(FLAG_SEVII_ARC_FINISHED)
+    setvar(VAR_SEVII_STORY, SEVII_STORY_FINISHED)
+    release
+    end
+}

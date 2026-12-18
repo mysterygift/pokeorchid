@@ -9222,6 +9222,28 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_SEVII_LAB",
+      "name": "SeviiLab_Layout",
+      "width": 26,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Lab",
+      "border_filepath": "data/layouts/SeviiLab/border.bin",
+      "blockdata_filepath": "data/layouts/SeviiLab/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEVII_LAB_MACHINE",
+      "name": "SeviiLab_Machine_Layout",
+      "width": 20,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Lab",
+      "border_filepath": "data/layouts/SeviiLab_Machine/border.bin",
+      "blockdata_filepath": "data/layouts/SeviiLab_Machine/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_KANTU_CAVE_OPENED",
       "name": "KantuCave_Opened_Layout",
       "width": 19,
