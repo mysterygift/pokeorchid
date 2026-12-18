@@ -1,234 +1,343 @@
 # The story plan
 
-Suggestions to choose from, and the owner's decisions so far. Nothing here is built unless it says so. It replaces `palm_research.md` and follows the
-owner's notes of 17 December 2026. The facts come from reading the scripts and maps on dev that day. Nobody has played
-it through.
+The owner's decisions so far, and suggestions for what's still open. Nothing here is built unless it says so. It replaces
+`palm_research.md` and follows the owner's notes of 17 December 2026: the first notes that morning, the answers that
+evening, and a fuller set of answers late that night. The facts come from reading the scripts and maps on dev. Nobody has
+played it through.
 
-**Built already:** the train to Corral City (Palm rings after the Desalination Plant and rides there with you), Tiksi's region map, one catch counting as a full Pokédex entry, and Waterfall from the sage at Kantu Falls, usable with Larry's Badge (phase W4).
+**Built already:** the train to Corral City (Palm rings after the Desalination Plant and rides there with you), Tiksi's
+region map, one catch counting as a full Pokédex entry, and Waterfall from the sage at Kantu Falls, usable with Larry's
+Badge (phase W4).
 
-## Choices
+## Still open
 
-| | Choice | Decided (17 December, evening) or suggested |
+| | Question | Suggested |
 |---|---|---|
-| 1 | What Palm's quests give you | **Open.** Suggested: each one changes a place for the better, and all six earn a partner Pokémon |
-| 2 | How many the League asks for | **Open.** Suggested: four of six |
-| 3 | Where riding permits are earned | **Decided:** City Hall, once you have enough Badges, after a test of Pokémon and Tosa trivia. No Fly |
-| 4 | Where the false President runs to | **Decided:** the Snowbound Lodge |
-| 5 | How everybody meets the Tycoons | **Decided:** small scenes along the way. The casino key card is found at City Hall, where a patron leaves it in the bathrooms |
-| 6 | Which friendly events Tiksi gets | **Decided:** the climbing race |
-| 7 | Whether Arceus waits for the Unown story | **Decided:** no |
+| 1 | What finishing Palm's quests gives you | Each one changes a place for the better, and all six earn a partner Pokémon |
+| 2 | How many of the six the League asks for | Four |
+| 3 | How many Pokémon you must have caught before Palm's aide gives you Surf | Enough that a player who catches as they go has it by Senoko City |
 
-**Also from the owner that evening:**
-
-- Captain Hassan giving you Surf and Uncle Raj giving you Dive are placeholders for testing. Both need story moments.
-  **Open:** what those moments are.
-- Nobody needs to give you Fly.
+**Decided on 18 December:** Cut is only sold at the casino. Surf comes from one of Palm's aides in a gatehouse once you've
+caught enough Pokémon. Marina gives Whirlpool, on holiday at Resort Gorgeous on Five Island. Waterfall needs a stamp.
+Stern's trust is earned by finishing the Tiksi story. Deoxys isn't used in Holon.
 
 ## 1. Palm's quests
 
-Six quests replace the 20 tasks, the points and the five ranks. Each belongs to a part of the story that's already there.
+Six quests replace the 20 tasks, the points and the five ranks. Each belongs to a part of the story that's already
+there. **What Palm learns is the owner's (decided late on 17 December).**
 
 | Quest | When | What you do | What Palm learns |
 |---|---|---|---|
-| **Under the city** | After Hana | Catch all four Pokémon in the Railway Tunnels: Koffing, Galarian Weezing, Alolan Rattata and Toxel | None of them lived in Tosa before the trains |
-| **The quiet pond** | After Maria, once the Rangers let you in | Evolve a Poliwhirl into Politoed. Palm gives you the King's Rock | The frogs have no leader, so they've stopped singing. It's a first hint that the water is going |
-| **The warning** | After Tork | Catch the Absol seen at night on Route 309. It stands on the map, so there's no 1% hunt | It came down before a disaster. Then the Power Plant blows |
-| **The farm** | Any time after Maria | Show Palm your first harvest, or a Pokémon born on your ranch | Wild Pokémon do well beside land that's worked gently |
-| **Out at sea** | After Mo, with Surf | Catch all seven Pokémon you meet while surfing on Route 312 | The sea is getting warmer |
-| **Let loose** | After Matt in the control tower | Catch the Galarian Stunfisk somebody has seen on the Damp Path. It stands on the map too | Torrent dumped the Pokémon it couldn't sell |
+| **Under the city** | After Hana | Catch all four Pokémon in the Railway Tunnels: Koffing, Galarian Weezing, Alolan Rattata and Toxel | Many of them stowed away on ships, or came with visitors whose Pokémon then bred with Tosa's own |
+| **The quiet pond** | After Maria, once the Rangers let you in | Evolve a Poliwhirl into Politoed. Palm gives you the King's Rock | Tosa's Pokémon react to a strange energy hidden in items like the King's Rock. It needs more study, so Palm writes to his colleague Professor Elm at Johto University |
+| **The warning** | After Tork | Catch the Absol seen at night on Route 309. It stands on the map, so there's no 1% hunt | Palm is worried. Absol are known as an omen of strife and disaster, so why have they come all this way from Hoenn? Then the Power Plant blows |
+| **The farm** | Any time after Maria | Show Palm your first harvest, or a Pokémon born on your ranch | These Pokémon have learnt to work closely with people, and the change has made it harder for them to live in the wild |
+| **Out at sea** | After Mo, with Surf | Catch all seven Pokémon you meet while surfing on Route 312 | Set beside his survey of five years ago, there are far fewer Corsola. He's very worried |
+| **Let loose** | After Matt in the control tower | Catch the Galarian Stunfisk somebody has seen on the Damp Path. It stands on the map too | He can't see how it reached Tosa. It's been a banned species since it was found in Galar, unless somebody brought it in on purpose |
 
 - **If you have no farm by the seventh Badge,** Palm rings and suggests you meet Uncle Seng, an old friend who counts
-  Pokémon for the research. This also helps players reach the Tycoons.
+  Pokémon for the research.
 - **The League:** the guard wants Palm's signature as well as eight Badges. Palm signs after enough quests, at an
-  evening in the lab where the findings are read out: Torrent made it worse, but people were doing it already.
-- **Afterwards:** the findings hang in the visitor centre at Kantu Falls, and Palm meets you off the boat from Tiksi.
+  evening in the lab where the findings are read out.
+- **Afterwards:** the findings hang on a wall of their own in the visitor centre at Kantu Falls (the water plant session
+  is keeping it free), and Palm meets you off the boat from Tiksi.
 - **None can be missed.** Each stays open until it's done, even after the League.
+- **Hooks for later:** Elm's reply, the Absol and the Stunfisk can each lead somewhere. The Stunfisk fits Team Torrent,
+  which dumped the Pokémon it couldn't sell.
 
-**What they give you (choice 1)**
+**What they give you (open, question 1)**
 
-- **A. The place changes.** The tunnels get fans and clean lamps, the frogs sing again, and so on. You also get one
-  useful item each time. It shows the research matters.
+- **A. The place changes.** The tunnels get fans and clean lamps, the frogs sing again, and so on, with one useful item
+  each time. Today's tasks are the only way to get a Leaf Stone or a Prism Scale before the League, so those two should be
+  among the items.
 - **B. Access.** Each quest opens a closed corner of the Reserve with a Pokémon found nowhere else.
 - **C. A partner.** All six earn one of the two starters you didn't pick.
 
-I'd do A for each quest and C for all six. Today's tasks are the only way to get a Leaf Stone (apart from a random box)
-or a Prism Scale before the League, so those two should be among the items.
+## 2. Moves, permits and stamps (decided)
 
-## 2. Riding permits
+**The idea.** Palm's aide already says that Trainers are certified at eight ranks and that very few may ride their
+Pokémon. Each Badge is a rank, and the Permit gets a page of stamps. A stamp goes on whenever the player is certified for
+something new, so most come from the Gym Leader who checks you. City Hall shows the page but doesn't hand out stamps.
 
-**When each move is needed, and who gives it today**
-
-| Move | First needed | Given today | Problem |
+| Move | How you get it | Where you may use it before you're certified | Certified by |
 |---|---|---|---|
-| Surf | Marina's Gym, the sixth | Captain Hassan in Senoko City. Usable after Mo | A placeholder: needs a story moment |
-| Dive | Marina's Gym, and nowhere else | Uncle Raj in Corral City. Usable after Mo | A placeholder: needs a story moment. Marina's guide doesn't check for Mo's Badge |
-| Waterfall | Kantu Falls and Kantu Peak, then Mt. Drake in Tiksi | The sage at Kantu Falls, when the river turns warm (W4, on dev). Usable with Larry's Badge | None now |
-| Cut | Never, only useful on the farm | Uncle Seng | None |
-| Strength | Meant for Mt. Drake's third floor | **Nobody** | A gap in the wall lets you skip the puzzle |
-| Fly | Never | **Nobody** | The owner doesn't want it given |
-| Rock Smash | Never in Tosa or Tiksi | **Nobody** | One rock in the Reserve |
-| Flash | Never | **Nobody** | Nothing uses it. I'd leave it out |
+| **Surf** | One of Palm's aides, in a gatehouse, once you've caught enough Pokémon (question 3). As in FireRed and LeafGreen, the aides wait in gatehouses and reward your catches | Inside Mo's Gym, on a temporary licence | Mo, when you win his Badge |
+| **Dive** | A diver at home in a house on a route near Corral City that's already open to you. "Do you love the sea?" Yes: "Then you'll love this," and the HM. No: "You'll come to love it," and the HM | Inside Marina's Gym | Marina, when you win her Badge |
+| **Waterfall** | The sage at Kantu Falls, when the river turns warm (built, W4) | | Needs its own stamp (decided). Larry's, as his Badge is what lets you use it |
+| **Cut** | Only bought from the casino in Juran City, once Tycoon Lee's story is over (decided: nobody else gives it) | | |
+| **Strength** | A hiker partway through the second part of Mt. Batok | | |
+| **Whirlpool** | A new HM, for the whirlpools round the Bronze Shrine on Sevii. **Marina,** Corral City's Gym Leader, gives it while she's on holiday at Resort Gorgeous on Five Island | | |
+| **Rock Smash** | Not at this stage. Later, perhaps a boy on a beach who smashes rocks with his Machop to find treasure | | |
+| **Fly** | Never given | | |
+| **Flash** | Never given | | |
 
-**The idea (the stamps, not yet who signs them).** Palm's aide already says that Trainers are certified at eight ranks and that very few may ride their
-Pokémon. So each Badge is a rank, and the Permit gets a page of riding stamps. Having the move isn't enough: you need
-the stamp. Palm mentions it early, and the metro exists because most people have none.
+- **Uncle Seng stops giving Cut.** Today it's the reward for the farm's last early quest. The farm's light brush can
+  still be cleared by any Pokémon that knows Cut, or by the Scyther and Scizor the farm already uses, and the quest needs
+  another reward.
+- **Southern Tosa needs water.** Surf should open routes that can only be crossed by sea. Today nothing in the south needs
+  it, so this phase adds a sea route or two, or water ways off the routes that are there.
+- **Captain Hassan and Uncle Raj,** who hand out Surf and Dive today, were placeholders. Hassan can stay in Senoko as
+  the old ferryman with no HM to give, and Raj can stay in Corral with his lines.
+- **Whirlpool's item.** The item list has no free numbers, but Flash is never given, so **HM05 becomes Whirlpool.**
+- **Fishing rods** have the same problem: nobody in Tosa gives one. An angler by the pond in Timah City could hand over
+  the first.
+- Also in this phase: Mt. Drake's boulders move without Strength, as the ones in Tiksi's shrines do, and the gap that skips
+  them is closed. Marina's guide checks for Mo's Badge.
 
-**Decided (choice 3): every stamp comes from City Hall** in Changu City, once you have enough Badges. The test is a few
-questions of Pokémon and Tosa trivia. There's no Fly stamp.
+**How climbing works now (the owner asked).** Rock Climb's code is in the engine but switched off, and an HM would need
+another item number. So in Tiksi, at Ferrum Shrine, the Guardian Bram lends you a climbing Pokémon for good, as Hisui's
+wardens did. From then on you can climb every wall with handholds, in Tiksi and on Mt. Drake, and walls you passed
+earlier open up. Nothing needs it before Tiksi.
 
-| Stamp | Rank | Questions about |
-|---|---|---|
-| Surf | 5 | Water types, and Tosa's coast and towns |
-| Dive | 5 | What lives under the sea, and Corral's reef |
-| Waterfall | 7 | The Reserve, its falls and its Pokémon |
+## 3. City Hall, Changu City (decided)
 
-**To settle while building:** Waterfall is on dev already and works with Larry's Badge alone, from the sage. Either
-the stamp is added later and the sage sends you to City Hall, or Waterfall keeps no stamp. Surf and Dive are reached
-before City Hall has anything else to do, so the counter opens at the fifth Badge.
+The empty office block in Changu City, with its "Offices to let" sign, becomes City Hall. **It's mostly for world
+building**: clerks, a residents' noticeboard, a council chamber with portraits, the petition's result on the wall, and
+people queueing for things that have nothing to do with the player.
 
-**Fishing rods have the same problem:** nobody in Tosa gives you one, so Pokémon that only bite on a rod can't be
-caught. An angler by the pond in Timah City could hand over the first.
+- **The Permit desk** shows your ranks and stamps.
+- **The one story moment is an evening there,** a dinner for the water fund after Larry's Badge. The Tycoons are among
+  the guests, and during the evening a casino patron leaves a key card in the bathrooms. Finding it gives the casino a
+  second way in, so nobody needs the farm to reach the ending.
+- The petition's result could later move indoors here, with Quek, once City Hall exists (agreed with the water plant
+  session).
 
-Also in this phase: Mt. Drake's boulders move without Strength, as the ones in Tiksi's shrines do, and the gap is
-closed. Marina's guide checks for Mo's Badge. I'd check what Sevii's boulders and rocks need with that session.
+## 4. Bura City's library (decided)
 
-## 3. City Hall, Changu City
+A new building in Bura's empty north-west corner, with the old museum's and Pokémon School's furniture. It's flavour text:
+shelves with a line each, a newspaper room whose front page changes after each big event, and the Unown book that
+nobody can read yet. **One reader offers you a trade.**
 
-The city already has an office block with no door and a sign saying "Offices to let". That becomes City Hall.
+## 5. The Tycoons (decided)
 
-- **Permit counter:** the riding stamps and their trivia tests, and a look at your ranks.
-- **Residents' desk:** three small jobs for neighbours, one after each of the last Badges.
-- **Council chamber:** the petition's result is read here, and later the vote to rebuild at Inka.
-- **The bathrooms:** a casino patron leaves a key card there, which gives a second way into the casino (section 5).
+**Choi, rewritten.** The carrots go, everywhere: the alibi, the crates, the trail, the ship's name and the jokes.
 
-## 4. Bura City's library
+- **How Choi speaks:** like Giovanni or Cyrus. Short, cold, sure of himself, never raising his voice.
+- **What he wants:** power, and nothing else. People and Pokémon are tools.
+- **In public** he's charming and generous, the shipping magnate everybody wants at their dinner.
+- **In private,** when the player catches him alone, the charm is gone and the cut-throat shows.
+- **With his own people,** failure isn't allowed. He never says what happens to those who fail, but the player meets one
+  afterwards, and his life is in pieces.
 
-Bura has only its hawker centre, so there's room. I'd put a new building in the empty north-west corner and use the old
-museum's and Pokémon School's furniture, which are still in the project.
-
-- **Overdue books:** five are out around Tosa, each with somebody who has a reason for keeping it.
-- **Story hour:** children want a tale, and you choose how it ends.
-- **The newspaper room:** a new front page after each big event. Old pages mention a hotelier, a bank, a carrot
-  merchant, and fishermen who heard a lion at sea.
-- **The Unown book,** which nobody can read until Sevii.
-
-## 5. The Tycoons
-
-**The problem today:** a player who skips the farm never meets a Tycoon before the League. Choi's and Pak's later stories
-then stay locked, and so does the last battle of the game.
+This changes two phases that are built: **C1** (Tosa Port, the ship and Eon Island) and **C2** (Furong Village and the
+cove). Both need new dialogue, a new way for the player to pick up Choi's trail in place of the carrots, a new name for
+his ship, and a team that suits him in place of the carrot eaters. The farm's own carrots, as a crop, stay.
 
 **Small scenes on the way**
 
 | Where | Who | What happens |
 |---|---|---|
-| Tosa Port, at the start | Choi | Dockers unload crates that smell of carrots. One of them moves |
-| Timah City, after Hana | Pak | A polite man from the bank is buying up leases. He lends you his umbrella and bills you for it later |
-| Bura's hawker centre | Lee | He wants to buy the whole place. His mother runs the chicken rice stall and won't sell |
-| Wavebreak, after the plants | Choi | A carrot-stamped ship is the only one still selling fresh water |
-| The Industrial Park | Pak | His name is on Marlin Co.'s loan (agreed with the water plant session first) |
+| Tosa Port, at the start | Choi | Dockers unload crates stamped with Choi's company mark. One of them moves, and a foreman hurries it out of sight |
+| Timah City, after Hana | Pak | A polite man from the bank is buying up leases. He lends you his umbrella, and later sends a bill for it |
+| Bura's hawker centre | Lee | He wants to buy the whole place. His mother runs the chicken rice stall and won't sell (the owner likes this one) |
+| The Industrial Park | Pak | His bank's name is on Marlin Co.'s loan (agreed with the water plant session: Marlin Co. is Torrent's front) |
+| City Hall, after Larry | All three | The evening, with the key card |
 
-**Decided (choice 5): the small scenes, and a key card at City Hall.** There's no evening. A casino patron leaves a
-key card in City Hall's bathrooms, and finding it gives the casino a second way in, so **nobody needs the farm to reach
-the ending.** **To settle while building:** when the card turns up (suggested: after Larry, as the casino's other
-way in needs Matt beaten in the control tower), and whether the patron is anybody you've met.
+## 6. Tiksi (decided)
 
-**After they've fallen:** Lee's mother keeps a seat for him. Choi's strays at the port need feeding. Pak's umbrella bill
-turns up in the villa.
+### What Matt wants
 
-## 6. Tiksi
+**Today,** the built ending (phase X9) says Matt wanted Tosa's harbour, and that he netted "the lion of the sea", which
+came to look when the giants shook the sea. That was a guess made while the owner was away. **The owner's story replaces
+it:**
 
-### The road to Ube
+Matt is waking the giants to summon **Regigigas,** the king who once dragged the continents into place. He means to have
+it tear them apart again, wipe Tosa, Tiksi and the wider world back to nothing, and raise a new land for Pokémon alone,
+with people kept out, as in the old days of Hisui. He believes people are a plague on the Pokémon's world.
 
-1. **Route 401.** Two Torrent grunts are checking the crates on the beach. They leave north for Mt. Drake.
-2. **The mountain's foot.** They're guarding the way in. You beat them and they still won't move. One wonders aloud if
-   they've finished at the Silph office in Ube yet. The other tells him to shut up.
-3. **Ube City.** Silph's staff say the President has been odd since he came back. He asked what a Porygon was, he's
-   forgotten his tea order, and he books seven rooms at a time. He has a new top floor, and nobody is allowed up.
-4. **The President's office.** He gives himself away, battles you and goes out of the window, still in the suit.
+**The arc is Matt's downfall,** and Team Torrent splitting apart. Shelly has only ever cared about Pokémon, and the
+further Matt goes, the less she can follow him. She tells him it isn't what he (Archie) wanted, and he turns on her.
 
-### Where he goes (decided: the Snowbound Lodge)
+### The beats, in the order the player meets them
 
-The real President is there, on a holiday "the company" gave him. Two Presidents are at dinner, and you work out which
-is which. It's beside Frigo Cave, where you're going anyway.
+1. **Furong Village.** Captain Stern's ship puts in at a village that has stopped asking questions. Torrent's boats have
+   come and gone all year. Nine boats go out at dawn and ten come back at night (there now).
+2. **Route 401.** Two grunts are checking crates on the beach. They hold cable and anchor chain, far too heavy for
+   fishing and far too much of it. The grunts leave north for Mt. Drake.
+3. **Gavani Path, the first giant.** Once its Regi is faced, the Guardian tells you what her family has always been told:
+   the giants were made by something far greater, and while they sleep, it sleeps.
+4. **The foot of Mt. Drake.** The two grunts are guarding the way in. You beat them and they still won't move. One of
+   them wonders aloud whether the others have finished at the Silph office in Ube, and the other tells him to be quiet.
+5. **Ube City.** Silph's staff say the President hasn't been himself since he came back from his holiday. He asked what a
+   Porygon was, he can't remember how he takes his tea, and he's had the top floor closed. His office gives him away. He
+   battles you and escapes through the window, still in the suit. On his desk are orders for cable and for a machine that
+   Silph built to send a signal through rock, signed in the real President's hand.
+6. **Ferrum Shrine, the second giant.** Bram lends you his climbing Pokémon. Shelly is on the hillside above the shrine,
+   alone. She doesn't want a battle. She says Matt has stopped talking to the crew and spends his nights with old books
+   from Hisui, and she asks you what you think happens when all five giants are awake at once.
+7. **Route 403 and Regolis Shrine, the third giant.** Grunts are arguing in the sand. Some of them joined Torrent to
+   protect the sea, and they can't see what digging in a desert has to do with that. This is the first crack in Team
+   Torrent.
+8. **Drake Base Camp.** Haru meets you (section 6, Haru). The climbing race is here too.
+9. **Tanglyn Town's murals, with two giants.** Five giants are painted in a ring, and above them a sixth figure, far
+   larger, has been painted over. The old woman who keeps the hall tells you why. It's the king of the giants, who pulled
+   the land into place with ropes of stone. The old saying is that if all five wake together, the king wakes, and the
+   land moves again. Now the player knows what Matt is doing.
+10. **Rimba Wood.** Shelly is here with a handful of grunts who have walked out on Matt. They're opening the cages Torrent
+    left in the wood and letting the Pokémon go. A grunt still loyal to Matt arrives to drag them back, and you battle
+    him. Shelly says quietly that this isn't what he wanted, and doesn't say who.
+11. **The Snowbound Lodge.** The false President has fled here. The lodge is remote and snowed in, and Team Torrent has been
+    holding the real President in it since his "holiday". You beat the impostor again, free the real President and
+    learn why Matt needed him: Silph built the signal machine, and the President was made to sign for it. The impostor's
+    Torrent pass gets you past the guards on Mt. Drake.
+12. **Frigo Cave, the fourth giant.** The ice, and Regice.
+13. **The upper floors of Mt. Drake.** Torrent is coming apart. Some grunts block the way, and some have simply sat down
+    and refused to climb any further. Matt's lieutenant Brine is on 4F.
+14. **The Peak.** Shelly has gone up ahead of you to stop Matt. You find her on the Peak with her Pokémon taken from her.
+    She tells you what happened: she said it to his face, that this was never what he wanted, and Matt had his own grunts
+    hold her and left her there. She tells you how the signal machine works, so you know what to break.
+15. **The Temple.** Matt is in the hall with the signal machine and the five giants' call. The mountain shakes and the sea
+    draws back from the shore. He tells you what he believes: that people have spoilt everything they touch, and the
+    only fair world is one where Pokémon have their own land and people have none. You battle him. The machine fails, and
+    the king sleeps on.
+16. **Afterwards.** Haru arrives with the police, and Matt is arrested. Shelly gives the police her statement and won't go
+    with them as one of Torrent. The grunts who walked out follow her, and what's left of Team Torrent becomes something
+    that looks after Pokémon. Haru opens the Battle Park, as now.
 
-Beaten again, he hands over his Torrent pass, which gets you past the guards at the mountain. The ladder inside still
-waits for the four giants, as now.
+**Changes to what's built (X9):** the netted pool and "the lion of the sea" go, and Matt's reason changes. Regigigas could
+be met later at the Temple, once you have all five giants with you.
 
-### The hints, one at a time
+### Where the false President goes (decided: the Snowbound Lodge)
 
-| Where | What you notice |
-|---|---|
-| Furong Village | Nine boats go out and ten come back (there now) |
-| Route 401 | The crates hold net. Far too thick for fish |
-| After each giant | Something calls from the sea. The nearest Guardian hears it too |
-| The President's desk | An order for cable, and a child's drawing of a lion with a fish's tail |
-| Tanglyn's murals | Five giants, and a sixth panel painted over (there now) |
-| The Lodge | "The boss doesn't want the giants. He just wants them awake." |
-| Base Camp, with Haru | He knows the drawing. It's the old tale from Tosa's harbour |
-| The Temple | Matt, the net and the lion (there now) |
+Beat 11, above.
 
 ### Haru
 
-- **After losing to you:** he stays at Victory Village and runs the League, since you're off travelling. You can visit.
-- **After Ube:** he rings. Silph's name has come up in Tosa too, and he's on the next boat.
-- **At Base Camp:** once you have the pass, he meets you and you battle the two guards together. Then he takes the north
-  side with the police, which is how he reaches the Temple in time, as now.
+- **After losing to you:** he stays at Victory Village and runs the League while you travel. You can visit him.
+- **After Ube:** he rings. Silph's name has come up in Tosa too, and he's coming on the next boat.
+- **At Base Camp:** once you have the Torrent pass, he meets you and you battle the two guards together. Then he takes the
+  north side with the police, which is how he reaches the Temple in time.
 - **Later:** the Battle Park, as now, and a rematch.
 
 ### Good days in Tiksi (decided: the climbing race)
 
-**The climbing race.** Base Camp times you up the practice wall with Bram's Sneasler, as a small minigame. The other
-ideas (a runaway Porygon, the Guardians' supper, ghost stories at the Lodge, boat night in Furong) are left out.
+Base Camp times you up the practice wall against Bram's Sneasler, as a small minigame.
 
 ### The lakes
 
-**You're right:** the story doesn't need them. You can visit all three from the start, but Mesprit, Uxie and Azelf only
-appear after Matt. I'd keep them for afterwards and give them one gentle pointer: Cynthia, who says Tiksi's three lakes
-sound like home.
+The story doesn't need them. Mesprit, Uxie and Azelf appear after Matt, with one gentle pointer from Cynthia, who says
+Tiksi's three lakes sound like home.
 
-## 7. Tanoby Delta's sprites
+## 7. Tanoby Delta's tiles and sprites
 
-The puzzle stays as it is. The art needs a pass, with mockups first:
+The puzzle stays as it is. **The owner asked for a perspective pass on its tiles (17 December, late),** which has gone to
+the tile session, with mockups first. What needs it:
 
-- Six identical pillars, so each gets its own shape or symbol.
+- Six identical pillars. Each gets its own shape or symbol.
 - The three stones and the inscriptions are only signs on those pillars. They need to be real objects.
-- The Unown use tiny walking sprites, and some are nearly a line. They need proper ones.
 - The four side chambers share one room.
+- The Unown use tiny walking sprites, and some are nearly a line. They need proper ones (a separate job).
 
-## 8. The Unown and Arceus, on Sevii
+## 8. The Unown, Cynthia and the Alph Key (decided)
 
-It opens once Faba is beaten in Holon.
+It opens once Faba is beaten in Holon. **The owner's story (18 December):**
 
-1. **A call from Seven Island.** A research team has camped at Tanoby Ruins. The Unown have started lining up.
-2. **They're stuck.** The lead researcher has read all of Cynthia's work and is too shy to write. Would you ask?
-3. **The Battle Café in Changu City.** Cynthia's reading, and says no thank you. Show her an Unown from Tanoby Delta, or
-   tell her what the stones there asked, and she puts the book down.
-4. **The chambers, with Cynthia.** The Unown you've caught light the walls, one chamber at a time. The library's Unown
-   book can now be read.
-5. **What it says.** The Unown are what's left of a thought, from whoever made time, space and the dark between them.
-   It ends with a question, the one the Delta's last door asks.
+1. **A call from Seven Island.** The research team at Tanoby Ruins rings in a hurry. Something is wrong with the Unown, and
+   their energy readings are off the charts. Then the call cuts off.
+2. **Cynthia.** She's reading at the Battle Café in Changu City. You tell her about the strange call, and the moment you
+   mention the Unown she puts her book down and comes with you.
+3. **The chambers, with Cynthia.** Tanoby Ruins' seven chambers change as you catch more Unown: walls light up, carvings
+   appear and new rooms open. Between chambers Cynthia talks about her own journeys and the Unown she has met: the Ruins
+   of Alph in Johto, the Solaceon Ruins in Sinnoh, and the old stories about what the Unown can do, such as shaping what
+   people wish for into something real. She talks like somebody who has spent years in ruins, not like a guidebook.
+4. **The last chamber.** A ring of Unown circles a glowing light in the middle of the room. They vanish all at once, and
+   on the floor they leave the **Alph Key**.
+5. **Tanoby Delta.** The Alph Key opens Tanoby Delta in Tiksi, and the Delta's puzzle begins there. Until then the Delta is
+   sealed. The battle with Arceus stays at the end of the Delta, as now.
 
-**Arceus (decided, choice 7):** the battle stays in Tanoby Delta and doesn't wait for this story. The Sevii session keeps
-Palkia and its own ending.
+**For the builders:** the item list has no free numbers, so the Alph Key is either a flag that the scenes and the Delta's
+door check, or it takes the place of a key item that nothing gives. The library's Unown book is just flavour now.
+
+## 9. Holon (decided in outline, 18 December)
+
+**The owner's notes:** Holon's story should lean on the Holon of the Pokémon Trading Card Game. No Delta Pokémon are seen
+in Tosa. Captain Stern introduces them after Matt is beaten in Tiksi, and once you've fully earned his trust he tells you
+about Holon at his home. The domes, pillars and spheres stay, but the maps need more to them, and **the player opens both
+caves by the lake before facing Faba in the laboratory upstairs.** Faba's arrest on Sevii waits for Holon (the Sevii
+session has this).
+
+### What the cards give us
+
+The card sets of 2005 and 2006 (EX Delta Species, Legend Maker, Holon Phantoms, Crystal Guardians and Dragon Frontiers)
+are set in Holon. Worth using, to be checked against the cards themselves:
+
+- **The Holon Research Tower,** which studies the **Delta Species:** familiar Pokémon whose types have changed. The cards
+  put the change down to something in Holon's land, its strange magnetic field.
+- **Holon's own Pokémon,** such as Holon's Castform and Holon's Magneton, which give their energy to others.
+- **Holon's people,** each a card: the Mentor, the Adventurer, the Farmer, the Lass, the Researcher and the Scientist.
+- **Places and things:** Holon Lake, the Holon Ruins, the Holon Fossil, the Holon Transceiver, Holon Energy and the Holon
+  Circle.
+- **Crystal Guardians:** Pokémon with crystal bodies that take in any kind of energy.
+- **Dragon Frontiers:** Holon's Delta dragons.
+- **Holon Phantoms** featured Deoxys, but **Deoxys isn't used in Holon** (decided). It may get an event of its own (section 10).
+
+### How you find it
+
+1. **After Matt, in Tiksi.** On the voyage home, Stern sees one of your Pokémon and says he once saw one like it with the
+   wrong colours and the wrong type, a long way from anywhere. He won't say more.
+2. **Earning his trust (decided).** Finishing the Tiksi story earns it. Once Matt is beaten, Stern invites you to his
+   home in Corral City (a house there that isn't used yet).
+3. **At his home,** he shows you an ancient map he found as a young sailor. It led him to Holon, a hidden land
+   kept apart from the troubles of the world and protected by an energy that wells up from its Power Spots. He has kept
+   it secret for thirty years. He sails you there himself from Wavebreak, because the old sailor's boat now waits for the
+   Sevii Arc.
+
+**This changes Tycoon Pak's first part (P1),** which is built: Delta Pokémon are sold in Tosa there, and Holon's word comes
+from Stern at the end of it. P1 needs a new middle with no Delta Pokémon in it. Pak's link to Holon stays, as the money
+behind Faba's tower, found in Faba's papers in Pak's last part (P2).
+
+### The places
+
+| Map | Today | Fleshed out |
+|---|---|---|
+| **Mirage Forest** | Where the boat lands, with twisting paths and a researcher | The trails really do shift. Holon's Castform changes the weather, and each weather opens a different way through. The Adventurer camps here and teaches you to read it |
+| **Holon Village** | Grey fields, seven houses, a house of old ruins | The Farmer's fields are grey nearest the tower. The Mentor, the village's elder, tells the legend of the Power Spots. The Lass trades Delta Pokémon for Tosa's. The house of ruins becomes the Holon Ruins' keeper's house, with the old note "The Power Spots must never be tapped" |
+| **Holon Lake** | Humming pillars, a stone sphere on a plinth, two sealed domes | The pillars carry the Power Spot's energy to the sphere, and the sphere lights the domes. With Faba draining it, they're dim. Surfing between the pillars and tuning them in the right order (the Holon Transceiver picks up their hum) lights the sphere and opens the first dome |
+| **The first cave** (new, under the west dome) | Sealed | **The crystal cave.** Crystal Pokémon live here, among crystals that pass light along. Turn them to carry the sphere's light through the cave. At the end are a carving of the first half of the legend and the Holon Fossil. The cave's own crystal lights, and its beam crosses the lake to the second dome |
+| **The second cave** (new, under the east dome) | Sealed | **The dragons' hollow.** Delta dragons, and a floor of iron and magnetite that pulls the player along, like Holon's magnetic field. At the end, the second half of the legend, and something worse: a cable running out of the rock and up towards the tower. Faba isn't studying the Power Spot, he's draining it |
+| **The Research Tower** | Visitors on 1F, Faba and his machines on 2F | 1F gets displays on the Delta Species. The Researcher on the stairs has turned you away before. Shown what's in the second cave, she lets you up. On 2F, three machines each drink from one pillar. Switch them off one by one past Faba's staff, then battle Faba |
+
+**The legend, told across the two caves:** long ago the energy welled up out of Holon's ground. Wherever it rose,
+Pokémon changed. The first people built the pillars to share it out, and sealed the records in the domes so that nobody
+would ever take it all.
+
+**Afterwards:** the fields green again, both caves stay open with their Pokémon, Cynthia's battle at the lake can happen,
+and Faba gets away, which is how he turns up on Sevii.
+
+## 10. A Wavebreak voyage for Deoxys and Jirachi (an idea, 18 December)
+
+The owner is open to a new event among the old sailor's voyages from Wavebreak Town, with **Deoxys, Jirachi, the Wish Tag
+(or a wishing rock) and the moon.** Nothing is planned yet. A starting point to react to:
+
+- An old Wish Tag turns up, and the old sailor knows a rock far out at sea where people used to leave wishes on the night
+  of a full moon.
+- On a full-moon night (the game's clock) the voyage goes there. Jirachi wakes to grant one wish, and something answers
+  from the sky. Deoxys lands, drawn by the same light.
+- Jirachi can be caught that night, and Deoxys is battled or caught on the rock afterwards.
 
 ## Order of building
 
 | Phase | What | Waits for |
 |---|---|---|
-| **G2** | Riding permits: the stamps, the trivia tests and the Mt. Drake repairs. Story moments for Surf and Dive | G3, and the owner's ideas for Hassan and Raj |
-| **G3** | City Hall, with the permit counter and the key card | Mockups |
-| **G4** | Bura's library | Mockups |
+| **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is the Sevii session's | Question 3 |
+| **G3** | City Hall, mostly for world building, and the evening with the key card | Mockups |
+| **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |
-| **G7** | Palm's six quests, the League's check and the findings | W6 and W7 for the findings |
-| **G8** | The Tycoons on the way, and the key card | G3. Agreed with W7 about Marlin Co. |
-| **G9** | Tiksi: the road to Ube and the two Presidents | Mockups of the office |
-| **G10** | Tiksi: the hints and Haru | G9 |
+| **G7** | Palm's six quests, the League's check and the findings | Questions 1 and 2. W6 and W7 for the findings wall |
+| **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
+| **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
+| **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
 | **G11** | Tiksi's climbing race | Nothing |
-| **G12** | Tanoby Delta's sprites | Mockups |
-| **G13** | The Unown and Cynthia | G4, G12 and the Sevii phases |
+| **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
+| **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then | G12, and Holon (G16) |
+| **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
+| **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
+| **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
+| **G17** | The Wavebreak voyage for Deoxys and Jirachi | The owner's go-ahead on section 10 |
 
 ## To check while building
 
 - Whether you can walk round the outside of Mt. Drake from the south to the west, which would pass the guards.
 - Whether one harvest is quick enough for a player who only starts the farm at the seventh Badge.
-- Room: the game file is at 90.97% of its limit (17 December, evening).
+- Which southern routes can take water without breaking the maps beside them.
+- Room: the game file is at 91.18% of its limit (18 December). Holon's two caves are new maps and may need a tileset of their own.

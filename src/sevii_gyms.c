@@ -16,6 +16,7 @@
 #include "field_camera.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "field_weather.h"
 #include "gpu_regs.h"
 #include "item.h"
 #include "main.h"
@@ -32,6 +33,8 @@
 #include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/map_groups.h"
+#include "constants/region_map_sections.h"
+#include "constants/weather.h"
 #include "constants/opponents.h"
 #include "constants/rtc.h"
 #include "constants/sevii.h"
@@ -1421,4 +1424,62 @@ void SeviiQuietWalk_ShowBubbles(void)
             gSprites[id].invisible = TRUE;
         }
     }
+}
+
+// ---------------------------------------------------------------- the story: chapter 7, hot and wet
+// Once Holon's done and Lee's left Tosa, Celio rings, the first time the player is outdoors on the islands. From then until Faba's machine is
+// off there's harsh sun over One to Three, where Groudon sleeps, and rain over the rest, where Kyogre does. Only outdoors: the map's own weather
+// comes back once it's over, so nothing has to be put back.
+extern const u8 OneIsland_PokemonCenter_1F_EventScript_CelioCall[];
+
+static const u16 sSunnyMapsecs[] = {
+    MAPSEC_ONE_ISLAND, MAPSEC_TWO_ISLAND, MAPSEC_THREE_ISLAND, MAPSEC_KINDLE_ROAD, MAPSEC_TREASURE_BEACH, MAPSEC_CAPE_BRINK, MAPSEC_BOND_BRIDGE,
+    MAPSEC_THREE_ISLE_PORT, MAPSEC_MT_EMBER, MAPSEC_BERRY_FOREST, MAPSEC_THREE_ISLE_PATH, MAPSEC_EMBER_SPA, MAPSEC_ONE_TWO_STRAIT, MAPSEC_TWO_THREE_STRAIT,
+};
+static const u16 sRainyMapsecs[] = {
+    MAPSEC_FOUR_ISLAND, MAPSEC_FIVE_ISLAND, MAPSEC_FIVE_RESORT_GORGEOUS, MAPSEC_FIVE_WATER_LABYRINTH, MAPSEC_RESORT_GORGEOUS, MAPSEC_WATER_LABYRINTH,
+    MAPSEC_FIVE_ISLE_MEADOW, MAPSEC_MEMORIAL_PILLAR, MAPSEC_SEVEN_ISLAND, MAPSEC_SIX_ISLAND, MAPSEC_NINE_ISLAND, MAPSEC_OUTCAST_ISLAND, MAPSEC_GREEN_PATH,
+    MAPSEC_WATER_PATH, MAPSEC_RUIN_VALLEY, MAPSEC_SIX_GREEN_PATH, MAPSEC_SIX_OUTCAST_ISLAND, MAPSEC_TRAINER_TOWER, MAPSEC_CANYON_ENTRANCE,
+    MAPSEC_SEVAULT_CANYON, MAPSEC_TANOBY_RUINS, MAPSEC_FOUR_FIVE_STRAIT, MAPSEC_SIX_SEVEN_STRAIT,
+};
+
+static bool32 InMapsecs(const u16 *list, u32 count)
+{
+    u32 i;
+
+    for (i = 0; i < count; i++)
+    {
+        if (gMapHeader.regionMapSectionId == list[i])
+            return TRUE;
+    }
+    return FALSE;
+}
+
+u32 SeviiStory_Weather(u32 weather)
+{
+    u32 story = VarGet(VAR_SEVII_STORY);
+
+    if (story < SEVII_STORY_WEATHER || story >= SEVII_STORY_FINISHED || VarGet(VAR_SEVII_LAB) >= SEVII_LAB_OFF || !IsMapTypeOutdoors(gMapHeader.mapType))
+        return weather;
+    if (InMapsecs(sSunnyMapsecs, ARRAY_COUNT(sSunnyMapsecs)))
+        return WEATHER_DROUGHT;
+    if (InMapsecs(sRainyMapsecs, ARRAY_COUNT(sRainyMapsecs)))
+        return WEATHER_RAIN;
+    return weather;
+}
+
+bool32 SeviiStory_TryCall(void)
+{
+    if (VarGet(VAR_SEVII_STORY) != SEVII_STORY_QUAKE || !FlagGet(FLAG_SEVII_CELIO_QUAKE) || !FlagGet(FLAG_HOLON_FABA_DEFEATED)
+     || !FlagGet(TRAINER_FLAGS_START + TRAINER_JURAN_CASINO_LEE) || !IsMapTypeOutdoors(gMapHeader.mapType)
+     || !(InMapsecs(sSunnyMapsecs, ARRAY_COUNT(sSunnyMapsecs)) || InMapsecs(sRainyMapsecs, ARRAY_COUNT(sRainyMapsecs))))
+        return FALSE;
+    ScriptContext_SetupScript(OneIsland_PokemonCenter_1F_EventScript_CelioCall);
+    return TRUE;
+}
+
+// After Celio's call, on the map the player's standing on
+void SeviiStory_StartWeather(void)
+{
+    SetSavedWeather(SeviiStory_Weather(GetSavedWeather()));
 }

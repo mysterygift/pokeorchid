@@ -20,3 +20,17 @@ text SeviiSeaRouteB_Text_MirelaDefeat {
 script SeviiSeaRouteB_EventScript_Swimmer3 {
     msgbox(format("Three Isle Port's just along the cliff. If you hear engines, it's only the bikers.\pWave at them. They love it."), MSGBOX_NPC)
 }
+
+// in the lagoon behind the rocks, which you dive into
+script SeviiSeaRouteB_EventScript_Nerissa {
+    trainerbattle_single(TRAINER_NERISSA, SeviiSeaRouteB_Text_NerissaIntro, SeviiSeaRouteB_Text_NerissaDefeat)
+    msgbox(format("Nobody comes in here unless they swim under the rocks. I found it on my honeymoon, and I've come back every year since."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteB_Text_NerissaIntro {
+    format("Oh! Did you come under the rocks too? Then you've earned a battle!")
+}
+
+text SeviiSeaRouteB_Text_NerissaDefeat {
+    format("Well done! You've earned the view as well.")
+}
