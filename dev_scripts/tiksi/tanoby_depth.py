@@ -508,10 +508,103 @@ def chamber_rooms():
     return stones, room, four
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and '--fix' not in sys.argv:
     os.makedirs(OUT, exist_ok=True)
     b, m = outside()
     st, room, four = chamber_rooms()
     for n, im in (('pillars', b), ('island', m), ('stones', st), ('middle', room), ('side_rooms', four)):
         im.save(os.path.join(OUT, 'tanoby_depth_%s.png' % n))
         print(n, im.size)
+
+
+# ------------------------------------------------------------------ the owner's pick (18 Dec): keep the old pillar, fix only its perspective
+G2 = (222, 197, 139)
+PAL6.add(G2)
+
+
+def old_pillar(p):
+    """the delta's pillar as it is, 16 x 48 (0x20C-0x20E), ground left out"""
+    a = Art()
+    for k, m in enumerate((0x20C, 0x20D, 0x20E)):
+        for i, e in enumerate(p.meta(m)):
+            if e >> 12 != 6:
+                continue
+            t, pal = p.tile(e & 1023), p.pal(6)
+            for y in range(8):
+                for x in range(8):
+                    v = t[7 - y if e & 2048 else y][7 - x if e & 1024 else x]
+                    if v:
+                        a.put((i & 1) * 8 + x, k * 16 + (i >> 1 & 1) * 8 + y, pal[v])
+    return a
+
+
+def fixed_pillar(old):
+    """the same slab and letters, built as a solid (depth.Stage): its plan has the corners cut, so a top face shows above the front
+    and a narrow lit bevel on the left and a dark one on the right. The front is the old pillar's own front, row for row, panels and
+    letters unchanged. Outline grey along the top and left, navy on the right and the foot, as before"""
+    a = Art()
+    st = depth.Stage(a, 42)
+    m = depth.chamfer(1, 14, 0, 5, 2)
+
+    def top(x, y):
+        return G1 if y == 5 and 3 <= x <= 12 else S1
+
+    def side(x, z, face):
+        if face == 'l':
+            return S1
+        if face == 'r':
+            return S4
+        return old.px[47 - z][x]
+    st.block(m, 0, 42, top, side)
+    for y in range(a.h):                                        # the old frame's navy on the front edges goes; outline() puts its own
+        for x in range(a.w):
+            if a.px[y][x] == B5:
+                a.px[y][x] = S2
+    return outline(a, dark=B5, lit=B3)
+
+
+def pillar_fix_sheet():
+    pd = pair('tanoby_delta', True)
+    old = old_pillar(pd)
+    new = fixed_pillar(old)
+    ids = cells('TanobyDelta_Layout')
+    before = draw(pd, ids)
+    base = darker_of(before, (17 * 16, 12 * 16, 30 * 16, 20 * 16))
+    after = before.copy()
+    for (x, y), _ in OUTSIDE:
+        ux, uy = (21, 8) if y < 12 else (17, 24)
+        place(after, new, x, y, before.crop((ux * 16, uy * 16, ux * 16 + 16, uy * 16 + 48)), base)
+    bg = before.getpixel((18 * 16 + 8, 22 * 16 + 8))
+    pc = pair('tanoby_chamber')
+    plain = Image.new('RGB', (16, 48))
+    for k in range(3):
+        put_meta(plain, pc, 0x333, 0, k)
+    rooms = []
+    for name, lay, ps in (('Side chamber (all four)', 'TanobyDelta_Chamber_Layout', ((4, 16), (14, 16), (4, 20), (14, 20))),
+                          ('Middle chamber', 'TanobyDelta_Middle_Layout', ((6, 6), (16, 6), (11, 10), (4, 20), (18, 20), (4, 25), (18, 25)))):
+        b = draw(pc, cells(lay))
+        cbase = darker_of(b, (5 * 16, 19 * 16, 13 * 16, 23 * 16))
+        a = b.copy()
+        for x, y in ps:
+            place(a, new, x, y - 2, plain, cbase)
+        rooms.append((name, b, a))
+    crop = (15 * 16, 5 * 16, 32 * 16, 28 * 16)
+    rows = [('The pillar: the same slab and letters, only the perspective changed', [
+        ('Before', on_bg(old.img(), bg)), ('After', on_bg(new.img(), bg))]),
+        ('The Delta: the shore pair and the island\'s four', [('Before', before.crop(crop)), ('After', after.crop(crop))])]
+    for name, b, a in rooms:
+        c = (2 * 16, 1 * 16, b.width - 2 * 16, b.height - 2 * 16)
+        rows.append((name, [('Before', b.crop(c)), ('After', a.crop(c))]))
+    pieces = board('Tanoby Delta: the old pillar, perspective fixed', 'Built as a solid with its corners cut: the top face shows, with a lit front edge, and a narrow lit side on the left and a dark one on the right.\n'
+                   'The front is the old one, row for row. Outline grey along the top and left, navy on the right and the foot. '
+                   'Same cells, collision and letters. %d tiles (the old one used %d). Colours outside its palette: %d.' % (
+                       tiles_used([new]), tiles_used([old]), check([new])), rows[:1], 8)
+    maps = board('Tanoby Delta: the old pillar, perspective fixed, in the maps', 'Before and after. The chambers draw the same pillar.',
+                 rows[1:], 2)
+    pieces.save(os.path.join(OUT, 'tanoby_pillar_fix.png'))
+    maps.save(os.path.join(OUT, 'tanoby_pillar_fix_maps.png'))
+    print(pieces.size, maps.size)
+
+
+if __name__ == '__main__' and '--fix' in sys.argv:
+    pillar_fix_sheet()
