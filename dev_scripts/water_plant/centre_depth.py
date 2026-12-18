@@ -289,6 +289,7 @@ def shade(m):
 def centre(folk=True):
     m = F.Falls()
     ground(m), C.planting(m)
+    S.b(m, 50, 41, 0x001, False)                                       # grass for the map's bush by the pool: with the bench below it, it shut the way round to the pool
     F.put(m, building(), C.X0, C.TOP, ("centre", "C2"), solid=["......."] + ["#######"] * 6 + ["###.###"])     # the roof now starts a square lower: grass behind it
     if folk:
         C.people(m)

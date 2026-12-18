@@ -306,6 +306,7 @@ The map is `KantuFalls`, 65 x 84. The site goes on **the east lawn**, the big em
 - the beds step down the slope beside it, with General's own pond banks and a ledge between them. Water falls from one to the next, goes under the road, and winds down to the river;
 - a sandy track runs from the stairs down to the yard and the door, and the ground is bare earth where they're digging;
 - bushes, flowers, a mossy log and bamboo close in round it, and it gets the Reserve's own thatch and timber as a visitor centre.
+- **Built as look C** (sheet 18, 18 December 2026): a timber hall between two wings, all roofed in the Day Care's red tiles. The owner turned down the thatch and roof gardens.
 
 **Tiles:** the map uses 215 of the 486 tiles in `gTileset_TosaReserveShrines`, and it's the only map on that set. Dropping the pieces it doesn't use leaves nearly 300 of 512 free. It uses two of the seven palettes a map's second set can have.
 

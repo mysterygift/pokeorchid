@@ -2,7 +2,7 @@
 
   road      Route 304's road to the stairs, on KantuFalls' own layout
   falls     KantuFalls, stages 2 to 7: one layout each, the same size as the map's own, which stays for stages 0 and 1
-            gTileset_KantuFallsDigging (2 and 3), Building (4), River (5 and 6) and Centre (7)
+            gTileset_KantuFallsDigging (2 and 3), Building (4), River (5 and 6) and Centre (7: look C, from centre_depth.py)
   reserve   NorthTosaReserve, stages 2 to 5 and 7 (6 looks like 4): gTileset_TosaReserveWells
 
 Every block the map has now keeps its number and its tile slots in the new sets, so the squares that don't change stay byte for byte the same, and whatever
@@ -168,7 +168,9 @@ def falls(dry):
     P = kit.pair("tosa_reserve_shrines")
     own = {i: [tuple(c) for c in P.pal(i)] for i in (8, 9)}
     tp = [tuple(c) for c in kit.pair("tosa_port").pal(12)]
-    rooms = {n: S.stage(n, False) for n in FALLS}
+    rooms = {n: S.stage(n, False) for n in FALLS if n != 7}
+    import centre_depth  # noqa: E402    stage 7 is look C after its perspective pass, with the Day Care's roof and no roof gardens (the owner: "Yes, install it")
+    rooms[7] = centre_depth.centre(False)
     today = F.Falls.__mro__[1](S.F.X1 - F.X0 + 1, S.F.Y1 - F.Y0 + 1, "tosa_reserve_shrines", 0x001)          # the map as it is, benches and all
     g, s, _ = kit.grid("KantuFalls")
     for y in range(today.h):

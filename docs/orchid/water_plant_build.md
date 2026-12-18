@@ -185,7 +185,7 @@ In the emulator, on a test build of the same code: the launch from all four side
 
 Kantu Falls is look C, as the owner picked it: "Yes, use it". **Nobody asked the owner about the Reserve's wells by name.** They're in a commit of their own, so they can be left out.
 
-**Stage 7 at the falls still has the first outside.** The owner wants a nicer one: sheet 17 has three to pick from.
+**Stage 7 at the falls is look C (18 December 2026),** after its perspective pass and three rounds with the owner: a timber hall between two wings, the hall's gable over the doors, all roofed in the Day Care's own red tiles from General's palette 1, with no thatch and no roof gardens ("Yes, install it"). Drawn by `centre_depth.py` (sheet 18) and installed by `install_site.py falls`: `gTileset_KantuFallsCentre`, 433 of 496 tiles; only stage 7's files changed. The visitors stand where the sheet has them: the boy and girl on the boardwalk by the ponds, the picnicker by the centre, the Lotad and Marill in the ponds. The door is still a sign until the room inside is built (W6c).
 
 | Stage | Kantu Falls | North Tosa Reserve |
 |---|---|---|
