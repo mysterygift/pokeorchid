@@ -81,6 +81,11 @@ something new, so most come from the Gym Leader who checks you. City Hall shows 
 - **Whirlpool's item.** The item list has no free numbers, but Flash is never given, so **HM05 becomes Whirlpool.**
 - **Fishing rods** have the same problem: nobody in Tosa gives one. An angler by the pond in Timah City could hand over
   the first.
+- **Mt. Batok's east side stays shut until the fifth Badge** (the owner, 18 December). Roggenrola, Boldore and Gigalith
+  sit in both of its entrances, the one from Faber Town (MtBatok_East_2F) and the one from Route 307 (MtBatok_East_1F),
+  so before then players take the long way round. Once the player has the fifth Badge, the rock Pokémon are gone and
+  that half of the mountain opens, which is where Strength's hiker waits. Both ends must be blocked, so neither side
+  can be used to slip in.
 - Also in this phase: Mt. Drake's boulders move without Strength, as the ones in Tiksi's shrines do, and the gap that skips
   them is closed. Marina's guide checks for Mo's Badge.
 
@@ -319,7 +324,7 @@ The owner is open to a new event among the old sailor's voyages from Wavebreak T
 
 | Phase | What | Waits for |
 |---|---|---|
-| **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is the Sevii session's | Question 3 |
+| **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, with its east side blocked by rock Pokémon at both ends until the fifth Badge, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is the Sevii session's | Question 3 |
 | **G3** | City Hall, mostly for world building, and the evening with the key card | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |

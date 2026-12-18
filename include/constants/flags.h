@@ -52,6 +52,13 @@
 
 #else
 
+// Orchid: FREE FLAGS
+// A flag marked "// FREE" is a vanilla flag that nothing in Orchid uses any more: no map, script, C file or dev script
+// names it (checked 2026-12-18). To claim one, rename it to your new flag's name and DELETE the "// FREE" mark, so the
+// number stays the same. dev_scripts/flag_slots/check_free.py lists any flag still marked FREE that something now uses.
+// The FRLG header defines the vanilla names as 0 for FRLG builds; that doesn't count as a use.
+// Flags read by counting on from a base (badges, temp flags, decorations, union room, Sevii boulders) are not marked.
+
 #define FLAG_HIDE_TOSA_GATEWAY_RIVAL         0x20 // Hide Rival in Tosa Gateway.
 #define FLAG_DYNAMAX_BATTLE   0x21 // B_FLAG_DYNAMAX_BATTLE: Dynamax is allowed in battle
 #define FLAG_TERA_ORB_CHARGED 0x22 // B_FLAG_TERA_ORB_CHARGED: set when the party is healed, cleared on Terastallizing
@@ -114,82 +121,82 @@
 #define FLAG_HIDE_PASS_AIDE                  0x55  // Toggles visibility of aide who gives you the Tosa Pass.
 #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
 #define FLAG_RECEIVED_TOSA_PASS              0x57 // Set after receiving Tosa Pass from Palm's aid in Tosa Gateway.
-#define FLAG_BIRCH_AIDE_MET                  0x58
-#define FLAG_DECLINED_BIKE                   0x59
+#define FLAG_BIRCH_AIDE_MET                  0x58 // FREE
+#define FLAG_DECLINED_BIKE                   0x59 // FREE
 #define FLAG_RECEIVED_BIKE                   0x5A
 #define FLAG_WATTSON_REMATCH_AVAILABLE       0x5B
 #define FLAG_COLLECTED_ALL_SILVER_SYMBOLS    0x5C
-#define FLAG_GOOD_LUCK_SAFARI_ZONE           0x5D // Set after talking to NPC blocking Safari Zone entrance/exit once.
-#define FLAG_RECEIVED_WAILMER_PAIL           0x5E
+#define FLAG_GOOD_LUCK_SAFARI_ZONE           0x5D // FREE - vanilla: Set after talking to NPC blocking Safari Zone entrance/exit once.
+#define FLAG_RECEIVED_WAILMER_PAIL           0x5E // FREE
 #define FLAG_RECEIVED_POKEBLOCK_CASE         0x5F
 #define FLAG_RECEIVED_SECRET_POWER           0x60
 #define FLAG_MET_TEAM_AQUA_HARBOR            0x61
-#define FLAG_TV_EXPLAINED                    0x62
-#define FLAG_MAUVILLE_GYM_BARRIERS_STATE     0x63
-#define FLAG_MOSSDEEP_GYM_SWITCH_1           0x64 // Leftover from the RS version of Mossdeep Gym, functionally unused
-#define FLAG_MOSSDEEP_GYM_SWITCH_2           0x65 //
-#define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
-#define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
+#define FLAG_TV_EXPLAINED                    0x62 // FREE
+#define FLAG_MAUVILLE_GYM_BARRIERS_STATE     0x63 // FREE
+#define FLAG_MOSSDEEP_GYM_SWITCH_1           0x64 // FREE - vanilla: Leftover from the RS version of Mossdeep Gym, functionally unused
+#define FLAG_MOSSDEEP_GYM_SWITCH_2           0x65 // FREE
+#define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 // FREE
+#define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 // FREE
 
 #define FLAG_HIDE_NEWMOON_DARKRAI 0x68 // Orchid voyages: Darkrai gone until the next voyage
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
-#define FLAG_RECEIVED_HM_ROCK_SMASH          0x6B
+#define FLAG_RECEIVED_HM_ROCK_SMASH          0x6B // FREE
 #define FLAG_WHITEOUT_TO_LAVARIDGE           0x6C // Set after defeating Flannery, so the player can't white out from poison before receiving Go Goggles
-#define FLAG_RECEIVED_HM_FLASH               0x6D
-#define FLAG_RECEIVED_HM_FLY                 0x6E
+#define FLAG_RECEIVED_HM_FLASH               0x6D // FREE
+#define FLAG_RECEIVED_HM_FLY                 0x6E // FREE
 #define FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT  0x6F
 #define FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE  0x70
-#define FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE 0x71 // Unused Flag. Used in R/S to indicate whether player defeated or caught Groudon/Kyogre in Cave of Origin.
+#define FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE 0x71 // FREE - vanilla: Unused Flag. Used in R/S to indicate whether player defeated or caught Groudon/Kyogre in Cave of Origin.
 #define FLAG_SCOTT_CALL_BATTLE_FRONTIER      0x72 // Used in order to activate a phone call from Scott, inviting the player to the SS Tidal.
-#define FLAG_RECEIVED_METEORITE              0x73
+#define FLAG_RECEIVED_METEORITE              0x73 // FREE
 #define FLAG_ADVENTURE_STARTED               0x74 // RECEIVED Pokédex.
 #define FLAG_DEFEATED_MAGMA_SPACE_CENTER     0x75 // Set when Team Magma is defeated at Mossdeep's Space Center.
-#define FLAG_MET_HIDDEN_POWER_GIVER          0x76
+#define FLAG_MET_HIDDEN_POWER_GIVER          0x76 // FREE
 
 #define FLAG_CANCEL_BATTLE_ROOM_CHALLENGE    0x77
 
 #define FLAG_LANDMARK_MIRAGE_TOWER           0x78
-#define FLAG_RECEIVED_TM_BRICK_BREAK         0x79
+#define FLAG_RECEIVED_TM_BRICK_BREAK         0x79 // FREE
 #define FLAG_RECEIVED_HM_SURF                0x7A
 #define FLAG_RECEIVED_HM_DIVE                0x7B
-#define FLAG_REGISTER_RIVAL_POKENAV          0x7C
-#define FLAG_DEFEATED_RIVAL_ROUTE_104        0x7D
+#define FLAG_REGISTER_RIVAL_POKENAV          0x7C // FREE
+#define FLAG_DEFEATED_RIVAL_ROUTE_104        0x7D // FREE
 #define FLAG_DEFEATED_WALLY_VICTORY_ROAD     0x7E
-#define FLAG_MET_PRETTY_PETAL_SHOP_OWNER     0x7F
+#define FLAG_MET_PRETTY_PETAL_SHOP_OWNER     0x7F // FREE
 #define FLAG_ENABLE_ROXANNE_FIRST_CALL       0x80 // Set after defeating Brawly. This will activate a call with Roxanne in order to register her.
 #define FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN  0x81
-#define FLAG_DEFEATED_RIVAL_ROUTE103         0x82
-#define FLAG_RECEIVED_DOLL_LANETTE           0x83
-#define FLAG_RECEIVED_POTION_OLDALE          0x84 // UNUSED
-#define FLAG_RECEIVED_AMULET_COIN            0x85
+#define FLAG_DEFEATED_RIVAL_ROUTE103         0x82 // FREE
+#define FLAG_RECEIVED_DOLL_LANETTE           0x83 // FREE
+#define FLAG_RECEIVED_POTION_OLDALE          0x84 // FREE - vanilla: UNUSED
+#define FLAG_RECEIVED_AMULET_COIN            0x85 // FREE
 #define FLAG_PENDING_DAYCARE_EGG             0x86
-#define FLAG_THANKED_FOR_PLAYING_WITH_WALLY  0x87
+#define FLAG_THANKED_FOR_PLAYING_WITH_WALLY  0x87 // FREE
 #define FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL 0x88 // Set after defeating Wally outside Mauville Gym. Will activate a call later to register Wally.
-#define FLAG_RECEIVED_HM_CUT                 0x89
+#define FLAG_RECEIVED_HM_CUT                 0x89 // FREE
 #define FLAG_SCOTT_CALL_FORTREE_GYM          0x8A // Triggers call from Scott after defeating Winona
 #define FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY   0x8B
-#define FLAG_RECEIVED_6_SODA_POP             0x8C
-#define FLAG_DEFEATED_SEASHORE_HOUSE         0x8D
-#define FLAG_DEVON_GOODS_STOLEN              0x8E
-#define FLAG_RECOVERED_DEVON_GOODS           0x8F
-#define FLAG_RETURNED_DEVON_GOODS            0x90
+#define FLAG_RECEIVED_6_SODA_POP             0x8C // FREE
+#define FLAG_DEFEATED_SEASHORE_HOUSE         0x8D // FREE
+#define FLAG_DEVON_GOODS_STOLEN              0x8E // FREE
+#define FLAG_RECOVERED_DEVON_GOODS           0x8F // FREE
+#define FLAG_RETURNED_DEVON_GOODS            0x90 // FREE
 #define FLAG_CAUGHT_LUGIA                    0x91
 #define FLAG_CAUGHT_HO_OH                    0x92
-#define FLAG_MR_BRINEY_SAILING_INTRO         0x93
-#define FLAG_DOCK_REJECTED_DEVON_GOODS       0x94
+#define FLAG_MR_BRINEY_SAILING_INTRO         0x93 // FREE
+#define FLAG_DOCK_REJECTED_DEVON_GOODS       0x94 // FREE
 #define FLAG_DELIVERED_DEVON_GOODS           0x95
-#define FLAG_RECEIVED_CONTEST_PASS           0x96 // Unused, leftover from R/S
+#define FLAG_RECEIVED_CONTEST_PASS           0x96 // FREE - vanilla: Unused, leftover from R/S
 #define FLAG_RECEIVED_CASTFORM               0x97
-#define FLAG_RECEIVED_SUPER_ROD              0x98
-#define FLAG_RUSTBORO_NPC_TRADE_COMPLETED    0x99
+#define FLAG_RECEIVED_SUPER_ROD              0x98 // FREE
+#define FLAG_RUSTBORO_NPC_TRADE_COMPLETED    0x99 // FREE
 #define FLAG_NIGHT_SAFARI_TRADE_DONE         0x9A
 #define FLAG_NIGHT_SAFARI_BERRIES_PLANTED    0x9B
 #define FLAG_BATTLE_FRONTIER_TRADE_DONE      0x9C
 #define FLAG_FORCE_MIRAGE_TOWER_VISIBLE      0x9D
-#define FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE   0x9E
-#define FLAG_INTERACTED_WITH_DEVON_EMPLOYEE_GOODS_STOLEN 0x9F
+#define FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE   0x9E // FREE
+#define FLAG_INTERACTED_WITH_DEVON_EMPLOYEE_GOODS_STOLEN 0x9F // FREE
 #define FLAG_COOL_PAINTING_MADE              0xA0
 #define FLAG_BEAUTY_PAINTING_MADE            0xA1
 #define FLAG_CUTE_PAINTING_MADE              0xA2
@@ -197,14 +204,14 @@
 #define FLAG_TOUGH_PAINTING_MADE             0xA4
 
 // Gym TMs
-#define FLAG_RECEIVED_TM_ROCK_TOMB           0xA5
-#define FLAG_RECEIVED_TM_BULK_UP             0xA6
-#define FLAG_RECEIVED_TM_SHOCK_WAVE          0xA7
-#define FLAG_RECEIVED_TM_OVERHEAT            0xA8
-#define FLAG_RECEIVED_TM_FACADE              0xA9
-#define FLAG_RECEIVED_TM_AERIAL_ACE          0xAA
-#define FLAG_RECEIVED_TM_CALM_MIND           0xAB
-#define FLAG_RECEIVED_TM_WATER_PULSE         0xAC
+#define FLAG_RECEIVED_TM_ROCK_TOMB           0xA5 // FREE
+#define FLAG_RECEIVED_TM_BULK_UP             0xA6 // FREE
+#define FLAG_RECEIVED_TM_SHOCK_WAVE          0xA7 // FREE
+#define FLAG_RECEIVED_TM_OVERHEAT            0xA8 // FREE
+#define FLAG_RECEIVED_TM_FACADE              0xA9 // FREE
+#define FLAG_RECEIVED_TM_AERIAL_ACE          0xAA // FREE
+#define FLAG_RECEIVED_TM_CALM_MIND           0xAB // FREE
+#define FLAG_RECEIVED_TM_WATER_PULSE         0xAC // FREE
 
 #define FLAG_HIDE_SECRET_BASE_TRAINER        0xAD
 #define FLAG_DECORATION_1                    0xAE
@@ -223,135 +230,135 @@
 #define FLAG_DECORATION_14                   0xBB
 #define FLAG_RECEIVED_POKENAV                0xBC
 #define FLAG_DELIVERED_STEVEN_LETTER         0xBD
-#define FLAG_DEFEATED_WALLY_MAUVILLE         0xBE
-#define FLAG_DEFEATED_GRUNT_SPACE_CENTER_1F  0xBF
-#define FLAG_RECEIVED_SUN_STONE_MOSSDEEP     0xC0
-#define FLAG_WALLY_SPEECH                    0xC1
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_1   0xC2 // Leftover from the RS version of Puzzle Room 7, functionally unused
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_2   0xC3 //
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_3   0xC4 //
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4   0xC5 //
-#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5   0xC6 //
+#define FLAG_DEFEATED_WALLY_MAUVILLE         0xBE // FREE
+#define FLAG_DEFEATED_GRUNT_SPACE_CENTER_1F  0xBF // FREE
+#define FLAG_RECEIVED_SUN_STONE_MOSSDEEP     0xC0 // FREE
+#define FLAG_WALLY_SPEECH                    0xC1 // FREE
+#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_1   0xC2 // FREE - vanilla: Leftover from the RS version of Puzzle Room 7, functionally unused
+#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_2   0xC3 // FREE
+#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_3   0xC4 // FREE
+#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_4   0xC5 // FREE
+#define FLAG_TRICK_HOUSE_PUZZLE_7_SWITCH_5   0xC6 // FREE
 #define FLAG_RUSTURF_TUNNEL_OPENED           0xC7
-#define FLAG_RECEIVED_RED_SCARF              0xC8
-#define FLAG_RECEIVED_BLUE_SCARF             0xC9
-#define FLAG_RECEIVED_PINK_SCARF             0xCA
-#define FLAG_RECEIVED_GREEN_SCARF            0xCB
-#define FLAG_RECEIVED_YELLOW_SCARF           0xCC
-#define FLAG_INTERACTED_WITH_STEVEN_SPACE_CENTER    0xCD
+#define FLAG_RECEIVED_RED_SCARF              0xC8 // FREE
+#define FLAG_RECEIVED_BLUE_SCARF             0xC9 // FREE
+#define FLAG_RECEIVED_PINK_SCARF             0xCA // FREE
+#define FLAG_RECEIVED_GREEN_SCARF            0xCB // FREE
+#define FLAG_RECEIVED_YELLOW_SCARF           0xCC // FREE
+#define FLAG_INTERACTED_WITH_STEVEN_SPACE_CENTER    0xCD // FREE
 #define FLAG_ENCOUNTERED_LATIAS_OR_LATIOS    0xCE
 #define FLAG_MET_ARCHIE_METEOR_FALLS         0xCF
-#define FLAG_GOT_BASEMENT_KEY_FROM_WATTSON   0xD0
-#define FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON 0xD1
-#define FLAG_FAN_CLUB_STRENGTH_SHARED        0xD2 // Set when you rate the strength of another trainer in Lilycove's Trainer Fan Club.
-#define FLAG_DEFEATED_RIVAL_RUSTBORO         0xD3
+#define FLAG_GOT_BASEMENT_KEY_FROM_WATTSON   0xD0 // FREE
+#define FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON 0xD1 // FREE
+#define FLAG_FAN_CLUB_STRENGTH_SHARED        0xD2 // FREE - vanilla: Set when you rate the strength of another trainer in Lilycove's Trainer Fan Club.
+#define FLAG_DEFEATED_RIVAL_RUSTBORO         0xD3 // FREE
 #define FLAG_RECEIVED_RED_OR_BLUE_ORB        0xD4
-#define FLAG_RECEIVED_PREMIER_BALL_RUSTBORO  0xD5
+#define FLAG_RECEIVED_PREMIER_BALL_RUSTBORO  0xD5 // FREE
 #define FLAG_ENABLE_WALLY_MATCH_CALL         0xD6
 #define FLAG_ENABLE_SCOTT_MATCH_CALL         0xD7
 #define FLAG_ENABLE_MOM_MATCH_CALL           0xD8
-#define FLAG_MET_DIVING_TREASURE_HUNTER      0xD9
-#define FLAG_MET_WAILMER_TRAINER             0xDA
-#define FLAG_EVIL_LEADER_PLEASE_STOP         0xDB
+#define FLAG_MET_DIVING_TREASURE_HUNTER      0xD9 // FREE
+#define FLAG_MET_WAILMER_TRAINER             0xDA // FREE
+#define FLAG_EVIL_LEADER_PLEASE_STOP         0xDB // FREE
 
 #define FLAG_NEVER_SET_0x0DC                 0xDC // This flag is read, but never written to
 
-#define FLAG_RECEIVED_GO_GOGGLES             0xDD
-#define FLAG_WINGULL_SENT_ON_ERRAND          0xDE
-#define FLAG_RECEIVED_MENTAL_HERB            0xDF
-#define FLAG_WINGULL_DELIVERED_MAIL          0xE0
+#define FLAG_RECEIVED_GO_GOGGLES             0xDD // FREE
+#define FLAG_WINGULL_SENT_ON_ERRAND          0xDE // FREE
+#define FLAG_RECEIVED_MENTAL_HERB            0xDF // FREE
+#define FLAG_WINGULL_DELIVERED_MAIL          0xE0 // FREE
 #define FLAG_RECEIVED_20_COINS               0xE1
 #define FLAG_RECEIVED_STARTER_DOLL           0xE2
-#define FLAG_RECEIVED_GOOD_ROD               0xE3
-#define FLAG_REGI_DOORS_OPENED               0xE4
-#define FLAG_RECEIVED_TM_RETURN              0xE5
-#define FLAG_RECEIVED_TM_SLUDGE_BOMB         0xE6
-#define FLAG_RECEIVED_TM_ROAR                0xE7
-#define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
+#define FLAG_RECEIVED_GOOD_ROD               0xE3 // FREE
+#define FLAG_REGI_DOORS_OPENED               0xE4 // FREE
+#define FLAG_RECEIVED_TM_RETURN              0xE5 // FREE
+#define FLAG_RECEIVED_TM_SLUDGE_BOMB         0xE6 // FREE
+#define FLAG_RECEIVED_TM_ROAR                0xE7 // FREE
+#define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8 // FREE
 
 #define FLAG_HIDE_FULLMOON_CRESSELIA 0xE9 // Orchid voyages: Cresselia gone until the next voyage
 
 #define FLAG_RECEIVED_TM_REST                0xEA // Used in Changu Airport.
-#define FLAG_RECEIVED_TM_ATTRACT             0xEB
-#define FLAG_RECEIVED_GLASS_ORNAMENT         0xEC
+#define FLAG_RECEIVED_TM_ATTRACT             0xEB // FREE
+#define FLAG_RECEIVED_GLASS_ORNAMENT         0xEC // FREE
 #define FLAG_RECEIVED_SILVER_SHIELD          0xED
 #define FLAG_RECEIVED_GOLD_SHIELD            0xEE
-#define FLAG_USED_STORAGE_KEY                0xEF
-#define FLAG_USED_ROOM_1_KEY                 0xF0
-#define FLAG_USED_ROOM_2_KEY                 0xF1
-#define FLAG_USED_ROOM_4_KEY                 0xF2
-#define FLAG_USED_ROOM_6_KEY                 0xF3
-#define FLAG_MET_PROF_COZMO                  0xF4
-#define FLAG_RECEIVED_WAILMER_DOLL           0xF5
-#define FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104 0xF6
-#define FLAG_DEFEATED_SS_TIDAL_TRAINERS      0xF7
-#define FLAG_RECEIVED_SPELON_BERRY           0xF8
-#define FLAG_RECEIVED_PAMTRE_BERRY           0xF9
-#define FLAG_RECEIVED_WATMEL_BERRY           0xFA
-#define FLAG_RECEIVED_DURIN_BERRY            0xFB
-#define FLAG_RECEIVED_BELUE_BERRY            0xFC
+#define FLAG_USED_STORAGE_KEY                0xEF // FREE
+#define FLAG_USED_ROOM_1_KEY                 0xF0 // FREE
+#define FLAG_USED_ROOM_2_KEY                 0xF1 // FREE
+#define FLAG_USED_ROOM_4_KEY                 0xF2 // FREE
+#define FLAG_USED_ROOM_6_KEY                 0xF3 // FREE
+#define FLAG_MET_PROF_COZMO                  0xF4 // FREE
+#define FLAG_RECEIVED_WAILMER_DOLL           0xF5 // FREE
+#define FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104 0xF6 // FREE
+#define FLAG_DEFEATED_SS_TIDAL_TRAINERS      0xF7 // FREE
+#define FLAG_RECEIVED_SPELON_BERRY           0xF8 // FREE
+#define FLAG_RECEIVED_PAMTRE_BERRY           0xF9 // FREE
+#define FLAG_RECEIVED_WATMEL_BERRY           0xFA // FREE
+#define FLAG_RECEIVED_DURIN_BERRY            0xFB // FREE
+#define FLAG_RECEIVED_BELUE_BERRY            0xFC // FREE
 #define FLAG_ENABLE_RIVAL_MATCH_CALL         0xFD
-#define FLAG_RECEIVED_CHARCOAL               0xFE
+#define FLAG_RECEIVED_CHARCOAL               0xFE // FREE
 #define FLAG_LATIOS_OR_LATIAS_ROAMING        0xFF
-#define FLAG_RECEIVED_REPEAT_BALL            0x100
-#define FLAG_RECEIVED_OLD_ROD                0x101
+#define FLAG_RECEIVED_REPEAT_BALL            0x100 // FREE
+#define FLAG_RECEIVED_OLD_ROD                0x101 // FREE
 #define FLAG_RECEIVED_COIN_CASE              0x102
-#define FLAG_RETURNED_RED_OR_BLUE_ORB        0x103
-#define FLAG_RECEIVED_TM_SNATCH              0x104
-#define FLAG_RECEIVED_TM_DIG                 0x105
-#define FLAG_RECEIVED_TM_BULLET_SEED         0x106
+#define FLAG_RETURNED_RED_OR_BLUE_ORB        0x103 // FREE
+#define FLAG_RECEIVED_TM_SNATCH              0x104 // FREE
+#define FLAG_RECEIVED_TM_DIG                 0x105 // FREE
+#define FLAG_RECEIVED_TM_BULLET_SEED         0x106 // FREE
 #define FLAG_ENTERED_ELITE_FOUR              0x107
-#define FLAG_RECEIVED_TM_HIDDEN_POWER        0x108
-#define FLAG_RECEIVED_TM_TORMENT             0x109
-#define FLAG_RECEIVED_LAVARIDGE_EGG          0x10A
-#define FLAG_RECEIVED_REVIVED_FOSSIL_MON     0x10B
+#define FLAG_RECEIVED_TM_HIDDEN_POWER        0x108 // FREE
+#define FLAG_RECEIVED_TM_TORMENT             0x109 // FREE
+#define FLAG_RECEIVED_LAVARIDGE_EGG          0x10A // FREE
+#define FLAG_RECEIVED_REVIVED_FOSSIL_MON     0x10B // FREE
 #define FLAG_SECRET_BASE_REGISTRY_ENABLED    0x10C
-#define FLAG_RECEIVED_TM_THIEF               0x10D
+#define FLAG_RECEIVED_TM_THIEF               0x10D // FREE
 #define FLAG_CONTEST_SKETCH_CREATED          0x10E  // Set but never read
-#define FLAG_EVIL_TEAM_ESCAPED_STERN_SPOKE   0x10F
+#define FLAG_EVIL_TEAM_ESCAPED_STERN_SPOKE   0x10F // FREE
 #define FLAG_RECEIVED_EXP_SHARE              0x110
 #define FLAG_POKERUS_EXPLAINED               0x111
 #define FLAG_RECEIVED_RUNNING_SHOES          0x112
-#define FLAG_RECEIVED_QUICK_CLAW             0x113
-#define FLAG_RECEIVED_KINGS_ROCK             0x114
-#define FLAG_RECEIVED_MACHO_BRACE            0x115
-#define FLAG_RECEIVED_SOOTHE_BELL            0x116
-#define FLAG_RECEIVED_WHITE_HERB             0x117
+#define FLAG_RECEIVED_QUICK_CLAW             0x113 // FREE
+#define FLAG_RECEIVED_KINGS_ROCK             0x114 // FREE
+#define FLAG_RECEIVED_MACHO_BRACE            0x115 // FREE
+#define FLAG_RECEIVED_SOOTHE_BELL            0x116 // FREE
+#define FLAG_RECEIVED_WHITE_HERB             0x117 // FREE
 #define FLAG_RECEIVED_CHEF_OLD_GATEAU        0x118 // Orchid: Tosa Port chef's free Old Gateau (A Taste of Home); was FLAG_RECEIVED_SOFT_SAND
 #define FLAG_ENABLE_PROF_BIRCH_MATCH_CALL    0x119
 #define FLAG_ENABLE_PROF_PALM_MATCH_CALL     FLAG_ENABLE_PROF_BIRCH_MATCH_CALL // Orchid: Birch's phone contact is Prof. Palm
-#define FLAG_RECEIVED_CLEANSE_TAG            0x11A
-#define FLAG_RECEIVED_FOCUS_BAND             0x11B
-#define FLAG_DECLINED_WALLY_BATTLE_MAUVILLE  0x11C
-#define FLAG_RECEIVED_DEVON_SCOPE            0x11D
-#define FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE  0x11E
-#define FLAG_MET_DEVON_EMPLOYEE              0x11F
-#define FLAG_MET_RIVAL_RUSTBORO              0x120
-#define FLAG_RECEIVED_SILK_SCARF             0x121
-#define FLAG_NOT_READY_FOR_BATTLE_ROUTE_120  0x122
+#define FLAG_RECEIVED_CLEANSE_TAG            0x11A // FREE
+#define FLAG_RECEIVED_FOCUS_BAND             0x11B // FREE
+#define FLAG_DECLINED_WALLY_BATTLE_MAUVILLE  0x11C // FREE
+#define FLAG_RECEIVED_DEVON_SCOPE            0x11D // FREE
+#define FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE  0x11E // FREE
+#define FLAG_MET_DEVON_EMPLOYEE              0x11F // FREE
+#define FLAG_MET_RIVAL_RUSTBORO              0x120 // FREE
+#define FLAG_RECEIVED_SILK_SCARF             0x121 // FREE
+#define FLAG_NOT_READY_FOR_BATTLE_ROUTE_120  0x122 // FREE
 #define FLAG_RECEIVED_SS_TICKET              0x123
-#define FLAG_MET_RIVAL_LILYCOVE              0x124
-#define FLAG_MET_RIVAL_IN_HOUSE_AFTER_LILYCOVE 0x125
-#define FLAG_EXCHANGED_SCANNER               0x126
-#define FLAG_KECLEON_FLED_FORTREE            0x127
+#define FLAG_MET_RIVAL_LILYCOVE              0x124 // FREE
+#define FLAG_MET_RIVAL_IN_HOUSE_AFTER_LILYCOVE 0x125 // FREE
+#define FLAG_EXCHANGED_SCANNER               0x126 // FREE
+#define FLAG_KECLEON_FLED_FORTREE            0x127 // FREE
 #define FLAG_PETALBURG_MART_EXPANDED_ITEMS   0x128
-#define FLAG_RECEIVED_MIRACLE_SEED           0x129
+#define FLAG_RECEIVED_MIRACLE_SEED           0x129 // FREE
 #define FLAG_RECEIVED_BELDUM                 0x12A
-#define FLAG_RECEIVED_FANCLUB_TM_THIS_WEEK   0x12B
-#define FLAG_MET_FANCLUB_YOUNGER_BROTHER     0x12C
-#define FLAG_RIVAL_LEFT_FOR_ROUTE103         0x12D
-#define FLAG_OMIT_DIVE_FROM_STEVEN_LETTER    0x12E
+#define FLAG_RECEIVED_FANCLUB_TM_THIS_WEEK   0x12B // FREE
+#define FLAG_MET_FANCLUB_YOUNGER_BROTHER     0x12C // FREE
+#define FLAG_RIVAL_LEFT_FOR_ROUTE103         0x12D // FREE
+#define FLAG_OMIT_DIVE_FROM_STEVEN_LETTER    0x12E // FREE
 #define FLAG_HAS_MATCH_CALL                  0x12F
 #define FLAG_ADDED_MATCH_CALL_TO_POKENAV     0x130
 #define FLAG_REGISTERED_STEVEN_POKENAV       0x131
 #define FLAG_ENABLE_NORMAN_MATCH_CALL        0x132
-#define FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN 0x133 // Set after you follow Steven to the entrance of the Cave of Origin.
-#define FLAG_MET_ARCHIE_SOOTOPOLIS           0x134
-#define FLAG_MET_MAXIE_SOOTOPOLIS            0x135
-#define FLAG_MET_SCOTT_RUSTBORO              0x136
-#define FLAG_WALLACE_GOES_TO_SKY_PILLAR      0x137 // Set after speaking to Wallace within the Cave of Origin.
+#define FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN 0x133 // FREE - vanilla: Set after you follow Steven to the entrance of the Cave of Origin.
+#define FLAG_MET_ARCHIE_SOOTOPOLIS           0x134 // FREE
+#define FLAG_MET_MAXIE_SOOTOPOLIS            0x135 // FREE
+#define FLAG_MET_SCOTT_RUSTBORO              0x136 // FREE
+#define FLAG_WALLACE_GOES_TO_SKY_PILLAR      0x137 // FREE - vanilla: Set after speaking to Wallace within the Cave of Origin.
 #define FLAG_RECEIVED_HM_WATERFALL           0x138
-#define FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS    0x139
+#define FLAG_BEAT_MAGMA_GRUNT_JAGGED_PASS    0x139 // FREE
 #define FLAG_RECEIVED_AURORA_TICKET          0x13A
 #define FLAG_RECEIVED_MYSTIC_TICKET          0x13B
 #define FLAG_RECEIVED_OLD_SEA_MAP            0x13C
@@ -375,16 +382,16 @@
 #define NUM_WONDER_CARD_FLAGS                (1 + FLAG_WONDER_CARD_UNUSED_17 - FLAG_RECEIVED_AURORA_TICKET)
 
 #define FLAG_MIRAGE_TOWER_VISIBLE            0x14E
-#define FLAG_CHOSE_ROOT_FOSSIL               0x14F
-#define FLAG_CHOSE_CLAW_FOSSIL               0x150
-#define FLAG_RECEIVED_POWDER_JAR             0x151
+#define FLAG_CHOSE_ROOT_FOSSIL               0x14F // FREE
+#define FLAG_CHOSE_CLAW_FOSSIL               0x150 // FREE
+#define FLAG_RECEIVED_POWDER_JAR             0x151 // FREE
 
 #define FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER 0x152
 
 #define FLAG_MET_BATTLE_FRONTIER_BREEDER     0x153
 #define FLAG_MET_BATTLE_FRONTIER_MANIAC      0x154
 #define FLAG_ENTERED_CONTEST                 0x155
-#define FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN  0x156
+#define FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN  0x156 // FREE
 #define FLAG_MET_BATTLE_FRONTIER_GAMBLER     0x157
 #define FLAG_ENABLE_MR_STONE_POKENAV         0x158
 #define FLAG_NURSE_MENTIONS_GOLD_CARD        0x159
@@ -498,21 +505,21 @@
 #define FLAG_DEFEATED_REGISTEEL              0x1BD
 #define FLAG_DEFEATED_KYOGRE                 0x1BE
 #define FLAG_DEFEATED_GROUDON                0x1BF
-#define FLAG_DEFEATED_RAYQUAZA               0x1C0
-#define FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE 0x1C1
-#define FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE 0x1C2
-#define FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE 0x1C3
-#define FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT 0x1C4
-#define FLAG_DEFEATED_ELECTRODE_2_AQUA_HIDEOUT 0x1C5
+#define FLAG_DEFEATED_RAYQUAZA               0x1C0 // FREE
+#define FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE 0x1C1 // FREE
+#define FLAG_DEFEATED_VOLTORB_2_NEW_MAUVILLE 0x1C2 // FREE
+#define FLAG_DEFEATED_VOLTORB_3_NEW_MAUVILLE 0x1C3 // FREE
+#define FLAG_DEFEATED_ELECTRODE_1_AQUA_HIDEOUT 0x1C4 // FREE
+#define FLAG_DEFEATED_ELECTRODE_2_AQUA_HIDEOUT 0x1C5 // FREE
 #define FLAG_DEFEATED_SUDOWOODO              0x1C6
 #define FLAG_DEFEATED_MEW                    0x1C7
 #define FLAG_DEFEATED_LATIAS_OR_LATIOS       0x1C8
-#define FLAG_CAUGHT_LATIAS_OR_LATIOS         0x1C9
+#define FLAG_CAUGHT_LATIAS_OR_LATIOS         0x1C9 // FREE
 #define FLAG_CAUGHT_MEW                      0x1CA
-#define FLAG_MET_SCOTT_AFTER_OBTAINING_STONE_BADGE 0x1CB
-#define FLAG_MET_SCOTT_IN_VERDANTURF         0x1CC
-#define FLAG_MET_SCOTT_IN_FALLARBOR          0x1CD
-#define FLAG_MET_SCOTT_IN_LILYCOVE           0x1CE
+#define FLAG_MET_SCOTT_AFTER_OBTAINING_STONE_BADGE 0x1CB // FREE
+#define FLAG_MET_SCOTT_IN_VERDANTURF         0x1CC // FREE
+#define FLAG_MET_SCOTT_IN_FALLARBOR          0x1CD // FREE
+#define FLAG_MET_SCOTT_IN_LILYCOVE           0x1CE // FREE
 #define FLAG_MET_SCOTT_IN_EVERGRANDE         0x1CF
 #define FLAG_MET_SCOTT_ON_SS_TIDAL           0x1D0
 #define FLAG_SCOTT_GIVES_BATTLE_POINTS       0x1D1
@@ -776,23 +783,23 @@
 #define FLAG_HIDE_SOUTH_TOSA_RESERVE_BIRCH_ZIGZAGOON_BATTLE                  0x2D0
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_BIRCH                  0x2D1
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_BEDROOM          0x2D2
-#define FLAG_HIDE_ROUTE_103_RIVAL                                   0x2D3
-#define FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE                    0x2D4
-#define FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT                        0x2D5
+#define FLAG_HIDE_ROUTE_103_RIVAL                                   0x2D3 // FREE
+#define FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE                    0x2D4 // FREE
+#define FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT                        0x2D5 // FREE
 #define FLAG_HIDE_PETALBURG_CITY_WALLY                              0x2D6
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
-#define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8
+#define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8 // FREE
 
 #define FLAG_KANTU_COURTNEY_DEFEATED                                0x2D9 // Orchid: Courtney is beaten in Kantu Cave's Spring and arrested, W6. Moves the water plant to WATER_PLANT_COURTNEY_BEATEN (was FLAG_UNUSED_0x2D9)
 
 #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB
 #define FLAG_HIDE_RUSTBORO_CITY_DEVON_EMPLOYEE_1                    0x2DC
-#define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE_ASLEEP              0x2DD
+#define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE_ASLEEP              0x2DD // FREE
 #define FLAG_HIDE_PLAYERS_HOUSE_DAD                                 0x2DE
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_RIVAL_SIBLING      0x2DF
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_SIBLING          0x2E0
-#define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE             0x2E1
+#define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE             0x2E1 // FREE
 #define FLAG_HIDE_ROUTE_104_MR_BRINEY                               0x2E2
 #define FLAG_HIDE_BRINEYS_HOUSE_MR_BRINEY                           0x2E3
 #define FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN                            0x2E4
@@ -805,10 +812,10 @@
 #define FLAG_HIDE_SAFARI_ZONE_SOUTH_EAST_EXPANSION                  0x2EB
 #define FLAG_HIDE_LILYCOVE_HARBOR_EVENT_TICKET_TAKER                0x2EC
 #define FLAG_HIDE_SLATEPORT_CITY_SCOTT                              0x2ED
-#define FLAG_HIDE_SOUTH_TOSA_RESERVE_ZIGZAGOON                               0x2EE
+#define FLAG_HIDE_SOUTH_TOSA_RESERVE_ZIGZAGOON                               0x2EE // FREE
 #define FLAG_HIDE_VICTORY_ROAD_EXIT_WALLY                           0x2EF
 #define FLAG_HIDE_TOSA_PORT_MOM_OUTSIDE                       0x2F0
-#define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN              0x2F1
+#define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN              0x2F1 // FREE
 #define FLAG_HIDE_TOSA_PORT_PLAYERS_HOUSE_VIGOROTH_1          0x2F2
 #define FLAG_HIDE_TOSA_PORT_PLAYERS_HOUSE_VIGOROTH_2          0x2F3
 #define FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA          0x2F4
@@ -819,31 +826,31 @@
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_TRUCK              0x2F9
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_TRUCK                  0x2FA
 #define FLAG_HIDE_DEOXYS                                            0x2FB
-#define FLAG_HIDE_BIRTH_ISLAND_DEOXYS_TRIANGLE                      0x2FC
+#define FLAG_HIDE_BIRTH_ISLAND_DEOXYS_TRIANGLE                      0x2FC // FREE
 #define FLAG_HIDE_MAUVILLE_CITY_SCOTT                               0x2FD
 #define FLAG_HIDE_VERDANTURF_TOWN_SCOTT                             0x2FE
 #define FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT                  0x2FF
-#define FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE                        0x300
+#define FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE                        0x300 // FREE
 #define FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE                      0x301
 #define FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE                          0x302
 #define FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE                         0x303
-#define FLAG_HIDE_PETALBURG_GYM_NORMAN                              0x304
-#define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA                           0x305
+#define FLAG_HIDE_PETALBURG_GYM_NORMAN                              0x304 // FREE
+#define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA                           0x305 // FREE
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_CONTEST_ATTENDANT_1         0x306
-#define FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR                           0x307
+#define FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR                           0x307 // FREE
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_1                          0x308
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_2                          0x309
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_3                          0x30A
 #define FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_4                          0x30B
 #define FLAG_HIDE_LILYCOVE_MUSEUM_TOURISTS                          0x30C
 #define FLAG_HIDE_PETALBURG_GYM_GREETER                             0x30D
-#define FLAG_HIDE_MARINE_CAVE_KYOGRE                                0x30E
-#define FLAG_HIDE_TERRA_CAVE_GROUDON                                0x30F
+#define FLAG_HIDE_MARINE_CAVE_KYOGRE                                0x30E // FREE
+#define FLAG_HIDE_TERRA_CAVE_GROUDON                                0x30F // FREE
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_RIVAL_MOM          0x310
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_MOM              0x311
 #define FLAG_HIDE_ROUTE_119_SCOTT                                   0x312
-#define FLAG_HIDE_LILYCOVE_MOTEL_SCOTT                              0x313
-#define FLAG_HIDE_MOSSDEEP_CITY_SCOTT                               0x314
+#define FLAG_HIDE_LILYCOVE_MOTEL_SCOTT                              0x313 // FREE
+#define FLAG_HIDE_MOSSDEEP_CITY_SCOTT                               0x314 // FREE
 #define FLAG_HIDE_FANCLUB_OLD_LADY                                  0x315
 #define FLAG_HIDE_FANCLUB_BOY                                       0x316
 #define FLAG_HIDE_FANCLUB_LITTLE_BOY                                0x317
@@ -855,32 +862,32 @@
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_1                          0x31D
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1                          0x31E
 #define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2                          0x31F
-#define FLAG_HIDE_LUGIA                                             0x320
-#define FLAG_HIDE_HO_OH                                             0x321
+#define FLAG_HIDE_LUGIA                                             0x320 // FREE
+#define FLAG_HIDE_HO_OH                                             0x321 // FREE
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER                    0x322
 #define FLAG_HIDE_SLATEPORT_CITY_CONTEST_REPORTER                   0x323
 #define FLAG_HIDE_MAUVILLE_CITY_WALLY                               0x324
-#define FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE                        0x325
+#define FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE                        0x325 // FREE
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY                0x326
 #define FLAG_HIDE_RUSTURF_TUNNEL_WANDAS_BOYFRIEND                   0x327
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WANDAS_BOYFRIEND     0x328
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLYS_UNCLE         0x329
-#define FLAG_HIDE_SS_TIDAL_CORRIDOR_SCOTT                           0x32A
+#define FLAG_HIDE_SS_TIDAL_CORRIDOR_SCOTT                           0x32A // FREE
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_POKEBALL_CYNDAQUIL     0x32B
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_POKEBALL_TOTODILE      0x32C
-#define FLAG_HIDE_ROUTE_116_DROPPED_GLASSES_MAN                     0x32D
+#define FLAG_HIDE_ROUTE_116_DROPPED_GLASSES_MAN                     0x32D // FREE
 #define FLAG_HIDE_RUSTBORO_CITY_RIVAL                               0x32E
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_2F_SWABLU_DOLL     0x32F
 #define FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE                           0x330
 #define FLAG_HIDE_TOSA_PORT_BRENDANS_HOUSE_2F_POKE_BALL       0x331
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_2F_POKE_BALL           0x332
-#define FLAG_HIDE_ROUTE_112_TEAM_MAGMA                              0x333
-#define FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE                        0x334
-#define FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE         0x335
-#define FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE         0x336
+#define FLAG_HIDE_ROUTE_112_TEAM_MAGMA                              0x333 // FREE
+#define FLAG_HIDE_CAVE_OF_ORIGIN_B1F_WALLACE                        0x334 // FREE
+#define FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE         0x335 // FREE
+#define FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE         0x336 // FREE
 #define FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA                          0x337
 #define FLAG_HIDE_PETALBURG_GYM_WALLYS_DAD                          0x338
-#define FLAG_HIDE_LEGEND_MON_CAVE_OF_ORIGIN                         0x339 // Unused, leftover from R/S
+#define FLAG_HIDE_LEGEND_MON_CAVE_OF_ORIGIN                         0x339 // FREE - vanilla: Unused, leftover from R/S
 #define FLAG_HIDE_SOOTOPOLIS_CITY_ARCHIE                            0x33A
 #define FLAG_HIDE_SOOTOPOLIS_CITY_MAXIE                             0x33B
 #define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_ARCHIE                     0x33C
@@ -888,31 +895,31 @@
 #define FLAG_HIDE_PETALBURG_CITY_WALLYS_DAD                         0x33E
 #define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAGMA_GRUNTS               0x33F
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_BLEND_MASTER                0x340
-#define FLAG_HIDE_GRANITE_CAVE_STEVEN                               0x341
+#define FLAG_HIDE_GRANITE_CAVE_STEVEN                               0x341 // FREE
 #define FLAG_HIDE_ROUTE_128_STEVEN                                  0x342
 #define FLAG_HIDE_SLATEPORT_CITY_GABBY_AND_TY                       0x343
-#define FLAG_HIDE_BATTLE_FRONTIER_RECEPTION_GATE_SCOTT              0x344
+#define FLAG_HIDE_BATTLE_FRONTIER_RECEPTION_GATE_SCOTT              0x344 // FREE
 #define FLAG_HIDE_ROUTE_110_BIRCH                                   0x345
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_POKEBALL_CHIKORITA     0x346
-#define FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1                             0x347
+#define FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1                             0x347 // FREE
 #define FLAG_HIDE_SLATEPORT_CITY_CAPTAIN_STERN                      0x348
 #define FLAG_HIDE_SLATEPORT_CITY_HARBOR_CAPTAIN_STERN               0x349
 #define FLAG_HIDE_BATTLE_FRONTIER_SUDOWOODO                         0x34A
-#define FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY                      0x34B
+#define FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY                      0x34B // FREE
 #define FLAG_HIDE_RUSTBORO_CITY_SCIENTIST                           0x34C
 #define FLAG_HIDE_SLATEPORT_CITY_HARBOR_AQUA_GRUNT                  0x34D
 #define FLAG_HIDE_SLATEPORT_CITY_HARBOR_ARCHIE                      0x34E
-#define FLAG_HIDE_JAGGED_PASS_MAGMA_GUARD                           0x34F
+#define FLAG_HIDE_JAGGED_PASS_MAGMA_GUARD                           0x34F // FREE
 #define FLAG_HIDE_SLATEPORT_CITY_HARBOR_SUBMARINE_SHADOW            0x350
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_2F_PICHU_DOLL          0x351
-#define FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON_ASLEEP                   0x352
+#define FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON_ASLEEP                   0x352 // FREE
 #define FLAG_HIDE_ROUTE_119_RIVAL                                   0x353
-#define FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS                         0x354
+#define FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS                         0x354 // FREE
 #define FLAG_HIDE_MAGMA_HIDEOUT_4F_GROUDON                          0x355
 #define FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS                         0x356
 #define FLAG_HIDE_SKY_PILLAR_WALLACE                                0x357
 #define FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE                              0x358
-#define FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS                              0x359
+#define FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS                              0x359 // FREE
 #define FLAG_HIDE_VICTORY_ROAD_ENTRANCE_WALLY                       0x35A
 #define FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE                     0x35B
 #define FLAG_HIDE_SLATEPORT_CITY_HARBOR_SS_TIDAL                    0x35C
@@ -926,9 +933,9 @@
 #define FLAG_HIDE_TOSA_PORT_FAT_MAN                           0x364
 #define FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY          0x365
 #define FLAG_HIDE_LANETTES_HOUSE_LANETTE                            0x366
-#define FLAG_HIDE_FALLARBOR_POKEMON_CENTER_LANETTE                  0x367
+#define FLAG_HIDE_FALLARBOR_POKEMON_CENTER_LANETTE                  0x367 // FREE
 #define FLAG_HIDE_TRICK_HOUSE_ENTRANCE_MAN                          0x368
-#define FLAG_HIDE_LILYCOVE_CONTEST_HALL_BLEND_MASTER_REPLACEMENT    0x369
+#define FLAG_HIDE_LILYCOVE_CONTEST_HALL_BLEND_MASTER_REPLACEMENT    0x369 // FREE
 #define FLAG_HIDE_DESERT_UNDERPASS_FOSSIL                           0x36A
 #define FLAG_HIDE_ROUTE_111_PLAYER_DESCENT                          0x36B
 #define FLAG_HIDE_ROUTE_111_DESERT_FOSSIL                           0x36C
@@ -937,124 +944,124 @@
 #define FLAG_HIDE_RUSTURF_TUNNEL_BRINEY                             0x36F
 #define FLAG_HIDE_RUSTURF_TUNNEL_PEEKO                              0x370
 #define FLAG_HIDE_BRINEYS_HOUSE_PEEKO                               0x371
-#define FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA                          0x372
-#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_AQUA_GRUNTS         0x373
+#define FLAG_HIDE_SLATEPORT_CITY_TEAM_AQUA                          0x372 // FREE
+#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_AQUA_GRUNTS         0x373 // FREE
 #define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_1     0x374
 #define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_AQUA_GRUNT_2     0x375
 #define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_ARCHIE           0x376
-#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_CAPTAIN_STERN    0x377
+#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_CAPTAIN_STERN    0x377 // FREE
 #define FLAG_HIDE_BATTLE_TOWER_OPPONENT                             0x378
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_RIVAL                  0x379
-#define FLAG_HIDE_ROUTE_119_TEAM_AQUA                               0x37A
+#define FLAG_HIDE_ROUTE_119_TEAM_AQUA                               0x37A // FREE
 #define FLAG_HIDE_ROUTE_116_MR_BRINEY                               0x37B
 #define FLAG_HIDE_WEATHER_INSTITUTE_1F_WORKERS                      0x37C
-#define FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS                      0x37D
-#define FLAG_HIDE_ROUTE_116_WANDAS_BOYFRIEND                        0x37E
+#define FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS                      0x37D // FREE
+#define FLAG_HIDE_ROUTE_116_WANDAS_BOYFRIEND                        0x37E // FREE
 #define FLAG_HIDE_LILYCOVE_CONTEST_HALL_CONTEST_ATTENDANT_2         0x37F
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_UNKNOWN_0x380          0x380
 #define FLAG_HIDE_SOUTH_TOSA_RESERVE_BIRCH                                   0x381
 #define FLAG_HIDE_ROUTE_103_BIRCH                                   0x382
-#define FLAG_HIDE_TRICK_HOUSE_END_MAN                               0x383
-#define FLAG_HIDE_ROUTE_110_TEAM_AQUA                               0x384
+#define FLAG_HIDE_TRICK_HOUSE_END_MAN                               0x383 // FREE
+#define FLAG_HIDE_ROUTE_110_TEAM_AQUA                               0x384 // FREE
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_2                          0x385
 #define FLAG_HIDE_ROUTE_120_GABBY_AND_TY_2                          0x386
 #define FLAG_HIDE_ROUTE_111_GABBY_AND_TY_3                          0x387
 #define FLAG_HIDE_ROUTE_118_GABBY_AND_TY_3                          0x388
-#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS                     0x389
+#define FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS                     0x389 // FREE
 #define FLAG_HIDE_ROUTE_104_WHITE_HERB_FLORIST                      0x38A
-#define FLAG_HIDE_FALLARBOR_AZURILL                                 0x38B
-#define FLAG_HIDE_LILYCOVE_HARBOR_FERRY_ATTENDANT                   0x38C
+#define FLAG_HIDE_FALLARBOR_AZURILL                                 0x38B // FREE
+#define FLAG_HIDE_LILYCOVE_HARBOR_FERRY_ATTENDANT                   0x38C // FREE
 #define FLAG_HIDE_LILYCOVE_HARBOR_FERRY_SAILOR                      0x38D
 #define FLAG_HIDE_SOUTHERN_ISLAND_EON_STONE                         0x38E
 #define FLAG_HIDE_SOUTHERN_ISLAND_UNCHOSEN_EON_DUO_MON              0x38F
 #define FLAG_HIDE_MAUVILLE_CITY_WATTSON                             0x390
-#define FLAG_HIDE_MAUVILLE_GYM_WATTSON                              0x391
-#define FLAG_HIDE_ROUTE_121_TEAM_AQUA_GRUNTS                        0x392
+#define FLAG_HIDE_MAUVILLE_GYM_WATTSON                              0x391 // FREE
+#define FLAG_HIDE_ROUTE_121_TEAM_AQUA_GRUNTS                        0x392 // FREE
 #define FLAG_UNKNOWN_0x393                                          0x393 // Set, however has no purpose.
-#define FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE                             0x394
-#define FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA                          0x395
+#define FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE                             0x394 // FREE
+#define FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA                          0x395 // FREE
 #define FLAG_HIDE_BATTLE_TOWER_REPORTER                             0x396
-#define FLAG_HIDE_ROUTE_110_RIVAL                                   0x397
+#define FLAG_HIDE_ROUTE_110_RIVAL                                   0x397 // FREE
 #define FLAG_HIDE_CHAMPIONS_ROOM_RIVAL                              0x398
 #define FLAG_HIDE_CHAMPIONS_ROOM_BIRCH                              0x399
 #define FLAG_HIDE_ROUTE_110_RIVAL_ON_BIKE                           0x39A
 #define FLAG_HIDE_ROUTE_119_RIVAL_ON_BIKE                           0x39B
-#define FLAG_HIDE_AQUA_HIDEOUT_GRUNTS                               0x39C
+#define FLAG_HIDE_AQUA_HIDEOUT_GRUNTS                               0x39C // FREE
 #define FLAG_HIDE_LILYCOVE_MOTEL_GAME_DESIGNERS                     0x39D
-#define FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA                              0x39E
-#define FLAG_HIDE_MT_CHIMNEY_TEAM_MAGMA                             0x39F
+#define FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA                              0x39E // FREE
+#define FLAG_HIDE_MT_CHIMNEY_TEAM_MAGMA                             0x39F // FREE
 #define FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO                        0x3A0
 #define FLAG_HIDE_LAVARIDGE_TOWN_RIVAL                              0x3A1
 #define FLAG_HIDE_LAVARIDGE_TOWN_RIVAL_ON_BIKE                      0x3A2
 #define FLAG_HIDE_RUSTURF_TUNNEL_ROCK_1                             0x3A3
 #define FLAG_HIDE_RUSTURF_TUNNEL_ROCK_2                             0x3A4
-#define FLAG_HIDE_FORTREE_CITY_HOUSE_4_WINGULL                      0x3A5
+#define FLAG_HIDE_FORTREE_CITY_HOUSE_4_WINGULL                      0x3A5 // FREE
 #define FLAG_HIDE_MOSSDEEP_CITY_HOUSE_2_WINGULL                     0x3A6
 #define FLAG_HIDE_REGIROCK                                          0x3A7
 #define FLAG_HIDE_REGICE                                            0x3A8
 #define FLAG_HIDE_REGISTEEL                                         0x3A9
 #define FLAG_HIDE_METEOR_FALLS_TEAM_AQUA                            0x3AA
-#define FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA                           0x3AB
+#define FLAG_HIDE_METEOR_FALLS_TEAM_MAGMA                           0x3AB // FREE
 #define FLAG_HIDE_DEWFORD_HALL_SLUDGE_BOMB_MAN                      0x3AC
-#define FLAG_HIDE_SEAFLOOR_CAVERN_ENTRANCE_AQUA_GRUNT               0x3AD
-#define FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO                          0x3AE
-#define FLAG_HIDE_AQUA_HIDEOUT_B2F_SUBMARINE_SHADOW                 0x3AF
+#define FLAG_HIDE_SEAFLOOR_CAVERN_ENTRANCE_AQUA_GRUNT               0x3AD // FREE
+#define FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO                          0x3AE // FREE
+#define FLAG_HIDE_AQUA_HIDEOUT_B2F_SUBMARINE_SHADOW                 0x3AF // FREE
 #define FLAG_HIDE_ROUTE_128_ARCHIE                                  0x3B0
 #define FLAG_HIDE_ROUTE_128_MAXIE                                   0x3B1
-#define FLAG_HIDE_SEAFLOOR_CAVERN_AQUA_GRUNTS                       0x3B2
+#define FLAG_HIDE_SEAFLOOR_CAVERN_AQUA_GRUNTS                       0x3B2 // FREE
 #define FLAG_HIDE_ROUTE_116_DEVON_EMPLOYEE                          0x3B3
 #define FLAG_HIDE_SLATEPORT_CITY_TM_SALESMAN                        0x3B4
-#define FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE              0x3B5
+#define FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE              0x3B5 // FREE
 #define FLAG_HIDE_SS_TIDAL_CORRIDOR_MR_BRINEY                       0x3B6
-#define FLAG_HIDE_SS_TIDAL_ROOMS_SNATCH_GIVER                       0x3B7
-#define FLAG_RECEIVED_SHOAL_SALT_1                                  0x3B8
-#define FLAG_RECEIVED_SHOAL_SALT_2                                  0x3B9
-#define FLAG_RECEIVED_SHOAL_SALT_3                                  0x3BA
-#define FLAG_RECEIVED_SHOAL_SALT_4                                  0x3BB
-#define FLAG_RECEIVED_SHOAL_SHELL_1                                 0x3BC
-#define FLAG_RECEIVED_SHOAL_SHELL_2                                 0x3BD
-#define FLAG_RECEIVED_SHOAL_SHELL_3                                 0x3BE
-#define FLAG_RECEIVED_SHOAL_SHELL_4                                 0x3BF
-#define FLAG_HIDE_ROUTE_111_SECRET_POWER_MAN                        0x3C0
+#define FLAG_HIDE_SS_TIDAL_ROOMS_SNATCH_GIVER                       0x3B7 // FREE
+#define FLAG_RECEIVED_SHOAL_SALT_1                                  0x3B8 // FREE
+#define FLAG_RECEIVED_SHOAL_SALT_2                                  0x3B9 // FREE
+#define FLAG_RECEIVED_SHOAL_SALT_3                                  0x3BA // FREE
+#define FLAG_RECEIVED_SHOAL_SALT_4                                  0x3BB // FREE
+#define FLAG_RECEIVED_SHOAL_SHELL_1                                 0x3BC // FREE
+#define FLAG_RECEIVED_SHOAL_SHELL_2                                 0x3BD // FREE
+#define FLAG_RECEIVED_SHOAL_SHELL_3                                 0x3BE // FREE
+#define FLAG_RECEIVED_SHOAL_SHELL_4                                 0x3BF // FREE
+#define FLAG_HIDE_ROUTE_111_SECRET_POWER_MAN                        0x3C0 // FREE
 #define FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION                       0x3C1
-#define FLAG_HIDE_LILYCOVE_DEPARTMENT_STORE_ROOFTOP_SALE_WOMAN      0x3C2
-#define FLAG_HIDE_MIRAGE_TOWER_ROOT_FOSSIL                          0x3C3
-#define FLAG_HIDE_MIRAGE_TOWER_CLAW_FOSSIL                          0x3C4
-#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_FAMILIAR_AQUA_GRUNT 0x3C5
-#define FLAG_HIDE_ROUTE_118_STEVEN                                  0x3C6
+#define FLAG_HIDE_LILYCOVE_DEPARTMENT_STORE_ROOFTOP_SALE_WOMAN      0x3C2 // FREE
+#define FLAG_HIDE_MIRAGE_TOWER_ROOT_FOSSIL                          0x3C3 // FREE
+#define FLAG_HIDE_MIRAGE_TOWER_CLAW_FOSSIL                          0x3C4 // FREE
+#define FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_FAMILIAR_AQUA_GRUNT 0x3C5 // FREE
+#define FLAG_HIDE_ROUTE_118_STEVEN                                  0x3C6 // FREE
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN                0x3C7
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_BELDUM_POKEBALL       0x3C8
-#define FLAG_HIDE_FORTREE_CITY_KECLEON                              0x3C9
-#define FLAG_HIDE_ROUTE_120_KECLEON_BRIDGE                          0x3CA
+#define FLAG_HIDE_FORTREE_CITY_KECLEON                              0x3C9 // FREE
+#define FLAG_HIDE_ROUTE_120_KECLEON_BRIDGE                          0x3CA // FREE
 #define FLAG_HIDE_LILYCOVE_CITY_RIVAL                               0x3CB
-#define FLAG_HIDE_ROUTE_120_STEVEN                                  0x3CC
+#define FLAG_HIDE_ROUTE_120_STEVEN                                  0x3CC // FREE
 #define FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN                            0x3CD
-#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_1                            0x3CE
-#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_2                            0x3CF
-#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_3                            0x3D0
-#define FLAG_HIDE_AQUA_HIDEOUT_B1F_ELECTRODE_1                      0x3D1
-#define FLAG_HIDE_AQUA_HIDEOUT_B1F_ELECTRODE_2                      0x3D2
+#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_1                            0x3CE // FREE
+#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_2                            0x3CF // FREE
+#define FLAG_HIDE_NEW_MAUVILLE_VOLTORB_3                            0x3D0 // FREE
+#define FLAG_HIDE_AQUA_HIDEOUT_B1F_ELECTRODE_1                      0x3D1 // FREE
+#define FLAG_HIDE_AQUA_HIDEOUT_B1F_ELECTRODE_2                      0x3D2 // FREE
 #define FLAG_HIDE_OLDALE_TOWN_RIVAL                                 0x3D3 // UNUSED
-#define FLAG_HIDE_UNDERWATER_SEA_FLOOR_CAVERN_STOLEN_SUBMARINE      0x3D4
-#define FLAG_HIDE_ROUTE_120_KECLEON_BRIDGE_SHADOW                   0x3D5
-#define FLAG_HIDE_ROUTE_120_KECLEON_1                               0x3D6
+#define FLAG_HIDE_UNDERWATER_SEA_FLOOR_CAVERN_STOLEN_SUBMARINE      0x3D4 // FREE
+#define FLAG_HIDE_ROUTE_120_KECLEON_BRIDGE_SHADOW                   0x3D5 // FREE
+#define FLAG_HIDE_ROUTE_120_KECLEON_1                               0x3D6 // FREE
 #define FLAG_HIDE_RUSTURF_TUNNEL_WANDA                              0x3D7
 #define FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WANDA                0x3D8
-#define FLAG_HIDE_ROUTE_120_KECLEON_2                               0x3D9
-#define FLAG_HIDE_ROUTE_120_KECLEON_3                               0x3DA
-#define FLAG_HIDE_ROUTE_120_KECLEON_4                               0x3DB
-#define FLAG_HIDE_ROUTE_120_KECLEON_5                               0x3DC
-#define FLAG_HIDE_ROUTE_119_KECLEON_1                               0x3DD
-#define FLAG_HIDE_ROUTE_119_KECLEON_2                               0x3DE
+#define FLAG_HIDE_ROUTE_120_KECLEON_2                               0x3D9 // FREE
+#define FLAG_HIDE_ROUTE_120_KECLEON_3                               0x3DA // FREE
+#define FLAG_HIDE_ROUTE_120_KECLEON_4                               0x3DB // FREE
+#define FLAG_HIDE_ROUTE_120_KECLEON_5                               0x3DC // FREE
+#define FLAG_HIDE_ROUTE_119_KECLEON_1                               0x3DD // FREE
+#define FLAG_HIDE_ROUTE_119_KECLEON_2                               0x3DE // FREE
 #define FLAG_HIDE_SOUTH_TOSA_RESERVE_BOY                                     0x3DF
 #define FLAG_HIDE_WEATHER_INSTITUTE_2F_AQUA_GRUNT_M                 0x3E0
-#define FLAG_HIDE_LILYCOVE_POKEMON_CENTER_CONTEST_LADY_MON          0x3E1
+#define FLAG_HIDE_LILYCOVE_POKEMON_CENTER_CONTEST_LADY_MON          0x3E1 // FREE
 #define FLAG_HIDE_MT_CHIMNEY_LAVA_COOKIE_LADY                       0x3E2
 #define FLAG_HIDE_PETALBURG_CITY_SCOTT                              0x3E3
 #define FLAG_HIDE_SOOTOPOLIS_CITY_RAYQUAZA                          0x3E4
 #define FLAG_HIDE_SOOTOPOLIS_CITY_KYOGRE                            0x3E5
 #define FLAG_HIDE_SOOTOPOLIS_CITY_GROUDON                           0x3E6
-#define FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT                0x3E7
+#define FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT                0x3E7 // FREE
 
 // Item Ball Flags
 #define FLAG_ITEM_SOUTH_TOSA_RESERVE_POTION                         0x3E8 // South Tosa Reserve item ball (west bank)
@@ -1081,21 +1088,21 @@
 #define FLAG_ITEM_SEVII_SEA_ROUTE_A_PEARL                           0x3FD // Sevii (was FLAG_ITEM_ROUTE_116_HP_UP)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_B_STAR_PIECE                      0x3FE // Sevii (was FLAG_ITEM_ROUTE_117_GREAT_BALL)
 #define FLAG_ITEM_SOUTH_TOSA_RESERVE_REVIVE                         0x3FF // South Tosa Reserve item ball (east bank, needs Surf)
-#define FLAG_ITEM_ROUTE_119_SUPER_REPEL                             0x400
-#define FLAG_ITEM_ROUTE_119_ZINC                                    0x401
-#define FLAG_ITEM_ROUTE_119_ELIXIR_1                                0x402
-#define FLAG_ITEM_ROUTE_119_LEAF_STONE                              0x403
-#define FLAG_ITEM_ROUTE_119_RARE_CANDY                              0x404
-#define FLAG_ITEM_ROUTE_119_HYPER_POTION_1                          0x405
-#define FLAG_ITEM_ROUTE_120_NUGGET                                  0x406
-#define FLAG_ITEM_ROUTE_120_FULL_HEAL                               0x407
-#define FLAG_ITEM_ROUTE_123_CALCIUM                                 0x408
+#define FLAG_ITEM_ROUTE_119_SUPER_REPEL                             0x400 // FREE
+#define FLAG_ITEM_ROUTE_119_ZINC                                    0x401 // FREE
+#define FLAG_ITEM_ROUTE_119_ELIXIR_1                                0x402 // FREE
+#define FLAG_ITEM_ROUTE_119_LEAF_STONE                              0x403 // FREE
+#define FLAG_ITEM_ROUTE_119_RARE_CANDY                              0x404 // FREE
+#define FLAG_ITEM_ROUTE_119_HYPER_POTION_1                          0x405 // FREE
+#define FLAG_ITEM_ROUTE_120_NUGGET                                  0x406 // FREE
+#define FLAG_ITEM_ROUTE_120_FULL_HEAL                               0x407 // FREE
+#define FLAG_ITEM_ROUTE_123_CALCIUM                                 0x408 // FREE
 #define FLAG_ITEM_SEVII_SEA_ROUTE_C_BIG_PEARL                       0x409 // Sevii (was FLAG_ITEM_ROUTE_123_RARE_CANDY)
-#define FLAG_ITEM_ROUTE_127_ZINC                                    0x40A
-#define FLAG_ITEM_ROUTE_127_CARBOS                                  0x40B
-#define FLAG_ITEM_ROUTE_132_RARE_CANDY                              0x40C
-#define FLAG_ITEM_ROUTE_133_BIG_PEARL                               0x40D
-#define FLAG_ITEM_ROUTE_133_STAR_PIECE                              0x40E
+#define FLAG_ITEM_ROUTE_127_ZINC                                    0x40A // FREE
+#define FLAG_ITEM_ROUTE_127_CARBOS                                  0x40B // FREE
+#define FLAG_ITEM_ROUTE_132_RARE_CANDY                              0x40C // FREE
+#define FLAG_ITEM_ROUTE_133_BIG_PEARL                               0x40D // FREE
+#define FLAG_ITEM_ROUTE_133_STAR_PIECE                              0x40E // FREE
 #define FLAG_ITEM_SEVII_SIX_ISLAND_RUIN_VALLEY_HP_UP                0x40F // Sevii (was FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE)
 #define FLAG_ITEM_SEVII_SIX_ISLAND_RUIN_VALLEY_FULL_RESTORE         0x410 // Sevii (was FLAG_ITEM_PETALBURG_CITY_ETHER)
 #define FLAG_ITEM_SEVII_SIX_ISLAND_RUIN_VALLEY_SUN_STONE            0x411 // Sevii (was FLAG_ITEM_RUSTBORO_CITY_X_DEFEND)
@@ -1104,128 +1111,128 @@
 #define FLAG_ITEM_SEVII_THREE_ISLAND_ZINC                           0x414 // Sevii (was FLAG_ITEM_METEOR_FALLS_1F_1R_TM_IRON_TAIL)
 #define FLAG_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_FULL_HEAL         0x415 // Sevii (was FLAG_ITEM_METEOR_FALLS_1F_1R_FULL_HEAL)
 #define FLAG_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_MAX_ELIXIR        0x416 // Sevii (was FLAG_ITEM_METEOR_FALLS_1F_1R_MOON_STONE)
-#define FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP                          0x417
-#define FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL                          0x418
+#define FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP                          0x417 // FREE
+#define FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL                          0x418 // FREE
 #define FLAG_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_MAX_ETHER         0x419 // Sevii (was FLAG_ITEM_RUSTURF_TUNNEL_MAX_ETHER)
-#define FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE                       0x41A
-#define FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL                        0x41B
-#define FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE                            0x41C
-#define FLAG_ITEM_GRANITE_CAVE_B2F_REPEL                            0x41D
-#define FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY                       0x41E
-#define FLAG_ITEM_PETALBURG_WOODS_X_ATTACK                          0x41F
-#define FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL                        0x420
-#define FLAG_ITEM_ROUTE_104_POKE_BALL                               0x421
-#define FLAG_ITEM_PETALBURG_WOODS_ETHER                             0x422
-#define FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE                    0x423
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL                  0x424
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL                  0x425
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL                    0x426
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL                  0x427
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL                    0x428
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL                    0x429
-#define FLAG_ITEM_ROUTE_124_YELLOW_SHARD                            0x42A
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL                 0x42B
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL                  0x42C
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL                    0x42D
-#define FLAG_ITEM_JAGGED_PASS_BURN_HEAL                             0x42E
+#define FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE                       0x41A // FREE
+#define FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL                        0x41B // FREE
+#define FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE                            0x41C // FREE
+#define FLAG_ITEM_GRANITE_CAVE_B2F_REPEL                            0x41D // FREE
+#define FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY                       0x41E // FREE
+#define FLAG_ITEM_PETALBURG_WOODS_X_ATTACK                          0x41F // FREE
+#define FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL                        0x420 // FREE
+#define FLAG_ITEM_ROUTE_104_POKE_BALL                               0x421 // FREE
+#define FLAG_ITEM_PETALBURG_WOODS_ETHER                             0x422 // FREE
+#define FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE                    0x423 // FREE
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL                  0x424 // FREE
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL                  0x425 // FREE
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL                    0x426 // FREE
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL                  0x427 // FREE
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL                    0x428 // FREE
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL                    0x429 // FREE
+#define FLAG_ITEM_ROUTE_124_YELLOW_SHARD                            0x42A // FREE
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL                 0x42B // FREE
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL                  0x42C // FREE
+#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL                    0x42D // FREE
+#define FLAG_ITEM_JAGGED_PASS_BURN_HEAL                             0x42E // FREE
 #define FLAG_ITEM_SEVII_SEVEN_ISLAND_SEVAULT_CANYON_MAX_ELIXIR      0x42F // Sevii (was FLAG_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR)
-#define FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL                        0x430
-#define FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION                       0x431
-#define FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP                    0x432
+#define FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL                        0x430 // FREE
+#define FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION                       0x431 // FREE
+#define FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP                    0x432 // FREE
 #define FLAG_ITEM_SEVII_FOUR_ISLAND_ICEFALL_CAVE_1F_ULTRA_BALL      0x433 // Sevii (was FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL)
-#define FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE                          0x434
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL    0x435
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER        0x436
-#define FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY                        0x437
-#define FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW                0x438
-#define FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL                     0x439
-#define FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY                  0x43A
-#define FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL                   0x43B
+#define FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE                          0x434 // FREE
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL    0x435 // FREE
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER        0x436 // FREE
+#define FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY                        0x437 // FREE
+#define FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW                0x438 // FREE
+#define FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL                     0x439 // FREE
+#define FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY                  0x43A // FREE
+#define FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL                   0x43B // FREE
 #define FLAG_ITEM_SEVII_SIX_ISLAND_WATER_PATH_ELIXIR                0x43C // Sevii (was FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR)
-#define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D
-#define FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC                       0x43E
+#define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D // FREE
+#define FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC                       0x43E // FREE
 #define FLAG_ITEM_SEVII_FOUR_ISLAND_ICEFALL_CAVE_B1F_FULL_RESTORE   0x43F // Sevii (was FLAG_ITEM_VICTORY_ROAD_B1F_FULL_RESTORE)
-#define FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL                        0x440
-#define FLAG_ITEM_MT_PYRE_6F_TM_SHADOW_BALL                         0x441
-#define FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE              0x442
-#define FLAG_ITEM_FIERY_PATH_TM_TOXIC                               0x443
-#define FLAG_ITEM_ROUTE_124_RED_SHARD                               0x444
-#define FLAG_ITEM_ROUTE_124_BLUE_SHARD                              0x445
+#define FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL                        0x440 // FREE
+#define FLAG_ITEM_MT_PYRE_6F_TM_SHADOW_BALL                         0x441 // FREE
+#define FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE              0x442 // FREE
+#define FLAG_ITEM_FIERY_PATH_TM_TOXIC                               0x443 // FREE
+#define FLAG_ITEM_ROUTE_124_RED_SHARD                               0x444 // FREE
+#define FLAG_ITEM_ROUTE_124_BLUE_SHARD                              0x445 // FREE
 #define FLAG_ITEM_NIGHT_SAFARI_DUSK_STONE                           0x446
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_1F_HARBOR_MAIL               0x447
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_ESCAPE_ROPE              0x448
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_B1F_DIVE_BALL              0x449
-#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM              0x44A
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_1F_HARBOR_MAIL               0x447 // FREE
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_ESCAPE_ROPE              0x448 // FREE
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_B1F_DIVE_BALL              0x449 // FREE
+#define FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM              0x44A // FREE
 #define FLAG_ITEM_SEVII_TWO_ISLAND_REVIVE                           0x44B // Sevii (was FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_1F_REVIVE)
-#define FLAG_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY        0x44C
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE    0x44D
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM_RAIN_DANCE  0x44E
-#define FLAG_ITEM_ROUTE_121_CARBOS                                  0x44F
+#define FLAG_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY        0x44C // FREE
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE    0x44D // FREE
+#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM_RAIN_DANCE  0x44E // FREE
+#define FLAG_ITEM_ROUTE_121_CARBOS                                  0x44F // FREE
 #define FLAG_ITEM_EON_ISLAND_LATIASITE                              0x450 // Orchid voyages: Eon Island mega stone item ball
 #define FLAG_ITEM_EON_ISLAND_LATIOSITE                              0x451 // Orchid voyages: Eon Island mega stone item ball
-#define FLAG_ITEM_ROUTE_119_HYPER_POTION_2                          0x452
-#define FLAG_ITEM_ROUTE_120_HYPER_POTION                            0x453
-#define FLAG_ITEM_ROUTE_120_NEST_BALL                               0x454
-#define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455
-#define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456
-#define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457
-#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL                       0x458
-#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE                0x459
-#define FLAG_ITEM_ROUTE_103_GUARD_SPEC                              0x45A
-#define FLAG_ITEM_ROUTE_104_X_ACCURACY                              0x45B
-#define FLAG_ITEM_MAUVILLE_CITY_X_SPEED                             0x45C
+#define FLAG_ITEM_ROUTE_119_HYPER_POTION_2                          0x452 // FREE
+#define FLAG_ITEM_ROUTE_120_HYPER_POTION                            0x453 // FREE
+#define FLAG_ITEM_ROUTE_120_NEST_BALL                               0x454 // FREE
+#define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455 // FREE
+#define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456 // FREE
+#define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457 // FREE
+#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL                       0x458 // FREE
+#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE                0x459 // FREE
+#define FLAG_ITEM_ROUTE_103_GUARD_SPEC                              0x45A // FREE
+#define FLAG_ITEM_ROUTE_104_X_ACCURACY                              0x45B // FREE
+#define FLAG_ITEM_MAUVILLE_CITY_X_SPEED                             0x45C // FREE
 #define FLAG_ITEM_SOUTH_TOSA_RESERVE_PARALYZE_HEAL                  0x45D // South Tosa Reserve item ball (west bank)
-#define FLAG_ITEM_ROUTE_115_GREAT_BALL                              0x45E
+#define FLAG_ITEM_ROUTE_115_GREAT_BALL                              0x45E // FREE
 #define FLAG_ITEM_NIGHT_SAFARI_MOON_STONE                           0x45F
-#define FLAG_ITEM_MT_PYRE_3F_SUPER_REPEL                            0x460
-#define FLAG_ITEM_ROUTE_118_HYPER_POTION                            0x461
-#define FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL                            0x462
-#define FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL                        0x463
-#define FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL                      0x464
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_KANTU_SAGE_NEVER_MELT_ICE                               0x468 // Orchid: the sage at Kantu Falls has given the Never-Melt Ice, W6 (was FLAG_UNUSED_0x468)
-#define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
-#define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
+#define FLAG_ITEM_MT_PYRE_3F_SUPER_REPEL                            0x460 // FREE
+#define FLAG_ITEM_ROUTE_118_HYPER_POTION                            0x461 // FREE
+#define FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL                            0x462 // FREE
+#define FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL                        0x463 // FREE
+#define FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL                      0x464 // FREE
+#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // FREE - vanilla: Unused Flag, leftover from the Ruby Magma hideout
+#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // FREE - vanilla: Unused Flag, leftover from the Ruby Magma hideout
+#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // FREE - vanilla: Unused Flag, leftover from the Ruby Magma hideout
+#define FLAG_KANTU_SAGE_NEVER_MELT_ICE                              0x468 // Orchid: the sage at Kantu Falls has given the Never-Melt Ice, W6 (was FLAG_UNUSED_0x468)
+#define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469 // FREE
+#define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A // FREE
 #define FLAG_ITEM_NIGHT_SAFARI_BIG_MUSHROOM                         0x46B
-#define FLAG_ITEM_AQUA_HIDEOUT_B1F_NUGGET                           0x46C
-#define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
-#define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
-#define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
-#define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
-#define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
-#define FLAG_UNUSED_0x472                                           0x472 // Unused Flag
-#define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
-#define FLAG_ITEM_ROUTE_109_POTION                                  0x474
-#define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475
-#define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476
-#define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477
-#define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478
-#define FLAG_UNUSED_0x479                                           0x479 // Unused Flag
-#define FLAG_ITEM_ROUTE_116_POTION                                  0x47A
-#define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B
-#define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C
-#define FLAG_ITEM_ROUTE_121_REVIVE                                  0x47D
-#define FLAG_ITEM_ROUTE_121_ZINC                                    0x47E
-#define FLAG_ITEM_MAGMA_HIDEOUT_1F_RARE_CANDY                       0x47F
-#define FLAG_ITEM_ROUTE_123_PP_UP                                   0x480
-#define FLAG_ITEM_ROUTE_123_REVIVAL_HERB                            0x481
-#define FLAG_ITEM_ROUTE_125_BIG_PEARL                               0x482
-#define FLAG_ITEM_ROUTE_127_RARE_CANDY                              0x483
-#define FLAG_ITEM_ROUTE_132_PROTEIN                                 0x484
-#define FLAG_ITEM_ROUTE_133_MAX_REVIVE                              0x485
-#define FLAG_ITEM_ROUTE_134_CARBOS                                  0x486
-#define FLAG_ITEM_ROUTE_134_STAR_PIECE                              0x487
-#define FLAG_ITEM_ROUTE_114_ENERGY_POWDER                           0x488
-#define FLAG_ITEM_ROUTE_115_PP_UP                                   0x489
-#define FLAG_ITEM_ARTISAN_CAVE_B1F_HP_UP                            0x48A
-#define FLAG_ITEM_ARTISAN_CAVE_1F_CARBOS                            0x48B
-#define FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_MAX_ELIXIR                    0x48C
-#define FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_FULL_RESTORE                  0x48D
-#define FLAG_ITEM_MAGMA_HIDEOUT_3F_1R_NUGGET                        0x48E
-#define FLAG_ITEM_MAGMA_HIDEOUT_3F_2R_PP_MAX                        0x48F
-#define FLAG_ITEM_MAGMA_HIDEOUT_4F_MAX_REVIVE                       0x490
+#define FLAG_ITEM_AQUA_HIDEOUT_B1F_NUGGET                           0x46C // FREE
+#define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // FREE - vanilla: Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
+#define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E // FREE
+#define FLAG_ITEM_ROUTE_104_POTION                                  0x46F // FREE
+#define FLAG_UNUSED_0x470                                           0x470 // FREE - vanilla: Unused Flag
+#define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471 // FREE
+#define FLAG_UNUSED_0x472                                           0x472 // FREE - vanilla: Unused Flag
+#define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473 // FREE
+#define FLAG_ITEM_ROUTE_109_POTION                                  0x474 // FREE
+#define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475 // FREE
+#define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476 // FREE
+#define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477 // FREE
+#define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478 // FREE
+#define FLAG_UNUSED_0x479                                           0x479 // FREE - vanilla: Unused Flag
+#define FLAG_ITEM_ROUTE_116_POTION                                  0x47A // FREE
+#define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B // FREE
+#define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C // FREE
+#define FLAG_ITEM_ROUTE_121_REVIVE                                  0x47D // FREE
+#define FLAG_ITEM_ROUTE_121_ZINC                                    0x47E // FREE
+#define FLAG_ITEM_MAGMA_HIDEOUT_1F_RARE_CANDY                       0x47F // FREE
+#define FLAG_ITEM_ROUTE_123_PP_UP                                   0x480 // FREE
+#define FLAG_ITEM_ROUTE_123_REVIVAL_HERB                            0x481 // FREE
+#define FLAG_ITEM_ROUTE_125_BIG_PEARL                               0x482 // FREE
+#define FLAG_ITEM_ROUTE_127_RARE_CANDY                              0x483 // FREE
+#define FLAG_ITEM_ROUTE_132_PROTEIN                                 0x484 // FREE
+#define FLAG_ITEM_ROUTE_133_MAX_REVIVE                              0x485 // FREE
+#define FLAG_ITEM_ROUTE_134_CARBOS                                  0x486 // FREE
+#define FLAG_ITEM_ROUTE_134_STAR_PIECE                              0x487 // FREE
+#define FLAG_ITEM_ROUTE_114_ENERGY_POWDER                           0x488 // FREE
+#define FLAG_ITEM_ROUTE_115_PP_UP                                   0x489 // FREE
+#define FLAG_ITEM_ARTISAN_CAVE_B1F_HP_UP                            0x48A // FREE
+#define FLAG_ITEM_ARTISAN_CAVE_1F_CARBOS                            0x48B // FREE
+#define FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_MAX_ELIXIR                    0x48C // FREE
+#define FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_FULL_RESTORE                  0x48D // FREE
+#define FLAG_ITEM_MAGMA_HIDEOUT_3F_1R_NUGGET                        0x48E // FREE
+#define FLAG_ITEM_MAGMA_HIDEOUT_3F_2R_PP_MAX                        0x48F // FREE
+#define FLAG_ITEM_MAGMA_HIDEOUT_4F_MAX_REVIVE                       0x490 // FREE
 #define FLAG_ITEM_NIGHT_SAFARI_LUMINOUS_MOSS                        0x491
 #define FLAG_ITEM_HOLON_RUINS_HOUSE_STAR_PIECE                      0x492 // Orchid Holon (was SAFARI_ZONE_SOUTH_EAST_BIG_PEARL)
 
@@ -1450,16 +1457,16 @@
 
 #define FLAG_DEFEATED_RUSTBORO_GYM                                  0x4F0
 #define FLAG_DEFEATED_DEWFORD_GYM                                   0x4F1
-#define FLAG_DEFEATED_MAUVILLE_GYM                                  0x4F2
+#define FLAG_DEFEATED_MAUVILLE_GYM                                  0x4F2 // FREE
 #define FLAG_DEFEATED_LAVARIDGE_GYM                                 0x4F3
 #define FLAG_DEFEATED_PETALBURG_GYM                                 0x4F4
-#define FLAG_DEFEATED_FORTREE_GYM                                   0x4F5
+#define FLAG_DEFEATED_FORTREE_GYM                                   0x4F5 // FREE
 #define FLAG_DEFEATED_MOSSDEEP_GYM                                  0x4F6
 #define FLAG_DEFEATED_SOOTOPOLIS_GYM                                0x4F7
 #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
 
-#define FLAG_UNUSED_0x4F9                                           0x4F9 // Unused Flag
-#define FLAG_UNUSED_0x4FA                                           0x4FA // Unused Flag
+#define FLAG_UNUSED_0x4F9                                           0x4F9 // FREE - vanilla: Unused Flag
+#define FLAG_UNUSED_0x4FA                                           0x4FA // FREE - vanilla: Unused Flag
 
 #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB
 #define FLAG_DEFEATED_ELITE_4_PHOEBE                                0x4FC
