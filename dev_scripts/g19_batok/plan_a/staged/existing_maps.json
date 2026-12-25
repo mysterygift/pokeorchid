@@ -1,0 +1,13 @@
+{
+  "MtBatok_East_2F": {
+    "add_warp": {
+      "x": 35,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_MT_BATOK_EAST_3F",
+      "dest_warp_id": "0"
+    },
+    "becomes_warp_id": 2,
+    "layout": "the re-laid East 2F from the caves sheet (mockups/caves.py east_2f), whose corridor and two Strength boulders lead to a ladder at (35, 3). Today's East 2F has rock there, so this waits for the owner's pick of the caves as drawn; if the old layout stays, the ladder goes on another square and East 3F warp 0 is unchanged."
+  }
+}
