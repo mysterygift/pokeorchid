@@ -132,11 +132,11 @@
 #define FLAG_RECEIVED_SECRET_POWER           0x60
 #define FLAG_MET_TEAM_AQUA_HARBOR            0x61
 #define FLAG_TV_EXPLAINED                    0x62 // FREE
-#define FLAG_MAUVILLE_GYM_BARRIERS_STATE     0x63 // FREE
+#define FLAG_MARLIN_OFFICE_REACHED           0x63 // Orchid W7: the player has been up to Unit 1's office, so its crane stays clear of the stairs (was FLAG_MAUVILLE_GYM_BARRIERS_STATE)
 #define FLAG_MOSSDEEP_GYM_SWITCH_1           0x64 // FREE - vanilla: Leftover from the RS version of Mossdeep Gym, functionally unused
-#define FLAG_MOSSDEEP_GYM_SWITCH_2           0x65 // FREE
-#define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 // FREE
-#define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 // FREE
+#define FLAG_MARLIN_POWER_LIGHTS             0x65 // Orchid W7: Unit 3's panel: the lights take power (was FLAG_MOSSDEEP_GYM_SWITCH_2)
+#define FLAG_MARLIN_POWER_LIFT               0x66 // Orchid W7: Unit 3's panel: the goods lift takes power (was FLAG_MOSSDEEP_GYM_SWITCH_3)
+#define FLAG_MARLIN_POWER_SHUTTER            0x67 // Orchid W7: Unit 3's panel: the shutter to Unit 1 takes power (was FLAG_MOSSDEEP_GYM_SWITCH_4)
 
 #define FLAG_HIDE_NEWMOON_DARKRAI 0x68 // Orchid voyages: Darkrai gone until the next voyage
 
@@ -319,17 +319,17 @@
 #define FLAG_RECEIVED_EXP_SHARE              0x110
 #define FLAG_POKERUS_EXPLAINED               0x111
 #define FLAG_RECEIVED_RUNNING_SHOES          0x112
-#define FLAG_RECEIVED_QUICK_CLAW             0x113 // FREE
-#define FLAG_RECEIVED_KINGS_ROCK             0x114 // FREE
-#define FLAG_RECEIVED_MACHO_BRACE            0x115 // FREE
-#define FLAG_RECEIVED_SOOTHE_BELL            0x116 // FREE
-#define FLAG_RECEIVED_WHITE_HERB             0x117 // FREE
+#define FLAG_MARLIN_CODE_1           0x113 // Orchid W7: Unit 2's clipboard has been read: code 1, for the door to Unit 4 (was FLAG_RECEIVED_QUICK_CLAW)
+#define FLAG_MARLIN_UNIT4_DOOR       0x114 // Orchid W7: code 1 keyed in: Unit 2's door to Unit 4 is open (was FLAG_RECEIVED_KINGS_ROCK)
+#define FLAG_MARLIN_CODE_2           0x115 // Orchid W7: the crate in Unit 4 has been read: code 2, for the door to Unit 3 (was FLAG_RECEIVED_MACHO_BRACE)
+#define FLAG_MARLIN_UNIT3_DOOR       0x116 // Orchid W7: code 2 keyed in: Unit 4's door to Unit 3 is open (was FLAG_RECEIVED_SOOTHE_BELL)
+#define FLAG_MARLIN_CODE_3           0x117 // Orchid W7: Unit 3's whiteboard has been read: code 3, for the fire door to Unit 1 (was FLAG_RECEIVED_WHITE_HERB)
 #define FLAG_RECEIVED_CHEF_OLD_GATEAU        0x118 // Orchid: Tosa Port chef's free Old Gateau (A Taste of Home); was FLAG_RECEIVED_SOFT_SAND
 #define FLAG_ENABLE_PROF_BIRCH_MATCH_CALL    0x119
 #define FLAG_ENABLE_PROF_PALM_MATCH_CALL     FLAG_ENABLE_PROF_BIRCH_MATCH_CALL // Orchid: Birch's phone contact is Prof. Palm
-#define FLAG_RECEIVED_CLEANSE_TAG            0x11A // FREE
-#define FLAG_RECEIVED_FOCUS_BAND             0x11B // FREE
-#define FLAG_DECLINED_WALLY_BATTLE_MAUVILLE  0x11C // FREE
+#define FLAG_MARLIN_UNIT1_DOOR       0x11A // Orchid W7: code 3 keyed in: Unit 3's fire door to Unit 1 is open (was FLAG_RECEIVED_CLEANSE_TAG)
+#define FLAG_MARLIN_SHIP_PAPERS      0x11B // Orchid W7: the foreman in Unit 1's office is beaten and the ship's papers are found (was FLAG_RECEIVED_FOCUS_BAND)
+#define FLAG_MARLIN_FRONT_OPEN       0x11C // Orchid W7: Unit 1's front shutter has been raised from inside, onto the Industrial Park (was FLAG_DECLINED_WALLY_BATTLE_MAUVILLE)
 #define FLAG_RECEIVED_DEVON_SCOPE            0x11D // FREE
 #define FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE  0x11E // FREE
 #define FLAG_MET_DEVON_EMPLOYEE              0x11F // FREE
@@ -1853,6 +1853,7 @@
 #define FLAG_TEMP_WATER_SITE_HIDE_6             FLAG_TEMP_16
 #define FLAG_TEMP_WATER_SITE_HIDE_7             FLAG_TEMP_17 // WATER_PLANT_OPEN
 #define FLAG_TEMP_KANTU_SPRING_HIDE_HELP        FLAG_TEMP_1  // Orchid: hides Meru and the two Rangers in Kantu Cave's Spring until Courtney is beaten (W6)
+#define FLAG_TEMP_MARLIN_TURNED                 FLAG_TEMP_1  // Orchid: a Marlin Co. room's lever is pulled (Unit 4's belts turned round, W7); a map change puts it back
 
 // FRLG flags
 

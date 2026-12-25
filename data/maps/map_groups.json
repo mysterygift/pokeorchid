@@ -26,7 +26,8 @@
     "gMapGroup_BattleResort",
     "gMapGroup_DesalinationPlant",
     "gMapGroup_PowerPlant",
-    "gMapGroup_SeviiLeague"
+    "gMapGroup_SeviiLeague",
+    "gMapGroup_MarlinCo"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -576,12 +577,16 @@
   ],
   "gMapGroup_BattlePark": [
     "BattleClub_Floor",
-    "BattleGarden_Field",
-    "BattleGarden_Court",
+    "BattleGarden_Meadow",
+    "BattleGarden_Pavilion",
     "BattleMarket_Floor",
     "PoketopiaPark",
     "PoketopiaCoastRoad",
-    "CorralCity_House4"
+    "CorralCity_House4",
+    "BattleGarden_LotusPond",
+    "BattleGarden_Rainforest",
+    "BattleGarden_OrchidGarden",
+    "BattleGarden_Glasshouse"
   ],
   "gMapGroup_NightSafari": [
     "NightSafari_Gate",
@@ -801,5 +806,12 @@
     "SovalTrench_End",
     "Underwater_SeviiSeaRouteC2",
     "Underwater_SeviiSeaRouteD2"
+  ],
+  "gMapGroup_MarlinCo": [
+    "IndustrialPark_Unit2",
+    "IndustrialPark_Unit4",
+    "IndustrialPark_Unit3",
+    "IndustrialPark_Unit1",
+    "IndustrialPark_Unit1_Office"
   ]
 }

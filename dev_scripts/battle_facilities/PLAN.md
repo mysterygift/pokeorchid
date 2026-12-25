@@ -276,11 +276,11 @@ Scripts are small, so the real budget is music and graphics. Facility art goes t
   (Yawn, confusion, Focus Energy, Perish beat), Sound-move boost, suspend between nights,
   Headliner name and team.
 - **Garden** (first pass): the Pike lobby counter is the Garden Guide. Your party is saved and the
-  party is emptied; `BattleGarden_Field` (garden_maps.py, General tileset blocks) runs Safari mode
+  party is emptied; four walled gardens (`dev_scripts/battle_garden/install_gardens.py`) run Safari mode
   with 15 balls and 400 steps. A `CreateWildMon` hook makes every wild Pokémon a full Factory-pool
-  set at the flat level: tiers 1-2 in the outer beds, 3-4 past the hedge, 8 + 5 species per set from
+  set at the flat level: tiers 1-2 in the outer beds, 3-4 in the inner ones, more of them the farther in you go, 8 + 5 species per set from
   the run seed. Catching ends at 6, no balls, no steps, the gardener or RETIRE. Catch nothing = run
-  over. `BattleGarden_Court` (Tower battle room layout): 7 elites with tier 3-4 teams, heal between
+  over. `BattleGarden_Pavilion` (battles 1-6) and `BattleGarden_Glasshouse` (battle 7): 7 elites with tier 3-4 teams, heal between
   battles, then catch a fresh team for the next set. Head Gardener (Pike Brain slot, placeholder) on
   battles 21 and 49. The record counts sets. Still to do: flowers/hedge art, Head Gardener name and team,
   bait/rock effects tuned for the beds.

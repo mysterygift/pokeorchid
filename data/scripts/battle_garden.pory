@@ -1,5 +1,7 @@
-// Battle Garden: lobby guide (the Battle Pike's counter), the catch field and the court.
-// Maps come from dev_scripts/battle_facilities/garden_maps.py; src/orchid_garden.c holds the rules.
+// Battle Garden: the lobby guide (the Battle Pike's counter), then a walk through six walled gardens joined by moon gates:
+// the Meadow, Lotus pond, Rainforest and Orchid garden to catch in, the Pavilion for battles 1-6 of a set, and the
+// Glasshouse for battle 7 (Linden at sets 3 and 7). Maps come from dev_scripts/battle_garden/install_gardens.py;
+// src/orchid_garden.c holds the rules.
 
 // ---- Lobby ----
 
@@ -9,7 +11,7 @@ script BattleGarden_EventScript_Guide {
     setvar(VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PIKE)
     setvar(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES)
     msgbox(format("Welcome to the Battle Garden! Here you leave your Pokémon with us and catch a brand-new team with Park Balls."))
-    msgbox(format("Then you take whatever you caught onto the court and face seven elite trainers in a row."))
+    msgbox(format("Walk on through our gardens and catch as you go. Then take whatever you caught to the pavilion and face seven elite trainers in a row."))
     message(format("Which level would you like to take on?"))
     waitmessage
     multichoice(17, 6, MULTI_LEVEL_MODE, FALSE)
@@ -25,7 +27,7 @@ script BattleGarden_EventScript_Guide {
     callnative(RemoveFollowingPokemon)
     special(SavePlayerParty)
     callnative(OrchidGarden_StartRun)
-    warp(MAP_BATTLE_GARDEN_FIELD, 14, 20)
+    warp(MAP_BATTLE_GARDEN_MEADOW, 12, 20)
     waitstate
     release
     end
@@ -37,14 +39,14 @@ script BattleGarden_EventScript_GuideCancel {
     end
 }
 
-// ---- Catch field ----
+// ---- The gardens you catch in ----
 
-script BattleGarden_EventScript_FieldOnTransition {
+script BattleGarden_EventScript_GardenOnTransition {
     setflag(FLAG_TEMP_HIDE_FOLLOWER)
 }
 
-script BattleGarden_EventScript_FieldSign {
-    msgbox(format("BATTLE GARDEN\nOuter beds: common blooms. Past the hedge: rare blooms."), MSGBOX_SIGN)
+script BattleGarden_EventScript_GardenSign {
+    msgbox(format("BATTLE GARDEN\nThe rarer blooms grow farther in."), MSGBOX_SIGN)
 }
 
 script BattleGarden_EventScript_Gardener {
@@ -55,15 +57,51 @@ script BattleGarden_EventScript_Gardener {
     if (var(VAR_RESULT) == YES) {
         goto(BattleGarden_EventScript_CatchOver)
     }
-    msgbox(format("Take your time. The rarest blooms grow past the hedge."))
+    msgbox(format("Take your time. The rarest blooms grow in the gardens farther in."))
     release
+    end
+}
+
+movement BattleGarden_Movement_StepUp {
+    walk_up
+}
+
+movement BattleGarden_Movement_StepDown {
+    walk_down
+}
+
+// The Meadow's gateway, back to the hall
+script BattleGarden_EventScript_BackToHall {
+    lockall
+    msgbox(format("Head back to the hall? That ends your challenge."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        goto(BattleGarden_EventScript_Leave)
+    }
+    closemessage
+    applymovement(OBJ_EVENT_ID_PLAYER, BattleGarden_Movement_StepUp)
+    waitmovement(0)
+    releaseall
+    end
+}
+
+// The Orchid garden's moon gate, through to the pavilion
+script BattleGarden_EventScript_ToPavilion {
+    lockall
+    msgbox(format("The pavilion's through here. Once you go through, catching's over. Go on?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        goto(BattleGarden_EventScript_CatchOver)
+    }
+    closemessage
+    applymovement(OBJ_EVENT_ID_PLAYER, BattleGarden_Movement_StepDown)
+    waitmovement(0)
+    releaseall
     end
 }
 
 // Start menu RETIRE while catching (safari_zone.c)
 script BattleGarden_EventScript_RetirePrompt {
     lockall
-    msgbox(format("Stop catching and head to the court?"), MSGBOX_YESNO)
+    msgbox(format("Stop catching and head to the pavilion?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == YES) {
         goto(BattleGarden_EventScript_CatchOver)
     }
@@ -71,7 +109,7 @@ script BattleGarden_EventScript_RetirePrompt {
     end
 }
 
-// Gardener / retire / out of steps / out of balls / 6 caught
+// The Ranger / the gate / retire / out of steps / out of balls / 6 caught
 script BattleGarden_EventScript_CatchOver {
     lockall
     callnative(OrchidGarden_EndCatchPhase)
@@ -79,16 +117,16 @@ script BattleGarden_EventScript_CatchOver {
         msgbox(format("Catching's over, and you didn't catch a thing... With no team, the garden challenge ends here."))
         goto(BattleGarden_EventScript_Leave)
     }
-    msgbox(format("Catching's over! You caught {STR_VAR_1}. Let's see how they do on the court!"))
+    msgbox(format("Catching's over! You caught {STR_VAR_1}. Let's see how they do at the pavilion!"))
     closemessage
     special(HealPlayerParty)
-    warp(MAP_BATTLE_GARDEN_COURT, 5, 5)
+    warp(MAP_BATTLE_GARDEN_PAVILION, 12, 12)
     waitstate
     releaseall
     end
 }
 
-// ---- Court ----
+// ---- The pavilion: battles 1 to 6 of a set ----
 
 movement BattleGarden_Movement_OpponentIn {
     walk_down * 2
@@ -98,14 +136,29 @@ movement BattleGarden_Movement_OpponentOut {
     walk_up * 2
 }
 
-script BattleGarden_EventScript_CourtOnTransition {
+script BattleGarden_EventScript_PavilionOnTransition {
     setflag(FLAG_TEMP_HIDE_FOLLOWER)
     setflag(FLAG_TEMP_2)
 }
 
-script BattleGarden_EventScript_Court {
+script BattleGarden_EventScript_GardensShut {
+    lockall
+    msgbox(format("The gardens behind are closed now. The glasshouse is the other way."))
+    closemessage
+    applymovement(OBJ_EVENT_ID_PLAYER, BattleGarden_Movement_StepUp)
+    waitmovement(0)
+    releaseall
+    end
+}
+
+script BattleGarden_EventScript_Pavilion {
     lockall
     setvar(VAR_TEMP_0, 1)
+    callnative(OrchidGarden_GetBattleInSet)
+    if (var(VAR_RESULT) >= 6) { // back from the glasshouse, or a save after the sixth win: the far gate stays open
+        releaseall
+        end
+    }
     applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp)
     waitmovement(0)
     goto(BattleGarden_EventScript_NextBattle)
@@ -113,25 +166,68 @@ script BattleGarden_EventScript_Court {
 
 script BattleGarden_EventScript_NextBattle {
     callnative(OrchidGarden_PrepareBattle)
-    copyvar(VAR_TEMP_1, VAR_RESULT)
-    if (var(VAR_TEMP_1) == TRUE) {
-        msgbox(format("The Head Gardener steps onto the court!"))
-    } else {
-        msgbox(format("Set {STR_VAR_2}, battle {STR_VAR_1} of 7!"))
-    }
-    msgbox(format("The court is in {STR_VAR_3}. In-season types hit harder, and the seasons turn every two turns!"))
+    msgbox(format("Set {STR_VAR_2}, battle {STR_VAR_1} of 7!"))
+    msgbox(format("The garden is in {STR_VAR_3}. In-season types hit harder, and the seasons turn every two turns!"))
     closemessage
     clearflag(FLAG_TEMP_2)
     addobject(LOCALID_GARDEN_OPPONENT)
     applymovement(LOCALID_GARDEN_OPPONENT, BattleGarden_Movement_OpponentIn)
     waitmovement(0)
-    setobjectxyperm(LOCALID_GARDEN_OPPONENT, 5, 3)
-    if (var(VAR_TEMP_1) == TRUE) {
+    setobjectxyperm(LOCALID_GARDEN_OPPONENT, 12, 10)
+    tower_getopponentintro(0)
+    msgbox(gStringVar4, MSGBOX_DEFAULT)
+    closemessage
+    dofacilitytrainerbattle(FACILITY_BATTLE_TOWER)
+    waitstate
+    frontier_get(FRONTIER_DATA_BATTLE_OUTCOME)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        goto(BattleGarden_EventScript_Lost)
+    }
+    callnative(OrchidGarden_WinBattle)
+    call(BattleGarden_EventScript_Bloomed)
+    applymovement(LOCALID_GARDEN_OPPONENT, BattleGarden_Movement_OpponentOut)
+    waitmovement(0)
+    removeobject(LOCALID_GARDEN_OPPONENT)
+    setobjectxyperm(LOCALID_GARDEN_OPPONENT, 12, 8)
+    special(HealPlayerParty)
+    callnative(OrchidGarden_GetBattleInSet)
+    if (var(VAR_RESULT) >= 6) {
+        msgbox(format("Six wins! The last battle of the set is waiting in the glasshouse."))
+        closemessage
+        releaseall
+        end
+    }
+    goto(BattleGarden_EventScript_NextBattle)
+}
+
+script BattleGarden_EventScript_Bloomed {
+    if (var(VAR_0x8005) == TRUE) {
+        playfanfare(MUS_LEVEL_UP)
+        msgbox(format("{STR_VAR_3}"))
+        waitfanfare
+    }
+    return
+}
+
+// ---- The glasshouse: battle 7, Linden's at sets 3 and 7 ----
+
+script BattleGarden_EventScript_GlasshouseOnTransition {
+    setflag(FLAG_TEMP_HIDE_FOLLOWER)
+    callnative(OrchidGarden_PrepareBattle) // the opponent's sprite
+}
+
+script BattleGarden_EventScript_Glasshouse {
+    lock
+    faceplayer
+    callnative(OrchidGarden_PrepareBattle)
+    if (var(VAR_RESULT) == TRUE) {
         msgbox(format("Linden: Wild-caught and still standing? I've led Rangers in two regions, and that's rare.\pLet's see how they do against partners I've raised myself!"))
     } else {
+        msgbox(format("Set {STR_VAR_2}, battle 7 of 7!"))
         tower_getopponentintro(0)
         msgbox(gStringVar4, MSGBOX_DEFAULT)
     }
+    msgbox(format("The glasshouse is in {STR_VAR_3}. In-season types hit harder, and the seasons turn every two turns!"))
     closemessage
     dofacilitytrainerbattle(FACILITY_BATTLE_TOWER)
     waitstate
@@ -141,15 +237,7 @@ script BattleGarden_EventScript_NextBattle {
     }
     callnative(OrchidGarden_WinBattle)
     copyvar(VAR_TEMP_2, VAR_RESULT)
-    if (var(VAR_0x8005) == TRUE) {
-        playfanfare(MUS_LEVEL_UP)
-        msgbox(format("{STR_VAR_3}"))
-        waitfanfare
-    }
-    applymovement(LOCALID_GARDEN_OPPONENT, BattleGarden_Movement_OpponentOut)
-    waitmovement(0)
-    removeobject(LOCALID_GARDEN_OPPONENT)
-    setobjectxyperm(LOCALID_GARDEN_OPPONENT, 5, 1)
+    call(BattleGarden_EventScript_Bloomed)
     special(HealPlayerParty)
     if (var(VAR_TEMP_2) == 2) { // ORCHID_GARDEN_GIVE_SYMBOL
         callnative(OrchidFacility_BufferStamp)
@@ -158,12 +246,8 @@ script BattleGarden_EventScript_NextBattle {
         message(format("{PLAYER}'s Pokétopia Pass got the {STR_VAR_1}!"))
         waitmessage
         waitfanfare
-        goto(BattleGarden_EventScript_SetOver)
     }
-    if (var(VAR_TEMP_2) == 1) { // ORCHID_GARDEN_SET_OVER
-        goto(BattleGarden_EventScript_SetOver)
-    }
-    goto(BattleGarden_EventScript_NextBattle)
+    goto(BattleGarden_EventScript_SetOver)
 }
 
 script BattleGarden_EventScript_SetOver {
@@ -173,7 +257,7 @@ script BattleGarden_EventScript_SetOver {
         callnative(OrchidGarden_StartCatchPhase)
         msgbox(format("Your team goes back to the wild. Here are 15 new Park Balls!"))
         closemessage
-        warp(MAP_BATTLE_GARDEN_FIELD, 14, 20)
+        warp(MAP_BATTLE_GARDEN_MEADOW, 12, 20)
         waitstate
         releaseall
         end
