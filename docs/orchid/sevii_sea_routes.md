@@ -214,7 +214,7 @@ The build happens only after the owner says yes.
 ## Working round other sessions
 
 - **Eight Island** goes east of Six Island. D keeps Six Island's join and its own east end exactly as they are, and Water Path isn't touched. A message has gone to the Eight Island session to agree this before anything is built.
-- **The Sevii coordinator** needs to know what changes: four maps and their floors grow, and three offsets move (Three Isle Port, Five Island and Whirl Sea). Its session id didn't resolve, so the note went through the session that started this one.
+- **The Sevii coordinator** needs to know what changes: four maps and their floors grow, and three offsets move (Three Isle Port, Five Island and Whirl Sea). The session that started this one passed the changes on to it (`local_457d1501-5ba5-499c-878d-49972aaff2ea`).
 - **The owner's sheets:** the Eight Island session has the same sheets. The sea around Six Island (D's east end) uses none of the pieces, so the two maps can't clash there.
 
 ## The owner's questions
