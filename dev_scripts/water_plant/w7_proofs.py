@@ -474,7 +474,21 @@ def tower():
     print("The tower: every door, sign and person in reach (%s); nobody reaches Matt without passing the first mate" % ", ".join(out))
 
 
-PROOFS = {"unit2": unit2, "unit4": unit4, "unit3": unit3, "unit1": unit1, "hold": hold, "pump": pump, "engine": engine, "tower": tower}
+def deck():
+    """the deck: the two cranes (w7_deck.py, on the squares the deck map has)"""
+    import w7_deck
+    assert w7_deck.proof()
+
+
+def anchorage():
+    """the anchorage off Route 312: only the channel along the ship's south face can be reached (w7_cove.py)"""
+    import w7_cove
+    s, ch = w7_cove.cove()
+    assert w7_cove.proof(s, ch)
+
+
+PROOFS = {"unit2": unit2, "unit4": unit4, "unit3": unit3, "unit1": unit1, "hold": hold, "pump": pump, "engine": engine, "tower": tower,
+          "deck": deck, "anchorage": anchorage}
 
 if __name__ == "__main__":
     for k in sys.argv[1:] or PROOFS:

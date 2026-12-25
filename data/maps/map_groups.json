@@ -836,7 +836,9 @@
     "MattShip_Passage",
     "MattShip_Cabins",
     "MattShip_Canteen",
-    "MattShip_Bridge"
+    "MattShip_Bridge",
+    "MattShip_Deck",
+    "Route312_Anchorage"
   ],
   "gMapGroup_BuraTVStudio": [
     "BuraCity_TVStudio_1F",

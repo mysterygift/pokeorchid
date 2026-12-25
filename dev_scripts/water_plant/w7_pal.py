@@ -8,6 +8,7 @@ fit(im, room_for=15, slots=7, black=True) -> (image with colours merged, {slot: 
 """
 import os
 import sys
+import random
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,23 +35,26 @@ def quarters(im):
     return out
 
 
-def first_fit(sets, room_for, slots, gen=()):
-    """Each quarter may use two palettes, one per layer (pack.py puts what one palette holds below and the rest on top).
+def first_fit(sets, room_for, slots, gen=(), alone=frozenset(), seed=(), rng=None):
+    """Each quarter may use two palettes, one per layer (pack.py puts what one palette holds below and the rest on top); the quarters
+    in `alone` only one (they have a layer to themselves: over moving water, or a crane over the deck).
     -> list of the secondary palettes (sets), or None, and the first set that didn't fit"""
     gen = list(gen)
-    pals = []
-    for s in sorted(sets, key=lambda s: -len(s)):
+    pals = [set(p) for p in seed]                                       # seed: palettes that start with colours already in them
+    jig = (lambda: rng.random() * 3) if rng else (lambda: 0)            # rng: another order to try, the big sets still roughly first
+    for s in sorted(sets, key=lambda s: (-len(s) + jig(), s not in alone)):
         every = gen + pals
-        if any(s <= p | q for i, p in enumerate(every) for q in every[i:]):
+        one = s in alone
+        if any(s <= p for p in every) if one else any(s <= p | q for i, p in enumerate(every) for q in every[i:]):
             continue
         best = None
         for i, p in enumerate(pals):
-            for q in every + [frozenset()]:
+            for q in [frozenset()] if one else every + [frozenset()]:
                 add = s - q - p
                 if len(p) + len(add) <= room_for[i] and (best is None or len(add) < best[0]):
                     best = len(add), i, add
         if len(pals) < slots:
-            for q in every + [frozenset()]:
+            for q in [frozenset()] if one else every + [frozenset()]:
                 add = s - q
                 if len(add) <= room_for[len(pals)] and (best is None or len(add) < best[0] - 2):
                     best = len(add), len(pals), add
@@ -64,21 +68,35 @@ def first_fit(sets, room_for, slots, gen=()):
     return pals, None
 
 
-def fit(im, room_for=15, slots=7, black=True, protect=()):
-    """protect: colours (8-bit) never merged away, e.g. a sign's"""
+def fit(im, room_for=15, slots=7, black=True, protect=(), alone_from=None, fixed=None, tries=1):
+    """protect: colours (8-bit) never merged away, e.g. a sign's. alone_from: the picture's rows from there on are quarters that
+    must each fit one palette (see first_fit). fixed: {slot: {index: colour}}, colours a town next door's blocks use, kept at their
+    own index in their own slot (a crossing reloads palettes without redrawing): those slots start with them, and the rest of each is
+    fitted as usual"""
     im = im.copy()
+    fixed = fixed or {}
+    order = sorted(fixed) + [i for i in range(6, 13) if i not in fixed]
+    free = order[:slots]
     room = [room_for - (1 if black and i == slots - 1 else 0) for i in range(slots)]
     gen = general()
+    seed = [frozenset(c5(c) for k, c in fixed[i].items() if k) for i in sorted(fixed)]
     prot = {c5(c) for c in protect}
     to = {}
     px = im.load()
     count = Counter(c5(px[x, y]) for y in range(im.height) for x in range(im.width) if px[x, y][3])
     qs = quarters(im)
+    aq = quarters(im.crop((0, alone_from, im.width, im.height))) if alone_from is not None else {}
     while True:
         m = lambda c: to.get(c, c)
         sets = {frozenset(m(c) for c in s) for s in qs}
+        alone = {frozenset(m(c) for c in s) for s in aq}
         need = [s for s in sets if not any(s <= g for g in gen)]
-        pals, bad = first_fit(need, room, slots, gen)
+        pals, bad = first_fit(need, room, slots, gen, alone, seed)
+        rng = random.Random(1)                                          # tries: other orders, the same every run, before merging
+        for _ in range(tries - 1):
+            if pals is not None:
+                break
+            pals, _bad = first_fit(need, room, slots, gen, alone, seed, rng)
         if pals is not None:
             break
         live = Counter()
@@ -108,12 +126,21 @@ def fit(im, room_for=15, slots=7, black=True, protect=()):
                     px[x, y] = up(to[c]) + (255,)
     out = {}
     for i, p in enumerate(pals):
+        if free[i] in fixed:                                            # the kept colours at their own index, the new ones in the gaps
+            f = fixed[free[i]]
+            have = {c5(c) for k, c in f.items() if k}
+            new = iter(up(c) for c in sorted(p - have))
+            row = [tuple(f[k]) if k in f else None for k in range(16)]
+            row = [tuple(f.get(0, (0, 0, 0)))] + [c if c is not None else next(new, (0, 0, 0)) for c in row[1:]]
+            assert p <= {c5(c) for c in row[1:]}, ("slot", free[i], "lost", sorted(p - {c5(c) for c in row[1:]}))
+            out[free[i]] = row
+            continue
         cs = [up(c) for c in sorted(p)]
         if black and i == slots - 1:
             cs.append((0, 0, 0))
-        out[6 + i] = [(0, 0, 0)] + cs + [(0, 0, 0)] * (15 - len(cs))
+        out[free[i]] = [(0, 0, 0)] + cs + [(0, 0, 0)] * (15 - len(cs))
     if black and len(pals) < slots:
-        out[6 + len(pals)] = [(0, 0, 0), (0, 0, 0)] + [(0, 0, 0)] * 14
+        out[free[len(pals)]] = [(0, 0, 0), (0, 0, 0)] + [(0, 0, 0)] * 14
     merged = sorted(((up(c), up(d), count[c]) for c, d in to.items()), key=lambda t: -t[2])
     return im, out, merged
 

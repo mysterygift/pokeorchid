@@ -779,3 +779,6 @@ const u16 gMetatileAttributes_BuraCity[] = INCBIN_U16("data/tilesets/secondary/b
 
 const u16 gMetatiles_TVStudio[] = INCBIN_U16("data/tilesets/secondary/tv_studio/metatiles.bin");
 const u16 gMetatileAttributes_TVStudio[] = INCBIN_U16("data/tilesets/secondary/tv_studio/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipDeck[] = INCBIN_U16("data/tilesets/secondary/matt_ship_deck/metatiles.bin");
+const u16 gMetatileAttributes_MattShipDeck[] = INCBIN_U16("data/tilesets/secondary/matt_ship_deck/metatile_attributes.bin");
