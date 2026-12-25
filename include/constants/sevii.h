@@ -139,6 +139,18 @@
 #define FLAG_SEVII_DAILY_CRAG       (SEVII_FLAGS_DAILY + 0x06) // beaten Crag again today
 #define FLAG_SEVII_DAILY_LANCE      (SEVII_FLAGS_DAILY + 0x07) // beaten Lance again today
 #define FLAG_SEVII_DAILY_CUP        (SEVII_FLAGS_DAILY + 0x08) // won the Navel Cup today
+#define FLAG_SEVII_DAILY_RUINS_1     (SEVII_FLAGS_DAILY + 0x09) // the Abyssal Ruins: the day's find 1 picked up
+#define FLAG_SEVII_DAILY_RUINS_2     (SEVII_FLAGS_DAILY + 0x0A) // the Abyssal Ruins: the day's find 2 picked up
+#define FLAG_SEVII_DAILY_RUINS_3     (SEVII_FLAGS_DAILY + 0x0B) // the Abyssal Ruins: the day's find 3 picked up
+#define FLAG_SEVII_DAILY_RUINS_4     (SEVII_FLAGS_DAILY + 0x0C) // the Abyssal Ruins: the day's find 4 picked up
+#define FLAG_SEVII_DAILY_RUINS_5     (SEVII_FLAGS_DAILY + 0x0D) // the Abyssal Ruins: the day's find 5 picked up
+#define FLAG_SEVII_DAILY_RUINS_6     (SEVII_FLAGS_DAILY + 0x0E) // the Abyssal Ruins: the day's find 6 picked up
+#define FLAG_SEVII_DAILY_RUINS_7     (SEVII_FLAGS_DAILY + 0x0F) // the Abyssal Ruins: the day's find 7 picked up
+#define FLAG_SEVII_DAILY_RUINS_8     (SEVII_FLAGS_DAILY + 0x10) // the Abyssal Ruins: the day's find 8 picked up
+#define FLAG_SEVII_DAILY_RUINS_9     (SEVII_FLAGS_DAILY + 0x11) // the Abyssal Ruins: the day's find 9 picked up
+#define FLAG_SEVII_DAILY_RUINS_10    (SEVII_FLAGS_DAILY + 0x12) // the Abyssal Ruins: the day's find 10 picked up
+#define FLAG_SEVII_DAILY_RUINS_11    (SEVII_FLAGS_DAILY + 0x13) // the Abyssal Ruins: the day's find 11 picked up
+#define FLAG_SEVII_DAILY_RUINS_12    (SEVII_FLAGS_DAILY + 0x14) // the Abyssal Ruins: the day's find 12 picked up
 
 // The chapters of the story, and each island's quest. An island's quest counts up from 0, and its values are named beside its flags
 #define VAR_SEVII_STORY             (SEVII_VARS_START + 0x00) // SEVII_STORY_*
@@ -154,6 +166,17 @@
 #define VAR_SEVII_LAB               (SEVII_VARS_START + 0x0A)
 #define VAR_SEVII_BIRDS             (SEVII_VARS_START + 0x0B)
 #define VAR_SEVII_CUP               (SEVII_VARS_START + 0x0C)
+#define VAR_SEVII_AIR               (SEVII_VARS_START + 0x0D) // Eight Island: steps of air left in the Abyssal Ruins (0-300)
+#define VAR_SEVII_ECHO              (SEVII_VARS_START + 0x0E) // the Echo Halls: right turns taken (0-4)
+#define VAR_SEVII_BILLY             (SEVII_VARS_START + 0x0F) // Billy Billions: bits 0-6, the relics sold since his last whole set
+#define VAR_SEVII_RUINS_SEED        (SEVII_VARS_START + 0x18) // the day's scatter in the ruins, rolled when the day changes
+
+// Eight Island: lists for EightIsland_PushHeld (src/eight_island.c)
+#define EIGHT_LIST_RELICS           0
+#define EIGHT_LIST_FOSSILS          1
+#define EIGHT_LIST_TOPS             2
+#define EIGHT_LIST_BOTTOMS          3
+#define RUINS_AIR                   300 // steps of air on each dive
 
 #define SEVII_ONE_GYM_OPEN          1 // the book's signed, and Celio has gone to his Gym
 #define SEVII_ONE_SPA_ASKED         2 // Ember Spa is too hot: ask Celio for a relay

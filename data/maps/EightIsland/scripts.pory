@@ -1,0 +1,87 @@
+mapscripts EightIsland_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_EIGHT_ISLAND)
+    }
+}
+
+// The old sailor's Eight Island lines, the first time he's asked after the Navel Cup (SeviiFerry_EventScript_CheckEight)
+text SeviiFerry_Text_EightOffer {
+    format("Well, look at you! The Navel Cup, no less. They'll be talking about that on every pier from here to One Island.\pListen, I owe you an apology. Remember when I told you there's no Eight? Turns out I was wrong.\pA fisherman on Seven Island showed me an old chart. There's an island out past the others so small that the printers put the big “8” right on top of it.\pI've been sailing past it for years and never once looked under the number! Ha!\pIt's on my list now. Eight Island, whenever you're ready.")
+}
+
+script EightIsland_EventScript_IslandSign {
+    msgbox(format("EIGHT ISLAND\nThe island under the number."), MSGBOX_SIGN)
+}
+
+script EightIsland_EventScript_Woman {
+    msgbox(format("Welcome to Eight Island! We're small, but we're friendly. Are you here for the ruins or the Lab?"), MSGBOX_NPC)
+}
+
+script EightIsland_EventScript_Girl {
+    msgbox(format("My big brother dives off Billy's beach every day. He says the ruins are spooky, but he goes anyway."), MSGBOX_NPC)
+}
+
+script EightIsland_EventScript_Scientist {
+    msgbox(format("Some days the sea washes fossils up on the beach. Most days it's just seaweed."), MSGBOX_NPC)
+}
+
+// the only nudge about the ruins
+script EightIsland_EventScript_Diver {
+    if (flag(FLAG_RUINS_ALTAR)) {
+        msgbox(format("You found the bottom? Wow. I've only ever seen the Gate Hall."), MSGBOX_NPC)
+        end
+    }
+    msgbox(format("Down there, read the walls before you swim on."), MSGBOX_NPC)
+}
+
+script EightIsland_EventScript_Duncan {
+    trainerbattle_single(TRAINER_EIGHT_SWIMMER_M, EightIsland_Text_DuncanIntro, EightIsland_Text_DuncanDefeat)
+    msgbox(format("I swim out to the dark water and back every morning. I never go down, though."), MSGBOX_AUTOCLOSE)
+}
+
+text EightIsland_Text_DuncanIntro {
+    format("The water's lovely! Fancy a battle while we're both wet?")
+}
+
+text EightIsland_Text_DuncanDefeat {
+    format("Glub!")
+}
+
+script EightIsland_EventScript_Coral {
+    trainerbattle_single(TRAINER_EIGHT_SWIMMER_F, EightIsland_Text_CoralIntro, EightIsland_Text_CoralDefeat)
+    msgbox(format("The ferry man says I'm mad. He's probably right."), MSGBOX_AUTOCLOSE)
+}
+
+text EightIsland_Text_CoralIntro {
+    format("I'm training for a race to Seven Island! You can be my warm-up.")
+}
+
+text EightIsland_Text_CoralDefeat {
+    format("I'll never make it at this rate!")
+}
+
+script EightIsland_EventScript_Hollis {
+    trainerbattle_single(TRAINER_EIGHT_RUIN_MANIAC, EightIsland_Text_HollisIntro, EightIsland_Text_HollisDefeat)
+    msgbox(format("If you find anything down there, show Billy. Then tell me all about it."), MSGBOX_AUTOCLOSE)
+}
+
+text EightIsland_Text_HollisIntro {
+    format("Ruins! Under the sea! And I can't swim! Battle me so I feel better!")
+}
+
+text EightIsland_Text_HollisDefeat {
+    format("I don't feel better!")
+}
+
+script EightIsland_EventScript_Ned {
+    trainerbattle_single(TRAINER_EIGHT_FISHERMAN, EightIsland_Text_NedIntro, EightIsland_Text_NedDefeat)
+    msgbox(format("Billy says there's a king's crown down there. I'd settle for a decent fish."), MSGBOX_AUTOCLOSE)
+}
+
+text EightIsland_Text_NedIntro {
+    format("Something big's been nibbling my line all morning. Was it you?")
+}
+
+text EightIsland_Text_NedDefeat {
+    format("Not you, then.")
+}

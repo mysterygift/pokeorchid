@@ -39,7 +39,7 @@ script TanobyDelta_EventScript_Oriel {
     }
     if (var(VAR_TEMP_1) >= 20 && !flag(FLAG_UNOWN_REPORT_20)) {
         msgbox(format("Oriel: Twenty. One more and you've caught up with my mother. She left this for whoever did."))
-        giveitem(ITEM_GOLD_BOTTLE_CAP)
+        giveitem(ITEM_BOTTLE_CAP, 3)
         if (var(VAR_RESULT) == FALSE) {
             goto(TanobyDelta_EventScript_OrielNoRoom)
         }

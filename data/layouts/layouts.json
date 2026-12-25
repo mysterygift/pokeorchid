@@ -9396,6 +9396,39 @@
       "border_filepath": "data/layouts/KantuFalls_VisitorCentre/border.bin",
       "blockdata_filepath": "data/layouts/KantuFalls_VisitorCentre/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EIGHT_ISLAND",
+      "name": "EightIsland_Layout",
+      "width": 84,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_EightIsland",
+      "border_filepath": "data/layouts/EightIsland/border.bin",
+      "blockdata_filepath": "data/layouts/EightIsland/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EIGHT_ISLAND_BILLYS_HOUSE",
+      "name": "EightIsland_BillysHouse_Layout",
+      "width": 20,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_OceanicMuseum",
+      "border_filepath": "data/layouts/EightIsland_BillysHouse/border.bin",
+      "blockdata_filepath": "data/layouts/EightIsland_BillysHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EIGHT_ISLAND_FOSSIL_LAB",
+      "name": "EightIsland_FossilLab_Layout",
+      "width": 20,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Lab",
+      "border_filepath": "data/layouts/EightIsland_FossilLab/border.bin",
+      "blockdata_filepath": "data/layouts/EightIsland_FossilLab/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

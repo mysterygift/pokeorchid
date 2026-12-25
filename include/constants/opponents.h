@@ -402,10 +402,10 @@
 #define TRAINER_ISAIAH_1                    376
 #define TRAINER_PABLO_1                     377
 #define TRAINER_RUKMINI                     378  // Battle Resort café (was TRAINER_CHASE)
-#define TRAINER_ISAIAH_2                    379 // FREE
-#define TRAINER_ISAIAH_3                    380 // FREE
-#define TRAINER_ISAIAH_4                    381 // FREE
-#define TRAINER_ISAIAH_5                    382 // FREE
+#define TRAINER_EIGHT_SWIMMER_M             379 // Eight Island (was TRAINER_ISAIAH_2)
+#define TRAINER_EIGHT_SWIMMER_F             380 // Eight Island (was TRAINER_ISAIAH_3)
+#define TRAINER_EIGHT_RUIN_MANIAC           381 // Eight Island (was TRAINER_ISAIAH_4)
+#define TRAINER_EIGHT_FISHERMAN             382 // Eight Island (was TRAINER_ISAIAH_5)
 #define TRAINER_AMIR                        383  // Battle Resort café (was TRAINER_ISOBEL)
 #define TRAINER_HALIM                       384  // Resort boardwalk (was TRAINER_DONNY)
 #define TRAINER_XIU_WEN                     385  // Resort boardwalk (was TRAINER_TALIA)

@@ -796,6 +796,12 @@
     "MtEmber_MagmaPassDepths",
     "Underwater_SovalTrench",
     "SovalTrench_Entrance",
-    "SovalTrench_End"
+    "SovalTrench_End",
+    "EightIsland_BillysHouse",
+    "EightIsland_FossilLab",
+    "EightIsland_Harbor",
+    "EightIsland_PokemonCenter_1F",
+    "EightIsland_House1",
+    "EightIsland"
   ]
 }

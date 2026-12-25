@@ -91,7 +91,7 @@ TanobyDelta_EventScript_Oriel_16:
 # 41 "data/maps/TanobyDelta/scripts.pory"
 	msgbox TanobyDelta_EventScript_Oriel_Text_4
 # 42 "data/maps/TanobyDelta/scripts.pory"
-	giveitem ITEM_GOLD_BOTTLE_CAP
+	giveitem ITEM_BOTTLE_CAP, 3
 # 43 "data/maps/TanobyDelta/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq TanobyDelta_EventScript_Oriel_27

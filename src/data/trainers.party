@@ -8599,57 +8599,131 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Drain
 - Quiver Dance
 
-=== TRAINER_ISAIAH_2 ===
-Name: Isaiah
-Class: Triathlete
-Pic: Swimming Triathlete M
+=== TRAINER_EIGHT_SWIMMER_M ===
+Name: Duncan
+Class: Swimmer M
+Pic: Swimmer M
 Gender: Male
 Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Staryu
-Level: 39
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Lapras @ Leftovers
+Level: 70
+Ability: Water Absorb
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Freeze-Dry
+- Hydro Pump
+- Thunderbolt
+- Ice Shard
 
-=== TRAINER_ISAIAH_3 ===
-Name: Isaiah
-Class: Triathlete
-Pic: Swimming Triathlete M
-Gender: Male
+Lanturn
+Level: 71
+Ability: Volt Absorb
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Scald
+- Thunderbolt
+- Ice Beam
+- Volt Switch
+
+=== TRAINER_EIGHT_SWIMMER_F ===
+Name: Coral
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
 Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
-
-Staryu
-Level: 42
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-=== TRAINER_ISAIAH_4 ===
-Name: Isaiah
-Class: Triathlete
-Pic: Swimming Triathlete M
-Gender: Male
-Music: Swimmer
-Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
 Starmie
-Level: 45
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Level: 70
+Ability: Natural Cure
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Hydro Pump
+- Psychic
+- Ice Beam
+- Thunderbolt
 
-=== TRAINER_ISAIAH_5 ===
-Name: Isaiah
-Class: Triathlete
-Pic: Swimming Triathlete M
+Mantine @ Leftovers
+Level: 71
+Ability: Water Absorb
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Scald
+- Air Slash
+- Ice Beam
+- Roost
+
+=== TRAINER_EIGHT_RUIN_MANIAC ===
+Name: Hollis
+Class: Ruin Maniac
+Pic: Ruin Maniac
 Gender: Male
-Music: Swimmer
+Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Starmie
-Level: 48
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Omastar @ White Herb
+Level: 71
+Ability: Swift Swim
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Shell Smash
+- Hydro Pump
+- Power Gem
+- Ice Beam
+
+Kabutops
+Level: 71
+Ability: Swift Swim
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Stone Edge
+- Waterfall
+- Swords Dance
+- Aqua Jet
+
+Aerodactyl @ Sitrus Berry
+Level: 72
+Ability: Rock Head
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Head Smash
+- Earthquake
+- Dual Wingbeat
+- Crunch
+
+=== TRAINER_EIGHT_FISHERMAN ===
+Name: Ned
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+Gyarados
+Level: 70
+Ability: Intimidate
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Waterfall
+- Ice Fang
+- Earthquake
+- Dragon Dance
+
+Kingdra @ Mystic Water
+Level: 70
+Ability: Swift Swim
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Flip Turn
+
+Octillery @ Scope Lens
+Level: 71
+Ability: Sniper
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Hydro Pump
+- Ice Beam
+- Fire Blast
+- Gunk Shot
 
 === TRAINER_AMIR ===
 Name: Amir

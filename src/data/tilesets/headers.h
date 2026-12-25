@@ -2886,3 +2886,15 @@ const struct Tileset gTileset_KantuFallsVisitorCentre =
     .metatileAttributes = gMetatileAttributes_KantuFallsVisitorCentre,
     .callback = NULL,
 };
+
+// Sevii: Eight Island: a copy of gTileset_SeviiIslands with the owner's palms and the Fossil Lab (dev_scripts/eight_island/install_e1.py)
+const struct Tileset gTileset_EightIsland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EightIsland,
+    .palettes = gTilesetPalettes_EightIsland,
+    .metatiles = gMetatiles_EightIsland,
+    .metatileAttributes = gMetatileAttributes_EightIsland,
+    .callback = InitTilesetAnim_Rustboro,
+};

@@ -3083,7 +3083,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_RELIC_GOLD] =
     {
         .name = ITEM_NAME("Relic Gold"),
-        .price = (I_PRICE >= GEN_6) ? 60000 : 0,
+        .price = 0, // Eight Island: only Billy Billions and the Orchard Avenue antiques dealer buy relics
         .description = COMPOUND_STRING(
             "A gold coin used\n"
             "by a civilization\n"

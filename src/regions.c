@@ -45,6 +45,8 @@ static const u16 sKantoSubregionMapsecs[KANTO_SUBREGION_COUNT][40] = {
         MAPSEC_SIX_ISLAND,
         MAPSEC_NINE_ISLAND,
         MAPSEC_NAVEL_ROCK,
+        MAPSEC_EIGHT_ISLAND,
+        MAPSEC_ABYSSAL_RUINS,
         MAPSEC_BRONZE_SHRINE,
         MAPSEC_TIN_SHRINE,
         MAPSEC_MAGMA_PASS,

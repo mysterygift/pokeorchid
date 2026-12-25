@@ -1,0 +1,145 @@
+mapscripts EightIsland_FossilLab_MapScripts {}
+
+// The only place that wakes fossils (it was Ube City's Silph Co. before): all eleven, Lv 60, and the one you pick
+script EightIsland_FossilLab_EventScript_Director {
+    lock
+    faceplayer
+    if (!flag(FLAG_EIGHT_LAB_GIFT)) {
+        msgbox(format("Welcome to the Pokémon Fossil Lab! We wake up Pokémon that have been asleep in stone for a very, very long time.\pSilph Co. in Ube City sent us their machine. It works better by the sea. Bring me any fossil and I'll do the rest.\pAnd since you came all this way, take this. It washed up on the beach."))
+        giveitem(ITEM_FOSSILIZED_BIRD)
+        msgbox(format("It's only the top half of something. We can't wake half a Pokémon, but maybe you'll find the rest."))
+        setflag(FLAG_EIGHT_LAB_GIFT)
+        release
+        end
+    }
+    goto(EightIsland_FossilLab_EventScript_Revive)
+}
+
+script EightIsland_FossilLab_EventScript_Revive {
+    setvar(VAR_0x8004, EIGHT_LIST_FOSSILS)
+    callnative(EightIsland_PushHeld)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("No fossils today? I hear the ruins under the sea are full of old things."))
+        release
+        end
+    }
+    message(format("Have you brought a fossil?"))
+    waitmessage
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        msgbox(format("Another time, then. They've waited this long."))
+        release
+        end
+    }
+    copyvar(VAR_0x8008, VAR_RESULT)
+    callnative(EightIsland_FossilSpecies)
+    bufferitemname(STR_VAR_1, VAR_0x8008)
+    bufferspeciesname(STR_VAR_2, VAR_0x8009)
+    msgbox(format("Oh, the {STR_VAR_1}! Leave it with me."))
+    closemessage
+    playse(SE_M_CHARGE)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    waitse
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    givemon(VAR_0x8009, 60)
+    copyvar(VAR_0x8005, VAR_RESULT)
+    if (var(VAR_0x8005) == MON_CANT_GIVE) {
+        msgbox(format("It's awake, but you've nowhere to put it. Make some room, and I'll keep it warm for you."))
+        release
+        end
+    }
+    removeitem(VAR_0x8008)
+    msgbox(format("…There! Take good care of it. It hasn't seen the sun in a long time."))
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received {STR_VAR_2}!"))
+    waitmessage
+    waitfanfare
+    if (var(VAR_0x8005) == MON_GIVEN_TO_PC) {
+        msgbox(format("Your party's full, so it's gone to your PC."))
+    }
+    release
+}
+
+// joins a top half and a bottom half (the Galar fossils), both used up, Lv 60
+script EightIsland_FossilLab_EventScript_Restorer {
+    lock
+    faceplayer
+    if (!flag(FLAG_EIGHT_RESTORER_MET)) {
+        msgbox(format("I put fossils back together. Some come in halves, a top and a bottom, and they don't always match.\pBring me a top and a bottom and I'll join them. What comes out is a surprise every time."))
+        setflag(FLAG_EIGHT_RESTORER_MET)
+    }
+    callnative(EightIsland_HalvesHeld)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("No halves today? The sea floor here is full of them, if you dig."))
+        release
+        end
+    }
+    if (var(VAR_RESULT) == 1) {
+        msgbox(format("I need a top half and a bottom half. You've only got one kind."))
+        release
+        end
+    }
+    message(format("Which top half?"))
+    waitmessage
+    setvar(VAR_0x8004, EIGHT_LIST_TOPS)
+    callnative(EightIsland_PushHeld)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        release
+        end
+    }
+    copyvar(VAR_0x8006, VAR_RESULT)
+    message(format("And which bottom half?"))
+    waitmessage
+    setvar(VAR_0x8004, EIGHT_LIST_BOTTOMS)
+    callnative(EightIsland_PushHeld)
+    dynmultistack(0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) == MULTI_B_PRESSED) {
+        release
+        end
+    }
+    copyvar(VAR_0x8009, VAR_RESULT)
+    copyvar(VAR_0x8008, VAR_0x8006)
+    callnative(EightIsland_JoinHalves)
+    bufferspeciesname(STR_VAR_2, VAR_0x800A)
+    msgbox(format("{STR_VAR_1} on top, {STR_VAR_3} on the bottom. Here goes!"))
+    closemessage
+    playse(SE_M_CHARGE)
+    fadescreenswapbuffers(FADE_TO_WHITE)
+    waitse
+    fadescreenswapbuffers(FADE_FROM_WHITE)
+    givemon(VAR_0x800A, 60)
+    copyvar(VAR_0x8005, VAR_RESULT)
+    if (var(VAR_0x8005) == MON_CANT_GIVE) {
+        msgbox(format("It's together, but you've nowhere to put it. Make some room and come back."))
+        release
+        end
+    }
+    removeitem(VAR_0x8008)
+    removeitem(VAR_0x8009)
+    msgbox(format("…It's alive! It's a bit odd, but it's alive!"))
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("{PLAYER} received {STR_VAR_2}!"))
+    waitmessage
+    waitfanfare
+    if (var(VAR_0x8005) == MON_GIVEN_TO_PC) {
+        msgbox(format("Your party's full, so it's gone to your PC."))
+    }
+    release
+}
+
+script EightIsland_FossilLab_EventScript_Aide {
+    if (flag(FLAG_RUINS_ENTERED)) {
+        msgbox(format("You've been down to the ruins? The Director says the people there kept Pokémon we only know from fossils."), MSGBOX_NPC)
+        end
+    }
+    msgbox(format("Welcome! The Lab's open to everyone. The Director's in the back."), MSGBOX_NPC)
+}
+
+script EightIsland_FossilLab_EventScript_Visitor {
+    msgbox(format("I came all the way from Four Island to see a Kabutops in person. It looked at me! I think it liked me."), MSGBOX_NPC)
+}
+
+script EightIsland_FossilLab_EventScript_Machine {
+    msgbox(format("A big machine. A fossil turns slowly on its screen."), MSGBOX_SIGN)
+}

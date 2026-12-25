@@ -1499,12 +1499,12 @@ ChanguAirport_OrchardAvenue_EventScript_Owner::
 	case ORCHARD_SHOP_FLORIST, ChanguAirport_OrchardAvenue_EventScript_Owner_7
 # 737 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case ORCHARD_SHOP_ANTIQUES, ChanguAirport_OrchardAvenue_EventScript_Owner_8
-# 740 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 748 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case ORCHARD_SHOP_CAFE, ChanguAirport_OrchardAvenue_EventScript_Owner_9
-# 751 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 759 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case ORCHARD_SHOP_NURSERY, ChanguAirport_OrchardAvenue_EventScript_Owner_10
 ChanguAirport_OrchardAvenue_EventScript_Owner_1:
-# 756 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 764 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	release
 	end
 
@@ -1562,36 +1562,44 @@ ChanguAirport_OrchardAvenue_EventScript_Owner_7:
 
 ChanguAirport_OrchardAvenue_EventScript_Owner_8:
 # 738 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	msgbox ChanguAirport_OrchardAvenue_EventScript_Owner_Text_12
+	message ChanguAirport_OrchardAvenue_EventScript_Owner_Text_12
 # 739 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	call ChanguAirport_OrchardAvenue_EventScript_Boxes
+	waitmessage
+# 740 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, ChanguAirport_OrchardAvenue_EventScript_Owner_Text_13, ChanguAirport_OrchardAvenue_EventScript_Owner_Text_14, ChanguAirport_OrchardAvenue_EventScript_Owner_Text_6
+# 741 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	switch VAR_RESULT
+# 742 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	case 0, ChanguAirport_OrchardAvenue_EventScript_Owner_16
+# 745 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	case 1, ChanguAirport_OrchardAvenue_EventScript_Owner_17
 	goto ChanguAirport_OrchardAvenue_EventScript_Owner_1
 
 ChanguAirport_OrchardAvenue_EventScript_Owner_9:
-# 741 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	message ChanguAirport_OrchardAvenue_EventScript_Owner_Text_13
-# 742 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	waitmessage
-# 743 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, ChanguAirport_OrchardAvenue_EventScript_Owner_Text_14, ChanguAirport_OrchardAvenue_EventScript_Owner_Text_15, ChanguAirport_OrchardAvenue_EventScript_Owner_Text_6
-# 744 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	switch VAR_RESULT
-# 745 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	case 0, ChanguAirport_OrchardAvenue_EventScript_Owner_17
-# 747 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	case 1, ChanguAirport_OrchardAvenue_EventScript_Owner_18
-ChanguAirport_OrchardAvenue_EventScript_Owner_15:
+# 749 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	message ChanguAirport_OrchardAvenue_EventScript_Owner_Text_16
 # 750 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	msgbox ChanguAirport_OrchardAvenue_EventScript_Owner_Text_16
+	waitmessage
+# 751 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, ChanguAirport_OrchardAvenue_EventScript_Owner_Text_17, ChanguAirport_OrchardAvenue_EventScript_Owner_Text_18, ChanguAirport_OrchardAvenue_EventScript_Owner_Text_6
+# 752 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	switch VAR_RESULT
+# 753 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	case 0, ChanguAirport_OrchardAvenue_EventScript_Owner_20
+# 755 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	case 1, ChanguAirport_OrchardAvenue_EventScript_Owner_21
+ChanguAirport_OrchardAvenue_EventScript_Owner_18:
+# 758 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	msgbox ChanguAirport_OrchardAvenue_EventScript_Owner_Text_19
 	goto ChanguAirport_OrchardAvenue_EventScript_Owner_1
 
 ChanguAirport_OrchardAvenue_EventScript_Owner_10:
-# 752 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	msgbox ChanguAirport_OrchardAvenue_EventScript_Owner_Text_17
-# 753 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 760 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	msgbox ChanguAirport_OrchardAvenue_EventScript_Owner_Text_20
+# 761 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	call ChanguAirport_OrchardAvenue_EventScript_Services
-# 754 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	msgbox ChanguAirport_OrchardAvenue_EventScript_Owner_Text_18
+# 762 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	msgbox ChanguAirport_OrchardAvenue_EventScript_Owner_Text_21
 	goto ChanguAirport_OrchardAvenue_EventScript_Owner_1
 
 ChanguAirport_OrchardAvenue_EventScript_Owner_13:
@@ -1604,103 +1612,115 @@ ChanguAirport_OrchardAvenue_EventScript_Owner_14:
 	call ChanguAirport_OrchardAvenue_EventScript_Stock
 	goto ChanguAirport_OrchardAvenue_EventScript_Owner_11
 
+ChanguAirport_OrchardAvenue_EventScript_Owner_16:
+# 743 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	msgbox ChanguAirport_OrchardAvenue_EventScript_Owner_Text_15
+# 744 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	call ChanguAirport_OrchardAvenue_EventScript_Boxes
+	goto ChanguAirport_OrchardAvenue_EventScript_Owner_1
+
 ChanguAirport_OrchardAvenue_EventScript_Owner_17:
 # 746 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	call ChanguAirport_OrchardAvenue_EventScript_Services
-	goto ChanguAirport_OrchardAvenue_EventScript_Owner_15
+	call ChanguAirport_OrchardAvenue_EventScript_SellRelics
+	goto ChanguAirport_OrchardAvenue_EventScript_Owner_1
 
-ChanguAirport_OrchardAvenue_EventScript_Owner_18:
-# 748 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+ChanguAirport_OrchardAvenue_EventScript_Owner_20:
+# 754 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	call ChanguAirport_OrchardAvenue_EventScript_Services
+	goto ChanguAirport_OrchardAvenue_EventScript_Owner_18
+
+ChanguAirport_OrchardAvenue_EventScript_Owner_21:
+# 756 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	call ChanguAirport_OrchardAvenue_EventScript_Stock
-	goto ChanguAirport_OrchardAvenue_EventScript_Owner_15
+	goto ChanguAirport_OrchardAvenue_EventScript_Owner_18
 
 
 ChanguAirport_OrchardAvenue_EventScript_Stock:
-# 762 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 770 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	waitmessage
-# 763 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 771 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_StartSelling
-# 764 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 772 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	waitstate
-# 765 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 773 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_StopSelling
 	return
 
 
 ChanguAirport_OrchardAvenue_EventScript_Services:
-# 771 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 779 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	setvar VAR_TEMP_3, 1
 ChanguAirport_OrchardAvenue_EventScript_Services_2:
-# 772 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 780 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_TEMP_3, 1
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_Services_3
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Services_3:
-# 773 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 781 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	call ChanguAirport_OrchardAvenue_EventScript_OneService
 	goto ChanguAirport_OrchardAvenue_EventScript_Services_2
 
 
 ChanguAirport_OrchardAvenue_EventScript_OneService:
-# 779 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 787 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	setvar VAR_TEMP_3, 0
-# 780 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 788 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_PushServices
-# 781 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 789 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_OneService_2
-# 785 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 793 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	message ChanguAirport_OrchardAvenue_EventScript_OneService_Text_1
-# 786 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 794 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	waitmessage
-# 787 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 795 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 788 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 796 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_OneService_5
-# 791 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 799 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	copyvar VAR_0x8006, VAR_RESULT
-# 792 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 800 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_PickService
-# 793 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 801 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_OneService_8
-# 797 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 805 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_3, MSGBOX_YESNO
-# 798 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 806 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	setvar VAR_TEMP_3, 1
-# 799 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 807 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_OneService_11
-# 802 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 810 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_4
-# 803 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 811 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	closemessage
-# 804 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 812 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	special ChoosePartyMon
-# 805 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 813 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	waitstate
-# 806 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 814 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_0x8004, PARTY_SIZE
 	goto_if_ge ChanguAirport_OrchardAvenue_EventScript_OneService_14
-# 809 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 817 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_UseService
-# 810 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 818 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	switch VAR_RESULT
-# 811 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 819 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case ORCHARD_SERVICE_DONE, ChanguAirport_OrchardAvenue_EventScript_OneService_18
-# 823 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 831 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case ORCHARD_SERVICE_NO_EFFECT, ChanguAirport_OrchardAvenue_EventScript_OneService_19
-# 825 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 833 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case ORCHARD_SERVICE_IS_EGG, ChanguAirport_OrchardAvenue_EventScript_OneService_20
-# 827 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 835 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case ORCHARD_SERVICE_NOT_EGG, ChanguAirport_OrchardAvenue_EventScript_OneService_21
 ChanguAirport_OrchardAvenue_EventScript_OneService_16:
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_2:
-# 782 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 790 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_0
 	return
 
@@ -1708,7 +1728,7 @@ ChanguAirport_OrchardAvenue_EventScript_OneService_5:
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_8:
-# 794 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 802 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_2
 	return
 
@@ -1719,206 +1739,262 @@ ChanguAirport_OrchardAvenue_EventScript_OneService_14:
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_18:
-# 812 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	playse SE_EXP_MAX
-# 813 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	switch VAR_TEMP_5
-# 814 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	case ORCHARD_SHOP_SALON, ChanguAirport_OrchardAvenue_EventScript_OneService_23
-# 816 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	case ORCHARD_SHOP_DOJO, ChanguAirport_OrchardAvenue_EventScript_OneService_24
-# 818 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	case ORCHARD_SHOP_CAFE, ChanguAirport_OrchardAvenue_EventScript_OneService_25
 # 820 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	playse SE_EXP_MAX
+# 821 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	switch VAR_TEMP_5
+# 822 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	case ORCHARD_SHOP_SALON, ChanguAirport_OrchardAvenue_EventScript_OneService_23
+# 824 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	case ORCHARD_SHOP_DOJO, ChanguAirport_OrchardAvenue_EventScript_OneService_24
+# 826 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	case ORCHARD_SHOP_CAFE, ChanguAirport_OrchardAvenue_EventScript_OneService_25
+# 828 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case ORCHARD_SHOP_NURSERY, ChanguAirport_OrchardAvenue_EventScript_OneService_26
 	goto ChanguAirport_OrchardAvenue_EventScript_OneService_16
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_19:
-# 824 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 832 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_9
 	goto ChanguAirport_OrchardAvenue_EventScript_OneService_16
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_20:
-# 826 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 834 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_10
 	goto ChanguAirport_OrchardAvenue_EventScript_OneService_16
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_21:
-# 828 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 836 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_11
 	goto ChanguAirport_OrchardAvenue_EventScript_OneService_16
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_23:
-# 815 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 823 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_5
 	goto ChanguAirport_OrchardAvenue_EventScript_OneService_16
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_24:
-# 817 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 825 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_6
 	goto ChanguAirport_OrchardAvenue_EventScript_OneService_16
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_25:
-# 819 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 827 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_7
 	goto ChanguAirport_OrchardAvenue_EventScript_OneService_16
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_26:
-# 821 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 829 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_8
 	goto ChanguAirport_OrchardAvenue_EventScript_OneService_16
 
 
+ChanguAirport_OrchardAvenue_EventScript_SellRelics:
+# 843 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	setvar VAR_0x8004, EIGHT_LIST_RELICS
+# 844 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	callnative EightIsland_PushHeld
+# 845 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	compare VAR_RESULT, 0
+	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_SellRelics_2
+# 849 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	message ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_1
+# 850 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	waitmessage
+# 851 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+# 852 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	compare VAR_RESULT, MULTI_B_PRESSED
+	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_SellRelics_5
+# 856 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	copyvar VAR_0x8008, VAR_RESULT
+# 857 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	setvar VAR_0x8004, TRUE
+# 858 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	callnative EightIsland_RelicPrice
+# 859 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	bufferitemname STR_VAR_1, VAR_0x8008
+# 860 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	msgbox ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_3, MSGBOX_YESNO
+# 861 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_SellRelics_8
+# 865 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	setvar VAR_0x8004, TRUE
+# 866 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	callnative EightIsland_SellRelic
+# 867 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	playse SE_SHOP
+# 868 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	msgbox ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_4
+	return
+
+ChanguAirport_OrchardAvenue_EventScript_SellRelics_2:
+# 846 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	msgbox ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_0
+	return
+
+ChanguAirport_OrchardAvenue_EventScript_SellRelics_5:
+# 853 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	msgbox ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_2
+	return
+
+ChanguAirport_OrchardAvenue_EventScript_SellRelics_8:
+# 862 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	msgbox ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_2
+	return
+
+
 ChanguAirport_OrchardAvenue_EventScript_Boxes:
-# 834 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 873 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_PushServices
-# 835 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 874 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_Boxes_2
-# 839 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 878 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	message ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_1
-# 840 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 879 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	waitmessage
-# 841 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 880 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-# 842 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 881 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_Boxes_5
-# 846 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 885 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	copyvar VAR_0x8006, VAR_RESULT
-# 847 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 886 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_PickService
-# 848 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 887 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_Boxes_8
-# 852 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 891 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_3, MSGBOX_YESNO
-# 853 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 892 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_Boxes_11
-# 857 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 896 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_OpenBox
-# 858 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 897 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	checkitemspace VAR_0x8004, VAR_0x8005
-# 859 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 898 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_Boxes_14
-# 863 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 902 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_PayForBox
-# 864 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 903 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	playse SE_SHOP
-# 865 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 904 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_4
-# 866 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 905 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	giveitem VAR_0x8004, VAR_0x8005
-# 867 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 906 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_5
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_2:
-# 836 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 875 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_0
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_5:
-# 843 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 882 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_2
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_8:
-# 849 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 888 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_OneService_Text_2
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_11:
-# 854 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 893 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_2
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_14:
-# 860 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 899 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_3
 	return
 
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle:
-# 872 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 911 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_DrawRaffle
-# 873 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 912 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_Raffle_2
-# 877 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 916 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	copyvar VAR_TEMP_4, VAR_RESULT
-# 878 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 917 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_1, MSGBOX_YESNO
-# 879 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 918 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_Raffle_5
-# 883 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 922 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	checkitemspace VAR_0x8004, VAR_0x8005
-# 884 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 923 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq ChanguAirport_OrchardAvenue_EventScript_Raffle_8
-# 888 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 927 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_4
-# 889 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 928 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	playse SE_PIN
-# 890 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 929 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	switch VAR_TEMP_4
-# 891 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 930 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case 1, ChanguAirport_OrchardAvenue_EventScript_Raffle_12
-# 893 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 932 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case 2, ChanguAirport_OrchardAvenue_EventScript_Raffle_13
-# 895 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 934 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case 3, ChanguAirport_OrchardAvenue_EventScript_Raffle_14
-# 897 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 936 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case 4, ChanguAirport_OrchardAvenue_EventScript_Raffle_15
-# 899 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 938 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	case 5, ChanguAirport_OrchardAvenue_EventScript_Raffle_16
 ChanguAirport_OrchardAvenue_EventScript_Raffle_10:
-# 902 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 941 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	callnative OrchardAvenue_FinishRaffle
-# 903 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 942 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	giveitem VAR_0x8004, VAR_0x8005
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_2:
-# 874 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 913 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_0
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_5:
-# 880 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 919 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_2
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_8:
-# 885 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 924 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_3
 	return
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_12:
-# 892 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 931 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_5
 	goto ChanguAirport_OrchardAvenue_EventScript_Raffle_10
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_13:
-# 894 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 933 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_6
 	goto ChanguAirport_OrchardAvenue_EventScript_Raffle_10
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_14:
-# 896 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 935 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_7
 	goto ChanguAirport_OrchardAvenue_EventScript_Raffle_10
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_15:
-# 898 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 937 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_8
 	goto ChanguAirport_OrchardAvenue_EventScript_Raffle_10
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_16:
-# 900 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 939 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	msgbox ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_9
 	goto ChanguAirport_OrchardAvenue_EventScript_Raffle_10
 
@@ -2821,161 +2897,196 @@ ChanguAirport_OrchardAvenue_EventScript_Owner_Text_11:
 ChanguAirport_OrchardAvenue_EventScript_Owner_Text_12:
 # 738 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "{STR_VAR_2}\p"
-	.string "Pay for the box, and whatever's inside\n"
-	.string "is yours. No peeking!$"
+	.string "Buying or selling?$"
 
 ChanguAirport_OrchardAvenue_EventScript_Owner_Text_13:
-# 741 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	.string "{STR_VAR_2}\p"
-	.string "Are you eating in?$"
+# 740 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "Buy a box$"
 
 ChanguAirport_OrchardAvenue_EventScript_Owner_Text_14:
-# 743 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	.string "Feed a Pokémon$"
+# 740 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "Sell relics$"
 
 ChanguAirport_OrchardAvenue_EventScript_Owner_Text_15:
 # 743 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	.string "Buy food to go$"
+	.string "Pay for the box, and whatever's inside\n"
+	.string "is yours. No peeking!$"
 
 ChanguAirport_OrchardAvenue_EventScript_Owner_Text_16:
-# 750 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
-	.string "See you at the next meal!$"
+# 749 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "{STR_VAR_2}\p"
+	.string "Are you eating in?$"
 
 ChanguAirport_OrchardAvenue_EventScript_Owner_Text_17:
-# 752 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 751 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "Feed a Pokémon$"
+
+ChanguAirport_OrchardAvenue_EventScript_Owner_Text_18:
+# 751 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "Buy food to go$"
+
+ChanguAirport_OrchardAvenue_EventScript_Owner_Text_19:
+# 758 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "See you at the next meal!$"
+
+ChanguAirport_OrchardAvenue_EventScript_Owner_Text_20:
+# 760 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "{STR_VAR_2}\p"
 	.string "Shh! Not so loud. Have you brought me an\n"
 	.string "Egg?$"
 
-ChanguAirport_OrchardAvenue_EventScript_Owner_Text_18:
-# 754 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+ChanguAirport_OrchardAvenue_EventScript_Owner_Text_21:
+# 762 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Keep it wrapped up, now.$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_0:
-# 782 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 790 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "That's everything I can do today. Come\n"
 	.string "and see me tomorrow!$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_1:
-# 785 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 793 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "What would you like?$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_2:
-# 794 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 802 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "That's ¥{STR_VAR_2}. I'm afraid you\n"
 	.string "haven't got enough.$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_3:
-# 797 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 805 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "{STR_VAR_1}?\n"
 	.string "That'll be ¥{STR_VAR_2}.$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_4:
-# 802 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 810 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "And who's it for?$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_5:
-# 815 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 823 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "{STR_VAR_3} feels like a new\n"
 	.string "Pokémon!$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_6:
-# 817 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 825 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "{STR_VAR_3} worked up quite a\n"
 	.string "sweat. Well done!$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_7:
-# 819 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 827 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "{STR_VAR_3} licked the plate clean!$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_8:
-# 821 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 829 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "The Egg's nice and warm now. I think\n"
 	.string "something moved in there!$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_9:
-# 824 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 832 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "That wouldn't do anything for\n"
 	.string "{STR_VAR_3}.\p"
 	.string "I can't take your money for nothing.$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_10:
-# 826 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 834 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "That's an Egg! Bring it back when it's\n"
 	.string "hatched.$"
 
 ChanguAirport_OrchardAvenue_EventScript_OneService_Text_11:
-# 828 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 836 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "{STR_VAR_3}'s a little old for this. I\n"
 	.string "only look after Eggs.$"
 
+ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_0:
+# 846 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "Relics? You haven't got any on you.\n"
+	.string "Come back when you do.$"
+
+ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_1:
+# 849 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "Ooh, something old! Which one?$"
+
+ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_2:
+# 853 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "Suit yourself. Old things keep.$"
+
+ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_3:
+# 860 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "{STR_VAR_1}?\n"
+	.string "I'll give you ¥{STR_VAR_2} for it.$"
+
+ChanguAirport_OrchardAvenue_EventScript_SellRelics_Text_4:
+# 868 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+	.string "Pleasure doing business! It'll look\n"
+	.string "lovely in the window.$"
+
 ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_0:
-# 836 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 875 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "You've had every box I've got! There'll\n"
 	.string "be more tomorrow.$"
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_1:
-# 839 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 878 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Which one's calling to you?$"
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_2:
-# 843 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 882 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "They've waited this long. They'll wait\n"
 	.string "for you.$"
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_3:
-# 860 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 899 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Your Bag's too full! Make some room\n"
 	.string "first, and I'll keep it here for you.$"
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_4:
-# 865 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 904 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Let's see what we've got...$"
 
 ChanguAirport_OrchardAvenue_EventScript_Boxes_Text_5:
-# 867 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 906 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Well, well! They don't make them like\n"
 	.string "that any more.$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_0:
-# 874 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 913 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "You've had today's draw! Try your luck\n"
 	.string "again tomorrow.$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_1:
-# 878 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 917 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Would you like to draw a ticket?$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_2:
-# 880 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 919 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "It'll still be free when you change your\n"
 	.string "mind!$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_3:
-# 885 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 924 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Hold on! Your Bag's full. Where would you\n"
 	.string "put your prize?$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_4:
-# 888 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 927 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Round and round it goes...$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_5:
-# 892 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 931 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "It's... FIRST PRIZE! I don't believe it!$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_6:
-# 894 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 933 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Second prize! Oh, well drawn!$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_7:
-# 896 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 935 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Third prize! That's a good one.$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_8:
-# 898 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 937 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Fourth prize! Not bad at all.$"
 
 ChanguAirport_OrchardAvenue_EventScript_Raffle_Text_9:
-# 900 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
+# 939 "data/maps/ChanguAirport_OrchardAvenue/scripts.pory"
 	.string "Fifth prize! Better luck tomorrow.$"

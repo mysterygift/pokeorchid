@@ -5452,3 +5452,26 @@ const u16 gTilesetPalettes_KantuFallsVisitorCentre[][16] =
     INCGFX_U16("data/tilesets/secondary/kantu_falls_visitor_centre/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/kantu_falls_visitor_centre/palettes/15.pal", ".gbapal"),
 };
+
+// Sevii: Eight Island: a copy of gTileset_SeviiIslands with the owner's palms and the Fossil Lab (dev_scripts/eight_island/install_e1.py)
+const u32 gTilesetTiles_EightIsland[] = INCGFX_U32("data/tilesets/secondary/eight_island/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_EightIsland[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/15.pal", ".gbapal"),
+};

@@ -423,7 +423,7 @@ static const bool8 sEasyHeirlooms[ALLOTMENT_CROP_COUNT] =
 };
 
 // Every STAMPS_PER_PRIZE stamps. After the last one the collector starts a new book
-static const u16 sStampPrizes[] = {ITEM_PP_UP, ITEM_ABILITY_CAPSULE, ITEM_GOLD_BOTTLE_CAP};
+static const u16 sStampPrizes[] = {ITEM_PP_UP, ITEM_ABILITY_CAPSULE, ITEM_BOTTLE_CAP}; // Gold Bottle Caps come only from Billy, on Eight Island
 
 enum { SWAP_GOODS, SWAP_SEEDS, SWAP_COMPOST };
 

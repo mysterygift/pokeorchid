@@ -272,9 +272,9 @@
 #define FLAG_RECEIVED_GOOD_ROD               0xE3 // FREE
 #define FLAG_REGI_DOORS_OPENED               0xE4 // FREE
 #define FLAG_RECEIVED_TM_RETURN              0xE5 // FREE
-#define FLAG_RECEIVED_TM_SLUDGE_BOMB         0xE6 // FREE
-#define FLAG_RECEIVED_TM_ROAR                0xE7 // FREE
-#define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8 // FREE
+#define FLAG_EIGHT_BILLY_PALMS                0xE6 // Eight Island: Billy has told you about his palms (was FLAG_RECEIVED_TM_SLUDGE_BOMB)
+#define FLAG_VISITED_EIGHT_ISLAND             0xE7 // Eight Island: been to the island: flying there (was FLAG_RECEIVED_TM_ROAR)
+#define FLAG_EIGHT_HARBOR_WELCOME             0xE8 // Eight Island: the sailor's line on landing (was FLAG_RECEIVED_TM_GIGA_DRAIN)
 
 #define FLAG_HIDE_FULLMOON_CRESSELIA 0xE9 // Orchid voyages: Cresselia gone until the next voyage
 
@@ -294,24 +294,24 @@
 #define FLAG_DEFEATED_SS_TIDAL_TRAINERS      0xF7 // FREE
 #define FLAG_RECEIVED_SPELON_BERRY           0xF8 // FREE
 #define FLAG_RECEIVED_PAMTRE_BERRY           0xF9 // FREE
-#define FLAG_RECEIVED_WATMEL_BERRY           0xFA // FREE
-#define FLAG_RECEIVED_DURIN_BERRY            0xFB // FREE
-#define FLAG_RECEIVED_BELUE_BERRY            0xFC // FREE
+#define FLAG_SEVII_EIGHT_FERRY                0xFA // Eight Island: the old sailor's said that he goes there (was FLAG_RECEIVED_WATMEL_BERRY)
+#define FLAG_EIGHT_BILLY_MET                  0xFB // Eight Island: Billy has met the player (was FLAG_RECEIVED_DURIN_BERRY)
+#define FLAG_EIGHT_BILLY_SET                  0xFC // Eight Island: Billy has had a whole set: three Gold Bottle Caps given, his cases full (was FLAG_RECEIVED_BELUE_BERRY)
 #define FLAG_ENABLE_RIVAL_MATCH_CALL         0xFD
-#define FLAG_RECEIVED_CHARCOAL               0xFE // FREE
+#define FLAG_RUINS_LAMP_RUBBLE                0xFE // Eight Island: the Rubble Hall lamp (was FLAG_RECEIVED_CHARCOAL)
 #define FLAG_LATIOS_OR_LATIAS_ROAMING        0xFF
-#define FLAG_RECEIVED_REPEAT_BALL            0x100 // FREE
-#define FLAG_RECEIVED_OLD_ROD                0x101 // FREE
+#define FLAG_RUINS_LAMP_STILL                 0x100 // Eight Island: the Still Room lamp (was FLAG_RECEIVED_REPEAT_BALL)
+#define FLAG_RUINS_LAMP_DARK                  0x101 // Eight Island: the Dark Gallery lamp (was FLAG_RECEIVED_OLD_ROD)
 #define FLAG_RECEIVED_COIN_CASE              0x102
-#define FLAG_RETURNED_RED_OR_BLUE_ORB        0x103 // FREE
-#define FLAG_RECEIVED_TM_SNATCH              0x104 // FREE
-#define FLAG_RECEIVED_TM_DIG                 0x105 // FREE
-#define FLAG_RECEIVED_TM_BULLET_SEED         0x106 // FREE
+#define FLAG_RUINS_GUARDIANS                  0x103 // Eight Island: the Guardians' Hall door (was FLAG_RETURNED_RED_OR_BLUE_ORB)
+#define FLAG_RUINS_ECHO                       0x104 // Eight Island: through the Echo Halls (was FLAG_RECEIVED_TM_SNATCH)
+#define FLAG_RUINS_OLDEST_DOOR                0x105 // Eight Island: the Oldest Door open (was FLAG_RECEIVED_TM_DIG)
+#define FLAG_RUINS_ALTAR                      0x106 // Eight Island: the Pearl given: the treasury is open (was FLAG_RECEIVED_TM_BULLET_SEED)
 #define FLAG_ENTERED_ELITE_FOUR              0x107
-#define FLAG_RECEIVED_TM_HIDDEN_POWER        0x108 // FREE
-#define FLAG_RECEIVED_TM_TORMENT             0x109 // FREE
-#define FLAG_RECEIVED_LAVARIDGE_EGG          0x10A // FREE
-#define FLAG_RECEIVED_REVIVED_FOSSIL_MON     0x10B // FREE
+#define FLAG_RUINS_OUT_OF_AIR_ONCE            0x108 // Eight Island: run out of air once: Billy's line on the beach (was FLAG_RECEIVED_TM_HIDDEN_POWER)
+#define FLAG_RUINS_ENTERED                    0x109 // Eight Island: been down to the ruins: the aide's second line (was FLAG_RECEIVED_TM_TORMENT)
+#define FLAG_EIGHT_RESTORER_MET               0x10A // Eight Island: the restorer's first words (was FLAG_RECEIVED_LAVARIDGE_EGG)
+#define FLAG_EIGHT_LAB_GIFT                   0x10B // Eight Island: the Director's Fossilized Bird (was FLAG_RECEIVED_REVIVED_FOSSIL_MON)
 #define FLAG_SECRET_BASE_REGISTRY_ENABLED    0x10C
 #define FLAG_RECEIVED_TM_THIEF               0x10D // FREE
 #define FLAG_CONTEST_SKETCH_CREATED          0x10E  // Set but never read
@@ -1176,9 +1176,9 @@
 #define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455 // FREE
 #define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456 // FREE
 #define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457 // FREE
-#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL                       0x458 // FREE
-#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE                0x459 // FREE
-#define FLAG_ITEM_ROUTE_103_GUARD_SPEC                              0x45A // FREE
+#define FLAG_ITEM_EIGHT_ISLAND_BIG_PEARL                             0x458 // Eight Island (was FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL)
+#define FLAG_ITEM_EIGHT_ISLAND_PEARL                                 0x459 // Eight Island (was FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE)
+#define FLAG_ITEM_EIGHT_ISLAND_STAR_PIECE                            0x45A // Eight Island (was FLAG_ITEM_ROUTE_103_GUARD_SPEC)
 #define FLAG_ITEM_ROUTE_104_X_ACCURACY                              0x45B // FREE
 #define FLAG_ITEM_MAUVILLE_CITY_X_SPEED                             0x45C // FREE
 #define FLAG_ITEM_SOUTH_TOSA_RESERVE_PARALYZE_HEAL                  0x45D // South Tosa Reserve item ball (west bank)
