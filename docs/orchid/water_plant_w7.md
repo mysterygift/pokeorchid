@@ -49,7 +49,7 @@ A plan, written 25 December 2026, after four answers from the owner on the W7 mo
 
 ## Part 2: Matt's ship
 
-**The ship** is the container ship on Route 312 (sheet 23). The ladder warps to the deck map (sheet 24). The deck leads below into the hold, pump room and engine room, and up through the tower: passage and cabins, canteen, bridge. **Matt is on the bridge.** The foredeck is part of the deck map, not a room of its own.
+**The ship** is the container ship on Route 312 (sheets 23 and 23b). The player surfs to the landing at the foot of its ladder and climbs aboard: that warps to the deck map (sheets 24 and 24b). The deck leads below into the hold, pump room and engine room, and up through the tower: passage and cabins, canteen, bridge. **Matt is on the bridge.** The foredeck is part of the deck map, not a room of its own.
 
 **The idea of the puzzles.** A ship full of water, at anchor, running on its own generators. Each part works the part after it: the deck's crane opens the hold, the hold leads to the pump room, the pumps cool the engine room, the engine room powers the tower's doors and lift, and the tower leads to the bridge.
 
@@ -57,8 +57,8 @@ A plan, written 25 December 2026, after four answers from the owner on the W7 mo
 
 | | Part | What the player does | Opens |
 |---|---|---|---|
-| 1 | **The deck, aft** (arriving by the ladder) | The tower's door is shut and dark: no power. A gate crosses the walkway forward. A grunt on watch | Nothing yet. The only way on is in among the containers |
-| 2 | **The container stacks** (the deck map's middle) | **Cranes and containers,** from Inka Gym: two deck cranes, each moving a container between three or four set places when the player works its controls. The stacks are two and three high, with ladders up their ends, so the player walks on top of them too. The way through runs over and between the stacks to the forward hatch | The forward hatch, down into the hold |
+| 1 | **The deck, amidships** (arriving by the ladder) | The tower's door, aft, is shut and dark: no power. The near walkway runs forward under the stacks, and a gate crosses it short of the bow. A grunt on watch | Nothing yet. The only way on is in among the containers |
+| 2 | **The container stacks** (the deck map's middle) | **A maze in and on top of the stacks.** Bays of containers one, two and three boxes high stand across the deck, with gaps between them to walk down. Ladders climb onto some bays, and the player walks along their tops (a higher level, as on Fortree's decks). Two gantry cranes ride rails over them: each, from its cab's controls, lifts one container and sets it down at one of three or four set places (Inka Gym's crane rule), so a box can fill a gap to step across up top, or clear a gap below. The way through runs over and between the bays to the hatch forward | The forward hatch, down into the hold |
 | 3 | **The hold** | Water tanks in rows, crates, empty cages. **Pushing crates** (Strength) down the aisles between the tanks, to make a way to the pump room's ladder and to a second way out back up to the deck (a short cut). One grunt has had enough, and lets the player by | The pump room. The short cut up to the aft deck |
 | 4 | **The pump room** | **Valves and channels,** as in the Desalination Plant's valve hall: four pumps take water from the tanks to the bilge, the ballast tanks or the engine's cooling inlet. A channel with water in it can't be crossed and a dry one can, so each turn opens one way and shuts another | The engine room's watertight door, once cooling water reaches the inlet |
 | 5 | **The engine room** | **Power, as in the Power Plant:** three generators, each started from its own panel once it has cooling water. The switchboard shares their power between the tower's door (on deck), the stairs' shutter up to the passage, the gate on the deck, and the canteen's lights. There's never enough for all of them, and sometimes one has to be turned off again to get back through a door | The tower, from inside (the stairs up), and the deck's gate |
@@ -79,7 +79,7 @@ A plan, written 25 December 2026, after four answers from the owner on the W7 mo
 
 | Map | Size | Made from | New |
 |---|---|---|---|
-| The deck | 44 x 18 | Route 312's ship set, at the player's scale | Deck cranes (Inka Gym's, recoloured), the gate, the hatches |
+| The deck | 50 x 21 | The S.S. Anne's hull, rail, deck and deckhouse blocks (FireRed's `gTileset_SSAnne`), copied into a new secondary set and worn | Containers as 3/4 solids (tops seen), two gantry cranes, stack ladders, the forward hatch, the bridge tower, the gate |
 | The hold | 34 x 20 | The S.S. Tidal's lower deck, worn | Water tanks, cages, the hold's ladder |
 | The pump room | 24 x 16 | The Desalination Plant's valve hall: valves, handwheels, channels | Pumps (from the Power Plant's pump room) |
 | The engine room | 28 x 18 | The Power Plant's generators and switchboard | The ship's engine block (V1, then V2) |
@@ -97,14 +97,17 @@ Eight maps in `gMapGroup_Voyages`, which has five. The S.S. Tidal's own maps sta
 
 1. The deck's cranes are Inka Gym's machines, before the player has seen Frea's Gym. Keep them the same (the ship teaches the yard, and the yard is the ship's water's destination), or give the ship a simpler crane?
 2. Is eight rooms the right size, or should the hold and the pump room be one big room?
-3. Matt has no overworld sprite of his own; his other scenes use a grunt's. Should he have one?
+3. The ship's length. It's 46 squares, nearly three screens, with the S.S. Anne's own 8-square deck. Route 312 must go from 40 to 50 squares wide to hold it, the most a map 140 squares long can be ((50 + 15) x (140 + 14) = 10,010, under the game's 10,240). A 58-square ship, closer to a real container ship's shape, would need Route 312 shortened from 140 to 120 squares. Keep 46, or shorten the route?
+
+**Matt's sprite:** the owner wants him to have his own overworld and Trainer sprites, slightly updated and more rugged. Those are being drawn separately; the sheets here use a grunt as a stand-in until his new sprite is installed on dev.
 
 ## Mockups
 
 In `dev_scripts/water_plant/mockups/`:
 
 - **Sheet 22b** (`ship_in2.py`): the worn rooms (B, picked) with the new pieces' second pass, V1 beside V2: the chart, a water tank, a cage two squares tall with its back bars set behind and its door open, and the top of the passage's cabin block. That top is a single plain white tile in the S.S. Tidal, as in vanilla Emerald; the worn copy gets plates, pipes and vents.
-- **Sheet 23 and 24** (`ship_big.py`): the ship on Route 312 and its deck map.
+- **Sheets 23 and 24** (`ship_big.py`): the first pass of the ship on Route 312 and its deck map.
+- **Sheets 23b and 24b** (`ship_v2.py`), V1 beside V2, at the scale of the owner's reference (`reference/ss_anne_bow_reference.png`, the S.S. Anne's deck in FireRed, its cells recovered in `reference/ss_anne_deck_frlg.bin`). The hull, rail, deck boards and deckhouse are the S.S. Anne's own blocks, worn to grey steel and rust: its bow as drawn, a straight side, and a blunt stern from its bow mirrored. Those blocks use only the S.S. Anne set's own tiles and one palette, so an Emerald copy needs no FireRed data. New, drawn as solids: the containers with their tops showing (lit left, darker right), the gantry cranes, the ladders up the stacks, the hatch, the bridge tower with its wheelhouse windows, bridge wings and funnel, the red boot-top and rust at the waterline, and the ship's ladder. 23b shows the frame of one screen: from the landing the player sees only the hull, as the owner wanted.
 - **Sheet 25** (`warehouses.py`): the park and the way round the four units; Unit 2 with its pallets and Unit 4 with its belts, from the cargo room's pieces; the pallet of drums and the keypad, V1 beside V2.
 - **Sheet 26** (`ship_rooms.py`): a cut through the ship with its eight parts numbered in order and how each opens the next; the container stacks, pump room and engine room in a first look, borrowed from Inka Gym's second hall, the valve hall and the generating hall in the ship's colours.
 

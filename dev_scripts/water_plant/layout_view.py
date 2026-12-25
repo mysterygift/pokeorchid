@@ -53,3 +53,39 @@ if __name__ == "__main__":
     out = sys.argv[2] if len(sys.argv) > 2 else "/tmp/layout.png"
     render(sys.argv[1]).save(out)
     print(out)
+
+
+class FrlgPair(kit.tsio.Pair):
+    """FireRed's split: primary tiles and metatiles 0-639, secondary from 640; palettes 0-6 primary, 7-12 secondary"""
+
+    def tile(self, n):
+        if n < 640:
+            return self.p.tiles[n] if n < len(self.p.tiles) else [[0] * 8] * 8
+        n -= 640
+        return self.s.tiles[n] if n < len(self.s.tiles) else [[0] * 8] * 8
+
+    def pal(self, n):
+        return self.p.pals[n] if n < 7 else self.s.pals[n]
+
+    def meta(self, n):
+        return self.p.metatiles[n] if n < 640 else self.s.metatiles[n - 640]
+
+    def attr(self, n):
+        return self.p.attrs[n] if n < 640 else self.s.attrs[n - 640]
+
+
+def frlg_sheet(sec, path, cols=16):
+    """every block of a FireRed secondary set, numbered, for picking pieces"""
+    from PIL import ImageDraw
+    pr = FrlgPair("primary/general_frlg", "secondary/" + sec)
+    n = len(pr.s.metatiles)
+    rows = (n + cols - 1) // cols
+    im = Image.new("RGB", (cols * 17, rows * 17), (40, 40, 50))
+    for i in range(n):
+        pr.render_meta(im, 640 + i, (i % cols) * 17, (i // cols) * 17)
+    im = im.resize((im.width * 2, im.height * 2), Image.NEAREST)
+    d = ImageDraw.Draw(im)
+    for i in range(0, n, cols):
+        d.text((0, (i // cols) * 34), "%x" % (640 + i), fill=(255, 255, 0))
+    im.save(path)
+    return n
