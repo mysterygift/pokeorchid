@@ -17,7 +17,7 @@ def tile_key(px):
 
 
 def main():
-    (art_v2.build if os.environ.get("NS_V2") else art.build)()
+    art_v2.chosen()
     used = {}
     for name, fn in maps.MAPS.items():
         b = fn()

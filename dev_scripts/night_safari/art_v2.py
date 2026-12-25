@@ -244,3 +244,9 @@ def build():
     """V1 first (for anything V2 doesn't redraw), then V2 over it"""
     art.build()
     road(); lamp(); feeder(); bridges(); tram()
+
+
+def chosen():
+    """the owner's picks (2026-12-25): V2 road, lamp, feeder and tram; V1 swaying bridges and their landings"""
+    art.build()
+    road(); lamp(); feeder(); tram()

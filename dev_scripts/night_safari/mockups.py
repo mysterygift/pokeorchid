@@ -13,7 +13,7 @@ import art_v2
 import maps
 import ns
 
-BUILD = art_v2.build if os.environ.get("NS_V2") else art.build   # NS_V2=1: draw with the V2 pieces
+BUILD = {"1": art.build, "2": art_v2.build}.get(os.environ.get("NS_V2", ""), art_v2.chosen)   # default: the picks
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAYOUT = {"Plaza": "PLAZA", "Riverbank": "RIVERBANK_TRAIL", "Rainforest": "RAINFOREST_TRAIL",
