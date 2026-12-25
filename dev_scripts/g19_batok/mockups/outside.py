@@ -273,7 +273,7 @@ def summit():
 
 
 def white_rock():
-    """The fork's end: a quiet hollow off the Upper Face (in from the west edge, rows 10-11). The White Rock (V2) at its back.
+    """The fork's end: a quiet hollow off the Upper Face (in from the west edge, rows 10-11). The White Rock (Mossdeep's small white rock, recoloured: V2) at the path's end.
     Jirachi itself is G17: here it is only drawn and walkable."""
     W, H = 20, 16
     f = Face('MtBatok_WhiteRock', W, H, [((0, 13),), ((0, 4), (8, 5), (14, 4))])
@@ -287,10 +287,8 @@ def white_rock():
     f.stones((4, 8), (14, 11), (13, 7))
     f.build()
     import whiterock
-    f.overlays = [(whiterock.v2(), 8, 6)]
-    for x in range(8, 11):
-        for y in range(6, 9):
-            f.marks.setdefault('W', []).append((x, y))
+    f.overlays = [(whiterock.v2(), 10, 8)]          # one metatile, at the end of the path
+    f.marks.setdefault('W', []).append((10, 8))
     f.mark('P', 9, 10)
     return f
 

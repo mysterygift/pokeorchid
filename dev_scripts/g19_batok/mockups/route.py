@@ -56,7 +56,7 @@ def main():
     f1, f2, f3, f4 = font(40, True), font(22), font(24, True), font(19)
     d.text((40, 30), 'Mt. Batok, all the way up (G19): the route', font=f1, fill=(255, 255, 255))
     paragraph(d, 40, 90, 'Low at the bottom, the summit at the top, each map a small picture of its proposed layout. Grey: the five maps there today, re-laid. Yellow: new maps. '
-                         'Plan A, drawn here: 6 new maps (East 3F, Lower Face, East 4F, Upper Face, Crevice, Summit), plus the White Rock as a 7th, '
+                         'Plan A, picked by the owner (25 Dec): 6 new maps (East 3F, Lower Face, East 4F, Upper Face, Crevice, Summit), plus the White Rock as a 7th, '
                          'or as a nook on the Upper Face (still 6). The main way never needs more than Strength (Badge 4, the hiker on East 1F): '
                          'Surf and Waterfall only open side rooms and shortcuts.', f2, 2560, (195, 200, 215))
     box = {}
@@ -105,26 +105,23 @@ def main():
     d.polygon([(46, 340), (74, 340), (60, 310)], fill=(90, 96, 110))
     d.text((40, 276), 'higher', font=f4, fill=(140, 146, 160))
 
-    # right-hand panel: the counts and plan B
+    # right-hand panel: plan A and the White Rock
     x0, y0 = 1700, 1000
-    d.rounded_rectangle((x0, y0, W - 40, y0 + 560), 18, fill=(34, 37, 46), outline=(70, 76, 90), width=2)
+    d.rounded_rectangle((x0, y0, W - 40, y0 + 470), 18, fill=(34, 37, 46), outline=(70, 76, 90), width=2)
     lines = [
-        ('Plan A: 6 new maps (drawn)', f3, (255, 255, 255)),
+        ('Plan A: 6 new maps (picked)', f3, (255, 255, 255)),
         ('Above Faber Town the way goes into the rock four times and out four times: East 2F and 3F, out on the Lower Face, East 4F, '
          'out on the Upper Face, then tunnels A and B in the Crevice, each a shelf higher, and out to the Summit. The stretches get '
          'shorter as the climb goes on, but the whole is long: long routes stay long.', f2, (200, 205, 215)),
         ('', f2, None),
-        ('Plan B: 4 new maps', f3, (255, 255, 255)),
-        ('East 3F, Lower Face, Upper Face (no tunnels: stairs up all four shelves) and Summit; no East 4F, no Crevice. The Lower Face\'s top '
-         'cliff is the Upper Face\'s bottom edge. Quicker to build, but one long climb outside and less in and out.', f2, (200, 205, 215)),
-        ('', f2, None),
         ('The White Rock', f3, (255, 255, 255)),
-        ('A: its own small map off the Upper Face\'s top shelf (drawn). B: a nook at the east end of that shelf, no new map. '
+        ('Small, like the white rock in Mossdeep City: that one metatile, recoloured (picked). Where it stands is still open: '
+         'its own small map off the Upper Face\'s top shelf (drawn), or a nook at the east end of that shelf, no new map. '
          'Either way it is off the main way and needs no move.', f2, (200, 205, 215)),
         ('', f2, None),
         ('Tilesets', f3, (255, 255, 255)),
         ('Every map, inside and out: gTileset_General + gTileset_Cave, as the five Batok maps use today. The only new art is the White Rock '
-         '(9 metatiles in Cave\'s free palette 12).', f2, (200, 205, 215)),
+         '(1 metatile, 4 tiles, in Cave\'s free palette 12).', f2, (200, 205, 215)),
     ]
     y = y0 + 26
     for text, f, c in lines:

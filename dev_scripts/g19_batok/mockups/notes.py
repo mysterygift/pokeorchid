@@ -84,8 +84,9 @@ def main():
         'Every map, the old five, the new floors and the outside alike: gTileset_General + gTileset_Cave, the pair Mt. Batok uses today. '
         'Caves use the brown cave walls, ledges, ladders and boulders, with Victory Road\'s water, edges and falls. Outside uses General\'s '
         'mountain cliffs, stairs, falls, grass and trees, as Faber Town, Route 302 and Kantu Falls do.',
-        'New tiles: none, except the White Rock: 9 metatiles and %d tiles in gTileset_Cave (98 metatile ids and about 80 tiles free), '
-        'in its free palette 12. Shown as V1 and V2 in whiterock.png.' % whiterock.tiles_used(whiterock.v2())[0],
+        'New tiles: none, except the White Rock: Mossdeep\'s small white rock (gTileset_Mossdeep 0x300) copied into gTileset_Cave, '
+        '1 metatile and 4 tiles (98 metatile ids and about 80 tiles free), recoloured into its free palette 12 (%d colours). V1 and V2 '
+        'in whiterock.png.' % whiterock.colours(whiterock.v2()),
         'Meteor Falls\' and Mt. Chimney\'s tiles were looked at and not needed. Kantu Peak\'s snow is left out: Batok is warm.'])
     y = section(x, y, 'Rules kept', [
         '- The main way up needs Strength at most (Badge 4, the hiker on East 1F). Surf (Badge 5) and Waterfall (Larry\'s stamp) only '
@@ -94,14 +95,17 @@ def main():
         'need Waterfall to climb). No map has a square you can get to and not leave.',
         '- G2\'s rock Pokemon (East 1F and 2F doors) and the Strength hiker are on their squares. Every old warp is on its old square.',
         '- Long routes stay long: above Faber Town the way goes into the rock and out again four times.'])
-    y = section(x, y, 'For the owner to pick', [
-        '1. Plan A (6 new maps, drawn) or plan B (4 maps: no East 4F, no Crevice).',
-        '2. The White Rock: its own small map (drawn) or a nook on the Upper Face; and V1 or V2 for the rock itself.',
-        '3. The cave layouts: as drawn, or which to change.',
-        '4. How many of the 34 Trainer spots to keep.',
-        '5. Who is at the summit: an Expert as drawn, or someone from the story.',
-        '6. The east side\'s wild levels (suggested Lv 32-42) and which species live in the water.',
-        '7. Weather and music outside: as Batok today (no weather, the Mt. Pyre tune), or wind and a route tune on the faces.'])
+    y = section(x, y, 'Picked (25 Dec)', [
+        '- Plan A: 6 new maps (East 3F, Lower Face, East 4F, Upper Face, Crevice, Summit).',
+        '- The White Rock is small, like the white rock in Mossdeep City: that one metatile, recoloured.'])
+    y = section(x, y, 'Still for the owner to pick', [
+        '1. The White Rock\'s look, V1 (Mossdeep\'s colours) or V2 (chalk white, with a shadow); and where: its own small map (drawn) '
+        'or a nook on the Upper Face.',
+        '2. The cave layouts: as drawn, or which to change.',
+        '3. How many of the 34 Trainer spots to keep.',
+        '4. Who is at the summit: an Expert as drawn, or someone from the story.',
+        '5. The east side\'s wild levels (suggested Lv 32-42) and which species live in the water.',
+        '6. Weather and music outside: as Batok today (no weather, the Mt. Pyre tune), or wind and a route tune on the faces.'])
     im = im.crop((0, 0, W, max(y, 1800) + 20))
     im.save(os.path.join(HERE, 'g19_4_notes.png'))
 

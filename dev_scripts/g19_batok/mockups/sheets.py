@@ -124,7 +124,7 @@ def new_map_sheet(name, kind, blurb, extra_note=''):
     obj, im, out = (cave_pic(name) if kind == 'cave' else face_pic(name))
     n = count_ids(obj.ids)
     sub = '%s, at 3x. Tileset pair: %s. %d metatiles, every one already in the game%s.' % (
-        'Cave' if kind == 'cave' else 'Outside', PAIR, n, '' if name != 'white_rock' else '; the rock: 9 new')
+        'Cave' if kind == 'cave' else 'Outside', PAIR, n, '' if name != 'white_rock' else '; the rock: 1 new')
     checks = 'Checked by walking the game\'s rules: ' + '; '.join(out) + '.'
     sh = panel(INFO[name]['title'], sub, im, LEGEND, note=blurb + ' ' + extra_note + ' ' + checks)
     p = os.path.join(OUT, 'g19_2_%s.png' % name)
@@ -161,8 +161,8 @@ NEW = [
                        'south again, a shelf higher. Kept short on purpose: the outside stretches between them are short too.'),
     ('summit', 'face', 'The top: a last short cliff and stairs up to a crown with a ring of stones and the view. A Trainer worth the climb at the top '
                       '(an Expert here, to settle) and a hiker resting below it.'),
-    ('white_rock', 'face', 'The optional fork\'s end: a quiet hollow off shelf D of the Upper Face, entered from its west edge. The White Rock (V2) at '
-                          'the back. G17 adds the Wish Tag scene (the flash, Jirachi floating down); here it is only drawn and walkable.'),
+    ('white_rock', 'face', 'The optional fork\'s end: a quiet hollow off shelf D of the Upper Face, entered from its west edge. The White Rock, Mossdeep\'s small '
+                          'white rock recoloured (V2), at the path\'s end. G17 adds the Wish Tag scene (the flash, Jirachi floating down); here it is only drawn and walkable.'),
 ]
 
 OLD = [
