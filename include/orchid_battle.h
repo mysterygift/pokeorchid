@@ -66,6 +66,7 @@ enum OrchidQueuedVolatile
     ORCHID_VOLATILE_FOCUS_ENERGY = 1 << 1, // Dungeon: Scope Charm
     ORCHID_NOTE_LIKED            = 1 << 2, // Market: loves the taste (message)
     ORCHID_NOTE_AMBUSH           = 1 << 3, // Dungeon: got the jump (message)
+    ORCHID_NOTE_TAROT            = 1 << 4, // Cassia's table: the cards (include/tarot.h)
 };
 
 // What a battle left for the facility scripts to read afterwards
@@ -82,6 +83,7 @@ extern struct OrchidBattleResult gOrchidBattleResult;
 extern const u16 gOrchidAnnounceStringIds[];
 extern const u16 gOrchidOverclockStringIds[];
 extern const u16 gOrchidHealStringIds[];
+extern const u16 gTarotRuleStringIds[];
 
 // Rules, also used by the facility scripts and tests
 u32 OrchidBattle_GetBeat(u32 battle, u32 turn);
@@ -114,5 +116,8 @@ void OrchidBattle_ClearFirstTurnEffects(void);
 u32 OrchidBattle_GetRunBattle(void);
 u32 OrchidBattle_GetClubBeat(u32 turn);
 bool32 OrchidBattle_MoveEndMessage(u32 attacker, u32 move);
+
+s32 OrchidBattle_CritBonus(u32 battler);     // Cassia's table: Strength
+bool32 OrchidBattle_NobodyEscapes(void);    // Cassia's table: The Hermit
 
 #endif // GUARD_ORCHID_BATTLE_H

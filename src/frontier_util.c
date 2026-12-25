@@ -218,16 +218,16 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     },
     [FRONTIER_FACILITY_PIKE] =
     {
-        .trainerId = TRAINER_CASSIA, // Orchid: Cassia, the Pike Mistress (dev_scripts/sevii/phase13.py)
-        .objEventGfx = OBJ_EVENT_GFX_CASSIA,
+        .trainerId = TRAINER_LINDEN, // Orchid: Linden, the Head Gardener (dev_scripts/battle_garden/install_linden.py)
+        .objEventGfx = OBJ_EVENT_GFX_LINDEN,
         .isFemale = TRUE,
         .lostTexts = {
-            COMPOUND_STRING("Oh… I didn't see that one coming."), //Silver
-            COMPOUND_STRING("The cards were yours all along.")    //Gold
+            COMPOUND_STRING("You've a real feel for wild Pokémon."), //Silver
+            COMPOUND_STRING("Hastings would've liked to meet you.")  //Gold
         },
         .wonTexts = {
-            COMPOUND_STRING("Not your curtain, I'm afraid."), //Silver
-            COMPOUND_STRING("The deck was kind to me today.") //Gold
+            COMPOUND_STRING("Raised with care. It shows, doesn't it?"), //Silver
+            COMPOUND_STRING("The garden was on my side today.")        //Gold
         },
         .battledBit = {1 << 10, 1 << 11},
         .streakAppearances = {28, 140, 56, 1},
@@ -549,60 +549,60 @@ static const struct FrontierBrainMon sFrontierBrainsMons[][2][FRONTIER_PARTY_SIZ
             },
         },
     },
-    [FRONTIER_FACILITY_PIKE] =
+    [FRONTIER_FACILITY_PIKE] = // Orchid: the Battle Garden. Linden's partners from the Tosa Reserve (dev_scripts/battle_garden/install_linden.py)
     {
         // Silver Symbol.
         {
             {
-                .species = SPECIES_SEVIPER,
-                .heldItem = ITEM_QUICK_CLAW,
+                .species = SPECIES_STARAPTOR,
+                .heldItem = ITEM_SHARP_BEAK,
                 .fixedIV = 16,
-                .nature = NATURE_BRAVE,
-                .evs = {252, 0, 252, 0, 6, 0},
-                .moves = {MOVE_SWAGGER, MOVE_CRUNCH, MOVE_POISON_FANG, MOVE_GIGA_DRAIN},
+                .nature = NATURE_JOLLY,
+                .evs = {6, 252, 0, 252, 0, 0},
+                .moves = {MOVE_AERIAL_ACE, MOVE_CLOSE_COMBAT, MOVE_QUICK_ATTACK, MOVE_ENDEAVOR},
             },
             {
-                .species = SPECIES_SHUCKLE,
-                .heldItem = ITEM_CHESTO_BERRY,
-                .fixedIV = 16,
-                .nature = NATURE_BOLD,
-                .evs = {252, 0, 0, 0, 106, 252},
-                .moves = {MOVE_TOXIC, MOVE_SANDSTORM, MOVE_PROTECT, MOVE_REST},
-            },
-            {
-                .species = SPECIES_MILOTIC,
+                .species = SPECIES_TORTERRA,
                 .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = 16,
-                .nature = NATURE_MODEST,
-                .evs = {152, 0, 100, 0, 152, 106},
-                .moves = {MOVE_ICE_BEAM, MOVE_MIRROR_COAT, MOVE_SURF, MOVE_RECOVER},
+                .nature = NATURE_IMPISH,
+                .evs = {252, 6, 252, 0, 0, 0},
+                .moves = {MOVE_WOOD_HAMMER, MOVE_EARTHQUAKE, MOVE_SYNTHESIS, MOVE_LEECH_SEED},
+            },
+            {
+                .species = SPECIES_ROSERADE,
+                .heldItem = ITEM_MIRACLE_SEED,
+                .fixedIV = 16,
+                .nature = NATURE_TIMID,
+                .evs = {6, 0, 0, 252, 252, 0},
+                .moves = {MOVE_GIGA_DRAIN, MOVE_SLUDGE_BOMB, MOVE_SLEEP_POWDER, MOVE_SHADOW_BALL},
             },
         },
         // Gold Symbol.
         {
             {
-                .species = SPECIES_SEVIPER,
-                .heldItem = ITEM_FOCUS_BAND,
+                .species = SPECIES_STARAPTOR,
+                .heldItem = ITEM_CHOICE_BAND,
                 .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_BOLD,
-                .evs = {252, 0, 0, 0, 252, 6},
-                .moves = {MOVE_SWAGGER, MOVE_CRUNCH, MOVE_SLUDGE_BOMB, MOVE_GIGA_DRAIN},
+                .nature = NATURE_JOLLY,
+                .evs = {6, 252, 0, 252, 0, 0},
+                .moves = {MOVE_BRAVE_BIRD, MOVE_CLOSE_COMBAT, MOVE_U_TURN, MOVE_QUICK_ATTACK},
             },
             {
-                .species = SPECIES_STEELIX,
-                .heldItem = ITEM_BRIGHT_POWDER,
+                .species = SPECIES_TORTERRA,
+                .heldItem = ITEM_LEFTOVERS,
                 .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_BRAVE,
-                .evs = {252, 0, 0, 0, 6, 252},
-                .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_EXPLOSION, MOVE_SCREECH},
+                .nature = NATURE_IMPISH,
+                .evs = {252, 6, 252, 0, 0, 0},
+                .moves = {MOVE_WOOD_HAMMER, MOVE_EARTHQUAKE, MOVE_STONE_EDGE, MOVE_SYNTHESIS},
             },
             {
-                .species = SPECIES_GYARADOS,
-                .heldItem = ITEM_CHESTO_BERRY,
+                .species = SPECIES_LUCARIO,
+                .heldItem = ITEM_LIFE_ORB,
                 .fixedIV = MAX_PER_STAT_IVS,
-                .nature = NATURE_ADAMANT,
-                .evs = {252, 6, 0, 0, 0, 252},
-                .moves = {MOVE_DRAGON_DANCE, MOVE_RETURN, MOVE_ROAR, MOVE_REST},
+                .nature = NATURE_TIMID,
+                .evs = {6, 0, 0, 252, 252, 0},
+                .moves = {MOVE_AURA_SPHERE, MOVE_FLASH_CANNON, MOVE_NASTY_PLOT, MOVE_EXTREME_SPEED},
             },
         },
     },

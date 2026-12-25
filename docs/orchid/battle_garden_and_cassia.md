@@ -71,7 +71,7 @@ cards from the Major Arcana, each a Pokémon and a rule that holds for one battl
 Cassia's colours, with the panel's sky swapped per card, and the Pokémon's own battle sprite over it (its B frame, the second frame of its animation, as the owner asked), so two sprites and two
 palettes. The numeral is Roman; the name on the plate is in the invented script, and only the text box says it in English.
 **How it plays (owner, 25 December 2026):** before the battle she deals three face down on her plum velvet table and asks "Which card speaks to you?" You pick one, and she names it, "Ahh... The Sun.", with one short line of her own. In battle the text only states the effect ("The sunlight turned harsh!"), with no mention of the card. Every three turns you draw again, and the new card takes the old one's place. The Lovers shows two Luvdisc nose to nose; The Chariot's Rapidash is on a night-blue sky so its flames show. The back is pale with her gold spot, as in her hand. The World is hers alone: all three of her
-cards at once, in her own battle. Wheel of Fortune is no longer the redraw (every card has that now): it turns a second card face up, and both hold.
+cards at once, in her own battle. Wheel of Fortune is no longer the redraw (every card has that now): it turns the other two face up, and both hold. It is never dealt in her own battle.
 
 | | Card | Pokémon | Rule | What Cassia says |
 |---|---|---|---|---|
@@ -83,9 +83,9 @@ cards at once, in her own battle. Wheel of Fortune is no longer the redraw (ever
 | V | The Hierophant | Claydol | Gravity: nothing flies or levitates, and moves hit more often | "Ahh... The Hierophant." Feet on the ground, everyone. Those are the rules. |
 | VI | The Lovers | Luvdisc | Every Pokémon gets back a little HP each turn | "Ahh... The Lovers." Be kind to each other. A little, anyway. |
 | VII | The Chariot | Rapidash | Sometimes a Pokémon moves first, out of turn | "Ahh... The Chariot." Somebody's in a hurry. |
-| VIII | Strength | Machamp | Critical hits come twice as often | "Ahh... Strength." Hit where it hurts, and it'll hurt twice. |
+| VIII | Strength | Machamp | Critical hits come more often (one stage up) | "Ahh... Strength." Hit where it hurts, and it'll hurt twice. |
 | IX | The Hermit | Shuckle | Nobody can switch out | "Ahh... The Hermit." Nobody leaves. Make yourself comfortable. |
-| X | Wheel of Fortune | Spinda | Two cards: she turns a second one face up, and both hold | "Ahh... Wheel of Fortune." Why stop at one? |
+| X | Wheel of Fortune | Spinda | She turns the other two face up, and both hold | "Ahh... Wheel of Fortune." Why stop at one? |
 | XIII | Death | Banette | A Perish Song on the first turn | "Ahh... Death." Don't look so worried. It only means change. |
 | XVI | The Tower | Bronzong | Trick Room: the slowest move first | "Ahh... The Tower." Everything topples, and the slowest go first. |
 | XVII | The Star | Starmie | Misty Terrain | "Ahh... The Star." Something gentle, for a change. |
@@ -94,13 +94,30 @@ cards at once, in her own battle. Wheel of Fortune is no longer the redraw (ever
 | XX | Judgement | Absol | Stat changes wear off at the end of each turn | "Ahh... Judgement." Whatever you build up, it won't last. |
 | XXI | The World | Jirachi | Cassia's own card: all three of hers at once | "Ahh... The World." Mine, I'm afraid. All of it. |
 
-**Her title in battle (owner): Tarot Queen,** so she battles as "Tarot Queen Cassia". The S13 class PIKE_MISTRESS becomes TAROT_QUEEN. You bring your own team (rentals belonged to idea C); an assumption, to change if the owner would rather.
+**Her title in battle (owner): Tarot Queen,** so she battles as "Tarot Queen Cassia" (TRAINER_CLASS_TAROT_QUEEN; the Garden's old PIKE_MISTRESS class is Linden's HEAD_GARDENER now). You bring your own team (rentals belonged to idea C); an assumption, to change if the owner would rather.
 
-**Where it's built:** the casino's games are in `src/casino_games.c` and its rules in `src/casino_rules.c`. The battle rules can follow the
-Garden's seasons, which change a battle each turn (`src/orchid_battle.c`).
+**Built (25 December 2026).** Cassia stands behind the office desk once the casino has reopened (`data/scripts/cassia_table.pory`). Talk to
+her and she heals you and runs the table: Croupier Vince, Mae and Iris (three each, levels 46-49), then her (six, 50-52). Before each battle
+the three cards are dealt as sprites over the office, under the message box, and you pick one with left, right and A; in battle they're dealt
+over the battle scene every three turns. There's no separate velvet screen. Losing costs nothing but the run (FLAG_NO_WHITEOUT). Coins for
+each win, if you have a Coin Case (100, 150, 200, then 500), and a Lucky Egg the first time you clear it (FLAG_CASSIA_TABLE_CLEARED).
+- The cards: `src/tarot.c` and `include/tarot.h`; their art from `tarot.py install` (`graphics/tarot/`).
+- The rules: `KIND_TAROT` in `src/orchid_battle.c` (plus the crit hook in `battle_util.c` and the switch hooks in `CanBattlerEscape` and the AI).
+  Rooms, terrain and weather are set with no timer and taken off at the next draw. Death is a Perish Song on everyone out when it's turned.
+- Classes, trainers, the office and the flag: `dev_scripts/cassia_table/install.py` (safe to rerun).
+- In Cassia's battle every card you pick turns into The World, and the other two are turned with it.
 
 ## What waits for what
 
 1. ~~The owner picks a route, a look and a challenge.~~ A, B and A. Linden is the Head Gardener's name, and Cassia is a Tarot Queen. Everything is picked.
-2. Then: tile mockups of the gardens; the Head Gardener's second pass; screens for Cassia's challenge.
-3. Built in this order: the Head Gardener into the Brain slot (so nothing is left without one), Cassia at the casino, then the gardens.
+2. ~~The Head Gardener's second pass; screens for Cassia's challenge.~~ Done.
+3. ~~Linden in the Brain slot; Cassia at the casino.~~ Both built 25 December 2026 (`dev_scripts/battle_garden/install_linden.py`, `dev_scripts/cassia_table/install.py`).
+4. Tile mockups of the gardens: shown 25 December 2026 (`dev_scripts/battle_garden/gardens.py`, `mockups/gardens_route_a.png` and
+   `mockups/gardens_pieces.png`). Six maps joined by moon gates: Meadow, Lotus pond, Rainforest and Orchid garden to catch in, the
+   Pavilion for the six battles, and the Glasshouse for Linden. Existing tiles throughout (General's grass, paths, trees, canopy, water
+   and falls; the shrines' benches, lanterns, footbridge and rocks; Moongrove's willows and lily pads). New pieces, each with V1 and
+   a V2 depth pass: the moon gate wall, lotus, orchids, orchid arch, pavilion (built from the shrines' solids) and glasshouse glass.
+   The owner asked for walls round the sides and bottom too, so each garden reads as a contained garden: side walls show only their
+   tiled tops (they run edge-on), the near wall its top and a band of its outer face, with the way out between two piers. Then: moon gates as dark openings with the floor lit at their foot,
+   and the near wall and piers rebuilt as solids (`depth.Stage`), piers 3 px proud of the wall with hipped caps, the coping running
+   into their sides (`mockups/gardens_walls_closeup.png`). Waiting for the owner's pick. Building would mean one new secondary tileset for all six maps, copying the reused pieces into it.

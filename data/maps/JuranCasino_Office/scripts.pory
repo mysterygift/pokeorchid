@@ -44,9 +44,8 @@ script JuranCasino_Office_EventScript_Desk {
     lockall
     callnative(JuranCasino_GetState)
     if (var(VAR_RESULT) >= JURAN_CASINO_REOPENED) {
-        msgbox(format("Welcome! I'm the new manager. The hotel belongs to the city now, and so does the casino.\pI'm told I have you to thank for the desk. If it's all the same, I'd rather not know what's in the bottom drawer."))
         releaseall
-        end
+        goto(JuranCasino_EventScript_Cassia) // data/scripts/cassia_table.pory
     }
     if (var(VAR_RESULT) >= JURAN_CASINO_GONE) {
         msgbox(format("There's a police notice on the desk, and nobody behind it."))

@@ -447,11 +447,11 @@ BattleGarden_EventScript_NextBattle_Text_2:
 
 BattleGarden_EventScript_NextBattle_Text_3:
 # 130 "data/scripts/battle_garden.pory"
-	.string "Cassia: Wild-caught, and still\n"
-	.string "standing? The cards said you'd come\l"
-	.string "this far.\p"
-	.string "They didn't say how it ends, though.\n"
-	.string "Shall we find out?$"
+	.string "Linden: Wild-caught and still standing?\n"
+	.string "I've led Rangers in two regions, and\l"
+	.string "that's rare.\p"
+	.string "Let's see how they do against partners\n"
+	.string "I've raised myself!$"
 
 BattleGarden_EventScript_NextBattle_Text_4:
 # 146 "data/scripts/battle_garden.pory"
