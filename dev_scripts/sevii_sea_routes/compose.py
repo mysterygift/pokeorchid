@@ -5,6 +5,7 @@ writes dev_scripts/sevii_sea_routes/mockups/route_<k>.png (3x) and overview.png 
 """
 import json, os, sys
 from routes import *                                                 # noqa: F403
+import supplied
 
 K = 3
 MOCK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mockups')
@@ -48,6 +49,9 @@ def old_people(name):
 
 def render(g, r=None, mark=True):
     im = draw(g, T).convert('RGBA')
+    for n, x, y in getattr(r, 'arts', []):
+        a = supplied.remap(n)[0]; im.alpha_composite(a, (x * 16, y * 16))
+        if mark: ImageDraw.Draw(im).rectangle((x * 16, y * 16, x * 16 + a.width - 1, y * 16 + a.height - 1), outline=(120, 220, 255, 255))
     if r: people(im, r, mark, g)
     return im.resize((im.width * K, im.height * K), Image.NEAREST)
 
@@ -140,7 +144,7 @@ def sheet(k):
     d.text((60, 40), f'Sea route {k}: {name}', font=f1, fill=INK)
     d.text((60, 130), f'Today {ow} by {oh}. Proposed {r.w} by {r.h}: about {r.w * r.h // (ow * oh)} times the water. Every square is one the game already has; no new tiles.', font=f2, fill=SOFT)
     y = 220; d.text((60, y), 'Today', font=font(44, True), fill=GOLD); y += 64; o.paste(now.convert('RGB'), (60, y)); y += now.height + 50
-    d.text((60, y), f'Proposed, {r.w} by {r.h}. S7\'s map is kept whole, top left' + (' (east end)' if k == 'D' else '') + '. Ringed in gold: new Trainers and items.', font=font(44, True), fill=GOLD); y += 64
+    d.text((60, y), f'Proposed, {r.w} by {r.h}. S7\'s map is kept whole, top left' + (' (east end)' if k == 'D' else '') + '. Ringed in gold: new Trainers and items. Boxed in blue: pieces from the owner\'s sheets.', font=font(44, True), fill=GOLD); y += 64
     o.paste(new.convert('RGB'), (60, y)); y += new.height + 50
     col = (W - 180) // 2
     y1 = notes(d, 60, y, col, [(i + 1, '', t) for i, t in enumerate(NOTES[k])], 34)

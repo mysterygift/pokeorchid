@@ -13,7 +13,9 @@ They're in `dev_scripts/sevii_sea_routes/mockups/` and are drawn by `compose.py`
 | File | What it shows |
 |---|---|
 | `overview.png` | All four routes at 1x: today on the left, proposed on the right |
-| `route_a.png` to `route_d.png` | Each route at 3x: today, then proposed with the player, Trainers and items, numbered notes, the joins, a walking check and the wild Pokémon |
+| `route_a.png` to `route_d.png` | Each route at 3x: today, then proposed with the player, Trainers and items, numbered notes, the joins, a walking check and the wild Pokémon. Pieces from the owner's sheets are boxed in blue |
+| `supplied_pieces.png` | Every piece cut from the owner's sheets, as cut and on vanilla Emerald colours, at 3x. Drawn by `supplied.py` |
+| `underwater_sample.png` | The sea floor under A today, and the same floor with sheet 2's sand, rocks and kelp, at 3x |
 
 **There are no new tiles.** Every square is one that the game already has:
 
@@ -23,6 +25,38 @@ They're in `dev_scripts/sevii_sea_routes/mockups/` and are drawn by `compose.py`
 - **Grass islets on cliffs, with beaches, tall grass, the big round trees, woods and the white steps:** all laid as Sevii's own land maps lay them. The cliff faces, the shadow they throw on the water and the sand running into the sea are copied square by square from Treasure Beach, Kindle Road, Outcast Island, Water Path, Green Path, Cape Brink, Memorial Pillar, the Meadow, Ruin Valley and the Water Labyrinth. `land.py` explains how.
 
 Because nothing is new, there's no V1 or V2 pass to show.
+
+## Pieces from the owner's sheets
+
+The owner sent three sheets (`dev_scripts/supplied_art/sevii_tilesets_2026-12-25/`) for use around Sevii and under the sea. `supplied.py` cuts pieces from them with the pixels as they are, and treats the sheets' pure white as see-through. Each piece's colours then move one to one onto colours from vanilla Emerald's outdoor tileset palettes, or the Underwater set's for the sea-floor pieces, with no light and dark colours swapped, so the shading is untouched. The mockups show them on top of the vanilla sea-route tiles, boxed in blue. Each needs a palette slot of its own when it's installed, since no single palette the routes load holds its colours. That's still to be worked out.
+
+| Route | Pieces | Where |
+|---|---|---|
+| A | `palm`, `parasol_blue`, `parasol_red` | Driftwood Key's beach, by the picnicker |
+| A | `palm_sand` (twice) | On the tide flats' sandbar and Gull Isle's beach |
+| A | `sailboat` | Moored off the Two Island sandbar |
+| B | `tree_pair`, `tree_small` (twice) | On the shelf under Two Island's cliffs and the channel beach |
+| B | `boulders` | On Kin Isle's south shore |
+| C | `palm`, `palm_sand`, `tree_pair` | On Hoppip Isle: its beaches and in the tall grass |
+| C | `parasol_green` | On the sand spit |
+| C | `sailboat` | Moored on the reach before Five Island |
+| D | `pine_dark` (twice) | On Raven Isle's north knoll |
+| D | `pine` | On Raven Isle's west shore |
+| D | `boulders` | On Raven Isle's east beach, facing Rookery Rocks |
+| Under the sea | `seafloor`, `reef_rocks`, `kelp` | `underwater_sample.png` only: for new dive spots, if the owner wants them (question 4) |
+
+**Not used, and why:**
+
+- `canopy`, the wood seen from above, has 16 colours, one more than a palette holds.
+- `weed_shallows` is flat teal, and sits badly on Emerald's grey-blue shallows.
+- `sea_weeds` swap light and dark on every Underwater colour they could take.
+- The green and red cliff mounds are drawn from above, and don't meet the FRLG cliff faces the islets use.
+- The town pieces belong to towns, not to the sea routes.
+
+**Things for the owner to look at:**
+
+- The pieces have **dark navy outlines** (palms, parasols, sailboat and boulders). Gen 3 outdoor tiles don't, and the house rule is no black outlines. Navy isn't black, but next to Emerald's tiles it reads as a hard line. They're shown as they are, since the rule is to use supplied art as is.
+- The sheet's **sea-floor sand is pale and cool** beside Emerald's purple sea floor (`underwater_sample.png`). The rock walls stay vanilla because the sheet has none that meet them.
 
 ## Lengths against the region map
 
@@ -181,10 +215,12 @@ The build happens only after the owner says yes.
 
 - **Eight Island** goes east of Six Island. D keeps Six Island's join and its own east end exactly as they are, and Water Path isn't touched. A message has gone to the Eight Island session to agree this before anything is built.
 - **The Sevii coordinator** needs to know what changes: four maps and their floors grow, and three offsets move (Three Isle Port, Five Island and Whirl Sea). Its session id didn't resolve, so the note went through the session that started this one.
+- **The owner's sheets:** the Eight Island session has the same sheets. The sea around Six Island (D's east end) uses none of the pieces, so the two maps can't clash there.
 
 ## The owner's questions
 
 1. **C and D are as long as one map can be,** at 32% and 48% of the region-map distance. A and B reach 93% and 80%. Should C and D each get a second map? With one, C would reach about 65% and D about 80%. That means a new map, a new sea floor and a line in the region map's strait code for each.
 2. **Is 16 new Trainers (4 per route) the right number?** Fewer would leave the new islets quieter.
 3. **Do the wild Pokémon suit you?** Absol, Sharpedo, Honchkrow and Weavile aren't from Kanto or Johto, and each could be swapped.
-4. **Should the new water have dive spots of its own?** That would mean one more patch of sea floor on each route, perhaps with an item.
+4. **Should the new water have dive spots of its own?** That would mean one more patch of sea floor on each route, perhaps with an item. If so, should their floors use sheet 2's sand, rocks and kelp (`underwater_sample.png`) or Emerald's own?
+5. **Which of the owner's sheet pieces do you want on the routes?** They're placed in the mockups, boxed in blue. Should the dark outlines stay?

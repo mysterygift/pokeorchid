@@ -144,6 +144,7 @@ class Route:
     def dive(self, cells): self.marks.append(('dive', set(cells)))
     def who(self, name, x, y, frame=0, note=None): self.people.append((name, x, y, frame, note))
     def pin(self, n, x, y): self.pins.append((n, x, y))
+    def art(self, name, x, y): self.__dict__.setdefault('arts', []).append((name, x, y))   # a supplied piece, top left on x, y
 
     def finish(self):
         L, w, h = self.L, self.w, self.h

@@ -50,6 +50,7 @@ def route_a():
     r.who('swimmer_m', 14, 13); r.who('swimmer_f', 25, 11); r.who('tuber_f', 15, 8); r.who('tuber_m', 19, 9)
     r.who('picnicker', 20, 20, 0, 'new'); r.who('bug_catcher', 82, 16, 0, 'new'); r.who('swimmer_f', 54, 17, 0, 'new'); r.who('tuber_f', 128, 22, 0, 'new')
     r.who('ITEM', 22, 8); r.who('ITEM', 8, 7); r.who('ITEM', 88, 9, 0, 'new'); r.who('ITEM', 26, 24, 0, 'new')
+    r.art('parasol_blue', 15, 16); r.art('parasol_red', 20, 15); r.art('palm', 9, 16); r.art('palm_sand', 66, 11); r.art('palm_sand', 91, 12); r.art('sailboat', 133, 12)
     r.player = [(40, 10, 'surf'), (48, 18, 'walk'), (84, 15, 'walk')]
     r.pins = [(1, 14, 22), (2, 50, 13), (3, 80, 11), (4, 108, 17), (5, 130, 22)]
     return r, [(0, y) for y in range(17)], [(143, y) for y in range(17)]
@@ -84,6 +85,7 @@ def route_b():
     r.who('swimmer_f', 11, 15); r.who('swimmer_m', 7, 8); r.who('swimmer_f', 17, 13); r.who('swimmer_m', 31, 16)
     r.who('hiker', 26, 38, 0, 'new'); r.who('swimmer_m', 54, 15, 0, 'new'); r.who('swimmer_f', 64, 40, 0, 'new'); r.who('fisherman', 63, 56, 0, 'new')
     r.who('ITEM', 6, 17); r.who('ITEM', 12, 50, 0, 'new'); r.who('ITEM', 76, 44, 0, 'new')
+    r.art('tree_pair', 61, 0); r.art('tree_small', 47, 3); r.art('boulders', 28, 51); r.art('tree_small', 36, 30)
     r.player = [(42, 15, 'walk'), (66, 30, 'surf'), (30, 40, 'walk')]
     r.pins = [(1, 50, 13), (2, 22, 40), (3, 64, 34), (4, 62, 54)]
     return r, [(x, 0) for x in range(13)], [(83, y) for y in range(42, 64)]
@@ -115,6 +117,7 @@ def route_c():
     r.who('swimmer_m', 11, 10); r.who('swimmer_f', 29, 9); r.who('swimmer_m', 34, 14); r.who('fisherman', 16, 16); r.who('fisherman', 22, 4)
     r.who('picnicker', 24, 46, 0, 'new'); r.who('fisherman', 60, 19, 0, 'new'); r.who('swimmer_f', 62, 46, 0, 'new'); r.who('tuber_m', 84, 59, 0, 'new')
     r.who('ITEM', 25, 18); r.who('ITEM', 24, 5); r.who('ITEM', 8, 60, 0, 'new'); r.who('ITEM', 90, 12, 0, 'new')
+    r.art('palm_sand', 36, 44); r.art('palm', 21, 30); r.art('parasol_green', 57, 15); r.art('sailboat', 86, 47); r.art('tree_pair', 30, 40)
     r.player = [(50, 19, 'walk'), (60, 40, 'surf'), (26, 46, 'walk')]
     r.pins = [(1, 56, 18), (2, 20, 44), (3, 60, 40), (4, 80, 60)]
     return r, [(x, 0) for x in range(0, 38)], [(99, y) for y in range(52, 72)]
@@ -142,6 +145,7 @@ def route_d():
     r.who('swimmer_m', 100, 11); r.who('swimmer_f', 102, 18); r.who('swimmer_m', 104, 8); r.who('swimmer_f', 102, 44); r.who('swimmer_f', 112, 23)
     r.who('black_belt', 46, 22, 0, 'new'); r.who('swimmer_m', 20, 12, 0, 'new'); r.who('swimmer_f', 54, 44, 0, 'new'); r.who('fisherman', 33, 22, 0, 'new')
     r.who('ITEM', 114, 46); r.who('ITEM', 56, 14, 0, 'new'); r.who('ITEM', 8, 30, 0, 'new')
+    r.art('pine_dark', 50, 9); r.art('pine_dark', 54, 10); r.art('pine', 34, 27); r.art('boulders', 56, 29)
     r.player = [(8, 12, 'surf'), (46, 25, 'walk'), (66, 18, 'surf')]
     r.pins = [(1, 16, 24), (2, 46, 20), (3, 50, 44), (4, 66, 18)]
     return r, [(0, y) for y in range(4, 14)], [(119, y) for y in range(8)]
