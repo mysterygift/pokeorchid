@@ -686,3 +686,4 @@ gSpecials::
 	def_special ClimbRace_Resume
 	def_special ClimbRace_IsOn
 	def_special ClimbRace_Result
+	def_special ShowPermitCertification, waitstate=1

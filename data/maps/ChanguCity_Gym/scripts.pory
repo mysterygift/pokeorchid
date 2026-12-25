@@ -310,6 +310,8 @@ script ChanguCity_Gym_EventScript_Defeated {
     waitmessage
     msgbox(format("Larry: I'll have the doors left open and the lift unlocked. It's less work for everybody."))
     msgbox(format("Larry: That Badge lets your Pokémon use Waterfall outside of battle, too.\pI've never needed to."))
+    setvar(VAR_0x8004, 4)
+    call(Common_EventScript_StampPermit)          // the Permit's stamp page (G2)
     msgbox(ChanguCity_Gym_Text_Post)
     release
     end

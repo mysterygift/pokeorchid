@@ -236,10 +236,14 @@ SenokoCity_Gym_EventScript_Defeated_1:
 # 139 "data/maps/SenokoCity_Gym/scripts.pory"
 	closemessage
 # 140 "data/maps/SenokoCity_Gym/scripts.pory"
-	call SenokoCity_Gym_EventScript_LightAll
+	setvar VAR_0x8004, 2
 # 141 "data/maps/SenokoCity_Gym/scripts.pory"
-	msgbox SenokoCity_Gym_Text_Post
+	call Common_EventScript_StampPermit
 # 142 "data/maps/SenokoCity_Gym/scripts.pory"
+	call SenokoCity_Gym_EventScript_LightAll
+# 143 "data/maps/SenokoCity_Gym/scripts.pory"
+	msgbox SenokoCity_Gym_Text_Post
+# 144 "data/maps/SenokoCity_Gym/scripts.pory"
 	release
 	end
 
@@ -250,181 +254,181 @@ SenokoCity_Gym_EventScript_Defeated_2:
 
 
 SenokoCity_Gym_EventScript_LightAll::
-# 147 "data/maps/SenokoCity_Gym/scripts.pory"
-	playse SE_SWITCH
-# 148 "data/maps/SenokoCity_Gym/scripts.pory"
-	delay 20
 # 149 "data/maps/SenokoCity_Gym/scripts.pory"
-	callnative SenokoGym_LightAll
+	playse SE_SWITCH
 # 150 "data/maps/SenokoCity_Gym/scripts.pory"
-	call SenokoCity_Gym_EventScript_Flicker
+	delay 20
 # 151 "data/maps/SenokoCity_Gym/scripts.pory"
+	callnative SenokoGym_LightAll
+# 152 "data/maps/SenokoCity_Gym/scripts.pory"
+	call SenokoCity_Gym_EventScript_Flicker
+# 153 "data/maps/SenokoCity_Gym/scripts.pory"
 	delay 40
 	return
 
 
 SenokoCity_Gym_EventScript_Guide::
-# 170 "data/maps/SenokoCity_Gym/scripts.pory"
-	lock
-# 171 "data/maps/SenokoCity_Gym/scripts.pory"
-	faceplayer
 # 172 "data/maps/SenokoCity_Gym/scripts.pory"
+	lock
+# 173 "data/maps/SenokoCity_Gym/scripts.pory"
+	faceplayer
+# 174 "data/maps/SenokoCity_Gym/scripts.pory"
 	compare VAR_POWER_PLANT_STORY, POWER_PLANT_BANG
 	goto_if_ge SenokoCity_Gym_EventScript_Guide_3
 SenokoCity_Gym_EventScript_Guide_1:
-# 177 "data/maps/SenokoCity_Gym/scripts.pory"
-	callnative SenokoGym_ReadBoard
-# 178 "data/maps/SenokoCity_Gym/scripts.pory"
-	switch VAR_RESULT
 # 179 "data/maps/SenokoCity_Gym/scripts.pory"
+	callnative SenokoGym_ReadBoard
+# 180 "data/maps/SenokoCity_Gym/scripts.pory"
+	switch VAR_RESULT
+# 181 "data/maps/SenokoCity_Gym/scripts.pory"
 	case 0, SenokoCity_Gym_EventScript_Guide_8
-# 185 "data/maps/SenokoCity_Gym/scripts.pory"
+# 187 "data/maps/SenokoCity_Gym/scripts.pory"
 	case 1, SenokoCity_Gym_EventScript_Guide_9
-# 188 "data/maps/SenokoCity_Gym/scripts.pory"
+# 190 "data/maps/SenokoCity_Gym/scripts.pory"
 	case 2, SenokoCity_Gym_EventScript_Guide_10
 SenokoCity_Gym_EventScript_Guide_6:
-# 192 "data/maps/SenokoCity_Gym/scripts.pory"
+# 194 "data/maps/SenokoCity_Gym/scripts.pory"
 	release
 	end
 
 SenokoCity_Gym_EventScript_Guide_2:
-# 173 "data/maps/SenokoCity_Gym/scripts.pory"
+# 175 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Guide_Text_0
-# 174 "data/maps/SenokoCity_Gym/scripts.pory"
+# 176 "data/maps/SenokoCity_Gym/scripts.pory"
 	release
 	end
 
 SenokoCity_Gym_EventScript_Guide_3:
-# 172 "data/maps/SenokoCity_Gym/scripts.pory"
+# 174 "data/maps/SenokoCity_Gym/scripts.pory"
 	compare VAR_POWER_PLANT_STORY, POWER_PLANT_SAVED
 	goto_if_lt SenokoCity_Gym_EventScript_Guide_2
 	goto SenokoCity_Gym_EventScript_Guide_1
 
 SenokoCity_Gym_EventScript_Guide_8:
-# 180 "data/maps/SenokoCity_Gym/scripts.pory"
+# 182 "data/maps/SenokoCity_Gym/scripts.pory"
 	goto_if_set FLAG_BADGE05_GET, SenokoCity_Gym_EventScript_Guide_11
-# 183 "data/maps/SenokoCity_Gym/scripts.pory"
+# 185 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Guide_Text_2
 	goto SenokoCity_Gym_EventScript_Guide_6
 
 SenokoCity_Gym_EventScript_Guide_9:
-# 186 "data/maps/SenokoCity_Gym/scripts.pory"
+# 188 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Guide_Text_3, MSGBOX_YESNO
-# 187 "data/maps/SenokoCity_Gym/scripts.pory"
+# 189 "data/maps/SenokoCity_Gym/scripts.pory"
 	goto SenokoCity_Gym_EventScript_Reset
 	goto SenokoCity_Gym_EventScript_Guide_6
 
 SenokoCity_Gym_EventScript_Guide_10:
-# 189 "data/maps/SenokoCity_Gym/scripts.pory"
+# 191 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Guide_Text_4, MSGBOX_YESNO
-# 190 "data/maps/SenokoCity_Gym/scripts.pory"
+# 192 "data/maps/SenokoCity_Gym/scripts.pory"
 	goto SenokoCity_Gym_EventScript_Reset
 	goto SenokoCity_Gym_EventScript_Guide_6
 
 SenokoCity_Gym_EventScript_Guide_11:
-# 181 "data/maps/SenokoCity_Gym/scripts.pory"
+# 183 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Guide_Text_1
 	goto SenokoCity_Gym_EventScript_Guide_6
 
 
 SenokoCity_Gym_EventScript_Reset::
-# 197 "data/maps/SenokoCity_Gym/scripts.pory"
+# 199 "data/maps/SenokoCity_Gym/scripts.pory"
 	closemessage
-# 198 "data/maps/SenokoCity_Gym/scripts.pory"
+# 200 "data/maps/SenokoCity_Gym/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq SenokoCity_Gym_EventScript_Reset_2
 SenokoCity_Gym_EventScript_Reset_1:
-# 204 "data/maps/SenokoCity_Gym/scripts.pory"
+# 206 "data/maps/SenokoCity_Gym/scripts.pory"
 	release
 	end
 
 SenokoCity_Gym_EventScript_Reset_2:
-# 199 "data/maps/SenokoCity_Gym/scripts.pory"
-	playse SE_SWITCH
-# 200 "data/maps/SenokoCity_Gym/scripts.pory"
-	callnative SenokoGym_Reset
 # 201 "data/maps/SenokoCity_Gym/scripts.pory"
-	delay 30
+	playse SE_SWITCH
 # 202 "data/maps/SenokoCity_Gym/scripts.pory"
+	callnative SenokoGym_Reset
+# 203 "data/maps/SenokoCity_Gym/scripts.pory"
+	delay 30
+# 204 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Reset_Text_0
 	goto SenokoCity_Gym_EventScript_Reset_1
 
 
 SenokoCity_Gym_EventScript_Nizam::
-# 211 "data/maps/SenokoCity_Gym/scripts.pory"
+# 213 "data/maps/SenokoCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_NIZAM, SenokoCity_Gym_Text_NizamIntro, SenokoCity_Gym_Text_NizamDefeat
-# 212 "data/maps/SenokoCity_Gym/scripts.pory"
+# 214 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Nizam_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 SenokoCity_Gym_EventScript_HuiMin::
-# 225 "data/maps/SenokoCity_Gym/scripts.pory"
+# 227 "data/maps/SenokoCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_HUI_MIN, SenokoCity_Gym_Text_HuiMinIntro, SenokoCity_Gym_Text_HuiMinDefeat
-# 226 "data/maps/SenokoCity_Gym/scripts.pory"
+# 228 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_HuiMin_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 SenokoCity_Gym_EventScript_Velu::
-# 239 "data/maps/SenokoCity_Gym/scripts.pory"
+# 241 "data/maps/SenokoCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_VELU, SenokoCity_Gym_Text_VeluIntro, SenokoCity_Gym_Text_VeluDefeat
-# 240 "data/maps/SenokoCity_Gym/scripts.pory"
+# 242 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Velu_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 SenokoCity_Gym_EventScript_Danial::
-# 253 "data/maps/SenokoCity_Gym/scripts.pory"
+# 255 "data/maps/SenokoCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_DANIAL, SenokoCity_Gym_Text_DanialIntro, SenokoCity_Gym_Text_DanialDefeat
-# 254 "data/maps/SenokoCity_Gym/scripts.pory"
+# 256 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Danial_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 SenokoCity_Gym_EventScript_KokWai::
-# 267 "data/maps/SenokoCity_Gym/scripts.pory"
+# 269 "data/maps/SenokoCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_KOK_WAI, SenokoCity_Gym_Text_KokWaiIntro, SenokoCity_Gym_Text_KokWaiDefeat
-# 268 "data/maps/SenokoCity_Gym/scripts.pory"
+# 270 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_KokWai_Text_0, MSGBOX_AUTOCLOSE
 	end
 
 
 SenokoCity_Gym_EventScript_Rematch::
-# 283 "data/maps/SenokoCity_Gym/scripts.pory"
-	lock
-# 284 "data/maps/SenokoCity_Gym/scripts.pory"
-	faceplayer
 # 285 "data/maps/SenokoCity_Gym/scripts.pory"
+	lock
+# 286 "data/maps/SenokoCity_Gym/scripts.pory"
+	faceplayer
+# 287 "data/maps/SenokoCity_Gym/scripts.pory"
 	goto_if_set FLAG_DAILY_REMATCH_MO, SenokoCity_Gym_EventScript_Rematch_2
-# 290 "data/maps/SenokoCity_Gym/scripts.pory"
+# 292 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Rematch_Text_1, MSGBOX_YESNO
-# 291 "data/maps/SenokoCity_Gym/scripts.pory"
+# 293 "data/maps/SenokoCity_Gym/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq SenokoCity_Gym_EventScript_Rematch_5
-# 296 "data/maps/SenokoCity_Gym/scripts.pory"
-	closemessage
-# 297 "data/maps/SenokoCity_Gym/scripts.pory"
-	trainerbattle_no_intro TRAINER_LEADER_MO_2, SenokoCity_Gym_Text_RematchDefeat
 # 298 "data/maps/SenokoCity_Gym/scripts.pory"
-	setflag FLAG_DAILY_REMATCH_MO
+	closemessage
 # 299 "data/maps/SenokoCity_Gym/scripts.pory"
-	msgbox SenokoCity_Gym_EventScript_Rematch_Text_3
+	trainerbattle_no_intro TRAINER_LEADER_MO_2, SenokoCity_Gym_Text_RematchDefeat
 # 300 "data/maps/SenokoCity_Gym/scripts.pory"
+	setflag FLAG_DAILY_REMATCH_MO
+# 301 "data/maps/SenokoCity_Gym/scripts.pory"
+	msgbox SenokoCity_Gym_EventScript_Rematch_Text_3
+# 302 "data/maps/SenokoCity_Gym/scripts.pory"
 	release
 	end
 
 SenokoCity_Gym_EventScript_Rematch_2:
-# 286 "data/maps/SenokoCity_Gym/scripts.pory"
+# 288 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Rematch_Text_0
-# 287 "data/maps/SenokoCity_Gym/scripts.pory"
+# 289 "data/maps/SenokoCity_Gym/scripts.pory"
 	release
 	end
 
 SenokoCity_Gym_EventScript_Rematch_5:
-# 292 "data/maps/SenokoCity_Gym/scripts.pory"
+# 294 "data/maps/SenokoCity_Gym/scripts.pory"
 	msgbox SenokoCity_Gym_EventScript_Rematch_Text_2
-# 293 "data/maps/SenokoCity_Gym/scripts.pory"
+# 295 "data/maps/SenokoCity_Gym/scripts.pory"
 	release
 	end
 
@@ -473,19 +477,19 @@ SenokoCity_Gym_EventScript_Defeated_Text_1:
 	.string "my Gym. All generators online!$"
 
 SenokoCity_Gym_EventScript_Guide_Text_0:
-# 173 "data/maps/SenokoCity_Gym/scripts.pory"
+# 175 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Did the whole Gym just go dark, or was\n"
 	.string "that me?\p"
 	.string "Mo went straight out. I've never seen\n"
 	.string "him run before.$"
 
 SenokoCity_Gym_EventScript_Guide_Text_1:
-# 181 "data/maps/SenokoCity_Gym/scripts.pory"
+# 183 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Same board, same 6 MW. Mo's waiting at\n"
 	.string "the far end!$"
 
 SenokoCity_Gym_EventScript_Guide_Text_2:
-# 183 "data/maps/SenokoCity_Gym/scripts.pory"
+# 185 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Hey, Challenger! Mo, who uses\n"
 	.string "Electric-type Pokémon, runs the\l"
 	.string "National Grid. This floor is a model of\l"
@@ -498,131 +502,131 @@ SenokoCity_Gym_EventScript_Guide_Text_2:
 	.string "types hard, but mind Mo's Rotom!$"
 
 SenokoCity_Gym_EventScript_Guide_Text_3:
-# 186 "data/maps/SenokoCity_Gym/scripts.pory"
+# 188 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "In a muddle? I can put the board back\n"
 	.string "as it was when you came in. Shall I?$"
 
 SenokoCity_Gym_EventScript_Guide_Text_4:
-# 189 "data/maps/SenokoCity_Gym/scripts.pory"
+# 191 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "That's the fifth Badge, and the whole\n"
 	.string "of Tosa's lit up!\p"
 	.string "Want another go at the board? I can\n"
 	.string "switch everything off again. Shall I?$"
 
 SenokoCity_Gym_EventScript_Reset_Text_0:
-# 202 "data/maps/SenokoCity_Gym/scripts.pory"
+# 204 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "There. Only Tosa Port has power now.$"
 
 SenokoCity_Gym_EventScript_Nizam_Text_0:
-# 212 "data/maps/SenokoCity_Gym/scripts.pory"
+# 214 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Moongrove uses 2 MW. Once you're past\n"
 	.string "it, ask yourself if you still need it.$"
 
 SenokoCity_Gym_EventScript_HuiMin_Text_0:
-# 226 "data/maps/SenokoCity_Gym/scripts.pory"
+# 228 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Did you start the turbine? Once it's\n"
 	.string "turning it never stops, even if Timah\l"
 	.string "goes dark again.$"
 
 SenokoCity_Gym_EventScript_Velu_Text_0:
-# 240 "data/maps/SenokoCity_Gym/scripts.pory"
+# 242 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Everybody tries the switch to\n"
 	.string "Pinestamp. Go and look at what it costs\l"
 	.string "you.$"
 
 SenokoCity_Gym_EventScript_Danial_Text_0:
-# 254 "data/maps/SenokoCity_Gym/scripts.pory"
+# 256 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "The switch over there lights Senoko.\n"
 	.string "But lighting it and getting there are\l"
 	.string "two different things.$"
 
 SenokoCity_Gym_EventScript_KokWai_Text_0:
-# 268 "data/maps/SenokoCity_Gym/scripts.pory"
+# 270 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Eight megawatts for a whole region, and\n"
 	.string "you made it work. I'll put that in my\l"
 	.string "report.$"
 
 SenokoCity_Gym_EventScript_Rematch_Text_0:
-# 286 "data/maps/SenokoCity_Gym/scripts.pory"
+# 288 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "My team's recharging. The overnight\n"
 	.string "rate's cheaper. Tomorrow!$"
 
 SenokoCity_Gym_EventScript_Rematch_Text_1:
-# 290 "data/maps/SenokoCity_Gym/scripts.pory"
+# 292 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Wahahah! The Champion! The turbines\n"
 	.string "are flat out today. Want the full\l"
 	.string "voltage again?$"
 
 SenokoCity_Gym_EventScript_Rematch_Text_2:
-# 292 "data/maps/SenokoCity_Gym/scripts.pory"
+# 294 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Fine, fine. I'll keep it on standby.$"
 
 SenokoCity_Gym_EventScript_Rematch_Text_3:
-# 299 "data/maps/SenokoCity_Gym/scripts.pory"
+# 301 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Come back tomorrow. I'll have the grid\n"
 	.string "charged up again.$"
 
 SenokoCity_Gym_Text_Intro::
-# 155 "data/maps/SenokoCity_Gym/scripts.pory"
+# 157 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "I keep the lights on across the whole\n"
 	.string "of Tosa. Let's see if you can handle the\l"
 	.string "full voltage!$"
 
 SenokoCity_Gym_Text_Defeat::
-# 159 "data/maps/SenokoCity_Gym/scripts.pory"
+# 161 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Wahahah! You've short-circuited me!$"
 
 SenokoCity_Gym_Text_Post::
-# 163 "data/maps/SenokoCity_Gym/scripts.pory"
+# 165 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Every turbine on the hill turns a little\n"
 	.string "faster when a good battle's going on.$"
 
 SenokoCity_Gym_Text_NizamIntro::
-# 216 "data/maps/SenokoCity_Gym/scripts.pory"
+# 218 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "The lights are on in Moongrove! Now I\n"
 	.string "can see who I'm battling!$"
 
 SenokoCity_Gym_Text_NizamDefeat::
-# 220 "data/maps/SenokoCity_Gym/scripts.pory"
+# 222 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Lights out for me.$"
 
 SenokoCity_Gym_Text_HuiMinIntro::
-# 230 "data/maps/SenokoCity_Gym/scripts.pory"
+# 232 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "I was having a picnic under the turbine\n"
 	.string "when the power went. My Pokémon are\l"
 	.string "fully charged, though!$"
 
 SenokoCity_Gym_Text_HuiMinDefeat::
-# 234 "data/maps/SenokoCity_Gym/scripts.pory"
+# 236 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "And now they're flat.$"
 
 SenokoCity_Gym_Text_VeluIntro::
-# 244 "data/maps/SenokoCity_Gym/scripts.pory"
+# 246 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "You put my crane back on? Then I owe\n"
 	.string "you something. How about a battle?$"
 
 SenokoCity_Gym_Text_VeluDefeat::
-# 248 "data/maps/SenokoCity_Gym/scripts.pory"
+# 250 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "That's me unloaded.$"
 
 SenokoCity_Gym_Text_DanialIntro::
-# 258 "data/maps/SenokoCity_Gym/scripts.pory"
+# 260 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "My amp's working again! You can be my\n"
 	.string "first audience!$"
 
 SenokoCity_Gym_Text_DanialDefeat::
-# 262 "data/maps/SenokoCity_Gym/scripts.pory"
+# 264 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "No encore, then.$"
 
 SenokoCity_Gym_Text_KokWaiIntro::
-# 272 "data/maps/SenokoCity_Gym/scripts.pory"
+# 274 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "I check the National Grid's bills, and\n"
 	.string "yours is adding up fast. Let's settle it!$"
 
 SenokoCity_Gym_Text_KokWaiDefeat::
-# 276 "data/maps/SenokoCity_Gym/scripts.pory"
+# 278 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Paid in full.$"
 
 SenokoCity_Gym_Text_RematchDefeat::
-# 304 "data/maps/SenokoCity_Gym/scripts.pory"
+# 306 "data/maps/SenokoCity_Gym/scripts.pory"
 	.string "Wahahah! Short-circuited twice!$"

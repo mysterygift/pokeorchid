@@ -137,6 +137,8 @@ script SenokoCity_Gym_EventScript_Defeated {
     waitmessage
     msgbox(format("With that Badge, your Pokémon can use Surf outside of battle.\pAnd nobody walks home in the dark from my Gym. All generators online!"))
     closemessage
+    setvar(VAR_0x8004, 2)
+    call(Common_EventScript_StampPermit)          // the Permit's stamp page (G2)
     call(SenokoCity_Gym_EventScript_LightAll)
     msgbox(SenokoCity_Gym_Text_Post)
     release
