@@ -349,8 +349,14 @@ The Wavebreak voyage idea is dropped. **The owner's story, 25 December:**
   `include/config/wild_encounter.h`. It's set to 0 (off) today, so it needs one of the free flags. Set it for the
   first three battles and clear it for the last. Trainer battles already refuse Poké Balls.
 
-**Still to decide while building:** which map on Six Island's south takes the crater; what makes the meteorite fall; and
-whether a form that is fainted or run from comes back the same way.
+**Where (from the Sevii session, 25 December):** the free spot is the southern part of **Ruin Valley**
+(`SixIsland_RuinValley`, south-east), which is still FireRed's layout. The Dotted Hole at (24, 24) is the way down to
+Faba's lab, so keep clear of it. The islet just south of Six Island is Nine Island with Navel Rock, so not there. The
+originals should change only a little, so the crater is either a small change to Ruin Valley or its own little map off
+it.
+
+**Still to decide while building:** what makes the meteorite fall, and whether a form that is fainted or run from comes
+back the same way.
 
 **Item ids:** the Wish Tag needs one, and there are none free, so it takes the place of an unused vanilla key item (like
 the Import License and the receipt in section 9).
