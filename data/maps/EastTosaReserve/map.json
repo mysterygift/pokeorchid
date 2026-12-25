@@ -52,7 +52,15 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 36,
+      "y": 76,
+      "elevation": 3,
+      "dest_map": "MAP_BURA_CITY_EAST_TOSA_RESERVE_GATEWAY",
+      "dest_warp_id": "1"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

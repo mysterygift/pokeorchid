@@ -186,6 +186,13 @@
       "elevation": 0,
       "dest_map": "MAP_BURA_CITY_LIBRARY",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_BURA_CITY_EAST_TOSA_RESERVE_GATEWAY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -2,7 +2,6 @@
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "fieldmap.h"
-#include "field_camera.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
 #include "desalination_plant.h"
@@ -249,6 +248,25 @@ static const struct ConnectionStandIn sConnectionStandIns[] =
 {
     {LAYOUT_BURA_CITY, 2, 1, 14, 6},
 };
+
+// Crossing to or from a map listed above loads the other tileset under the screen that's already drawn, whose blocks
+// still have the old tileset's tile numbers (the gatehouse across Bura's north join, the stand-ins). From CameraUpdate,
+// which then draws the whole view again, as for the Pinestamp ranch (Ranch_IsAtSeam)
+bool32 ConnectionStandIns_IsAtSeam(void)
+{
+    static EWRAM_DATA u16 sLastLayout = 0;
+    u32 i, last = sLastLayout;
+
+    sLastLayout = gMapHeader.mapLayoutId;
+    if (last == sLastLayout)
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sConnectionStandIns); i++)
+    {
+        if (sConnectionStandIns[i].layoutId == last || sConnectionStandIns[i].layoutId == sLastLayout)
+            return TRUE;
+    }
+    return FALSE;
+}
 
 #define METATILE_FOREST_CROWN_LEFT  0x1D4
 #define METATILE_FOREST_TRUNK_LEFT  0x1E4
@@ -879,8 +897,8 @@ bool8 CameraMove(s32 x, s32 y)
         gSaveBlock1Ptr->pos.x += x;
         gSaveBlock1Ptr->pos.y += y;
         MoveMapViewToBackup(direction);
-        if (ApplyConnectionStandIns())     // the old screen came across with the old map's cells: draw it again
-            DrawWholeMapView();
+        ApplyConnectionStandIns();         // the old screen came across with the old map's cells; CameraUpdate draws it
+                                           // again (ConnectionStandIns_IsAtSeam)
     }
 
     return gCamera.active;

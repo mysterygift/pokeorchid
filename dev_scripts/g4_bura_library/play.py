@@ -9,9 +9,11 @@ G3_RUNNER / G3_PORT as in dev_scripts/g3_city_hall/play.py, for a private port. 
   3  today's paper: the hawkers at first, then the newest story news as its flags are set
   4  the reader's trade: she asks for a Psyduck, and "No" leaves her be
   5  the room's collision against the layout: shelves and desks block, the rugs don't
-  7  through the north entrance into Bura; Bura, the Reserve, Route 309 and East Tosa Reserve 2 draw their neighbours as the
-     files say (the library's cells are the forest only from the Reserve)
-  6  outside: Bura's warp 10 at the library door, in and out again; then from East Tosa Reserve's south edge the library's cells are the forest
+  6  outside: Bura's warp 10 at the library door, in and out again; then up Bura's road into the gatehouse's front door,
+     through, and out of its back door into East Tosa Reserve; from the Reserve's south edge the library's cells are the forest
+  7  across the join on the strip east of the gatehouse, both ways; back through the gatehouse into Bura; Route 309 and East
+     Tosa Reserve 2. At every stop the map buffer against the files (and their stand-ins) and every block on screen against
+     the current map's tileset, down to the tile numbers in the three BG tilemaps
 """
 import json
 import os
@@ -104,6 +106,61 @@ def buffer_vs_files(folder):
                 want[(X, Y)] = v
     off = [(k, hex(v), hex(live[k[1] * bw + k[0]])) for k, v in want.items() if live[k[1] * bw + k[0]] & 0xFFF != v & 0xFFF]
     return len(want), off, stood, names
+
+
+MAPS = {}
+for _gi, _gname in enumerate(G["group_order"]):
+    for _ni, _folder in enumerate(G[_gname]):
+        MAPS[(_gi, _ni)] = _folder
+TSDIR = {"gTileset_General": "data/tilesets/primary/general", "gTileset_BuraCity": "data/tilesets/secondary/bura_city",
+         "gTileset_TosaReserve": "data/tilesets/secondary/tosa_reserve"}
+
+
+def _set(name):
+    d = os.path.join(WT, TSDIR[name])
+    raw = open(os.path.join(d, "metatiles.bin"), "rb").read()
+    att = open(os.path.join(d, "metatile_attributes.bin"), "rb").read()
+    return ([struct.unpack("<8H", raw[i:i + 16]) for i in range(0, len(raw), 16)],
+            struct.unpack("<%dH" % (len(att) // 2), att))
+
+
+TILESETS = {}
+for _folder in ("BuraCity", "EastTosaReserve", "Route309", "EastTosaReserve2"):
+    _L = LAYOUTS[json.load(open(os.path.join(WT, "data/maps", _folder, "map.json")))["layout"]]
+    TILESETS[_folder] = (_L["primary_tileset"], _L["secondary_tileset"])
+
+
+def tilemap_vs_tileset(folder):
+    """every metatile on screen (15 x 11) in the three BG tilemap buffers against what the current map's tilesets say for
+    its cell in the live buffer: a block left over from the other side of a seam has the other tileset's tile numbers"""
+    prim, sec = TILESETS[folder]
+    if prim not in TSDIR or sec not in TSDIR:
+        return 0, ["no files for %s / %s" % (prim, sec)]
+    (pm, pa), (sm, sa) = _set(prim), _set(sec)
+    bw, bh, ptr = struct.unpack("<iiI", e.read(e.sym("gBackupMapLayout"), 12))
+    live = struct.unpack("<%dH" % (bw * bh), e.read(ptr, bw * bh * 2))
+    xt, yt = e.read(e.sym("sFieldCameraOffset") + 2, 2)
+    bg = {n: struct.unpack("<1024H", e.read(e.r32("gOverworldTilemapBuffer_Bg%d" % n), 2048)) for n in (1, 2, 3)}
+    px, py = g.pos()[:2]
+    bad, n = [], 0
+    for i in range(11):
+        for j in range(15):
+            x, y = px + j, py + i
+            mid = live[y * bw + x] & 0x3FF
+            ents, attr = (pm[mid], pa[mid]) if mid < 512 else (sm[mid - 512], sa[mid - 512])
+            layer = attr >> 12 & 0xF
+            if layer == 0:
+                want = {3: (0x3014,) * 4, 2: ents[:4], 1: ents[4:]}
+            elif layer == 1:
+                want = {3: ents[:4], 2: ents[4:], 1: (0,) * 4}
+            else:
+                want = {3: ents[:4], 2: (0,) * 4, 1: ents[4:]}
+            o = ((yt + 2 * i) % 32) * 32 + (xt + 2 * j) % 32
+            spots = (o, o + 1, o + 32, o + 33)
+            n += 1
+            if any(tuple(bg[b][k] for k in spots) != tuple(want[b]) for b in (1, 2, 3)):
+                bad.append((x - 7, y - 7, hex(mid)))
+    return n, bad
 
 
 log = ES.log
@@ -219,12 +276,46 @@ log(p[2:] == (ES.GROUP, ES.NUM["BuraCity"]) and p[:2] in ((8, 6), (8, 7)), "and 
 # no wild battles in the Reserve's long grass: the lead at level 100 and Repel steps (as emu_sevii's t_surf)
 e.w8(e.r32("gPlayerPartyPtr") + 0x54, 100)
 e.write(g.sb1() + 0x139C + (0x4021 - 0x4000) * 2, struct.pack("<H", 999))
-ok = ES.walk_to(g, "BuraCity", (18, 0))
-for _ in range(3):
-    g.step("UP")
+
+
+def where():
+    p = g.pos()
+    return p[:2], MAPS.get(p[2:])
+
+
+def through(d, n=1, frames=150):
+    for _ in range(n):
+        g.step(d)
+    g.wait(frames)
+    return where()
+
+
+def report(label, folder, stood_want):
+    """the map buffer against the files, and the screen's tilemap against the current tileset"""
+    n, off, stood, names = buffer_vs_files(folder)
+    cells, bad = tilemap_vs_tileset(folder)
+    log(not off and stood == stood_want and not bad,
+        "%s: buffer %d cells against the files (%s), %d off, %d stand-ins; screen %d cells against %s, %d stale %s" % (
+            label, n, ", ".join(names), len(off), stood, cells, TILESETS[folder][1], len(bad), bad[:3]))
+
+
+# 6b  Bura -> the gatehouse's front door -> inside -> its back door -> East Tosa Reserve
+ok = ES.walk_to(g, "BuraCity", (20, 3))
 g.wait(30)
-g.shot("05a_reserve_gap")
-p = g.pos()
+g.shot("08_bura_gatehouse")
+report("Bura at the gatehouse's front (20, 3)", "BuraCity", 0)
+at = through("UP")
+log(at[1] == "BuraCity_EastTosaReserve_Gateway" and at[0] in ((4, 9), (4, 8)), "in at the front door: %s" % (at,))
+g.shot("09_gatehouse_inside")
+ok = ES.walk_to(g, "BuraCity_EastTosaReserve_Gateway", (4, 2))
+at = through("UP", frames=240)
+if at[1] == "BuraCity_EastTosaReserve_Gateway":
+    at = through("UP", frames=240)
+log(at == ((36, 76), "EastTosaReserve"), "out at the back door, on the Reserve's side: %s" % (at,))
+at = through("UP", frames=30)
+g.shot("10_reserve_back_door")
+report("East Tosa Reserve at the back door %s" % (at[0],), "EastTosaReserve", 13 * 6)
+# 6c  the treeline still covers the library from the Reserve's south edge
 edge = ES.walk_to(g, "EastTosaReserve", (24, 77))
 g.wait(30)
 g.shot("05b_reserve_edge")
@@ -233,31 +324,45 @@ live = struct.unpack("<%dH" % (w * h), e.read(ptr, w * h * 2))
 # Bura's (bx, by) is the Reserve's (bx + 16, 80 + by); the buffer has 7 cells of margin
 cells = {(bx, by): live[(80 + by + 7) * w + bx + 16 + 7] & 0x3FF for bx in range(2, 15) for by in range(1, 7)}
 trees = all(v == (0x1E4 if by & 1 else 0x1D4) + (bx & 1) for (bx, by), v in cells.items())
-log(ok and edge and p[3] != ES.NUM["BuraCity"] and trees,
-    "from East Tosa Reserve the library's cells are the treeline: %s (shots 05a, 05b, at %s)" % (trees, g.pos()[:2]))
-# 7  into Bura through the north entrance; every map on either side draws its neighbours as the files say
-n, off, stood, names = buffer_vs_files("EastTosaReserve")
-log(not off and stood == 13 * 6, "East Tosa Reserve: %d cells against the files (%s), %d off, %d stand-ins %s" % (
-    n, ", ".join(names), len(off), stood, off[:4]))
-ES.walk_to(g, "EastTosaReserve", (34, 79))
-g.step("DOWN")
+log(edge and trees, "from East Tosa Reserve the library's cells are the treeline: %s (shot 05b, at %s)" % (trees, g.pos()[:2]))
+report("East Tosa Reserve at its south edge (24, 77)", "EastTosaReserve", 13 * 6)
+# 7a  across the join itself, on the strip east of the gatehouse: the screen is drawn again in the new tileset
+ok = ES.walk_to(g, "EastTosaReserve", (41, 79))
+at = through("DOWN", frames=30)
+g.shot("11_strip_into_bura")
+log(ok and at == ((25, 0), "BuraCity"), "down the strip into Bura: %s" % (at,))
+report("Bura on the strip (25, 0), the gatehouse beside it", "BuraCity", 0)
+at = through("UP", frames=30)
+g.shot("12_strip_into_reserve")
+log(at == ((41, 79), "EastTosaReserve"), "and up again into the Reserve: %s" % (at,))
+report("East Tosa Reserve on the strip (41, 79)", "EastTosaReserve", 13 * 6)
+# 7b  back through the gatehouse into Bura
+ok = ES.walk_to(g, "EastTosaReserve", (36, 75))
+at = through("DOWN", frames=30)
+if at[1] == "EastTosaReserve":
+    at = through("DOWN", frames=150)
+log(at[1] == "BuraCity_EastTosaReserve_Gateway" and at[0] in ((4, 1), (4, 2)), "in at the back door: %s" % (at,))
+ok = ES.walk_to(g, "BuraCity_EastTosaReserve_Gateway", (4, 8))
+at = through("DOWN", frames=150)
+if at[1] == "BuraCity_EastTosaReserve_Gateway":
+    at = through("DOWN", frames=150)
 g.wait(60)
+at = where()
 g.shot("06_into_bura")
-p = g.pos()
-n, off, stood, names = buffer_vs_files("BuraCity")
-log(p[3] == ES.NUM["BuraCity"] and p[1] <= 1 and not off and not stood,
-    "through the north entrance into Bura at %s: %d cells against the files (%s), %d off %s" % (p, n, ", ".join(names), len(off), off[:4]))
+log(at == ((20, 3), "BuraCity"), "out of the front door onto Bura's road: %s" % (at,))
+report("Bura out of the front door", "BuraCity", 0)
+# 7c  Bura's other neighbours as before
 for folder, goal, d in (("Route309", (0, 16), "LEFT"), ("EastTosaReserve2", (39, 16), "RIGHT")):
     ok = ES.walk_to(g, "BuraCity", goal)
     g.step(d), g.step(d)
     g.wait(60)
     p = g.pos()
-    n, off, stood, names = buffer_vs_files(folder)
     g.shot("07_%s" % folder)
-    log(ok and p[3] != ES.NUM["BuraCity"] and not off and not stood,
-        "%s at %s: %d cells against the files (%s), %d off %s" % (folder, p, n, ", ".join(names), len(off), off[:4]))
+    log(ok and p[3] != ES.NUM["BuraCity"], "into %s at %s" % (folder, p))
+    report(folder, folder, 0)
     for _ in range(3):
         g.step("RIGHT" if d == "LEFT" else "LEFT")
     g.wait(60)
+report("back in Bura", "BuraCity", 0)
 
 print("\n%d of %d passed" % (sum(ok for ok, _ in ES.RESULTS), len(ES.RESULTS)))
