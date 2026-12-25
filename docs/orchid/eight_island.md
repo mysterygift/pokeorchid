@@ -893,7 +893,9 @@ Each phase ends on dev, tested headless.
 
 Nothing. Every question has an answer.
 
-### What I've guessed (to check with the owner)
+### My guesses, confirmed
+
+The owner, 25 Dec: "yes all seven guesses are correct btw". These seven are decided:
 
 - **The Orchard Avenue buyer.** There's no relic buyer there today. I've made it the Antiques shopkeeper, with a new "Sell relics"
   service at half Billy's prices.
@@ -905,5 +907,8 @@ Nothing. Every question has an answer.
   Bottle Cap, and Two Island's stall stops selling them.
 - **All eleven fossils at Eight**, since Silph stops.
 - **Silph's clerk's new lines.**
+
+Still to check with the owner (guessed after those seven):
+
 - **The Galar halves stay**, with the restorer: I've read "all fossils" to include them.
 - **Billy's palms lines**, and the housekeeper's: he brought the palms from Alola and misses home (section 4).
