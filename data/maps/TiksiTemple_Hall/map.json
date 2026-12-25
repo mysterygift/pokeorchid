@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_TEMPLE_MATT",
-      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "graphics_id": "OBJ_EVENT_GFX_MATT",
       "x": 12,
       "y": 12,
       "elevation": 3,
