@@ -66,9 +66,9 @@ prize from her. Three ways luck could come in (`mockups/cassia_table.png`). **Th
 | **B. The wheel** | The casino's lucky wheel spins every third turn and lands on a weather, a terrain, Gravity, Trick Room, or every stat reset |
 | **C. High stakes** | Bet coins before each battle and pull a slot machine for a team of three rentals. Each win doubles the pot, and you can walk away or bet it all. Her battle is double or nothing |
 
-**The deck (`dev_scripts/cassia_table/tarot.py`, V1 in `mockups/tarot_deck.png` and `mockups/tarot_screens.png`).** Eighteen
+**The deck (`dev_scripts/cassia_table/tarot.py`, V1, which the owner likes, in `mockups/tarot_deck.png` and `mockups/tarot_screens.png`).** Eighteen
 cards from the Major Arcana, each a Pokémon and a rule that holds for one battle, for both sides. Each card is 64x96: a frame in
-Cassia's colours, with the panel's sky swapped per card, and the Pokémon's own battle sprite over it, so two sprites and two
+Cassia's colours, with the panel's sky swapped per card, and the Pokémon's own battle sprite over it (its B frame, the second frame of its animation, as the owner asked), so two sprites and two
 palettes. The numeral is Roman; the name on the plate is in the invented script, and only the text box says it in English.
 Before each battle she deals three face down on her plum velvet table, and you turn one over. During the battle a small card in the
 corner shows which rule holds. The back is pale with her gold spot, as in her hand. The World is hers alone: all three of her

@@ -101,13 +101,15 @@ def blit(px, x, y, rows, col):
 def width(rows): return len(rows[0])
 
 
-# ---------------------------------------------------------------- the Pokémon, from its own battle sprite and palette
+# ---------------------------------------------------------------- the Pokémon: the B frame (second frame) of its own battle sprite, in its palette
 def mon(species):
     d = os.path.join(ROOT, 'graphics', 'pokemon', species)
     png = next(p for p in ('anim_front_gba.png', 'anim_front.png', 'front.png') if os.path.exists(os.path.join(d, p)))
     pal = next(p for p in ('normal_gba.pal', 'normal.pal') if os.path.exists(os.path.join(d, p)))
     cols = [tuple(map(int, l.split())) for l in open(os.path.join(d, pal)).read().split('\n')[3:19]]
-    im = Image.open(os.path.join(d, png)).crop((0, 0, 64, 64)); out = Image.new('RGBA', (64, 64))
+    im = Image.open(os.path.join(d, png))
+    im = im.crop((0, 64, 64, 128)) if im.size[1] >= 128 and im.crop((0, 64, 64, 128)).getbbox() else im.crop((0, 0, 64, 64))   # the B frame
+    out = Image.new('RGBA', (64, 64))
     src, dst = im.load(), out.load()
     for y in range(64):
         for x in range(64):
@@ -252,7 +254,7 @@ def screens():
 def deck_sheet():
     per = 6; cw, ch = 64 * 3, 96 * 3; rows = (len(DECK) + 1 + per - 1) // per
     o = Image.new('RGB', (20 + per * (cw + 24), 60 + rows * (ch + 74)), (44, 24, 30)); d = ImageDraw.Draw(o)
-    d.text((20, 12), 'Cassia\'s tarot deck: 18 cards and the back (V1, shown 3x). Names on the cards are in the invented script.', font=FB, fill=(236, 240, 226))
+    d.text((20, 12), 'Cassia\'s tarot deck: 18 cards and the back (V1, B frames, shown 3x). Names on the cards are in the invented script.', font=FB, fill=(236, 240, 226))
     items = [(back(), 'The back', 'Pale, with her gold spot, as in her hand')] + [(card(e), f'{roman(e[0]) if e[0] else "0"}  {e[1]}  ({e[2].title()})', e[4]) for e in DECK]
     for k, (im, t, rule) in enumerate(items):
         x, y = 20 + (k % per) * (cw + 24), 44 + (k // per) * (ch + 74)
