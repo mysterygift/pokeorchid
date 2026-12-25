@@ -605,7 +605,37 @@ def park(drop=(), **more):
 
 
 PARK = dict(s1="88c0f0", s2="c4e0f8", white="fcfcf8", w0="3c5ca8", w1="5c88d0", w2="9cc4f0", c0="9c9ca4", c1="d4d4d0", r0="8c3c34", r1="c85c48",
-            k="4c4c64", g0="3c7c48", g1="6cb460", y="f0c848")
+            k="4c4c64", g0="3c7c48", g1="6cb460", g2="a8d878", y="f0c848")
+
+
+def woods(c, z0, x0, x1, seed=1, rows=3, h=(5.5, 8.5), gap=None):
+    """The park's tree belt behind a building: staggered rows of round trees, the far ones taller so the canopy closes up.
+    gap = (x0, x1) leaves a clearing, e.g. where the building stands in front anyway."""
+    x = x0
+    while x < x1:                                                 # undergrowth along the foot, so no trunk stands on its own
+        q = _h(int(x * 7), 9, seed)
+        puff(c, (x, 1.3 + .8 * q, z0 - 1.0 + .8 * q), 1.5 + .5 * q, ("g0", "g1", "g2"), seed * 37 + int(x * 3), 1.3)
+        x += 1.2
+    for r in range(rows):                                         # and a dark mass behind, where the far trees' crowns meet
+        x = x0
+        while x < x1:
+            q = _h(int(x * 5), r, seed + 1)
+            puff(c, (x, 3.2 + 1.2 * r + 1.4 * q, z0 + 4 + 3.4 * r), 2.4 + .6 * q, ("g0", "g0", "g1"), seed * 53 + int(x * 2) + r, 1.2)
+            x += 2.0
+    k = 0
+    for r in range(rows):
+        x = x0 + (r % 2) * 1.6
+        while x < x1:
+            k += 1
+            jx, jz = 1.0 * (_h(k, 1, seed) - .5), 1.6 * (_h(k, 2, seed) - .5)
+            if not (gap and gap[0] < x < gap[1] and r == 0):
+                hh = h[0] + (h[1] - h[0]) * _h(k, 3, seed) + .8 * r
+                tree(c, x + jx, z0 + 3.4 * r + jz, hh, ("g0", "g1", "g2"), ("r0", "r0", "r1"), seed * 100 + k)
+            x += 3.0 + .8 * _h(k, 4, seed)
+
+
+def lawn(x, z):
+    return "g1" if fbm(x * .4, z * .4, 3) > .45 else "g0"
 
 
 def spire_tower(c, cx, z0, h, d=8.0):
@@ -655,8 +685,11 @@ def battle_spire():
     c = Tilt(a, (-5.5, 1.2, -19.0), .25, 150, 120, 56, math.radians(16))
     a.bands([(0, "s1"), (40, "s2")])
     cumulus(a, 30, 46, 40, 12, ["s2", "white", "white"], 3); cumulus(a, 214, 34, 36, 11, ["s2", "white", "white"], 8)
-    c.ground(0, paving(c), 80)
+    c.ground(0, lambda x, z, px: lawn(x, z) if z > 9.5 or abs(x) > 14 else paving(c)(x, z, px), 200)
     spire_tower(c, 0, 0, 60)
+    woods(c, 11.0, -34, 34, 3, 3, (6, 9))
+    for k, (x, z, h) in enumerate(((-12.5, 2.0, 5.4), (-15.5, 6.0, 6.2), (12.0, 1.4, 5.2), (15.0, 5.6, 6.0))):
+        tree(c, x, z, h, ("g0", "g1", "g2"), ("r0", "r0", "r1"), 140 + k)
     for sg in (-1, 1):                                            # hedges and flowerbeds along its foot
         c.box(sg * 5.6 - (1.6 if sg > 0 else 0), 0, -1.4, sg * 5.6 + (0 if sg > 0 else 1.6) + sg * 5, .8, -.2,
               lambda u, t, px: "g1" if t > .55 else "g0", lambda *_: "g0", lambda *_: "g0", lambda u, t, px: "r1" if _h(int(u * 4), int(t * 4), 5) > .7 else "g1")
@@ -669,7 +702,7 @@ def battle_spire():
 def battle_park():
     """In under the arch at the foot of the main street: flags and striped stalls, the chequered hub, the Spire standing over it like a castle and
     the coral and white Ferris wheel turning beside it."""
-    a = Art(dict(PARK, g2="a8d878"))
+    a = Art(dict(PARK))
     c = Tilt(a, (0, 1.6, -41.0), 0, 150, 120, 56, math.radians(8))
     a.bands([(0, "s1"), (46, "s2")])
     cumulus(a, 36, 42, 44, 13, ["s2", "white", "white"], 4); cumulus(a, 206, 38, 40, 12, ["s2", "white", "white"], 10)
@@ -681,6 +714,8 @@ def battle_park():
         return paving(c, ("c1", "white"), lambda x, z: z > -2)(x, z, px)
     c.ground(0, ground, 200)
     spire_tower(c, -1.0, 10.0, 34)
+    woods(c, 21.0, -46, 46, 4, 3, (6, 9))
+    woods(c, -6.0, -40, -15, 5, 2, (5, 7)); woods(c, -6.0, 15, 40, 6, 2, (5, 7))
     for k, (x, z, h) in enumerate(((-18, 6, 5), (-21, 12, 6), (18, 4, 5), (22, 12, 6), (-14, 18, 6), (16, 18, 6))):
         tree(c, x, z, h, ("g0", "g1", "g2"), ("r0", "r0", "r1"), 20 + k)
 
@@ -749,6 +784,7 @@ def battle_club():
     cumulus(a, 34, 44, 40, 12, ["s2", "white", "white"], 6); cumulus(a, 210, 40, 40, 12, ["s2", "white", "white"], 9)
     c.ground(0, lambda x, z, px: ("g1" if fbm(x * .4, z * .4, 3) > .45 else "g0") if abs(x) > 3 and z < -4 or abs(x) > 12 else paving(c)(x, z, px), 200)
     CX, CZ = 0, 6.0
+    woods(c, 17.0, -36, 36, 7, 3, (6.5, 9.5))
 
     def shell(an, h, px):                                         # ribbed white shell: fins that catch the light on the left
         rib = (an * 9 / math.pi + 20) % 1
@@ -775,55 +811,78 @@ def battle_club():
             x = sg * (9.4 + 1.2 * k)
             c.tube((x, 0, CZ - 6 + k * 1.6), (x, 1.2, CZ - 6 + k * 1.6), .07, .07, ["c0", "c1"])
     for k, (x, z, h) in enumerate(((-13, 4, 5), (-14.5, 10, 6), (13, 3, 5), (15, 10, 6))):
-        tree(c, x, z, h, ("g0", "g1", "y"), ("r0", "r0", "r1"), 50 + k)
+        tree(c, x, z, h, ("g0", "g1", "g2"), ("r0", "r0", "r1"), 50 + k)
     return a
 
 
 def battle_dungeon():
-    """The old Battle Pike: you walk in through a giant Seviper's open mouth, down its tongue, with its coils and red tail blade above."""
-    a = Art(dict(s1="88c0f0", s2="c4e0f8", white="fcfcf8", n0="2c2838", n1="4c4860", n2="74708c", y="e8c048", y0="a87c30", m0="7c2030", m1="c83c48",
-                 m2="f08080", g0="3c7c48", g1="6cb460", c1="d4d4d0"))
-    c = Tilt(a, (-1.6, 1.0, -9.5), .1, 150, 120, 56, math.radians(17))
+    """The Battle Dungeon (the owner's new look, standing in for the old Pike's Seviper): a cave mouth in a rocky knoll in the park's woods,
+    a stone arch over the way in, and a torch burning on a post either side."""
+    a = Art(dict(s1="88c0f0", s2="c4e0f8", white="fcfcf8", r0="5c5450", r1="847a70", r2="aca094", r3="d4cabc", k="28243a", g0="3c7c48", g1="6cb460",
+                 g2="a8d878", t0="8c6038", t1="c8a070", o="e86830", y="f8c848"))
+    c = Tilt(a, (-1.8, 1.25, -15.0), .1, 160, 120, 56, math.radians(9))
     a.bands([(0, "s1"), (44, "s2")])
-    cumulus(a, 40, 40, 40, 12, ["s2", "white", "white"], 2); cumulus(a, 206, 46, 36, 10, ["s2", "white", "white"], 7)
-    c.ground(0, lambda x, z, px: ("g1" if fbm(x * .4, z * .4, 3) > .5 else "g0") if abs(x) > 2.2 or z > 2 else "c1", 200)
-    head = R3.ball(0, 2.4, 4.0, 3.4, 2.6, 3.0)
-    jaw = R3.ball(0, .6, 3.4, 3.0, 1.0, 2.8)
-    coil = R3.union(R3.ball(-.6, 5.4, 8.5, 3.2, 2.2, 2.4), R3.ball(.6, 8.6, 11.0, 2.4, 2.0, 2.0), R3.ball(-.4, 11.0, 13.0, 1.8, 1.5, 1.6))
-    mouth = R3.ball(0, 1.6, .4, 2.3, 1.5, 2.8)
-    body = R3.cut(R3.union(head, jaw, coil), mouth)
+    cumulus(a, 36, 42, 40, 12, ["s2", "white", "white"], 2); cumulus(a, 210, 38, 40, 12, ["s2", "white", "white"], 7)
 
-    def skin(x, y, z):
-        if R3.ball(0, 1.6, .4, 2.5, 1.7, 3.0)(x, y, z) < .05:       # inside the mouth
-            return "m0" if y > 1.8 else "m1"
-        q = ((x * .9 + y * .8) % 1.6, (x * .9 - y * .8) % 1.6)
-        if y > 3.0 and abs(q[0] - .8) + abs(q[1] - .8) < .45:      # the gold diamonds down its back
-            return "y" if x < .4 else "y0"
-        return None
-    R3.render(c, body, ["n0", "n0", "n1", "n1", "n2", "n2"], (9, 9, 9), 3, (-.6, .62, -.5), 0.0, dark=skin, far=60, near=2, crack=0, shadows=False, ambient=.10)
-    for sg in (-1, 1):                                            # fangs and eyes
-        c.tube((sg * 1.3, 3.0, 1.0), (sg * 1.15, 1.7, .9), .22, .05, ["c1", "white", "white"])
-        c.sphere((sg * 2.0, 3.9, 2.0), .38, ["m0", "m1", "m2"])
-    for k in range(7):                                            # the tongue as a flight of steps
-        z = -1.4 + .5 * k
-        c.box(-1.0, 0, z, 1.0, .14 * (k + 1), z + .5, lambda u, t, px: "m0" if t < .05 else "m1", lambda *_: "m0", lambda *_: "m0", lambda *_: "m2")
-    pts = [(.0, 12.2, 13.6), (.6, 13.6, 14.0), (1.4, 15.4, 14.4), (2.0, 16.6, 14.6)]       # the tail blade
-    for p0, p1 in zip(pts, pts[1:]):
-        c.tube(p0, p1, .5, .4, ["n0", "n1", "n2"])
-    poly3(c, [(2.0, 16.2, 14.6), (3.6, 19.6, 14.6), (2.6, 16.8, 14.6)], "m1")
-    poly3(c, [(1.6, 16.0, 14.6), (2.0, 16.6, 14.6), (2.6, 19.0, 14.6)], "m0")
+    def ground(x, z, px):
+        if abs(x + .08 * z) < 1.3 - .03 * z and z < 4:            # the trodden way in
+            return "t1" if _h(int(x * 5), int(z * 5), 3) > .15 else "t0"
+        return lawn(x, z)
+    c.ground(0, ground, 200)
+    woods(c, 12.0, -36, 36, 11, 3, (6, 9))
+    LIT = (-.6, .62, -.5)
+    knoll = R3.union(R3.ball(0, -.8, 6.2, 6.0, 7.4, 4.6), R3.ball(-5.0, -.8, 7.0, 4.2, 5.2, 3.6), R3.ball(5.2, -.8, 6.8, 4.2, 4.6, 3.6), R3.ball(1.2, 4.0, 8.2, 3.6, 3.4, 3.0))
+    mouth = R3.tunnel(0, 1.6, 1.55, 3.0, 0, 3.2)
+    R3.render(c, R3.cut(knoll, mouth), ["r0", "r0", "r1", "r2", "r3", "r3"], (1.8, 1.3, 1.8), 6, LIT, .3,
+              lambda x, y, z, lit: ("g2" if noise(x, z, 4) > .55 else "g1") if lit else "g0", .62, .3,
+              lambda x, y, z: "k" if z > 1.9 and (abs(x) < 1.7 and y < 1.9 or math.hypot(x, (y - 1.9) * 1.1) < 1.7) else None, far=60, near=2, floor=-1, ambient=.06)
+
+    # the arch over the way in: two square piers and a ring of wedge stones, a little in front of the mouth
+    AZ, AR, AY = .2, 2.5, 3.0
+    stone = lambda lit: (lambda u, t, px: "r3" if lit and u < .12 else "r2" if lit else "r1")
     for sg in (-1, 1):
-        c.box(sg * 3.4 - .8, 0, -3, sg * 3.4 + .8, 1.3, 12, lambda u, t, px: "g1" if t > .9 else "g0", lambda *_: "g0", lambda *_: "g0", lambda *_: "g1")
+        x = sg * AR
+        c.box(x - .38, 0, AZ - .38, x + .38, AY, AZ + .38, lambda u, t, px: "r1" if t % 1.0 < .08 else "r2" if u > .1 else "r3", stone(sg < 0), stone(False), lambda *_: "r3")
+        c.box(x - .5, 0, AZ - .5, x + .5, .35, AZ + .5, lambda *_: "r2", lambda *_: "r1", lambda *_: "r1", lambda *_: "r3")
+    for k in range(9):                                            # the wedge stones, with dark joints between them
+        a0, a1 = math.pi * k / 9 + .03, math.pi * (k + 1) / 9 - .03
+        ro, ri = AR + .42, AR - .38
+        p = [(ro * math.cos(a0), AY + ro * math.sin(a0), AZ - .4), (ro * math.cos(a1), AY + ro * math.sin(a1), AZ - .4),
+             (ri * math.cos(a1), AY + ri * math.sin(a1), AZ - .4), (ri * math.cos(a0), AY + ri * math.sin(a0), AZ - .4)]
+        poly3(c, p, "r3" if k == 4 else "r2" if k > 3 else "r2")
+        poly3(c, [(q[0], q[1], AZ - .4) for q in (p[0], p[1])] + [(p[1][0], p[1][1], AZ + .4), (p[0][0], p[0][1], AZ + .4)], "r1" if k < 4 else "r3")
+    poly3(c, [(-.42, AY + AR + .5, AZ - .45), (.42, AY + AR + .5, AZ - .45), (.42, AY + AR - .45, AZ - .45), (-.42, AY + AR - .45, AZ - .45)], "r3")       # the keystone
+
+    # the torches: a post, an iron bowl, and the flame
+    for sg in (-1, 1):
+        x, z = sg * 3.9, -2.2
+        c.tube((x, 0, z), (x, 2.3, z), .1, .09, ["t0", "t0", "t1"])
+        c.box(x - .32, 2.3, z - .32, x + .32, 2.6, z + .32, lambda *_: "k", lambda *_: "k", lambda *_: "k", lambda *_: "r0")
+        fx, fy, d = c.to((x, 2.6, z))
+        r = .62 * c.f / d
+        for yy in range(int(fy - r * 2.6), int(fy) + 1):
+            for xx in range(int(fx - r) - 1, int(fx + r) + 2):
+                t = min(1.0, max(0.0, (fy - yy) / (r * 2.6)))
+                half = r * (1 - t) ** .8 * (1 + .25 * math.sin(t * 9 + sg))
+                u = abs(xx + .5 - fx - .25 * r * math.sin(t * 6)) / max(.5, half)
+                if u < 1:
+                    a.set(xx, yy, "white" if u < .3 and t < .45 else "y" if u < .65 else "o")
+        for yy in range(H):                                       # warm light on the ground and the arch near it
+            for xx in range(W):
+                q = math.hypot((xx - fx) / (r * 7), (yy - fy) / (r * 5))
+                if q < 1 and a.get(xx, yy) in ("r2", "t1", "g1", "r1") and BAYER[yy % 4][xx % 4] / 16 < (1 - q) * .8:
+                    a.set(xx, yy, {"r2": "t1", "t1": "y", "g1": "g2", "r1": "t0"}[a.get(xx, yy)])
     return a
 
 
 def battle_factory():
     """The old golden Battle Factory: stacked yellow and orange bands under white rounded caps, the tallest block in the middle."""
-    a = Art(park(("k", "w2"), o0="c87838", o1="f0a050", g2="a8d878"))
+    a = Art(park(("k", "w2"), o0="c87838", o1="f0a050"))
     c = Tilt(a, (-5.0, 1.2, -17.0), .2, 160, 120, 56, math.radians(10))
     a.bands([(0, "s1"), (44, "s2")])
     cumulus(a, 30, 42, 40, 12, ["s2", "white", "white"], 5); cumulus(a, 200, 36, 44, 13, ["s2", "white", "white"], 1)
-    c.ground(0, lambda x, z, px: ("g1" if fbm(x * .4, z * .4, 3) > .45 else "g0") if abs(x) > 2 and z < -1 else paving(c)(x, z, px), 200)
+    c.ground(0, lambda x, z, px: lawn(x, z) if abs(x) > 2 and z < -1 or z > 9 else paving(c)(x, z, px), 200)
+    woods(c, 11.5, -34, 34, 8, 3, (6, 9))
 
     def band(u, t, px, lit):
         q = t % 1.6
@@ -847,13 +906,14 @@ def battle_factory():
 
 def battle_market():
     """A big top in coral and white with food stalls round it and parasol tables in front: the Battle Market."""
-    a = Art(park(("k", "w0", "w2"), p0="c85448", p1="f08c78", g2="a8d878"))
+    a = Art(park(("k", "w0", "w2"), p0="c85448", p1="f08c78"))
     c = Tilt(a, (-1.6, 1.3, -14.0), .06, 160, 120, 56, math.radians(10))
     a.bands([(0, "s1"), (44, "s2")])
     cumulus(a, 34, 42, 44, 12, ["s2", "white", "white"], 8); cumulus(a, 210, 40, 40, 12, ["s2", "white", "white"], 3)
-    c.ground(0, paving(c), 200)
+    c.ground(0, lambda x, z, px: lawn(x, z) if z > 15 else paving(c)(x, z, px), 200)
     from scenes_sevii_old import turned
     CX, CZ = 0, 8.0
+    woods(c, 17.0, -34, 34, 9, 3, (6, 9))
     turned(c, CX, CZ, 6.0, 0, 2.6, lambda an, h, px: ("w1" if abs(an) < .25 and h < 2.1 else "p0" if (an * 8 / math.pi) % 1 < .5 else "white") if h > .3 else "c0")
     turned(c, CX, CZ, 6.4, 2.6, 0, lambda an, h, px: ("p1" if an < -.2 else "p0") if (an * 8 / math.pi + 20) % 1 < .5 else ("white" if an < .4 else "c1"), 4.0)
     c.tube((CX, 6.4, CZ - .2), (CX, 8.0, CZ - .2), .07, .07, ["c0", "white"])
