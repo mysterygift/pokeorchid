@@ -17,6 +17,7 @@
 #include "ow_abilities.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "research.h"
 #include "random.h"
 #include "roamer.h"
 #include "safari_zone.h"
@@ -451,6 +452,11 @@ u16 GetCurrentMapWildMonHeaderId(void)
 
                 i += alteringCaveId;
             }
+            // Orchid G7: a Ranger corner has its own table, the header after the map's (src/research.c)
+            if (PalmQuests_InCorner()
+             && gWildMonHeaders[i + 1].mapGroup == gWildMonHeaders[i].mapGroup
+             && gWildMonHeaders[i + 1].mapNum == gWildMonHeaders[i].mapNum)
+                i++;
 
             return i;
         }

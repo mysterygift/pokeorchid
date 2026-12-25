@@ -514,6 +514,75 @@
           }
         },
         {
+          "map": "MAP_SOUTHTOSARESERVE",
+          "base_label": "gSouthTosaReserveMeadow",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 18,
+                "max_level": 21,
+                "species": "SPECIES_WOOLOO"
+              },
+              {
+                "min_level": 18,
+                "max_level": 21,
+                "species": "SPECIES_MAREEP"
+              },
+              {
+                "min_level": 18,
+                "max_level": 21,
+                "species": "SPECIES_WOOLOO"
+              },
+              {
+                "min_level": 18,
+                "max_level": 21,
+                "species": "SPECIES_SMOLIV"
+              },
+              {
+                "min_level": 18,
+                "max_level": 21,
+                "species": "SPECIES_YUNGOOS"
+              },
+              {
+                "min_level": 18,
+                "max_level": 21,
+                "species": "SPECIES_WOOLOO"
+              },
+              {
+                "min_level": 18,
+                "max_level": 21,
+                "species": "SPECIES_SKIDDO"
+              },
+              {
+                "min_level": 19,
+                "max_level": 22,
+                "species": "SPECIES_FLAAFFY"
+              },
+              {
+                "min_level": 22,
+                "max_level": 24,
+                "species": "SPECIES_DUBWOOL"
+              },
+              {
+                "min_level": 18,
+                "max_level": 21,
+                "species": "SPECIES_STARLY"
+              },
+              {
+                "min_level": 22,
+                "max_level": 24,
+                "species": "SPECIES_DUBWOOL"
+              },
+              {
+                "min_level": 22,
+                "max_level": 24,
+                "species": "SPECIES_MILTANK"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_ROUTE311_EAST",
           "base_label": "gRoute311_East",
           "land_mons": {
@@ -2150,6 +2219,160 @@
                 "min_level": 28,
                 "max_level": 34,
                 "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_CHEWTLE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NORTH_TOSA_RESERVE",
+          "base_label": "gNorthTosaReserveHollow",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 26,
+                "max_level": 29,
+                "species": "SPECIES_SHELMET"
+              },
+              {
+                "min_level": 26,
+                "max_level": 29,
+                "species": "SPECIES_KARRABLAST"
+              },
+              {
+                "min_level": 26,
+                "max_level": 29,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 26,
+                "max_level": 29,
+                "species": "SPECIES_ROSELIA"
+              },
+              {
+                "min_level": 26,
+                "max_level": 29,
+                "species": "SPECIES_SHELMET"
+              },
+              {
+                "min_level": 26,
+                "max_level": 29,
+                "species": "SPECIES_KARRABLAST"
+              },
+              {
+                "min_level": 26,
+                "max_level": 29,
+                "species": "SPECIES_COMBEE"
+              },
+              {
+                "min_level": 26,
+                "max_level": 29,
+                "species": "SPECIES_CHERUBI"
+              },
+              {
+                "min_level": 28,
+                "max_level": 30,
+                "species": "SPECIES_POLIWHIRL"
+              },
+              {
+                "min_level": 26,
+                "max_level": 29,
+                "species": "SPECIES_PETILIL"
+              },
+              {
+                "min_level": 28,
+                "max_level": 30,
+                "species": "SPECIES_SHELMET"
+              },
+              {
+                "min_level": 28,
+                "max_level": 30,
+                "species": "SPECIES_KARRABLAST"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_LOTAD"
+              },
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_POLIWHIRL"
+              },
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_WOOPER"
+              },
+              {
+                "min_level": 30,
+                "max_level": 34,
+                "species": "SPECIES_POLITOED"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 12,
+                "max_level": 17,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 12,
+                "max_level": 17,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 18,
+                "max_level": 26,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 18,
+                "max_level": 26,
+                "species": "SPECIES_BARBOACH"
+              },
+              {
+                "min_level": 18,
+                "max_level": 26,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_BARBOACH"
+              },
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_BASCULIN"
+              },
+              {
+                "min_level": 28,
+                "max_level": 34,
+                "species": "SPECIES_WHISCASH"
               },
               {
                 "min_level": 28,

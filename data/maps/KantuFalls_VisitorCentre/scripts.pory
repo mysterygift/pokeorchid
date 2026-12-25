@@ -1,5 +1,5 @@
 // The visitor centre at Kantu Falls (W6c, docs/orchid/water_plant.md "The visitor centre"). It opens at stage 7, behind the green door.
-// The room is sheet 14 (dev_scripts/water_plant/install_centre.py), with the right half of the back wall left bare for Professor Palm's findings.
+// The room is sheet 14 (dev_scripts/water_plant/install_centre.py), with the right half of the back wall for Professor Palm's findings: a pinned photo for each (G7, install_wall.py).
 // Courtney is here once, in plain clothes. When she has said goodbye she leaves the sea plant's gauge on the falls model's rail
 const CENTRE_GAUGE = 0x27E          // the rail with the gauge on it: install_centre.py prints this block's number, and checks it against this
 const GAUGE_X = 12
@@ -10,6 +10,11 @@ mapscripts KantuFalls_VisitorCentre_MapScripts {
         if (flag(FLAG_KANTU_COURTNEY_GOODBYE)) {
             setmetatile(GAUGE_X, GAUGE_Y, CENTRE_GAUGE, TRUE)
         }
+        special(PalmQuests_DrawWall)
+    }
+    // Palm's findings: the photos' Pokemon are sprites (src/research.c), made again whenever the room's sprites are
+    MAP_SCRIPT_ON_RESUME {
+        special(PalmQuests_ShowWallPhotos)
     }
 }
 

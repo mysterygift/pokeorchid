@@ -47,6 +47,7 @@ u32 Research_CountHeard(void);                              // findings Palm has
 bool32 Research_IsSpeciesRequested(u16 species, mapsec_u16_t mapsec);
 bool32 Research_IsSectionRequested(mapsec_u16_t mapsec);
 void Research_MarkDirty(void);
+bool32 PalmQuests_InCorner(void);                         // standing in a Ranger corner: its own wild table (wild_encounter.c)
 void Research_Update(void);                                 // overworld frame: Palm rings to start a quest or hear a finding
 
 #endif // GUARD_RESEARCH_H
