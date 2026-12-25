@@ -939,7 +939,7 @@ def battle_market():
     return a
 
 
-PLACES = [("resort_gorgeous", "Resort Gorgeous"), ("navel_rock", "Navel Rock"), ("sevii_lab", "Laboratory"), ("abyssal_ruins", "Abyssal Ruins"), ("kantu_cave", "Kantu Cave"), ("battle_garden", "Battle Garden"), ("battle_park", "Battle Park"), ("battle_spire", "Battle Spire"), ("battle_club", "Battle Club"), ("battle_dungeon", "Battle Dungeon"), ("battle_factory", "Battle Factory"), ("battle_market", "Battle Market"), ("battle_resort", "Battle Resort"), ("resort_boardwalk", "Resort Boardwalk"), ("night_safari", "Night Safari")]
+PLACES = [("resort_gorgeous", "Resort Gorgeous"), ("navel_rock", "Navel Rock"), ("sevii_lab", "Laboratory"), ("abyssal_ruins", "Abyssal Ruins"), ("kantu_cave", "Kantu Cave"), ("battle_garden", "Battle Garden"), ("battle_park", "Battle Park"), ("battle_spire", "Battle Spire"), ("battle_club", "Battle Club"), ("battle_dungeon", "Battle Dungeon"), ("battle_factory", "Battle Factory"), ("battle_market", "Battle Market"), ("battle_resort", "Battle Resort"), ("resort_boardwalk", "Resort Boardwalk"), ("night_safari", "Night Safari"), ("night_safari_day", "Night Safari")]
 
 
 # ------------------------------------------------------------------ Battle Resort and its boardwalk
@@ -1183,23 +1183,32 @@ def resort_boardwalk():
 
 
 # ------------------------------------------------------------------ Night Safari
-def night_safari():
-    """Dusk on the tram road at the Night Safari: the road curving off into the jungle under its lamps, a rope bridge slung between
-    two wooded hills overhead, a berry feeder in the long grass, and eyes in the undergrowth. Dark, but never black."""
-    a = Art(dict(n0="343c68", n1="4c5890", n2="8088b8", m="f4f0d0", k="242c48", g0="26443e", g1="34604c", g2="52885c",
-                 d0="4a4858", d1="726e80", y="f8dc80", y2="c8a068", r0="5c4038", r1="906450", p="d85c70"))
+NIGHT = dict(n0="343c68", n1="4c5890", n2="8088b8", m="f4f0d0", k="242c48", g0="26443e", g1="34604c", g2="52885c",
+             d0="4a4858", d1="726e80", y="f8dc80", y2="c8a068", r0="5c4038", r1="906450", p="d85c70")
+DAY = dict(n0="80b4ec", n1="a4ccf0", n2="d4e4f0", m="fcfcf0", k="284838", g0="3c7448", g1="5ca058", g2="98cc6c",
+           d0="7c7468", d1="b0a890", y="f0dca0", y2="c8a070", r0="6c4834", r1="a87850", p="d85c70")
+
+
+def _safari(night):
+    """The tram road at the Night Safari: the road curving off into thick jungle under its lamps, a rope bridge slung between two rocky
+    mounds overhead, a berry feeder in the long grass. At night: the moon, lamps lit, fireflies and eyes, dark but never black."""
+    a = Art(dict(NIGHT if night else DAY))
     c = Tilt(a, (.4, 1.7, -10.0), -.08, 168, 120, 60, math.radians(6))
     a.bands([(0, "n0"), (30, "n1"), (52, "n2")])
-    for k in range(40):                                          # stars
-        x, y = int(_h(k, 1, 77) * W), int(_h(k, 2, 77) * 46)
-        if a.get(x, y) in ("n0", "n1"):
-            a.set(x, y, "n2" if k % 3 else "m")
-    for yy in range(14, 30):                                     # the moon, low on the right
-        for xx in range(178, 200):
-            if math.hypot(xx - 189, yy - 21) < 7.5:
-                a.set(xx, yy, "m" if math.hypot(xx - 187, yy - 19) < 6 or (xx + yy) % 2 else "n2")
-    cumulus(a, 150, 30, 70, 10, ["n1", "n2", "n2"], 6)
-    LIT = (.7, .55, -.4)                                         # moonlight from the right
+    if night:
+        for k in range(40):                                      # stars
+            x, y = int(_h(k, 1, 77) * W), int(_h(k, 2, 77) * 46)
+            if a.get(x, y) in ("n0", "n1"):
+                a.set(x, y, "n2" if k % 3 else "m")
+        for yy in range(14, 30):                                 # the moon, low on the right
+            for xx in range(178, 200):
+                if math.hypot(xx - 189, yy - 21) < 7.5:
+                    a.set(xx, yy, "m" if math.hypot(xx - 187, yy - 19) < 6 or (xx + yy) % 2 else "n2")
+        cumulus(a, 150, 30, 70, 10, ["n1", "n2", "n2"], 6)
+    else:
+        cumulus(a, 40, 26, 56, 13, ["n1", "m", "m"], 6); cumulus(a, 170, 20, 50, 12, ["n1", "m", "m"], 2)
+    LIT = (.7, .55, -.4) if night else (-.6, .62, -.5)          # moonlight from the right, sun from the left
+    LEAF, TRUNK = ("k", "g0", "g1") if night else ("g0", "g1", "g2"), ("k", "r0", "r0") if night else ("r0", "r0", "r1")
 
     def cx(z):                                                   # the road's middle, curving off to the left
         return -.4 - 3.4 * max(0, z - 2) ** 1.25 / 18
@@ -1215,93 +1224,146 @@ def night_safari():
         return "g1" if fbm(x * .5, z * .5, 3) > .55 else "g0"
     c.ground(0, ground, 200)
 
-    # the wooded hills and the jungle behind, with the bridge between the hilltops
-    R3.render(c, R3.ball(-1.0, -2.0, 44.0, 30.0, 7.0, 8.0), ["k", "g0", "g0", "g1", "g1", "g2"], (2.4, 1.8, 2.4), 51, LIT, .45, far=200, near=10, shadows=False, small=.6)
-    R3.render(c, R3.union(R3.ball(-10.5, -1.0, 26.0, 5.6, 12.0, 5.0), R3.ball(9.0, -1.0, 27.0, 5.2, 11.0, 4.8)),
-              ["k", "d0", "d0", "d1", "d1", "n2"], (1.6, 1.2, 1.6), 52, LIT, .35, lambda x, y, z, lit: "g2" if lit else "g1", .7, .35, far=200, near=10, shadows=False)
-    for k in range(30):                                          # treetops along the hill crests
-        x = -20 + 1.4 * k
-        if -16 < x < -5 or 4 < x < 14:
-            continue
-        tree(c, x, 30 + 3 * _h(k, 1, 5), 2.4 + 1.2 * _h(k, 2, 5), ("k", "g0", "g1"), ("k", "k", "r0"), 500 + k, 3.0)
-    for k, (x, z, y) in enumerate(((-11.6, 26.0, 10.2), (-9.0, 27.0, 10.4), (8.4, 27.0, 9.4), (10.6, 28.0, 9.0))):
-        tree(c, x, z, 2.2, ("k", "g0", "g1"), ("k", "k", "r0"), 520 + k, y)
-    L, R, BZ, BY, SAG = -6.6, 5.6, 25.0, 9.4, 1.6
+    # the ridge behind, the two rocky mounds, and the jungle on the ridge
+    MOUNDS = [(-7.6, -1.0, 27.0, 5.0, 12.0, 4.8), (7.0, -1.0, 27.6, 4.8, 12.8, 4.6)]
+    R3.render(c, R3.ball(-1.0, -2.0, 44.0, 30.0, 7.0, 8.0), [LEAF[0], LEAF[0], LEAF[1], LEAF[1], LEAF[2], LEAF[2]], (2.4, 1.8, 2.4), 51, LIT, .45, far=200, near=10, shadows=False, small=.6)
+    R3.render(c, R3.union(*[R3.ball(*m) for m in MOUNDS]), ["k", "d0", "d0", "d1", "d1", "n2"] if night else ["r0", "d0", "d0", "d1", "d1", "y"], (1.6, 1.2, 1.6), 52, LIT, .35,
+              lambda x, y, z, lit: "g2" if lit else "g1", .7, .35, far=200, near=10, shadows=False)
+
+    rock = ("k", "d0", "d1", "n2", "r0", "y", "g1", "g2")
+    for _ in range(2):                                           # plug the odd ray that slipped between the mounds' rocks
+        for yy in range(1, H - 1):
+            for xx in range(1, W - 1):
+                if a.get(xx, yy) in ("n0", "n1", "n2") and all(a.get(xx + i, yy + j) in rock for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))) \
+                        and sum(a.get(xx + i, yy + j) in ("n0", "n1", "n2") for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2)) < 6:
+                    a.set(xx, yy, "d0")
+
+    def mound_y(x, z):
+        return max(m[1] + m[4] * math.sqrt(max(0, 1 - ((x - m[0]) / m[3]) ** 2 - ((z - m[2]) / m[5]) ** 2)) for m in MOUNDS)
+    for k in range(46):                                          # a solid belt of treetops along the ridge
+        x = -26 + 1.15 * k + .5 * (_h(k, 0, 5) - .5)
+        tree(c, x, 33 + 3 * _h(k, 1, 5), 3.4 + 1.6 * _h(k, 2, 5), LEAF, TRUNK, 500 + k, 2.4)
+
+    # the bridge: its ends sit on landings on the two mounds' tops, its posts sunk into the rock
+    BZ, BY, SAG = 26.4, 9.8, 1.3
+    L = MOUNDS[0][0]
+    while mound_y(L, BZ) > BY:
+        L += .05
+    R = MOUNDS[1][0]
+    while mound_y(R, BZ) > BY:
+        R -= .05
+    L, R = L - .4, R + .4                                        # a little way into the slope, so they bite
+    for x0, x1 in ((L - 1.8, L + .2), (R - .2, R + 1.8)):        # the landings
+        c.box(x0, BY - .3, BZ - .7, x1, BY, BZ + .7, lambda *_: "r0", lambda *_: "r0", lambda *_: "r0", lambda u, t, px: "r1" if u % .4 > .07 else "r0")
     pts = []
-    for i in range(23):
-        t = i / 22
+    for i in range(25):
+        t = i / 24
         pts.append((L + (R - L) * t, BY - SAG * 4 * t * (1 - t)))
-    for i in range(22):                                          # planks, seen from below and the side
+    for i in range(24):                                          # planks, seen from below and the side
         (x0, y0), (x1, y1) = pts[i], pts[i + 1]
         poly3(c, [(x0 + .04, y0, BZ - .45), (x1 - .04, y1, BZ - .45), (x1 - .04, y1 - .16, BZ - .45), (x0 + .04, y0 - .16, BZ - .45)], lambda *_, i=i: "r1" if i % 2 else "r0")
-    for dz, dy in ((-.5, 1.0), (.5, 1.0)):                       # hand ropes, and the hangers down to the planks
-        for i in range(22):
+    for dz in (-.5, .5):                                         # hand ropes, and the hangers down to the planks
+        c.tube((L, BY + 1.3, BZ + dz), (pts[1][0], pts[1][1] + 1.0, BZ + dz), .05, .05, ["r0", "r1"])
+        c.tube((pts[-2][0], pts[-2][1] + 1.0, BZ + dz), (R, BY + 1.3, BZ + dz), .05, .05, ["r0", "r1"])
+        for i in range(1, 23):
             (x0, y0), (x1, y1) = pts[i], pts[i + 1]
-            c.tube((x0, y0 + dy, BZ + dz), (x1, y1 + dy, BZ + dz), .05, .05, ["r0", "r1"])
+            c.tube((x0, y0 + 1.0, BZ + dz), (x1, y1 + 1.0, BZ + dz), .05, .05, ["r0", "r1"])
             if i % 3 == 0:
-                c.tube((x0, y0, BZ + dz), (x0, y0 + dy, BZ + dz), .03, .03, ["r0", "r1"])
-    for x, y in ((L, BY), (R, BY)):
-        for dz in (-.5, .5):
-            c.tube((x, y - .6, BZ + dz), (x, y + 1.5, BZ + dz), .12, .12, ["r0", "r0", "r1"])
+                c.tube((x0, y0, BZ + dz), (x0, y0 + 1.0, BZ + dz), .03, .03, ["r0", "r1"])
+        for x in (L, R):
+            c.tube((x, BY - 1.6, BZ + dz), (x, BY + 1.5, BZ + dz), .12, .12, ["r0", "r0", "r1"])
+    for k, (x, dz) in enumerate(((-2.2, .6), (-.4, 1.2), (2.0, .4))):     # trees on the mounds, behind the landings
+        m = MOUNDS[k % 2]
+        tx = m[0] + x * (1 if k % 2 == 0 else -1)
+        tree(c, tx, m[2] + dz, 2.4, LEAF, TRUNK, 520 + k, mound_y(tx, m[2] + dz) - .6)
 
-    # the jungle either side of the road: big round trees, palms and ferns
-    for k, (x, z, h) in enumerate(((-7.0, 4.0, 5.0), (-9.4, 9.0, 6.0), (-8.0, 15.0, 5.4), (5.8, 13.0, 5.2), (8.6, 8.0, 6.2),
-                                   (-12.0, 2.0, 6.4), (10.4, 16.0, 5.0))):
-        tree(c, x, z, h, ("k", "g0", "g1"), ("k", "r0", "r0"), 540 + k)
-    for k in range(16):                                          # undergrowth along the road's edges
-        z = 2 + 1.3 * k
+    # the jungle: rows of trees all the way along both sides, and low canopy filling the gap under the bridge
+    k = 0
+    for row in range(14):
+        z = 2.0 + 2.3 * row
         for sg in (-1, 1):
-            x = cx(z) + sg * (2.3 + .6 * _h(k, sg + 3, 8))
-            if sg > 0 and z < 9:
+            x = cx(z) + sg * (2.9 + .7 * _h(row, sg, 12))
+            while abs(x - cx(z)) < 26:
+                k += 1
+                tz = z + 1.0 * (_h(k, 1, 13) - .5)
+                if sg > 0 and x < 6.0 and tz < 4.5:              # leave the feeder its patch of grass
+                    x += sg * 2.6
+                    continue
+                under = 17 < tz < 31 and L - 1 < x < R + 1        # under the bridge: lower crowns, so it hangs over the canopy
+                if any(((x - m[0]) / m[3]) ** 2 + ((tz - m[2]) / m[5]) ** 2 < 1.1 for m in MOUNDS):
+                    x += sg * 2.6
+                    continue
+                clear = abs(x + .5) < 6.0 + .45 * tz                # the view up the middle to the mounds stays open
+                if under:
+                    h = 2.6 + 1.0 * _h(k, 2, 13)
+                elif clear:
+                    h = 1.6 + .2 * tz * _h(k, 2, 13) if tz < 17 else 2.8 + .8 * _h(k, 2, 13)
+                else:
+                    h = 4.8 + 2.4 * _h(k, 2, 13)
+                tree(c, x, tz, h, LEAF, TRUNK, 700 + k)
+                x += sg * (2.2 + .8 * _h(k, 3, 13))
+    for j in range(18):                                          # undergrowth along the road's edges
+        z = 1.6 + 1.2 * j
+        for sg in (-1, 1):
+            x = cx(z) + sg * (2.1 + .5 * _h(j, sg + 3, 8))
+            if sg > 0 and z < 5:
                 continue
-            puff(c, (x, .5, z), .7 + .3 * _h(k, sg + 5, 8), ("k", "g0", "g1"), 600 + k * 2 + sg, 1.3)
+            puff(c, (x, .45, z), .75 + .3 * _h(j, sg + 5, 8), LEAF, 600 + j * 2 + sg, 1.3)
 
-    # the lamps along the road, each throwing a pool of warm light
+    # the lamps along the road; at night each throws a pool of warm light
     glows = []
-    for k, z in enumerate((1.5, 7.0, 13.0, 19.5)):
-        x = cx(z) + (2.0 if k % 2 == 0 else -2.0)
+    for j, z in enumerate((1.5, 7.0, 13.0, 19.5)):
+        x = cx(z) + (2.0 if j % 2 == 0 else -2.0)
         c.tube((x, 0, z), (x, 3.0, z), .07, .07, ["k", "d0", "d1"])
-        c.tube((x, 3.0, z), (x - (.6 if k % 2 == 0 else -.6), 3.1, z), .05, .05, ["k", "d0"])
-        hx = x - (.6 if k % 2 == 0 else -.6)
-        c.box(hx - .22, 2.7, z - .22, hx + .22, 3.0, z + .22, lambda *_: "y", lambda *_: "y2", lambda *_: "y2", lambda *_: "d0")
+        hx = x - (.6 if j % 2 == 0 else -.6)
+        c.tube((x, 3.0, z), (hx, 3.1, z), .05, .05, ["k", "d0"])
+        head = (lambda *_: "y") if night else (lambda *_: "n2")
+        c.box(hx - .22, 2.7, z - .22, hx + .22, 3.0, z + .22, head, (lambda *_: "y2") if night else (lambda *_: "d1"), (lambda *_: "y2") if night else (lambda *_: "d0"), lambda *_: "d0")
         glows.append(c.to((hx, 2.6, z)) + (c.to((hx, 0, z)),))
-    lift = {"d1": "y2", "d0": "d1", "g0": "g1", "g1": "g2", "k": "g0", "y2": "y"}
-    for (fx, fy, d, (gx, gy, _)) in glows:
-        r = 30.0 / max(d, 1)
-        for yy in range(max(0, int(fy - r * 3)), min(H, int(gy + r * 2))):
-            for xx in range(max(0, int(gx - r * 9)), min(W, int(gx + r * 9))):
-                q = math.hypot((xx - gx) / (r * 8), (yy - gy) / (r * 3.2))
-                q2 = math.hypot((xx - fx) / (r * 3), (yy - fy) / (r * 3))
-                q = min(q, q2)
-                v = a.get(xx, yy)
-                if q < 1 and v in lift and BAYER[yy % 4][xx % 4] / 16 < (1 - q) * .9:
-                    a.set(xx, yy, lift[v])
+    if night:
+        lift = {"d1": "y2", "d0": "d1", "g0": "g1", "g1": "g2", "k": "g0", "y2": "y"}
+        for (fx, fy, d, (gx, gy, _)) in glows:
+            r = 30.0 / max(d, 1)
+            for yy in range(max(0, int(fy - r * 3)), min(H, int(gy + r * 2))):
+                for xx in range(max(0, int(gx - r * 9)), min(W, int(gx + r * 9))):
+                    q = min(math.hypot((xx - gx) / (r * 8), (yy - gy) / (r * 3.2)), math.hypot((xx - fx) / (r * 3), (yy - fy) / (r * 3)))
+                    v = a.get(xx, yy)
+                    if q < 1 and v in lift and BAYER[yy % 4][xx % 4] / 16 < (1 - q) * .9:
+                        a.set(xx, yy, lift[v])
 
     # the berry feeder in the long grass: a post, a little roof, a tray of berries
     FX, FZ = 3.0, 1.2
     c.tube((FX, 0, FZ), (FX, 1.2, FZ), .09, .09, ["r0", "r0", "r1"])
     c.box(FX - .55, 1.2, FZ - .4, FX + .55, 1.42, FZ + .4, lambda u, t, px: "r1" if t > .1 else "r0", lambda *_: "r0", lambda *_: "r0", lambda *_: "r1")
-    for k in range(9):                                          # the berries heaped in the tray
-        bx, bz = FX - .38 + .38 * (k % 3), FZ - .25 + .25 * (k // 3)
-        R3.render(c, R3.ball(bx, 1.42, bz, .15, .13, .15), ["r0", "p", "p", "p", "m", "m"] if k % 4 else ["r0", "y2", "y2", "y", "m", "m"], (.2, .2, .2), 70 + k, LIT, .05, far=40, near=1, shadows=False, small=.02)
+    for j in range(9):                                           # the berries heaped in the tray
+        bx, bz = FX - .38 + .38 * (j % 3), FZ - .25 + .25 * (j // 3)
+        R3.render(c, R3.ball(bx, 1.42, bz, .15, .13, .15), ["r0", "p", "p", "p", "m", "m"] if j % 4 else ["r0", "y2", "y2", "y", "m", "m"], (.2, .2, .2), 70 + j, LIT, .05, far=40, near=1, shadows=False, small=.02)
     for sg in (-1, 1):
-        c.tube((FX + sg * .4, 1.38, FZ - .3), (FX + sg * .4, 1.9, FZ - .3), .03, .03, ["r0", "r1"])
+        c.tube((FX + sg * .4, 1.42, FZ - .3), (FX + sg * .4, 1.9, FZ - .3), .03, .03, ["r0", "r1"])
     poly3(c, [(FX - .6, 1.85, FZ - .55), (FX + .6, 1.85, FZ - .55), (FX + .6, 2.15, FZ + .45), (FX - .6, 2.15, FZ + .45)], lambda s, t, px: "r1" if s % .3 > .06 else "r0")
-    for k in range(10):                                          # long grass blades in front of it
-        x = 2.6 + .25 * k
-        c.tube((x, 0, 1.4 + .2 * _h(k, 1, 9)), (x + .1 * (_h(k, 2, 9) - .5), .55 + .3 * _h(k, 3, 9), 1.4), .05, .01, ["g0", "g1", "g2"])
+    for j in range(10):                                          # long grass blades in front of it
+        x = 2.6 + .25 * j
+        c.tube((x, 0, 1.4 + .2 * _h(j, 1, 9)), (x + .1 * (_h(j, 2, 9) - .5), .55 + .3 * _h(j, 3, 9), 1.4), .05, .01, [LEAF[0], LEAF[1], LEAF[2]])
 
-    # eyes in the dark, and fireflies
-    placed = 0
-    for k in range(400):                                         # two or three pairs of eyes, wherever the undergrowth is darkest
-        x, y = 8 + int(_h(k, 1, 33) * (W - 20)), 70 + int(_h(k, 2, 33) * 34)
-        if all(a.get(x + i, y + j) == "k" for i in range(-2, 5) for j in (-1, 0, 1)):
-            a.set(x, y, "y"); a.set(x + 2, y, "y")
-            placed += 1
-            if placed == 3:
-                break
-    for k in range(26):
-        x, y = int(_h(k, 1, 91) * W), 60 + int(_h(k, 2, 91) * 46)
-        if a.get(x, y) in ("k", "g0", "g1"):
-            a.set(x, y, "y")
+    if night:                                                    # eyes in the dark, and fireflies
+        placed = 0
+        for j in range(600):
+            x, y = 8 + int(_h(j, 1, 33) * (W - 20)), 70 + int(_h(j, 2, 33) * 34)
+            if all(a.get(x + i, y + q) == "k" for i in range(-2, 5) for q in (-1, 0, 1)):
+                a.set(x, y, "y"); a.set(x + 2, y, "y")
+                placed += 1
+                if placed == 3:
+                    break
+        for j in range(30):
+            x, y = int(_h(j, 1, 91) * W), 60 + int(_h(j, 2, 91) * 46)
+            if a.get(x, y) in ("k", "g0", "g1"):
+                a.set(x, y, "y")
     return a
+
+
+def night_safari():
+    return _safari(True)
+
+
+def night_safari_day():
+    return _safari(False)
