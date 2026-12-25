@@ -64,7 +64,13 @@ script NorthTosaReserve_EventScript_Scientist {
         case WATER_PLANT_OPEN:
             msgbox(format("The south pond won't come all the way back. I've left the peg in."))
         default:
-            msgbox(format("Professor Palm asked me to count the Pokémon here.\pThe numbers keep changing every year."))
+            setvar(VAR_0x8004, PALM_QUEST_POND)
+            special(PalmQuests_IsHeard)
+            if (var(VAR_RESULT) == TRUE) {   // Orchid G7: the quiet pond
+                msgbox(format("Listen! The Poliwag are singing again. It's been quiet here for years."))
+            } else {
+                msgbox(format("Professor Palm asked me to count the Pokémon here.\pThe numbers keep changing every year."))
+            }
     }
     release
 }

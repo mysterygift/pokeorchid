@@ -270,8 +270,8 @@
 #define FLAG_RECEIVED_20_COINS               0xE1
 #define FLAG_RECEIVED_STARTER_DOLL           0xE2
 #define FLAG_RECEIVED_GOOD_ROD               0xE3 // FREE
-#define FLAG_REGI_DOORS_OPENED               0xE4 // FREE
-#define FLAG_RECEIVED_TM_RETURN              0xE5 // FREE
+#define FLAG_PALM_SIGNED                     0xE4 // Orchid G7: Professor Palm has signed for the League (four of his six quests, the evening in the lab)
+#define FLAG_PALM_MET_OFF_BOAT               0xE5 // Orchid G7: Palm has met the player at Wavebreak dock, back from Tiksi
 #define FLAG_EIGHT_BILLY_PALMS                0xE6 // Eight Island: Billy has told you about his palms (was FLAG_RECEIVED_TM_SLUDGE_BOMB)
 #define FLAG_VISITED_EIGHT_ISLAND             0xE7 // Eight Island: been to the island: flying there (was FLAG_RECEIVED_TM_ROAR)
 #define FLAG_EIGHT_HARBOR_WELCOME             0xE8 // Eight Island: the sailor's line on landing (was FLAG_RECEIVED_TM_GIGA_DRAIN)

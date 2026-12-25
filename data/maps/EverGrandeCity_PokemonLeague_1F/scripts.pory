@@ -44,7 +44,8 @@ EverGrandeCity_PokemonLeague_1F_Pokemart:
 	.2byte ITEM_MAX_REPEL
 	pokemartlistend
 
-@ All eight, because Tosa lets you take its Gyms in more than one order
+@ All eight, because Tosa lets you take its Gyms in more than one order. Then Professor Palm's signature (Orchid G7:
+@ four of his six quests and the evening in his lab, data/scripts/palm_quests.pory)
 EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
 	lockall
 	goto_if_set FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GoForth
@@ -62,6 +63,7 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
 	goto_if_unset FLAG_BADGE06_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 	goto_if_unset FLAG_BADGE07_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
 	goto_if_unset FLAG_BADGE08_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
+	goto_if_unset FLAG_PALM_SIGNED, EverGrandeCity_PokemonLeague_1F_EventScript_NoSignature
 	closemessage
 	applymovement LOCALID_LEAGUE_GUARD_1, EverGrandeCity_PokemonLeague_1F_Movement_LeftGuardOutOfWay
 	applymovement LOCALID_LEAGUE_GUARD_2, EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay
@@ -91,6 +93,12 @@ EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromLeft::
 EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges::
 	playse SE_FAILURE
 	msgbox EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EverGrandeCity_PokemonLeague_1F_EventScript_NoSignature::
+	playse SE_FAILURE
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_NoSignature, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -133,6 +141,10 @@ text EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges {
 
 text EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges {
     format("You have not collected all of the Badges yet.\pIf you wish to challenge the Pokémon League, please come back when you have them.")
+}
+
+text EverGrandeCity_PokemonLeague_1F_Text_NoSignature {
+    format("All eight Badges, yes. But the Tosa League also asks for a signature from Professor Palm in Telok Town.\pHe signs for Trainers who've helped with his research. Please come back once you have it.")
 }
 
 text EverGrandeCity_PokemonLeague_1F_Text_GoForth {
