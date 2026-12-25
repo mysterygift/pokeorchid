@@ -195,7 +195,7 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_EnterBrainRoom::
 # 98 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
 # 99 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter::
+BattleFrontier_BattlePikeRoomNormal_EventScript_LindenEnter::
 # 100 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ShallFetchOurMaster, MSGBOX_DEFAULT
 # 101 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -205,7 +205,7 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter::
 # 103 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	applymovement LOCALID_CAMERA, BattleFrontier_BattlePikeRoomNormal_Movement_CameraPanUp
 # 104 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_HealNPCExitForCassia
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_HealNPCExitForLinden
 # 105 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	waitmovement 0
 # 106 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -245,7 +245,7 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter::
 # 123 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	waitse
 # 124 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_CassiaEnter
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_LindenEnter
 # 125 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	waitmovement 0
 # 126 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -253,39 +253,39 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter::
 # 127 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	switch VAR_RESULT
 # 128 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePikeRoomNormal_EventScript_IntroCassiaGold
+	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePikeRoomNormal_EventScript_IntroLindenGold
 # 129 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaSilver
+	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLindenSilver
 # 130 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaGold
+	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLindenGold
 # 131 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
 # 132 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaSilver
+	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLindenSilver
 # 133 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen, MSGBOX_DEFAULT
 # 134 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
 # 135 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaSilver::
+BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLindenSilver::
 # 136 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_HopeYouDidntUseUpLuck, MSGBOX_DEFAULT
 # 137 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	call BattleFrontier_BattlePikeRoomNormal_EventScript_DoPikeQueenBattle
 # 138 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaSilver
+	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLindenSilver
 # 139 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	goto BattleFrontier_BattlePikeRoomNormal_EventScript_WarpToLobbyLost
 # 140 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
 # 141 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaSilver::
+BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLindenSilver::
 # 142 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	frontier_getsymbols
 # 143 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia
+	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLinden
 # 144 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	msgbox BattleFrontier_BattlePikeRoomNormal_Text_CassiaShowMeFrontierPass, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_LindenShowMeFrontierPass, MSGBOX_DEFAULT
 # 145 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	waitmessage
 # 146 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -303,39 +303,39 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaSilver::
 # 152 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	closemessage
 # 153 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLinden
 # 154 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
 # 155 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_EventScript_IntroCassiaGold::
+BattleFrontier_BattlePikeRoomNormal_EventScript_IntroLindenGold::
 # 156 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
 # 157 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaGold
+	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLindenGold
 # 158 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	msgbox BattleFrontier_BattlePikeRoomNormal_Text_CassiaYouAgain, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_LindenYouAgain, MSGBOX_DEFAULT
 # 159 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
 # 160 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaGold::
+BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLindenGold::
 # 161 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_NowComeOn, MSGBOX_DEFAULT
 # 162 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	call BattleFrontier_BattlePikeRoomNormal_EventScript_DoPikeQueenBattle
 # 163 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaGold
+	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLindenGold
 # 164 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	goto BattleFrontier_BattlePikeRoomNormal_EventScript_WarpToLobbyLost
 # 165 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
 # 166 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaGold::
+BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLindenGold::
 # 167 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	frontier_getsymbols
 # 168 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia
+	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLinden
 # 169 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	msgbox BattleFrontier_BattlePikeRoomNormal_Text_CassiaFrontierPass, MSGBOX_DEFAULT
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_LindenFrontierPass, MSGBOX_DEFAULT
 # 170 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	waitmessage
 # 171 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -353,15 +353,15 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaGold::
 # 177 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	closemessage
 # 178 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLinden
 # 179 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	end
 # 180 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
 # 181 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia::
+BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLinden::
 # 182 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_CassiaMoveAside
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_LindenMoveAside
 # 183 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	waitmovement 0
 # 184 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -387,7 +387,7 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenNoHeal::
 # 194 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomNoHeal, MSGBOX_DEFAULT
 # 195 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_LindenEnter
 # 196 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	end
 # 197 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -401,7 +401,7 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealOneMon::
 # 201 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	waitfanfare
 # 202 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_LindenEnter
 # 203 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	end
 # 204 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -415,7 +415,7 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealTwoMons::
 # 208 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	waitfanfare
 # 209 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_LindenEnter
 # 210 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	end
 # 211 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -981,7 +981,7 @@ BattleFrontier_BattlePikeRoomNormal_Movement_Trainer2Exit:
 # 491 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
 # 492 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-@ For approaching Cassia and exiting room after defeating Cassia
+@ For approaching Linden and exiting room after defeating Linden
 # 493 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Movement_PlayerWalkUp2:
 # 494 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -1003,7 +1003,7 @@ BattleFrontier_BattlePikeRoomNormal_Movement_PreQueenHealNPCApproachPlayer:
 # 502 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
 # 503 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_Movement_HealNPCExitForCassia:
+BattleFrontier_BattlePikeRoomNormal_Movement_HealNPCExitForLinden:
 # 504 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	walk_up
 # 505 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -1017,7 +1017,7 @@ BattleFrontier_BattlePikeRoomNormal_Movement_HealNPCExitForCassia:
 # 509 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
 # 510 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_Movement_CassiaEnter:
+BattleFrontier_BattlePikeRoomNormal_Movement_LindenEnter:
 # 511 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	set_visible
 # 512 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -1027,7 +1027,7 @@ BattleFrontier_BattlePikeRoomNormal_Movement_CassiaEnter:
 # 514 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
 # 515 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_Movement_CassiaMoveAside:
+BattleFrontier_BattlePikeRoomNormal_Movement_LindenMoveAside:
 # 516 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	walk_left
 # 517 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
@@ -1509,166 +1509,164 @@ BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge2:
 # 755 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen:
 # 756 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "Welcome… I'm CASSIA.\n"
+	.string "Welcome! I'm LINDEN.\n"
 # 757 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "I'm the PIKE MISTRESS here.\p"
+	.string "I look after the gardens here.\p"
 # 758 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "Every room, I deal three curtains,\n"
+	.string "I run the TOSA RESERVE's RANGERS,\n"
 # 759 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "and you pick one. You've picked well…\p"
+	.string "too. PROFESSOR HASTINGS sent me\l"
 # 760 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "But luck is a card you only hold\n"
+	.string "over from ALMIA to do it.\p"
 # 761 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "for a little while.\p"
+	.string "So let's see what a TRAINER can\n"
 # 762 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "Shall we turn it over, and see\n"
+	.string "do with Pokémon raised in the wild!$"
 # 763 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "what you have left?$"
+
 # 764 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 765 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_HopeYouDidntUseUpLuck:
+# 765 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+	.string "Don't hold back. My partners\n"
 # 766 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "Don't look so worried.\n"
+	.string "certainly won't!$"
 # 767 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "I never say which one is lucky…$"
+
 # 768 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
+BattleFrontier_BattlePikeRoomNormal_Text_LindenShowMeFrontierPass:
 # 769 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_Text_CassiaShowMeFrontierPass:
+	.string "LINDEN: Well done! Your Pokémon\n"
 # 770 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "CASSIA: Well, well. I didn't see\n"
+	.string "trust you. That's the whole trick.\p"
 # 771 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "that in the cards. May I have your\l"
+	.string "May I see your FRONTIER PASS?$"
 # 772 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "FRONTIER PASS?$"
+
 # 773 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 774 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_ReceivedLuckSymbol:
-# 775 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 774 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "The Luck Symbol was embossed on\n"
-# 776 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 775 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "the FRONTIER PASS!$"
+# 776 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+
 # 777 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 778 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_AllThereIsDisappear:
+# 778 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+	.string "Look after them out there.\n"
 # 779 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "Keep it close. Luck likes to be\n"
+	.string "That's a RANGER's orders.$"
 # 780 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "kept close… Off you go, now.$"
+
 # 781 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
+BattleFrontier_BattlePikeRoomNormal_Text_LindenYouAgain:
 # 782 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_Text_CassiaYouAgain:
+	.string "LINDEN: Back again? Good.\p"
 # 783 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "CASSIA: You again! I had a feeling.\p"
+	.string "I've been training with my\n"
 # 784 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "I shuffled the deck all morning\n"
+	.string "partners every morning since.\p"
 # 785 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "and you kept turning up.\p"
+	.string "No holding back this time.\n"
 # 786 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "No more tricks, then. No more\n"
+	.string "Ready?$"
 # 787 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "curtains. Just you and me…$"
+
 # 788 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 789 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_NowComeOn:
+# 789 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+	.string "Here we go!$"
 # 790 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "Choose your card.$"
+
 # 791 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
+BattleFrontier_BattlePikeRoomNormal_Text_LindenFrontierPass:
 # 792 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-BattleFrontier_BattlePikeRoomNormal_Text_CassiaFrontierPass:
+	.string "LINDEN: Beaten fair and square.\n"
 # 793 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "CASSIA: Oh, my… Every card,\n"
+	.string "I'll tell HASTINGS all about it.\p"
 # 794 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "and every one of them yours.\p"
-# 795 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "Your FRONTIER PASS, please.$"
+# 795 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+
 # 796 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 797 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_LuckSymbolTookGoldenShine:
-# 798 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 797 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "The Luck Symbol took on\n"
-# 799 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 798 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "a golden shine!$"
+# 799 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+
 # 800 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 801 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_IWontForget:
+# 801 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+	.string "The gardens are always open\n"
 # 802 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "I'll be reading your fortune for a\n"
+	.string "to you. Come back soon!$"
 # 803 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "long time yet. Do come back…$"
+
 # 804 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 805 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomNoHeal:
+# 805 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+	.string "I welcome you…\p"
 # 806 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "I welcome you…\p"
+	.string "Giggle…\n"
 # 807 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "Giggle…\n"
-# 808 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "You seem to be bereft of luck…\p"
-# 809 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 808 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "If only you hadn't chosen this room,\n"
-# 810 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 809 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "your POKéMON could have been healed…$"
+# 810 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+
 # 811 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 812 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealOne:
+# 812 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+	.string "I welcome you…\p"
 # 813 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "I welcome you…\p"
+	.string "Since you have chosen this room, I will\n"
 # 814 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "Since you have chosen this room, I will\n"
-# 815 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "restore one POKéMON to full health…$"
+# 815 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+
 # 816 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 817 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealTwo:
+# 817 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+	.string "I welcome you…\p"
 # 818 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-	.string "I welcome you…\p"
-# 819 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "Since you have chosen this room, I will\n"
-# 820 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 819 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "restore two POKéMON to full health…$"
+# 820 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+
 # 821 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 822 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 @ Unused
-# 823 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 822 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreAllMons:
-# 824 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 823 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "I welcome you…\p"
-# 825 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 824 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "Giggle…\n"
-# 826 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 825 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "You should thank your lucky stars…\p"
-# 827 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 826 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "Since you have chosen this room,\n"
-# 828 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 827 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "all your POKéMON will be restored…$"
+# 828 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+
 # 829 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
-
-# 830 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_ShallFetchOurMaster:
-# 831 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 830 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "I shall go fetch our master…$"
-# 832 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 831 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 
-# 833 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 832 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreTwoMons:
-# 834 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 833 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "Ah, you're a lucky one!\n"
-# 835 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 834 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "I'm in good spirits now.\p"
-# 836 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 835 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "I will restore two of your POKéMON\n"
-# 837 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
+# 836 "data/maps/BattleFrontier_BattlePikeRoomNormal/scripts.pory"
 	.string "to full health!$"
