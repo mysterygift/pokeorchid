@@ -13,7 +13,6 @@ OLD_C, NEW_C, PLAIN_C = (150, 156, 170), COLOURS['main'], (110, 116, 130)
 # name: (label, column x, row, kind)   kind: old / new / place (no picture)
 NODES = {                      # name: (label, centre x, centre y, kind)
     'summit':     ('Summit', 1250, 430, 'new'),
-    'white_rock': ('White Rock (fork)', 1980, 640, 'new'),
     'crevice':    ('Crevice: tunnels A and B', 600, 790, 'new'),
     'upper_face': ('Upper Face', 1250, 790, 'new'),
     'east_4f':    ('East 4F', 1250, 1190, 'new'),
@@ -37,7 +36,6 @@ EDGES = [
     ('faber', 'east_2f', 'east mouth', 0), ('east_2f', 'east_1f', 'hole', 0), ('east_1f', 'r307', 'cave door', 0),
     ('east_2f', 'east_3f', 'ladder behind 2 boulders', 1), ('east_3f', 'lower_face', 'cave mouth', 1), ('lower_face', 'east_4f', 'mouth in the top cliff', 1),
     ('east_4f', 'upper_face', 'cave mouth', 1), ('upper_face', 'crevice', 'tunnel A, tunnel B', 1), ('upper_face', 'summit', 'map edge', 1),
-    ('upper_face', 'white_rock', 'map edge, optional', 1),
 ]
 
 
@@ -56,8 +54,8 @@ def main():
     f1, f2, f3, f4 = font(40, True), font(22), font(24, True), font(19)
     d.text((40, 30), 'Mt. Batok, all the way up (G19): the route', font=f1, fill=(255, 255, 255))
     paragraph(d, 40, 90, 'Low at the bottom, the summit at the top, each map a small picture of its proposed layout. Grey: the five maps there today, re-laid. Yellow: new maps. '
-                         'Plan A, picked by the owner (25 Dec): 6 new maps (East 3F, Lower Face, East 4F, Upper Face, Crevice, Summit), plus the White Rock as a 7th, '
-                         'or as a nook on the Upper Face (still 6). The main way never needs more than Strength (Badge 4, the hiker on East 1F): '
+                         'Plan A, picked by the owner (25 Dec): 6 new maps (East 3F, Lower Face, East 4F, Upper Face, Crevice, Summit), with the White Rock in a nook '
+                         'on the Upper Face (picked). The main way never needs more than Strength (Badge 4, the hiker on East 1F): '
                          'Surf and Waterfall only open side rooms and shortcuts.', f2, 2560, (195, 200, 215))
     box = {}
     for n, (label, x, y, kind) in NODES.items():
@@ -115,9 +113,8 @@ def main():
          'shorter as the climb goes on, but the whole is long: long routes stay long.', f2, (200, 205, 215)),
         ('', f2, None),
         ('The White Rock', f3, (255, 255, 255)),
-        ('Small, like the white rock in Mossdeep City: that one metatile, recoloured (picked). Where it stands is still open: '
-         'its own small map off the Upper Face\'s top shelf (drawn), or a nook at the east end of that shelf, no new map. '
-         'Either way it is off the main way and needs no move.', f2, (200, 205, 215)),
+        ('Small, like the white rock in Mossdeep City: that one metatile, recoloured (V2), in a nook at the east end of the Upper '
+         'Face\'s top shelf. No map of its own. Off the main way, and it needs no move. All picked, 25 Dec.', f2, (200, 205, 215)),
         ('', f2, None),
         ('Tilesets', f3, (255, 255, 255)),
         ('Every map, inside and out: gTileset_General + gTileset_Cave, as the five Batok maps use today. The only new art is the White Rock '

@@ -6,9 +6,9 @@ usage: .venv/bin/python -B dev_scripts/g19_batok/mockups/notes.py
 from common import *
 import caves, outside, whiterock
 
-ORDER = ['west_1f', 'west_2f', 'west_3f', 'east_1f', 'east_2f', 'east_3f', 'lower_face', 'east_4f', 'upper_face', 'crevice', 'summit', 'white_rock']
+ORDER = ['west_1f', 'west_2f', 'west_3f', 'east_1f', 'east_2f', 'east_3f', 'lower_face', 'east_4f', 'upper_face', 'crevice', 'summit']
 NAMES = dict(west_1f='1F', west_2f='2F', west_3f='3F', east_1f='East 1F', east_2f='East 2F', east_3f='NEW East 3F', lower_face='NEW Lower Face',
-             east_4f='NEW East 4F', upper_face='NEW Upper Face', crevice='NEW Crevice', summit='NEW Summit', white_rock='NEW White Rock')
+             east_4f='NEW East 4F', upper_face='NEW Upper Face', crevice='NEW Crevice', summit='NEW Summit')
 
 
 def table():
@@ -47,7 +47,7 @@ def main():
         'A last short cliff and stairs up from the Upper Face to a grassy crown, with a ring of four standing stones and the whole '
         'region in view. Drawn: one strong Trainer at the top (an Expert, as a stand-in), a hiker resting by the tall grass below the '
         'stairs who talks about the view, and one item in the west corner.',
-        'The summit has no legendary of its own: Jirachi waits at the White Rock off the Upper Face (G17). The view could be a short '
+        'The summit has no legendary of its own: Jirachi waits at the White Rock in its nook on the Upper Face (G17). The view could be a short '
         'scene, the camera panning out over Tosa, or just a line from the hiker.'])
     y = section(x, y, 'Trainers', [
         'Today the five caves have no Trainers at all: one talking NPC and a placeholder sign each. The mockups place 34 Trainer spots, '
@@ -97,15 +97,14 @@ def main():
         '- Long routes stay long: above Faber Town the way goes into the rock and out again four times.'])
     y = section(x, y, 'Picked (25 Dec)', [
         '- Plan A: 6 new maps (East 3F, Lower Face, East 4F, Upper Face, Crevice, Summit).',
-        '- The White Rock is small, like the white rock in Mossdeep City: that one metatile, recoloured.'])
+        '- The White Rock is small, like the white rock in Mossdeep City: that one metatile, recoloured (V2).',
+        '- It stands in a nook at the east end of the Upper Face\'s top shelf: no map of its own.'])
     y = section(x, y, 'Still for the owner to pick', [
-        '1. The White Rock\'s look, V1 (Mossdeep\'s colours) or V2 (chalk white, with a shadow); and where: its own small map (drawn) '
-        'or a nook on the Upper Face.',
-        '2. The cave layouts: as drawn, or which to change.',
-        '3. How many of the 34 Trainer spots to keep.',
-        '4. Who is at the summit: an Expert as drawn, or someone from the story.',
-        '5. The east side\'s wild levels (suggested Lv 32-42) and which species live in the water.',
-        '6. Weather and music outside: as Batok today (no weather, the Mt. Pyre tune), or wind and a route tune on the faces.'])
+        '1. The cave layouts: as drawn, or which to change.',
+        '2. How many of the 34 Trainer spots to keep.',
+        '3. Who is at the summit: an Expert as drawn, or someone from the story.',
+        '4. The east side\'s wild levels (suggested Lv 32-42) and which species live in the water.',
+        '5. Weather and music outside: as Batok today (no weather, the Mt. Pyre tune), or wind and a route tune on the faces.'])
     im = im.crop((0, 0, W, max(y, 1800) + 20))
     im.save(os.path.join(HERE, 'g19_4_notes.png'))
 

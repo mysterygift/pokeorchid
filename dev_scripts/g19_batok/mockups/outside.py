@@ -211,7 +211,8 @@ def lanes(f, *boxes):
 def upper_face():
     """Higher and barer: in and out of the rock more and more often. East 4F's top mouth (10,29) -> shelf A -> stairs -> shelf B ->
     Crevice tunnel A (8,22) -> out on shelf C (12,15) -> tunnel B (24,16) -> out on shelf D (20,7) -> stairs -> the top, and the
-    Summit to the north (14-15, 0). The fork: shelf D runs on east to the White Rock (31, 11-12)."""
+    Summit to the north (14-15, 0). The fork: shelf D runs on east to a nook under the top cliff, where the White Rock stands
+    (30, 10): Mossdeep's small white rock, recoloured (V2). Both picked by the owner, 25 Dec."""
     W, H = 32, 40
     f = Face('MtBatok_UpperFace', W, H, [
         ((0, 36),),
@@ -240,11 +241,14 @@ def upper_face():
     lanes(f, (10, 30, 11, 32), (10, 31, 27, 32), (26, 30, 27, 32),
           (26, 23, 27, 27), (8, 25, 27, 26), (8, 23, 9, 26),
           (12, 16, 13, 18), (12, 17, 25, 18), (24, 17, 25, 18),
-          (20, 8, 21, 10), (20, 9, 27, 10), (26, 9, 27, 12), (26, 11, 31, 12),
+          (20, 8, 21, 10), (20, 9, 27, 10), (26, 9, 27, 12), (26, 11, 30, 12),
           (26, 3, 27, 6), (14, 3, 27, 4), (14, 0, 15, 4))
     f.tall(14, 33, 22, 34); f.tall(14, 23, 22, 24); f.tall(16, 19, 22, 20); f.tall(8, 10, 16, 12); f.tall(18, 1, 24, 2)
-    f.stones((20, 30), (12, 27), (23, 20), (29, 18), (9, 13), (22, 13), (11, 5), (24, 6), (30, 5))
+    f.stones((20, 30), (12, 27), (23, 20), (29, 18), (9, 13), (22, 13), (11, 5), (24, 6), (30, 5), (28, 9), (31, 12))
     f.build()
+    import whiterock
+    f.overlays = [(whiterock.v2(), 30, 10)]
+    f.mark('W', 30, 10)
     for c, (x, y), rel in (('o', (7, 33), None), ('o', (6, 19), None), ('o', (30, 27), None), ('t', (18, 31), H_), ('t', (16, 25), R_),
                            ('t', (19, 17), E_), ('t', (15, 9), Kf), ('t', (20, 3), F_), ('P', (10, 30), None)):
         f.mark(c, x, y, rel)
@@ -293,7 +297,7 @@ def white_rock():
     return f
 
 
-MAPS = dict(lower_face=lower_face, upper_face=upper_face, summit=summit, white_rock=white_rock)
+MAPS = dict(lower_face=lower_face, upper_face=upper_face, summit=summit)      # white_rock(): the own-map option, not picked
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or MAPS:
@@ -303,7 +307,7 @@ if __name__ == '__main__':
 
 
 # the main way on each outside map, square to square (both ways)
-MAIN = dict(lower_face=[((12, 33), (20, 5))], upper_face=[((10, 30), (8, 23)), ((12, 16), (24, 17)), ((20, 8), (14, 0)), ((20, 8), (31, 11))],
+MAIN = dict(lower_face=[((12, 33), (20, 5))], upper_face=[((10, 30), (8, 23)), ((12, 16), (24, 17)), ((20, 8), (14, 0)), ((20, 8), (30, 11))],
             summit=[((14, 21), (14, 7))], white_rock=[((0, 10), (9, 9))])
 
 

@@ -28,11 +28,10 @@ INFO = {
     'east_4f': dict(title='NEW  MtBatok_East_4F (30 x 24), cave', joins={(14, 22): 'out: Lower Face', (5, 2): 'out: Upper Face'}),
     'upper_face': dict(title='NEW  MtBatok_UpperFace (32 x 40), outside', joins={(10, 29): 'East 4F', (8, 22): 'tunnel A in', (12, 15): 'tunnel A out',
                                                                                (24, 16): 'tunnel B in', (20, 7): 'tunnel B out', (14, 0): 'Summit (map edge)',
-                                                                               (31, 11): 'White Rock (map edge)'}),
+                                                                               (30, 10): 'White Rock (nook)'}),
     'crevice': dict(title='NEW  MtBatok_Crevice (28 x 14), cave: two short tunnels', joins={(5, 12): 'A: from shelf B', (6, 5): 'A: out to shelf C',
                                                                                           (20, 12): 'B: from shelf C', (21, 5): 'B: out to shelf D'}),
     'summit': dict(title='NEW  MtBatok_Summit (28 x 22), outside', joins={(14, 21): 'Upper Face (map edge)'}),
-    'white_rock': dict(title='NEW  MtBatok_WhiteRock (20 x 16), outside, the fork', joins={(0, 10): 'Upper Face (map edge)'}),
 }
 
 
@@ -124,7 +123,7 @@ def new_map_sheet(name, kind, blurb, extra_note=''):
     obj, im, out = (cave_pic(name) if kind == 'cave' else face_pic(name))
     n = count_ids(obj.ids)
     sub = '%s, at 3x. Tileset pair: %s. %d metatiles, every one already in the game%s.' % (
-        'Cave' if kind == 'cave' else 'Outside', PAIR, n, '' if name != 'white_rock' else '; the rock: 1 new')
+        'Cave' if kind == 'cave' else 'Outside', PAIR, n, '' if name != 'upper_face' else ', and the White Rock: 1 new')
     checks = 'Checked by walking the game\'s rules: ' + '; '.join(out) + '.'
     sh = panel(INFO[name]['title'], sub, im, LEGEND, note=blurb + ' ' + extra_note + ' ' + checks)
     p = os.path.join(OUT, 'g19_2_%s.png' % name)
@@ -155,14 +154,13 @@ NEW = [
     ('east_4f', 'cave', 'Shorter: one climb up through the rock, on shelves and steps, past a stream that runs down the middle into a pool. Out at '
                        'the top through a mat in a nook.'),
     ('upper_face', 'face', 'Higher, and in and out of the rock more and more: shelf A, stairs, shelf B, tunnel A (Crevice), shelf C, tunnel B, '
-                           'shelf D, stairs, the top, and the Summit beyond the north edge. The fork to the White Rock runs east along shelf D to the map '
-                           'edge. The west stream is climbable by Waterfall, which skips both tunnels.'),
+                           'shelf D, stairs, the top, and the Summit beyond the north edge. The fork runs east along shelf D to a nook '
+                           'under the top cliff: the White Rock, Mossdeep\'s small white rock recoloured (V2), both picked.' 
+                           ' G17 adds the Wish Tag scene there. The west stream is climbable by Waterfall, which skips both tunnels.'),
     ('crevice', 'cave', 'One small map holding both short tunnels, as Mt. Ember\'s summit path does. Each goes in from the south and comes out to the '
                        'south again, a shelf higher. Kept short on purpose: the outside stretches between them are short too.'),
     ('summit', 'face', 'The top: a last short cliff and stairs up to a crown with a ring of stones and the view. A Trainer worth the climb at the top '
                       '(an Expert here, to settle) and a hiker resting below it.'),
-    ('white_rock', 'face', 'The optional fork\'s end: a quiet hollow off shelf D of the Upper Face, entered from its west edge. The White Rock, Mossdeep\'s small '
-                          'white rock recoloured (V2), at the path\'s end. G17 adds the Wish Tag scene (the flash, Jirachi floating down); here it is only drawn and walkable.'),
 ]
 
 OLD = [
