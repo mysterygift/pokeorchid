@@ -1,4 +1,5 @@
 #include "global.h"
+#include "climb_race.h"
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -4378,7 +4379,11 @@ static bool8 RockClimb_Init(struct Task *task, struct ObjectEvent *objectEvent)
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_SURFING);
     PlayerGetDestCoords(&task->tDestX, &task->tDestY);
     MoveCoords(gObjectEvents[gPlayerAvatar.objectEventId].movementDirection, &task->tDestX, &task->tDestY);
-    task->tState++;
+    // Orchid G11: racing up Base Camp's practice wall, she's off the moment you take hold, without the pose and picture
+    if (task->tMonId == ROCK_CLIMB_LENT_SNEASLER && ClimbRace_IsRunning())
+        task->tState = STATE_ROCK_CLIMB_JUMP_ON;
+    else
+        task->tState++;
     return FALSE;
 }
 
@@ -4555,6 +4560,7 @@ static bool8 RockClimb_WaitStopRockClimb(struct Task *task, struct ObjectEvent *
         FieldEffectActiveListRemove(FLDEFF_USE_ROCK_CLIMB);
         objectEvent->triggerGroundEffectsOnMove = TRUE; // e.g. if dismount on grass
         DestroyTask(FindTaskIdByFunc(Task_UseRockClimb));
+        ClimbRace_OnClimbEnd(); // Orchid G11: topping out stops the race's clock
     }
 
     return FALSE;

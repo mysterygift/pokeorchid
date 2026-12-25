@@ -380,6 +380,7 @@ gStdScripts_End::
 	.include "data/maps/DrakeBaseCamp_Mart/scripts.inc" @ tiksi-people
 	.include "data/maps/DrakeBaseCamp_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/DrakeBaseCamp_House2/scripts.inc" @ tiksi-people
+	.include "data/maps/DrakeBaseCamp_PracticeWall/scripts.inc" @ tiksi-race
 	.include "data/maps/UbeCity_Mart/scripts.inc" @ tiksi-people
 	.include "data/maps/UbeCity_House1/scripts.inc" @ tiksi-people
 	.include "data/maps/UbeCity_House2/scripts.inc" @ tiksi-people
