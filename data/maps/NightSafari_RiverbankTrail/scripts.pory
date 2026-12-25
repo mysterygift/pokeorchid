@@ -2,6 +2,9 @@ mapscripts NightSafari_RiverbankTrail_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         call(NightSafari_EventScript_DayNightObjects)
     }
+    MAP_SCRIPT_ON_LOAD {
+        special(NightSafari_DrawFeeders)
+    }
 }
 
 script NightSafari_RiverbankTrail_EventScript_Person1 {
@@ -21,7 +24,7 @@ script NightSafari_RiverbankTrail_EventScript_Person2 {
 }
 
 script NightSafari_RiverbankTrail_EventScript_Person3 {
-    msgbox(format("Pokémon that swim at night are hard to spot. Fish where the water glows."), MSGBOX_NPC)
+    msgbox(format("Pokémon here have favourite berries."), MSGBOX_NPC)
 }
 
 script NightSafari_RiverbankTrail_EventScript_Sign {

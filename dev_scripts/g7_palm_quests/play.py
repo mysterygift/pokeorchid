@@ -1,6 +1,6 @@
 """Phase G7 (docs/orchid/story_plan.md, section 1) played headless: Professor Palm's six quests, his calls, the evening in
 the lab and his signature, the League's door guard, the Absol on Route 309 and the Stunfisk on the Damp Path, the findings
-wall and Palm on Wavebreak's dock.
+wall and its photos, the two Ranger corners and their own Pokemon, and Palm on Wavebreak's dock.
 
 Build a harness ROM (dev_scripts/mgba_headless/harness_build.sh), then, with the Pillow venv:
   G7_RUNNER=<runner on a private port> G7_PORT=<port> <venv python> dev_scripts/g7_palm_quests/play.py <dir>/h
@@ -19,13 +19,17 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots') + '/'; o
 VARS, CAUGHT, SEEN, B_ITEMS = G2.VARS, G2.CAUGHT, G2.SEEN, G2.B_ITEMS
 QUEST_DATA, CLAIMED, NOTIFIED = 0xF2C, 0x108, 0x10C                    # SaveBlock2.questData, SaveBlock3.research*
 FL = dict(BADGE01=2151, BADGE03=2153, BADGE04=2154, BADGE05=2155, BADGE07=2157, HM_SURF=122, MATT=624, SIGNED=228,
-          MET_BOAT=229, GAME_CLEAR=2148, ENTERED_E4=263)
+          MET_BOAT=229, GAME_CLEAR=2148, ENTERED_E4=263, COURTNEY_GONE=0x2D8)
 VAR = dict(RESEARCH=0x408B, NORTH_RESERVE=0x40A1, TELOK=0x4051)
 IT = dict(LEAF=214, PRISM=234, SCOPE=471, SEED=429, MYSTIC=427, CAPSULE=79, KINGS_ROCK=465)
 DEX = dict(KOFFING=109, RATTATA=19, TOXEL=848, WEEZING=110, POLITOED=186, ABSOL=359, TENTACOOL=72, WINGULL=278,
            FINIZEN=963, PELIPPER=279, TORPESQUID=1028, CHINCHOU=170, LANTURN=171, STUNFISK=618)
 SPECIES_ABSOL, SPECIES_STUNFISK_GALAR = 359, 992
 QUEST_FARM_SOW, QUEST_FARM_HARVEST = 3, 5
+HOLLOW = {616, 588, 60, 315, 415, 420, 61, 548, 270, 194, 186}      # Shelmet, Karrablast, ... (src/data/wild_encounters.json)
+MEADOW = {831, 832, 179, 1313, 734, 672, 180, 396, 241}             # Wooloo, Dubwool, ...
+PHOTOS = ['koffing', 'politoed', 'absol', 'combee', 'corsola', 'stunfisk/galar']   # minis.FINDINGS order
+SPRITE = 0x44                                                       # sizeof(struct Sprite)
 log = ES.log
 
 
@@ -108,6 +112,18 @@ class Game(G2.Game):
     def objs_at(self, x, y):
         return [o for o in self.objects() if (o[1], o[2]) == (x, y)]
 
+    def flee(self, tries=200):
+        """Run: wait for the action menu (slow battle text), put its cursor on Run, press A"""
+        menu = self.e.sym('OrchidActionCursorMove') + 0x3C     # the player's HandleInputChooseAction (three share the name)
+        for _ in range(tries):
+            if self.on('CB2_Overworld') and not self.busy(): return True
+            if self.e.r32('gBattlerControllerFuncs') & ~1 == menu:
+                self.e.write(self.e.sym('gActionSelectionCursor'), bytes([3]))   # B_ACTION_RUN's corner
+                self.e.frames(4); self.press('A', after=60)
+            else:
+                self.press('B', after=20)
+        return self.on('CB2_Overworld')
+
     def fight(self, presses=120):
         """mash A through a wild battle (Lv 100 Club party), back on the field after"""
         for _ in range(presses):
@@ -116,6 +132,46 @@ class Game(G2.Game):
                 for k in ('B', 'B', 'DOWN', 'A', 'A'): self.press(k, after=20)
             self.press('A', after=30)
         return self.on('CB2_Overworld')
+
+
+    def cell(self, x, y):
+        L = self.e.sym('gBackupMapLayout'); w = self.e.r32(L); m = self.e.r32(L + 8)
+        return self.e.r16(m + 2 * ((x + 7) + (y + 7) * w)) & 1023
+
+    def wall_photos(self):
+        """the findings wall's Pokemon sprites in use: their finding numbers"""
+        base, cb = self.e.sym('gSprites'), self.e.sym('SpriteCB_WallPhoto') & ~1
+        out = []
+        for i in range(64):
+            a = base + i * SPRITE
+            if self.e.r16(a + 0x3E) & 1 and self.e.r32(a + 0x1C) & ~1 == cb:
+                out.append(struct.unpack('<h', self.e.read(a + 0x2E, 2))[0])
+        return sorted(out)
+
+    def step(self, d):
+        self.e.press(d, hold=6, after=20)
+
+    def wild(self, xy_a, xy_b, n, steps=600):
+        """walk between two cells in tall grass until n wild battles; their species (running from each)"""
+        seen = []
+        self.setvar(0x4021, 0)                   # the debug warp leaves a Repel running (VAR_REPEL_STEP_COUNT)
+        for _ in range(steps):
+            if len(seen) >= n: break
+            x, y = self.pos()[:2]
+            d = ('DOWN' if y < xy_b[1] else 'UP') if xy_a[0] == xy_b[0] else ('RIGHT' if x < xy_b[0] else 'LEFT')
+            if (x, y) == xy_b: d = {'DOWN': 'UP', 'UP': 'DOWN', 'RIGHT': 'LEFT', 'LEFT': 'RIGHT'}[d]
+            self.step(d)
+            if not self.on('CB2_Overworld') or self.busy():
+                self.e.frames(300); seen.append(self.enemy()); self.flee()
+        return seen
+
+
+def wall_table():
+    """src/data/palm_wall.h: the wall's metatiles for each set of findings"""
+    import re
+    t = open(WT + '/src/data/palm_wall.h').read()
+    rows = re.findall(r'\[(\d+)\] = \{(.*)\},', t)
+    return {int(k): [[int(v, 16) for v in re.findall(r'0x[0-9A-F]+', r)] for r in re.findall(r'\{([^{}]*)\}', body)] for k, body in rows}
 
 
 def shot(g, n): g.e.shot(OUT + n + '.png')
@@ -160,7 +216,7 @@ def t_farm(g):
     g.setflag(FL['BADGE03']); t = g.call()
     log('Pinestamp' in t and g.word(NOTIFIED) >> 3 & 1, f'farm: opens after Maria: {t[:120]!r}')
     g.quest_bit(QUEST_FARM_HARVEST, 0); g.quest_bit(QUEST_FARM_HARVEST, 3); t = g.call()
-    log('market' in t and g.has(IT['SEED']), f'farm: first harvest, the finding: {t[:200]!r}')
+    log('meadow' in t and g.has(IT['SEED']), f'farm: first harvest, the finding, a nudge to the meadow: {t[:200]!r}')
 
 
 def t_warning(g):
@@ -243,7 +299,9 @@ def t_after(g):
     prof = next(o for o in json.load(open(WT + '/data/maps/TelokTown_PalmLabs/map.json'))['object_events'] if o.get('local_id') == 'LOCALID_PALM_LABS_PROF')
     g.warp_at('TelokTown_PalmLabs', (prof['x'], prof['y'] + 1)); g.face('UP'); t = g.talk()
     log('All six' in t, f'Palm with all six: {t[:100]!r}')
-    g.warp_at('KantuFalls_VisitorCentre', (16, 3)); g.face('UP'); t = g.talk(); shot(g, 'wall')
+    check_wall(g, list(range(6)), 'wall_six')
+    log(open_bag_and_back(g) and g.wall_photos() == list(range(6)), f'back from the Bag, the photos are still there {g.wall_photos()}')
+    g.face('UP'); t = g.talk(); shot(g, 'wall')
     log(all(w in t for w in ('Under the city', 'quiet pond', 'warning', 'farm', 'Out at sea', 'Let loose')), f'the findings wall: {t!r}')
 
 
@@ -258,6 +316,116 @@ def t_dock(g):
     log(t == '', 'only the first time')
 
 
+def check_wall(g, heard, name):
+    g.warp_at('KantuFalls_VisitorCentre', (16, 3)); g.idle(); shot(g, name)
+    tab = wall_table()[sum(1 << i for i in heard)]
+    cells = [[g.cell(12 + c, r) for c in range(9)] for r in range(2)]
+    log(cells == tab, f'findings wall, {len(heard)} heard: the cards are up {cells[0]}')
+    log(g.wall_photos() == sorted(heard), f'and their Pokemon sprites: {g.wall_photos()}')
+
+
+def t_wall_bare(g):
+    check_wall(g, [], 'wall_bare')
+    log(g.cell(13, 2) == g.cell(17, 2) and g.cell(20, 2) == g.cell(17, 2), 'the two pot plants have gone')
+    out(g)
+
+
+def t_corners_closed(g):
+    g.warp_at('NorthTosaReserve', (18, 92)); shot(g, 'hollow_closed')
+    log(g.objs_at(17, 92), f'North Reserve: a Ranger stands in the hollow\'s gap {g.objects()}')
+    g.face('LEFT'); t = g.talk()
+    log('shut' in t, f'he says it is shut: {t[:120]!r}')
+    g.step('LEFT'); log(g.pos()[:2] == (18, 92), f'and you cannot pass {g.pos()}')
+    g.warp_at('NorthTosaReserve', (18, 93)); g.step('LEFT'); g.step('LEFT')
+    log(g.pos()[:2] == (18, 93), f'nor round him by the tree tops {g.pos()}')
+    g.warp_at('SouthTosaReserve', (48, 44)); shot(g, 'meadow_closed')
+    log(g.objs_at(47, 44), f'South Reserve: a Ranger in the meadow\'s gap {g.objects()}')
+    g.face('LEFT'); t = g.talk()
+    log('farm Pokémon' in t or 'farm Pok' in t, f'she says why: {t[:120]!r}')
+    g.step('LEFT'); log(g.pos()[:2] == (48, 44), 'you cannot pass')
+    g.warp_at('SouthTosaReserve', (48, 45)); g.step('LEFT'); g.step('LEFT')
+    log(g.pos()[:2] == (48, 45), f'nor round her {g.pos()}')
+
+
+def t_hollow(g):
+    w = g.word(CLAIMED)
+    g.setword(CLAIMED, w & ~2); g.warp_at('NorthTosaReserve', (18, 92))
+    log(g.objs_at(17, 92), 'heard while you are there: he is still in the gap')
+    g.setword(CLAIMED, w); g.face('LEFT'); t = g.talk(); g.idle(); shot(g, 'hollow_open')
+    log('singing' in t and g.objs_at(18, 91) and not g.objs_at(17, 92), f'spoken to, he steps aside: {t[:100]!r} {g.objects()}')
+    for _ in range(3): g.step('LEFT')
+    log(4 <= g.pos()[0] <= 15 and g.pos()[1] == 92, f'into the hollow {g.pos()}')
+    g.warp_at('NorthTosaReserve', (18, 92)); log(g.objs_at(18, 91) and not g.objs_at(17, 92), 'next time he stands aside already')
+    g.warp_at('NorthTosaReserve', (5, 91)); seen = g.wild((5, 91), (5, 93), 6)
+    log(seen and set(seen) <= HOLLOW and set(seen) & {616, 588}, f'the hollow has its own Pokemon (Shelmet, Karrablast): {seen}')
+
+
+def t_meadow(g):
+    g.warp_at('SouthTosaReserve', (48, 44)); shot(g, 'meadow_open')
+    log(g.objs_at(48, 43) and not g.objs_at(47, 44), f'after the farm the Ranger stands aside {g.objects()}')
+    g.face('UP'); t = g.talk(); log('Wooloo' in t, f'she says: {t[:100]!r}')
+    for _ in range(4): g.step('LEFT')          # the first turns you round
+    log(32 <= g.pos()[0] <= 45 and g.pos()[1] == 44, f'into the meadow {g.pos()}')
+    g.warp_at('SouthTosaReserve', (35, 41)); seen = g.wild((35, 41), (35, 43), 8)
+    log(seen and set(seen) <= MEADOW and set(seen) & {831, 832}, f'the meadow has its own Pokemon (Wooloo): {seen}')
+
+
+def t_wall_three(g):
+    check_wall(g, [0, 1, 3], 'wall_three')
+    out(g)
+
+
+def open_bag_and_back(g):
+    g.press('START', after=40)
+    acts = g.e.read(g.e.sym('sCurrentStartMenuActions'), 9); want = list(acts).index(2)    # MENU_ACTION_BAG
+    for _ in range(12):
+        if g.e.r8('sStartMenuCursorPos') == want: break
+        g.press('DOWN', after=10)
+    g.press('A', after=150); g.press('B', after=250); g.idle()
+    return g.on('CB2_Overworld')
+
+
+def pal_file(path):
+    rows = open(WT + '/graphics/pokemon/' + path + '/overworld_normal.pal').read().split('\n')[3:19]
+    return [(int(r) >> 3) | (int(gg) >> 3) << 5 | (int(b) >> 3) << 10 for r, gg, b in (x.split() for x in rows)]
+
+
+def t_wall_all(g):
+    """every set of findings: the cards, each photo in its own colours, and nobody in the room left without a palette"""
+    tab = wall_table(); bad = []; most = 0
+    base, cb = g.e.sym('gSprites'), g.e.sym('SpriteCB_WallPhoto') & ~1
+    for subset in range(64):
+        g.setword(CLAIMED, 1 << 31 | subset)
+        g.warp_at('KantuFalls_VisitorCentre', (16, 3)); g.idle()
+        cells = [[g.cell(12 + c, r) for c in range(9)] for r in range(2)]
+        tags = struct.unpack('<16H', g.e.read(g.e.sym('sSpritePaletteTags'), 32))
+        most = max(most, sum(t != 0xFFFF for t in tags))
+        photos, homeless = {}, 0
+        for i in range(64):
+            a = base + i * SPRITE
+            if not g.e.r16(a + 0x3E) & 1: continue
+            pn = g.e.r8(a + 5) >> 4
+            if tags[pn] == 0xFFFF: homeless += 1
+            if g.e.r32(a + 0x1C) & ~1 == cb:
+                photos[struct.unpack('<h', g.e.read(a + 0x2E, 2))[0]] = pn
+        want = [i for i in range(6) if subset >> i & 1]
+        colours = all(list(struct.unpack('<16H', g.e.read(g.e.sym('gPlttBufferUnfaded') + 0x200 + 32 * pn, 32)))[1:] ==
+                      pal_file(PHOTOS[i])[1:] for i, pn in photos.items())
+        if cells != tab[subset] or sorted(photos) != want or not colours or homeless:
+            bad.append((subset, cells == tab[subset], sorted(photos), colours, homeless))
+        if subset in (0b010101, 0b101010, 63): shot(g, 'wall_%02d' % subset)
+    log(not bad, f'all 64 sets of findings: cards, photos in their own colours, every sprite has a palette (most palettes in use {most} of 16) {bad[:6]}')
+    g.setword(CLAIMED, 1 << 31 | 63); g.setflag(FL['COURTNEY_GONE'], False)
+    g.warp_at('KantuFalls_VisitorCentre', (9, 4)); g.idle()                # the carpet in the middle: everyone in the room loads
+    for d in ('LEFT', 'LEFT', 'RIGHT', 'RIGHT', 'RIGHT'): g.step(d)
+    g.e.frames(60); shot(g, 'wall_crowd')
+    tags = struct.unpack('<16H', g.e.read(g.e.sym('sSpritePaletteTags'), 32)); used = sum(t != 0xFFFF for t in tags)
+    homeless = sum(1 for i in range(64) if g.e.r16(base + i * SPRITE + 0x3E) & 1 and tags[g.e.r8(base + i * SPRITE + 5) >> 4] == 0xFFFF)
+    n = len(g.objects())
+    log(n == 14 and len(g.wall_photos()) == 6 and used <= 16 and not homeless,
+        f'all 14 people, the follower and six photos at once: {used} of 16 palettes, {homeless} sprites without one ({n} people)')
+
+
 def t_warning_absol(g):
     sp = t_warning(g); log(sp == SPECIES_ABSOL, f'the battle is with an Absol ({sp})')
 
@@ -266,14 +434,15 @@ def t_loose_stunfisk(g):
     sp = t_loose(g); log(sp == SPECIES_STUNFISK_GALAR, f'the battle is with a Galarian Stunfisk ({sp})')
 
 
-STEPS = [t_timah, t_seng, t_tunnels, t_pond, t_farm, t_warning_absol, lambda g: t_league(g, False), t_lab,
-         lambda g: t_league(g, True), t_sea, t_loose_stunfisk, t_after, t_dock]
+STEPS = [t_timah, t_wall_bare, t_seng, t_tunnels, t_corners_closed, t_pond, t_hollow, t_farm, t_meadow, t_wall_three, t_warning_absol, lambda g: t_league(g, False), t_lab,
+         lambda g: t_league(g, True), t_sea, t_loose_stunfisk, t_after, t_wall_all, t_dock]
 
 
 def main():
     g = Game(sys.argv[1], int(os.environ.get('G7_PORT', 2345)))
     g.e.frames(400); g.e.press('START', after=120); g.e.press('SELECT', after=500); g.idle(); g.club_party()
-    for f in ([t_dock] if sys.argv[2:] == ['dock'] else STEPS):
+    pick = {'dock': [t_dock], 'wall': [t_wall_all]}
+    for f in (pick[sys.argv[2]] if sys.argv[2:] else STEPS):
         try: f(g)
         except Exception as ex: log(False, f'{getattr(f, "__name__", "step")}: {type(ex).__name__} {ex}')
     g.e.close() if hasattr(g.e, 'close') else g.e.stop()

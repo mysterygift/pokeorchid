@@ -5945,3 +5945,26 @@ const u16 gTilesetPalettes_MattShipDeck[][16] =
     INCGFX_U16("data/tilesets/secondary/matt_ship_deck/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/matt_ship_deck/palettes/15.pal", ".gbapal"),
 };
+
+// The Night Safari's trails (dev_scripts/night_safari/install.py)
+const u32 gTilesetTiles_NightSafari[] = INCGFX_U32("data/tilesets/secondary/night_safari/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_NightSafari[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/night_safari/palettes/15.pal", ".gbapal"),
+};

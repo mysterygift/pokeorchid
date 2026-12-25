@@ -280,28 +280,28 @@ NightSafari_Gate_EventScript_CounterTrigger_21:
 
 NightSafari_Gate_EventScript_CounterTrigger_25:
 # 124 "data/maps/NightSafari_Gate/scripts.pory"
-	warp MAP_NIGHT_SAFARI_RIVERBANK_TRAIL, 29, 12
+	warp MAP_NIGHT_SAFARI_RIVERBANK_TRAIL, 37, 19
 # 125 "data/maps/NightSafari_Gate/scripts.pory"
 	waitstate
 	goto NightSafari_Gate_EventScript_CounterTrigger_23
 
 NightSafari_Gate_EventScript_CounterTrigger_26:
 # 127 "data/maps/NightSafari_Gate/scripts.pory"
-	warp MAP_NIGHT_SAFARI_RAINFOREST_TRAIL, 16, 26
+	warp MAP_NIGHT_SAFARI_RAINFOREST_TRAIL, 21, 25
 # 128 "data/maps/NightSafari_Gate/scripts.pory"
 	waitstate
 	goto NightSafari_Gate_EventScript_CounterTrigger_23
 
 NightSafari_Gate_EventScript_CounterTrigger_27:
 # 130 "data/maps/NightSafari_Gate/scripts.pory"
-	warp MAP_NIGHT_SAFARI_GRASSLAND_TRAIL, 6, 10
+	warp MAP_NIGHT_SAFARI_GRASSLAND_TRAIL, 6, 19
 # 131 "data/maps/NightSafari_Gate/scripts.pory"
 	waitstate
 	goto NightSafari_Gate_EventScript_CounterTrigger_23
 
 NightSafari_Gate_EventScript_CounterTrigger_28:
 # 133 "data/maps/NightSafari_Gate/scripts.pory"
-	warp MAP_NIGHT_SAFARI_RIDGE_TRAIL, 4, 14
+	warp MAP_NIGHT_SAFARI_RIDGE_TRAIL, 4, 28
 # 134 "data/maps/NightSafari_Gate/scripts.pory"
 	waitstate
 	goto NightSafari_Gate_EventScript_CounterTrigger_23

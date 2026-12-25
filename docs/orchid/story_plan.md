@@ -60,8 +60,8 @@ the owner to check:
   Surf; let loose after Matt in the control tower.
 - **Parcels:** tunnels a Leaf Stone, pond a Prism Scale (and the King's Rock when it opens), warning a Scope Lens, farm a
   Miracle Seed, sea a Mystic Water, let loose an Ability Capsule.
-- **Nudges:** the old man in Tosa Port, the Moongrove marsh (Feebas), Pinestamp's market days, the diver on the Pokétopia
-  Coast Road. Place changes: the Tosa Rail worker in the tunnels (fans and clean lamps), the scientist at the North
+- **Nudges:** the old man in Tosa Port, the Moongrove marsh (Feebas), the Rangers' meadow (it was Pinestamp's market days
+  until the meadow was built), the diver on the Pokétopia Coast Road. Place changes: the Tosa Rail worker in the tunnels (fans and clean lamps), the scientist at the North
   Reserve ponds (the Poliwag sing again).
 - **The farm** counts Seng's harvest lesson or Deng's first ranch hatchling; Palm hears it by phone, not in person.
 - **The Railway Tunnels' wild table:** Toxel and Galarian Weezing were 1% each; two Koffing slots became Toxel (Lv 8-10)
@@ -69,8 +69,20 @@ the owner to check:
 - **One catch per species, by Pokédex number:** a Kanto Rattata or Weezing caught anywhere counts for the tunnels.
 - **Levels:** the Absol is Lv 30, the Stunfisk Lv 42.
 - **The evening** is a fade and "That evening..." when you walk in, so nobody waits for the real clock.
-- **Not built (needs a map, so mockups first):** B, a Ranger opening a closed corner of a reserve. The findings wall has
-  no pictures yet: it reads as a sign on the bare right half of the centre's back wall.
+- **Ranger corners (V2 of the mockups, 25 December; `dev_scripts/g7_palm_quests/install_corners.py`, already run).** Two
+  clearings cut into existing woods, no new tiles: the frogs' hollow in the North Tosa Reserve (cells 4-15, rows 89-97, all
+  six of its layouts) opens with the pond finding, and the meadow in the South Tosa Reserve (32-45, 39-47) with the farm
+  finding. A Ranger stands in each gap until then and steps aside when you speak to them (or already stands aside when
+  you arrive). Each corner has its own wild table, the map's next one in `wild_encounters.json`, picked by
+  `PalmQuests_InCorner()` in `GetCurrentMapWildMonHeaderId`: the hollow has Shelmet and Karrablast (found nowhere else in
+  Tosa), Poliwag, Politoed in the water; the meadow has released farm Pokémon, Wooloo and Dubwool, Mareep, Smoliv, Skiddo,
+  Miltank. Never rerun the installer: it refuses once the woods are gone.
+- **Findings wall (V2, with each Pokémon a still sprite in its own colours; `install_wall.py`).** Six pinned photo cards
+  over cells 12-20 of the back wall, one for each finding heard; until then, a pin hole. The cards are tiles in the wall's
+  palette, with a backdrop colour behind a window left open in the top layer; the Pokémon (Koffing, Politoed, Absol,
+  Combee for the farm, Corsola, Galarian Stunfisk) are plain sprites, not objects (the room is near the limit of 16), made
+  by the map's ON_RESUME. The two pot plants under the wall went. Sprite palettes: at worst 15 of 16 (all 14 people,
+  the player, a follower, field effects and six photos), proven headless with every one of the 64 sets of findings.
 
 **What they give you (decided 18 December: a mix of A and B)**
 
@@ -617,7 +629,7 @@ White Rock is Mossdeep's small white rock, recoloured, in a nook.
 | **G3** | City Hall, mostly for world building, the evening with the key card, and the Import License for the Champion | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru. **Built 25 December** (`dev_scripts/g6_rematches/`): once you are Champion, each Leader offers a battle, YES or NO, once a day, as in Sevii (S12). Their teams are Lv. 67 to 70, in the old Hoenn Leaders' second slots. After the first Hall of Fame the Elite Four (Lv. 69 to 73) and Haru (72 to 75) greet you differently and use stronger teams. Proven to start in the emulator, and not before the title. Not judged: how hard the battles are | Nothing |
-| **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings. **Built 25 December** without the Ranger areas (see "Built: G7" in section 1), proven headless (`dev_scripts/g7_palm_quests/play.py`, 44 checks); the owner hasn't played it | W7 for the findings wall |
+| **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings. **Built 25 December**, Ranger corners and the wall's photos too (see "Built: G7" in section 1), proven headless (`dev_scripts/g7_palm_quests/play.py`, 71 checks); the owner hasn't played it | W7 for the findings wall |
 | **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
 | **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |

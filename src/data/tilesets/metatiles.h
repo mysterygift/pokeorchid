@@ -792,3 +792,7 @@ const u16 gMetatileAttributes_BuraLibrary[] = INCBIN_U16("data/tilesets/secondar
 
 const u16 gMetatiles_MattShipDeck[] = INCBIN_U16("data/tilesets/secondary/matt_ship_deck/metatiles.bin");
 const u16 gMetatileAttributes_MattShipDeck[] = INCBIN_U16("data/tilesets/secondary/matt_ship_deck/metatile_attributes.bin");
+
+// The Night Safari's trails (dev_scripts/night_safari/install.py)
+const u16 gMetatiles_NightSafari[] = INCBIN_U16("data/tilesets/secondary/night_safari/metatiles.bin");
+const u16 gMetatileAttributes_NightSafari[] = INCBIN_U16("data/tilesets/secondary/night_safari/metatile_attributes.bin");
