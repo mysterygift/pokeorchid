@@ -142,7 +142,8 @@ def enter_unit2():
         G.wait()
         if here() == PARK:
             break
-    assert [cell(x, y) & 0x3FF for x, y in ((8, 16), (9, 16), (8, 17), (9, 17))] == [0x2D6, 0x2D6, 0x2DB, 0x2DB], "the shutter isn't raised"
+    assert [cell(x, y) & 0x3FF for x, y in ((8, 16), (9, 16), (8, 17), (9, 17))] == [0x3AD, 0x3AE, 0x2DB, 0x2DB], "the shutter isn't raised"
+    assert [cell(x, y) & 0x3FF for x, y in ((6, 8), (7, 8), (6, 9), (7, 9))] == [0x3AB, 0x3AC, 0x3AD, 0x3AE], "Unit 1's shutter isn't shut"
     assert G.where()[1:] == (8, 18), ("out of the shutter to", G.where())
     e.press("RIGHT", hold=16, after=40)                               # the follower comes out behind, into the doorway: go round it
     e.frames(20)
