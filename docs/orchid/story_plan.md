@@ -309,8 +309,9 @@ Flame, the Power Tree and the Giant Stump, the Cursed Shrine and the Strange Cav
 which ties in with Eight Island's Lab.
 
 **Mew (the owner, 25 December):** "there's also a mew encounter that should happen in [Holon] – in the Faraway Forest."
-The Faraway Forest is read here as its own place deep in Mirage Forest, named after Emerald's Faraway Island, where Mew is
-met. Its look, how it's reached and how the encounter plays are still to design, with mockups first.
+The Faraway Forest is its own hidden place deep in Mirage Forest (confirmed by the owner, 25 December), named after
+Emerald's Faraway Island, where Mew is met. Its look, how it's reached and how the encounter plays are still to design,
+with mockups first.
 
 ### How you find it
 
