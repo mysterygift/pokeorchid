@@ -28,7 +28,8 @@
     "gMapGroup_PowerPlant",
     "gMapGroup_SeviiLeague",
     "gMapGroup_MarlinCo",
-    "gMapGroup_BuraTVStudio"
+    "gMapGroup_BuraTVStudio",
+    "gMapGroup_MtBatok"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -851,5 +852,13 @@
     "BuraCity_TVStudio_2F",
     "BuraCity_TVStudio_3F",
     "BuraCity_TVStudio_Lift"
+  ],
+  "gMapGroup_MtBatok": [
+    "MtBatok_East_3F",
+    "MtBatok_LowerFace",
+    "MtBatok_East_4F",
+    "MtBatok_UpperFace",
+    "MtBatok_Crevice",
+    "MtBatok_Summit"
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "x": 7,
+      "y": 33
+    },
+    {
+      "x": 6,
+      "y": 19
+    },
+    {
+      "x": 30,
+      "y": 27
+    }
+  ],
+  "hidden_items": [],
+  "trainers": [
+    {
+      "x": 18,
+      "y": 31,
+      "sprite": "people/hiker"
+    },
+    {
+      "x": 16,
+      "y": 25,
+      "sprite": "people/pokemon_ranger_m"
+    },
+    {
+      "x": 19,
+      "y": 17,
+      "sprite": "people/expert_m"
+    },
+    {
+      "x": 15,
+      "y": 9,
+      "sprite": "people/cooltrainer_f"
+    },
+    {
+      "x": 20,
+      "y": 3,
+      "sprite": "people/expert_f"
+    }
+  ],
+  "people": [],
+  "strength_boulders": [],
+  "white_rock": [
+    {
+      "x": 30,
+      "y": 10,
+      "metatile": "0x39e",
+      "note": "solid; a bg event here for G17's Wish Tag scene"
+    }
+  ],
+  "note": "Trainer count, who is at the summit, items and wild tables are still open with the owner: these are the mockup's spots."
+}
