@@ -4,6 +4,8 @@
 // Orchid: the Night Safari's berry feeders (src/night_safari.c)
 #define NIGHT_SAFARI_FEEDER_COUNT 8
 
+struct WildPokemon;
+
 void NightSafari_ClearFeeders(void);
 void NightSafari_DrawFeeders(void);
 void NightSafari_GetFeederInFront(void);
