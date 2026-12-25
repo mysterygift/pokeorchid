@@ -138,6 +138,7 @@ def pieces(out):
     """the new pieces at 4x on grass, with the borrowed ones beside them"""
     art.build()
     grass = ns.meta_rgba("g", 0x001)
+    rock = ns.meta_rgba("g", 0x071)
     groups = [
         ("Tram road (asphalt, stone kerb)", [["road_nw", "road_n", "road_n", "road_ne"],
                                              ["road_w", "road_m", "road_m", "road_e"],
@@ -145,7 +146,7 @@ def pieces(out):
         ("Road inner corners", [["road_inw", "road_ine"], ["road_isw", "road_ise"]]),
         ("Park lamp", [["lamp_head"], ["lamp_post"]]),
         ("Berry feeder: empty, stocked", [["feeder_top", None, "feeder_top_full"], ["feeder_post", None, "feeder_post"]]),
-        ("Swaying bridge E-W (hangs 3 px below)", [["bridge_post_w", "bridge_ew", "bridge_ew", "bridge_post_e"],
+        ("Swaying bridge E-W with its summit landings", [["bridge_land_w", "bridge_ew", "bridge_ew", "bridge_land_e"],
                                                   [None, "bridge_ew_below", "bridge_ew_below", None]]),
         ("Swaying bridge N-S", [["bridge_ns"], ["bridge_ns"]]),
         ("Parked safari tram", [["tram_%d_0" % i for i in range(5)], ["tram_%d_1" % i for i in range(5)]]),
@@ -166,7 +167,8 @@ def pieces(out):
         d.text((x, y), title, fill=(240, 220, 140), font=f)
         for j, row in enumerate(cells):
             for i, n in enumerate(row):
-                c = Image.new("RGBA", (16, 16)); c.alpha_composite(grass)
+                c = Image.new("RGBA", (16, 16))
+                c.alpha_composite(rock if n and n.startswith("bridge_land") else grass)
                 if n:
                     if n.startswith("road_"):
                         c = ns.NEW[n].copy()

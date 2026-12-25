@@ -114,6 +114,7 @@ def plaza():
     mark(b, 23, 8, "npc"); mark(b, 7, 3, "npc", "cameraman"); mark(b, 15, 10, "npc")
     mark(b, 24, 5, "berry"); mark(b, 28, 5, "berry")
     b.starts = [(17, 0), (0, 12), (35, 12), lodge, rest, (9, 3)]
+    densify(b)
     return b
 
 
@@ -170,6 +171,7 @@ def riverbank():
     mark(b, 4, 3, "item", "far bank"); mark(b, 38, 30, "hidden"); mark(b, 5, 12, "rare", "far bank patch")
     mark(b, 37, 19, "drop", "tram"); mark(b, 39, 20, "berry"); mark(b, 41, 20, "berry")
     b.starts = [(43, 12), (37, 19), (25, 4), (4, 12), (5, 3), (38, 3)]
+    densify(b)
     return b
 
 
@@ -219,6 +221,7 @@ def rainforest():
     mark(b, 35, 4, "item", "hilltop"); mark(b, 3, 20, "hidden"); mark(b, 28, 17, "npc", "bug catcher")
     mark(b, 40, 20, "npc", "picnicker"); mark(b, 15, 18, "berry")
     b.starts = [(17, 35), (43, 26), (24, 0), (21, 25), (37, 5), (6, 6)]
+    densify(b, kind="jungle")
     return b
 
 
@@ -237,7 +240,7 @@ def grassland():
     b.poly("hgt", [(2, 2), (30, 2), (30, 7), (22, 7), (22, 9), (2, 9)], 1)
     b.poly("hgt", [(6, 2), (20, 2), (20, 5), (6, 5)], 2)
     b.poly("hgt", [(37, 2), (46, 2), (46, 10), (40, 10), (40, 8), (37, 8)], 1)
-    trail(b, [(34, 0), (34, 11)], "sand")
+    trail(b, [(34, 0), (34, 11)], "sand"); trail(b, [(42, 10), (42, 16), (32, 16)], "pale", 1)
     b.rect("ground", 20, 17, 25, 19, "water")
     b.rect("ground", 38, 18, 42, 20, "water")
     blob_grass(b, 8, 21, 6, 5, "tall", seed=2); blob_grass(b, 40, 22, 5.5, 5, "tall", seed=4)
@@ -259,6 +262,7 @@ def grassland():
     mark(b, 13, 9, "npc", "camper"); mark(b, 24, 14, "npc", "pokéfan"); mark(b, 18, 25, "npc", "ranger")
     mark(b, 4, 27, "item"); mark(b, 44, 4, "rare", "mesa"); mark(b, 7, 25, "berry"); mark(b, 45, 22, "hidden")
     b.starts = [(0, 12), (34, 0), (20, 3), (44, 5), (8, 3)]
+    densify(b)
     return b
 
 
@@ -302,6 +306,7 @@ def ridge():
     mark(b, 13, 18, "npc", "hiker"); mark(b, 22, 31, "npc", "black belt"); mark(b, 38, 18, "npc", "psychic")
     mark(b, 7, 5, "npc", "trader"); mark(b, 20, 10, "hidden")
     b.starts = [(0, 26), (26, 35), (4, 28), (36, 9), (9, 5), (38, 16)]
+    densify(b)
     return b
 
 
@@ -341,8 +346,41 @@ def grove():
     for x, y in ((26, 24), (14, 22), (28, 18), (28, 11)):
         mark(b, x, y, "npc", "grunt")
     b.starts = [(24, 27), (14, 7)]
+    densify(b, kind="jungle")
     return b
 
 
 MAPS = {"Plaza": plaza, "Riverbank": riverbank, "Rainforest": rainforest, "Grassland": grassland,
         "Ridge": ridge, "Grove": grove}
+
+
+def densify(b, kind="forest", keep=()):
+    """thicken the woods, as on Gen 3 routes: every plain lawn cell becomes forest, in whole trees (column
+    pairs, 2+ rows), except the cells on paths, water and grass, and a ring of one cell round people,
+    feeders, signs, benches, stairs, doors and drop points, so each can still be reached and talked to"""
+    near = set(b.stairs) | {(x, y + 1) for (x, y) in b.stairs} | set(keep)
+    near |= {(m[0], m[1]) for m in getattr(b, "marks", [])} | set(getattr(b, "starts", []))
+    for p, (stack, passable) in b.props.items():
+        if b.hgt[p[1]][p[0]] == 0 and passable is not False or p in b.notes:
+            near.add(p)
+    near |= {(x, y + 1) for (x, y) in getattr(b, "feeders", [])}
+    for x0, y0, x1, y1 in getattr(b, "open", []):
+        near |= {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+    def ok(x, y):
+        if b.ground[y][x] != "grass" or b.hgt[y][x] or b.veg[y][x] or (x, y) in b.props:
+            return False
+        return not any((x + i, y + j) in near for i in (-1, 0, 1) for j in (-1, 0, 1))
+    for x in range(0, b.w - 1, 2):
+        col = [ok(x, y) and ok(x + 1, y) for y in range(b.h)]
+        y = 0
+        while y < b.h:
+            if col[y]:
+                y1 = y
+                while y1 + 1 < b.h and col[y1 + 1]:
+                    y1 += 1
+                if y1 > y or y in (0, b.h - 1):
+                    for yy in range(y, y1 + 1):
+                        b.ground[yy][x] = b.ground[yy][x + 1] = kind
+                y = y1 + 1
+            else:
+                y += 1

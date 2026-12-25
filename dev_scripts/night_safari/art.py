@@ -183,6 +183,32 @@ def bridges():
         c.rect(4, y, 11, y + 1, wl); c.hline(4, 11, y + 2, wd); c.put(11, y, wm)
     c.vline(3, 0, 15, rope); c.vline(2, 0, 15, wd); c.vline(12, 0, 15, rope); c.vline(13, 0, 15, ink)
     c.store([["bridge_ns"]])
+    # landings: a plank deck sitting on the summit, wider than the span, with two thick posts set in stones at
+    # its outer end and the ropes tied off to their tops
+    for name, east in (("bridge_land_w", False), ("bridge_land_e", True)):
+        c = Canvas(1, 1, P12)
+        X = (lambda x: 15 - x) if east else (lambda x: x)
+        def r(x0, y0, x1, y1, col):
+            a, b_ = sorted((X(x0), X(x1)))
+            c.rect(a, y0, b_, y1, col)
+        r(4, 5, 15, 15, ink)                                            # outline, so it reads on rock
+        r(5, 6, 15, 12, wm)                                             # deck top: boards running N-S
+        for x in range(5, 16, 3):
+            r(x, 6, x, 12, wl); r(x + 2, 7, x + 2, 12, wd)
+        r(5, 6, 15, 6, wl)                                              # back edge, lit
+        r(5, 13, 15, 14, wd)                                            # the deck's thickness, on the rock
+        for x, y in ((0, 9), (1, 15), (5, 15), (0, 4)):                 # stones round the posts' feet
+            r(x, y - 1, x + 2, y, 3); r(x, y - 1, x + 1, y - 1, 4)
+        r(1, 0, 3, 8, wm); r(1, 0, 1, 8, wl); r(3, 0, 3, 8, wd); r(1, 8, 3, 8, ink)        # back post
+        r(1, 6, 3, 14, wm); r(1, 6, 1, 14, wl); r(3, 6, 3, 14, wd); r(1, 5, 3, 5, wl)       # front post
+        r(2, 15, 3, 15, ink)
+        r(4, 1, 5, 2, rope); r(6, 2, 9, 3, rope)                        # back rope sags down to the span's
+        for x in range(10, 16):
+            c.put(X(x), 4 + (x - 10) // 2, rope)
+        r(4, 7, 5, 8, rope)                                             # front rope from the front post's top
+        for x in range(6, 16):
+            c.put(X(x), 8 + (x - 6) * 7 // 9, rope)
+        c.store([[name]])
     # anchor posts where a bridge meets a hilltop
     for name, flip in (("bridge_post_w", False), ("bridge_post_e", True)):
         c = Canvas(1, 1, P12)

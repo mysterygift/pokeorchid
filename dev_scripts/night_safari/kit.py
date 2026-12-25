@@ -119,6 +119,8 @@ def bridge_ew(b, x0, x1, y, windy=False):
         x1 += 1
     while x1 > x0 and _landing(b, x1, y):
         x1 -= 1
+    b.put(x0 - 1, y, [R, ("n", "bridge_land_w")], None, note="landing")
+    b.put(x1 + 1, y, [R, ("n", "bridge_land_e")], None, note="landing")
     for x in range(x0, x1 + 1):
         b.put(x, y, [R, ("n", "bridge_ew")], True, note="beam_windy" if windy else "beam")
         if (x, y + 1) not in b.props:

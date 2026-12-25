@@ -73,6 +73,7 @@ pre,.scroll{overflow-x:auto}
     <div><b>Feeders</b>The rules (which berry draws what, how long it lasts) and the feeder-only Pokémon on each trail.</div>
     <div><b>Falling off a bridge</b>Put back at the start, as in the Power Plant (works today), or drop to the ground below (new code).</div>
   </div>
+  <p><b>Changed after your notes on the preview picture:</b> the woods are much denser on every trail, with trees right up to the paths as on Gen 3 routes, and only a step of clearing left round people, feeders, stairs and doors. Each swaying bridge now ends on a plank landing on the summit, with two posts set in stones and the ropes tied off to them. The day view is the after map; the night view is beside it.</p>
   <p class="key">Markers on the after maps: N person, I item, h hidden item, T tram drop-off, W door, b berry tree, ! story cell, R rare patch. The before maps are today's.</p>
 </div></section>
 
@@ -198,6 +199,7 @@ pre,.scroll{overflow-x:auto}
   <ul>
     <li>They use the Power Plant's beams (<code>src/beams.c</code>) unchanged: <code>MB_BEAM_ACROSS</code>, and <code>MB_BEAM_ACROSS_WINDY</code> for the Ridge's high crossing.</li>
     <li>They're drawn as plank and rope bridges, low in the square and hanging 3 px into the square below, as the beams do. The squares below are canopy, river or gorge, never props.</li>
+    <li>Each end lands on the hilltop itself: the bridge sizes itself to run between the two nearest walkable summits, and a plank landing with two posts set in stones sits on the rock at each end.</li>
     <li>There are four: Riverbank (over the river), Rainforest (the treetop walk) and two on the Ridge. Each leads to an item or a rare patch.</li>
     <li>Falling, today: the player is put back at the bridge's start. The other option is to land on the ground below, by writing <code>Task_FallOffBeam</code>'s missing part, so you'd be in the river or the gorge and walk back.</li>
   </ul>
@@ -211,21 +213,21 @@ pre,.scroll{overflow-x:auto}
 <section id="pieces"><div class="wrap">
   <h2>New pieces, V1</h2>
   <p>These are flat-shaded, with light from the top left and coloured outlines. They're in two new palettes, and each 8×8 tile uses one palette. Under them are the borrowed pieces, unchanged.</p>
-  <div class="shot"><img src="pieces.png" alt="New pieces: road, lamp, feeder, bridges, tram; borrowed shelter, trail map, logs, boardwalk, willow" width="1500"></div>
+  <div class="shot"><img src="pieces.png" alt="New pieces: road, lamp, feeder, bridges with summit landings, tram; borrowed shelter, trail map, logs, boardwalk, willow" width="1500"></div>
 </div></section>
 
 <section id="budget" class="alt"><div class="wrap">
   <h2>It fits in one new tileset</h2>
   <div class="big">
-    <div><b>261</b>tiles of 496 (65 new, 196 borrowed)</div>
-    <div><b>110</b>metatiles outside General</div>
-    <div><b>7</b>of 7 secondary palettes</div>
+    <div><b>265</b>tiles of 496 (69 new, 196 borrowed)</div>
+    <div><b>112</b>metatiles outside General</div>
+    <div><b>9</b>of 7 secondary palettes today, 7 after two recolours</div>
     <div><b>0</b>palette clashes</div>
   </div>
   <ul>
     <li>All six maps would share a new secondary tileset, <code>gTileset_NightSafari</code>, on General. They only connect to each other, so no other map is affected.</li>
     <li>Palettes: the two from Tosa Port for the lodge and the rest house, the two from Tosa Reserve, the Battle Garden's orchids, and the two new ones.</li>
-    <li>Two recolours go onto colours that already exist, one for one: the crates onto Tosa Reserve's wood, and the willow roots onto its water.</li>
+    <li>Two recolours, not done yet, bring it to 7, one colour for one onto colours already there: the Grove's crates onto Tosa Reserve's wood, and the Battle Garden willows' water onto Tosa Reserve's blues.</li>
   </ul>
   <p>Not drawn yet: the Gate and the Rest House inside. I'd give the Rest House a layout of its own (it shares Route 116's today) with a trail map and plants, and add plants and a tram poster to the Gate. Those mockups come with round 2.</p>
 </div></section>
