@@ -52549,27 +52549,27 @@
               {
                 "min_level": 60,
                 "max_level": 62,
-                "species": "SPECIES_CORSOLA"
+                "species": "SPECIES_KINGLER"
               },
               {
                 "min_level": 60,
                 "max_level": 62,
-                "species": "SPECIES_SEADRA"
+                "species": "SPECIES_SEAKING"
               },
               {
                 "min_level": 60,
                 "max_level": 62,
-                "species": "SPECIES_STARYU"
+                "species": "SPECIES_SLOWKING"
               },
               {
                 "min_level": 61,
                 "max_level": 63,
-                "species": "SPECIES_STARMIE"
+                "species": "SPECIES_KABUTOPS"
               },
               {
                 "min_level": 61,
                 "max_level": 63,
-                "species": "SPECIES_KINGDRA"
+                "species": "SPECIES_DRAGONAIR"
               }
             ]
           }
@@ -52737,27 +52737,27 @@
               {
                 "min_level": 62,
                 "max_level": 64,
-                "species": "SPECIES_LANTURN"
+                "species": "SPECIES_POLIWRATH"
               },
               {
                 "min_level": 62,
                 "max_level": 64,
-                "species": "SPECIES_QWILFISH"
+                "species": "SPECIES_SLOWBRO"
               },
               {
                 "min_level": 62,
                 "max_level": 64,
-                "species": "SPECIES_OCTILLERY"
+                "species": "SPECIES_AZUMARILL"
               },
               {
                 "min_level": 63,
                 "max_level": 65,
-                "species": "SPECIES_CORSOLA"
+                "species": "SPECIES_GYARADOS"
               },
               {
                 "min_level": 63,
                 "max_level": 65,
-                "species": "SPECIES_KINGDRA"
+                "species": "SPECIES_LAPRAS"
               }
             ]
           }

@@ -156,23 +156,16 @@ Every new table is Kanto and Johto only (national dex 1 to 251). The full tables
 
 | Map | Tall grass (new) | Surfing (replaces all-Tentacruel) | Fishing | Under the sea |
 |---|---|---|---|---|
-| A | Fearow, Persian, Tangela, Exeggcute, Pidgeot, Dodrio; rarer Exeggutor, Farfetch'd, Chansey, Kangaskhan, Tauros, Snorlax | Tentacruel, Mantine, Dewgong, Lapras, Starmie | as today | S7's |
-| B | the Nidoran families, Pidgeot, Marowak, Sandslash, Dodrio; rarer Rhyhorn, Primeape, Rhydon, Skarmory | Tentacruel, Golduck, Seaking, Quagsire, Lapras | A's (B has none) | S7's |
-| C | Skiploom, Gloom, Sunflora, Jumpluff, Butterfree, Venomoth; rarer Ledian, Ariados, Bellossom, Vileplume, Yanma, Parasect | Tentacruel, Skiploom, Golduck, Azumarill, Politoed | as today | S7's |
-| C2 | Weepinbell, Ledian, Girafarig, Stantler, Venomoth, Fearow; rarer Victreebel, Ariados, Scyther, Pinsir, Heracross, Snorlax | Tentacruel, Golduck, Azumarill, Quagsire, Lapras | C's | new: Corsola, Seadra, Staryu, Starmie, Kingdra |
-| D2 | Fearow, Xatu, Pidgeot, Gligar, Dodrio, Skarmory; rarer Tauros, Miltank, Kangaskhan, Ursaring, Aerodactyl, Snorlax | Tentacruel, Lanturn, Dewgong, Mantine, Lapras | D's | new: Lanturn, Qwilfish, Octillery, Corsola, Kingdra |
-| D | Murkrow, Noctowl, Misdreavus, Houndour, Sneasel, Golbat; rarer Haunter, Persian, Houndoom, Hypno, Crobat, Gengar | Tentacruel, Lanturn, Mantine, Dewgong, Kingdra | as today | S7's |
+| A | Fearow, Persian, Tangela, Exeggcute, Pidgeot, Dodrio; rarer Exeggutor, Farfetch'd, Chansey, Kangaskhan, Tauros, Snorlax | Tentacruel, Mantine, Dewgong, Lapras, Starmie | as today | Luvdisc, Corsola, Qwilfish, Mantyke, Mantine |
+| B | the Nidoran families, Pidgeot, Marowak, Sandslash, Dodrio; rarer Rhyhorn, Primeape, Rhydon, Skarmory | Tentacruel, Golduck, Seaking, Quagsire, Lapras | A's (B has none) | Clamperl, Shellder, Lanturn, Octillery, Huntail |
+| C | Skiploom, Gloom, Sunflora, Jumpluff, Butterfree, Venomoth; rarer Ledian, Ariados, Bellossom, Vileplume, Yanma, Parasect | Tentacruel, Skiploom, Golduck, Azumarill, Politoed | as today | Staryu, Seadra, Starmie, Cloyster, Gorebyss |
+| C2 | Weepinbell, Ledian, Girafarig, Stantler, Venomoth, Fearow; rarer Victreebel, Ariados, Scyther, Pinsir, Heracross, Snorlax | Tentacruel, Golduck, Azumarill, Quagsire, Lapras | C's | new: Kingler, Seaking, Slowking; rarer Kabutops, Dragonair |
+| D2 | Fearow, Xatu, Pidgeot, Gligar, Dodrio, Skarmory; rarer Tauros, Miltank, Kangaskhan, Ursaring, Aerodactyl, Snorlax | Tentacruel, Lanturn, Dewgong, Mantine, Lapras | D's | new: Poliwrath, Slowbro, Azumarill; rarer Gyarados, Lapras |
+| D | Murkrow, Noctowl, Misdreavus, Houndour, Sneasel, Golbat; rarer Haunter, Persian, Houndoom, Hypno, Crobat, Gengar | Tentacruel, Lanturn, Mantine, Dewgong, Kingdra | as today | Tentacruel, Dewgong, Relicanth, Omastar, Kingdra |
 
 The shallows have no Pokémon of their own: wading never starts a battle in Gen 3.
 
-**S7's sea-floor tables break the Kanto and Johto rule.** They're left as they are, as asked, and listed here for the owner:
-
-| Sea floor | Not from Kanto or Johto |
-|---|---|
-| Under A | Clamperl, Luvdisc, Mantyke |
-| Under B | Clamperl, Huntail, Gorebyss |
-| Under C | Gorebyss |
-| Under D | Huntail, Relicanth, Gorebyss |
+**The sea floors:** the owner told the Sevii coordinator that the existing species are fine, and asked that the old and new be mixed "to get a broader split of pokemon, just make it so that there are different underwater dive tables on different routes to encourage players to dive between different islands". The coordinator set A to D's dive tables that way (dev 7dd17be1ef), so they mix S7's species with others. C2 and D2's new floors follow the same idea: Kanto and Johto only, with no species found under any other route. The levels and the rate of 4 are unchanged.
 
 S7's surface tables are all Kanto and Johto: Tentacruel, Skiploom, Magikarp, Seadra, Kingler, Shellder, Gyarados, Slowbro, Poliwhirl, Seaking, Golduck and Qwilfish.
 

@@ -104,8 +104,9 @@ ENC = {        # Kanto and Johto only (national dex 1 to 251), as the owner aske
               land=('Murkrow', 'Noctowl', 'Misdreavus', 'Houndour', 'Sneasel', 'Golbat', 'Haunter', 'Persian', 'Houndoom', 'Hypno', 'Crobat', 'Gengar'),
               surf=('Tentacruel', 'Lanturn', 'Mantine', 'Dewgong', 'Kingdra'), fish='as today'),
 }
-UNDER = {      # what lives on the sea floor: S7's tables are kept unless they break the Kanto and Johto rule (listed in the plan)
-    'C2': ('Corsola', 'Seadra', 'Staryu', 'Starmie', 'Kingdra'), 'D2': ('Lanturn', 'Qwilfish', 'Octillery', 'Corsola', 'Kingdra'),
+UNDER = {      # the new sea floors: Kanto and Johto only, and (as the owner asked) no species on two routes' dive tables, so diving
+    # under each route finds something different. A to D's tables are the Sevii coordinator's (dev 7dd17be1ef); the first three are commoner
+    'C2': ('Kingler', 'Seaking', 'Slowking', 'Kabutops', 'Dragonair'), 'D2': ('Poliwrath', 'Slowbro', 'Azumarill', 'Gyarados', 'Lapras'),
 }
 
 
