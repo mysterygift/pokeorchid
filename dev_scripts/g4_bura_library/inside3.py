@@ -56,6 +56,14 @@ def room():
     return r
 
 
+def room_mix():
+    """The owner's pick (25 Dec 2026): round 2's room (V1) with only the Unown case and its rope from the perspective pass."""
+    def case(r):
+        piece(r, a3.case, 12, 6, 4, 3)
+        piece(r, a3.rope, 11, 9, 6, 1)
+    return I.room(2, case=case)
+
+
 def people(r):
     r.npc("woman_5", 9, 4, "S")
     for x, n in ((7, "little_boy"), (8, "little_girl"), (9, "school_kid_m"), (10, "twin")):

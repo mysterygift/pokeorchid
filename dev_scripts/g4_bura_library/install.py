@@ -1,5 +1,5 @@
-"""Install G4's inside: Bura City's library as one big room, with the perspective pass the owner picked (inside3.room, V2,
-25 Dec 2026), from the code that drew the sheet. The door on Bura's map is install_outside.py's.
+"""Install G4's inside: Bura City's library as one big room, as the owner picked (inside3.room_mix: round 2's pieces with
+the perspective pass's Unown case and rope, 25 Dec 2026), from the code that drew the sheet. The door on Bura's map is install_outside.py's.
 
   gTileset_BuraLibrary   new secondary on gTileset_Building: the Pokémon School's cells as they are (its palettes 6 and 7),
                          and every borrowed and new piece (bookcases, rugs, the Unown case, lamps, the newspaper stand and
@@ -60,7 +60,7 @@ def record():
     C.Room._place = _place
     import inside2 as I
     import inside3 as I3
-    r = I3.room()                  # V2, the perspective pass (the owner's pick, 25 Dec 2026)
+    r = I3.room_mix()              # V1 with the V2 Unown case and rope (the owner's pick, 25 Dec 2026)
     return r, I
 
 
@@ -190,7 +190,7 @@ def check():
         for x in range(w):
             out.alpha_composite(ts.metatile(raw[y * w + x] & 0x3FF), (x * 16, y * 16))
     import inside3 as I3
-    want = I3.room().im.convert("RGBA")
+    want = I3.room_mix().im.convert("RGBA")
     diff = sum(1 for a, c in zip(out.getdata(), want.getdata()) if a[:3] != c[:3])
     os.makedirs(os.path.join(HERE, "mockups", "installed"), exist_ok=True)
     out.save(os.path.join(HERE, "mockups", "installed", NAME + ".png"))
