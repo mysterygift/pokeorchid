@@ -2896,6 +2896,8 @@ const struct Tileset gTileset_SeviiSea =
     .palettes = gTilesetPalettes_SeviiSea,
     .metatiles = gMetatiles_SeviiSea,
     .metatileAttributes = gMetatileAttributes_SeviiSea,
+    .callback = NULL,
+};
 
 // Marlin Co.'s Unit 2 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
 const struct Tileset gTileset_IndustrialParkUnit2 =
