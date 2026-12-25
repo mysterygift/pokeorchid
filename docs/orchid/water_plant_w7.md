@@ -2,6 +2,8 @@
 
 A plan, written 25 December 2026, after four answers from the owner on the W7 mockups. It replaces the short version in `water_plant.md` ("Marlin Co. moves to the Industrial Park" and "The ship"), where the warehouse was one room and the ship four. Nothing here is built. Each puzzle gets proved by a program before its room is drawn, as the two plants' were.
 
+**Approved, 25 December 2026.** Asked "Do the W7 dungeon plans work for you as drawn?", the owner answered "Yes, go ahead". So the questions below are settled as drawn: four warehouse maps, one per unit; Inka Gym's cranes as they are, on the ship and in Unit 1; eight parts on the ship. Matt gets his own overworld sprite and an updated battle picture ("He's had a tough few years and should look more rugged"), drawn in another session; the sheets use a grunt until it's installed. The ship's length (question 3 under Part 2) is still open.
+
 ## What the owner asked for
 
 - **Unit 2's way in:** "C, the shutter": the shed's own shutter raised over two squares (sheet 19).
@@ -16,6 +18,7 @@ A plan, written 25 December 2026, after four answers from the owner on the W7 mo
 - **Never locked in.** Every locked door opens from the side the player is on, and every part has a way back to where they came in. A puzzle's moved pieces go back to where they started when the player leaves its map, as Inka Gym's machines and Strength boulders already do. Each puzzle is checked by a program for dead ends before it's built.
 - **Hints, not tutorials.** One short nudge per puzzle, from somebody standing near its start, naming what the player can see. The nudges are listed below.
 - **Reuse first.** The cargo room's pieces (`gTileset_ChanguCargo`) for the warehouses; the S.S. Tidal's rooms, worn, for the ship's cabins; the plants' valves, pipes and power boards; Inka Gym's cranes and belts. New pieces get a first pass, then the perspective, colour and shading pass, before the owner sees them.
+- **Their own solutions.** The owner: "just make sure the puzzles have different solutions to the one's they're based on". Every puzzle that borrows a mechanic (Inka Gym's cranes, the valve hall's valves, the Power Plant's power sharing, Senoko's generator, Strength pushing, the belts) gets its own layout and its own solution, never the original's moves or order. Each puzzle's proof also plays the original's solution on the new layout and checks that it fails.
 - **Dialogue** in full sentences, at most two lines per text box. Writing on walls and boxes is in the invented letters. Passcodes are digits.
 
 ## Part 1: Marlin Co.'s warehouses
@@ -27,8 +30,8 @@ A plan, written 25 December 2026, after four answers from the owner on the W7 mo
 | | Unit | Size | What's in it | The puzzle | It gives |
 |---|---|---|---|---|---|
 | 1 | **Unit 2, Marlin Co. Shipping** (in by the shutter) | 30 x 20 | Water drums on pallets to the roof, the dispatch desk, two grunts packing | **Pallets.** Pallets of drums pushed like Strength boulders, on a floor of yellow bay marks. They block the way to the dispatch desk. A pushed pallet stops at a wall or another pallet | **Code 1**, on the dispatch clipboard. It opens the steel door to Unit 4 |
-| 2 | **Unit 4, "No entry"** | 28 x 18 | Sorting belts, a control booth, crates labelled for every town | **Belts.** The belts carry the player (the game's moving floors). A lever in the booth turns every belt round. The code is on a crate the player can only reach riding the belts one way, then the other | **Code 2**, stencilled on a crate. It opens the stairs to Unit 3's mezzanine |
-| 3 | **Unit 3, "To let"** | 26 x 18 | Dark, a generator, a mezzanine, a goods lift | **Power, as at Senoko.** The generator runs two things at once. The lights, the goods lift and the shutter to Unit 1 each need one. The code is on a whiteboard that can only be read with the lights on, but the lift has to run to get up to it | **Code 3**, on the whiteboard. It opens the fire door to Unit 1 |
+| 2 | **Unit 4, "No entry"** | 28 x 18 | Sorting belts, a control booth, crates labelled for every town | **Belts.** The belts carry the player (the game's moving floors). A lever in the booth turns every belt round. The code is on a crate the player can only reach riding the belts one way, then the other | **Code 2**, stencilled on a crate. It opens the door to Unit 3 |
+| 3 | **Unit 3, "To let"** | 26 x 18 | Dark, a generator, a mezzanine, a goods lift | **Power, as at Senoko.** The generator runs two things at once. The lights, the goods lift and the shutter to Unit 1 each need one. The code is on a whiteboard up on the mezzanine, which can only be read with the lights on, and only the lift goes up to it. A ladder comes down the mezzanine's east end, so nobody is stranded up there. With the lights off the player sees a small circle round them, as in a cave before Flash | **Code 3**, on the whiteboard. It opens the fire door to Unit 1 |
 | 4 | **Unit 1, "Deliveries round the back"** | 30 x 20 | The loading dock, an overhead crane, the office upstairs | **One crane.** An overhead crane moves containers between three marked bays when the player works it from the floor (Inka Gym's crane, one of it). The containers block the stairs to the office | **The ship's papers** on the office desk, and the foreman. The front door opens from inside |
 
 **Trainers:** eight grunts across the four units (two in each), and the foreman in Unit 1's office, at 44 to 46. The foreman is the last Trainer. He has the papers, and he's packing them when the player walks in.
@@ -111,4 +114,7 @@ In `dev_scripts/water_plant/mockups/`:
 - **Sheet 25** (`warehouses.py`): the park and the way round the four units; Unit 2 with its pallets and Unit 4 with its belts, from the cargo room's pieces; the pallet of drums and the keypad, V1 beside V2.
 - **Sheet 26** (`ship_rooms.py`): a cut through the ship with its eight parts numbered in order and how each opens the next; the container stacks, pump room and engine room in a first look, borrowed from Inka Gym's second hall, the valve hall and the generating hall in the ship's colours.
 
-Still to come: Units 3 and 1, the bridge (new art, two passes), the canteen and the hold's ladder, once the owner has agreed the plan.
+- **Sheet 27** (`warehouses2.py`): Unit 3 lit and dark, with the Power Plant's turbine as the generator, its panel and lift door, and Inka Gym's raised floor as the mezzanine; Unit 1 with Inka Gym's crane on a rail over three bays, and the deck's containers (sheet 24b's) in two of them, one in front of the office stairs. All borrowed except the ladder.
+- **Sheet 28** (`ship_bridge.py`): the bridge V1 beside V2, the canteen, and the hold with its ladder. New pieces, V1 beside V2: the windows onto the rain (with a clear-view screen), a console, the wheel on its pedestal, the radar, and the ladder, which is used three times (the hold's short cut, the pump room, Unit 3). The rooms are the S.S. Tidal's own cells, worn; the canteen's serving counter is its long table, and the cook is the game's cook.
+
+Every room in the plan now has a mockup. Next, once the owner approves sheets 23b, 24b, 27 and 28: prove each puzzle by program (checking that the original's solution fails on the new layout), then build.
