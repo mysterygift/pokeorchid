@@ -2,7 +2,8 @@
 
 At stage 7, from Kantu Falls' green door: the door opens, the room is the one installed, with its crowd and Courtney. The names board for each way
 the player signed, the clerk, a Ranger. Courtney's goodbye from beside her: every line, the gauge left on the rail, she walks out, her flag is set.
-The rail then shows the gauge. Out through the mat to the door, in again: no Courtney, the gauge still there. Port 2345, one emulator at a time.
+The rail then shows the gauge. Out through the mat to the door, in again: no Courtney, the gauge still there. First, that nobody in
+the room has a sprite Emerald hasn't (check_frlg_sprites.py), and by the clerk, that the Trainer beside him is loaded. Port 2345, one emulator at a time.
 
 usage: YARD=/bin/false .venv/bin/python -B dev_scripts/water_plant/play_centre.py <rom, without .gba> <folder for pictures>"""
 import os
@@ -102,6 +103,10 @@ def read(d):
 
 
 try:
+    sys.path.insert(0, ROOT + "/dev_scripts/water_plant")
+    import check_frlg_sprites  # noqa: E402
+    bad = check_frlg_sprites.check(["KantuFalls_VisitorCentre"])[0]
+    assert not bad, ("sprites Emerald doesn't have (NULL pointers)", bad)
     var("VAR_WATER_PLANT_STATE", 7), var("VAR_WATER_PETITION", 1), var("VAR_REPEL_STEP_COUNT", 250)
     G.flag(GOODBYE, 0), G.flag(CALLED, 1), G.flag(HM, 1)
     for _ in range(3):
@@ -130,6 +135,11 @@ try:
     t = read("LEFT")
     assert any("nothing to sign" in s for s in t), t
     print("the clerk:", t, flush=True)
+    e.frames(20)
+    who = people()
+    assert (2, 11) in {(x, y) for _, x, y in who}, ("the Trainer by the clerk, (2, 11)", who)
+    G.shot("by_the_clerk")
+    print("by the clerk:", len(who), "people loaded, the Trainer at (2, 11) among them", flush=True)
     walk_to(9, 3)
     for n, want in ((1, "blot"), (2, "drawn a Lotad"), (0, "empty line")):      # the decoder has no curly quotes, so by what follows them
         var("VAR_WATER_PETITION", n)
