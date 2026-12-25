@@ -258,11 +258,57 @@ def lay_pieces(R):
                     g[cy][cx] = made[key]
                     if foot: shut[k].add((cx, cy))
     assert not clash, ('a piece stands where the ground mixes two palettes in one quarter', clash)
+    keep_island_edges(s, R)
     assert len(s.metas) <= 512 and len(s.tiles) <= 512, (len(s.metas), len(s.tiles))
     print(f'gTileset_SeviiSea: {len(s.metas)} metatiles, {len(s.tiles)} tiles')
     return s, shut
 
 
+def near_joins(m, band=8):
+    """the secondary squares a map has within band squares of its joins to the sea routes"""
+    d = json.loads(K.rd(f'data/maps/{m}/map.json')); l, c = layout(m); w, h = l['width'], l['height']; out = set()
+    for con in d['connections'] or []:
+        if not con['map'].startswith('MAP_SEVII_SEA_ROUTE_'): continue
+        dr = con['direction']
+        cells = [(x, y) for y in range(h) for x in ({'right': range(w - band, w), 'left': range(band)}.get(dr, range(w)))
+                 if dr in ('left', 'right') or (dr == 'down' and y >= h - band) or (dr == 'up' and y < band)]
+        out |= {c[y * w + x] & 1023 for x, y in cells if c[y * w + x] & 1023 >= 512}
+    return out
+
+
+ISLANDS = ('TwoIsland', 'ThreeIsland_Port', 'FourIsland', 'FiveIsland', 'SixIsland', 'SevenIsland', 'OneIsland_KindleRoad')
+
+
+def keep_island_edges(s, R):
+    """the game draws a joined map with this map's tilesets, so the Sevii Islands squares an island has near its join to a sea route
+    go into gTileset_SeviiSea at the same numbers (with their tiles and palette 10). The pieces are numbered round them"""
+    import tsio
+    src = tsio.Pair('primary/general', 'secondary/sevii_islands'); keep = set()
+    for m in ISLANDS:
+        keep |= near_joins(m)
+    pal = sorted({e >> 12 for v in keep for e in src.meta(v) if e >> 12 >= 6}); assert set(pal) <= {10, 11, 12}, pal
+    for p in pal: s.pals[p][:] = list(src.pal(p))
+    pieces = list(zip(s.metas, s.attrs)); slots = [v for v in range(512, 1024) if v not in keep]; new = {512 + i: slots[i] for i in range(len(pieces))}
+    top = max(list(new.values()) + list(keep)) - 511
+    s.metas[:] = [(0,) * 8] * top; s.attrs[:] = [0] * top
+    for i, (m, a) in enumerate(pieces): s.metas[new[512 + i] - 512] = m; s.attrs[new[512 + i] - 512] = a
+    for v in keep:
+        ent = []
+        for e in src.meta(v):
+            if e & 1023 < 512: ent.append(e); continue
+            r = s.tile(src.tile(e & 1023)); ent.append((r & 1023) | (((r >> 10) & 3) ^ ((e >> 10) & 3)) << 10 | (e & 0xF000))
+        s.metas[v - 512] = tuple(ent); s.attrs[v - 512] = src.attr(v)
+    for k in ORDER:
+        g = R[k]['r'].g
+        for row in g:
+            for x, v in enumerate(row):
+                if v >= 512: row[x] = new[v]
+    moved = {new[o]: g for o, g in GROUND.items()}; GROUND.clear(); GROUND.update(moved)
+    KEPT[:] = sorted(keep)
+    print(f'   kept {len(keep)} Sevii Islands squares from the islands\' edges at their own numbers: {", ".join(hex(v) for v in sorted(keep))}')
+
+
+KEPT = []
 UW_MARK = 'data/tilesets/secondary/underwater/sevii_sea_routes.json'     # how much of the Underwater set was there before this added to it
 
 
