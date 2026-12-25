@@ -53103,14 +53103,14 @@
                 "species": "SPECIES_KOFFING"
               },
               {
-                "min_level": 10,
-                "max_level": 13,
-                "species": "SPECIES_KOFFING"
+                "min_level": 8,
+                "max_level": 10,
+                "species": "SPECIES_TOXEL"
               },
               {
-                "min_level": 10,
-                "max_level": 13,
-                "species": "SPECIES_KOFFING"
+                "min_level": 15,
+                "max_level": 17,
+                "species": "SPECIES_WEEZING_GALAR"
               },
               {
                 "min_level": 4,

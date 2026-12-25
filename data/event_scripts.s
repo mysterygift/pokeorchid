@@ -75,6 +75,7 @@
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
 #include "constants/voyages.h"
+#include "constants/palm_quests.h"
 #include "constants/secret_bases.h"
 #include "constants/siirtc.h"
 #include "constants/songs.h"
@@ -1489,6 +1490,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/kitakami.inc"
 	.include "data/scripts/tycoon_pak.inc"
 	.include "data/scripts/palm_train.inc"
+	.include "data/scripts/palm_quests.inc"
 	.include "data/scripts/tycoon_choi.inc"
 	.include "data/scripts/map_preview.inc"
 

@@ -1,51 +1,64 @@
-// Professor Palm's research tasks (PLACEHOLDER text and rewards - rewrite freely). One entry per task; the order
-// is the order in the QUESTS Research tab and the bit in SaveBlock3.researchClaimed (append new tasks at the end).
-//   SURVEY       catch every species (day + night) of every habitat in a zone; one step per habitat
-//   NIGHT_WATCH  catch the zone's night-only species
-//   REQUEST      catch one species (Palm says where to look)
+// Orchid G7: Professor Palm's six quests (docs/orchid/story_plan.md section 1). The order is the order in the QUESTS
+// Research tab, PALM_QUEST_* in include/research.h, and the bit in SaveBlock3.researchClaimed / researchNotified.
+// When each opens is in src/research.c (IsOpen); what Palm says and gives is in data/scripts/palm_quests.pory.
+//   CATCH_ALL  catch every species listed (one catch registers a species)
+//   EVOLVE     register the evolution in species[0] (Politoed)
+//   FARM       finish Uncle Seng's harvest lesson, or hatch a Pokémon at the ranch
 
-#define SURVEY(nm, ds, rg, zn, item, qty, pts) \
-    {.name = COMPOUND_STRING(nm), .desc = COMPOUND_STRING(ds), .type = RESEARCH_SURVEY, .region = rg, .zone = zn, \
-     .sprite = ITEM_TOWN_MAP, .spriteType = ITEM, .rewardItem = item, .rewardQty = qty, .rp = pts}
-#define NIGHT_WATCH(nm, ds, rg, zn, item, qty, pts) \
-    {.name = COMPOUND_STRING(nm), .desc = COMPOUND_STRING(ds), .type = RESEARCH_NIGHT_WATCH, .region = rg, .zone = zn, \
-     .sprite = ITEM_MOON_STONE, .spriteType = ITEM, .rewardItem = item, .rewardQty = qty, .rp = pts}
-#define REQUEST(nm, ds, sp, sec, item, qty, pts) \
-    {.name = COMPOUND_STRING(nm), .desc = COMPOUND_STRING(ds), .type = RESEARCH_REQUEST, .region = HAB_REGION_TOSA, \
-     .species = sp, .mapsec = sec, .sprite = sp, .spriteType = PKMN, .rewardItem = item, .rewardQty = qty, .rp = pts}
-
-static const struct ResearchTask sResearchTasks[] =
+static const struct ResearchTask sResearchTasks[PALM_QUEST_COUNT] =
 {
-    SURVEY("Western Tosa survey", "Catch every species on\neach Western Tosa route.", HAB_REGION_TOSA, HAB_ZONE_WEST, ITEM_GREAT_BALL, 10, 40),
-    NIGHT_WATCH("Night watch: Western Tosa", "Catch the species that only\ncome out at night in the west.", HAB_REGION_TOSA, HAB_ZONE_WEST, ITEM_MOON_STONE, 1, 30),
-    SURVEY("Southern Tosa survey", "Catch every species on\neach Southern Tosa route.", HAB_REGION_TOSA, HAB_ZONE_SOUTH, ITEM_ULTRA_BALL, 5, 60),
-    NIGHT_WATCH("Night watch: Southern Tosa", "Catch the species that only\ncome out at night in the south.", HAB_REGION_TOSA, HAB_ZONE_SOUTH, ITEM_DUSK_BALL, 5, 30),
-    SURVEY("Northern Tosa survey", "Catch every species on\neach Northern Tosa route.", HAB_REGION_TOSA, HAB_ZONE_NORTH, ITEM_LEAF_STONE, 1, 60),
-    NIGHT_WATCH("Night watch: Northern Tosa", "Catch the species that only\ncome out at night in the north.", HAB_REGION_TOSA, HAB_ZONE_NORTH, ITEM_DUSK_STONE, 1, 30),
-    SURVEY("Eastern Tosa survey", "Catch every species on\neach Eastern Tosa route.", HAB_REGION_TOSA, HAB_ZONE_EAST, ITEM_THUNDER_STONE, 1, 60),
-    NIGHT_WATCH("Night watch: Eastern Tosa", "Catch the species that only\ncome out at night in the east.", HAB_REGION_TOSA, HAB_ZONE_EAST, ITEM_DUSK_BALL, 5, 30),
-    REQUEST("Request: reserve fighter", "Palm wants you to catch\na Tyrogue in the reserve.", SPECIES_TYROGUE, MAPSEC_SOUTH_TOSA_RESERVE_1, ITEM_POKE_BALL, 5, 10),
-    REQUEST("Request: marsh catfish", "Palm wants you to catch\na Barboach in the marsh.", SPECIES_BARBOACH, MAPSEC_MOONGROVE_MARSH, ITEM_NET_BALL, 3, 10),
-    REQUEST("Request: mudskipper", "Wild Mudkip in the mangroves?\nPalm needs proof: catch one.", SPECIES_MUDKIP, MAPSEC_MOONGROVE_MARSH, ITEM_GREAT_BALL, 3, 10),
-    REQUEST("Request: rush stalker", "Purrchi stalk the marsh rushes.\nCatch one for the notes.", SPECIES_PURRCHI, MAPSEC_MOONGROVE_MARSH, ITEM_NEST_BALL, 3, 10),
-    REQUEST("Request: the elusive one", "Old fishers swear Feebas live\nin the marsh. Catch one!", SPECIES_FEEBAS, MAPSEC_MOONGROVE_MARSH, ITEM_PRISM_SCALE, 1, 20),
-    REQUEST("Request: night owl", "Hoothoot only call at night.\nCatch one for Palm.", SPECIES_HOOTHOOT, MAPSEC_SOUTH_TOSA_RESERVE_1, ITEM_MOON_BALL, 2, 10),
-    REQUEST("Request: tunnel smog", "Koffing are clogging the rail\ntunnels. Catch one.", SPECIES_KOFFING, MAPSEC_RAILWAY_TUNNELS, ITEM_SUPER_POTION, 3, 10),
-    REQUEST("Request: reserve native", "Iyepure are Tosa natives.\nCatch one for the survey.", SPECIES_IYEPURE, MAPSEC_SOUTH_TOSA_RESERVE_1, ITEM_GREAT_BALL, 3, 10),
-    REQUEST("Request: foothill pup", "Rockruff roam the foothills\npast Timah. Catch one.", SPECIES_ROCKRUFF, MAPSEC_ROUTE_302, ITEM_ULTRA_BALL, 2, 10),
-    REQUEST("Request: life-ring thief", "Torpesquid steal life rings in\nthe harbour. Catch one.", SPECIES_TORPESQUID, MAPSEC_TOSA_PORT, ITEM_DIVE_BALL, 3, 10),
-    SURVEY("Tiksi survey", "Catch every species on\neach Tiksi route.", HAB_REGION_TIKSI, HAB_ZONE_NONE, ITEM_RARE_CANDY, 3, 80),
-    NIGHT_WATCH("Night watch: Tiksi", "Catch the species that only\ncome out at night on Tiksi.", HAB_REGION_TIKSI, HAB_ZONE_NONE, ITEM_DUSK_BALL, 10, 40),
+    [PALM_QUEST_TUNNELS] = {
+        .name = COMPOUND_STRING("Under the city"),
+        .desc = COMPOUND_STRING("Palm wonders what lives down\nin the Railway Tunnels."),
+        .finding = COMPOUND_STRING("Stowaways from ships, and\nvisitors' Pokémon gone wild."),
+        .type = RESEARCH_CATCH_ALL,
+        .mapsec = MAPSEC_RAILWAY_TUNNELS,
+        .species = {SPECIES_KOFFING, SPECIES_RATTATA_ALOLA, SPECIES_TOXEL, SPECIES_WEEZING_GALAR},
+        .sprite = SPECIES_KOFFING, .spriteType = PKMN,
+    },
+    [PALM_QUEST_POND] = {
+        .name = COMPOUND_STRING("The quiet pond"),
+        .desc = COMPOUND_STRING("Palm would like to see a\nPolitoed. Try the King's Rock."),
+        .finding = COMPOUND_STRING("Pokémon react to a strange\nenergy in some items."),
+        .type = RESEARCH_EVOLVE,
+        .mapsec = MAPSEC_NORTH_TOSA_RESERVE,
+        .species = {SPECIES_POLITOED},
+        .sprite = SPECIES_POLITOED, .spriteType = PKMN,
+    },
+    [PALM_QUEST_WARNING] = {
+        .name = COMPOUND_STRING("The warning"),
+        .desc = COMPOUND_STRING("An Absol has been seen on\nRoute 309 after dark."),
+        .finding = COMPOUND_STRING("Absol, an omen, all the way\nfrom Hoenn. Palm is worried."),
+        .type = RESEARCH_CATCH_ALL,
+        .mapsec = MAPSEC_ROUTE_309,
+        .species = {SPECIES_ABSOL},
+        .sprite = SPECIES_ABSOL, .spriteType = PKMN,
+    },
+    [PALM_QUEST_FARM] = {
+        .name = COMPOUND_STRING("The farm"),
+        .desc = COMPOUND_STRING("Palm wants to hear about your\nfirst harvest, or a ranch egg."),
+        .finding = COMPOUND_STRING("Pokémon that work with people\nfind the wild harder."),
+        .type = RESEARCH_FARM,
+        .mapsec = MAPSEC_PINESTAMP_TOWN,
+        .sprite = ITEM_MIRACLE_SEED, .spriteType = ITEM,
+    },
+    [PALM_QUEST_SEA] = {
+        .name = COMPOUND_STRING("Out at sea"),
+        .desc = COMPOUND_STRING("Catch what you meet surfing\non Route 312, day and night."),
+        .finding = COMPOUND_STRING("Far fewer Corsola than five\nyears ago. Palm is worried."),
+        .type = RESEARCH_CATCH_ALL,
+        .mapsec = MAPSEC_ROUTE_312,
+        .species = {SPECIES_TENTACOOL, SPECIES_WINGULL, SPECIES_FINIZEN, SPECIES_PELIPPER, SPECIES_TORPESQUID,
+                    SPECIES_CHINCHOU, SPECIES_LANTURN},
+        .sprite = SPECIES_CORSOLA, .spriteType = PKMN,
+    },
+    [PALM_QUEST_LOOSE] = {
+        .name = COMPOUND_STRING("Let loose"),
+        .desc = COMPOUND_STRING("Somebody saw an odd flat\nfish on the Damp Path."),
+        .finding = COMPOUND_STRING("A banned species. Somebody\nbrought it in on purpose."),
+        .type = RESEARCH_CATCH_ALL,
+        .mapsec = MAPSEC_DAMP_PATH,
+        .species = {SPECIES_STUNFISK_GALAR},
+        .sprite = SPECIES_STUNFISK_GALAR, .spriteType = PKMN,
+    },
 };
-
-// Research Rank: RP needed, title, and Palm's gift on reaching it
-static const u16 sResearchRankRP[] = {0, 40, 120, 240, 400};
-static const u8 *const sResearchRankNames[] = {
-    COMPOUND_STRING("Field Assistant"), COMPOUND_STRING("Junior Researcher"), COMPOUND_STRING("Researcher"),
-    COMPOUND_STRING("Senior Researcher"), COMPOUND_STRING("Palm's Partner"),
-};
-static const u16 sResearchRankGifts[] = {ITEM_NONE, ITEM_RARE_CANDY, ITEM_LUCKY_EGG, ITEM_ABILITY_PATCH, ITEM_MASTER_BALL};
-
-#undef SURVEY
-#undef NIGHT_WATCH
-#undef REQUEST

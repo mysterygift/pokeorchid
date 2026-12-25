@@ -3,9 +3,9 @@
 // Reward / Done), bag-style pill rows with pictogram state tags, ★ favourites (Select), hidden A–Z sort
 // (Start), a tray with the quest's sprite and location, and the steps view (A) for quests with subquests.
 // Locked quests are hidden; the header counts completed / unlocked.
-// Orchid: a 6th tab, RESEARCH (Professor Palm's research tasks, src/research.c), appears once Palm has called
-// after the first gym badge; its header shows the Research Rank (stars) and research points, A on a finished
-// task sends the notes to Palm (reward + RP, rank-up gift), surveys have one step per habitat.
+// Orchid: a 6th tab, RESEARCH (Professor Palm's six quests, src/research.c), appears once Palm has called
+// after the first gym badge; its header counts the findings Palm has heard. Palm rings by himself when a quest is
+// done (Research_Update), so nothing is claimed here. A on a catch-all quest shows one step per species.
 //
 // Layers: BG3 grid, BG2 static art (export_quests.py), BG0 windows (pills, text, thumb, progress fill).
 // OBJ: the selected filter tab, state tags, the quest sprite in the tray's icon well.
@@ -14,7 +14,7 @@
 #include "research.h"
 #include "region_map.h"
 #include "item.h"
-#include "pokedex_habitats.h"
+#include "pokedex.h"
 #include "rotom_phone.h"
 #include "bg.h"
 #include "decompress.h"
@@ -75,7 +75,6 @@ static const u8 sGlyphs_Gfx[] = INCGFX_U8("graphics/rotom_phone/quests_glyphs.pn
 #define ITEM_ICON_NUDGE 4
 
 enum { FILTER_ALL, FILTER_NEW, FILTER_ACTIVE, FILTER_REWARD, FILTER_DONE, FILTER_RESEARCH, FILTER_COUNT };
-enum { POPUP_NONE, POPUP_CLAIM, POPUP_RANK, POPUP_BAG_FULL };
 enum { STATE_NEW, STATE_ACTIVE, STATE_REWARD, STATE_DONE, STATE_LOCKED };
 enum { WIN_TITLE, WIN_BAR, WIN_ROWS, WIN_TRAY };
 
@@ -130,15 +129,11 @@ struct QuestsApp
     u8 tagSpriteIds[ROWS];
     u8 iconSpriteId;
     u8 iconType;
-    u8 popup;           // POPUP_*: the claim / rank-up message over the rows
-    u8 popupTask;
-    u8 popupOldRank;
-    mapsec_u16_t steps6[RESEARCH_MAX_STEPS];   // research survey steps (habitats)
+    u16 stepSpecies[RESEARCH_MAX_STEPS];   // research steps: one species each
     // research tasks are worked out from the dex: computed once per list build, not per row draw
     u8 rState[32];
     u16 rDone[32], rTotal[32];
     u8 stepState[RESEARCH_MAX_STEPS];
-    u16 stepDone[RESEARCH_MAX_STEPS], stepTotal[RESEARCH_MAX_STEPS], stepSeen[RESEARCH_MAX_STEPS];
 };
 
 static EWRAM_DATA struct QuestsApp *sQ = NULL;
@@ -246,16 +241,13 @@ static void BuildList(void)
     sQ->count = 0;
     if (sQ->steps && IsResearch())
     {
-        sQ->count = Research_GetSteps(sQ->parent, sQ->steps6);
+        sQ->count = Research_GetSteps(sQ->parent, sQ->stepSpecies);
         for (i = 0; i < sQ->count; i++)
         {
-            struct HabitatCounts c;
-            Habitats_CountSections(&sQ->steps6[i], 1, &c);
+            u32 dex = SpeciesToNationalPokedexNum(sQ->stepSpecies[i]);
             sQ->list[i] = i;
-            sQ->stepDone[i] = c.captured;
-            sQ->stepTotal[i] = c.total;
-            sQ->stepSeen[i] = c.seen;
-            sQ->stepState[i] = (c.total && c.captured == c.total) ? STATE_DONE : (c.seen ? STATE_ACTIVE : STATE_NEW);
+            sQ->stepState[i] = GetSetPokedexFlag(dex, FLAG_GET_CAUGHT) ? STATE_DONE
+                             : (GetSetPokedexFlag(dex, FLAG_GET_SEEN) ? STATE_ACTIVE : STATE_NEW);
         }
         return;
     }
@@ -539,19 +531,12 @@ static void PrintHeader(void)
     FillWindowPixelBuffer(WIN_TITLE, PIXEL_FILL(0));
     if (IsResearch() && !sQ->steps)
     {
-        // Research Rank: 5 stars (lit up to the rank) + research points
-        u32 rank = Research_GetRank(), k, x;
-        AddTextPrinterParameterized4(WIN_TITLE, FONT_NORMAL, 23, 0, 0, 0, sColors_Title, TEXT_SKIP_DRAW, COMPOUND_STRING("QUESTS"));
-        ConvertIntToDecimalStringN(gStringVar1, Research_GetRP(), STR_CONV_MODE_LEFT_ALIGN, 4);
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} RP"));
-        x = 236 - GetStringWidth(FONT_NARROW, gStringVar4, 0);
-        AddTextPrinterParameterized4(WIN_TITLE, FONT_NARROW, x, 0, 0, 0, sColors_Title, TEXT_SKIP_DRAW, gStringVar4);
-        for (k = 0; k < 5; k++)
-            BlitBitmapRectToWindow(WIN_TITLE, sGlyphs_Gfx, k <= rank ? 32 : 48, 0, 64, 16, x - 12 - (4 - k) * 10, 3, 9, 9);
-        CopyWindowToVram(WIN_TITLE, COPYWIN_GFX);
-        return;
+        // findings Palm has heard, of the six
+        title = COMPOUND_STRING("QUESTS");
+        a = Research_CountHeard();
+        b = Research_Count();
     }
-    if (sQ->steps && IsResearch())
+    else if (sQ->steps && IsResearch())
     {
         title = Research_GetTask(sQ->parent)->name;
         a = sQ->rDone[sQ->parent];
@@ -645,17 +630,14 @@ static void PrintRow(u32 r)
     {
         u32 k = sQ->list[i];
         state = sQ->stepState[k];
-        GetMapName(gStringVar3, sQ->steps6[k], 0);
-        name = gStringVar3;
-        total = sQ->stepTotal[k];
-        done = sQ->stepDone[k];
+        name = state == STATE_NEW ? sText_Unknown : GetSpeciesName(sQ->stepSpecies[k]);
     }
     else if (IsResearch())
     {
         u32 id = sQ->list[i];
         state = sQ->rState[id];
         name = Research_GetTask(id)->name;
-        if (Research_GetTask(id)->type != RESEARCH_REQUEST && state != STATE_NEW)
+        if (sQ->rTotal[id] > 1 && state != STATE_NEW)
         {
             total = sQ->rTotal[id];
             done = sQ->rDone[id];
@@ -710,7 +692,6 @@ static void DrawScroll(void)
     PhoneUI_RoundBox(WIN_ROWS, 231 - 8, ROW_Y + 1 - 32 + y, 5, h, 1, KIT_SELECT, KIT_INK, KIT_SELECT_LIGHT, KIT_SELECT_DARK, TRUE);
 }
 
-static EWRAM_DATA u8 sTrayText[64] = {0};
 static EWRAM_DATA u8 sTrayRight[24] = {0};
 static EWRAM_DATA u8 sTrayMap[24] = {0};
 
@@ -719,7 +700,7 @@ static void PrintTray(void)
     const u8 *map = NULL, *text = NULL, *right = NULL;
     u16 sprite = 0;
     u8 type = 0;
-    bool32 stepsHint = FALSE, sendHint = FALSE;
+    bool32 stepsHint = FALSE;
 
     FillWindowPixelBuffer(WIN_TRAY, PIXEL_FILL(0));
     if (sQ->count == 0)
@@ -733,22 +714,21 @@ static void PrintTray(void)
     if (sQ->steps && IsResearch())
     {
         u32 k = sQ->list[sQ->cursor];
-        mapsec_u16_t sec = sQ->steps6[k];
         const struct ResearchTask *task = Research_GetTask(sQ->parent);
-        ConvertIntToDecimalStringN(gStringVar1, sQ->stepTotal[k], STR_CONV_MODE_LEFT_ALIGN, 3);
-        ConvertIntToDecimalStringN(gStringVar3, sQ->stepDone[k], STR_CONV_MODE_LEFT_ALIGN, 3);
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Catch all {STR_VAR_1} species,\nday and night: {STR_VAR_3} done."));
-        StringCopy(sTrayText, gStringVar4);
-        text = sTrayText;
-        sprite = task->sprite;
-        type = task->spriteType;
+        switch (sQ->stepState[k])
+        {
+        case STATE_DONE:    text = COMPOUND_STRING("Caught and registered."); break;
+        case STATE_ACTIVE:  text = COMPOUND_STRING("Seen, but not caught yet."); break;
+        default:            text = COMPOUND_STRING("Not seen yet."); break;
+        }
+        sprite = sQ->stepState[k] == STATE_NEW ? task->sprite : sQ->stepSpecies[k];
+        type = sQ->stepState[k] == STATE_NEW ? task->spriteType : PKMN;
         ConvertIntToDecimalStringN(gStringVar1, sQ->cursor + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
         ConvertIntToDecimalStringN(gStringVar3, sQ->count, STR_CONV_MODE_LEFT_ALIGN, 2);
         StringCopy(gStringVar2, gStringVar3);
         StringExpandPlaceholders(sTrayRight, COMPOUND_STRING("Step {STR_VAR_1} of {STR_VAR_2}"));
         right = sTrayRight;
-        map = sTrayMap;
-        GetMapName(sTrayMap, sec, 0);
+        map = Research_GetLocationName(sQ->parent, sTrayMap);
     }
     else if (IsResearch())
     {
@@ -757,26 +737,13 @@ static void PrintTray(void)
         map = Research_GetLocationName(id, sTrayMap);
         sprite = task->sprite;
         type = task->spriteType;
-        stepsHint = task->type == RESEARCH_SURVEY && st != STATE_NEW;
+        stepsHint = sQ->rTotal[id] > 1 && st != STATE_NEW;
         if (st == STATE_REWARD)
-        {
-            text = COMPOUND_STRING("Send your notes to Palm\nto claim the reward.");
-            right = COMPOUND_STRING("Send to Palm");
-            sendHint = TRUE;
-            stepsHint = FALSE;
-        }
+            text = COMPOUND_STRING("Done! Palm will ring once\nyou're out of doors.");
         else if (st == STATE_DONE)
-        {
-            text = COMPOUND_STRING("Filed in Palm's notes.\nThank you!");
-        }
+            text = task->finding;
         else
-        {
             text = task->desc;
-            ConvertIntToDecimalStringN(gStringVar1, task->rp, STR_CONV_MODE_LEFT_ALIGN, 3);
-            StringExpandPlaceholders(sTrayRight, COMPOUND_STRING("+{STR_VAR_1} RP"));
-            if (!stepsHint)
-                right = sTrayRight;
-        }
     }
     else if (sQ->steps)
     {
@@ -838,12 +805,6 @@ static void PrintTray(void)
         BlitBitmapRectToWindow(WIN_TRAY, sGlyphs_Gfx, 24, 0, 64, 16, 236 - w - 12, TRAY_PILL_Y + 3 - TRAY_TOP, 8, 8);
         AddTextPrinterParameterized4(WIN_TRAY, FONT_NARROW, 236 - w, TRAY_PILL_Y - 1 - TRAY_TOP, 0, 0, sColors_Soft, TEXT_SKIP_DRAW, s);
     }
-    else if (sendHint)
-    {
-        u32 w = GetStringWidth(FONT_NARROW, right, 0);
-        BlitBitmapRectToWindow(WIN_TRAY, sGlyphs_Gfx, 24, 0, 64, 16, 236 - w - 12, TRAY_PILL_Y + 3 - TRAY_TOP, 8, 8);
-        AddTextPrinterParameterized4(WIN_TRAY, FONT_NARROW, 236 - w, TRAY_PILL_Y - 1 - TRAY_TOP, 0, 0, sColors_Soft, TEXT_SKIP_DRAW, right);
-    }
     else if (right != NULL)
     {
         AddTextPrinterParameterized4(WIN_TRAY, FONT_NARROW, 236 - GetStringWidth(FONT_NARROW, right, 0), TRAY_PILL_Y - 1 - TRAY_TOP, 0, 0,
@@ -893,103 +854,6 @@ static void Redraw(bool32 rebuild)
     PrintTray();
 }
 
-// ---------------------------------------------------------------- research claim pop-ups (drawn over the rows)
-static void ShowPopup(u32 kind, u32 taskId)
-{
-    const struct ResearchTask *t = Research_GetTask(taskId);
-    const u8 *title, *l1 = NULL, *l2 = NULL, *l3 = NULL;
-    u8 line1[48], line2[48];
-    u32 r, y0 = 4, w = 196, x0 = (PILL_W - w) / 2;
-
-    sQ->popup = kind;
-    for (r = 0; r < ROWS; r++)
-        SetTag(r, -1);
-    FillWindowPixelBuffer(WIN_ROWS, PIXEL_FILL(0));
-    switch (kind)
-    {
-    case POPUP_CLAIM:
-        title = COMPOUND_STRING("FIELD NOTES");
-        CopyItemNameHandlePlural(t->rewardItem, gStringVar2, t->rewardQty);
-        ConvertIntToDecimalStringN(gStringVar1, t->rewardQty, STR_CONV_MODE_LEFT_ALIGN, 3);
-        StringExpandPlaceholders(line1, COMPOUND_STRING("Palm sent {STR_VAR_1} {STR_VAR_2}"));
-        ConvertIntToDecimalStringN(gStringVar1, t->rp, STR_CONV_MODE_LEFT_ALIGN, 3);
-        StringExpandPlaceholders(line2, COMPOUND_STRING("and {STR_VAR_1} research points!"));
-        l1 = line1;
-        l2 = line2;
-        l3 = t->name;
-        break;
-    case POPUP_RANK:
-        title = COMPOUND_STRING("RANK UP");
-        l1 = Research_GetRankName(Research_GetRank());
-        CopyItemName(Research_GetRankGift(Research_GetRank()), gStringVar2);
-        StringExpandPlaceholders(line2, COMPOUND_STRING("Palm sent you {STR_VAR_2}!"));
-        l2 = line2;
-        l3 = COMPOUND_STRING("“The habitat data is amazing!”");
-        break;
-    default:
-        title = COMPOUND_STRING("FIELD NOTES");
-        l1 = COMPOUND_STRING("Your Bag is full!");
-        l2 = COMPOUND_STRING("Make room, then send");
-        l3 = COMPOUND_STRING("your notes again.");
-        break;
-    }
-    PhoneUI_RoundBox(WIN_ROWS, x0, y0 + 6, w, 66, 4, KIT_PANEL, KIT_INK, KIT_WHITE, KIT_PANEL_SHADE, TRUE);
-    PhoneUI_RoundBox(WIN_ROWS, x0 + 6, y0, GetStringWidth(FONT_NORMAL, title, 0) + 14, 14, 4,
-                     kind == POPUP_RANK ? KIT_SELECT : KIT_ACCENT, KIT_INK,
-                     kind == POPUP_RANK ? KIT_SELECT_LIGHT : KIT_ACCENT_LIGHT,
-                     kind == POPUP_RANK ? KIT_SELECT_DARK : KIT_ACCENT_DARK, TRUE);
-    AddTextPrinterParameterized4(WIN_ROWS, FONT_NORMAL, x0 + 13, y0 - 1, 0, 0,
-                                 kind == POPUP_RANK ? sColors_InkSel : sColors_Title, TEXT_SKIP_DRAW, title);
-    if (kind == POPUP_RANK)
-    {
-        u32 k, rank = Research_GetRank();
-        for (k = 0; k < 5; k++)
-            BlitBitmapRectToWindow(WIN_ROWS, sGlyphs_Gfx, k <= rank ? 32 : 48, 0, 64, 16, x0 + 70 + k * 12, y0 + 17, 9, 9);
-        AddTextPrinterParameterized4(WIN_ROWS, FONT_NORMAL, x0 + (w - GetStringWidth(FONT_NORMAL, l1, 0)) / 2, y0 + 27, 0, 0,
-                                     sColors_Ink, TEXT_SKIP_DRAW, l1);
-        AddTextPrinterParameterized4(WIN_ROWS, FONT_NARROW, x0 + 10, y0 + 43, 0, 0, sColors_Soft, TEXT_SKIP_DRAW, l2);
-        AddTextPrinterParameterized4(WIN_ROWS, FONT_NARROW, x0 + 10, y0 + 55, 0, 0, sColors_Soft, TEXT_SKIP_DRAW, l3);
-    }
-    else
-    {
-        AddTextPrinterParameterized4(WIN_ROWS, FONT_NORMAL, x0 + 10, y0 + 15, 0, 0, sColors_Ink, TEXT_SKIP_DRAW, l1);
-        AddTextPrinterParameterized4(WIN_ROWS, FONT_NORMAL, x0 + 10, y0 + 31, 0, 0, sColors_Ink, TEXT_SKIP_DRAW, l2);
-        AddTextPrinterParameterized4(WIN_ROWS, FONT_NARROW, x0 + 10, y0 + 49, 0, 0, sColors_Soft, TEXT_SKIP_DRAW, l3);
-    }
-    CopyWindowToVram(WIN_ROWS, COPYWIN_GFX);
-}
-
-static void TryClaim(void)
-{
-    u32 id = sQ->list[sQ->cursor];
-
-    sQ->popupTask = id;
-    sQ->popupOldRank = Research_GetRank();
-    if (Research_Claim(id))
-    {
-        PlaySE(SE_EXP_MAX);
-        ShowPopup(POPUP_CLAIM, id);
-    }
-    else
-    {
-        PlaySE(SE_FAILURE);
-        ShowPopup(POPUP_BAG_FULL, id);
-    }
-}
-
-// A / B on a pop-up: claim -> rank up (if the RP crossed a rank) -> back to the list
-static void AdvancePopup(void)
-{
-    PlaySE(SE_SELECT);
-    if (sQ->popup == POPUP_CLAIM && Research_GetRank() != sQ->popupOldRank)
-    {
-        ShowPopup(POPUP_RANK, sQ->popupTask);
-        return;
-    }
-    sQ->popup = POPUP_NONE;
-    Redraw(TRUE);
-}
-
 // ---------------------------------------------------------------- input
 static void MoveCursor(s32 delta)
 {
@@ -1021,12 +885,6 @@ static void Task_Quests(u8 taskId)
         FreeAllWindowBuffers();
         FREE_AND_SET_NULL(sQ);
         SetMainCallback2(cb);
-        return;
-    }
-    if (sQ->popup != POPUP_NONE)
-    {
-        if (JOY_NEW(A_BUTTON | B_BUTTON))
-            AdvancePopup();
         return;
     }
     if (JOY_REPEAT(DPAD_UP))
@@ -1082,12 +940,7 @@ static void Task_Quests(u8 taskId)
         Redraw(FALSE);
     }
     else if (JOY_NEW(A_BUTTON) && sQ->count != 0 && IsResearch() && !sQ->steps
-          && sQ->rState[sQ->list[sQ->cursor]] == RESEARCH_ST_REWARD)
-    {
-        TryClaim();
-    }
-    else if (JOY_NEW(A_BUTTON) && sQ->count != 0 && IsResearch() && !sQ->steps
-          && Research_GetTask(sQ->list[sQ->cursor])->type == RESEARCH_SURVEY)
+          && sQ->rState[sQ->list[sQ->cursor]] != RESEARCH_ST_NEW && sQ->rTotal[sQ->list[sQ->cursor]] > 1)
     {
         PlaySE(SE_SELECT);
         sQ->listCursor = sQ->cursor;

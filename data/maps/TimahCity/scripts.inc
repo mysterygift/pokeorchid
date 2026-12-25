@@ -53,205 +53,207 @@ TimahCity_EventScript_PalmCall::
 # 29 "data/maps/TimahCity/scripts.pory"
 	setvar VAR_ORCHID_RESEARCH, 2
 # 30 "data/maps/TimahCity/scripts.pory"
-	msgbox TimahCity_EventScript_PalmCall_Text_0, MSGBOX_ROTOM
+	call PalmQuests_EventScript_TunnelsStarted
 # 31 "data/maps/TimahCity/scripts.pory"
+	msgbox TimahCity_EventScript_PalmCall_Text_0, MSGBOX_ROTOM
+# 32 "data/maps/TimahCity/scripts.pory"
 	releaseall
 	return
 
 
 TimahCity_EventScript_TownSign::
-# 39 "data/maps/TimahCity/scripts.pory"
+# 40 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_TownSign_Text_0, MSGBOX_SIGN
 	return
 
 
 TimahCity_EventScript_GymSign::
-# 43 "data/maps/TimahCity/scripts.pory"
+# 44 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_GymSign_Text_0, MSGBOX_SIGN
 	return
 
 
 TimahCity_EventScript_Npc1::
-# 47 "data/maps/TimahCity/scripts.pory"
+# 48 "data/maps/TimahCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq TimahCity_EventScript_Npc1_1
-# 49 "data/maps/TimahCity/scripts.pory"
+# 50 "data/maps/TimahCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_COURTNEY_BEATEN
 	goto_if_eq TimahCity_EventScript_Npc1_2
-# 51 "data/maps/TimahCity/scripts.pory"
+# 52 "data/maps/TimahCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_PETITION
 	goto_if_ge TimahCity_EventScript_Npc1_3
-# 54 "data/maps/TimahCity/scripts.pory"
+# 55 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc1_Text_3, MSGBOX_NPC
 	return
 
 TimahCity_EventScript_Npc1_1:
-# 48 "data/maps/TimahCity/scripts.pory"
+# 49 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc1_Text_0, MSGBOX_NPC
 	return
 
 TimahCity_EventScript_Npc1_2:
-# 50 "data/maps/TimahCity/scripts.pory"
+# 51 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc1_Text_1, MSGBOX_NPC
 	return
 
 TimahCity_EventScript_Npc1_3:
-# 52 "data/maps/TimahCity/scripts.pory"
+# 53 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc1_Text_2, MSGBOX_NPC
 	return
 
 
 TimahCity_EventScript_Npc2::
-# 59 "data/maps/TimahCity/scripts.pory"
+# 60 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc2_Text_0, MSGBOX_NPC
 	return
 
 
 TimahCity_EventScript_Npc3::
-# 63 "data/maps/TimahCity/scripts.pory"
+# 64 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc3_Text_0, MSGBOX_NPC
 	return
 
 
 TimahCity_EventScript_Npc4::
-# 67 "data/maps/TimahCity/scripts.pory"
+# 68 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc4_Text_0, MSGBOX_NPC
 	return
 
 
 TimahCity_EventScript_Npc5::
-# 71 "data/maps/TimahCity/scripts.pory"
+# 72 "data/maps/TimahCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_NONE
 	goto_if_eq TimahCity_EventScript_Npc5_1
-# 71 "data/maps/TimahCity/scripts.pory"
+# 72 "data/maps/TimahCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq TimahCity_EventScript_Npc5_1
-# 73 "data/maps/TimahCity/scripts.pory"
+# 74 "data/maps/TimahCity/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
 	goto_if_ge TimahCity_EventScript_Npc5_2
-# 76 "data/maps/TimahCity/scripts.pory"
+# 77 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc5_Text_2, MSGBOX_NPC
 	return
 
 TimahCity_EventScript_Npc5_1:
-# 72 "data/maps/TimahCity/scripts.pory"
+# 73 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc5_Text_0, MSGBOX_NPC
 	return
 
 TimahCity_EventScript_Npc5_2:
-# 74 "data/maps/TimahCity/scripts.pory"
+# 75 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Npc5_Text_1, MSGBOX_NPC
 	return
 
 
 TimahCity_EventScript_Angler::
-# 82 "data/maps/TimahCity/scripts.pory"
-	lock
 # 83 "data/maps/TimahCity/scripts.pory"
-	faceplayer
+	lock
 # 84 "data/maps/TimahCity/scripts.pory"
-	checkitem ITEM_OLD_ROD
+	faceplayer
 # 85 "data/maps/TimahCity/scripts.pory"
+	checkitem ITEM_OLD_ROD
+# 86 "data/maps/TimahCity/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq TimahCity_EventScript_Angler_2
-# 94 "data/maps/TimahCity/scripts.pory"
-	msgbox TimahCity_EventScript_Angler_Text_2
 # 95 "data/maps/TimahCity/scripts.pory"
+	msgbox TimahCity_EventScript_Angler_Text_2
+# 96 "data/maps/TimahCity/scripts.pory"
 	release
 	return
 
 TimahCity_EventScript_Angler_2:
-# 86 "data/maps/TimahCity/scripts.pory"
-	msgbox TimahCity_EventScript_Angler_Text_0
 # 87 "data/maps/TimahCity/scripts.pory"
-	giveitem ITEM_OLD_ROD
+	msgbox TimahCity_EventScript_Angler_Text_0
 # 88 "data/maps/TimahCity/scripts.pory"
+	giveitem ITEM_OLD_ROD
+# 89 "data/maps/TimahCity/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq TimahCity_EventScript_Angler_5
 TimahCity_EventScript_Angler_4:
-# 91 "data/maps/TimahCity/scripts.pory"
+# 92 "data/maps/TimahCity/scripts.pory"
 	release
 	end
 
 TimahCity_EventScript_Angler_5:
-# 89 "data/maps/TimahCity/scripts.pory"
+# 90 "data/maps/TimahCity/scripts.pory"
 	msgbox TimahCity_EventScript_Angler_Text_1
 	goto TimahCity_EventScript_Angler_4
 
 
 TimahCity_EventScript_PalmCall_Text_0:
-# 30 "data/maps/TimahCity/scripts.pory"
+# 31 "data/maps/TimahCity/scripts.pory"
 	.string "Bzzt! Palm's Research is now in the\n"
 	.string "QUESTS app!$"
 
 TimahCity_EventScript_TownSign_Text_0:
-# 39 "data/maps/TimahCity/scripts.pory"
+# 40 "data/maps/TimahCity/scripts.pory"
 	.string "Timah City\n"
 	.string "“The green heart of the Tosa Reserve.”$"
 
 TimahCity_EventScript_GymSign_Text_0:
-# 43 "data/maps/TimahCity/scripts.pory"
+# 44 "data/maps/TimahCity/scripts.pory"
 	.string "Timah City Pokémon Gym\n"
 	.string "Leader: Hana. Grass-type Pokémon.$"
 
 TimahCity_EventScript_Npc1_Text_0:
-# 48 "data/maps/TimahCity/scripts.pory"
+# 49 "data/maps/TimahCity/scripts.pory"
 	.string "Hana's planting again. She started at\n"
 	.string "five this morning.$"
 
 TimahCity_EventScript_Npc1_Text_1:
-# 50 "data/maps/TimahCity/scripts.pory"
+# 51 "data/maps/TimahCity/scripts.pory"
 	.string "Nobody picks orchids in the Reserve any\n"
 	.string "more. They ask Hana for seeds.$"
 
 TimahCity_EventScript_Npc1_Text_2:
-# 52 "data/maps/TimahCity/scripts.pory"
+# 53 "data/maps/TimahCity/scripts.pory"
 	.string "The garden sprinklers are off. The\n"
 	.string "Roselia are sulking.$"
 
 TimahCity_EventScript_Npc1_Text_3:
-# 54 "data/maps/TimahCity/scripts.pory"
+# 55 "data/maps/TimahCity/scripts.pory"
 	.string "Hana is a renowned botanist who\n"
 	.string "specialises in cultivating rare orchids.\l"
 	.string "Her gym is a gardeners paradise!$"
 
 TimahCity_EventScript_Npc2_Text_0:
-# 59 "data/maps/TimahCity/scripts.pory"
+# 60 "data/maps/TimahCity/scripts.pory"
 	.string "Timah is nestled at the heart of the\n"
 	.string "Tosa Reserve. There's a lot to love\l"
 	.string "about the clean air and relative\l"
 	.string "tranquility here.$"
 
 TimahCity_EventScript_Npc3_Text_0:
-# 63 "data/maps/TimahCity/scripts.pory"
+# 64 "data/maps/TimahCity/scripts.pory"
 	.string "We moved here generations ago when the\n"
 	.string "rubber industry was booming in Timah.\l"
 	.string "How times have changed.$"
 
 TimahCity_EventScript_Npc4_Text_0:
-# 67 "data/maps/TimahCity/scripts.pory"
+# 68 "data/maps/TimahCity/scripts.pory"
 	.string "Ever since the reservation was\n"
 	.string "established, Timah has become a haven\l"
 	.string "for Pokémon.$"
 
 TimahCity_EventScript_Npc5_Text_0:
-# 72 "data/maps/TimahCity/scripts.pory"
+# 73 "data/maps/TimahCity/scripts.pory"
 	.string "Mum says I shouldn't disturb Pokémon in\n"
 	.string "the reserve. She says they're\l"
 	.string "'puro-tec-tid'.$"
 
 TimahCity_EventScript_Npc5_Text_1:
-# 74 "data/maps/TimahCity/scripts.pory"
+# 75 "data/maps/TimahCity/scripts.pory"
 	.string "Mum says there's no bath until Sunday.\n"
 	.string "I've never been so happy.$"
 
 TimahCity_EventScript_Npc5_Text_2:
-# 76 "data/maps/TimahCity/scripts.pory"
+# 77 "data/maps/TimahCity/scripts.pory"
 	.string "Mum says we have to share the bath with\n"
 	.string "Lotad. Lotad goes first.$"
 
 TimahCity_EventScript_Angler_Text_0:
-# 86 "data/maps/TimahCity/scripts.pory"
+# 87 "data/maps/TimahCity/scripts.pory"
 	.string "There's a pond through that gate, in\n"
 	.string "the reserve. I've fished it every\l"
 	.string "morning for forty years.\p"
@@ -260,21 +262,25 @@ TimahCity_EventScript_Angler_Text_0:
 	.string "haven't told my wife.$"
 
 TimahCity_EventScript_Angler_Text_1:
-# 89 "data/maps/TimahCity/scripts.pory"
+# 90 "data/maps/TimahCity/scripts.pory"
 	.string "Your Bag's too full for a rod! Come back\n"
 	.string "when there's room.$"
 
 TimahCity_EventScript_Angler_Text_2:
-# 94 "data/maps/TimahCity/scripts.pory"
+# 95 "data/maps/TimahCity/scripts.pory"
 	.string "Any water will do for an Old Rod. Face it,\n"
 	.string "cast, and wait for a bite.$"
 
 TimahCity_Text_PalmCall::
-# 34 "data/maps/TimahCity/scripts.pory"
+# 35 "data/maps/TimahCity/scripts.pory"
 	.string "PALM: {PLAYER}! It's Palm.\n"
 	.string "Word travels fast: you beat\l"
 	.string "Hana! Congratulations!\p"
-	.string "I've sent some field notes to\n"
-	.string "your Rotom Phone that I'd like\l"
-	.string "you to complete. Look for\l"
-	.string "Research in the QUESTS app!$"
+	.string "I've a few questions about\n"
+	.string "Tosa's Pokémon that I can't\l"
+	.string "answer from the lab. I'll ring\l"
+	.string "you with them as they come up.\p"
+	.string "The first: there are Pokémon\n"
+	.string "down in the Railway Tunnels\l"
+	.string "that I can't explain. Could you\l"
+	.string "catch one of each kind?$"

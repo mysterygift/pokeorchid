@@ -27,12 +27,13 @@ script TimahCity_EventScript_PalmCall {
     waitmessage
     closemessage
     setvar(VAR_ORCHID_RESEARCH, 2)
+    call(PalmQuests_EventScript_TunnelsStarted)
     msgbox(format("Bzzt! Palm's Research is now in the QUESTS app!"), MSGBOX_ROTOM)
     releaseall
 }
 
 text TimahCity_Text_PalmCall {
-    format("PALM: {PLAYER}! It's Palm. Word travels fast: you beat Hana! Congratulations!\pI've sent some field notes to your Rotom Phone that I'd like you to complete. Look for Research in the QUESTS app!", 168)
+    format("PALM: {PLAYER}! It's Palm. Word travels fast: you beat Hana! Congratulations!\pI've a few questions about Tosa's Pokémon that I can't answer from the lab. I'll ring you with them as they come up.\pThe first: there are Pokémon down in the Railway Tunnels that I can't explain. Could you catch one of each kind?", 168)
 }
 
 script TimahCity_EventScript_TownSign {

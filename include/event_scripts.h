@@ -807,7 +807,9 @@ extern const u8 CableClub_EventScript_ShowBattleRecords_Frlg[];
 extern const u8 EventScript_Indigo_UltimateGoal[];
 extern const u8 EventScript_Indigo_HighestAuthority[];
 
-extern const u8 Rotom_EventScript_ResearchTaskDone[];
+extern const u8 PalmQuests_EventScript_Finding[];   // Orchid G7: Palm's calls (data/scripts/palm_quests.pory)
+extern const u8 PalmQuests_EventScript_Intro[];
+extern const u8 PalmQuests_EventScript_SengCall[];
 
 extern const u8 PinestampAllotments_EventScript_Plot[];
 extern const u8 PinestampAllotments_EventScript_UsePail[];
