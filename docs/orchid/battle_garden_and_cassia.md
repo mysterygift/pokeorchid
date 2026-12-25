@@ -112,4 +112,9 @@ each win, if you have a Coin Case (100, 150, 200, then 500), and a Lucky Egg the
 1. ~~The owner picks a route, a look and a challenge.~~ A, B and A. Linden is the Head Gardener's name, and Cassia is a Tarot Queen. Everything is picked.
 2. ~~The Head Gardener's second pass; screens for Cassia's challenge.~~ Done.
 3. ~~Linden in the Brain slot; Cassia at the casino.~~ Both built 25 December 2026 (`dev_scripts/battle_garden/install_linden.py`, `dev_scripts/cassia_table/install.py`).
-4. Next: tile mockups of the gardens, for the owner, before they're built.
+4. Tile mockups of the gardens: shown 25 December 2026 (`dev_scripts/battle_garden/gardens.py`, `mockups/gardens_route_a.png` and
+   `mockups/gardens_pieces.png`). Six maps joined by moon gates: Meadow, Lotus pond, Rainforest and Orchid garden to catch in, the
+   Pavilion for the six battles, and the Glasshouse for Linden. Existing tiles throughout (General's grass, paths, trees, canopy, water
+   and falls; the shrines' benches, lanterns, footbridge and rocks; Moongrove's willows and lily pads). New pieces, each with V1 and
+   a V2 depth pass: the moon gate wall, lotus, orchids, orchid arch, pavilion (built from the shrines' solids) and glasshouse glass.
+   Waiting for the owner's pick. Building would mean one new secondary tileset for all six maps, copying the reused pieces into it.
