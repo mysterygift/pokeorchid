@@ -720,7 +720,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_NEON_LIGHT              0x8004
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
-#define OBJ_EVENT_PAL_TAG_LOSTELLE                0x116D // Orchid: Two Island Gym Leader (dev_scripts/sevii/league_sprites.py)
+#define OBJ_EVENT_PAL_TAG_LOSTELLE                0x1178 // Orchid: Two Island Gym Leader (was 0x116D, Courtney's) (dev_scripts/sevii/league_sprites.py)
 #define OBJ_EVENT_PAL_TAG_JANINE                  0x116E // Orchid: Three Island Gym Leader (dev_scripts/sevii/league_sprites.py)
 #define OBJ_EVENT_PAL_TAG_GRAND_TABLE_COUNTER     0x116F // Orchid: Tycoon Lee's counters, one in every Gym (dev_scripts/sevii/things.py)
 #define OBJ_EVENT_PAL_TAG_CRAG                    0x1170 // Orchid: Seven Island Gym Leader (dev_scripts/sevii/league_sprites.py)
