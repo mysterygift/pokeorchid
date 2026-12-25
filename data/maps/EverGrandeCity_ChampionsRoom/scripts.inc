@@ -73,122 +73,149 @@ EverGrandeCity_ChampionsRoom_EventScript_Haru::
 # 37 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
 # 38 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_ChampionsRoom_EventScript_Rematch
 # 39 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	trainerbattle_no_intro TRAINER_HARU_CHAMPION, EverGrandeCity_ChampionsRoom_Text_Defeat
+	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 # 40 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
+	trainerbattle_no_intro TRAINER_HARU_CHAMPION, EverGrandeCity_ChampionsRoom_Text_Defeat
 # 41 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	end
+	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
 # 42 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-
+	end
 # 43 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-EverGrandeCity_ChampionsRoom_EventScript_Defeated::
+
 # 44 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	playse SE_DOOR
+EverGrandeCity_ChampionsRoom_EventScript_Defeated::
 # 45 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	setmetatile 6, 1, METATILE_EliteFour_OpenDoorChampion_Frame, FALSE
+	playse SE_DOOR
 # 46 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	setmetatile 6, 2, METATILE_EliteFour_OpenDoorChampion_Opening, FALSE
+	setmetatile 6, 1, METATILE_EliteFour_OpenDoorChampion_Frame, FALSE
 # 47 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	special DrawWholeMapView
+	setmetatile 6, 2, METATILE_EliteFour_OpenDoorChampion_Opening, FALSE
 # 48 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	msgbox EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
+	special DrawWholeMapView
 # 49 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	closemessage
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_ChampionsRoom_EventScript_RematchPost
 # 50 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	delay 20
+	msgbox EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
 # 51 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	applymovement LOCALID_CHAMPIONS_ROOM_HARU, Common_Movement_WalkInPlaceFasterUp
+EverGrandeCity_ChampionsRoom_EventScript_ComeWithMe:
 # 52 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	waitmovement 0
+	closemessage
 # 53 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	delay 20
 # 54 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	applymovement LOCALID_CHAMPIONS_ROOM_HARU, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_CHAMPIONS_ROOM_HARU, Common_Movement_WalkInPlaceFasterUp
 # 55 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	waitmovement 0
 # 56 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	msgbox EverGrandeCity_ChampionsRoom_Text_HaruComeWithMe, MSGBOX_DEFAULT
-# 57 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	closemessage
-# 58 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	delay 30
-# 59 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	applymovement LOCALID_CHAMPIONS_ROOM_HARU, EverGrandeCity_ChampionsRoom_Movement_HaruExitStart
-# 60 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	applymovement LOCALID_PLAYER, EverGrandeCity_ChampionsRoom_Movement_PlayerExitStart
-# 61 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	waitmovement 0
-# 62 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	delay 20
-# 63 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	applymovement LOCALID_CHAMPIONS_ROOM_HARU, EverGrandeCity_ChampionsRoom_Movement_HaruExit
-# 64 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	applymovement LOCALID_PLAYER, EverGrandeCity_ChampionsRoom_Movement_PlayerExit
-# 65 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+# 57 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	applymovement LOCALID_CHAMPIONS_ROOM_HARU, Common_Movement_WalkInPlaceFasterDown
+# 58 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	waitmovement 0
+# 59 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	msgbox EverGrandeCity_ChampionsRoom_Text_HaruComeWithMe, MSGBOX_DEFAULT
+# 60 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	closemessage
+# 61 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	delay 30
+# 62 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	applymovement LOCALID_CHAMPIONS_ROOM_HARU, EverGrandeCity_ChampionsRoom_Movement_HaruExitStart
+# 63 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	applymovement LOCALID_PLAYER, EverGrandeCity_ChampionsRoom_Movement_PlayerExitStart
+# 64 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	waitmovement 0
+# 65 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	delay 20
 # 66 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	setflag FLAG_HIDE_PETALBURG_GYM_GREETER
+	applymovement LOCALID_CHAMPIONS_ROOM_HARU, EverGrandeCity_ChampionsRoom_Movement_HaruExit
 # 67 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	warp MAP_EVER_GRANDE_CITY_HALL_OF_FAME, 7, 16
+	applymovement LOCALID_PLAYER, EverGrandeCity_ChampionsRoom_Movement_PlayerExit
 # 68 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	waitstate
+	waitmovement 0
 # 69 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	releaseall
+	setflag FLAG_HIDE_PETALBURG_GYM_GREETER
 # 70 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	end
+	warp MAP_EVER_GRANDE_CITY_HALL_OF_FAME, 7, 16
 # 71 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-
+	waitstate
 # 72 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-EverGrandeCity_ChampionsRoom_Movement_PlayerExitStart:
+	releaseall
 # 73 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	walk_up
+	end
 # 74 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	walk_up
+
 # 75 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	step_end
+EverGrandeCity_ChampionsRoom_Movement_PlayerExitStart:
 # 76 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-
+	walk_up
 # 77 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-EverGrandeCity_ChampionsRoom_Movement_PlayerExit:
+	walk_up
 # 78 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	walk_up
+	step_end
 # 79 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	delay_16
+
 # 80 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	walk_up
+EverGrandeCity_ChampionsRoom_Movement_PlayerExit:
 # 81 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	delay_8
+	walk_up
 # 82 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	set_invisible
+	delay_16
 # 83 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	step_end
+	walk_up
 # 84 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-
-# 85 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-EverGrandeCity_ChampionsRoom_Movement_HaruExitStart:
-# 86 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	walk_up
-# 87 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	walk_up
-# 88 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	step_end
-# 89 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-
-# 90 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-EverGrandeCity_ChampionsRoom_Movement_HaruExit:
-# 91 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
-	walk_up
-# 92 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	delay_8
-# 93 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+# 85 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	set_invisible
-# 94 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+# 86 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	step_end
+# 87 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+
+# 88 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+EverGrandeCity_ChampionsRoom_Movement_HaruExitStart:
+# 89 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	walk_up
+# 90 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	walk_up
+# 91 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	step_end
+# 92 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+
+# 93 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+EverGrandeCity_ChampionsRoom_Movement_HaruExit:
+# 94 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	walk_up
+# 95 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	delay_8
+# 96 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	set_invisible
+# 97 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	step_end
+
+# 119 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+
+# 120 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+EverGrandeCity_ChampionsRoom_EventScript_Rematch::
+# 121 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	msgbox EverGrandeCity_ChampionsRoom_Text_RematchIntro, MSGBOX_DEFAULT
+# 122 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	trainerbattle_no_intro TRAINER_HARU_CHAMPION_2, EverGrandeCity_ChampionsRoom_Text_RematchDefeat
+# 123 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	goto EverGrandeCity_ChampionsRoom_EventScript_Defeated
+# 124 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	end
+# 125 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+
+# 126 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+EverGrandeCity_ChampionsRoom_EventScript_RematchPost::
+# 127 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	msgbox EverGrandeCity_ChampionsRoom_Text_RematchPost, MSGBOX_DEFAULT
+# 128 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	goto EverGrandeCity_ChampionsRoom_EventScript_ComeWithMe
 
 EverGrandeCity_ChampionsRoom_Text_IntroSpeech::
-# 98 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+# 101 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	.string "Haru: There you are, {PLAYER}! I was\n"
 	.string "starting to think that you'd stopped to\l"
 	.string "admire the garden.\p"
@@ -209,13 +236,13 @@ EverGrandeCity_ChampionsRoom_Text_IntroSpeech::
 	.string "out!$"
 
 EverGrandeCity_ChampionsRoom_Text_Defeat::
-# 102 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+# 105 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	.string "You've done it, {PLAYER}. Great work,\n"
 	.string "Haxorus. We gave them everything we\l"
 	.string "had.$"
 
 EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech::
-# 106 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+# 109 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	.string "Haru: I've thought about losing up here\n"
 	.string "every single day, and I never once\l"
 	.string "imagined that I'd be smiling.\p"
@@ -228,8 +255,27 @@ EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech::
 	.string "Pokémon.$"
 
 EverGrandeCity_ChampionsRoom_Text_HaruComeWithMe::
-# 110 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+# 113 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
 	.string "Haru: Come with me, {PLAYER}. There's\n"
 	.string "a room behind that door that only\l"
 	.string "Champions can enter, and it's your turn\l"
 	.string "to go in.$"
+
+EverGrandeCity_ChampionsRoom_Text_RematchIntro::
+# 131 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	.string "Haru: {PLAYER}! You came back up!\p"
+	.string "The title's yours, but I've trained\n"
+	.string "every single day since. I'm still looking\l"
+	.string "for the ultimate Pokémon.\p"
+	.string "Let's look again!$"
+
+EverGrandeCity_ChampionsRoom_Text_RematchDefeat::
+# 135 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	.string "Beaten again, and I'm still smiling.\n"
+	.string "Great work, Haxorus.$"
+
+EverGrandeCity_ChampionsRoom_Text_RematchPost::
+# 139 "data/maps/EverGrandeCity_ChampionsRoom/scripts.pory"
+	.string "Haru: You're still the Champion,\n"
+	.string "{PLAYER}. I'll keep looking, and you\l"
+	.string "keep coming back. Deal?$"

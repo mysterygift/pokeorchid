@@ -440,7 +440,8 @@
     "LakeTekad_Cave",
     "TiksiTunnels",
     "QuietCove",
-    "QuietCove_SeaCave"
+    "QuietCove_SeaCave",
+    "DrakeBaseCamp_PracticeWall"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",
@@ -587,7 +588,8 @@
     "BattleGarden_LotusPond",
     "BattleGarden_Rainforest",
     "BattleGarden_OrchidGarden",
-    "BattleGarden_Glasshouse"
+    "BattleGarden_Glasshouse",
+    "PoketopiaCoastRoad_DiverHouse"
   ],
   "gMapGroup_NightSafari": [
     "NightSafari_Gate",

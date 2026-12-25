@@ -79,8 +79,13 @@ something new, so most come from the Gym Leader who checks you. City Hall shows 
 - **Uncle Seng stops giving Cut.** Today it's the reward for the farm's last early quest. The farm's light brush can
   still be cleared by any Pokémon that knows Cut, or by the Scyther and Scizor the farm already uses, and the quest needs
   another reward.
-- **Southern Tosa needs water.** Surf should open routes that can only be crossed by sea. Today nothing in the south needs
-  it, so this phase adds a sea route or two, or water ways off the routes that are there.
+- **Southern Tosa's water is Routes 312 to 314** (the owner, 25 December): the sea route south of Wavebreak Town that
+  runs round to the Inka Seawall. Nothing new is joined to it. Checked in G2: no land touches the edges where Wavebreak,
+  the three routes and the Seawall meet, and the islands out there are cut off, so it can only be crossed by Surf. In the
+  emulator, the last square of land at each end (Wavebreak (11,33), the Seawall (8,14)) won't let you on without Mo's
+  Badge, and with it you Surf out onto Route 312 and Route 314. Nothing on the three routes is needed before then (one
+  swimmer each and wild Pokémon), and before Mo's Gym the grass, caves and Old Rod waters hold 237 species, so 30 is
+  well within reach.
 - **Captain Hassan and Uncle Raj,** who hand out Surf and Dive today, were placeholders. Hassan can stay in Senoko as
   the old ferryman with no HM to give, and Raj can stay in Corral with his lines.
 - **Whirlpool's item.** The item list has no free numbers, but Flash is never given, so **HM05 becomes Whirlpool.**
@@ -93,6 +98,53 @@ something new, so most come from the Gym Leader who checks you. City Hall shows 
   can be used to slip in.
 - Also in this phase: Mt. Drake's boulders move without Strength, as the ones in Tiksi's shrines do, and the gap that skips
   them is closed. Marina's guide checks for Mo's Badge.
+
+**What G2 built (25 December, commit 1da68fdcd4; proven in the headless emulator, 37 checks).** No new flags or Trainer
+slots: everything uses vanilla flags that mean the same thing (`FLAG_RECEIVED_HM_SURF`, `_STRENGTH`) or the bag.
+
+- **Surf:** a new aide, one of Palm's, in Senoko City's west gatehouse (`SenokoCity_EastTosaReserve3_Gateway`). With
+  fewer than 30 species registered she says how many you have; at 30 she hands over HM03 and tells you Mo certifies
+  it. Captain Hassan keeps his Power Plant and ferry lines and gives nothing.
+- **Temporary licences** (`src/field_move.c`): Surf works in Mo's Gym without his Badge, and Dive works in Marina's
+  Gym and its underwater floor without hers. Dive now needs **Marina's** Badge (the sixth) everywhere else; it was
+  Mo's before. Mo's Gym has no water, so his licence does nothing yet (to ask the owner).
+- **Marina's guide** checks for Mo's Badge first ("Nobody Surfs in here until he's certified them!"), then says the
+  Gym lends a Dive licence.
+- **Mt. Batok:** Roggenrola, Boldore and a Gigalith sleep across both doorways of the east side (Route 307 into
+  East_1F, Faber Town into East_2F) until the fifth Badge. They only appear when you walk in from outside, so a
+  player whose save is already inside is never shut in. The Strength hiker waits on East_1F and gives HM04.
+- **Cut:** the Juran casino's prize clerk sells HM01 for **1,000 coins** (a guess, to check) once the casino has reopened, until
+  you have it. Uncle Seng gives a **Lucky Egg** instead (a guess, to check); the farm's brush still falls to Cut, Scyther or
+  Scizor.
+- **Old Rod:** an angler in Timah City gives it. Timah has no pond, so he stands by the gate to North Tosa Reserve,
+  which has the nearest (to ask the owner).
+- **Mt. Drake 3F:** the seven boulders roll without Strength (the map turns it on as you arrive), and the ledge gap
+  at (19,22) that skipped them is closed. `dev_scripts/tiksi/upper.py`'s proof still passes.
+- **Uncle Raj no longer gives Dive** (G2c): he sends you to the diver in the grey house by the beach, west of town, and
+  keeps his lines, including the one about Marina's licence.
+
+**Art (mockups in `dev_scripts/g2_moves/mockups/`).**
+
+- **The stamp page: decided** (the owner, 25 December): look A "passport" (`permit_stamps_sheet.png`), five stamps of
+  their own shapes with the Leader under each, on a third face of the Permit after the back; uncertified ones are a faint
+  outline. When a Leader certifies you, the page opens and a wooden stamper presses the new stamp on (animation V2,
+  `stamp_anim_V2_strip.png`): it comes down, the page thumps, the ink settles, the Leader's name appears, and it closes,
+  in 1.6 seconds; A or B skips. **Built** (G2b): Hana, Tork, Mo, Marina and Larry each call
+  `Common_EventScript_StampPermit` (`data/scripts/set_gym_trainers.inc`) with the stamp in `VAR_0x8004` right after their
+  Badge line, and the special `ShowPermitCertification` opens the Permit on its stamp page (`src/trainer_card.c`). From the
+  start menu, A on the Permit's back turns to the stamp page once any stamp is earned, B goes back, A closes it. Not
+  shown on someone else's card or over the link. The art comes from `dev_scripts/orchid_ui/export_permit.py`
+  (`stamps.png`, `stamp_ink.png`, `stamper.png`; the stamper's shading pass is `stamp_tool.py`, before and after in
+  `stamp_anim_V2_stamper.png`). Proof: `dev_scripts/g2_moves/play.py stamp stampskip permit`, frames in
+  `dev_scripts/g2_moves/mockups/stamp_ingame_strip.png` and `stamp_ingame.gif`. City Hall's desk isn't built yet. Savegames
+  from before G2b already hold the Badges, so their stamps show as earned without the animation.
+- **The diver's house: built** (G2c; the owner picked B, 25 December). It is Corral City's grey-roofed house at the east
+  end of the Pokétopia Coast Road, by the beach: house (29..34, 35..38), door (31, 38). The coast road's tileset was made
+  from Corral City's, so the blocks are copied across unchanged and no tiles are new. Inside is
+  `PoketopiaCoastRoad_DiverHouse`, on Corral City's own vanilla house layout (`LAYOUT_PACIFIDLOG_TOWN_HOUSE2`). The diver
+  asks "Do you love the sea?" and gives HM08 Dive whatever you answer, using the vanilla `FLAG_RECEIVED_HM_DIVE`. The
+  installer is `dev_scripts/g2_moves/install_diver_house.py` (run once). Proof: `play.py diver` covers Raj, the walk from
+  Corral City to the door, and both answers.
 
 **How climbing works now (the owner asked).** Rock Climb's code is in the engine but switched off, and an HM would need
 another item number. So in Tiksi, at Ferrum Shrine, the Guardian Bram lends you a climbing Pokémon for good, as Hisui's
@@ -226,6 +278,28 @@ Beat 11, above.
 
 Base Camp times you up the practice wall against Bram's Sneasler, as a small minigame.
 
+**What G11 built (25 December).** A new little map, the practice wall, joins Base Camp on the east through a one-row
+gap in the camp's trees (row 18). It is made only of tiles that were already there: four bands of General's cliff with
+Tiksi's handholds cut through them, two-row ledges between, split by boulders. Two ledges lead nowhere: the middle one
+right in front of the start, and one near the top on the right.
+
+- **Edda** keeps the time at the foot of the wall, between two boulders, so you always start from the same square.
+  Before Bram has lent you a Sneasler she only says nobody climbs it without claws. After: "Race her up it?" Her one
+  hint, the first time only: "Look up before you climb. Not every ledge goes anywhere."
+- **Bram's old Sneasler** climbs her own lane on the right, fenced off by boulders, stopping on each ledge to look back
+  down at you. The handholds don't ask "climb?" during a race, and the Sneasler's picture and pose are skipped.
+- **Times.** Bram's time is 11.9 seconds. The fastest way up takes about 9 seconds, so a first try that goes up a dead
+  end loses. Beat her and Edda gives you a **Razor Claw**; from then on she goes all out (9.8 seconds), and beating that
+  gives a **Gold Bottle Cap**. After that you can race her for fun. The camp's board shows who is fastest.
+- **Never trapped.** Every ledge has its way back down, and `dev_scripts/tiksi_race/wall.py --check` proves it. At
+  the finish, or if you ask Edda to call it off, you are put back at the start. Leaving the wall, or reloading, ends a
+  race.
+- **Flags:** `FLAG_TIKSI_RACE_WON` (0x4F9) and `FLAG_TIKSI_RACE_RECORD` (0x4FA), both from FREE slots. No var: the
+  times aren't kept.
+- **Code:** `src/climb_race.c` keeps the clock (frames, in EWRAM) and drives the Sneasler from a task, because the
+  player's climbs freeze every other object. The wall, the camp's gap and her timetable come from
+  `dev_scripts/tiksi_race/wall.py --write`; `dev_scripts/tiksi_race/play.py` plays it in the headless emulator.
+
 ### The lakes
 
 The story doesn't need them. Mesprit, Uxie and Azelf appear after Matt, with one gentle pointer from Cynthia, who says
@@ -308,14 +382,7 @@ only a drain on the Power Spot. Mirage Forest gets far more than twisting paths:
 Flame, the Power Tree and the Giant Stump, the Cursed Shrine and the Strange Cave. Mew and the Fossil Pokémon live there,
 which ties in with Eight Island's Lab.
 
-**Mew (the owner, 25 December):** "there's also a mew encounter that should happen in [Holon] – in the Faraway Forest."
-The Faraway Forest is its own hidden place deep in Mirage Forest (confirmed by the owner, 25 December), named after
-Emerald's Faraway Island, where Mew is met. Its look and how it's reached are still to design, with mockups first.
-
-**The Mew encounter (the owner, 25 December).** When the player walks into the Faraway Forest, Mew is there among a group
-of the forest's own Pokémon. Mew looks at the player, transforms into one of them, and they all scatter across the map.
-The player has to find which one is really Mew. Choosing the wrong one makes the Pokémon change places again and sends
-the player back to the Faraway Forest's entrance. Finding the real one starts the battle with Mew.
+**Mew** lives in the Faraway Forest, a hidden place deep in Mirage Forest: see section 11 and phase G18.
 
 ### How you find it
 
@@ -394,6 +461,69 @@ back the same way.
 **Item ids:** the Wish Tag needs one, and there are none free, so it takes the place of an unused vanilla key item (like
 the Import License and the receipt in section 9).
 
+## 11. Mew in the Faraway Forest (G18, decided, 25 December)
+
+**The owner's words:** "there's also a mew encounter that should happen in [Holon] – in the Faraway Forest", and, asked
+whether it's a hidden place deep in Mirage Forest, "Yes, deep in it". It's named after Emerald's Faraway Island.
+
+**How it plays (the owner):**
+
+1. The player walks into the Faraway Forest. Mew is there among a group of the forest's own Pokémon.
+2. Mew looks at the player and transforms into one of them.
+3. They all scatter across the map.
+4. The player has to find which one is really Mew.
+5. A wrong pick makes the Pokémon change places again, and sends the player back to the Faraway Forest's entrance.
+6. Finding the real Mew starts the battle with it (an assumption, as the owner didn't say).
+
+**The place.** A new map, reached from Mirage Forest once G15 has fleshed it out. It's in the spirit of the cards' Mirage
+Forest: dense and Jurassic-looking, with rocky ground and clearings. Mockups first, reusing existing tiles where they fit.
+
+**To settle while building (suggestions, for the owner to change):**
+
+- **The group:** six to eight of the forest's own Pokémon, all as overworld sprites the game already has, with none from
+  inside `#if IS_FRLG` (those crash maps). Mew's disguise is one of the same species, so the player can't tell by looking.
+- **A tell:** one short nudge only, never a rule. For example, the real Mew's disguise sometimes hops or flickers when the
+  player is near, or a local says "Mew can copy anything, but it can't keep still".
+- **Never lost for good:** if Mew faints or runs, it comes back to the forest the next time the player enters, as the
+  other legends do. The player can never be trapped: the way out at the entrance always works.
+- **Room:** the game file was at 93.45% on 25 December. The forest should share Holon's or Mirage Forest's tileset if it can.
+
+## 12. Mt. Batok, all the way up (G19, asked for by the owner, 25 December)
+
+**The owner's words:** "is there a phase that accounts for expanding mt batok past faber town? There's mention of a
+section of it in the jirachi/deoxys quest lines but we'd need more floors and exterior maps for it on the way to the
+summit", and "this phase should flesh out the interiors of the mt maps properly with water passages as well".
+
+**What's there now (25 December).** Five cave maps on `gTileset_General` + `gTileset_Cave`, each with almost nothing in it:
+
+| Map | Size | Joins |
+|---|---|---|
+| `MtBatok_1F` | 44 × 32 | Route 302, 2F |
+| `MtBatok_2F` | 40 × 32 | 1F, 3F |
+| `MtBatok_3F` | 36 × 28 | 2F, Faber Town |
+| `MtBatok_East_1F` | 40 × 32 | Route 307, East 2F (the hiker with Strength is here) |
+| `MtBatok_East_2F` | 40 × 30 | East 1F, Faber Town |
+
+**What G19 builds:**
+
+1. **Past Faber Town, up to the summit.** New floors above the east side, and new outside maps on the mountain's face. The
+   path goes in and out of the mountain, inside and then along the outside, more and more often as it climbs (section 10),
+   and ends at the summit. The optional fork to the White Rock near the top is drawn and walkable here. Jirachi itself and
+   the Wish Tag stay in G17.
+2. **Every Mt. Batok cave fleshed out,** the five above included: real cave layouts with rooms, ledges, boulders for
+   Strength (east side), Trainers, items and the wild Pokémon they already have.
+3. **Water passages:** underground pools and streams that open side passages to items, shortcuts or a hidden room, reached
+   by Surf (and Waterfall where a stream drops, with Larry's stamp). The main way up never needs a move the player can't
+   have by the fifth Badge, so nobody is stuck.
+4. The rock Pokémon blocking the east side until the fifth Badge (G2) stay where they are, so the climb is all behind them.
+
+**Rules:** mockups first, of each new floor, the outside maps and the summit, reusing `gTileset_Cave` and the mountain
+tiles of Mt. Chimney, Meteor Falls and Kantu Peak before drawing anything new; any new tile gets its V1 and V2 passes. Long
+routes stay long. The player is never locked in: every water room and dead end has a way back out on foot.
+
+**To settle with the owner:** how many new floors and outside maps (four to six in all is a guess), what's at the summit
+besides the view, and whether the summit has a Trainer worth climbing for.
+
 ## Order of building
 
 | Phase | What | Waits for |
@@ -401,18 +531,20 @@ the Import License and the receipt in section 9).
 | **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, with its east side blocked by rock Pokémon at both ends until the fifth Badge, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is on dev from the Sevii session (S11) | Nothing |
 | **G3** | City Hall, mostly for world building, the evening with the key card, and the Import License for the Champion | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
-| **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |
+| **G6** | Rematches: the eight Leaders, the Elite Four and Haru. **Built 25 December** (`dev_scripts/g6_rematches/`): once you are Champion, each Leader offers a battle, YES or NO, once a day, as in Sevii (S12). Their teams are Lv. 67 to 70, in the old Hoenn Leaders' second slots. After the first Hall of Fame the Elite Four (Lv. 69 to 73) and Haru (72 to 75) greet you differently and use stronger teams. Proven to start in the emulator, and not before the title. Not judged: how hard the battles are | Nothing |
 | **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings | W7 for the findings wall |
 | **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
 | **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
-| **G11** | Tiksi's climbing race | Nothing |
+| **G11** | Tiksi's climbing race. **Built 25 December** (see "Good days in Tiksi"), played in the emulator; the owner hasn't raced it yet | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
 | **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then | G12, and Holon (G16) |
 | **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
-| **G17** | Jirachi: Mt. Batok's taller east side, the White Rock and the Wish Tag. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
+| **G17** | Jirachi: the White Rock and the Wish Tag, on the mountain G19 builds. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G19 (Mt. Batok up to the summit), G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
+| **G18** | Mew in the Faraway Forest: a new map deep in Mirage Forest, Mew transforming into one of the forest's Pokémon, the search for the real one (a wrong pick reshuffles them and sends you back to the entrance), and the battle | G15 (Mirage Forest fleshed out), and mockups of the Faraway Forest |
+| **G19** | Mt. Batok all the way up: new floors and outside maps past Faber Town to the summit, the White Rock's fork, every Mt. Batok cave fleshed out, and water passages by Surf and Waterfall | Mockups of the new floors, the outside and the summit. Before G17 |
 
 ## To check while building
 

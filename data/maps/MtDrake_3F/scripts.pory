@@ -1,6 +1,16 @@
 // Two rooms of boulders. dev_scripts/tiksi/upper.py proves that both can be solved and that the way back always stays open. Run it after moving
 // anything. The boulders go back to their places whenever the player leaves, and stay out of the way for good once 4F has been reached.
-mapscripts MtDrake_3F_MapScripts {}
+// Phase G2: the boulders roll without Strength, as Tiksi's shrines' do, and the ledge now runs up to the wall at (19, 22), so the
+// way from the ladder up to 4F goes through the boulders. The ledge still makes the quick way back.
+mapscripts MtDrake_3F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_SYS_USE_STRENGTH)
+    }
+}
+
+script MtDrake_3F_EventScript_Boulder {
+    msgbox(format("A boulder, worn round by the wind. It would roll if you walked into it."), MSGBOX_SIGN)
+}
 
 script MtDrake_3F_EventScript_Npc1 {
     msgbox(format("I've climbed this mountain thirty times, Outsider. The rocks are never where I left them.\pIf you make a mess of it, go down the ladder and come back up. They roll home again. Don't ask me how."), MSGBOX_NPC)

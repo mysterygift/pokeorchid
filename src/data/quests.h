@@ -69,8 +69,8 @@ const struct SideQuest gSideQuests[QUEST_COUNT] =
     [QUEST_FARM_SELL] = {
         .name = COMPOUND_STRING("Market Day"),
         .desc = COMPOUND_STRING("Sell to a market stall. They\ncome on Wed. and Sat."),
-        .donedesc = COMPOUND_STRING("Uncle Seng gave you HM01.\nThere's more land to clear!"),
-        .map = sText_PinestampTown, .sprite = ITEM_HM01, .spritetype = ITEM,
+        .donedesc = COMPOUND_STRING("Uncle Seng gave you a Lucky Egg.\nThere's more land to clear!"),
+        .map = sText_PinestampTown, .sprite = ITEM_LUCKY_EGG, .spritetype = ITEM,
     },
     [QUEST_RANCH_PADDOCK] = {
         .name = COMPOUND_STRING("A Field of One's Own"),

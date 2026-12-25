@@ -1,0 +1,105 @@
+// G11, the climbing race: Base Camp's practice wall, east of the camp. Edda keeps the time; Bram's old Sneasler races
+// you up it on her own lane. The clock and her run are in src/climb_race.c; the wall comes from dev_scripts/tiksi_race/wall.py.
+// The race only opens once Bram has lent you a Sneasler. A race is called off by leaving the wall, and never outlives a reload.
+
+mapscripts DrakeBaseCamp_PracticeWall_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        special(ClimbRace_Cancel)
+    }
+    MAP_SCRIPT_ON_RESUME {
+        special(ClimbRace_Resume)
+    }
+}
+
+script DrakeBaseCamp_PracticeWall_EventScript_Edda {
+    lock
+    faceplayer
+    specialvar(VAR_RESULT, ClimbRace_IsOn)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Edda: You're meant to be climbing, Outsider! Call it off?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == NO) {
+            msgbox(format("Then go! The clock's running!"))
+            release
+            end
+        }
+        msgbox(format("Edda: Next time, then."))
+        closemessage
+        warpsilent(MAP_DRAKE_BASE_CAMP_PRACTICE_WALL, 11, 23)
+        waitstate
+        release
+        end
+    }
+    if (!flag(FLAG_TIKSI_LENT_SNEASLER)) {
+        msgbox(format("Edda: This is the camp's practice wall, Outsider. Nobody climbs it without claws, and you haven't any.\pThat's Bram's old Sneasler over there. He keeps the young ones at Ferrum Shrine."))
+        release
+        end
+    }
+    if (flag(FLAG_TIKSI_RACE_RECORD)) {
+        msgbox(format("Edda: The two of you again? I'll count."), MSGBOX_YESNO)
+    } elif (flag(FLAG_TIKSI_RACE_WON)) {
+        msgbox(format("Edda: She hasn't forgotten that you beat her, Outsider. This time she'll go all out. Race her?"), MSGBOX_YESNO)
+    } else {
+        msgbox(format("Edda: I keep the time on the practice wall. That's Bram's old Sneasler. Nobody has beaten her to the top since Bram was a boy.\pRace her up it, Outsider?"), MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Edda: She'll wait. She's good at waiting at the top."))
+        release
+        end
+    }
+    if (!flag(FLAG_TIKSI_RACE_WON)) {
+        msgbox(format("Edda: Look up before you climb. Not every ledge goes anywhere."))
+    }
+    msgbox(format("Edda: Ready…"))
+    closemessage
+    setvar(VAR_0x8004, 0)
+    if (flag(FLAG_TIKSI_RACE_WON)) {
+        setvar(VAR_0x8004, 1)
+    }
+    playmoncry(SPECIES_SNEASLER, CRY_MODE_NORMAL)
+    special(ClimbRace_Start)
+    release
+}
+
+// Started from src/climb_race.c when the player tops out with the race on.
+script DrakeBaseCamp_PracticeWall_EventScript_Finish {
+    lockall
+    specialvar(VAR_RESULT, ClimbRace_Result)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Edda, from below: She was sitting up there a good while, Outsider!\pYou took {STR_VAR_1} seconds. She took {STR_VAR_2}."))
+    } else {
+        playse(SE_SUCCESS)
+        msgbox(format("Edda, from below: {STR_VAR_1} seconds! She took {STR_VAR_2}! You beat her, Outsider!"))
+        waitse
+        if (!flag(FLAG_TIKSI_RACE_WON)) {
+            msgbox(format("Edda: Bram said whoever beat her could have this. She doesn't need it."))
+            giveitem(ITEM_RAZOR_CLAW)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_TIKSI_RACE_WON)
+            } else {
+                msgbox(format("Edda: No room? Then you'll have to beat her again."))
+            }
+        } elif (!flag(FLAG_TIKSI_RACE_RECORD)) {
+            msgbox(format("Edda: Nobody has ever seen her climb that fast, and you were faster. Here. The camp keeps this for a record."))
+            giveitem(ITEM_GOLD_BOTTLE_CAP)
+            if (var(VAR_RESULT) == TRUE) {
+                setflag(FLAG_TIKSI_RACE_RECORD)
+            } else {
+                msgbox(format("Edda: No room? Then you'll have to beat her again."))
+            }
+        }
+    }
+    msgbox(format("You climbed back down with the Sneasler."))
+    closemessage
+    warpsilent(MAP_DRAKE_BASE_CAMP_PRACTICE_WALL, 11, 23)
+    waitstate
+    releaseall
+}
+
+script DrakeBaseCamp_PracticeWall_EventScript_Sneasler {
+    lock
+    faceplayer
+    playmoncry(SPECIES_SNEASLER, CRY_MODE_NORMAL)
+    msgbox(format("Bram's old Sneasler is looking up at the wall."))
+    waitmoncry
+    release
+}

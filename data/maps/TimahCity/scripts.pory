@@ -76,3 +76,21 @@ script TimahCity_EventScript_Npc5 {
         msgbox(format("Mum says we have to share the bath with Lotad. Lotad goes first."), MSGBOX_NPC)
     }
 }
+
+// Phase G2: nobody else in Tosa hands out a rod, so this angler gives the first one
+script TimahCity_EventScript_Angler {
+    lock
+    faceplayer
+    checkitem(ITEM_OLD_ROD)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("There's a pond through that gate, in the reserve. I've fished it every morning for forty years.\pYou've no rod? Here, have my old one. I bought a better one last week and haven't told my wife."))
+        giveitem(ITEM_OLD_ROD)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Your Bag's too full for a rod! Come back when there's room."))
+        }
+        release
+        end
+    }
+    msgbox(format("Any water will do for an Old Rod. Face it, cast, and wait for a bite."))
+    release
+}

@@ -48,6 +48,7 @@ EverGrandeCity_SidneysRoom_EventScript_Sidney::
 	faceplayer
 	goto_if_set FLAG_DEFEATED_ELITE_4_SIDNEY, EverGrandeCity_SidneysRoom_EventScript_PostBattleSpeech
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
+	goto_if_set FLAG_IS_CHAMPION, EverGrandeCity_SidneysRoom_EventScript_Rematch
 	msgbox EverGrandeCity_SidneysRoom_Text_IntroSpeech, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_SIYA, EverGrandeCity_SidneysRoom_Text_Defeat
 	goto EverGrandeCity_SidneysRoom_EventScript_Defeated
@@ -77,3 +78,18 @@ text EverGrandeCity_SidneysRoom_Text_Defeat {
 text EverGrandeCity_SidneysRoom_Text_PostBattleSpeech {
     format("You were not afraid of what you could not see. That is rarer than strength.\pGo on to the next room. I shall put the broom away for today.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion: a shorter welcome and the second team (dev_scripts/g6_rematches/install.py)
+raw `
+EverGrandeCity_SidneysRoom_EventScript_Rematch::
+	msgbox EverGrandeCity_SidneysRoom_Text_RematchIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_SIYA_2, EverGrandeCity_SidneysRoom_Text_Defeat
+	goto EverGrandeCity_SidneysRoom_EventScript_Defeated
+	end
+`
+
+text EverGrandeCity_SidneysRoom_Text_RematchIntro {
+    format("Welcome back, Champion. I swept this floor again this morning.\pMy Ghost-type Pokémon swept it last night, a good deal harder than before.")
+}
+// ------------------------------------------------------------------ end of G6

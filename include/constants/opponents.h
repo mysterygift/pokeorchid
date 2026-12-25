@@ -453,14 +453,14 @@
 #define TRAINER_CYNDY_1                     427
 #define TRAINER_GRUNT_DESALINATION_4       428  // Desalination Plant (was TRAINER_CORA)
 #define TRAINER_GRUNT_DESALINATION_5       429  // Desalination Plant (was TRAINER_PAULA)
-#define TRAINER_CYNDY_2                     430 // FREE
-#define TRAINER_CYNDY_3                     431 // FREE
-#define TRAINER_CYNDY_4                     432 // FREE
-#define TRAINER_CYNDY_5                     433 // FREE
+#define TRAINER_SIYA_2                      430 // G6 League rematch (was TRAINER_CYNDY_2)
+#define TRAINER_FUE_2                       431 // G6 League rematch (was TRAINER_CYNDY_3)
+#define TRAINER_STERN_2                     432 // G6 League rematch (was TRAINER_CYNDY_4)
+#define TRAINER_MAWRAY_2                    433 // G6 League rematch (was TRAINER_CYNDY_5)
 #define TRAINER_MADELINE_1                  434
 #define TRAINER_GRUNT_DESALINATION_6       435  // Desalination Plant (was TRAINER_CLARISSA)
 #define TRAINER_GRUNT_DESALINATION_7       436  // Desalination Plant (was TRAINER_ANGELICA)
-#define TRAINER_MADELINE_2                  437 // FREE
+#define TRAINER_HARU_CHAMPION_2             437 // G6 League rematch (was TRAINER_MADELINE_2)
 #define TRAINER_MADELINE_3                  438 // FREE
 #define TRAINER_MADELINE_4                  439 // FREE
 #define TRAINER_MADELINE_5                  440 // FREE
@@ -793,35 +793,35 @@
 #define TRAINER_CRISTIN_1                   767
 #define TRAINER_ILSE                        768  // Tiksi phase 5 (was TRAINER_MAY_RUSTBORO_TREECKO)
 #define TRAINER_HALVARD                     769  // Tiksi phase 5 (was TRAINER_MAY_RUSTBORO_TORCHIC)
-#define TRAINER_ROXANNE_2                   770
+#define TRAINER_LEADER_HANA_2               770 // G6 rematch (was TRAINER_ROXANNE_2)
 #define TRAINER_ROXANNE_3                   771
 #define TRAINER_ROXANNE_4                   772
 #define TRAINER_ROXANNE_5                   773
-#define TRAINER_BRAWLY_2                    774
+#define TRAINER_LEADER_MERU_2               774 // G6 rematch (was TRAINER_BRAWLY_2)
 #define TRAINER_BRAWLY_3                    775
 #define TRAINER_BRAWLY_4                    776
 #define TRAINER_BRAWLY_5                    777
-#define TRAINER_WATTSON_2                   778
+#define TRAINER_LEADER_MO_2                 778 // G6 rematch (was TRAINER_WATTSON_2)
 #define TRAINER_WATTSON_3                   779
 #define TRAINER_WATTSON_4                   780
 #define TRAINER_WATTSON_5                   781
-#define TRAINER_FLANNERY_2                  782
+#define TRAINER_LEADER_MARIA_2              782 // G6 rematch (was TRAINER_FLANNERY_2)
 #define TRAINER_FLANNERY_3                  783
 #define TRAINER_FLANNERY_4                  784
 #define TRAINER_FLANNERY_5                  785
-#define TRAINER_NORMAN_2                    786
+#define TRAINER_LEADER_LARRY_2              786 // G6 rematch (was TRAINER_NORMAN_2)
 #define TRAINER_NORMAN_3                    787
 #define TRAINER_NORMAN_4                    788
 #define TRAINER_NORMAN_5                    789
-#define TRAINER_WINONA_2                    790
+#define TRAINER_LEADER_MARINA_2             790 // G6 rematch (was TRAINER_WINONA_2)
 #define TRAINER_WINONA_3                    791
 #define TRAINER_WINONA_4                    792
 #define TRAINER_WINONA_5                    793
-#define TRAINER_TATE_AND_LIZA_2             794
+#define TRAINER_LEADER_TORK_2               794 // G6 rematch (was TRAINER_TATE_AND_LIZA_2)
 #define TRAINER_TATE_AND_LIZA_3             795
 #define TRAINER_TATE_AND_LIZA_4             796
 #define TRAINER_TATE_AND_LIZA_5             797
-#define TRAINER_JUAN_2                      798
+#define TRAINER_LEADER_FREA_2               798 // G6 rematch (was TRAINER_JUAN_2)
 #define TRAINER_JUAN_3                      799
 #define TRAINER_JUAN_4                      800
 #define TRAINER_JUAN_5                      801

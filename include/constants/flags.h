@@ -1465,8 +1465,8 @@
 #define FLAG_DEFEATED_SOOTOPOLIS_GYM                                0x4F7
 #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
 
-#define FLAG_UNUSED_0x4F9                                           0x4F9 // FREE - vanilla: Unused Flag
-#define FLAG_UNUSED_0x4FA                                           0x4FA // FREE - vanilla: Unused Flag
+#define FLAG_TIKSI_RACE_WON                                         0x4F9 // Orchid G11: beat Bram's old Sneasler up Base Camp's practice wall (was FLAG_UNUSED_0x4F9)
+#define FLAG_TIKSI_RACE_RECORD                                      0x4FA // Orchid G11: beat her again, when she went all out (was FLAG_UNUSED_0x4FA)
 
 #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB
 #define FLAG_DEFEATED_ELITE_4_PHOEBE                                0x4FC
@@ -1759,14 +1759,14 @@
 #define FLAG_DAILY_TUNNELS_DUG_11                   (DAILY_FLAGS_START + 0x26) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x946)
 #define FLAG_DAILY_TUNNELS_DUG_12                   (DAILY_FLAGS_START + 0x27) // The old tunnels: this rock has been dug out today (was FLAG_UNUSED_0x947)
 #define FLAG_DAILY_GUARDIAN_REMATCH                 (DAILY_FLAGS_START + 0x28) // Drake Base Camp: the Guardian in camp has battled today (was FLAG_UNUSED_0x948)
-#define FLAG_UNUSED_0x949                           (DAILY_FLAGS_START + 0x29) // Unused Flag
-#define FLAG_UNUSED_0x94A                           (DAILY_FLAGS_START + 0x2A) // Unused Flag
-#define FLAG_UNUSED_0x94B                           (DAILY_FLAGS_START + 0x2B) // Unused Flag
-#define FLAG_UNUSED_0x94C                           (DAILY_FLAGS_START + 0x2C) // Unused Flag
-#define FLAG_UNUSED_0x94D                           (DAILY_FLAGS_START + 0x2D) // Unused Flag
-#define FLAG_UNUSED_0x94E                           (DAILY_FLAGS_START + 0x2E) // Unused Flag
-#define FLAG_UNUSED_0x94F                           (DAILY_FLAGS_START + 0x2F) // Unused Flag
-#define FLAG_UNUSED_0x950                           (DAILY_FLAGS_START + 0x30) // Unused Flag
+#define FLAG_DAILY_REMATCH_HANA                     (DAILY_FLAGS_START + 0x29) // G6: beaten Hana again today (was FLAG_UNUSED_0x949)
+#define FLAG_DAILY_REMATCH_MERU                     (DAILY_FLAGS_START + 0x2A) // G6: beaten Meru again today (was FLAG_UNUSED_0x94A)
+#define FLAG_DAILY_REMATCH_MARIA                    (DAILY_FLAGS_START + 0x2B) // G6: beaten Maria again today (was FLAG_UNUSED_0x94B)
+#define FLAG_DAILY_REMATCH_TORK                     (DAILY_FLAGS_START + 0x2C) // G6: beaten Tork again today (was FLAG_UNUSED_0x94C)
+#define FLAG_DAILY_REMATCH_MO                       (DAILY_FLAGS_START + 0x2D) // G6: beaten Mo again today (was FLAG_UNUSED_0x94D)
+#define FLAG_DAILY_REMATCH_MARINA                   (DAILY_FLAGS_START + 0x2E) // G6: beaten Marina again today (was FLAG_UNUSED_0x94E)
+#define FLAG_DAILY_REMATCH_LARRY                    (DAILY_FLAGS_START + 0x2F) // G6: beaten Larry again today (was FLAG_UNUSED_0x94F)
+#define FLAG_DAILY_REMATCH_FREA                     (DAILY_FLAGS_START + 0x30) // G6: beaten Frea again today (was FLAG_UNUSED_0x950)
 #define FLAG_UNUSED_0x951                           (DAILY_FLAGS_START + 0x31) // Unused Flag
 #define FLAG_UNUSED_0x952                           (DAILY_FLAGS_START + 0x32) // Unused Flag
 #define FLAG_UNUSED_0x953                           (DAILY_FLAGS_START + 0x33) // Unused Flag

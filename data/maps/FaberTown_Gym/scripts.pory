@@ -112,6 +112,9 @@ script FaberTown_Gym_EventScript_Defeated {
 }
 
 script FaberTown_Gym_EventScript_Meru {
+    if (flag(FLAG_IS_CHAMPION) && flag(FLAG_BADGE02_GET)) {
+        goto(FaberTown_Gym_EventScript_Rematch)
+    }
     lock
     faceplayer
     if (flag(FLAG_BADGE02_GET)) {
@@ -186,3 +189,32 @@ text FaberTown_Gym_Text_MeruDefeat {
 text FaberTown_Gym_Text_MeruPost {
     format("Meru: Strength isn't one big hit. It's getting back up, round after round.")
 }
+
+// ------------------------------------------------------------------ G6: rematch
+// Once the player is Champion, once a day, with TRAINER_LEADER_MERU_2 (dev_scripts/g6_rematches/install.py)
+script FaberTown_Gym_EventScript_Rematch {
+    lock
+    faceplayer
+    if (flag(FLAG_DAILY_REMATCH_MERU)) {
+        msgbox(format("One fight a day. Even I have to ice my shins. Tomorrow!"))
+        release
+        end
+    }
+    msgbox(format("Meru: No rounds this time, Champion. Straight to the Title Fight. Gloves on?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Then go and skip some rope. I'll be here."))
+        release
+        end
+    }
+    closemessage
+    trainerbattle_no_intro(TRAINER_LEADER_MERU_2, FaberTown_Gym_Text_RematchDefeat)
+    setflag(FLAG_DAILY_REMATCH_MERU)
+    msgbox(format("Same time tomorrow. I'll be fitter. You'd better be too."))
+    release
+    end
+}
+
+text FaberTown_Gym_Text_RematchDefeat {
+    format("Down again! And I got up slower.")
+}
+// ------------------------------------------------------------------ end of G6

@@ -680,3 +680,10 @@ gSpecials::
 	def_special Tarot_FieldDeal, waitstate=1
 	def_special Tarot_FieldTurnOthers
 	def_special Tarot_FieldEndDeal
+	@ Orchid G11: the climbing race at Drake Base Camp (src/climb_race.c)
+	def_special ClimbRace_Start
+	def_special ClimbRace_Cancel
+	def_special ClimbRace_Resume
+	def_special ClimbRace_IsOn
+	def_special ClimbRace_Result
+	def_special ShowPermitCertification, waitstate=1
