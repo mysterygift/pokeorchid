@@ -720,3 +720,6 @@ const u16 gMetatileAttributes_SeviiWhirl[] = INCBIN_U16("data/tilesets/secondary
 // Sevii: Lavaridge's, for Ember Vents, the Tin Shrine and Magma Pass, with a tin shrine (dev_scripts/sevii/phase11.py)
 const u16 gMetatiles_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary/sevii_ember/metatiles.bin");
 const u16 gMetatileAttributes_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary/sevii_ember/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatile_attributes.bin");

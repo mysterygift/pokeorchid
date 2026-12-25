@@ -9385,6 +9385,17 @@
       "border_filepath": "data/layouts/SovalTrench_End/border.bin",
       "blockdata_filepath": "data/layouts/SovalTrench_End/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KANTU_FALLS_VISITOR_CENTRE",
+      "name": "KantuFalls_VisitorCentre_Layout",
+      "width": 21,
+      "height": 16,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KantuFallsVisitorCentre",
+      "border_filepath": "data/layouts/KantuFalls_VisitorCentre/border.bin",
+      "blockdata_filepath": "data/layouts/KantuFalls_VisitorCentre/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

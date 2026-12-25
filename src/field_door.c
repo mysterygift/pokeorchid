@@ -61,6 +61,7 @@ static const u16 sDoorNullPalette6[16] = {};
 static const u8 sDoorAnimTiles_PokeCenter[] = INCGFX_U8("graphics/door_anims/poke_center.png", ".4bpp");
 static const u8 sDoorAnimTiles_Gym[] = INCGFX_U8("graphics/door_anims/gym.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokeMart[] = INCGFX_U8("graphics/door_anims/poke_mart.png", ".4bpp"); // Orchid Mart: 1x2 sliding door
+static const u8 sDoorAnimTiles_KantuFallsCentre[] = INCGFX_U8("graphics/door_anims/kantu_falls_centre.png", ".4bpp"); // Orchid: the visitor centre's green door
 static const u8 sDoorAnimTiles_RustboroTan[] = INCGFX_U8("graphics/door_anims/rustboro_tan.png", ".4bpp");
 static const u16 sDoorNullPalette7[16] = {};
 static const u8 sDoorAnimTiles_RustboroGray[] = INCGFX_U8("graphics/door_anims/rustboro_gray.png", ".4bpp");
@@ -274,6 +275,7 @@ static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_PokeMart[] = {0, 0, 0, 0, 0, 0, 0, 0}; // Orchid Mart: 1x2 door, palette 0
+static const u8 sDoorAnimPalettes_KantuFallsCentre[] = {6, 6, 6, 6, 6, 6, 6, 6}; // Orchid: the visitor centre at Kantu Falls (dev_scripts/water_plant/install_centre.py)
 static const u8 sDoorAnimPalettes_Littleroot[] = {10, 10, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimPalettes_BirchsLab[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_RustboroTan[] = {11, 11, 11, 11, 11, 11, 11, 11};
@@ -1072,6 +1074,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_TrainerHillRoofElevator,
         .palettes = sDoorAnimPalettes_TrainerHillRoofElevator
+    },
+    {
+        .metatileNum = 0x26F, // Orchid: the visitor centre at Kantu Falls, look C's green door (dev_scripts/water_plant/install_centre.py)
+        .tileset = &gTileset_KantuFallsCentre,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_KantuFallsCentre,
+        .palettes = sDoorAnimPalettes_KantuFallsCentre
     },
 #else
     {

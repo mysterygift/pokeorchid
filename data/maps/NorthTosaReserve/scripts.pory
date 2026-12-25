@@ -41,7 +41,7 @@ script NorthTosaReserve_EventScript_Ranger {
         case WATER_PLANT_OPEN:
             msgbox(format("We filled in the last well this morning. The Lotad came to watch."))
         default:
-            msgbox(format("Rangers patrol the Tosa Reserve to protect the native Pokémon. Lately we spend most of our time tracking invasive species."))
+            msgbox(format("Rangers patrol the Tosa Reserve to protect the native Pokémon.\pLately we spend most of our time tracking invasive species."))
     }
     release
 }
@@ -64,7 +64,7 @@ script NorthTosaReserve_EventScript_Scientist {
         case WATER_PLANT_OPEN:
             msgbox(format("The south pond won't come all the way back. I've left the peg in."))
         default:
-            msgbox(format("Professor Palm asked me to count the Pokémon here. The numbers keep changing every year."))
+            msgbox(format("Professor Palm asked me to count the Pokémon here.\pThe numbers keep changing every year."))
     }
     release
 }
