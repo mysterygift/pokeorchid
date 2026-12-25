@@ -939,4 +939,369 @@ def battle_market():
     return a
 
 
-PLACES = [("resort_gorgeous", "Resort Gorgeous"), ("navel_rock", "Navel Rock"), ("sevii_lab", "Laboratory"), ("abyssal_ruins", "Abyssal Ruins"), ("kantu_cave", "Kantu Cave"), ("battle_garden", "Battle Garden"), ("battle_park", "Battle Park"), ("battle_spire", "Battle Spire"), ("battle_club", "Battle Club"), ("battle_dungeon", "Battle Dungeon"), ("battle_factory", "Battle Factory"), ("battle_market", "Battle Market")]
+PLACES = [("resort_gorgeous", "Resort Gorgeous"), ("navel_rock", "Navel Rock"), ("sevii_lab", "Laboratory"), ("abyssal_ruins", "Abyssal Ruins"), ("kantu_cave", "Kantu Cave"), ("battle_garden", "Battle Garden"), ("battle_park", "Battle Park"), ("battle_spire", "Battle Spire"), ("battle_club", "Battle Club"), ("battle_dungeon", "Battle Dungeon"), ("battle_factory", "Battle Factory"), ("battle_market", "Battle Market"), ("battle_resort", "Battle Resort"), ("resort_boardwalk", "Resort Boardwalk"), ("night_safari", "Night Safari")]
+
+
+# ------------------------------------------------------------------ Battle Resort and its boardwalk
+RES = dict(s1="94c4f0", white="fcfcf4", w0="4870c8", w1="88b8f0", t0="d0b078", t1="f0dca0", g0="3c7c50", g1="68b060", g2="a8d878",
+           r0="7c4c40", r1="b07858", k0="585c70", k1="a8acb8", y="e8c050", p="d05840")
+
+
+def cliff(u, t, px, seed=1):
+    """A rock ledge's face, as the resort's terraces: brown strata, lit at the lip."""
+    if t > .0 and _h(int(u * 2.5), int(t * 3), seed) > .8:
+        return "r0"
+    return "r1" if (t * 2.2 + .4 * noise(u * .7, seed, 2)) % 1 > .35 else "r0"
+
+
+def resort_house(c, x0, z0, y0, w=4.2, d=3.2, grey=False, seed=1):
+    """One of the resort's two holiday houses: white or grey walls, a big window band, a dark gabled roof with its ridge across."""
+    h = 2.6
+    wall, shade = ("k1", "k0") if grey else ("white", "k1")
+
+    def front(s, t, px):
+        if t < .25:
+            return shade
+        if .7 < s < 1.5 and t < 1.7:                            # the door
+            return "r1" if s > .8 and s < 1.4 else shade
+        if 1.9 < s < w - .4 and .9 < t < 1.9:                    # the window band
+            return "w1" if (s * 2) % 1 > .2 and t < 1.8 else shade
+        return wall
+    c.box(x0, y0, z0, x0 + w, y0 + h, z0 + d, front, None, lambda s, t, px: shade if t < .25 or (s > .8 and 1.0 < t < 1.8 and s % 1 > .3) else ("k1" if not grey else "k0"))
+    E, top, mid = .35, y0 + h + 1.5, z0 + d / 2
+    poly3(c, [(x0 - E, y0 + h, z0 - E), (x0 + w + E, y0 + h, z0 - E), (x0 + w + E, top, mid), (x0 - E, top, mid)], lambda s, t, px: "k1" if t % .45 < .09 else "k0")
+    tri(c, ((x0 + w + E, y0 + h, z0 - E), (x0 + w + E, y0 + h, z0 + d + E), (x0 + w + E, top, mid)), lambda *_: "k0")
+    c.quad((x0 - E, y0 + h - .14, z0 - E), (w + 2 * E, 0, 0), (0, .14, 0), lambda *_: "k0")
+
+
+def stone_lantern(c, x, z, y0, s=1.0):
+    c.box(x - .18 * s, y0, z - .18 * s, x + .18 * s, y0 + .9 * s, z + .18 * s, lambda *_: "k1", lambda *_: "k0", lambda *_: "k0", lambda *_: "white")
+    c.box(x - .3 * s, y0 + .9 * s, z - .3 * s, x + .3 * s, y0 + 1.25 * s, z + .3 * s, lambda u, t, px: "y" if .2 * s < u < .4 * s else "k1", lambda *_: "k0", lambda *_: "k0", lambda *_: "k1")
+    tri(c, ((x - .45 * s, y0 + 1.25 * s, z - .4 * s), (x + .45 * s, y0 + 1.25 * s, z - .4 * s), (x, y0 + 1.7 * s, z)), lambda *_: "k0")
+
+
+def parasol(c, x, z, y0, cols=("p", "white")):
+    c.tube((x, y0, z), (x, y0 + 1.9, z), .05, .05, ["k0", "white"])
+    for k in range(8):
+        a0, a1 = k * math.pi / 4, (k + 1) * math.pi / 4
+        tri(c, ((x, y0 + 2.25, z), (x + 1.1 * math.cos(a0), y0 + 1.7, z + 1.1 * math.sin(a0)), (x + 1.1 * math.cos(a1), y0 + 1.7, z + 1.1 * math.sin(a1))),
+            lambda *_, k=k: cols[k % 2])
+
+
+def battle_resort():
+    """From the end of the boardwalk, looking up the cove: the villa alone on its headland with its pool, the stream falling between,
+    and the white and grey houses stepping up in terraces on the right to the old palace's gold roof. Quiet: nobody on the beach."""
+    a = Art(dict(RES))
+    c = Tilt(a, (0.5, 7.5, -15.5), 0, 150, 120, 40, math.radians(-12))
+    a.bands([(0, "s1"), (30, "white")])
+    cumulus(a, 40, 16, 44, 12, ["s1", "white", "white"], 4); cumulus(a, 200, 12, 40, 11, ["s1", "white", "white"], 9)
+
+    def sea(x, z, px):
+        v = fbm(x * .45, z * 1.5, 3)
+        return "w1" if v > .62 or (px < .02 and v > .52) else "w0"
+    c.ground(0, sea, 300)
+    # the boardwalk we've come along, running in to the beach, with its rail and a lantern
+    BX0, BX1, BY = 3.2, 6.6, .9
+    c.box(BX0, BY - .25, -12.5, BX1, BY, .4, lambda *_: "r0", lambda *_: "r0", None, lambda u, t, px: "r0" if u % .5 < .07 else "r1")
+    for z in range(-12, 1, 2):
+        for x in (BX0 + .2, BX1 - .2):
+            c.tube((x, 0, z), (x, BY - .25, z), .09, .09, ["r0", "r0", "r1"])
+    for x in (BX0 + .05, BX1 - .05):
+        c.tube((x, BY + .75, -12.5), (x, BY + .75, .4), .05, .05, ["r0", "r1"])
+        for z in range(-12, 1, 2):
+            c.tube((x, BY, z), (x, BY + .78, z), .05, .05, ["r0", "r1"])
+    stone_lantern(c, BX1 - .3, -3.0, BY, .8)
+    # the trees along the north shore, behind everything
+    for k in range(34):
+        x = -30 + 1.85 * k + .8 * (_h(k, 1, 3) - .5)
+        yy = 4.0 if x < -3 else 5.4 if x > 14 else 3.2 if x > 3 else 0
+        if -3 < x < 3:
+            continue
+        tree(c, x, 31.5 + 1.5 * _h(k, 2, 3), 3.6 + 1.2 * _h(k, 3, 3), ("g0", "g1", "g2"), ("r0", "r0", "r1"), 300 + k, yy)
+
+    # the right-hand town: beach, then three terraces
+    T = [(5.0, 13.0, 1.0), (13.0, 21.0, 3.2), (21.0, 30.5, 5.4)]
+    for z0, z1, y1 in reversed(T):
+        c.box(3.4, 0, z0, 30, y1, z1 + 3, lambda u, t, px, z0=z0: cliff(u, t, px, int(z0)), lambda u, t, px: cliff(u, t, px, 7),
+              None, lambda u, t, px: "g2" if fbm(u * .5, t * .5, 3) > .62 else "g1")
+    c.box(3.0, 0, 0.0, 30, .3, 5.0, lambda *_: "t0", lambda *_: "t0", None, lambda u, t, px: "t1" if _h(int(u * 3), int(t * 3), 2) > .1 else "t0")
+    # the left-hand headland: beach, lawn, and the villa's plateau
+    for z0, z1, y1 in ((15.0, 33.0, 4.2), (5.0, 15.0, 1.0)):
+        c.box(-30, 0, z0, -3.4, y1, z1, lambda u, t, px, z0=z0: cliff(u, t, px, int(z0) + 3), None, lambda u, t, px: cliff(u, t, px, 9),
+              lambda u, t, px: "g2" if fbm(u * .5, t * .5, 3) > .62 else "g1")
+    c.box(-30, 0, 0.0, -3.0, .3, 5.0, lambda *_: "t0", None, lambda *_: "t0", lambda u, t, px: "t1" if _h(int(u * 3), int(t * 3), 2) > .1 else "t0")
+
+    # the stairs up the right-hand terraces, beside the cobbled lane
+    for z0, y0, y1 in ((13.0, 1.0, 3.2), (21.0, 3.2, 5.4)):
+        c.box(11.2, y0, z0 - 1.6, 12.6, y1, z0, lambda u, t, px: "white" if t % .36 < .12 else "k1", None, lambda *_: "k0", lambda *_: "k1")
+
+    # the stream: a fall between the two at the back, and its channel down to the cove
+    c.quad((-2.6, 0, 27.0), (5.2, 0, 0), (0, 6.2, 0), lambda s, t, px: "white" if (s * 3.1 + .3 * math.sin(t * 2)) % 1 < .45 else "w1")
+    c.quad((-2.6, 6.2, 27.0), (5.2, 0, 0), (0, 0, 6.0), lambda s, t, px: "w1" if (t * 2 + s) % 1 < .7 else "w0")
+    for k in range(9):                                            # spray at its foot
+        puff(c, (-2.2 + .55 * k, .4 + .3 * _h(k, 1, 6), 26.4), .6 + .2 * _h(k, 2, 6), ("w1", "white", "white"), 60 + k, 1.4)
+    # the little bridge over the stream's mouth, with the guard's post empty
+    c.box(-3.6, .75, 2.4, 3.6, .95, 4.0, lambda u, t, px: "r0", None, None, lambda u, t, px: "r1" if u % .5 > .08 else "r0")
+    for x in (-3.0, -1.0, 1.0, 3.0):
+        c.tube((x, 0, 2.6), (x, .8, 2.6), .1, .1, ["r0", "r0", "r1"])
+        c.tube((x, .95, 2.45), (x, 1.6, 2.45), .06, .06, ["r0", "r1"])
+    c.tube((-3.0, 1.55, 2.45), (3.0, 1.55, 2.45), .05, .05, ["r0", "r1"])
+
+    # Villa de Pula: long, low and sleek, white over dark glass, with its pool and deck on the stream's edge
+    VY = 4.2
+
+    def villa(s, t, px):
+        if t < .2:
+            return "k1"
+        if .5 < t < 1.8 or 2.5 < t < 3.6:
+            return "w1" if (s * 1.4) % 1 > .12 and t not in () and not (1.6 < t < 1.8 or 3.4 < t < 3.6) else "k0"
+        return "white"
+    c.box(-19.0, VY, 19.0, -9.0, VY + 2.1, 24.0, villa, None, lambda u, t, px: "k1" if t > .2 else "k0", None)
+    c.box(-17.5, VY + 2.1, 20.0, -11.0, VY + 3.9, 24.0, lambda s, t, px: villa(s, t + 2.0, px), None, lambda *_: "k1", None)
+    for (x0, x1, z0, z1, y) in ((-19.6, -8.4, 18.4, 24.6, VY + 2.1), (-18.1, -10.4, 19.4, 24.6, VY + 3.9)):
+        c.box(x0, y, z0, x1, y + .3, z1, lambda *_: "k0", None, lambda *_: "k0", lambda *_: "k1")
+    c.box(-13.0, VY + 4.2, 21.0, -12.4, VY + 5.0, 21.6, lambda *_: "white", None, lambda *_: "k1", lambda *_: "k0")
+    c.box(-8.4, VY, 18.0, -3.4, VY + .25, 24.0, lambda *_: "r0", None, lambda *_: "r0",
+          lambda u, t, px: ("w1" if (u * 2 + t) % 1.2 > .3 else "white") if .6 < u < 4.4 and 1.0 < t < 5.0 else ("r1" if u % .45 > .08 else "r0"))
+    for k, x in enumerate((-17.0, -14.0, -11.0)):               # the raked gravel garden in front
+        c.quad((x - 1.2, VY + .02, 15.6), (2.4, 0, 0), (0, 0, 2.6), lambda s, t, px: "k1" if t % .35 < .1 else "white")
+        R3.render(c, R3.ball(x, VY, 16.9, .55, .45, .5), ["k0", "k0", "k1", "k1", "white", "white"], (.6, .5, .6), 20 + k, (-.6, .62, -.5), .1, far=80, near=10, shadows=False, small=.1)
+
+    # the right-hand houses, the inn and the old palace with its gold roof
+    for k, (x, z, y, g) in enumerate(((5.0, 9.0, 1.0, False), (13.6, 8.6, 1.0, True), (19.0, 9.2, 1.0, False), (5.6, 17.2, 3.2, True), (9.0, 26.0, 5.4, False))):
+        resort_house(c, x, z, y, grey=g, seed=k)
+    PX, PZ, PY = 15.0, 16.0, 3.2
+    c.box(PX, PY, PZ, PX + 7.0, PY + 2.0, PZ + 3.6, lambda s, t, px: "r0" if t < .2 or (s % 1.2 < .25) else "p" if not (3.0 < s < 4.0 and t < 1.6) else "k0",
+          None, lambda *_: "r0", None)
+    for (x0, x1, y0, rise) in ((PX - .6, PX + 7.6, PY + 2.0, 1.4), (PX + 1.6, PX + 5.4, PY + 3.2, 1.2)):
+        poly3(c, [(x0, y0, PZ - .6), (x1, y0, PZ - .6), (x1 - .8, y0 + rise, PZ + 1.8), (x0 + .8, y0 + rise, PZ + 1.8)], lambda s, t, px: "r1" if s % .4 < .1 else "y")
+        if x0 > PX:
+            c.box(x0 + .3, PY + 2.0, PZ + .4, x1 - .3, y0, PZ + 3.0, lambda *_: "p", None, lambda *_: "r0", None)
+    # lanterns, red maples, trees, and parasols left shut
+    for x, z, y in ((-6.0, 6.0, 1.0), (-4.4, 15.0, 4.2), (4.6, 6.2, 1.0), (10.4, 12.0, 1.0), (10.6, 20.4, 3.2), (4.2, 1.2, .3)):
+        stone_lantern(c, x, z, y, .9)
+    for k, (x, z, y, h, red) in enumerate(((-24.0, 18.0, 4.2, 3.2, True), (-20.0, 8.0, 1.0, 3.6, False), (-15.0, 10.0, 1.0, 3.2, False), (-10.0, 7.4, 1.0, 3.4, False),
+                                           (-26.0, 11.0, 1.0, 3.8, False), (-7.0, 12.6, 1.0, 2.8, True), (24.0, 10.0, 1.0, 3.4, False), (13.0, 19.6, 3.2, 2.6, True), (25.0, 18.0, 3.2, 3.6, False))):
+        tree(c, x, z, h, ("r0", "p", "y") if red else ("g0", "g1", "g2"), ("r0", "r0", "r1"), 400 + k, y)
+    parasol(c, -12.0, 2.4, .3, ("p", "white")); parasol(c, 6.0, 2.6, .3, ("w1", "white"))
+    # one yacht moored off the left
+    poly3(c, [(-21.0, .05, 1.0), (-17.0, .05, 1.0), (-17.5, .5, 1.3), (-20.6, .5, 1.3)], lambda *_: "white")
+    tri(c, ((-19.4, .55, 1.15), (-19.4, 3.6, 1.15), (-17.8, .8, 1.15)), lambda x, y, z, px: "white" if y > 1.1 else "k1")
+    return a
+
+
+def deck(c, x0, z0, x1, z1, y=.9, rails=(), seed=1):
+    """A stretch of the boardwalk: planks running along it, piles below, and rails on the sides named in rails ('l', 'r', 'f', 'b')."""
+    along = (z1 - z0) >= (x1 - x0)
+    c.box(x0, y - .25, z0, x1, y, z1, lambda *_: "r0", lambda *_: "r0", lambda *_: "r0",
+          lambda u, t, px: "r0" if ((u if along else t) % .5) < max(.07, px * 1.2) else "r1")
+    xs = [x0 + .2, x1 - .2]
+    for x in xs:
+        z = z0 + .2
+        while z < z1:
+            c.tube((x, 0, z), (x, y - .25, z), .09, .09, ["r0", "r0", "r1"])
+            z += 2.0
+    for side in rails:
+        if side in "lr":
+            x = x0 + .06 if side == "l" else x1 - .06
+            c.tube((x, y + .75, z0), (x, y + .75, z1), .05, .05, ["r0", "r1"])
+            z = z0
+            while z <= z1 + 1e-6:
+                c.tube((x, y, z), (x, y + .78, z), .05, .05, ["r0", "r1"]); z += 1.5
+        else:
+            z = z0 + .06 if side == "f" else z1 - .06
+            c.tube((x0, y + .75, z), (x1, y + .75, z), .05, .05, ["r0", "r1"])
+            x = x0
+            while x <= x1 + 1e-6:
+                c.tube((x, y, z), (x, y + .78, z), .05, .05, ["r0", "r1"]); x += 1.5
+
+
+def stall(c, x, z, y, stripe, facing=1):
+    """A snack stall: a counter, four poles and a striped awning tipped towards the walkway."""
+    w, d = 2.4, 1.6
+    c.box(x - w / 2, y, z, x + w / 2, y + 1.0, z + d, lambda u, t, px: "white" if t > .8 else "r0" if t < .15 else stripe if u % .6 < .3 else "white",
+          lambda *_: "k1", lambda *_: "k1", lambda u, t, px: "t1" if (u * 3) % 1 > .5 else "y")
+    for px_ in (x - w / 2 + .1, x + w / 2 - .1):
+        c.tube((px_, y + 1.0, z + .1), (px_, y + 2.3, z + .1), .05, .05, ["k0", "white"])
+    poly3(c, [(x - w / 2 - .2, y + 2.0, z - .5), (x + w / 2 + .2, y + 2.0, z - .5), (x + w / 2 + .2, y + 2.6, z + d), (x - w / 2 - .2, y + 2.6, z + d)],
+          lambda s, t, px: stripe if (s / .4) % 2 < 1 else "white")
+    c.quad((x - w / 2 - .2, y + 1.82, z - .5), (w + .4, 0, 0), (0, .18, 0), lambda s, t, px: stripe if (s / .4) % 2 < 1 else "white")
+
+
+def resort_boardwalk():
+    """On the boardwalk at the snack stalls, looking north: the decking running away over the sea between its lanterns, the long way
+    round the lagoon off to the right, yachts at their moorings, and the resort's island waiting at the far end."""
+    a = Art(dict(RES))
+    c = Tilt(a, (-.6, 2.5, -9.0), .06, 168, 120, 48, math.radians(-4))
+    a.bands([(0, "s1"), (44, "white")])
+    cumulus(a, 30, 30, 50, 13, ["s1", "white", "white"], 5); cumulus(a, 196, 24, 44, 12, ["s1", "white", "white"], 11)
+
+    def sea(x, z, px):
+        v = fbm(x * .45, z * 1.5, 3)
+        return "w1" if v > .62 or (px < .02 and v > .52) else "w0"
+    c.ground(0, sea, 400)
+    # the resort's island at the far end: a green hill, white houses stepping up it, the villa on the left
+    IX, IZ, IW, IH, ID = 4.0, 112.0, 30.0, 13.0, 12.0
+    R3.render(c, R3.union(R3.ball(IX, -2, IZ, IW, IH, ID), R3.ball(-26, -2, IZ + 4, 12, 7, 8)), ["g0", "g0", "g1", "g1", "g2", "g2"], (4, 3, 4), 31, (-.6, .62, -.5), .3, far=400, near=60, shadows=False, small=1.5)
+    hill = lambda x, z: -2 + IH * math.sqrt(max(0, 1 - ((x - IX) / IW) ** 2 - ((z - IZ) / ID) ** 2))
+    for k, (x, z) in enumerate(((-8, 102.5), (-1, 104.5), (6, 103.0), (13, 104.0), (19, 102.5), (3, 106.5), (10, 107.0))):
+        y = hill(x, z) - .4
+        c.box(x - 1.6, y, z, x + 1.6, y + 2.2, z + 2, lambda s_, t, px, k=k: "w1" if 1.0 < t < 1.7 and (s_ * 1.5) % 1 > .4 else ("white" if k % 3 else "k1"), None, lambda *_: "k1", None)
+        tri(c, ((x - 1.9, y + 2.2, z - .2), (x + 1.9, y + 2.2, z - .2), (x, y + 3.3, z + 1)), lambda *_: "k0")
+    y = hill(-17, 103.0) - .4
+    c.box(-22, y, 103.0, -12, y + 2.4, 106, lambda s_, t, px: "w1" if .6 < t < 1.6 and (s_ * 1.4) % 1 > .15 else "white", None, None, None)
+    c.box(-22.4, y + 2.4, 102.6, -11.6, y + 2.75, 106, lambda *_: "k0", None, None, lambda *_: "k1")
+    c.ground(.02, lambda x, z, px: "t1" if 96.5 < z < 100.5 and abs(x - IX) < 26 and fbm(x * .3, 1, 2) > .25 else None, 400)
+
+    # the main walk straight ahead, and the big deck at its end
+    deck(c, -2.2, -8.0, 2.2, 6.0, rails="l")                          # the stalls' plaza we stand on
+    deck(c, -6.0, -8.0, -2.2, 5.0, rails="lf")
+    deck(c, -1.4, 6.0, 1.4, 40.0, rails="lr")
+    deck(c, -6.0, 40.0, 7.0, 54.0, rails="lrb")
+    c.quad((-1.6, .91, 44.0), (3.2, 0, 0), (0, 0, 4.0), lambda s, t, px: "k1" if t % .4 < .1 else "white")
+    # the long way round: east along the lagoon's south side, then north
+    deck(c, 2.2, 1.6, 22.0, 4.8, rails="fb")
+    deck(c, 19.0, 4.8, 22.0, 40.0, rails="lr")
+    deck(c, 7.0, 40.0, 22.0, 43.0, rails="fb")
+    # lanterns in pairs along the walk
+    for z in (8.0, 20.0, 32.0):
+        for x in (-1.1, 1.1):
+            stone_lantern(c, x, z, .9, 1.0)
+    for x in (8.0, 14.0):
+        stone_lantern(c, x, 2.0, .9, 1.0)
+    # the snack stalls and the parasol tables round them
+    stall(c, -4.4, -.8, .9, "p"); stall(c, -4.4, 2.0, .9, "g1")
+    parasol(c, 5.0, 3.2, .9, ("w1", "white")); parasol(c, 11.0, 3.4, .9, ("p", "white"))
+    # yachts at their moorings, and rocks breaking the water
+    for k, (x, z, s) in enumerate(((-16.0, 18.0, 1.0), (12.0, 22.0, .9), (30.0, 34.0, 1.1), (-24.0, 50.0, 1.0), (32.0, 70.0, 1.2))):
+        poly3(c, [(x - 2 * s, .05, z), (x + 2 * s, .05, z), (x + 1.6 * s, .5 * s, z + .3), (x - 1.6 * s, .5 * s, z + .3)], lambda *_: "white")
+        c.quad((x - 2 * s, 0, z), (4 * s, 0, 0), (0, .06, 0), lambda *_: "k1")
+        tri(c, ((x, .55 * s, z + .15), (x, 4.0 * s, z + .15), (x + 1.7 * s, .8 * s, z + .15)), lambda xx, y, zz, px: "white" if (y - .4) % 1.3 > .15 else "k1")
+    for k, (x, z) in enumerate(((-9.0, 10.0), (6.0, 14.0), (14.0, 30.0), (-12.0, 34.0), (9.0, 52.0))):
+        R3.render(c, R3.ball(x, -.2, z, .7, .55, .6), ["r0", "r0", "r1", "r1", "t1", "t1"], (.6, .5, .6), 40 + k, (-.6, .62, -.5), .2, far=120, near=4, shadows=False, small=.1)
+    return a
+
+
+# ------------------------------------------------------------------ Night Safari
+def night_safari():
+    """Dusk on the tram road at the Night Safari: the road curving off into the jungle under its lamps, a rope bridge slung between
+    two wooded hills overhead, a berry feeder in the long grass, and eyes in the undergrowth. Dark, but never black."""
+    a = Art(dict(n0="343c68", n1="4c5890", n2="8088b8", m="f4f0d0", k="242c48", g0="26443e", g1="34604c", g2="52885c",
+                 d0="4a4858", d1="726e80", y="f8dc80", y2="c8a068", r0="5c4038", r1="906450", p="d85c70"))
+    c = Tilt(a, (.4, 1.7, -10.0), -.08, 168, 120, 60, math.radians(6))
+    a.bands([(0, "n0"), (30, "n1"), (52, "n2")])
+    for k in range(40):                                          # stars
+        x, y = int(_h(k, 1, 77) * W), int(_h(k, 2, 77) * 46)
+        if a.get(x, y) in ("n0", "n1"):
+            a.set(x, y, "n2" if k % 3 else "m")
+    for yy in range(14, 30):                                     # the moon, low on the right
+        for xx in range(178, 200):
+            if math.hypot(xx - 189, yy - 21) < 7.5:
+                a.set(xx, yy, "m" if math.hypot(xx - 187, yy - 19) < 6 or (xx + yy) % 2 else "n2")
+    cumulus(a, 150, 30, 70, 10, ["n1", "n2", "n2"], 6)
+    LIT = (.7, .55, -.4)                                         # moonlight from the right
+
+    def cx(z):                                                   # the road's middle, curving off to the left
+        return -.4 - 3.4 * max(0, z - 2) ** 1.25 / 18
+
+    def ground(x, z, px):
+        r = abs(x - cx(z))
+        if r < 1.5:
+            return "d1" if (r < 1.32 or px > .05) and _h(int(x * 4), int(z * 4), 2) > .08 else "d0"
+        if r < 1.75:
+            return "d0"
+        if x > 2.0 and z < 9:                                    # the long grass by the feeder
+            return "g2" if (int(x * 6) + int(z * 2)) % 3 == 0 else "g1"
+        return "g1" if fbm(x * .5, z * .5, 3) > .55 else "g0"
+    c.ground(0, ground, 200)
+
+    # the wooded hills and the jungle behind, with the bridge between the hilltops
+    R3.render(c, R3.ball(-1.0, -2.0, 44.0, 30.0, 7.0, 8.0), ["k", "g0", "g0", "g1", "g1", "g2"], (2.4, 1.8, 2.4), 51, LIT, .45, far=200, near=10, shadows=False, small=.6)
+    R3.render(c, R3.union(R3.ball(-10.5, -1.0, 26.0, 5.6, 12.0, 5.0), R3.ball(9.0, -1.0, 27.0, 5.2, 11.0, 4.8)),
+              ["k", "d0", "d0", "d1", "d1", "n2"], (1.6, 1.2, 1.6), 52, LIT, .35, lambda x, y, z, lit: "g2" if lit else "g1", .7, .35, far=200, near=10, shadows=False)
+    for k in range(30):                                          # treetops along the hill crests
+        x = -20 + 1.4 * k
+        if -16 < x < -5 or 4 < x < 14:
+            continue
+        tree(c, x, 30 + 3 * _h(k, 1, 5), 2.4 + 1.2 * _h(k, 2, 5), ("k", "g0", "g1"), ("k", "k", "r0"), 500 + k, 3.0)
+    for k, (x, z, y) in enumerate(((-11.6, 26.0, 10.2), (-9.0, 27.0, 10.4), (8.4, 27.0, 9.4), (10.6, 28.0, 9.0))):
+        tree(c, x, z, 2.2, ("k", "g0", "g1"), ("k", "k", "r0"), 520 + k, y)
+    L, R, BZ, BY, SAG = -6.6, 5.6, 25.0, 9.4, 1.6
+    pts = []
+    for i in range(23):
+        t = i / 22
+        pts.append((L + (R - L) * t, BY - SAG * 4 * t * (1 - t)))
+    for i in range(22):                                          # planks, seen from below and the side
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        poly3(c, [(x0 + .04, y0, BZ - .45), (x1 - .04, y1, BZ - .45), (x1 - .04, y1 - .16, BZ - .45), (x0 + .04, y0 - .16, BZ - .45)], lambda *_, i=i: "r1" if i % 2 else "r0")
+    for dz, dy in ((-.5, 1.0), (.5, 1.0)):                       # hand ropes, and the hangers down to the planks
+        for i in range(22):
+            (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+            c.tube((x0, y0 + dy, BZ + dz), (x1, y1 + dy, BZ + dz), .05, .05, ["r0", "r1"])
+            if i % 3 == 0:
+                c.tube((x0, y0, BZ + dz), (x0, y0 + dy, BZ + dz), .03, .03, ["r0", "r1"])
+    for x, y in ((L, BY), (R, BY)):
+        for dz in (-.5, .5):
+            c.tube((x, y - .6, BZ + dz), (x, y + 1.5, BZ + dz), .12, .12, ["r0", "r0", "r1"])
+
+    # the jungle either side of the road: big round trees, palms and ferns
+    for k, (x, z, h) in enumerate(((-7.0, 4.0, 5.0), (-9.4, 9.0, 6.0), (-8.0, 15.0, 5.4), (5.8, 13.0, 5.2), (8.6, 8.0, 6.2),
+                                   (-12.0, 2.0, 6.4), (10.4, 16.0, 5.0))):
+        tree(c, x, z, h, ("k", "g0", "g1"), ("k", "r0", "r0"), 540 + k)
+    for k in range(16):                                          # undergrowth along the road's edges
+        z = 2 + 1.3 * k
+        for sg in (-1, 1):
+            x = cx(z) + sg * (2.3 + .6 * _h(k, sg + 3, 8))
+            if sg > 0 and z < 9:
+                continue
+            puff(c, (x, .5, z), .7 + .3 * _h(k, sg + 5, 8), ("k", "g0", "g1"), 600 + k * 2 + sg, 1.3)
+
+    # the lamps along the road, each throwing a pool of warm light
+    glows = []
+    for k, z in enumerate((1.5, 7.0, 13.0, 19.5)):
+        x = cx(z) + (2.0 if k % 2 == 0 else -2.0)
+        c.tube((x, 0, z), (x, 3.0, z), .07, .07, ["k", "d0", "d1"])
+        c.tube((x, 3.0, z), (x - (.6 if k % 2 == 0 else -.6), 3.1, z), .05, .05, ["k", "d0"])
+        hx = x - (.6 if k % 2 == 0 else -.6)
+        c.box(hx - .22, 2.7, z - .22, hx + .22, 3.0, z + .22, lambda *_: "y", lambda *_: "y2", lambda *_: "y2", lambda *_: "d0")
+        glows.append(c.to((hx, 2.6, z)) + (c.to((hx, 0, z)),))
+    lift = {"d1": "y2", "d0": "d1", "g0": "g1", "g1": "g2", "k": "g0", "y2": "y"}
+    for (fx, fy, d, (gx, gy, _)) in glows:
+        r = 30.0 / max(d, 1)
+        for yy in range(max(0, int(fy - r * 3)), min(H, int(gy + r * 2))):
+            for xx in range(max(0, int(gx - r * 9)), min(W, int(gx + r * 9))):
+                q = math.hypot((xx - gx) / (r * 8), (yy - gy) / (r * 3.2))
+                q2 = math.hypot((xx - fx) / (r * 3), (yy - fy) / (r * 3))
+                q = min(q, q2)
+                v = a.get(xx, yy)
+                if q < 1 and v in lift and BAYER[yy % 4][xx % 4] / 16 < (1 - q) * .9:
+                    a.set(xx, yy, lift[v])
+
+    # the berry feeder in the long grass: a post, a little roof, a tray of berries
+    FX, FZ = 3.0, 1.2
+    c.tube((FX, 0, FZ), (FX, 1.2, FZ), .09, .09, ["r0", "r0", "r1"])
+    c.box(FX - .55, 1.2, FZ - .4, FX + .55, 1.42, FZ + .4, lambda u, t, px: "r1" if t > .1 else "r0", lambda *_: "r0", lambda *_: "r0", lambda *_: "r1")
+    for k in range(9):                                          # the berries heaped in the tray
+        bx, bz = FX - .38 + .38 * (k % 3), FZ - .25 + .25 * (k // 3)
+        R3.render(c, R3.ball(bx, 1.42, bz, .15, .13, .15), ["r0", "p", "p", "p", "m", "m"] if k % 4 else ["r0", "y2", "y2", "y", "m", "m"], (.2, .2, .2), 70 + k, LIT, .05, far=40, near=1, shadows=False, small=.02)
+    for sg in (-1, 1):
+        c.tube((FX + sg * .4, 1.38, FZ - .3), (FX + sg * .4, 1.9, FZ - .3), .03, .03, ["r0", "r1"])
+    poly3(c, [(FX - .6, 1.85, FZ - .55), (FX + .6, 1.85, FZ - .55), (FX + .6, 2.15, FZ + .45), (FX - .6, 2.15, FZ + .45)], lambda s, t, px: "r1" if s % .3 > .06 else "r0")
+    for k in range(10):                                          # long grass blades in front of it
+        x = 2.6 + .25 * k
+        c.tube((x, 0, 1.4 + .2 * _h(k, 1, 9)), (x + .1 * (_h(k, 2, 9) - .5), .55 + .3 * _h(k, 3, 9), 1.4), .05, .01, ["g0", "g1", "g2"])
+
+    # eyes in the dark, and fireflies
+    placed = 0
+    for k in range(400):                                         # two or three pairs of eyes, wherever the undergrowth is darkest
+        x, y = 8 + int(_h(k, 1, 33) * (W - 20)), 70 + int(_h(k, 2, 33) * 34)
+        if all(a.get(x + i, y + j) == "k" for i in range(-2, 5) for j in (-1, 0, 1)):
+            a.set(x, y, "y"); a.set(x + 2, y, "y")
+            placed += 1
+            if placed == 3:
+                break
+    for k in range(26):
+        x, y = int(_h(k, 1, 91) * W), 60 + int(_h(k, 2, 91) * 46)
+        if a.get(x, y) in ("k", "g0", "g1"):
+            a.set(x, y, "y")
+    return a
