@@ -42,3 +42,84 @@ text SeviiSeaRouteA_Text_KipIntro {
 text SeviiSeaRouteA_Text_KipDefeat {
     format("It's still bigger than my head.")
 }
+
+// ---- the longer sea route (dev_scripts/sevii_sea_routes/install.py writes from here to the end mark)
+
+script SeviiSeaRouteA_EventScript_June {
+    trainerbattle_single(TRAINER_JUNE, SeviiSeaRouteA_Text_JuneIntro, SeviiSeaRouteA_Text_JuneDefeat)
+    msgbox(format("The beach faces north, so the sun's never in your eyes. It's my favourite spot in Sevii."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteA_Text_JuneIntro {
+    format("You made it to Driftwood Key! Hardly anybody stops here. Let's have a battle, then you can share my lunch.")
+}
+
+text SeviiSeaRouteA_Text_JuneDefeat {
+    format("Fair enough! There's still lunch.")
+}
+
+script SeviiSeaRouteA_EventScript_Rowan {
+    trainerbattle_single(TRAINER_ROWAN, SeviiSeaRouteA_Text_RowanIntro, SeviiSeaRouteA_Text_RowanDefeat)
+    msgbox(format("There's only one way through the wood here. Stay in the grass and you'll find it."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteA_Text_RowanIntro {
+    format("Gull Isle's grass is full of Bug Pokémon. Mine came from right here!")
+}
+
+text SeviiSeaRouteA_Text_RowanDefeat {
+    format("They're tired out after all that buzzing.")
+}
+
+script SeviiSeaRouteA_EventScript_Marisa {
+    trainerbattle_single(TRAINER_MARISA, SeviiSeaRouteA_Text_MarisaIntro, SeviiSeaRouteA_Text_MarisaDefeat)
+    msgbox(format("When you can't swim, walk. When you can't walk, swim. That's the flats."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteA_Text_MarisaIntro {
+    format("The tide's out, so half of this is wading. I'd rather swim!")
+}
+
+text SeviiSeaRouteA_Text_MarisaDefeat {
+    format("You're quicker than the tide.")
+}
+
+script SeviiSeaRouteA_EventScript_Tilly {
+    trainerbattle_single(TRAINER_TILLY, SeviiSeaRouteA_Text_TillyIntro, SeviiSeaRouteA_Text_TillyDefeat)
+    msgbox(format("Two Island's just over there. You can see the houses from here."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteA_Text_TillyIntro {
+    format("I swam all the way to the sandbar by myself! Well, my ring did.")
+}
+
+text SeviiSeaRouteA_Text_TillyDefeat {
+    format("My ring's going flat.")
+}
+
+script SeviiSeaRouteA_EventScript_Dorian {
+    trainerbattle_single(TRAINER_DORIAN, SeviiSeaRouteA_Text_DorianIntro, SeviiSeaRouteA_Text_DorianDefeat)
+    msgbox(format("That dark patch in the middle goes down a long way. Have a look, if you can dive."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteA_Text_DorianIntro {
+    format("The reefs make a ring here, and the water in the middle's dead calm. Good spot for a battle.")
+}
+
+text SeviiSeaRouteA_Text_DorianDefeat {
+    format("Good battle, calm water. Can't ask for more.")
+}
+
+script SeviiSeaRouteA_EventScript_Hal {
+    trainerbattle_single(TRAINER_HAL, SeviiSeaRouteA_Text_HalIntro, SeviiSeaRouteA_Text_HalDefeat)
+    msgbox(format("The gulls know where the fish are. I just follow the gulls."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteA_Text_HalIntro {
+    format("Nothing's biting. You'll do instead!")
+}
+
+text SeviiSeaRouteA_Text_HalDefeat {
+    format("Still nothing biting, and now this.")
+}
+// ---- end of the longer sea route

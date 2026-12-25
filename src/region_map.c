@@ -583,6 +583,7 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_THREE_ISLAND] = {MAP_GROUP(MAP_THREE_ISLAND), MAP_NUM(MAP_THREE_ISLAND), HEAL_LOCATION_THREE_ISLAND},
     [MAPSEC_FOUR_ISLAND] = {MAP_GROUP(MAP_FOUR_ISLAND), MAP_NUM(MAP_FOUR_ISLAND), HEAL_LOCATION_FOUR_ISLAND},
     [MAPSEC_FIVE_ISLAND] = {MAP_GROUP(MAP_FIVE_ISLAND), MAP_NUM(MAP_FIVE_ISLAND), HEAL_LOCATION_FIVE_ISLAND},
+    [MAPSEC_EIGHT_ISLAND] = {MAP_GROUP(MAP_EIGHT_ISLAND), MAP_NUM(MAP_EIGHT_ISLAND), HEAL_LOCATION_EIGHT_ISLAND},
     [MAPSEC_NINE_ISLAND] = {MAP_GROUP(MAP_NINE_ISLAND), MAP_NUM(MAP_NINE_ISLAND), HEAL_LOCATION_NINE_ISLAND},
     [MAPSEC_SEVEN_ISLAND] = {MAP_GROUP(MAP_SEVEN_ISLAND), MAP_NUM(MAP_SEVEN_ISLAND), HEAL_LOCATION_SEVEN_ISLAND},
     [MAPSEC_SIX_ISLAND] = {MAP_GROUP(MAP_SIX_ISLAND), MAP_NUM(MAP_SIX_ISLAND), HEAL_LOCATION_SIX_ISLAND},
@@ -1329,6 +1330,8 @@ static enum RegionMapType GetVoyageRegionMapType(u32 mapSecId)
     case MAPSEC_SOVAL_TRENCH:
     case MAPSEC_NINE_ISLAND:
     case MAPSEC_NAVEL_ROCK:
+    case MAPSEC_EIGHT_ISLAND:
+    case MAPSEC_ABYSSAL_RUINS:
     case MAPSEC_BRONZE_SHRINE:
     case MAPSEC_SIX_SEVEN_STRAIT:
         return REGION_MAP_SEVII67;
@@ -1651,6 +1654,26 @@ static void InitMapBasedOnPlayerLocation(void)
                 progress = (gSaveBlock1Ptr->pos.x * 256) / mapWidth;
                 if (s->diagonal)
                     progress = (progress + (gSaveBlock1Ptr->pos.y * 256) / mapHeight) / 2;
+                // Sevii sea routes: where a strait is two maps, each takes its share of the cells, by how long it takes to cross
+                {
+                    static const struct { u16 map; u8 start, span, diagonal; } sTwoMapStraits[] = {
+                        {MAP_SEVII_SEA_ROUTE_C, 0, 133, TRUE}, {MAP_UNDERWATER_SEVII_SEA_ROUTE_C, 0, 133, TRUE},
+                        {MAP_SEVII_SEA_ROUTE_C2, 133, 123, FALSE}, {MAP_UNDERWATER_SEVII_SEA_ROUTE_C2, 133, 123, FALSE},
+                        {MAP_SEVII_SEA_ROUTE_D2, 0, 135, FALSE}, {MAP_UNDERWATER_SEVII_SEA_ROUTE_D2, 0, 135, FALSE},
+                        {MAP_SEVII_SEA_ROUTE_D, 135, 121, FALSE},
+                    };
+                    u32 j, here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+                    for (j = 0; j < ARRAY_COUNT(sTwoMapStraits); j++)
+                    {
+                        if (sTwoMapStraits[j].map != here)
+                            continue;
+                        progress = (gSaveBlock1Ptr->pos.x * 256) / mapWidth;
+                        if (sTwoMapStraits[j].diagonal)
+                            progress = (progress + (gSaveBlock1Ptr->pos.y * 256) / mapHeight) / 2;
+                        progress = sTwoMapStraits[j].start + progress * sTwoMapStraits[j].span / 256;
+                        break;
+                    }
+                }
                 idx = (progress * s->count) / 256;
                 if (idx >= s->count)
                     idx = s->count - 1;
@@ -1751,6 +1774,8 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_WORLD_MAP_FOUR_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_FIVE_ISLAND:
         return FlagGet(FLAG_WORLD_MAP_FIVE_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    case MAPSEC_EIGHT_ISLAND:
+        return FlagGet(FLAG_VISITED_EIGHT_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_NINE_ISLAND:
         return FlagGet(FLAG_VISITED_NINE_ISLAND) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_SEVEN_ISLAND:
@@ -2542,6 +2567,11 @@ static const struct FlyLocation sFlyLocations[] =
         .regionMapType = REGION_MAP_SEVII67,
         .mapsec = MAPSEC_NINE_ISLAND,
         .flag = FLAG_VISITED_NINE_ISLAND,
+    },
+    {
+        .regionMapType = REGION_MAP_SEVII67,
+        .mapsec = MAPSEC_EIGHT_ISLAND,
+        .flag = FLAG_VISITED_EIGHT_ISLAND,
     },
     {
         .regionMapType = REGION_MAP_KANTO,

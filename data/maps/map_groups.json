@@ -27,7 +27,8 @@
     "gMapGroup_DesalinationPlant",
     "gMapGroup_PowerPlant",
     "gMapGroup_SeviiLeague",
-    "gMapGroup_MarlinCo"
+    "gMapGroup_MarlinCo",
+    "gMapGroup_BuraTVStudio"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -563,7 +564,9 @@
     "TwoIsland_Harbor",
     "TwoIsland_House",
     "TwoIsland_JoyfulGameCorner",
-    "TwoIsland_PokemonCenter_1F"
+    "TwoIsland_PokemonCenter_1F",
+    "SeviiSeaRouteC2",
+    "SeviiSeaRouteD2"
   ],
   "gMapGroup_BattleSpire": [
     "BattleSpire_Floor01",
@@ -801,7 +804,25 @@
     "MtEmber_MagmaPassDepths",
     "Underwater_SovalTrench",
     "SovalTrench_Entrance",
-    "SovalTrench_End"
+    "SovalTrench_End",
+    "EightIsland_BillysHouse",
+    "EightIsland_FossilLab",
+    "EightIsland_Harbor",
+    "EightIsland_PokemonCenter_1F",
+    "EightIsland_House1",
+    "EightIsland",
+    "AbyssalRuins_GateHall",
+    "AbyssalRuins_RubbleHall",
+    "AbyssalRuins_StillRoom",
+    "AbyssalRuins_DarkGallery",
+    "AbyssalRuins_Walk",
+    "AbyssalRuins_GuardiansHall",
+    "AbyssalRuins_EchoHalls",
+    "AbyssalRuins_OldestDoor",
+    "AbyssalRuins_Altar",
+    "Underwater_EightIsland",
+    "Underwater_SeviiSeaRouteC2",
+    "Underwater_SeviiSeaRouteD2"
   ],
   "gMapGroup_MarlinCo": [
     "IndustrialPark_Unit2",
@@ -816,5 +837,11 @@
     "MattShip_Cabins",
     "MattShip_Canteen",
     "MattShip_Bridge"
+  ],
+  "gMapGroup_BuraTVStudio": [
+    "BuraCity_TVStudio_1F",
+    "BuraCity_TVStudio_2F",
+    "BuraCity_TVStudio_3F",
+    "BuraCity_TVStudio_Lift"
   ]
 }

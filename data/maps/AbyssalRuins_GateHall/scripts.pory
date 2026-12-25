@@ -1,0 +1,144 @@
+// The Gate Hall: the hatch from the sea floor, the two wings, and the Deep Door (docs/orchid/eight_island.md, section 3).
+// Written by dev_scripts/eight_island/install_ruins.py. The scripts every chamber shares are here too.
+mapscripts AbyssalRuins_GateHall_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_RUINS_LAMP_RUBBLE) && flag(FLAG_RUINS_LAMP_STILL) && flag(FLAG_RUINS_LAMP_DARK)) {
+            setmetatile(10, 1, 0x20c, TRUE)
+        setmetatile(10, 2, 0x26f, FALSE)
+        }
+    }
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_RUINS_ENTERED)
+        callnative(AbyssalRuins_Scatter)
+    }
+}
+
+script AbyssalRuins_GateHall_EventScript_PlaqueBreath {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Breath)
+    releaseall
+}
+
+script AbyssalRuins_GateHall_EventScript_PlaqueLamps {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Lamps)
+    releaseall
+}
+
+script AbyssalRuins_GateHall_EventScript_PlaqueWhere {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Where)
+    releaseall
+}
+
+// ---- shared by every chamber
+script AbyssalRuins_EventScript_Tug {
+    lockall
+    msgbox(format("Your Pokémon tugs at you. It wants to go up."))
+    releaseall
+}
+
+script AbyssalRuins_EventScript_OutOfAir {
+    lockall
+    msgbox(format("You're out of breath! Your Pokémon carries you up to the surface."))
+    closemessage
+    setvar(VAR_SEVII_AIR, RUINS_OUT_OF_AIR)
+    warp(MAP_EIGHT_ISLAND, 45, 27)
+    waitstate
+    releaseall
+}
+
+script AbyssalRuins_EventScript_LampLit {
+    if (flag(FLAG_RUINS_LAMP_RUBBLE) && flag(FLAG_RUINS_LAMP_STILL) && flag(FLAG_RUINS_LAMP_DARK)) {
+        msgbox(format("Somewhere far off, stone grinds on stone."))
+    }
+    return
+}
+
+// the day's scatter: VAR_0x8004 is the spot
+script AbyssalRuins_EventScript_Spot {
+    callnative(AbyssalRuins_SpotItem)
+    finditem(VAR_0x8005)
+}
+
+script AbyssalRuins_EventScript_Spot1 {
+    setvar(VAR_0x8004, 1)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot2 {
+    setvar(VAR_0x8004, 2)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot3 {
+    setvar(VAR_0x8004, 3)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot4 {
+    setvar(VAR_0x8004, 4)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot5 {
+    setvar(VAR_0x8004, 5)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot6 {
+    setvar(VAR_0x8004, 6)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot7 {
+    setvar(VAR_0x8004, 7)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot8 {
+    setvar(VAR_0x8004, 8)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot9 {
+    setvar(VAR_0x8004, 9)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot10 {
+    setvar(VAR_0x8004, 10)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot11 {
+    setvar(VAR_0x8004, 11)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+script AbyssalRuins_EventScript_Spot12 {
+    setvar(VAR_0x8004, 12)
+    goto(AbyssalRuins_EventScript_Spot)
+}
+
+raw `
+AbyssalRuins_Braille_Breath:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "THE SEA LENDS\n"
+	.braille "YOU BREATH.\n"
+	.braille "IT WILL ASK\n"
+	.braille "FOR IT BACK.$"
+AbyssalRuins_Braille_Lamps:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "THREE LAMPS\n"
+	.braille "WAKE THE\n"
+	.braille "DEEP DOOR.$"
+AbyssalRuins_Braille_Where:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "WEST: STONE.\n"
+	.braille "EAST: STILL.\n"
+	.braille "BEYOND: DARK.$"
+`

@@ -5453,6 +5453,52 @@ const u16 gTilesetPalettes_KantuFallsVisitorCentre[][16] =
     INCGFX_U16("data/tilesets/secondary/kantu_falls_visitor_centre/palettes/15.pal", ".gbapal"),
 };
 
+// Sevii: Eight Island: a copy of gTileset_SeviiIslands with the owner's palms and the Fossil Lab (dev_scripts/eight_island/install_e1.py)
+const u32 gTilesetTiles_EightIsland[] = INCGFX_U32("data/tilesets/secondary/eight_island/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_EightIsland[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eight_island/palettes/15.pal", ".gbapal"),
+};
+
+// Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
+const u32 gTilesetTiles_SeviiSea[] = INCGFX_U32("data/tilesets/secondary/sevii_sea/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SeviiSea[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_IndustrialParkUnit2[] = INCGFX_U32("data/tilesets/secondary/industrial_park_unit2/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_IndustrialParkUnit2[][16] =
@@ -5761,4 +5807,50 @@ const u16 gTilesetPalettes_MattShipBridge[][16] =
     INCGFX_U16("data/tilesets/secondary/matt_ship_bridge/palettes/13.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/matt_ship_bridge/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/matt_ship_bridge/palettes/15.pal", ".gbapal"),
+};
+
+// Orchid: Bura City's copy of gTileset_TosaPort with the TV studio; dev_scripts/tv_studio/install.py
+const u32 gTilesetTiles_BuraCity[] = INCGFX_U32("data/tilesets/secondary/bura_city/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_BuraCity[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/bura_city/palettes/15.pal", ".gbapal"),
+};
+
+// Orchid: inside the Bura City TV studio; dev_scripts/tv_studio/install.py
+const u32 gTilesetTiles_TVStudio[] = INCGFX_U32("data/tilesets/secondary/tv_studio/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_TVStudio[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tv_studio/palettes/15.pal", ".gbapal"),
 };

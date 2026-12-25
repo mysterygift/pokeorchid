@@ -2887,6 +2887,30 @@ const struct Tileset gTileset_KantuFallsVisitorCentre =
     .callback = NULL,
 };
 
+// Sevii: Eight Island: a copy of gTileset_SeviiIslands with the owner's palms and the Fossil Lab (dev_scripts/eight_island/install_e1.py)
+const struct Tileset gTileset_EightIsland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EightIsland,
+    .palettes = gTilesetPalettes_EightIsland,
+    .metatiles = gMetatiles_EightIsland,
+    .metatileAttributes = gMetatileAttributes_EightIsland,
+    .callback = InitTilesetAnim_Rustboro,
+};
+
+// Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
+const struct Tileset gTileset_SeviiSea =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiSea,
+    .palettes = gTilesetPalettes_SeviiSea,
+    .metatiles = gMetatiles_SeviiSea,
+    .metatileAttributes = gMetatileAttributes_SeviiSea,
+    .callback = NULL,
+};
+
 // Marlin Co.'s Unit 2 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
 const struct Tileset gTileset_IndustrialParkUnit2 =
 {
@@ -3052,5 +3076,29 @@ const struct Tileset gTileset_MattShipBridge =
     .palettes = gTilesetPalettes_MattShipBridge,
     .metatiles = gMetatiles_MattShipBridge,
     .metatileAttributes = gMetatileAttributes_MattShipBridge,
+    .callback = NULL,
+};
+
+// Bura City and Route 309: gTileset_TosaPort with the TV studio (same ids and tile slots for everything TosaPort's maps use here)
+const struct Tileset gTileset_BuraCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BuraCity,
+    .palettes = gTilesetPalettes_BuraCity,
+    .metatiles = gMetatiles_BuraCity,
+    .metatileAttributes = gMetatileAttributes_BuraCity,
+    .callback = InitTilesetAnim_BuraCity,
+};
+
+// Inside the Bura City TV studio (primary gTileset_Building)
+const struct Tileset gTileset_TVStudio =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TVStudio,
+    .palettes = gTilesetPalettes_TVStudio,
+    .metatiles = gMetatiles_TVStudio,
+    .metatileAttributes = gMetatileAttributes_TVStudio,
     .callback = NULL,
 };

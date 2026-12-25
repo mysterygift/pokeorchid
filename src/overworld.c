@@ -1,4 +1,5 @@
 #include "global.h"
+#include "abyssal_ruins.h"
 #include "desalination_plant.h"
 #include "kantu_cave.h"
 #include "overworld.h"
@@ -1124,7 +1125,7 @@ void SetDefaultFlashLevel(void)
 {
     if (!gMapHeader.cave)
         gSaveBlock1Ptr->flashLevel = 0;
-    else if (FlagGet(FLAG_SYS_USE_FLASH))
+    else if (FlagGet(FLAG_SYS_USE_FLASH) || AbyssalRuins_HasLight())
         gSaveBlock1Ptr->flashLevel = 1;
     else
         gSaveBlock1Ptr->flashLevel = gMaxFlashLevel - 1;

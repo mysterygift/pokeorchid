@@ -1,0 +1,82 @@
+mapscripts SeviiSeaRouteD2_MapScripts {}
+
+// ---- the longer sea route (dev_scripts/sevii_sea_routes/install.py writes from here to the end mark)
+
+script SeviiSeaRouteD2_EventScript_Wren {
+    trainerbattle_single(TRAINER_WREN, SeviiSeaRouteD2_Text_WrenIntro, SeviiSeaRouteD2_Text_WrenDefeat)
+    msgbox(format("Further east it gets wilder. There are reefs right across the sound."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD2_Text_WrenIntro {
+    format("Seven Island keeps the swell off, so it's always calm here. Lovely, isn't it?")
+}
+
+text SeviiSeaRouteD2_Text_WrenDefeat {
+    format("Calm water, rough battle.")
+}
+
+script SeviiSeaRouteD2_EventScript_Ollie {
+    trainerbattle_single(TRAINER_OLLIE, SeviiSeaRouteD2_Text_OllieIntro, SeviiSeaRouteD2_Text_OllieDefeat)
+    msgbox(format("My dad says Seven Island's the end of the world. It isn't, though. Six Island's over there."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD2_Text_OllieIntro {
+    format("I'm guarding this sandbar. It's my sandbar.")
+}
+
+text SeviiSeaRouteD2_Text_OllieDefeat {
+    format("You can share my sandbar.")
+}
+
+script SeviiSeaRouteD2_EventScript_Bryony {
+    trainerbattle_single(TRAINER_BRYONY, SeviiSeaRouteD2_Text_BryonyIntro, SeviiSeaRouteD2_Text_BryonyDefeat)
+    msgbox(format("Have you seen the Miltank? They wander about on the grass in the evening."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD2_Text_BryonyIntro {
+    format("Tern Isle's my favourite picnic spot. The Pokémon here are ever so friendly.")
+}
+
+text SeviiSeaRouteD2_Text_BryonyDefeat {
+    format("Ever so strong, too!")
+}
+
+script SeviiSeaRouteD2_EventScript_Gethin {
+    trainerbattle_single(TRAINER_GETHIN, SeviiSeaRouteD2_Text_GethinIntro, SeviiSeaRouteD2_Text_GethinDefeat)
+    msgbox(format("Skarmory nest on the cliffs here. Don't look them in the eye."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD2_Text_GethinIntro {
+    format("This is the only high ground between Seven and Six. I had to climb it!")
+}
+
+text SeviiSeaRouteD2_Text_GethinDefeat {
+    format("Well, I've climbed it now.")
+}
+
+script SeviiSeaRouteD2_EventScript_Ronan {
+    trainerbattle_single(TRAINER_RONAN, SeviiSeaRouteD2_Text_RonanIntro, SeviiSeaRouteD2_Text_RonanDefeat)
+    msgbox(format("The dark water out here goes right down. There's a cave under it."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD2_Text_RonanIntro {
+    format("I swim the sound every morning. Right round all the reefs, there and back!")
+}
+
+text SeviiSeaRouteD2_Text_RonanDefeat {
+    format("Shall we call that a draw? No? Fair enough.")
+}
+
+script SeviiSeaRouteD2_EventScript_Brennan {
+    trainerbattle_single(TRAINER_BRENNAN, SeviiSeaRouteD2_Text_BrennanIntro, SeviiSeaRouteD2_Text_BrennanDefeat)
+    msgbox(format("The driftwood all comes from Six Island's woods. That's a long way to float, isn't it?"), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteD2_Text_BrennanIntro {
+    format("All sorts wash up on these flats. Today it's a Trainer!")
+}
+
+text SeviiSeaRouteD2_Text_BrennanDefeat {
+    format("I'll throw you back, then.")
+}
+// ---- end of the longer sea route

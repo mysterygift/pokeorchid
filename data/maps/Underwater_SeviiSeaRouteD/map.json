@@ -23,7 +23,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 12,
+      "x": 92,
       "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
@@ -36,7 +36,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 17,
+      "x": 97,
       "y": 27,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
@@ -49,7 +49,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 25,
+      "x": 105,
       "y": 50,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
@@ -63,7 +63,7 @@
     {
       "local_id": "LOCALID_TRENCH_BOULDER",
       "graphics_id": "OBJ_EVENT_GFX_PUSHABLE_BOULDER",
-      "x": 4,
+      "x": 84,
       "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
@@ -73,11 +73,24 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Underwater_SeviiSeaRouteD_EventScript_Boulder",
       "flag": "FLAG_SEVII_TRENCH_OPEN"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 14,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_PP_UP",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SEVII_UNDERWATER_D_PP_UP"
     }
   ],
   "warp_events": [
     {
-      "x": 4,
+      "x": 84,
       "y": 4,
       "elevation": 0,
       "dest_map": "MAP_UNDERWATER_SOVAL_TRENCH",

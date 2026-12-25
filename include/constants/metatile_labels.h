@@ -1857,6 +1857,8 @@
 #define METATILE_JuranCasinoBack_VaultDoor_MidRight    0x2ac
 #define METATILE_JuranCasinoBack_VaultDoor_BottomLeft  0x2ad
 #define METATILE_JuranCasinoBack_VaultDoor_BottomRight 0x2ae
+// gTileset_BuraCity: written by dev_scripts/tv_studio/install.py
+#define METATILE_BuraCity_Door_TVStudio  0x24E
 // gTileset_JuranCity
 #define METATILE_JuranCity_Door_CasinoFront  0x342 // like the shut ones in the map, but they open (JuranCasino_SetCityDoors)
 #define METATILE_JuranCity_Door_CasinoSide   0x343

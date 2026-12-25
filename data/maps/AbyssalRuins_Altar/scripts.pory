@@ -1,0 +1,69 @@
+// The Altar, and the Treasury behind its door (drawn off to the right of the same map). A Pearl opens it; the current in the
+// Treasury carries you back up to the Gate Hall
+mapscripts AbyssalRuins_Altar_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_RUINS_ALTAR)) {
+            setmetatile(11, 1, 0x20c, TRUE)
+        setmetatile(11, 2, 0x26f, FALSE)
+        }
+    }
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(AbyssalRuins_Scatter)
+    }
+}
+
+script AbyssalRuins_Altar_EventScript_PlaqueAltar {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Altar)
+    if (!flag(FLAG_RUINS_ALTAR)) {
+        checkitem(ITEM_PEARL)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("You don't have anything to give."))
+        } else {
+            msgbox(format("Give the sea a Pearl?"), MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES) {
+                removeitem(ITEM_PEARL)
+                msgbox(format("You placed the Pearl on the altar. The water stirs. The treasury door opens."))
+                closemessage
+                setflag(FLAG_RUINS_ALTAR)
+                setmetatile(11, 1, 0x20c, TRUE)
+        setmetatile(11, 2, 0x26f, FALSE)
+                special(DrawWholeMapView)
+            }
+        }
+    }
+    releaseall
+}
+
+script AbyssalRuins_Altar_EventScript_PlaqueCity {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_City)
+    releaseall
+}
+
+script AbyssalRuins_Altar_EventScript_Current {
+    lockall
+    msgbox(format("A strong current lifts you and carries you up!"))
+    closemessage
+    warpsilent(MAP_ABYSSAL_RUINS_GATE_HALL, 9, 12)
+    waitstate
+    releaseall
+}
+
+raw `
+AbyssalRuins_Braille_Altar:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "GIVE THE SEA\n"
+	.braille "A PEARL.\n"
+	.braille "THE SEA GIVES\n"
+	.braille "BACK.$"
+AbyssalRuins_Braille_City:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "WE GAVE OUR\n"
+	.braille "CITY TO THE\n"
+	.braille "SEA, SO THE\n"
+	.braille "SEA WOULD\n"
+	.braille "KEEP IT.$"
+`

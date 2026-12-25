@@ -373,6 +373,14 @@
       "y": 20,
       "respawn_map": "MAP_NINE_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_NINE_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_EIGHT_ISLAND",
+      "map": "MAP_EIGHT_ISLAND",
+      "x": 60,
+      "y": 21,
+      "respawn_map": "MAP_EIGHT_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_EIGHT_ISLAND_NURSE"
     }
   ]
 }

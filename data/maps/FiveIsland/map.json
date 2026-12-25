@@ -20,14 +20,14 @@
       "direction": "right"
     },
     {
-      "map": "MAP_SEVII_SEA_ROUTE_C",
-      "offset": -6,
-      "direction": "left"
-    },
-    {
       "map": "MAP_FIVE_ISLAND_WATER_LABYRINTH",
       "offset": -48,
       "direction": "up"
+    },
+    {
+      "map": "MAP_SEVII_SEA_ROUTE_C2",
+      "offset": -20,
+      "direction": "left"
     }
   ],
   "object_events": [
