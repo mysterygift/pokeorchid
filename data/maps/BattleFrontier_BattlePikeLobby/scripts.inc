@@ -769,106 +769,108 @@ BattleFrontier_BattlePikeLobby_Text_SnatchedVictoryFromQueen:
 # 385 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
 	.string "You have snatched victory from the\n"
 # 386 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "PIKE QUEEN and cleared the event…$"
+	.string "PIKE MISTRESS and cleared the\l"
 # 387 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-
+	.string "event…$"
 # 388 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_AwardYouTheseBattlePoints:
+
 # 389 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "In recognition of your amazing luck,\n"
+BattleFrontier_BattlePikeLobby_Text_AwardYouTheseBattlePoints:
 # 390 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "we award you these Battle Point(s)…$"
+	.string "In recognition of your amazing luck,\n"
 # 391 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-
+	.string "we award you these Battle Point(s)…$"
 # 392 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_OneRoomAwayFromGoal:
+
 # 393 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "Arrgh! I blew my chance!\n"
+BattleFrontier_BattlePikeLobby_Text_OneRoomAwayFromGoal:
 # 394 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "I was one room away from the goal!\p"
+	.string "Arrgh! I blew my chance!\n"
 # 395 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "In this place, you'd better watch out\n"
+	.string "I was one room away from the goal!\p"
 # 396 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "for poison, freezing, and so on.$"
+	.string "In this place, you'd better watch out\n"
 # 397 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-
+	.string "for poison, freezing, and so on.$"
 # 398 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_NeverHadToBattleTrainer:
+
 # 399 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "I've completed the challenge 10 times\n"
+BattleFrontier_BattlePikeLobby_Text_NeverHadToBattleTrainer:
 # 400 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "now, but I've never had to battle\l"
+	.string "I've completed the challenge 10 times\n"
 # 401 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "a TRAINER once.$"
+	.string "now, but I've never had to battle\l"
 # 402 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-
+	.string "a TRAINER once.$"
 # 403 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_ThinkAbilitiesUsefulHere:
+
 # 404 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "Listen! Listen!\p"
+BattleFrontier_BattlePikeLobby_Text_ThinkAbilitiesUsefulHere:
 # 405 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "Don't you think that the special\n"
+	.string "Listen! Listen!\p"
 # 406 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "abilities of POKéMON will be useful\l"
+	.string "Don't you think that the special\n"
 # 407 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "here?$"
+	.string "abilities of POKéMON will be useful\l"
 # 408 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-
+	.string "here?$"
 # 409 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-@ Unused
+
 # 410 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_TrainersWhicheverPathIChoose:
+@ Unused
 # 411 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "What is this weird place?\n"
+BattleFrontier_BattlePikeLobby_Text_TrainersWhicheverPathIChoose:
 # 412 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "I can't figure it out at all!\p"
+	.string "What is this weird place?\n"
 # 413 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "I've taken the challenge a bunch\n"
+	.string "I can't figure it out at all!\p"
 # 414 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "of times, but all I ever do is run into\l"
+	.string "I've taken the challenge a bunch\n"
 # 415 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "TRAINERS whichever path I choose.$"
+	.string "of times, but all I ever do is run into\l"
 # 416 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-
+	.string "TRAINERS whichever path I choose.$"
 # 417 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_RulesAreListed:
+
 # 418 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "The Battle Choice's rules are listed.$"
+BattleFrontier_BattlePikeLobby_Text_RulesAreListed:
 # 419 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-
+	.string "The Battle Choice's rules are listed.$"
 # 420 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_ReadWhichHeading:
+
 # 421 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "Which heading do you want to read?$"
+BattleFrontier_BattlePikeLobby_Text_ReadWhichHeading:
 # 422 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-
+	.string "Which heading do you want to read?$"
 # 423 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_ExplainPokenavBagRules:
+
 # 424 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "The BAG and POKéNAV may not be used\n"
+BattleFrontier_BattlePikeLobby_Text_ExplainPokenavBagRules:
 # 425 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "during a Battle Choice challenge.$"
+	.string "The BAG and POKéNAV may not be used\n"
 # 426 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-
+	.string "during a Battle Choice challenge.$"
 # 427 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_ExplainHeldItemRules:
-# 428 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "During a Battle Choice challenge,\n"
-# 429 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "any BERRY or HERB held by POKéMON\l"
-# 430 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "will be effective only once.$"
-# 431 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
 
-# 432 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-BattleFrontier_BattlePikeLobby_Text_ExplainMonOrderRules:
-# 433 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
+# 428 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
+BattleFrontier_BattlePikeLobby_Text_ExplainHeldItemRules:
+# 429 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
 	.string "During a Battle Choice challenge,\n"
+# 430 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
+	.string "any BERRY or HERB held by POKéMON\l"
+# 431 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
+	.string "will be effective only once.$"
+# 432 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
+
+# 433 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
+BattleFrontier_BattlePikeLobby_Text_ExplainMonOrderRules:
 # 434 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "the sequence of POKéMON cannot be\l"
+	.string "During a Battle Choice challenge,\n"
 # 435 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "changed.\p"
+	.string "the sequence of POKéMON cannot be\l"
 # 436 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "The sequence must be set before\n"
+	.string "changed.\p"
 # 437 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
+	.string "The sequence must be set before\n"
+# 438 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
 	.string "starting your challenge.$"

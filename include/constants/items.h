@@ -892,8 +892,7 @@ enum __attribute__((packed)) Item
     ITEM_AURORA_TICKET = 730,
     ITEM_OLD_SEA_MAP = 731,
     ITEM_LETTER = 732,
-    ITEM_DEVON_PARTS = 733,
-    ITEM_DEVON_GOODS = ITEM_DEVON_PARTS, // Pre-Gen VI name
+    ITEM_RELAY = 733, // Orchid: was Devon Parts, which nobody gives. Celio's relay for Ember Spa's counter (Sevii S2)
     ITEM_GO_GOGGLES = 734,
     ITEM_DEVON_SCOPE = 735,
     ITEM_BASEMENT_KEY = 736,

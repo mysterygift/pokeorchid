@@ -431,6 +431,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Morty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wisp;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BigCounter;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Looker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cassia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Matt; // Orchid
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PurpleMochi;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tractor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wagon;
@@ -907,6 +909,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_WISP] = &gObjectEventGraphicsInfo_Wisp,
     [OBJ_EVENT_GFX_BIG_COUNTER] = &gObjectEventGraphicsInfo_BigCounter,
     [OBJ_EVENT_GFX_LOOKER] = &gObjectEventGraphicsInfo_Looker,
+    [OBJ_EVENT_GFX_CASSIA] = &gObjectEventGraphicsInfo_Cassia,
+    [OBJ_EVENT_GFX_MATT] = &gObjectEventGraphicsInfo_Matt, // Orchid: Team Torrent's leader
     [OBJ_EVENT_GFX_PURPLE_MOCHI] = &gObjectEventGraphicsInfo_PurpleMochi,
     [OBJ_EVENT_GFX_TRACTOR] = &gObjectEventGraphicsInfo_Tractor,
     [OBJ_EVENT_GFX_WAGON] = &gObjectEventGraphicsInfo_Wagon,

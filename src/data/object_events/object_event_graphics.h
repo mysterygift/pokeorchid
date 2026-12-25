@@ -563,6 +563,11 @@ const u16 gObjectEventPal_BigCounter[] = INCGFX_U16("graphics/object_events/pale
 const u32 gObjectEventPic_Looker[] = INCGFX_U32("graphics/object_events/pics/people/looker.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Looker[] = INCGFX_U16("graphics/object_events/palettes/looker.pal", ".gbapal");
 const u16 gObjectEventPal_CourtneyPlain[] = INCGFX_U16("graphics/object_events/palettes/courtney_plain.pal", ".gbapal");
+const u32 gObjectEventPic_Cassia[] = INCGFX_U32("graphics/object_events/pics/people/cassia.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Cassia[] = INCGFX_U16("graphics/object_events/palettes/cassia.pal", ".gbapal");
+// Orchid: Matt, Team Torrent's leader (dev_scripts/matt_sprite/install.py)
+const u32 gObjectEventPic_Matt[] = INCGFX_U32("graphics/object_events/pics/people/matt.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Matt[] = INCGFX_U16("graphics/object_events/palettes/matt.pal", ".gbapal");
 const u32 gObjectEventPic_PurpleMochi[] = INCGFX_U32("graphics/object_events/pics/misc/purple_mochi.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PurpleMochi[] = INCGFX_U16("graphics/object_events/palettes/purple_mochi.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");

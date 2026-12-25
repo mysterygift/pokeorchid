@@ -107,13 +107,20 @@ script OneIsland_Gym_EventScript_Celio {
     if (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_ASKED) {
         setvar(VAR_SEVII_ONE, SEVII_ONE_SPA_PART)
         msgbox(format("Ember Spa rang? Too hot by how much? Nine degrees?\pOh no. Sorry. That'll be the relay. I fitted it myself, so it's my fault, really.\pHere, take this one. It only goes in one way round."))
-        playfanfare(MUS_OBTAIN_ITEM)
-        message(format("{PLAYER} took the relay from Celio!"))
-        waitfanfare
-        waitmessage
-        msgbox(format("It goes in the back of the counter, the box with the dial. Mind the steam.\pI'd go myself, but somebody might come for a battle. You, for example! Whenever you're ready."))
+        giveitem(ITEM_RELAY)
+        msgbox(format("Give it to the attendant at the Spa. She'll know the box, it's the one with the dial. Mind the steam.\pI'd go myself, but somebody might come for a battle. You, for example! Whenever you're ready."))
         release
         end
+    }
+    // a save from before the relay was an item: give it now
+    if (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_PART) {
+        checkitem(ITEM_RELAY)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Oh! I never actually gave you the relay, did I? Sorry. Here it is."))
+            giveitem(ITEM_RELAY)
+            release
+            end
+        }
     }
     if (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_FITTED) {
         setvar(VAR_SEVII_ONE, SEVII_ONE_SPA_DONE)
@@ -125,7 +132,7 @@ script OneIsland_Gym_EventScript_Celio {
     }
     trainerbattle_single(TRAINER_LEADER_CELIO, OneIsland_Gym_Text_Intro, OneIsland_Gym_Text_Defeat, OneIsland_Gym_EventScript_Defeated, NO_MUSIC)
     if (var(VAR_SEVII_ONE) == SEVII_ONE_SPA_PART) {
-        msgbox(format("The relay goes in the back of the counter at Ember Spa, up Kindle Road. Sorry to send you so far!"), MSGBOX_AUTOCLOSE)
+        msgbox(format("The relay's for the attendant at Ember Spa, up Kindle Road. Sorry to send you so far!"), MSGBOX_AUTOCLOSE)
         end
     }
     msgbox(format("Seven to go! Two Island's the nearest. It's twenty minutes on the ferry, or nineteen with the wind behind you.\pSome of the other Leaders have gone out, I'm afraid. I did send a timetable. If a Gym's shut, ask about. People there are kind, and somebody will know."), MSGBOX_AUTOCLOSE)

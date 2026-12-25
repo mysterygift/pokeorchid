@@ -11,8 +11,8 @@ Badge (phase W4).
 
 ## Still open
 
-Nothing in this plan waits for an answer except section 10 (the Deoxys and Jirachi voyage), which is an idea for the owner
-to react to.
+Nothing in this plan waits for an answer now. Section 10 (Jirachi and Deoxys) was decided on 25 December, with three small
+points to settle while building.
 
 **Decided later on 18 December:** Palm's quests give a mix of A and B below: mostly new lines from people and nudges
 towards side adventures round the region, and sometimes a Ranger opening a new area with different Pokémon. The League
@@ -282,7 +282,7 @@ are set in Holon. Worth using, to be checked against the cards themselves:
   Circle.
 - **Crystal Guardians:** Pokémon with crystal bodies that take in any kind of energy.
 - **Dragon Frontiers:** Holon's Delta dragons.
-- **Holon Phantoms** featured Deoxys, but **Deoxys isn't used in Holon** (decided). It may get an event of its own (section 10).
+- **Holon Phantoms** featured Deoxys, but **Deoxys isn't used in Holon** (decided). It gets an event of its own on Six Island (section 10).
 
 ### How you find it
 
@@ -323,16 +323,43 @@ would ever take it all.
 **Afterwards:** the fields green again, both caves stay open with their Pokémon, Cynthia's battle at the lake can happen,
 and Faba gets away, which is how he turns up on Sevii.
 
-## 10. A Wavebreak voyage for Deoxys and Jirachi (an idea, 18 December)
+## 10. Jirachi on Mt. Batok, and Deoxys on Six Island (decided, 25 December)
 
-The owner is open to a new event among the old sailor's voyages from Wavebreak Town, with **Deoxys, Jirachi, the Wish Tag
-(or a wishing rock) and the moon.** Nothing is planned yet. A starting point to react to:
+The Wavebreak voyage idea is dropped. **The owner's story, 25 December:**
 
-- An old Wish Tag turns up, and the old sailor knows a rock far out at sea where people used to leave wishes on the night
-  of a full moon.
-- On a full-moon night (the game's clock) the voyage goes there. Jirachi wakes to grant one wish, and something answers
-  from the sky. Deoxys lands, drawn by the same light.
-- Jirachi can be caught that night, and Deoxys is battled or caught on the rock afterwards.
+**Jirachi and the White Rock**
+- **Mt. Batok gets taller.** The cave system past Faber Town (Mt. Batok's east side, `MtBatok_East_2F` and `_East_1F`)
+  gains more floors. The path winds in and out of the mountain, inside and then along the outside, more and more as the
+  player climbs to the top.
+- **On the way up, an optional fork** ends at a **white rock, a wishing rock,** outside on the mountain near the top.
+- **The Wish Tag** is a key item. An NPC on the Battle Resort Boardwalk gives it once all the Tycoons are beaten (Lee,
+  Choi and Pak).
+- **Bring the Wish Tag to the White Rock:** the screen flashes white, Jirachi slowly floats down, and the player can
+  battle and catch it.
+- The east side is shut by rock Pokémon until the fifth Badge (section 2), so the new floors sit behind that block.
+
+**Deoxys and the meteorite**
+- **A meteorite crashes onto the south of Six Island.** What sets it off is still to be decided.
+- At the crash site, the **triangle puzzle** from Birth Island is recreated: a triangle that moves when touched, until it
+  stops in the right place. The map is gone from this game, but its code is still there (`DoDeoxysRockInteraction` in
+  `src/field_specials.c`).
+- **Four battles, one per form.** The player beats Deoxys's Attack, Defense and Speed Forms first, and none of these
+  can be caught. Then it comes back in its Normal Form, and that one can be caught.
+- **Blocking Poké Balls:** wild battles have a switch for this already, `WE_FLAG_NO_CATCHING` in
+  `include/config/wild_encounter.h`. It's set to 0 (off) today, so it needs one of the free flags. Set it for the
+  first three battles and clear it for the last. Trainer battles already refuse Poké Balls.
+
+**Where (from the Sevii session, 25 December):** the free spot is the southern part of **Ruin Valley**
+(`SixIsland_RuinValley`, south-east), which is still FireRed's layout. The Dotted Hole at (24, 24) is the way down to
+Faba's lab, so keep clear of it. The islet just south of Six Island is Nine Island with Navel Rock, so not there. The
+originals should change only a little, so the crater is either a small change to Ruin Valley or its own little map off
+it.
+
+**Still to decide while building:** what makes the meteorite fall, and whether a form that is fainted or run from comes
+back the same way.
+
+**Item ids:** the Wish Tag needs one, and there are none free, so it takes the place of an unused vanilla key item (like
+the Import License and the receipt in section 9).
 
 ## Order of building
 
@@ -352,7 +379,7 @@ The owner is open to a new event among the old sailor's voyages from Wavebreak T
 | **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
-| **G17** | The Wavebreak voyage for Deoxys and Jirachi | The owner's go-ahead on section 10 |
+| **G17** | Jirachi: Mt. Batok's taller east side, the White Rock and the Wish Tag. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
 
 ## To check while building
 

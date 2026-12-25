@@ -1,0 +1,107 @@
+# The Battle Garden's gardens, its Head Gardener, and Cassia's table at the casino
+
+Status: **planned; the owner picked on 25 December 2026** (below). Next: the tarot deck's mockups, then the gardens' tile mockups and the Head Gardener's second pass. It follows from S13 (`sevii.md`). Cassia was built as the Pike's Frontier
+Brain, and in Orchid that slot is the Battle Garden's. The owner's answer:
+
+> It should look much more like a series of Gardens then that the player moves through. Maybe put Cassia as the new manager of the Casino in
+> Juran City and create some new luck based battle type for her as a challenge? And then we can create a new Head Gardener to lead the battle
+> garden. They can be the head of the Tosa Reserve Pokémon Rangers. She moved over here from Almia to run the reserve by her colleague
+> Professor Hastings (the professor from Almia).
+
+So there are three pieces. **Owner** marks the owner's own decisions. The rest is a suggestion.
+
+## 1. The Battle Garden as a series of gardens
+
+**Today:** the guide in the Garden's hall sends you to `BattleGarden_Field`, one square field of tall grass with a hedge (a placeholder from
+`dev_scripts/battle_facilities/garden_maps.py`). You catch up to six Pokémon with 15 Park Balls in 400 steps, then fight seven Trainers in
+`BattleGarden_Court`, which is the Battle Tower's room. The court's seasons turn every two turns. The Head Gardener ends sets 3 and 7.
+
+**The idea:** you walk through the Tosa Reserve's show gardens, one gate after another, planted by its Rangers. Each garden is a habitat of
+Tosa or one of Singapore's gardens. Three ways a set could run (`mockups/garden_routes.png`). **The owner picked A: catch first, then battle,** so the rules stay as they are and only the places change:
+
+| | How a set runs | Changes to the rules |
+|---|---|---|
+| **A. Catch first, then battle** | Four gardens to catch in, rarer Pokémon in the later ones. Then seven pavilions, a battle in each | None. New maps only |
+| **B. A garden for every battle** *(recommended)* | Seven gardens. Each has a bed or two to catch from, a few Park Balls, and a Trainer at the gate to the next. Your team grows as you go; Trainers bring as many Pokémon as you have; you can swap one for a new catch | The catch and the battles are mixed, so `src/orchid_garden.c` changes most |
+| **C. Four seasons** | Four gardens, one per season. Catch in each and battle twice in its pavilion, in that garden's season. The glasshouse at the end turns through all four | The season follows the garden, not the turn count |
+
+**Gardens to pick from:** an orchid garden (the national flower, and the game's name), a lotus pond, a Chinese garden with a moon gate, a
+rainforest with a boardwalk, a mangrove walk, kampong herbs by a wooden house, a cool misty glasshouse like the Cloud Forest, and a Japanese
+garden of raked gravel to match the hall outside.
+
+**Building it:** existing tiles first (General, the Battle Park's set, Tosa Reserve's, Fortree and the shrines' tilesets), then a new tileset
+for what's missing, with mockups and the perspective pass before anything goes in. The hall outside and its guide stay.
+
+## 2. The Head Gardener: the head of the Tosa Reserve's Rangers
+
+**Who (owner):** she runs the Tosa Reserve and its Pokémon Rangers, and leads the Battle Garden. She came from Almia, sent over by her colleague
+Professor Hastings, to run the reserve. She takes the Garden's Frontier Brain slot from Cassia, with the same battles at sets 3 and 7.
+
+**Where else she'd appear (suggested):**
+- At the Reserve: the Rangers at the gates talk about her, and she's at the Rangers' post in the South Tosa Reserve.
+- At the visitor centre at Kantu Falls (W6c), where the Rangers explain the habitats.
+- In Palm's quests (G7), she's the Ranger who opens a new area as a reward.
+- On the phone after you beat her, with a line about Hastings.
+
+**Looks (`mockups/head_gardener.png`), first pass only. The owner picked B, the Almia veteran.** A, Reserve green (the Ranger uniform in forest green and khaki); B, Almia veteran
+(the red Almia jacket, navy shorts, a Capture Styler); C, Scout leader (khaki with an orchid-pink neckerchief and a field cap). The one
+picked gets her own details drawn on top, and a perspective and shading pass.
+
+**Her name (owner): Linden.** Her second pass is `dev_scripts/battle_garden/linden.py` (`mockups/linden.png`): the cap's stripes become the Reserve's green leaf, and a green Reserve band goes round her forearm, with the same leaf on her walking sprite's cap. Waiting for the owner's OK before it goes in.
+
+**Her team:** a Ranger's partners from all over the reserve rather than one type, at the Garden's flat level. To be written once she's picked.
+
+## 3. Cassia at the casino
+
+**Who:** Cassia leaves the Garden and becomes the casino's **new manager** in Juran City. The office already has an unnamed "new manager" at
+the desk once the casino reopens (`JuranCasino_Office`, after `JURAN_CASINO_REOPENED`), whom the city chose after Tycoon Lee. Cassia takes
+her place and her lines, with her own sprite and picture (both already made).
+
+**Her challenge:** a room off the casino floor where you battle her croupiers, then her. You win coins, and your first full run wins a
+prize from her. Three ways luck could come in (`mockups/cassia_table.png`). **The owner picked A, the cards: Pokémon tarot cards,** which need mockups of their own (`dev_scripts/cassia_table/`):
+
+| | What happens |
+|---|---|
+| **A. The cards** *(recommended)* | Before each battle she deals three cards face down and you turn one over. Each card is a rule for that battle, for both sides: The Sun (harsh sun), The Tower (Trick Room), The Moon (every move can miss), The Wheel (your lead swapped at random), The Star (both sides heal each turn), and so on. Her own battle uses all three |
+| **B. The wheel** | The casino's lucky wheel spins every third turn and lands on a weather, a terrain, Gravity, Trick Room, or every stat reset |
+| **C. High stakes** | Bet coins before each battle and pull a slot machine for a team of three rentals. Each win doubles the pot, and you can walk away or bet it all. Her battle is double or nothing |
+
+**The deck (`dev_scripts/cassia_table/tarot.py`, V1, which the owner likes, in `mockups/tarot_deck.png` and `mockups/tarot_screens.png`).** Eighteen
+cards from the Major Arcana, each a Pokémon and a rule that holds for one battle, for both sides. Each card is 64x96: a frame in
+Cassia's colours, with the panel's sky swapped per card, and the Pokémon's own battle sprite over it (its B frame, the second frame of its animation, as the owner asked), so two sprites and two
+palettes. The numeral is Roman; the name on the plate is in the invented script, and only the text box says it in English.
+**How it plays (owner, 25 December 2026):** before the battle she deals three face down on her plum velvet table and asks "Which card speaks to you?" You pick one, and she names it, "Ahh... The Sun.", with one short line of her own. In battle the text only states the effect ("The sunlight turned harsh!"), with no mention of the card. Every three turns you draw again, and the new card takes the old one's place. The Lovers shows two Luvdisc nose to nose; The Chariot's Rapidash is on a night-blue sky so its flames show. The back is pale with her gold spot, as in her hand. The World is hers alone: all three of her
+cards at once, in her own battle. Wheel of Fortune is no longer the redraw (every card has that now): it turns a second card face up, and both hold.
+
+| | Card | Pokémon | Rule | What Cassia says |
+|---|---|---|---|---|
+| 0 | The Fool | Psyduck | Wonder Room: every Pokémon's Defence and Sp. Def swap | "Ahh... The Fool." Everything's upside down, and you look so pleased about it. |
+| I | The Magician | Alakazam | Magic Room: held items do nothing | "Ahh... The Magician." Whatever you're holding, it's only for show now. |
+| II | The High Priestess | Xatu | Psychic Terrain | "Ahh... The High Priestess." She knows what you'll do next. So do I. |
+| III | The Empress | Bellossom | Grassy Terrain | "Ahh... The Empress." Let the garden do the work for once. |
+| IV | The Emperor | Tyranitar | A sandstorm | "Ahh... The Emperor." He hates to be kept waiting. Mind the sand. |
+| V | The Hierophant | Claydol | Gravity: nothing flies or levitates, and moves hit more often | "Ahh... The Hierophant." Feet on the ground, everyone. Those are the rules. |
+| VI | The Lovers | Luvdisc | Every Pokémon gets back a little HP each turn | "Ahh... The Lovers." Be kind to each other. A little, anyway. |
+| VII | The Chariot | Rapidash | Sometimes a Pokémon moves first, out of turn | "Ahh... The Chariot." Somebody's in a hurry. |
+| VIII | Strength | Machamp | Critical hits come twice as often | "Ahh... Strength." Hit where it hurts, and it'll hurt twice. |
+| IX | The Hermit | Shuckle | Nobody can switch out | "Ahh... The Hermit." Nobody leaves. Make yourself comfortable. |
+| X | Wheel of Fortune | Spinda | Two cards: she turns a second one face up, and both hold | "Ahh... Wheel of Fortune." Why stop at one? |
+| XIII | Death | Banette | A Perish Song on the first turn | "Ahh... Death." Don't look so worried. It only means change. |
+| XVI | The Tower | Bronzong | Trick Room: the slowest move first | "Ahh... The Tower." Everything topples, and the slowest go first. |
+| XVII | The Star | Starmie | Misty Terrain | "Ahh... The Star." Something gentle, for a change. |
+| XVIII | The Moon | Lunatone | Every move can miss | "Ahh... The Moon." Nothing's quite where it seems tonight. |
+| XIX | The Sun | Solrock | Harsh sunlight | "Ahh... The Sun." Bright, isn't it? Try not to squint. |
+| XX | Judgement | Absol | Stat changes wear off at the end of each turn | "Ahh... Judgement." Whatever you build up, it won't last. |
+| XXI | The World | Jirachi | Cassia's own card: all three of hers at once | "Ahh... The World." Mine, I'm afraid. All of it. |
+
+**Still to choose:** her title in battle. "Pike Mistress" no longer fits; suggestions are **Fortune Teller**, **Casino Manager** or
+**Croupier**. And whether your own team or rentals are used (C is rentals; A and B could be either).
+
+**Where it's built:** the casino's games are in `src/casino_games.c` and its rules in `src/casino_rules.c`. The battle rules can follow the
+Garden's seasons, which change a battle each turn (`src/orchid_battle.c`).
+
+## What waits for what
+
+1. ~~The owner picks a route, a look and a challenge.~~ A, B and A. Linden is the Head Gardener's name. Still to pick: Cassia's title in battle.
+2. Then: tile mockups of the gardens; the Head Gardener's second pass; screens for Cassia's challenge.
+3. Built in this order: the Head Gardener into the Brain slot (so nothing is left without one), Cassia at the casino, then the gardens.
