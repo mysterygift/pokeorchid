@@ -68,6 +68,20 @@ def v2(rgb):
     return a
 
 
+def packed(pair, grid, rgb, top, art):
+    """pack the changed metatiles of art: (library, {id: 16x16 render}, {id: entries}, clashes). install_tvstudio.py uses this"""
+    lib = fit.Library(pair); fit.RECOL[0] = 0
+    over, ents_by, clashes = {}, {}, 0
+    for j in range(H):
+        n = int(grid[Y0 + j, X]); sl = slice(j * 16, j * 16 + 16)
+        if np.array_equal(art[sl], rgb[sl]):
+            continue
+        ents, cl, _ = fit.pack_meta(pair, lib, art[sl], top[sl], art[sl])
+        clashes += cl; ents_by[n] = ents
+        over[n] = fit.render_ents(pair, ents)
+    return lib, over, ents_by, clashes
+
+
 def main():
     pri = ts.Set("primary", "building"); sec = ts.Set("secondary", "tv_studio"); pair = ts.Pair(pri, sec)
     grid, _ = ts.layout("LAYOUT_BURA_CITY_TV_STUDIO_1F")
@@ -76,15 +90,8 @@ def main():
     shots, notes = [ts.render_map(pair, grid, 4, 4, 16, 9)], [""]
     free_now = len(ts.free_slots(sec))
     for name, art in (("V1", v1(rgb)[0]), ("V2", v2(rgb))):
-        lib = fit.Library(pair); fit.RECOL[0] = 0
-        over, clashes, ents_all = {}, 0, []
-        for j in range(H):
-            n = int(grid[Y0 + j, X]); sl = slice(j * 16, j * 16 + 16)
-            if np.array_equal(art[sl], rgb[sl]):
-                continue
-            ents, cl, _ = fit.pack_meta(pair, lib, art[sl], top[sl], art[sl])
-            clashes += cl; ents_all += [e for e in ents if e]
-            over[n] = fit.render_ents(pair, ents)
+        lib, over, ents_by, clashes = packed(pair, grid, rgb, top, art)
+        ents_all = [e for ents in ents_by.values() for e in ents if e]
         changed = set(over)
         still = {e & 1023 for i, m in enumerate(sec.metas) if 512 + i not in changed for e in m}
         new_refs = {e[0][0] for e in ents_all}

@@ -75,7 +75,7 @@ def build(pair, ver, grid):
     shp = shapes(pair)
     grass = pair.render(GRASS)
     lib = fit.Library(pair); fit.RECOL[0] = 0
-    arts, ents_all, clashes = {}, [], 0
+    arts, ents_all, clashes, by_cell = {}, [], 0, {}
     for k, ((x, y), s) in enumerate(sorted(CELLS.items())):
         n = int(grid[y, x]); sh = shp[s]
         base = pair.render(n, layers=(0,))
@@ -95,9 +95,9 @@ def build(pair, ver, grid):
                             art[q // 2 * 8 + j, q % 2 * 8 + i] = pal[t[j, i]]; top[q // 2 * 8 + j, q % 2 * 8 + i] = True
         ents, cl, _ = fit.pack_meta(pair, lib, art, top, base, pals=[2, 3, 9])
         clashes += cl; ents_all += [e for e in ents if e]
-        arts[(x, y)] = fit.render_ents(pair, ents)
+        arts[(x, y)] = fit.render_ents(pair, ents); by_cell[(x, y)] = (s, n, ents)
     pals = sorted({e[1] for e in ents_all})
-    return arts, dict(new=len(lib.new), pals=pals, clashes=clashes, recol=fit.RECOL[0])
+    return arts, dict(new=len(lib.new), pals=pals, clashes=clashes, recol=fit.RECOL[0], cells=by_cell, lib=lib)
 
 
 def main():

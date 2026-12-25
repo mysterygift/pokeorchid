@@ -371,36 +371,69 @@ def big(im, s):
     return im.resize((im.width * s, im.height * s), Image.NEAREST)
 
 
+def expand(sign, pair):
+    """Orchard Avenue: every metatile with the same entries as the first is the same sign"""
+    if sign.get("twins"):
+        m = pair.meta(sign["grids"][0][0][0])
+        sign["grids"] = [[[512 + i]] for i, n in enumerate(pair.s.metatiles) if n == m]
+    return sign
+
+
+def version(sign, pair, v):
+    """draws version v (1 or 2) over the art in `pair`; returns (canvases, wanted tiles, palettes, new tiles,
+    slots got by merging, patched pair). The patched pair is what an install writes."""
+    want, pals, clashes = {}, set(), []
+    cvs = []
+    for g in sign["grids"]:
+        cv = sign["draw"](Canvas(pair, g), v)
+        cvs.append(cv)
+        w, p, c = cut(pair, g, cv)
+        want.update(w)
+        pals |= set(p)
+        clashes += c
+    assert not clashes, clashes
+    new, merged, p2 = plan(pair, want)
+    for g, cv in zip(sign["grids"], cvs):          # the patched tileset must draw exactly what was drawn
+        assert Canvas(p2, g).im.tobytes() == cv.im.tobytes(), sign["key"]
+    return cvs, want, pals, new, merged, p2
+
+
+PAD, CAP = 16, 22
+
+
+def close_zoom(sign):
+    return 6 if sign["key"] in ("orchard", "jackpot") else 8
+
+
+def boxes():
+    """where each map panel sits on the sheet: {(sign key, version): (x, y, w, h)}, from the layout alone"""
+    sizes = [((s["crop"][2] * 16 * SCALE, s["crop"][3] * 16 * SCALE),
+              (len(s["grids"][0][0]) * 16 * close_zoom(s), len(s["grids"][0]) * 16 * close_zoom(s))) for s in SIGNS]
+    colw = max(max(m[0], c[0]) for m, c in sizes)
+    out, y = {}, 40
+    for s, (m, c) in zip(SIGNS, sizes):
+        y += CAP + 6
+        for v in range(3):
+            out[s["key"], v] = (PAD + v * (colw + PAD), y, m[0], m[1])
+        y += m[1] + 6 + c[1] + CAP + PAD * 2
+    return out
+
+
 def main():
     font = ImageFont.load_default(size=15)
     small = ImageFont.load_default(size=13)
     rows, report = [], []
     for sign in SIGNS:
         pair = Pair(sign["primary"], sign["secondary"])
-        if sign.get("twins"):            # every metatile with the same entries is the same sign
-            m = pair.meta(sign["grids"][0][0][0])
-            sign["grids"] = [[[512 + i]] for i, n in enumerate(pair.s.metatiles) if n == m]
+        expand(sign, pair)
         free = len(free_slots(pair))
-        panels, notes = [], []
+        panels = []
         for v in (0, 1, 2):
             if v == 0:
                 p2, line = pair, "now"
                 cvs = [Canvas(pair, g) for g in sign["grids"]]
             else:
-                want, pals, clashes = {}, set(), []
-                cvs = []
-                for g in sign["grids"]:
-                    cv = sign["draw"](Canvas(pair, g), v)
-                    cvs.append(cv)
-                    w, p, c = cut(pair, g, cv)
-                    want.update(w)
-                    pals |= set(p)
-                    clashes += c
-                assert not clashes, clashes
-                new, merged, p2 = plan(pair, want)
-                # the patched tileset must draw exactly what was drawn
-                for g, cv in zip(sign["grids"], cvs):
-                    assert Canvas(p2, g).im.tobytes() == cv.im.tobytes(), sign["key"]
+                cvs, want, pals, new, merged, p2 = version(sign, pair, v)
                 ntiles = len({pair.meta(m)[k] & 0x3FF for m, k in want})
                 room = "%d free" % free + (", %d got by merging a duplicate" % merged if merged else "")
                 line = "V%d: %d 8x8 tiles redrawn, %d new (%s), pal %s, 0 clashes" % (
@@ -408,11 +441,12 @@ def main():
                 report.append("%s V%d: %d tiles redrawn, %d new, %s, pal %s" % (
                     sign["key"], v, ntiles, new, room, sorted(pals)))
             mapim = big(crop(p2, sign), SCALE)
-            close = big(cvs[0].im, 6 if sign["key"] in ("orchard", "jackpot") else 8)
+            close = big(cvs[0].im, close_zoom(sign))
             panels.append((mapim, close, line))
         rows.append((sign, panels))
 
-    pad, cap = 16, 22
+    pad, cap = PAD, CAP
+    where = boxes()
     colw = max(max(m.width, c.width) for _, ps in rows for m, c, _ in ps)
     H = 40
     for _, ps in rows:
@@ -429,6 +463,7 @@ def main():
         ch = max(c.height for _, c, _ in ps)
         for i, (m, c, line) in enumerate(ps):
             x = pad + i * (colw + pad)
+            assert where[sign["key"], i] == (x, y, m.width, m.height)
             sheet.paste(m, (x, y))
             sheet.paste(c, (x, y + mh + 6))
             d.text((x, y + mh + 6 + ch + 4), line, fill=(200, 200, 210), font=small)
