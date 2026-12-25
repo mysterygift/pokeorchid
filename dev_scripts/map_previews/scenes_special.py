@@ -1215,14 +1215,15 @@ def _safari(night):
 
     def ground(x, z, px):
         r = abs(x - cx(z))
-        if r < 1.5:
-            return "d1" if (r < 1.32 or px > .05) and _h(int(x * 4), int(z * 4), 2) > .08 else "d0"
-        if r < 1.75:
-            return "d0"
+        if r < 1.55:                                             # dark asphalt, speckled
+            return "d1" if _h(int(x * 5), int(z * 5), 2) > .94 else "d0"
+        if r < 1.85:                                             # the light stone kerb
+            return "n2" if (z % 1.0) > .08 or px > .05 else "d1"
         if x > 2.0 and z < 9:                                    # the long grass by the feeder
             return "g2" if (int(x * 6) + int(z * 2)) % 3 == 0 else "g1"
         return "g1" if fbm(x * .5, z * .5, 3) > .55 else "g0"
     c.ground(0, ground, 200)
+    SX, SZ = cx(6.0) - 3.3, 6.0                                  # where the tram stop stands, kept clear
 
     # the ridge behind, the two rocky mounds, and the jungle on the ridge
     MOUNDS = [(-7.6, -1.0, 27.0, 5.0, 12.0, 4.8), (7.0, -1.0, 27.6, 4.8, 12.8, 4.6)]
@@ -1286,7 +1287,7 @@ def _safari(night):
             while abs(x - cx(z)) < 26:
                 k += 1
                 tz = z + 1.0 * (_h(k, 1, 13) - .5)
-                if sg > 0 and x < 6.0 and tz < 4.5:              # leave the feeder its patch of grass
+                if sg > 0 and x < 6.0 and tz < 4.5 or math.hypot(x - SX, tz - SZ) < 2.8:   # leave the feeder and the stop their space
                     x += sg * 2.6
                     continue
                 under = 17 < tz < 31 and L - 1 < x < R + 1        # under the bridge: lower crowns, so it hangs over the canopy
@@ -1306,20 +1307,31 @@ def _safari(night):
         z = 1.6 + 1.2 * j
         for sg in (-1, 1):
             x = cx(z) + sg * (2.1 + .5 * _h(j, sg + 3, 8))
-            if sg > 0 and z < 5:
+            if sg > 0 and z < 5 or math.hypot(x - SX, z - SZ) < 2.4:
                 continue
             puff(c, (x, .45, z), .75 + .3 * _h(j, sg + 5, 8), LEAF, 600 + j * 2 + sg, 1.3)
 
     # the lamps along the road; at night each throws a pool of warm light
     glows = []
-    for j, z in enumerate((1.5, 7.0, 13.0, 19.5)):
-        x = cx(z) + (2.0 if j % 2 == 0 else -2.0)
-        c.tube((x, 0, z), (x, 3.0, z), .07, .07, ["k", "d0", "d1"])
-        hx = x - (.6 if j % 2 == 0 else -.6)
-        c.tube((x, 3.0, z), (hx, 3.1, z), .05, .05, ["k", "d0"])
-        head = (lambda *_: "y") if night else (lambda *_: "n2")
-        c.box(hx - .22, 2.7, z - .22, hx + .22, 3.0, z + .22, head, (lambda *_: "y2") if night else (lambda *_: "d1"), (lambda *_: "y2") if night else (lambda *_: "d0"), lambda *_: "d0")
-        glows.append(c.to((hx, 2.6, z)) + (c.to((hx, 0, z)),))
+    for j, z in enumerate((1.5, 7.0, 13.0, 19.5)):             # green iron posts with lantern heads
+        x = cx(z) + (2.2 if j % 2 == 0 else -2.2)
+        c.tube((x, 0, z), (x, .25, z), .14, .14, ["k", "g0", "g0"])
+        c.tube((x, .25, z), (x, 2.7, z), .06, .06, ["k", "g0", "g1"])
+        glass = (lambda *_: "y") if night else (lambda u, t, px: "m" if u < .15 else "n2")
+        c.box(x - .2, 2.7, z - .2, x + .2, 3.2, z + .2, glass, (lambda *_: "y2") if night else (lambda *_: "d1"), lambda *_: "g0", None)
+        c.box(x - .26, 3.2, z - .26, x + .26, 3.32, z + .26, lambda *_: "k", lambda *_: "k", lambda *_: "k", lambda *_: "g0")
+        tri(c, ((x - .26, 3.32, z - .26), (x + .26, 3.32, z - .26), (x, 3.6, z)), lambda *_: "g0")
+        glows.append(c.to((x, 2.9, z)) + (c.to((x, 0, z)),))
+    # the tram stop: a thatched shelter on the road's left, with its bench
+    for dx in (-1.1, 1.1):
+        for dz in (-.6, .6):
+            c.tube((SX + dx, 0, SZ + dz), (SX + dx, 1.9, SZ + dz), .07, .07, ["r0", "r0", "r1"])
+    c.box(SX - .9, .5, SZ + .2, SX + .9, .62, SZ + .6, lambda *_: "r1", None, lambda *_: "r0", lambda *_: "r1")
+    thatch = (lambda s_, t, px: "y2" if (s_ * 5 + t * 2) % 1 < .5 else "r1") if night else (lambda s_, t, px: "y" if (s_ * 5 + t * 2) % 1 < .5 else "y2")
+    poly3(c, [(SX - 1.6, 1.8, SZ - 1.1), (SX + 1.6, 1.8, SZ - 1.1), (SX + 1.0, 2.9, SZ), (SX - 1.0, 2.9, SZ)], thatch)
+    tri(c, ((SX + 1.6, 1.8, SZ - 1.1), (SX + 1.6, 1.8, SZ + 1.1), (SX + 1.0, 2.9, SZ)), lambda *_: "r1" if night else "y2")
+    c.quad((SX - 1.6, 1.68, SZ - 1.1), (3.2, 0, 0), (0, .12, 0), lambda *_: "r0")
+
     if night:
         lift = {"d1": "y2", "d0": "d1", "g0": "g1", "g1": "g2", "k": "g0", "y2": "y"}
         for (fx, fy, d, (gx, gy, _)) in glows:
