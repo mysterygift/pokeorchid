@@ -886,7 +886,10 @@ For W7 (`unit2.py`, `ship_out.py`, `ship_in.py`):
 11. The ship on Route 312: a tanker, an old cargo ship or a container ship, and its ladder up and down (sheet 20). Route 312 gets a tileset of its own, which keeps the 16 Tosa Port pieces Wavebreak Town's edge needs at their numbers and leaves three palettes and about 470 tiles for the ship.
 12. The passage, a cabin with the chart, and the hold, copied from the S.S. Tidal, as they are or worn (palettes only), with the chart, water tanks and cages drawn in a first pass (sheet 22).
 
-Still to come: the bridge and the foredeck in the rain, once the ship's look is picked.
+13. **The owner's pick for the ship, 25 December 2026: C, the container ship, "much bigger", with only part of it on screen, and the ladder leading to a deck map of its own, which leads to the rooms inside.** Redrawn 36 squares long and 15 high on Route 312, south of the sand island on rows 19 to 33, where one rock at (17, 27) has to move (sheet 23, `ship_big.py`).
+14. The deck map, 44 x 18 squares at the player's scale, with the sea as its border: containers against the far rail, a walkway along the near one, the bridge tower aft with its door, a gate across the walkway that opens after the bridge, and Matt in the bow, dry and in the rain (sheet 24). The way through: ladder, deck, tower door, passage and cabins, hold, bridge, then out past the gate to Matt. The foredeck is no longer a room of its own: it's the deck map's bow.
+
+Still to come: the bridge, once the owner has seen sheets 22 to 24.
 
 ## Questions for the owner
 
