@@ -101,6 +101,7 @@ def build():
     r, I = record()
     sch = C.tset(I.SCH)
     tiles, metas, attrs = T.read_tiles(SCH_DIR), T.read_metas(SCH_DIR), T.read_attrs(SCH_DIR)
+    prim_attrs = T.read_attrs("data/tilesets/primary/building")
     pals, slots = palettes(r, I)
     cand = (0, 1, 2, 3, 4, 5) + slots
     # each school block's usual collision on the vanilla school
@@ -159,7 +160,7 @@ def build():
                     n, t = G3I.nearest(list(flat.getdata()), [(n, pals[n]) for n in cand])
                     low[q], high[q] = pack.tile(t) | n << 12, 0
                     stats["refit"] += 1
-            attr = attrs[mid - 512] if mid >= 512 else 0
+            attr = attrs[mid - 512] if mid >= 512 else prim_attrs[mid]     # the door mats keep their warp (0x65)
             cb = BLOCK if (x, y) in BLOCKED else bits[mid] & ~BLOCK if (x, y) in DOOR else bits[I.FLOOR] & ~BLOCK
             grid.append(pack.meta(low + high, attr) | cb)
     return dict(r=r, I=I, pack=pack, pals=pals, slots=slots, grid=grid, stats=stats)
