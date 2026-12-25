@@ -142,9 +142,10 @@ try:
     assert G.flag(GENS[1]) and any("drawing on it" in t for t in said), said
     print("generator 2 can't stop while they draw on it:", said[-1], flush=True)
     W.walk_to(10, 13)
+    W.enter("down")                                                     # onto the arrow mat, then down it
     W.enter("down")
     wait_map(PUMP)
-    assert G.where()[1:] == (12, 1), G.where()
+    assert G.where()[1:] in ((12, 1), (12, 2)), G.where()             # through the door, and a step out of it
     print("back down to the pump room's door, at", G.where()[1:], flush=True)
     print("PASS")
 finally:

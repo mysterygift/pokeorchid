@@ -183,6 +183,11 @@ def install(key, dry):
             for x in range(m.w):
                 if m.g[y][x] < 512 and (x, y) not in special:
                     special[x, y] = kit.pair(m.sec).attr(m.g[y][x]) & 0xFF
+    if hasattr(m, "g") and hasattr(m, "sec"):                          # a room cut from another layout keeps its blocks' behaviours
+        for y in range(m.h):                                           # (doors, stairs, mats), which packing by picture would lose
+            for x in range(m.w):
+                if m.g[y][x] >= 512 and (x, y) not in special and kit.pair(m.sec).attr(m.g[y][x]) & 0xFF:
+                    special[x, y] = kit.pair(m.sec).attr(m.g[y][x]) & 0xFF
     for q in getattr(m, "doors", ()):
         special[q] = MB_NON_ANIMATED_DOOR
     room = Packed(m, im)
