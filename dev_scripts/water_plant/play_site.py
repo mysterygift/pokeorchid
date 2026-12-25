@@ -20,7 +20,7 @@ from emu_lib import decode  # noqa: E402
 
 LOOKS = {"KantuFalls": {2: "Pegs", 3: "Digging", 4: "Building", 5: "WarmRiver", 6: "Stopped", 7: "Centre"},
          "NorthTosaReserve": {2: "Pegs", 3: "Digging", 4: "Wells", 5: "WarmPonds", 6: "Wells", 7: "FilledIn"}}
-SIGNS = {"SiteSign": (6,), "MapBoard": (7,), "Door": (4, 6, 7), "Peg": (2,), "Hole": (3, 7), "Shed": (4, 5, 6), "Pump": (4, 5, 6)}
+SIGNS = {"SiteSign": (6,), "MapBoard": (7,), "Door": (4, 6), "Peg": (2,), "Hole": (3, 7), "Shed": (4, 5, 6), "Pump": (4, 5, 6)}
 WAYS = {"KantuFalls": ((53, 39), (49, 42), (52, 60), (37, 56), (63, 41)), "NorthTosaReserve": ((28, 12), (27, 55), (20, 92))}
 V = "VAR_WATER_PLANT_STATE", "VAR_WATER_PLANT_TOWN"
 M = "MAP_KANTU_FALLS", "MAP_ROUTE304", "MAP_NORTH_TOSA_RESERVE"

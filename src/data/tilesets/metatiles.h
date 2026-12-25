@@ -712,3 +712,6 @@ const u16 gMetatileAttributes_KantuCaveIce[] = INCBIN_U16("data/tilesets/seconda
 
 const u16 gMetatiles_KantuCaveOpened[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_opened/metatiles.bin");
 const u16 gMetatileAttributes_KantuCaveOpened[] = INCBIN_U16("data/tilesets/secondary/kantu_cave_opened/metatile_attributes.bin");
+
+const u16 gMetatiles_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatiles.bin");
+const u16 gMetatileAttributes_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatile_attributes.bin");

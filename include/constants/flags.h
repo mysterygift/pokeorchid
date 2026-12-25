@@ -788,7 +788,7 @@
 #define FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT                        0x2D5 // FREE
 #define FLAG_HIDE_PETALBURG_CITY_WALLY                              0x2D6
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
-#define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8 // FREE
+#define FLAG_KANTU_COURTNEY_GOODBYE                                 0x2D8 // Orchid: Courtney has said goodbye at the visitor centre and walked out, W6c (was FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM)
 
 #define FLAG_KANTU_COURTNEY_DEFEATED                                0x2D9 // Orchid: Courtney is beaten in Kantu Cave's Spring and arrested, W6. Moves the water plant to WATER_PLANT_COURTNEY_BEATEN (was FLAG_UNUSED_0x2D9)
 

@@ -562,6 +562,7 @@ const u32 gObjectEventPic_BigCounter[] = INCGFX_U32("graphics/object_events/pics
 const u16 gObjectEventPal_BigCounter[] = INCGFX_U16("graphics/object_events/palettes/big_counter.pal", ".gbapal");
 const u32 gObjectEventPic_Looker[] = INCGFX_U32("graphics/object_events/pics/people/looker.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Looker[] = INCGFX_U16("graphics/object_events/palettes/looker.pal", ".gbapal");
+const u16 gObjectEventPal_CourtneyPlain[] = INCGFX_U16("graphics/object_events/palettes/courtney_plain.pal", ".gbapal");
 const u32 gObjectEventPic_PurpleMochi[] = INCGFX_U32("graphics/object_events/pics/misc/purple_mochi.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PurpleMochi[] = INCGFX_U16("graphics/object_events/palettes/purple_mochi.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");

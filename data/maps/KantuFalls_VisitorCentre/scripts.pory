@@ -1,0 +1,128 @@
+// The visitor centre at Kantu Falls (W6c, docs/orchid/water_plant.md "The visitor centre"). It opens at stage 7, behind the green door.
+// The room is sheet 14 (dev_scripts/water_plant/install_centre.py), with the right half of the back wall left bare for Professor Palm's findings.
+// Courtney is here once, in plain clothes. When she has said goodbye she leaves the sea plant's gauge on the falls model's rail
+const CENTRE_GAUGE = 0x27E          // the rail with the gauge on it: install_centre.py prints this block's number, and checks it against this
+const GAUGE_X = 12
+const GAUGE_Y = 9
+
+mapscripts KantuFalls_VisitorCentre_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_KANTU_COURTNEY_GOODBYE)) {
+            setmetatile(GAUGE_X, GAUGE_Y, CENTRE_GAUGE, TRUE)
+        }
+    }
+}
+
+script KantuFalls_VisitorCentre_EventScript_Clerk {
+    msgbox(format("It's you! There's nothing to sign this time. You just walk in."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_RangerFalls {
+    msgbox(format("Lotad carry smaller Pokémon across the pond. If the pond shrinks, nobody crosses.\p"
+                  "You don't have to keep away. You only have to notice them."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_RangerMarsh {
+    msgbox(format("A marsh holds on to the rain, so Moongrove doesn't flood. It asks for nothing."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_RangerPlain {
+    msgbox(format("Phanpy dig for water in the dry months, and everybody else drinks after them."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_RangerReef {
+    msgbox(format("Corsola only grow where the sea is clean. If you see one, we're doing well."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_RangerCave {
+    msgbox(format("Aron eat iron, so please take your cans home. They can't tell which are ours."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_Boy {
+    msgbox(format("I'm going to be a Ranger, or a Lotad. I haven't decided yet."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_Girl {
+    msgbox(format("Mum, that one's WATCHING us! Can we stay until it blinks?"), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_LittleBoy {
+    msgbox(format("That Wooper has a whole pond to itself. I only get the bath on Sundays."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_Dad {
+    msgbox(format("We only came in for the toilet. That was three hours ago."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_Mom {
+    msgbox(format("We walked all the way up from the road. Now none of them want to go home."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_TrainerF {
+    msgbox(format("I've caught one of these, and I never once asked what it eats."), MSGBOX_NPC)
+}
+
+script KantuFalls_VisitorCentre_EventScript_TrainerM {
+    msgbox(format("I came up here to see the falls. Now I can't stop reading the names."), MSGBOX_NPC)
+}
+
+// The wall of names: the petition, framed
+script KantuFalls_VisitorCentre_EventScript_Names {
+    msgbox(format("It's the petition, framed. Every page of it is on the wall."), MSGBOX_SIGN)
+    if (var(VAR_WATER_PETITION) == WATER_PETITION_FOR) {
+        msgbox(format("Your name is on page nine, under “for”. There's still a blot beside it."), MSGBOX_SIGN)
+    } elif (var(VAR_WATER_PETITION) == WATER_PETITION_AGAINST) {
+        msgbox(format("Your name is on page nine, under “against”. Somebody has drawn a Lotad beside it."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("There's an empty line on page nine. It's about the right length for your name."), MSGBOX_SIGN)
+    }
+}
+
+script KantuFalls_VisitorCentre_EventScript_Rail {
+    if (flag(FLAG_KANTU_COURTNEY_GOODBYE)) {
+        msgbox(format("A gauge from the sea plant lies on the rail. Its needle is on zero."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("Kantu Falls and the Reserve's ponds, in painted wood and glass."), MSGBOX_SIGN)
+    }
+}
+
+// Courtney, in front of the falls model, reading every label. Matt has gone by now: stage 7 waits for FLAG_WATER_PLANT_MATT
+script KantuFalls_VisitorCentre_EventScript_Courtney {
+    lock
+    faceplayer
+    msgbox(format("Courtney: You are early. I did not allow for that.\p"
+                  "They let me go. The Rangers spoke up for me. I did not plan for that.\p"
+                  "I showed them where to put the water, so that nobody has to dig.\p"
+                  "I used to think that a place was only safe with nobody in it."))
+    applymovement(LOCALID_CENTRE_COURTNEY, moves(face_left))
+    waitmovement(0)
+    msgbox(format("Courtney: That boy has been talking to a model Lotad for ten minutes.\p"
+                  "He will never build on a pond. No flood could have done that."))
+    applymovement(LOCALID_CENTRE_COURTNEY, moves(face_player))
+    waitmovement(0)
+    msgbox(format("Courtney: Shelly still rings every night to ask. Now I tell her what I had.\p"
+                  "Matt has gone, and for once nobody needs me to be on time.\p"
+                  "So I am going for a walk. I would like to see it all for myself."))
+    applymovement(LOCALID_CENTRE_COURTNEY, moves(face_up))
+    waitmovement(0)
+    playse(SE_CLICK)
+    setmetatile(GAUGE_X, GAUGE_Y, CENTRE_GAUGE, TRUE)
+    special(DrawWholeMapView)
+    delay(30)
+    applymovement(LOCALID_CENTRE_COURTNEY, moves(face_player))
+    waitmovement(0)
+    msgbox(format("Courtney: Goodbye, {PLAYER}. Thank you for being in the way."))
+    closemessage
+    // out along the rug to the door, round the player if they're in the way
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 10) {
+        applymovement(LOCALID_CENTRE_COURTNEY, moves(walk_right, walk_down * 5))
+    } else {
+        applymovement(LOCALID_CENTRE_COURTNEY, moves(walk_down * 5))
+    }
+    waitmovement(0)
+    playse(SE_EXIT)
+    removeobject(LOCALID_CENTRE_COURTNEY)
+    setflag(FLAG_KANTU_COURTNEY_GOODBYE)
+    release
+}

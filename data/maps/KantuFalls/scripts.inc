@@ -724,9 +724,6 @@ KantuFalls_EventScript_MapBoard_1:
 
 KantuFalls_EventScript_Door::
 # 355 "data/maps/KantuFalls/scripts.pory"
-	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
-	goto_if_eq KantuFalls_EventScript_Door_1
-# 357 "data/maps/KantuFalls/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_BUILDING
 	goto_if_ge KantuFalls_EventScript_Door_2
 	return
@@ -737,49 +734,50 @@ KantuFalls_EventScript_Door_1:
 	return
 
 KantuFalls_EventScript_Door_2:
-# 358 "data/maps/KantuFalls/scripts.pory"
-	msgbox KantuFalls_EventScript_Door_Text_1, MSGBOX_SIGN
+# 355 "data/maps/KantuFalls/scripts.pory"
+	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
+	goto_if_lt KantuFalls_EventScript_Door_1
 	return
 
 
 KantuFalls_EventScript_CentreRanger::
-# 364 "data/maps/KantuFalls/scripts.pory"
+# 362 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreRanger_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreBoy::
-# 368 "data/maps/KantuFalls/scripts.pory"
+# 366 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreBoy_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreGirl::
-# 372 "data/maps/KantuFalls/scripts.pory"
+# 370 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreGirl_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreParent::
-# 376 "data/maps/KantuFalls/scripts.pory"
+# 374 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreParent_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreLittleBoy::
-# 380 "data/maps/KantuFalls/scripts.pory"
+# 378 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreLittleBoy_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentrePicnicker::
-# 384 "data/maps/KantuFalls/scripts.pory"
+# 382 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentrePicnicker_Text_0, MSGBOX_NPC
 	return
 
 
 KantuFalls_EventScript_CentreCamper::
-# 388 "data/maps/KantuFalls/scripts.pory"
+# 386 "data/maps/KantuFalls/scripts.pory"
 	msgbox KantuFalls_EventScript_CentreCamper_Text_0, MSGBOX_NPC
 	return
 
@@ -1151,9 +1149,8 @@ KantuFalls_EventScript_Ranger_Text_0:
 
 KantuFalls_EventScript_SiteSign_Text_0:
 # 343 "data/maps/KantuFalls/scripts.pory"
-	.string "Tosa Water Board\n"
-	.string "Work here has stopped.\p"
-	.string "See you by the sea.$"
+	.string "Works stopped permanently.\n"
+	.string "- Tosa Water Board$"
 
 KantuFalls_EventScript_MapBoard_Text_0:
 # 349 "data/maps/KantuFalls/scripts.pory"
@@ -1162,46 +1159,41 @@ KantuFalls_EventScript_MapBoard_Text_0:
 
 KantuFalls_EventScript_Door_Text_0:
 # 356 "data/maps/KantuFalls/scripts.pory"
-	.string "The doors are shut. Somebody's moving\n"
-	.string "something heavy inside.$"
-
-KantuFalls_EventScript_Door_Text_1:
-# 358 "data/maps/KantuFalls/scripts.pory"
 	.string "The doorway's boarded up.$"
 
 KantuFalls_EventScript_CentreRanger_Text_0:
-# 364 "data/maps/KantuFalls/scripts.pory"
+# 362 "data/maps/KantuFalls/scripts.pory"
 	.string "This was going to be a pump house. Now\n"
 	.string "it's a visitor centre!\p"
 	.string "It'll show people what lives in the\n"
 	.string "Reserve, and why it needs looking after.$"
 
 KantuFalls_EventScript_CentreBoy_Text_0:
-# 368 "data/maps/KantuFalls/scripts.pory"
+# 366 "data/maps/KantuFalls/scripts.pory"
 	.string "That Lotad hasn't moved for an hour. I\n"
 	.string "haven't, either. I think I'm winning.$"
 
 KantuFalls_EventScript_CentreGirl_Text_0:
-# 372 "data/maps/KantuFalls/scripts.pory"
+# 370 "data/maps/KantuFalls/scripts.pory"
 	.string "The Marill keeps going under the little\n"
 	.string "waterfall and coming back out again!$"
 
 KantuFalls_EventScript_CentreParent_Text_0:
-# 376 "data/maps/KantuFalls/scripts.pory"
+# 374 "data/maps/KantuFalls/scripts.pory"
 	.string "We only came to look at the ponds. I've\n"
 	.string "been told we live here now.$"
 
 KantuFalls_EventScript_CentreLittleBoy_Text_0:
-# 380 "data/maps/KantuFalls/scripts.pory"
+# 378 "data/maps/KantuFalls/scripts.pory"
 	.string "When I grow up, I'm going to be a Ranger!\n"
 	.string "Or a Lotad.$"
 
 KantuFalls_EventScript_CentrePicnicker_Text_0:
-# 384 "data/maps/KantuFalls/scripts.pory"
+# 382 "data/maps/KantuFalls/scripts.pory"
 	.string "I signed for the plant, and I was wrong.\n"
 	.string "It's a much better place for a picnic.$"
 
 KantuFalls_EventScript_CentreCamper_Text_0:
-# 388 "data/maps/KantuFalls/scripts.pory"
+# 386 "data/maps/KantuFalls/scripts.pory"
 	.string "They dug those ponds for us, but the\n"
 	.string "Pokémon got here first!$"

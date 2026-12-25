@@ -540,7 +540,15 @@
       "flag": "FLAG_TEMP_WATER_SITE_HIDE_7"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 44,
+      "y": 50,
+      "elevation": 0,
+      "dest_map": "MAP_KANTU_FALLS_VISITOR_CENTRE",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [
     {
       "type": "trigger",

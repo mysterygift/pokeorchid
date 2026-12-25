@@ -185,7 +185,7 @@ In the emulator, on a test build of the same code: the launch from all four side
 
 Kantu Falls is look C, as the owner picked it: "Yes, use it". **Nobody asked the owner about the Reserve's wells by name.** They're in a commit of their own, so they can be left out.
 
-**Stage 7 at the falls is look C (18 December 2026),** after its perspective pass and three rounds with the owner: a timber hall between two wings, the hall's gable over the doors, all roofed in the Day Care's own red tiles from General's palette 1, with no thatch and no roof gardens ("Yes, install it"). Drawn by `centre_depth.py` (sheet 18) and installed by `install_site.py falls`: `gTileset_KantuFallsCentre`, 433 of 496 tiles; only stage 7's files changed. The visitors stand where the sheet has them: the boy and girl on the boardwalk by the ponds, the picnicker by the centre, the Lotad and Marill in the ponds. The door is still a sign until the room inside is built (W6c).
+**Stage 7 at the falls is look C (18 December 2026),** after its perspective pass and three rounds with the owner: a timber hall between two wings, the hall's gable over the doors, all roofed in the Day Care's own red tiles from General's palette 1, with no thatch and no roof gardens ("Yes, install it"). Drawn by `centre_depth.py` (sheet 18) and installed by `install_site.py falls`: `gTileset_KantuFallsCentre`, 433 of 496 tiles; only stage 7's files changed. The visitors stand where the sheet has them: the boy and girl on the boardwalk by the ponds, the picnicker by the centre, the Lotad and Marill in the ponds. The door opens into the room inside since W6c.
 
 | Stage | Kantu Falls | North Tosa Reserve |
 |---|---|---|
@@ -200,7 +200,7 @@ Kantu Falls is look C, as the owner picked it: "Yes, use it". **Nobody asked the
 - **Each stage is a layout of the same map,** picked by the map's own `ON_TRANSITION` with `setmaplayoutindex`. Stages 0 and 1 use the map's ordinary layout, which hasn't changed.
 - **The people of every stage are on the maps all the time.** `PlaceSite` in `src/water_plant.c` shows only this stage's, with `FLAG_TEMP_WATER_SITE_HIDE_1` to `_7` (`FLAG_TEMP_11` to `17`), on these two maps only. No new saved flags, variables or Trainers.
 - **The seven people at the falls who had nothing to say** have a line or two each now.
-- **The centre's doors are shut,** with a line about somebody moving something heavy inside. W6c puts the room behind them.
+- **The centre's door opens** at stage 7 and leads inside (W6c). Before that it's boarded up.
 
 ### Made up, not from the plan
 
@@ -307,12 +307,12 @@ With `play_opened.py`: at stage 4 the first room is its old map square for squar
 - **It sets** `FLAG_KANTU_COURTNEY_DEFEATED` (0x2D9, was `FLAG_UNUSED_0x2D9`) and moves the story straight to stage 6 (`WATER_PLANT_COURTNEY_BEATEN`), so the Peak and the falls are cold again on the way down. `src/water_plant.c` counts the flag for stage 6 too.
 - **The heater** says it's cold from then on, and can't be lit. The Melt Hall's and the Galleries' heaters still work as before.
 - **Wild Pokémon** on Kantu Peak and in all four cave rooms, day and night, Lv. 42 to 46, only from stage 6 (`WaterPlant_NoWildMonsYet`, called by `GetCurrentMapWildMonHeaderId`). Peak: Swinub, Snover, Sneasel, Golbat, Snorunt, Delibird (Noctowl at night), Piloswine, Abomasnow, Glalie, Bergmite, Absol, Avalugg (Weavile at night). Cave: Golbat, Snorunt, Swinub, Spheal, Sneasel, Bergmite (Sableye at night), Piloswine, Sealeo, Glalie, Cryogonal, Avalugg and Walrein (Froslass and Weavile at night).
-- **Kantu Falls at stage 6:** the boy is furious ("Who turned the river back off?"), and the Water Board's sign says "Work here has stopped. See you by the sea." The sage gives a **Never-Melt Ice** once Courtney has gone (`FLAG_KANTU_SAGE_NEVER_MELT_ICE`, 0x468, was `FLAG_UNUSED_0x468`), after Waterfall if the player hasn't had it yet.
+- **Kantu Falls at stage 6:** the boy is furious ("Who turned the river back off?"), and the Water Board's sign says "Works stopped permanently. - Tosa Water Board" (the owner's words, 18 December 2026) The sage gives a **Never-Melt Ice** once Courtney has gone (`FLAG_KANTU_SAGE_NEVER_MELT_ICE`, 0x468, was `FLAG_UNUSED_0x468`), after Waterfall if the player hasn't had it yet.
 
 ### Not built yet
 
 - **Shelly's lines about Courtney** in the Juran casino (the plan's "Shelly's side of it"). They belong to the casino's scenes, so they're left for whoever looks after them.
-- **Courtney's goodbye** at the visitor centre, and the room itself: W6c.
+- **Courtney's goodbye** at the visitor centre, and the room itself: built in W6c, below.
 - **Unit 2** isn't open yet, though Courtney names it: W7.
 
 ### Tested
@@ -322,7 +322,25 @@ In the emulator, with `play_courtney.py`, at stage 5 with the five heaters befor
 - **The red light:** BG palettes 2 to 11 lit, the heater's palette 12 as loaded. 60 steps in the room and no wild Pokémon.
 - **The scene,** from the trigger to the fade: every line in order, the battle won, the heater turned off and the room back to its own colours, the Rangers in place either side of her.
 - **Afterwards:** her flag and her Trainer's flag set, stage 6, all six heaters off, nobody left in the room, the heater "cold", and a wild Pokémon (a Sneasel, Lv. 42) within the next steps. Into the room again: nobody, no red, no scene. Kantu Peak's layout is the frozen one.
-- `play_site.py falls 67`: at stage 6 the sage gives HM07 and then the Never-Melt Ice, and the sign reads "Work here has stopped. See you by the sea."; stage 7 as before. `play_cave.py` still solves both rooms.
+- `play_site.py falls 67`: at stage 6 the sage gives HM07 and then the Never-Melt Ice, and the sign reads as it then did ("Work here has stopped. See you by the sea."; since changed); stage 7 as before. `play_cave.py` still solves both rooms.
 
 **Not tested:** the line for when Shelly has left Torrent; losing to her and coming back; the boy's stage 6 line; play at an ordinary pace.
+
+## W6c: the visitor centre's room, and Courtney's goodbye (18 December 2026)
+
+### What's built
+
+- **The room,** 21 x 16, is sheet 14 as the owner passed it, with one change: only the left window, so **the right half of the back wall is bare for Professor Palm's findings** (the story plan keeps that wall for them). Installed by `install_centre.py` as `gTileset_KantuFallsVisitorCentre` (417 of 496 tiles, 125 blocks) and `LAYOUT_KANTU_FALLS_VISITOR_CENTRE`, on General; the map is `MAP_KANTU_FALLS_VISITOR_CENTRE` in Kantu Peak's group, with the Lilycove Museum's music.
+- **Its colours.** The drawing has about 150 colours, most of them on the eleven little Pokémon, and a tileset has seven palettes. So palette 6 has what the models stand on (tables, floor), 7 the rest of the room, and 8 to 12 one model each. 63 colours are merged into the nearest one in the same place, the least noticed first, and the ones that still fit are put back. What changed, side by side: `mockups/14b_centre_colours.png`. The differences that show: Marill's red ear tips have gone, the names board's red lines are maroon (still clearly apart from the green), and the pink flowers are peach.
+- **The door at Kantu Falls opens** at stage 7: look C's green doors swing in, frames drawn from the shut door (`graphics/door_anims/kantu_falls_centre.png`, in `field_door.c`), and the square is walkable. Warp 0 at (44, 50) is the falls' first warp. The mat inside goes back out. `install_centre.py` makes the door's changes to stage 7's files, so run it again after `install_site.py falls`.
+- **The crowd: 13 people,** not the plan's 18. The game shows 16 people at once, the player and a following Pokémon included, and the whole room is on screen: so five Rangers (one at each model: the grassland's is new, the sheet had four), the clerk, two Trainers, three children and two parents. Courtney makes 14.
+- **Their lines** are the plan's. The Rangers each say their model's line, and the falls' Ranger adds "You don't have to keep away". New: a small boy at the marsh (Wooper's pond against his bath on Sundays), a mother ("now none of them want to go home"), and the second Trainer, reading the names.
+- **The wall of names:** a line about the petition, framed, then the player's own line by how they signed (`VAR_WATER_PETITION`), as the plan has them.
+- **Courtney,** in plain clothes (`OBJ_EVENT_GFX_COURTNEY_PLAIN`: woman 5's frames in the colours of `centre.py`, palette tag 0x1175), in front of the falls model. Talking to her: her ten lines, turning to the boy at the Lotad line. She leaves the gauge on the rail and walks out down the rug. `FLAG_KANTU_COURTNEY_GOODBYE` (0x2D8, was `FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM`).
+- **The gauge** is a second version of the rail's square (block 0x27E, `CENTRE_GAUGE` in the map's script, which `install_centre.py` checks), put down while she's there and on every visit after. The rail says "A gauge from the sea plant lies on the rail. Its needle is on zero."
+
+### Not built yet
+
+- **Professor Palm's findings** on the bare half of the wall: the research thread's to place.
+- Stage 7 needs Matt beaten (W7), so in an ordinary game nobody can reach the room yet.
 

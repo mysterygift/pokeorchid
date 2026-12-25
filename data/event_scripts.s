@@ -218,6 +218,7 @@ gStdScripts_End::
 	.include "data/maps/KantuCave_Galleries/scripts.inc"
 	.include "data/maps/KantuCave_MeltHall/scripts.inc"
 	.include "data/maps/KantuCave_Spring/scripts.inc"
+	.include "data/maps/KantuFalls_VisitorCentre/scripts.inc"
 	.include "data/maps/DampPath/scripts.inc"
 	.include "data/maps/SouthTosaReserve2/scripts.inc"
 	.include "data/maps/SouthTosaReserve3/scripts.inc"
