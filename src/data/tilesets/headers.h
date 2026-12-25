@@ -3102,3 +3102,15 @@ const struct Tileset gTileset_TVStudio =
     .metatileAttributes = gMetatileAttributes_TVStudio,
     .callback = NULL,
 };
+
+// The Night Safari's trails (dev_scripts/night_safari/install.py)
+const struct Tileset gTileset_NightSafari =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NightSafari,
+    .palettes = gTilesetPalettes_NightSafari,
+    .metatiles = gMetatiles_NightSafari,
+    .metatileAttributes = gMetatileAttributes_NightSafari,
+    .callback = NULL,
+};

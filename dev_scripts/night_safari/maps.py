@@ -9,7 +9,7 @@ Rainforest-Ridge road y -10..-9; Grassland-Ridge path x 70-71; Rainforest-Grove 
 import ns
 from kit import (R, bench, boardwalk_ew, boardwalk_ns, boulder, bridge_ew, bush, falls, fence_ew, feeder,
                  fire_ring, flowers, house, lamp, ledge_s, lily, log, lotus, mark, pine, reeds, rock, shelter, stump,
-                 tall_face, toadstools, trailmap, tree, willow)
+                 tall_face, toadstools, trailmap, tree, willow, sign, soil)
 
 
 def forest_edges(b, top=2, bottom=2, left=2, right=2, kind="forest"):
@@ -88,12 +88,11 @@ def plaza():
     boulder(b, 4, 3)
     lotus(b, 4, 9); lily(b, 6, 10, True); lily(b, 11, 9); reeds(b, 5, 10); reeds(b, 10, 9, False)
     # NE: berry garden, trail map, trees
-    for x in (24, 26, 28):
-        b.put(x, 5, [("g", 0x10C)], False)
+    soil(b, 24, 5); soil(b, 26, 5); b.veg[5][28] = "flowers"
     trailmap(b, 20, 8)
     tree(b, 22, 2); tree(b, 29, 7); pine(b, 26, 8); bush(b, 31, 10); bush(b, 23, 10)
     flowers(b, [(24, 7), (25, 7), (27, 7), (28, 4), (24, 3)])
-    lamps_on(b, [(16, 4), (16, 9), (19, 6), (3, 11), (9, 11), (26, 11), (32, 11), (8, 16), (22, 19)])
+    lamps_on(b, [(16, 4), (16, 9), (19, 6), (9, 11), (26, 11), (32, 11), (8, 16), (22, 19)])
     # the tram terminus
     tram_parked(b, 11, 14)
     shelter(b, 27, 14)
@@ -108,9 +107,10 @@ def plaza():
         b.veg[23][x] = "flowers"
     tree(b, 9, 18); bush(b, 2, 15); bush(b, 24, 17); bench(b, 22, 16, 2)
     mark(b, lodge[0], lodge[1], "warp", "Gate"); mark(b, rest[0], rest[1], "warp", "Rest House")
-    mark(b, 27, 6, "npc", "gardener"); mark(b, 26, 18, "npc", "ranger"); mark(b, 19, 15, "npc")
-    mark(b, 23, 8, "npc"); mark(b, 7, 4, "npc", "cameraman"); mark(b, 15, 10, "npc")
-    mark(b, 24, 5, "berry"); mark(b, 28, 5, "berry")
+    mark(b, 27, 6, "npc", "gardener"); mark(b, 25, 17, "npc", "ranger"); mark(b, 19, 15, "npc")
+    mark(b, 23, 8, "npc"); mark(b, 7, 4, "npc", "cameraman")
+    mark(b, 24, 5, "berry"); mark(b, 26, 5, "berry")
+    sign(b, 2, 11); sign(b, 19, 3); sign(b, 34, 11)
     b.open = [(2, 7, 15, 7)]                           # the lawn between the lookout's face and the pond
     b.starts = [(17, 0), (0, 12), (35, 12), lodge, rest, (9, 3)]
     densify(b)
@@ -164,9 +164,10 @@ def riverbank():
     log(b, 30, 31, 3, mossy=True); stump(b, 26, 22); toadstools(b, 38, 23); toadstools(b, 9, 16)
     boulder(b, 39, 4); rock(b, 24, 4); bush(b, 31, 22); bush(b, 40, 18); pine(b, 2, 9)
     feeder(b, 7, 15); feeder(b, 33, 25)
-    mark(b, 21, 24, "npc", "fisherman"); mark(b, 31, 28, "npc", "bug catcher"); mark(b, 37, 18, "npc", "ranger")
+    mark(b, 21, 24, "npc", "fisherman"); mark(b, 31, 28, "npc", "bug catcher"); mark(b, 40, 18, "npc", "ranger")
     mark(b, 4, 3, "item", "far bank"); mark(b, 38, 30, "hidden"); mark(b, 5, 12, "rare", "far bank patch")
     mark(b, 37, 19, "drop", "tram"); mark(b, 39, 20, "berry"); mark(b, 41, 20, "berry")
+    soil(b, 39, 20); soil(b, 41, 20); sign(b, 34, 16)
     b.starts = [(43, 12), (37, 19), (25, 4), (4, 12), (5, 3), (38, 3)]
     densify(b)
     return b
@@ -195,15 +196,17 @@ def rainforest():
     trail(b, [(36, 22), (40, 22), (40, 19)]); trail(b, [(30, 16), (36, 16), (36, 13)])
     # hills
     b.blob("hgt", 7, 8, 5.5, 5, 1, .1, 2); b.blob("hgt", 7, 7, 3.5, 3, 2, .1, 3)
-    b.blob("hgt", 36, 7, 5.5, 5, 1, .1, 4); b.blob("hgt", 37, 6, 3.5, 2.5, 2, .1, 5)
+    b.blob("hgt", 36, 7, 5.5, 5, 1, .1, 4)
+    b.rect("hgt", 36, 6, 39, 8, 0)                         # the glade: a hollow in the hilltop
     # the stream from the NE hill down through the middle clearing
     b.rect("ground", 32, 12, 33, 21, "water")
     blob_grass(b, 7, 22, 4, 2.5, "long", seed=4); blob_grass(b, 13, 21, 2, 1.5, "fern", seed=1)
     blob_grass(b, 27, 20, 3, 2, "fern", seed=6); blob_grass(b, 35, 19, 2.5, 1.5, "long", seed=2)
     blob_grass(b, 25, 9, 2.5, 2, "jungle", seed=1); blob_grass(b, 41, 24, 1.5, 2.5, "long", seed=3)
     blob_grass(b, 13, 27, 2, 1, "fern", seed=8)
+    b.rect("ground", 36, 6, 39, 8, "grass"); b.rect("veg", 36, 7, 39, 8, "tall")
     finish(b, "jungle")
-    for x, y, t in ((7, 12, 1), (6, 9, 2), (36, 11, 1), (37, 8, 2)):
+    for x, y, t in ((7, 12, 1), (6, 9, 2), (36, 11, 1), (37, 5, 1)):
         b.stair(x, y, t)
     falls(b, 31, 11, rows=0) if False else None
     bridge_ew(b, 10, 32, 6)
@@ -214,10 +217,11 @@ def rainforest():
     stump(b, 3, 22); fire_ring(b, 13, 17); log(b, 5, 25, 2); toadstools(b, 30, 23)
     feeder(b, 9, 21); feeder(b, 34, 21)
     mark(b, 24, 1, "story", "lookouts"); mark(b, 25, 1, "story")
-    mark(b, 21, 25, "drop", "tram"); mark(b, 8, 18, "npc", "hex maniac"); mark(b, 38, 5, "rare", "hilltop glade")
-    mark(b, 35, 4, "item", "hilltop"); mark(b, 3, 20, "hidden"); mark(b, 28, 17, "npc", "bug catcher")
+    mark(b, 21, 25, "drop", "tram"); mark(b, 8, 18, "npc", "hex maniac"); mark(b, 38, 7, "rare", "hilltop glade")
+    mark(b, 36, 7, "item", "hilltop glade"); mark(b, 3, 20, "hidden"); mark(b, 28, 17, "npc", "bug catcher")
     mark(b, 40, 20, "npc", "picnicker"); mark(b, 15, 18, "berry")
-    b.starts = [(17, 35), (43, 26), (24, 0), (21, 25), (37, 5), (6, 6)]
+    soil(b, 15, 18); sign(b, 14, 23)
+    b.starts = [(17, 35), (43, 26), (24, 0), (21, 25), (37, 7), (6, 6)]
     densify(b, kind="jungle")
     return b
 
@@ -236,29 +240,32 @@ def grassland():
     # the north: a long terrace in two steps west of the Ridge path, a mesa east of it
     b.poly("hgt", [(2, 2), (30, 2), (30, 7), (22, 7), (22, 9), (2, 9)], 1)
     b.poly("hgt", [(6, 2), (20, 2), (20, 5), (6, 5)], 2)
-    b.poly("hgt", [(37, 2), (46, 2), (46, 10), (40, 10), (40, 8), (37, 8)], 1)
-    trail(b, [(34, 0), (34, 11)], "sand"); trail(b, [(42, 10), (42, 16), (32, 16)], "pale", 1)
+    b.rect("hgt", 37, 2, 46, 10, 1)
+    b.rect("hgt", 40, 5, 43, 7, 0)                          # the mesa's hollow, ringed by a rim of rock
+    trail(b, [(34, 0), (34, 11)], "sand"); trail(b, [(42, 11), (42, 16), (32, 16)], "pale", 1)
     b.rect("ground", 20, 17, 25, 19, "water")
     b.rect("ground", 38, 18, 42, 20, "water")
     blob_grass(b, 8, 21, 6, 5, "tall", seed=2); blob_grass(b, 40, 22, 5.5, 5, "tall", seed=4)
     blob_grass(b, 23, 28, 8, 1.5, "tall", seed=1); blob_grass(b, 8, 11, 4, 1, "tall", seed=6)
     blob_grass(b, 42, 13, 3, 2, "long", seed=3); blob_grass(b, 26, 9, 3, 1, "tall", seed=5)
+    b.rect("veg", 40, 6, 43, 7, "tall")
     finish(b)
-    b.stair(28, 7); b.stair(13, 4); b.stair(42, 9)
+    b.stair(28, 7); b.stair(13, 4); b.stair(42, 10); b.stair(41, 4, 1)
     # ledges from the terrace's grass strip down to the road (row 10)
     ledge_s(b, 3, 11, 10)
     fence_ew(b, 17, 28, 15); fence_ew(b, 17, 28, 21)
     shelter(b, 4, 15)
-    lamps_on(b, [(3, 11) if False else (12, 11), (17, 11), (25, 11), (33, 14), (33, 22), (13, 19), (21, 26),
+    lamps_on(b, [(12, 11), (17, 11), (25, 11), (33, 14), (33, 22), (13, 19), (21, 26),
                  (28, 26), (2, 15)])
     tree(b, 17, 17); boulder(b, 27, 17); tree(b, 5, 26); tree(b, 35, 26); tree(b, 44, 15)
-    boulder(b, 10, 16); boulder(b, 43, 24); rock(b, 37, 16); rock(b, 6, 19); boulder(b, 9, 4); rock(b, 24, 3)
+    boulder(b, 10, 16); boulder(b, 43, 24); rock(b, 37, 16); boulder(b, 9, 4); rock(b, 24, 3)
     reeds(b, 38, 18); lily(b, 41, 19, True); reeds(b, 25, 19, False)
     feeder(b, 8, 22); feeder(b, 40, 24)
-    mark(b, 6, 19, "drop", "tram") if False else mark(b, 6, 19 - 0, "drop", "tram")
+    mark(b, 6, 19, "drop", "tram")
     mark(b, 13, 9, "npc", "camper"); mark(b, 24, 14, "npc", "pokéfan"); mark(b, 18, 25, "npc", "ranger")
-    mark(b, 4, 27, "item"); mark(b, 44, 4, "rare", "mesa"); mark(b, 7, 25, "berry"); mark(b, 45, 22, "hidden")
-    b.starts = [(0, 12), (34, 0), (20, 3), (44, 5), (8, 3)]
+    mark(b, 3, 26, "item"); mark(b, 42, 6, "rare", "mesa hollow"); mark(b, 7, 25, "berry")
+    soil(b, 7, 25); sign(b, 3, 19); mark(b, 45, 22, "hidden")
+    b.starts = [(0, 12), (34, 0), (20, 3), (42, 6), (8, 3)]
     densify(b)
     return b
 
@@ -300,7 +307,8 @@ def ridge():
     feeder(b, 18, 30); feeder(b, 38, 31)
     mark(b, 4, 28, "drop", "tram"); mark(b, 36, 9, "rare", "hidden meadow"); mark(b, 39, 7, "item")
     mark(b, 13, 18, "npc", "hiker"); mark(b, 22, 31, "npc", "black belt"); mark(b, 38, 18, "npc", "psychic")
-    mark(b, 7, 5, "npc", "trader"); mark(b, 20, 10, "hidden")
+    mark(b, 8, 5, "npc", "trader"); mark(b, 20, 10, "hidden")
+    sign(b, 5, 25)
     b.starts = [(0, 26), (26, 35), (4, 28), (36, 9), (9, 5), (38, 16)]
     densify(b)
     return b

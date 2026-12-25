@@ -940,6 +940,15 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_ColdStorage,
         .palettes = sDoorAnimPalettes_ColdStorage
     },
+    // The Night Safari's trails keep Tosa Port's door at its number, for the Gate
+    {
+        .metatileNum = METATILE_Slateport_Door,
+        .tileset = &gTileset_NightSafari,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Slateport,
+        .palettes = sDoorAnimPalettes_Slateport
+    },
     // Bura City's copy of gTileset_TosaPort keeps the same doors, and adds the TV studio's
     {
         .metatileNum = METATILE_Slateport_Door,

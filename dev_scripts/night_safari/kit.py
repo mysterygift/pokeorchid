@@ -214,3 +214,14 @@ def flowers(b, pts):
     for x, y in pts:
         if (x, y) not in b.props:
             b.put(x, y, [("g", 0x004)], True)
+
+
+def sign(b, x, y):
+    """General's wooden signpost (the vanilla route sign, 0x003), on lawn"""
+    b.put(x, y, [("g", 0x003)], False, note="sign")
+    b.signs = getattr(b, "signs", []) + [(x, y)]
+
+
+def soil(b, x, y):
+    """berry soil under a berry tree (the tree is an object, so the cell itself stays open)"""
+    b.put(x, y, [("g", 0x10C)], True, note="soil")

@@ -7,6 +7,7 @@
 #include "main.h"
 #include "pokeblock.h"
 #include "safari_zone.h"
+#include "night_safari.h"
 #include "script.h"
 #include "string_util.h"
 #include "tv.h"
@@ -58,6 +59,7 @@ void EnterSafariMode(void)
     IncrementGameStat(GAME_STAT_ENTERED_SAFARI_ZONE);
     SetSafariZoneFlag();
     ClearAllPokeblockFeeders();
+    NightSafari_ClearFeeders(); // Orchid
     gNumSafariBalls = 30;
     if (IS_FRLG)
         gSafariZoneStepCounter = 600;
@@ -72,6 +74,7 @@ void ExitSafariMode(void)
     TryPutSafariFanClubOnAir(sSafariZoneCaughtMons, sSafariZonePkblkUses);
     ResetSafariZoneFlag();
     ClearAllPokeblockFeeders();
+    NightSafari_ClearFeeders(); // Orchid
     gNumSafariBalls = 0;
     gSafariZoneStepCounter = 0;
 }
