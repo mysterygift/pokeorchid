@@ -155,7 +155,7 @@ text PalmQuests_Text_FindTunnels {
 }
 
 text PalmQuests_Text_FindPond {
-    format("PALM: A Politoed! Poliwhirl only change like that with a King's Rock, you know.\pTosa's Pokémon seem to react to a strange energy hidden in items like it. It needs more study than I can give it.\pI'm writing to my colleague Professor Elm at Johto University tonight. And the Moongrove fishers say something lovely hides in the marsh. This might help.", 168)
+    format("PALM: A Politoed! Poliwhirl only change like that with a King's Rock, you know.\pTosa's Pokémon seem to react to a strange energy hidden in items like it. It needs more study than I can give it.\pI'm writing to my colleague Professor Elm at Johto University tonight. And the Moongrove fishers say something lovely hides in the marsh. This might help.\pOh, and the Rangers say the frogs' hollow off the Reserve path is open again.", 168)
 }
 
 text PalmQuests_Text_FindWarning {
@@ -167,7 +167,7 @@ text PalmQuests_Text_FindWarningAfterBang {
 }
 
 text PalmQuests_Text_FindFarm {
-    format("PALM: Seng tells me your farm's coming along! How did the Pokémon take to it?\pThey've learnt to work so closely with people. It's lovely to see, but it's made life in the wild harder for them.\pPinestamp's market runs on Wednesdays and Saturdays, by the way. Go and see what the others grow.", 168)
+    format("PALM: Seng tells me your farm's coming along! How did the Pokémon take to it?\pThey've learnt to work so closely with people. It's lovely to see, but it's made life in the wild harder for them.\pThe Rangers want to try letting some go in a meadow in the South Reserve. Now they know what to watch for, they're opening it.", 168)
 }
 
 text PalmQuests_Text_FindSea {
@@ -411,4 +411,76 @@ script PalmQuests_EventScript_Stunfisk {
         msgbox(format("The Stunfisk wriggled off into the mud. It won't go far."))
     }
     release
+}
+
+// ---- The Ranger corners (dev_scripts/g7_palm_quests/install_corners.py; wild tables in src/research.c) ----
+// A Ranger stands in the gap until Palm has heard that quest, then beside it. Heard while the player is on the map, he steps
+// aside when spoken to.
+
+script PalmQuests_EventScript_PlaceHollowRanger {
+    setvar(VAR_0x8004, PALM_QUEST_POND)
+    special(PalmQuests_CornerOpen)
+    if (var(VAR_RESULT) == TRUE) {
+        setobjectxyperm(LOCALID_NTR_HOLLOW_RANGER, 18, 91)
+        setobjectmovementtype(LOCALID_NTR_HOLLOW_RANGER, MOVEMENT_TYPE_FACE_DOWN)
+    }
+    return
+}
+
+script PalmQuests_EventScript_PlaceMeadowRanger {
+    setvar(VAR_0x8004, PALM_QUEST_FARM)
+    special(PalmQuests_CornerOpen)
+    if (var(VAR_RESULT) == TRUE) {
+        setobjectxyperm(LOCALID_SOUTH_TOSA_MEADOW_RANGER, 48, 43)
+        setobjectmovementtype(LOCALID_SOUTH_TOSA_MEADOW_RANGER, MOVEMENT_TYPE_FACE_DOWN)
+    }
+    end
+}
+
+script PalmQuests_EventScript_HollowRanger {
+    lock
+    faceplayer
+    setvar(VAR_0x8004, PALM_QUEST_POND)
+    special(PalmQuests_CornerOpen)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("This hollow's shut for now. We think its pond is sick.\pProfessor Palm's been looking into the frogs. If they're well, we'll open it."))
+        release
+        end
+    }
+    msgbox(format("The frogs are singing in there again, so the hollow's open.\pThere are Pokémon in it you won't find anywhere else in Tosa."))
+    getobjectxy(LOCALID_NTR_HOLLOW_RANGER, CURRENT_POSITION, VAR_0x8005, VAR_0x8006)
+    if (var(VAR_0x8005) == 17 && var(VAR_0x8006) == 92) {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        setobjectxyperm(LOCALID_NTR_HOLLOW_RANGER, 18, 91)
+        setobjectxy(LOCALID_NTR_HOLLOW_RANGER, 18, 91)
+        turnobject(LOCALID_NTR_HOLLOW_RANGER, DIR_SOUTH)
+        setobjectmovementtype(LOCALID_NTR_HOLLOW_RANGER, MOVEMENT_TYPE_FACE_DOWN)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+    }
+    release
+    end
+}
+
+script PalmQuests_EventScript_MeadowRanger {
+    lock
+    faceplayer
+    setvar(VAR_0x8004, PALM_QUEST_FARM)
+    special(PalmQuests_CornerOpen)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("We'd like to let farm Pokémon go in this meadow.\pBut can they manage in the wild? Professor Palm's finding out."))
+        release
+        end
+    }
+    msgbox(format("The meadow's open! The Wooloo we let go are doing fine, as long as nobody chases them."))
+    getobjectxy(LOCALID_SOUTH_TOSA_MEADOW_RANGER, CURRENT_POSITION, VAR_0x8005, VAR_0x8006)
+    if (var(VAR_0x8005) == 47 && var(VAR_0x8006) == 44) {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        setobjectxyperm(LOCALID_SOUTH_TOSA_MEADOW_RANGER, 48, 43)
+        setobjectxy(LOCALID_SOUTH_TOSA_MEADOW_RANGER, 48, 43)
+        turnobject(LOCALID_SOUTH_TOSA_MEADOW_RANGER, DIR_SOUTH)
+        setobjectmovementtype(LOCALID_SOUTH_TOSA_MEADOW_RANGER, MOVEMENT_TYPE_FACE_DOWN)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+    }
+    release
+    end
 }

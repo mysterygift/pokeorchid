@@ -692,3 +692,6 @@ gSpecials::
 	def_special PalmQuests_CountHeard
 	def_special PalmQuests_IsHeard
 	def_special PalmQuests_IsBackFromTiksi
+	def_special PalmQuests_CornerOpen
+	def_special PalmQuests_DrawWall
+	def_special PalmQuests_ShowWallPhotos
