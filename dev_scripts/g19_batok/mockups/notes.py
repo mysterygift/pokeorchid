@@ -51,12 +51,12 @@ def main():
         'scene, the camera panning out over Tosa, or just a line from the hiker.'])
     y = section(x, y, 'Trainers', [
         'Today the five caves have no Trainers at all: one talking NPC and a placeholder sign each. The mockups place 34 Trainer spots, '
-        'which is an upper bound to trim from:',
-        '- West side (1F to 3F, before Meru\'s Gym): 10. Hikers, campers, picnickers, Black Belts, around Lv 11-15.',
-        '- East side (East 1F and 2F, open after the fifth Badge): 7. Around Lv 32-35.',
-        '- The new climb: 17 (East 3F 5, Lower Face 4, East 4F 2, Upper Face 5, Summit 1). Lv 34 at the foot to about Lv 40 at the top. '
-        'Experts, Rangers and Ace Trainers higher up.',
-        'All Emerald sprites (no FRLG-only ones). Slots come from the FREE marks in opponents.h. Today\'s talking NPCs stay on new squares, '
+        'and the owner wants all 34 (roster in plan_a/staged/TRAINERS.md):',
+        '- West side (1F to 3F, before Meru\'s Gym): 10. Hikers, Campers, Picnickers, a Kindler, a Ruin Maniac, Black Belts, Lv 12-16.',
+        '- East side (East 1F and 2F, open after the fifth Badge): 7. Lv 32-35.',
+        '- The new climb: 17 (East 3F 5, Lower Face 4, East 4F 2, Upper Face 5, Summit 1). Lv 35 at the foot to 39 on the Upper Face. '
+        'Experts, Rangers and Ace Trainers higher up; the Summit\'s Trainer waits for the owner.',
+        'All Emerald sprites (no FRLG-only ones: Ace Trainers use MAN_3 and WOMAN_5). No rematches. Slots come from the FREE marks in opponents.h. Today\'s talking NPCs stay on new squares, '
         'with the lines they have now. The placeholder signs go.'])
     y = section(x, y, 'Wild Pokemon', [
         'The plan keeps the species each cave has today: Zubat, Geodude, Roggenrola on the west side; Zubat, Geodude, Aron or Machop on '
@@ -98,13 +98,13 @@ def main():
     y = section(x, y, 'Picked (25 Dec)', [
         '- Plan A: 6 new maps (East 3F, Lower Face, East 4F, Upper Face, Crevice, Summit).',
         '- The White Rock is small, like the white rock in Mossdeep City: that one metatile, recoloured (V2).',
-        '- It stands in a nook at the east end of the Upper Face\'s top shelf: no map of its own.'])
+        '- It stands in a nook at the east end of the Upper Face\'s top shelf: no map of its own.',
+        '- The five caves there today re-laid as drawn.',
+        '- All 34 Trainer spots filled.'])
     y = section(x, y, 'Still for the owner to pick', [
-        '1. The cave layouts: as drawn, or which to change.',
-        '2. How many of the 34 Trainer spots to keep.',
-        '3. Who is at the summit: an Expert as drawn, or someone from the story.',
-        '4. The east side\'s wild levels (suggested Lv 32-42) and which species live in the water.',
-        '5. Weather and music outside: as Batok today (no weather, the Mt. Pyre tune), or wind and a route tune on the faces.'])
+        '1. Who is at the summit: an Expert as drawn, or someone from the story.',
+        '2. The east side\'s wild levels (suggested Lv 32-42) and which species live in the water.',
+        '3. Weather and music outside: as Batok today (no weather, the Mt. Pyre tune), or wind and a route tune on the faces.'])
     im = im.crop((0, 0, W, max(y, 1800) + 20))
     im.save(os.path.join(HERE, 'g19_4_notes.png'))
 
