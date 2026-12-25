@@ -117,4 +117,32 @@ In `dev_scripts/water_plant/mockups/`:
 - **Sheet 27** (`warehouses2.py`): Unit 3 lit and dark, with the Power Plant's turbine as the generator, its panel and lift door, and Inka Gym's raised floor as the mezzanine; Unit 1 with Inka Gym's crane on a rail over three bays, and the deck's containers (sheet 24b's) in two of them, one in front of the office stairs. All borrowed except the ladder.
 - **Sheet 28** (`ship_bridge.py`): the bridge V1 beside V2, the canteen, and the hold with its ladder. New pieces, V1 beside V2: the windows onto the rain (with a clear-view screen), a console, the wheel on its pedestal, the radar, and the ladder, which is used three times (the hold's short cut, the pump room, Unit 3). The rooms are the S.S. Tidal's own cells, worn; the canteen's serving counter is its long table, and the cook is the game's cook.
 
-Every room in the plan now has a mockup. Next, once the owner approves sheets 23b, 24b, 27 and 28: prove each puzzle by program (checking that the original's solution fails on the new layout), then build.
+- **Sheets 29, 30 and 31** (`fill.py`, `dress.py`, `newbits.py`): every room filled out, after the owner's "you need to fill these rooms out much more". Each puzzle is where it was, and the dressing keeps to the walls, the corners and the floor no puzzle uses, so no way through is blocked. It's borrowed first, lifted off the game's own rooms:
+  - from the airport tower: its consoles, radar, cabinets, cooler and sofas;
+  - from the punks' den: its drums, sofa and workbench;
+  - from the casino stores: their racking and cages;
+  - from the hawker centre: its stalls, as the galley;
+  - from the cold store: its ducts, fans and freezers;
+  - from elsewhere: the Changu café's coffee counter, the boiler hall's pipes and gauges, the switching station's switchboard, the station's drinks machine, the S.S. Tidal's lifebuoys, and the forklift.
+
+  On the ship they're worn to grey steel and rust. The new pieces, V1 beside V2 on sheet 31, are the shrink-wrapped stock, a grating, a tool rack, lockers, the captain's chair, a chart rack and trays.
+
+**Budget of the filled rooms**, counted without the people (first counts, from `fill.py`):
+
+- Unit 2, 30 x 20: 214 tiles (bare 77), 146 colours, 31 palettes by a greedy count (bare 10), 0 clashes
+- Unit 4, 28 x 18: 174 tiles (bare 69), 105 colours, 17 palettes by a greedy count (bare 7), 0 clashes
+- Unit 3, 26 x 18: 305 tiles (bare 171), 152 colours, 32 palettes by a greedy count (bare 18), 0 clashes
+- Unit 1, 30 x 20: 322 tiles (bare 150), 172 colours, 32 palettes by a greedy count (bare 11), 0 clashes
+- The hold: 259 tiles (bare 145), 61 colours, 17 palettes by a greedy count (bare 5), 0 clashes
+- The pump room: 363 tiles (bare 222), 55 colours, 18 palettes by a greedy count (bare 4), 0 clashes
+- The engine room: 252 tiles (bare 83), 47 colours, 13 palettes by a greedy count (bare 3), 0 clashes
+- The passage: 111 tiles (bare 82), 42 colours, 7 palettes by a greedy count (bare 4), 0 clashes
+- A cabin: 77 tiles (bare 60), 44 colours, 8 palettes by a greedy count (bare 6), 0 clashes
+- The bridge: 316 tiles (bare 196), 73 colours, 21 palettes by a greedy count (bare 9), 0 clashes
+- The canteen: 149 tiles (bare 31), 83 colours, 18 palettes by a greedy count (bare 2), 0 clashes
+
+No 8 x 8 tile has more than 15 colours, so there are no clashes, and every room is well under a secondary set's 512 tiles. Each map can have its own set, as the plants' rooms do.
+
+**Palettes are the risk.** The palette figures come from a quick greedy count, which is pessimistic: the bare rooms already count 2 to 18 that way, though they fit the game's 13. Even so, the dressing roughly doubles or triples every room. When a room is installed, every borrowed piece gets remapped onto the room's own colour ramps (the owner's rule for supplied art), and the real packer counts again. If a room still won't fit, its least useful pieces come out. The warehouses are furthest over, because their pieces come from the most places.
+
+Every room in the plan now has a mockup. Next, once the owner approves sheets 23b, 24b and 29 to 31: prove each puzzle by program (checking that the original's solution fails on the new layout), then build.
