@@ -1,0 +1,33 @@
+{
+ "after": {
+  "data/tilesets/secondary/tv_studio/palettes/00.pal": "6c3945e9fa87ed124341d4469e411893650fd0e283174a1d8a1c3c173560d9cb",
+  "data/tilesets/secondary/tv_studio/palettes/01.pal": "4337d5d58699ccbd65c173f8e8ae43c9e130fd7cb852546a39a79d7f6f56291a",
+  "data/tilesets/secondary/tv_studio/palettes/02.pal": "031bc9387c2a024899dc079f50b62ffe141ca6340bf1e754a86a9194e73cc99f",
+  "data/tilesets/secondary/tv_studio/palettes/03.pal": "d6178c9b358dd88d3812ae817ee3d40bfca591975a0d97853707dd1970d736f3",
+  "data/tilesets/secondary/tv_studio/palettes/04.pal": "c1f392856603da865d7b6eccea4c3382c8921acc40739c8ed7cc6bd27a94a8d2",
+  "data/tilesets/secondary/tv_studio/palettes/05.pal": "c99d0e3d59bee789d9faa3fe28efeb8f134261f635e7e6b1dc35fc4d8e525f67",
+  "data/tilesets/secondary/tv_studio/palettes/06.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tv_studio/palettes/07.pal": "fb5cb96be6a9c37f137d21d65affd28e676a3cffa12ab617644eb5e12677ec0e",
+  "data/tilesets/secondary/tv_studio/palettes/08.pal": "10754daf97058656ef300442d1209eb3b0c98f6e6146d1a3a66484b5b6e1b955",
+  "data/tilesets/secondary/tv_studio/palettes/09.pal": "4611b131603d66c5a868307ad1e1bfa8ed3de08fa3deb62a2f7a64808e4a487c",
+  "data/tilesets/secondary/tv_studio/palettes/10.pal": "f050ba3e9ec5e25b8d307d06ee00455f81764f2a80d8b7aaeb10fd104586c001",
+  "data/tilesets/secondary/tv_studio/palettes/11.pal": "7963c30456eaf36cc31ba7589424dd7bc1c60fca849fb6efabb6b0142f83e991",
+  "data/tilesets/secondary/tv_studio/palettes/12.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tv_studio/palettes/13.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tv_studio/palettes/14.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tv_studio/palettes/15.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tv_studio/tiles.png": "d916216a0659114c26320e9096c23f10ce7078bbe58ce8b29018210d634771d8",
+  "data/tilesets/secondary/tv_studio/metatiles.bin": "7faaf27806d1aadc70f6feff370b1c7ecbfa452c5851bbf0359c20ca5530103f",
+  "data/tilesets/secondary/tv_studio/metatile_attributes.bin": "4a67e2628833466bc7bca9bbb936ac1cdb1e3bd672a33312b760f51ae5ec87ca",
+  "data/tilesets/primary/building/palettes/00.pal": "6c3945e9fa87ed124341d4469e411893650fd0e283174a1d8a1c3c173560d9cb",
+  "data/tilesets/primary/building/palettes/01.pal": "4337d5d58699ccbd65c173f8e8ae43c9e130fd7cb852546a39a79d7f6f56291a",
+  "data/tilesets/primary/building/palettes/02.pal": "031bc9387c2a024899dc079f50b62ffe141ca6340bf1e754a86a9194e73cc99f",
+  "data/tilesets/primary/building/palettes/03.pal": "d6178c9b358dd88d3812ae817ee3d40bfca591975a0d97853707dd1970d736f3",
+  "data/tilesets/primary/building/palettes/04.pal": "c1f392856603da865d7b6eccea4c3382c8921acc40739c8ed7cc6bd27a94a8d2",
+  "data/tilesets/primary/building/palettes/05.pal": "c99d0e3d59bee789d9faa3fe28efeb8f134261f635e7e6b1dc35fc4d8e525f67",
+  "data/tilesets/primary/building/tiles.png": "355d5dc8625e332ceb34cbe685092d96540ece0b7a39293e493d27c02b6db300",
+  "data/tilesets/primary/building/metatiles.bin": "65e40fece49f8ed09a82b33c3d590716d9740581f087acd1359665331e4683f1",
+  "data/tilesets/primary/building/metatile_attributes.bin": "7a153a1748dc4bd03e621acad6c6b7e90c2d3acfc467a928ad23d21f34e73128",
+  "data/layouts/BuraCity_TVStudio_1F/map.bin": "9f50b0aac5e78c8c6e53f0cf05e9b17c97ad05f655e91b44552ba9298105a7b3"
+ }
+}
