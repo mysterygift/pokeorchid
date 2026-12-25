@@ -2886,3 +2886,27 @@ const struct Tileset gTileset_KantuFallsVisitorCentre =
     .metatileAttributes = gMetatileAttributes_KantuFallsVisitorCentre,
     .callback = NULL,
 };
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const struct Tileset gTileset_BattleGarden =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleGarden,
+    .palettes = gTilesetPalettes_BattleGarden,
+    .metatiles = gMetatiles_BattleGarden,
+    .metatileAttributes = gMetatileAttributes_BattleGarden,
+    .callback = NULL,
+};
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const struct Tileset gTileset_BattleGardenPavilion =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleGardenPavilion,
+    .palettes = gTilesetPalettes_BattleGardenPavilion,
+    .metatiles = gMetatiles_BattleGardenPavilion,
+    .metatileAttributes = gMetatileAttributes_BattleGardenPavilion,
+    .callback = NULL,
+};

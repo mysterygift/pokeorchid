@@ -13,7 +13,7 @@
 #define ORCHID_GARDEN_BATTLES_PER_SET  7
 #define ORCHID_GARDEN_SILVER_BATTLE    21 // the Head Gardener ends set 3...
 #define ORCHID_GARDEN_GOLD_BATTLE      49 // ...and set 7
-#define ORCHID_GARDEN_INNER_MAX_Y      9  // BattleGarden_Field rows 0-9 are the inner beds
+#define ORCHID_GARDEN_DEPTHS          3  // inner beds: none in the Meadow, 1 in 3 in the Lotus pond, 2 in 3 in the Rainforest, all in the Orchid garden
 #define ORCHID_GARDEN_OUTER_SLOTS      8  // species in each run's outer beds...
 #define ORCHID_GARDEN_INNER_SLOTS      5  // ...and inner beds
 
@@ -39,6 +39,7 @@ void OrchidGarden_GetCatchStatus(void);
 void OrchidGarden_EndCatchPhase(void);
 void OrchidGarden_PrepareBattle(void);
 void OrchidGarden_WinBattle(void);
+void OrchidGarden_GetBattleInSet(void);
 void OrchidGarden_GetSets(void);
 void OrchidGarden_EndRun(void);
 

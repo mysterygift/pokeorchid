@@ -723,3 +723,11 @@ const u16 gMetatileAttributes_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary
 
 const u16 gMetatiles_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatiles.bin");
 const u16 gMetatileAttributes_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatile_attributes.bin");
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const u16 gMetatiles_BattleGarden[] = INCBIN_U16("data/tilesets/secondary/battle_garden/metatiles.bin");
+const u16 gMetatileAttributes_BattleGarden[] = INCBIN_U16("data/tilesets/secondary/battle_garden/metatile_attributes.bin");
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const u16 gMetatiles_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatiles.bin");
+const u16 gMetatileAttributes_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatile_attributes.bin");

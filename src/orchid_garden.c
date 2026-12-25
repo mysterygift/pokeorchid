@@ -3,11 +3,13 @@
 // (SavePlayerParty) and every set starts from an empty party: no loaners, even below three.
 //   run.progress = court battles won this run; set = progress / 7
 //   run.data[GARDEN_PHASE] = catching or battling
-// Catch phase: Safari rules on BattleGarden_Field. Every wild Pokémon is a full set from the Orchid
-// competitive pool (gOrchidFactoryMons), at the flat level, so whatever you catch is ready to battle.
-// Each set's beds are drawn from the run seed: tiers 1-2 in the outer beds, tiers 3-4 inside the hedge.
-// Battle phase: frontier trainers with tier 3-4 teams on BattleGarden_Court; the Head Gardener (the
-// Pike's Brain slot) closes sets 3 and 7.
+// Catch phase: Safari rules through four walled gardens (BattleGarden_Meadow, _LotusPond, _Rainforest,
+// _OrchidGarden). Every wild Pokémon is a full set from the Orchid competitive pool (gOrchidFactoryMons),
+// at the flat level, so whatever you catch is ready to battle. Each set's beds are drawn from the run seed:
+// tiers 1-2 in the outer beds, tiers 3-4 in the inner ones, and the farther in you are, the more of the
+// inner ones you meet (none in the Meadow, all in the Orchid garden).
+// Battle phase: frontier trainers with tier 3-4 teams, battles 1-6 of a set at BattleGarden_Pavilion and
+// battle 7 in BattleGarden_Glasshouse, where the Head Gardener (the Pike's Brain slot) closes sets 3 and 7.
 #include "global.h"
 #include "battle.h"
 #include "battle_frontier.h"
@@ -24,6 +26,7 @@
 #include "safari_zone.h"
 #include "string_util.h"
 #include "constants/battle_frontier.h"
+#include "constants/maps.h"
 #include "constants/orchid_factory.h"
 #include "constants/trainers.h"
 
@@ -84,10 +87,24 @@ u16 OrchidGarden_GetBedSet(bool32 inner, u32 slot)
     return first + OrchidFacility_PermutedIndex(slot, last - first + 1, key);
 }
 
-// CreateWildMon hook during the catch phase: pick a slot of the bed the player is standing in
+// How far into the gardens you are: 0 in the Meadow, 1 the Lotus pond, 2 the Rainforest, 3 the Orchid garden
+static u32 GardenDepth(void)
+{
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_BATTLE_GARDEN_MEADOW))
+        return 0;
+    switch (gSaveBlock1Ptr->location.mapNum)
+    {
+    case MAP_NUM(MAP_BATTLE_GARDEN_LOTUS_POND):    return 1;
+    case MAP_NUM(MAP_BATTLE_GARDEN_RAINFOREST):    return 2;
+    case MAP_NUM(MAP_BATTLE_GARDEN_ORCHID_GARDEN): return 3;
+    default:                                       return 0;
+    }
+}
+
+// CreateWildMon hook during the catch phase: an outer or inner bed's slot, by how far in you are
 void OrchidGarden_CreateWildMon(void)
 {
-    bool32 inner = gSaveBlock1Ptr->pos.y <= ORCHID_GARDEN_INNER_MAX_Y;
+    bool32 inner = Random() % ORCHID_GARDEN_DEPTHS < GardenDepth();
     u32 slot = Random() % (inner ? ORCHID_GARDEN_INNER_SLOTS : ORCHID_GARDEN_OUTER_SLOTS);
     const struct TrainerMon *set = &gOrchidFactoryMons[OrchidGarden_GetBedSet(inner, slot)];
     u32 level = OrchidFacility_GetFlatLevel(gSaveBlock3Ptr->facilityRun.lvlMode);
@@ -318,6 +335,12 @@ void OrchidGarden_WinBattle(void)
         gSpecialVar_Result = ORCHID_GARDEN_NEXT_BATTLE;
 }
 
+// VAR_RESULT = battles won so far in this set (6: the glasshouse is next)
+void OrchidGarden_GetBattleInSet(void)
+{
+    gSpecialVar_Result = gSaveBlock3Ptr->facilityRun.progress % ORCHID_GARDEN_BATTLES_PER_SET;
+}
+
 // STR_VAR_1 = sets cleared this run, VAR_RESULT = the same
 void OrchidGarden_GetSets(void)
 {
@@ -333,7 +356,7 @@ void OrchidGarden_EndRun(void)
     OrchidFacility_EndRun();
 }
 
-// Debug menu: the Head Gardener's silver (battle 21) or gold (battle 49) battle on the court.
+// Debug menu: the Head Gardener's silver (battle 21) or gold (battle 49) battle.
 void OrchidGarden_DebugSetupBrain(bool32 gold)
 {
     OrchidFacility_StartRun(ORCHID_FACILITY_GARDEN, FRONTIER_LVL_50);

@@ -86,7 +86,9 @@ def bridge_v(n):
 
 
 class Garden:
-    """a map in the making: ground from a text grid, then pieces and drawings over it"""
+    """a map in the making: ground from a text grid, then pieces and drawings over it. What is under each cell (base), which
+    drawing covers each pixel (art) and which pixels are shadow (shade) are kept for install_gardens.py"""
+    SPRITES = True                                       # the mockups show people; the installer turns them off
     GROUND = {".": 0x001, ",": 0x00D, ";": 0x015, "f": 0x004, "W": 0x001, "o": 0x00D}
 
     def __init__(self, name, rows, wall=4, sides=True, bottom=2):
@@ -101,6 +103,8 @@ class Garden:
         self.name, self.rows, self.wall = name, rows, wall
         self.w, self.h = len(self.rows[0]), len(self.rows)
         self.img = Image.new("RGBA", (self.w * 16, self.h * 16))
+        self.base = [[None] * self.w for _ in range(self.h)]
+        self.art, self.shade = {}, set()
         self.used = {"existing": set(), "new": set()}
         for y in range(self.h):
             for x in range(self.w):
@@ -134,6 +138,7 @@ class Garden:
         im = Image.new("RGB", (16, 16))
         pair.render_meta(im, n, 0, 0)
         self.img.paste(im, (x * 16, y * 16))
+        self.base[y][x] = (pair, n)
 
     def put(self, name, x, y, piece=None):
         pair, grid = piece or PIECES[name]
@@ -155,11 +160,18 @@ class Garden:
             for x, y in shade:
                 if 0 <= px + x < self.img.width and 0 <= py + y < self.img.height:
                     p[px + x, py + y] = (24, 32, 64, 70)
+                    self.shade.add((px + x, py + y))
             self.img.alpha_composite(sh)
         self.img.alpha_composite(art_img(a), (px, py))
+        for y in range(a.h):
+            for x in range(a.w):
+                if a.px[y][x] is not None and 0 <= px + x < self.img.width and 0 <= py + y < self.img.height:
+                    self.art[(px + x, py + y)] = name
         self.used["new"].add(name)
 
     def sprite(self, path, x, y, frame=0):
+        if not self.SPRITES:
+            return
         im = Image.open(path).convert("RGBA")
         pal = Image.open(path)
         idx = pal.load()
@@ -455,9 +467,9 @@ def glass_wall(width, v2=True):
             else:
                 c = GLASS[2] if v2 else GLASS[1]
                 if v2:
-                    if (x + y) % 23 < 2 and y < 36:
-                        c = GLASS[0]                                 # reflections
-                    elif 12 < y < 40 and ((x // 7) % 3 == 0) and y > 26 + (x % 7):
+                    if (x + y) % 16 < 2 and y < 36:
+                        c = GLASS[0]                                 # reflections, repeating every pane so the tiles do too
+                    elif 12 < y < 40 and x % 16 >= 9 and y > 26 + (x % 16 - 9):
                         c = GLASS[3]                                 # palms outside
                     elif y > 37:
                         c = GLASS[3]
@@ -583,7 +595,7 @@ def glass_side(h, right=False, v2=True):
                 c = (FRAME[0] if (y % 32 == 0 or X == 24) else FRAME[2]) if v2 else FRAME[1]
             else:
                 c = GLASS[2] if v2 else GLASS[1]
-                if v2 and (X + y) % 19 < 2:
+                if v2 and (X + y) % 16 < 2:
                     c = GLASS[0]
                 elif v2 and X < 10:
                     c = GLASS[3]                                     # the far edge, darker
@@ -710,7 +722,7 @@ def glass_front(width, g0, g1, v2=True):
                 c = (FRAME[0] if x % 16 == 0 else FRAME[2]) if v2 else FRAME[1]
             else:
                 c = GLASS[2] if v2 else GLASS[1]
-                if v2 and (x + y) % 19 < 2:
+                if v2 and (x + y) % 16 < 2:
                     c = GLASS[0]
             a.put(x, y, c)
     return a
@@ -930,7 +942,9 @@ def build():
 
 
 def mist(g):
-    """the glasshouse's mist: soft white bands drifting across, thickest by the fall"""
+    """the glasshouse's mist: soft white bands drifting across, thickest by the fall. Mockups only: the game leaves it out, as both of its fogs wash the glasshouse out"""
+    if not g.SPRITES:
+        return
     import math
     m = Image.new("RGBA", g.img.size, (0, 0, 0, 0))
     p = m.load()

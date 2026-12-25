@@ -5452,3 +5452,49 @@ const u16 gTilesetPalettes_KantuFallsVisitorCentre[][16] =
     INCGFX_U16("data/tilesets/secondary/kantu_falls_visitor_centre/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/kantu_falls_visitor_centre/palettes/15.pal", ".gbapal"),
 };
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const u32 gTilesetTiles_BattleGarden[] = INCGFX_U32("data/tilesets/secondary/battle_garden/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_BattleGarden[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden/palettes/15.pal", ".gbapal"),
+};
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const u32 gTilesetTiles_BattleGardenPavilion[] = INCGFX_U32("data/tilesets/secondary/battle_garden_pavilion/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_BattleGardenPavilion[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/battle_garden_pavilion/palettes/15.pal", ".gbapal"),
+};
