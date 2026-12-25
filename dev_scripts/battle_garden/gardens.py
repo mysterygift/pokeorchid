@@ -87,8 +87,13 @@ class Garden:
     """a map in the making: ground from a text grid, then pieces and drawings over it"""
     GROUND = {".": 0x001, ",": 0x00D, ";": 0x015, "f": 0x004, "W": 0x001, "o": 0x00D}
 
-    def __init__(self, name, rows, wall=4):
-        rows = ["." * len(rows[0])] * wall + list(rows)
+    def __init__(self, name, rows, wall=4, sides=True, bottom=2):
+        rows = list(rows)
+        if sides:                                        # a wall cell down each side
+            rows = ["|" + r + "|" for r in rows]
+        last = rows[-1]
+        rows = ["." * len(rows[0])] * wall + rows + ["".join(c if c == "s" else "|" if c == "|" else "." for c in last)] * bottom
+        self.ox, self.bottom = (1 if sides else 0), bottom
         for r in rows:
             assert len(r) == len(rows[0]), (name, r)
         self.name, self.rows, self.wall = name, rows, wall
@@ -119,7 +124,7 @@ class Garden:
                 return 0x016
             return 0x0C6
         if c in "YG":                                    # General's round trees, two by two, tops on odd rows (under the wall)
-            return [[0x1D4, 0x1D5], [0x1DC, 0x1DD]][(y - self.wall) % 2][x % 2] if c == "Y" else 0x001
+            return [[0x1D4, 0x1D5], [0x1DC, 0x1DD]][(y - self.wall) % 2][(x - self.ox) % 2] if c == "Y" else 0x001
         return self.GROUND.get(c, 0x001)
 
     def meta(self, x, y, n, pair=GEN):
@@ -129,14 +134,18 @@ class Garden:
 
     def put(self, name, x, y, piece=None):
         pair, grid = piece or PIECES[name]
+        x += self.ox
         for j, row in enumerate(grid):
             for i, n in enumerate(row):
                 if n is not None:
                     self.meta(x + i, y + j, n, pair)
         self.used["existing"].add(name)
 
-    def draw(self, name, a, px, py, shade=()):
-        """a new drawing (Art), pasted at pixel px, py, with its shadow as a darkening of what is under it"""
+    def draw(self, name, a, px, py, shade=(), absolute=False):
+        """a new drawing (Art), pasted at pixel px, py (inside the side walls unless absolute), with its shadow as a darkening of
+        what is under it"""
+        if not absolute:
+            px += self.ox * 16
         if shade:
             sh = Image.new("RGBA", self.img.size, (0, 0, 0, 0))
             p = sh.load()
@@ -157,7 +166,7 @@ class Garden:
             for i in range(16):
                 if idx[frame * 16 + i, j] == 0:
                     p[i, j] = (0, 0, 0, 0)
-        self.img.alpha_composite(im, (x * 16, (y + self.wall) * 16 - 16))
+        self.img.alpha_composite(im, ((x + self.ox) * 16, (y + self.wall) * 16 - 16))
 
 
 # ================================================================== new pieces. v2 = the perspective and shading pass
@@ -512,7 +521,9 @@ def pieces_sheet():
                  ("Orchid arch", on(path_img(48, 64), *orchid_arch(v))),
                  ("Pavilion", on(ground_img(80, 80, 0x001), pavilion(v))),
                  ("Glasshouse wall", on(ground_img(64, 48, 0x001), glass_wall(64, v))),
-                 ("Glass side", on(ground_img(32, 64, 0x001), glass_side(64, False, v)))]
+                 ("Glass side", on(ground_img(32, 64, 0x001), glass_side(64, False, v))),
+                 ("Side wall", on(ground_img(32, 64, 0x001), side_wall(64, v), {(16 + i, y) for i in range(3) for y in range(64)} if v else ())),
+                 ("Near wall, gateway", on(path_img(80, 48), *bottom_wall(80, 16, 48, v)))]
         rows.append(cells)
     S = 3
     colw = [max(130, max(r[i][1].width for r in rows) * S + 24) for i in range(len(rows[0]))]
@@ -577,6 +588,96 @@ def glass_side(h, right=False, v2=True):
                     c = GLASS[0]
                 elif v2 and X < 10:
                     c = GLASS[3]                                     # the far edge, darker
+            a.put(x, y, c)
+    return a
+
+
+def side_wall(h, v2=True):
+    """a side wall seen from above: it runs away from us edge-on, so only its tiled top shows, 16 px across. v2: the ridge, rolls
+    running across each slope, the west slope lit and the east one in shade, round tile ends along both eaves"""
+    a = Art(16, h)
+    for y in range(h):
+        i = y % 4
+        for x in range(16):
+            if not v2:
+                c = TILE[3] if x in (0, 15) else TILE[0] if x in (7, 8) else TILE[1] if i else TILE[2]
+            elif x == 0 or x == 15:
+                c = TILE[1] if i in (1, 2) else TILE[3]                 # tile ends
+            elif x in (7, 8):
+                c = TILE[0] if x == 7 else TILE[1]                       # ridge
+            elif x < 7:
+                c = (TILE[0], TILE[1], TILE[1], TILE[2])[i]              # lit slope
+            else:
+                c = (TILE[1], TILE[2], TILE[3], TILE[3])[i]              # shaded slope
+            a.put(x, y, c)
+    return a
+
+
+def bottom_wall(width, g0, g1, v2=True):
+    """the near wall, seen from outside and above: its tiled top, then a band of its outer face, cut by a gateway between two
+    square piers with tiled caps. The face is foreshortened, as the near walls of Gen 3 rooms are"""
+    H = 32
+    a = Art(width, H + 10)
+    top = 10
+    for x in range(width):
+        if g0 - 16 <= x < g1 + 16:
+            continue
+        i = x % 4
+        for y in range(top, top + 3):                                   # far slope, away from us
+            a.put(x, y, TILE[2] if v2 else TILE[1])
+        a.put(x, top + 3, TILE[0] if v2 else TILE[1])                 # ridge
+        for y in range(top + 4, top + 8):
+            a.put(x, y, ((TILE[0], TILE[1], TILE[2], TILE[3])[i]) if v2 else (TILE[1] if i else TILE[3]))
+        a.put(x, top + 8, (TILE[1] if i in (1, 2) else TILE[3]) if v2 else TILE[3])
+        for y in range(top + 9, top + 28):
+            a.put(x, y, (PLASTER[3] if y < top + 11 else PLASTER[1]) if v2 else PLASTER[1])
+        for y in range(top + 28, top + 32):
+            c = STONE[1] if y == top + 28 else STONE[3] if y == top + 31 else STONE[2]
+            if v2 and x % 12 == 0 and top + 28 < y < top + 31:
+                c = STONE[3]
+            a.put(x, y, c)
+    for px in (g0 - 16, g1):                                           # the piers, a little taller than the wall
+        for y in range(0, 6):                                          # cap: a small hipped top
+            for x in range(16):
+                inset = max(0, 3 - y) if v2 else 0
+                if inset <= x < 16 - inset:
+                    c = (TILE[0] if x < 8 else TILE[2]) if v2 else TILE[1]
+                    if y == 5:
+                        c = TILE[3]
+                    a.put(px + x, y, c)
+        for y in range(6, H + 6):
+            for x in range(1, 15):
+                c = PLASTER[0] if (v2 and x < 4) else PLASTER[2] if (v2 and x > 11) else PLASTER[1]
+                if y < 8 and v2:
+                    c = PLASTER[3]                                     # under the cap
+                if y >= H + 2:
+                    c = STONE[2] if y < H + 5 else STONE[3]
+                a.put(px + x, y, c)
+        a.put(px, 6, TILE[3]), a.put(px + 15, 6, TILE[3])
+    sh = set()
+    return a, sh
+
+
+def glass_front(width, g0, g1, v2=True):
+    """the glasshouse's near side, from inside: the rail along its top, panes, the kerb, and a doorway with a white frame"""
+    a = Art(width, 32)
+    for x in range(width):
+        door = g0 <= x < g1
+        for y in range(32):
+            if door:
+                if x in (g0, g0 + 1, g1 - 2, g1 - 1) or y < 3:
+                    a.put(x, y, FRAME[0] if (x in (g0, g1 - 2) or y == 0) else FRAME[2])
+                continue
+            if y < 3:
+                c = FRAME[0] if y == 0 else FRAME[1] if v2 else FRAME[1]
+            elif y >= 26:
+                c = STONE[1] if y == 26 else STONE[3] if y == 31 else STONE[2]
+            elif x % 16 in (0, 1):
+                c = (FRAME[0] if x % 16 == 0 else FRAME[2]) if v2 else FRAME[1]
+            else:
+                c = GLASS[2] if v2 else GLASS[1]
+                if v2 and (x + y) % 19 < 2:
+                    c = GLASS[0]
             a.put(x, y, c)
     return a
 
@@ -705,12 +806,30 @@ def orchids(g):
         for x, ch in enumerate(r):
             if ch == "o":
                 a, sh = orchid_tuft(x * 31 + y * 7)
-                g.draw("orchids", a, x * 16, y * 16, sh)
+                g.draw("orchids", a, x * 16, y * 16, sh, absolute=True)
 
 
-def gate(g, gx=192, word="aeo"):
-    w, sh = moon_wall(g.w * 16, [gx], word=word)
-    g.draw("moon gate wall", w, 0, 0, sh)
+def gate(g, gx=None, word="aeo"):
+    w, sh = moon_wall(g.w * 16, [g.w * 8 if gx is None else gx + g.ox * 16], word=word)
+    g.draw("moon gate wall", w, 0, 0, sh, absolute=True)
+    enclose(g)
+
+
+def gap_of(g):
+    """the pixel columns of the way out at the foot of the map (the path's cells in the last row)"""
+    xs = [x for x, c in enumerate(g.rows[-1]) if c == "s"]
+    return xs[0] * 16, (xs[-1] + 1) * 16
+
+
+def enclose(g, v2=True):
+    """the side walls' copings from the top wall to the bottom, then the bottom wall with its gateway"""
+    H = g.h * 16
+    side = side_wall(H, v2)
+    for x in (0, g.w * 16 - 16):
+        sh = {(16 + i, y) for i in range(3) for y in range(64, H - 32)} if x == 0 and v2 else set()
+        g.draw("side and bottom walls", side, x, 0, sh, absolute=True)
+    a, sh = bottom_wall(g.w * 16, *gap_of(g), v2=v2)
+    g.draw("side and bottom walls", a, 0, H - a.h, sh, absolute=True)
 
 
 def build():
@@ -763,10 +882,11 @@ def build():
     out.append((g, "You pick your team here, then battle on the terrace in front of the pavilion. The far gate opens to the "
                    "glasshouse after the sixth win."))
 
-    g = Garden("6  Glasshouse (Linden)", GLASS_H, wall=3)
+    g = Garden("6  Glasshouse (Linden)", GLASS_H, wall=3, sides=False)
     g.draw("glasshouse wall", glass_wall(g.w * 16), 0, 0)
-    g.draw("glasshouse wall", glass_side(g.h * 16 - 48), 0, 48)
-    g.draw("glasshouse wall", glass_side(g.h * 16 - 48, True), g.w * 16 - 32, 48)
+    g.draw("glasshouse wall", glass_side(g.h * 16 - 48 - 32), 0, 48)
+    g.draw("glasshouse wall", glass_side(g.h * 16 - 48 - 32, True), g.w * 16 - 32, 48)
+    g.draw("glasshouse front", glass_front(g.w * 16, *gap_of(g)), 0, g.h * 16 - 32, absolute=True)
     mist(g)
     falls(g, 10, 4, 0, 3)
     g.sprite(os.path.join(PEOPLE, "linden.png"), 11, 6, 0)
@@ -794,8 +914,8 @@ def overview(maps, S=2):
     sheet = Image.new("RGB", (cols * (W * S + 30) + 30, 110 + 2 * (H * S + 120)), (34, 49, 42))
     d = ImageDraw.Draw(sheet)
     d.text((30, 18), "The Battle Garden: route A, catch first then battle", fill=(238, 244, 232), font=font(28))
-    d.text((30, 58), "Each garden is its own map, joined by moon gates. Existing tiles throughout; new pieces (on the pieces "
-                     "sheet) are the moon gate, lotus, orchids, orchid arch, pavilion and glass.", fill=(180, 198, 186), font=font(16))
+    d.text((30, 58), "Each garden is its own map, walled all round and joined by moon gates. Existing tiles throughout; new pieces (on the pieces "
+                     "sheet) are the moon gate, lotus, orchids, orchid arch, pavilion, glass and the walls.", fill=(180, 198, 186), font=font(16))
     for k, (g, note) in enumerate(maps):
         x = 30 + (k % cols) * (W * S + 30)
         y = 110 + (k // cols) * (H * S + 120)

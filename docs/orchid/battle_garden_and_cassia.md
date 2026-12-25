@@ -117,4 +117,6 @@ each win, if you have a Coin Case (100, 150, 200, then 500), and a Lucky Egg the
    Pavilion for the six battles, and the Glasshouse for Linden. Existing tiles throughout (General's grass, paths, trees, canopy, water
    and falls; the shrines' benches, lanterns, footbridge and rocks; Moongrove's willows and lily pads). New pieces, each with V1 and
    a V2 depth pass: the moon gate wall, lotus, orchids, orchid arch, pavilion (built from the shrines' solids) and glasshouse glass.
-   Waiting for the owner's pick. Building would mean one new secondary tileset for all six maps, copying the reused pieces into it.
+   The owner asked for walls round the sides and bottom too, so each garden reads as a contained garden: side walls show only their
+   tiled tops (they run edge-on), the near wall its top and a band of its outer face, with the way out between two piers. Waiting for
+   the owner's pick. Building would mean one new secondary tileset for all six maps, copying the reused pieces into it.
