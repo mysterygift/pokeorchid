@@ -61,7 +61,7 @@ TRAM = {"MAP_NIGHT_SAFARI_RIVERBANK_TRAIL": (37, 19), "MAP_NIGHT_SAFARI_RAINFORE
 def check(name, b, places):
     """people and items stand on open ground reachable from the map's way in; signs and hidden things are read from beside"""
     c = b.cells()
-    r = ns.reach(c, b.starts[0])
+    r = ns.reach(c, b.starts[0], b)
     bad = []
     for kind, (x, y) in places:
         if kind == "obj" and (c[y][x][1] == ns.BLOCK or (x, y) not in r):
