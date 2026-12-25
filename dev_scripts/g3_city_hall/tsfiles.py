@@ -88,6 +88,30 @@ def write_tileset(d, tiles, metas, attrs, pals, pla=()):
         open(p(d, "palettes", name), "w").write(open(p(src)).read())
 
 
+LAYER_COVERED = 1
+
+
+def cover_people(metas, attrs, grids, first=0):
+    """Blocks from slot `first` on whose top layer would be drawn over somebody: on a cell people stand on, or on the
+    cell above one (where a standing sprite's head is). In these rooms nothing should ever be in front of a person, so
+    they become COVERED (both layers under the sprites). metas/attrs: the secondary's lists (index = id - 512); grids:
+    (w, h, cells) with collision in the cells. Returns the ids changed."""
+    done = set()
+    for w, h, cells in grids:
+        for y in range(h):
+            for x in range(w):
+                v = cells[y * w + x]
+                i = (v & 0x3FF) - 512
+                if i < first or i in done or not metas[i] or not any(e & 0x3FF for e in metas[i][4:]):
+                    continue
+                walk = not v >> 10 & 3
+                below = y + 1 < h and not cells[(y + 1) * w + x] >> 10 & 3
+                if (walk or below) and attrs[i] >> 12 != LAYER_COVERED:
+                    attrs[i] = attrs[i] & 0x0FFF | LAYER_COVERED << 12
+                    done.add(i)
+    return sorted(512 + i for i in done)
+
+
 def layout_of(mapname):
     m = json.load(open(p("data/maps", mapname, "map.json")))
     L = next(l for l in json.load(open(p("data/layouts/layouts.json")))["layouts"] if l.get("id") == m["layout"])

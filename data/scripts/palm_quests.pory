@@ -1,0 +1,414 @@
+// Orchid G7: Professor Palm's six quests (docs/orchid/story_plan.md section 1; C side in src/research.c).
+// Palm rings from Research_Update when the player is free out of doors:
+//   PalmQuests_EventScript_Intro    a quest has opened (VAR_0x8004 = PALM_QUEST_*): one nudge
+//   PalmQuests_EventScript_Finding  a quest is done: what Palm learns, and a parcel
+//   PalmQuests_EventScript_SengCall no farm by the seventh Badge: meet Uncle Seng
+// The fourth finding asks the player to the lab, where the findings are read out one evening and Palm signs for the
+// League (FLAG_PALM_SIGNED; the door guard in EverGrandeCity_PokemonLeague_1F asks for it). None can be missed:
+// every quest stays open, even after the League. Afterwards the findings hang in the Kantu Falls visitor centre,
+// and Palm meets the player off Stern's ship from Tiksi (FLAG_PALM_MET_OFF_BOAT).
+
+// ---- The calls ----
+
+script PalmQuests_EventScript_Ring {
+    delay(20)
+    playse(SE_POKENAV_CALL)
+    waitse
+    return
+}
+
+script PalmQuests_EventScript_Intro {
+    lockall
+    call(PalmQuests_EventScript_Ring)
+    switch (var(VAR_0x8004)) {
+        case PALM_QUEST_TUNNELS:
+            pokenavcall(PalmQuests_Text_IntroTunnels)
+        case PALM_QUEST_POND:
+            pokenavcall(PalmQuests_Text_IntroPond)
+        case PALM_QUEST_WARNING:
+            pokenavcall(PalmQuests_Text_IntroWarning)
+        case PALM_QUEST_FARM:
+            pokenavcall(PalmQuests_Text_IntroFarm)
+        case PALM_QUEST_SEA:
+            pokenavcall(PalmQuests_Text_IntroSea)
+        case PALM_QUEST_LOOSE:
+            pokenavcall(PalmQuests_Text_IntroLoose)
+    }
+    waitmessage
+    closemessage
+    special(PalmQuests_SetIntroduced)
+    if (var(VAR_0x8004) == PALM_QUEST_POND) {
+        setvar(VAR_0x8006, ITEM_KINGS_ROCK)
+        call(PalmQuests_EventScript_Parcel)
+    }
+    msgbox(format("Bzzt! Palm's new question is in QUESTS, under Research!"), MSGBOX_ROTOM)
+    releaseall
+    end
+}
+
+script PalmQuests_EventScript_Finding {
+    lockall
+    call(PalmQuests_EventScript_Ring)
+    switch (var(VAR_0x8004)) {
+        case PALM_QUEST_TUNNELS:
+            pokenavcall(PalmQuests_Text_FindTunnels)
+            setvar(VAR_0x8006, ITEM_LEAF_STONE)
+        case PALM_QUEST_POND:
+            pokenavcall(PalmQuests_Text_FindPond)
+            setvar(VAR_0x8006, ITEM_PRISM_SCALE)
+        case PALM_QUEST_WARNING:
+            if (var(VAR_POWER_PLANT_STORY) >= 2) {
+                pokenavcall(PalmQuests_Text_FindWarningAfterBang)
+            } else {
+                pokenavcall(PalmQuests_Text_FindWarning)
+            }
+            setvar(VAR_0x8006, ITEM_SCOPE_LENS)
+        case PALM_QUEST_FARM:
+            pokenavcall(PalmQuests_Text_FindFarm)
+            setvar(VAR_0x8006, ITEM_MIRACLE_SEED)
+        case PALM_QUEST_SEA:
+            pokenavcall(PalmQuests_Text_FindSea)
+            setvar(VAR_0x8006, ITEM_MYSTIC_WATER)
+        case PALM_QUEST_LOOSE:
+            pokenavcall(PalmQuests_Text_FindLoose)
+            setvar(VAR_0x8006, ITEM_ABILITY_CAPSULE)
+    }
+    waitmessage
+    closemessage
+    special(PalmQuests_SetHeard)
+    call(PalmQuests_EventScript_Parcel)
+    special(PalmQuests_CountHeard)
+    if (var(VAR_RESULT) == PALM_QUESTS_TO_SIGN && !flag(FLAG_PALM_SIGNED)) {
+        call(PalmQuests_EventScript_Ring)
+        pokenavcall(PalmQuests_Text_Invite)
+        waitmessage
+        closemessage
+    }
+    releaseall
+    end
+}
+
+// VAR_0x8006 = the item. Into the Bag, or the PC when the Bag is full, so nothing is lost
+script PalmQuests_EventScript_Parcel {
+    bufferitemname(STR_VAR_2, VAR_0x8006)
+    checkitemspace(VAR_0x8006)
+    if (var(VAR_RESULT) == TRUE) {
+        additem(VAR_0x8006)
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("Palm's parcel came: {STR_VAR_2}!\nIt's in your Bag."))
+    } else {
+        addpcitem(VAR_0x8006)
+        playfanfare(MUS_OBTAIN_ITEM)
+        message(format("Palm's parcel came: {STR_VAR_2}!\nYour Bag was full, so it's in your PC."))
+    }
+    waitmessage
+    waitfanfare
+    waitbuttonpress
+    closemessage
+    return
+}
+
+script PalmQuests_EventScript_SengCall {
+    lockall
+    call(PalmQuests_EventScript_Ring)
+    pokenavcall(PalmQuests_Text_SengCall)
+    waitmessage
+    closemessage
+    special(PalmQuests_SetIntroduced)
+    releaseall
+    end
+}
+
+// From Timah City's first call, which starts the first quest itself
+script PalmQuests_EventScript_TunnelsStarted {
+    setvar(VAR_0x8004, PALM_QUEST_TUNNELS)
+    special(PalmQuests_SetIntroduced)
+    return
+}
+
+text PalmQuests_Text_IntroTunnels {
+    format("PALM: {PLAYER}, it's Palm. There are Pokémon down in the Railway Tunnels that I can't explain.\pCould you catch one of each kind for me?", 168)
+}
+
+text PalmQuests_Text_IntroPond {
+    format("PALM: {PLAYER}! The Rangers tell me you can go into the North Tosa Reserve now.\pI'm sending you a King's Rock. I have a hunch a Poliwhirl would like it. I'd love to see a Politoed!", 168)
+}
+
+text PalmQuests_Text_IntroWarning {
+    format("PALM: {PLAYER}, a strange one. A hiker swears she saw an Absol on Route 309, after dark.\pAbsol don't live in Tosa. Could you catch it for me?", 168)
+}
+
+text PalmQuests_Text_IntroFarm {
+    format("PALM: {PLAYER}, it's Palm. The farmers in Pinestamp Town have Pokémon working beside them.\pIf you ever grow a crop or raise a Pokémon there, I'd love to hear about it.", 168)
+}
+
+text PalmQuests_Text_IntroSea {
+    format("PALM: You can Surf now? Then I've a favour to ask. Five years ago I counted everything in the sea on Route 312.\pCould you catch what you meet out there, by day and by night? I'd like to compare.", 168)
+}
+
+text PalmQuests_Text_IntroLoose {
+    format("PALM: {PLAYER}, a Ranger rang me, very upset. She saw a flat, rusty fish on the Damp Path.\pIf she's right, it's a Galarian Stunfisk. It shouldn't be anywhere near Tosa. Could you catch it?", 168)
+}
+
+text PalmQuests_Text_FindTunnels {
+    format("PALM: All four! Not one of them belongs in Tosa.\pI think many stowed away on ships. Others came with visitors, and their Pokémon bred with Tosa's own.\pTosa Rail are putting fans and clean lamps in the tunnels, I hear. And an old man in Tosa Port collects what comes off the boats. He'd enjoy a chat.", 168)
+}
+
+text PalmQuests_Text_FindPond {
+    format("PALM: A Politoed! Poliwhirl only change like that with a King's Rock, you know.\pTosa's Pokémon seem to react to a strange energy hidden in items like it. It needs more study than I can give it.\pI'm writing to my colleague Professor Elm at Johto University tonight. And the Moongrove fishers say something lovely hides in the marsh. This might help.", 168)
+}
+
+text PalmQuests_Text_FindWarning {
+    format("PALM: An Absol. So the hiker was right.\pIn Hoenn they're known as an omen of strife and disaster. Why come all this way to Tosa?\pI don't like it, {PLAYER}. Keep your eyes open.", 168)
+}
+
+text PalmQuests_Text_FindWarningAfterBang {
+    format("PALM: An Absol. So the hiker was right.\pIn Hoenn they're known as an omen of strife and disaster. Why come all this way to Tosa?\pAnd so soon before the Power Plant... I don't like it, {PLAYER}.", 168)
+}
+
+text PalmQuests_Text_FindFarm {
+    format("PALM: Seng tells me your farm's coming along! How did the Pokémon take to it?\pThey've learnt to work so closely with people. It's lovely to see, but it's made life in the wild harder for them.\pPinestamp's market runs on Wednesdays and Saturdays, by the way. Go and see what the others grow.", 168)
+}
+
+text PalmQuests_Text_FindSea {
+    format("PALM: Every one of them? Let me find my old survey...\pFive years ago there were Corsola all along that route, and you didn't meet a single one.\pI'm very worried, {PLAYER}. There's a diver on the Pokétopia Coast Road who knows the reefs. Ask him what he's seen.", 168)
+}
+
+text PalmQuests_Text_FindLoose {
+    format("PALM: A Galarian Stunfisk, in Tosa. I can't see how it got here.\pIt's been a banned species since it was found in Galar. Nobody brings one in by accident.\pSomebody let it loose on purpose. I'll tell the Rangers. Thank you, {PLAYER}.", 168)
+}
+
+text PalmQuests_Text_Invite {
+    format("PALM: That makes four, {PLAYER}! Come to the lab in Telok Town.\pWe'll read the findings out one evening, and I'll sign your papers for the League.", 168)
+}
+
+text PalmQuests_Text_SengCall {
+    format("PALM: {PLAYER}, it's Palm. Do you have a farm yet? An old friend of mine, Uncle Seng, keeps the allotments in Pinestamp Town.\pHe counts Pokémon for my research, and he could do with a hand. Do go and meet him.", 168)
+}
+
+// ---- The evening in the lab ----
+
+// From Palm Labs' ON_TRANSITION, after Palm is placed: VAR_TEMP_3 = 1 starts the evening from the frame table
+script PalmQuests_EventScript_ReadyEvening {
+    if (var(VAR_TELOK_TOWN_STATE) >= 4 && !flag(FLAG_PALM_SIGNED) && !flag(FLAG_TEMP_PETITION_HIDE_NOTABLE)) {
+        special(PalmQuests_CountHeard)
+        if (var(VAR_RESULT) >= PALM_QUESTS_TO_SIGN) {
+            setvar(VAR_TEMP_3, 1)
+        }
+    }
+    return
+}
+
+script PalmQuests_EventScript_Evening {
+    lockall
+    setvar(VAR_TEMP_3, 0)
+    playse(SE_PIN)
+    applymovement(LOCALID_PALM_LABS_PROF, moves(emote_exclamation_mark, face_down))
+    waitmovement(0)
+    msgbox(format("PALM: {PLAYER}! You came. Everyone's staying late tonight to hear what you found."))
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    msgbox(format("That evening, the lab fills up. Somebody brings a pot of tea."))
+    closemessage
+    fadescreen(FADE_FROM_BLACK)
+    msgbox(format("PALM: Right. Here's what {PLAYER} found for us."))
+    setvar(VAR_0x8004, PALM_QUEST_TUNNELS)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("PALM: The Railway Tunnels: stowaways from the ships, and visitors' Pokémon gone wild."))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_POND)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("PALM: The pond: a King's Rock changed a Poliwhirl. Something in it, and Professor Elm is curious too."))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_WARNING)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("PALM: Route 309: an Absol, a very long way from Hoenn."))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_FARM)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("PALM: Pinestamp: Pokémon that work beside people, and find the wild harder for it."))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_SEA)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("PALM: Route 312: far fewer Corsola than five years ago."))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_LOOSE)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("PALM: The Damp Path: a banned Stunfisk, brought into Tosa on purpose."))
+    }
+    msgbox(format("PALM: Tosa is changing faster than any of us thought. Now we can show people.\pAnd the League wants my name on your papers. With pleasure!"))
+    playfanfare(MUS_OBTAIN_ITEM)
+    message(format("Professor Palm signed {PLAYER}'s League papers!"))
+    waitmessage
+    waitfanfare
+    waitbuttonpress
+    setflag(FLAG_PALM_SIGNED)
+    msgbox(format("PALM: Off you go, Champion-to-be. And if you finish the others, do ring. I'll still want to hear!"))
+    closemessage
+    releaseall
+    end
+}
+
+// Palm in his lab, once the intro is over
+script PalmQuests_EventScript_Prof {
+    lock
+    faceplayer
+    if (flag(FLAG_PALM_SIGNED)) {
+        special(PalmQuests_CountHeard)
+        if (var(VAR_RESULT) == PALM_QUEST_COUNT) {
+            msgbox(format("PALM: All six! I keep reading them back. Thank you, {PLAYER}."))
+        } else {
+            msgbox(format("PALM: Your papers are signed, so the League's waiting. Do ring if you find anything else!"))
+        }
+    } elif (var(VAR_ORCHID_RESEARCH) >= 2) {   // RESEARCH_UNLOCKED
+        msgbox(format("PALM: Answer four of my questions, and I'll sign your papers for the League. They're under Research in QUESTS."))
+    } else {
+        msgbox(format("I've got to get back to work, {PLAYER}. My assistant can answer any questions you have!"))
+    }
+    closemessage
+    applymovement(LOCALID_PALM_LABS_PROF, moves(face_right))
+    waitmovement(0)
+    release
+}
+
+// ---- Afterwards ----
+
+// The findings wall in the Kantu Falls visitor centre (the back wall's right half)
+script PalmQuests_EventScript_FindingsWall {
+    special(PalmQuests_CountHeard)
+    if (var(VAR_RESULT) == 0) {
+        msgbox(format("A long stretch of bare wall. A card says it's kept for Professor Palm."), MSGBOX_SIGN)
+        end
+    }
+    lockall
+    msgbox(format("Professor Palm's findings are pinned along the wall."))
+    setvar(VAR_0x8004, PALM_QUEST_TUNNELS)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("“Under the city. Many tunnel Pokémon stowed away on ships, or came with visitors and bred with Tosa's own.”"))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_POND)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("“The quiet pond. Tosa's Pokémon react to a strange energy in items like the King's Rock. Professor Elm is studying it.”"))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_WARNING)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("“The warning. An Absol on Route 309, far from Hoenn. In Hoenn, Absol are an omen of disaster.”"))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_FARM)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("“The farm. Pokémon have learnt to work closely with people, and it has made the wild harder for them.”"))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_SEA)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("“Out at sea. Far fewer Corsola on Route 312 than in the survey of five years ago.”"))
+    }
+    setvar(VAR_0x8004, PALM_QUEST_LOOSE)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("“Let loose. A Galarian Stunfisk, a banned species, brought into Tosa on purpose.”"))
+    }
+    closemessage
+    releaseall
+    end
+}
+
+// Wavebreak Town's ON_TRANSITION: Palm waits on the dock the first time the player sails back from Tiksi.
+// VAR_TEMP_4 = 1 starts it from the frame table; FLAG_TEMP_4 hides him otherwise
+script PalmQuests_EventScript_ReadyDock {
+    special(PalmQuests_IsBackFromTiksi)
+    if (flag(FLAG_PALM_MET_OFF_BOAT) || var(VAR_RESULT) == FALSE) {
+        setflag(FLAG_TEMP_4)
+    } else {
+        setvar(VAR_TEMP_4, 1)
+    }
+    return
+}
+
+script PalmQuests_EventScript_Dock {
+    lockall
+    setvar(VAR_TEMP_4, 0)
+    turnobject(LOCALID_PLAYER, DIR_EAST)
+    msgbox(format("PALM: {PLAYER}! I hoped I'd catch you off the boat. How was Tiksi? You look frozen!\pWhile you were away, I hung our findings on a wall in the Kantu Falls visitor centre. People stop and read them, you know.\pGo and have a look sometime. And bring me back a story or two."))
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_WAVEBREAK_PALM)
+    setflag(FLAG_PALM_MET_OFF_BOAT)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    releaseall
+    end
+}
+
+// ---- The two that stand on the map ----
+
+// Route 309's ON_TRANSITION: the Absol only stands there at night, once Palm has asked, until it's caught.
+// FLAG_TEMP_1 hides it
+script PalmQuests_EventScript_PlaceAbsol {
+    gettimeofday
+    getcaughtmon(SPECIES_ABSOL)
+    if (var(VAR_RESULT) == TRUE || var(VAR_0x8000) != TIME_NIGHT || !flag(FLAG_BADGE04_GET)) {
+        setflag(FLAG_TEMP_1)
+    }
+    return
+}
+
+script PalmQuests_EventScript_Absol {
+    lock
+    faceplayer
+    playmoncry(SPECIES_ABSOL, CRY_MODE_ENCOUNTER)
+    msgbox(format("Absol: Shaa!"))
+    waitmoncry
+    closemessage
+    setwildbattle(SPECIES_ABSOL, 30)
+    dowildbattle
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        removeobject(VAR_LAST_TALKED)
+    } elif (var(VAR_RESULT) == B_OUTCOME_WON || var(VAR_RESULT) == B_OUTCOME_RAN || var(VAR_RESULT) == B_OUTCOME_MON_FLED) {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        removeobject(VAR_LAST_TALKED)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+        msgbox(format("The Absol slipped away into the dark. It may come back another night."))
+    }
+    release
+}
+
+// Damp Path's ON_TRANSITION: the Stunfisk lies in the mud once Palm has asked, until it's caught. FLAG_TEMP_1 hides it
+script PalmQuests_EventScript_PlaceStunfisk {
+    getcaughtmon(SPECIES_STUNFISK_GALAR)
+    if (var(VAR_RESULT) == TRUE || !flag(FLAG_CHANGU_TOWER_MATT_DEFEATED)) {
+        setflag(FLAG_TEMP_1)
+    }
+    return
+}
+
+script PalmQuests_EventScript_Stunfisk {
+    lock
+    msgbox(format("Something flat and rusty is lying in the mud..."))
+    playmoncry(SPECIES_STUNFISK_GALAR, CRY_MODE_ENCOUNTER)
+    msgbox(format("It's a Stunfisk! It snapped at you!"))
+    waitmoncry
+    closemessage
+    setwildbattle(SPECIES_STUNFISK_GALAR, 42)
+    dowildbattle
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        removeobject(VAR_LAST_TALKED)
+    } elif (var(VAR_RESULT) == B_OUTCOME_WON || var(VAR_RESULT) == B_OUTCOME_RAN || var(VAR_RESULT) == B_OUTCOME_MON_FLED) {
+        fadescreenswapbuffers(FADE_TO_BLACK)
+        removeobject(VAR_LAST_TALKED)
+        fadescreenswapbuffers(FADE_FROM_BLACK)
+        msgbox(format("The Stunfisk wriggled off into the mud. It won't go far."))
+    }
+    release
+}

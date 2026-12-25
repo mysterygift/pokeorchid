@@ -142,7 +142,7 @@
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
-#define FLAG_RECEIVED_HM_ROCK_SMASH          0x6B // FREE
+#define FLAG_LODGE_PRESIDENT_FREED           0x6B // G9: the real President freed at the Snowbound Lodge (was FLAG_RECEIVED_HM_ROCK_SMASH)
 #define FLAG_WHITEOUT_TO_LAVARIDGE           0x6C // Set after defeating Flannery, so the player can't white out from poison before receiving Go Goggles
 #define FLAG_RECEIVED_HM_FLASH               0x6D // FREE
 #define FLAG_RECEIVED_HM_FLY                 0x6E // FREE
@@ -270,8 +270,8 @@
 #define FLAG_RECEIVED_20_COINS               0xE1
 #define FLAG_RECEIVED_STARTER_DOLL           0xE2
 #define FLAG_RECEIVED_GOOD_ROD               0xE3 // FREE
-#define FLAG_REGI_DOORS_OPENED               0xE4 // FREE
-#define FLAG_RECEIVED_TM_RETURN              0xE5 // FREE
+#define FLAG_PALM_SIGNED                     0xE4 // Orchid G7: Professor Palm has signed for the League (four of his six quests, the evening in the lab)
+#define FLAG_PALM_MET_OFF_BOAT               0xE5 // Orchid G7: Palm has met the player at Wavebreak dock, back from Tiksi
 #define FLAG_EIGHT_BILLY_PALMS                0xE6 // Eight Island: Billy has told you about his palms (was FLAG_RECEIVED_TM_SLUDGE_BOMB)
 #define FLAG_VISITED_EIGHT_ISLAND             0xE7 // Eight Island: been to the island: flying there (was FLAG_RECEIVED_TM_ROAR)
 #define FLAG_EIGHT_HARBOR_WELCOME             0xE8 // Eight Island: the sailor's line on landing (was FLAG_RECEIVED_TM_GIGA_DRAIN)
@@ -1200,16 +1200,16 @@
 #define FLAG_ITEM_ABYSSAL_RUINS_BIG_PEARL                            0x46D // Eight Island: the Guardians' Hall (was FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08)
 #define FLAG_ITEM_ABYSSAL_RUINS_ECHO_GOLD                            0x46E // Eight Island: the last of the Echo Halls (was FLAG_ITEM_ROUTE_119_NUGGET)
 #define FLAG_ITEM_ABYSSAL_RUINS_ECHO_AMBER                           0x46F // Eight Island: the last of the Echo Halls (was FLAG_ITEM_ROUTE_104_POTION)
-#define FLAG_UNUSED_0x470                                           0x470 // FREE - vanilla: Unused Flag
+#define FLAG_UBE_SILPH_HEARD_PRESIDENT                              0x470 // G9: a Silph clerk told you the President isn't himself (was FLAG_UNUSED_0x470)
 #define FLAG_ITEM_ABYSSAL_RUINS_ECHO_SILVER                          0x471 // Eight Island: the last of the Echo Halls (was FLAG_ITEM_ROUTE_103_PP_UP)
-#define FLAG_UNUSED_0x472                                           0x472 // FREE - vanilla: Unused Flag
+#define FLAG_UBE_SILPH_3F_OPEN                                      0x472 // G9: the clerk on Silph 2F stepped away from the stairs (was FLAG_UNUSED_0x472)
 #define FLAG_ITEM_ABYSSAL_RUINS_BIG_NUGGET                           0x473 // Eight Island: the Oldest Door (was FLAG_ITEM_ROUTE_108_STAR_PIECE)
 #define FLAG_ITEM_ABYSSAL_RUINS_ABILITY_CAPSULE                      0x474 // Eight Island: the Oldest Door (was FLAG_ITEM_ROUTE_109_POTION)
 #define FLAG_ITEM_ABYSSAL_RUINS_PIXIE_PLATE                          0x475 // Eight Island: the Treasury (was FLAG_ITEM_ROUTE_110_ELIXIR)
 #define FLAG_ITEM_ABYSSAL_RUINS_RELIC_CROWN                          0x476 // Eight Island: the Treasury (was FLAG_ITEM_ROUTE_111_ELIXIR)
 #define FLAG_ITEM_ABYSSAL_RUINS_PP_MAX                               0x477 // Eight Island: the Treasury (was FLAG_ITEM_ROUTE_113_HYPER_POTION)
 #define FLAG_ITEM_ABYSSAL_RUINS_RARE_BONE                            0x478 // Eight Island: the Treasury (was FLAG_ITEM_ROUTE_115_HEAL_POWDER)
-#define FLAG_UNUSED_0x479                                           0x479 // FREE - vanilla: Unused Flag
+#define FLAG_UBE_SILPH_IMPOSTOR_FLED                                0x479 // G9: the false President went out of the 3F window (was FLAG_UNUSED_0x479)
 #define FLAG_ITEM_UNDERWATER_EIGHT_ISLAND_PEARL                      0x47A // Eight Island: the sea floor under the bay (was FLAG_ITEM_ROUTE_116_POTION)
 #define FLAG_ITEM_UNDERWATER_EIGHT_ISLAND_STARDUST                   0x47B // Eight Island: the sea floor under the bay (was FLAG_ITEM_ROUTE_119_ELIXIR_2)
 #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C // FREE

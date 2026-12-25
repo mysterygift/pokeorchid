@@ -2043,39 +2043,80 @@ Level: 62
 Pidgeot
 Level: 63
 
-=== TRAINER_RICKY_2 ===
-Name: Ricky
-Class: Tuber M
-Pic: Tuber M
+=== TRAINER_SILPH_IMPOSTOR_UBE ===
+Name: Harlan
+Class: Executive
+Pic: Executive
 Gender: Male
-Music: Girl
+Music: Rich
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Linoone
-Level: 27
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-- Sand Attack
-- Pin Missile
-- Tail Whip
-- Surf
+Ditto @ Choice Scarf
+Level: 60
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Transform
 
-=== TRAINER_RICKY_3 ===
-Name: Ricky
-Class: Tuber M
-Pic: Tuber M
+Sharpedo @ Focus Sash
+Level: 60
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Crawdaunt @ Life Orb
+Level: 61
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crabhammer
+- Knock Off
+- Aqua Jet
+- Swords Dance
+
+=== TRAINER_SILPH_IMPOSTOR_LODGE ===
+Name: Harlan
+Class: Executive
+Pic: Executive
 Gender: Male
-Music: Girl
+Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Linoone
-Level: 30
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-- Sand Attack
-- Pin Missile
-- Tail Whip
-- Surf
+Ditto @ Choice Scarf
+Level: 66
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Transform
+
+Sharpedo @ Focus Sash
+Level: 66
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Crawdaunt @ Life Orb
+Level: 66
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crabhammer
+- Knock Off
+- Aqua Jet
+- Swords Dance
+
+Zoroark @ Black Glasses
+Level: 67
+Ability: Illusion
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Daze
+- Flamethrower
+- Focus Blast
+- Nasty Plot
 
 === TRAINER_RICKY_4 ===
 Name: Ricky

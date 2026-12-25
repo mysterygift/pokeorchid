@@ -9880,6 +9880,17 @@
       "border_filepath": "data/layouts/Route312_Anchorage/border.bin",
       "blockdata_filepath": "data/layouts/Route312_Anchorage/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UBE_CITY_SILPH_CO_3F",
+      "name": "UbeCity_SilphCo_3F_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SilphCoTiksi",
+      "border_filepath": "data/layouts/UbeCity_SilphCo_3F/border.bin",
+      "blockdata_filepath": "data/layouts/UbeCity_SilphCo_3F/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

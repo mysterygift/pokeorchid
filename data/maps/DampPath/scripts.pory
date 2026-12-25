@@ -1,4 +1,9 @@
-mapscripts DampPath_MapScripts {}
+// Orchid G7: Palm's Galarian Stunfisk lies in the mud here (data/scripts/palm_quests.pory)
+mapscripts DampPath_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        call(PalmQuests_EventScript_PlaceStunfisk)
+    }
+}
 
 script DampPath_EventScript_PlaceholderSign {
     msgbox(format("Damp Path: a wet, abandoned path through the hills of West Tosa. Filled with rowdy thugs and ne'er-do-wells now. And Zubat. Placeholder map."), MSGBOX_SIGN)

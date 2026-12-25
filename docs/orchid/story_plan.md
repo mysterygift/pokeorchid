@@ -47,6 +47,31 @@ there. **What Palm learns is the owner's (decided late on 17 December).**
 - **Hooks for later:** Elm's reply, the Absol and the Stunfisk can each lead somewhere. The Stunfisk fits Team Torrent,
   which dumped the Pokémon it couldn't sell.
 
+**Built: G7 (25 December).** `src/research.c`, `src/data/research_tasks.h`, `data/scripts/palm_quests.pory`. Palm rings
+by himself, only out of doors and never over a scene: once when a quest opens (one nudge), and once when it's done (what
+he learns, then a parcel, which goes to the PC if the Bag is full). The Rotom Phone's Research tab lists the open quests,
+counts the findings out of six, and shows one step per species for the tunnels and Route 312. The fourth finding asks you
+to the lab; the evening there reads out what's done and sets `FLAG_PALM_SIGNED`, which the League's door guard asks for
+after the eight Badges. The Absol stands on Route 309 at night and the Stunfisk lies on the Damp Path; if either is
+knocked out or you run, it's back next time. Old saves' research bits are cleared once. Choices made while building, for
+the owner to check:
+- **When each opens:** tunnels with Palm's first call after Hana; the pond once the Rangers let you into the North Tosa
+  Reserve (the permit after Hana, Meru and Maria); the warning after Tork; the farm after Maria; the sea after Mo with
+  Surf; let loose after Matt in the control tower.
+- **Parcels:** tunnels a Leaf Stone, pond a Prism Scale (and the King's Rock when it opens), warning a Scope Lens, farm a
+  Miracle Seed, sea a Mystic Water, let loose an Ability Capsule.
+- **Nudges:** the old man in Tosa Port, the Moongrove marsh (Feebas), Pinestamp's market days, the diver on the Pokétopia
+  Coast Road. Place changes: the Tosa Rail worker in the tunnels (fans and clean lamps), the scientist at the North
+  Reserve ponds (the Poliwag sing again).
+- **The farm** counts Seng's harvest lesson or Deng's first ranch hatchling; Palm hears it by phone, not in person.
+- **The Railway Tunnels' wild table:** Toxel and Galarian Weezing were 1% each; two Koffing slots became Toxel (Lv 8-10)
+  and Galarian Weezing (Lv 15-17), so each is about 5%.
+- **One catch per species, by Pokédex number:** a Kanto Rattata or Weezing caught anywhere counts for the tunnels.
+- **Levels:** the Absol is Lv 30, the Stunfisk Lv 42.
+- **The evening** is a fade and "That evening..." when you walk in, so nobody waits for the real clock.
+- **Not built (needs a map, so mockups first):** B, a Ranger opening a closed corner of a reserve. The findings wall has
+  no pictures yet: it reads as a sign on the bare right half of the centre's back wall.
+
 **What they give you (decided 18 December: a mix of A and B)**
 
 The owner: A is mostly new dialogue, or people nudging you towards side adventures round the region. B is a new area that
@@ -265,6 +290,18 @@ be met later at the Temple, once you have all five giants with you.
 ### Where the false President goes (decided: the Snowbound Lodge)
 
 Beat 11, above.
+
+**As built in G9 (25 Dec 2026, `dev_scripts/g9_silph_office/`, proof `play.py`):**
+- **Beat 4:** the two grunts on Mt. Drake 1F say the Ube line.
+- **Beat 5, Silph Co. Ube:**
+  - The clerk in front of the new 2F stairs stands aside once the 2F employee (Porygon) or the Manager (the tea) has told you about the President.
+  - On 3F the false President ("Harlan", Executive, Lv 60-61: Ditto, Sharpedo, Crawdaunt) meets you below the stairs, battles you and goes out of the window.
+  - The orders are on the desk, and the cold tea is by it.
+- **Beat 11, the Lodge:** the impostor (Lv 66-67, now with Zoroark) and the real Harlan stand side by side; the keeper thinks they're twins. The impostor battles you again and runs into the snow. The real Harlan explains the signal set and goes home to 3F.
+- **Not built, left for G10:**
+  - the Torrent pass and the guards it gets you past. Today the 1F grunts move only after all four Regis, so a pass there would change Tiksi's order.
+  - Haru's call after Ube.
+- **Guesses to confirm:** the President's name, both teams, and the impostor staying in the suit for the second battle.
 
 ### Haru
 
@@ -532,7 +569,7 @@ besides the view, and whether the summit has a Trainer worth climbing for.
 | **G3** | City Hall, mostly for world building, the evening with the key card, and the Import License for the Champion | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru. **Built 25 December** (`dev_scripts/g6_rematches/`): once you are Champion, each Leader offers a battle, YES or NO, once a day, as in Sevii (S12). Their teams are Lv. 67 to 70, in the old Hoenn Leaders' second slots. After the first Hall of Fame the Elite Four (Lv. 69 to 73) and Haru (72 to 75) greet you differently and use stronger teams. Proven to start in the emulator, and not before the title. Not judged: how hard the battles are | Nothing |
-| **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings | W7 for the findings wall |
+| **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings. **Built 25 December** without the Ranger areas (see "Built: G7" in section 1), proven headless (`dev_scripts/g7_palm_quests/play.py`, 44 checks); the owner hasn't played it | W7 for the findings wall |
 | **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
 | **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |

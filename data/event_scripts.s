@@ -75,6 +75,7 @@
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
 #include "constants/voyages.h"
+#include "constants/palm_quests.h"
 #include "constants/secret_bases.h"
 #include "constants/siirtc.h"
 #include "constants/songs.h"
@@ -388,6 +389,7 @@ gStdScripts_End::
 	.include "data/maps/UbeCity_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/UbeCity_SilphCo_1F/scripts.inc"
 	.include "data/maps/UbeCity_SilphCo_2F/scripts.inc"
+	.include "data/maps/UbeCity_SilphCo_3F/scripts.inc"
 	.include "data/maps/GavaniPath_Room1/scripts.inc"
 	.include "data/maps/GavaniPath_Room2/scripts.inc"
 	.include "data/maps/GavaniPath_Room3/scripts.inc"
@@ -1488,6 +1490,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/kitakami.inc"
 	.include "data/scripts/tycoon_pak.inc"
 	.include "data/scripts/palm_train.inc"
+	.include "data/scripts/palm_quests.inc"
 	.include "data/scripts/tycoon_choi.inc"
 	.include "data/scripts/map_preview.inc"
 

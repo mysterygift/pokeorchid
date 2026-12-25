@@ -57,7 +57,7 @@ text MtDrake_1F_Text_Grunt1Defeat {
 }
 
 text MtDrake_1F_Text_Grunt1Post {
-    format("Beat us all you like. The ladder's up, and it stays up until the giants are all awake. Boss's orders.")
+    format("Beat us all you like. The ladder's up, and it stays up until the giants are all awake. Boss's orders.\pWonder if the others are done at the Silph office in Ube yet.")
 }
 
 script MtDrake_1F_EventScript_Grunt2 {
@@ -74,5 +74,5 @@ text MtDrake_1F_Text_Grunt2Defeat {
 }
 
 text MtDrake_1F_Text_Grunt2Post {
-    format("It's a big mountain. Go and bother somebody else's island.")
+    format("Keep your voice down about Ube! Not you. Him.\pIt's a big mountain. Go and bother somebody else's island.")
 }
