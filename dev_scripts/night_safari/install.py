@@ -41,6 +41,8 @@ OVER_BORROWED = {("tr", 0x355), ("tr", 0x356)}                                 #
 BLANK = ((0,) * 8,) * 8
 FLOWER = {1: 1, 3: 8, 6: 9, 7: 14, 8: 10, 10: 15, 12: 15}
 CRATE = {4: 14, 5: 15, 7: 5, 8: 6, 9: 4, 14: 9, 15: 14}
+GROVE_CRATES = (0x32E, 0x32F, 0x336, 0x337)
+CRATE6 = {4: 1, 5: 2, 7: 3, 8: 8, 9: 9, 14: 10, 15: 15}   # Tosa Port palette 7's crate colours -> palette 6's unused indexes
 
 # palette slots of the new tileset: General's own 0-5, then
 SLOTS = {("g", 6): 6, ("g", 11): 11, ("bg", 8): 8, ("tr", 9): 9, ("tr", 10): 10}
@@ -257,11 +259,37 @@ class Packer:
     def keep_grove(self):
         for mid in KEEP:
             self.where = ("kept", mid, 0)
-            self.block([("g", mid)], self.tp.attr(mid), at=mid)
+            if mid in GROVE_CRATES:
+                self.copy_crate(mid)
+            else:
+                self.block([("g", mid)], self.tp.attr(mid), at=mid)
+
+    def copy_crate(self, mid):
+        """Tosa Port's block as it is, in the same tile slots, so the Grove's crates draw the same seen from the trail
+        and while crossing; its palette 7 (the crate's wood) goes into palette 6's spare colours"""
+        out = []
+        for e in self.tp.meta(mid):
+            t, pal = e & 0x3FF, e >> 12
+            if t >= 512:
+                idx = tuple(tuple(r) for r in self.tp.tile(t))
+                if pal == 7:
+                    idx = tuple(tuple(CRATE6[c] if c else 0 for c in r) for r in idx)
+                    pal = 6
+                assert pal == 6, (hex(mid), hex(e))
+                assert self.tiles.get(t, idx) == idx, ("tile slot taken", hex(mid), t)
+                self.tiles[t] = idx
+                self.index.setdefault(idx, t)
+            out.append((e & 0x0FFF) | pal << 12)
+        self.meta[mid], self.attr[mid] = tuple(out), self.tp.attr(mid)
 
     # ---- files
     def write(self):
         os.makedirs(os.path.join(OUT, "palettes"), exist_ok=True)
+        used6 = {c for i, m in self.meta.items() if i not in GROVE_CRATES for e in m if e and e >> 12 == 6
+                 for r in (self.tiles.get(e & 0x3FF) or self.tp.tile(e & 0x3FF)) for c in r}
+        assert not used6 & set(CRATE6.values()), sorted(used6)
+        for a, b in CRATE6.items():           # after packing, so no other tile was fitted to these colours
+            self.pals[6][b] = tuple(self.tp.pal(7)[a])
         im = Image.new("P", (128, 256), 0)
         im.putpalette([v for i in range(16) for v in (i * 17,) * 3])
         px = im.load()
