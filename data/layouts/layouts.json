@@ -9398,14 +9398,146 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_SEVII_SEA_ROUTE_C2",
-      "name": "SeviiSeaRouteC2_Layout",
-      "width": 100,
-      "height": 72,
+      "id": "LAYOUT_EIGHT_ISLAND",
+      "name": "EightIsland_Layout",
+      "width": 84,
+      "height": 38,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_SeviiSea",
-      "border_filepath": "data/layouts/SeviiSeaRouteC2/border.bin",
-      "blockdata_filepath": "data/layouts/SeviiSeaRouteC2/map.bin",
+      "secondary_tileset": "gTileset_EightIsland",
+      "border_filepath": "data/layouts/EightIsland/border.bin",
+      "blockdata_filepath": "data/layouts/EightIsland/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EIGHT_ISLAND_BILLYS_HOUSE",
+      "name": "EightIsland_BillysHouse_Layout",
+      "width": 20,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_OceanicMuseum",
+      "border_filepath": "data/layouts/EightIsland_BillysHouse/border.bin",
+      "blockdata_filepath": "data/layouts/EightIsland_BillysHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EIGHT_ISLAND_FOSSIL_LAB",
+      "name": "EightIsland_FossilLab_Layout",
+      "width": 20,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Lab",
+      "border_filepath": "data/layouts/EightIsland_FossilLab/border.bin",
+      "blockdata_filepath": "data/layouts/EightIsland_FossilLab/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABYSSAL_RUINS_GATE_HALL",
+      "name": "AbyssalRuins_GateHall_Layout",
+      "width": 21,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/AbyssalRuins_GateHall/border.bin",
+      "blockdata_filepath": "data/layouts/AbyssalRuins_GateHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABYSSAL_RUINS_RUBBLE_HALL",
+      "name": "AbyssalRuins_RubbleHall_Layout",
+      "width": 19,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/AbyssalRuins_RubbleHall/border.bin",
+      "blockdata_filepath": "data/layouts/AbyssalRuins_RubbleHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABYSSAL_RUINS_STILL_ROOM",
+      "name": "AbyssalRuins_StillRoom_Layout",
+      "width": 19,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/AbyssalRuins_StillRoom/border.bin",
+      "blockdata_filepath": "data/layouts/AbyssalRuins_StillRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABYSSAL_RUINS_DARK_GALLERY",
+      "name": "AbyssalRuins_DarkGallery_Layout",
+      "width": 23,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/AbyssalRuins_DarkGallery/border.bin",
+      "blockdata_filepath": "data/layouts/AbyssalRuins_DarkGallery/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABYSSAL_RUINS_WALK",
+      "name": "AbyssalRuins_Walk_Layout",
+      "width": 19,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/AbyssalRuins_Walk/border.bin",
+      "blockdata_filepath": "data/layouts/AbyssalRuins_Walk/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABYSSAL_RUINS_GUARDIANS_HALL",
+      "name": "AbyssalRuins_GuardiansHall_Layout",
+      "width": 21,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/AbyssalRuins_GuardiansHall/border.bin",
+      "blockdata_filepath": "data/layouts/AbyssalRuins_GuardiansHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABYSSAL_RUINS_ECHO_HALLS",
+      "name": "AbyssalRuins_EchoHalls_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/AbyssalRuins_EchoHalls/border.bin",
+      "blockdata_filepath": "data/layouts/AbyssalRuins_EchoHalls/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABYSSAL_RUINS_OLDEST_DOOR",
+      "name": "AbyssalRuins_OldestDoor_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/AbyssalRuins_OldestDoor/border.bin",
+      "blockdata_filepath": "data/layouts/AbyssalRuins_OldestDoor/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ABYSSAL_RUINS_ALTAR",
+      "name": "AbyssalRuins_Altar_Layout",
+      "width": 42,
+      "height": 17,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/AbyssalRuins_Altar/border.bin",
+      "blockdata_filepath": "data/layouts/AbyssalRuins_Altar/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UNDERWATER_EIGHT_ISLAND",
+      "name": "Underwater_EightIsland_Layout",
+      "width": 84,
+      "height": 38,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/Underwater_EightIsland/border.bin",
+      "blockdata_filepath": "data/layouts/Underwater_EightIsland/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -9593,6 +9725,17 @@
       "secondary_tileset": "gTileset_TVStudio",
       "border_filepath": "data/layouts/BuraCity_TVStudio_Lift/border.bin",
       "blockdata_filepath": "data/layouts/BuraCity_TVStudio_Lift/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEVII_SEA_ROUTE_C2",
+      "name": "SeviiSeaRouteC2_Layout",
+      "width": 100,
+      "height": 72,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiSea",
+      "border_filepath": "data/layouts/SeviiSeaRouteC2/border.bin",
+      "blockdata_filepath": "data/layouts/SeviiSeaRouteC2/map.bin",
       "layout_version": "emerald"
     }
   ]

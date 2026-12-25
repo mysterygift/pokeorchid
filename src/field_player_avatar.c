@@ -1,4 +1,5 @@
 #include "global.h"
+#include "abyssal_ruins.h"
 #include "beams.h"
 #include "main.h"
 #include "bike.h"
@@ -1051,7 +1052,8 @@ static bool8 TryPushBoulder(s16 x, s16 y, enum Direction direction)
 
     if (FlagGet(FLAG_SYS_USE_STRENGTH) || pallet)
     {
-        if (objectEventId != OBJECT_EVENTS_COUNT && (pallet || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG))
+        if (objectEventId != OBJECT_EVENTS_COUNT && (pallet || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER || gObjectEvents[objectEventId].graphicsId == OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG
+         || AbyssalRuins_IsGuardian(&gObjectEvents[objectEventId])))
         {
             x = gObjectEvents[objectEventId].currentCoords.x;
             y = gObjectEvents[objectEventId].currentCoords.y;
@@ -1933,6 +1935,7 @@ static bool8 PushBoulder_End(struct Task *task, struct ObjectEvent *player, stru
         DestroyTask(FindTaskIdByFunc(Task_PushBoulder));
         Tiksi_BoulderPushed(boulder);
         SeviiGyms_BoulderPushed(boulder);
+        AbyssalRuins_BoulderPushed(boulder);
         MarlinCo_PalletPushed(boulder);
     }
     return FALSE;

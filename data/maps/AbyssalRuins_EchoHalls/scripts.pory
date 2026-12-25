@@ -1,0 +1,90 @@
+// The Echo Halls: one room that stands for four. VAR_SEVII_ECHO counts the right turns (west, north, east, north); a wrong one
+// brings you back to the first hall. The three items lie only in the last
+mapscripts AbyssalRuins_EchoHalls_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(AbyssalRuins_Scatter)
+        if (var(VAR_SEVII_ECHO) != 3 || flag(FLAG_ITEM_ABYSSAL_RUINS_ECHO_GOLD)) {
+            setflag(FLAG_TEMP_1)
+        }
+        if (var(VAR_SEVII_ECHO) != 3 || flag(FLAG_ITEM_ABYSSAL_RUINS_ECHO_AMBER)) {
+            setflag(FLAG_TEMP_2)
+        }
+        if (var(VAR_SEVII_ECHO) != 3 || flag(FLAG_ITEM_ABYSSAL_RUINS_ECHO_SILVER)) {
+            setflag(FLAG_TEMP_3)
+        }
+    }
+}
+
+script AbyssalRuins_EchoHalls_EventScript_Plaque {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Echo)
+    releaseall
+}
+
+script AbyssalRuins_EchoHalls_EventScript_West {
+    setvar(VAR_0x8004, 0)
+    goto(AbyssalRuins_EchoHalls_EventScript_Turn)
+}
+
+script AbyssalRuins_EchoHalls_EventScript_North {
+    setvar(VAR_0x8004, 1)
+    goto(AbyssalRuins_EchoHalls_EventScript_Turn)
+}
+
+script AbyssalRuins_EchoHalls_EventScript_East {
+    setvar(VAR_0x8004, 2)
+    goto(AbyssalRuins_EchoHalls_EventScript_Turn)
+}
+
+script AbyssalRuins_EchoHalls_EventScript_Turn {
+    lockall
+    if (flag(FLAG_RUINS_ECHO) && var(VAR_0x8004) == 1) {
+        warp(MAP_ABYSSAL_RUINS_OLDEST_DOOR, 0)
+        waitstate
+    }
+    if (var(VAR_SEVII_ECHO) == 0 && var(VAR_0x8004) == 0) {
+        setvar(VAR_SEVII_ECHO, 1)
+    } elif (var(VAR_SEVII_ECHO) == 1 && var(VAR_0x8004) == 1) {
+        setvar(VAR_SEVII_ECHO, 2)
+    } elif (var(VAR_SEVII_ECHO) == 2 && var(VAR_0x8004) == 2) {
+        setvar(VAR_SEVII_ECHO, 3)
+    } elif (var(VAR_SEVII_ECHO) == 3 && var(VAR_0x8004) == 1) {
+        setflag(FLAG_RUINS_ECHO)
+        warp(MAP_ABYSSAL_RUINS_OLDEST_DOOR, 0)
+        waitstate
+    } else {
+        setvar(VAR_SEVII_ECHO, 0)
+    }
+    warpsilent(MAP_ABYSSAL_RUINS_ECHO_HALLS, 8, 11)
+    waitstate
+    releaseall
+}
+
+script AbyssalRuins_EchoHalls_EventScript_Gold {
+    finditem(ITEM_RELIC_GOLD)
+    if (var(VAR_0x8007) == TRUE) {
+        setflag(FLAG_ITEM_ABYSSAL_RUINS_ECHO_GOLD)
+    }
+}
+
+script AbyssalRuins_EchoHalls_EventScript_Amber {
+    finditem(ITEM_OLD_AMBER)
+    if (var(VAR_0x8007) == TRUE) {
+        setflag(FLAG_ITEM_ABYSSAL_RUINS_ECHO_AMBER)
+    }
+}
+
+script AbyssalRuins_EchoHalls_EventScript_Silver {
+    finditem(ITEM_RELIC_SILVER)
+    if (var(VAR_0x8007) == TRUE) {
+        setflag(FLAG_ITEM_ABYSSAL_RUINS_ECHO_SILVER)
+    }
+}
+
+raw `
+AbyssalRuins_Braille_Echo:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "LEFT. AHEAD.\n"
+	.braille "RIGHT. AHEAD.$"
+`

@@ -1,0 +1,51 @@
+// The Still Room (east): a minute on the ring without moving (src/abyssal_ruins.c counts it), and the lamp in the far wall lights
+mapscripts AbyssalRuins_StillRoom_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(AbyssalRuins_Scatter)
+        if (!flag(FLAG_RUINS_LAMP_STILL)) {
+            setflag(FLAG_TEMP_1)
+        }
+        if (!flag(FLAG_RUINS_LAMP_STILL) || flag(FLAG_ITEM_ABYSSAL_RUINS_SPOOKY_PLATE)) {
+            setflag(FLAG_TEMP_2)
+        }
+    }
+}
+
+script AbyssalRuins_StillRoom_EventScript_Plaque {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Still)
+    releaseall
+}
+
+script AbyssalRuins_StillRoom_EventScript_Wake {
+    lockall
+    playse(SE_M_HEAL_BELL)
+    msgbox(format("The ring under your feet hums. A lamp in the wall wakes."))
+    closemessage
+    setflag(FLAG_RUINS_LAMP_STILL)
+    clearflag(FLAG_TEMP_1)
+    addobject(LOCALID_RUINS_STILL_LAMP)
+    if (!flag(FLAG_ITEM_ABYSSAL_RUINS_SPOOKY_PLATE)) {
+        clearflag(FLAG_TEMP_2)
+        addobject(LOCALID_RUINS_STILL_PLATE)
+        msgbox(format("Something rises out of the floor."))
+    }
+    call(AbyssalRuins_EventScript_LampLit)
+    releaseall
+}
+
+script AbyssalRuins_StillRoom_EventScript_SpookyPlate {
+    finditem(ITEM_SPOOKY_PLATE)
+    if (var(VAR_0x8007) == TRUE) {
+        setflag(FLAG_ITEM_ABYSSAL_RUINS_SPOOKY_PLATE)
+    }
+}
+
+raw `
+AbyssalRuins_Braille_Still:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "BE STILL.\n"
+	.braille "THE ROOM\n"
+	.braille "IS LISTENING.$"
+`

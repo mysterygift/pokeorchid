@@ -1,0 +1,20 @@
+mapscripts EightIsland_PokemonCenter_1F_MapScripts {
+    MAP_SCRIPT_ON_RESUME: CableClub_OnResume
+    MAP_SCRIPT_ON_TRANSITION {
+        setrespawn(HEAL_LOCATION_EIGHT_ISLAND)
+    }
+}
+
+raw `
+EightIsland_PokemonCenter_1F_EventScript_Nurse::
+	setvar VAR_0x800B, LOCALID_EIGHT_ISLAND_NURSE
+	call Common_EventScript_PkmnCenterNurse
+	waitmessage
+	waitbuttonpress
+	release
+	end
+`
+
+script EightIsland_PokemonCenter_1F_EventScript_Gentleman {
+    msgbox(format("I always heal up before I dive. You never know what's in the weed down there."), MSGBOX_NPC)
+}

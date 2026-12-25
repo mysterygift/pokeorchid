@@ -1,0 +1,61 @@
+// The Rubble Hall (west): Rock Smash the third stone from the door, and the lamp behind it lights
+mapscripts AbyssalRuins_RubbleHall_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        callnative(AbyssalRuins_Scatter)
+        if (flag(FLAG_RUINS_LAMP_RUBBLE)) {
+            setflag(FLAG_TEMP_13)
+        } else {
+            setflag(FLAG_TEMP_1)
+        }
+    }
+}
+
+script AbyssalRuins_RubbleHall_EventScript_Plaque {
+    lockall
+    msgbox(format("There's writing on the stone, in raised dots."))
+    braillemsgbox(AbyssalRuins_Braille_Rubble)
+    releaseall
+}
+
+// the third stone from the door: Rock Smash as EventScript_RockSmash does it, then the lamp
+script AbyssalRuins_RubbleHall_EventScript_Stone {
+    lockall
+    checkfieldmove(FIELD_MOVE_ROCK_SMASH, TRUE)
+    if (var(VAR_RESULT) == PARTY_SIZE) {
+        goto(EventScript_CantSmashRock)
+    }
+    setfieldeffectargument(0, VAR_RESULT)
+    bufferpartymonnick(STR_VAR_1, VAR_RESULT)
+    buffermovename(STR_VAR_2, MOVE_ROCK_SMASH)
+    msgbox(format("This rock appears to be breakable. Would you like to use Rock Smash?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        goto(EventScript_CancelSmash)
+    }
+    msgbox(format("{STR_VAR_1} used {STR_VAR_2}!"))
+    closemessage
+    setfieldeffectargument(3, 0)
+    dofieldeffect(FLDEFF_USE_ROCK_SMASH)
+    waitstate
+    applymovement(VAR_LAST_TALKED, AbyssalRuins_Movement_SmashRock)
+    waitmovement(0)
+    removeobject(VAR_LAST_TALKED)
+    clearflag(FLAG_TEMP_1)
+    addobject(LOCALID_RUINS_RUBBLE_LAMP)
+    msgbox(format("The old lamp flickers, then burns blue."))
+    setflag(FLAG_RUINS_LAMP_RUBBLE)
+    call(AbyssalRuins_EventScript_LampLit)
+    releaseall
+}
+
+movement AbyssalRuins_Movement_SmashRock {
+    rock_smash_break
+}
+
+raw `
+AbyssalRuins_Braille_Rubble:
+	brailleformat 0, 0, 0, 0, 0, 0
+	.braille "BREAK THE\n"
+	.braille "THIRD STONE\n"
+	.braille "FROM THE\n"
+	.braille "DOOR.$"
+`

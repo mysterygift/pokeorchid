@@ -271,7 +271,7 @@ script NineIsland_Gym_EventScript_Cup {
     if (!flag(FLAG_SEVII_CUP_WON)) {
         setflag(FLAG_SEVII_CUP_WON)
         msgbox(format("The first Navel Cup anybody's won. The Leaders asked me to give you this, from all eight of us."))
-        giveitem(ITEM_GOLD_BOTTLE_CAP)
+        giveitem(ITEM_ABILITY_PATCH)
     } else {
         msgbox(format("Again. The Leaders will want a word with their teams. Here, for your trouble."))
         giveitem(ITEM_BOTTLE_CAP)

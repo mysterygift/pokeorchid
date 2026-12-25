@@ -411,7 +411,7 @@ NineIsland_Gym_EventScript_Cup_9:
 # 273 "data/maps/NineIsland_Gym/scripts.pory"
 	msgbox NineIsland_Gym_EventScript_Cup_Text_11
 # 274 "data/maps/NineIsland_Gym/scripts.pory"
-	giveitem ITEM_GOLD_BOTTLE_CAP
+	giveitem ITEM_ABILITY_PATCH
 	goto NineIsland_Gym_EventScript_Cup_8
 
 NineIsland_Gym_EventScript_Cup_14:

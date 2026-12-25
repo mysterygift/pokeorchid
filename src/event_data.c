@@ -1,4 +1,5 @@
 #include "global.h"
+#include "abyssal_ruins.h"
 #include "event_data.h"
 #include "pokedex.h"
 
@@ -70,6 +71,7 @@ void ClearDailyFlags(void)
 {
     memset(&gSaveBlock1Ptr->flags[DAILY_FLAGS_START / 8], 0, DAILY_FLAGS_SIZE);
     memset(&gSaveBlock3Ptr->sevii.flags[(SEVII_FLAGS_DAILY - SEVII_FLAGS_START) / 8], 0, SEVII_FLAGS_DAILY_BYTES);
+    AbyssalRuins_RollSeed();
 }
 
 void DisableNationalPokedex(void)

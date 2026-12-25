@@ -1,4 +1,5 @@
 #include "global.h"
+#include "abyssal_ruins.h"
 #include "allotment.h"
 #include "cottage.h"
 #include "battle_setup.h"
@@ -853,6 +854,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     }
 
     if (SafariZoneTakeStep() == TRUE)
+        return TRUE;
+    if (AbyssalRuins_TakeStep() == TRUE)
         return TRUE;
     if (Ranch_TryRing()) // Orchid: Deng, with news
         return TRUE;

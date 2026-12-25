@@ -272,9 +272,9 @@
 #define FLAG_RECEIVED_GOOD_ROD               0xE3 // FREE
 #define FLAG_REGI_DOORS_OPENED               0xE4 // FREE
 #define FLAG_RECEIVED_TM_RETURN              0xE5 // FREE
-#define FLAG_RECEIVED_TM_SLUDGE_BOMB         0xE6 // FREE
-#define FLAG_RECEIVED_TM_ROAR                0xE7 // FREE
-#define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8 // FREE
+#define FLAG_EIGHT_BILLY_PALMS                0xE6 // Eight Island: Billy has told you about his palms (was FLAG_RECEIVED_TM_SLUDGE_BOMB)
+#define FLAG_VISITED_EIGHT_ISLAND             0xE7 // Eight Island: been to the island: flying there (was FLAG_RECEIVED_TM_ROAR)
+#define FLAG_EIGHT_HARBOR_WELCOME             0xE8 // Eight Island: the sailor's line on landing (was FLAG_RECEIVED_TM_GIGA_DRAIN)
 
 #define FLAG_HIDE_FULLMOON_CRESSELIA 0xE9 // Orchid voyages: Cresselia gone until the next voyage
 
@@ -294,24 +294,24 @@
 #define FLAG_DEFEATED_SS_TIDAL_TRAINERS      0xF7 // FREE
 #define FLAG_RECEIVED_SPELON_BERRY           0xF8 // FREE
 #define FLAG_RECEIVED_PAMTRE_BERRY           0xF9 // FREE
-#define FLAG_RECEIVED_WATMEL_BERRY           0xFA // FREE
-#define FLAG_RECEIVED_DURIN_BERRY            0xFB // FREE
-#define FLAG_RECEIVED_BELUE_BERRY            0xFC // FREE
+#define FLAG_SEVII_EIGHT_FERRY                0xFA // Eight Island: the old sailor's said that he goes there (was FLAG_RECEIVED_WATMEL_BERRY)
+#define FLAG_EIGHT_BILLY_MET                  0xFB // Eight Island: Billy has met the player (was FLAG_RECEIVED_DURIN_BERRY)
+#define FLAG_EIGHT_BILLY_SET                  0xFC // Eight Island: Billy has had a whole set: three Gold Bottle Caps given, his cases full (was FLAG_RECEIVED_BELUE_BERRY)
 #define FLAG_ENABLE_RIVAL_MATCH_CALL         0xFD
-#define FLAG_RECEIVED_CHARCOAL               0xFE // FREE
+#define FLAG_RUINS_LAMP_RUBBLE                0xFE // Eight Island: the Rubble Hall lamp (was FLAG_RECEIVED_CHARCOAL)
 #define FLAG_LATIOS_OR_LATIAS_ROAMING        0xFF
-#define FLAG_RECEIVED_REPEAT_BALL            0x100 // FREE
-#define FLAG_RECEIVED_OLD_ROD                0x101 // FREE
+#define FLAG_RUINS_LAMP_STILL                 0x100 // Eight Island: the Still Room lamp (was FLAG_RECEIVED_REPEAT_BALL)
+#define FLAG_RUINS_LAMP_DARK                  0x101 // Eight Island: the Dark Gallery lamp (was FLAG_RECEIVED_OLD_ROD)
 #define FLAG_RECEIVED_COIN_CASE              0x102
-#define FLAG_RETURNED_RED_OR_BLUE_ORB        0x103 // FREE
-#define FLAG_RECEIVED_TM_SNATCH              0x104 // FREE
-#define FLAG_RECEIVED_TM_DIG                 0x105 // FREE
-#define FLAG_RECEIVED_TM_BULLET_SEED         0x106 // FREE
+#define FLAG_RUINS_GUARDIANS                  0x103 // Eight Island: the Guardians' Hall door (was FLAG_RETURNED_RED_OR_BLUE_ORB)
+#define FLAG_RUINS_ECHO                       0x104 // Eight Island: through the Echo Halls (was FLAG_RECEIVED_TM_SNATCH)
+#define FLAG_RUINS_OLDEST_DOOR                0x105 // Eight Island: the Oldest Door open (was FLAG_RECEIVED_TM_DIG)
+#define FLAG_RUINS_ALTAR                      0x106 // Eight Island: the Pearl given: the treasury is open (was FLAG_RECEIVED_TM_BULLET_SEED)
 #define FLAG_ENTERED_ELITE_FOUR              0x107
-#define FLAG_RECEIVED_TM_HIDDEN_POWER        0x108 // FREE
-#define FLAG_RECEIVED_TM_TORMENT             0x109 // FREE
-#define FLAG_RECEIVED_LAVARIDGE_EGG          0x10A // FREE
-#define FLAG_RECEIVED_REVIVED_FOSSIL_MON     0x10B // FREE
+#define FLAG_RUINS_OUT_OF_AIR_ONCE            0x108 // Eight Island: run out of air once: Billy's line on the beach (was FLAG_RECEIVED_TM_HIDDEN_POWER)
+#define FLAG_RUINS_ENTERED                    0x109 // Eight Island: been down to the ruins: the aide's second line (was FLAG_RECEIVED_TM_TORMENT)
+#define FLAG_EIGHT_RESTORER_MET               0x10A // Eight Island: the restorer's first words (was FLAG_RECEIVED_LAVARIDGE_EGG)
+#define FLAG_EIGHT_LAB_GIFT                   0x10B // Eight Island: the Director's Fossilized Bird (was FLAG_RECEIVED_REVIVED_FOSSIL_MON)
 #define FLAG_SECRET_BASE_REGISTRY_ENABLED    0x10C
 #define FLAG_RECEIVED_TM_THIEF               0x10D // FREE
 #define FLAG_CONTEST_SKETCH_CREATED          0x10E  // Set but never read
@@ -1176,42 +1176,42 @@
 #define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455 // FREE
 #define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456 // FREE
 #define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457 // FREE
-#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL                       0x458 // FREE
-#define FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE                0x459 // FREE
-#define FLAG_ITEM_ROUTE_103_GUARD_SPEC                              0x45A // FREE
-#define FLAG_ITEM_ROUTE_104_X_ACCURACY                              0x45B // FREE
-#define FLAG_ITEM_MAUVILLE_CITY_X_SPEED                             0x45C // FREE
+#define FLAG_ITEM_EIGHT_ISLAND_BIG_PEARL                             0x458 // Eight Island (was FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL)
+#define FLAG_ITEM_EIGHT_ISLAND_PEARL                                 0x459 // Eight Island (was FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE)
+#define FLAG_ITEM_EIGHT_ISLAND_STAR_PIECE                            0x45A // Eight Island (was FLAG_ITEM_ROUTE_103_GUARD_SPEC)
+#define FLAG_ITEM_ABYSSAL_RUINS_COMET_SHARD                          0x45B // Eight Island: the Gate Hall (was FLAG_ITEM_ROUTE_104_X_ACCURACY)
+#define FLAG_ITEM_ABYSSAL_RUINS_GATE_COPPER                          0x45C // Eight Island: the Gate Hall (was FLAG_ITEM_MAUVILLE_CITY_X_SPEED)
 #define FLAG_ITEM_SOUTH_TOSA_RESERVE_PARALYZE_HEAL                  0x45D // South Tosa Reserve item ball (west bank)
-#define FLAG_ITEM_ROUTE_115_GREAT_BALL                              0x45E // FREE
+#define FLAG_ITEM_ABYSSAL_RUINS_FIST_PLATE                           0x45E // Eight Island: the Rubble Hall (was FLAG_ITEM_ROUTE_115_GREAT_BALL)
 #define FLAG_ITEM_NIGHT_SAFARI_MOON_STONE                           0x45F
-#define FLAG_ITEM_MT_PYRE_3F_SUPER_REPEL                            0x460 // FREE
-#define FLAG_ITEM_ROUTE_118_HYPER_POTION                            0x461 // FREE
-#define FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL                            0x462 // FREE
-#define FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL                        0x463 // FREE
-#define FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL                      0x464 // FREE
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // FREE - vanilla: Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // FREE - vanilla: Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // FREE - vanilla: Unused Flag, leftover from the Ruby Magma hideout
+#define FLAG_ITEM_ABYSSAL_RUINS_RUBBLE_COPPER                        0x460 // Eight Island: the Rubble Hall (was FLAG_ITEM_MT_PYRE_3F_SUPER_REPEL)
+#define FLAG_ITEM_ABYSSAL_RUINS_HELIX_FOSSIL                         0x461 // Eight Island: the Rubble Hall, in the wall (was FLAG_ITEM_ROUTE_118_HYPER_POTION)
+#define FLAG_ITEM_ABYSSAL_RUINS_SPOOKY_PLATE                         0x462 // Eight Island: the Still Room, once the ring has heard you (was FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL)
+#define FLAG_ITEM_ABYSSAL_RUINS_STILL_PEARL                          0x463 // Eight Island: the Still Room (was FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL)
+#define FLAG_ITEM_ABYSSAL_RUINS_TOXIC_PLATE                          0x464 // Eight Island: the Dark Gallery (was FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL)
+#define FLAG_ITEM_ABYSSAL_RUINS_RELIC_STATUE                         0x465 // Eight Island: the Dark Gallery (was FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL)
+#define FLAG_ITEM_ABYSSAL_RUINS_DARK_SILVER                          0x466 // Eight Island: the Dark Gallery (was FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR)
+#define FLAG_ITEM_ABYSSAL_RUINS_RELIC_VASE                           0x467 // Eight Island: the Walk (was FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL)
 #define FLAG_KANTU_SAGE_NEVER_MELT_ICE                              0x468 // Orchid: the sage at Kantu Falls has given the Never-Melt Ice, W6 (was FLAG_UNUSED_0x468)
-#define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469 // FREE
-#define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A // FREE
+#define FLAG_ITEM_ABYSSAL_RUINS_WALK_STAR_PIECE                      0x469 // Eight Island: the Walk (was FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL)
+#define FLAG_ITEM_ABYSSAL_RUINS_RELIC_BAND                           0x46A // Eight Island: the Guardians' Hall (was FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE)
 #define FLAG_ITEM_NIGHT_SAFARI_BIG_MUSHROOM                         0x46B
-#define FLAG_ITEM_AQUA_HIDEOUT_B1F_NUGGET                           0x46C // FREE
-#define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // FREE - vanilla: Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
-#define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E // FREE
-#define FLAG_ITEM_ROUTE_104_POTION                                  0x46F // FREE
+#define FLAG_ITEM_ABYSSAL_RUINS_DOME_FOSSIL                          0x46C // Eight Island: the Guardians' Hall (was FLAG_ITEM_AQUA_HIDEOUT_B1F_NUGGET)
+#define FLAG_ITEM_ABYSSAL_RUINS_BIG_PEARL                            0x46D // Eight Island: the Guardians' Hall (was FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08)
+#define FLAG_ITEM_ABYSSAL_RUINS_ECHO_GOLD                            0x46E // Eight Island: the last of the Echo Halls (was FLAG_ITEM_ROUTE_119_NUGGET)
+#define FLAG_ITEM_ABYSSAL_RUINS_ECHO_AMBER                           0x46F // Eight Island: the last of the Echo Halls (was FLAG_ITEM_ROUTE_104_POTION)
 #define FLAG_UNUSED_0x470                                           0x470 // FREE - vanilla: Unused Flag
-#define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471 // FREE
+#define FLAG_ITEM_ABYSSAL_RUINS_ECHO_SILVER                          0x471 // Eight Island: the last of the Echo Halls (was FLAG_ITEM_ROUTE_103_PP_UP)
 #define FLAG_UNUSED_0x472                                           0x472 // FREE - vanilla: Unused Flag
-#define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473 // FREE
-#define FLAG_ITEM_ROUTE_109_POTION                                  0x474 // FREE
-#define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475 // FREE
-#define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476 // FREE
-#define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477 // FREE
-#define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478 // FREE
+#define FLAG_ITEM_ABYSSAL_RUINS_BIG_NUGGET                           0x473 // Eight Island: the Oldest Door (was FLAG_ITEM_ROUTE_108_STAR_PIECE)
+#define FLAG_ITEM_ABYSSAL_RUINS_ABILITY_CAPSULE                      0x474 // Eight Island: the Oldest Door (was FLAG_ITEM_ROUTE_109_POTION)
+#define FLAG_ITEM_ABYSSAL_RUINS_PIXIE_PLATE                          0x475 // Eight Island: the Treasury (was FLAG_ITEM_ROUTE_110_ELIXIR)
+#define FLAG_ITEM_ABYSSAL_RUINS_RELIC_CROWN                          0x476 // Eight Island: the Treasury (was FLAG_ITEM_ROUTE_111_ELIXIR)
+#define FLAG_ITEM_ABYSSAL_RUINS_PP_MAX                               0x477 // Eight Island: the Treasury (was FLAG_ITEM_ROUTE_113_HYPER_POTION)
+#define FLAG_ITEM_ABYSSAL_RUINS_RARE_BONE                            0x478 // Eight Island: the Treasury (was FLAG_ITEM_ROUTE_115_HEAL_POWDER)
 #define FLAG_UNUSED_0x479                                           0x479 // FREE - vanilla: Unused Flag
-#define FLAG_ITEM_ROUTE_116_POTION                                  0x47A // FREE
-#define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B // FREE
+#define FLAG_ITEM_UNDERWATER_EIGHT_ISLAND_PEARL                      0x47A // Eight Island: the sea floor under the bay (was FLAG_ITEM_ROUTE_116_POTION)
+#define FLAG_ITEM_UNDERWATER_EIGHT_ISLAND_STARDUST                   0x47B // Eight Island: the sea floor under the bay (was FLAG_ITEM_ROUTE_119_ELIXIR_2)
 #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C // FREE
 #define FLAG_ITEM_ROUTE_121_REVIVE                                  0x47D // FREE
 #define FLAG_ITEM_ROUTE_121_ZINC                                    0x47E // FREE

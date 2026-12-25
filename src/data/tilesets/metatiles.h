@@ -724,6 +724,9 @@ const u16 gMetatileAttributes_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatiles.bin");
 const u16 gMetatileAttributes_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatile_attributes.bin");
 
+// Sevii: Eight Island: a copy of gTileset_SeviiIslands with the owner's palms and the Fossil Lab (dev_scripts/eight_island/install_e1.py)
+const u16 gMetatiles_EightIsland[] = INCBIN_U16("data/tilesets/secondary/eight_island/metatiles.bin");
+const u16 gMetatileAttributes_EightIsland[] = INCBIN_U16("data/tilesets/secondary/eight_island/metatile_attributes.bin");
 // Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
 const u16 gMetatiles_SeviiSea[] = INCBIN_U16("data/tilesets/secondary/sevii_sea/metatiles.bin");
 const u16 gMetatileAttributes_SeviiSea[] = INCBIN_U16("data/tilesets/secondary/sevii_sea/metatile_attributes.bin");

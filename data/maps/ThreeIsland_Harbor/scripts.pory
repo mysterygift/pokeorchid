@@ -4,6 +4,8 @@ raw `
 ThreeIsland_Harbor_EventScript_Sailor::
 	lock
 	faceplayer
+	call SeviiFerry_EventScript_CheckEight
+	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_Harbor_EventScript_SailorEight
 	call SeviiFerry_EventScript_CheckNine
 	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_Harbor_EventScript_SailorNine
 	message SeviiFerry_Text_WhereTo
@@ -99,4 +101,30 @@ ThreeIsland_Harbor_EventScript_ToSevenIsland::
 	release
 	end
 
+
+ThreeIsland_Harbor_EventScript_SailorEight::
+	message SeviiFerry_Text_WhereTo
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, SeviiFerry_Text_OneIsland, SeviiFerry_Text_TwoIsland, SeviiFerry_Text_FourIsland, SeviiFerry_Text_FiveIsland, SeviiFerry_Text_SixIsland, SeviiFerry_Text_SevenIsland, SeviiFerry_Text_NineIsland, SeviiFerry_Text_EightIsland, SeviiFerry_Text_Stay_Option
+	switch VAR_RESULT
+	case 0, ThreeIsland_Harbor_EventScript_ToOneIsland
+	case 1, ThreeIsland_Harbor_EventScript_ToTwoIsland
+	case 2, ThreeIsland_Harbor_EventScript_ToFourIsland
+	case 3, ThreeIsland_Harbor_EventScript_ToFiveIsland
+	case 4, ThreeIsland_Harbor_EventScript_ToSixIsland
+	case 5, ThreeIsland_Harbor_EventScript_ToSevenIsland
+	case 6, ThreeIsland_Harbor_EventScript_ToNineIsland
+	case 7, ThreeIsland_Harbor_EventScript_ToEightIsland
+	msgbox SeviiFerry_Text_Stay, MSGBOX_DEFAULT
+	release
+	end
+
+ThreeIsland_Harbor_EventScript_ToEightIsland::
+	setvar VAR_0x8004, LOCALID_THREE_ISLAND_HARBOR_BOAT
+	setvar VAR_0x8005, LOCALID_THREE_ISLAND_HARBOR_SAILOR
+	call SeviiFerry_EventScript_Board
+	warp MAP_EIGHT_ISLAND_HARBOR, 8, 4
+	waitstate
+	release
+	end
 `
