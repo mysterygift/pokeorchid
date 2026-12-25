@@ -3,48 +3,47 @@ import pieces as PC, village as V, caves as C
 
 
 def page():
-    S, P = PC.build(2)
-    V.grey_soil(S); V.lamp(S, P)                                  # the village's two extras, so the count is the whole set
-    r = S.report()
-    groups = [(g, *S.cost(g)) for g in S.groups]
+    S, P = PC.build(3); r = PC.costs(S); rep = S.report()
+    SV, PV = PC.build_village(2); V.grey_soil(SV); V.lamp(SV, PV); rv = SV.report(); gv = PC.costs(SV)
     cave = {k: C.budget(d) for k, d in (('crystal cave', C.crystal_cave()[2]), ("dragons' hollow", C.hollow()[2]), ('Strange Cave', C.strange_cave()[2]))}
+    pals = lambda rp: ', '.join('%02d %s' % kv for kv in sorted(rp['pals'].items())) + ('; free: ' + ', '.join('%02d' % p for p in rp['pals_free']) if rp['pals_free'] else '')  # noqa: E731
     out = []
     out.append(('head', 'Tilesets and budgets'))
     out.append(('cols', [
-        ('Mirage Forest, Holon Village, Holon Lake',
-         'All three stay on gTileset_General_Holon + gTileset_Holon, as today. gTileset_Holon has 416 metatiles and 512 tile slots. Pruning the Fortree leftovers '
-         'that no Holon map draws frees palettes 09-12 and about 300 tiles. With every V2 piece on these sheets added: %d new tiles (%d left below the door frames), '
-         '%d new metatiles (%d left), palettes 09 town paving, 10 stone house, 11 the Lasting Flame, 12 pack ice + coral (none left). Holon 06\'s two unused greys '
-         '(3, 4) become the glow blues of the tuned pillars.' % (r['tiles_new'], r['tiles_free'], r['metas_new'], r['metas_free'])),
-        ('Per piece (tiles / metatiles)', '; '.join('%s %d / %d' % g for g in groups) + '.'),
+        ('Mirage Forest and Holon Lake: gTileset_General_Holon + gTileset_Holon',
+         'gTileset_Holon keeps what these two maps place, Holon\'s own art and its gatehouse kit; the Fortree leftovers and the village\'s pieces go. '
+         'With every piece here: %d new tiles (%d left below the door frames), %d new metatiles (%d left). Palettes: %s. Holon 06\'s two unused greys (3, 4) become '
+         'the glow blues of the tuned pillars.' % (rep['tiles_new'], rep['tiles_free'], rep['metas_new'], rep['metas_free'], pals(rep))),
+        ('Holon Village: gTileset_General_Holon + gTileset_HolonVillage (new)',
+         'A copy of gTileset_Holon keeping only what the village places and the gatehouse kit, plus the stone-brick town: %d new tiles (%d left), %d new metatiles '
+         '(%d left). Palettes: %s.' % (rv['tiles_new'], rv['tiles_free'], rv['metas_new'], rv['metas_free'], pals(rv))),
+        ('Per piece (tiles / metatiles)', 'Forest and lake: ' + '; '.join('%s %d / %d' % g for g in r) + '. Village: ' + '; '.join('%s %d / %d' % g for g in gv) + '.'),
+    ], 15))
+    out.append(('cols', [
         ('The three caves (new maps)',
-         'Each is gTileset_General + its own copy of gTileset_Cave in new colours (the Tiksi cavern toolkit), new secondaries gTileset_HolonCrystal, '
-         'gTileset_HolonHollow and gTileset_HolonStrange. ' + '; '.join('%s %d x %d: %d tiles (%d free), %d metatiles (%d free), %d new' % (
+         'Each is gTileset_General + its own copy of gTileset_Cave in new colours (the Tiksi cavern toolkit): gTileset_HolonCrystal, gTileset_HolonHollow, '
+         'gTileset_HolonStrange. ' + '; '.join('%s %d x %d: %d tiles (%d free), %d metatiles (%d free), %d new' % (
              k, *sz, b['tiles'], b['tiles_free'], b['metas'], b['metas_free'], b['new_metas']) for (k, b), sz in zip(cave.items(), ((32, 26), (32, 28), (30, 14)))) + '.'),
+        ('Maps and joins', 'Mirage Forest grows from 44 x 48 to 90 x 60 ((90+15) x (60+14) = 7770, under 10240). The village (72 x 72) and the lake (72 x 52) keep '
+         'their size. Their two connections go: the forest reaches the village through HolonVillage_HolonMirageForest_Gateway and the village the lake through '
+         'HolonVillage_HolonLake_Gateway. Both exist already, and nothing warped to them before. The gatehouses outside are Timah City\'s, Route 302\'s and South '
+         'Tosa Reserve\'s, cut from those maps.'),
+        ('What the install has to check', 'Metatile behaviours written from the enum order: MB_ICE 32, MB_JUMP_SOUTH 59, MB_NON_ANIMATED_DOOR 96. The hidden way '
+         'needs tree tops drawn over a walkable square (covered layer) and a flag after G16. The crater is copied from vanilla Lavaridge (read from git, as this game\'s '
+         'Lavaridge has changed); its primary tiles that General no longer has are copied into gTileset_Holon. Stern\'s ship sprite is G14\'s.'),
     ], 15))
+    out.append(('head', 'The owner\'s picks (25 December), as drawn'))
     out.append(('cols', [
-        ('Map sizes', 'Mirage Forest grows from 44 x 48 to 72 x 60 ((72+15) x (60+14) = 6438, under 10240). The village (72 x 72) and the lake (72 x 52) keep their size. '
-         'The forest still joins the village on its east edge, its road on rows 25-26 meeting the village road on rows 37-38 (offset -12, as today).'),
-        ('What the mockups lean on', 'The village Mart and the Holon rocks, posts and bridges are drawn from the Z2 repair (1353b6de6d), now on dev as aca27fd8d7; dev\'s Holon '
-         'files match it. Metatile behaviours are written from the enum order and need checking with the compiler at install: MB_ICE 32, MB_JUMP_SOUTH 59, MB_WALK_* 64-67, '
-         'MB_SLIDE_* 68-71, MB_NON_ANIMATED_DOOR 96. The volcano\'s smoke is an object with its own palette, not tiles. Stern\'s ship sprite is G14\'s.'),
-        ('Rules kept', 'Reused first: Rustboro\'s house, lamp, paving and fountain, Tiksi\'s ice, the cave toolkit, Holon\'s own rocks and domes. Every new piece has a V1 and a V2. '
-         'No black outlines. Every puzzle is checked so that nobody is ever shut in. Each nudge is one short line. Nothing is installed.'),
+        ('Mirage Forest', 'The Lasting Flame is gone; its clearing stays. The dead trees and the Power Tree have a detail pass (V3). The way into the Faraway '
+         'Forest is a hidden gap between the trees on the north edge, behind the Power Tree. In hail you slide on the frozen lagoon. The volcano is a big Mt. Chimney '
+         'with its crater, and there is no smoke.'),
+        ('Holon Village', 'Grey stone-brick houses, V2 paving. Its own tileset, joined to the forest and the lake by gatehouses.'),
+        ('Holon Lake and gTileset_Holon', 'Three pillars, tuned strongest first. The old Fortree tiles are dropped.'),
     ], 15))
-    out.append(('head', 'The owner\'s choices'))
+    out.append(('head', 'Still open'))
     out.append(('cols', [
-        ('1. Dead trees', 'The 25 December brief asks for dead trees in Mirage Forest; an earlier Holon review (dev_scripts/voyages/build_review.py) said "no dead trees". '
-         'The mockup has eight in the sunny NE corner, round the Giant Stump. Keep them, or swap them for Holon\'s drained trees?'),
-        ('2. The way into the Faraway Forest (G18)', 'A: through the Giant Stump\'s hollow (one square, only reached in sun). B: a gap north of the Power Spot (hail). '
-         'Either stays shut until after G16.'),
-        ('3. The ice', 'Hail freezes the lagoon to a sheet you walk on (MB_ICE in the mockup, so you slide). Sliding, or plain walking?'),
-        ('4. Village houses', 'Rustboro\'s grey stone-brick house (drawn), or its tan one. V2 or V1 colours on the paving (V2 takes its greens down to Holon\'s).'),
-    ], 15))
-    out.append(('cols', [
-        ('5. The village\'s tileset', 'A (drawn): seamless, all on gTileset_Holon. B: the village gets its own secondary, joined to the forest and the lake through the two '
-         'unused gateways (HolonVillage_HolonMirageForest_Gateway, HolonVillage_HolonLake_Gateway), which frees room in gTileset_Holon but adds two gatehouses.'),
-        ('6. The lake puzzle', 'Three pillars tuned strongest first (drawn), one per Tower machine. Or five pillars round the sphere, which makes the order harder.'),
-        ('7. Pruning', 'Free palettes 09-12 by dropping the Fortree leftovers no Holon map draws (needed for everything here). Any objection?'),
-        ('8. Smoke', 'The volcano\'s smoke as a two-frame object (drawn), or no smoke.'),
+        ('1. When the way north can be reached', 'The gap is behind the Power Tree, so you reach it in rain (Surf up the gully). Fine, or should it be reachable in any weather?'),
+        ('2. The lagoon in hail', 'You slide straight across from shore to shore. Leave it like that, or put a few rocks in the ice so the slide becomes a small puzzle?'),
+        ('3. The volcano', 'A backdrop you can\'t climb. Leave it like that, or open a path up for a later phase?'),
     ], 15))
     return out

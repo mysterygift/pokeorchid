@@ -18,14 +18,14 @@ import kit as K
 import hr
 import pieces
 
-W, H = 72, 60
+W, H = 90, 60                         # 72 x 60 before the volcano; it widens the forest to the east
 sys.path.insert(0, os.path.join(K.ROOT, 'dev_scripts', 'kantu_falls'))
 
 LEDGE = (0xD5, 0x87, 0xD6)            # General's grass ledge (hop south): left end, middle, right end
 SIGN = 0x03                           # General's wooden sign
 
 
-def layout(weather='clear', v=2):
+def layout(weather='clear', v=3):
     S, Pc = pieces.build(v)
     g = K.Grid(W, H, 'T')
     # ---- the coast: open sea on the west from row 20 down, and along the south
@@ -44,8 +44,8 @@ def layout(weather='clear', v=2):
     g.rect(23, 32, 30, 43, '.'); g.rect(27, 33, 33, 40, '.')
     g.rect(28, 36, 31, 39, '"'); g.rect(21, 36, 24, 41, '"')
     g.rect(27, 26, 50, 29, '.'); g.rect(33, 32, 50, 35, '.'); g.rect(44, 33, 49, 35, '"')
-    g.rect(53, 27, W - 1, 29, '.'); g.rect(58, 27, 66, 29, '"')
-    # the Lasting Flame's clearing, by the trail
+    g.rect(53, 27, 85, 29, '.'); g.rect(58, 27, 66, 29, '"'); g.rect(72, 21, 85, 24, '.'); g.rect(76, 22, 82, 24, '"')
+    # the old clearing by the trail (the Lasting Flame was here; the owner dropped it)
     g.rect(29, 20, 40, 29, '.')
     # ---- the north-west: a lagoon full of broken pack ice, and the Cursed Shrine on its far shore. Trees close its west and east
     # sides, so the only way to the far shore is over the ice
@@ -57,7 +57,7 @@ def layout(weather='clear', v=2):
     g.rect(40, 12, 42, 29, '.')
     g.rect(36, 2, 50, 11, '.'); g.rect(37, 1, 48, 1, '.')
     # ---- the north-east: past the mirage trees, bare hills, the dead trees, the Giant Stump and the volcano
-    g.rect(54, 9, W - 1, 19, '.'); g.rect(56, 8, 70, 9, '.')
+    g.rect(54, 9, 71, 19, '.'); g.rect(56, 8, 70, 9, '.')
     MIRAGE = [(x, y) for y in range(20, 25) for x in range(56, 60)]              # looks like the rest of the forest
     g.rect(64, 20, 65, 24, '.')                                                   # the way back down (a ledge at its top)
     ledge_ne = (64, 20)
@@ -65,17 +65,27 @@ def layout(weather='clear', v=2):
     if weather == 'sun':
         for x, y in MIRAGE: g.c[y][x] = '.'
     ids, col = g.cells()
-    # ---- the volcano: General's mountain rock in shelves rising north, at the top right
+    # ---- the volcano, after Mt. Chimney: General's mountain rock in terraces rising to the north-east corner, Mt. Chimney's own crater
+    # of lava on the top. It stands off the edge of the map, so only its south and west faces show
     import cliffs as C
     C.W = W
-    lv = [C.prof((0, -1), (56, 7), (60, 8), (66, 9)), C.prof((0, -1), (56, 6), (60, 7), (66, 8)),
-          C.prof((0, -1), (60, 4), (63, 5), (68, 6)), C.prof((0, -1), (60, 3), (63, 4), (68, 5)),
-          C.prof((0, -1), (64, 1), (67, 2)), C.prof((0, -1), (64, 0), (67, 1))]
+    lv = [C.prof((0, -1), (58, 5), (62, 6), (72, 12), (74, 16), (76, 19), (86, 18)),
+          C.prof((0, -1), (63, 3), (68, 4), (72, 9), (74, 13), (77, 16), (86, 15)),
+          C.prof((0, -1), (67, 1), (70, 2), (73, 7), (75, 10), (78, 13), (87, 12)),
+          C.prof((0, -1), (71, 1), (74, 5), (76, 8), (79, 10), (87, 9)),
+          C.prof((0, -1), (75, 3), (77, 7), (88, 7))]
     m = C.M(H, lv, ids)
     vol = m.build()
     for y in range(H):
         for x in range(W):
             if m.at(x, y) > 0: ids[y][x] = vol[y][x]; col[y][x] = K.SOLID
+    cr = Pc['crater']; cx, cy = 78, 0
+    for y in range(0, 7):                                   # the summit: Mt. Chimney's ash-dusted rock round the crater
+        for x in range(76, 90):
+            if m.kind(x, y) != 'c': ids[y][x] = Pc['lava_floor'][(x + y) % 3 == 0]
+    for j, r in enumerate(cr):
+        for i, v in enumerate(r): ids[cy + j][cx + i] = v
+    VOLCANO_TOP = (cx + 3, cy + 1)
     tags, people, notes = [], [], []
     st = lambda x, y, rows, solid=True: _stamp(ids, col, x, y, rows, solid)                     # noqa: E731
     # lagoon: broken ice (clear, sun, rain) or one sheet (hail)
@@ -104,7 +114,6 @@ def layout(weather='clear', v=2):
     # the NE ledge back down onto the trail (works in any weather)
     st(ledge_ne[0], ledge_ne[1], [[LEDGE[0], LEDGE[2]]], solid=None)
     # ---- landmarks
-    fx, fy = 33, 22; st(fx, fy, Pc['flame']); tags.append((fx + 1, fy + 3, '1', 'Lasting Flame'))
     tx, ty = 40, 3; st(tx, ty, Pc['tree']); tags.append((tx + 2, ty + 5, '2', 'Power Tree'))
     sx, sy = 61, 13; st(sx, sy, Pc['stump']); tags.append((sx + 1, sy + 3, '3', 'Giant Stump'))
     for k, (x, y) in enumerate(((55, 11), (58, 16), (66, 12), (68, 17), (55, 18), (64, 18), (70, 14), (59, 10))):
@@ -123,10 +132,14 @@ def layout(weather='clear', v=2):
     for y in range(11, 15):
         for x in range(27, 32): ids[y][x] = 0x71 if (x, y) not in ((27, 11), (31, 11), (27, 14), (31, 14)) else ids[y][x]
     tags.append((29, 12, '5', 'Power Spot'))
-    # the volcano's smoke
-    smoke = pieces_smoke()
-    people += [(65, 2, smoke), (67, 1, smoke), (66, 0, smoke)]
-    tags.append((66, 4, '6', 'volcano'))
+    tags.append((VOLCANO_TOP[0], VOLCANO_TOP[1], '6', 'volcano'))
+    # the gatehouse to the village: Timah City's, at the east edge, its door in its west end on the road
+    gx, gy = W - 4, 26 - Pc['gate_door'][1]
+    st(gx, gy, Pc['gate']); col[26][gx] = K.WALK
+    GATE[:] = [(gx + Pc['gate_door'][0], gy + Pc['gate_door'][1])]
+    # the hidden way into the Faraway Forest (G18): a gap in the trees on the north edge, behind the Power Tree, that looks like
+    # the rest of the trees (their tops drawn over it). Shut until G16 is done
+    tags.append((HIDDEN[0], HIDDEN[1] + 1, 'F', 'Faraway Forest'))
     # rocks in the clearings (Holon's blue-grey boulders)
     for x, y in ((30, 34), (17, 38), (36, 21), (38, 27), (45, 9), (54, 13), (7, 1), (16, 2)):
         st(x, y, K.ROCKS['big'])
@@ -146,7 +159,7 @@ def layout(weather='clear', v=2):
                (47, 34, 'bug_catcher'), (20, 25, 'camper')]
     people += [(23, 49, 'ball'), (68, 11, 'ball'), (27, 17, 'ball'), (11, 3, 'ball')]
     tags += [(17, 40, 'A', 'camp'), (41, 21, 'R', 'rain'), (57, 22, 'S', 'sun'), (13, 12, 'H', 'hail'), (2, 43, 'L', 'landing'),
-             (70, 25, 'V', 'village'), (30, 7, 'F', 'Faraway (B)'), (62, 16, 'F', 'Faraway (A)')]
+             (GATE[0][0] - 1, GATE[0][1] - 1, 'V', 'village')]
     return ids, col, people, tags, S
 
 
@@ -167,25 +180,32 @@ TAGCOL = {'7': (255, 196, 90), '1': (255, 196, 90), '2': (255, 196, 90), '3': (2
           'A': (140, 220, 255), 'R': (120, 170, 255), 'S': (255, 230, 90), 'H': (220, 240, 255), 'L': (160, 255, 160), 'V': (160, 255, 160), 'F': (240, 150, 255)}
 
 
-def picture(weather='clear', s=2, v=2, tags=True):
+def picture(weather='clear', s=2, v=3, tags=True):
     ids, col, people, tg, S = layout(weather, v)
     im = K.draw(ids, S.pair, people)
     im = K.scale(im, s)
-    if tags: K.marks(im, [(x, y, l, TAGCOL[l]) for x, y, l, _ in tg], s, r=10)
+    if tags:
+        K.outline(im, (HIDDEN[0], HIDDEN[1], HIDDEN[0], HIDDEN[1] + 1), s, col=(240, 150, 255), width=3)
+        K.marks(im, [(x, y, l, TAGCOL[l]) for x, y, l, _ in tg], s, r=10)
     return im, ids, col, S
 
 
-LANDING, VILLAGE = (5, 44), (71, 25)
-PLACES = {'Lasting Flame': (34, 26), 'Power Tree': (42, 9), 'Giant Stump (its hollow)': (62, 16), 'Cursed Shrine': (12, 5), 'Power Spot': (29, 12),
-          'coral beach': (30, 50), 'camp': (16, 41)}
+LANDING = (5, 44)
+GATE = [(86, 26)]                                                  # set by layout(): the gatehouse's door
+HIDDEN = (46, 0)                                                   # the hidden way north (G18)
+PLACES = {'Power Tree': (42, 9), 'Giant Stump': (62, 16), 'Cursed Shrine': (12, 5), 'Power Spot': (29, 12),
+          'coral beach': (30, 50), 'camp': (16, 41), 'the way north (G18)': (46, 1)}
 LINKS = {(12, 4): (24, 11), (24, 10): (12, 5)}                    # the Strange Cave: in at the Cursed Shrine's door, out at the Power Spot's
 
 
 def walk(weather):
     """squares reachable from the landing by the game's rules: trees, rocks and people's squares solid, Surf on water, ledges only
-    jumped south, the Strange Cave as a link from the Cursed Shrine's door to the Power Spot's mound (and back)"""
+    jumped south, ice slid across until something stops you (hail), the Strange Cave as a link from the Cursed Shrine's door to the
+    Power Spot's mound (and back). -> reached, and the reached squares from which the landing can't be got back to"""
     ids, col, people, tags, S = layout(weather)
+    ice_id = pieces.build()[1]['ice']['sheet']
     led = {(x, y) for y in range(H) for x in range(W) if ids[y][x] in LEDGE}
+    ice = {(x, y) for y in range(H) for x in range(W) if ids[y][x] == ice_id}
     def ok(x, y): return 0 <= x < W and 0 <= y < H and col[y][x][0] == 0
     def step(x, y):
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
@@ -193,19 +213,23 @@ def walk(weather):
             if (a, b) in led:
                 if dy == 1 and ok(a, b + 1) and (a, b + 1) not in led: yield (a, b + 1)
                 continue
-            if ok(a, b): yield (a, b)
+            if not ok(a, b): continue
+            while (a, b) in ice and ok(a + dx, b + dy) and (a + dx, b + dy) not in led: a, b = a + dx, b + dy
+            yield (a, b)
         for k, v in LINKS.items():
             if (x, y) == (k[0], k[1] + 1) or (x, y) == k: yield v
-    def reach(start):
-        seen, q = {start}, [start]
-        while q:
-            c = q.pop()
-            for n in step(*c):
-                if n not in seen: seen.add(n); q.append(n)
-        return seen
-    r = reach(LANDING)
-    back = [c for c in r if LANDING not in reach(c)] if len(r) < 4000 else []
-    return r, back
+    seen, q, edges = {LANDING}, [LANDING], {}
+    while q:
+        c = q.pop()
+        for n in step(*c):
+            edges.setdefault(n, set()).add(c)
+            if n not in seen: seen.add(n); q.append(n)
+    home, q = {LANDING}, [LANDING]
+    while q:
+        c = q.pop()
+        for p in edges.get(c, ()):
+            if p not in home: home.add(p); q.append(p)
+    return seen, [c for c in seen if c not in home]
 
 
 def check():
@@ -213,8 +237,8 @@ def check():
     for w in ('clear', 'sun', 'rain', 'hail'):
         r, back = walk(w)
         got = [k for k, p in PLACES.items() if p in r]
-        out.append((w, VILLAGE in r, got, len(back)))
-        print('%-5s village %-5s  shut in: %d  reaches: %s' % (w, VILLAGE in r, len(back), ', '.join(got)))
+        out.append((w, GATE[0] in r, got, len(back)))
+        print('%-5s village gate %-5s  shut in: %d  reaches: %s' % (w, GATE[0] in r, len(back), ', '.join(got)))
     return out
 
 

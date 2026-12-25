@@ -18,6 +18,7 @@ import hr, kit as K, pieces as PC
 SCR = '/private/tmp/claude-501/s/020118220815/scratchpad'
 PILLARS = {'strong': (16, 31), 'steady': (33, 31), 'faint': (24, 17)}       # the top square of each pillar's column
 ORDER = ('strong', 'steady', 'faint')
+GATE_AT = (21, 0)                                                            # its door: (25, 6)
 DOMES = {'west': (7, 8), 'east': (61, 44)}                                  # the plaque's top square (0x36D over 0x36E)
 GFX = {'OBJ_EVENT_GFX_HOLON_SPHERE': 'sphere', 'OBJ_EVENT_GFX_CYNTHIA': 'cynthia', 'OBJ_EVENT_GFX_EXPERT_M': 'expert_m',
        'OBJ_EVENT_GFX_HOLON_RESEARCHER': 'researcher', 'OBJ_EVENT_GFX_BREAKABLE_ROCK': 'rock'}
@@ -47,6 +48,15 @@ def layout(state, v=2):
         g = o['graphics_id']
         if g == 'OBJ_EVENT_GFX_HOLON_SPHERE': people.append((o['x'], o['y'], sphere(state != 'dim')))
         elif g in GFX: people.append((o['x'], o['y'], GFX[g]))
+    # the gatehouse to the village on the north edge (South Tosa Reserve's), the old path up to the edge grown over
+    gx, gy = GATE_AT
+    for y in range(0, 8):
+        for x in (30, 31): ids[y][x] = K.TREE if y < 3 else K.TREE_FOOT[x & 1] if y == 3 else K.GRASS
+    ids[8][30], ids[8][31], ids[9][30], ids[9][31] = 0x11A, K.GRASS, 0x12A, K.GRASS
+    for j, r in enumerate(P['gate_ns']):
+        for i, m in enumerate(r):
+            if m is not None: ids[gy + j][gx + i] = m
+    ids[7][25] = ids[8][25] = 0x121
     people.append((22, 38, 'player'))
     return ids, people, S, P
 
@@ -59,7 +69,7 @@ def picture(state, s=2, v=2):
     for n, (x, y) in PILLARS.items():
         tags.append((x + 1, y, str(ORDER.index(n) + 1) if state != 'dim' else '?', (255, 214, 64)))
     tags += [(DOMES['west'][0], DOMES['west'][1] - 3, 'W', (120, 200, 255)), (DOMES['east'][0], DOMES['east'][1] - 3, 'E', (255, 150, 120)),
-             (24, 23, 'S', (240, 240, 240))]
+             (24, 23, 'S', (240, 240, 240)), (27, 6, 'G', (160, 255, 160))]
     if state == 'both':                                             # the crystal cave's beam: a cutscene line, drawn here as a dotted trail
         a = (DOMES['west'][0] * 16 * s + 8 * s, (DOMES['west'][1] - 1) * 16 * s)
         b = (DOMES['east'][0] * 16 * s + 8 * s, (DOMES['east'][1] - 1) * 16 * s)

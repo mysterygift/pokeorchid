@@ -1,5 +1,7 @@
 """G15 mockup: Holon Village as a stone-brick town, on today's map (72 x 72, gTileset_General_Holon + gTileset_Holon), drawn
-from the Z2-repaired layout (the Mart at (9..13, 31..35), see hr.Z2) until that branch is merged.
+from the Z2-repaired layout (the Mart at (9..13, 31..35), on dev since aca27fd8d7). The village now has its own tileset,
+gTileset_HolonVillage (the owner's pick, 25 Dec): a gatehouse on its west edge leads to the forest, and the path off its south edge
+to the lake's gatehouse, through the two gateway maps that exist and that nothing used before.
 
 What changes (nothing moves; every door, warp, sign and person keeps its square):
   houses    the nine red-roofed 4 x 4 houses become Rustboro's 5 x 5 grey stone-brick house, door on the same square;
@@ -25,7 +27,9 @@ GFX = {'OBJ_EVENT_GFX_SCIENTIST_1': 'scientist', 'OBJ_EVENT_GFX_EXPERT_M': 'expe
        'OBJ_EVENT_GFX_GIRL_2': 'girl'}
 NEW_GFX = {'HolonVillage_EventScript_FarmerNw': 'farmer_m', 'HolonVillage_EventScript_FarmerN': 'farmer_m', 'HolonVillage_EventScript_FarmerSe': 'farmer_f',
            'HolonVillage_EventScript_Lass': 'lass'}
-LAMPS = [(2, 37), (12, 37), (21, 37), (51, 37), (60, 37), (68, 37)]          # the foot; the lamp head is the square above
+LAMPS = [(12, 37), (21, 37), (51, 37), (60, 37), (68, 37)]          # the foot; the lamp head is the square above
+GATE_AT = (0, 34)                                                        # its door: (3, 38)
+SOUTH_WARP = (30, 71)
 FOUNTAIN_AT = (34, 41)                                                   # top-left of the 3 x 3
 
 
@@ -77,7 +81,7 @@ def fields(ids):
 
 
 def layout(v=2):
-    S, P = PC.build(v)
+    S, P = PC.build_village(v)
     d, w, h, c = hr.load('HolonVillage')
     ids = [[c[y * w + x] & 1023 for x in range(w)] for y in range(h)]
     for y in range(h):
@@ -104,6 +108,12 @@ def layout(v=2):
     for o in d['object_events']:
         if o['graphics_id'] == 'OBJ_EVENT_GFX_BERRY_TREE': people.append((o['x'], o['y'], K.pic('berry_trees/dirt_pile', 0, 16, 16)))
         else: people.append((o['x'], o['y'], NEW_GFX.get(o['script'], GFX.get(o['graphics_id'], 'man'))))
+    # the gatehouse to the forest (Route 302's, its door in its east end) on the west edge, on the road; the way to the lake is the
+    # path off the south edge, onto the warp into the lake's gatehouse, as at Telok Town
+    gx, gy = GATE_AT
+    for j, r in enumerate(P['gate']):
+        for i, m in enumerate(r):
+            if m is not None: ids[gy + j][gx + i] = m
     people.append((30, 38, 'player'))
     return ids, people, S, P, c, w, nf
 
@@ -118,7 +128,8 @@ def today():
 
 TAGS = [(56, 14, 'M', 'the Mentor, the elder: the Power Spots legend'), (55, 13, 'K', "the Ruins keeper's house"),
         (9, 36, 'L', 'the Lass: Delta trades'), (25, 13, 'F', 'a Farmer: his strip nearest the tower is grey'),
-        (35, 40, 'Q', 'the fountain'), (35, 34, 'T', 'the Research Tower')]
+        (35, 40, 'Q', 'the fountain'), (35, 34, 'T', 'the Research Tower'), (4, 37, 'G', 'the gatehouse to Mirage Forest'),
+        (31, 70, 'G', 'the way to the lake gatehouse')]
 
 
 def picture(v=2, s=2):

@@ -208,9 +208,12 @@ class Set:
         palmap = palmap or {}; ents = []
         for e in pair.meta(mid):
             n, p = e & 1023, e >> 12
-            if n < 512 and p < 6: ents.append(e); continue                        # General's own tile in General's colours
+            if n < 512 and pair.tile(n) != self.pair.tile(n): n = -1                 # their primary's tile isn't ours (an older General): copy it
+            if 0 <= n < 512 and p < 6: ents.append(e); continue                       # General's own tile in General's colours
             q = palmap.get(p, p)
-            px = pair.tile(n)
+            px = pair.tile(e & 1023)
+            if n < 0 and p < 6:                                                      # an older General's tile in its colours: matched to ours
+                t = self.tile(px, group); ents.append((t ^ (e & 0xc00)) | p << 12 if t else 0); continue
             if p >= 6:
                 if p in loose: pass
                 elif q in self.pal_owner:                                      # a palette set up already: the colours this tile uses must agree
@@ -218,16 +221,40 @@ class Set:
                     bad = [i for i in used if tuple(pair.pal(p)[i][:3]) != tuple(self.s.pals[q][i][:3])]
                     assert not bad, ('palette', q, 'differs at', bad, group, hex(mid))
                 else: self.palette(q, pair.pal(p), f'{group} (their {p})')
-            if n < 512: ents.append(e & 0x0fff | q << 12); continue
+            if 0 <= n < 512: ents.append(e & 0x0fff | q << 12); continue
             t = self.tile(px, group)
             ents.append((t ^ (e & 0xc00) if t else 0) | q << 12 if t else 0)
         return self._meta(ents, pair.attr(mid), group, name or '%s_%03X' % (group, mid))
 
-    def copies(self, pair, rows, palmap=None, group='copy', loose=()):
+    def same(self, pair, mid):
+        """a metatile this set keeps that draws exactly like `mid` of `pair`, or None"""
+        if not hasattr(self, '_looks'):
+            self._looks = {}
+            for m in sorted(self.keep):
+                if m >= 512 and m - 512 < len(self.s.meta): self._looks.setdefault(self.img(m).tobytes(), m)
+        return self._looks.get(pair.metatile_img(mid).tobytes())
+
+    def auto_palmap(self, pair, mids, group):
+        """their palettes (6-15) -> ours: one of ours with the same colours on every index their tiles use, else a free slot"""
+        use = {}
+        for m in mids:
+            for e in pair.meta(m):
+                p = e >> 12
+                if p >= 6 and e & 1023: use.setdefault(p, set()).update(v for r in pair.tile(e & 1023) for v in r if v)
+        out = {}
+        for p, idx in sorted(use.items()):
+            ok = [q for q in range(6, 13) if (q not in self.free_pals or q in self.pal_owner) and all(tuple(self.s.pals[q][i][:3]) == tuple(pair.pal(p)[i][:3]) for i in idx)]
+            if ok: out[p] = ok[0]; continue
+            left = [q for q in self.free_pals if q not in self.pal_owner]
+            assert left, ('no palette left for', group, p)
+            self.palette(left[0], pair.pal(p), '%s (their %d)' % (group, p)); out[p] = left[0]
+        return out
+
+    def copies(self, pair, rows, palmap=None, group='copy', loose=(), reuse=False):
         memo = {}
         def one(v):
             if v is None or v < 512: return v
-            if v not in memo: memo[v] = self.copy(pair, v, palmap, group, loose=loose)
+            if v not in memo: memo[v] = (reuse and self.same(pair, v)) or self.copy(pair, v, palmap, group, loose=loose)
             return memo[v]
         return [[one(v) for v in r] for r in rows]
 
@@ -245,17 +272,21 @@ class Set:
         im = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); self.pair.draw(im, m, 0, 0); return im
 
 
-def holon_keep():
-    """what gTileset_Holon must keep: everything Holon's three maps place, Holon's own art (0x320-0x36F) and the route gatehouse (0x370-)"""
+WILD, TOWN = ('HolonLake', 'HolonMirageForest'), ('HolonVillage',)
+
+
+def holon_keep(maps=WILD + TOWN, art=True):
+    """what a copy of gTileset_Holon must keep: everything the maps place, and (art) Holon's own art (0x320-0x36F) and the route
+    gatehouse (0x370-)"""
     k = set()
-    for n in ('HolonVillage', 'HolonLake', 'HolonMirageForest'):
+    for n in maps:
         d, w, h, c = hr.load(n); k |= {v & 1023 for v in c if v & 1023 >= 512}
-    k |= set(range(0x320, 0x200 + len(hr.holon_pair().s.meta)))
+    if art: k |= set(range(0x320, 0x200 + len(hr.holon_pair().s.meta)))
     return k
 
 
-def holon_set(prune=True):
-    return Set(hr.holon_pair(), holon_keep() if prune else None, 'gTileset_Holon')
+def holon_set(prune=True, maps=WILD + TOWN, art=True, name='gTileset_Holon'):
+    return Set(hr.holon_pair(), holon_keep(maps, art) if prune else None, name)
 
 
 # ---------------------------------------------------------------- maps as text

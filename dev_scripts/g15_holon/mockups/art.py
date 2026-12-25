@@ -160,6 +160,7 @@ def giant_stump(v, hollow=True):
 
 # ---------------------------------------------------------------- the Power Tree (5 x 5)
 def power_tree(v):
+    if v >= 3: return power_tree_v3()
     p = Pix(80, 80); R = random.Random(3)
     if v == 1:
         p.d.rectangle((33, 46, 46, 76), fill=7)
@@ -198,6 +199,7 @@ def power_tree(v):
 
 # ---------------------------------------------------------------- a dead tree (2 x 2)
 def dead_tree(v, seed=1):
+    if v >= 3: return dead_tree_v3(seed)
     p = Pix(32, 32); R = random.Random(seed)
     if v == 1:
         p.d.rectangle((14, 12, 17, 30), fill=6)
@@ -219,6 +221,119 @@ def dead_tree(v, seed=1):
         branch(ex, ey, a + R.choice((-.5, .5)), 4, 1)
     p.edge(8, only={6, 7})
     for x in range(12, 22): p.px(x, 31, 8) if not p.get(x, 31) else None
+    return p
+
+
+# ---------------------------------------------------------------- the detail pass (V3, the owner asked for it 25 Dec)
+# Holon 07: 1 pale, 2-4 drained greens light to dark, 5 tan, 6 grey-brown, 7 red-brown, 8 dark brown, 9 peach, 12-15 greens light to dark
+def _shadow(p, cx, cy, rx, ry, c=15):
+    """a soft oval of shadow on the grass, falling to the right of the foot (as under Emerald's town buildings)"""
+    for y in range(p.h):
+        for x in range(p.w):
+            if ell(cx, cy, rx, ry, x + .5, y + .5) <= 1 and not p.get(x, y): p.px(x, y, c)
+
+
+def _limb(p, x, y, ang, ln, w0, w1, R, depth, tips):
+    """a branch that tapers from w0 to w1 wide, its upper side lit, forking towards its end"""
+    pts = []
+    for k in range(ln):
+        t = k / max(1, ln - 1); ang2 = ang + math.sin(k * .7 + depth) * .06
+        x += math.cos(ang2); y -= math.sin(ang2); w = w0 + (w1 - w0) * t
+        pts.append((x, y))
+        nx, ny = -math.sin(ang2), -math.cos(ang2)                           # the side facing up (towards the light)
+        n = max(1, round(w))
+        for d in range(n):
+            off = d - (n - 1) / 2
+            c = 5 if d == 0 and n > 2 else 7 if d == 0 or (d == 1 and n > 3) else 8 if d == n - 1 and n > 1 else 6
+            p.px(round(x + nx * off), round(y + ny * off), c)
+    if depth > 0:
+        for da in (R.uniform(.35, .7), -R.uniform(.35, .7)):
+            if R.random() < .85: _limb(p, x, y, ang + da, max(2, int(ln * R.uniform(.45, .65))), max(1, w1), 1, R, depth - 1, tips)
+    else: tips.append((round(x), round(y)))
+
+
+def dead_tree_v3(seed=1):
+    """a dead tree with bark, a knot, a snapped crown, splayed roots and its shadow; 2 x 2 like V2"""
+    p = Pix(32, 32); R = random.Random(seed * 7 + 1)
+    lean = (-.6, .6)[seed % 2]
+    for y in range(8, 30):                                                  # the trunk, leaning a little, wider at the foot
+        t = (y - 8) / 21; cx = 16 + lean * (1 - t) * 3; half = 1.6 + t * 1.2 + (y > 26) * (y - 26) * .8
+        for x in range(int(cx - half), int(cx + half) + 1):
+            u = (x - (cx - half)) / (2 * half + .01)
+            c = 5 if u < .14 else 7 if u < .38 else 6 if u < .78 else 8
+            if c in (7, 6) and (x + (y // 3)) % 3 == 0: c = 8 if c == 6 else 6          # the bark's grooves
+            p.px(x, y, c)
+    kx, ky = int(16 + lean * 1.5), 19                                       # a knot hole
+    for x, y, c in ((kx, ky, 8), (kx, ky + 1, 8), (kx + 1, ky, 8), (kx + 1, ky + 1, 8), (kx - 1, ky, 7), (kx, ky - 1, 5), (kx, ky + 2, 6), (kx + 1, ky + 2, 6)): p.px(x, y, c)
+    top = int(16 + lean * 3)                                                # the crown snapped off: jagged pale wood
+    for x, y in ((top - 1, 7), (top, 6), (top + 1, 8), (top + 2, 7)): p.px(x, y, 9)
+    p.px(top, 7, 5); p.px(top + 1, 7, 9)
+    tips = []
+    for a, ln, y0 in ((2.45, 8, 14), (.65, 9, 12), (2.0, 5, 10), (1.05, 6, 9), (2.85, 5, 20), (.3, 5, 18)):
+        _limb(p, 16 + lean * (1 - (y0 - 8) / 21) * 3, y0, a, ln, 2 if y0 < 16 else 1.6, 1, R, 2 if ln > 6 else 1, tips)
+    for dx, ln in ((-1, 6), (1, 6), (-.35, 3), (.45, 3)):                   # roots splaying out over the ground
+        for k in range(ln):
+            x, y = 16 + dx * k * 1.3, 29 + min(2, k * .4)
+            p.px(round(x), round(y), 7 if k < 2 else 6); p.px(round(x), round(y) + 1, 8)
+    p.edge(8, only={5, 6, 7, 9})
+    _shadow(p, 20, 30.5, 9, 1.8)
+    return p
+
+
+def power_tree_v3():
+    """the Power Tree with a detail pass: leaf clusters with lit rims and shaded undersides, the clumps casting shade on the ones behind,
+    bark and moss on the trunk, buttress roots, motes of light, and its shadow; 5 x 5 like V2"""
+    p = Pix(80, 80); R = random.Random(5)
+    _shadow(p, 46, 77, 26, 3.2)
+    for y in range(38, 79):                                                 # trunk and buttress roots, lit left
+        t = (y - 38) / 40; half = 6.5 + 10 * max(0, t - .5) ** 1.5 * 2.6
+        for x in range(int(40 - half), int(40 + half) + 1):
+            u = (x - (40 - half)) / (2 * half)
+            c = 5 if u < .12 else 7 if u < .5 else 6 if u < .82 else 8
+            if t > .55 and abs(x - 40) > 4 and (x - 40) % 6 in (0, 1): c = 8 if (x - 40) % 6 == 0 else 6     # between the roots
+            elif c in (7, 6) and (x * 2 + y // 4) % 5 == 0: c = 8 if c == 6 else 6                         # bark
+            if t > .7 and c in (7, 5) and (x + y) % 4 == 0 and abs(x - 40) > 3: c = 3                       # moss on the roots
+            p.px(x, y, c)
+    for y in range(38, 44):                                                 # the canopy's shade on the top of the trunk
+        for x in range(30, 51):
+            if p.get(x, y) in (5, 7, 6): p.px(x, y, 8 if y < 41 else 6)
+    clumps = [(40, 31, 31, 18, 4), (18, 31, 15, 11, 4), (62, 31, 15, 11, 4), (40, 15, 23, 12, 3), (23, 19, 14, 10, 3), (57, 19, 14, 10, 3),
+              (29, 37, 14, 8, 3), (52, 38, 14, 8, 3), (40, 26, 17, 11, 2), (28, 10, 11, 7, 2), (51, 9, 12, 7, 2), (40, 6, 9, 5, 1)]
+    ramp = {4: (3, 4, 4, 8), 3: (2, 3, 4, 4), 2: (1, 2, 3, 4), 1: (1, 1, 2, 3)}
+    for n, (cx, cy, rx, ry, tone) in enumerate(clumps):
+        lit, mid, dark, under = ramp[tone]
+        for y in range(80):
+            for x in range(80):
+                e = ell(cx, cy, rx, ry, x + .5, y + .5)
+                if e > 1: continue
+                # the clump's edge is lumpy: leaf clusters, not a smooth oval
+                bump = math.sin(math.atan2(y - cy, x - cx) * 9 + n) * .08
+                if e > 1 - .1 + bump: continue
+                lx, ly = (x - cx) / rx, (y - cy) / ry
+                shade = lx * .45 + ly * .75
+                c = lit if shade < -.35 else mid if shade < .35 else dark
+                if ly > .72 and e > .55: c = under                                   # the underside, in shade
+                p.px(x, y, c)
+        # leaf clusters scattered over the clump: a small leaf shape, lighter on the lit side, darker on the shaded
+        for _ in range(int(rx * ry / 9)):
+            x, y = R.uniform(cx - rx, cx + rx), R.uniform(cy - ry, cy + ry)
+            e = ell(cx, cy, rx, ry, x, y)
+            if e > .8: continue
+            shade = (x - cx) / rx * .45 + (y - cy) / ry * .75
+            hi, lo = (lit, mid) if shade < -.1 else (mid, dark) if shade < .4 else (dark, under)
+            x, y = int(x), int(y)
+            for dx, dy, cc in ((-1, 0, hi), (0, 0, hi), (1, 0, lo), (0, -1, hi), (0, 1, lo), (1, 1, lo)): p.px(x + dx, y + dy, cc)
+        # this clump shades the top of whatever lies just under its lower edge
+        for x in range(int(cx - rx), int(cx + rx) + 1):
+            yb = cy + ry * math.sqrt(max(0, 1 - ((x + .5 - cx) / rx) ** 2))
+            for y in (int(yb) + 1, int(yb) + 2):
+                if p.get(x, y) in (1, 2): p.px(x, y, 3)
+                elif p.get(x, y) == 3: p.px(x, y, 4)
+    for _ in range(22):                                                     # the motes of light it gives off, some drifting round the trunk
+        x, y = R.randrange(10, 70), R.randrange(2, 60)
+        if p.get(x, y) not in (0, 15) or y > 44:
+            p.px(x, y, 9); p.px(x - 1, y, 1); p.px(x + 1, y, 1); p.px(x, y - 1, 1); p.px(x, y + 1, 1)
+    p.edge(8, only={1, 2, 3, 4, 5, 6, 7, 9})
     return p
 
 

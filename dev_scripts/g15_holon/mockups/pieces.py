@@ -1,15 +1,19 @@
-"""G15: every piece the three Holon outdoor maps would add to gTileset_Holon, packed as an install would pack them, so the counts on the
-sheets are real. build(v) -> (Set, pieces): v=2 the V2 art (what the maps show), v=1 the first pass.
+"""G15: every piece Holon's outdoor maps would add, packed as an install would pack them, so the counts on the sheets are real.
+  build(v)          gTileset_Holon, now only for Mirage Forest and Holon Lake
+  build_village(v)  gTileset_HolonVillage, a pruned copy of gTileset_Holon for the village alone (the owner's pick, 25 Dec)
+v=1 the first pass, v=2 the V2 art, v=3 the detail pass on the dead trees and the Power Tree.
 
-Palette slots (gTileset_Holon): 06 Holon's blue-grey rock and 07 its browns and drained greens stay as they are; 09-12 hold only the
-Fortree leftovers no Holon map draws, so pruning those frees them:
-  09  Rustboro's 08: paving and lamps          10  Rustboro's 10: the stone-brick house and the fountain
-  11  the Lasting Flame's fire                  12  Tiksi Snow's 08 (pack ice) with coral pinks in its four spare colours
+gTileset_Holon's palettes: 06 Holon's blue-grey rock (its two unused greys become glow blues) and 07 its browns and drained greens stay;
+09-12 held only Fortree leftovers no Holon map draws, and pruning those frees them:
+  09  vanilla Lavaridge 06: the crater's lava      10  vanilla Lavaridge 10: the crater's rock
+  11  (free)                                       12  Tiksi Snow's 08 (pack ice) with coral pinks in its four spare colours
+gTileset_HolonVillage's: 09 Rustboro's 08 (paving, lamps), 10 Rustboro's 10 (the stone-brick house and the fountain).
 """
 import copy
 from PIL import Image
 import hr, kit as K
 import art as A
+import gates as G
 
 RUST = lambda: hr.pair_of('gTileset_General', 'gTileset_Rustboro')                    # noqa: E731
 SNOW = lambda: hr.pair_of('gTileset_General_Tiksi', 'gTileset_TiksiSnow')              # noqa: E731
@@ -31,11 +35,59 @@ def ice_palette():
     return p
 
 
-def build(v=2, greens=True):
-    """greens: the V2 colour pass on Rustboro's paving palette, its four greens taken down to Holon's"""
-    S = K.holon_set(prune=True); P = {}
+CRATER_SRC = 'secondary/lavaridge'                         # vanilla Lavaridge (read from git), Mt. Chimney's crater
+LAVA, LAVA_BUBBLE = 0x2BD, 0x21C
+
+
+def crater(w=10, h=5):
+    """Mt. Chimney's crater as a w x h block of vanilla Lavaridge metatiles: its north wall's foot along the top, the walls down the
+    sides, lava inside, the lip of rock along the bottom"""
+    rows = [[0x21B] + [0x279] * (w - 2) + [0x21D]]
+    for j in range(h - 2): rows.append([0x31C] + [LAVA_BUBBLE if (i * 5 + j * 3) % 7 == 0 else LAVA for i in range(w - 2)] + [0x289])
+    rows.append([0x215] + [0x3A3] * (w - 2) + [0x213])
+    return rows
+
+
+def build(v=3, greens=True):
+    """gTileset_Holon for Mirage Forest and Holon Lake (the village has its own, build_village). v=3: the detail pass on the dead
+    trees and the Power Tree; every other piece is V2 there"""
+    S = K.holon_set(prune=True, maps=K.WILD); P = {}
+    w = min(v, 2)
+    S.palette(12, ice_palette(), 'pack ice (Tiksi Snow 08) + coral')
+    sn = SNOW(); im = {8: 12}
+    P['ice'] = {k: (tuple(S.copy(sn, m, im, 'ice') for m in vv) if isinstance(vv, tuple) else S.copy(sn, vv, im, 'ice')) for k, vv in ICE.items()}
+    P['stump'] = S.piece('stump', A.giant_stump(w).rgba(A.H7), 7, under=K.GRASS, group='Giant Stump')
+    P['tree'] = S.piece('tree', A.power_tree(v).rgba(A.H7), 7, under=K.GRASS, group='Power Tree')
+    P['dead'] = [S.piece('dead%d' % k, A.dead_tree(v, k).rgba(A.H7), 7, under=K.GRASS, group='dead trees') for k in (1, 2)]
+    ip = ice_palette()
+    P['coral_sand'] = [S.add_rgba('coral_s%d' % k, A.coral(w, k).rgba(ip), 12, under=K.SAND, group='coral', replace_top=True) for k in (1, 2)]
+    P['coral_sea'] = [S.add_rgba('coral_w%d' % k, A.coral(w, k + 4, wet=True).rgba(ip), 12, under=K.SEA, group='coral') for k in (1, 2)]
+    # the dome's way in: the plaque column (0x36D over 0x36E) redrawn with an opening
+    dome = Image.new('RGBA', (16, 32)); dome.alpha_composite(S.img(0x36D), (0, 0)); dome.alpha_composite(S.img(0x36E), (0, 16))
+    dome.alpha_composite(A.dome_door(w).rgba(A.H6), (0, 0))
+    P['dome_door'] = [S.add_rgba('dome_door_%d' % k, dome.crop((0, k * 16, 16, k * 16 + 16)), 6, group='dome doorway') for k in (0, 1)]
+    # a tuned pillar: Holon's pillar (0x35E-0x360, top layer, over the lake) with its band of light
+    S.s.pals[6] = [tuple(c) for c in A.H6G]                            # Holon 06: its two unused greys become glow blues
+    band = A.pillar_band(w).rgba(A.H6G)
+    P['pillar_lit'] = []
+    for k, m in enumerate((0x35E, 0x35F, 0x360)):
+        t = S.top_rgba(m); t.alpha_composite(band.crop((0, k * 16, 16, k * 16 + 16)))
+        P['pillar_lit'].append(S.add_rgba('pillar_lit_%d' % k, t, 6, under=m, replace_top=True, covered=S.pair.attr(m) >> 12 == 1, group='tuned pillar'))
+    # the volcano's crater, Mt. Chimney's own (its slopes are General's mountain rock, which costs nothing)
+    lav = hr.old_pair(CRATER_SRC)
+    P['crater'] = S.copies(lav, crater(), {6: 9, 10: 10, 7: 11}, 'volcano crater')
+    P['lava_floor'] = S.copies(lav, [[0x271, 0x27F]], {10: 10}, 'volcano crater')[0]
+    # the gatehouse to the village (Timah City's, its door in its west end)
+    P['gate'], P['gate_door'] = G.add(S, 'ew_west')
+    P['gate_ns'], P['gate_ns_door'] = G.add(S, 'ns_front')
+    return S, P
+
+
+def build_village(v=2, greens=True):
+    """gTileset_HolonVillage: a copy of gTileset_Holon keeping only what the village places, with the stone-brick town added"""
+    S = K.Set(hr.holon_pair(), K.holon_keep(K.TOWN, art=False) | set(range(0x370, 0x3A0)), 'gTileset_HolonVillage'); P = {}   # + the gatehouse kit
     r = RUST()
-    if greens and v == 2:
+    if greens and v >= 2:
         r8 = [tuple(c[:3]) for c in r.s.pals[8]]; r8[11:15] = HOLON_GREENS; S.palette(9, r8, 'town paving (Rustboro 08, Holon greens)')
         r = _repal(r, 8, r8)
     pm = {8: 9, 10: 10, 11: 9}
@@ -44,28 +96,7 @@ def build(v=2, greens=True):
     P['pave'] = S.copies(r, [[PAVE]], pm, 'paving')[0][0]
     P['walk'] = {k: S.copies(r, [[m]], pm, 'paving')[0][0] for k, m in WALK.items()}
     P['fountain'] = S.copies(r, FOUNTAIN, pm, 'fountain', loose={11})      # its paving's few cream squares in the main paving colours
-    S.palette(12, ice_palette(), 'pack ice (Tiksi Snow 08) + coral')
-    sn = SNOW(); im = {8: 12}
-    P['ice'] = {k: (tuple(S.copy(sn, m, im, 'ice') for m in vv) if isinstance(vv, tuple) else S.copy(sn, vv, im, 'ice')) for k, vv in ICE.items()}
-    S.palette(11, A.FIRE, 'the Lasting Flame')
-    P['flame'] = S.piece('flame', A.lasting_flame(v).rgba(A.FIRE), 11, under=K.GRASS, group='Lasting Flame')
-    P['stump'] = S.piece('stump', A.giant_stump(v).rgba(A.H7), 7, under=K.GRASS, group='Giant Stump')
-    P['tree'] = S.piece('tree', A.power_tree(v).rgba(A.H7), 7, under=K.GRASS, group='Power Tree')
-    P['dead'] = [S.piece('dead%d' % k, A.dead_tree(v, k).rgba(A.H7), 7, under=K.GRASS, group='dead trees') for k in (1, 2)]
-    ip = ice_palette()
-    P['coral_sand'] = [S.add_rgba('coral_s%d' % k, A.coral(v, k).rgba(ip), 12, under=K.SAND, group='coral', replace_top=True) for k in (1, 2)]
-    P['coral_sea'] = [S.add_rgba('coral_w%d' % k, A.coral(v, k + 4, wet=True).rgba(ip), 12, under=K.SEA, group='coral') for k in (1, 2)]
-    # the dome's way in: the plaque column (0x36D over 0x36E) redrawn with an opening
-    dome = Image.new('RGBA', (16, 32)); dome.alpha_composite(S.img(0x36D), (0, 0)); dome.alpha_composite(S.img(0x36E), (0, 16))
-    dome.alpha_composite(A.dome_door(v).rgba(A.H6), (0, 0))
-    P['dome_door'] = [S.add_rgba('dome_door_%d' % k, dome.crop((0, k * 16, 16, k * 16 + 16)), 6, group='dome doorway') for k in (0, 1)]
-    # a tuned pillar: Holon's pillar (0x35E-0x360, top layer, over the lake) with its band of light
-    S.s.pals[6] = [tuple(c) for c in A.H6G]                            # Holon 06: its two unused greys become glow blues
-    band = A.pillar_band(v).rgba(A.H6G)
-    P['pillar_lit'] = []
-    for k, m in enumerate((0x35E, 0x35F, 0x360)):
-        t = S.top_rgba(m); t.alpha_composite(band.crop((0, k * 16, 16, k * 16 + 16)))
-        P['pillar_lit'].append(S.add_rgba('pillar_lit_%d' % k, t, 6, under=m, replace_top=True, covered=S.pair.attr(m) >> 12 == 1, group='tuned pillar'))
+    P['gate'], P['gate_door'] = G.add(S, 'ew_east')
     return S, P
 
 

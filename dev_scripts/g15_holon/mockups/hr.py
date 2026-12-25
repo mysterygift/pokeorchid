@@ -195,3 +195,24 @@ OLD = '1d1d50b3a2~1'          # the last commit with Emerald's own Hoenn town ma
 def old_layout(folder, w, h):
     r = subprocess.run(['git', 'show', f'{OLD}:data/layouts/{folder}/map.bin'], cwd=ROOT, capture_output=True, check=True).stdout
     return list(struct.unpack('<%dH' % (w * h), r[:2 * w * h]))
+
+
+class _OldTileset(Tileset):
+    """a tileset as it was at OLD (vanilla Emerald's own pieces, before this game changed them)"""
+    def __init__(self, d, n_pals):
+        g = lambda rel: subprocess.run(['git', 'show', f'{OLD}:data/tilesets/{d}/{rel}'], cwd=ROOT, capture_output=True, check=True).stdout  # noqa: E731
+        im = Image.open(io.BytesIO(g('tiles.png'))); px = im.load()
+        self.tiles = [tuple(tuple(px[tx * 8 + x, ty * 8 + y] & 15 for x in range(8)) for y in range(8)) for ty in range(im.height // 8) for tx in range(im.width // 8)]
+        self.pals = []
+        for i in range(n_pals):
+            l = g(f'palettes/{i:02d}.pal').decode().split('\n')[3:]
+            self.pals.append([tuple(int(v) for v in x.split()) for x in l if x.strip()])
+        while len(self.pals) < 16: self.pals.append(self.pals[0])
+        raw = g('metatiles.bin'); self.meta = [list(struct.unpack_from('<8H', raw, i)) for i in range(0, len(raw), 16)]
+        a = g('metatile_attributes.bin'); self.attr = list(struct.unpack('<%dH' % (len(a) // 2), a))
+
+
+def old_pair(sec_dir, prim_dir='primary/general'):
+    k = ('old', prim_dir, sec_dir)
+    if k not in _cache: _cache[k] = Pair(_OldTileset(prim_dir, 6), _OldTileset(sec_dir, 16))
+    return _cache[k]
