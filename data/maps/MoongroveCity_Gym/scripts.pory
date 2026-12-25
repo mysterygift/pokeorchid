@@ -30,6 +30,8 @@ script MoongroveCity_Gym_EventScript_Defeated {
     setvar(VAR_0x8008, 4)
     call(Common_EventScript_SetGymTrainers)                 // Aziz, Boon Keng, Damini and Jun Hao stand down (Lavaridge's slots)
     msgbox(format("{PLAYER} received the Tectonic Badge!"))
+    setvar(VAR_0x8004, 1)
+    call(Common_EventScript_StampPermit)          // the Permit's stamp page (G2)
     release
 }
 

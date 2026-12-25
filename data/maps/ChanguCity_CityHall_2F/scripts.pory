@@ -1,0 +1,52 @@
+// Changu City Hall, 2F: the council chamber (docs/orchid/story_plan.md, section 3). Councillors either side of the aisle,
+// the Speaker's chair and the clerks' table, portraits of past mayors, and the public gallery at the back.
+
+mapscripts ChanguCity_CityHall_2F_MapScripts {}
+
+script ChanguCity_CityHall_2F_EventScript_Speaker {
+    msgbox(format("Order, order! The council is sitting.\pVisitors are welcome in the gallery, as long as their Pokémon don't heckle."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_ClerkLeft {
+    msgbox(format("I write down everything that's said in here. Everything. Even the coughing."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_ClerkRight {
+    msgbox(format("Today's motion is the new bus lane on Orchard Avenue. We're on hour three."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_BusLane {
+    msgbox(format("A bus lane would get people to the airport faster. I take the bus every day, and I can tell you, it's slower than a Slakoth."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_Library {
+    msgbox(format("After the bus lane, I'm asking for money for Bura's library. Every town should have one."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_Dozing {
+    msgbox(format("…Hm? Yes! I agree! …What are we agreeing to?"), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_Opposition {
+    msgbox(format("We're against the bus lane. Not because it's a bad idea. It's just our turn to be against something."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_Trains {
+    msgbox(format("If I had my way, there'd be a train to every town in Tosa. A train to every house, even."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_Wavebreak {
+    msgbox(format("I speak for Wavebreak. Mostly I speak about fish."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_SchoolTrip {
+    msgbox(format("We're on a school trip. Teacher says this is how laws get made. It looks like a lot of sitting."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_2F_EventScript_Portraits {
+    msgbox(format("Portraits of Changu's past mayors. The oldest was mayor when the airport was a field of Oddish."), MSGBOX_SIGN)
+}
+
+script ChanguCity_CityHall_2F_EventScript_ClerksTable {
+    msgbox(format("The clerks' table. It's covered in papers about a bus lane."), MSGBOX_SIGN)
+}

@@ -1,0 +1,24 @@
+mapscripts PoketopiaCoastRoad_DiverHouse_MapScripts {}
+
+// G2: the diver gives HM Dive, whatever you answer. Uncle Raj in Corral City sends you here.
+script PoketopiaCoastRoad_DiverHouse_EventScript_Diver {
+    lock
+    faceplayer
+    if (!flag(FLAG_RECEIVED_HM_DIVE)) {
+        msgbox(format("Do you love the sea?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            msgbox(format("Then you'll love this."))
+        } else {
+            msgbox(format("You'll come to love it."))
+        }
+        giveitem(ITEM_HM_DIVE)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Your Bag's full. Make some room and come back, lah. The sea's not going anywhere."))
+            release
+            end
+        }
+        setflag(FLAG_RECEIVED_HM_DIVE)
+    }
+    msgbox(format("I go down every morning before the boats are out. Down there it's just you and the Clamperl."))
+    release
+}

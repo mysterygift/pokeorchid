@@ -70,6 +70,8 @@ extern const struct Tileset gTileset_TosaPort;
 extern const struct Tileset gTileset_BuraCity;
 extern const struct Tileset gTileset_NightSafari;
 extern const struct Tileset gTileset_TVStudio;
+extern const struct Tileset gTileset_ChanguCityHall;
+extern const struct Tileset gTileset_ChanguCity;
 extern const struct Tileset gTileset_JuranCity;
 extern const struct Tileset gTileset_PoketopiaCoast;
 extern const struct Tileset gTileset_ResortBoardwalk;
@@ -180,5 +182,6 @@ extern const struct Tileset gTileset_MattShipPassage;
 extern const struct Tileset gTileset_MattShipCabins;
 extern const struct Tileset gTileset_MattShipCanteen;
 extern const struct Tileset gTileset_MattShipBridge;
+extern const struct Tileset gTileset_MattShipDeck;
 
 #endif //GUARD_tilesets_H

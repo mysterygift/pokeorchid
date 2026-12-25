@@ -56,110 +56,114 @@ MoongroveCity_Gym_EventScript_Defeated::
 # 32 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_EventScript_Defeated_Text_0
 # 33 "data/maps/MoongroveCity_Gym/scripts.pory"
+	setvar VAR_0x8004, 1
+# 34 "data/maps/MoongroveCity_Gym/scripts.pory"
+	call Common_EventScript_StampPermit
+# 35 "data/maps/MoongroveCity_Gym/scripts.pory"
 	release
 	return
 
 
 MoongroveCity_Gym_EventScript_Guide::
-# 37 "data/maps/MoongroveCity_Gym/scripts.pory"
-	lock
-# 38 "data/maps/MoongroveCity_Gym/scripts.pory"
-	faceplayer
 # 39 "data/maps/MoongroveCity_Gym/scripts.pory"
+	lock
+# 40 "data/maps/MoongroveCity_Gym/scripts.pory"
+	faceplayer
+# 41 "data/maps/MoongroveCity_Gym/scripts.pory"
 	goto_if_set FLAG_BADGE04_GET, MoongroveCity_Gym_EventScript_Guide_2
-# 42 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 44 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_EventScript_Guide_Text_1
 MoongroveCity_Gym_EventScript_Guide_1:
-# 44 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 46 "data/maps/MoongroveCity_Gym/scripts.pory"
 	release
 	return
 
 MoongroveCity_Gym_EventScript_Guide_2:
-# 40 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 42 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_EventScript_Guide_Text_0
 	goto MoongroveCity_Gym_EventScript_Guide_1
 
 
 MoongroveCity_Gym_EventScript_Statue::
-# 48 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 50 "data/maps/MoongroveCity_Gym/scripts.pory"
 	goto_if_set FLAG_BADGE04_GET, MoongroveCity_Gym_EventScript_Statue_1
-# 51 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 53 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_EventScript_Statue_Text_1, MSGBOX_SIGN
 	return
 
 MoongroveCity_Gym_EventScript_Statue_1:
-# 49 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 51 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_EventScript_Statue_Text_0, MSGBOX_SIGN
 	return
 
 
 MoongroveCity_Gym_EventScript_Aziz::
-# 56 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 58 "data/maps/MoongroveCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_AZIZ, MoongroveCity_Gym_Text_AzizIntro, MoongroveCity_Gym_Text_AzizDefeat
-# 57 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 59 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_Text_AzizPost, MSGBOX_AUTOCLOSE
 	end
 
 
 MoongroveCity_Gym_EventScript_BoonKeng::
-# 62 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 64 "data/maps/MoongroveCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_BOON_KENG, MoongroveCity_Gym_Text_BoonKengIntro, MoongroveCity_Gym_Text_BoonKengDefeat
-# 63 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 65 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_Text_BoonKengPost, MSGBOX_AUTOCLOSE
 	end
 
 
 MoongroveCity_Gym_EventScript_Damini::
-# 68 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 70 "data/maps/MoongroveCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_DAMINI, MoongroveCity_Gym_Text_DaminiIntro, MoongroveCity_Gym_Text_DaminiDefeat
-# 69 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 71 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_Text_DaminiPost, MSGBOX_AUTOCLOSE
 	end
 
 
 MoongroveCity_Gym_EventScript_JunHao::
-# 74 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 76 "data/maps/MoongroveCity_Gym/scripts.pory"
 	trainerbattle_single TRAINER_JUN_HAO, MoongroveCity_Gym_Text_JunHaoIntro, MoongroveCity_Gym_Text_JunHaoDefeat
-# 75 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 77 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_Text_JunHaoPost, MSGBOX_AUTOCLOSE
 	end
 
 
 MoongroveCity_Gym_EventScript_Rematch::
-# 146 "data/maps/MoongroveCity_Gym/scripts.pory"
-	lock
-# 147 "data/maps/MoongroveCity_Gym/scripts.pory"
-	faceplayer
 # 148 "data/maps/MoongroveCity_Gym/scripts.pory"
+	lock
+# 149 "data/maps/MoongroveCity_Gym/scripts.pory"
+	faceplayer
+# 150 "data/maps/MoongroveCity_Gym/scripts.pory"
 	goto_if_set FLAG_DAILY_REMATCH_TORK, MoongroveCity_Gym_EventScript_Rematch_2
-# 153 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 155 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_EventScript_Rematch_Text_1, MSGBOX_YESNO
-# 154 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 156 "data/maps/MoongroveCity_Gym/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq MoongroveCity_Gym_EventScript_Rematch_5
-# 159 "data/maps/MoongroveCity_Gym/scripts.pory"
-	closemessage
-# 160 "data/maps/MoongroveCity_Gym/scripts.pory"
-	trainerbattle_no_intro TRAINER_LEADER_TORK_2, MoongroveCity_Gym_Text_RematchDefeat
 # 161 "data/maps/MoongroveCity_Gym/scripts.pory"
-	setflag FLAG_DAILY_REMATCH_TORK
+	closemessage
 # 162 "data/maps/MoongroveCity_Gym/scripts.pory"
-	msgbox MoongroveCity_Gym_EventScript_Rematch_Text_3
+	trainerbattle_no_intro TRAINER_LEADER_TORK_2, MoongroveCity_Gym_Text_RematchDefeat
 # 163 "data/maps/MoongroveCity_Gym/scripts.pory"
+	setflag FLAG_DAILY_REMATCH_TORK
+# 164 "data/maps/MoongroveCity_Gym/scripts.pory"
+	msgbox MoongroveCity_Gym_EventScript_Rematch_Text_3
+# 165 "data/maps/MoongroveCity_Gym/scripts.pory"
 	release
 	end
 
 MoongroveCity_Gym_EventScript_Rematch_2:
-# 149 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 151 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_EventScript_Rematch_Text_0
-# 150 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 152 "data/maps/MoongroveCity_Gym/scripts.pory"
 	release
 	end
 
 MoongroveCity_Gym_EventScript_Rematch_5:
-# 155 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 157 "data/maps/MoongroveCity_Gym/scripts.pory"
 	msgbox MoongroveCity_Gym_EventScript_Rematch_Text_2
-# 156 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 158 "data/maps/MoongroveCity_Gym/scripts.pory"
 	release
 	end
 
@@ -176,12 +180,12 @@ MoongroveCity_Gym_EventScript_Defeated_Text_0:
 	.string "Badge!$"
 
 MoongroveCity_Gym_EventScript_Guide_Text_0:
-# 40 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 42 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "You got across and beat Tork! Not many\n"
 	.string "can say that, fog and all.$"
 
 MoongroveCity_Gym_EventScript_Guide_Text_1:
-# 42 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 44 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Hey, Challenger! Tork's on the far side\n"
 	.string "of the mangroves, and the only way over\l"
 	.string "is by rowboat.\p"
@@ -195,51 +199,51 @@ MoongroveCity_Gym_EventScript_Guide_Text_1:
 	.string "that can battle!$"
 
 MoongroveCity_Gym_EventScript_Statue_Text_0:
-# 49 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 51 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Moongrove City Pokémon Gym\p"
 	.string "Tork's certified Trainers:\n"
 	.string "{PLAYER}$"
 
 MoongroveCity_Gym_EventScript_Statue_Text_1:
-# 51 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 53 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Moongrove City Pokémon Gym\p"
 	.string "Tork's certified Trainers:\n"
 	.string "None yet.$"
 
 MoongroveCity_Gym_EventScript_Rematch_Text_0:
-# 149 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 151 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "I've fished enough for one day. The\n"
 	.string "tide's out. Tomorrow.$"
 
 MoongroveCity_Gym_EventScript_Rematch_Text_1:
-# 153 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 155 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Tork: Back for another cast? My\n"
 	.string "Pokémon have been biting all week. Fish\l"
 	.string "in pairs again?$"
 
 MoongroveCity_Gym_EventScript_Rematch_Text_2:
-# 155 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 157 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Patience. The fish aren't going\n"
 	.string "anywhere.$"
 
 MoongroveCity_Gym_EventScript_Rematch_Text_3:
-# 162 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 164 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Come back tomorrow. The tide'll be\n"
 	.string "different.$"
 
 MoongroveCity_Gym_Text_Intro::
-# 79 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 81 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Tork: I was up before dawn hunting\n"
 	.string "catfish in the mudflats. You'll find my\l"
 	.string "Pokémon just as slippery!\p"
 	.string "And out here, we fish in pairs.$"
 
 MoongroveCity_Gym_Text_Defeat::
-# 83 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 85 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Well, I'll be. The big one got away again.$"
 
 MoongroveCity_Gym_Text_NotEnough::
-# 87 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 89 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Tork: You rowed all this way with one\n"
 	.string "Pokémon fit to battle? I fight with two\l"
 	.string "at a time.\p"
@@ -247,73 +251,73 @@ MoongroveCity_Gym_Text_NotEnough::
 	.string "still be here.$"
 
 MoongroveCity_Gym_Text_Post::
-# 91 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 93 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Tork: Patience, that's the secret. In\n"
 	.string "fishing and in battle.$"
 
 MoongroveCity_Gym_Text_AzizIntro::
-# 95 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 97 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Shh! You'll scare the fish. Oh, never\n"
 	.string "mind. Now you have to battle me.$"
 
 MoongroveCity_Gym_Text_AzizDefeat::
-# 99 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 101 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "And there goes my catch!$"
 
 MoongroveCity_Gym_Text_AzizPost::
-# 103 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 105 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "The current past here only runs one\n"
 	.string "way. Make sure you're happy with where\l"
 	.string "it goes.$"
 
 MoongroveCity_Gym_Text_BoonKengIntro::
-# 107 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 109 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "I took a wrong turn an hour ago. You\n"
 	.string "too? Let's make the most of it!$"
 
 MoongroveCity_Gym_Text_BoonKengDefeat::
-# 111 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 113 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Lost the way, lost the battle.$"
 
 MoongroveCity_Gym_Text_BoonKengPost::
-# 115 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 117 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "This arm doesn't reach Tork, I'm sure of\n"
 	.string "that now. Give me a mountain path any\l"
 	.string "day.$"
 
 MoongroveCity_Gym_Text_DaminiIntro::
-# 119 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 121 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "I keep watch over these mangroves.\n"
 	.string "Let's see if you can handle yourself\l"
 	.string "out here.$"
 
 MoongroveCity_Gym_Text_DaminiDefeat::
-# 123 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 125 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "You can look after yourself, no doubt\n"
 	.string "about it.$"
 
 MoongroveCity_Gym_Text_DaminiPost::
-# 127 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 129 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "The roots hold the mud, and the mud\n"
 	.string "holds the island. Mind your oars around\l"
 	.string "them.$"
 
 MoongroveCity_Gym_Text_JunHaoIntro::
-# 131 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 133 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Whoa, somebody made it this far! I\n"
 	.string "thought the fog would stop you.$"
 
 MoongroveCity_Gym_Text_JunHaoDefeat::
-# 135 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 137 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Capsized!$"
 
 MoongroveCity_Gym_Text_JunHaoPost::
-# 139 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 141 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Tork's deck is just over there. He's\n"
 	.string "been sitting so still I thought he was a\l"
 	.string "statue.$"
 
 MoongroveCity_Gym_Text_RematchDefeat::
-# 167 "data/maps/MoongroveCity_Gym/scripts.pory"
+# 169 "data/maps/MoongroveCity_Gym/scripts.pory"
 	.string "Got away from me again. The big ones\n"
 	.string "always do.$"

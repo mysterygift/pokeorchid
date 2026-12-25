@@ -55,7 +55,7 @@ SAT = dict(hidden_base=.20, control_tower=.19, desalination_plant=.24, desalinat
            bronze_shrine=.22, tin_shrine=.28, soval_trench=.34, magma_pass=.46, nine_island=.32,
            mt_ember=.28, berry_forest=.34, pattern_bush=.34, icefall_cave=.46, lost_cave=.24, dotted_hole=.30, tanoby_chambers=.30, rocket_warehouse=.26, power_plant=.27,
            battle_garden=.30, resort_gorgeous=.28, navel_rock=.30, sevii_lab=.18, abyssal_ruins=.44, kantu_cave=.36,
-           battle_park=.30, battle_spire=.26, battle_club=.26, battle_dungeon=.28, battle_factory=.30, battle_market=.32)
+           battle_park=.30, battle_spire=.26, battle_club=.26, battle_dungeon=.28, battle_factory=.30, battle_market=.32, battle_resort=.26, resort_boardwalk=.28, night_safari=.30, night_safari_day=.30)
 
 DARK = dict(soval_trench=(1.42, .90))                             # (gamma, strength): the finished colours, all of them darker and just as rich
 

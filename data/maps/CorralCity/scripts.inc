@@ -115,68 +115,54 @@ CorralCity_EventScript_NightSafariSign::
 
 
 CorralCity_EventScript_UncleRaj::
-# 65 "data/maps/CorralCity/scripts.pory"
-	lock
 # 66 "data/maps/CorralCity/scripts.pory"
-	faceplayer
+	lock
 # 67 "data/maps/CorralCity/scripts.pory"
+	faceplayer
+# 68 "data/maps/CorralCity/scripts.pory"
 	goto_if_unset FLAG_RECEIVED_HM_DIVE, CorralCity_EventScript_UncleRaj_2
 CorralCity_EventScript_UncleRaj_1:
-# 77 "data/maps/CorralCity/scripts.pory"
-	msgbox CorralCity_EventScript_UncleRaj_Text_2
-# 78 "data/maps/CorralCity/scripts.pory"
-	release
-	return
-
-CorralCity_EventScript_UncleRaj_2:
-# 68 "data/maps/CorralCity/scripts.pory"
-	msgbox CorralCity_EventScript_UncleRaj_Text_0
-# 69 "data/maps/CorralCity/scripts.pory"
-	giveitem ITEM_HM_DIVE
-# 70 "data/maps/CorralCity/scripts.pory"
-	compare VAR_RESULT, FALSE
-	goto_if_eq CorralCity_EventScript_UncleRaj_5
-# 75 "data/maps/CorralCity/scripts.pory"
-	setflag FLAG_RECEIVED_HM_DIVE
-	goto CorralCity_EventScript_UncleRaj_1
-
-CorralCity_EventScript_UncleRaj_5:
 # 71 "data/maps/CorralCity/scripts.pory"
 	msgbox CorralCity_EventScript_UncleRaj_Text_1
 # 72 "data/maps/CorralCity/scripts.pory"
 	release
-	end
+	return
+
+CorralCity_EventScript_UncleRaj_2:
+# 69 "data/maps/CorralCity/scripts.pory"
+	msgbox CorralCity_EventScript_UncleRaj_Text_0
+	goto CorralCity_EventScript_UncleRaj_1
 
 
 CorralCity_EventScript_BoardwalkShut::
-# 82 "data/maps/CorralCity/scripts.pory"
+# 76 "data/maps/CorralCity/scripts.pory"
 	specialvar VAR_RESULT, GetPlayerFacingDirection
-# 83 "data/maps/CorralCity/scripts.pory"
+# 77 "data/maps/CorralCity/scripts.pory"
 	compare VAR_RESULT, DIR_EAST
 	goto_if_ne CorralCity_EventScript_BoardwalkShut_2
-# 86 "data/maps/CorralCity/scripts.pory"
+# 80 "data/maps/CorralCity/scripts.pory"
 	goto_if_set FLAG_TEAM_TORRENT_FINISHED, CorralCity_EventScript_BoardwalkShut_5
-# 90 "data/maps/CorralCity/scripts.pory"
+# 84 "data/maps/CorralCity/scripts.pory"
 	lockall
-# 91 "data/maps/CorralCity/scripts.pory"
+# 85 "data/maps/CorralCity/scripts.pory"
 	getplayerxy VAR_0x8004, VAR_0x8005
-# 92 "data/maps/CorralCity/scripts.pory"
+# 86 "data/maps/CorralCity/scripts.pory"
 	compare VAR_0x8005, 36
 	goto_if_ge CorralCity_EventScript_BoardwalkShut_8
-# 95 "data/maps/CorralCity/scripts.pory"
+# 89 "data/maps/CorralCity/scripts.pory"
 	applymovement LOCALID_CORRAL_BOARDWALK_ATTENDANT, Common_Movement_ExclamationMark
-# 96 "data/maps/CorralCity/scripts.pory"
+# 90 "data/maps/CorralCity/scripts.pory"
 	waitmovement 0
-# 97 "data/maps/CorralCity/scripts.pory"
+# 91 "data/maps/CorralCity/scripts.pory"
 	msgbox CorralCity_EventScript_BoardwalkShut_Text_1
 CorralCity_EventScript_BoardwalkShut_7:
-# 99 "data/maps/CorralCity/scripts.pory"
+# 93 "data/maps/CorralCity/scripts.pory"
 	closemessage
-# 100 "data/maps/CorralCity/scripts.pory"
+# 94 "data/maps/CorralCity/scripts.pory"
 	applymovement LOCALID_PLAYER, CorralCity_EventScript_BoardwalkShut_Movement_0
-# 101 "data/maps/CorralCity/scripts.pory"
+# 95 "data/maps/CorralCity/scripts.pory"
 	waitmovement 0
-# 102 "data/maps/CorralCity/scripts.pory"
+# 96 "data/maps/CorralCity/scripts.pory"
 	releaseall
 	return
 
@@ -184,32 +170,32 @@ CorralCity_EventScript_BoardwalkShut_2:
 	end
 
 CorralCity_EventScript_BoardwalkShut_5:
-# 87 "data/maps/CorralCity/scripts.pory"
+# 81 "data/maps/CorralCity/scripts.pory"
 	setvar VAR_TEMP_1, 1
 	end
 
 CorralCity_EventScript_BoardwalkShut_8:
-# 93 "data/maps/CorralCity/scripts.pory"
+# 87 "data/maps/CorralCity/scripts.pory"
 	msgbox CorralCity_EventScript_BoardwalkShut_Text_0
 	goto CorralCity_EventScript_BoardwalkShut_7
 
 
 CorralCity_EventScript_BoardwalkAttendant::
-# 106 "data/maps/CorralCity/scripts.pory"
+# 100 "data/maps/CorralCity/scripts.pory"
 	goto_if_set FLAG_TEAM_TORRENT_FINISHED, CorralCity_EventScript_BoardwalkAttendant_2
-# 110 "data/maps/CorralCity/scripts.pory"
+# 104 "data/maps/CorralCity/scripts.pory"
 	msgbox CorralCity_EventScript_BoardwalkAttendant_Text_1, MSGBOX_NPC
 	return
 
 CorralCity_EventScript_BoardwalkAttendant_2:
-# 107 "data/maps/CorralCity/scripts.pory"
+# 101 "data/maps/CorralCity/scripts.pory"
 	msgbox CorralCity_EventScript_BoardwalkAttendant_Text_0, MSGBOX_NPC
 	end
 
 
-# 100 "data/maps/CorralCity/scripts.pory"
+# 94 "data/maps/CorralCity/scripts.pory"
 CorralCity_EventScript_BoardwalkShut_Movement_0:
-# 100 "data/maps/CorralCity/scripts.pory"
+# 94 "data/maps/CorralCity/scripts.pory"
 	walk_left
 	step_end
 
@@ -292,27 +278,24 @@ CorralCity_EventScript_NightSafariSign_Text_0:
 	.string "coast road west.$"
 
 CorralCity_EventScript_UncleRaj_Text_0:
-# 68 "data/maps/CorralCity/scripts.pory"
+# 69 "data/maps/CorralCity/scripts.pory"
 	.string "Uncle Raj: Off to see Marina? You won't\n"
 	.string "get far on the surface.\p"
 	.string "I dived for pearls off this coast for\n"
-	.string "thirty years. My knees say no now, so\l"
-	.string "you have this.$"
+	.string "thirty years. My knees say no now.\p"
+	.string "There's a diver in the grey house by the\n"
+	.string "beach, west of town. Still goes down\l"
+	.string "every morning. Go and see.$"
 
 CorralCity_EventScript_UncleRaj_Text_1:
 # 71 "data/maps/CorralCity/scripts.pory"
-	.string "Uncle Raj: Your Bag's full, lah. Make\n"
-	.string "some room first.$"
-
-CorralCity_EventScript_UncleRaj_Text_2:
-# 77 "data/maps/CorralCity/scripts.pory"
 	.string "Uncle Raj: Dive where the water's dark,\n"
 	.string "and come up where the sand's pale.\l"
 	.string "Marina's Gym lends you a licence.\l"
 	.string "Anywhere else, you'll need her Badge.$"
 
 CorralCity_EventScript_BoardwalkShut_Text_0:
-# 93 "data/maps/CorralCity/scripts.pory"
+# 87 "data/maps/CorralCity/scripts.pory"
 	.string "Somebody's blowing a whistle on the\n"
 	.string "beach!\p"
 	.string "“Come back, please! Battle Resort isn't\n"
@@ -320,20 +303,20 @@ CorralCity_EventScript_BoardwalkShut_Text_0:
 	.string "too!”$"
 
 CorralCity_EventScript_BoardwalkShut_Text_1:
-# 97 "data/maps/CorralCity/scripts.pory"
+# 91 "data/maps/CorralCity/scripts.pory"
 	.string "Sorry, the boardwalk's shut! Battle\n"
 	.string "Resort opens on the same day as the\l"
 	.string "Battle Park.\p"
 	.string "Nobody's told us which day that is.$"
 
 CorralCity_EventScript_BoardwalkAttendant_Text_0:
-# 107 "data/maps/CorralCity/scripts.pory"
+# 101 "data/maps/CorralCity/scripts.pory"
 	.string "The boardwalk's open! Keep going east,\n"
 	.string "and you'll walk over the sea all the way\l"
 	.string "to Battle Resort.$"
 
 CorralCity_EventScript_BoardwalkAttendant_Text_1:
-# 110 "data/maps/CorralCity/scripts.pory"
+# 104 "data/maps/CorralCity/scripts.pory"
 	.string "Battle Resort isn't open yet. It opens\n"
 	.string "on the same day as the Battle Park.\p"
 	.string "Until then I stand here and tell people\n"

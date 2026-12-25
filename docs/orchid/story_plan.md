@@ -79,8 +79,13 @@ something new, so most come from the Gym Leader who checks you. City Hall shows 
 - **Uncle Seng stops giving Cut.** Today it's the reward for the farm's last early quest. The farm's light brush can
   still be cleared by any Pokémon that knows Cut, or by the Scyther and Scizor the farm already uses, and the quest needs
   another reward.
-- **Southern Tosa needs water.** Surf should open routes that can only be crossed by sea. Today nothing in the south needs
-  it, so this phase adds a sea route or two, or water ways off the routes that are there.
+- **Southern Tosa's water is Routes 312 to 314** (the owner, 25 December): the sea route south of Wavebreak Town that
+  runs round to the Inka Seawall. Nothing new is joined to it. Checked in G2: no land touches the edges where Wavebreak,
+  the three routes and the Seawall meet, and the islands out there are cut off, so it can only be crossed by Surf. In the
+  emulator, the last square of land at each end (Wavebreak (11,33), the Seawall (8,14)) won't let you on without Mo's
+  Badge, and with it you Surf out onto Route 312 and Route 314. Nothing on the three routes is needed before then (one
+  swimmer each and wild Pokémon), and before Mo's Gym the grass, caves and Old Rod waters hold 237 species, so 30 is
+  well within reach.
 - **Captain Hassan and Uncle Raj,** who hand out Surf and Dive today, were placeholders. Hassan can stay in Senoko as
   the old ferryman with no HM to give, and Raj can stay in Corral with his lines.
 - **Whirlpool's item.** The item list has no free numbers, but Flash is never given, so **HM05 becomes Whirlpool.**
@@ -115,18 +120,31 @@ slots: everything uses vanilla flags that mean the same thing (`FLAG_RECEIVED_HM
   which has the nearest (to ask the owner).
 - **Mt. Drake 3F:** the seven boulders roll without Strength (the map turns it on as you arrive), and the ledge gap
   at (19,22) that skipped them is closed. `dev_scripts/tiksi/upper.py`'s proof still passes.
-- **Uncle Raj still gives Dive** until the diver's house is built; his line now points at Marina's licence.
+- **Uncle Raj no longer gives Dive** (G2c): he sends you to the diver in the grey house by the beach, west of town, and
+  keeps his lines, including the one about Marina's licence.
 
-**Waiting for the owner's OK (mockups in `dev_scripts/g2_moves/mockups/`).**
+**Art (mockups in `dev_scripts/g2_moves/mockups/`).**
 
-- **The stamp page** (`permit_stamps_sheet.png`, script `dev_scripts/orchid_ui/mock_permit_stamps.py`): a third face
-  of the Permit after the back. Look A "passport", five stamps of their own shapes with the Leader under each; look B
-  "ledger", one row a move. Uncertified stamps are a faint outline.
-- **The diver's house** (`diver_house.png`): Corral City's own red-roofed cottage (A, west end of the Pokétopia Coast
-  Road) or its grey-roofed house (B, east end by the beach), with a vanilla interior. Raj stops giving Dive once it's in.
-- **Southern water** (`sea_routes.png`): Routes 312 to 314 are already open sea, but nothing in the south joins them.
-  1, Tosa Port's harbour opens onto Route 313, so you Surf off the quay (no new tiles, a connection both ways). 2, a
-  creek from Moongrove Marsh's pond out to Route 314, which would need a sandy mouth.
+- **The stamp page: decided** (the owner, 25 December): look A "passport" (`permit_stamps_sheet.png`), five stamps of
+  their own shapes with the Leader under each, on a third face of the Permit after the back; uncertified ones are a faint
+  outline. When a Leader certifies you, the page opens and a wooden stamper presses the new stamp on (animation V2,
+  `stamp_anim_V2_strip.png`): it comes down, the page thumps, the ink settles, the Leader's name appears, and it closes,
+  in 1.6 seconds; A or B skips. **Built** (G2b): Hana, Tork, Mo, Marina and Larry each call
+  `Common_EventScript_StampPermit` (`data/scripts/set_gym_trainers.inc`) with the stamp in `VAR_0x8004` right after their
+  Badge line, and the special `ShowPermitCertification` opens the Permit on its stamp page (`src/trainer_card.c`). From the
+  start menu, A on the Permit's back turns to the stamp page once any stamp is earned, B goes back, A closes it. Not
+  shown on someone else's card or over the link. The art comes from `dev_scripts/orchid_ui/export_permit.py`
+  (`stamps.png`, `stamp_ink.png`, `stamper.png`; the stamper's shading pass is `stamp_tool.py`, before and after in
+  `stamp_anim_V2_stamper.png`). Proof: `dev_scripts/g2_moves/play.py stamp stampskip permit`, frames in
+  `dev_scripts/g2_moves/mockups/stamp_ingame_strip.png` and `stamp_ingame.gif`. City Hall's desk isn't built yet. Savegames
+  from before G2b already hold the Badges, so their stamps show as earned without the animation.
+- **The diver's house: built** (G2c; the owner picked B, 25 December). It is Corral City's grey-roofed house at the east
+  end of the Pokétopia Coast Road, by the beach: house (29..34, 35..38), door (31, 38). The coast road's tileset was made
+  from Corral City's, so the blocks are copied across unchanged and no tiles are new. Inside is
+  `PoketopiaCoastRoad_DiverHouse`, on Corral City's own vanilla house layout (`LAYOUT_PACIFIDLOG_TOWN_HOUSE2`). The diver
+  asks "Do you love the sea?" and gives HM08 Dive whatever you answer, using the vanilla `FLAG_RECEIVED_HM_DIVE`. The
+  installer is `dev_scripts/g2_moves/install_diver_house.py` (run once). Proof: `play.py diver` covers Raj, the walk from
+  Corral City to the door, and both answers.
 
 **How climbing works now (the owner asked).** Rock Climb's code is in the engine but switched off, and an HM would need
 another item number. So in Tiksi, at Ferrum Shrine, the Guardian Bram lends you a climbing Pokémon for good, as Hisui's
@@ -247,6 +265,18 @@ be met later at the Temple, once you have all five giants with you.
 ### Where the false President goes (decided: the Snowbound Lodge)
 
 Beat 11, above.
+
+**As built in G9 (25 Dec 2026, `dev_scripts/g9_silph_office/`, proof `play.py`):**
+- **Beat 4:** the two grunts on Mt. Drake 1F say the Ube line.
+- **Beat 5, Silph Co. Ube:**
+  - The clerk in front of the new 2F stairs stands aside once the 2F employee (Porygon) or the Manager (the tea) has told you about the President.
+  - On 3F the false President ("Harlan", Executive, Lv 60-61: Ditto, Sharpedo, Crawdaunt) meets you below the stairs, battles you and goes out of the window.
+  - The orders are on the desk, and the cold tea is by it.
+- **Beat 11, the Lodge:** the impostor (Lv 66-67, now with Zoroark) and the real Harlan stand side by side; the keeper thinks they're twins. The impostor battles you again and runs into the snow. The real Harlan explains the signal set and goes home to 3F.
+- **Not built, left for G10:**
+  - the Torrent pass and the guards it gets you past. Today the 1F grunts move only after all four Regis, so a pass there would change Tiksi's order.
+  - Haru's call after Ube.
+- **Guesses to confirm:** the President's name, both teams, and the impostor staying in the suit for the second battle.
 
 ### Haru
 

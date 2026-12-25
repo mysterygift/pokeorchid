@@ -17,11 +17,12 @@
 struct MarlinSquare
 {
     u8 x, y;
-    u16 block;        // with its collision bit; the square's height stays the map's
+    u16 block;        // with its collision bit; the square's height stays the map's, unless the state gives one (the deck's)
 };
 
 #include "data/marlin_co_unit4.h"
 #include "data/marlin_co_unit1.h"
+#include "data/marlin_co_deck.h"
 
 // each room's puzzle states, in the order its scripts number them (VAR_0x8004)
 struct MarlinState
@@ -37,6 +38,12 @@ static const struct MarlinState sStates[] =
     STATE(MAP_INDUSTRIAL_PARK_UNIT4, sUnit4_Turned),          // the belts turned round
     STATE(MAP_INDUSTRIAL_PARK_UNIT1, sUnit1_P),               // the crane's container on the stairs' landing
     STATE(MAP_INDUSTRIAL_PARK_UNIT1, sUnit1_Q),               // ... in the passage from Unit 3's door
+    STATE(MAP_MATT_SHIP_DECK, sDeck_C1_lo),                   // crane 1's box low in its aisle (VAR_TEMP_1 1)
+    STATE(MAP_MATT_SHIP_DECK, sDeck_C1_hi),                   // ... high (2)
+    STATE(MAP_MATT_SHIP_DECK, sDeck_C2_lo),                   // crane 2's box low in its aisle (VAR_TEMP_2 1)
+    STATE(MAP_MATT_SHIP_DECK, sDeck_C2_hi),                   // ... high (2)
+    STATE(MAP_MATT_SHIP_DECK, sDeck_GateOpen),                // the gate across the near walkway, powered
+    STATE(MAP_MATT_SHIP_DECK, sDeck_DoorOpen),                // the tower's door, powered
 };
 
 struct PalletArea
@@ -114,7 +121,12 @@ void MarlinCo_PaintState(struct ScriptContext *ctx)
             u32 j;
 
             for (j = 0; j < sStates[i].count; j++)
-                MapGridSetMetatileIdAt(sq[j].x + MAP_OFFSET, sq[j].y + MAP_OFFSET, sq[j].block);
+            {
+                if (sq[j].block & MAPGRID_ELEVATION_MASK)                // the deck's states carry the square's height too
+                    MapGridSetMetatileEntryAt(sq[j].x + MAP_OFFSET, sq[j].y + MAP_OFFSET, sq[j].block);
+                else
+                    MapGridSetMetatileIdAt(sq[j].x + MAP_OFFSET, sq[j].y + MAP_OFFSET, sq[j].block);
+            }
             return;
         }
     }

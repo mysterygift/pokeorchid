@@ -142,7 +142,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "InkaCity_EventScript_GymGuide",
-      "flag": "FLAG_TEMP_INKA_HIDE_DARK"
+      "flag": "FLAG_HIDE_INKA_GYM_GUIDE"
     }
   ],
   "warp_events": [

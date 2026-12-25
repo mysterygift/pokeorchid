@@ -229,9 +229,37 @@ def bridge():
     return "MattShip_Bridge", objs, warps, bgs, {}
 
 
+def deck():
+    import w7_deck as D
+    s = "MattShip_Deck_EventScript_"
+    roof = obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", *D.ROOF_GRUNT, s + "StacksGrunt", "down", trainer=True, sight=3)
+    roof["elevation"] = D.ROOF
+    objs = [obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", *D.WATCH, s + "WatchGrunt", "left", trainer=True, sight=3), roof,
+            obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", *D.NUDGE, s + "CraneHand", "down")]
+    warps = [warp(*D.ARRIVE, "MAP_ROUTE312_ANCHORAGE", 0),                    # 0: the ship's ladder, down to the anchorage's landing
+             warp(*D.TOWER_DOOR, *to("Passage", 1)),                         # 1: the tower's door, into the passage
+             warp(*D.HATCH, *to("Hold", 0)),                                 # 2: the forward hatch, down to the hold
+             warp(*D.SHORTCUT, *to("Hold", 1))]                              # 3: the hatch at the stern, the hold's short cut
+    S = "BG_EVENT_PLAYER_FACING_SOUTH"
+    bgs = [sign(*D.CRANES[1][1][0], s + "Crane1", S)] + [sign(*q, s + "Crane2", S) for q in D.CRANES[2][1]]
+    bgs += [sign(*q, s + "Gate", "BG_EVENT_PLAYER_FACING_ANY") for q in D.GATE]
+    bgs.append(sign(*D.TOWER_DOOR, s + "TowerDoor"))
+    extra = {"map_type": "MAP_TYPE_ROUTE", "weather": "WEATHER_RAIN", "music": "MUS_AQUA_MAGMA_HIDEOUT"}
+    return "MattShip_Deck", objs, warps, bgs, extra
+
+
+def anchorage():
+    import w7_cove as C
+    warps = [warp(*C.LANDING, "MAP_MATT_SHIP_DECK", 0)]                       # 0: the landing, up the ship's ladder to the deck
+    extra = {"map_type": "MAP_TYPE_OCEAN_ROUTE", "weather": "WEATHER_RAIN", "music": "MUS_SURF", "region_map_section": "MAPSEC_ROUTE_312",
+             "allow_cycling": False, "connections": [{"map": "MAP_ROUTE312", "offset": C.JOIN, "direction": "right"}]}
+    return C.NAME, [], warps, [], extra
+
+
 MAPS = {"Unit2": unit2, "Unit4": unit4, "Unit3": unit3, "Unit1": unit1, "Office": office,
-        "Hold": hold, "PumpRoom": pump, "EngineRoom": engine, "Passage": passage, "Cabins": cabins, "Canteen": canteen, "Bridge": bridge}
-SHIP = {"Hold", "PumpRoom", "EngineRoom", "Passage", "Cabins", "Canteen", "Bridge"}
+        "Hold": hold, "PumpRoom": pump, "EngineRoom": engine, "Passage": passage, "Cabins": cabins, "Canteen": canteen, "Bridge": bridge,
+        "Deck": deck, "Anchorage": anchorage}
+SHIP = {"Hold", "PumpRoom", "EngineRoom", "Passage", "Cabins", "Canteen", "Bridge", "Deck"}
 
 
 def write(key):

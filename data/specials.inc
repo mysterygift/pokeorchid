@@ -686,6 +686,7 @@ gSpecials::
 	def_special ClimbRace_Resume
 	def_special ClimbRace_IsOn
 	def_special ClimbRace_Result
+	def_special ShowPermitCertification, waitstate=1
 	def_special NightSafari_DrawFeeders
 	def_special NightSafari_GetFeederInFront
 	def_special NightSafari_StockFeeder

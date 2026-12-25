@@ -227,7 +227,10 @@
     "CorralCity",
     "CorralCity_Station",
     "CorralCity_StationPlatform",
-    "TrainCarriage"
+    "TrainCarriage",
+    "ChanguCity_CityHall_1F",
+    "ChanguCity_CityHall_2F",
+    "ChanguCity_CityHall_3F"
   ],
   "gMapGroup_TosaRoutesAndInteriors": [
     "MoongroveCity_PokemonCenter_1F",
@@ -441,7 +444,8 @@
     "TiksiTunnels",
     "QuietCove",
     "QuietCove_SeaCave",
-    "DrakeBaseCamp_PracticeWall"
+    "DrakeBaseCamp_PracticeWall",
+    "UbeCity_SilphCo_3F"
   ],
   "gMapGroup_Voyages": [
     "WavebreakTown_SailorsHut",
@@ -588,7 +592,8 @@
     "BattleGarden_LotusPond",
     "BattleGarden_Rainforest",
     "BattleGarden_OrchidGarden",
-    "BattleGarden_Glasshouse"
+    "BattleGarden_Glasshouse",
+    "PoketopiaCoastRoad_DiverHouse"
   ],
   "gMapGroup_NightSafari": [
     "NightSafari_Gate",
@@ -837,7 +842,9 @@
     "MattShip_Passage",
     "MattShip_Cabins",
     "MattShip_Canteen",
-    "MattShip_Bridge"
+    "MattShip_Bridge",
+    "MattShip_Deck",
+    "Route312_Anchorage"
   ],
   "gMapGroup_BuraTVStudio": [
     "BuraCity_TVStudio_1F",

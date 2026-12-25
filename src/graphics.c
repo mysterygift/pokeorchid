@@ -1897,6 +1897,11 @@ const u8 gSeviiBadgeIcons_Gfx[] = INCGFX_U8("graphics/trainer_card/badges_sevii.
 const u16 gSeviiBadgeIcons_Pal[] = INCGFX_U16("graphics/trainer_card/badges_sevii.png", ".gbapal");
 const u8 gOrchidCardSocket_Gfx[] = INCGFX_U8("graphics/trainer_card/orchid/socket.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gOrchidCard_Pal[] = INCGFX_U16("graphics/trainer_card/orchid/card.pal", ".gbapal");
+// the Permit's stamp page (G2): BG3 stamps, and the sprites of a Leader's certification (export_permit.py)
+const u8 gOrchidCardStamps_Gfx[] = INCGFX_U8("graphics/trainer_card/orchid/stamps.png", ".4bpp");
+const u32 gOrchidCardStampInk_Gfx[] = INCGFX_U32("graphics/trainer_card/orchid/stamp_ink.png", ".4bpp.smol", "-mwidth 8 -mheight 8");
+const u32 gOrchidCardStamper_Gfx[] = INCGFX_U32("graphics/trainer_card/orchid/stamper.png", ".4bpp.smol", "-mwidth 8 -mheight 8");
+const u16 gOrchidCardStamper_Pal[] = INCGFX_U16("graphics/trainer_card/orchid/stamper.png", ".gbapal");
 
 const u32 gBattlePyramidBag_Gfx[]          = INCGFX_U32("graphics/bag/bag_pyramid.png", ".4bpp.smol");
 const u16 gBattlePyramidBag_Pal[]          = INCGFX_U16("graphics/bag/bag_pyramid.pal", ".gbapal"); // female palette is first and male is second.

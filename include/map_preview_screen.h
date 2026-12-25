@@ -65,6 +65,9 @@ enum MapPreviewScreenId
     MPS_BATTLE_DUNGEON,
     MPS_BATTLE_FACTORY,
     MPS_BATTLE_MARKET,
+    MPS_BATTLE_RESORT,
+    MPS_RESORT_BOARDWALK,
+    MPS_NIGHT_SAFARI,
     MPS_COUNT
 };
 
@@ -87,6 +90,9 @@ struct MapPreviewScreen
     const void *tilesptr;
     const void *tilemapptr;
     const void *palptr;
+    const void *nightTilesptr;    // a second picture for the evening and night, if it has one
+    const void *nightTilemapptr;
+    const void *nightPalptr;
 };
 
 bool32 ShouldRunMapPreview(void);

@@ -60,19 +60,13 @@ script CorralCity_EventScript_NightSafariSign {
     msgbox(format("Pokétopia Night Safari\nEntrance at Pokétopia Gate. Follow the coast road west."), MSGBOX_SIGN)
 }
 
-// Gives HM Dive, which Marina's Gym can't be played without. The fifth Badge lets you use it (src/field_move.c).
+// Points the way to HM Dive, which Marina's Gym can't be played without: the diver in the grey house on the Pokétopia
+// Coast Road gives it (G2). Marina's Badge lets you use it outside her Gym (src/field_move.c).
 script CorralCity_EventScript_UncleRaj {
     lock
     faceplayer
     if (!flag(FLAG_RECEIVED_HM_DIVE)) {
-        msgbox(format("Uncle Raj: Off to see Marina? You won't get far on the surface.\pI dived for pearls off this coast for thirty years. My knees say no now, so you have this."))
-        giveitem(ITEM_HM_DIVE)
-        if (var(VAR_RESULT) == FALSE) {
-            msgbox(format("Uncle Raj: Your Bag's full, lah. Make some room first."))
-            release
-            end
-        }
-        setflag(FLAG_RECEIVED_HM_DIVE)
+        msgbox(format("Uncle Raj: Off to see Marina? You won't get far on the surface.\pI dived for pearls off this coast for thirty years. My knees say no now.\pThere's a diver in the grey house by the beach, west of town. Still goes down every morning. Go and see."))
     }
     msgbox(format("Uncle Raj: Dive where the water's dark, and come up where the sand's pale. Marina's Gym lends you a licence. Anywhere else, you'll need her Badge."))
     release

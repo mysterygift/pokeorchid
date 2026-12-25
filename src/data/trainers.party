@@ -2043,39 +2043,80 @@ Level: 62
 Pidgeot
 Level: 63
 
-=== TRAINER_RICKY_2 ===
-Name: Ricky
-Class: Tuber M
-Pic: Tuber M
+=== TRAINER_SILPH_IMPOSTOR_UBE ===
+Name: Harlan
+Class: Executive
+Pic: Executive
 Gender: Male
-Music: Girl
+Music: Rich
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Linoone
-Level: 27
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-- Sand Attack
-- Pin Missile
-- Tail Whip
-- Surf
+Ditto @ Choice Scarf
+Level: 60
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Transform
 
-=== TRAINER_RICKY_3 ===
-Name: Ricky
-Class: Tuber M
-Pic: Tuber M
+Sharpedo @ Focus Sash
+Level: 60
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Crawdaunt @ Life Orb
+Level: 61
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crabhammer
+- Knock Off
+- Aqua Jet
+- Swords Dance
+
+=== TRAINER_SILPH_IMPOSTOR_LODGE ===
+Name: Harlan
+Class: Executive
+Pic: Executive
 Gender: Male
-Music: Girl
+Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Linoone
-Level: 30
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-- Sand Attack
-- Pin Missile
-- Tail Whip
-- Surf
+Ditto @ Choice Scarf
+Level: 66
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Transform
+
+Sharpedo @ Focus Sash
+Level: 66
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Crawdaunt @ Life Orb
+Level: 66
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crabhammer
+- Knock Off
+- Aqua Jet
+- Swords Dance
+
+Zoroark @ Black Glasses
+Level: 67
+Ability: Illusion
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Daze
+- Flamethrower
+- Focus Blast
+- Nasty Plot
 
 === TRAINER_RICKY_4 ===
 Name: Ricky
@@ -3669,11 +3710,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Sealeo
-Level: 43
+Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Piloswine
-Level: 43
+Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_ANAND ===
@@ -3686,11 +3727,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Jynx
-Level: 43
+Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Vanillish
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_TERENCE ===
@@ -3703,11 +3744,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Froslass
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Beartic
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_ISKANDAR ===
@@ -3720,11 +3761,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Dewgong
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Cloyster
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_MUTHU ===
@@ -3737,15 +3778,15 @@ Double Battle: No
 AI: Basic Trainer
 
 Sneasel
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Bergmite
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Mamoswine
-Level: 45
+Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_YONG_SHENG ===
@@ -3758,11 +3799,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Cryogonal
-Level: 45
+Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Glalie
-Level: 45
+Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_FARID ===
@@ -3775,11 +3816,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Abomasnow
-Level: 45
+Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Lapras
-Level: 46
+Level: 48
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_NIZAM ===
@@ -6441,26 +6482,26 @@ Double Battle: No
 AI: Basic Trainer
 
 Sneasel
-Level: 46
+Level: 48
 
 Weavile
-Level: 46
+Level: 48
 - Ice Punch
 - Assurance
 - Ice Shard
 - Brick Break
 
 Vanilluxe
-Level: 47
+Level: 49
 
 Pinguin
-Level: 47
+Level: 49
 
 Walrein
-Level: 47
+Level: 49
 
 Avalugg @ Never-Melt Ice
-Level: 48
+Level: 50
 Ability: Sturdy
 - Avalanche
 - Crunch
@@ -21938,47 +21979,39 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Rock Slide
 - Protect
 
-=== TRAINER_ANDRES_3 ===
-Name: Andres
-Class: Ruin Maniac
-Pic: Ruin Maniac
+=== TRAINER_GRUNT_MATT_SHIP_8 ===
+Name: Grunt
+Class: Team Aqua
+Pic: Aqua Grunt M
 Gender: Male
-Music: Hiker
+Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Nosepass
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Wailord
+Level: 46
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
-Sandshrew
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Golbat
+Level: 46
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
-Sandshrew
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-=== TRAINER_ANDRES_4 ===
-Name: Andres
-Class: Ruin Maniac
-Pic: Ruin Maniac
-Gender: Male
-Music: Hiker
+=== TRAINER_GRUNT_MATT_SHIP_9 ===
+Name: Grunt
+Class: Team Aqua
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Nosepass
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Mightyena
+Level: 46
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
-Sandshrew
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Sandshrew
-Level: 35
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Pelipper
+Level: 47
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 
 === TRAINER_ANDRES_5 ===
 Name: Andres

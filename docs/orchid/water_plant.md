@@ -147,6 +147,18 @@ Frea has to be harder than Matt now, and Courtney easier than Frea is today.
 
 **The Gym mustn't close until Matt can be beaten,** or nobody could finish the game. So the Guide, Frea's levels and her new line all go in with W7, and not before. A save that already has Frea's Badge keeps it, and the Guide stays inside.
 
+**Built, 25 December 2026, after W7** (the owner: "Build the fix"). The Guide stands in front of the Gym's door (31,14) until `FLAG_MATT_SHIP_DEFEATED`, or for good on a save that already has Frea's Badge (`FLAG_HIDE_INKA_GYM_GUIDE`, 0x2D4, set in Inka City's ON_TRANSITION). His lines follow the table above, by `VAR_WATER_PLANT_STATE`, the blackout and the Badges:
+
+| When | What the Guide says, as built |
+|---|---|
+| Before the blackout | Frea only battles Trainers with seven Badges. Come back when you have them! |
+| The blackout | As before: Frea's at the cold store |
+| Water limits, without the other seven | The Gym's shut. Frea drained the pools and gave all their water to the town. |
+| Water limits, with the other seven | You're next on Frea's list! But there's no water for the yard's pools yet. |
+| Once Courtney is beaten | One ship has all the water, they say. / Ask about Marlin Co. at the Industrial Park. |
+
+Frea's intro is the two lines above. Her team is Lv 48 to 50, and her yard's seven Trainers are two levels up (45 to 48). The emulator test is `dev_scripts/water_plant/play_frea_gate.py`. Nothing between Courtney and Matt's ship needs the eighth Badge: no field move asks for it (Waterfall needs the seventh), and the game has no level cap (`B_LEVEL_CAP_TYPE` is `LEVEL_CAP_NONE`).
+
 ## The petition
 
 ### Who's asking

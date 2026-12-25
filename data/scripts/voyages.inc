@@ -18,6 +18,9 @@ Voyage_EventScript_SailorMenu::
 	copyvar VAR_0x8006, VAR_RESULT
 	special Voyage_IsDestinationOpen
 	goto_if_eq VAR_RESULT, FALSE, Voyage_EventScript_SeasTooRough
+	goto_if_eq VAR_0x8006, VOYAGE_DEST_SEVII, Voyage_EventScript_CheckLicense
+	goto_if_eq VAR_0x8006, VOYAGE_DEST_HOLON, Voyage_EventScript_CheckLicense
+Voyage_EventScript_SetSail::
 	msgbox Voyage_Text_SetSailFor, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Voyage_EventScript_Cancel
 	msgbox Voyage_Text_CastOff, MSGBOX_DEFAULT
@@ -67,6 +70,22 @@ Voyage_EventScript_Cancel::
 	msgbox Voyage_Text_Cancel, MSGBOX_DEFAULT
 	release
 	end
+
+@ Pokémon from Sevii and Holon may come into Tosa with the Champion's Import License, from Changu City Hall's Permit desk
+Voyage_EventScript_CheckLicense::
+	checkitem ITEM_IMPORT_LICENSE
+	goto_if_eq VAR_RESULT, TRUE, Voyage_EventScript_SetSail
+	msgbox Voyage_Text_NoLicense, MSGBOX_DEFAULT
+	release
+	end
+
+Voyage_Text_NoLicense:
+	.string "Hold on, Champion. Any Pokémon you\n"
+	.string "catch out there can't come back\l"
+	.string "into Tosa without an Import License.\p"
+	.string "The Permit desk at Changu City Hall\n"
+	.string "issues them. Fetch yours, and I'll\l"
+	.string "take you wherever you like.$"
 
 Voyage_EventScript_SailorNotYet::
 	msgbox Voyage_Text_SailorNotYet, MSGBOX_DEFAULT

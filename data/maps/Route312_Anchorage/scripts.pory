@@ -1,0 +1,4 @@
+// Orchid W7: the anchorage, an outcrop of Route 312 where Matt's ship lies (dev_scripts/water_plant/w7_cove.py). Open ocean and sea
+// rocks; the only way aboard is the landing at the foot of the ship's ladder, its warp up to the deck.
+
+mapscripts Route312_Anchorage_MapScripts {}

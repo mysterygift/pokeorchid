@@ -154,6 +154,8 @@ def install_palswap(key, m, dry):
 
 
 def install(key, dry):
+    if key == "Deck":
+        return install_deck(dry)
     m = (U.UNITS.get(key) or S.ROOMS[key])()
     if getattr(m, "palswap", None):
         return install_palswap(key, m, dry)
@@ -172,7 +174,7 @@ def install(key, dry):
         v.im = whole.crop((0, (i + 1) * base.height, base.width, (i + 2) * base.height))
     for i, b in enumerate(settings):
         settings[b] = whole.crop((0, (1 + len(vs) + i) * base.height, base.width, (2 + len(vs) + i) * base.height))
-    print("%s: %s" % (m.name, w7_pal.report(merged)))
+    print("%s: %s" % (m.name, w7_pal.report(merged)), merged[:20] if len(merged) > 3 else "")
     pk = pack.Pack(pals)
     pk.kept, pk.home = set(), None
     if settings:
@@ -233,6 +235,159 @@ def install(key, dry):
     return 1 if bad else 0
 
 
+# ------------------------------------------------------------------ the deck (phase C): w7_deck.py
+MB_LADDER, MB_SOUTH_ARROW_WARP, MB_NORTH_ARROW_WARP = 0x61, 0x65, 0x64
+NORMAL = 0x0000
+
+
+def deck_states():
+    """(name, crane places, gate open, door open): the map's own state first, then each one the scripts paint, in their order"""
+    return [("Base", {1: 0, 2: 0}, False, False),
+            ("C1_lo", {1: 1, 2: 0}, False, False), ("C1_hi", {1: 2, 2: 0}, False, False),
+            ("C2_lo", {1: 0, 2: 1}, False, False), ("C2_hi", {1: 0, 2: 2}, False, False),
+            ("GateOpen", {1: 0, 2: 0}, True, False), ("DoorOpen", {1: 0, 2: 0}, False, True)]
+
+
+class DeckRoom:
+    name, prefix = "Deck", "MattShip"
+
+    def __init__(self):
+        import w7_deck as D
+        self.D, self.w, self.h, self.sec = D, D.W, D.H, "tosa_port"
+        wet = D.wet_cells()
+        self.g = [[0x170 if (x, y) in wet else 1 for x in range(self.w)] for y in range(self.h)]
+
+
+def deck_cells(D, places, gate, door):
+    """each square's collision and elevation in a state, from w7_deck's own squares"""
+    g = D.grid_for(places, gate, door)
+    out = {}
+    for y in range(D.H):
+        for x in range(D.W):
+            k = g.get((x, y))
+            lv = D.level(k) if k else None
+            out[x, y] = (0 if lv is not None else 1, D.GROUND if lv is None else lv)
+    return out
+
+
+def deck_fit(m, pics, fixed=None, black=True, tries=1):
+    """the deck's pictures (bg, top) -> the bgs and tops in fitted colours, and the palettes. What stands over the moving sea, the deck
+    under a crane and the crane itself each have a layer to themselves, so each of their quarters must fit one palette"""
+    n, w, h = len(pics), m.w * 16, m.h * 16
+    whole = Image.new("RGBA", (w, h * 4 * n))
+    sea_px = kit.meta("tosa_port", 0x170).convert("RGBA").load()
+    for i, (bg, top) in enumerate(pics):
+        whole.paste(bg, (0, i * h))
+        whole.paste(top, (0, (n + i) * h))
+        over = Image.new("RGBA", (w, h))
+        bp, op = bg.load(), over.load()
+        for y in range(m.h):
+            for x in range(m.w):
+                if m.g[y][x] == 0x170:
+                    for j in range(16):
+                        for k in range(16):
+                            c = bp[x * 16 + k, y * 16 + j]
+                            if c[:3] != sea_px[k, j][:3]:
+                                op[x * 16 + k, y * 16 + j] = c
+        whole.paste(over, (0, (2 * n + i) * h))
+        under = Image.new("RGBA", (w, h))                               # under a crane the square is one layer, sea and all
+        tp = top.load()
+        sea_b = kit.meta("tosa_port", 0x170).convert("RGBA").tobytes()
+        for y in range(m.h):
+            for x in range(m.w):
+                cell = bg.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16))
+                if cell.convert("RGBA").tobytes() != sea_b and any(tp[x * 16 + k, y * 16 + j][3] for j in range(16) for k in range(16)):
+                    under.paste(bg.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)), (x * 16, y * 16))
+        whole.paste(under, (0, (3 * n + i) * h))
+    whole, pals, merged = w7_pal.fit(whole, alone_from=n * h, fixed=fixed, black=black, tries=tries)
+    print("%s: %s" % (m.name, w7_pal.report(merged)), merged[:20] if len(merged) > 3 else "")
+    bgs = [whole.crop((0, i * h, w, (i + 1) * h)) for i in range(n)]
+    tops = [whole.crop((0, (n + i) * h, w, (n + i + 1) * h)) for i in range(n)]
+    return bgs, tops, pals
+
+
+def deck_pack(pk, m, names, bgs, tops, special):
+    """each state's grid: the bg packed as usual, then each square a crane passes over a NORMAL block, the crane on its top layer"""
+    sea = kit.meta("tosa_port", 0x170)
+    sea_ents = kit.pair("tosa_port").meta(0x170)[:4]
+    grids, bad = [], []
+    for name, bg, top in zip(names, bgs, tops):
+        grid = pack.pack(pk, Packed(m, bg), "deck " + name, special)
+        tp = top.load()
+        for y in range(m.h):
+            for x in range(m.w):
+                if not any(tp[x * 16 + i, y * 16 + j][3] for j in range(16) for i in range(16)):
+                    continue
+                cell = bg.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16))
+                tq = pack.quads(top.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)))
+                if cell.tobytes() == sea.tobytes():
+                    below = list(sea_ents)
+                else:
+                    got = [pk.quad(q) for q in pack.quads(cell)]
+                    if None in got:
+                        bad.append((name, x, y, "the deck under the crane needs two palettes"))
+                        continue
+                    below = [e[0] for e in got]
+                over = [pk.quad(q) for q in tq]
+                if None in over:
+                    bad.append((name, x, y, "the crane needs two palettes"))
+                    continue
+                grid[y][x] = pk.add(tuple(below) + tuple(e[0] for e in over), NORMAL | special.get((x, y), 0))
+        grids.append(grid)
+    return grids, bad
+
+
+def install_deck(dry):
+    m = DeckRoom()
+    D = m.D
+    key, prefix = "Deck", "MattShip"
+    sec, layout = tileset_name(key, prefix), prefix + "_" + key
+    states = deck_states()
+    pics = [D.picture(p, g, d) for _, p, g, d in states]
+    bgs, tops, pals = deck_fit(m, pics)
+    pk = pack.Pack(pals)
+    pk.kept, pk.home = set(), None
+    special = {D.HATCH: MB_LADDER, D.SHORTCUT: MB_LADDER, D.TOWER_DOOR: MB_NON_ANIMATED_DOOR, D.ARRIVE: MB_SOUTH_ARROW_WARP,
+               (D.LADDER_GAP[0], D.LANDING_ROW): MB_NORTH_ARROW_WARP}     # the landing: out of reach here, the way aboard in the anchorage
+    grids, bad = deck_pack(pk, m, [s[0] for s in states], bgs, tops, special)
+    print("%s: %d tiles of 496, %d blocks of 511, palettes %s" % (sec, sum(t is not None for t in pk.tiles), len(pk.meta), sorted(i for i in pk.pals if i > 5)))
+    if pk.why or bad:
+        print("squares that don't fit:", (pk.why + bad)[:8])
+        return 1
+    cellinfo = [deck_cells(D, p, g, d) for _, p, g, d in states]
+    entry = lambda i, x, y: grids[i][y][x] | cellinfo[i][x, y][0] << 10 | cellinfo[i][x, y][1] << 12
+    cells = [entry(0, x, y) for y in range(m.h) for x in range(m.w)]
+    m.cells = cells
+    if dry:
+        return 0
+    pack.write(pk, kit.ROOT + "/data/tilesets/secondary/" + sec)
+    d = kit.ROOT + "/data/layouts/" + layout
+    os.makedirs(d, exist_ok=True)
+    open(d + "/map.bin", "wb").write(struct.pack("<%dH" % len(cells), *cells))
+    open(d + "/border.bin", "wb").write(struct.pack("<4H", *[0x170 | SOLID] * 4))
+    for (name, *_), bg, top, grid in zip(states, bgs, tops, grids):
+        want = bg.copy()
+        want.alpha_composite(top)
+        room = Packed(m, want)
+        b = pack.same(room, grid, sec)[1]
+        print("  %s differs from its drawing at" % name, b)
+        bad += b
+    out = ["// Made by dev_scripts/water_plant/w7_install.py from w7_deck.py: don't edit. The deck's states, each the squares it repaints",
+           "// {x, y, block | collision | elevation}: each state's squares, then the same squares as the map has them (_Undo). The tops",
+           "// of the cranes' boxes are elevation 5, the deck under them 3, so each square's height is painted with it."]
+    for i, (name, *_) in enumerate(states[1:], 1):
+        sq = [(x, y) for y in range(m.h) for x in range(m.w) if entry(i, x, y) != entry(0, x, y)]
+        for nm, k in ((name, i), (name + "_Undo", 0)):
+            out.append("static const struct MarlinSquare sDeck_%s[] = {" % nm)
+            out += ["    {%d, %d, 0x%04X}," % (x, y, entry(k, x, y)) for x, y in sq]
+            out.append("};")
+    p = kit.ROOT + "/src/data/marlin_co_deck.h"
+    open(p, "w").write("\n".join(out) + "\n")
+    print("wrote", p)
+    register(sec, layout, m, prefix)
+    return 1 if bad else 0
+
+
 def write_settings(key, m, packed):
     """the pump room: src/data/matt_ship_pumproom.h, each valve square's block and collision for each of the 64 settings"""
     ds = S.door_swapped()
@@ -283,5 +438,5 @@ def register(sec, layout, m, prefix="IndustrialPark"):
 
 
 if __name__ == "__main__":
-    keys = [a for a in sys.argv[1:] if not a.startswith("--")] or list(U.UNITS) + list(S.ROOMS)
+    keys = [a for a in sys.argv[1:] if not a.startswith("--")] or list(U.UNITS) + list(S.ROOMS) + ["Deck"]
     sys.exit(max(install(k, "--dry" in sys.argv) for k in keys))

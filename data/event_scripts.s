@@ -222,6 +222,8 @@ gStdScripts_End::
 	.include "data/maps/MattShip_Cabins/scripts.inc"
 	.include "data/maps/MattShip_Canteen/scripts.inc"
 	.include "data/maps/MattShip_Bridge/scripts.inc"
+	.include "data/maps/MattShip_Deck/scripts.inc"
+	.include "data/maps/Route312_Anchorage/scripts.inc"
 	.include "data/maps/AbandonedHouse/scripts.inc"
 	.include "data/maps/GalangalForest/scripts.inc"
 	.include "data/maps/KantuFalls/scripts.inc"
@@ -386,6 +388,7 @@ gStdScripts_End::
 	.include "data/maps/UbeCity_House2/scripts.inc" @ tiksi-people
 	.include "data/maps/UbeCity_SilphCo_1F/scripts.inc"
 	.include "data/maps/UbeCity_SilphCo_2F/scripts.inc"
+	.include "data/maps/UbeCity_SilphCo_3F/scripts.inc"
 	.include "data/maps/GavaniPath_Room1/scripts.inc"
 	.include "data/maps/GavaniPath_Room2/scripts.inc"
 	.include "data/maps/GavaniPath_Room3/scripts.inc"
@@ -483,6 +486,7 @@ gStdScripts_End::
 	.include "data/maps/PoketopiaPark/scripts.inc"
 	.include "data/maps/PoketopiaCoastRoad/scripts.inc"
 	.include "data/maps/CorralCity_House4/scripts.inc"
+	.include "data/maps/PoketopiaCoastRoad_DiverHouse/scripts.inc"
 	.include "data/maps/BattleResort/scripts.inc"
 	.include "data/maps/ResortBoardwalk/scripts.inc"
 	.include "data/maps/BattleResort_Cafe/scripts.inc"
@@ -1629,3 +1633,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/BuraCity_TVStudio_3F/scripts.inc"
 
 	.include "data/maps/BuraCity_TVStudio_Lift/scripts.inc"
+	.include "data/maps/ChanguCity_CityHall_1F/scripts.inc"
+	.include "data/maps/ChanguCity_CityHall_2F/scripts.inc"
+	.include "data/maps/ChanguCity_CityHall_3F/scripts.inc"

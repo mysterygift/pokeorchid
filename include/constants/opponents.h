@@ -90,8 +90,8 @@
 #define TRAINER_RICKY_1                      64
 #define TRAINER_SEVII_DYLAN                  65
 #define TRAINER_SEVII_MILO                   66
-#define TRAINER_RICKY_2                      67 // FREE
-#define TRAINER_RICKY_3                      68 // FREE
+#define TRAINER_SILPH_IMPOSTOR_UBE           67 // G9: the false President, Silph 3F (was TRAINER_RICKY_2)
+#define TRAINER_SILPH_IMPOSTOR_LODGE         68 // G9: the false President again, Snowbound Lodge (was TRAINER_RICKY_3)
 #define TRAINER_RICKY_4                      69 // FREE
 #define TRAINER_RICKY_5                      70 // FREE
 #define TRAINER_RANDALL                      71
@@ -836,8 +836,8 @@
 #define TRAINER_LINDEN                      810 // Orchid: was TRAINER_LUCY, then Cassia. The Battle Garden's Head Gardener; Lucy is Six Island's Leader
 #define TRAINER_BRANDON                     811
 #define TRAINER_MATT_SHIP                  812 // Orchid: Matt's ship, the bridge: Matt, the last Tosa battle with him (water_plant.md), W7 (was TRAINER_ANDRES_2)
-#define TRAINER_ANDRES_3                    813 // FREE
-#define TRAINER_ANDRES_4                    814 // FREE
+#define TRAINER_GRUNT_MATT_SHIP_8          813 // Orchid: Matt's ship, the deck, on watch by the ship's ladder, W7 (was TRAINER_ANDRES_3)
+#define TRAINER_GRUNT_MATT_SHIP_9          814 // Orchid: Matt's ship, the deck, up on the containers, W7 (was TRAINER_ANDRES_4)
 #define TRAINER_ANDRES_5                    815 // FREE
 #define TRAINER_CORY_2                      816 // FREE
 #define TRAINER_CORY_3                      817 // FREE
