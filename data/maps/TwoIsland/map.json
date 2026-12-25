@@ -173,7 +173,7 @@
     },
     {
       "x": 10,
-      "y": 8,
+      "y": 10,
       "elevation": 3,
       "dest_map": "MAP_TWO_ISLAND_HARBOR",
       "dest_warp_id": "0"
