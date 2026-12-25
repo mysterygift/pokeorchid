@@ -10,7 +10,8 @@ Writes, under staged/ beside this file:
   <Map>/spots.json             where the mockup puts items, hidden items, Trainers, people and the White Rock
   layouts.json                 the six entries to append to data/layouts/layouts.json
   map_groups.json              the new group, gMapGroup_MtBatok (group 8 is full at 128 maps)
-  existing_maps.json           the warp East 2F needs (the ladder up), and why it waits for the caves pick
+  <Old map>/map.bin            the five caves there today, re-laid as drawn (the owner approved them, 25 Dec); borders unchanged
+  existing_maps.json           what changes in those five maps' map.json: East 2F's new ladder, people moved, placeholder signs out
   white_rock/                  the rock's 4 tiles (indexed PNG), palette 12 and its metatile, for gTileset_Cave
   check.txt                    every map walked by the game's own rules, read back from the staged files
   seams.png                    the Upper Face and the Summit side by side at their shared edge
@@ -260,6 +261,112 @@ def white_rock_files():
         source='gTileset_Mossdeep metatile 0x300, recoloured (V2, picked 25 Dec): dev_scripts/g19_batok/mockups/whiterock.py'))
 
 
+# ------------------------------------------------------------------------------------------------ the five caves there today
+OLD = [('west_1f', 'MtBatok_1F'), ('west_2f', 'MtBatok_2F'), ('west_3f', 'MtBatok_3F'),
+       ('east_1f', 'MtBatok_East_1F'), ('east_2f', 'MtBatok_East_2F')]
+# the main way through each, square to square, and whether Strength may be used: East 1F's door, hiker and ladder must join
+# without it (Strength is the hiker's), and East 2F's way up to East 3F is behind two boulders
+OLD_MAIN = {
+    'west_1f': [((6, 30), (32, 11), False)],
+    'west_2f': [((29, 11), (10, 20), False)],
+    'west_3f': [((9, 10), (29, 26), False)],
+    'east_1f': [((33, 30), (12, 11), False), ((33, 30), (21, 13), False)],
+    'east_2f': [((6, 28), (28, 11), False), ((28, 11), EAST_2F_NEW, True)],
+}
+WARP_MARKS = 'UHX'
+# today's talking people move to these squares where the mockup has one for them
+PERSON_SPOT = {('MtBatok_1F', 'MtBatok_1F_EventScript_Route1'): (9, 25)}
+
+
+def stage_existing(key, name):
+    m = caves.MAPS[key]()
+    ids, col = [r[:] for r in m.ids], [r[:] for r in m.col]
+    mj = json.load(open(os.path.join(ROOT, 'data', 'maps', name, 'map.json')))
+    lay = next(l for l in json.load(open(os.path.join(ROOT, 'data', 'layouts', 'layouts.json')))['layouts'] if l and l.get('id') == mj['layout'])
+    w, h = len(ids[0]), len(ids)
+    assert (w, h) == (lay['width'], lay['height']), (name, 'size changed')
+    lines = ['%s (%d x %d, re-laid, %d metatiles)' % (name, w, h, len({v & 1023 for r in ids for v in r}))]
+    warps = [(e['x'], e['y']) for e in mj['warp_events']] + ([EAST_2F_NEW] if key == 'east_2f' else [])
+    marked = {p for k in WARP_MARKS for p in m.marks.get(k, [])}
+    for i, (x, y) in enumerate(warps):
+        assert (x, y) in marked and col[y][x][0] == 0, (name, 'warp', i, (x, y), 'not on a way in or out')
+        v = ids[y][x] & 1023
+        lines.append('  warp %d at %s: %s%s' % (i, (x, y), 'ladder' if behaviour(v) == LADDER else 'exit' if behaviour(v) == SOUTH_WARP else hex(behaviour(v)),
+                                              '  (NEW: up to East 3F)' if (x, y) == EAST_2F_NEW else ''))
+    # the mockup's own things are solid; G2's rock Pokemon appear only for a player coming in from outside without Badge 5
+    solid = {p for k in 'otk' for p in m.marks.get(k, [])}
+    boulders = m.marks.get('b', [])
+    moves, keep = [], []
+    for o in mj['object_events']:
+        g, sq = o['graphics_id'], (o['x'], o['y'])
+        if 'SPECIES' in g or o['script'].endswith('StrengthHiker'):
+            assert col[sq[1]][sq[0]][0] == 0, (name, o['script'], sq, 'not on floor')
+            keep.append(dict(script=o['script'], graphics=g, at=sq))
+            if 'SPECIES' not in g:
+                solid.add(sq)
+            continue
+        moves.append(o)
+    near = lambda p: {(p[0] + 1, p[1]), (p[0] - 1, p[1]), (p[0], p[1] + 1), (p[0], p[1] - 1), p}
+
+    def main_ok(sol):
+        for A, B, st in OLD_MAIN[key]:
+            got = walk(ids, col, sol, [A], boulders=boulders, strength=st)
+            if not near(B) & got:
+                return False
+            back = walk(ids, col, sol, [q for q in near(B) if q in got and q not in sol] or [B], boulders=boulders, strength=st)
+            if A not in back:
+                return False
+        return True
+
+    assert main_ok(solid), (name, 'main way broken by the mockup itself')
+    moved = []
+    foot = walk(ids, col, solid, [warps[0]], boulders=boulders, strength=False)
+    for o in moves:
+        old = (o['x'], o['y'])
+        spot = PERSON_SPOT.get((name, o['script']))
+        if spot is None:
+            if old in foot and col[old[1]][old[0]] == (0, 3) and main_ok(solid | {old}) and all(abs(old[0] - a) + abs(old[1] - b) > 2 for a, b in warps):
+                spot = old
+            else:
+                cands = sorted((p for p in foot if col[p[1]][p[0]] == (0, 3) and p not in solid and p not in m.marks.get('i', [])
+                                and all(abs(p[0] - a) + abs(p[1] - b) > 2 for a, b in warps)
+                                and all((q in foot or q in solid) for q in near(p))),
+                               key=lambda p: (abs(p[0] - old[0]) + abs(p[1] - old[1]), p))
+                spot = next(p for p in cands if main_ok(solid | {p}))
+        assert main_ok(solid | {spot}), (name, o['script'], spot)
+        solid.add(spot)
+        moved.append(dict(script=o['script'], graphics=o['graphics_id'], from_=old, to=spot))
+        lines.append('  %s (%s): %s -> %s' % (o['script'].split('_EventScript_')[-1], o['graphics_id'][14:].lower(), old, spot))
+    for k in keep:
+        lines.append('  %s (%s) stays at %s' % (k['script'].split('_EventScript_')[-1], k['graphics'][14:].lower(), k['at']))
+    for A, B, st in OLD_MAIN[key]:
+        lines.append('  main way %s <-> %s on foot%s: yes' % (A, B, ' with Strength' if st else ', no Strength'))
+    starts = warps
+    fall = walk(ids, col, solid, starts, surf=True, waterfall=True, boulders=boulders, strength=True)
+    surf = walk(ids, col, solid, starts, surf=True, boulders=boulders, strength=True)
+    foot2 = walk(ids, col, solid, starts, boulders=boulders, strength=True)
+    land = lambda S: {p for p in S if col[p[1]][p[0]][1] != 1}
+    stuck = [p for p in land(fall) if not (walk(ids, col, solid, [p], surf=True, boulders=boulders, strength=True) & set(starts))]
+    items = [p for k in 'oi' for p in m.marks.get(k, [])]
+    unreach = [p for p in items if not (near(p) & fall)]
+    lines.append('  land: %d on foot, %d more by Surf, %d more by Waterfall; shut in: %d; items %d, all reachable: %s' % (
+        len(land(foot2)), len(land(surf) - land(foot2)), len(land(fall) - land(surf)), len(stuck), len(items), 'yes' if not unreach else unreach))
+    assert not stuck and not unreach, (name, stuck[:4], unreach)
+    d = os.path.join(OUT, name)
+    write_bin(os.path.join(d, 'map.bin'), ids, col)
+    assert read_bin(os.path.join(d, 'map.bin'), w, h)[0] == [[v & 1023 for v in r] for r in ids]
+    jsave(os.path.join(d, 'spots.json'), spots(m))
+    signs = [dict(x=b['x'], y=b['y'], script=b['script']) for b in mj['bg_events'] if b['script'].endswith('PlaceholderSign')]
+    ch = dict(layout='copy staged/%s/map.bin over %s (same size, border unchanged)' % (name, lay['blockdata_filepath']),
+              warps_kept=[dict(x=x, y=y) for x, y in warps[:len(mj['warp_events'])]],
+              move_objects=[dict(script=o['script'], x=o['to'][0], y=o['to'][1], was=list(o['from_'])) for o in moved],
+              keep_objects=[dict(script=k['script'], x=k['at'][0], y=k['at'][1]) for k in keep],
+              remove_bg_events=signs, remove_bg_events_note='the placeholder signs go, and their scripts in scripts.pory')
+    if key == 'east_2f':
+        ch['add_warp'] = dict(x=EAST_2F_NEW[0], y=EAST_2F_NEW[1], elevation=3, dest_map='MAP_MT_BATOK_EAST_3F', dest_warp_id='0', becomes_warp_id=2)
+    return lines, ch
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     report = ['G19 plan A, staged maps checked by the game\'s rules (read back from staged/*/map.bin)', '']
@@ -298,7 +405,7 @@ def main():
                 continue
             back = WARPS[t][j][1]
             assert back == (key, i), ('warp does not point back', key, i, t, j, back)
-    report.append('Warps: every warp\'s destination points back to it (East 2F\'s new ladder is in existing_maps.json).')
+    report.append('Warps: every warp\'s destination points back to it (East 2F\'s new ladder is staged with the old caves below).')
 
     # the shared edge: walkable columns must meet
     u, s = built['upper_face'], built['summit']
@@ -317,15 +424,15 @@ def main():
     jsave(os.path.join(OUT, 'layouts.json'), dict(append_to='data/layouts/layouts.json', layouts=layouts))
     jsave(os.path.join(OUT, 'map_groups.json'), dict(note='group 8 (gMapGroup_TosaRoutesAndInteriors) is full at 128 maps; '
                                                          'a group of its own, as Kantu Peak has', group_order_append=GROUP, groups={GROUP: group}))
-    e2 = json.load(open(os.path.join(ROOT, 'data', 'maps', 'MtBatok_East_2F', 'map.json')))
-    assert len(e2['warp_events']) == 2
-    jsave(os.path.join(OUT, 'existing_maps.json'), dict(
-        MtBatok_East_2F=dict(
-            add_warp=dict(x=EAST_2F_NEW[0], y=EAST_2F_NEW[1], elevation=3, dest_map='MAP_MT_BATOK_EAST_3F', dest_warp_id='0'),
-            becomes_warp_id=2,
-            layout='the re-laid East 2F from the caves sheet (mockups/caves.py east_2f), whose corridor and two Strength boulders lead to '
-                   'a ladder at (35, 3). Today\'s East 2F has rock there, so this waits for the owner\'s pick of the caves as drawn; if the '
-                   'old layout stays, the ladder goes on another square and East 3F warp 0 is unchanged.')))
+    report.append('')
+    report.append('The five caves there today, re-laid as drawn (approved 25 Dec)')
+    report.append('')
+    changes = {}
+    for key, name in OLD:
+        lines, ch = stage_existing(key, name)
+        report += lines + ['']
+        changes[name] = ch
+    jsave(os.path.join(OUT, 'existing_maps.json'), changes)
     white_rock_files()
     with open(os.path.join(OUT, 'check.txt'), 'w') as fh:
         fh.write('\n'.join(report) + '\n')

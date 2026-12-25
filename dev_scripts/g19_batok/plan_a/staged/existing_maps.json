@@ -1,13 +1,212 @@
 {
+  "MtBatok_1F": {
+    "layout": "copy staged/MtBatok_1F/map.bin over data/layouts/MtBatok_1F/map.bin (same size, border unchanged)",
+    "warps_kept": [
+      {
+        "x": 6,
+        "y": 30
+      },
+      {
+        "x": 32,
+        "y": 11
+      }
+    ],
+    "move_objects": [
+      {
+        "script": "MtBatok_1F_EventScript_Route1",
+        "x": 9,
+        "y": 25,
+        "was": [
+          15,
+          17
+        ]
+      }
+    ],
+    "keep_objects": [],
+    "remove_bg_events": [
+      {
+        "x": 25,
+        "y": 18,
+        "script": "MtBatok_1F_EventScript_PlaceholderSign"
+      }
+    ],
+    "remove_bg_events_note": "the placeholder signs go, and their scripts in scripts.pory"
+  },
+  "MtBatok_2F": {
+    "layout": "copy staged/MtBatok_2F/map.bin over data/layouts/MtBatok_2F/map.bin (same size, border unchanged)",
+    "warps_kept": [
+      {
+        "x": 29,
+        "y": 11
+      },
+      {
+        "x": 10,
+        "y": 20
+      }
+    ],
+    "move_objects": [
+      {
+        "script": "MtBatok_2F_EventScript_Route1",
+        "x": 26,
+        "y": 14,
+        "was": [
+          26,
+          18
+        ]
+      }
+    ],
+    "keep_objects": [],
+    "remove_bg_events": [
+      {
+        "x": 23,
+        "y": 18,
+        "script": "MtBatok_2F_EventScript_PlaceholderSign"
+      }
+    ],
+    "remove_bg_events_note": "the placeholder signs go, and their scripts in scripts.pory"
+  },
+  "MtBatok_3F": {
+    "layout": "copy staged/MtBatok_3F/map.bin over data/layouts/MtBatok_3F/map.bin (same size, border unchanged)",
+    "warps_kept": [
+      {
+        "x": 29,
+        "y": 26
+      },
+      {
+        "x": 9,
+        "y": 10
+      }
+    ],
+    "move_objects": [
+      {
+        "script": "MtBatok_3F_EventScript_Route1",
+        "x": 10,
+        "y": 17,
+        "was": [
+          10,
+          17
+        ]
+      }
+    ],
+    "keep_objects": [],
+    "remove_bg_events": [
+      {
+        "x": 21,
+        "y": 16,
+        "script": "MtBatok_3F_EventScript_PlaceholderSign"
+      }
+    ],
+    "remove_bg_events_note": "the placeholder signs go, and their scripts in scripts.pory"
+  },
+  "MtBatok_East_1F": {
+    "layout": "copy staged/MtBatok_East_1F/map.bin over data/layouts/MtBatok_East_1F/map.bin (same size, border unchanged)",
+    "warps_kept": [
+      {
+        "x": 33,
+        "y": 30
+      },
+      {
+        "x": 12,
+        "y": 11
+      }
+    ],
+    "move_objects": [
+      {
+        "script": "MtBatok_East_1F_EventScript_Route1",
+        "x": 18,
+        "y": 15,
+        "was": [
+          18,
+          19
+        ]
+      }
+    ],
+    "keep_objects": [
+      {
+        "script": "MtBatok_East_EventScript_RockPokemon",
+        "x": 32,
+        "y": 29
+      },
+      {
+        "script": "MtBatok_East_EventScript_RockPokemon",
+        "x": 33,
+        "y": 29
+      },
+      {
+        "script": "MtBatok_East_EventScript_RockPokemon",
+        "x": 34,
+        "y": 29
+      },
+      {
+        "script": "MtBatok_East_1F_EventScript_StrengthHiker",
+        "x": 21,
+        "y": 13
+      }
+    ],
+    "remove_bg_events": [
+      {
+        "x": 23,
+        "y": 18,
+        "script": "MtBatok_East_1F_EventScript_PlaceholderSign"
+      }
+    ],
+    "remove_bg_events_note": "the placeholder signs go, and their scripts in scripts.pory"
+  },
   "MtBatok_East_2F": {
+    "layout": "copy staged/MtBatok_East_2F/map.bin over data/layouts/MtBatok_East_2F/map.bin (same size, border unchanged)",
+    "warps_kept": [
+      {
+        "x": 6,
+        "y": 28
+      },
+      {
+        "x": 28,
+        "y": 11
+      }
+    ],
+    "move_objects": [
+      {
+        "script": "MtBatok_East_2F_EventScript_Route1",
+        "x": 16,
+        "y": 15,
+        "was": [
+          16,
+          15
+        ]
+      }
+    ],
+    "keep_objects": [
+      {
+        "script": "MtBatok_East_EventScript_RockPokemon",
+        "x": 5,
+        "y": 27
+      },
+      {
+        "script": "MtBatok_East_EventScript_RockPokemon",
+        "x": 6,
+        "y": 27
+      },
+      {
+        "script": "MtBatok_East_EventScript_RockPokemon",
+        "x": 7,
+        "y": 27
+      }
+    ],
+    "remove_bg_events": [
+      {
+        "x": 23,
+        "y": 16,
+        "script": "MtBatok_East_2F_EventScript_PlaceholderSign"
+      }
+    ],
+    "remove_bg_events_note": "the placeholder signs go, and their scripts in scripts.pory",
     "add_warp": {
       "x": 35,
       "y": 3,
       "elevation": 3,
       "dest_map": "MAP_MT_BATOK_EAST_3F",
-      "dest_warp_id": "0"
-    },
-    "becomes_warp_id": 2,
-    "layout": "the re-laid East 2F from the caves sheet (mockups/caves.py east_2f), whose corridor and two Strength boulders lead to a ladder at (35, 3). Today's East 2F has rock there, so this waits for the owner's pick of the caves as drawn; if the old layout stays, the ladder goes on another square and East 3F warp 0 is unchanged."
+      "dest_warp_id": "0",
+      "becomes_warp_id": 2
+    }
   }
 }

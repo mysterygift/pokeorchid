@@ -1,4 +1,4 @@
-# G19 plan A: installing the six new Mt. Batok maps
+# G19 plan A: installing the six new Mt. Batok maps and the five re-laid caves
 
 Nothing here is installed yet. `stage.py` builds every file the install needs into `staged/`, straight from the mockups the
 owner saw (`../mockups/caves.py` and `outside.py`), and checks each map by the game's own movement rules. Rerun it after any
@@ -11,6 +11,7 @@ mockup change:
 - Plan A: six new maps above Faber Town, all on `gTileset_General` + `gTileset_Cave`.
 - The White Rock: Mossdeep's small white rock, recoloured (V2), in a nook at the east end of the Upper Face's top shelf, (30, 10).
   No map of its own.
+- The five caves there today (1F, 2F, 3F, East 1F, East 2F) re-laid as drawn: "Yes, as drawn".
 
 ## The six maps
 
@@ -23,7 +24,7 @@ mockup change:
 | `MtBatok_Crevice` | 28 x 14 | cave | tunnel A: warps 0 (5, 12) and 1 (6, 5); tunnel B: warps 2 (20, 12) and 3 (21, 5) |
 | `MtBatok_Summit` | 28 x 22 | outside | south edge to the Upper Face, offset 0 |
 
-`staged/check.txt` has each map's results: the main way joins on foot (Strength allowed), what Surf and Waterfall add,
+`staged/check.txt` has each map's results, the five re-laid caves included: the main way joins on foot (Strength allowed), what Surf and Waterfall add,
 nothing shut in, every item reachable, every warp pointing back at its partner, and the Upper Face and Summit edges open
 on the same squares.
 
@@ -35,9 +36,14 @@ on the same squares.
    Batok's caves' settings today (Mt. Pyre's music, no weather) until the owner picks weather and music.
 3. **Map group.** Group 8 (`gMapGroup_TosaRoutesAndInteriors`) is full at 128 maps. Add `gMapGroup_MtBatok` with the six
    maps (`staged/map_groups.json`), as Kantu Peak has a group of its own. The five maps there today stay in group 8.
-4. **East 2F.** It needs a ladder up to East 3F: warp 2 at (35, 3) (`staged/existing_maps.json`). That square is in the
-   re-laid East 2F of the caves sheet, behind two Strength boulders. Today's East 2F has rock there, so this step waits for the
-   owner's pick of the caves as drawn. If today's layout stays, put the ladder on another square and change nothing else.
+4. **The five caves there today.** Copy `staged/<Map>/map.bin` over each one's `data/layouts/<Map>/map.bin` (same sizes; the
+   borders stay). Then make the map.json changes in `staged/existing_maps.json`:
+   - every warp stays on its square, and East 2F gains warp 2, a ladder up at (35, 3) to East 3F, behind two Strength boulders;
+   - G2's rock Pokemon and the Strength hiker stay on their squares;
+   - today's talking people: 1F's hiker moves to (9, 25), 2F's camper to (26, 14), East 1F's hiker to (18, 15); 3F's hiker and
+     East 2F's Black Belt stay where they are;
+   - the placeholder signs go, with their scripts.
+   Their Trainers, items and boulders are in each `staged/<Map>/spots.json`, as for the new maps (step 6).
 5. **The White Rock.** In `gTileset_Cave`: add the 4 tiles of `staged/white_rock/tiles.png` (about 80 tile slots free),
    palette 12 from `staged/white_rock/12.pal` (free today), and metatile 0x39E as in `staged/white_rock/metatile.json`
    (bottom layer General's grass, top layer the rock, attributes 0x1000, as Mossdeep's 0x300). The staged Upper Face already
@@ -46,12 +52,13 @@ on the same squares.
    White Rock. Items and hidden items need free flags (`dev_scripts/flag_slots/check_free.py`), Trainers free slots in
    `opponents.h`. The White Rock gets a bg event (for G17's Wish Tag scene; a plain "It's a white rock." until then). Boulders
    use `OBJ_EVENT_GFX_PUSHABLE_BOULDER` with Strength. Only Emerald sprites (FRLG-only ones crash maps).
-7. **Wild Pokémon.** Land tables for the three caves and grass tables for the three outside maps, plus Surf tables where there
-   is water (East 3F, both Faces). Levels and water species wait for the owner (suggested Lv 34 rising to about 40).
-8. **Build and walk it** headless (mGBA): Route 307 through East 1F, 2F, the new floors and the Faces to the Summit, with
-   Strength and without Surf, and the White Rock's nook.
+7. **Wild Pokémon.** Land tables for the three new caves and grass tables for the three outside maps, plus Surf tables where there
+   is water (East 3F, both Faces, and the re-laid 1F, 2F, 3F and East 1F). The east side's levels and water species wait for the owner (suggested Lv 34 rising to about 40).
+8. **Build and walk it** headless (mGBA): Route 302 to Faber Town through 1F to 3F; Route 307 through East 1F (the hiker
+   reached before any boulder) and East 2F, the new floors and the Faces to the Summit, with Strength and without Surf; and the
+   White Rock's nook.
 
 ## Still open with the owner
 
-The caves as drawn (step 4), how many Trainer spots to fill, who stands at the summit, the wild levels and water species, and
+How many of the 34 Trainer spots to fill, who stands at the summit, the wild levels and water species, and
 weather and music on the outside maps.
