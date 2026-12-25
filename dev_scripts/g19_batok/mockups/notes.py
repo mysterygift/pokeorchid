@@ -61,11 +61,9 @@ def main():
     y = section(x, y, 'Wild Pokemon', [
         'The plan keeps the species each cave has today: Zubat, Geodude, Roggenrola on the west side; Zubat, Geodude, Aron or Machop on '
         'the east.',
-        'The levels are a problem on the east side: East 2F is Lv 16-20 and East 1F Lv 17-21, but nobody can get in before Mo\'s Badge '
-        '(Mo\'s team is Lv 33-35). Suggest Lv 32-36 there, rising to about 38-42 on the new maps. The west side\'s Lv 12-18 is right '
-        'where it is.',
-        'None of the caves has water encounters yet: every pool and stream drawn here needs a Surf table (and a fishing one if wanted). '
-        'The new outside maps need grass tables too.'])
+        'The east side opens after Mo\'s Badge, so it runs Lv 32-42, rising from East 1F to the Summit (approved). Today\'s families are '
+        'kept and evolved where the levels have passed them. The west side\'s Lv 12-19 stays.',
+        'Water (Surf and the rods), weather and music: suggested on g19_5_water_weather.png.'])
 
     x, y = 40 + col_w + 40, 150
     d.text((x, y), 'Every map', font=fh, fill=COLOURS['main'])
@@ -101,10 +99,11 @@ def main():
         '- It stands in a nook at the east end of the Upper Face\'s top shelf: no map of its own.',
         '- The five caves there today re-laid as drawn.',
         '- All 34 Trainer spots filled.',
+        '- East side wild levels Lv 32-42, rising with the climb.',
         '- Meru at the summit. Suggested, for the owner to change: Meru talks first, gives a Black Belt once after the win, then talks of Faber\'s pools.'])
     y = section(x, y, 'Still for the owner to pick', [
-        '1. The east side\'s wild levels (suggested Lv 32-42) and which species live in the water.',
-        '2. Weather and music outside: as Batok today (no weather, the Mt. Pyre tune), or wind and a route tune on the faces.'])
+        '1. The water species, Surf and the rods (suggested on g19_5_water_weather.png).',
+        '2. Weather and music outside (suggested on the same sheet).'])
     im = im.crop((0, 0, W, max(y, 1800) + 20))
     im.save(os.path.join(HERE, 'g19_4_notes.png'))
 

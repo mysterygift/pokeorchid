@@ -13,7 +13,8 @@ mockup change:
   No map of its own.
 - The five caves there today (1F, 2F, 3F, East 1F, East 2F) re-laid as drawn: "Yes, as drawn".
 - Every Trainer spot filled: "All 34".
-- Meru at the summit: "Meru". Mountain classes, no rematches (`trainers.py`).
+- Meru at the summit: "Meru".
+- The east side's wild levels: "Yes, 32 to 42". Mountain classes, no rematches (`trainers.py`).
 
 ## The six maps
 
@@ -35,7 +36,9 @@ on the same squares.
 1. **Layouts.** Copy `staged/<Map>/map.bin` and `border.bin` to `data/layouts/<Map>/`, and append the six entries of
    `staged/layouts.json` to `data/layouts/layouts.json`.
 2. **Maps.** Copy `staged/<Map>/map.json` to `data/maps/<Map>/`, and add a `scripts.pory` per map (step 6). The headers use
-   Batok's caves' settings today (Mt. Pyre's music, no weather) until the owner picks weather and music.
+   Batok's caves' settings today (Mt. Pyre's music, no weather). For the three outside maps, take the weather and music in
+   `staged/outside_headers.json` once the owner says yes (suggested: Lower Face sunny, Upper Face and Summit sunny with
+   clouds, all three Mt. Chimney's tune).
 3. **Map group.** Group 8 (`gMapGroup_TosaRoutesAndInteriors`) is full at 128 maps. Add `gMapGroup_MtBatok` with the six
    maps (`staged/map_groups.json`), as Kantu Peak has a group of its own. The five maps there today stay in group 8.
 4. **The five caves there today.** Copy `staged/<Map>/map.bin` over each one's `data/layouts/<Map>/map.bin` (same sizes; the
@@ -65,13 +68,17 @@ on the same squares.
    pools. Those lines and the gift are the coordinating session's suggestions, for the owner to change.
    Ace Trainers use `OBJ_EVENT_GFX_MAN_3` and `WOMAN_5`, never `COOLTRAINER_M` or `_F`, which are FRLG-only and crash a map. The White Rock gets a bg event (for G17's Wish Tag scene; a plain "It's a white rock." until then). Boulders
    use `OBJ_EVENT_GFX_PUSHABLE_BOULDER` with Strength. Only Emerald sprites (FRLG-only ones crash maps).
-7. **Wild Pokémon.** Land tables for the three new caves and grass tables for the three outside maps, plus Surf tables where there
-   is water (East 3F, both Faces, and the re-laid 1F, 2F, 3F and East 1F). The east side's levels and water species wait for the owner (suggested Lv 34 rising to about 40).
+7. **Wild Pokémon.** `wild.py` writes `staged/wild_encounters.json`: 22 entries (day and night) in the game's own shape. Replace
+   the five old caves' entries in `src/data/wild_encounters.json` and add the six new maps'. The east side is Lv 32-42 rising
+   with the climb, as the owner approved ("Yes, 32 to 42"); the land tables keep today's families, evolved where the levels
+   have passed them, and the west side's land tables are unchanged. Surf and fishing tables cover every map with water (1F,
+   2F, 3F, East 1F to 4F, both Faces). The water species and the west side's water levels (Lv 30-34, with Kantu Falls) are
+   suggestions on `mockups/g19_5_water_weather.png`; wait for the owner's yes. `staged/WILD.md` lists it all as text.
 8. **Build and walk it** headless (mGBA): Route 302 to Faber Town through 1F to 3F; Route 307 through East 1F (the hiker
    reached before any boulder) and East 2F, the new floors and the Faces to the Summit, with Strength and without Surf; and the
    White Rock's nook.
 
 ## Still open with the owner
 
-The wild levels and water species, and
-weather and music on the outside maps.
+The water species (Surf and the rods) and the weather and music outside: both suggested on
+`mockups/g19_5_water_weather.png`, waiting for the owner's yes.
