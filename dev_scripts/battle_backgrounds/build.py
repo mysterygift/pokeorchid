@@ -1,6 +1,10 @@
 """Render the battle background mockups.
 
-    .venv/bin/python -B dev_scripts/battle_backgrounds/build.py [OUT_DIR] [scene ...]
+    .venv/bin/python -B dev_scripts/battle_backgrounds/build.py [OUT_DIR] [--module scenes_x] [scene ...]
+
+Scenes live in scenes_*.py; each has PLACES = [(key, name, fn)], WHERE = {key: [MAPSEC_... or MAP_...]}
+and optionally SAT and STAND_INS. --module builds one file's places only (default: scenes_v1); its sheets are
+named sheet_<module>_day.png and so on (scenes_v1 keeps sheet_day.png).
 
 For each place writes, into OUT_DIR (default mockups/v1):
   <key>.png         the 240x112 picture as it shows behind the battle
@@ -13,8 +17,9 @@ import os
 import subprocess
 import sys
 
+import importlib
+
 import bbkit as B
-import scenes_v1
 
 from PIL import Image, ImageDraw
 
@@ -41,13 +46,28 @@ def sheet(out, files, names, fn):
     sh.save(os.path.join(out, fn))
 
 
+def modules():
+    """Every scene file, scenes_v1 first."""
+    names = sorted(f[:-3] for f in os.listdir(HERE) if f.startswith("scenes_") and f.endswith(".py"))
+    return ["scenes_v1"] + [n for n in names if n != "scenes_v1"]
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
-    out = args[0] if args and not args[0] in dict((k, 1) for k, _, _ in scenes_v1.PLACES) else os.path.join(HERE, "mockups", "v1")
+    mod = "scenes_v1"
+    if "--module" in args:
+        i = args.index("--module")
+        mod = args[i + 1]
+        del args[i:i + 2]
+    M = importlib.import_module(mod)
+    SAT.update(getattr(M, "SAT", {}))
+    STAND_INS.update(getattr(M, "STAND_INS", {}))
+    keys_ = set(k for k, _, _ in M.PLACES)
+    out = args[0] if args and args[0] not in keys_ else os.path.join(HERE, "mockups", "v1")
     want = [v for v in args if v != out]
     os.makedirs(out, exist_ok=True)
     done = []
-    for key, name, fn in scenes_v1.PLACES:
+    for key, name, fn in M.PLACES:
         if want and key not in want:
             continue
         a = fn()
@@ -65,8 +85,9 @@ if __name__ == "__main__":
         frame(os.path.join(out, key + "_night_vis.png"), os.path.join(out, key + "_battle_night.png"), key)
         os.remove(os.path.join(out, key + "_night_vis.png"))
         done.append((key, name))
-    if len(done) == len(scenes_v1.PLACES):
+    if len(done) == len(M.PLACES):
         keys, names = [k for k, _ in done], [n for _, n in done]
-        sheet(out, [k + "_battle.png" for k in keys], names, "sheet_day.png")
-        sheet(out, [k + "_battle_night.png" for k in keys], [n + " (night)" for n in names], "sheet_night.png")
-        sheet(out, [k + ".png" for k in keys], names, "sheet_bare.png")
+        pre = "sheet_" if mod == "scenes_v1" else "sheet_%s_" % mod[7:]
+        sheet(out, [k + "_battle.png" for k in keys], names, pre + "day.png")
+        sheet(out, [k + "_battle_night.png" for k in keys], [n + " (night)" for n in names], pre + "night.png")
+        sheet(out, [k + ".png" for k in keys], names, pre + "bare.png")

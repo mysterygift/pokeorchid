@@ -184,6 +184,53 @@ def check(key, day, night, out):
             assert bad == 0, (key, pal, s, bad)
 
 
+HEADER = os.path.join(HERE, "..", "..", "src", "data", "battle_backdrops.h")
+
+
+def game_table():
+    """Collect WHERE from every scene file and write src/data/battle_backdrops.h. Returns {key: [places]}."""
+    import importlib
+    sys.path.insert(0, HERE)
+    import build
+    where, src = {}, os.path.join(HERE, "mockups", "v1")
+    for mod in build.modules():
+        for key, places in getattr(importlib.import_module(mod), "WHERE", {}).items():
+            if os.path.exists(os.path.join(src, key + "_wide.png")):
+                assert key not in where, "two scene files draw " + key
+                where[key] = places
+    camel = lambda key: "".join(w[:1].upper() + w[1:] for w in key.split("_"))
+    lines = ["// Orchid: places with a battle background of their own. Written by",
+             "// dev_scripts/battle_backgrounds/install.py --game: don't edit by hand. Graphics only:",
+             "// the battle environment itself (Secret Power, Nature Power, Camouflage, the intro",
+             "// and the entry animation) still comes from the ground the player stands on.", ""]
+    for k in sorted(where):
+        n, f = camel(k), "graphics/battle_environment/place_" + k
+        lines += ['static const u32 sBattleBackdropTiles_%s[] = INCGFX_U32("%s/tiles.png", ".4bpp.smol");' % (n, f),
+                  'static const u32 sBattleBackdropTilemap_%s[] = INCGFX_U32("%s/map.bin", ".smolTM");' % (n, f),
+                  'static const u16 sBattleBackdropPalette_%s[] = INCGFX_U16("%s/palette.pal", ".gbapal");' % (n, f),
+                  'static const u16 sBattleBackdropPaletteNight_%s[] = INCGFX_U16("%s/palette_night.pal", ".gbapal");' % (n, f),
+                  "static const struct BattleBackdrop sBattleBackdrop_%s =" % n, "{",
+                  "    .tileset = sBattleBackdropTiles_%s," % n, "    .tilemap = sBattleBackdropTilemap_%s," % n,
+                  "    .palette = sBattleBackdropPalette_%s," % n, "    .paletteNight = sBattleBackdropPaletteNight_%s," % n,
+                  "};", ""]
+    lines += [
+              "// A single map. Checked first, so a map can differ from the rest of its section.",
+              "static const struct { u8 mapGroup, mapNum; const struct BattleBackdrop *backdrop; } sBattleBackdropsByMap[] =", "{"]
+    maps = sorted((p, k) for k, ps in where.items() for p in ps if not p.startswith("MAPSEC_"))
+    secs = sorted((p, k) for k, ps in where.items() for p in ps if p.startswith("MAPSEC_"))
+    assert len(set(p for p, _ in maps + secs)) == len(maps + secs), "a place has two pictures"
+    lines += ["    { MAP_GROUP(%s), MAP_NUM(%s), &sBattleBackdrop_%s }," % (p, p, camel(k)) for p, k in maps]
+    if not maps:
+        lines.append("    { 0xFF, 0xFF, NULL },")
+    lines += ["};", "",
+              "// Every outdoor or underground map in a region map section (indoor maps keep theirs).",
+              "static const struct { u16 mapSec; const struct BattleBackdrop *backdrop; } sBattleBackdropsByMapSec[] =", "{"]
+    lines += ["    { %s, &sBattleBackdrop_%s }," % (p, camel(k)) for p, k in secs]
+    lines += ["};", ""]
+    open(HEADER, "w").write("\n".join(lines))
+    return where
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     src = os.path.join(HERE, "mockups", "v1")
@@ -191,13 +238,21 @@ if __name__ == "__main__":
         i = args.index("--from")
         src = args[i + 1]
         del args[i:i + 2]
-    out, keys = args[0], args[1:]
+    if "--game" in args:                                          # straight into the game: graphics and the table
+        args.remove("--game")
+        out = os.path.join(HERE, "..", "..", "graphics", "battle_environment")
+        where = game_table()
+        keys = args or sorted(where)
+        folder = lambda key: os.path.join(out, "place_" + key)
+    else:
+        out, keys = args[0], args[1:]
+        folder = lambda key: os.path.join(out, key)
     if not keys:
         keys = sorted(f[:-9] for f in os.listdir(src) if f.endswith("_wide.png"))
     for key in keys:
         day = Image.open(os.path.join(src, key + "_wide.png"))
         np_ = os.path.join(src, key + "_night.png")
         night = Image.open(np_) if os.path.exists(np_) else None
-        n_t, n_p, n_c = convert(key, day, night, os.path.join(out, key))
-        check(key, day, night, os.path.join(out, key))
+        n_t, n_p, n_c = convert(key, day, night, folder(key))
+        check(key, day, night, folder(key))
         print("%-18s %3d tiles, %d palettes, %2d slots used; draws back exactly, day and night, shakes -16..16" % (key, n_t, n_p, n_c))

@@ -567,3 +567,8 @@ def victory_village():
 PLACES = [("route403", "Route 403", route403), ("route315", "Route 315", route315), ("damp_path", "Damp Path", damp_path),
           ("kantu_peak", "Kantu Peak", kantu_peak), ("galangal_forest", "Galangal Forest", galangal_forest),
           ("victory_village", "Victory Village", victory_village)]
+
+# Where each picture is used: region map sections (every outdoor or underground map in them) or single maps.
+WHERE = dict(route403=["MAPSEC_ROUTE_403"], route315=["MAPSEC_ROUTE_315"], damp_path=["MAPSEC_DAMP_PATH"],
+             kantu_peak=["MAPSEC_KANTU_PEAK"], galangal_forest=["MAPSEC_GALANGAL_FOREST"],
+             victory_village=["MAP_POKEMON_LEAGUE"])
