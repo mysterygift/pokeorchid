@@ -241,6 +241,8 @@ script TosaPort_ShuntingSailor {
 		msgbox(format("They're rebuilding at Inka City! My Vigoroth gave them its lunch money."))
 	} elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION) {
 		msgbox(format("Two water ships came in this morning. They're charging by the bucket."))
+	} elif (flag(FLAG_TOSA_PORT_CHOI_CRATES) && var(VAR_CHOI_STORY) < CHOI_STORY_CHART) {
+		msgbox(format("Meridian Lines pays double, and all they ask is that nobody looks. So I don't."))
 	} else {
 		msgbox("It's a good thing I have my Vigoroth\n"
 		"with me!")
@@ -249,8 +251,28 @@ script TosaPort_ShuntingSailor {
 	end
 }
 
+// Orchid G8 (docs/orchid/story_plan.md, section 5): Choi's company mark, the first time the player sees it. Once, until his ship's been stopped
 script TosaPort_VigorothCry {
 	lock
+	if (!flag(FLAG_TOSA_PORT_CHOI_CRATES) && var(VAR_CHOI_STORY) < CHOI_STORY_CHART) {
+		msgbox(format("Vigoroth's carrying a crate with a gold star stamped on the side. It has four points, like a compass."))
+		closemessage
+		playse(SE_BANG)
+		applymovement(VAR_LAST_TALKED, moves(emote_exclamation_mark, delay_16 * 2))
+		waitmovement(0)
+		msgbox(format("The crate jumped. Something inside it moved!"))
+		closemessage
+		// the foreman paces without a pause, so lock freezes him mid-step and a movement on him would wait for ever: he only calls out
+		playse(SE_PIN)
+		msgbox(format("FOREMAN: Oi! That's Meridian Lines cargo. Fragile. Round the back of the truck with it, Vigoroth, now."))
+		closemessage
+		applymovement(VAR_LAST_TALKED, moves(face_left))
+		waitmovement(0)
+		msgbox(format("FOREMAN: You didn't see that. Crates don't move. Mr. Choi's crates especially."))
+		setflag(FLAG_TOSA_PORT_CHOI_CRATES)
+		release
+		end
+	}
 	playmoncry(SPECIES_VIGOROTH, CRY_MODE_NORMAL)
 	msgbox("Vigoroth: Urraw!")
 	waitmoncry

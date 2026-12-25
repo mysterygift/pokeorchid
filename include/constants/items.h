@@ -891,7 +891,7 @@ enum __attribute__((packed)) Item
     ITEM_MYSTIC_TICKET = 729,
     ITEM_AURORA_TICKET = 730,
     ITEM_OLD_SEA_MAP = 731,
-    ITEM_LETTER = 732,
+    ITEM_RECEIPTS = 732, // Orchid G8: was Letter. The receipts in Tycoon Pak's part one, stamped with his abacus (docs/orchid/tycoon_pak.md)
     ITEM_RELAY = 733, // Orchid: was Devon Parts, which nobody gives. Celio's relay for Ember Spa's counter (Sevii S2)
     ITEM_GO_GOGGLES = 734,
     ITEM_DEVON_SCOPE = 735,

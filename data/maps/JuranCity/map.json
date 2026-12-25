@@ -255,7 +255,7 @@
       "flag": "FLAG_TEMP_2"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PERSIAN_DELTA)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PROBOPASS)",
       "x": 47,
       "y": 29,
       "elevation": 3,
@@ -264,7 +264,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PakStory_EventScript_Persian",
+      "script": "PakStory_EventScript_Probopass",
       "flag": "FLAG_TEMP_2"
     }
   ],

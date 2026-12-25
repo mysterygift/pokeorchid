@@ -1,9 +1,9 @@
 # Tycoon Choi, part two: the cold box, Newmoon and Fullmoon Islands
 
-Status: built and tested in the emulator (17 December 2026). This is phase **C2** on the tracker. Part one (**C1**) is in `tycoon_choi.md`, and Pak's last battle comes after this, in `tycoon_pak_last_battle.md`.
+Status: built and tested in the emulator (17 December 2026), rewritten in G8 (25 December 2026) with no carrots: see "G8" below. This is phase **C2** on the tracker. Part one (**C1**) is in `tycoon_choi.md`, and Pak's last battle comes after this, in `tycoon_pak_last_battle.md`.
 
 The story is the owner's, from "For later: Tycoon Pak and Tycoon Choi" in `pinestamp_tycoon.md`. What's there is kept: once Matt is beaten, Choi takes over what's left of the smuggling from Furong Village, where nobody has
-slept properly since the last shipment came in. The player finishes Choi there, and the nightmares lead to Newmoon and Fullmoon Islands, Darkrai and Cresselia. The carrots are the trail.
+slept properly since the last shipment came in. The player finishes Choi there, and the nightmares lead to Newmoon and Fullmoon Islands, Darkrai and Cresselia. Crates with Meridian Lines' gold star are the trail.
 The rest was chosen for the owner, who was away, and is listed under "Assumptions".
 
 ![The cove and the sea cave](../../dev_scripts/tiksi/mockups/choi_cove.png)
@@ -17,9 +17,9 @@ behind: nobody in Furong can sleep, except one little girl, who can't wake up.
 
 | Step | Where | What happens | `VAR_CHOI_TIKSI` after |
 |---|---|---|---|
-| 1 | Furong Village | **Everybody is worn out.** Captain Stern has seen carrot tops floating past the ship, and says to ask the old man in the south house. Lian, the girl who usually stands outside it, is asleep at his table. He's **Fen**, and he's the "F." who signed the letter in Choi's cabin. He rented out the pier and never asked what was in the boats. He goes out and cuts back the thorns he grew over the path south | 1, `CHOI_TIKSI_COVE` |
-| 2 | The cove | Choi's boat, the Twenty-Five Carrot, with a sailor and two of Torrent's old grunts on watch. None of them has slept either | 1 |
-| 3 | The sea cave | Three more on guard, an empty box that's cold to the touch, and **Tycoon Choi**, awake for four days. Beaten, Choi starts to say there's always another boat. Captain Stern has tied them all together and brought an officer. Choi goes quietly, asking about a bed, and hands over Torrent's log. There's a word in it: `NIGHTMARE` | 2, `CHOI_TIKSI_LOG` |
+| 1 | Furong Village | **Everybody is worn out.** Captain Stern has seen empty crates with a gold star on washing up, and says to ask the old man in the south house. Lian, the girl who usually stands outside it, is asleep at his table. He's **Fen**, and he's the "F." who signed the letter in Choi's cabin. He rented out the pier and never asked what was in the boats. He goes out and cuts back the thorns he grew over the path south | 1, `CHOI_TIKSI_COVE` |
+| 2 | The cove | Choi's boat, the Meridian Dusk, with a sailor and two of Torrent's old grunts on watch. None of them has slept either | 1 |
+| 3 | The sea cave | Three more on guard, an empty box that's cold to the touch, and **Tycoon Choi**, awake for four days. Beaten, Choi starts to say there's always another boat. Captain Stern has tied them all together and brought an officer. Choi goes quietly, says nothing, and hands over Torrent's log with a veiled threat. There's a word in it: `NIGHTMARE` | 2, `CHOI_TIKSI_LOG` |
 | 4 | Fen's house | **Lian still won't wake.** The player sits with her overnight and has the dream. The moon comes in at the window, and it's Cresselia. Lian wakes up hungry, and knows a word: `LUNARWING` | 3, `CHOI_TIKSI_AWAKE` |
 
 **What has to come first:** Matt beaten (`FLAG_TEAM_TORRENT_FINISHED`) and part one finished (`VAR_CHOI_STORY` at 4). Until both are true Furong is as it was, and thorns cover the path.
@@ -36,7 +36,7 @@ Choi and Choi is still there. The guards stay after Choi's gone, for anybody who
 | Sailor Tully | The sea cave | Pelipper 70, Ludicolo 70, Kingdra 71, Poliwrath 71 (rain) |
 | An old Torrent grunt | The sea cave | Hypno 70, Mismagius 70, Musharna 71 (sleep) |
 | Gentleman Ambrose, who keeps Choi's books | Just below Choi | Persian 70, Gholdengo 71, Alakazam 71, Porygon-Z 72 |
-| **Tycoon Choi** | The back of the cave | Greedent 72, Tropius 72, Dondozo 73, Snorlax 73, Mega Lopunny 73, **Diggersby** 74 |
+| **Tycoon Choi** | The back of the cave | Honchkrow 72, Krookodile 72, Hydreigon 73, Tyranitar 73, Mega Gyarados 73, **Kingambit** 74 |
 
 Choi stops at 74, so Pak's last battle doesn't have to go up.
 
@@ -47,7 +47,7 @@ For Pak's last battle, or anything else that comes after:
 - **`FLAG_TYCOON_CHOI_FINISHED` (0x2B0) is set the moment Choi is beaten.** It's the flag to look at. Step 4 doesn't have to be done first.
 - **`PakLast_EventScript_ChoiIsFinished`** in `data/scripts/tycoon_pak_last.pory` looks at it, and at nothing else. It covers Matt as well.
 - **`VAR_CHOI_TIKSI`** (0x40BB) is 2 after the battle and 3 once Lian's awake. Nothing uses 4.
-- **Choi is under arrest,** on Captain Stern's ship and then in Tosa. Choi had no way out, didn't try one, and said the player's carrots were very good. Choi never mentions Pak. The officer does mention the casino.
+- **Choi is under arrest,** on Captain Stern's ship and then in Tosa. Choi had no way out, didn't try one, and told the player to remember that it was only today. Choi never mentions Pak. The officer does mention the casino.
 - **Torrent's boats** are tied up in the cove and Stern has the keys, so nobody else can buy them.
 - **The cove empties** once Choi is arrested (`FLAG_TYCOON_CHOI_FINISHED`, the owner, 25 December): the Torrent grunts, the crates and Gentleman Ambrose are gone the next time the player comes in, in the cove and the sea cave. The sailors Corwin and Tully, the boat and any item balls stay.
 - **The grunts** say Matt is locked up and Shelly has gone straight.
@@ -93,3 +93,10 @@ The owner asked for this to be built without waiting. **Each is easy to change.*
 8. **Both words can be heard again** by anybody who skipped past one, until it's been used. Captain Stern repeats `NIGHTMARE`, on the pier at Furong and on the dock in Wavebreak Town, and Lian repeats `LUNARWING`. It's how the
    ship's captain repeats `SOULDEW` in part one. `DELTA` (Captain Stern) and `SEAGALLOP` (the old sailor at the ranch) could be heard again already.
 9. The wild Pokémon in the sea cave feed on dreams: Drowzee, Hypno, Musharna, Haunter, Mismagius and so on, Lv. 64 to 67.
+
+## G8: no carrots (25 December 2026)
+
+- **The trail** is Meridian Lines' gold star. Fen's letter came with one to nail over the boathouse. The crates in the cave are `ChoiTiksi_EventScript_CrateStar`.
+- **Choi** is cold and sleepless: "It changes nothing. The books still balance." His defeat line is "So." Stern followed the crates with the star.
+- **Tully** remembers the Meridian Star at Tosa Port. Corwin, the grunt and Ambrose were rewritten to match. Nothing in the script says carrot, farmer or Crunch.
+- Tested headless: `dev_scripts/g8_tycoons/play.py` (test `c2`).

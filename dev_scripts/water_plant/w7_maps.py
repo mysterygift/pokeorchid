@@ -111,6 +111,7 @@ def office():
     objs = [obj(g, x, y, s + "Foreman", f, trainer=True, sight=0) for n, g, x, y, f, k in m.people]
     warps = [warp(5, 8, "MAP_INDUSTRIAL_PARK_UNIT1", 4), warp(6, 8, "MAP_INDUSTRIAL_PARK_UNIT1", 5)]
     bgs = [sign(x, 4, s + "Papers") for x in (5, 6, 7)] + [sign(9, 1, s + "Switch")]
+    bgs += [sign(x, 3, s + "Files") for x in (1, 2, 3)]    # G8: the loan from Pak's bank, in the files
     return "IndustrialPark_Unit1_Office", objs, warps, bgs, {}
 
 

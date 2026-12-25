@@ -38,7 +38,7 @@ script(local) PakLast_EventScript_CheckReady {
 // ---- 1. Captain Stern, on the dock ----
 
 // What he says before offering to sail. Nothing, if it can't start yet. VAR_RESULT = whether he's just shown the papers, which is enough for
-// one talk: Wavebreak Town leaves the Krabby and the words for the old sailor until the next one
+// one talk: Wavebreak Town leaves the words for the old sailor until the next one
 script PakLast_EventScript_Stern {
     call(PakLast_EventScript_CheckReady)
     if (var(VAR_RESULT) == TRUE) {

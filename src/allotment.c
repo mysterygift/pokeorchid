@@ -1700,6 +1700,9 @@ void Allotment_ComeToMarket(void)
     switch (farm->act)
     {
     case ALLOTMENT_ACT_NONE:
+        // G8: he never comes to Pinestamp once he's been put on a plane, by a player who went into the casino with City Hall's card
+        if (farm->casino >= JURAN_CASINO_GONE)
+            return;
         // A save from before there was a tycoon hasn't counted any, but nobody gets this far without a few
         if (farm->markets == 0 && farm->earned != 0 && CountPartnerships() >= OFFER_STALLS)
             farm->markets = OFFER_MARKETS - 1;

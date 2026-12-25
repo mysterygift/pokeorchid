@@ -14426,14 +14426,15 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_OldSeaMap,
     },
 
-    [ITEM_LETTER] =
+    [ITEM_RECEIPTS] = // Orchid G8: was Letter, which nobody gives
     {
-        .name = ITEM_NAME("Letter"),
+        .name = ITEM_NAME("Receipts"),
+        .pluralName = ITEM_PLURAL_NAME("Receipts"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A letter to Steven\n"
-            "from the President\n"
-            "of the Devon Corp."),
+            "Paid in cash, with\n"
+            "no names. Each has\n"
+            "a tiny abacus on it."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
