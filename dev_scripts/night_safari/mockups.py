@@ -9,8 +9,11 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 import art
+import art_v2
 import maps
 import ns
+
+BUILD = art_v2.build if os.environ.get("NS_V2") else art.build   # NS_V2=1: draw with the V2 pieces
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAYOUT = {"Plaza": "PLAZA", "Riverbank": "RIVERBANK_TRAIL", "Rainforest": "RAINFOREST_TRAIL",
@@ -88,7 +91,7 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1] in maps.MAPS else os.path.join(HERE, "mockups")
     names = [a for a in sys.argv[1:] if a in maps.MAPS] or list(maps.MAPS)
     os.makedirs(out, exist_ok=True)
-    art.build()
+    BUILD()
     for name in names:
         b = maps.MAPS[name]()
         aim, cells = after(b)
@@ -136,7 +139,7 @@ def night(b):
 
 def pieces(out):
     """the new pieces at 4x on grass, with the borrowed ones beside them"""
-    art.build()
+    BUILD()
     grass = ns.meta_rgba("g", 0x001)
     rock = ns.meta_rgba("g", 0x071)
     groups = [
@@ -197,7 +200,7 @@ def pieces(out):
 
 def all_sheets(out):
     main_out = out
-    art.build()
+    BUILD()
     pieces(main_out)
     for n in maps.MAPS:
         night(maps.MAPS[n]()).save(os.path.join(main_out, "night_%s.png" % n))

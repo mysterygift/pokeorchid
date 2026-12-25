@@ -284,8 +284,6 @@ class Board:
             above = self.ground[y - 1][x]
             if self.hgt[y - 1][x] >= 1:
                 return (0x1EE, 0x1EF)[col]
-            if above == "sand":
-                return (0x1EA, 0x1EB)[col]
             return G["forest_top"][col]
         if not f(0, 1):
             return G["forest_foot"][col]

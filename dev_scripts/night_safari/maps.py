@@ -79,31 +79,29 @@ def plaza():
     b.rect("ground", 10, 14, 25, 15, "road")
     # NW: the lookout, two cells of cliff, a waterfall into the pond
     b.poly("hgt", [(2, 2), (15, 2), (15, 6), (2, 6)], 1)
-    b.rect("ground", 3, 7, 12, 10, "water")
-    b.rect("ground", 2, 21, 32, 22, "sand")
+    b.rect("ground", 3, 8, 12, 10, "water")
+    b.rect("ground", 2, 21, 31, 22, "sand")
     b.rect("ground", 13, 16, 14, 22, "sand"); b.rect("ground", 20, 16, 21, 22, "sand")
     b.rect("ground", 14, 6, 16, 7, "sand"); b.rect("ground", 13, 7, 14, 11, "sand")
     finish(b)
-    tall_face(b, 2, 7, 6); tall_face(b, 12, 12, 6); tall_face(b, 14, 14, 6)
-    falls(b, 8, 5, rows=1)
-    b.stair(13, 5); b.put(13, 6, [("g", ns.G["stairs"])], True)
-    bench(b, 4, 3); lamp(b, 9, 4); bush(b, 11, 3); bush(b, 14, 3)
-    lotus(b, 4, 9); lily(b, 6, 10, True); lily(b, 11, 9); reeds(b, 3, 7); reeds(b, 12, 8, False)
+    b.stair(13, 6)
+    boulder(b, 4, 3)
+    lotus(b, 4, 9); lily(b, 6, 10, True); lily(b, 11, 9); reeds(b, 5, 10); reeds(b, 10, 9, False)
     # NE: berry garden, trail map, trees
     for x in (24, 26, 28):
         b.put(x, 5, [("g", 0x10C)], False)
     trailmap(b, 20, 8)
     tree(b, 22, 2); tree(b, 29, 7); pine(b, 26, 8); bush(b, 31, 10); bush(b, 23, 10)
     flowers(b, [(24, 7), (25, 7), (27, 7), (28, 4), (24, 3)])
-    lamps_on(b, [(16, 4), (16, 9), (19, 6), (3, 11), (9, 11), (26, 11), (32, 11), (8, 16), (30, 19)])
+    lamps_on(b, [(16, 4), (16, 9), (19, 6), (3, 11), (9, 11), (26, 11), (32, 11), (8, 16), (22, 19)])
     # the tram terminus
     tram_parked(b, 11, 14)
     shelter(b, 27, 14)
     rest = house(b, 4, 17, "rest")
     lodge = house(b, 15, 18, "lodge")
     # SE: a lotus pool by the stop
-    b.rect("ground", 23, 19, 32, 20, "water")
-    lotus(b, 25, 20); reeds(b, 23, 19, False); lily(b, 29, 19, True); lily(b, 31, 20)
+    b.rect("ground", 23, 18, 31, 19, "water")
+    lotus(b, 25, 19); reeds(b, 24, 18, False); lily(b, 29, 18, True); lily(b, 30, 19)
     for x in range(22, 33, 2):
         b.veg[23][x] = "orchid"
     for x in range(4, 13, 2):
@@ -111,8 +109,9 @@ def plaza():
     tree(b, 9, 18); bush(b, 2, 15); bush(b, 24, 17); bench(b, 22, 16, 2)
     mark(b, lodge[0], lodge[1], "warp", "Gate"); mark(b, rest[0], rest[1], "warp", "Rest House")
     mark(b, 27, 6, "npc", "gardener"); mark(b, 26, 18, "npc", "ranger"); mark(b, 19, 15, "npc")
-    mark(b, 23, 8, "npc"); mark(b, 7, 3, "npc", "cameraman"); mark(b, 15, 10, "npc")
+    mark(b, 23, 8, "npc"); mark(b, 7, 4, "npc", "cameraman"); mark(b, 15, 10, "npc")
     mark(b, 24, 5, "berry"); mark(b, 28, 5, "berry")
+    b.open = [(2, 7, 15, 7)]                           # the lawn between the lookout's face and the pond
     b.starts = [(17, 0), (0, 12), (35, 12), lodge, rest, (9, 3)]
     densify(b)
     return b
@@ -152,8 +151,6 @@ def riverbank():
     blob_grass(b, 4, 23, 2, 2.5, "tall", seed=4)
     finish(b)
     b.stair(7, 8); b.stair(5, 5); b.stair(24, 10); b.stair(26, 6); b.stair(35, 6)
-    tall_face(b, 18, 18, 12); tall_face(b, 23, 24, 12)
-    falls(b, 19, 11, rows=1)
     bridge_ew(b, 10, 18, 4)
     shelter(b, 35, 14)
     lamps_on(b, [(29, 11), (36, 11), (41, 11), (23, 16), (31, 16), (34, 20), (25, 20)])
@@ -294,7 +291,6 @@ def ridge():
     finish(b)
     for x, y, t in ((5, 21, 1), (19, 14, 2), (11, 9, 3), (33, 25, 1), (36, 20, 2), (37, 5, 1)):
         b.stair(x, y, t)
-    falls(b, 12, 21, rows=1)
     bridge_ew(b, 21, 32, 4, windy=True)
     bridge_ew(b, 24, 31, 18)
     lamps_on(b, [(2, 25), (7, 25), (12, 26), (7, 30)])
@@ -351,7 +347,7 @@ def grove():
 
 
 MAPS = {"Plaza": plaza, "Riverbank": riverbank, "Rainforest": rainforest, "Grassland": grassland,
-        "Ridge": ridge, "Grove": grove}
+        "Ridge": ridge}
 
 
 def densify(b, kind="forest", keep=()):

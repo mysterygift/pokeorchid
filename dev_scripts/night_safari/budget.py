@@ -3,7 +3,9 @@
 Counts every metatile the six maps use that isn't in General: borrowed ones (Tosa Port, Battle Garden,
 Tosa Reserve) bring their tiles and palettes; new ones (art.py) are cut into 8x8 tiles. Flipped copies count once.
 """
+import os
 import art
+import art_v2
 import maps
 import ns
 
@@ -15,7 +17,7 @@ def tile_key(px):
 
 
 def main():
-    art.build()
+    (art_v2.build if os.environ.get("NS_V2") else art.build)()
     used = {}
     for name, fn in maps.MAPS.items():
         b = fn()

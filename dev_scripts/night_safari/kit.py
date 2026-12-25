@@ -5,10 +5,13 @@ R = "+"  # draw over the ground
 
 
 def tree(b, x, y):
-    """round tree, 2x2, top-left at (x, y); the top row can be walked behind"""
-    t = ns.G["tree"]
-    b.put(x, y, [R, ("g", t[0][0])], False); b.put(x + 1, y, [R, ("g", t[0][1])], False)
-    b.put(x, y + 1, [R, ("g", t[1][0])], False); b.put(x + 1, y + 1, [R, ("g", t[1][1])], False)
+    """a lone tree: a 2x2 block of the forest's own trees (on an even column, as the forest needs), so it
+    has the forest's crown and round shadow on the lawn rather than the small round tree's dark backdrop"""
+    x -= x % 2
+    for j in (0, 1):
+        for i in (0, 1):
+            b.ground[y + j][x + i] = "forest"
+            b.props.pop((x + i, y + j), None)
 
 
 def lamp(b, x, y):
@@ -95,7 +98,9 @@ def boulder(b, x, y):
 
 
 def rock(b, x, y):
-    b.put(x, y, [("g", ns.G["rock"])], False)
+    """General's small rock is drawn on grass: on a hilltop it would show a square of lawn, so it goes on lawn only"""
+    if not b.hgt[y][x] and b.ground[y][x] == "grass":
+        b.put(x, y, [("g", ns.G["rock"])], False)
 
 
 def ledge_s(b, x0, x1, y):
@@ -194,11 +199,15 @@ def falls(b, x0, y, rows=1):
 
 
 def bush(b, x, y):
-    b.put(x, y, [("g", 0x01D)], False)
+    """General's bush is the lower half of a taller piece (its top shows a stray line): flowers instead"""
+    if b.ground[y][x] == "grass" and not b.hgt[y][x]:
+        b.veg[y][x] = "flowers"
 
 
 def pine(b, x, y):
-    b.put(x, y, [("g", 0x01E)], False); b.put(x + 1, y, [("g", 0x01F)], False)
+    """the small pine is chopped too: a lone forest tree on lawn, nothing on rock"""
+    if not b.hgt[y][x] and y + 1 < b.h:
+        tree(b, x, y)
 
 
 def flowers(b, pts):
