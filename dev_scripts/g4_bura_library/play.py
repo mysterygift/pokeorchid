@@ -1,0 +1,139 @@
+"""G4 headless proof: inside the Bura City library (the outside waits for the owner's pick, so this warps in). Build a
+harness ROM in an APFS clone (dev_scripts/mgba_headless/harness_build.sh), then with the Pillow venv:
+
+    <venv python> dev_scripts/g4_bura_library/play.py <dir>/h
+
+G3_RUNNER / G3_PORT as in dev_scripts/g3_city_hall/play.py, for a private port. Screenshots go to shots/.
+  1  the room: the warp in, the librarian across her counter
+  2  a bookcase (from the aisle above it), the Unown book behind its rope, the blackboard
+  3  today's paper: the hawkers at first, then the newest story news as its flags are set
+  4  the reader's trade: she asks for a Psyduck, and "No" leaves her be
+  5  the room's collision against the layout: shelves and desks block, the rugs don't
+"""
+import json
+import os
+import re
+import struct
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WT = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(WT, "dev_scripts", "voyages", "sevii"))
+sys.path.insert(0, os.path.join(WT, "dev_scripts", "mgba_headless"))
+import gba  # noqa: E402
+import emu_sevii as ES  # noqa: E402
+import atexit  # noqa: E402
+
+if os.environ.get("G3_RUNNER"):
+    gba.RUNNER = os.environ["G3_RUNNER"]
+if os.environ.get("G3_PORT"):
+    gba.Emu.__init__.__defaults__ = (int(os.environ["G3_PORT"]), None)
+
+ES.SHOTS = os.path.join(HERE, "shots")
+G = json.load(open(os.path.join(WT, "data/maps/map_groups.json")))
+ES.GROUP = G["group_order"].index("gMapGroup_TosaCities")
+ES.NUM = {f: i for i, f in enumerate(G["gMapGroup_TosaCities"])}
+SRC = open(os.path.join(WT, "include/constants/flags.h")).read()
+DEFS = dict(re.findall(r"#define\s+(\w+)\s+([^\n/]+)", SRC))
+
+
+def fl(n):
+    v = DEFS[n].strip()
+    return eval(re.sub(r"\b([A-Z_][A-Z0-9_]+)\b", lambda m: str(fl(m.group(1))) if m.group(1) != "SYSTEM_FLAGS" else "0x860", v))
+
+
+log = ES.log
+g = ES.Game(sys.argv[1])
+e = g.e
+atexit.register(lambda: e.close())
+
+
+def setflag(name):
+    fid = fl(name)
+    a = g.sb1() + 0x1270 + fid // 8
+    e.w8(a, e.r8(a) | 1 << (fid % 8))
+
+
+def yes_no():
+    base, fn = e.sym("gTasks"), e.sym("Task_HandleYesNoInput") & ~1
+    return any(struct.unpack("<IB", e.read(base + i * 40, 5)) == (fn | 1, 1) or struct.unpack("<IB", e.read(base + i * 40, 5)) == (fn, 1)
+               for i in range(16))
+
+
+def read(d, presses=12, answer=None):
+    e.press(d, hold=8, after=10)
+    g.press("A", after=40)
+    seen = []
+    for _ in range(presses):
+        seen.append(g.text())
+        if not g.busy():
+            break
+        if answer and "trade me" in g.text():
+            for _ in range(40):          # until the Yes/No box is up: "No" is the second
+                if yes_no():
+                    break
+                g.press("A", after=20)
+            g.shot("03a_yes_no")
+            g.press("DOWN", after=20)
+            g.press("A", after=60)
+            answer = None
+            continue
+        g.press("A", after=40)
+    g.idle()
+    return " | ".join(dict.fromkeys(s.replace("\n", " ") for s in seen if s))
+
+
+e.frames(400)
+e.press("START", after=120)
+e.press("SELECT", after=500)
+g.idle()
+
+# 1
+p = g.warp("BuraCity_Library", 0)
+g.wait(60)
+log(p[2:] == (ES.GROUP, ES.NUM["BuraCity_Library"]), "warped into the library: %s" % (p,))
+g.shot("01_library")
+ok = ES.walk_to(g, "BuraCity_Library", (21, 16))
+t = read("UP")
+log(ok and "Membership" in t, "the librarian, across her counter: %r" % (t[:60],))
+
+# 2
+ok = ES.walk_to(g, "BuraCity_Library", (1, 8))
+t = read("DOWN")
+log(ok and "Volume One" in t, "the first bookcase: %r" % (t[:60],))
+ok = ES.walk_to(g, "BuraCity_Library", (13, 10))
+t = read("UP")
+log(ok and "nobody has ever read" in t, "the Unown book behind the rope: %r" % (t[-60:],))
+ok = ES.walk_to(g, "BuraCity_Library", (8, 3))
+t = read("UP")
+log(ok and "blackboard" in t, "the blackboard: %r" % (t[:50],))
+
+# 3
+ok = ES.walk_to(g, "BuraCity_Library", (22, 6))
+t0 = read("UP")
+setflag("FLAG_POWER_PLANT_SAVED")
+t1 = read("UP")
+setflag("FLAG_DESALINATION_PLANT_DESTROYED")
+t2 = read("UP")
+setflag("FLAG_TEAM_TORRENT_FINISHED")
+t3 = read("UP")
+g.shot("02_front_page")
+log(ok and "HAWKERS" in t0 and "POWER BACK" in t1 and "PLANT BLAST" in t2 and "MOUNTAIN STILL" in t3,
+    "today's paper follows the story: %r / %r / %r / %r" % (t0[16:40], t1[16:30], t2[16:30], t3[16:32]))
+
+# 4
+ok = ES.walk_to(g, "BuraCity_Library", (16, 18))
+t = read("UP", presses=16, answer="NO")
+g.shot("03_trader")
+log(ok and "Psyduck".upper() in t.upper() and "Folio hasn't noticed" in t and not g.flag(fl("FLAG_BURA_LIBRARY_TRADE_DONE")),
+    "the reader's trade: %r" % (t[-120:],))
+
+# 5  live collision against the layout file
+w, h, ptr = struct.unpack("<iiI", e.read(e.sym("gBackupMapLayout"), 12))
+live = struct.unpack("<%dH" % (w * h), e.read(ptr, w * h * 2))
+raw = struct.unpack("<532H", open(os.path.join(WT, "data/layouts/BuraCity_Library/map.bin"), "rb").read())
+bad = [(x, y) for y in range(19) for x in range(28) if (live[x + 7 + (y + 7) * w] >> 10 & 3) != (raw[y * 28 + x] >> 10 & 3)]
+log(not bad and raw[9 * 28 + 0] >> 10 & 3 and not raw[6 * 28 + 7] >> 10 & 3,
+    "collision as installed: bookcase blocks, story rug walkable, %d cells differ live" % len(bad))
+
+print("\n%d of %d passed" % (sum(ok for ok, _ in ES.RESULTS), len(ES.RESULTS)))

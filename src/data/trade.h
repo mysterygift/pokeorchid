@@ -968,21 +968,21 @@ static const union AffineAnimCmd *const sAffineAnims_CrossingMonPics[] =
 
 static const struct InGameTrade sIngameTrades[] =
 {
-    [INGAME_TRADE_SEEDOT] =
+    [INGAME_TRADE_BURA_LIBRARY_NATU] =   // Orchid G4: the reader at the Bura City library's desks
     {
-        .nickname = _("DOTS"),
-        .species = SPECIES_SEEDOT,
-        .ivs = {5, 4, 5, 4, 4, 4},
-        .abilityNum = 1,
-        .otId = 38726,
-        .conditions = {30, 5, 5, 5, 5},
+        .nickname = _("FOLIO"),
+        .species = SPECIES_NATU,
+        .ivs = {20, 18, 22, 28, 26, 24},
+        .abilityNum = 0,
+        .otId = 51402,
+        .conditions = {5, 5, 30, 5, 5},
         .personality = 0x84,
-        .heldItem = ITEM_CHESTO_BERRY,
+        .heldItem = ITEM_NONE,
         .mailNum = -1,
-        .otName = _("KOBE"),
-        .otGender = MALE,
+        .otName = _("MEI"),
+        .otGender = FEMALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_RALTS
+        .requestedSpecies = SPECIES_PSYDUCK
     },
     [INGAME_TRADE_PLUSLE] =
     {

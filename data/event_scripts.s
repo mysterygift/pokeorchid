@@ -275,6 +275,7 @@ gStdScripts_End::
 	.include "data/maps/InkaCity_House3/scripts.inc"
 	.include "data/maps/InkaCity_House4/scripts.inc"
 	.include "data/maps/BuraCity_Gym/scripts.inc"
+	.include "data/maps/BuraCity_Library/scripts.inc"
 	.include "data/maps/BuraCity_House1/scripts.inc"
 	.include "data/maps/BuraCity_House2/scripts.inc"
 	.include "data/maps/JuranCity_House1/scripts.inc"

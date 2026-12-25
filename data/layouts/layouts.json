@@ -9891,6 +9891,17 @@
       "border_filepath": "data/layouts/UbeCity_SilphCo_3F/border.bin",
       "blockdata_filepath": "data/layouts/UbeCity_SilphCo_3F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BURA_CITY_LIBRARY",
+      "name": "BuraCity_Library_Layout",
+      "width": 28,
+      "height": 19,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BuraLibrary",
+      "border_filepath": "data/layouts/BuraCity_Library/border.bin",
+      "blockdata_filepath": "data/layouts/BuraCity_Library/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
