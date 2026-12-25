@@ -12,6 +12,7 @@ mockup change:
 - The White Rock: Mossdeep's small white rock, recoloured (V2), in a nook at the east end of the Upper Face's top shelf, (30, 10).
   No map of its own.
 - The five caves there today (1F, 2F, 3F, East 1F, East 2F) re-laid as drawn: "Yes, as drawn".
+- Every Trainer spot filled: "All 34". Mountain classes, no rematches (`trainers.py`).
 
 ## The six maps
 
@@ -49,8 +50,14 @@ on the same squares.
    (bottom layer General's grass, top layer the rock, attributes 0x1000, as Mossdeep's 0x300). The staged Upper Face already
    uses 0x39E at (30, 10), solid. Check first that nothing else has claimed 0x39E or palette 12 since 25 Dec.
 6. **Events.** `staged/<Map>/spots.json` lists the mockup's items, hidden items, Trainers, people, Strength boulders and the
-   White Rock. Items and hidden items need free flags (`dev_scripts/flag_slots/check_free.py`), Trainers free slots in
-   `opponents.h`. The White Rock gets a bg event (for G17's Wish Tag scene; a plain "It's a white rock." until then). Boulders
+   White Rock. Items and hidden items need free flags (`dev_scripts/flag_slots/check_free.py`).
+   **Trainers: all 34 spots are filled** (the owner: "All 34"). `trainers.py` writes the roster to `staged/TRAINERS.md`, the
+   party entries to `staged/trainers.party`, and each one's map, square, sprite and three lines to `staged/trainers.json`.
+   Install: take a plain `// FREE` slot from `opponents.h` per Trainer (the proposed ones are today's lowest; pick again with
+   `dev_scripts/trainer_slots/check_free.py`, 172 free on 25 Dec), rename its define with a "(was TRAINER_OLD)" note, delete the
+   `// FREE` mark, replace that slot's entry in `trainers.party` with the staged one, and give each map a `trainerbattle_single`
+   object with the staged sprite. No rematches. The Summit's Trainer is reserved until the owner picks who stands there.
+   Ace Trainers use `OBJ_EVENT_GFX_MAN_3` and `WOMAN_5`, never `COOLTRAINER_M` or `_F`, which are FRLG-only and crash a map. The White Rock gets a bg event (for G17's Wish Tag scene; a plain "It's a white rock." until then). Boulders
    use `OBJ_EVENT_GFX_PUSHABLE_BOULDER` with Strength. Only Emerald sprites (FRLG-only ones crash maps).
 7. **Wild Pokémon.** Land tables for the three new caves and grass tables for the three outside maps, plus Surf tables where there
    is water (East 3F, both Faces, and the re-laid 1F, 2F, 3F and East 1F). The east side's levels and water species wait for the owner (suggested Lv 34 rising to about 40).
@@ -60,5 +67,5 @@ on the same squares.
 
 ## Still open with the owner
 
-How many of the 34 Trainer spots to fill, who stands at the summit, the wild levels and water species, and
+Who stands at the summit, the wild levels and water species, and
 weather and music on the outside maps.
