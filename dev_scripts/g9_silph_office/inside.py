@@ -23,6 +23,7 @@ import art_silph as ar
 
 OUT = os.path.join(HERE, "mockups")
 SIL = "gTileset_SilphCoTiksi"
+Room.home = SIL   # the set's own cells are vanilla (not counted); only new art and lifted pieces are
 ROOT_ = os.path.join(HERE, "..", "..")
 FLOOR = 0x252
 STAIRS = [[0x27C, 0x27D, 0x27E], [0x284, 0x285, 0x286], [0x28C, 0x28D, 0x28E]]
