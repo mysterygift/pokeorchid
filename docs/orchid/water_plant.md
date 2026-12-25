@@ -889,7 +889,7 @@ For W7 (`unit2.py`, `ship_out.py`, `ship_in.py`):
 13. **The owner's pick for the ship, 25 December 2026: C, the container ship, "much bigger", with only part of it on screen, and the ladder leading to a deck map of its own, which leads to the rooms inside.** Redrawn 36 squares long and 15 high on Route 312, south of the sand island on rows 19 to 33, where one rock at (17, 27) has to move (sheet 23, `ship_big.py`).
 14. The deck map, 44 x 18 squares at the player's scale, with the sea as its border: containers against the far rail, a walkway along the near one, the bridge tower aft with its door, a gate across the walkway that opens after the bridge, and Matt in the bow, dry and in the rain (sheet 24). The way through: ladder, deck, tower door, passage and cabins, hold, bridge, then out past the gate to Matt. The foredeck is no longer a room of its own: it's the deck map's bow.
 
-Still to come: the bridge, once the owner has seen sheets 22 to 24.
+After four more answers from the owner on 25 December 2026, Unit 2 became a dungeon through all four warehouses, and the ship a dungeon through every part of a container ship, ending with Matt on the bridge. Their plan and sheets 22b, 25 and 26 are in `water_plant_w7.md`, which replaces "Marlin Co. moves to the Industrial Park" and "The ship" here where they differ.
 
 ## Questions for the owner
 

@@ -1,0 +1,111 @@
+# W7: Marlin Co.'s warehouses and Matt's ship, as dungeons
+
+A plan, written 25 December 2026, after four answers from the owner on the W7 mockups. It replaces the short version in `water_plant.md` ("Marlin Co. moves to the Industrial Park" and "The ship"), where the warehouse was one room and the ship four. Nothing here is built. Each puzzle gets proved by a program before its room is drawn, as the two plants' were.
+
+## What the owner asked for
+
+- **Unit 2's way in:** "C, the shutter": the shed's own shutter raised over two squares (sheet 19).
+- **The warehouses:** "Marlin Co's warehouse interior should be much bigger and the warehouses should be connected to each other in the industrial park, with players collecting different passcodes to proceed through the dungeon."
+- **The ship's look:** "I prefer C for Matt's ship, but the exterior should be much bigger (we only need to see part of the big ship on screen), and when the player walks up to the ship to "enter" it transition to the deck map for the ship, which can lead to the interior maps for the ship as well." (sheets 23 and 24)
+- **Inside the ship:** "I prefer B worn": the S.S. Tidal's rooms in grey steel and rust, palettes only (sheet 22).
+- **More rooms:** "I'd also like the Bridge for Matt's ship, the engine room, the pump room, the canteen".
+- **The ship as a dungeon:** "It should feel like the player has to navigate through all aspects of a large container ship, progressively gaining access to the rest as they go, solving complex puzzles using some new and existing components from the game leading to a confrontation on the bridge of Matt's ship."
+
+## Rules for both
+
+- **Never locked in.** Every locked door opens from the side the player is on, and every part has a way back to where they came in. A puzzle's moved pieces go back to where they started when the player leaves its map, as Inka Gym's machines and Strength boulders already do. Each puzzle is checked by a program for dead ends before it's built.
+- **Hints, not tutorials.** One short nudge per puzzle, from somebody standing near its start, naming what the player can see. The nudges are listed below.
+- **Reuse first.** The cargo room's pieces (`gTileset_ChanguCargo`) for the warehouses; the S.S. Tidal's rooms, worn, for the ship's cabins; the plants' valves, pipes and power boards; Inka Gym's cranes and belts. New pieces get a first pass, then the perspective, colour and shading pass, before the owner sees them.
+- **Dialogue** in full sentences, at most two lines per text box. Writing on walls and boxes is in the invented letters. Passcodes are digits.
+
+## Part 1: Marlin Co.'s warehouses
+
+**The idea.** Marlin Co. rents all four units at the Industrial Park, not just Unit 2, under four names, and has knocked them through inside. The park's other signs ("Deliveries round the back", "To let", "No entry") are its cover. Each unit has its own lock, and each unit's code is found in the one before.
+
+**The way round.** In by Unit 2's shutter (south-west), then east to Unit 4, north to Unit 3, and west to Unit 1, where the office is. Unit 1's front door opens from the inside at the end, two squares from where the player came in. So the loop ends at the park, not back at the start.
+
+| | Unit | Size | What's in it | The puzzle | It gives |
+|---|---|---|---|---|---|
+| 1 | **Unit 2, Marlin Co. Shipping** (in by the shutter) | 30 x 20 | Water drums on pallets to the roof, the dispatch desk, two grunts packing | **Pallets.** Pallets of drums pushed like Strength boulders, on a floor of yellow bay marks. They block the way to the dispatch desk. A pushed pallet stops at a wall or another pallet | **Code 1**, on the dispatch clipboard. It opens the steel door to Unit 4 |
+| 2 | **Unit 4, "No entry"** | 28 x 18 | Sorting belts, a control booth, crates labelled for every town | **Belts.** The belts carry the player (the game's moving floors). A lever in the booth turns every belt round. The code is on a crate the player can only reach riding the belts one way, then the other | **Code 2**, stencilled on a crate. It opens the stairs to Unit 3's mezzanine |
+| 3 | **Unit 3, "To let"** | 26 x 18 | Dark, a generator, a mezzanine, a goods lift | **Power, as at Senoko.** The generator runs two things at once. The lights, the goods lift and the shutter to Unit 1 each need one. The code is on a whiteboard that can only be read with the lights on, but the lift has to run to get up to it | **Code 3**, on the whiteboard. It opens the fire door to Unit 1 |
+| 4 | **Unit 1, "Deliveries round the back"** | 30 x 20 | The loading dock, an overhead crane, the office upstairs | **One crane.** An overhead crane moves containers between three marked bays when the player works it from the floor (Inka Gym's crane, one of it). The containers block the stairs to the office | **The ship's papers** on the office desk, and the foreman. The front door opens from inside |
+
+**Trainers:** eight grunts across the four units (two in each), and the foreman in Unit 1's office, at 44 to 46. The foreman is the last Trainer. He has the papers, and he's packing them when the player walks in.
+
+**Nudges:**
+- Unit 2, a grunt: "Those pallets only go where you push them. Mind you don't box yourself in."
+- Unit 4, a worker: "Everything here goes round the belts. The booth turns them round."
+- Unit 3, a grunt in the dark: "The generator won't run it all. Ask yourself what you need right now."
+- Unit 1, a grunt: "The crane drops a box wherever there's a yellow mark."
+
+**What's new:** a keypad by each locked door (one piece, three times), the pallet of drums as a pushable sprite, and the overhead crane's rail across Unit 1's roof. The belts, the generator, the doors and the crane's containers are the cargo room's and Inka Gym's.
+
+**Keypads.** Reading a code sets a flag, and the keypad then says "You key in the code from Unit 2's clipboard." It never asks the player to remember or type digits. A keypad without the flag says "It wants a four-digit code."
+
+**Questions for the owner:**
+- Four maps, one a unit, or Unit 2 and Unit 4 on one map, as they share a wall?
+- Should Unit 1's crane be Inka Gym's crane, which Frea's Gym introduces later? It works the same, which teaches the Gym early. The other choice is a plain hoist that lifts one container up and down.
+
+## Part 2: Matt's ship
+
+**The ship** is the container ship on Route 312 (sheet 23). The ladder warps to the deck map (sheet 24). The deck leads below into the hold, pump room and engine room, and up through the tower: passage and cabins, canteen, bridge. **Matt is on the bridge.** The foredeck is part of the deck map, not a room of its own.
+
+**The idea of the puzzles.** A ship full of water, at anchor, running on its own generators. Each part works the part after it: the deck's crane opens the hold, the hold leads to the pump room, the pumps cool the engine room, the engine room powers the tower's doors and lift, and the tower leads to the bridge.
+
+### The way through
+
+| | Part | What the player does | Opens |
+|---|---|---|---|
+| 1 | **The deck, aft** (arriving by the ladder) | The tower's door is shut and dark: no power. A gate crosses the walkway forward. A grunt on watch | Nothing yet. The only way on is in among the containers |
+| 2 | **The container stacks** (the deck map's middle) | **Cranes and containers,** from Inka Gym: two deck cranes, each moving a container between three or four set places when the player works its controls. The stacks are two and three high, with ladders up their ends, so the player walks on top of them too. The way through runs over and between the stacks to the forward hatch | The forward hatch, down into the hold |
+| 3 | **The hold** | Water tanks in rows, crates, empty cages. **Pushing crates** (Strength) down the aisles between the tanks, to make a way to the pump room's ladder and to a second way out back up to the deck (a short cut). One grunt has had enough, and lets the player by | The pump room. The short cut up to the aft deck |
+| 4 | **The pump room** | **Valves and channels,** as in the Desalination Plant's valve hall: four pumps take water from the tanks to the bilge, the ballast tanks or the engine's cooling inlet. A channel with water in it can't be crossed and a dry one can, so each turn opens one way and shuts another | The engine room's watertight door, once cooling water reaches the inlet |
+| 5 | **The engine room** | **Power, as in the Power Plant:** three generators, each started from its own panel once it has cooling water. The switchboard shares their power between the tower's door (on deck), the stairs' shutter up to the passage, the gate on the deck, and the canteen's lights. There's never enough for all of them, and sometimes one has to be turned off again to get back through a door | The tower, from inside (the stairs up), and the deck's gate |
+| 6 | **The passage and cabins** (the S.S. Tidal's, worn) | Grunts throwing things into bags. Eight cabins. One has the chart with five places ringed, and the first mate's key card on the bunk | The bridge stairs, with the key card |
+| 7 | **The canteen** | Somewhere to stop. The ship's cook isn't one of Torrent's and heals the player ("Eat something. You look like you've been in the bilge."). Two grunts on their break, both Trainers | Nothing: it's the rest stop before the bridge |
+| 8 | **The bridge** | The wheel, the consoles, the windows onto the rain. The first mate, the last Trainer. Then **Matt**, at the windows | The end. Matt leaves over the bridge wing to the small boat, into the rain |
+
+**Never locked in:** the ladder down to Route 312 stays reachable from the aft deck. The hold's short cut leads back to it from the middle of the ship. The tower's door, once powered, opens from either side. Every board and valve can be turned back. Crates and containers go back to where they started when the player leaves their map. The canteen's cook heals before the bridge.
+
+**Nudges:**
+- The deck, a grunt by the cranes: "The cranes only stop where the deck's painted yellow."
+- The hold, the grunt who's had enough: "Push the crates down the aisles. They don't come back by themselves."
+- The pump room, a crewman: "Water you can see is water you can't walk through."
+- The engine room, an engineer: "Three generators, and every door on this ship wants one."
+- The passage, a grunt: "The first mate never locks his cabin. He never leaves anything in it, either." (He has, this time.)
+
+### Rooms and sizes
+
+| Map | Size | Made from | New |
+|---|---|---|---|
+| The deck | 44 x 18 | Route 312's ship set, at the player's scale | Deck cranes (Inka Gym's, recoloured), the gate, the hatches |
+| The hold | 34 x 20 | The S.S. Tidal's lower deck, worn | Water tanks, cages, the hold's ladder |
+| The pump room | 24 x 16 | The Desalination Plant's valve hall: valves, handwheels, channels | Pumps (from the Power Plant's pump room) |
+| The engine room | 28 x 18 | The Power Plant's generators and switchboard | The ship's engine block (V1, then V2) |
+| The passage and cabins | 18 x 13, and 36 x 18 | The S.S. Tidal's, worn | The top of the cabin block, with plates and pipes |
+| The canteen | 16 x 12 | The S.S. Tidal's rooms and the hawker centre's tables and counter | Little or none |
+| The bridge | 20 x 10 | New | The wheel, the consoles, the wide windows (V1, then V2) |
+
+Eight maps in `gMapGroup_Voyages`, which has five. The S.S. Tidal's own maps stay as they are: they're Tycoon Choi's ship.
+
+**Trainers:** about twelve grunts across the ship, the first mate (46) and Matt (47 to 49, his team as in `water_plant.md`). With the warehouses' nine, that's about 23 Trainer slots, from the plain `// FREE` ones.
+
+**Flags:** the three codes, the key card, the hatches and short cuts, Matt, and people to hide: about 16, from the free flags. The puzzles' moving parts live in temporary variables, as Inka Gym's do.
+
+### Questions for the owner
+
+1. The deck's cranes are Inka Gym's machines, before the player has seen Frea's Gym. Keep them the same (the ship teaches the yard, and the yard is the ship's water's destination), or give the ship a simpler crane?
+2. Is eight rooms the right size, or should the hold and the pump room be one big room?
+3. Matt has no overworld sprite of his own; his other scenes use a grunt's. Should he have one?
+
+## Mockups
+
+In `dev_scripts/water_plant/mockups/`:
+
+- **Sheet 22b** (`ship_in2.py`): the worn rooms (B, picked) with the new pieces' second pass, V1 beside V2: the chart, a water tank, a cage two squares tall with its back bars set behind and its door open, and the top of the passage's cabin block. That top is a single plain white tile in the S.S. Tidal, as in vanilla Emerald; the worn copy gets plates, pipes and vents.
+- **Sheet 23 and 24** (`ship_big.py`): the ship on Route 312 and its deck map.
+- **Sheet 25** (`warehouses.py`): the park and the way round the four units; Unit 2 with its pallets and Unit 4 with its belts, from the cargo room's pieces; the pallet of drums and the keypad, V1 beside V2.
+- **Sheet 26** (`ship_rooms.py`): a cut through the ship with its eight parts numbered in order and how each opens the next; the container stacks, pump room and engine room in a first look, borrowed from Inka Gym's second hall, the valve hall and the generating hall in the ship's colours.
+
+Still to come: Units 3 and 1, the bridge (new art, two passes), the canteen and the hold's ladder, once the owner has agreed the plan.
