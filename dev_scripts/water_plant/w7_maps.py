@@ -73,7 +73,48 @@ def unit4():
     return "IndustrialPark_Unit4", objs, warps, bgs, {}
 
 
-MAPS = {"Unit2": unit2, "Unit4": unit4}
+def unit3():
+    m = U.unit_3()
+    s = "IndustrialPark_Unit3_EventScript_"
+    who = {"grunt_dark": (s + "GruntDark", 2), "grunt_mezz": (s + "GruntMezz", 2)}
+    objs = [obj(g, x, y, who[n][0], f, trainer=k == "trainer", sight=who[n][1]) for n, g, x, y, f, k in m.people]
+    unit1 = built("MAP_INDUSTRIAL_PARK_UNIT1")
+    warps = [warp(12, 17, "MAP_INDUSTRIAL_PARK_UNIT4", 1), warp(13, 17, "MAP_INDUSTRIAL_PARK_UNIT4", 1),
+             warp(1, 1, unit1, 2 if unit1 != "MAP_INDUSTRIAL_PARK" else 0), warp(2, 1, unit1, 3 if unit1 != "MAP_INDUSTRIAL_PARK" else 0)]
+    bgs = [sign(x, 8, s + "Panel") for x, _ in m.panel]
+    bgs += [sign(x, 1, s + "LiftUp") for x, _ in m.lift[0]]
+    bgs += [sign(11, y, s + "LiftDown", "BG_EVENT_PLAYER_FACING_WEST") for _, y in m.lift_down[0]]
+    bgs += [sign(x, 1, s + "Whiteboard") for x, _ in m.board]
+    bgs += [sign(24, 7, s + "LadderTop", "BG_EVENT_PLAYER_FACING_SOUTH"), sign(24, 9, s + "LadderFoot")]
+    bgs += [sign(x, 1, s + "Keypad") for x in (1, 2, 3)]
+    return "IndustrialPark_Unit3", objs, warps, bgs, {}
+
+
+def unit1():
+    m = U.unit_1()
+    s = "IndustrialPark_Unit1_EventScript_"
+    who = {"grunt_floor": (s + "GruntFloor", 2), "grunt_way": (s + "GruntWay", 2)}
+    objs = [obj(g, x, y, who[n][0], f, trainer=k == "trainer", sight=who[n][1]) for n, g, x, y, f, k in m.people]
+    warps = [warp(4, 19, "MAP_INDUSTRIAL_PARK", 2), warp(5, 19, "MAP_INDUSTRIAL_PARK", 3),          # 0, 1: the front shutter
+             warp(26, 1, "MAP_INDUSTRIAL_PARK_UNIT3", 2), warp(27, 1, "MAP_INDUSTRIAL_PARK_UNIT3", 3),  # 2, 3: from Unit 3
+             warp(13, 1, "MAP_INDUSTRIAL_PARK_UNIT1_OFFICE", 0), warp(14, 1, "MAP_INDUSTRIAL_PARK_UNIT1_OFFICE", 1)]   # 4, 5: the office
+    bgs = []
+    for c, sq in m.panels.items():
+        bgs += [sign(x, y, s + "Crane" + c) for x, y in sq]
+    bgs += [sign(x, 19, s + "Front", "BG_EVENT_PLAYER_FACING_SOUTH") for x in (4, 5)]
+    return "IndustrialPark_Unit1", objs, warps, bgs, {}
+
+
+def office():
+    m = U.office()
+    s = "IndustrialPark_Unit1_Office_EventScript_"
+    objs = [obj(g, x, y, s + "Foreman", f, trainer=True, sight=0) for n, g, x, y, f, k in m.people]
+    warps = [warp(5, 8, "MAP_INDUSTRIAL_PARK_UNIT1", 4), warp(6, 8, "MAP_INDUSTRIAL_PARK_UNIT1", 5)]
+    bgs = [sign(x, 4, s + "Papers") for x in (5, 6, 7)] + [sign(9, 1, s + "Switch")]
+    return "IndustrialPark_Unit1_Office", objs, warps, bgs, {}
+
+
+MAPS = {"Unit2": unit2, "Unit4": unit4, "Unit3": unit3, "Unit1": unit1, "Office": office}
 
 
 def write(key):

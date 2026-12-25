@@ -801,6 +801,9 @@
   ],
   "gMapGroup_MarlinCo": [
     "IndustrialPark_Unit2",
-    "IndustrialPark_Unit4"
+    "IndustrialPark_Unit4",
+    "IndustrialPark_Unit3",
+    "IndustrialPark_Unit1",
+    "IndustrialPark_Unit1_Office"
   ]
 }

@@ -126,8 +126,9 @@ IndustrialPark_Unit2_EventScript_Clipboard_Text_0:
 
 IndustrialPark_Unit2_EventScript_Clipboard_Text_1:
 # 42 "data/maps/IndustrialPark_Unit2/scripts.pory"
-	.string "Somebody has written “Unit 4: 3519”\n"
-	.string "across the top, in big numbers.$"
+	.string "Somebody has written 3519 across the\n"
+	.string "top in big numbers, with an arrow to Unit\l"
+	.string "4.$"
 
 IndustrialPark_Unit2_EventScript_Pallet_Text_0:
 # 48 "data/maps/IndustrialPark_Unit2/scripts.pory"

@@ -53,7 +53,7 @@ script IndustrialPark_Unit4_EventScript_Lever {
 
 script IndustrialPark_Unit4_EventScript_Crate {
     lockall
-    msgbox(format("It's a crate addressed to Changu City. Somebody has stencilled “Unit 3: 6082” on its lid."), MSGBOX_DEFAULT)
+    msgbox(format("It's a crate addressed to Changu City. Somebody has stencilled 6082 on its lid, under an arrow to Unit 3."), MSGBOX_DEFAULT)
     setflag(FLAG_MARLIN_CODE_2)
     releaseall
 }

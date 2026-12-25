@@ -132,7 +132,7 @@
 #define FLAG_RECEIVED_SECRET_POWER           0x60
 #define FLAG_MET_TEAM_AQUA_HARBOR            0x61
 #define FLAG_TV_EXPLAINED                    0x62 // FREE
-#define FLAG_MAUVILLE_GYM_BARRIERS_STATE     0x63 // FREE
+#define FLAG_MARLIN_OFFICE_REACHED           0x63 // Orchid W7: the player has been up to Unit 1's office, so its crane stays clear of the stairs (was FLAG_MAUVILLE_GYM_BARRIERS_STATE)
 #define FLAG_MOSSDEEP_GYM_SWITCH_1           0x64 // FREE - vanilla: Leftover from the RS version of Mossdeep Gym, functionally unused
 #define FLAG_MARLIN_POWER_LIGHTS             0x65 // Orchid W7: Unit 3's panel: the lights take power (was FLAG_MOSSDEEP_GYM_SWITCH_2)
 #define FLAG_MARLIN_POWER_LIFT               0x66 // Orchid W7: Unit 3's panel: the goods lift takes power (was FLAG_MOSSDEEP_GYM_SWITCH_3)

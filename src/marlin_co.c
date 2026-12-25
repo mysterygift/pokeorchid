@@ -17,6 +17,7 @@ struct MarlinSquare
 };
 
 #include "data/marlin_co_unit4.h"
+#include "data/marlin_co_unit1.h"
 
 // each room's puzzle states, in the order its scripts number them (VAR_0x8004)
 struct MarlinState
@@ -30,6 +31,8 @@ struct MarlinState
 static const struct MarlinState sStates[] =
 {
     STATE(MAP_INDUSTRIAL_PARK_UNIT4, sUnit4_Turned),          // the belts turned round
+    STATE(MAP_INDUSTRIAL_PARK_UNIT1, sUnit1_P),               // the crane's container on the stairs' landing
+    STATE(MAP_INDUSTRIAL_PARK_UNIT1, sUnit1_Q),               // ... in the passage from Unit 3's door
 };
 
 struct PalletArea

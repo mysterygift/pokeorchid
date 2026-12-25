@@ -39,7 +39,7 @@ script IndustrialPark_Unit2_EventScript_Keypad {
 script IndustrialPark_Unit2_EventScript_Clipboard {
     lockall
     msgbox(format("It's a clipboard of delivery notes for every town in Tosa. The orders are all for water."), MSGBOX_DEFAULT)
-    msgbox(format("Somebody has written “Unit 4: 3519” across the top, in big numbers."), MSGBOX_DEFAULT)
+    msgbox(format("Somebody has written 3519 across the top in big numbers, with an arrow to Unit 4."), MSGBOX_DEFAULT)
     setflag(FLAG_MARLIN_CODE_1)
     releaseall
 }

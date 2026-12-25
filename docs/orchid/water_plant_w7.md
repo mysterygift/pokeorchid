@@ -146,3 +146,20 @@ No 8 x 8 tile has more than 15 colours, so there are no clashes, and every room 
 **Palettes are the risk.** The palette figures come from a quick greedy count, which is pessimistic: the bare rooms already count 2 to 18 that way, though they fit the game's 13. Even so, the dressing roughly doubles or triples every room. When a room is installed, every borrowed piece gets remapped onto the room's own colour ramps (the owner's rule for supplied art), and the real packer counts again. If a room still won't fit, its least useful pieces come out. The warehouses are furthest over, because their pieces come from the most places.
 
 Every room in the plan now has a mockup. **Approved 25 December 2026:** "rest of the layouts are approved" (sheets 23b, 24b, 29, 30, 31), with two notes: the ship stays 46 squares, and the lockers are the hidden base's own ("also reuse the lockers from the base beneath changu cargo terminal"; `dev_scripts/airport_ops_tileset/kit.json`, "base lockers", and the cargo set's "lockers"), not sheet 31's new ones. The park's shutter: being picked from sheets 32 and 33. Next, as approved: prove each puzzle by program (checking that the original's solution fails on the new layout), then build.
+
+## Built: phase A, the warehouses (25 December 2026)
+
+All four units and Unit 1's office are in the game, in their own map group (`gMapGroup_MarlinCo`), each on its own secondary tileset made from the approved drawings (`dev_scripts/water_plant/w7_units.py`, packed by `w7_install.py`, maps by `w7_maps.py`). Each puzzle is proved on the dressed squares (`w7_proofs.py unit2|unit4|unit3|unit1`) and played through in the emulator (`play_unit2.py` to `play_unit1.py`).
+
+| Unit | Proof | Where it differs from sheet 29 |
+|---|---|---|
+| 2, the pallets | 11 pushes, 1,030 states, none trapped; 5 of the 6 pallets move | The bay has more fixed drums than drawn: the proved layout needed walls |
+| 4, the belts | 2 lever pulls, 12 rides, 90 steps, none trapped. Inka Gym's belts only carry containers, so the check against the original is that no fewer pulls will do | None |
+| 3, the power | 9 moves, 37 states: the way through has to switch something off. Senoko Gym's way (switch things on, never off) gets nowhere | Switching the lights off reloads the room where the player stands (a quick fade), because the dark can't be drawn back in over a lit room |
+| 1, the crane | 2 presses at two controls, 46 steps, none trapped. Inka Gym's way (one crane worked from its one control) gets nowhere: it takes both controls and the walk between | The crane's three bays are round the office stairs, not across the hall: the corridor in front of the stairs, the stairs' landing, and the passage from Unit 3's door. The containers are 2 x 2 and one high, and the crane is shown by its rail; Inka's tall jib piece doesn't fit bays this close together |
+
+**Unit 1's office** is new: it had no drawing of its own. It's made from the control tower's office pieces (desk, filing, cabinet, cooler, plant, the window screen) and the keypad. The foreman (a grunt's sprite, as his battle picture is) stands behind the desk; the papers on it send the player to the ship (`FLAG_MARLIN_SHIP_PAPERS`), and a switch by the window raises Unit 1's front shutter (`FLAG_MARLIN_FRONT_OPEN`).
+
+**Never locked in.** Every door the player came in by can be walked back through. Unit 1's crane remembers nothing once the player leaves, so once the office has been reached (`FLAG_MARLIN_OFFICE_REACHED`) the room loads with the container clear of the stairs.
+
+**The park's shutter** is still look A (from Tosa Port's own tiles) until the owner picks from sheets 32 and 33.

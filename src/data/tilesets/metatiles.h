@@ -729,3 +729,12 @@ const u16 gMetatileAttributes_IndustrialParkUnit2[] = INCBIN_U16("data/tilesets/
 
 const u16 gMetatiles_IndustrialParkUnit4[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit4/metatiles.bin");
 const u16 gMetatileAttributes_IndustrialParkUnit4[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit4/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit3[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit3/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit3[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit3/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit1Office[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1office/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit1Office[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1office/metatile_attributes.bin");
+
+const u16 gMetatiles_IndustrialParkUnit1[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1/metatiles.bin");
+const u16 gMetatileAttributes_IndustrialParkUnit1[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1/metatile_attributes.bin");

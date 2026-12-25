@@ -14,8 +14,8 @@ import w7_belts as B
 ROOM, ROWS, SOLVED = W.w7_proofs.unit4()
 c = W.play.constants(["MAP_INDUSTRIAL_PARK_UNIT2", "MAP_INDUSTRIAL_PARK_UNIT4", "VAR_REPEL_STEP_COUNT - VARS_START", "FLAG_MARLIN_CODE_2",
                       "FLAG_MARLIN_UNIT3_DOOR", "FLAG_TEMP_MARLIN_TURNED", "TRAINER_FLAGS_START + TRAINER_GRUNT_MARLIN_3",
-                      "TRAINER_FLAGS_START + TRAINER_GRUNT_MARLIN_4"])
-UNIT2, UNIT4, REPEL, CODE, DOOR, TURNED, BEAT3, BEAT4 = c
+                      "TRAINER_FLAGS_START + TRAINER_GRUNT_MARLIN_4", "FLAG_MARLIN_UNIT4_DOOR"])
+UNIT2, UNIT4, REPEL, CODE, DOOR, TURNED, BEAT3, BEAT4, DOOR4 = c
 G = W.start(sys.argv[1], sys.argv[2])
 e = G.e
 g = B.cells(ROWS)
@@ -48,6 +48,12 @@ try:
     G.flag(BEAT3, 1), G.flag(BEAT4, 1)                         # out of the way of the route; the south grunt is fought on it, below
     W.warp(UNIT4, 0)
     assert G.where()[1:] == (2, 2), ("in at", G.where())
+    G.flag(DOOR4, 1)
+    W.enter("up")                                                     # back out to Unit 2 the way you came, and in again
+    assert W.here() == UNIT2, ("back out to Unit 2", G.where())
+    W.enter("up")
+    assert W.here() == UNIT4 and G.where()[1:] == (2, 2), ("in again from Unit 2", G.where())
+    print("Unit 4: out to Unit 2 by the door you came in, and in again", flush=True)
     G.shot("unit4_in")
     first = belts()
     print("Unit 4: in from Unit 2's door at (2, 2)", flush=True)

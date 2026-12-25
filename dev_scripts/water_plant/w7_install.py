@@ -9,6 +9,7 @@ layouts.json)."""
 import json
 import os
 import struct
+from PIL import Image
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,7 +38,15 @@ def tileset_name(key):
 def install(key, dry):
     m = U.UNITS[key]()
     sec, layout = tileset_name(key), "IndustrialPark_" + key
-    im, pals, merged = w7_pal.fit(m.image())
+    vs = list(getattr(m, "variants", {}).values())
+    base = m.image()
+    whole = Image.new("RGBA", (base.width, base.height * (1 + len(vs))))   # every state fitted to the palettes together
+    for i, pic in enumerate([base] + [v.im for v in vs]):
+        whole.paste(pic, (0, i * base.height))
+    whole, pals, merged = w7_pal.fit(whole)
+    im = whole.crop((0, 0, base.width, base.height))
+    for i, v in enumerate(vs):
+        v.im = whole.crop((0, (i + 1) * base.height, base.width, (i + 2) * base.height))
     print("%s: %s" % (m.name, w7_pal.report(merged)))
     pk = pack.Pack(pals)
     pk.kept, pk.home = set(), None
@@ -56,7 +65,8 @@ def install(key, dry):
         return 1
     e = pk.quad(tuple([w7_pal.c5((0, 0, 0))] * 64))[0]
     dark = pk.add((e,) * 4 + (0,) * 4, pack.COVERED)
-    cells = [grid[y][x] | (SOLID if (x, y) in m.solid else 0) | FLOOR for y in range(m.h) for x in range(m.w)]
+    height = getattr(m, "height", {})                                 # raised floors (Unit 3's mezzanine): elevation 4, the rest 3
+    cells = [grid[y][x] | (SOLID if (x, y) in m.solid else 0) | height.get((x, y), 3) << 12 for y in range(m.h) for x in range(m.w)]
     m.cells = cells
     if dry:
         return 0

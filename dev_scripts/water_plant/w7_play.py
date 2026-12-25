@@ -9,6 +9,7 @@ from collections import deque
 ROOT = os.getcwd()
 sys.path[:0] = [ROOT + "/dev_scripts/water_plant"]
 import w7_proofs  # noqa: E402,F401   drawn before inka_gym's art and kit are on the path
+import w7_belts, warehouses2, fill  # noqa: E402,F401,E401   the rooms' lazy imports, loaded now with our own kit
 for _k in [k for k in sys.modules if k in ("art_depth", "art", "kit", "paint")]:
     del sys.modules[_k]
 sys.path[:0] = [ROOT + "/dev_scripts/inka_gym", ROOT + "/dev_scripts/mgba_headless", ROOT + "/dev_scripts/voyages/polish_content/headless"]
@@ -22,7 +23,8 @@ D = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 
 
 def start(rom, shots):
-    global G, e
+    global G, e, FLASH
+    FLASH = play.constants(["offsetof(struct SaveBlock1, flashLevel)"])[0]
     G = play.Game(rom, shots)
     e = G.e
     return G
@@ -75,6 +77,8 @@ def walk_to(x, y, avoid=()):
         if (px, py) == (x, y):
             return
         busy = {(o[1], o[2]) for o in G.objects() if o[0] < 0xF0} | set(avoid)
+        h0 = cell(px, py) >> 12                                       # keep to the player's own height (a mezzanine's edge stops them)
+        level = lambda n: (cell(*n) >> 12) in (h0, 0, 15) or h0 in (0, 15)
         seen, q = {(px, py): None}, deque([(px, py)])
         while q:
             p = q.popleft()
@@ -82,7 +86,7 @@ def walk_to(x, y, avoid=()):
                 break
             for d, (i, j) in (("UP", (0, -1)), ("DOWN", (0, 1)), ("LEFT", (-1, 0)), ("RIGHT", (1, 0))):
                 n = p[0] + i, p[1] + j
-                if 0 <= n[0] < w and 0 <= n[1] < h and n not in seen and not cell(*n) & 0xC00 and n not in busy:
+                if 0 <= n[0] < w and 0 <= n[1] < h and n not in seen and not cell(*n) & 0xC00 and n not in busy and level(n):
                     seen[n] = p, d
                     q.append(n)
         assert (x, y) in seen, ("no way to", (x, y), "from", (px, py))
@@ -126,6 +130,42 @@ def party():
         e.press("A", after=40)
     while G.locked():
         e.press("B", after=20)
+
+
+def menu_up(task="Task_HandleScrollingMultichoiceInput"):
+    """is a scripted menu on screen: its input task is in gTasks (16 of 0x28 bytes, the function first, isActive at +4)"""
+    f, t = e.sym(task) | 1, e.sym("gTasks")
+    return any(e.r32(t + i * 0x28) == f and e.r8(t + i * 0x28 + 4) for i in range(16))
+
+
+def menu(d, item):
+    """face d, press A, page through to the menu, pick its item (counted from 0), then page through the rest: every page"""
+    G.face(d)
+    e.press("A", after=40)
+    said, picked = [], False
+    for _ in range(300):
+        t = text()
+        if t and t not in said:
+            said.append(t)
+        if picked and G.overworld() and not G.locked() and e.r8("sGlobalScriptContextStatus") == 2:
+            break
+        if not picked and menu_up():
+            e.frames(20)
+            for _ in range(item):
+                e.press("DOWN", after=16)
+            e.press("A", after=30)
+            picked = True
+            continue
+        e.press("A" if not picked or not menu_up() else "B", after=30)
+    assert picked, ("no menu", said)
+    return said
+
+
+def flash():
+    return e.r8(e.r32("gSaveBlock1Ptr") + FLASH)
+
+
+FLASH = None
 
 
 def warp(m, i=0):

@@ -2910,3 +2910,39 @@ const struct Tileset gTileset_IndustrialParkUnit4 =
     .metatileAttributes = gMetatileAttributes_IndustrialParkUnit4,
     .callback = NULL,
 };
+
+// Marlin Co.'s Unit 3 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit3 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit3,
+    .palettes = gTilesetPalettes_IndustrialParkUnit3,
+    .metatiles = gMetatiles_IndustrialParkUnit3,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit3,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 1 office at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit1Office =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit1Office,
+    .palettes = gTilesetPalettes_IndustrialParkUnit1Office,
+    .metatiles = gMetatiles_IndustrialParkUnit1Office,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit1Office,
+    .callback = NULL,
+};
+
+// Marlin Co.'s Unit 1 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_IndustrialParkUnit1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IndustrialParkUnit1,
+    .palettes = gTilesetPalettes_IndustrialParkUnit1,
+    .metatiles = gMetatiles_IndustrialParkUnit1,
+    .metatileAttributes = gMetatileAttributes_IndustrialParkUnit1,
+    .callback = NULL,
+};

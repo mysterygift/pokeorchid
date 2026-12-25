@@ -177,8 +177,8 @@ IndustrialPark_Unit4_EventScript_Lever_Text_1:
 IndustrialPark_Unit4_EventScript_Crate_Text_0:
 # 56 "data/maps/IndustrialPark_Unit4/scripts.pory"
 	.string "It's a crate addressed to Changu City.\n"
-	.string "Somebody has stencilled “Unit 3: 6082”\l"
-	.string "on its lid.$"
+	.string "Somebody has stencilled 6082 on its lid,\l"
+	.string "under an arrow to Unit 3.$"
 
 IndustrialPark_Unit4_EventScript_Keypad_Text_0:
 # 64 "data/maps/IndustrialPark_Unit4/scripts.pory"

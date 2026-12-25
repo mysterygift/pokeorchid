@@ -135,7 +135,127 @@ def unit4():
     return m, rows, r
 
 
-PROOFS = {"unit2": unit2, "unit4": unit4}
+# Unit 3's rules, as its map's scripts have them (data/maps/IndustrialPark_Unit3/scripts.pory)
+LOADS = ("lights", "lift", "shutter")
+SUPPLY = 2                                               # the generator runs two of them at once
+
+
+def unit3_moves(s):
+    """a state: (where, the loads with power, code read, shutter open) -> [(move, next state)]"""
+    where, on, code, open_ = s
+    out = []
+    if where == "floor":
+        for k in LOADS:                                  # the panel: switch one on (if there's power to spare) or off
+            if k in on:
+                out.append(("%s off" % k, (where, on - {k}, code, open_)))
+            elif len(on) < SUPPLY:
+                out.append(("%s on" % k, (where, on | {k}, code, open_)))
+        if "lift" in on:
+            out.append(("lift up", ("mezzanine", on, code, open_)))
+        if code and "shutter" in on and not open_:
+            out.append(("keypad", (where, on, code, True)))
+        if open_:
+            out.append(("through", ("unit1", on, code, open_)))
+    elif where == "mezzanine":
+        if "lights" in on and not code:
+            out.append(("whiteboard", (where, on, True, open_)))
+        if "lift" in on:
+            out.append(("lift down", ("floor", on, code, open_)))
+        out.append(("ladder down", ("floor", on, code, open_)))
+    return out
+
+
+def unit3_solve(moves=unit3_moves, start=("floor", frozenset(), False, False)):
+    from collections import deque
+    prev, q = {start: None}, deque([start])
+    while q:
+        s = q.popleft()
+        for how, t in moves(s):
+            if t not in prev:
+                prev[t] = (s, how)
+                q.append(t)
+    win = next((s for s in prev if s[0] == "unit1"), None)
+    path, k = [], win
+    while k is not None and prev[k]:
+        k, how = prev[k]
+        path.append(how)
+    return prev, path[::-1]
+
+
+def flood(m, start, h):
+    """the squares at height h the player can walk to from start, round the solid squares and everybody standing"""
+    stand = {(x, y) for _, _, x, y, _, _ in m.people}
+    height = getattr(m, "height", {})
+    seen, todo = {start}, [start]
+    while todo:
+        x, y = todo.pop()
+        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= n[0] < m.w and 0 <= n[1] < m.h and n not in seen and n not in m.solid and n not in stand and height.get(n, 3) == h:
+                seen.add(n)
+                todo.append(n)
+    return seen
+
+
+def unit3():
+    m = U.unit_3()
+    floor = flood(m, m.door_in, 3)
+    for name, q in (("the panel", m.panel), ("the lift's call", m.lift[0]), ("the keypad", (m.keypad,)), ("the ladder's foot", (m.ladder[1],))):
+        assert set(q) & floor, "%s can't be walked to from the door" % name
+    top = flood(m, m.lift[1], 4)
+    for name, q in (("the whiteboard", m.board), ("the ladder's top", (m.ladder[0],)), ("the lift down", m.lift_down[0])):
+        assert set(q) & top, "%s can't be walked to from the lift" % name
+    print("Unit 3, the squares: from the door the panel, the lift, the keypad and the ladder's foot; from the lift the whiteboard and the ladder's top")
+    prev, path = unit3_solve()
+    print("Unit 3, power: %d moves, %d states: %s" % (len(path), len(prev), ", ".join(path)))
+    assert path, "no way through"
+    # never trapped: from every state the player can get back to the floor with the door to Unit 4 (the floor is always walkable to it)
+    assert all(any(t[0] == "floor" for _, t in unit3_moves(s)) or s[0] != "mezzanine" for s in prev), "stranded on the mezzanine"
+    assert any(p.endswith(" off") for p in path), "the way through never switches anything off"
+    # the original (Senoko Gym, `grid solve layouts/C_tosa.txt`) only ever switches places on: its 15 switches light places and start
+    # turbines, and cut nothing. Played that way here, never switching anything off, there's no way through
+    only_on = lambda s: [(h, t) for h, t in unit3_moves(s) if not h.endswith(" off")]
+    _, p2 = unit3_solve(only_on)
+    assert not p2, "Senoko's way, switching things on only, gets through: %s" % p2
+    print("  Senoko Gym's way (switch things on, never off) gets nowhere here: the code needs the lights and the lift, the door the shutter")
+    return m, path
+
+
+def unit1_rows(m):
+    """the dressed room as w7_crane reads it: the container's first bay as floor (the crane decides), doors and the shut front as
+    walls (they lead off the map), the controls on their panels' bottom squares, the stairs, where the player comes in"""
+    import w7_crane as C
+    x, y = U.CRANE_AT["M"]
+    walls = (set(m.solid) - C.cells((x, y))) | set(m.doors) - set(m.stairs) | set(m.front)
+    walls |= {(px, py) for _, _, px, py, _, _ in m.people}
+    g = [["#" if (i, j) in walls else "." for i in range(m.w)] for j in range(m.h)]
+    for c, sq in m.panels.items():
+        for i, j in sq:
+            g[j][i] = c
+    for i, j in m.stairs:
+        g[j][i] = "S"
+    g[m.start[1]][m.start[0]] = "E"
+    return ["".join(r) for r in g]
+
+
+def unit1():
+    import w7_crane as C
+    m = U.unit_1()
+    assert not set(m.stairs) & m.solid and not set(m.doors) & m.solid, "the stairs and doors must be walkable"
+    rows = unit1_rows(m)
+    pos = [U.CRANE_AT[k] for k in ("M", "P", "Q")]
+    won, pr, st, path, n, trapped = C.solve(rows, pos)
+    print("Unit 1, the crane: %d presses, %d steps, %d states, %d trapped" % (pr, st, n, trapped))
+    print("  " + " ".join(path))
+    assert won and trapped == 0 and C.presses_by(path) == {"1", "2"}, "Unit 1's crane"
+    # the original: in Inka Gym's halls each crane has one control, worked from where the player stands. Here that never gets anybody up
+    # the stairs: from either control alone, pressed as often as you like, the container never leaves the way clear for you
+    for c in "12":
+        assert not C.solve(rows, pos, use=c)[0], "control %s alone gets through" % c
+    print("  Inka Gym's way (one crane, worked from its one control) gets nowhere here: it takes both controls and the walk between")
+    return m, path
+
+
+PROOFS = {"unit2": unit2, "unit4": unit4, "unit3": unit3, "unit1": unit1}
 
 if __name__ == "__main__":
     for k in sys.argv[1:] or PROOFS:

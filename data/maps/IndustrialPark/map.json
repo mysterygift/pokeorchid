@@ -92,14 +92,14 @@
       "x": 6,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_INDUSTRIAL_PARK_UNIT2",
+      "dest_map": "MAP_INDUSTRIAL_PARK_UNIT1",
       "dest_warp_id": "0"
     },
     {
       "x": 7,
       "y": 9,
       "elevation": 0,
-      "dest_map": "MAP_INDUSTRIAL_PARK_UNIT2",
+      "dest_map": "MAP_INDUSTRIAL_PARK_UNIT1",
       "dest_warp_id": "1"
     }
   ],
