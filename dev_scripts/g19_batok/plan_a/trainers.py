@@ -239,6 +239,10 @@ def main():
 
     names, blocks, rows, out = set(), [], [], []
     assert len(free) >= len(ROSTER) + 1, 'not enough FREE slots'
+    # from the middle of the plain FREE list, not the lowest, so parallel branches taking the lowest don't collide
+    # (memory: free-trainer-slots). install.py takes these, after checking each is still marked FREE.
+    mid = len(free) // 2 - (len(ROSTER) + 1) // 2
+    free = free[mid:mid + len(ROSTER) + 1]
     for i, (m, sq, cls, sex, name, iv, mons, intro, defeat, after) in enumerate(ROSTER):
         C, pics, music, gfx = CLASSES[cls]
         assert C in used_classes and pics[sex] in used_pics and music in used_music, (name, C, pics[sex], music)
@@ -339,7 +343,7 @@ text MtBatok_Summit_Text_MeruDefeat {
     for t in out:
         lv_by.setdefault(t['map'], []).extend(p['level'] for p in t['party'])
     md = ['# Mt. Batok\'s 34 Trainers (G19, staged, not installed)', '',
-          'One on every spot the mockups drew, as the owner asked ("All 34"). Written by `trainers.py`; the slots are the lowest plain',
+          'One on every spot the mockups drew, as the owner asked ("All 34"). Written by `trainers.py`; the slots come from the middle of the plain',
           '`// FREE` ones today and get picked again at install time (`dev_scripts/trainer_slots/check_free.py`). No rematches.',
           'Overworld sprites are Emerald\'s only: Cooltrainers use MAN_3 and WOMAN_5, as vanilla Route 111, because the Cooltrainer',
           'sprites are FRLG-only and crash a map.', '',

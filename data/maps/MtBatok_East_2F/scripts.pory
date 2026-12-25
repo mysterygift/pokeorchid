@@ -7,9 +7,6 @@ mapscripts MtBatok_East_2F_MapScripts {
     }
 }
 
-script MtBatok_East_2F_EventScript_PlaceholderSign {
-    msgbox(format("Mt. Batok east 2F (from Faber Town). Placeholder map."), MSGBOX_SIGN)
-}
 
 // --- route_people.py (generated) ---
 
@@ -17,3 +14,48 @@ script MtBatok_East_2F_EventScript_Route1 {
     msgbox(format("I'm training on the mountain like Meru does. Ow, my toes."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_East_2F_EventScript_Teo {
+    trainerbattle_single(TRAINER_TEO, MtBatok_East_2F_Text_TeoIntro, MtBatok_East_2F_Text_TeoDefeat)
+    msgbox(format("Behind the boulders up there, the cave keeps climbing."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_2F_Text_TeoIntro {
+    format("These tunnels are ancient! Let's see if you are too!")
+}
+
+text MtBatok_East_2F_Text_TeoDefeat {
+    format("Not ancient. Just good.")
+}
+
+script MtBatok_East_2F_EventScript_Ismail {
+    trainerbattle_single(TRAINER_ISMAIL, MtBatok_East_2F_Text_IsmailIntro, MtBatok_East_2F_Text_IsmailDefeat)
+    msgbox(format("Meru says the summit has the best air in Tosa."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_2F_Text_IsmailIntro {
+    format("I came from Faber Town to train. Face me!")
+}
+
+text MtBatok_East_2F_Text_IsmailDefeat {
+    format("Back to Meru for more lessons...")
+}
+
+script MtBatok_East_2F_EventScript_Vijay {
+    trainerbattle_single(TRAINER_VIJAY, MtBatok_East_2F_Text_VijayIntro, MtBatok_East_2F_Text_VijayDefeat)
+    msgbox(format("Ever seen a Torkoal sneeze? Smoke everywhere."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_2F_Text_VijayIntro {
+    format("Hot rocks, hot Pokémon! You'll feel the heat!")
+}
+
+text MtBatok_East_2F_Text_VijayDefeat {
+    format("Cooled right down.")
+}
+// --- end G19 ---

@@ -1,8 +1,5 @@
 mapscripts MtBatok_1F_MapScripts {}
 
-script MtBatok_1F_EventScript_PlaceholderSign {
-    msgbox(format("Mt. Batok 1F (from Route 302). Placeholder map."), MSGBOX_SIGN)
-}
 
 // --- route_people.py (generated) ---
 
@@ -10,3 +7,48 @@ script MtBatok_1F_EventScript_Route1 {
     msgbox(format("Mt. Batok goes up three floors to Faber Town. Mind the loose rocks!"), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_1F_EventScript_Darren {
+    trainerbattle_single(TRAINER_DARREN_BATOK, MtBatok_1F_Text_DarrenIntro, MtBatok_1F_Text_DarrenDefeat)
+    msgbox(format("Cave air is nice and cool, right?"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_1F_Text_DarrenIntro {
+    format("I camp up here every school holiday!")
+}
+
+text MtBatok_1F_Text_DarrenDefeat {
+    format("Aiyoh, my tent pegs are shaking.")
+}
+
+script MtBatok_1F_EventScript_Rahim {
+    trainerbattle_single(TRAINER_RAHIM, MtBatok_1F_Text_RahimIntro, MtBatok_1F_Text_RahimDefeat)
+    msgbox(format("Faber Town's up the ladders. Three floors."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_1F_Text_RahimIntro {
+    format("Mind your step! Batok's floor is all loose stones.")
+}
+
+text MtBatok_1F_Text_RahimDefeat {
+    format("Steady on, you've got good footing.")
+}
+
+script MtBatok_1F_EventScript_MeiLing {
+    trainerbattle_single(TRAINER_MEI_LING_BATOK, MtBatok_1F_Text_MeiLingIntro, MtBatok_1F_Text_MeiLingDefeat)
+    msgbox(format("The lake's so pretty. Shame I can't swim it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_1F_Text_MeiLingIntro {
+    format("Packed my lunch, now I need a battle!")
+}
+
+text MtBatok_1F_Text_MeiLingDefeat {
+    format("Okay, okay, you win. Want a curry puff?")
+}
+// --- end G19 ---

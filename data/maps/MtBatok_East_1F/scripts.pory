@@ -43,9 +43,6 @@ script MtBatok_East_1F_EventScript_StrengthHiker {
     release
 }
 
-script MtBatok_East_1F_EventScript_PlaceholderSign {
-    msgbox(format("Mt. Batok east 1F (to Route 307). Placeholder map."), MSGBOX_SIGN)
-}
 
 // --- route_people.py (generated) ---
 
@@ -53,3 +50,62 @@ script MtBatok_East_1F_EventScript_Route1 {
     msgbox(format("This side of Mt. Batok comes out on Route 307."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_East_1F_EventScript_Arif {
+    trainerbattle_single(TRAINER_ARIF, MtBatok_East_1F_Text_ArifIntro, MtBatok_East_1F_Text_ArifDefeat)
+    msgbox(format("The hiker by the river taught me to push rocks."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_1F_Text_ArifIntro {
+    format("You moved those boulders? Then you're worth a fight!")
+}
+
+text MtBatok_East_1F_Text_ArifDefeat {
+    format("Strong arms AND strong Pokémon.")
+}
+
+script MtBatok_East_1F_EventScript_Lim {
+    trainerbattle_single(TRAINER_LIM_BATOK, MtBatok_East_1F_Text_LimIntro, MtBatok_East_1F_Text_LimDefeat)
+    msgbox(format("The way up is long. Rest when you need to."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_1F_Text_LimIntro {
+    format("I've walked this mountain fifty years. Show me your stride.")
+}
+
+text MtBatok_East_1F_Text_LimDefeat {
+    format("Your stride is longer than mine now.")
+}
+
+script MtBatok_East_1F_EventScript_Siti {
+    trainerbattle_single(TRAINER_SITI_BATOK, MtBatok_East_1F_Text_SitiIntro, MtBatok_East_1F_Text_SitiDefeat)
+    msgbox(format("Surf the river and you'll find more of the cave."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_1F_Text_SitiIntro {
+    format("The river down here is my favourite spot. Battle?")
+}
+
+text MtBatok_East_1F_Text_SitiDefeat {
+    format("Well fought. The river agrees.")
+}
+
+script MtBatok_East_1F_EventScript_Muthu {
+    trainerbattle_single(TRAINER_MUTHU_BATOK, MtBatok_East_1F_Text_MuthuIntro, MtBatok_East_1F_Text_MuthuDefeat)
+    msgbox(format("Past here the mountain only goes up."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_1F_Text_MuthuIntro {
+    format("Rock Pokémon sleep by the door. Did you wake them?")
+}
+
+text MtBatok_East_1F_Text_MuthuDefeat {
+    format("You're tougher than a Gigalith!")
+}
+// --- end G19 ---

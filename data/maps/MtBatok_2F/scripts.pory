@@ -1,8 +1,5 @@
 mapscripts MtBatok_2F_MapScripts {}
 
-script MtBatok_2F_EventScript_PlaceholderSign {
-    msgbox(format("Mt. Batok 2F. Placeholder map."), MSGBOX_SIGN)
-}
 
 // --- route_people.py (generated) ---
 
@@ -10,3 +7,62 @@ script MtBatok_2F_EventScript_Route1 {
     msgbox(format("I think I'm lost. Is up this way?"), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_2F_EventScript_Ravi {
+    trainerbattle_single(TRAINER_RAVI_BATOK, MtBatok_2F_Text_RaviIntro, MtBatok_2F_Text_RaviDefeat)
+    msgbox(format("Deep inside, the rock is warmer still."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_2F_Text_RaviIntro {
+    format("It's warm in here. My Pokémon like it warm!")
+}
+
+text MtBatok_2F_Text_RaviDefeat {
+    format("Fizzled out...")
+}
+
+script MtBatok_2F_EventScript_HockSeng {
+    trainerbattle_single(TRAINER_HOCK_SENG, MtBatok_2F_Text_HockSengIntro, MtBatok_2F_Text_HockSengDefeat)
+    msgbox(format("Somebody climbed this mountain long before us."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_2F_Text_HockSengIntro {
+    format("Old marks on these walls! Don't step on my notes!")
+}
+
+text MtBatok_2F_Text_HockSengDefeat {
+    format("My notes! Never mind, I'll redo them.")
+}
+
+script MtBatok_2F_EventScript_Azman {
+    trainerbattle_single(TRAINER_AZMAN, MtBatok_2F_Text_AzmanIntro, MtBatok_2F_Text_AzmanDefeat)
+    msgbox(format("If you're going to Meru's Gym, punch harder than me."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_2F_Text_AzmanIntro {
+    format("Meru's students train on these slopes. Hup!")
+}
+
+text MtBatok_2F_Text_AzmanDefeat {
+    format("Hup... ow.")
+}
+
+script MtBatok_2F_EventScript_Priya {
+    trainerbattle_single(TRAINER_PRIYA_BATOK, MtBatok_2F_Text_PriyaIntro, MtBatok_2F_Text_PriyaDefeat)
+    msgbox(format("There's a little room above the falls. No way up for me."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_2F_Text_PriyaIntro {
+    format("The waterfall's so loud! Let's battle over it!")
+}
+
+text MtBatok_2F_Text_PriyaDefeat {
+    format("You win! I couldn't hear myself think.")
+}
+// --- end G19 ---
