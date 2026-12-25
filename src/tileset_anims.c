@@ -45,6 +45,7 @@ static void TilesetAnim_TimahGym(u16);
 static void TilesetAnim_SeviiWhirl(u16);
 static void TilesetAnim_CorralGym(u16);
 static void TilesetAnim_BattlePark(u16);
+static void TilesetAnim_BuraCity(u16);
 static void TilesetAnim_MoongroveGym(u16);
 static void TilesetAnim_Cave(u16);
 static void TilesetAnim_EliteFour(u16);
@@ -536,6 +537,46 @@ const u16 *const gTilesetAnims_BattlePark_Wheel[] = {
     gTilesetAnims_BattlePark_Wheel_Frame16,
     gTilesetAnims_BattlePark_Wheel_Frame17
 };
+
+// Orchid: the TV studio's marquee lights in gTileset_BuraCity (dev_scripts/tv_studio/install.py)
+const u16 gTilesetAnims_BuraCity_Marquee_Frame0[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/00.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame1[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/01.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame2[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/02.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame3[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/03.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame4[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/04.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame5[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/05.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame6[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/06.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame7[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/07.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame8[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/08.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame9[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/09.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame10[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/10.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame11[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/11.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame12[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/12.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame13[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/13.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame14[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/14.png", ".4bpp");
+const u16 gTilesetAnims_BuraCity_Marquee_Frame15[] = INCGFX_U16("data/tilesets/secondary/bura_city/anim/marquee/15.png", ".4bpp");
+
+const u16 *const gTilesetAnims_BuraCity_Marquee[] = {
+    gTilesetAnims_BuraCity_Marquee_Frame0,
+    gTilesetAnims_BuraCity_Marquee_Frame1,
+    gTilesetAnims_BuraCity_Marquee_Frame2,
+    gTilesetAnims_BuraCity_Marquee_Frame3,
+    gTilesetAnims_BuraCity_Marquee_Frame4,
+    gTilesetAnims_BuraCity_Marquee_Frame5,
+    gTilesetAnims_BuraCity_Marquee_Frame6,
+    gTilesetAnims_BuraCity_Marquee_Frame7,
+    gTilesetAnims_BuraCity_Marquee_Frame8,
+    gTilesetAnims_BuraCity_Marquee_Frame9,
+    gTilesetAnims_BuraCity_Marquee_Frame10,
+    gTilesetAnims_BuraCity_Marquee_Frame11,
+    gTilesetAnims_BuraCity_Marquee_Frame12,
+    gTilesetAnims_BuraCity_Marquee_Frame13,
+    gTilesetAnims_BuraCity_Marquee_Frame14,
+    gTilesetAnims_BuraCity_Marquee_Frame15
+};
+
+#define BURA_MARQUEE_SLOT    1 // first moving tile in gTileset_BuraCity
+#define BURA_MARQUEE_TILES   8
 
 #define BATTLE_PARK_WHEEL_SLOT   299 // first moving tile in gTileset_BattlePark
 #define BATTLE_PARK_WHEEL_TILES  197
@@ -1231,6 +1272,13 @@ void InitTilesetAnim_BattlePark(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_BattlePark;
 }
 
+void InitTilesetAnim_BuraCity(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 8 * ARRAY_COUNT(gTilesetAnims_BuraCity_Marquee);
+    sSecondaryTilesetAnimCallback = TilesetAnim_BuraCity;
+}
+
 void InitTilesetAnim_CorralGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -1593,6 +1641,12 @@ static void TilesetAnim_BattlePark(u16 timer)
 {
     if (timer % 8 == 6) // when gTileset_General's animations are idle
         AppendTilesetAnimToBuffer(gTilesetAnims_BattlePark_Wheel[timer / 8], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + BATTLE_PARK_WHEEL_SLOT)), BATTLE_PARK_WHEEL_TILES * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_BuraCity(u16 timer)
+{
+    if (timer % 8 == 6) // when gTileset_General's animations are idle
+        AppendTilesetAnimToBuffer(gTilesetAnims_BuraCity_Marquee[timer / 8], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + BURA_MARQUEE_SLOT)), BURA_MARQUEE_TILES * TILE_SIZE_4BPP);
 }
 
 // Orchid: Marina's two waterfalls, the Sootopolis Gym's frames in tiles 1-20 of gTileset_CorralGym

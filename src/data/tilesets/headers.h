@@ -2982,3 +2982,27 @@ const struct Tileset gTileset_BattleGardenPavilion =
     .metatileAttributes = gMetatileAttributes_BattleGardenPavilion,
     .callback = NULL,
 };
+
+// Bura City and Route 309: gTileset_TosaPort with the TV studio (same ids and tile slots for everything TosaPort's maps use here)
+const struct Tileset gTileset_BuraCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BuraCity,
+    .palettes = gTilesetPalettes_BuraCity,
+    .metatiles = gMetatiles_BuraCity,
+    .metatileAttributes = gMetatileAttributes_BuraCity,
+    .callback = InitTilesetAnim_BuraCity,
+};
+
+// Inside the Bura City TV studio (primary gTileset_Building)
+const struct Tileset gTileset_TVStudio =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TVStudio,
+    .palettes = gTilesetPalettes_TVStudio,
+    .metatiles = gMetatiles_TVStudio,
+    .metatileAttributes = gMetatileAttributes_TVStudio,
+    .callback = NULL,
+};

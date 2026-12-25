@@ -93,6 +93,7 @@ static const u8 sDoorAnimTiles_PokeMartLit[] = INCGFX_U8("graphics/door_anims/po
 static const u8 sDoorAnimTiles_JuranCasinoFront[] = INCGFX_U8("graphics/door_anims/juran_casino_front.png", ".4bpp");
 static const u8 sDoorAnimTiles_JuranCasinoSide[] = INCGFX_U8("graphics/door_anims/juran_casino_side.png", ".4bpp");
 static const u8 sDoorAnimTiles_LeagueSummit[] = INCGFX_U8("graphics/door_anims/league_summit.png", ".4bpp");
+static const u8 sDoorAnimTiles_BuraTVStudio[] = INCGFX_U8("graphics/door_anims/bura_tv_studio.png", ".4bpp"); // dev_scripts/tv_studio/install.py
 static const u8 sDoorAnimTiles_VictoryVillage[] = INCGFX_U8("graphics/door_anims/victory_village.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokemonLeague[] = INCGFX_U8("graphics/door_anims/pokemon_league.png", ".4bpp");
 static const u16 sDoorNullPalette20[16] = {};
@@ -284,6 +285,7 @@ static const u8 sDoorAnimPalettes_FallarborLightRoof[] = {7, 7, 7, 7, 7, 7, 7, 7
 static const u8 sDoorAnimPalettes_Lilycove[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_Oldale[] = {10, 10, 9, 9, 9, 9, 9, 9};
 static const u8 sDoorAnimPalettes_Mossdeep[] = {9, 9, 1, 1, 1, 1, 1, 1};
+static const u8 sDoorAnimPalettes_BuraTVStudio[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_JuranCasino[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_LeagueSummit[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_PokemonLeague[] = {8, 8, 8, 8, 8, 8, 8, 8};
@@ -937,6 +939,39 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_ColdStorage,
         .palettes = sDoorAnimPalettes_ColdStorage
+    },
+    // Bura City's copy of gTileset_TosaPort keeps the same doors, and adds the TV studio's
+    {
+        .metatileNum = METATILE_Slateport_Door,
+        .tileset = &gTileset_BuraCity,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Slateport,
+        .palettes = sDoorAnimPalettes_Slateport
+    },
+    {
+        .metatileNum = METATILE_Slateport_Door_BattleTent,
+        .tileset = &gTileset_BuraCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_BattleTent,
+        .palettes = sDoorAnimPalettes_BattleTent
+    },
+    {
+        .metatileNum = METATILE_Slateport_ColdStorage_Door,
+        .tileset = &gTileset_BuraCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_ColdStorage,
+        .palettes = sDoorAnimPalettes_ColdStorage
+    },
+    {
+        .metatileNum = METATILE_BuraCity_Door_TVStudio,
+        .tileset = &gTileset_BuraCity,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_BuraTVStudio,
+        .palettes = sDoorAnimPalettes_BuraTVStudio
     },
     // Changu Airport's tileset keeps the first door, and has the Orchard Avenue building where the Cold Storage was
     {

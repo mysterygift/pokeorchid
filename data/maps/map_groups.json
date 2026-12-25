@@ -27,7 +27,8 @@
     "gMapGroup_DesalinationPlant",
     "gMapGroup_PowerPlant",
     "gMapGroup_SeviiLeague",
-    "gMapGroup_MarlinCo"
+    "gMapGroup_MarlinCo",
+    "gMapGroup_BuraTVStudio"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -813,5 +814,11 @@
     "IndustrialPark_Unit3",
     "IndustrialPark_Unit1",
     "IndustrialPark_Unit1_Office"
+  ],
+  "gMapGroup_BuraTVStudio": [
+    "BuraCity_TVStudio_1F",
+    "BuraCity_TVStudio_2F",
+    "BuraCity_TVStudio_3F",
+    "BuraCity_TVStudio_Lift"
   ]
 }

@@ -749,3 +749,9 @@ const u16 gMetatileAttributes_BattleGarden[] = INCBIN_U16("data/tilesets/seconda
 // Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
 const u16 gMetatiles_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatiles.bin");
 const u16 gMetatileAttributes_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatile_attributes.bin");
+
+const u16 gMetatiles_BuraCity[] = INCBIN_U16("data/tilesets/secondary/bura_city/metatiles.bin");
+const u16 gMetatileAttributes_BuraCity[] = INCBIN_U16("data/tilesets/secondary/bura_city/metatile_attributes.bin");
+
+const u16 gMetatiles_TVStudio[] = INCBIN_U16("data/tilesets/secondary/tv_studio/metatiles.bin");
+const u16 gMetatileAttributes_TVStudio[] = INCBIN_U16("data/tilesets/secondary/tv_studio/metatile_attributes.bin");

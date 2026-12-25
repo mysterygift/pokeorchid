@@ -1597,3 +1597,11 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/BattleGarden_Rainforest/scripts.inc"
 	.include "data/maps/BattleGarden_OrchidGarden/scripts.inc"
 	.include "data/maps/BattleGarden_Glasshouse/scripts.inc"
+
+	.include "data/maps/BuraCity_TVStudio_1F/scripts.inc"
+
+	.include "data/maps/BuraCity_TVStudio_2F/scripts.inc"
+
+	.include "data/maps/BuraCity_TVStudio_3F/scripts.inc"
+
+	.include "data/maps/BuraCity_TVStudio_Lift/scripts.inc"
