@@ -14442,21 +14442,21 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_LavaCookieAndLetter,
     },
 
-    [ITEM_DEVON_PARTS] =
+    [ITEM_RELAY] = // Orchid: was Devon Parts, which nobody gives
     {
-        .name = ITEM_NAME("Devon Parts"),
-        .pluralName = ITEM_PLURAL_NAME("Devon Parts"),
+        .name = ITEM_NAME("Relay"),
+        .pluralName = ITEM_PLURAL_NAME("Relays"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A package that\n"
-            "contains Devon's\n"
-            "machine parts."),
+            "Celio's new relay\n"
+            "for Ember Spa. It\n"
+            "goes in one way."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_DevonParts,
-        .iconPalette = gItemIconPalette_DevonParts,
+        .iconPic = gItemIcon_Electirizer,
+        .iconPalette = gItemIconPalette_Electirizer,
     },
 
     [ITEM_GO_GOGGLES] =
