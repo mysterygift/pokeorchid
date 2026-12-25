@@ -2874,3 +2874,15 @@ const struct Tileset gTileset_SeviiEmber =
     .metatileAttributes = gMetatileAttributes_SeviiEmber,
     .callback = InitTilesetAnim_Lavaridge,
 };
+
+// The visitor centre's room at Kantu Falls (dev_scripts/water_plant/install_centre.py): sheet 14, with the right half of the back wall bare for Professor Palm's findings
+const struct Tileset gTileset_KantuFallsVisitorCentre =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_KantuFallsVisitorCentre,
+    .palettes = gTilesetPalettes_KantuFallsVisitorCentre,
+    .metatiles = gMetatiles_KantuFallsVisitorCentre,
+    .metatileAttributes = gMetatileAttributes_KantuFallsVisitorCentre,
+    .callback = NULL,
+};

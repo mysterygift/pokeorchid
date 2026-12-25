@@ -11,8 +11,8 @@ Badge (phase W4).
 
 ## Still open
 
-Nothing in this plan waits for an answer except section 10 (the Deoxys and Jirachi voyage), which is an idea for the owner
-to react to.
+Nothing in this plan waits for an answer now. Section 10 (Jirachi and Deoxys) was decided on 25 December, with three small
+points to settle while building.
 
 **Decided later on 18 December:** Palm's quests give a mix of A and B below: mostly new lines from people and nudges
 towards side adventures round the region, and sometimes a Ranger opening a new area with different Pokémon. The League
@@ -111,6 +111,9 @@ people queueing for things that have nothing to do with the player.
   second way in, so nobody needs the farm to reach the ending.
 - The petition's result could later move indoors here, with Quek, once City Hall exists (agreed with the water plant
   session).
+- **The Import License** (the owner, 25 December): a key item given here to the Champion of Tosa, as one of the
+  Champion's privileges. It's the in-game answer to how Pokémon from Sevii and Holon are allowed into Tosa. Where it's
+  checked, and what happens without it, is still to be decided.
 
 ## 4. Bura City's library (decided)
 
@@ -279,7 +282,7 @@ are set in Holon. Worth using, to be checked against the cards themselves:
   Circle.
 - **Crystal Guardians:** Pokémon with crystal bodies that take in any kind of energy.
 - **Dragon Frontiers:** Holon's Delta dragons.
-- **Holon Phantoms** featured Deoxys, but **Deoxys isn't used in Holon** (decided). It may get an event of its own (section 10).
+- **Holon Phantoms** featured Deoxys, but **Deoxys isn't used in Holon** (decided). It gets an event of its own on Six Island (section 10).
 
 ### How you find it
 
@@ -295,6 +298,12 @@ are set in Holon. Worth using, to be checked against the cards themselves:
 **This changes Tycoon Pak's first part (P1),** which is built: Delta Pokémon are sold in Tosa there, and Holon's word comes
 from Stern at the end of it. P1 needs a new middle with no Delta Pokémon in it. Pak's link to Holon stays, as the money
 behind Faba's tower, found in Faba's papers in Pak's last part (P2).
+
+**The receipt is a key item** (the owner, 25 December). Today P1's three receipts are only flags. When P1 gets its new
+middle, the receipt goes in the Key Items pocket, so the player can look at it.
+
+**Both new key items need ids.** The item list has no free ids (HM05 took the last change of this kind, becoming
+Whirlpool), so each takes the place of an unused vanilla key item.
 
 ### The places
 
@@ -314,23 +323,44 @@ would ever take it all.
 **Afterwards:** the fields green again, both caves stay open with their Pokémon, Cynthia's battle at the lake can happen,
 and Faba gets away, which is how he turns up on Sevii.
 
-## 10. A Wavebreak voyage for Deoxys and Jirachi (an idea, 18 December)
+## 10. Jirachi on Mt. Batok, and Deoxys on Six Island (decided, 25 December)
 
-The owner is open to a new event among the old sailor's voyages from Wavebreak Town, with **Deoxys, Jirachi, the Wish Tag
-(or a wishing rock) and the moon.** Nothing is planned yet. A starting point to react to:
+The Wavebreak voyage idea is dropped. **The owner's story, 25 December:**
 
-- An old Wish Tag turns up, and the old sailor knows a rock far out at sea where people used to leave wishes on the night
-  of a full moon.
-- On a full-moon night (the game's clock) the voyage goes there. Jirachi wakes to grant one wish, and something answers
-  from the sky. Deoxys lands, drawn by the same light.
-- Jirachi can be caught that night, and Deoxys is battled or caught on the rock afterwards.
+**Jirachi and the White Rock**
+- **Mt. Batok gets taller.** The cave system past Faber Town (Mt. Batok's east side, `MtBatok_East_2F` and `_East_1F`)
+  gains more floors. The path winds in and out of the mountain, inside and then along the outside, more and more as the
+  player climbs to the top.
+- **On the way up, an optional fork** ends at a **white rock, a wishing rock,** outside on the mountain near the top.
+- **The Wish Tag** is a key item. An NPC on the Battle Resort Boardwalk gives it once all the Tycoons are beaten (Lee,
+  Choi and Pak).
+- **Bring the Wish Tag to the White Rock:** the screen flashes white, Jirachi slowly floats down, and the player can
+  battle and catch it.
+- The east side is shut by rock Pokémon until the fifth Badge (section 2), so the new floors sit behind that block.
+
+**Deoxys and the meteorite**
+- **A meteorite crashes onto the south of Six Island.** What sets it off is still to be decided.
+- At the crash site, the **triangle puzzle** from Birth Island is recreated: a triangle that moves when touched, until it
+  stops in the right place. The map is gone from this game, but its code is still there (`DoDeoxysRockInteraction` in
+  `src/field_specials.c`).
+- **Four battles, one per form.** The player beats Deoxys's Attack, Defense and Speed Forms first, and none of these
+  can be caught. Then it comes back in its Normal Form, and that one can be caught.
+- **Blocking Poké Balls:** wild battles have a switch for this already, `WE_FLAG_NO_CATCHING` in
+  `include/config/wild_encounter.h`. It's set to 0 (off) today, so it needs one of the free flags. Set it for the
+  first three battles and clear it for the last. Trainer battles already refuse Poké Balls.
+
+**Still to decide while building:** which map on Six Island's south takes the crater; what makes the meteorite fall; and
+whether a form that is fainted or run from comes back the same way.
+
+**Item ids:** the Wish Tag needs one, and there are none free, so it takes the place of an unused vanilla key item (like
+the Import License and the receipt in section 9).
 
 ## Order of building
 
 | Phase | What | Waits for |
 |---|---|---|
 | **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, with its east side blocked by rock Pokémon at both ends until the fifth Badge, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is on dev from the Sevii session (S11) | Nothing |
-| **G3** | City Hall, mostly for world building, and the evening with the key card | Mockups |
+| **G3** | City Hall, mostly for world building, the evening with the key card, and the Import License for the Champion | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |
 | **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings | W7 for the findings wall |
@@ -343,7 +373,7 @@ The owner is open to a new event among the old sailor's voyages from Wavebreak T
 | **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
 | **G15** | Holon, the places: Mirage Forest's weather paths, the village, the lake's pillars and both caves | G14, and mockups for the caves |
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
-| **G17** | The Wavebreak voyage for Deoxys and Jirachi | The owner's go-ahead on section 10 |
+| **G17** | Jirachi: Mt. Batok's taller east side, the White Rock and the Wish Tag. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
 
 ## To check while building
 

@@ -261,7 +261,8 @@ def wall(m):
                 p[x, y] = kit.recolour(kit.meta(PP, 0x202), SHADE).getpixel((x % 16, y % 16))
 
 
-def room(people=True):
+def room(people=True, windows=(3, 14)):
+    """windows: where they go on the back wall. The game has only the left one, and keeps the right half of the wall bare for Professor Palm's findings"""
     m = Hall(21, 16)
     wall(m)
     for x, y in [(x, y) for y in range(5, 15) for x in range(6, 15) if y in (5, 10) or x in (6, 14) and y < 11 or 9 <= x <= 11 and y > 10]:
@@ -274,7 +275,7 @@ def room(people=True):
     display(m, "cave", 1, 8, 4, 3, ((34, 33), (6, 24)))
     display(m, "reef", 16, 9, 4, 3, ((16, 27), (38, 24)))
     m.art(names(), 9 * 16, 10, ("names",))                        # the petition, framed, over the model it's about
-    for x in (3, 14):
+    for x in windows:
         m.art(window(), x * 16 + 8, 8, ("window",))
     for x in (0, 7, 13, 20):
         pot(m, x, 2)

@@ -487,6 +487,7 @@ enum
     OBJ_EVENT_GFX_WISP,           // Orchid: the spirits of Five Island (dev_scripts/sevii/things.py)
     OBJ_EVENT_GFX_BIG_COUNTER,    // Orchid: the counter under Resort Gorgeous: facing down it's on, facing up it's off (dev_scripts/sevii/things.py)
     OBJ_EVENT_GFX_LOOKER,         // Orchid: the international police (dev_scripts/sevii/looker.py)
+    OBJ_EVENT_GFX_COURTNEY_PLAIN, // Orchid: Courtney out of uniform, woman_5 in her colours (dev_scripts/water_plant/centre.py)
     OBJ_EVENT_GFX_CASSIA,         // Orchid: Cassia, the Pike Mistress (dev_scripts/sevii/cassia.py)
     NUM_OBJ_EVENT_GFX,
 };
@@ -726,7 +727,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_WISP                    0x1172 // Orchid: the spirits of Five Island (dev_scripts/sevii/things.py)
 #define OBJ_EVENT_PAL_TAG_BIG_COUNTER             0x1173 // Orchid: the counter under Resort Gorgeous: facing down it's on, facing up it's off (dev_scripts/sevii/things.py)
 #define OBJ_EVENT_PAL_TAG_LOOKER                  0x1174 // Orchid: the international police (dev_scripts/sevii/looker.py)
-#define OBJ_EVENT_PAL_TAG_CASSIA                  0x1175 // Orchid: Cassia, the Pike Mistress (dev_scripts/sevii/cassia.py)
+#define OBJ_EVENT_PAL_TAG_COURTNEY_PLAIN          0x1175 // Orchid: Courtney out of uniform (dev_scripts/water_plant/centre.py)
+#define OBJ_EVENT_PAL_TAG_CASSIA                  0x1176 // Orchid: Cassia, the Pike Mistress (dev_scripts/sevii/cassia.py)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 // This + localId is used as the tileTag

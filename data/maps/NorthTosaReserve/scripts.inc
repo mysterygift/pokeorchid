@@ -402,9 +402,9 @@ NorthTosaReserve_EventScript_Ranger_Text_6:
 NorthTosaReserve_EventScript_Ranger_Text_7:
 # 44 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "Rangers patrol the Tosa Reserve to\n"
-	.string "protect the native Pokémon. Lately we\l"
-	.string "spend most of our time tracking\l"
-	.string "invasive species.$"
+	.string "protect the native Pokémon.\p"
+	.string "Lately we spend most of our time\n"
+	.string "tracking invasive species.$"
 
 NorthTosaReserve_EventScript_Scientist_Text_0:
 # 54 "data/maps/NorthTosaReserve/scripts.pory"
@@ -439,8 +439,8 @@ NorthTosaReserve_EventScript_Scientist_Text_5:
 NorthTosaReserve_EventScript_Scientist_Text_6:
 # 67 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "Professor Palm asked me to count the\n"
-	.string "Pokémon here. The numbers keep\l"
-	.string "changing every year.$"
+	.string "Pokémon here.\p"
+	.string "The numbers keep changing every year.$"
 
 NorthTosaReserve_EventScript_OfficialM_Text_0:
 # 73 "data/maps/NorthTosaReserve/scripts.pory"

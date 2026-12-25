@@ -49,6 +49,7 @@ For Pak's last battle, or anything else that comes after:
 - **`VAR_CHOI_TIKSI`** (0x40BB) is 2 after the battle and 3 once Lian's awake. Nothing uses 4.
 - **Choi is under arrest,** on Captain Stern's ship and then in Tosa. Choi had no way out, didn't try one, and said the player's carrots were very good. Choi never mentions Pak. The officer does mention the casino.
 - **Torrent's boats** are tied up in the cove and Stern has the keys, so nobody else can buy them.
+- **The cove empties** once Choi is arrested (`FLAG_TYCOON_CHOI_FINISHED`, the owner, 25 December): the Torrent grunts, the crates and Gentleman Ambrose are gone the next time the player comes in, in the cove and the sea cave. The sailors Corwin and Tully, the boat and any item balls stay.
 - **The grunts** say Matt is locked up and Shelly has gone straight.
 - **Darkrai and Cresselia** aren't caught or battled here. Both are still on their islands, as `src/voyages.c` has them.
 - **Furong goes back to normal,** with a new line from nearly everybody. Fen puts his whole name on the pier.

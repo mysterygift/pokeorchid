@@ -9,13 +9,15 @@ SETS = {
     "tosa_reserve_wells": "The Reserve's wells (dev_scripts/water_plant/install_site.py): gTileset_TosaReserve as North Tosa Reserve uses it, with the wells at every stage",
     "kantu_cave_ice": "Kantu Cave's three new rooms (dev_scripts/water_plant/install_cave.py): the blocks of gTileset_Cave they use, with heaters, warm pools, icicles and the Spring",
     "kantu_cave_opened": "Kantu Cave's first room from stage 5 (dev_scripts/water_plant/install_cave.py): the blocks of gTileset_Cave it uses, with the opening melted in its back wall and Team Torrent's machines",
+    "kantu_falls_visitor_centre": "The visitor centre's room at Kantu Falls (dev_scripts/water_plant/install_centre.py): sheet 14, with the right half of the back wall bare for Professor Palm's findings",
     "kantu_peak_melting": "Kantu Peak at stage 5 (dev_scripts/water_plant/install_site.py): gTileset_KantuPeak, with the ice caps melting",
 }
 MAPS = {"KantuFalls": (65, 84, {"Pegs": "kantu_falls_digging", "Digging": "kantu_falls_digging", "Building": "kantu_falls_building", "WarmRiver": "kantu_falls_river", "Stopped": "kantu_falls_river", "Centre": "kantu_falls_centre"}),
         "NorthTosaReserve": (40, 100, {k: "tosa_reserve_wells" for k in ("Pegs", "Digging", "Wells", "WarmPonds", "FilledIn")}),
         "KantuPeak": (58, 60, {"Melting": "kantu_peak_melting"}),
-        "KantuCave": (None, None, {"Galleries": "kantu_cave_ice", "MeltHall": "kantu_cave_ice", "Spring": "kantu_cave_ice", "Opened": "kantu_cave_opened"})}
-ROOM_SIZES = {"Galleries": (27, 33), "MeltHall": (35, 33), "Spring": (23, 26), "Opened": (19, 16)}         # the cave's rooms, as melt_hall.py and cave.py draw them
+        "KantuCave": (None, None, {"Galleries": "kantu_cave_ice", "MeltHall": "kantu_cave_ice", "Spring": "kantu_cave_ice", "Opened": "kantu_cave_opened"}),
+        "KantuFalls ": (None, None, {"VisitorCentre": "kantu_falls_visitor_centre"})}                      # the space: one more key for the same map's rooms
+ROOM_SIZES = {"Galleries": (27, 33), "MeltHall": (35, 33), "Spring": (23, 26), "Opened": (19, 16), "VisitorCentre": (21, 16)}         # the cave's rooms, as melt_hall.py and cave.py draw them
 camel = lambda s: "".join(w.title() for w in s.split("_"))
 snake = lambda s: re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", s).upper()
 
@@ -47,6 +49,7 @@ def main():
     have = {l.get("id") for l in json.loads(t)["layouts"]}
     for m, (w, h, looks) in MAPS.items():
         for k, s in looks.items():
+            m = m.strip()
             i, f = "LAYOUT_%s_%s" % (snake(m), snake(k)), "data/layouts/%s_%s" % (m, k)
             if i in have or not os.path.isdir(f):
                 continue

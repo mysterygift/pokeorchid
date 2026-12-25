@@ -15,6 +15,6 @@ script KantuCave_Galleries_EventScript_Grunt1 {
 }
 
 script KantuCave_Galleries_EventScript_Grunt2 {
-    trainerbattle_single(TRAINER_GRUNT_KANTU_CAVE_2, format("Courtney is further in, and she said nobody gets through. That includes you!"), format("Well, that includes me now."))
-    msgbox(format("She wanted a heater in every room. I didn't ask why, but I can hear the ice dripping."), MSGBOX_AUTOCLOSE)
+    trainerbattle_single(TRAINER_GRUNT_KANTU_CAVE_2, format("Courtney is further in, and she said nobody gets through.\pThat includes you!"), format("Well, that includes me now."))
+    msgbox(format("She wanted a heater in every room.\pI didn't ask why, but I can hear the ice dripping."), MSGBOX_AUTOCLOSE)
 }

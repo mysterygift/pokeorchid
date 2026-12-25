@@ -8497,3 +8497,22 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokemonBreederF = 
     .anims = sAnimTable_Standard,
     .images = sPicTable_PokemonBreederF,
 };
+
+// Orchid: Courtney out of uniform at the visitor centre. Woman 5's frames in a palette of her own (dev_scripts/water_plant/centre.py)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CourtneyPlain = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_COURTNEY_PLAIN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Woman5,
+};

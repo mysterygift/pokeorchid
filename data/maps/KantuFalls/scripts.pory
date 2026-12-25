@@ -37,7 +37,7 @@ script KantuFalls_EventScript_OldWoman {
         case WATER_PLANT_OPEN:
             msgbox(format("It's cold again! That's how you know it's the right water."))
         default:
-            msgbox(format("Once or twice a year, the people of Faber Town come to bathe in the falls. The water's full of minerals."))
+            msgbox(format("Once or twice a year, the people of Faber Town come to bathe in the falls.\pThe water's full of minerals."))
     }
     release
 }
@@ -340,7 +340,7 @@ script KantuFalls_EventScript_Ranger {
 // The little sign in front of the site at stage 6, and the Reserve's map board in the same place at stage 7
 script KantuFalls_EventScript_SiteSign {
     if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_COURTNEY_BEATEN) {
-        msgbox(format("Tosa Water Board\nWork here has stopped.\pSee you by the sea."), MSGBOX_SIGN)
+        msgbox(format("Works stopped permanently.\n- Tosa Water Board"), MSGBOX_SIGN)
     }
 }
 
@@ -350,11 +350,9 @@ script KantuFalls_EventScript_MapBoard {
     }
 }
 
-// The building's door. W6c puts the visitor centre's inside behind it
+// The building's door. At stage 7 it opens, and warp 0 behind it is the visitor centre (dev_scripts/water_plant/install_centre.py)
 script KantuFalls_EventScript_Door {
-    if (var(VAR_WATER_PLANT_STATE) == WATER_PLANT_OPEN) {
-        msgbox(format("The doors are shut. Somebody's moving something heavy inside."), MSGBOX_SIGN)
-    } elif (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_BUILDING) {
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_BUILDING && var(VAR_WATER_PLANT_STATE) < WATER_PLANT_OPEN) {
         msgbox(format("The doorway's boarded up."), MSGBOX_SIGN)
     }
 }

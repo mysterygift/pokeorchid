@@ -50,8 +50,8 @@ KantuCave_Galleries_EventScript_Grunt1_Text_2:
 KantuCave_Galleries_EventScript_Grunt2_Text_0:
 # 18 "data/maps/KantuCave_Galleries/scripts.pory"
 	.string "Courtney is further in, and she said\n"
-	.string "nobody gets through. That includes\l"
-	.string "you!$"
+	.string "nobody gets through.\p"
+	.string "That includes you!$"
 
 KantuCave_Galleries_EventScript_Grunt2_Text_1:
 # 18 "data/maps/KantuCave_Galleries/scripts.pory"
@@ -59,6 +59,6 @@ KantuCave_Galleries_EventScript_Grunt2_Text_1:
 
 KantuCave_Galleries_EventScript_Grunt2_Text_2:
 # 19 "data/maps/KantuCave_Galleries/scripts.pory"
-	.string "She wanted a heater in every room. I\n"
-	.string "didn't ask why, but I can hear the ice\l"
+	.string "She wanted a heater in every room.\p"
+	.string "I didn't ask why, but I can hear the ice\n"
 	.string "dripping.$"
