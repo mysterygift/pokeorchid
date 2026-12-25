@@ -27788,3 +27788,13 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Gyrewt[] = INCGFX_U8("graphics/pokemon/gyrewt/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
+    // Merapura: a stand-in drawn from Boncielart's design (dev_scripts/merapura)
+    const u32 gMonFrontPic_Merapura[] = INCGFX_U32("graphics/pokemon/merapura/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_Merapura[] = INCGFX_U32("graphics/pokemon/merapura/back.png", ".4bpp.smol");
+    const u16 gMonPalette_Merapura[] = INCGFX_U16("graphics/pokemon/merapura/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_Merapura[] = INCGFX_U16("graphics/pokemon/merapura/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Merapura[] = INCGFX_U8("graphics/pokemon/merapura/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Merapura[] = INCGFX_U8("graphics/pokemon/merapura/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+

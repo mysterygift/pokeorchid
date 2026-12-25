@@ -1,0 +1,121 @@
+{
+ "category": "Merlion",
+ "types": [
+  "WATER",
+  "STEEL"
+ ],
+ "legendary": true,
+ "stats": {
+  "hp": 100,
+  "atk": 125,
+  "def": 115,
+  "spa": 80,
+  "spd": 105,
+  "spe": 75
+ },
+ "abilities": [
+  "INTIMIDATE",
+  "NONE",
+  "STORM_DRAIN"
+ ],
+ "catchRate": 3,
+ "expYield": 300,
+ "growthRate": "SLOW",
+ "eggGroups": [
+  "NO_EGGS_DISCOVERED"
+ ],
+ "genderFemale": -1,
+ "eggCycles": 120,
+ "height": 30,
+ "weight": 3800,
+ "bodyColor": "WHITE",
+ "chain": 1,
+ "stage": 0,
+ "dex": "It has lain in the mouth of Tosa's harbor\nsince long before there was a harbor.\nIts roar is said to drive storms away.\nIts claws are harder than ship steel.",
+ "role": "bulky physical guardian; Water/Steel legendary at the top of the Tiksi Temple, Lv 75",
+ "frontAnim": "ANIM_GROW_VIBRATE",
+ "backAnim": "BACK_ANIM_SHAKE_GLOW_BLUE",
+ "levelUp": [
+  [
+   1,
+   "LEER"
+  ],
+  [
+   1,
+   "WATER_GUN"
+  ],
+  [
+   1,
+   "METAL_CLAW"
+  ],
+  [
+   1,
+   "BITE"
+  ],
+  [
+   8,
+   "AQUA_JET"
+  ],
+  [
+   16,
+   "IRON_DEFENSE"
+  ],
+  [
+   24,
+   "SCARY_FACE"
+  ],
+  [
+   32,
+   "WATERFALL"
+  ],
+  [
+   40,
+   "METAL_SOUND"
+  ],
+  [
+   48,
+   "IRON_HEAD"
+  ],
+  [
+   56,
+   "CRUNCH"
+  ],
+  [
+   64,
+   "LIQUIDATION"
+  ],
+  [
+   72,
+   "NOBLE_ROAR"
+  ],
+  [
+   80,
+   "WAVE_CRASH"
+  ],
+  [
+   88,
+   "STEEL_BEAM"
+  ]
+ ],
+ "cry": "CRY_MERAPURA",
+ "name": "Merapura",
+ "frontPicSize": [
+  64,
+  64
+ ],
+ "frontPicYOffset": 0,
+ "backPicSize": [
+  64,
+  64
+ ],
+ "backPicYOffset": 0,
+ "enemyMonElevation": 0,
+ "iconPalIndex": 3,
+ "footprint": "paw",
+ "refs": [
+  "suicune",
+  "lugia",
+  "kyogre",
+  "entei"
+ ]
+}
