@@ -1465,8 +1465,8 @@
 #define FLAG_DEFEATED_SOOTOPOLIS_GYM                                0x4F7
 #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
 
-#define FLAG_UNUSED_0x4F9                                           0x4F9 // FREE - vanilla: Unused Flag
-#define FLAG_UNUSED_0x4FA                                           0x4FA // FREE - vanilla: Unused Flag
+#define FLAG_TIKSI_RACE_WON                                         0x4F9 // Orchid G11: beat Bram's old Sneasler up Base Camp's practice wall (was FLAG_UNUSED_0x4F9)
+#define FLAG_TIKSI_RACE_RECORD                                      0x4FA // Orchid G11: beat her again, when she went all out (was FLAG_UNUSED_0x4FA)
 
 #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB
 #define FLAG_DEFEATED_ELITE_4_PHOEBE                                0x4FC

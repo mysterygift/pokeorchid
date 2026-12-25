@@ -226,6 +226,28 @@ Beat 11, above.
 
 Base Camp times you up the practice wall against Bram's Sneasler, as a small minigame.
 
+**What G11 built (25 December).** A new little map, the practice wall, joins Base Camp on the east through a one-row
+gap in the camp's trees (row 18). It is made only of tiles that were already there: four bands of General's cliff with
+Tiksi's handholds cut through them, two-row ledges between, split by boulders. Two ledges lead nowhere: the middle one
+right in front of the start, and one near the top on the right.
+
+- **Edda** keeps the time at the foot of the wall, between two boulders, so you always start from the same square.
+  Before Bram has lent you a Sneasler she only says nobody climbs it without claws. After: "Race her up it?" Her one
+  hint, the first time only: "Look up before you climb. Not every ledge goes anywhere."
+- **Bram's old Sneasler** climbs her own lane on the right, fenced off by boulders, stopping on each ledge to look back
+  down at you. The handholds don't ask "climb?" during a race, and the Sneasler's picture and pose are skipped.
+- **Times.** Bram's time is 11.9 seconds. The fastest way up takes about 9 seconds, so a first try that goes up a dead
+  end loses. Beat her and Edda gives you a **Razor Claw**; from then on she goes all out (9.8 seconds), and beating that
+  gives a **Gold Bottle Cap**. After that you can race her for fun. The camp's board shows who is fastest.
+- **Never trapped.** Every ledge has its way back down, and `dev_scripts/tiksi_race/wall.py --check` proves it. At
+  the finish, or if you ask Edda to call it off, you are put back at the start. Leaving the wall, or reloading, ends a
+  race.
+- **Flags:** `FLAG_TIKSI_RACE_WON` (0x4F9) and `FLAG_TIKSI_RACE_RECORD` (0x4FA), both from FREE slots. No var: the
+  times aren't kept.
+- **Code:** `src/climb_race.c` keeps the clock (frames, in EWRAM) and drives the Sneasler from a task, because the
+  player's climbs freeze every other object. The wall, the camp's gap and her timetable come from
+  `dev_scripts/tiksi_race/wall.py --write`; `dev_scripts/tiksi_race/play.py` plays it in the headless emulator.
+
 ### The lakes
 
 The story doesn't need them. Mesprit, Uxie and Azelf appear after Matt, with one gentle pointer from Cynthia, who says
@@ -373,7 +395,7 @@ the Import License and the receipt in section 9).
 | **G8** | The Tycoons: Choi rewritten without carrots (C1 and C2), Pak's first part without Delta Pokémon (P1), the small scenes and the evening | G3. Agreed with W7 about Marlin Co. |
 | **G9** | Tiksi: the road to Ube, the two Presidents and the Lodge | Mockups of the office |
 | **G10** | Tiksi: Matt, Shelly and the giants, beats 1 to 16, with the Temple rewritten | G9 |
-| **G11** | Tiksi's climbing race | Nothing |
+| **G11** | Tiksi's climbing race. **Built 25 December** (see "Good days in Tiksi"), played in the emulator; the owner hasn't raced it yet | Nothing |
 | **G12** | Tanoby Delta's tiles and sprites | The tile session's mockups |
 | **G13** | The Unown and Cynthia, the Alph Key, and Tanoby Delta sealed until then | G12, and Holon (G16) |
 | **G14** | Holon, finding it: Stern after Matt, his home in Corral City, the map, his ship | G10 |
