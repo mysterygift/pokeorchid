@@ -279,13 +279,15 @@ def live_map(e):
     return cells
 
 
-def live_route(e, goal, start=None, elev=None):
-    """the moves the game allows from start (default: the player) to goal, as a list of directions, or None"""
+def live_route(e, goal, start=None, elev=None, cells=None, reached=None):
+    """the moves the game allows from start (default: the player) to goal, as a list of directions, or None.
+    With reached (a set), it fills it with every cell you can get to"""
     import collections
-    cells = live_map(e)
-    x, y, g, n = pos(e)
-    start = start or (x, y)
-    elev = elev if elev is not None else e.r8(e.sym("gObjectEvents") + 0xB) & 0xF
+    cells = cells or live_map(e)
+    if start is None or elev is None:
+        x, y, g, n = pos(e)
+        start = start or (x, y)
+        elev = elev if elev is not None else e.r8(e.sym("gObjectEvents") + 0xB) & 0xF
 
     def beam(c, oe):
         m, coll, ce = cells[c]
@@ -315,6 +317,8 @@ def live_route(e, goal, start=None, elev=None):
             if t not in prev:
                 prev[t] = (s, d)
                 todo.append(t)
+    if reached is not None:
+        reached |= {p for p, _ in prev}
     if end is None:
         return None
     out, s = [], end
