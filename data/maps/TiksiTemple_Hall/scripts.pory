@@ -1,12 +1,17 @@
 // The top of the Tiksi Temple, and the end of Team Torrent. Matt has something in a net in the pool. Beating Matt sets FLAG_TEAM_TORRENT_FINISHED
 // (the Juran casino, the League's scouts and the Battle Park's gatehouse read it) and FLAG_SYS_TIKSI_STORY_CLEAR (the Trainer Card's star).
-// What's in the pool is only drawn, as a shape under the net. There's no such species in the game.
+// What's in the pool is only drawn, as a shape under the net: it's Merapura, the lion of the sea. It tears free and goes
+// down to the sea. From the next visit on it's back in the pool (FLAG_TEMP_13), until it's caught (FLAG_CAUGHT_MERAPURA).
+// Beaten or run from, it sinks away and is back the next time the player comes up.
 mapscripts TiksiTemple_Hall_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_TEMP_11) // Haru
         setflag(FLAG_TEMP_12) // the two officers
         if (flag(FLAG_SYS_TIKSI_STORY_CLEAR)) {
             setvar(VAR_TEMP_1, 1) // no more scene on the steps
+            if (!flag(FLAG_CAUGHT_MERAPURA)) {
+                setflag(FLAG_TEMP_13) // Merapura is back in the pool this visit
+            }
         }
     }
     MAP_SCRIPT_ON_LOAD {
@@ -80,6 +85,49 @@ script TiksiTemple_Hall_EventScript_MattScene {
     closemessage
     call(TiksiTemple_Hall_EventScript_Arrest)
     call(TiksiTemple_Hall_EventScript_Haru2)
+    releaseall
+}
+
+// On the steps, once a visit: a nudge that something's in the pool.
+script TiksiTemple_Hall_EventScript_PoolNudge {
+    setvar(VAR_TEMP_2, 1)
+    if (flag(FLAG_TEMP_13)) {
+        lockall
+        playse(SE_PUDDLE)
+        msgbox(format("Something is moving in the pool."))
+        closemessage
+        releaseall
+    }
+}
+
+// The pool's edge, from any side.
+script TiksiTemple_Hall_EventScript_Pool {
+    lockall
+    if (!flag(FLAG_TEMP_13)) {
+        msgbox(format("The torn net lies on the bottom of the pool."))
+        closemessage
+        releaseall
+        end
+    }
+    msgbox(format("Something huge is rising through the water…"))
+    closemessage
+    playse(SE_M_DIVE)
+    call(TiksiTemple_Hall_EventScript_Shake)
+    playmoncry(SPECIES_MERAPURA, CRY_MODE_ENCOUNTER)
+    delay(40)
+    waitmoncry
+    setwildbattle(SPECIES_MERAPURA, 75)
+    special(BattleSetup_StartLegendaryBattle)
+    waitstate
+    clearflag(FLAG_TEMP_13)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) == B_OUTCOME_CAUGHT) {
+        setflag(FLAG_CAUGHT_MERAPURA)
+        releaseall
+        end
+    }
+    msgbox(format("It sank back down through the mountain to the sea."))
+    closemessage
     releaseall
 }
 

@@ -133,6 +133,7 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 ### Pokémon Orchid Sprite Credits:
 - lichen: Cynthia trainer and overworld sprites
 - misusin: the base for Carmine's overworld sprite
+- Boncielart: the design for Merapura (the sprites are a stand-in drawn from it, to be replaced)
 - Pokémon Heart and Soul 2.0: Sage and Sage Leader trainer and overworld sprites
 
 ## Resources

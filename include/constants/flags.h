@@ -122,7 +122,7 @@
 #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
 #define FLAG_RECEIVED_TOSA_PASS              0x57 // Set after receiving Tosa Pass from Palm's aid in Tosa Gateway.
 #define FLAG_BIRCH_AIDE_MET                  0x58 // FREE
-#define FLAG_DECLINED_BIKE                   0x59 // FREE
+#define FLAG_CAUGHT_MERAPURA                  0x59 // Orchid: Merapura caught at the top of the Tiksi Temple, so it never comes back (was FLAG_DECLINED_BIKE)
 #define FLAG_RECEIVED_BIKE                   0x5A
 #define FLAG_WATTSON_REMATCH_AVAILABLE       0x5B
 #define FLAG_COLLECTED_ALL_SILVER_SYMBOLS    0x5C
