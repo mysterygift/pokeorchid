@@ -1,0 +1,45 @@
+// The studio's lift. The car takes you back by whichever door the dynamic warp points at, so that warp is also how
+// it knows which floor it is on: no two lift doors share a warp id (dev_scripts/tv_studio/install.py writes this).
+const LIFT_WARP_1F = 2    // BuraCity_TVStudio_1F's lift door
+const LIFT_WARP_2F = 0    // BuraCity_TVStudio_2F's
+const LIFT_WARP_3F = 1    // BuraCity_TVStudio_3F's (its warp 0 is a dummy in the wall, to keep the ids apart)
+
+mapscripts BuraCity_TVStudio_Lift_MapScripts {}
+
+script BuraCity_TVStudio_Lift_EventScript_Buttons {
+    lockall
+    specialvar(VAR_0x8005, GetDynamicWarpId)
+    if (var(VAR_0x8005) == LIFT_WARP_1F) {
+        setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_1F)
+    } elif (var(VAR_0x8005) == LIFT_WARP_2F) {
+        setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_2F)
+    } else {
+        setvar(VAR_0x8005, DEPT_STORE_FLOORNUM_3F)
+    }
+    special(ShowDeptStoreElevatorFloorSelect)
+    message(format("Which floor?"))
+    waitmessage
+    // the list runs from 3F down, so a floor's row is 3F less its number, and the other way about
+    setvar(VAR_TEMP_1, DEPT_STORE_FLOORNUM_3F)
+    subvar(VAR_TEMP_1, VAR_0x8005)
+    dynmultichoice(0, 0, FALSE, 4, VAR_TEMP_1, DYN_MULTICHOICE_CB_NONE, "3F  Gallery", "2F  Studio", "1F  Reception", "Exit")
+    special(CloseDeptStoreElevatorWindow)
+    closemessage
+    if (var(VAR_RESULT) > 2 || var(VAR_RESULT) == VAR_TEMP_1) {    // Exit, B, or the floor you are on
+        releaseall
+        end
+    }
+    setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_3F)
+    subvar(VAR_0x8006, VAR_RESULT)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            setdynamicwarp(MAP_BURA_CITY_TV_STUDIO_3F, LIFT_WARP_3F)
+        case 1:
+            setdynamicwarp(MAP_BURA_CITY_TV_STUDIO_2F, LIFT_WARP_2F)
+        case 2:
+            setdynamicwarp(MAP_BURA_CITY_TV_STUDIO_1F, LIFT_WARP_1F)
+    }
+    waitse
+    special(MoveElevator)
+    releaseall
+}

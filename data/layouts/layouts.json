@@ -6441,7 +6441,7 @@
       "width": 40,
       "height": 34,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_BuraCity",
       "border_filepath": "data/layouts/BuraCity/border.bin",
       "blockdata_filepath": "data/layouts/BuraCity/map.bin",
       "layout_version": "emerald"
@@ -6617,7 +6617,7 @@
       "width": 120,
       "height": 40,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_BuraCity",
       "border_filepath": "data/layouts/Route309/border.bin",
       "blockdata_filepath": "data/layouts/Route309/map.bin",
       "layout_version": "emerald"
@@ -9395,6 +9395,50 @@
       "secondary_tileset": "gTileset_KantuFallsVisitorCentre",
       "border_filepath": "data/layouts/KantuFalls_VisitorCentre/border.bin",
       "blockdata_filepath": "data/layouts/KantuFalls_VisitorCentre/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BURA_CITY_TV_STUDIO_1F",
+      "name": "BuraCity_TVStudio_1F_Layout",
+      "width": 16,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TVStudio",
+      "border_filepath": "data/layouts/BuraCity_TVStudio_1F/border.bin",
+      "blockdata_filepath": "data/layouts/BuraCity_TVStudio_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BURA_CITY_TV_STUDIO_2F",
+      "name": "BuraCity_TVStudio_2F_Layout",
+      "width": 29,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TVStudio",
+      "border_filepath": "data/layouts/BuraCity_TVStudio_2F/border.bin",
+      "blockdata_filepath": "data/layouts/BuraCity_TVStudio_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BURA_CITY_TV_STUDIO_3F",
+      "name": "BuraCity_TVStudio_3F_Layout",
+      "width": 24,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TVStudio",
+      "border_filepath": "data/layouts/BuraCity_TVStudio_3F/border.bin",
+      "blockdata_filepath": "data/layouts/BuraCity_TVStudio_3F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BURA_CITY_TV_STUDIO_LIFT",
+      "name": "BuraCity_TVStudio_Lift_Layout",
+      "width": 5,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_TVStudio",
+      "border_filepath": "data/layouts/BuraCity_TVStudio_Lift/border.bin",
+      "blockdata_filepath": "data/layouts/BuraCity_TVStudio_Lift/map.bin",
       "layout_version": "emerald"
     }
   ]

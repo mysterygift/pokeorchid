@@ -1,0 +1,50 @@
+// 2F  studio: written by dev_scripts/tv_studio/install.py
+mapscripts BuraCity_TVStudio_2F_MapScripts {}
+
+script BuraCity_TVStudio_2F_EventScript_WeatherPresenter {
+    msgbox(format("To me this is just a green wall, but at home you can see a map of Tosa behind me. Tonight it's sun in the south and showers rolling in over Moongrove. I watch the little screen by the camera so I point at the right town."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_NewsPresenter {
+    msgbox(format("We're live with the evening news from Bura. Tonight it's the new train timetable and a Wingull that keeps stealing chips at the port. I read it all off the screen under the camera, so try not to stand in front of it!"), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_SecondPresenter {
+    msgbox(format("I read the sport and anything with a Pokémon in it. Today's big story is a Trainer who beat the Bura Gym with just a Skitty. I've been told to smile more, so I'm practising."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_ChatShowHost {
+    msgbox(format("This is our afternoon chat show, and today's guest has cooked at the hawker centre for forty years. We'll talk for ten minutes, then hand over to the weather. It's much less scary than it looks on television, honestly."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_ChatShowGuest {
+    msgbox(format("They asked me on to talk about my noodle stall. I thought I'd be nervous, but the host is lovely. These lights are hotter than my wok, though!"), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_SoundEngineer {
+    msgbox(format("I'm on sound. The long arm is the boom, and the furry thing on the end is the microphone.\pI keep it just above the presenter's head, where the camera can't see it. If the air-con hums, I'm the first to hear it."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_MakeUpArtist {
+    msgbox(format("I'm the make-up artist. Under these lights everyone goes shiny, so I dab them with powder before they go on.\pOur guest is sweating like he's still at his wok, so I'll be busy today."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_LightingTechnician {
+    msgbox(format("I look after the lights. I point each one at the desk and fold the little flaps so they don't shine into the camera.\pIf a bulb pops on air, I swap it between stories."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_FloorManager {
+    msgbox(format("I'm the floor manager, so I'm the director's voice in here. I count the presenters in with my fingers and wave when it's time to wrap up. If anyone sneezes on air, it's my job to look calm."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_CameraOne {
+    msgbox(format("I'm on camera one, the wide shot of the weather wall. When the little light on top comes on, I'm live, so I keep very still. My knees ache by the end of the programme."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_CameraTwo {
+    msgbox(format("Camera two, on the news desk. The director talks in my headphones and tells me when to move in close. Most days I just hear her counting down from ten."), MSGBOX_NPC)
+}
+
+script BuraCity_TVStudio_2F_EventScript_CameraThree {
+    msgbox(format("Camera three, on the chat show. I keep the guest in the picture, and when he leans back, I lean with him.\pCooks talk with their hands, so I've zoomed out a bit today."), MSGBOX_NPC)
+}

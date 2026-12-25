@@ -26,7 +26,8 @@
     "gMapGroup_BattleResort",
     "gMapGroup_DesalinationPlant",
     "gMapGroup_PowerPlant",
-    "gMapGroup_SeviiLeague"
+    "gMapGroup_SeviiLeague",
+    "gMapGroup_BuraTVStudio"
   ],
   "gMapGroup_TosaPortArea": [
     "TosaPort",
@@ -797,5 +798,11 @@
     "Underwater_SovalTrench",
     "SovalTrench_Entrance",
     "SovalTrench_End"
+  ],
+  "gMapGroup_BuraTVStudio": [
+    "BuraCity_TVStudio_1F",
+    "BuraCity_TVStudio_2F",
+    "BuraCity_TVStudio_3F",
+    "BuraCity_TVStudio_Lift"
   ]
 }

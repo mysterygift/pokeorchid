@@ -1584,3 +1584,11 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Underwater_SovalTrench/scripts.inc"
 	.include "data/maps/SovalTrench_Entrance/scripts.inc"
 	.include "data/maps/SovalTrench_End/scripts.inc"
+
+	.include "data/maps/BuraCity_TVStudio_1F/scripts.inc"
+
+	.include "data/maps/BuraCity_TVStudio_2F/scripts.inc"
+
+	.include "data/maps/BuraCity_TVStudio_3F/scripts.inc"
+
+	.include "data/maps/BuraCity_TVStudio_Lift/scripts.inc"
