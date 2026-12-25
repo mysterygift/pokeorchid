@@ -5428,6 +5428,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cassia = {
     .images = sPicTable_Cassia,
 };
 
+// Orchid: Matt, Team Torrent's leader: the grunt's head on Archie's build, in his own palette (dev_scripts/matt_sprite/overworld.py)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Matt = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MATT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Matt,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PurpleMochi = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_PURPLE_MOCHI,
