@@ -500,7 +500,7 @@ void CameraUpdate(void)
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         TryDespawnOWEsCrossingMapConnection();
-        if (Ranch_IsAtSeam())
+        if (Ranch_IsAtSeam() | ConnectionStandIns_IsAtSeam())     // both, every step: each keeps its last layout
             DrawMapViewInStep(deltaX);
     }
 

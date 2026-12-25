@@ -1,0 +1,33 @@
+{
+ "after": {
+  "data/tilesets/secondary/tiksi/palettes/00.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tiksi/palettes/01.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tiksi/palettes/02.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tiksi/palettes/03.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tiksi/palettes/04.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tiksi/palettes/05.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tiksi/palettes/06.pal": "5c16c76aab96703627c3956e38fca33d9a412d24a3559364a086ab11a5c9dbe7",
+  "data/tilesets/secondary/tiksi/palettes/07.pal": "47e3a05e92f7f6975122649f67e5e978c7c94463c5e874b8e84069914044971c",
+  "data/tilesets/secondary/tiksi/palettes/08.pal": "895acdf3d2b3dae5edbf292aad3b205d5b87354dcdcda15a6f5779c6369f2436",
+  "data/tilesets/secondary/tiksi/palettes/09.pal": "1d4f48df027681452294e0cfc69b6ee41c0e60a922479276bccda8bd1a25f827",
+  "data/tilesets/secondary/tiksi/palettes/10.pal": "e995409db864983bab1e128b5e5680d919e870e15e8dd8a7fa773a303845a38c",
+  "data/tilesets/secondary/tiksi/palettes/11.pal": "4312b6ac8e048ce8a7e54d762a22df68031d0e7522b45233cb9c6dce284b01ff",
+  "data/tilesets/secondary/tiksi/palettes/12.pal": "900d1c2de30a522d7b521d24a1f21ccfbd18eb8906a7e35eb7e4c1f81e6e9e6e",
+  "data/tilesets/secondary/tiksi/palettes/13.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tiksi/palettes/14.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tiksi/palettes/15.pal": "ea391b70a00c55f0fe13590e345ee9b66fb9013864b737f40258d99f70f6eb04",
+  "data/tilesets/secondary/tiksi/tiles.png": "b08a5f730caaf68bf2db232a7f1467f39852c11e136ccdd51ca5dd1bffd56939",
+  "data/tilesets/secondary/tiksi/metatiles.bin": "70512fc6978adeba118a2a29761de23f36ac771c92ee956a47b6a0b68b66cc17",
+  "data/tilesets/secondary/tiksi/metatile_attributes.bin": "d4226a2bb20ece30373144cb60f0239337309a751283ea31d7edc391d30d0316",
+  "data/tilesets/primary/general/tiles.png": "c7c93bdaf5b853c323009f22205dd9d8ff32ca4ecf9a969c7ae65151a7489cb6",
+  "data/tilesets/primary/general/metatiles.bin": "554fd8aff05066c620a8f86e68de5e29c230e65426805051634e60ace37aaef3",
+  "data/tilesets/primary/general/metatile_attributes.bin": "bac736e96ed8f282a76ea3e640dd866745f6402e28ab9a2d5c59e1de09747649",
+  "data/tilesets/primary/general_tiksi/palettes/00.pal": "b7493b75ab80e13bd2e49342f18c3092920eed41a6ddb354ab05639ae3060ef0",
+  "data/tilesets/primary/general_tiksi/palettes/01.pal": "b35058ad867965cfe95c874be23f9994e2f9d846187943f0d9bc8486e719c135",
+  "data/tilesets/primary/general_tiksi/palettes/02.pal": "cb81e9f8f2da6311fde275373e54f5dae7ba06a16fd547ac40fadb293c6d4944",
+  "data/tilesets/primary/general_tiksi/palettes/03.pal": "13fe13ea6cb32e42d02bf077e4ad7a234e3a8b3de908c093d75fc6ac31da96e6",
+  "data/tilesets/primary/general_tiksi/palettes/04.pal": "82a2640fbbf59027e4e4bf33d9e8f5e8eda5b28f6e13e4887795901731e56387",
+  "data/tilesets/primary/general_tiksi/palettes/05.pal": "9c2f2a967190e37eb4552f2c0e5954a696be7b7cff4a2fe2ef9cfecf913ef1d0",
+  "data/layouts/MtDrake_WestFace/map.bin": "5359a52f9101d9ab9fa0c76a4482aeb8730b6653e7814de84fd5e4a88e4c7b8e"
+ }
+}

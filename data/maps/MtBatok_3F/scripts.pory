@@ -1,8 +1,9 @@
-mapscripts MtBatok_3F_MapScripts {}
-
-script MtBatok_3F_EventScript_PlaceholderSign {
-    msgbox(format("Mt. Batok 3F (to Faber Town). Placeholder map."), MSGBOX_SIGN)
+mapscripts MtBatok_3F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_BATOK_RELAID_SEEN)    // G19: old saves made here are moved (CB2_ContinueSavedGame)
+    }
 }
+
 
 // --- route_people.py (generated) ---
 
@@ -10,3 +11,48 @@ script MtBatok_3F_EventScript_Route1 {
     msgbox(format("Faber Town's just ahead. Meru climbs this every morning, you know."), MSGBOX_NPC)
 }
 // --- end route_people.py ---
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_3F_EventScript_Gopal {
+    trainerbattle_single(TRAINER_GOPAL, MtBatok_3F_Text_GopalIntro, MtBatok_3F_Text_GopalDefeat)
+    msgbox(format("Faber Town's just down the slope."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_3F_Text_GopalIntro {
+    format("Nearly out! One more battle for the road.")
+}
+
+text MtBatok_3F_Text_GopalDefeat {
+    format("Ha! Strong legs, strong Pokémon.")
+}
+
+script MtBatok_3F_EventScript_JunHao {
+    trainerbattle_single(TRAINER_JUN_HAO_BATOK, MtBatok_3F_Text_JunHaoIntro, MtBatok_3F_Text_JunHaoDefeat)
+    msgbox(format("This room's a dead end, but I like it."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_3F_Text_JunHaoIntro {
+    format("Found a quiet corner, now you found me!")
+}
+
+text MtBatok_3F_Text_JunHaoDefeat {
+    format("Quiet corner, loud loss.")
+}
+
+script MtBatok_3F_EventScript_Faizal {
+    trainerbattle_single(TRAINER_FAIZAL_BATOK, MtBatok_3F_Text_FaizalIntro, MtBatok_3F_Text_FaizalDefeat)
+    msgbox(format("Meru's Pokémon hit hard. Bring something that flies."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_3F_Text_FaizalIntro {
+    format("Meru climbs past here every morning. Every morning!")
+}
+
+text MtBatok_3F_Text_FaizalDefeat {
+    format("Hmph. Meru would have won.")
+}
+// --- end G19 ---

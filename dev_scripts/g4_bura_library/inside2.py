@@ -55,7 +55,8 @@ def on_floor(r, im, x, y):
     r.art(top, x, y, under=under)
 
 
-def room(v=2):
+def room(v=2, case=None):
+    """case: a function drawing the Unown case and its rope instead of this round's (inside3.room_mix uses V2's)."""
     r = Room(W, H)
     r.home = SCH
     r.floor(SCH, FLOOR, (0, 4, W, H))
@@ -67,10 +68,13 @@ def room(v=2):
         for i, x in enumerate((0, 2, 4, 6, 8)):
             on_floor(r, a2.bookcase(v, (i + j) % 2), x, y)
     # the Unown case behind its rope
-    r.block(LMS, CASE, 12, 6, key=CASE_KEY)
-    case_top = r.im.crop((14 * 16, 6 * 16, 15 * 16, 7 * 16))
-    r.art(al.unown_book(v, case_top), 14, 6, under=case_top)
-    on_floor(r, a2.rope(v, 6), 11, 9)
+    if case:
+        case(r)
+    else:
+        r.block(LMS, CASE, 12, 6, key=CASE_KEY)
+        case_top = r.im.crop((14 * 16, 6 * 16, 15 * 16, 7 * 16))
+        r.art(al.unown_book(v, case_top), 14, 6, under=case_top)
+        on_floor(r, a2.rope(v, 6), 11, 9)
     # the reading desks, two rows of three, each with its lamp
     for y in (12, 15):
         for x in (12, 14, 16):

@@ -1,0 +1,30 @@
+// G19 sketch, not installed: Meru at Mt. Batok's summit (14, 6). Written by plan_a/trainers.py.
+// Lines, the Black Belt and the pools talk are suggestions for the owner to change.
+script MtBatok_Summit_EventScript_Meru {
+    lock
+    faceplayer
+    if (flag(FLAG_RECEIVED_BLACK_BELT_BATOK)) {
+        msgbox(format("See those pools down there? Faber's, all in a row.\pI count them from up here every morning. Then I run back down for a soak."))
+        release
+        end
+    }
+    if (!defeated(TRAINER_MERU_SUMMIT)) {
+        msgbox(format("{PLAYER}? You climbed all of Batok? Every step?\pThis is where I train. Rock Pokémon to spar with, and all of Tosa below.\pUp here I use my mountain team. They don't go easy. Neither should you!"))
+        trainerbattle_no_intro(TRAINER_MERU_SUMMIT, MtBatok_Summit_Text_MeruDefeat)
+    }
+    msgbox(format("That was a real climb, and a real battle.\pTake this Black Belt. My first teacher gave it to me on this very spot."))
+    giveitem(ITEM_BLACK_BELT)
+    if (var(VAR_RESULT) == FALSE) {
+        call(Common_EventScript_ShowBagIsFull)
+        release
+        end
+    }
+    setflag(FLAG_RECEIVED_BLACK_BELT_BATOK)
+    msgbox(format("See those pools down there? Faber's, all in a row.\pI count them from up here every morning. Then I run back down for a soak."))
+    release
+    end
+}
+
+text MtBatok_Summit_Text_MeruDefeat {
+    format("Ha! The wind was on your side today.")
+}

@@ -1,0 +1,911 @@
+[
+  {
+    "map": "MtBatok_1F",
+    "x": 12,
+    "y": 6,
+    "define": "TRAINER_RAHIM",
+    "proposed_slot": "TRAINER_JERRY_3",
+    "name": "Rahim",
+    "trainer_class": "Hiker",
+    "pic": "Hiker",
+    "graphics_id": "OBJ_EVENT_GFX_HIKER",
+    "party": [
+      {
+        "species": "SPECIES_GEODUDE",
+        "level": 12
+      },
+      {
+        "species": "SPECIES_ROGGENROLA",
+        "level": 13
+      }
+    ],
+    "intro": "Mind your step! Batok's floor is all loose stones.",
+    "defeat": "Steady on, you've got good footing.",
+    "after": "Faber Town's up the ladders. Three floors.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_1F",
+    "x": 28,
+    "y": 5,
+    "define": "TRAINER_DARREN_BATOK",
+    "proposed_slot": "TRAINER_JERRY_4",
+    "name": "Darren",
+    "trainer_class": "Camper",
+    "pic": "Camper",
+    "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+    "party": [
+      {
+        "species": "SPECIES_SPOINK",
+        "level": 12
+      },
+      {
+        "species": "SPECIES_SANDSHREW",
+        "level": 13
+      }
+    ],
+    "intro": "I camp up here every school holiday!",
+    "defeat": "Aiyoh, my tent pegs are shaking.",
+    "after": "Cave air is nice and cool, right?",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_1F",
+    "x": 24,
+    "y": 28,
+    "define": "TRAINER_MEI_LING_BATOK",
+    "proposed_slot": "TRAINER_JERRY_5",
+    "name": "Mei Ling",
+    "trainer_class": "Picnicker",
+    "pic": "Picnicker",
+    "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+    "party": [
+      {
+        "species": "SPECIES_HOPPIP",
+        "level": 12
+      },
+      {
+        "species": "SPECIES_ROCKRUFF",
+        "level": 13
+      }
+    ],
+    "intro": "Packed my lunch, now I need a battle!",
+    "defeat": "Okay, okay, you win. Want a curry puff?",
+    "after": "The lake's so pretty. Shame I can't swim it.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_2F",
+    "x": 26,
+    "y": 12,
+    "define": "TRAINER_RAVI_BATOK",
+    "proposed_slot": "TRAINER_KAREN_2",
+    "name": "Ravi",
+    "trainer_class": "Kindler",
+    "pic": "Kindler",
+    "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+    "party": [
+      {
+        "species": "SPECIES_SLUGMA",
+        "level": 14
+      },
+      {
+        "species": "SPECIES_NUMEL",
+        "level": 14
+      }
+    ],
+    "intro": "It's warm in here. My Pok\u00e9mon like it warm!",
+    "defeat": "Fizzled out...",
+    "after": "Deep inside, the rock is warmer still.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_2F",
+    "x": 34,
+    "y": 18,
+    "define": "TRAINER_HOCK_SENG",
+    "proposed_slot": "TRAINER_KAREN_3",
+    "name": "Hock Seng",
+    "trainer_class": "Ruin Maniac",
+    "pic": "Ruin Maniac",
+    "graphics_id": "OBJ_EVENT_GFX_HIKER",
+    "party": [
+      {
+        "species": "SPECIES_BALTOY",
+        "level": 14
+      },
+      {
+        "species": "SPECIES_DIGLETT",
+        "level": 14
+      }
+    ],
+    "intro": "Old marks on these walls! Don't step on my notes!",
+    "defeat": "My notes! Never mind, I'll redo them.",
+    "after": "Somebody climbed this mountain long before us.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_2F",
+    "x": 24,
+    "y": 24,
+    "define": "TRAINER_AZMAN",
+    "proposed_slot": "TRAINER_ABIGAIL_4",
+    "name": "Azman",
+    "trainer_class": "Black Belt",
+    "pic": "Black Belt",
+    "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+    "party": [
+      {
+        "species": "SPECIES_MAKUHITA",
+        "level": 14
+      },
+      {
+        "species": "SPECIES_MANKEY",
+        "level": 15
+      }
+    ],
+    "intro": "Meru's students train on these slopes. Hup!",
+    "defeat": "Hup... ow.",
+    "after": "If you're going to Meru's Gym, punch harder than me.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_2F",
+    "x": 6,
+    "y": 25,
+    "define": "TRAINER_PRIYA_BATOK",
+    "proposed_slot": "TRAINER_ABIGAIL_5",
+    "name": "Priya",
+    "trainer_class": "Picnicker",
+    "pic": "Picnicker",
+    "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+    "party": [
+      {
+        "species": "SPECIES_SWABLU",
+        "level": 14
+      },
+      {
+        "species": "SPECIES_HOPPIP",
+        "level": 14
+      }
+    ],
+    "intro": "The waterfall's so loud! Let's battle over it!",
+    "defeat": "You win! I couldn't hear myself think.",
+    "after": "There's a little room above the falls. No way up for me.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_3F",
+    "x": 30,
+    "y": 6,
+    "define": "TRAINER_GOPAL",
+    "proposed_slot": "TRAINER_DYLAN_2",
+    "name": "Gopal",
+    "trainer_class": "Hiker",
+    "pic": "Hiker",
+    "graphics_id": "OBJ_EVENT_GFX_HIKER",
+    "party": [
+      {
+        "species": "SPECIES_MACHOP",
+        "level": 15
+      },
+      {
+        "species": "SPECIES_GEODUDE",
+        "level": 15
+      },
+      {
+        "species": "SPECIES_ONIX",
+        "level": 16
+      }
+    ],
+    "intro": "Nearly out! One more battle for the road.",
+    "defeat": "Ha! Strong legs, strong Pok\u00e9mon.",
+    "after": "Faber Town's just down the slope.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_3F",
+    "x": 6,
+    "y": 20,
+    "define": "TRAINER_JUN_HAO_BATOK",
+    "proposed_slot": "TRAINER_DYLAN_3",
+    "name": "Jun Hao",
+    "trainer_class": "Camper",
+    "pic": "Camper",
+    "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+    "party": [
+      {
+        "species": "SPECIES_SANDSHREW",
+        "level": 15
+      },
+      {
+        "species": "SPECIES_ROCKRUFF",
+        "level": 16
+      }
+    ],
+    "intro": "Found a quiet corner, now you found me!",
+    "defeat": "Quiet corner, loud loss.",
+    "after": "This room's a dead end, but I like it.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_3F",
+    "x": 24,
+    "y": 23,
+    "define": "TRAINER_FAIZAL_BATOK",
+    "proposed_slot": "TRAINER_DYLAN_4",
+    "name": "Faizal",
+    "trainer_class": "Black Belt",
+    "pic": "Black Belt",
+    "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+    "party": [
+      {
+        "species": "SPECIES_TIMBURR",
+        "level": 15
+      },
+      {
+        "species": "SPECIES_MEDITITE",
+        "level": 16
+      }
+    ],
+    "intro": "Meru climbs past here every morning. Every morning!",
+    "defeat": "Hmph. Meru would have won.",
+    "after": "Meru's Pok\u00e9mon hit hard. Bring something that flies.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_1F",
+    "x": 21,
+    "y": 4,
+    "define": "TRAINER_ARIF",
+    "proposed_slot": "TRAINER_DYLAN_5",
+    "name": "Arif",
+    "trainer_class": "Black Belt",
+    "pic": "Black Belt",
+    "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+    "party": [
+      {
+        "species": "SPECIES_MACHOKE",
+        "level": 33
+      },
+      {
+        "species": "SPECIES_HARIYAMA",
+        "level": 34
+      }
+    ],
+    "intro": "You moved those boulders? Then you're worth a fight!",
+    "defeat": "Strong arms AND strong Pok\u00e9mon.",
+    "after": "The hiker by the river taught me to push rocks.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_1F",
+    "x": 6,
+    "y": 15,
+    "define": "TRAINER_LIM_BATOK",
+    "proposed_slot": "TRAINER_MARIA_2",
+    "name": "Lim",
+    "trainer_class": "Expert",
+    "pic": "Expert M",
+    "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+    "party": [
+      {
+        "species": "SPECIES_LUCARIO",
+        "level": 34
+      },
+      {
+        "species": "SPECIES_PANGORO",
+        "level": 34
+      }
+    ],
+    "intro": "I've walked this mountain fifty years. Show me your stride.",
+    "defeat": "Your stride is longer than mine now.",
+    "after": "The way up is long. Rest when you need to.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_1F",
+    "x": 12,
+    "y": 22,
+    "define": "TRAINER_SITI_BATOK",
+    "proposed_slot": "TRAINER_MARIA_3",
+    "name": "Siti",
+    "trainer_class": "Expert",
+    "pic": "Expert F",
+    "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+    "party": [
+      {
+        "species": "SPECIES_LAIRON",
+        "level": 33
+      },
+      {
+        "species": "SPECIES_GURDURR",
+        "level": 33
+      },
+      {
+        "species": "SPECIES_MIENFOO",
+        "level": 34
+      }
+    ],
+    "intro": "The river down here is my favourite spot. Battle?",
+    "defeat": "Well fought. The river agrees.",
+    "after": "Surf the river and you'll find more of the cave.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_1F",
+    "x": 36,
+    "y": 24,
+    "define": "TRAINER_MUTHU_BATOK",
+    "proposed_slot": "TRAINER_MARIA_4",
+    "name": "Muthu",
+    "trainer_class": "Hiker",
+    "pic": "Hiker",
+    "graphics_id": "OBJ_EVENT_GFX_HIKER",
+    "party": [
+      {
+        "species": "SPECIES_GRAVELER",
+        "level": 32
+      },
+      {
+        "species": "SPECIES_BOLDORE",
+        "level": 33
+      }
+    ],
+    "intro": "Rock Pok\u00e9mon sleep by the door. Did you wake them?",
+    "defeat": "You're tougher than a Gigalith!",
+    "after": "Past here the mountain only goes up.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_2F",
+    "x": 33,
+    "y": 12,
+    "define": "TRAINER_TEO",
+    "proposed_slot": "TRAINER_MARIA_5",
+    "name": "Teo",
+    "trainer_class": "Ruin Maniac",
+    "pic": "Ruin Maniac",
+    "graphics_id": "OBJ_EVENT_GFX_HIKER",
+    "party": [
+      {
+        "species": "SPECIES_BRONZONG",
+        "level": 35
+      },
+      {
+        "species": "SPECIES_SANDSLASH",
+        "level": 34
+      }
+    ],
+    "intro": "These tunnels are ancient! Let's see if you are too!",
+    "defeat": "Not ancient. Just good.",
+    "after": "Behind the boulders up there, the cave keeps climbing.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_2F",
+    "x": 30,
+    "y": 20,
+    "define": "TRAINER_ISMAIL",
+    "proposed_slot": "TRAINER_KATELYN_2",
+    "name": "Ismail",
+    "trainer_class": "Black Belt",
+    "pic": "Black Belt",
+    "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+    "party": [
+      {
+        "species": "SPECIES_THROH",
+        "level": 34
+      },
+      {
+        "species": "SPECIES_BRELOOM",
+        "level": 34
+      }
+    ],
+    "intro": "I came from Faber Town to train. Face me!",
+    "defeat": "Back to Meru for more lessons...",
+    "after": "Meru says the summit has the best air in Tosa.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_2F",
+    "x": 12,
+    "y": 22,
+    "define": "TRAINER_VIJAY",
+    "proposed_slot": "TRAINER_KATELYN_3",
+    "name": "Vijay",
+    "trainer_class": "Kindler",
+    "pic": "Kindler",
+    "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+    "party": [
+      {
+        "species": "SPECIES_CAMERUPT",
+        "level": 34
+      },
+      {
+        "species": "SPECIES_TORKOAL",
+        "level": 35
+      }
+    ],
+    "intro": "Hot rocks, hot Pok\u00e9mon! You'll feel the heat!",
+    "defeat": "Cooled right down.",
+    "after": "Ever seen a Torkoal sneeze? Smoke everywhere.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_3F",
+    "x": 12,
+    "y": 4,
+    "define": "TRAINER_BALA_BATOK",
+    "proposed_slot": "TRAINER_KATELYN_4",
+    "name": "Bala",
+    "trainer_class": "Hiker",
+    "pic": "Hiker",
+    "graphics_id": "OBJ_EVENT_GFX_HIKER",
+    "party": [
+      {
+        "species": "SPECIES_GRAVELER",
+        "level": 35
+      },
+      {
+        "species": "SPECIES_RHYHORN",
+        "level": 35
+      },
+      {
+        "species": "SPECIES_BOLDORE",
+        "level": 36
+      }
+    ],
+    "intro": "You found the way out? Not past me you won't!",
+    "defeat": "Fine, fine, past me you go.",
+    "after": "Outside it's windy. Hold on to your hat.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_3F",
+    "x": 17,
+    "y": 9,
+    "define": "TRAINER_WEI_MING_BATOK",
+    "proposed_slot": "TRAINER_KATELYN_5",
+    "name": "Wei Ming",
+    "trainer_class": "Camper",
+    "pic": "Camper",
+    "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+    "party": [
+      {
+        "species": "SPECIES_LYCANROC",
+        "level": 35
+      },
+      {
+        "species": "SPECIES_SANDSLASH",
+        "level": 35
+      }
+    ],
+    "intro": "I set up camp by the spring! Battle me here!",
+    "defeat": "My camp, my loss...",
+    "after": "The spring falls from somewhere up top.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_3F",
+    "x": 19,
+    "y": 23,
+    "define": "TRAINER_TAN_BATOK",
+    "proposed_slot": "TRAINER_NICOLAS_2",
+    "name": "Tan",
+    "trainer_class": "Expert",
+    "pic": "Expert M",
+    "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+    "party": [
+      {
+        "species": "SPECIES_HARIYAMA",
+        "level": 36
+      },
+      {
+        "species": "SPECIES_PRIMEAPE",
+        "level": 36
+      }
+    ],
+    "intro": "The long way round the lake. Good. Patience!",
+    "defeat": "Patience and strength, both.",
+    "after": "With Surf you could cut across. I like the walk.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_3F",
+    "x": 7,
+    "y": 24,
+    "define": "TRAINER_NADIA",
+    "proposed_slot": "TRAINER_NICOLAS_3",
+    "name": "Nadia",
+    "trainer_class": "Cooltrainer",
+    "pic": "Cooltrainer F",
+    "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+    "party": [
+      {
+        "species": "SPECIES_ALTARIA",
+        "level": 35
+      },
+      {
+        "species": "SPECIES_LAIRON",
+        "level": 35
+      },
+      {
+        "species": "SPECIES_GARDEVOIR",
+        "level": 36
+      }
+    ],
+    "intro": "I'm climbing to the top. Are you? Prove it!",
+    "defeat": "You'll get there before me.",
+    "after": "Save some of the view for me, okay?",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_3F",
+    "x": 31,
+    "y": 24,
+    "define": "TRAINER_ROSNAH",
+    "proposed_slot": "TRAINER_NICOLAS_4",
+    "name": "Rosnah",
+    "trainer_class": "Expert",
+    "pic": "Expert F",
+    "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+    "party": [
+      {
+        "species": "SPECIES_PROBOPASS",
+        "level": 36
+      },
+      {
+        "species": "SPECIES_GURDURR",
+        "level": 35
+      }
+    ],
+    "intro": "Fresh from East 2F? Let's see how fresh.",
+    "defeat": "Very fresh indeed.",
+    "after": "Up the west hall, then the light.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_LowerFace",
+    "x": 20,
+    "y": 35,
+    "define": "TRAINER_SAMY",
+    "proposed_slot": "TRAINER_NICOLAS_5",
+    "name": "Samy",
+    "trainer_class": "Hiker",
+    "pic": "Hiker",
+    "graphics_id": "OBJ_EVENT_GFX_HIKER",
+    "party": [
+      {
+        "species": "SPECIES_BOLDORE",
+        "level": 35
+      },
+      {
+        "species": "SPECIES_GRAVELER",
+        "level": 35
+      },
+      {
+        "species": "SPECIES_TORKOAL",
+        "level": 36
+      }
+    ],
+    "intro": "Daylight! First time out of the rock? Battle me!",
+    "defeat": "Sun in my eyes. That's my excuse.",
+    "after": "Switchbacks all the way up. Mind the edges.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_LowerFace",
+    "x": 18,
+    "y": 29,
+    "define": "TRAINER_IRFAN_BATOK",
+    "proposed_slot": "TRAINER_ROBERT_2",
+    "name": "Irfan",
+    "trainer_class": "Camper",
+    "pic": "Camper",
+    "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+    "party": [
+      {
+        "species": "SPECIES_SKARMORY",
+        "level": 36
+      },
+      {
+        "species": "SPECIES_GLIGAR",
+        "level": 36
+      }
+    ],
+    "intro": "From up here you can see Faber Town! Battle!",
+    "defeat": "And now Faber Town saw me lose.",
+    "after": "The stream on the left falls all the way down.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_LowerFace",
+    "x": 16,
+    "y": 19,
+    "define": "TRAINER_JOANNE",
+    "proposed_slot": "TRAINER_ROBERT_3",
+    "name": "Joanne",
+    "trainer_class": "Pkmn Ranger",
+    "pic": "Pokemon Ranger F",
+    "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_F",
+    "party": [
+      {
+        "species": "SPECIES_ALTARIA",
+        "level": 36
+      },
+      {
+        "species": "SPECIES_SWELLOW",
+        "level": 36
+      }
+    ],
+    "intro": "Rangers keep an eye on this slope. And on you!",
+    "defeat": "You can look after yourself.",
+    "after": "Don't feed the wild Pok\u00e9mon, they get bold.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_LowerFace",
+    "x": 24,
+    "y": 9,
+    "define": "TRAINER_DANIEL",
+    "proposed_slot": "TRAINER_ROBERT_4",
+    "name": "Daniel",
+    "trainer_class": "Cooltrainer",
+    "pic": "Cooltrainer M",
+    "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+    "party": [
+      {
+        "species": "SPECIES_LYCANROC",
+        "level": 37
+      },
+      {
+        "species": "SPECIES_VIBRAVA",
+        "level": 37
+      },
+      {
+        "species": "SPECIES_MAGNETON",
+        "level": 37
+      }
+    ],
+    "intro": "The cave above is the next stop. Through me first!",
+    "defeat": "Through you go.",
+    "after": "It's darker inside. Your eyes will adjust.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_4F",
+    "x": 24,
+    "y": 5,
+    "define": "TRAINER_SURESH_BATOK",
+    "proposed_slot": "TRAINER_ROBERT_5",
+    "name": "Suresh",
+    "trainer_class": "Kindler",
+    "pic": "Kindler",
+    "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+    "party": [
+      {
+        "species": "SPECIES_MAGCARGO",
+        "level": 38
+      },
+      {
+        "species": "SPECIES_HOUNDOOM",
+        "level": 37
+      }
+    ],
+    "intro": "Warm stone, warm heart, hot battle!",
+    "defeat": "Burnt out.",
+    "after": "Almost back outside. Cold up there.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_East_4F",
+    "x": 6,
+    "y": 6,
+    "define": "TRAINER_AH_KOW",
+    "proposed_slot": "TRAINER_LAO_2",
+    "name": "Ah Kow",
+    "trainer_class": "Hiker",
+    "pic": "Hiker",
+    "graphics_id": "OBJ_EVENT_GFX_HIKER",
+    "party": [
+      {
+        "species": "SPECIES_STEELIX",
+        "level": 38
+      },
+      {
+        "species": "SPECIES_GRAVELER",
+        "level": 37
+      }
+    ],
+    "intro": "My Steelix dug half these tunnels. Ha!",
+    "defeat": "The other half, you can have.",
+    "after": "Not far to the top now. Not far at all.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_UpperFace",
+    "x": 18,
+    "y": 31,
+    "define": "TRAINER_RAJAN_BATOK",
+    "proposed_slot": "TRAINER_LAO_3",
+    "name": "Rajan",
+    "trainer_class": "Hiker",
+    "pic": "Hiker",
+    "graphics_id": "OBJ_EVENT_GFX_HIKER",
+    "party": [
+      {
+        "species": "SPECIES_ONIX",
+        "level": 38
+      },
+      {
+        "species": "SPECIES_BOLDORE",
+        "level": 37
+      }
+    ],
+    "intro": "Thin air up here! Breathe deep and battle!",
+    "defeat": "Out of breath. You?",
+    "after": "The path ducks into the rock twice more.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_UpperFace",
+    "x": 16,
+    "y": 25,
+    "define": "TRAINER_ZAINAL",
+    "proposed_slot": "TRAINER_LAO_4",
+    "name": "Zainal",
+    "trainer_class": "Pkmn Ranger",
+    "pic": "Pokemon Ranger M",
+    "graphics_id": "OBJ_EVENT_GFX_POKEMON_RANGER_M",
+    "party": [
+      {
+        "species": "SPECIES_STARAPTOR",
+        "level": 38
+      },
+      {
+        "species": "SPECIES_GOGOAT",
+        "level": 38
+      }
+    ],
+    "intro": "Rangers patrol all the way to the summit. Ready?",
+    "defeat": "Ready, and then some.",
+    "after": "There's a quiet spot at the east end of the top shelf.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_UpperFace",
+    "x": 19,
+    "y": 17,
+    "define": "TRAINER_GOH_BATOK",
+    "proposed_slot": "TRAINER_LAO_5",
+    "name": "Goh",
+    "trainer_class": "Expert",
+    "pic": "Expert M",
+    "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+    "party": [
+      {
+        "species": "SPECIES_GURDURR",
+        "level": 38
+      },
+      {
+        "species": "SPECIES_HARIYAMA",
+        "level": 39
+      }
+    ],
+    "intro": "Few people make it this high. Show me why you did.",
+    "defeat": "Now I know why.",
+    "after": "The summit is just past the last stairs.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_UpperFace",
+    "x": 15,
+    "y": 9,
+    "define": "TRAINER_SHANTI",
+    "proposed_slot": "TRAINER_MADELINE_3",
+    "name": "Shanti",
+    "trainer_class": "Cooltrainer",
+    "pic": "Cooltrainer F",
+    "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+    "party": [
+      {
+        "species": "SPECIES_SHELGON",
+        "level": 38
+      },
+      {
+        "species": "SPECIES_GARDEVOIR",
+        "level": 39
+      },
+      {
+        "species": "SPECIES_AERODACTYL",
+        "level": 39
+      }
+    ],
+    "intro": "Last shelf before the top. Last chance to stop you!",
+    "defeat": "No stopping you, then.",
+    "after": "Have you seen the white rock? People make wishes there.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_UpperFace",
+    "x": 20,
+    "y": 3,
+    "define": "TRAINER_FARIDAH",
+    "proposed_slot": "TRAINER_MADELINE_4",
+    "name": "Faridah",
+    "trainer_class": "Expert",
+    "pic": "Expert F",
+    "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+    "party": [
+      {
+        "species": "SPECIES_MEDICHAM",
+        "level": 39
+      },
+      {
+        "species": "SPECIES_PROBOPASS",
+        "level": 39
+      },
+      {
+        "species": "SPECIES_BASTIODON",
+        "level": 39
+      }
+    ],
+    "intro": "The top of Batok! Almost. One more battle.",
+    "defeat": "You've earned the view.",
+    "after": "Go on, the summit's just ahead.",
+    "rematch": false
+  },
+  {
+    "map": "MtBatok_Summit",
+    "x": 14,
+    "y": 6,
+    "define": "TRAINER_MERU_SUMMIT",
+    "proposed_slot": "TRAINER_MADELINE_5",
+    "name": "Meru",
+    "trainer_class": "Leader",
+    "pic": "Meru",
+    "graphics_id": "OBJ_EVENT_GFX_MERU",
+    "party": [
+      {
+        "species": "SPECIES_HAWLUCHA",
+        "level": 40
+      },
+      {
+        "species": "SPECIES_PASSIMIAN",
+        "level": 40
+      },
+      {
+        "species": "SPECIES_GALLADE",
+        "level": 41
+      },
+      {
+        "species": "SPECIES_HARIYAMA",
+        "level": 41
+      },
+      {
+        "species": "SPECIES_HAKAMO_O",
+        "level": 42
+      }
+    ],
+    "before": [
+      "{PLAYER}? You climbed all of Batok? Every step?",
+      "This is where I train. Rock Pok\u00e9mon to spar with, and all of Tosa below.",
+      "Up here I use my mountain team. They don't go easy. Neither should you!"
+    ],
+    "defeat": "Ha! The wind was on your side today.",
+    "gift": [
+      "That was a real climb, and a real battle.",
+      "Take this Black Belt. My first teacher gave it to me on this very spot."
+    ],
+    "gift_item": "ITEM_BLACK_BELT",
+    "gift_flag": "a free flag (dev_scripts/flag_slots/check_free.py): FLAG_RECEIVED_BLACK_BELT_BATOK",
+    "after": [
+      "See those pools down there? Faber's, all in a row.",
+      "I count them from up here every morning. Then I run back down for a soak."
+    ],
+    "rematch": false,
+    "suggested_by": "the coordinating session: the lines, the Black Belt and the pools talk are suggestions for the owner to change",
+    "note": "Gender: Male is the game's own data for Meru (src/data/trainers.party); the prose never gives a pronoun."
+  }
+]

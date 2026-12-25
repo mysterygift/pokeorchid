@@ -71,6 +71,7 @@ extern const struct Tileset gTileset_BuraCity;
 extern const struct Tileset gTileset_NightSafari;
 extern const struct Tileset gTileset_TVStudio;
 extern const struct Tileset gTileset_ChanguCityHall;
+extern const struct Tileset gTileset_BuraLibrary;
 extern const struct Tileset gTileset_ChanguCity;
 extern const struct Tileset gTileset_JuranCity;
 extern const struct Tileset gTileset_PoketopiaCoast;

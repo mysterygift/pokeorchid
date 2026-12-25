@@ -3127,6 +3127,18 @@ const struct Tileset gTileset_ChanguCityHall =
     .callback = NULL,
 };
 
+// Orchid G4: inside the Bura City library (primary gTileset_Building); dev_scripts/g4_bura_library/install.py
+const struct Tileset gTileset_BuraLibrary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BuraLibrary,
+    .palettes = gTilesetPalettes_BuraLibrary,
+    .metatiles = gMetatiles_BuraLibrary,
+    .metatileAttributes = gMetatileAttributes_BuraLibrary,
+    .callback = NULL,
+};
+
 // Marlin Co.'s Deck on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
 const struct Tileset gTileset_MattShipDeck =
 {

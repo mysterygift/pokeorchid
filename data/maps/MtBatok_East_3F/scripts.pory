@@ -1,0 +1,75 @@
+// Mt. Batok (G19, plan A): East_3F. Built by dev_scripts/g19_batok/plan_a (stage.py draws the map, install.py the events).
+mapscripts MtBatok_East_3F_MapScripts {}
+
+// --- G19: dev_scripts/g19_batok/plan_a/install.py (generated) ---
+
+script MtBatok_East_3F_EventScript_Bala {
+    trainerbattle_single(TRAINER_BALA_BATOK, MtBatok_East_3F_Text_BalaIntro, MtBatok_East_3F_Text_BalaDefeat)
+    msgbox(format("Outside it's windy. Hold on to your hat."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_3F_Text_BalaIntro {
+    format("You found the way out? Not past me you won't!")
+}
+
+text MtBatok_East_3F_Text_BalaDefeat {
+    format("Fine, fine, past me you go.")
+}
+
+script MtBatok_East_3F_EventScript_WeiMing {
+    trainerbattle_single(TRAINER_WEI_MING_BATOK, MtBatok_East_3F_Text_WeiMingIntro, MtBatok_East_3F_Text_WeiMingDefeat)
+    msgbox(format("The spring falls from somewhere up top."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_3F_Text_WeiMingIntro {
+    format("I set up camp by the spring! Battle me here!")
+}
+
+text MtBatok_East_3F_Text_WeiMingDefeat {
+    format("My camp, my loss...")
+}
+
+script MtBatok_East_3F_EventScript_Tan {
+    trainerbattle_single(TRAINER_TAN_BATOK, MtBatok_East_3F_Text_TanIntro, MtBatok_East_3F_Text_TanDefeat)
+    msgbox(format("With Surf you could cut across. I like the walk."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_3F_Text_TanIntro {
+    format("The long way round the lake. Good. Patience!")
+}
+
+text MtBatok_East_3F_Text_TanDefeat {
+    format("Patience and strength, both.")
+}
+
+script MtBatok_East_3F_EventScript_Nadia {
+    trainerbattle_single(TRAINER_NADIA, MtBatok_East_3F_Text_NadiaIntro, MtBatok_East_3F_Text_NadiaDefeat)
+    msgbox(format("Save some of the view for me, okay?"), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_3F_Text_NadiaIntro {
+    format("I'm climbing to the top. Are you? Prove it!")
+}
+
+text MtBatok_East_3F_Text_NadiaDefeat {
+    format("You'll get there before me.")
+}
+
+script MtBatok_East_3F_EventScript_Rosnah {
+    trainerbattle_single(TRAINER_ROSNAH, MtBatok_East_3F_Text_RosnahIntro, MtBatok_East_3F_Text_RosnahDefeat)
+    msgbox(format("Up the west hall, then the light."), MSGBOX_AUTOCLOSE)
+    end
+}
+
+text MtBatok_East_3F_Text_RosnahIntro {
+    format("Fresh from East 2F? Let's see how fresh.")
+}
+
+text MtBatok_East_3F_Text_RosnahDefeat {
+    format("Very fresh indeed.")
+}
+// --- end G19 ---
