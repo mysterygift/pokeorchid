@@ -237,7 +237,7 @@ script InkaCity_Gym_EventScript_WayDown {
 }
 
 text InkaCity_Gym_Text_Intro {
-    format("Every crate in Tosa goes through my cold store, on time and at the right temperature. You're next on my list.")
+    format("I was sent a whole shipful of water, and I'm told that was you.\pThe pools are full again, and you're next on my list. Shall we begin?")
 }
 
 text InkaCity_Gym_Text_Defeat {

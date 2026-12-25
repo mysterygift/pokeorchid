@@ -784,7 +784,7 @@
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_BIRCH                  0x2D1
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_BEDROOM          0x2D2
 #define FLAG_HIDE_MATT_SHIP_MATT                                   0x2D3 // Orchid W7: Matt on the ship's bridge, gone once beaten (was FLAG_HIDE_ROUTE_103_RIVAL)
-#define FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE                    0x2D4 // FREE
+#define FLAG_HIDE_INKA_GYM_GUIDE                                    0x2D4 // Orchid W7: the Guide steps aside from Frea's door once Matt is beaten (was FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE)
 #define FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT                        0x2D5 // FREE
 #define FLAG_HIDE_PETALBURG_CITY_WALLY                              0x2D6
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
