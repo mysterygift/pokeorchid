@@ -184,21 +184,11 @@ script SenokoCity_EventScript_Npc5 {
 script SenokoCity_EventScript_CaptainHassan {
     lock
     faceplayer
-    if (!flag(FLAG_RECEIVED_HM_SURF)) {
-        msgbox(format("Captain Hassan: I ran the ferry from here to Corral City for twenty years. Then the trains came.\pThe sea's still there, though. Take this, and let your Pokémon be the ferry."))
-        giveitem(ITEM_HM_SURF)
-        if (var(VAR_RESULT) == FALSE) {
-            msgbox(format("Captain Hassan: No room in your Bag? Sort it out, then come back."))
-            release
-            end
-        }
-        setflag(FLAG_RECEIVED_HM_SURF)
-    }
     if (var(VAR_POWER_PLANT_STORY) >= POWER_PLANT_BANG && var(VAR_POWER_PLANT_STORY) < POWER_PLANT_SAVED) {
         msgbox(format("Captain Hassan: I saw the flash over the water. Go with Mo, if he'll have you. I'll keep people off the quay."))
         release
         end
     }
-    msgbox(format("Captain Hassan: Your Pokémon won't Surf for you until you have five Badges. Mo's makes the fifth."))
+    msgbox(format("Captain Hassan: I ran the ferry from here to Corral City for twenty years. Then the trains came.\pThe sea's still there, though. One day you'll let your Pokémon be the ferry."))
     release
 }

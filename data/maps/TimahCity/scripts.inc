@@ -144,6 +144,41 @@ TimahCity_EventScript_Npc5_2:
 	return
 
 
+TimahCity_EventScript_Angler::
+# 82 "data/maps/TimahCity/scripts.pory"
+	lock
+# 83 "data/maps/TimahCity/scripts.pory"
+	faceplayer
+# 84 "data/maps/TimahCity/scripts.pory"
+	checkitem ITEM_OLD_ROD
+# 85 "data/maps/TimahCity/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq TimahCity_EventScript_Angler_2
+# 94 "data/maps/TimahCity/scripts.pory"
+	msgbox TimahCity_EventScript_Angler_Text_2
+# 95 "data/maps/TimahCity/scripts.pory"
+	release
+	return
+
+TimahCity_EventScript_Angler_2:
+# 86 "data/maps/TimahCity/scripts.pory"
+	msgbox TimahCity_EventScript_Angler_Text_0
+# 87 "data/maps/TimahCity/scripts.pory"
+	giveitem ITEM_OLD_ROD
+# 88 "data/maps/TimahCity/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq TimahCity_EventScript_Angler_5
+TimahCity_EventScript_Angler_4:
+# 91 "data/maps/TimahCity/scripts.pory"
+	release
+	end
+
+TimahCity_EventScript_Angler_5:
+# 89 "data/maps/TimahCity/scripts.pory"
+	msgbox TimahCity_EventScript_Angler_Text_1
+	goto TimahCity_EventScript_Angler_4
+
+
 TimahCity_EventScript_PalmCall_Text_0:
 # 30 "data/maps/TimahCity/scripts.pory"
 	.string "Bzzt! Palm's Research is now in the\n"
@@ -214,6 +249,25 @@ TimahCity_EventScript_Npc5_Text_2:
 # 76 "data/maps/TimahCity/scripts.pory"
 	.string "Mum says we have to share the bath with\n"
 	.string "Lotad. Lotad goes first.$"
+
+TimahCity_EventScript_Angler_Text_0:
+# 86 "data/maps/TimahCity/scripts.pory"
+	.string "There's a pond through that gate, in\n"
+	.string "the reserve. I've fished it every\l"
+	.string "morning for forty years.\p"
+	.string "You've no rod? Here, have my old one. I\n"
+	.string "bought a better one last week and\l"
+	.string "haven't told my wife.$"
+
+TimahCity_EventScript_Angler_Text_1:
+# 89 "data/maps/TimahCity/scripts.pory"
+	.string "Your Bag's too full for a rod! Come back\n"
+	.string "when there's room.$"
+
+TimahCity_EventScript_Angler_Text_2:
+# 94 "data/maps/TimahCity/scripts.pory"
+	.string "Any water will do for an Old Rod. Face it,\n"
+	.string "cast, and wait for a bite.$"
 
 TimahCity_Text_PalmCall::
 # 34 "data/maps/TimahCity/scripts.pory"

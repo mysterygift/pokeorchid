@@ -108,6 +108,9 @@ make check TESTS="Casino"
 | Porygon | 25 | 6,500 |
 | Dreepy | 30 | 9,999 |
 
+**HM01 Cut** is sold here too, for 1,000 coins, and nowhere else (story plan phase G2). Until the player owns it, the window first asks
+"A Pokémon" or "HM01 Cut"; once it's bought, the window goes straight to the Pokémon.
+
 - They can be bought as often as the player likes. Coins are only taken once there's room in the party or a box.
 - Eevee was the owner's choice, in place of Gimmighoul.
 - Bought outright, Dreepy costs about ₽200,000. Prices are one line each in `data/scripts/juran_casino_games.pory`.

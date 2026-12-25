@@ -308,8 +308,8 @@ CorralCity_EventScript_UncleRaj_Text_2:
 # 77 "data/maps/CorralCity/scripts.pory"
 	.string "Uncle Raj: Dive where the water's dark,\n"
 	.string "and come up where the sand's pale.\l"
-	.string "You'll need five Badges before your\l"
-	.string "Pokémon will try it.$"
+	.string "Marina's Gym lends you a licence.\l"
+	.string "Anywhere else, you'll need her Badge.$"
 
 CorralCity_EventScript_BoardwalkShut_Text_0:
 # 93 "data/maps/CorralCity/scripts.pory"

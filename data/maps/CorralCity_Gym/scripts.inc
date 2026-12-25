@@ -57,20 +57,22 @@ CorralCity_Gym_EventScript_Guide::
 # 37 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Guide_Text_1
 # 38 "data/maps/CorralCity_Gym/scripts.pory"
-	checkfieldmove FIELD_MOVE_SURF
-# 39 "data/maps/CorralCity_Gym/scripts.pory"
-	compare VAR_RESULT, PARTY_SIZE
-	goto_if_eq CorralCity_Gym_EventScript_Guide_5
-CorralCity_Gym_EventScript_Guide_4:
-# 42 "data/maps/CorralCity_Gym/scripts.pory"
-	checkfieldmove FIELD_MOVE_DIVE
+	goto_if_unset FLAG_BADGE05_GET, CorralCity_Gym_EventScript_Guide_5
 # 43 "data/maps/CorralCity_Gym/scripts.pory"
+	checkfieldmove FIELD_MOVE_SURF
+# 44 "data/maps/CorralCity_Gym/scripts.pory"
 	compare VAR_RESULT, PARTY_SIZE
 	goto_if_eq CorralCity_Gym_EventScript_Guide_8
 CorralCity_Gym_EventScript_Guide_7:
-# 46 "data/maps/CorralCity_Gym/scripts.pory"
-	msgbox CorralCity_Gym_EventScript_Guide_Text_2
 # 47 "data/maps/CorralCity_Gym/scripts.pory"
+	checkfieldmove FIELD_MOVE_DIVE
+# 48 "data/maps/CorralCity_Gym/scripts.pory"
+	compare VAR_RESULT, PARTY_SIZE
+	goto_if_eq CorralCity_Gym_EventScript_Guide_11
+CorralCity_Gym_EventScript_Guide_10:
+# 51 "data/maps/CorralCity_Gym/scripts.pory"
+	msgbox CorralCity_Gym_EventScript_Guide_Text_3
+# 52 "data/maps/CorralCity_Gym/scripts.pory"
 	release
 	return
 
@@ -82,98 +84,105 @@ CorralCity_Gym_EventScript_Guide_2:
 	end
 
 CorralCity_Gym_EventScript_Guide_5:
+# 39 "data/maps/CorralCity_Gym/scripts.pory"
+	msgbox CorralCity_Gym_EventScript_Guide_Text_2
 # 40 "data/maps/CorralCity_Gym/scripts.pory"
-	goto CorralCity_Gym_EventScript_GuideNotReady
-	goto CorralCity_Gym_EventScript_Guide_4
+	release
+	end
 
 CorralCity_Gym_EventScript_Guide_8:
-# 44 "data/maps/CorralCity_Gym/scripts.pory"
+# 45 "data/maps/CorralCity_Gym/scripts.pory"
 	goto CorralCity_Gym_EventScript_GuideNotReady
 	goto CorralCity_Gym_EventScript_Guide_7
 
+CorralCity_Gym_EventScript_Guide_11:
+# 49 "data/maps/CorralCity_Gym/scripts.pory"
+	goto CorralCity_Gym_EventScript_GuideNotReady
+	goto CorralCity_Gym_EventScript_Guide_10
+
 
 CorralCity_Gym_EventScript_GuideNotReady::
-# 51 "data/maps/CorralCity_Gym/scripts.pory"
+# 56 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_GuideNotReady_Text_0
-# 52 "data/maps/CorralCity_Gym/scripts.pory"
+# 57 "data/maps/CorralCity_Gym/scripts.pory"
 	release
 	end
 
 
 CorralCity_Gym_EventScript_Intercom::
-# 57 "data/maps/CorralCity_Gym/scripts.pory"
+# 62 "data/maps/CorralCity_Gym/scripts.pory"
 	lockall
-# 58 "data/maps/CorralCity_Gym/scripts.pory"
+# 63 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Intercom_Text_0, MSGBOX_YESNO
-# 59 "data/maps/CorralCity_Gym/scripts.pory"
+# 64 "data/maps/CorralCity_Gym/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq CorralCity_Gym_EventScript_Intercom_2
-# 64 "data/maps/CorralCity_Gym/scripts.pory"
+# 69 "data/maps/CorralCity_Gym/scripts.pory"
 	closemessage
-# 65 "data/maps/CorralCity_Gym/scripts.pory"
+# 70 "data/maps/CorralCity_Gym/scripts.pory"
 	warp MAP_CORRAL_CITY_GYM, 16, 41
-# 66 "data/maps/CorralCity_Gym/scripts.pory"
+# 71 "data/maps/CorralCity_Gym/scripts.pory"
 	waitstate
-# 67 "data/maps/CorralCity_Gym/scripts.pory"
+# 72 "data/maps/CorralCity_Gym/scripts.pory"
 	releaseall
 	end
 
 CorralCity_Gym_EventScript_Intercom_2:
-# 60 "data/maps/CorralCity_Gym/scripts.pory"
+# 65 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Intercom_Text_1
-# 61 "data/maps/CorralCity_Gym/scripts.pory"
+# 66 "data/maps/CorralCity_Gym/scripts.pory"
 	releaseall
 	end
 
 
 CorralCity_Gym_EventScript_Statue::
-# 72 "data/maps/CorralCity_Gym/scripts.pory"
+# 77 "data/maps/CorralCity_Gym/scripts.pory"
 	goto_if_set FLAG_BADGE06_GET, CorralCity_Gym_EventScript_Statue_1
-# 75 "data/maps/CorralCity_Gym/scripts.pory"
+# 80 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Statue_Text_1, MSGBOX_SIGN
 	return
 
 CorralCity_Gym_EventScript_Statue_1:
-# 73 "data/maps/CorralCity_Gym/scripts.pory"
+# 78 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Statue_Text_0, MSGBOX_SIGN
 	return
 
 
 CorralCity_Gym_EventScript_Rematch::
-# 94 "data/maps/CorralCity_Gym/scripts.pory"
+# 99 "data/maps/CorralCity_Gym/scripts.pory"
 	lock
-# 95 "data/maps/CorralCity_Gym/scripts.pory"
+# 100 "data/maps/CorralCity_Gym/scripts.pory"
 	faceplayer
-# 96 "data/maps/CorralCity_Gym/scripts.pory"
-	goto_if_set FLAG_DAILY_REMATCH_MARINA, CorralCity_Gym_EventScript_Rematch_2
 # 101 "data/maps/CorralCity_Gym/scripts.pory"
+	goto_if_set FLAG_DAILY_REMATCH_MARINA, CorralCity_Gym_EventScript_Rematch_2
+# 106 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Rematch_Text_1, MSGBOX_YESNO
-# 102 "data/maps/CorralCity_Gym/scripts.pory"
+# 107 "data/maps/CorralCity_Gym/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq CorralCity_Gym_EventScript_Rematch_5
-# 107 "data/maps/CorralCity_Gym/scripts.pory"
+# 112 "data/maps/CorralCity_Gym/scripts.pory"
 	closemessage
-# 108 "data/maps/CorralCity_Gym/scripts.pory"
+# 113 "data/maps/CorralCity_Gym/scripts.pory"
 	trainerbattle_no_intro TRAINER_LEADER_MARINA_2, CorralCity_Gym_Text_RematchDefeat
-# 109 "data/maps/CorralCity_Gym/scripts.pory"
+# 114 "data/maps/CorralCity_Gym/scripts.pory"
 	setflag FLAG_DAILY_REMATCH_MARINA
-# 110 "data/maps/CorralCity_Gym/scripts.pory"
+# 115 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Rematch_Text_3
-# 111 "data/maps/CorralCity_Gym/scripts.pory"
+# 116 "data/maps/CorralCity_Gym/scripts.pory"
 	release
 	end
 
 CorralCity_Gym_EventScript_Rematch_2:
-# 97 "data/maps/CorralCity_Gym/scripts.pory"
+# 102 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Rematch_Text_0
-# 98 "data/maps/CorralCity_Gym/scripts.pory"
+# 103 "data/maps/CorralCity_Gym/scripts.pory"
 	release
 	end
 
 CorralCity_Gym_EventScript_Rematch_5:
-# 103 "data/maps/CorralCity_Gym/scripts.pory"
+# 108 "data/maps/CorralCity_Gym/scripts.pory"
 	msgbox CorralCity_Gym_EventScript_Rematch_Text_2
-# 104 "data/maps/CorralCity_Gym/scripts.pory"
+# 109 "data/maps/CorralCity_Gym/scripts.pory"
 	release
 	end
 
@@ -202,60 +211,69 @@ CorralCity_Gym_EventScript_Guide_Text_1:
 	.string "the intercom.$"
 
 CorralCity_Gym_EventScript_Guide_Text_2:
-# 46 "data/maps/CorralCity_Gym/scripts.pory"
+# 39 "data/maps/CorralCity_Gym/scripts.pory"
+	.string "You'll need Mo's Badge first, though.\n"
+	.string "Nobody Surfs in here until he's\l"
+	.string "certified them!$"
+
+CorralCity_Gym_EventScript_Guide_Text_3:
+# 51 "data/maps/CorralCity_Gym/scripts.pory"
+	.string "In here, the Gym lends you a licence to\n"
+	.string "Dive. Out at sea, you'll need Marina's\l"
+	.string "Badge.\p"
 	.string "Marina uses Water types. Electric and\n"
 	.string "Grass moves are your best bet!$"
 
 CorralCity_Gym_EventScript_GuideNotReady_Text_0:
-# 51 "data/maps/CorralCity_Gym/scripts.pory"
+# 56 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "You'll need both Surf and Dive on your\n"
 	.string "team, though. Come back when you've got\l"
 	.string "them!$"
 
 CorralCity_Gym_EventScript_Intercom_Text_0:
-# 58 "data/maps/CorralCity_Gym/scripts.pory"
+# 63 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "It's an intercom to the lobby.\p"
 	.string "Guide: Need a way out? I can bring you\n"
 	.string "back to the front door.$"
 
 CorralCity_Gym_EventScript_Intercom_Text_1:
-# 60 "data/maps/CorralCity_Gym/scripts.pory"
+# 65 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "Guide: Right you are. Mind the dark!$"
 
 CorralCity_Gym_EventScript_Statue_Text_0:
-# 73 "data/maps/CorralCity_Gym/scripts.pory"
+# 78 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "Corral City Pokémon Gym\p"
 	.string "Marina's certified Trainers:\n"
 	.string "{PLAYER}$"
 
 CorralCity_Gym_EventScript_Statue_Text_1:
-# 75 "data/maps/CorralCity_Gym/scripts.pory"
+# 80 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "Corral City Pokémon Gym\p"
 	.string "Marina's certified Trainers:\n"
 	.string "None yet.$"
 
 CorralCity_Gym_EventScript_Rematch_Text_0:
-# 97 "data/maps/CorralCity_Gym/scripts.pory"
+# 102 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "We've been under once today. Tomorrow,\n"
 	.string "when the water's clear.$"
 
 CorralCity_Gym_EventScript_Rematch_Text_1:
-# 101 "data/maps/CorralCity_Gym/scripts.pory"
+# 106 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "Marina: The Champion, back in the deep\n"
 	.string "end! The current's strong today. Dive in\l"
 	.string "again?$"
 
 CorralCity_Gym_EventScript_Rematch_Text_2:
-# 103 "data/maps/CorralCity_Gym/scripts.pory"
+# 108 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "The sea will still be here.$"
 
 CorralCity_Gym_EventScript_Rematch_Text_3:
-# 110 "data/maps/CorralCity_Gym/scripts.pory"
+# 115 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "Come back tomorrow. It's a different\n"
 	.string "sea every day.$"
 
 CorralCity_Gym_Text_MarinaIntro::
-# 79 "data/maps/CorralCity_Gym/scripts.pory"
+# 84 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "Marina: You found your way in the dark.\n"
 	.string "Most people come up in the wrong room\l"
 	.string "and give up.\p"
@@ -264,12 +282,12 @@ CorralCity_Gym_Text_MarinaIntro::
 	.string "your head above water!$"
 
 CorralCity_Gym_Text_MarinaDefeat::
-# 83 "data/maps/CorralCity_Gym/scripts.pory"
+# 88 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "You read the tide better than I did\n"
 	.string "today.$"
 
 CorralCity_Gym_Text_MarinaPost::
-# 87 "data/maps/CorralCity_Gym/scripts.pory"
+# 92 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "Marina: The sea always gives back what\n"
 	.string "you put into it.\p"
 	.string "No need to swim home. Use the intercom\n"
@@ -277,6 +295,6 @@ CorralCity_Gym_Text_MarinaPost::
 	.string "door.$"
 
 CorralCity_Gym_Text_RematchDefeat::
-# 115 "data/maps/CorralCity_Gym/scripts.pory"
+# 120 "data/maps/CorralCity_Gym/scripts.pory"
 	.string "You read the tide again. I'll have to\n"
 	.string "swim further out.$"

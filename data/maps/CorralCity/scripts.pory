@@ -74,7 +74,7 @@ script CorralCity_EventScript_UncleRaj {
         }
         setflag(FLAG_RECEIVED_HM_DIVE)
     }
-    msgbox(format("Uncle Raj: Dive where the water's dark, and come up where the sand's pale. You'll need five Badges before your Pokémon will try it."))
+    msgbox(format("Uncle Raj: Dive where the water's dark, and come up where the sand's pale. Marina's Gym lends you a licence. Anywhere else, you'll need her Badge."))
     release
 }
 

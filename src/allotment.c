@@ -663,8 +663,8 @@ u32 Allotment_FindHelperFor(u32 land, u32 *slot)
         level = GetMonData(mon, MON_DATA_LEVEL);
         switch (land)
         {
-        case ALLOTMENT_LAND_BRUSH:
-            if (!MonKnowsMove(mon, MOVE_CUT))
+        case ALLOTMENT_LAND_BRUSH: // Orchid G2: Cut is only sold at the casino, so the farm's Scyther and Scizor do it too
+            if (!MonKnowsMove(mon, MOVE_CUT) && species != SPECIES_SCYTHER && species != SPECIES_SCIZOR)
                 continue;
             break;
         case ALLOTMENT_LAND_YARD:
