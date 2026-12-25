@@ -1,226 +1,225 @@
 # Sevii: the longer sea routes
 
-Status: **mockups for the owner (25 December 2026).** Nothing is built yet. It gets built only once the owner has answered the questions at the end.
+Status: **approved by the owner (25 December 2026), with their changes drawn in. Being built.** The overview and sheets below are the version to build.
 
 The owner's words, 25 December 2026:
 
 > "go through the inter-island routes and add more small islands to break up the sea routes, some smaller forests/passes, some shallower areas where players can walk (you can pull these tiles and meta tiles from the sea routes in base pokeemerald and give them more complicated shapes to give the sense of a longer journey as the length of the existing routes does not match the distance travelled on the world map for sevii"
 
+## What the owner decided
+
+On the first mockups:
+
+| They said | What it changed |
+|---|---|
+| "just stagger the rock boarders for these proposed new routes but looks good to me" | The sides that lead nowhere are closed by lines of rock that step in and out |
+| "sea map borderes should be staggered small rocks not mountain tiles!" | Those lines are the small sea rocks (`0x175`), with a reef (`0x150`) now and then, never cliff |
+| "C and D should get a second map yes" | C and D are two maps each: `SeviiSeaRouteC2` and `SeviiSeaRouteD2` |
+| "2 - no add 6 per route" | Six new Trainers on each of the six maps: 36 |
+| "3 wild Pokémon should be firmly kanto/johto as it's sevii." | Every new table is national dex 1 to 251 |
+| "4 dive spots should have their own dive spots as well" | Each map's new water has two dark patches, with a cave of sea floor under them and an item at the end |
+| "those parasols are way too big", "you can probably shirnk all those new tiles down by half" | The owner's sheet pieces go in at half size |
+| "pine trees look naff ignore them and don't include the seaboats" | No pines and no sailboats |
+| "i like the rocks and kelp int he water but the rest of the base emerald tiles look better for underwater" | Sea floors are Emerald's own, with sheet 2's rocks and kelp on them |
+
 ## The mockups
 
-They're in `dev_scripts/sevii_sea_routes/mockups/` and are drawn by `compose.py`. The routes themselves are drawn by `routes.py`, which uses the pieces in `land.py`.
+They're in `dev_scripts/sevii_sea_routes/mockups/` and are drawn by `compose.py`. The routes are drawn by `routes.py`, with the pieces in `land.py`.
 
 | File | What it shows |
 |---|---|
-| `overview.png` | All four routes at 1x: today on the left, proposed on the right |
-| `route_a.png` to `route_d.png` | Each route at 3x: today, then proposed with the player, Trainers and items, numbered notes, the joins, a walking check and the wild Pokémon. Pieces from the owner's sheets are boxed in blue |
-| `supplied_pieces.png` | Every piece cut from the owner's sheets, as cut and on vanilla Emerald colours, at 3x. Drawn by `supplied.py` |
-| `underwater_sample.png` | The sea floor under A today, and the same floor with sheet 2's sand, rocks and kelp, at 3x |
+| `overview.png` | All six maps at 1x, today beside proposed. C's and D's two maps sit side by side as they join |
+| `route_a.png`, `route_b.png`, `route_c.png`, `route_c2.png`, `route_d2.png`, `route_d.png` | Each map at 3x: today (for the four that exist), proposed with the player, Trainers, items and the owner's pieces, the dive spots outlined in green, the sea floor underneath at 2x, notes, joins, a walking check and the wild Pokémon |
+| `supplied_pieces.png` | Every piece cut from the owner's sheets, as cut and at half size on vanilla Emerald colours |
+| `underwater_sample.png` | The sea floor under A today, and with sheet 2's rocks and kelp on it |
 
-**There are no new tiles.** Every square is one that the game already has:
-
-- **Sea pieces from S7:** sandbars in their shallows, reefs, rock spires, rock islets and dive spots.
-- **Walkable shallows of any shape:** General's `0x19E` with its edges, as on Emerald's Routes 128 to 134.
-- **Rock standing in shallows:** `0x157`, `0x15E`, `0x166` and the rest, laid as Route 128 lays them.
-- **Grass islets on cliffs, with beaches, tall grass, the big round trees, woods and the white steps:** all laid as Sevii's own land maps lay them. The cliff faces, the shadow they throw on the water and the sand running into the sea are copied square by square from Treasure Beach, Kindle Road, Outcast Island, Water Path, Green Path, Cape Brink, Memorial Pillar, the Meadow, Ruin Valley and the Water Labyrinth. `land.py` explains how.
-
-Because nothing is new, there's no V1 or V2 pass to show.
-
-## Pieces from the owner's sheets
-
-The owner sent three sheets (`dev_scripts/supplied_art/sevii_tilesets_2026-12-25/`) for use around Sevii and under the sea. `supplied.py` cuts pieces from them with the pixels as they are, and treats the sheets' pure white as see-through. Each piece's colours then move one to one onto colours from vanilla Emerald's outdoor tileset palettes, or the Underwater set's for the sea-floor pieces, with no light and dark colours swapped, so the shading is untouched. The mockups show them on top of the vanilla sea-route tiles, boxed in blue. Each needs a palette slot of its own when it's installed, since no single palette the routes load holds its colours. That's still to be worked out.
-
-| Route | Pieces | Where |
-|---|---|---|
-| A | `palm`, `parasol_blue`, `parasol_red` | Driftwood Key's beach, by the picnicker |
-| A | `palm_sand` (twice) | On the tide flats' sandbar and Gull Isle's beach |
-| A | `sailboat` | Moored off the Two Island sandbar |
-| B | `tree_pair`, `tree_small` (twice) | On the shelf under Two Island's cliffs and the channel beach |
-| B | `boulders` | On Kin Isle's south shore |
-| C | `palm`, `palm_sand`, `tree_pair` | On Hoppip Isle: its beaches and in the tall grass |
-| C | `parasol_green` | On the sand spit |
-| C | `sailboat` | Moored on the reach before Five Island |
-| D | `pine_dark` (twice) | On Raven Isle's north knoll |
-| D | `pine` | On Raven Isle's west shore |
-| D | `boulders` | On Raven Isle's east beach, facing Rookery Rocks |
-| Under the sea | `seafloor`, `reef_rocks`, `kelp` | `underwater_sample.png` only: for new dive spots, if the owner wants them (question 4) |
-
-**Not used, and why:**
-
-- `canopy`, the wood seen from above, has 16 colours, one more than a palette holds.
-- `weed_shallows` is flat teal, and sits badly on Emerald's grey-blue shallows.
-- `sea_weeds` swap light and dark on every Underwater colour they could take.
-- The green and red cliff mounds are drawn from above, and don't meet the FRLG cliff faces the islets use.
-- The town pieces belong to towns, not to the sea routes.
-
-**Things for the owner to look at:**
-
-- The pieces have **dark navy outlines** (palms, parasols, sailboat and boulders). Gen 3 outdoor tiles don't, and the house rule is no black outlines. Navy isn't black, but next to Emerald's tiles it reads as a hard line. They're shown as they are, since the rule is to use supplied art as is.
-- The sheet's **sea-floor sand is pale and cool** beside Emerald's purple sea floor (`underwater_sample.png`). The rock walls stay vanilla because the sheet has none that meet them.
+The way across uses tiles the game already has: General's sea, shallows, sand, cliffs, trees and rocks, laid as Emerald's Routes 128 to 134 and Sevii's own land maps lay them (`land.py` explains how). The owner's pieces are the only new art.
 
 ## Lengths against the region map
 
-On FireRed's Sevii maps, one square of the region map is 24 map squares across and 20 down. Kindle Road, Bond Bridge, Water Path, Tanoby Ruins and the rest all fit that. The four straits on Orchid's region map are lists of squares in `src/data/region_map/orchid_map_v2_voyages.h`.
+On FireRed's Sevii maps, one square of the region map is 24 map squares across and 20 down. "Crossing" is the shortest swim and walk from one join to the other, measured on the map.
 
-"Crossing" below is the shortest swim and walk from one island's join to the other's, measured on the map.
+| Route | Between | Distance at 24 by 20 | Today: size, crossing | Proposed: maps, crossing | Share | Size limit, (w+15)(h+14) ≤ 10,240 |
+|---|---|---|---|---|---|---|
+| A | One Island (Kindle Road) and Two Island | 168 | 40 × 17, 39 | 144 × 30, **156** | 93% | 6,996 |
+| B | Two Island and Three Isle Port | 156 | 36 × 22, 35 | 84 × 64, **125** | 80% | 7,722 |
+| C | Four Island and Five Island | 432 | 40 × 24, 37 | 100 × 72 and 100 × 72, **134 + 123 = 257** | 59% | 9,890 each |
+| D | Seven Island and Six Island | 284 | 40 × 54, 41 | 120 × 54 and 120 × 54, **142 + 128 = 270** | 95% | 9,180 each |
 
-| Route | Between | Region-map squares | Distance at 24 by 20 | Today: size, crossing | Proposed: size, crossing | Share of the region map | Size limit, (w+15)(h+14) ≤ 10,240 |
-|---|---|---|---|---|---|---|---|
-| A | One Island (Kindle Road) and Two Island | 7 across | 168 | 40 × 17, 39 | **144 × 30, 156** | 93% | 6,996 |
-| B | Two Island and Three Isle Port | 4 across, 3 down | 156 | 36 × 22, 35 | **84 × 64, 125** | 80% | 7,722 |
-| C | Four Island and Five Island | 6 across, 7 down, 6 across | 432 | 40 × 24, 37 | **100 × 72, 140** | 32% | 9,890 |
-| D | Seven Island and Six Island | 1 up, 11 across | 284 | 40 × 54, 41 | **120 × 54, 135** | 48% | 9,180 |
+C comes out at 59%, a little under the 65% first guessed. Its second map has two long reef lines to swim round and the Twin Isles to cross, but C's leg on the region map is very long. D comes out higher than guessed.
 
-**A and B now match the region map.** C and D are as big as one map can be, given how wide the sea already has to be (C is 72 tall, and D's trench is 54 tall). To get closer, each would need a second map. That's question 1.
+**The region map:** the cursor follows each strait's list of squares by how far along the map the player is (`region_map.c`, the `MAPSEC_*_STRAIT` cases). With two maps in one strait, each map takes its share of the list by crossing: C's first map the first 52% and its second the rest; D's first map (D2, from Seven Island) the first 53% and D the rest.
 
-**The region map needs no change.** The cursor already follows each strait's list of squares by how far along the map the player is (`region_map.c`, the `MAPSEC_*_STRAIT` cases). It works out that share from the map's own width and height, so a bigger map simply spreads the same squares out.
+## How each map is built
 
-## How each route is built
+**S7's map is kept whole**, with its sandbars, reefs, dive spots, the lagoon you can only dive into, its Trainers and its items. It's pasted in at the end that joins the first island, so that join and the sea floor under it stay where they are.
 
-**S7's map is kept whole**, with its sandbars, reefs, dive spots, the lagoon you can only dive into, its Trainers and its items. It's pasted in at the end that joins the first island, so that join and the sea floor under it stay where they are. The new water is drawn beyond it.
-
-**The sides that lead nowhere stay closed**, with S7's lines of reefs and spires, or with cliffs where an island's coast runs on.
+**The sides that lead nowhere are closed by small rocks**, one every two squares along the edge, each at most one square further in or out than the last, so they step in and out with no way between them. Where an open stretch of edge is left, a rock is set on the edge itself (`routes.build`). Where two of the new maps meet, only one side has the line (C's east edge and D2's east edge), so the seam isn't doubled. Where land runs off the top of a map, the bottoms of trees stand along the edge, as FRLG closes a coast.
 
 ### A: One Island to Two Island, 40 × 17 becomes 144 × 30
 
-- **S7's map** sits at the west end, at 0, 0. A gap is opened in its southern reefs (x 22 to 33).
-- **Driftwood Key** lies under it: grass on cliffs, a beach facing north, a small wood and tall grass.
-- **The tide flats** follow: shallows you can wade through for twenty squares, sand and rock standing in them, and two channels that have to be swum.
-- **Gull Isle.** Land on the west beach, walk through the tall grass between two woods, and take the steps down to the east beach. Or swim round by the north.
-- **The reef garden:** small rock islets in a loose ring, with spires between them.
-- **Two Island's shallows:** a long sandbar to land on, and an islet with one tree.
-- **Joins:**
-  - Kindle Road joins the west edge at rows 0 to 16, and Two Island joins the east edge at rows 0 to 16.
-  - Neither offset changes.
-  - S7's last four columns are copied to the east edge, so the join with Two Island looks the same as it does today.
+- **S7's map** at 0, 0, with a gap in its southern reefs (x 22 to 33).
+- **Driftwood Key:** grass on cliffs, a beach facing north with two parasols and a palm, a small wood and tall grass.
+- **The tide flats:** twenty squares of shallows to wade, sand and rock standing in them, and two channels to swim.
+- **Gull Isle:** in at the west beach, tall grass between two woods, and steps down to the east beach. Palms on both beaches.
+- **The reef garden:** rock islets in a loose ring, with a dark patch in the calm middle.
+- **Two Island's shallows:** a long sandbar, and an islet with one tree.
+- **Dive spots:** the reef garden's calm (a cave east to an item), and the water north of Gull Isle.
+- **Joins:** Kindle Road on the west and Two Island on the east, rows 0 to 16. Neither offset changes.
 
 ### B: Two Island to Three Isle Port, 36 × 22 becomes 84 × 64
 
-- **S7's map** sits at 0, 0, under Two Island. Its east edge, which used to be the port, opens onto the new water.
-- **Two Island's rock runs on east,** then a grass shelf with a wood and steps down to a beach.
-- **The channel under the cliffs** has shallows along the foot of the rock, with rock standing in them.
-- **Kin Isle** is the big island to the south-west: three woods with tall grass between them, two beaches facing the channel, and steps down to the south.
-- **The turn south** winds between rock islets and spires.
-- **The flats before the port:** a wide shallow with a sandbar and a rock in it.
-- **Joins:**
-  - Two Island stays on top at x 0 to 45, with its offset of -2.
-  - **Three Isle Port moves to the east edge, rows 44 to 63.** B's offset goes from 2 to 44, and the port's from -2 to -44.
-  - S7's last four columns, cliffs included, are copied to that edge, so the port meets the same water and rock it meets today.
+- **S7's map** at 0, 0. Its east edge, which was the port, opens.
+- **Two Island's rock runs on east,** then a grass shelf with a wood, round trees and steps down to a beach.
+- **The channel under the cliffs**, with shallows and rock along the foot.
+- **Kin Isle**, a big island with a rock line between it and the map's west and south edges: three woods, tall grass, two beaches on the channel, steps to the south and boulders on its shore.
+- **The turn south** between rock islets and spires, with a dark patch.
+- **The flats before the port:** shallows, a sandbar and a rock, with a dark patch to the west.
+- **Joins:** Two Island on top, x 0 to 45, offset -2 as today. **Three Isle Port moves to the east edge, rows 44 to 63:** B's offset 2 becomes 44, and the port's -2 becomes -44.
 
-### C: Four Island to Five Island, 40 × 24 becomes 100 × 72
+### C: Four Island towards Five Island, first map, 40 × 24 becomes 100 × 72
 
-- **S7's map** sits at 0, 0, under Four Island. Its east edge, which used to be Five Island, opens, and so does a gap in its southern reefs (x 26 to 35).
-- **Past Four Island the top is a coast of its own:** a grass shelf with two woods, tall grass, one tree and a beach to land on.
-- **The long sand spit** curves through wide shallows, so you can walk most of the way east.
-- **Hoppip Isle** is a meadow on cliffs to the south-west: tall grass round two small woods, beaches on the north and the east, and steps down to the south.
-- **The long reach south** is open water, with small islets and a curve of reefs.
-- **The flats off Five Island** are braided shallows to walk, with channels between them to swim.
-- **Joins:**
-  - Four Island stays on top at x 0 to 37, with its offset of -10.
-  - **Five Island moves to the east edge, rows 52 to 71.** C's offset goes from 6 to 52, and Five Island's from -6 to -52.
-  - S7's last four columns are copied to that edge, so Five Island meets the same water it meets today.
+- **S7's map** at 0, 0. Its east edge (which was Five Island) and a gap in its south reefs open. Its dark patch by the old east edge stays.
+- **Past Four Island**, a grass shelf along the top with two woods and a beach.
+- **The long sand spit:** wide shallows to walk most of the way east, with a green parasol on it.
+- **Hoppip Isle**, a meadow on cliffs: palms, round trees, tall grass and two small woods.
+- **The long reach:** small islets and a curve of reefs, with two dark patches joined by a cave.
+- **The flats:** braided shallows, then the way on east.
+- **Joins:** Four Island on top, x 0 to 37, offset -10 as today. **C's second map on the east, rows 44 to 65, offset 0.** Five Island no longer joins C.
 
-### D: Seven Island to Six Island, 40 × 54 becomes 120 × 54
+### C2: C's second map, on to Five Island, 100 × 72 (new)
 
-- **S7's map moves 80 squares east, untouched.**
-  - It keeps the trench, the lagoon, Thalassa's sandbar, Whirl Sea's gap (now at x 98 to 103) and Six Island's join.
-  - Only its west reef line opens, at rows 0 to 13, where Seven Island used to be.
-- **Rookery Rocks:** dark rock islets and spires off Seven Island.
-- **Raven Isle** is a dark wood on a high islet, with one way through it, tall grass in the clearing and steps down to the east beach.
-- **The slack water:** shallows strung along the south, with a sandbar and rock standing in them.
-- **The narrows:** two reef lines that leave one gap to swim before S7's water.
-- **Joins:**
-  - Seven Island stays on the west, with its offset of -6. S7's first three columns are copied there.
-  - Six Island stays on the east, with its offset of -22.
-  - **Whirl Sea's offset on D goes from 0 to 80,** and D's on Whirl Sea from 0 to -80.
+- **The wades:** braided shallows with sandbars and rock in them.
+- **The Twin Isles:** two islets on cliffs a channel apart. Each has a wood, and the beaches have a palm, round trees, boulders and a parasol.
+- **The kelp reach:** two dark patches with a cave between them and an item at its end.
+- **Gannet Rocks** to the north-west: a ring of rock islets round a shallow with a sandbar.
+- **Two long reef lines:** one up the channel between the Twin Isles, and one down from the north before Five Island. You swim round the second's foot and up under Five's cliffs.
+- **Five's rocks:** islets and spires, and a sandbar in shallows by Five Island.
+- **Joins:** C on the west, rows 44 to 65, offset 0. **Five Island on the east, rows 20 to 37:** C2's offset is 20 and Five's own -20, since Five's join moves from C to C2. S7's last four columns of C come with it, so Five Island meets the water it meets today.
+
+### D2: D's first map, from Seven Island, 120 × 54 (new)
+
+- **Seven's lee:** shallows and a sandbar off Seven Island.
+- **Tern Isle:** grass on cliffs, a wood along the north, tall grass, beaches west and south, a palm, a round tree and boulders.
+- **The skerries:** rock in shallows south of Tern Isle, with islets and spires.
+- **The sound:** three reef lines to swim round, and two dark patches with caves under them.
+- **The driftwood flats:** wide shallows, a sandbar, and an islet with one tree.
+- **Joins:** **Seven Island on the west, offset -6, as D has it today.** Seven's join moves from D to D2, and S7's first three columns of D come with it. D on the east, rows 10 to 43, offset 0.
+
+### D: on to Six Island, 40 × 54 becomes 120 × 54
+
+- **S7's map moves 80 squares east, untouched:** the trench, the lagoon, Thalassa's sandbar, Whirl Sea's gap and Six Island's join.
+- **Rookery Rocks**, then **Raven Isle** (a dark wood with round trees, and boulders on its east beach), **the slack water** and **the narrows**.
+- **Dive spots:** by Rookery Rocks (a cave to an item), and east of Raven Isle.
+- **Joins:** D2 on the west, rows 10 to 43, offset 0. Six Island on the east, offset -22 as today. **Whirl Sea's offset on D goes from 0 to 80**, and D's on Whirl Sea from 0 to -80.
 
 ### The sea floors
 
-`Underwater_SeviiSeaRouteA` to `D` grow to the same size as the maps above them. They're filled with S7's plain sea-floor rock (`0x213`), with S7's floor pasted at the same place as S7's surface.
+Each map has a sea floor the same size: `Underwater_SeviiSeaRouteA` to `D` grow, and `Underwater_SeviiSeaRouteC2` and `D2` are new. They use Emerald's Underwater tiles, laid by S7's own `sea_maps.under`:
 
-- **On D everything moves 80 squares east:**
-  - the trench;
-  - its items;
-  - the boulder, which goes from (4, 5) to (84, 5);
-  - the cave mouth into Soval Trench, from (4, 4) to (84, 4);
-  - the warp back out of `Underwater_SovalTrench`.
-- **No new dive spots.** Every dark patch on the new water would need sea floor under it, so the new water has none. Question 4 asks whether there should be some.
+- S7's floor is pasted where its water went. On D that's 80 squares east, with the trench's items, the boulder at (84, 5), the cave mouth at (84, 4) and the warp back from `Underwater_SovalTrench`.
+- Under every new dark patch is a cave you can swim, lit where you can come up and dark everywhere else.
+- Sheet 2's rocks and kelp stand on the open floor of the new caves.
+
+`routes.check_floor` proves on every map that each dark patch has floor under it, that you can only come up under dark water, and that no floor is cut off. All six pass.
 
 ### Trainers and items
 
-S7's Trainers and items keep their places on A, B and C, because S7's map isn't moved there. On D they move 80 squares east with it.
+S7's Trainers and items keep their places (moved 80 squares east on D).
 
-**New, ringed in gold on the mockups (Lv. 58 to 64, as S7's are):**
+**New, ringed in gold on the sheets:** six Trainers and two items on each map, and one item on each map's new sea floor.
 
-| Route | Trainers | Items |
+| Map | Trainers | Items |
 |---|---|---|
-| A | Picnicker on Driftwood Key, Bug Catcher in Gull Isle's grass, Swimmer on the tide flats, Tuber on the Two Island sandbar | Gull Isle: Big Pearl. Driftwood Key: Miracle Seed |
-| B | Hiker on Kin Isle, Swimmer in the channel, Swimmer at the turn, Fisherman on the port flats | Kin Isle: Hard Stone. By the port: Max Revive |
-| C | Picnicker on Hoppip Isle, Fisherman on the sand spit, Swimmer in the reach, Tuber on Five Island's flats | Hoppip Isle: Sun Stone. Four Island's shelf: Big Pearl |
-| D | Black Belt on Raven Isle, Swimmer at Rookery Rocks, Swimmer on the slack water, Fisherman on Raven Isle's beach | Raven Isle: Dusk Stone. Rookery Rocks: Black Glasses |
+| A | Picnicker on Driftwood Key, Bug Catcher in Gull Isle's grass, Swimmer on the tide flats, Tuber on the Two Island sandbar, Swimmer in the reef garden, Fisherman on Gull Isle's beach | Big Pearl, Miracle Seed; on the floor, a Star Piece |
+| B | Hiker and Picnicker on Kin Isle, Swimmers in the channel and at the turn, Swimmer by the islets, Fisherman on the port flats | Hard Stone, Max Revive; on the floor, a Big Pearl |
+| C | Picnicker and Hiker on Hoppip Isle, Fisherman on the sand spit, Swimmers in the reach and on the flats, Tuber on the flats | Sun Stone, Big Pearl; on the floor, a Heart Scale |
+| C2 | Tuber on the wades, Picnicker and Bug Catcher on the Twin Isles, Fisherman on a beach, Swimmers in the kelp reach and by Five's rocks | King's Rock, Silver Powder; on the floor, Mystic Water |
+| D2 | Swimmer and Tuber in Seven's lee, Picnicker and Hiker on Tern Isle, Swimmer in the sound, Fisherman on the driftwood flats | Sharp Beak, Nugget; on the floor, a Dragon Scale |
+| D | Black Belt and Hiker on Raven Isle, Swimmers at Rookery Rocks, on the slack water and by Raven Isle, Fisherman on Raven Isle's beach | Dusk Stone, Black Glasses; on the floor, a PP Up |
+
+They're Lv. 58 to 64, as S7's are. The Trainers speak in Sevii's voice: happy, welcoming and plain, with nobody saying "Outsider".
 
 **What that needs, counted with the checkers on 25 December 2026:**
 
 | What | Needed | Free | Checker |
 |---|---|---|---|
-| Trainer slots | 16 | 241 marked `// FREE`, 188 of them below 600 (Sevii stays below 600; the water plant has 600 and up) | `python3 dev_scripts/trainer_slots/check_free.py` exits 0 |
-| Item-ball flags | 8 | 120 | `python3 dev_scripts/flag_slots/check_free.py` exits 0 |
-| Story or hide flags | 0 | 166 story, 88 hide | the same |
-| Hidden items | 0 (S7 has none on these routes) | none marked FREE in the hidden-item range | if any are wanted, the FREE hide flags from 0x2D3 lie inside the window hidden items can use (0x1F4 to 0x2F3) |
-
-The Trainers speak in Sevii's voice: happy, welcoming and plain, with nobody saying "Outsider". Their lines are written when the owner says yes to the Trainers.
+| Trainer slots | 36 | 237 marked `// FREE` (Sevii stays below 600) | `dev_scripts/trainer_slots/check_free.py` |
+| Item-ball flags | 18 | 120 | `dev_scripts/flag_slots/check_free.py` |
+| Story or hide flags | 0 | 165 story, 88 hide | the same |
 
 ### Wild Pokémon
 
-The tables are on each sheet, with today's beside the proposed ones.
+Every new table is Kanto and Johto only (national dex 1 to 251). The full tables, with rates, are on each sheet.
 
-- **Tall grass on the new islets:** a new land table for each route, at Sevii's levels.
-  - A is the holiday coast: Fearow, Persian, Tangela, Exeggcute and Pelipper.
-  - B is rock and cliffs: the Nidoran families, Pidgeot, Marowak and Sandslash.
-  - C is Memorial Pillar's meadows: Skiploom, Jumpluff, Gloom, Sunflora and the bugs.
-  - D is the dark wood: Murkrow, Noctowl, Misdreavus, Houndour and Sneasel, with Absol and Weavile rare.
-- **Surfing:** today every route is all Tentacruel, with Skiploom on C and D. The proposal is Tentacruel at 60%, plus a second Pokémon for each route at 30% and three rarer ones.
-- **Fishing** stays as it is. B has no fishing table, so it gets route A's.
-- **The shallows have no Pokémon of their own,** because wading never starts a battle in Gen 3. You can fish from them.
+| Map | Tall grass (new) | Surfing (replaces all-Tentacruel) | Fishing | Under the sea |
+|---|---|---|---|---|
+| A | Fearow, Persian, Tangela, Exeggcute, Pidgeot, Dodrio; rarer Exeggutor, Farfetch'd, Chansey, Kangaskhan, Tauros, Snorlax | Tentacruel, Mantine, Dewgong, Lapras, Starmie | as today | S7's |
+| B | the Nidoran families, Pidgeot, Marowak, Sandslash, Dodrio; rarer Rhyhorn, Primeape, Rhydon, Skarmory | Tentacruel, Golduck, Seaking, Quagsire, Lapras | A's (B has none) | S7's |
+| C | Skiploom, Gloom, Sunflora, Jumpluff, Butterfree, Venomoth; rarer Ledian, Ariados, Bellossom, Vileplume, Yanma, Parasect | Tentacruel, Skiploom, Golduck, Azumarill, Politoed | as today | S7's |
+| C2 | Weepinbell, Ledian, Girafarig, Stantler, Venomoth, Fearow; rarer Victreebel, Ariados, Scyther, Pinsir, Heracross, Snorlax | Tentacruel, Golduck, Azumarill, Quagsire, Lapras | C's | new: Corsola, Seadra, Staryu, Starmie, Kingdra |
+| D2 | Fearow, Xatu, Pidgeot, Gligar, Dodrio, Skarmory; rarer Tauros, Miltank, Kangaskhan, Ursaring, Aerodactyl, Snorlax | Tentacruel, Lanturn, Dewgong, Mantine, Lapras | D's | new: Lanturn, Qwilfish, Octillery, Corsola, Kingdra |
+| D | Murkrow, Noctowl, Misdreavus, Houndour, Sneasel, Golbat; rarer Haunter, Persian, Houndoom, Hypno, Crobat, Gengar | Tentacruel, Lanturn, Mantine, Dewgong, Kingdra | as today | S7's |
 
-## Checked on the mockups
+The shallows have no Pokémon of their own: wading never starts a battle in Gen 3.
 
-`compose.py` walks every route from one island's join to the other's, swimming and walking. Cliffs, trees, reefs and rocks block the way, using each square's collision as it is on Sevii's maps.
+**S7's sea-floor tables break the Kanto and Johto rule.** They're left as they are, as asked, and listed here for the owner:
 
-- **Every route can be crossed.**
-- **The only places that can't be reached from the sea:**
-  - S7's lagoons, which you dive into and leave the same way;
-  - the water outside the closed sides, which S7 has as well;
-  - a handful of single squares in nooks between rocks, to tidy when it's built.
+| Sea floor | Not from Kanto or Johto |
+|---|---|
+| Under A | Clamperl, Luvdisc, Mantyke |
+| Under B | Clamperl, Huntail, Gorebyss |
+| Under C | Gorebyss |
+| Under D | Huntail, Relicanth, Gorebyss |
 
-**Before it's built:**
+S7's surface tables are all Kanto and Johto: Tentacruel, Skiploom, Magikarp, Seadra, Kingler, Shellder, Gyarados, Slowbro, Poliwhirl, Seaking, Golduck and Qwilfish.
 
-- Where an island reaches the edge of a map, the edge gets a row of trees or cliff, so you can't walk off into the border.
-- The few spots where a beach meets a cliff top get tidied.
+## Pieces from the owner's sheets
+
+The owner's three sheets are in `dev_scripts/supplied_art/sevii_tilesets_2026-12-25/`. `supplied.py` does three things:
+
+- It cuts pieces from the sheets with the pixels as they are, and treats the sheets' pure white as see-through.
+- It halves them, as the owner asked. Each 2 by 2 block of pixels becomes its commonest colour, and the darker colour wins a tie so outlines survive.
+- It moves each piece's colours one to one onto colours from vanilla Emerald's palettes, with no light and dark colours swapped.
+
+| Map | Pieces (half size) |
+|---|---|
+| A | `parasol_blue`, `parasol_red` and `palm` on Driftwood Key; `palm_sand` on the tide flats and Gull Isle |
+| B | `tree_pair` and `tree_small` on the shelf and the channel beach; `boulders` on Kin Isle |
+| C | `palm`, `palm_sand` and `tree_pair` on Hoppip Isle; `parasol_green` on the sand spit |
+| C2 | `palm_sand`, `tree_pair`, `boulders` and `parasol_red` on the Twin Isles |
+| D2 | `tree_small`, `boulders` and `palm_sand` on Tern Isle |
+| D | `boulders` on Raven Isle's east beach |
+| Under the sea | `kelp` and `reef_rocks` on the new caves' floors |
+
+**Not used:**
+
+- the pines and sailboats, by the owner's choice;
+- sheet 2's sea-floor sand, because the owner prefers Emerald's;
+- `canopy`, which has one colour too many for a palette;
+- `weed_shallows`, whose flat teal sits badly against Emerald's shallows;
+- `sea_weeds`, whose light and dark colours swap on every Underwater colour they could take;
+- the cliff mounds, which are drawn from above;
+- the town pieces.
+
+**Installing them:** the sea routes use no Sevii Islands secondary tiles at all, only General's. So the pieces go into a small secondary tileset of their own, `gTileset_SeviiSea`, which the six maps switch to. It has four palettes (palms, parasols, round trees and boulders), and each piece's cells are drawn over the plain grass or sand it stands on. The kelp and rocks go at the end of the Underwater set, in its unused palette 12. Nothing that other sessions use changes.
 
 ## When it's built
 
-The build happens only after the owner says yes.
-
 - **Map files are edited only by script.** Run `rm build/emerald/data/maps.o` before `make` after any `map.bin` edit. Nothing is closed in Porymap.
-- **The headless emulator (`dev_scripts/mgba_headless/`) proves, on each route:**
-  - it can be crossed both ways, swimming and walking;
-  - every dive spot comes back up, D's trench and cave mouth included, after the 80-square move;
-  - nobody can get stuck in the shallows, because every patch of shallows touches water you can surf;
-  - the Trainers see you and battle, and the items can be picked up;
-  - Whirl Sea, Three Isle Port and Five Island still join where the plan says.
-- **The finished, tested commit goes to the dev-merger session to merge into dev.**
+- **The headless emulator (`dev_scripts/mgba_headless/`) proves, on each map:**
+  - it can be crossed both ways;
+  - every dive spot comes back up, D's trench and cave mouth included;
+  - nobody can get stuck in the shallows;
+  - the joins line up: Five Island, Seven Island, Three Isle Port and Whirl Sea, plus C to C2 and D2 to D.
+- **Then both checkers and a clean build.** The tested commit goes to the dev-merger session.
 
 ## Working round other sessions
 
-- **Eight Island** goes east of Six Island. D keeps Six Island's join and its own east end exactly as they are, and Water Path isn't touched. A message has gone to the Eight Island session to agree this before anything is built.
-- **The Sevii coordinator** needs to know what changes: four maps and their floors grow, and three offsets move (Three Isle Port, Five Island and Whirl Sea). The session that started this one passed the changes on to it (`local_457d1501-5ba5-499c-878d-49972aaff2ea`).
-- **The owner's sheets:** the Eight Island session has the same sheets. The sea around Six Island (D's east end) uses none of the pieces, so the two maps can't clash there.
-
-## The owner's questions
-
-1. **C and D are as long as one map can be,** at 32% and 48% of the region-map distance. A and B reach 93% and 80%. Should C and D each get a second map? With one, C would reach about 65% and D about 80%. That means a new map, a new sea floor and a line in the region map's strait code for each.
-2. **Is 16 new Trainers (4 per route) the right number?** Fewer would leave the new islets quieter.
-3. **Do the wild Pokémon suit you?** Absol, Sharpedo, Honchkrow and Weavile aren't from Kanto or Johto, and each could be swapped.
-4. **Should the new water have dive spots of its own?** That would mean one more patch of sea floor on each route, perhaps with an item. If so, should their floors use sheet 2's sand, rocks and kelp (`underwater_sample.png`) or Emerald's own?
-5. **Which of the owner's sheet pieces do you want on the routes?** They're placed in the mockups, boxed in blue. Should the dark outlines stay?
+- **Eight Island** goes east of Six Island. D keeps Six Island's join and its own east end exactly as they are, and Water Path isn't touched. The sea around Six Island uses none of the owner's pieces.
+- **The Sevii coordinator** (`local_457d1501-5ba5-499c-878d-49972aaff2ea`) has the offset list, and is told when the joins are written. What moves:
+  - Three Isle Port: B's offset goes from 2 to 44.
+  - Five Island: its join moves from C to C2, at offset 20.
+  - Seven Island: its join moves from D to D2, at offset -6.
+  - Whirl Sea: D's offset goes from 0 to 80.
+  - Two new joins, C to C2 and D2 to D, both at offset 0.

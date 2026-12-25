@@ -6,7 +6,7 @@ vanilla Emerald's outdoor tileset palettes (the Underwater set's for sea-floor p
 dev_scripts/abandoned_house_tileset/colours.py does by hand. Installed, each piece takes a palette slot of its own. The match is the cheapest one-to-one pairing of the
 piece's colours with the palette's (Hungarian method); check() then proves no two touching pixels swap light for dark.
 """
-import os, sys
+import collections, os, sys
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -91,7 +91,10 @@ def hungarian(cost):
     return out
 
 
-def cut(name):
+half_size = True
+
+
+def cut(name, full=False):
     s, x, y, w, h, _, _ = PIECES[name]
     im = Image.open(os.path.join(SHEETS, s + '.png')).convert('RGBA').crop((x * 16, y * 16, (x + w) * 16, (y + h) * 16))
     px = im.load()
@@ -99,7 +102,21 @@ def cut(name):
         for i in range(im.width):
             if px[i, j][3] < 128 or px[i, j][:3] == (255, 255, 255): px[i, j] = (0, 0, 0, 0)     # the sheets' pure white is their background
             else: px[i, j] = px[i, j][:3] + (255,)
-    return im
+    return im if full or not half_size else half(im)
+
+
+def half(im):
+    """the owner asked for every piece at half size: each 2 by 2 block of pixels becomes its commonest colour (the darker
+    on a tie, so outlines survive), and see-through where three or more of the four are"""
+    px = im.load(); w, h = im.width // 2, (im.height // 2 + 15) // 16 * 16      # height padded up to whole squares, at the top
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0)); po = out.load(); pad = h - im.height // 2
+    for j in range(im.height // 2):
+        for i in range(w):
+            q = [px[2 * i + a, 2 * j + b] for a in (0, 1) for b in (0, 1)]; o = [c for c in q if c[3]]
+            if len(o) < 2: continue
+            n = collections.Counter(o); top = max(n.values())
+            po[i, j + pad] = min((c for c in n if n[c] == top), key=lambda c: sum(c[:3]))
+    return out
 
 
 def remap(name):
@@ -131,10 +148,10 @@ def sheet(out):
     from PIL import ImageDraw
     K, BG, rows, y = 3, (24, 26, 34), [], 0
     for n, p in PIECES.items():
-        a = cut(n); b, pn, _, k, bad = remap(n); rows.append((n, p, a, b, pn, k, bad))
+        a = cut(n, True); b, pn, _, k, bad = remap(n); rows.append((n, p, a, b, pn, k, bad))
     W = 1900; H = sum(r[2].height * K + 96 for r in rows) + 150
     o = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(o)
-    d.text((30, 24), 'Pieces cut from the supplied sheets: as cut (left), and on vanilla Emerald colours, one to one (right), 3x', font=font(34, True), fill=(255, 255, 255))
+    d.text((30, 24), 'Pieces cut from the supplied sheets: as cut (left), and at half size on vanilla Emerald colours, one to one (right), 3x', font=font(34, True), fill=(255, 255, 255))
     y = 100
     for n, p, a, b, pn, k, bad in rows:
         d.text((30, y), f'{n}: {p[6]}', font=font(26, True), fill=(255, 210, 90))
@@ -143,7 +160,7 @@ def sheet(out):
         for i, im in enumerate((a, b) if pn else (a,)):
             big = im.resize((im.width * K, im.height * K), Image.NEAREST); bg = Image.new('RGBA', big.size, (110, 150, 120, 255)); bg.alpha_composite(big)
             o.paste(bg.convert('RGB'), (30 + i * (big.width + 40), y))
-        y += a.height * K + 30
+        y += max(a.height, b.height if pn else 0) * K + 30
     o.crop((0, 0, W, y)).save(out)
 
 
@@ -154,26 +171,23 @@ def underwater(out):
     sys.path.insert(0, os.path.join(ROOT, 'dev_scripts', 'sevii')); import sv
     g = sv.grid('Underwater_SeviiSeaRouteA'); T = sv.Tiles('underwater')
     a = sv.draw(g, T).convert('RGBA'); b = a.copy()
-    sand = remap('seafloor')[0]; rocks = remap('reef_rocks')[0]; kelp = remap('kelp')[0]
+    rocks = remap('reef_rocks')[0]; kelp = remap('kelp')[0]
     H, W = len(g), len(g[0])
     rock = lambda x, y: not (0 <= x < W and 0 <= y < H) or g[y][x] == 0x213
     floor = [(x, y) for y in range(H) for x in range(W) if not any(rock(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1))]   # wall edges stay vanilla
-    for x, y in floor:                                                # the sheet's sand has rounded corners: tile its inner 4 by 3
-        sx, sy = 1 + x % 4, 1 + y % 3
-        b.paste(sand.crop((sx * 16, sy * 16, sx * 16 + 16, sy * 16 + 16)), (x * 16, y * 16))
     fs = set(floor); rnd = random.Random(7); spots = rnd.sample(floor, len(floor))
     used = set()
-    for x, y in spots:                                                # kelp where two squares stand clear, rocks where four do
-        if len(used) > 60: break
-        if all((x + i, y + j) in fs and (x + i, y + j) not in used for i in range(2) for j in range(4)) and rnd.random() < .5:
-            b.alpha_composite(kelp, (x * 16, y * 16)); used |= {(x + i, y + j) for i in range(2) for j in range(4)}
-        elif all((x + i, y + j) in fs and (x + i, y + j) not in used for i in range(4) for j in range(2)):
-            b.alpha_composite(rocks.crop((0, 0, 64, 32)), (x * 16, y * 16)); used |= {(x + i, y + j) for i in range(4) for j in range(2)}
+    for x, y in spots:                                                # kelp where one square stands clear, rocks where two do
+        if len(used) > 40: break
+        if all((x, y + j) in fs and (x, y + j) not in used for j in range(kelp.height // 16)) and rnd.random() < .5:
+            b.alpha_composite(kelp, (x * 16, y * 16)); used |= {(x, y + j) for j in range(kelp.height // 16)}
+        elif all((x + i, y) in fs and (x + i, y) not in used for i in range(2)):
+            b.alpha_composite(rocks.crop((0, 0, 32, 16)), (x * 16, y * 16)); used |= {(x + i, y) for i in range(2)}
     K = 3; w, h = a.width * K, a.height * K
     im = Image.new('RGB', (w * 2 + 90, h + 150), sv.BG); d = ImageDraw.Draw(im)
     im.paste(a.resize((w, h), Image.NEAREST), (30, 110)); im.paste(b.resize((w, h), Image.NEAREST), (60 + w, 110))
-    d.text((30, 20), "Under Route A: today's Emerald Underwater tiles (left), and with sheet 2's sea-floor sand, rocks and kelp on the open floor (right), 3x", font=sv.font(30, True), fill=sv.INK)
-    d.text((30, 64), 'The rock walls and their edges stay vanilla: sheet 2 has no wall that meets them. Pieces remapped one to one onto Emerald Underwater colours.', font=sv.font(22), fill=sv.SOFT)
+    d.text((30, 20), "Under Route A: today (left), and with sheet 2's rocks and kelp, at half size, on Emerald's own floor (right), 3x", font=sv.font(30, True), fill=sv.INK)
+    d.text((30, 64), 'Pieces remapped one to one onto Emerald Underwater colours.', font=sv.font(22), fill=sv.SOFT)
     im.save(out)
 
 

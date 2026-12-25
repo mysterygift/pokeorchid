@@ -96,6 +96,15 @@ def poly(pts, r):
     return out
 
 
+def way(r, *pts):
+    """a tunnel on the sea floor r squares to each side, along a line of points (as S7's sea_maps.way)"""
+    c = set()
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = max(abs(x1 - x0), abs(y1 - y0)) * 2 or 1
+        for i in range(n + 1): c |= oval(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, r, r * .8)
+    return c
+
+
 def rect(x, y, w, h): return {(x + i, y + j) for i in range(w) for j in range(h)}
 
 
@@ -104,6 +113,7 @@ class Route:
     def __init__(self, w, h):
         self.w, self.h = w, h; self.g = [[WATER] * w for _ in range(h)]
         self.fixed = {}; self.L = collections.defaultdict(set); self.marks = []; self.deep = set(); self.people = []; self.pins = []
+        self.borders = []
 
     def paste(self, g, x0, y0, skip=None):
         for y, r in enumerate(g):
@@ -138,13 +148,27 @@ class Route:
             n = max(abs(x1 - x0), abs(y1 - y0)) // 2
             for i in range(n + (1 if (x1, y1) == pts[-1] else 0)): line.append((x0 + (x1 - x0) * i // max(n, 1), y0 + (y1 - y0) * i // max(n, 1)))
         for i, (x, y) in enumerate(line): self.marks.append(('spire' if spires and i % spires == spires - 1 else 'reef', x, y, 'quiet'))
+    def border(self, side, a, b, lo=0, hi=3, seed=0, run=None):
+        """small sea rocks along one map edge from a to b (x for n and s, y for w and e), one every two squares, each at most
+        one square further in or out than the last, so they step in and out with no way between them (as S7's sea_maps.reefs,
+        and Emerald's open sea). lo and hi: how far in from the edge they may stand"""
+        import random
+        rnd = random.Random(f'{side} {a} {b} {seed}'); o = rnd.randint(lo, hi)
+        for t in range(a, b, 2):
+            o = max(lo, min(hi, o + rnd.choice((-1, 0, 1))))
+            x, y = {'n': (t, o), 's': (t, self.h - 2 - o), 'w': (o, t), 'e': (self.w - 2 - o, t)}[side]
+            self.borders.append((min(max(x, 0), self.w - 2), min(max(y, 0), self.h - 2), rnd.random() < .2))
+
     def steps(self, x, y): self.marks.append(('steps', x, y))
     def reef(self, *pts): self.marks += [('reef', x, y) for x, y in pts]
     def spire(self, *pts): self.marks += [('spire', x, y) for x, y in pts]
-    def dive(self, cells): self.marks.append(('dive', set(cells)))
+    def dive(self, cells, room=None):
+        """a dark patch to dive from, and the sea floor under it: room is the cave you swim (the patch itself if none)"""
+        cells = set(cells); self.marks.append(('dive', cells)); self.__dict__.setdefault('rooms', set()).update(room or cells | ring(cells))
     def who(self, name, x, y, frame=0, note=None): self.people.append((name, x, y, frame, note))
+    def floor_item(self, x, y): self.__dict__.setdefault('floor_items', []).append((x, y))       # an item on the sea floor
     def pin(self, n, x, y): self.pins.append((n, x, y))
-    def art(self, name, x, y): self.__dict__.setdefault('arts', []).append((name, x, y))   # a supplied piece, top left on x, y
+    def art(self, name, x, y): self.__dict__.setdefault('arts', []).append((name, x, y))   # a supplied piece, its foot's left square on x, y
 
     def finish(self):
         L, w, h = self.L, self.w, self.h
@@ -170,6 +194,8 @@ class Route:
                 if c != 'W' or (v != WATER and (x, y) not in soft): g[y][x] = v
         for (x, y), v in self.fixed.items(): g[y][x] = v
         free = lambda x, y: all(0 <= x + i < w and 0 <= y + j < h and g[y + j][x + i] == WATER for i in (0, 1) for j in (0, 1))
+        for x, y, reef in self.borders:
+            if free(x, y): stamp(g, x, y, [[0x150, 0x151], [0x158, 0x159]] if reef else [[0x175, 0x176], [0x17D, 0x17E]])
         for m in self.marks:
             if m[0] == 'tree': stamp(g, m[1], m[2], TREE)
             elif m[0] == 'wood':
@@ -185,6 +211,8 @@ class Route:
                 if free(m[1], m[2]): stamp(g, m[1], m[2], [[0x150, 0x151], [0x158, 0x159]] if m[0] == 'reef' else [[0x175, 0x176], [0x17D, 0x17E]])
                 elif len(m) < 4: print(m[0], 'in the way at', m[1], m[2])
             elif m[0] == 'dive':
+                bad = [c for c in m[1] if g[c[1]][c[0]] != WATER]
+                if bad: print('dive spot not on open sea at', sorted(bad)[:4])
                 self.deep |= m[1]
                 for x, y in m[1]: g[y][x] = 0x14F if all((x + i, y + j) in m[1] for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))) else 0x14E
         return self
