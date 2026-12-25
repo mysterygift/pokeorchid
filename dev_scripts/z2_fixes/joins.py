@@ -6,7 +6,8 @@ Close Porymap first.
     python joins.py           (dry run: lists the changes)
     python joins.py --write
 
-Left as they are: Mt. Drake West Face (its last three columns are North Face's ground; a soft edge needs a sand to
+Left as they are: Challengers Trail Cliffs (still the generated placeholder: its rocks and grass are all flat
+squares, so it wants rebuilding as a whole), Mt. Drake West Face (its last three columns are North Face's ground; a soft edge needs a sand to
 dry-grass transition Tiksi doesn't have) and the North Tosa warm ponds (shaded top, rounded foot: as vanilla's ponds)."""
 import json, os, struct, sys
 
@@ -36,12 +37,8 @@ FIX["LAYOUT_SEVII_SEA_ROUTE_A"] = {
 # East Tosa Reserve: two gaps in the line of rocks
 FIX["LAYOUT_EAST_TOSA_RESERVE"] = {(40, 19): (GRASS, cell(0x16F)), (40, 21): (GRASS, cell(0x16F))}
 
-# Challengers Trail Cliffs: a flat square of mountain ground in the sand
-FIX["LAYOUT_CHALLENGERS_TRAIL_CLIFFS"] = {
-    (8, 5): (0x129, cell(SAND)), (9, 5): (0x129, cell(SAND)), (7, 6): (0x122, cell(SAND)), (7, 7): (0x122, cell(SAND)),
-    (10, 6): (0x120, cell(SAND)), (10, 7): (0x120, cell(SAND)), (8, 8): (0x119, cell(SAND)), (9, 8): (0x119, cell(SAND)),
-    (8, 6): (0x06C, cell(SAND, *WALK)), (9, 6): (0x06C, cell(SAND, *WALK)),
-    (8, 7): (0x071, cell(SAND, *WALK)), (9, 7): (0x071, cell(SAND, *WALK))}
+# Six Island Ruin Valley: one square of mountain ground in the grass
+FIX["LAYOUT_SIX_ISLAND_RUIN_VALLEY"] = {(19, 17): (0x071, cell(GRASS, *WALK))}
 
 # Route 408: a rock on the shoreline, on a square of sand; one row up, and the shore runs through
 FIX["LAYOUT_ROUTE408"] = {(12, 35): (0x280, cell(0x12C, 0, 1)), (12, 34): (SAND, cell(0x280, 1, 0))}
@@ -81,7 +78,10 @@ FIX["LAYOUT_THREE_ISLAND_PORT"] = _tp
 
 def main(write):
     lays = {l["id"]: l for l in json.load(open(os.path.join(ROOT, "data/layouts/layouts.json")))["layouts"] if l}
+    only = [a for a in sys.argv[1:] if a.startswith("LAYOUT_")]
     for lid, fixes in FIX.items():
+        if only and lid not in only:
+            continue
         lay = lays[lid]; w = lay["width"]; f = os.path.join(ROOT, lay["blockdata_filepath"])
         cells = list(struct.unpack("<%dH" % (w * lay["height"]), open(f, "rb").read()))
         n = 0
