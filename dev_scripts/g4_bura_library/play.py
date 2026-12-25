@@ -1,4 +1,4 @@
-"""G4 headless proof: inside the Bura City library (the outside waits for the owner's pick, so this warps in). Build a
+"""G4 headless proof: the Bura City library, inside and out. Build a
 harness ROM in an APFS clone (dev_scripts/mgba_headless/harness_build.sh), then with the Pillow venv:
 
     <venv python> dev_scripts/g4_bura_library/play.py <dir>/h
@@ -9,6 +9,7 @@ G3_RUNNER / G3_PORT as in dev_scripts/g3_city_hall/play.py, for a private port. 
   3  today's paper: the hawkers at first, then the newest story news as its flags are set
   4  the reader's trade: she asks for a Psyduck, and "No" leaves her be
   5  the room's collision against the layout: shelves and desks block, the rugs don't
+  6  outside: Bura's warp 10 at the library door, in and out again; then the view from East Tosa Reserve's south edge
 """
 import json
 import os
@@ -135,5 +136,33 @@ raw = struct.unpack("<532H", open(os.path.join(WT, "data/layouts/BuraCity_Librar
 bad = [(x, y) for y in range(19) for x in range(28) if (live[x + 7 + (y + 7) * w] >> 10 & 3) != (raw[y * 28 + x] >> 10 & 3)]
 log(not bad and raw[9 * 28 + 0] >> 10 & 3 and not raw[6 * 28 + 7] >> 10 & 3,
     "collision as installed: bookcase blocks, story rug walkable, %d cells differ live" % len(bad))
+
+# 6  outside
+p = g.warp("BuraCity", 10)
+g.wait(60)
+g.shot("04_outside")
+log(p[2:] == (ES.GROUP, ES.NUM["BuraCity"]) and p[:2] in ((8, 6), (8, 7)), "Bura's warp 10, the library door: %s" % (p,))
+if g.pos()[:2] == (8, 6):
+    g.step("DOWN")
+g.step("UP")
+g.wait(120)
+p = g.pos()
+log(p[2:] == (ES.GROUP, ES.NUM["BuraCity_Library"]) and p[:2] in ((13, 18), (14, 18), (13, 17), (14, 17)),
+    "walked in at the door: %s" % (p,))
+g.step("DOWN")
+g.wait(120)
+p = g.pos()
+log(p[2:] == (ES.GROUP, ES.NUM["BuraCity"]) and p[:2] in ((8, 6), (8, 7)), "and out again: %s" % (p,))
+ok = ES.walk_to(g, "BuraCity", (18, 0))
+for _ in range(3):
+    g.step("UP")
+g.wait(30)
+g.shot("05a_reserve_gap")
+p = g.pos()
+for d in ["UP"] * 2 + ["LEFT"] * 10:
+    g.step(d)
+g.wait(30)
+g.shot("05b_reserve_edge")
+log(ok and p[3] != ES.NUM["BuraCity"], "the view from East Tosa Reserve's south edge: from %s to %s (shots 05a, 05b)" % (p, g.pos()))
 
 print("\n%d of %d passed" % (sum(ok for ok, _ in ES.RESULTS), len(ES.RESULTS)))
