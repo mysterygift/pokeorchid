@@ -47,7 +47,7 @@ Professor Hastings, to run the reserve. She takes the Garden's Frontier Brain sl
 (the red Almia jacket, navy shorts, a Capture Styler); C, Scout leader (khaki with an orchid-pink neckerchief and a field cap). The one
 picked gets her own details drawn on top, and a perspective and shading pass.
 
-**Still to choose:** her name. Suggestions: **Linden**, **Sorrel** or **Hazel**.
+**Her name (owner): Linden.** Her second pass is `dev_scripts/battle_garden/linden.py` (`mockups/linden.png`): the cap's stripes become the Reserve's green leaf, and a green Reserve band goes round her forearm, with the same leaf on her walking sprite's cap. Waiting for the owner's OK before it goes in.
 
 **Her team:** a Ranger's partners from all over the reserve rather than one type, at the Garden's flat level. To be written once she's picked.
 
@@ -70,30 +70,29 @@ prize from her. Three ways luck could come in (`mockups/cassia_table.png`). **Th
 cards from the Major Arcana, each a Pokémon and a rule that holds for one battle, for both sides. Each card is 64x96: a frame in
 Cassia's colours, with the panel's sky swapped per card, and the Pokémon's own battle sprite over it (its B frame, the second frame of its animation, as the owner asked), so two sprites and two
 palettes. The numeral is Roman; the name on the plate is in the invented script, and only the text box says it in English.
-Before each battle she deals three face down on her plum velvet table, and you turn one over. During the battle a small card in the
-corner shows which rule holds. The back is pale with her gold spot, as in her hand. The World is hers alone: all three of her
-cards at once, in her own battle.
+**How it plays (owner, 25 December 2026):** before the battle she deals three face down on her plum velvet table and asks "Which card speaks to you?" You pick one, and she names it, "Ahh... The Sun.", with one short line of her own. In battle the text only states the effect ("The sunlight turned harsh!"), with no mention of the card. Every three turns you draw again, and the new card takes the old one's place. The Lovers shows two Luvdisc nose to nose; The Chariot's Rapidash is on a night-blue sky so its flames show. The back is pale with her gold spot, as in her hand. The World is hers alone: all three of her
+cards at once, in her own battle. Wheel of Fortune is no longer the redraw (every card has that now): it turns a second card face up, and both hold.
 
-| | Card | Pokémon | Rule |
-|---|---|---|---|
-| 0 | The Fool | Psyduck | Wonder Room: every Pokémon's Defence and Sp. Def swap |
-| I | The Magician | Alakazam | Magic Room: held items do nothing |
-| II | The High Priestess | Xatu | Psychic Terrain |
-| III | The Empress | Bellossom | Grassy Terrain |
-| IV | The Emperor | Tyranitar | A sandstorm |
-| V | The Hierophant | Claydol | Gravity: nothing flies or levitates, and moves hit more often |
-| VI | The Lovers | Luvdisc | Every Pokémon gets back a little HP each turn |
-| VII | The Chariot | Rapidash | Sometimes a Pokémon moves first, out of turn |
-| VIII | Strength | Machamp | Critical hits come twice as often |
-| IX | The Hermit | Shuckle | Nobody can switch out |
-| X | Wheel of Fortune | Spinda | A new card is turned every three turns |
-| XIII | Death | Banette | A Perish Song on the first turn |
-| XVI | The Tower | Bronzong | Trick Room: the slowest move first |
-| XVII | The Star | Starmie | Misty Terrain |
-| XVIII | The Moon | Lunatone | Every move can miss |
-| XIX | The Sun | Solrock | Harsh sunlight |
-| XX | Judgement | Absol | Stat changes wear off at the end of each turn |
-| XXI | The World | Jirachi | Cassia's own card: all three of hers at once |
+| | Card | Pokémon | Rule | What Cassia says |
+|---|---|---|---|---|
+| 0 | The Fool | Psyduck | Wonder Room: every Pokémon's Defence and Sp. Def swap | "Ahh... The Fool." Everything's upside down, and you look so pleased about it. |
+| I | The Magician | Alakazam | Magic Room: held items do nothing | "Ahh... The Magician." Whatever you're holding, it's only for show now. |
+| II | The High Priestess | Xatu | Psychic Terrain | "Ahh... The High Priestess." She knows what you'll do next. So do I. |
+| III | The Empress | Bellossom | Grassy Terrain | "Ahh... The Empress." Let the garden do the work for once. |
+| IV | The Emperor | Tyranitar | A sandstorm | "Ahh... The Emperor." He hates to be kept waiting. Mind the sand. |
+| V | The Hierophant | Claydol | Gravity: nothing flies or levitates, and moves hit more often | "Ahh... The Hierophant." Feet on the ground, everyone. Those are the rules. |
+| VI | The Lovers | Luvdisc | Every Pokémon gets back a little HP each turn | "Ahh... The Lovers." Be kind to each other. A little, anyway. |
+| VII | The Chariot | Rapidash | Sometimes a Pokémon moves first, out of turn | "Ahh... The Chariot." Somebody's in a hurry. |
+| VIII | Strength | Machamp | Critical hits come twice as often | "Ahh... Strength." Hit where it hurts, and it'll hurt twice. |
+| IX | The Hermit | Shuckle | Nobody can switch out | "Ahh... The Hermit." Nobody leaves. Make yourself comfortable. |
+| X | Wheel of Fortune | Spinda | Two cards: she turns a second one face up, and both hold | "Ahh... Wheel of Fortune." Why stop at one? |
+| XIII | Death | Banette | A Perish Song on the first turn | "Ahh... Death." Don't look so worried. It only means change. |
+| XVI | The Tower | Bronzong | Trick Room: the slowest move first | "Ahh... The Tower." Everything topples, and the slowest go first. |
+| XVII | The Star | Starmie | Misty Terrain | "Ahh... The Star." Something gentle, for a change. |
+| XVIII | The Moon | Lunatone | Every move can miss | "Ahh... The Moon." Nothing's quite where it seems tonight. |
+| XIX | The Sun | Solrock | Harsh sunlight | "Ahh... The Sun." Bright, isn't it? Try not to squint. |
+| XX | Judgement | Absol | Stat changes wear off at the end of each turn | "Ahh... Judgement." Whatever you build up, it won't last. |
+| XXI | The World | Jirachi | Cassia's own card: all three of hers at once | "Ahh... The World." Mine, I'm afraid. All of it. |
 
 **Still to choose:** her title in battle. "Pike Mistress" no longer fits; suggestions are **Fortune Teller**, **Casino Manager** or
 **Croupier**. And whether your own team or rentals are used (C is rentals; A and B could be either).
@@ -103,6 +102,6 @@ Garden's seasons, which change a battle each turn (`src/orchid_battle.c`).
 
 ## What waits for what
 
-1. ~~The owner picks a route, a look and a challenge.~~ A, B and A. Still to pick: the Head Gardener's name and Cassia's title in battle.
+1. ~~The owner picks a route, a look and a challenge.~~ A, B and A. Linden is the Head Gardener's name. Still to pick: Cassia's title in battle.
 2. Then: tile mockups of the gardens; the Head Gardener's second pass; screens for Cassia's challenge.
 3. Built in this order: the Head Gardener into the Brain slot (so nothing is left without one), Cassia at the casino, then the gardens.

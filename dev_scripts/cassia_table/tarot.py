@@ -5,7 +5,11 @@ card) with the Pokémon's own 64x64 battle sprite over it in the Pokémon's pale
 plate is in the game's invented script (dev_scripts/gateways/sign_font.txt), like every other piece of writing in the world. The
 card's English name is only ever said in the text box.
 
-Writes mockups/tarot_deck.png (every card and the back) and mockups/tarot_screens.png (dealing, turning one over, the battle).
+Before the battle she deals three face down ("Which card speaks to you?"), you pick one, and she names it ("Ahh... The Sun.") with a
+short line of her own (LINES). In battle the text only states the effect. Every three turns you draw again, and the new card takes
+the old one's place (the owner's rules, 25 December 2026).
+
+Writes mockups/tarot_deck.png (every card and the back) and mockups/tarot_screens.png (the deal, the pick, the battle, the redraw).
 
     .venv/bin/python -B dev_scripts/cassia_table/tarot.py
 """
@@ -37,10 +41,10 @@ DECK = [
     (4, 'The Emperor', 'tyranitar', ('b48b5a', 'e6cd94'), 'A sandstorm'),
     (5, 'The Hierophant', 'claydol', ('9c8bb4', 'd5cde6'), 'Gravity: nothing flies or levitates, and moves hit more often'),
     (6, 'The Lovers', 'luvdisc', ('f6a4c5', 'ffe6ee'), 'Every Pokémon gets back a little HP each turn'),
-    (7, 'The Chariot', 'rapidash', ('f69452', 'ffd59c'), 'Sometimes a Pokémon moves first, out of turn'),
+    (7, 'The Chariot', 'rapidash', ('31417b', '6a83c5'), 'Sometimes a Pokémon moves first, out of turn'),
     (8, 'Strength', 'machamp', ('cd5a4a', 'f6a483'), 'Critical hits come twice as often'),
     (9, 'The Hermit', 'shuckle', ('5a6a62', 'a4b4a4'), 'Nobody can switch out'),
-    (10, 'Wheel of Fortune', 'spinda', ('e6bd41', 'fff6b4'), 'A new card is turned every three turns'),
+    (10, 'Wheel of Fortune', 'spinda', ('e6bd41', 'fff6b4'), 'Two cards: she turns a second one face up, and both hold'),
     (13, 'Death', 'banette', ('31293f', '6a6283'), 'A Perish Song on the first turn'),
     (16, 'The Tower', 'bronzong', ('4a5a7b', '9cacc5'), 'Trick Room: the slowest move first'),
     (17, 'The Star', 'starmie', ('292f62', '6a62a4'), 'Misty Terrain'),
@@ -49,6 +53,29 @@ DECK = [
     (20, 'Judgement', 'absol', ('6a7383', 'c5cdd5'), 'Stat changes wear off at the end of each turn'),
     (21, 'The World', 'jirachi', ('3f8bb4', 'a4e6f6'), 'Cassia\'s own card: all three of hers at once'),
 ]
+
+
+# What Cassia says once you've picked: "Ahh... <the card>." and then one short line (the owner's wording for the first part)
+LINES = {
+    'The Fool': 'Everything\'s upside down, and you look so pleased about it.',
+    'The Magician': 'Whatever you\'re holding, it\'s only for show now.',
+    'The High Priestess': 'She knows what you\'ll do next. So do I.',
+    'The Empress': 'Let the garden do the work for once.',
+    'The Emperor': 'He hates to be kept waiting. Mind the sand.',
+    'The Hierophant': 'Feet on the ground, everyone. Those are the rules.',
+    'The Lovers': 'Be kind to each other. A little, anyway.',
+    'The Chariot': 'Somebody\'s in a hurry.',
+    'Strength': 'Hit where it hurts, and it\'ll hurt twice.',
+    'The Hermit': 'Nobody leaves. Make yourself comfortable.',
+    'Wheel of Fortune': 'Why stop at one?',
+    'Death': 'Don\'t look so worried. It only means change.',
+    'The Tower': 'Everything topples, and the slowest go first.',
+    'The Star': 'Something gentle, for a change.',
+    'The Moon': 'Nothing\'s quite where it seems tonight.',
+    'The Sun': 'Bright, isn\'t it? Try not to squint.',
+    'Judgement': 'Whatever you build up, it won\'t last.',
+    'The World': 'Mine, I\'m afraid. All of it.',
+}
 
 
 # ---------------------------------------------------------------- the invented script, for the name plate
@@ -150,7 +177,13 @@ def card(entry):
     m = mon(species); bb = m.getbbox(); m = m.crop(bb); mw, mh = m.size
     ox = 32 - mw // 2; oy = 77 - mh if mh < 60 else 13 + (60 - mh) // 2
     oy = max(oy, 13 - max(0, mh - 64))
-    panel = Image.new('RGBA', (64, 96)); panel.paste(m, (ox, oy), m)
+    panel = Image.new('RGBA', (64, 96))
+    if name == 'The Lovers':                                             # two Luvdisc, nose to nose: the left one mirrored
+        l = m.transpose(Image.FLIP_LEFT_RIGHT); panel.paste(l, (31 - mw, 34), l); panel.paste(m, (33, 34), m)
+    elif name == 'The Chariot':                                          # too wide for the panel, and it faces right: keep the head, lose the tail
+        panel.paste(m, (57 - mw, 76 - mh), m)
+    else:
+        panel.paste(m, (ox, oy), m)
     mask = Image.new('L', (64, 96)); ImageDraw.Draw(mask).rectangle((7, 13, 56, 76), fill=255)
     c.paste(panel, (0, 0), Image.composite(panel, Image.new('RGBA', (64, 96)), mask))
     words = name.replace('The ', '').replace('Wheel of Fortune', 'Fortune').split()
@@ -171,16 +204,6 @@ def back():
     d.line((22, 50, 42, 50), fill=GOLD3, width=2); d.ellipse((29, 47, 35, 53), fill=CREAM, outline=GOLD3)
     for x, y in ((14, 20), (50, 20), (14, 80), (50, 80), (32, 16), (32, 84)): px[x, y] = GOLD; px[x - 1, y] = px[x + 1, y] = px[x, y - 1] = px[x, y + 1] = GOLD2
     d.rectangle((3, 85, 60, 92), fill=CREAM); d.line((3, 92, 60, 92), fill=CREAM2)
-    return c
-
-
-def mini(entry):
-    """The 16x24 card shown in the corner of the battle screen while its rule holds."""
-    n, _, _, sky, _ = entry
-    c = Image.new('RGBA', (16, 24)); d = ImageDraw.Draw(c)
-    d.rectangle((0, 0, 15, 23), fill=INK); d.rectangle((1, 1, 14, 22), fill=GOLD2); d.line((1, 1, 14, 1), fill=GOLD)
-    d.rectangle((2, 2, 13, 21), fill=CREAM); d.rectangle((3, 5, 12, 18), fill=hx(sky[0])); d.rectangle((3, 13, 12, 18), fill=hx(sky[1]))
-    d.ellipse((5, 8, 10, 13), fill=GOLD2)
     return c
 
 
@@ -223,41 +246,49 @@ def pointer():
     return out
 
 
-def screens():
-    sun = [e for e in DECK if e[1] == 'The Sun'][0]
-    a = velvet()
-    for k in range(3):                                                     # three dealt face down, at full size
-        x = 24 + k * 68; shadow(a, x, 14, 64, 96); b = back(); a.paste(b, (x, 14), b)
-    ptr = pointer(); a.paste(ptr, (112, 92), ptr)
-    textbox(a, ['Cassia: Three cards. Turn one over,', 'and it\'s ours for the battle.'])
-    b = velvet()
-    for k in range(3):
-        x = 24 + k * 68; c = card(sun) if k == 1 else back(); y = 9 if k == 1 else 14
-        shadow(b, x, y, 64, 96); b.paste(c, (x, y), c)
-    textbox(b, ['XIX, The Sun. Harsh sunlight, for both', 'of us. Did you mean to pick that one?'])
+def battle_bg():
     shot = os.path.join(S, 's13', 'silver_battle.png')
-    c = Image.open(shot).convert('RGB').resize((240, 160), Image.NEAREST) if os.path.exists(shot) else Image.new('RGB', (240, 160), (200, 200, 200))
-    m = mini(sun); c.paste(m, (4, 4), m)
-    d = ImageDraw.Draw(c); d.rectangle((0, 112, 239, 159), fill=hx('283050')); d.rectangle((2, 114, 237, 157), fill=hx('f6f6f6'))
-    gamefont.draw_text(Cv(c), 10, 118, 'The sunlight is harsh!', hx('484848'), hx('d0d0c8'))
-    gamefont.draw_text(Cv(c), 10, 134, 'XIX, The Sun holds for this battle.', hx('484848'), hx('d0d0c8'))
-    o = Image.new('RGB', (3 * 480 + 4 * 20, 420), (44, 24, 30)); dd = ImageDraw.Draw(o)
-    dd.text((20, 12), 'Cassia\'s table: a turn of the cards (V1)', font=FB, fill=(236, 240, 226))
-    caps = ['1. Before each battle she deals three, face down, on her own table.',
-            '2. You turn one over and it holds for that battle, for both sides.',
-            '3. In battle, a small card in the corner shows which rule holds.']
-    for i, (im, cap) in enumerate(zip((a, b, c), caps)):
-        o.paste(im.resize((480, 320), Image.NEAREST), (20 + i * 500, 44)); dd.text((20 + i * 500, 372), cap, font=F, fill=(220, 210, 215))
+    return Image.open(shot).convert('RGB').resize((240, 160), Image.NEAREST) if os.path.exists(shot) else Image.new('RGB', (240, 160), (200, 200, 200))
+
+
+def battle_text(im, lines):
+    d = ImageDraw.Draw(im); d.rectangle((0, 112, 239, 159), fill=hx('283050')); d.rectangle((2, 114, 237, 157), fill=hx('f6f6f6'))
+    for i, l in enumerate(lines): gamefont.draw_text(Cv(im), 10, 118 + i * 16, l, hx('484848'), hx('d0d0c8'))
+
+
+def three(im, face=None, ptr=True, y=14):
+    for k in range(3):
+        x = 24 + k * 68; c = card(face) if (face and k == 1) else back(); yy = y - 5 if (face and k == 1) else y
+        shadow(im, x, yy, 64, 96); im.paste(c, (x, yy), c)
+    if ptr and not face: p = pointer(); im.paste(p, (112, y + 82), p)
+
+
+def screens():
+    sun = [e for e in DECK if e[1] == 'The Sun'][0]; moon = [e for e in DECK if e[1] == 'The Moon'][0]
+    a = velvet(); three(a); textbox(a, ['Cassia: Which card speaks to you?'])
+    b = velvet(); three(b, sun); textbox(b, ['Cassia: Ahh... The Sun.', LINES['The Sun']])
+    c = battle_bg(); battle_text(c, ['The sunlight turned harsh!'])
+    dd = battle_bg(); three(dd, ptr=True, y=8); battle_text(dd, ['Three turns have passed.', 'Cassia: Which card speaks to you?'])
+    e = battle_bg(); three(e, moon, y=8); battle_text(e, ['Cassia: Ahh... The Moon.', LINES['The Moon']])
+    ff = battle_bg(); battle_text(ff, ['An eerie moonlight makes every', 'move harder to land!'])
+    shots = [(a, '1. Before the battle she deals three, face down.'), (b, '2. You pick one. She names it, with a line of her own.'),
+             (c, '3. In battle, the text only says what happens.'), (dd, '4. Every three turns, you draw again.'),
+             (e, '5. The new card takes the old one\'s place.'), (ff, '6. And the battle goes on under the new rule.')]
+    o = Image.new('RGB', (3 * 500 + 20, 2 * 380 + 50), (44, 24, 30)); d = ImageDraw.Draw(o)
+    d.text((20, 12), 'Cassia\'s table: a turn of the cards (V2)', font=FB, fill=(236, 240, 226))
+    for i, (im, cap) in enumerate(shots):
+        x, y = 20 + (i % 3) * 500, 44 + (i // 3) * 380
+        o.paste(im.resize((480, 320), Image.NEAREST), (x, y)); d.text((x, y + 328), cap, font=F, fill=(220, 210, 215))
     out = os.path.join(HERE, 'mockups', 'tarot_screens.png'); o.save(out); print(out)
 
 
 def deck_sheet():
     per = 6; cw, ch = 64 * 3, 96 * 3; rows = (len(DECK) + 1 + per - 1) // per
-    o = Image.new('RGB', (20 + per * (cw + 24), 60 + rows * (ch + 74)), (44, 24, 30)); d = ImageDraw.Draw(o)
-    d.text((20, 12), 'Cassia\'s tarot deck: 18 cards and the back (V1, B frames, shown 3x). Names on the cards are in the invented script.', font=FB, fill=(236, 240, 226))
+    o = Image.new('RGB', (20 + per * (cw + 24), 60 + rows * (ch + 110)), (44, 24, 30)); d = ImageDraw.Draw(o)
+    d.text((20, 12), 'Cassia\'s tarot deck: 18 cards and the back (V2, B frames, shown 3x). Names on the cards are in the invented script.', font=FB, fill=(236, 240, 226))
     items = [(back(), 'The back', 'Pale, with her gold spot, as in her hand')] + [(card(e), f'{roman(e[0]) if e[0] else "0"}  {e[1]}  ({e[2].title()})', e[4]) for e in DECK]
     for k, (im, t, rule) in enumerate(items):
-        x, y = 20 + (k % per) * (cw + 24), 44 + (k // per) * (ch + 74)
+        x, y = 20 + (k % per) * (cw + 24), 44 + (k // per) * (ch + 110)
         o.paste(im.resize((cw, ch), Image.NEAREST), (x, y), im.resize((cw, ch), Image.NEAREST))
         d.text((x, y + ch + 6), t, font=F, fill=(240, 225, 190))
         line, yy = '', y + ch + 24
@@ -265,6 +296,12 @@ def deck_sheet():
             if d.textlength(line + w, font=F) > cw + 14: d.text((x, yy), line, font=F, fill=(210, 200, 205)); yy += 16; line = ''
             line += w + ' '
         d.text((x, yy), line, font=F, fill=(210, 200, 205))
+        if k:
+            line, yy = '', yy + 18
+            for w in ('"' + LINES[DECK[k - 1][1]] + '"').split():
+                if d.textlength(line + w, font=F) > cw + 14: d.text((x, yy), line, font=F, fill=(230, 190, 120)); yy += 16; line = ''
+                line += w + ' '
+            d.text((x, yy), line, font=F, fill=(230, 190, 120))
     out = os.path.join(HERE, 'mockups', 'tarot_deck.png'); o.save(out); print(out)
 
 
