@@ -5,6 +5,10 @@ gTileset_TiksiDesert is gTileset_Tiksi's own pieces under the same numbers (0x20
   0x2D0-   ruins up to their necks in sand. Nobody knows who built them. Each is a plan of walls that `ruin` raises, breaks, buries and cuts into squares
 Palettes 06 and 08 are the new ones. Near the edges of the map use only 0x200-0x2BF and the main tileset.
 
+Cacti (25 December 2026): dev_scripts/tiksi_cacti/install.py patches the cacti into gTileset_Tiksi and gTileset_TiksiDesert (metatiles 0x207,
+0x20B-0x20F, tiles after the last used one, palettes 08 / 06 indices 5-8 and 10-15) and onto Route 403 and the West Face. Running this with --install
+rewrites them from scratch, so run `.venv/bin/python -B dev_scripts/tiksi_cacti/install.py --write` again afterwards.
+
 usage: .venv/bin/python -B dev_scripts/tiksi/desert.py <picture.png> [--walk]     draws the route
        .venv/bin/python -B dev_scripts/tiksi/desert.py --install                   writes the tileset and the map
 """
