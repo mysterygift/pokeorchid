@@ -19,7 +19,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots') + '/'; o
 VARS, CAUGHT, SEEN, B_ITEMS = G2.VARS, G2.CAUGHT, G2.SEEN, G2.B_ITEMS
 QUEST_DATA, CLAIMED, NOTIFIED = 0xF2C, 0x108, 0x10C                    # SaveBlock2.questData, SaveBlock3.research*
 FL = dict(BADGE01=2151, BADGE03=2153, BADGE04=2154, BADGE05=2155, BADGE07=2157, HM_SURF=122, MATT=624, SIGNED=228,
-          MET_BOAT=229, GAME_CLEAR=2148, ENTERED_E4=263)
+          MET_BOAT=229, GAME_CLEAR=2148, ENTERED_E4=263, COURTNEY_GONE=0x2D8)
 VAR = dict(RESEARCH=0x408B, NORTH_RESERVE=0x40A1, TELOK=0x4051)
 IT = dict(LEAF=214, PRISM=234, SCOPE=471, SEED=429, MYSTIC=427, CAPSULE=79, KINGS_ROCK=465)
 DEX = dict(KOFFING=109, RATTATA=19, TOXEL=848, WEEZING=110, POLITOED=186, ABSOL=359, TENTACOOL=72, WINGULL=278,
@@ -28,6 +28,7 @@ SPECIES_ABSOL, SPECIES_STUNFISK_GALAR = 359, 992
 QUEST_FARM_SOW, QUEST_FARM_HARVEST = 3, 5
 HOLLOW = {616, 588, 60, 315, 415, 420, 61, 548, 270, 194, 186}      # Shelmet, Karrablast, ... (src/data/wild_encounters.json)
 MEADOW = {831, 832, 179, 1313, 734, 672, 180, 396, 241}             # Wooloo, Dubwool, ...
+PHOTOS = ['koffing', 'politoed', 'absol', 'combee', 'corsola', 'stunfisk/galar']   # minis.FINDINGS order
 SPRITE = 0x44                                                       # sizeof(struct Sprite)
 log = ES.log
 
@@ -384,6 +385,47 @@ def open_bag_and_back(g):
     return g.on('CB2_Overworld')
 
 
+def pal_file(path):
+    rows = open(WT + '/graphics/pokemon/' + path + '/overworld_normal.pal').read().split('\n')[3:19]
+    return [(int(r) >> 3) | (int(gg) >> 3) << 5 | (int(b) >> 3) << 10 for r, gg, b in (x.split() for x in rows)]
+
+
+def t_wall_all(g):
+    """every set of findings: the cards, each photo in its own colours, and nobody in the room left without a palette"""
+    tab = wall_table(); bad = []; most = 0
+    base, cb = g.e.sym('gSprites'), g.e.sym('SpriteCB_WallPhoto') & ~1
+    for subset in range(64):
+        g.setword(CLAIMED, 1 << 31 | subset)
+        g.warp_at('KantuFalls_VisitorCentre', (16, 3)); g.idle()
+        cells = [[g.cell(12 + c, r) for c in range(9)] for r in range(2)]
+        tags = struct.unpack('<16H', g.e.read(g.e.sym('sSpritePaletteTags'), 32))
+        most = max(most, sum(t != 0xFFFF for t in tags))
+        photos, homeless = {}, 0
+        for i in range(64):
+            a = base + i * SPRITE
+            if not g.e.r16(a + 0x3E) & 1: continue
+            pn = g.e.r8(a + 5) >> 4
+            if tags[pn] == 0xFFFF: homeless += 1
+            if g.e.r32(a + 0x1C) & ~1 == cb:
+                photos[struct.unpack('<h', g.e.read(a + 0x2E, 2))[0]] = pn
+        want = [i for i in range(6) if subset >> i & 1]
+        colours = all(list(struct.unpack('<16H', g.e.read(g.e.sym('gPlttBufferUnfaded') + 0x200 + 32 * pn, 32)))[1:] ==
+                      pal_file(PHOTOS[i])[1:] for i, pn in photos.items())
+        if cells != tab[subset] or sorted(photos) != want or not colours or homeless:
+            bad.append((subset, cells == tab[subset], sorted(photos), colours, homeless))
+        if subset in (0b010101, 0b101010, 63): shot(g, 'wall_%02d' % subset)
+    log(not bad, f'all 64 sets of findings: cards, photos in their own colours, every sprite has a palette (most palettes in use {most} of 16) {bad[:6]}')
+    g.setword(CLAIMED, 1 << 31 | 63); g.setflag(FL['COURTNEY_GONE'], False)
+    g.warp_at('KantuFalls_VisitorCentre', (9, 4)); g.idle()                # the carpet in the middle: everyone in the room loads
+    for d in ('LEFT', 'LEFT', 'RIGHT', 'RIGHT', 'RIGHT'): g.step(d)
+    g.e.frames(60); shot(g, 'wall_crowd')
+    tags = struct.unpack('<16H', g.e.read(g.e.sym('sSpritePaletteTags'), 32)); used = sum(t != 0xFFFF for t in tags)
+    homeless = sum(1 for i in range(64) if g.e.r16(base + i * SPRITE + 0x3E) & 1 and tags[g.e.r8(base + i * SPRITE + 5) >> 4] == 0xFFFF)
+    n = len(g.objects())
+    log(n == 14 and len(g.wall_photos()) == 6 and used <= 16 and not homeless,
+        f'all 14 people, the follower and six photos at once: {used} of 16 palettes, {homeless} sprites without one ({n} people)')
+
+
 def t_warning_absol(g):
     sp = t_warning(g); log(sp == SPECIES_ABSOL, f'the battle is with an Absol ({sp})')
 
@@ -393,13 +435,13 @@ def t_loose_stunfisk(g):
 
 
 STEPS = [t_timah, t_wall_bare, t_seng, t_tunnels, t_corners_closed, t_pond, t_hollow, t_farm, t_meadow, t_wall_three, t_warning_absol, lambda g: t_league(g, False), t_lab,
-         lambda g: t_league(g, True), t_sea, t_loose_stunfisk, t_after, t_dock]
+         lambda g: t_league(g, True), t_sea, t_loose_stunfisk, t_after, t_wall_all, t_dock]
 
 
 def main():
     g = Game(sys.argv[1], int(os.environ.get('G7_PORT', 2345)))
     g.e.frames(400); g.e.press('START', after=120); g.e.press('SELECT', after=500); g.idle(); g.club_party()
-    pick = {'dock': [t_dock]}
+    pick = {'dock': [t_dock], 'wall': [t_wall_all]}
     for f in (pick[sys.argv[2]] if sys.argv[2:] else STEPS):
         try: f(g)
         except Exception as ex: log(False, f'{getattr(f, "__name__", "step")}: {type(ex).__name__} {ex}')
