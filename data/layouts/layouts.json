@@ -7373,10 +7373,10 @@
     {
       "id": "LAYOUT_SEVII_SEA_ROUTE_A",
       "name": "SeviiSeaRouteA_Layout",
-      "width": 40,
-      "height": 17,
+      "width": 144,
+      "height": 30,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_SeviiIslands",
+      "secondary_tileset": "gTileset_SeviiSea",
       "border_filepath": "data/layouts/SeviiSeaRouteA/border.bin",
       "blockdata_filepath": "data/layouts/SeviiSeaRouteA/map.bin",
       "layout_version": "emerald"
@@ -7384,10 +7384,10 @@
     {
       "id": "LAYOUT_SEVII_SEA_ROUTE_B",
       "name": "SeviiSeaRouteB_Layout",
-      "width": 36,
-      "height": 22,
+      "width": 84,
+      "height": 64,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_SeviiIslands",
+      "secondary_tileset": "gTileset_SeviiSea",
       "border_filepath": "data/layouts/SeviiSeaRouteB/border.bin",
       "blockdata_filepath": "data/layouts/SeviiSeaRouteB/map.bin",
       "layout_version": "emerald"
@@ -7395,10 +7395,10 @@
     {
       "id": "LAYOUT_SEVII_SEA_ROUTE_C",
       "name": "SeviiSeaRouteC_Layout",
-      "width": 40,
-      "height": 24,
+      "width": 100,
+      "height": 72,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_SeviiIslands",
+      "secondary_tileset": "gTileset_SeviiSea",
       "border_filepath": "data/layouts/SeviiSeaRouteC/border.bin",
       "blockdata_filepath": "data/layouts/SeviiSeaRouteC/map.bin",
       "layout_version": "emerald"
@@ -7406,10 +7406,10 @@
     {
       "id": "LAYOUT_SEVII_SEA_ROUTE_D",
       "name": "SeviiSeaRouteD_Layout",
-      "width": 40,
+      "width": 120,
       "height": 54,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_SeviiIslands",
+      "secondary_tileset": "gTileset_SeviiSea",
       "border_filepath": "data/layouts/SeviiSeaRouteD/border.bin",
       "blockdata_filepath": "data/layouts/SeviiSeaRouteD/map.bin",
       "layout_version": "emerald"
@@ -9048,8 +9048,8 @@
     {
       "id": "LAYOUT_UNDERWATER_SEVII_SEA_ROUTE_A",
       "name": "Underwater_SeviiSeaRouteA_Layout",
-      "width": 40,
-      "height": 17,
+      "width": 144,
+      "height": 30,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Underwater",
       "border_filepath": "data/layouts/Underwater_SeviiSeaRouteA/border.bin",
@@ -9059,8 +9059,8 @@
     {
       "id": "LAYOUT_UNDERWATER_SEVII_SEA_ROUTE_B",
       "name": "Underwater_SeviiSeaRouteB_Layout",
-      "width": 36,
-      "height": 22,
+      "width": 84,
+      "height": 64,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Underwater",
       "border_filepath": "data/layouts/Underwater_SeviiSeaRouteB/border.bin",
@@ -9070,8 +9070,8 @@
     {
       "id": "LAYOUT_UNDERWATER_SEVII_SEA_ROUTE_C",
       "name": "Underwater_SeviiSeaRouteC_Layout",
-      "width": 40,
-      "height": 24,
+      "width": 100,
+      "height": 72,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Underwater",
       "border_filepath": "data/layouts/Underwater_SeviiSeaRouteC/border.bin",
@@ -9081,7 +9081,7 @@
     {
       "id": "LAYOUT_UNDERWATER_SEVII_SEA_ROUTE_D",
       "name": "Underwater_SeviiSeaRouteD_Layout",
-      "width": 40,
+      "width": 120,
       "height": 54,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Underwater",
@@ -9395,6 +9395,50 @@
       "secondary_tileset": "gTileset_KantuFallsVisitorCentre",
       "border_filepath": "data/layouts/KantuFalls_VisitorCentre/border.bin",
       "blockdata_filepath": "data/layouts/KantuFalls_VisitorCentre/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEVII_SEA_ROUTE_C2",
+      "name": "SeviiSeaRouteC2_Layout",
+      "width": 100,
+      "height": 72,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiSea",
+      "border_filepath": "data/layouts/SeviiSeaRouteC2/border.bin",
+      "blockdata_filepath": "data/layouts/SeviiSeaRouteC2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UNDERWATER_SEVII_SEA_ROUTE_C2",
+      "name": "Underwater_SeviiSeaRouteC2_Layout",
+      "width": 100,
+      "height": 72,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/Underwater_SeviiSeaRouteC2/border.bin",
+      "blockdata_filepath": "data/layouts/Underwater_SeviiSeaRouteC2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEVII_SEA_ROUTE_D2",
+      "name": "SeviiSeaRouteD2_Layout",
+      "width": 120,
+      "height": 54,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_SeviiSea",
+      "border_filepath": "data/layouts/SeviiSeaRouteD2/border.bin",
+      "blockdata_filepath": "data/layouts/SeviiSeaRouteD2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UNDERWATER_SEVII_SEA_ROUTE_D2",
+      "name": "Underwater_SeviiSeaRouteD2_Layout",
+      "width": 120,
+      "height": 54,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/Underwater_SeviiSeaRouteD2/border.bin",
+      "blockdata_filepath": "data/layouts/Underwater_SeviiSeaRouteD2/map.bin",
       "layout_version": "emerald"
     },
     {

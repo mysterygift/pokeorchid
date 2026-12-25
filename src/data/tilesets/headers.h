@@ -2887,6 +2887,18 @@ const struct Tileset gTileset_KantuFallsVisitorCentre =
     .callback = NULL,
 };
 
+// Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
+const struct Tileset gTileset_SeviiSea =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiSea,
+    .palettes = gTilesetPalettes_SeviiSea,
+    .metatiles = gMetatiles_SeviiSea,
+    .metatileAttributes = gMetatileAttributes_SeviiSea,
+    .callback = NULL,
+};
+
 // Marlin Co.'s Unit 2 at the Industrial Park, W7 (dev_scripts/water_plant/w7_install.py)
 const struct Tileset gTileset_IndustrialParkUnit2 =
 {

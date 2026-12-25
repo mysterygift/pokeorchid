@@ -724,6 +724,10 @@ const u16 gMetatileAttributes_SeviiEmber[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatiles.bin");
 const u16 gMetatileAttributes_KantuFallsVisitorCentre[] = INCBIN_U16("data/tilesets/secondary/kantu_falls_visitor_centre/metatile_attributes.bin");
 
+// Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
+const u16 gMetatiles_SeviiSea[] = INCBIN_U16("data/tilesets/secondary/sevii_sea/metatiles.bin");
+const u16 gMetatileAttributes_SeviiSea[] = INCBIN_U16("data/tilesets/secondary/sevii_sea/metatile_attributes.bin");
+
 const u16 gMetatiles_IndustrialParkUnit2[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit2/metatiles.bin");
 const u16 gMetatileAttributes_IndustrialParkUnit2[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit2/metatile_attributes.bin");
 
