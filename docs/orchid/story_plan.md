@@ -111,6 +111,9 @@ people queueing for things that have nothing to do with the player.
   second way in, so nobody needs the farm to reach the ending.
 - The petition's result could later move indoors here, with Quek, once City Hall exists (agreed with the water plant
   session).
+- **The Import License** (the owner, 25 December): a key item given here to the Champion of Tosa, as one of the
+  Champion's privileges. It's the in-game answer to how Pokémon from Sevii and Holon are allowed into Tosa. Where it's
+  checked, and what happens without it, is still to be decided.
 
 ## 4. Bura City's library (decided)
 
@@ -296,6 +299,12 @@ are set in Holon. Worth using, to be checked against the cards themselves:
 from Stern at the end of it. P1 needs a new middle with no Delta Pokémon in it. Pak's link to Holon stays, as the money
 behind Faba's tower, found in Faba's papers in Pak's last part (P2).
 
+**The receipt is a key item** (the owner, 25 December). Today P1's three receipts are only flags. When P1 gets its new
+middle, the receipt goes in the Key Items pocket, so the player can look at it.
+
+**Both new key items need ids.** The item list has no free ids (HM05 took the last change of this kind, becoming
+Whirlpool), so each takes the place of an unused vanilla key item.
+
 ### The places
 
 | Map | Today | Fleshed out |
@@ -330,7 +339,7 @@ The owner is open to a new event among the old sailor's voyages from Wavebreak T
 | Phase | What | Waits for |
 |---|---|---|
 | **G2** | Moves and stamps: Palm's aides in gatehouses with Surf, Mo's temporary licence, sea routes in the south, the diver's house near Corral, Strength on Mt. Batok, with its east side blocked by rock Pokémon at both ends until the fifth Badge, Cut only at the casino, the Permit's stamp page with Waterfall's stamp, the Mt. Drake repairs. Whirlpool (HM05, from Marina at Resort Gorgeous) is on dev from the Sevii session (S11) | Nothing |
-| **G3** | City Hall, mostly for world building, and the evening with the key card | Mockups |
+| **G3** | City Hall, mostly for world building, the evening with the key card, and the Import License for the Champion | Mockups |
 | **G4** | Bura's library: flavour text and a trade | Mockups |
 | **G6** | Rematches: the eight Leaders, the Elite Four and Haru | Nothing |
 | **G7** | Palm's six quests (rewards: new lines and nudges, sometimes a Ranger opening a new area), the League's check for four, and the findings | W7 for the findings wall |
