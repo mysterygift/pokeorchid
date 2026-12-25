@@ -249,8 +249,8 @@ def white_rock_files():
             if p[3]:
                 im.putpixel((x, y), cols.index(p[:3]) + 1)
     im.save(os.path.join(d, 'tiles.png'))
-    with open(os.path.join(d, '12.pal'), 'w') as fh:
-        fh.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in pal))
+    with open(os.path.join(d, '12.pal'), 'w', newline='') as fh:
+        fh.write('JASC-PAL\r\n0100\r\n16\r\n' + ''.join('%d %d %d\r\n' % c for c in pal))
     grass = TILESET.p.meta(0x001)
     jsave(os.path.join(d, 'metatile.json'), dict(
         metatile=hex(ROCK_ID), tileset='gTileset_Cave', palette=12,
