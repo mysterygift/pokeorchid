@@ -310,8 +310,12 @@ which ties in with Eight Island's Lab.
 
 **Mew (the owner, 25 December):** "there's also a mew encounter that should happen in [Holon] – in the Faraway Forest."
 The Faraway Forest is its own hidden place deep in Mirage Forest (confirmed by the owner, 25 December), named after
-Emerald's Faraway Island, where Mew is met. Its look, how it's reached and how the encounter plays are still to design,
-with mockups first.
+Emerald's Faraway Island, where Mew is met. Its look and how it's reached are still to design, with mockups first.
+
+**The Mew encounter (the owner, 25 December).** When the player walks into the Faraway Forest, Mew is there among a group
+of the forest's own Pokémon. Mew looks at the player, transforms into one of them, and they all scatter across the map.
+The player has to find which one is really Mew. Choosing the wrong one makes the Pokémon change places again and sends
+the player back to the Faraway Forest's entrance. Finding the real one starts the battle with Mew.
 
 ### How you find it
 
