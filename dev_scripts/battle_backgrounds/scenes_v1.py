@@ -51,8 +51,8 @@ def route403():
                   r0="80504c", r1="a46a5c", r2="c88c74", r3="e4b494",
                   b0="9c7450", b1="c49c6c", b2="e4c490",
                   g0="6c6440", g1="988c54", c0="54465c"))
-    hz = 38
-    a.bands([(0, "sky"), (22, "haze")])
+    hz = 38 - 5                                                   # lifted so the pads sit on the open sand, below the cliff's foot
+    a.bands([(0, "sky"), (22 - 5, "haze")])
     sun(a, sx(196), 11, 7, "white", "haze")
     far_range(a, hz + 1, ["s1", "r2", "s2", "s2"], [(-9, 15, 4.6, 2.6, 7, 3), (2, 18, 5, 2.0, 7, 6), (12, 16, 4, 2.4, 6, 8)])
     c = B.cam(a, 2.2, hz)
@@ -121,7 +121,7 @@ def route403():
 
     # the storm: long streaks of dust in the distance and blown grains near, never over the pads
     keep = {q: a.get(*q) for m in a.pads.values() for q in m}
-    haze(a, 14, 46, ("haze",), 7, .70, 48, 4)
+    haze(a, 14 - 5, 46 - 5, ("haze",), 7, .70, 48, 4)
     haze(a, 70, 92, ("s3",), 13, .74, 60, 4)
     for k in range(30):
         x, y = int(W * _h(k, 1, 5)), int(10 + 84 * _h(k, 2, 5))
@@ -201,10 +201,10 @@ def route315():
                   t0="6c5040", t1="9c7454",
                   p0="8c94a8", p1="c4ccd8", p2="eef2f8",
                   k0="907c78", k1="c0aca0"))
-    hz = 34
-    a.bands([(0, "sky"), (22, "sk2")])
-    cumulus(a, sx(40), 33, 44, 12, ["sk2", "white", "white"], 5)
-    cumulus(a, sx(206), 30, 30, 9, ["sk2", "white", "white"], 8)
+    hz = 34 - 8                                                   # lifted so the enemy's pad sits on the sand, short of the water
+    a.bands([(0, "sky"), (22 - 8, "sk2")])
+    cumulus(a, sx(40), 33 - 8, 44, 12, ["sk2", "white", "white"], 5)
+    cumulus(a, sx(206), 30 - 8, 30, 9, ["sk2", "white", "white"], 8)
     cumulus(a, sx(128), 12, 18, 5, ["sk2", "white", "white"], 3)
     c = B.cam(a, 3.4, hz)
     pe, pp = B.pads(c)
@@ -265,17 +265,17 @@ def damp_path():
     a = BArt(dict(k="4c4054", r0="7c5c50", r1="9c7860", r2="bc9874", r3="dcbc94",
                   f0="886850", f1="a4846a", f2="c0a080", f3="d8bc98",
                   w0="5c74a8", w1="88a4d4", w2="c4d8f4"))
-    c = B.cam(a, 1.8, 46, 138)
+    c = B.cam(a, 1.8, 46 - 9, 138)                                # lifted so the pads sit on the floor, short of the walls
     pe, pp = B.pads(c)
 
     def shape(x, y, z):
         n = noise(x * .8 + z * .5, y * .8 + z * .3, 5)
-        hall = (math.hypot(x / (7.5 - .06 * z), max(0, y - .8) / 4.4) - 1) * 2.4 + .4 * (n - .5)
-        on = (math.hypot((x - 2.0 - .1 * z) / 2.6, max(0, y - .6) / 2.9) - 1) * 2.0 + .35 * (n - .5)
-        inner = min(max(hall, z - 26), max(on, 20 - z, z - 60))
+        hall = (math.hypot((x - 3.5) / (15.5 - .1 * z), max(0, y - .8) / 4.8) - 1) * 2.4 + .4 * (n - .5)
+        on = (math.hypot((x - 1.0 - .1 * z) / 2.8, max(0, y - .6) / 3.1) - 1) * 2.0 + .35 * (n - .5)
+        inner = min(max(hall, z - 44), max(on, 38 - z, z - 80))
         return -max(inner, .1 * noise(x, z, 3) - y) * .6
 
-    pools = [(-5.5, 10.5, 1.8, 1.0), (7.5, 26.5, 2.4, 1.2), (-2.2, 22, 1.4, .7)]
+    pools = [(-5.5, 10.5, 1.8, 1.0), (10.5, 46, 3.0, 1.4), (-3.2, 30, 1.8, .9)]
 
     def flo(x, y, z, lit):
         if y > .7:
@@ -294,26 +294,27 @@ def damp_path():
     dim = {"r3": "r2", "r2": "r1", "r1": "r0", "f3": "f2", "f2": "f1", "f1": "f0"}
 
     def hz_(col, t, x, y):
-        if t > 40:
+        if t > 56:
             return "k"
-        if t > 26 or (t > 23 and (x + y) % 2):
+        if t > 44 or (t > 40 and (x + y) % 2):
             return dim.get(dim.get(col, col), col)
         return col
     R3.render(c, shape, ["r0", "r0", "r1", "r1", "r2", "r3"], (2.2, 1.7, 2.2), 8, (-.45, .4, -.8), .2, flo, .70, .30,
-              far=70, near=1.2, floor=-3, shadows=False, ambient=.12, haze=hz_)
+              far=90, near=1.2, floor=-3, shadows=False, ambient=.12, haze=hz_)
     for y in range(H):
         for x in range(W):
-            if c.z[y][x] > 40:
+            if c.z[y][x] > 56:
                 a.set(x, y, "k")
-    spots = [(-8.5, 15, .9), (10.8, 13.5, .8), (4.2, 33, .9), (-6.5, 29, 1.1), (12.5, 22, .7)]
+    spots = [(-8.5, 15, .9), (14.5, 10, .8), (6.2, 50, 1.0), (-7.5, 36, 1.1), (16.5, 28, .9)]
     f = R3.union(*[R3.ball(x, .25 * r, z, r * 1.1, r * .9, r) for x, z, r in spots if not (pe.inside(x, z, .25) or pp.inside(x, z, .25))])
-    R3.render(c, f, ["r0", "r0", "r1", "r1", "r2", "r3"], (2.6, 2.0, 2.6), 4, (-.4, .6, -.6), .12, far=45, near=3, small=.2, ambient=.08, shadows=False)
+    R3.render(c, f, ["r0", "r0", "r1", "r1", "r2", "r3"], (2.6, 2.0, 2.6), 4, (-.4, .6, -.6), .12, far=60, near=3, small=.2, ambient=.08, shadows=False)
     B.draw_pads(a, c, ("r0", "f1", "f2", "f3", "r3"))
     B.pad_rims(a, "r0", "f0")
     for k in range(18):                                           # drips from the roof
         x, y = int(sx(10) + 220 * _h(k, 1, 7)), int(4 + 40 * _h(k, 2, 7))
         if a.get(x, y) in ("r0", "r1", "r2", "r3"):
             a.set(x, y + 2, "w2"); a.set(x, y + 3, "w1")
+    a.floor_names = {"f0", "f1", "f2", "f3", "w0", "w1", "w2"}   # the cave's floor is rock, not a flat plane
     a.night.update()                                              # underground: the night is the same as the day
     a.no_night = True
     return a
@@ -328,15 +329,15 @@ def kantu_peak():
                   r0="704854", r1="925c60", r2="b47c74", r3="d4a094",
                   w0="4c70b8", w1="7ca4e0", w2="b4d4f4",
                   t0="2c5c58", t1="4c8478"))
-    hz = 44
-    a.bands([(0, "sky"), (26, "sk2")])
+    hz = 44 - 10                                                  # lifted so the pads sit on the snow shelf, below the cliff's foot
+    a.bands([(0, "sky"), (26 - 10, "sk2")])
     far_range(a, hz - 6, ["r2", "n1", "n2", "white"], [(-3, 17, 5.5, 5.6, 6, 2), (8, 19, 4.6, 4.4, 6, 5)], cam=1.4)
     c = B.cam(a, 2.2, hz)
     pe, pp = B.pads(c)
-    l1 = lambda x: 24 + 1.4 * math.sin(x / 2.2) + .6 * noise(x, 3, 2)
-    l2 = lambda x: 33 + 1.6 * math.sin(x / 2.6 + 1.4)
+    l1 = lambda x: 33 + 1.4 * math.sin(x / 2.2) + .6 * noise(x, 3, 2)
+    l2 = lambda x: 42 + 1.6 * math.sin(x / 2.6 + 1.4)
     t1, t2 = (lambda x, z: 2.8 + .4 * math.sin(x / 1.9)), (lambda x, z: 5.6 + .5 * math.sin(x / 2.4) + .04 * x)
-    pool = lambda x, z: math.hypot((x + .6) / 3.6, (z - 21.4) / 2.0) + .15 * (noise(x, z, 3) - .5) < 1
+    pool = lambda x, z: math.hypot((x + .6) / 4.2, (z - 30.2) / 2.2) + .15 * (noise(x, z, 3) - .5) < 1
 
     def snow(x, z, px):
         if pool(x, z):
@@ -351,7 +352,7 @@ def kantu_peak():
     falls(c, fx, l2(fx) - .9, 2.0, t1(fx, 0), t2(fx, 0) + .1, 3, ("w0", "w1", "white"))
     falls(c, fx + .3, l1(fx) - 1.0, 2.6, 0, t1(fx, 0) + .1, 8, ("w0", "w1", "white"))
     water(a, c, hz, ("w0", "w1", "w2"), {"r0": "w0", "r1": "w0", "r2": "w1", "white": "w2", "n2": "w2", "n1": "w1"}, .76, 7)
-    for x, z, h, sd, y in ((-6.5, 25.5, 2.6, 2, 2.8), (-4.6, 25, 2.2, 3, 2.8), (12.5, 34, 2.8, 5, 5.6), (14.2, 34.5, 2.4, 6, 5.6), (-9, 14, 2.6, 7, 0), (16, 22, 2.4, 8, 0)):
+    for x, z, h, sd, y in ((-7.5, 34.5, 2.6, 2, 2.8), (-5.6, 34, 2.2, 3, 2.8), (13.5, 43, 2.8, 5, 5.6), (15.2, 43.5, 2.4, 6, 5.6), (-9, 14, 2.6, 7, 0), (21, 17, 2.4, 8, 0)):
         tree(c, x, z, h, ("t0", "t1", "n1"), ("r0", "r0", "r1"), sd, y, "tall")
     B.draw_pads(a, c, ("n0", "n1", "n2", "white", "white"))
     B.pad_rims(a, "n0", "n1")
@@ -370,7 +371,7 @@ def galangal_forest():
                   p0="b89c64", p1="d4bc84", p2="ecd8a4",
                   f0="d0506c", f1="f4a0b0"))
     a.bands([(0, "sk")])
-    hz = 42
+    hz = 42 - 8                                                   # lifted so the pads sit in the clearing, in front of the trunks
     c = B.cam(a, 2.0, hz, 145)
     pe, pp = B.pads(c)
     path = lambda z: 2.5 + 3.0 * math.sin(z / 9.0 + .6)
@@ -493,18 +494,18 @@ def victory_village():
                   st0="a8a494", st1="d0ccb8",
                   c0="c89c6c", c1="e0bc88", c2="f0d4a4",
                   g0="2c7048", g1="4c9450", g2="80bc60"))
-    hz = 42
-    a.bands([(0, "sky"), (28, "sk2")])
-    cumulus(a, sx(120), 30, 40, 11, ["sk2", "white", "white"], 4)
-    cumulus(a, sx(30), 22, 26, 7, ["sk2", "white", "white"], 7)
+    hz = 42 - 9                                                   # lifted so the pads sit on the court, in front of the hedge
+    a.bands([(0, "sky"), (28 - 9, "sk2")])
+    cumulus(a, sx(120), 30 - 9, 40, 11, ["sk2", "white", "white"], 4)
+    cumulus(a, sx(30), 22 - 9, 26, 7, ["sk2", "white", "white"], 7)
     c = B.cam(a, 2.4, hz)
     pe, pp = B.pads(c)
 
     def court(x, z, px):
-        if z > 27:
+        if z > 31:
             return "g1" if fbm(x / 2, z / 2, 3) > .5 else "g2"
         lw = max(.09, px * 1.1)
-        if abs(z - 26.4) < lw * 1.6 or abs(abs(x - 1) - 15) < lw * 1.6:
+        if abs(z - 30.4) < lw * 1.6 or abs(abs(x - 1) - 15) < lw * 1.6:
             return "white"
         if abs(x - 1) > 15:
             return "st1" if (x * .8 + int(z / .9) % 2 * .4) % 1.6 > .12 and z % .9 > .1 else "st0"
@@ -530,7 +531,7 @@ def victory_village():
     # nearer: the hedge behind the court, a house on the left, two stone lanterns
     for k in range(44):
         x = -34 + k * 1.6
-        puff(c, (x, .6, 29), 1.0, ("g0", "g1", "g2"), k, 1.6)
+        puff(c, (x, .6, 33), 1.0, ("g0", "g1", "g2"), k, 1.6)
 
     def wall_(s, t, px):
         if t < .5:
@@ -538,7 +539,7 @@ def victory_village():
         if 1.4 < t < 3.0 and 1.0 < (s % 3.4) < 2.6:
             return "r0" if (s * 5) % 1 < .25 or (t * 5) % 1 < .25 else "r2"
         return "w1"
-    hx, hz0, hw2 = -20.0, 36.0, 7.5
+    hx, hz0, hw2 = -21.0, 40.0, 7.5
     c.quad((hx - hw2, 0, hz0), (2 * hw2, 0, 0), (0, 4.4, 0), wall_)
     c.quad((hx + hw2, 0, hz0), (0, 0, 7), (0, 4.4, 0), lambda s, t, px: "w0")
     c.quad((hx - 1.2, 0, hz0 - .02), (2.4, 0, 0), (0, 3.0, 0), lambda s, t, px: "r1" if abs(s - 1.2) > .1 else "r0")
@@ -546,7 +547,7 @@ def victory_village():
         c.tube((x, 0, hz0 - .3), (x, 4.4, hz0 - .3), .26, .26, ["r0", "r1", "r2"])
     roof(Shift(c, hx), hw2 + 1.6, hz0 - 1.6, 9.8, 4.4, 2.8, 2.0, 2.2, 1.1)
     for x in (-13.5, 15.5):                                       # stone lanterns at the court's corners
-        z = 27.8
+        z = 31.8
         c.box(x - .35, 0, z - .35, x + .35, 1.5, z + .35, lambda s, t, px: "st1", lambda s, t, px: "st1", lambda s, t, px: "st0", None)
         c.box(x - .6, 1.5, z - .6, x + .6, 2.3, z + .6, lambda s, t, px: "y" if .2 < s < 1.0 and .15 < t < .62 else "st0", None, lambda s, t, px: "st0", None)
         poly3(c, [(x - .95, 2.3, z - .95), (x + .95, 2.3, z - .95), (x, 3.1, z)], lambda s, t, px: "r1")

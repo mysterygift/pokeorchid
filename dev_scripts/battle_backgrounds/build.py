@@ -53,7 +53,9 @@ if __name__ == "__main__":
         a = fn()
         B.finish(a, SAT.get(key, .24))
         n_col, n_pal, n_tiles, dith = B.stats(a)
-        print("%-18s colours %2d, palettes %s, tiles %3d/%d, checker %.1f%%" % (key, n_col, n_pal, n_tiles, B.MAX_TILES, dith))
+        gap = B.pad_clearance(a)
+        print("%-18s colours %2d, palettes %s, tiles %3d/%d, checker %.1f%%, floor above pads: enemy %d px, player %d px"
+              % (key, n_col, n_pal, n_tiles, B.MAX_TILES, dith, gap["enemy"], gap["player"]))
         a.visible().save(os.path.join(out, key + ".png"))
         a.image().save(os.path.join(out, key + "_wide.png"))
         night = a.image() if getattr(a, "no_night", False) else B.night_image(a)   # underground: no night

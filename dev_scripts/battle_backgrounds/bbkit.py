@@ -130,6 +130,7 @@ def pad_shade(u, v, ramp, x=0, y=0, tex=None):
 def draw_pads(a, c, ramp_e, ramp_p=None, tex=None):
     """Lay both pads on the floor (after the floor, before anything that stands in front of them)."""
     pe, pp = pads(c)
+    a.cam = c
     for key, p, ramp in (("enemy", pe, ramp_e), ("player", pp, ramp_p or ramp_e)):
         m = set()
         for x, y, u, v in p.pixels():
@@ -158,6 +159,40 @@ def pad_rims(a, side, shadow=None, depth=(2, 3)):
                 a.set(x, y0 + j, side)
             if shadow and e > .06 and (x % 2 == 0 or e > .3):
                 a.set(x, y0 + kk, shadow)
+
+
+def is_floor(c, x, y, gy=0.0):
+    """Does this pixel show the ground plane (or something lying flat on it), rather than a wall, the water,
+    scenery or the sky? Judged from the depth buffer: a wall stands nearer than the ground would be there."""
+    d = c.ray(x, y)
+    if d[1] >= -1e-6:
+        return False
+    t = (gy - c.pos[1]) / d[1]
+    return c.z[y][x] < 1e8 and c.z[y][x] >= .85 * t
+
+
+PAD_GAP = 6                                                       # floor pixels wanted between a pad and the first wall
+
+
+def pad_clearance(a, margin=0):
+    floor_names = getattr(a, "floor_names", set())
+    """For each pad: the fewest pixels, over its columns, between its top edge and the first thing above it that
+    isn't floor. A pad sits properly on the floor when this is comfortably positive."""
+    out = {}
+    c = a.cam
+    for key, m in a.pads.items():
+        top = {}
+        for x, y in m:
+            top[x] = min(top.get(x, H), y)
+        worst = None
+        for x, y0 in top.items():
+            y = y0 - 1
+            while y >= 0 and (is_floor(c, x, y) or a.get(x, y) in floor_names):
+                y -= 1
+            gap = y0 - 1 - y                                      # floor pixels between the pad and the wall
+            worst = gap if worst is None else min(worst, gap)
+        out[key] = worst
+    return out
 
 
 # ------------------------------------------------------------------ finish

@@ -43,7 +43,10 @@ the background's real size and limits. Round 1 (V1) is six mockups; nothing is i
   player's about 66,117 (156x42, mostly under the tray). A real disc that size would come out as a long egg in
   perspective, so like Gen 3 and 4 the scenery and the floor are in perspective and the pads are flat ovals
   laid on it, a little fuller on the near half, shaded the Gen 3 way (outline, near bevel, lit far lip,
-  paler middle, highlight) in the place's own floor colours.
+  paler middle, highlight) in the place's own floor colours. Each pad must lie on open floor: `build.py`
+  prints, for each pad, how many floor pixels there are between its top edge and the first wall, water, tree
+  or scenery above it (`pad_clearance()`, from the depth buffer). Aim for at least 5; if a place falls short,
+  lift its horizon (`hz`), and if that isn't enough, set the wall or water further back.
 - **Entry animation.** Separate art on BG1/BG2 (`ENVIRONMENT_ENTRY`, e.g. the tall grass sweeping across).
   A place keeps the entry of its kind of ground (grass, sand, rock, building), so no new entry art is needed.
 - **Time of day.** Already in: each Orchid environment has `palette_night.pal` over the same tiles, chosen by
