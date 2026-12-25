@@ -175,6 +175,42 @@ static const u8 sSovalTrenchMapPreviewTilemap[] = INCBIN_U8("graphics/map_previe
 static const u8 sDesalinationRebuiltMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/desalination_rebuilt/tiles.png", ".gbapal");
 static const u8 sDesalinationRebuiltMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/desalination_rebuilt/tiles.png", ".4bpp.smol");
 static const u8 sDesalinationRebuiltMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/desalination_rebuilt/tilemap.bin.smolTM");
+static const u8 sResortGorgeousMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/resort_gorgeous/tiles.png", ".gbapal");
+static const u8 sResortGorgeousMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/resort_gorgeous/tiles.png", ".4bpp.smol");
+static const u8 sResortGorgeousMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/resort_gorgeous/tilemap.bin.smolTM");
+static const u8 sNavelRockMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/navel_rock/tiles.png", ".gbapal");
+static const u8 sNavelRockMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/navel_rock/tiles.png", ".4bpp.smol");
+static const u8 sNavelRockMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/navel_rock/tilemap.bin.smolTM");
+static const u8 sSeviiLabMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/sevii_lab/tiles.png", ".gbapal");
+static const u8 sSeviiLabMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/sevii_lab/tiles.png", ".4bpp.smol");
+static const u8 sSeviiLabMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/sevii_lab/tilemap.bin.smolTM");
+static const u8 sAbyssalRuinsMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/abyssal_ruins/tiles.png", ".gbapal");
+static const u8 sAbyssalRuinsMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/abyssal_ruins/tiles.png", ".4bpp.smol");
+static const u8 sAbyssalRuinsMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/abyssal_ruins/tilemap.bin.smolTM");
+static const u8 sKantuCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/kantu_cave/tiles.png", ".gbapal");
+static const u8 sKantuCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/kantu_cave/tiles.png", ".4bpp.smol");
+static const u8 sKantuCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/kantu_cave/tilemap.bin.smolTM");
+static const u8 sBattleGardenMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/battle_garden/tiles.png", ".gbapal");
+static const u8 sBattleGardenMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/battle_garden/tiles.png", ".4bpp.smol");
+static const u8 sBattleGardenMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/battle_garden/tilemap.bin.smolTM");
+static const u8 sBattleParkMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/battle_park/tiles.png", ".gbapal");
+static const u8 sBattleParkMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/battle_park/tiles.png", ".4bpp.smol");
+static const u8 sBattleParkMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/battle_park/tilemap.bin.smolTM");
+static const u8 sBattleSpireMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/battle_spire/tiles.png", ".gbapal");
+static const u8 sBattleSpireMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/battle_spire/tiles.png", ".4bpp.smol");
+static const u8 sBattleSpireMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/battle_spire/tilemap.bin.smolTM");
+static const u8 sBattleClubMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/battle_club/tiles.png", ".gbapal");
+static const u8 sBattleClubMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/battle_club/tiles.png", ".4bpp.smol");
+static const u8 sBattleClubMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/battle_club/tilemap.bin.smolTM");
+static const u8 sBattleDungeonMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/battle_dungeon/tiles.png", ".gbapal");
+static const u8 sBattleDungeonMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/battle_dungeon/tiles.png", ".4bpp.smol");
+static const u8 sBattleDungeonMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/battle_dungeon/tilemap.bin.smolTM");
+static const u8 sBattleFactoryMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/battle_factory/tiles.png", ".gbapal");
+static const u8 sBattleFactoryMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/battle_factory/tiles.png", ".4bpp.smol");
+static const u8 sBattleFactoryMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/battle_factory/tilemap.bin.smolTM");
+static const u8 sBattleMarketMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/battle_market/tiles.png", ".gbapal");
+static const u8 sBattleMarketMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/battle_market/tiles.png", ".4bpp.smol");
+static const u8 sBattleMarketMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/battle_market/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
@@ -484,6 +520,92 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilemapptr = sDesalinationRebuiltMapPreviewTilemap,
         .palptr = sDesalinationRebuiltMapPreviewPalette
     },
+    [MPS_RESORT_GORGEOUS] = {
+        .mapsec = MAPSEC_FIVE_RESORT_GORGEOUS,
+        .tilesptr = sResortGorgeousMapPreviewTiles,
+        .tilemapptr = sResortGorgeousMapPreviewTilemap,
+        .palptr = sResortGorgeousMapPreviewPalette
+    },
+    [MPS_NAVEL_ROCK] = {
+        .mapsec = MAPSEC_NAVEL_ROCK,
+        .tilesptr = sNavelRockMapPreviewTiles,
+        .tilemapptr = sNavelRockMapPreviewTilemap,
+        .palptr = sNavelRockMapPreviewPalette
+    },
+    [MPS_SEVII_LAB] = {
+        .mapsec = MAPSEC_SIX_SEVEN_STRAIT,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Laboratory"),
+        .tilesptr = sSeviiLabMapPreviewTiles,
+        .tilemapptr = sSeviiLabMapPreviewTilemap,
+        .palptr = sSeviiLabMapPreviewPalette
+    },
+    [MPS_ABYSSAL_RUINS] = {
+        .mapsec = MAPSEC_ABYSSAL_RUINS,
+        .tilesptr = sAbyssalRuinsMapPreviewTiles,
+        .tilemapptr = sAbyssalRuinsMapPreviewTilemap,
+        .palptr = sAbyssalRuinsMapPreviewPalette
+    },
+    [MPS_KANTU_CAVE] = {
+        .mapsec = MAPSEC_KANTU_CAVE,
+        .tilesptr = sKantuCaveMapPreviewTiles,
+        .tilemapptr = sKantuCaveMapPreviewTilemap,
+        .palptr = sKantuCaveMapPreviewPalette
+    },
+    [MPS_BATTLE_GARDEN] = {
+        .mapsec = MAPSEC_BATTLE_FRONTIER,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Battle Garden"),
+        .tilesptr = sBattleGardenMapPreviewTiles,
+        .tilemapptr = sBattleGardenMapPreviewTilemap,
+        .palptr = sBattleGardenMapPreviewPalette
+    },
+    [MPS_BATTLE_PARK] = {
+        .mapsec = MAPSEC_BATTLE_FRONTIER,
+        .tilesptr = sBattleParkMapPreviewTiles,
+        .tilemapptr = sBattleParkMapPreviewTilemap,
+        .palptr = sBattleParkMapPreviewPalette
+    },
+    [MPS_BATTLE_SPIRE] = {
+        .mapsec = MAPSEC_BATTLE_FRONTIER,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Battle Spire"),
+        .tilesptr = sBattleSpireMapPreviewTiles,
+        .tilemapptr = sBattleSpireMapPreviewTilemap,
+        .palptr = sBattleSpireMapPreviewPalette
+    },
+    [MPS_BATTLE_CLUB] = {
+        .mapsec = MAPSEC_BATTLE_FRONTIER,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Battle Club"),
+        .tilesptr = sBattleClubMapPreviewTiles,
+        .tilemapptr = sBattleClubMapPreviewTilemap,
+        .palptr = sBattleClubMapPreviewPalette
+    },
+    [MPS_BATTLE_DUNGEON] = {
+        .mapsec = MAPSEC_BATTLE_FRONTIER,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Battle Dungeon"),
+        .tilesptr = sBattleDungeonMapPreviewTiles,
+        .tilemapptr = sBattleDungeonMapPreviewTilemap,
+        .palptr = sBattleDungeonMapPreviewPalette
+    },
+    [MPS_BATTLE_FACTORY] = {
+        .mapsec = MAPSEC_BATTLE_FRONTIER,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Battle Factory"),
+        .tilesptr = sBattleFactoryMapPreviewTiles,
+        .tilemapptr = sBattleFactoryMapPreviewTilemap,
+        .palptr = sBattleFactoryMapPreviewPalette
+    },
+    [MPS_BATTLE_MARKET] = {
+        .mapsec = MAPSEC_BATTLE_FRONTIER,
+        .byMap = TRUE,
+        .name = COMPOUND_STRING("Battle Market"),
+        .tilesptr = sBattleMarketMapPreviewTiles,
+        .tilemapptr = sBattleMarketMapPreviewTilemap,
+        .palptr = sBattleMarketMapPreviewPalette
+    },
 };
 
 static const struct WindowTemplate sMapNameWindow = {
@@ -550,6 +672,30 @@ static u32 GetMapPreviewId(u32 mapGroup, u32 mapNum)
         return VarGet(VAR_WATER_PLANT_STATE) >= WATER_PLANT_OPEN ? MPS_DESALINATION_REBUILT : MPS_COUNT;
     case MAP_FRIGO_CAVE_EXTERIOR: // its preview waits for the cave
         return MPS_COUNT;
+    case MAP_SEVII_LAB: // under the strait, which is a sea route's map section
+    case MAP_SEVII_LAB_MACHINE:
+        return MPS_SEVII_LAB;
+    // The Battle Park's attractions, each from its lobby on (the rooms behind it are indoors and keep the lobby's picture)
+    case MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY:
+    case MAP_BATTLE_SPIRE_FLOOR_01:
+        return MPS_BATTLE_SPIRE;
+    case MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY:
+    case MAP_BATTLE_CLUB_FLOOR:
+        return MPS_BATTLE_CLUB;
+    case MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY:
+        return MPS_BATTLE_DUNGEON;
+    case MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY:
+        return MPS_BATTLE_FACTORY;
+    case MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY:
+    case MAP_BATTLE_MARKET_FLOOR:
+        return MPS_BATTLE_MARKET;
+    case MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY:
+    case MAP_BATTLE_GARDEN_MEADOW: // the gardens are outdoors, so each needs saying
+    case MAP_BATTLE_GARDEN_LOTUS_POND:
+    case MAP_BATTLE_GARDEN_ORCHID_GARDEN:
+    case MAP_BATTLE_GARDEN_PAVILION:
+    case MAP_BATTLE_GARDEN_RAINFOREST:
+        return MPS_BATTLE_GARDEN;
     }
 
     if (header->mapType == MAP_TYPE_INDOOR) // houses, and gatehouses on the way in
