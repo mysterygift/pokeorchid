@@ -1,1 +1,38 @@
 mapscripts SenokoCity_EastTosaReserve3_Gateway_MapScripts {}
+
+// Phase G2: one of Palm's aides waits here, as in FireRed and LeafGreen's gatehouses, and gives HM03 Surf once
+// SURF_AIDE_SPECIES species are registered in the Pokédex. Mo certifies it with his Badge (src/field_move.c).
+const SURF_AIDE_SPECIES = 30
+
+script SenokoCity_EastTosaReserve3_Gateway_EventScript_Aide {
+    lock
+    faceplayer
+    if (flag(FLAG_RECEIVED_HM_SURF)) {
+        if (flag(FLAG_BADGE05_GET)) {
+            msgbox(format("Mo's certified you, so you can Surf anywhere now. Every one you catch out there rings the bell in the lab!"))
+        } else {
+            msgbox(format("You can't Surf in the wild until a Gym Leader certifies you. For Surf, that's Mo, here in Senoko."))
+        }
+        release
+        end
+    }
+    setvar(VAR_0x8004, 1)
+    specialvar(VAR_RESULT, ScriptGetPokedexInfo)
+    buffernumberstring(STR_VAR_1, VAR_0x8006)
+    buffernumberstring(STR_VAR_2, SURF_AIDE_SPECIES)
+    if (var(VAR_0x8006) < SURF_AIDE_SPECIES) {
+        msgbox(format("I'm one of Professor Palm's aides. I check on Trainers' Pokédexes as they come through.\pYou've registered {STR_VAR_1} kinds of Pokémon. Come and see me when you've got {STR_VAR_2}, and I'll have something for you."))
+        release
+        end
+    }
+    msgbox(format("I'm one of Professor Palm's aides. You've registered {STR_VAR_1} kinds of Pokémon? That's wonderful work!\pThere are plenty more out at sea. Here, the Professor wanted you to have this."))
+    giveitem(ITEM_HM_SURF)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("Your Bag's full! Make some room, and I'll be right here."))
+        release
+        end
+    }
+    setflag(FLAG_RECEIVED_HM_SURF)
+    msgbox(format("You can't Surf in the wild until a Gym Leader certifies you. For Surf, that's Mo, here in Senoko."))
+    release
+}

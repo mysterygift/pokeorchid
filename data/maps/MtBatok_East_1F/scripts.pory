@@ -1,4 +1,47 @@
-mapscripts MtBatok_East_1F_MapScripts {}
+// Phase G2: the east side stays shut until the fifth Badge. Roggenrola, Boldore and Gigalith sit in both of its
+// doorways (here from Route 307, and on 2F from Faber Town), behind FLAG_TEMP_1. They only stand there for a player
+// walking in from outside, so a save made inside before this phase can always walk out.
+mapscripts MtBatok_East_1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setvar(VAR_0x8004, 33)
+        setvar(VAR_0x8005, 30)
+        call(MtBatok_East_EventScript_PlaceRockPokemon)
+    }
+}
+
+// VAR_0x8004, VAR_0x8005: the doorway from outside
+script MtBatok_East_EventScript_PlaceRockPokemon {
+    getplayerxy(VAR_TEMP_2, VAR_TEMP_3)
+    if (flag(FLAG_BADGE05_GET) || var(VAR_TEMP_2) != VAR_0x8004 || var(VAR_TEMP_3) != VAR_0x8005) {
+        setflag(FLAG_TEMP_1)
+    }
+    return
+}
+
+script MtBatok_East_EventScript_RockPokemon {
+    lock
+    playmoncry(SPECIES_GIGALITH, CRY_MODE_NORMAL)
+    msgbox(format("Roggenrola, Boldore and a Gigalith are dozing in the tunnel. They won't budge.\pMaybe they'd make way for a Trainer with more Badges."))
+    waitmoncry
+    release
+}
+
+script MtBatok_East_1F_EventScript_StrengthHiker {
+    lock
+    faceplayer
+    if (!flag(FLAG_RECEIVED_HM_STRENGTH)) {
+        msgbox(format("You got past the rock Pokémon? Then you can have this. I've moved enough boulders for one lifetime."))
+        giveitem(ITEM_HM_STRENGTH)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("No room in your Bag? I'll wait. I'm good at waiting."))
+            release
+            end
+        }
+        setflag(FLAG_RECEIVED_HM_STRENGTH)
+    }
+    msgbox(format("Strength shifts boulders out of the way. Out on the islands, you'll want it."))
+    release
+}
 
 script MtBatok_East_1F_EventScript_PlaceholderSign {
     msgbox(format("Mt. Batok east 1F (to Route 307). Placeholder map."), MSGBOX_SIGN)

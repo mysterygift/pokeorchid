@@ -155,6 +155,17 @@ script Casino_EventScript_PrizeClerk {
         end
     }
     msgbox(format("Prizes are at this window! Every one of them has been well looked after, and is hoping for somebody to go home with."))
+    checkitem(ITEM_HM01)
+    if (var(VAR_RESULT) == FALSE) {
+        call(Casino_EventScript_AskForCut)
+        if (var(VAR_RESULT) != 0) {
+            msgbox(format("Good luck on the floor!"))
+            closemessage
+            release
+            end
+        }
+    }
+    setvar(VAR_RESULT, 0)
     while (var(VAR_RESULT) != MULTI_B_PRESSED) {
         message(format("Who would you like to meet?"))
         waitmessage
@@ -200,6 +211,44 @@ script Casino_EventScript_PrizeClerk {
     hidecoinsbox
     release
     end
+}
+
+// Phase G2: HM01 Cut is sold nowhere else, and only once the casino has reopened (the window needs a Coin Case). VAR_RESULT is 0 for
+// the Pokémon, or anything else when the player is done
+const CUT_COINS = 1000
+
+script(local) Casino_EventScript_AskForCut {
+    message(format("What would you like?"))
+    waitmessage
+    showcoinsbox(0, 0)
+    dynmultipush("A Pokémon", 0)
+    dynmultipush("HM01 Cut{CLEAR_TO 53}1,000", 1)
+    dynmultipush("Nothing today", MULTI_B_PRESSED)
+    dynmultistack(10, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    if (var(VAR_RESULT) != 1) {
+        hidecoinsbox
+        return
+    }
+    msgbox(format("HM01, Cut. It'll teach Cut as often as you like. That's 1,000 coins. Shall I fetch it?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        checkcoins(VAR_RESULT)
+        if (var(VAR_RESULT) < CUT_COINS) {
+            msgbox(format("You haven't enough coins for that one. Not yet!"))
+        } else {
+            giveitem(ITEM_HM01)
+            if (var(VAR_RESULT) == FALSE) {
+                msgbox(format("You've no room for it, I'm afraid. It'll be here when you have."))
+            } else {
+                removecoins(CUT_COINS)
+                updatecoinsbox
+                playse(SE_SHOP)
+                waitse
+            }
+        }
+    }
+    hidecoinsbox
+    setvar(VAR_RESULT, 1)
+    return
 }
 
 script(local) Casino_EventScript_OfferPrize {

@@ -35,6 +35,11 @@ script CorralCity_Gym_EventScript_Guide {
         end
     }
     msgbox(format("Hey, Challenger! Marina's at the far end, and the only way there is under the floor.\pIt's pitch dark down there. So look through the glass first! Learn the way, then dive and swim it from memory.\pSee a shadow? That's one of our divers, waiting down a wrong turning.\pEvery room's closed off, and not every pool leads on. If you're lost, call me on the intercom."))
+    if (!flag(FLAG_BADGE05_GET)) {
+        msgbox(format("You'll need Mo's Badge first, though. Nobody Surfs in here until he's certified them!"))
+        release
+        end
+    }
     checkfieldmove(FIELD_MOVE_SURF)
     if (var(VAR_RESULT) == PARTY_SIZE) {
         goto(CorralCity_Gym_EventScript_GuideNotReady)
@@ -43,7 +48,7 @@ script CorralCity_Gym_EventScript_Guide {
     if (var(VAR_RESULT) == PARTY_SIZE) {
         goto(CorralCity_Gym_EventScript_GuideNotReady)
     }
-    msgbox(format("Marina uses Water types. Electric and Grass moves are your best bet!"))
+    msgbox(format("In here, the Gym lends you a licence to Dive. Out at sea, you'll need Marina's Badge.\pMarina uses Water types. Electric and Grass moves are your best bet!"))
     release
 }
 

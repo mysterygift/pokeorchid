@@ -38,7 +38,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "EventScript_StrengthBoulder",
+      "script": "MtDrake_3F_EventScript_Boulder",
       "flag": "FLAG_HIDE_DRAKE_3F_BOULDERS"
     },
     {
@@ -51,7 +51,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "EventScript_StrengthBoulder",
+      "script": "MtDrake_3F_EventScript_Boulder",
       "flag": "FLAG_HIDE_DRAKE_3F_BOULDERS"
     },
     {
@@ -64,7 +64,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "EventScript_StrengthBoulder",
+      "script": "MtDrake_3F_EventScript_Boulder",
       "flag": "FLAG_HIDE_DRAKE_3F_BOULDERS"
     },
     {
@@ -77,7 +77,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "EventScript_StrengthBoulder",
+      "script": "MtDrake_3F_EventScript_Boulder",
       "flag": "FLAG_HIDE_DRAKE_3F_BOULDERS"
     },
     {
@@ -90,7 +90,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "EventScript_StrengthBoulder",
+      "script": "MtDrake_3F_EventScript_Boulder",
       "flag": "FLAG_HIDE_DRAKE_3F_BOULDERS"
     },
     {
@@ -103,7 +103,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "EventScript_StrengthBoulder",
+      "script": "MtDrake_3F_EventScript_Boulder",
       "flag": "FLAG_HIDE_DRAKE_3F_BOULDERS"
     },
     {
@@ -116,7 +116,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "EventScript_StrengthBoulder",
+      "script": "MtDrake_3F_EventScript_Boulder",
       "flag": "FLAG_HIDE_DRAKE_3F_BOULDERS"
     },
     {
