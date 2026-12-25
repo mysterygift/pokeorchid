@@ -682,8 +682,8 @@ Eight's Lab"** (question 12). Only the first three are from Kanto or Johto; the 
 So **Eight's Lab wakes all eleven**, and the eight from outside Kanto and Johto, which Tiksi's tunnels and Orchard Avenue's boxes
 already give out, can still be woken now Silph has stopped.
 
-**New, only here: the Galar halves** (all four outside Kanto and Johto, Gen 8). I've read "all fossils" as keeping them too, with
-the restorer. The restorer joins a top half and a bottom half, one of each, both used up, Lv 60.
+**New, only here: the Galar halves** (all four outside Kanto and Johto, Gen 8), with the restorer. Decided: the owner, 25 Dec,
+"Both fine as built". The restorer joins a top half and a bottom half, one of each, both used up, Lv 60.
 The four items exist and nothing uses them yet: `ITEM_FOSSILIZED_BIRD`, `_FISH`, `_DRAKE` and `_DINO` (176-179).
 
 | Top | Bottom | Pokémon |
@@ -995,7 +995,7 @@ The owner, 25 Dec: "yes all seven guesses are correct btw". These seven are deci
 - **All eleven fossils at Eight**, since Silph stops.
 - **Silph's clerk's new lines.**
 
-Still to check with the owner (guessed after those seven):
+Guessed after those seven, and confirmed too (the owner, 25 Dec: "Both fine as built"):
 
-- **The Galar halves stay**, with the restorer: I've read "all fossils" to include them.
-- **Billy's palms lines**, and the housekeeper's: he brought the palms from Alola and misses home (section 4).
+- **The Galar halves stay**, with the restorer at Eight's Lab.
+- **Billy's palms lines**, and the housekeeper's, stay as written: he brought the palms from Alola and misses home (section 4).
