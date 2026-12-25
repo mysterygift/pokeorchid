@@ -9,7 +9,8 @@ from collections import deque
 ROOT = os.getcwd()
 sys.path[:0] = [ROOT + "/dev_scripts/water_plant"]
 import w7_proofs  # noqa: E402,F401   drawn before inka_gym's art and kit are on the path
-import w7_belts, warehouses2, fill  # noqa: E402,F401,E401   the rooms' lazy imports, loaded now with our own kit
+import w7_belts, warehouses2, fill, w7_ship  # noqa: E402,F401,E401   the rooms' lazy imports, loaded now with our own kit
+w7_ship.valves()                                                     # the valve hall's model too
 for _k in [k for k in sys.modules if k in ("art_depth", "art", "kit", "paint")]:
     del sys.modules[_k]
 sys.path[:0] = [ROOT + "/dev_scripts/inka_gym", ROOT + "/dev_scripts/mgba_headless", ROOT + "/dev_scripts/voyages/polish_content/headless"]

@@ -1,0 +1,44 @@
+// Orchid W7: Matt's ship, the passage in the tower (docs/orchid/water_plant_w7.md, part 2). The S.S. Tidal's corridor, worn. Up from
+// the engine room by the Tidal's stairs (open while the stairs' shutter has power), or in from the deck by the tower's door (open
+// while it has power). Three cabin doors and the canteen's.
+
+mapscripts MattShip_Passage_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MATT_SHIP_POWER_SHUTTER)) {
+            setvar(VAR_0x8004, 16)
+            setvar(VAR_0x8005, 2)
+            callnative(MarlinCo_OpenSquare)
+        }
+        if (flag(FLAG_MATT_SHIP_POWER_DOOR)) {
+            setvar(VAR_0x8004, 1)
+            setvar(VAR_0x8005, 11)
+            callnative(MarlinCo_OpenSquare)
+        }
+    }
+}
+
+script MattShip_Passage_EventScript_StairsDown {
+    if (!flag(FLAG_MATT_SHIP_POWER_SHUTTER)) {
+        msgbox(format("The stairs go down to a steel shutter. It's shut."), MSGBOX_SIGN)
+    }
+}
+
+script MattShip_Passage_EventScript_TowerDoor {
+    if (!flag(FLAG_MATT_SHIP_POWER_DOOR)) {
+        msgbox(format("The stairs go up to the door onto the deck. It has no power, so it won't open."), MSGBOX_SIGN)
+    }
+}
+
+script MattShip_Passage_EventScript_Grunt1 {
+    trainerbattle_single(TRAINER_GRUNT_MATT_SHIP_4, format("We're clearing out tonight. You're not taking anything!"), format("Take what you like. None of it's mine."))
+    msgbox(format("The first mate never locks his cabin. He never leaves anything in it, either."), MSGBOX_AUTOCLOSE)
+}
+
+script MattShip_Passage_EventScript_Grunt2 {
+    trainerbattle_single(TRAINER_GRUNT_MATT_SHIP_5, format("Who let you up here? The tower's for crew only!"), format("I'm only crew because the pay's good."))
+    msgbox(format("The canteen's through the last door. The cook isn't one of us."), MSGBOX_AUTOCLOSE)
+}
+
+script MattShip_Passage_EventScript_Packer {
+    msgbox(format("I'm putting everything into bags. Matt wants us gone before the police come."), MSGBOX_NPC)
+}

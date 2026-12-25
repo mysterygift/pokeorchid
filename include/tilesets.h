@@ -170,5 +170,12 @@ extern const struct Tileset gTileset_IndustrialParkUnit4;
 extern const struct Tileset gTileset_IndustrialParkUnit3;
 extern const struct Tileset gTileset_IndustrialParkUnit1Office;
 extern const struct Tileset gTileset_IndustrialParkUnit1;
+extern const struct Tileset gTileset_MattShipHold;
+extern const struct Tileset gTileset_MattShipEngineroom;
+extern const struct Tileset gTileset_MattShipPumproom;
+extern const struct Tileset gTileset_MattShipPassage;
+extern const struct Tileset gTileset_MattShipCabins;
+extern const struct Tileset gTileset_MattShipCanteen;
+extern const struct Tileset gTileset_MattShipBridge;
 
 #endif //GUARD_tilesets_H

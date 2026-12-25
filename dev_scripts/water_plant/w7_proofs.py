@@ -13,6 +13,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE]
 import w7_units as U  # noqa: E402
+import w7_push as P  # noqa: E402
 
 BIN = os.path.join(tempfile.gettempdir(), "w7_push")
 
@@ -255,12 +256,6 @@ def unit1():
     return m, path
 
 
-PROOFS = {"unit2": unit2, "unit4": unit4, "unit3": unit3, "unit1": unit1}
-
-if __name__ == "__main__":
-    for k in sys.argv[1:] or PROOFS:
-        PROOFS[k]()
-
 
 # ------------------------------------------------------------------ the ship's pump room
 def pump_bfs(solids, start_bits, start=None, door=None, wheels=None):
@@ -301,3 +296,186 @@ def pump_bfs(solids, start_bits, start=None, door=None, wheels=None):
         k, wq, v = prev[k]
         path.append((wq, v))
     return (len(path) if won else None), path[::-1], len(prev), trapped
+
+
+# ------------------------------------------------------------------ Matt's ship
+def ship_people(name):
+    """the squares the map's people stand on: solid to the player"""
+    import json
+    m = json.load(open(os.path.join(U.kit.ROOT, "data/maps", name, "map.json")))
+    return {(o["x"], o["y"]) for o in m["object_events"] if "PALLET" not in o["graphics_id"]}
+
+
+def hold():
+    """the hold's drums, on the installed squares: the ladder in, the stairs up (the short cut) and the grating down are ways out"""
+    import w7_ship as S
+    m = S.hold_room()
+    walls = m.solid | ship_people("MattShip_Hold")
+    x0, y0, x1, y1 = S.HOLD_BAY
+    rows = []
+    for y in range(m.h):
+        r = ""
+        for x in range(m.w):
+            q = (x, y)
+            if q in S.HOLD_DOWN:
+                r += "G"
+            elif q in (S.HOLD_IN, S.HOLD_SHORTCUT):
+                r += "E"
+            elif q in walls:
+                r += "#"
+            elif q in S.HOLD_CRATES:
+                r += "P" if x0 <= x <= x1 and y0 <= y <= y1 else "Q"
+            elif q == (S.HOLD_IN[0], S.HOLD_IN[1] + 1):
+                r += "@"
+            else:
+                r += "." if x0 <= x <= x1 and y0 <= y <= y1 else "-"
+        rows.append(r)
+    r = P.solve(rows)
+    assert r["won"] and not r["trapped"], r
+    print("The hold, drums: %d pushes, %d states, %d trapped, %d where the grating can't be reached any more (leaving puts them back)" % (
+        r["pushes"], r["states"], r["trapped"], r["dead"]))
+    print("  " + ", ".join("%s %s" % (q, d) for q, d in r["path"]))
+    wedged = [q for q in S.HOLD_CRATES if not (x0 <= q[0] <= x1 and y0 <= q[1] <= y1)]
+    open_way = [row.replace("Q", "-") for row in rows]                  # without the wedged drum, the long way round needs no pushing
+    print("  the drum wedged at %s closes the long way round: without it, %s pushes" % (wedged, P.solve(open_way)["pushes"]))
+    return r
+
+
+def pump():
+    """the pump room on the installed squares, with its people: 64 settings of the valve hall's water, the ship's rule"""
+    import w7_ship as S
+    V = S.valves()
+    people = ship_people("MattShip_PumpRoom")
+    solids = [s | people for s in S.pump_solid()]
+    turns, path, n, _ = pump_bfs(solids, S.PUMP_START)
+    assert turns, "the pump room can't be solved"
+    # never shut in: a turn can always be undone from where it was made, so every state leads back to the way in
+    for b in range(64):
+        for q in S.WHEELS:
+            assert q in solids[b], "a handwheel must be solid"
+    print("Pump room: %d turns, %d states, from setting %d (%s): valves %s" % (turns, n, S.PUMP_START, V.flow(S.PUMP_START)[2],
+                                                                           ", ".join(str(v + 1) for _, v in path)))
+    hall = [b for b in range(64) if V.flow(b)[2] == S.HALL_WON]
+    assert all(S.DOOR in solids[b] for b in hall)
+    hall_turns = [0, 1, 2, 4, 3, 5]                                    # the valve hall's own answer (valves_layout.txt: TURN 1 2 3 5 4 6)
+    b = S.PUMP_START
+    for v in hall_turns:
+        b ^= 1 << v
+    print("  the valve hall's way (its turns, or its settings %s, through the filters) leaves the door shut: here it ends at %s" % (
+        hall, V.flow(b)[2]))
+    assert S.DOOR in solids[b]
+    return turns, path
+
+
+def engine():
+    """the engine room's power over where the player can be: E the engine room (and the pump room, the hold and the aft deck, always
+    joined to it), T the tower (the passage and the canteen), F past the gate on deck. Up the stairs needs the shutter's power, in by the
+    tower's door its power, past the gate its power. Switches and generators only in E. The bridge: in T with the canteen's lights on"""
+    from collections import deque
+    COST = (3, 1, 1, 2)                                                # shutter, door, gate, lights: MATT_SHIP_COST_*
+    SHUT, DOOR, GATE, LIGHTS = range(4)
+
+    def made(s):
+        return bin(s[0]).count("1")
+
+    def taken(s):
+        return sum(c for i, c in enumerate(COST) if s[1] >> i & 1)
+
+    def nexts(s):
+        g, b, at = s
+        if at == "E":
+            for i in range(3):
+                n = (g ^ 1 << i, b, at)
+                if taken(n) <= made(n):
+                    yield n, "generator %d %s" % (i + 1, "off" if g >> i & 1 else "on")
+            for i in range(4):
+                n = (g, b ^ 1 << i, at)
+                if taken(n) <= made(n):
+                    yield n, "%s %s" % (("shutter", "door", "gate", "lights")[i], "off" if b >> i & 1 else "on")
+        joins = {("E", "T"): b >> SHUT & 1, ("E", "D"): 1, ("D", "T"): b >> DOOR & 1, ("D", "F"): b >> GATE & 1}
+        for (u, v), ok in joins.items():
+            if ok and at in (u, v):
+                yield (g, b, v if at == u else u), "walk to " + (v if at == u else u)
+    first = (0, 0, "E")
+    prev, order, won = {first: None}, deque([first]), None
+    while order:
+        s = order.popleft()
+        if s[2] == "T" and s[1] >> LIGHTS & 1 and won is None:
+            won = s
+        for n, how in nexts(s):
+            if n not in prev:
+                prev[n] = (s, how)
+                order.append(n)
+    path, k = [], won
+    while prev[k]:
+        k, how = prev[k]
+        path.append(how)
+    path.reverse()
+    back = {k for k in prev if k[2] == "E"}                            # never shut in: from everywhere, back to the switchboard
+    todo = list(back)
+    rev = {}
+    for k in prev:
+        for n, _ in nexts(k):
+            rev.setdefault(n, []).append(k)
+    while todo:
+        k = todo.pop()
+        for p in rev.get(k, ()):
+            if p not in back:
+                back.add(p)
+                todo.append(p)
+    assert back == set(prev)
+    up_by_stairs = [k for k in prev if k[2] == "T" and k[1] >> SHUT & 1]
+    assert not any(k[1] >> LIGHTS & 1 for k in up_by_stairs)
+    print("Engine room: %d steps, %d states, none shut in: %s" % (len(path), len(prev), ", ".join(path)))
+    print("  the Power Plant's way (power the door in front of you, the stairs' shutter) gets up into the tower, never with the canteen lit")
+    return path
+
+
+def tower():
+    """the tower's rooms on their installed squares, with their people: from where the player comes in, every way out, sign and
+    person can be reached (a sign or person from a square beside it), the first mate's sight crosses the only way to Matt, and the
+    squares the scripts open (the passage's stairs and door, the canteen's doorway) are the only shut ones"""
+    import json
+    import w7_ship as S
+    out = []
+    for key, starts, opened in (("Passage", [S.PASSAGE_DOWN], (S.PASSAGE_DOWN, S.PASSAGE_OUT)),
+                                ("Cabins", [mats[0] for mats in S.CABIN_MATS], ()),          # three cabins, each from its own door
+                                ("Canteen", [S.CANTEEN_MAT[0]], (S.CANTEEN_BACK,)), ("Bridge", [S.BRIDGE_MAT[0]], ())):
+        start = starts[0]
+        m = S.ROOMS[key]()
+        j = json.load(open(os.path.join(U.kit.ROOT, "data/maps", "MattShip_" + key, "map.json")))
+        people = {(o["x"], o["y"]) for o in j["object_events"]}
+        walls = (m.solid | people) - set(opened)
+        seen, todo = set(starts), list(starts)
+        while todo:
+            x, y = todo.pop()
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= q[0] < m.w and 0 <= q[1] < m.h and q not in walls and q not in seen:
+                    seen.add(q)
+                    todo.append(q)
+        near = lambda q: q in seen or any((q[0] + a, q[1] + b) in seen for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        for w in j["warp_events"]:
+            assert near((w["x"], w["y"])), (key, "warp", w)
+        for b in j["bg_events"]:
+            assert near((b["x"], b["y"])), (key, "sign", b)
+        for o in j["object_events"]:                                   # the cook is behind the counter: talked to over it
+            assert near((o["x"], o["y"])) or any(b["script"] == o["script"] for b in j["bg_events"]), (key, "person", o["script"])
+        out.append("%s %d squares" % (key, len(seen)))
+        if key == "Bridge":                                            # the first mate at (6, 8), looking right 5: every way up crosses it
+            mate = {(x, 8) for x in range(7, 12)}
+            seen2, todo = {start}, [start]
+            while todo:
+                x, y = todo.pop()
+                for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= q[0] < m.w and 0 <= q[1] < m.h and q not in walls | mate and q not in seen2:
+                        seen2.add(q)
+                        todo.append(q)
+            assert not any((13 + a, 4 + b) in seen2 for a, b in ((1, 0), (-1, 0), (0, 1))), "a way to Matt past the first mate"
+    print("The tower: every door, sign and person in reach (%s); nobody reaches Matt without passing the first mate" % ", ".join(out))
+
+
+PROOFS = {"unit2": unit2, "unit4": unit4, "unit3": unit3, "unit1": unit1, "hold": hold, "pump": pump, "engine": engine, "tower": tower}
+
+if __name__ == "__main__":
+    for k in sys.argv[1:] or PROOFS:
+        PROOFS[k]()

@@ -1,0 +1,32 @@
+// Orchid W7: Matt's ship, three of the S.S. Tidal's cabins, worn. The middle one is the first mate's: the chart with five places
+// ringed (the only word about the Regis here), and his key card on the bunk, which opens the door behind the canteen's galley.
+
+mapscripts MattShip_Cabins_MapScripts {
+}
+
+script MattShip_Cabins_EventScript_Bunk {
+    lockall
+    if (flag(FLAG_MATT_SHIP_KEY_CARD)) {
+        msgbox(format("Nobody has made the bunk."), MSGBOX_DEFAULT)
+        releaseall
+        end
+    }
+    msgbox(format("There's a key card on the bunk. It has the first mate's name on it."), MSGBOX_DEFAULT)
+    setflag(FLAG_MATT_SHIP_KEY_CARD)
+    playfanfare(MUS_OBTAIN_ITEM)
+    msgbox(format("{PLAYER} took the first mate's key card."), MSGBOX_DEFAULT)
+    waitfanfare
+    releaseall
+}
+
+script MattShip_Cabins_EventScript_Chart {
+    msgbox(format("It's a chart of a coast that isn't Tosa's.\pFive places on it are ringed in red."), MSGBOX_SIGN)
+}
+
+script MattShip_Cabins_EventScript_Packer {
+    msgbox(format("I've only got one bag. I'll have to leave my good boots behind."), MSGBOX_NPC)
+}
+
+script MattShip_Cabins_EventScript_Grunt {
+    msgbox(format("This is the first mate's cabin.\pHe's up on the bridge with Matt, so don't touch anything."), MSGBOX_NPC)
+}

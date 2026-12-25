@@ -9506,6 +9506,83 @@
       "border_filepath": "data/layouts/BattleGarden_Glasshouse/border.bin",
       "blockdata_filepath": "data/layouts/BattleGarden_Glasshouse/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MATT_SHIP_HOLD",
+      "name": "MattShip_Hold_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MattShipHold",
+      "border_filepath": "data/layouts/MattShip_Hold/border.bin",
+      "blockdata_filepath": "data/layouts/MattShip_Hold/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MATT_SHIP_ENGINE_ROOM",
+      "name": "MattShip_EngineRoom_Layout",
+      "width": 22,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MattShipEngineroom",
+      "border_filepath": "data/layouts/MattShip_EngineRoom/border.bin",
+      "blockdata_filepath": "data/layouts/MattShip_EngineRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MATT_SHIP_PUMP_ROOM",
+      "name": "MattShip_PumpRoom_Layout",
+      "width": 37,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MattShipPumproom",
+      "border_filepath": "data/layouts/MattShip_PumpRoom/border.bin",
+      "blockdata_filepath": "data/layouts/MattShip_PumpRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MATT_SHIP_PASSAGE",
+      "name": "MattShip_Passage_Layout",
+      "width": 18,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MattShipPassage",
+      "border_filepath": "data/layouts/MattShip_Passage/border.bin",
+      "blockdata_filepath": "data/layouts/MattShip_Passage/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MATT_SHIP_CABINS",
+      "name": "MattShip_Cabins_Layout",
+      "width": 27,
+      "height": 9,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MattShipCabins",
+      "border_filepath": "data/layouts/MattShip_Cabins/border.bin",
+      "blockdata_filepath": "data/layouts/MattShip_Cabins/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MATT_SHIP_CANTEEN",
+      "name": "MattShip_Canteen_Layout",
+      "width": 16,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MattShipCanteen",
+      "border_filepath": "data/layouts/MattShip_Canteen/border.bin",
+      "blockdata_filepath": "data/layouts/MattShip_Canteen/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MATT_SHIP_BRIDGE",
+      "name": "MattShip_Bridge_Layout",
+      "width": 20,
+      "height": 11,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MattShipBridge",
+      "border_filepath": "data/layouts/MattShip_Bridge/border.bin",
+      "blockdata_filepath": "data/layouts/MattShip_Bridge/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

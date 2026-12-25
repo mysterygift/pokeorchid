@@ -808,6 +808,13 @@
     "IndustrialPark_Unit4",
     "IndustrialPark_Unit3",
     "IndustrialPark_Unit1",
-    "IndustrialPark_Unit1_Office"
+    "IndustrialPark_Unit1_Office",
+    "MattShip_Hold",
+    "MattShip_PumpRoom",
+    "MattShip_EngineRoom",
+    "MattShip_Passage",
+    "MattShip_Cabins",
+    "MattShip_Canteen",
+    "MattShip_Bridge"
   ]
 }

@@ -705,16 +705,16 @@
 #define TRAINER_GUARDIAN_FRIGO_AGAIN        679
 #define TRAINER_GUARDIAN_REGOLIS_AGAIN      680
 #define TRAINER_JOHN_AND_JAY_1              681
-#define TRAINER_JOHN_AND_JAY_2              682 // FREE
-#define TRAINER_JOHN_AND_JAY_3              683 // FREE
-#define TRAINER_JOHN_AND_JAY_4              684 // FREE
-#define TRAINER_JOHN_AND_JAY_5              685 // FREE
+#define TRAINER_GRUNT_MATT_SHIP_1          682 // Orchid: Matt's ship, the pump room, by the board, W7 (was TRAINER_JOHN_AND_JAY_2)
+#define TRAINER_GRUNT_MATT_SHIP_2          683 // Orchid: Matt's ship, the pump room, by the racking, W7 (was TRAINER_JOHN_AND_JAY_3)
+#define TRAINER_GRUNT_MATT_SHIP_3          684 // Orchid: Matt's ship, the engine room, W7 (was TRAINER_JOHN_AND_JAY_4)
+#define TRAINER_GRUNT_MATT_SHIP_4          685 // Orchid: Matt's ship, the passage, W7 (was TRAINER_JOHN_AND_JAY_5)
 #define TRAINER_GUARDIAN_FERRUM_AGAIN       686
 #define TRAINER_LILA_AND_ROY_1              687
-#define TRAINER_LILA_AND_ROY_2              688 // FREE
-#define TRAINER_LILA_AND_ROY_3              689 // FREE
-#define TRAINER_LILA_AND_ROY_4              690 // FREE
-#define TRAINER_LILA_AND_ROY_5              691 // FREE
+#define TRAINER_GRUNT_MATT_SHIP_5          688 // Orchid: Matt's ship, the passage, by the cabins, W7 (was TRAINER_LILA_AND_ROY_2)
+#define TRAINER_GRUNT_MATT_SHIP_6          689 // Orchid: Matt's ship, the canteen, W7 (was TRAINER_LILA_AND_ROY_3)
+#define TRAINER_GRUNT_MATT_SHIP_7          690 // Orchid: Matt's ship, the canteen, W7 (was TRAINER_LILA_AND_ROY_4)
+#define TRAINER_MATT_SHIP_FIRST_MATE       691 // Orchid: Matt's ship, the bridge: the first mate, the last Trainer before Matt, W7 (was TRAINER_LILA_AND_ROY_5)
 #define TRAINER_GUARDIAN_GAVANI_AGAIN       692
 #define TRAINER_ODDNY                       693
 #define TRAINER_YRSA                        694
@@ -835,7 +835,7 @@
 #define TRAINER_NOLAND                      809
 #define TRAINER_LINDEN                      810 // Orchid: was TRAINER_LUCY, then Cassia. The Battle Garden's Head Gardener; Lucy is Six Island's Leader
 #define TRAINER_BRANDON                     811
-#define TRAINER_ANDRES_2                    812 // FREE
+#define TRAINER_MATT_SHIP                  812 // Orchid: Matt's ship, the bridge: Matt, the last Tosa battle with him (water_plant.md), W7 (was TRAINER_ANDRES_2)
 #define TRAINER_ANDRES_3                    813 // FREE
 #define TRAINER_ANDRES_4                    814 // FREE
 #define TRAINER_ANDRES_5                    815 // FREE

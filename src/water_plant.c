@@ -21,7 +21,7 @@ extern const u8 KantuFalls_EventScript_MeruCall[];
 
 // The flags that move the story on. W7 puts its own here. Until then nothing sets it, and the story waits at WATER_PLANT_COURTNEY_BEATEN
 #define FLAG_WATER_PLANT_COURTNEY  FLAG_KANTU_COURTNEY_DEFEATED // W6: Kantu Cave's Spring
-#define FLAG_WATER_PLANT_MATT      0 // W7: FLAG_MATT_SHIP_DEFEATED
+#define FLAG_WATER_PLANT_MATT      FLAG_MATT_SHIP_DEFEATED // W7: Matt beaten on his ship's bridge
 
 // Stages 2 to 4 count these, in any order
 static const u16 sMilestones[] =
