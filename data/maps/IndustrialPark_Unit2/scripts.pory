@@ -1,0 +1,59 @@
+// Orchid W7: Marlin Co.'s Unit 2 at the Industrial Park, the first of four joined units (docs/orchid/water_plant_w7.md, part 1).
+// In by the shutter from the park. The pallets of drums in the bay are pushed like Strength boulders, without Strength; they stay on the
+// bay's floor (src/marlin_co.c), and go back where they were when you leave. dev_scripts/water_plant/w7_proofs.py proves the bay.
+// The dispatch clipboard gives code 1, for the door to Unit 4.
+
+mapscripts IndustrialPark_Unit2_MapScripts {
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MARLIN_UNIT4_DOOR)) {
+            call(IndustrialPark_Unit2_EventScript_OpenDoor)
+        }
+    }
+}
+
+script IndustrialPark_Unit2_EventScript_OpenDoor {
+    setvar(VAR_0x8004, 26)
+    setvar(VAR_0x8005, 1)
+    callnative(MarlinCo_OpenSquare)
+}
+
+script IndustrialPark_Unit2_EventScript_Keypad {
+    lockall
+    if (flag(FLAG_MARLIN_UNIT4_DOOR)) {
+        msgbox(format("The door to the next unit is open."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_MARLIN_CODE_1)) {
+        msgbox(format("You key in the code from Unit 2's clipboard."), MSGBOX_DEFAULT)
+        playse(SE_PIN)
+        waitse
+        setflag(FLAG_MARLIN_UNIT4_DOOR)
+        call(IndustrialPark_Unit2_EventScript_OpenDoor)
+        special(DrawWholeMapView)
+        playse(SE_DOOR)
+        msgbox(format("The lock clicks, and the door to Unit 4 opens."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("The door is locked. The keypad beside it wants a four-digit code."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit2_EventScript_Clipboard {
+    lockall
+    msgbox(format("It's a clipboard of delivery notes for every town in Tosa. The orders are all for water."), MSGBOX_DEFAULT)
+    msgbox(format("Somebody has written 3519 across the top in big numbers, with an arrow to Unit 4."), MSGBOX_DEFAULT)
+    setflag(FLAG_MARLIN_CODE_1)
+    releaseall
+}
+
+script IndustrialPark_Unit2_EventScript_Pallet {
+    msgbox(format("It's a drum of water on a wheeled pallet. It moves when you push it."), MSGBOX_SIGN)
+}
+
+script IndustrialPark_Unit2_EventScript_GruntBay {
+    trainerbattle_single(TRAINER_GRUNT_MARLIN_1, format("Who let you in under the shutter? This unit is private property!"), format("Fine, fine. I'm only here to count the drums."))
+    msgbox(format("Those pallets only go where you push them. Mind you don't box yourself in."), MSGBOX_AUTOCLOSE)
+}
+
+script IndustrialPark_Unit2_EventScript_GruntOffice {
+    trainerbattle_single(TRAINER_GRUNT_MARLIN_2, format("You got through the drums? Then you've already seen too much."), format("The boss isn't hearing about this from me."))
+    msgbox(format("The dispatch notes are on the desk. I'm not reading them out for you."), MSGBOX_AUTOCLOSE)
+}

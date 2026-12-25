@@ -568,6 +568,9 @@ const u16 gObjectEventPal_Cassia[] = INCGFX_U16("graphics/object_events/palettes
 // Orchid: Matt, Team Torrent's leader (dev_scripts/matt_sprite/install.py)
 const u32 gObjectEventPic_Matt[] = INCGFX_U32("graphics/object_events/pics/people/matt.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Matt[] = INCGFX_U16("graphics/object_events/palettes/matt.pal", ".gbapal");
+// Orchid: Marlin Co.'s pallets of water drums, Unit 2 (dev_scripts/water_plant/w7_sprites.py)
+const u32 gObjectEventPic_MarlinPallet[] = INCGFX_U32("graphics/object_events/pics/misc/marlin_pallet.png", ".4bpp");
+const u16 gObjectEventPal_MarlinPallet[] = INCGFX_U16("graphics/object_events/palettes/marlin_pallet.pal", ".gbapal");
 const u32 gObjectEventPic_Linden[] = INCGFX_U32("graphics/object_events/pics/people/linden.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Linden[] = INCGFX_U16("graphics/object_events/palettes/linden.pal", ".gbapal");
 const u32 gObjectEventPic_PurpleMochi[] = INCGFX_U32("graphics/object_events/pics/misc/purple_mochi.png", ".4bpp", "-mwidth 2 -mheight 4");

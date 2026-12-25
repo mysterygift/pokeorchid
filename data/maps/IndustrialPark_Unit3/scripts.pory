@@ -1,0 +1,211 @@
+// Orchid W7: Marlin Co.'s Unit 3, "To let", the third of the four units (docs/orchid/water_plant_w7.md, part 1).
+// In from Unit 4's door. The generator runs two things at once: the lights, the goods lift and the shutter to Unit 1 each need one
+// (FLAG_MARLIN_POWER_*: the panel keeps its switches, as a real one would). With the lights off the room is as dark as a cave before
+// Flash; it isn't a cave, so Flash doesn't light it. Code 3 is on the whiteboard up on the mezzanine: the lift goes up, the ladder only
+// comes down. The keypad needs code 3 and the shutter's power. dev_scripts/water_plant/w7_proofs.py (unit3) proves the rules.
+
+const DARK = 7          // as dark as a cave before Flash (src/field_screen_effect.c: 24 pixels)
+
+mapscripts IndustrialPark_Unit3_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (flag(FLAG_MARLIN_POWER_LIGHTS)) {
+            setflashlevel(0)
+        } else {
+            setflashlevel(DARK)
+        }
+    }
+    MAP_SCRIPT_ON_LOAD {
+        if (flag(FLAG_MARLIN_UNIT1_DOOR)) {
+            call(IndustrialPark_Unit3_EventScript_OpenShutter)
+        }
+    }
+}
+
+script IndustrialPark_Unit3_EventScript_OpenShutter {
+    setvar(VAR_0x8004, 1)
+    setvar(VAR_0x8005, 1)
+    callnative(MarlinCo_OpenSquare)
+    setvar(VAR_0x8004, 2)
+    callnative(MarlinCo_OpenSquare)
+}
+
+// VAR_0x8006: how many things have power
+script IndustrialPark_Unit3_EventScript_Count {
+    setvar(VAR_0x8006, 0)
+    if (flag(FLAG_MARLIN_POWER_LIGHTS)) {
+        addvar(VAR_0x8006, 1)
+    }
+    if (flag(FLAG_MARLIN_POWER_LIFT)) {
+        addvar(VAR_0x8006, 1)
+    }
+    if (flag(FLAG_MARLIN_POWER_SHUTTER)) {
+        addvar(VAR_0x8006, 1)
+    }
+}
+
+script IndustrialPark_Unit3_EventScript_Status {
+    if (flag(FLAG_MARLIN_POWER_LIGHTS) && flag(FLAG_MARLIN_POWER_LIFT)) {
+        msgbox(format("Power is going to the lights and the goods lift."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_MARLIN_POWER_LIGHTS) && flag(FLAG_MARLIN_POWER_SHUTTER)) {
+        msgbox(format("Power is going to the lights and the shutter."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_MARLIN_POWER_LIFT) && flag(FLAG_MARLIN_POWER_SHUTTER)) {
+        msgbox(format("Power is going to the goods lift and the shutter."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_MARLIN_POWER_LIGHTS)) {
+        msgbox(format("Power is going to the lights."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_MARLIN_POWER_LIFT)) {
+        msgbox(format("Power is going to the goods lift."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_MARLIN_POWER_SHUTTER)) {
+        msgbox(format("Power is going to the shutter."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("Nothing has any power."), MSGBOX_DEFAULT)
+    }
+}
+
+script IndustrialPark_Unit3_EventScript_TooMuch {
+    playse(SE_FAILURE)
+    msgbox(format("The generator coughs. It can't run a third thing."), MSGBOX_DEFAULT)
+}
+
+script IndustrialPark_Unit3_EventScript_Panel {
+    lockall
+    msgbox(format("It's the generator's panel. The generator can run two things at once."), MSGBOX_DEFAULT)
+    call(IndustrialPark_Unit3_EventScript_Status)
+    msgbox(format("Which switch will you flip?"), MSGBOX_DEFAULT)
+    dynmultichoice(0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, "Lights", "Goods lift", "Shutter", "Leave it")
+    closemessage
+    call(IndustrialPark_Unit3_EventScript_Count)
+    switch (var(VAR_RESULT)) {
+        case 0:
+            if (flag(FLAG_MARLIN_POWER_LIGHTS)) {
+                clearflag(FLAG_MARLIN_POWER_LIGHTS)
+                playse(SE_SWITCH)
+                msgbox(format("The lights go out."), MSGBOX_DEFAULT)
+                closemessage
+                // the darkness can't be drawn in over a lit room (animateflash only lifts it, as Flash does), so the room is loaded
+                // again where you stand, dark: ON_TRANSITION sets the level
+                getplayerxy(VAR_0x8007, VAR_0x8008)
+                warpsilent(MAP_INDUSTRIAL_PARK_UNIT3, VAR_0x8007, VAR_0x8008)
+            } elif (var(VAR_0x8006) >= 2) {
+                call(IndustrialPark_Unit3_EventScript_TooMuch)
+            } else {
+                setflag(FLAG_MARLIN_POWER_LIGHTS)
+                playse(SE_SWITCH)
+                animateflash(0)
+                setflashlevel(0)
+                msgbox(format("The lights flicker on."), MSGBOX_DEFAULT)
+            }
+        case 1:
+            if (flag(FLAG_MARLIN_POWER_LIFT)) {
+                clearflag(FLAG_MARLIN_POWER_LIFT)
+                playse(SE_SWITCH)
+                msgbox(format("The goods lift's motor winds down."), MSGBOX_DEFAULT)
+            } elif (var(VAR_0x8006) >= 2) {
+                call(IndustrialPark_Unit3_EventScript_TooMuch)
+            } else {
+                setflag(FLAG_MARLIN_POWER_LIFT)
+                playse(SE_SWITCH)
+                msgbox(format("The goods lift's motor starts humming."), MSGBOX_DEFAULT)
+            }
+        case 2:
+            if (flag(FLAG_MARLIN_POWER_SHUTTER)) {
+                clearflag(FLAG_MARLIN_POWER_SHUTTER)
+                playse(SE_SWITCH)
+                msgbox(format("The keypad by the shutter goes dark."), MSGBOX_DEFAULT)
+            } elif (var(VAR_0x8006) >= 2) {
+                call(IndustrialPark_Unit3_EventScript_TooMuch)
+            } else {
+                setflag(FLAG_MARLIN_POWER_SHUTTER)
+                playse(SE_SWITCH)
+                msgbox(format("The keypad by the shutter lights up."), MSGBOX_DEFAULT)
+            }
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit3_EventScript_LiftUp {
+    lockall
+    if (flag(FLAG_MARLIN_POWER_LIFT)) {
+        msgbox(format("It's the goods lift. Ride it up to the mezzanine?"), MSGBOX_YESNO)
+        closemessage
+        if (var(VAR_RESULT) == YES) {
+            playse(SE_ELEVATOR)
+            waitse
+            warpsilent(MAP_INDUSTRIAL_PARK_UNIT3, 12, 3)
+        }
+    } else {
+        msgbox(format("It's the goods lift. Its button does nothing: it has no power."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit3_EventScript_LiftDown {
+    lockall
+    if (flag(FLAG_MARLIN_POWER_LIFT)) {
+        msgbox(format("It's the goods lift. Ride it down?"), MSGBOX_YESNO)
+        closemessage
+        if (var(VAR_RESULT) == YES) {
+            playse(SE_ELEVATOR)
+            waitse
+            warpsilent(MAP_INDUSTRIAL_PARK_UNIT3, 10, 2)
+        }
+    } else {
+        msgbox(format("The goods lift has no power. There's a ladder at the far end."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit3_EventScript_LadderTop {
+    lockall
+    msgbox(format("A ladder goes down to the floor. Climb down?"), MSGBOX_YESNO)
+    closemessage
+    if (var(VAR_RESULT) == YES) {
+        warpsilent(MAP_INDUSTRIAL_PARK_UNIT3, 24, 10)
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit3_EventScript_LadderFoot {
+    msgbox(format("The ladder stops high above your head. You can't reach its bottom rung."), MSGBOX_SIGN)
+}
+
+script IndustrialPark_Unit3_EventScript_Whiteboard {
+    lockall
+    if (flag(FLAG_MARLIN_POWER_LIGHTS)) {
+        msgbox(format("It's a whiteboard of shifts and deliveries. Across the top, beside an arrow to Unit 1, someone has written 2741."), MSGBOX_DEFAULT)
+        setflag(FLAG_MARLIN_CODE_3)
+    } else {
+        msgbox(format("Something is written on the whiteboard, but it's too dark to read."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit3_EventScript_Keypad {
+    lockall
+    if (flag(FLAG_MARLIN_UNIT1_DOOR)) {
+        msgbox(format("The shutter to the next unit is open."), MSGBOX_DEFAULT)
+    } elif (!flag(FLAG_MARLIN_POWER_SHUTTER)) {
+        msgbox(format("The shutter's keypad is dark. It has no power."), MSGBOX_DEFAULT)
+    } elif (flag(FLAG_MARLIN_CODE_3)) {
+        msgbox(format("You key in the code from the whiteboard."), MSGBOX_DEFAULT)
+        playse(SE_PIN)
+        waitse
+        setflag(FLAG_MARLIN_UNIT1_DOOR)
+        call(IndustrialPark_Unit3_EventScript_OpenShutter)
+        special(DrawWholeMapView)
+        playse(SE_DOOR)
+        msgbox(format("The shutter to Unit 1 rolls up."), MSGBOX_DEFAULT)
+    } else {
+        msgbox(format("The shutter is locked. The keypad beside it wants a four-digit code."), MSGBOX_DEFAULT)
+    }
+    releaseall
+}
+
+script IndustrialPark_Unit3_EventScript_GruntDark {
+    trainerbattle_single(TRAINER_GRUNT_MARLIN_5, format("Who's there? I can't see a thing in here!"), format("Ow! I walked straight into a crate."))
+    msgbox(format("The generator won't run it all. Ask yourself what you need right now."), MSGBOX_AUTOCLOSE)
+}
+
+script IndustrialPark_Unit3_EventScript_GruntMezz {
+    trainerbattle_single(TRAINER_GRUNT_MARLIN_6, format("Nobody comes up here! How did you get up?"), format("I should have pulled the ladder up after me."))
+    msgbox(format("The boss writes the codes up on that whiteboard. He never wipes them off."), MSGBOX_AUTOCLOSE)
+}

@@ -7481,14 +7481,14 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_BATTLE_GARDEN_FIELD",
-      "name": "BattleGarden_Field_Layout",
-      "width": 30,
-      "height": 24,
+      "id": "LAYOUT_BATTLE_GARDEN_MEADOW",
+      "name": "BattleGarden_Meadow_Layout",
+      "width": 26,
+      "height": 22,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
-      "border_filepath": "data/layouts/BattleGarden_Field/border.bin",
-      "blockdata_filepath": "data/layouts/BattleGarden_Field/map.bin",
+      "secondary_tileset": "gTileset_BattleGarden",
+      "border_filepath": "data/layouts/BattleGarden_Meadow/border.bin",
+      "blockdata_filepath": "data/layouts/BattleGarden_Meadow/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -9395,6 +9395,116 @@
       "secondary_tileset": "gTileset_KantuFallsVisitorCentre",
       "border_filepath": "data/layouts/KantuFalls_VisitorCentre/border.bin",
       "blockdata_filepath": "data/layouts/KantuFalls_VisitorCentre/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT2",
+      "name": "IndustrialPark_Unit2_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit2",
+      "border_filepath": "data/layouts/IndustrialPark_Unit2/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit2/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT4",
+      "name": "IndustrialPark_Unit4_Layout",
+      "width": 28,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit4",
+      "border_filepath": "data/layouts/IndustrialPark_Unit4/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit4/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT3",
+      "name": "IndustrialPark_Unit3_Layout",
+      "width": 26,
+      "height": 18,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit3",
+      "border_filepath": "data/layouts/IndustrialPark_Unit3/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit3/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT1_OFFICE",
+      "name": "IndustrialPark_Unit1Office_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit1Office",
+      "border_filepath": "data/layouts/IndustrialPark_Unit1Office/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit1Office/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_INDUSTRIAL_PARK_UNIT1",
+      "name": "IndustrialPark_Unit1_Layout",
+      "width": 30,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_IndustrialParkUnit1",
+      "border_filepath": "data/layouts/IndustrialPark_Unit1/border.bin",
+      "blockdata_filepath": "data/layouts/IndustrialPark_Unit1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_GARDEN_LOTUS_POND",
+      "name": "BattleGarden_LotusPond_Layout",
+      "width": 26,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattleGarden",
+      "border_filepath": "data/layouts/BattleGarden_LotusPond/border.bin",
+      "blockdata_filepath": "data/layouts/BattleGarden_LotusPond/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_GARDEN_RAINFOREST",
+      "name": "BattleGarden_Rainforest_Layout",
+      "width": 26,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattleGarden",
+      "border_filepath": "data/layouts/BattleGarden_Rainforest/border.bin",
+      "blockdata_filepath": "data/layouts/BattleGarden_Rainforest/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_GARDEN_ORCHID_GARDEN",
+      "name": "BattleGarden_OrchidGarden_Layout",
+      "width": 26,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattleGarden",
+      "border_filepath": "data/layouts/BattleGarden_OrchidGarden/border.bin",
+      "blockdata_filepath": "data/layouts/BattleGarden_OrchidGarden/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_GARDEN_PAVILION",
+      "name": "BattleGarden_Pavilion_Layout",
+      "width": 26,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattleGardenPavilion",
+      "border_filepath": "data/layouts/BattleGarden_Pavilion/border.bin",
+      "blockdata_filepath": "data/layouts/BattleGarden_Pavilion/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BATTLE_GARDEN_GLASSHOUSE",
+      "name": "BattleGarden_Glasshouse_Layout",
+      "width": 24,
+      "height": 21,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BattleGardenPavilion",
+      "border_filepath": "data/layouts/BattleGarden_Glasshouse/border.bin",
+      "blockdata_filepath": "data/layouts/BattleGarden_Glasshouse/map.bin",
       "layout_version": "emerald"
     },
     {

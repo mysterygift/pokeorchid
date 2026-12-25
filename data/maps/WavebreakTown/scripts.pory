@@ -2,6 +2,8 @@ mapscripts WavebreakTown_MapScripts {
     // Orchid: Captain Stern and the smuggling ship (to Tiksi) wait at the dock after the Champion (FLAG_TEMP_1 hides them).
     // The voyages' old sailor and his little boat only come down to the dock once he's needed (FLAG_TEMP_2 hides them):
     // until then he's at home in the Sailors' Hut, so Stern's ship is the only boat at the dock.
+    // There is only ever one boat at the dock (owner, 25 Dec 2026): once Stern is there, the old sailor stands by Stern's
+    // ship and his own little boat stays away (FLAG_TEMP_3 hides it).
     MAP_SCRIPT_ON_TRANSITION {
         setflag(FLAG_VISITED_WAVEBREAK_TOWN) // Fly
         if (!flag(FLAG_SYS_GAME_CLEAR)) {
@@ -10,6 +12,9 @@ mapscripts WavebreakTown_MapScripts {
         call(WavebreakTown_EventScript_IsSailorAtDock)
         if (var(VAR_RESULT) == FALSE) {
             setflag(FLAG_TEMP_2)
+            setflag(FLAG_TEMP_3)
+        } elif (flag(FLAG_SYS_GAME_CLEAR)) {
+            setflag(FLAG_TEMP_3)
         }
     }
 }

@@ -5447,6 +5447,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Matt = {
     .images = sPicTable_Matt,
 };
 
+// Orchid: a pallet of water drums in Marlin Co.'s Unit 2: pushed like a Strength boulder, without Strength (dev_scripts/water_plant/w7_sprites.py)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MarlinPallet = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MARLIN_PALLET,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_MarlinPallet,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Linden = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_LINDEN,

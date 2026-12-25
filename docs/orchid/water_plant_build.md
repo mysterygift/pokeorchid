@@ -344,6 +344,8 @@ In the emulator, with `play_courtney.py`, at stage 5 with the five heaters befor
 - **Professor Palm's findings** on the bare half of the wall: the research thread's to place.
 - Stage 7 needs Matt beaten (W7), so in an ordinary game nobody can reach the room yet.
 
+**The owner approved W6c as built, 25 December 2026:** "Yes, keep it". That keeps the 13 people, the 64 merged colours and the new lines (the small boy, the mother, the second Trainer and the gauge).
+
 ### Also in this phase
 
 - **The Water Board's sign at stage 6,** in the owner's words: "Works stopped permanently." then "- Tosa Water Board".
