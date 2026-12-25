@@ -127,7 +127,7 @@ script BattleGarden_EventScript_NextBattle {
     waitmovement(0)
     setobjectxyperm(LOCALID_GARDEN_OPPONENT, 5, 3)
     if (var(VAR_TEMP_1) == TRUE) {
-        msgbox(format("Head Gardener: Wild-caught and still standing? Then let me show you a team that was grown with care!"))
+        msgbox(format("Cassia: Wild-caught, and still standing? The cards said you'd come this far.\pThey didn't say how it ends, though. Shall we find out?"))
     } else {
         tower_getopponentintro(0)
         msgbox(gStringVar4, MSGBOX_DEFAULT)

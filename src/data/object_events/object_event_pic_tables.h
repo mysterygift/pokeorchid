@@ -1600,6 +1600,10 @@ static const struct SpriteFrameImage sPicTable_Looker[] = {
     overworld_ascending_frames(gObjectEventPic_Looker, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Cassia[] = {
+    overworld_ascending_frames(gObjectEventPic_Cassia, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_PurpleMochi[] = {
     obj_frame_tiles(gObjectEventPic_PurpleMochi),
 };

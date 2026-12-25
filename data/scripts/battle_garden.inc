@@ -447,9 +447,11 @@ BattleGarden_EventScript_NextBattle_Text_2:
 
 BattleGarden_EventScript_NextBattle_Text_3:
 # 130 "data/scripts/battle_garden.pory"
-	.string "Head Gardener: Wild-caught and still\n"
-	.string "standing? Then let me show you a team\l"
-	.string "that was grown with care!$"
+	.string "Cassia: Wild-caught, and still\n"
+	.string "standing? The cards said you'd come\l"
+	.string "this far.\p"
+	.string "They didn't say how it ends, though.\n"
+	.string "Shall we find out?$"
 
 BattleGarden_EventScript_NextBattle_Text_4:
 # 146 "data/scripts/battle_garden.pory"

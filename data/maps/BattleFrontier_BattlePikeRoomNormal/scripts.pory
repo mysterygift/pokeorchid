@@ -96,12 +96,12 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_EnterBrainRoom::
 	case 1, BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealOneMon
 	case 2, BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealTwoMons
 
-BattleFrontier_BattlePikeRoomNormal_EventScript_LucyEnter::
+BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter::
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ShallFetchOurMaster, MSGBOX_DEFAULT
 	closemessage
 	special SpawnCameraObject
 	applymovement LOCALID_CAMERA, BattleFrontier_BattlePikeRoomNormal_Movement_CameraPanUp
-	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_HealNPCExitForLucy
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_HealNPCExitForCassia
 	waitmovement 0
 	playse SE_PIKE_CURTAIN_CLOSE
 	call BattleFrontier_BattlePikeRoomNormal_EventScript_SetCurtainTilesLittleClosed
@@ -121,27 +121,27 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_LucyEnter::
 	delay 4
 	call BattleFrontier_BattlePikeRoomNormal_EventScript_SetCurtainTilesOpen
 	waitse
-	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_LucyEnter
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_CassiaEnter
 	waitmovement 0
 	pike_getbrainstatus
 	switch VAR_RESULT
-	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePikeRoomNormal_EventScript_IntroLucyGold
-	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLucySilver
-	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLucyGold
+	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePikeRoomNormal_EventScript_IntroCassiaGold
+	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaSilver
+	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaGold
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
-	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLucySilver
+	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaSilver
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen, MSGBOX_DEFAULT
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
-BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLucySilver::
+BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaSilver::
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_HopeYouDidntUseUpLuck, MSGBOX_DEFAULT
 	call BattleFrontier_BattlePikeRoomNormal_EventScript_DoPikeQueenBattle
-	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucySilver
+	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaSilver
 	goto BattleFrontier_BattlePikeRoomNormal_EventScript_WarpToLobbyLost
 
-BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucySilver::
+BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaSilver::
 	frontier_getsymbols
-	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucy
-	msgbox BattleFrontier_BattlePikeRoomNormal_Text_LucyShowMeFrontierPass, MSGBOX_DEFAULT
+	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_CassiaShowMeFrontierPass, MSGBOX_DEFAULT
 	waitmessage
 	playfanfare MUS_OBTAIN_SYMBOL
 	message BattleFrontier_BattlePikeRoomNormal_Text_ReceivedLuckSymbol
@@ -150,23 +150,23 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucySilver::
 	frontier_givesymbol
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_AllThereIsDisappear, MSGBOX_DEFAULT
 	closemessage
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucy
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia
 
-BattleFrontier_BattlePikeRoomNormal_EventScript_IntroLucyGold::
+BattleFrontier_BattlePikeRoomNormal_EventScript_IntroCassiaGold::
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
-	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLucyGold
-	msgbox BattleFrontier_BattlePikeRoomNormal_Text_LucyYouAgain, MSGBOX_DEFAULT
+	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaGold
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_CassiaYouAgain, MSGBOX_DEFAULT
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
-BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLucyGold::
+BattleFrontier_BattlePikeRoomNormal_EventScript_BattleCassiaGold::
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_NowComeOn, MSGBOX_DEFAULT
 	call BattleFrontier_BattlePikeRoomNormal_EventScript_DoPikeQueenBattle
-	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucyGold
+	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaGold
 	goto BattleFrontier_BattlePikeRoomNormal_EventScript_WarpToLobbyLost
 
-BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucyGold::
+BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassiaGold::
 	frontier_getsymbols
-	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucy
-	msgbox BattleFrontier_BattlePikeRoomNormal_Text_LucyFrontierPass, MSGBOX_DEFAULT
+	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_CassiaFrontierPass, MSGBOX_DEFAULT
 	waitmessage
 	playfanfare MUS_OBTAIN_SYMBOL
 	message BattleFrontier_BattlePikeRoomNormal_Text_LuckSymbolTookGoldenShine
@@ -175,11 +175,11 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucyGold::
 	frontier_givesymbol
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_IWontForget, MSGBOX_DEFAULT
 	closemessage
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucy
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia
 	end
 
-BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucy::
-	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_LucyMoveAside
+BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedCassia::
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_CassiaMoveAside
 	waitmovement 0
 	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoomNormal_Movement_PlayerWalkUp2
 	waitmovement 0
@@ -192,21 +192,21 @@ BattleFrontier_BattlePikeRoomNormal_EventScript_DefeatedLucy::
 
 BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenNoHeal::
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomNoHeal, MSGBOX_DEFAULT
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_LucyEnter
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter
 	end
 
 BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealOneMon::
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealOne, MSGBOX_DEFAULT
 	playfanfare MUS_HEAL
 	waitfanfare
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_LucyEnter
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter
 	end
 
 BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealTwoMons::
 	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealTwo, MSGBOX_DEFAULT
 	playfanfare MUS_HEAL
 	waitfanfare
-	goto BattleFrontier_BattlePikeRoomNormal_EventScript_LucyEnter
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_CassiaEnter
 	end
 
 BattleFrontier_BattlePikeRoomNormal_EventScript_EnterFullHealRoom::
@@ -489,7 +489,7 @@ BattleFrontier_BattlePikeRoomNormal_Movement_Trainer2Exit:
 	walk_up
 	step_end
 
-@ For approaching Lucy and exiting room after defeating Lucy
+@ For approaching Cassia and exiting room after defeating Cassia
 BattleFrontier_BattlePikeRoomNormal_Movement_PlayerWalkUp2:
 	walk_up
 	walk_up
@@ -500,19 +500,19 @@ BattleFrontier_BattlePikeRoomNormal_Movement_PreQueenHealNPCApproachPlayer:
 	walk_down
 	step_end
 
-BattleFrontier_BattlePikeRoomNormal_Movement_HealNPCExitForLucy:
+BattleFrontier_BattlePikeRoomNormal_Movement_HealNPCExitForCassia:
 	walk_up
 	walk_up
 	walk_up
 	set_invisible
 	step_end
 
-BattleFrontier_BattlePikeRoomNormal_Movement_LucyEnter:
+BattleFrontier_BattlePikeRoomNormal_Movement_CassiaEnter:
 	set_visible
 	walk_down
 	step_end
 
-BattleFrontier_BattlePikeRoomNormal_Movement_LucyMoveAside:
+BattleFrontier_BattlePikeRoomNormal_Movement_CassiaMoveAside:
 	walk_left
 	face_right
 	step_end
@@ -753,55 +753,54 @@ BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge2:
 	.string "Battle Choice challenge…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen:
-	.string "I am LUCY…\n"
-	.string "I am the law here…\l"
-	.string "For I am the PIKE QUEEN…\p"
-	.string "You already know it, but to advance,\n"
-	.string "you must defeat me…\p"
-	.string "…I'm not one for idle chatter.\n"
-	.string "Hurry. Come on…$"
+	.string "Welcome… I'm CASSIA.\n"
+	.string "I'm the PIKE MISTRESS here.\p"
+	.string "Every room, I deal three curtains,\n"
+	.string "and you pick one. You've picked well…\p"
+	.string "But luck is a card you only hold\n"
+	.string "for a little while.\p"
+	.string "Shall we turn it over, and see\n"
+	.string "what you have left?$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_HopeYouDidntUseUpLuck:
-	.string "Your luck…\n"
-	.string "I hope you didn't use it all up here…$"
+	.string "Don't look so worried.\n"
+	.string "I never say which one is lucky…$"
 
-BattleFrontier_BattlePikeRoomNormal_Text_LucyShowMeFrontierPass:
-	.string "LUCY: … … … … … …\n"
-	.string "Show me your FRONTIER PASS…$"
+BattleFrontier_BattlePikeRoomNormal_Text_CassiaShowMeFrontierPass:
+	.string "CASSIA: Well, well. I didn't see\n"
+	.string "that in the cards. May I have your\l"
+	.string "FRONTIER PASS?$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ReceivedLuckSymbol:
 	.string "The Luck Symbol was embossed on\n"
 	.string "the FRONTIER PASS!$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_AllThereIsDisappear:
-	.string "…That's all there is…\n"
-	.string "Disappear already…$"
+	.string "Keep it close. Luck likes to be\n"
+	.string "kept close… Off you go, now.$"
 
-BattleFrontier_BattlePikeRoomNormal_Text_LucyYouAgain:
-	.string "LUCY: …You again…\p"
-	.string "… … … … … …\p"
-	.string "…I've trampled flowers and braved\n"
-	.string "storms to get to where I am…\p"
-	.string "I don't feel any compulsion to keep\n"
-	.string "losing to the same opponent…\p"
-	.string "… … … … … …\n"
-	.string "Fine… I'll do it…$"
+BattleFrontier_BattlePikeRoomNormal_Text_CassiaYouAgain:
+	.string "CASSIA: You again! I had a feeling.\p"
+	.string "I shuffled the deck all morning\n"
+	.string "and you kept turning up.\p"
+	.string "No more tricks, then. No more\n"
+	.string "curtains. Just you and me…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_NowComeOn:
-	.string "Now!\n"
-	.string "Come on!$"
+	.string "Choose your card.$"
 
-BattleFrontier_BattlePikeRoomNormal_Text_LucyFrontierPass:
-	.string "LUCY: … … … … … …\p"
-	.string "…FRONTIER PASS…$"
+BattleFrontier_BattlePikeRoomNormal_Text_CassiaFrontierPass:
+	.string "CASSIA: Oh, my… Every card,\n"
+	.string "and every one of them yours.\p"
+	.string "Your FRONTIER PASS, please.$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_LuckSymbolTookGoldenShine:
 	.string "The Luck Symbol took on\n"
 	.string "a golden shine!$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_IWontForget:
-	.string "…You, I won't forget…\n"
-	.string "…Ever…$"
+	.string "I'll be reading your fortune for a\n"
+	.string "long time yet. Do come back…$"
 
 BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomNoHeal:
 	.string "I welcome you…\p"

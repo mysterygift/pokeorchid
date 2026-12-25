@@ -48,7 +48,7 @@ void ShowBattleFrontierCaughtBannedSpecies(void);
 struct FrontierBrain
 {
     u16 trainerId;
-    u8 objEventGfx;
+    u16 objEventGfx; // Orchid: was u8; OBJ_EVENT_GFX_CASSIA is past 255
     u8 isFemale;
     const u8 *lostTexts[2];
     const u8 *wonTexts[2];

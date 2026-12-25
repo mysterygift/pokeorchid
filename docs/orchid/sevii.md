@@ -2,7 +2,7 @@
 
 The Sevii Islands are an archipelago off the coast of Kanto. All of them are in the game, with Trainers, wild Pokémon and people to talk to, but there's no story. This is the plan for one: a League of eight Gyms, Tycoon Lee's hotels, what sleeps under the islands, and the last of Faba.
 
-Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: S0 to S10, which is the ferry, the groundwork, the first seven islands with their Gyms, the sea routes, the village on Nine Island, Navel Rock with Lance's Gym and the quake, and the story's end in Faba's laboratory. **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
+Status: **planned and agreed (17 December 2026).** The owner has answered every question in the first version. In the game so far: every phase, S0 to S13. That's the ferry, the groundwork, the first seven islands with their Gyms, the sea routes, the village on Nine Island, Navel Rock with Lance's Gym and the quake, the story's end in Faba's laboratory, the four legendary Pokémon, the Navel Cup and rematches, and Cassia in Lucy's old place. **Owner** marks the owner's own decisions. The rest is a suggestion that the owner can still change.
 
 The mockups are in `dev_scripts/sevii/mockups/`, drawn by the scripts beside them:
 
@@ -53,7 +53,7 @@ Decided on 17 December 2026:
 | **Names** | "Janice" is Janine. Celio's is the **Alloy Badge**, since Ferrum is a shrine in Tiksi |
 | **Crag** | A Rock Leader and a new character. The Gym is "a strength boulder puzzle", like the Dotted Hole, Sevault Canyon and Mt. Ember's summit |
 | **Lorelei** | On Four Island |
-| **Lucy** | No longer runs the Battle Pike. A new Frontier Brain does |
+| **Lucy** | No longer runs the Battle Pike. Cassia does (S13) |
 | **Nine Island** | The terraces |
 | **The Permit** | Sevii's Badges go on the front, and Left and Right swap the two rows. The Pokétopia Pass gets a Badges page as well |
 | **The laboratory** | Under the strait, with a way in from Six Island and from Seven |
@@ -263,6 +263,8 @@ Each island has a short quest, and each gives the main story one thing.
 
 **A new Frontier Brain for the Battle Pike (owner).** Lucy's battles, teams and rules stay as they are, and somebody new stands there. They need a name, a battle picture, a walking sprite and their own lines. Lucy is set in `src/frontier_util.c`, `TRAINER_LUCY` in `src/data/trainers.party` and the Pike's room scripts. In Sevii she gets a Trainer slot of her own.
 
+**Built in S13: Cassia, Pike Mistress (owner's pick, look A of `mockups/pike_brain.png`).** A fortune-teller who deals the curtains like cards: soft-spoken, teasing, and she never says which one is lucky. She's the Hex Maniac in the Pike's charcoal and gold, with a gold band on her hat and three cards fanned in her hands, two backs and a face with a red fang (`cassia.py`, second pass in `mockups/cassia.png`). `TRAINER_CASSIA` keeps Lucy's number, 810, and Lucy's teams and rules. **In Orchid the Pike's slot is the Battle Garden on Pokétopia, and its Brain is the Head Gardener, so that's where she stands:** she walks onto the Garden's court and battles as Pike Mistress Cassia. The old Pike's rooms aren't reached any more, but their lines, the lobby's and the Lounge's are hers too. `phase13.py` puts it all in.
+
 ## Nine Island
 
 **Who lives there:** people who came for the legend and stayed, with a few families from Six and Seven. There's a Center, a Mart, a market stall, a shrine keeper, and six to eight traditional houses. Some are guest houses.
@@ -381,8 +383,8 @@ The eight Gyms count up by island. The first seven can be done in any order, as 
 |---|---|---|
 | **Maps** | 98 that exist. Green Path, Pattern Bush, Outcast Island, Resort Gorgeous, the Water Labyrinth, Lost Cave and Navel Rock, from git. Groudon's cavern from the Magma Hideout, and Soval Trench from Hoenn's sea floor | Nine Island and its rooms, the Gyms' rooms, Whirl Sea, Ember Vents and the shrines, the rest of Magma Pass, the places to dive, the laboratory. About 45 maps, the restored ones included |
 | **Tiles** | The Gym building, Mossdeep's Gym, the caves, the Magma Hideout, Sevii's own towns, Holon's lab | The glass wall and mirrors, the boulder hole and switch, stoves, silk curtains, plugs. The whirlpool. The two shrines are recolours |
-| **Battle pictures** | Lorelei, Lance, Lucy, Lee, Faba | Celio, Lostelle, Janine, Morty, Crag, the new Pike Brain |
-| **Walking sprites** | Lorelei, Lance, Celio, Lucy, Lee, Anabel, Faba, Maxie and the four legendary Pokémon | Lostelle, Janine, Morty, Crag, Looker, the new Pike Brain, a sage |
+| **Battle pictures** | Lorelei, Lance, Lucy, Lee, Faba | Celio, Lostelle, Janine, Morty, Crag, Cassia |
+| **Walking sprites** | Lorelei, Lance, Celio, Lucy, Lee, Anabel, Faba, Maxie and the four legendary Pokémon | Lostelle, Janine, Morty, Crag, Looker, Cassia, a sage |
 | **Music** | FireRed and LeafGreen's Gym, Leader and island songs, and Sevii's battle songs | Nothing |
 
 **Limits to know about:**
@@ -402,7 +404,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 |---|---|---|---|---|
 | **S0** | The ferry (built) | S | Navel Rock's piers and planks on all seven islands, and the old sailor's own words | Done: every door, every harbour room and the whole ferry loop work in the game |
 | **S1** | The groundwork (built) | L | `struct Sevii`, the Badges, their row on the Permit, the whole Badges page in the Pokétopia Pass, reserved Trainer slots and flags, a debug menu page, the League's book, the network machine and Celio at the Net Center | Done: a Badge given from the debug menu shows on the Permit and in the Pass. With no Sevii Badges, the Permit looks the same as before |
-| **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you |
+| **S2** | One and Two Island (built) | L | Celio, Lostelle, Ember Spa: quests, Gyms and battles. Both towns' people | Done: both Gyms played from the door to the Badge, and neither can trap you. Celio's relay is a key item you hand to the Spa's attendant (owner, 25 December 2026) |
 | **S3** | Three and Four Island (built) | L | Janine, Lorelei, and the islands' people. The placeholder Lorelei is gone | Done: both quests and both Gyms played from the locked door to the Badge. The ice hall was walked from stove to stove with the coal the solver says |
 | **S4** | Five Island (built) | L | Morty, Resort Gorgeous, the Water Labyrinth, Lost Cave, Lee in his suite, the cellars under the resort, and the Rocket Warehouse redone as the punks' den | Done: the punks' den, Lost Cave, the cellars, the Gym and the Badge all played in the game. Lee is in his suite only after his defeat in Tosa; before it, his manager answers the door. Saving in the dark carries on in the dark. Not judged: how hard the battles are |
 | **S5** | Six Island (built) | L | Lucy, her three games and the Silk Curtains. Green Path, Outcast Island, Pattern Bush and Altering Cave return | Done: played from the locked door to the Badge, at any hour of the day. You can walk there from the Water Path. Every curtain leads on, leaving shuffles them all, and a save made behind a curtain or in Pattern Bush carries on from there. All the route Trainers, items, doorways and crossings work. Not judged: how hard the battles are |
@@ -413,7 +415,7 @@ S is the shortest and L the longest, compared with each other. Every phase ends 
 | **S10** | The laboratory (built) | L | The weather, Lee's last battle, the Dotted Hole, the lab, Faba, Looker and Anabel | Done: played from Celio's call through the weather, Lee, both ways into the lab, the crew, Faba, the arrests and Celio's ending, and saved. Palkia's stone answers to the arc's flag |
 | **S11** | Shrines and caves (built) | M | Whirl Sea, Ember Vents, the two shrines, Ho-Oh, Lugia, Kyogre's cave, Magma Pass, Maxie and Groudon | Done: route D north to Whirl Sea, a whirlpool calmed, both sages, all four caught, the caves opening on the second bird, Maxie's scene, both cave doors and the dive into Soval Trench, and saved. No Fog in battle in the steam. Not judged: how hard the battles are |
 | **S12** | The Navel Cup (built) | M | The Cup and the rematches | Done: the Cup won twice with a different four, every Leader's rematch, and "tomorrow" after each, and saved. Not judged: how hard the battles are |
-| **S13** | The new Pike Brain | S | Their name, picture, sprite and lines, in Lucy's place | The Pike's silver and gold battles both work, and nothing there says Lucy |
+| **S13** | The new Pike Brain (built) | S | Their name, picture, sprite and lines, in Lucy's place | Done: on the Battle Garden's court, Cassia's silver and gold battles both played and both stamps given, and nothing there says Lucy |
 
 **What waits for what:** S1 came first. S2 to S8 can be built in any order. S9 needs S8. S10 needs all of those. S11 and S12 need S10, and S11's cave needs S7. S13 can go in at any time.
 
@@ -443,6 +445,7 @@ Everything is in `dev_scripts/sevii/`:
 | `phase6.py` | S6's maps, Trainers, people, carved slabs and wild Unown. It can be run again |
 | `sea_routes.py`, `sea_maps.py`, `phase7.py` | The sea routes and their floors, the proofs, and S7's maps, Trainers, items and wild Pokémon. It can be run again |
 | `nine_island.py`, `phase8.py` | The village, and S8's rooms, ferry, region map and people. It can be run again |
+| `pike_brain.py`, `cassia.py`, `phase13.py` | S13: the three looks, Cassia's second pass and sprites, and putting her in Lucy's place. `phase13.py` can be run again |
 | `lab.py`, `looker.py`, `phase10.py` | The laboratory's two rooms in Emerald's lab pieces, Looker's recoloured sprite, and S10's Trainers, maps and ways in. Each can be run again |
 | `dragons.py`, `quiet_walk.py`, `sleep_bubble.py`, `phase9.py` | Lance's Gym: its rules and proof, its tiles (built as solids), the Zz bubble, and S9's maps, people and trainers. Navel Rock's rooms come back from git. Each can be run again |
 
@@ -476,4 +479,4 @@ A new Gym needs a row in `sLockedDoors` (`src/sevii_gyms.c`), so its door is shu
 
 This doesn't hold anything up.
 
-1. **Who is the new Pike Brain?** *Recommended: a few designs to choose from, when S13 comes up.*
+1. ~~**Who is the new Pike Brain?**~~ Cassia, the fortune-teller (owner, 25 December 2026).

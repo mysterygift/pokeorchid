@@ -441,15 +441,15 @@ BattleFrontier_Lounge2_Text_PikeQueenIsThere::
 # 221 "data/maps/BattleFrontier_Lounge2/scripts.pory"
 	.string "calls the FRONTIER BRAINS is there.\p"
 # 222 "data/maps/BattleFrontier_Lounge2/scripts.pory"
-	.string "It's this scary TRAINER called\n"
+	.string "It's a fortune-teller called the\n"
 # 223 "data/maps/BattleFrontier_Lounge2/scripts.pory"
-	.string "the PIKE QUEEN that runs the place.$"
+	.string "PIKE MISTRESS that runs the place.$"
 # 224 "data/maps/BattleFrontier_Lounge2/scripts.pory"
 
 # 225 "data/maps/BattleFrontier_Lounge2/scripts.pory"
 BattleFrontier_Lounge2_Text_PikeQueenSilverMons::
 # 226 "data/maps/BattleFrontier_Lounge2/scripts.pory"
-	.string "Have you battled the PIKE QUEEN\n"
+	.string "Have you battled the PIKE MISTRESS\n"
 # 227 "data/maps/BattleFrontier_Lounge2/scripts.pory"
 	.string "before?\p"
 # 228 "data/maps/BattleFrontier_Lounge2/scripts.pory"
@@ -467,7 +467,7 @@ BattleFrontier_Lounge2_Text_PikeQueenSilverMons::
 # 234 "data/maps/BattleFrontier_Lounge2/scripts.pory"
 BattleFrontier_Lounge2_Text_PikeQueenGoldMons::
 # 235 "data/maps/BattleFrontier_Lounge2/scripts.pory"
-	.string "Have you battled the PIKE QUEEN\n"
+	.string "Have you battled the PIKE MISTRESS\n"
 # 236 "data/maps/BattleFrontier_Lounge2/scripts.pory"
 	.string "when she's serious?\p"
 # 237 "data/maps/BattleFrontier_Lounge2/scripts.pory"

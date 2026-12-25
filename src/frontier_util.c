@@ -218,16 +218,16 @@ const struct FrontierBrain gFrontierBrainInfo[NUM_FRONTIER_FACILITIES] =
     },
     [FRONTIER_FACILITY_PIKE] =
     {
-        .trainerId = TRAINER_LUCY,
-        .objEventGfx = OBJ_EVENT_GFX_LUCY,
+        .trainerId = TRAINER_CASSIA, // Orchid: Cassia, the Pike Mistress (dev_scripts/sevii/phase13.py)
+        .objEventGfx = OBJ_EVENT_GFX_CASSIA,
         .isFemale = TRUE,
         .lostTexts = {
-            COMPOUND_STRING("Urk…"), //Silver
-            COMPOUND_STRING("Darn!") //Gold
+            COMPOUND_STRING("Oh… I didn't see that one coming."), //Silver
+            COMPOUND_STRING("The cards were yours all along.")    //Gold
         },
         .wonTexts = {
-            COMPOUND_STRING("Humph…"), //Silver
-            COMPOUND_STRING("Hah!")    //Gold
+            COMPOUND_STRING("Not your curtain, I'm afraid."), //Silver
+            COMPOUND_STRING("The deck was kind to me today.") //Gold
         },
         .battledBit = {1 << 10, 1 << 11},
         .streakAppearances = {28, 140, 56, 1},

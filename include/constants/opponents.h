@@ -833,7 +833,7 @@
 #define TRAINER_SPENSER                     807
 #define TRAINER_GRETA                       808
 #define TRAINER_NOLAND                      809
-#define TRAINER_LUCY                        810
+#define TRAINER_CASSIA                      810 // Orchid: was TRAINER_LUCY. Same battles; Lucy is Six Island's Leader
 #define TRAINER_BRANDON                     811
 #define TRAINER_ANDRES_2                    812 // FREE
 #define TRAINER_ANDRES_3                    813 // FREE

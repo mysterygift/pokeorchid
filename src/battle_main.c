@@ -366,7 +366,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PALACE_MAVEN] = { _("Palace Maven") },
     [TRAINER_CLASS_ARENA_TYCOON] = { _("Arena Tycoon") },
     [TRAINER_CLASS_FACTORY_HEAD] = { _("Factory Head") },
-    [TRAINER_CLASS_PIKE_QUEEN] = { _("Pike Queen") },
+    [TRAINER_CLASS_PIKE_MISTRESS] = { _("Pike Mistress") },
     [TRAINER_CLASS_PYRAMID_KING] = { _("Pyramid King") },
     [TRAINER_CLASS_RS_PROTAG] = { _("{PKMN} Trainer") },
 
