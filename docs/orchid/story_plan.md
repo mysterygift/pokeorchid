@@ -94,6 +94,40 @@ something new, so most come from the Gym Leader who checks you. City Hall shows 
 - Also in this phase: Mt. Drake's boulders move without Strength, as the ones in Tiksi's shrines do, and the gap that skips
   them is closed. Marina's guide checks for Mo's Badge.
 
+**What G2 built (25 December, commit 1da68fdcd4; proven in the headless emulator, 37 checks).** No new flags or Trainer
+slots: everything uses vanilla flags that mean the same thing (`FLAG_RECEIVED_HM_SURF`, `_STRENGTH`) or the bag.
+
+- **Surf:** a new aide, one of Palm's, in Senoko City's west gatehouse (`SenokoCity_EastTosaReserve3_Gateway`). With
+  fewer than 30 species registered she says how many you have; at 30 she hands over HM03 and tells you Mo certifies
+  it. Captain Hassan keeps his Power Plant and ferry lines and gives nothing.
+- **Temporary licences** (`src/field_move.c`): Surf works in Mo's Gym without his Badge, and Dive works in Marina's
+  Gym and its underwater floor without hers. Dive now needs **Marina's** Badge (the sixth) everywhere else; it was
+  Mo's before. Mo's Gym has no water, so his licence does nothing yet (to ask the owner).
+- **Marina's guide** checks for Mo's Badge first ("Nobody Surfs in here until he's certified them!"), then says the
+  Gym lends a Dive licence.
+- **Mt. Batok:** Roggenrola, Boldore and a Gigalith sleep across both doorways of the east side (Route 307 into
+  East_1F, Faber Town into East_2F) until the fifth Badge. They only appear when you walk in from outside, so a
+  player whose save is already inside is never shut in. The Strength hiker waits on East_1F and gives HM04.
+- **Cut:** the Juran casino's prize clerk sells HM01 for **1,000 coins** (a guess, to check) once the casino has reopened, until
+  you have it. Uncle Seng gives a **Lucky Egg** instead (a guess, to check); the farm's brush still falls to Cut, Scyther or
+  Scizor.
+- **Old Rod:** an angler in Timah City gives it. Timah has no pond, so he stands by the gate to North Tosa Reserve,
+  which has the nearest (to ask the owner).
+- **Mt. Drake 3F:** the seven boulders roll without Strength (the map turns it on as you arrive), and the ledge gap
+  at (19,22) that skipped them is closed. `dev_scripts/tiksi/upper.py`'s proof still passes.
+- **Uncle Raj still gives Dive** until the diver's house is built; his line now points at Marina's licence.
+
+**Waiting for the owner's OK (mockups in `dev_scripts/g2_moves/mockups/`).**
+
+- **The stamp page** (`permit_stamps_sheet.png`, script `dev_scripts/orchid_ui/mock_permit_stamps.py`): a third face
+  of the Permit after the back. Look A "passport", five stamps of their own shapes with the Leader under each; look B
+  "ledger", one row a move. Uncertified stamps are a faint outline.
+- **The diver's house** (`diver_house.png`): Corral City's own red-roofed cottage (A, west end of the Pokétopia Coast
+  Road) or its grey-roofed house (B, east end by the beach), with a vanilla interior. Raj stops giving Dive once it's in.
+- **Southern water** (`sea_routes.png`): Routes 312 to 314 are already open sea, but nothing in the south joins them.
+  1, Tosa Port's harbour opens onto Route 313, so you Surf off the quay (no new tiles, a connection both ways). 2, a
+  creek from Moongrove Marsh's pond out to Route 314, which would need a sandy mouth.
+
 **How climbing works now (the owner asked).** Rock Climb's code is in the engine but switched off, and an HM would need
 another item number. So in Tiksi, at Ferrum Shrine, the Guardian Bram lends you a climbing Pokémon for good, as Hisui's
 wardens did. From then on you can climb every wall with handholds, in Tiksi and on Mt. Drake, and walls you passed
