@@ -260,3 +260,44 @@ PROOFS = {"unit2": unit2, "unit4": unit4, "unit3": unit3, "unit1": unit1}
 if __name__ == "__main__":
     for k in sys.argv[1:] or PROOFS:
         PROOFS[k]()
+
+
+# ------------------------------------------------------------------ the ship's pump room
+def pump_bfs(solids, start_bits, start=None, door=None, wheels=None):
+    """(bits, the squares the player can reach) -> fewest turns to the open door. -> (turns, path of (wheel square, valve), states, trapped)"""
+    import w7_ship as S
+    from collections import deque
+    start, door, wheels = start or S.PUMP_IN, door or S.DOOR, wheels or S.WHEELS
+    W, H = 37, 22
+
+    def reach(b, at):
+        s, seen, todo = solids[b], {at}, [at]
+        while todo:
+            x, y = todo.pop()
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= q[0] < W and 0 <= q[1] < H and q not in s and q not in seen:
+                    seen.add(q)
+                    todo.append(q)
+        return frozenset(seen)
+    first = (start_bits, reach(start_bits, start))
+    prev, order, won = {first: None}, deque([first]), None
+    while order:
+        st = order.popleft()
+        b, r = st
+        if door in r and won is None:
+            won = st
+        for (wx, wy), v in wheels.items():
+            stand = next((q for q in ((wx + 1, wy), (wx - 1, wy), (wx, wy + 1), (wx, wy - 1)) if q in r), None)
+            if stand is None:
+                continue
+            nb = b ^ 1 << v
+            nxt = (nb, reach(nb, stand))
+            if nxt not in prev:
+                prev[nxt] = (st, (wx, wy), v)
+                order.append(nxt)
+    trapped = sum(1 for (b, r) in prev if start not in r and door not in r)
+    path, k = [], won
+    while k is not None and prev[k]:
+        k, wq, v = prev[k]
+        path.append((wq, v))
+    return (len(path) if won else None), path[::-1], len(prev), trapped
