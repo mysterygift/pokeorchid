@@ -94,14 +94,13 @@ cards at once, in her own battle. Wheel of Fortune is no longer the redraw (ever
 | XX | Judgement | Absol | Stat changes wear off at the end of each turn | "Ahh... Judgement." Whatever you build up, it won't last. |
 | XXI | The World | Jirachi | Cassia's own card: all three of hers at once | "Ahh... The World." Mine, I'm afraid. All of it. |
 
-**Still to choose:** her title in battle. "Pike Mistress" no longer fits; suggestions are **Fortune Teller**, **Casino Manager** or
-**Croupier**. And whether your own team or rentals are used (C is rentals; A and B could be either).
+**Her title in battle (owner): Tarot Queen,** so she battles as "Tarot Queen Cassia". The S13 class PIKE_MISTRESS becomes TAROT_QUEEN. You bring your own team (rentals belonged to idea C); an assumption, to change if the owner would rather.
 
 **Where it's built:** the casino's games are in `src/casino_games.c` and its rules in `src/casino_rules.c`. The battle rules can follow the
 Garden's seasons, which change a battle each turn (`src/orchid_battle.c`).
 
 ## What waits for what
 
-1. ~~The owner picks a route, a look and a challenge.~~ A, B and A. Linden is the Head Gardener's name. Still to pick: Cassia's title in battle.
+1. ~~The owner picks a route, a look and a challenge.~~ A, B and A. Linden is the Head Gardener's name, and Cassia is a Tarot Queen. Everything is picked.
 2. Then: tile mockups of the gardens; the Head Gardener's second pass; screens for Cassia's challenge.
 3. Built in this order: the Head Gardener into the Brain slot (so nothing is left without one), Cassia at the casino, then the gardens.
