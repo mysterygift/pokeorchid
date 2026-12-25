@@ -1,6 +1,6 @@
 # The Battle Garden's gardens, its Head Gardener, and Cassia's table at the casino
 
-Status: **planned, waiting for the owner's picks (25 December 2026).** It follows from S13 (`sevii.md`). Cassia was built as the Pike's Frontier
+Status: **planned; the owner picked on 25 December 2026** (below). Next: the tarot deck's mockups, then the gardens' tile mockups and the Head Gardener's second pass. It follows from S13 (`sevii.md`). Cassia was built as the Pike's Frontier
 Brain, and in Orchid that slot is the Battle Garden's. The owner's answer:
 
 > It should look much more like a series of Gardens then that the player moves through. Maybe put Cassia as the new manager of the Casino in
@@ -17,7 +17,7 @@ So there are three pieces. **Owner** marks the owner's own decisions. The rest i
 `BattleGarden_Court`, which is the Battle Tower's room. The court's seasons turn every two turns. The Head Gardener ends sets 3 and 7.
 
 **The idea:** you walk through the Tosa Reserve's show gardens, one gate after another, planted by its Rangers. Each garden is a habitat of
-Tosa or one of Singapore's gardens. Three ways a set could run (`mockups/garden_routes.png`):
+Tosa or one of Singapore's gardens. Three ways a set could run (`mockups/garden_routes.png`). **The owner picked A: catch first, then battle,** so the rules stay as they are and only the places change:
 
 | | How a set runs | Changes to the rules |
 |---|---|---|
@@ -43,7 +43,7 @@ Professor Hastings, to run the reserve. She takes the Garden's Frontier Brain sl
 - In Palm's quests (G7), she's the Ranger who opens a new area as a reward.
 - On the phone after you beat her, with a line about Hastings.
 
-**Looks (`mockups/head_gardener.png`), first pass only:** A, Reserve green (the Ranger uniform in forest green and khaki); B, Almia veteran
+**Looks (`mockups/head_gardener.png`), first pass only. The owner picked B, the Almia veteran.** A, Reserve green (the Ranger uniform in forest green and khaki); B, Almia veteran
 (the red Almia jacket, navy shorts, a Capture Styler); C, Scout leader (khaki with an orchid-pink neckerchief and a field cap). The one
 picked gets her own details drawn on top, and a perspective and shading pass.
 
@@ -58,13 +58,42 @@ the desk once the casino reopens (`JuranCasino_Office`, after `JURAN_CASINO_REOP
 her place and her lines, with her own sprite and picture (both already made).
 
 **Her challenge:** a room off the casino floor where you battle her croupiers, then her. You win coins, and your first full run wins a
-prize from her. Three ways luck could come in (`mockups/cassia_table.png`):
+prize from her. Three ways luck could come in (`mockups/cassia_table.png`). **The owner picked A, the cards: Pokémon tarot cards,** which need mockups of their own (`dev_scripts/cassia_table/`):
 
 | | What happens |
 |---|---|
 | **A. The cards** *(recommended)* | Before each battle she deals three cards face down and you turn one over. Each card is a rule for that battle, for both sides: The Sun (harsh sun), The Tower (Trick Room), The Moon (every move can miss), The Wheel (your lead swapped at random), The Star (both sides heal each turn), and so on. Her own battle uses all three |
 | **B. The wheel** | The casino's lucky wheel spins every third turn and lands on a weather, a terrain, Gravity, Trick Room, or every stat reset |
 | **C. High stakes** | Bet coins before each battle and pull a slot machine for a team of three rentals. Each win doubles the pot, and you can walk away or bet it all. Her battle is double or nothing |
+
+**The deck (`dev_scripts/cassia_table/tarot.py`, V1 in `mockups/tarot_deck.png` and `mockups/tarot_screens.png`).** Eighteen
+cards from the Major Arcana, each a Pokémon and a rule that holds for one battle, for both sides. Each card is 64x96: a frame in
+Cassia's colours, with the panel's sky swapped per card, and the Pokémon's own battle sprite over it, so two sprites and two
+palettes. The numeral is Roman; the name on the plate is in the invented script, and only the text box says it in English.
+Before each battle she deals three face down on her plum velvet table, and you turn one over. During the battle a small card in the
+corner shows which rule holds. The back is pale with her gold spot, as in her hand. The World is hers alone: all three of her
+cards at once, in her own battle.
+
+| | Card | Pokémon | Rule |
+|---|---|---|---|
+| 0 | The Fool | Psyduck | Wonder Room: every Pokémon's Defence and Sp. Def swap |
+| I | The Magician | Alakazam | Magic Room: held items do nothing |
+| II | The High Priestess | Xatu | Psychic Terrain |
+| III | The Empress | Bellossom | Grassy Terrain |
+| IV | The Emperor | Tyranitar | A sandstorm |
+| V | The Hierophant | Claydol | Gravity: nothing flies or levitates, and moves hit more often |
+| VI | The Lovers | Luvdisc | Every Pokémon gets back a little HP each turn |
+| VII | The Chariot | Rapidash | Sometimes a Pokémon moves first, out of turn |
+| VIII | Strength | Machamp | Critical hits come twice as often |
+| IX | The Hermit | Shuckle | Nobody can switch out |
+| X | Wheel of Fortune | Spinda | A new card is turned every three turns |
+| XIII | Death | Banette | A Perish Song on the first turn |
+| XVI | The Tower | Bronzong | Trick Room: the slowest move first |
+| XVII | The Star | Starmie | Misty Terrain |
+| XVIII | The Moon | Lunatone | Every move can miss |
+| XIX | The Sun | Solrock | Harsh sunlight |
+| XX | Judgement | Absol | Stat changes wear off at the end of each turn |
+| XXI | The World | Jirachi | Cassia's own card: all three of hers at once |
 
 **Still to choose:** her title in battle. "Pike Mistress" no longer fits; suggestions are **Fortune Teller**, **Casino Manager** or
 **Croupier**. And whether your own team or rentals are used (C is rentals; A and B could be either).
@@ -74,6 +103,6 @@ Garden's seasons, which change a battle each turn (`src/orchid_battle.c`).
 
 ## What waits for what
 
-1. The owner picks a route for the gardens, a look and a name for the Head Gardener, and a challenge and a title for Cassia.
+1. ~~The owner picks a route, a look and a challenge.~~ A, B and A. Still to pick: the Head Gardener's name and Cassia's title in battle.
 2. Then: tile mockups of the gardens; the Head Gardener's second pass; screens for Cassia's challenge.
 3. Built in this order: the Head Gardener into the Brain slot (so nothing is left without one), Cassia at the casino, then the gardens.
