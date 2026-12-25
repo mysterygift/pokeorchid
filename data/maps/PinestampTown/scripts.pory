@@ -804,10 +804,14 @@ script PinestampTown_EventScript_TycoonShowdown {
     message(format("Grand Table has packed up and gone!"))
     waitfanfare
     waitmessage
-    msgbox(format("There's something in the grass, where the tycoon was standing."))
-    giveitem(ITEM_CARD_KEY)
-    if (var(VAR_RESULT) == TRUE) {
-        msgbox(format("“Grand Juran Hotel & Casino.”\nBut the sign in Juran City says it hasn't opened yet…"))
+    // the player may already have one, from the dinner at Changu City Hall
+    checkitem(ITEM_CARD_KEY)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("There's something in the grass, where the tycoon was standing."))
+        giveitem(ITEM_CARD_KEY)
+        if (var(VAR_RESULT) == TRUE) {
+            msgbox(format("“Grand Juran Hotel & Casino.”\nBut the sign in Juran City says it hasn't opened yet…"))
+        }
     }
     release
     end

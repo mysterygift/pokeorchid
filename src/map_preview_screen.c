@@ -13,6 +13,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "region_map.h"
+#include "rtc.h"
 #include "script.h"
 #include "string_util.h"
 #include "constants/region_map_sections.h"
@@ -211,6 +212,18 @@ static const u8 sBattleFactoryMapPreviewTilemap[] = INCBIN_U8("graphics/map_prev
 static const u8 sBattleMarketMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/battle_market/tiles.png", ".gbapal");
 static const u8 sBattleMarketMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/battle_market/tiles.png", ".4bpp.smol");
 static const u8 sBattleMarketMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/battle_market/tilemap.bin.smolTM");
+static const u8 sBattleResortMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/battle_resort/tiles.png", ".gbapal");
+static const u8 sBattleResortMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/battle_resort/tiles.png", ".4bpp.smol");
+static const u8 sBattleResortMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/battle_resort/tilemap.bin.smolTM");
+static const u8 sResortBoardwalkMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/resort_boardwalk/tiles.png", ".gbapal");
+static const u8 sResortBoardwalkMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/resort_boardwalk/tiles.png", ".4bpp.smol");
+static const u8 sResortBoardwalkMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/resort_boardwalk/tilemap.bin.smolTM");
+static const u8 sNightSafariDayMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/night_safari_day/tiles.png", ".gbapal");
+static const u8 sNightSafariDayMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/night_safari_day/tiles.png", ".4bpp.smol");
+static const u8 sNightSafariDayMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/night_safari_day/tilemap.bin.smolTM");
+static const u8 sNightSafariNightMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/night_safari/tiles.png", ".gbapal");
+static const u8 sNightSafariNightMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/night_safari/tiles.png", ".4bpp.smol");
+static const u8 sNightSafariNightMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/night_safari/tilemap.bin.smolTM");
 
 // Orchid's own previews. The pictures come from dev_scripts/map_previews (install.py). The FRLG ones are kept, out of
 // the ROM, in graphics/map_preview/frlg_originals.
@@ -606,6 +619,27 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilemapptr = sBattleMarketMapPreviewTilemap,
         .palptr = sBattleMarketMapPreviewPalette
     },
+    [MPS_BATTLE_RESORT] = {
+        .mapsec = MAPSEC_BATTLE_RESORT,
+        .tilesptr = sBattleResortMapPreviewTiles,
+        .tilemapptr = sBattleResortMapPreviewTilemap,
+        .palptr = sBattleResortMapPreviewPalette
+    },
+    [MPS_RESORT_BOARDWALK] = {
+        .mapsec = MAPSEC_RESORT_BOARDWALK,
+        .tilesptr = sResortBoardwalkMapPreviewTiles,
+        .tilemapptr = sResortBoardwalkMapPreviewTilemap,
+        .palptr = sResortBoardwalkMapPreviewPalette
+    },
+    [MPS_NIGHT_SAFARI] = {
+        .mapsec = MAPSEC_NIGHT_SAFARI,
+        .tilesptr = sNightSafariDayMapPreviewTiles,
+        .tilemapptr = sNightSafariDayMapPreviewTilemap,
+        .palptr = sNightSafariDayMapPreviewPalette,
+        .nightTilesptr = sNightSafariNightMapPreviewTiles,
+        .nightTilemapptr = sNightSafariNightMapPreviewTilemap,
+        .nightPalptr = sNightSafariNightMapPreviewPalette
+    },
 };
 
 static const struct WindowTemplate sMapNameWindow = {
@@ -846,13 +880,23 @@ void MapPreview_LoadGfx(mapsec_u8_t mapsec)
 
     if (idx != MPS_COUNT)
     {
-        ResetTempTileDataBuffers();
-        if (sMapPreviewScreenData[idx].usesAllPalettes)
-            LoadPalette(sMapPreviewScreenData[idx].palptr, BG_PLTT_ID(0), 16 * PLTT_SIZE_4BPP);
-        else
-            LoadPalette(sMapPreviewScreenData[idx].palptr, BG_PLTT_ID(13), 3 * PLTT_SIZE_4BPP);
+        const struct MapPreviewScreen *preview = &sMapPreviewScreenData[idx];
+        const void *tiles = preview->tilesptr, *tilemap = preview->tilemapptr, *pal = preview->palptr;
+        enum TimeOfDay time = GetTimeOfDay();
 
-        DecompressAndCopyTileDataToVram(0, sMapPreviewScreenData[idx].tilesptr, 0, 0, 0);
+        if (preview->nightTilesptr != NULL && (time == TIME_EVENING || time == TIME_NIGHT)) // from evening to dawn
+        {
+            tiles = preview->nightTilesptr;
+            tilemap = preview->nightTilemapptr;
+            pal = preview->nightPalptr;
+        }
+        ResetTempTileDataBuffers();
+        if (preview->usesAllPalettes)
+            LoadPalette(pal, BG_PLTT_ID(0), 16 * PLTT_SIZE_4BPP);
+        else
+            LoadPalette(pal, BG_PLTT_ID(13), 3 * PLTT_SIZE_4BPP);
+
+        DecompressAndCopyTileDataToVram(0, tiles, 0, 0, 0);
         if (GetBgTilemapBuffer(0) == NULL)
         {
             SetBgTilemapBuffer(0, Alloc(BG_SCREEN_SIZE));
@@ -862,7 +906,7 @@ void MapPreview_LoadGfx(mapsec_u8_t mapsec)
         {
             sAllocedBg0TilemapBuffer = FALSE;
         }
-        CopyToBgTilemapBuffer(0, sMapPreviewScreenData[idx].tilemapptr, 0, 0x000);
+        CopyToBgTilemapBuffer(0, tilemap, 0, 0x000);
         CopyBgTilemapBufferToVram(0);
     }
 }

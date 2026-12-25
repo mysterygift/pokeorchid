@@ -18,7 +18,7 @@ script ChanguCity_EventScript_GymSign {
 }
 
 script ChanguCity_EventScript_Sign3 {
-    msgbox(format("CHANGU BUSINESS PARK\nOffices to let."), MSGBOX_SIGN)
+    msgbox(format("CHANGU CITY HALL\nOpen every day. Permit desk on the ground floor."), MSGBOX_SIGN)
 }
 
 script ChanguCity_EventScript_Npc1 {

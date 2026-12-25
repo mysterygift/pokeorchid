@@ -14689,14 +14689,14 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_SecretKey,
     },
 
-    [ITEM_BIKE_VOUCHER] =
+    [ITEM_IMPORT_LICENSE] =
     {
-        .name = ITEM_NAME("Bike Voucher"),
+        .name = ITEM_NAME("Import License"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A voucher for\n"
-            "obtaining a bicycle\n"
-            "from the Bike Shop."),
+            "Lets the Champion\n"
+            "bring Pokémon from\n"
+            "Sevii and Holon home."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,

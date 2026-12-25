@@ -1,0 +1,141 @@
+// Changu City Hall, the ground floor (docs/orchid/story_plan.md, section 3; dev_scripts/g3_city_hall/install.py lays the map).
+// Clerks at three windows, people queueing for things that have nothing to do with the player, the noticeboard, the
+// petition's result on the wall, and the Permit desk. The Champion's Import License is given here.
+
+mapscripts ChanguCity_CityHall_1F_MapScripts {}
+
+// ---- The clerks' windows (each clerk, and the counter in front of them) ----
+
+script ChanguCity_CityHall_1F_EventScript_ClerkBirths {
+    lock
+    msgbox(format("Window one: births, marriages, and new Trainers registering their first Pokémon.\pPlease wait for your number to be called."))
+    release
+}
+
+script ChanguCity_CityHall_1F_EventScript_ClerkLicences {
+    lock
+    msgbox(format("Window two: licences. Fishing, hawker stalls, taxis, and anyone wanting to keep a Pokémon bigger than a Snorlax in a flat."))
+    release
+}
+
+script ChanguCity_CityHall_1F_EventScript_ClerkRates {
+    lock
+    if (var(VAR_WATER_PLANT_STATE) >= WATER_PLANT_PETITION && var(VAR_WATER_PLANT_STATE) < WATER_PLANT_OPEN) {
+        msgbox(format("Window three: rates and water bills. Yes, the water limits are still on. No, I can't turn your tap back up."))
+    } else {
+        msgbox(format("Window three: rates and water bills. Pay before the end of the month, or I'll have to send you a very polite letter."))
+    }
+    release
+}
+
+// ---- The queue ----
+
+script ChanguCity_CityHall_1F_EventScript_Kittens {
+    msgbox(format("My Skitty had five kittens. The clerk says they each need a form. I've only got four pens."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_1F_EventScript_WaterBill {
+    msgbox(format("My water bill says I used a swimming pool's worth last month. I live alone with a Lotad!"), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_1F_EventScript_FishingLicence {
+    msgbox(format("I've fished off Wavebreak for forty years, and now they want a licence. I'll get one, but I won't like it."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_1F_EventScript_Wedding {
+    msgbox(format("We're getting married next month! I'm booking the room upstairs for the dinner. My fiancé is parking the car."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_1F_EventScript_Errand {
+    msgbox(format("Mum sent me to queue for her. I've been here since lunch. I think she's gone shopping."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_1F_EventScript_LostBoot {
+    msgbox(format("I'm here for lost property. I left a boot on the train to Faber. Just the one. Don't ask."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_1F_EventScript_NoticeReader {
+    msgbox(format("I read the noticeboard every week. Somebody's always lost a Pokémon, or found one."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_1F_EventScript_Waiting {
+    msgbox(format("We're waiting for my dad. He's in the queue for something boring."), MSGBOX_NPC)
+}
+
+// ---- On the walls ----
+
+script ChanguCity_CityHall_1F_EventScript_Noticeboard {
+    if (flag(FLAG_BADGE07_GET) && !flag(FLAG_CITY_HALL_KEY_CARD)) {
+        msgbox(format("TONIGHT, 3F: a dinner for the water fund. Guests by invitation. The public gallery is open as usual on 2F."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("LOST: a Zigzagoon, answers to “Biscuit”. FOUND: one boot, on the train from Faber. COUNCIL: Tuesdays, 2F, all welcome."), MSGBOX_SIGN)
+    }
+}
+
+script ChanguCity_CityHall_1F_EventScript_Petition {
+    if (var(VAR_WATER_PLANT_STATE) < WATER_PLANT_APPROVED) {
+        msgbox(format("A gold frame on the wall. The card inside says it's being kept for the result of the water petition."), MSGBOX_SIGN)
+        end
+    }
+    callnative(WaterPetition_GetResult)
+    if (var(VAR_RESULT) == WATER_PETITION_REFUSED) {
+        msgbox(format("The water petition's result, framed. The vote didn't pass, and the signatures fill nine pages."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("The water petition's result, framed. The vote passed: three wells. The signatures fill nine pages."), MSGBOX_SIGN)
+    }
+}
+
+script ChanguCity_CityHall_1F_EventScript_Painting {
+    msgbox(format("A painting lent by the museum in Corral City. Somebody has stuck a note on the frame: “Please don't touch.”"), MSGBOX_SIGN)
+}
+
+script ChanguCity_CityHall_1F_EventScript_PortraitMayor {
+    msgbox(format("A portrait of the mayor of Changu, smiling as if there were no queue at all."), MSGBOX_SIGN)
+}
+
+// ---- The Permit desk: your Permit and your Pass, and the Champion's Import License ----
+
+script ChanguCity_CityHall_1F_EventScript_PermitClerk {
+    lock
+    if (flag(FLAG_SYS_GAME_CLEAR)) {
+        checkitem(ITEM_IMPORT_LICENSE)
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(format("Clerk: The new Champion, at my desk! Congratulations.\pOne of the Champion's privileges is an Import License. Pokémon you catch on the Sevii Islands, or in Holon, may come home to Tosa with you."))
+            giveitem(ITEM_IMPORT_LICENSE)
+            if (var(VAR_RESULT) == FALSE) {
+                msgbox(format("Clerk: Your bag's full. Come back when there's room, and I'll have it ready."))
+                release
+                end
+            }
+            msgbox(format("Clerk: The Sailor at Wavebreak will ask to see it before you sail."))
+        }
+    }
+    msgbox(format("Clerk: This is the Permit desk. I can look over your Trainer's Permit for you, and stamp it."))
+    if (flag(FLAG_SYS_FRONTIER_PASS)) {
+        message(format("Clerk: Which shall I look at?"))
+        waitmessage
+        dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Permit", "Pass", "No, thanks")
+    } else {
+        message(format("Clerk: Shall I look at your Permit?"))
+        waitmessage
+        dynmultichoice(0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, "Permit", "No, thanks")
+        if (var(VAR_RESULT) == 1) {
+            setvar(VAR_RESULT, 2)
+        }
+    }
+    closemessage
+    if (var(VAR_RESULT) == 0) {
+        fadescreen(FADE_TO_BLACK)
+        callnative(CityHall_ShowPermit)
+        waitstate
+        msgbox(format("Clerk: All in order. Every badge where it should be."))
+    } elif (var(VAR_RESULT) == 1) {
+        fadescreen(FADE_TO_BLACK)
+        callnative(CityHall_ShowPass)
+        waitstate
+        msgbox(format("Clerk: Plenty of stamps. You do get about!"))
+    } else {
+        msgbox(format("Clerk: Come back any time. We're open every day."))
+    }
+    release
+}

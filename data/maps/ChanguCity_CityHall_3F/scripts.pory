@@ -1,0 +1,105 @@
+// Changu City Hall, 3F: the function room and its washroom (docs/orchid/story_plan.md, section 3).
+// After Larry's Badge there's a dinner for the water fund here, with the Tycoons among the guests. A casino patron leaves a
+// key card in the washroom: it opens the Juran casino's side door, a way in that doesn't need the farm (src/juran_casino.c).
+// Once the card is found the dinner is over, and the room is empty, as it is on other days.
+//   FLAG_TEMP_1  hides the guests
+//   FLAG_TEMP_2  hides the key card
+// G8 rewrites the Tycoons' lines for the evening.
+
+mapscripts ChanguCity_CityHall_3F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        if (!flag(FLAG_BADGE07_GET) || flag(FLAG_CITY_HALL_KEY_CARD)) {
+            setflag(FLAG_TEMP_1)
+            setflag(FLAG_TEMP_2)
+        }
+    }
+}
+
+// ---- The evening ----
+
+script ChanguCity_CityHall_3F_EventScript_Quek {
+    msgbox(format("Quek: Thank you for coming! Tosa's going to need every drop of water it can get.\pTonight pays for pumps, pipes, and a great many forms."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_3F_EventScript_Lee {
+    msgbox(format("Lee: Every hotel in Tosa needs water. I've bought a whole table, and I expect to be thanked for it."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_3F_EventScript_Pak {
+    msgbox(format("Pak: The fund keeps its account with my bank, naturally. I like to see a cheque written in person."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_3F_EventScript_Choi {
+    msgbox(format("Choi: When the taps run dry, ships bring the water. I came to see who's paying for them."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_3F_EventScript_GuestTable {
+    msgbox(format("Three Tycoons at one dinner! I've been trying to get a photo with one all night."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_3F_EventScript_GuestSpeech {
+    msgbox(format("There'll be speeches after the dessert. I've sat through enough of them to know when to leave."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_3F_EventScript_GuestFood {
+    msgbox(format("The satay's gone already. It's always the satay."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_3F_EventScript_Cook {
+    msgbox(format("Help yourself! Every plate tonight is in aid of the water fund, so have two."), MSGBOX_NPC)
+}
+
+script ChanguCity_CityHall_3F_EventScript_Patron {
+    lock
+    faceplayer
+    msgbox(format("Huh? I was just… washing my hands. Lovely evening. Must dash. Busy night at the tables."))
+    closemessage
+    applymovement(VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection)
+    waitmovement(0)
+    release
+}
+
+script ChanguCity_CityHall_3F_EventScript_KeyCard {
+    lock
+    checkitem(ITEM_CARD_KEY)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("A key card on the floor by the basins. “Grand Juran Hotel & Casino”, the same as yours.\pYou hand it in to the cook on your way out."))
+    } else {
+        msgbox(format("Something's been dropped by the basins."))
+        giveitem(ITEM_CARD_KEY)
+        if (var(VAR_RESULT) == FALSE) {
+            release
+            end
+        }
+        msgbox(format("“Grand Juran Hotel & Casino.”\nThe man by the mirror said something about the tables…"))
+    }
+    setflag(FLAG_CITY_HALL_KEY_CARD)
+    removeobject(VAR_LAST_TALKED)
+    release
+}
+
+// ---- The room ----
+
+script ChanguCity_CityHall_3F_EventScript_Buffet {
+    if (flag(FLAG_BADGE07_GET) && !flag(FLAG_CITY_HALL_KEY_CARD)) {
+        msgbox(format("Rice, satay, chilli crab and a very tall jelly. A card says “In aid of the water fund”."), MSGBOX_SIGN)
+    } else {
+        msgbox(format("A long table with a white cloth. It's booked for a wedding next month."), MSGBOX_SIGN)
+    }
+}
+
+script ChanguCity_CityHall_3F_EventScript_Painting {
+    msgbox(format("A painting of the old harbour at Tosa Port, before the cranes came."), MSGBOX_SIGN)
+}
+
+script ChanguCity_CityHall_3F_EventScript_Portrait {
+    msgbox(format("A portrait of the mayor who built City Hall. He's pointing at the ceiling, very proudly."), MSGBOX_SIGN)
+}
+
+script ChanguCity_CityHall_3F_EventScript_Basins {
+    msgbox(format("Two basins and a big mirror. The taps turn off by themselves, to save water."), MSGBOX_SIGN)
+}
+
+script ChanguCity_CityHall_3F_EventScript_Cubicle {
+    msgbox(format("A cubicle. It's free."), MSGBOX_SIGN)
+}

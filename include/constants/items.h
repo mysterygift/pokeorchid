@@ -912,7 +912,7 @@ enum __attribute__((packed)) Item
     ITEM_PARCEL = 746,
     ITEM_OAKS_PARCEL = ITEM_PARCEL, // Pre-Gen IV name
     ITEM_SECRET_KEY = 747,
-    ITEM_BIKE_VOUCHER = 748,
+    ITEM_IMPORT_LICENSE = 748, // Orchid: was Bike Voucher. Changu City Hall gives it to the Champion; the Sailor wants it for Sevii and Holon
     ITEM_GOLD_TEETH = 749,
     ITEM_CARD_KEY = 750,
     ITEM_LIFT_KEY = 751,

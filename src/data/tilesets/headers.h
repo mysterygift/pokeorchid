@@ -3103,6 +3103,30 @@ const struct Tileset gTileset_TVStudio =
     .callback = NULL,
 };
 
+// Orchid: Changu City's copy of gTileset_TosaPort with City Hall; dev_scripts/g3_city_hall/install.py
+const struct Tileset gTileset_ChanguCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguCity,
+    .palettes = gTilesetPalettes_ChanguCity,
+    .metatiles = gMetatiles_ChanguCity,
+    .metatileAttributes = gMetatileAttributes_ChanguCity,
+    .callback = NULL,
+};
+
+// Orchid: Inside Changu City Hall (primary gTileset_Building); dev_scripts/g3_city_hall/install.py
+const struct Tileset gTileset_ChanguCityHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChanguCityHall,
+    .palettes = gTilesetPalettes_ChanguCityHall,
+    .metatiles = gMetatiles_ChanguCityHall,
+    .metatileAttributes = gMetatileAttributes_ChanguCityHall,
+    .callback = NULL,
+};
+
 // Marlin Co.'s Deck on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
 const struct Tileset gTileset_MattShipDeck =
 {
