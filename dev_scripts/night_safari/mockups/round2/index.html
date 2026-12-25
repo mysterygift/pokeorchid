@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Safari, round 2</title>
+<meta name="claude:search" content="Mockups for redrawing the Night Safari's five outdoor trails in a Gen 3 Pokémon fan game: each map before and after, a night preview, the new pieces, and a proposal for berry feeders and swaying bridges. A design review page with pixel-art map renders and decisions to pick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#0d1626);--band:light-dark(#e6e0cf,#14223a);--ink:light-dark(#18202c,#e9edf3);--soft:light-dark(#4a5563,#a9b4c4);--lamp:light-dark(#9a6a00,#f8c828);--leaf:light-dark(#2f7a3a,#7fd38a);--line:light-dark(#cfc7b2,#263856)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3.2vw,34px);margin-top:.2em}h3{font-size:19px}
+a{color:var(--lamp)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:#0d1626;color:#e9edf3;padding:28px 0 32px}
+header .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+header p{color:#c3cbd8;max-width:60ch}
+header .lead{font-size:18px;color:#e9edf3}
+header img{width:100%;border-radius:6px;image-rendering:pixelated;box-shadow:0 0 0 1px #263856}
+.k{color:#f8c828}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{text-decoration:none;color:var(--soft);font-weight:600;font-size:15px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2;justify-content:center}}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--band)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.pick div{border-top:3px solid var(--lamp);padding-top:10px}
+.pick b{display:block;font-family:Outfit,Inter,sans-serif;font-size:17px}
+.map{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+ul{padding-left:1.1em;margin:.3em 0}li{margin:.25em 0}
+.shot{overflow-x:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line);background:#1c1e26}
+.shot img{display:block;image-rendering:pixelated;max-width:none;height:auto}
+.shot.fit img{width:100%;max-width:100%}
+.key{font-size:13px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Outfit,Inter,sans-serif;font-weight:600}
+.big{display:flex;flex-wrap:wrap;gap:28px;margin:10px 0 4px}
+.big div{font-size:14px;color:var(--soft)}.big b{display:block;font:700 34px/1 Outfit,Inter,sans-serif;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.steps div{background:var(--bg);padding:12px 14px;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.steps b{color:var(--leaf)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:800px){header .grid,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap grid">
+    <div>
+      <h1>Night Safari, round 2</h1>
+      <p class="lead">The Plaza cleaned up, the waterfalls gone, the Grove left as it is, and a V2 of every new piece beside its V1 for you to pick.</p>
+      <p>Nothing is installed. Every map below is drawn by the same code that will build it, from General's own hills and water, pieces borrowed from Tosa Reserve and the Battle Garden, and a few new pieces. Pick per map: <span class="k">keep</span>, <span class="k">change</span> (say what) or <span class="k">redo</span>.</p>
+    </div>
+    <img src="night_Plaza.png" alt="The Plaza at night: lamps glowing along the tram roads, the lookout and its pond, the lodge and the tram stop">
+  </div>
+</header>
+<nav class="scroll">
+  <a href="#decide">To decide</a><a href="#plaza">Plaza</a><a href="#riverbank">Riverbank</a><a href="#rainforest">Rainforest</a><a href="#grassland">Grassland</a><a href="#ridge">Ridge</a><a href="#feeders">Feeders</a><a href="#bridges">Bridges</a><a href="#pieces">V1 or V2</a><a href="#budget">Budget</a>
+</nav>
+
+<section id="decide" class="alt"><div class="wrap">
+  <h2>What I need from you</h2>
+  <div class="pick">
+    <div><b>Each piece</b>V1 or V2: the road, the lamp, the feeder, the bridge and its landings, the tram.</div>
+    <div><b>Each map</b>Keep, change or redo. Sizes grow a little (the Plaza to 36×28, the trails to about 44×36), so the trails have room to wind.</div>
+    <div><b>Feeders</b>The rules (which berry draws what, how long it lasts) and the feeder-only Pokémon on each trail.</div>
+    <div><b>Falling off a bridge</b>Put back at the start, as in the Power Plant (works today), or drop to the ground below (new code).</div>
+  </div>
+  <p><b>Changed in round 2, from your notes:</b></p>
+  <ul>
+    <li>The Plaza is cleaned up. Pieces drawn on grass no longer stand on rock: the bench, the bushes, the small rocks, and a lamp on the lookout. The bushes and small pines that were cut off at the top are gone, replaced by flowers and whole trees. Lone trees now use the forest's own trees, so they sit on the lawn with a round shadow and no dark square. Trees beside a sand path no longer repeat a strip of sand, and the pool's bank no longer cuts into the path.</li>
+    <li>The small rock has the same grassy square on every trail, so it's left off hilltops everywhere.</li>
+    <li>All three waterfalls are gone: the Plaza's, the Riverbank's and the Ridge's. Their pools stay as ponds.</li>
+    <li>Smugglers' Grove stays exactly as it is in the game today, and is no longer part of the rework.</li>
+    <li>Every new piece now has a V2 beside its V1, and the maps below are drawn with V2. Pick V1 or V2 for each piece, or mix them.</li>
+  </ul>
+  <p class="key">Markers on the after maps: N person, I item, h hidden item, T tram drop-off, W door, b berry tree, ! story cell, R rare patch. The before maps are today's.</p>
+</div></section>
+
+<section id="plaza"><div class="wrap map">
+  <h2>Plaza: a tram terminus, cleaned up</h2>
+  <div class="cols">
+    <ul>
+      <li>Lamp-lined tram roads run out to the Rainforest, the Riverbank and the Grassland, with a tram bay and a parked tram outside the lodge.</li>
+      <li>The thatched tram stop stands beside the bay, with a lotus pool behind it.</li>
+      <li>In the north-west, a rocky lookout with a boulder on top looks down on a lily pond, reached by a short stair.</li>
+      <li>The berry garden and the gardener move to the north-east, by the trail map.</li>
+      <li>The lodge (the Gate) and the Rest House keep their buildings and doors, now on a forecourt with orchid beds.</li>
+    </ul>
+    <p class="key">The Plaza has no wild Pokémon, so it has no feeders. Its people move to the marked spots.</p>
+  </div>
+  <div class="shot"><img src="Plaza.png" alt="Plaza before and after" width="1118"></div>
+</div></section>
+
+<section id="riverbank" class="alt"><div class="wrap map">
+  <h2>Riverbank: a river that cuts off a far bank</h2>
+  <div class="cols">
+    <ul>
+      <li>The river comes in from the north, spreads into a lagoon with willows, flowering lilies and reeds, and leaves to the south.</li>
+      <li>The far bank lies across the river. Its knoll and a rare grass patch behind it are reached by a swaying bridge from the east hill, or by Surf.</li>
+      <li>The east hill has a lookout in two steps, with a pond at its foot.</li>
+      <li>A boardwalk goes out over the lagoon to the fisherman's deck.</li>
+      <li>The tram road loops round to its stop. Feeders stand in the far bank's grass and in the south-east meadow.</li>
+    </ul>
+    <div class="shot fit"><img src="night_Riverbank.png" alt="Riverbank at night"></div>
+  </div>
+  <div class="shot"><img src="Riverbank.png" alt="Riverbank before and after" width="1310"></div>
+</div></section>
+
+<section id="rainforest"><div class="wrap map">
+  <h2>Rainforest: jungle canopy and a treetop walk</h2>
+  <div class="cols">
+    <ul>
+      <li>General's jungle canopy (the Battle Garden's look) replaces the round trees, so this trail feels unlike the others.</li>
+      <li>The trails wind and branch through ferns and long grass into three clearings.</li>
+      <li>The two hills are joined by a treetop walk over the canopy. The east hilltop has a glade of its own and an item.</li>
+      <li>A stream runs south through the middle clearing, with a small bridge across it.</li>
+      <li>The north gap to the Grove stays at (24–25, 0–1), where the lookouts stand now. The tram stop is on the road that runs on to the Ridge.</li>
+    </ul>
+    <div class="shot fit"><img src="night_Rainforest.png" alt="Rainforest at night"></div>
+  </div>
+  <div class="shot"><img src="Rainforest.png" alt="Rainforest before and after" width="1374"></div>
+</div></section>
+
+<section id="grassland" class="alt"><div class="wrap map">
+  <h2>Grassland: open plains with terraces</h2>
+  <div class="cols">
+    <ul>
+      <li>A rock terrace in two steps runs along the north, with ledges to hop down onto the road. A mesa in the north-east has a rare patch on top.</li>
+      <li>The tram loops round a fenced paddock with a pool, a tree and a boulder.</li>
+      <li>There are two big grass fields, a watering hole, and lone trees and boulders across the plain.</li>
+      <li>The path up to the Ridge leaves from the top at x 34–35.</li>
+    </ul>
+    <div class="shot fit"><img src="night_Grassland.png" alt="Grassland at night"></div>
+  </div>
+  <div class="shot"><img src="Grassland.png" alt="Grassland before and after" width="1438"></div>
+</div></section>
+
+<section id="ridge"><div class="wrap map">
+  <h2>Ridge: foothills in three steps, and a gorge</h2>
+  <div class="cols">
+    <ul>
+      <li>The west massif climbs in three steps by switchback stairs, with a tarn at its foot.</li>
+      <li>A gorge of forest divides it from the east massif, which rings a hidden meadow (the rare patch).</li>
+      <li>Two swaying bridges cross the gorge. The high one has gusts and lands on the meadow's rim.</li>
+      <li>The road from the Rainforest ends at the foot of the massif. The path down to the Grassland leaves from the bottom.</li>
+    </ul>
+    <div class="shot fit"><img src="night_Ridge.png" alt="Ridge at night"></div>
+  </div>
+  <div class="shot"><img src="Ridge.png" alt="Ridge before and after" width="1310"></div>
+</div></section>
+
+
+<section id="feeders"><div class="wrap">
+  <h2>Feeders: the berry decides who comes</h2>
+  <p>There are eight feeders, two on each of the four trails with wild Pokémon. Each one sits at the edge of its own patch of grass.</p>
+  <div class="steps">
+    <div><b>Put one in.</b> Face the feeder and press A. The Bag opens on Berries. The berry is used up, and the tray shows berries.</div>
+    <div><b>Type berries draw their type.</b> A berry that resists a type (Kasib for Ghost, Colbur for Dark, Occa for Fire and so on, all 18) brings that type out in this patch.</div>
+    <div><b>Other berries draw more.</b> Oran, Sitrus, Pecha and the rest double how often Pokémon appear in the patch, and don't change which ones.</div>
+    <div><b>Five visitors.</b> A berry feeds five Pokémon, then the tray is empty. Every feeder empties when the visit ends (leaving, or out of steps or balls).</div>
+  </div>
+  <h3 style="margin-top:22px">Who comes</h3>
+  <p>In a stocked patch, half the Pokémon you meet are drawn by the berry. They come from the trail's own Pokémon of that type, plus a few that only ever come to feeders. If nothing on that trail has the type, nothing comes and the berry stays put. My proposal for the feeder-only Pokémon, all Lv 32–36:</p>
+  <div class="scroll"><table>
+    <tr><th>Trail</th><th>Only at feeders</th><th>Rare patch (reached by bridge)</th></tr>
+    <tr><td>Riverbank</td><td>Lombre, Masquerain, Toxicroak, Quagsire, Araquanid, Lumineon</td><td>Far bank: Bellibolt, Golisopod</td></tr>
+    <tr><td>Rainforest</td><td>Shiinotic, Ariados, Oranguru, Noctowl, Swoobat, Toucannon</td><td>Hilltop glade: Komala, Gourgeist</td></tr>
+    <tr><td>Grassland</td><td>Liepard, Stantler, Girafarig, Zorua, Noibat, Morpeko</td><td>Mesa: Musharna, Drapion</td></tr>
+    <tr><td>Ridge</td><td>Sneasel, Absol, Murkrow, Rockruff (Midnight), Clefairy, Mienfoo</td><td>Hidden meadow: Glimmora, Chimecho</td></tr>
+  </table></div>
+  <p>The rare patches work like a feeder that is always full. Every Pokémon met there comes from the trail's rarest two.</p>
+  <h3>How it's saved</h3>
+  <ul>
+    <li>You can't save during a Safari visit, since there's no Save on the Safari menu, but the feeders still go into save variables so nothing is lost between trails.</li>
+    <li>Each feeder takes 8 bits: which berry it holds (5 bits) and how many visitors are left (3 bits). That makes four variables.</li>
+    <li>They come from the Trick House's unused variables, which nothing in Orchid reads or writes: <code>VAR_TRICK_HOUSE_PUZZLE_1_STATE</code> to <code>_4_STATE</code> (0x40AB–0x40AE), renamed <code>VAR_NIGHT_SAFARI_FEEDERS_1</code> to <code>_4</code>. No flags are needed.</li>
+    <li>The game reads the code for each patch's berry when it rolls a wild encounter, beside today's Safari check in <code>wild_encounter.c</code>.</li>
+    <li>When a trail loads, its feeders show full or empty from the variables.</li>
+  </ul>
+  <p class="key">The hint stays short: a ranger by the first feeder says, "Pokémon here have favourite berries."</p>
+</div></section>
+
+<section id="bridges" class="alt"><div class="wrap">
+  <h2>Swaying bridges between the hills</h2>
+  <ul>
+    <li>They use the Power Plant's beams (<code>src/beams.c</code>) unchanged: <code>MB_BEAM_ACROSS</code>, and <code>MB_BEAM_ACROSS_WINDY</code> for the Ridge's high crossing.</li>
+    <li>They're drawn as plank and rope bridges, low in the square and hanging 3 px into the square below, as the beams do. The squares below are canopy, river or gorge, never props.</li>
+    <li>Each end lands on the hilltop itself: the bridge sizes itself to run between the two nearest walkable summits, and a plank landing with two posts set in stones sits on the rock at each end.</li>
+    <li>There are four: Riverbank (over the river), Rainforest (the treetop walk) and two on the Ridge. Each leads to an item or a rare patch.</li>
+    <li>Falling, today: the player is put back at the bridge's start. The other option is to land on the ground below, by writing <code>Task_FallOffBeam</code>'s missing part, so you'd be in the river or the gorge and walk back.</li>
+  </ul>
+  <h3>Roads, trams and lamps</h3>
+  <ul>
+    <li>The tram drops you at a thatched stop on each trail. The Gate's drop-off points move to the T marks, and the Ridge is now reached by road through the Rainforest.</li>
+    <li>The lamps' glass glows at night through the day-and-night palette list, the same way Tosa Port's jetty lamps do.</li>
+  </ul>
+</div></section>
+
+<section id="pieces"><div class="wrap">
+  <h2>V1 or V2: the perspective pass on each new piece</h2>
+  <p>V2 draws each piece as a solid seen from above, lit from the top left, with coloured outlines and flat shading, using the same palettes and the same number of cells. Each pair below is the same spot on a real map, at 3x.</p>
+  <div class="cols">
+    <ul>
+      <li><b>Road:</b> the kerbs are laid in stones with joints. The north kerb shows its face dropping to the road and shades the asphalt under it, and the west kerb shades the asphalt to its right. The asphalt itself is quieter.</li>
+      <li><b>Lamp:</b> the cap and plinth are rounded and seen from above, and the post is a cylinder lit on the left. There's no grass baked into its foot, so it stands on a road or sand as well as on lawn.</li>
+      <li><b>Tram:</b> its whole canopy roof shows from above, with cut corners and ribs. You see the far benches through the open side, and the wheels are half hidden under the skirt, with a shadow on the asphalt.</li>
+    </ul>
+    <ul>
+      <li><b>Feeder:</b> a bird table with a ridged shingle roof. The tray's top shows in front of the roof posts, with its berries, and the post stands on a cross foot.</li>
+      <li><b>Bridge:</b> the deck shows from above, with its front edge. The rails stand above it, so the back rail shows over the deck and the front rail crosses it, with ties down to the planks.</li>
+      <li><b>Landings:</b> the deck matches the bridge's, and the posts are cylinders with lit caps, set in stones.</li>
+    </ul>
+  </div>
+  <h3>Road, lamps and the tram</h3>
+  <div class="shot"><img src="cmp_road.png" alt="V1 and V2 of the road, lamps and tram in the Plaza" width="1256"></div>
+  <h3>Feeder, empty and stocked</h3>
+  <div class="shot"><img src="cmp_feeder.png" alt="V1 and V2 of the feeder, empty and stocked" width="952"></div>
+  <h3>Swaying bridge and its landings</h3>
+  <div class="shot"><img src="cmp_bridge.png" alt="V1 and V2 of the bridge on the Ridge" width="1064"></div>
+  <h3>North-south bridge (not used on a map yet)</h3>
+  <div class="shot"><img src="cmp_bridge_ns.png" alt="V1 and V2 of the north-south bridge" width="424"></div>
+  <h3>Every piece on its own, 4x</h3>
+  <p class="key">V1</p>
+  <div class="shot"><img src="pieces_v1.png" alt="The V1 pieces" width="1500"></div>
+  <p class="key">V2</p>
+  <div class="shot"><img src="pieces_v2.png" alt="The V2 pieces" width="1500"></div>
+</div></section>
+
+<section id="budget" class="alt"><div class="wrap">
+  <h2>It fits in one new tileset</h2>
+  <p class="key">The counts are for the V2 pieces. V1 costs 2 tiles more.</p>
+  <div class="big">
+    <div><b>251</b>tiles of 496 (67 new, 184 borrowed)</div>
+    <div><b>106</b>metatiles outside General</div>
+    <div><b>8</b>of 7 secondary palettes today, 7 after one recolour</div>
+    <div><b>0</b>palette clashes</div>
+  </div>
+  <ul>
+    <li>The five maps would share a new secondary tileset, <code>gTileset_NightSafari</code>, on General. They only connect to each other, so no other map is affected.</li>
+    <li>Palettes: the two from Tosa Port for the lodge and the rest house, the two from Tosa Reserve, the Battle Garden's orchids, and the two new ones.</li>
+    <li>One recolour, not done yet, brings it to 7: the Battle Garden willows' water goes onto Tosa Reserve's blues, one colour for one. The Grove's crates no longer need one, since the Grove stays as it is.</li>
+  </ul>
+  <p>Not drawn yet: the Gate and the Rest House inside. I'd give the Rest House a layout of its own (it shares Route 116's today) with a trail map and plants, and add plants and a tram poster to the Gate. Those mockups come with round 2.</p>
+</div></section>
+</body>
+</html>

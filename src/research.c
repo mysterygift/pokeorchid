@@ -1,6 +1,7 @@
 // Orchid G7: Professor Palm's six quests. See include/research.h.
 #include "global.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "event_scripts.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -11,7 +12,9 @@
 #include "region_map.h"
 #include "research.h"
 #include "script.h"
+#include "sprite.h"
 #include "string_util.h"
+#include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/maps.h"
@@ -293,5 +296,89 @@ void Research_Update(void)
     {
         gSpecialVar_0x8004 = RESEARCH_BIT_SENG_CALL;
         ScriptContext_SetupScript(PalmQuests_EventScript_SengCall);
+    }
+}
+
+// ---- The Ranger corners (dev_scripts/g7_palm_quests/install_corners.py) ----
+// A clearing a Ranger opens after a quest: the hollow in North Tosa Reserve (the pond), the meadow in South Tosa Reserve
+// (the farm). Its grass and pond use the wild header right after the map's own (src/data/wild_encounters.json).
+static const struct { u16 map; u8 x0, y0, x1, y1; } sCorners[] = {
+    { MAP_NORTH_TOSA_RESERVE, 4, 89, 15, 97 },
+    { MAP_SOUTHTOSARESERVE, 32, 39, 45, 47 },
+};
+
+bool32 PalmQuests_InCorner(void)
+{
+    u32 i;
+    s16 x, y;
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    PlayerGetDestCoords(&x, &y);
+    x -= MAP_OFFSET;
+    y -= MAP_OFFSET;
+    for (i = 0; i < ARRAY_COUNT(sCorners); i++)
+    {
+        if (map == sCorners[i].map && x >= sCorners[i].x0 && x <= sCorners[i].x1 && y >= sCorners[i].y0 && y <= sCorners[i].y1)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Each corner's Ranger stands in its gap until Palm has heard that quest, then beside it (VAR_RESULT for the script)
+void PalmQuests_CornerOpen(void)
+{
+    gSpecialVar_Result = IsHeard(gSpecialVar_0x8004);
+}
+
+// ---- The findings wall in the Kantu Falls visitor centre (dev_scripts/g7_palm_quests/install_wall.py) ----
+// A pinned photo for each finding heard. The cards are tiles; the room has no palette to spare for six Pokemon, so each is
+// a still sprite in its own colours, between the cards' two layers, so that it only shows through its card's window.
+#include "data/palm_wall.h"
+
+static void SpriteCB_WallPhoto(struct Sprite *sprite)
+{
+}
+
+// ON_LOAD: the cards for the findings heard
+void PalmQuests_DrawWall(void)
+{
+    u32 r, c, heard = gSaveBlock3Ptr->researchClaimed & ((1u << PALM_QUEST_COUNT) - 1);
+
+    for (r = 0; r < PALM_WALL_ROWS; r++)
+    {
+        for (c = 0; c < PALM_WALL_COLS; c++)
+            MapGridSetMetatileIdAt(PALM_WALL_X0 + c + MAP_OFFSET, r + MAP_OFFSET, sPalmWallMetatiles[heard][r][c] | MAPGRID_IMPASSABLE);
+    }
+}
+
+// ON_RESUME (each time the room's sprites are made again): the Pokemon in them
+void PalmQuests_ShowWallPhotos(void)
+{
+    u32 i, j;
+    s16 x, y;
+
+    SetSpritePosToMapCoords(MAP_OFFSET, MAP_OFFSET, &x, &y);
+    for (i = 0; i < PALM_QUEST_COUNT; i++)
+    {
+        u8 spriteId;
+
+        if (!IsHeard(i))
+            continue;
+        for (j = 0; j < MAX_SPRITES; j++)
+        {
+            if (gSprites[j].inUse && gSprites[j].callback == SpriteCB_WallPhoto && gSprites[j].data[0] == (s16)i)
+                break;
+        }
+        if (j < MAX_SPRITES)
+            continue;
+        spriteId = CreateObjectGraphicsSprite(OBJ_EVENT_MON + sPalmWallPhotos[i].species, SpriteCB_WallPhoto,
+                                              x + sPalmWallPhotos[i].x, y + sPalmWallPhotos[i].y, 0);
+        if (spriteId == MAX_SPRITES)
+            continue;
+        gSprites[spriteId].data[0] = i;
+        gSprites[spriteId].oam.priority = 2;     // over the backdrop (bottom layer), under the card (top layer)
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        StartSpriteAnim(&gSprites[spriteId], 0);  // facing the room
+        gSprites[spriteId].animPaused = TRUE;
     }
 }

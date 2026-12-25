@@ -5,6 +5,7 @@ mapscripts NightSafari_RainforestTrail_MapScripts {
     }
     MAP_SCRIPT_ON_LOAD {
         call(NightSafari_RainforestTrail_EventScript_SetGap)
+        special(NightSafari_DrawFeeders)
     }
 }
 
@@ -52,10 +53,11 @@ script NightSafari_RainforestTrail_EventScript_SetGap {
 }
 
 script NightSafari_RainforestTrail_EventScript_CloseGap {
-    setmetatile(24, 0, 0x1D4, TRUE)
-    setmetatile(25, 0, 0x1D5, TRUE)
-    setmetatile(24, 1, 0x1DC, TRUE)
-    setmetatile(25, 1, 0x1DD, TRUE)
+    // the jungle round the gap (dev_scripts/night_safari)
+    setmetatile(24, 0, 0x0C6, TRUE)
+    setmetatile(25, 0, 0x0C6, TRUE)
+    setmetatile(24, 1, 0x0C6, TRUE)
+    setmetatile(25, 1, 0x0C6, TRUE)
     return
 }
 

@@ -1,5 +1,6 @@
 raw `
 SouthTosaReserve_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PalmQuests_EventScript_PlaceMeadowRanger
 	.byte 0
 
 SouthTosaReserve_EventScript_RouteSign::
