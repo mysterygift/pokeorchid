@@ -1,6 +1,6 @@
 # Sevii: the longer sea routes
 
-Status: **approved by the owner (25 December 2026), with their changes drawn in. Being built.** The overview and sheets below are the version to build.
+Status: **approved by the owner and built (25 December 2026).** The six maps are installed and proved in the emulator, and the branch has gone to dev-merger. The owner hasn't played them, and battle difficulty is untested. The overview and sheets below are what was built.
 
 The owner's words, 25 December 2026:
 
@@ -205,7 +205,7 @@ The owner's three sheets are in `dev_scripts/supplied_art/sevii_tilesets_2026-12
 
 Nothing that other sessions use changes.
 
-## When it's built
+## Checks (done 25 December 2026)
 
 - **Map files are edited only by script.** Run `rm build/emerald/data/maps.o` before `make` after any `map.bin` edit. Nothing is closed in Porymap.
 - **The headless emulator (`dev_scripts/mgba_headless/`) proves, on each map:**
@@ -214,6 +214,14 @@ Nothing that other sessions use changes.
   - nobody can get stuck in the shallows;
   - the joins line up: Five Island, Seven Island, Three Isle Port and Whirl Sea, plus C to C2 and D2 to D.
 - **Then both checkers and a clean build.** The tested commit goes to the dev-merger session.
+
+**Results:** all of the above passed.
+- The emulator run used a scratch test build that allows Surf and Dive without a party move, with no Trainer sight and no wild battles.
+- It crossed every route through every join, out and back, in both directions, and dived and surfaced at every dive area.
+- S7's sealed lagoons on A, B, C and D were reached from below and left again.
+- D's cave mouth leads into Soval Trench, and Down on the trench's arrow warp comes back. The story boulder shuts the mouth until `FLAG_SEVII_TRENCH_OPEN` is set.
+- `no_traps.py` shows every state reached from a join can get back to one.
+- Both `check_free.py` exit 0, and a clean build passes.
 
 ## Working round other sessions
 
