@@ -2,7 +2,7 @@
 
 A plan, written 25 December 2026, after four answers from the owner on the W7 mockups. It replaces the short version in `water_plant.md` ("Marlin Co. moves to the Industrial Park" and "The ship"), where the warehouse was one room and the ship four. Nothing here is built. Each puzzle gets proved by a program before its room is drawn, as the two plants' were.
 
-**Approved, 25 December 2026.** Asked "Do the W7 dungeon plans work for you as drawn?", the owner answered "Yes, go ahead". So the questions below are settled as drawn: four warehouse maps, one per unit; Inka Gym's cranes as they are, on the ship and in Unit 1; eight parts on the ship. Matt gets his own overworld sprite and an updated battle picture ("He's had a tough few years and should look more rugged"), drawn in another session; the sheets use a grunt until it's installed. The ship's length (question 3 under Part 2) is still open.
+**Approved, 25 December 2026.** Asked "Do the W7 dungeon plans work for you as drawn?", the owner answered "Yes, go ahead". So the questions below are settled as drawn: four warehouse maps, one per unit; Inka Gym's cranes as they are, on the ship and in Unit 1; eight parts on the ship. Matt gets his own overworld sprite and an updated battle picture ("He's had a tough few years and should look more rugged"), now on dev as `OBJ_EVENT_GFX_MATT` (palette tag 0x1177), and his battle picture is the owner's rugged option A on `TRAINER_PIC_AQUA_ADMIN_M`. The ship's Matt uses `OBJ_EVENT_GFX_MATT`, and so does every other place W7 puts him. The ship's length (question 3 under Part 2) is still open.
 
 ## What the owner asked for
 
@@ -102,7 +102,7 @@ Eight maps in `gMapGroup_Voyages`, which has five. The S.S. Tidal's own maps sta
 2. Is eight rooms the right size, or should the hold and the pump room be one big room?
 3. The ship's length. It's 46 squares, nearly three screens, with the S.S. Anne's own 8-square deck. Route 312 must go from 40 to 50 squares wide to hold it, the most a map 140 squares long can be ((50 + 15) x (140 + 14) = 10,010, under the game's 10,240). A 58-square ship, closer to a real container ship's shape, would need Route 312 shortened from 140 to 120 squares. Keep 46, or shorten the route?
 
-**Matt's sprite:** the owner wants him to have his own overworld and Trainer sprites, slightly updated and more rugged. Those are being drawn separately; the sheets here use a grunt as a stand-in until his new sprite is installed on dev.
+**Matt's sprite:** his own overworld sprite, `OBJ_EVENT_GFX_MATT`, is on dev, and the bridge mockups use it.
 
 ## Mockups
 

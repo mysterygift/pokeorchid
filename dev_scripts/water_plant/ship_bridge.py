@@ -293,7 +293,9 @@ def bridge(v2=True):
     im.alpha_composite(ch, (2 * 16 + 12, 5 * 16 - 2))
     wing_door(im, 0)
     wing_door(im, W - 1)
-    for n, x, y, f in (("team_aqua/aqua_member_m", 13, 4, "up"), ("team_aqua/aqua_member_m", 6, 7, "down"),
+    matt = kit.person("matt", "up", pal="matt")                        # Matt's own sprite, OBJ_EVENT_GFX_MATT
+    im.alpha_composite(matt, (13 * 16, 4 * 16 - (matt.height - 16)))
+    for n, x, y, f in (("team_aqua/aqua_member_m", 6, 7, "down"),
                        ("brendan/walking", 9, 8, "up")):
         who(im, n, x, y, f)
     return im
