@@ -391,7 +391,7 @@
 #define FLAG_MET_BATTLE_FRONTIER_BREEDER     0x153
 #define FLAG_MET_BATTLE_FRONTIER_MANIAC      0x154
 #define FLAG_ENTERED_CONTEST                 0x155
-#define FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN  0x156 // FREE
+#define FLAG_BATOK_RELAID_SEEN               0x156 // G19: set in Batok's five re-laid caves; a save there without it predates G19 (was FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN)
 #define FLAG_MET_BATTLE_FRONTIER_GAMBLER     0x157
 #define FLAG_ENABLE_MR_STONE_POKENAV         0x158
 #define FLAG_NURSE_MENTIONS_GOLD_CARD        0x159

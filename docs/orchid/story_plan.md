@@ -558,8 +558,56 @@ summit", and "this phase should flesh out the interiors of the mt maps properly 
 tiles of Mt. Chimney, Meteor Falls and Kantu Peak before drawing anything new; any new tile gets its V1 and V2 passes. Long
 routes stay long. The player is never locked in: every water room and dead end has a way back out on foot.
 
-**To settle with the owner:** how many new floors and outside maps (four to six in all is a guess), what's at the summit
-besides the view, and whether the summit has a Trainer worth climbing for.
+**Settled with the owner (25 December):** plan A, six new maps; the five caves re-laid as drawn; every Trainer spot filled;
+Meru at the summit; the east side's wild Pokémon at Lv 32-42; the water species, weather and music as on the sheet; the
+White Rock is Mossdeep's small white rock, recoloured, in a nook.
+
+**What was built (25 December, G19).** Mockups, staging and install scripts are in `dev_scripts/g19_batok/`
+(`plan_a/INSTALL.md` has the details).
+
+- **Six new maps** in a map group of their own (`gMapGroup_MtBatok`; group 8 is full), all on `gTileset_General` +
+  `gTileset_Cave`:
+
+  | Map | Size | Joins |
+  |---|---|---|
+  | `MtBatok_East_3F` | 40 × 30 | East 2F's new ladder, the Lower Face |
+  | `MtBatok_LowerFace` | 36 × 44 | East 3F, East 4F (outside: pools and short falls down the face) |
+  | `MtBatok_East_4F` | 30 × 24 | the Lower Face, the Upper Face |
+  | `MtBatok_UpperFace` | 32 × 40 | East 4F, two tunnels through the Crevice, the Summit over its top edge |
+  | `MtBatok_Crevice` | 28 × 14 | two short tunnels between the Upper Face's shelves |
+  | `MtBatok_Summit` | 28 × 22 | the Upper Face |
+
+- **The five old caves re-laid** as real caves, every old warp on its old square. East 2F has a new ladder up at (35, 3),
+  behind two Strength boulders, so the climb starts behind G2's rock Pokémon, which stay where they are. So does the
+  Strength hiker.
+- **34 Trainers**, in mountain classes with Tosa names and no rematches:
+  - west side Lv 12-16, east side 32-35, the climb 34-39;
+  - **Meru** at the summit: a one-off sparring battle with a mountain team at Lv 40-42, none of the Gym's species, Meru's
+    own sprite.
+  - Meru's scene is the coordinating session's suggestion, not yet the owner's: Meru talks, battles, gives a Black Belt
+    once, then talks about Faber's pools. Change it in `data/maps/MtBatok_Summit/scripts.pory`.
+- **Items:** 33 item balls and 8 hidden items, some in the water rooms.
+- **Water passages:** pools and falls open side rooms by Surf, and by Waterfall where a stream drops, on 1F, 2F, 3F,
+  East 1F, 2F, 3F and both Faces. The main way up needs only Strength.
+- **Wild Pokémon:**
+  - the west side's land tables are unchanged;
+  - the east side rises from Lv 32 to 42, today's families kept and evolved where the levels have passed them;
+  - Surf and fishing tables on every map with water.
+- **Weather and music:** sunny on the Lower Face, sun and clouds on the Upper Face and the Summit, all three with Mt.
+  Chimney's music. The caves keep Mt. Pyre's.
+- **The White Rock:** Mossdeep's small white rock, recoloured, in a nook at the east end of the Upper Face's top shelf,
+  (30, 10). For now it only says what it is; Jirachi and the Wish Tag are G17's.
+- **Old saves:** a save made in one of the five old placeholder caves can stand the player in what is now rock or water.
+  Such a save continues at that cave's first warp instead. Saves made since carry `FLAG_BATOK_RELAID_SEEN` and load
+  where they were made.
+- **Tested headless (mGBA)** with `plan_a/play.py`:
+  - from Route 302, Route 307 and Faber Town to the Summit;
+  - every Surf and Waterfall side room, in and back out;
+  - the White Rock;
+  - four Trainers' battles and Meru's;
+  - three old saves from inside the old caves, and a new save.
+  - `no_traps.py` finds no trap on any of the eleven maps, with Surf or on foot.
+- **Not yet:** the owner hasn't played it, so battle difficulty is untested by hand.
 
 ## Order of building
 
@@ -581,7 +629,7 @@ besides the view, and whether the summit has a Trainer worth climbing for.
 | **G16** | Holon, the tower: the displays, the three machines and Faba | G15 |
 | **G17** | Jirachi: the White Rock and the Wish Tag, on the mountain G19 builds. Deoxys: the meteorite on Six Island, the triangle puzzle and four forms | G19 (Mt. Batok up to the summit), G8 (all the Tycoons) for the Wish Tag, and the Sevii Arc for Six Island |
 | **G18** | Mew in the Faraway Forest: a new map deep in Mirage Forest, Mew transforming into one of the forest's Pokémon, the search for the real one (a wrong pick reshuffles them and sends you back to the entrance), and the battle | G15 (Mirage Forest fleshed out), and mockups of the Faraway Forest |
-| **G19** | Mt. Batok all the way up: new floors and outside maps past Faber Town to the summit, the White Rock's fork, every Mt. Batok cave fleshed out, and water passages by Surf and Waterfall | Mockups of the new floors, the outside and the summit. Before G17 |
+| **G19** | Mt. Batok all the way up: new floors and outside maps past Faber Town to the summit, the White Rock's fork, every Mt. Batok cave fleshed out, and water passages by Surf and Waterfall. **Built 25 December** (section 12) | Nothing. Before G17 |
 
 ## To check while building
 

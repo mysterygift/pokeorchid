@@ -3,6 +3,7 @@
 // walking in from outside, so a save made inside before this phase can always walk out.
 mapscripts MtBatok_East_1F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_BATOK_RELAID_SEEN)    // G19: old saves made here are moved (CB2_ContinueSavedGame)
         setvar(VAR_0x8004, 33)
         setvar(VAR_0x8005, 30)
         call(MtBatok_East_EventScript_PlaceRockPokemon)

@@ -91,6 +91,31 @@ on the same squares.
    squares where a corridor ran onto a shelf from the north became shelf floor (0x211) in 1F, 2F, 3F, East 1F, East 3F and
    East 4F (`../mockups/common.py`; sheets redrawn). `stage.py` and `play.py` now check one-way edges as the game does.
 
+## Second pass (25 Dec, on the coordinating session's go-ahead: the owner's "Yes, build G19")
+
+Rebased on dev 58277b9b9d (G9 had taken flags 0x470, 0x472, 0x479 and Trainer slots 67-68; none of them G19's).
+
+- **Old saves.** The five old caves were placeholder boxes, open almost wall to wall, so a save made in one before G19
+  can stand the player in what is now rock, water or a Surf-only room. `old_saves.py` counts the squares: 217 to 585 per
+  cave. The fix:
+  - `FLAG_BATOK_RELAID_SEEN` (0x156, was the FREE `FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN`; G7 took 0xE5) is set by each re-laid cave's
+    `MAP_SCRIPT_ON_TRANSITION`.
+  - `MtBatok_RescueOldSave` in `src/overworld.c` (`CB2_ContinueSavedGame`): a save that loads in one of the five caves
+    without the flag continues at that cave's warp 0, using the game's own continue-game warp, so the cave loads fresh.
+- **`no_traps.py`** (`dev_scripts/sevii_sea_routes/`) takes map names now, counts warp squares as joins, follows one-way
+  walls, and has `--foot` (no Surf). All eleven Batok maps: no traps either way. The Sevii sea routes give the same
+  results as before.
+- **`play.py`**, on a harness ROM (main.c keys; `MonKnowsMove` says yes to Surf and Waterfall; `NewGameInitData` gives
+  a Lv 50 Lapras; `ReadFlash` reads an embedded save). The new tests:
+  - `r302`, `r307` and `faber`: walks to the Summit;
+  - `side`: every Surf/Waterfall room, in and out by warp 0;
+  - Trainers by define, e.g. `TRAINER_GOH_BATOK`;
+  - `oldsave=<bank-0 dump>,<map>,<x>,<y>`: a real pre-G19 save. It's made with the old ROM: walk there, save twice,
+    and read 0x0E000000 (bank 0 holds slot A);
+  - `newsave`: a save made since G19 isn't moved.
+- **Battle backdrop on the Faces:** the game's standard "plain" scene, as on every route without grass or sand (Kantu
+  Peak too). A mountain backdrop needs `MB_MOUNTAIN_TOP` tiles: a follow-up if the owner wants it.
+
 ## Still open with the owner
 
 Nothing to pick. The owner hasn't played it: battle difficulty and the feel of the climb are untested by hand. Meru's

@@ -1,6 +1,7 @@
 // The rock Pokémon in the doorway from Faber Town: see MtBatok_East_1F
 mapscripts MtBatok_East_2F_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_BATOK_RELAID_SEEN)    // G19: old saves made here are moved (CB2_ContinueSavedGame)
         setvar(VAR_0x8004, 6)
         setvar(VAR_0x8005, 28)
         call(MtBatok_East_EventScript_PlaceRockPokemon)

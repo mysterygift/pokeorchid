@@ -1,4 +1,8 @@
-mapscripts MtBatok_3F_MapScripts {}
+mapscripts MtBatok_3F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_BATOK_RELAID_SEEN)    // G19: old saves made here are moved (CB2_ContinueSavedGame)
+    }
+}
 
 
 // --- route_people.py (generated) ---
