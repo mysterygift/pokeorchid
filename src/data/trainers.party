@@ -3669,11 +3669,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Sealeo
-Level: 43
+Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Piloswine
-Level: 43
+Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_ANAND ===
@@ -3686,11 +3686,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Jynx
-Level: 43
+Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Vanillish
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_TERENCE ===
@@ -3703,11 +3703,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Froslass
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Beartic
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_ISKANDAR ===
@@ -3720,11 +3720,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Dewgong
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Cloyster
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_MUTHU ===
@@ -3737,15 +3737,15 @@ Double Battle: No
 AI: Basic Trainer
 
 Sneasel
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Bergmite
-Level: 44
+Level: 46
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Mamoswine
-Level: 45
+Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_YONG_SHENG ===
@@ -3758,11 +3758,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Cryogonal
-Level: 45
+Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Glalie
-Level: 45
+Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_FARID ===
@@ -3775,11 +3775,11 @@ Double Battle: No
 AI: Basic Trainer
 
 Abomasnow
-Level: 45
+Level: 47
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Lapras
-Level: 46
+Level: 48
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_NIZAM ===
@@ -6441,26 +6441,26 @@ Double Battle: No
 AI: Basic Trainer
 
 Sneasel
-Level: 46
+Level: 48
 
 Weavile
-Level: 46
+Level: 48
 - Ice Punch
 - Assurance
 - Ice Shard
 - Brick Break
 
 Vanilluxe
-Level: 47
+Level: 49
 
 Pinguin
-Level: 47
+Level: 49
 
 Walrein
-Level: 47
+Level: 49
 
 Avalugg @ Never-Melt Ice
-Level: 48
+Level: 50
 Ability: Sturdy
 - Avalanche
 - Crunch

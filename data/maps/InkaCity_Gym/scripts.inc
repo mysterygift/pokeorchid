@@ -664,9 +664,10 @@ InkaCity_Gym_EventScript_Rematch_Text_3:
 
 InkaCity_Gym_Text_Intro::
 # 239 "data/maps/InkaCity_Gym/scripts.pory"
-	.string "Every crate in Tosa goes through my\n"
-	.string "cold store, on time and at the right\l"
-	.string "temperature. You're next on my list.$"
+	.string "I was sent a whole shipful of water, and\n"
+	.string "I'm told that was you.\p"
+	.string "The pools are full again, and you're\n"
+	.string "next on my list. Shall we begin?$"
 
 InkaCity_Gym_Text_Defeat::
 # 243 "data/maps/InkaCity_Gym/scripts.pory"
