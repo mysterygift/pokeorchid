@@ -222,6 +222,10 @@ def rainforest():
     mark(b, 40, 20, "npc", "picnicker"); mark(b, 15, 18, "berry")
     soil(b, 15, 18); sign(b, 14, 23)
     b.starts = [(17, 35), (43, 26), (24, 0), (21, 25), (37, 7), (6, 6)]
+    # the trails' last steps to the hills' stairs, which whole trees had closed: the NW trail up to (7, 12), and the
+    # NE one round to (35, 11) (ns.reach with the board, as the game has its bridges)
+    clear(b, 5, 13, 6, 16, "pale"); clear(b, 34, 13, 35, 13, "pale")
+    b.open = [(5, 13, 6, 16), (34, 13, 35, 13)]
     densify(b, kind="jungle")
     return b
 

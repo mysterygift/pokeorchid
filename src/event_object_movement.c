@@ -2,6 +2,7 @@
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
+#include "beams.h"
 #include "battle_util.h"
 #include "berry.h"
 #include "data.h"
@@ -6589,8 +6590,15 @@ static bool8 IsCoordOutsideObjectEventMovementRange(struct ObjectEvent *objectEv
 
 bool8 IsMetatileDirectionallyImpassable(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction)
 {
-    if (gOppositeDirectionBlockedMetatileFuncs[direction - 1](objectEvent->currentMetatileBehavior)
-        || gDirectionBlockedMetatileFuncs[direction - 1](MapGridGetMetatileBehaviorAt(x, y)))
+    u8 from = objectEvent->currentMetatileBehavior, to = MapGridGetMetatileBehaviorAt(x, y);
+
+    // Orchid: a narrow beam only blocks the way across it for someone up on it (src/beams.c)
+    if (Beams_IsPassingUnder(objectEvent, objectEvent->currentCoords.x, objectEvent->currentCoords.y))
+        from = MB_NORMAL;
+    if (Beams_IsPassingUnder(objectEvent, x, y))
+        to = MB_NORMAL;
+    if (gOppositeDirectionBlockedMetatileFuncs[direction - 1](from)
+        || gDirectionBlockedMetatileFuncs[direction - 1](to))
         return TRUE;
 
     return FALSE;

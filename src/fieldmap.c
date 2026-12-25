@@ -249,8 +249,17 @@ static const struct ConnectionStandIn sConnectionStandIns[] =
     {LAYOUT_BURA_CITY, 2, 1, 14, 6},
 };
 
+// Maps whose seams only need the view drawn again on crossing, with no stand-ins: the Night Safari trails' tileset holds
+// copies of Smugglers' Grove's crates in the same tile slots, but under palette 6 where Tosa Port has 7 (the trails' 7 is
+// the feeders' and bridges'), so the crates by the join would show the other palette until they scrolled off
+static const u16 sRedrawAtSeam[] =
+{
+    LAYOUT_NIGHT_SAFARI_SMUGGLERS_GROVE,
+};
+
 // Crossing to or from a map listed above loads the other tileset under the screen that's already drawn, whose blocks
-// still have the old tileset's tile numbers (the gatehouse across Bura's north join, the stand-ins). From CameraUpdate,
+// still have the old tileset's tile numbers (the gatehouse across Bura's north join, the stand-ins, the Night Safari's
+// Grove). From CameraUpdate,
 // which then draws the whole view again, as for the Pinestamp ranch (Ranch_IsAtSeam)
 bool32 ConnectionStandIns_IsAtSeam(void)
 {
@@ -263,6 +272,11 @@ bool32 ConnectionStandIns_IsAtSeam(void)
     for (i = 0; i < ARRAY_COUNT(sConnectionStandIns); i++)
     {
         if (sConnectionStandIns[i].layoutId == last || sConnectionStandIns[i].layoutId == sLastLayout)
+            return TRUE;
+    }
+    for (i = 0; i < ARRAY_COUNT(sRedrawAtSeam); i++)
+    {
+        if (sRedrawAtSeam[i] == last || sRedrawAtSeam[i] == sLastLayout)
             return TRUE;
     }
     return FALSE;

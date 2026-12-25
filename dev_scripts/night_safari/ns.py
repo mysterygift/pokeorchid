@@ -369,13 +369,47 @@ def render(cells, scale=1):
     return im
 
 
-def reach(cells, start):
-    """cells reachable on foot from start (water and blocked cells stop it)"""
+def beam_cells(b):
+    """{(x, y): "ew" or "ns"} for the board's rope bridges (kit.bridge_ew / bridge_ns)"""
+    out = {}
+    for d, a0, a1, fixed, windy in getattr(b, "beams", []):
+        for t in range(a0, a1 + 1):
+            out[(t, fixed) if d == "ew" else (fixed, t)] = d
+    return out
+
+
+def crossings(b, cells):
+    """bridge cells with walkable path on both sides, across the bridge: people on the path go underneath
+    (install.py puts them at elevation 15; src/beams.c)"""
+    beams = beam_cells(b)
+
+    def walk(x, y):
+        return 0 <= y < len(cells) and 0 <= x < len(cells[0]) and cells[y][x][1] == WALK and (x, y) not in beams
+    out = set()
+    for d, a0, a1, fixed, windy in getattr(b, "beams", []):
+        for t in range(a0, a1 + 1):
+            x, y = (t, fixed) if d == "ew" else (fixed, t)
+            side = [(x, y - 1), (x, y + 1)] if d == "ew" else [(x - 1, y), (x + 1, y)]
+            if all(walk(*c) for c in side):
+                assert t not in (a0, a1), (getattr(b, "name", "?"), "a crossing next to a landing", x, y)
+                out.add((x, y))
+    return out
+
+
+def reach(cells, start, b=None):
+    """cells reachable on foot from start (water and blocked cells stop it). With the board, as the game has its
+    bridges: you only go along a beam, never on or off it across its length, and pass under it where it crosses a path"""
     h, w = len(cells), len(cells[0])
-    seen = {start}
-    q = deque([start])
+    beams = beam_cells(b) if b is not None else {}
+    under = crossings(b, cells) if b is not None else set()
+
+    def across(p, dx, dy):              # a move across a beam's length
+        return beams.get(p) == ("ew" if dy else "ns")
+    s0 = (start, False)                 # (cell, up on a bridge's deck)
+    seen = {s0}
+    q = deque([s0])
     while q:
-        x, y = q.popleft()
+        (x, y), deck = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nx, ny = x + dx, y + dy
             if not (0 <= nx < w and 0 <= ny < h):
@@ -384,6 +418,25 @@ def reach(cells, start):
                 ny += 1
                 if not (ny < h) or cells[ny][nx][1] != WALK:
                     continue
-            if (nx, ny) not in seen and cells[ny][nx][1] == WALK:
-                seen.add((nx, ny)); q.append((nx, ny))
-    return seen
+            if cells[ny][nx][1] != WALK:
+                continue
+            p, n = (x, y), (nx, ny)
+            nd = deck
+            if beams:
+                if deck or (p not in under and p in beams):
+                    if across(p, dx, dy) or (n in beams and across(n, dx, dy)):
+                        continue
+                    nd = n in beams
+                elif n in beams:
+                    if n in under and across(n, dx, dy):
+                        nd = False              # walking on underneath
+                    elif across(n, dx, dy):
+                        continue
+                    elif n in under or p in under:
+                        continue                # under a bridge, the deck beside you is overhead
+                    else:
+                        nd = True
+            s = (n, nd)
+            if s not in seen:
+                seen.add(s); q.append(s)
+    return {p for p, _ in seen}

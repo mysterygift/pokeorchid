@@ -68,7 +68,7 @@ def check(b, cells):
     starts = getattr(b, "starts", [])
     if not starts:
         return []
-    seen = ns.reach(cells, starts[0])
+    seen = ns.reach(cells, starts[0], b)
     return [s for s in starts[1:] if s not in seen]
 
 

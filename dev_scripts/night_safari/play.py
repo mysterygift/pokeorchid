@@ -244,3 +244,96 @@ def metatile_at(e, x, y):
     ptr = e.r32(lay + 8)
     v = e.r16(ptr + 2 * ((x + 7) + (y + 7) * w))
     return v & 0x3FF, v >> 10 & 3, v >> 12
+
+
+# ---- reach as the game has it: the live map's collision and elevations, and beams (src/beams.c)
+import struct as _struct
+ROOT = os.path.join(HERE, "..", "..")
+
+_ATTRS = {}
+MB_BEAMS = (0xD7, 0xD8)          # MB_BEAM_ACROSS, _WINDY: block the way across them
+DECK = 4                         # BEAM_DECK_ELEVATION
+
+
+def _attrs(path):
+    if path not in _ATTRS:
+        _ATTRS[path] = open(os.path.join(ROOT, path), "rb").read()
+    return _ATTRS[path]
+
+
+def behaviour(mid):
+    a, k = (_attrs("data/tilesets/primary/general/metatile_attributes.bin"), mid) if mid < 512 else \
+        (_attrs("data/tilesets/secondary/night_safari/metatile_attributes.bin"), mid - 512)
+    return _struct.unpack_from("<H", a, 2 * k)[0] & 0xFF
+
+
+def live_map(e):
+    lay = e.sym("gBackupMapLayout")
+    w, h, ptr = e.r32(lay), e.r32(lay + 4), e.r32(lay + 8)
+    raw = e.read(ptr, 2 * w * h)
+    cells = {}
+    for y in range(h - 14):
+        for x in range(w - 14):
+            v = _struct.unpack_from("<H", raw, 2 * ((x + 7) + (y + 7) * w))[0]
+            cells[(x, y)] = (v & 0x3FF, v >> 10 & 3, v >> 12)
+    return cells
+
+
+def live_route(e, goal, start=None, elev=None, cells=None, reached=None):
+    """the moves the game allows from start (default: the player) to goal, as a list of directions, or None.
+    With reached (a set), it fills it with every cell you can get to"""
+    import collections
+    cells = cells or live_map(e)
+    if start is None or elev is None:
+        x, y, g, n = pos(e)
+        start = start or (x, y)
+        elev = elev if elev is not None else e.r8(e.sym("gObjectEvents") + 0xB) & 0xF
+
+    def beam(c, oe):
+        m, coll, ce = cells[c]
+        b = behaviour(m) in MB_BEAMS
+        return b and not (ce == 15 and oe != DECK)
+
+    s0 = (start, elev)
+    prev, todo = {s0: None}, collections.deque([s0])
+    end = None
+    while todo:
+        s = todo.popleft()
+        (p, oe) = s
+        if p == goal:
+            end = s
+            break
+        for d, (dx, dy) in (("UP", (0, -1)), ("DOWN", (0, 1)), ("LEFT", (-1, 0)), ("RIGHT", (1, 0))):
+            q = (p[0] + dx, p[1] + dy)
+            if q not in cells or cells[q][1]:
+                continue
+            if dy and (beam(p, oe) or beam(q, oe)):
+                continue
+            qe = cells[q][2]
+            if oe and qe not in (0, 15) and qe != oe:
+                continue
+            ne = oe if (qe == 15 or cells[p][2] == 15) else qe
+            t = (q, ne)
+            if t not in prev:
+                prev[t] = (s, d)
+                todo.append(t)
+    if reached is not None:
+        reached |= {p for p, _ in prev}
+    if end is None:
+        return None
+    out, s = [], end
+    while prev.get(s):
+        s, d = prev[s]
+        out.append(d)
+    return out[::-1]
+
+
+def live_walk(e, goal):
+    r = live_route(e, goal)
+    if r is None:
+        return None
+    for d in r:
+        e.press(d, hold=16, after=12)
+        if not free(e):
+            settle(e)
+    return pos(e)
