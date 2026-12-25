@@ -270,8 +270,8 @@
 #define FLAG_RECEIVED_20_COINS               0xE1
 #define FLAG_RECEIVED_STARTER_DOLL           0xE2
 #define FLAG_RECEIVED_GOOD_ROD               0xE3 // FREE
-#define FLAG_REGI_DOORS_OPENED               0xE4 // FREE
-#define FLAG_RECEIVED_TM_RETURN              0xE5 // FREE
+#define FLAG_PALM_SIGNED                     0xE4 // Orchid G7: Professor Palm has signed for the League (four of his six quests, the evening in the lab)
+#define FLAG_PALM_MET_OFF_BOAT               0xE5 // Orchid G7: Palm has met the player at Wavebreak dock, back from Tiksi
 #define FLAG_EIGHT_BILLY_PALMS                0xE6 // Eight Island: Billy has told you about his palms (was FLAG_RECEIVED_TM_SLUDGE_BOMB)
 #define FLAG_VISITED_EIGHT_ISLAND             0xE7 // Eight Island: been to the island: flying there (was FLAG_RECEIVED_TM_ROAR)
 #define FLAG_EIGHT_HARBOR_WELCOME             0xE8 // Eight Island: the sailor's line on landing (was FLAG_RECEIVED_TM_GIGA_DRAIN)
@@ -287,7 +287,7 @@
 #define FLAG_USED_ROOM_1_KEY                 0xF0 // FREE
 #define FLAG_USED_ROOM_2_KEY                 0xF1 // FREE
 #define FLAG_USED_ROOM_4_KEY                 0xF2 // FREE
-#define FLAG_USED_ROOM_6_KEY                 0xF3 // FREE
+#define FLAG_RECEIVED_BLACK_BELT_BATOK       0xF3 // Mt. Batok: Meru gave the Black Belt at the summit (was FLAG_USED_ROOM_6_KEY)
 #define FLAG_MET_PROF_COZMO                  0xF4 // FREE
 #define FLAG_RECEIVED_WAILMER_DOLL           0xF5 // FREE
 #define FLAG_RECEIVED_CHESTO_BERRY_ROUTE_104 0xF6 // FREE
@@ -391,7 +391,7 @@
 #define FLAG_MET_BATTLE_FRONTIER_BREEDER     0x153
 #define FLAG_MET_BATTLE_FRONTIER_MANIAC      0x154
 #define FLAG_ENTERED_CONTEST                 0x155
-#define FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN  0x156 // FREE
+#define FLAG_BATOK_RELAID_SEEN               0x156 // G19: set in Batok's five re-laid caves; a save there without it predates G19 (was FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN)
 #define FLAG_MET_BATTLE_FRONTIER_GAMBLER     0x157
 #define FLAG_ENABLE_MR_STONE_POKENAV         0x158
 #define FLAG_NURSE_MENTIONS_GOLD_CARD        0x159
@@ -1114,42 +1114,42 @@
 #define FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP                          0x417 // FREE
 #define FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL                          0x418 // FREE
 #define FLAG_ITEM_SEVII_THREE_ISLAND_BERRY_FOREST_MAX_ETHER         0x419 // Sevii (was FLAG_ITEM_RUSTURF_TUNNEL_MAX_ETHER)
-#define FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE                       0x41A // FREE
-#define FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL                        0x41B // FREE
-#define FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE                            0x41C // FREE
-#define FLAG_ITEM_GRANITE_CAVE_B2F_REPEL                            0x41D // FREE
-#define FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY                       0x41E // FREE
-#define FLAG_ITEM_PETALBURG_WOODS_X_ATTACK                          0x41F // FREE
-#define FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL                        0x420 // FREE
-#define FLAG_ITEM_ROUTE_104_POKE_BALL                               0x421 // FREE
-#define FLAG_ITEM_PETALBURG_WOODS_ETHER                             0x422 // FREE
-#define FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE                    0x423 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL                  0x424 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL                  0x425 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL                    0x426 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL                  0x427 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL                    0x428 // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL                    0x429 // FREE
-#define FLAG_ITEM_ROUTE_124_YELLOW_SHARD                            0x42A // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL                 0x42B // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL                  0x42C // FREE
-#define FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL                    0x42D // FREE
-#define FLAG_ITEM_JAGGED_PASS_BURN_HEAL                             0x42E // FREE
+#define FLAG_ITEM_MT_BATOK_1F_POTION                                0x41A // MtBatok_1F item ball (was FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE)
+#define FLAG_ITEM_MT_BATOK_1F_GREAT_BALL                            0x41B // MtBatok_1F item ball (was FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL)
+#define FLAG_ITEM_MT_BATOK_1F_ESCAPE_ROPE                           0x41C // MtBatok_1F item ball (was FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE)
+#define FLAG_ITEM_MT_BATOK_1F_HARD_STONE                            0x41D // MtBatok_1F item ball (was FLAG_ITEM_GRANITE_CAVE_B2F_REPEL)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_1F_STARDUST                       0x41E // MtBatok_1F hidden item (was FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY)
+#define FLAG_ITEM_MT_BATOK_2F_SUPER_POTION                          0x41F // MtBatok_2F item ball (was FLAG_ITEM_PETALBURG_WOODS_X_ATTACK)
+#define FLAG_ITEM_MT_BATOK_2F_REPEL                                 0x420 // MtBatok_2F item ball (was FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL)
+#define FLAG_ITEM_MT_BATOK_2F_X_ATTACK                              0x421 // MtBatok_2F item ball (was FLAG_ITEM_ROUTE_104_POKE_BALL)
+#define FLAG_ITEM_MT_BATOK_2F_EVERSTONE                             0x422 // MtBatok_2F item ball (was FLAG_ITEM_PETALBURG_WOODS_ETHER)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_2F_SOFT_SAND                      0x423 // MtBatok_2F hidden item (was FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE)
+#define FLAG_ITEM_MT_BATOK_3F_FULL_HEAL                             0x424 // MtBatok_3F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL)
+#define FLAG_ITEM_MT_BATOK_3F_SUPER_REPEL                           0x425 // MtBatok_3F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL)
+#define FLAG_ITEM_MT_BATOK_3F_MOON_STONE                            0x426 // MtBatok_3F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_3F_ETHER                          0x427 // MtBatok_3F hidden item (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_1F_ULTRA_BALL                       0x428 // MtBatok_East_1F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_1F_HYPER_POTION                     0x429 // MtBatok_East_1F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_1F_PROTEIN                          0x42A // MtBatok_East_1F item ball (was FLAG_ITEM_ROUTE_124_YELLOW_SHARD)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_EAST_1F_NUGGET                    0x42B // MtBatok_East_1F hidden item (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_2F_REVIVE                           0x42C // MtBatok_East_2F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_2F_MAX_REPEL                        0x42D // MtBatok_East_2F item ball (was FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL)
+#define FLAG_ITEM_MT_BATOK_EAST_2F_IRON                             0x42E // MtBatok_East_2F item ball (was FLAG_ITEM_JAGGED_PASS_BURN_HEAL)
 #define FLAG_ITEM_SEVII_SEVEN_ISLAND_SEVAULT_CANYON_MAX_ELIXIR      0x42F // Sevii (was FLAG_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR)
-#define FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL                        0x430 // FREE
-#define FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION                       0x431 // FREE
-#define FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP                    0x432 // FREE
+#define FLAG_HIDDEN_ITEM_MT_BATOK_EAST_2F_STAR_PIECE                0x430 // MtBatok_East_2F hidden item (was FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL)
+#define FLAG_ITEM_MT_BATOK_EAST_3F_ULTRA_BALL                       0x431 // MtBatok_East_3F item ball (was FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION)
+#define FLAG_ITEM_MT_BATOK_EAST_3F_DAWN_STONE                       0x432 // MtBatok_East_3F item ball (was FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP)
 #define FLAG_ITEM_SEVII_FOUR_ISLAND_ICEFALL_CAVE_1F_ULTRA_BALL      0x433 // Sevii (was FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL)
-#define FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE                          0x434 // FREE
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL    0x435 // FREE
-#define FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER        0x436 // FREE
-#define FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY                        0x437 // FREE
-#define FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW                0x438 // FREE
-#define FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL                     0x439 // FREE
-#define FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY                  0x43A // FREE
-#define FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL                   0x43B // FREE
+#define FLAG_ITEM_MT_BATOK_EAST_3F_CARBOS                           0x434 // MtBatok_East_3F item ball (was FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE)
+#define FLAG_ITEM_MT_BATOK_EAST_3F_PP_UP                            0x435 // MtBatok_East_3F item ball (was FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL)
+#define FLAG_ITEM_MT_BATOK_EAST_3F_REVIVE                           0x436 // MtBatok_East_3F item ball (was FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_EAST_3F_RARE_CANDY                0x437 // MtBatok_East_3F hidden item (was FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY)
+#define FLAG_ITEM_MT_BATOK_LOWER_FACE_MAX_REPEL                     0x438 // MtBatok_LowerFace item ball (was FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW)
+#define FLAG_ITEM_MT_BATOK_LOWER_FACE_SHARP_BEAK                    0x439 // MtBatok_LowerFace item ball (was FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL)
+#define FLAG_ITEM_MT_BATOK_LOWER_FACE_HP_UP                         0x43A // MtBatok_LowerFace item ball (was FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY)
+#define FLAG_ITEM_MT_BATOK_EAST_4F_FIRE_STONE                       0x43B // MtBatok_East_4F item ball (was FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL)
 #define FLAG_ITEM_SEVII_SIX_ISLAND_WATER_PATH_ELIXIR                0x43C // Sevii (was FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR)
-#define FLAG_ITEM_VICTORY_ROAD_1F_PP_UP                             0x43D // FREE
+#define FLAG_ITEM_MT_BATOK_EAST_4F_MAX_POTION                       0x43D // MtBatok_East_4F item ball (was FLAG_ITEM_VICTORY_ROAD_1F_PP_UP)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_A_BIG_PEARL                       0x43E // Sevii (was FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC)
 #define FLAG_ITEM_SEVII_FOUR_ISLAND_ICEFALL_CAVE_B1F_FULL_RESTORE   0x43F // Sevii (was FLAG_ITEM_VICTORY_ROAD_B1F_FULL_RESTORE)
 #define FLAG_ITEM_SEVII_SEA_ROUTE_A_MIRACLE_SEED                    0x440 // Sevii (was FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL)
@@ -1173,9 +1173,9 @@
 #define FLAG_ITEM_SEVII_UNDERWATER_C2_MYSTIC_WATER                  0x452 // Sevii (was FLAG_ITEM_ROUTE_119_HYPER_POTION_2)
 #define FLAG_ITEM_SEVII_UNDERWATER_D2_DRAGON_SCALE                  0x453 // Sevii (was FLAG_ITEM_ROUTE_120_HYPER_POTION)
 #define FLAG_ITEM_SEVII_UNDERWATER_D_PP_UP                          0x454 // Sevii (was FLAG_ITEM_ROUTE_120_NEST_BALL)
-#define FLAG_ITEM_ROUTE_123_ELIXIR                                  0x455 // FREE
-#define FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE                        0x456 // FREE
-#define FLAG_ITEM_FIERY_PATH_FIRE_STONE                             0x457 // FREE
+#define FLAG_HIDDEN_ITEM_MT_BATOK_EAST_4F_STAR_PIECE                0x455 // MtBatok_East_4F hidden item (was FLAG_ITEM_ROUTE_123_ELIXIR)
+#define FLAG_ITEM_MT_BATOK_UPPER_FACE_FULL_RESTORE                  0x456 // MtBatok_UpperFace item ball (was FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE)
+#define FLAG_ITEM_MT_BATOK_UPPER_FACE_CALCIUM                       0x457 // MtBatok_UpperFace item ball (was FLAG_ITEM_FIERY_PATH_FIRE_STONE)
 #define FLAG_ITEM_EIGHT_ISLAND_BIG_PEARL                             0x458 // Eight Island (was FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL)
 #define FLAG_ITEM_EIGHT_ISLAND_PEARL                                 0x459 // Eight Island (was FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE)
 #define FLAG_ITEM_EIGHT_ISLAND_STAR_PIECE                            0x45A // Eight Island (was FLAG_ITEM_ROUTE_103_GUARD_SPEC)
@@ -1212,10 +1212,10 @@
 #define FLAG_UBE_SILPH_IMPOSTOR_FLED                                0x479 // G9: the false President went out of the 3F window (was FLAG_UNUSED_0x479)
 #define FLAG_ITEM_UNDERWATER_EIGHT_ISLAND_PEARL                      0x47A // Eight Island: the sea floor under the bay (was FLAG_ITEM_ROUTE_116_POTION)
 #define FLAG_ITEM_UNDERWATER_EIGHT_ISLAND_STARDUST                   0x47B // Eight Island: the sea floor under the bay (was FLAG_ITEM_ROUTE_119_ELIXIR_2)
-#define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C // FREE
-#define FLAG_ITEM_ROUTE_121_REVIVE                                  0x47D // FREE
-#define FLAG_ITEM_ROUTE_121_ZINC                                    0x47E // FREE
-#define FLAG_ITEM_MAGMA_HIDEOUT_1F_RARE_CANDY                       0x47F // FREE
+#define FLAG_ITEM_MT_BATOK_UPPER_FACE_MAX_REVIVE                    0x47C // MtBatok_UpperFace item ball (was FLAG_ITEM_ROUTE_120_REVIVE)
+#define FLAG_ITEM_MT_BATOK_CREVICE_MAX_ELIXIR                       0x47D // MtBatok_Crevice item ball (was FLAG_ITEM_ROUTE_121_REVIVE)
+#define FLAG_HIDDEN_ITEM_MT_BATOK_CREVICE_NUGGET                    0x47E // MtBatok_Crevice hidden item (was FLAG_ITEM_ROUTE_121_ZINC)
+#define FLAG_ITEM_MT_BATOK_SUMMIT_PP_MAX                            0x47F // MtBatok_Summit item ball (was FLAG_ITEM_MAGMA_HIDEOUT_1F_RARE_CANDY)
 #define FLAG_ITEM_ROUTE_123_PP_UP                                   0x480 // FREE
 #define FLAG_ITEM_ROUTE_123_REVIVAL_HERB                            0x481 // FREE
 #define FLAG_ITEM_ROUTE_125_BIG_PEARL                               0x482 // FREE

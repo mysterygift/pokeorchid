@@ -687,3 +687,8 @@ gSpecials::
 	def_special ClimbRace_IsOn
 	def_special ClimbRace_Result
 	def_special ShowPermitCertification, waitstate=1
+	def_special PalmQuests_SetIntroduced
+	def_special PalmQuests_SetHeard
+	def_special PalmQuests_CountHeard
+	def_special PalmQuests_IsHeard
+	def_special PalmQuests_IsBackFromTiksi

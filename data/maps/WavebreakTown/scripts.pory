@@ -16,7 +16,11 @@ mapscripts WavebreakTown_MapScripts {
         } elif (flag(FLAG_SYS_GAME_CLEAR)) {
             setflag(FLAG_TEMP_3)
         }
+        call(PalmQuests_EventScript_ReadyDock)   // Orchid G7: Palm meets you off the boat from Tiksi (FLAG_TEMP_4, VAR_TEMP_4)
     }
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_TEMP_4, 1: PalmQuests_EventScript_Dock
+    ]
 }
 
 // VAR_RESULT = TRUE once the old sailor waits on the dock with his boat, FALSE while he stays at home in the Sailors' Hut

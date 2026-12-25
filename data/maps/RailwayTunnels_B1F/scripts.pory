@@ -12,7 +12,11 @@ script RailwayTunnels_B1F_OnTransition {
 script RailwayTunnels_B1F_EventScript_Worker {
     lock
     faceplayer
-    if (var(VAR_RAILWAY_TUNNELS_STATE) >= 3) {
+    setvar(VAR_0x8004, PALM_QUEST_TUNNELS)
+    special(PalmQuests_IsHeard)
+    if (var(VAR_RESULT) == TRUE) {   // Orchid G7: Palm has heard about the tunnels' Pokémon
+        msgbox(format("We're putting fans in, and clean lamps! The Pokémon can stay. They just won't be breathing smog."), MSGBOX_NPC)
+    } elif (var(VAR_RAILWAY_TUNNELS_STATE) >= 3) {
         msgbox(format("The smog's thinning out already! Whatever you did down there, on behalf of Tosa Rail thank you!"), MSGBOX_NPC)
     } else {
         msgbox(format("I came down here to inspect the HVAC system, but these bikers won't let me get through!\pYou've got Pokémon right? Maybe you can get through this smog."), MSGBOX_NPC)

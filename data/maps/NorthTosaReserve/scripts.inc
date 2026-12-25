@@ -138,9 +138,16 @@ NorthTosaReserve_EventScript_Scientist::
 # 64 "data/maps/NorthTosaReserve/scripts.pory"
 	case WATER_PLANT_OPEN, NorthTosaReserve_EventScript_Scientist_8
 # 67 "data/maps/NorthTosaReserve/scripts.pory"
-	msgbox NorthTosaReserve_EventScript_Scientist_Text_6
-NorthTosaReserve_EventScript_Scientist_1:
+	setvar VAR_0x8004, PALM_QUEST_POND
+# 68 "data/maps/NorthTosaReserve/scripts.pory"
+	special PalmQuests_IsHeard
 # 69 "data/maps/NorthTosaReserve/scripts.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq NorthTosaReserve_EventScript_Scientist_10
+# 72 "data/maps/NorthTosaReserve/scripts.pory"
+	msgbox NorthTosaReserve_EventScript_Scientist_Text_7
+NorthTosaReserve_EventScript_Scientist_1:
+# 75 "data/maps/NorthTosaReserve/scripts.pory"
 	release
 	return
 
@@ -174,183 +181,188 @@ NorthTosaReserve_EventScript_Scientist_8:
 	msgbox NorthTosaReserve_EventScript_Scientist_Text_5
 	goto NorthTosaReserve_EventScript_Scientist_1
 
+NorthTosaReserve_EventScript_Scientist_10:
+# 70 "data/maps/NorthTosaReserve/scripts.pory"
+	msgbox NorthTosaReserve_EventScript_Scientist_Text_6
+	goto NorthTosaReserve_EventScript_Scientist_1
+
 
 NorthTosaReserve_EventScript_OfficialM::
-# 73 "data/maps/NorthTosaReserve/scripts.pory"
+# 79 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_OfficialM_Text_0, MSGBOX_NPC
 	return
 
 
 NorthTosaReserve_EventScript_OfficialF::
-# 77 "data/maps/NorthTosaReserve/scripts.pory"
+# 83 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_OfficialF_Text_0, MSGBOX_NPC
 	return
 
 
 NorthTosaReserve_EventScript_Worker1::
-# 81 "data/maps/NorthTosaReserve/scripts.pory"
+# 87 "data/maps/NorthTosaReserve/scripts.pory"
 	lock
-# 82 "data/maps/NorthTosaReserve/scripts.pory"
+# 88 "data/maps/NorthTosaReserve/scripts.pory"
 	faceplayer
-# 83 "data/maps/NorthTosaReserve/scripts.pory"
+# 89 "data/maps/NorthTosaReserve/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_APPROVED
 	goto_if_eq NorthTosaReserve_EventScript_Worker1_2
-# 86 "data/maps/NorthTosaReserve/scripts.pory"
+# 92 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Worker1_Text_1
 NorthTosaReserve_EventScript_Worker1_1:
-# 88 "data/maps/NorthTosaReserve/scripts.pory"
+# 94 "data/maps/NorthTosaReserve/scripts.pory"
 	release
 	return
 
 NorthTosaReserve_EventScript_Worker1_2:
-# 84 "data/maps/NorthTosaReserve/scripts.pory"
+# 90 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Worker1_Text_0
 	goto NorthTosaReserve_EventScript_Worker1_1
 
 
 NorthTosaReserve_EventScript_Worker2::
-# 92 "data/maps/NorthTosaReserve/scripts.pory"
+# 98 "data/maps/NorthTosaReserve/scripts.pory"
 	lock
-# 93 "data/maps/NorthTosaReserve/scripts.pory"
+# 99 "data/maps/NorthTosaReserve/scripts.pory"
 	faceplayer
-# 94 "data/maps/NorthTosaReserve/scripts.pory"
+# 100 "data/maps/NorthTosaReserve/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_APPROVED
 	goto_if_eq NorthTosaReserve_EventScript_Worker2_2
-# 97 "data/maps/NorthTosaReserve/scripts.pory"
+# 103 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Worker2_Text_1
 NorthTosaReserve_EventScript_Worker2_1:
-# 99 "data/maps/NorthTosaReserve/scripts.pory"
+# 105 "data/maps/NorthTosaReserve/scripts.pory"
 	release
 	return
 
 NorthTosaReserve_EventScript_Worker2_2:
-# 95 "data/maps/NorthTosaReserve/scripts.pory"
+# 101 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Worker2_Text_0
 	goto NorthTosaReserve_EventScript_Worker2_1
 
 
 NorthTosaReserve_EventScript_Worker3::
-# 103 "data/maps/NorthTosaReserve/scripts.pory"
+# 109 "data/maps/NorthTosaReserve/scripts.pory"
 	lock
-# 104 "data/maps/NorthTosaReserve/scripts.pory"
+# 110 "data/maps/NorthTosaReserve/scripts.pory"
 	faceplayer
-# 105 "data/maps/NorthTosaReserve/scripts.pory"
+# 111 "data/maps/NorthTosaReserve/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_APPROVED
 	goto_if_eq NorthTosaReserve_EventScript_Worker3_2
-# 108 "data/maps/NorthTosaReserve/scripts.pory"
+# 114 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Worker3_Text_1
 NorthTosaReserve_EventScript_Worker3_1:
-# 110 "data/maps/NorthTosaReserve/scripts.pory"
+# 116 "data/maps/NorthTosaReserve/scripts.pory"
 	release
 	return
 
 NorthTosaReserve_EventScript_Worker3_2:
-# 106 "data/maps/NorthTosaReserve/scripts.pory"
+# 112 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Worker3_Text_0
 	goto NorthTosaReserve_EventScript_Worker3_1
 
 
 NorthTosaReserve_EventScript_Worker4::
-# 114 "data/maps/NorthTosaReserve/scripts.pory"
+# 120 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Worker4_Text_0, MSGBOX_NPC
 	return
 
 
 NorthTosaReserve_EventScript_Peg::
-# 119 "data/maps/NorthTosaReserve/scripts.pory"
+# 125 "data/maps/NorthTosaReserve/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_APPROVED
 	goto_if_eq NorthTosaReserve_EventScript_Peg_1
 	return
 
 NorthTosaReserve_EventScript_Peg_1:
-# 120 "data/maps/NorthTosaReserve/scripts.pory"
+# 126 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Peg_Text_0, MSGBOX_SIGN
 	return
 
 
 NorthTosaReserve_EventScript_Hole::
-# 125 "data/maps/NorthTosaReserve/scripts.pory"
+# 131 "data/maps/NorthTosaReserve/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_DIGGING
 	goto_if_eq NorthTosaReserve_EventScript_Hole_1
-# 127 "data/maps/NorthTosaReserve/scripts.pory"
+# 133 "data/maps/NorthTosaReserve/scripts.pory"
 	compare VAR_WATER_PLANT_STATE, WATER_PLANT_OPEN
 	goto_if_eq NorthTosaReserve_EventScript_Hole_2
 	return
 
 NorthTosaReserve_EventScript_Hole_1:
-# 126 "data/maps/NorthTosaReserve/scripts.pory"
+# 132 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Hole_Text_0, MSGBOX_SIGN
 	return
 
 NorthTosaReserve_EventScript_Hole_2:
-# 128 "data/maps/NorthTosaReserve/scripts.pory"
+# 134 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Hole_Text_1, MSGBOX_SIGN
 	return
 
 
 NorthTosaReserve_EventScript_Shed::
-# 133 "data/maps/NorthTosaReserve/scripts.pory"
+# 139 "data/maps/NorthTosaReserve/scripts.pory"
 	switch VAR_WATER_PLANT_STATE
-# 134 "data/maps/NorthTosaReserve/scripts.pory"
+# 140 "data/maps/NorthTosaReserve/scripts.pory"
 	case WATER_PLANT_BUILDING, NorthTosaReserve_EventScript_Shed_2
-# 135 "data/maps/NorthTosaReserve/scripts.pory"
+# 141 "data/maps/NorthTosaReserve/scripts.pory"
 	case WATER_PLANT_WARM_RIVER, NorthTosaReserve_EventScript_Shed_2
-# 137 "data/maps/NorthTosaReserve/scripts.pory"
+# 143 "data/maps/NorthTosaReserve/scripts.pory"
 	case WATER_PLANT_COURTNEY_BEATEN, NorthTosaReserve_EventScript_Shed_3
 	return
 
 NorthTosaReserve_EventScript_Shed_2:
-# 136 "data/maps/NorthTosaReserve/scripts.pory"
+# 142 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Shed_Text_0, MSGBOX_SIGN
 	return
 
 NorthTosaReserve_EventScript_Shed_3:
-# 138 "data/maps/NorthTosaReserve/scripts.pory"
+# 144 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Shed_Text_1, MSGBOX_SIGN
 	return
 
 
 NorthTosaReserve_EventScript_Pump::
-# 143 "data/maps/NorthTosaReserve/scripts.pory"
+# 149 "data/maps/NorthTosaReserve/scripts.pory"
 	switch VAR_WATER_PLANT_STATE
-# 144 "data/maps/NorthTosaReserve/scripts.pory"
+# 150 "data/maps/NorthTosaReserve/scripts.pory"
 	case WATER_PLANT_BUILDING, NorthTosaReserve_EventScript_Pump_2
-# 146 "data/maps/NorthTosaReserve/scripts.pory"
+# 152 "data/maps/NorthTosaReserve/scripts.pory"
 	case WATER_PLANT_WARM_RIVER, NorthTosaReserve_EventScript_Pump_3
-# 148 "data/maps/NorthTosaReserve/scripts.pory"
+# 154 "data/maps/NorthTosaReserve/scripts.pory"
 	case WATER_PLANT_COURTNEY_BEATEN, NorthTosaReserve_EventScript_Pump_4
 	return
 
 NorthTosaReserve_EventScript_Pump_2:
-# 145 "data/maps/NorthTosaReserve/scripts.pory"
+# 151 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Pump_Text_0, MSGBOX_SIGN
 	return
 
 NorthTosaReserve_EventScript_Pump_3:
-# 147 "data/maps/NorthTosaReserve/scripts.pory"
+# 153 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Pump_Text_1, MSGBOX_SIGN
 	return
 
 NorthTosaReserve_EventScript_Pump_4:
-# 149 "data/maps/NorthTosaReserve/scripts.pory"
+# 155 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_Pump_Text_2, MSGBOX_SIGN
 	return
 
 
 NorthTosaReserve_EventScript_PlantingRanger::
-# 155 "data/maps/NorthTosaReserve/scripts.pory"
+# 161 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_PlantingRanger_Text_0, MSGBOX_NPC
 	return
 
 
 NorthTosaReserve_EventScript_PlantingBoy::
-# 159 "data/maps/NorthTosaReserve/scripts.pory"
+# 165 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_PlantingBoy_Text_0, MSGBOX_NPC
 	return
 
 
 NorthTosaReserve_EventScript_PlantingGirl::
-# 163 "data/maps/NorthTosaReserve/scripts.pory"
+# 169 "data/maps/NorthTosaReserve/scripts.pory"
 	msgbox NorthTosaReserve_EventScript_PlantingGirl_Text_0, MSGBOX_NPC
 	return
 
@@ -437,106 +449,111 @@ NorthTosaReserve_EventScript_Scientist_Text_5:
 	.string "back. I've left the peg in.$"
 
 NorthTosaReserve_EventScript_Scientist_Text_6:
-# 67 "data/maps/NorthTosaReserve/scripts.pory"
+# 70 "data/maps/NorthTosaReserve/scripts.pory"
+	.string "Listen! The Poliwag are singing again.\n"
+	.string "It's been quiet here for years.$"
+
+NorthTosaReserve_EventScript_Scientist_Text_7:
+# 72 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "Professor Palm asked me to count the\n"
 	.string "Pokémon here.\p"
 	.string "The numbers keep changing every year.$"
 
 NorthTosaReserve_EventScript_OfficialM_Text_0:
-# 73 "data/maps/NorthTosaReserve/scripts.pory"
+# 79 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "There's plenty of water under here.\n"
 	.string "Three small wells won't hurt anybody.$"
 
 NorthTosaReserve_EventScript_OfficialF_Text_0:
-# 77 "data/maps/NorthTosaReserve/scripts.pory"
+# 83 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "The map says there's enough for ten\n"
 	.string "years. It doesn't mention year eleven.$"
 
 NorthTosaReserve_EventScript_Worker1_Text_0:
-# 84 "data/maps/NorthTosaReserve/scripts.pory"
+# 90 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "This is the spot. We'll be finished\n"
 	.string "before the Pokémon even notice.$"
 
 NorthTosaReserve_EventScript_Worker1_Text_1:
-# 86 "data/maps/NorthTosaReserve/scripts.pory"
+# 92 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "We're twelve metres down, and the rope's\n"
 	.string "still going.$"
 
 NorthTosaReserve_EventScript_Worker2_Text_0:
-# 95 "data/maps/NorthTosaReserve/scripts.pory"
+# 101 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "Please don't move the peg. It took us\n"
 	.string "all morning to agree on it.$"
 
 NorthTosaReserve_EventScript_Worker2_Text_1:
-# 97 "data/maps/NorthTosaReserve/scripts.pory"
+# 103 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "Something pushes the earth back in\n"
 	.string "every night. We've stopped asking what.$"
 
 NorthTosaReserve_EventScript_Worker3_Text_0:
-# 106 "data/maps/NorthTosaReserve/scripts.pory"
+# 112 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "It's a lovely pond. I'm only looking at\n"
 	.string "it. The digging's going to be over here.$"
 
 NorthTosaReserve_EventScript_Worker3_Text_1:
-# 108 "data/maps/NorthTosaReserve/scripts.pory"
+# 114 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "We've struck water! There's more down\n"
 	.string "there than you'd think.$"
 
 NorthTosaReserve_EventScript_Worker4_Text_0:
-# 114 "data/maps/NorthTosaReserve/scripts.pory"
+# 120 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "The pond's gone down a bit since we\n"
 	.string "started. I expect it's the heat.$"
 
 NorthTosaReserve_EventScript_Peg_Text_0:
-# 120 "data/maps/NorthTosaReserve/scripts.pory"
+# 126 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "It's a peg with a red flag on it. There's\n"
 	.string "a drop of water on the flag.$"
 
 NorthTosaReserve_EventScript_Hole_Text_0:
-# 126 "data/maps/NorthTosaReserve/scripts.pory"
+# 132 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "It's a very deep hole. You can hear\n"
 	.string "water a long way down.$"
 
 NorthTosaReserve_EventScript_Hole_Text_1:
-# 128 "data/maps/NorthTosaReserve/scripts.pory"
+# 134 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "The earth's been raked smooth. Little\n"
 	.string "green shoots are coming up already.$"
 
 NorthTosaReserve_EventScript_Shed_Text_0:
-# 136 "data/maps/NorthTosaReserve/scripts.pory"
+# 142 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "Tosa Water Board\n"
 	.string "This well belongs to everybody.$"
 
 NorthTosaReserve_EventScript_Shed_Text_1:
-# 138 "data/maps/NorthTosaReserve/scripts.pory"
+# 144 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "Tosa Water Board\n"
 	.string "This well will be filled in soon.$"
 
 NorthTosaReserve_EventScript_Pump_Text_0:
-# 145 "data/maps/NorthTosaReserve/scripts.pory"
+# 151 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "{PLAYER} worked the handle. The\n"
 	.string "water's cold and clear.$"
 
 NorthTosaReserve_EventScript_Pump_Text_1:
-# 147 "data/maps/NorthTosaReserve/scripts.pory"
+# 153 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "{PLAYER} worked the handle. The\n"
 	.string "water's warm!$"
 
 NorthTosaReserve_EventScript_Pump_Text_2:
-# 149 "data/maps/NorthTosaReserve/scripts.pory"
+# 155 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "The handle's been tied down with string.$"
 
 NorthTosaReserve_EventScript_PlantingRanger_Text_0:
-# 155 "data/maps/NorthTosaReserve/scripts.pory"
+# 161 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "People from Timah City planted these\n"
 	.string "trees. The holes were already dug!$"
 
 NorthTosaReserve_EventScript_PlantingBoy_Text_0:
-# 159 "data/maps/NorthTosaReserve/scripts.pory"
+# 165 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "That one's mine! It's already taller\n"
 	.string "than my thumb.$"
 
 NorthTosaReserve_EventScript_PlantingGirl_Text_0:
-# 163 "data/maps/NorthTosaReserve/scripts.pory"
+# 169 "data/maps/NorthTosaReserve/scripts.pory"
 	.string "I gave mine too much water. The Ranger\n"
 	.string "says that's a nice problem to have.$"
