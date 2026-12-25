@@ -2886,3 +2886,15 @@ const struct Tileset gTileset_KantuFallsVisitorCentre =
     .metatileAttributes = gMetatileAttributes_KantuFallsVisitorCentre,
     .callback = NULL,
 };
+
+// Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
+const struct Tileset gTileset_SeviiSea =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiSea,
+    .palettes = gTilesetPalettes_SeviiSea,
+    .metatiles = gMetatiles_SeviiSea,
+    .metatileAttributes = gMetatileAttributes_SeviiSea,
+    .callback = NULL,
+};

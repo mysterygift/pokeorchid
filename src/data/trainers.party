@@ -6650,39 +6650,55 @@ Loudred
 Level: 29
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
-=== TRAINER_KAREN_4 ===
-Name: Karen
-Class: School Kid
-Pic: School Kid F
-Gender: Female
-Music: Girl
+=== TRAINER_EMRYS ===
+Name: Emrys
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Breloom
-Level: 32
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Golem
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Stone Edge
+- Explosion
+- Rock Polish
 
-Loudred
-Level: 32
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Ursaring
+Level: 65
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Facade
+- Close Combat
+- Crunch
+- Swords Dance
 
-=== TRAINER_KAREN_5 ===
-Name: Karen
-Class: School Kid
-Pic: School Kid F
-Gender: Female
-Music: Girl
+=== TRAINER_IOLO ===
+Name: Iolo
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Breloom
-Level: 35
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Lanturn
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Thunderbolt
+- Ice Beam
+- Confuse Ray
 
-Exploud
-Level: 35
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+Gyarados
+Level: 65
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Waterfall
+- Crunch
+- Dragon Dance
+- Ice Fang
 
 === TRAINER_GERALDINE ===
 Name: Geraldine
@@ -6733,101 +6749,105 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Focus Energy
 - Arm Thrust
 
-=== TRAINER_ANNA_AND_MEG_2 ===
-Name: Anna & Meg
-Class: Sr And Jr
-Pic: Sr And Jr
+=== TRAINER_IDRIS ===
+Name: Idris
+Class: Swimmer M
+Pic: Swimmer M
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
 
-Zigzagoon
-Level: 28
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-- Growl
-- Tail Whip
-- Headbutt
-- Odor Sleuth
+Mantine
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Air Slash
+- Roost
+- Ice Beam
 
-Makuhita
-Level: 30
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-- Tackle
-- Focus Energy
-- Arm Thrust
+Starmie
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Thunderbolt
+- Recover
 
-=== TRAINER_ANNA_AND_MEG_3 ===
-Name: Anna & Meg
-Class: Sr And Jr
-Pic: Sr And Jr
+=== TRAINER_BRENNAN ===
+Name: Brennan
+Class: Fisherman
+Pic: Fisherman
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
 
-Zigzagoon
-Level: 31
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-- Growl
-- Tail Whip
-- Headbutt
-- Odor Sleuth
+Gyarados
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Waterfall
+- Crunch
+- Dragon Dance
+- Ice Fang
 
-Makuhita
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-- Tackle
-- Focus Energy
-- Arm Thrust
+Kingler
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Crabhammer
+- X-Scissor
+- Knock Off
+- Agility
 
-=== TRAINER_ANNA_AND_MEG_4 ===
-Name: Anna & Meg
-Class: Sr And Jr
-Pic: Sr And Jr
+=== TRAINER_GETHIN ===
+Name: Gethin
+Class: Hiker
+Pic: Hiker
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
 
-Linoone
-Level: 34
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-- Growl
-- Tail Whip
-- Headbutt
-- Odor Sleuth
+Skarmory
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Drill Peck
+- Steel Wing
+- Spikes
+- Roost
 
-Makuhita
-Level: 36
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-- Tackle
-- Focus Energy
-- Arm Thrust
+Rhydon
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
 
-=== TRAINER_ANNA_AND_MEG_5 ===
-Name: Anna & Meg
-Class: Sr And Jr
-Pic: Sr And Jr
+=== TRAINER_OLLIE ===
+Name: Ollie
+Class: Tuber M
+Pic: Tuber M
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Male
+Double Battle: No
+AI: Basic Trainer
 
-Linoone
-Level: 36
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-- Growl
-- Tail Whip
-- Headbutt
-- Odor Sleuth
+Golduck
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Calm Mind
+- Ice Beam
 
-Hariyama
-Level: 38
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-- Tackle
-- Focus Energy
-- Arm Thrust
+Quagsire
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Waterfall
+- Recover
+- Toxic
 
 === TRAINER_ZHI_HAO ===
 Name: Zhi Hao
@@ -6893,57 +6913,105 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Roost
 - U-turn
 
-=== TRAINER_MIGUEL_2 ===
-Name: Miguel
-Class: Pokefan
-Pic: Pokefan M
-Gender: Male
-Music: Twins
+=== TRAINER_MORAG ===
+Name: Morag
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Skitty @ Oran Berry
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Dewgong
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Ice Beam
+- Aqua Ring
+- Encore
 
-=== TRAINER_MIGUEL_3 ===
-Name: Miguel
-Class: Pokefan
-Pic: Pokefan M
+Starmie
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Thunderbolt
+- Recover
+
+=== TRAINER_ANGUS ===
+Name: Angus
+Class: Fisherman
+Pic: Fisherman
 Gender: Male
-Music: Twins
+Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Skitty @ Oran Berry
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lanturn
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Thunderbolt
+- Ice Beam
+- Confuse Ray
 
-=== TRAINER_MIGUEL_4 ===
-Name: Miguel
-Class: Pokefan
-Pic: Pokefan M
+Gyarados
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Waterfall
+- Crunch
+- Dragon Dance
+- Ice Fang
+
+=== TRAINER_HEATHER ===
+Name: Heather
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+Victreebel
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Leaf Blade
+- Sludge Bomb
+- Sleep Powder
+- Sucker Punch
+
+Girafarig
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Hyper Voice
+- Calm Mind
+- Thunderbolt
+
+=== TRAINER_CALLUM ===
+Name: Callum
+Class: Swimmer M
+Pic: Swimmer M
 Gender: Male
-Music: Twins
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Delcatty @ Oran Berry
-Level: 35
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Kingdra
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Dragon Pulse
+- Ice Beam
+- Agility
 
-=== TRAINER_MIGUEL_5 ===
-Name: Miguel
-Class: Pokefan
-Pic: Pokefan M
-Gender: Male
-Music: Twins
-Double Battle: No
-AI: Check Bad Move
-
-Delcatty @ Sitrus Berry
-Level: 38
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Quagsire
+Level: 61
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Waterfall
+- Recover
+- Toxic
 
 === TRAINER_NURIN ===
 Name: Nurin
@@ -7027,73 +7095,113 @@ Minun @ Oran Berry
 Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_ISABEL_2 ===
-Name: Isabel
-Class: Pokefan
-Pic: Pokefan F
-Gender: Female
-Music: Twins
+=== TRAINER_ALFIE ===
+Name: Alfie
+Class: Tuber M
+Pic: Tuber M
+Gender: Male
+Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Plusle @ Oran Berry
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Azumarill
+Level: 61
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aqua Tail
+- Play Rough
+- Aqua Jet
+- Belly Drum
 
-Minun @ Oran Berry
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Politoed
+Level: 61
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Ice Beam
+- Hypnosis
+- Perish Song
 
-=== TRAINER_ISABEL_3 ===
-Name: Isabel
-Class: Pokefan
-Pic: Pokefan F
-Gender: Female
-Music: Twins
+=== TRAINER_EWAN ===
+Name: Ewan
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Plusle @ Oran Berry
-Level: 29
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Gyarados
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Waterfall
+- Crunch
+- Dragon Dance
+- Ice Fang
 
-Minun @ Oran Berry
-Level: 29
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Slowbro
+Level: 61
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Slack Off
+- Thunder Wave
 
-=== TRAINER_ISABEL_4 ===
-Name: Isabel
-Class: Pokefan
-Pic: Pokefan F
+=== TRAINER_RHIAN ===
+Name: Rhian
+Class: Picnicker
+Pic: Picnicker
 Gender: Female
-Music: Twins
+Music: Girl
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Plusle @ Oran Berry
-Level: 32
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Wigglytuff
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Voice
+- Dazzling Gleam
+- Sing
+- Wish
 
-Minun @ Oran Berry
-Level: 32
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Clefable
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Moonblast
+- Moonlight
+- Flamethrower
+- Calm Mind
 
-=== TRAINER_ISABEL_5 ===
-Name: Isabel
-Class: Pokefan
-Pic: Pokefan F
-Gender: Female
-Music: Twins
+=== TRAINER_OWAIN ===
+Name: Owain
+Class: Fisherman
+Pic: Fisherman
+Gender: Male
+Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Plusle @ Sitrus Berry
-Level: 35
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Kingler
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Crabhammer
+- X-Scissor
+- Knock Off
+- Agility
 
-Minun @ Sitrus Berry
-Level: 35
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Seaking
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Waterfall
+- Megahorn
+- Drill Run
+- Agility
+
+Poliwrath
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Waterfall
+- Close Combat
+- Ice Punch
+- Hypnosis
 
 === TRAINER_TIMOTHY_1 ===
 Name: Timothy
@@ -7108,73 +7216,113 @@ Hariyama
 Level: 27
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
-=== TRAINER_TIMOTHY_2 ===
-Name: Timothy
-Class: Expert
-Pic: Expert M
+=== TRAINER_GARETH ===
+Name: Gareth
+Class: Swimmer M
+Pic: Swimmer M
 Gender: Male
-Music: Intense
+Music: Swimmer
 Double Battle: No
 AI: Basic Trainer
 
-Hariyama
-Level: 33
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Arm Thrust
-- Knock Off
-- Sand Attack
-- Dig
+Golduck
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Calm Mind
+- Ice Beam
 
-=== TRAINER_TIMOTHY_3 ===
-Name: Timothy
-Class: Expert
-Pic: Expert M
+Cloyster
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Ice Shard
+
+=== TRAINER_HAL ===
+Name: Hal
+Class: Fisherman
+Pic: Fisherman
 Gender: Male
-Music: Intense
+Music: Hiker
 Double Battle: No
 AI: Basic Trainer
 
-Hariyama
-Level: 36
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Arm Thrust
-- Knock Off
-- Sand Attack
-- Dig
+Gyarados
+Level: 59
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Waterfall
+- Crunch
+- Dragon Dance
+- Ice Fang
 
-=== TRAINER_TIMOTHY_4 ===
-Name: Timothy
-Class: Expert
-Pic: Expert M
-Gender: Male
-Music: Intense
+Lanturn
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Thunderbolt
+- Ice Beam
+- Confuse Ray
+
+Octillery
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Octazooka
+- Ice Beam
+- Fire Blast
+- Rock Blast
+
+=== TRAINER_TILLY ===
+Name: Tilly
+Class: Tuber F
+Pic: Tuber F
+Gender: Female
+Music: Girl
 Double Battle: No
 AI: Basic Trainer
 
-Hariyama
-Level: 39
-IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
-- Arm Thrust
+Azumarill
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aqua Tail
+- Play Rough
+- Aqua Jet
 - Belly Drum
-- Sand Attack
-- Dig
 
-=== TRAINER_TIMOTHY_5 ===
-Name: Timothy
-Class: Expert
-Pic: Expert M
+Quagsire
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Waterfall
+- Recover
+- Toxic
+
+=== TRAINER_ROWAN ===
+Name: Rowan
+Class: Bug Catcher
+Pic: Bug Catcher
 Gender: Male
-Music: Intense
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Hariyama
-Level: 42
-IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
-- Arm Thrust
-- Belly Drum
-- Sand Attack
-- Dig
+Scyther
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- X-Scissor
+- Aerial Ace
+- Swords Dance
+- Quick Attack
+
+Ariados
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Poison Jab
+- X-Scissor
+- Sucker Punch
+- Sticky Web
 
 === TRAINER_HAZIQ ===
 Name: Haziq
@@ -7210,73 +7358,105 @@ Makuhita
 Level: 21
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
-=== TRAINER_SHELBY_2 ===
-Name: Shelby
-Class: Expert
-Pic: Expert F
+=== TRAINER_JUNE ===
+Name: June
+Class: Picnicker
+Pic: Picnicker
 Gender: Female
-Music: Intense
+Music: Girl
 Double Battle: No
 AI: Basic Trainer
 
-Meditite
-Level: 30
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Bellossom
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Petal Blizzard
+- Moonblast
+- Sleep Powder
+- Quiver Dance
 
-Makuhita
-Level: 30
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Jumpluff
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Acrobatics
+- Leech Seed
+- Sleep Powder
+- U-turn
 
-=== TRAINER_SHELBY_3 ===
-Name: Shelby
-Class: Expert
-Pic: Expert F
+=== TRAINER_MARISA ===
+Name: Marisa
+Class: Swimmer F
+Pic: Swimmer F
 Gender: Female
-Music: Intense
+Music: Swimmer
 Double Battle: No
 AI: Basic Trainer
 
-Medicham
-Level: 33
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Starmie
+Level: 59
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Thunderbolt
+- Recover
 
-Hariyama
-Level: 33
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Seaking
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Waterfall
+- Megahorn
+- Drill Run
+- Agility
 
-=== TRAINER_SHELBY_4 ===
-Name: Shelby
-Class: Expert
-Pic: Expert F
-Gender: Female
-Music: Intense
+=== TRAINER_DORIAN ===
+Name: Dorian
+Class: Swimmer M
+Pic: Swimmer M
+Gender: Male
+Music: Swimmer
 Double Battle: No
 AI: Basic Trainer
 
-Medicham
-Level: 36
-IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Kingdra
+Level: 59
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Dragon Pulse
+- Ice Beam
+- Agility
 
-Hariyama
-Level: 36
-IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Dewgong
+Level: 59
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Ice Beam
+- Aqua Ring
+- Encore
 
-=== TRAINER_SHELBY_5 ===
-Name: Shelby
-Class: Expert
-Pic: Expert F
-Gender: Female
-Music: Intense
+=== TRAINER_BRYN ===
+Name: Bryn
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
 Double Battle: No
 AI: Basic Trainer
 
-Medicham
-Level: 39
-IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
+Golem
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Stone Edge
+- Explosion
+- Rock Polish
 
-Hariyama
-Level: 39
-IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
+Rhydon
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
 
 === TRAINER_CALVIN_1 ===
 Name: Calvin
@@ -7456,77 +7636,105 @@ Ursaring
 Level: 42
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-=== TRAINER_CALVIN_2 ===
-Name: Calvin
-Class: Youngster
-Pic: Youngster
-Gender: Male
-Music: Male
+=== TRAINER_FFION ===
+Name: Ffion
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Mightyena
-Level: 27
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Vaporeon
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Ice Beam
+- Wish
+- Protect
 
-=== TRAINER_CALVIN_3 ===
-Name: Calvin
-Class: Youngster
-Pic: Youngster
-Gender: Male
-Music: Male
+Mantine
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Air Slash
+- Roost
+- Ice Beam
+
+=== TRAINER_NIA ===
+Name: Nia
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Swellow
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Lapras
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Sing
 
-Mightyena
-Level: 30
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Starmie
+Level: 60
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Thunderbolt
+- Recover
 
-=== TRAINER_CALVIN_4 ===
-Name: Calvin
-Class: Youngster
-Pic: Youngster
-Gender: Male
-Music: Male
+=== TRAINER_POPPY ===
+Name: Poppy
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Swellow
-Level: 31
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Jumpluff
+Level: 61
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Acrobatics
+- Leech Seed
+- Sleep Powder
+- U-turn
 
-Linoone
-Level: 29
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Bellossom
+Level: 61
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Petal Blizzard
+- Moonblast
+- Sleep Powder
+- Quiver Dance
 
-Mightyena
-Level: 33
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-=== TRAINER_CALVIN_5 ===
-Name: Calvin
-Class: Youngster
-Pic: Youngster
-Gender: Male
-Music: Male
+=== TRAINER_ISLA ===
+Name: Isla
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Swellow
-Level: 34
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Starmie
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Thunderbolt
+- Recover
 
-Linoone
-Level: 32
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Mightyena
-Level: 36
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Lapras
+Level: 61
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Sing
 
 === TRAINER_WEE_KIAT ===
 Name: Wee Kiat
@@ -7958,101 +8166,105 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Roost
 
-=== TRAINER_ELLIOT_2 ===
-Name: Elliot
-Class: Fisherman
-Pic: Fisherman
+=== TRAINER_HAMISH ===
+Name: Hamish
+Class: Hiker
+Pic: Hiker
 Gender: Male
 Music: Hiker
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Tentacool
-Level: 24
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Steelix
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Iron Head
+- Earthquake
+- Stone Edge
+- Curse
 
-Gyarados
-Level: 27
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Donphan
+Level: 61
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Earthquake
+- Ice Shard
+- Knock Off
+- Rapid Spin
 
-Gyarados
-Level: 27
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-=== TRAINER_ELLIOT_3 ===
-Name: Elliot
-Class: Fisherman
-Pic: Fisherman
-Gender: Male
-Music: Hiker
+=== TRAINER_BONNIE ===
+Name: Bonnie
+Class: Tuber F
+Pic: Tuber F
+Gender: Female
+Music: Girl
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Gyarados
-Level: 29
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Azumarill
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aqua Tail
+- Play Rough
+- Aqua Jet
+- Belly Drum
 
-Carvanha
-Level: 26
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Wigglytuff
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Voice
+- Dazzling Gleam
+- Sing
+- Wish
 
-Tentacool
-Level: 26
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Gyarados
-Level: 29
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-=== TRAINER_ELLIOT_4 ===
-Name: Elliot
-Class: Fisherman
-Pic: Fisherman
+=== TRAINER_FERGUS ===
+Name: Fergus
+Class: Bug Catcher
+Pic: Bug Catcher
 Gender: Male
-Music: Hiker
+Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Gyarados
-Level: 31
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Heracross
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Megahorn
+- Close Combat
+- Stone Edge
+- Night Slash
 
-Carvanha
-Level: 30
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Pinsir
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- X-Scissor
+- Earthquake
+- Stone Edge
+- Swords Dance
 
-Tentacruel
-Level: 30
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-Gyarados
-Level: 31
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
-
-=== TRAINER_ELLIOT_5 ===
-Name: Elliot
-Class: Fisherman
-Pic: Fisherman
+=== TRAINER_LACHLAN ===
+Name: Lachlan
+Class: Swimmer M
+Pic: Swimmer M
 Gender: Male
-Music: Hiker
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Basic Trainer
 
-Gyarados
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Kingdra
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Dragon Pulse
+- Ice Beam
+- Agility
 
-Sharpedo
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Gyarados
-Level: 33
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
-
-Tentacruel
-Level: 35
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Octillery
+Level: 62
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Octazooka
+- Ice Beam
+- Fire Blast
+- Rock Blast
 
 === TRAINER_ALDOUS ===
 Name: Aldous
@@ -8174,57 +8386,105 @@ Magnemite
 Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_BENJAMIN_2 ===
-Name: Benjamin
-Class: Triathlete
-Pic: Cycling Triathlete M
-Gender: Male
-Music: Male
+=== TRAINER_WREN ===
+Name: Wren
+Class: Swimmer F
+Pic: Swimmer F
+Gender: Female
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Magnemite
-Level: 30
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Lapras
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Sing
 
-=== TRAINER_BENJAMIN_3 ===
-Name: Benjamin
-Class: Triathlete
-Pic: Cycling Triathlete M
-Gender: Male
-Music: Male
+Mantine
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Air Slash
+- Roost
+- Ice Beam
+
+=== TRAINER_BRYONY ===
+Name: Bryony
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Girl
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Magnemite
-Level: 33
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Miltank
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Body Slam
+- Milk Drink
+- Earthquake
+- Rollout
 
-=== TRAINER_BENJAMIN_4 ===
-Name: Benjamin
-Class: Triathlete
-Pic: Cycling Triathlete M
+Girafarig
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Hyper Voice
+- Calm Mind
+- Thunderbolt
+
+=== TRAINER_RONAN ===
+Name: Ronan
+Class: Swimmer M
+Pic: Swimmer M
 Gender: Male
-Music: Male
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Magneton
-Level: 36
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Kingdra
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Dragon Pulse
+- Ice Beam
+- Agility
 
-=== TRAINER_BENJAMIN_5 ===
-Name: Benjamin
-Class: Triathlete
-Pic: Cycling Triathlete M
+Tentacruel
+Level: 63
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Sludge Bomb
+- Toxic Spikes
+- Ice Beam
+
+=== TRAINER_CORWEN ===
+Name: Corwen
+Class: Black Belt
+Pic: Black Belt
 Gender: Male
-Music: Male
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Magneton
-Level: 39
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Hitmontop
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Close Combat
+- Sucker Punch
+- Rapid Spin
+- Mach Punch
+
+Machamp
+Level: 65
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Dynamic Punch
+- Knock Off
+- Stone Edge
+- Bullet Punch
 
 === TRAINER_ABIGAIL_1 ===
 Name: Abigail
@@ -8272,31 +8532,55 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Focus Blast
 - Psychic
 
-=== TRAINER_ABIGAIL_2 ===
-Name: Abigail
-Class: Triathlete
-Pic: Cycling Triathlete F
+=== TRAINER_ELIN ===
+Name: Elin
+Class: Swimmer F
+Pic: Swimmer F
 Gender: Female
-Music: Female
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Magnemite
-Level: 28
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Lapras
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Sing
 
-=== TRAINER_ABIGAIL_3 ===
-Name: Abigail
-Class: Triathlete
-Pic: Cycling Triathlete F
+Slowking
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Slack Off
+- Ice Beam
+
+=== TRAINER_SEREN ===
+Name: Seren
+Class: Swimmer F
+Pic: Swimmer F
 Gender: Female
-Music: Female
+Music: Swimmer
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Magnemite
-Level: 31
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Starmie
+Level: 65
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Psychic
+- Thunderbolt
+- Recover
+
+Dewgong
+Level: 64
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Surf
+- Ice Beam
+- Aqua Ring
+- Encore
 
 === TRAINER_ABIGAIL_4 ===
 Name: Abigail

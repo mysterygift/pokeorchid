@@ -40,8 +40,8 @@ def people(im, r, mark=True, g=None):
 
 
 def old_people(name):
-    r = Route(1, 1); d = json.load(open(os.path.join(ROOT, 'data', 'maps', name, 'map.json')))
-    for o in d['object_events']:
+    r = Route(1, 1)
+    for o in s7(name)[2]:
         g = o['graphics_id'].replace('OBJ_EVENT_GFX_', '').lower()
         r.who('ITEM' if g == 'item_ball' else g, o['x'], o['y'])
     return r
@@ -166,7 +166,7 @@ def sheet(k):
     kinds = pockets(r, seen); walk = len(r.walkable() & seen)
     fg, ff = floor(k, r); fok = check_floor(k, r, fg, ff)
     exists = k in 'ABCD'
-    now = render(grid(m), old_people(m), False) if exists else None
+    now = render(s7_grid(m), old_people(m), False) if exists else None
     new = render(r.g, r); pins(new, r)
     und = draw(fg, Tiles('underwater')).convert('RGBA')
     dd = ImageDraw.Draw(und)
@@ -178,7 +178,7 @@ def sheet(k):
     nt = sum(1 for p in r.people if p[4] == 'new' and p[0] != 'ITEM'); ni = sum(1 for p in r.people if p[4] == 'new' and p[0] == 'ITEM') + len(getattr(r, 'floor_items', []))
     d.text((60, 40), f'Sea route {k}: {name}', font=f1, fill=INK)
     if exists:
-        ow, oh = len(grid(m)[0]), len(grid(m))
+        ow, oh = len(s7_grid(m)[0]), len(s7_grid(m))
         d.text((60, 130), f'Today {ow} by {oh}. Proposed {r.w} by {r.h}. {nt} new Trainers, {ni} new items. Rock borders step in and out.', font=f2, fill=SOFT)
         y = 220; d.text((60, y), 'Today', font=font(44, True), fill=GOLD); y += 64; o.paste(now.convert('RGB'), (60, y)); y += now.height + 50
     else:
@@ -219,7 +219,7 @@ def overview(done):
         name, m, f = ROUTES[k]; r = done[k]
         if k2:
             r2 = done[k2]; first, second = (r, r2) if k == 'C' else (r, r2)
-            old_m = ROUTES['C' if k == 'C' else 'D'][1]; a = draw(grid(old_m), T).convert('RGB')
+            old_m = ROUTES['C' if k == 'C' else 'D'][1]; a = draw(s7_grid(old_m), T).convert('RGB')
             b1, b2 = draw(first.g, T).convert('RGB'), draw(second.g, T).convert('RGB')
             title = 'C. Four Island to Five Island' if k == 'C' else 'D. Seven Island to Six Island'
             d.text((40, y), f'{title}: {a.width // 16} by {a.height // 16} becomes two maps, {first.w} by {first.h} and {second.w} by {second.h}', font=font(28, True), fill=GOLD); y += 44
@@ -228,7 +228,7 @@ def overview(done):
             else: o.paste(b2, (x + b1.width + 4, y))
             y += max(a.height, b1.height, b2.height) + 66
         else:
-            a = draw(grid(m), T).convert('RGB'); b = draw(r.g, T).convert('RGB')
+            a = draw(s7_grid(m), T).convert('RGB'); b = draw(r.g, T).convert('RGB')
             d.text((40, y), f'{k}. {name}: {a.width // 16} by {a.height // 16} becomes {r.w} by {r.h}', font=font(28, True), fill=GOLD); y += 44
             o.paste(a, (40, y)); o.paste(b, (40 + a.width + 60, y)); y += max(a.height, b.height) + 66
     o = o.crop((0, 0, max(40 + 640 + 60 + 1600 + 4 + 1600 + 40, W), y)); o.save(os.path.join(MOCK, 'overview.png')); print('overview', o.size)

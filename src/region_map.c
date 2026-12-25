@@ -1651,6 +1651,26 @@ static void InitMapBasedOnPlayerLocation(void)
                 progress = (gSaveBlock1Ptr->pos.x * 256) / mapWidth;
                 if (s->diagonal)
                     progress = (progress + (gSaveBlock1Ptr->pos.y * 256) / mapHeight) / 2;
+                // Sevii sea routes: where a strait is two maps, each takes its share of the cells, by how long it takes to cross
+                {
+                    static const struct { u16 map; u8 start, span, diagonal; } sTwoMapStraits[] = {
+                        {MAP_SEVII_SEA_ROUTE_C, 0, 133, TRUE}, {MAP_UNDERWATER_SEVII_SEA_ROUTE_C, 0, 133, TRUE},
+                        {MAP_SEVII_SEA_ROUTE_C2, 133, 123, FALSE}, {MAP_UNDERWATER_SEVII_SEA_ROUTE_C2, 133, 123, FALSE},
+                        {MAP_SEVII_SEA_ROUTE_D2, 0, 135, FALSE}, {MAP_UNDERWATER_SEVII_SEA_ROUTE_D2, 0, 135, FALSE},
+                        {MAP_SEVII_SEA_ROUTE_D, 135, 121, FALSE},
+                    };
+                    u32 j, here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+                    for (j = 0; j < ARRAY_COUNT(sTwoMapStraits); j++)
+                    {
+                        if (sTwoMapStraits[j].map != here)
+                            continue;
+                        progress = (gSaveBlock1Ptr->pos.x * 256) / mapWidth;
+                        if (sTwoMapStraits[j].diagonal)
+                            progress = (progress + (gSaveBlock1Ptr->pos.y * 256) / mapHeight) / 2;
+                        progress = sTwoMapStraits[j].start + progress * sTwoMapStraits[j].span / 256;
+                        break;
+                    }
+                }
                 idx = (progress * s->count) / 256;
                 if (idx >= s->count)
                     idx = s->count - 1;

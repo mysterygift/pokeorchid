@@ -16,7 +16,7 @@
   "connections": [
     {
       "map": "MAP_SEVII_SEA_ROUTE_D",
-      "offset": 0,
+      "offset": -80,
       "direction": "down"
     }
   ],

@@ -169,7 +169,7 @@ def underwater(out):
     import random
     from PIL import ImageDraw
     sys.path.insert(0, os.path.join(ROOT, 'dev_scripts', 'sevii')); import sv
-    g = sv.grid('Underwater_SeviiSeaRouteA'); T = sv.Tiles('underwater')
+    import land; g = land.s7_grid('Underwater_SeviiSeaRouteA'); T = sv.Tiles('underwater')
     a = sv.draw(g, T).convert('RGBA'); b = a.copy()
     rocks = remap('reef_rocks')[0]; kelp = remap('kelp')[0]
     H, W = len(g), len(g[0])

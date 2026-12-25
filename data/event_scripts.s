@@ -1584,3 +1584,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Underwater_SovalTrench/scripts.inc"
 	.include "data/maps/SovalTrench_Entrance/scripts.inc"
 	.include "data/maps/SovalTrench_End/scripts.inc"
+	.include "data/maps/SeviiSeaRouteC2/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteC2/scripts.inc"
+	.include "data/maps/SeviiSeaRouteD2/scripts.inc"
+	.include "data/maps/Underwater_SeviiSeaRouteD2/scripts.inc"

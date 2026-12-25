@@ -5452,3 +5452,26 @@ const u16 gTilesetPalettes_KantuFallsVisitorCentre[][16] =
     INCGFX_U16("data/tilesets/secondary/kantu_falls_visitor_centre/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/kantu_falls_visitor_centre/palettes/15.pal", ".gbapal"),
 };
+
+// Sevii: the owner's pieces for the longer sea routes, at half size (dev_scripts/sevii_sea_routes/install.py)
+const u32 gTilesetTiles_SeviiSea[] = INCGFX_U32("data/tilesets/secondary/sevii_sea/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SeviiSea[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_sea/palettes/15.pal", ".gbapal"),
+};

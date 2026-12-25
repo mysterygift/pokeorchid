@@ -57,12 +57,30 @@ def pick(k):
     return min(((sum(wt for a, b, wt in zip(kk[1:], k[1:], WEIGHT) if a != b), v) for kk, v in r.items() if kk[0] == k[0]))[1]
 
 
+S7 = 'ccb30bb241'                                                     # the commit before these routes were installed: S7's sea maps as they were
+S7_MAPS = ('SeviiSeaRouteA', 'SeviiSeaRouteB', 'SeviiSeaRouteC', 'SeviiSeaRouteD', 'Underwater_SeviiSeaRouteA', 'Underwater_SeviiSeaRouteB', 'Underwater_SeviiSeaRouteC', 'Underwater_SeviiSeaRouteD')
+
+
+@functools.lru_cache(None)
+def s7(name):
+    """S7's map as it was (layout info, cells, objects), read from git, so nothing here reads what install.py wrote"""
+    import json, subprocess
+    show = lambda p: subprocess.run(['git', '-C', ROOT, 'show', f'{S7}:{p}'], capture_output=True, check=True).stdout      # noqa: E731
+    m = json.loads(show(f'data/maps/{name}/map.json')); l = next(x for x in json.loads(show('data/layouts/layouts.json'))['layouts'] if x and x['id'] == m['layout'])
+    raw = show(l['blockdata_filepath']); return l, struct.unpack('<%dH' % (len(raw) // 2), raw), m['object_events']
+
+
+def s7_grid(name):
+    l, c, _ = s7(name); w = l['width']
+    return [[c[y * w + x] & 1023 for x in range(w)] for y in range(l['height'])]
+
+
 @functools.lru_cache(None)
 def passable():
     """the collision bit each metatile has on Sevii's maps (the commonest), so a mockup can be walked"""
     seen = collections.defaultdict(collections.Counter)
     for m in SOURCES + ('SeviiSeaRouteA', 'SeviiSeaRouteB', 'SeviiSeaRouteC', 'SeviiSeaRouteD', 'OneIsland', 'TwoIsland', 'FourIsland', 'FiveIsland', 'SixIsland', 'SevenIsland'):
-        _, c = layout(m)
+        _, c = s7(m)[:2] if m in S7_MAPS else layout(m)
         for v in c: seen[v & 1023][v >> 10 & 3] += 1
     return {k: n.most_common(1)[0][0] == 0 for k, n in seen.items()}
 

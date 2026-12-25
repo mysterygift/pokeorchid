@@ -1,0 +1,82 @@
+mapscripts SeviiSeaRouteC2_MapScripts {}
+
+// ---- the longer sea route (dev_scripts/sevii_sea_routes/install.py writes from here to the end mark)
+
+script SeviiSeaRouteC2_EventScript_Bonnie {
+    trainerbattle_single(TRAINER_BONNIE, SeviiSeaRouteC2_Text_BonnieIntro, SeviiSeaRouteC2_Text_BonnieDefeat)
+    msgbox(format("Where you can't touch the bottom, you swim. That's the rule."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC2_Text_BonnieIntro {
+    format("I can touch the bottom here! Can you?")
+}
+
+text SeviiSeaRouteC2_Text_BonnieDefeat {
+    format("I could touch the bottom, but I couldn't win.")
+}
+
+script SeviiSeaRouteC2_EventScript_Heather {
+    trainerbattle_single(TRAINER_HEATHER, SeviiSeaRouteC2_Text_HeatherIntro, SeviiSeaRouteC2_Text_HeatherDefeat)
+    msgbox(format("There's a channel between the two. You'll have to swim it."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC2_Text_HeatherIntro {
+    format("Welcome to the Twin Isles! This is the west one. The east one's just the same, only backwards.")
+}
+
+text SeviiSeaRouteC2_Text_HeatherDefeat {
+    format("Backwards, like that battle.")
+}
+
+script SeviiSeaRouteC2_EventScript_Fergus {
+    trainerbattle_single(TRAINER_FERGUS, SeviiSeaRouteC2_Text_FergusIntro, SeviiSeaRouteC2_Text_FergusDefeat)
+    msgbox(format("Heracross like the trees on this isle. Pinsir like the grass. They don't get on."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC2_Text_FergusIntro {
+    format("The east isle has the biggest Bug Pokémon in Sevii. I've caught the proof!")
+}
+
+text SeviiSeaRouteC2_Text_FergusDefeat {
+    format("Proof's not much good if it loses.")
+}
+
+script SeviiSeaRouteC2_EventScript_Angus {
+    trainerbattle_single(TRAINER_ANGUS, SeviiSeaRouteC2_Text_AngusIntro, SeviiSeaRouteC2_Text_AngusDefeat)
+    msgbox(format("The kelp's east of here. The fish there are bigger, but they're cleverer too."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC2_Text_AngusIntro {
+    format("Hush! You'll scare the fish. Battle me quietly.")
+}
+
+text SeviiSeaRouteC2_Text_AngusDefeat {
+    format("That wasn't very quiet.")
+}
+
+script SeviiSeaRouteC2_EventScript_Lachlan {
+    trainerbattle_single(TRAINER_LACHLAN, SeviiSeaRouteC2_Text_LachlanIntro, SeviiSeaRouteC2_Text_LachlanDefeat)
+    msgbox(format("There's something shiny down at the end of the kelp. I ran out of breath before I got to it."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC2_Text_LachlanIntro {
+    format("The kelp down there goes on for ages. I've been diving all day!")
+}
+
+text SeviiSeaRouteC2_Text_LachlanDefeat {
+    format("I'm all puffed out.")
+}
+
+script SeviiSeaRouteC2_EventScript_Morag {
+    trainerbattle_single(TRAINER_MORAG, SeviiSeaRouteC2_Text_MoragIntro, SeviiSeaRouteC2_Text_MoragDefeat)
+    msgbox(format("Swim round under the cliffs and you'll come to Five Island."), MSGBOX_AUTOCLOSE)
+}
+
+text SeviiSeaRouteC2_Text_MoragIntro {
+    format("Nearly at Five Island! Just me to get past first.")
+}
+
+text SeviiSeaRouteC2_Text_MoragDefeat {
+    format("Go on, then. You're nearly there.")
+}
+// ---- end of the longer sea route

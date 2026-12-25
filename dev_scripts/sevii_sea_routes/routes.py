@@ -12,7 +12,7 @@ from land import *                                                   # noqa: F40
 T = Tiles('sevii_islands')
 
 
-def old(name): return grid(name)
+def old(name): return s7_grid(name)                               # S7's map, from git (land.s7)
 
 
 # ---------------------------------------------------------------- A: One Island (Kindle Road) to Two Island
@@ -53,7 +53,7 @@ def route_a():
     r.dive(oval(108, 16, 2.2, 1.5), oval(108, 16, 3.4, 2.4) | way(1.5, (108, 16), (115, 14), (118, 18)))
     r.dive(oval(72, 7, 2, 1.3), oval(72, 7, 3, 2.2) | way(1.4, (72, 7), (79, 9)))
     r.who('ITEM', 22, 8); r.who('ITEM', 8, 7); r.who('ITEM', 88, 9, 0, 'new'); r.who('ITEM', 26, 24, 0, 'new'); r.floor_item(117, 18)
-    r.art('parasol_blue', 16, 20); r.art('parasol_red', 21, 19); r.art('palm', 10, 19); r.art('palm_sand', 67, 14); r.art('palm_sand', 92, 15)
+    r.art('parasol_blue', 17, 20); r.art('parasol_red', 21, 19); r.art('palm', 10, 19); r.art('palm_sand', 67, 14); r.art('palm_sand', 92, 15)
     r.player = [(40, 10, 'surf'), (48, 18, 'walk'), (84, 15, 'walk')]
     r.pins = [(1, 14, 22), (2, 50, 13), (3, 80, 11), (4, 108, 17), (5, 130, 22)]
     return r, [(0, y) for y in range(17)], [(143, y) for y in range(17)]
@@ -90,8 +90,9 @@ def route_b():
     r.who('swimmer_f', 70, 35, 0, 'new'); r.who('picnicker', 14, 42, 0, 'new')
     r.dive(oval(66, 42, 2, 1.4), oval(66, 42, 3, 2.2) | way(1.5, (66, 42), (72, 44), (76, 50)))
     r.dive(oval(51, 57, 2, 1.3), oval(51, 57, 3, 2.2) | way(1.4, (51, 57), (46, 53)))
+    r.sandbar(oval(76, 44, 2.2, 1.3))                                # a sandbar with an item on it, among the islets
     r.who('ITEM', 6, 17); r.who('ITEM', 12, 50, 0, 'new'); r.who('ITEM', 76, 44, 0, 'new'); r.floor_item(76, 50)
-    r.art('tree_pair', 61, 5); r.art('tree_small', 47, 4); r.art('boulders', 29, 54); r.art('tree_small', 36, 31)
+    r.art('tree_pair', 61, 5); r.art('tree_small', 49, 4); r.art('boulders', 29, 54); r.art('tree_small', 36, 31)
     r.player = [(42, 15, 'walk'), (66, 30, 'surf'), (30, 40, 'walk')]
     r.pins = [(1, 50, 13), (2, 22, 40), (3, 64, 34), (4, 62, 54)]
     return r, [(x, 0) for x in range(13)], [(83, y) for y in range(42, 64)]
@@ -125,7 +126,7 @@ def route_c():
     r.dive(oval(68, 45, 2, 1.4), oval(68, 45, 3, 2.2) | way(1.5, (68, 45), (74, 47), (78, 43)))
     r.dive(oval(84, 40, 2, 1.3), oval(84, 40, 3, 2.2) | way(1.4, (84, 40), (78, 43)))
     r.who('ITEM', 25, 18); r.who('ITEM', 24, 5); r.who('ITEM', 8, 60, 0, 'new'); r.who('ITEM', 90, 12, 0, 'new'); r.floor_item(78, 43)
-    r.art('palm_sand', 37, 47); r.art('palm', 22, 33); r.art('parasol_green', 58, 19); r.art('tree_pair', 30, 45)
+    r.art('palm_sand', 37, 47); r.art('palm', 22, 33); r.art('parasol_green', 58, 12); r.art('tree_pair', 30, 45)
     r.player = [(50, 19, 'walk'), (60, 40, 'surf'), (26, 46, 'walk')]
     r.pins = [(1, 56, 18), (2, 20, 44), (3, 60, 40), (4, 80, 60)]
     return r, [(x, 0) for x in range(0, 38)], [(99, y) for y in range(44, 66)]
@@ -155,6 +156,7 @@ def route_d():
     r.who('swimmer_f', 28, 31, 0, 'new'); r.who('hiker', 40, 30, 0, 'new')
     r.dive(oval(20, 40, 2, 1.4), oval(20, 40, 3, 2.2) | way(1.5, (20, 40), (14, 44)))
     r.dive(oval(63, 24, 1.6, 1.4), oval(63, 24, 2.6, 2.2) | way(1.4, (63, 24), (63, 30)))
+    r.sandbar(oval(8, 30, 2.2, 1.3))                                 # a sandbar with an item on it, by Rookery Rocks
     r.who('ITEM', 114, 46); r.who('ITEM', 56, 14, 0, 'new'); r.who('ITEM', 8, 30, 0, 'new'); r.floor_item(14, 44)
     r.art('boulders', 57, 32)
     r.player = [(8, 12, 'surf'), (46, 25, 'walk'), (66, 18, 'surf')]
@@ -266,7 +268,7 @@ def check(k):
     joins = set(west) | set(east) | EXTRA_JOINS.get(k, set()) | SEAM.get(k, set())
     leak = sorted(c for c in seen if (c[0] in (0, r.w - 1) or c[1] in (0, r.h - 1)) and c not in joins)
     if leak: print('  ', k, len(leak), 'edge squares you can reach outside the joins, e.g.', leak[:8])
-    r.leak = leak
+    r.leak = leak; r.joins = (west, east)
     B = behaviour(); arts = getattr(r, 'arts', [])
     for n, x, y, *_ in r.people:
         v = r.g[y][x]; b = B[v] & 0xFF if v < 512 else -1
@@ -302,7 +304,7 @@ def floor(k, r):
     g = [[UNDER_ROCK] * r.w for _ in range(r.h)]; f = set()
     at = OLD_FLOOR[k]
     if at:
-        l, c = layout('Underwater_SeviiSeaRoute' + k[0]); w0 = l['width']; cols = at[2] if len(at) > 2 else w0
+        l, c, _ = s7('Underwater_SeviiSeaRoute' + k[0]); w0 = l['width']; cols = at[2] if len(at) > 2 else w0
         for y in range(l['height']):
             for x in range(cols):
                 v = c[y * w0 + x]; X, Y = at[0] + x, at[1] + y

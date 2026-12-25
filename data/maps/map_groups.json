@@ -562,7 +562,9 @@
     "TwoIsland_Harbor",
     "TwoIsland_House",
     "TwoIsland_JoyfulGameCorner",
-    "TwoIsland_PokemonCenter_1F"
+    "TwoIsland_PokemonCenter_1F",
+    "SeviiSeaRouteC2",
+    "SeviiSeaRouteD2"
   ],
   "gMapGroup_BattleSpire": [
     "BattleSpire_Floor01",
@@ -796,6 +798,8 @@
     "MtEmber_MagmaPassDepths",
     "Underwater_SovalTrench",
     "SovalTrench_Entrance",
-    "SovalTrench_End"
+    "SovalTrench_End",
+    "Underwater_SeviiSeaRouteC2",
+    "Underwater_SeviiSeaRouteD2"
   ]
 }
