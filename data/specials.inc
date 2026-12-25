@@ -695,3 +695,6 @@ gSpecials::
 	def_special PalmQuests_CornerOpen
 	def_special PalmQuests_DrawWall
 	def_special PalmQuests_ShowWallPhotos
+	def_special NightSafari_DrawFeeders
+	def_special NightSafari_GetFeederInFront
+	def_special NightSafari_StockFeeder

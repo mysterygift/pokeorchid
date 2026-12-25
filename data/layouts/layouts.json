@@ -7494,10 +7494,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_PLAZA",
       "name": "NightSafari_Plaza_Layout",
-      "width": 32,
-      "height": 26,
+      "width": 36,
+      "height": 28,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_Plaza/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_Plaza/map.bin",
       "layout_version": "emerald"
@@ -7505,10 +7505,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_RIVERBANK_TRAIL",
       "name": "NightSafari_RiverbankTrail_Layout",
-      "width": 36,
-      "height": 32,
+      "width": 44,
+      "height": 36,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_RiverbankTrail/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_RiverbankTrail/map.bin",
       "layout_version": "emerald"
@@ -7516,10 +7516,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_RAINFOREST_TRAIL",
       "name": "NightSafari_RainforestTrail_Layout",
-      "width": 40,
-      "height": 32,
+      "width": 44,
+      "height": 36,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_RainforestTrail/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_RainforestTrail/map.bin",
       "layout_version": "emerald"
@@ -7527,10 +7527,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_GRASSLAND_TRAIL",
       "name": "NightSafari_GrasslandTrail_Layout",
-      "width": 40,
-      "height": 28,
+      "width": 48,
+      "height": 32,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_GrasslandTrail/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_GrasslandTrail/map.bin",
       "layout_version": "emerald"
@@ -7538,10 +7538,10 @@
     {
       "id": "LAYOUT_NIGHT_SAFARI_RIDGE_TRAIL",
       "name": "NightSafari_RidgeTrail_Layout",
-      "width": 36,
-      "height": 32,
+      "width": 44,
+      "height": 36,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_NightSafari",
       "border_filepath": "data/layouts/NightSafari_RidgeTrail/border.bin",
       "blockdata_filepath": "data/layouts/NightSafari_RidgeTrail/map.bin",
       "layout_version": "emerald"
