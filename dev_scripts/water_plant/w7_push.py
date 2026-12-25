@@ -13,6 +13,7 @@ D = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 
 def parse(rows):
     walls, pallets, exits, goal, start = set(), set(), set(), None, None
+    goals, nocrate = set(), set()
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
             if c == "#":
@@ -23,8 +24,15 @@ def parse(rows):
                 exits.add((x, y))
             elif c == "G":
                 goal = (x, y)
+                goals.add(goal)
+            elif c == "-":                                   # floor a pallet can't be pushed onto (outside its bay)
+                nocrate.add((x, y))
+            elif c == "Q":                                   # a pallet on floor outside the bay (it can only leave it)
+                pallets.add((x, y))
+                nocrate.add((x, y))
             elif c == "@":
                 start = (x, y)
+    parse.goals, parse.nocrate = goals, nocrate
     return walls, frozenset(pallets), exits, goal, start, len(rows[0]), len(rows)
 
 
@@ -42,6 +50,8 @@ def flood(walls, pallets, at, w, h):
 
 def solve(rows, limit=3_000_000):
     walls, pallets, exits, goal, start, w, h = parse(rows)
+    goals, nocrate = parse.goals, parse.nocrate
+    exits = exits | goals                                    # a goal is a way out too (a ladder, a door)
     start = start or min(exits)
     key = lambda pal, reach: (pal, min(reach))
     r0 = flood(walls, pallets, start, w, h)
@@ -54,7 +64,7 @@ def solve(rows, limit=3_000_000):
         s = order.popleft()
         pal, _ = s
         reach = reach_of[s]
-        if goal in reach and won is None:
+        if goals & reach and won is None:
             won = s
         for p in pal:
             for name, (dx, dy) in D.items():
@@ -62,7 +72,7 @@ def solve(rows, limit=3_000_000):
                 to = (p[0] + dx, p[1] + dy)
                 if stand not in reach or not (0 <= to[0] < w and 0 <= to[1] < h):
                     continue
-                if to in walls or to in pal or to in exits:
+                if to in walls or to in pal or to in exits or to in nocrate:
                     continue
                 npal = pal - {p} | {to}
                 nr = flood(walls, npal, p, w, h)
@@ -79,7 +89,7 @@ def solve(rows, limit=3_000_000):
         if v:
             succ.setdefault(v[0], []).append(k)
     out_ok = {k for k in prev if reach_of[k] & exits}
-    win_ok = {k for k in prev if goal in reach_of[k]}
+    win_ok = {k for k in prev if goals & reach_of[k]}
     pred = {}
     for k, v in prev.items():
         pass
@@ -91,7 +101,7 @@ def solve(rows, limit=3_000_000):
         for p in pal:
             for dx, dy in D.values():
                 stand, to = (p[0] - dx, p[1] - dy), (p[0] + dx, p[1] + dy)
-                if stand in reach and 0 <= to[0] < w and 0 <= to[1] < h and to not in walls and to not in pal and to not in exits:
+                if stand in reach and 0 <= to[0] < w and 0 <= to[1] < h and to not in walls and to not in pal and to not in exits and to not in nocrate:
                     npal = pal - {p} | {to}
                     k = key(npal, flood(walls, npal, p, w, h))
                     rev.setdefault(k, []).append(s)
@@ -117,14 +127,16 @@ def solve(rows, limit=3_000_000):
 def play(rows, path):
     """try a list of pushes on a room -> True if every push can be made and the goal is reached after them"""
     walls, pallets, exits, goal, start, w, h = parse(rows)
+    goals, nocrate = parse.goals, parse.nocrate
+    exits = exits | goals
     pal, at = set(pallets), start or min(exits)
     for p, name in path:
         dx, dy = D[name]
         reach = flood(walls, pal, at, w, h)
         stand, to = (p[0] - dx, p[1] - dy), (p[0] + dx, p[1] + dy)
-        if p not in pal or stand not in reach or to in walls or to in pal or to in exits or not (0 <= to[0] < w and 0 <= to[1] < h):
+        if p not in pal or stand not in reach or to in walls or to in pal or to in exits or to in nocrate or not (0 <= to[0] < w and 0 <= to[1] < h):
             return False
         pal.discard(p)
         pal.add(to)
         at = p
-    return goal in flood(walls, pal, at, w, h)
+    return bool(goals & flood(walls, pal, at, w, h))

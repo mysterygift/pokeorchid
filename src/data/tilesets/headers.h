@@ -2995,6 +2995,90 @@ const struct Tileset gTileset_BattleGardenPavilion =
     .callback = NULL,
 };
 
+// Marlin Co.'s The hold on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipHold =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipHold,
+    .palettes = gTilesetPalettes_MattShipHold,
+    .metatiles = gMetatiles_MattShipHold,
+    .metatileAttributes = gMetatileAttributes_MattShipHold,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The engine room on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipEngineroom =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipEngineroom,
+    .palettes = gTilesetPalettes_MattShipEngineroom,
+    .metatiles = gMetatiles_MattShipEngineroom,
+    .metatileAttributes = gMetatileAttributes_MattShipEngineroom,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The pump room on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipPumproom =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipPumproom,
+    .palettes = gTilesetPalettes_MattShipPumproom,
+    .metatiles = gMetatiles_MattShipPumproom,
+    .metatileAttributes = gMetatileAttributes_MattShipPumproom,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The passage on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipPassage =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipPassage,
+    .palettes = gTilesetPalettes_MattShipPassage,
+    .metatiles = gMetatiles_MattShipPassage,
+    .metatileAttributes = gMetatileAttributes_MattShipPassage,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The cabins on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipCabins =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipCabins,
+    .palettes = gTilesetPalettes_MattShipCabins,
+    .metatiles = gMetatiles_MattShipCabins,
+    .metatileAttributes = gMetatileAttributes_MattShipCabins,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The canteen on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipCanteen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipCanteen,
+    .palettes = gTilesetPalettes_MattShipCanteen,
+    .metatiles = gMetatiles_MattShipCanteen,
+    .metatileAttributes = gMetatileAttributes_MattShipCanteen,
+    .callback = NULL,
+};
+
+// Marlin Co.'s The bridge on Matt's ship off Wavebreak Town, W7 (dev_scripts/water_plant/w7_install.py)
+const struct Tileset gTileset_MattShipBridge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MattShipBridge,
+    .palettes = gTilesetPalettes_MattShipBridge,
+    .metatiles = gMetatiles_MattShipBridge,
+    .metatileAttributes = gMetatileAttributes_MattShipBridge,
+    .callback = NULL,
+};
+
 // Bura City and Route 309: gTileset_TosaPort with the TV studio (same ids and tile slots for everything TosaPort's maps use here)
 const struct Tileset gTileset_BuraCity =
 {

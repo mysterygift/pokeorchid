@@ -127,11 +127,11 @@
 #define FLAG_WATTSON_REMATCH_AVAILABLE       0x5B
 #define FLAG_COLLECTED_ALL_SILVER_SYMBOLS    0x5C
 #define FLAG_GOOD_LUCK_SAFARI_ZONE           0x5D // FREE - vanilla: Set after talking to NPC blocking Safari Zone entrance/exit once.
-#define FLAG_RECEIVED_WAILMER_PAIL           0x5E // FREE
+#define FLAG_MATT_SHIP_KEY_CARD              0x5E // Orchid W7: Matt's ship (was FLAG_RECEIVED_WAILMER_PAIL)
 #define FLAG_RECEIVED_POKEBLOCK_CASE         0x5F
 #define FLAG_RECEIVED_SECRET_POWER           0x60
 #define FLAG_MET_TEAM_AQUA_HARBOR            0x61
-#define FLAG_TV_EXPLAINED                    0x62 // FREE
+#define FLAG_MATT_SHIP_DEFEATED              0x62 // Orchid W7: Matt's ship (was FLAG_TV_EXPLAINED)
 #define FLAG_MARLIN_OFFICE_REACHED           0x63 // Orchid W7: the player has been up to Unit 1's office, so its crane stays clear of the stairs (was FLAG_MAUVILLE_GYM_BARRIERS_STATE)
 #define FLAG_MOSSDEEP_GYM_SWITCH_1           0x64 // FREE - vanilla: Leftover from the RS version of Mossdeep Gym, functionally unused
 #define FLAG_MARLIN_POWER_LIGHTS             0x65 // Orchid W7: Unit 3's panel: the lights take power (was FLAG_MOSSDEEP_GYM_SWITCH_2)
@@ -177,14 +177,14 @@
 #define FLAG_RECEIVED_HM_CUT                 0x89 // FREE
 #define FLAG_SCOTT_CALL_FORTREE_GYM          0x8A // Triggers call from Scott after defeating Winona
 #define FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY   0x8B
-#define FLAG_RECEIVED_6_SODA_POP             0x8C // FREE
-#define FLAG_DEFEATED_SEASHORE_HOUSE         0x8D // FREE
-#define FLAG_DEVON_GOODS_STOLEN              0x8E // FREE
-#define FLAG_RECOVERED_DEVON_GOODS           0x8F // FREE
-#define FLAG_RETURNED_DEVON_GOODS            0x90 // FREE
+#define FLAG_MATT_SHIP_GEN_1                 0x8C // Orchid W7: the engine room: generator 1 is running (was FLAG_RECEIVED_6_SODA_POP)
+#define FLAG_MATT_SHIP_GEN_2                 0x8D // Orchid W7: the engine room: generator 2 is running (was FLAG_DEFEATED_SEASHORE_HOUSE)
+#define FLAG_MATT_SHIP_GEN_3                 0x8E // Orchid W7: the engine room: generator 3 is running (was FLAG_DEVON_GOODS_STOLEN)
+#define FLAG_MATT_SHIP_POWER_SHUTTER         0x8F // Orchid W7: the switchboard: the stairs' shutter up from the engine room takes power (was FLAG_RECOVERED_DEVON_GOODS)
+#define FLAG_MATT_SHIP_POWER_DOOR            0x90 // Orchid W7: the switchboard: the tower's door on deck takes power (was FLAG_RETURNED_DEVON_GOODS)
 #define FLAG_CAUGHT_LUGIA                    0x91
 #define FLAG_CAUGHT_HO_OH                    0x92
-#define FLAG_MR_BRINEY_SAILING_INTRO         0x93 // FREE
+#define FLAG_MATT_SHIP_SHORTCUT              0x93 // Orchid W7: the hold's stairs have been climbed: the hatch on the aft deck opens from both sides (was FLAG_MR_BRINEY_SAILING_INTRO)
 #define FLAG_DOCK_REJECTED_DEVON_GOODS       0x94 // FREE
 #define FLAG_DELIVERED_DEVON_GOODS           0x95
 #define FLAG_RECEIVED_CONTEST_PASS           0x96 // FREE - vanilla: Unused, leftover from R/S
@@ -204,14 +204,14 @@
 #define FLAG_TOUGH_PAINTING_MADE             0xA4
 
 // Gym TMs
-#define FLAG_RECEIVED_TM_ROCK_TOMB           0xA5 // FREE
-#define FLAG_RECEIVED_TM_BULK_UP             0xA6 // FREE
-#define FLAG_RECEIVED_TM_SHOCK_WAVE          0xA7 // FREE
-#define FLAG_RECEIVED_TM_OVERHEAT            0xA8 // FREE
-#define FLAG_RECEIVED_TM_FACADE              0xA9 // FREE
-#define FLAG_RECEIVED_TM_AERIAL_ACE          0xAA // FREE
-#define FLAG_RECEIVED_TM_CALM_MIND           0xAB // FREE
-#define FLAG_RECEIVED_TM_WATER_PULSE         0xAC // FREE
+#define FLAG_MATT_SHIP_VALVE_0               0xA5 // Orchid W7: the pump room: valve 1 turned from where the player found it (was FLAG_RECEIVED_TM_ROCK_TOMB)
+#define FLAG_MATT_SHIP_VALVE_1               0xA6 // Orchid W7: the pump room: valve 2 turned (was FLAG_RECEIVED_TM_BULK_UP)
+#define FLAG_MATT_SHIP_VALVE_2               0xA7 // Orchid W7: the pump room: valve 3 turned (was FLAG_RECEIVED_TM_SHOCK_WAVE)
+#define FLAG_MATT_SHIP_VALVE_3               0xA8 // Orchid W7: the pump room: valve 4 turned (was FLAG_RECEIVED_TM_OVERHEAT)
+#define FLAG_MATT_SHIP_VALVE_4               0xA9 // Orchid W7: the pump room: valve 5 turned (was FLAG_RECEIVED_TM_FACADE)
+#define FLAG_MATT_SHIP_VALVE_5               0xAA // Orchid W7: the pump room: valve 6 turned (was FLAG_RECEIVED_TM_AERIAL_ACE)
+#define FLAG_MATT_SHIP_POWER_GATE            0xAB // Orchid W7: the switchboard: the gate on deck takes power (was FLAG_RECEIVED_TM_CALM_MIND)
+#define FLAG_MATT_SHIP_POWER_LIGHTS          0xAC // Orchid W7: the switchboard: the canteen's lights take power (was FLAG_RECEIVED_TM_WATER_PULSE)
 
 #define FLAG_HIDE_SECRET_BASE_TRAINER        0xAD
 #define FLAG_DECORATION_1                    0xAE
@@ -783,7 +783,7 @@
 #define FLAG_HIDE_SOUTH_TOSA_RESERVE_BIRCH_ZIGZAGOON_BATTLE                  0x2D0
 #define FLAG_HIDE_TOSA_PORT_BIRCHS_LAB_BIRCH                  0x2D1
 #define FLAG_HIDE_TOSA_PORT_MAYS_HOUSE_RIVAL_BEDROOM          0x2D2
-#define FLAG_HIDE_ROUTE_103_RIVAL                                   0x2D3 // FREE
+#define FLAG_HIDE_MATT_SHIP_MATT                                   0x2D3 // Orchid W7: Matt on the ship's bridge, gone once beaten (was FLAG_HIDE_ROUTE_103_RIVAL)
 #define FLAG_HIDE_PETALBURG_WOODS_DEVON_EMPLOYEE                    0x2D4 // FREE
 #define FLAG_HIDE_PETALBURG_WOODS_AQUA_GRUNT                        0x2D5 // FREE
 #define FLAG_HIDE_PETALBURG_CITY_WALLY                              0x2D6

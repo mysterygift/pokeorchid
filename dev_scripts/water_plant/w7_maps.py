@@ -114,7 +114,124 @@ def office():
     return "IndustrialPark_Unit1_Office", objs, warps, bgs, {}
 
 
-MAPS = {"Unit2": unit2, "Unit4": unit4, "Unit3": unit3, "Unit1": unit1, "Office": office}
+# ------------------------------------------------------------------ Matt's ship (w7_ship.py)
+def ship(name, fallback=("MAP_WAVEBREAK_TOWN", 0)):
+    """a ship map's id, or until it's built (the deck is phase C) somewhere to go instead: (map, warp)"""
+    folder = "MattShip_" + name
+    if os.path.exists(os.path.join(ROOT, "data/maps", folder, "map.json")) or folder in BUILT:
+        return "MAP_MATT_SHIP_" + "".join("_" + c if c.isupper() and i else c for i, c in enumerate(name)).upper(), None
+    return fallback
+
+
+def to(name, wid):
+    m, w = ship(name)
+    return m, (wid if w is None else w)
+
+
+def ship_header(h):
+    h["region_map_section"] = "MAPSEC_ROUTE_312"
+    return h
+
+
+def hold():
+    import w7_ship as S
+    s = "MattShip_Hold_EventScript_"
+    objs = [obj(g, x, y, s + "Crate", movement="MOVEMENT_TYPE_NONE") for g, x, y in S.hold_room().things]
+    objs.append(obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 10, 6, s + "Grunt", "down", local="LOCALID_HOLD_GRUNT"))
+    warps = [warp(14, 2, *to("Deck", 2)),                                  # 0: the ladder up to the forward hatch
+             warp(15, 2, *to("Deck", 3)),                                  # 1: the stairs up to the aft deck, the short cut
+             warp(7, 12, *to("PumpRoom", 0)), warp(8, 12, *to("PumpRoom", 0))]   # 2, 3: the grating, down to the pump room
+    return "MattShip_Hold", objs, warps, [], {}
+
+
+def pump():
+    import w7_ship as S
+    s = "MattShip_PumpRoom_EventScript_"
+    objs = [obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 20, 3, s + "Grunt1", "down", trainer=True, sight=3),
+            obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", 31, 12, s + "Grunt2", "left", trainer=True, sight=3),
+            obj("OBJ_EVENT_GFX_WORKER_M", 5, 15, s + "Crewman", "right")]
+    warps = [warp(29, 19, *to("Hold", 2)), warp(30, 19, *to("Hold", 3)),    # 0, 1: the ladder up to the hold
+             warp(12, 1, *to("EngineRoom", 0))]                            # 2: the watertight door
+    bgs = [sign(x, y, s + "Wheel%d" % v, "BG_EVENT_PLAYER_FACING_ANY") for (x, y), v in sorted(S.WHEELS.items(), key=lambda q: q[1])]
+    for (x, y) in S.WHEELS:                                                # a handwheel can be worked from any side
+        pass
+    bgs.append(sign(12, 1, s + "Door"))
+    return "MattShip_PumpRoom", objs, warps, bgs, {}
+
+
+def engine():
+    import w7_ship as S
+    s = "MattShip_EngineRoom_EventScript_"
+    objs = [obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 12, 7, s + "Grunt", "left", trainer=True, sight=3),
+            obj("OBJ_EVENT_GFX_WORKER_M", 19, 6, s + "Engineer", "left")]
+    warps = [warp(10, 14, *to("PumpRoom", 2)), warp(11, 14, *to("PumpRoom", 2)),   # 0, 1: down to the pump room's watertight door
+             warp(0, 9, *to("Passage", 0))]                                         # 2: the stairs up to the passage (its warp 0)
+    bgs = []
+    for n, (x, y) in S.ENGINE_GENERATORS.items():
+        bgs += [sign(x + i, y, s + "Generator%d" % n) for i in range(4)]
+    bgs += [sign(x, y, s + "Switchboard") for x, y in S.ENGINE_SWITCHBOARD]
+    bgs.append(sign(0, 9, s + "Shutter", "BG_EVENT_PLAYER_FACING_WEST"))
+    return "MattShip_EngineRoom", objs, warps, bgs, {}
+
+
+def passage():
+    import w7_ship as S
+    s = "MattShip_Passage_EventScript_"
+    objs = [obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", 16, 6, s + "Grunt1", "down", trainer=True, sight=3),
+            obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 12, 11, s + "Grunt2", "left", trainer=True, sight=4),
+            obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 6, 10, s + "Packer", "up")]
+    warps = [warp(*S.PASSAGE_DOWN, *to("EngineRoom", 2)),                 # 0: the Tidal's stairs, down to the engine room
+             warp(*S.PASSAGE_OUT, *to("Deck", 1))]                         # 1: up to the tower's door, out onto the deck
+    warps += [warp(x, y, *to("Cabins", 2 * i)) for i, (x, y) in enumerate(S.PASSAGE_CABINS)]   # 2 to 4: the three cabins
+    warps.append(warp(*S.PASSAGE_CANTEEN, *to("Canteen", 0)))              # 5: the canteen
+    bgs = [sign(*S.PASSAGE_DOWN, s + "StairsDown", "BG_EVENT_PLAYER_FACING_EAST"),
+           sign(*S.PASSAGE_OUT, s + "TowerDoor", "BG_EVENT_PLAYER_FACING_WEST")]
+    return "MattShip_Passage", objs, warps, bgs, {}
+
+
+def cabins():
+    import w7_ship as S
+    s = "MattShip_Cabins_EventScript_"
+    objs = [obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 3, 5, s + "Packer", "left"),
+            obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", 14, 5, s + "Grunt", "left")]
+    warps = []
+    for i, mats in enumerate(S.CABIN_MATS):
+        warps += [warp(x, y, *to("Passage", 2 + i)) for x, y in mats]
+    bx, by = S.CABIN_BUNK
+    cx, cy = S.CABIN_CHART
+    bgs = [sign(bx, by, s + "Bunk", "BG_EVENT_PLAYER_FACING_ANY"), sign(bx, by + 1, s + "Bunk", "BG_EVENT_PLAYER_FACING_ANY")]
+    bgs += [sign(cx + i, cy + j, s + "Chart", "BG_EVENT_PLAYER_FACING_ANY") for i in (0, 1) for j in (0, 1)]
+    return "MattShip_Cabins", objs, warps, bgs, {}
+
+
+def canteen():
+    import w7_ship as S
+    s = "MattShip_Canteen_EventScript_"
+    objs = [obj("OBJ_EVENT_GFX_COOK", 5, 3, s + "Cook", "down"),
+            obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 3, 7, s + "Grunt1", "right", trainer=True, sight=1),
+            obj("OBJ_EVENT_GFX_AQUA_MEMBER_F", 14, 8, s + "Grunt2", "left", trainer=True, sight=1)]
+    warps = [warp(x, y, *to("Passage", 5)) for x, y in S.CANTEEN_MAT]       # 0, 1: out to the passage
+    warps.append(warp(*S.CANTEEN_BACK, *to("Bridge", 0)))                  # 2: the doorway at the back, the stairs up to the bridge
+    bgs = [sign(x, 5, s + "Cook", "BG_EVENT_PLAYER_FACING_NORTH") for x in (4, 5, 6)]     # over the counter
+    bgs.append(sign(*S.CANTEEN_BACK, s + "BackDoor", "BG_EVENT_PLAYER_FACING_NORTH"))
+    return "MattShip_Canteen", objs, warps, bgs, {}
+
+
+def bridge():
+    import w7_ship as S
+    s = "MattShip_Bridge_EventScript_"
+    objs = [obj("OBJ_EVENT_GFX_AQUA_MEMBER_M", 6, 8, s + "FirstMate", "right", trainer=True, sight=5),
+            obj("OBJ_EVENT_GFX_MATT", 13, 4, s + "Matt", "up", local="LOCALID_BRIDGE_MATT", flag="FLAG_HIDE_MATT_SHIP_MATT")]
+    warps = [warp(x, y, *to("Canteen", 2)) for x, y in S.BRIDGE_MAT]         # 0, 1: down the stairs to the canteen
+    bgs = [sign(x, y, s + "Wheel", "BG_EVENT_PLAYER_FACING_ANY") for x in (9, 10) for y in (3, 4)]
+    bgs += [sign(x, 3, s + "Console") for x in (12, 14)]                                  # the ones with floor in front (Matt stands at 13)
+    bgs += [sign(x, y, s + "Chart", "BG_EVENT_PLAYER_FACING_ANY") for x, y in ((2, 5), (5, 5), (2, 6), (3, 6), (4, 6), (5, 6))]
+    return "MattShip_Bridge", objs, warps, bgs, {}
+
+
+MAPS = {"Unit2": unit2, "Unit4": unit4, "Unit3": unit3, "Unit1": unit1, "Office": office,
+        "Hold": hold, "PumpRoom": pump, "EngineRoom": engine, "Passage": passage, "Cabins": cabins, "Canteen": canteen, "Bridge": bridge}
+SHIP = {"Hold", "PumpRoom", "EngineRoom", "Passage", "Cabins", "Canteen", "Bridge"}
 
 
 def write(key):
@@ -125,6 +242,8 @@ def write(key):
     h = header(name, "LAYOUT_" + snake)
     h["id"] = "MAP_" + snake
     h.update(extra)
+    if key in SHIP:
+        ship_header(h)
     h.update({"warp_events": warps, "coord_events": [], "bg_events": bgs, "object_events": objs})
     order = ["id", "name", "layout", "music", "region_map_section", "requires_flash", "weather", "map_type", "allow_cycling", "allow_escaping",
              "allow_running", "show_map_name", "battle_scene", "connections", "object_events", "warp_events", "coord_events", "bg_events"]
@@ -141,5 +260,7 @@ def write(key):
 
 
 if __name__ == "__main__":
-    for k in sys.argv[1:] or MAPS:
+    keys = sys.argv[1:] or list(MAPS)
+    BUILT.update("MattShip_" + k for k in keys if k in SHIP)
+    for k in keys:
         write(k)

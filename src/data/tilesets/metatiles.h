@@ -753,6 +753,27 @@ const u16 gMetatileAttributes_BattleGarden[] = INCBIN_U16("data/tilesets/seconda
 const u16 gMetatiles_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatiles.bin");
 const u16 gMetatileAttributes_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatile_attributes.bin");
 
+const u16 gMetatiles_MattShipHold[] = INCBIN_U16("data/tilesets/secondary/matt_ship_hold/metatiles.bin");
+const u16 gMetatileAttributes_MattShipHold[] = INCBIN_U16("data/tilesets/secondary/matt_ship_hold/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipEngineroom[] = INCBIN_U16("data/tilesets/secondary/matt_ship_engineroom/metatiles.bin");
+const u16 gMetatileAttributes_MattShipEngineroom[] = INCBIN_U16("data/tilesets/secondary/matt_ship_engineroom/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipPumproom[] = INCBIN_U16("data/tilesets/secondary/matt_ship_pumproom/metatiles.bin");
+const u16 gMetatileAttributes_MattShipPumproom[] = INCBIN_U16("data/tilesets/secondary/matt_ship_pumproom/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipPassage[] = INCBIN_U16("data/tilesets/secondary/matt_ship_passage/metatiles.bin");
+const u16 gMetatileAttributes_MattShipPassage[] = INCBIN_U16("data/tilesets/secondary/matt_ship_passage/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipCabins[] = INCBIN_U16("data/tilesets/secondary/matt_ship_cabins/metatiles.bin");
+const u16 gMetatileAttributes_MattShipCabins[] = INCBIN_U16("data/tilesets/secondary/matt_ship_cabins/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipCanteen[] = INCBIN_U16("data/tilesets/secondary/matt_ship_canteen/metatiles.bin");
+const u16 gMetatileAttributes_MattShipCanteen[] = INCBIN_U16("data/tilesets/secondary/matt_ship_canteen/metatile_attributes.bin");
+
+const u16 gMetatiles_MattShipBridge[] = INCBIN_U16("data/tilesets/secondary/matt_ship_bridge/metatiles.bin");
+const u16 gMetatileAttributes_MattShipBridge[] = INCBIN_U16("data/tilesets/secondary/matt_ship_bridge/metatile_attributes.bin");
+
 const u16 gMetatiles_BuraCity[] = INCBIN_U16("data/tilesets/secondary/bura_city/metatiles.bin");
 const u16 gMetatileAttributes_BuraCity[] = INCBIN_U16("data/tilesets/secondary/bura_city/metatile_attributes.bin");
 
