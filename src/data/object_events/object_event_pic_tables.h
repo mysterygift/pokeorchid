@@ -1604,6 +1604,11 @@ static const struct SpriteFrameImage sPicTable_Cassia[] = {
     overworld_ascending_frames(gObjectEventPic_Cassia, 2, 4),
 };
 
+// Orchid: Matt, Team Torrent's leader
+static const struct SpriteFrameImage sPicTable_Matt[] = {
+    overworld_ascending_frames(gObjectEventPic_Matt, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_PurpleMochi[] = {
     obj_frame_tiles(gObjectEventPic_PurpleMochi),
 };

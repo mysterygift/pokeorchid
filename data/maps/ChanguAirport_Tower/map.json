@@ -71,7 +71,7 @@
     },
     {
       "local_id": "LOCALID_CHANGU_TOWER_MATT",
-      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "graphics_id": "OBJ_EVENT_GFX_MATT",
       "x": 8,
       "y": 6,
       "elevation": 0,
