@@ -222,6 +222,8 @@ gStdScripts_End::
 	.include "data/maps/MattShip_Cabins/scripts.inc"
 	.include "data/maps/MattShip_Canteen/scripts.inc"
 	.include "data/maps/MattShip_Bridge/scripts.inc"
+	.include "data/maps/MattShip_Deck/scripts.inc"
+	.include "data/maps/Route312_Anchorage/scripts.inc"
 	.include "data/maps/AbandonedHouse/scripts.inc"
 	.include "data/maps/GalangalForest/scripts.inc"
 	.include "data/maps/KantuFalls/scripts.inc"

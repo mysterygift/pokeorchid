@@ -52,7 +52,7 @@ A plan, written 25 December 2026, after four answers from the owner on the W7 mo
 
 ## Part 2: Matt's ship
 
-**The ship** is the container ship on Route 312 (sheets 23 and 23b). The player surfs to the landing at the foot of its ladder and climbs aboard: that warps to the deck map (sheets 24 and 24b). The deck leads below into the hold, pump room and engine room, and up through the tower: passage and cabins, canteen, bridge. **Matt is on the bridge.** The foredeck is part of the deck map, not a room of its own.
+**The ship** is the container ship off Route 312, at the top of an outcrop of its own, the anchorage (sheet 34; first drawn on the route itself, sheets 23 and 23b). The player surfs to the landing at the foot of its ladder and climbs aboard: that warps to the deck map (sheets 24 and 24b). The deck leads below into the hold, pump room and engine room, and up through the tower: passage and cabins, canteen, bridge. **Matt is on the bridge.** The foredeck is part of the deck map, not a room of its own.
 
 **The idea of the puzzles.** A ship full of water, at anchor, running on its own generators. Each part works the part after it: the deck's crane opens the hold, the hold leads to the pump room, the pumps cool the engine room, the engine room powers the tower's doors and lift, and the tower leads to the bridge.
 
@@ -100,7 +100,7 @@ Eight maps in `gMapGroup_Voyages`, which has five. The S.S. Tidal's own maps sta
 
 1. The deck's cranes are Inka Gym's machines, before the player has seen Frea's Gym. Keep them the same (the ship teaches the yard, and the yard is the ship's water's destination), or give the ship a simpler crane?
 2. Is eight rooms the right size, or should the hold and the pump room be one big room?
-3. The ship's length. It's 46 squares, nearly three screens, with the S.S. Anne's own 8-square deck. Route 312 must go from 40 to 50 squares wide to hold it, the most a map 140 squares long can be ((50 + 15) x (140 + 14) = 10,010, under the game's 10,240). A 58-square ship, closer to a real container ship's shape, would need Route 312 shortened from 140 to 120 squares. Keep 46, or shorten the route? **The owner, 25 December 2026: "Matt's ship should stay 46 squares long."** Route 312 stays 140 long and widens from 40 to 50.
+3. The ship's length. It's 46 squares, nearly three screens, with the S.S. Anne's own 8-square deck. Route 312 must go from 40 to 50 squares wide to hold it, the most a map 140 squares long can be ((50 + 15) x (140 + 14) = 10,010, under the game's 10,240). A 58-square ship, closer to a real container ship's shape, would need Route 312 shortened from 140 to 120 squares. Keep 46, or shorten the route? **The owner, 25 December 2026: "Matt's ship should stay 46 squares long."** Later the same day the ship moved to an anchorage of its own off the top of Route 312's west side (phase C, below), so Route 312 doesn't widen.
 
 **Matt's sprite:** his own overworld sprite, `OBJ_EVENT_GFX_MATT`, is on dev, and the bridge mockups use it.
 
@@ -187,4 +187,20 @@ The hold, the pump room and the engine room are in the game, in `gMapGroup_Marli
 
 **Trainers:** three grunts below decks (`TRAINER_GRUNT_MATT_SHIP_1` to `_3`), two in the passage and two on their break in the canteen (`_4` to `_7`), all Lv 46 to 47; the first mate (`TRAINER_MATT_SHIP_FIRST_MATE`, 46 to 47), and Matt (`TRAINER_MATT_SHIP`: Pelipper 47, Crobat 47, Alolan Muk 48, Ferrothorn 48, Basculegion 48, Swampert 49), from the plain `// FREE` slots 682 to 691 and 812.
 
-**Until the deck is built (phase C)** the hatch, the hold's short cut and the tower's door lead to Wavebreak Town. Nothing on the deck reads the tower's door or the gate yet.
+**Since phase C** the hatch, the hold's short cut and the tower's door lead to the deck (below).
+
+## Built: phase C, the deck and the anchorage (25 December 2026)
+
+**The deck** (`MattShip_Deck`, 50 x 21, its own secondary `gTileset_MattShipDeck`: 491 tiles of 496, 306 blocks, 7 palettes, no colour merged) is drawn and proved in `dev_scripts/water_plant/w7_deck.py` and packed by `w7_install.py Deck`, which checks every state against its drawing. The containers are the cold storage's (`gTileset_ColdStorage`, the owner: "the cargo containers on the ship can be the same ones found in the cold storage map"), in five bays one to three high. Two gantry cranes work on Inka Gym's rule. Each steps its box round three yellow marks, one step a press at a control on its near legs (`VAR_TEMP_1` and `VAR_TEMP_2`), and its boxes' tops are walked on at height 5. Its states are in `src/data/marlin_co_deck.h`, painted by `MarlinCo_PaintState`, which now paints a square's height too.
+
+| | |
+|---|---|
+| The way through | Arrive amidships by the ship's ladder. Only crane 2's control can be reached. Crane 2, then crane 1, opens a way over the stacks to the forward hatch and down into the hold: 2 presses, 50 steps, 1,176 states, none shut in. Either crane alone gets nowhere |
+| Power | The gate across the near walkway (`FLAG_MATT_SHIP_POWER_GATE`) and the tower's door (`FLAG_MATT_SHIP_POWER_DOOR`), both from the engine room's switchboard. With the gate powered, the player gets back aft from the hatch with one press. Without it they stay on the bow, with the hatch and the hold's short cut as the way back |
+| Warps | 0 the ship's ladder, down to the anchorage; 1 the tower's door, to the passage; 2 the forward hatch, to the hold; 3 the hatch at the stern, the hold's short cut |
+| People | The watch grunt by the ship's ladder (`TRAINER_GRUNT_MATT_SHIP_8`, slot 813), a grunt up on the stacks (`_9`, slot 814), both Lv 46 to 47, and a crane hand: "The cranes only stop where the deck's painted yellow." |
+| Weather | Rain, a route-type map (the doc's "windows onto the rain") |
+
+**The anchorage** (`Route312_Anchorage`, 61 x 33, the deck's own tileset, no new tiles) replaces widening Route 312. The owner asked that the player "should not be able to surf around the boat", with "ocean/rocks around the top (like the small rocks used to border ocean routes)". So Route 312 stays 40 wide on Tosa Port, and joins at the top of its west side (its rows 0 to 4, by Wavebreak Town's shore) to an outcrop of open ocean with the ship at its top (`dev_scripts/water_plant/w7_cove.py`, sheet 34). Round the ship is a single line of Emerald's sea rocks, with only water behind (the owner: "stagger that rock border to make it more of an arc, and more varied/naturalistic", "a single layer thick of rocks on the border with just water behind"). The line is reefs and now and then a brown rock, each touching the last. It wanders, swells over the cranes and the tower, and comes down onto the hull at bow and stern, then runs along both banks of the channel to Route 312. Only the channel along the south face can be reached, and from it the landing at the foot of the ship's ladder, which runs straight up the hull (the owner: "the ladder on the ship should run straight upwards not at an angle"). The stern is ten squares from the join, so the ship is never drawn with Route 312's tiles. The proof is `w7_proofs.py anchorage`.
+
+**Tests:** `w7_proofs.py deck anchorage`. The emulator test is `play_ship_deck.py`. It goes up the ship's ladder from the anchorage and down again, every deck square against the proof's, the tower's door unpowered, the watch grunt's battle, both cranes pressed where the proof presses them, over the stacks, down the hatch, and back up with the gate and door powered, aft with one press and into the passage.

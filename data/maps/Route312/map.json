@@ -22,6 +22,11 @@
       "map": "MAP_ROUTE313",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE312_ANCHORAGE",
+      "offset": -25,
+      "direction": "left"
     }
   ],
   "object_events": [
