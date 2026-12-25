@@ -72,6 +72,17 @@ REEF = (0x150, 0x151, 0x158, 0x159)
 SPIRE = (0x175, 0x176, 0x17D, 0x17E)
 LABS = []                                 # (x, y) of the Fossil Lab in the layout being built; drawn from lab_exterior.py
 BLOCK = set()
+PROPS = []                                # (piece, x, y): the owner's supplied pieces (supplied.py), drawn over the ground
+
+
+def prop(g, name, x, y):
+    """one of the owner's pieces (palms, parasols, the boat, a bench), cut as is and remapped: solid, drawn over the ground"""
+    sys.path.insert(0, HERE)
+    from supplied import piece as cut
+    im = cut(name)
+    for j in range(im.height // 16):
+        for i in range(im.width // 16): BLOCK.add((x + i, y + j))
+    PROPS.append((name, x, y))
 
 
 def lab(g, x, y):
@@ -118,7 +129,7 @@ def grow_north(g, m, people, notes):
             for x0 in (x, x - 1):
                 if 0 <= x0 < w - 1 and all(new[BAND + j][x0 + i] == GRASS for i in (0, 1) for j in (0, 1)): stamp(new, x0, BAND, TREE); break
     global BLOCK, LABS
-    BLOCK = {(x, y + E) for x, y in BLOCK}; LABS[:] = [(x, y + E) for x, y in LABS]
+    BLOCK = {(x, y + E) for x, y in BLOCK}; LABS[:] = [(x, y + E) for x, y in LABS]; PROPS[:] = [(n, x, y + E) for n, x, y in PROPS]
     people = tuple((p[0], p[1], p[2] + E) + tuple(p[3:]) for p in people)
     notes = tuple((n, a, b, (x, y + E)) for n, a, b, (x, y) in notes)
     return new, people, notes
@@ -169,7 +180,7 @@ def land(H, base, lv, stairs=(), raise_=()):
 def layout_a():
     """A: the islet grows where it is. One raised island in the middle of the strip, the old L of rock kept as a crag on top.
     The ferry docks on the south side; the dive spot is the dark water west of the island, off Billy's beach"""
-    H = 20; s = Sea(W, H); frame(s, gaps=[(32, 70, 0, 1), (42, 54, 18, 19)]); LABS.clear(); BLOCK.clear()
+    H = 20; s = Sea(W, H); frame(s, gaps=[(32, 70, 0, 1), (42, 54, 18, 19)]); LABS.clear(); BLOCK.clear(); PROPS.clear()
     s.sandbar(blob((27, 9, 6), (26, 10, 8), (26, 11, 9), (26, 12, 10), (28, 13, 14), (33, 14, 9)))   # Billy's beach
     s.dive(blob((15, 7, 5), (14, 8, 7), (14, 9, 7), (14, 10, 7), (15, 11, 5)))          # over the ruins
     s.reef((8, 6), (22, 13), (11, 13), (62, 16), (66, 13), (76, 4), (79, 8))
@@ -189,6 +200,7 @@ def layout_a():
     tree(g, (33, 4), (39, 0), (45, 0), (64, 3), (64, 5), (58, 0))
     for x, y in ((40, 7), (46, 7), (59, 8), (66, 6), (56, 11), (40, 12), (59, 11)): g[y][x] = FLOWER if g[y][x] == GRASS else g[y][x]
     g[11][45] = SIGN
+    for n, x, y in (('parasol_blue', 33, 10), ('parasol_green', 27, 11), ('palm_sand', 38, 12), ('boat', 31, 13), ('bench', 51, 11)): prop(g, n, x, y)
     people = (('old_man', 30, 10, 'Billy, out on his beach'), ('scientist', 54, 11, 'a Lab scientist, outside'), ('fisherman', 32, 12, 'an angler'),
               ('little_girl', 58, 9, 'islander'), ('woman_2', 44, 8, 'islander'), ('swimmer_m', 20, 6, 'Swimmer'), ('swimmer_f', 66, 11, 'Swimmer'),
               ('sailor', 48, 16, 'the old sailor'), ('brendan/walking', 48, 12, 'the player'))
@@ -206,7 +218,7 @@ def layout_a():
 def layout_b():
     """B: a cove. The strip grows ten rows south and the island wraps round a bay; the dive spot is inside it, so the ruins lie
     under the island's own harbour water. Billy's house stands on the bay's sand. The ferry docks outside the bay, on the east"""
-    H = 30; s = Sea(W, H); LABS.clear(); BLOCK.clear()
+    H = 30; s = Sea(W, H); LABS.clear(); BLOCK.clear(); PROPS.clear()
     pts = [(x, 0) for x in range(0, 83, 2) if not 30 <= x <= 70] + [(0, y) for y in range(2, 27, 2)] + [(x, 28) for x in range(2, 83, 2) if not 56 <= x <= 66]
     for p in pts: s.reef(p)
     s.sandbar(blob((40, 18, 9), (38, 19, 13), (39, 20, 11)))                            # the bay's beach
@@ -227,6 +239,7 @@ def layout_b():
     tree(g, (36, 4), (40, 2), (60, 3), (64, 6), (66, 9), (31, 9), (55, 16), (57, 18), (52, 19))
     for x, y in ((44, 12), (56, 12), (66, 12), (38, 15), (57, 15)): g[y][x] = FLOWER if g[y][x] == GRASS else g[y][x]
     g[15][47] = SIGN
+    for n, x, y in (('parasol_blue', 39, 18), ('parasol_green', 49, 18), ('palm_sand', 41, 18), ('palm', 56, 12), ('bench', 52, 12)): prop(g, n, x, y)
     people = (('old_man', 43, 20, 'Billy, on the bay'), ('scientist', 50, 13, 'a Lab scientist'), ('fisherman', 47, 21, 'an angler'),
               ('little_girl', 36, 14, 'islander'), ('woman_2', 64, 14, 'islander'), ('swimmer_m', 26, 20, 'Swimmer'), ('swimmer_f', 70, 22, 'Swimmer'),
               ('sailor', 62, 24, 'the old sailor'), ('brendan/walking', 45, 17, 'the player'))
@@ -244,7 +257,7 @@ def layout_b():
 def layout_c():
     """C: two islands, as in the picture. The village grows from the islet; Billy lives alone on the rock in the bottom right
     corner, grown into a small island of its own, over a wooden bridge. The dive spot is between the two"""
-    H = 20; s = Sea(W, H); frame(s, gaps=[(36, 62, 0, 1), (44, 52, 18, 19), (70, 80, 14, 19)]); LABS.clear(); BLOCK.clear()
+    H = 20; s = Sea(W, H); frame(s, gaps=[(36, 62, 0, 1), (44, 52, 18, 19), (70, 80, 14, 19)]); LABS.clear(); BLOCK.clear(); PROPS.clear()
     s.sandbar(blob((66, 13, 6), (65, 14, 7), (65, 15, 6)))
     s.dive(blob((61, 3, 5), (60, 4, 7), (60, 5, 7), (61, 6, 5)))                        # between the village and Billy's island
     s.reef((10, 6), (20, 12), (28, 4), (30, 14), (74, 5), (78, 9))
@@ -266,6 +279,7 @@ def layout_c():
     road(g, lane((40, 10, 57, 11), (48, 11, 48, 12), (41, 9, 41, 10), (49, 11, 49, 11)))
     tree(g, (37, 3), (44, 0), (55, 0), (55, 5), (73, 9))
     for x, y in ((45, 6), (54, 9), (57, 9), (80, 13), (73, 13)): g[y][x] = FLOWER if g[y][x] == GRASS else g[y][x]
+    for n, x, y in (('parasol_blue', 69, 13), ('palm_sand', 79, 9), ('palm', 43, 8), ('bench', 55, 9)): prop(g, n, x, y)
     people = (('old_man', 77, 13, 'Billy, at home'), ('scientist', 50, 12, 'a Lab scientist'), ('fisherman', 67, 14, 'an angler'),
               ('little_girl', 44, 11, 'islander'), ('swimmer_m', 18, 6, 'Swimmer'), ('swimmer_f', 64, 8, 'Swimmer'),
               ('sailor', 48, 16, 'the old sailor'), ('brendan/walking', 48, 12, 'the player'))
@@ -294,6 +308,8 @@ def picture(g, people=(), option=1):
     from lab_exterior import lab_image
     im = draw(g, T).convert('RGBA'); art = lab_image(option)
     for x, y in LABS: im.alpha_composite(art, (x * 16, y * 16))
+    from supplied import piece as cut
+    for n, x, y in PROPS: im.alpha_composite(cut(n), (x * 16, y * 16))
     for p in people: person(im, p[0], p[1], p[2])
     return im
 

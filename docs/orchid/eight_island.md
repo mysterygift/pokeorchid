@@ -38,6 +38,9 @@ All are in `dev_scripts/eight_island/mockups/`. The scripts beside them redraw t
 | `ruins_kit.png` | The ruins' pieces: FireRed's Tanoby chamber, Orchid's Tanoby doors, V1 and V2 colours, against gTileset_Underwater | `ruins.py` |
 | `ruins_0_overview.png` | How the nine chambers join | `ruins.py` |
 | `ruins_1_gate_hall.png` … `ruins_9_altar.png` | Each chamber at 3x, with its Braille drawn in place and read beside it | `ruins.py` |
+| `ruins_seafloor.png` | The sea floor over the ruins, on Orchid's own Sevii sea floor, dressed with the owner's pieces in two colourings | `seafloor.py` |
+| `supplied_pieces.png` | Every piece cut from the owner's three sheets, as cut and remapped, with where it goes | `supplied.py` |
+| `region_map.png` | Eight Island on the Sevii region map: the owner's picture, then the two spots it could go | `region_map.py` |
 
 Run them with `.venv/bin/python -B dev_scripts/eight_island/<script>.py`.
 
@@ -48,6 +51,43 @@ each has a V1 and a V2:
 - Billy's portholes or shutters, which are part of the Lab options.
 
 The rooms indoors are FireRed's own, as they are.
+
+### The owner's sheets (`supplied_pieces.png`)
+
+The three sheets in `dev_scripts/supplied_art/sevii_tilesets_2026-12-25/` (Dawn Bronze's Public Gen 3 Tileset) are all saved at 2x:
+every pixel is a 2 x 2 block, with no exceptions, so `supplied.py` halves them, which gives the art back exactly on the 16 px grid.
+Sheet1 is used as it came, with no clean-up. Each piece is cut on the grid as it is and never redrawn:
+- the sheet's opaque white ground is cleared where it joins the piece's edge, so a parasol's white panels stay;
+- the colours are remapped one to one onto colours from vanilla Emerald tileset palettes, with the shading untouched;
+- `check()` counts touching pixels whose light/dark order flipped. Every piece has none.
+
+| Piece | Sheet, box (1x) | Goes on | Colours |
+|---|---|---|---|
+| Palm | sheet1 48,112 (2 x 2) | Eight Island: by the Center (layout C) | the town palettes (Dewford, Pacifidlog, Slateport, ...) |
+| Palm on sand | sheet1 80,112 (2 x 2) | Eight Island: Billy's beach, all three layouts | as above |
+| Blue parasol | sheet1 80,544 (2 x 3) | Eight Island: Billy's beach, all three layouts | as above |
+| Green parasol | sheet1 80,640 (2 x 3) | Eight Island: Billy's beach (A and B) | as above |
+| Sailing boat | sheet1 0,560 (3 x 3) | Eight Island: pulled up on Billy's beach (A) | as above |
+| Bench | sheet1 48,96 (2 x 1) | Eight Island: outside the Fossil Lab, all three layouts | as above |
+| Big rock | sheet2 0,0 (3 x 3) | Underwater_EightIsland | gTileset_Underwater's blue-grey |
+| Pale silt patch | sheet2 0,48 (3 x 3) | Underwater_EightIsland: where the daily silt is dug | gTileset_Underwater's lilac |
+| Boulder row | sheet2 48,48 (4 x 1) | Underwater_EightIsland | blue-grey |
+| Kelp | sheet2 48,96 (1 x 2) | Underwater_EightIsland, and the weed in the chambers | gTileset_Underwater's purple |
+| Trench | sheet2 64,96 (4 x 2) | Underwater_EightIsland | blue-grey |
+| Hatch | sheet3 48,352 (3 x 3) | Underwater_EightIsland: the way into the ruins, its opening the ruins' dark | blue-grey |
+| Carved stone (the teal ruin block with a glyph) | sheet3 0,352 (3 x 4) | The ruins: either side of the Deep Door and at the Altar | the Tanoby stone, like the rest of the ruins |
+| Fossil in the wall | sheet3 96,480 (2 x 2) | The Rubble Hall, where the Helix Fossil lies | the Tanoby stone |
+
+Not used: the houses, plaza, fountain, Centre and Mart (Eight keeps the Sevii buildings and the Cinnabar Lab), the cliffs and stone
+floors (General's and Tanoby's already fit), the tuft (it comes with its own square of ground), the cacti and the desert. The
+sea-routes session uses no sheet pieces round Six Island either, so nothing has to match yet.
+
+**The sea floor takes a different remap from the island** (`ruins_seafloor.png`). Emerald's sea floor is purple and blue-grey, and no
+vanilla palette has the sheet's teal. So under water each piece goes onto one of gTileset_Underwater's own ramps, one to one, every
+colour keeping its rank from light to dark (A). Kept in the sheet's own teal (B), the pieces clash with the purple. My pick is A.
+
+**The carved stone stays in the Tanoby colours.** Remapped to the nearest vanilla colours, its teal comes out as grey stone, which is
+what the Tanoby chambers are made of, so it sits with the ruins as it is.
 
 ## 1. How you get there
 
@@ -72,6 +112,39 @@ offer ends "And before you ask, there's no Eight. I've looked." Those words stay
 > I've been sailing past it for years and never once looked under the number! Ha!
 >
 > It's on my list now. Eight Island, whenever you're ready.
+
+### On the region map (`region_map.png`)
+
+The owner's picture of the region map is FireRed's **Sevii 4-5 map** (`map_sevii_45.png`), not the 6-7 map Six Island is on:
+- Five Island's cluster is at the bottom right, and the red box at the top left is FireRed's name window;
+- the green island in the middle is FireRed's own art that no map section uses: cell (10, 8), one square east of the Four-Five Strait
+  (Sevii Sea Route C).
+
+So the words ("to the right of 6 island") and the picture point to two places. Both are drawn:
+
+| | Spot A: east of Six Island | Spot B: the island in the picture |
+|---|---|---|
+| Map | `REGION_MAP_SEVII67` | `REGION_MAP_SEVII45` |
+| Eight Island | cell (21, 5), east of Water Path | cell (10, 8) |
+| Abyssal Ruins (landmark) | cell (20, 5) | cell (11, 8) |
+| Art | the 4-5 map's island (four 8 px tiles) copied into `map_sevii_67.png` and its `.bin` | already drawn |
+| Nearest sea | Six Island's Water Path, which has no east edge | Sea Route C |
+
+Either way, **you get there by ferry only**. Neither Water Path nor Route C gets a connection to Eight, so you can't Surf past
+the post-League gate. The sea-routes session (lengthening Route D west of Six) needs no edge for Eight.
+
+The other picture (images/2) is not a sea map in Orchid. It is FireRed's unused prototype layout `LAYOUT_PROTOTYPE_SEVII_ISLE_8`
+(84 x 20), and it becomes Eight Island's own map (section 2).
+
+What changes, following Nine Island:
+- `src/data/region_map/region_map_sections.json`: `MAPSEC_EIGHT_ISLAND` ("EIGHT ISLAND") and `MAPSEC_ABYSSAL_RUINS`
+  ("ABYSSAL RUINS"), after `MAPSEC_NINE_ISLAND`;
+- the grid cells in `dev_scripts/voyages/export_region_maps.py`, which writes `region_map_layout_sevii45.h` and `_sevii67.h`;
+- the two nodes in `src/data/region_map/orchid_map_v2_voyages.h`, Eight as a town and the ruins as a landmark;
+- `src/region_map.c`: the fly destination (`[MAPSEC_EIGHT_ISLAND] = {MAP_GROUP(MAP_EIGHT_ISLAND), MAP_NUM(MAP_EIGHT_ISLAND),
+  HEAL_LOCATION_EIGHT_ISLAND}`), the `FLAG_VISITED_EIGHT_ISLAND` check for flying, and the `.mapsec`/`.flag` entry, all beside Nine's;
+- `src/regions.c`, `src/map_preview_screen.c` and the weather list in `src/sevii_gyms.c`, beside Nine's;
+- one more FREE flag, renamed `FLAG_VISITED_EIGHT_ISLAND`.
 
 At the Eight Island harbour, before the menu, the first time only:
 
@@ -112,6 +185,11 @@ which is the screen plus a square of scroll. It flags any square from which the 
 the trees or cliffs, so you can't leave the map either.
 
 ### What stands on it
+
+The owner's pieces dress the beach: palms, two parasols, the sailing boat and a bench by the Lab. They are solid, and the camera
+check counts them: it still finds no square that sees past the island, and none of them closes a path (layout C's one lost square
+is a pocket behind the Lab's bench).
+
 
 1. **Pokémon Center** (`MAP_EIGHT_ISLAND_POKEMON_CENTER_1F`), the same as every island's, with a new heal location and a fly spot.
 2. **Billy Billions' house** (`MAP_EIGHT_ISLAND_BILLYS_HOUSE`), a traditional Sevii house outside (the `hut` piece), nearest the beach.
@@ -239,24 +317,39 @@ the puzzle, and nobody explains it. The diver on the beach gives the only nudge 
 | 1 | **Gate Hall** (21 x 15) | A: THE SEA LENDS / YOU BREATH. / IT WILL ASK / FOR IT BACK. | The sea lends you breath. It will ask for it back. | Nothing: the warning about air | Comet Shard (hidden), Relic Copper |
 | | | B: THREE LAMPS / WAKE THE / DEEP DOOR. | Three lamps wake the Deep Door. | Light the lamps in 2, 3 and 4 | |
 | | | C: WEST: STONE. / EAST: STILL. / BEYOND: DARK. | West: stone. East: still. Beyond: dark. | Nothing: where the lamps are | |
-| 2 | **Rubble Hall** (19 x 13) | BREAK THE / THIRD STONE / FROM THE / DOOR. | Break the third stone from the door. | **Rock Smash.** Six cracked stones in a row; the third from the door hides the lamp. The others break to nothing and come back when you re-enter, so a wrong one costs only air | Fist Plate, Fossilized Fish, Relic Copper |
+| 2 | **Rubble Hall** (19 x 13) | BREAK THE / THIRD STONE / FROM THE / DOOR. | Break the third stone from the door. | **Rock Smash.** Six cracked stones in a row; the third from the door hides the lamp. The others break to nothing and come back when you re-enter, so a wrong one costs only air | Fist Plate, Helix Fossil, Relic Copper |
 | 3 | **Still Room** (19 x 13) | BE STILL. / THE ROOM / IS LISTENING. | Be still. The room is listening. | **Wait.** Stand on the ring in the middle without moving for one minute, like Regice's room. Standing still uses no air | Spooky Plate, Pearl |
 | 4 | **Dark Gallery** (23 x 15) | NO SUN / REACHES HERE. / BRING A LIGHT / THAT SWIMS. | No sun reaches here. Bring a light that swims. | **Chinchou or Lanturn in the party.** Without one, the room has the engine's cave darkness and you can barely see. Flash is never given in Orchid, so this is its stand-in. Chinchou is in the Gate Hall's weed | Toxic Plate, Relic Statue, Relic Silver |
 | 5 | **The Walk** (19 x 15) | UP THREE. LEFT TWO. / UP FOUR. RIGHT FIVE. / UP TWO. LEFT THREE. / UP ONE. | The same. | **Follow it.** Step off the way and a current carries you back to the plaque (a same-map warp with `fadescreenswapbuffers`). It costs air, nothing else | Relic Vase, Star Piece |
-| 6 | **Guardians' Hall** (21 x 15) | THE GUARDIANS / SIT ON THEIR / STONES. THEN / WE OPEN. | The guardians sit on their stones. Then we open. | **Strength.** Two statues pushed onto two marked stones open the door. They reset when you leave unless both are on | Relic Band, Fossilized Dino, Big Pearl |
-| 7 | **Echo Halls** (17 x 13, one map) | LEFT. AHEAD. / RIGHT. AHEAD. | Left. Ahead. Right. Ahead. | **Follow it.** Four halls look the same. Facing in from the entrance, the way through is west, north, east, north. A wrong turn leads back to the first hall. One map; `VAR_SEVII_ECHO` counts the right turns | Relic Gold, Fossilized Drake, Relic Silver |
-| 8 | **The Oldest Door** (17 x 13) | ONLY THE ONE / WHO NEVER / CHANGED MAY / PASS. | Only the one who never changed may pass. | **Relicanth in the party.** It's in the weed of the Gate Hall and the Rubble Hall, rare | Big Nugget, Ability Capsule |
+| 6 | **Guardians' Hall** (21 x 15) | THE GUARDIANS / SIT ON THEIR / STONES. THEN / WE OPEN. | The guardians sit on their stones. Then we open. | **Strength.** Two statues pushed onto two marked stones open the door. They reset when you leave unless both are on | Relic Band, Dome Fossil, Big Pearl |
+| 7 | **Echo Halls** (17 x 13, one map) | LEFT. AHEAD. / RIGHT. AHEAD. | Left. Ahead. Right. Ahead. | **Follow it.** Four halls look the same. Facing in from the entrance, the way through is west, north, east, north. A wrong turn leads back to the first hall. One map; `VAR_SEVII_ECHO` counts the right turns | Relic Gold, Old Amber, Relic Silver |
+| 8 | **The Oldest Door** (17 x 13) | ONLY ONE / OLDER THAN / THE CITY / MAY PASS. | Only one older than the city may pass. | **A Pokémon woken from a fossil in the party**: Omanyte, Omastar, Kabuto, Kabutops or Aerodactyl. The Helix Fossil is in the Rubble Hall, and the Lab is a swim away | Big Nugget, Ability Capsule |
 | 9 | **Altar and Treasury** (23 x 17) | A: GIVE THE SEA / A PEARL. / THE SEA GIVES / BACK. | Give the sea a Pearl. The sea gives back. | **A Pearl**, which is used up. Billy gives you one when you meet him, and there's one in the Still Room. The treasury door opens | Pixie Plate, Relic Crown, Gold Bottle Cap, Rare Bone |
 | | | B: WE GAVE OUR / CITY TO THE / SEA, SO THE / SEA WOULD / KEEP IT. | We gave our city to the sea, so the sea would keep it. | Nothing: the builders' last words | |
 
-The diver sprite is drawn in each sheet for scale. The weed patches are the only wild grass:
-- Lv 60-66 Chinchou, Lanturn, Finneon, Lumineon, Dhelmise and Clauncher;
-- Relicanth at 5% in the Gate Hall and the Rubble Hall.
+The diver sprite is drawn in each sheet for scale.
+
+**Wild Pokémon are Kanto and Johto only** (the owner's rule for Sevii: national dex 1-251). The weed patches are the only wild grass:
+- Lv 60-66 Chinchou, Lanturn, Shellder, Horsea, Seadra and Qwilfish;
+- Corsola and Octillery at 5% in the Gate Hall and the Rubble Hall.
+
+Round the island and over the ruins:
+
+| Where | Lv | Pokémon |
+|---|---|---|
+| Surfing round the island | 55-65 | Tentacool, Tentacruel, Mantine, Lapras (5%) |
+| Old Rod | 10-20 | Magikarp, Krabby |
+| Good Rod | 40-50 | Magikarp, Krabby, Horsea, Shellder, Remoraid |
+| Super Rod | 60-66 | Kingler, Seadra, Octillery, Gyarados, Staryu, Kingdra (1%) |
+| Underwater_EightIsland (the seaweed) | 60-66 | Chinchou, Lanturn, Shellder, Corsola, Qwilfish |
+
+There are no wild fossil Pokémon: they come from the Lab.
 
 **Silt patches**: six of them, one each in the Gate Hall, Rubble Hall, Walk, Guardians' Hall, Echo Halls and Altar.
 - Each can be searched once a day (question 6).
-- A random find: a Fossilized Bird, Fish, Drake or Dino half (common), Relic Copper, Relic Silver, a Rare Bone, or rarely a Relic Gold.
-- This is where repeat Galar fossils and repeat relics come from.
+- A random find: Relic Copper, Relic Silver, a Rare Bone, or rarely a Relic Gold. If the owner keeps the Galar halves (question 12),
+  also a Fossilized Bird, Fish, Drake or Dino half.
+- This is where repeat relics, and repeat halves, come from.
 
 Interacting with a plaque:
 
@@ -281,10 +374,12 @@ What happens when you meet each need (no hints, just what you see):
   This uses the Pokémon's own name.
 - Guardians' Hall, both on:
   > The guardians are home. The door opens.
-- Oldest Door, with Relicanth:
-  > Relicanth swims up to the door. The door knows it, and opens.
+- Oldest Door, with a Pokémon woken from a fossil:
+  > Omanyte swims up to the door. The door knows it, and opens.
 
-  Without Relicanth:
+  This uses the Pokémon's own name, the first such one in the party.
+
+  Without one:
   > The door doesn't move.
 - Altar:
   > Give the sea a Pearl?
@@ -330,7 +425,7 @@ With relics: a list of the relics in the Bag, then his line for that kind, his p
 | Relic Gold | A gold coin! The Mart would give you thirty thousand. I'll give you forty, for the history. | ¥40,000 | ¥30,000 (see question 7) |
 | Relic Vase | Not a chip on it. They kept water in these, of all things. Water! Under the sea! | ¥60,000 | nothing |
 | Relic Band | A bracelet. Someone wore this every day for years. | ¥100,000 | nothing |
-| Relic Statue | A little Pokémon in stone. Relicanth, I'd say. They knew it even then. | ¥150,000 | nothing |
+| Relic Statue | A little Pokémon in stone. A Kabuto, I'd say. They knew it even then. | ¥150,000 | nothing |
 | Relic Crown | Oh my. Oh my, oh my. Their king's own crown. I need to sit down. | ¥300,000 | nothing |
 
 These prices are mine. I couldn't check B2W2's, so I haven't copied them. Copper to Crown come to ¥662,000 for a set.
@@ -390,21 +485,28 @@ Its list and the giving move into one shared script, `Common_EventScript_ReviveF
 - **Silph stays where it is.** Nothing moves.
 - The shared script asks which fossil when you carry more than one; today Silph takes the first.
 
-| Fossil | Revives into |
-|---|---|
-| Helix Fossil | Omanyte |
-| Dome Fossil | Kabuto |
-| Old Amber | Aerodactyl |
-| Root Fossil | Lileep |
-| Claw Fossil | Anorith |
-| Skull Fossil | Cranidos |
-| Armor Fossil | Shieldon |
-| Cover Fossil | Tirtouga |
-| Plume Fossil | Archen |
-| Jaw Fossil | Tyrunt |
-| Sail Fossil | Amaura |
+These are gifts, not wild Pokémon, so the Kanto and Johto rule doesn't decide them: the owner does (question 12). Only the first
+three are from Kanto or Johto.
 
-**New, only here: the Galar halves.** The restorer joins a top half and a bottom half, one of each, both used up, Lv 60.
+| Fossil | Revives into | From |
+|---|---|---|
+| Helix Fossil | Omanyte | Kanto (Gen 1) |
+| Dome Fossil | Kabuto | Kanto (Gen 1) |
+| Old Amber | Aerodactyl | Kanto (Gen 1) |
+| Root Fossil | Lileep | outside: Hoenn (Gen 3) |
+| Claw Fossil | Anorith | outside: Hoenn (Gen 3) |
+| Skull Fossil | Cranidos | outside: Sinnoh (Gen 4) |
+| Armor Fossil | Shieldon | outside: Sinnoh (Gen 4) |
+| Cover Fossil | Tirtouga | outside: Unova (Gen 5) |
+| Plume Fossil | Archen | outside: Unova (Gen 5) |
+| Jaw Fossil | Tyrunt | outside: Kalos (Gen 6) |
+| Sail Fossil | Amaura | outside: Kalos (Gen 6) |
+
+My pick: Eight's Lab wakes only the three Kanto fossils, and the rest stay with Silph in Ube City. The shared script takes a list,
+so each lab can have its own.
+
+**New, only here, if the owner wants them: the Galar halves** (all four outside Kanto and Johto, Gen 8). The restorer joins a top
+half and a bottom half, one of each, both used up, Lv 60. Without them the restorer goes, and so does the Director's gift.
 The four items exist and nothing uses them yet: `ITEM_FOSSILIZED_BIRD`, `_FISH`, `_DRAKE` and `_DINO` (176-179).
 
 | Top | Bottom | Pokémon |
@@ -416,10 +518,8 @@ The four items exist and nothing uses them yet: `ITEM_FOSSILIZED_BIRD`, `_FISH`,
 
 Where the halves come from:
 - Bird: from the Director, the first time you visit;
-- Fish: the Rubble Hall;
-- Dino: the Guardians' Hall;
-- Drake: the Echo Halls;
-- more of each from the silt, daily.
+- Fish, Drake and Dino: the silt, daily. The chambers now hold the three Kanto fossils instead (Rubble Hall, Guardians' Hall and
+  Echo Halls), so the Oldest Door can always be opened.
 
 **The Director** (`scientist`, by the machine). First visit (`FLAG_EIGHT_LAB_GIFT`):
 
@@ -509,12 +609,12 @@ Lv 70-72, level with Lance's 70-71.
 
 | Slot (today) | New name | Class, sprite | Where | Team |
 |---|---|---|---|---|
-| 379 TRAINER_ISAIAH_2 | TRAINER_EIGHT_SWIMMER_M | Swimmer M, `swimmer_m` | West of the island | Wailord 70, Lanturn 71 |
-| 380 TRAINER_ISAIAH_3 | TRAINER_EIGHT_SWIMMER_F | Swimmer F, `swimmer_f` | East of the island | Lumineon 70, Mantine 71 |
-| 381 TRAINER_ISAIAH_4 | TRAINER_EIGHT_RUIN_MANIAC | Ruin Maniac, `hiker` | By the crag | Claydol 71, Relicanth 71, Cofagrigus 72 |
-| 382 TRAINER_ISAIAH_5 | TRAINER_EIGHT_FISHERMAN | Fisherman, `fisherman` | Billy's beach | Gyarados 70, Kingdra 70, Dhelmise 71 |
+| 379 TRAINER_ISAIAH_2 | TRAINER_EIGHT_SWIMMER_M | Swimmer M, `swimmer_m` | West of the island | Lapras 70, Lanturn 71 |
+| 380 TRAINER_ISAIAH_3 | TRAINER_EIGHT_SWIMMER_F | Swimmer F, `swimmer_f` | East of the island | Starmie 70, Mantine 71 |
+| 381 TRAINER_ISAIAH_4 | TRAINER_EIGHT_RUIN_MANIAC | Ruin Maniac, `hiker` | By the crag | Omastar 71, Kabutops 71, Aerodactyl 72 |
+| 382 TRAINER_ISAIAH_5 | TRAINER_EIGHT_FISHERMAN | Fisherman, `fisherman` | Billy's beach | Gyarados 70, Kingdra 70, Octillery 71 |
 
-Their names are placeholders: Duncan, Coral, Hollis and Ned.
+Their names are placeholders: Duncan, Coral, Hollis and Ned. Their teams keep to Kanto and Johto as well, to match the wild ones.
 
 - **Swimmer Duncan**
   - Before:
@@ -588,12 +688,12 @@ skipping the ones in use). They work for hidden items too: a hidden item stores 
 | Island (3) | Big Pearl (hidden, Billy's beach), Pearl (beach), Star Piece (hidden, by the crag) |
 | Underwater_EightIsland (2) | Pearl, Stardust |
 | Gate Hall (2) | Comet Shard (hidden), Relic Copper |
-| Rubble Hall (3) | Fist Plate, Fossilized Fish, Relic Copper |
+| Rubble Hall (3) | Fist Plate, Helix Fossil, Relic Copper |
 | Still Room (2) | Spooky Plate, Pearl |
 | Dark Gallery (3) | Toxic Plate, Relic Statue, Relic Silver |
 | The Walk (2) | Relic Vase, Star Piece |
-| Guardians' Hall (3) | Relic Band, Fossilized Dino, Big Pearl |
-| Echo Halls (3) | Relic Gold, Fossilized Drake, Relic Silver |
+| Guardians' Hall (3) | Relic Band, Dome Fossil, Big Pearl |
+| Echo Halls (3) | Relic Gold, Old Amber, Relic Silver |
 | Oldest Door (2) | Big Nugget, Ability Capsule |
 | Treasury (4) | Pixie Plate, Relic Crown, Gold Bottle Cap, Rare Bone |
 
@@ -602,7 +702,7 @@ Tiksi and Sevii maps.
 
 **Items: no item id is replaced.** Every item here already exists:
 - relics 157-163;
-- Galar fossils 176-179;
+- the Helix Fossil, Dome Fossil and Old Amber, and the Galar halves 176-179;
 - Plates;
 - Pearl, Big Pearl, Star Piece, Stardust, Comet Shard, Big Nugget, Ability Capsule, Ability Patch, Gold Bottle Cap, Rare Bone.
 
@@ -629,7 +729,7 @@ Dowsing Machine, Itemfinder.
 
 **Also needed:**
 - two new mapsecs, `MAPSEC_EIGHT_ISLAND` and `MAPSEC_ABYSSAL_RUINS`;
-- a region map spot;
+- a region map spot (section 1, question 13), and `FLAG_VISITED_EIGHT_ISLAND`;
 - a heal location;
 - map previews for both;
 - the island's story weather (it isn't in `sSunnyMapsecs` or `sRainyMapsecs` in `src/sevii_gyms.c`, so it would have none until added).
@@ -674,7 +774,7 @@ Each phase ends on dev, tested headless.
    - Or no chart, and players read Braille themselves as in Emerald.
 4. **Layout A, B or C?** My pick is A.
 5. **The ruins' tiles.** Repack gTileset_Underwater to make room (my pick, about 400 tiles freed), or a copy of it just for the ruins?
-6. **Silt once a day, or once ever?** Daily keeps Galar fossils and relics coming.
+6. **Silt once a day, or once ever?** Daily keeps relics (and Galar halves, if kept) coming.
 7. **Prices.**
    - Are Billy's right?
    - Should Relic Gold's Mart price (¥30,000, from Gen 6 pricing) go to 0, so the Mart buys no relics at all and Billy is the only buyer?
@@ -683,3 +783,10 @@ Each phase ends on dev, tested headless.
 9. **Billy's upstairs.** Leave the stairs as decoration, or give him a bedroom?
 10. **The Fossil Lab outside.** Option 1 (Sea-glass) or Option 2 (Straits jade)?
 11. **Lv 60** for revived fossils, the same as Silph's, or higher for the post-League?
+12. **Fossils from outside Kanto and Johto.** Wild Pokémon here are 1-251 only. For the Lab:
+    - My pick: only Helix, Dome and Old Amber at Eight's Lab; the other eight stay at Silph in Ube City.
+    - Or all eleven, as Silph has.
+    - And the Galar halves (Dracozolt, Arctozolt, Dracovish, Arctovish): keep them here with the restorer, or drop them?
+13. **Where on the region map?** Spot A, east of Six Island as the owner said (my pick, with FireRed's island art copied over), or
+    spot B, the unused island in the owner's picture, beside the Four-Five Strait?
+14. **The sea floor's colours.** The owner's pieces on gTileset_Underwater's purple (A, my pick), or in the sheet's own teal (B)?

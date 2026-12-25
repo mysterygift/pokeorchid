@@ -178,7 +178,7 @@ def rubble_hall():
     things = [('rock', 15, 8), ('rock', 13, 8), ('rock', 11, 8), ('rock', 9, 8), ('rock', 7, 8), ('rock', 5, 8), ('ball', 3, 10), ('ball', 11, 10), ('diver', 17, 7)]
     plaques = [((9, 5), ['BREAK THE', 'THIRD STONE', 'FROM THE', 'DOOR.'], 'Break the third stone from the door.', 'Rock Smash, on the third cracked stone from the opening. Behind it, the lamp.')]
     notes = ['Six cracked stones in a row from the door. The third hides the lamp; the others hold silt (relics, daily) or nothing.',
-             'The lamp lights when it\'s uncovered. The Fist Plate sits beside it.', 'Silt and a Fossilized Fish.']
+             'The lamp lights when it\'s uncovered. The Fist Plate sits beside it.', 'Silt, and a Helix Fossil in the wall.']
     return 'ruins_2_rubble_hall.png', '2. The Rubble Hall (west)', g, things, plaques, notes
 
 
@@ -217,7 +217,7 @@ def guardians():
     things = [('statue', 6, 10), ('statue', 14, 10), ('diver', 12, 13), ('ball', 18, 12)]
     plaques = [((10, 12), ['THE GUARDIANS', 'SIT ON THEIR', 'STONES. THEN', 'WE OPEN.'], 'The guardians sit on their stones. Then we open.', 'Strength: push the two statues onto the two square stones beside the door.')]
     notes = ['Two guardian statues (the game\'s own statue sprite) on loose sand.', 'Their stones: the plain squares in front of the slabs, one each side of the door.',
-             'A Relic Band and a Fossilized Dino.']
+             'A Relic Band and a Dome Fossil.']
     return 'ruins_6_guardians.png', "6. The Guardians' Hall", g, things, plaques, notes
 
 
@@ -226,7 +226,7 @@ def echo_halls():
     slab(g, 3, 4, 4); slab(g, 10, 4, 4)
     things = [('diver', 10, 11)]
     plaques = [((8, 10), ['LEFT. AHEAD.', 'RIGHT. AHEAD.'], 'Left. Ahead. Right. Ahead.', 'Four halls that look the same, each with three ways out. Take the ways in that order; a wrong one brings you back to the first hall.')]
-    notes = ['One of four identical halls: west, north and east openings.', 'Hall by hall: west, north, east, north. Then the Oldest Door.', 'A Relic Gold in the last hall, and a Fossilized Drake.']
+    notes = ['One of four identical halls: west, north and east openings.', 'Hall by hall: west, north, east, north. Then the Oldest Door.', 'A Relic Gold in the last hall, and an Old Amber.']
     return 'ruins_7_echo_halls.png', '7. The Echo Halls', g, things, plaques, notes
 
 
@@ -234,7 +234,7 @@ def oldest_door():
     g = room(17, 13, exit_x=8); door(g, 8, shut=True)
     slab(g, 3, 6, 4); slab(g, 10, 6, 4)
     things = [('diver', 8, 10), ('ball', 3, 10)]
-    plaques = [((8, 4), ['ONLY THE ONE', 'WHO NEVER', 'CHANGED MAY', 'PASS.'], 'Only the one who never changed may pass.', 'A Relicanth in the party, the "living fossil". Read the plaque with one along and the door opens.')]
+    plaques = [((8, 4), ['ONLY ONE', 'OLDER THAN', 'THE CITY', 'MAY PASS.'], 'Only one older than the city may pass.', 'A Pokémon woken from a fossil in the party (Omanyte, Kabuto, Aerodactyl or their evolutions). Read the plaque with one along and the door opens.')]
     notes = ['The plaque is on the door itself.', 'A Big Nugget.']
     return 'ruins_8_oldest_door.png', '8. The Oldest Door', g, things, plaques, notes
 
@@ -331,7 +331,7 @@ def overview():
     node('5', 1000, 680, '5. The Walk', 'Directions in Braille. Relic Vase.')
     node('6', 1000, 920, "6. Guardians' Hall", 'Strength: two statues. Relic Band.')
     node('7', 380, 920, '7. Echo Halls', 'Left, ahead, right, ahead. Relic Gold.')
-    node('8', 380, 1170, '8. The Oldest Door', 'Relicanth in the party. Big Nugget.')
+    node('8', 380, 1170, '8. The Oldest Door', 'A fossil Pokémon in the party. Big Nugget.')
     node('9', 1000, 1170, '9. Altar and Treasury', 'A Pearl. Pixie Plate, Relic Crown.', (90, 60, 40))
     link('sea', '1', 'the hatch'); link('1', '2', 'west', ('l', 'r')); link('1', '3', 'east', ('r', 'l')); link('3', '4', 'north')
     link('1', '5', 'the Deep Door'); link('5', '6'); link('6', '7', '', ('l', 'r')); link('7', '8'); link('8', '9', '', ('r', 'l'))
