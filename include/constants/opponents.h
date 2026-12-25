@@ -83,10 +83,10 @@
 #define TRAINER_LOLA_1                       57
 #define TRAINER_SEVII_LOGAN                  58
 #define TRAINER_SEVII_BETH                   59
-#define TRAINER_LOLA_2                       60 // FREE
-#define TRAINER_LOLA_3                       61 // FREE
-#define TRAINER_LOLA_4                       62 // FREE
-#define TRAINER_LOLA_5                       63 // FREE
+#define TRAINER_CROUPIER_VINCE              60  // Orchid: Cassia's table (dev_scripts/cassia_table/install.py) (was TRAINER_LOLA_2)
+#define TRAINER_CROUPIER_MAE                61  // Orchid: Cassia's table (dev_scripts/cassia_table/install.py) (was TRAINER_LOLA_3)
+#define TRAINER_CROUPIER_IRIS               62  // Orchid: Cassia's table (dev_scripts/cassia_table/install.py) (was TRAINER_LOLA_4)
+#define TRAINER_CASSIA                      63  // Orchid: Cassia's table (dev_scripts/cassia_table/install.py) (was TRAINER_LOLA_5)
 #define TRAINER_RICKY_1                      64
 #define TRAINER_SEVII_DYLAN                  65
 #define TRAINER_SEVII_MILO                   66
@@ -833,7 +833,7 @@
 #define TRAINER_SPENSER                     807
 #define TRAINER_GRETA                       808
 #define TRAINER_NOLAND                      809
-#define TRAINER_CASSIA                      810 // Orchid: was TRAINER_LUCY. Same battles; Lucy is Six Island's Leader
+#define TRAINER_LINDEN                      810 // Orchid: was TRAINER_LUCY, then Cassia. The Battle Garden's Head Gardener; Lucy is Six Island's Leader
 #define TRAINER_BRANDON                     811
 #define TRAINER_ANDRES_2                    812 // FREE
 #define TRAINER_ANDRES_3                    813 // FREE

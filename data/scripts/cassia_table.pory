@@ -1,0 +1,147 @@
+// Cassia's table at the Juran City casino (docs/orchid/battle_garden_and_cassia.md, dev_scripts/cassia_table/install.py).
+// Once the casino reopens, Cassia manages it from the office desk. Her table is three croupiers and then her, healed between
+// battles, each under a Pokémon tarot card the player turns over (src/tarot.c) and redrawn every three turns in battle. Losing
+// costs nothing but the run (FLAG_NO_WHITEOUT). Coins for every win, if there's a Coin Case to put them in, and a Lucky Egg the
+// first time round (FLAG_CASSIA_TABLE_CLEARED).
+
+script JuranCasino_EventScript_Cassia {
+    lock
+    faceplayer
+    if (flag(FLAG_CASSIA_TABLE_CLEARED)) {
+        msgbox(format("Cassia: Back for another reading? The cards have been restless all evening."))
+    } else {
+        msgbox(format("Cassia: Oh, it's you. I had a feeling you'd turn up.\pThe city asked me to look after the casino. I said yes, so long as I could keep a table of my own.\pThree of my croupiers, then me. Before each battle I deal, and you turn over a card. Whatever it says holds for both of us.\pThe cards don't stay put, mind. Every so often, I deal again."))
+    }
+    msgbox(format("Cassia: Shall we play?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox(format("Cassia: Another time, then. The cards will keep."))
+        release
+        end
+    }
+    msgbox(format("Cassia: Let me see to your Pokémon first."))
+    closemessage
+    special(HealPlayerParty)
+    setflag(FLAG_NO_WHITEOUT)
+    setvar(VAR_0x8004, FALSE)
+    special(Tarot_StartRun)
+
+    msgbox(format("Croupier Vince: Good evening. I'll be your first opponent. Madam deals."))
+    call(JuranCasino_EventScript_TarotDeal)
+    cleartrainerflag(TRAINER_CROUPIER_VINCE)
+    trainerbattle_no_intro(TRAINER_CROUPIER_VINCE, JuranCasino_Text_VinceDefeat)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        goto(JuranCasino_EventScript_TableLost)
+    }
+    setvar(VAR_0x8008, 100)
+    call(JuranCasino_EventScript_TableWin)
+
+    msgbox(format("Croupier Mae: Still standing? Lovely. Let's see what she turns up for us."))
+    call(JuranCasino_EventScript_TarotDeal)
+    cleartrainerflag(TRAINER_CROUPIER_MAE)
+    trainerbattle_no_intro(TRAINER_CROUPIER_MAE, JuranCasino_Text_MaeDefeat)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        goto(JuranCasino_EventScript_TableLost)
+    }
+    setvar(VAR_0x8008, 150)
+    call(JuranCasino_EventScript_TableWin)
+
+    msgbox(format("Croupier Iris: I'm the last of the staff. After me, it's Madam herself."))
+    call(JuranCasino_EventScript_TarotDeal)
+    cleartrainerflag(TRAINER_CROUPIER_IRIS)
+    trainerbattle_no_intro(TRAINER_CROUPIER_IRIS, JuranCasino_Text_IrisDefeat)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        goto(JuranCasino_EventScript_TableLost)
+    }
+    setvar(VAR_0x8008, 200)
+    call(JuranCasino_EventScript_TableWin)
+
+    // her own battle: every card she deals is The World
+    msgbox(format("Cassia: Just you and me, then. I'll deal for us both.\pPick carefully. Or don't. It hardly ever matters."))
+    setvar(VAR_0x8004, TRUE)
+    special(Tarot_StartRun)
+    call(JuranCasino_EventScript_TarotDeal)
+    cleartrainerflag(TRAINER_CASSIA)
+    trainerbattle_no_intro(TRAINER_CASSIA, JuranCasino_Text_CassiaDefeat)
+    specialvar(VAR_RESULT, GetBattleOutcome)
+    if (var(VAR_RESULT) != B_OUTCOME_WON) {
+        goto(JuranCasino_EventScript_TableLost)
+    }
+    special(Tarot_EndRun)
+    clearflag(FLAG_NO_WHITEOUT)
+    special(HealPlayerParty)
+    setvar(VAR_0x8008, 500)
+    call(JuranCasino_EventScript_TableWin)
+    if (!flag(FLAG_CASSIA_TABLE_CLEARED)) {
+        msgbox(format("Cassia: Oh, my. Every card, and every one of them yours.\pThis was put by for whoever reached the end. I never said which of you it would be."))
+        giveitem(ITEM_LUCKY_EGG)
+        setflag(FLAG_CASSIA_TABLE_CLEARED)
+        msgbox(format("Cassia: Come back whenever you like. I'll shuffle harder next time."))
+    } else {
+        msgbox(format("Cassia: Again? I'll have to shuffle harder."))
+    }
+    release
+    end
+}
+
+// Cassia deals over the room and the player turns one over (src/tarot.c)
+script JuranCasino_EventScript_TarotDeal {
+    message(format("Cassia: Which card speaks to you?"))
+    waitmessage
+    special(Tarot_FieldDeal)
+    waitstate
+    msgbox(format("Cassia: Ahh… {STR_VAR_1}.\p{STR_VAR_2}"))
+    if (var(VAR_0x8005) == TRUE) {
+        special(Tarot_FieldTurnOthers)
+        msgbox(format("Cassia turned over {STR_VAR_3} too."))
+    }
+    special(Tarot_FieldEndDeal)
+    closemessage
+    return
+}
+
+// VAR_0x8008 = the coins won. Then the party's healed for the next battle
+script JuranCasino_EventScript_TableWin {
+    checkitem(ITEM_COIN_CASE)
+    if (var(VAR_RESULT) == TRUE) {
+        buffernumberstring(STR_VAR_1, VAR_0x8008)
+        addcoins(VAR_0x8008)
+        playse(SE_SHOP)
+        msgbox(format("{PLAYER} won {STR_VAR_1} coins!"))
+        closemessage
+    }
+    special(HealPlayerParty)
+    return
+}
+
+script JuranCasino_EventScript_TableLost {
+    special(Tarot_EndRun)
+    clearflag(FLAG_NO_WHITEOUT)
+    special(HealPlayerParty)
+    msgbox(format("Cassia: Not your card today, I'm afraid. I've seen to your Pokémon.\pCome back when your luck turns. It always does, sooner or later."))
+    release
+    end
+}
+
+script JuranCasino_Office_EventScript_Croupier {
+    msgbox(format("Croupier: Madam Cassia runs the table. Speak to her at the desk if you'd like a game."), MSGBOX_NPC)
+    end
+}
+
+text JuranCasino_Text_VinceDefeat {
+    format("Well played. The house bows.")
+}
+
+text JuranCasino_Text_MaeDefeat {
+    format("Oh, the cards liked you more.")
+}
+
+text JuranCasino_Text_IrisDefeat {
+    format("Go on, then. She's waiting.")
+}
+
+text JuranCasino_Text_CassiaDefeat {
+    format("Oh… I didn't see that one coming.")
+}

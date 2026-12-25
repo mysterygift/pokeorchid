@@ -769,7 +769,7 @@ BattleFrontier_BattlePikeLobby_Text_SnatchedVictoryFromQueen:
 # 385 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
 	.string "You have snatched victory from the\n"
 # 386 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
-	.string "PIKE MISTRESS and cleared the\l"
+	.string "HEAD GARDENER and cleared the\l"
 # 387 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"
 	.string "event…$"
 # 388 "data/maps/BattleFrontier_BattlePikeLobby/scripts.pory"

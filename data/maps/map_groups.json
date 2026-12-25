@@ -575,12 +575,16 @@
   ],
   "gMapGroup_BattlePark": [
     "BattleClub_Floor",
-    "BattleGarden_Field",
-    "BattleGarden_Court",
+    "BattleGarden_Meadow",
+    "BattleGarden_Pavilion",
     "BattleMarket_Floor",
     "PoketopiaPark",
     "PoketopiaCoastRoad",
-    "CorralCity_House4"
+    "CorralCity_House4",
+    "BattleGarden_LotusPond",
+    "BattleGarden_Rainforest",
+    "BattleGarden_OrchidGarden",
+    "BattleGarden_Glasshouse"
   ],
   "gMapGroup_NightSafari": [
     "NightSafari_Gate",

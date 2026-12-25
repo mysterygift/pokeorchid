@@ -738,3 +738,10 @@ const u16 gMetatileAttributes_IndustrialParkUnit1Office[] = INCBIN_U16("data/til
 
 const u16 gMetatiles_IndustrialParkUnit1[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1/metatiles.bin");
 const u16 gMetatileAttributes_IndustrialParkUnit1[] = INCBIN_U16("data/tilesets/secondary/industrial_park_unit1/metatile_attributes.bin");
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const u16 gMetatiles_BattleGarden[] = INCBIN_U16("data/tilesets/secondary/battle_garden/metatiles.bin");
+const u16 gMetatileAttributes_BattleGarden[] = INCBIN_U16("data/tilesets/secondary/battle_garden/metatile_attributes.bin");
+
+// Sevii: the Battle Garden's gardens (dev_scripts/battle_garden/install_gardens.py)
+const u16 gMetatiles_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatiles.bin");
+const u16 gMetatileAttributes_BattleGardenPavilion[] = INCBIN_U16("data/tilesets/secondary/battle_garden_pavilion/metatile_attributes.bin");

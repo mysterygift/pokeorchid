@@ -1,4 +1,5 @@
 #include "global.h"
+#include "orchid_battle.h"
 #include "battle.h"
 #include "constants/battle_ai.h"
 #include "battle_ai_main.h"
@@ -1307,6 +1308,8 @@ bool32 ShouldSwitchDynFuncExample(struct SwitchAiContext *switchContext)
 
 static bool32 CanBattlerConsiderSwitch(enum BattlerId battler)
 {
+    if (OrchidBattle_NobodyEscapes()) // Orchid: Cassia's table, The Hermit
+        return FALSE;
     if (gBattleMons[battler].volatiles.wrapped)
         return FALSE;
     if (gBattleMons[battler].volatiles.escapePrevention)

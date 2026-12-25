@@ -571,6 +571,8 @@ const u16 gObjectEventPal_Matt[] = INCGFX_U16("graphics/object_events/palettes/m
 // Orchid: Marlin Co.'s pallets of water drums, Unit 2 (dev_scripts/water_plant/w7_sprites.py)
 const u32 gObjectEventPic_MarlinPallet[] = INCGFX_U32("graphics/object_events/pics/misc/marlin_pallet.png", ".4bpp");
 const u16 gObjectEventPal_MarlinPallet[] = INCGFX_U16("graphics/object_events/palettes/marlin_pallet.pal", ".gbapal");
+const u32 gObjectEventPic_Linden[] = INCGFX_U32("graphics/object_events/pics/people/linden.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Linden[] = INCGFX_U16("graphics/object_events/palettes/linden.pal", ".gbapal");
 const u32 gObjectEventPic_PurpleMochi[] = INCGFX_U32("graphics/object_events/pics/misc/purple_mochi.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_PurpleMochi[] = INCGFX_U16("graphics/object_events/palettes/purple_mochi.pal", ".gbapal");
 const u32 gObjectEventPic_SageLeader[] = INCGFX_U32("graphics/object_events/pics/people/sage_leader.png", ".4bpp", "-mwidth 2 -mheight 4");

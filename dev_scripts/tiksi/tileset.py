@@ -16,6 +16,10 @@ gTileset_Tiksi           the routes' second tileset:
 gTileset_*_Tiksi         the four towns' and Tanoby Delta's second tilesets with their grass to match. Palettes only, except for what towns() adds to
                          Ube's and Furong's tiles and metatiles.
 
+Cacti (25 December 2026): dev_scripts/tiksi_cacti/install.py patches the cacti into gTileset_Tiksi and gTileset_TiksiDesert (metatiles 0x207,
+0x20B-0x20F, tiles after the last used one, palettes 08 / 06 indices 5-8 and 10-15) and onto Route 403 and the West Face. Running this with --install
+rewrites them from scratch, so run `.venv/bin/python -B dev_scripts/tiksi_cacti/install.py --write` again afterwards.
+
 usage: .venv/bin/python -B dev_scripts/tiksi/tileset.py [--install]
 Without --install it only draws dev_scripts/tiksi/mockups/tileset.png. --install stops if an installed file was edited since it was written.
 """

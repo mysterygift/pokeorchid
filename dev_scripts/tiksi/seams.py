@@ -7,6 +7,10 @@ already taken get a copy under a spare number, and the town's map uses the copy 
 usage: .venv/bin/python -B dev_scripts/tiksi/seams.py           checks every join between Tiksi's outdoor maps
        .venv/bin/python -B dev_scripts/tiksi/seams.py --plan    works out guests.json again and puts the copies on the towns' maps. Then run
                                                                 tileset.py --install. Needed when Ube's or Furong's edge is redrawn
+
+Cacti (25 December 2026): dev_scripts/tiksi_cacti/install.py patches the cacti into gTileset_Tiksi and gTileset_TiksiDesert (metatiles 0x207,
+0x20B-0x20F, tiles after the last used one, palettes 08 / 06 indices 5-8 and 10-15) and onto Route 403 and the West Face. Writing a route's map.bin here
+rewrites them from scratch, so run `.venv/bin/python -B dev_scripts/tiksi_cacti/install.py --write` again afterwards.
 """
 import json, os, struct, sys
 from tk import ROOT, layouts

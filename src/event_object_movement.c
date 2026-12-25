@@ -591,6 +591,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Cassia,                OBJ_EVENT_PAL_TAG_CASSIA},
     {gObjectEventPal_Matt,                  OBJ_EVENT_PAL_TAG_MATT}, // Orchid: Team Torrent's leader
     {gObjectEventPal_MarlinPallet,          OBJ_EVENT_PAL_TAG_MARLIN_PALLET}, // Orchid: Marlin Co.'s pallets
+    {gObjectEventPal_Linden,                OBJ_EVENT_PAL_TAG_LINDEN},
     {gObjectEventPal_PurpleMochi,           OBJ_EVENT_PAL_TAG_PURPLE_MOCHI},
     {gObjectEventPal_Tractor,               OBJ_EVENT_PAL_TAG_TRACTOR},
     {gObjectEventPal_Wagon,                 OBJ_EVENT_PAL_TAG_WAGON},

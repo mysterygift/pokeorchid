@@ -1839,73 +1839,162 @@ Level: 60
 Victreebel
 Level: 61
 
-=== TRAINER_LOLA_2 ===
-Name: Lola
-Class: Tuber F
-Pic: Tuber F
-Gender: Female
-Music: Girl
+=== TRAINER_CROUPIER_VINCE ===
+Name: Vince
+Class: Croupier
+Pic: Gentleman
+Gender: Male
+Music: Male
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Marill
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Persian
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Pay Day
+- Fake Out
+- Slash
+- U-turn
 
-Marill
-Level: 26
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Slowking
+Level: 46
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psychic
+- Surf
+- Slack Off
+- Trick Room
 
-=== TRAINER_LOLA_3 ===
-Name: Lola
-Class: Tuber F
-Pic: Tuber F
+Klefki
+Level: 47
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Play Rough
+- Flash Cannon
+- Thunder Wave
+- Swagger
+
+=== TRAINER_CROUPIER_MAE ===
+Name: Mae
+Class: Croupier
+Pic: Beauty
 Gender: Female
-Music: Girl
+Music: Female
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Marill
-Level: 29
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Delcatty
+Level: 47
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Double-Edge
+- Sucker Punch
+- Wild Charge
+- Fake Out
 
-Marill
-Level: 29
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Wigglytuff
+Level: 47
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Hyper Voice
+- Play Rough
+- Sing
+- Wish
 
-=== TRAINER_LOLA_4 ===
-Name: Lola
-Class: Tuber F
-Pic: Tuber F
+Swoobat
+Level: 48
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psychic
+- Air Slash
+- Calm Mind
+- Heat Wave
+
+=== TRAINER_CROUPIER_IRIS ===
+Name: Iris
+Class: Croupier
+Pic: Lady
 Gender: Female
-Music: Girl
+Music: Female
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Marill
-Level: 32
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Grumpig
+Level: 48
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psychic
+- Power Gem
+- Shadow Ball
+- Rest
 
-Marill
-Level: 32
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Mr. Mime
+Level: 48
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psychic
+- Dazzling Gleam
+- Reflect
+- Light Screen
 
-=== TRAINER_LOLA_5 ===
-Name: Lola
-Class: Tuber F
-Pic: Tuber F
+Gothitelle
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psychic
+- Thunderbolt
+- Shadow Ball
+- Calm Mind
+
+=== TRAINER_CASSIA ===
+Name: Cassia
+Class: Tarot Queen
+Pic: Cassia
 Gender: Female
-Music: Girl
+Music: Female
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Smart Switching
 
-Azumarill
-Level: 35
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Seviper
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Poison Jab
+- Crunch
+- Glare
+- Flamethrower
 
-Azumarill
-Level: 35
-IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+Mismagius
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Mystical Fire
+- Nasty Plot
+
+Xatu
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psychic
+- Air Slash
+- Future Sight
+- Roost
+
+Bronzong
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Gyro Ball
+- Earthquake
+- Trick Room
+- Hypnosis
+
+Absol
+Level: 51
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Night Slash
+- Psycho Cut
+- Sucker Punch
+- Swords Dance
+
+Togekiss @ Sitrus Berry
+Level: 52
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Ability: Serene Grace
+- Air Slash
+- Dazzling Gleam
+- Aura Sphere
+- Roost
 
 === TRAINER_RICKY_1 ===
 Name: Ricky
@@ -21037,10 +21126,10 @@ Beldum
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_CASSIA ===
-Name: Cassia
-Class: Pike Mistress
-Pic: Cassia
+=== TRAINER_LINDEN ===
+Name: Linden
+Class: Head Gardener
+Pic: Linden
 Gender: Female
 Music: Male
 Double Battle: No
