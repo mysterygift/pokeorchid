@@ -27,10 +27,12 @@ STATIC_ASSERT(CASINO_MACHINE_OFF_1 < CASINO_MACHINE_OFF_2, CasinoMachinesOffAreI
 // The casino's back rooms in Juran City, where Tycoon Lee is seen off for good: docs/orchid/pinestamp_tycoon.md. How far the
 // player has got is gSaveBlock3Ptr->allotment.casino. The goons keep their own trainer flags, and the scenes are in the maps' scripts
 
-// Once he's been beaten in Pinestamp and Matt in the control tower, nobody guards the side door
+// Once he's been beaten in Pinestamp (or the player has the card a guest dropped at Changu City Hall, the way in that
+// doesn't need the farm) and Matt in the control tower, nobody guards the side door
 bool32 JuranCasino_IsTorrentGone(void)
 {
-    return gSaveBlock3Ptr->allotment.act == ALLOTMENT_ACT_OVER && FlagGet(FLAG_CHANGU_TOWER_MATT_DEFEATED);
+    return (gSaveBlock3Ptr->allotment.act == ALLOTMENT_ACT_OVER || FlagGet(FLAG_CITY_HALL_KEY_CARD))
+        && FlagGet(FLAG_CHANGU_TOWER_MATT_DEFEATED);
 }
 
 void JuranCasino_MoveTo(u32 step)

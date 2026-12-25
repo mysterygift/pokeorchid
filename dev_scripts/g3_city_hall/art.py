@@ -25,13 +25,14 @@ def _set(px, pts, c):
 # ------------------------------------------------------------------------------------------- the orchid crest
 # Vanda Miss Joaquim, Singapore's national flower: a dorsal petal, two petals each side and a long lip, on a medallion.
 _ORCHID = [
-    "...WWW...",
-    "WW.WWW.WW",
-    "WWWWWWWWW",
-    ".WWWtWWW.",
-    "..WWtWW..",
-    ".WW.t.WW.",
-    "WW..t..WW",
+    # Vanda Miss Joaquim, 8 px wide so it sits on the disc's centre (7.5): the top sepal, two petals, the lip (tan)
+    # and the two lower sepals
+    "..WWWW..",
+    "WW.WW.WW",
+    "WWWWWWWW",
+    ".WWttWW.",
+    "WW.tt.WW",
+    "W..tt..W",
 ]
 
 
@@ -45,7 +46,7 @@ def crest(base, version):
     px = im.load()
     cx, cy, rx, ry = 7.5, 7.0, 6.0, 5.2
     face = [(x, y) for y in range(16) for x in range(16) if _disc(cx, cy, rx, ry, x, y) <= 1]
-    fx, fy = 3, 4
+    fx, fy = 4, 4
     flower = {(fx + i, fy + j): ch for j, row in enumerate(_ORCHID) for i, ch in enumerate(row) if ch != "."}
     if version == 1:
         for x, y in face:
@@ -81,17 +82,12 @@ def crest(base, version):
             px[sx, sy] = ST["g1"] + (255,)
     for (x, y), ch in flower.items():
         below, right = (x, y + 1) in flower, (x + 1, y) in flower
-        above, left = (x, y - 1) in flower, (x - 1, y) in flower
         if ch == "t":
-            c = ST["tan2"] if left or not right else ST["tan2"]
-            if not below:
-                c = ST["tan3"]
+            c = ST["tan2"] if below else ST["tan3"]
         else:
-            c = ST["white"]
-            if not below or (not right and above):
-                c = ST["stone"]
-            if not below and not right:
-                c = ST["mid"]
+            # petals white; only the lowest pixel of a petal with nothing to its right takes the shade step, so the
+            # flower stays whole and centred and the light still reads from the top left
+            c = ST["stone"] if (not below and not right) else ST["white"]
         px[x, y] = c + (255,)
     return im
 

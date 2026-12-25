@@ -6408,7 +6408,7 @@
       "width": 44,
       "height": 38,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_TosaPort",
+      "secondary_tileset": "gTileset_ChanguCity",
       "border_filepath": "data/layouts/ChanguCity/border.bin",
       "blockdata_filepath": "data/layouts/ChanguCity/map.bin",
       "layout_version": "emerald"
@@ -9813,6 +9813,39 @@
       "secondary_tileset": "gTileset_MattShipBridge",
       "border_filepath": "data/layouts/MattShip_Bridge/border.bin",
       "blockdata_filepath": "data/layouts/MattShip_Bridge/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_CITY_CITY_HALL_1_F",
+      "name": "ChanguCity_CityHall_1F_Layout",
+      "width": 22,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ChanguCityHall",
+      "border_filepath": "data/layouts/ChanguCity_CityHall_1F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguCity_CityHall_1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_CITY_CITY_HALL_2_F",
+      "name": "ChanguCity_CityHall_2F_Layout",
+      "width": 19,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ChanguCityHall",
+      "border_filepath": "data/layouts/ChanguCity_CityHall_2F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguCity_CityHall_2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHANGU_CITY_CITY_HALL_3_F",
+      "name": "ChanguCity_CityHall_3F_Layout",
+      "width": 21,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ChanguCityHall",
+      "border_filepath": "data/layouts/ChanguCity_CityHall_3F/border.bin",
+      "blockdata_filepath": "data/layouts/ChanguCity_CityHall_3F/map.bin",
       "layout_version": "emerald"
     }
   ]

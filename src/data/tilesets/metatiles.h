@@ -779,3 +779,9 @@ const u16 gMetatileAttributes_BuraCity[] = INCBIN_U16("data/tilesets/secondary/b
 
 const u16 gMetatiles_TVStudio[] = INCBIN_U16("data/tilesets/secondary/tv_studio/metatiles.bin");
 const u16 gMetatileAttributes_TVStudio[] = INCBIN_U16("data/tilesets/secondary/tv_studio/metatile_attributes.bin");
+
+const u16 gMetatiles_ChanguCity[] = INCBIN_U16("data/tilesets/secondary/changu_city/metatiles.bin");
+const u16 gMetatileAttributes_ChanguCity[] = INCBIN_U16("data/tilesets/secondary/changu_city/metatile_attributes.bin");
+
+const u16 gMetatiles_ChanguCityHall[] = INCBIN_U16("data/tilesets/secondary/changu_city_hall/metatiles.bin");
+const u16 gMetatileAttributes_ChanguCityHall[] = INCBIN_U16("data/tilesets/secondary/changu_city_hall/metatile_attributes.bin");
